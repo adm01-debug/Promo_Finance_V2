@@ -1,98 +1,98 @@
 {
   "actionlint.yml": {
-    "runs": 84,
-    "custo_semana_min": 609.6,
+    "runs": 47,
+    "custo_semana_min": 257.5,
     "taxa_falha_7d": "0%"
   },
   "auto-update-pr-branch.yml": {
-    "runs": 1660,
-    "custo_semana_min": 5260.7,
-    "taxa_falha_7d": "0.3%"
+    "runs": 1817,
+    "custo_semana_min": 2463.9,
+    "taxa_falha_7d": "0.2%"
   },
   "automation-local.yml": {
-    "runs": 705,
-    "custo_semana_min": 7632.9,
-    "taxa_falha_7d": "3%"
+    "runs": 614,
+    "custo_semana_min": 4463.4,
+    "taxa_falha_7d": "2.1%"
   },
   "ci.yml": {
-    "runs": 707,
-    "custo_semana_min": 28675.2,
-    "taxa_falha_7d": "6.1%"
+    "runs": 615,
+    "custo_semana_min": 14808.6,
+    "taxa_falha_7d": "6.3%"
   },
   "codeql.yml": {
-    "runs": 264,
-    "custo_semana_min": 2001.4,
-    "taxa_falha_7d": "9.8%"
+    "runs": 231,
+    "custo_semana_min": 1133.5,
+    "taxa_falha_7d": "1.7%"
   },
   "contexto.yml": {
-    "runs": 691,
-    "custo_semana_min": 7239.4,
-    "taxa_falha_7d": "1.7%"
+    "runs": 382,
+    "custo_semana_min": 2836.6,
+    "taxa_falha_7d": "3.1%"
   },
   "copilot": {
-    "runs": 12,
-    "custo_semana_min": 25.9,
-    "taxa_falha_7d": "16.7%"
+    "runs": 1,
+    "custo_semana_min": 1.7,
+    "taxa_falha_7d": "0%"
   },
   "copilot-pull-request-reviewer": {
-    "runs": 4,
-    "custo_semana_min": 33.7,
-    "taxa_falha_7d": "50%"
+    "runs": 2,
+    "custo_semana_min": 4.9,
+    "taxa_falha_7d": "100%"
   },
   "deno-tests.yml": {
-    "runs": 707,
-    "custo_semana_min": 9250.7,
-    "taxa_falha_7d": "1.7%"
+    "runs": 614,
+    "custo_semana_min": 4485.2,
+    "taxa_falha_7d": "2.1%"
   },
   "dependabot-updates": {
-    "runs": 9,
-    "custo_semana_min": 16.3,
+    "runs": 6,
+    "custo_semana_min": 12.7,
     "taxa_falha_7d": "0%"
   },
   "dependency-review.yml": {
-    "runs": 580,
-    "custo_semana_min": 4865.2,
-    "taxa_falha_7d": "4.1%"
+    "runs": 474,
+    "custo_semana_min": 2469.4,
+    "taxa_falha_7d": "2.7%"
   },
   "estado-real.yml": {
-    "runs": 32,
-    "custo_semana_min": 134.8,
-    "taxa_falha_7d": "3.1%"
+    "runs": 35,
+    "custo_semana_min": 165.2,
+    "taxa_falha_7d": "2.9%"
   },
   "functions-deploy.yml": {
-    "runs": 17,
-    "custo_semana_min": 49.1,
-    "taxa_falha_7d": "5.9%"
+    "runs": 142,
+    "custo_semana_min": 287.5,
+    "taxa_falha_7d": "0.7%"
   },
   "graphify.yml": {
-    "runs": 296,
-    "custo_semana_min": 5744.8,
-    "taxa_falha_7d": "2%"
+    "runs": 96,
+    "custo_semana_min": 1717.3,
+    "taxa_falha_7d": "5.2%"
   },
   "inventario-estado.yml": {
-    "runs": 24,
-    "custo_semana_min": 297,
+    "runs": 28,
+    "custo_semana_min": 185.1,
     "taxa_falha_7d": "0%"
   },
   "prod-migrate.yml": {
-    "runs": 8,
-    "custo_semana_min": 325.8,
-    "taxa_falha_7d": "37.5%"
+    "runs": 10,
+    "custo_semana_min": 349.9,
+    "taxa_falha_7d": "30%"
   },
   "schema-drift.yml": {
-    "runs": 3,
-    "custo_semana_min": 34.5,
-    "taxa_falha_7d": "100%"
+    "runs": 5,
+    "custo_semana_min": 35.5,
+    "taxa_falha_7d": "60%"
   },
   "settings-guard.yml": {
     "runs": 5,
-    "custo_semana_min": 3.9,
+    "custo_semana_min": 2.1,
     "taxa_falha_7d": "0%"
   },
   "supabase-linter.yml": {
-    "runs": 642,
-    "custo_semana_min": 5230.6,
-    "taxa_falha_7d": "2.5%"
+    "runs": 538,
+    "custo_semana_min": 2736.8,
+    "taxa_falha_7d": "2.8%"
   },
   "update-graph": {
     "runs": 2,
