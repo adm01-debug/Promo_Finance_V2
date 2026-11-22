@@ -145,3 +145,69 @@ describe('useImportacaoXMLNFe — grupo IBS/CBS/IS (etapa 41)', () => {
     expect(nfe.ibscbs?.vIS).toBeUndefined();
   });
 });
+
+/**
+ * Etapa 43 — o crédito passa a ser o valor destacado na nota, não a
+ * estimativa pela alíquota do ano corrente. O caso que motivou a mudança:
+ * nota de 2026 importada com o relógio já em outro ano creditava pela
+ * alíquota errada e o crédito nunca batia com o documento fiscal.
+ */
+describe('useImportacaoXMLNFe — crédito pelo valor destacado (etapa 43)', () => {
+  async function importar(nome: string) {
+    const { result } = renderHook(() => useImportacaoXMLNFe('emp-1'), { wrapper });
+    await act(async () => {
+      await result.current.processarArquivos([arquivo(nome)] as unknown as FileList);
+    });
+    await waitFor(() => expect(result.current.nfesParsed).toHaveLength(1));
+    mockRpc.mockResolvedValue({ data: { id: 'nota-1' }, error: null });
+    await act(async () => {
+      await result.current.importarNFes.mutateAsync();
+    });
+    return mockRpc.mock.calls[0][1] as {
+      p_creditos: Array<Record<string, unknown>>;
+    };
+  }
+
+  it('usa vCBS/vIBS do XML e marca como xml_destacado', async () => {
+    const payload = await importar('procNFe-ibscbs-2026.xml');
+
+    const cbs = payload.p_creditos.find((c) => c.tipo_tributo === 'CBS');
+    const ibs = payload.p_creditos.find((c) => c.tipo_tributo === 'IBS');
+
+    // valores do grupo total/IBSCBSTot da fixture, não 100 * aliquota do ano
+    expect(cbs?.valor_credito).toBeCloseTo(9, 6);
+    expect(ibs?.valor_credito).toBeCloseTo(10.65, 6);
+
+    for (const credito of [cbs, ibs]) {
+      expect(credito?.origem).toBe('xml_destacado');
+      expect(credito?.efeito_tributario).toBe(true);
+      // ano do fato gerador = emissão da nota, nunca o ano do relógio
+      expect(credito?.ano_fato_gerador).toBe(2026);
+    }
+  });
+
+  it('nota sem grupo IBS/CBS cai no estimado, marcado como tal', async () => {
+    const { result } = renderHook(() => useImportacaoXMLNFe('emp-1'), { wrapper });
+    const antiga = {
+      name: 'nfe-antiga.xml',
+      text: () => Promise.resolve(XML_ANTIGA),
+    } as unknown as File;
+    await act(async () => {
+      await result.current.processarArquivos([antiga] as unknown as FileList);
+    });
+    await waitFor(() => expect(result.current.nfesParsed).toHaveLength(1));
+    mockRpc.mockResolvedValue({ data: { id: 'nota-1' }, error: null });
+    await act(async () => {
+      await result.current.importarNFes.mutateAsync();
+    });
+
+    const payload = mockRpc.mock.calls[0][1] as { p_creditos: Array<Record<string, unknown>> };
+    expect(payload.p_creditos.length).toBeGreaterThan(0);
+    for (const credito of payload.p_creditos) {
+      expect(credito.origem).toBe('estimado');
+      // crédito estimado não tem efeito tributário: não conta como disponível
+      expect(credito.efeito_tributario).toBe(false);
+      expect(credito.ano_fato_gerador).toBe(2026);
+    }
+  });
+});

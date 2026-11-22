@@ -259,8 +259,22 @@ export function useImportacaoXMLNFe(empresaId: string) {
         }
 
         try {
-          const cbsCalculado = nfe.valorProdutos * (aliquotas.cbs / 100);
-          const ibsCalculado = nfe.valorProdutos * (aliquotas.ibs / 100);
+          // Etapa 43: o crédito vem do que a nota destacou (`total/IBSCBSTot`),
+          // não de uma estimativa pelo ano corrente. `new Date().getFullYear()`
+          // usava o ano do relógio: reimportar em janeiro uma nota de dezembro
+          // creditava pela alíquota do ano novo, e o valor nunca batia com o
+          // documento fiscal. Só quando o XML realmente não traz o grupo
+          // (nota anterior a 2026) a estimativa entra — e marcada como
+          // `estimado`, para não se confundir com crédito apurado.
+          //
+          // `parseIbscbsTotais` sempre devolve um objeto (com campos
+          // `undefined` quando o grupo não existe), então a presença do grupo é
+          // o valor numérico, não a existência do objeto.
+          const vCBS = nfe.ibscbs?.vCBS;
+          const vIBS = nfe.ibscbs?.vIBS;
+          const temGrupo = vCBS !== undefined || vIBS !== undefined;
+          const cbsCalculado = vCBS ?? (temGrupo ? 0 : nfe.valorProdutos * (aliquotas.cbs / 100));
+          const ibsCalculado = vIBS ?? (temGrupo ? 0 : nfe.valorProdutos * (aliquotas.ibs / 100));
 
           const competencia = `${nfe.dataEmissao.getFullYear()}-${String(nfe.dataEmissao.getMonth() + 1).padStart(2, '0')}`;
 
@@ -284,6 +298,9 @@ export function useImportacaoXMLNFe(empresaId: string) {
             data_origem: string;
             competencia_origem: string;
             status: string;
+            origem: 'xml_destacado' | 'estimado';
+            efeito_tributario: boolean;
+            ano_fato_gerador: number;
           }> = [];
 
           // `data_origem` é DATE. `toISOString()` convertia para UTC: uma nota
@@ -294,6 +311,9 @@ export function useImportacaoXMLNFe(empresaId: string) {
             data_origem: toISOLocal(nfe.dataEmissao),
             competencia_origem: competencia,
             status: 'disponivel',
+            origem: (temGrupo ? 'xml_destacado' : 'estimado') as 'xml_destacado' | 'estimado',
+            efeito_tributario: temGrupo,
+            ano_fato_gerador: nfe.dataEmissao.getFullYear(),
           };
 
           if (cbsCalculado > 0) {
