@@ -8,9 +8,16 @@
     },
     {
       "detalhe": [
-        "239485 linhas com mais de 7 dias"
+        "239492 linhas com mais de 7 dias"
       ],
       "tipo": "historico_cron_sem_limpeza"
+    },
+    {
+      "detalhe": [
+        "guardar-xml-nfe-autorizada",
+        "reprocessar-creditos-ibscbs"
+      ],
+      "tipo": "edge_sem_deploy"
     }
   ],
   "cron": {
@@ -20,10 +27,10 @@
       "max_worker_processes": "6"
     },
     "historico": {
-      "bytes": 143212544,
-      "linhas": 252363,
+      "bytes": 143220736,
+      "linhas": 252370,
       "mais_antigo": "2026-08-23T12:00:00Z",
-      "mais_de_7_dias": 239485
+      "mais_de_7_dias": 239492
     },
     "horas_paradas_7d": [],
     "jobs": [
@@ -556,8 +563,11 @@
     ]
   },
   "edge_functions": {
-    "no_repo": 106,
-    "no_repo_sem_deploy": [],
+    "no_repo": 108,
+    "no_repo_sem_deploy": [
+      "guardar-xml-nfe-autorizada",
+      "reprocessar-creditos-ibscbs"
+    ],
     "publicadas": [
       {
         "atualizada_em": "2026-11-22T16:09Z",
@@ -1348,7 +1358,7 @@
   ],
   "fonte": "scripts/inventario/banco.sql + GET /functions + .from() em src/ e supabase/functions/ (scripts/inventario/gerar-banco.mjs)",
   "format_version": 1,
-  "medido_em": "2026-11-24T00:14:23Z",
+  "medido_em": "2026-11-24T00:19:38Z",
   "origem": {
     "tabelas_em_comum_com_types_ts": 269,
     "tabelas_em_types_ts": 269
@@ -1357,14 +1367,14 @@
     "cron_ativos": 33,
     "cron_jobs": 33,
     "funcoes_public": 216,
-    "ledger_registros": 1067,
-    "ledger_versao_max": "20261122040000",
+    "ledger_registros": 1069,
+    "ledger_versao_max": "20261122130000",
     "max_connections": 60,
     "policies": 592,
     "postgres": "17.6",
     "tabelas_public": 269,
     "tabelas_sem_rls": 0,
-    "tamanho_bytes": 393899155,
+    "tamanho_bytes": 393931923,
     "triggers_public": 174,
     "views_public": 18
   },
@@ -1710,7 +1720,7 @@
       "rls_forcado": false,
       "triggers": 1,
       "uso_no_codigo": {
-        "edges": 8,
+        "edges": 9,
         "src": 10
       }
     },
@@ -2191,7 +2201,7 @@
       "triggers": 0,
       "uso_no_codigo": {
         "edges": 0,
-        "src": 0
+        "src": 1
       }
     },
     {
@@ -2221,7 +2231,7 @@
       "triggers": 0,
       "uso_no_codigo": {
         "edges": 0,
-        "src": 0
+        "src": 1
       }
     },
     {
@@ -2536,13 +2546,13 @@
       "triggers": 0,
       "uso_no_codigo": {
         "edges": 0,
-        "src": 10
+        "src": 12
       }
     },
     {
       "bytes": 786432,
       "citada_no_banco": true,
-      "linhas": 1226,
+      "linhas": 1227,
       "linhas_exatas": true,
       "nome": "cron_job_logs",
       "policies": 1,
@@ -2645,7 +2655,7 @@
       }
     },
     {
-      "bytes": 69099520,
+      "bytes": 69107712,
       "citada_no_banco": true,
       "linhas": 230513,
       "linhas_exatas": false,
@@ -2760,7 +2770,7 @@
       "rls_forcado": false,
       "triggers": 1,
       "uso_no_codigo": {
-        "edges": 23,
+        "edges": 24,
         "src": 20
       }
     },
@@ -3502,7 +3512,7 @@
     {
       "bytes": 1998848,
       "citada_no_banco": true,
-      "linhas": 2168,
+      "linhas": 2169,
       "linhas_exatas": true,
       "nome": "integrity_alerts",
       "policies": 2,
@@ -3780,7 +3790,7 @@
       "rls_forcado": false,
       "triggers": 2,
       "uso_no_codigo": {
-        "edges": 2,
+        "edges": 5,
         "src": 2
       }
     },
@@ -3795,8 +3805,8 @@
       "rls_forcado": false,
       "triggers": 1,
       "uso_no_codigo": {
-        "edges": 0,
-        "src": 4
+        "edges": 4,
+        "src": 6
       }
     },
     {
@@ -5281,7 +5291,7 @@
       "triggers": 0,
       "uso_no_codigo": {
         "edges": 2,
-        "src": 2
+        "src": 3
       }
     },
     {
@@ -5413,9 +5423,7 @@
       "bitrix24_stage_mappings",
       "bitrix24_tokens",
       "catalogo_aliquota_referencia",
-      "catalogo_cclasstrib",
       "catalogo_nbs",
-      "catalogo_ncm",
       "custom_field_values",
       "email_verifications",
       "frontend_error_logs_2026_01",
