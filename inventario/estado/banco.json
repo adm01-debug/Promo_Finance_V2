@@ -8,7 +8,7 @@
     },
     {
       "detalhe": [
-        "242128 linhas com mais de 7 dias"
+        "242129 linhas com mais de 7 dias"
       ],
       "tipo": "historico_cron_sem_limpeza"
     },
@@ -29,9 +29,9 @@
     },
     "historico": {
       "bytes": 144818176,
-      "linhas": 255006,
+      "linhas": 255007,
       "mais_antigo": "2026-08-23T12:00:00Z",
-      "mais_de_7_dias": 242128
+      "mais_de_7_dias": 242129
     },
     "horas_paradas_7d": [],
     "jobs": [
@@ -1360,7 +1360,7 @@
   ],
   "fonte": "scripts/inventario/banco.sql + GET /functions + .from() em src/ e supabase/functions/ (scripts/inventario/gerar-banco.mjs)",
   "format_version": 1,
-  "medido_em": "2026-11-25T10:38:05Z",
+  "medido_em": "2026-11-25T10:39:46Z",
   "origem": {
     "tabelas_em_comum_com_types_ts": 269,
     "tabelas_em_types_ts": 269
@@ -1376,7 +1376,7 @@
     "postgres": "17.6",
     "tabelas_public": 269,
     "tabelas_sem_rls": 0,
-    "tamanho_bytes": 408841363,
+    "tamanho_bytes": 408800403,
     "triggers_public": 174,
     "views_public": 18
   },
@@ -1909,7 +1909,7 @@
     {
       "bytes": 679936,
       "citada_no_banco": true,
-      "linhas": 2757,
+      "linhas": 2761,
       "linhas_exatas": true,
       "nome": "auth_logs",
       "policies": 3,
@@ -2657,7 +2657,7 @@
       }
     },
     {
-      "bytes": 74137600,
+      "bytes": 74153984,
       "citada_no_banco": true,
       "linhas": 230513,
       "linhas_exatas": false,
@@ -3604,7 +3604,7 @@
     {
       "bytes": 4366336,
       "citada_no_banco": true,
-      "linhas": 2957,
+      "linhas": 2958,
       "linhas_exatas": true,
       "nome": "login_attempts",
       "policies": 4,
@@ -4324,7 +4324,7 @@
     {
       "bytes": 966656,
       "citada_no_banco": true,
-      "linhas": 2758,
+      "linhas": 2762,
       "linhas_exatas": true,
       "nome": "rate_limit_logs",
       "policies": 2,
