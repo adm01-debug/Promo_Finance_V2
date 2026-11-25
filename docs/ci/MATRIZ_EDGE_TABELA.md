@@ -6,7 +6,7 @@
 > Não cobre: tabelas acessadas por `.rpc()` (chamada de função, não de tabela), por nome em variável
 > (`from(nome)`) nem por SQL cru. Chamadas `storage.from('bucket')` são bucket de storage, não tabela, e ficam de fora.
 
-**108 edge functions · 113 tabelas citadas · 25 funções sem `.from()` literal.**
+**109 edge functions · 113 tabelas citadas · 26 funções sem `.from()` literal.**
 
 ## Por função
 
@@ -109,6 +109,7 @@
 | `sso-logout` | `audit_logs`, `sso_login_attempts`, `sso_providers` |
 | `sso-test-login` | `sso_providers`, `sso_role_mappings`, `user_roles` |
 | `sso-validate-config` | — |
+| `sync-catalogo-cclasstrib` | — |
 | `sync-profile-to-bitrix` | `audit_logs`, `bitrix_oauth_tokens`, `profiles` |
 | `upload-anexo` | `anexos_financeiros`, `user_empresas` |
 | `validar-token-contador` | `convites_contador`, `empresas` |
