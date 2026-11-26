@@ -98,3 +98,41 @@ export function normalizarCnpj(valor: string | null | undefined): string | null 
   if (/^(\d)\1+$/.test(digitos)) return null;
   return digitos;
 }
+
+function formatar(digitos: string, padrao: RegExp, mascara: string): string {
+  return padrao.test(digitos) ? digitos.replace(padrao, mascara) : digitos;
+}
+
+/**
+ * Representações equivalentes de um documento para procurar em
+ * `clientes.cnpj_cpf`: o cadastro grava COM máscara (ClienteFormFields) e o
+ * Champions envia sem. A comparação é por igualdade (usa o índice da coluna);
+ * procurar por ILIKE '%digitos%' varreria a tabela e não casaria com a máscara.
+ */
+export function variacoesDocumento(documento: string | null | undefined): string[] {
+  const digitos = (documento ?? '').replace(/\D/g, '');
+  if (digitos.length === 14) {
+    return [digitos, formatar(digitos, /^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, '$1.$2.$3/$4-$5')];
+  }
+  if (digitos.length === 11) {
+    return [digitos, formatar(digitos, /^(\d{3})(\d{3})(\d{3})(\d{2})$/, '$1.$2.$3-$4')];
+  }
+  return digitos ? [digitos] : [];
+}
+
+/**
+ * O vínculo com um cadastro de cliente veio do CNPJ anterior e precisa ser
+ * refeito: senão a aprovação grava o limite no cliente errado depois de o
+ * analista corrigir o CNPJ. Vínculo que não aponta para o CNPJ antigo (casado
+ * por e-mail, ou cliente pessoa física) é preservado.
+ */
+export function vinculoDesatualizado(
+  cnpjDoClienteVinculado: string | null | undefined,
+  cnpjAnterior: string | null | undefined,
+  cnpjNovo: string | null | undefined
+): boolean {
+  const anterior = normalizarCnpj(cnpjAnterior ?? null);
+  const novo = normalizarCnpj(cnpjNovo ?? null);
+  if (!anterior || !novo || anterior === novo) return false;
+  return normalizarCnpj(cnpjDoClienteVinculado ?? null) === anterior;
+}

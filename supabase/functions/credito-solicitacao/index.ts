@@ -18,7 +18,7 @@ import { clientDeServico, segredosIguais } from '../_shared/auth-guard.ts';
 import { validatePayload } from '../_shared/validation.ts';
 import { CreditoSolicitacaoSchema } from '../_shared/credito/schemas.ts';
 import { consultarCnpjInterno } from '../_shared/credito/cnpja.ts';
-import { avaliarAlertas, normalizarCnpj } from '../_shared/credito/regras.ts';
+import { avaliarAlertas, normalizarCnpj, variacoesDocumento } from '../_shared/credito/regras.ts';
 
 const MAX_BODY_BYTES = 64 * 1024;
 
@@ -103,25 +103,29 @@ Deno.serve(
 
     const admin = clientDeServico();
 
-    // Vincula ao cadastro do Finance quando o CNPJ (ou e-mail) já existe.
+    // Vincula ao cadastro do Finance quando o CNPJ (ou e-mail) já existe. O
+    // cadastro grava o documento com máscara, então procura as duas formas.
     let clienteId: string | null = null;
+    let empresaId: string | null = null;
     if (cnpj) {
       const { data } = await admin
         .from('clientes')
-        .select('id')
-        .eq('cnpj_cpf', cnpj)
+        .select('id, empresa_id')
+        .in('cnpj_cpf', variacoesDocumento(cnpj))
         .limit(1)
         .maybeSingle();
       clienteId = data?.id ?? null;
+      empresaId = data?.empresa_id ?? null;
     }
     if (!clienteId && cliente.email) {
       const { data } = await admin
         .from('clientes')
-        .select('id')
+        .select('id, empresa_id')
         .ilike('email', cliente.email.trim())
         .limit(1)
         .maybeSingle();
       clienteId = data?.id ?? null;
+      empresaId = data?.empresa_id ?? null;
     }
 
     const { data: inserida, error: insertError } = await admin
@@ -133,6 +137,7 @@ Deno.serve(
         pedido_numero: payload.pedido_numero ?? null,
         valor_pedido: Number.isFinite(valorPedido) ? valorPedido : null,
         cliente_id: clienteId,
+        empresa_id: empresaId,
         cliente_nome: cliente.nome ?? null,
         cliente_empresa: cliente.empresa ?? null,
         cliente_email: cliente.email ?? null,
@@ -163,7 +168,9 @@ Deno.serve(
     const analiseId = inserida.id as string;
 
     // Enriquecimento automático: CNPJ.já (cache ou API). Falha aqui não derruba a
-    // solicitação — o analista vê o alerta e pode reconsultar pela tela.
+    // solicitação — o analista vê o alerta e pode reconsultar pela tela. O
+    // `.eq('cnpj', cnpj)` impede que uma consulta lenta sobrescreva os dados de
+    // um CNPJ que o analista já corrigiu nesse meio-tempo.
     if (cnpj) {
       const consulta = await consultarCnpjInterno(admin, cnpj);
       if (consulta.ok) {
@@ -173,7 +180,8 @@ Deno.serve(
             dados_cnpja: consulta.dados,
             alertas: avaliarAlertas(consulta.dados, valorPedido),
           })
-          .eq('id', analiseId);
+          .eq('id', analiseId)
+          .eq('cnpj', cnpj);
         if (updError) logger.warn('cnpja_update_failed', { error_message: updError.message });
         logger.info('cnpja_consultado', {
           context: { analise_id: analiseId, origem: consulta.origem },
