@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { AlertTriangle, CheckCircle2, FileSearch, XCircle } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, FileSearch, RefreshCw, XCircle } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -17,6 +17,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
+import { parseCurrency } from '@/lib/currency';
 import {
   useAnalisesCredito,
   type AnaliseCredito,
@@ -58,8 +59,20 @@ interface DialogoState {
 export function AnaliseCreditoPanel() {
   const [filtro, setFiltro] = useState<FiltroAnaliseCredito>('pendente');
   const [dialogo, setDialogo] = useState<DialogoState | null>(null);
-  const { analises, isLoading, isError, decidir, isDecidindo, atualizarDados, isAtualizando } =
-    useAnalisesCredito(filtro);
+  const {
+    analises,
+    total,
+    isLoading,
+    isError,
+    erroCarga,
+    decidir,
+    isDecidindo,
+    atualizarDados,
+    isAtualizando,
+    reenviarCallback,
+    isReenviando,
+  } = useAnalisesCredito(filtro);
+  const truncada = total > analises.length;
 
   return (
     <div className="space-y-4">
@@ -72,6 +85,13 @@ export function AnaliseCreditoPanel() {
         </TabsList>
       </Tabs>
 
+      {truncada && (
+        <p className="text-xs text-muted-foreground">
+          Mostrando as {analises.length} análises mais recentes de {total}. Filtre por status para
+          ver as demais.
+        </p>
+      )}
+
       {isLoading && (
         <div className="space-y-3">
           <Skeleton className="h-36 rounded-xl" />
@@ -82,7 +102,7 @@ export function AnaliseCreditoPanel() {
       {isError && (
         <Card>
           <CardContent className="py-6 text-sm text-destructive">
-            Não foi possível carregar a fila. Verifique se a função credito-analise está publicada.
+            {erroCarga ?? 'Não foi possível carregar a fila de análise de crédito.'}
           </CardContent>
         </Card>
       )}
@@ -97,7 +117,13 @@ export function AnaliseCreditoPanel() {
       )}
 
       {analises.map((a) => (
-        <AnaliseCard key={a.id} analise={a} onAbrir={(modo) => setDialogo({ modo, analise: a })} />
+        <AnaliseCard
+          key={a.id}
+          analise={a}
+          onAbrir={(modo) => setDialogo({ modo, analise: a })}
+          onReenviar={() => reenviarCallback(a.id)}
+          reenviando={isReenviando}
+        />
       ))}
 
       {dialogo && (
@@ -120,9 +146,13 @@ export function AnaliseCreditoPanel() {
 function AnaliseCard({
   analise,
   onAbrir,
+  onReenviar,
+  reenviando,
 }: {
   analise: AnaliseCredito;
   onAbrir: (modo: ModoDialogo) => void;
+  onReenviar: () => void;
+  reenviando: boolean;
 }) {
   const decidida = analise.status === 'aprovado' || analise.status === 'reprovado';
   const cnpja = analise.dados_cnpja;
@@ -202,7 +232,7 @@ function AnaliseCard({
           </p>
         )}
 
-        {!decidida && (
+        {!decidida ? (
           <div className="flex flex-wrap gap-2 pt-1">
             <Button size="sm" variant="outline" onClick={() => onAbrir('dados')}>
               <FileSearch className="h-4 w-4 mr-1" /> Registrar consultas
@@ -214,6 +244,15 @@ function AnaliseCard({
               <XCircle className="h-4 w-4 mr-1" /> Reprovar
             </Button>
           </div>
+        ) : (
+          analise.callback_status === 'falhou' && (
+            <div className="flex flex-wrap gap-2 pt-1">
+              <Button size="sm" variant="outline" onClick={onReenviar} disabled={reenviando}>
+                <RefreshCw className={cn('h-4 w-4 mr-1', reenviando && 'animate-spin')} />
+                {reenviando ? 'Reenviando…' : 'Reenviar decisão ao Champions'}
+              </Button>
+            </div>
+          )
         )}
       </CardContent>
     </Card>
@@ -270,6 +309,11 @@ function DialogoAnalise({
         ? 'Reprovar crédito'
         : 'Registrar consultas';
 
+  const limiteNum = parseCurrency(limite, 'BRL');
+  const limiteValido = Number.isFinite(limiteNum) && limiteNum > 0;
+  const parcelasNum = Number(parcelas);
+  const parcelasValidas = Number.isInteger(parcelasNum) && parcelasNum > 0;
+
   const confirmar = () => {
     if (modo === 'dados') {
       onAtualizar({
@@ -280,15 +324,11 @@ function DialogoAnalise({
       });
       return;
     }
-    const limiteNum = Number(limite.replace(',', '.'));
-    const parcelasNum = Number(parcelas);
     onDecidir({
       analiseId: analise.id,
       decisao: modo === 'aprovar' ? 'aprovado' : 'reprovado',
-      limiteAprovado:
-        modo === 'aprovar' && Number.isFinite(limiteNum) && limiteNum > 0 ? limiteNum : null,
-      parcelasMax:
-        modo === 'aprovar' && Number.isInteger(parcelasNum) && parcelasNum > 0 ? parcelasNum : null,
+      limiteAprovado: modo === 'aprovar' && limiteValido ? limiteNum : null,
+      parcelasMax: modo === 'aprovar' && parcelasValidas ? parcelasNum : null,
       parecer: parecer.trim() || null,
     });
   };
@@ -308,7 +348,7 @@ function DialogoAnalise({
         {modo === 'dados' && (
           <div className="space-y-3">
             <div className="space-y-1">
-              <Label htmlFor="credito-cnpj">CNPJ (reconsulta o CNPJ.já ao salvar)</Label>
+              <Label htmlFor="credito-cnpj">CNPJ (ao corrigir, reconsulta o CNPJ.já)</Label>
               <Input
                 id="credito-cnpj"
                 value={cnpj}
@@ -347,6 +387,12 @@ function DialogoAnalise({
                 value={limite}
                 onChange={(e) => setLimite(e.target.value)}
               />
+              {!limiteValido && (
+                <p className="text-xs text-destructive">
+                  Informe um limite maior que zero (ex.: 1.500,00). Sem ele o crédito do cliente não
+                  é atualizado.
+                </p>
+              )}
             </div>
             <div className="space-y-1">
               <Label htmlFor="credito-parcelas">Parcelas (máx.)</Label>
@@ -380,7 +426,11 @@ function DialogoAnalise({
           </Button>
           <Button
             onClick={confirmar}
-            disabled={ocupado || (modo === 'reprovar' && !parecer.trim())}
+            disabled={
+              ocupado ||
+              (modo === 'reprovar' && !parecer.trim()) ||
+              (modo === 'aprovar' && !limiteValido)
+            }
             variant={modo === 'reprovar' ? 'destructive' : 'default'}
           >
             {ocupado ? 'Enviando…' : titulo}

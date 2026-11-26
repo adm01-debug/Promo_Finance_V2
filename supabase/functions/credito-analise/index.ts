@@ -6,6 +6,7 @@
 //   decidir         -> aprovado/reprovado + limite/parcelas/parecer; devolve a
 //                      decisão ao Promo Champions (receive-credit-decision) e,
 //                      se aprovado e o cliente existe no Finance, grava o limite.
+//   reenviar_callback -> reenvia a decisão já tomada quando o Champions falhou
 //
 // verify_jwt=false: o guard é exigirPapel (JWT validado no Auth + user_roles).
 
@@ -17,7 +18,12 @@ import { clientDeServico, exigirPapel } from '../_shared/auth-guard.ts';
 import { createErrorResponse, parseJsonBody, validatePayload } from '../_shared/validation.ts';
 import { CreditoAnaliseSchema } from '../_shared/credito/schemas.ts';
 import { consultarCnpjInterno } from '../_shared/credito/cnpja.ts';
-import { avaliarAlertas, normalizarCnpj } from '../_shared/credito/regras.ts';
+import {
+  avaliarAlertas,
+  normalizarCnpj,
+  variacoesDocumento,
+  vinculoDesatualizado,
+} from '../_shared/credito/regras.ts';
 
 const DEFAULT_CALLBACK_URL =
   'https://usyxfpqlsspldubptrdl.supabase.co/functions/v1/receive-credit-decision';
@@ -52,10 +58,58 @@ interface Analise {
   status: string;
   cnpj: string | null;
   cliente_id: string | null;
+  empresa_id: string | null;
   valor_pedido: number | null;
   dados_cnpja: unknown;
   dados_escavador: unknown;
   dados_consulta_financeira: unknown;
+  limite_aprovado: number | null;
+  parcelas_max: number | null;
+  parecer: string | null;
+  callback_status: string | null;
+}
+
+type ClienteAdmin = ReturnType<typeof clientDeServico>;
+
+/** Empresas em que o usuário logado é membro ativo (mesma regra de empresa_acessivel). */
+async function empresasAcessiveis(admin: ClienteAdmin, userId: string): Promise<string[]> {
+  const { data, error } = await admin
+    .from('user_empresas')
+    .select('empresa_id')
+    .eq('user_id', userId)
+    .eq('ativo', true);
+  if (error) throw error;
+  return (data ?? []).map((linha) => (linha as { empresa_id: string }).empresa_id);
+}
+
+/** Cadastro de cliente pelo documento, aceitando com e sem máscara. */
+async function clientePorDocumento(
+  admin: ClienteAdmin,
+  documento: string
+): Promise<{ id: string; empresa_id: string | null; cnpj_cpf: string | null } | null> {
+  const { data, error } = await admin
+    .from('clientes')
+    .select('id, empresa_id, cnpj_cpf')
+    .in('cnpj_cpf', variacoesDocumento(documento))
+    .limit(1)
+    .maybeSingle();
+  if (error) throw error;
+  return (
+    (data as { id: string; empresa_id: string | null; cnpj_cpf: string | null } | null) ?? null
+  );
+}
+
+/**
+ * Converte a anotação do analista em patch: `undefined` = campo intocado,
+ * texto vazio/null = limpar a anotação, texto = gravar com data.
+ */
+function patchAnotacao(
+  valor: string | null | undefined
+): { resumo: string; registrado_em: string } | null | undefined {
+  if (valor === undefined) return undefined;
+  const texto = (valor ?? '').trim();
+  if (!texto) return null;
+  return { resumo: texto, registrado_em: new Date().toISOString() };
 }
 
 async function notificarChampions(
@@ -130,23 +184,30 @@ Deno.serve(
 
     try {
       if (input.action === 'listar') {
+        const empresas = await empresasAcessiveis(admin, guard.dados.userId);
         let query = admin
           .from('analises_credito')
-          .select('*')
+          .select('*', { count: 'exact' })
           .order('created_at', { ascending: false })
           .limit(input.limite ?? 100);
+        // Escopo por empresa: as sem empresa (cliente ainda não cadastrado no
+        // Finance) ficam visíveis para qualquer admin/financeiro ativo.
+        query =
+          empresas.length > 0
+            ? query.or(`empresa_id.is.null,empresa_id.in.(${empresas.join(',')})`)
+            : query.is('empresa_id', null);
         const status = input.status ?? 'pendente';
         if (status === 'pendente') query = query.in('status', ['pendente', 'em_analise']);
         else if (status !== 'todos') query = query.eq('status', status);
-        const { data, error } = await query;
+        const { data, error, count } = await query;
         if (error) throw error;
-        return responder(req, 200, { analises: data ?? [] });
+        return responder(req, 200, { analises: data ?? [], total: count ?? data?.length ?? 0 });
       }
 
       const { data: analiseRaw, error: getError } = await admin
         .from('analises_credito')
         .select(
-          'id, referencia_externa, status, cnpj, cliente_id, valor_pedido, dados_cnpja, dados_escavador, dados_consulta_financeira'
+          'id, referencia_externa, status, cnpj, cliente_id, empresa_id, valor_pedido, dados_cnpja, dados_escavador, dados_consulta_financeira, limite_aprovado, parcelas_max, parecer, callback_status'
         )
         .eq('id', input.analise_id)
         .maybeSingle();
@@ -154,23 +215,20 @@ Deno.serve(
       if (!analiseRaw) return responder(req, 404, { error: 'Análise não encontrada' });
       const analise = analiseRaw as Analise;
 
+      const empresas = await empresasAcessiveis(admin, guard.dados.userId);
+      if (analise.empresa_id && !empresas.includes(analise.empresa_id)) {
+        return responder(req, 403, { error: 'empresa_sem_acesso' });
+      }
+
       if (input.action === 'atualizar_dados') {
         if (analise.status === 'aprovado' || analise.status === 'reprovado') {
           return responder(req, 409, { error: 'Análise já decidida' });
         }
         const patch: Record<string, unknown> = { status: 'em_analise' };
-        if (typeof input.escavador === 'string') {
-          patch.dados_escavador = {
-            resumo: input.escavador,
-            registrado_em: new Date().toISOString(),
-          };
-        }
-        if (typeof input.consulta_financeira === 'string') {
-          patch.dados_consulta_financeira = {
-            resumo: input.consulta_financeira,
-            registrado_em: new Date().toISOString(),
-          };
-        }
+        const escavador = patchAnotacao(input.escavador);
+        if (escavador !== undefined) patch.dados_escavador = escavador;
+        const consultaFinanceira = patchAnotacao(input.consulta_financeira);
+        if (consultaFinanceira !== undefined) patch.dados_consulta_financeira = consultaFinanceira;
         const novoCnpj =
           input.cnpj !== undefined && input.cnpj !== null ? normalizarCnpj(input.cnpj) : null;
         if (input.cnpj && !novoCnpj)
@@ -180,29 +238,72 @@ Deno.serve(
           const consulta = await consultarCnpjInterno(admin, novoCnpj);
           if (consulta.ok) {
             patch.dados_cnpja = consulta.dados;
-            patch.alertas = avaliarAlertas(consulta.dados, analise.valor_pedido);
           } else {
             logger.warn('cnpja_falhou', { error_message: consulta.erro });
-            patch.alertas = avaliarAlertas(null, analise.valor_pedido);
+            // Nada de exibir os dados do CNPJ antigo sob o CNPJ corrigido.
+            patch.dados_cnpja = null;
           }
-          if (!analise.cliente_id) {
-            const { data: cli } = await admin
+          patch.alertas = avaliarAlertas(consulta.ok ? consulta.dados : null, analise.valor_pedido);
+
+          // O vínculo antigo pode apontar para o cadastro do CNPJ anterior: a
+          // aprovação gravaria o limite no cliente errado. Refaz o vínculo pelo
+          // CNPJ novo e só desfaz o antigo se ele era mesmo do CNPJ antigo.
+          const clienteNovo = await clientePorDocumento(admin, novoCnpj);
+          if (clienteNovo) {
+            patch.cliente_id = clienteNovo.id;
+            patch.empresa_id = clienteNovo.empresa_id;
+          } else if (analise.cliente_id) {
+            const { data: atual } = await admin
               .from('clientes')
-              .select('id')
-              .eq('cnpj_cpf', novoCnpj)
-              .limit(1)
+              .select('cnpj_cpf')
+              .eq('id', analise.cliente_id)
               .maybeSingle();
-            if (cli?.id) patch.cliente_id = cli.id;
+            if (vinculoDesatualizado(atual?.cnpj_cpf, analise.cnpj, novoCnpj)) {
+              patch.cliente_id = null;
+              patch.empresa_id = null;
+            }
           }
         }
         const { data: atualizada, error: updError } = await admin
           .from('analises_credito')
           .update(patch)
           .eq('id', analise.id)
+          .in('status', ['pendente', 'em_analise'])
+          .select('*')
+          .maybeSingle();
+        if (updError) throw updError;
+        if (!atualizada) return responder(req, 409, { error: 'Análise já decidida' });
+        return responder(req, 200, { analise: atualizada });
+      }
+
+      if (input.action === 'reenviar_callback') {
+        if (analise.status !== 'aprovado' && analise.status !== 'reprovado') {
+          return responder(req, 409, { error: 'Análise ainda não decidida' });
+        }
+        const callback = await notificarChampions(
+          analise,
+          analise.status,
+          analise.limite_aprovado,
+          analise.parcelas_max,
+          analise.parecer
+        );
+        const { data: final, error: cbError } = await admin
+          .from('analises_credito')
+          .update({
+            callback_status: callback.ok ? 'enviado' : 'falhou',
+            callback_erro: callback.ok
+              ? null
+              : (callback.erro ?? 'erro desconhecido').slice(0, 1000),
+            callback_em: new Date().toISOString(),
+          })
+          .eq('id', analise.id)
           .select('*')
           .single();
-        if (updError) throw updError;
-        return responder(req, 200, { analise: atualizada });
+        if (cbError) throw cbError;
+        if (!callback.ok) {
+          return responder(req, 502, { error: 'callback_falhou', callback });
+        }
+        return responder(req, 200, { analise: final, callback });
       }
 
       // decidir
@@ -213,7 +314,7 @@ Deno.serve(
       const parcelas = input.decisao === 'aprovado' ? (input.parcelas_max ?? null) : null;
       const parecer = input.parecer ?? null;
 
-      const { error: decError } = await admin
+      const { data: decidida, error: decError } = await admin
         .from('analises_credito')
         .update({
           status: input.decisao,
@@ -223,14 +324,19 @@ Deno.serve(
           decidido_por: guard.dados.userId,
           decidido_em: new Date().toISOString(),
         })
-        .eq('id', analise.id);
+        .eq('id', analise.id)
+        .in('status', ['pendente', 'em_analise'])
+        .select('*')
+        .maybeSingle();
       if (decError) throw decError;
+      if (!decidida) return responder(req, 409, { error: 'Análise já decidida' });
 
-      if (input.decisao === 'aprovado' && analise.cliente_id && limite !== null) {
+      const clienteVinculado = (decidida as Analise).cliente_id;
+      if (input.decisao === 'aprovado' && clienteVinculado && limite !== null) {
         const { error: limError } = await admin
           .from('clientes')
           .update({ limite_credito: limite })
-          .eq('id', analise.cliente_id);
+          .eq('id', clienteVinculado);
         if (limError) logger.warn('limite_cliente_falhou', { error_message: limError.message });
       }
 
@@ -262,7 +368,7 @@ Deno.serve(
         error_message: message,
       });
       await logger.flush();
-      return responder(req, 500, { error: message });
+      return responder(req, 500, { error: 'Erro ao processar a análise de crédito' });
     }
   })
 );
