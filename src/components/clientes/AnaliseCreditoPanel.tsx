@@ -16,6 +16,7 @@ import { Label } from '@/components/ui/label';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Textarea } from '@/components/ui/textarea';
+import { parseCurrency } from '@/lib/currency';
 import { cn } from '@/lib/utils';
 import {
   useAnalisesCredito,
@@ -29,12 +30,12 @@ const formatBRL = (v: number | null | undefined) =>
 const formatData = (iso: string | null | undefined) =>
   iso ? new Date(iso).toLocaleDateString('pt-BR') : '—';
 
-/** Valor em pt-BR ("1.500,00") ou plano ("1500.5"); null quando vazio/inválido. */
+/** Valor em BRL no formato do Finance ("1.500,00"); null se vazio ou inválido. */
 function parseValorBRL(texto: string): number | null {
-  const t = texto.trim();
-  if (!t) return null;
-  const normalizado = t.includes(',') ? t.replace(/\./g, '').replace(',', '.') : t;
-  const n = Number(normalizado);
+  if (!texto.trim()) return null;
+  // Parser único do sistema: recusa separador ambíguo ("1,500.00") em vez de
+  // gravar um limite mil vezes menor.
+  const n = parseCurrency(texto, 'BRL');
   return Number.isFinite(n) && n > 0 ? n : null;
 }
 
@@ -305,6 +306,8 @@ function DialogoAnalise({
   const [cnpj, setCnpj] = useState<string>(analise.cnpj ?? '');
   const [escavador, setEscavador] = useState<string>(analise.dados_escavador?.resumo ?? '');
   const [consulta, setConsulta] = useState<string>(analise.dados_consulta_financeira?.resumo ?? '');
+  const escavadorOriginal = analise.dados_escavador?.resumo ?? '';
+  const consultaOriginal = analise.dados_consulta_financeira?.resumo ?? '';
 
   // Texto digitado que não vira valor bloqueia a aprovação (ex.: "1.500,00" mal colado).
   const limiteInvalido =
@@ -319,12 +322,21 @@ function DialogoAnalise({
 
   const confirmar = () => {
     if (modo === 'dados') {
-      onAtualizar({
-        analiseId: analise.id,
-        cnpj: cnpj.trim() || null,
-        escavador: escavador.trim() || null,
-        consultaFinanceira: consulta.trim() || null,
-      });
+      // Só envia o campo que o analista mexeu: campo não editado não pode
+      // apagar o que outro analista salvou nesse meio tempo.
+      const payload: {
+        analiseId: string;
+        cnpj?: string | null;
+        escavador?: string | null;
+        consultaFinanceira?: string | null;
+      } = { analiseId: analise.id, cnpj: cnpj.trim() || null };
+      if (escavador.trim() !== escavadorOriginal.trim()) {
+        payload.escavador = escavador.trim() || null;
+      }
+      if (consulta.trim() !== consultaOriginal.trim()) {
+        payload.consultaFinanceira = consulta.trim() || null;
+      }
+      onAtualizar(payload);
       return;
     }
     const parcelasNum = Number(parcelas);
