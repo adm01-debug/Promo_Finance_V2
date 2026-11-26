@@ -164,18 +164,26 @@ Deno.serve(
       analiseId: string,
       callback: { ok: boolean; erro?: string }
     ) => {
-      const { data, error } = await admin
-        .from('analises_credito')
-        .update({
-          callback_status: callback.ok ? 'enviado' : 'falhou',
-          callback_erro: callback.ok ? null : (callback.erro ?? 'erro desconhecido').slice(0, 1000),
-          callback_em: new Date().toISOString(),
-        })
-        .eq('id', analiseId)
+      const patch = {
+        callback_status: callback.ok ? 'enviado' : 'falhou',
+        callback_erro: callback.ok ? null : (callback.erro ?? 'erro desconhecido').slice(0, 1000),
+        callback_em: new Date().toISOString(),
+      };
+      const alvo = admin.from('analises_credito').update(patch).eq('id', analiseId);
+      // Entrega já confirmada não volta para "falhou" por um reenvio que falhou
+      // depois: o Champions já recebeu esta decisão.
+      const { data, error } = await (callback.ok ? alvo : alvo.neq('callback_status', 'enviado'))
         .select('*')
-        .single();
+        .maybeSingle();
       if (error) throw error;
-      return data;
+      if (data) return data;
+      const { data: atual, error: erroAtual } = await admin
+        .from('analises_credito')
+        .select('*')
+        .eq('id', analiseId)
+        .single();
+      if (erroAtual) throw erroAtual;
+      return atual;
     };
 
     try {
