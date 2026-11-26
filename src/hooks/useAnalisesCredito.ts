@@ -155,14 +155,18 @@ export function useAnalisesCredito(filtro: FiltroAnaliseCredito = 'pendente') {
   });
 
   const atualizarDados = useMutation({
-    mutationFn: (input: DadosCreditoInput) =>
-      chamar<RespostaMutacao>({
+    mutationFn: (input: DadosCreditoInput) => {
+      // Campo ausente = "não mexi": só o que veio vira alteração.
+      const corpo: Record<string, unknown> = {
         action: 'atualizar_dados',
         analise_id: input.analiseId,
-        cnpj: input.cnpj ?? null,
-        escavador: input.escavador ?? null,
-        consulta_financeira: input.consultaFinanceira ?? null,
-      }),
+      };
+      if (input.cnpj !== undefined) corpo.cnpj = input.cnpj;
+      if (input.escavador !== undefined) corpo.escavador = input.escavador;
+      if (input.consultaFinanceira !== undefined)
+        corpo.consulta_financeira = input.consultaFinanceira;
+      return chamar<RespostaMutacao>(corpo);
+    },
     onSuccess: () => {
       invalidar();
       toast.success('Dados da análise atualizados');
