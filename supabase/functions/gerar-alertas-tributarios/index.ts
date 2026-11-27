@@ -15,7 +15,12 @@ import { createLogger } from '../_shared/observability.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 
-const SIMPLES_SUBLIMITE = 4_800_000;
+// Sublimite ESTADUAL do Simples Nacional (ICMS/ISS): R$ 3.600.000. Acima dele a
+// empresa continua no Simples federal, mas fica impedida de recolher ICMS/ISS
+// nesse regime. Antes o unico limiar era o teto federal de R$ 4.800.000, entao o
+// aviso chegava depois do estouro do sublimite.
+const SIMPLES_SUBLIMITE = 3_600_000;
+const SIMPLES_TETO_FEDERAL = 4_800_000;
 const SIMPLES_LIMITE_ALERTA = SIMPLES_SUBLIMITE * 0.9;
 const FATOR_R_MIN = 0.28;
 const IRPFM_MENSAL_LIMITE = 50_000;
@@ -120,12 +125,18 @@ export const handler = async (req: Request): Promise<Response> => {
           .reduce((acc, f) => acc + Number(f.receita_bruta || 0), 0);
 
         if (empresa.regime_tributario === 'simples_nacional' && rbt12 >= SIMPLES_LIMITE_ALERTA) {
+          const pctSublimite = (rbt12 / SIMPLES_SUBLIMITE) * 100;
+          const estourouSublimite = rbt12 > SIMPLES_SUBLIMITE;
           novosAlertas.push({
             empresa_id: empresa.id,
             tipo: 'sublimite_simples',
-            titulo: `Sublimite do Simples Nacional próximo (${((rbt12 / SIMPLES_SUBLIMITE) * 100).toFixed(1)}%)`,
-            mensagem: `RBT12 atual de R$ ${rbt12.toLocaleString('pt-BR')} já atingiu ${((rbt12 / SIMPLES_SUBLIMITE) * 100).toFixed(1)}% do sublimite estadual de R$ 4.800.000. Avalie migração para Lucro Presumido antes do estouro.`,
-            prioridade: rbt12 >= SIMPLES_SUBLIMITE * 0.95 ? 'critica' : 'alta',
+            titulo: estourouSublimite
+              ? `Sublimite estadual do Simples Nacional excedido (${pctSublimite.toFixed(1)}%)`
+              : `Sublimite do Simples Nacional próximo (${pctSublimite.toFixed(1)}%)`,
+            mensagem: estourouSublimite
+              ? `RBT12 atual de R$ ${rbt12.toLocaleString('pt-BR')} ultrapassou o sublimite estadual de R$ ${SIMPLES_SUBLIMITE.toLocaleString('pt-BR')}: a empresa continua no Simples federal, mas fica impedida de recolher ICMS/ISS nesse regime. O teto federal de R$ ${SIMPLES_TETO_FEDERAL.toLocaleString('pt-BR')} exclui a empresa do Simples. Avalie a migração para Lucro Presumido.`
+              : `RBT12 atual de R$ ${rbt12.toLocaleString('pt-BR')} já atingiu ${pctSublimite.toFixed(1)}% do sublimite estadual de R$ ${SIMPLES_SUBLIMITE.toLocaleString('pt-BR')} (teto federal: R$ ${SIMPLES_TETO_FEDERAL.toLocaleString('pt-BR')}). Avalie a migração para Lucro Presumido antes do estouro.`,
+            prioridade: estourouSublimite ? 'critica' : 'alta',
             competencia: competenciaAtual,
             acao_url: '/tributario/simulacao-regimes',
             acao_label: 'Simular regimes',
@@ -349,13 +360,14 @@ export const handler = async (req: Request): Promise<Response> => {
 
     // Persiste alertas evitando duplicatas (mesmo tipo+empresa nos últimos 7d)
     let inseridos = 0;
+    let atualizados = 0;
     for (const alerta of novosAlertas) {
       try {
         const { data: existe } = await withRetry(
           () =>
             supabase
               .from('alertas_tributarios')
-              .select('id')
+              .select('id, prioridade')
               .eq('empresa_id', alerta.empresa_id)
               .eq('tipo', alerta.tipo)
               .gte('created_at', new Date(Date.now() - 7 * 86400000).toISOString())
@@ -363,7 +375,28 @@ export const handler = async (req: Request): Promise<Response> => {
           `dedup_${alerta.tipo}`
         );
 
-        if (existe && existe.length > 0) continue;
+        const aberto = existe?.[0] as { id: string; prioridade?: string } | undefined;
+        if (aberto) {
+          // O dedup antigo descartava a versao nova, entao um alerta 'alta' criado
+          // 5 dias antes do vencimento escondia o 'critica' de 2 dias e o usuario
+          // nunca recebia a escalada. Quando a severidade sobe, a linha aberta e
+          // atualizada em vez de ignorada.
+          if (pesoPrioridade(alerta.prioridade) <= pesoPrioridade(aberto.prioridade)) continue;
+          const { error } = await withRetry(
+            () =>
+              supabase
+                .from('alertas_tributarios')
+                .update({
+                  prioridade: alerta.prioridade,
+                  titulo: alerta.titulo,
+                  mensagem: alerta.mensagem,
+                })
+                .eq('id', aberto.id),
+            `escalate_${alerta.tipo}`
+          );
+          if (!error) atualizados++;
+          continue;
+        }
 
         const { error } = await withRetry(
           () => supabase.from('alertas_tributarios').insert(alerta),
@@ -384,6 +417,7 @@ export const handler = async (req: Request): Promise<Response> => {
       empresas_processadas: empresas?.length ?? 0,
       alertas_avaliados: novosAlertas.length,
       alertas_inseridos: inseridos,
+      alertas_atualizados: atualizados,
       duration_ms,
     });
 
@@ -445,7 +479,22 @@ export const handler = async (req: Request): Promise<Response> => {
   }
 };
 
-if (import.meta.main) Deno.serve(withEdgeObservability('gerar-alertas-tributarios', handler));
+if (import.meta.main)
+  /** Ordem de severidade dos alertas (maior = mais grave). */
+  function pesoPrioridade(prioridade: string | undefined): number {
+    switch (prioridade) {
+      case 'critica':
+        return 3;
+      case 'alta':
+        return 2;
+      case 'media':
+        return 1;
+      default:
+        return 0;
+    }
+  }
+
+Deno.serve(withEdgeObservability('gerar-alertas-tributarios', handler));
 
 // ---------------------------------------------------------------------------
 // Lógica RT/RFB extraída como função pura — testável sem banco
