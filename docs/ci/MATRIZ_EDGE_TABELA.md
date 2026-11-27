@@ -6,7 +6,7 @@
 > Não cobre: tabelas acessadas por `.rpc()` (chamada de função, não de tabela), por nome em variável
 > (`from(nome)`) nem por SQL cru. Chamadas `storage.from('bucket')` são bucket de storage, não tabela, e ficam de fora.
 
-**108 edge functions · 113 tabelas citadas · 25 funções sem `.from()` literal.**
+**112 edge functions · 114 tabelas citadas · 29 funções sem `.from()` literal.**
 
 ## Por função
 
@@ -50,7 +50,7 @@
 | `enviar-relatorios-tributarios-agendados` | `empresas`, `relatorios_tributarios_agendados` |
 | `executar-analise-preditiva` | `alertas_preditivos`, `clientes`, `contas_bancarias`, `contas_pagar`, `contas_receber`, `empresas`, `historico_analises_preditivas`, `historico_score_saude`, `metas_financeiras`, `recomendacoes_metas_ia`, `transacoes_bancarias`, `user_empresas` |
 | `executar-fechamento-tributario` | `apuracoes_tributarias`, `contas_bancarias`, `empresas`, `fechamentos_tributarios`, `regime_decision_cache`, `relatorios_tributarios`, `transacoes_bancarias`, `user_roles`, `verificacoes_conformidade` |
-| `executar-regua-cobranca` | `contas_receber`, `execucoes_regua_cobranca`, `regua_cobranca` |
+| `executar-regua-cobranca` | `contas_receber`, `execucoes_regua_cobranca`, `regua_cobranca`, `templates_cobranca` |
 | `executar-relatorios` | `contas_bancarias`, `contas_pagar`, `contas_receber`, `historico_relatorios`, `relatorios_agendados`, `user_empresas` |
 | `expert-agent` | — |
 | `exportar-sped-contribuicoes` | `apuracoes_tributarias`, `empresas`, `user_empresas`, `user_roles` |
@@ -109,6 +109,10 @@
 | `sso-logout` | `audit_logs`, `sso_login_attempts`, `sso_providers` |
 | `sso-test-login` | `sso_providers`, `sso_role_mappings`, `user_roles` |
 | `sso-validate-config` | — |
+| `sync-aliquota-referencia` | — |
+| `sync-catalogo-cclasstrib` | — |
+| `sync-catalogo-ncm-nbs` | — |
+| `sync-fundamentacao-legal` | — |
 | `sync-profile-to-bitrix` | `audit_logs`, `bitrix_oauth_tokens`, `profiles` |
 | `upload-anexo` | `anexos_financeiros`, `user_empresas` |
 | `validar-token-contador` | `convites_contador`, `empresas` |
@@ -228,6 +232,7 @@
 | `sso_role_mappings` | `scim-server`, `sso-callback`, `sso-test-login` |
 | `sso_user_groups` | `sso-callback` |
 | `tax_audit_trail` | `decidir-regime` |
+| `templates_cobranca` | `executar-regua-cobranca` |
 | `transacoes_bancarias` | `analise-preditiva`, `calcular-health-score-operacional`, `detectar-anomalias-financeiras`, `executar-analise-preditiva`, `executar-fechamento-tributario`, `open-finance` |
 | `user_digest_preferences` | `enviar-digest-conformidade` |
 | `user_empresas` | `api-keys-manage`, `asaas-proxy`, `bitrix24-sync`, `calcular-health-score-operacional`, `comparar-benchmark-setorial`, `contabilizar-evento`, `convidar-contador`, `enviar-bitrix24-tributario`, `executar-analise-preditiva`, `executar-relatorios`, `exportar-sped-contribuicoes`, `external-data`, `gerar-dre-tributaria`, `gerar-heatmap-tributario`, `gerar-pacote-evidencias`, `gerar-pdf-tributario`, `gerar-relatorio-anual`, `gerar-sped-ecd`, `gerar-sped-ecf`, `prever-carga-tributaria`, `scim-server`, `sefaz-manifestar`, `sso-callback`, `upload-anexo`, `verificar-conformidade-fiscal`, `whatsapp-ia-proativo` |
