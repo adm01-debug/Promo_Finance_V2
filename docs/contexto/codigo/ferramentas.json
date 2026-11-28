@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2489)",
+   "TypeScript (2490)",
    "SQL (1164)",
-   "Markdown (232)",
+   "Markdown (233)",
    "JavaScript (77)",
    "Python (46)",
    "JSON (45)",
@@ -1280,7 +1280,7 @@
   },
   {
    "pasta": "docs/auditoria",
-   "arquivos_md": 2
+   "arquivos_md": 3
   },
   {
    "pasta": "docs/auditoria-financeira-20260910",

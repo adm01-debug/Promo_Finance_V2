@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "791c714b22b22995e1a9c052ce5a52eadce47670",
+  "sha": "7ffee39ddf81f74efbfedc0f8e785ea6df2b6038",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-11-28 23:02 UTC",
-  "files_total": 4198,
-  "code_files": 3775,
-  "code_lines": 545329
+  "generated_at": "2026-11-28 23:18 UTC",
+  "files_total": 4200,
+  "code_files": 3776,
+  "code_lines": 544935
  },
  "version": "1.3.2",
- "facts_hash": "187de85d094bd783",
+ "facts_hash": "7ea207d212bc316f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -342,7 +342,7 @@
   "languages": {
    ".ts": 1344,
    ".sql": 1164,
-   ".tsx": 1145,
+   ".tsx": 1146,
    ".mjs": 68,
    ".py": 46,
    ".js": 8,
@@ -61383,72 +61383,6 @@
   "pages": [
    {
     "path": "",
-    "file": "src/pages/AdminEdgeHealth.tsx",
-    "component": "AdminEdgeHealth",
-    "tables_transitive": [
-     "frontend_error_logs",
-     "frontend_performance_logs"
-    ],
-    "invokes_transitive": [],
-    "rpc_transitive": [],
-    "deps_count": 13
-   },
-   {
-    "path": "",
-    "file": "src/pages/AdminSystemHealth.tsx",
-    "component": "AdminSystemHealth",
-    "tables_transitive": [
-     "anomalia_detection_runs",
-     "anomalia_toast_eventos",
-     "anomalias_detectadas",
-     "audit_logs",
-     "centros_custo",
-     "contas_pagar",
-     "frontend_error_logs",
-     "frontend_performance_logs",
-     "movimentacoes",
-     "profiles",
-     "push_subscriptions",
-     "resumos_executivos_semanais",
-     "saved_filter_subscriptions",
-     "saved_filters",
-     "transacoes_bancarias",
-     "user_anomalia_preferences",
-     "user_empresas"
-    ],
-    "invokes_transitive": [
-     "detectar-anomalias-financeiras",
-     "gerar-resumo-executivo-semanal"
-    ],
-    "rpc_transitive": [
-     "duplicate_saved_filter",
-     "get_cron_jobs",
-     "get_cron_run_history",
-     "log_audit"
-    ],
-    "deps_count": 107
-   },
-   {
-    "path": "",
-    "file": "src/pages/Alertas.tsx",
-    "component": "Alertas",
-    "tables_transitive": [
-     "alertas",
-     "contas_pagar",
-     "contas_receber",
-     "empresas",
-     "frontend_error_logs",
-     "frontend_performance_logs",
-     "user_empresas"
-    ],
-    "invokes_transitive": [],
-    "rpc_transitive": [
-     "registrar_auditoria_config"
-    ],
-    "deps_count": 29
-   },
-   {
-    "path": "",
     "file": "src/pages/Asaas.parts.tsx",
     "component": "Asaas.parts",
     "tables_transitive": [
@@ -61473,25 +61407,10 @@
     "path": "",
     "file": "src/pages/AssinaturaDigital.tsx",
     "component": "AssinaturaDigital",
-    "tables_transitive": [
-     "alertas",
-     "anomalia_toast_eventos",
-     "anomalias_detectadas",
-     "centros_custo",
-     "contas_pagar",
-     "contas_receber",
-     "empresas",
-     "frontend_error_logs",
-     "frontend_performance_logs",
-     "historico_cobranca_whatsapp",
-     "solicitacoes_aprovacao",
-     "user_empresas"
-    ],
+    "tables_transitive": [],
     "invokes_transitive": [],
-    "rpc_transitive": [
-     "registrar_auditoria_config"
-    ],
-    "deps_count": 82
+    "rpc_transitive": [],
+    "deps_count": 8
    },
    {
     "path": "",
@@ -61548,63 +61467,36 @@
    },
    {
     "path": "",
-    "file": "src/pages/Bitrix24.tsx",
-    "component": "Bitrix24",
-    "tables_transitive": [
-     "bitrix_field_mappings",
-     "bitrix_sync_logs",
-     "clientes",
-     "contas_receber",
-     "frontend_error_logs",
-     "frontend_performance_logs"
-    ],
-    "invokes_transitive": [],
-    "rpc_transitive": [],
-    "deps_count": 30
-   },
-   {
-    "path": "",
     "file": "src/pages/Bling.tsx",
     "component": "Bling",
     "tables_transitive": [
-     "alertas",
      "aliquotas_interestaduais",
      "aliquotas_iss_municipal",
-     "anomalia_toast_eventos",
-     "anomalias_detectadas",
      "bling_sync_logs",
      "bling_webhook_events",
      "catalogo_cclasstrib",
      "catalogo_fundamentacao",
      "catalogo_ncm",
-     "centros_custo",
      "cnaes",
-     "contas_pagar",
-     "contas_receber",
-     "empresas",
      "faixas_simples_nacional",
      "frontend_error_logs",
      "frontend_performance_logs",
-     "historico_cobranca_whatsapp",
      "itens_lista_iss",
      "ncms",
      "notas_fiscais",
      "produto_cclasstrib_padrao",
      "protocolos_st_ncms",
      "protocolos_st_ufs",
-     "solicitacoes_aprovacao",
-     "ufs",
-     "user_empresas"
+     "ufs"
     ],
     "invokes_transitive": [
      "bling-proxy",
      "guardar-xml-nfe-autorizada"
     ],
     "rpc_transitive": [
-     "cancelar_nfe_estornar_xml_destacado",
-     "registrar_auditoria_config"
+     "cancelar_nfe_estornar_xml_destacado"
     ],
-    "deps_count": 124
+    "deps_count": 59
    },
    {
     "path": "",
@@ -61644,44 +61536,17 @@
    },
    {
     "path": "",
-    "file": "src/pages/CentroPrivacidadeLGPD.tsx",
-    "component": "CentroPrivacidadeLGPD",
-    "tables_transitive": [
-     "frontend_error_logs",
-     "frontend_performance_logs",
-     "solicitacoes_lgpd"
-    ],
-    "invokes_transitive": [
-     "processar-solicitacao-lgpd"
-    ],
-    "rpc_transitive": [],
-    "deps_count": 17
-   },
-   {
-    "path": "",
     "file": "src/pages/ComprovanteOCR.tsx",
     "component": "ComprovanteOCR",
     "tables_transitive": [
-     "alertas",
-     "anomalia_toast_eventos",
-     "anomalias_detectadas",
-     "centros_custo",
-     "contas_pagar",
-     "contas_receber",
-     "empresas",
      "frontend_error_logs",
-     "frontend_performance_logs",
-     "historico_cobranca_whatsapp",
-     "solicitacoes_aprovacao",
-     "user_empresas"
+     "frontend_performance_logs"
     ],
     "invokes_transitive": [
      "analyze-document"
     ],
-    "rpc_transitive": [
-     "registrar_auditoria_config"
-    ],
-    "deps_count": 84
+    "rpc_transitive": [],
+    "deps_count": 15
    },
    {
     "path": "",
@@ -61821,50 +61686,6 @@
    },
    {
     "path": "",
-    "file": "src/pages/Configuracoes.tsx",
-    "component": "Configuracoes",
-    "tables_transitive": [
-     "allowed_ips",
-     "configuracoes_duplicidade",
-     "contas_bancarias",
-     "contratos",
-     "empresas",
-     "execucoes_cobranca",
-     "fila_cobrancas",
-     "frontend_error_logs",
-     "frontend_performance_logs",
-     "login_attempts",
-     "open_finance_consents",
-     "profiles",
-     "push_subscriptions",
-     "regras_conciliacao",
-     "regua_cobranca",
-     "security_settings",
-     "templates_cobranca",
-     "user_empresas",
-     "user_preferences",
-     "webauthn_credentials"
-    ],
-    "invokes_transitive": [
-     "analyze-document",
-     "get-vapid-key",
-     "open-finance",
-     "processar-fila-cobrancas",
-     "send-push-notification",
-     "whatsapp-ia-proativo"
-    ],
-    "rpc_transitive": [
-     "confirmar_envio_cobranca",
-     "delete_cron_job",
-     "get_cron_run_history",
-     "processar_regua_cobranca",
-     "registrar_auditoria_config",
-     "toggle_cron_job"
-    ],
-    "deps_count": 69
-   },
-   {
-    "path": "",
     "file": "src/pages/ContabilidadeHome.tsx",
     "component": "ContabilidadeHome",
     "tables_transitive": [],
@@ -61964,37 +61785,6 @@
    },
    {
     "path": "",
-    "file": "src/pages/Empresas.tsx",
-    "component": "Empresas",
-    "tables_transitive": [
-     "aliquotas_interestaduais",
-     "aliquotas_iss_municipal",
-     "boletos",
-     "centros_custo",
-     "clientes",
-     "cnaes",
-     "contas_pagar",
-     "contas_receber",
-     "divergencias_conciliacao",
-     "empresas",
-     "faixas_simples_nacional",
-     "fornecedores",
-     "frontend_error_logs",
-     "frontend_performance_logs",
-     "itens_lista_iss",
-     "ncms",
-     "protocolos_st_ncms",
-     "protocolos_st_ufs",
-     "ufs",
-     "vw_contas_pagar_painel",
-     "vw_contas_receber_painel"
-    ],
-    "invokes_transitive": [],
-    "rpc_transitive": [],
-    "deps_count": 68
-   },
-   {
-    "path": "",
     "file": "src/pages/EmpresasConteudo.tsx",
     "component": "EmpresasConteudo",
     "tables_transitive": [
@@ -62021,61 +61811,41 @@
     "component": "InteligenciaOperacional",
     "tables_transitive": [
      "acoes_recomendadas",
-     "alertas",
-     "anomalia_toast_eventos",
-     "anomalias_detectadas",
-     "centros_custo",
-     "contas_pagar",
-     "contas_receber",
-     "empresas",
      "frontend_error_logs",
      "frontend_performance_logs",
      "health_scores_operacionais",
-     "historico_cobranca_whatsapp",
      "historico_score_saude",
      "kpis_operacionais",
      "metas_financeiras",
      "planos_acao",
-     "recomendacoes_metas_ia",
-     "solicitacoes_aprovacao",
-     "user_empresas"
+     "recomendacoes_metas_ia"
     ],
     "invokes_transitive": [
      "calcular-health-score-operacional",
      "gerar-acoes-recomendadas",
      "send-push-notification"
     ],
-    "rpc_transitive": [
-     "registrar_auditoria_config"
-    ],
-    "deps_count": 96
+    "rpc_transitive": [],
+    "deps_count": 31
    },
    {
     "path": "",
     "file": "src/pages/MetasFinanceiras.tsx",
     "component": "MetasFinanceiras",
     "tables_transitive": [
-     "alertas",
-     "anomalia_toast_eventos",
-     "anomalias_detectadas",
-     "centros_custo",
-     "contas_pagar",
-     "contas_receber",
      "empresas",
      "frontend_error_logs",
      "frontend_performance_logs",
-     "historico_cobranca_whatsapp",
      "historico_score_saude",
      "metas_financeiras",
      "recomendacoes_metas_ia",
-     "solicitacoes_aprovacao",
      "user_empresas"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
      "registrar_auditoria_config"
     ],
-    "deps_count": 96
+    "deps_count": 36
    },
    {
     "path": "",
@@ -62125,103 +61895,16 @@
    },
    {
     "path": "",
-    "file": "src/pages/PagamentosRecorrentes.tsx",
-    "component": "PagamentosRecorrentes",
-    "tables_transitive": [
-     "centros_custo",
-     "empresas",
-     "frontend_error_logs",
-     "frontend_performance_logs",
-     "pagamentos_recorrentes"
-    ],
-    "invokes_transitive": [],
-    "rpc_transitive": [
-     "gerar_contas_recorrentes"
-    ],
-    "deps_count": 33
-   },
-   {
-    "path": "",
-    "file": "src/pages/Relatorios.tsx",
-    "component": "Relatorios",
-    "tables_transitive": [
-     "boletos",
-     "centros_custo",
-     "clientes",
-     "contas_pagar",
-     "contas_receber",
-     "divergencias_conciliacao",
-     "empresas",
-     "fornecedores",
-     "frontend_error_logs",
-     "frontend_performance_logs",
-     "historico_relatorios",
-     "relatorios_agendados",
-     "resumos_executivos_semanais",
-     "user_empresas",
-     "vw_contas_pagar_painel",
-     "vw_contas_receber_painel"
-    ],
-    "invokes_transitive": [
-     "executar-relatorios",
-     "insights-relatorio"
-    ],
-    "rpc_transitive": [
-     "registrar_auditoria_config"
-    ],
-    "deps_count": 90
-   },
-   {
-    "path": "",
-    "file": "src/pages/Seguranca.tsx",
-    "component": "Seguranca",
-    "tables_transitive": [
-     "allowed_countries",
-     "allowed_ips",
-     "blocked_ips",
-     "dispositivos_conhecidos",
-     "frontend_error_logs",
-     "frontend_performance_logs",
-     "login_attempts",
-     "new_device_alerts",
-     "permissions",
-     "profiles",
-     "rate_limit_logs",
-     "role_permissions",
-     "security_alerts",
-     "security_settings",
-     "user_sessions"
-    ],
-    "invokes_transitive": [
-     "send-device-alert",
-     "send-push-notification"
-    ],
-    "rpc_transitive": [],
-    "deps_count": 45
-   },
-   {
-    "path": "",
     "file": "src/pages/SimuladorAntecipacao.tsx",
     "component": "SimuladorAntecipacao",
     "tables_transitive": [
-     "alertas",
-     "anomalia_toast_eventos",
-     "anomalias_detectadas",
-     "centros_custo",
-     "contas_pagar",
      "contas_receber",
-     "empresas",
      "frontend_error_logs",
-     "frontend_performance_logs",
-     "historico_cobranca_whatsapp",
-     "solicitacoes_aprovacao",
-     "user_empresas"
+     "frontend_performance_logs"
     ],
     "invokes_transitive": [],
-    "rpc_transitive": [
-     "registrar_auditoria_config"
-    ],
-    "deps_count": 89
+    "rpc_transitive": [],
+    "deps_count": 21
    },
    {
     "path": "",
@@ -62247,12 +61930,9 @@
     "component": "Index",
     "tables_transitive": [
      "acoes_recomendadas",
-     "alertas",
      "alertas_preditivos",
      "aliquotas_interestaduais",
      "aliquotas_iss_municipal",
-     "anomalia_toast_eventos",
-     "anomalias_detectadas",
      "asaas_customers",
      "bloqueios_duplicidade",
      "boletos",
@@ -62269,7 +61949,6 @@
      "fornecedores",
      "frontend_error_logs",
      "frontend_performance_logs",
-     "historico_cobranca_whatsapp",
      "historico_cobrancas_boletos",
      "historico_score_saude",
      "itens_lista_iss",
@@ -62298,96 +61977,134 @@
      "totais_contas_pagar",
      "totais_contas_receber"
     ],
-    "deps_count": 186
+    "deps_count": 126
+   },
+   {
+    "path": "/admin/edge-health",
+    "file": "src/pages/AdminEdgeHealth.tsx",
+    "component": "AdminEdgeHealth",
+    "tables_transitive": [
+     "frontend_error_logs",
+     "frontend_performance_logs"
+    ],
+    "invokes_transitive": [],
+    "rpc_transitive": [],
+    "deps_count": 13
+   },
+   {
+    "path": "/admin/system-health",
+    "file": "src/pages/AdminSystemHealth.tsx",
+    "component": "AdminSystemHealth",
+    "tables_transitive": [
+     "anomalia_detection_runs",
+     "anomalia_toast_eventos",
+     "anomalias_detectadas",
+     "audit_logs",
+     "centros_custo",
+     "contas_pagar",
+     "frontend_error_logs",
+     "frontend_performance_logs",
+     "movimentacoes",
+     "profiles",
+     "push_subscriptions",
+     "resumos_executivos_semanais",
+     "saved_filter_subscriptions",
+     "saved_filters",
+     "transacoes_bancarias",
+     "user_anomalia_preferences",
+     "user_empresas"
+    ],
+    "invokes_transitive": [
+     "detectar-anomalias-financeiras",
+     "gerar-resumo-executivo-semanal"
+    ],
+    "rpc_transitive": [
+     "duplicate_saved_filter",
+     "get_cron_jobs",
+     "get_cron_run_history",
+     "log_audit"
+    ],
+    "deps_count": 107
    },
    {
     "path": "/admin/telemetria",
     "file": "src/pages/AdminTelemetria.tsx",
     "component": "AdminTelemetria",
     "tables_transitive": [
-     "alertas",
-     "anomalia_toast_eventos",
-     "anomalias_detectadas",
      "catalogo_aliquota_referencia",
      "catalogo_cclasstrib",
      "catalogo_fundamentacao",
      "catalogo_nbs",
      "catalogo_ncm",
-     "centros_custo",
-     "contas_pagar",
-     "contas_receber",
      "edge_function_logs",
-     "empresas",
      "frontend_error_logs",
-     "frontend_performance_logs",
-     "historico_cobranca_whatsapp",
-     "solicitacoes_aprovacao",
-     "user_empresas"
+     "frontend_performance_logs"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
      "get_catalogos_tributarios_history",
-     "registrar_auditoria_config",
      "resolve_integrity_alert"
     ],
-    "deps_count": 123
+    "deps_count": 57
+   },
+   {
+    "path": "/alertas",
+    "file": "src/pages/Alertas.tsx",
+    "component": "Alertas",
+    "tables_transitive": [
+     "alertas",
+     "contas_pagar",
+     "contas_receber",
+     "empresas",
+     "frontend_error_logs",
+     "frontend_performance_logs",
+     "user_empresas"
+    ],
+    "invokes_transitive": [],
+    "rpc_transitive": [
+     "registrar_auditoria_config"
+    ],
+    "deps_count": 29
    },
    {
     "path": "/aprovacoes",
     "file": "src/pages/Aprovacoes.tsx",
     "component": "Aprovacoes",
     "tables_transitive": [
-     "alertas",
-     "anomalia_toast_eventos",
-     "anomalias_detectadas",
      "aprovacao_comentarios",
-     "centros_custo",
      "configuracoes_aprovacao",
      "contas_pagar",
-     "contas_receber",
-     "empresas",
      "fluxos_aprovacao_niveis",
      "frontend_error_logs",
      "frontend_performance_logs",
-     "historico_cobranca_whatsapp",
      "password_reset_requests",
-     "solicitacoes_aprovacao",
-     "user_empresas"
+     "solicitacoes_aprovacao"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
-     "aprovar_solicitacao_pagamento",
-     "registrar_auditoria_config"
+     "aprovar_solicitacao_pagamento"
     ],
-    "deps_count": 101
+    "deps_count": 39
    },
    {
     "path": "/asaas",
     "file": "src/pages/Asaas.tsx",
     "component": "Asaas",
     "tables_transitive": [
-     "alertas",
-     "anomalia_toast_eventos",
-     "anomalias_detectadas",
      "asaas_config",
      "asaas_customers",
      "asaas_payments",
      "asaas_reconciliation_suggestions",
      "asaas_transfers",
      "boletos",
-     "centros_custo",
      "conciliacoes",
-     "contas_pagar",
      "contas_receber",
      "empresas",
      "extrato_bancario",
      "frontend_error_logs",
      "frontend_performance_logs",
      "historico_analises_preditivas",
-     "historico_cobranca_whatsapp",
      "historico_cobrancas_boletos",
-     "solicitacoes_aprovacao",
-     "user_empresas",
      "vw_webhooks_recentes",
      "webhooks_log"
     ],
@@ -62395,35 +62112,21 @@
      "asaas-proxy",
      "gerar-resumo-financeiro-diario"
     ],
-    "rpc_transitive": [
-     "registrar_auditoria_config"
-    ],
-    "deps_count": 141
+    "rpc_transitive": [],
+    "deps_count": 78
    },
    {
     "path": "/audit-logs",
     "file": "src/pages/AuditLogs.tsx",
     "component": "AuditLogs",
     "tables_transitive": [
-     "alertas",
-     "anomalia_toast_eventos",
-     "anomalias_detectadas",
-     "centros_custo",
-     "contas_pagar",
-     "contas_receber",
-     "empresas",
      "frontend_error_logs",
      "frontend_performance_logs",
-     "historico_cobranca_whatsapp",
-     "solicitacoes_aprovacao",
-     "user_active_filters",
-     "user_empresas"
+     "user_active_filters"
     ],
     "invokes_transitive": [],
-    "rpc_transitive": [
-     "registrar_auditoria_config"
-    ],
-    "deps_count": 118
+    "rpc_transitive": [],
+    "deps_count": 55
    },
    {
     "path": "/auth",
@@ -62459,9 +62162,6 @@
     "file": "src/pages/BenchmarkingSetorial.tsx",
     "component": "BenchmarkingSetorial",
     "tables_transitive": [
-     "alertas",
-     "anomalia_toast_eventos",
-     "anomalias_detectadas",
      "boletos",
      "centros_custo",
      "clientes",
@@ -62472,27 +62172,19 @@
      "fornecedores",
      "frontend_error_logs",
      "frontend_performance_logs",
-     "historico_cobranca_whatsapp",
-     "solicitacoes_aprovacao",
-     "user_empresas",
      "vw_contas_pagar_painel",
      "vw_contas_receber_painel"
     ],
     "invokes_transitive": [],
-    "rpc_transitive": [
-     "registrar_auditoria_config"
-    ],
-    "deps_count": 107
+    "rpc_transitive": [],
+    "deps_count": 39
    },
    {
     "path": "/bi",
     "file": "src/pages/BI.tsx",
     "component": "BI",
     "tables_transitive": [
-     "alertas",
      "alertas_preditivos",
-     "anomalia_toast_eventos",
-     "anomalias_detectadas",
      "boletos",
      "centros_custo",
      "clientes",
@@ -62506,9 +62198,6 @@
      "frontend_error_logs",
      "frontend_performance_logs",
      "historico_analises_preditivas",
-     "historico_cobranca_whatsapp",
-     "solicitacoes_aprovacao",
-     "user_empresas",
      "vendedores",
      "vw_contas_pagar_painel",
      "vw_contas_receber_painel",
@@ -62516,100 +62205,83 @@
      "webhooks_log"
     ],
     "invokes_transitive": [],
-    "rpc_transitive": [
-     "registrar_auditoria_config"
+    "rpc_transitive": [],
+    "deps_count": 59
+   },
+   {
+    "path": "/bitrix24",
+    "file": "src/pages/Bitrix24.tsx",
+    "component": "Bitrix24",
+    "tables_transitive": [
+     "bitrix_field_mappings",
+     "bitrix_sync_logs",
+     "clientes",
+     "contas_receber",
+     "frontend_error_logs",
+     "frontend_performance_logs"
     ],
-    "deps_count": 123
+    "invokes_transitive": [],
+    "rpc_transitive": [],
+    "deps_count": 30
    },
    {
     "path": "/boletos",
     "file": "src/pages/Boletos.tsx",
     "component": "Boletos",
     "tables_transitive": [
-     "alertas",
-     "anomalia_toast_eventos",
-     "anomalias_detectadas",
      "asaas_customers",
      "boletos",
-     "centros_custo",
      "contas_bancarias",
      "contas_pagar",
      "contas_receber",
      "empresas",
      "frontend_error_logs",
      "frontend_performance_logs",
-     "historico_cobranca_whatsapp",
-     "historico_cobrancas_boletos",
-     "solicitacoes_aprovacao",
-     "user_empresas"
+     "historico_cobrancas_boletos"
     ],
     "invokes_transitive": [
      "asaas-proxy",
      "bitrix24-sync"
     ],
-    "rpc_transitive": [
-     "registrar_auditoria_config"
-    ],
-    "deps_count": 105
+    "rpc_transitive": [],
+    "deps_count": 40
    },
    {
     "path": "/categorias",
     "file": "src/pages/Categorias.tsx",
     "component": "Categorias",
     "tables_transitive": [
-     "alertas",
-     "anomalia_toast_eventos",
-     "anomalias_detectadas",
      "categorias",
-     "centros_custo",
-     "contas_pagar",
-     "contas_receber",
      "empresas",
      "frontend_error_logs",
      "frontend_performance_logs",
-     "historico_cobranca_whatsapp",
-     "solicitacoes_aprovacao",
      "user_empresas"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
      "registrar_auditoria_config"
     ],
-    "deps_count": 106
+    "deps_count": 47
    },
    {
     "path": "/centro-custos",
     "file": "src/pages/CentroCustos.tsx",
     "component": "CentroCustos",
     "tables_transitive": [
-     "alertas",
-     "anomalia_toast_eventos",
-     "anomalias_detectadas",
      "auditoria_financeira",
      "centros_custo",
-     "contas_pagar",
-     "contas_receber",
-     "empresas",
      "frontend_error_logs",
-     "frontend_performance_logs",
-     "historico_cobranca_whatsapp",
-     "solicitacoes_aprovacao",
-     "user_empresas"
+     "frontend_performance_logs"
     ],
     "invokes_transitive": [],
-    "rpc_transitive": [
-     "registrar_auditoria_config"
-    ],
-    "deps_count": 100
+    "rpc_transitive": [],
+    "deps_count": 38
    },
    {
     "path": "/clientes",
     "file": "src/pages/Clientes.tsx",
     "component": "Clientes",
     "tables_transitive": [
-     "alertas",
-     "anomalia_toast_eventos",
-     "anomalias_detectadas",
      "boletos",
      "centros_custo",
      "contas_bancarias",
@@ -62620,8 +62292,6 @@
      "fornecedores",
      "frontend_error_logs",
      "frontend_performance_logs",
-     "historico_cobranca_whatsapp",
-     "solicitacoes_aprovacao",
      "user_active_filters",
      "user_empresas",
      "vw_contas_pagar_painel",
@@ -62631,7 +62301,7 @@
     "rpc_transitive": [
      "registrar_auditoria_config"
     ],
-    "deps_count": 146
+    "deps_count": 92
    },
    {
     "path": "/cobrancas",
@@ -62639,11 +62309,7 @@
     "component": "Cobrancas",
     "tables_transitive": [
      "acordos_parcelamento",
-     "alertas",
      "alertas_preditivos",
-     "anomalia_toast_eventos",
-     "anomalias_detectadas",
-     "centros_custo",
      "clientes",
      "contas_pagar",
      "contas_receber",
@@ -62658,7 +62324,6 @@
      "protestos",
      "regua_cobranca",
      "regua_cobranca_status",
-     "solicitacoes_aprovacao",
      "templates_cobranca",
      "user_empresas",
      "vendedores",
@@ -62682,16 +62347,13 @@
      "processar_regua_cobranca",
      "registrar_auditoria_config"
     ],
-    "deps_count": 136
+    "deps_count": 76
    },
    {
     "path": "/compras",
     "file": "src/pages/Compras.tsx",
     "component": "Compras",
     "tables_transitive": [
-     "alertas",
-     "anomalia_toast_eventos",
-     "anomalias_detectadas",
      "boletos",
      "centros_custo",
      "clientes",
@@ -62702,18 +62364,13 @@
      "fornecedores",
      "frontend_error_logs",
      "frontend_performance_logs",
-     "historico_cobranca_whatsapp",
      "itens_pedido_compra",
-     "solicitacoes_aprovacao",
-     "user_empresas",
      "vw_contas_pagar_painel",
      "vw_contas_receber_painel"
     ],
     "invokes_transitive": [],
-    "rpc_transitive": [
-     "registrar_auditoria_config"
-    ],
-    "deps_count": 100
+    "rpc_transitive": [],
+    "deps_count": 35
    },
    {
     "path": "/conciliacao",
@@ -62721,8 +62378,6 @@
     "component": "Conciliacao",
     "tables_transitive": [
      "alertas",
-     "anomalia_toast_eventos",
-     "anomalias_detectadas",
      "boletos",
      "centros_custo",
      "clientes",
@@ -62740,14 +62395,12 @@
      "frontend_performance_logs",
      "historico_analises_preditivas",
      "historico_cobranca",
-     "historico_cobranca_whatsapp",
      "historico_conciliacao_ia",
      "logs_conciliacao_retroativa",
      "profiles",
      "regras_conciliacao",
      "saved_filter_subscriptions",
      "saved_filters",
-     "solicitacoes_aprovacao",
      "transacoes_bancarias",
      "user_empresas",
      "vw_contas_pagar_painel",
@@ -62765,16 +62418,72 @@
      "log_audit",
      "registrar_auditoria_config"
     ],
-    "deps_count": 211
+    "deps_count": 157
+   },
+   {
+    "path": "/configuracoes",
+    "file": "src/pages/Configuracoes.tsx",
+    "component": "Configuracoes",
+    "tables_transitive": [
+     "allowed_ips",
+     "configuracoes_duplicidade",
+     "contas_bancarias",
+     "contratos",
+     "empresas",
+     "execucoes_cobranca",
+     "fila_cobrancas",
+     "frontend_error_logs",
+     "frontend_performance_logs",
+     "login_attempts",
+     "open_finance_consents",
+     "profiles",
+     "push_subscriptions",
+     "regras_conciliacao",
+     "regua_cobranca",
+     "security_settings",
+     "templates_cobranca",
+     "user_empresas",
+     "user_preferences",
+     "webauthn_credentials"
+    ],
+    "invokes_transitive": [
+     "analyze-document",
+     "get-vapid-key",
+     "open-finance",
+     "processar-fila-cobrancas",
+     "send-push-notification",
+     "whatsapp-ia-proativo"
+    ],
+    "rpc_transitive": [
+     "confirmar_envio_cobranca",
+     "delete_cron_job",
+     "get_cron_run_history",
+     "processar_regua_cobranca",
+     "registrar_auditoria_config",
+     "toggle_cron_job"
+    ],
+    "deps_count": 69
+   },
+   {
+    "path": "/configuracoes/privacidade",
+    "file": "src/pages/CentroPrivacidadeLGPD.tsx",
+    "component": "CentroPrivacidadeLGPD",
+    "tables_transitive": [
+     "frontend_error_logs",
+     "frontend_performance_logs",
+     "solicitacoes_lgpd"
+    ],
+    "invokes_transitive": [
+     "processar-solicitacao-lgpd"
+    ],
+    "rpc_transitive": [],
+    "deps_count": 17
    },
    {
     "path": "/contabilidade",
     "file": "src/pages/Contabilidade.tsx",
     "component": "Contabilidade",
     "tables_transitive": [
-     "alertas",
-     "anomalia_toast_eventos",
-     "anomalias_detectadas",
      "audit_logs",
      "auditoria_financeira",
      "boletos",
@@ -62791,18 +62500,15 @@
      "fornecedores",
      "frontend_error_logs",
      "frontend_performance_logs",
-     "historico_cobranca_whatsapp",
      "lancamentos_contabeis",
      "notas_fiscais",
      "partidas_contabeis",
      "plano_contas",
      "regras_contabilizacao_automatica",
-     "solicitacoes_aprovacao",
      "sped_contabil_arquivos",
      "user_action_audit",
      "user_active_filters",
      "user_demonstrativo_preferences",
-     "user_empresas",
      "user_filter_presets",
      "vw_contas_pagar_painel",
      "vw_contas_receber_painel"
@@ -62815,10 +62521,9 @@
     "rpc_transitive": [
      "fn_balancete",
      "fn_indices_contabeis",
-     "log_audit",
-     "registrar_auditoria_config"
+     "log_audit"
     ],
-    "deps_count": 300
+    "deps_count": 239
    },
    {
     "path": "/contador/:token",
@@ -62837,9 +62542,6 @@
     "file": "src/pages/ContasBancarias.tsx",
     "component": "ContasBancarias",
     "tables_transitive": [
-     "alertas",
-     "anomalia_toast_eventos",
-     "anomalias_detectadas",
      "boletos",
      "centros_custo",
      "clientes",
@@ -62850,31 +62552,23 @@
      "fornecedores",
      "frontend_error_logs",
      "frontend_performance_logs",
-     "historico_cobranca_whatsapp",
      "movimentacoes",
      "plano_contas",
      "regras_conciliacao",
-     "solicitacoes_aprovacao",
      "transferencias",
-     "user_empresas",
      "vw_contas_pagar_painel",
      "vw_contas_receber_painel"
     ],
     "invokes_transitive": [],
-    "rpc_transitive": [
-     "registrar_auditoria_config"
-    ],
-    "deps_count": 127
+    "rpc_transitive": [],
+    "deps_count": 67
    },
    {
     "path": "/contas-pagar",
     "file": "src/pages/ContasPagar.tsx",
     "component": "ContasPagar",
     "tables_transitive": [
-     "alertas",
      "anexos_financeiros",
-     "anomalia_toast_eventos",
-     "anomalias_detectadas",
      "aprovacao_comentarios",
      "audit_logs",
      "boletos",
@@ -62891,7 +62585,6 @@
      "fornecedores",
      "frontend_error_logs",
      "frontend_performance_logs",
-     "historico_cobranca_whatsapp",
      "profiles",
      "solicitacoes_aprovacao",
      "user_active_filters",
@@ -62908,32 +62601,24 @@
      "aprovar_solicitacao_pagamento",
      "registrar_auditoria_config"
     ],
-    "deps_count": 191
+    "deps_count": 137
    },
    {
     "path": "/contas-pagar/bloqueios",
     "file": "src/pages/BloqueiosDuplicidade.tsx",
     "component": "BloqueiosDuplicidade",
     "tables_transitive": [
-     "alertas",
-     "anomalia_toast_eventos",
-     "anomalias_detectadas",
      "bloqueios_duplicidade",
-     "centros_custo",
-     "contas_pagar",
-     "contas_receber",
      "empresas",
      "frontend_error_logs",
      "frontend_performance_logs",
-     "historico_cobranca_whatsapp",
-     "solicitacoes_aprovacao",
      "user_empresas"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
      "registrar_auditoria_config"
     ],
-    "deps_count": 100
+    "deps_count": 40
    },
    {
     "path": "/contas-receber",
@@ -62943,8 +62628,6 @@
      "acordos_parcelamento",
      "alertas",
      "anexos_financeiros",
-     "anomalia_toast_eventos",
-     "anomalias_detectadas",
      "audit_logs",
      "auditoria_financeira",
      "boletos",
@@ -62960,9 +62643,7 @@
      "fornecedores",
      "frontend_error_logs",
      "frontend_performance_logs",
-     "historico_cobranca_whatsapp",
      "logs_baixa_automatica",
-     "solicitacoes_aprovacao",
      "transacoes_bancarias",
      "user_active_filters",
      "user_empresas",
@@ -62978,41 +62659,26 @@
     "rpc_transitive": [
      "registrar_auditoria_config"
     ],
-    "deps_count": 217
+    "deps_count": 164
    },
    {
     "path": "/contratos",
     "file": "src/pages/Contratos.tsx",
     "component": "Contratos",
     "tables_transitive": [
-     "alertas",
-     "anomalia_toast_eventos",
-     "anomalias_detectadas",
-     "centros_custo",
-     "contas_pagar",
-     "contas_receber",
      "contratos",
-     "empresas",
      "frontend_error_logs",
-     "frontend_performance_logs",
-     "historico_cobranca_whatsapp",
-     "solicitacoes_aprovacao",
-     "user_empresas"
+     "frontend_performance_logs"
     ],
     "invokes_transitive": [],
-    "rpc_transitive": [
-     "registrar_auditoria_config"
-    ],
-    "deps_count": 87
+    "rpc_transitive": [],
+    "deps_count": 20
    },
    {
     "path": "/dashboard-empresa",
     "file": "src/pages/DashboardEmpresa.tsx",
     "component": "DashboardEmpresa",
     "tables_transitive": [
-     "alertas",
-     "anomalia_toast_eventos",
-     "anomalias_detectadas",
      "boletos",
      "centros_custo",
      "clientes",
@@ -63023,27 +62689,19 @@
      "fornecedores",
      "frontend_error_logs",
      "frontend_performance_logs",
-     "historico_cobranca_whatsapp",
-     "solicitacoes_aprovacao",
-     "user_empresas",
      "vw_contas_pagar_painel",
      "vw_contas_receber_painel"
     ],
     "invokes_transitive": [],
-    "rpc_transitive": [
-     "registrar_auditoria_config"
-    ],
-    "deps_count": 105
+    "rpc_transitive": [],
+    "deps_count": 38
    },
    {
     "path": "/dashboard-receber",
     "file": "src/pages/DashboardReceber.tsx",
     "component": "DashboardReceber",
     "tables_transitive": [
-     "alertas",
      "alertas_preditivos",
-     "anomalia_toast_eventos",
-     "anomalias_detectadas",
      "boletos",
      "centros_custo",
      "clientes",
@@ -63054,8 +62712,6 @@
      "fornecedores",
      "frontend_error_logs",
      "frontend_performance_logs",
-     "historico_cobranca_whatsapp",
-     "solicitacoes_aprovacao",
      "user_active_filters",
      "user_empresas",
      "vendedores",
@@ -63066,16 +62722,13 @@
     "rpc_transitive": [
      "registrar_auditoria_config"
     ],
-    "deps_count": 116
+    "deps_count": 51
    },
    {
     "path": "/demonstrativos",
     "file": "src/pages/Demonstrativos.tsx",
     "component": "Demonstrativos",
     "tables_transitive": [
-     "alertas",
-     "anomalia_toast_eventos",
-     "anomalias_detectadas",
      "boletos",
      "centros_custo",
      "clientes",
@@ -63086,20 +62739,46 @@
      "fornecedores",
      "frontend_error_logs",
      "frontend_performance_logs",
-     "historico_cobranca_whatsapp",
      "lancamentos_contabeis",
      "partidas_contabeis",
      "plano_contas",
-     "solicitacoes_aprovacao",
-     "user_empresas",
      "vw_contas_pagar_painel",
      "vw_contas_receber_painel"
     ],
     "invokes_transitive": [],
-    "rpc_transitive": [
-     "registrar_auditoria_config"
+    "rpc_transitive": [],
+    "deps_count": 55
+   },
+   {
+    "path": "/empresas",
+    "file": "src/pages/Empresas.tsx",
+    "component": "Empresas",
+    "tables_transitive": [
+     "aliquotas_interestaduais",
+     "aliquotas_iss_municipal",
+     "boletos",
+     "centros_custo",
+     "clientes",
+     "cnaes",
+     "contas_pagar",
+     "contas_receber",
+     "divergencias_conciliacao",
+     "empresas",
+     "faixas_simples_nacional",
+     "fornecedores",
+     "frontend_error_logs",
+     "frontend_performance_logs",
+     "itens_lista_iss",
+     "ncms",
+     "protocolos_st_ncms",
+     "protocolos_st_ufs",
+     "ufs",
+     "vw_contas_pagar_painel",
+     "vw_contas_receber_painel"
     ],
-    "deps_count": 119
+    "invokes_transitive": [],
+    "rpc_transitive": [],
+    "deps_count": 68
    },
    {
     "path": "/expert",
@@ -63107,9 +62786,6 @@
     "component": "Expert",
     "tables_transitive": [
      "alertas",
-     "anomalia_toast_eventos",
-     "anomalias_detectadas",
-     "centros_custo",
      "clientes",
      "contas_bancarias",
      "contas_pagar",
@@ -63120,7 +62796,6 @@
      "frontend_error_logs",
      "frontend_performance_logs",
      "historico_cobranca",
-     "historico_cobranca_whatsapp",
      "solicitacoes_aprovacao",
      "user_active_filters",
      "user_empresas"
@@ -63132,29 +62807,22 @@
      "aprovar_solicitacao_pagamento",
      "registrar_auditoria_config"
     ],
-    "deps_count": 114
+    "deps_count": 51
    },
    {
     "path": "/financeiro",
     "file": "src/pages/Financeiro.tsx",
     "component": "Financeiro",
     "tables_transitive": [
-     "alertas",
-     "anomalia_toast_eventos",
-     "anomalias_detectadas",
      "asaas_customers",
      "boletos",
-     "centros_custo",
      "contas_bancarias",
      "contas_pagar",
      "contas_receber",
      "empresas",
      "frontend_error_logs",
      "frontend_performance_logs",
-     "historico_cobranca_whatsapp",
      "historico_cobrancas_boletos",
-     "solicitacoes_aprovacao",
-     "user_empresas",
      "vw_contas_pagar_painel",
      "vw_contas_receber_painel"
     ],
@@ -63162,47 +62830,32 @@
      "asaas-proxy",
      "bitrix24-sync"
     ],
-    "rpc_transitive": [
-     "registrar_auditoria_config"
-    ],
-    "deps_count": 98
+    "rpc_transitive": [],
+    "deps_count": 30
    },
    {
     "path": "/fluxo-caixa",
     "file": "src/pages/FluxoCaixa.tsx",
     "component": "FluxoCaixa",
     "tables_transitive": [
-     "alertas",
-     "anomalia_toast_eventos",
-     "anomalias_detectadas",
-     "centros_custo",
      "contas_bancarias",
      "contas_pagar",
      "contas_receber",
-     "empresas",
      "frontend_error_logs",
      "frontend_performance_logs",
-     "historico_cobranca_whatsapp",
-     "solicitacoes_aprovacao",
-     "transacoes_bancarias",
-     "user_empresas"
+     "transacoes_bancarias"
     ],
     "invokes_transitive": [
      "analise-fluxo-ia"
     ],
-    "rpc_transitive": [
-     "registrar_auditoria_config"
-    ],
-    "deps_count": 108
+    "rpc_transitive": [],
+    "deps_count": 43
    },
    {
     "path": "/fornecedores",
     "file": "src/pages/Fornecedores.tsx",
     "component": "Fornecedores",
     "tables_transitive": [
-     "alertas",
-     "anomalia_toast_eventos",
-     "anomalias_detectadas",
      "boletos",
      "centros_custo",
      "clientes",
@@ -63213,8 +62866,6 @@
      "empresas",
      "frontend_error_logs",
      "frontend_performance_logs",
-     "historico_cobranca_whatsapp",
-     "solicitacoes_aprovacao",
      "user_active_filters",
      "user_empresas",
      "vw_contas_pagar_painel",
@@ -63224,27 +62875,17 @@
     "rpc_transitive": [
      "registrar_auditoria_config"
     ],
-    "deps_count": 141
+    "deps_count": 87
    },
    {
     "path": "/integracoes",
     "file": "src/pages/Integracoes.tsx",
     "component": "Integracoes",
     "tables_transitive": [
-     "alertas",
-     "anomalia_toast_eventos",
-     "anomalias_detectadas",
-     "centros_custo",
      "contas_bancarias",
-     "contas_pagar",
-     "contas_receber",
-     "empresas",
      "frontend_error_logs",
      "frontend_performance_logs",
-     "historico_cobranca_whatsapp",
      "open_finance_consents",
-     "solicitacoes_aprovacao",
-     "user_empresas",
      "webhook_simulation_results",
      "webhook_simulation_runs"
     ],
@@ -63253,74 +62894,45 @@
      "webhook-simulator",
      "whatsapp-ia-proativo"
     ],
-    "rpc_transitive": [
-     "registrar_auditoria_config"
-    ],
-    "deps_count": 98
+    "rpc_transitive": [],
+    "deps_count": 30
    },
    {
     "path": "/meu-perfil",
     "file": "src/pages/MeuPerfil.tsx",
     "component": "MeuPerfil",
     "tables_transitive": [
-     "alertas",
-     "anomalia_toast_eventos",
-     "anomalias_detectadas",
      "audit_logs",
-     "centros_custo",
-     "contas_pagar",
-     "contas_receber",
-     "empresas",
      "frontend_error_logs",
      "frontend_performance_logs",
-     "historico_cobranca_whatsapp",
-     "solicitacoes_aprovacao",
-     "user_empresas",
      "webauthn_credentials"
     ],
     "invokes_transitive": [],
-    "rpc_transitive": [
-     "registrar_auditoria_config"
-    ],
-    "deps_count": 90
+    "rpc_transitive": [],
+    "deps_count": 24
    },
    {
     "path": "/movimentacoes",
     "file": "src/pages/Movimentacoes.tsx",
     "component": "Movimentacoes",
     "tables_transitive": [
-     "alertas",
-     "anomalia_toast_eventos",
-     "anomalias_detectadas",
-     "centros_custo",
-     "contas_pagar",
-     "contas_receber",
-     "empresas",
      "frontend_error_logs",
      "frontend_performance_logs",
-     "historico_cobranca_whatsapp",
      "movimentacoes",
      "plano_contas",
-     "solicitacoes_aprovacao",
-     "transferencias",
-     "user_empresas"
+     "transferencias"
     ],
     "invokes_transitive": [],
-    "rpc_transitive": [
-     "registrar_auditoria_config"
-    ],
-    "deps_count": 89
+    "rpc_transitive": [],
+    "deps_count": 21
    },
    {
     "path": "/notas-fiscais",
     "file": "src/pages/NotasFiscais.tsx",
     "component": "NotasFiscais",
     "tables_transitive": [
-     "alertas",
      "aliquotas_interestaduais",
      "aliquotas_iss_municipal",
-     "anomalia_toast_eventos",
-     "anomalias_detectadas",
      "boletos",
      "catalogo_cclasstrib",
      "catalogo_fundamentacao",
@@ -63336,7 +62948,6 @@
      "fornecedores",
      "frontend_error_logs",
      "frontend_performance_logs",
-     "historico_cobranca_whatsapp",
      "itens_lista_iss",
      "ncms",
      "nfe_recebidas",
@@ -63345,7 +62956,6 @@
      "produto_cclasstrib_padrao",
      "protocolos_st_ncms",
      "protocolos_st_ufs",
-     "solicitacoes_aprovacao",
      "ufs",
      "user_empresas",
      "vw_contas_pagar_painel",
@@ -63359,65 +62969,63 @@
      "cancelar_nfe_estornar_xml_destacado",
      "registrar_auditoria_config"
     ],
-    "deps_count": 172
+    "deps_count": 110
    },
    {
     "path": "/orcamento-evento",
     "file": "src/pages/OrcamentoEvento.tsx",
     "component": "OrcamentoEvento",
     "tables_transitive": [
-     "alertas",
-     "anomalia_toast_eventos",
-     "anomalias_detectadas",
-     "empresas",
      "frontend_error_logs",
-     "frontend_performance_logs",
-     "historico_cobranca_whatsapp",
-     "solicitacoes_aprovacao",
-     "user_empresas"
+     "frontend_performance_logs"
     ],
     "invokes_transitive": [
      "insights-relatorio"
     ],
-    "rpc_transitive": [
-     "registrar_auditoria_config"
-    ],
-    "deps_count": 90
+    "rpc_transitive": [],
+    "deps_count": 21
    },
    {
     "path": "/orcamentos",
     "file": "src/pages/Orcamentos.tsx",
     "component": "Orcamentos",
     "tables_transitive": [
-     "alertas",
-     "anomalia_toast_eventos",
-     "anomalias_detectadas",
      "budgets",
      "categorias",
-     "centros_custo",
      "contas_pagar",
-     "contas_receber",
      "empresas",
      "frontend_error_logs",
      "frontend_performance_logs",
-     "historico_cobranca_whatsapp",
-     "solicitacoes_aprovacao",
      "user_empresas"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
      "registrar_auditoria_config"
     ],
-    "deps_count": 101
+    "deps_count": 42
+   },
+   {
+    "path": "/pagamentos-recorrentes",
+    "file": "src/pages/PagamentosRecorrentes.tsx",
+    "component": "PagamentosRecorrentes",
+    "tables_transitive": [
+     "centros_custo",
+     "empresas",
+     "frontend_error_logs",
+     "frontend_performance_logs",
+     "pagamentos_recorrentes"
+    ],
+    "invokes_transitive": [],
+    "rpc_transitive": [
+     "gerar_contas_recorrentes"
+    ],
+    "deps_count": 33
    },
    {
     "path": "/pix-hub",
     "file": "src/pages/PixHub.tsx",
     "component": "PixHub",
     "tables_transitive": [
-     "alertas",
-     "anomalia_toast_eventos",
-     "anomalias_detectadas",
      "aprovacao_comentarios",
      "asaas_config",
      "asaas_customers",
@@ -63436,44 +63044,35 @@
      "fornecedores",
      "frontend_error_logs",
      "frontend_performance_logs",
-     "historico_cobranca_whatsapp",
      "pix_templates",
      "solicitacoes_aprovacao",
      "transferencias",
-     "user_empresas",
      "vw_contas_pagar_painel",
      "vw_contas_receber_painel"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
-     "aprovar_solicitacao_pagamento",
-     "registrar_auditoria_config"
+     "aprovar_solicitacao_pagamento"
     ],
-    "deps_count": 125
+    "deps_count": 62
    },
    {
     "path": "/reforma-tributaria, /reforma-tributaria/:tab",
     "file": "src/pages/ReformaTributaria.tsx",
     "component": "ReformaTributaria",
     "tables_transitive": [
-     "alertas",
      "alertas_tributarios",
-     "anomalia_toast_eventos",
-     "anomalias_detectadas",
      "apuracoes_irpj_csll",
      "apuracoes_tributarias",
      "catalogo_cclasstrib",
      "catalogo_fundamentacao",
      "catalogo_ncm",
-     "centros_custo",
      "contas_pagar",
-     "contas_receber",
      "creditos_tributarios",
      "darfs",
      "empresas",
      "frontend_error_logs",
      "frontend_performance_logs",
-     "historico_cobranca_whatsapp",
      "incentivos_fiscais",
      "notas_fiscais",
      "notas_fiscais_itens",
@@ -63482,9 +63081,7 @@
      "prejuizos_fiscais",
      "regimes_especiais_empresa",
      "retencoes_fonte",
-     "solicitacoes_aprovacao",
-     "split_payment_transacoes",
-     "user_empresas"
+     "split_payment_transacoes"
     ],
     "invokes_transitive": [
      "executar-fechamento-tributario"
@@ -63493,10 +63090,40 @@
      "gerar_darf_retencoes",
      "get_retencoes_pendentes_count",
      "pagar_darf_retencoes",
-     "registrar_auditoria_config",
      "registrar_nfe_com_creditos"
     ],
-    "deps_count": 204
+    "deps_count": 139
+   },
+   {
+    "path": "/relatorios",
+    "file": "src/pages/Relatorios.tsx",
+    "component": "Relatorios",
+    "tables_transitive": [
+     "boletos",
+     "centros_custo",
+     "clientes",
+     "contas_pagar",
+     "contas_receber",
+     "divergencias_conciliacao",
+     "empresas",
+     "fornecedores",
+     "frontend_error_logs",
+     "frontend_performance_logs",
+     "historico_relatorios",
+     "relatorios_agendados",
+     "resumos_executivos_semanais",
+     "user_empresas",
+     "vw_contas_pagar_painel",
+     "vw_contas_receber_painel"
+    ],
+    "invokes_transitive": [
+     "executar-relatorios",
+     "insights-relatorio"
+    ],
+    "rpc_transitive": [
+     "registrar_auditoria_config"
+    ],
+    "deps_count": 90
    },
    {
     "path": "/reset-password",
@@ -63509,6 +63136,34 @@
     "invokes_transitive": [],
     "rpc_transitive": [],
     "deps_count": 12
+   },
+   {
+    "path": "/seguranca",
+    "file": "src/pages/Seguranca.tsx",
+    "component": "Seguranca",
+    "tables_transitive": [
+     "allowed_countries",
+     "allowed_ips",
+     "blocked_ips",
+     "dispositivos_conhecidos",
+     "frontend_error_logs",
+     "frontend_performance_logs",
+     "login_attempts",
+     "new_device_alerts",
+     "permissions",
+     "profiles",
+     "rate_limit_logs",
+     "role_permissions",
+     "security_alerts",
+     "security_settings",
+     "user_sessions"
+    ],
+    "invokes_transitive": [
+     "send-device-alert",
+     "send-push-notification"
+    ],
+    "rpc_transitive": [],
+    "deps_count": 45
    },
    {
     "path": "/status",
@@ -63526,34 +63181,16 @@
     "path": "/style-guide",
     "file": "src/pages/StyleGuide.tsx",
     "component": "StyleGuide",
-    "tables_transitive": [
-     "alertas",
-     "anomalia_toast_eventos",
-     "anomalias_detectadas",
-     "centros_custo",
-     "contas_pagar",
-     "contas_receber",
-     "empresas",
-     "frontend_error_logs",
-     "frontend_performance_logs",
-     "historico_cobranca_whatsapp",
-     "solicitacoes_aprovacao",
-     "user_empresas"
-    ],
+    "tables_transitive": [],
     "invokes_transitive": [],
-    "rpc_transitive": [
-     "registrar_auditoria_config"
-    ],
-    "deps_count": 81
+    "rpc_transitive": [],
+    "deps_count": 7
    },
    {
     "path": "/tesouraria",
     "file": "src/pages/Tesouraria.tsx",
     "component": "Tesouraria",
     "tables_transitive": [
-     "alertas",
-     "anomalia_toast_eventos",
-     "anomalias_detectadas",
      "boletos",
      "centros_custo",
      "clientes",
@@ -63564,18 +63201,13 @@
      "fornecedores",
      "frontend_error_logs",
      "frontend_performance_logs",
-     "historico_cobranca_whatsapp",
-     "solicitacoes_aprovacao",
      "transferencias",
-     "user_empresas",
      "vw_contas_pagar_painel",
      "vw_contas_receber_painel"
     ],
     "invokes_transitive": [],
-    "rpc_transitive": [
-     "registrar_auditoria_config"
-    ],
-    "deps_count": 107
+    "rpc_transitive": [],
+    "deps_count": 42
    },
    {
     "path": "/theme-diagnostics",
@@ -63591,37 +63223,22 @@
     "file": "src/pages/Usuarios.tsx",
     "component": "Usuarios",
     "tables_transitive": [
-     "alertas",
-     "anomalia_toast_eventos",
-     "anomalias_detectadas",
-     "centros_custo",
-     "contas_pagar",
-     "contas_receber",
-     "empresas",
      "frontend_error_logs",
      "frontend_performance_logs",
-     "historico_cobranca_whatsapp",
      "permissions",
-     "role_permissions",
-     "solicitacoes_aprovacao",
-     "user_empresas"
+     "role_permissions"
     ],
     "invokes_transitive": [
      "convidar-usuario"
     ],
-    "rpc_transitive": [
-     "registrar_auditoria_config"
-    ],
-    "deps_count": 91
+    "rpc_transitive": [],
+    "deps_count": 25
    },
    {
     "path": "/vendedores",
     "file": "src/pages/Vendedores.tsx",
     "component": "Vendedores",
     "tables_transitive": [
-     "alertas",
-     "anomalia_toast_eventos",
-     "anomalias_detectadas",
      "boletos",
      "centros_custo",
      "clientes",
@@ -63632,18 +63249,13 @@
      "fornecedores",
      "frontend_error_logs",
      "frontend_performance_logs",
-     "historico_cobranca_whatsapp",
-     "solicitacoes_aprovacao",
-     "user_empresas",
      "vendedores",
      "vw_contas_pagar_painel",
      "vw_contas_receber_painel"
     ],
     "invokes_transitive": [],
-    "rpc_transitive": [
-     "registrar_auditoria_config"
-    ],
-    "deps_count": 102
+    "rpc_transitive": [],
+    "deps_count": 36
    }
   ],
   "edge_functions": [
@@ -67248,7 +66860,7 @@
    },
    {
     "path": "/admin/edge-health",
-    "component": "MainLayout",
+    "component": "AdminEdgeHealth",
     "guard": "ProtectedRoute",
     "roles": [],
     "file": "src/routes/adminRoutes.tsx"
@@ -67318,7 +66930,7 @@
    },
    {
     "path": "/admin/system-health",
-    "component": "MainLayout",
+    "component": "AdminSystemHealth",
     "guard": "ProtectedRoute",
     "roles": [],
     "file": "src/routes/adminRoutes.tsx"
@@ -67339,7 +66951,7 @@
    },
    {
     "path": "/alertas",
-    "component": "MainLayout",
+    "component": "Alertas",
     "guard": "ProtectedRoute",
     "roles": [],
     "file": "src/routes/geralRoutes.tsx"
@@ -67486,7 +67098,7 @@
    },
    {
     "path": "/bitrix24",
-    "component": "MainLayout",
+    "component": "Bitrix24",
     "guard": "ProtectedRoute",
     "roles": [],
     "file": "src/routes/analiseRoutes.tsx"
@@ -67598,7 +67210,7 @@
    },
    {
     "path": "/configuracoes",
-    "component": "MainLayout",
+    "component": "Configuracoes",
     "guard": "ProtectedRoute",
     "roles": [],
     "file": "src/routes/adminRoutes.tsx"
@@ -67633,7 +67245,7 @@
    },
    {
     "path": "/configuracoes/privacidade",
-    "component": "MainLayout",
+    "component": "CentroPrivacidadeLGPD",
     "guard": "ProtectedRoute",
     "roles": [],
     "file": "src/routes/contabilRoutes.tsx"
@@ -67766,7 +67378,7 @@
    },
    {
     "path": "/empresas",
-    "component": "MainLayout",
+    "component": "Empresas",
     "guard": "ProtectedRoute",
     "roles": [],
     "file": "src/routes/geralRoutes.tsx"
@@ -67927,7 +67539,7 @@
    },
    {
     "path": "/pagamentos-recorrentes",
-    "component": "MainLayout",
+    "component": "PagamentosRecorrentes",
     "guard": "ProtectedRoute",
     "roles": [],
     "file": "src/routes/financeiroRoutes.tsx"
@@ -67997,7 +67609,7 @@
    },
    {
     "path": "/relatorios",
-    "component": "MainLayout",
+    "component": "Relatorios",
     "guard": "ProtectedRoute",
     "roles": [],
     "file": "src/routes/analiseRoutes.tsx"
@@ -68011,7 +67623,7 @@
    },
    {
     "path": "/seguranca",
-    "component": "MainLayout",
+    "component": "Seguranca",
     "guard": "ProtectedRoute",
     "roles": [],
     "file": "src/routes/adminRoutes.tsx"
@@ -70966,6 +70578,10 @@
    },
    {
     "guard": "ProtectedRoute",
+    "file": "src/routes/layoutRoutes.tsx"
+   },
+   {
+    "guard": "ProtectedRoute",
     "file": "src/routes/reformaTributariaRoutes.tsx"
    },
    {
@@ -71596,7 +71212,7 @@
   {
    "module": "src",
    "files": 4,
-   "lines": 302,
+   "lines": 307,
    "tables": [],
    "exports": [
     "App.tsx: App",
@@ -72478,7 +72094,7 @@
   {
    "module": "src/pages",
    "files": 269,
-   "lines": 47173,
+   "lines": 46780,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -72668,8 +72284,8 @@
   },
   {
    "module": "src/routes",
-   "files": 16,
-   "lines": 1383,
+   "files": 17,
+   "lines": 1377,
    "tables": [],
    "exports": [
     "adminPages.ts: Configuracoes, Usuarios, AuditLogs, Seguranca, Integracoes, AdminTelemetria",
@@ -72684,6 +72300,7 @@
     "fiscalRoutes.tsx: fiscalRoutes",
     "geralPages.ts: BloqueiosDuplicidade, Empresas, Alertas, OrganizacoesPage, AceitarConvitePage, Vendedores",
     "geralRoutes.tsx: geralRoutes",
+    "layoutRoutes.tsx: LayoutProtegido",
     "reformaTributariaPages.ts: ReformaTributaria, ProjecaoReformaPage, SplitPaymentPage, CashbackSimuladorPage",
     "reformaTributariaRoutes.tsx: reformaTributariaRoutes",
     "tributarioPages.ts: SimulacaoRegimes, HistoricoFinanceiroTributario, OportunidadesElisao, DashboardTributario, CatalogosFiscaisPage, ArquiteturaModularPage",
@@ -72717,6 +72334,7 @@
     "src/routes/fiscalRoutes.tsx",
     "src/routes/geralPages.ts",
     "src/routes/geralRoutes.tsx",
+    "src/routes/layoutRoutes.tsx",
     "src/routes/reformaTributariaPages.ts",
     "src/routes/reformaTributariaRoutes.tsx",
     "src/routes/tributarioPages.ts",
@@ -177485,6 +177103,10 @@
    },
    {
     "guard": "ProtectedRoute",
+    "file": "src/routes/layoutRoutes.tsx"
+   },
+   {
+    "guard": "ProtectedRoute",
     "file": "src/routes/reformaTributariaRoutes.tsx"
    },
    {
@@ -177708,7 +177330,7 @@
    },
    {
     "path": "/admin/edge-health",
-    "component": "MainLayout",
+    "component": "AdminEdgeHealth",
     "guard": "ProtectedRoute",
     "roles": [],
     "file": "src/routes/adminRoutes.tsx"
@@ -177778,7 +177400,7 @@
    },
    {
     "path": "/admin/system-health",
-    "component": "MainLayout",
+    "component": "AdminSystemHealth",
     "guard": "ProtectedRoute",
     "roles": [],
     "file": "src/routes/adminRoutes.tsx"
@@ -177799,7 +177421,7 @@
    },
    {
     "path": "/alertas",
-    "component": "MainLayout",
+    "component": "Alertas",
     "guard": "ProtectedRoute",
     "roles": [],
     "file": "src/routes/geralRoutes.tsx"
@@ -177862,7 +177484,7 @@
    },
    {
     "path": "/bitrix24",
-    "component": "MainLayout",
+    "component": "Bitrix24",
     "guard": "ProtectedRoute",
     "roles": [],
     "file": "src/routes/analiseRoutes.tsx"
@@ -177953,7 +177575,7 @@
    },
    {
     "path": "/configuracoes",
-    "component": "MainLayout",
+    "component": "Configuracoes",
     "guard": "ProtectedRoute",
     "roles": [],
     "file": "src/routes/adminRoutes.tsx"
@@ -177988,7 +177610,7 @@
    },
    {
     "path": "/configuracoes/privacidade",
-    "component": "MainLayout",
+    "component": "CentroPrivacidadeLGPD",
     "guard": "ProtectedRoute",
     "roles": [],
     "file": "src/routes/contabilRoutes.tsx"
@@ -178072,7 +177694,7 @@
    },
    {
     "path": "/empresas",
-    "component": "MainLayout",
+    "component": "Empresas",
     "guard": "ProtectedRoute",
     "roles": [],
     "file": "src/routes/geralRoutes.tsx"
@@ -178184,7 +177806,7 @@
    },
    {
     "path": "/pagamentos-recorrentes",
-    "component": "MainLayout",
+    "component": "PagamentosRecorrentes",
     "guard": "ProtectedRoute",
     "roles": [],
     "file": "src/routes/financeiroRoutes.tsx"
@@ -178240,14 +177862,14 @@
    },
    {
     "path": "/relatorios",
-    "component": "MainLayout",
+    "component": "Relatorios",
     "guard": "ProtectedRoute",
     "roles": [],
     "file": "src/routes/analiseRoutes.tsx"
    },
    {
     "path": "/seguranca",
-    "component": "MainLayout",
+    "component": "Seguranca",
     "guard": "ProtectedRoute",
     "roles": [],
     "file": "src/routes/adminRoutes.tsx"
@@ -187146,7 +186768,7 @@
   },
   "src/App.tsx": {
    "path": "src/App.tsx",
-   "lines": 137,
+   "lines": 142,
    "exports": [
     "default App"
    ],
@@ -232666,7 +232288,7 @@
   },
   "src/pages/AdminTelemetria.tsx": {
    "path": "src/pages/AdminTelemetria.tsx",
-   "lines": 378,
+   "lines": 375,
    "exports": [
     "function AdminTelemetriaPage"
    ],
@@ -232732,7 +232354,7 @@
   },
   "src/pages/Aprovacoes.tsx": {
    "path": "src/pages/Aprovacoes.tsx",
-   "lines": 74,
+   "lines": 71,
    "exports": [
     "default Aprovacoes"
    ],
@@ -232781,7 +232403,7 @@
   },
   "src/pages/Asaas.tsx": {
    "path": "src/pages/Asaas.tsx",
-   "lines": 407,
+   "lines": 392,
    "exports": [
     "function Asaas"
    ],
@@ -232830,7 +232452,7 @@
   },
   "src/pages/AssinaturaDigital.tsx": {
    "path": "src/pages/AssinaturaDigital.tsx",
-   "lines": 19,
+   "lines": 16,
    "exports": [
     "function AssinaturaDigitalPage"
    ]
@@ -232844,7 +232466,7 @@
   },
   "src/pages/AuditLogs.tsx": {
    "path": "src/pages/AuditLogs.tsx",
-   "lines": 371,
+   "lines": 368,
    "exports": [
     "function AuditLogs"
    ],
@@ -233032,7 +232654,7 @@
   },
   "src/pages/BI.tsx": {
    "path": "src/pages/BI.tsx",
-   "lines": 401,
+   "lines": 398,
    "exports": [
     "function BI"
    ],
@@ -233233,7 +232855,7 @@
   },
   "src/pages/BenchmarkingSetorial.tsx": {
    "path": "src/pages/BenchmarkingSetorial.tsx",
-   "lines": 279,
+   "lines": 272,
    "exports": [
     "function BenchmarkingSetorial"
    ],
@@ -233280,14 +232902,14 @@
   },
   "src/pages/Bling.tsx": {
    "path": "src/pages/Bling.tsx",
-   "lines": 176,
+   "lines": 169,
    "exports": [
     "function Bling"
    ]
   },
   "src/pages/BloqueiosDuplicidade.tsx": {
    "path": "src/pages/BloqueiosDuplicidade.tsx",
-   "lines": 182,
+   "lines": 178,
    "exports": [
     "function BloqueiosDuplicidade"
    ]
@@ -233303,7 +232925,7 @@
   },
   "src/pages/Boletos.tsx": {
    "path": "src/pages/Boletos.tsx",
-   "lines": 377,
+   "lines": 374,
    "exports": [
     "function Boletos"
    ],
@@ -233340,7 +232962,7 @@
   },
   "src/pages/Categorias.tsx": {
    "path": "src/pages/Categorias.tsx",
-   "lines": 102,
+   "lines": 98,
    "exports": [
     "function Categorias"
    ]
@@ -233363,7 +232985,7 @@
   },
   "src/pages/CentroCustos.tsx": {
    "path": "src/pages/CentroCustos.tsx",
-   "lines": 208,
+   "lines": 204,
    "exports": [
     "function CentroCustos"
    ],
@@ -233417,7 +233039,7 @@
   },
   "src/pages/Clientes.tsx": {
    "path": "src/pages/Clientes.tsx",
-   "lines": 401,
+   "lines": 397,
    "exports": [
     "function Clientes"
    ],
@@ -233469,7 +233091,7 @@
   },
   "src/pages/Cobrancas.tsx": {
    "path": "src/pages/Cobrancas.tsx",
-   "lines": 405,
+   "lines": 401,
    "exports": [
     "function Cobrancas"
    ],
@@ -233486,7 +233108,7 @@
   },
   "src/pages/Compras.tsx": {
    "path": "src/pages/Compras.tsx",
-   "lines": 310,
+   "lines": 307,
    "exports": [
     "function Compras"
    ],
@@ -233530,14 +233152,14 @@
   },
   "src/pages/ComprovanteOCR.tsx": {
    "path": "src/pages/ComprovanteOCR.tsx",
-   "lines": 19,
+   "lines": 16,
    "exports": [
     "function ComprovanteOCRPage"
    ]
   },
   "src/pages/Conciliacao.tsx": {
    "path": "src/pages/Conciliacao.tsx",
-   "lines": 353,
+   "lines": 345,
    "exports": [
     "function Conciliacao"
    ]
@@ -233664,7 +233286,7 @@
   },
   "src/pages/Contabilidade.tsx": {
    "path": "src/pages/Contabilidade.tsx",
-   "lines": 317,
+   "lines": 312,
    "exports": [
     "function Contabilidade"
    ],
@@ -233716,7 +233338,7 @@
   },
   "src/pages/ContasBancarias.tsx": {
    "path": "src/pages/ContasBancarias.tsx",
-   "lines": 319,
+   "lines": 314,
    "exports": [
     "function ContasBancarias"
    ],
@@ -233734,7 +233356,7 @@
   },
   "src/pages/ContasPagar.tsx": {
    "path": "src/pages/ContasPagar.tsx",
-   "lines": 313,
+   "lines": 310,
    "exports": [
     "function ContasPagar"
    ],
@@ -233766,7 +233388,7 @@
   },
   "src/pages/ContasReceber.tsx": {
    "path": "src/pages/ContasReceber.tsx",
-   "lines": 319,
+   "lines": 316,
    "exports": [
     "function ContasReceber"
    ]
@@ -233808,14 +233430,14 @@
   },
   "src/pages/Contratos.tsx": {
    "path": "src/pages/Contratos.tsx",
-   "lines": 17,
+   "lines": 14,
    "exports": [
     "function Contratos"
    ]
   },
   "src/pages/DashboardEmpresa.tsx": {
    "path": "src/pages/DashboardEmpresa.tsx",
-   "lines": 371,
+   "lines": 362,
    "exports": [
     "function DashboardEmpresa"
    ],
@@ -233940,7 +233562,7 @@
   },
   "src/pages/DashboardReceber.tsx": {
    "path": "src/pages/DashboardReceber.tsx",
-   "lines": 353,
+   "lines": 350,
    "exports": [
     "function DashboardReceber"
    ],
@@ -233997,7 +233619,7 @@
   },
   "src/pages/Demonstrativos.tsx": {
    "path": "src/pages/Demonstrativos.tsx",
-   "lines": 323,
+   "lines": 320,
    "exports": [
     "default Demonstrativos"
    ]
@@ -234064,7 +233686,7 @@
   },
   "src/pages/Expert.tsx": {
    "path": "src/pages/Expert.tsx",
-   "lines": 415,
+   "lines": 412,
    "exports": [
     "function Expert"
    ],
@@ -234101,7 +233723,7 @@
   },
   "src/pages/Financeiro.tsx": {
    "path": "src/pages/Financeiro.tsx",
-   "lines": 383,
+   "lines": 380,
    "exports": [
     "function Financeiro"
    ],
@@ -234170,7 +233792,7 @@
   },
   "src/pages/FluxoCaixa.tsx": {
    "path": "src/pages/FluxoCaixa.tsx",
-   "lines": 186,
+   "lines": 183,
    "exports": [
     "function FluxoCaixa"
    ],
@@ -234184,7 +233806,7 @@
   },
   "src/pages/Fornecedores.tsx": {
    "path": "src/pages/Fornecedores.tsx",
-   "lines": 361,
+   "lines": 356,
    "exports": [
     "function Fornecedores"
    ],
@@ -234233,14 +233855,14 @@
   },
   "src/pages/Index.tsx": {
    "path": "src/pages/Index.tsx",
-   "lines": 13,
+   "lines": 8,
    "exports": [
     "default Index"
    ]
   },
   "src/pages/Integracoes.tsx": {
    "path": "src/pages/Integracoes.tsx",
-   "lines": 259,
+   "lines": 254,
    "exports": [
     "function Integracoes"
    ],
@@ -234279,21 +233901,21 @@
   },
   "src/pages/InteligenciaOperacional.tsx": {
    "path": "src/pages/InteligenciaOperacional.tsx",
-   "lines": 105,
+   "lines": 102,
    "exports": [
     "function InteligenciaOperacionalPage"
    ]
   },
   "src/pages/MetasFinanceiras.tsx": {
    "path": "src/pages/MetasFinanceiras.tsx",
-   "lines": 29,
+   "lines": 26,
    "exports": [
     "function MetasFinanceirasPage"
    ]
   },
   "src/pages/MeuPerfil.tsx": {
    "path": "src/pages/MeuPerfil.tsx",
-   "lines": 170,
+   "lines": 167,
    "exports": [
     "function MeuPerfil"
    ],
@@ -234320,7 +233942,7 @@
   },
   "src/pages/Movimentacoes.tsx": {
    "path": "src/pages/Movimentacoes.tsx",
-   "lines": 379,
+   "lines": 374,
    "exports": [
     "function Movimentacoes"
    ],
@@ -234379,7 +234001,7 @@
   },
   "src/pages/NotasFiscais.tsx": {
    "path": "src/pages/NotasFiscais.tsx",
-   "lines": 227,
+   "lines": 219,
    "exports": [
     "function NotasFiscais"
    ],
@@ -234441,7 +234063,7 @@
   },
   "src/pages/OrcamentoEvento.tsx": {
    "path": "src/pages/OrcamentoEvento.tsx",
-   "lines": 231,
+   "lines": 226,
    "exports": [
     "function OrcamentoEvento"
    ],
@@ -234497,7 +234119,7 @@
   },
   "src/pages/Orcamentos.tsx": {
    "path": "src/pages/Orcamentos.tsx",
-   "lines": 423,
+   "lines": 400,
    "exports": [
     "default Orcamentos"
    ]
@@ -234524,7 +234146,7 @@
   },
   "src/pages/PixHub.tsx": {
    "path": "src/pages/PixHub.tsx",
-   "lines": 115,
+   "lines": 112,
    "exports": [
     "function PixHub"
    ],
@@ -234534,7 +234156,7 @@
   },
   "src/pages/ReformaTributaria.tsx": {
    "path": "src/pages/ReformaTributaria.tsx",
-   "lines": 19,
+   "lines": 16,
    "exports": [
     "function ReformaTributaria"
    ],
@@ -234593,7 +234215,7 @@
   },
   "src/pages/SimuladorAntecipacao.tsx": {
    "path": "src/pages/SimuladorAntecipacao.tsx",
-   "lines": 65,
+   "lines": 62,
    "exports": [
     "function SimuladorAntecipacaoPage"
    ],
@@ -234687,14 +234309,14 @@
   },
   "src/pages/StyleGuide.tsx": {
    "path": "src/pages/StyleGuide.tsx",
-   "lines": 263,
+   "lines": 260,
    "exports": [
     "function StyleGuide"
    ]
   },
   "src/pages/Tesouraria.tsx": {
    "path": "src/pages/Tesouraria.tsx",
-   "lines": 76,
+   "lines": 75,
    "exports": [
     "function Tesouraria"
    ]
@@ -234714,7 +234336,7 @@
   },
   "src/pages/Usuarios.tsx": {
    "path": "src/pages/Usuarios.tsx",
-   "lines": 371,
+   "lines": 363,
    "exports": [
     "function Usuarios"
    ],
@@ -234775,7 +234397,7 @@
   },
   "src/pages/Vendedores.tsx": {
    "path": "src/pages/Vendedores.tsx",
-   "lines": 287,
+   "lines": 284,
    "exports": [
     "function Vendedores"
    ]
@@ -235067,14 +234689,14 @@
   },
   "src/pages/admin/AdminErrosFrontend.tsx": {
    "path": "src/pages/admin/AdminErrosFrontend.tsx",
-   "lines": 247,
+   "lines": 242,
    "exports": [
     "function AdminErrosFrontend"
    ]
   },
   "src/pages/admin/AnomaliaDetalhe.tsx": {
    "path": "src/pages/admin/AnomaliaDetalhe.tsx",
-   "lines": 174,
+   "lines": 171,
    "exports": [
     "const ANOMALIAS_PANEL_RETURN_KEY",
     "function AnomaliaDetalhe"
@@ -235095,7 +234717,7 @@
   },
   "src/pages/admin/ApiManagement.tsx": {
    "path": "src/pages/admin/ApiManagement.tsx",
-   "lines": 375,
+   "lines": 374,
    "exports": [
     "function ApiManagement"
    ],
@@ -235135,7 +234757,7 @@
   },
   "src/pages/admin/AuditSsoProfileSync.tsx": {
    "path": "src/pages/admin/AuditSsoProfileSync.tsx",
-   "lines": 294,
+   "lines": 288,
    "exports": [
     "function AuditSsoProfileSync"
    ],
@@ -235162,28 +234784,28 @@
   },
   "src/pages/admin/ComplianceAuditoria.tsx": {
    "path": "src/pages/admin/ComplianceAuditoria.tsx",
-   "lines": 106,
+   "lines": 103,
    "exports": [
     "function ComplianceAuditoria"
    ]
   },
   "src/pages/admin/CustomFieldsAdmin.tsx": {
    "path": "src/pages/admin/CustomFieldsAdmin.tsx",
-   "lines": 374,
+   "lines": 373,
    "exports": [
     "function CustomFieldsAdmin"
    ]
   },
   "src/pages/admin/InsightsIA.tsx": {
    "path": "src/pages/admin/InsightsIA.tsx",
-   "lines": 73,
+   "lines": 70,
    "exports": [
     "function InsightsIA"
    ]
   },
   "src/pages/admin/SRECommandCenter.tsx": {
    "path": "src/pages/admin/SRECommandCenter.tsx",
-   "lines": 155,
+   "lines": 150,
    "exports": [
     "function SRECommandCenter"
    ],
@@ -235206,7 +234828,7 @@
   },
   "src/pages/admin/SSOJitEvents.tsx": {
    "path": "src/pages/admin/SSOJitEvents.tsx",
-   "lines": 353,
+   "lines": 348,
    "exports": [
     "function SSOJitEvents"
    ],
@@ -235284,7 +234906,7 @@
   },
   "src/pages/admin/SharedFiltersAdmin.tsx": {
    "path": "src/pages/admin/SharedFiltersAdmin.tsx",
-   "lines": 267,
+   "lines": 262,
    "exports": [
     "function SharedFiltersAdmin"
    ]
@@ -235726,7 +235348,7 @@
   },
   "src/pages/clientes/AnaliseCredito.tsx": {
    "path": "src/pages/clientes/AnaliseCredito.tsx",
-   "lines": 29,
+   "lines": 26,
    "exports": [
     "function AnaliseCreditoPage"
    ]
@@ -235771,21 +235393,21 @@
   },
   "src/pages/clientes/PortalTokens.tsx": {
    "path": "src/pages/clientes/PortalTokens.tsx",
-   "lines": 83,
+   "lines": 80,
    "exports": [
     "function PortalTokensPage"
    ]
   },
   "src/pages/clientes/ScoringClientes.tsx": {
    "path": "src/pages/clientes/ScoringClientes.tsx",
-   "lines": 29,
+   "lines": 26,
    "exports": [
     "function ScoringClientesPage"
    ]
   },
   "src/pages/configuracoes/FiltrosSalvos.tsx": {
    "path": "src/pages/configuracoes/FiltrosSalvos.tsx",
-   "lines": 206,
+   "lines": 202,
    "exports": [
     "function FiltrosSalvos"
    ],
@@ -235862,7 +235484,7 @@
   },
   "src/pages/configuracoes/MinhasPreferencias.tsx": {
    "path": "src/pages/configuracoes/MinhasPreferencias.tsx",
-   "lines": 293,
+   "lines": 290,
    "exports": [
     "function MinhasPreferencias"
    ],
@@ -236227,7 +235849,7 @@
   },
   "src/pages/organizacoes/Organizacoes.tsx": {
    "path": "src/pages/organizacoes/Organizacoes.tsx",
-   "lines": 279,
+   "lines": 276,
    "exports": [
     "function Organizacoes"
    ],
@@ -236262,14 +235884,14 @@
   },
   "src/pages/tributario/AuditoriaCompliance.tsx": {
    "path": "src/pages/tributario/AuditoriaCompliance.tsx",
-   "lines": 32,
+   "lines": 29,
    "exports": [
     "function AuditoriaCompliancePage"
    ]
   },
   "src/pages/tributario/AuditoriaOverlay.tsx": {
    "path": "src/pages/tributario/AuditoriaOverlay.tsx",
-   "lines": 359,
+   "lines": 354,
    "exports": [
     "function AuditoriaOverlay"
    ],
@@ -236330,7 +235952,7 @@
   },
   "src/pages/tributario/CashbackSimulador.tsx": {
    "path": "src/pages/tributario/CashbackSimulador.tsx",
-   "lines": 29,
+   "lines": 26,
    "exports": [
     "function CashbackSimuladorPage"
    ]
@@ -236344,7 +235966,7 @@
   },
   "src/pages/tributario/CatalogosFiscais.tsx": {
    "path": "src/pages/tributario/CatalogosFiscais.tsx",
-   "lines": 432,
+   "lines": 431,
    "exports": [
     "function CatalogosFiscais"
    ],
@@ -236362,14 +235984,14 @@
   },
   "src/pages/tributario/CertificadosDigitais.tsx": {
    "path": "src/pages/tributario/CertificadosDigitais.tsx",
-   "lines": 20,
+   "lines": 17,
    "exports": [
     "function CertificadosDigitais"
    ]
   },
   "src/pages/tributario/ComparativoConformidade.tsx": {
    "path": "src/pages/tributario/ComparativoConformidade.tsx",
-   "lines": 341,
+   "lines": 338,
    "exports": [
     "function ComparativoConformidade"
    ],
@@ -236380,21 +236002,21 @@
   },
   "src/pages/tributario/ComparativoRegimes.tsx": {
    "path": "src/pages/tributario/ComparativoRegimes.tsx",
-   "lines": 29,
+   "lines": 26,
    "exports": [
     "function ComparativoRegimesPage"
    ]
   },
   "src/pages/tributario/ConciliacaoTributaria.tsx": {
    "path": "src/pages/tributario/ConciliacaoTributaria.tsx",
-   "lines": 32,
+   "lines": 29,
    "exports": [
     "function ConciliacaoTributariaPage"
    ]
   },
   "src/pages/tributario/ConsultaRapidaFiscal.tsx": {
    "path": "src/pages/tributario/ConsultaRapidaFiscal.tsx",
-   "lines": 46,
+   "lines": 43,
    "exports": [
     "function ConsultaRapidaFiscal"
    ]
@@ -236413,7 +236035,7 @@
   },
   "src/pages/tributario/DarfConsolidado.tsx": {
    "path": "src/pages/tributario/DarfConsolidado.tsx",
-   "lines": 399,
+   "lines": 390,
    "exports": [
     "function DarfConsolidado"
    ],
@@ -236430,7 +236052,7 @@
   },
   "src/pages/tributario/DashboardTributario.tsx": {
    "path": "src/pages/tributario/DashboardTributario.tsx",
-   "lines": 403,
+   "lines": 397,
    "exports": [
     "function DashboardTributario"
    ]
@@ -236453,14 +236075,14 @@
   },
   "src/pages/tributario/FechamentoMensal.tsx": {
    "path": "src/pages/tributario/FechamentoMensal.tsx",
-   "lines": 53,
+   "lines": 50,
    "exports": [
     "function FechamentoMensalPage"
    ]
   },
   "src/pages/tributario/FolhaEncargos.tsx": {
    "path": "src/pages/tributario/FolhaEncargos.tsx",
-   "lines": 335,
+   "lines": 328,
    "exports": [
     "function FolhaEncargosPage"
    ],
@@ -236491,7 +236113,7 @@
   },
   "src/pages/tributario/GlossarioTributario.tsx": {
    "path": "src/pages/tributario/GlossarioTributario.tsx",
-   "lines": 124,
+   "lines": 121,
    "exports": [
     "function GlossarioTributario"
    ],
@@ -236522,7 +236144,7 @@
   },
   "src/pages/tributario/IcmsStDifal.tsx": {
    "path": "src/pages/tributario/IcmsStDifal.tsx",
-   "lines": 103,
+   "lines": 100,
    "exports": [
     "function IcmsStDifalPage"
    ],
@@ -236532,14 +236154,14 @@
   },
   "src/pages/tributario/ImportacaoXML.tsx": {
    "path": "src/pages/tributario/ImportacaoXML.tsx",
-   "lines": 32,
+   "lines": 29,
    "exports": [
     "function ImportacaoXMLPage"
    ]
   },
   "src/pages/tributario/IncentivosFiscais.tsx": {
    "path": "src/pages/tributario/IncentivosFiscais.tsx",
-   "lines": 32,
+   "lines": 29,
    "exports": [
     "function IncentivosFiscaisPage"
    ]
@@ -236562,7 +236184,7 @@
   },
   "src/pages/tributario/IpiIss.tsx": {
    "path": "src/pages/tributario/IpiIss.tsx",
-   "lines": 45,
+   "lines": 42,
    "exports": [
     "function IpiIss"
    ]
@@ -236592,7 +236214,7 @@
   },
   "src/pages/tributario/IrpjCsllLucroReal.tsx": {
    "path": "src/pages/tributario/IrpjCsllLucroReal.tsx",
-   "lines": 176,
+   "lines": 171,
    "exports": [
     "function IrpjCsllLucroReal"
    ],
@@ -236682,7 +236304,7 @@
   },
   "src/pages/tributario/Monofasico.tsx": {
    "path": "src/pages/tributario/Monofasico.tsx",
-   "lines": 205,
+   "lines": 202,
    "exports": [
     "function MonofasicoPage"
    ],
@@ -236741,7 +236363,7 @@
   },
   "src/pages/tributario/ObrigacoesAcessorias.tsx": {
    "path": "src/pages/tributario/ObrigacoesAcessorias.tsx",
-   "lines": 437,
+   "lines": 428,
    "exports": [
     "function ObrigacoesAcessorias"
    ],
@@ -236784,7 +236406,7 @@
   },
   "src/pages/tributario/ObservabilidadeDigest.tsx": {
    "path": "src/pages/tributario/ObservabilidadeDigest.tsx",
-   "lines": 351,
+   "lines": 336,
    "exports": [
     "function ObservabilidadeDigest"
    ],
@@ -236842,7 +236464,7 @@
   },
   "src/pages/tributario/PerDcomp.tsx": {
    "path": "src/pages/tributario/PerDcomp.tsx",
-   "lines": 32,
+   "lines": 29,
    "exports": [
     "function PerDcompPage"
    ]
@@ -236892,7 +236514,7 @@
   },
   "src/pages/tributario/PisCofinsCreditos.tsx": {
    "path": "src/pages/tributario/PisCofinsCreditos.tsx",
-   "lines": 397,
+   "lines": 390,
    "exports": [
     "function PisCofinsCreditos"
    ],
@@ -236909,7 +236531,7 @@
   },
   "src/pages/tributario/PreferenciasDigest.tsx": {
    "path": "src/pages/tributario/PreferenciasDigest.tsx",
-   "lines": 334,
+   "lines": 331,
    "exports": [
     "function PreferenciasDigest"
    ],
@@ -236972,14 +236594,14 @@
   },
   "src/pages/tributario/RelatoriosContabeis.tsx": {
    "path": "src/pages/tributario/RelatoriosContabeis.tsx",
-   "lines": 32,
+   "lines": 29,
    "exports": [
     "function RelatoriosContabeisPage"
    ]
   },
   "src/pages/tributario/RetencoesFonte.tsx": {
    "path": "src/pages/tributario/RetencoesFonte.tsx",
-   "lines": 32,
+   "lines": 29,
    "exports": [
     "function RetencoesFontePage"
    ]
@@ -237060,14 +236682,14 @@
   },
   "src/pages/tributario/SpedExport.tsx": {
    "path": "src/pages/tributario/SpedExport.tsx",
-   "lines": 32,
+   "lines": 29,
    "exports": [
     "function SpedExportPage"
    ]
   },
   "src/pages/tributario/SplitPayment.tsx": {
    "path": "src/pages/tributario/SplitPayment.tsx",
-   "lines": 29,
+   "lines": 26,
    "exports": [
     "function SplitPaymentPage"
    ]
@@ -237341,14 +236963,14 @@
   },
   "src/routes/adminRoutes.tsx": {
    "path": "src/routes/adminRoutes.tsx",
-   "lines": 265,
+   "lines": 256,
    "exports": [
     "function adminRoutes"
    ],
    "routes": [
     {
      "path": "/configuracoes",
-     "component": "MainLayout",
+     "component": "Configuracoes",
      "guard": "ProtectedRoute",
      "roles": []
     },
@@ -237366,7 +236988,7 @@
     },
     {
      "path": "/seguranca",
-     "component": "MainLayout",
+     "component": "Seguranca",
      "guard": "ProtectedRoute",
      "roles": []
     },
@@ -237390,13 +237012,13 @@
     },
     {
      "path": "/admin/edge-health",
-     "component": "MainLayout",
+     "component": "AdminEdgeHealth",
      "guard": "ProtectedRoute",
      "roles": []
     },
     {
      "path": "/admin/system-health",
-     "component": "MainLayout",
+     "component": "AdminSystemHealth",
      "guard": "ProtectedRoute",
      "roles": []
     },
@@ -237555,7 +237177,7 @@
   },
   "src/routes/analiseRoutes.tsx": {
    "path": "src/routes/analiseRoutes.tsx",
-   "lines": 73,
+   "lines": 68,
    "exports": [
     "function analiseRoutes"
    ],
@@ -237586,7 +237208,7 @@
     },
     {
      "path": "/relatorios",
-     "component": "MainLayout",
+     "component": "Relatorios",
      "guard": "ProtectedRoute",
      "roles": []
     },
@@ -237598,7 +237220,7 @@
     },
     {
      "path": "/bitrix24",
-     "component": "MainLayout",
+     "component": "Bitrix24",
      "guard": "ProtectedRoute",
      "roles": []
     }
@@ -237628,7 +237250,7 @@
   },
   "src/routes/contabilRoutes.tsx": {
    "path": "src/routes/contabilRoutes.tsx",
-   "lines": 61,
+   "lines": 58,
    "exports": [
     "function contabilRoutes"
    ],
@@ -237659,7 +237281,7 @@
     },
     {
      "path": "/configuracoes/privacidade",
-     "component": "MainLayout",
+     "component": "CentroPrivacidadeLGPD",
      "guard": "ProtectedRoute",
      "roles": []
     }
@@ -237702,7 +237324,7 @@
   },
   "src/routes/financeiroRoutes.tsx": {
    "path": "src/routes/financeiroRoutes.tsx",
-   "lines": 196,
+   "lines": 193,
    "exports": [
     "function financeiroRoutes"
    ],
@@ -237775,7 +237397,7 @@
     },
     {
      "path": "/pagamentos-recorrentes",
-     "component": "MainLayout",
+     "component": "PagamentosRecorrentes",
      "guard": "ProtectedRoute",
      "roles": []
     },
@@ -237910,7 +237532,7 @@
   },
   "src/routes/geralRoutes.tsx": {
    "path": "src/routes/geralRoutes.tsx",
-   "lines": 182,
+   "lines": 177,
    "exports": [
     "function geralRoutes"
    ],
@@ -237923,13 +237545,13 @@
     },
     {
      "path": "/empresas",
-     "component": "MainLayout",
+     "component": "Empresas",
      "guard": "ProtectedRoute",
      "roles": []
     },
     {
      "path": "/alertas",
-     "component": "MainLayout",
+     "component": "Alertas",
      "guard": "ProtectedRoute",
      "roles": []
     },
@@ -238051,6 +237673,17 @@
     "ProtectedRoute"
    ],
    "doc": "Rotas do domínio \"geral\" (extraídas de App.tsx; mesmas rotas, mesmos lazy chunks)."
+  },
+  "src/routes/layoutRoutes.tsx": {
+   "path": "src/routes/layoutRoutes.tsx",
+   "lines": 19,
+   "exports": [
+    "function LayoutProtegido"
+   ],
+   "guards": [
+    "ProtectedRoute"
+   ],
+   "doc": "Casca unica do app autenticado. Antes cada pagina renderizava <MainLayout> na propria raiz; trocar de rota desmontava e remontava Sidebar, Header, tours e os canais realtime. Aqui o layout monta uma vez e o <Outlet> troca so o conteudo."
   },
   "src/routes/reformaTributariaPages.ts": {
    "path": "src/routes/reformaTributariaPages.ts",
@@ -257705,10 +257338,125 @@
   }
  },
  "git": {
-  "sha": "791c714b22b22995e1a9c052ce5a52eadce47670",
+  "sha": "7ffee39ddf81f74efbfedc0f8e785ea6df2b6038",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "7ffee39",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "feat: layout autenticado monta uma vez e troca só o conteúdo da rota (E-066) (#588)",
+    "files": [
+     "src/App.tsx",
+     "src/pages/AdminTelemetria.tsx",
+     "src/pages/Aprovacoes.tsx",
+     "src/pages/Asaas.tsx",
+     "src/pages/AssinaturaDigital.tsx",
+     "src/pages/AuditLogs.tsx",
+     "src/pages/BI.tsx",
+     "src/pages/BenchmarkingSetorial.tsx",
+     "src/pages/Bling.tsx",
+     "src/pages/BloqueiosDuplicidade.tsx",
+     "src/pages/Boletos.tsx",
+     "src/pages/Categorias.tsx",
+     "src/pages/CentroCustos.tsx",
+     "src/pages/Clientes.tsx",
+     "src/pages/Cobrancas.tsx",
+     "src/pages/Compras.tsx",
+     "src/pages/ComprovanteOCR.tsx",
+     "src/pages/Conciliacao.tsx",
+     "src/pages/Contabilidade.tsx",
+     "src/pages/ContasBancarias.tsx",
+     "src/pages/ContasPagar.tsx",
+     "src/pages/ContasReceber.tsx",
+     "src/pages/Contratos.tsx",
+     "src/pages/DashboardEmpresa.tsx",
+     "src/pages/DashboardReceber.tsx",
+     "src/pages/Demonstrativos.tsx",
+     "src/pages/Expert.tsx",
+     "src/pages/Financeiro.tsx",
+     "src/pages/FluxoCaixa.tsx",
+     "src/pages/Fornecedores.tsx",
+     "src/pages/Index.tsx",
+     "src/pages/Integracoes.tsx",
+     "src/pages/InteligenciaOperacional.tsx",
+     "src/pages/MetasFinanceiras.tsx",
+     "src/pages/MeuPerfil.tsx",
+     "src/pages/Movimentacoes.tsx",
+     "src/pages/NotasFiscais.tsx",
+     "src/pages/OrcamentoEvento.tsx",
+     "src/pages/Orcamentos.tsx",
+     "src/pages/PixHub.tsx",
+     "src/pages/ReformaTributaria.tsx",
+     "src/pages/SimuladorAntecipacao.tsx",
+     "src/pages/StyleGuide.tsx",
+     "src/pages/Tesouraria.tsx",
+     "src/pages/Usuarios.tsx",
+     "src/pages/Vendedores.tsx",
+     "src/pages/admin/AdminErrosFrontend.tsx",
+     "src/pages/admin/AnomaliaDetalhe.tsx",
+     "src/pages/admin/ApiManagement.tsx",
+     "src/pages/admin/AuditSsoProfileSync.tsx",
+     "src/pages/admin/ComplianceAuditoria.tsx",
+     "src/pages/admin/CustomFieldsAdmin.tsx",
+     "src/pages/admin/InsightsIA.tsx",
+     "src/pages/admin/SRECommandCenter.tsx",
+     "src/pages/admin/SSOJitEvents.tsx",
+     "src/pages/admin/SharedFiltersAdmin.tsx",
+     "src/pages/clientes/AnaliseCredito.tsx",
+     "src/pages/clientes/PortalTokens.tsx",
+     "src/pages/clientes/ScoringClientes.tsx",
+     "src/pages/configuracoes/FiltrosSalvos.tsx",
+     "src/pages/configuracoes/MinhasPreferencias.tsx",
+     "src/pages/organizacoes/Organizacoes.tsx",
+     "src/pages/tributario/AuditoriaCompliance.tsx",
+     "src/pages/tributario/AuditoriaOverlay.tsx",
+     "src/pages/tributario/CashbackSimulador.tsx",
+     "src/pages/tributario/CatalogosFiscais.tsx",
+     "src/pages/tributario/CertificadosDigitais.tsx",
+     "src/pages/tributario/ComparativoConformidade.tsx",
+     "src/pages/tributario/ComparativoRegimes.tsx",
+     "src/pages/tributario/ConciliacaoTributaria.tsx",
+     "src/pages/tributario/ConsultaRapidaFiscal.tsx",
+     "src/pages/tributario/DarfConsolidado.tsx",
+     "src/pages/tributario/DashboardTributario.tsx",
+     "src/pages/tributario/FechamentoMensal.tsx",
+     "src/pages/tributario/FolhaEncargos.tsx",
+     "src/pages/tributario/GlossarioTributario.tsx",
+     "src/pages/tributario/IcmsStDifal.tsx",
+     "src/pages/tributario/ImportacaoXML.tsx",
+     "src/pages/tributario/IncentivosFiscais.tsx",
+     "src/pages/tributario/IpiIss.tsx",
+     "src/pages/tributario/IrpjCsllLucroReal.tsx",
+     "src/pages/tributario/Monofasico.tsx",
+     "src/pages/tributario/ObrigacoesAcessorias.tsx",
+     "src/pages/tributario/ObservabilidadeDigest.tsx",
+     "src/pages/tributario/PerDcomp.tsx",
+     "src/pages/tributario/PisCofinsCreditos.tsx",
+     "src/pages/tributario/PreferenciasDigest.tsx",
+     "src/pages/tributario/RelatoriosContabeis.tsx",
+     "src/pages/tributario/RetencoesFonte.tsx",
+     "src/pages/tributario/SpedExport.tsx",
+     "src/pages/tributario/SplitPayment.tsx",
+     "src/routes/adminRoutes.tsx",
+     "src/routes/analiseRoutes.tsx",
+     "src/routes/contabilRoutes.tsx",
+     "src/routes/financeiroRoutes.tsx",
+     "src/routes/geralRoutes.tsx",
+     "src/routes/layoutRoutes.tsx",
+     "tsconfig.tsbuildinfo"
+    ]
+   },
+   {
+    "sha": "3b2f142",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "chore: registra auditoria técnica de 20 dimensões (2026-11-28) (#592)",
+    "files": [
+     "docs/auditoria/AUDITORIA_TECNICA_20_DIMENSOES_2026-11-28.md"
+    ]
+   },
    {
     "sha": "791c714",
     "date": "2026-11-28",
@@ -258189,41 +257937,6 @@
      "supabase/migrations/20261126080000_cron_sync_aliquota_referencia.sql",
      "supabase/migrations/20261126100000_cron_sync_catalogo_cclasstrib_utc.sql"
     ]
-   },
-   {
-    "sha": "b449a65",
-    "date": "2026-11-25",
-    "author": "adm01-debug",
-    "subject": "fix: remove import wildcard de lucide-react no chunk de Categorias (#559)",
-    "files": [
-     "bun.lock",
-     "package.json",
-     "src/components/categorias/CategoriaForm.tsx",
-     "src/components/categorias/CategoriaTable.tsx",
-     "src/components/categorias/__tests__/categoria-icones.test.ts",
-     "src/components/categorias/categoria-icones.ts"
-    ]
-   },
-   {
-    "sha": "729184f",
-    "date": "2026-11-25",
-    "author": "dependabot[bot]",
-    "subject": "fix: migra react-day-picker para v10 (calendar + callers) (#544)",
-    "files": [
-     "bun.lock",
-     "package.json",
-     "src/components/cobranca/AcordoParcelamentoDialog.tsx",
-     "src/components/conciliacao/ConciliacaoRetroativaPanel.tsx",
-     "src/components/contabilidade/LancamentosTabConteudo.tsx",
-     "src/components/contabilidade/razao-diario/FiltersBar.tsx",
-     "src/components/pagamentos-recorrentes/PagamentoRecorrenteForm.tsx",
-     "src/components/ui/__tests__/calendar.test.tsx",
-     "src/components/ui/advanced-filters.tsx",
-     "src/components/ui/calendar.tsx",
-     "src/pages/AuditLogsFiltros.tsx",
-     "src/pages/BIFuturistaConteudo.tsx",
-     "src/pages/admin/SSOJitEvents.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -258234,6 +257947,10 @@
    [
     "docs/receitafederal/PLANO_CONFORMIDADE_RT_RECEITAFEDERAL_100_ETAPAS.md",
     4
+   ],
+   [
+    "src/routes/financeiroRoutes.tsx",
+    3
    ],
    [
     "supabase/config.toml",
@@ -258256,15 +257973,31 @@
     3
    ],
    [
+    "src/App.tsx",
+    2
+   ],
+   [
+    "src/pages/NotasFiscais.tsx",
+    2
+   ],
+   [
+    "src/pages/clientes/AnaliseCredito.tsx",
+    2
+   ],
+   [
+    "src/routes/adminRoutes.tsx",
+    2
+   ],
+   [
+    "tsconfig.tsbuildinfo",
+    2
+   ],
+   [
     "supabase/functions/gerar-pdf-tributario/index.ts",
     2
    ],
    [
     "supabase/functions/gerar-relatorio-anual/index.ts",
-    2
-   ],
-   [
-    "src/routes/financeiroRoutes.tsx",
     2
    ],
    [
@@ -258285,26 +258018,6 @@
    ],
    [
     "supabase/functions/sync-catalogo-ncm-nbs/montar.ts",
-    2
-   ],
-   [
-    "src/components/nfe/NovaNFeForm.tsx",
-    2
-   ],
-   [
-    "src/components/nfe/__tests__/nova-nfe-form-troca-de-sku.test.tsx",
-    2
-   ],
-   [
-    "scripts/integrity/baseline/expected-policies.json",
-    2
-   ],
-   [
-    "scripts/integrity/baseline/schema-counts.json",
-    2
-   ],
-   [
-    "src/integrations/supabase/types.ts",
     2
    ]
   ]

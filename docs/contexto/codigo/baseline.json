@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "791c714b22b22995e1a9c052ce5a52eadce47670",
+  "commit": "7ffee39ddf81f74efbfedc0f8e785ea6df2b6038",
   "branch": "main",
-  "data_commit": "2026-11-28T19:54:13-03:00",
+  "data_commit": "2026-11-28T20:08:36-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "7ffee39",
+    "data": "2026-11-28",
+    "assunto": "feat: layout autenticado monta uma vez e troca só o conteúdo da rota (E-066) (#588)"
+   },
+   {
+    "sha": "3b2f142",
+    "data": "2026-11-28",
+    "assunto": "chore: registra auditoria técnica de 20 dimensões (2026-11-28) (#592)"
+   },
    {
     "sha": "791c714",
     "data": "2026-11-28",
@@ -121,23 +131,17 @@
     "sha": "5991337",
     "data": "2026-11-26",
     "assunto": "docs: fecha as etapas 84, 85 e 86 no plano RT/RFB com a evidencia real (#570)"
-   },
-   {
-    "sha": "aeb9a5f",
-    "data": "2026-11-26",
-    "assunto": "feat: cClassTrib com reducao e fundamento na consulta por NCM e TTL por vigencia (etapas 84-85) (#568)"
-   },
-   {
-    "sha": "377e5cf",
-    "data": "2026-11-26",
-    "assunto": "feat: painel de saude mede frescor dos catalogos RFB (etapa 83) (#565)"
    }
   ],
-  "arquivos_mudados_7d": 376,
+  "arquivos_mudados_7d": 461,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
     "mudancas": 254
+   },
+   {
+    "pasta": "src/pages/tributario",
+    "mudancas": 142
    },
    {
     "pasta": "src/components/contabilidade",
@@ -150,10 +154,6 @@
    {
     "pasta": "src/components/reforma-tributaria",
     "mudancas": 116
-   },
-   {
-    "pasta": "src/pages/tributario",
-    "mudancas": 113
    },
    {
     "pasta": "src/components/ui",
@@ -188,12 +188,12 @@
     "mudancas": 42
    },
    {
-    "pasta": "src/components/dashboard",
-    "mudancas": 35
+    "pasta": "src/pages/admin",
+    "mudancas": 39
    },
    {
-    "pasta": "docs/archive/sql",
-    "mudancas": 34
+    "pasta": "src/components/dashboard",
+    "mudancas": 35
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -290,11 +290,11 @@
     "mudancas": 5
    },
    {
-    "arquivo": "src/components/dashboard/DashboardExecutivo.tsx",
+    "arquivo": "src/App.tsx",
     "mudancas": 5
    },
    {
-    "arquivo": "src/lib/__tests__/reforma-tributaria-calculator.test.ts",
+    "arquivo": "src/components/dashboard/DashboardExecutivo.tsx",
     "mudancas": 5
    }
   ],
@@ -310,15 +310,15 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4159,
-  "arquivos_codigo": 2610,
-  "linhas_codigo": 471499,
+  "arquivos_total": 4161,
+  "arquivos_codigo": 2611,
+  "linhas_codigo": 471104,
   "rotas": 131,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 120,
   "modulos": 129,
-  "componentes": 997,
+  "componentes": 998,
   "hooks": 279,
   "edge_functions": 114,
   "tabelas": 320,
@@ -327,7 +327,7 @@
   "testes": 557,
   "workflows": 20,
   "scripts": 117,
-  "docs_md": 232
+  "docs_md": 233
  },
  "por_pasta": {
   "docs/auditoria-20260912": {
@@ -632,7 +632,7 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 136
+   "linhas": 141
   },
   "src/__tests__": {
    "arquivos": 1,
@@ -672,11 +672,11 @@
   },
   "src/pages": {
    "arquivos": 269,
-   "linhas": 46904
+   "linhas": 46511
   },
   "src/routes": {
-   "arquivos": 16,
-   "linhas": 1367
+   "arquivos": 17,
+   "linhas": 1360
   },
   "src/test": {
    "arquivos": 21,

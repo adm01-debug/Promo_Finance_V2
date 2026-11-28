@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2060,
- "arestas": 8712,
+ "nos": 2061,
+ "arestas": 8620,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -63,10 +63,6 @@
   {
    "arquivo": "supabase/functions/_shared/cors.ts",
    "importado_por": 110
-  },
-  {
-   "arquivo": "src/components/layout/MainLayout.tsx",
-   "importado_por": 95
   },
   {
    "arquivo": "src/components/ui/tabs.tsx",
@@ -162,6 +158,10 @@
   },
   {
    "arquivo": "src/hooks/useEmpresas.ts",
+   "importado_por": 26
+  },
+  {
+   "arquivo": "src/lib/ofx-parser.ts",
    "importado_por": 26
   }
  ],
@@ -314,7 +314,7 @@
   {
    "modulo": "components/layout",
    "depende_de": 14,
-   "importado_por": 7
+   "importado_por": 6
   },
   {
    "modulo": "components/admin",

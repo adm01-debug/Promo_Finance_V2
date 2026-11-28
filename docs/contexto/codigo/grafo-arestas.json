@@ -90,6 +90,7 @@
    "src/routes/financeiroRoutes.tsx",
    "src/routes/fiscalRoutes.tsx",
    "src/routes/geralRoutes.tsx",
+   "src/routes/layoutRoutes.tsx",
    "src/routes/reformaTributariaRoutes.tsx",
    "src/routes/tributarioRoutes.tsx"
   ],
@@ -8544,7 +8545,6 @@
    "src/components/admin/telemetry/TelemetriaStatsCards.tsx",
    "src/components/admin/telemetry/TelemetriaTopOffenders.tsx",
    "src/components/admin/telemetry/TelemetryCharts.tsx",
-   "src/components/layout/MainLayout.tsx",
    "src/components/ui/button.tsx",
    "src/integrations/supabase/client.ts",
    "src/pages/admin-telemetria/TelemetriaTable.tsx"
@@ -8569,7 +8569,6 @@
    "src/components/aprovacoes/ConfiguracaoAprovacaoCard.tsx",
    "src/components/aprovacoes/HistoricoAprovacoes.tsx",
    "src/components/aprovacoes/PasswordResetApprovals.tsx",
-   "src/components/layout/MainLayout.tsx",
    "src/hooks/useAuth.tsx"
   ],
   "src/pages/Asaas.parts.tsx": [
@@ -8606,7 +8605,6 @@
    "src/components/asaas/tabs/CobrancasTab.tsx",
    "src/components/asaas/tabs/ConfigTab.tsx",
    "src/components/asaas/tabs/FilaTab.tsx",
-   "src/components/layout/MainLayout.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/confirmation-dialog.tsx",
    "src/components/ui/empty-state.tsx",
@@ -8624,11 +8622,9 @@
    "src/pages/asaasQueueHistory.helpers.ts"
   ],
   "src/pages/AssinaturaDigital.tsx": [
-   "src/components/documentos/AssinaturaDigital.tsx",
-   "src/components/layout/MainLayout.tsx"
+   "src/components/documentos/AssinaturaDigital.tsx"
   ],
   "src/pages/AuditLogs.tsx": [
-   "src/components/layout/MainLayout.tsx",
    "src/hooks/useIpMaskPreference.ts",
    "src/hooks/useManagedFilters.ts",
    "src/integrations/supabase/client.ts",
@@ -8682,7 +8678,6 @@
    "src/pages/Auth.hooks.ts"
   ],
   "src/pages/BI.tsx": [
-   "src/components/layout/MainLayout.tsx",
    "src/hooks/useAuth.tsx",
    "src/hooks/useFinancialData.ts",
    "src/lib/financeiro/valor-recebido-efetivo.ts",
@@ -8717,7 +8712,6 @@
    "src/pages/BI.helpers.ts"
   ],
   "src/pages/BenchmarkingSetorial.tsx": [
-   "src/components/layout/MainLayout.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -8756,7 +8750,6 @@
    "src/components/bling/BlingPedidosPanel.tsx",
    "src/components/bling/BlingProdutosPanel.tsx",
    "src/components/bling/BlingWebhooksPanel.tsx",
-   "src/components/layout/MainLayout.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -8765,7 +8758,6 @@
    "src/hooks/useBling.ts"
   ],
   "src/pages/BloqueiosDuplicidade.tsx": [
-   "src/components/layout/MainLayout.tsx",
    "src/components/layout/PageHeader.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -8780,7 +8772,6 @@
   "src/pages/Boletos.tsx": [
    "src/components/boletos/BoletoGlobalHistory.tsx",
    "src/components/boletos/BoletoPreviewPanel.tsx",
-   "src/components/layout/MainLayout.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -8809,7 +8800,6 @@
   "src/pages/Categorias.tsx": [
    "src/components/categorias/CategoriaForm.tsx",
    "src/components/categorias/CategoriaTable.tsx",
-   "src/components/layout/MainLayout.tsx",
    "src/components/layout/PageHeader.tsx",
    "src/components/shared/StandardFilterSection.tsx",
    "src/components/shared/StandardTableCard.tsx",
@@ -8820,7 +8810,6 @@
   "src/pages/CentroCustos.tsx": [
    "src/components/centros-custo/CentroCustoForm.tsx",
    "src/components/centros-custo/CentroCustoHistorico.tsx",
-   "src/components/layout/MainLayout.tsx",
    "src/components/ui/dialog.tsx",
    "src/hooks/useCentrosCusto.ts",
    "src/lib/toast-with-undo.tsx",
@@ -8862,7 +8851,6 @@
    "src/components/clientes/ClienteForm.tsx",
    "src/components/clientes/ScoringClientesPanel.tsx",
    "src/components/filters/ClearFiltersButton.tsx",
-   "src/components/layout/MainLayout.tsx",
    "src/components/layout/PageHeader.tsx",
    "src/components/shared/StandardTableCard.tsx",
    "src/components/ui/button.tsx",
@@ -8894,7 +8882,6 @@
    "src/components/cobranca/ReguaCobrancaVisual.tsx",
    "src/components/cobranca/WhatsAppHistoryPanel.tsx",
    "src/components/cobranca/WhatsAppProativoPanel.tsx",
-   "src/components/layout/MainLayout.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -8907,7 +8894,6 @@
   ],
   "src/pages/Compras.tsx": [
    "src/components/compras/PedidoCompraForm.tsx",
-   "src/components/layout/MainLayout.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -8918,8 +8904,7 @@
    "src/lib/formatters.ts"
   ],
   "src/pages/ComprovanteOCR.tsx": [
-   "src/components/comprovantes/ComprovanteOCR.tsx",
-   "src/components/layout/MainLayout.tsx"
+   "src/components/comprovantes/ComprovanteOCR.tsx"
   ],
   "src/pages/Conciliacao.tsx": [
    "src/components/conciliacao/ConciliacaoAuditPanel.tsx",
@@ -8935,7 +8920,6 @@
    "src/components/conciliacao/RelatorioImportacaoDialog.tsx",
    "src/components/conciliacao/SessoesConciliacaoPanel.tsx",
    "src/components/conciliacao/conciliacao-toolbar.constants.ts",
-   "src/components/layout/MainLayout.tsx",
    "src/components/shared/ColumnVisibilityMenu.utils.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/tabs.tsx",
@@ -9063,7 +9047,6 @@
    "src/components/contabilidade/SpedContabilTab.tsx",
    "src/components/contabilidade/VerificacaoIntegracoesPanel.tsx",
    "src/components/contabilidade/elisao/ElisaoFiscalTab.tsx",
-   "src/components/layout/MainLayout.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
@@ -9101,7 +9084,6 @@
    "src/components/contas-bancarias/NovaContaDialog.tsx",
    "src/components/contas-bancarias/RegrasConciliacaoDialog.tsx",
    "src/components/contas-bancarias/TransferenciaDialog.tsx",
-   "src/components/layout/MainLayout.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/label.tsx",
@@ -9119,7 +9101,6 @@
    "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
    "src/components/contas-pagar/SolicitarAprovacaoDialog.tsx",
    "src/components/financeiro/BankAccountSwitcher.tsx",
-   "src/components/layout/MainLayout.tsx",
    "src/components/layout/PageHeader.tsx",
    "src/components/shared/StandardTableCard.tsx",
    "src/components/ui/bulk-actions-bar.tsx",
@@ -9148,7 +9129,6 @@
   ],
   "src/pages/ContasReceber.tsx": [
    "src/components/financeiro/BankAccountSwitcher.tsx",
-   "src/components/layout/MainLayout.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/export-menu.tsx",
    "src/hooks/useContasReceberLogic.ts",
@@ -9211,14 +9191,12 @@
    "src/components/contas-receber/row/rowConfig.ts"
   ],
   "src/pages/Contratos.tsx": [
-   "src/components/contratos/GestaoContratos.tsx",
-   "src/components/layout/MainLayout.tsx"
+   "src/components/contratos/GestaoContratos.tsx"
   ],
   "src/pages/DashboardEmpresa.tsx": [
    "src/components/dashboard-empresa/EmpresaCharts.tsx",
    "src/components/dashboard-empresa/EmpresaDrillDown.tsx",
    "src/components/dashboard-empresa/EmpresaKpis.tsx",
-   "src/components/layout/MainLayout.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -9235,7 +9213,6 @@
    "src/components/dashboard-receber/ReceberCharts.tsx",
    "src/components/dashboard-receber/ReceberKpis.tsx",
    "src/components/filters/ClearFiltersButton.tsx",
-   "src/components/layout/MainLayout.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -9258,7 +9235,6 @@
    "src/components/demonstrativos/ExportDemonstrativoPDF.tsx",
    "src/components/demonstrativos/FluxoCaixaContabil.tsx",
    "src/components/demonstrativos/FonteDadosToggle.tsx",
-   "src/components/layout/MainLayout.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/tabs.tsx",
    "src/hooks/useDemonstrativosContabeis.ts",
@@ -9306,7 +9282,6 @@
    "src/components/expert/ProactiveSuggestions.tsx",
    "src/components/expert/expertPageSupport.ts",
    "src/components/filters/ClearFiltersButton.tsx",
-   "src/components/layout/MainLayout.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -9320,7 +9295,6 @@
    "src/lib/utils.ts"
   ],
   "src/pages/Financeiro.tsx": [
-   "src/components/layout/MainLayout.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -9343,7 +9317,6 @@
    "src/components/fluxo-caixa/ProjecaoDiariaGrid.tsx",
    "src/components/fluxo-caixa/ResumosCenarios.tsx",
    "src/components/fluxo-caixa/SimulacaoMonteCarlo.tsx",
-   "src/components/layout/MainLayout.tsx",
    "src/components/simuladores/SimuladorAntecipacao.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/quick-date-filters.tsx",
@@ -9355,7 +9328,6 @@
    "src/components/fornecedores/FornecedorForm.tsx",
    "src/components/fornecedores/FornecedoresFiltersPanel.tsx",
    "src/components/fornecedores/FornecedoresKPIs.tsx",
-   "src/components/layout/MainLayout.tsx",
    "src/components/layout/PageHeader.tsx",
    "src/components/shared/StandardTableCard.tsx",
    "src/components/ui/button.tsx",
@@ -9372,15 +9344,13 @@
    "src/pages/fornecedores/FornecedoresTableRow.tsx"
   ],
   "src/pages/Index.tsx": [
-   "src/components/dashboard/DashboardExecutivo.tsx",
-   "src/components/layout/MainLayout.tsx"
+   "src/components/dashboard/DashboardExecutivo.tsx"
   ],
   "src/pages/Integracoes.tsx": [
    "src/components/admin/WebhookSimulator.tsx",
    "src/components/api/DocumentacaoAPI.tsx",
    "src/components/integracoes/OpenFinancePanel.tsx",
    "src/components/integracoes/WhatsAppConfigPanel.tsx",
-   "src/components/layout/MainLayout.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -9393,17 +9363,14 @@
    "src/components/dashboard/CentroAcoesInteligentes.tsx",
    "src/components/dashboard/HealthScoreCard.tsx",
    "src/components/dashboard/MetasFinanceirasPanel.tsx",
-   "src/components/dashboard/PlanosAcaoPanel.tsx",
-   "src/components/layout/MainLayout.tsx"
+   "src/components/dashboard/PlanosAcaoPanel.tsx"
   ],
   "src/pages/MetasFinanceiras.tsx": [
    "src/components/dashboard/MetasFinanceirasPanel.tsx",
-   "src/components/layout/MainLayout.tsx",
    "src/components/layout/PageHeader.tsx"
   ],
   "src/pages/MeuPerfil.tsx": [
    "src/components/auth/WebAuthnManager.tsx",
-   "src/components/layout/MainLayout.tsx",
    "src/components/profile/SsoProfileSyncBanner.tsx",
    "src/components/ui/avatar.tsx",
    "src/components/ui/badge.tsx",
@@ -9416,7 +9383,6 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/pages/Movimentacoes.tsx": [
-   "src/components/layout/MainLayout.tsx",
    "src/components/ui/alert.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
@@ -9435,7 +9401,6 @@
    "src/lib/logger.ts"
   ],
   "src/pages/NotasFiscais.tsx": [
-   "src/components/layout/MainLayout.tsx",
    "src/components/nfe/CancelamentoNFe.tsx",
    "src/components/nfe/NovaNFeForm.tsx",
    "src/components/nfe/nfe-types.ts",
@@ -9468,7 +9433,6 @@
    "src/lib/formatters.ts"
   ],
   "src/pages/OrcamentoEvento.tsx": [
-   "src/components/layout/MainLayout.tsx",
    "src/components/orcamento/OrcamentoCardsView.tsx",
    "src/components/orcamento/OrcamentoChartsView.tsx",
    "src/components/orcamento/OrcamentoKPIs.tsx",
@@ -9479,7 +9443,6 @@
    "src/lib/financeiro/valor-recebido-efetivo.ts"
   ],
   "src/pages/Orcamentos.tsx": [
-   "src/components/layout/MainLayout.tsx",
    "src/components/layout/PageHeader.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -9513,7 +9476,6 @@
   ],
   "src/pages/PixHub.tsx": [
    "src/components/asaas/NovaCobrancaDialog.tsx",
-   "src/components/layout/MainLayout.tsx",
    "src/components/pix-hub/AprovacaoRapidaMobile.tsx",
    "src/components/pix-hub/PixDashboardRealtime.tsx",
    "src/components/pix-hub/PixRecebimento.tsx",
@@ -9523,7 +9485,6 @@
    "src/hooks/useFinancialData.ts"
   ],
   "src/pages/ReformaTributaria.tsx": [
-   "src/components/layout/MainLayout.tsx",
    "src/components/reforma-tributaria/DashboardReformaTributaria.tsx"
   ],
   "src/pages/Relatorios.tsx": [
@@ -9568,7 +9529,6 @@
    "src/hooks/useUrlTab.ts"
   ],
   "src/pages/SimuladorAntecipacao.tsx": [
-   "src/components/layout/MainLayout.tsx",
    "src/components/simuladores/SimuladorAntecipacao.tsx"
   ],
   "src/pages/StatusPage.tsx": [
@@ -9579,7 +9539,6 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/pages/StyleGuide.tsx": [
-   "src/components/layout/MainLayout.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -9587,7 +9546,6 @@
   ],
   "src/pages/Tesouraria.tsx": [
    "src/components/financeiro/TransferenciaDialog.tsx",
-   "src/components/layout/MainLayout.tsx",
    "src/components/tesouraria/ConsolidacaoMultiCNPJ.tsx",
    "src/components/tesouraria/FluxoInterEmpresas.tsx",
    "src/components/tesouraria/MatrizCNPJBanco.tsx",
@@ -9605,7 +9563,6 @@
   ],
   "src/pages/Usuarios.tsx": [
    "src/components/admin/GerenciadorPermissoes.tsx",
-   "src/components/layout/MainLayout.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -9620,7 +9577,6 @@
    "src/lib/logger.ts"
   ],
   "src/pages/Vendedores.tsx": [
-   "src/components/layout/MainLayout.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -9650,7 +9606,6 @@
   ],
   "src/pages/admin/AdminErrosFrontend.tsx": [
    "src/components/admin/AlertasProativosErros.tsx",
-   "src/components/layout/MainLayout.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -9670,7 +9625,6 @@
    "src/components/insights-ia/anomalia/EntidadeRelacionadaCard.tsx",
    "src/components/insights-ia/anomalia/ExportarEvidenciasButton.tsx",
    "src/components/insights-ia/anomalia/HistoricoContextualCard.tsx",
-   "src/components/layout/MainLayout.tsx",
    "src/components/ui/alert.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/skeleton.tsx",
@@ -9678,7 +9632,6 @@
    "src/hooks/useRefetchAnomaliasOnFocus.ts"
   ],
   "src/pages/admin/ApiManagement.tsx": [
-   "src/components/layout/MainLayout.tsx",
    "src/components/layout/PageHeader.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -9704,7 +9657,6 @@
    "src/pages/admin/AuditSsoProfileSync.helpers.ts"
   ],
   "src/pages/admin/AuditSsoProfileSync.tsx": [
-   "src/components/layout/MainLayout.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/input.tsx",
@@ -9740,13 +9692,11 @@
    "src/components/compliance/TrilhaSistemaTab.tsx",
    "src/components/compliance/TrilhaTributariaTab.tsx",
    "src/components/compliance/VerificarIntegridadeTab.tsx",
-   "src/components/layout/MainLayout.tsx",
    "src/components/ui/tabs.tsx",
    "src/hooks/useRealtimeAuditToasts.ts",
    "src/lib/persisted-ui-state.ts"
   ],
   "src/pages/admin/CustomFieldsAdmin.tsx": [
-   "src/components/layout/MainLayout.tsx",
    "src/components/layout/PageHeader.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -9766,13 +9716,11 @@
    "src/components/insights-ia/AuditoriaDecisoesTab.tsx",
    "src/components/insights-ia/ConciliacaoHistoricoTab.tsx",
    "src/components/insights-ia/InsightsIAKpis.tsx",
-   "src/components/layout/MainLayout.tsx",
    "src/components/ui/tabs.tsx",
    "src/hooks/useSavedFilterAlerts.ts"
   ],
   "src/pages/admin/SRECommandCenter.tsx": [
    "src/components/admin/SLOPanel.tsx",
-   "src/components/layout/MainLayout.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/tabs.tsx",
@@ -9798,7 +9746,6 @@
    "src/components/audit/jit/SSOJitEventsKPIs.tsx",
    "src/components/audit/jit/SSOJitEventsTable.tsx",
    "src/components/filters/ClearFiltersButton.tsx",
-   "src/components/layout/MainLayout.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/calendar.tsx",
    "src/components/ui/card.tsx",
@@ -9830,7 +9777,6 @@
    "src/pages/admin/ScimAudit.types.ts"
   ],
   "src/pages/admin/SharedFiltersAdmin.tsx": [
-   "src/components/layout/MainLayout.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/input.tsx",
@@ -9941,7 +9887,6 @@
   ],
   "src/pages/clientes/AnaliseCredito.tsx": [
    "src/components/clientes/AnaliseCreditoPanel.tsx",
-   "src/components/layout/MainLayout.tsx",
    "src/components/layout/PageHeader.tsx"
   ],
   "src/pages/clientes/ClientesFiltersPanel.tsx": [
@@ -9968,7 +9913,6 @@
   ],
   "src/pages/clientes/PortalTokens.tsx": [
    "src/components/clientes/PortalClientePanel.tsx",
-   "src/components/layout/MainLayout.tsx",
    "src/components/layout/PageHeader.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/select.tsx",
@@ -9976,11 +9920,9 @@
   ],
   "src/pages/clientes/ScoringClientes.tsx": [
    "src/components/clientes/ScoringClientesPanel.tsx",
-   "src/components/layout/MainLayout.tsx",
    "src/components/layout/PageHeader.tsx"
   ],
   "src/pages/configuracoes/FiltrosSalvos.tsx": [
-   "src/components/layout/MainLayout.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/input.tsx",
@@ -10013,7 +9955,6 @@
    "src/pages/configuracoes/savedFiltersCatalog.ts"
   ],
   "src/pages/configuracoes/MinhasPreferencias.tsx": [
-   "src/components/layout/MainLayout.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/input.tsx",
@@ -10134,7 +10075,6 @@
    "src/lib/organizacoes/convites.ts"
   ],
   "src/pages/organizacoes/Organizacoes.tsx": [
-   "src/components/layout/MainLayout.tsx",
    "src/components/layout/PageHeader.tsx",
    "src/components/ui/alert.tsx",
    "src/components/ui/badge.tsx",
@@ -10160,13 +10100,11 @@
    "src/lib/arquitetura/modulos.ts"
   ],
   "src/pages/tributario/AuditoriaCompliance.tsx": [
-   "src/components/layout/MainLayout.tsx",
    "src/components/layout/PageHeader.tsx",
    "src/components/reforma-tributaria/AuditoriaCompliancePanel.tsx",
    "src/hooks/useAuth.tsx"
   ],
   "src/pages/tributario/AuditoriaOverlay.tsx": [
-   "src/components/layout/MainLayout.tsx",
    "src/components/layout/PageHeader.tsx",
    "src/components/ui/alert.tsx",
    "src/components/ui/badge.tsx",
@@ -10215,7 +10153,6 @@
    "src/pages/tributario/CalculadoraTributaria.parts.tsx"
   ],
   "src/pages/tributario/CashbackSimulador.tsx": [
-   "src/components/layout/MainLayout.tsx",
    "src/components/layout/PageHeader.tsx",
    "src/components/reforma-tributaria/CashbackSimuladorPanel.tsx"
   ],
@@ -10225,7 +10162,6 @@
    "src/pages/tributario/obrigacoes-helpers.ts"
   ],
   "src/pages/tributario/CatalogosFiscais.tsx": [
-   "src/components/layout/MainLayout.tsx",
    "src/components/layout/PageHeader.tsx",
    "src/components/ui/alert.tsx",
    "src/components/ui/badge.tsx",
@@ -10240,11 +10176,9 @@
    "src/lib/tributario/monofasico/overlay-monofasico.ts"
   ],
   "src/pages/tributario/CertificadosDigitais.tsx": [
-   "src/components/layout/MainLayout.tsx",
    "src/components/tributario/CertificadosDigitaisTab.tsx"
   ],
   "src/pages/tributario/ComparativoConformidade.tsx": [
-   "src/components/layout/MainLayout.tsx",
    "src/components/layout/PageHeader.tsx",
    "src/components/tributario/ComparativoTemporalChart.tsx",
    "src/components/ui/alert.tsx",
@@ -10260,18 +10194,15 @@
    "src/lib/utils.ts"
   ],
   "src/pages/tributario/ComparativoRegimes.tsx": [
-   "src/components/layout/MainLayout.tsx",
    "src/components/layout/PageHeader.tsx",
    "src/components/reforma-tributaria/ComparativoRegimesPanel.tsx"
   ],
   "src/pages/tributario/ConciliacaoTributaria.tsx": [
-   "src/components/layout/MainLayout.tsx",
    "src/components/layout/PageHeader.tsx",
    "src/components/reforma-tributaria/ConciliacaoTributariaPanel.tsx",
    "src/hooks/useAuth.tsx"
   ],
   "src/pages/tributario/ConsultaRapidaFiscal.tsx": [
-   "src/components/layout/MainLayout.tsx",
    "src/components/layout/PageHeader.tsx",
    "src/components/ui/tabs.tsx",
    "src/pages/tributario/consulta-rapida/ConsultaCnaeTab.tsx",
@@ -10282,7 +10213,6 @@
    "src/pages/tributario/DarfConsolidado.types.ts"
   ],
   "src/pages/tributario/DarfConsolidado.tsx": [
-   "src/components/layout/MainLayout.tsx",
    "src/components/layout/PageHeader.tsx",
    "src/components/ui/alert.tsx",
    "src/components/ui/badge.tsx",
@@ -10299,7 +10229,6 @@
    "src/pages/tributario/DarfConsolidado.types.ts"
   ],
   "src/pages/tributario/DashboardTributario.tsx": [
-   "src/components/layout/MainLayout.tsx",
    "src/components/layout/PageHeader.tsx",
    "src/components/tributario/dashboard/AlertasAtivosResumo.tsx",
    "src/components/tributario/dashboard/AssistenteFechamentoMensal.tsx",
@@ -10343,13 +10272,11 @@
    "src/pages/tributario/UfSelect.tsx"
   ],
   "src/pages/tributario/FechamentoMensal.tsx": [
-   "src/components/layout/MainLayout.tsx",
    "src/components/layout/PageHeader.tsx",
    "src/components/tributario/dashboard/AssistenteFechamentoMensal.tsx",
    "src/hooks/useAuth.tsx"
   ],
   "src/pages/tributario/FolhaEncargos.tsx": [
-   "src/components/layout/MainLayout.tsx",
    "src/components/layout/PageHeader.tsx",
    "src/components/ui/alert.tsx",
    "src/components/ui/badge.tsx",
@@ -10363,7 +10290,6 @@
    "src/lib/tributario/folha/index.ts"
   ],
   "src/pages/tributario/GlossarioTributario.tsx": [
-   "src/components/layout/MainLayout.tsx",
    "src/components/layout/PageHeader.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
@@ -10383,7 +10309,6 @@
    "src/lib/tributario/icms/index.ts"
   ],
   "src/pages/tributario/IcmsStDifal.tsx": [
-   "src/components/layout/MainLayout.tsx",
    "src/components/layout/PageHeader.tsx",
    "src/components/ui/alert.tsx",
    "src/components/ui/badge.tsx",
@@ -10396,13 +10321,11 @@
    "src/pages/tributario/SubstituicaoTributaria.tsx"
   ],
   "src/pages/tributario/ImportacaoXML.tsx": [
-   "src/components/layout/MainLayout.tsx",
    "src/components/layout/PageHeader.tsx",
    "src/components/reforma-tributaria/ImportacaoXMLPanel.tsx",
    "src/hooks/useAuth.tsx"
   ],
   "src/pages/tributario/IncentivosFiscais.tsx": [
-   "src/components/layout/MainLayout.tsx",
    "src/components/layout/PageHeader.tsx",
    "src/components/reforma-tributaria/IncentivosFiscaisPanel.tsx",
    "src/hooks/useAuth.tsx"
@@ -10413,7 +10336,6 @@
    "src/pages/tributario/IpiIss.helpers.ts"
   ],
   "src/pages/tributario/IpiIss.tsx": [
-   "src/components/layout/MainLayout.tsx",
    "src/components/layout/PageHeader.tsx",
    "src/components/ui/tabs.tsx",
    "src/pages/tributario/IpiSimulador.tsx",
@@ -10441,7 +10363,6 @@
    "src/pages/tributario/IrpjCsllLucroReal.types.ts"
   ],
   "src/pages/tributario/IrpjCsllLucroReal.tsx": [
-   "src/components/layout/MainLayout.tsx",
    "src/components/layout/PageHeader.tsx",
    "src/components/ui/alert.tsx",
    "src/components/ui/card.tsx",
@@ -10495,7 +10416,6 @@
    "src/pages/tributario/IcmsStDifal.helpers.ts"
   ],
   "src/pages/tributario/Monofasico.tsx": [
-   "src/components/layout/MainLayout.tsx",
    "src/components/layout/PageHeader.tsx",
    "src/components/tributario/monofasico/DetalhamentoTable.tsx",
    "src/components/tributario/monofasico/MixEditor.tsx",
@@ -10535,7 +10455,6 @@
    "src/components/ui/label.tsx"
   ],
   "src/pages/tributario/ObrigacoesAcessorias.tsx": [
-   "src/components/layout/MainLayout.tsx",
    "src/components/layout/PageHeader.tsx",
    "src/components/tributario/ConformidadeCard.tsx",
    "src/components/tributario/ConformidadeHistoricoCard.tsx",
@@ -10559,7 +10478,6 @@
    "src/pages/tributario/obrigacoes-helpers.ts"
   ],
   "src/pages/tributario/ObservabilidadeDigest.tsx": [
-   "src/components/layout/MainLayout.tsx",
    "src/components/layout/PageHeader.tsx",
    "src/components/ui/alert.tsx",
    "src/components/ui/badge.tsx",
@@ -10617,7 +10535,6 @@
    "src/pages/tributario/oportunidades-elisao/KpisCards.tsx"
   ],
   "src/pages/tributario/PerDcomp.tsx": [
-   "src/components/layout/MainLayout.tsx",
    "src/components/layout/PageHeader.tsx",
    "src/components/reforma-tributaria/PerDcompPanel.tsx",
    "src/hooks/useAuth.tsx"
@@ -10644,7 +10561,6 @@
    "src/lib/tributario/pis-cofins/index.ts"
   ],
   "src/pages/tributario/PisCofinsCreditos.tsx": [
-   "src/components/layout/MainLayout.tsx",
    "src/components/layout/PageHeader.tsx",
    "src/components/ui/alert.tsx",
    "src/components/ui/badge.tsx",
@@ -10669,7 +10585,6 @@
    "src/pages/tributario/PisCofinsCreditos.helpers.ts"
   ],
   "src/pages/tributario/PreferenciasDigest.tsx": [
-   "src/components/layout/MainLayout.tsx",
    "src/components/layout/PageHeader.tsx",
    "src/components/ui/alert.tsx",
    "src/components/ui/badge.tsx",
@@ -10707,13 +10622,11 @@
    "src/lib/tributario/relatorio-pdf.ts"
   ],
   "src/pages/tributario/RelatoriosContabeis.tsx": [
-   "src/components/layout/MainLayout.tsx",
    "src/components/layout/PageHeader.tsx",
    "src/components/reforma-tributaria/RelatoriosContabeisTributarios.tsx",
    "src/hooks/useAuth.tsx"
   ],
   "src/pages/tributario/RetencoesFonte.tsx": [
-   "src/components/layout/MainLayout.tsx",
    "src/components/layout/PageHeader.tsx",
    "src/components/reforma-tributaria/RetencoesFonte.tsx",
    "src/hooks/useAuth.tsx"
@@ -10771,13 +10684,11 @@
    "src/pages/tributario/obrigacoes-helpers.ts"
   ],
   "src/pages/tributario/SpedExport.tsx": [
-   "src/components/layout/MainLayout.tsx",
    "src/components/layout/PageHeader.tsx",
    "src/components/reforma-tributaria/ExportacaoSPED.tsx",
    "src/hooks/useAuth.tsx"
   ],
   "src/pages/tributario/SplitPayment.tsx": [
-   "src/components/layout/MainLayout.tsx",
    "src/components/layout/PageHeader.tsx",
    "src/components/reforma-tributaria/SplitPaymentPanel.tsx"
   ],
@@ -10941,7 +10852,6 @@
   ],
   "src/routes/adminRoutes.tsx": [
    "src/components/auth/ProtectedRoute.tsx",
-   "src/components/layout/MainLayout.tsx",
    "src/routes/adminPages.ts"
   ],
   "src/routes/analisePages.ts": [
@@ -10954,7 +10864,6 @@
   ],
   "src/routes/analiseRoutes.tsx": [
    "src/components/auth/ProtectedRoute.tsx",
-   "src/components/layout/MainLayout.tsx",
    "src/routes/analisePages.ts"
   ],
   "src/routes/contabilPages.ts": [
@@ -10966,7 +10875,6 @@
   ],
   "src/routes/contabilRoutes.tsx": [
    "src/components/auth/ProtectedRoute.tsx",
-   "src/components/layout/MainLayout.tsx",
    "src/routes/contabilPages.ts"
   ],
   "src/routes/financeiroPages.ts": [
@@ -10993,7 +10901,6 @@
   ],
   "src/routes/financeiroRoutes.tsx": [
    "src/components/auth/ProtectedRoute.tsx",
-   "src/components/layout/MainLayout.tsx",
    "src/routes/financeiroPages.ts"
   ],
   "src/routes/fiscalPages.ts": [
@@ -11026,8 +10933,11 @@
   ],
   "src/routes/geralRoutes.tsx": [
    "src/components/auth/ProtectedRoute.tsx",
-   "src/components/layout/MainLayout.tsx",
    "src/routes/geralPages.ts"
+  ],
+  "src/routes/layoutRoutes.tsx": [
+   "src/components/auth/ProtectedRoute.tsx",
+   "src/components/layout/MainLayout.tsx"
   ],
   "src/routes/reformaTributariaPages.ts": [
    "src/pages/ReformaTributaria.tsx",
