@@ -38,6 +38,7 @@ import { fiscalRoutes } from './routes/fiscalRoutes';
 import { adminRoutes } from './routes/adminRoutes';
 import { reformaTributariaRoutes } from './routes/reformaTributariaRoutes';
 import { tributarioRoutes } from './routes/tributarioRoutes';
+import { LayoutProtegido } from './routes/layoutRoutes';
 const Auth = lazy(() => import('./pages/Auth'));
 const CorporateOnboarding = lazy(() => import('./pages/auth/CorporateOnboarding'));
 const ResetPassword = lazy(() => import('./pages/ResetPassword'));
@@ -84,21 +85,25 @@ function AppRoutes() {
               {import.meta.env.DEV && <Route path="/__especimes" element={<Especimes />} />}
               <Route path="/theme-diagnostics" element={<ThemeDiagnostics />} />
 
-              {analiseRoutes()}
+              {/* Casca unica autenticada: MainLayout monta uma vez e so
+                  o conteudo do <Outlet> troca entre rotas. */}
+              <Route element={<LayoutProtegido />}>
+                {analiseRoutes()}
 
-              {contabilRoutes()}
+                {contabilRoutes()}
 
-              {financeiroRoutes()}
+                {financeiroRoutes()}
 
-              {geralRoutes()}
+                {geralRoutes()}
 
-              {fiscalRoutes()}
+                {fiscalRoutes()}
 
-              {adminRoutes()}
+                {adminRoutes()}
 
-              {reformaTributariaRoutes()}
+                {reformaTributariaRoutes()}
 
-              {tributarioRoutes()}
+                {tributarioRoutes()}
+              </Route>
 
               <Route path="*" element={<NotFound />} />
             </Routes>

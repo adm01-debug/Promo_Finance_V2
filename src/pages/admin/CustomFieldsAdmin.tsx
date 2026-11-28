@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { PageHeader, PageBackground } from '@/components/layout/PageHeader';
 import { Settings2, Plus, Trash2, Settings } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -127,7 +126,7 @@ export default function CustomFieldsAdmin() {
   };
 
   return (
-    <MainLayout>
+    <>
       <div className="relative min-h-screen">
         <PageBackground />
 
@@ -368,6 +367,6 @@ export default function CustomFieldsAdmin() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
-    </MainLayout>
+    </>
   );
 }

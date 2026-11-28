@@ -11,7 +11,6 @@ import {
   Share2,
   Star,
 } from 'lucide-react';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -150,143 +149,141 @@ export default function MinhasPreferencias() {
   }, [rows]);
 
   return (
-    <MainLayout>
-      <TooltipProvider>
-        <motion.div
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.25 }}
-          className="space-y-6"
-        >
-          {/* Header */}
-          <div className="flex items-center justify-between flex-wrap gap-3">
-            <div className="flex items-center gap-3">
-              <Button variant="ghost" size="icon" asChild>
-                <Link to="/configuracoes" aria-label="Voltar para Configurações">
-                  <ArrowLeft className="h-4 w-4" />
-                </Link>
-              </Button>
-              <div>
-                <h1 className="text-2xl font-bold tracking-tight font-display">
-                  Minhas preferências
-                </h1>
-                <p className="text-sm text-muted-foreground">
-                  Veja e ajuste os presets de filtros e colunas que sincronizam entre seus
-                  dispositivos.
-                </p>
-              </div>
-            </div>
-            <div className="flex items-center gap-2 flex-wrap">
-              <Button asChild variant="outline" className="gap-2">
-                <Link to="/configuracoes/filtros-salvos">
-                  <FilterIcon className="h-4 w-4" />
-                  Diagnóstico
-                </Link>
-              </Button>
-              <Button
-                onClick={() => refetch()}
-                disabled={isFetching}
-                className="gap-2"
-                variant="outline"
-              >
-                {isFetching ? (
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                ) : (
-                  <RefreshCw className="h-4 w-4" />
-                )}
-                Atualizar
-              </Button>
+    <TooltipProvider>
+      <motion.div
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.25 }}
+        className="space-y-6"
+      >
+        {/* Header */}
+        <div className="flex items-center justify-between flex-wrap gap-3">
+          <div className="flex items-center gap-3">
+            <Button variant="ghost" size="icon" asChild>
+              <Link to="/configuracoes" aria-label="Voltar para Configurações">
+                <ArrowLeft className="h-4 w-4" />
+              </Link>
+            </Button>
+            <div>
+              <h1 className="text-2xl font-bold tracking-tight font-display">
+                Minhas preferências
+              </h1>
+              <p className="text-sm text-muted-foreground">
+                Veja e ajuste os presets de filtros e colunas que sincronizam entre seus
+                dispositivos.
+              </p>
             </div>
           </div>
-
-          {/* Resumo */}
-          <div className="grid gap-3 md:grid-cols-4">
-            <Card>
-              <CardContent className="p-4">
-                <div className="text-xs text-muted-foreground">Presets salvos</div>
-                <div className="text-2xl font-bold mt-1">{totals.total}</div>
-              </CardContent>
-            </Card>
-            <Card>
-              <CardContent className="p-4">
-                <div className="text-xs text-muted-foreground">Módulos com presets</div>
-                <div className="text-2xl font-bold mt-1">{totals.modulos}</div>
-              </CardContent>
-            </Card>
-            <Card>
-              <CardContent className="p-4">
-                <div className="text-xs text-muted-foreground flex items-center gap-1">
-                  <Star className="h-3 w-3" /> Marcados como padrão
-                </div>
-                <div className="text-2xl font-bold mt-1">{totals.defaults}</div>
-              </CardContent>
-            </Card>
-            <Card>
-              <CardContent className="p-4">
-                <div className="text-xs text-muted-foreground flex items-center gap-1">
-                  <Share2 className="h-3 w-3" /> Compartilhados
-                </div>
-                <div className="text-2xl font-bold mt-1">{totals.shared}</div>
-              </CardContent>
-            </Card>
-          </div>
-
-          {/* Lista por módulo */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-base">Presets por módulo</CardTitle>
-              <CardDescription>
-                Cada preset guarda filtros, ordenação e colunas visíveis. O preset marcado como
-                padrão é aplicado automaticamente ao abrir a tela.
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="relative mb-4">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                <Input
-                  placeholder="Buscar por nome do preset ou módulo…"
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  className="pl-9"
-                />
-              </div>
-
-              {isLoading ? (
-                <div className="flex items-center justify-center py-12">
-                  <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
-                </div>
+          <div className="flex items-center gap-2 flex-wrap">
+            <Button asChild variant="outline" className="gap-2">
+              <Link to="/configuracoes/filtros-salvos">
+                <FilterIcon className="h-4 w-4" />
+                Diagnóstico
+              </Link>
+            </Button>
+            <Button
+              onClick={() => refetch()}
+              disabled={isFetching}
+              className="gap-2"
+              variant="outline"
+            >
+              {isFetching ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
               ) : (
-                <ScrollArea className="max-h-[65vh]">
-                  <div className="space-y-6">
-                    {groups.map((g) => (
-                      <ModuleSection
-                        key={g.entry.entityType}
-                        group={g}
-                        onToggleDefault={(r) => setDefault.mutate(r)}
-                        onStopSharing={(r) => stopSharing.mutate(r)}
-                        onDelete={(r) => remove.mutate(r)}
-                        busyId={
-                          setDefault.isPending || stopSharing.isPending || remove.isPending
-                            ? ((setDefault.variables as PreferenciaRow | undefined)?.id ??
-                              (stopSharing.variables as PreferenciaRow | undefined)?.id ??
-                              (remove.variables as PreferenciaRow | undefined)?.id ??
-                              null)
-                            : null
-                        }
-                      />
-                    ))}
-                    {groups.length === 0 && (
-                      <p className="text-sm text-muted-foreground text-center py-6">
-                        Nenhum preset encontrado{search ? ` para “${search}”` : ''}.
-                      </p>
-                    )}
-                  </div>
-                </ScrollArea>
+                <RefreshCw className="h-4 w-4" />
               )}
+              Atualizar
+            </Button>
+          </div>
+        </div>
+
+        {/* Resumo */}
+        <div className="grid gap-3 md:grid-cols-4">
+          <Card>
+            <CardContent className="p-4">
+              <div className="text-xs text-muted-foreground">Presets salvos</div>
+              <div className="text-2xl font-bold mt-1">{totals.total}</div>
             </CardContent>
           </Card>
-        </motion.div>
-      </TooltipProvider>
-    </MainLayout>
+          <Card>
+            <CardContent className="p-4">
+              <div className="text-xs text-muted-foreground">Módulos com presets</div>
+              <div className="text-2xl font-bold mt-1">{totals.modulos}</div>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardContent className="p-4">
+              <div className="text-xs text-muted-foreground flex items-center gap-1">
+                <Star className="h-3 w-3" /> Marcados como padrão
+              </div>
+              <div className="text-2xl font-bold mt-1">{totals.defaults}</div>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardContent className="p-4">
+              <div className="text-xs text-muted-foreground flex items-center gap-1">
+                <Share2 className="h-3 w-3" /> Compartilhados
+              </div>
+              <div className="text-2xl font-bold mt-1">{totals.shared}</div>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Lista por módulo */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-base">Presets por módulo</CardTitle>
+            <CardDescription>
+              Cada preset guarda filtros, ordenação e colunas visíveis. O preset marcado como padrão
+              é aplicado automaticamente ao abrir a tela.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="relative mb-4">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+              <Input
+                placeholder="Buscar por nome do preset ou módulo…"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                className="pl-9"
+              />
+            </div>
+
+            {isLoading ? (
+              <div className="flex items-center justify-center py-12">
+                <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+              </div>
+            ) : (
+              <ScrollArea className="max-h-[65vh]">
+                <div className="space-y-6">
+                  {groups.map((g) => (
+                    <ModuleSection
+                      key={g.entry.entityType}
+                      group={g}
+                      onToggleDefault={(r) => setDefault.mutate(r)}
+                      onStopSharing={(r) => stopSharing.mutate(r)}
+                      onDelete={(r) => remove.mutate(r)}
+                      busyId={
+                        setDefault.isPending || stopSharing.isPending || remove.isPending
+                          ? ((setDefault.variables as PreferenciaRow | undefined)?.id ??
+                            (stopSharing.variables as PreferenciaRow | undefined)?.id ??
+                            (remove.variables as PreferenciaRow | undefined)?.id ??
+                            null)
+                          : null
+                      }
+                    />
+                  ))}
+                  {groups.length === 0 && (
+                    <p className="text-sm text-muted-foreground text-center py-6">
+                      Nenhum preset encontrado{search ? ` para “${search}”` : ''}.
+                    </p>
+                  )}
+                </div>
+              </ScrollArea>
+            )}
+          </CardContent>
+        </Card>
+      </motion.div>
+    </TooltipProvider>
   );
 }

@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { Button } from '@/components/ui/button';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
@@ -269,109 +268,107 @@ export default function AdminTelemetriaPage() {
   };
 
   return (
-    <MainLayout>
-      <div className="space-y-6 max-w-7xl mx-auto">
-        {/* Header */}
-        <div className="flex items-center justify-between flex-wrap gap-4">
-          <div className="flex items-center gap-3">
-            <Activity className="h-7 w-7 text-primary" />
-            <div>
-              <h1 className="text-2xl font-bold">Telemetria de Queries</h1>
-              <p className="text-sm text-muted-foreground">
-                Monitoramento de performance do banco externo
-              </p>
-            </div>
-          </div>
-          <div className="flex items-center gap-2 flex-wrap">
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={handleExportCSV}
-              disabled={rows.length === 0}
-            >
-              <Download className="h-3.5 w-3.5 mr-1.5" />
-              CSV
-            </Button>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={handleExportPDF}
-              disabled={rows.length === 0}
-            >
-              <FileText className="h-3.5 w-3.5 mr-1.5" />
-              PDF
-            </Button>
-            <Button variant="outline" size="sm" onClick={handleCleanup}>
-              <Trash2 className="h-3.5 w-3.5 mr-1.5" />
-              Limpar +7d
-            </Button>
-            <Button variant="outline" size="sm" onClick={() => refetch()} disabled={isRefetching}>
-              <RefreshCw className={`h-3.5 w-3.5 mr-1.5 ${isRefetching ? 'animate-spin' : ''}`} />
-              Atualizar
-            </Button>
+    <div className="space-y-6 max-w-7xl mx-auto">
+      {/* Header */}
+      <div className="flex items-center justify-between flex-wrap gap-4">
+        <div className="flex items-center gap-3">
+          <Activity className="h-7 w-7 text-primary" />
+          <div>
+            <h1 className="text-2xl font-bold">Telemetria de Queries</h1>
+            <p className="text-sm text-muted-foreground">
+              Monitoramento de performance do banco externo
+            </p>
           </div>
         </div>
-
-        {/* Stats Cards */}
-        <TelemetriaStatsCards
-          verySlow={verySlow}
-          slow={slow}
-          errors={errors}
-          avgDuration={avgDuration}
-          formatDuration={formatDuration}
-        />
-
-        {/* Performance Metrics */}
-        <PerformanceMetrics />
-
-        {/* Alertas de Regressão */}
-        <PerformanceAlertsPanel />
-
-        {/* Invariantes de Integridade de Dados */}
-        <IntegrityAlertsPanel />
-
-        {/* Auditoria de acessos entre empresas (public.get_acessos_suspeitos) */}
-        <AcessosSuspeitosPanel />
-
-        {/* Saude dos catalogos tributarios (public.get_catalogos_tributarios_health) */}
-        <CatalogosTributariosHealthPanel />
-
-        {/* Historico diario da saude dos catalogos */}
-        <CatalogosTributariosHistoryPanel />
-
-        {/* Cobertura fiscal por UF e ultima carga de seeds */}
-        <CoberturaFiscalUFPanel />
-
-        {/* Governança de retenção: políticas vigentes por tabela */}
-        <RetentionPoliciesPanel />
-
-        {/* Histórico da retenção diária */}
-        <RetentionHistoryPanel />
-
-        {/* Tendência Semanal */}
-        <PerformanceAlertsWeeklyTrend />
-
-        {/* Top Offenders */}
-        <TelemetriaTopOffenders topOffenders={topOffenders} formatDuration={formatDuration} />
-
-        {/* Charts */}
-        <TelemetryCharts rows={rows} timeFilter={timeFilter} />
-
-        {/* Filters */}
-        <TelemetriaFilters
-          severityFilter={severityFilter}
-          timeFilter={timeFilter}
-          customDateFrom={customDateFrom}
-          customDateTo={customDateTo}
-          rowCount={rows.length}
-          onSeverityChange={setSeverityFilter}
-          onTimeChange={setTimeFilter}
-          onCustomDateFromChange={setCustomDateFrom}
-          onCustomDateToChange={setCustomDateTo}
-        />
-
-        <TelemetriaTable rows={rows} isLoading={isLoading} />
+        <div className="flex items-center gap-2 flex-wrap">
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={handleExportCSV}
+            disabled={rows.length === 0}
+          >
+            <Download className="h-3.5 w-3.5 mr-1.5" />
+            CSV
+          </Button>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={handleExportPDF}
+            disabled={rows.length === 0}
+          >
+            <FileText className="h-3.5 w-3.5 mr-1.5" />
+            PDF
+          </Button>
+          <Button variant="outline" size="sm" onClick={handleCleanup}>
+            <Trash2 className="h-3.5 w-3.5 mr-1.5" />
+            Limpar +7d
+          </Button>
+          <Button variant="outline" size="sm" onClick={() => refetch()} disabled={isRefetching}>
+            <RefreshCw className={`h-3.5 w-3.5 mr-1.5 ${isRefetching ? 'animate-spin' : ''}`} />
+            Atualizar
+          </Button>
+        </div>
       </div>
-    </MainLayout>
+
+      {/* Stats Cards */}
+      <TelemetriaStatsCards
+        verySlow={verySlow}
+        slow={slow}
+        errors={errors}
+        avgDuration={avgDuration}
+        formatDuration={formatDuration}
+      />
+
+      {/* Performance Metrics */}
+      <PerformanceMetrics />
+
+      {/* Alertas de Regressão */}
+      <PerformanceAlertsPanel />
+
+      {/* Invariantes de Integridade de Dados */}
+      <IntegrityAlertsPanel />
+
+      {/* Auditoria de acessos entre empresas (public.get_acessos_suspeitos) */}
+      <AcessosSuspeitosPanel />
+
+      {/* Saude dos catalogos tributarios (public.get_catalogos_tributarios_health) */}
+      <CatalogosTributariosHealthPanel />
+
+      {/* Historico diario da saude dos catalogos */}
+      <CatalogosTributariosHistoryPanel />
+
+      {/* Cobertura fiscal por UF e ultima carga de seeds */}
+      <CoberturaFiscalUFPanel />
+
+      {/* Governança de retenção: políticas vigentes por tabela */}
+      <RetentionPoliciesPanel />
+
+      {/* Histórico da retenção diária */}
+      <RetentionHistoryPanel />
+
+      {/* Tendência Semanal */}
+      <PerformanceAlertsWeeklyTrend />
+
+      {/* Top Offenders */}
+      <TelemetriaTopOffenders topOffenders={topOffenders} formatDuration={formatDuration} />
+
+      {/* Charts */}
+      <TelemetryCharts rows={rows} timeFilter={timeFilter} />
+
+      {/* Filters */}
+      <TelemetriaFilters
+        severityFilter={severityFilter}
+        timeFilter={timeFilter}
+        customDateFrom={customDateFrom}
+        customDateTo={customDateTo}
+        rowCount={rows.length}
+        onSeverityChange={setSeverityFilter}
+        onTimeChange={setTimeFilter}
+        onCustomDateFromChange={setCustomDateFrom}
+        onCustomDateToChange={setCustomDateTo}
+      />
+
+      <TelemetriaTable rows={rows} isLoading={isLoading} />
+    </div>
   );
 }

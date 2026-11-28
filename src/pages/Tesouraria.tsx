@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { Building2, Grid3X3, Wallet, ArrowLeftRight, Plus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ConsolidacaoMultiCNPJ } from '@/components/tesouraria/ConsolidacaoMultiCNPJ';
@@ -14,7 +13,7 @@ export default function Tesouraria() {
   const [isTransferOpen, setIsTransferOpen] = useState(false);
 
   return (
-    <MainLayout>
+    <>
       <div className="space-y-6">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
@@ -70,6 +69,6 @@ export default function Tesouraria() {
       </div>
 
       <TransferenciaDialog open={isTransferOpen} onOpenChange={setIsTransferOpen} />
-    </MainLayout>
+    </>
   );
 }

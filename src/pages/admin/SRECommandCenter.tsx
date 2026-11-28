@@ -1,6 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -81,11 +80,9 @@ export default function SRECommandCenter() {
 
   if (isAdmin === null) {
     return (
-      <MainLayout>
-        <div className="p-6">
-          <FallbackPanel />
-        </div>
-      </MainLayout>
+      <div className="p-6">
+        <FallbackPanel />
+      </div>
     );
   }
 
@@ -94,61 +91,59 @@ export default function SRECommandCenter() {
   const meta = TAB_META[tab];
 
   return (
-    <MainLayout>
-      <div className="p-6 space-y-6">
-        <header className="space-y-1">
-          <h1 className="text-2xl font-semibold flex items-center gap-2">
-            <Gauge className="h-6 w-6 text-primary" aria-hidden />
-            SRE Command Center
-          </h1>
-          <p className="text-sm text-muted-foreground">
-            Visão unificada de confiabilidade — {meta.description}.
-          </p>
-        </header>
+    <div className="p-6 space-y-6">
+      <header className="space-y-1">
+        <h1 className="text-2xl font-semibold flex items-center gap-2">
+          <Gauge className="h-6 w-6 text-primary" aria-hidden />
+          SRE Command Center
+        </h1>
+        <p className="text-sm text-muted-foreground">
+          Visão unificada de confiabilidade — {meta.description}.
+        </p>
+      </header>
 
-        <Tabs value={tab} onValueChange={handleTabChange} className="space-y-4">
-          <TabsList className="grid grid-cols-2 md:grid-cols-4 w-full">
-            {(Object.keys(TAB_META) as TabKey[]).map((key) => {
-              const Icon = TAB_META[key].icon;
-              return (
-                <TabsTrigger key={key} value={key} className="gap-2">
-                  <Icon className="h-4 w-4" aria-hidden />
-                  <span className="hidden sm:inline">{TAB_META[key].label}</span>
-                </TabsTrigger>
-              );
-            })}
-          </TabsList>
+      <Tabs value={tab} onValueChange={handleTabChange} className="space-y-4">
+        <TabsList className="grid grid-cols-2 md:grid-cols-4 w-full">
+          {(Object.keys(TAB_META) as TabKey[]).map((key) => {
+            const Icon = TAB_META[key].icon;
+            return (
+              <TabsTrigger key={key} value={key} className="gap-2">
+                <Icon className="h-4 w-4" aria-hidden />
+                <span className="hidden sm:inline">{TAB_META[key].label}</span>
+              </TabsTrigger>
+            );
+          })}
+        </TabsList>
 
-          <TabsContent value="slo" className="space-y-4">
-            <Card>
-              <CardHeader>
-                <CardTitle className="text-lg">SLO & Error Budget</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <SLOPanel />
-              </CardContent>
-            </Card>
-          </TabsContent>
+        <TabsContent value="slo" className="space-y-4">
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-lg">SLO & Error Budget</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <SLOPanel />
+            </CardContent>
+          </Card>
+        </TabsContent>
 
-          <TabsContent value="system">
-            <Suspense fallback={<FallbackPanel />}>
-              <AdminSystemHealth />
-            </Suspense>
-          </TabsContent>
+        <TabsContent value="system">
+          <Suspense fallback={<FallbackPanel />}>
+            <AdminSystemHealth />
+          </Suspense>
+        </TabsContent>
 
-          <TabsContent value="edge">
-            <Suspense fallback={<FallbackPanel />}>
-              <AdminEdgeHealth />
-            </Suspense>
-          </TabsContent>
+        <TabsContent value="edge">
+          <Suspense fallback={<FallbackPanel />}>
+            <AdminEdgeHealth />
+          </Suspense>
+        </TabsContent>
 
-          <TabsContent value="telemetry">
-            <Suspense fallback={<FallbackPanel />}>
-              <AdminTelemetria />
-            </Suspense>
-          </TabsContent>
-        </Tabs>
-      </div>
-    </MainLayout>
+        <TabsContent value="telemetry">
+          <Suspense fallback={<FallbackPanel />}>
+            <AdminTelemetria />
+          </Suspense>
+        </TabsContent>
+      </Tabs>
+    </div>
   );
 }

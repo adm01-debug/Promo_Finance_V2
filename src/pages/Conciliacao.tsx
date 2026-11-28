@@ -16,7 +16,6 @@ import { DivergenciasConciliacaoPanel } from '@/components/conciliacao/Divergenc
 import { ConciliacaoRetroativaPanel } from '@/components/conciliacao/ConciliacaoRetroativaPanel';
 import { ConciliacaoAuditPanel } from '@/components/conciliacao/ConciliacaoAuditPanel';
 import { ConfiguracaoConciliacaoPanel } from '@/components/conciliacao/ConfiguracaoConciliacaoPanel';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { ConciliacaoManualDialog } from '@/components/conciliacao/ConciliacaoManualDialog';
 import { ConciliacaoSplitDialog } from '@/components/conciliacao/ConciliacaoSplitDialog';
 import { RelatorioImportacaoDialog } from '@/components/conciliacao/RelatorioImportacaoDialog';
@@ -160,147 +159,144 @@ export default function Conciliacao() {
   useHighlightFromUrl('txId', sortedTransacoes.length > 0);
 
   return (
-    <MainLayout>
-      <motion.div
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
-        className="space-y-6"
-      >
-        {/* Page Header */}
-        <ConciliacaoPageHeader
-          setShowSugestoesFila={setShowSugestoesFila}
-          showSugestoesFila={showSugestoesFila}
-          transacoesImportadas={transacoesImportadas}
-          exportData={exportData}
-          filters={filters}
-          setShowImportDialog={setShowImportDialog}
-          showImportDialog={showImportDialog}
-          handleImportSuccess={handleImportSuccess}
-          selectedBanco={selectedBanco}
+    <motion.div
+      variants={containerVariants}
+      initial="hidden"
+      animate="visible"
+      className="space-y-6"
+    >
+      {/* Page Header */}
+      <ConciliacaoPageHeader
+        setShowSugestoesFila={setShowSugestoesFila}
+        showSugestoesFila={showSugestoesFila}
+        transacoesImportadas={transacoesImportadas}
+        exportData={exportData}
+        filters={filters}
+        setShowImportDialog={setShowImportDialog}
+        showImportDialog={showImportDialog}
+        handleImportSuccess={handleImportSuccess}
+        selectedBanco={selectedBanco}
+      />
+
+      {/* Global Progress Bar */}
+      {totalTransacoes > 0 && (
+        <ConciliacaoConteudo
+          percentualConciliado={percentualConciliado}
+          conciliadas={conciliadas}
+          totalTransacoes={totalTransacoes}
+          pendentes={pendentes}
         />
+      )}
 
-        {/* Global Progress Bar */}
-        {totalTransacoes > 0 && (
-          <ConciliacaoConteudo
-            percentualConciliado={percentualConciliado}
-            conciliadas={conciliadas}
-            totalTransacoes={totalTransacoes}
+      {/* Main Tabs */}
+      <motion.div variants={itemVariants}>
+        <Tabs value={mainTab} onValueChange={setMainTab}>
+          <TabsList className="w-full justify-start">
+            <TabsTrigger value="conciliacao" className="gap-2">
+              <Link2 className="h-4 w-4" />
+              Conciliação
+            </TabsTrigger>
+            <TabsTrigger value="dashboard" className="gap-2">
+              <BarChart3 className="h-4 w-4" />
+              Dashboard
+            </TabsTrigger>
+            <TabsTrigger value="regras" className="gap-2 relative">
+              <Zap className="h-4 w-4" />
+              Regras
+              <Badge className="absolute -top-1 -right-1 h-4 w-4 flex items-center justify-center p-0 bg-primary text-[8px]">
+                New
+              </Badge>
+            </TabsTrigger>
+            <TabsTrigger value="extrato" className="gap-2">
+              <Database className="h-4 w-4" />
+              Extrato
+            </TabsTrigger>
+            <TabsTrigger value="sessoes" className="gap-2">
+              <History className="h-4 w-4" />
+              Sessões
+            </TabsTrigger>
+            <TabsTrigger value="divergencias" className="gap-2">
+              <AlertTriangle className="h-4 w-4" />
+              Divergências
+            </TabsTrigger>
+            <TabsTrigger value="auditoria" className="gap-2">
+              <Shield className="h-4 w-4" />
+              Auditoria
+            </TabsTrigger>
+            <TabsTrigger value="retroativo" className="gap-2">
+              <Clock className="h-4 w-4" />
+              Retroativo
+            </TabsTrigger>
+            <TabsTrigger value="configuracoes" className="gap-2">
+              <Keyboard className="h-4 w-4" />
+              Ajustes
+            </TabsTrigger>
+          </TabsList>
+
+          <ConciliacaoPendentes
+            statusTab={statusTab}
+            setStatusTab={setStatusTab}
             pendentes={pendentes}
+            conciliadas={conciliadas}
+            searchTerm={searchTerm}
+            setSearchTerm={setSearchTerm}
+            filters={filters}
+            setFilters={setFilters}
+            sort={sort}
+            setSort={setSort}
+            visibleCols={visibleCols}
+            setVisibleCols={setVisibleCols}
+            activePresetId={activePresetId}
+            handleLoadPreset={handleLoadPreset}
+            handleClearPreset={handleClearPreset}
+            showSugestoesFila={showSugestoesFila}
+            transacoesImportadas={transacoesImportadas}
+            lancamentosSistema={lancamentosSistema}
+            handleConfirmarMatch={handleConfirmarMatch}
+            handleRejeitarMatch={handleRejeitarMatch}
+            handleConciliarManual={handleConciliarManual}
+            selectedIds={selectedIds}
+            filteredTransacoes={filteredTransacoes}
+            toggleSelectAll={toggleSelectAll}
+            sortedTransacoes={sortedTransacoes}
+            toggleSelect={toggleSelect}
+            showCol={showCol}
+            handleConciliar={handleConciliar}
+            setSelectedTransacaoManual={setSelectedTransacaoManual}
+            setShowManualDialog={setShowManualDialog}
+            setSelectedTransacaoSplit={setSelectedTransacaoSplit}
+            setShowSplitDialog={setShowSplitDialog}
+            handleIgnorar={handleIgnorar}
+            handleDesfazerConciliacao={handleDesfazerConciliacao}
+            transacoesQuery={transacoesQuery}
           />
-        )}
 
-        {/* Main Tabs */}
-        <motion.div variants={itemVariants}>
-          <Tabs value={mainTab} onValueChange={setMainTab}>
-            <TabsList className="w-full justify-start">
-              <TabsTrigger value="conciliacao" className="gap-2">
-                <Link2 className="h-4 w-4" />
-                Conciliação
-              </TabsTrigger>
-              <TabsTrigger value="dashboard" className="gap-2">
-                <BarChart3 className="h-4 w-4" />
-                Dashboard
-              </TabsTrigger>
-              <TabsTrigger value="regras" className="gap-2 relative">
-                <Zap className="h-4 w-4" />
-                Regras
-                <Badge className="absolute -top-1 -right-1 h-4 w-4 flex items-center justify-center p-0 bg-primary text-[8px]">
-                  New
-                </Badge>
-              </TabsTrigger>
-              <TabsTrigger value="extrato" className="gap-2">
-                <Database className="h-4 w-4" />
-                Extrato
-              </TabsTrigger>
-              <TabsTrigger value="sessoes" className="gap-2">
-                <History className="h-4 w-4" />
-                Sessões
-              </TabsTrigger>
-              <TabsTrigger value="divergencias" className="gap-2">
-                <AlertTriangle className="h-4 w-4" />
-                Divergências
-              </TabsTrigger>
-              <TabsTrigger value="auditoria" className="gap-2">
-                <Shield className="h-4 w-4" />
-                Auditoria
-              </TabsTrigger>
-              <TabsTrigger value="retroativo" className="gap-2">
-                <Clock className="h-4 w-4" />
-                Retroativo
-              </TabsTrigger>
-              <TabsTrigger value="configuracoes" className="gap-2">
-                <Keyboard className="h-4 w-4" />
-                Ajustes
-              </TabsTrigger>
-            </TabsList>
-
-            <ConciliacaoPendentes
-              statusTab={statusTab}
-              setStatusTab={setStatusTab}
-              pendentes={pendentes}
-              conciliadas={conciliadas}
-              searchTerm={searchTerm}
-              setSearchTerm={setSearchTerm}
-              filters={filters}
-              setFilters={setFilters}
-              sort={sort}
-              setSort={setSort}
-              visibleCols={visibleCols}
-              setVisibleCols={setVisibleCols}
-              activePresetId={activePresetId}
-              handleLoadPreset={handleLoadPreset}
-              handleClearPreset={handleClearPreset}
-              showSugestoesFila={showSugestoesFila}
-              transacoesImportadas={transacoesImportadas}
-              lancamentosSistema={lancamentosSistema}
-              handleConfirmarMatch={handleConfirmarMatch}
-              handleRejeitarMatch={handleRejeitarMatch}
-              handleConciliarManual={handleConciliarManual}
-              selectedIds={selectedIds}
-              filteredTransacoes={filteredTransacoes}
-              toggleSelectAll={toggleSelectAll}
-              sortedTransacoes={sortedTransacoes}
-              toggleSelect={toggleSelect}
-              showCol={showCol}
-              handleConciliar={handleConciliar}
-              setSelectedTransacaoManual={setSelectedTransacaoManual}
-              setShowManualDialog={setShowManualDialog}
-              setSelectedTransacaoSplit={setSelectedTransacaoSplit}
-              setShowSplitDialog={setShowSplitDialog}
-              handleIgnorar={handleIgnorar}
-              handleDesfazerConciliacao={handleDesfazerConciliacao}
-              transacoesQuery={transacoesQuery}
-            />
-
-            <TabsContent value="dashboard" className="mt-4">
-              <ConciliacaoDashboard />
-            </TabsContent>
-            <TabsContent value="regras" className="mt-4">
-              <RegrasConciliacaoPanel />
-            </TabsContent>
-            <TabsContent value="extrato" className="mt-4">
-              <ExtratoBancarioPanel contaBancariaId={selectedBanco} />
-            </TabsContent>
-            <TabsContent value="sessoes" className="mt-4">
-              <SessoesConciliacaoPanel />
-            </TabsContent>
-            <TabsContent value="divergencias" className="mt-4">
-              <DivergenciasConciliacaoPanel />
-            </TabsContent>
-            <TabsContent value="auditoria" className="mt-4">
-              <ConciliacaoAuditPanel />
-            </TabsContent>
-            <TabsContent value="retroativo" className="mt-4">
-              <ConciliacaoRetroativaPanel />
-            </TabsContent>
-            <TabsContent value="configuracoes" className="mt-4">
-              <ConfiguracaoConciliacaoPanel />
-            </TabsContent>
-          </Tabs>
-        </motion.div>
+          <TabsContent value="dashboard" className="mt-4">
+            <ConciliacaoDashboard />
+          </TabsContent>
+          <TabsContent value="regras" className="mt-4">
+            <RegrasConciliacaoPanel />
+          </TabsContent>
+          <TabsContent value="extrato" className="mt-4">
+            <ExtratoBancarioPanel contaBancariaId={selectedBanco} />
+          </TabsContent>
+          <TabsContent value="sessoes" className="mt-4">
+            <SessoesConciliacaoPanel />
+          </TabsContent>
+          <TabsContent value="divergencias" className="mt-4">
+            <DivergenciasConciliacaoPanel />
+          </TabsContent>
+          <TabsContent value="auditoria" className="mt-4">
+            <ConciliacaoAuditPanel />
+          </TabsContent>
+          <TabsContent value="retroativo" className="mt-4">
+            <ConciliacaoRetroativaPanel />
+          </TabsContent>
+          <TabsContent value="configuracoes" className="mt-4">
+            <ConfiguracaoConciliacaoPanel />
+          </TabsContent>
+        </Tabs>
       </motion.div>
-
       {/* Bulk Actions Bar */}
       <ConciliacaoBulkActionsBar
         selectedIds={selectedIds}
@@ -330,11 +326,7 @@ export default function Conciliacao() {
         open={showReportDialog}
         onOpenChange={setShowReportDialog}
         report={importReport}
-        onIrParaConciliacao={() => {
-          setShowReportDialog(false);
-          setMainTab('conciliacao');
-          setStatusTab('pendentes');
-        }}
+        onIrParaConciliacao={() => {}}
       />
       <ConciliacaoIgnorarDialogs
         ignorarDialogOpen={ignorarDialogOpen}
@@ -347,6 +339,6 @@ export default function Conciliacao() {
         confirmarBulkIgnorar={confirmarBulkIgnorar}
         selectedCount={selectedIds.size}
       />
-    </MainLayout>
+    </motion.div>
   );
 }

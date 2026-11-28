@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import {
@@ -123,171 +122,166 @@ export default function AuditSsoProfileSync() {
   const fieldFilterDisabled = kindFilter === 'jit';
 
   return (
-    <MainLayout>
-      <div className="space-y-6">
-        <div className="flex items-center justify-between gap-4 flex-wrap">
-          <div>
-            <h1 className="text-2xl font-bold flex items-center gap-2">
-              <ShieldCheck className="h-6 w-6 text-primary" />
-              Auditoria de Sincronização SSO
-            </h1>
-            <p className="text-sm text-muted-foreground">
-              Eventos de provisionamento (JIT) e sincronização de perfil via SSO.
-            </p>
-          </div>
-          <Button variant="outline" size="sm" onClick={refetchAll} disabled={isFetching}>
-            <RefreshCcw className={`h-4 w-4 mr-2 ${isFetching ? 'animate-spin' : ''}`} />
-            Atualizar
-          </Button>
+    <div className="space-y-6">
+      <div className="flex items-center justify-between gap-4 flex-wrap">
+        <div>
+          <h1 className="text-2xl font-bold flex items-center gap-2">
+            <ShieldCheck className="h-6 w-6 text-primary" />
+            Auditoria de Sincronização SSO
+          </h1>
+          <p className="text-sm text-muted-foreground">
+            Eventos de provisionamento (JIT) e sincronização de perfil via SSO.
+          </p>
         </div>
-
-        {/* KPIs */}
-        <StatsCards stats={stats} />
-
-        {/* Filtros */}
-        <Card>
-          <CardContent className="p-4 space-y-3">
-            <div className="flex flex-wrap gap-3 items-end">
-              <div>
-                <label className="text-xs text-muted-foreground block mb-1">Tipo de evento</label>
-                <Select
-                  value={kindFilter}
-                  onValueChange={(v) => setKindFilter(v as EventKindFilter)}
-                >
-                  <SelectTrigger className="w-56">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {KIND_OPTIONS.map((o) => (
-                      <SelectItem key={o.value} value={o.value}>
-                        {o.label}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-              <div>
-                <label className="text-xs text-muted-foreground block mb-1">Início</label>
-                <Input
-                  type="date"
-                  className="w-40"
-                  value={fromIso ? fromIso.slice(0, 10) : ''}
-                  onChange={(e) =>
-                    setFromIso(e.target.value ? new Date(e.target.value).toISOString() : '')
-                  }
-                />
-              </div>
-              <div>
-                <label className="text-xs text-muted-foreground block mb-1">Fim</label>
-                <Input
-                  type="date"
-                  className="w-40"
-                  value={toIso ? toIso.slice(0, 10) : ''}
-                  onChange={(e) =>
-                    setToIso(e.target.value ? new Date(e.target.value).toISOString() : '')
-                  }
-                />
-              </div>
-              <div>
-                <label className="text-xs text-muted-foreground block mb-1">Provider</label>
-                <Select value={providerFilter} onValueChange={setProviderFilter}>
-                  <SelectTrigger className="w-52">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="all">Todos os providers</SelectItem>
-                    {uniqueProviders.map((p) => (
-                      <SelectItem key={p} value={p}>
-                        {p}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-              <div>
-                <label className="text-xs text-muted-foreground block mb-1">
-                  Campo alterado{fieldFilterDisabled && ' (só Profile Sync)'}
-                </label>
-                <Select
-                  value={fieldFilter}
-                  onValueChange={(v) => setFieldFilter(v as SsoSyncFieldKey | 'all')}
-                  disabled={fieldFilterDisabled}
-                >
-                  <SelectTrigger className="w-48">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {FIELD_OPTIONS.map((o) => (
-                      <SelectItem key={o.value} value={o.value}>
-                        {o.label}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-              <div className="flex-1 min-w-[200px]">
-                <label className="text-xs text-muted-foreground block mb-1">Busca</label>
-                <Input
-                  placeholder="email, provider, role, grupo..."
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                />
-              </div>
-              <div className="flex gap-1">
-                {PRESETS.map((p) => (
-                  <Button
-                    key={p.dias}
-                    size="sm"
-                    variant="outline"
-                    onClick={() => applyPreset(p.dias)}
-                  >
-                    {p.label}
-                  </Button>
-                ))}
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Tabela */}
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-base">Eventos ({filtered.length})</CardTitle>
-          </CardHeader>
-          <CardContent className="p-0">
-            {isLoading ? (
-              <div className="p-4 space-y-2">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Skeleton key={i} className="h-10 w-full" />
-                ))}
-              </div>
-            ) : filtered.length === 0 ? (
-              <div className="p-8 text-center text-sm text-muted-foreground">
-                Nenhum evento SSO encontrado para os filtros aplicados.
-              </div>
-            ) : (
-              <div className="overflow-x-auto">
-                <Table>
-                  <TableHeader>
-                    <TableRow>
-                      <TableHead>Data</TableHead>
-                      <TableHead>Tipo</TableHead>
-                      <TableHead>Usuário</TableHead>
-                      <TableHead>Provider</TableHead>
-                      <TableHead>Detalhes</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {filtered.map((e) => (
-                      <UnifiedRow key={e.id} event={e} />
-                    ))}
-                  </TableBody>
-                </Table>
-              </div>
-            )}
-          </CardContent>
-        </Card>
+        <Button variant="outline" size="sm" onClick={refetchAll} disabled={isFetching}>
+          <RefreshCcw className={`h-4 w-4 mr-2 ${isFetching ? 'animate-spin' : ''}`} />
+          Atualizar
+        </Button>
       </div>
-    </MainLayout>
+
+      {/* KPIs */}
+      <StatsCards stats={stats} />
+
+      {/* Filtros */}
+      <Card>
+        <CardContent className="p-4 space-y-3">
+          <div className="flex flex-wrap gap-3 items-end">
+            <div>
+              <label className="text-xs text-muted-foreground block mb-1">Tipo de evento</label>
+              <Select value={kindFilter} onValueChange={(v) => setKindFilter(v as EventKindFilter)}>
+                <SelectTrigger className="w-56">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {KIND_OPTIONS.map((o) => (
+                    <SelectItem key={o.value} value={o.value}>
+                      {o.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div>
+              <label className="text-xs text-muted-foreground block mb-1">Início</label>
+              <Input
+                type="date"
+                className="w-40"
+                value={fromIso ? fromIso.slice(0, 10) : ''}
+                onChange={(e) =>
+                  setFromIso(e.target.value ? new Date(e.target.value).toISOString() : '')
+                }
+              />
+            </div>
+            <div>
+              <label className="text-xs text-muted-foreground block mb-1">Fim</label>
+              <Input
+                type="date"
+                className="w-40"
+                value={toIso ? toIso.slice(0, 10) : ''}
+                onChange={(e) =>
+                  setToIso(e.target.value ? new Date(e.target.value).toISOString() : '')
+                }
+              />
+            </div>
+            <div>
+              <label className="text-xs text-muted-foreground block mb-1">Provider</label>
+              <Select value={providerFilter} onValueChange={setProviderFilter}>
+                <SelectTrigger className="w-52">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">Todos os providers</SelectItem>
+                  {uniqueProviders.map((p) => (
+                    <SelectItem key={p} value={p}>
+                      {p}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div>
+              <label className="text-xs text-muted-foreground block mb-1">
+                Campo alterado{fieldFilterDisabled && ' (só Profile Sync)'}
+              </label>
+              <Select
+                value={fieldFilter}
+                onValueChange={(v) => setFieldFilter(v as SsoSyncFieldKey | 'all')}
+                disabled={fieldFilterDisabled}
+              >
+                <SelectTrigger className="w-48">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {FIELD_OPTIONS.map((o) => (
+                    <SelectItem key={o.value} value={o.value}>
+                      {o.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="flex-1 min-w-[200px]">
+              <label className="text-xs text-muted-foreground block mb-1">Busca</label>
+              <Input
+                placeholder="email, provider, role, grupo..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+              />
+            </div>
+            <div className="flex gap-1">
+              {PRESETS.map((p) => (
+                <Button
+                  key={p.dias}
+                  size="sm"
+                  variant="outline"
+                  onClick={() => applyPreset(p.dias)}
+                >
+                  {p.label}
+                </Button>
+              ))}
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Tabela */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-base">Eventos ({filtered.length})</CardTitle>
+        </CardHeader>
+        <CardContent className="p-0">
+          {isLoading ? (
+            <div className="p-4 space-y-2">
+              {Array.from({ length: 5 }).map((_, i) => (
+                <Skeleton key={i} className="h-10 w-full" />
+              ))}
+            </div>
+          ) : filtered.length === 0 ? (
+            <div className="p-8 text-center text-sm text-muted-foreground">
+              Nenhum evento SSO encontrado para os filtros aplicados.
+            </div>
+          ) : (
+            <div className="overflow-x-auto">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Data</TableHead>
+                    <TableHead>Tipo</TableHead>
+                    <TableHead>Usuário</TableHead>
+                    <TableHead>Provider</TableHead>
+                    <TableHead>Detalhes</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {filtered.map((e) => (
+                    <UnifiedRow key={e.id} event={e} />
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
+          )}
+        </CardContent>
+      </Card>
+    </div>
   );
 }
