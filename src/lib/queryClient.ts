@@ -1,5 +1,40 @@
 import { QueryClient } from '@tanstack/react-query';
 
+/**
+ * Códigos de erro do Postgres/PostgREST que não se resolvem repetindo a consulta.
+ * - `PGRST*` → erro de PostgREST (ex.: `PGRST116` = 0 linhas onde se esperava 1)
+ * - `42501`  → RLS/permissão
+ * - `22*`    → erro de dados (sintaxe inválida, divisão por zero)
+ * - `23*`    → violação de constraint (FK, unique, check)
+ */
+const CODIGOS_SEM_RETRY = /^(PGRST|42501|22|23)/;
+
+/**
+ * Decide se uma falha de query deve ser repetida.
+ *
+ * O erro cru que os hooks lançam pode vir em três formatos diferentes:
+ * - `PostgrestError` → `{ code, message, details, hint }` (sem `status`)
+ * - `FunctionsHttpError` → `{ context: { status } }` (sem `status`)
+ * - `Error` de fetch/RPC → `{ status }`
+ * Ler só `error.status` fazia RLS (`42501`) e 4xx de Edge Function serem
+ * repetidos 3× com backoff (~7s de espera por um erro definitivo).
+ */
+export function shouldRetryQuery(error: unknown, failureCount: number): boolean {
+  const e = error as {
+    status?: unknown;
+    code?: unknown;
+    context?: { status?: unknown } | null;
+  } | null;
+
+  const status = typeof e?.status === 'number' ? e.status : e?.context?.status;
+  if (typeof status === 'number' && status >= 400 && status < 500) return false;
+
+  const code = typeof e?.code === 'string' ? e.code : undefined;
+  if (code && CODIGOS_SEM_RETRY.test(code)) return false;
+
+  return failureCount < 3;
+}
+
 export const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
@@ -7,20 +42,16 @@ export const queryClient = new QueryClient({
       staleTime: 2 * 60 * 1000,
       // Cache é mantido por 10 minutos após a última referência
       gcTime: 10 * 60 * 1000,
-      // Retry com backoff exponencial
-      retry: (failureCount, error: unknown) => {
-        const httpError = error as { status?: number };
-        if (httpError?.status && httpError.status >= 400 && httpError.status < 500) {
-          return false;
-        }
-        return failureCount < 3;
-      },
+      // Retry com backoff exponencial (não repete 4xx/RLS — ver shouldRetryQuery)
+      retry: (failureCount, error) => shouldRetryQuery(error, failureCount),
       retryDelay: (attemptIndex) => Math.min(1000 * 2 ** attemptIndex, 30000),
       refetchOnWindowFocus: false,
-      // Performance: evita refetch ao remontar quando os dados ainda estão frescos.
-      // Combinado com placeholderData abaixo, garante navegação SPA instantânea
-      // sem piscar telas de loading entre rotas.
-      refetchOnMount: false,
+      // Refetch ao remontar respeitando o staleTime: uma lista invalidada em
+      // outra tela (ex.: `invalidateQueries(['contas-pagar'])` após um
+      // pagamento) mostrava dados velhos ao voltar, porque a query inativa
+      // remontava sem busca. Dados ainda frescos (< staleTime) não refazem
+      // a chamada, então a navegação SPA continua instantânea.
+      refetchOnMount: true,
       refetchOnReconnect: true,
       // structuralSharing está ativo por padrão — preserva referências e evita
       // re-renderizações desnecessárias em consumidores que usam selectors.
