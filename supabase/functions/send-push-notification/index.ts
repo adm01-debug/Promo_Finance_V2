@@ -184,7 +184,7 @@ export async function handler(req: Request): Promise<Response> {
       })
       .passthrough();
     const parsed = validatePayload(Schema, raw, 'send-push-notification');
-    if (!parsed.success) return createErrorResponse(parsed.error, 400, parsed.details, req);
+    if (!parsed.success) return parsed.response;
     const { userId, title, body, icon, badge, tag, data, prioridade } =
       parsed.data as PushNotificationRequest;
     let targetUserId: string;

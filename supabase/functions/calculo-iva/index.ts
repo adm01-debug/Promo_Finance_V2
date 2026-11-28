@@ -28,7 +28,7 @@ serve(
       const rawBody = await req.json();
       const validation = validatePayload(CalculoIvaSchema, rawBody, 'calculo-iva');
       if (!validation.success) {
-        return createErrorResponse(validation.error, 400, validation.details, req);
+        return validation.response;
       }
       const { faturamentoAnual, ano, setor = 'geral' } = validation.data;
 

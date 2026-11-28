@@ -24,7 +24,7 @@ serve(
       if (!__json.success) return __json.response;
       const raw = __json.data;
       const parsed = validatePayload(ParametrosSimulacaoSchema, raw, 'simular-presumido');
-      if (!parsed.success) return createErrorResponse(parsed.error, 400, parsed.details, req);
+      if (!parsed.success) return parsed.response;
       const result = simularPresumido(parsed.data as Parameters<typeof simularPresumido>[0]);
       return new Response(JSON.stringify(result), {
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },

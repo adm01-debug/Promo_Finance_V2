@@ -50,7 +50,7 @@ export const handler = async (req: Request): Promise<Response> => {
       'benchmarking-setorial'
     );
     if (!validation.success) {
-      return createErrorResponse(validation.error, 400, validation.details, req);
+      return validation.response;
     }
     const { metricas, setor } = validation.data;
 
