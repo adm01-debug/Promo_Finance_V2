@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { PageHeader, PageBackground } from '@/components/layout/PageHeader';
 import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Alert, AlertDescription } from '@/components/ui/alert';
@@ -91,85 +90,84 @@ export default function IrpjCsllLucroReal() {
   }, [periodos, forma, atividade, prejuizoInicial, baseNegativaInicial]);
 
   return (
-    <MainLayout>
-      <div className="relative min-h-screen">
-        <PageBackground />
-        <div className="container relative z-10 mx-auto space-y-6 p-4 md:p-6">
-          <PageHeader
-            title="IRPJ/CSLL — Lucro Real"
-            subtitle="Apuração trimestral ou anual por estimativa, com LALUR Parte A (adições/exclusões) e Parte B (prejuízo fiscal e base negativa)."
-            badge="Etapa F"
-            icon={Landmark}
-            gradientFrom="from-primary/80"
-            gradientVia="via-primary"
-            gradientTo="to-success"
-          />
+        <div className="relative min-h-screen">
+      <PageBackground />
+      <div className="container relative z-10 mx-auto space-y-6 p-4 md:p-6">
+        <PageHeader
+          title="IRPJ/CSLL — Lucro Real"
+          subtitle="Apuração trimestral ou anual por estimativa, com LALUR Parte A (adições/exclusões) e Parte B (prejuízo fiscal e base negativa)."
+          badge="Etapa F"
+          icon={Landmark}
+          gradientFrom="from-primary/80"
+          gradientVia="via-primary"
+          gradientTo="to-success"
+        />
 
-          <div className="grid gap-4 md:grid-cols-4">
-            <Card>
-              <CardHeader className="pb-2">
-                <CardDescription>IRPJ a recolher</CardDescription>
-                <CardTitle className="text-2xl tabular-nums">
-                  {formatCurrency(resultado.totalIrpj)}
-                </CardTitle>
-              </CardHeader>
-            </Card>
-            <Card>
-              <CardHeader className="pb-2">
-                <CardDescription>CSLL a recolher</CardDescription>
-                <CardTitle className="text-2xl tabular-nums">
-                  {formatCurrency(resultado.totalCsll)}
-                </CardTitle>
-              </CardHeader>
-            </Card>
-            <Card>
-              <CardHeader className="pb-2">
-                <CardDescription>Total do período</CardDescription>
-                <CardTitle className="text-2xl tabular-nums text-primary">
-                  {formatCurrency(resultado.totalARecolher)}
-                </CardTitle>
-              </CardHeader>
-            </Card>
-            <Card>
-              <CardHeader className="pb-2">
-                <CardDescription>Carga efetiva sobre receita</CardDescription>
-                <CardTitle className="text-2xl tabular-nums">
-                  {pct(resultado.cargaEfetiva)}
-                </CardTitle>
-              </CardHeader>
-            </Card>
-          </div>
-
-          {resultado.alertas.length > 0 && (
-            <Alert className="mt-4">
-              <Info className="h-4 w-4" />
-              <AlertDescription>
-                <ul className="list-disc pl-4 text-sm">
-                  {resultado.alertas.map((a) => (
-                    <li key={a}>{a}</li>
-                  ))}
-                </ul>
-              </AlertDescription>
-            </Alert>
-          )}
-
-          <IrpjCsllLucroRealApuracao
-            forma={forma}
-            setForma={setForma}
-            atividade={atividade}
-            setAtividade={setAtividade}
-            setPrejuizoInicial={setPrejuizoInicial}
-            setBaseNegativaInicial={setBaseNegativaInicial}
-            periodos={periodos}
-            setPeriodos={setPeriodos}
-            atualizar={atualizar}
-            adicionarAjuste={adicionarAjuste}
-            atualizarAjuste={atualizarAjuste}
-            removerAjuste={removerAjuste}
-            resultado={resultado}
-          />
+        <div className="grid gap-4 md:grid-cols-4">
+          <Card>
+            <CardHeader className="pb-2">
+              <CardDescription>IRPJ a recolher</CardDescription>
+              <CardTitle className="text-2xl tabular-nums">
+                {formatCurrency(resultado.totalIrpj)}
+              </CardTitle>
+            </CardHeader>
+          </Card>
+          <Card>
+            <CardHeader className="pb-2">
+              <CardDescription>CSLL a recolher</CardDescription>
+              <CardTitle className="text-2xl tabular-nums">
+                {formatCurrency(resultado.totalCsll)}
+              </CardTitle>
+            </CardHeader>
+          </Card>
+          <Card>
+            <CardHeader className="pb-2">
+              <CardDescription>Total do período</CardDescription>
+              <CardTitle className="text-2xl tabular-nums text-primary">
+                {formatCurrency(resultado.totalARecolher)}
+              </CardTitle>
+            </CardHeader>
+          </Card>
+          <Card>
+            <CardHeader className="pb-2">
+              <CardDescription>Carga efetiva sobre receita</CardDescription>
+              <CardTitle className="text-2xl tabular-nums">
+                {pct(resultado.cargaEfetiva)}
+              </CardTitle>
+            </CardHeader>
+          </Card>
         </div>
+
+        {resultado.alertas.length > 0 && (
+          <Alert className="mt-4">
+            <Info className="h-4 w-4" />
+            <AlertDescription>
+              <ul className="list-disc pl-4 text-sm">
+                {resultado.alertas.map((a) => (
+                  <li key={a}>{a}</li>
+                ))}
+              </ul>
+            </AlertDescription>
+          </Alert>
+        )}
+
+        <IrpjCsllLucroRealApuracao
+          forma={forma}
+          setForma={setForma}
+          atividade={atividade}
+          setAtividade={setAtividade}
+          setPrejuizoInicial={setPrejuizoInicial}
+          setBaseNegativaInicial={setBaseNegativaInicial}
+          periodos={periodos}
+          setPeriodos={setPeriodos}
+          atualizar={atualizar}
+          adicionarAjuste={adicionarAjuste}
+          atualizarAjuste={atualizarAjuste}
+          removerAjuste={removerAjuste}
+          resultado={resultado}
+        />
       </div>
-    </MainLayout>
+    </div>
+
   );
 }

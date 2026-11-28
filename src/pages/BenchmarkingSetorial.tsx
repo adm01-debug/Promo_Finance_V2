@@ -13,7 +13,6 @@ import {
 
 import { supabase } from '@/integrations/supabase/client';
 import { useContasPagar, useContasReceber, useEmpresas } from '@/hooks/useFinancialData';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -115,164 +114,163 @@ export default function BenchmarkingSetorial() {
   };
 
   return (
-    <MainLayout>
-      <div className="space-y-6">
-        {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <h1 className="text-2xl font-bold text-foreground flex items-center gap-2">
-              <Trophy className="h-6 w-6 text-primary" />
-              Benchmarking Setorial
-            </h1>
-            <p className="text-muted-foreground text-sm mt-1">
-              Compare suas métricas com o mercado de eventos e identifique oportunidades
-            </p>
-          </div>
-          <Button
-            onClick={() => mutation.mutate()}
-            disabled={mutation.isPending}
-            size="lg"
-            className="gap-2"
-          >
-            {mutation.isPending ? (
-              <Loader2 className="h-5 w-5 animate-spin" />
-            ) : (
-              <Sparkles className="h-5 w-5" />
-            )}
-            {mutation.isPending
-              ? 'Analisando mercado...'
-              : result
-                ? 'Reanalisar'
-                : 'Analisar com IA'}
-          </Button>
+        <div className="space-y-6">
+      {/* Header */}
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-bold text-foreground flex items-center gap-2">
+            <Trophy className="h-6 w-6 text-primary" />
+            Benchmarking Setorial
+          </h1>
+          <p className="text-muted-foreground text-sm mt-1">
+            Compare suas métricas com o mercado de eventos e identifique oportunidades
+          </p>
         </div>
-
-        {/* Metrics Summary (always visible) */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-          <Card>
-            <CardContent className="pt-4 pb-3 px-4">
-              <div className="flex items-center gap-2 mb-1">
-                <TrendingUp className="h-4 w-4 text-success" />
-                <span className="text-xs text-muted-foreground">Receitas</span>
-              </div>
-              <p className="text-lg font-bold">{formatCurrency(metricas.total_receitas)}</p>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardContent className="pt-4 pb-3 px-4">
-              <div className="flex items-center gap-2 mb-1">
-                <TrendingDown className="h-4 w-4 text-destructive" />
-                <span className="text-xs text-muted-foreground">Despesas</span>
-              </div>
-              <p className="text-lg font-bold">{formatCurrency(metricas.total_despesas)}</p>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardContent className="pt-4 pb-3 px-4">
-              <div className="flex items-center gap-2 mb-1">
-                <Target className="h-4 w-4 text-primary" />
-                <span className="text-xs text-muted-foreground">Margem</span>
-              </div>
-              <p
-                className={cn(
-                  'text-lg font-bold',
-                  metricas.margem_operacional >= 0 ? 'text-success' : 'text-destructive'
-                )}
-              >
-                {metricas.margem_operacional.toFixed(1)}%
-              </p>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardContent className="pt-4 pb-3 px-4">
-              <div className="flex items-center gap-2 mb-1">
-                <AlertTriangle className="h-4 w-4 text-warning" />
-                <span className="text-xs text-muted-foreground">Inadimplência</span>
-              </div>
-              <p
-                className={cn(
-                  'text-lg font-bold',
-                  metricas.taxa_inadimplencia > 5 ? 'text-destructive' : 'text-success'
-                )}
-              >
-                {metricas.taxa_inadimplencia.toFixed(1)}%
-              </p>
-            </CardContent>
-          </Card>
-        </div>
-
-        {/* Results */}
-        <AnimatePresence>
-          {result && (
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="space-y-6"
-            >
-              {/* Score Card */}
-              <Card className="border-primary/20 bg-gradient-to-br from-primary/5 to-accent/5">
-                <CardContent className="pt-6">
-                  <div className="flex flex-col md:flex-row items-center gap-6">
-                    <div className="flex flex-col items-center gap-2">
-                      <div className={cn('text-5xl font-bold', scoreColor(result.score_geral))}>
-                        {result.score_geral}
-                      </div>
-                      <Progress value={result.score_geral} className="h-3 w-24" />
-                      <Badge variant="outline" className="text-xs">
-                        {result.posicao_mercado === 'acima_media'
-                          ? '🏆 Acima da média'
-                          : result.posicao_mercado === 'na_media'
-                            ? '📊 Na média'
-                            : '⚠️ Abaixo da média'}
-                      </Badge>
-                    </div>
-                    <Separator orientation="vertical" className="hidden md:block h-20" />
-                    <div className="flex-1">
-                      <p className="text-sm text-foreground leading-relaxed">
-                        {result.resumo_executivo}
-                      </p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-
-              <BenchmarkResultTabs result={result} />
-            </motion.div>
+        <Button
+          onClick={() => mutation.mutate()}
+          disabled={mutation.isPending}
+          size="lg"
+          className="gap-2"
+        >
+          {mutation.isPending ? (
+            <Loader2 className="h-5 w-5 animate-spin" />
+          ) : (
+            <Sparkles className="h-5 w-5" />
           )}
-        </AnimatePresence>
-
-        <Separator className="my-8" />
-        <BenchmarkingConcorrentes />
-
-        {/* Empty state */}
-        {!result && !mutation.isPending && (
-          <Card className="border-dashed">
-            <CardContent className="flex flex-col items-center justify-center py-16 text-center">
-              <Trophy className="h-12 w-12 text-muted-foreground/40 mb-4" />
-              <h3 className="text-lg font-semibold mb-2">Descubra sua posição no mercado</h3>
-              <p className="text-sm text-muted-foreground max-w-md mb-6">
-                A IA irá analisar suas métricas financeiras e comparar com benchmarks do setor de
-                eventos, identificando pontos fortes, oportunidades e tendências.
-              </p>
-              <Button onClick={() => mutation.mutate()} size="lg" className="gap-2">
-                <Sparkles className="h-5 w-5" />
-                Iniciar Análise de Benchmarking
-              </Button>
-            </CardContent>
-          </Card>
-        )}
-
-        {mutation.isPending && (
-          <Card>
-            <CardContent className="flex flex-col items-center justify-center py-16">
-              <Loader2 className="h-10 w-10 animate-spin text-primary mb-4" />
-              <p className="text-sm text-muted-foreground">
-                Analisando suas métricas vs mercado de eventos...
-              </p>
-            </CardContent>
-          </Card>
-        )}
+          {mutation.isPending
+            ? 'Analisando mercado...'
+            : result
+              ? 'Reanalisar'
+              : 'Analisar com IA'}
+        </Button>
       </div>
-    </MainLayout>
+
+      {/* Metrics Summary (always visible) */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <Card>
+          <CardContent className="pt-4 pb-3 px-4">
+            <div className="flex items-center gap-2 mb-1">
+              <TrendingUp className="h-4 w-4 text-success" />
+              <span className="text-xs text-muted-foreground">Receitas</span>
+            </div>
+            <p className="text-lg font-bold">{formatCurrency(metricas.total_receitas)}</p>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardContent className="pt-4 pb-3 px-4">
+            <div className="flex items-center gap-2 mb-1">
+              <TrendingDown className="h-4 w-4 text-destructive" />
+              <span className="text-xs text-muted-foreground">Despesas</span>
+            </div>
+            <p className="text-lg font-bold">{formatCurrency(metricas.total_despesas)}</p>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardContent className="pt-4 pb-3 px-4">
+            <div className="flex items-center gap-2 mb-1">
+              <Target className="h-4 w-4 text-primary" />
+              <span className="text-xs text-muted-foreground">Margem</span>
+            </div>
+            <p
+              className={cn(
+                'text-lg font-bold',
+                metricas.margem_operacional >= 0 ? 'text-success' : 'text-destructive'
+              )}
+            >
+              {metricas.margem_operacional.toFixed(1)}%
+            </p>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardContent className="pt-4 pb-3 px-4">
+            <div className="flex items-center gap-2 mb-1">
+              <AlertTriangle className="h-4 w-4 text-warning" />
+              <span className="text-xs text-muted-foreground">Inadimplência</span>
+            </div>
+            <p
+              className={cn(
+                'text-lg font-bold',
+                metricas.taxa_inadimplencia > 5 ? 'text-destructive' : 'text-success'
+              )}
+            >
+              {metricas.taxa_inadimplencia.toFixed(1)}%
+            </p>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Results */}
+      <AnimatePresence>
+        {result && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="space-y-6"
+          >
+            {/* Score Card */}
+            <Card className="border-primary/20 bg-gradient-to-br from-primary/5 to-accent/5">
+              <CardContent className="pt-6">
+                <div className="flex flex-col md:flex-row items-center gap-6">
+                  <div className="flex flex-col items-center gap-2">
+                    <div className={cn('text-5xl font-bold', scoreColor(result.score_geral))}>
+                      {result.score_geral}
+                    </div>
+                    <Progress value={result.score_geral} className="h-3 w-24" />
+                    <Badge variant="outline" className="text-xs">
+                      {result.posicao_mercado === 'acima_media'
+                        ? '🏆 Acima da média'
+                        : result.posicao_mercado === 'na_media'
+                          ? '📊 Na média'
+                          : '⚠️ Abaixo da média'}
+                    </Badge>
+                  </div>
+                  <Separator orientation="vertical" className="hidden md:block h-20" />
+                  <div className="flex-1">
+                    <p className="text-sm text-foreground leading-relaxed">
+                      {result.resumo_executivo}
+                    </p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            <BenchmarkResultTabs result={result} />
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <Separator className="my-8" />
+      <BenchmarkingConcorrentes />
+
+      {/* Empty state */}
+      {!result && !mutation.isPending && (
+        <Card className="border-dashed">
+          <CardContent className="flex flex-col items-center justify-center py-16 text-center">
+            <Trophy className="h-12 w-12 text-muted-foreground/40 mb-4" />
+            <h3 className="text-lg font-semibold mb-2">Descubra sua posição no mercado</h3>
+            <p className="text-sm text-muted-foreground max-w-md mb-6">
+              A IA irá analisar suas métricas financeiras e comparar com benchmarks do setor de
+              eventos, identificando pontos fortes, oportunidades e tendências.
+            </p>
+            <Button onClick={() => mutation.mutate()} size="lg" className="gap-2">
+              <Sparkles className="h-5 w-5" />
+              Iniciar Análise de Benchmarking
+            </Button>
+          </CardContent>
+        </Card>
+      )}
+
+      {mutation.isPending && (
+        <Card>
+          <CardContent className="flex flex-col items-center justify-center py-16">
+            <Loader2 className="h-10 w-10 animate-spin text-primary mb-4" />
+            <p className="text-sm text-muted-foreground">
+              Analisando suas métricas vs mercado de eventos...
+            </p>
+          </CardContent>
+        </Card>
+      )}
+    </div>
+
   );
 }

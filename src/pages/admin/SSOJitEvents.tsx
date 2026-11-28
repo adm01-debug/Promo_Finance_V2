@@ -1,5 +1,4 @@
 import { useMemo } from 'react';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -169,184 +168,183 @@ export default function SSOJitEvents() {
   };
 
   return (
-    <MainLayout>
-      <div className="space-y-6">
-        <div className="flex flex-col gap-2">
-          <div className="flex items-center gap-2">
-            <ShieldCheck className="h-6 w-6 text-primary" />
-            <h1 className="text-3xl font-bold tracking-tight">
-              Eventos JIT de Provisionamento SSO
-            </h1>
-          </div>
-          <p className="text-muted-foreground">
-            Auditoria de usuários criados automaticamente via SSO (Just-In-Time), com role aplicada
-            e grupo casado.
-          </p>
+        <div className="space-y-6">
+      <div className="flex flex-col gap-2">
+        <div className="flex items-center gap-2">
+          <ShieldCheck className="h-6 w-6 text-primary" />
+          <h1 className="text-3xl font-bold tracking-tight">
+            Eventos JIT de Provisionamento SSO
+          </h1>
         </div>
+        <p className="text-muted-foreground">
+          Auditoria de usuários criados automaticamente via SSO (Just-In-Time), com role aplicada
+          e grupo casado.
+        </p>
+      </div>
 
-        <SSOJitEventsKPIs events={filtered} />
+      <SSOJitEventsKPIs events={filtered} />
 
-        <Card className="border-border/50">
-          <CardHeader className="pb-4">
-            <CardTitle className="flex items-center gap-2 text-lg">
-              <Filter className="h-5 w-5" />
-              Filtros
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="grid gap-4 md:grid-cols-3 lg:grid-cols-6">
-              <div className="relative md:col-span-2">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                <Input
-                  placeholder="Buscar usuário, provider, ID, role, grupo..."
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  className="pl-9"
-                />
-              </div>
-              <Select value={providerFilter} onValueChange={setProviderFilter}>
-                <SelectTrigger>
-                  <SelectValue placeholder="Provider" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">Todos os providers</SelectItem>
-                  {(providers ?? []).map((p) => (
-                    <SelectItem key={p.id} value={p.id}>
-                      {p.nome}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-              <Select value={roleFilter} onValueChange={setRoleFilter}>
-                <SelectTrigger>
-                  <SelectValue placeholder="Role" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">Todas as roles</SelectItem>
-                  <SelectItem value="admin">admin</SelectItem>
-                  <SelectItem value="financeiro">financeiro</SelectItem>
-                  <SelectItem value="operacional">operacional</SelectItem>
-                  <SelectItem value="visualizador">visualizador</SelectItem>
-                </SelectContent>
-              </Select>
-              <Select value={viaFilter} onValueChange={setViaFilter}>
-                <SelectTrigger>
-                  <SelectValue placeholder="Via" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">Todas vias</SelectItem>
-                  <SelectItem value="oidc-jit">OIDC</SelectItem>
-                  <SelectItem value="saml-broker-jit">SAML</SelectItem>
-                </SelectContent>
-              </Select>
-              <Select value={originFilter} onValueChange={setOriginFilter}>
-                <SelectTrigger>
-                  <SelectValue placeholder="Origem da role" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">Todas origens</SelectItem>
-                  <SelectItem value="group">Via grupo mapeado</SelectItem>
-                  <SelectItem value="default">Default role</SelectItem>
-                </SelectContent>
-              </Select>
-              <Popover>
-                <PopoverTrigger asChild>
-                  <Button
-                    variant="outline"
-                    className={cn(
-                      'justify-start text-left font-normal md:col-span-2',
-                      !dateRange && 'text-muted-foreground'
-                    )}
-                  >
-                    <CalendarIcon className="mr-2 h-4 w-4" />
-                    {dateRange?.from ? (
-                      dateRange.to ? (
-                        <>
-                          {format(dateRange.from, 'dd/MM/yy')} - {format(dateRange.to, 'dd/MM/yy')}
-                        </>
-                      ) : (
-                        format(dateRange.from, 'dd/MM/yyyy')
-                      )
-                    ) : (
-                      <span>Selecionar período</span>
-                    )}
-                  </Button>
-                </PopoverTrigger>
-                <PopoverContent className="w-auto p-0" align="start">
-                  <Calendar
-                    autoFocus
-                    mode="range"
-                    defaultMonth={dateRange?.from}
-                    selected={dateRange}
-                    onSelect={setDateRange}
-                    numberOfMonths={2}
-                    locale={ptBR as unknown as Record<string, unknown>}
-                  />
-                </PopoverContent>
-              </Popover>
-            </div>
-            <div className="flex items-center justify-end mt-4">
-              <ClearFiltersButton
-                controller={filtersController}
-                entityLabel="eventos JIT SSO"
-                variant="outline"
-                describeFilters={(v) => [
-                  { label: 'Busca', value: v.search, isActive: !!v.search },
-                  {
-                    label: 'Provider',
-                    value: v.providerFilter,
-                    isActive: v.providerFilter !== 'all',
-                  },
-                  { label: 'Role', value: v.roleFilter, isActive: v.roleFilter !== 'all' },
-                  { label: 'Via', value: v.viaFilter, isActive: v.viaFilter !== 'all' },
-                  { label: 'Origem', value: v.originFilter, isActive: v.originFilter !== 'all' },
-                  {
-                    label: 'Período',
-                    value: 'personalizado',
-                    isActive: v.fromIso !== SSO_DEFAULTS.fromIso || v.toIso !== SSO_DEFAULTS.toIso,
-                  },
-                ]}
-                label="Limpar Filtros"
+      <Card className="border-border/50">
+        <CardHeader className="pb-4">
+          <CardTitle className="flex items-center gap-2 text-lg">
+            <Filter className="h-5 w-5" />
+            Filtros
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="grid gap-4 md:grid-cols-3 lg:grid-cols-6">
+            <div className="relative md:col-span-2">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+              <Input
+                placeholder="Buscar usuário, provider, ID, role, grupo..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                className="pl-9"
               />
             </div>
-          </CardContent>
-        </Card>
+            <Select value={providerFilter} onValueChange={setProviderFilter}>
+              <SelectTrigger>
+                <SelectValue placeholder="Provider" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">Todos os providers</SelectItem>
+                {(providers ?? []).map((p) => (
+                  <SelectItem key={p.id} value={p.id}>
+                    {p.nome}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <Select value={roleFilter} onValueChange={setRoleFilter}>
+              <SelectTrigger>
+                <SelectValue placeholder="Role" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">Todas as roles</SelectItem>
+                <SelectItem value="admin">admin</SelectItem>
+                <SelectItem value="financeiro">financeiro</SelectItem>
+                <SelectItem value="operacional">operacional</SelectItem>
+                <SelectItem value="visualizador">visualizador</SelectItem>
+              </SelectContent>
+            </Select>
+            <Select value={viaFilter} onValueChange={setViaFilter}>
+              <SelectTrigger>
+                <SelectValue placeholder="Via" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">Todas vias</SelectItem>
+                <SelectItem value="oidc-jit">OIDC</SelectItem>
+                <SelectItem value="saml-broker-jit">SAML</SelectItem>
+              </SelectContent>
+            </Select>
+            <Select value={originFilter} onValueChange={setOriginFilter}>
+              <SelectTrigger>
+                <SelectValue placeholder="Origem da role" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">Todas origens</SelectItem>
+                <SelectItem value="group">Via grupo mapeado</SelectItem>
+                <SelectItem value="default">Default role</SelectItem>
+              </SelectContent>
+            </Select>
+            <Popover>
+              <PopoverTrigger asChild>
+                <Button
+                  variant="outline"
+                  className={cn(
+                    'justify-start text-left font-normal md:col-span-2',
+                    !dateRange && 'text-muted-foreground'
+                  )}
+                >
+                  <CalendarIcon className="mr-2 h-4 w-4" />
+                  {dateRange?.from ? (
+                    dateRange.to ? (
+                      <>
+                        {format(dateRange.from, 'dd/MM/yy')} - {format(dateRange.to, 'dd/MM/yy')}
+                      </>
+                    ) : (
+                      format(dateRange.from, 'dd/MM/yyyy')
+                    )
+                  ) : (
+                    <span>Selecionar período</span>
+                  )}
+                </Button>
+              </PopoverTrigger>
+              <PopoverContent className="w-auto p-0" align="start">
+                <Calendar
+                  autoFocus
+                  mode="range"
+                  defaultMonth={dateRange?.from}
+                  selected={dateRange}
+                  onSelect={setDateRange}
+                  numberOfMonths={2}
+                  locale={ptBR as unknown as Record<string, unknown>}
+                />
+              </PopoverContent>
+            </Popover>
+          </div>
+          <div className="flex items-center justify-end mt-4">
+            <ClearFiltersButton
+              controller={filtersController}
+              entityLabel="eventos JIT SSO"
+              variant="outline"
+              describeFilters={(v) => [
+                { label: 'Busca', value: v.search, isActive: !!v.search },
+                {
+                  label: 'Provider',
+                  value: v.providerFilter,
+                  isActive: v.providerFilter !== 'all',
+                },
+                { label: 'Role', value: v.roleFilter, isActive: v.roleFilter !== 'all' },
+                { label: 'Via', value: v.viaFilter, isActive: v.viaFilter !== 'all' },
+                { label: 'Origem', value: v.originFilter, isActive: v.originFilter !== 'all' },
+                {
+                  label: 'Período',
+                  value: 'personalizado',
+                  isActive: v.fromIso !== SSO_DEFAULTS.fromIso || v.toIso !== SSO_DEFAULTS.toIso,
+                },
+              ]}
+              label="Limpar Filtros"
+            />
+          </div>
+        </CardContent>
+      </Card>
 
-        <Card className="border-border/50">
-          <CardHeader className="flex flex-row items-center justify-between pb-4">
-            <CardTitle className="text-lg">Eventos ({filtered.length})</CardTitle>
-            <div className="flex gap-2">
-              <Button variant="outline" size="sm" onClick={handleCSV}>
-                <FileSpreadsheet className="h-4 w-4 mr-2" />
-                CSV
-              </Button>
-              <Button variant="outline" size="sm" onClick={handlePDF}>
-                <Download className="h-4 w-4 mr-2" />
-                PDF
-              </Button>
-              <Button variant="outline" size="sm" onClick={() => refetch()}>
-                <RefreshCcw className="h-4 w-4 mr-2" />
-                Atualizar
-              </Button>
+      <Card className="border-border/50">
+        <CardHeader className="flex flex-row items-center justify-between pb-4">
+          <CardTitle className="text-lg">Eventos ({filtered.length})</CardTitle>
+          <div className="flex gap-2">
+            <Button variant="outline" size="sm" onClick={handleCSV}>
+              <FileSpreadsheet className="h-4 w-4 mr-2" />
+              CSV
+            </Button>
+            <Button variant="outline" size="sm" onClick={handlePDF}>
+              <Download className="h-4 w-4 mr-2" />
+              PDF
+            </Button>
+            <Button variant="outline" size="sm" onClick={() => refetch()}>
+              <RefreshCcw className="h-4 w-4 mr-2" />
+              Atualizar
+            </Button>
+          </div>
+        </CardHeader>
+        <CardContent>
+          {isLoading ? (
+            <TableShimmerSkeleton rows={8} columns={8} />
+          ) : !filtered.length ? (
+            <div className="text-center py-12 text-muted-foreground">
+              <Activity className="h-12 w-12 mx-auto mb-4 opacity-30" />
+              <p>Nenhum evento JIT encontrado no período</p>
+              <p className="text-sm mt-1">
+                JIT só dispara quando <code>auto_provision_users</code> está ativo no provider.
+              </p>
             </div>
-          </CardHeader>
-          <CardContent>
-            {isLoading ? (
-              <TableShimmerSkeleton rows={8} columns={8} />
-            ) : !filtered.length ? (
-              <div className="text-center py-12 text-muted-foreground">
-                <Activity className="h-12 w-12 mx-auto mb-4 opacity-30" />
-                <p>Nenhum evento JIT encontrado no período</p>
-                <p className="text-sm mt-1">
-                  JIT só dispara quando <code>auto_provision_users</code> está ativo no provider.
-                </p>
-              </div>
-            ) : (
-              <SSOJitEventsTable events={filtered} />
-            )}
-          </CardContent>
-        </Card>
-      </div>
-    </MainLayout>
+          ) : (
+            <SSOJitEventsTable events={filtered} />
+          )}
+        </CardContent>
+      </Card>
+    </div>
+
   );
 }

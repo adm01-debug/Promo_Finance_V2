@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import {
   Table,
@@ -152,219 +151,218 @@ export default function Usuarios() {
   };
 
   return (
-    <MainLayout>
-      <div className="space-y-6">
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h1 className="text-3xl font-bold tracking-tight">Gerenciamento de Usuários</h1>
-            <p className="text-muted-foreground">
-              Gerencie os perfis e permissões dos usuários do sistema
-            </p>
-          </div>
-          <Button onClick={() => setConviteOpen(true)} className="gap-2">
-            <UserPlus className="h-4 w-4" />
-            Convidar Usuário
-          </Button>
+        <div className="space-y-6">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h1 className="text-3xl font-bold tracking-tight">Gerenciamento de Usuários</h1>
+          <p className="text-muted-foreground">
+            Gerencie os perfis e permissões dos usuários do sistema
+          </p>
         </div>
-
-        {/* Stats Cards */}
-        <div className="grid gap-4 md:grid-cols-4">
-          <Card className="border-border/50">
-            <CardContent className="p-4">
-              <div className="flex items-center gap-3">
-                <div className="p-2 rounded-lg bg-primary/10">
-                  <Users className="h-5 w-5 text-primary" />
-                </div>
-                <div>
-                  <p className="text-2xl font-bold">{stats.total}</p>
-                  <p className="text-xs text-muted-foreground">Total de Usuários</p>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-          <Card className="border-border/50">
-            <CardContent className="p-4">
-              <div className="flex items-center gap-3">
-                <div className="p-2 rounded-lg bg-primary/10">
-                  <Crown className="h-5 w-5 text-primary" />
-                </div>
-                <div>
-                  <p className="text-2xl font-bold">{stats.admins}</p>
-                  <p className="text-xs text-muted-foreground">Administradores</p>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-          <Card className="border-border/50">
-            <CardContent className="p-4">
-              <div className="flex items-center gap-3">
-                <div className="p-2 rounded-lg bg-success/10">
-                  <Briefcase className="h-5 w-5 text-success" />
-                </div>
-                <div>
-                  <p className="text-2xl font-bold">{stats.financeiro}</p>
-                  <p className="text-xs text-muted-foreground">Financeiro</p>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-          <Card className="border-border/50">
-            <CardContent className="p-4">
-              <div className="flex items-center gap-3">
-                <div className="p-2 rounded-lg bg-accent/10">
-                  <Settings className="h-5 w-5 text-accent" />
-                </div>
-                <div>
-                  <p className="text-2xl font-bold">{stats.operacional}</p>
-                  <p className="text-xs text-muted-foreground">Operacional</p>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-
-        <Tabs defaultValue="users" className="w-full">
-          <TabsList>
-            <TabsTrigger value="users" className="gap-2">
-              <UserCog className="h-4 w-4" />
-              Usuários
-            </TabsTrigger>
-            <TabsTrigger value="permissions" className="gap-2">
-              <Shield className="h-4 w-4" />
-              Permissões
-            </TabsTrigger>
-          </TabsList>
-
-          <TabsContent value="users" className="mt-6">
-            {/* Users Table */}
-            <Card className="border-border/50">
-              <CardHeader>
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                  <div>
-                    <CardTitle className="flex items-center gap-2">
-                      <UserCog className="h-5 w-5" />
-                      Usuários
-                    </CardTitle>
-                    <CardDescription>Lista de todos os usuários cadastrados</CardDescription>
-                  </div>
-                  <div className="relative w-full sm:w-64">
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                    <Input
-                      placeholder="Buscar usuário..."
-                      value={searchTerm}
-                      onChange={(e) => setSearchTerm(e.target.value)}
-                      className="pl-9"
-                    />
-                  </div>
-                </div>
-              </CardHeader>
-              <CardContent>
-                {isLoading ? (
-                  <TableShimmerSkeleton rows={6} columns={5} />
-                ) : (
-                  <div className="rounded-md border">
-                    <Table>
-                      <TableHeader>
-                        <TableRow>
-                          <TableHead>Usuário</TableHead>
-                          <TableHead>Email</TableHead>
-                          <TableHead>Perfil Atual</TableHead>
-                          <TableHead>Data de Cadastro</TableHead>
-                          <TableHead className="text-right">Alterar Perfil</TableHead>
-                        </TableRow>
-                      </TableHeader>
-                      <TableBody>
-                        {filteredUsers?.map((userItem) => (
-                          <TableRow key={userItem.id}>
-                            <TableCell>
-                              <div className="flex items-center gap-3">
-                                <div className="h-9 w-9 rounded-full bg-primary/10 flex items-center justify-center">
-                                  <span className="text-sm font-medium text-primary">
-                                    {(userItem.full_name || userItem.email).charAt(0).toUpperCase()}
-                                  </span>
-                                </div>
-                                <div>
-                                  <p className="font-medium">{userItem.full_name || 'Sem nome'}</p>
-                                  {userItem.id === user?.id && (
-                                    <Badge variant="outline" className="text-xs">
-                                      Você
-                                    </Badge>
-                                  )}
-                                </div>
-                              </div>
-                            </TableCell>
-                            <TableCell className="text-muted-foreground">
-                              {userItem.email}
-                            </TableCell>
-                            <TableCell>
-                              {userItem.role ? (
-                                <Badge
-                                  variant="outline"
-                                  className={`${roleConfig[userItem.role].color} gap-1`}
-                                >
-                                  {roleConfig[userItem.role].icon}
-                                  {roleConfig[userItem.role].label}
-                                </Badge>
-                              ) : (
-                                <Badge variant="outline" className="text-muted-foreground">
-                                  Sem perfil
-                                </Badge>
-                              )}
-                            </TableCell>
-                            <TableCell className="text-muted-foreground">
-                              {format(new Date(userItem.created_at), "dd 'de' MMM, yyyy", {
-                                locale: ptBR,
-                              })}
-                            </TableCell>
-                            <TableCell className="text-right">
-                              <Select
-                                value={userItem.role || ''}
-                                onValueChange={(value) =>
-                                  updateRoleMutation.mutate({
-                                    userId: userItem.id,
-                                    newRole: value as AppRole,
-                                  })
-                                }
-                                disabled={userItem.id === user?.id}
-                              >
-                                <SelectTrigger className="w-40 ml-auto">
-                                  <SelectValue placeholder="Selecionar..." />
-                                </SelectTrigger>
-                                <SelectContent>
-                                  <SelectItem value="admin">Administrador</SelectItem>
-                                  <SelectItem value="financeiro">Financeiro</SelectItem>
-                                  <SelectItem value="operacional">Operacional</SelectItem>
-                                  <SelectItem value="visualizador">Visualizador</SelectItem>
-                                </SelectContent>
-                              </Select>
-                            </TableCell>
-                          </TableRow>
-                        ))}
-                        {filteredUsers?.length === 0 && (
-                          <TableRow>
-                            <TableCell
-                              colSpan={5}
-                              className="text-center py-8 text-muted-foreground"
-                            >
-                              Nenhum usuário encontrado
-                            </TableCell>
-                          </TableRow>
-                        )}
-                      </TableBody>
-                    </Table>
-                  </div>
-                )}
-              </CardContent>
-            </Card>
-          </TabsContent>
-
-          <TabsContent value="permissions" className="mt-6">
-            <GerenciadorPermissoes />
-          </TabsContent>
-        </Tabs>
-
-        <ConviteUsuarioDialog open={conviteOpen} onOpenChange={setConviteOpen} />
+        <Button onClick={() => setConviteOpen(true)} className="gap-2">
+          <UserPlus className="h-4 w-4" />
+          Convidar Usuário
+        </Button>
       </div>
-    </MainLayout>
+
+      {/* Stats Cards */}
+      <div className="grid gap-4 md:grid-cols-4">
+        <Card className="border-border/50">
+          <CardContent className="p-4">
+            <div className="flex items-center gap-3">
+              <div className="p-2 rounded-lg bg-primary/10">
+                <Users className="h-5 w-5 text-primary" />
+              </div>
+              <div>
+                <p className="text-2xl font-bold">{stats.total}</p>
+                <p className="text-xs text-muted-foreground">Total de Usuários</p>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+        <Card className="border-border/50">
+          <CardContent className="p-4">
+            <div className="flex items-center gap-3">
+              <div className="p-2 rounded-lg bg-primary/10">
+                <Crown className="h-5 w-5 text-primary" />
+              </div>
+              <div>
+                <p className="text-2xl font-bold">{stats.admins}</p>
+                <p className="text-xs text-muted-foreground">Administradores</p>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+        <Card className="border-border/50">
+          <CardContent className="p-4">
+            <div className="flex items-center gap-3">
+              <div className="p-2 rounded-lg bg-success/10">
+                <Briefcase className="h-5 w-5 text-success" />
+              </div>
+              <div>
+                <p className="text-2xl font-bold">{stats.financeiro}</p>
+                <p className="text-xs text-muted-foreground">Financeiro</p>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+        <Card className="border-border/50">
+          <CardContent className="p-4">
+            <div className="flex items-center gap-3">
+              <div className="p-2 rounded-lg bg-accent/10">
+                <Settings className="h-5 w-5 text-accent" />
+              </div>
+              <div>
+                <p className="text-2xl font-bold">{stats.operacional}</p>
+                <p className="text-xs text-muted-foreground">Operacional</p>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
+      <Tabs defaultValue="users" className="w-full">
+        <TabsList>
+          <TabsTrigger value="users" className="gap-2">
+            <UserCog className="h-4 w-4" />
+            Usuários
+          </TabsTrigger>
+          <TabsTrigger value="permissions" className="gap-2">
+            <Shield className="h-4 w-4" />
+            Permissões
+          </TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="users" className="mt-6">
+          {/* Users Table */}
+          <Card className="border-border/50">
+            <CardHeader>
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div>
+                  <CardTitle className="flex items-center gap-2">
+                    <UserCog className="h-5 w-5" />
+                    Usuários
+                  </CardTitle>
+                  <CardDescription>Lista de todos os usuários cadastrados</CardDescription>
+                </div>
+                <div className="relative w-full sm:w-64">
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                  <Input
+                    placeholder="Buscar usuário..."
+                    value={searchTerm}
+                    onChange={(e) => setSearchTerm(e.target.value)}
+                    className="pl-9"
+                  />
+                </div>
+              </div>
+            </CardHeader>
+            <CardContent>
+              {isLoading ? (
+                <TableShimmerSkeleton rows={6} columns={5} />
+              ) : (
+                <div className="rounded-md border">
+                  <Table>
+                    <TableHeader>
+                      <TableRow>
+                        <TableHead>Usuário</TableHead>
+                        <TableHead>Email</TableHead>
+                        <TableHead>Perfil Atual</TableHead>
+                        <TableHead>Data de Cadastro</TableHead>
+                        <TableHead className="text-right">Alterar Perfil</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {filteredUsers?.map((userItem) => (
+                        <TableRow key={userItem.id}>
+                          <TableCell>
+                            <div className="flex items-center gap-3">
+                              <div className="h-9 w-9 rounded-full bg-primary/10 flex items-center justify-center">
+                                <span className="text-sm font-medium text-primary">
+                                  {(userItem.full_name || userItem.email).charAt(0).toUpperCase()}
+                                </span>
+                              </div>
+                              <div>
+                                <p className="font-medium">{userItem.full_name || 'Sem nome'}</p>
+                                {userItem.id === user?.id && (
+                                  <Badge variant="outline" className="text-xs">
+                                    Você
+                                  </Badge>
+                                )}
+                              </div>
+                            </div>
+                          </TableCell>
+                          <TableCell className="text-muted-foreground">
+                            {userItem.email}
+                          </TableCell>
+                          <TableCell>
+                            {userItem.role ? (
+                              <Badge
+                                variant="outline"
+                                className={`${roleConfig[userItem.role].color} gap-1`}
+                              >
+                                {roleConfig[userItem.role].icon}
+                                {roleConfig[userItem.role].label}
+                              </Badge>
+                            ) : (
+                              <Badge variant="outline" className="text-muted-foreground">
+                                Sem perfil
+                              </Badge>
+                            )}
+                          </TableCell>
+                          <TableCell className="text-muted-foreground">
+                            {format(new Date(userItem.created_at), "dd 'de' MMM, yyyy", {
+                              locale: ptBR,
+                            })}
+                          </TableCell>
+                          <TableCell className="text-right">
+                            <Select
+                              value={userItem.role || ''}
+                              onValueChange={(value) =>
+                                updateRoleMutation.mutate({
+                                  userId: userItem.id,
+                                  newRole: value as AppRole,
+                                })
+                              }
+                              disabled={userItem.id === user?.id}
+                            >
+                              <SelectTrigger className="w-40 ml-auto">
+                                <SelectValue placeholder="Selecionar..." />
+                              </SelectTrigger>
+                              <SelectContent>
+                                <SelectItem value="admin">Administrador</SelectItem>
+                                <SelectItem value="financeiro">Financeiro</SelectItem>
+                                <SelectItem value="operacional">Operacional</SelectItem>
+                                <SelectItem value="visualizador">Visualizador</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </TableCell>
+                        </TableRow>
+                      ))}
+                      {filteredUsers?.length === 0 && (
+                        <TableRow>
+                          <TableCell
+                            colSpan={5}
+                            className="text-center py-8 text-muted-foreground"
+                          >
+                            Nenhum usuário encontrado
+                          </TableCell>
+                        </TableRow>
+                      )}
+                    </TableBody>
+                  </Table>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="permissions" className="mt-6">
+          <GerenciadorPermissoes />
+        </TabsContent>
+      </Tabs>
+
+      <ConviteUsuarioDialog open={conviteOpen} onOpenChange={setConviteOpen} />
+    </div>
+
   );
 }

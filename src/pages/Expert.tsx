@@ -3,7 +3,6 @@ import { Bot, Loader2, History, Plus, Database } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import { logger } from '@/lib/logger';
@@ -282,133 +281,132 @@ export default function Expert() {
   };
 
   return (
-    <MainLayout>
-      <div className="h-[calc(100vh-8rem)] flex flex-col">
-        <div className="flex items-center justify-between mb-4">
-          <div className="flex items-center gap-3">
-            <div className="h-12 w-12 rounded-2xl bg-gradient-to-br from-primary to-accent flex items-center justify-center shadow-lg shadow-primary/25">
-              <Bot className="h-6 w-6 text-primary-foreground" />
-            </div>
-            <div>
-              <h1 className="text-2xl font-bold tracking-tight flex items-center gap-2">
-                EXPERT
-                <Badge variant="secondary" className="text-xs">
-                  IA
-                </Badge>
-              </h1>
-              <p className="text-sm text-muted-foreground flex items-center gap-2">
-                Seu assistente inteligente para decisões financeiras
-                {loadingContext ? (
-                  <span className="flex items-center gap-1 text-xs text-muted-foreground">
-                    <Loader2 className="h-3 w-3 animate-spin" />
-                    Carregando dados...
-                  </span>
-                ) : (
-                  <span className="flex items-center gap-1 text-xs text-success">
-                    <Database className="h-3 w-3" />
-                    Dados atualizados
-                  </span>
-                )}
-              </p>
-            </div>
+        <div className="h-[calc(100vh-8rem)] flex flex-col">
+      <div className="flex items-center justify-between mb-4">
+        <div className="flex items-center gap-3">
+          <div className="h-12 w-12 rounded-2xl bg-gradient-to-br from-primary to-accent flex items-center justify-center shadow-lg shadow-primary/25">
+            <Bot className="h-6 w-6 text-primary-foreground" />
           </div>
-          <div className="flex items-center gap-2">
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => setShowHistory(!showHistory)}
-              className={cn(showHistory && 'bg-muted')}
-            >
-              <History className="h-4 w-4 mr-2" />
-              Histórico
-              {conversations && conversations.length > 0 && (
-                <Badge
-                  variant="secondary"
-                  className="ml-2 h-5 w-5 p-0 flex items-center justify-center text-xs"
-                >
-                  {conversations.length}
-                </Badge>
+          <div>
+            <h1 className="text-2xl font-bold tracking-tight flex items-center gap-2">
+              EXPERT
+              <Badge variant="secondary" className="text-xs">
+                IA
+              </Badge>
+            </h1>
+            <p className="text-sm text-muted-foreground flex items-center gap-2">
+              Seu assistente inteligente para decisões financeiras
+              {loadingContext ? (
+                <span className="flex items-center gap-1 text-xs text-muted-foreground">
+                  <Loader2 className="h-3 w-3 animate-spin" />
+                  Carregando dados...
+                </span>
+              ) : (
+                <span className="flex items-center gap-1 text-xs text-success">
+                  <Database className="h-3 w-3" />
+                  Dados atualizados
+                </span>
               )}
-            </Button>
-            {(messages.length > 0 || currentConversationId) && (
-              <Button variant="outline" size="sm" onClick={startNewConversation}>
-                <Plus className="h-4 w-4 mr-2" />
-                Nova Conversa
-              </Button>
-            )}
+            </p>
           </div>
         </div>
+        <div className="flex items-center gap-2">
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => setShowHistory(!showHistory)}
+            className={cn(showHistory && 'bg-muted')}
+          >
+            <History className="h-4 w-4 mr-2" />
+            Histórico
+            {conversations && conversations.length > 0 && (
+              <Badge
+                variant="secondary"
+                className="ml-2 h-5 w-5 p-0 flex items-center justify-center text-xs"
+              >
+                {conversations.length}
+              </Badge>
+            )}
+          </Button>
+          {(messages.length > 0 || currentConversationId) && (
+            <Button variant="outline" size="sm" onClick={startNewConversation}>
+              <Plus className="h-4 w-4 mr-2" />
+              Nova Conversa
+            </Button>
+          )}
+        </div>
+      </div>
 
-        <ExpertHistoryPanel
-          show={showHistory}
-          onClose={() => setShowHistory(false)}
-          conversations={conversations || []}
-          filteredConversations={filteredConversations}
-          loadingConversations={loadingConversations}
-          currentConversationId={currentConversationId}
-          searchQuery={searchQuery}
-          dateFilter={dateFilter}
-          onSearchChange={setSearchQuery}
-          onDateFilterChange={setDateFilter}
-          onLoadConversation={loadConversation}
-          onDeleteConversation={handleDeleteConversation}
-          clearSlot={
-            <ClearFiltersButton
-              controller={expertFilters}
-              entityLabel="histórico do expert"
-              variant="ghost"
-              size="sm"
-              label="Limpar filtros"
-              describeFilters={(v) => [
-                { label: 'Busca', value: v.searchQuery, isActive: !!v.searchQuery },
-                { label: 'Período', value: v.dateFilter, isActive: v.dateFilter !== 'all' },
-              ]}
-            />
-          }
-        />
+      <ExpertHistoryPanel
+        show={showHistory}
+        onClose={() => setShowHistory(false)}
+        conversations={conversations || []}
+        filteredConversations={filteredConversations}
+        loadingConversations={loadingConversations}
+        currentConversationId={currentConversationId}
+        searchQuery={searchQuery}
+        dateFilter={dateFilter}
+        onSearchChange={setSearchQuery}
+        onDateFilterChange={setDateFilter}
+        onLoadConversation={loadConversation}
+        onDeleteConversation={handleDeleteConversation}
+        clearSlot={
+          <ClearFiltersButton
+            controller={expertFilters}
+            entityLabel="histórico do expert"
+            variant="ghost"
+            size="sm"
+            label="Limpar filtros"
+            describeFilters={(v) => [
+              { label: 'Busca', value: v.searchQuery, isActive: !!v.searchQuery },
+              { label: 'Período', value: v.dateFilter, isActive: v.dateFilter !== 'all' },
+            ]}
+          />
+        }
+      />
 
-        {messages.length === 0 && showSuggestions && (
-          <div className="mb-4">
-            <ProactiveSuggestions onSuggestionClick={(s) => sendMessage(s)} />
-          </div>
+      {messages.length === 0 && showSuggestions && (
+        <div className="mb-4">
+          <ProactiveSuggestions onSuggestionClick={(s) => sendMessage(s)} />
+        </div>
+      )}
+
+      <Card className="flex-1 flex flex-col overflow-hidden border-2">
+        {messages.length === 0 ? (
+          <ExpertWelcomeScreen onSendMessage={sendMessage} />
+        ) : (
+          <ExpertChatMessages
+            messages={messages}
+            scrollRef={scrollRef}
+            copiedId={copiedId}
+            executingActions={executingActions}
+            onCopy={copyToClipboard}
+            onExecuteActions={handleExecuteActions}
+          />
         )}
 
-        <Card className="flex-1 flex flex-col overflow-hidden border-2">
-          {messages.length === 0 ? (
-            <ExpertWelcomeScreen onSendMessage={sendMessage} />
-          ) : (
-            <ExpertChatMessages
-              messages={messages}
-              scrollRef={scrollRef}
-              copiedId={copiedId}
-              executingActions={executingActions}
-              onCopy={copyToClipboard}
-              onExecuteActions={handleExecuteActions}
-            />
-          )}
+        <ExpertPromptComposer
+          input={input}
+          isLoading={isLoading}
+          textareaRef={textareaRef}
+          showDocumentUpload={showDocumentUpload}
+          onInputChange={setInput}
+          onInputKeyDown={handleKeyDown}
+          onSubmit={handleSubmit}
+          onShowDocumentUploadChange={setShowDocumentUpload}
+          onDocumentAnalysisComplete={(analysis) => {
+            const mensagem = `Análise do documento:\n\n${analysis}`;
+            if (isLoading) {
+              enfileirarMensagem(mensagem);
+              toast.info('Análise enfileirada para envio');
+            } else {
+              void sendMessage(mensagem);
+            }
+            setShowDocumentUpload(false);
+          }}
+        />
+      </Card>
+    </div>
 
-          <ExpertPromptComposer
-            input={input}
-            isLoading={isLoading}
-            textareaRef={textareaRef}
-            showDocumentUpload={showDocumentUpload}
-            onInputChange={setInput}
-            onInputKeyDown={handleKeyDown}
-            onSubmit={handleSubmit}
-            onShowDocumentUploadChange={setShowDocumentUpload}
-            onDocumentAnalysisComplete={(analysis) => {
-              const mensagem = `Análise do documento:\n\n${analysis}`;
-              if (isLoading) {
-                enfileirarMensagem(mensagem);
-                toast.info('Análise enfileirada para envio');
-              } else {
-                void sendMessage(mensagem);
-              }
-              setShowDocumentUpload(false);
-            }}
-          />
-        </Card>
-      </div>
-    </MainLayout>
   );
 }

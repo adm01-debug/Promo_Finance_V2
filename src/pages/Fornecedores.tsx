@@ -23,7 +23,6 @@ import {
   ExternalCliente,
 } from '@/hooks/useFinancialData';
 import { fornecedoresColumns } from '@/lib/export-utils';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { PageHeader, PageBackground } from '@/components/layout/PageHeader';
 import { StandardTableCard } from '@/components/shared/StandardTableCard';
 import { FornecedorForm } from '@/components/fornecedores/FornecedorForm';
@@ -172,189 +171,188 @@ export default function Fornecedores() {
     });
   };
   return (
-    <MainLayout>
-      <motion.div
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
-        className="space-y-6"
-      >
-        <PageBackground />
+        <motion.div
+      variants={containerVariants}
+      initial="hidden"
+      animate="visible"
+      className="space-y-6"
+    >
+      <PageBackground />
 
-        <PageHeader
-          title="Fornecedores"
-          subtitle="Gerencie sua base de fornecedores e otimize a cadeia de suprimentos."
-          badge="Supply Chain Management"
-          icon={Package}
-          gradientFrom="from-warning"
-          gradientVia="via-orange-500"
-          gradientTo="to-red-500"
-          actions={
-            <div className="flex items-center gap-3">
-              <ExportMenu
-                data={filteredFornecedores}
-                columns={fornecedoresColumns}
-                filename="fornecedores"
-                title="Relatório de Fornecedores"
-              />
-              <Button
-                size="lg"
-                className="h-10 px-6 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-black gap-2 shadow-xl shadow-primary/20 transition-all hover:translate-y-[-2px]"
-                onClick={() => {
-                  setEditingFornecedor(null);
-                  setFormOpen(true);
-                }}
-              >
-                <Plus className="h-5 w-5" /> Novo Fornecedor
-              </Button>
-            </div>
-          }
-        />
-
-        {/* KPI Cards */}
-        <FornecedoresKPIs total={totalFornecedores} ativos={fornecedoresAtivos} />
-
-        {/* Filters */}
-        <FornecedoresFiltersPanel
-          searchTerm={searchTerm}
-          onSearchChange={setSearchTerm}
-          statusFilter={statusFilter}
-          onStatusChange={setStatusFilter}
-          estadoFilter={estadoFilter}
-          onEstadoChange={setEstadoFilter}
-          estados={estados}
-          hasActiveFilters={hasActiveFilters}
-          onClearFilters={clearFilters}
-          filteredCount={filteredFornecedores.length}
-          totalCount={fornecedores.length}
-          clearSlot={
-            <ClearFiltersButton
-              controller={filtersController}
-              entityLabel="fornecedores"
-              describeFilters={(v) => [
-                { label: 'Busca', value: v.search, isActive: !!v.search },
-                { label: 'Status', value: v.status, isActive: v.status !== 'all' },
-                { label: 'Estado', value: v.estado, isActive: v.estado !== 'all' },
-              ]}
-              className="h-9 px-2 text-muted-foreground hover:text-foreground"
+      <PageHeader
+        title="Fornecedores"
+        subtitle="Gerencie sua base de fornecedores e otimize a cadeia de suprimentos."
+        badge="Supply Chain Management"
+        icon={Package}
+        gradientFrom="from-warning"
+        gradientVia="via-orange-500"
+        gradientTo="to-red-500"
+        actions={
+          <div className="flex items-center gap-3">
+            <ExportMenu
+              data={filteredFornecedores}
+              columns={fornecedoresColumns}
+              filename="fornecedores"
+              title="Relatório de Fornecedores"
             />
-          }
-        />
+            <Button
+              size="lg"
+              className="h-10 px-6 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-black gap-2 shadow-xl shadow-primary/20 transition-all hover:translate-y-[-2px]"
+              onClick={() => {
+                setEditingFornecedor(null);
+                setFormOpen(true);
+              }}
+            >
+              <Plus className="h-5 w-5" /> Novo Fornecedor
+            </Button>
+          </div>
+        }
+      />
 
-        {/* Table */}
-        <motion.div variants={itemVariants}>
-          <StandardTableCard
-            isLoading={isLoading}
-            pageSize={pageSize}
-            pagination={
-              filteredFornecedores.length > 0
-                ? {
-                    currentPage,
-                    totalPages,
-                    pageSize,
-                    totalItems: totalCount,
-                    onPageChange: setCurrentPage,
-                    onPageSizeChange: handlePageSizeChange,
-                  }
-                : undefined
-            }
-          >
-            <Table>
-              <TableHeader>
-                <TableRow className="hover:bg-transparent border-b border-white/5">
-                  <TableHead className="w-[250px] font-black text-[10px] uppercase tracking-widest text-muted-foreground/60 p-6">
-                    Fornecedor
-                  </TableHead>
-                  <TableHead className="font-black text-[10px] uppercase tracking-widest text-muted-foreground/60 p-6">
-                    Contato
-                  </TableHead>
-                  <TableHead className="font-black text-[10px] uppercase tracking-widest text-muted-foreground/60 p-6">
-                    Localização
-                  </TableHead>
-                  <TableHead className="font-black text-[10px] uppercase tracking-widest text-muted-foreground/60 p-6">
-                    Status
-                  </TableHead>
-                  <TableHead className="w-[80px] p-6"></TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody className="divide-y divide-white/5">
-                {fornecedores.length === 0 ? (
-                  <TableRow>
-                    <TableCell colSpan={5} className="p-0">
-                      <EmptyState
-                        icon={<Package className="h-8 w-8 text-muted-foreground" />}
-                        title={
-                          fornecedores.length === 0
-                            ? 'Nenhum fornecedor cadastrado'
-                            : 'Nenhum fornecedor encontrado'
-                        }
-                        description={
-                          fornecedores.length === 0
-                            ? 'Comece adicionando seu primeiro fornecedor'
-                            : 'Tente ajustar os filtros de busca'
-                        }
-                      />
-                    </TableCell>
-                  </TableRow>
-                ) : (
-                  fornecedores.map((fornecedor, index) => (
-                    <FornecedoresTableRow
-                      key={fornecedor.id}
-                      fornecedor={fornecedor as unknown as ExternalCliente}
-                      index={index}
-                      onView={(f) => {
-                        setViewingFornecedor(f);
-                        setDetailOpen(true);
-                      }}
-                      onEdit={(f) => {
-                        setEditingFornecedor(f);
-                        setFormOpen(true);
-                      }}
-                      onDelete={(f) => {
-                        setDeletingFornecedor(f);
-                        setDeleteDialogOpen(true);
-                      }}
+      {/* KPI Cards */}
+      <FornecedoresKPIs total={totalFornecedores} ativos={fornecedoresAtivos} />
+
+      {/* Filters */}
+      <FornecedoresFiltersPanel
+        searchTerm={searchTerm}
+        onSearchChange={setSearchTerm}
+        statusFilter={statusFilter}
+        onStatusChange={setStatusFilter}
+        estadoFilter={estadoFilter}
+        onEstadoChange={setEstadoFilter}
+        estados={estados}
+        hasActiveFilters={hasActiveFilters}
+        onClearFilters={clearFilters}
+        filteredCount={filteredFornecedores.length}
+        totalCount={fornecedores.length}
+        clearSlot={
+          <ClearFiltersButton
+            controller={filtersController}
+            entityLabel="fornecedores"
+            describeFilters={(v) => [
+              { label: 'Busca', value: v.search, isActive: !!v.search },
+              { label: 'Status', value: v.status, isActive: v.status !== 'all' },
+              { label: 'Estado', value: v.estado, isActive: v.estado !== 'all' },
+            ]}
+            className="h-9 px-2 text-muted-foreground hover:text-foreground"
+          />
+        }
+      />
+
+      {/* Table */}
+      <motion.div variants={itemVariants}>
+        <StandardTableCard
+          isLoading={isLoading}
+          pageSize={pageSize}
+          pagination={
+            filteredFornecedores.length > 0
+              ? {
+                  currentPage,
+                  totalPages,
+                  pageSize,
+                  totalItems: totalCount,
+                  onPageChange: setCurrentPage,
+                  onPageSizeChange: handlePageSizeChange,
+                }
+              : undefined
+          }
+        >
+          <Table>
+            <TableHeader>
+              <TableRow className="hover:bg-transparent border-b border-white/5">
+                <TableHead className="w-[250px] font-black text-[10px] uppercase tracking-widest text-muted-foreground/60 p-6">
+                  Fornecedor
+                </TableHead>
+                <TableHead className="font-black text-[10px] uppercase tracking-widest text-muted-foreground/60 p-6">
+                  Contato
+                </TableHead>
+                <TableHead className="font-black text-[10px] uppercase tracking-widest text-muted-foreground/60 p-6">
+                  Localização
+                </TableHead>
+                <TableHead className="font-black text-[10px] uppercase tracking-widest text-muted-foreground/60 p-6">
+                  Status
+                </TableHead>
+                <TableHead className="w-[80px] p-6"></TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody className="divide-y divide-white/5">
+              {fornecedores.length === 0 ? (
+                <TableRow>
+                  <TableCell colSpan={5} className="p-0">
+                    <EmptyState
+                      icon={<Package className="h-8 w-8 text-muted-foreground" />}
+                      title={
+                        fornecedores.length === 0
+                          ? 'Nenhum fornecedor cadastrado'
+                          : 'Nenhum fornecedor encontrado'
+                      }
+                      description={
+                        fornecedores.length === 0
+                          ? 'Comece adicionando seu primeiro fornecedor'
+                          : 'Tente ajustar os filtros de busca'
+                      }
                     />
-                  ))
-                )}
-              </TableBody>
-            </Table>
-          </StandardTableCard>
-        </motion.div>
-
-        <FornecedorForm
-          open={formOpen}
-          onOpenChange={(open) => {
-            setFormOpen(open);
-            if (!open) setEditingFornecedor(null);
-          }}
-          fornecedor={
-            editingFornecedor as unknown as React.ComponentProps<
-              typeof FornecedorForm
-            >['fornecedor']
-          }
-        />
-
-        <FornecedorDetailDialog
-          fornecedor={viewingFornecedor}
-          open={detailOpen}
-          onOpenChange={(open) => {
-            setDetailOpen(open);
-            if (!open) setViewingFornecedor(null);
-          }}
-        />
-
-        <ConfirmDialog
-          open={deleteDialogOpen}
-          onOpenChange={setDeleteDialogOpen}
-          title="Confirmar exclusão"
-          description={`Tem certeza que deseja excluir o fornecedor "${deletingFornecedor?.razao_social}"? Esta ação não pode ser desfeita.`}
-          confirmLabel="Excluir"
-          variant="danger"
-          isLoading={isDeleting}
-          onConfirm={handleDelete}
-        />
+                  </TableCell>
+                </TableRow>
+              ) : (
+                fornecedores.map((fornecedor, index) => (
+                  <FornecedoresTableRow
+                    key={fornecedor.id}
+                    fornecedor={fornecedor as unknown as ExternalCliente}
+                    index={index}
+                    onView={(f) => {
+                      setViewingFornecedor(f);
+                      setDetailOpen(true);
+                    }}
+                    onEdit={(f) => {
+                      setEditingFornecedor(f);
+                      setFormOpen(true);
+                    }}
+                    onDelete={(f) => {
+                      setDeletingFornecedor(f);
+                      setDeleteDialogOpen(true);
+                    }}
+                  />
+                ))
+              )}
+            </TableBody>
+          </Table>
+        </StandardTableCard>
       </motion.div>
-    </MainLayout>
+
+      <FornecedorForm
+        open={formOpen}
+        onOpenChange={(open) => {
+          setFormOpen(open);
+          if (!open) setEditingFornecedor(null);
+        }}
+        fornecedor={
+          editingFornecedor as unknown as React.ComponentProps<
+            typeof FornecedorForm
+          >['fornecedor']
+        }
+      />
+
+      <FornecedorDetailDialog
+        fornecedor={viewingFornecedor}
+        open={detailOpen}
+        onOpenChange={(open) => {
+          setDetailOpen(open);
+          if (!open) setViewingFornecedor(null);
+        }}
+      />
+
+      <ConfirmDialog
+        open={deleteDialogOpen}
+        onOpenChange={setDeleteDialogOpen}
+        title="Confirmar exclusão"
+        description={`Tem certeza que deseja excluir o fornecedor "${deletingFornecedor?.razao_social}"? Esta ação não pode ser desfeita.`}
+        confirmLabel="Excluir"
+        variant="danger"
+        isLoading={isDeleting}
+        onConfirm={handleDelete}
+      />
+    </motion.div>
+
   );
 }

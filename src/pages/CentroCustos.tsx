@@ -10,7 +10,6 @@ import type { CentroCusto } from '@/hooks/useCentrosCusto';
 import { CentroCustoForm } from '@/components/centros-custo/CentroCustoForm';
 import { CentroCustoHistorico } from '@/components/centros-custo/CentroCustoHistorico';
 import { toastWithUndo } from '@/lib/toast-with-undo';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { toast } from 'sonner';
 import { CentroCustosArvore } from './CentroCustosArvore';
 
@@ -135,73 +134,71 @@ export default function CentroCustos() {
 
   if (isLoading)
     return (
-      <MainLayout>
-        <div className="flex items-center justify-center h-96">
-          <Loader2 className="h-8 w-8 animate-spin text-primary" />
-        </div>
-      </MainLayout>
+            <div className="flex items-center justify-center h-96">
+        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+      </div>
+
     );
 
   return (
-    <MainLayout>
-      <CentroCustosArvore
-        viewMode={viewMode}
-        setViewMode={setViewMode}
-        centros={centros}
-        setShowInactive={setShowInactive}
-        showInactive={showInactive}
-        handleOpenCreate={handleOpenCreate}
-        searchTerm={searchTerm}
-        setSearchTerm={setSearchTerm}
-        totalOrcado={totalOrcado}
-        totalRealizado={totalRealizado}
-        percentualGasto={percentualGasto}
-        saldoDisponivel={saldoDisponivel}
-        activeCentros={activeCentros}
-        barData={barData}
-        distribuicao={distribuicao}
-        filteredCentros={filteredCentros}
-        handleOpenEdit={handleOpenEdit}
-        handleDelete={handleDelete}
-        handleReactivate={handleReactivate}
-        setHistoryCentro={setHistoryCentro}
-      />
+        <CentroCustosArvore
+      viewMode={viewMode}
+      setViewMode={setViewMode}
+      centros={centros}
+      setShowInactive={setShowInactive}
+      showInactive={showInactive}
+      handleOpenCreate={handleOpenCreate}
+      searchTerm={searchTerm}
+      setSearchTerm={setSearchTerm}
+      totalOrcado={totalOrcado}
+      totalRealizado={totalRealizado}
+      percentualGasto={percentualGasto}
+      saldoDisponivel={saldoDisponivel}
+      activeCentros={activeCentros}
+      barData={barData}
+      distribuicao={distribuicao}
+      filteredCentros={filteredCentros}
+      handleOpenEdit={handleOpenEdit}
+      handleDelete={handleDelete}
+      handleReactivate={handleReactivate}
+      setHistoryCentro={setHistoryCentro}
+    />
 
-      <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
-        <DialogContent
-          aria-describedby={undefined}
-          className="max-w-2xl max-h-[90vh] overflow-y-auto"
-        >
-          <DialogHeader>
-            <DialogTitle>
-              {editingCentro ? 'Editar Centro de Custo' : 'Novo Centro de Custo'}
-            </DialogTitle>
-          </DialogHeader>
-          <CentroCustoForm
-            centroCusto={editingCentro}
-            centrosCusto={centros}
-            defaultParentId={parentIdForNew}
-            onSuccess={handleFormSuccess}
-            onCancel={() => setIsFormOpen(false)}
-          />
-        </DialogContent>
-      </Dialog>
-      <Dialog open={!!historyCentro} onOpenChange={(open) => !open && setHistoryCentro(null)}>
-        <DialogContent
-          aria-describedby={undefined}
-          className="max-w-lg max-h-[90vh] overflow-y-auto"
-        >
-          <DialogHeader>
-            <DialogTitle className="flex items-center gap-2">
-              <History className="h-5 w-5" />
-              Histórico - {historyCentro?.nome}
-            </DialogTitle>
-          </DialogHeader>
-          {historyCentro && (
-            <CentroCustoHistorico centroId={historyCentro.id} centroNome={historyCentro.nome} />
-          )}
-        </DialogContent>
-      </Dialog>
-    </MainLayout>
+    <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
+      <DialogContent
+        aria-describedby={undefined}
+        className="max-w-2xl max-h-[90vh] overflow-y-auto"
+      >
+        <DialogHeader>
+          <DialogTitle>
+            {editingCentro ? 'Editar Centro de Custo' : 'Novo Centro de Custo'}
+          </DialogTitle>
+        </DialogHeader>
+        <CentroCustoForm
+          centroCusto={editingCentro}
+          centrosCusto={centros}
+          defaultParentId={parentIdForNew}
+          onSuccess={handleFormSuccess}
+          onCancel={() => setIsFormOpen(false)}
+        />
+      </DialogContent>
+    </Dialog>
+    <Dialog open={!!historyCentro} onOpenChange={(open) => !open && setHistoryCentro(null)}>
+      <DialogContent
+        aria-describedby={undefined}
+        className="max-w-lg max-h-[90vh] overflow-y-auto"
+      >
+        <DialogHeader>
+          <DialogTitle className="flex items-center gap-2">
+            <History className="h-5 w-5" />
+            Histórico - {historyCentro?.nome}
+          </DialogTitle>
+        </DialogHeader>
+        {historyCentro && (
+          <CentroCustoHistorico centroId={historyCentro.id} centroNome={historyCentro.nome} />
+        )}
+      </DialogContent>
+    </Dialog>
+
   );
 }

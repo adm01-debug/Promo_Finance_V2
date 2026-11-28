@@ -1,6 +1,5 @@
 // PÁGINA: ASAAS - Cobranças & Pagamentos (Full)
 import { useState } from 'react';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { AntecipacaoDialog } from '@/components/asaas/AntecipacaoDialog';
@@ -171,236 +170,233 @@ export default function Asaas() {
 
   if (loadingEmpresas) {
     return (
-      <MainLayout>
-        <div className="space-y-6">
-          <Skeleton className="h-8 w-64" />
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {[1, 2, 3, 4].map((i) => (
-              <Skeleton key={i} className="h-24" />
-            ))}
-          </div>
+            <div className="space-y-6">
+        <Skeleton className="h-8 w-64" />
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          {[1, 2, 3, 4].map((i) => (
+            <Skeleton key={i} className="h-24" />
+          ))}
         </div>
-      </MainLayout>
+      </div>
+
     );
   }
 
   if (!empresaId) {
     return (
-      <MainLayout>
-        <EmptyState
-          icon={CreditCard}
-          title="Nenhuma empresa cadastrada"
-          description="Cadastre uma empresa antes de emitir cobranças ASAAS"
-        />
-      </MainLayout>
+            <EmptyState
+        icon={CreditCard}
+        title="Nenhuma empresa cadastrada"
+        description="Cadastre uma empresa antes de emitir cobranças ASAAS"
+      />
+
     );
   }
 
   return (
-    <MainLayout>
-      <div className="space-y-6">
-        <AsaasHeader
-          saldo={saldo}
-          loadingSaldo={loadingSaldo}
-          onConsultarSaldo={handleConsultarSaldo}
-          onOpenClientes={() => setClientesOpen(true)}
-          onOpenPix={() => setPixTransferOpen(true)}
-          onNovaCobranca={() => setDialogOpen(true)}
-        />
+        <div className="space-y-6">
+      <AsaasHeader
+        saldo={saldo}
+        loadingSaldo={loadingSaldo}
+        onConsultarSaldo={handleConsultarSaldo}
+        onOpenClientes={() => setClientesOpen(true)}
+        onOpenPix={() => setPixTransferOpen(true)}
+        onNovaCobranca={() => setDialogOpen(true)}
+      />
 
-        <AsaasKpis stats={stats} saldo={saldo} />
+      <AsaasKpis stats={stats} saldo={saldo} />
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <PerformanceChart loading={loadingPayments} detailStats={detailStats} />
-          <MetasCard stats={stats} onNovaCobranca={() => setDialogOpen(true)} />
-        </div>
-
-        {/* Main Tabs */}
-        <Tabs value={tab} onValueChange={setTab} className="space-y-4">
-          <TabsList>
-            <TabsTrigger value="cobrancas">Cobranças</TabsTrigger>
-            <TabsTrigger value="assinaturas">Assinaturas</TabsTrigger>
-            <TabsTrigger value="links">Links</TabsTrigger>
-            <TabsTrigger value="extrato">Extrato</TabsTrigger>
-            <TabsTrigger value="transfers">Histórico Pix</TabsTrigger>
-            <TabsTrigger value="webhooks">Webhooks</TabsTrigger>
-            <TabsTrigger value="fila">Retentativas</TabsTrigger>
-            <TabsTrigger value="config">Configurações</TabsTrigger>
-          </TabsList>
-
-          <TabsContent value="transfers">
-            <TransferenciaPixHistoryPanel empresaId={empresaId} />
-          </TabsContent>
-
-          <TabsContent value="fila">
-            <FilaTab
-              syncQueue={syncQueue}
-              loadingQueue={loadingQueue}
-              queueStats={queueStats}
-              simularBackoff={simularBackoff}
-              exportarAuditoria={exportarAuditoria}
-              exportarAuditoriaPDF={exportarAuditoriaPDF}
-              reprocessarManualPending={reprocessarManual.isPending}
-              onReprocess={setReprocessDialog}
-              onViewHistory={setSelectedQueueHistory}
-            />
-          </TabsContent>
-
-          <TabsContent value="config">
-            <ConfigTab config={config} salvarConfig={salvarConfig} queueStats={queueStats} />
-          </TabsContent>
-
-          <TabsContent value="cobrancas">
-            <CobrancasTab
-              payments={payments}
-              loadingPayments={loadingPayments}
-              reprocessarManual={reprocessarManual}
-              onNovaCobranca={() => setDialogOpen(true)}
-              onOpenPixQr={setPixQrDialog}
-              onOpenEstorno={setEstornoDialog}
-              onOpenSegundaVia={setSegundaViaDialog}
-              onOpenAudit={setSelectedPaymentAudit}
-              onOpenBoletoPreview={setSelectedBoletoPreview}
-              onOpenAnticipation={setSelectedAnticipationId}
-              onOpenReprocess={setReprocessDialog}
-              onCancel={setCancelConfirm}
-              onDownloadComprovante={handleDownloadComprovante}
-            />
-          </TabsContent>
-
-          <TabsContent value="assinaturas" className="space-y-4">
-            <div className="flex justify-end">
-              <Button variant="outline" size="sm" onClick={() => setAssinaturaOpen(true)}>
-                <Plus className="h-4 w-4 mr-1" /> Nova Assinatura
-              </Button>
-            </div>
-            <AssinaturasListPanel key={`subs-${refreshKey}`} empresaId={empresaId} />
-          </TabsContent>
-
-          <TabsContent value="links" className="space-y-4">
-            <div className="flex justify-end">
-              <Button variant="outline" size="sm" onClick={() => setLinkPagamentoOpen(true)}>
-                <Plus className="h-4 w-4 mr-1" /> Novo Link
-              </Button>
-            </div>
-            <LinksListPanel key={`links-${refreshKey}`} empresaId={empresaId} />
-          </TabsContent>
-
-          <TabsContent value="extrato">
-            <ExtratoAsaasPanel empresaId={empresaId} />
-          </TabsContent>
-
-          <TabsContent value="webhooks">
-            <WebhooksLogPanel />
-          </TabsContent>
-        </Tabs>
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <PerformanceChart loading={loadingPayments} detailStats={detailStats} />
+        <MetasCard stats={stats} onNovaCobranca={() => setDialogOpen(true)} />
       </div>
 
-      {/* Dialogs */}
-      <NovaCobrancaDialog open={dialogOpen} onOpenChange={setDialogOpen} empresaId={empresaId} />
-      <TransferenciaPixDialog
-        open={pixTransferOpen}
-        onOpenChange={setPixTransferOpen}
+      {/* Main Tabs */}
+      <Tabs value={tab} onValueChange={setTab} className="space-y-4">
+        <TabsList>
+          <TabsTrigger value="cobrancas">Cobranças</TabsTrigger>
+          <TabsTrigger value="assinaturas">Assinaturas</TabsTrigger>
+          <TabsTrigger value="links">Links</TabsTrigger>
+          <TabsTrigger value="extrato">Extrato</TabsTrigger>
+          <TabsTrigger value="transfers">Histórico Pix</TabsTrigger>
+          <TabsTrigger value="webhooks">Webhooks</TabsTrigger>
+          <TabsTrigger value="fila">Retentativas</TabsTrigger>
+          <TabsTrigger value="config">Configurações</TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="transfers">
+          <TransferenciaPixHistoryPanel empresaId={empresaId} />
+        </TabsContent>
+
+        <TabsContent value="fila">
+          <FilaTab
+            syncQueue={syncQueue}
+            loadingQueue={loadingQueue}
+            queueStats={queueStats}
+            simularBackoff={simularBackoff}
+            exportarAuditoria={exportarAuditoria}
+            exportarAuditoriaPDF={exportarAuditoriaPDF}
+            reprocessarManualPending={reprocessarManual.isPending}
+            onReprocess={setReprocessDialog}
+            onViewHistory={setSelectedQueueHistory}
+          />
+        </TabsContent>
+
+        <TabsContent value="config">
+          <ConfigTab config={config} salvarConfig={salvarConfig} queueStats={queueStats} />
+        </TabsContent>
+
+        <TabsContent value="cobrancas">
+          <CobrancasTab
+            payments={payments}
+            loadingPayments={loadingPayments}
+            reprocessarManual={reprocessarManual}
+            onNovaCobranca={() => setDialogOpen(true)}
+            onOpenPixQr={setPixQrDialog}
+            onOpenEstorno={setEstornoDialog}
+            onOpenSegundaVia={setSegundaViaDialog}
+            onOpenAudit={setSelectedPaymentAudit}
+            onOpenBoletoPreview={setSelectedBoletoPreview}
+            onOpenAnticipation={setSelectedAnticipationId}
+            onOpenReprocess={setReprocessDialog}
+            onCancel={setCancelConfirm}
+            onDownloadComprovante={handleDownloadComprovante}
+          />
+        </TabsContent>
+
+        <TabsContent value="assinaturas" className="space-y-4">
+          <div className="flex justify-end">
+            <Button variant="outline" size="sm" onClick={() => setAssinaturaOpen(true)}>
+              <Plus className="h-4 w-4 mr-1" /> Nova Assinatura
+            </Button>
+          </div>
+          <AssinaturasListPanel key={`subs-${refreshKey}`} empresaId={empresaId} />
+        </TabsContent>
+
+        <TabsContent value="links" className="space-y-4">
+          <div className="flex justify-end">
+            <Button variant="outline" size="sm" onClick={() => setLinkPagamentoOpen(true)}>
+              <Plus className="h-4 w-4 mr-1" /> Novo Link
+            </Button>
+          </div>
+          <LinksListPanel key={`links-${refreshKey}`} empresaId={empresaId} />
+        </TabsContent>
+
+        <TabsContent value="extrato">
+          <ExtratoAsaasPanel empresaId={empresaId} />
+        </TabsContent>
+
+        <TabsContent value="webhooks">
+          <WebhooksLogPanel />
+        </TabsContent>
+      </Tabs>
+    </div>
+
+    {/* Dialogs */}
+    <NovaCobrancaDialog open={dialogOpen} onOpenChange={setDialogOpen} empresaId={empresaId} />
+    <TransferenciaPixDialog
+      open={pixTransferOpen}
+      onOpenChange={setPixTransferOpen}
+      empresaId={empresaId}
+    />
+    <ClientesAsaasDialog
+      open={clientesOpen}
+      onOpenChange={setClientesOpen}
+      empresaId={empresaId}
+    />
+    <AssinaturaDialog
+      open={assinaturaOpen}
+      onOpenChange={(v) => {
+        setAssinaturaOpen(v);
+        if (!v) setRefreshKey((k) => k + 1);
+      }}
+      empresaId={empresaId}
+    />
+    <LinkPagamentoDialog
+      open={linkPagamentoOpen}
+      onOpenChange={(v) => {
+        setLinkPagamentoOpen(v);
+        if (!v) setRefreshKey((k) => k + 1);
+      }}
+      empresaId={empresaId}
+    />
+
+    <AuditTrailDialog
+      isOpen={!!selectedPaymentAudit}
+      onClose={() => setSelectedPaymentAudit(null)}
+      paymentId={selectedPaymentAudit}
+      logs={auditTrail}
+    />
+
+    {pixQrDialog && (
+      <PixQrCodeDialog
+        open={!!pixQrDialog}
+        onOpenChange={(v) => !v && setPixQrDialog(null)}
+        asaasId={pixQrDialog.asaasId}
+        pixCopiaCola={pixQrDialog.pixCola}
+        pixQrcode={pixQrDialog.pixQr}
         empresaId={empresaId}
       />
-      <ClientesAsaasDialog
-        open={clientesOpen}
-        onOpenChange={setClientesOpen}
+    )}
+
+    {estornoDialog && (
+      <EstornoDialog
+        open={!!estornoDialog}
+        onOpenChange={(v) => !v && setEstornoDialog(null)}
+        asaasId={estornoDialog.asaasId}
+        valorOriginal={estornoDialog.valor}
         empresaId={empresaId}
       />
-      <AssinaturaDialog
-        open={assinaturaOpen}
-        onOpenChange={(v) => {
-          setAssinaturaOpen(v);
-          if (!v) setRefreshKey((k) => k + 1);
-        }}
+    )}
+
+    {segundaViaDialog && (
+      <SegundaViaDialog
+        open={!!segundaViaDialog}
+        onOpenChange={(v) => !v && setSegundaViaDialog(null)}
+        asaasId={segundaViaDialog}
         empresaId={empresaId}
       />
-      <LinkPagamentoDialog
-        open={linkPagamentoOpen}
-        onOpenChange={(v) => {
-          setLinkPagamentoOpen(v);
-          if (!v) setRefreshKey((k) => k + 1);
-        }}
-        empresaId={empresaId}
-      />
+    )}
 
-      <AuditTrailDialog
-        isOpen={!!selectedPaymentAudit}
-        onClose={() => setSelectedPaymentAudit(null)}
-        paymentId={selectedPaymentAudit}
-        logs={auditTrail}
-      />
+    <ConfirmationDialog
+      isOpen={!!cancelConfirm}
+      onClose={() => setCancelConfirm(null)}
+      title="Cancelar Cobrança"
+      message="Tem certeza que deseja cancelar esta cobrança? Esta ação não pode ser desfeita."
+      type="danger"
+      confirmText="Sim, Cancelar"
+      onConfirm={handleCancelar}
+      isLoading={cancelarCobranca.isPending}
+    />
+    <ReprocessDialog
+      isOpen={!!reprocessDialog}
+      onClose={() => setReprocessDialog(null)}
+      asaasId={reprocessDialog?.asaasId}
+      reason={reprocessReason}
+      onReasonChange={setReprocessReason}
+      onConfirm={handleReprocessar}
+      isLoading={reprocessarManual.isPending}
+    />
 
-      {pixQrDialog && (
-        <PixQrCodeDialog
-          open={!!pixQrDialog}
-          onOpenChange={(v) => !v && setPixQrDialog(null)}
-          asaasId={pixQrDialog.asaasId}
-          pixCopiaCola={pixQrDialog.pixCola}
-          pixQrcode={pixQrDialog.pixQr}
-          empresaId={empresaId}
-        />
-      )}
+    <BoletoPreviewDialog
+      payment={selectedBoletoPreview}
+      empresaNome={empresas?.[0]?.razao_social}
+      empresaCnpj={empresas?.[0]?.cnpj}
+      onClose={() => setSelectedBoletoPreview(null)}
+    />
 
-      {estornoDialog && (
-        <EstornoDialog
-          open={!!estornoDialog}
-          onOpenChange={(v) => !v && setEstornoDialog(null)}
-          asaasId={estornoDialog.asaasId}
-          valorOriginal={estornoDialog.valor}
-          empresaId={empresaId}
-        />
-      )}
+    {/* Dialog de Antecipação */}
+    <AntecipacaoDialog
+      paymentId={selectedAnticipationId}
+      onClose={() => setSelectedAnticipationId(null)}
+      empresaId={empresaId}
+    />
 
-      {segundaViaDialog && (
-        <SegundaViaDialog
-          open={!!segundaViaDialog}
-          onOpenChange={(v) => !v && setSegundaViaDialog(null)}
-          asaasId={segundaViaDialog}
-          empresaId={empresaId}
-        />
-      )}
+    <QueueHistoryDialog
+      isOpen={!!selectedQueueHistory}
+      onClose={() => setSelectedQueueHistory(null)}
+      logs={selectedQueueHistory}
+    />
 
-      <ConfirmationDialog
-        isOpen={!!cancelConfirm}
-        onClose={() => setCancelConfirm(null)}
-        title="Cancelar Cobrança"
-        message="Tem certeza que deseja cancelar esta cobrança? Esta ação não pode ser desfeita."
-        type="danger"
-        confirmText="Sim, Cancelar"
-        onConfirm={handleCancelar}
-        isLoading={cancelarCobranca.isPending}
-      />
-      <ReprocessDialog
-        isOpen={!!reprocessDialog}
-        onClose={() => setReprocessDialog(null)}
-        asaasId={reprocessDialog?.asaasId}
-        reason={reprocessReason}
-        onReasonChange={setReprocessReason}
-        onConfirm={handleReprocessar}
-        isLoading={reprocessarManual.isPending}
-      />
-
-      <BoletoPreviewDialog
-        payment={selectedBoletoPreview}
-        empresaNome={empresas?.[0]?.razao_social}
-        empresaCnpj={empresas?.[0]?.cnpj}
-        onClose={() => setSelectedBoletoPreview(null)}
-      />
-
-      {/* Dialog de Antecipação */}
-      <AntecipacaoDialog
-        paymentId={selectedAnticipationId}
-        onClose={() => setSelectedAnticipationId(null)}
-        empresaId={empresaId}
-      />
-
-      <QueueHistoryDialog
-        isOpen={!!selectedQueueHistory}
-        onClose={() => setSelectedQueueHistory(null)}
-        logs={selectedQueueHistory}
-      />
-    </MainLayout>
   );
 }

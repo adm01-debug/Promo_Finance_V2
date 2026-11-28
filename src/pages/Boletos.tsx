@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -106,271 +105,270 @@ export default function Boletos() {
   ];
 
   return (
-    <MainLayout>
-      <motion.div
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
-        className="space-y-6"
-      >
-        {/* Header */}
-        <BoletosHeader
-          activeTab={activeTab}
-          setActiveTab={setActiveTab}
-          showNovoBoleto={showNovoBoleto}
-          setShowNovoBoleto={setShowNovoBoleto}
-          empresas={empresas}
-          contasBancarias={contasBancarias}
-          createBoleto={createBoleto}
-          isCreating={isCreating}
-        />
+        <motion.div
+      variants={containerVariants}
+      initial="hidden"
+      animate="visible"
+      className="space-y-6"
+    >
+      {/* Header */}
+      <BoletosHeader
+        activeTab={activeTab}
+        setActiveTab={setActiveTab}
+        showNovoBoleto={showNovoBoleto}
+        setShowNovoBoleto={setShowNovoBoleto}
+        empresas={empresas}
+        contasBancarias={contasBancarias}
+        createBoleto={createBoleto}
+        isCreating={isCreating}
+      />
 
-        {/* KPIs */}
-        <motion.div variants={itemVariants} className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          {kpis.map((kpi, index) => {
-            const Icon = kpi.icon;
-            return (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.05, type: 'spring', stiffness: 300, damping: 24 }}
-                onClick={() => setStatusFilter(kpi.filter)}
-                className="cursor-pointer"
-              >
-                <Card
-                  className={cn(
-                    'stat-card group hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 h-full border-white/5 bg-card/[0.02]',
-                    statusFilter === kpi.filter && 'ring-2 ring-primary/50 bg-primary/5'
-                  )}
-                >
-                  <CardContent className="p-3 sm:p-5">
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="min-w-0 flex-1">
-                        <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
-                          {kpi.label}
-                        </p>
-                        <p className="text-lg sm:text-2xl font-black font-display mt-1 tabular-nums tracking-tighter">
-                          {formatCurrency(kpi.value)}
-                        </p>
-                      </div>
-                      <div
-                        className={cn(
-                          'h-10 w-10 sm:h-12 sm:w-12 rounded-xl flex items-center justify-center transition-transform group-hover:scale-110 shrink-0',
-                          kpi.bg,
-                          kpi.color
-                        )}
-                      >
-                        <Icon className="h-5 w-5 sm:h-6 sm:w-6" />
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            );
-          })}
-        </motion.div>
-
-        {/* Filters */}
-        <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-4">
-          <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-            <Input
-              placeholder="Buscar por sacado, número ou linha digitável..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="pl-10"
-            />
-          </div>
-          <Select value={statusFilter} onValueChange={setStatusFilter}>
-            <SelectTrigger className="w-[180px]">
-              <SelectValue placeholder="Status" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="todos">Todos os Status</SelectItem>
-              <SelectItem value="gerado">Gerado</SelectItem>
-              <SelectItem value="enviado">Enviado</SelectItem>
-              <SelectItem value="pago">Pago</SelectItem>
-              <SelectItem value="vencido">Vencido</SelectItem>
-              <SelectItem value="cancelado">Cancelado</SelectItem>
-            </SelectContent>
-          </Select>
-        </motion.div>
-
-        {/* Tabs Content */}
-        <AnimatePresence mode="wait">
-          {activeTab === 'lista' ? (
+      {/* KPIs */}
+      <motion.div variants={itemVariants} className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        {kpis.map((kpi, index) => {
+          const Icon = kpi.icon;
+          return (
             <motion.div
-              key="lista"
-              initial={{ opacity: 0, x: -10 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: 10 }}
-              className="space-y-6"
+              key={index}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: index * 0.05, type: 'spring', stiffness: 300, damping: 24 }}
+              onClick={() => setStatusFilter(kpi.filter)}
+              className="cursor-pointer"
             >
-              <Card>
-                <CardHeader>
-                  <CardTitle>Boletos Emitidos</CardTitle>
-                  <CardDescription>
-                    {isLoading ? 'Carregando...' : `${filteredBoletos.length} boletos encontrados`}
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  {isLoading ? (
-                    <TableShimmerSkeleton rows={5} columns={4} />
-                  ) : filteredBoletos.length > 0 ? (
-                    <div className="space-y-4">
-                      {filteredBoletos.map((boleto) => {
-                        const status =
-                          statusConfig[boleto.status as keyof typeof statusConfig] ??
-                          statusConfig.gerado;
-                        const StatusIcon = status.icon;
-
-                        return (
-                          <div
-                            key={boleto.id}
-                            className="flex items-center justify-between p-4 border rounded-lg hover:bg-muted/50 transition-colors"
-                          >
-                            <div className="flex items-center gap-4">
-                              <div className={cn('p-2 rounded-lg', status.color)}>
-                                <StatusIcon className="h-5 w-5" />
-                              </div>
-                              <div>
-                                <div className="flex items-center gap-2">
-                                  <span className="font-mono text-sm text-muted-foreground">
-                                    #{boleto.numero}
-                                  </span>
-                                  <Badge variant="outline" className={status.color}>
-                                    {status.label}
-                                  </Badge>
-                                </div>
-                                <p className="font-medium">{boleto.sacado_nome}</p>
-                                <p className="text-sm text-muted-foreground">
-                                  Vence em {formatDate(boleto.vencimento)}
-                                </p>
-                              </div>
-                            </div>
-
-                            <div className="flex items-center gap-4">
-                              <div className="text-right">
-                                <p className="font-bold text-lg">{formatCurrency(boleto.valor)}</p>
-                                <p className="text-xs text-muted-foreground">{boleto.banco}</p>
-                              </div>
-                              <div className="flex gap-1">
-                                <Dialog>
-                                  <DialogTrigger asChild>
-                                    <Button
-                                      variant="ghost"
-                                      size="icon"
-                                      onClick={() => setSelectedBoleto(boleto)}
-                                    >
-                                      <Eye className="h-4 w-4" />
-                                    </Button>
-                                  </DialogTrigger>
-                                  <DialogContent
-                                    aria-describedby={undefined}
-                                    className="max-w-3xl max-h-[90vh] overflow-y-auto"
-                                  >
-                                    <DialogHeader>
-                                      <DialogTitle>Boleto #{boleto.numero}</DialogTitle>
-                                    </DialogHeader>
-                                    <BoletoPreviewPanel
-                                      boleto={boleto}
-                                      onUpdateStatus={updateStatus}
-                                    />
-                                  </DialogContent>
-                                </Dialog>
-                                <Button
-                                  variant="ghost"
-                                  size="icon"
-                                  onClick={() => {
-                                    navigator.clipboard.writeText(boleto.linha_digitavel);
-                                    toast.success('Linha digitável copiada!');
-                                  }}
-                                >
-                                  <Copy className="h-4 w-4" />
-                                </Button>
-                                {boleto.status !== 'cancelado' && boleto.status !== 'pago' && (
-                                  <Button
-                                    variant="ghost"
-                                    size="icon"
-                                    className="text-destructive hover:text-destructive"
-                                    onClick={() => {
-                                      const previousStatus = boleto.status;
-                                      cancelBoleto(boleto.id);
-                                      toastWithUndo({
-                                        title: `Boleto #${boleto.numero} cancelado`,
-                                        description: 'O boleto foi cancelado.',
-                                        onUndo: () => {
-                                          updateStatus({ id: boleto.id, status: previousStatus });
-                                        },
-                                      });
-                                    }}
-                                  >
-                                    <Ban className="h-4 w-4" />
-                                  </Button>
-                                )}
-                              </div>
-                            </div>
-                          </div>
-                        );
-                      })}
+              <Card
+                className={cn(
+                  'stat-card group hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 h-full border-white/5 bg-card/[0.02]',
+                  statusFilter === kpi.filter && 'ring-2 ring-primary/50 bg-primary/5'
+                )}
+              >
+                <CardContent className="p-3 sm:p-5">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0 flex-1">
+                      <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
+                        {kpi.label}
+                      </p>
+                      <p className="text-lg sm:text-2xl font-black font-display mt-1 tabular-nums tracking-tighter">
+                        {formatCurrency(kpi.value)}
+                      </p>
                     </div>
-                  ) : (
-                    <EmptyState
-                      icon={<FileText className="h-8 w-8 text-muted-foreground" />}
-                      title="Nenhum boleto encontrado"
-                      description="Gere seu primeiro boleto para começar a receber pagamentos."
-                      action={
-                        <Button onClick={() => setShowNovoBoleto(true)} className="gap-2">
-                          <Plus className="h-4 w-4" />
-                          Criar Primeiro Boleto
-                        </Button>
-                      }
-                    />
-                  )}
+                    <div
+                      className={cn(
+                        'h-10 w-10 sm:h-12 sm:w-12 rounded-xl flex items-center justify-center transition-transform group-hover:scale-110 shrink-0',
+                        kpi.bg,
+                        kpi.color
+                      )}
+                    >
+                      <Icon className="h-5 w-5 sm:h-6 sm:w-6" />
+                    </div>
+                  </div>
                 </CardContent>
               </Card>
             </motion.div>
-          ) : (
-            <motion.div
-              key="historico"
-              initial={{ opacity: 0, x: 10 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -10 }}
-            >
-              <BoletoGlobalHistory />
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        {/* Quick Stats */}
-        <motion.div variants={itemVariants} className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <Card>
-            <CardContent className="p-4 text-center">
-              <p className="text-3xl font-bold text-secondary">{stats.countGerado}</p>
-              <p className="text-sm text-muted-foreground">Boletos Gerados</p>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardContent className="p-4 text-center">
-              <p className="text-3xl font-bold text-warning">{stats.countEnviado}</p>
-              <p className="text-sm text-muted-foreground">Enviados</p>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardContent className="p-4 text-center">
-              <p className="text-3xl font-bold text-success">{stats.countPago}</p>
-              <p className="text-sm text-muted-foreground">Pagos</p>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardContent className="p-4 text-center">
-              <p className="text-3xl font-bold text-destructive">{stats.countVencido}</p>
-              <p className="text-sm text-muted-foreground">Vencidos</p>
-            </CardContent>
-          </Card>
-        </motion.div>
+          );
+        })}
       </motion.div>
-    </MainLayout>
+
+      {/* Filters */}
+      <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-4">
+        <div className="relative flex-1">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+          <Input
+            placeholder="Buscar por sacado, número ou linha digitável..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            className="pl-10"
+          />
+        </div>
+        <Select value={statusFilter} onValueChange={setStatusFilter}>
+          <SelectTrigger className="w-[180px]">
+            <SelectValue placeholder="Status" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="todos">Todos os Status</SelectItem>
+            <SelectItem value="gerado">Gerado</SelectItem>
+            <SelectItem value="enviado">Enviado</SelectItem>
+            <SelectItem value="pago">Pago</SelectItem>
+            <SelectItem value="vencido">Vencido</SelectItem>
+            <SelectItem value="cancelado">Cancelado</SelectItem>
+          </SelectContent>
+        </Select>
+      </motion.div>
+
+      {/* Tabs Content */}
+      <AnimatePresence mode="wait">
+        {activeTab === 'lista' ? (
+          <motion.div
+            key="lista"
+            initial={{ opacity: 0, x: -10 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: 10 }}
+            className="space-y-6"
+          >
+            <Card>
+              <CardHeader>
+                <CardTitle>Boletos Emitidos</CardTitle>
+                <CardDescription>
+                  {isLoading ? 'Carregando...' : `${filteredBoletos.length} boletos encontrados`}
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                {isLoading ? (
+                  <TableShimmerSkeleton rows={5} columns={4} />
+                ) : filteredBoletos.length > 0 ? (
+                  <div className="space-y-4">
+                    {filteredBoletos.map((boleto) => {
+                      const status =
+                        statusConfig[boleto.status as keyof typeof statusConfig] ??
+                        statusConfig.gerado;
+                      const StatusIcon = status.icon;
+
+                      return (
+                        <div
+                          key={boleto.id}
+                          className="flex items-center justify-between p-4 border rounded-lg hover:bg-muted/50 transition-colors"
+                        >
+                          <div className="flex items-center gap-4">
+                            <div className={cn('p-2 rounded-lg', status.color)}>
+                              <StatusIcon className="h-5 w-5" />
+                            </div>
+                            <div>
+                              <div className="flex items-center gap-2">
+                                <span className="font-mono text-sm text-muted-foreground">
+                                  #{boleto.numero}
+                                </span>
+                                <Badge variant="outline" className={status.color}>
+                                  {status.label}
+                                </Badge>
+                              </div>
+                              <p className="font-medium">{boleto.sacado_nome}</p>
+                              <p className="text-sm text-muted-foreground">
+                                Vence em {formatDate(boleto.vencimento)}
+                              </p>
+                            </div>
+                          </div>
+
+                          <div className="flex items-center gap-4">
+                            <div className="text-right">
+                              <p className="font-bold text-lg">{formatCurrency(boleto.valor)}</p>
+                              <p className="text-xs text-muted-foreground">{boleto.banco}</p>
+                            </div>
+                            <div className="flex gap-1">
+                              <Dialog>
+                                <DialogTrigger asChild>
+                                  <Button
+                                    variant="ghost"
+                                    size="icon"
+                                    onClick={() => setSelectedBoleto(boleto)}
+                                  >
+                                    <Eye className="h-4 w-4" />
+                                  </Button>
+                                </DialogTrigger>
+                                <DialogContent
+                                  aria-describedby={undefined}
+                                  className="max-w-3xl max-h-[90vh] overflow-y-auto"
+                                >
+                                  <DialogHeader>
+                                    <DialogTitle>Boleto #{boleto.numero}</DialogTitle>
+                                  </DialogHeader>
+                                  <BoletoPreviewPanel
+                                    boleto={boleto}
+                                    onUpdateStatus={updateStatus}
+                                  />
+                                </DialogContent>
+                              </Dialog>
+                              <Button
+                                variant="ghost"
+                                size="icon"
+                                onClick={() => {
+                                  navigator.clipboard.writeText(boleto.linha_digitavel);
+                                  toast.success('Linha digitável copiada!');
+                                }}
+                              >
+                                <Copy className="h-4 w-4" />
+                              </Button>
+                              {boleto.status !== 'cancelado' && boleto.status !== 'pago' && (
+                                <Button
+                                  variant="ghost"
+                                  size="icon"
+                                  className="text-destructive hover:text-destructive"
+                                  onClick={() => {
+                                    const previousStatus = boleto.status;
+                                    cancelBoleto(boleto.id);
+                                    toastWithUndo({
+                                      title: `Boleto #${boleto.numero} cancelado`,
+                                      description: 'O boleto foi cancelado.',
+                                      onUndo: () => {
+                                        updateStatus({ id: boleto.id, status: previousStatus });
+                                      },
+                                    });
+                                  }}
+                                >
+                                  <Ban className="h-4 w-4" />
+                                </Button>
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <EmptyState
+                    icon={<FileText className="h-8 w-8 text-muted-foreground" />}
+                    title="Nenhum boleto encontrado"
+                    description="Gere seu primeiro boleto para começar a receber pagamentos."
+                    action={
+                      <Button onClick={() => setShowNovoBoleto(true)} className="gap-2">
+                        <Plus className="h-4 w-4" />
+                        Criar Primeiro Boleto
+                      </Button>
+                    }
+                  />
+                )}
+              </CardContent>
+            </Card>
+          </motion.div>
+        ) : (
+          <motion.div
+            key="historico"
+            initial={{ opacity: 0, x: 10 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -10 }}
+          >
+            <BoletoGlobalHistory />
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Quick Stats */}
+      <motion.div variants={itemVariants} className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <Card>
+          <CardContent className="p-4 text-center">
+            <p className="text-3xl font-bold text-secondary">{stats.countGerado}</p>
+            <p className="text-sm text-muted-foreground">Boletos Gerados</p>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardContent className="p-4 text-center">
+            <p className="text-3xl font-bold text-warning">{stats.countEnviado}</p>
+            <p className="text-sm text-muted-foreground">Enviados</p>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardContent className="p-4 text-center">
+            <p className="text-3xl font-bold text-success">{stats.countPago}</p>
+            <p className="text-sm text-muted-foreground">Pagos</p>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardContent className="p-4 text-center">
+            <p className="text-3xl font-bold text-destructive">{stats.countVencido}</p>
+            <p className="text-sm text-muted-foreground">Vencidos</p>
+          </CardContent>
+        </Card>
+      </motion.div>
+    </motion.div>
+
   );
 }

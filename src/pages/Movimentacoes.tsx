@@ -4,7 +4,6 @@ import { useSearchParams } from 'react-router-dom';
 import { List as FixedSizeList, useListRef, type RowComponentProps } from 'react-window';
 import { supabase } from '@/integrations/supabase/client';
 import { useHighlightFromUrl } from '@/hooks/useHighlightFromUrl';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
@@ -194,185 +193,184 @@ export default function Movimentacoes() {
   const saldo = totalEntradas - totalSaidas;
 
   return (
-    <MainLayout>
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="space-y-6"
-      >
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight">Movimentações Financeiras</h1>
-          <p className="text-muted-foreground">
-            Registro completo de entradas e saídas por conta bancária
-          </p>
-        </div>
+        <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      className="space-y-6"
+    >
+      <div>
+        <h1 className="text-3xl font-bold tracking-tight">Movimentações Financeiras</h1>
+        <p className="text-muted-foreground">
+          Registro completo de entradas e saídas por conta bancária
+        </p>
+      </div>
 
-        {truncated && (
-          <Alert variant="warning">
-            <AlertTriangle className="h-4 w-4" />
-            <AlertTitle>
-              Período com mais de {MOVIMENTACOES_SAFETY_CAP.toLocaleString('pt-BR')} movimentações
-            </AlertTitle>
-            <AlertDescription>
-              Esta tela mostra apenas as {MOVIMENTACOES_SAFETY_CAP.toLocaleString('pt-BR')}{' '}
-              movimentações mais recentes do período selecionado — estreite o intervalo de datas
-              para ver a lista completa. Os totais de entradas, saídas e saldo abaixo já consideram
-              o período inteiro, calculados no banco.
-            </AlertDescription>
-          </Alert>
-        )}
+      {truncated && (
+        <Alert variant="warning">
+          <AlertTriangle className="h-4 w-4" />
+          <AlertTitle>
+            Período com mais de {MOVIMENTACOES_SAFETY_CAP.toLocaleString('pt-BR')} movimentações
+          </AlertTitle>
+          <AlertDescription>
+            Esta tela mostra apenas as {MOVIMENTACOES_SAFETY_CAP.toLocaleString('pt-BR')}{' '}
+            movimentações mais recentes do período selecionado — estreite o intervalo de datas
+            para ver a lista completa. Os totais de entradas, saídas e saldo abaixo já consideram
+            o período inteiro, calculados no banco.
+          </AlertDescription>
+        </Alert>
+      )}
 
-        {/* KPIs */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <Card>
-            <CardContent className="pt-6">
-              <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-lg bg-success/10 flex items-center justify-center">
-                  <TrendingUp className="h-5 w-5 text-success" />
-                </div>
-                <div>
-                  <p className="text-sm text-muted-foreground">Total Entradas</p>
-                  <p className="text-2xl font-bold text-success">{formatCurrency(totalEntradas)}</p>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardContent className="pt-6">
-              <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-lg bg-destructive/10 flex items-center justify-center">
-                  <TrendingDown className="h-5 w-5 text-destructive" />
-                </div>
-                <div>
-                  <p className="text-sm text-muted-foreground">Total Saídas</p>
-                  <p className="text-2xl font-bold text-destructive">
-                    {formatCurrency(totalSaidas)}
-                  </p>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardContent className="pt-6">
-              <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center">
-                  <DollarSign className="h-5 w-5 text-primary" />
-                </div>
-                <div>
-                  <p className="text-sm text-muted-foreground">Saldo Período</p>
-                  <p
-                    className={`text-2xl font-bold ${saldo >= 0 ? 'text-success' : 'text-destructive'}`}
-                  >
-                    {formatCurrency(saldo)}
-                  </p>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-
-        {/* Filtros */}
+      {/* KPIs */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <Card>
           <CardContent className="pt-6">
-            <div className="flex flex-wrap gap-3 items-end">
-              <div className="flex-1 min-w-[200px]">
-                <div className="relative">
-                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                  <Input
-                    placeholder="Buscar descrição..."
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                    className="pl-9"
-                  />
-                </div>
+            <div className="flex items-center gap-3">
+              <div className="h-10 w-10 rounded-lg bg-success/10 flex items-center justify-center">
+                <TrendingUp className="h-5 w-5 text-success" />
               </div>
-              <Select value={tipoFilter} onValueChange={setTipoFilter}>
-                <SelectTrigger className="w-[150px]">
-                  <SelectValue placeholder="Tipo" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">Todos</SelectItem>
-                  <SelectItem value="entrada">Entradas</SelectItem>
-                  <SelectItem value="saida">Saídas</SelectItem>
-                </SelectContent>
-              </Select>
-              <div className="flex items-center gap-2">
-                <Input
-                  type="date"
-                  value={startDate}
-                  onChange={(e) => setStartDate(e.target.value)}
-                  className="w-[160px]"
-                />
-                <span className="text-muted-foreground">até</span>
-                <Input
-                  type="date"
-                  value={endDate}
-                  onChange={(e) => setEndDate(e.target.value)}
-                  className="w-[160px]"
-                />
+              <div>
+                <p className="text-sm text-muted-foreground">Total Entradas</p>
+                <p className="text-2xl font-bold text-success">{formatCurrency(totalEntradas)}</p>
               </div>
             </div>
           </CardContent>
         </Card>
-
-        {/* Tabela */}
         <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Calendar className="h-5 w-5 text-primary" />
-              Movimentações ({filtered.length})
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            {isLoading ? (
-              <div className="space-y-3">
-                {Array.from({ length: 8 }).map((_, i) => (
-                  <Skeleton key={i} className="h-12 w-full" />
-                ))}
+          <CardContent className="pt-6">
+            <div className="flex items-center gap-3">
+              <div className="h-10 w-10 rounded-lg bg-destructive/10 flex items-center justify-center">
+                <TrendingDown className="h-5 w-5 text-destructive" />
               </div>
-            ) : filtered.length === 0 ? (
-              <EmptyState
-                icon={DollarSign}
-                title="Nenhuma movimentação"
-                description="Sem movimentações no período selecionado"
-              />
-            ) : (
-              <div className="overflow-x-auto">
-                <Table className="table-fixed min-w-[900px]">
-                  <TableHeader>
-                    <TableRow>
-                      <TableHead className={COL_WIDTHS.data}>Data</TableHead>
-                      <TableHead className={COL_WIDTHS.tipo}>Tipo</TableHead>
-                      <TableHead>Descrição</TableHead>
-                      <TableHead className={COL_WIDTHS.origem}>Origem</TableHead>
-                      <TableHead className={`text-right ${COL_WIDTHS.valor}`}>Valor</TableHead>
-                      <TableHead className={COL_WIDTHS.conciliada}>Conciliada</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  {filtered.length <= VIRTUALIZE_THRESHOLD && (
-                    <TableBody>
-                      {filtered.map((mov) => (
-                        <MovimentacaoRow key={mov.id} mov={mov} />
-                      ))}
-                    </TableBody>
-                  )}
-                </Table>
-                {filtered.length > VIRTUALIZE_THRESHOLD && (
-                  <FixedSizeList
-                    listRef={listRef}
-                    rowCount={filtered.length}
-                    rowHeight={ROW_HEIGHT}
-                    style={{ height: Math.min(640, filtered.length * ROW_HEIGHT), width: '100%' }}
-                    className="min-w-[900px] custom-scrollbar"
-                    rowComponent={VirtualRow}
-                    rowProps={{ items: filtered }}
-                  />
-                )}
+              <div>
+                <p className="text-sm text-muted-foreground">Total Saídas</p>
+                <p className="text-2xl font-bold text-destructive">
+                  {formatCurrency(totalSaidas)}
+                </p>
               </div>
-            )}
+            </div>
           </CardContent>
         </Card>
-      </motion.div>
-    </MainLayout>
+        <Card>
+          <CardContent className="pt-6">
+            <div className="flex items-center gap-3">
+              <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center">
+                <DollarSign className="h-5 w-5 text-primary" />
+              </div>
+              <div>
+                <p className="text-sm text-muted-foreground">Saldo Período</p>
+                <p
+                  className={`text-2xl font-bold ${saldo >= 0 ? 'text-success' : 'text-destructive'}`}
+                >
+                  {formatCurrency(saldo)}
+                </p>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Filtros */}
+      <Card>
+        <CardContent className="pt-6">
+          <div className="flex flex-wrap gap-3 items-end">
+            <div className="flex-1 min-w-[200px]">
+              <div className="relative">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                <Input
+                  placeholder="Buscar descrição..."
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  className="pl-9"
+                />
+              </div>
+            </div>
+            <Select value={tipoFilter} onValueChange={setTipoFilter}>
+              <SelectTrigger className="w-[150px]">
+                <SelectValue placeholder="Tipo" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">Todos</SelectItem>
+                <SelectItem value="entrada">Entradas</SelectItem>
+                <SelectItem value="saida">Saídas</SelectItem>
+              </SelectContent>
+            </Select>
+            <div className="flex items-center gap-2">
+              <Input
+                type="date"
+                value={startDate}
+                onChange={(e) => setStartDate(e.target.value)}
+                className="w-[160px]"
+              />
+              <span className="text-muted-foreground">até</span>
+              <Input
+                type="date"
+                value={endDate}
+                onChange={(e) => setEndDate(e.target.value)}
+                className="w-[160px]"
+              />
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Tabela */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Calendar className="h-5 w-5 text-primary" />
+            Movimentações ({filtered.length})
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          {isLoading ? (
+            <div className="space-y-3">
+              {Array.from({ length: 8 }).map((_, i) => (
+                <Skeleton key={i} className="h-12 w-full" />
+              ))}
+            </div>
+          ) : filtered.length === 0 ? (
+            <EmptyState
+              icon={DollarSign}
+              title="Nenhuma movimentação"
+              description="Sem movimentações no período selecionado"
+            />
+          ) : (
+            <div className="overflow-x-auto">
+              <Table className="table-fixed min-w-[900px]">
+                <TableHeader>
+                  <TableRow>
+                    <TableHead className={COL_WIDTHS.data}>Data</TableHead>
+                    <TableHead className={COL_WIDTHS.tipo}>Tipo</TableHead>
+                    <TableHead>Descrição</TableHead>
+                    <TableHead className={COL_WIDTHS.origem}>Origem</TableHead>
+                    <TableHead className={`text-right ${COL_WIDTHS.valor}`}>Valor</TableHead>
+                    <TableHead className={COL_WIDTHS.conciliada}>Conciliada</TableHead>
+                  </TableRow>
+                </TableHeader>
+                {filtered.length <= VIRTUALIZE_THRESHOLD && (
+                  <TableBody>
+                    {filtered.map((mov) => (
+                      <MovimentacaoRow key={mov.id} mov={mov} />
+                    ))}
+                  </TableBody>
+                )}
+              </Table>
+              {filtered.length > VIRTUALIZE_THRESHOLD && (
+                <FixedSizeList
+                  listRef={listRef}
+                  rowCount={filtered.length}
+                  rowHeight={ROW_HEIGHT}
+                  style={{ height: Math.min(640, filtered.length * ROW_HEIGHT), width: '100%' }}
+                  className="min-w-[900px] custom-scrollbar"
+                  rowComponent={VirtualRow}
+                  rowProps={{ items: filtered }}
+                />
+              )}
+            </div>
+          )}
+        </CardContent>
+      </Card>
+    </motion.div>
+
   );
 }

@@ -1,7 +1,6 @@
 import { useMemo, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { Filter, Eye } from 'lucide-react';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { Card, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -270,83 +269,82 @@ export default function DashboardReceber() {
   ].filter(Boolean).length;
 
   return (
-    <MainLayout>
-      <motion.div
-        className="space-y-6"
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
-      >
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <h1 className="text-3xl font-bold tracking-tight">Dashboard de Recebíveis</h1>
-            <p className="text-muted-foreground">
-              Análise completa dos valores a receber com filtros avançados
-            </p>
-          </div>
-          <Button variant="outline" asChild>
-            <Link to="/contas-receber">
-              <Eye className="h-4 w-4 mr-2" />
-              Ver Lançamentos
-            </Link>
-          </Button>
+        <motion.div
+      className="space-y-6"
+      variants={containerVariants}
+      initial="hidden"
+      animate="visible"
+    >
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h1 className="text-3xl font-bold tracking-tight">Dashboard de Recebíveis</h1>
+          <p className="text-muted-foreground">
+            Análise completa dos valores a receber com filtros avançados
+          </p>
         </div>
+        <Button variant="outline" asChild>
+          <Link to="/contas-receber">
+            <Eye className="h-4 w-4 mr-2" />
+            Ver Lançamentos
+          </Link>
+        </Button>
+      </div>
 
-        {/* Filters */}
-        <Card>
-          <CardHeader className="pb-3">
-            <div className="flex items-center justify-between">
-              <CardTitle className="text-lg flex items-center gap-2">
-                <Filter className="h-5 w-5" />
-                Filtros
-                {activeFiltersCount > 0 && (
-                  <Badge variant="secondary">{activeFiltersCount} ativos</Badge>
-                )}
-              </CardTitle>
-              <ClearFiltersButton
-                controller={filtersController}
-                entityLabel="dashboard de recebíveis"
-                describeFilters={(v) => [
-                  { label: 'Empresa', value: v.empresaId, isActive: v.empresaId !== 'todas' },
-                  { label: 'Vendedor', value: v.vendedorId, isActive: v.vendedorId !== 'todos' },
-                  { label: 'Ramo', value: v.ramoAtividade, isActive: v.ramoAtividade !== 'todos' },
-                  { label: 'Status', value: v.statusFilter, isActive: v.statusFilter !== 'todos' },
-                  { label: 'Cliente', value: v.clienteId, isActive: v.clienteId !== 'todos' },
-                  { label: 'Período', value: v.periodo, isActive: v.periodo !== '30' },
-                ]}
-                label="Limpar filtros"
-              />
-            </div>
-          </CardHeader>
-          <DashboardReceberConteudo
-            periodo={periodo}
-            handlePeriodoChange={handlePeriodoChange}
-            empresaId={empresaId}
-            setEmpresaId={setEmpresaId}
-            empresas={empresas}
-            vendedorId={vendedorId}
-            setVendedorId={setVendedorId}
-            vendedores={vendedores}
-            ramoAtividade={ramoAtividade}
-            setRamoAtividade={setRamoAtividade}
-            ramosAtividade={ramosAtividade}
-            statusFilter={statusFilter}
-            setStatusFilter={setStatusFilter}
-            clienteId={clienteId}
-            setClienteId={setClienteId}
-            clientes={clientes}
-          />
-        </Card>
-
-        <ReceberKpisCards kpis={kpis} evolucao={evolucaoMensal} />
-        <ReceberInadimplenciaBar kpis={kpis} />
-        <ReceberChartsSection
-          agingData={agingData}
-          topClientes={topClientes}
-          evolucaoMensal={evolucaoMensal}
-          contasVencidasDetalhes={contasVencidasDetalhes}
+      {/* Filters */}
+      <Card>
+        <CardHeader className="pb-3">
+          <div className="flex items-center justify-between">
+            <CardTitle className="text-lg flex items-center gap-2">
+              <Filter className="h-5 w-5" />
+              Filtros
+              {activeFiltersCount > 0 && (
+                <Badge variant="secondary">{activeFiltersCount} ativos</Badge>
+              )}
+            </CardTitle>
+            <ClearFiltersButton
+              controller={filtersController}
+              entityLabel="dashboard de recebíveis"
+              describeFilters={(v) => [
+                { label: 'Empresa', value: v.empresaId, isActive: v.empresaId !== 'todas' },
+                { label: 'Vendedor', value: v.vendedorId, isActive: v.vendedorId !== 'todos' },
+                { label: 'Ramo', value: v.ramoAtividade, isActive: v.ramoAtividade !== 'todos' },
+                { label: 'Status', value: v.statusFilter, isActive: v.statusFilter !== 'todos' },
+                { label: 'Cliente', value: v.clienteId, isActive: v.clienteId !== 'todos' },
+                { label: 'Período', value: v.periodo, isActive: v.periodo !== '30' },
+              ]}
+              label="Limpar filtros"
+            />
+          </div>
+        </CardHeader>
+        <DashboardReceberConteudo
+          periodo={periodo}
+          handlePeriodoChange={handlePeriodoChange}
+          empresaId={empresaId}
+          setEmpresaId={setEmpresaId}
+          empresas={empresas}
+          vendedorId={vendedorId}
+          setVendedorId={setVendedorId}
+          vendedores={vendedores}
+          ramoAtividade={ramoAtividade}
+          setRamoAtividade={setRamoAtividade}
+          ramosAtividade={ramosAtividade}
+          statusFilter={statusFilter}
+          setStatusFilter={setStatusFilter}
+          clienteId={clienteId}
+          setClienteId={setClienteId}
+          clientes={clientes}
         />
-      </motion.div>
-    </MainLayout>
+      </Card>
+
+      <ReceberKpisCards kpis={kpis} evolucao={evolucaoMensal} />
+      <ReceberInadimplenciaBar kpis={kpis} />
+      <ReceberChartsSection
+        agingData={agingData}
+        topClientes={topClientes}
+        evolucaoMensal={evolucaoMensal}
+        contasVencidasDetalhes={contasVencidasDetalhes}
+      />
+    </motion.div>
+
   );
 }

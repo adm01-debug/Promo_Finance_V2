@@ -1,6 +1,5 @@
 import { useState, useCallback } from 'react';
 import { motion } from 'framer-motion';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import {
@@ -111,116 +110,115 @@ export default function NotasFiscais() {
   ];
 
   return (
-    <MainLayout>
-      <motion.div
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
-        className="space-y-6"
-      >
-        <motion.div variants={itemVariants} className="flex items-center justify-between">
-          <div>
-            <h1 className="text-3xl font-bold tracking-tight">Notas Fiscais Eletrônicas</h1>
-            <p className="text-muted-foreground mt-1">
-              Consulta das notas importadas (Bling/XML). Emissão direta depende de integração SEFAZ
-              homologada.
-            </p>
-          </div>
-          <Dialog open={showNovaNFe} onOpenChange={setShowNovaNFe}>
-            <DialogTrigger asChild>
-              <Button className="gap-2">
-                <Plus className="h-4 w-4" /> Emitir NF-e
-              </Button>
-            </DialogTrigger>
-            <DialogContent aria-describedby={undefined} className="max-w-3xl">
-              <DialogHeader>
-                <DialogTitle className="flex items-center gap-2">
-                  <FileText className="h-5 w-5" /> Emitir Nova NF-e
-                </DialogTitle>
-              </DialogHeader>
-              <NovaNFeForm onClose={() => setShowNovaNFe(false)} onSuccess={handleNovaNota} />
-            </DialogContent>
-          </Dialog>
-        </motion.div>
-
-        {loading && <p className="text-sm text-muted-foreground">Carregando notas do banco…</p>}
-
-        {erro && !loading && (
-          <Card className="border-destructive/40">
-            <CardContent className="p-4 flex items-center justify-between gap-4">
-              <p className="text-sm text-destructive flex items-center gap-2">
-                <AlertCircle className="h-4 w-4" /> Não foi possível consultar as notas: {erro}
-              </p>
-              <Button
-                variant="outline"
-                size="sm"
-                className="gap-2"
-                onClick={() => void recarregar()}
-              >
-                <RotateCw className="h-4 w-4" /> Tentar de novo
-              </Button>
-            </CardContent>
-          </Card>
-        )}
-
         <motion.div
-          variants={itemVariants}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4"
-        >
-          {kpis.map((kpi) => {
-            const Icon = kpi.icon;
-            return (
-              <Card key={kpi.label} className="hover:shadow-lg transition-shadow">
-                <CardContent className="p-6">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <p className="text-sm text-muted-foreground">{kpi.label}</p>
-                      <p className={`text-2xl font-bold mt-1 ${kpi.color}`}>
-                        {kpi.isCount ? kpi.value : formatCurrency(kpi.value)}
-                      </p>
-                      {!kpi.isCount && kpi.count !== undefined && (
-                        <p className="text-xs text-muted-foreground mt-1">{kpi.count} nota(s)</p>
-                      )}
-                    </div>
-                    <div className={`p-3 rounded-full bg-muted ${kpi.color}`}>
-                      <Icon className="h-6 w-6" />
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            );
-          })}
-        </motion.div>
-
-        {resumo.semClassificacao > 0 && (
-          <p className="text-xs text-muted-foreground">
-            {resumo.semClassificacao} nota(s) sem CFOP nem natureza que identifique entrada ou saída
-            — contadas em "Total Emitido" até a próxima importação.
+      variants={containerVariants}
+      initial="hidden"
+      animate="visible"
+      className="space-y-6"
+    >
+      <motion.div variants={itemVariants} className="flex items-center justify-between">
+        <div>
+          <h1 className="text-3xl font-bold tracking-tight">Notas Fiscais Eletrônicas</h1>
+          <p className="text-muted-foreground mt-1">
+            Consulta das notas importadas (Bling/XML). Emissão direta depende de integração SEFAZ
+            homologada.
           </p>
-        )}
-
-        <motion.div variants={itemVariants}>
-          <NotasFiscaisAbas
-            searchTerm={searchTerm}
-            setSearchTerm={setSearchTerm}
-            statusFilter={statusFilter}
-            setStatusFilter={setStatusFilter}
-            filteredNotas={filteredNotas}
-            setNotaCancelar={setNotaCancelar}
-            notas={notas}
-            totalEmitido={resumo.totalEmitido}
-            notasAutorizadas={resumo.notasAutorizadas}
-          />
-        </motion.div>
-
-        {notaCancelar && (
-          <CancelamentoNFe
-            nota={notaCancelar}
-            onClose={() => setNotaCancelar(null)}
-            onSuccess={handleCancelarNota}
-          />
-        )}
+        </div>
+        <Dialog open={showNovaNFe} onOpenChange={setShowNovaNFe}>
+          <DialogTrigger asChild>
+            <Button className="gap-2">
+              <Plus className="h-4 w-4" /> Emitir NF-e
+            </Button>
+          </DialogTrigger>
+          <DialogContent aria-describedby={undefined} className="max-w-3xl">
+            <DialogHeader>
+              <DialogTitle className="flex items-center gap-2">
+                <FileText className="h-5 w-5" /> Emitir Nova NF-e
+              </DialogTitle>
+            </DialogHeader>
+            <NovaNFeForm onClose={() => setShowNovaNFe(false)} onSuccess={handleNovaNota} />
+          </DialogContent>
+        </Dialog>
       </motion.div>
-    </MainLayout>
+
+      {loading && <p className="text-sm text-muted-foreground">Carregando notas do banco…</p>}
+
+      {erro && !loading && (
+        <Card className="border-destructive/40">
+          <CardContent className="p-4 flex items-center justify-between gap-4">
+            <p className="text-sm text-destructive flex items-center gap-2">
+              <AlertCircle className="h-4 w-4" /> Não foi possível consultar as notas: {erro}
+            </p>
+            <Button
+              variant="outline"
+              size="sm"
+              className="gap-2"
+              onClick={() => void recarregar()}
+            >
+              <RotateCw className="h-4 w-4" /> Tentar de novo
+            </Button>
+          </CardContent>
+        </Card>
+      )}
+
+      <motion.div
+        variants={itemVariants}
+        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4"
+      >
+        {kpis.map((kpi) => {
+          const Icon = kpi.icon;
+          return (
+            <Card key={kpi.label} className="hover:shadow-lg transition-shadow">
+              <CardContent className="p-6">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-sm text-muted-foreground">{kpi.label}</p>
+                    <p className={`text-2xl font-bold mt-1 ${kpi.color}`}>
+                      {kpi.isCount ? kpi.value : formatCurrency(kpi.value)}
+                    </p>
+                    {!kpi.isCount && kpi.count !== undefined && (
+                      <p className="text-xs text-muted-foreground mt-1">{kpi.count} nota(s)</p>
+                    )}
+                  </div>
+                  <div className={`p-3 rounded-full bg-muted ${kpi.color}`}>
+                    <Icon className="h-6 w-6" />
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          );
+        })}
+      </motion.div>
+
+      {resumo.semClassificacao > 0 && (
+        <p className="text-xs text-muted-foreground">
+          {resumo.semClassificacao} nota(s) sem CFOP nem natureza que identifique entrada ou saída
+          — contadas em "Total Emitido" até a próxima importação.
+        </p>
+      )}
+
+      <motion.div variants={itemVariants}>
+        <NotasFiscaisAbas
+          searchTerm={searchTerm}
+          setSearchTerm={setSearchTerm}
+          statusFilter={statusFilter}
+          setStatusFilter={setStatusFilter}
+          filteredNotas={filteredNotas}
+          setNotaCancelar={setNotaCancelar}
+          notas={notas}
+          totalEmitido={resumo.totalEmitido}
+          notasAutorizadas={resumo.notasAutorizadas}
+        />
+      </motion.div>
+
+      {notaCancelar && (
+        <CancelamentoNFe
+          nota={notaCancelar}
+          onClose={() => setNotaCancelar(null)}
+          onSuccess={handleCancelarNota}
+        />
+      )}
+    </motion.div>
+
   );
 }

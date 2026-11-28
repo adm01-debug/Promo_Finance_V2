@@ -9,7 +9,6 @@ import {
   ArrowUpDown,
 } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import {
   Select,
@@ -130,101 +129,99 @@ export default function OrcamentoEvento() {
 
   if (isLoading) {
     return (
-      <MainLayout>
-        <div className="flex items-center justify-center h-64">
-          <Loader2 className="h-8 w-8 animate-spin text-primary" />
-        </div>
-      </MainLayout>
+            <div className="flex items-center justify-center h-64">
+        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+      </div>
+
     );
   }
 
   return (
-    <MainLayout>
-      <div className="space-y-6">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <h1 className="text-2xl font-bold text-foreground flex items-center gap-2">
-              <Target className="h-6 w-6 text-primary" />
-              Orçamento vs Realizado
-            </h1>
-            <p className="text-muted-foreground text-sm mt-1">
-              Acompanhe a execução orçamentária por centro de custo/evento em tempo real
-            </p>
-          </div>
-          <div className="flex items-center gap-2">
-            <Select value={filtroStatus} onValueChange={setFiltroStatus}>
-              <SelectTrigger className="w-[150px]">
-                <Filter className="h-4 w-4 mr-2" />
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="todos">Todos</SelectItem>
-                <SelectItem value="ok">No Orçamento</SelectItem>
-                <SelectItem value="atencao">Atenção</SelectItem>
-                <SelectItem value="estouro">Estourado</SelectItem>
-              </SelectContent>
-            </Select>
-            <Select value={ordenacao} onValueChange={setOrdenacao}>
-              <SelectTrigger className="w-[160px]">
-                <ArrowUpDown className="h-4 w-4 mr-2" />
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="nome">Por Nome</SelectItem>
-                <SelectItem value="percentual">Por % Usado</SelectItem>
-                <SelectItem value="orcamento">Por Orçamento</SelectItem>
-                <SelectItem value="gasto">Por Gasto</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
+        <div className="space-y-6">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-bold text-foreground flex items-center gap-2">
+            <Target className="h-6 w-6 text-primary" />
+            Orçamento vs Realizado
+          </h1>
+          <p className="text-muted-foreground text-sm mt-1">
+            Acompanhe a execução orçamentária por centro de custo/evento em tempo real
+          </p>
         </div>
-
-        {kpis && <OrcamentoKPIs kpis={kpis} />}
-
-        {kpis && centrosComGastos && (
-          <InsightsIA
-            dados={{
-              total_centros: centrosComGastos.length,
-              orcamento_total: kpis.totalOrcamento,
-              gasto_total: kpis.totalGasto,
-              receita_total: kpis.totalReceita,
-              saldo_disponivel: kpis.disponivel,
-              centros_estourados: kpis.estourados,
-              centros_atencao: kpis.atencao,
-              detalhes: centrosComGastos.map((c) => ({
-                nome: c.nome,
-                orcamento: c.orcamento_previsto,
-                gasto: c.gasto_real_pagar,
-                receita: c.gasto_real_receber,
-                percentual: c.percentual_usado,
-                margem: c.margem,
-              })),
-            }}
-            contexto="Análise de orçamento vs realizado por centro de custo/evento. Empresa de eventos com prazos curtos."
-          />
-        )}
-
-        <Tabs defaultValue="cards" className="space-y-4">
-          <TabsList>
-            <TabsTrigger value="cards">
-              <BarChart3 className="h-4 w-4 mr-2" />
-              Cards
-            </TabsTrigger>
-            <TabsTrigger value="grafico">
-              <PieChartIcon className="h-4 w-4 mr-2" />
-              Gráficos
-            </TabsTrigger>
-          </TabsList>
-
-          <TabsContent value="cards">
-            <OrcamentoCardsView centros={centrosFiltrados} />
-          </TabsContent>
-
-          <TabsContent value="grafico" className="space-y-4">
-            <OrcamentoChartsView chartData={chartData} />
-          </TabsContent>
-        </Tabs>
+        <div className="flex items-center gap-2">
+          <Select value={filtroStatus} onValueChange={setFiltroStatus}>
+            <SelectTrigger className="w-[150px]">
+              <Filter className="h-4 w-4 mr-2" />
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="todos">Todos</SelectItem>
+              <SelectItem value="ok">No Orçamento</SelectItem>
+              <SelectItem value="atencao">Atenção</SelectItem>
+              <SelectItem value="estouro">Estourado</SelectItem>
+            </SelectContent>
+          </Select>
+          <Select value={ordenacao} onValueChange={setOrdenacao}>
+            <SelectTrigger className="w-[160px]">
+              <ArrowUpDown className="h-4 w-4 mr-2" />
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="nome">Por Nome</SelectItem>
+              <SelectItem value="percentual">Por % Usado</SelectItem>
+              <SelectItem value="orcamento">Por Orçamento</SelectItem>
+              <SelectItem value="gasto">Por Gasto</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
       </div>
-    </MainLayout>
+
+      {kpis && <OrcamentoKPIs kpis={kpis} />}
+
+      {kpis && centrosComGastos && (
+        <InsightsIA
+          dados={{
+            total_centros: centrosComGastos.length,
+            orcamento_total: kpis.totalOrcamento,
+            gasto_total: kpis.totalGasto,
+            receita_total: kpis.totalReceita,
+            saldo_disponivel: kpis.disponivel,
+            centros_estourados: kpis.estourados,
+            centros_atencao: kpis.atencao,
+            detalhes: centrosComGastos.map((c) => ({
+              nome: c.nome,
+              orcamento: c.orcamento_previsto,
+              gasto: c.gasto_real_pagar,
+              receita: c.gasto_real_receber,
+              percentual: c.percentual_usado,
+              margem: c.margem,
+            })),
+          }}
+          contexto="Análise de orçamento vs realizado por centro de custo/evento. Empresa de eventos com prazos curtos."
+        />
+      )}
+
+      <Tabs defaultValue="cards" className="space-y-4">
+        <TabsList>
+          <TabsTrigger value="cards">
+            <BarChart3 className="h-4 w-4 mr-2" />
+            Cards
+          </TabsTrigger>
+          <TabsTrigger value="grafico">
+            <PieChartIcon className="h-4 w-4 mr-2" />
+            Gráficos
+          </TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="cards">
+          <OrcamentoCardsView centros={centrosFiltrados} />
+        </TabsContent>
+
+        <TabsContent value="grafico" className="space-y-4">
+          <OrcamentoChartsView chartData={chartData} />
+        </TabsContent>
+      </Tabs>
+    </div>
+
   );
 }

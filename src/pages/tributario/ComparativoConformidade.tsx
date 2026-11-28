@@ -4,7 +4,6 @@
  */
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { PageHeader, PageBackground } from '@/components/layout/PageHeader';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -179,162 +178,161 @@ export default function ComparativoConformidade() {
   const carregando = carregandoEmpresas || isLoading;
 
   return (
-    <MainLayout>
-      <div className="relative">
-        <PageBackground />
-        <PageHeader
-          title="Comparativo de Conformidade"
-          subtitle="Ranking do score fiscal entre as empresas do grupo, com tendência e multas acumuladas."
-          icon={BarChart3}
-        />
+        <div className="relative">
+      <PageBackground />
+      <PageHeader
+        title="Comparativo de Conformidade"
+        subtitle="Ranking do score fiscal entre as empresas do grupo, com tendência e multas acumuladas."
+        icon={BarChart3}
+      />
 
-        <div className="space-y-6 p-4 md:p-6">
-          <div className="flex flex-wrap items-center gap-3">
-            <Select value={competencia} onValueChange={setCompetencia}>
-              <SelectTrigger className="w-[220px]" aria-label="Competência de referência">
-                <SelectValue placeholder="Competência" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="auto">Última competência disponível</SelectItem>
-                {competencias.map((c) => (
-                  <SelectItem key={c} value={c}>
-                    {competenciaBR(c)}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+      <div className="space-y-6 p-4 md:p-6">
+        <div className="flex flex-wrap items-center gap-3">
+          <Select value={competencia} onValueChange={setCompetencia}>
+            <SelectTrigger className="w-[220px]" aria-label="Competência de referência">
+              <SelectValue placeholder="Competência" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="auto">Última competência disponível</SelectItem>
+              {competencias.map((c) => (
+                <SelectItem key={c} value={c}>
+                  {competenciaBR(c)}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
 
-            <Button variant="outline" onClick={() => refetch()} disabled={isFetching}>
-              <RefreshCw className={cn('mr-2 h-4 w-4', isFetching && 'animate-spin')} />
-              Atualizar
-            </Button>
+          <Button variant="outline" onClick={() => refetch()} disabled={isFetching}>
+            <RefreshCw className={cn('mr-2 h-4 w-4', isFetching && 'animate-spin')} />
+            Atualizar
+          </Button>
 
-            <Button variant="outline" onClick={exportar} disabled={linhas.length === 0}>
-              <Download className="mr-2 h-4 w-4" />
-              Exportar CSV
-            </Button>
+          <Button variant="outline" onClick={exportar} disabled={linhas.length === 0}>
+            <Download className="mr-2 h-4 w-4" />
+            Exportar CSV
+          </Button>
 
-            <Button variant="ghost" asChild>
-              <Link to="/tributario/obrigacoes">Ver calendário de obrigações</Link>
-            </Button>
-          </div>
+          <Button variant="ghost" asChild>
+            <Link to="/tributario/obrigacoes">Ver calendário de obrigações</Link>
+          </Button>
+        </div>
 
-          {error && (
-            <Alert variant="error">
-              <AlertTriangle className="h-4 w-4" />
-              <AlertDescription>
-                Não foi possível carregar o histórico de conformidade: {error.message}
-              </AlertDescription>
-            </Alert>
-          )}
+        {error && (
+          <Alert variant="error">
+            <AlertTriangle className="h-4 w-4" />
+            <AlertDescription>
+              Não foi possível carregar o histórico de conformidade: {error.message}
+            </AlertDescription>
+          </Alert>
+        )}
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <Card>
-              <CardHeader className="pb-2">
-                <CardDescription>Score médio do grupo</CardDescription>
-                <CardTitle className="text-3xl tabular-nums">
-                  {carregando ? <Skeleton className="h-8 w-20" /> : resumo.scoreMedio.toFixed(1)}
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="text-sm text-muted-foreground">
-                Ponderado por obrigações: {resumo.scorePonderado.toFixed(1)}
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader className="pb-2">
-                <CardDescription>Competência de referência</CardDescription>
-                <CardTitle className="text-3xl">
-                  {competenciaBR(resumo.competenciaReferencia)}
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="text-sm text-muted-foreground">
-                {resumo.avaliadas} de {resumo.empresas} empresa(s) com histórico
-                {resumo.defasadas > 0 && ` · ${resumo.defasadas} defasada(s)`}
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader className="pb-2">
-                <CardDescription>Obrigações vencidas</CardDescription>
-                <CardTitle
-                  className={cn(
-                    'text-3xl tabular-nums',
-                    resumo.vencidasTotal > 0 && 'text-destructive'
-                  )}
-                >
-                  {resumo.vencidasTotal}
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="text-sm text-muted-foreground">
-                Amplitude do grupo: {resumo.amplitude.toFixed(1)} pts
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader className="pb-2">
-                <CardDescription>Multa acumulada</CardDescription>
-                <CardTitle className="text-3xl tabular-nums">{brl(resumo.multaTotal)}</CardTitle>
-              </CardHeader>
-              <CardContent className="text-sm text-muted-foreground">
-                {resumo.melhor ? `Melhor: ${resumo.melhor.nome}` : 'Sem empresas avaliadas'}
-              </CardContent>
-            </Card>
-          </div>
-
-          <ComparativoTemporalChart series={series} isLoading={isLoading} />
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <Card>
+            <CardHeader className="pb-2">
+              <CardDescription>Score médio do grupo</CardDescription>
+              <CardTitle className="text-3xl tabular-nums">
+                {carregando ? <Skeleton className="h-8 w-20" /> : resumo.scoreMedio.toFixed(1)}
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="text-sm text-muted-foreground">
+              Ponderado por obrigações: {resumo.scorePonderado.toFixed(1)}
+            </CardContent>
+          </Card>
 
           <Card>
-            <CardHeader>
-              <CardTitle>Ranking por empresa</CardTitle>
-              <CardDescription>
-                Empresas sem snapshot na competência de referência são avaliadas pelo último
-                histórico disponível e sinalizadas como defasadas.
-              </CardDescription>
+            <CardHeader className="pb-2">
+              <CardDescription>Competência de referência</CardDescription>
+              <CardTitle className="text-3xl">
+                {competenciaBR(resumo.competenciaReferencia)}
+              </CardTitle>
             </CardHeader>
-            <CardContent>
-              {carregando ? (
-                <div className="space-y-2">
-                  {[0, 1, 2, 3].map((i) => (
-                    <Skeleton key={i} className="h-10 w-full" />
-                  ))}
-                </div>
-              ) : linhas.length === 0 ? (
-                <Alert>
-                  <Info className="h-4 w-4" />
-                  <AlertDescription>
-                    Nenhuma empresa disponível para comparação. Gere o histórico de conformidade no
-                    calendário de obrigações.
-                  </AlertDescription>
-                </Alert>
-              ) : (
-                <div className="overflow-x-auto">
-                  <Table>
-                    <TableHeader>
-                      <TableRow>
-                        <TableHead>#</TableHead>
-                        <TableHead>Empresa</TableHead>
-                        <TableHead>Competência</TableHead>
-                        <TableHead className="text-right">Score</TableHead>
-                        <TableHead>Nível</TableHead>
-                        <TableHead className="text-right">Variação</TableHead>
-                        <TableHead className="text-right">Média</TableHead>
-                        <TableHead className="text-right">Vencidas</TableHead>
-                        <TableHead className="text-right">Multa</TableHead>
-                      </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                      {linhas.map((linha) => (
-                        <LinhaRanking key={linha.empresaId} linha={linha} />
-                      ))}
-                    </TableBody>
-                  </Table>
-                </div>
-              )}
+            <CardContent className="text-sm text-muted-foreground">
+              {resumo.avaliadas} de {resumo.empresas} empresa(s) com histórico
+              {resumo.defasadas > 0 && ` · ${resumo.defasadas} defasada(s)`}
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader className="pb-2">
+              <CardDescription>Obrigações vencidas</CardDescription>
+              <CardTitle
+                className={cn(
+                  'text-3xl tabular-nums',
+                  resumo.vencidasTotal > 0 && 'text-destructive'
+                )}
+              >
+                {resumo.vencidasTotal}
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="text-sm text-muted-foreground">
+              Amplitude do grupo: {resumo.amplitude.toFixed(1)} pts
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader className="pb-2">
+              <CardDescription>Multa acumulada</CardDescription>
+              <CardTitle className="text-3xl tabular-nums">{brl(resumo.multaTotal)}</CardTitle>
+            </CardHeader>
+            <CardContent className="text-sm text-muted-foreground">
+              {resumo.melhor ? `Melhor: ${resumo.melhor.nome}` : 'Sem empresas avaliadas'}
             </CardContent>
           </Card>
         </div>
+
+        <ComparativoTemporalChart series={series} isLoading={isLoading} />
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Ranking por empresa</CardTitle>
+            <CardDescription>
+              Empresas sem snapshot na competência de referência são avaliadas pelo último
+              histórico disponível e sinalizadas como defasadas.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            {carregando ? (
+              <div className="space-y-2">
+                {[0, 1, 2, 3].map((i) => (
+                  <Skeleton key={i} className="h-10 w-full" />
+                ))}
+              </div>
+            ) : linhas.length === 0 ? (
+              <Alert>
+                <Info className="h-4 w-4" />
+                <AlertDescription>
+                  Nenhuma empresa disponível para comparação. Gere o histórico de conformidade no
+                  calendário de obrigações.
+                </AlertDescription>
+              </Alert>
+            ) : (
+              <div className="overflow-x-auto">
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>#</TableHead>
+                      <TableHead>Empresa</TableHead>
+                      <TableHead>Competência</TableHead>
+                      <TableHead className="text-right">Score</TableHead>
+                      <TableHead>Nível</TableHead>
+                      <TableHead className="text-right">Variação</TableHead>
+                      <TableHead className="text-right">Média</TableHead>
+                      <TableHead className="text-right">Vencidas</TableHead>
+                      <TableHead className="text-right">Multa</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {linhas.map((linha) => (
+                      <LinhaRanking key={linha.empresaId} linha={linha} />
+                    ))}
+                  </TableBody>
+                </Table>
+              </div>
+            )}
+          </CardContent>
+        </Card>
       </div>
-    </MainLayout>
+    </div>
+
   );
 }

@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { PageHeader, PageBackground } from '@/components/layout/PageHeader';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -209,228 +208,227 @@ export default function ObrigacoesAcessorias() {
   };
 
   return (
-    <MainLayout>
-      <div className="relative min-h-screen">
-        <PageBackground />
-        <div className="container relative z-10 mx-auto space-y-6 p-4 md:p-6">
-          <PageHeader
-            title="Obrigações Acessórias"
-            subtitle="Calendário fiscal determinístico com prazos em dia útil, controle de entregas e cálculo de multa por atraso."
-            badge="Etapa H"
-            icon={CalendarCheck}
-            gradientFrom="from-primary/80"
-            gradientVia="via-primary"
-            gradientTo="to-success"
-          />
+        <div className="relative min-h-screen">
+      <PageBackground />
+      <div className="container relative z-10 mx-auto space-y-6 p-4 md:p-6">
+        <PageHeader
+          title="Obrigações Acessórias"
+          subtitle="Calendário fiscal determinístico com prazos em dia útil, controle de entregas e cálculo de multa por atraso."
+          badge="Etapa H"
+          icon={CalendarCheck}
+          gradientFrom="from-primary/80"
+          gradientVia="via-primary"
+          gradientTo="to-success"
+        />
 
-          <div className="grid gap-4 md:grid-cols-4">
-            {[
-              { label: 'Obrigações no período', valor: resumo.total },
-              { label: 'Vencidas', valor: resumo.vencidas },
-              { label: 'Vencendo em 7 dias', valor: resumo.proximas },
-              { label: 'Entregues', valor: resumo.entregues },
-            ].map((card) => (
-              <Card key={card.label}>
-                <CardHeader className="pb-2">
-                  <CardDescription>{card.label}</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-3xl font-semibold text-foreground">{card.valor}</p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-
-          <ConformidadeCard resultado={conformidade} />
-
-          <ConformidadeHistoricoCard
-            analise={analiseHistorico}
-            salvando={salvarSnapshots.isPending}
-            onSalvar={() => salvarSnapshots.mutate(analiseHistorico.pontos)}
-          />
-
-          <ProjecaoConformidadeCard pontos={analiseHistorico.pontos} horizonte={3} />
-
-          <Card>
-            <CardHeader>
-              <CardTitle>Parâmetros</CardTitle>
-              <CardDescription>
-                Regime, competência de referência e data-base da análise.
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="grid gap-4 md:grid-cols-4">
-              <div className="space-y-2">
-                <Label htmlFor="regime">Regime tributário</Label>
-                <Select value={regime} onValueChange={(v) => setRegime(v as RegimeAplicavel)}>
-                  <SelectTrigger id="regime">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="simples">Simples Nacional</SelectItem>
-                    <SelectItem value="presumido">Lucro Presumido</SelectItem>
-                    <SelectItem value="real">Lucro Real</SelectItem>
-                    <SelectItem value="todos">Todos (visão completa)</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="referencia">Competência de referência</Label>
-                <Input
-                  id="referencia"
-                  type="month"
-                  value={referencia}
-                  onChange={(e) => setReferencia(e.target.value)}
-                />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="hoje">Data-base</Label>
-                <Input
-                  id="hoje"
-                  type="date"
-                  value={hoje}
-                  onChange={(e) => setHoje(e.target.value)}
-                />
-              </div>
-              <div className="flex items-end">
-                <Button variant="outline" onClick={baixarCsv} disabled={itens.length === 0}>
-                  <Download className="mr-2 h-4 w-4" />
-                  Exportar CSV
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
-
-          <Tabs defaultValue="calendario">
-            <TabsList>
-              <TabsTrigger value="calendario">Calendário</TabsTrigger>
-              <TabsTrigger value="catalogo">Catálogo legal</TabsTrigger>
-              <TabsTrigger value="multa">Multa por atraso</TabsTrigger>
-            </TabsList>
-
-            <TabsContent value="calendario" className="mt-4">
-              <Card>
-                <CardHeader>
-                  <CardTitle>Prazos de 6 meses antes a 6 meses depois</CardTitle>
-                  <CardDescription>
-                    Prazos ajustados para dia útil bancário (feriados fixos e móveis considerados).
-                    Entregas marcadas são persistidas no banco por empresa e competência.
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  {!currentEmpresaId && (
-                    <Alert className="mb-4">
-                      <Info className="h-4 w-4" />
-                      <AlertDescription>
-                        Selecione uma empresa no seletor superior para registrar e consultar
-                        entregas.
-                      </AlertDescription>
-                    </Alert>
-                  )}
-                  {itens.length === 0 ? (
-                    <Alert>
-                      <Info className="h-4 w-4" />
-                      <AlertDescription>
-                        Informe uma competência válida para gerar o calendário.
-                      </AlertDescription>
-                    </Alert>
-                  ) : (
-                    <Table>
-                      <TableHeader>
-                        <TableRow>
-                          <TableHead className="w-12">OK</TableHead>
-                          <TableHead>Obrigação</TableHead>
-                          <TableHead>Órgão</TableHead>
-                          <TableHead>Competência</TableHead>
-                          <TableHead>Prazo</TableHead>
-                          <TableHead className="text-right">Dias</TableHead>
-                          <TableHead>Situação</TableHead>
-                          <TableHead>Registro</TableHead>
-                        </TableRow>
-                      </TableHeader>
-                      <TableBody>
-                        {itens.map((item) => {
-                          const registro = entregasPorChave.get(
-                            chaveEntrega(item.obrigacaoId, item.competencia)
-                          );
-                          return (
-                            <TableRow key={chaveItem(item.obrigacaoId, item.competencia)}>
-                              <TableCell>
-                                {carregandoEntregas || registrar.isPending ? (
-                                  <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />
-                                ) : (
-                                  <Checkbox
-                                    checked={item.situacao === 'entregue'}
-                                    disabled={!currentEmpresaId}
-                                    onChange={() => alternarEntrega(item)}
-                                    aria-label={`Marcar ${item.nome} de ${item.competencia} como entregue`}
-                                  />
-                                )}
-                              </TableCell>
-                              <TableCell className="font-medium text-foreground">
-                                {item.nome}
-                              </TableCell>
-                              <TableCell className="text-muted-foreground">{item.orgao}</TableCell>
-                              <TableCell>{item.competencia}</TableCell>
-                              <TableCell>{dataBR(item.prazo)}</TableCell>
-                              <TableCell className="text-right tabular-nums">
-                                {item.diasRestantes}
-                              </TableCell>
-                              <TableCell>
-                                <Badge variant={SITUACAO_VARIANT[item.situacao]}>
-                                  {SITUACAO_LABEL[item.situacao]}
-                                </Badge>
-                              </TableCell>
-                              <TableCell className="text-xs text-muted-foreground">
-                                {registro?.data_entrega ? (
-                                  <span>
-                                    {dataBR(registro.data_entrega)}
-                                    {registro.valor_multa > 0
-                                      ? ` · multa ${brl(registro.valor_multa)}`
-                                      : ''}
-                                  </span>
-                                ) : (
-                                  '—'
-                                )}
-                              </TableCell>
-                            </TableRow>
-                          );
-                        })}
-                      </TableBody>
-                    </Table>
-                  )}
-                </CardContent>
-              </Card>
-            </TabsContent>
-
-            <TabsContent value="catalogo" className="mt-4">
-              <Card>
-                <CardHeader>
-                  <CardTitle>Catálogo de obrigações</CardTitle>
-                  <CardDescription>
-                    Base legal, periodicidade e regra de multa por obrigação.
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <CatalogoObrigacoesTable />
-                </CardContent>
-              </Card>
-            </TabsContent>
-
-            <TabsContent value="multa" className="mt-4">
-              <SimuladorMultaCard
-                multaObrigacao={multaObrigacao}
-                setMultaObrigacao={setMultaObrigacao}
-                multaPrazo={multaPrazo}
-                setMultaPrazo={setMultaPrazo}
-                multaEntrega={multaEntrega}
-                setMultaEntrega={setMultaEntrega}
-                setMultaBase={setMultaBase}
-                multa={multa}
-              />
-            </TabsContent>
-          </Tabs>
+        <div className="grid gap-4 md:grid-cols-4">
+          {[
+            { label: 'Obrigações no período', valor: resumo.total },
+            { label: 'Vencidas', valor: resumo.vencidas },
+            { label: 'Vencendo em 7 dias', valor: resumo.proximas },
+            { label: 'Entregues', valor: resumo.entregues },
+          ].map((card) => (
+            <Card key={card.label}>
+              <CardHeader className="pb-2">
+                <CardDescription>{card.label}</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <p className="text-3xl font-semibold text-foreground">{card.valor}</p>
+              </CardContent>
+            </Card>
+          ))}
         </div>
+
+        <ConformidadeCard resultado={conformidade} />
+
+        <ConformidadeHistoricoCard
+          analise={analiseHistorico}
+          salvando={salvarSnapshots.isPending}
+          onSalvar={() => salvarSnapshots.mutate(analiseHistorico.pontos)}
+        />
+
+        <ProjecaoConformidadeCard pontos={analiseHistorico.pontos} horizonte={3} />
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Parâmetros</CardTitle>
+            <CardDescription>
+              Regime, competência de referência e data-base da análise.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="grid gap-4 md:grid-cols-4">
+            <div className="space-y-2">
+              <Label htmlFor="regime">Regime tributário</Label>
+              <Select value={regime} onValueChange={(v) => setRegime(v as RegimeAplicavel)}>
+                <SelectTrigger id="regime">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="simples">Simples Nacional</SelectItem>
+                  <SelectItem value="presumido">Lucro Presumido</SelectItem>
+                  <SelectItem value="real">Lucro Real</SelectItem>
+                  <SelectItem value="todos">Todos (visão completa)</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="referencia">Competência de referência</Label>
+              <Input
+                id="referencia"
+                type="month"
+                value={referencia}
+                onChange={(e) => setReferencia(e.target.value)}
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="hoje">Data-base</Label>
+              <Input
+                id="hoje"
+                type="date"
+                value={hoje}
+                onChange={(e) => setHoje(e.target.value)}
+              />
+            </div>
+            <div className="flex items-end">
+              <Button variant="outline" onClick={baixarCsv} disabled={itens.length === 0}>
+                <Download className="mr-2 h-4 w-4" />
+                Exportar CSV
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Tabs defaultValue="calendario">
+          <TabsList>
+            <TabsTrigger value="calendario">Calendário</TabsTrigger>
+            <TabsTrigger value="catalogo">Catálogo legal</TabsTrigger>
+            <TabsTrigger value="multa">Multa por atraso</TabsTrigger>
+          </TabsList>
+
+          <TabsContent value="calendario" className="mt-4">
+            <Card>
+              <CardHeader>
+                <CardTitle>Prazos de 6 meses antes a 6 meses depois</CardTitle>
+                <CardDescription>
+                  Prazos ajustados para dia útil bancário (feriados fixos e móveis considerados).
+                  Entregas marcadas são persistidas no banco por empresa e competência.
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                {!currentEmpresaId && (
+                  <Alert className="mb-4">
+                    <Info className="h-4 w-4" />
+                    <AlertDescription>
+                      Selecione uma empresa no seletor superior para registrar e consultar
+                      entregas.
+                    </AlertDescription>
+                  </Alert>
+                )}
+                {itens.length === 0 ? (
+                  <Alert>
+                    <Info className="h-4 w-4" />
+                    <AlertDescription>
+                      Informe uma competência válida para gerar o calendário.
+                    </AlertDescription>
+                  </Alert>
+                ) : (
+                  <Table>
+                    <TableHeader>
+                      <TableRow>
+                        <TableHead className="w-12">OK</TableHead>
+                        <TableHead>Obrigação</TableHead>
+                        <TableHead>Órgão</TableHead>
+                        <TableHead>Competência</TableHead>
+                        <TableHead>Prazo</TableHead>
+                        <TableHead className="text-right">Dias</TableHead>
+                        <TableHead>Situação</TableHead>
+                        <TableHead>Registro</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {itens.map((item) => {
+                        const registro = entregasPorChave.get(
+                          chaveEntrega(item.obrigacaoId, item.competencia)
+                        );
+                        return (
+                          <TableRow key={chaveItem(item.obrigacaoId, item.competencia)}>
+                            <TableCell>
+                              {carregandoEntregas || registrar.isPending ? (
+                                <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />
+                              ) : (
+                                <Checkbox
+                                  checked={item.situacao === 'entregue'}
+                                  disabled={!currentEmpresaId}
+                                  onChange={() => alternarEntrega(item)}
+                                  aria-label={`Marcar ${item.nome} de ${item.competencia} como entregue`}
+                                />
+                              )}
+                            </TableCell>
+                            <TableCell className="font-medium text-foreground">
+                              {item.nome}
+                            </TableCell>
+                            <TableCell className="text-muted-foreground">{item.orgao}</TableCell>
+                            <TableCell>{item.competencia}</TableCell>
+                            <TableCell>{dataBR(item.prazo)}</TableCell>
+                            <TableCell className="text-right tabular-nums">
+                              {item.diasRestantes}
+                            </TableCell>
+                            <TableCell>
+                              <Badge variant={SITUACAO_VARIANT[item.situacao]}>
+                                {SITUACAO_LABEL[item.situacao]}
+                              </Badge>
+                            </TableCell>
+                            <TableCell className="text-xs text-muted-foreground">
+                              {registro?.data_entrega ? (
+                                <span>
+                                  {dataBR(registro.data_entrega)}
+                                  {registro.valor_multa > 0
+                                    ? ` · multa ${brl(registro.valor_multa)}`
+                                    : ''}
+                                </span>
+                              ) : (
+                                '—'
+                              )}
+                            </TableCell>
+                          </TableRow>
+                        );
+                      })}
+                    </TableBody>
+                  </Table>
+                )}
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          <TabsContent value="catalogo" className="mt-4">
+            <Card>
+              <CardHeader>
+                <CardTitle>Catálogo de obrigações</CardTitle>
+                <CardDescription>
+                  Base legal, periodicidade e regra de multa por obrigação.
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <CatalogoObrigacoesTable />
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          <TabsContent value="multa" className="mt-4">
+            <SimuladorMultaCard
+              multaObrigacao={multaObrigacao}
+              setMultaObrigacao={setMultaObrigacao}
+              multaPrazo={multaPrazo}
+              setMultaPrazo={setMultaPrazo}
+              multaEntrega={multaEntrega}
+              setMultaEntrega={setMultaEntrega}
+              setMultaBase={setMultaBase}
+              multa={multa}
+            />
+          </TabsContent>
+        </Tabs>
       </div>
-    </MainLayout>
+    </div>
+
   );
 }
