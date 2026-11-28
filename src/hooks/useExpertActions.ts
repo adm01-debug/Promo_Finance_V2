@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
 import { logger } from '@/lib/logger';
+import { useEmpresaScope } from '@/contexts/useEmpresaScope';
 
 // Re-export types
 export type { ExpertActionType, ExpertAction, ActionResult } from './expert-actions/types';
@@ -29,6 +30,7 @@ import type { ExpertAction, ActionResult } from './expert-actions/types';
 export function useExpertActions() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
+  const { currentEmpresaId } = useEmpresaScope();
 
   const executeAction = async (action: ExpertAction): Promise<ActionResult> => {
     try {
@@ -40,7 +42,7 @@ export function useExpertActions() {
         case 'listar_aprovacoes':
           return await listarAprovacoes();
         case 'aprovar_pagamento':
-          return await aprovarPagamento(action.id || '', queryClient);
+          return await aprovarPagamento(action.id || '', queryClient, currentEmpresaId);
         case 'navegar':
           navigate(action.pagina || '/');
           return { success: true, message: `Navegando para ${action.pagina}` };
