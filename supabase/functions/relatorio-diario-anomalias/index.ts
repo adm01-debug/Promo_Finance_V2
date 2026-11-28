@@ -54,7 +54,7 @@ serve(
         const supabase = createClient(url, key);
 
         const _raw = await req.json().catch(() => ({}));
-        const _v = await validateContract(_RelAnomSchema, _raw);
+        const _v = await validateContract(_RelAnomSchema, _raw, req);
         if (!_v.success) return _v.response;
         const body = _v.data;
         const destinatariosOverride: string[] | undefined = body?.destinatarios;

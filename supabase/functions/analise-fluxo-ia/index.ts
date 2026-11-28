@@ -61,7 +61,7 @@ export const handler = async (req: Request): Promise<Response> => {
     }
 
     const body = await req.json();
-    const validation = await validateContract(DadosFluxoSchema, body);
+    const validation = await validateContract(DadosFluxoSchema, body, req);
 
     if (!validation.success) {
       return validation.response;

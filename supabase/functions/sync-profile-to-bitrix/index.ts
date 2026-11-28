@@ -149,7 +149,7 @@ Deno.serve(
       let body: SyncBody;
       try {
         const _raw = await req.json();
-        const _v = await validateContract(_SyncProfileSchema, _raw);
+        const _v = await validateContract(_SyncProfileSchema, _raw, req);
         if (!_v.success) return _v.response;
         body = _v.data as unknown as SyncBody;
       } catch {

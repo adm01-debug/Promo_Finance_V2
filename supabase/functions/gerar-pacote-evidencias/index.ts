@@ -298,7 +298,7 @@ serve(
       let body: Body;
       try {
         const _raw = await req.json();
-        const _v = await validateContract(_EvidBodySchema, _raw);
+        const _v = await validateContract(_EvidBodySchema, _raw, req);
         if (!_v.success) return _v.response;
         body = _v.data as unknown as Body;
       } catch {

@@ -48,7 +48,7 @@ serve(
         let options = { incluirMetas: true, userId: null };
         try {
           const _raw = await req.json();
-          const _v = await validateContract(_GerarAlertasSchema, _raw);
+          const _v = await validateContract(_GerarAlertasSchema, _raw, req);
           if (!_v.success) return _v.response;
           options = { ...options, ..._v.data } as typeof options;
         } catch {

@@ -75,7 +75,7 @@ export function createHandler(deps: HandlerDeps) {
       );
     }
 
-    const validation = await validateContract(bodySchema, raw);
+    const validation = await validateContract(bodySchema, raw, req);
     if (!validation.success) return withCors(validation.response);
     const body: RequestBody = validation.data;
 

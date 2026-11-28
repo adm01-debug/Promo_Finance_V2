@@ -122,7 +122,7 @@ serve(
         }
 
         const body = await req.json();
-        const validation = await validateContract(ConciliacaoInputSchema, body);
+        const validation = await validateContract(ConciliacaoInputSchema, body, req);
 
         if (!validation.success) {
           return validation.response;

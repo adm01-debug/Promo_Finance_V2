@@ -121,7 +121,7 @@ Deno.serve(
       if (inativa) return inativa;
 
       const _raw = await req.json();
-      const _v = await validateContract(_SyncAnomSchema, _raw);
+      const _v = await validateContract(_SyncAnomSchema, _raw, req);
       if (!_v.success) return _v.response;
       const body = _v.data as unknown as ReqBody;
       if (!body.anomaliaId || !body.evento) {

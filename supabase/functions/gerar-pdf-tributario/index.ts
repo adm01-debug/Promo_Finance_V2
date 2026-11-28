@@ -81,7 +81,7 @@ Deno.serve(
       if (!rl.allowed) return rateLimitResponse(rl, corsHeaders);
 
       const rawBody = await req.json().catch(() => ({}));
-      const validation = await validateContract(PdfTributarioBodySchema, rawBody);
+      const validation = await validateContract(PdfTributarioBodySchema, rawBody, req);
       if (!validation.success) return validation.response;
       const body: ReqBody = validation.data;
 

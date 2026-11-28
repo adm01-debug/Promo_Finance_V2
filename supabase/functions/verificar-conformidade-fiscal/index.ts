@@ -74,7 +74,7 @@ Deno.serve(
       }
 
       const _raw = await req.json().catch(() => ({}));
-      const _v = await validateContract(_ConfFiscalSchema, _raw);
+      const _v = await validateContract(_ConfFiscalSchema, _raw, req);
       if (!_v.success) return _v.response;
       const body = _v.data;
       const empresa_id = body.empresa_id as string | undefined;
