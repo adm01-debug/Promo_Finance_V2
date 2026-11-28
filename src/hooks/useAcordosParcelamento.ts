@@ -4,7 +4,8 @@ import { useAuth } from '@/hooks/useAuth';
 import { toast } from 'sonner';
 import { logger } from '@/lib/logger';
 import { mustSucceed } from '@/lib/supabase-write';
-import { addMonths, format } from 'date-fns';
+import { addMonths, format, parseISO } from 'date-fns';
+import { valueToCents, centsToValue } from '@/lib/currency';
 import type { TablesInsert } from '@/integrations/supabase/types';
 import type {
   AcordoParcelamento,
@@ -43,12 +44,19 @@ export function useAcordosParcelamento() {
     mutationFn: async (data: CreateAcordoData) => {
       if (!user) throw new Error('Usuário não autenticado');
 
-      // Calcular valores
-      const desconto = data.valor_original * ((data.desconto_percentual || 0) / 100);
-      const valorComDesconto = data.valor_original - desconto;
-      const juros = valorComDesconto * ((data.juros_percentual || 0) / 100);
-      const valorTotalAcordo = valorComDesconto + juros;
-      const valorParcela = Math.ceil((valorTotalAcordo / data.numero_parcelas) * 100) / 100;
+      // Calcular valores em centavos inteiros: float produzia parcelas
+      // 33,34/33,34/33,3199… e sobra na última parcela por arredondamento.
+      const originalCents = valueToCents(data.valor_original);
+      const descontoCents = Math.round(originalCents * ((data.desconto_percentual || 0) / 100));
+      const comDescontoCents = originalCents - descontoCents;
+      const jurosCents = Math.round(comDescontoCents * ((data.juros_percentual || 0) / 100));
+      const totalCents = comDescontoCents + jurosCents;
+      const desconto = centsToValue(descontoCents);
+      const juros = centsToValue(jurosCents);
+      const valorTotalAcordo = centsToValue(totalCents);
+      const parcelaCents = Math.floor(totalCents / data.numero_parcelas);
+      const sobraCents = totalCents - parcelaCents * data.numero_parcelas;
+      const valorParcela = centsToValue(parcelaCents + (sobraCents > 0 ? 1 : 0));
 
       // Gerar número do acordo
       const { data: numeroData, error: numeroError } = await supabase.rpc('gerar_numero_acordo');
@@ -83,14 +91,14 @@ export function useAcordosParcelamento() {
 
       // Criar parcelas
       const parcelas: TablesInsert<'parcelas_acordo'>[] = [];
-      let dataVencimento = new Date(data.data_primeiro_vencimento);
+      // `new Date('yyyy-MM-dd')` é meia-noite UTC = 21h do dia anterior em BRT;
+      // o vencimento e todas as parcelas saíam um dia antes.
+      let dataVencimento = parseISO(data.data_primeiro_vencimento);
 
       for (let i = 1; i <= data.numero_parcelas; i++) {
-        // Última parcela pode ter ajuste de centavos
-        const valorParcelaAjustado =
-          i === data.numero_parcelas
-            ? valorTotalAcordo - valorParcela * (data.numero_parcelas - 1)
-            : valorParcela;
+        // A sobra dos centavos vai para as PRIMEIRAS parcelas: 100,00 em 3
+        // fica 33,34/33,33/33,33 e não 33,34/33,34/33,32.
+        const valorParcelaAjustado = centsToValue(parcelaCents + (i <= sobraCents ? 1 : 0));
 
         parcelas.push({
           acordo_id: acordo.id,
