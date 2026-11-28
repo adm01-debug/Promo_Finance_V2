@@ -1,8 +1,8 @@
 import { z } from './zod.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { createLogger, LogLevel } from './logger.ts';
-import { createValidationErrorResponse } from './contract-response.ts';
 import { corsHeaders, corsHeadersPara } from './cors.ts';
+import { erros, problem } from './http-errors.ts';
 
 /**
  * Headers CORS — delegados a `_shared/cors.ts` (fonte única).
@@ -14,27 +14,37 @@ import { corsHeaders, corsHeadersPara } from './cors.ts';
 export { corsHeaders };
 export const buildCorsHeaders = corsHeadersPara;
 
+/** Texto legado do erro de contrato — `createErrorResponse` ainda compara com ele. */
+const MENSAGEM_VALIDACAO = 'Contract Violation';
+
 const logger = createLogger('Validation');
 
 export function validatePayload<T>(
   schema: z.ZodSchema<T>,
   payload: unknown,
-  functionName = 'unknown'
-): { success: true; data: T } | { success: false; error: string; details: unknown } {
+  functionName = 'unknown',
+  req?: Request
+): {
+  success: true;
+  data: T;
+} | { success: false; error: string; details: unknown; response: Response } {
   const result = schema.safeParse(payload);
   if (result.success) {
     return { success: true, data: result.data };
   }
 
-  logger.warn(`Contract Violation in ${functionName}`, {
+  logger.warn(`Payload inválido em ${functionName}`, {
     errors: result.error.errors,
     payload_preview: typeof payload === 'object' ? JSON.stringify(payload).slice(0, 500) : payload,
   });
 
   return {
     success: false,
-    error: 'Invalid payload schema (Contract Violation)',
+    error: MENSAGEM_VALIDACAO,
     details: result.error,
+    // O handler repassa esta Response direto: o 422 sai garantido pelo
+    // modulo de erros e nao depende de ninguem inspecionar `error`.
+    response: erros.validacao(req, result.error),
   };
 }
 
@@ -65,11 +75,7 @@ export async function parseJsonBody(
     });
     return {
       success: false,
-      response: createValidationErrorResponse(
-        [{ path: '$', message: 'JSON malformado', code: 'invalid_json' }],
-        headers ?? corsHeadersPara(req),
-        'JSON malformado'
-      ),
+      response: erros.jsonInvalido(req),
     };
   }
 }
@@ -80,21 +86,10 @@ export function createErrorResponse(
   details?: unknown,
   req?: Request
 ) {
-  const headers = req ? corsHeadersPara(req) : corsHeaders;
-  if (message.includes('Contract Violation')) {
-    return createValidationErrorResponse(details, headers);
+  if (message.includes(MENSAGEM_VALIDACAO)) {
+    return problem(req, 'VALIDATION_ERROR', 'Payload inválido', details);
   }
-  return new Response(
-    JSON.stringify({
-      error: message,
-      details,
-      timestamp: new Date().toISOString(),
-    }),
-    {
-      status,
-      headers: { ...headers, 'Content-Type': 'application/json' },
-    }
-  );
+  return problem(req, 'INTERNAL', message, undefined, { details }, status);
 }
 
 /**
