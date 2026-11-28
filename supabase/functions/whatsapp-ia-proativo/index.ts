@@ -225,7 +225,7 @@ export function createHandler(overrides: Partial<WhatsappIaProativoDependencies>
       const rawBody = normalizarPayloadLegado(__json.data);
       const validation = validatePayload(WhatsappIaProativoSchema, rawBody, 'whatsapp-ia-proativo');
       if (!validation.success) {
-        return createErrorResponse(validation.error, 400, validation.details, req);
+        return validation.response;
       }
       const { action } = validation.data;
       const data = validation.data.data ?? {};

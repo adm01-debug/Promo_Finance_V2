@@ -72,7 +72,7 @@ Deno.serve(
         const rawBody = __json.data;
         const validation = validatePayload(BlingProxySchema, rawBody, 'bling-proxy');
         if (!validation.success) {
-          return createErrorResponse(validation.error, 400, validation.details, req);
+          return validation.response;
         }
 
         const { action, ...params } = validation.data;

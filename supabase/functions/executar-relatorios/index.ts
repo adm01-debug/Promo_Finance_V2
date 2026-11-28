@@ -42,7 +42,7 @@ serve(
         if (!validation.success) {
           // For this specific function, we might want to continue if it's a scheduled call with empty body
           // but let's be strict for manual calls.
-          return createErrorResponse(validation.error, 400, validation.details, req);
+          return validation.response;
         }
         const relatorioId = validation.data.relatorio_id || null;
 
