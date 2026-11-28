@@ -39,7 +39,7 @@ Deno.serve(
 
     try {
       const _raw = await req.json().catch(() => null);
-      const _v = await validateContract(_WebhookSimSchema, _raw);
+      const _v = await validateContract(_WebhookSimSchema, _raw, req);
       if (!_v.success) return _v.response;
       const body = _v.data;
       const { run_id, target_function, scenarios_count = 10, mode = 'normal' } = body;

@@ -78,7 +78,7 @@ Deno.serve(
       const isAdmin = (roles ?? []).some((r) => r.role === 'admin');
 
       const _raw = await req.json();
-      const _v = await validateContract(_FechamentoSchema, _raw);
+      const _v = await validateContract(_FechamentoSchema, _raw, req);
       if (!_v.success) return _v.response;
       const body = _v.data as unknown as ReqBody;
       if (!body.empresa_id || !body.ano || !body.mes) {
