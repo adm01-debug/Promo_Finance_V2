@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2488)",
+   "TypeScript (2489)",
    "SQL (1164)",
    "Markdown (232)",
    "JavaScript (77)",
@@ -1638,6 +1638,10 @@
     "arquivos": 2
    },
    {
+    "host": "exemplo.test",
+    "arquivos": 2
+   },
+   {
     "host": "hom.nfe.fazenda.gov.br",
     "arquivos": 2
    },
@@ -1726,6 +1730,10 @@
     "arquivos": 1
    },
    {
+    "host": "atacante.test",
+    "arquivos": 1
+   },
+   {
     "host": "auth-test.supabase.co",
     "arquivos": 1
    },
@@ -1783,10 +1791,6 @@
    },
    {
     "host": "exemplo.invalid",
-    "arquivos": 1
-   },
-   {
-    "host": "exemplo.test",
     "arquivos": 1
    },
    {

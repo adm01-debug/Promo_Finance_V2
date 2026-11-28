@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 2060,
- "arestas": 8711,
+ "arestas": 8712,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -62,7 +62,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/cors.ts",
-   "importado_por": 109
+   "importado_por": 110
   },
   {
    "arquivo": "src/components/layout/MainLayout.tsx",
@@ -137,11 +137,11 @@
    "importado_por": 39
   },
   {
-   "arquivo": "src/lib/supabase-dynamic.ts",
-   "importado_por": 35
+   "arquivo": "supabase/functions/_shared/zod.ts",
+   "importado_por": 36
   },
   {
-   "arquivo": "supabase/functions/_shared/zod.ts",
+   "arquivo": "src/lib/supabase-dynamic.ts",
    "importado_por": 35
   },
   {
@@ -154,14 +154,14 @@
   },
   {
    "arquivo": "supabase/functions/_shared/contract-response.ts",
-   "importado_por": 29
+   "importado_por": 30
+  },
+  {
+   "arquivo": "supabase/functions/_shared/contract-validator.ts",
+   "importado_por": 27
   },
   {
    "arquivo": "src/hooks/useEmpresas.ts",
-   "importado_por": 26
-  },
-  {
-   "arquivo": "src/lib/ofx-parser.ts",
    "importado_por": 26
   }
  ],

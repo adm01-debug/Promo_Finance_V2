@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7f67977da3` · branch `main` · 2026-11-28 21:06 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9e700e17f0` · branch `main` · 2026-11-28 21:39 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1961,6 +1961,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 - **result** (`supabase/functions/_shared/contract-response_test.ts`, z.object):
   ```ts
   { id: z.string() }
+  ```
+- **Schema** (`supabase/functions/_shared/contract-validator_test.ts`, z.object):
+  ```ts
+  { empresa_id: z.string().uuid() }
   ```
 - **WebhookIdempotencySchema** (`supabase/functions/_shared/validation.ts`, z.object):
   ```ts
@@ -6225,4 +6229,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Pega apenas os eventos mais recentes (últimas 2 horas) | `src/lib/sefaz-rejection-monitor.ts` |
 | Mantém apenas os últimos 50 alertas | `src/lib/sefaz-rejection-monitor.ts` |
 | * Empacotamento e validação de bundles de exportação de filtros compartilhados. | `src/lib/sharedFiltersExport.ts` |
-| … +575 linhas — lista completa em `context.json` | |
+| … +576 linhas — lista completa em `context.json` | |

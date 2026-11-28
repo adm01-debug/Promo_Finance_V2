@@ -11129,6 +11129,7 @@
   ],
   "supabase/functions/_shared/contract-validator.ts": [
    "supabase/functions/_shared/contract-response.ts",
+   "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/zod.ts"
   ],
   "supabase/functions/_shared/cors.ts": [

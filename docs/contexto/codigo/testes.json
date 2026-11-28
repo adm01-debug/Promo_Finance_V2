@@ -5,9 +5,9 @@
   "vitest",
   "playwright"
  ],
- "total": 556,
+ "total": 557,
  "por_tipo": {
-  "contrato": 6,
+  "contrato": 7,
   "e2e": 36,
   "pytest": 31,
   "unit": 476
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 115
+   "arquivos": 116
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -4240,6 +4240,17 @@
    "casos": 2
   },
   {
+   "arquivo": "supabase/functions/_shared/contract-validator_test.ts",
+   "tipo": "contrato",
+   "linhas": 49,
+   "testa": [
+    "supabase/functions/_shared/contract-response.ts",
+    "supabase/functions/_shared/contract-validator.ts",
+    "supabase/functions/_shared/zod.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "supabase/functions/_shared/credito/regras_test.ts",
    "tipo": "unit",
    "linhas": 227,
@@ -5356,7 +5367,8 @@
   "supabase/functions/_shared/auth-guard.ts": 1,
   "supabase/functions/_shared/carga-tributaria.ts": 1,
   "supabase/functions/_shared/cnae.ts": 1,
-  "supabase/functions/_shared/contract-response.ts": 1,
+  "supabase/functions/_shared/contract-response.ts": 2,
+  "supabase/functions/_shared/contract-validator.ts": 1,
   "supabase/functions/_shared/cors.ts": 2,
   "supabase/functions/_shared/credito/regras.ts": 1,
   "supabase/functions/_shared/edge-observability.ts": 1,
@@ -5385,7 +5397,7 @@
   "supabase/functions/_shared/validation.ts": 3,
   "supabase/functions/_shared/versioned-contract.ts": 1,
   "supabase/functions/_shared/webhook-auth.ts": 1,
-  "supabase/functions/_shared/zod.ts": 2,
+  "supabase/functions/_shared/zod.ts": 3,
   "supabase/functions/analise-fluxo-ia/index.ts": 1,
   "supabase/functions/analyze-document/index.ts": 1,
   "supabase/functions/api-keys-manage/index.ts": 1,

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7f67977da3e4142a5449f3acabe8e3e266cf86ab",
+  "sha": "9e700e17f0e1524ddb6f6c1d1bb9d86ba7c696f9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-11-28 21:06 UTC",
-  "files_total": 4197,
-  "code_files": 3774,
-  "code_lines": 545251
+  "generated_at": "2026-11-28 21:39 UTC",
+  "files_total": 4198,
+  "code_files": 3775,
+  "code_lines": 545315
  },
  "version": "1.3.2",
- "facts_hash": "842c62ff1f6bb035",
+ "facts_hash": "7acc8a810d1dc0e9",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -340,7 +340,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1343,
+   ".ts": 1344,
    ".sql": 1164,
    ".tsx": 1145,
    ".mjs": 68,
@@ -72839,8 +72839,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 272,
-   "lines": 59951,
+   "files": 273,
+   "lines": 60015,
    "tables": [
     "acoes_recomendadas",
     "alertas",
@@ -73036,6 +73036,7 @@
     "supabase/functions/_shared/contract-response.ts",
     "supabase/functions/_shared/contract-response_test.ts",
     "supabase/functions/_shared/contract-validator.ts",
+    "supabase/functions/_shared/contract-validator_test.ts",
     "supabase/functions/_shared/correlation.ts",
     "supabase/functions/_shared/cors.ts",
     "supabase/functions/_shared/edge-observability.ts",
@@ -73097,8 +73098,7 @@
     "supabase/functions/_shared/sped/bloco9.ts",
     "supabase/functions/_shared/sped/bloco9_test.ts",
     "supabase/functions/_shared/sped/push-helper.ts",
-    "supabase/functions/aceitar-convite/index.ts",
-    "supabase/functions/analise-fluxo-ia/auth_test.ts"
+    "supabase/functions/aceitar-convite/index.ts"
    ]
   },
   {
@@ -78788,6 +78788,14 @@
     "name": "result",
     "kind": "object",
     "body": "{ id: z.string() }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/contract-validator_test.ts",
+    "name": "Schema",
+    "kind": "object",
+    "body": "{ empresa_id: z.string().uuid() }",
     "refines": [],
     "chain": []
    },
@@ -88499,6 +88507,10 @@
    {
     "file": "supabase/functions/_shared/console-persist.ts",
     "text": "Falha na redação não pode derrubar o handler — cai para os args crus."
+   },
+   {
+    "file": "supabase/functions/_shared/contract-validator.ts",
+    "text": "validação nunca chegava à tela. Quando o `req` é passado, os headers CORS"
    },
    {
     "file": "supabase/functions/_shared/cors.ts",
@@ -239435,11 +239447,27 @@
   },
   "supabase/functions/_shared/contract-validator.ts": {
    "path": "supabase/functions/_shared/contract-validator.ts",
-   "lines": 79,
+   "lines": 93,
    "exports": [
     "const CommonSchemas",
     "function validateContract",
     "function contractSuccess"
+   ],
+   "rule_comments": [
+    "validação nunca chegava à tela. Quando o `req` é passado, os headers CORS"
+   ]
+  },
+  "supabase/functions/_shared/contract-validator_test.ts": {
+   "path": "supabase/functions/_shared/contract-validator_test.ts",
+   "lines": 50,
+   "zod": [
+    {
+     "name": "Schema",
+     "kind": "object",
+     "body": "{ empresa_id: z.string().uuid() }",
+     "refines": [],
+     "chain": []
+    }
    ]
   },
   "supabase/functions/_shared/correlation.ts": {
@@ -257677,10 +257705,45 @@
   }
  },
  "git": {
-  "sha": "7f67977da3e4142a5449f3acabe8e3e266cf86ab",
+  "sha": "9e700e17f0e1524ddb6f6c1d1bb9d86ba7c696f9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "9e700e1",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix: 422 de validacao sai com CORS e recebe o req nas 24 edge functions (E-153) (#590)",
+    "files": [
+     "supabase/functions/_shared/contract-validator.ts",
+     "supabase/functions/_shared/contract-validator_test.ts",
+     "supabase/functions/analise-fluxo-ia/index.ts",
+     "supabase/functions/ci-security-gate-log/index.ts",
+     "supabase/functions/conciliacao-ia/index.ts",
+     "supabase/functions/copilot-global/index.ts",
+     "supabase/functions/copilot-tributario/index.ts",
+     "supabase/functions/detectar-anomalias-financeiras/index.ts",
+     "supabase/functions/enviar-bitrix24-tributario/index.ts",
+     "supabase/functions/executar-fechamento-tributario/index.ts",
+     "supabase/functions/gerar-acoes-recomendadas/index.ts",
+     "supabase/functions/gerar-alertas/index.ts",
+     "supabase/functions/gerar-pacote-evidencias/index.ts",
+     "supabase/functions/gerar-pdf-tributario/index.ts",
+     "supabase/functions/gerar-relatorio-anual/index.ts",
+     "supabase/functions/gerar-resumo-executivo-semanal/index.ts",
+     "supabase/functions/guardar-xml-nfe-autorizada/index.ts",
+     "supabase/functions/insights-relatorio/index.ts",
+     "supabase/functions/open-finance/index.ts",
+     "supabase/functions/relatorio-diario-anomalias/index.ts",
+     "supabase/functions/sincronizar-anomalia-bitrix24/index.ts",
+     "supabase/functions/sync-profile-to-bitrix/index.ts",
+     "supabase/functions/validar-token-contador/index.ts",
+     "supabase/functions/validate-ip-geo/index.ts",
+     "supabase/functions/verificar-conformidade-fiscal/index.ts",
+     "supabase/functions/webhook-simulator/index.ts",
+     "supabase/functions/whatsapp-ai-analyzer/index.ts"
+    ]
+   },
    {
     "sha": "7f67977",
     "date": "2026-11-28",
@@ -258162,18 +258225,6 @@
      "scripts/integrity/baseline/expected-policies.json",
      "scripts/integrity/baseline/schema-counts.json"
     ]
-   },
-   {
-    "sha": "d32f10e",
-    "date": "2026-11-25",
-    "author": "adm01-debug",
-    "subject": "fix: remove BOM UTF-8 de 4 migrations que impediam o apply em producao (#556)",
-    "files": [
-     "supabase/migrations/20261122140000_rpc_reprocessar_creditos_nfe.sql",
-     "supabase/migrations/20261122150000_cron_reprocessar_creditos_ibscbs.sql",
-     "supabase/migrations/20261122160000_rpc_salvar_nfe_autorizada_itens.sql",
-     "supabase/migrations/20261122170000_rpc_cancelar_nfe_estornar_xml_destacado.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -258214,6 +258265,14 @@
     3
    ],
    [
+    "supabase/functions/gerar-pdf-tributario/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/gerar-relatorio-anual/index.ts",
+    2
+   ],
+   [
     "src/routes/financeiroRoutes.tsx",
     2
    ],
@@ -258247,14 +258306,6 @@
    ],
    [
     "src/integrations/supabase/types.ts",
-    2
-   ],
-   [
-    "src/lib/tributario/catalogos/fundamentacao-legal.ts",
-    2
-   ],
-   [
-    "supabase/functions/sync-aliquota-referencia/index.ts",
     2
    ]
   ]

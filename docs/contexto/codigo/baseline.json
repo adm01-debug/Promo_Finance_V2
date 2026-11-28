@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7f67977da3e4142a5449f3acabe8e3e266cf86ab",
+  "commit": "9e700e17f0e1524ddb6f6c1d1bb9d86ba7c696f9",
   "branch": "main",
-  "data_commit": "2026-11-28T18:05:21-03:00",
+  "data_commit": "2026-11-28T18:35:01-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "9e700e1",
+    "data": "2026-11-28",
+    "assunto": "fix: 422 de validacao sai com CORS e recebe o req nas 24 edge functions (E-153) (#590)"
+   },
    {
     "sha": "7f67977",
     "data": "2026-11-28",
@@ -126,14 +131,9 @@
     "sha": "455790a",
     "data": "2026-11-25",
     "assunto": "fix: regera baseline de schema/policies a partir de produção e reconhece catálogo de fundamentação (#566)"
-   },
-   {
-    "sha": "6d2275f",
-    "data": "2026-11-25",
-    "assunto": "feat: fundamentacao legal por item da nota (etapa 82) (#563)"
    }
   ],
-  "arquivos_mudados_7d": 362,
+  "arquivos_mudados_7d": 383,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -157,11 +157,11 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 112
+    "mudancas": 111
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 99
+    "mudancas": 101
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4158,
-  "arquivos_codigo": 2609,
-  "linhas_codigo": 471422,
+  "arquivos_total": 4159,
+  "arquivos_codigo": 2610,
+  "linhas_codigo": 471485,
   "rotas": 131,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 320,
   "migrations": 1091,
   "cron_jobs": 30,
-  "testes": 556,
+  "testes": 557,
   "workflows": 20,
   "scripts": 117,
   "docs_md": 232
@@ -687,8 +687,8 @@
    "linhas": 1096
   },
   "supabase/functions": {
-   "arquivos": 272,
-   "linhas": 59679
+   "arquivos": 273,
+   "linhas": 59742
   },
   "supabase/tests": {
    "arquivos": 2,
