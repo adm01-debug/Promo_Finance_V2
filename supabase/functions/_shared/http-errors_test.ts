@@ -54,7 +54,10 @@ Deno.test('problem: sem x-request-id nao inventa request_id', async () => {
 
 Deno.test('problem: resposta sempre vem com CORS', () => {
   const response = problem(req({ origin: 'https://app.promo-finance.com' }), 'UNAUTHORIZED', 'x');
-  assertEquals(response.headers.get('access-control-allow-origin'), 'https://app.promo-finance.com');
+  assertEquals(
+    response.headers.get('access-control-allow-origin'),
+    'https://app.promo-finance.com'
+  );
 });
 
 Deno.test('problem: sem req ainda aplica CORS estatico', () => {
@@ -63,9 +66,7 @@ Deno.test('problem: sem req ainda aplica CORS estatico', () => {
 });
 
 Deno.test('problem: extra entra no corpo sem sobrescrever code/message', async () => {
-  const body = await corpo(
-    problem(req(), 'RATE_LIMITED', 'calma', undefined, { retry_after: 30 })
-  );
+  const body = await corpo(problem(req(), 'RATE_LIMITED', 'calma', undefined, { retry_after: 30 }));
   assertEquals(body.retry_after, 30);
   assertEquals(body.code, 'RATE_LIMITED');
 });

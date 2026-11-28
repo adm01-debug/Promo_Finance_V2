@@ -84,8 +84,7 @@ export function createHandler(deps: HandlerDeps) {
     }
 
     const parsed = validatePayload(schema, raw ?? {}, 'n8n-callback');
-    if (!parsed.success)
-      return withCors(parsed.response);
+    if (!parsed.success) return withCors(parsed.response);
     const body: CallbackBody = parsed.data;
 
     try {
