@@ -363,6 +363,24 @@ export default function Clientes() {
           </TabsContent>
         </motion.div>
       </div>
+      <ClienteForm
+        open={formOpen}
+        onOpenChange={(open) => {
+          setFormOpen(open);
+          if (!open) setEditingCliente(null);
+        }}
+        cliente={editingCliente as unknown as Parameters<typeof ClienteForm>[0]['cliente']}
+      />
+
+      <ClienteDetailDialog
+        cliente={viewingCliente}
+        open={detailOpen}
+        onOpenChange={(open) => {
+          setDetailOpen(open);
+          if (!open) setViewingCliente(null);
+        }}
+      />
+
       <ConfirmDialog
         open={deleteDialogOpen}
         onOpenChange={setDeleteDialogOpen}

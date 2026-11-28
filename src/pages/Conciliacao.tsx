@@ -297,6 +297,37 @@ export default function Conciliacao() {
           </TabsContent>
         </Tabs>
       </motion.div>
+      {/* Bulk Actions Bar */}
+      <ConciliacaoBulkActionsBar
+        selectedIds={selectedIds}
+        handleBulkConciliar={handleBulkConciliar}
+        handleBulkIgnorar={handleBulkIgnorar}
+        setSelectedIds={setSelectedIds}
+      />
+
+      {/* Dialogs */}
+      <ConciliacaoManualDialog
+        open={showManualDialog}
+        onOpenChange={setShowManualDialog}
+        transacao={selectedTransacaoManual}
+        lancamentos={lancamentosSistema}
+        onSuccess={handleManualSuccess}
+      />
+      <ConciliacaoSplitDialog
+        open={showSplitDialog}
+        onOpenChange={setShowSplitDialog}
+        transacao={selectedTransacaoSplit}
+        lancamentos={lancamentosSistema}
+        onSuccess={() => {
+          if (selectedTransacaoSplit) handleSplitSuccess(selectedTransacaoSplit.id);
+        }}
+      />
+      <RelatorioImportacaoDialog
+        open={showReportDialog}
+        onOpenChange={setShowReportDialog}
+        report={importReport}
+        onIrParaConciliacao={() => {}}
+      />
       <ConciliacaoIgnorarDialogs
         ignorarDialogOpen={ignorarDialogOpen}
         setIgnorarDialogOpen={setIgnorarDialogOpen}
