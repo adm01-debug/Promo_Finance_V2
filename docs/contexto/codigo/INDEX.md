@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9e700e17f0e1524ddb6f6c1d1bb9d86ba7c696f9` (2026-11-28T18:35:01-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `791c714b22b22995e1a9c052ce5a52eadce47670` (2026-11-28T19:54:13-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 4159 |
 | arquivos_codigo | 2610 |
-| linhas_codigo | 471485 |
+| linhas_codigo | 471499 |
 | rotas | 131 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -477,8 +477,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. Neste repo NÃO execute `graphify update .` (proibido por AGENTS.md, seção Graphify). O fluxo autorizado é o piloto: `npm run graphify:pilot`, ou `npm run graphify:analyze -- --profile NOME` (revise antes com `npm run graphify:inventory -- --profile NOME`). Resultados privados em graphify-out/piloto-*/; consulte apenas grafo cuja evidencia.json tenha piloto validado e hashes compatíveis com os arquivos atuais.
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- package.json (27)
-- bun.lock (25)
+- package.json (26)
+- bun.lock (24)
 - .github/workflows/ci.yml (10)
 - scripts/integrity/baseline/schema-counts.json (10)
 - src/integrations/supabase/types.ts (10)
@@ -652,6 +652,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-28 `791c714` perf: carrega ferramentas visuais de debug sob demanda (E-068) (#591)
 - 2026-11-28 `9e700e1` fix: 422 de validacao sai com CORS e recebe o req nas 24 edge functions (E-153) (#590)
 - 2026-11-28 `7f67977` fix: gate de rota espera o papel do usuário e aplica requiredRoles em admin/tesouraria (E-030/E-031) (#587)
 - 2026-11-28 `51c04e2` fix: parcelas do acordo no dia certo e em centavos inteiros (E-017/E-018) (#585)
@@ -666,7 +667,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-27 `afc23fe` fix: corrige origem do credito na memoria de calculo do PDF tributario (#582)
 - 2026-11-26 `4bed532` feat: liga a pré-validação do grupo IBS/CBS na tela de nova NF-e (#581)
 - 2026-11-26 `197f2a2` docs: corrige o plano de referencia RT/RFB (etapas 84-96 com evidencia real) (#580)
-- 2026-11-26 `0ff86af` chore(integrity): regera baseline do Gate #26 para produto_cclasstrib_padrao (#579)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -166,7 +166,7 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 122,
+   "linhas": 136,
    "dominio": null,
    "hooks_locais": [
     "useSelectiveEmpresaInvalidation"

@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "perf: carrega ferramentas visuais de debug sob demanda (E-068) (#591)",
    "fix: 422 de validacao sai com CORS e recebe o req nas 24 edge functions (E-153) (#590)",
    "fix: gate de rota espera o papel do usuário e aplica requiredRoles em admin/tesouraria (E-030/E-031) (#587)",
    "fix: parcelas do acordo no dia certo e em centavos inteiros (E-017/E-018) (#585)",
-   "fix: neutraliza XSS e injeção de fórmula nos exports PDF/CSV (E-001/E-004) (#584)",
-   "fix: alertas isolados por empresa e aprovação da IA exige UUID no escopo (E-002/E-003) (#586)"
+   "fix: neutraliza XSS e injeção de fórmula nos exports PDF/CSV (E-001/E-004) (#584)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

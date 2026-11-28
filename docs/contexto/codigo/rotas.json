@@ -6,7 +6,7 @@
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 120,
-  "lazy": 128
+  "lazy": 130
  },
  "urls": [
   {
@@ -19943,6 +19943,8 @@
   "Tesouraria": "src/pages/Tesouraria.tsx",
   "ThemeDiagnostics": "src/pages/ThemeDiagnostics.tsx",
   "Usuarios": "src/pages/Usuarios.tsx",
-  "Vendedores": "src/pages/Vendedores.tsx"
+  "Vendedores": "src/pages/Vendedores.tsx",
+  "VisualCorrectionOverlay": "src/components/layout/VisualCorrectionOverlay.tsx",
+  "VisualValidator": "src/components/ui/ux-validator.tsx"
  }
 }
