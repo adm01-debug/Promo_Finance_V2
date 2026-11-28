@@ -81,6 +81,10 @@ jobs:
     environment: Production-Ops
     env:
       PROD_DB_URL: ${{ secrets.PROD_DB_URL }}
+      # `supabase db push --db-url` ainda usa o projeto linkado para o login
+      # do CLI (SUPABASE_ACCESS_TOKEN + senha do banco). Sem o secret, o push
+      # sai mudo com "DB password is required" depois do approval humano.
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
       PROD_PROJECT_REF: ${{ vars.PROD_PROJECT_REF }}
       SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
     steps:
@@ -104,6 +108,7 @@ jobs:
       - name: Guard-rails de confirmação
         env:
           CONFIRMADO: ${{ inputs.confirmar_project_ref }}
+          HAS_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD != '' }}
         run: |
           set -euo pipefail
           # O ref canônico é fixo no guard-rail: a variável de repo só pode
@@ -123,6 +128,12 @@ jobs:
             *"$EXPECTED"*) ;;
             *) echo "::error::PROD_DB_URL não pertence ao project-ref $EXPECTED"; exit 1 ;;
           esac
+          # Sem a senha do banco o `db push` falha só depois do apply, quando
+          # já houve aprovação humana e já existe snapshot de schema: barra antes.
+          if [ "$HAS_DB_PASSWORD" != "true" ]; then
+            echo "::error::SUPABASE_DB_PASSWORD ausente — o Supabase CLI exige a senha do banco para o db push. Configure em Settings → Secrets → Actions."
+            exit 1
+          fi
           echo "Projeto de destino confirmado: $EXPECTED"
 
       - name: Migrations pendentes em PROD
