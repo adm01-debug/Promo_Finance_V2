@@ -8,7 +8,7 @@
     },
     {
       "detalhe": [
-        "246308 linhas com mais de 7 dias"
+        "248482 linhas com mais de 7 dias"
       ],
       "tipo": "historico_cron_sem_limpeza"
     },
@@ -30,10 +30,10 @@
       "max_worker_processes": "6"
     },
     "historico": {
-      "bytes": 147570688,
-      "linhas": 259246,
+      "bytes": 148996096,
+      "linhas": 261453,
       "mais_antigo": "2026-08-23T12:00:00Z",
-      "mais_de_7_dias": 246308
+      "mais_de_7_dias": 248482
     },
     "horas_paradas_7d": [],
     "jobs": [
@@ -465,7 +465,7 @@
         "nome": "processar-regua-cobranca-diario",
         "startup_timeout_7d": 0,
         "taxa_falha_7d_pct": 100,
-        "ultima_falha": "2026-11-27T09:00:00Z"
+        "ultima_falha": "2026-11-28T09:00:00Z"
       },
       {
         "agenda": "0 0 * * *",
@@ -507,7 +507,7 @@
         ],
         "duracao_max_s_7d": 0,
         "execucoes_24h": 24,
-        "execucoes_7d": 52,
+        "execucoes_7d": 81,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "reprocessar-creditos-ibscbs",
@@ -587,7 +587,7 @@
         ],
         "duracao_max_s_7d": 0,
         "execucoes_24h": 1,
-        "execucoes_7d": 2,
+        "execucoes_7d": 3,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "sync-aliquota-referencia-uf",
@@ -603,7 +603,7 @@
         ],
         "duracao_max_s_7d": 0,
         "execucoes_24h": 1,
-        "execucoes_7d": 2,
+        "execucoes_7d": 3,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "sync-catalogo-cclasstrib",
@@ -619,7 +619,7 @@
         ],
         "duracao_max_s_7d": 0,
         "execucoes_24h": 1,
-        "execucoes_7d": 2,
+        "execucoes_7d": 3,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "sync-catalogo-ncm-nbs",
@@ -635,7 +635,7 @@
         ],
         "duracao_max_s_7d": 0,
         "execucoes_24h": 1,
-        "execucoes_7d": 2,
+        "execucoes_7d": 3,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "sync-fundamentacao-legal",
@@ -1481,7 +1481,7 @@
   ],
   "fonte": "scripts/inventario/banco.sql + GET /functions + .from() em src/ e supabase/functions/ (scripts/inventario/gerar-banco.mjs)",
   "format_version": 1,
-  "medido_em": "2026-11-27T17:14:07Z",
+  "medido_em": "2026-11-28T21:38:52Z",
   "origem": {
     "tabelas_em_comum_com_types_ts": 271,
     "tabelas_em_types_ts": 271
@@ -1497,7 +1497,7 @@
     "postgres": "17.6",
     "tabelas_public": 271,
     "tabelas_sem_rls": 0,
-    "tamanho_bytes": 425159827,
+    "tamanho_bytes": 433835155,
     "triggers_public": 175,
     "views_public": 18
   },
@@ -1563,9 +1563,9 @@
       }
     },
     {
-      "bytes": 638976,
+      "bytes": 647168,
       "citada_no_banco": true,
-      "linhas": 2046,
+      "linhas": 2067,
       "linhas_exatas": true,
       "nome": "alertas",
       "policies": 2,
@@ -1985,7 +1985,7 @@
     {
       "bytes": 434176,
       "citada_no_banco": true,
-      "linhas": 432,
+      "linhas": 430,
       "linhas_exatas": true,
       "nome": "audit_logs",
       "policies": 3,
@@ -2028,9 +2028,9 @@
       }
     },
     {
-      "bytes": 802816,
+      "bytes": 819200,
       "citada_no_banco": true,
-      "linhas": 3369,
+      "linhas": 3441,
       "linhas_exatas": true,
       "nome": "auth_logs",
       "policies": 3,
@@ -2223,7 +2223,7 @@
       }
     },
     {
-      "bytes": 6889472,
+      "bytes": 7012352,
       "citada_no_banco": true,
       "linhas": 24831,
       "linhas_exatas": true,
@@ -2688,9 +2688,9 @@
       }
     },
     {
-      "bytes": 892928,
+      "bytes": 933888,
       "citada_no_banco": true,
-      "linhas": 1582,
+      "linhas": 1696,
       "linhas_exatas": true,
       "nome": "cron_job_logs",
       "policies": 1,
@@ -2793,9 +2793,9 @@
       }
     },
     {
-      "bytes": 81313792,
+      "bytes": 84975616,
       "citada_no_banco": true,
-      "linhas": 255561,
+      "linhas": 281180,
       "linhas_exatas": false,
       "nome": "edge_function_logs",
       "policies": 1,
@@ -3425,7 +3425,7 @@
     {
       "bytes": 39182336,
       "citada_no_banco": true,
-      "linhas": 38646,
+      "linhas": 31637,
       "linhas_exatas": true,
       "nome": "frontend_performance_logs",
       "policies": 2,
@@ -3603,9 +3603,9 @@
       }
     },
     {
-      "bytes": 17858560,
+      "bytes": 18071552,
       "citada_no_banco": true,
-      "linhas": 62797,
+      "linhas": 63555,
       "linhas_exatas": true,
       "nome": "index_usage_snapshots",
       "policies": 1,
@@ -3648,9 +3648,9 @@
       }
     },
     {
-      "bytes": 2113536,
+      "bytes": 2154496,
       "citada_no_banco": true,
-      "linhas": 2257,
+      "linhas": 2286,
       "linhas_exatas": true,
       "nome": "integrity_alerts",
       "policies": 2,
@@ -3738,9 +3738,9 @@
       }
     },
     {
-      "bytes": 4456448,
+      "bytes": 4464640,
       "citada_no_banco": true,
-      "linhas": 3227,
+      "linhas": 3256,
       "linhas_exatas": true,
       "nome": "login_attempts",
       "policies": 4,
@@ -4203,9 +4203,9 @@
       }
     },
     {
-      "bytes": 4653056,
+      "bytes": 4669440,
       "citada_no_banco": true,
-      "linhas": 4961,
+      "linhas": 5098,
       "linhas_exatas": true,
       "nome": "performance_alerts",
       "policies": 1,
@@ -4460,7 +4460,7 @@
     {
       "bytes": 13221888,
       "citada_no_banco": true,
-      "linhas": 8457,
+      "linhas": 8125,
       "linhas_exatas": true,
       "nome": "query_telemetry",
       "policies": 3,
@@ -4473,9 +4473,9 @@
       }
     },
     {
-      "bytes": 1163264,
+      "bytes": 1179648,
       "citada_no_banco": true,
-      "linhas": 3371,
+      "linhas": 3443,
       "linhas_exatas": true,
       "nome": "rate_limit_logs",
       "policies": 2,
@@ -5000,7 +5000,7 @@
     {
       "bytes": 16949248,
       "citada_no_banco": true,
-      "linhas": 9389,
+      "linhas": 8789,
       "linhas_exatas": true,
       "nome": "slow_query_alerts",
       "policies": 1,
