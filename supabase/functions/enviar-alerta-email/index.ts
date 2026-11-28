@@ -40,7 +40,7 @@ export const handler = async (req: Request): Promise<Response> => {
     const rawBody = __json.data;
     const validation = validatePayload(EnviarAlertaEmailSchema, rawBody, 'enviar-alerta-email');
     if (!validation.success) {
-      return createErrorResponse(validation.error, 400, validation.details, req);
+      return validation.response;
     }
     const { tipo, destinatario, dados } = validation.data;
 

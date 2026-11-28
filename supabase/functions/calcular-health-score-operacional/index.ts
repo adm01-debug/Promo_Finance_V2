@@ -219,7 +219,7 @@ serve(
           'calcular-health-score-operacional'
         );
         if (!validation.success) {
-          return createErrorResponse(validation.error, 400, validation.details, req);
+          return validation.response;
         }
         const empresaIdFiltro = validation.data.empresa_id ?? null;
 

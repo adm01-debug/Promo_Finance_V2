@@ -130,7 +130,7 @@ Deno.serve(
         })
         .passthrough();
       const parsed = validatePayload(Schema, raw, 'projecao-reforma');
-      if (!parsed.success) return createErrorResponse(parsed.error, 400, parsed.details, req);
+      if (!parsed.success) return parsed.response;
       const {
         faturamentoAnual,
         percentualServicos,

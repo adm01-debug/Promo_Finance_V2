@@ -184,7 +184,7 @@ Deno.serve(
     if (!corpo.success) return corpo.response;
     const validation = validatePayload(CreditoAnaliseSchema, corpo.data, 'credito-analise');
     if (!validation.success) {
-      return createErrorResponse(validation.error, 400, validation.details, req);
+      return validation.response;
     }
     const input = validation.data;
     const admin = clientDeServico();

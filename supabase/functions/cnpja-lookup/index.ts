@@ -133,7 +133,7 @@ Deno.serve(
       const rawBody = await req.json().catch(() => ({}));
       const validation = validatePayload(CnpjaLookupSchema, rawBody, 'cnpja-lookup');
       if (!validation.success) {
-        return createErrorResponse(validation.error, 400, validation.details, req);
+        return validation.response;
       }
 
       const cnpj = sanitizeCnpj(String(validation.data.cnpj));

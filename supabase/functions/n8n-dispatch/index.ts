@@ -121,7 +121,7 @@ Deno.serve(
           })
           .passthrough();
         const parsed = validatePayload(Schema, raw, 'n8n-dispatch');
-        if (!parsed.success) return createErrorResponse(parsed.error, 400, parsed.details, req);
+        if (!parsed.success) return parsed.response;
         const body = parsed.data as DispatchRequest;
         if (!body.event_type || !body.payload) {
           return new Response(JSON.stringify({ error: 'event_type e payload são obrigatórios' }), {
