@@ -10,7 +10,6 @@ import type { CentroCusto } from '@/hooks/useCentrosCusto';
 import { CentroCustoForm } from '@/components/centros-custo/CentroCustoForm';
 import { CentroCustoHistorico } from '@/components/centros-custo/CentroCustoHistorico';
 import { toastWithUndo } from '@/lib/toast-with-undo';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { toast } from 'sonner';
 import { CentroCustosArvore } from './CentroCustosArvore';
 
@@ -135,16 +134,13 @@ export default function CentroCustos() {
 
   if (isLoading)
     return (
-      <MainLayout>
-        <div className="flex items-center justify-center h-96">
+      <div className="flex items-center justify-center h-96">
           <Loader2 className="h-8 w-8 animate-spin text-primary" />
         </div>
-      </MainLayout>
     );
 
   return (
-    <MainLayout>
-      <CentroCustosArvore
+    <CentroCustosArvore
         viewMode={viewMode}
         setViewMode={setViewMode}
         centros={centros}
@@ -202,6 +198,5 @@ export default function CentroCustos() {
           )}
         </DialogContent>
       </Dialog>
-    </MainLayout>
   );
 }

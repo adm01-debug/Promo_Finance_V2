@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { PageHeader, PageBackground } from '@/components/layout/PageHeader';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -56,8 +55,7 @@ export default function MonofasicoPage() {
   const temDados = resumo.itens.length > 0;
 
   return (
-    <MainLayout>
-      <div className="relative min-h-screen">
+    <div className="relative min-h-screen">
         <PageBackground />
         <div className="container relative z-10 mx-auto space-y-6 p-4 md:p-6">
           <PageHeader
@@ -199,6 +197,5 @@ export default function MonofasicoPage() {
           </Card>
         </div>
       </div>
-    </MainLayout>
   );
 }

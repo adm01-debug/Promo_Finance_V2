@@ -12,7 +12,6 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ExportMenu } from '@/components/ui/export-menu';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { useContasReceberLogic } from '@/hooks/useContasReceberLogic';
 import { useHighlightFromUrl } from '@/hooks/useHighlightFromUrl';
 import { contasReceberColumns } from '@/lib/export-utils';
@@ -221,8 +220,7 @@ export default function ContasReceber() {
   );
 
   return (
-    <MainLayout>
-      <div className="relative min-h-screen">
+    <div className="relative min-h-screen">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <div className="absolute top-[-10%] left-[-5%] w-[50%] h-[50%] rounded-full bg-primary/5 blur-[120px] animate-pulse" />
           <div
@@ -313,6 +311,5 @@ export default function ContasReceber() {
           clearSelection={clearSelection}
         />
       </div>
-    </MainLayout>
   );
 }

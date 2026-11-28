@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { PageHeader, PageBackground } from '@/components/layout/PageHeader';
 import {
   Target,
@@ -102,14 +101,11 @@ const Orcamentos = () => {
 
   if (isLoading)
     return (
-      <MainLayout>
-        <div className="p-8">Carregando orçamentos...</div>
-      </MainLayout>
+      <div className="p-8">Carregando orçamentos...</div>
     );
 
   return (
-    <MainLayout>
-      <div className="relative min-h-screen">
+    <div className="relative min-h-screen">
         <PageBackground />
 
         <div className="container mx-auto p-6 relative z-10">
@@ -415,7 +411,6 @@ const Orcamentos = () => {
         isSubmitting={createBudget.isPending || updateBudget.isPending}
         onOpenChange={setIsDialogOpen}
       />
-    </MainLayout>
   );
 };
 

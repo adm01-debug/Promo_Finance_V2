@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { TrendingUp, Scale, Wallet, Calendar, Building2 } from 'lucide-react';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import {
   Select,
@@ -123,8 +122,7 @@ const Demonstrativos = () => {
   const anos = Array.from({ length: 5 }, (_, i) => (new Date().getFullYear() - i).toString());
 
   return (
-    <MainLayout>
-      <div className="relative min-h-screen">
+    <div className="relative min-h-screen">
         {/* Animated Background Elements */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <div className="absolute -top-[10%] -left-[10%] w-[50%] h-[50%] rounded-full bg-primary/10 blur-[150px] animate-pulse" />
@@ -315,7 +313,6 @@ const Demonstrativos = () => {
           </motion.div>
         </motion.div>
       </div>
-    </MainLayout>
   );
 };
 

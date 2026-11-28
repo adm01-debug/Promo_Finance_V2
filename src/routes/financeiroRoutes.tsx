@@ -1,7 +1,6 @@
 // Rotas do domínio "financeiro" (extraídas de App.tsx; mesmas rotas, mesmos lazy chunks).
 import { Route } from 'react-router-dom';
 import { ProtectedRoute } from '@/components/auth/ProtectedRoute';
-import { MainLayout } from '@/components/layout/MainLayout';
 import {
   ContasPagar,
   ContasReceber,
@@ -120,9 +119,7 @@ export function financeiroRoutes() {
         path="/pagamentos-recorrentes"
         element={
           <ProtectedRoute>
-            <MainLayout>
-              <PagamentosRecorrentes />
-            </MainLayout>
+            <PagamentosRecorrentes />
           </ProtectedRoute>
         }
       />

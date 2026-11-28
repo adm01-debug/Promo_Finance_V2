@@ -1,5 +1,4 @@
 import { PerDcompPanel } from '@/components/reforma-tributaria/PerDcompPanel';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { PageHeader, PageBackground } from '@/components/layout/PageHeader';
 import { Calculator } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
@@ -8,8 +7,7 @@ export default function PerDcompPage() {
   const { currentEmpresaId } = useAuth();
 
   return (
-    <MainLayout>
-      <div className="relative min-h-screen">
+    <div className="relative min-h-screen">
         <PageBackground />
 
         <div className="container mx-auto p-6 relative z-10">
@@ -26,6 +24,5 @@ export default function PerDcompPage() {
           <PerDcompPanel empresaId={currentEmpresaId || ''} />
         </div>
       </div>
-    </MainLayout>
   );
 }

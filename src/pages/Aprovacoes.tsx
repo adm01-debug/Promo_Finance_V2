@@ -1,6 +1,5 @@
 import { motion } from 'framer-motion';
 import { ShieldCheck } from 'lucide-react';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { AprovacoesPendentes } from '@/components/aprovacoes/AprovacoesPendentes';
 import { ConfiguracaoAprovacaoCard } from '@/components/aprovacoes/ConfiguracaoAprovacaoCard';
 import { HistoricoAprovacoes } from '@/components/aprovacoes/HistoricoAprovacoes';
@@ -24,8 +23,7 @@ const Aprovacoes = () => {
   const { isAdmin } = useAuth();
 
   return (
-    <MainLayout>
-      <motion.div
+    <motion.div
         variants={containerVariants}
         initial="hidden"
         animate="visible"
@@ -66,7 +64,6 @@ const Aprovacoes = () => {
           </motion.div>
         </div>
       </motion.div>
-    </MainLayout>
   );
 };
 

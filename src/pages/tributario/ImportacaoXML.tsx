@@ -1,5 +1,4 @@
 import { ImportacaoXMLPanel } from '@/components/reforma-tributaria/ImportacaoXMLPanel';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { PageHeader, PageBackground } from '@/components/layout/PageHeader';
 import { FileSpreadsheet } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
@@ -8,8 +7,7 @@ export default function ImportacaoXMLPage() {
   const { currentEmpresaId } = useAuth();
 
   return (
-    <MainLayout>
-      <div className="relative min-h-screen">
+    <div className="relative min-h-screen">
         <PageBackground />
 
         <div className="container mx-auto p-6 relative z-10">
@@ -26,6 +24,5 @@ export default function ImportacaoXMLPage() {
           <ImportacaoXMLPanel empresaId={currentEmpresaId || ''} />
         </div>
       </div>
-    </MainLayout>
   );
 }

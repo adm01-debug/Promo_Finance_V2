@@ -1,6 +1,5 @@
 import { useState, useMemo, useEffect } from 'react';
 import { useAuth } from '@/hooks/useAuth';
-import { MainLayout } from '@/components/layout/MainLayout';
 import {
   useEmpresas,
   useContasPagar,
@@ -365,8 +364,7 @@ export default function BI() {
   }, [drillDownItem, filteredReceber, filteredPagar]);
 
   return (
-    <MainLayout>
-      <BIFuturista
+    <BIFuturista
         futuristicMode={futuristicMode}
         empresaId={empresaId}
         empresas={empresas}
@@ -395,6 +393,5 @@ export default function BI() {
         drillDownItem={drillDownItem}
         drillDownData={drillDownData}
       />
-    </MainLayout>
   );
 }

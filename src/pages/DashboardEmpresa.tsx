@@ -19,7 +19,6 @@ import {
   useContasReceber,
   useDashboardKPIs,
 } from '@/hooks/useFinancialData';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { EmpresaKpiCards } from '@/components/dashboard-empresa/EmpresaKpis';
 import { EmpresaChartsSection } from '@/components/dashboard-empresa/EmpresaCharts';
 import { EmpresaDrillDownSection } from '@/components/dashboard-empresa/EmpresaDrillDown';
@@ -239,16 +238,13 @@ export default function DashboardEmpresa() {
 
   if (loadingEmpresas)
     return (
-      <MainLayout>
-        <div className="flex items-center justify-center h-96">
+      <div className="flex items-center justify-center h-96">
           <Loader2 className="h-8 w-8 animate-spin text-primary" />
         </div>
-      </MainLayout>
     );
   if (empresas.length === 0)
     return (
-      <MainLayout>
-        <div className="flex flex-col items-center justify-center h-96 gap-4">
+      <div className="flex flex-col items-center justify-center h-96 gap-4">
           <Building2 className="h-16 w-16 text-muted-foreground" />
           <h2 className="text-xl font-semibold">Nenhuma empresa cadastrada</h2>
           <p className="text-muted-foreground">Cadastre uma empresa para visualizar o dashboard</p>
@@ -256,12 +252,10 @@ export default function DashboardEmpresa() {
             <Link to="/empresas">Ir para Empresas</Link>
           </Button>
         </div>
-      </MainLayout>
     );
 
   return (
-    <MainLayout>
-      <motion.div
+    <motion.div
         variants={containerVariants}
         initial="hidden"
         animate="visible"
@@ -365,6 +359,5 @@ export default function DashboardEmpresa() {
           totalPagar={totalPagar}
         />
       </motion.div>
-    </MainLayout>
   );
 }

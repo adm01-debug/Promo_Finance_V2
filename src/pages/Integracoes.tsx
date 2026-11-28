@@ -16,7 +16,6 @@ import {
   Key,
   Beaker,
 } from 'lucide-react';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { useUrlTab } from '@/hooks/useUrlTab';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -87,8 +86,7 @@ export default function Integracoes() {
   ];
 
   return (
-    <MainLayout>
-      <motion.div
+    <motion.div
         variants={containerVariants}
         initial="hidden"
         animate="visible"
@@ -233,7 +231,6 @@ export default function Integracoes() {
           </Tabs>
         </motion.div>
       </motion.div>
-    </MainLayout>
   );
 }
 

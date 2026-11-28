@@ -10,7 +10,6 @@ import {
   CheckCircle2,
   Clock,
 } from 'lucide-react';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -104,8 +103,7 @@ export default function Compras() {
   };
 
   return (
-    <MainLayout>
-      <div className="relative min-h-screen pb-20">
+    <div className="relative min-h-screen pb-20">
         {/* Decorative background */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-primary/5 blur-[120px] animate-pulse" />
@@ -304,6 +302,5 @@ export default function Compras() {
 
         <PedidoCompraForm open={formOpen} onOpenChange={setFormOpen} />
       </div>
-    </MainLayout>
   );
 }

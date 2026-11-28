@@ -23,7 +23,6 @@ import {
   ExternalCliente,
 } from '@/hooks/useFinancialData';
 import { fornecedoresColumns } from '@/lib/export-utils';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { PageHeader, PageBackground } from '@/components/layout/PageHeader';
 import { StandardTableCard } from '@/components/shared/StandardTableCard';
 import { FornecedorForm } from '@/components/fornecedores/FornecedorForm';
@@ -172,8 +171,7 @@ export default function Fornecedores() {
     });
   };
   return (
-    <MainLayout>
-      <motion.div
+    <motion.div
         variants={containerVariants}
         initial="hidden"
         animate="visible"
@@ -355,6 +353,5 @@ export default function Fornecedores() {
           onConfirm={handleDelete}
         />
       </motion.div>
-    </MainLayout>
   );
 }

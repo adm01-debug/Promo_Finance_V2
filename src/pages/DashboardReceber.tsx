@@ -1,7 +1,6 @@
 import { useMemo, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { Filter, Eye } from 'lucide-react';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { Card, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -270,8 +269,7 @@ export default function DashboardReceber() {
   ].filter(Boolean).length;
 
   return (
-    <MainLayout>
-      <motion.div
+    <motion.div
         className="space-y-6"
         variants={containerVariants}
         initial="hidden"
@@ -347,6 +345,5 @@ export default function DashboardReceber() {
           contasVencidasDetalhes={contasVencidasDetalhes}
         />
       </motion.div>
-    </MainLayout>
   );
 }

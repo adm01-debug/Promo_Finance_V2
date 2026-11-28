@@ -1,6 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -81,11 +80,9 @@ export default function SRECommandCenter() {
 
   if (isAdmin === null) {
     return (
-      <MainLayout>
-        <div className="p-6">
+      <div className="p-6">
           <FallbackPanel />
         </div>
-      </MainLayout>
     );
   }
 
@@ -94,8 +91,7 @@ export default function SRECommandCenter() {
   const meta = TAB_META[tab];
 
   return (
-    <MainLayout>
-      <div className="p-6 space-y-6">
+    <div className="p-6 space-y-6">
         <header className="space-y-1">
           <h1 className="text-2xl font-semibold flex items-center gap-2">
             <Gauge className="h-6 w-6 text-primary" aria-hidden />
@@ -149,6 +145,5 @@ export default function SRECommandCenter() {
           </TabsContent>
         </Tabs>
       </div>
-    </MainLayout>
   );
 }

@@ -6,7 +6,6 @@ import { CategorizacaoLoteButton } from '@/components/contas-pagar/Categorizacao
 import { Button } from '@/components/ui/button';
 import { ExportMenu } from '@/components/ui/export-menu';
 import { contasPagarColumns } from '@/lib/export-utils';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { StandardTableCard } from '@/components/shared/StandardTableCard';
 import { ContaPagarForm } from '@/components/contas-pagar/ContaPagarForm';
@@ -121,8 +120,7 @@ export default function ContasPagar() {
   );
 
   return (
-    <MainLayout>
-      <div className="relative min-h-screen">
+    <div className="relative min-h-screen">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <div className="absolute top-[-5%] right-[-10%] w-[60%] h-[60%] rounded-full bg-destructive/5 blur-[120px] animate-pulse" />
           <div
@@ -307,6 +305,5 @@ export default function ContasPagar() {
           />
         </motion.div>
       </div>
-    </MainLayout>
   );
 }

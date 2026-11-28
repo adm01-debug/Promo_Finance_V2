@@ -1,7 +1,6 @@
 import { useState, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { PageHeader, PageBackground } from '@/components/layout/PageHeader';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -33,8 +32,7 @@ export default function GlossarioTributario() {
   }, [termos, search]);
 
   return (
-    <MainLayout>
-      <div className="relative min-h-screen">
+    <div className="relative min-h-screen">
         <PageBackground />
 
         <div className="container mx-auto p-6 relative z-10 space-y-6">
@@ -118,6 +116,5 @@ export default function GlossarioTributario() {
           </Card>
         </div>
       </div>
-    </MainLayout>
   );
 }

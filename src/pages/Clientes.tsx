@@ -22,7 +22,6 @@ import { ExportMenu } from '@/components/ui/export-menu';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { useClientes, useClientesPaginated, ExternalCliente } from '@/hooks/useFinancialData';
 import { clientesColumns } from '@/lib/export-utils';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { PageHeader, PageBackground } from '@/components/layout/PageHeader';
 import { StandardTableCard } from '@/components/shared/StandardTableCard';
 import { ClienteForm } from '@/components/clientes/ClienteForm';
@@ -187,8 +186,7 @@ export default function Clientes() {
   };
 
   return (
-    <MainLayout>
-      <Tabs
+    <Tabs
         defaultValue={window.location.hash === '#scoring' ? 'scoring' : 'lista'}
         className="w-full"
       >
@@ -395,6 +393,5 @@ export default function Clientes() {
         isLoading={isDeleting}
         onConfirm={handleDelete}
       />
-    </MainLayout>
   );
 }

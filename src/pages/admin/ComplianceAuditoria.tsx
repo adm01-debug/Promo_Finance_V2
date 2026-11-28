@@ -11,7 +11,6 @@ import {
   Package,
   Hash,
 } from 'lucide-react';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { ComplianceKpis } from '@/components/compliance/ComplianceKpis';
 import { TrilhaFinanceiraTab } from '@/components/compliance/TrilhaFinanceiraTab';
 import { TrilhaTributariaTab } from '@/components/compliance/TrilhaTributariaTab';
@@ -35,8 +34,7 @@ export default function ComplianceAuditoria() {
   useRealtimeAuditToasts();
 
   return (
-    <MainLayout>
-      <div className="container max-w-7xl mx-auto py-6 space-y-6">
+    <div className="container max-w-7xl mx-auto py-6 space-y-6">
         <div className="flex items-center gap-3">
           <div className="h-12 w-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
             <ShieldCheck className="h-6 w-6" />
@@ -100,6 +98,5 @@ export default function ComplianceAuditoria() {
           </TabsContent>
         </Tabs>
       </div>
-    </MainLayout>
   );
 }

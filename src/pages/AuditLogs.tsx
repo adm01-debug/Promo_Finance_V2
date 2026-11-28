@@ -2,7 +2,6 @@ import { useState, useMemo, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { format, subDays, startOfDay, endOfDay, differenceInMinutes } from 'date-fns';
 import { exportToCSV, exportToPDF, exportToJSON, ExportColumn } from '@/lib/export-utils';
 import { formatDate } from '@/lib/formatters';
@@ -332,8 +331,7 @@ export default function AuditLogs() {
   }, [filtersController.values, filtersController.isHydrated]);
 
   return (
-    <MainLayout>
-      <AuditLogsFiltros
+    <AuditLogsFiltros
         stats={stats}
         searchTerm={searchTerm}
         setSearchTerm={setSearchTerm}
@@ -365,6 +363,5 @@ export default function AuditLogs() {
         refetch={refetch}
         isLoading={isLoading}
       />
-    </MainLayout>
   );
 }

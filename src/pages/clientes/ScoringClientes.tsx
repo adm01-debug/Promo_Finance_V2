@@ -1,12 +1,10 @@
 import { ScoringClientesPanel } from '@/components/clientes/ScoringClientesPanel';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { PageHeader, PageBackground } from '@/components/layout/PageHeader';
 import { Target } from 'lucide-react';
 
 export default function ScoringClientesPage() {
   return (
-    <MainLayout>
-      <div className="relative min-h-screen">
+    <div className="relative min-h-screen">
         <PageBackground />
 
         <div className="container mx-auto p-6 relative z-10">
@@ -23,6 +21,5 @@ export default function ScoringClientesPage() {
           <ScoringClientesPanel />
         </div>
       </div>
-    </MainLayout>
   );
 }

@@ -1,4 +1,3 @@
-import { MainLayout } from '@/components/layout/MainLayout';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -56,8 +55,7 @@ const ColorSwatch = ({
 
 export default function StyleGuide() {
   return (
-    <MainLayout>
-      <div className="max-w-5xl mx-auto space-y-16 pb-20">
+    <div className="max-w-5xl mx-auto space-y-16 pb-20">
         <div className="space-y-4">
           <Badge
             variant="outline"
@@ -257,6 +255,5 @@ export default function StyleGuide() {
           </div>
         </Section>
       </div>
-    </MainLayout>
   );
 }

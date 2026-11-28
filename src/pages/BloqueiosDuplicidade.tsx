@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { PageHeader, PageBackground } from '@/components/layout/PageHeader';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -60,8 +59,7 @@ export default function BloqueiosDuplicidade() {
     | undefined;
 
   return (
-    <MainLayout>
-      <div className="relative min-h-screen">
+    <div className="relative min-h-screen">
         <PageBackground />
         <motion.div
           variants={containerVariants}
@@ -176,6 +174,5 @@ export default function BloqueiosDuplicidade() {
           selectedBlock={selectedBlock}
         />
       </div>
-    </MainLayout>
   );
 }

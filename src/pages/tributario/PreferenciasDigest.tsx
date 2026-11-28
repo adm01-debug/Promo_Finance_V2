@@ -6,7 +6,6 @@
  * e persistimos a configuração do usuário.
  */
 import { useEffect, useMemo, useState } from 'react';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { PageHeader, PageBackground } from '@/components/layout/PageHeader';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -94,8 +93,7 @@ export default function PreferenciasDigest() {
   }, [form]);
 
   return (
-    <MainLayout>
-      <div className="relative">
+    <div className="relative">
         <PageBackground />
         <PageHeader
           title="Preferências do resumo fiscal"
@@ -328,6 +326,5 @@ export default function PreferenciasDigest() {
           )}
         </div>
       </div>
-    </MainLayout>
   );
 }

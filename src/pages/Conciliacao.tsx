@@ -16,7 +16,6 @@ import { DivergenciasConciliacaoPanel } from '@/components/conciliacao/Divergenc
 import { ConciliacaoRetroativaPanel } from '@/components/conciliacao/ConciliacaoRetroativaPanel';
 import { ConciliacaoAuditPanel } from '@/components/conciliacao/ConciliacaoAuditPanel';
 import { ConfiguracaoConciliacaoPanel } from '@/components/conciliacao/ConfiguracaoConciliacaoPanel';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { ConciliacaoManualDialog } from '@/components/conciliacao/ConciliacaoManualDialog';
 import { ConciliacaoSplitDialog } from '@/components/conciliacao/ConciliacaoSplitDialog';
 import { RelatorioImportacaoDialog } from '@/components/conciliacao/RelatorioImportacaoDialog';
@@ -160,8 +159,7 @@ export default function Conciliacao() {
   useHighlightFromUrl('txId', sortedTransacoes.length > 0);
 
   return (
-    <MainLayout>
-      <motion.div
+    <motion.div
         variants={containerVariants}
         initial="hidden"
         animate="visible"
@@ -347,6 +345,5 @@ export default function Conciliacao() {
         confirmarBulkIgnorar={confirmarBulkIgnorar}
         selectedCount={selectedIds.size}
       />
-    </MainLayout>
   );
 }

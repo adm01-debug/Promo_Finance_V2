@@ -4,7 +4,6 @@
  */
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { PageHeader, PageBackground } from '@/components/layout/PageHeader';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -179,8 +178,7 @@ export default function ComparativoConformidade() {
   const carregando = carregandoEmpresas || isLoading;
 
   return (
-    <MainLayout>
-      <div className="relative">
+    <div className="relative">
         <PageBackground />
         <PageHeader
           title="Comparativo de Conformidade"
@@ -335,6 +333,5 @@ export default function ComparativoConformidade() {
           </Card>
         </div>
       </div>
-    </MainLayout>
   );
 }

@@ -1,7 +1,6 @@
 // Rotas do domínio "admin" (extraídas de App.tsx; mesmas rotas, mesmos lazy chunks).
 import { Route } from 'react-router-dom';
 import { ProtectedRoute } from '@/components/auth/ProtectedRoute';
-import { MainLayout } from '@/components/layout/MainLayout';
 import {
   Configuracoes,
   Usuarios,
@@ -39,9 +38,7 @@ export function adminRoutes() {
         path="/configuracoes"
         element={
           <ProtectedRoute>
-            <MainLayout>
-              <Configuracoes />
-            </MainLayout>
+            <Configuracoes />
           </ProtectedRoute>
         }
       />
@@ -65,9 +62,7 @@ export function adminRoutes() {
         path="/seguranca"
         element={
           <ProtectedRoute>
-            <MainLayout>
-              <Seguranca />
-            </MainLayout>
+            <Seguranca />
           </ProtectedRoute>
         }
       />
@@ -99,9 +94,7 @@ export function adminRoutes() {
         path="/admin/edge-health"
         element={
           <ProtectedRoute requiredRoles={['admin']}>
-            <MainLayout>
               <AdminEdgeHealth />
-            </MainLayout>
           </ProtectedRoute>
         }
       />
@@ -109,9 +102,7 @@ export function adminRoutes() {
         path="/admin/system-health"
         element={
           <ProtectedRoute requiredRoles={['admin']}>
-            <MainLayout>
               <AdminSystemHealth />
-            </MainLayout>
           </ProtectedRoute>
         }
       />

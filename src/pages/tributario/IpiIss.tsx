@@ -1,4 +1,3 @@
-import { MainLayout } from '@/components/layout/MainLayout';
 import { PageHeader, PageBackground } from '@/components/layout/PageHeader';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Factory } from 'lucide-react';
@@ -8,8 +7,7 @@ import { TabelasConsulta } from './TabelasConsulta';
 
 export default function IpiIss() {
   return (
-    <MainLayout>
-      <div className="relative min-h-screen">
+    <div className="relative min-h-screen">
         <PageBackground />
         <div className="container relative z-10 mx-auto space-y-6 p-4 md:p-6">
           <PageHeader
@@ -39,6 +37,5 @@ export default function IpiIss() {
           </Tabs>
         </div>
       </div>
-    </MainLayout>
   );
 }

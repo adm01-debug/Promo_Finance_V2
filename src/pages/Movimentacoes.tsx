@@ -4,7 +4,6 @@ import { useSearchParams } from 'react-router-dom';
 import { List as FixedSizeList, useListRef, type RowComponentProps } from 'react-window';
 import { supabase } from '@/integrations/supabase/client';
 import { useHighlightFromUrl } from '@/hooks/useHighlightFromUrl';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
@@ -194,8 +193,7 @@ export default function Movimentacoes() {
   const saldo = totalEntradas - totalSaidas;
 
   return (
-    <MainLayout>
-      <motion.div
+    <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         className="space-y-6"
@@ -373,6 +371,5 @@ export default function Movimentacoes() {
           </CardContent>
         </Card>
       </motion.div>
-    </MainLayout>
   );
 }

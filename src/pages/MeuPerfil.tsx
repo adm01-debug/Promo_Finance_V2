@@ -1,7 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import { User, Mail, Save, Loader2, Shield, Key } from 'lucide-react';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -72,8 +71,7 @@ export default function MeuPerfil() {
   };
 
   return (
-    <MainLayout>
-      <motion.div
+    <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         className="space-y-6 max-w-2xl"
@@ -164,6 +162,5 @@ export default function MeuPerfil() {
         {/* WebAuthn / Passkeys */}
         <WebAuthnManager />
       </motion.div>
-    </MainLayout>
   );
 }

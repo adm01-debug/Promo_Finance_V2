@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Plus, Tag, ArrowUpDown } from 'lucide-react';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { CategoriaForm } from '@/components/categorias/CategoriaForm';
@@ -35,8 +34,7 @@ export default function Categorias() {
   };
 
   return (
-    <MainLayout>
-      <div className="relative min-h-screen">
+    <div className="relative min-h-screen">
         <PageBackground />
 
         <div className="relative z-10 space-y-10 pb-20">
@@ -96,6 +94,5 @@ export default function Categorias() {
         categoria={editingCategoria}
         defaultType={activeTab}
       />
-    </MainLayout>
   );
 }

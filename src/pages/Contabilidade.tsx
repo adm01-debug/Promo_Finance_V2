@@ -19,7 +19,6 @@ import {
 } from 'lucide-react';
 import { useLocalStorageState } from '@/hooks/useLocalStorageState';
 import { formatCNPJ } from '@/lib/brazilian-validators';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import {
   Select,
@@ -133,8 +132,7 @@ export default function Contabilidade() {
   const ecfPendente = !!empresaId && !temEcdNoAno;
 
   return (
-    <MainLayout>
-      <div className="space-y-6">
+    <div className="space-y-6">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
             <h1 className="text-3xl font-bold tracking-tight flex items-center gap-2">
@@ -311,6 +309,5 @@ export default function Contabilidade() {
           </TabsContent>
         </Tabs>
       </div>
-    </MainLayout>
   );
 }

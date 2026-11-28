@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { Button } from '@/components/ui/button';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
@@ -269,8 +268,7 @@ export default function AdminTelemetriaPage() {
   };
 
   return (
-    <MainLayout>
-      <div className="space-y-6 max-w-7xl mx-auto">
+    <div className="space-y-6 max-w-7xl mx-auto">
         {/* Header */}
         <div className="flex items-center justify-between flex-wrap gap-4">
           <div className="flex items-center gap-3">
@@ -372,6 +370,5 @@ export default function AdminTelemetriaPage() {
 
         <TelemetriaTable rows={rows} isLoading={isLoading} />
       </div>
-    </MainLayout>
   );
 }

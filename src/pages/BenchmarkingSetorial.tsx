@@ -13,7 +13,6 @@ import {
 
 import { supabase } from '@/integrations/supabase/client';
 import { useContasPagar, useContasReceber, useEmpresas } from '@/hooks/useFinancialData';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -115,8 +114,7 @@ export default function BenchmarkingSetorial() {
   };
 
   return (
-    <MainLayout>
-      <div className="space-y-6">
+    <div className="space-y-6">
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
@@ -273,6 +271,5 @@ export default function BenchmarkingSetorial() {
           </Card>
         )}
       </div>
-    </MainLayout>
   );
 }

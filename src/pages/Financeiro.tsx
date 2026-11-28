@@ -16,7 +16,6 @@ import {
   Target,
   ShoppingCart,
 } from 'lucide-react';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -120,8 +119,7 @@ export default function Financeiro() {
   const isLoading = loadingPagar || loadingReceber || loadingBoletos;
 
   return (
-    <MainLayout>
-      <motion.div
+    <motion.div
         variants={containerVariants}
         initial="hidden"
         animate="visible"
@@ -335,7 +333,6 @@ export default function Financeiro() {
           </Card>
         </motion.div>
       </motion.div>
-    </MainLayout>
   );
 }
 

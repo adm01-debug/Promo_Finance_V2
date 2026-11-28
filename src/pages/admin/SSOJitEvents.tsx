@@ -1,5 +1,4 @@
 import { useMemo } from 'react';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -169,8 +168,7 @@ export default function SSOJitEvents() {
   };
 
   return (
-    <MainLayout>
-      <div className="space-y-6">
+    <div className="space-y-6">
         <div className="flex flex-col gap-2">
           <div className="flex items-center gap-2">
             <ShieldCheck className="h-6 w-6 text-primary" />
@@ -347,6 +345,5 @@ export default function SSOJitEvents() {
           </CardContent>
         </Card>
       </div>
-    </MainLayout>
   );
 }

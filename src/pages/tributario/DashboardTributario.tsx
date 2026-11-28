@@ -55,7 +55,6 @@ import { AssistenteFechamentoMensal } from '@/components/tributario/dashboard/As
 import { HeatmapTributarioAnual } from '@/components/tributario/dashboard/HeatmapTributarioAnual';
 import { SaudeCatalogosBadge } from '@/components/tributario/dashboard/SaudeCatalogosBadge';
 import { UploadNotaFiscalOCR } from '@/components/tributario/dashboard/UploadNotaFiscalOCR';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { PageHeader, PageBackground } from '@/components/layout/PageHeader';
 
 const REGIME_LABEL: Record<string, string> = {
@@ -98,8 +97,7 @@ export default function DashboardTributario() {
   };
 
   return (
-    <MainLayout>
-      <div className="relative min-h-screen">
+    <div className="relative min-h-screen">
         <PageBackground />
 
         <div className="container mx-auto p-4 sm:p-8 space-y-10 relative z-10">
@@ -364,7 +362,6 @@ export default function DashboardTributario() {
           <CopilotTributarioFloat empresaId={empresaId} />
         </div>
       </div>
-    </MainLayout>
   );
 }
 

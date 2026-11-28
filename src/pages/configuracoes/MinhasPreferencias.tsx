@@ -11,7 +11,6 @@ import {
   Share2,
   Star,
 } from 'lucide-react';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -150,8 +149,7 @@ export default function MinhasPreferencias() {
   }, [rows]);
 
   return (
-    <MainLayout>
-      <TooltipProvider>
+    <TooltipProvider>
         <motion.div
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
@@ -287,6 +285,5 @@ export default function MinhasPreferencias() {
           </Card>
         </motion.div>
       </TooltipProvider>
-    </MainLayout>
   );
 }

@@ -1,7 +1,6 @@
 import { motion } from 'framer-motion';
 import { Settings2, Loader2 } from 'lucide-react';
 import { Card } from '@/components/ui/card';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { QuickDateFilters } from '@/components/ui/quick-date-filters';
 import { CenarioSelector } from '@/components/fluxo-caixa/CenarioSelector';
 import { AlertasRuptura } from '@/components/fluxo-caixa/AlertasRuptura';
@@ -61,8 +60,7 @@ export default function FluxoCaixa() {
   } = useFluxoCaixaPage();
 
   return (
-    <MainLayout>
-      <motion.div
+    <motion.div
         variants={containerVariants}
         initial="hidden"
         animate="visible"
@@ -180,6 +178,5 @@ export default function FluxoCaixa() {
           <SimuladorAntecipacao />
         </motion.div>
       </motion.div>
-    </MainLayout>
   );
 }

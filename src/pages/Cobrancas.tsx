@@ -21,7 +21,6 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { formatCurrency } from '@/lib/formatters';
 import { cn } from '@/lib/utils';
-import { MainLayout } from '@/components/layout/MainLayout';
 import {
   useCobrancaKPIs,
   useAgingData,
@@ -128,8 +127,7 @@ export default function Cobrancas() {
   }, [activeTab, user?.id]);
 
   return (
-    <MainLayout>
-      <motion.div
+    <motion.div
         variants={containerVariants}
         initial="hidden"
         animate="visible"
@@ -399,6 +397,5 @@ export default function Cobrancas() {
           empresaId={currentEmpresaId}
         />
       )}
-    </MainLayout>
   );
 }

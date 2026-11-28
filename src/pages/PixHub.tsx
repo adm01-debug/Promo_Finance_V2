@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { QrCode, LayoutDashboard, FileStack, ShieldCheck, Download, Plus } from 'lucide-react';
 import { PixDashboardRealtime } from '@/components/pix-hub/PixDashboardRealtime';
 import { PixTemplates } from '@/components/pix-hub/PixTemplates';
@@ -17,8 +16,7 @@ export default function PixHub() {
   const firstEmpresaId = empresas?.[0]?.id;
 
   return (
-    <MainLayout>
-      <div className="space-y-6">
+    <div className="space-y-6">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <h1 className="text-2xl md:text-3xl font-bold text-foreground flex items-center gap-3">
@@ -109,6 +107,5 @@ export default function PixHub() {
           empresaId={firstEmpresaId}
         />
       </div>
-    </MainLayout>
   );
 }

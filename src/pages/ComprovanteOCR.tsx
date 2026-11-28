@@ -1,10 +1,8 @@
-import { MainLayout } from '@/components/layout/MainLayout';
 import { ComprovanteOCR } from '@/components/comprovantes/ComprovanteOCR';
 
 export default function ComprovanteOCRPage() {
   return (
-    <MainLayout>
-      <div className="space-y-6">
+    <div className="space-y-6">
         <div>
           <h1 className="text-3xl font-bold tracking-tight">Leitura de Comprovantes (OCR)</h1>
           <p className="text-muted-foreground">
@@ -13,6 +11,5 @@ export default function ComprovanteOCRPage() {
         </div>
         <ComprovanteOCR />
       </div>
-    </MainLayout>
   );
 }

@@ -2,7 +2,6 @@ import { useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Download, Loader2, RefreshCw, Search, Upload } from 'lucide-react';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -84,8 +83,7 @@ export default function SharedFiltersAdmin() {
 
   if (!isAdmin) {
     return (
-      <MainLayout>
-        <div className="flex items-center justify-center min-h-[60vh]">
+      <div className="flex items-center justify-center min-h-[60vh]">
           <Card className="max-w-md">
             <CardHeader>
               <CardTitle>Acesso restrito</CardTitle>
@@ -95,13 +93,11 @@ export default function SharedFiltersAdmin() {
             </CardHeader>
           </Card>
         </div>
-      </MainLayout>
     );
   }
 
   return (
-    <MainLayout>
-      <motion.div
+    <motion.div
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.25 }}
@@ -261,6 +257,5 @@ export default function SharedFiltersAdmin() {
           </CardContent>
         </Card>
       </motion.div>
-    </MainLayout>
   );
 }

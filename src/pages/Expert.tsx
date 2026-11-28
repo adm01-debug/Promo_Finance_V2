@@ -3,7 +3,6 @@ import { Bot, Loader2, History, Plus, Database } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import { logger } from '@/lib/logger';
@@ -282,8 +281,7 @@ export default function Expert() {
   };
 
   return (
-    <MainLayout>
-      <div className="h-[calc(100vh-8rem)] flex flex-col">
+    <div className="h-[calc(100vh-8rem)] flex flex-col">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-3">
             <div className="h-12 w-12 rounded-2xl bg-gradient-to-br from-primary to-accent flex items-center justify-center shadow-lg shadow-primary/25">
@@ -409,6 +407,5 @@ export default function Expert() {
           />
         </Card>
       </div>
-    </MainLayout>
   );
 }

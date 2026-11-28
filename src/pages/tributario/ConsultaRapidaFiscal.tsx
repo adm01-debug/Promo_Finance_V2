@@ -1,4 +1,3 @@
-import { MainLayout } from '@/components/layout/MainLayout';
 import { PageHeader, PageBackground } from '@/components/layout/PageHeader';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Search } from 'lucide-react';
@@ -12,8 +11,7 @@ import { ConsultaNcmTab } from './consulta-rapida/ConsultaNcmTab';
  */
 export default function ConsultaRapidaFiscal() {
   return (
-    <MainLayout>
-      <div className="relative min-h-screen">
+    <div className="relative min-h-screen">
         <PageBackground />
         <div className="container relative z-10 mx-auto space-y-6 p-4 sm:p-6">
           <PageHeader
@@ -40,6 +38,5 @@ export default function ConsultaRapidaFiscal() {
           </Tabs>
         </div>
       </div>
-    </MainLayout>
   );
 }

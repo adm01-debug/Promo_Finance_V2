@@ -1,5 +1,4 @@
 import { motion } from 'framer-motion';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { SimuladorAntecipacao } from '@/components/simuladores/SimuladorAntecipacao';
 
 const containerVariants = {
@@ -14,8 +13,7 @@ const itemVariants = {
 
 export default function SimuladorAntecipacaoPage() {
   return (
-    <MainLayout>
-      <div className="relative min-h-screen">
+    <div className="relative min-h-screen">
         {/* Premium Background Elements */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <div className="absolute top-[-5%] left-[-10%] w-[60%] h-[60%] rounded-full bg-primary/5 blur-[120px] animate-pulse" />
@@ -59,6 +57,5 @@ export default function SimuladorAntecipacaoPage() {
           </motion.div>
         </motion.div>
       </div>
-    </MainLayout>
   );
 }

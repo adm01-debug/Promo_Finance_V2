@@ -1,5 +1,4 @@
 import React from 'react';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { PageHeader, PageBackground } from '@/components/layout/PageHeader';
 import { FileCheck, Sparkles } from 'lucide-react';
 import { AssistenteFechamentoMensal } from '@/components/tributario/dashboard/AssistenteFechamentoMensal';
@@ -14,8 +13,7 @@ export default function FechamentoMensalPage() {
   const currentMonth = now.getMonth() + 1;
 
   return (
-    <MainLayout>
-      <div className="relative min-h-screen">
+    <div className="relative min-h-screen">
         <PageBackground />
 
         <div className="container mx-auto p-6 relative z-10 space-y-8">
@@ -47,6 +45,5 @@ export default function FechamentoMensalPage() {
           </motion.div>
         </div>
       </div>
-    </MainLayout>
   );
 }

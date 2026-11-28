@@ -15,7 +15,6 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Skeleton } from '@/components/ui/skeleton';
-import { MainLayout } from '@/components/layout/MainLayout';
 import {
   useVendedores,
   useCreateVendedor,
@@ -92,8 +91,7 @@ export default function Vendedores() {
   const inativos = vendedores?.filter((v) => !v.ativo) || [];
 
   return (
-    <MainLayout>
-      <motion.div
+    <motion.div
         variants={containerVariants}
         initial="hidden"
         animate="visible"
@@ -281,6 +279,5 @@ export default function Vendedores() {
           </Tabs>
         </motion.div>
       </motion.div>
-    </MainLayout>
   );
 }

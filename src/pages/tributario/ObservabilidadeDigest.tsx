@@ -6,7 +6,6 @@
  * `digest_envios_log` (leitura restrita a admin por RLS).
  */
 import { useMemo, useState } from 'react';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { PageHeader, PageBackground } from '@/components/layout/PageHeader';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -75,8 +74,7 @@ export default function ObservabilidadeDigest() {
   const falhas = useMemo(() => ultimasFalhas(registros, 15), [registros]);
 
   return (
-    <MainLayout>
-      <div className="relative">
+    <div className="relative">
         <PageBackground />
         <PageHeader
           title="Observabilidade do Digest"
@@ -345,6 +343,5 @@ export default function ObservabilidadeDigest() {
           </Card>
         </div>
       </div>
-    </MainLayout>
   );
 }

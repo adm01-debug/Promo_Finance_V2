@@ -3,7 +3,6 @@ import { CentroAcoesInteligentes } from '@/components/dashboard/CentroAcoesIntel
 import { AlertasPreditivosPanel } from '@/components/dashboard/AlertasPreditivosPanel';
 import { MetasFinanceirasPanel } from '@/components/dashboard/MetasFinanceirasPanel';
 import { PlanosAcaoPanel } from '@/components/dashboard/PlanosAcaoPanel';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { BrainCircuit } from 'lucide-react';
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
@@ -34,8 +33,7 @@ export default function InteligenciaOperacionalPage() {
   }, [hash]);
 
   return (
-    <MainLayout>
-      <div className="container mx-auto p-6 space-y-8">
+    <div className="container mx-auto p-6 space-y-8">
         <div className="flex flex-col gap-2">
           <div className="flex items-center gap-3">
             <div className="p-2 bg-primary/10 rounded-xl">
@@ -99,6 +97,5 @@ export default function InteligenciaOperacionalPage() {
           <MetasFinanceirasPanel defaultExpanded={true} />
         </motion.div>
       </div>
-    </MainLayout>
   );
 }

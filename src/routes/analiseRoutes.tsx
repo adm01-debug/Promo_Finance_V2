@@ -1,7 +1,6 @@
 // Rotas do domínio "analise" (extraídas de App.tsx; mesmas rotas, mesmos lazy chunks).
 import { Route } from 'react-router-dom';
 import { ProtectedRoute } from '@/components/auth/ProtectedRoute';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { Index, DashboardEmpresa, BI, Relatorios, Expert, Bitrix24 } from './analisePages';
 
 export function analiseRoutes() {
@@ -43,9 +42,7 @@ export function analiseRoutes() {
         path="/relatorios"
         element={
           <ProtectedRoute>
-            <MainLayout>
-              <Relatorios />
-            </MainLayout>
+            <Relatorios />
           </ProtectedRoute>
         }
       />
@@ -61,9 +58,7 @@ export function analiseRoutes() {
         path="/bitrix24"
         element={
           <ProtectedRoute>
-            <MainLayout>
-              <Bitrix24 />
-            </MainLayout>
+            <Bitrix24 />
           </ProtectedRoute>
         }
       />

@@ -1,6 +1,5 @@
 import { useState, useCallback } from 'react';
 import { motion } from 'framer-motion';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import {
@@ -111,8 +110,7 @@ export default function NotasFiscais() {
   ];
 
   return (
-    <MainLayout>
-      <motion.div
+    <motion.div
         variants={containerVariants}
         initial="hidden"
         animate="visible"
@@ -221,6 +219,5 @@ export default function NotasFiscais() {
           />
         )}
       </motion.div>
-    </MainLayout>
   );
 }

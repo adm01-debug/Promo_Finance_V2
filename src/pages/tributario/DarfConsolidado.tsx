@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { PageHeader, PageBackground } from '@/components/layout/PageHeader';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -74,8 +73,7 @@ export default function DarfConsolidado() {
   };
 
   return (
-    <MainLayout>
-      <div className="relative min-h-screen">
+    <div className="relative min-h-screen">
         <PageBackground />
         <div className="container relative z-10 mx-auto space-y-6 p-4 md:p-6">
           <PageHeader
@@ -393,6 +391,5 @@ export default function DarfConsolidado() {
           )}
         </div>
       </div>
-    </MainLayout>
   );
 }

@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Button } from '@/components/ui/button';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
@@ -54,8 +53,7 @@ export default function AnomaliaDetalhe() {
   const voltarUrl = buildVoltarUrl();
 
   return (
-    <MainLayout>
-      <div className="container max-w-6xl mx-auto py-6 space-y-4">
+    <div className="container max-w-6xl mx-auto py-6 space-y-4">
         <div className="flex items-center justify-between gap-3 flex-wrap">
           <div className="flex items-center gap-3">
             <Button asChild variant="ghost" size="sm">
@@ -168,6 +166,5 @@ export default function AnomaliaDetalhe() {
           </>
         )}
       </div>
-    </MainLayout>
   );
 }

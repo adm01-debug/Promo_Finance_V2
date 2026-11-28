@@ -9,7 +9,6 @@
  * `rejeicoes-auditoria` e a persistência é feita pela Edge Function.
  */
 import { useMemo, useState } from 'react';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { PageHeader, PageBackground } from '@/components/layout/PageHeader';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -120,8 +119,7 @@ export default function AuditoriaOverlay() {
   const lista = registros.data ?? [];
 
   return (
-    <MainLayout>
-      <div className="relative">
+    <div className="relative">
         <PageBackground />
         <PageHeader
           title="Auditoria de Overlays"
@@ -332,7 +330,6 @@ export default function AuditoriaOverlay() {
           </Card>
         </div>
       </div>
-    </MainLayout>
   );
 }
 

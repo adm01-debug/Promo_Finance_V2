@@ -1,12 +1,10 @@
 import { ComparativoRegimesPanel } from '@/components/reforma-tributaria/ComparativoRegimesPanel';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { PageHeader, PageBackground } from '@/components/layout/PageHeader';
 import { Scale } from 'lucide-react';
 
 export default function ComparativoRegimesPage() {
   return (
-    <MainLayout>
-      <div className="relative min-h-screen">
+    <div className="relative min-h-screen">
         <PageBackground />
 
         <div className="container mx-auto p-6 relative z-10">
@@ -23,6 +21,5 @@ export default function ComparativoRegimesPage() {
           <ComparativoRegimesPanel />
         </div>
       </div>
-    </MainLayout>
   );
 }

@@ -1,6 +1,5 @@
 // PÁGINA: ASAAS - Cobranças & Pagamentos (Full)
 import { useState } from 'react';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { AntecipacaoDialog } from '@/components/asaas/AntecipacaoDialog';
@@ -171,8 +170,7 @@ export default function Asaas() {
 
   if (loadingEmpresas) {
     return (
-      <MainLayout>
-        <div className="space-y-6">
+      <div className="space-y-6">
           <Skeleton className="h-8 w-64" />
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {[1, 2, 3, 4].map((i) => (
@@ -180,25 +178,21 @@ export default function Asaas() {
             ))}
           </div>
         </div>
-      </MainLayout>
     );
   }
 
   if (!empresaId) {
     return (
-      <MainLayout>
-        <EmptyState
+      <EmptyState
           icon={CreditCard}
           title="Nenhuma empresa cadastrada"
           description="Cadastre uma empresa antes de emitir cobranças ASAAS"
         />
-      </MainLayout>
     );
   }
 
   return (
-    <MainLayout>
-      <div className="space-y-6">
+    <div className="space-y-6">
         <AsaasHeader
           saldo={saldo}
           loadingSaldo={loadingSaldo}
@@ -401,6 +395,5 @@ export default function Asaas() {
         onClose={() => setSelectedQueueHistory(null)}
         logs={selectedQueueHistory}
       />
-    </MainLayout>
   );
 }
