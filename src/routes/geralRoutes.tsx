@@ -1,7 +1,6 @@
 // Rotas do domínio "geral" (extraídas de App.tsx; mesmas rotas, mesmos lazy chunks).
 import { Route } from 'react-router-dom';
 import { ProtectedRoute } from '@/components/auth/ProtectedRoute';
-import { MainLayout } from '@/components/layout/MainLayout';
 import {
   BloqueiosDuplicidade,
   Empresas,
@@ -39,9 +38,7 @@ export function geralRoutes() {
         path="/empresas"
         element={
           <ProtectedRoute>
-            <MainLayout>
-              <Empresas />
-            </MainLayout>
+            <Empresas />
           </ProtectedRoute>
         }
       />
@@ -49,9 +46,7 @@ export function geralRoutes() {
         path="/alertas"
         element={
           <ProtectedRoute>
-            <MainLayout>
-              <Alertas />
-            </MainLayout>
+            <Alertas />
           </ProtectedRoute>
         }
       />

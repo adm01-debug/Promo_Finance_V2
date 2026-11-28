@@ -6,7 +6,6 @@
  * `catalogos/painel`; esta página é apenas apresentação.
  */
 import { useMemo } from 'react';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { PageHeader, PageBackground } from '@/components/layout/PageHeader';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -53,7 +52,7 @@ export default function CatalogosFiscais() {
   );
 
   return (
-    <MainLayout>
+    <>
       <PageBackground />
       <div className="space-y-6">
         <PageHeader
@@ -426,6 +425,6 @@ export default function CatalogosFiscais() {
           )}
         </div>
       </div>
-    </MainLayout>
+    </>
   );
 }
