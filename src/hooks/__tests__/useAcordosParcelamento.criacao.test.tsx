@@ -58,6 +58,8 @@ async function criaAcordo(data: CreateAcordoData) {
     acordos_parcelamento: [
       { data: [], error: null },
       { data: { id: 'ac-1' }, error: null },
+      { data: [], error: null },
+      { data: [], error: null },
     ],
   });
   const { result } = renderHook(() => useAcordosParcelamento(), { wrapper });
