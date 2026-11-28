@@ -6,6 +6,7 @@ import { respostaPreflight, jsonComCors } from '../_shared/cors.ts';
 import { exigirUsuario } from '../_shared/auth-guard.ts';
 import { z } from '../_shared/zod.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
 
 /**
  * Contrato COMPLETO (com zeros) para ano sem nenhum lancamento de faturamento.
@@ -84,7 +85,8 @@ Deno.serve(
 
     try {
       const parsed = ReqBodySchema.safeParse(await req.json().catch(() => null));
-      if (!parsed.success) return jsonComCors({ error: 'empresa_id ou ano inválido' }, 400, req);
+      if (!parsed.success)
+        return problem(req, 'VALIDATION_ERROR', 'empresa_id ou ano inválido', parsed.error);
       const { empresa_id: empresaId, ano } = parsed.data;
 
       const supabaseUrl = Deno.env.get('SUPABASE_URL');

@@ -24,10 +24,12 @@ export function validatePayload<T>(
   payload: unknown,
   functionName = 'unknown',
   req?: Request
-): {
-  success: true;
-  data: T;
-} | { success: false; error: string; details: unknown; response: Response } {
+):
+  | {
+      success: true;
+      data: T;
+    }
+  | { success: false; error: string; details: unknown; response: Response } {
   const result = schema.safeParse(payload);
   if (result.success) {
     return { success: true, data: result.data };
@@ -75,7 +77,7 @@ export async function parseJsonBody(
     });
     return {
       success: false,
-      response: erros.jsonInvalido(req),
+      response: erros.jsonInvalido(req, headers),
     };
   }
 }

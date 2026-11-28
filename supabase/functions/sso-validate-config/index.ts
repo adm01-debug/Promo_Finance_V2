@@ -1,5 +1,6 @@
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
 
 interface ValidationResult {
   valid: boolean;
@@ -29,11 +30,7 @@ Deno.serve(
         .passthrough();
       const parsed = validatePayload(Schema, raw, 'sso-validate-config');
       if (!parsed.success)
-        return json(
-          { valid: false, message: parsed.error, details: parsed.details },
-          400,
-          corsHeaders
-        );
+        return problem(req, 'VALIDATION_ERROR', 'Payload inválido', parsed.details);
       const { tipo, discovery_url, metadata_xml, metadata_url, sso_url, x509_cert } = parsed.data;
 
       const result: ValidationResult = { valid: false, message: '' };

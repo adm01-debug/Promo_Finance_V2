@@ -57,9 +57,10 @@ export function problem(
   message: string,
   fields?: unknown,
   extra?: Record<string, unknown>,
-  status?: number
+  status?: number,
+  headersOverride?: Record<string, string>
 ): Response {
-  const headers = req ? corsHeadersPara(req) : corsHeaders;
+  const headers = headersOverride ?? (req ? corsHeadersPara(req) : corsHeaders);
   const requestId = req?.headers.get('x-request-id') ?? undefined;
 
   const corpo: CorpoErro = { code, message };
@@ -78,8 +79,11 @@ export function problem(
 export const erros = {
   validacao: (req: Request | undefined, fields: unknown, message = 'Payload inv?lido') =>
     problem(req, 'VALIDATION_ERROR', message, fields),
-  jsonInvalido: (req: Request | undefined, message = 'JSON malformado') =>
-    problem(req, 'INVALID_JSON', message),
+  jsonInvalido: (
+    req: Request | undefined,
+    headers?: Record<string, string>,
+    message = 'JSON malformado'
+  ) => problem(req, 'INVALID_JSON', message, undefined, undefined, undefined, headers),
   naoAutorizado: (req: Request | undefined, message = 'N?o autenticado') =>
     problem(req, 'UNAUTHORIZED', message),
   proibido: (req: Request | undefined, message = 'Acesso negado') =>

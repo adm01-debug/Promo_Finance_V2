@@ -15,6 +15,7 @@ import { corsHeaders, corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
 const log = createLogger('enviar-convite-organizacao');
 
 const BodySchema = z.object({
@@ -77,10 +78,7 @@ Deno.serve(
 
         const parsed = BodySchema.safeParse(await req.json().catch(() => null));
         if (!parsed.success) {
-          return res(
-            { error: 'Dados inválidos.', detalhes: parsed.error.flatten().fieldErrors },
-            400
-          );
+          return problem(req, 'VALIDATION_ERROR', 'Dados inválidos.', parsed.error);
         }
         const { convite_id, origin } = parsed.data;
 
