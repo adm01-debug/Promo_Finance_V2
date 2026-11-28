@@ -1,5 +1,6 @@
 import { corsHeaders, corsHeadersPara } from '../_shared/cors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
 
 const PROJECT_REF = 'bwwbeyolnnzppeuhgkcd';
 const ACS_URL = `https://${PROJECT_REF}.supabase.co/auth/v1/sso/saml/acs`;
@@ -21,7 +22,8 @@ Deno.serve(
         .object({ tipo: z.enum(['oidc', 'saml']), nome: z.string().optional() })
         .passthrough();
       const parsed = validatePayload(Schema, raw, 'sso-generate-metadata');
-      if (!parsed.success) return res({ error: parsed.error, details: parsed.details }, 400);
+      if (!parsed.success)
+        return problem(req, 'VALIDATION_ERROR', 'Payload inválido', parsed.details);
       const { tipo, nome } = parsed.data;
 
       if (tipo === 'oidc') {

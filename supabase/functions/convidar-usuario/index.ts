@@ -16,6 +16,7 @@ import { getAppBaseUrl } from '../_shared/app-url.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
 const log = createLogger('convidar-usuario');
 
 const PapelSchema = z.enum(['admin', 'financeiro', 'operacional', 'visualizador']);
@@ -118,11 +119,11 @@ export function createHandler(
 
     const validacao = ConviteSchema.safeParse(await req.json().catch(() => null));
     if (!validacao.success) {
-      return erro(
+      return problem(
         req,
-        400,
-        'payload_invalido',
-        'E-mail e perfil de acesso são obrigatórios e devem ser válidos.'
+        'VALIDATION_ERROR',
+        'E-mail e perfil de acesso são obrigatórios e devem ser válidos.',
+        validacao.error
       );
     }
 

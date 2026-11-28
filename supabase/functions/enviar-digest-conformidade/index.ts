@@ -26,6 +26,7 @@ import { hashAlertas, planejarEnvios } from '../_shared/obrigacoes/preferencias-
 import { getAppBaseUrl } from '../_shared/app-url.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
 
 /** Prefixo gravado na coluna `tipo` pelo job de snapshots. */
 const PREFIXO_ALERTA = 'conformidade';
@@ -122,7 +123,8 @@ Deno.serve(
       // ---- Entrada -----------------------------------------------------------
       const raw = req.method === 'POST' ? await req.json().catch(() => ({})) : {};
       const parsed = BodySchema.safeParse(raw ?? {});
-      if (!parsed.success) return json({ error: parsed.error.flatten().fieldErrors }, 400);
+      if (!parsed.success)
+        return problem(req, 'VALIDATION_ERROR', 'Payload inválido', parsed.error);
       const { empresaId, competencia, severidadeMinima, dryRun, limite, forcarGlobal } =
         parsed.data;
 

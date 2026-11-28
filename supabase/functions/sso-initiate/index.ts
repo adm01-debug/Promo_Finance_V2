@@ -2,6 +2,7 @@ import { corsHeadersPara, origemCorsPermitida } from '../_shared/cors.ts';
 import { getAppBaseUrl } from '../_shared/app-url.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
 const SERVICE_ROLE = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
@@ -56,7 +57,7 @@ Deno.serve(
         .passthrough();
       const parsed = validatePayload(Schema, raw, 'sso-initiate');
       if (!parsed.success)
-        return json({ error: parsed.error, details: parsed.details }, 400, corsHeaders);
+        return problem(req, 'VALIDATION_ERROR', 'Payload inválido', parsed.details);
       const { provider_id, redirect_to } = parsed.data;
 
       // app_redirect alimenta os 302 do sso-callback — só origens confiáveis

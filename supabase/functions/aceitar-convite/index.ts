@@ -6,6 +6,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { z } from '../_shared/zod.ts';
 import { corsHeaders, corsHeadersPara } from '../_shared/cors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
 
 const BodySchema = z.object({
   token: z
@@ -53,10 +54,7 @@ Deno.serve(
 
       const parsed = BodySchema.safeParse(await req.json().catch(() => null));
       if (!parsed.success) {
-        return res(
-          { error: 'Requisição inválida', detalhes: parsed.error.flatten().fieldErrors },
-          400
-        );
+        return problem(req, 'VALIDATION_ERROR', 'Requisição inválida', parsed.error);
       }
 
       // Cliente privilegiado: leitura do convite + escrita do vínculo.

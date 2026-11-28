@@ -25,6 +25,7 @@ import { avaliarSqlMcp } from './sql-policy.ts';
 import { corsHeaders as CORS, corsHeadersPara } from '../_shared/cors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { timingSafeEqual } from '../_shared/string-utils.ts';
+import { problem } from '../_shared/http-errors.ts';
 
 export type SqlClient = {
   unsafe(query: string): Promise<unknown[]>;
@@ -471,7 +472,7 @@ export function createHandler(deps: RuntimeDeps = {}) {
 
     const parsed = RequestSchema.safeParse(rawBody);
     if (!parsed.success) {
-      return json({ error: 'invalid payload', details: parsed.error.format() }, 400);
+      return problem(req, 'VALIDATION_ERROR', 'invalid payload', parsed.error);
     }
 
     const body = parsed.data;

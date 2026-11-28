@@ -55,25 +55,7 @@ function corpoDoRamo(source: string, apos: number): string {
  * devolvendo 422 e ignorando o argumento de status. Nessas 25 chamadas o `400`
  * é literal morto: enganoso de ler, correto no fio.
  */
-const DIVIDA_400_CONHECIDA: readonly string[] = [
-  'aceitar-convite',
-  'api-keys-manage',
-  'comparar-benchmark-setorial',
-  'consulta-tributaria',
-  'convidar-usuario',
-  'enviar-convite-organizacao',
-  'enviar-digest-conformidade',
-  'executar-regua-cobranca',
-  'gerar-dre-tributaria',
-  'gerar-heatmap-tributario',
-  'gerar-snapshots-conformidade',
-  'mcp-query',
-  'prever-carga-tributaria',
-  'processar-nf-ocr',
-  'sso-generate-metadata',
-  'sso-initiate',
-  'sso-validate-config',
-];
+const DIVIDA_400_CONHECIDA: readonly string[] = [];
 
 function endpointsComSchemaEm400(source: string): boolean {
   // `success` é o discriminante de todos os validadores do projeto
@@ -111,8 +93,13 @@ Deno.test('helpers compartilhados preservam o envelope 422 canônico', async () 
     new URL('contract-validator.ts', import.meta.url)
   );
   const validation = await Deno.readTextFile(new URL('validation.ts', import.meta.url));
+  const httpErrors = await Deno.readTextFile(new URL('http-errors.ts', import.meta.url));
   assertEquals(contractValidator.includes('createValidationErrorResponse'), true);
-  assertEquals(validation.includes('createValidationErrorResponse'), true);
+  // validation.ts passou a delegar ao modulo unico (E-155): o 422 sai de
+  // `problem`, nao mais de createValidationErrorResponse.
+  assertEquals(validation.includes('erros.validacao'), true);
+  assertEquals(validation.includes('createValidationErrorResponse'), false);
+  assertEquals(httpErrors.includes('VALIDATION_ERROR: 422'), true);
 });
 
 Deno.test('a dívida de 400 para falha de schema não cresce', async () => {
