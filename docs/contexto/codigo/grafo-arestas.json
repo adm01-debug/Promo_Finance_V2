@@ -6722,6 +6722,7 @@
    "src/lib/supabase-write.ts"
   ],
   "src/hooks/useAlertas.ts": [
+   "src/contexts/useEmpresaScope.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/formatters.ts",
    "src/lib/logger.ts"
@@ -7124,6 +7125,7 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/useExpertActions.ts": [
+   "src/contexts/useEmpresaScope.ts",
    "src/hooks/expert-actions/financial-actions.ts",
    "src/hooks/expert-actions/query-actions.ts",
    "src/hooks/expert-actions/report-actions.ts",

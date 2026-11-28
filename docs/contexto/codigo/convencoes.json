@@ -21,7 +21,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (345)",
+   "co-localizado (__tests__) (346)",
    "outro (115)",
    "co-localizado (*.test) (50)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: alertas isolados por empresa e aprovação da IA exige UUID no escopo (E-002/E-003) (#586)",
    "infra: prod-migrate exige SUPABASE_DB_PASSWORD antes do apply (#583)",
    "infra: verificacao de drift do prod-migrate deixa de falhar por limitacao do shadow replay (#558)",
    "feat: fila de análise de crédito da 1ª venda (Champions → Finance → Champions) (#578)",
-   "infra: agendar os crons tributarios que nunca rodavam (#572)",
-   "infra: libera os 4 syncs de catalogos RFB no deploy controlado de Edge Functions (#567)"
+   "infra: agendar os crons tributarios que nunca rodavam (#572)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

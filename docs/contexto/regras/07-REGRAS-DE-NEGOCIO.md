@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `987c91ad10` · branch `main` · 2026-11-28 16:37 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c09fa7341e` · branch `main` · 2026-11-28 17:12 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4294,6 +4294,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `SIDEBAR_WIDTH` | `'16rem'` | `src/components/ui/sidebar.tsx` |
 | `SIDEBAR_WIDTH_MOBILE` | `'18rem'` | `src/components/ui/sidebar.tsx` |
 | `MOBILE_BREAKPOINT` | `768` | `src/hooks/use-mobile.tsx` |
+| `LIMITE_ALERTAS` | `50` | `src/hooks/useAlertas.ts` |
 | `FUNCAO` | `'credito-analise'` | `src/hooks/useAnalisesCredito.ts` |
 | `TOAST_DURACAO_MIN` | `3` | `src/hooks/useAnomaliaPreferences.ts` |
 | `TOAST_DURACAO_MAX` | `30` | `src/hooks/useAnomaliaPreferences.ts` |
@@ -4558,8 +4559,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `IDEMPOTENCY_WINDOW_MS` | `5` | `supabase/functions/sefaz-dfe-dispatcher/index.ts` |
 | `PER_CNPJ_TIMEOUT_MS` | `45` | `supabase/functions/sefaz-dfe-dispatcher/index.ts` |
 | `BASE_INTERVAL_MS` | `15` | `supabase/functions/sefaz-dfe-dispatcher/policy.ts` |
-| `MAX_BACKOFF_MS` | `4` | `supabase/functions/sefaz-dfe-dispatcher/policy.ts` |
-| … +44 linhas — lista completa em `context.json` | | |
+| … +45 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5267,7 +5267,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Mapeamento incompleto: preencha nome e contas de D/C | `src/components/contabilidade/contabilizacao-automatica/useContabilizacaoMutations.ts` |
 | Preencha nome, conta débito e conta crédito | `src/components/contabilidade/contabilizacao-automatica/useContabilizacaoMutations.ts` |
 | Prioridade inválida: deve ser um número positivo | `src/components/contabilidade/contabilizacao-automatica/useContabilizacaoMutations.ts` |
-| … +833 linhas — lista completa em `context.json` | |
+| … +834 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5326,7 +5326,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261101120500_rls_elisao_catalogo.sql` |
 | `admin_global` | `supabase/migrations/20261101120500_rls_elisao_catalogo.sql` |
 
-## K. Testes como especificação (4347 testes em 382 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4353 testes em 383 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5482,6 +5482,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/hooks/__tests__/useContratos.test.tsx` | 10 | useContratos (listagem) · lista contratos com join de cliente/fornecedor e order desc · aplica filtro eq(empresa_id) quando empresaId é informado · propaga erro da listagem … |
 | `src/hooks/__tests__/useRegrasConciliacao.test.ts` | 10 | aprenderRegra · ignora padrão curto após normalização · incrementa contador quando regra já existe · insere nova regra quando não encontra padrão … |
 | `src/hooks/__tests__/useRetencoesFonte.darf.test.tsx` | 10 | gerarDARF · emite a guia e marca as retenções numa única transação · não soma valores no cliente: o valor da guia não viaja no payload · id repetido não vira lote parcial … |
+| `src/hooks/expert-actions/__tests__/financial-actions.aprovacao.test.ts` | 10 | aprovarPagamento · aprova as duas tabelas numa transação só, sem escrita do cliente · usa o fornecedor lido dentro da transação, não o retrato anterior · não confirma ao usuário quando a função recusa a gravação … |
 | `src/lib/__tests__/anomalia-routes.test.ts` | 10 | anomalia-routes · getEntidadeUrl · fallback para drill-down quando faltam dados · roteia %s → %s … |
 | `src/lib/__tests__/format-filter-value.test.ts` | 10 | formatFilterValue · valores vazios viram travessão · booleans · números pt-BR … |
 | `src/lib/__tests__/sso-slo-state.test.ts` | 10 | sso-slo-state · persiste e recupera snapshot com timestamp · readSloFailure retorna null quando vazio · readSloFailure retorna null para JSON inválido … |
@@ -5522,7 +5523,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/hooks/__tests__/useImportacaoXMLNFe.creditos.test.tsx` | 8 | importarNFes — créditos CBS/IBS · grava nota e créditos numa chamada só, e contabiliza depois de confirmado · invalida a lista de notas fiscais para a nota importada aparecer · manda natureza_operacao e created_by para a função decidir, não os descarta … |
 | `src/hooks/__tests__/useKeyboardNavigation.test.tsx` | 8 | useKeyboardNavigation · navigates back to in-app entry on Alt+ArrowLeft · goes up to parent route on Alt+ArrowLeft without in-app history · navigates forward on Alt+ArrowRight … |
 | `src/hooks/__tests__/useKeyboardShortcuts.test.ts` | 8 | useKeyboardShortcuts · registra o listener de keydown UMA única vez mesmo com re-renders · remove o listener de keydown no unmount · Alt+D navega para o dashboard … |
-| `src/hooks/expert-actions/__tests__/financial-actions.aprovacao.test.ts` | 8 | aprovarPagamento · aprova as duas tabelas numa transação só, sem escrita do cliente · usa o fornecedor lido dentro da transação, não o retrato anterior · não confirma ao usuário quando a função recusa a gravação … |
 | `src/lib/__tests__/ip-mask.test.ts` | 8 | ip-mask · retorna  · não mascara quando desabilitado · mascara os dois últimos octetos de IPv4 … |
 | `src/lib/__tests__/privacy-redact.test.ts` | 8 | redactPath · redige token de convite e contador no path · decodifica URL-encoding antes de redigir (?redirect=%2Fconvite%2F) · remove query e hash por completo (busca, CPF, magic link) … |
 | `src/lib/__tests__/rt-snapshot-pre-correcao.test.ts` | 8 | RT Snapshot Baseline Pré-Correção (baseline histórica — não falhar CI) · Motor 1 — calcularTributosReforma (calcular-tributos.ts) · ano ${ano}: totalTributosNovos + totalTributosAntigos snapshot · Motor 2 — calcularReformaTributaria (calculadora/reforma-tributaria.ts) … |
@@ -5629,8 +5629,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/components/tributario/historico/__tests__/faturamento-grava-impostos.test.tsx` | 4 | FaturamentoTab — imposto do mês · tem campo de imposto no formulário e na tabela · manda valor_impostos no payload do upsert · não bloqueia o salvamento quando o imposto fica zero |
 | `src/components/ui/__tests__/calendar.test.tsx` | 4 | Calendar (react-day-picker v10 mapping) · renderiza grid, cabecalho de semana e navegacao · aplica aria-selected e as classes de estado na celula do dia · mantem range middle/end com classes proprias |
 | `src/hooks/__tests__/kpis-comparativo-anterior.test.ts` | 4 | KPIs não fabricam o período anterior · a receber: os  · a receber: mês anterior sem recebimento vale 0, não 95% do mês atual · a pagar: mês anterior sem pagamento vale 0, não 95% do mês atual |
-| `src/hooks/__tests__/useCatalogoCclasstrib.remontagem.test.tsx` | 4 | useCatalogoCclasstrib · reconsulta ao remontar quando a leitura anterior voltou vazia · nao reconsulta ao remontar quando a leitura esta fresca · releitura vazia ao remontar nao apaga o catalogo que ja estava em memoria |
-| … +82 linhas — lista completa em `context.json` | | |
+| `src/hooks/__tests__/useAlertas.escopo.test.tsx` | 4 | useAlertas (E-003) · lista só a empresa ativa e limita a 50 · contador de não lidos também recorta por empresa · alerta novo nasce com a empresa ativa |
+| … +83 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

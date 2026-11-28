@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "987c91ad103dc8d181eb9c7e027b10d0f8a5c1e0",
+  "sha": "c09fa7341e9cfcc6384d5bea1ba859490fa178f6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-11-28 16:37 UTC",
-  "files_total": 4193,
-  "code_files": 3770,
-  "code_lines": 544681
+  "generated_at": "2026-11-28 17:12 UTC",
+  "files_total": 4194,
+  "code_files": 3771,
+  "code_lines": 544904
  },
  "version": "1.3.2",
- "facts_hash": "2202adfa51abec84",
+ "facts_hash": "b02070340eec618c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -342,7 +342,7 @@
   "languages": {
    ".ts": 1342,
    ".sql": 1164,
-   ".tsx": 1142,
+   ".tsx": 1143,
    ".mjs": 68,
    ".py": 46,
    ".js": 8,
@@ -61436,12 +61436,16 @@
      "alertas",
      "contas_pagar",
      "contas_receber",
+     "empresas",
      "frontend_error_logs",
-     "frontend_performance_logs"
+     "frontend_performance_logs",
+     "user_empresas"
     ],
     "invokes_transitive": [],
-    "rpc_transitive": [],
-    "deps_count": 26
+    "rpc_transitive": [
+     "registrar_auditoria_config"
+    ],
+    "deps_count": 29
    },
    {
     "path": "",
@@ -71923,8 +71927,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 338,
-   "lines": 51165,
+   "files": 339,
+   "lines": 51388,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -75801,6 +75805,7 @@
    ],
    "alertas": [
     "created_at",
+    "empresa_id",
     "entidade_id",
     "entidade_tipo",
     "id",
@@ -83306,6 +83311,10 @@
    {
     "file": "src/hooks/useAlertas.ts",
     "msg": "Erro ao marcar alertas como lidos"
+   },
+   {
+    "file": "src/hooks/useAlertas.ts",
+    "msg": "Nenhuma empresa selecionada"
    },
    {
     "file": "src/hooks/useAlertasPreditivos.ts",
@@ -102916,6 +102925,11 @@
     "file": "src/hooks/use-mobile.tsx",
     "name": "MOBILE_BREAKPOINT",
     "value": "768"
+   },
+   {
+    "file": "src/hooks/useAlertas.ts",
+    "name": "LIMITE_ALERTAS",
+    "value": "50"
    },
    {
     "file": "src/hooks/useAnalisesCredito.ts",
@@ -128382,6 +128396,22 @@
     "name": "falha quando o acordo não existe"
    },
    {
+    "file": "src/hooks/__tests__/useAlertas.escopo.test.tsx",
+    "name": "useAlertas (E-003)"
+   },
+   {
+    "file": "src/hooks/__tests__/useAlertas.escopo.test.tsx",
+    "name": "lista só a empresa ativa e limita a 50"
+   },
+   {
+    "file": "src/hooks/__tests__/useAlertas.escopo.test.tsx",
+    "name": "contador de não lidos também recorta por empresa"
+   },
+   {
+    "file": "src/hooks/__tests__/useAlertas.escopo.test.tsx",
+    "name": "alerta novo nasce com a empresa ativa"
+   },
+   {
     "file": "src/hooks/__tests__/useAlertasPreditivos.test.ts",
     "name": "useAlertasPreditivos"
    },
@@ -129944,6 +129974,14 @@
    {
     "file": "src/hooks/expert-actions/__tests__/financial-actions.aprovacao.test.ts",
     "name": "não chama a função quando a solicitação não está mais pendente"
+   },
+   {
+    "file": "src/hooks/expert-actions/__tests__/financial-actions.aprovacao.test.ts",
+    "name": "recusa id vazio ou parcial sem consultar o banco"
+   },
+   {
+    "file": "src/hooks/expert-actions/__tests__/financial-actions.aprovacao.test.ts",
+    "name": "filtra pela empresa da conta a pagar quando o escopo é informado"
    },
    {
     "file": "src/hooks/expert-actions/__tests__/financial-actions.colunas.test.ts",
@@ -206170,7 +206208,7 @@
   },
   "src/hooks/useAlertas.ts": {
    "path": "src/hooks/useAlertas.ts",
-   "lines": 177,
+   "lines": 211,
    "exports": [
     "type PrioridadeAlerta",
     "interface Alerta",
@@ -206214,6 +206252,7 @@
    ],
    "table_cols": {
     "alertas": [
+     "empresa_id",
      "id",
      "lido"
     ],
@@ -206237,12 +206276,19 @@
    "errors": [
     "Erro ao criar alerta",
     "Erro ao marcar alerta como lido",
-    "Erro ao marcar alertas como lidos"
+    "Erro ao marcar alertas como lidos",
+    "Nenhuma empresa selecionada"
    ],
    "enums": [
     {
      "name": "PrioridadeAlerta",
      "values": "baixa | media | alta | critica"
+    }
+   ],
+   "params": [
+    {
+     "name": "LIMITE_ALERTAS",
+     "value": "50"
     }
    ],
    "status_values": [
@@ -210864,7 +210910,7 @@
   },
   "src/hooks/useExpertActions.ts": {
    "path": "src/hooks/useExpertActions.ts",
-   "lines": 99,
+   "lines": 101,
    "exports": [
     "function useExpertActions"
    ],
@@ -217433,6 +217479,18 @@
     "falha quando o acordo não existe"
    ]
   },
+  "src/hooks/__tests__/useAlertas.escopo.test.tsx": {
+   "path": "src/hooks/__tests__/useAlertas.escopo.test.tsx",
+   "lines": 122,
+   "is_test": true,
+   "doc": "E-003 — alertas isolados por empresa: lista, contagem, \"marcar todos\" e insert.",
+   "tests": [
+    "useAlertas (E-003)",
+    "lista só a empresa ativa e limita a 50",
+    "contador de não lidos também recorta por empresa",
+    "alerta novo nasce com a empresa ativa"
+   ]
+  },
   "src/hooks/__tests__/useAlertasPreditivos.test.ts": {
    "path": "src/hooks/__tests__/useAlertasPreditivos.test.ts",
    "lines": 122,
@@ -218509,7 +218567,7 @@
   },
   "src/hooks/expert-actions/financial-actions.ts": {
    "path": "src/hooks/expert-actions/financial-actions.ts",
-   "lines": 275,
+   "lines": 295,
    "exports": [
     "function criarAlerta",
     "function listarAprovacoes",
@@ -218573,6 +218631,7 @@
    ],
    "table_cols": {
     "solicitacoes_aprovacao": [
+     "id",
      "status"
     ],
     "empresas": [
@@ -218885,7 +218944,7 @@
   },
   "src/hooks/expert-actions/__tests__/financial-actions.aprovacao.test.ts": {
    "path": "src/hooks/expert-actions/__tests__/financial-actions.aprovacao.test.ts",
-   "lines": 188,
+   "lines": 233,
    "is_test": true,
    "errors": [
     "tabela inesperada: ${tabela}"
@@ -218898,7 +218957,9 @@
     "propaga a corrida entre dois aprovadores em vez de aprovar duas vezes",
     "recusa a aprovação sem usuário autenticado, sem chamar a função",
     "recusa solicitação sem conta a pagar vinculada, sem chamar a função",
-    "não chama a função quando a solicitação não está mais pendente"
+    "não chama a função quando a solicitação não está mais pendente",
+    "recusa id vazio ou parcial sem consultar o banco",
+    "filtra pela empresa da conta a pagar quando o escopo é informado"
    ]
   },
   "src/hooks/expert-actions/__tests__/financial-actions.colunas.test.ts": {
@@ -257487,10 +257548,23 @@
   }
  },
  "git": {
-  "sha": "987c91ad103dc8d181eb9c7e027b10d0f8a5c1e0",
+  "sha": "c09fa7341e9cfcc6384d5bea1ba859490fa178f6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "c09fa73",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix: alertas isolados por empresa e aprovação da IA exige UUID no escopo (E-002/E-003) (#586)",
+    "files": [
+     "src/hooks/__tests__/useAlertas.escopo.test.tsx",
+     "src/hooks/expert-actions/__tests__/financial-actions.aprovacao.test.ts",
+     "src/hooks/expert-actions/financial-actions.ts",
+     "src/hooks/useAlertas.ts",
+     "src/hooks/useExpertActions.ts"
+    ]
+   },
    {
     "sha": "987c91a",
     "date": "2026-11-28",
@@ -257965,22 +258039,6 @@
      "supabase/migrations/20261124095000_restaura_rls_update_auditoria_elisao.sql",
      "supabase/tests/sql/rls_multi_empresa.sql"
     ]
-   },
-   {
-    "sha": "de045cd",
-    "date": "2026-11-25",
-    "author": "adm01-debug",
-    "subject": "feat: sync do catalogo cClassTrib pela API de dados abertos da RFB (etapa 79) (#549)",
-    "files": [
-     "SECURITY_RULES.md",
-     "docs/receitafederal/DADOS_ABERTOS_RFB.md",
-     "src/lib/__tests__/edge-functions.security.test.ts",
-     "supabase/config.toml",
-     "supabase/functions/sync-catalogo-cclasstrib/__tests__/montar_test.ts",
-     "supabase/functions/sync-catalogo-cclasstrib/index.ts",
-     "supabase/functions/sync-catalogo-cclasstrib/montar.ts",
-     "supabase/migrations/20261124121000_cron_sync_catalogo_cclasstrib.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -257989,16 +258047,12 @@
     5
    ],
    [
-    "supabase/config.toml",
-    4
-   ],
-   [
     "docs/receitafederal/PLANO_CONFORMIDADE_RT_RECEITAFEDERAL_100_ETAPAS.md",
     4
    ],
    [
-    "docs/receitafederal/DADOS_ABERTOS_RFB.md",
-    4
+    "supabase/config.toml",
+    3
    ],
    [
     "supabase/functions/sync-catalogo-ncm-nbs/index.ts",
@@ -258018,6 +258072,10 @@
    ],
    [
     "src/lib/tributario/catalogos/cclasstrib.ts",
+    3
+   ],
+   [
+    "docs/receitafederal/DADOS_ABERTOS_RFB.md",
     3
    ],
    [
@@ -258061,7 +258119,7 @@
     2
    ],
    [
-    "supabase/functions/sync-catalogo-cclasstrib/index.ts",
+    "supabase/functions/sync-fundamentacao-legal/index.ts",
     2
    ]
   ]

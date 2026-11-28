@@ -2747,10 +2747,14 @@
    "hooks": [
     "useAlertas",
     "useAlertasNaoLidos",
+    "useAuth",
     "useBulkActions",
     "useCallback",
+    "useContext",
     "useCriarAlerta",
+    "useDefinirEmpresaPadrao",
     "useEffect",
+    "useEmpresaScope",
     "useId",
     "useMarcarAlertaComoLido",
     "useMarcarTodosAlertasComoLidos",
@@ -2763,25 +2767,34 @@
     "useSpring",
     "useState",
     "useToast",
-    "useTransform"
+    "useTransform",
+    "useUserEmpresas"
    ],
    "hooks_locais": [
     "useAlertas",
     "useAlertasNaoLidos",
+    "useAuth",
     "useBulkActions",
     "useCriarAlerta",
+    "useDefinirEmpresaPadrao",
+    "useEmpresaScope",
     "useMarcarAlertaComoLido",
     "useMarcarTodosAlertasComoLidos",
-    "useToast"
+    "useToast",
+    "useUserEmpresas"
    ],
    "tabelas": [
     "alertas",
     "contas_pagar",
     "contas_receber",
+    "empresas",
     "frontend_error_logs",
-    "frontend_performance_logs"
+    "frontend_performance_logs",
+    "user_empresas"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "registrar_auditoria_config"
+   ],
    "edges": [],
    "canais_realtime": [],
    "flags": [],
@@ -2790,7 +2803,7 @@
     "dialog",
     "progressbar"
    ],
-   "arquivos_puxados": 27
+   "arquivos_puxados": 30
   },
   {
    "protegida": true,

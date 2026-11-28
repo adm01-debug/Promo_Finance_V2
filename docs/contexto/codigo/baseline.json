@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "987c91ad103dc8d181eb9c7e027b10d0f8a5c1e0",
+  "commit": "c09fa7341e9cfcc6384d5bea1ba859490fa178f6",
   "branch": "main",
-  "data_commit": "2026-11-28T13:36:40-03:00",
+  "data_commit": "2026-11-28T14:03:44-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "c09fa73",
+    "data": "2026-11-28",
+    "assunto": "fix: alertas isolados por empresa e aprovação da IA exige UUID no escopo (E-002/E-003) (#586)"
+   },
    {
     "sha": "987c91a",
     "data": "2026-11-28",
@@ -126,14 +131,9 @@
     "sha": "729184f",
     "data": "2026-11-25",
     "assunto": "fix: migra react-day-picker para v10 (calendar + callers) (#544)"
-   },
-   {
-    "sha": "448f7ea",
-    "data": "2026-11-25",
-    "assunto": "fix: regenera baseline do Gate #26 com os objetos ja aplicados em producao (#557)"
    }
   ],
-  "arquivos_mudados_7d": 364,
+  "arquivos_mudados_7d": 369,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 79
+    "mudancas": 80
    },
    {
     "pasta": "src/lib/__tests__",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "package.json",
-    "mudancas": 28
+    "mudancas": 27
    },
    {
     "arquivo": "bun.lock",
-    "mudancas": 26
+    "mudancas": 25
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4154,
-  "arquivos_codigo": 2605,
-  "linhas_codigo": 470856,
+  "arquivos_total": 4155,
+  "arquivos_codigo": 2606,
+  "linhas_codigo": 471078,
   "rotas": 131,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 320,
   "migrations": 1091,
   "cron_jobs": 30,
-  "testes": 552,
+  "testes": 553,
   "workflows": 20,
   "scripts": 117,
   "docs_md": 232
@@ -651,8 +651,8 @@
    "linhas": 343
   },
   "src/hooks": {
-   "arquivos": 338,
-   "linhas": 50827
+   "arquivos": 339,
+   "linhas": 51049
   },
   "src/i18n.ts": {
    "arquivos": 1,
