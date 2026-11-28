@@ -14,8 +14,18 @@ import { PageLoading } from '@/components/ui/loading-skeleton';
 import { MotionConfig } from 'framer-motion';
 import { CommandPalette } from '@/components/command-palette/CommandPalette';
 import { StartupDiagnostic } from '@/components/common/StartupDiagnostic';
-import { VisualValidator } from '@/components/ui/ux-validator';
-import { VisualCorrectionOverlay } from '@/components/layout/VisualCorrectionOverlay';
+// Ferramentas visuais de debug: carregadas sob demanda e só com `?visualDebug`
+// (o ux-validator arrasta html2canvas para o chunk de entrada).
+const VisualValidator = lazy(() =>
+  import('@/components/ui/ux-validator').then((m) => ({ default: m.VisualValidator }))
+);
+const VisualCorrectionOverlay = lazy(() =>
+  import('@/components/layout/VisualCorrectionOverlay').then((m) => ({
+    default: m.VisualCorrectionOverlay,
+  }))
+);
+const visualDebugAtivo =
+  typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('visualDebug');
 import { TransitionProvider } from '@/components/layout/transitions';
 import { useSelectiveEmpresaInvalidation } from '@/hooks/useSelectiveEmpresaInvalidation';
 import { ModalHistoryManager } from '@/components/navigation/ModalHistoryManager';
@@ -50,8 +60,12 @@ function AppRoutes() {
         <NavigationTracker />
         <CommandPalette />
         <Toaster richColors closeButton position="top-right" />
-        {new URLSearchParams(window.location.search).has('visualDebug') && <VisualValidator />}
-        <VisualCorrectionOverlay />
+        {visualDebugAtivo && (
+          <Suspense fallback={null}>
+            <VisualValidator />
+            <VisualCorrectionOverlay />
+          </Suspense>
+        )}
         {/* Voltar-fecha-modal FORA do Suspense: a paleta de comandos
             (montada acima) pode abrir um dialog enquanto o chunk lazy
             carrega — o gerenciador precisa já estar montado. */}
