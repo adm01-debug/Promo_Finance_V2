@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 554,
+ "total": 555,
  "por_tipo": {
   "contrato": 6,
   "e2e": 36,
   "pytest": 31,
-  "unit": 474
+  "unit": 475
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 347
+   "arquivos": 348
   },
   {
    "padrao": "outro",
@@ -1550,6 +1550,16 @@
     "src/hooks/use-toast.ts"
    ],
    "casos": 8
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useAcordosParcelamento.criacao.test.tsx",
+   "tipo": "unit",
+   "linhas": 113,
+   "testa": [
+    "src/hooks/useAcordosParcelamento.ts",
+    "src/hooks/useAcordosParcelamento.types.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/hooks/__tests__/useAcordosParcelamento.harness.tsx",
@@ -5097,7 +5107,8 @@
   "src/hooks/savedFilterDedup.ts": 1,
   "src/hooks/savedFiltersValidation.ts": 1,
   "src/hooks/use-toast.ts": 1,
-  "src/hooks/useAcordosParcelamento.ts": 2,
+  "src/hooks/useAcordosParcelamento.ts": 3,
+  "src/hooks/useAcordosParcelamento.types.ts": 1,
   "src/hooks/useAlertas.ts": 1,
   "src/hooks/useAlertasPreditivos.ts": 1,
   "src/hooks/useAlertasTributarios.ts": 2,
@@ -5591,7 +5602,6 @@
    "src/hooks/use-mobile.tsx",
    "src/hooks/useAcoesRecomendadas.ts",
    "src/hooks/useAcordosParcelamento.helpers.ts",
-   "src/hooks/useAcordosParcelamento.types.ts",
    "src/hooks/useAnalisesCredito.ts",
    "src/hooks/useAnomaliaAuditHistory.ts",
    "src/hooks/useAnomaliaDetalhe.ts",

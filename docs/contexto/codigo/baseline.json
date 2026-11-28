@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0a94bed259f1755a8f198c6174277ea7d69ac0ae",
+  "commit": "51c04e22d3d4cc4a04134b474439c461facd0d39",
   "branch": "main",
-  "data_commit": "2026-11-28T14:23:28-03:00",
+  "data_commit": "2026-11-28T14:23:34-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "51c04e2",
+    "data": "2026-11-28",
+    "assunto": "fix: parcelas do acordo no dia certo e em centavos inteiros (E-017/E-018) (#585)"
+   },
    {
     "sha": "0a94bed",
     "data": "2026-11-28",
@@ -126,14 +131,9 @@
     "sha": "26cb299",
     "data": "2026-11-25",
     "assunto": "feat: sync diario dos catalogos de NCM e NBS (etapa 80) (#561)"
-   },
-   {
-    "sha": "b449a65",
-    "data": "2026-11-25",
-    "assunto": "fix: remove import wildcard de lucide-react no chunk de Categorias (#559)"
    }
   ],
-  "arquivos_mudados_7d": 371,
+  "arquivos_mudados_7d": 373,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 80
+    "mudancas": 81
    },
    {
     "pasta": "src/lib/__tests__",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4156,
-  "arquivos_codigo": 2607,
-  "linhas_codigo": 471189,
+  "arquivos_total": 4157,
+  "arquivos_codigo": 2608,
+  "linhas_codigo": 471310,
   "rotas": 131,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 320,
   "migrations": 1091,
   "cron_jobs": 30,
-  "testes": 554,
+  "testes": 555,
   "workflows": 20,
   "scripts": 117,
   "docs_md": 232
@@ -651,8 +651,8 @@
    "linhas": 343
   },
   "src/hooks": {
-   "arquivos": 339,
-   "linhas": 51049
+   "arquivos": 340,
+   "linhas": 51170
   },
   "src/i18n.ts": {
    "arquivos": 1,

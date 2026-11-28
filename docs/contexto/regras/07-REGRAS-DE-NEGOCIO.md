@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0a94bed259` · branch `main` · 2026-11-28 17:26 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `51c04e22d3` · branch `main` · 2026-11-28 17:32 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5326,7 +5326,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261101120500_rls_elisao_catalogo.sql` |
 | `admin_global` | `supabase/migrations/20261101120500_rls_elisao_catalogo.sql` |
 
-## K. Testes como especificação (4360 testes em 384 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4364 testes em 385 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5630,7 +5630,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/components/tributario/historico/__tests__/faturamento-grava-impostos.test.tsx` | 4 | FaturamentoTab — imposto do mês · tem campo de imposto no formulário e na tabela · manda valor_impostos no payload do upsert · não bloqueia o salvamento quando o imposto fica zero |
 | `src/components/ui/__tests__/calendar.test.tsx` | 4 | Calendar (react-day-picker v10 mapping) · renderiza grid, cabecalho de semana e navegacao · aplica aria-selected e as classes de estado na celula do dia · mantem range middle/end com classes proprias |
 | `src/hooks/__tests__/kpis-comparativo-anterior.test.ts` | 4 | KPIs não fabricam o período anterior · a receber: os  · a receber: mês anterior sem recebimento vale 0, não 95% do mês atual · a pagar: mês anterior sem pagamento vale 0, não 95% do mês atual |
-| … +84 linhas — lista completa em `context.json` | | |
+| … +85 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6053,6 +6053,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | mínimo permitido (1), espelhando o trigger do banco. | `src/hooks/savedFilterDedup.ts` |
 | * Decide se o cliente deve despachar agora os itens acumulados de uma | `src/hooks/savedFilterDispatchSchedule.ts` |
 | 1. Garantir que apenas papéis pertencentes ao enum global da aplicação | `src/hooks/savedFiltersValidation.ts` |
+| o vencimento e todas as parcelas saíam um dia antes. | `src/hooks/useAcordosParcelamento.ts` |
 | já líquido de desconto e com juros). Conta que já recebeu cota | `src/hooks/useAcordosParcelamento.ts` |
 | sobrar ALÉM de toda capacidade (acordo com juros acima do | `src/hooks/useAcordosParcelamento.ts` |
 | maior que valor é receita real (juros) e a convenção | `src/hooks/useAcordosParcelamento.ts` |
@@ -6224,5 +6225,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Pega apenas os eventos mais recentes (últimas 2 horas) | `src/lib/sefaz-rejection-monitor.ts` |
 | Mantém apenas os últimos 50 alertas | `src/lib/sefaz-rejection-monitor.ts` |
 | * Empacotamento e validação de bundles de exportação de filtros compartilhados. | `src/lib/sharedFiltersExport.ts` |
-| - Inclui o `exportedFromEmpresaId` apenas como metadado de origem; a empresa | `src/lib/sharedFiltersExport.ts` |
-| … +574 linhas — lista completa em `context.json` | |
+| … +575 linhas — lista completa em `context.json` | |
