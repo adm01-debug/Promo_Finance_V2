@@ -110,7 +110,7 @@ serve(
         }
 
         const _raw = await req.json();
-        const _v = await validateContract(_OFSchema, _raw);
+        const _v = await validateContract(_OFSchema, _raw, req);
         if (!_v.success) return _v.response;
         const { action, params } = _v.data as unknown as OpenFinanceRequest;
 

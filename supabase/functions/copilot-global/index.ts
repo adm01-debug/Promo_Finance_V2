@@ -210,7 +210,7 @@ Deno.serve(
         if (!rl.allowed) return rateLimitResponse(rl, corsHeaders);
 
         const rawBody = await req.json().catch(() => ({}));
-        const validation = await validateContract(CopilotGlobalBodySchema, rawBody);
+        const validation = await validateContract(CopilotGlobalBodySchema, rawBody, req);
         if (!validation.success) return validation.response;
         const body = validation.data;
         const contexto = String(body.contexto_pagina ?? 'financeiro');

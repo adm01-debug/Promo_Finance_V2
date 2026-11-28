@@ -41,7 +41,7 @@ serve(
         );
 
         const rawBody = await req.json().catch(() => ({}));
-        const validation = await validateContract(AcoesRecomendadasBodySchema, rawBody);
+        const validation = await validateContract(AcoesRecomendadasBodySchema, rawBody, req);
         if (!validation.success) return validation.response;
         const empresaIdFilter: string | undefined = validation.data.empresa_id;
 

@@ -203,7 +203,7 @@ export function createHandler(deps?: Partial<Dependencias>) {
     if (req.method !== 'POST') return json(405, { error: 'method_not_allowed' });
 
     const _raw = await req.json().catch(() => ({}));
-    const _v = await validateContract(CorpoSchema, _raw);
+    const _v = await validateContract(CorpoSchema, _raw, req);
     if (!_v.success) return _v.response;
     const corpo = _v.data;
 

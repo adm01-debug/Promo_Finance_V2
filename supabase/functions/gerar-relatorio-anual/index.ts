@@ -52,7 +52,7 @@ Deno.serve(
       const chamadaInterna = guard.dados.origem === 'interna';
 
       const rawBody = await req.json().catch(() => ({}));
-      const validation = await validateContract(RelatorioAnualBodySchema, rawBody);
+      const validation = await validateContract(RelatorioAnualBodySchema, rawBody, req);
       if (!validation.success) return validation.response;
       const body: ReqBody = validation.data;
 

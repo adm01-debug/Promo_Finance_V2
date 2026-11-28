@@ -92,7 +92,7 @@ Deno.serve(
       }
 
       const rawBody = await req.json().catch(() => ({}));
-      const validation = await validateContract(CopilotTributarioBodySchema, rawBody);
+      const validation = await validateContract(CopilotTributarioBodySchema, rawBody, req);
       if (!validation.success) return validation.response;
       const messages = validation.data.messages;
       const empresaId = validation.data.empresa_id;

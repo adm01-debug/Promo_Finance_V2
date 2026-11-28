@@ -44,7 +44,7 @@ Deno.serve(
 
     try {
       const _raw = await req.json().catch(() => ({}));
-      const _v = await validateContract(_TokenSchema, _raw);
+      const _v = await validateContract(_TokenSchema, _raw, req);
       if (!_v.success) return _v.response;
       const { token } = _v.data;
       if (!token || typeof token !== 'string') {

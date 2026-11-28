@@ -42,7 +42,7 @@ export const handler = async (req: Request): Promise<Response> => {
     }
 
     const rawBody = await req.json().catch(() => ({}));
-    const validation = await validateContract(InsightsRelatorioBodySchema, rawBody);
+    const validation = await validateContract(InsightsRelatorioBodySchema, rawBody, req);
     if (!validation.success) return validation.response;
     const { dados, contexto } = validation.data;
     const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');

@@ -76,7 +76,7 @@ serve(
         // Invokes sem body (ex.: botão "Detectar" sem payload) lançariam
         // SyntaxError no req.json() — parse defensivo.
         const json = await req.json().catch(() => ({}));
-        const validation = await validateContract(AnomaliaRunInputSchema, json);
+        const validation = await validateContract(AnomaliaRunInputSchema, json, req);
         if (!validation.success) return validation.response;
         body = validation.data;
       }

@@ -27,7 +27,7 @@ serve(
       );
 
       const rawBody = await req.json().catch(() => ({}));
-      const validation = await validateContract(WhatsappAnalyzerBodySchema, rawBody);
+      const validation = await validateContract(WhatsappAnalyzerBodySchema, rawBody, req);
       if (!validation.success) return validation.response;
       const { id, mensagem } = validation.data.record;
 

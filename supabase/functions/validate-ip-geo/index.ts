@@ -94,7 +94,7 @@ Deno.serve(
     let body: { email?: string } = {};
     try {
       const _raw = await req.json();
-      const _v = await validateContract(_IpGeoSchema, _raw);
+      const _v = await validateContract(_IpGeoSchema, _raw, req);
       if (!_v.success) return _v.response;
       body = _v.data as { email?: string };
     } catch {
