@@ -23,14 +23,17 @@ interface ProtectedRouteProps {
 }
 
 export function ProtectedRoute({ children, requiredRoles }: ProtectedRouteProps) {
-  const { user, role, roleAtual, isLoading, hasRole } = useAuth();
+  const { user, role, roleAtual, isRoleLoading, hasRole } = useAuth();
   // hasRole() checks the empresa-scoped role first, falling back to the
   // global role. Mirror that here so the access-denied card shows the same
   // role the gate actually evaluated, not just the global one.
   const effectiveRole = roleAtual ?? role;
   const { goBack } = useSmartBack('button');
 
-  if (isLoading) {
+  // Espera o papel chegar junto com a sessão. Antes só `isLoading` era
+  // checado, e ele virava false assim que o usuário existia: a rota negava o
+  // acesso e o cartão "Acesso restrito" piscava antes do papel carregar.
+  if (isRoleLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="flex flex-col items-center gap-4">

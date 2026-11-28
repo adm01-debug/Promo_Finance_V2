@@ -103,7 +103,7 @@ export function financeiroRoutes() {
       <Route
         path="/aprovacoes"
         element={
-          <ProtectedRoute>
+          <ProtectedRoute requiredRoles={['admin', 'financeiro']}>
             <Aprovacoes />
           </ProtectedRoute>
         }
@@ -119,7 +119,7 @@ export function financeiroRoutes() {
       <Route
         path="/pagamentos-recorrentes"
         element={
-          <ProtectedRoute>
+          <ProtectedRoute requiredRoles={['admin', 'financeiro']}>
             <MainLayout>
               <PagamentosRecorrentes />
             </MainLayout>
@@ -129,7 +129,7 @@ export function financeiroRoutes() {
       <Route
         path="/asaas"
         element={
-          <ProtectedRoute>
+          <ProtectedRoute requiredRoles={['admin', 'financeiro']}>
             <Asaas />
           </ProtectedRoute>
         }
@@ -137,7 +137,7 @@ export function financeiroRoutes() {
       <Route
         path="/bling"
         element={
-          <ProtectedRoute>
+          <ProtectedRoute requiredRoles={['admin', 'financeiro']}>
             <BlingPage />
           </ProtectedRoute>
         }
@@ -145,7 +145,7 @@ export function financeiroRoutes() {
       <Route
         path="/tesouraria"
         element={
-          <ProtectedRoute>
+          <ProtectedRoute requiredRoles={['admin', 'financeiro']}>
             <Tesouraria />
           </ProtectedRoute>
         }

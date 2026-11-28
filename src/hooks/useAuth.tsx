@@ -23,6 +23,13 @@ export interface AuthContextType {
   /** Empresa atualmente ativa (sincronizada com getCurrentEmpresaId) */
   currentEmpresaId: string | null;
   isLoading: boolean;
+  /**
+   * true enquanto o papel ainda está sendo buscado. `isLoading` fica false
+   * assim que a sessão é conhecida, então um gate que só olha `isLoading`
+   * nega o acesso antes de o papel chegar (o "Acesso restrito" que piscava
+   * em deep-link de rota administrativa).
+   */
+  isRoleLoading: boolean;
   isAdmin: boolean;
   isFinanceiro: boolean;
   isOperacional: boolean;
