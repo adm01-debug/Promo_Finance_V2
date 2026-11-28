@@ -49,11 +49,10 @@ function corpoDoRamo(source: string, apos: number): string {
  * Agora a detecção é pelo RAMO, não pela forma da resposta, então qualquer
  * jeito de montar a resposta é coberto — inclusive os que ainda não existem.
  *
- * `createErrorResponse(<validador>.error, 400, ...)` NÃO conta como violação:
- * o helper intercepta mensagens com `Contract Violation` — que é exatamente o
- * que `validatePayload` emite — e delega para `createValidationErrorResponse`,
- * devolvendo 422 e ignorando o argumento de status. Nessas 25 chamadas o `400`
- * é literal morto: enganoso de ler, correto no fio.
+ * Histórico: até o E-156 havia 26 chamadas `createErrorResponse(<validador>.error,
+ * 400, ...)` (o `400` era literal morto — o helper devolvia 422) e mais 17
+ * endpoints respondendo 400 à mão. Todas agora usam `<validador>.response`, que
+ * vem de `erros.validacao` em `_shared/http-errors.ts`.
  */
 const DIVIDA_400_CONHECIDA: readonly string[] = [];
 
