@@ -3,6 +3,12 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { logger } from '@/lib/logger';
+import { useEmpresaScope } from '@/contexts/useEmpresaScope';
+
+/** Mesma query-key de `usePrefetchRoutes` — não alterar sem atualizar o prefetch. */
+const ALERTAS_KEY = ['alertas'] as const;
+const ALERTAS_NAO_LIDOS_KEY = ['alertas-nao-lidos-count'] as const;
+const LIMITE_ALERTAS = 50;
 
 export type PrioridadeAlerta = 'baixa' | 'media' | 'alta' | 'critica';
 
@@ -20,11 +26,16 @@ export interface Alerta {
   created_at: string;
 }
 
-export async function buscarAlertas(): Promise<Alerta[]> {
-  const { data, error } = await supabase
+export async function buscarAlertas(empresaId?: string | null): Promise<Alerta[]> {
+  let query = supabase
     .from('alertas')
     .select('*')
-    .order('created_at', { ascending: false });
+    .order('created_at', { ascending: false })
+    .limit(LIMITE_ALERTAS);
+
+  if (empresaId) query = query.eq('empresa_id', empresaId);
+
+  const { data, error } = await query;
 
   if (error) throw error;
 
@@ -44,17 +55,31 @@ export async function buscarAlertas(): Promise<Alerta[]> {
 }
 
 export function useAlertas() {
-  return useQuery({ queryKey: ['alertas'], queryFn: buscarAlertas });
+  const { currentEmpresaId } = useEmpresaScope();
+
+  return useQuery({
+    // A chave mantém o formato histórico (`['alertas']`) para o prefetch de
+    // rota continuar casando; o escopo entra nela para não vazar cache entre
+    // empresas.
+    queryKey: [...ALERTAS_KEY, currentEmpresaId ?? 'sem-empresa'],
+    queryFn: () => buscarAlertas(currentEmpresaId),
+  });
 }
 
 export function useAlertasNaoLidos() {
+  const { currentEmpresaId } = useEmpresaScope();
+
   return useQuery({
-    queryKey: ['alertas-nao-lidos-count'],
+    queryKey: [...ALERTAS_NAO_LIDOS_KEY, currentEmpresaId ?? 'sem-empresa'],
     queryFn: async (): Promise<number> => {
-      const { count, error } = await supabase
+      let query = supabase
         .from('alertas')
         .select('*', { count: 'exact', head: true })
         .eq('lido', false);
+
+      if (currentEmpresaId) query = query.eq('empresa_id', currentEmpresaId);
+
+      const { count, error } = await query;
 
       if (error) throw error;
       return count || 0;
@@ -72,8 +97,8 @@ export function useMarcarAlertaComoLido() {
       if (error) throw error;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['alertas'] });
-      queryClient.invalidateQueries({ queryKey: ['alertas-nao-lidos-count'] });
+      queryClient.invalidateQueries({ queryKey: ALERTAS_KEY });
+      queryClient.invalidateQueries({ queryKey: ALERTAS_NAO_LIDOS_KEY });
     },
     onError: (error) => {
       logger.error('[useAlertas] Erro ao marcar alerta como lido:', error);
@@ -84,16 +109,23 @@ export function useMarcarAlertaComoLido() {
 
 export function useMarcarTodosAlertasComoLidos() {
   const queryClient = useQueryClient();
+  const { currentEmpresaId } = useEmpresaScope();
 
   return useMutation({
     mutationFn: async () => {
-      const { error } = await supabase.from('alertas').update({ lido: true }).eq('lido', false);
+      if (!currentEmpresaId) throw new Error('Nenhuma empresa selecionada');
+
+      const { error } = await supabase
+        .from('alertas')
+        .update({ lido: true })
+        .eq('lido', false)
+        .eq('empresa_id', currentEmpresaId);
 
       if (error) throw error;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['alertas'] });
-      queryClient.invalidateQueries({ queryKey: ['alertas-nao-lidos-count'] });
+      queryClient.invalidateQueries({ queryKey: ALERTAS_KEY });
+      queryClient.invalidateQueries({ queryKey: ALERTAS_NAO_LIDOS_KEY });
       toast.success('Todos alertas marcados como lidos');
     },
     onError: (error) => {
@@ -105,6 +137,7 @@ export function useMarcarTodosAlertasComoLidos() {
 
 export function useCriarAlerta() {
   const queryClient = useQueryClient();
+  const { currentEmpresaId } = useEmpresaScope();
 
   return useMutation({
     mutationFn: async (alerta: {
@@ -130,6 +163,7 @@ export function useCriarAlerta() {
           entidade_tipo: alerta.entidade_tipo,
           entidade_id: alerta.entidade_id,
           acao_url: alerta.acao_url,
+          empresa_id: currentEmpresaId,
           user_id: user?.id,
         })
         .select()
@@ -139,8 +173,8 @@ export function useCriarAlerta() {
       return data;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['alertas'] });
-      queryClient.invalidateQueries({ queryKey: ['alertas-nao-lidos-count'] });
+      queryClient.invalidateQueries({ queryKey: ALERTAS_KEY });
+      queryClient.invalidateQueries({ queryKey: ALERTAS_NAO_LIDOS_KEY });
     },
     onError: (error) => {
       logger.error('[useAlertas] Erro ao criar alerta:', error);

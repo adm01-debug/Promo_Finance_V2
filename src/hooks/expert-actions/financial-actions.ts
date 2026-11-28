@@ -53,20 +53,40 @@ export async function listarAprovacoes(): Promise<ActionResult> {
   return { success: true, message: `**${data.length} aprovações pendentes:**\n\n${lista}`, data };
 }
 
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/**
+ * Aprova a solicitação e sua conta a pagar na mesma transação.
+ *
+ * O id precisa ser o UUID completo: com prefixo parcial (`ilike`) um id vazio
+ * ou ambíguo casava com qualquer solicitação pendente e a IA aprovava a
+ * errada. Quando `empresaId` é informado, a conta a pagar da solicitação
+ * precisa ser dessa empresa — o mesmo recorte que o usuário está vendo.
+ */
 export async function aprovarPagamento(
   id: string,
-  queryClient: ReturnType<typeof useQueryClient>
+  queryClient: ReturnType<typeof useQueryClient>,
+  empresaId?: string | null
 ): Promise<ActionResult> {
+  if (!UUID_RE.test(id)) {
+    return { success: false, message: 'Solicitação inválida: informe o ID completo.' };
+  }
+
   const {
     data: { user },
   } = await supabase.auth.getUser();
 
-  const { data: solicitacao, error: findError } = await supabase
+  let busca = supabase
     .from('solicitacoes_aprovacao')
     .select('*, contas_pagar(*)')
-    .or(`id.ilike.${id}%,id.eq.${id}`)
-    .eq('status', 'pendente')
-    .maybeSingle();
+    .eq('id', id)
+    .eq('status', 'pendente');
+
+  // `solicitacoes_aprovacao` não tem `empresa_id`; o tenant da solicitação é o
+  // da conta a pagar vinculada.
+  if (empresaId) busca = busca.eq('contas_pagar.empresa_id', empresaId);
+
+  const { data: solicitacao, error: findError } = await busca.maybeSingle();
 
   if (findError || !solicitacao) {
     return { success: false, message: `Solicitação ${id} não encontrada ou já processada` };
