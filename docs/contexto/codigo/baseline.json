@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "42a12620536bbd871dd5c7fa44cb9a4a18756963",
+  "commit": "987c91ad103dc8d181eb9c7e027b10d0f8a5c1e0",
   "branch": "main",
-  "data_commit": "2026-11-27T14:42:13-03:00",
+  "data_commit": "2026-11-28T13:36:40-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "987c91a",
+    "data": "2026-11-28",
+    "assunto": "infra: prod-migrate exige SUPABASE_DB_PASSWORD antes do apply (#583)"
+   },
    {
     "sha": "42a1262",
     "data": "2026-11-27",
@@ -126,14 +131,9 @@
     "sha": "448f7ea",
     "data": "2026-11-25",
     "assunto": "fix: regenera baseline do Gate #26 com os objetos ja aplicados em producao (#557)"
-   },
-   {
-    "sha": "d32f10e",
-    "data": "2026-11-25",
-    "assunto": "fix: remove BOM UTF-8 de 4 migrations que impediam o apply em producao (#556)"
    }
   ],
-  "arquivos_mudados_7d": 385,
+  "arquivos_mudados_7d": 364,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "package.json",
-    "mudancas": 29
+    "mudancas": 28
    },
    {
     "arquivo": "bun.lock",
-    "mudancas": 27
+    "mudancas": 26
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -258,6 +258,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": ".github/workflows/prod-migrate.yml",
+    "mudancas": 6
+   },
+   {
     "arquivo": "docs/prod-readiness.md",
     "mudancas": 6
    },
@@ -272,10 +276,6 @@
    {
     "arquivo": "supabase/functions/asaas-proxy/index.ts",
     "mudancas": 6
-   },
-   {
-    "arquivo": ".github/workflows/prod-migrate.yml",
-    "mudancas": 5
    },
    {
     "arquivo": "docs/agentes/auditoria-branches-2026-11-17.md",
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4153,
+  "arquivos_total": 4154,
   "arquivos_codigo": 2605,
   "linhas_codigo": 470856,
   "rotas": 131,
