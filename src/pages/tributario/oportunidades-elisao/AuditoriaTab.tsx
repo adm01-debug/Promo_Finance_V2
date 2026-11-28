@@ -115,7 +115,8 @@ export function AuditoriaTab({
                   </span>
                   <span className="font-semibold">
                     {((c.nota?.dados_extraidos as Record<string, unknown> | undefined)?.cst as
-                      string | undefined) || 'N/D'}
+                      | string
+                      | undefined) || 'N/D'}
                   </span>
                 </div>
                 <div>
