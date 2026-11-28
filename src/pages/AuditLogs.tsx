@@ -2,7 +2,6 @@ import { useState, useMemo, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { format, subDays, startOfDay, endOfDay, differenceInMinutes } from 'date-fns';
 import { exportToCSV, exportToPDF, exportToJSON, ExportColumn } from '@/lib/export-utils';
 import { formatDate } from '@/lib/formatters';
@@ -332,39 +331,37 @@ export default function AuditLogs() {
   }, [filtersController.values, filtersController.isHydrated]);
 
   return (
-    <MainLayout>
-      <AuditLogsFiltros
-        stats={stats}
-        searchTerm={searchTerm}
-        setSearchTerm={setSearchTerm}
-        actionFilter={actionFilter}
-        setActionFilter={setActionFilter}
-        tableFilter={tableFilter}
-        setTableFilter={setTableFilter}
-        uniqueTables={uniqueTables}
-        userFilter={userFilter}
-        setUserFilter={setUserFilter}
-        uniqueUsers={uniqueUsers}
-        dateRange={dateRange}
-        setDateRange={setDateRange}
-        isSsoProfileSyncScope={isSsoProfileSyncScope}
-        providerFilter={providerFilter}
-        setProviderFilter={setProviderFilter}
-        uniqueSsoProviders={uniqueSsoProviders}
-        ssoFieldFilter={ssoFieldFilter}
-        setSsoFieldFilter={setSsoFieldFilter}
-        filtersController={filtersController}
-        securityAlerts={securityAlerts}
-        setDismissedAlerts={setDismissedAlerts}
-        filteredLogs={filteredLogs}
-        handleExportCSV={handleExportCSV}
-        handleExportJSON={handleExportJSON}
-        handleExportJSONFull={handleExportJSONFull}
-        isExportingFull={isExportingFull}
-        handleExportPDF={handleExportPDF}
-        refetch={refetch}
-        isLoading={isLoading}
-      />
-    </MainLayout>
+    <AuditLogsFiltros
+      stats={stats}
+      searchTerm={searchTerm}
+      setSearchTerm={setSearchTerm}
+      actionFilter={actionFilter}
+      setActionFilter={setActionFilter}
+      tableFilter={tableFilter}
+      setTableFilter={setTableFilter}
+      uniqueTables={uniqueTables}
+      userFilter={userFilter}
+      setUserFilter={setUserFilter}
+      uniqueUsers={uniqueUsers}
+      dateRange={dateRange}
+      setDateRange={setDateRange}
+      isSsoProfileSyncScope={isSsoProfileSyncScope}
+      providerFilter={providerFilter}
+      setProviderFilter={setProviderFilter}
+      uniqueSsoProviders={uniqueSsoProviders}
+      ssoFieldFilter={ssoFieldFilter}
+      setSsoFieldFilter={setSsoFieldFilter}
+      filtersController={filtersController}
+      securityAlerts={securityAlerts}
+      setDismissedAlerts={setDismissedAlerts}
+      filteredLogs={filteredLogs}
+      handleExportCSV={handleExportCSV}
+      handleExportJSON={handleExportJSON}
+      handleExportJSONFull={handleExportJSONFull}
+      isExportingFull={isExportingFull}
+      handleExportPDF={handleExportPDF}
+      refetch={refetch}
+      isLoading={isLoading}
+    />
   );
 }

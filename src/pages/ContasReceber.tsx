@@ -12,7 +12,6 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ExportMenu } from '@/components/ui/export-menu';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { useContasReceberLogic } from '@/hooks/useContasReceberLogic';
 import { useHighlightFromUrl } from '@/hooks/useHighlightFromUrl';
 import { contasReceberColumns } from '@/lib/export-utils';
@@ -221,98 +220,96 @@ export default function ContasReceber() {
   );
 
   return (
-    <MainLayout>
-      <div className="relative min-h-screen">
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-[-10%] left-[-5%] w-[50%] h-[50%] rounded-full bg-primary/5 blur-[120px] animate-pulse" />
-          <div
-            className="absolute bottom-[20%] right-[-10%] w-[40%] h-[40%] rounded-full bg-blue-500/5 blur-[100px] animate-pulse"
-            style={{ animationDelay: '2s' }}
-          />
-          <div
-            className="absolute top-[30%] right-[10%] w-[35%] h-[35%] rounded-full bg-purple-500/5 blur-[120px] animate-pulse"
-            style={{ animationDelay: '4s' }}
-          />
-        </div>
-
-        <ContasReceberConteudo
-          headerActions={headerActions}
-          kpis={kpis}
-          handleKpiClick={handleKpiClick}
-          filterType={filterType}
-          handleFilterChange={handleFilterChange}
-          searchTerm={searchTerm}
-          handleSearchChange={handleSearchChange}
-          statusFilter={statusFilter}
-          handleStatusChange={handleStatusChange}
-          centroCustoFilter={centroCustoFilter}
-          handleCentroCustoChange={handleCentroCustoChange}
-          centrosCusto={centrosCusto}
-          empresaFilter={empresaFilter}
-          handleEmpresaChange={handleEmpresaChange}
-          empresas={empresas}
-          formaFilter={formaFilter}
-          handleFormaChange={handleFormaChange}
-          contaBancariaFilter={contaBancariaFilter}
-          handleContaBancariaChange={handleContaBancariaChange}
-          contasBancarias={contasBancarias}
-          advancedFilters={advancedFilters}
-          setAdvancedFilters={setAdvancedFilters}
-          viewMode={viewMode}
-          sortedContas={sortedContas}
-          handleViewConta={handleViewConta}
-          isLoading={isLoading}
-          pageSize={pageSize}
-          currentPage={currentPage}
-          totalPages={totalPages}
-          totalCount={totalCount}
-          setCurrentPage={setCurrentPage}
-          handlePageSizeChange={handlePageSizeChange}
-          isAllSelected={isAllSelected}
-          selectAll={selectAll}
-          sortKey={sortKey}
-          sortDirection={sortDirection}
-          handleSort={handleSort}
-          colCount={colCount}
-          contas={contas}
-          setFormOpen={setFormOpen}
-          isSelected={isSelected}
-          toggleSelect={toggleSelect}
-          setEditingConta={setEditingConta}
-          handleOpenDeleteDialog={handleOpenDeleteDialog}
-          setSelectedConta={setSelectedConta}
-          setRecebimentoDialogOpen={setRecebimentoDialogOpen}
-          handleEnviarCobranca={handleEnviarCobranca}
-          handleAplicarDesconto={handleAplicarDesconto}
-          formOpen={formOpen}
-          editingConta={editingConta}
-          selectedConta={selectedConta}
-          recebimentoDialogOpen={recebimentoDialogOpen}
-          detailConta={detailConta}
-          detailDrawerOpen={detailDrawerOpen}
-          setDetailDrawerOpen={setDetailDrawerOpen}
-          cobrancaConta={cobrancaConta}
-          cobrancaDialogOpen={cobrancaDialogOpen}
-          setCobrancaDialogOpen={setCobrancaDialogOpen}
-          descontoConta={descontoConta}
-          descontoDialogOpen={descontoDialogOpen}
-          setDescontoDialogOpen={setDescontoDialogOpen}
-          deleteDialogOpen={deleteDialogOpen}
-          setDeleteDialogOpen={setDeleteDialogOpen}
-          deletingConta={deletingConta}
-          isDeleting={isDeleting}
-          handleDeleteConta={handleDeleteConta}
-          baixaDialogOpen={baixaDialogOpen}
-          setBaixaDialogOpen={setBaixaDialogOpen}
-          webhookDialogOpen={webhookDialogOpen}
-          setWebhookDialogOpen={setWebhookDialogOpen}
-          selectedCount={selectedCount}
-          isProcessing={isProcessing}
-          progress={progress}
-          bulkActions={bulkActions}
-          clearSelection={clearSelection}
+    <div className="relative min-h-screen">
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-[-10%] left-[-5%] w-[50%] h-[50%] rounded-full bg-primary/5 blur-[120px] animate-pulse" />
+        <div
+          className="absolute bottom-[20%] right-[-10%] w-[40%] h-[40%] rounded-full bg-blue-500/5 blur-[100px] animate-pulse"
+          style={{ animationDelay: '2s' }}
+        />
+        <div
+          className="absolute top-[30%] right-[10%] w-[35%] h-[35%] rounded-full bg-purple-500/5 blur-[120px] animate-pulse"
+          style={{ animationDelay: '4s' }}
         />
       </div>
-    </MainLayout>
+
+      <ContasReceberConteudo
+        headerActions={headerActions}
+        kpis={kpis}
+        handleKpiClick={handleKpiClick}
+        filterType={filterType}
+        handleFilterChange={handleFilterChange}
+        searchTerm={searchTerm}
+        handleSearchChange={handleSearchChange}
+        statusFilter={statusFilter}
+        handleStatusChange={handleStatusChange}
+        centroCustoFilter={centroCustoFilter}
+        handleCentroCustoChange={handleCentroCustoChange}
+        centrosCusto={centrosCusto}
+        empresaFilter={empresaFilter}
+        handleEmpresaChange={handleEmpresaChange}
+        empresas={empresas}
+        formaFilter={formaFilter}
+        handleFormaChange={handleFormaChange}
+        contaBancariaFilter={contaBancariaFilter}
+        handleContaBancariaChange={handleContaBancariaChange}
+        contasBancarias={contasBancarias}
+        advancedFilters={advancedFilters}
+        setAdvancedFilters={setAdvancedFilters}
+        viewMode={viewMode}
+        sortedContas={sortedContas}
+        handleViewConta={handleViewConta}
+        isLoading={isLoading}
+        pageSize={pageSize}
+        currentPage={currentPage}
+        totalPages={totalPages}
+        totalCount={totalCount}
+        setCurrentPage={setCurrentPage}
+        handlePageSizeChange={handlePageSizeChange}
+        isAllSelected={isAllSelected}
+        selectAll={selectAll}
+        sortKey={sortKey}
+        sortDirection={sortDirection}
+        handleSort={handleSort}
+        colCount={colCount}
+        contas={contas}
+        setFormOpen={setFormOpen}
+        isSelected={isSelected}
+        toggleSelect={toggleSelect}
+        setEditingConta={setEditingConta}
+        handleOpenDeleteDialog={handleOpenDeleteDialog}
+        setSelectedConta={setSelectedConta}
+        setRecebimentoDialogOpen={setRecebimentoDialogOpen}
+        handleEnviarCobranca={handleEnviarCobranca}
+        handleAplicarDesconto={handleAplicarDesconto}
+        formOpen={formOpen}
+        editingConta={editingConta}
+        selectedConta={selectedConta}
+        recebimentoDialogOpen={recebimentoDialogOpen}
+        detailConta={detailConta}
+        detailDrawerOpen={detailDrawerOpen}
+        setDetailDrawerOpen={setDetailDrawerOpen}
+        cobrancaConta={cobrancaConta}
+        cobrancaDialogOpen={cobrancaDialogOpen}
+        setCobrancaDialogOpen={setCobrancaDialogOpen}
+        descontoConta={descontoConta}
+        descontoDialogOpen={descontoDialogOpen}
+        setDescontoDialogOpen={setDescontoDialogOpen}
+        deleteDialogOpen={deleteDialogOpen}
+        setDeleteDialogOpen={setDeleteDialogOpen}
+        deletingConta={deletingConta}
+        isDeleting={isDeleting}
+        handleDeleteConta={handleDeleteConta}
+        baixaDialogOpen={baixaDialogOpen}
+        setBaixaDialogOpen={setBaixaDialogOpen}
+        webhookDialogOpen={webhookDialogOpen}
+        setWebhookDialogOpen={setWebhookDialogOpen}
+        selectedCount={selectedCount}
+        isProcessing={isProcessing}
+        progress={progress}
+        bulkActions={bulkActions}
+        clearSelection={clearSelection}
+      />
+    </div>
   );
 }

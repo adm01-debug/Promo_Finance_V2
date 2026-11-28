@@ -1,4 +1,3 @@
-import { MainLayout } from '@/components/layout/MainLayout';
 import { useMemo, useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -45,11 +44,7 @@ function severityBadge(sev: string) {
 }
 
 export default function AdminErrosFrontend() {
-  return (
-    <MainLayout>
-      <AdminErrosFrontendConteudo />
-    </MainLayout>
-  );
+  return <AdminErrosFrontendConteudo />;
 }
 
 function AdminErrosFrontendConteudo() {

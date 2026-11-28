@@ -1,6 +1,5 @@
 import { useState, useMemo, useEffect } from 'react';
 import { useAuth } from '@/hooks/useAuth';
-import { MainLayout } from '@/components/layout/MainLayout';
 import {
   useEmpresas,
   useContasPagar,
@@ -365,36 +364,34 @@ export default function BI() {
   }, [drillDownItem, filteredReceber, filteredPagar]);
 
   return (
-    <MainLayout>
-      <BIFuturista
-        futuristicMode={futuristicMode}
-        empresaId={empresaId}
-        empresas={empresas}
-        setFuturisticMode={setFuturisticMode}
-        setEmpresaId={setEmpresaId}
-        filters={filters}
-        setFilters={setFilters}
-        centrosCusto={centrosCusto}
-        contasBancarias={contasBancarias}
-        usarPeriodoCustom={usarPeriodoCustom}
-        periodo={periodo}
-        setUsarPeriodoCustom={setUsarPeriodoCustom}
-        setPeriodo={setPeriodo}
-        setDataInicio={setDataInicio}
-        setDataFim={setDataFim}
-        dataInicio={dataInicio}
-        dataFim={dataFim}
-        kpis={kpis}
-        evolucaoMensal={evolucaoMensal}
-        setDrillDownItem={setDrillDownItem}
-        statusReceber={statusReceber}
-        agingReceber={agingReceber}
-        topClientes={topClientes}
-        distribuicaoCentros={distribuicaoCentros}
-        comparativoEmpresas={comparativoEmpresas}
-        drillDownItem={drillDownItem}
-        drillDownData={drillDownData}
-      />
-    </MainLayout>
+    <BIFuturista
+      futuristicMode={futuristicMode}
+      empresaId={empresaId}
+      empresas={empresas}
+      setFuturisticMode={setFuturisticMode}
+      setEmpresaId={setEmpresaId}
+      filters={filters}
+      setFilters={setFilters}
+      centrosCusto={centrosCusto}
+      contasBancarias={contasBancarias}
+      usarPeriodoCustom={usarPeriodoCustom}
+      periodo={periodo}
+      setUsarPeriodoCustom={setUsarPeriodoCustom}
+      setPeriodo={setPeriodo}
+      setDataInicio={setDataInicio}
+      setDataFim={setDataFim}
+      dataInicio={dataInicio}
+      dataFim={dataFim}
+      kpis={kpis}
+      evolucaoMensal={evolucaoMensal}
+      setDrillDownItem={setDrillDownItem}
+      statusReceber={statusReceber}
+      agingReceber={agingReceber}
+      topClientes={topClientes}
+      distribuicaoCentros={distribuicaoCentros}
+      comparativoEmpresas={comparativoEmpresas}
+      drillDownItem={drillDownItem}
+      drillDownData={drillDownData}
+    />
   );
 }

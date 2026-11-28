@@ -6,7 +6,6 @@ import { CategorizacaoLoteButton } from '@/components/contas-pagar/Categorizacao
 import { Button } from '@/components/ui/button';
 import { ExportMenu } from '@/components/ui/export-menu';
 import { contasPagarColumns } from '@/lib/export-utils';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { StandardTableCard } from '@/components/shared/StandardTableCard';
 import { ContaPagarForm } from '@/components/contas-pagar/ContaPagarForm';
@@ -121,192 +120,190 @@ export default function ContasPagar() {
   );
 
   return (
-    <MainLayout>
-      <div className="relative min-h-screen">
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-[-5%] right-[-10%] w-[60%] h-[60%] rounded-full bg-destructive/5 blur-[120px] animate-pulse" />
-          <div
-            className="absolute bottom-[10%] left-[-5%] w-[45%] h-[45%] rounded-full bg-primary/5 blur-[100px] animate-pulse"
-            style={{ animationDelay: '3s' }}
-          />
-        </div>
+    <div className="relative min-h-screen">
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-[-5%] right-[-10%] w-[60%] h-[60%] rounded-full bg-destructive/5 blur-[120px] animate-pulse" />
+        <div
+          className="absolute bottom-[10%] left-[-5%] w-[45%] h-[45%] rounded-full bg-primary/5 blur-[100px] animate-pulse"
+          style={{ animationDelay: '3s' }}
+        />
+      </div>
 
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-          className="relative z-10 space-y-12 pb-32"
-        >
-          <PageHeader
-            title="Contas a Pagar"
-            subtitle="Sincronize fluxos de saída e otimize relações estratégicas com fornecedores."
-            badge="Payables Optimization"
-            showEmpresaSwitcher
-            actions={headerActions}
-            showUxValidator
-            gradientFrom="from-destructive"
-            gradientVia="via-red-500"
-            gradientTo="to-orange-600"
-          />
+      <motion.div
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+        className="relative z-10 space-y-12 pb-32"
+      >
+        <PageHeader
+          title="Contas a Pagar"
+          subtitle="Sincronize fluxos de saída e otimize relações estratégicas com fornecedores."
+          badge="Payables Optimization"
+          showEmpresaSwitcher
+          actions={headerActions}
+          showUxValidator
+          gradientFrom="from-destructive"
+          gradientVia="via-red-500"
+          gradientTo="to-orange-600"
+        />
 
+        <motion.div variants={itemVariants}>
+          <ContasPagarKPIs
+            totalPagar={logic.totalPagar}
+            totalPagoMes={logic.totalPagoMes}
+            totalVencido={logic.totalVencido}
+            venceHoje={logic.venceHoje}
+            countAprovacoesUrgentes={logic.countAprovacoesUrgentes}
+            valorAprovacoesUrgentes={logic.valorAprovacoesUrgentes}
+            onAprovacaoClick={() => logic.setAprovacaoFilter('pendente_aprovacao')}
+          />
+        </motion.div>
+
+        <div className="space-y-6">
           <motion.div variants={itemVariants}>
-            <ContasPagarKPIs
-              totalPagar={logic.totalPagar}
-              totalPagoMes={logic.totalPagoMes}
-              totalVencido={logic.totalVencido}
-              venceHoje={logic.venceHoje}
-              countAprovacoesUrgentes={logic.countAprovacoesUrgentes}
-              valorAprovacoesUrgentes={logic.valorAprovacoesUrgentes}
-              onAprovacaoClick={() => logic.setAprovacaoFilter('pendente_aprovacao')}
+            <QuickDateFilters
+              value={logic.filterType}
+              onChange={logic.handleFilterChange}
+              showOverdue
             />
           </motion.div>
 
-          <div className="space-y-6">
-            <motion.div variants={itemVariants}>
-              <QuickDateFilters
-                value={logic.filterType}
-                onChange={logic.handleFilterChange}
-                showOverdue
-              />
-            </motion.div>
-
-            <motion.div variants={itemVariants}>
-              <ContasPagarFilters
-                searchTerm={logic.searchTerm}
-                onSearchChange={logic.handleSearchChange}
-                statusFilter={logic.statusFilter}
-                onStatusChange={logic.handleStatusChange}
-                centroCustoFilter={logic.centroCustoFilter}
-                onCentroCustoChange={logic.handleCentroCustoChange}
-                aprovacaoFilter={logic.aprovacaoFilter}
-                onAprovacaoChange={logic.setAprovacaoFilter}
-                ordenacao={logic.ordenacao}
-                onOrdenacaoChange={logic.setOrdenacao}
-                advancedFilters={logic.advancedFilters}
-                onAdvancedFiltersChange={logic.setAdvancedFilters}
-                centrosCusto={logic.centrosCusto}
-                countPendentesAprovacao={logic.countPendentesAprovacao}
-                empresas={logic.empresas}
-                contasBancarias={logic.contasBancarias}
-              />
-            </motion.div>
-          </div>
-
-          <motion.div variants={itemVariants} className="min-h-[600px]">
-            <StandardTableCard
-              isLoading={logic.isLoading}
-              pageSize={logic.pageSize}
-              pagination={{
-                currentPage: logic.currentPage,
-                totalPages: logic.totalPages,
-                pageSize: logic.pageSize,
-                totalItems: logic.totalCount,
-                onPageChange: logic.setCurrentPage,
-                onPageSizeChange: logic.handlePageSizeChange,
-              }}
-            >
-              <ContasPagarList
-                contas={logic.sortedContas}
-                isLoading={logic.isLoading}
-                isError={logic.isError}
-                error={logic.error}
-                onRetry={logic.refetchContas}
-                isAllSelected={logic.isAllSelected}
-                selectAll={logic.selectAll}
-                isSelected={logic.isSelected}
-                toggleSelect={logic.toggleSelect}
-                onEdit={(conta) => {
-                  logic.setEditingConta(conta);
-                  logic.setFormOpen(true);
-                }}
-                onDelete={logic.handleOpenDeleteDialog}
-                onRegistrarPagamento={(conta) => {
-                  logic.setSelectedConta(conta);
-                  logic.setPagamentoDialogOpen(true);
-                }}
-                onSolicitarAprovacao={logic.abrirModalAprovacao}
-                getApprovalStatus={logic.getApprovalStatus}
-                historicoAprovacaoPorConta={logic.historicoAprovacaoPorConta}
-                profilesMap={
-                  logic.profilesMap as unknown as React.ComponentProps<
-                    typeof ContasPagarList
-                  >['profilesMap']
-                }
-                valorMinimoAprovacao={logic.valorMinimoAprovacao}
-                getRowAnimation={logic.getRowAnimation}
-              />
-            </StandardTableCard>
+          <motion.div variants={itemVariants}>
+            <ContasPagarFilters
+              searchTerm={logic.searchTerm}
+              onSearchChange={logic.handleSearchChange}
+              statusFilter={logic.statusFilter}
+              onStatusChange={logic.handleStatusChange}
+              centroCustoFilter={logic.centroCustoFilter}
+              onCentroCustoChange={logic.handleCentroCustoChange}
+              aprovacaoFilter={logic.aprovacaoFilter}
+              onAprovacaoChange={logic.setAprovacaoFilter}
+              ordenacao={logic.ordenacao}
+              onOrdenacaoChange={logic.setOrdenacao}
+              advancedFilters={logic.advancedFilters}
+              onAdvancedFiltersChange={logic.setAdvancedFilters}
+              centrosCusto={logic.centrosCusto}
+              countPendentesAprovacao={logic.countPendentesAprovacao}
+              empresas={logic.empresas}
+              contasBancarias={logic.contasBancarias}
+            />
           </motion.div>
+        </div>
 
-          <ContaPagarForm
-            open={logic.formOpen}
-            onOpenChange={(open) => {
-              logic.setFormOpen(open);
-              if (!open) logic.setEditingConta(null);
+        <motion.div variants={itemVariants} className="min-h-[600px]">
+          <StandardTableCard
+            isLoading={logic.isLoading}
+            pageSize={logic.pageSize}
+            pagination={{
+              currentPage: logic.currentPage,
+              totalPages: logic.totalPages,
+              pageSize: logic.pageSize,
+              totalItems: logic.totalCount,
+              onPageChange: logic.setCurrentPage,
+              onPageSizeChange: logic.handlePageSizeChange,
             }}
-            conta={
-              logic.editingConta as unknown as React.ComponentProps<typeof ContaPagarForm>['conta']
-            }
-          />
-
-          <RegistrarPagamentoDialog
-            conta={
-              logic.selectedConta && {
-                ...logic.selectedConta,
-                fornecedor_nome: logic.selectedConta.fornecedor_nome ?? '',
-                status: logic.selectedConta.status ?? '',
+          >
+            <ContasPagarList
+              contas={logic.sortedContas}
+              isLoading={logic.isLoading}
+              isError={logic.isError}
+              error={logic.error}
+              onRetry={logic.refetchContas}
+              isAllSelected={logic.isAllSelected}
+              selectAll={logic.selectAll}
+              isSelected={logic.isSelected}
+              toggleSelect={logic.toggleSelect}
+              onEdit={(conta) => {
+                logic.setEditingConta(conta);
+                logic.setFormOpen(true);
+              }}
+              onDelete={logic.handleOpenDeleteDialog}
+              onRegistrarPagamento={(conta) => {
+                logic.setSelectedConta(conta);
+                logic.setPagamentoDialogOpen(true);
+              }}
+              onSolicitarAprovacao={logic.abrirModalAprovacao}
+              getApprovalStatus={logic.getApprovalStatus}
+              historicoAprovacaoPorConta={logic.historicoAprovacaoPorConta}
+              profilesMap={
+                logic.profilesMap as unknown as React.ComponentProps<
+                  typeof ContasPagarList
+                >['profilesMap']
               }
-            }
-            open={logic.pagamentoDialogOpen}
-            onOpenChange={logic.setPagamentoDialogOpen}
-            /*
-             * Empresa do TITULO, nao do filtro global. O listener de `storage`
-             * em useGlobalFinancialFilter atualiza `empresaIdAtual` quando o
-             * usuario troca de empresa em outra aba, mas `selectedConta` e o
-             * dialogo seguem no titulo da empresa anterior: a alcada consultada
-             * passava a ser de outra empresa. Com alcada de 5.000 em A e 50.000
-             * em B, um titulo de 10.000 de A seria pago sem aprovacao
-             * (achado P2 do Codex na PR #400). Cai no filtro global so quando a
-             * linha nao tem empresa_id -- registro legado.
-             */
-            empresaId={logic.selectedConta?.empresa_id ?? logic.empresaIdAtual}
-          />
-
-          <SolicitarAprovacaoDialog
-            open={logic.aprovacaoDialogOpen}
-            onOpenChange={logic.setAprovacaoDialogOpen}
-            conta={
-              logic.contaParaAprovacao && {
-                ...logic.contaParaAprovacao,
-                fornecedor_nome: logic.contaParaAprovacao.fornecedor_nome ?? '',
-                numero_documento: logic.contaParaAprovacao.numero_documento ?? undefined,
-              }
-            }
-            observacoes={logic.observacoesAprovacao}
-            onObservacoesChange={logic.setObservacoesAprovacao}
-            onConfirm={logic.handleConfirmarSolicitacao}
-            isLoading={logic.criarSolicitacaoMutation.isPending}
-          />
-
-          <ConfirmDialog
-            open={logic.deleteDialogOpen}
-            onOpenChange={logic.setDeleteDialogOpen}
-            title="Purge Command"
-            description={`Confirmar a remoção definitiva da obrigação "${logic.deletingConta?.descricao}" no valor de ${logic.deletingConta?.valor ? formatCurrency(logic.deletingConta.valor) : ''}?`}
-            confirmLabel="Confirmar Purge"
-            variant="danger"
-            onConfirm={logic.handleDeleteConta}
-          />
-
-          <BulkActionsBar
-            selectedCount={logic.selectedCount}
-            isProcessing={logic.isProcessing}
-            progress={logic.progress}
-            actions={bulkActions}
-            onClear={logic.clearSelection}
-          />
+              valorMinimoAprovacao={logic.valorMinimoAprovacao}
+              getRowAnimation={logic.getRowAnimation}
+            />
+          </StandardTableCard>
         </motion.div>
-      </div>
-    </MainLayout>
+
+        <ContaPagarForm
+          open={logic.formOpen}
+          onOpenChange={(open) => {
+            logic.setFormOpen(open);
+            if (!open) logic.setEditingConta(null);
+          }}
+          conta={
+            logic.editingConta as unknown as React.ComponentProps<typeof ContaPagarForm>['conta']
+          }
+        />
+
+        <RegistrarPagamentoDialog
+          conta={
+            logic.selectedConta && {
+              ...logic.selectedConta,
+              fornecedor_nome: logic.selectedConta.fornecedor_nome ?? '',
+              status: logic.selectedConta.status ?? '',
+            }
+          }
+          open={logic.pagamentoDialogOpen}
+          onOpenChange={logic.setPagamentoDialogOpen}
+          /*
+           * Empresa do TITULO, nao do filtro global. O listener de `storage`
+           * em useGlobalFinancialFilter atualiza `empresaIdAtual` quando o
+           * usuario troca de empresa em outra aba, mas `selectedConta` e o
+           * dialogo seguem no titulo da empresa anterior: a alcada consultada
+           * passava a ser de outra empresa. Com alcada de 5.000 em A e 50.000
+           * em B, um titulo de 10.000 de A seria pago sem aprovacao
+           * (achado P2 do Codex na PR #400). Cai no filtro global so quando a
+           * linha nao tem empresa_id -- registro legado.
+           */
+          empresaId={logic.selectedConta?.empresa_id ?? logic.empresaIdAtual}
+        />
+
+        <SolicitarAprovacaoDialog
+          open={logic.aprovacaoDialogOpen}
+          onOpenChange={logic.setAprovacaoDialogOpen}
+          conta={
+            logic.contaParaAprovacao && {
+              ...logic.contaParaAprovacao,
+              fornecedor_nome: logic.contaParaAprovacao.fornecedor_nome ?? '',
+              numero_documento: logic.contaParaAprovacao.numero_documento ?? undefined,
+            }
+          }
+          observacoes={logic.observacoesAprovacao}
+          onObservacoesChange={logic.setObservacoesAprovacao}
+          onConfirm={logic.handleConfirmarSolicitacao}
+          isLoading={logic.criarSolicitacaoMutation.isPending}
+        />
+
+        <ConfirmDialog
+          open={logic.deleteDialogOpen}
+          onOpenChange={logic.setDeleteDialogOpen}
+          title="Purge Command"
+          description={`Confirmar a remoção definitiva da obrigação "${logic.deletingConta?.descricao}" no valor de ${logic.deletingConta?.valor ? formatCurrency(logic.deletingConta.valor) : ''}?`}
+          confirmLabel="Confirmar Purge"
+          variant="danger"
+          onConfirm={logic.handleDeleteConta}
+        />
+
+        <BulkActionsBar
+          selectedCount={logic.selectedCount}
+          isProcessing={logic.isProcessing}
+          progress={logic.progress}
+          actions={bulkActions}
+          onClear={logic.clearSelection}
+        />
+      </motion.div>
+    </div>
   );
 }
