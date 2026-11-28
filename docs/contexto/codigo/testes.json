@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 555,
+ "total": 556,
  "por_tipo": {
   "contrato": 6,
   "e2e": 36,
   "pytest": 31,
-  "unit": 475
+  "unit": 476
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 348
+   "arquivos": 349
   },
   {
    "padrao": "outro",
@@ -854,6 +854,15 @@
     "src/components/admin/telemetry/TelemetryCharts.tsx"
    ],
    "casos": 8
+  },
+  {
+   "arquivo": "src/components/auth/__tests__/ProtectedRoute.papel.test.tsx",
+   "tipo": "unit",
+   "linhas": 72,
+   "testa": [
+    "src/components/auth/ProtectedRoute.tsx"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/components/bling/__tests__/ProdutoCclasstribDialog.unificar.test.tsx",
@@ -5006,6 +5015,7 @@
   "src/components/admin/telemetry/RetentionPoliciesPanel.tsx": 1,
   "src/components/admin/telemetry/TelemetryCharts.tsx": 1,
   "src/components/admin/telemetry/performance-alerts-deeplink.ts": 1,
+  "src/components/auth/ProtectedRoute.tsx": 1,
   "src/components/bling/ProdutoCclasstribDialog.tsx": 1,
   "src/components/boletos/BoletoBarcode.tsx": 1,
   "src/components/categorias/categoria-icones.ts": 1,

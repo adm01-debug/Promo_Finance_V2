@@ -1,11 +1,11 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `51c04e22d3` · branch `main` · 2026-11-28 17:32 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7f67977da3` · branch `main` · 2026-11-28 21:06 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
 
-`ADMIN`, `LEITOR`, `MEMBRO`, `RESPONSAVEL`, `admin`, `admin_global`, `assistant`, `contador`, `contador_readonly`, `denied`, `financeiro`, `granted`, `manager`, `operacional`, `operator`, `r`, `role`, `user`, `viewer`, `visualizador`
+`ADMIN`, `LEITOR`, `MEMBRO`, `RESPONSAVEL`, `admin`, `admin_global`, `assistant`, `contador`, `contador_readonly`, `denied`, `financeiro`, `granted`, `manager`, `operacional`, `operator`, `papel`, `r`, `role`, `user`, `viewer`, `visualizador`
 
 - Tabelas de perfil/permissão: `user_roles`, `permissions`, `role_permissions`, `sso_role_mappings`
 - Colunas de perfil: `profiles.role` (TEXT DEFAULT 'visualizador'), `user_roles.role` (public.app_role NOT NULL DEFAULT 'viewer'), `expert_messages.role` (TEXT NOT NULL), `role_permissions.role` (app_role NOT NULL), `user_empresas.role` (public.app_role NOT NULL DEFAULT 'visualizador'), `protocolos_st_ufs.papel` (text NOT NULL DEFAULT 'AMBOS')

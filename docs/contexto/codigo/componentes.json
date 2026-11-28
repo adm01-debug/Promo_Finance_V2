@@ -2225,7 +2225,7 @@
     "ProtectedRoute"
    ],
    "export_default": null,
-   "linhas": 122,
+   "linhas": 125,
    "dominio": "components/auth",
    "hooks_locais": [
     "useAuth",
@@ -12564,7 +12564,7 @@
     "AuthProvider"
    ],
    "export_default": null,
-   "linhas": 371,
+   "linhas": 401,
    "dominio": "hooks",
    "hooks_locais": [],
    "tabelas": [
