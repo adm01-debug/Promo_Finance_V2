@@ -1,4 +1,4 @@
-import { useState, useEffect, type ReactNode } from 'react';
+import { useState, useEffect, useRef, type ReactNode } from 'react';
 import { User, Session } from '@supabase/supabase-js';
 import { toast } from 'sonner';
 import { useQueryClient } from '@tanstack/react-query';
@@ -60,8 +60,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     getCurrentEmpresaId()
   );
   const [isLoading, setIsLoading] = useState(true);
+  const [carregandoPapel, setCarregandoPapel] = useState(false);
+  // Descarta resposta de papel de uma empresa/troca anterior: sem isso, trocar
+  // de empresa rápido deixava o papel da empresa antiga valendo.
+  const requisicaoPapel = useRef(0);
 
-  const fetchProfile = async (userId: string) => {
+  /**
+   * Busca perfil + papéis e devolve `true` quando a gravação ainda é a atual.
+   * Quem chama usa o retorno para saber se já pode encerrar o "carregando".
+   */
+  const fetchProfile = async (userId: string, token: number) => {
     try {
       const { data: profileData, error: profileError } = await supabase
         .from('profiles')
@@ -90,7 +98,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
       if (roleError) {
         logger.error('[useAuth] Error fetching role:', roleError);
-      } else {
+      } else if (token === requisicaoPapel.current) {
         setRole(pickHighestRole(roleRows));
       }
     } catch (err) {
@@ -98,9 +106,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   };
 
-  const fetchRoleForEmpresa = async (userId: string, empresaId: string | null) => {
+  const fetchRoleForEmpresa = async (userId: string, empresaId: string | null, token?: number) => {
+    const atual = token ?? requisicaoPapel.current;
     if (!empresaId) {
-      setRoleAtual(null);
+      if (atual === requisicaoPapel.current) setRoleAtual(null);
       return;
     }
     try {
@@ -110,6 +119,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         .eq('user_id', userId)
         .eq('empresa_id', empresaId)
         .eq('ativo', true);
+      if (atual !== requisicaoPapel.current) return;
       if (error) {
         logger.error('[useAuth] Error fetching role per empresa:', error);
         setRoleAtual(null);
@@ -118,14 +128,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setRoleAtual(pickHighestRole(data as Array<{ role: string | null }> | null));
     } catch (err) {
       logger.warn('[useAuth] fetchRoleForEmpresa falhou', err);
-      setRoleAtual(null);
+      if (atual === requisicaoPapel.current) setRoleAtual(null);
     }
   };
 
   const refreshProfile = async () => {
     if (user) {
-      await fetchProfile(user.id);
-      await fetchRoleForEmpresa(user.id, currentEmpresaId);
+      const token = ++requisicaoPapel.current;
+      await fetchProfile(user.id, token);
+      await fetchRoleForEmpresa(user.id, currentEmpresaId, token);
     }
   };
 
@@ -148,9 +159,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setUser(session?.user ?? null);
 
       if (session?.user) {
-        safeTimeout(() => {
-          fetchProfile(session.user.id);
-          fetchRoleForEmpresa(session.user.id, getCurrentEmpresaId());
+        const token = ++requisicaoPapel.current;
+        setCarregandoPapel(true);
+        safeTimeout(async () => {
+          const empresaId = getCurrentEmpresaId();
+          try {
+            await Promise.all([
+              fetchProfile(session.user.id, token),
+              fetchRoleForEmpresa(session.user.id, empresaId, token),
+            ]);
+          } finally {
+            if (mounted && token === requisicaoPapel.current) setCarregandoPapel(false);
+          }
         });
 
         if (event === 'SIGNED_IN') {
@@ -184,8 +204,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setUser(session?.user ?? null);
 
       if (session?.user) {
-        fetchProfile(session.user.id);
-        fetchRoleForEmpresa(session.user.id, getCurrentEmpresaId());
+        const token = ++requisicaoPapel.current;
+        setCarregandoPapel(true);
+        Promise.all([
+          fetchProfile(session.user.id, token),
+          fetchRoleForEmpresa(session.user.id, getCurrentEmpresaId(), token),
+        ]).finally(() => {
+          if (mounted && token === requisicaoPapel.current) setCarregandoPapel(false);
+        });
       }
 
       setIsLoading(false);
@@ -344,8 +370,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const effectiveRole: AppRole | null = roleAtual ?? role;
 
   const hasRole = (roles: AppRole[]) => {
-    if (!effectiveRole) return false;
-    return roles.includes(effectiveRole);
+    // Mesma composição do `effectiveRole`: vínculo da empresa ativa quando
+    // existe, senão o papel global de `user_roles`.
+    const papel = roleAtual ?? role;
+    if (!papel) return false;
+    return roles.includes(papel);
   };
 
   const value: AuthContextType = {
@@ -356,6 +385,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     roleAtual,
     currentEmpresaId,
     isLoading,
+    isRoleLoading: isLoading || carregandoPapel,
     isAdmin: effectiveRole === 'admin',
     isFinanceiro: effectiveRole === 'financeiro' || effectiveRole === 'admin',
     isOperacional:

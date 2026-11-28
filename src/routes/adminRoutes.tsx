@@ -48,7 +48,7 @@ export function adminRoutes() {
       <Route
         path="/usuarios"
         element={
-          <ProtectedRoute>
+          <ProtectedRoute requiredRoles={['admin']}>
             <Usuarios />
           </ProtectedRoute>
         }
@@ -56,7 +56,7 @@ export function adminRoutes() {
       <Route
         path="/audit-logs"
         element={
-          <ProtectedRoute>
+          <ProtectedRoute requiredRoles={['admin']}>
             <AuditLogs />
           </ProtectedRoute>
         }
@@ -64,7 +64,7 @@ export function adminRoutes() {
       <Route
         path="/seguranca"
         element={
-          <ProtectedRoute>
+          <ProtectedRoute requiredRoles={['admin']}>
             <MainLayout>
               <Seguranca />
             </MainLayout>
@@ -74,7 +74,7 @@ export function adminRoutes() {
       <Route
         path="/integracoes"
         element={
-          <ProtectedRoute>
+          <ProtectedRoute requiredRoles={['admin']}>
             <Integracoes />
           </ProtectedRoute>
         }
