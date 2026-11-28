@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c09fa7341e9cfcc6384d5bea1ba859490fa178f6",
+  "commit": "0a94bed259f1755a8f198c6174277ea7d69ac0ae",
   "branch": "main",
-  "data_commit": "2026-11-28T14:03:44-03:00",
+  "data_commit": "2026-11-28T14:23:28-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "0a94bed",
+    "data": "2026-11-28",
+    "assunto": "fix: neutraliza XSS e injeção de fórmula nos exports PDF/CSV (E-001/E-004) (#584)"
+   },
    {
     "sha": "c09fa73",
     "data": "2026-11-28",
@@ -126,14 +131,9 @@
     "sha": "b449a65",
     "data": "2026-11-25",
     "assunto": "fix: remove import wildcard de lucide-react no chunk de Categorias (#559)"
-   },
-   {
-    "sha": "729184f",
-    "data": "2026-11-25",
-    "assunto": "fix: migra react-day-picker para v10 (calendar + callers) (#544)"
    }
   ],
-  "arquivos_mudados_7d": 369,
+  "arquivos_mudados_7d": 371,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 79
+    "mudancas": 80
    },
    {
     "pasta": "src/components/contas-receber",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4155,
-  "arquivos_codigo": 2606,
-  "linhas_codigo": 471078,
+  "arquivos_total": 4156,
+  "arquivos_codigo": 2607,
+  "linhas_codigo": 471189,
   "rotas": 131,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 320,
   "migrations": 1091,
   "cron_jobs": 30,
-  "testes": 553,
+  "testes": 554,
   "workflows": 20,
   "scripts": 117,
   "docs_md": 232
@@ -663,8 +663,8 @@
    "linhas": 20252
   },
   "src/lib": {
-   "arquivos": 458,
-   "linhas": 63802
+   "arquivos": 459,
+   "linhas": 63913
   },
   "src/main.tsx": {
    "arquivos": 1,

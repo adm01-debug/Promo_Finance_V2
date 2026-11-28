@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 553,
+ "total": 554,
  "por_tipo": {
   "contrato": 6,
   "e2e": 36,
   "pytest": 31,
-  "unit": 473
+  "unit": 474
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 346
+   "arquivos": 347
   },
   {
    "padrao": "outro",
@@ -2378,6 +2378,15 @@
     "eslint-rules/no-floating-supabase-write.js"
    ],
    "casos": 0
+  },
+  {
+   "arquivo": "src/lib/__tests__/export-utils.seguranca.test.ts",
+   "tipo": "unit",
+   "linhas": 84,
+   "testa": [
+    "src/lib/export-utils.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/lib/__tests__/filterHydrationTelemetry.test.ts",
@@ -5176,6 +5185,7 @@
   "src/lib/currency.ts": 1,
   "src/lib/edge-function-error.ts": 1,
   "src/lib/error-tracking.ts": 1,
+  "src/lib/export-utils.ts": 1,
   "src/lib/filterHydrationTelemetry.ts": 1,
   "src/lib/financeiro/conciliacao-extrato.ts": 1,
   "src/lib/financeiro/divergencias-pendentes.ts": 1,

@@ -21,7 +21,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (346)",
+   "co-localizado (__tests__) (347)",
    "outro (115)",
    "co-localizado (*.test) (50)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: neutraliza XSS e injeção de fórmula nos exports PDF/CSV (E-001/E-004) (#584)",
    "fix: alertas isolados por empresa e aprovação da IA exige UUID no escopo (E-002/E-003) (#586)",
    "infra: prod-migrate exige SUPABASE_DB_PASSWORD antes do apply (#583)",
    "infra: verificacao de drift do prod-migrate deixa de falhar por limitacao do shadow replay (#558)",
-   "feat: fila de análise de crédito da 1ª venda (Champions → Finance → Champions) (#578)",
-   "infra: agendar os crons tributarios que nunca rodavam (#572)"
+   "feat: fila de análise de crédito da 1ª venda (Champions → Finance → Champions) (#578)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

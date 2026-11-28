@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c09fa7341e9cfcc6384d5bea1ba859490fa178f6",
+  "sha": "0a94bed259f1755a8f198c6174277ea7d69ac0ae",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-11-28 17:12 UTC",
-  "files_total": 4194,
-  "code_files": 3771,
-  "code_lines": 544904
+  "generated_at": "2026-11-28 17:26 UTC",
+  "files_total": 4195,
+  "code_files": 3772,
+  "code_lines": 545016
  },
  "version": "1.3.2",
- "facts_hash": "b02070340eec618c",
+ "facts_hash": "e70bc63e6094b929",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -340,7 +340,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1342,
+   ".ts": 1343,
    ".sql": 1164,
    ".tsx": 1143,
    ".mjs": 68,
@@ -72269,8 +72269,8 @@
   },
   {
    "module": "src/lib",
-   "files": 458,
-   "lines": 64260,
+   "files": 459,
+   "lines": 64372,
    "tables": [
     "aliquotas_interestaduais",
     "aliquotas_iss_municipal",
@@ -72320,7 +72320,7 @@
     "currency.ts: CurrencyCode, CurrencyInfo, formatCurrency, parseCurrency, centsToValue, valueToCents",
     "edge-function-error.ts: EdgeErrorBody, EdgeFunctionError, normalizeEdgeError, invokeEdge, handleEdgeError",
     "error-tracking.ts: errorTracker, withErrorTracking, reportErrorToTracker, redactPath, initSentry",
-    "export-utils.ts: ExportColumn, exportToCSV, exportToJSON, exportToPDF, contasPagarColumns, contasReceberColumns",
+    "export-utils.ts: ExportColumn, escapeHtml, exportToCSV, exportToJSON, exportToPDF, contasPagarColumns",
     "file.ts: formatFileSize, getFileExtension, isValidFileType, readFileAsText, readFileAsDataURL, downloadFile",
     "filterHydrationTelemetry.ts: HydrationStatus, HydrationEvent, recordHydrationEvent, getHydrationEvents, getHydrationFailures, subscribeHydrationEvents",
     "format-filter-value.ts: formatFilterValue",
@@ -131634,6 +131634,34 @@
    {
     "file": "src/lib/__tests__/eslint-no-floating-supabase-write.test.ts",
     "name": "no-floating-supabase-write"
+   },
+   {
+    "file": "src/lib/__tests__/export-utils.seguranca.test.ts",
+    "name": "escapeHtml"
+   },
+   {
+    "file": "src/lib/__tests__/export-utils.seguranca.test.ts",
+    "name": "escapa caracteres que abrem HTML"
+   },
+   {
+    "file": "src/lib/__tests__/export-utils.seguranca.test.ts",
+    "name": "exportToCSV"
+   },
+   {
+    "file": "src/lib/__tests__/export-utils.seguranca.test.ts",
+    "name": "neutraliza fórmulas vindas de texto (CSV injection)"
+   },
+   {
+    "file": "src/lib/__tests__/export-utils.seguranca.test.ts",
+    "name": "mantém números negativos como número, sem apóstrofo"
+   },
+   {
+    "file": "src/lib/__tests__/export-utils.seguranca.test.ts",
+    "name": "exportToPDF"
+   },
+   {
+    "file": "src/lib/__tests__/export-utils.seguranca.test.ts",
+    "name": "escapa valores e cabeçalhos injetados no HTML da janela"
    },
    {
     "file": "src/lib/__tests__/filterHydrationTelemetry.test.ts",
@@ -220149,9 +220177,10 @@
   },
   "src/lib/export-utils.ts": {
    "path": "src/lib/export-utils.ts",
-   "lines": 278,
+   "lines": 305,
    "exports": [
     "interface ExportColumn",
+    "function escapeHtml",
     "function exportToCSV",
     "function exportToJSON",
     "function exportToPDF",
@@ -222147,6 +222176,20 @@
    "doc": "Testes — regra ESLint `no-floating-supabase-write` A regra só é útil se for precisa: uma regra que acusa leitura, cliente de outra biblioteca ou escrita já tratada é desligada na primeira semana. Os casos válidos abaixo são tão importantes quanto os inválidos. O arquivo da regra mora fora de `src/`, …",
    "tests": [
     "no-floating-supabase-write"
+   ]
+  },
+  "src/lib/__tests__/export-utils.seguranca.test.ts": {
+   "path": "src/lib/__tests__/export-utils.seguranca.test.ts",
+   "lines": 85,
+   "is_test": true,
+   "tests": [
+    "escapeHtml",
+    "escapa caracteres que abrem HTML",
+    "exportToCSV",
+    "neutraliza fórmulas vindas de texto (CSV injection)",
+    "mantém números negativos como número, sem apóstrofo",
+    "exportToPDF",
+    "escapa valores e cabeçalhos injetados no HTML da janela"
    ]
   },
   "src/lib/__tests__/filterHydrationTelemetry.test.ts": {
@@ -257548,10 +257591,20 @@
   }
  },
  "git": {
-  "sha": "c09fa7341e9cfcc6384d5bea1ba859490fa178f6",
+  "sha": "0a94bed259f1755a8f198c6174277ea7d69ac0ae",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "0a94bed",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix: neutraliza XSS e injeção de fórmula nos exports PDF/CSV (E-001/E-004) (#584)",
+    "files": [
+     "src/lib/__tests__/export-utils.seguranca.test.ts",
+     "src/lib/export-utils.ts"
+    ]
+   },
    {
     "sha": "c09fa73",
     "date": "2026-11-28",
@@ -258028,16 +258081,6 @@
     "subject": "fix: mock do supabase nos testes de itens da NFe cobre a sonda .limit(1) (#555)",
     "files": [
      "src/hooks/__tests__/useImportacaoXMLNFe.itens.test.tsx"
-    ]
-   },
-   {
-    "sha": "f5e0e48",
-    "date": "2026-11-25",
-    "author": "adm01-debug",
-    "subject": "fix: restaura policy de UPDATE em elisao_creditos_auditoria (RLS) (#546)",
-    "files": [
-     "supabase/migrations/20261124095000_restaura_rls_update_auditoria_elisao.sql",
-     "supabase/tests/sql/rls_multi_empresa.sql"
     ]
    }
   ],
