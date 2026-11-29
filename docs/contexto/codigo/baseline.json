@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "90b563dad108ea4bb7a07a4cd4f004170f3d4741",
+  "commit": "2da3cedb0f2c6211267daee7cc32209fdca2ebe0",
   "branch": "main",
-  "data_commit": "2026-11-29T00:01:14-03:00",
+  "data_commit": "2026-11-29T00:24:35-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "2da3ced",
+    "data": "2026-11-29",
+    "assunto": "fix: restaura default de integration_secrets.valor antes de semear segredos (#602)"
+   },
    {
     "sha": "90b563d",
     "data": "2026-11-29",
@@ -126,14 +131,9 @@
     "sha": "afc23fe",
     "data": "2026-11-27",
     "assunto": "fix: corrige origem do credito na memoria de calculo do PDF tributario (#582)"
-   },
-   {
-    "sha": "4bed532",
-    "data": "2026-11-26",
-    "assunto": "feat: liga a pré-validação do grupo IBS/CBS na tela de nova NF-e (#581)"
    }
   ],
-  "arquivos_mudados_7d": 523,
+  "arquivos_mudados_7d": 519,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
