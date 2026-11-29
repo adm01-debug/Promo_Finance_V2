@@ -11,6 +11,16 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock('@/hooks/useAuth', () => ({ useAuth: () => mocks.auth }));
+vi.mock('@/hooks/useNivelGarantia', () => ({
+  useNivelGarantia: () => ({
+    atual: 'aal1',
+    proximo: 'aal1',
+    carregando: false,
+    desafioPendente: false,
+    recarregar: () => Promise.resolve(),
+  }),
+}));
+
 vi.mock('@/hooks/useSmartBack', () => ({ useSmartBack: () => ({ goBack: vi.fn() }) }));
 vi.mock('../EmpresaGuard', () => ({
   EmpresaGuard: ({ children }: { children: unknown }) => children,
