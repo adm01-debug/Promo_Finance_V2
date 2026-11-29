@@ -44,6 +44,7 @@ export function useIncentivosFiscais(empresaId?: string) {
     error,
   } = useQuery({
     queryKey: ['incentivos-fiscais', empresaId],
+    enabled: !!empresaId,
     queryFn: async () => {
       let query = supabase
         .from('incentivos_fiscais')

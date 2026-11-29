@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useAuth } from '@/hooks/useAuth';
 import { Clock, Send, CheckCircle2, XCircle, RefreshCw, Eye, Loader2 } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -32,12 +33,15 @@ const statusConfig: Record<string, { icon: React.ElementType; color: string; lab
 };
 
 export function FilaCobrancasPanel() {
+  const { currentEmpresaId } = useAuth();
   const [statusFilter, setStatusFilter] = useState<string | undefined>();
   const { data: filaData, isLoading: loadingFila } = useFilaCobrancas(statusFilter);
-  const { data: execucoesData, isLoading: loadingExec } = useExecucoesCobranca();
+  const { data: execucoesData, isLoading: loadingExec } = useExecucoesCobranca(
+    currentEmpresaId ?? undefined
+  );
   const fila = (filaData || []) as FilaRow[];
   const execucoes = (execucoesData || []) as ExecucaoRow[];
-  const { data: metricas } = useMetricasCobranca();
+  const { data: metricas } = useMetricasCobranca(currentEmpresaId ?? undefined);
   const processarRegua = useProcessarRegua();
   const processarFila = useProcessarFila();
 

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useAuth } from '@/hooks/useAuth';
 import { Shield, Gavel, Plus, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -48,8 +49,11 @@ const statusColorProt: Record<string, string> = {
 };
 
 export function NegativacoesProtestosPanel() {
-  const { data: negativacoes, isLoading: loadingNeg } = useNegativacoes();
-  const { data: protestos, isLoading: loadingProt } = useProtestos();
+  const { currentEmpresaId } = useAuth();
+  const { data: negativacoes, isLoading: loadingNeg } = useNegativacoes(
+    currentEmpresaId ?? undefined
+  );
+  const { data: protestos, isLoading: loadingProt } = useProtestos(currentEmpresaId ?? undefined);
   const createNeg = useCreateNegativacao();
   const createProt = useCreateProtesto();
   const updateNeg = useUpdateNegativacao();

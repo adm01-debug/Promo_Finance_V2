@@ -102,6 +102,7 @@ export function useGastosCentroCusto(empresaId?: string) {
 export function useMetricasCobranca(empresaId?: string) {
   return useQuery({
     queryKey: ['views', 'metricas-cobranca', empresaId],
+    enabled: !!empresaId,
     queryFn: async () => {
       let query = supabase.from('vw_metricas_cobranca').select('*');
       if (empresaId) query = query.eq('empresa_id', empresaId);
