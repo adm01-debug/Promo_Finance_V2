@@ -28,10 +28,19 @@ const ADMIN_ONLY_ROUTES = [
   '/admin/campos-customizados',
 ] as const;
 
-const ADMIN_OR_FINANCEIRO_ROUTES = [
-  '/admin/insights-ia',
-  '/admin/auditoria-ia',
+const ADMIN_OR_FINANCEIRO_ROUTES = ['/admin/insights-ia', '/admin/auditoria-ia'] as const;
+
+// E-030: rotas de admin e tesouraria que exibiam a tela inteira para
+// "visualizador" por faltar requiredRoles.
+const E030_ADMIN_ROUTES = ['/usuarios', '/audit-logs', '/seguranca', '/integracoes'] as const;
+const E030_FINANCEIRO_ROUTES = [
+  '/tesouraria',
+  '/asaas',
+  '/aprovacoes',
+  '/bling',
+  '/pagamentos-recorrentes',
 ] as const;
+const E030_ROUTES = [...E030_ADMIN_ROUTES, ...E030_FINANCEIRO_ROUTES] as const;
 
 const ADMIN_ROUTES = [...ADMIN_ONLY_ROUTES, ...ADMIN_OR_FINANCEIRO_ROUTES] as const;
 
@@ -58,6 +67,15 @@ test.describe('RBAC › usuário não autenticado', () => {
       await page.goto(route);
       await expect(page).toHaveURL(/\/auth/, { timeout: 10_000 });
       await expect(page.locator('#login-email')).toBeVisible();
+    });
+  }
+
+  for (const route of E030_ROUTES) {
+    test(`E-030 bloqueia acesso an\u00f4nimo a ${route} (redireciona para /auth)`, async ({
+      page,
+    }) => {
+      await page.goto(route);
+      await expect(page).toHaveURL(/\/auth/, { timeout: 10_000 });
     });
   }
 
@@ -119,6 +137,29 @@ test.describe('RBAC › usuário autenticado sem perfil admin', () => {
       await expect(page).toHaveURL(new RegExp(route));
       await expect(page.getByText(/Acesso restrito/i)).toBeVisible({ timeout: 10_000 });
       await expect(page.getByText(/perfil/i).first()).toBeVisible();
+    });
+  }
+});
+
+// 4) E-030 - usuario "visualizador" recebe "Acesso restrito" nas 9 rotas
+// ============================================================================
+
+test.describe('RBAC - visualizador barrado nas rotas de admin e tesouraria (E-030)', () => {
+  test.use({ storageState: { cookies: [], origins: [] } });
+
+  // eslint-disable-next-line no-empty-pattern -- Playwright exige destructuring no 1o arg
+  test.beforeEach(({}, testInfo) => {
+    if (!process.env.E2E_NONADMIN_EMAIL || !process.env.E2E_NONADMIN_PASSWORD) {
+      testInfo.skip(true, 'E2E_NONADMIN_EMAIL/PASSWORD nao definidos');
+    }
+  });
+
+  for (const route of E030_ROUTES) {
+    test(`visualizador recebe "Acesso restrito" em ${route}`, async ({ page }) => {
+      await loginAs(page, process.env.E2E_NONADMIN_EMAIL!, process.env.E2E_NONADMIN_PASSWORD!);
+      await page.goto(route);
+      await expect(page).toHaveURL(new RegExp(route));
+      await expect(page.getByText(/Acesso restrito/i)).toBeVisible({ timeout: 10_000 });
     });
   }
 });
