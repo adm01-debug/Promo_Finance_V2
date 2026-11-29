@@ -100684,6 +100684,18 @@
         "statements": 3,
         "statements_sha": "3248848ce9fd2b31",
         "version": "20261126111000"
+      },
+      {
+        "name": "produto_cclasstrib_padrao",
+        "statements": 7,
+        "statements_sha": "1757dba1343b8c6e",
+        "version": "20261126120000"
+      },
+      {
+        "name": "reconciliar_elisao_simulacoes_regime",
+        "statements": 3,
+        "statements_sha": "c586bffcc9f12807",
+        "version": "20261126121500"
       }
     ],
     "policies": [

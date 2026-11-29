@@ -1088,3 +1088,5 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261126100000 | [cron_sync_catalogo_cclasstrib_utc](migrations/20261126100000_cron_sync_catalogo_cclasstrib_utc.sql) | 2 |
 | 20261126110000 | [catalogo_fundamentacao](migrations/20261126110000_catalogo_fundamentacao.sql) | 5 |
 | 20261126111000 | [cron_sync_fundamentacao_legal](migrations/20261126111000_cron_sync_fundamentacao_legal.sql) | 3 |
+| 20261126120000 | [produto_cclasstrib_padrao](migrations/20261126120000_produto_cclasstrib_padrao.sql) | 7 |
+| 20261126121500 | [reconciliar_elisao_simulacoes_regime](migrations/20261126121500_reconciliar_elisao_simulacoes_regime.sql) | 3 |

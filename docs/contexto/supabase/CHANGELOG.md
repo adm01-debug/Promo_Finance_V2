@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-11-29 03:19 UTC
+
+- **migrations** adicionado (2): `20261126120000_produto_cclasstrib_padrao`, `20261126121500_reconciliar_elisao_simulacoes_regime`
+
 ## 2026-11-29 00:51 UTC
 
 - **realtime** adicionado (1): `supabase_realtime_messages_publication:realtime.messages_2026_12_02`
