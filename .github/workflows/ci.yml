@@ -368,6 +368,20 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client jq
           bash scripts/ci/check-baseline-drift.sh
+      - name: TEMP regerar baseline
+        if: ${{ always() && steps.db_url_preflight.outputs.available == 'true' }}
+        env:
+          PROD_DB_URL: ${{ secrets.PROD_DB_URL }}
+        run: |
+          sudo apt-get install -y -qq postgresql-client >/dev/null
+          bash scripts/integrity/dump-baseline.sh
+      - name: TEMP publicar baseline
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: baseline
+          path: scripts/integrity/baseline/
+          if-no-files-found: warn
 
       - name: Registrar gates de banco como inconclusivos sem PROD_DB_URL
         if: ${{ steps.db_url_preflight.outputs.available != 'true' }}
