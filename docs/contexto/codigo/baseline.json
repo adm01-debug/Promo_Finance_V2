@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "050f46e1dcc4eac0d358053b2d3ddf16843e2dfe",
+  "commit": "0ec48d221b93642abcb4211df845309299a5f213",
   "branch": "main",
-  "data_commit": "2026-11-28T21:57:41-03:00",
+  "data_commit": "2026-11-28T22:16:27-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "0ec48d2",
+    "data": "2026-11-28",
+    "assunto": "feat: modulo unico de erro HTTP das edge functions (E-154) (#594)"
+   },
    {
     "sha": "050f46e",
     "data": "2026-11-28",
@@ -126,14 +131,9 @@
     "sha": "acf2202",
     "data": "2026-11-26",
     "assunto": "feat: natureza da operação e CFOP de venda pela UF da empresa emissora e do destinatário (#577)"
-   },
-   {
-    "sha": "f2dbe02",
-    "data": "2026-11-26",
-    "assunto": "feat: simulador de elisão calcula e grava cenário com dados reais (#575)"
    }
   ],
-  "arquivos_mudados_7d": 481,
+  "arquivos_mudados_7d": 526,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 101
+    "mudancas": 105
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -234,10 +234,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "analise-prs/progresso.json",
-    "mudancas": 7
-   },
-   {
     "arquivo": "docs/ci/README.md",
     "mudancas": 7
    },
@@ -254,11 +250,19 @@
     "mudancas": 7
    },
    {
+    "arquivo": "supabase/functions/asaas-proxy/index.ts",
+    "mudancas": 7
+   },
+   {
     "arquivo": ".github/workflows/prod-migrate.yml",
     "mudancas": 6
    },
    {
     "arquivo": "analise-prs/RELATORIO_PRS.md",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "analise-prs/progresso.json",
     "mudancas": 6
    },
    {
@@ -274,7 +278,7 @@
     "mudancas": 6
    },
    {
-    "arquivo": "supabase/functions/asaas-proxy/index.ts",
+    "arquivo": "supabase/functions/contabilizar-evento/index.ts",
     "mudancas": 6
    },
    {
@@ -292,10 +296,6 @@
    {
     "arquivo": "src/App.tsx",
     "mudancas": 5
-   },
-   {
-    "arquivo": "src/components/dashboard/DashboardExecutivo.tsx",
-    "mudancas": 5
    }
   ],
   "autores_30d": [
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4162,
-  "arquivos_codigo": 2612,
-  "linhas_codigo": 471320,
+  "arquivos_total": 4164,
+  "arquivos_codigo": 2614,
+  "linhas_codigo": 471585,
   "rotas": 131,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 320,
   "migrations": 1091,
   "cron_jobs": 30,
-  "testes": 558,
+  "testes": 559,
   "workflows": 20,
   "scripts": 117,
   "docs_md": 233
@@ -687,8 +687,8 @@
    "linhas": 1096
   },
   "supabase/functions": {
-   "arquivos": 273,
-   "linhas": 59742
+   "arquivos": 275,
+   "linhas": 60007
   },
   "supabase/tests": {
    "arquivos": 2,

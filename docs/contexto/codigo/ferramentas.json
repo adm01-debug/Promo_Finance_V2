@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2491)",
+   "TypeScript (2493)",
    "SQL (1164)",
    "Markdown (233)",
    "JavaScript (77)",
@@ -1562,11 +1562,11 @@
     "arquivos": 8
    },
    {
-    "host": "api.supabase.com",
-    "arquivos": 6
+    "host": "app.promo-finance.com",
+    "arquivos": 7
    },
    {
-    "host": "app.promo-finance.com",
+    "host": "api.supabase.com",
     "arquivos": 6
    },
    {
@@ -1588,6 +1588,10 @@
    {
     "host": "x.supabase.co",
     "arquivos": 4
+   },
+   {
+    "host": "exemplo.test",
+    "arquivos": 3
    },
    {
     "host": "ipapi.co",
@@ -1635,10 +1639,6 @@
    },
    {
     "host": "edge-smoke.invalid",
-    "arquivos": 2
-   },
-   {
-    "host": "exemplo.test",
     "arquivos": 2
    },
    {

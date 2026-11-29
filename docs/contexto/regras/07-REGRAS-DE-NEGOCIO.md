@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `050f46e1dc` · branch `main` · 2026-11-29 01:10 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0ec48d221b` · branch `main` · 2026-11-29 01:30 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4521,6 +4521,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `LIMITE_SIMPLES` | `4800000` | `supabase/functions/_shared/tributario-logic.ts` |
 | `LIMITE_PRESUMIDO` | `78000000` | `supabase/functions/_shared/tributario-logic.ts` |
 | `TERCEIROS_PADRAO` | `0.058` | `supabase/functions/_shared/tributario-logic.ts` |
+| `MENSAGEM_VALIDACAO` | `'Contract Violation'` | `supabase/functions/_shared/validation.ts` |
 | `CONTRACT_VERSION_HEADER` | `'x-contract-version'` | `supabase/functions/_shared/versioned-contract.ts` |
 | `MESES_MINIMOS_ATIVIDADE` | `12` | `supabase/functions/_shared/credito/regras.ts` |
 | `NFE_XML_BUCKET` | `'nfe-xml'` | `supabase/functions/_shared/nfe/xml-storage.ts` |
@@ -4566,8 +4567,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `CONCURRENCY` | `5` | `supabase/functions/sefaz-dfe-dispatcher/index.ts` |
 | `IDEMPOTENCY_WINDOW_MS` | `5` | `supabase/functions/sefaz-dfe-dispatcher/index.ts` |
 | `PER_CNPJ_TIMEOUT_MS` | `45` | `supabase/functions/sefaz-dfe-dispatcher/index.ts` |
-| `BASE_INTERVAL_MS` | `15` | `supabase/functions/sefaz-dfe-dispatcher/policy.ts` |
-| … +45 linhas — lista completa em `context.json` | | |
+| … +46 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -6233,4 +6233,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | * Decide se uma falha de query deve ser repetida. | `src/lib/queryClient.ts` |
 | // Quem precisar de reenvio deve declará-lo na própria mutação, e só | `src/lib/queryClient.ts` |
 | * Configuração canônica por domínio de negócio. | `src/lib/queryClient.ts` |
-| … +580 linhas — lista completa em `context.json` | |
+| … +582 linhas — lista completa em `context.json` | |

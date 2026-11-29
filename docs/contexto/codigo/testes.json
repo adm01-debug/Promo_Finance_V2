@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 558,
+ "total": 559,
  "por_tipo": {
   "contrato": 7,
   "e2e": 36,
   "pytest": 31,
-  "unit": 477
+  "unit": 478
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 116
+   "arquivos": 117
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -4234,7 +4234,7 @@
   {
    "arquivo": "supabase/functions/_shared/contract-coverage_test.ts",
    "tipo": "contrato",
-   "linhas": 278,
+   "linhas": 264,
    "testa": [],
    "casos": 8
   },
@@ -4276,6 +4276,15 @@
     "supabase/functions/_shared/edge-observability.ts"
    ],
    "casos": 8
+  },
+  {
+   "arquivo": "supabase/functions/_shared/http-errors_test.ts",
+   "tipo": "unit",
+   "linhas": 123,
+   "testa": [
+    "supabase/functions/_shared/http-errors.ts"
+   ],
+   "casos": 13
   },
   {
    "arquivo": "supabase/functions/_shared/magic-bytes_test.ts",
@@ -5382,6 +5391,7 @@
   "supabase/functions/_shared/credito/regras.ts": 1,
   "supabase/functions/_shared/edge-observability.ts": 1,
   "supabase/functions/_shared/fuzzer.ts": 1,
+  "supabase/functions/_shared/http-errors.ts": 1,
   "supabase/functions/_shared/load-tester.ts": 1,
   "supabase/functions/_shared/magic-bytes.ts": 1,
   "supabase/functions/_shared/nfe/ibscbs.ts": 2,

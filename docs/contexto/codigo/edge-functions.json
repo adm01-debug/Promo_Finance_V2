@@ -92,6 +92,8 @@
   "supabase/functions/_shared/edge-observability_test.ts",
   "supabase/functions/_shared/erros.ts",
   "supabase/functions/_shared/fuzzer.ts",
+  "supabase/functions/_shared/http-errors.ts",
+  "supabase/functions/_shared/http-errors_test.ts",
   "supabase/functions/_shared/load-tester.ts",
   "supabase/functions/_shared/logger.ts",
   "supabase/functions/_shared/magic-bytes.ts",
@@ -159,7 +161,7 @@
    "nome": "aceitar-convite",
    "entrada": "supabase/functions/aceitar-convite/index.ts",
    "arquivos": 1,
-   "linhas": 153,
+   "linhas": 151,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -181,6 +183,7 @@
    "usa_shared": [
     "cors.ts",
     "edge-observability.ts",
+    "http-errors.ts",
     "zod.ts"
    ],
    "chamada_pelo_front": [
@@ -317,7 +320,7 @@
    "nome": "api-keys-manage",
    "entrada": "supabase/functions/api-keys-manage/index.ts",
    "arquivos": 1,
-   "linhas": 161,
+   "linhas": 167,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -336,6 +339,7 @@
     "auth-guard.ts",
     "cors.ts",
     "edge-observability.ts",
+    "http-errors.ts",
     "zod.ts"
    ],
    "chamada_pelo_front": [
@@ -894,7 +898,7 @@
    "nome": "comparar-benchmark-setorial",
    "entrada": "supabase/functions/comparar-benchmark-setorial/index.ts",
    "arquivos": 1,
-   "linhas": 315,
+   "linhas": 317,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -922,6 +926,7 @@
     "cnae.ts",
     "cors.ts",
     "edge-observability.ts",
+    "http-errors.ts",
     "zod.ts"
    ],
    "chamada_pelo_front": [
@@ -1042,7 +1047,7 @@
    "nome": "consulta-tributaria",
    "entrada": "supabase/functions/consulta-tributaria/index.ts",
    "arquivos": 2,
-   "linhas": 534,
+   "linhas": 532,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -1070,6 +1075,7 @@
     "cors.ts",
     "edge-observability.ts",
     "erros.ts",
+    "http-errors.ts",
     "observability.ts",
     "zod.ts"
    ],
@@ -1171,7 +1177,7 @@
    "nome": "convidar-usuario",
    "entrada": "supabase/functions/convidar-usuario/index.ts",
    "arquivos": 1,
-   "linhas": 239,
+   "linhas": 240,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -1191,6 +1197,7 @@
     "auth-guard.ts",
     "cors.ts",
     "edge-observability.ts",
+    "http-errors.ts",
     "observability.ts",
     "rate-limit.ts",
     "zod.ts"
@@ -1593,7 +1600,7 @@
    "nome": "enviar-convite-organizacao",
    "entrada": "supabase/functions/enviar-convite-organizacao/index.ts",
    "arquivos": 1,
-   "linhas": 217,
+   "linhas": 215,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1621,6 +1628,7 @@
     "cors.ts",
     "edge-observability.ts",
     "erros.ts",
+    "http-errors.ts",
     "observability.ts",
     "zod.ts"
    ],
@@ -1636,7 +1644,7 @@
    "nome": "enviar-digest-conformidade",
    "entrada": "supabase/functions/enviar-digest-conformidade/index.ts",
    "arquivos": 1,
-   "linhas": 470,
+   "linhas": 472,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -1671,6 +1679,7 @@
     "cors.ts",
     "digest.ts",
     "edge-observability.ts",
+    "http-errors.ts",
     "preferencias-digest.ts",
     "zod.ts"
    ],
@@ -1825,7 +1834,7 @@
    "nome": "executar-regua-cobranca",
    "entrada": "supabase/functions/executar-regua-cobranca/index.ts",
    "arquivos": 2,
-   "linhas": 328,
+   "linhas": 330,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -1854,6 +1863,7 @@
     "cors.ts",
     "edge-observability.ts",
     "erros.ts",
+    "http-errors.ts",
     "observability.ts",
     "zod.ts"
    ],
@@ -2195,7 +2205,7 @@
    "nome": "gerar-dre-tributaria",
    "entrada": "supabase/functions/gerar-dre-tributaria/index.ts",
    "arquivos": 1,
-   "linhas": 165,
+   "linhas": 172,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -2220,6 +2230,7 @@
     "auth-guard.ts",
     "cors.ts",
     "edge-observability.ts",
+    "http-errors.ts",
     "zod.ts"
    ],
    "chamada_pelo_front": [
@@ -2234,7 +2245,7 @@
    "nome": "gerar-heatmap-tributario",
    "entrada": "supabase/functions/gerar-heatmap-tributario/index.ts",
    "arquivos": 1,
-   "linhas": 215,
+   "linhas": 217,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -2258,6 +2269,7 @@
     "auth-guard.ts",
     "cors.ts",
     "edge-observability.ts",
+    "http-errors.ts",
     "zod.ts"
    ],
    "chamada_pelo_front": [
@@ -2491,7 +2503,7 @@
    "nome": "gerar-snapshots-conformidade",
    "entrada": "supabase/functions/gerar-snapshots-conformidade/index.ts",
    "arquivos": 1,
-   "linhas": 285,
+   "linhas": 287,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -2521,6 +2533,7 @@
     "cors.ts",
     "edge-observability.ts",
     "erros.ts",
+    "http-errors.ts",
     "observability.ts",
     "types.ts",
     "zod.ts"
@@ -2836,7 +2849,7 @@
    "nome": "mcp-query",
    "entrada": "supabase/functions/mcp-query/index.ts",
    "arquivos": 2,
-   "linhas": 603,
+   "linhas": 604,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -2851,6 +2864,7 @@
    "usa_shared": [
     "cors.ts",
     "edge-observability.ts",
+    "http-errors.ts",
     "sql-write-guard.ts",
     "string-utils.ts",
     "zod.ts"
@@ -2952,7 +2966,7 @@
    "nome": "n8n-callback",
    "entrada": "supabase/functions/n8n-callback/index.ts",
    "arquivos": 1,
-   "linhas": 266,
+   "linhas": 265,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -3107,7 +3121,7 @@
    "nome": "notify-performance-alert",
    "entrada": "supabase/functions/notify-performance-alert/index.ts",
    "arquivos": 1,
-   "linhas": 211,
+   "linhas": 210,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -3280,7 +3294,7 @@
    "nome": "prever-carga-tributaria",
    "entrada": "supabase/functions/prever-carga-tributaria/index.ts",
    "arquivos": 1,
-   "linhas": 193,
+   "linhas": 200,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -3304,6 +3318,7 @@
     "auth-guard.ts",
     "cors.ts",
     "edge-observability.ts",
+    "http-errors.ts",
     "zod.ts"
    ],
    "chamada_pelo_front": [
@@ -3359,7 +3374,7 @@
    "nome": "processar-nf-ocr",
    "entrada": "supabase/functions/processar-nf-ocr/index.ts",
    "arquivos": 1,
-   "linhas": 196,
+   "linhas": 193,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3382,6 +3397,7 @@
     "cors.ts",
     "edge-observability.ts",
     "erros.ts",
+    "http-errors.ts",
     "observability.ts",
     "validation.ts"
    ],
@@ -3978,7 +3994,7 @@
    "nome": "sso-generate-metadata",
    "entrada": "supabase/functions/sso-generate-metadata/index.ts",
    "arquivos": 1,
-   "linhas": 77,
+   "linhas": 79,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3992,6 +4008,7 @@
    "usa_shared": [
     "cors.ts",
     "edge-observability.ts",
+    "http-errors.ts",
     "validation.ts"
    ],
    "chamada_pelo_front": [
@@ -4006,7 +4023,7 @@
    "nome": "sso-initiate",
    "entrada": "supabase/functions/sso-initiate/index.ts",
    "arquivos": 1,
-   "linhas": 166,
+   "linhas": 167,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -4029,6 +4046,7 @@
     "app-url.ts",
     "cors.ts",
     "edge-observability.ts",
+    "http-errors.ts",
     "validation.ts"
    ],
    "chamada_pelo_front": [
@@ -4117,7 +4135,7 @@
    "nome": "sso-validate-config",
    "entrada": "supabase/functions/sso-validate-config/index.ts",
    "arquivos": 1,
-   "linhas": 147,
+   "linhas": 144,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -4131,6 +4149,7 @@
    "usa_shared": [
     "cors.ts",
     "edge-observability.ts",
+    "http-errors.ts",
     "validation.ts"
    ],
    "chamada_pelo_front": [

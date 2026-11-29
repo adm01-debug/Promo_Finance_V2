@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "050f46e1dcc4eac0d358053b2d3ddf16843e2dfe",
+  "sha": "0ec48d221b93642abcb4211df845309299a5f213",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-11-29 01:10 UTC",
-  "files_total": 4201,
-  "code_files": 3777,
-  "code_lines": 545152
+  "generated_at": "2026-11-29 01:30 UTC",
+  "files_total": 4203,
+  "code_files": 3779,
+  "code_lines": 545419
  },
  "version": "1.3.2",
- "facts_hash": "70e6c28ebf3876c8",
+ "facts_hash": "024171944933db26",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -340,7 +340,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1345,
+   ".ts": 1347,
    ".sql": 1164,
    ".tsx": 1146,
    ".mjs": 68,
@@ -72457,8 +72457,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 273,
-   "lines": 60015,
+   "files": 275,
+   "lines": 60282,
    "tables": [
     "acoes_recomendadas",
     "alertas",
@@ -72587,6 +72587,7 @@
     "edge-observability.ts: ObservabilityContext, framesDo, capturarExcecaoSentry, segundoPlano, withEdgeObservability",
     "erros.ts: mensagemErro, contextoErro",
     "fuzzer.ts: FuzzPayload, Fuzzer",
+    "http-errors.ts: CODIGOS_ERRO, CodigoErro, CorpoErro, problem, erros",
     "load-tester.ts: runLoadTest",
     "logger.ts: LogLevel, Logger, createLogger",
     "magic-bytes.ts: TipoDetectado, diretorioCentralZip, diretorioCentralZipRemoto, entradasDiretorioCentral, validarZipDiretorioCompleto, detectarTipo",
@@ -72612,8 +72613,7 @@
     "alertas.ts: PontoHistorico, TipoAlertaConformidade, SeveridadeAlerta, AlertaConformidade, ConfigAlertasConformidade, CONFIG_ALERTAS_PADRAO",
     "calendario.ts: postergarDiaUtil, enesimoDiaUtil, ultimoDiaUtil, calcularPrazo, GerarCalendarioParams, chaveItem",
     "catalogo.ts: OBRIGACOES, MARCOS_RT, buscarObrigacao",
-    "conformidade.ts: StatusRegistro, RegistroEntrega, NivelConformidade, ConformidadePorOrgao, ResultadoConformidade, classificarConformidade",
-    "dias-uteis.ts: isDiaUtil, anteciparDiaUtil, parsePeriodo, round2"
+    "conformidade.ts: StatusRegistro, RegistroEntrega, NivelConformidade, ConformidadePorOrgao, ResultadoConformidade, classificarConformidade"
    ],
    "docs": [
     "asaas-config.ts: Leitura das configurações do Asaas. A tela de configuração (src/hooks/useAsaas.ts) grava tudo dentro da coluna JSONB `asaas_config.configuracoes` — a tabela não tem colunas planas para esses parâmetros. As edge functions, porém, liam `config?.retry_limit`, `config?.alert_email_address` e companhia d …",
@@ -72661,6 +72661,8 @@
     "supabase/functions/_shared/edge-observability_test.ts",
     "supabase/functions/_shared/erros.ts",
     "supabase/functions/_shared/fuzzer.ts",
+    "supabase/functions/_shared/http-errors.ts",
+    "supabase/functions/_shared/http-errors_test.ts",
     "supabase/functions/_shared/load-tester.ts",
     "supabase/functions/_shared/logger.ts",
     "supabase/functions/_shared/magic-bytes.ts",
@@ -72714,9 +72716,7 @@
     "supabase/functions/_shared/sefaz/__mocks__/soap-mock_test.ts",
     "supabase/functions/_shared/sefaz/__tests__/manifestacao_test.ts",
     "supabase/functions/_shared/sped/bloco9.ts",
-    "supabase/functions/_shared/sped/bloco9_test.ts",
-    "supabase/functions/_shared/sped/push-helper.ts",
-    "supabase/functions/aceitar-convite/index.ts"
+    "supabase/functions/_shared/sped/bloco9_test.ts"
    ]
   },
   {
@@ -88141,6 +88141,14 @@
    {
     "file": "supabase/functions/_shared/console-persist.ts",
     "text": "Falha na redação não pode derrubar o handler — cai para os args crus."
+   },
+   {
+    "file": "supabase/functions/_shared/contract-coverage_test.ts",
+    "text": "vem de `erros.validacao` em `_shared/http-errors.ts`."
+   },
+   {
+    "file": "supabase/functions/_shared/contract-coverage_test.ts",
+    "text": "validation.ts passou a delegar ao modulo unico (E-155): o 422 sai de"
    },
    {
     "file": "supabase/functions/_shared/contract-validator.ts",
@@ -103674,6 +103682,11 @@
     "file": "supabase/functions/_shared/tributario-logic.ts",
     "name": "TERCEIROS_PADRAO",
     "value": "0.058"
+   },
+   {
+    "file": "supabase/functions/_shared/validation.ts",
+    "name": "MENSAGEM_VALIDACAO",
+    "value": "'Contract Violation'"
    },
    {
     "file": "supabase/functions/_shared/versioned-contract.ts",
@@ -239131,7 +239144,11 @@
   },
   "supabase/functions/_shared/contract-coverage_test.ts": {
    "path": "supabase/functions/_shared/contract-coverage_test.ts",
-   "lines": 279,
+   "lines": 265,
+   "rule_comments": [
+    "vem de `erros.validacao` em `_shared/http-errors.ts`.",
+    "validation.ts passou a delegar ao modulo unico (E-155): o 422 sai de"
+   ],
    "uses_service_role": true
   },
   "supabase/functions/_shared/contract-response.ts": {
@@ -239326,6 +239343,21 @@
      "body": "const shape = schema.shape as Record<string, ZodAnyField>; const payloads: FuzzPayload[] = []; // 1. Missing required fields for (const key of Object.keys(shape)) { const payload: Record<string, unknown> = {}; for (const otherKey of Object.keys(shape)) { if (otherKey !== key) { payload[otherKey] = this.getSampleValidValue(shape[otherKey]); } } payloads.push(payload); } // 2. Wrong types for fields for (const key of Object.keys(shape)) { const payload: Record<string, unknown> = {}; for (const k o …"
     }
    ]
+  },
+  "supabase/functions/_shared/http-errors.ts": {
+   "path": "supabase/functions/_shared/http-errors.ts",
+   "lines": 139,
+   "exports": [
+    "const CODIGOS_ERRO",
+    "type CodigoErro",
+    "interface CorpoErro",
+    "function problem",
+    "const erros"
+   ]
+  },
+  "supabase/functions/_shared/http-errors_test.ts": {
+   "path": "supabase/functions/_shared/http-errors_test.ts",
+   "lines": 124
   },
   "supabase/functions/_shared/load-tester.ts": {
    "path": "supabase/functions/_shared/load-tester.ts",
@@ -239837,7 +239869,7 @@
   },
   "supabase/functions/_shared/validation.ts": {
    "path": "supabase/functions/_shared/validation.ts",
-   "lines": 469,
+   "lines": 466,
    "exports": [
     "const buildCorsHeaders",
     "function validatePayload",
@@ -240086,6 +240118,12 @@
      "body": "{ empresa_id: z.string().uuid().optional().nullable(), meses: z.number().int().min(1).max(24).optional(), horizonte: z.number().int().min(1).max(24).optional(), }",
      "refines": [],
      "chain": []
+    }
+   ],
+   "params": [
+    {
+     "name": "MENSAGEM_VALIDACAO",
+     "value": "'Contract Violation'"
     }
    ],
    "rule_comments": [
@@ -241226,7 +241264,7 @@
   },
   "supabase/functions/aceitar-convite/index.ts": {
    "path": "supabase/functions/aceitar-convite/index.ts",
-   "lines": 154,
+   "lines": 152,
    "tables": [
     {
      "table": "convites",
@@ -241643,7 +241681,7 @@
   },
   "supabase/functions/api-keys-manage/index.ts": {
    "path": "supabase/functions/api-keys-manage/index.ts",
-   "lines": 162,
+   "lines": 168,
    "exports": [
     "interface DependenciasApiKeys",
     "function gerarChaveApi",
@@ -243058,7 +243096,7 @@
   },
   "supabase/functions/comparar-benchmark-setorial/index.ts": {
    "path": "supabase/functions/comparar-benchmark-setorial/index.ts",
-   "lines": 316,
+   "lines": 318,
    "tables": [
     {
      "table": "user_empresas",
@@ -243265,7 +243303,7 @@
   },
   "supabase/functions/consulta-tributaria/index.ts": {
    "path": "supabase/functions/consulta-tributaria/index.ts",
-   "lines": 423,
+   "lines": 421,
    "tables": [
     {
      "table": "aliquotas_internas_uf",
@@ -243658,7 +243696,7 @@
   },
   "supabase/functions/convidar-usuario/index.ts": {
    "path": "supabase/functions/convidar-usuario/index.ts",
-   "lines": 240,
+   "lines": 241,
    "exports": [
     "interface DependenciasConviteUsuario",
     "function createHandler",
@@ -244749,7 +244787,7 @@
   },
   "supabase/functions/enviar-convite-organizacao/index.ts": {
    "path": "supabase/functions/enviar-convite-organizacao/index.ts",
-   "lines": 218,
+   "lines": 216,
    "tables": [
     {
      "table": "convites",
@@ -244815,7 +244853,7 @@
   },
   "supabase/functions/enviar-digest-conformidade/index.ts": {
    "path": "supabase/functions/enviar-digest-conformidade/index.ts",
-   "lines": 471,
+   "lines": 473,
    "tables": [
     {
      "table": "user_roles",
@@ -245367,7 +245405,7 @@
   },
   "supabase/functions/executar-regua-cobranca/index.ts": {
    "path": "supabase/functions/executar-regua-cobranca/index.ts",
-   "lines": 275,
+   "lines": 277,
    "tables": [
     {
      "table": "regua_cobranca",
@@ -246456,7 +246494,7 @@
   },
   "supabase/functions/gerar-dre-tributaria/index.ts": {
    "path": "supabase/functions/gerar-dre-tributaria/index.ts",
-   "lines": 166,
+   "lines": 173,
    "tables": [
     {
      "table": "user_empresas",
@@ -246528,7 +246566,7 @@
   },
   "supabase/functions/gerar-heatmap-tributario/index.ts": {
    "path": "supabase/functions/gerar-heatmap-tributario/index.ts",
-   "lines": 216,
+   "lines": 218,
    "exports": [
     "function respostaSemFaturamento"
    ],
@@ -247020,7 +247058,7 @@
   },
   "supabase/functions/gerar-snapshots-conformidade/index.ts": {
    "path": "supabase/functions/gerar-snapshots-conformidade/index.ts",
-   "lines": 286,
+   "lines": 288,
    "tables": [
     {
      "table": "integration_secrets",
@@ -247860,7 +247898,7 @@
   },
   "supabase/functions/mcp-query/index.ts": {
    "path": "supabase/functions/mcp-query/index.ts",
-   "lines": 553,
+   "lines": 554,
    "exports": [
     "type SqlClient",
     "interface RuntimeDeps",
@@ -248216,7 +248254,7 @@
   },
   "supabase/functions/n8n-callback/index.ts": {
    "path": "supabase/functions/n8n-callback/index.ts",
-   "lines": 267,
+   "lines": 266,
    "exports": [
     "interface HandlerDeps",
     "function createHandler"
@@ -248381,7 +248419,7 @@
   },
   "supabase/functions/notify-performance-alert/index.ts": {
    "path": "supabase/functions/notify-performance-alert/index.ts",
-   "lines": 212,
+   "lines": 211,
    "exports": [
     "interface HandlerDeps",
     "function createHandler"
@@ -248632,7 +248670,7 @@
   },
   "supabase/functions/prever-carga-tributaria/index.ts": {
    "path": "supabase/functions/prever-carga-tributaria/index.ts",
-   "lines": 194,
+   "lines": 201,
    "tables": [
     {
      "table": "user_empresas",
@@ -248753,7 +248791,7 @@
   },
   "supabase/functions/processar-nf-ocr/index.ts": {
    "path": "supabase/functions/processar-nf-ocr/index.ts",
-   "lines": 197,
+   "lines": 194,
    "tables": [
     {
      "table": "notas_fiscais_ocr",
@@ -250535,7 +250573,7 @@
   },
   "supabase/functions/sso-generate-metadata/index.ts": {
    "path": "supabase/functions/sso-generate-metadata/index.ts",
-   "lines": 78,
+   "lines": 80,
    "zod": [
     {
      "name": "Schema",
@@ -250566,7 +250604,7 @@
   },
   "supabase/functions/sso-initiate/index.ts": {
    "path": "supabase/functions/sso-initiate/index.ts",
-   "lines": 167,
+   "lines": 168,
    "tables": [
     {
      "table": "sso_providers",
@@ -250815,7 +250853,7 @@
   },
   "supabase/functions/sso-validate-config/index.ts": {
    "path": "supabase/functions/sso-validate-config/index.ts",
-   "lines": 148,
+   "lines": 145,
    "zod": [
     {
      "name": "Schema",
@@ -257443,10 +257481,67 @@
   }
  },
  "git": {
-  "sha": "050f46e1dcc4eac0d358053b2d3ddf16843e2dfe",
+  "sha": "0ec48d221b93642abcb4211df845309299a5f213",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "0ec48d2",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "feat: modulo unico de erro HTTP das edge functions (E-154) (#594)",
+    "files": [
+     "supabase/functions/_shared/contract-coverage_test.ts",
+     "supabase/functions/_shared/http-errors.ts",
+     "supabase/functions/_shared/http-errors_test.ts",
+     "supabase/functions/_shared/validation.ts",
+     "supabase/functions/aceitar-convite/index.ts",
+     "supabase/functions/analise-preditiva/index.ts",
+     "supabase/functions/analyze-document/index.ts",
+     "supabase/functions/api-keys-manage/index.test.ts",
+     "supabase/functions/api-keys-manage/index.ts",
+     "supabase/functions/asaas-proxy/index.ts",
+     "supabase/functions/benchmarking-setorial/index.ts",
+     "supabase/functions/bitrix24-sync/index.ts",
+     "supabase/functions/bling-proxy/index.ts",
+     "supabase/functions/calcular-health-score-operacional/index.ts",
+     "supabase/functions/calculo-iva/index.ts",
+     "supabase/functions/categorizar-despesa/index.ts",
+     "supabase/functions/cnpja-lookup/index.ts",
+     "supabase/functions/comparar-benchmark-setorial/index.ts",
+     "supabase/functions/consulta-tributaria/index.ts",
+     "supabase/functions/contabilizar-evento/index.ts",
+     "supabase/functions/convidar-usuario/index.test.ts",
+     "supabase/functions/convidar-usuario/index.ts",
+     "supabase/functions/credito-analise/index.ts",
+     "supabase/functions/decidir-regime/index.ts",
+     "supabase/functions/enviar-alerta-email/index.ts",
+     "supabase/functions/enviar-convite-organizacao/index.ts",
+     "supabase/functions/enviar-digest-conformidade/index.ts",
+     "supabase/functions/executar-regua-cobranca/index.ts",
+     "supabase/functions/executar-relatorios/index.ts",
+     "supabase/functions/gerar-dre-tributaria/index.ts",
+     "supabase/functions/gerar-heatmap-tributario/index.ts",
+     "supabase/functions/gerar-snapshots-conformidade/index.ts",
+     "supabase/functions/mcp-query/index.ts",
+     "supabase/functions/n8n-callback/index.ts",
+     "supabase/functions/n8n-dispatch/index.ts",
+     "supabase/functions/notify-performance-alert/index.ts",
+     "supabase/functions/notify-saved-filter/index.ts",
+     "supabase/functions/prever-carga-tributaria/index.ts",
+     "supabase/functions/processar-nf-ocr/index.ts",
+     "supabase/functions/projecao-reforma/index.ts",
+     "supabase/functions/send-device-alert/index.ts",
+     "supabase/functions/send-push-notification/index.ts",
+     "supabase/functions/simular-presumido/index.ts",
+     "supabase/functions/simular-real/index.ts",
+     "supabase/functions/simular-simples/index.ts",
+     "supabase/functions/sso-generate-metadata/index.ts",
+     "supabase/functions/sso-initiate/index.ts",
+     "supabase/functions/sso-validate-config/index.ts",
+     "supabase/functions/whatsapp-ia-proativo/index.ts"
+    ]
+   },
    {
     "sha": "050f46e",
     "date": "2026-11-28",
@@ -258007,24 +258102,6 @@
      "src/pages/tributario/consulta-rapida/ConsultaNcmTab.tsx",
      "src/pages/tributario/consulta-rapida/ConsultaUFTab.tsx"
     ]
-   },
-   {
-    "sha": "377e5cf",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "feat: painel de saude mede frescor dos catalogos RFB (etapa 83) (#565)",
-    "files": [
-     "docs/receitafederal/DADOS_ABERTOS_RFB.md",
-     "docs/receitafederal/PLANO_100_ETAPAS_RT_RFB.md",
-     "docs/receitafederal/PLANO_CONFORMIDADE_RT_RECEITAFEDERAL_100_ETAPAS.md",
-     "src/components/admin/telemetry/CatalogosTributariosHealthPanel.tsx",
-     "src/lib/tributario/__tests__/catalogos-rfb-frescor.test.ts",
-     "src/lib/tributario/catalogos/saude.ts",
-     "supabase/functions/sync-aliquota-referencia/index.ts",
-     "supabase/functions/sync-catalogo-cclasstrib/index.ts",
-     "supabase/functions/sync-catalogo-ncm-nbs/index.ts",
-     "supabase/functions/sync-fundamentacao-legal/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -258033,8 +258110,16 @@
     3
    ],
    [
-    "docs/receitafederal/PLANO_100_ETAPAS_RT_RFB.md",
-    3
+    "supabase/functions/credito-analise/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/enviar-alerta-email/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/executar-regua-cobranca/index.ts",
+    2
    ],
    [
     "src/hooks/useReguaCobranca.ts",
@@ -258093,19 +258178,11 @@
     2
    ],
    [
-    "supabase/functions/sync-catalogo-ncm-nbs/index.ts",
-    2
-   ],
-   [
     "src/components/nfe/NovaNFeForm.tsx",
     2
    ],
    [
     "src/components/nfe/__tests__/nova-nfe-form-troca-de-sku.test.tsx",
-    2
-   ],
-   [
-    "docs/receitafederal/PLANO_CONFORMIDADE_RT_RECEITAFEDERAL_100_ETAPAS.md",
     2
    ]
   ]
