@@ -1,0 +1,26 @@
+name: regen-baseline
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  regen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/chore-baseline-pos-migrations-261129-0345
+      - name: Instalar psql
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client
+      - name: Regerar baselines
+        env:
+          PROD_DB_URL: ${{ secrets.PROD_DB_URL }}
+        run: |
+          bash scripts/integrity/dump-baseline.sh
+          git diff --stat
+      - name: Publicar como artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: baseline
+          path: scripts/integrity/baseline/
