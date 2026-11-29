@@ -8,7 +8,7 @@
     },
     {
       "detalhe": [
-        "248608 linhas com mais de 7 dias"
+        "248783 linhas com mais de 7 dias"
       ],
       "tipo": "historico_cron_sem_limpeza"
     },
@@ -30,10 +30,10 @@
       "max_worker_processes": "6"
     },
     "historico": {
-      "bytes": 149078016,
-      "linhas": 261580,
+      "bytes": 149192704,
+      "linhas": 261758,
       "mais_antigo": "2026-08-23T12:00:00Z",
-      "mais_de_7_dias": 248608
+      "mais_de_7_dias": 248783
     },
     "horas_paradas_7d": [],
     "jobs": [
@@ -490,7 +490,7 @@
           "public.refresh_performance_alerts_weekly"
         ],
         "duracao_max_s_7d": 0,
-        "execucoes_24h": 0,
+        "execucoes_24h": 1,
         "execucoes_7d": 1,
         "falhas_24h": 0,
         "falhas_7d": 0,
@@ -507,7 +507,7 @@
         ],
         "duracao_max_s_7d": 0,
         "execucoes_24h": 24,
-        "execucoes_7d": 82,
+        "execucoes_7d": 85,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "reprocessar-creditos-ibscbs",
@@ -1481,7 +1481,7 @@
   ],
   "fonte": "scripts/inventario/banco.sql + GET /functions + .from() em src/ e supabase/functions/ (scripts/inventario/gerar-banco.mjs)",
   "format_version": 1,
-  "medido_em": "2026-11-28T23:17:14Z",
+  "medido_em": "2026-11-29T01:31:26Z",
   "origem": {
     "tabelas_em_comum_com_types_ts": 271,
     "tabelas_em_types_ts": 271
@@ -1497,7 +1497,7 @@
     "postgres": "17.6",
     "tabelas_public": 271,
     "tabelas_sem_rls": 0,
-    "tamanho_bytes": 434810003,
+    "tamanho_bytes": 437718163,
     "triggers_public": 175,
     "views_public": 18
   },
@@ -2028,9 +2028,9 @@
       }
     },
     {
-      "bytes": 827392,
+      "bytes": 843776,
       "citada_no_banco": true,
-      "linhas": 3470,
+      "linhas": 3546,
       "linhas_exatas": true,
       "nome": "auth_logs",
       "policies": 3,
@@ -2223,7 +2223,7 @@
       }
     },
     {
-      "bytes": 7012352,
+      "bytes": 7020544,
       "citada_no_banco": true,
       "linhas": 24831,
       "linhas_exatas": true,
@@ -2688,9 +2688,9 @@
       }
     },
     {
-      "bytes": 942080,
+      "bytes": 958464,
       "citada_no_banco": true,
-      "linhas": 1703,
+      "linhas": 1712,
       "linhas_exatas": true,
       "nome": "cron_job_logs",
       "policies": 1,
@@ -2793,7 +2793,7 @@
       }
     },
     {
-      "bytes": 85524480,
+      "bytes": 87883776,
       "citada_no_banco": true,
       "linhas": 281180,
       "linhas_exatas": false,
@@ -3425,7 +3425,7 @@
     {
       "bytes": 39182336,
       "citada_no_banco": true,
-      "linhas": 31982,
+      "linhas": 32332,
       "linhas_exatas": true,
       "nome": "frontend_performance_logs",
       "policies": 2,
@@ -3648,9 +3648,9 @@
       }
     },
     {
-      "bytes": 2154496,
+      "bytes": 2170880,
       "citada_no_banco": true,
-      "linhas": 2288,
+      "linhas": 2290,
       "linhas_exatas": true,
       "nome": "integrity_alerts",
       "policies": 2,
@@ -3740,7 +3740,7 @@
     {
       "bytes": 4464640,
       "citada_no_banco": true,
-      "linhas": 3266,
+      "linhas": 3300,
       "linhas_exatas": true,
       "nome": "login_attempts",
       "policies": 4,
@@ -4203,9 +4203,9 @@
       }
     },
     {
-      "bytes": 4669440,
+      "bytes": 4677632,
       "citada_no_banco": true,
-      "linhas": 5108,
+      "linhas": 5119,
       "linhas_exatas": true,
       "nome": "performance_alerts",
       "policies": 1,
@@ -4460,7 +4460,7 @@
     {
       "bytes": 13221888,
       "citada_no_banco": true,
-      "linhas": 8166,
+      "linhas": 8212,
       "linhas_exatas": true,
       "nome": "query_telemetry",
       "policies": 3,
@@ -4473,9 +4473,9 @@
       }
     },
     {
-      "bytes": 1187840,
+      "bytes": 1212416,
       "citada_no_banco": true,
-      "linhas": 3472,
+      "linhas": 3548,
       "linhas_exatas": true,
       "nome": "rate_limit_logs",
       "policies": 2,
@@ -5000,7 +5000,7 @@
     {
       "bytes": 16949248,
       "citada_no_banco": true,
-      "linhas": 8748,
+      "linhas": 8725,
       "linhas_exatas": true,
       "nome": "slow_query_alerts",
       "policies": 1,
