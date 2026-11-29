@@ -3498,3 +3498,281 @@ Contradições entre relatórios a resolver:
 (8) ADR-001: A7 D1 §9.13 marca resíduos como PARCIAL. O ADR em si (14 objetos ausentes) está FEITO: 0 em ctx tables/views e 0 em types.ts.
 
 Itens .lovable confirmados IMPLEMENTADOS (sem achado): todas as 21 edges citadas existem (enviar-push-notification = send-push-notification; o trigger em prod chama .../send-push-notification). Também existem as 30+ peças de componente/hook (OnboardingTour, CopilotGlobalFloat, SLOPanel, HeatmapTributarioAnual etc.), as tabelas dos specs (exceto mv_benchmark_setorial, dropada), os buckets relatorios-tributarios e notas-fiscais-upload (ctx storage.md:11-12), vw_edge_health (ctx views.md:370) e a rota /admin/edge-health (adminRoutes.tsx:99).
+## 12. Reverificação em 29/11/2026 (101 commits desde a baseline + planos novos)
+
+### 12.0 Contexto e método
+
+Baseline da auditoria original: commit `a406e993` (19/11). Desde então, 101 commits novos chegaram a `main`. Esta reverificação cobriu três frentes: (1) as 950 linhas da auditoria original ainda marcadas como pendente cujo artefato citado (arquivo, tabela, função) foi tocado por algum desses 101 commits — de um total de 1508 linhas ainda pendentes; (2) os 101 commits, individualmente, cruzados contra os achados da auditoria; (3) 12 documentos de planejamento criados **depois** da auditoria original e nunca auditados antes (`PLANO_FRONTEND_190_ETAPAS`, `PLANO_UX_NAVEGACAO_200_ETAPAS`, o cluster `receitafederal`/RFB, e o cluster `docs/qa`). Todas as fontes foram cruzadas contra o snapshot de produção mais atual da branch `contexto` (Supabase `bwwbeyolnnzppeuhgkcd`).
+
+### 12.1 Resumo numérico
+
+**950 linhas candidatas reverificadas** (da auditoria de 20/11):
+
+| Status | Qtd. |
+|---|---|
+| AINDA_ABERTO (sem mudança) | 791 |
+| AVANCOU_PARCIAL | 64 |
+| RESOLVIDO_EM_PRODUCAO | 28 |
+| ERA_FALSO (achado original errado) | 19 |
+| RESOLVIDO_NO_CODIGO (mergeado, produção não confirmada) | 14 |
+| PIOROU (regrediu ou defasagem aumentou) | 14 |
+| RESUMO (linhas de contagem, não achados individuais) | 9 |
+| NÃO_VERIFICÁVEL | 6 |
+
+**1093 itens auditados nos 12 planos novos (NP01-NP12):**
+
+| Status | Qtd. |
+|---|---|
+| NÃO_FEITO | 671 |
+| FEITO | 159 |
+| PARCIAL | 138 |
+| NÃO_VERIFICÁVEL | 86 |
+| FEITO_EM_PRODUÇÃO | 38 |
+| MARCADA_FEITA_NÃO_ENCONTRADA | 1 |
+
+**101 commits**, classificados contra os achados da auditoria (176 associações commit↔achado, um commit pode tocar mais de um achado): RESOLVE 26, AVANÇA 84, SEM_RELAÇÃO 52, NOVO_GAP 13, REGRIDE 1.
+
+### 12.2 Resolvido — boas notícias (28 + 14)
+
+#### RESOLVIDO_EM_PRODUCAO (confirmado rodando/aplicado em produção, 28 itens)
+
+- **linha 1118** — Regenerar tipos via `schema-drift.yml`: workflow roda semanalmente com sucesso (runs 23/11, 22/11 x2, 19/11); log do run 23/11 confirma "Sem drift — types.ts está em dia com prod".
+- **linha 1125** — Constraint `faixas_simples_reparticao_soma_chk`: produção confirma `CHECK (...) NOT VALID` — exatamente o estado deliberado (14 linhas legadas inválidas, decisão pendente do dono, não é bug).
+- **linha 1129** — Redução de `GRANT ALL/TRUNCATE`: migration `20261116151000_grants_authenticated_audit_por_coluna` confirmada aplicada no ledger de produção.
+- **linha 1134** — `SECURITY DEFINER`/`search_path`: advisor de produção (`lints.md`) sem nenhum achado de `search_path` mutável ou `SECURITY DEFINER` solto.
+- **linha 1135** — `EXECUTE` restrito por consumidor: `functions.md` de produção confirma 6 funções de limpeza só com `service_role`, sem `authenticated`.
+- **linha 1218** — `pg_net` ativo em produção (0.20.0), crons que usam `net.http_post` rodando com sucesso.
+- **linha 1238** — `schema-drift.yml`: última run agendada (23/11) `success`; `types.ts` ressincronizado por #523 e mantido por #569/#563.
+- **linha 1386** — Secret `DATABASE_URL`: #479 trocou para `PROD_DB_URL` (existe como repo secret desde 13/11); run real do CI confirma o step rodando com sucesso.
+- **linha 1387** — Os 4 gates de banco (Observability, pgTAP, Gate #35, Gate #26) rodaram de fato contra produção pela 1ª vez (run 46170236161, 28/11), todos `success`.
+- **linha 1630** — Varredura `search_path` em funções `SECURITY DEFINER`: 177 funções, 0 sem `search_path` no snapshot de produção.
+- **linha 1792** — `RLS_MATRIZ_NEGATIVA.md`: policy legada "Auth users can read" em `anexos_financeiros` **não existe mais** em produção; já tinha sido substituída por policies por empresa antes de 20/11, só o doc não foi atualizado.
+- **linha 1809** — As 4 migrations do grupo 2 do drift de 17/11 (PR #440) continuam aplicadas e confirmadas em produção, sem regressão.
+- **linha 1810** — Nome de coluna "ativa" (PR #441): confirmado que é campo de objeto TS em memória, não coluna de banco; produção não tem coluna `ativa` em `empresas` (é `ativo`), código já usa o nome certo em toda consulta real.
+- **linha 1832** — `capture_index_usage_snapshot()`: cron `capture-index-usage-daily` ativo e com 3 execuções `succeeded` consecutivas em produção (27-29/11).
+- **linha 2132** — `db-types-drift` superado pelo `schema-drift.yml`: runs reais confirmam sucesso contínuo via API do GitHub Actions.
+- **linha 2174** — Causa raiz do fail-open dos gates de CI (secret `DATABASE_URL` inexistente) corrigida por #479; runs de 29/11 mostram os gates reagindo a drift real de produção.
+- **linha 2265** — Aba "Régua de Cobrança" em Configurações: #571 trocou a UI fictícia por `ReguaCobrancaConfig` com leitura/gravação real em `regua_cobranca` (tabela confirmada em produção).
+- **linha 2271** — Relatórios tributários agendados: #572 criou o cron `enviar-relatorios-tributarios` (job #58), 3 execuções `succeeded` em 29/11.
+- **linha 2272** — Alertas tributários diários: mesmo #572, cron `gerar-alertas-tributarios-diario` (job #57) rodando com sucesso em produção; só resta o texto fixo "06:00" (deveria ser "06:15") no painel, cosmético.
+- **linha 2371** — Edge function `enviar-relatorios-tributarios-agendados`: deixou de ser órfã, cron real agendado e `succeeded` em produção (3 execuções em 29/11).
+- **linha 2401** — `FiscalHealthBadge.tsx`: deixou de ser órfão (#528), renderizado em `ConformidadeFiscalTab`, roteado e consumindo RPC real confirmada em produção.
+- **linha 2441** — `acessos_suspeitos`: achado já estava correto em 20/11 (não era pendência); confirmado de novo, sem regressão.
+- **linha 2498** — Secrets de `prod-migrate` para DDL real: já funcionava em 20/11; #583 reforçou validação de `SUPABASE_DB_PASSWORD` sem regressão.
+- **linha 2508** — Guards de secret ausente em `schema-drift.yml` + fallback de PR degradado: código mantido e os 3 secrets/variáveis (`PROD_DB_URL`, `SUPABASE_ACCESS_TOKEN`, `PROD_PROJECT_REF`) confirmados existentes; runs reais em produção.
+- **linha 2841** — CB-05 Régua/templates em Configurações: mesma correção de #571 (acima), tabelas `regua_cobranca`/`regua_cobranca_etapas`/`templates_cobranca` confirmadas em produção.
+- **linha 2871** — CT-12 Simulações de elisão: #575/#576 gravam `elisao_simulacoes_regime` com dados reais; migration de reconciliação de colunas confirmada aplicada em produção.
+- **linha 2900** — NF-05 Lista/KPIs de Notas Fiscais: #573 troca estado vazio por `useNotasFiscaisLocais()` lendo dados reais; produção tem ~80 linhas reais em `notas_fiscais`.
+- **linha 3218** — Gates de banco condicionais a `DATABASE_URL`: comparação direta de runs do GitHub Actions (19/11 "skipped"/inconclusivo vs. 29/11 "success") confirma a correção rodando em produção. Ressalva: o CI ainda não falha (só registra "inconclusivo") se o secret um dia desaparecer de novo — a recomendação original de "falhar sem secret" não foi implementada estruturalmente.
+
+#### RESOLVIDO_NO_CODIGO (mergeado em `main`, efeito em produção não verificável nesta rodada — 14 itens)
+
+- **linha 945** — Paridade do `schema-drift.yml`: código inalterado e correto; confirmação de execução verde é workflow de CI, fora do alcance do snapshot de banco.
+- **linha 1060** — Deadlock do gate `REQUIRED_MIGRATIONS`: lógica intacta, sem regressão desde 20/11.
+- **linha 1184** — Mapa Graphify: regenerado por #545 (29282 nodes, "Built from commit 2c2486f2"), mas já 48 commits atrás do HEAD — auto-sync não alcançou.
+- **linha 1344** — Mesmo achado do Graphify (snapshot do grafo), mesma ressalva de defasagem.
+- **linha 1947** — PER/DCOMP: continua corretamente "fail closed" (recusa transmitir sem homologação real), sem mudança desde 20/11.
+- **linha 2268** — Baixa automática por extrato: #482/#574 corrigem `conta_bancaria_id` hardcoded e engolimento de falhas, com testes novos; efeito em produção não verificável sem transação viva.
+- **linha 2270** — Painel de obrigações acessórias: #482 corrige a rota morta do dashboard.
+- **linha 2279** — Conciliação automática: #482 corrige a ordem (persiste antes de contar), com tratamento de falha reforçado.
+- **linha 2518** — `CommandPalette.tsx`: já estava corrigido antes de 20/11 (doc desatualizado, não o código).
+- **linha 2618** — Regeneração semanal de `types.ts` com PR automático: código confirmado, execução real de longo prazo fora do escopo deste snapshot.
+- **linha 2619** — Paridade migrations↔schema + gate de formatação: confirmado presente no código.
+- **linha 2759** — CR-10 Vincular manualmente: #574 substitui toast "em desenvolvimento" por fluxo real de vínculo manual que entra na mesma baixa em massa.
+- **linha 2901** — NF-06 Baixar XML/DANFE: #573 troca toast de sucesso falso por URL assinada real ou erro explícito quando o arquivo não existe.
+- **linha 3108** — NF-e simulada (tela): mesma correção de #573 — leitura real do banco e XML/DANFE funcionais, sem confirmação direta em produção (mudança 100% frontend).
+
+### 12.3 Piorou / Era falso — más notícias e correções do erro da auditoria original (14 + 19)
+
+#### PIOROU (a defasagem aumentou ou houve regressão real, 14 itens)
+
+- **linha 236** — 7 migrations novas (26/11, PRs #569/#572/#576/#578) existem no repositório e **não estão aplicadas em produção**.
+- **linha 730** — `AUTOMACAO_LOCAL.md` diz "16 workflows preservados"; hoje são 21 (nova `rfb-upstream-watch.yml` via #491), defasagem maior.
+- **linha 758** — `openapi.yaml`: só 10 funções documentadas contra agora 60 com `verify_jwt=false` (eram 52) — gap de documentação subiu de 42 para 50.
+- **linha 1183** — Arquivos `.ts(x)` com mais de 400 linhas: subiram de 53 para 67; nenhum commit tocou o limite `max-lines` do ESLint.
+- **linha 1303** — `MATRIZ_AUTH_EDGE.md`: `verify_jwt=false` subiu de 72 para 85 ocorrências (5 PRs novas), 10 funções novas fora da matriz.
+- **linha 1447** — Doc de evidência diz "104 funções"; hoje são 110 no `functions-deploy.yml` e 116 em disco.
+- **linha 1920** — `asaas-proxy/index.ts`: em vez de ser decomposto, cresceu para 1436 linhas.
+- **linha 2073** — `AGENTS.md`/`docs/agentes/sistema.md`/`EDGE_FUNCTIONS_CATALOG.md` citam 105/106/87 Edge Functions; hoje são 116 reais — nenhum dos 3 documentos foi atualizado, a defasagem aumentou.
+- **linha 2155** — `supabase-js@2.49.4` nas Edge Functions: subiu de 98 para 104 arquivos, 6 PRs novas nascendo já pinadas na versão antiga.
+- **linha 2173** — Anti-padrão de `formatCurrency` local: de "5 telas" para 17 arquivos, com 1 ocorrência nova introduzida pelo próprio #578.
+- **linha 2311** — Arquivos/hooks >400 linhas (modularização Fase 2): subiu de 54 para 67; `useConciliacaoPage.ts` cresceu de 457 para 465 linhas.
+- **linha 3040** — Paridade dirs×deploy das Edge Functions: hoje há 5 funções no código sem aparecer como `ACTIVE` no snapshot de produção (`credito-analise`, `credito-solicitacao`, `sync-aliquota-referencia`, `sync-catalogo-ncm-nbs`, `sync-fundamentacao-legal`) — 3 delas chamadas por crons reais de produção.
+- **linha 3075** — `supabase-js@2.49.4`: mesma regressão da linha 2155, confirmada por 6 commits que só replicam o pin antigo.
+- **linha 3090** — `AGENTS.md` continua dizendo "Vite 6, React 18, 105 Edge Functions"; real hoje é Vite 8/React 19/111 Edge Functions deployadas — defasagem maior que em 20/11.
+
+#### ERA_FALSO (o achado da auditoria original de 20/11 estava incorreto, 19 itens)
+
+- **linha 463** — `etapa_cobranca` **não é enum** no banco (é `text` livre); o enum só existe no `CREATE TYPE` da migration, nunca foi usado — é drift migration×produção, não achado de funcionalidade.
+- **linha 546** — `SkeletonCard` **existe** em `skeleton.tsx:90/295`, já existia antes da auditoria.
+- **linha 552** — `RichTooltip` **existe** em `tooltip.tsx:45-61/174`, já existia antes da auditoria.
+- **linha 556** — `Spotlight` (command palette) **existe** em `command.tsx:248-266/382`, já existia antes da auditoria.
+- **linha 949** — O achado combinava dois subitens: `audit_logs` foi de fato limpo (confirmado em produção), mas `frontend_error_logs` continua com 11 tabelas-resíduo em produção — explicitamente fora do escopo aprovado, não "resolvido" como constava.
+- **linha 991** — A contagem "106 pastas" do doc estava certa; a auditoria original é que errou ao citar "105". Hoje são 114 no repo, 109 `ACTIVE` em produção.
+- **linha 1147** — Concorrência de cota de IA: já estava corrigida (`pg_advisory_xact_lock`) no próprio commit-base usado pela auditoria, antes dela ser escrita.
+- **linha 1315** — "Só Integration tests é obrigatório" estava errado: os dois checks (`Unit tests` e `Integration tests`) já eram obrigatórios em 20/11.
+- **linha 1329** — O drift de "562 só local / 324 só banco" não existia na auditoria (era 0/0); existe hoje um drift novo e menor — 7 migrations de 26/11 fora do ledger, 2 delas (crons tributários, `analises_credito`) confirmadas não aplicadas em produção.
+- **linha 1335** — As 6 branches recuperadas já estavam registradas em `inventario-branches-2026-11-16.md` e preservadas em tags, antes de 20/11.
+- **linha 1345** — As 4 funções de IA citadas já tinham teste de autenticação (401 sem token) desde antes da auditoria.
+- **linha 1573** — Web-vitals **já eram persistidos** em `frontend_performance_logs` (~30,7k linhas em produção); só o runbook está desatualizado, dizendo que ficam "só em console".
+- **linha 1632** — `FORCE ROW LEVEL SECURITY` em `audit_logs`/`frontend_error_logs` já nomeava essas duas tabelas explicitamente, confirmado em produção.
+- **linha 1661** — Produção **já lê o Vault** para `internal_job_secret()`; falta só uma migration no repo documentando essa versão (para não regredir num replay).
+- **linha 1669** — O GAP do bucket "financeiro" (sem isolamento por empresa) já estava fechado desde 13/10, antes da auditoria. Achado novo: o bucket `comprovantes-financeiro` tem policies só por `bucket_id`, sem escopo de tenant.
+- **linha 1945** — Benchmarking setorial: o grep original usou caminho errado; os arquivos reais (`BenchmarkingSetorial.tsx`, `useBenchmarkSetorial.ts`) **continuam simulados**, sem mudança — o mock não some, só não tinha sido encontrado.
+- **linha 1949** — `docs/execucao-cline/` já tinha 5 arquivos (não 3) antes da auditoria, mas ainda faltam 4 artefatos exigidos (`MATRIZ_DIVERGENCIAS_BD`, `GENEALOGIA_MIGRATIONS`, `CANDIDATOS_HIGIENE`, `RELATORIO_FINAL`).
+- **linha 2380** — `ci-security-gate-log`/`compare-schemas`/`mcp-query`/`n8n-callback`: a própria auditoria já concluía "não órfã", não era pendência real.
+- **linha 2501** — Mitigação GHSA-mrhx-c7xc-m3w5 já existia em `_shared/validation.ts` antes da auditoria; a dúvida era só limitação de busca por nome de arquivo.
+
+### 12.4 Avançou parcialmente (64 itens, resumo)
+
+| Linha | Item | O que falta |
+|---|---|---|
+| 139 | Drift repo×produção (colunas só em prod, supabase-js) | Replay limpo no CI, versionar colunas só-prod, atualizar supabase-js nas 93 edges |
+| 193 | Edge Functions órfãs (13) | Aplicar migration pendente e decidir destino das 12 restantes |
+| 195 | Componentes de negócio sem importador | Ligar ou remover os 9 + 29 do kit ui |
+| 223 | Automações sem job real (16 funções) | Aplicar migrations pendentes e redeployar função com verify_jwt=false |
+| 228 | 12 Edge Functions sem invocador | Aplicar migration de cron; decidir destino das 11 órfãs |
+| 234 | 39 componentes de produto sem importador | Rotear/remover 7 restantes; deploy do FiscalHealthBadge não confirmado no Vercel |
+| 347 | `sanitize.ts` inexistente, escape local | Unificar helper de sanitização |
+| 366 | Importação XML NFe | Upload de terceiros ainda no navegador; edge nova só cobre NF-e de saída |
+| 845 | Política de crédito automatizada | Aplicar migrations e deployar `credito-analise`/`credito-solicitacao` com segredos |
+| 863 | Timezone por usuário | Persistência resolvida; uso na formatação de datas, não |
+| 867 | Workflow builder visual no-code | Só a régua de cobrança (caso específico) ficou madura |
+| 974 | Policy ALL sem restrição por papel (creditos_tributarios) | Versionar o DROP POLICY numa migration |
+| 990 | Doc de testes congelado (254/3040) | Atualizar com execução real do vitest no HEAD |
+| 1055 | Specs E2E financeiras em quarentena (18) | Ondas 2+ do plano RT/RFB não avançaram |
+| 1069 | Grafo não commita saída automaticamente | Job ainda não automatiza a regeneração |
+| 1128 | Matriz CRUD/testes cross-tenant | 3 scripts citados ainda fora do CI |
+| 1138 | Views/matviews security_invoker | Falta teste automatizado de isolamento/refresh |
+| 1149 | CI não cobre todas Edge Functions | Lint preso em 14, check subiu para 17 de 116 |
+| 1158 | NF-e simulada (homologação real) | Homologação SEFAZ e wiring do hook de cancelamento |
+| 1210 | Diff semântico de DDL | Falta ser bloqueante no Gate #26 |
+| 1217 | Buckets (verificação live) | Versionar `comprovantes-financeiro`; alinhar MIME |
+| 1219 | Cron 24 com erro de permissão | Corrigir ou remover |
+| 1224 | `importar-xml-nfe` edge | Registrar decisão (RPC atômica já cobre) |
+| 1241 | Isolamento multiempresa — teste com 2 tenants reais | Teste de integração/E2E ainda não existe |
+| 1269 | Retenção/atualização do grafo | Reativar workflow `graphify.yml` |
+| 1497 | 12 chaves fantasma em `kpi.json` | Limpar 8 workflows `zz*` ainda registrados |
+| 1627 | Gate CI contra DDL fora de migrations | Job que falhe em diff-filter=MD ainda não existe |
+| 1671 | Matriz cruzada Deno (RLS) | `rls_tenant.test.ts` continua inexistente |
+| 1682 | Baseline de 30 crons | Incluir os 2 crons novos (57/58) |
+| 1706 | Policies `USING(true)`/owner-sem-tenant | Sem mudança no período |
+| 1707 | `gate_36_funcoes_sem_revoke` nominal | Fluxo equivalente existe, mas não com esse nome |
+| 1714 | Recriar 8 crons HTTP | Falta migration formal documentando |
+| 1740 | E2E contra destino certo | Secret não verificável nesta sessão |
+| 1755 | `supabase test db` (pgTAP) | — |
+| 1757 | Realtime só em `performance_alerts` | Doc não atualizado |
+| 1762 | Baseline de integridade defasado | Regenerar de novo (+2 crons) |
+| 1791 | GAPs P1/P2 "nunca derrubadas" | 9 policies owner-sem-tenant continuam |
+| 1794 | E2E da matriz RLS contra staging | Testes ainda fora do CI |
+| 1880 | Painel de prontidão por módulo | Matriz de 5 estados ausente |
+| 1921 | Mapa Graphify atualizado | Novo `graphify update .` necessário (drift esperado) |
+| 1972 | Decidir destino NF-e (ADR) | ADR formal ainda não existe |
+| 1975 | Gates de banco sem secret só registram "inconclusivo" | Não falham (`exit 1`) |
+| 1978 | Isolamento multiempresa toda superfície | Storage/Realtime/caches fora do gate |
+| 2014 | Anti-replay em webhooks | Tabela em produção sem migration no git |
+| 2079 | Changelog congelado | Falta release versionado e changelog vivo |
+| 2084 | Paginação server-side em 4 lugares | Confirmar/corrigir os 4 pontos |
+| 2087 | `src/services` inexistente na doc | Corrigir `ARCHITECTURE.md` |
+| 2207 | Grafo reconstruído | Rodar `graphify update .` de novo |
+| 2266 | "Salvar Configurações" só toast | Conectar `alertasVencimento`/tema escuro de fato |
+| 2269 | Quorum salvo mas nunca exigido | Destravar UI (backend com quorum real já em produção) |
+| 2296 | Gates dependentes de `DATABASE_URL` | Desenho intencional; confirmar secret correto |
+| 2346 | E-mails transacionais em modo simulado se faltar secret | Confirmar envio real com `simulated:false` |
+| 2443 | `catalogos_fiscais_cargas` órfã | — |
+| 2449 | Tabela `simulacoes` sem consumidor | App usa `elisao_simulacoes_regime` |
+| 2477 | 106 Edge Functions, 13 órfãs | — |
+| 2758 | Baixa automática por extrato | — |
+| 2773 | Multinível/quorum (`aprovadores_obrigatorios`) | — |
+| 2884 | Motor duplicado/simuladores órfãos | Eliminar duplicação (invocar ou apagar) |
+| 2906 | NF-e recebida → Conta a Pagar | Fluxo continua manual |
+| 2967 | Fornecedores por empresa | Policy de isolamento ainda só por `user_id` |
+| 3038 | Gates de banco sem `DATABASE_URL` (skip, não falha) | Fazer falhar em vez de pular |
+| 3171 | Matriz de conformidade de contratos | Regenerar para 114 funções |
+| 3172 | 44 pares de coluna divergentes | Rodar comparação de novo |
+| 3292 | Baixa automática — matching por valor±0,05/data | — |
+
+### 12.5 Planos novos auditados (NP01-NP12)
+
+#### NP01-NP03 — `docs/PLANO_FRONTEND_190_ETAPAS_2026-11-22.md` (190 etapas)
+
+| Grupo | FEITO | PARCIAL | NÃO_FEITO | NÃO_VERIFICÁVEL |
+|---|---|---|---|---|
+| NP01 (seções 0-2, E-001 a E-065) | 8 | 7 | 69 | 8 |
+| NP02 (E-066 a E-130) | 1 | 0 | 63 | 1 |
+| NP03 (E-131 a E-190) | 1 | 4 | 55 | 0 |
+
+Mais graves ainda não feitas: CSP com `unsafe-inline`/`unsafe-eval` (E-005); MFA decorativo sem checagem de `aal` (E-029); páginas administrativas sem `requiredRoles` (E-030); shell remonta a cada navegação, 89 páginas com `<MainLayout>` e só 1 `<Suspense>` (E-066); `select('*')` sem filtro de empresa para KPI no cliente (E-067); dialogs sem altura máxima no desktop (E-131); `min-w-[800px]` ainda global em `ui/table.tsx` (E-132); projeto Playwright mobile inexistente (E-137).
+
+#### NP04-NP06 — `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_2026-11-22.md` (200 etapas)
+
+| Grupo | FEITO | PARCIAL | NÃO_FEITO | NÃO_VERIFICÁVEL |
+|---|---|---|---|---|
+| NP04 (seções 0-1, N-001 a N-050) | 9 | 27 | 53 | 2 |
+| NP05 (N-051 a N-120) | 0 | 1 | 69 | 0 |
+| NP06 (N-121 a N-200) | 0 | 3 | 100 | 6 |
+
+Mais graves: 13 atalhos Alt+letra com busca do Header decorativa; paleta de comandos com 51 comandos manuais, não derivados das 130 rotas reais; 4 wizards sem estado na URL, `ui/wizard.tsx` morto; PWA só com ícones SVG, sem PNG; telemetria só de erro/Web Vitals, sem `page_view`; onboarding tributário cai em tela vazia ao retomar (N-121); tour de onboarding reinicia do passo 1 a cada troca de tela (N-122); troca de empresa no meio de formulário descarta trabalho sem aviso (N-123).
+
+#### NP07 — `PLANO_RTC_RECEITAFEDERAL_100_ETAPAS.md` + `PLANO_INTEGRACAO_RECEITAFEDERAL_100_ETAPAS.md` (arquivado)
+
+FEITO 20, PARCIAL 56, NÃO_FEITO 87, NÃO_VERIFICÁVEL 37. Mais graves não feitas: entendimento do motor de cálculo por expressão (JEXL/ADR-001) ainda não documentado; mapeamento do Simples Nacional (anexos, faixas, fator R); mapeamento do DANFSE; tabela `tratamentos_tributarios` espelhando regras; tabelas `ncm_aplicavel`/`nbs_aplicavel`.
+
+#### NP08 — `docs/receitafederal/PLANO_100_ETAPAS_RT_RFB.md`
+
+FEITO 44, FEITO_EM_PRODUÇÃO 15, PARCIAL 14, NÃO_FEITO 27. Mais graves não feitas: feature flag `rt_motor_v2` por empresa; remoção do snapshot pré-correção após fases 1-2 ficarem verdes; tabela `rfb_calculos` (cache/idempotência); fixture oficial IBS/CBS validada pela calculadora RFB; decisão de topologia da calculadora oficial (marcada com atenção no plano original).
+
+#### NP09 — `docs/receitafederal/PLANO_CONFORMIDADE_RT_RECEITAFEDERAL_100_ETAPAS.md`
+
+FEITO 53, FEITO_EM_PRODUÇÃO 14, PARCIAL 14, NÃO_VERIFICÁVEL 23, NÃO_FEITO 1 (fixture oficial de XML com IBS/CBS validada pela calculadora RFB — mesmo item do NP08).
+
+#### NP10 — `docs/receitafederal/PLANO_MELHORIAS_100_ETAPAS_CADASTRO_FISCAL.md`
+
+NÃO_FEITO 97 de 100 etapas (PARCIAL 1, NÃO_VERIFICÁVEL 2) — plano praticamente não iniciado: faltam o ADR-005 de avaliação de repositórios terceiros, inventário de CNPJ no código, inventário de integrações externas com proteção (retry/breaker/timeout), snapshot de regressão dos validadores (baseline pré-alfanumérico) e a feature flag `cnpj_alfanumerico` (marcada com atenção no plano original).
+
+#### NP11 — `docs/qa/01-INVENTARIO.md` a `05-PROGRESSO.md`
+
+NÃO_FEITO 47, PARCIAL 2, NÃO_VERIFICÁVEL 2, FEITO_EM_PRODUÇÃO 2, FEITO 1. Mais graves: bloco "Cobertura por camada" prometido para a Fase 2, nunca acrescentado; matriz de cenários ator×estado×entrada×condição nunca criada; 58 tabelas com `empresa_id` sem policy via `empresa_acessivel()`, ditas corrigidas pelas etapas 001-014 mas não corrigidas; `clientes` aceita `empresa_id` nulo; `fornecedores` isolado só por `user_id` (mesmo gap da linha 2967 acima).
+
+#### NP12 — Cluster ADR/RFB e docs alterados (`ADR-003`, `ADR-004`, `BLING_NFE_IBSCBS.md`, `DADOS_ABERTOS_RFB.md`, `FONTES_NORMATIVAS.md`, `SCHEMA_FISCAL_ATUAL.md`, `VERSOES_RFB.md`, `README.md`, `rfb-changelog-state.json`, trechos de `prod-readiness.md`/`CHANGELOG.md`/`SECURITY_RULES.md`/`vercel-deploy.md`/`archive/README.md`/`ci/README.md`/`MATRIZ_EDGE_TABELA.md`)
+
+FEITO 22, FEITO_EM_PRODUÇÃO 7, PARCIAL 9, NÃO_VERIFICÁVEL 5, NÃO_FEITO 3, MARCADA_FEITA_NÃO_ENCONTRADA 1. O item marcado-feito-não-encontrado: o plano cita "Acórdão TCU 2933/2026", número que não foi localizado (o correto seria 2833/2025-P). NÃO_FEITO: request real de homologação (criar NF-e com/sem enquadramento IBS/CBS no Bling) para confirmar origem do grupo; faixa exata de artigos do ADCT (124-133 citado vs. possivelmente 124-136, não confirmada em texto oficial); `MATRIZ_EDGE_TABELA.md` desatualizada quanto às 4 Edge Functions novas de RT/RFB.
+
+### 12.6 Comportamento dos 101 commits
+
+Dos 176 pares commit↔achado identificados: 26 **RESOLVE** diretamente um achado da auditoria (refletidos nas listas 12.2 acima), 84 **AVANÇAM** parcialmente (refletidos em 12.4), 52 são **SEM_RELAÇÃO** com qualquer achado da auditoria, 1 **REGRIDE** e 13 trazem **gap totalmente novo** (funcionalidade nova mergeada, mas incompleta ou não integrada).
+
+**REGRIDE (1):**
+- Commit `6a460498`: remove a geração de EFD-IBS/CBS do exportador SPED (`sped-generator`), reduzindo o conjunto de leiautes que o sistema gera (passa a gerar só EFD-Contribuições) e marca o formato como "Em breve" na UI. Motivação do próprio commit: o leiaute EFD-IBS/CBS gerado antes simulava um formato ainda não publicado pela RFB — redução deliberada de uma funcionalidade fabricada, não uma regressão por acidente. Linha da auditoria: 2342.
+
+**NOVO_GAP (13) — funcionalidade nova, mergeada em `main`, mas incompleta ou não integrada ponta a ponta:**
+- `a9d11242` (#578) — `functions-deploy.yml` não inclui `credito-analise`/`credito-solicitacao` na lista de opções: não há caminho de deploy controlado para elas hoje, embora migrations e UI já estejam em produção.
+- `e7ba8667` (#567) — `sync-catalogo-ncm-nbs`: o próprio PR precisou de 3 fixes para um bug de vigência reaberta sobrescrevendo encerramento; execução real em produção não confirmável (função não deployada, ver linha 3040).
+- `acf2202a` (#577) — Novo módulo `natureza-operacao.ts` (CFOP por UF emissor/destinatário) implementado e testado, mas sem nenhum consumidor em produção — gap não listado na auditoria original.
+- `26cb299c` — Sync diário de catálogos NCM/NBS: cron ativo e "succeeded" em produção, mas as 2 Edge Functions de destino (`sync-catalogo-ncm-nbs`, `sync-aliquota-referencia`) não aparecem como deployadas; tabelas `catalogo_ncm`/`catalogo_nbs` com 0 linhas 3 dias depois — provável 404 silencioso no `net.http_post`.
+- `f7e08e43` — Catálogo oficial `cClassTrib` com ~170 linhas em produção, mas erro de leitura cai silenciosamente para lista vazia, sem alerta.
+- `6a460498` — Validador NCM×CST×cClassTrib (regras REG-010 a REG-013): regras suprimidas enquanto o catálogo estiver vazio (catálogo `catalogo_ncm` com 0 linhas hoje) — não produz nenhum alerta real ainda.
+- `6a460498` — Cron `reprocessar-creditos-ibscbs`: nasceu com migration, cron e produção funcionando — registrado como gap novo só por ser funcionalidade sem equivalente na auditoria de 20/11, não por estar incompleto.
+- `6a460498` — Edge `guardar-xml-nfe-autorizada`: nova, `ACTIVE` em produção, já integrada ao fluxo do Bling — mesmo caso, gap "novo" só por ineditismo.
+- `19a3b160` — Créditos CBS/IBS: parser agora lê o valor real de IBS/CBS/IS da nota, mas o hook que grava o crédito ainda usa alíquota estimada — captura ponta a ponta incompleta.
+- `ce2dfdba` — Remoção de `rt-snapshot-pre-correcao.test.ts` (1182 linhas) com alegação de que a baseline estava preservada em `ADR-003-AUDITORIA-RT-2026-11-21.md`; o ADR tem 33 linhas e não menciona baseline/snapshot — alegação falsa, o arquivo só foi restaurado por um commit posterior.
+- `9e6fc7bd` — Função `aplicarOrdemBeneficios` (art. 7º-A LC 214/2025): implementada, sem nenhum chamador e sem teste.
+- `f22be434` (#491) — Workflow `rfb-upstream-watch.yml` de vigilância de versões RFB: infraestrutura nova sem cobertura de teste automatizado.
+- `11779f6e` — Backend de quorum de aprovação agora suporta `>1` (RPC real), mas a UI continua travada em "quorum = 1" com texto afirmando que o backend não suporta — mensagem na tela ficou desatualizada e incorreta (mesmo gap da linha 2269 em 12.4).
+
+### 12.7 Crítico de cobertura final
+
+**Lacunas (6, listadas por extenso):**
+
+1. `credito-analise` e `credito-solicitacao` (PR #578) não têm bloco `[functions.<nome>]` em `supabase/config.toml` e não aparecem como implantadas no snapshot de produção. `credito-analise` **tem tela com rota e botões reais** (`AnaliseCreditoPanel`, roteada em `financeiroRoutes.tsx:181`) chamando uma função que não está em produção.
+2. Os secrets `CHAMPIONS_CREDITO_CALLBACK_SECRET` (obrigatório), `CHAMPIONS_CREDITO_CALLBACK_URL` e `CHAMPIONS_CREDITO_WEBHOOK_SECRET`, declarados em `env.manifest.json` como exigidos pelas novas funções de crédito, **não existem no Vault de produção** (11 secrets no vault, nenhum com esses nomes).
+3. 3 das 6 crons novas de Reforma Tributária (`sync-aliquota-referencia-uf`, `sync-aliquota-referencia-municipio`, `sync-fundamentacao-legal`) rodam e retornam "succeeded" em `pg_cron`, mas apontam para Edge Functions que não aparecem como implantadas — "cron succeeded" aqui só prova o enfileiramento assíncrono via `net.http_post`, não que a function respondeu; só `reprocessar-creditos-ibscbs` e `sync-catalogo-cclasstrib` foram confirmadas implantadas de fato.
+4. Verificação de completude dos demais arquivos alterados fora do escopo já coberto (`docs/ci/kpi.json`, `env.manifest.json`, `graphify.local.json`, baselines de integridade): nenhum contém roteiro de etapas planejadas além do já registrado no item 2 acima — sem lacuna adicional.
+5. Falha de rastreabilidade: um lote anterior desta mesma reverificação devolveu `{"lotes":[],"commits":[],"planos":[]}` vazio — não há como distinguir "nada falhou" de "perda do registro de falhas" nesse lote específico. Recomenda-se checagem manual.
+6. A varredura dos 101 commits por funcionalidade nova incompleta foi feita por amostragem dirigida (8 Edge Functions novas + ~45 migrations de Reforma Tributária/crédito), não commit a commit — recomenda-se um lote dedicado para varredura completa dos demais commits fora desse escopo.
+
+**Contradições substantivas (3 — a maior parte do que o crítico de cobertura levantou era ruído de formatação, sem achado adicional):**
+
+1. Divergência na data do snapshot `contexto` usado como base: a reverificação cita "28/11 17:32 UTC" como commit mais recente, mas um `git fetch` já trouxe `20e87e84` de "29/11 18:18 UTC" — um dia depois. Antes de qualquer leitura de "o que está em produção hoje", é preciso fixar qual versão do snapshot é a oficial.
+2. "Cron succeeded" foi usado em alguns achados (12.2/12.6) como prova de que uma Edge Function está funcionando — mas isso só confirma o enfileiramento do `net.http_post`, não a resposta HTTP real. Para os 3 crons da lacuna 3 acima, essa leitura errada teria classificado erroneamente um gap como resolvido.
+3. `docs/ci/kpi.json`: `taxa_falha_7d` do `ci.yml` subiu de 6,1% (baseline) para 15,8% (HEAD), com `custo_semana_min` caindo de 28675,2 para 5681,6 (menos execuções, proporcionalmente mais falhas). Qualquer afirmação de "CI estável" em `prod-readiness.md`/`CHANGELOG.md` nesta janela deve ser confrontada com esse número — não investigado a fundo nesta rodada.
