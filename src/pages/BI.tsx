@@ -34,8 +34,10 @@ export default function BI() {
   }, [currentEmpresaId]);
 
   const { data: empresas = [] } = useEmpresas();
-  const { data: contasPagarBase = [] } = useContasPagar();
-  const { data: contasReceberBase = [] } = useContasReceber();
+  const { data: contasPagarBaseAgregado } = useContasPagar();
+  const contasPagarBase = contasPagarBaseAgregado?.rows ?? [];
+  const { data: contasReceberBaseAgregado } = useContasReceber();
+  const contasReceberBase = contasReceberBaseAgregado?.rows ?? [];
   // Normaliza `valor` (nullable na view) uma única vez: consumo sempre como number
   const contasPagar = useMemo(
     () => contasPagarBase.map((c) => ({ ...c, valor: c.valor ?? 0 })),

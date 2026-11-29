@@ -72,7 +72,8 @@ export default function DashboardReceber() {
   const setStatusFilter = (v: string) => filtersController.setField('statusFilter', v);
   const setClienteId = (v: string) => filtersController.setField('clienteId', v);
 
-  const { data: contasReceber = [] } = useContasReceber();
+  const { data: contasReceberAgregado } = useContasReceber();
+  const contasReceber = contasReceberAgregado?.rows ?? [];
   const { data: empresas = [] } = useEmpresas();
   const { data: clientes = [] } = useClientes();
   const { data: vendedores = [] } = useVendedores();

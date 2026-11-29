@@ -56,8 +56,10 @@ interface BenchmarkResult {
 export default function BenchmarkingSetorial() {
   const [result, setResult] = useState<BenchmarkResult | null>(null);
 
-  const { data: contasPagar = [] } = useContasPagar();
-  const { data: contasReceber = [] } = useContasReceber();
+  const { data: contasPagarAgregado } = useContasPagar();
+  const contasPagar = contasPagarAgregado?.rows ?? [];
+  const { data: contasReceberAgregado } = useContasReceber();
+  const contasReceber = contasReceberAgregado?.rows ?? [];
   const { data: empresas = [] } = useEmpresas();
 
   // Calculate metrics from real data

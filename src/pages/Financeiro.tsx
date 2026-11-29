@@ -65,8 +65,10 @@ const quickLinks = [
 ];
 
 export default function Financeiro() {
-  const { data: contasPagar, isLoading: loadingPagar } = useContasPagar();
-  const { data: contasReceber, isLoading: loadingReceber } = useContasReceber();
+  const { data: contasPagarAgregado, isLoading: loadingPagar } = useContasPagar();
+  const contasPagar = contasPagarAgregado?.rows ?? [];
+  const { data: contasReceberAgregado, isLoading: loadingReceber } = useContasReceber();
+  const contasReceber = contasReceberAgregado?.rows ?? [];
   const { stats: boletosStats, isLoading: loadingBoletos } = useBoletos();
 
   const kpis = useMemo(() => {

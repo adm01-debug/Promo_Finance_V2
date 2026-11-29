@@ -44,8 +44,10 @@ export function useDashboardMetrics(filters: DashboardFilters) {
   const { data: empresas = [], isLoading: loadingEmpresas } = useEmpresas();
   const { data: centrosCusto = [], isLoading: loadingCC } = useCentrosCusto();
   const { data: contasBancarias = [], isLoading: loadingBancos } = useContasBancarias();
-  const { data: contasPagar = [], isLoading: loadingPagar } = useContasPagar();
-  const { data: contasReceber = [], isLoading: loadingReceber } = useContasReceber();
+  const { data: contasPagarAgregado, isLoading: loadingPagar } = useContasPagar();
+  const contasPagar = contasPagarAgregado?.rows ?? [];
+  const { data: contasReceberAgregado, isLoading: loadingReceber } = useContasReceber();
+  const contasReceber = contasReceberAgregado?.rows ?? [];
   const { data: clientes = [], isLoading: loadingClientes } = useClientes();
   const { count: aprovacoesPendentes } = useAprovacoesPendentesCount();
   const { divergencias } = useDivergenciasConciliacao();
