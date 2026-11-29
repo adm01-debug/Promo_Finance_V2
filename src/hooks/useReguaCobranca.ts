@@ -172,6 +172,7 @@ export function useFilaCobrancas(status?: string) {
 export function useExecucoesCobranca(empresaId?: string) {
   return useQuery({
     queryKey: ['execucoes-cobranca', empresaId],
+    enabled: !!empresaId,
     queryFn: async () => {
       let query = supabase
         .from('execucoes_cobranca')

@@ -5,6 +5,7 @@ import { useAuth } from '@/hooks/useAuth';
 export function useContratos(empresaId?: string) {
   return useQuery({
     queryKey: ['contratos', empresaId],
+    enabled: !!empresaId,
     queryFn: async () => {
       let query = supabase
         .from('contratos')
