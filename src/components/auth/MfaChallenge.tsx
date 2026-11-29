@@ -79,7 +79,13 @@ export function MfaChallenge() {
             <Button type="submit" className="w-full" disabled={enviando}>
               {enviando ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Confirmar c?digo'}
             </Button>
-            <Button type="button" variant="ghost" className="w-full" onClick={sair} disabled={enviando}>
+            <Button
+              type="button"
+              variant="ghost"
+              className="w-full"
+              onClick={sair}
+              disabled={enviando}
+            >
               Sair e usar outra conta
             </Button>
           </form>
