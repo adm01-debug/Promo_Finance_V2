@@ -8,27 +8,48 @@ import { parseContasReceberRows } from './views.schemas';
 
 /** Tamanho de cada página lida da view. */
 const PAGINA_CONTAS_RECEBER = 1000;
-/** Teto de segurança: além disso o agregado para de crescer e registra o corte. */
-const TETO_CONTAS_RECEBER = 20_000;
+/** Trava de segurança contra laço infinito — não é mais limite de dados. */
+const MAX_PAGINAS_CONTAS_RECEBER = 10_000;
+
+/**
+ * Resultado do agregado com o tamanho real do conjunto no servidor.
+ * `truncado` só é true se a trava de páginas for atingida, caso em que o
+ * consumidor precisa avisar que o KPI está incompleto.
+ */
+export interface ContasReceberAgregado {
+  rows: ContasReceberPainelRow[];
+  total: number;
+  truncado: boolean;
+}
 
 export function useContasReceber(empresaId?: string) {
-  return useQuery<ContasReceberPainelRow[]>({
+  return useQuery<ContasReceberAgregado>({
     queryKey: ['contas-receber', empresaId],
     queryFn: async () => {
       // Mesmo defeito corrigido em useContasPagar: este hook é consumido como
       // agregado (KPIs do painel de receber, BI, dashboards, demonstrativos,
       // tesouraria, conciliação) e não como lista paginada — a tabela usa
       // useContasReceberPaginated. Com `.limit(1000)` fixo, acima de mil
-      // títulos os totais encolhiam sem aviso. Agora lê em páginas até o fim,
-      // ordenando também por id para que o corte entre páginas seja estável
-      // quando houver vencimentos iguais.
+      // títulos os totais encolhiam sem aviso. Lê em páginas até o fim usando
+      // `count: 'exact'` na primeira página para saber o tamanho real do
+      // conjunto, de modo que o corte depende do servidor e não de um teto
+      // arbitrário. Ordena também por id para que o corte entre páginas seja
+      // estável quando houver vencimentos iguais.
       const linhas: unknown[] = [];
-      let truncado = true;
+      let total = Number.POSITIVE_INFINITY;
+      let pagina = 0;
+      let terminou = false;
 
-      for (let inicio = 0; inicio < TETO_CONTAS_RECEBER; inicio += PAGINA_CONTAS_RECEBER) {
+      for (; pagina < MAX_PAGINAS_CONTAS_RECEBER; pagina += 1) {
+        const inicio = pagina * PAGINA_CONTAS_RECEBER;
+        if (inicio >= total) {
+          terminou = true;
+          break;
+        }
+
         let query = supabase
           .from('vw_contas_receber_painel')
-          .select('*')
+          .select('*', pagina === 0 ? { count: 'exact' } : undefined)
           .order('data_vencimento', { ascending: true })
           .order('id', { ascending: true })
           .range(inicio, inicio + PAGINA_CONTAS_RECEBER - 1);
@@ -37,25 +58,34 @@ export function useContasReceber(empresaId?: string) {
           query = query.eq('empresa_id', empresaId);
         }
 
-        const { data, error } = await query;
+        const { data, error, count } = await query;
         if (error) throw error;
 
-        const pagina = (data ?? []) as unknown[];
-        linhas.push(...pagina);
-        if (pagina.length < PAGINA_CONTAS_RECEBER) {
-          truncado = false;
+        if (pagina === 0 && typeof count === 'number') total = count;
+
+        const lote = (data ?? []) as unknown[];
+        linhas.push(...lote);
+        if (lote.length < PAGINA_CONTAS_RECEBER) {
+          terminou = true;
           break;
         }
       }
 
+      const truncado = !terminou && linhas.length < total;
       if (truncado) {
-        logger.warn('useContasReceber: teto de linhas atingido, totais podem estar parciais', {
+        logger.warn('useContasReceber: trava de paginas atingida, totais podem estar parciais', {
           empresaId,
-          teto: TETO_CONTAS_RECEBER,
+          linhas: linhas.length,
+          total,
+          paginas: MAX_PAGINAS_CONTAS_RECEBER,
         });
       }
 
-      return parseContasReceberRows(linhas);
+      return {
+        rows: parseContasReceberRows(linhas),
+        total: Number.isFinite(total) ? total : linhas.length,
+        truncado,
+      };
     },
     staleTime: STALE_TIMES.financial,
   });

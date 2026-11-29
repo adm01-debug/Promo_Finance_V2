@@ -42,8 +42,10 @@ const CHART_COLORS = [
 export function ConsolidacaoMultiCNPJ() {
   const { data: empresas = [], isLoading: le } = useEmpresas();
   const { data: contas = [], isLoading: lc } = useContasBancarias();
-  const { data: pagar = [], isLoading: lp } = useContasPagar();
-  const { data: receber = [], isLoading: lr } = useContasReceber();
+  const { data: pagarAgregado, isLoading: lp } = useContasPagar();
+  const pagar = pagarAgregado?.rows ?? [];
+  const { data: receberAgregado, isLoading: lr } = useContasReceber();
+  const receber = receberAgregado?.rows ?? [];
 
   const isLoading = le || lc || lp || lr;
 

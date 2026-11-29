@@ -27,8 +27,10 @@ const SALDO_MINIMO_ALERTA = 1000;
 export function TesourariaCentralizada() {
   const { data: empresas = [], isLoading: le } = useEmpresas();
   const { data: contas = [], isLoading: lc } = useContasBancarias();
-  const { data: pagar = [] } = useContasPagar();
-  const { data: receber = [] } = useContasReceber();
+  const { data: pagarAgregado } = useContasPagar();
+  const pagar = pagarAgregado?.rows ?? [];
+  const { data: receberAgregado } = useContasReceber();
+  const receber = receberAgregado?.rows ?? [];
 
   const [filtroEmpresa, setFiltroEmpresa] = useState<string>('all');
   const [busca, setBusca] = useState('');

@@ -130,7 +130,7 @@ describe('useContasReceber', () => {
     ]);
     expect(calls[0].range).toEqual([0, 999]);
     expect(calls[0].eq).toEqual([]);
-    expect(result.current.data?.[0].cliente_nome_display).toBe('ACME');
+    expect(result.current.data?.rows[0].cliente_nome_display).toBe('ACME');
   });
 
   it('agrega todas as paginas: totais deixam de parar nos primeiros 1.000 titulos', async () => {
@@ -149,12 +149,44 @@ describe('useContasReceber', () => {
     const { result } = renderHook(() => useContasReceber('emp-1'), { wrapper: wrapper() });
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
 
-    expect(result.current.data).toHaveLength(1004);
+    expect(result.current.data?.rows).toHaveLength(1004);
+    expect(result.current.data?.truncado).toBe(false);
     expect(calls.map((c) => c.range)).toEqual([
       [0, 999],
       [1000, 1999],
     ]);
     expect(calls.every((c) => c.eq.length === 1 && c.eq[0][0] === 'empresa_id')).toBe(true);
+  });
+
+  it('passa de 20.000 titulos sem truncar: o fim vem do count do servidor', async () => {
+    // 21 paginas completas de 1.000 + 1 pagina final com 5 linhas = 21.005.
+    // O teto antigo de 20.000 cortaria em 20.000 e marcaria truncado.
+    const pagina = (prefixo: string, n: number) =>
+      Array.from({ length: n }, (_, i) => ({
+        id: `${prefixo}-${i}`,
+        cliente_nome_display: 'ACME',
+        valor: 1,
+        data_vencimento: '2026-01-15',
+        status: 'pendente',
+      }));
+
+    const TOTAL = 21_005;
+    for (let i = 0; i < 21; i += 1) {
+      nextResponses.push({
+        data: pagina(`p${i}`, 1000),
+        error: null,
+        count: i === 0 ? TOTAL : undefined,
+      });
+    }
+    nextResponses.push({ data: pagina('p21', 5), error: null });
+
+    const { result } = renderHook(() => useContasReceber('emp-1'), { wrapper: wrapper() });
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+
+    expect(result.current.data?.rows).toHaveLength(TOTAL);
+    expect(result.current.data?.total).toBe(TOTAL);
+    expect(result.current.data?.truncado).toBe(false);
+    expect(calls).toHaveLength(22);
   });
 
   it('propaga erro de uma pagina seguinte em vez de devolver agregado parcial', async () => {
@@ -217,7 +249,7 @@ describe('useContasPagar', () => {
     ]);
     expect(calls[0].range).toEqual([0, 999]);
     expect(calls[0].eq).toEqual([['empresa_id', 'emp-1']]);
-    expect(result.current.data?.[0].fornecedor_nome_display).toBe('Fornecedor X');
+    expect(result.current.data?.rows[0].fornecedor_nome_display).toBe('Fornecedor X');
   });
 
   it('agrega todas as paginas: KPIs deixam de parar nas primeiras 1.000 contas', async () => {
@@ -237,7 +269,8 @@ describe('useContasPagar', () => {
     const { result } = renderHook(() => useContasPagar('emp-1'), { wrapper: wrapper() });
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
 
-    expect(result.current.data).toHaveLength(2007);
+    expect(result.current.data?.rows).toHaveLength(2007);
+    expect(result.current.data?.truncado).toBe(false);
     expect(calls.map((c) => c.range)).toEqual([
       [0, 999],
       [1000, 1999],
