@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2b45156ae454fba5a61ff79dd9cdd79437ddf956` (2026-11-29T01:28:10-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4a4ccc4cb39ef3784833ceed5827c069b10e21ce` (2026-11-29T11:09:19-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2497), SQL (1166), Markdown (233), JavaScript (77), Python (46), JSON (45), Shell (29), YAML (26)
+- linguagens: TypeScript (2495), SQL (1166), Markdown (233), JavaScript (77), Python (46), JSON (45), Shell (29), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,15 +34,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4170 |
-| arquivos_codigo | 2618 |
-| linhas_codigo | 472313 |
+| arquivos_total | 4168 |
+| arquivos_codigo | 2616 |
+| linhas_codigo | 471770 |
 | rotas | 131 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
 | itens_menu | 120 |
 | modulos | 129 |
-| componentes | 999 |
+| componentes | 997 |
 | hooks | 280 |
 | edge_functions | 114 |
 | tabelas | 321 |
@@ -55,7 +55,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Onde ficam as coisas
 - telas: src/pages (128)
-- componentes: src/components (785), src/pages (209), src/hooks (2)
+- componentes: src/components (783), src/pages (209), src/hooks (2)
 - hooks: src/hooks (244), src/components (27), src/pages (5)
 - servicos_logica: src/lib (281), scripts/graphify (7), src/integrations (3)
 - testes: co-localizado (__tests__) (351), outro (118), co-localizado (*.test) (50)
@@ -74,7 +74,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/aprovacoes | 0 | 0 | 6 | 16 | 0 | 7 |
 | components/asaas | 0 | 0 | 26 | 6 | 2 | 14 |
 | components/audit | 0 | 0 | 10 | 3 | 0 | 3 |
-| components/auth | 0 | 0 | 16 | 11 | 2 | 8 |
+| components/auth | 0 | 0 | 14 | 11 | 2 | 8 |
 | components/bi | 0 | 0 | 6 | 0 | 0 | 0 |
 | components/bitrix | 0 | 0 | 6 | 0 | 0 | 0 |
 | components/bling | 0 | 0 | 14 | 43 | 2 | 22 |
@@ -480,8 +480,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - package.json (25)
 - bun.lock (23)
 - scripts/integrity/baseline/schema-counts.json (11)
-- .github/workflows/ci.yml (10)
 - src/integrations/supabase/types.ts (10)
+- .github/workflows/ci.yml (9)
 - docs/receitafederal/PLANO_100_ETAPAS_RT_RFB.md (9)
 - docs/receitafederal/PLANO_CONFORMIDADE_RT_RECEITAFEDERAL_100_ETAPAS.md (9)
 - scripts/automation.config.json (9)
@@ -652,6 +652,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-29 `4a4ccc4` fix: remove autocadastro público da tela de login (#606)
 - 2026-11-29 `2b45156` fix: alinha limites e MIME dos buckets NF-e ao contrato do prod-migrate (#603)
 - 2026-11-29 `efb1196` chore: regera baselines de integridade apos as migrations de producao (#605)
 - 2026-11-29 `2da3ced` fix: restaura default de integration_secrets.valor antes de semear segredos (#602)
@@ -666,7 +667,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-28 `7729a77` fix: remove teto silencioso de 20.000 linhas dos KPIs de contas a pagar/receber (#595)
 - 2026-11-28 `7ffee39` feat: layout autenticado monta uma vez e troca só o conteúdo da rota (E-066) (#588)
 - 2026-11-28 `3b2f142` chore: registra auditoria técnica de 20 dimensões (2026-11-28) (#592)
-- 2026-11-28 `791c714` perf: carrega ferramentas visuais de debug sob demanda (E-068) (#591)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

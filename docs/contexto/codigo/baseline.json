@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2b45156ae454fba5a61ff79dd9cdd79437ddf956",
+  "commit": "4a4ccc4cb39ef3784833ceed5827c069b10e21ce",
   "branch": "main",
-  "data_commit": "2026-11-29T01:28:10-03:00",
+  "data_commit": "2026-11-29T11:09:19-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "4a4ccc4",
+    "data": "2026-11-29",
+    "assunto": "fix: remove autocadastro público da tela de login (#606)"
+   },
    {
     "sha": "2b45156",
     "data": "2026-11-29",
@@ -126,14 +131,9 @@
     "sha": "254c8f9",
     "data": "2026-11-27",
     "assunto": "infra: agendar os crons tributarios que nunca rodavam (#572)"
-   },
-   {
-    "sha": "e7ba866",
-    "data": "2026-11-27",
-    "assunto": "infra: libera os 4 syncs de catalogos RFB no deploy controlado de Edge Functions (#567)"
    }
   ],
-  "arquivos_mudados_7d": 518,
+  "arquivos_mudados_7d": 517,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -210,12 +210,12 @@
     "mudancas": 11
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 10
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 10
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 9
    },
    {
     "arquivo": "docs/receitafederal/PLANO_100_ETAPAS_RT_RFB.md",
@@ -310,15 +310,15 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4170,
-  "arquivos_codigo": 2618,
-  "linhas_codigo": 472313,
+  "arquivos_total": 4168,
+  "arquivos_codigo": 2616,
+  "linhas_codigo": 471770,
   "rotas": 131,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 120,
   "modulos": 129,
-  "componentes": 999,
+  "componentes": 997,
   "hooks": 280,
   "edge_functions": 114,
   "tabelas": 321,
@@ -344,7 +344,7 @@
   },
   "e2e/auth": {
    "arquivos": 5,
-   "linhas": 517
+   "linhas": 486
   },
   "e2e/calculadora-tributaria.e2e.ts": {
    "arquivos": 1,
@@ -639,8 +639,8 @@
    "linhas": 44
   },
   "src/components": {
-   "arquivos": 1027,
-   "linhas": 170761
+   "arquivos": 1025,
+   "linhas": 170357
   },
   "src/config": {
    "arquivos": 2,
@@ -672,7 +672,7 @@
   },
   "src/pages": {
    "arquivos": 269,
-   "linhas": 46522
+   "linhas": 46414
   },
   "src/routes": {
    "arquivos": 17,

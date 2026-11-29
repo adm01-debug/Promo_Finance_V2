@@ -2117,7 +2117,6 @@
     "useContext",
     "useDeviceDetection",
     "useEffect",
-    "useMemo",
     "useMotionValue",
     "useNavigate",
     "useSpring",
@@ -2162,7 +2161,7 @@
     "alert",
     "progressbar"
    ],
-   "arquivos_puxados": 38
+   "arquivos_puxados": 35
   },
   {
    "protegida": false,

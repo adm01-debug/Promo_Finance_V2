@@ -62,9 +62,9 @@
   {
    "arquivo": "e2e/auth/login.e2e.ts",
    "tipo": "e2e",
-   "linhas": 180,
+   "linhas": 149,
    "testa": [],
-   "casos": 14
+   "casos": 11
   },
   {
    "arquivo": "e2e/auth/logout-real.e2e.ts",

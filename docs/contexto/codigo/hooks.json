@@ -7354,7 +7354,7 @@
    "hooks_exportados": [
     "useAuthPage"
    ],
-   "linhas": 439,
+   "linhas": 374,
    "dominio": "pages",
    "tabelas": [
     "password_reset_requests"

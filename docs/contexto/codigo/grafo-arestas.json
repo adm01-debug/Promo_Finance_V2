@@ -1242,10 +1242,6 @@
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts"
   ],
-  "src/components/auth/PasswordStrengthIndicator.tsx": [
-   "src/lib/logger.ts",
-   "src/lib/utils.ts"
-  ],
   "src/components/auth/PermissionGate.hoc.tsx": [
    "src/components/auth/PermissionGate.tsx"
   ],
@@ -1263,12 +1259,6 @@
    "src/hooks/useAuth.tsx",
    "src/hooks/useNivelGarantia.ts",
    "src/hooks/useSmartBack.ts"
-  ],
-  "src/components/auth/RegisterForm.tsx": [
-   "src/components/auth/PasswordStrengthIndicator.tsx",
-   "src/components/ui/button.tsx",
-   "src/components/ui/input.tsx",
-   "src/components/ui/label.tsx"
   ],
   "src/components/auth/SloFailureBanner.tsx": [
    "src/components/ui/alert.tsx",
@@ -8687,12 +8677,10 @@
    "src/components/auth/AuthBackground.tsx",
    "src/components/auth/ForgotPasswordForm.tsx",
    "src/components/auth/LoginForm.tsx",
-   "src/components/auth/RegisterForm.tsx",
    "src/components/auth/SloFailureBanner.tsx",
    "src/components/effects/AuroraBackground.tsx",
    "src/components/effects/BlurText.tsx",
    "src/components/ui/card.tsx",
-   "src/components/ui/tabs.tsx",
    "src/pages/Auth.hooks.ts"
   ],
   "src/pages/BI.tsx": [

@@ -777,13 +777,13 @@
   },
   {
    "modulo": "components/auth",
-   "arquivos": 16,
+   "arquivos": 14,
    "testes": 2,
-   "linhas": 2614,
+   "linhas": 2210,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 15,
+   "componentes": 13,
    "hooks_locais": [
     "useAuth",
     "useDefinirEmpresaPadrao",
@@ -9772,7 +9772,7 @@
    "modulo": "pages",
    "arquivos": 109,
    "testes": 1,
-   "linhas": 20501,
+   "linhas": 20393,
    "itens_menu": [
     "Action Matrix Audit",
     "Alertas",

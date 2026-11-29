@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2b45156ae4` · branch `main` · 2026-11-29 04:28 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4a4ccc4cb3` · branch `main` · 2026-11-29 14:09 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2400,7 +2400,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `forgot-email` | type=email | `src/components/auth/ForgotPasswordForm.tsx` |
 | `login-email` | type=email | `src/components/auth/LoginForm.tsx` |
 | `mfa-codigo` | max | `src/components/auth/MfaChallenge.tsx` |
-| `register-email` | type=email | `src/components/auth/RegisterForm.tsx` |
 | `verify-code` | max | `src/components/auth/TwoFactorSetup.tsx` |
 | `padrao-ncm` | max | `src/components/bling/ProdutoCclasstribDialog.tsx` |
 | `padrao-cst` | max | `src/components/bling/ProdutoCclasstribDialog.tsx` |
@@ -5282,7 +5281,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Falha na simulação:  | `src/components/contabilidade/contabilizacao-automatica/useContabilizacaoMutations.ts` |
 | Mapeamento incompleto: preencha nome e contas de D/C | `src/components/contabilidade/contabilizacao-automatica/useContabilizacaoMutations.ts` |
 | Preencha nome, conta débito e conta crédito | `src/components/contabilidade/contabilizacao-automatica/useContabilizacaoMutations.ts` |
-| … +835 linhas — lista completa em `context.json` | |
+| … +831 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 

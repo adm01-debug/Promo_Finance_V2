@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2b45156ae454fba5a61ff79dd9cdd79437ddf956",
+  "sha": "4a4ccc4cb39ef3784833ceed5827c069b10e21ce",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-11-29 04:28 UTC",
-  "files_total": 4209,
-  "code_files": 3785,
-  "code_lines": 546226
+  "generated_at": "2026-11-29 14:09 UTC",
+  "files_total": 4207,
+  "code_files": 3783,
+  "code_lines": 545681
  },
  "version": "1.3.2",
- "facts_hash": "4a6017a561ca239b",
+ "facts_hash": "c183af3992a9e149",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -342,7 +342,7 @@
   "languages": {
    ".ts": 1349,
    ".sql": 1166,
-   ".tsx": 1148,
+   ".tsx": 1146,
    ".mjs": 68,
    ".py": 46,
    ".js": 8,
@@ -62214,7 +62214,7 @@
      "reset_failed_attempts",
      "resolve_sso_providers_for_domain"
     ],
-    "deps_count": 37
+    "deps_count": 34
    },
    {
     "path": "/benchmarking",
@@ -68242,7 +68242,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1029,
+  "components_count": 1027,
   "hooks": [
    {
     "name": "useContacts",
@@ -70953,7 +70953,7 @@
   {
    "module": "e2e",
    "files": 35,
-   "lines": 3808,
+   "lines": 3777,
    "tables": [],
    "exports": [
     "fixtures.ts: test, DashboardPage, ContasPagarPage, ClientesPage, FornecedoresPage, ConciliacaoPage",
@@ -71339,8 +71339,8 @@
   },
   {
    "module": "src/components",
-   "files": 1027,
-   "lines": 171788,
+   "files": 1025,
+   "lines": 171382,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -72165,7 +72165,7 @@
   {
    "module": "src/pages",
    "files": 269,
-   "lines": 46791,
+   "lines": 46683,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -77850,9 +77850,6 @@
    "https://api.openai.com": [
     "supabase/functions/whatsapp-ai-analyzer/index.ts"
    ],
-   "https://api.pwnedpasswords.com": [
-    "src/components/auth/PasswordStrengthIndicator.tsx"
-   ],
    "https://api.resend.com": [
     "supabase/functions/digest-silenciamentos-erro/index.ts",
     "supabase/functions/enviar-alerta-email/index.ts",
@@ -79370,11 +79367,6 @@
     "file": "src/components/auth/MfaChallenge.tsx",
     "field": "mfa-codigo",
     "rules": "max"
-   },
-   {
-    "file": "src/components/auth/RegisterForm.tsx",
-    "field": "register-email",
-    "rules": "type=email"
    },
    {
     "file": "src/components/auth/TwoFactorSetup.tsx",
@@ -84514,10 +84506,6 @@
    },
    {
     "file": "src/pages/Auth.hooks.ts",
-    "msg": "A senha não atende aos requisitos mínimos de segurança."
-   },
-   {
-    "file": "src/pages/Auth.hooks.ts",
     "msg": "Acesso bloqueado: IP não autorizado"
    },
    {
@@ -84542,10 +84530,6 @@
    },
    {
     "file": "src/pages/Auth.hooks.ts",
-    "msg": "Erro ao criar conta"
-   },
-   {
-    "file": "src/pages/Auth.hooks.ts",
     "msg": "Erro ao realizar login"
    },
    {
@@ -84554,15 +84538,7 @@
    },
    {
     "file": "src/pages/Auth.hooks.ts",
-    "msg": "Esta senha foi encontrada em vazamentos de dados. Escolha outra senha."
-   },
-   {
-    "file": "src/pages/Auth.hooks.ts",
     "msg": "Este IP está bloqueado. Contate o administrador."
-   },
-   {
-    "file": "src/pages/Auth.hooks.ts",
-    "msg": "Este email já está cadastrado"
    },
    {
     "file": "src/pages/Auth.hooks.ts",
@@ -182461,10 +182437,13 @@
   },
   "e2e/auth/login.e2e.ts": {
    "path": "e2e/auth/login.e2e.ts",
-   "lines": 181,
+   "lines": 150,
    "env": [
     "E2E_USER_EMAIL",
     "E2E_USER_PASSWORD"
+   ],
+   "rule_comments": [
+    "login não pode voltar a oferecer autocadastro."
    ],
    "temporal": [
     "await expect(page).not.toHaveURL(/\\/auth(?:\\?|$)/, { timeout: 20_000 });",
@@ -190140,16 +190119,6 @@
     }
    ]
   },
-  "src/components/auth/PasswordStrengthIndicator.tsx": {
-   "path": "src/components/auth/PasswordStrengthIndicator.tsx",
-   "lines": 238,
-   "exports": [
-    "function PasswordStrengthIndicator"
-   ],
-   "external_urls": [
-    "https://api.pwnedpasswords.com/range/…"
-   ]
-  },
   "src/components/auth/PermissionGate.hoc.tsx": {
    "path": "src/components/auth/PermissionGate.hoc.tsx",
    "lines": 17,
@@ -190175,19 +190144,6 @@
    "lines": 142,
    "exports": [
     "function ProtectedRoute"
-   ]
-  },
-  "src/components/auth/RegisterForm.tsx": {
-   "path": "src/components/auth/RegisterForm.tsx",
-   "lines": 168,
-   "exports": [
-    "function RegisterForm"
-   ],
-   "html_constraints": [
-    {
-     "field": "register-email",
-     "rules": "type=email"
-    }
    ]
   },
   "src/components/auth/SloFailureBanner.tsx": {
@@ -232950,7 +232906,7 @@
   },
   "src/pages/Auth.hooks.ts": {
    "path": "src/pages/Auth.hooks.ts",
-   "lines": 440,
+   "lines": 375,
    "exports": [
     "function useAuthPage"
    ],
@@ -232965,19 +232921,15 @@
     "reset_failed_attempts"
    ],
    "errors": [
-    "A senha não atende aos requisitos mínimos de segurança.",
     "Acesso bloqueado: IP não autorizado",
     "Acesso bloqueado: País não autorizado",
     "Digite seu email primeiro",
     "Email inválido",
     "Email não confirmado. Verifique sua caixa de entrada.",
     "Email ou senha incorretos",
-    "Erro ao criar conta",
     "Erro ao realizar login",
     "Erro ao solicitar reset de senha",
-    "Esta senha foi encontrada em vazamentos de dados. Escolha outra senha.",
     "Este IP está bloqueado. Contate o administrador.",
-    "Este email já está cadastrado",
     "Falha no login SSO"
    ],
    "zod": [
@@ -233018,7 +232970,7 @@
   },
   "src/pages/Auth.tsx": {
    "path": "src/pages/Auth.tsx",
-   "lines": 209,
+   "lines": 166,
    "exports": [
     "function Auth"
    ]
@@ -257794,10 +257746,23 @@
   }
  },
  "git": {
-  "sha": "2b45156ae454fba5a61ff79dd9cdd79437ddf956",
+  "sha": "4a4ccc4cb39ef3784833ceed5827c069b10e21ce",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "4a4ccc4",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "fix: remove autocadastro público da tela de login (#606)",
+    "files": [
+     "e2e/auth/login.e2e.ts",
+     "src/components/auth/PasswordStrengthIndicator.tsx",
+     "src/components/auth/RegisterForm.tsx",
+     "src/pages/Auth.hooks.ts",
+     "src/pages/Auth.tsx"
+    ]
+   },
    {
     "sha": "2b45156",
     "date": "2026-11-29",
@@ -258330,16 +258295,6 @@
      "docs/receitafederal/PLANO_100_ETAPAS_RT_RFB.md",
      "docs/receitafederal/PLANO_CONFORMIDADE_RT_RECEITAFEDERAL_100_ETAPAS.md"
     ]
-   },
-   {
-    "sha": "0ff86af",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "chore(integrity): regera baseline do Gate #26 para produto_cclasstrib_padrao (#579)",
-    "files": [
-     "scripts/integrity/baseline/expected-policies.json",
-     "scripts/integrity/baseline/schema-counts.json"
-    ]
    }
   ],
   "hot_files": [
@@ -258350,14 +258305,6 @@
    [
     "src/routes/financeiroRoutes.tsx",
     3
-   ],
-   [
-    "scripts/integrity/baseline/expected-policies.json",
-    2
-   ],
-   [
-    "scripts/integrity/baseline/schema-counts.json",
-    2
    ],
    [
     "supabase/migrations/20261126122000_cron_tributarios_alertas_relatorios.sql",
@@ -258420,7 +258367,15 @@
     2
    ],
    [
-    "supabase/migrations/20261129050000_alinha_buckets_nfe_storage.sql",
+    "e2e/auth/login.e2e.ts",
+    1
+   ],
+   [
+    "src/components/auth/PasswordStrengthIndicator.tsx",
+    1
+   ],
+   [
+    "src/components/auth/RegisterForm.tsx",
     1
    ]
   ]

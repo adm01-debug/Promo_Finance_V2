@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2497)",
+   "TypeScript (2495)",
    "SQL (1166)",
    "Markdown (233)",
    "JavaScript (77)",
@@ -1703,10 +1703,6 @@
    },
    {
     "host": "api.promobrindes.com",
-    "arquivos": 1
-   },
-   {
-    "host": "api.pwnedpasswords.com",
     "arquivos": 1
    },
    {
