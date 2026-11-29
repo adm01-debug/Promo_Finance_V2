@@ -2238,7 +2238,7 @@
    "hooks_exportados": [
     "useBulkActions"
    ],
-   "linhas": 308,
+   "linhas": 318,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -2980,7 +2980,7 @@
   {
    "arquivo": "src/hooks/useContasPagarLogic.calculos.ts",
    "hooks_exportados": [],
-   "linhas": 253,
+   "linhas": 331,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -2991,14 +2991,14 @@
    "usado_por_arquivos": [
     "src/hooks/useContasPagarLogic.ts"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useContasPagarLogic.ts",
    "hooks_exportados": [
     "useContasPagarLogic"
    ],
-   "linhas": 474,
+   "linhas": 497,
    "dominio": "hooks",
    "tabelas": [
     "profiles",

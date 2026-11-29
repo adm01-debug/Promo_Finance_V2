@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4a4ccc4cb39ef3784833ceed5827c069b10e21ce",
+  "commit": "cde1a7c1a04d3e9aa0ea7de4072227a7711e09ca",
   "branch": "main",
-  "data_commit": "2026-11-29T11:09:19-03:00",
+  "data_commit": "2026-11-29T11:10:52-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "cde1a7c",
+    "data": "2026-11-29",
+    "assunto": "fix: baixa em lote de contas a pagar respeita a alçada de aprovação (#609)"
+   },
    {
     "sha": "4a4ccc4",
     "data": "2026-11-29",
@@ -126,14 +131,9 @@
     "sha": "a9d1124",
     "data": "2026-11-27",
     "assunto": "feat: fila de análise de crédito da 1ª venda (Champions → Finance → Champions) (#578)"
-   },
-   {
-    "sha": "254c8f9",
-    "data": "2026-11-27",
-    "assunto": "infra: agendar os crons tributarios que nunca rodavam (#572)"
    }
   ],
-  "arquivos_mudados_7d": 517,
+  "arquivos_mudados_7d": 521,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 83
+    "mudancas": 85
    },
    {
     "pasta": "src/lib/__tests__",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/components/tributario",
-    "mudancas": 67
+    "mudancas": 66
    },
    {
     "pasta": "src/components/nfe",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "package.json",
-    "mudancas": 25
+    "mudancas": 24
    },
    {
     "arquivo": "bun.lock",
-    "mudancas": 23
+    "mudancas": 22
    },
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4168,
-  "arquivos_codigo": 2616,
-  "linhas_codigo": 471770,
+  "arquivos_total": 4169,
+  "arquivos_codigo": 2617,
+  "linhas_codigo": 471987,
   "rotas": 131,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 321,
   "migrations": 1093,
   "cron_jobs": 30,
-  "testes": 561,
+  "testes": 562,
   "workflows": 20,
   "scripts": 117,
   "docs_md": 233
@@ -651,8 +651,8 @@
    "linhas": 343
   },
   "src/hooks": {
-   "arquivos": 341,
-   "linhas": 51381
+   "arquivos": 342,
+   "linhas": 51598
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -844,7 +844,7 @@
   },
   {
    "arquivo": "src/hooks/useBulkActions.ts",
-   "linha": 266,
+   "linha": 276,
    "tipo": "TODO",
    "texto": "(2026-08-14): cast do tableName para tabelas com coluna status (mark-done só faz sentido nelas)"
   },

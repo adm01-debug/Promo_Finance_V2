@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4a4ccc4cb3` · branch `main` · 2026-11-29 14:09 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `cde1a7c1a0` · branch `main` · 2026-11-29 14:11 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2838,6 +2838,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
   const precisaAprovacao = requerAprovacao(conta.valor); const temSolicitacaoPendente = aprovacaoStatusMap.get(conta.id) === 'pendente'; const naoAprovado = !conta.aprovado_por && precisaAprovacao; const pendente = (temSolicitacaoPendente || (naoAprovado && !aprovacaoStatusMap.has(conta.id))) && conta.status !== 'pago' && conta.status !== 'cancelado'; if (!pendente) return 999; const dataVenc = new Date(conta.data_vencimento); const hoje = new Date(); hoje.setHours(0, 0, 0, 0); dataVenc.setHours(0 …
   ```
+- **calcularStatusAprovacao(conta: ContaAprovacao, aprovacaoStatusMap: AprovacaoStatusMap, requerAprovacao: RequerAprovacao)** — `src/hooks/useContasPagarLogic.calculos.ts`
+  ```
+  const precisaAprovacao = requerAprovacao(conta.valor); const aprovacaoStatus = aprovacaoStatusMap.get(conta.id); // Mesma precedência do diálogo: a solicitação mais recente decide — // pendente/rejeitada revoga uma aprovação antiga gravada na conta; // sem solicitação, vale o estado legado de aprovado_por. const estaAprovado = aprovacaoStatus ? aprovacaoStatus === 'aprovado' : !!conta.aprovado_por; const temSolicitacaoPendente = aprovacaoStatus === 'pendente'; const foiRejeitado = aprovacaoStatu …
+  ```
 - **calcularKpisContasReceber(allContas: ContaReceberKpi[])** — `src/hooks/useContasReceberLogic.calculos.ts`
   ```
   const today = new Date(); today.setHours(0, 0, 0, 0); const endOfWeek = addDays(today, 7); const startOfPrevMonth = startOfMonth(subMonths(today, 1)); const endOfPrevMonth = endOfMonth(subMonths(today, 1)); const totalReceber = allContas.reduce( (sum, c) => c.status !== 'pago' && c.status !== 'recebido' && c.status !== 'cancelado' ? sum + (c.valor ?? 0) - (c.valor_recebido || 0) : sum, 0 ); const totalVencido = allContas .filter((c) => c.status === 'vencido') .reduce((sum, c) => sum + (c.valor ? …
@@ -5281,7 +5285,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Falha na simulação:  | `src/components/contabilidade/contabilizacao-automatica/useContabilizacaoMutations.ts` |
 | Mapeamento incompleto: preencha nome e contas de D/C | `src/components/contabilidade/contabilizacao-automatica/useContabilizacaoMutations.ts` |
 | Preencha nome, conta débito e conta crédito | `src/components/contabilidade/contabilizacao-automatica/useContabilizacaoMutations.ts` |
-| … +831 linhas — lista completa em `context.json` | |
+| … +833 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5340,7 +5344,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261101120500_rls_elisao_catalogo.sql` |
 | `admin_global` | `supabase/migrations/20261101120500_rls_elisao_catalogo.sql` |
 
-## K. Testes como especificação (4381 testes em 388 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4388 testes em 389 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5450,6 +5454,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `supabase/functions/sync-fundamentacao-legal/__tests__/montar_test.ts` | 14 | payload fora do contrato vira lista vazia · linha valida vai para a tabela com vigencia e versao da base · codigo fora do formato e descartado, nao gravado · pontuacao no codigo e normalizada antes da checagem de tamanho … |
 | `src/components/reforma-tributaria/__tests__/AnimatedCounter.test.tsx` | 13 | AnimatedCounter · Renderização inicial · renderiza com classe tabular-nums · renderiza prefix … |
 | `src/components/ui/__tests__/badge.test.tsx` | 13 | Badge · renders with children · renders default variant with bg-acc (Vela) · renders secondary variant … |
+| `src/hooks/__tests__/useBulkActions.test.ts` | 13 | useBulkActions · toggle adiciona e remove id da seleção · selectAll seleciona todos e limpa quando já estão todos selecionados · deselectAll/clearSelection limpa a seleção … |
 | `src/hooks/__tests__/useIndicesContabeis.test.ts` | 13 | normalizarAgregados · aceita retorno em array (RPC set-returning) · preenche zeros quando o campo está ausente · nunca produz NaN a partir de lixo … |
 | `src/lib/__tests__/audit-diff.test.ts` | 13 | audit-diff · computeDiff · objetos vazios ou nulos → diff vazio · classifica added/removed/changed/unchanged … |
 | `src/lib/__tests__/magic-bytes.test.ts` | 13 | detectarTipo · identifica PDF, PNG e ZIP/XLSX pelas assinaturas · identifica executáveis: PE, ELF e shebang · identifica texto UTF-8 e XML … |
@@ -5465,7 +5470,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/components/contas-receber/__tests__/WebhookDlqPanel.test.tsx` | 12 | WebhookDlqPanel · lista so as falhas em aberto, da tabela webhook_dlq · erro de leitura NAO vira fila vazia · usuario sem papel admin NAO ve  … |
 | `src/components/contas-receber/__tests__/vincular-manualmente-baixa.test.tsx` | 12 | VincularManualmenteDialog · consulta os títulos em aberto da empresa, ignorando pagos, recebidos e cancelados · ordena pelo título de valor mais próximo da entrada bancária · não oferece títulos já vinculados no mesmo lote … |
 | `src/components/navigation/__tests__/BackButton.test.tsx` | 12 | BackButton · renders on non-home pages · does NOT render on home page · does NOT render on /dashboard … |
-| `src/hooks/__tests__/useBulkActions.test.ts` | 12 | useBulkActions · toggle adiciona e remove id da seleção · selectAll seleciona todos e limpa quando já estão todos selecionados · deselectAll/clearSelection limpa a seleção … |
 | `src/lib/__tests__/filterHydrationTelemetry.test.ts` | 12 | filterHydrationTelemetry · registra evento com timestamp ISO · filtra falhas via getHydrationFailures · mantém buffer FIFO limitado a 100 eventos … |
 | `src/lib/__tests__/sefaz-rejection-monitor.test.ts` | 12 | sefaz-rejection-monitor · retorna null quando não há rejeições suficientes · gera alerta tipo aviso ao atingir limite mínimo · gera alerta crítico ao atingir limite superior … |
 | `src/lib/__tests__/sefaz-sem-status-fabricado.test.ts` | 12 | SEFAZ não fabrica status (F11) · sem nada gravado, o status é desconhecido — não  · status gravado sem lastCheck não vira 01/01/1970 · registro gravado pela versão que sorteava status é descartado na leitura … |
@@ -5587,6 +5591,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/hooks/__tests__/useCertificadosDigitais.upload.test.tsx` | 6 | useUploadCertificado — erro da Edge Function · leva o motivo devolvido pela função até o toast · aceita  · cai para a mensagem PT-BR do status quando o corpo não traz motivo … |
 | `src/hooks/__tests__/useConciliacao.confirmar.test.tsx` | 6 | confirmarConciliacao · confirma pelo proxy sem reescrever nada fora da transação · manda os metadados de compensação junto com a confirmação · não manda bloco de compensação quando não houve ajuste … |
 | `src/hooks/__tests__/useConciliacaoPageState.test.tsx` | 6 | useContaBancariaSelecionada · limpa a seleção local quando o filtro global é removido explicitamente · useTransacoesBancariasSelecionadas · descarta uma resposta tardia e mantém a lista vazia até a conta ativa carregar … |
+| `src/hooks/__tests__/useContasPagarLogic.baixaEmMassa.test.ts` | 6 | separarBaixaEmMassa — alçada no  · pula título acima da alçada sem aprovação · título acima da alçada com solicitação aprovada passa · solicitação pendente ou rejeitada mais recente revoga aprovado_por legado … |
 | `src/hooks/__tests__/useCreditosTributarios.test.tsx` | 6 | useCreditosTributarios ? informativo x dispon?vel (etapa 48) · cr?dito destacado no XML conta como dispon?vel · cr?dito estimado N?O conta como dispon?vel e vai para informativo · cr?dito sem efeito tribut?rio (2026) N?O conta como dispon?vel … |
 | `src/hooks/__tests__/useExpertContext.inadimplencia.test.tsx` | 6 | indicadores do EXPERT com a carteira vencida · carteira 100% vencida reporta 100%, não 0% · carteira mista continua proporcional · liquidez e cobertura contam a dívida a pagar vencida … |
 | `src/hooks/__tests__/useFluxoCaixa.test.ts` | 6 | useFluxoCaixaKPIs · calcula saldoTotal, totalReceber, totalPagar e previsão · useFluxoCaixaProjetado · retorna dias+1 entradas iniciadas com saldo inicial … |
@@ -5643,8 +5648,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/components/contabilidade/elisao/__tests__/simulador-tab.test.tsx` | 4 | SimuladorTab · mostra estado vazio quando não há cenários · renderiza os números reais gravados no cenário · abre a memória de cálculo no  |
 | `src/components/dashboard/__tests__/DashboardExecutivo.duplicidades.test.tsx` | 4 | DashboardExecutivo — escopo por empresa do card de duplicidades · usa a empresa atual no queryKey e filtra a consulta por ela · a seleção explícita do filtro tem precedência sobre a empresa atual · sem empresa atual não aplica filtro (sentinela  |
 | `src/components/integracoes/__tests__/open-finance-sem-extrato-fabricado.test.tsx` | 4 | painel do Open Finance não promete integração que não existe · o botão Conectar Banco fica desabilitado com o motivo à mostra · o texto não anuncia sincronização automática de saldos · avisa que nada é importado para a conciliação |
-| `src/components/reforma-tributaria/__tests__/formCalculoIRPJCSLL.test.ts` | 4 | formCalculoDaEmpresa · descarta a apuracao que nao e da empresa/ano exibidos · mantem os valores digitados quando a apuracao e da empresa exibida · descarta a apuracao enquanto a lista do periodo ainda nao carregou |
-| … +88 linhas — lista completa em `context.json` | | |
+| … +89 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6121,6 +6125,9 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Recebe pontos já calculados pelo motor determinístico — nenhuma regra de | `src/hooks/useConformidadeSnapshots.ts` |
 | negócio é reimplementada aqui. | `src/hooks/useConformidadeSnapshots.ts` |
 | * Invoca a edge function de consulta tributária. Erros de rede/validação são | `src/hooks/useConsultaTributaria.ts` |
+| * Campos que a regra de alçada lê. */ | `src/hooks/useContasPagarLogic.calculos.ts` |
+| * Regra de alçada da tela (getApprovalStatus do hook). Fica aqui, pura, para a | `src/hooks/useContasPagarLogic.calculos.ts` |
+| ação em massa decidir pela MESMA regra da lista em vez de uma cópia. | `src/hooks/useContasPagarLogic.calculos.ts` |
 | Aplicar desconto (#12) | `src/hooks/useContasReceberLogic.ts` |
 | destacado, mas o crédito é apenas informativo. | `src/hooks/useCreditosTributarios.ts` |
 | * Debounce um valor - atualiza apenas após o delay | `src/hooks/useDebounce.ts` |
@@ -6236,7 +6243,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Deve ser chamado APÓS todo o conteúdo ter sido escrito. | `src/lib/pdf-layout.ts` |
 | validação contábil seja integralmente testável em unidade. | `src/lib/plano-contas-csv-importer.ts` |
 | - `natureza` deve ser devedora ou credora; `tipo` deve pertencer ao conjunto | `src/lib/plano-contas-csv-importer.ts` |
-| - `42501`  → RLS/permissão | `src/lib/queryClient.ts` |
-| * Decide se uma falha de query deve ser repetida. | `src/lib/queryClient.ts` |
-| // Quem precisar de reenvio deve declará-lo na própria mutação, e só | `src/lib/queryClient.ts` |
-| … +586 linhas — lista completa em `context.json` | |
+| … +589 linhas — lista completa em `context.json` | |

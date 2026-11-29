@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 561,
+ "total": 562,
  "por_tipo": {
   "contrato": 8,
   "e2e": 36,
   "pytest": 31,
-  "unit": 479
+  "unit": 480
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 351
+   "arquivos": 352
   },
   {
    "padrao": "outro",
@@ -1661,11 +1661,11 @@
   {
    "arquivo": "src/hooks/__tests__/useBulkActions.test.ts",
    "tipo": "unit",
-   "linhas": 234,
+   "linhas": 258,
    "testa": [
     "src/hooks/useBulkActions.ts"
    ],
-   "casos": 11
+   "casos": 12
   },
   {
    "arquivo": "src/hooks/__tests__/useCashbackSimulador.test.ts",
@@ -1775,6 +1775,15 @@
     "src/hooks/useConsultaTributaria.ts"
    ],
    "casos": 7
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useContasPagarLogic.baixaEmMassa.test.ts",
+   "tipo": "unit",
+   "linhas": 82,
+   "testa": [
+    "src/hooks/useContasPagarLogic.calculos.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "src/hooks/__tests__/useContasReceberLogic.test.ts",
@@ -5189,7 +5198,7 @@
   "src/hooks/useConciliacaoPage.ts": 3,
   "src/hooks/useConciliacaoPageState.ts": 1,
   "src/hooks/useConsultaTributaria.ts": 1,
-  "src/hooks/useContasPagarLogic.calculos.ts": 1,
+  "src/hooks/useContasPagarLogic.calculos.ts": 2,
   "src/hooks/useContasReceberLogic.calculos.ts": 1,
   "src/hooks/useContratos.ts": 1,
   "src/hooks/useCreditosTributarios.ts": 2,
