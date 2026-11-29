@@ -48,9 +48,9 @@
   {
    "arquivo": "e2e/auth/admin-rbac.e2e.ts",
    "tipo": "e2e",
-   "linhas": 124,
+   "linhas": 165,
    "testa": [],
-   "casos": 5
+   "casos": 7
   },
   {
    "arquivo": "e2e/auth/auth.setup.ts",

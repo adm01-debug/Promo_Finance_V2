@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c96f0164c2a755730dad2e02ee047cd33052a651` (2026-11-28T22:47:39-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `15d0123d9f9efc6104b39e2e63c5666719ef7373` (2026-11-28T22:56:11-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 4169 |
 | arquivos_codigo | 2618 |
-| linhas_codigo | 472272 |
+| linhas_codigo | 472313 |
 | rotas | 131 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -652,6 +652,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-28 `15d0123` feat: cobre as 9 rotas do E-030 no E2E de RBAC (#598)
 - 2026-11-28 `c96f016` feat: matriz de contrato E-165 gerada por biseccao sobre os schemas (#600)
 - 2026-11-29 `5d849cd` fix: anti-replay temporal nos webhooks (timestamp + nonce) e equals timing-safe (#599)
 - 2026-11-28 `60d74bd` feat: exige desafio MFA aal2 antes de liberar rotas protegidas (#596)
@@ -666,7 +667,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-28 `7f67977` fix: gate de rota espera o papel do usuário e aplica requiredRoles em admin/tesouraria (E-030/E-031) (#587)
 - 2026-11-28 `51c04e2` fix: parcelas do acordo no dia certo e em centavos inteiros (E-017/E-018) (#585)
 - 2026-11-28 `0a94bed` fix: neutraliza XSS e injeção de fórmula nos exports PDF/CSV (E-001/E-004) (#584)
-- 2026-11-28 `c09fa73` fix: alertas isolados por empresa e aprovação da IA exige UUID no escopo (E-002/E-003) (#586)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c96f0164c2a755730dad2e02ee047cd33052a651",
+  "sha": "15d0123d9f9efc6104b39e2e63c5666719ef7373",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-11-29 01:53 UTC",
+  "generated_at": "2026-11-29 01:58 UTC",
   "files_total": 4208,
   "code_files": 3784,
-  "code_lines": 546137
+  "code_lines": 546178
  },
  "version": "1.3.2",
- "facts_hash": "ad93ba7d8c48ccae",
+ "facts_hash": "5fb73f4e77515501",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -70952,7 +70952,7 @@
   {
    "module": "e2e",
    "files": 35,
-   "lines": 3767,
+   "lines": 3808,
    "tables": [],
    "exports": [
     "fixtures.ts: test, DashboardPage, ContasPagarPage, ClientesPage, FornecedoresPage, ConciliacaoPage",
@@ -182422,7 +182422,7 @@
   },
   "e2e/auth/admin-rbac.e2e.ts": {
    "path": "e2e/auth/admin-rbac.e2e.ts",
-   "lines": 125,
+   "lines": 166,
    "env": [
     "E2E_NONADMIN_EMAIL",
     "E2E_NONADMIN_PASSWORD"
@@ -182437,6 +182437,9 @@
     "await expect(page.getByText(/Acesso restrito/i)).toBeVisible({ timeout: 10_000 });",
     "await expect(page.locator('#login-email')).toBeVisible({ timeout: 15_000 });",
     "await expect(toast.first()).toBeVisible({ timeout: 15_000 });"
+   ],
+   "side_effects": [
+    "asaas"
    ]
   },
   "e2e/auth/auth.setup.ts": {
@@ -257786,10 +257789,19 @@
   }
  },
  "git": {
-  "sha": "c96f0164c2a755730dad2e02ee047cd33052a651",
+  "sha": "15d0123d9f9efc6104b39e2e63c5666719ef7373",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "15d0123",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "feat: cobre as 9 rotas do E-030 no E2E de RBAC (#598)",
+    "files": [
+     "e2e/auth/admin-rbac.e2e.ts"
+    ]
+   },
    {
     "sha": "c96f016",
     "date": "2026-11-28",
@@ -258358,26 +258370,6 @@
      "src/lib/contabilidade/simulacao-regimes.ts",
      "src/lib/reforma-tributaria/cronograma-oficial.ts"
     ]
-   },
-   {
-    "sha": "22c61ea",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "fix: /notas-fiscais lê a tabela real e abre XML/DANFE de verdade (#573)",
-    "files": [
-     "src/components/nfe/BlingNFePanel.tsx",
-     "src/components/nfe/DANFEGenerator.tsx",
-     "src/components/nfe/NFePreview.tsx",
-     "src/components/nfe/nfe-types.ts",
-     "src/hooks/__tests__/useImportacaoXMLNFe.creditos.test.tsx",
-     "src/hooks/__tests__/useNotasFiscaisLocais.test.ts",
-     "src/hooks/useBlingNFe.ts",
-     "src/hooks/useImportacaoXMLNFe.ts",
-     "src/hooks/useNotasFiscaisLocais.ts",
-     "src/pages/NotasFiscais.tsx",
-     "src/pages/NotasFiscaisAbas.tsx",
-     "src/pages/__tests__/notas-fiscais-arquivos-reais.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -258422,10 +258414,6 @@
     2
    ],
    [
-    "src/pages/NotasFiscais.tsx",
-    2
-   ],
-   [
     "src/pages/clientes/AnaliseCredito.tsx",
     2
    ],
@@ -258456,6 +258444,10 @@
    [
     "src/components/nfe/__tests__/nova-nfe-form-troca-de-sku.test.tsx",
     2
+   ],
+   [
+    "e2e/auth/admin-rbac.e2e.ts",
+    1
    ],
    [
     "supabase/functions/_shared/contract_matrix_test.ts",

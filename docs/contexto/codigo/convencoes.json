@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: cobre as 9 rotas do E-030 no E2E de RBAC (#598)",
    "feat: matriz de contrato E-165 gerada por biseccao sobre os schemas (#600)",
    "fix: anti-replay temporal nos webhooks (timestamp + nonce) e equals timing-safe (#599)",
    "feat: exige desafio MFA aal2 antes de liberar rotas protegidas (#596)",
-   "feat: modulo unico de erro HTTP das edge functions (E-154) (#594)",
-   "fix: escopo de empresa fail-closed em hooks de leitura (#597)"
+   "feat: modulo unico de erro HTTP das edge functions (E-154) (#594)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

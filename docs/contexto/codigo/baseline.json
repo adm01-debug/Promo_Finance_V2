@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c96f0164c2a755730dad2e02ee047cd33052a651",
+  "commit": "15d0123d9f9efc6104b39e2e63c5666719ef7373",
   "branch": "main",
-  "data_commit": "2026-11-28T22:47:39-03:00",
+  "data_commit": "2026-11-28T22:56:11-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "15d0123",
+    "data": "2026-11-28",
+    "assunto": "feat: cobre as 9 rotas do E-030 no E2E de RBAC (#598)"
+   },
    {
     "sha": "c96f016",
     "data": "2026-11-28",
@@ -126,14 +131,9 @@
     "sha": "197f2a2",
     "data": "2026-11-26",
     "assunto": "docs: corrige o plano de referencia RT/RFB (etapas 84-96 com evidencia real) (#580)"
-   },
-   {
-    "sha": "0ff86af",
-    "data": "2026-11-26",
-    "assunto": "chore(integrity): regera baseline do Gate #26 para produto_cclasstrib_padrao (#579)"
    }
   ],
-  "arquivos_mudados_7d": 532,
+  "arquivos_mudados_7d": 533,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 4169,
   "arquivos_codigo": 2618,
-  "linhas_codigo": 472272,
+  "linhas_codigo": 472313,
   "rotas": 131,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -344,7 +344,7 @@
   },
   "e2e/auth": {
    "arquivos": 5,
-   "linhas": 476
+   "linhas": 517
   },
   "e2e/calculadora-tributaria.e2e.ts": {
    "arquivos": 1,
