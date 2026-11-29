@@ -101,11 +101,11 @@
    "importado_por": 60
   },
   {
-   "arquivo": "supabase/functions/_shared/erros.ts",
-   "importado_por": 56
+   "arquivo": "supabase/functions/_shared/validation.ts",
+   "importado_por": 57
   },
   {
-   "arquivo": "supabase/functions/_shared/validation.ts",
+   "arquivo": "supabase/functions/_shared/erros.ts",
    "importado_por": 56
   },
   {
@@ -134,7 +134,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/zod.ts",
-   "importado_por": 36
+   "importado_por": 37
   },
   {
    "arquivo": "src/lib/supabase-dynamic.ts",
@@ -154,7 +154,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/contract-validator.ts",
-   "importado_por": 27
+   "importado_por": 28
   },
   {
    "arquivo": "src/hooks/useEmpresas.ts",

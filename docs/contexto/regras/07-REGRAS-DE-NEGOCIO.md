@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5d849cdc31` · branch `main` · 2026-11-29 01:44 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c96f0164c2` · branch `main` · 2026-11-29 01:53 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4519,6 +4519,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `LIMITE_BUFFER` | `200` | `supabase/functions/_shared/console-persist.ts` |
 | `MAX_REENVIOS` | `3` | `supabase/functions/_shared/console-persist.ts` |
 | `VALIDATION_ERROR_CODE` | `'VALIDATION_ERROR'` | `supabase/functions/_shared/contract-response.ts` |
+| `ORIGEM` | `'https://app.promofinance.test'` | `supabase/functions/_shared/contract_matrix_test.ts` |
 | `CORRELATION_HEADER` | `'x-request-id'` | `supabase/functions/_shared/correlation.ts` |
 | `MAX_BUFFER` | `500` | `supabase/functions/_shared/observability.ts` |
 | `VIGENCIA_BASE_CATALOGO` | `'2026-01-01'` | `supabase/functions/_shared/rfb-dados-abertos.ts` |
@@ -4571,8 +4572,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `LOTE_PADRAO` | `200` | `supabase/functions/reprocessar-creditos-ibscbs/index.ts` |
 | `ENTERPRISE_URN` | `'urn:ietf:params:scim:schemas:extension:enterprise:2.0:user'` | `supabase/functions/scim-server/index.ts` |
 | `USER_URN` | `'urn:ietf:params:scim:schemas:core:2.0:user'` | `supabase/functions/scim-server/index.ts` |
-| `CONCURRENCY` | `5` | `supabase/functions/sefaz-dfe-dispatcher/index.ts` |
-| … +48 linhas — lista completa em `context.json` | | |
+| … +49 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -6240,4 +6240,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | - `42501`  → RLS/permissão | `src/lib/queryClient.ts` |
 | * Decide se uma falha de query deve ser repetida. | `src/lib/queryClient.ts` |
 | // Quem precisar de reenvio deve declará-lo na própria mutação, e só | `src/lib/queryClient.ts` |
-| … +583 linhas — lista completa em `context.json` | |
+| … +586 linhas — lista completa em `context.json` | |

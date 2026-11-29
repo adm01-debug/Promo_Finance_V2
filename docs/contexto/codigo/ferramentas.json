@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2496)",
+   "TypeScript (2497)",
    "SQL (1165)",
    "Markdown (233)",
    "JavaScript (77)",
@@ -1626,6 +1626,10 @@
     "arquivos": 2
    },
    {
+    "host": "app.promofinance.test",
+    "arquivos": 2
+   },
+   {
     "host": "bwwbeyolnnzppeuhgkcd.functions.supabase.co",
     "arquivos": 2
    },
@@ -1723,10 +1727,6 @@
    },
    {
     "host": "app.png",
-    "arquivos": 1
-   },
-   {
-    "host": "app.promofinance.test",
     "arquivos": 1
    },
    {

@@ -82,6 +82,7 @@
   "supabase/functions/_shared/contract-response_test.ts",
   "supabase/functions/_shared/contract-validator.ts",
   "supabase/functions/_shared/contract-validator_test.ts",
+  "supabase/functions/_shared/contract_matrix_test.ts",
   "supabase/functions/_shared/correlation.ts",
   "supabase/functions/_shared/cors.ts",
   "supabase/functions/_shared/credito/cnpja.ts",

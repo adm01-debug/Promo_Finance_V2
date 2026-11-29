@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "5d849cdc31de55eb1619dd355dc2828e6342688c",
+  "sha": "c96f0164c2a755730dad2e02ee047cd33052a651",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-11-29 01:44 UTC",
-  "files_total": 4207,
-  "code_files": 3783,
-  "code_lines": 545967
+  "generated_at": "2026-11-29 01:53 UTC",
+  "files_total": 4208,
+  "code_files": 3784,
+  "code_lines": 546137
  },
  "version": "1.3.2",
- "facts_hash": "02ec08b424f5fa37",
+ "facts_hash": "ad93ba7d8c48ccae",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -340,7 +340,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1348,
+   ".ts": 1349,
    ".sql": 1165,
    ".tsx": 1148,
    ".mjs": 68,
@@ -72527,8 +72527,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 275,
-   "lines": 60535,
+   "files": 276,
+   "lines": 60705,
    "tables": [
     "acoes_recomendadas",
     "alertas",
@@ -72726,6 +72726,7 @@
     "supabase/functions/_shared/contract-response_test.ts",
     "supabase/functions/_shared/contract-validator.ts",
     "supabase/functions/_shared/contract-validator_test.ts",
+    "supabase/functions/_shared/contract_matrix_test.ts",
     "supabase/functions/_shared/correlation.ts",
     "supabase/functions/_shared/cors.ts",
     "supabase/functions/_shared/edge-observability.ts",
@@ -72786,8 +72787,7 @@
     "supabase/functions/_shared/sefaz/__mocks__/soap-mock.ts",
     "supabase/functions/_shared/sefaz/__mocks__/soap-mock_test.ts",
     "supabase/functions/_shared/sefaz/__tests__/manifestacao_test.ts",
-    "supabase/functions/_shared/sped/bloco9.ts",
-    "supabase/functions/_shared/sped/bloco9_test.ts"
+    "supabase/functions/_shared/sped/bloco9.ts"
    ]
   },
   {
@@ -88242,6 +88242,18 @@
    {
     "file": "supabase/functions/_shared/contract-validator.ts",
     "text": "validação nunca chegava à tela. Quando o `req` é passado, os headers CORS"
+   },
+   {
+    "file": "supabase/functions/_shared/contract_matrix_test.ts",
+    "text": "* Cada schema exportado em `_shared/validation.ts` e percorrido. Em vez de"
+   },
+   {
+    "file": "supabase/functions/_shared/contract_matrix_test.ts",
+    "text": "as schemas from './validation.ts';"
+   },
+   {
+    "file": "supabase/functions/_shared/contract_matrix_test.ts",
+    "text": "legitimamente aceito nao pode virar asser??o de 422."
    },
    {
     "file": "supabase/functions/_shared/cors.ts",
@@ -103756,6 +103768,11 @@
     "file": "supabase/functions/_shared/contract-response.ts",
     "name": "VALIDATION_ERROR_CODE",
     "value": "'VALIDATION_ERROR'"
+   },
+   {
+    "file": "supabase/functions/_shared/contract_matrix_test.ts",
+    "name": "ORIGEM",
+    "value": "'https://app.promofinance.test'"
    },
    {
     "file": "supabase/functions/_shared/correlation.ts",
@@ -239465,6 +239482,21 @@
     }
    ]
   },
+  "supabase/functions/_shared/contract_matrix_test.ts": {
+   "path": "supabase/functions/_shared/contract_matrix_test.ts",
+   "lines": 170,
+   "params": [
+    {
+     "name": "ORIGEM",
+     "value": "'https://app.promofinance.test'"
+    }
+   ],
+   "rule_comments": [
+    "* Cada schema exportado em `_shared/validation.ts` e percorrido. Em vez de",
+    "as schemas from './validation.ts';",
+    "legitimamente aceito nao pode virar asser??o de 422."
+   ]
+  },
   "supabase/functions/_shared/correlation.ts": {
    "path": "supabase/functions/_shared/correlation.ts",
    "lines": 27,
@@ -257754,10 +257786,19 @@
   }
  },
  "git": {
-  "sha": "5d849cdc31de55eb1619dd355dc2828e6342688c",
+  "sha": "c96f0164c2a755730dad2e02ee047cd33052a651",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "c96f016",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "feat: matriz de contrato E-165 gerada por biseccao sobre os schemas (#600)",
+    "files": [
+     "supabase/functions/_shared/contract_matrix_test.ts"
+    ]
+   },
    {
     "sha": "5d849cd",
     "date": "2026-11-28",
@@ -258337,29 +258378,6 @@
      "src/pages/NotasFiscaisAbas.tsx",
      "src/pages/__tests__/notas-fiscais-arquivos-reais.test.tsx"
     ]
-   },
-   {
-    "sha": "ae407b8",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "fix: abas Régua e Templates das Configurações usam a configuração real (grava regua_cobranca) (#571)",
-    "files": [
-     "src/components/cobranca/ReguaCobrancaConfig.tsx",
-     "src/components/cobranca/__tests__/ReguaCobrancaConfig.test.tsx",
-     "src/components/configuracoes/ReguaCobrancaTab.tsx",
-     "src/components/configuracoes/TemplatesTab.tsx",
-     "src/hooks/__tests__/useReguaCobranca.rls.test.tsx",
-     "src/hooks/useReguaCobranca.ts",
-     "src/lib/__tests__/regua-cobranca-mensagem.test.ts",
-     "src/lib/__tests__/regua-cobranca-template.contract.test.ts",
-     "src/pages/Configuracoes.constants.ts",
-     "src/pages/Configuracoes.tsx",
-     "supabase/functions/enviar-alerta-email/html.test.ts",
-     "supabase/functions/enviar-alerta-email/html.ts",
-     "supabase/functions/enviar-alerta-email/index.ts",
-     "supabase/functions/executar-regua-cobranca/domain.ts",
-     "supabase/functions/executar-regua-cobranca/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -258377,18 +258395,6 @@
    ],
    [
     "supabase/functions/credito-analise/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/enviar-alerta-email/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/executar-regua-cobranca/index.ts",
-    2
-   ],
-   [
-    "src/hooks/useReguaCobranca.ts",
     2
    ],
    [
@@ -258442,6 +258448,18 @@
    [
     ".github/workflows/prod-migrate.yml",
     2
+   ],
+   [
+    "src/components/nfe/NovaNFeForm.tsx",
+    2
+   ],
+   [
+    "src/components/nfe/__tests__/nova-nfe-form-troca-de-sku.test.tsx",
+    2
+   ],
+   [
+    "supabase/functions/_shared/contract_matrix_test.ts",
+    1
    ]
   ]
  }

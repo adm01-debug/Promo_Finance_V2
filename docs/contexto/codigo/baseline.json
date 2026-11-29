@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5d849cdc31de55eb1619dd355dc2828e6342688c",
+  "commit": "c96f0164c2a755730dad2e02ee047cd33052a651",
   "branch": "main",
-  "data_commit": "2026-11-29T01:31:21Z",
+  "data_commit": "2026-11-28T22:47:39-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "c96f016",
+    "data": "2026-11-28",
+    "assunto": "feat: matriz de contrato E-165 gerada por biseccao sobre os schemas (#600)"
+   },
    {
     "sha": "5d849cd",
     "data": "2026-11-29",
@@ -126,11 +131,6 @@
     "sha": "0ff86af",
     "data": "2026-11-26",
     "assunto": "chore(integrity): regera baseline do Gate #26 para produto_cclasstrib_padrao (#579)"
-   },
-   {
-    "sha": "7c864eb",
-    "data": "2026-11-26",
-    "assunto": "feat: cClassTrib padrao por produto no cadastro do Bling e no item da NF-e (etapa 86) (#569)"
    }
   ],
   "arquivos_mudados_7d": 532,
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 107
+    "mudancas": 108
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -274,10 +274,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "analise-prs/RELATORIO_PRS.md",
-    "mudancas": 5
-   },
-   {
     "arquivo": "docs/agentes/auditoria-branches-2026-11-17.md",
     "mudancas": 5
    },
@@ -296,6 +292,10 @@
    {
     "arquivo": "src/components/dashboard/DashboardExecutivo.tsx",
     "mudancas": 5
+   },
+   {
+    "arquivo": "src/hooks/useConciliacaoPage.ts",
+    "mudancas": 5
    }
   ],
   "autores_30d": [
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4168,
-  "arquivos_codigo": 2617,
-  "linhas_codigo": 472103,
+  "arquivos_total": 4169,
+  "arquivos_codigo": 2618,
+  "linhas_codigo": 472272,
   "rotas": 131,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 321,
   "migrations": 1092,
   "cron_jobs": 30,
-  "testes": 560,
+  "testes": 561,
   "workflows": 20,
   "scripts": 117,
   "docs_md": 233
@@ -687,8 +687,8 @@
    "linhas": 1096
   },
   "supabase/functions": {
-   "arquivos": 275,
-   "linhas": 60260
+   "arquivos": 276,
+   "linhas": 60429
   },
   "supabase/tests": {
    "arquivos": 2,
@@ -814,7 +814,7 @@
   "console_log": 239,
   "ts_ignore": 2,
   "eslint_disable": 1,
-  "todos": 11,
+  "todos": 12,
   "arquivos_acima_500_linhas": 34
  },
  "todos": [
@@ -859,6 +859,12 @@
    "linha": 259,
    "tipo": "TODO",
    "texto": "(2026-08-14): patch tipado com colunas canônicas de organizacao_membros (types.ts)"
+  },
+  {
+   "arquivo": "supabase/functions/_shared/contract_matrix_test.ts",
+   "linha": 114,
+   "tipo": "TODO",
+   "texto": "campo o schema rejeita com 422', async () => {"
   },
   {
    "arquivo": "supabase/functions/_shared/credito/regras.ts",

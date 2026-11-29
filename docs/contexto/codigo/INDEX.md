@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5d849cdc31de55eb1619dd355dc2828e6342688c` (2026-11-29T01:31:21Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c96f0164c2a755730dad2e02ee047cd33052a651` (2026-11-28T22:47:39-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2496), SQL (1165), Markdown (233), JavaScript (77), Python (46), JSON (45), Shell (29), YAML (26)
+- linguagens: TypeScript (2497), SQL (1165), Markdown (233), JavaScript (77), Python (46), JSON (45), Shell (29), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4168 |
-| arquivos_codigo | 2617 |
-| linhas_codigo | 472103 |
+| arquivos_total | 4169 |
+| arquivos_codigo | 2618 |
+| linhas_codigo | 472272 |
 | rotas | 131 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 321 |
 | migrations | 1092 |
 | cron_jobs | 30 |
-| testes | 560 |
+| testes | 561 |
 | workflows | 20 |
 | scripts | 117 |
 | docs_md | 233 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (785), src/pages (209), src/hooks (2)
 - hooks: src/hooks (244), src/components (27), src/pages (5)
 - servicos_logica: src/lib (281), scripts/graphify (7), src/integrations (3)
-- testes: co-localizado (__tests__) (351), outro (117), co-localizado (*.test) (50)
+- testes: co-localizado (__tests__) (351), outro (118), co-localizado (*.test) (50)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/integrity (17), scripts/security (16), scripts/ci (15)
@@ -652,6 +652,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-28 `c96f016` feat: matriz de contrato E-165 gerada por biseccao sobre os schemas (#600)
 - 2026-11-29 `5d849cd` fix: anti-replay temporal nos webhooks (timestamp + nonce) e equals timing-safe (#599)
 - 2026-11-28 `60d74bd` feat: exige desafio MFA aal2 antes de liberar rotas protegidas (#596)
 - 2026-11-28 `0ec48d2` feat: modulo unico de erro HTTP das edge functions (E-154) (#594)
@@ -666,7 +667,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-28 `51c04e2` fix: parcelas do acordo no dia certo e em centavos inteiros (E-017/E-018) (#585)
 - 2026-11-28 `0a94bed` fix: neutraliza XSS e injeção de fórmula nos exports PDF/CSV (E-001/E-004) (#584)
 - 2026-11-28 `c09fa73` fix: alertas isolados por empresa e aprovação da IA exige UUID no escopo (E-002/E-003) (#586)
-- 2026-11-28 `987c91a` infra: prod-migrate exige SUPABASE_DB_PASSWORD antes do apply (#583)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
