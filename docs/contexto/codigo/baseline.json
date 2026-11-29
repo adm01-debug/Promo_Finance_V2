@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "15d0123d9f9efc6104b39e2e63c5666719ef7373",
+  "commit": "90b563dad108ea4bb7a07a4cd4f004170f3d4741",
   "branch": "main",
-  "data_commit": "2026-11-28T22:56:11-03:00",
+  "data_commit": "2026-11-29T00:01:14-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "90b563d",
+    "data": "2026-11-29",
+    "assunto": "infra: input reparar_versoes no prod-migrate para reconciliar o ledger de PROD (#601)"
+   },
    {
     "sha": "15d0123",
     "data": "2026-11-28",
@@ -126,14 +131,9 @@
     "sha": "4bed532",
     "data": "2026-11-26",
     "assunto": "feat: liga a pré-validação do grupo IBS/CBS na tela de nova NF-e (#581)"
-   },
-   {
-    "sha": "197f2a2",
-    "data": "2026-11-26",
-    "assunto": "docs: corrige o plano de referencia RT/RFB (etapas 84-96 com evidencia real) (#580)"
    }
   ],
-  "arquivos_mudados_7d": 533,
+  "arquivos_mudados_7d": 523,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "package.json",
-    "mudancas": 26
+    "mudancas": 25
    },
    {
     "arquivo": "bun.lock",
-    "mudancas": 24
+    "mudancas": 23
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -234,6 +234,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": ".github/workflows/prod-migrate.yml",
+    "mudancas": 7
+   },
+   {
     "arquivo": "docs/ci/README.md",
     "mudancas": 7
    },
@@ -252,10 +256,6 @@
    {
     "arquivo": "supabase/functions/asaas-proxy/index.ts",
     "mudancas": 7
-   },
-   {
-    "arquivo": ".github/workflows/prod-migrate.yml",
-    "mudancas": 6
    },
    {
     "arquivo": "docs/prod-readiness.md",

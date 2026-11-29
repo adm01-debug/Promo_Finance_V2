@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `15d0123d9f9efc6104b39e2e63c5666719ef7373` (2026-11-28T22:56:11-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `90b563dad108ea4bb7a07a4cd4f004170f3d4741` (2026-11-29T00:01:14-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -477,8 +477,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. Neste repo NÃO execute `graphify update .` (proibido por AGENTS.md, seção Graphify). O fluxo autorizado é o piloto: `npm run graphify:pilot`, ou `npm run graphify:analyze -- --profile NOME` (revise antes com `npm run graphify:inventory -- --profile NOME`). Resultados privados em graphify-out/piloto-*/; consulte apenas grafo cuja evidencia.json tenha piloto validado e hashes compatíveis com os arquivos atuais.
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- package.json (26)
-- bun.lock (24)
+- package.json (25)
+- bun.lock (23)
 - .github/workflows/ci.yml (10)
 - scripts/integrity/baseline/schema-counts.json (10)
 - src/integrations/supabase/types.ts (10)
@@ -486,12 +486,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/receitafederal/PLANO_CONFORMIDADE_RT_RECEITAFEDERAL_100_ETAPAS.md (9)
 - scripts/automation.config.json (9)
 - scripts/integrity/baseline/expected-policies.json (8)
+- .github/workflows/prod-migrate.yml (7)
 - docs/ci/README.md (7)
 - env.manifest.json (7)
 - src/hooks/useImportacaoXMLNFe.ts (7)
 - supabase/config.toml (7)
 - supabase/functions/asaas-proxy/index.ts (7)
-- .github/workflows/prod-migrate.yml (6)
 
 ## Workflows
 - `actionlint.yml` — Workflow Linter (actionlint + zizmor) (pull_request, push, workflow_dispatch)
@@ -652,6 +652,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-29 `90b563d` infra: input reparar_versoes no prod-migrate para reconciliar o ledger de PROD (#601)
 - 2026-11-28 `15d0123` feat: cobre as 9 rotas do E-030 no E2E de RBAC (#598)
 - 2026-11-28 `c96f016` feat: matriz de contrato E-165 gerada por biseccao sobre os schemas (#600)
 - 2026-11-29 `5d849cd` fix: anti-replay temporal nos webhooks (timestamp + nonce) e equals timing-safe (#599)
@@ -666,7 +667,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-28 `9e700e1` fix: 422 de validacao sai com CORS e recebe o req nas 24 edge functions (E-153) (#590)
 - 2026-11-28 `7f67977` fix: gate de rota espera o papel do usuário e aplica requiredRoles em admin/tesouraria (E-030/E-031) (#587)
 - 2026-11-28 `51c04e2` fix: parcelas do acordo no dia certo e em centavos inteiros (E-017/E-018) (#585)
-- 2026-11-28 `0a94bed` fix: neutraliza XSS e injeção de fórmula nos exports PDF/CSV (E-001/E-004) (#584)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

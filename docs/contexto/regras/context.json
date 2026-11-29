@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "15d0123d9f9efc6104b39e2e63c5666719ef7373",
+  "sha": "90b563dad108ea4bb7a07a4cd4f004170f3d4741",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-11-29 01:58 UTC",
+  "generated_at": "2026-11-29 03:02 UTC",
   "files_total": 4208,
   "code_files": 3784,
   "code_lines": 546178
@@ -257789,10 +257789,19 @@
   }
  },
  "git": {
-  "sha": "15d0123d9f9efc6104b39e2e63c5666719ef7373",
+  "sha": "90b563dad108ea4bb7a07a4cd4f004170f3d4741",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "90b563d",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "infra: input reparar_versoes no prod-migrate para reconciliar o ledger de PROD (#601)",
+    "files": [
+     ".github/workflows/prod-migrate.yml"
+    ]
+   },
    {
     "sha": "15d0123",
     "date": "2026-11-28",
@@ -258350,29 +258359,13 @@
      "src/lib/tributario/__tests__/natureza-operacao.test.ts",
      "src/lib/tributario/natureza-operacao.ts"
     ]
-   },
-   {
-    "sha": "f2dbe02",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "feat: simulador de elisão calcula e grava cenário com dados reais (#575)",
-    "files": [
-     "docs/auditoria/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_2026-11-20.md",
-     "src/components/contabilidade/elisao/ElisaoFiscalTab.tsx",
-     "src/components/contabilidade/elisao/ElisaoFiscalTab.types.ts",
-     "src/components/contabilidade/elisao/NovaSimulacaoElisaoDialog.tsx",
-     "src/components/contabilidade/elisao/SimuladorTab.tsx",
-     "src/components/contabilidade/elisao/__tests__/nova-simulacao-elisao.test.tsx",
-     "src/components/contabilidade/elisao/__tests__/simulador-tab.test.tsx",
-     "src/lib/contabilidade/__tests__/fontes-contabeis.test.ts",
-     "src/lib/contabilidade/__tests__/simulacao-regimes.test.ts",
-     "src/lib/contabilidade/fontes-contabeis.ts",
-     "src/lib/contabilidade/simulacao-regimes.ts",
-     "src/lib/reforma-tributaria/cronograma-oficial.ts"
-    ]
    }
   ],
   "hot_files": [
+   [
+    ".github/workflows/prod-migrate.yml",
+    3
+   ],
    [
     "src/routes/financeiroRoutes.tsx",
     3
@@ -258431,10 +258424,6 @@
    ],
    [
     "supabase/functions/gerar-relatorio-anual/index.ts",
-    2
-   ],
-   [
-    ".github/workflows/prod-migrate.yml",
     2
    ],
    [
