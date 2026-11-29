@@ -14,7 +14,6 @@ test.describe('Autenticação', () => {
     });
 
     test('exibe o formulário atual de acesso', async ({ page }) => {
-      await expect(page.getByRole('tab', { name: 'Acessar' })).toHaveAttribute('data-state', 'active');
       await expect(page.locator('#login-email')).toBeVisible();
       await expect(page.locator('#login-password')).toBeVisible();
       await expect(page.getByRole('button', { name: 'Acessar Plataforma' })).toBeVisible();
@@ -33,15 +32,6 @@ test.describe('Autenticação', () => {
       await page.getByRole('button', { name: 'Acessar Plataforma' }).click();
 
       await expect(page.getByText('Senha deve conter caractere especial')).toBeHidden();
-    });
-
-    test('cadastro exige caractere especial', async ({ page }) => {
-      await page.getByRole('tab', { name: 'Criar Conta' }).click();
-      await page.locator('#register-email').fill('usuario@example.com');
-      await page.locator('#register-password').fill('SenhaSemEspecial123');
-      await page.getByRole('button', { name: 'Criar Conta Premium' }).click();
-
-      await expect(page.getByText('Senha deve conter caractere especial')).toBeVisible();
     });
 
     test('alterna a visibilidade da senha', async ({ page }) => {
@@ -85,39 +75,18 @@ test.describe('Autenticação', () => {
     });
   });
 
-  test.describe('Cadastro', () => {
-    test.beforeEach(async ({ page }) => {
+  // Sistema interno: conta nova só nasce por convite de admin. A tela de
+  // login não pode voltar a oferecer autocadastro.
+  test.describe('Sem autocadastro', () => {
+    test('não oferece aba, formulário nem botão de criar conta', async ({ page }) => {
       await page.goto('/auth');
-      await page.getByRole('tab', { name: 'Criar Conta' }).click();
-    });
-
-    test('exibe os campos e o indicador de força atuais', async ({ page }) => {
-      await expect(page.locator('#register-name')).toBeVisible();
-      await expect(page.locator('#register-email')).toBeVisible();
-      await expect(page.locator('#register-password')).toBeVisible();
-      await expect(page.getByRole('button', { name: 'Criar Conta Premium' })).toBeVisible();
-
-      await page.locator('#register-password').fill('fraca');
-      await expect(page.getByText('Fraca', { exact: true })).toBeVisible();
-
-      await page.locator('#register-password').fill('SenhaForte@123');
-      await expect(page.getByText('Forte', { exact: true })).toBeVisible();
-    });
-
-    test('valida os campos obrigatórios', async ({ page }) => {
-      await page.getByRole('button', { name: 'Criar Conta Premium' }).click();
-
-      await expect(page.getByText('Nome completo é obrigatório')).toBeVisible();
-      await expect(page.getByText('Email inválido')).toBeVisible();
-      await expect(page.getByText('Senha deve ter no mínimo 8 caracteres')).toBeVisible();
-    });
-
-    test('retorna ao login pela aba de acesso', async ({ page }) => {
-      await page.getByRole('tab', { name: 'Acessar' }).click();
-
       await expect(page.locator('#login-email')).toBeVisible();
-      await expect(page.locator('#register-name')).toBeHidden();
-      await expect(page).toHaveURL(/\/auth$/);
+
+      await expect(page.getByRole('tab', { name: /Criar Conta/i })).toHaveCount(0);
+      await expect(page.getByRole('button', { name: /Criar Conta/i })).toHaveCount(0);
+      await expect(page.locator('#register-name')).toHaveCount(0);
+      await expect(page.locator('#register-email')).toHaveCount(0);
+      await expect(page.locator('#register-password')).toHaveCount(0);
     });
   });
 
