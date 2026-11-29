@@ -16,9 +16,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-11-29 10:00:00 | succeeded | 0.29 | 1 row |
+| 2026-11-29 09:00:00 | succeeded | 0.32 | 1 row |
 | 2026-11-29 08:00:00 | succeeded | 0.39 | 1 row |
-| 2026-11-29 07:00:00 | succeeded | 0.56 | 1 row |
-| 2026-11-29 06:00:00 | succeeded | 0.57 | 1 row |
 
 
 ## 4 · cleanup-cron-logs
@@ -68,18 +68,18 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-11-29 08:00:00 | succeeded | 0.28 | 1 row |
-| 2026-11-29 07:30:00 | succeeded | 0.08 | 1 row |
-| 2026-11-29 07:00:00 | succeeded | 0.30 | 1 row |
+| 2026-11-29 10:00:00 | succeeded | 0.31 | 1 row |
+| 2026-11-29 09:30:00 | succeeded | 0.18 | 1 row |
+| 2026-11-29 09:00:00 | succeeded | 0.44 | 1 row |
 
 
 ## 12 · integrity-invariants-hourly
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-11-29 09:45:00 | succeeded | 0.01 | 1 row |
+| 2026-11-29 08:45:00 | succeeded | 0.01 | 1 row |
 | 2026-11-29 07:45:00 | succeeded | 0.03 | 1 row |
-| 2026-11-29 06:45:00 | succeeded | 0.01 | 1 row |
-| 2026-11-29 05:45:00 | succeeded | 0.01 | 1 row |
 
 
 ## 13 · maintain-monthly-partitions
@@ -123,9 +123,9 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-11-29 10:15:00 | succeeded | 0.06 | 1 row |
+| 2026-11-29 09:15:00 | succeeded | 0.16 | 1 row |
 | 2026-11-29 08:15:00 | succeeded | 0.09 | 1 row |
-| 2026-11-29 07:15:00 | succeeded | 0.07 | 1 row |
-| 2026-11-29 06:15:00 | succeeded | 0.18 | 1 row |
 
 
 ## 20 · snapshot-table-bloat-daily
@@ -159,9 +159,9 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-11-29 09:00:00 | failed | 0.06 | ERROR:  Sem permissão para esta empresa CONTEXT:  PL/pgSQL function processar_regua_cobranca(uuid,boolean) line 6 at RAISE  |
 | 2026-11-28 09:00:00 | failed | 0.02 | ERROR:  Sem permissão para esta empresa CONTEXT:  PL/pgSQL function processar_regua_cobranca(uuid,boolean) line 6 at RAISE  |
 | 2026-11-27 09:00:00 | failed | 0.01 | ERROR:  Sem permissão para esta empresa CONTEXT:  PL/pgSQL function processar_regua_cobranca(uuid,boolean) line 6 at RAISE  |
-| 2026-11-26 09:00:00 | failed | 0.05 | ERROR:  Sem permissão para esta empresa CONTEXT:  PL/pgSQL function processar_regua_cobranca(uuid,boolean) line 6 at RAISE  |
 
 
 ## 29 · pgss-weekly-baseline
@@ -175,9 +175,9 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-11-29 10:10:00 | succeeded | 1.15 | 1 row |
+| 2026-11-29 09:10:00 | succeeded | 1.18 | 1 row |
 | 2026-11-29 08:10:00 | succeeded | 1.06 | 1 row |
-| 2026-11-29 07:10:00 | succeeded | 0.98 | 1 row |
-| 2026-11-29 06:10:00 | succeeded | 1.21 | 1 row |
 
 
 ## 31 · daily-log-retention
@@ -193,27 +193,27 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-11-29 08:15:00 | succeeded | 0.05 | 1 row |
-| 2026-11-29 08:00:00 | succeeded | 0.04 | 1 row |
-| 2026-11-29 07:45:00 | succeeded | 0.04 | 1 row |
+| 2026-11-29 10:15:00 | succeeded | 0.04 | 1 row |
+| 2026-11-29 10:00:00 | succeeded | 0.06 | 1 row |
+| 2026-11-29 09:45:00 | succeeded | 0.05 | 1 row |
 
 
 ## 33 · webhook-retry-worker-1min
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-11-29 08:19:00 | succeeded | 0.01 | 1 row |
-| 2026-11-29 08:18:00 | succeeded | 0.02 | 1 row |
-| 2026-11-29 08:17:00 | succeeded | 0.02 | 1 row |
+| 2026-11-29 10:15:00 | succeeded | 0.02 | 1 row |
+| 2026-11-29 10:14:00 | succeeded | 0.01 | 1 row |
+| 2026-11-29 10:13:00 | succeeded | 0.01 | 1 row |
 
 
 ## 34 · auditar-acessos-cross-tenant
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-11-29 10:10:00 | succeeded | 0.14 | 1 row |
+| 2026-11-29 09:10:00 | succeeded | 0.13 | 1 row |
 | 2026-11-29 08:10:00 | succeeded | 0.05 | 1 row |
-| 2026-11-29 07:10:00 | succeeded | 0.05 | 1 row |
-| 2026-11-29 06:10:00 | succeeded | 0.09 | 1 row |
 
 
 ## 35 · capture-index-usage-daily
@@ -229,9 +229,9 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-11-29 08:00:00 | succeeded | 0.15 | 1 row |
-| 2026-11-29 07:30:00 | succeeded | 0.04 | 1 row |
-| 2026-11-29 07:00:00 | succeeded | 0.03 | 1 row |
+| 2026-11-29 10:00:00 | succeeded | 0.15 | 1 row |
+| 2026-11-29 09:30:00 | succeeded | 0.01 | 1 row |
+| 2026-11-29 09:00:00 | succeeded | 0.05 | 1 row |
 
 
 ## 40 · gerar-snapshots-conformidade-mensal
@@ -250,9 +250,9 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-11-29 09:30:00 | succeeded | 0.04 | 1 row |
+| 2026-11-29 08:30:00 | succeeded | 0.02 | 1 row |
 | 2026-11-29 07:30:00 | succeeded | 0.10 | 1 row |
-| 2026-11-29 06:30:00 | succeeded | 0.03 | 1 row |
-| 2026-11-29 05:30:00 | succeeded | 0.05 | 1 row |
 
 
 ## 43 · enviar-digest-conformidade-diario
@@ -268,9 +268,9 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-11-29 08:00:00 | succeeded | 0.05 | 1 row |
-| 2026-11-29 07:30:00 | succeeded | 0.07 | 1 row |
-| 2026-11-29 07:00:00 | succeeded | 0.07 | 1 row |
+| 2026-11-29 10:00:00 | succeeded | 0.05 | 1 row |
+| 2026-11-29 09:30:00 | succeeded | 0.06 | 1 row |
+| 2026-11-29 09:00:00 | succeeded | 0.10 | 1 row |
 
 
 ## 49 · marcar-contas-vencidas
@@ -286,9 +286,9 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-11-29 09:20:00 | succeeded | 0.01 | 1 row |
+| 2026-11-29 08:20:00 | succeeded | 0.04 | 1 row |
 | 2026-11-29 07:20:00 | succeeded | 0.02 | 1 row |
-| 2026-11-29 06:20:00 | succeeded | 0.01 | 1 row |
-| 2026-11-29 05:20:00 | succeeded | 0.01 | 1 row |
 
 
 ## 52 · sync-catalogo-ncm-nbs
@@ -304,14 +304,16 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-11-29 08:20:00 | succeeded | 0.03 | 1 row |
 | 2026-11-28 08:20:00 | succeeded | 0.02 | 1 row |
 | 2026-11-27 08:20:00 | succeeded | 0.05 | 1 row |
-| 2026-11-26 08:20:00 | succeeded | 0.01 | 1 row |
 
 
 ## 54 · sync-aliquota-referencia-municipio
 
-_nenhum_
+| início (UTC) | status | duração (s) | mensagem |
+|---|---|---|---|
+| 2026-11-29 08:50:00 | succeeded | 0.02 | 1 row |
 
 
 ## 55 · sync-catalogo-cclasstrib
@@ -327,9 +329,9 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-11-29 08:30:00 | succeeded | 0.08 | 1 row |
 | 2026-11-28 08:30:00 | succeeded | 0.05 | 1 row |
 | 2026-11-27 08:30:00 | succeeded | 0.02 | 1 row |
-| 2026-11-26 08:30:00 | succeeded | 0.04 | 1 row |
 
 
 ## 57 · gerar-alertas-tributarios-diario
@@ -343,6 +345,6 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-11-29 10:05:00 | succeeded | 0.04 | 1 row |
+| 2026-11-29 09:05:00 | succeeded | 0.01 | 1 row |
 | 2026-11-29 08:05:00 | succeeded | 0.03 | 1 row |
-| 2026-11-29 07:05:00 | succeeded | 0.01 | 1 row |
-| 2026-11-29 06:05:00 | succeeded | 0.01 | 1 row |
