@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7ffee39ddf81f74efbfedc0f8e785ea6df2b6038` (2026-11-28T20:08:36-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7729a77607dc02fe0a562f8745ac261d5803d812` (2026-11-28T21:34:37-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 4161 |
 | arquivos_codigo | 2611 |
-| linhas_codigo | 471104 |
+| linhas_codigo | 471230 |
 | rotas | 131 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -625,7 +625,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/PERFORMANCE.md` — ⚡ Guia de Performance - Promo Finance (315 linhas)
 - `docs/PLANO_AUDITORIA_FINANCEIRA_100_ETAPAS_2026-09-10.md` — Auditoria funcional e financeira — plano de melhorias em 100 etapas (160 linhas)
 - `docs/PLANO_EXCELENCIA_10_10.md` — Plano de Excelência 10/10 — Promo Finance (72 linhas)
-- `docs/PLANO_FRONTEND_190_ETAPAS_2026-11-22.md` — Plano Front-End — 190 etapas de correção e melhoria (2026-11-22) (1383 linhas)
+- `docs/PLANO_FRONTEND_190_ETAPAS_2026-11-22.md` — Plano Front-End — 190 etapas de correção e melhoria (2026-11-22) (1389 linhas)
 - `docs/PLANO_MELHORIAS_50_ETAPAS_2026-09-13.md` — Plano de Melhorias e Correções — 50 Etapas (741 linhas)
 - `docs/PLANO_RTC_RECEITAFEDERAL_100_ETAPAS.md` — PLANO — Incorporação do RTC (Regime Tributário de Caixa) ao módulo tributário do Promo_Finance_V2 (176 linhas)
 - `docs/PLANO_UX_NAVEGACAO_200_ETAPAS_2026-11-22.md` — Plano UX de Navegação — 200 etapas (2026-11-22) (1373 linhas)
@@ -652,6 +652,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-28 `7729a77` fix: remove teto silencioso de 20.000 linhas dos KPIs de contas a pagar/receber (#595)
 - 2026-11-28 `7ffee39` feat: layout autenticado monta uma vez e troca só o conteúdo da rota (E-066) (#588)
 - 2026-11-28 `3b2f142` chore: registra auditoria técnica de 20 dimensões (2026-11-28) (#592)
 - 2026-11-28 `791c714` perf: carrega ferramentas visuais de debug sob demanda (E-068) (#591)
@@ -666,7 +667,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-27 `254c8f9` infra: agendar os crons tributarios que nunca rodavam (#572)
 - 2026-11-27 `e7ba866` infra: libera os 4 syncs de catalogos RFB no deploy controlado de Edge Functions (#567)
 - 2026-11-27 `858a8f1` fix(db): reconcilia colunas de elisao_simulacoes_regime nas migrations (#576)
-- 2026-11-27 `afc23fe` fix: corrige origem do credito na memoria de calculo do PDF tributario (#582)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

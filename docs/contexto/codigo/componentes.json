@@ -6644,7 +6644,7 @@
     "FluxoCaixaContabil"
    ],
    "export_default": null,
-   "linhas": 400,
+   "linhas": 402,
    "dominio": "components/demonstrativos",
    "hooks_locais": [
     "useContasBancarias",
@@ -10175,7 +10175,7 @@
     "ConsolidacaoMultiCNPJ"
    ],
    "export_default": null,
-   "linhas": 286,
+   "linhas": 288,
    "dominio": "components/tesouraria",
    "hooks_locais": [
     "useContasBancarias",
@@ -10244,7 +10244,7 @@
     "TesourariaCentralizada"
    ],
    "export_default": null,
-   "linhas": 233,
+   "linhas": 235,
    "dominio": "components/tesouraria",
    "hooks_locais": [
     "useContasBancarias",
@@ -12531,7 +12531,7 @@
     "VendedorDashboard"
    ],
    "export_default": null,
-   "linhas": 198,
+   "linhas": 199,
    "dominio": "components/vendedores",
    "hooks_locais": [
     "useContasReceber",
@@ -13177,7 +13177,7 @@
     "BenchmarkingSetorial"
    ],
    "export_default": "BenchmarkingSetorial",
-   "linhas": 271,
+   "linhas": 273,
    "dominio": "pages",
    "hooks_locais": [
     "useContasPagar",
@@ -13197,7 +13197,7 @@
     "BI"
    ],
    "export_default": "BI",
-   "linhas": 397,
+   "linhas": 399,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -14127,7 +14127,7 @@
     "DashboardEmpresa"
    ],
    "export_default": "DashboardEmpresa",
-   "linhas": 361,
+   "linhas": 363,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -14148,7 +14148,7 @@
     "DashboardReceber"
    ],
    "export_default": "DashboardReceber",
-   "linhas": 349,
+   "linhas": 350,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -14229,7 +14229,7 @@
     "Empresas"
    ],
    "export_default": "Empresas",
-   "linhas": 425,
+   "linhas": 427,
    "dominio": "pages",
    "hooks_locais": [
     "useAllEmpresas",
@@ -14304,7 +14304,7 @@
     "Financeiro"
    ],
    "export_default": "Financeiro",
-   "linhas": 379,
+   "linhas": 381,
    "dominio": "pages",
    "hooks_locais": [
     "useBoletos",

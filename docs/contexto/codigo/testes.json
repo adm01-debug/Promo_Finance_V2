@@ -1805,7 +1805,7 @@
   {
    "arquivo": "src/hooks/__tests__/useDashboardMetrics.test.ts",
    "tipo": "unit",
-   "linhas": 205,
+   "linhas": 211,
    "testa": [
     "src/hooks/useDashboardMetrics.ts"
    ],
@@ -2100,13 +2100,13 @@
   {
    "arquivo": "src/hooks/financial/__tests__/useContasReceberPagar.test.tsx",
    "tipo": "unit",
-   "linhas": 388,
+   "linhas": 421,
    "testa": [
     "src/hooks/financial/useContasPagar.ts",
     "src/hooks/financial/useContasReceber.ts",
     "src/hooks/financial/views.types.ts"
    ],
-   "casos": 14
+   "casos": 15
   },
   {
    "arquivo": "src/hooks/financial/__tests__/views.schemas.test.ts",

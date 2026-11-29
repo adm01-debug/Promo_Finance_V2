@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7ffee39ddf81f74efbfedc0f8e785ea6df2b6038",
+  "sha": "7729a77607dc02fe0a562f8745ac261d5803d812",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-11-28 23:18 UTC",
+  "generated_at": "2026-11-29 00:40 UTC",
   "files_total": 4200,
   "code_files": 3776,
-  "code_lines": 544935
+  "code_lines": 545061
  },
  "version": "1.3.2",
- "facts_hash": "7ea207d212bc316f",
+ "facts_hash": "fa36131eef614378",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -71269,7 +71269,7 @@
   {
    "module": "src/components",
    "files": 1025,
-   "lines": 171554,
+   "lines": 171561,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -71548,7 +71548,7 @@
   {
    "module": "src/hooks",
    "files": 340,
-   "lines": 51547,
+   "lines": 51655,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -72094,7 +72094,7 @@
   {
    "module": "src/pages",
    "files": 269,
-   "lines": 46780,
+   "lines": 46791,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -86692,7 +86692,15 @@
    },
    {
     "file": "src/hooks/financial/useContasPagar.ts",
+    "text": "* Trava de segurança contra laço infinito — não é mais limite de dados. */"
+   },
+   {
+    "file": "src/hooks/financial/useContasPagar.ts",
     "text": "useContasPagarPaginated. Com `.limit(1000)` fixo, uma empresa com mais"
+   },
+   {
+    "file": "src/hooks/financial/useContasReceber.ts",
+    "text": "* Trava de segurança contra laço infinito — não é mais limite de dados. */"
    },
    {
     "file": "src/hooks/financial/useContasReceber.ts",
@@ -102721,8 +102729,8 @@
    },
    {
     "file": "src/hooks/financial/useContasPagar.ts",
-    "name": "TETO_CONTAS_PAGAR",
-    "value": "20"
+    "name": "MAX_PAGINAS_CONTAS_PAGAR",
+    "value": "10"
    },
    {
     "file": "src/hooks/financial/useContasReceber.ts",
@@ -102731,8 +102739,8 @@
    },
    {
     "file": "src/hooks/financial/useContasReceber.ts",
-    "name": "TETO_CONTAS_RECEBER",
-    "value": "20"
+    "name": "MAX_PAGINAS_CONTAS_RECEBER",
+    "value": "10"
    },
    {
     "file": "src/lib/anomalia-routes.ts",
@@ -129700,6 +129708,10 @@
    {
     "file": "src/hooks/financial/__tests__/useContasReceberPagar.test.tsx",
     "name": "agrega todas as paginas: totais deixam de parar nos primeiros 1.000 titulos"
+   },
+   {
+    "file": "src/hooks/financial/__tests__/useContasReceberPagar.test.tsx",
+    "name": "passa de 20.000 titulos sem truncar: o fim vem do count do servidor"
    },
    {
     "file": "src/hooks/financial/__tests__/useContasReceberPagar.test.tsx",
@@ -197579,7 +197591,7 @@
   },
   "src/components/demonstrativos/FluxoCaixaContabil.tsx": {
    "path": "src/components/demonstrativos/FluxoCaixaContabil.tsx",
-   "lines": 401,
+   "lines": 403,
    "exports": [
     "const FluxoCaixaContabil"
    ],
@@ -202817,7 +202829,7 @@
   },
   "src/components/tesouraria/ConsolidacaoMultiCNPJ.tsx": {
    "path": "src/components/tesouraria/ConsolidacaoMultiCNPJ.tsx",
-   "lines": 287,
+   "lines": 289,
    "exports": [
     "function ConsolidacaoMultiCNPJ"
    ],
@@ -202873,7 +202885,7 @@
   },
   "src/components/tesouraria/TesourariaCentralizada.tsx": {
    "path": "src/components/tesouraria/TesourariaCentralizada.tsx",
-   "lines": 234,
+   "lines": 236,
    "exports": [
     "function TesourariaCentralizada"
    ],
@@ -205289,7 +205301,7 @@
   },
   "src/components/vendedores/VendedorDashboard.tsx": {
    "path": "src/components/vendedores/VendedorDashboard.tsx",
-   "lines": 199,
+   "lines": 200,
    "exports": [
     "function VendedorDashboard"
    ],
@@ -209021,7 +209033,7 @@
   },
   "src/hooks/useConciliacaoPage.ts": {
    "path": "src/hooks/useConciliacaoPage.ts",
-   "lines": 466,
+   "lines": 468,
    "exports": [
     "function useConciliacaoPage"
    ],
@@ -209466,7 +209478,7 @@
   },
   "src/hooks/useContasPagarLogic.ts": {
    "path": "src/hooks/useContasPagarLogic.ts",
-   "lines": 474,
+   "lines": 475,
    "exports": [
     "function useContasPagarLogic"
    ],
@@ -209636,7 +209648,7 @@
   },
   "src/hooks/useContasReceberLogic.ts": {
    "path": "src/hooks/useContasReceberLogic.ts",
-   "lines": 381,
+   "lines": 382,
    "exports": [
     "function useContasReceberLogic"
    ],
@@ -210031,7 +210043,7 @@
   },
   "src/hooks/useDashboardMetrics.ts": {
    "path": "src/hooks/useDashboardMetrics.ts",
-   "lines": 355,
+   "lines": 357,
    "exports": [
     "interface DashboardFilters",
     "function normalizeFilterSentinel",
@@ -210188,7 +210200,7 @@
   },
   "src/hooks/useDemonstrativosContabeis.ts": {
    "path": "src/hooks/useDemonstrativosContabeis.ts",
-   "lines": 315,
+   "lines": 317,
    "exports": [
     "function useDemonstrativosContabeis"
    ],
@@ -217627,7 +217639,7 @@
   },
   "src/hooks/__tests__/useDashboardMetrics.test.ts": {
    "path": "src/hooks/__tests__/useDashboardMetrics.test.ts",
-   "lines": 206,
+   "lines": 212,
    "is_test": true,
    "rule_comments": [
     "linhas — ver useTotaisFinanceiros.ts); este teste valida apenas que o"
@@ -218812,8 +218824,9 @@
   },
   "src/hooks/financial/useContasPagar.ts": {
    "path": "src/hooks/financial/useContasPagar.ts",
-   "lines": 224,
+   "lines": 255,
    "exports": [
+    "interface ContasPagarAgregado",
     "function useContasPagar",
     "interface PaginatedContasPagarParams",
     "function useContasPagarPaginated",
@@ -218860,8 +218873,8 @@
      "value": "1000"
     },
     {
-     "name": "TETO_CONTAS_PAGAR",
-     "value": "20"
+     "name": "MAX_PAGINAS_CONTAS_PAGAR",
+     "value": "10"
     }
    ],
    "status_values": [
@@ -218872,6 +218885,7 @@
     }
    ],
    "rule_comments": [
+    "* Trava de segurança contra laço infinito — não é mais limite de dados. */",
     "useContasPagarPaginated. Com `.limit(1000)` fixo, uma empresa com mais"
    ],
    "hooks": [
@@ -218887,8 +218901,9 @@
   },
   "src/hooks/financial/useContasReceber.ts": {
    "path": "src/hooks/financial/useContasReceber.ts",
-   "lines": 144,
+   "lines": 174,
    "exports": [
+    "interface ContasReceberAgregado",
     "function useContasReceber",
     "interface PaginatedContasReceberParams",
     "function useContasReceberPaginated"
@@ -218913,8 +218928,8 @@
      "value": "1000"
     },
     {
-     "name": "TETO_CONTAS_RECEBER",
-     "value": "20"
+     "name": "MAX_PAGINAS_CONTAS_RECEBER",
+     "value": "10"
     }
    ],
    "status_values": [
@@ -218925,6 +218940,7 @@
     }
    ],
    "rule_comments": [
+    "* Trava de segurança contra laço infinito — não é mais limite de dados. */",
     "useContasReceberPaginated. Com `.limit(1000)` fixo, acima de mil"
    ],
    "hooks": [
@@ -219100,8 +219116,14 @@
   },
   "src/hooks/financial/__tests__/useContasReceberPagar.test.tsx": {
    "path": "src/hooks/financial/__tests__/useContasReceberPagar.test.tsx",
-   "lines": 389,
+   "lines": 422,
    "is_test": true,
+   "params": [
+    {
+     "name": "TOTAL",
+     "value": "21"
+    }
+   ],
    "rule_comments": [
     "apenas a query de count usa a tabela base contas_pagar.",
     "apenas a query de count usa a tabela base contas_pagar."
@@ -219111,6 +219133,7 @@
     "useContasReceber",
     "consulta a view vw_contas_receber_painel ordenando por data_vencimento asc e primeira pagina",
     "agrega todas as paginas: totais deixam de parar nos primeiros 1.000 titulos",
+    "passa de 20.000 titulos sem truncar: o fim vem do count do servidor",
     "propaga erro de uma pagina seguinte em vez de devolver agregado parcial",
     "filtra por empresa_id quando informado e ignora quando ",
     "propaga erro do backend",
@@ -232654,7 +232677,7 @@
   },
   "src/pages/BI.tsx": {
    "path": "src/pages/BI.tsx",
-   "lines": 398,
+   "lines": 400,
    "exports": [
     "function BI"
    ],
@@ -232855,7 +232878,7 @@
   },
   "src/pages/BenchmarkingSetorial.tsx": {
    "path": "src/pages/BenchmarkingSetorial.tsx",
-   "lines": 272,
+   "lines": 274,
    "exports": [
     "function BenchmarkingSetorial"
    ],
@@ -233437,7 +233460,7 @@
   },
   "src/pages/DashboardEmpresa.tsx": {
    "path": "src/pages/DashboardEmpresa.tsx",
-   "lines": 362,
+   "lines": 364,
    "exports": [
     "function DashboardEmpresa"
    ],
@@ -233562,7 +233585,7 @@
   },
   "src/pages/DashboardReceber.tsx": {
    "path": "src/pages/DashboardReceber.tsx",
-   "lines": 350,
+   "lines": 351,
    "exports": [
     "function DashboardReceber"
    ],
@@ -233662,7 +233685,7 @@
   },
   "src/pages/Empresas.tsx": {
    "path": "src/pages/Empresas.tsx",
-   "lines": 426,
+   "lines": 428,
    "exports": [
     "function Empresas"
    ],
@@ -233723,7 +233746,7 @@
   },
   "src/pages/Financeiro.tsx": {
    "path": "src/pages/Financeiro.tsx",
-   "lines": 380,
+   "lines": 382,
    "exports": [
     "function Financeiro"
    ],
@@ -257338,10 +257361,38 @@
   }
  },
  "git": {
-  "sha": "7ffee39ddf81f74efbfedc0f8e785ea6df2b6038",
+  "sha": "7729a77607dc02fe0a562f8745ac261d5803d812",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "7729a77",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix: remove teto silencioso de 20.000 linhas dos KPIs de contas a pagar/receber (#595)",
+    "files": [
+     "docs/PLANO_FRONTEND_190_ETAPAS_2026-11-22.md",
+     "src/components/demonstrativos/FluxoCaixaContabil.tsx",
+     "src/components/tesouraria/ConsolidacaoMultiCNPJ.tsx",
+     "src/components/tesouraria/TesourariaCentralizada.tsx",
+     "src/components/vendedores/VendedorDashboard.tsx",
+     "src/hooks/__tests__/useDashboardMetrics.test.ts",
+     "src/hooks/financial/__tests__/useContasReceberPagar.test.tsx",
+     "src/hooks/financial/useContasPagar.ts",
+     "src/hooks/financial/useContasReceber.ts",
+     "src/hooks/useConciliacaoPage.ts",
+     "src/hooks/useContasPagarLogic.ts",
+     "src/hooks/useContasReceberLogic.ts",
+     "src/hooks/useDashboardMetrics.ts",
+     "src/hooks/useDemonstrativosContabeis.ts",
+     "src/pages/BI.tsx",
+     "src/pages/BenchmarkingSetorial.tsx",
+     "src/pages/DashboardEmpresa.tsx",
+     "src/pages/DashboardReceber.tsx",
+     "src/pages/Empresas.tsx",
+     "src/pages/Financeiro.tsx"
+    ]
+   },
    {
     "sha": "7ffee39",
     "date": "2026-11-28",
@@ -257907,45 +257958,11 @@
      "supabase/migrations/20261126110000_catalogo_fundamentacao.sql",
      "supabase/migrations/20261126111000_cron_sync_fundamentacao_legal.sql"
     ]
-   },
-   {
-    "sha": "26cb299",
-    "date": "2026-11-25",
-    "author": "adm01-debug",
-    "subject": "feat: sync diario dos catalogos de NCM e NBS (etapa 80) (#561)",
-    "files": [
-     "deno.lock",
-     "docs/receitafederal/DADOS_ABERTOS_RFB.md",
-     "docs/receitafederal/PLANO_100_ETAPAS_RT_RFB.md",
-     "docs/receitafederal/PLANO_CONFORMIDADE_RT_RECEITAFEDERAL_100_ETAPAS.md",
-     "scripts/ci/deno-check-functions.sh",
-     "src/hooks/__tests__/useImportacaoXMLNFe.ibscbs.test.tsx",
-     "src/hooks/__tests__/useImportacaoXMLNFe.itens.test.tsx",
-     "src/hooks/__tests__/useImportacaoXMLNFe.validacao.test.tsx",
-     "src/hooks/useImportacaoXMLNFe.ts",
-     "src/lib/tributario/__tests__/catalogos-lotes.test.ts",
-     "src/lib/tributario/catalogos/cclasstrib.ts",
-     "supabase/config.toml",
-     "supabase/functions/_shared/rfb-dados-abertos.ts",
-     "supabase/functions/sync-aliquota-referencia/__tests__/montar_test.ts",
-     "supabase/functions/sync-aliquota-referencia/index.ts",
-     "supabase/functions/sync-aliquota-referencia/montar.ts",
-     "supabase/functions/sync-catalogo-ncm-nbs/__tests__/montar_test.ts",
-     "supabase/functions/sync-catalogo-ncm-nbs/index.ts",
-     "supabase/functions/sync-catalogo-ncm-nbs/montar.ts",
-     "supabase/migrations/20261126060000_cron_sync_catalogo_ncm_nbs.sql",
-     "supabase/migrations/20261126080000_cron_sync_aliquota_referencia.sql",
-     "supabase/migrations/20261126100000_cron_sync_catalogo_cclasstrib_utc.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/receitafederal/PLANO_100_ETAPAS_RT_RFB.md",
-    5
-   ],
-   [
-    "docs/receitafederal/PLANO_CONFORMIDADE_RT_RECEITAFEDERAL_100_ETAPAS.md",
     4
    ],
    [
@@ -257953,24 +257970,28 @@
     3
    ],
    [
-    "supabase/config.toml",
+    "docs/receitafederal/PLANO_CONFORMIDADE_RT_RECEITAFEDERAL_100_ETAPAS.md",
     3
    ],
    [
-    "supabase/functions/sync-catalogo-ncm-nbs/index.ts",
-    3
+    "src/pages/BI.tsx",
+    2
    ],
    [
-    "src/hooks/useImportacaoXMLNFe.ts",
-    3
+    "src/pages/BenchmarkingSetorial.tsx",
+    2
    ],
    [
-    "src/lib/tributario/catalogos/cclasstrib.ts",
-    3
+    "src/pages/DashboardEmpresa.tsx",
+    2
    ],
    [
-    "docs/receitafederal/DADOS_ABERTOS_RFB.md",
-    3
+    "src/pages/DashboardReceber.tsx",
+    2
+   ],
+   [
+    "src/pages/Financeiro.tsx",
+    2
    ],
    [
     "src/App.tsx",
@@ -258005,19 +258026,19 @@
     2
    ],
    [
-    "deno.lock",
-    2
-   ],
-   [
     "src/lib/arquitetura/grafo-observado.json",
     2
    ],
    [
-    "supabase/functions/sync-catalogo-ncm-nbs/__tests__/montar_test.ts",
+    "supabase/config.toml",
     2
    ],
    [
-    "supabase/functions/sync-catalogo-ncm-nbs/montar.ts",
+    "supabase/functions/sync-catalogo-ncm-nbs/index.ts",
+    2
+   ],
+   [
+    "src/components/nfe/NovaNFeForm.tsx",
     2
    ]
   ]

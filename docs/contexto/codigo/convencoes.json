@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: remove teto silencioso de 20.000 linhas dos KPIs de contas a pagar/receber (#595)",
    "feat: layout autenticado monta uma vez e troca só o conteúdo da rota (E-066) (#588)",
    "chore: registra auditoria técnica de 20 dimensões (2026-11-28) (#592)",
    "perf: carrega ferramentas visuais de debug sob demanda (E-068) (#591)",
-   "fix: 422 de validacao sai com CORS e recebe o req nas 24 edge functions (E-153) (#590)",
-   "fix: gate de rota espera o papel do usuário e aplica requiredRoles em admin/tesouraria (E-030/E-031) (#587)"
+   "fix: 422 de validacao sai com CORS e recebe o req nas 24 edge functions (E-153) (#590)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

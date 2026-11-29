@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7ffee39ddf` · branch `main` · 2026-11-28 23:18 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7729a77607` · branch `main` · 2026-11-29 00:40 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4329,9 +4329,9 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `SKIPPED_FLAG` | `'bitrix24-anomalia-skipped-warned'` | `src/hooks/useSincronizarAnomaliaBitrix.ts` |
 | `EXPORT_CAP` | `5000` | `src/hooks/useTrilhaAuditoria.ts` |
 | `PAGINA_CONTAS_PAGAR` | `1000` | `src/hooks/financial/useContasPagar.ts` |
-| `TETO_CONTAS_PAGAR` | `20` | `src/hooks/financial/useContasPagar.ts` |
+| `MAX_PAGINAS_CONTAS_PAGAR` | `10` | `src/hooks/financial/useContasPagar.ts` |
 | `PAGINA_CONTAS_RECEBER` | `1000` | `src/hooks/financial/useContasReceber.ts` |
-| `TETO_CONTAS_RECEBER` | `20` | `src/hooks/financial/useContasReceber.ts` |
+| `MAX_PAGINAS_CONTAS_RECEBER` | `10` | `src/hooks/financial/useContasReceber.ts` |
 | `ANOMALIA_DRAWER_EVENT` | `'open-anomalia-drawer'` | `src/lib/anomalia-routes.ts` |
 | `BOM` | `'\uFEFF'` | `src/lib/export-utils.ts` |
 | `BUFFER_MAX` | `100` | `src/lib/filterHydrationTelemetry.ts` |
@@ -5330,7 +5330,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261101120500_rls_elisao_catalogo.sql` |
 | `admin_global` | `supabase/migrations/20261101120500_rls_elisao_catalogo.sql` |
 
-## K. Testes como especificação (4368 testes em 386 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4369 testes em 386 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5386,12 +5386,12 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/components/admin/telemetry/__tests__/performance-alerts-deeplink.test.ts` | 21 | performance-alerts-deeplink · isSeverity · aceita valores válidos · rejeita valores inválidos … |
 | `src/hooks/__tests__/useAprovacoes.test.tsx` | 21 | useComentariosAprovacao (contrato real user_id/comentario) · busca comentarios com select simples (sem embed profiles — FK inexistente) · propaga erro do supabase · useConfiguracaoAprovacao (alcada com varias faixas ativas) … |
 | `src/lib/tributario/elisao/__tests__/detectar-jcp.test.ts` | 21 | detectarJCP · deve identificar oportunidade aplicável para empresa Lucro Real com PL e lucro positivos · deve limitar JCP a 50% do lucro se o limite do PL for superior · não deve ser aplicável para empresas fora do Lucro Real … |
+| `src/hooks/financial/__tests__/useContasReceberPagar.test.tsx` | 19 | useContasReceber · consulta a view vw_contas_receber_painel ordenando por data_vencimento asc e primeira pagina · agrega todas as paginas: totais deixam de parar nos primeiros 1.000 titulos · passa de 20.000 titulos sem truncar: o fim vem do count do servidor … |
 | `src/lib/__tests__/barcode-parser.test.ts` | 19 | Barcode Parser · parseBoleto · código inválido com poucos dígitos retorna erros · 44 dígitos é reconhecido como código de barras … |
 | `src/lib/financeiro/__tests__/conciliacao-extrato.test.ts` | 19 | titulosCompativeis · aceita diferença de até R$ 0,05 e 5 dias · ehMesmoPagador · reconhece o cliente escrito na descrição do crédito … |
 | `src/lib/tributario/__tests__/conformidade-fiscal.test.ts` | 19 | classificarConformidade · mapeia as quatro faixas nos limites exatos · calcularConformidade — casos unitários · retorna 100 para conjunto vazio (sem obrigações, sem risco) … |
 | `src/components/reforma-tributaria/__tests__/KPIComparativo.test.tsx` | 18 | KPIComparativo · Cálculo de variação · exibe variação positiva · exibe variação negativa … |
 | `src/components/ui/__tests__/card.test.tsx` | 18 | Card · renders children · has default classes · applies custom className … |
-| `src/hooks/financial/__tests__/useContasReceberPagar.test.tsx` | 18 | useContasReceber · consulta a view vw_contas_receber_painel ordenando por data_vencimento asc e primeira pagina · agrega todas as paginas: totais deixam de parar nos primeiros 1.000 titulos · propaga erro de uma pagina seguinte em vez de devolver agregado parcial … |
 | `src/lib/__tests__/audit-priority.test.ts` | 18 | audit-priority · classifyAuditPriority · mapeia actions base corretamente · tabela sensível eleva para high … |
 | `src/lib/__tests__/currency.test.ts` | 18 | Currency Utilities - Robustness & Regression · Floating Point Precision · deve somar valores decimais corretamente evitando erros de precisão IEEE 754 · deve lidar com somas complexas com muitos decimais … |
 | `src/components/contas-receber/__tests__/baixa-automatica-confirmacao.test.tsx` | 17 | BaixaAutomaticaDialog — vínculo manual e confirmação do lote · liquida o título vinculado pelo valor real do crédito e alerta só a divergência · registra o lançamento bancário com o valor efetivamente creditado · aborta o lote quando o título deixou de estar elegível na escrita … |
@@ -6185,7 +6185,9 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | ESLint override: useWebPushSubscription.ts tem permissão explícita | `src/hooks/useWebPushSubscription.ts` |
 | *Contas a Pagar:** Nenhum vencimento no período ✅\n\n`; | `src/hooks/expert-actions/query-actions.ts` |
 | *Contas a Receber:** Nenhum vencimento no período\n`; | `src/hooks/expert-actions/query-actions.ts` |
+| * Trava de segurança contra laço infinito — não é mais limite de dados. */ | `src/hooks/financial/useContasPagar.ts` |
 | useContasPagarPaginated. Com `.limit(1000)` fixo, uma empresa com mais | `src/hooks/financial/useContasPagar.ts` |
+| * Trava de segurança contra laço infinito — não é mais limite de dados. */ | `src/hooks/financial/useContasReceber.ts` |
 | useContasReceberPaginated. Com `.limit(1000)` fixo, acima de mil | `src/hooks/financial/useContasReceber.ts` |
 | * Zod schemas para validação runtime das views financeiras. | `src/hooks/financial/views.schemas.ts` |
 | * Tamanho mínimo (nunca reduz abaixo disso). Default: 2. */ | `src/lib/adaptive-chunk.ts` |
@@ -6227,6 +6229,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | * Configuração canônica por domínio de negócio. | `src/lib/queryClient.ts` |
 | amostragem por rejeição (regra js/biased-cryptographic-random do | `src/lib/secure-random.ts` |
 | Pega apenas os eventos mais recentes (últimas 2 horas) | `src/lib/sefaz-rejection-monitor.ts` |
-| Mantém apenas os últimos 50 alertas | `src/lib/sefaz-rejection-monitor.ts` |
-| * Empacotamento e validação de bundles de exportação de filtros compartilhados. | `src/lib/sharedFiltersExport.ts` |
-| … +576 linhas — lista completa em `context.json` | |
+| … +578 linhas — lista completa em `context.json` | |

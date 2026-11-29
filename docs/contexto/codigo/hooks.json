@@ -886,7 +886,7 @@
     "useDeleteContaPagar",
     "useUpdateContaPagar"
    ],
-   "linhas": 223,
+   "linhas": 254,
    "dominio": "hooks/financial",
    "tabelas": [
     "contas_pagar",
@@ -913,7 +913,7 @@
     "useContasReceber",
     "useContasReceberPaginated"
    ],
-   "linhas": 143,
+   "linhas": 173,
    "dominio": "hooks/financial",
    "tabelas": [
     "contas_receber",
@@ -2765,7 +2765,7 @@
    "hooks_exportados": [
     "useConciliacaoPage"
    ],
-   "linhas": 465,
+   "linhas": 467,
    "dominio": "hooks",
    "tabelas": [
     "alertas",
@@ -2998,7 +2998,7 @@
    "hooks_exportados": [
     "useContasPagarLogic"
    ],
-   "linhas": 473,
+   "linhas": 474,
    "dominio": "hooks",
    "tabelas": [
     "profiles",
@@ -3075,7 +3075,7 @@
    "hooks_exportados": [
     "useContasReceberLogic"
    ],
-   "linhas": 380,
+   "linhas": 381,
    "dominio": "hooks",
    "tabelas": [
     "contas_receber"
@@ -3248,7 +3248,7 @@
    "hooks_exportados": [
     "useDashboardMetrics"
    ],
-   "linhas": 354,
+   "linhas": 356,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -3360,7 +3360,7 @@
    "hooks_exportados": [
     "useDemonstrativosContabeis"
    ],
-   "linhas": 314,
+   "linhas": 316,
    "dominio": "hooks",
    "tabelas": [
     "partidas_contabeis"
