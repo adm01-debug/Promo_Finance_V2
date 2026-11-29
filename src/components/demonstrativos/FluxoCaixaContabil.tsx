@@ -10,8 +10,10 @@ import type { FluxoCaixaContabilProps, FluxoLinha } from './FluxoCaixaContabil.t
 import { FluxoCaixaContabilCardsResumo } from './FluxoCaixaContabilCardsResumo';
 
 export const FluxoCaixaContabil = ({ mes, ano, empresaId }: FluxoCaixaContabilProps) => {
-  const { data: contasReceber } = useContasReceber();
-  const { data: contasPagar } = useContasPagar();
+  const { data: contasReceberAgregado } = useContasReceber();
+  const contasReceber = contasReceberAgregado?.rows ?? [];
+  const { data: contasPagarAgregado } = useContasPagar();
+  const contasPagar = contasPagarAgregado?.rows ?? [];
   const { data: contasBancarias } = useContasBancarias();
 
   const fluxo = useMemo(() => {

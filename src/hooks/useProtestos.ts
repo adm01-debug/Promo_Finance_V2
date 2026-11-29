@@ -4,6 +4,7 @@ import { toast } from 'sonner';
 export function useProtestos(empresaId?: string) {
   return useQuery({
     queryKey: ['protestos', empresaId],
+    enabled: !!empresaId,
     queryFn: async () => {
       let query = supabase.from('protestos').select('*').order('created_at', { ascending: false });
       if (empresaId) query = query.eq('empresa_id', empresaId);

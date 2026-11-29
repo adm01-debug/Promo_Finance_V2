@@ -85,7 +85,8 @@ export function useContasReceberLogic() {
     contaBancariaId: contaBancariaFilter,
   });
 
-  const { data: allContas = [] } = useContasReceber(currentEmpresaId || 'all');
+  const { data: allContasAgregado } = useContasReceber(currentEmpresaId || 'all');
+  const allContas = allContasAgregado?.rows ?? [];
   const { data: centrosCusto = [] } = useCentrosCusto();
   const { data: empresas = [] } = useEmpresas();
   const { data: contasBancarias = [] } = useContasBancarias();

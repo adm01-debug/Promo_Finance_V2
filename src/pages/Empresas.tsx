@@ -33,8 +33,10 @@ import { EmpresasConteudo2 } from './EmpresasConteudo2';
 export default function Empresas() {
   const { data: empresas = [], isLoading } = useAllEmpresas({ includeInactive: true });
   const { data: contasBancarias = [] } = useContasBancarias();
-  const { data: contasReceber = [] } = useContasReceber();
-  const { data: contasPagar = [] } = useContasPagar();
+  const { data: contasReceberAgregado } = useContasReceber();
+  const contasReceber = contasReceberAgregado?.rows ?? [];
+  const { data: contasPagarAgregado } = useContasPagar();
+  const contasPagar = contasPagarAgregado?.rows ?? [];
   const excluirEmpresa = useExcluirEmpresa();
   const reativarEmpresa = useReativarEmpresa();
 

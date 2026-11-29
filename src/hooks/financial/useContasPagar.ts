@@ -13,26 +13,48 @@ import { parseContasPagarRows } from './views.schemas';
 
 /** Tamanho de cada página lida da view. */
 const PAGINA_CONTAS_PAGAR = 1000;
-/** Teto de segurança: além disso o agregado para de crescer e registra o corte. */
-const TETO_CONTAS_PAGAR = 20_000;
+/** Trava de segurança contra laço infinito — não é mais limite de dados. */
+const MAX_PAGINAS_CONTAS_PAGAR = 10_000;
+
+/**
+ * Resultado do agregado com o tamanho real do conjunto no servidor.
+ * `truncado` só é true se a trava de páginas for atingida, caso em que o
+ * consumidor precisa avisar que o KPI está incompleto.
+ */
+export interface ContasPagarAgregado {
+  rows: ContasPagarPainelRow[];
+  total: number;
+  truncado: boolean;
+}
 
 export function useContasPagar(empresaId?: string) {
-  return useQuery<ContasPagarPainelRow[]>({
+  return useQuery<ContasPagarAgregado>({
     queryKey: ['contas-pagar', empresaId],
     queryFn: async () => {
       // Este hook é consumido como agregado (KPIs do painel, tesouraria,
       // fluxo de caixa contábil), não como lista paginada — a tabela usa
       // useContasPagarPaginated. Com `.limit(1000)` fixo, uma empresa com mais
-      // de mil contas via o "total a pagar" encolher sem nenhum aviso. Agora lê
-      // em páginas até o fim, ordenando também por id para que o corte entre
-      // páginas seja estável quando houver vencimentos iguais.
+      // de mil contas via o "total a pagar" encolher sem nenhum aviso. Lê em
+      // páginas até o fim usando `count: 'exact'` na primeira página para
+      // saber o tamanho real do conjunto, de modo que o corte depende do
+      // servidor e não de um teto arbitrário: se o conjunto tiver 20.001
+      // linhas, o KPI continua correto. Ordena também por id para que o corte
+      // entre páginas seja estável quando houver vencimentos iguais.
       const linhas: unknown[] = [];
-      let truncado = true;
+      let total = Number.POSITIVE_INFINITY;
+      let pagina = 0;
+      let terminou = false;
 
-      for (let inicio = 0; inicio < TETO_CONTAS_PAGAR; inicio += PAGINA_CONTAS_PAGAR) {
+      for (; pagina < MAX_PAGINAS_CONTAS_PAGAR; pagina += 1) {
+        const inicio = pagina * PAGINA_CONTAS_PAGAR;
+        if (inicio >= total) {
+          terminou = true;
+          break;
+        }
+
         let query = supabaseDyn
           .from('vw_contas_pagar_painel')
-          .select(sel('*'))
+          .select(sel('*'), pagina === 0 ? { count: 'exact' } : undefined)
           .order('data_vencimento', { ascending: true })
           .order('id', { ascending: true })
           .range(inicio, inicio + PAGINA_CONTAS_PAGAR - 1);
@@ -41,25 +63,34 @@ export function useContasPagar(empresaId?: string) {
           query = query.eq('empresa_id', empresaId);
         }
 
-        const { data, error } = await query;
+        const { data, error, count } = await query;
         if (error) throw error;
 
-        const pagina = (data ?? []) as unknown[];
-        linhas.push(...pagina);
-        if (pagina.length < PAGINA_CONTAS_PAGAR) {
-          truncado = false;
+        if (pagina === 0 && typeof count === 'number') total = count;
+
+        const lote = (data ?? []) as unknown[];
+        linhas.push(...lote);
+        if (lote.length < PAGINA_CONTAS_PAGAR) {
+          terminou = true;
           break;
         }
       }
 
+      const truncado = !terminou && linhas.length < total;
       if (truncado) {
-        logger.warn('useContasPagar: teto de linhas atingido, KPIs podem estar parciais', {
+        logger.warn('useContasPagar: trava de paginas atingida, KPIs podem estar parciais', {
           empresaId,
-          teto: TETO_CONTAS_PAGAR,
+          linhas: linhas.length,
+          total,
+          paginas: MAX_PAGINAS_CONTAS_PAGAR,
         });
       }
 
-      return parseContasPagarRows(linhas);
+      return {
+        rows: parseContasPagarRows(linhas),
+        total: Number.isFinite(total) ? total : linhas.length,
+        truncado,
+      };
     },
     staleTime: STALE_TIMES.financial,
   });

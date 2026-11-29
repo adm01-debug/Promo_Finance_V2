@@ -29,8 +29,10 @@ export function useDemonstrativosContabeis(params: {
   const { empresaId, ano, mes, fonte } = params;
 
   // Caixa (legado): usa contas a pagar/receber + bancárias
-  const { data: contasReceber } = useContasReceber();
-  const { data: contasPagar } = useContasPagar();
+  const { data: contasReceberAgregado } = useContasReceber();
+  const contasReceber = contasReceberAgregado?.rows ?? [];
+  const { data: contasPagarAgregado } = useContasPagar();
+  const contasPagar = contasPagarAgregado?.rows ?? [];
   const { data: contasBancarias } = useContasBancarias();
 
   // Competência: lê partidas contábeis no período + acumulado até o fim do período
