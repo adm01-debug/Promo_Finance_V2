@@ -82,3 +82,42 @@ Deno.test('erros: metodoNaoPermitido e 405', async () => {
   const response = erros.metodoNaoPermitido(req(), 'POST');
   assertEquals(response.status, 405);
 });
+
+Deno.test('erros.interno: nao vaza detalhe interno ao cliente', async () => {
+  const original = console.error;
+  const logs: string[] = [];
+  console.error = (...args: unknown[]) => {
+    logs.push(args.map(String).join(' '));
+  };
+  try {
+    const erro = new Error('relation "segredo_fiscal" does not exist');
+    const resposta = erros.interno(req(), erro);
+    const body = await corpo(resposta);
+
+    assertEquals(resposta.status, 500);
+    assertEquals(body.message, 'Erro interno');
+    assert(!JSON.stringify(body).includes('segredo_fiscal'));
+
+    // O detalhe continua disponivel para quem opera o sistema.
+    assert(
+      logs.some((l) => l.includes('segredo_fiscal')),
+      'detalhe deveria ir para o log'
+    );
+  } finally {
+    console.error = original;
+  }
+});
+
+Deno.test('erros.upstream: nao repassa o corpo do servico de origem', async () => {
+  // console.error passa por console-persist (agenda flush com timer); silenciar
+  // evita o leak de timer no runner.
+  const original = console.error;
+  console.error = () => {};
+  try {
+    const body = await corpo(erros.upstream(req(), 'HTTP 500: {"token":"abc"}'));
+    assertEquals(body.message, 'Falha no serviço de origem');
+    assert(!JSON.stringify(body).includes('abc'));
+  } finally {
+    console.error = original;
+  }
+});
