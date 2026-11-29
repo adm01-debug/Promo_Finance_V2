@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `efb1196a944f3ddcb0fc75b259cefedfec394750` (2026-11-29T01:13:39-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2b45156ae454fba5a61ff79dd9cdd79437ddf956` (2026-11-29T01:28:10-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2497), SQL (1165), Markdown (233), JavaScript (77), Python (46), JSON (45), Shell (29), YAML (26)
+- linguagens: TypeScript (2497), SQL (1166), Markdown (233), JavaScript (77), Python (46), JSON (45), Shell (29), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4169 |
+| arquivos_total | 4170 |
 | arquivos_codigo | 2618 |
 | linhas_codigo | 472313 |
 | rotas | 131 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 280 |
 | edge_functions | 114 |
 | tabelas | 321 |
-| migrations | 1092 |
+| migrations | 1093 |
 | cron_jobs | 30 |
 | testes | 561 |
 | workflows | 20 |
@@ -652,6 +652,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-29 `2b45156` fix: alinha limites e MIME dos buckets NF-e ao contrato do prod-migrate (#603)
 - 2026-11-29 `efb1196` chore: regera baselines de integridade apos as migrations de producao (#605)
 - 2026-11-29 `2da3ced` fix: restaura default de integration_secrets.valor antes de semear segredos (#602)
 - 2026-11-29 `90b563d` infra: input reparar_versoes no prod-migrate para reconciliar o ledger de PROD (#601)
@@ -666,7 +667,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-28 `7ffee39` feat: layout autenticado monta uma vez e troca só o conteúdo da rota (E-066) (#588)
 - 2026-11-28 `3b2f142` chore: registra auditoria técnica de 20 dimensões (2026-11-28) (#592)
 - 2026-11-28 `791c714` perf: carrega ferramentas visuais de debug sob demanda (E-068) (#591)
-- 2026-11-28 `9e700e1` fix: 422 de validacao sai com CORS e recebe o req nas 24 edge functions (E-153) (#590)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "efb1196a944f3ddcb0fc75b259cefedfec394750",
+  "commit": "2b45156ae454fba5a61ff79dd9cdd79437ddf956",
   "branch": "main",
-  "data_commit": "2026-11-29T01:13:39-03:00",
+  "data_commit": "2026-11-29T01:28:10-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "2b45156",
+    "data": "2026-11-29",
+    "assunto": "fix: alinha limites e MIME dos buckets NF-e ao contrato do prod-migrate (#603)"
+   },
    {
     "sha": "efb1196",
     "data": "2026-11-29",
@@ -126,14 +131,9 @@
     "sha": "e7ba866",
     "data": "2026-11-27",
     "assunto": "infra: libera os 4 syncs de catalogos RFB no deploy controlado de Edge Functions (#567)"
-   },
-   {
-    "sha": "858a8f1",
-    "data": "2026-11-27",
-    "assunto": "fix(db): reconcilia colunas de elisao_simulacoes_regime nas migrations (#576)"
    }
   ],
-  "arquivos_mudados_7d": 517,
+  "arquivos_mudados_7d": 518,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4169,
+  "arquivos_total": 4170,
   "arquivos_codigo": 2618,
   "linhas_codigo": 472313,
   "rotas": 131,
@@ -322,7 +322,7 @@
   "hooks": 280,
   "edge_functions": 114,
   "tabelas": 321,
-  "migrations": 1092,
+  "migrations": 1093,
   "cron_jobs": 30,
   "testes": 561,
   "workflows": 20,

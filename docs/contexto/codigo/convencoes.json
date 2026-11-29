@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: alinha limites e MIME dos buckets NF-e ao contrato do prod-migrate (#603)",
    "chore: regera baselines de integridade apos as migrations de producao (#605)",
    "fix: restaura default de integration_secrets.valor antes de semear segredos (#602)",
    "infra: input reparar_versoes no prod-migrate para reconciliar o ledger de PROD (#601)",
-   "feat: cobre as 9 rotas do E-030 no E2E de RBAC (#598)",
-   "feat: matriz de contrato E-165 gerada por biseccao sobre os schemas (#600)"
+   "feat: cobre as 9 rotas do E-030 no E2E de RBAC (#598)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
