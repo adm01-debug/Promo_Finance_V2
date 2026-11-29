@@ -89,4 +89,3 @@ describe('ProtectedRoute + n?vel de garantia', () => {
     expect(screen.queryByText('Verifica??o em duas etapas')).not.toBeInTheDocument();
   });
 });
-
