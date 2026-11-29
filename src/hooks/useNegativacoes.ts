@@ -4,6 +4,8 @@ import { toast } from 'sonner';
 export function useNegativacoes(empresaId?: string) {
   return useQuery({
     queryKey: ['negativacoes', empresaId],
+    // Sem empresa o filtro cai e a RLS devolve varias empresas juntas.
+    enabled: !!empresaId,
     queryFn: async () => {
       let query = supabase
         .from('negativacoes')

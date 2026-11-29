@@ -4,10 +4,12 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useResumosExecutivos } from '@/hooks/useResumosExecutivos';
+import { useAuth } from '@/hooks/useAuth';
 import { FileText, Sparkles, Loader2, Mail } from 'lucide-react';
 
 export function ResumosExecutivosTab() {
-  const { lista, gerarAgora } = useResumosExecutivos();
+  const { currentEmpresaId } = useAuth();
+  const { lista, gerarAgora } = useResumosExecutivos(currentEmpresaId ?? undefined);
   const [aberto, setAberto] = useState<string | null>(null);
 
   return (
