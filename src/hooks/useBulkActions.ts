@@ -43,6 +43,15 @@ interface UseBulkActionsOptions<T> {
   errorMessage?: string;
 }
 
+export interface ExecuteBulkActionOptions {
+  showProgress?: boolean;
+  continueOnError?: boolean;
+  /** Subconjunto da seleção a processar (padrão: toda a seleção). */
+  ids?: ReadonlyArray<string>;
+  /** Texto acrescentado à descrição do toast final (ex.: itens pulados pelo chamador). */
+  resumoExtra?: string;
+}
+
 export interface UseBulkActionsResult<T> {
   // Selection state
   selectedIds: Set<string>;
@@ -73,7 +82,7 @@ export interface UseBulkActionsResult<T> {
   clearSelection: () => void;
   executeBulkAction: (
     action: (id: string) => Promise<void>,
-    options?: { showProgress?: boolean; continueOnError?: boolean }
+    options?: ExecuteBulkActionOptions
   ) => Promise<void>;
 }
 
@@ -182,11 +191,10 @@ export function useBulkActions<T extends { id: string }>({
 
   // Execute bulk action with progress (backwards compatible)
   const executeBulkAction = useCallback(
-    async (
-      action: (id: string) => Promise<void>,
-      options?: { showProgress?: boolean; continueOnError?: boolean }
-    ) => {
-      const selectedIdsList = Array.from(selectedIds);
+    async (action: (id: string) => Promise<void>, options?: ExecuteBulkActionOptions) => {
+      const selectedIdsList = options?.ids
+        ? options.ids.filter((id) => selectedIds.has(id))
+        : Array.from(selectedIds);
       if (selectedIdsList.length === 0) return;
 
       setIsExecuting(true);
@@ -215,9 +223,11 @@ export function useBulkActions<T extends { id: string }>({
         setSelectedIds(new Set());
         toast({
           title: falharam.size ? errorMessage : successMessage,
-          description: falharam.size
-            ? `${completed} de ${total} item(s) processado(s); ${falharam.size} falharam (conflito de versão ou erro). Recarregue e tente de novo.`
-            : `${total} item(s) processado(s)`,
+          description:
+            (falharam.size
+              ? `${completed} de ${total} item(s) processado(s); ${falharam.size} falharam (conflito de versão ou erro). Recarregue e tente de novo.`
+              : `${total} item(s) processado(s)`) +
+            (options?.resumoExtra ? ` — ${options.resumoExtra}` : ''),
           variant: falharam.size ? 'destructive' : 'default',
         });
         onSuccess?.();

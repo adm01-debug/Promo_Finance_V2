@@ -220,6 +220,30 @@ describe('useBulkActions', () => {
     );
   });
 
+  it('executeBulkAction com ids processa só o subconjunto selecionado e anexa resumoExtra ao toast', async () => {
+    const action = vi.fn().mockResolvedValue(undefined);
+    const { result } = renderHook(() => useBulkActions(props));
+
+    act(() => result.current.select('a'));
+    act(() => result.current.select('b'));
+
+    await act(async () => {
+      // 'c' não está selecionado: o subconjunto nunca amplia a seleção.
+      await result.current.executeBulkAction(action, {
+        ids: ['b', 'c'],
+        resumoExtra: '1 pulado(s) por precisar de aprovação.',
+      });
+    });
+
+    expect(action).toHaveBeenCalledTimes(1);
+    expect(action).toHaveBeenCalledWith('b');
+    expect(mockToast).toHaveBeenCalledWith(
+      expect.objectContaining({
+        description: '1 item(s) processado(s) — 1 pulado(s) por precisar de aprovação.',
+      })
+    );
+  });
+
   it('executeBulkAction sem seleção não executa nada', async () => {
     const action = vi.fn();
     const { result } = renderHook(() => useBulkActions(props));
