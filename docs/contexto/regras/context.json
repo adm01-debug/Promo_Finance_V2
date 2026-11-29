@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7729a77607dc02fe0a562f8745ac261d5803d812",
+  "sha": "050f46e1dcc4eac0d358053b2d3ddf16843e2dfe",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-11-29 00:40 UTC",
-  "files_total": 4200,
-  "code_files": 3776,
-  "code_lines": 545061
+  "generated_at": "2026-11-29 01:10 UTC",
+  "files_total": 4201,
+  "code_files": 3777,
+  "code_lines": 545152
  },
  "version": "1.3.2",
- "facts_hash": "fa36131eef614378",
+ "facts_hash": "70e6c28ebf3876c8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -340,7 +340,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1344,
+   ".ts": 1345,
    ".sql": 1164,
    ".tsx": 1146,
    ".mjs": 68,
@@ -71269,7 +71269,7 @@
   {
    "module": "src/components",
    "files": 1025,
-   "lines": 171561,
+   "lines": 171573,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -71548,7 +71548,7 @@
   {
    "module": "src/hooks",
    "files": 340,
-   "lines": 51655,
+   "lines": 51669,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -71889,8 +71889,8 @@
   },
   {
    "module": "src/lib",
-   "files": 459,
-   "lines": 64372,
+   "files": 460,
+   "lines": 64437,
    "tables": [
     "aliquotas_interestaduais",
     "aliquotas_iss_municipal",
@@ -71960,7 +71960,7 @@
     "persisted-ui-state.ts: usePersistedState",
     "plano-contas-csv-importer.ts: NATUREZAS, NaturezaConta, TIPOS_CONTA, TipoConta, ParsedConta, ContaInvalida",
     "postgrest-filtros.ts: valorPostgrest, padraoIlikeContem",
-    "queryClient.ts: queryClient, STALE_TIMES, GC_TIMES, DOMAIN_QUERY_CONFIG, QueryDomain, queryConfig",
+    "queryClient.ts: shouldRetryQuery, queryClient, STALE_TIMES, GC_TIMES, DOMAIN_QUERY_CONFIG, QueryDomain",
     "secure-random.ts: secureRandomInt",
     "sefaz-event-logger.ts: EventoTipo, EventoSefaz, registrarEvento, getEventos, getEventosPorChave, getEventosPorNumero"
    ],
@@ -86849,6 +86849,14 @@
    {
     "file": "src/lib/plano-contas-csv-importer.ts",
     "text": "- `natureza` deve ser devedora ou credora; `tipo` deve pertencer ao conjunto"
+   },
+   {
+    "file": "src/lib/queryClient.ts",
+    "text": "- `42501`  → RLS/permissão"
+   },
+   {
+    "file": "src/lib/queryClient.ts",
+    "text": "* Decide se uma falha de query deve ser repetida."
    },
    {
     "file": "src/lib/queryClient.ts",
@@ -113162,6 +113170,12 @@
     "kind": "compara"
    },
    {
+    "file": "src/lib/queryClient.ts",
+    "field": "status",
+    "value": "number",
+    "kind": "compara"
+   },
+   {
     "file": "src/lib/sefaz-event-logger.ts",
     "field": "tipo",
     "value": "AUTORIZACAO",
@@ -119990,6 +120004,12 @@
     "name": "valorPostgrest",
     "params": "valor: string",
     "body": "return `\"${valor.replace(/\\\\/g, '\\\\\\\\').replace(/\"/g, '\\\\\"')}\"`;"
+   },
+   {
+    "file": "src/lib/queryClient.ts",
+    "name": "shouldRetryQuery",
+    "params": "error: unknown, failureCount: number",
+    "body": "const e = error as { status?: unknown; code?: unknown; context?: { status?: unknown } | null; } | null; const status = typeof e?.status === 'number' ? e.status : e?.context?.status; if (typeof status === 'number' && status >= 400 && status < 500) return false; const code = typeof e?.code === 'string' ? e.code : undefined; if (code && CODIGOS_SEM_RETRY.test(code)) return false; return failureCount < 3;"
    },
    {
     "file": "src/lib/sefaz-event-logger.ts",
@@ -128743,7 +128763,7 @@
    },
    {
     "file": "src/hooks/__tests__/useContratos.test.tsx",
-    "name": "lista contratos com join de cliente/fornecedor e order desc"
+    "name": "nao consulta sem empresa e lista com join quando ha empresa"
    },
    {
     "file": "src/hooks/__tests__/useContratos.test.tsx",
@@ -132596,6 +132616,34 @@
    {
     "file": "src/lib/__tests__/privacy-redact.test.ts",
     "name": "redige chave de URL dentro de objeto aninhado em chave comum"
+   },
+   {
+    "file": "src/lib/__tests__/queryClient.retry.test.ts",
+    "name": "shouldRetryQuery"
+   },
+   {
+    "file": "src/lib/__tests__/queryClient.retry.test.ts",
+    "name": "não repete PostgrestError de RLS (42501)"
+   },
+   {
+    "file": "src/lib/__tests__/queryClient.retry.test.ts",
+    "name": "não repete PGRST116 (nenhuma linha)"
+   },
+   {
+    "file": "src/lib/__tests__/queryClient.retry.test.ts",
+    "name": "não repete violação de constraint (23*) nem erro de dados (22*)"
+   },
+   {
+    "file": "src/lib/__tests__/queryClient.retry.test.ts",
+    "name": "não repete 4xx de Edge Function via context.status"
+   },
+   {
+    "file": "src/lib/__tests__/queryClient.retry.test.ts",
+    "name": "não repete 4xx com status direto"
+   },
+   {
+    "file": "src/lib/__tests__/queryClient.retry.test.ts",
+    "name": "repete erro de rede/servidor até 3 vezes"
    },
    {
     "file": "src/lib/__tests__/reforma-tributaria-calculator.test.ts",
@@ -162191,6 +162239,9 @@
       "compara:src/lib/adaptive-chunk.ts",
       "compara:supabase/functions/sefaz-dfe-dispatcher/index.ts"
      ],
+     "number": [
+      "compara:src/lib/queryClient.ts"
+     ],
      "UTILIZADO": [
       "compara:src/lib/organizacoes/convites.ts",
       "compara:src/pages/organizacoes/Organizacoes.parts.tsx"
@@ -187403,7 +187454,7 @@
   },
   "src/components/admin/ResumosExecutivosTab.tsx": {
    "path": "src/components/admin/ResumosExecutivosTab.tsx",
-   "lines": 77,
+   "lines": 79,
    "exports": [
     "function ResumosExecutivosTab"
    ]
@@ -190975,7 +191026,7 @@
   },
   "src/components/cobranca/FilaCobrancasPanel.tsx": {
    "path": "src/components/cobranca/FilaCobrancasPanel.tsx",
-   "lines": 228,
+   "lines": 232,
    "exports": [
     "function FilaCobrancasPanel"
    ],
@@ -191012,7 +191063,7 @@
   },
   "src/components/cobranca/NegativacoesProtestosPanel.tsx": {
    "path": "src/components/cobranca/NegativacoesProtestosPanel.tsx",
-   "lines": 394,
+   "lines": 398,
    "exports": [
     "function NegativacoesProtestosPanel"
    ],
@@ -196900,7 +196951,7 @@
   },
   "src/components/contratos/GestaoContratos.tsx": {
    "path": "src/components/contratos/GestaoContratos.tsx",
-   "lines": 260,
+   "lines": 262,
    "exports": [
     "function GestaoContratos"
    ],
@@ -209711,7 +209762,7 @@
   },
   "src/hooks/useContratos.ts": {
    "path": "src/hooks/useContratos.ts",
-   "lines": 123,
+   "lines": 124,
    "exports": [
     "function useContratos",
     "function useCreateContrato",
@@ -212052,7 +212103,7 @@
   },
   "src/hooks/useIncentivosFiscais.ts": {
    "path": "src/hooks/useIncentivosFiscais.ts",
-   "lines": 206,
+   "lines": 207,
    "exports": [
     "interface IncentivoFiscal",
     "interface CreateIncentivoInput",
@@ -212713,7 +212764,7 @@
   },
   "src/hooks/useNegativacoes.ts": {
    "path": "src/hooks/useNegativacoes.ts",
-   "lines": 92,
+   "lines": 94,
    "exports": [
     "function useNegativacoes",
     "function useCreateNegativacao",
@@ -214135,7 +214186,7 @@
   },
   "src/hooks/useProtestos.ts": {
    "path": "src/hooks/useProtestos.ts",
-   "lines": 94,
+   "lines": 95,
    "exports": [
     "function useProtestos",
     "function useCreateProtesto",
@@ -214561,7 +214612,7 @@
   },
   "src/hooks/useReguaCobranca.ts": {
    "path": "src/hooks/useReguaCobranca.ts",
-   "lines": 269,
+   "lines": 270,
    "exports": [
     "function useReguaCobranca",
     "function useUpdateReguaCobranca",
@@ -214939,7 +214990,7 @@
   },
   "src/hooks/useResumosExecutivos.ts": {
    "path": "src/hooks/useResumosExecutivos.ts",
-   "lines": 55,
+   "lines": 56,
    "exports": [
     "interface ResumoExecutivo",
     "function useResumosExecutivos"
@@ -216672,7 +216723,7 @@
   },
   "src/hooks/useViews.ts": {
    "path": "src/hooks/useViews.ts",
-   "lines": 134,
+   "lines": 135,
    "exports": [
     "function useSaldosContas",
     "function useDREMensal",
@@ -217596,12 +217647,12 @@
   },
   "src/hooks/__tests__/useContratos.test.tsx": {
    "path": "src/hooks/__tests__/useContratos.test.tsx",
-   "lines": 212,
+   "lines": 218,
    "is_test": true,
    "doc": "Testes — useContratos Cobre listagem (com/sem filtro de empresa), erro de query e a mutation de criação com payload alinhado ao schema canônico de contratos.",
    "tests": [
     "useContratos (listagem)",
-    "lista contratos com join de cliente/fornecedor e order desc",
+    "nao consulta sem empresa e lista com join quando ha empresa",
     "aplica filtro eq(empresa_id) quando empresaId é informado",
     "propaga erro da listagem",
     "useCreateContrato (insert)",
@@ -220577,8 +220628,9 @@
   },
   "src/lib/queryClient.ts": {
    "path": "src/lib/queryClient.ts",
-   "lines": 287,
+   "lines": 318,
    "exports": [
+    "function shouldRetryQuery",
     "const queryClient",
     "const STALE_TIMES",
     "const GC_TIMES",
@@ -220591,9 +220643,25 @@
     "const queryKeys",
     "const invalidateQueries"
    ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "number",
+     "kind": "compara"
+    }
+   ],
    "rule_comments": [
+    "- `42501`  → RLS/permissão",
+    "* Decide se uma falha de query deve ser repetida.",
     "// Quem precisar de reenvio deve declará-lo na própria mutação, e só",
     "* Configuração canônica por domínio de negócio."
+   ],
+   "calc_fns": [
+    {
+     "name": "shouldRetryQuery",
+     "params": "error: unknown, failureCount: number",
+     "body": "const e = error as { status?: unknown; code?: unknown; context?: { status?: unknown } | null; } | null; const status = typeof e?.status === 'number' ? e.status : e?.context?.status; if (typeof status === 'number' && status >= 400 && status < 500) return false; const code = typeof e?.code === 'string' ? e.code : undefined; if (code && CODIGOS_SEM_RETRY.test(code)) return false; return failureCount < 3;"
+    }
    ],
    "temporal": [
     "config: 5 * 60 * 1000,",
@@ -222382,6 +222450,20 @@
     "sanitizeBreadcrumbData",
     "redige chaves de URL incluindo valor absoluto, query e aninhado",
     "redige chave de URL dentro de objeto aninhado em chave comum"
+   ]
+  },
+  "src/lib/__tests__/queryClient.retry.test.ts": {
+   "path": "src/lib/__tests__/queryClient.retry.test.ts",
+   "lines": 34,
+   "is_test": true,
+   "tests": [
+    "shouldRetryQuery",
+    "não repete PostgrestError de RLS (42501)",
+    "não repete PGRST116 (nenhuma linha)",
+    "não repete violação de constraint (23*) nem erro de dados (22*)",
+    "não repete 4xx de Edge Function via context.status",
+    "não repete 4xx com status direto",
+    "repete erro de rede/servidor até 3 vezes"
    ]
   },
   "src/lib/__tests__/reforma-tributaria-calculator.test.ts": {
@@ -257361,10 +257443,40 @@
   }
  },
  "git": {
-  "sha": "7729a77607dc02fe0a562f8745ac261d5803d812",
+  "sha": "050f46e1dcc4eac0d358053b2d3ddf16843e2dfe",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "050f46e",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix: escopo de empresa fail-closed em hooks de leitura (#597)",
+    "files": [
+     "src/components/admin/ResumosExecutivosTab.tsx",
+     "src/components/cobranca/FilaCobrancasPanel.tsx",
+     "src/components/cobranca/NegativacoesProtestosPanel.tsx",
+     "src/components/contratos/GestaoContratos.tsx",
+     "src/hooks/__tests__/useContratos.test.tsx",
+     "src/hooks/useContratos.ts",
+     "src/hooks/useIncentivosFiscais.ts",
+     "src/hooks/useNegativacoes.ts",
+     "src/hooks/useProtestos.ts",
+     "src/hooks/useReguaCobranca.ts",
+     "src/hooks/useResumosExecutivos.ts",
+     "src/hooks/useViews.ts"
+    ]
+   },
+   {
+    "sha": "02afbdb",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix: retry não repete RLS/4xx e refetch ao remontar respeita o staleTime (E-042/E-043) (#593)",
+    "files": [
+     "src/lib/__tests__/queryClient.retry.test.ts",
+     "src/lib/queryClient.ts"
+    ]
+   },
    {
     "sha": "7729a77",
     "date": "2026-11-28",
@@ -257913,65 +258025,20 @@
      "supabase/functions/sync-catalogo-ncm-nbs/index.ts",
      "supabase/functions/sync-fundamentacao-legal/index.ts"
     ]
-   },
-   {
-    "sha": "455790a",
-    "date": "2026-11-25",
-    "author": "adm01-debug",
-    "subject": "fix: regera baseline de schema/policies a partir de produção e reconhece catálogo de fundamentação (#566)",
-    "files": [
-     "scripts/integrity/baseline/expected-crons.json",
-     "scripts/integrity/baseline/expected-policies.json",
-     "scripts/integrity/baseline/schema-counts.json",
-     "scripts/security/test-canonical-db-gates.mjs"
-    ]
-   },
-   {
-    "sha": "6d2275f",
-    "date": "2026-11-25",
-    "author": "adm01-debug",
-    "subject": "feat: fundamentacao legal por item da nota (etapa 82) (#563)",
-    "files": [
-     "SECURITY_RULES.md",
-     "docs/receitafederal/DADOS_ABERTOS_RFB.md",
-     "docs/receitafederal/PLANO_100_ETAPAS_RT_RFB.md",
-     "docs/receitafederal/PLANO_CONFORMIDADE_RT_RECEITAFEDERAL_100_ETAPAS.md",
-     "scripts/ci/deno-check-functions.sh",
-     "src/components/reforma-tributaria/ImportacaoXMLPanel.tsx",
-     "src/hooks/__tests__/useImportacaoXMLNFe.validacao.test.tsx",
-     "src/hooks/useImportacaoXMLNFe.ts",
-     "src/integrations/supabase/types.ts",
-     "src/lib/arquitetura/grafo-observado.json",
-     "src/lib/arquitetura/modulos.ts",
-     "src/lib/tributario/__tests__/alertas-fiscais-pdf.test.ts",
-     "src/lib/tributario/__tests__/catalogos-lotes.test.ts",
-     "src/lib/tributario/__tests__/fundamentacao-legal.test.ts",
-     "src/lib/tributario/__tests__/validador-ncm-cst.test.ts",
-     "src/lib/tributario/catalogos/cclasstrib.ts",
-     "src/lib/tributario/catalogos/fundamentacao-legal.ts",
-     "src/lib/tributario/relatorio-pdf/alertas-fiscais.ts",
-     "src/lib/tributario/validador-ncm-cst.ts",
-     "supabase/config.toml",
-     "supabase/functions/sync-fundamentacao-legal/__tests__/montar_test.ts",
-     "supabase/functions/sync-fundamentacao-legal/index.ts",
-     "supabase/functions/sync-fundamentacao-legal/montar.ts",
-     "supabase/migrations/20261126110000_catalogo_fundamentacao.sql",
-     "supabase/migrations/20261126111000_cron_sync_fundamentacao_legal.sql"
-    ]
    }
   ],
   "hot_files": [
-   [
-    "docs/receitafederal/PLANO_100_ETAPAS_RT_RFB.md",
-    4
-   ],
    [
     "src/routes/financeiroRoutes.tsx",
     3
    ],
    [
-    "docs/receitafederal/PLANO_CONFORMIDADE_RT_RECEITAFEDERAL_100_ETAPAS.md",
+    "docs/receitafederal/PLANO_100_ETAPAS_RT_RFB.md",
     3
+   ],
+   [
+    "src/hooks/useReguaCobranca.ts",
+    2
    ],
    [
     "src/pages/BI.tsx",
@@ -258026,19 +258093,19 @@
     2
    ],
    [
-    "src/lib/arquitetura/grafo-observado.json",
-    2
-   ],
-   [
-    "supabase/config.toml",
-    2
-   ],
-   [
     "supabase/functions/sync-catalogo-ncm-nbs/index.ts",
     2
    ],
    [
     "src/components/nfe/NovaNFeForm.tsx",
+    2
+   ],
+   [
+    "src/components/nfe/__tests__/nova-nfe-form-troca-de-sku.test.tsx",
+    2
+   ],
+   [
+    "docs/receitafederal/PLANO_CONFORMIDADE_RT_RECEITAFEDERAL_100_ETAPAS.md",
     2
    ]
   ]

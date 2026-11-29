@@ -296,6 +296,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/skeleton.tsx",
+   "src/hooks/useAuth.tsx",
    "src/hooks/useResumosExecutivos.ts"
   ],
   "src/components/admin/SLOPanel.tsx": [
@@ -1700,6 +1701,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/tabs.tsx",
+   "src/hooks/useAuth.tsx",
    "src/hooks/useReguaCobranca.ts",
    "src/hooks/useViews.ts",
    "src/integrations/supabase/types.ts",
@@ -1721,6 +1723,7 @@
    "src/components/ui/skeleton.tsx",
    "src/components/ui/tabs.tsx",
    "src/components/ui/textarea.tsx",
+   "src/hooks/useAuth.tsx",
    "src/hooks/useNegativacoes.ts",
    "src/hooks/useProtestos.ts",
    "src/lib/formatters.ts"
@@ -3603,6 +3606,7 @@
    "src/components/ui/select.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/switch.tsx",
+   "src/hooks/useAuth.tsx",
    "src/hooks/useContratos.ts",
    "src/lib/formatters.ts"
   ],

@@ -3620,10 +3620,11 @@
     "invalidateQueries",
     "queryClient",
     "queryConfig",
-    "queryKeys"
+    "queryKeys",
+    "shouldRetryQuery"
    ],
    "export_default": null,
-   "linhas": 286,
+   "linhas": 317,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -3640,7 +3641,7 @@
     "hooks",
     "hooks/financial"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {

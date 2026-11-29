@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 2061,
- "arestas": 8620,
+ "arestas": 8624,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -58,7 +58,7 @@
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
-   "importado_por": 111
+   "importado_por": 115
   },
   {
    "arquivo": "supabase/functions/_shared/cors.ts",

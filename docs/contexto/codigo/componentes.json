@@ -653,9 +653,10 @@
     "ResumosExecutivosTab"
    ],
    "export_default": null,
-   "linhas": 76,
+   "linhas": 78,
    "dominio": "components/admin",
    "hooks_locais": [
+    "useAuth",
     "useResumosExecutivos"
    ],
    "tabelas": [],
@@ -3044,9 +3045,10 @@
     "FilaCobrancasPanel"
    ],
    "export_default": null,
-   "linhas": 227,
+   "linhas": 231,
    "dominio": "components/cobranca",
    "hooks_locais": [
+    "useAuth",
     "useExecucoesCobranca",
     "useFilaCobrancas",
     "useMetricasCobranca",
@@ -3079,9 +3081,10 @@
     "NegativacoesProtestosPanel"
    ],
    "export_default": null,
-   "linhas": 393,
+   "linhas": 397,
    "dominio": "components/cobranca",
    "hooks_locais": [
+    "useAuth",
     "useCreateNegativacao",
     "useCreateProtesto",
     "useNegativacoes",
@@ -6064,9 +6067,10 @@
     "GestaoContratos"
    ],
    "export_default": null,
-   "linhas": 259,
+   "linhas": 261,
    "dominio": "components/contratos",
    "hooks_locais": [
+    "useAuth",
     "useContratos",
     "useCreateContrato",
     "useDeleteContrato"

@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 557,
+ "total": 558,
  "por_tipo": {
   "contrato": 7,
   "e2e": 36,
   "pytest": 31,
-  "unit": 476
+  "unit": 477
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 349
+   "arquivos": 350
   },
   {
    "padrao": "outro",
@@ -1777,7 +1777,7 @@
   {
    "arquivo": "src/hooks/__tests__/useContratos.test.tsx",
    "tipo": "unit",
-   "linhas": 211,
+   "linhas": 217,
    "testa": [
     "src/hooks/useContratos.ts"
    ],
@@ -2541,6 +2541,15 @@
    "testa": [
     "src/lib/error-tracking.ts",
     "src/lib/telemetry.ts"
+   ],
+   "casos": 6
+  },
+  {
+   "arquivo": "src/lib/__tests__/queryClient.retry.test.ts",
+   "tipo": "unit",
+   "linhas": 33,
+   "testa": [
+    "src/lib/queryClient.ts"
    ],
    "casos": 6
   },
@@ -5243,7 +5252,7 @@
   "src/lib/pdf-generator/conciliacao.ts": 1,
   "src/lib/plano-contas-csv-importer.ts": 1,
   "src/lib/postgrest-filtros.ts": 1,
-  "src/lib/queryClient.ts": 1,
+  "src/lib/queryClient.ts": 2,
   "src/lib/reforma-tributaria-calculator.ts": 1,
   "src/lib/reforma-tributaria/arredondamento.ts": 1,
   "src/lib/reforma-tributaria/calcular-tributos.ts": 1,

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7729a77607dc02fe0a562f8745ac261d5803d812` (2026-11-28T21:34:37-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `050f46e1dcc4eac0d358053b2d3ddf16843e2dfe` (2026-11-28T21:57:41-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2490), SQL (1164), Markdown (233), JavaScript (77), Python (46), JSON (45), Shell (29), YAML (26)
+- linguagens: TypeScript (2491), SQL (1164), Markdown (233), JavaScript (77), Python (46), JSON (45), Shell (29), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4161 |
-| arquivos_codigo | 2611 |
-| linhas_codigo | 471230 |
+| arquivos_total | 4162 |
+| arquivos_codigo | 2612 |
+| linhas_codigo | 471320 |
 | rotas | 131 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 320 |
 | migrations | 1091 |
 | cron_jobs | 30 |
-| testes | 557 |
+| testes | 558 |
 | workflows | 20 |
 | scripts | 117 |
 | docs_md | 233 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (784), src/pages (209), src/hooks (2)
 - hooks: src/hooks (243), src/components (27), src/pages (5)
 - servicos_logica: src/lib (281), scripts/graphify (7), src/integrations (3)
-- testes: co-localizado (__tests__) (349), outro (116), co-localizado (*.test) (50)
+- testes: co-localizado (__tests__) (350), outro (116), co-localizado (*.test) (50)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/integrity (17), scripts/security (16), scripts/ci (15)
@@ -485,13 +485,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/receitafederal/PLANO_100_ETAPAS_RT_RFB.md (9)
 - docs/receitafederal/PLANO_CONFORMIDADE_RT_RECEITAFEDERAL_100_ETAPAS.md (9)
 - scripts/automation.config.json (9)
-- analise-prs/progresso.json (8)
 - scripts/integrity/baseline/expected-policies.json (8)
-- analise-prs/RELATORIO_PRS.md (7)
+- analise-prs/progresso.json (7)
 - docs/ci/README.md (7)
 - env.manifest.json (7)
 - src/hooks/useImportacaoXMLNFe.ts (7)
 - supabase/config.toml (7)
+- .github/workflows/prod-migrate.yml (6)
 
 ## Workflows
 - `actionlint.yml` — Workflow Linter (actionlint + zizmor) (pull_request, push, workflow_dispatch)
@@ -652,6 +652,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-28 `050f46e` fix: escopo de empresa fail-closed em hooks de leitura (#597)
+- 2026-11-28 `02afbdb` fix: retry não repete RLS/4xx e refetch ao remontar respeita o staleTime (E-042/E-043) (#593)
 - 2026-11-28 `7729a77` fix: remove teto silencioso de 20.000 linhas dos KPIs de contas a pagar/receber (#595)
 - 2026-11-28 `7ffee39` feat: layout autenticado monta uma vez e troca só o conteúdo da rota (E-066) (#588)
 - 2026-11-28 `3b2f142` chore: registra auditoria técnica de 20 dimensões (2026-11-28) (#592)
@@ -665,8 +667,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-27 `42a1262` infra: verificacao de drift do prod-migrate deixa de falhar por limitacao do shadow replay (#558)
 - 2026-11-27 `a9d1124` feat: fila de análise de crédito da 1ª venda (Champions → Finance → Champions) (#578)
 - 2026-11-27 `254c8f9` infra: agendar os crons tributarios que nunca rodavam (#572)
-- 2026-11-27 `e7ba866` infra: libera os 4 syncs de catalogos RFB no deploy controlado de Edge Functions (#567)
-- 2026-11-27 `858a8f1` fix(db): reconcilia colunas de elisao_simulacoes_regime nas migrations (#576)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

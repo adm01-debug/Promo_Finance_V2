@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7729a77607` · branch `main` · 2026-11-29 00:40 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `050f46e1dc` · branch `main` · 2026-11-29 01:10 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1440,6 +1440,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `melhor` | compara, escreve | `src/components/analytics/BenchmarkingSetorial.tsx` |
 | `status` | `nao_encontrada` | compara | `src/components/reforma-tributaria/ConciliacaoExtratoAssistido.tsx` |
 | `status` | `nova` | compara, escreve, filtra | `src/components/admin/AnomaliaDrillDownDrawer.tsx`<br>`src/components/admin/AnomaliasDetectadasPanel.helpers.ts`<br>`src/components/admin/AnomaliasList.tsx`<br>`src/components/admin/anomalias-review-queue/useReviewQueue.ts`<br>`src/components/insights-ia/anomalia/AcoesSugeridasCard.tsx`<br>… +7 |
+| `status` | `number` | compara | `src/lib/queryClient.ts` |
 | `status` | `ok` | compara, escreve | `src/components/compliance/verificar-integridade/LinhaResultado.tsx`<br>`src/components/compliance/verificar-integridade/types.ts`<br>`src/components/compliance/verificar-integridade/useIntegridadeVerifier.ts`<br>`src/components/contabilidade/SpedChecklistRow.tsx`<br>`src/components/contabilidade/SpedEcdPreviewDialog.tsx`<br>… +14 |
 | `status` | `online` | escreve | `src/components/ui/badge.tsx` |
 | `status` | `operational` | compara, escreve | `src/pages/StatusPage.tsx`<br>`supabase/functions/health/index.ts` |
@@ -1519,8 +1520,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `tipo` | `210220` | compara | `supabase/functions/_shared/sefaz/manifestacao.ts` |
 | `tipo` | `210240` | compara | `src/hooks/useManifestarNfe.ts`<br>`src/pages/tributario/NfeRecebidas.tsx`<br>`supabase/functions/_shared/sefaz/manifestacao.ts`<br>`supabase/functions/sefaz-manifestar/index.ts` |
 | `tipo` | `9001` | escreve | `src/lib/sped-generator/efd-contribuicoes.ts` |
-| `tipo` | `9900` | compara, escreve | `src/lib/sped-generator/efd-contribuicoes.ts`<br>`supabase/functions/exportar-sped-contribuicoes/layout_test.ts`<br>`supabase/functions/gerar-sped-ecd/layout_test.ts`<br>`supabase/functions/gerar-sped-ecf/layout_test.ts` |
-| … +231 linhas — lista completa em `context.json` | | | |
+| … +232 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -3077,6 +3077,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 - **valorPostgrest(valor: string)** — `src/lib/postgrest-filtros.ts`
   ```
   return `"${valor.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"`;
+  ```
+- **shouldRetryQuery(error: unknown, failureCount: number)** — `src/lib/queryClient.ts`
+  ```
+  const e = error as { status?: unknown; code?: unknown; context?: { status?: unknown } | null; } | null; const status = typeof e?.status === 'number' ? e.status : e?.context?.status; if (typeof status === 'number' && status >= 400 && status < 500) return false; const code = typeof e?.code === 'string' ? e.code : undefined; if (code && CODIGOS_SEM_RETRY.test(code)) return false; return failureCount < 3;
   ```
 - **gerarEventoId()** — `src/lib/sefaz-event-logger.ts`
   ```
@@ -5330,7 +5334,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261101120500_rls_elisao_catalogo.sql` |
 | `admin_global` | `supabase/migrations/20261101120500_rls_elisao_catalogo.sql` |
 
-## K. Testes como especificação (4369 testes em 386 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4376 testes em 387 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5483,7 +5487,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/hooks/useSelectiveEmpresaInvalidation.test.tsx` | 10 | deveRemoverNaTrocaDeEmpresa · remove queries escopadas por empresa · remove chaves que a heurística antiga deixava passar · preserva identidade do usuário e catálogos nacionais … |
 | `src/hooks/__tests__/useConciliacaoPage.mutations.test.tsx` | 10 | useConciliacaoPage — confirmação e conciliação manual · persiste conta a pagar e só então altera o estado local · fluxo manual: o diálogo já persistiu — handleManualSuccess NÃO confirma de novo, só atualiza o estado · preserva estado não conciliado após rejeição da mutation … |
 | `src/hooks/__tests__/useConciliacaoPage.test.tsx` | 10 | useConciliacaoPage — seleção, lote, filtros e KPIs · não confirma em lote sem lançamento vinculado · handleBulkIgnorar só abre a confirmação — não persiste antes da confirmação (E-022) · remove em lote somente após cada persistência confirmada … |
-| `src/hooks/__tests__/useContratos.test.tsx` | 10 | useContratos (listagem) · lista contratos com join de cliente/fornecedor e order desc · aplica filtro eq(empresa_id) quando empresaId é informado · propaga erro da listagem … |
+| `src/hooks/__tests__/useContratos.test.tsx` | 10 | useContratos (listagem) · nao consulta sem empresa e lista com join quando ha empresa · aplica filtro eq(empresa_id) quando empresaId é informado · propaga erro da listagem … |
 | `src/hooks/__tests__/useRegrasConciliacao.test.ts` | 10 | aprenderRegra · ignora padrão curto após normalização · incrementa contador quando regra já existe · insere nova regra quando não encontra padrão … |
 | `src/hooks/__tests__/useRetencoesFonte.darf.test.tsx` | 10 | gerarDARF · emite a guia e marca as retenções numa única transação · não soma valores no cliente: o valor da guia não viaja no payload · id repetido não vira lote parcial … |
 | `src/hooks/expert-actions/__tests__/financial-actions.aprovacao.test.ts` | 10 | aprovarPagamento · aprova as duas tabelas numa transação só, sem escrita do cliente · usa o fornecedor lido dentro da transação, não o retrato anterior · não confirma ao usuário quando a função recusa a gravação … |
@@ -5555,6 +5559,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/__tests__/export-utils.seguranca.test.ts` | 7 | escapeHtml · escapa caracteres que abrem HTML · exportToCSV · neutraliza fórmulas vindas de texto (CSV injection) … |
 | `src/lib/__tests__/optimistic-lock.test.ts` | 7 | updateComLockOtimista · atualiza quando a versão vista ainda é a atual e devolve a nova versão · rejeita com ConflitoVersaoError quando a linha mudou desde a leitura · rejeita quando a linha não existe mais (erro genérico, não conflito) … |
 | `src/lib/__tests__/postgrest-filtros.test.ts` | 7 | valorPostgrest · envolve o valor em aspas duplas · escapa aspas duplas e barras invertidas · padraoIlikeContem … |
+| `src/lib/__tests__/queryClient.retry.test.ts` | 7 | shouldRetryQuery · não repete PostgrestError de RLS (42501) · não repete PGRST116 (nenhuma linha) · não repete violação de constraint (23*) nem erro de dados (22*) … |
 | `src/lib/__tests__/transaction-matcher.test.ts` | 7 | Intelligent Transaction Matcher · deve encontrar match exato por valor e nome · deve encontrar match por valor próximo (tolerância) · deve encontrar match por data próxima e nome parcial … |
 | `src/lib/__tests__/utils.test.ts` | 7 | cn (classname merge) · mescla classes · resolve conflitos tailwind · ignora undefined … |
 | `src/lib/pdf-generator/__tests__/conciliacao.test.ts` | 7 | generateConciliacaoAuditPDF · não abre janela quando popup é bloqueado · renderiza todas as linhas com classes de valor positivo/negativo · marca evidência quando URL presente e ausente quando não … |
@@ -5633,8 +5638,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/components/integracoes/__tests__/open-finance-sem-extrato-fabricado.test.tsx` | 4 | painel do Open Finance não promete integração que não existe · o botão Conectar Banco fica desabilitado com o motivo à mostra · o texto não anuncia sincronização automática de saldos · avisa que nada é importado para a conciliação |
 | `src/components/reforma-tributaria/__tests__/formCalculoIRPJCSLL.test.ts` | 4 | formCalculoDaEmpresa · descarta a apuracao que nao e da empresa/ano exibidos · mantem os valores digitados quando a apuracao e da empresa exibida · descarta a apuracao enquanto a lista do periodo ainda nao carregou |
 | `src/components/tributario/historico/__tests__/faturamento-grava-impostos.test.tsx` | 4 | FaturamentoTab — imposto do mês · tem campo de imposto no formulário e na tabela · manda valor_impostos no payload do upsert · não bloqueia o salvamento quando o imposto fica zero |
-| `src/components/ui/__tests__/calendar.test.tsx` | 4 | Calendar (react-day-picker v10 mapping) · renderiza grid, cabecalho de semana e navegacao · aplica aria-selected e as classes de estado na celula do dia · mantem range middle/end com classes proprias |
-| … +86 linhas — lista completa em `context.json` | | |
+| … +87 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6225,8 +6229,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Deve ser chamado APÓS todo o conteúdo ter sido escrito. | `src/lib/pdf-layout.ts` |
 | validação contábil seja integralmente testável em unidade. | `src/lib/plano-contas-csv-importer.ts` |
 | - `natureza` deve ser devedora ou credora; `tipo` deve pertencer ao conjunto | `src/lib/plano-contas-csv-importer.ts` |
+| - `42501`  → RLS/permissão | `src/lib/queryClient.ts` |
+| * Decide se uma falha de query deve ser repetida. | `src/lib/queryClient.ts` |
 | // Quem precisar de reenvio deve declará-lo na própria mutação, e só | `src/lib/queryClient.ts` |
 | * Configuração canônica por domínio de negócio. | `src/lib/queryClient.ts` |
-| amostragem por rejeição (regra js/biased-cryptographic-random do | `src/lib/secure-random.ts` |
-| Pega apenas os eventos mais recentes (últimas 2 horas) | `src/lib/sefaz-rejection-monitor.ts` |
-| … +578 linhas — lista completa em `context.json` | |
+| … +580 linhas — lista completa em `context.json` | |

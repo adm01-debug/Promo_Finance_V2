@@ -21,7 +21,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (349)",
+   "co-localizado (__tests__) (350)",
    "outro (116)",
    "co-localizado (*.test) (50)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: escopo de empresa fail-closed em hooks de leitura (#597)",
+   "fix: retry não repete RLS/4xx e refetch ao remontar respeita o staleTime (E-042/E-043) (#593)",
    "fix: remove teto silencioso de 20.000 linhas dos KPIs de contas a pagar/receber (#595)",
    "feat: layout autenticado monta uma vez e troca só o conteúdo da rota (E-066) (#588)",
-   "chore: registra auditoria técnica de 20 dimensões (2026-11-28) (#592)",
-   "perf: carrega ferramentas visuais de debug sob demanda (E-068) (#591)",
-   "fix: 422 de validacao sai com CORS e recebe o req nas 24 edge functions (E-153) (#590)"
+   "chore: registra auditoria técnica de 20 dimensões (2026-11-28) (#592)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
