@@ -33,6 +33,14 @@
 
 CREATE EXTENSION IF NOT EXISTS pg_net SCHEMA extensions;
 
+-- A coluna `valor` nasceu com DEFAULT em 20260726172735, mas o reconciliador
+-- 20260825100000_recriou/alterou a tabela em PROD e o default nao sobreviveu.
+-- Sem ele o INSERT abaixo falha com 23502 (not-null violation) em producao,
+-- enquanto em banco novo passa. Restaura o default (idempotente) antes de
+-- semear os segredos.
+ALTER TABLE public.integration_secrets
+  ALTER COLUMN valor SET DEFAULT encode(gen_random_bytes(32), 'hex');
+
 INSERT INTO public.integration_secrets (chave, descricao)
 VALUES
   (
