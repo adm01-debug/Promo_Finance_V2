@@ -14,10 +14,6 @@ import { env } from '@/config/env';
 // Validation schemas
 const emailSchema = z.string().email('Email inválido');
 const loginPasswordSchema = z.string().min(8, 'Senha deve ter no mínimo 8 caracteres');
-const registrationPasswordSchema = loginPasswordSchema.regex(
-  /[!@#$%^&*(),.?":{}|<>_\-+=[\]\\/~`]/,
-  'Senha deve conter caractere especial'
-);
 
 const containerVariants = {
   hidden: { opacity: 0, y: 20 },
@@ -49,16 +45,12 @@ export function useAuthPage() {
     return params.get('email') ?? '';
   });
   const [password, setPassword] = useState('');
-  const [fullName, setFullName] = useState('');
-  const [errors, setErrors] = useState<{ email?: string; password?: string; fullName?: string }>(
-    {}
-  );
+  const [errors, setErrors] = useState<{ email?: string; password?: string }>({});
   const [showForgotPassword, setShowForgotPassword] = useState(false);
   const [resetEmailSent, setResetEmailSent] = useState(false);
   const [accountLocked, setAccountLocked] = useState(false);
   const [lockoutMessage, setLockoutMessage] = useState('');
   const [biometricAvailable, setBiometricAvailable] = useState(false);
-  const [passwordStrength, setPasswordStrength] = useState({ isStrong: false, isLeaked: false });
   const [sloFailure, setSloFailureState] = useState<SloFailureSnapshot | null>(() =>
     readSloFailure()
   );
@@ -182,40 +174,33 @@ export function useAuthPage() {
     checkBiometric();
   }, [webAuthnSupported, webAuthnServerVerificationAvailable, isPlatformAuthenticatorAvailable]);
 
-  const validateForm = useCallback(
-    (isSignUp: boolean) => {
-      const newErrors: typeof errors = {};
+  const validateForm = useCallback(() => {
+    const newErrors: typeof errors = {};
 
-      try {
-        emailSchema.parse(email);
-      } catch (error: unknown) {
-        if (error instanceof z.ZodError) {
-          newErrors.email = error.issues[0].message;
-        }
+    try {
+      emailSchema.parse(email);
+    } catch (error: unknown) {
+      if (error instanceof z.ZodError) {
+        newErrors.email = error.issues[0].message;
       }
+    }
 
-      try {
-        (isSignUp ? registrationPasswordSchema : loginPasswordSchema).parse(password);
-      } catch (error: unknown) {
-        if (error instanceof z.ZodError) {
-          newErrors.password = error.issues[0].message;
-        }
+    try {
+      loginPasswordSchema.parse(password);
+    } catch (error: unknown) {
+      if (error instanceof z.ZodError) {
+        newErrors.password = error.issues[0].message;
       }
+    }
 
-      if (isSignUp && !fullName.trim()) {
-        newErrors.fullName = 'Nome completo é obrigatório';
-      }
-
-      setErrors(newErrors);
-      return Object.keys(newErrors).length === 0;
-    },
-    [email, password, fullName]
-  );
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  }, [email, password]);
 
   const handleSignIn = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!validateForm(false)) return;
+    if (!validateForm()) return;
 
     setIsLoading(true);
     resetBlocks();
@@ -330,48 +315,6 @@ export function useAuthPage() {
     }
   };
 
-  const handleSignUp = async (e: React.FormEvent) => {
-    e.preventDefault();
-
-    if (!validateForm(true)) return;
-
-    if (passwordStrength.isLeaked) {
-      toast.error('Esta senha foi encontrada em vazamentos de dados. Escolha outra senha.');
-      return;
-    }
-
-    if (!passwordStrength.isStrong) {
-      toast.error('A senha não atende aos requisitos mínimos de segurança.');
-      return;
-    }
-
-    setIsLoading(true);
-    try {
-      const { error } = await supabase.auth.signUp({
-        email,
-        password,
-        options: {
-          emailRedirectTo: `${window.location.origin}${redirectPosLogin()}`,
-          data: { full_name: fullName },
-        },
-      });
-
-      if (error) {
-        if (error.message.includes('already registered')) {
-          toast.error('Este email já está cadastrado');
-        } else {
-          toast.error(error.message);
-        }
-      } else {
-        toast.success('Conta criada com sucesso!');
-      }
-    } catch {
-      toast.error('Erro ao criar conta');
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
   const handleForgotPassword = async (e: React.FormEvent) => {
     e.preventDefault();
 
@@ -404,17 +347,11 @@ export function useAuthPage() {
     }
   };
 
-  const handlePasswordStrengthChange = useCallback((isStrong: boolean, isLeaked: boolean) => {
-    setPasswordStrength({ isStrong, isLeaked });
-  }, []);
-
   return {
     email,
     setEmail,
     password,
     setPassword,
-    fullName,
-    setFullName,
     errors,
     isLoading,
     showForgotPassword,
@@ -432,8 +369,6 @@ export function useAuthPage() {
     webAuthnLoading,
     handleSignIn,
     handleBiometricLogin,
-    handleSignUp,
     handleForgotPassword,
-    handlePasswordStrengthChange,
   };
 }
