@@ -24,6 +24,11 @@ on:
         description: 'Apenas listar migrations pendentes, sem aplicar'
         type: boolean
         default: true
+      reparar_versoes:
+        description: 'Versoes (espaco separado) a marcar como applied no ledger SEM rodar DDL. Use quando o objeto ja existe em PROD (42P07).'
+        required: false
+        type: string
+        default: ''
 
 concurrency:
   group: prod-migrate
@@ -198,6 +203,29 @@ jobs:
           pg_dump --schema-only --no-owner --no-privileges "$PROD_DB_URL" \
             > /tmp/prod-schema-antes.sql
           wc -l /tmp/prod-schema-antes.sql
+
+      - name: Reparar ledger (marcar como applied sem rodar DDL)
+        # Caso real: 20261126120000 falhou com 42P07 porque a tabela
+        # produto_cclasstrib_padrao já existia em PROD mas a versão não estava
+        # no ledger. `migration repair --status applied` alinha o ledger sem
+        # reexecutar o DDL. Só roda quando o input é preenchido e só aceita
+        # versões que existem como arquivo local — nunca inventa versão.
+        if: ${{ !inputs.dry_run && inputs.reparar_versoes != '' }}
+        env:
+          VERSOES: ${{ inputs.reparar_versoes }}
+        run: |
+          set -euo pipefail
+          for v in $VERSOES; do
+            if ! compgen -G "supabase/migrations/${v}_*.sql" > /dev/null; then
+              echo "::error::versao $v nao existe em supabase/migrations — recusado"
+              exit 1
+            fi
+            echo "Reparando ledger: $v -> applied"
+            supabase migration repair --db-url "$PROD_DB_URL" --status applied "$v"
+          done
+          echo "=== LEDGER apos reparo ==="
+          psql "$PROD_DB_URL" -Atc \
+            "SELECT version FROM supabase_migrations.schema_migrations ORDER BY version DESC LIMIT 12"
 
       - name: Aplicar migrations em PROD
         id: apply
