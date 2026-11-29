@@ -1096,3 +1096,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261126193000 | [analises_credito](migrations/20261126193000_analises_credito.sql) | 13 |
 | 20261126200000 | [analises_credito_limite_aplicado](migrations/20261126200000_analises_credito_limite_aplicado.sql) | 2 |
 | 20261129040000 | [e168_webhook_nonce](migrations/20261129040000_e168_webhook_nonce.sql) | 6 |
+| 20261129050000 | [alinha_buckets_nfe_storage](migrations/20261129050000_alinha_buckets_nfe_storage.sql) | 4 |

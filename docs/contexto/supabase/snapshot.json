@@ -101491,6 +101491,12 @@
         "statements": 6,
         "statements_sha": "f4ab62913959dfe6",
         "version": "20261129040000"
+      },
+      {
+        "name": "alinha_buckets_nfe_storage",
+        "statements": 4,
+        "statements_sha": "70b5ffe80c343016",
+        "version": "20261129050000"
       }
     ],
     "policies": [
@@ -109289,6 +109295,7 @@
       },
       {
         "allowed_mime_types": [
+          "application/pkcs12",
           "application/x-pkcs12",
           "application/octet-stream"
         ],

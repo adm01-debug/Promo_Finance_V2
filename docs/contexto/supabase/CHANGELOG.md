@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-11-29 05:16 UTC
+
+- **migrations** adicionado (1): `20261129050000_alinha_buckets_nfe_storage`
+- **storage buckets** alterado (1): `nfe-certificados`
+
 ## 2026-11-29 04:19 UTC
 
 - **colunas** adicionado (34): `public.analises_credito.alertas`, `public.analises_credito.callback_em`, `public.analises_credito.callback_erro`, `public.analises_credito.callback_status`, `public.analises_credito.cliente_email`, `public.analises_credito.cliente_empresa`, `public.analises_credito.cliente_id`, `public.analises_credito.cliente_nome`, `public.analises_credito.cliente_telefone`, `public.analises_credito.cnpj`, `public.analises_credito.correlation_key`, `public.analises_credito.created_at`, `public.analises_credito.dados_cnpja`, `public.analises_credito.dados_consulta_financeira`, `public.analises_credito.dados_escavador`, `public.analises_credito.decidido_em`, `public.analises_credito.decidido_por`, `public.analises_credito.empresa_id`, `public.analises_credito.id`, `public.analises_credito.limite_aplicado_em`, `public.analises_credito.limite_aprovado`, `public.analises_credito.origem`, `public.analises_credito.parcelas_max`, `public.analises_credito.parecer`, `public.analises_credito.pedido_numero`, `public.analises_credito.referencia_externa`, `public.analises_credito.solicitado_em`, `public.analises_credito.status`, `public.analises_credito.updated_at`, `public.analises_credito.valor_pedido`, `public.analises_credito.vendedor_email`, `public.webhook_nonce.created_at`, `public.webhook_nonce.nonce`, `public.webhook_nonce.source`
