@@ -6,6 +6,7 @@ import { respostaPreflight, jsonComCors } from '../_shared/cors.ts';
 import { exigirUsuario } from '../_shared/auth-guard.ts';
 import { z } from '../_shared/zod.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
 
 const ReqBodySchema = z.object({
   empresa_id: z.string().uuid(),
@@ -25,7 +26,13 @@ Deno.serve(
     try {
       const parsed = ReqBodySchema.safeParse(await req.json().catch(() => null));
       if (!parsed.success)
-        return jsonComCors({ error: 'empresa_id e periodo YYYY-MM são obrigatórios' }, 400, req);
+        if (!parsed.success)
+          return problem(
+            req,
+            'VALIDATION_ERROR',
+            'empresa_id e periodo YYYY-MM são obrigatórios',
+            parsed.error
+          );
       const { empresa_id: empresaId, periodo } = parsed.data;
 
       const supabaseUrl = Deno.env.get('SUPABASE_URL');

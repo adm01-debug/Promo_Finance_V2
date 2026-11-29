@@ -25,6 +25,7 @@ import {
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
 const log = createLogger('consulta-tributaria');
 
 const UFS = [
@@ -396,10 +397,7 @@ Deno.serve(
 
         const parsed = ParamsSchema.safeParse(raw);
         if (!parsed.success) {
-          return res(
-            { error: 'Parâmetros inválidos', detalhes: parsed.error.flatten().fieldErrors },
-            400
-          );
+          return problem(req, 'VALIDATION_ERROR', 'Parâmetros inválidos', parsed.error);
         }
         const p = parsed.data;
 

@@ -907,7 +907,7 @@ serve(
         const rawBody = __json.data;
         const validation = validatePayload(Bitrix24SyncSchema, rawBody, 'bitrix24-sync');
         if (!validation.success) {
-          return createErrorResponse(validation.error, 400, validation.details, req);
+          return validation.response;
         }
         const { action, params } = validation.data;
         log.info(`[bitrix24-sync] Action: ${action}, User: ${user.id}`);

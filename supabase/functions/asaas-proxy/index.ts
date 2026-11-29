@@ -142,7 +142,7 @@ export const handler = async (req: Request) => {
     const validation = validatePayload(AsaasProxySchema, rawBody, 'asaas-proxy');
 
     if (!validation.success) {
-      return createErrorResponse(validation.error, 400, validation.details, req);
+      return validation.response;
     }
 
     const { action, data } = validation.data;

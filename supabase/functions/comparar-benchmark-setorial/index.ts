@@ -13,6 +13,7 @@ import {
 import { z } from '../_shared/zod.ts';
 import { exigirInternaOuUsuario } from '../_shared/auth-guard.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
 
 const ReqBodySchema = z.object({ empresa_id: z.string().uuid() });
 interface Benchmark {
@@ -52,7 +53,8 @@ Deno.serve(
 
     try {
       const parsed = ReqBodySchema.safeParse(await req.json().catch(() => null));
-      if (!parsed.success) return jsonComCors({ error: 'empresa_id inválido' }, 400, req);
+      if (!parsed.success)
+        return problem(req, 'VALIDATION_ERROR', 'empresa_id inválido', parsed.error);
       const empresaId = parsed.data.empresa_id;
 
       const supabaseUrl = Deno.env.get('SUPABASE_URL');

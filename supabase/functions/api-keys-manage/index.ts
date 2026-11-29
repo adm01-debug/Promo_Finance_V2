@@ -7,6 +7,7 @@ import {
 } from '../_shared/auth-guard.ts';
 import { jsonComCors, respostaPreflight } from '../_shared/cors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
 
 const ESCOPOS_PERMITIDOS = ['read', 'write', 'admin', 'finance', 'tax'] as const;
 
@@ -97,7 +98,12 @@ export function createHandler(deps: DependenciasApiKeys): (req: Request) => Prom
     const corpo = await req.json().catch(() => null);
     const validacao = CriarChaveSchema.safeParse(corpo);
     if (!validacao.success) {
-      return erro(req, 400, 'payload_invalido', 'Dados inválidos para criar a chave de API.');
+      return problem(
+        req,
+        'VALIDATION_ERROR',
+        'Dados inválidos para criar a chave de API.',
+        validacao.error
+      );
     }
 
     const payload: CriarChavePayload = validacao.data;

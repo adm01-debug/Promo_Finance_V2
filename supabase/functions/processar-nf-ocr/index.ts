@@ -6,6 +6,7 @@ import { corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
 const log = createLogger('processar-nf-ocr');
 
 const TOOL_DEF = {
@@ -87,11 +88,7 @@ serve(
             message: 'arquivo_base64 ou arquivo_url é obrigatório',
           });
         const __c = validatePayload(OcrSchema, rawJson, 'processar-nf-ocr');
-        if (!__c.success)
-          return new Response(JSON.stringify({ error: __c.error, details: __c.details }), {
-            status: 400,
-            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-          });
+        if (!__c.success) return problem(req, 'VALIDATION_ERROR', 'Payload inválido', __c.details);
         const { arquivo_url, arquivo_base64, arquivo_tipo, arquivo_nome, empresa_id } = __c.data;
 
         // Cria registro inicial em status processando

@@ -55,7 +55,7 @@ export function handler(req: Request): Promise<Response> {
     const rawBody = await req.json().catch(() => ({}));
     const validation = validatePayload(ContabilizarEventoSchema, rawBody, 'contabilizar-evento');
     if (!validation.success) {
-      return createErrorResponse(validation.error, 400, validation.details, req);
+      return validation.response;
     }
     const body = validation.data;
 

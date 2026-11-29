@@ -24,7 +24,7 @@ serve(
       if (!__json.success) return __json.response;
       const raw = __json.data;
       const parsed = validatePayload(SimularSimplesRpcSchema, raw, 'simular-simples');
-      if (!parsed.success) return createErrorResponse(parsed.error, 400, parsed.details, req);
+      if (!parsed.success) return parsed.response;
       const { faturamentoAnual, rbt12, folha12m, percentualServicos } = parsed.data;
       const hoje = new Date();
       const result = simularSimples(

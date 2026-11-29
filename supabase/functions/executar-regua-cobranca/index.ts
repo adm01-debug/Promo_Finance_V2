@@ -14,6 +14,7 @@ import { getRequestId, correlationHeaders } from '../_shared/correlation.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
 
 const log = createLogger('executar-regua-cobranca');
 
@@ -44,7 +45,8 @@ Deno.serve(
 
       try {
         const parsed = BodySchema.safeParse(await req.json().catch(() => ({})));
-        if (!parsed.success) return res({ error: 'Payload inválido' }, 400);
+        if (!parsed.success)
+          return problem(req, 'VALIDATION_ERROR', 'Payload inválido', parsed.error);
         const dryRun = parsed.data.dry_run;
         const supabase = createClient(supabaseUrl, serviceRoleKey);
         const { data: regras, error: regrasError } = await supabase

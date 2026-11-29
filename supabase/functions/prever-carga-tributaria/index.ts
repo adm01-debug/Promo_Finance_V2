@@ -8,6 +8,7 @@ import { respostaPreflight, jsonComCors } from '../_shared/cors.ts';
 import { z } from '../_shared/zod.ts';
 import { exigirInternaOuUsuario } from '../_shared/auth-guard.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
 
 const ReqBodySchema = z.object({
   empresa_id: z.string().uuid(),
@@ -53,7 +54,13 @@ Deno.serve(
     try {
       const parsed = ReqBodySchema.safeParse(await req.json().catch(() => null));
       if (!parsed.success)
-        return jsonComCors({ error: 'empresa_id ou meses_historico inválido' }, 400, req);
+        if (!parsed.success)
+          return problem(
+            req,
+            'VALIDATION_ERROR',
+            'empresa_id ou meses_historico inválido',
+            parsed.error
+          );
       const { empresa_id: empresaId, meses_historico: mesesHistorico } = parsed.data;
 
       const SUPABASE_URL = Deno.env.get('SUPABASE_URL');
