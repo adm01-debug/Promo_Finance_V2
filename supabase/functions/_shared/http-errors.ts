@@ -75,6 +75,16 @@ export function problem(
   });
 }
 
+/** Detalhe de erro interno só vai para o log, nunca para o corpo da resposta. */
+function logErroInterno(detalhe: unknown) {
+  try {
+    const texto = detalhe instanceof Error ? (detalhe.stack ?? detalhe.message) : String(detalhe);
+    console.error('[problema-http]', texto);
+  } catch {
+    console.error('[problema-http] detalhe não serializável');
+  }
+}
+
 /** A??car para os casos mais frequentes. */
 export const erros = {
   validacao: (req: Request | undefined, fields: unknown, message = 'Payload inv?lido') =>
@@ -109,10 +119,20 @@ export const erros = {
       undefined,
       retryAfter ? { retry_after: retryAfter } : undefined
     ),
-  interno: (req: Request | undefined, message = 'Erro interno') =>
-    problem(req, 'INTERNAL', message),
-  upstream: (req: Request | undefined, message = 'Falha no servi?o de origem') =>
-    problem(req, 'UPSTREAM_ERROR', message),
+  /**
+   * 500 nunca devolve a mensagem recebida: ela costuma vir de `err.message`
+   * e expor detalhe interno (SQL, caminho, nome de tabela/segredo) ao
+   * cliente. O detalhe vai para o log; o cliente recebe o texto fixo.
+   */
+  interno: (req: Request | undefined, detalhe?: unknown) => {
+    if (detalhe) logErroInterno(detalhe);
+    return problem(req, 'INTERNAL', 'Erro interno');
+  },
+  /** Mesmo motivo do `interno`: o corpo do upstream pode ter dado sensível. */
+  upstream: (req: Request | undefined, detalhe?: unknown) => {
+    if (detalhe) logErroInterno(detalhe);
+    return problem(req, 'UPSTREAM_ERROR', 'Falha no serviço de origem');
+  },
   segredoAusente: (req: Request | undefined, nome: string) =>
     problem(req, 'SECRET_MISSING', `Segredo ${nome} n?o configurado`),
 } as const;
