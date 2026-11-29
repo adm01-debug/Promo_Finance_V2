@@ -7,6 +7,8 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { EmpresaGuard } from './EmpresaGuard';
+import { MfaChallenge } from './MfaChallenge';
+import { useNivelGarantia } from '@/hooks/useNivelGarantia';
 
 type AppRole = 'admin' | 'financeiro' | 'operacional' | 'visualizador';
 
@@ -29,6 +31,7 @@ export function ProtectedRoute({ children, requiredRoles }: ProtectedRouteProps)
   // role the gate actually evaluated, not just the global one.
   const effectiveRole = roleAtual ?? role;
   const { goBack } = useSmartBack('button');
+  const { desafioPendente, carregando: aalCarregando } = useNivelGarantia();
 
   // Espera o papel chegar junto com a sessão. Antes só `isLoading` era
   // checado, e ele virava false assim que o usuário existia: a rota negava o
@@ -46,6 +49,19 @@ export function ProtectedRoute({ children, requiredRoles }: ProtectedRouteProps)
 
   if (!user) {
     return <Navigate to="/auth" replace />;
+  }
+
+  // Sessao em aal1 com fator verificado: falta o segundo fator nesta sessao.
+  if (aalCarregando) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-background">
+        <Loader2 className="h-10 w-10 animate-spin text-primary" />
+      </div>
+    );
+  }
+
+  if (desafioPendente) {
+    return <MfaChallenge />;
   }
 
   if (requiredRoles && requiredRoles.length > 0 && !hasRole(requiredRoles)) {
