@@ -108,7 +108,6 @@ export const ALLOWED_LITERAL_TRUE_POLICIES = Object.freeze([
   allowPolicy("aliquotas_internas_uf", "aliq_internas_select_authenticated", "SELECT", "authenticated"),
   allowPolicy("aliquotas_iss_municipal", "aliq_iss_select_authenticated", "SELECT", "authenticated"),
   allowPolicy("benchmarks_setoriais", "benchmarks_select", "SELECT", "authenticated"),
-  allowPolicy("audit_logs", "System can insert audit logs", "INSERT", "authenticated"),
   allowPolicy("beneficios_fiscais", "beneficios_select_authenticated", "SELECT", "authenticated"),
   allowPolicy("bitrix_oauth_tokens", "bitrix_oauth_tokens_service_role_only", "ALL", "service_role"),
   allowPolicy("bling_tokens", "bling_tokens_service_role_only", "ALL", "service_role"),

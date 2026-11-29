@@ -104,7 +104,9 @@ naturais (`fila_id`, `provider_message_id`).
 | Função | Justificativa |
 |---|---|
 | `log_audit(...)` | Grava em `audit_logs` particionada. Chamada por triggers e serviços. |
-| `audit_trigger_generic()` | Trigger `AFTER INSERT/UPDATE/DELETE` para tabelas críticas. |
+| `audit_trigger_generic()` | Trigger `AFTER INSERT/UPDATE/DELETE` para tabelas críticas (inclui as 6 financeiras desde 20261129060000). |
+| `run_integrity_cycle()` | Cron `integrity-invariants-hourly`: grava/encerra `integrity_alerts` e escala para `performance_alerts`. **Só service_role.** |
+| `resolve_integrity_alert(p_alert_id[, p_resolution])` | Botão "Resolver" do painel de integridade; `authenticated` sem policy de UPDATE em `integrity_alerts`. Exige `has_role('admin')` (42501). |
 | `registrar_auditoria_config(_tipo, _empresa, _detalhes)` | Grava mudanças de configuração. |
 | `log_sso_onboarding_event(...)` | Observabilidade específica do fluxo SSO. |
 | `profile_sensitive_fields_unchanged(...)` | Guardrail contra escalação de privilégios via `profiles`. |
