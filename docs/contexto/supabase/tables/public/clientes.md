@@ -60,6 +60,7 @@
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
 | public.acordos_parcelamento | acordos_parcelamento_cliente_id_fkey | cliente_id | NO ACTION |
+| public.analises_credito | analises_credito_cliente_id_fkey | cliente_id | SET NULL |
 | public.asaas_credit_risk_analysis | asaas_credit_risk_analysis_cliente_id_fkey | cliente_id | CASCADE |
 | public.contas_receber | contas_receber_cliente_id_fkey | cliente_id | SET NULL |
 | public.contratos | contratos_cliente_id_fkey | cliente_id | SET NULL |

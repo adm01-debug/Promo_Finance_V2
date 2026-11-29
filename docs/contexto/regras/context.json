@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "2da3cedb0f2c6211267daee7cc32209fdca2ebe0",
+  "sha": "efb1196a944f3ddcb0fc75b259cefedfec394750",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-11-29 03:25 UTC",
+  "generated_at": "2026-11-29 04:18 UTC",
   "files_total": 4208,
   "code_files": 3784,
   "code_lines": 546186
@@ -257789,10 +257789,21 @@
   }
  },
  "git": {
-  "sha": "2da3cedb0f2c6211267daee7cc32209fdca2ebe0",
+  "sha": "efb1196a944f3ddcb0fc75b259cefedfec394750",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "efb1196",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "chore: regera baselines de integridade apos as migrations de producao (#605)",
+    "files": [
+     "scripts/integrity/baseline/expected-crons.json",
+     "scripts/integrity/baseline/expected-policies.json",
+     "scripts/integrity/baseline/schema-counts.json"
+    ]
+   },
    {
     "sha": "2da3ced",
     "date": "2026-11-29",
@@ -258334,30 +258345,6 @@
      "src/lib/tributario/produtos/cclasstrib-padrao.ts",
      "supabase/migrations/20261126120000_produto_cclasstrib_padrao.sql"
     ]
-   },
-   {
-    "sha": "5bf3c2d",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "feat: vínculo manual na baixa automática liquida o título escolhido (#574)",
-    "files": [
-     "src/components/contas-receber/BaixaAutomaticaDialog.tsx",
-     "src/components/contas-receber/BaixaAutomaticaDialog.types.ts",
-     "src/components/contas-receber/BaixaAutomaticaDialogCorrespondenciasAutomaticas.tsx",
-     "src/components/contas-receber/VincularManualmenteDialog.tsx",
-     "src/components/contas-receber/__tests__/baixa-automatica-confirmacao.test.tsx",
-     "src/components/contas-receber/__tests__/vincular-manualmente-baixa.test.tsx",
-     "src/lib/__tests__/ofx-parser.test.ts",
-     "src/lib/__tests__/postgrest-filtros.test.ts",
-     "src/lib/financeiro/__tests__/conciliacao-extrato.test.ts",
-     "src/lib/financeiro/__tests__/divergencias-pendentes.test.ts",
-     "src/lib/financeiro/conciliacao-extrato.ts",
-     "src/lib/financeiro/divergencias-pendentes.ts",
-     "src/lib/ofx-parser/index.ts",
-     "src/lib/ofx-parser/ofx-sgml.ts",
-     "src/lib/ofx-parser/types.ts",
-     "src/lib/postgrest-filtros.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -258368,6 +258355,14 @@
    [
     "src/routes/financeiroRoutes.tsx",
     3
+   ],
+   [
+    "scripts/integrity/baseline/expected-policies.json",
+    2
+   ],
+   [
+    "scripts/integrity/baseline/schema-counts.json",
+    2
    ],
    [
     "supabase/migrations/20261126122000_cron_tributarios_alertas_relatorios.sql",
@@ -258432,14 +258427,6 @@
    [
     "src/components/nfe/NovaNFeForm.tsx",
     2
-   ],
-   [
-    "src/components/nfe/__tests__/nova-nfe-form-troca-de-sku.test.tsx",
-    2
-   ],
-   [
-    "e2e/auth/admin-rbac.e2e.ts",
-    1
    ]
   ]
  }

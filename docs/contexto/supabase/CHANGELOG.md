@@ -2,6 +2,22 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-11-29 04:19 UTC
+
+- **colunas** adicionado (34): `public.analises_credito.alertas`, `public.analises_credito.callback_em`, `public.analises_credito.callback_erro`, `public.analises_credito.callback_status`, `public.analises_credito.cliente_email`, `public.analises_credito.cliente_empresa`, `public.analises_credito.cliente_id`, `public.analises_credito.cliente_nome`, `public.analises_credito.cliente_telefone`, `public.analises_credito.cnpj`, `public.analises_credito.correlation_key`, `public.analises_credito.created_at`, `public.analises_credito.dados_cnpja`, `public.analises_credito.dados_consulta_financeira`, `public.analises_credito.dados_escavador`, `public.analises_credito.decidido_em`, `public.analises_credito.decidido_por`, `public.analises_credito.empresa_id`, `public.analises_credito.id`, `public.analises_credito.limite_aplicado_em`, `public.analises_credito.limite_aprovado`, `public.analises_credito.origem`, `public.analises_credito.parcelas_max`, `public.analises_credito.parecer`, `public.analises_credito.pedido_numero`, `public.analises_credito.referencia_externa`, `public.analises_credito.solicitado_em`, `public.analises_credito.status`, `public.analises_credito.updated_at`, `public.analises_credito.valor_pedido`, `public.analises_credito.vendedor_email`, `public.webhook_nonce.created_at`, `public.webhook_nonce.nonce`, `public.webhook_nonce.source`
+- **colunas** alterado (1): `public.integration_secrets.valor`
+- **constraints** adicionado (7): `public.analises_credito.analises_credito_callback_check`, `public.analises_credito.analises_credito_cliente_id_fkey`, `public.analises_credito.analises_credito_empresa_id_fkey`, `public.analises_credito.analises_credito_origem_ref_key`, `public.analises_credito.analises_credito_pkey`, `public.analises_credito.analises_credito_status_check`, `public.webhook_nonce.webhook_nonce_pkey`
+- **cron jobs** adicionado (2): `57:gerar-alertas-tributarios-diario`, `58:enviar-relatorios-tributarios`
+- **functions** adicionado (1): `public.tg_analises_credito_updated_at()`
+- **grants** adicionado (3): `public.analises_credito:authenticated`, `public.analises_credito:service_role`, `public.webhook_nonce:service_role`
+- **indexes** adicionado (7): `public.analises_credito_origem_ref_key`, `public.analises_credito_pkey`, `public.idx_analises_credito_cnpj`, `public.idx_analises_credito_empresa_id`, `public.idx_analises_credito_status_created`, `public.ix_webhook_nonce_created_at`, `public.webhook_nonce_pkey`
+- **lints** adicionado (3): `fk_without_index:public.analises_credito.analises_credito_cliente_id_fkey`, `policy_auth_fn_not_wrapped:public.analises_credito.analises_credito_leitura_financeiro`, `rls_no_policies:public.webhook_nonce`
+- **migrations** adicionado (6): `20261126122000_cron_tributarios_alertas_relatorios`, `20261126123000_endurece_rls_relatorios_agendados`, `20261126123500_normaliza_proximo_envio_agendados`, `20261126193000_analises_credito`, `20261126200000_analises_credito_limite_aplicado`, `20261129040000_e168_webhook_nonce`
+- **policies (RLS)** adicionado (1): `public.analises_credito.analises_credito_leitura_financeiro`
+- **policies (RLS)** removido (2): `public.relatorios_tributarios_agendados.relatorios_tributarios_agendados_all_admin`, `public.relatorios_tributarios_agendados.relatorios_tributarios_agendados_select_own`
+- **tabelas** adicionado (2): `public.analises_credito`, `public.webhook_nonce`
+- **triggers** adicionado (1): `public.analises_credito.trg_analises_credito_updated_at`
+
 ## 2026-11-29 03:19 UTC
 
 - **migrations** adicionado (2): `20261126120000_produto_cclasstrib_padrao`, `20261126121500_reconciliar_elisao_simulacoes_regime`

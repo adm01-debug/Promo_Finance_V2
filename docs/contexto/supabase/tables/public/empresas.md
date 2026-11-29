@@ -67,6 +67,7 @@
 | public.alertas | alertas_empresa_id_fkey | empresa_id | CASCADE |
 | public.alertas_tributarios | alertas_tributarios_empresa_id_fkey | empresa_id | NO ACTION |
 | public.alerts | alerts_empresa_id_fkey | empresa_id | RESTRICT |
+| public.analises_credito | analises_credito_empresa_id_fkey | empresa_id | SET NULL |
 | public.api_keys | api_keys_empresa_id_fkey | empresa_id | CASCADE |
 | public.apuracoes_irpj_csll | apuracoes_irpj_csll_empresa_id_fkey | empresa_id | NO ACTION |
 | public.apuracoes_tributarias | apuracoes_tributarias_empresa_id_fkey | empresa_id | NO ACTION |

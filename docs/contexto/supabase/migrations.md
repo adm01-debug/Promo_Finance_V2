@@ -1090,3 +1090,9 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261126111000 | [cron_sync_fundamentacao_legal](migrations/20261126111000_cron_sync_fundamentacao_legal.sql) | 3 |
 | 20261126120000 | [produto_cclasstrib_padrao](migrations/20261126120000_produto_cclasstrib_padrao.sql) | 7 |
 | 20261126121500 | [reconciliar_elisao_simulacoes_regime](migrations/20261126121500_reconciliar_elisao_simulacoes_regime.sql) | 3 |
+| 20261126122000 | [cron_tributarios_alertas_relatorios](migrations/20261126122000_cron_tributarios_alertas_relatorios.sql) | 7 |
+| 20261126123000 | [endurece_rls_relatorios_agendados](migrations/20261126123000_endurece_rls_relatorios_agendados.sql) | 3 |
+| 20261126123500 | [normaliza_proximo_envio_agendados](migrations/20261126123500_normaliza_proximo_envio_agendados.sql) | 1 |
+| 20261126193000 | [analises_credito](migrations/20261126193000_analises_credito.sql) | 13 |
+| 20261126200000 | [analises_credito_limite_aplicado](migrations/20261126200000_analises_credito_limite_aplicado.sql) | 2 |
+| 20261129040000 | [e168_webhook_nonce](migrations/20261129040000_e168_webhook_nonce.sql) | 6 |

@@ -302,7 +302,7 @@
         "is_default": true,
         "name": "main",
         "persistent": false,
-        "status": "MIGRATIONS_FAILED"
+        "status": "FUNCTIONS_FAILED"
       }
     ],
     "custom_hostname": null,
@@ -4343,6 +4343,409 @@
         "position": 7,
         "schema": "public",
         "table": "allowed_ips",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "analises_credito",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "'promo_champions'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "origem",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "analises_credito",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "referencia_externa",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "analises_credito",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "correlation_key",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "analises_credito",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "pedido_numero",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "analises_credito",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "valor_pedido",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "analises_credito",
+        "type": "numeric(14,2)"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "cliente_id",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "analises_credito",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "empresa_id",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "analises_credito",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "cliente_nome",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "analises_credito",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "cliente_empresa",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "analises_credito",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "cliente_email",
+        "nullable": true,
+        "position": 11,
+        "schema": "public",
+        "table": "analises_credito",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "cliente_telefone",
+        "nullable": true,
+        "position": 12,
+        "schema": "public",
+        "table": "analises_credito",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "cnpj",
+        "nullable": true,
+        "position": 13,
+        "schema": "public",
+        "table": "analises_credito",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "vendedor_email",
+        "nullable": true,
+        "position": 14,
+        "schema": "public",
+        "table": "analises_credito",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "'pendente'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "status",
+        "nullable": false,
+        "position": 15,
+        "schema": "public",
+        "table": "analises_credito",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "dados_cnpja",
+        "nullable": true,
+        "position": 16,
+        "schema": "public",
+        "table": "analises_credito",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "dados_escavador",
+        "nullable": true,
+        "position": 17,
+        "schema": "public",
+        "table": "analises_credito",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "dados_consulta_financeira",
+        "nullable": true,
+        "position": 18,
+        "schema": "public",
+        "table": "analises_credito",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": "'[]'::jsonb",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "alertas",
+        "nullable": false,
+        "position": 19,
+        "schema": "public",
+        "table": "analises_credito",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "limite_aprovado",
+        "nullable": true,
+        "position": 20,
+        "schema": "public",
+        "table": "analises_credito",
+        "type": "numeric(14,2)"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "parcelas_max",
+        "nullable": true,
+        "position": 21,
+        "schema": "public",
+        "table": "analises_credito",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "parecer",
+        "nullable": true,
+        "position": 22,
+        "schema": "public",
+        "table": "analises_credito",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "decidido_por",
+        "nullable": true,
+        "position": 23,
+        "schema": "public",
+        "table": "analises_credito",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "decidido_em",
+        "nullable": true,
+        "position": 24,
+        "schema": "public",
+        "table": "analises_credito",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "'pendente'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "callback_status",
+        "nullable": false,
+        "position": 25,
+        "schema": "public",
+        "table": "analises_credito",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "callback_erro",
+        "nullable": true,
+        "position": 26,
+        "schema": "public",
+        "table": "analises_credito",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "callback_em",
+        "nullable": true,
+        "position": 27,
+        "schema": "public",
+        "table": "analises_credito",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "solicitado_em",
+        "nullable": true,
+        "position": 28,
+        "schema": "public",
+        "table": "analises_credito",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 29,
+        "schema": "public",
+        "table": "analises_credito",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "updated_at",
+        "nullable": false,
+        "position": 30,
+        "schema": "public",
+        "table": "analises_credito",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": "Quando o limite aprovado foi gravado no cadastro do cliente; reenvio ao Champions não reescreve limite já aplicado.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "limite_aplicado_em",
+        "nullable": true,
+        "position": 31,
+        "schema": "public",
+        "table": "analises_credito",
         "type": "timestamp with time zone"
       },
       {
@@ -26733,7 +27136,7 @@
       },
       {
         "comment": "Dicionário estrutural da coluna valor em public.integration_secrets. Papel funcional indicado pelo identificador: valor; o catálogo não especifica significado adicional. Tipo: text. Nulabilidade: NOT NULL. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum",
-        "default": null,
+        "default": "encode(gen_random_bytes(32), 'hex'::text)",
         "generated": null,
         "identity": null,
         "is_enum": false,
@@ -51861,6 +52264,45 @@
         "type": "timestamp with time zone"
       },
       {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "source",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "webhook_nonce",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "nonce",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "webhook_nonce",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "webhook_nonce",
+        "type": "timestamp with time zone"
+      },
+      {
         "comment": "Dicionário estrutural da coluna id em public.webhook_simulation_results. Papel funcional indicado pelo identificador: id; o catálogo não especifica significado adicional. Tipo: uuid. Nulabilidade: NOT NULL. Geração: não declarada como gerada. Default: gen_random_uuid(). Valores de enum: não aplicável. Restrições que envolvem a coluna: PRIMARY KEY (id). Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum",
         "default": "gen_random_uuid()",
         "generated": null,
@@ -53217,6 +53659,113 @@
         "schema": "public",
         "table": "allowed_ips",
         "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "callback_status"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (callback_status = ANY (ARRAY['pendente'::text, 'enviado'::text, 'falhou'::text, 'nao_aplicavel'::text]))",
+        "name": "analises_credito_callback_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "analises_credito",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "cliente_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (cliente_id) REFERENCES clientes(id) ON DELETE SET NULL",
+        "name": "analises_credito_cliente_id_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "clientes",
+        "schema": "public",
+        "table": "analises_credito",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "empresa_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (empresa_id) REFERENCES empresas(id) ON DELETE SET NULL",
+        "name": "analises_credito_empresa_id_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "empresas",
+        "schema": "public",
+        "table": "analises_credito",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "origem",
+          "referencia_externa"
+        ],
+        "deferrable": false,
+        "definition": "UNIQUE (origem, referencia_externa)",
+        "name": "analises_credito_origem_ref_key",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "analises_credito",
+        "type": "UNIQUE",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "analises_credito_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "analises_credito",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "status"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (status = ANY (ARRAY['pendente'::text, 'em_analise'::text, 'aprovado'::text, 'reprovado'::text]))",
+        "name": "analises_credito_status_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "analises_credito",
+        "type": "CHECK",
         "validated": true
       },
       {
@@ -67903,6 +68452,24 @@
       },
       {
         "columns": [
+          "source",
+          "nonce"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (source, nonce)",
+        "name": "webhook_nonce_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "webhook_nonce",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
           "id"
         ],
         "deferrable": false,
@@ -68451,6 +69018,24 @@
           "jobid": 56,
           "jobname": "sync-fundamentacao-legal",
           "schedule": "30 8 * * *",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "\n    SELECT net.http_post(\n      url     := 'https://bwwbeyolnnzppeuhgkcd.supabase.co/functions/v1/gerar-alertas-tributarios',\n      headers := jsonb_build_object(\n        'Content-Type',  'application/json',\n        'x-cron-secret', (\n          SELECT valor FROM public.integration_secrets\n          WHERE chave = 'gerar_alertas_tributarios' LIMIT 1\n        )\n      ),\n      body    := '{\"source\":\"pg_cron\"}'::jsonb\n    );\n  ",
+          "database": "postgres",
+          "jobid": 57,
+          "jobname": "gerar-alertas-tributarios-diario",
+          "schedule": "15 6 * * *",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "\n    SELECT net.http_post(\n      url     := 'https://bwwbeyolnnzppeuhgkcd.supabase.co/functions/v1/enviar-relatorios-tributarios-agendados',\n      headers := jsonb_build_object(\n        'Content-Type',  'application/json',\n        'x-cron-secret', (\n          SELECT valor FROM public.integration_secrets\n          WHERE chave = 'relatorios_tributarios_cron' LIMIT 1\n        )\n      ),\n      body    := '{\"source\":\"pg_cron\"}'::jsonb\n    );\n  ",
+          "database": "postgres",
+          "jobid": 58,
+          "jobname": "enviar-relatorios-tributarios",
+          "schedule": "5 * * * *",
           "username": "postgres"
         }
       ]
@@ -78102,6 +78687,43 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/migrations/20261126193000_analises_credito.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.analises_credito.trg_analises_credito_updated_at"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "4dc646487ee45a8a",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "tg_analises_credito_updated_at",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
               "file": "supabase/migrations/20260722193652_033f461a-fac8-4db7-8a60-4371347bd7c5.sql",
               "hits": 3
             },
@@ -79597,6 +80219,18 @@
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "allowed_ips"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "analises_credito"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "analises_credito"
         },
         {
           "grantee": "authenticated",
@@ -82845,6 +83479,12 @@
           "table": "webhook_events"
         },
         {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "webhook_nonce"
+        },
+        {
           "grantee": "authenticated",
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
@@ -83504,6 +84144,78 @@
         "predicate": null,
         "schema": "public",
         "table": "allowed_ips"
+      },
+      {
+        "columns": [
+          "origem",
+          "referencia_externa"
+        ],
+        "definition": "CREATE UNIQUE INDEX analises_credito_origem_ref_key ON public.analises_credito USING btree (origem, referencia_externa)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "analises_credito_origem_ref_key",
+        "predicate": null,
+        "schema": "public",
+        "table": "analises_credito"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX analises_credito_pkey ON public.analises_credito USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "analises_credito_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "analises_credito"
+      },
+      {
+        "columns": [
+          "cnpj"
+        ],
+        "definition": "CREATE INDEX idx_analises_credito_cnpj ON public.analises_credito USING btree (cnpj) WHERE (cnpj IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_analises_credito_cnpj",
+        "predicate": "(cnpj IS NOT NULL)",
+        "schema": "public",
+        "table": "analises_credito"
+      },
+      {
+        "columns": [
+          "empresa_id"
+        ],
+        "definition": "CREATE INDEX idx_analises_credito_empresa_id ON public.analises_credito USING btree (empresa_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_analises_credito_empresa_id",
+        "predicate": null,
+        "schema": "public",
+        "table": "analises_credito"
+      },
+      {
+        "columns": [
+          "status",
+          "created_at"
+        ],
+        "definition": "CREATE INDEX idx_analises_credito_status_created ON public.analises_credito USING btree (status, created_at DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_analises_credito_status_created",
+        "predicate": null,
+        "schema": "public",
+        "table": "analises_credito"
       },
       {
         "columns": [
@@ -93639,6 +94351,35 @@
       },
       {
         "columns": [
+          "created_at"
+        ],
+        "definition": "CREATE INDEX ix_webhook_nonce_created_at ON public.webhook_nonce USING btree (created_at)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "ix_webhook_nonce_created_at",
+        "predicate": null,
+        "schema": "public",
+        "table": "webhook_nonce"
+      },
+      {
+        "columns": [
+          "source",
+          "nonce"
+        ],
+        "definition": "CREATE UNIQUE INDEX webhook_nonce_pkey ON public.webhook_nonce USING btree (source, nonce)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "webhook_nonce_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "webhook_nonce"
+      },
+      {
+        "columns": [
           "run_id"
         ],
         "definition": "CREATE INDEX idx_webhook_simulation_results_run_id_fk ON public.webhook_simulation_results USING btree (run_id)",
@@ -93795,6 +94536,18 @@
     ],
     "lints": [
       {
+        "code": "rls_no_policies",
+        "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
+        "object": "public.webhook_nonce",
+        "severity": "MÉDIA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['cliente_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.analises_credito.analises_credito_cliente_id_fkey",
+        "severity": "BAIXA"
+      },
+      {
         "code": "fk_without_index",
         "detail": "FK sem índice nas colunas ['conta_receber_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
         "object": "public.execucoes_regua_cobranca.execucoes_regua_cobranca_conta_receber_id_fkey",
@@ -93846,6 +94599,12 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.alerts.alerts_tenant_update",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.analises_credito.analises_credito_leitura_financeiro",
         "severity": "BAIXA"
       },
       {
@@ -100696,6 +101455,42 @@
         "statements": 3,
         "statements_sha": "c586bffcc9f12807",
         "version": "20261126121500"
+      },
+      {
+        "name": "cron_tributarios_alertas_relatorios",
+        "statements": 7,
+        "statements_sha": "a2a178a0dda17cdf",
+        "version": "20261126122000"
+      },
+      {
+        "name": "endurece_rls_relatorios_agendados",
+        "statements": 3,
+        "statements_sha": "e1283604815b7546",
+        "version": "20261126123000"
+      },
+      {
+        "name": "normaliza_proximo_envio_agendados",
+        "statements": 1,
+        "statements_sha": "56e7fac7380ba243",
+        "version": "20261126123500"
+      },
+      {
+        "name": "analises_credito",
+        "statements": 13,
+        "statements_sha": "bff9977ffcdf493c",
+        "version": "20261126193000"
+      },
+      {
+        "name": "analises_credito_limite_aplicado",
+        "statements": 2,
+        "statements_sha": "830204cd3a4c3d87",
+        "version": "20261126200000"
+      },
+      {
+        "name": "e168_webhook_nonce",
+        "statements": 6,
+        "statements_sha": "f4ab62913959dfe6",
+        "version": "20261129040000"
       }
     ],
     "policies": [
@@ -101082,6 +101877,18 @@
         "table": "allowed_ips",
         "using": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)",
         "with_check": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "analises_credito_leitura_financeiro",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "analises_credito",
+        "using": "(has_any_role(auth.uid(), ARRAY['admin'::app_role, 'financeiro'::app_role]) AND ((empresa_id IS NULL) OR empresa_acessivel(empresa_id)))",
+        "with_check": null
       },
       {
         "cmd": "UPDATE",
@@ -106330,30 +107137,6 @@
       },
       {
         "cmd": "ALL",
-        "name": "relatorios_tributarios_agendados_all_admin",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "relatorios_tributarios_agendados",
-        "using": "(EXISTS ( SELECT 1\n   FROM profiles\n  WHERE ((profiles.id = ( SELECT auth.uid() AS uid)) AND (profiles.role = ANY (ARRAY['admin'::text, 'super_admin'::text])))))",
-        "with_check": "(EXISTS ( SELECT 1\n   FROM profiles\n  WHERE ((profiles.id = ( SELECT auth.uid() AS uid)) AND (profiles.role = ANY (ARRAY['admin'::text, 'super_admin'::text])))))"
-      },
-      {
-        "cmd": "SELECT",
-        "name": "relatorios_tributarios_agendados_select_own",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "relatorios_tributarios_agendados",
-        "using": "((empresa_id IN ( SELECT profiles.empresa_id\n   FROM profiles\n  WHERE (profiles.id = ( SELECT auth.uid() AS uid)))) OR (EXISTS ( SELECT 1\n   FROM profiles\n  WHERE ((profiles.id = ( SELECT auth.uid() AS uid)) AND (profiles.role = ANY (ARRAY['admin'::text, 'super_admin'::text]))))))",
-        "with_check": null
-      },
-      {
-        "cmd": "ALL",
         "name": "Empresa-based access",
         "permissive": "PERMISSIVE",
         "roles": [
@@ -108745,6 +109528,21 @@
         "is_partition": false,
         "kind": "table",
         "name": "allowed_ips",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": null,
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "analises_credito",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,
@@ -112550,6 +113348,21 @@
         "schema": "public"
       },
       {
+        "comment": "E-168: nonces de webhook para anti-replay. Retencao sugerida: 24h.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "webhook_nonce",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
         "comment": "Dicionário estrutural de public.webhook_simulation_results (tabela). Chave primária declarada: id. Restrições declaradas no catálogo: PRIMARY KEY (id); FOREIGN KEY (run_id) REFERENCES webhook_simulation_runs(id) ON DELETE CASCADE. A finalidade de negócio não está formalizada além do nome da relação e de suas colunas; não inferir regras adicionais. Comentário anterior no catálogo: nenhum",
         "from_extension": false,
         "is_partition": false,
@@ -112786,6 +113599,17 @@
         "status": "enabled",
         "table": "allowed_ips",
         "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_analises_credito_updated_at BEFORE UPDATE ON analises_credito FOR EACH ROW EXECUTE FUNCTION tg_analises_credito_updated_at()",
+        "events": "UPDATE",
+        "function": "public.tg_analises_credito_updated_at",
+        "level": "ROW",
+        "name": "trg_analises_credito_updated_at",
+        "schema": "public",
+        "status": "enabled",
+        "table": "analises_credito",
+        "timing": "BEFORE"
       },
       {
         "definition": "CREATE TRIGGER trg_anexos_atribui_empresa BEFORE INSERT OR UPDATE OF entidade_tipo, entidade_id ON anexos_financeiros FOR EACH ROW EXECUTE FUNCTION private.atribui_empresa_do_anexo()",

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2da3cedb0f2c6211267daee7cc32209fdca2ebe0` (2026-11-29T00:24:35-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `efb1196a944f3ddcb0fc75b259cefedfec394750` (2026-11-29T01:13:39-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -479,13 +479,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Hotspots (arquivos mais alterados, 90 dias)
 - package.json (25)
 - bun.lock (23)
+- scripts/integrity/baseline/schema-counts.json (11)
 - .github/workflows/ci.yml (10)
-- scripts/integrity/baseline/schema-counts.json (10)
 - src/integrations/supabase/types.ts (10)
 - docs/receitafederal/PLANO_100_ETAPAS_RT_RFB.md (9)
 - docs/receitafederal/PLANO_CONFORMIDADE_RT_RECEITAFEDERAL_100_ETAPAS.md (9)
 - scripts/automation.config.json (9)
-- scripts/integrity/baseline/expected-policies.json (8)
+- scripts/integrity/baseline/expected-policies.json (9)
 - .github/workflows/prod-migrate.yml (7)
 - docs/ci/README.md (7)
 - env.manifest.json (7)
@@ -652,6 +652,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-29 `efb1196` chore: regera baselines de integridade apos as migrations de producao (#605)
 - 2026-11-29 `2da3ced` fix: restaura default de integration_secrets.valor antes de semear segredos (#602)
 - 2026-11-29 `90b563d` infra: input reparar_versoes no prod-migrate para reconciliar o ledger de PROD (#601)
 - 2026-11-28 `15d0123` feat: cobre as 9 rotas do E-030 no E2E de RBAC (#598)
@@ -666,7 +667,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-28 `3b2f142` chore: registra auditoria técnica de 20 dimensões (2026-11-28) (#592)
 - 2026-11-28 `791c714` perf: carrega ferramentas visuais de debug sob demanda (E-068) (#591)
 - 2026-11-28 `9e700e1` fix: 422 de validacao sai com CORS e recebe o req nas 24 edge functions (E-153) (#590)
-- 2026-11-28 `7f67977` fix: gate de rota espera o papel do usuário e aplica requiredRoles em admin/tesouraria (E-030/E-031) (#587)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

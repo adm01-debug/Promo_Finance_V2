@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2da3cedb0f2c6211267daee7cc32209fdca2ebe0",
+  "commit": "efb1196a944f3ddcb0fc75b259cefedfec394750",
   "branch": "main",
-  "data_commit": "2026-11-29T00:24:35-03:00",
+  "data_commit": "2026-11-29T01:13:39-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "efb1196",
+    "data": "2026-11-29",
+    "assunto": "chore: regera baselines de integridade apos as migrations de producao (#605)"
+   },
    {
     "sha": "2da3ced",
     "data": "2026-11-29",
@@ -126,14 +131,9 @@
     "sha": "858a8f1",
     "data": "2026-11-27",
     "assunto": "fix(db): reconcilia colunas de elisao_simulacoes_regime nas migrations (#576)"
-   },
-   {
-    "sha": "afc23fe",
-    "data": "2026-11-27",
-    "assunto": "fix: corrige origem do credito na memoria de calculo do PDF tributario (#582)"
    }
   ],
-  "arquivos_mudados_7d": 519,
+  "arquivos_mudados_7d": 517,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -206,11 +206,11 @@
     "mudancas": 23
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 10
+    "arquivo": "scripts/integrity/baseline/schema-counts.json",
+    "mudancas": 11
    },
    {
-    "arquivo": "scripts/integrity/baseline/schema-counts.json",
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 10
    },
    {
@@ -231,7 +231,7 @@
    },
    {
     "arquivo": "scripts/integrity/baseline/expected-policies.json",
-    "mudancas": 8
+    "mudancas": 9
    },
    {
     "arquivo": ".github/workflows/prod-migrate.yml",
@@ -282,6 +282,10 @@
     "mudancas": 5
    },
    {
+    "arquivo": "scripts/integrity/baseline/expected-crons.json",
+    "mudancas": 5
+   },
+   {
     "arquivo": "scripts/security/test-canonical-db-gates.mjs",
     "mudancas": 5
    },
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": "src/components/dashboard/DashboardExecutivo.tsx",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "src/hooks/useConciliacaoPage.ts",
     "mudancas": 5
    }
   ],

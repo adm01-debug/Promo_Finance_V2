@@ -15,6 +15,8 @@
 | public.alerts | empresa_id | public.empresas | id | RESTRICT | NO ACTION |
 | public.alerts_sent | alert_id | public.alerts | id | CASCADE | NO ACTION |
 | public.aliquotas_iss_municipal | item_lista_id | public.itens_lista_iss | id | NO ACTION | NO ACTION |
+| public.analises_credito | cliente_id | public.clientes | id | SET NULL | NO ACTION |
+| public.analises_credito | empresa_id | public.empresas | id | SET NULL | NO ACTION |
 | public.anomalia_detection_runs | triggered_by | auth.users | id | NO ACTION | NO ACTION |
 | public.anomalia_toast_eventos | anomalia_id | public.anomalias_detectadas | id | CASCADE | NO ACTION |
 | public.anomalia_toast_eventos | centro_custo_id | public.centros_custo | id | SET NULL | NO ACTION |

@@ -37,6 +37,11 @@ Uso e tamanho em `stats.md`.
 | public.aliquotas_iss_municipal | idx_aliquotas_iss_municipal_item_lista_id_fk | btree | item_lista_id | não | sim |  |
 | public.allowed_countries | allowed_countries_pkey | btree | id | sim | sim |  |
 | public.allowed_ips | allowed_ips_pkey | btree | id | sim | sim |  |
+| public.analises_credito | analises_credito_origem_ref_key | btree | origem, referencia_externa | sim | sim |  |
+| public.analises_credito | analises_credito_pkey | btree | id | sim | sim |  |
+| public.analises_credito | idx_analises_credito_cnpj | btree | cnpj | não | sim | `(cnpj IS NOT NULL)` |
+| public.analises_credito | idx_analises_credito_empresa_id | btree | empresa_id | não | sim |  |
+| public.analises_credito | idx_analises_credito_status_created | btree | status, created_at | não | sim |  |
 | public.anexos_financeiros | anexos_financeiros_pkey | btree | id | sim | sim |  |
 | public.anexos_financeiros | idx_anexos_financeiros_empresa_id | btree | empresa_id | não | sim |  |
 | public.anomalia_detection_runs | anomalia_detection_runs_pkey | btree | id | sim | sim |  |
@@ -751,6 +756,8 @@ Uso e tamanho em `stats.md`.
 | public.webauthn_credentials | webauthn_credentials_pkey | btree | id | sim | sim |  |
 | public.webhook_dlq | webhook_dlq_pkey | btree | id | sim | sim |  |
 | public.webhook_events | webhook_events_pkey | btree | id | sim | sim |  |
+| public.webhook_nonce | ix_webhook_nonce_created_at | btree | created_at | não | sim |  |
+| public.webhook_nonce | webhook_nonce_pkey | btree | source, nonce | sim | sim |  |
 | public.webhook_simulation_results | idx_webhook_simulation_results_run_id_fk | btree | run_id | não | sim |  |
 | public.webhook_simulation_results | webhook_simulation_results_pkey | btree | id | sim | sim |  |
 | public.webhook_simulation_runs | idx_webhook_simulation_runs_created_by_fk | btree | created_by | não | sim |  |
