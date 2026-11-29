@@ -8,7 +8,7 @@
  *
  * Modos aceitos, nesta ordem:
  *  1. Assinatura HMAC-SHA256 do corpo bruto (hex ou base64) em um dos headers
- *     configurados pelo provedor.
+ *     configurados pelo provedor, com anti-replay (timestamp + nonce).
  *  2. Token compartilhado estático em `x-webhook-token`.
  *
  * O segredo é lido de `integration_secrets` (tabela server-only, sem policies)
@@ -53,11 +53,16 @@ function jsonResponse(
   });
 }
 
-/** Comparação de tamanho fixo para evitar vazamento por curto-circuito. */
-function equals(a: string, b: string): boolean {
-  if (a.length !== b.length) return false;
+/** Compara strings sem vazar conteudo nem tamanho por tempo de execucao. */
+async function equals(a: string, b: string): Promise<boolean> {
+  const [ha, hb] = await Promise.all([
+    crypto.subtle.digest('SHA-256', new TextEncoder().encode(a)),
+    crypto.subtle.digest('SHA-256', new TextEncoder().encode(b)),
+  ]);
+  const ua = new Uint8Array(ha);
+  const ub = new Uint8Array(hb);
   let diff = 0;
-  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  for (let i = 0; i < ua.length; i++) diff |= ua[i] ^ ub[i];
   return diff === 0;
 }
 
@@ -123,6 +128,68 @@ export async function resolveSecret(
 }
 
 /**
+ * E-168: janela aceita para o timestamp do remetente. 5 minutos cobre a folga
+ * normal de retry dos provedores e limita a vida de uma assinatura capturada.
+ */
+export const JANELA_TIMESTAMP_MS = 5 * 60 * 1000;
+
+/** Headers de timestamp aceitos (provedor ou genericamente o nosso). */
+const TIMESTAMP_HEADERS = [
+  'x-webhook-timestamp',
+  'x-bitrix-timestamp',
+  'x-bling-timestamp',
+  'x-timestamp',
+] as const;
+
+const NONCE_HEADER = 'x-webhook-nonce';
+
+/**
+ * Le o timestamp do header e valida a janela. Retorna `null` quando nao ha
+ * timestamp, ou o motivo da rejeicao. Aceita segundos ou milissegundos.
+ */
+function validaTimestamp(req: Request): { ok: true } | { ok: false; reason: string } {
+  let bruto: string | null = null;
+  for (const h of TIMESTAMP_HEADERS) {
+    const v = req.headers.get(h)?.trim();
+    if (v) {
+      bruto = v;
+      break;
+    }
+  }
+  if (!bruto) return { ok: false, reason: 'timestamp_missing' };
+
+  const n = Number(bruto);
+  if (!Number.isFinite(n) || n <= 0) return { ok: false, reason: 'timestamp_invalid' };
+
+  // Segundos (10 digitos) vs milissegundos (13 digitos).
+  const ms = n < 1e12 ? n * 1000 : n;
+  if (Math.abs(Date.now() - ms) > JANELA_TIMESTAMP_MS) {
+    return { ok: false, reason: 'timestamp_out_of_window' };
+  }
+  return { ok: true };
+}
+
+/**
+ * Reserva o nonce na mesma chave (source, nonce) de `webhooks_log`. O indice
+ * unico e o arbitro: a primeira requisicao ganha, as reenvio falha. Isso e o
+ * que impede reusar a mesma assinatura com um externalId sintetico novo.
+ */
+async function reservaNonce(
+  supabase: SupabaseClient,
+  provider: string,
+  nonce: string
+): Promise<boolean> {
+  const { error } = await supabase.from('webhook_nonce').insert({ source: provider, nonce });
+
+  if (!error) return true;
+  // 23505 = unique_violation ? nonce ja usado.
+  if (error.code === '23505') return false;
+  // Tabela ausente (migration nao aplicada): nao quebra o webhook, mas registra.
+  console.warn(`[webhook-auth] Nao foi possivel reservar nonce: ${error.message}`);
+  return true;
+}
+
+/**
  * Autentica um webhook. Deve ser chamada com o corpo BRUTO (texto), antes de
  * qualquer `JSON.parse`, porque a assinatura cobre os bytes originais.
  */
@@ -159,7 +226,43 @@ export async function authenticateWebhook(
     const normalized = provided.replace(/^sha256=/i, '').trim();
     const digest = await hmacSha256(secret, rawBody);
 
-    if (equals(normalized.toLowerCase(), toHex(digest)) || equals(normalized, toBase64(digest))) {
+    const confere =
+      (await equals(normalized.toLowerCase(), toHex(digest))) ||
+      (await equals(normalized, toBase64(digest)));
+    if (confere) {
+      const ts = validaTimestamp(req);
+      if (!ts.ok) {
+        console.warn(`[webhook-auth] ${ts.reason} para "${provider}".`);
+        return {
+          ok: false,
+          reason: ts.reason,
+          response: jsonResponse({ error: 'Requisi\u00e7\u00e3o expirada' }, 401, corsHeaders),
+        };
+      }
+
+      const nonce = req.headers.get(NONCE_HEADER)?.trim();
+      if (!nonce) {
+        console.warn(`[webhook-auth] nonce ausente para "${provider}".`);
+        return {
+          ok: false,
+          reason: 'nonce_missing',
+          response: jsonResponse(
+            { error: 'Requisi\u00e7\u00e3o sem identificador' },
+            401,
+            corsHeaders
+          ),
+        };
+      }
+
+      if (!(await reservaNonce(supabase, provider, nonce))) {
+        console.warn(`[webhook-auth] replay detectado para "${provider}".`);
+        return {
+          ok: false,
+          reason: 'replay',
+          response: jsonResponse({ error: 'Requisi\u00e7\u00e3o repetida' }, 409, corsHeaders),
+        };
+      }
+
       return { ok: true, mode: 'hmac' };
     }
 
@@ -173,7 +276,7 @@ export async function authenticateWebhook(
 
   // 2) Token compartilhado (provedores sem suporte a HMAC).
   const token = req.headers.get('x-webhook-token')?.trim();
-  if (token && equals(token, secret)) {
+  if (token && (await equals(token, secret))) {
     return { ok: true, mode: 'token' };
   }
 
