@@ -112,7 +112,7 @@ Deno.test('convite de usuário: payload inválido não cria convite', async () =
   const { deps, eventos } = criarDeps();
   assertEquals(
     (await createHandler(deps)(requisicao({ email: 'invalido', role: 'root' }))).status,
-    400
+    422
   );
   assertEquals(eventos.convite, 0);
 });
