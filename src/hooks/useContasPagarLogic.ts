@@ -28,6 +28,8 @@ import {
   montarAprovacaoStatusMap,
   filtrarContasPagar,
   ordenarContasPagar,
+  calcularStatusAprovacao,
+  separarBaixaEmMassa,
 } from './useContasPagarLogic.calculos';
 
 export function useContasPagarLogic() {
@@ -100,7 +102,11 @@ export function useContasPagarLogic() {
   const { data: centrosCusto = [] } = useCentrosCusto();
   const { data: empresas = [] } = useEmpresas();
   const { data: contasBancarias = [] } = useContasBancarias();
-  const { data: configuracao } = useConfiguracaoAprovacao(currentEmpresaId || undefined);
+  const {
+    data: configuracao,
+    isPending: carregandoConfiguracao,
+    isError: erroConfiguracao,
+  } = useConfiguracaoAprovacao(currentEmpresaId || undefined);
   const criarSolicitacaoMutation = useCriarSolicitacaoAprovacao();
   const deleteMutation = useDeleteContaPagar();
   const updateMutation = useUpdateContaPagar();
@@ -115,7 +121,11 @@ export function useContasPagarLogic() {
   const totalPages = paginatedResult?.totalPages || 1;
 
   // Fetch approval requests
-  const { data: solicitacoesAprovacao = [] } = useQuery({
+  const {
+    data: solicitacoesAprovacao = [],
+    isPending: carregandoSolicitacoes,
+    isError: erroSolicitacoes,
+  } = useQuery({
     queryKey: ['solicitacoes-aprovacao-detalhes'],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -300,11 +310,14 @@ export function useContasPagarLogic() {
   // do outro usuário. Reler quando a conta está fora da janela carregada
   // fingiria a mesma leitura da seleção: sem versão vista registrada, falha
   // pedindo recarga em vez de burlar o lock.
-  const snapshotSelecionadas = (): Map<
-    string,
-    { updated_at: string | null; valor: number | null }
-  > => {
-    const selecionadas = new Map<string, { updated_at: string | null; valor: number | null }>();
+  type ContaSelecionada = {
+    updated_at: string | null;
+    valor: number | null;
+    status: string | null;
+    aprovado_por: string | null;
+  };
+  const snapshotSelecionadas = (): Map<string, ContaSelecionada> => {
+    const selecionadas = new Map<string, ContaSelecionada>();
     for (const id of versoesNaSelecao.current.keys()) {
       if (!bulkActionsHook.selectedIds.has(id)) versoesNaSelecao.current.delete(id);
     }
@@ -318,6 +331,8 @@ export function useContasPagarLogic() {
       selecionadas.set(id, {
         updated_at: versoesNaSelecao.current.get(id) ?? local.updated_at,
         valor: local.valor,
+        status: local.status,
+        aprovado_por: local.aprovado_por,
       });
     }
     return selecionadas;
@@ -333,8 +348,33 @@ export function useContasPagarLogic() {
   };
 
   const handleBulkMarkAsPaid = () => {
+    // Alçada ainda não lida (carregando ou erro) bloqueia, como no
+    // RegistrarPagamentoDialog: sem config/solicitações, requerAprovacao e o
+    // mapa de status liberariam título acima da faixa sem aprovação.
+    if (carregandoConfiguracao || erroConfiguracao || carregandoSolicitacoes || erroSolicitacoes) {
+      toast.error(
+        'Não foi possível verificar a alçada de aprovação. Aguarde ou recarregue a página e tente de novo.'
+      );
+      return;
+    }
     const selecionadas = snapshotOuToast();
     if (!selecionadas) return;
+    const { elegiveis, puladasAprovacao, puladasStatus } = separarBaixaEmMassa(
+      Array.from(selecionadas, ([id, c]) => ({ ...c, id, valor: c.valor ?? 0 })),
+      aprovacaoStatusMap,
+      requerAprovacao
+    );
+    const pulos = [
+      puladasAprovacao.length > 0 &&
+        `${puladasAprovacao.length} pulado(s) por precisar de aprovação`,
+      puladasStatus.length > 0 && `${puladasStatus.length} pulado(s) por não estar em aberto`,
+    ]
+      .filter(Boolean)
+      .join('; ');
+    if (elegiveis.length === 0) {
+      toast.error(`Nenhum título marcado como pago: ${pulos}.`);
+      return;
+    }
     bulkActionsHook.executeBulkAction(
       async (id) => {
         const conta = selecionadas.get(id);
@@ -346,7 +386,12 @@ export function useContasPagarLogic() {
           valor_pago: conta?.valor || 0,
         });
       },
-      { showProgress: true, continueOnError: true }
+      {
+        showProgress: true,
+        continueOnError: true,
+        ids: elegiveis,
+        resumoExtra: pulos ? `${pulos}.` : undefined,
+      }
     );
   };
 
@@ -365,30 +410,8 @@ export function useContasPagarLogic() {
     );
   };
 
-  const getApprovalStatus = (conta: ContaPagarType) => {
-    const precisaAprovacao = requerAprovacao(conta.valor);
-    const aprovacaoStatus = aprovacaoStatusMap.get(conta.id);
-    // Mesma precedência do diálogo: a solicitação mais recente decide —
-    // pendente/rejeitada revoga uma aprovação antiga gravada na conta;
-    // sem solicitação, vale o estado legado de aprovado_por.
-    const estaAprovado = aprovacaoStatus ? aprovacaoStatus === 'aprovado' : !!conta.aprovado_por;
-    const temSolicitacaoPendente = aprovacaoStatus === 'pendente';
-    const foiRejeitado = aprovacaoStatus === 'rejeitado';
-    const aguardandoSolicitacao =
-      precisaAprovacao &&
-      !estaAprovado &&
-      !aprovacaoStatus &&
-      conta.status !== 'pago' &&
-      conta.status !== 'cancelado';
-
-    return {
-      precisaAprovacao,
-      estaAprovado,
-      temSolicitacaoPendente,
-      foiRejeitado,
-      aguardandoSolicitacao,
-    };
-  };
+  const getApprovalStatus = (conta: ContaPagarType) =>
+    calcularStatusAprovacao(conta, aprovacaoStatusMap, requerAprovacao);
 
   return {
     // State

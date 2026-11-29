@@ -210,6 +210,84 @@ export function ordenarContasPagar(
   });
 }
 
+/** Campos que a regra de alçada lê. */
+export interface ContaAprovacao {
+  id: string | null;
+  valor: number;
+  status?: string | null;
+  aprovado_por?: string | null;
+}
+
+/**
+ * Regra de alçada da tela (getApprovalStatus do hook). Fica aqui, pura, para a
+ * ação em massa decidir pela MESMA regra da lista em vez de uma cópia.
+ */
+export function calcularStatusAprovacao(
+  conta: ContaAprovacao,
+  aprovacaoStatusMap: AprovacaoStatusMap,
+  requerAprovacao: RequerAprovacao
+) {
+  const precisaAprovacao = requerAprovacao(conta.valor);
+  const aprovacaoStatus = aprovacaoStatusMap.get(conta.id);
+  // Mesma precedência do diálogo: a solicitação mais recente decide —
+  // pendente/rejeitada revoga uma aprovação antiga gravada na conta;
+  // sem solicitação, vale o estado legado de aprovado_por.
+  const estaAprovado = aprovacaoStatus ? aprovacaoStatus === 'aprovado' : !!conta.aprovado_por;
+  const temSolicitacaoPendente = aprovacaoStatus === 'pendente';
+  const foiRejeitado = aprovacaoStatus === 'rejeitado';
+  const aguardandoSolicitacao =
+    precisaAprovacao &&
+    !estaAprovado &&
+    !aprovacaoStatus &&
+    conta.status !== 'pago' &&
+    conta.status !== 'cancelado';
+
+  return {
+    precisaAprovacao,
+    estaAprovado,
+    temSolicitacaoPendente,
+    foiRejeitado,
+    aguardandoSolicitacao,
+  };
+}
+
+// Status em aberto do CHECK chk_contas_pagar_status — os mesmos em que a linha
+// oferece "Registrar pagamento" (ContasPagarTableRow). pago/cancelado ficam fora.
+const STATUS_EM_ABERTO = new Set(['pendente', 'vencido', 'parcial']);
+
+/**
+ * Separa a seleção do "Marcar como pago" em massa. O lote gravava 'pago' em
+ * tudo, enquanto o RegistrarPagamentoDialog bloqueia título acima da alçada
+ * sem aprovação: só passa título em aberto que não precisa de aprovação ou
+ * já está aprovado.
+ */
+export function separarBaixaEmMassa(
+  contas: Iterable<ContaAprovacao & { id: string }>,
+  aprovacaoStatusMap: AprovacaoStatusMap,
+  requerAprovacao: RequerAprovacao
+) {
+  const elegiveis: string[] = [];
+  const puladasAprovacao: string[] = [];
+  const puladasStatus: string[] = [];
+  for (const conta of contas) {
+    if (!conta.status || !STATUS_EM_ABERTO.has(conta.status)) {
+      puladasStatus.push(conta.id);
+      continue;
+    }
+    const { precisaAprovacao, estaAprovado } = calcularStatusAprovacao(
+      conta,
+      aprovacaoStatusMap,
+      requerAprovacao
+    );
+    if (precisaAprovacao && !estaAprovado) {
+      puladasAprovacao.push(conta.id);
+      continue;
+    }
+    elegiveis.push(conta.id);
+  }
+  return { elegiveis, puladasAprovacao, puladasStatus };
+}
+
 /**
  * Status de aprovação que representa cada conta: o da solicitação MAIS RECENTE
  * (a lista chega ordenada DESC por solicitado_em).
