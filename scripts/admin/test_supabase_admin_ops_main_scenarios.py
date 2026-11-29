@@ -27,7 +27,8 @@ os.environ.setdefault("SUPABASE_PROJECT_REF", "testref")
 
 import supabase_admin_ops as sao
 
-MFA_OK = {"mfa_totp_enroll_enabled": True, "mfa_totp_verify_enabled": True, "mfa_max_enrolled_factors": 10}
+MFA_OK = {"mfa_totp_enroll_enabled": True, "mfa_totp_verify_enabled": True, "mfa_max_enrolled_factors": 10,
+          "disable_signup": True}
 QUER = {"fn-a": True, "fn-b": False, "fn-so-no-repo": True}
 FUNCOES_OK = [{"slug": "fn-a", "verify_jwt": True}, {"slug": "fn-b", "verify_jwt": False}]
 BUCKETS_OK = [{"name": "financeiro"}, {"name": "outro"}]
@@ -117,6 +118,17 @@ class TestCheck(_Base):
             self.assertIn(pendencia, out)
         self.assertEqual(rota.escritas, [])
 
+    def test_cadastro_aberto_vira_pendencia_e_politica_de_senha_so_e_impressa(self):
+        sem_chave = {k: v for k, v in MFA_OK.items() if k != "disable_signup"}
+        for auth in (dict(MFA_OK, disable_signup=False), sem_chave):
+            rota = Roteador(auth=dict(auth, password_min_length=8, password_hibp_enabled=False))
+            codigo, out = self.executar(rota)
+            self.assertIsNone(codigo)
+            self.assertIn("pendências: ['disable_signup']", out)
+            self.assertIn('"password_min_length": 8', out)
+            self.assertIn('"password_hibp_enabled": false', out)
+            self.assertEqual(rota.escritas, [])
+
     def test_falha_de_leitura_sai_com_1(self):
         for trecho in ("/config/auth", "/functions", "/storage/buckets", "/admin/users"):
             rota = Roteador(falhas={("GET", trecho): (500, {"_error": "boom"})})
@@ -169,12 +181,34 @@ class TestApply(_Base):
 
     def test_mfa_desligado_liga_e_preserva_limite_ja_configurado(self):
         rota = Roteador(auth={"mfa_totp_enroll_enabled": False, "mfa_totp_verify_enabled": True,
-                              "mfa_max_enrolled_factors": 5})
+                              "mfa_max_enrolled_factors": 5, "disable_signup": True})
         codigo, _ = self.executar(rota, modo="apply")
         self.assertIsNone(codigo)
         # Regressão: o apply sobrescrevia o limite de produção (5) com 10.
         self.assertEqual(rota.escritas, [("PATCH", "/config/auth",
                                           {"mfa_totp_enroll_enabled": True, "mfa_totp_verify_enabled": True}, False)])
+
+    def test_cadastro_aberto_e_fechado_sem_tocar_na_politica_de_senha(self):
+        rota = Roteador(auth=dict(MFA_OK, disable_signup=False, password_min_length=6, password_hibp_enabled=False))
+        codigo, _ = self.executar(rota, modo="apply")
+        self.assertIsNone(codigo)
+        self.assertEqual(rota.escritas, [("PATCH", "/config/auth", {"disable_signup": True}, False)])
+
+    def test_mfa_e_cadastro_pendentes_geram_patches_separados(self):
+        rota = Roteador(auth={"mfa_totp_enroll_enabled": False, "mfa_totp_verify_enabled": True,
+                              "mfa_max_enrolled_factors": 5})
+        codigo, _ = self.executar(rota, modo="apply")
+        self.assertIsNone(codigo)
+        self.assertEqual(rota.escritas, [
+            ("PATCH", "/config/auth", {"mfa_totp_enroll_enabled": True, "mfa_totp_verify_enabled": True}, False),
+            ("PATCH", "/config/auth", {"disable_signup": True}, False)])
+
+    def test_patch_de_cadastro_que_falha_sai_com_1(self):
+        rota = Roteador(auth=dict(MFA_OK, disable_signup=False),
+                        falhas={("PATCH", "/config/auth"): (500, {"_error": "indisponível"})})
+        codigo, out = self.executar(rota, modo="apply")
+        self.assertEqual(codigo, 1)
+        self.assertIn("disable_signup (PATCH /config/auth → 500)", out)
 
     def test_mfa_com_limite_zerado_define_o_default(self):
         rota = Roteador(auth=dict(MFA_OK, mfa_max_enrolled_factors=0))
