@@ -437,10 +437,12 @@
     "useEmpresaScope",
     "useId",
     "useLocation",
+    "useMFA",
     "useMemo",
     "useMotionValue",
     "useMutation",
     "useNavigate",
+    "useNivelGarantia",
     "useQuery",
     "useQueryClient",
     "useRef",
@@ -456,6 +458,8 @@
     "useAuth",
     "useDefinirEmpresaPadrao",
     "useEmpresaScope",
+    "useMFA",
+    "useNivelGarantia",
     "useSmartBack",
     "useUserEmpresas"
    ],
@@ -482,7 +486,7 @@
     "dialog",
     "status"
    ],
-   "arquivos_puxados": 41
+   "arquivos_puxados": 44
   },
   {
    "protegida": true,

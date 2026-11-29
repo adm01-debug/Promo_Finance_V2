@@ -1,16 +1,16 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2062,
- "arestas": 8643,
+ "nos": 2064,
+ "arestas": 8653,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 533
+   "importado_por": 534
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 481
+   "importado_por": 482
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
@@ -18,7 +18,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 320
+   "importado_por": 322
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -30,7 +30,7 @@
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 222
+   "importado_por": 223
   },
   {
    "arquivo": "src/components/ui/select.tsx",
@@ -38,7 +38,7 @@
   },
   {
    "arquivo": "src/components/ui/label.tsx",
-   "importado_por": 168
+   "importado_por": 169
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
@@ -65,11 +65,11 @@
    "importado_por": 111
   },
   {
-   "arquivo": "src/components/ui/tabs.tsx",
-   "importado_por": 93
+   "arquivo": "src/lib/logger.ts",
+   "importado_por": 94
   },
   {
-   "arquivo": "src/lib/logger.ts",
+   "arquivo": "src/components/ui/tabs.tsx",
    "importado_por": 93
   },
   {

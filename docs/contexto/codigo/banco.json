@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1091,
+ "migrations": 1092,
  "seeds": [],
  "avisos": [
   "204 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -49468,6 +49468,49 @@
    "triggers": [],
    "sem_rls": false,
    "nao_usada": true
+  },
+  "webhook_nonce": {
+   "colunas": {
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "nonce": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "source": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [
+    {
+     "nome": "ix_webhook_nonce_created_at",
+     "colunas": "created_at",
+     "unico": false
+    }
+   ],
+   "fks": [],
+   "criada_em": "20261129040000_e168_webhook_nonce.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [
+    "_shared"
+   ],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": false
   },
   "webhook_simulation_results": {
    "colunas": {

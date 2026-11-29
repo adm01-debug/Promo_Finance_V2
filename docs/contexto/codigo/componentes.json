@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 998,
+ "total": 999,
  "orfaos": 38,
  "nomes_duplicados": {
   "Accordion": [
@@ -2172,6 +2172,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/auth/MfaChallenge.tsx",
+   "exports": [
+    "MfaChallenge"
+   ],
+   "export_default": null,
+   "linhas": 96,
+   "dominio": "components/auth",
+   "hooks_locais": [
+    "useMFA"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/auth/MFASettings.tsx",
    "exports": [
     "MFASettings"
@@ -2226,10 +2242,11 @@
     "ProtectedRoute"
    ],
    "export_default": null,
-   "linhas": 125,
+   "linhas": 141,
    "dominio": "components/auth",
    "hooks_locais": [
     "useAuth",
+    "useNivelGarantia",
     "useSmartBack"
    ],
    "tabelas": [],
@@ -11166,7 +11183,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 531,
+   "usado_por": 532,
    "orfao": false
   },
   {
@@ -11207,7 +11224,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 480,
+   "usado_por": 481,
    "orfao": false
   },
   {
@@ -11667,7 +11684,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 220,
+   "usado_por": 221,
    "orfao": false
   },
   {
@@ -11681,7 +11698,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 167,
+   "usado_por": 168,
    "orfao": false
   },
   {

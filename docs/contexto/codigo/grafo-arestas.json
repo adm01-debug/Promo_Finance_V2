@@ -1233,6 +1233,15 @@
    "src/lib/ip-mask.ts",
    "src/lib/logger.ts"
   ],
+  "src/components/auth/MfaChallenge.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/hooks/useMFA.ts",
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts"
+  ],
   "src/components/auth/PasswordStrengthIndicator.tsx": [
    "src/lib/logger.ts",
    "src/lib/utils.ts"
@@ -1247,10 +1256,12 @@
   ],
   "src/components/auth/ProtectedRoute.tsx": [
    "src/components/auth/EmpresaGuard.tsx",
+   "src/components/auth/MfaChallenge.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/hooks/useAuth.tsx",
+   "src/hooks/useNivelGarantia.ts",
    "src/hooks/useSmartBack.ts"
   ],
   "src/components/auth/RegisterForm.tsx": [
@@ -7307,6 +7318,9 @@
   "src/hooks/useNfeVinculo.ts": [
    "src/lib/edge-function-error.ts",
    "src/lib/logger.ts"
+  ],
+  "src/hooks/useNivelGarantia.ts": [
+   "src/integrations/supabase/client.ts"
   ],
   "src/hooks/useNotasFiscaisLocais.ts": [
    "src/components/nfe/nfe-types.ts",

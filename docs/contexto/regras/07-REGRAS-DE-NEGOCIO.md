@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0ec48d221b` · branch `main` · 2026-11-29 01:30 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5d849cdc31` · branch `main` · 2026-11-29 01:44 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `historico_score_saude` | `score` | obrigatório |
 | `historico_score_saude` | `data_calculo` | default now() |
 | `historico_score_saude` | `created_at` | default now() |
-| … +2343 linhas — lista completa em `context.json` | | |
+| … +2347 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -2399,6 +2399,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `aprovadores` | type=number | `src/components/aprovacoes/ConfiguracaoAprovacaoCard.tsx` |
 | `forgot-email` | type=email | `src/components/auth/ForgotPasswordForm.tsx` |
 | `login-email` | type=email | `src/components/auth/LoginForm.tsx` |
+| `mfa-codigo` | max | `src/components/auth/MfaChallenge.tsx` |
 | `register-email` | type=email | `src/components/auth/RegisterForm.tsx` |
 | `verify-code` | max | `src/components/auth/TwoFactorSetup.tsx` |
 | `padrao-ncm` | max | `src/components/bling/ProdutoCclasstribDialog.tsx` |
@@ -3766,6 +3767,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
   if (!hist?.length) return 0; const ord = [...hist].sort((a, b) => (a.ano !== b.ano ? b.ano - a.ano : b.mes - a.mes)); const ant = ord.filter((f) => f.ano < ano || (f.ano === ano && f.mes < mes)); const u12 = ant.slice(0, 12); const soma = u12.reduce((a, f) => a + (f.total_folha || 0), 0); return u12.length < 12 && u12.length > 0 ? (soma / u12.length) * 12 : soma;
   ```
+- **validaTimestamp(req: Request)** — `supabase/functions/_shared/webhook-auth.ts`
+  ```
+  ok: true
+  ```
 - **arredondar(n: number)** — `supabase/functions/_shared/nfe/itens.ts`
   ```
   return Math.round(n * 100) / 100;
@@ -4523,6 +4528,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `TERCEIROS_PADRAO` | `0.058` | `supabase/functions/_shared/tributario-logic.ts` |
 | `MENSAGEM_VALIDACAO` | `'Contract Violation'` | `supabase/functions/_shared/validation.ts` |
 | `CONTRACT_VERSION_HEADER` | `'x-contract-version'` | `supabase/functions/_shared/versioned-contract.ts` |
+| `JANELA_TIMESTAMP_MS` | `5` | `supabase/functions/_shared/webhook-auth.ts` |
+| `NONCE_HEADER` | `'x-webhook-nonce'` | `supabase/functions/_shared/webhook-auth.ts` |
 | `MESES_MINIMOS_ATIVIDADE` | `12` | `supabase/functions/_shared/credito/regras.ts` |
 | `NFE_XML_BUCKET` | `'nfe-xml'` | `supabase/functions/_shared/nfe/xml-storage.ts` |
 | `EMP` | `'11111111-2222-3333-4444-555555555555'` | `supabase/functions/_shared/nfe/xml-storage_test.ts` |
@@ -4565,9 +4572,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `ENTERPRISE_URN` | `'urn:ietf:params:scim:schemas:extension:enterprise:2.0:user'` | `supabase/functions/scim-server/index.ts` |
 | `USER_URN` | `'urn:ietf:params:scim:schemas:core:2.0:user'` | `supabase/functions/scim-server/index.ts` |
 | `CONCURRENCY` | `5` | `supabase/functions/sefaz-dfe-dispatcher/index.ts` |
-| `IDEMPOTENCY_WINDOW_MS` | `5` | `supabase/functions/sefaz-dfe-dispatcher/index.ts` |
-| `PER_CNPJ_TIMEOUT_MS` | `45` | `supabase/functions/sefaz-dfe-dispatcher/index.ts` |
-| … +46 linhas — lista completa em `context.json` | | |
+| … +48 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -4754,6 +4759,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `setTimeout(async () => { // Libera a trava ANTES do flush: uma nova falha dentro dele precisa // poder agendar a próxima tentativa. reenvioAgendado = null; try …` | `supabase/functions/_shared/console-persist.ts` |
 | `setTimeout(async () => { try { await flush(); } finally { agendado = null; resolve(); } }, 2000);` | `supabase/functions/_shared/console-persist.ts` |
 | `"DELETE FROM public.alertas WHERE user_id = 42 AND created_at < now() - interval '90 days'",` | `supabase/functions/_shared/sql-write-guard_test.ts` |
+| `export const JANELA_TIMESTAMP_MS = 5 * 60 * 1000;` | `supabase/functions/_shared/webhook-auth.ts` |
+| `'x-webhook-timestamp': String(Date.now() - 10 * 60 * 1000),` | `supabase/functions/_shared/webhook-auth_test.ts` |
 | `if (expiresAt.getTime() - now.getTime() > 5 * 60 * 1000) {` | `supabase/functions/bitrix24-sync/index.ts` |
 | `if (expiresAt.getTime() - now.getTime() < 30 * 60 * 1000) {` | `supabase/functions/bling-proxy/index.ts` |
 | `const cutoff = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);` | `supabase/functions/calcular-slo-metrics-diario/index.ts` |
@@ -5199,6 +5206,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | ; import { Separator } from  | `src/components/auth/LoginForm.tsx` |
 | Erro ao conectar com Google | `src/components/auth/LoginForm.tsx` |
 | Erro ao entrar com Google:  | `src/components/auth/LoginForm.tsx` |
+|  className= | `src/components/auth/MfaChallenge.tsx` |
 | ; import { ShieldX } from  | `src/components/auth/PermissionGate.tsx` |
 | ; import { Button } from  | `src/components/auth/SloFailureBanner.tsx` |
 | Falha ao limpar dados locais. Atualize a página e tente novamente. | `src/components/auth/SloFailureBanner.tsx` |
@@ -5274,8 +5282,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Falha na simulação:  | `src/components/contabilidade/contabilizacao-automatica/useContabilizacaoMutations.ts` |
 | Mapeamento incompleto: preencha nome e contas de D/C | `src/components/contabilidade/contabilizacao-automatica/useContabilizacaoMutations.ts` |
 | Preencha nome, conta débito e conta crédito | `src/components/contabilidade/contabilizacao-automatica/useContabilizacaoMutations.ts` |
-| Prioridade inválida: deve ser um número positivo | `src/components/contabilidade/contabilizacao-automatica/useContabilizacaoMutations.ts` |
-| … +834 linhas — lista completa em `context.json` | |
+| … +835 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5334,7 +5341,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261101120500_rls_elisao_catalogo.sql` |
 | `admin_global` | `supabase/migrations/20261101120500_rls_elisao_catalogo.sql` |
 
-## K. Testes como especificação (4376 testes em 387 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4381 testes em 388 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5606,6 +5613,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `supabase/functions/sefaz-dfe-puxar/__tests__/integration_test.ts` | 6 | runPuxador processa NFe + evento e avança cursor · runPuxador — cStat=137 (empty) não persiste nada · runPuxador — cStat=656 (rate_limit) marca erro no cursor sem persistir docs · runPuxador — reprocessamento é idempotente (mesmo NSU não avança cursor duas vezes) … |
 | `src/components/__tests__/regression-fixes.test.tsx` | 5 | EmpresaHeroKPI (regressão: require() no render quebrava a página) · renderiza sem lançar com dados consolidados · PageHeader (regressão: prop icon era aceito e nunca renderizado) · renderiza o ícone quando fornecido … |
 | `src/components/admin/telemetry/__tests__/RetentionPoliciesPanel.test.tsx` | 5 | RetentionPoliciesPanel · sinaliza cobertura total quando todas as tabelas têm política · destaca tabelas sem política de retenção · filtra apenas as tabelas com registros vencidos … |
+| `src/components/auth/__tests__/ProtectedRoute.mfa.test.tsx` | 5 | ProtectedRoute + n?vel de garantia · libera quem n?o tem fator MFA (aal1 para aal1) · bloqueia a rota e pede o c?digo quando h? fator e a sess?o ? aal1 · libera depois que a sess?o vira aal2 … |
 | `src/components/boletos/__tests__/BoletoBarcode.test.tsx` | 5 | BoletoBarcode · mostra o codigo do PROVEDOR, sem fabricar nada · o tamanho exibido e o do codigo recebido, nao um rotulo fixo de 44 · sem codigo do provedor, diz que nao tem -- e nao oferece copia … |
 | `src/components/categorias/__tests__/categoria-icones.test.ts` | 5 | iconeCategoria · resolve todos os ícones oferecidos pelo seletor · resolve os ícones gravados pela carga inicial de categorias · cai no Tag quando o nome não está no mapa … |
 | `src/components/contabilidade/__tests__/ValidacoesPreSpedDialog.test.tsx` | 5 | ValidacoesPreSpedDialog — bloqueio de download por erros · desabilita .txt e .zip quando há erros em validacoes.erros · habilita .txt e .zip quando validacoes.erros está vazio (mesmo com avisos) · habilita downloads quando não há erros nem avisos … |
@@ -5637,8 +5645,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/components/dashboard/__tests__/DashboardExecutivo.duplicidades.test.tsx` | 4 | DashboardExecutivo — escopo por empresa do card de duplicidades · usa a empresa atual no queryKey e filtra a consulta por ela · a seleção explícita do filtro tem precedência sobre a empresa atual · sem empresa atual não aplica filtro (sentinela  |
 | `src/components/integracoes/__tests__/open-finance-sem-extrato-fabricado.test.tsx` | 4 | painel do Open Finance não promete integração que não existe · o botão Conectar Banco fica desabilitado com o motivo à mostra · o texto não anuncia sincronização automática de saldos · avisa que nada é importado para a conciliação |
 | `src/components/reforma-tributaria/__tests__/formCalculoIRPJCSLL.test.ts` | 4 | formCalculoDaEmpresa · descarta a apuracao que nao e da empresa/ano exibidos · mantem os valores digitados quando a apuracao e da empresa exibida · descarta a apuracao enquanto a lista do periodo ainda nao carregou |
-| `src/components/tributario/historico/__tests__/faturamento-grava-impostos.test.tsx` | 4 | FaturamentoTab — imposto do mês · tem campo de imposto no formulário e na tabela · manda valor_impostos no payload do upsert · não bloqueia o salvamento quando o imposto fica zero |
-| … +87 linhas — lista completa em `context.json` | | |
+| … +88 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6149,6 +6156,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | * Limite padrão de conexões simultâneas contra o backend. */ | `src/hooks/useLancamentosContabeis.ts` |
 | `limiter.limit()` deles executam simultaneamente. Cada lançamento | `src/hooks/useLancamentosContabeis.ts` |
 | - limit 1, mais recente | `src/hooks/useLastSsoProfileSync.ts` |
+| * `getAuthenticatorAssuranceLevel` apenas decodifica o token da sess?o em | `src/hooks/useNivelGarantia.ts` |
 | permissão de escrita em `notas_fiscais` pode gravar qualquer URL na nota; | `src/hooks/useNotasFiscaisLocais.ts` |
 | O XML autorizado pelo Bling é gravado apenas no bucket — `xml_url` fica nulo —, | `src/hooks/useNotasFiscaisLocais.ts` |
 | (seletor do HistoricoTab -> atualizarStatus), e apagar por id apenas | `src/hooks/useOportunidadesElisao.ts` |
@@ -6232,5 +6240,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | - `42501`  → RLS/permissão | `src/lib/queryClient.ts` |
 | * Decide se uma falha de query deve ser repetida. | `src/lib/queryClient.ts` |
 | // Quem precisar de reenvio deve declará-lo na própria mutação, e só | `src/lib/queryClient.ts` |
-| * Configuração canônica por domínio de negócio. | `src/lib/queryClient.ts` |
-| … +582 linhas — lista completa em `context.json` | |
+| … +583 linhas — lista completa em `context.json` | |

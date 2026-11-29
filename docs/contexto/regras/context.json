@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "0ec48d221b93642abcb4211df845309299a5f213",
+  "sha": "5d849cdc31de55eb1619dd355dc2828e6342688c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-11-29 01:30 UTC",
-  "files_total": 4203,
-  "code_files": 3779,
-  "code_lines": 545419
+  "generated_at": "2026-11-29 01:44 UTC",
+  "files_total": 4207,
+  "code_files": 3783,
+  "code_lines": 545967
  },
  "version": "1.3.2",
- "facts_hash": "024171944933db26",
+ "facts_hash": "02ec08b424f5fa37",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -340,9 +340,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1347,
-   ".sql": 1164,
-   ".tsx": 1146,
+   ".ts": 1348,
+   ".sql": 1165,
+   ".tsx": 1148,
    ".mjs": 68,
    ".py": 46,
    ".js": 8,
@@ -29197,6 +29197,37 @@
     "comment": "",
     "origin": "migration"
    },
+   "webhook_nonce": {
+    "columns": [
+     {
+      "name": "source",
+      "type": "TEXT NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261129040000_e168_webhook_nonce.sql"
+     },
+     {
+      "name": "nonce",
+      "type": "TEXT NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261129040000_e168_webhook_nonce.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261129040000_e168_webhook_nonce.sql"
+     }
+    ],
+    "constraints": [
+     "CONSTRAINT webhook_nonce_pkey PRIMARY KEY (source, nonce)"
+    ],
+    "src": "supabase/migrations/20261129040000_e168_webhook_nonce.sql",
+    "comment": "E-168: nonces de webhook para anti-replay. Retencao sugerida: 24h.",
+    "origin": "migration"
+   },
    "frontend_error_logs_2026_01": {
     "columns": [
      {
@@ -50555,6 +50586,14 @@
     "unique": false,
     "where": "",
     "src": "supabase/migrations/20261126193000_analises_credito.sql"
+   },
+   {
+    "name": "ix_webhook_nonce_created_at",
+    "table": "webhook_nonce",
+    "columns": "created_at",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261129040000_e168_webhook_nonce.sql"
    }
   ],
   "cron_jobs": [
@@ -51923,6 +51962,7 @@
    "supabase/migrations/20261126123500_normaliza_proximo_envio_agendados.sql",
    "supabase/migrations/20261126193000_analises_credito.sql",
    "supabase/migrations/20261126200000_analises_credito_limite_aplicado.sql",
+   "supabase/migrations/20261129040000_e168_webhook_nonce.sql",
    "supabase/tests/sql/catalogos_tributarios.test.sql",
    "supabase/tests/sql/infra.test.sql",
    "supabase/tests/sql/integrity_cycle.test.sql",
@@ -52193,7 +52233,8 @@
    "catalogo_aliquota_referencia": "enabled",
    "catalogo_fundamentacao": "enabled",
    "produto_cclasstrib_padrao": "enabled",
-   "analises_credito": "enabled"
+   "analises_credito": "enabled",
+   "webhook_nonce": "enabled"
   },
   "grants": [
    {
@@ -60307,6 +60348,22 @@
     "objkind": "table",
     "roles": "service_role",
     "src": "supabase/migrations/20261126193000_analises_credito.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "webhook_nonce",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261129040000_e168_webhook_nonce.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, delete",
+    "object": "webhook_nonce",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261129040000_e168_webhook_nonce.sql"
    }
   ],
   "raises": [
@@ -61235,7 +61292,8 @@
    "column:contas_receber.status": "em_acordo: conta vinculada a um acordo de parcelamento ativo (acordos_parcelamento.contas_receber_ids) — excluída da régua de cobrança automática enquanto durar.",
    "function:obter_totais_movimentacoes": "Agregação server-side dos totais de Movimentações (Entradas/Saídas/Saldo). Exclui origem=transferencia: transferências internas movimentam saldo, não são receita/despesa. origem=transferencia_externa é contada normalmente (saída real a favorecido externo). SECURITY INVOKER: respeita a RLS de movimentacoes por empresa.",
    "table:asaas_payment_links": "Espelho local de paymentLinks criados via asaas-proxy, com empresa_id — permite a listar_links_pagamento filtrar por empresa, já que a API do Asaas não amarra paymentLinks a empresa.",
-   "column:analises_credito.limite_aplicado_em": "Quando o limite aprovado foi gravado no cadastro do cliente; reenvio ao Champions não reescreve limite já aplicado."
+   "column:analises_credito.limite_aplicado_em": "Quando o limite aprovado foi gravado no cadastro do cliente; reenvio ao Champions não reescreve limite já aplicado.",
+   "table:webhook_nonce": "E-168: nonces de webhook para anti-replay. Retencao sugerida: 24h."
   },
   "types_file": "src/integrations/supabase/types.ts",
   "policies_dinamicas": [
@@ -63576,7 +63634,8 @@
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
      "edge_function_logs",
-     "integration_secrets"
+     "integration_secrets",
+     "webhook_nonce"
     ],
     "env": [
      "SUPABASE_SERVICE_ROLE_KEY",
@@ -63633,7 +63692,8 @@
     "tables": [
      "alertas",
      "edge_function_logs",
-     "integration_secrets"
+     "integration_secrets",
+     "webhook_nonce"
     ],
     "env": [
      "SUPABASE_SERVICE_ROLE_KEY",
@@ -66504,6 +66564,7 @@
      "integration_secrets",
      "user_empresas",
      "user_roles",
+     "webhook_nonce",
      "webhook_simulation_results",
      "webhook_simulation_runs"
     ],
@@ -66592,7 +66653,8 @@
      "asaas_audit_trail",
      "edge_function_logs",
      "execucoes_cobranca",
-     "integration_secrets"
+     "integration_secrets",
+     "webhook_nonce"
     ],
     "env": [
      "SUPABASE_SERVICE_ROLE_KEY",
@@ -68179,7 +68241,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1027,
+  "components_count": 1029,
   "hooks": [
    {
     "name": "useContacts",
@@ -69514,6 +69576,10 @@
     "file": "src/hooks/useNfeVinculo.ts"
    },
    {
+    "name": "useNivelGarantia",
+    "file": "src/hooks/useNivelGarantia.ts"
+   },
+   {
     "name": "useNotasFiscaisLocais",
     "file": "src/hooks/useNotasFiscaisLocais.ts"
    },
@@ -70255,6 +70321,10 @@
    {
     "guard": "ProtectedRoute",
     "file": "scripts/inventario/inventario.unit.mjs"
+   },
+   {
+    "guard": "ProtectedRoute",
+    "file": "src/components/auth/__tests__/ProtectedRoute.mfa.test.tsx"
    },
    {
     "guard": "ProtectedRoute",
@@ -71268,8 +71338,8 @@
   },
   {
    "module": "src/components",
-   "files": 1025,
-   "lines": 171573,
+   "files": 1027,
+   "lines": 171788,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -71547,8 +71617,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 340,
-   "lines": 51669,
+   "files": 341,
+   "lines": 51722,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -72458,7 +72528,7 @@
   {
    "module": "supabase/functions",
    "files": 275,
-   "lines": 60282,
+   "lines": 60535,
    "tables": [
     "acoes_recomendadas",
     "alertas",
@@ -72569,6 +72639,7 @@
     "user_roles",
     "verificacoes_conformidade",
     "vw_tributario_dashboard",
+    "webhook_nonce",
     "webhook_simulation_results",
     "webhook_simulation_runs",
     "webhooks_log"
@@ -72602,7 +72673,7 @@
     "tributario-logic.ts: RegimeTributario, AnexoSimples, PeriodicidadeApuracao, FaturamentoMes, FolhaMes, ParametrosSimulacao",
     "validation.ts: buildCorsHeaders, validatePayload, parseJsonBody, createErrorResponse, isWebhookProcessed, WebhookIdempotencySchema",
     "versioned-contract.ts: CONTRACT_VERSION_HEADER, SUPPORTED_CONTRACT_VERSIONS, ContractVersion, VersionedContractResult, validateVersionedContract, contractVersionHeaders",
-    "webhook-auth.ts: WebhookAuthOk, WebhookAuthFail, WebhookAuthResult, resolveSecret, authenticateWebhook",
+    "webhook-auth.ts: WebhookAuthOk, WebhookAuthFail, WebhookAuthResult, resolveSecret, JANELA_TIMESTAMP_MS, authenticateWebhook",
     "webhook-idempotency.ts: WebhookClaim, WebhookFailureResult, serviceClient, claimWebhook, markSuccess, markFailure",
     "cnpja.ts: DadosCnpja, normalizarRetornoCnpja, ResultadoCnpja, consultarCnpjInterno",
     "regras.ts: DadosCnpjaResumo, NivelAlerta, AlertaCredito, mesesDesde, avaliarAlertas, normalizarCnpj",
@@ -72721,8 +72792,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1091,
-   "lines": 84338,
+   "files": 1092,
+   "lines": 84365,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -75370,6 +75441,11 @@
    "webhook_dlq": {
     "select": [
      "src/components/contas-receber/WebhookDlqPanel.tsx"
+    ]
+   },
+   "webhook_nonce": {
+    "insert": [
+     "supabase/functions/_shared/webhook-auth.ts"
     ]
    },
    "webhook_simulation_results": {
@@ -79290,6 +79366,11 @@
     "rules": "type=email"
    },
    {
+    "file": "src/components/auth/MfaChallenge.tsx",
+    "field": "mfa-codigo",
+    "rules": "max"
+   },
+   {
     "file": "src/components/auth/RegisterForm.tsx",
     "field": "register-email",
     "rules": "type=email"
@@ -81813,6 +81894,10 @@
    {
     "file": "src/components/auth/LoginForm.tsx",
     "msg": "Erro ao entrar com Google: "
+   },
+   {
+    "file": "src/components/auth/MfaChallenge.tsx",
+    "msg": " className="
    },
    {
     "file": "src/components/auth/PermissionGate.tsx",
@@ -86529,6 +86614,10 @@
    {
     "file": "src/hooks/useLastSsoProfileSync.ts",
     "text": "- limit 1, mais recente"
+   },
+   {
+    "file": "src/hooks/useNivelGarantia.ts",
+    "text": "* `getAuthenticatorAssuranceLevel` apenas decodifica o token da sess?o em"
    },
    {
     "file": "src/hooks/useNotasFiscaisLocais.ts",
@@ -102372,6 +102461,26 @@
     "rule": "CONSTRAINT analises_credito_origem_ref_key UNIQUE (origem, referencia_externa)"
    },
    {
+    "table": "webhook_nonce",
+    "column": "source",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "webhook_nonce",
+    "column": "nonce",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "webhook_nonce",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "webhook_nonce",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT webhook_nonce_pkey PRIMARY KEY (source, nonce)"
+   },
+   {
     "table": "frontend_error_logs_2026_01",
     "column": "created_at",
     "rule": "obrigatório"
@@ -103692,6 +103801,16 @@
     "file": "supabase/functions/_shared/versioned-contract.ts",
     "name": "CONTRACT_VERSION_HEADER",
     "value": "'x-contract-version'"
+   },
+   {
+    "file": "supabase/functions/_shared/webhook-auth.ts",
+    "name": "JANELA_TIMESTAMP_MS",
+    "value": "5"
+   },
+   {
+    "file": "supabase/functions/_shared/webhook-auth.ts",
+    "name": "NONCE_HEADER",
+    "value": "'x-webhook-nonce'"
    },
    {
     "file": "supabase/functions/_shared/credito/regras.ts",
@@ -121051,6 +121170,12 @@
     "body": "if (!hist?.length) return 0; const ord = [...hist].sort((a, b) => (a.ano !== b.ano ? b.ano - a.ano : b.mes - a.mes)); const ant = ord.filter((f) => f.ano < ano || (f.ano === ano && f.mes < mes)); const u12 = ant.slice(0, 12); const soma = u12.reduce((a, f) => a + (f.total_folha || 0), 0); return u12.length < 12 && u12.length > 0 ? (soma / u12.length) * 12 : soma;"
    },
    {
+    "file": "supabase/functions/_shared/webhook-auth.ts",
+    "name": "validaTimestamp",
+    "params": "req: Request",
+    "body": "ok: true"
+   },
+   {
     "file": "supabase/functions/_shared/nfe/itens.ts",
     "name": "arredondar",
     "params": "n: number",
@@ -122057,6 +122182,14 @@
    {
     "file": "supabase/functions/_shared/sql-write-guard_test.ts",
     "line": "\"DELETE FROM public.alertas WHERE user_id = 42 AND created_at < now() - interval '90 days'\","
+   },
+   {
+    "file": "supabase/functions/_shared/webhook-auth.ts",
+    "line": "export const JANELA_TIMESTAMP_MS = 5 * 60 * 1000;"
+   },
+   {
+    "file": "supabase/functions/_shared/webhook-auth_test.ts",
+    "line": "'x-webhook-timestamp': String(Date.now() - 10 * 60 * 1000),"
    },
    {
     "file": "supabase/functions/bitrix24-sync/index.ts",
@@ -124861,6 +124994,26 @@
    {
     "file": "src/components/admin/telemetry/__tests__/performance-alerts-deeplink.test.ts",
     "name": "preserva params não relacionados"
+   },
+   {
+    "file": "src/components/auth/__tests__/ProtectedRoute.mfa.test.tsx",
+    "name": "ProtectedRoute + n?vel de garantia"
+   },
+   {
+    "file": "src/components/auth/__tests__/ProtectedRoute.mfa.test.tsx",
+    "name": "libera quem n?o tem fator MFA (aal1 para aal1)"
+   },
+   {
+    "file": "src/components/auth/__tests__/ProtectedRoute.mfa.test.tsx",
+    "name": "bloqueia a rota e pede o c?digo quando h? fator e a sess?o ? aal1"
+   },
+   {
+    "file": "src/components/auth/__tests__/ProtectedRoute.mfa.test.tsx",
+    "name": "libera depois que a sess?o vira aal2"
+   },
+   {
+    "file": "src/components/auth/__tests__/ProtectedRoute.mfa.test.tsx",
+    "name": "n?o decide o acesso enquanto o aal est? sendo lido"
    },
    {
     "file": "src/components/auth/__tests__/ProtectedRoute.papel.test.tsx",
@@ -167982,6 +168135,13 @@
      "authenticated: has_role((SELECT auth.uid()), 'admin'::app_role)"
     ]
    },
+   "webhook_nonce": {
+    "rls": "enabled",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "webhook_simulation_results": {
     "rls": "enabled",
     "SELECT": [
@@ -168050,6 +168210,11 @@
     "files": [
      "src/hooks/useOperacoesTributaveis.ts"
     ]
+   },
+   {
+    "table": "webhook_nonce",
+    "issue": "RLS ligado sem nenhuma política → só service_role acessa",
+    "files": []
    }
   ],
   "service_role_files": [
@@ -168426,6 +168591,7 @@
    "supabase/migrations/20261126110000_catalogo_fundamentacao.sql",
    "supabase/migrations/20261126120000_produto_cclasstrib_padrao.sql",
    "supabase/migrations/20261126193000_analises_credito.sql",
+   "supabase/migrations/20261129040000_e168_webhook_nonce.sql",
    "supabase/tests/sql/lint_function_repairs.test.sql",
    "supabase/tests/sql/rls_multi_empresa.sql",
    "supabase/tests/test_harness.js",
@@ -176802,6 +176968,22 @@
     "objkind": "table",
     "roles": "service_role",
     "src": "supabase/migrations/20261126193000_analises_credito.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "webhook_nonce",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261129040000_e168_webhook_nonce.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, delete",
+    "object": "webhook_nonce",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261129040000_e168_webhook_nonce.sql"
    }
   ],
   "guards": [
@@ -176856,6 +177038,10 @@
    {
     "guard": "ProtectedRoute",
     "file": "scripts/inventario/inventario.unit.mjs"
+   },
+   {
+    "guard": "ProtectedRoute",
+    "file": "src/components/auth/__tests__/ProtectedRoute.mfa.test.tsx"
    },
    {
     "guard": "ProtectedRoute",
@@ -178410,7 +178596,7 @@
    "analises_credito"
   ],
   "tenant_missing": [],
-  "tenant_cov": 0.48,
+  "tenant_cov": 0.47,
   "soft_delete": [
    [
     "clientes",
@@ -179591,6 +179777,9 @@
    "analises_credito": [
     "created_at",
     "updated_at"
+   ],
+   "webhook_nonce": [
+    "created_at"
    ],
    "frontend_error_logs_2026_01": [
     "created_at"
@@ -181320,6 +181509,11 @@
     ]
    },
    {
+    "kind": "rls",
+    "msg": "`webhook_nonce`: RLS ligado sem nenhuma política → só service_role acessa",
+    "where": []
+   },
+   {
     "kind": "dinheiro",
     "msg": "`pg_stat_statements_baseline.total_exec_time` guarda dinheiro em `DOUBLE PRECISION` (ponto flutuante) — arredondamento imprevisível; padrão é numeric",
     "where": []
@@ -181621,7 +181815,7 @@
    "`cron_job_logs.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`analises_credito.status` tem valores ['aprovado', 'em_analise', 'pendente', 'reprovado'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`analises_credito.callback_status` tem valores ['enviado', 'falhou', 'nao_aplicavel', 'pendente'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
-   "271/277 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `profiles`, `user_roles`, `empresas`, `contas_bancarias`, `centros_custo`, `transacoes_bancarias`, `notas_fiscais` …",
+   "271/278 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `profiles`, `user_roles`, `empresas`, `contas_bancarias`, `centros_custo`, `transacoes_bancarias`, `notas_fiscais` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -189909,6 +190103,22 @@
     }
    ]
   },
+  "src/components/auth/MfaChallenge.tsx": {
+   "path": "src/components/auth/MfaChallenge.tsx",
+   "lines": 97,
+   "exports": [
+    "function MfaChallenge"
+   ],
+   "errors": [
+    " className="
+   ],
+   "html_constraints": [
+    {
+     "field": "mfa-codigo",
+     "rules": "max"
+    }
+   ]
+  },
   "src/components/auth/PasswordStrengthIndicator.tsx": {
    "path": "src/components/auth/PasswordStrengthIndicator.tsx",
    "lines": 238,
@@ -189941,7 +190151,7 @@
   },
   "src/components/auth/ProtectedRoute.tsx": {
    "path": "src/components/auth/ProtectedRoute.tsx",
-   "lines": 126,
+   "lines": 142,
    "exports": [
     "function ProtectedRoute"
    ]
@@ -190045,9 +190255,25 @@
     "Informe um nome para o dispositivo"
    ]
   },
+  "src/components/auth/__tests__/ProtectedRoute.mfa.test.tsx": {
+   "path": "src/components/auth/__tests__/ProtectedRoute.mfa.test.tsx",
+   "lines": 92,
+   "is_test": true,
+   "guards": [
+    "ProtectedRoute"
+   ],
+   "doc": "E-029 ? sem este gate, quem tem TOTP cadastrado entrava direto com a senha s?, e o back-end que exige `aal2` trancava o admin para fora sem tela.",
+   "tests": [
+    "ProtectedRoute + n?vel de garantia",
+    "libera quem n?o tem fator MFA (aal1 para aal1)",
+    "bloqueia a rota e pede o c?digo quando h? fator e a sess?o ? aal1",
+    "libera depois que a sess?o vira aal2",
+    "n?o decide o acesso enquanto o aal est? sendo lido"
+   ]
+  },
   "src/components/auth/__tests__/ProtectedRoute.papel.test.tsx": {
    "path": "src/components/auth/__tests__/ProtectedRoute.papel.test.tsx",
-   "lines": 73,
+   "lines": 83,
    "is_test": true,
    "role_checks": [
     "admin",
@@ -212920,6 +213146,20 @@
     "useCriarContaDaNfe"
    ],
    "uses_service_role": true
+  },
+  "src/hooks/useNivelGarantia.ts": {
+   "path": "src/hooks/useNivelGarantia.ts",
+   "lines": 53,
+   "exports": [
+    "interface NivelGarantia",
+    "function useNivelGarantia"
+   ],
+   "rule_comments": [
+    "* `getAuthenticatorAssuranceLevel` apenas decodifica o token da sess?o em"
+   ],
+   "hooks": [
+    "useNivelGarantia"
+   ]
   },
   "src/hooks/useNotasFiscaisLocais.ts": {
    "path": "src/hooks/useNotasFiscaisLocais.ts",
@@ -240180,12 +240420,13 @@
   },
   "supabase/functions/_shared/webhook-auth.ts": {
    "path": "supabase/functions/_shared/webhook-auth.ts",
-   "lines": 187,
+   "lines": 290,
    "exports": [
     "interface WebhookAuthOk",
     "interface WebhookAuthFail",
     "type WebhookAuthResult",
     "function resolveSecret",
+    "const JANELA_TIMESTAMP_MS",
     "function authenticateWebhook"
    ],
    "tables": [
@@ -240196,6 +240437,10 @@
     {
      "table": "integration_secrets",
      "op": "select"
+    },
+    {
+     "table": "webhook_nonce",
+     "op": "insert"
     }
    ],
    "table_cols": {
@@ -240205,15 +240450,38 @@
      "valor"
     ]
    },
+   "params": [
+    {
+     "name": "JANELA_TIMESTAMP_MS",
+     "value": "5"
+    },
+    {
+     "name": "NONCE_HEADER",
+     "value": "'x-webhook-nonce'"
+    }
+   ],
    "rule_comments": [
     "Tabela indisponível não pode virar bypass — cai para o env abaixo.",
     "* Autentica um webhook. Deve ser chamada com o corpo BRUTO (texto), antes de"
+   ],
+   "calc_fns": [
+    {
+     "name": "validaTimestamp",
+     "params": "req: Request",
+     "body": "ok: true"
+    }
+   ],
+   "temporal": [
+    "export const JANELA_TIMESTAMP_MS = 5 * 60 * 1000;"
    ],
    "uses_service_role": true
   },
   "supabase/functions/_shared/webhook-auth_test.ts": {
    "path": "supabase/functions/_shared/webhook-auth_test.ts",
-   "lines": 73
+   "lines": 223,
+   "temporal": [
+    "'x-webhook-timestamp': String(Date.now() - 10 * 60 * 1000),"
+   ]
   },
   "supabase/functions/_shared/webhook-idempotency.ts": {
    "path": "supabase/functions/_shared/webhook-idempotency.ts",
@@ -257362,6 +257630,11 @@
    "path": "supabase/migrations/20261126200000_analises_credito_limite_aplicado.sql",
    "lines": 13
   },
+  "supabase/migrations/20261129040000_e168_webhook_nonce.sql": {
+   "path": "supabase/migrations/20261129040000_e168_webhook_nonce.sql",
+   "lines": 27,
+   "uses_service_role": true
+  },
   "supabase/tests/test_harness.js": {
    "path": "supabase/tests/test_harness.js",
    "lines": 454,
@@ -257481,10 +257754,34 @@
   }
  },
  "git": {
-  "sha": "0ec48d221b93642abcb4211df845309299a5f213",
+  "sha": "5d849cdc31de55eb1619dd355dc2828e6342688c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "5d849cd",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix: anti-replay temporal nos webhooks (timestamp + nonce) e equals timing-safe (#599)",
+    "files": [
+     "supabase/functions/_shared/webhook-auth.ts",
+     "supabase/functions/_shared/webhook-auth_test.ts",
+     "supabase/migrations/20261129040000_e168_webhook_nonce.sql"
+    ]
+   },
+   {
+    "sha": "60d74bd",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "feat: exige desafio MFA aal2 antes de liberar rotas protegidas (#596)",
+    "files": [
+     "src/components/auth/MfaChallenge.tsx",
+     "src/components/auth/ProtectedRoute.tsx",
+     "src/components/auth/__tests__/ProtectedRoute.mfa.test.tsx",
+     "src/components/auth/__tests__/ProtectedRoute.papel.test.tsx",
+     "src/hooks/useNivelGarantia.ts"
+    ]
+   },
    {
     "sha": "0ec48d2",
     "date": "2026-11-28",
@@ -258063,51 +258360,20 @@
      "supabase/functions/executar-regua-cobranca/domain.ts",
      "supabase/functions/executar-regua-cobranca/index.ts"
     ]
-   },
-   {
-    "sha": "5991337",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "docs: fecha as etapas 84, 85 e 86 no plano RT/RFB com a evidencia real (#570)",
-    "files": [
-     "docs/receitafederal/PLANO_100_ETAPAS_RT_RFB.md"
-    ]
-   },
-   {
-    "sha": "aeb9a5f",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "feat: cClassTrib com reducao e fundamento na consulta por NCM e TTL por vigencia (etapas 84-85) (#568)",
-    "files": [
-     "src/components/tributario/consulta-rapida/OfflineBadge.tsx",
-     "src/components/tributario/consulta-rapida/SecaoClassificacaoTributaria.tsx",
-     "src/components/tributario/consulta-rapida/__tests__/OfflineBadge.test.ts",
-     "src/components/tributario/consulta-rapida/__tests__/SecaoClassificacaoTributaria.test.tsx",
-     "src/components/tributario/consulta-rapida/__tests__/shared.test.ts",
-     "src/components/tributario/consulta-rapida/format.ts",
-     "src/components/tributario/consulta-rapida/offlineMeta.ts",
-     "src/components/tributario/consulta-rapida/shared.tsx",
-     "src/hooks/__tests__/useCatalogoCclasstrib.remontagem.test.tsx",
-     "src/hooks/__tests__/useClassificacaoTributaria.remontagem.test.tsx",
-     "src/hooks/useCatalogoCclasstrib.ts",
-     "src/lib/offline/__tests__/fiscal-cache.test.ts",
-     "src/lib/offline/fiscal-cache.ts",
-     "src/lib/tributario/catalogos/__tests__/cclasstrib-reducao.test.ts",
-     "src/lib/tributario/catalogos/__tests__/classificacao-offline.test.ts",
-     "src/lib/tributario/catalogos/cclasstrib-reducao.ts",
-     "src/lib/tributario/catalogos/cclasstrib.ts",
-     "src/lib/tributario/catalogos/classificacao-offline.ts",
-     "src/lib/tributario/catalogos/fundamentacao-legal.ts",
-     "src/pages/tributario/consulta-rapida/ConsultaCnaeTab.tsx",
-     "src/pages/tributario/consulta-rapida/ConsultaNcmTab.tsx",
-     "src/pages/tributario/consulta-rapida/ConsultaUFTab.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "src/routes/financeiroRoutes.tsx",
     3
+   ],
+   [
+    "src/components/auth/ProtectedRoute.tsx",
+    2
+   ],
+   [
+    "src/components/auth/__tests__/ProtectedRoute.papel.test.tsx",
+    2
    ],
    [
     "supabase/functions/credito-analise/index.ts",
@@ -258175,14 +258441,6 @@
    ],
    [
     ".github/workflows/prod-migrate.yml",
-    2
-   ],
-   [
-    "src/components/nfe/NovaNFeForm.tsx",
-    2
-   ],
-   [
-    "src/components/nfe/__tests__/nova-nfe-form-troca-de-sku.test.tsx",
     2
    ]
   ]
