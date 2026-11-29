@@ -53,8 +53,10 @@ export function useConciliacaoPage() {
   const [isProcessingImport, setIsProcessingImport] = useState(false);
 
   const { data: contasBancarias } = useContasBancarias();
-  const { data: contasPagar } = useContasPagar();
-  const { data: contasReceber } = useContasReceber();
+  const { data: contasPagarAgregado } = useContasPagar();
+  const contasPagar = contasPagarAgregado?.rows ?? [];
+  const { data: contasReceberAgregado } = useContasReceber();
+  const contasReceber = contasReceberAgregado?.rows ?? [];
   const { confirmarConciliacao, salvarExtratoBanco, desfazerConciliacao } = useConciliacao();
 
   const lancamentosSistema = useMemo(

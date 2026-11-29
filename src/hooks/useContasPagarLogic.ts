@@ -84,7 +84,8 @@ export function useContasPagarLogic() {
     contaBancariaId: currentBankAccountId || 'all',
   });
 
-  const { data: allContasRaw = [] } = useContasPagar(currentEmpresaId || 'all');
+  const { data: allContasRawAgregado } = useContasPagar(currentEmpresaId || 'all');
+  const allContasRaw = allContasRawAgregado?.rows ?? [];
   // valor/data_vencimento são NOT NULL na tabela base mas nullable no tipo da
   // view; normalizamos uma vez para os KPIs e filtros.
   const allContas = useMemo(

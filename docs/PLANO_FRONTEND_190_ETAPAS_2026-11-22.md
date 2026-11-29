@@ -362,14 +362,20 @@ Camadas: `segurança` · `dados` · `auth` · `query` · `perf` · `a11y` · `ux
 **Esforço:** G · **Depende:** —
 
 ### E-050 · P0 · dados · Fonte única da empresa ativa: `useEmpresaScope().ids`
-**Problema:** 38 arquivos usam `useAuth().currentEmpresaId` (legado via CustomEvent + localStorage) e 11 `useEmpresaScope()`; em modo consolidado `currentEmpresaId = ids[0]` (`EmpresaScopeContext.tsx:135`) → hooks legados mostram só a 1ª empresa enquanto a UI diz "consolidado".
-**Ação:** migrar os 38 para `ids`; `currentEmpresaId` vira `@deprecated` com lint.
-**Verificação:** modo consolidado com 2 empresas: KPIs somam ambas.
-**Esforço:** G · **Depende:** —
+> **CANCELADA em 2026-11-28 — não executar como escrita.**
+> A premissa está invertida. A Etapa 27 (`docs/PLANO_MELHORIAS_50_ETAPAS_2026-09-13.md:194`)
+> decidiu explicitamente **não agregar** por `ids`: `currentEmpresaId` é a única fonte dos
+> números exibidos e `ids` serve só para escolher alvo de ação
+> (`useEmpresaScope.ts:10-17` documenta esse contrato). Migrar os 77 arquivos que usam
+> `currentEmpresaId` para `ids` faria KPIs **somarem** empresas e é a regressão que a
+> Etapa 27 eliminou. O "modo consolidado" da UI já não promete soma — ele apenas
+> permite ações multiempresa. Resíduo legítimo desta etapa: o caminho
+> `useAuth().currentEmpresaId` via CustomEvent + `localStorage` ainda existe em paralelo
+> ao contexto; unificá-lo é P2 de manutenção, não P0 de dado errado.
 
 ### E-051 · P0 · dados · Escopo de empresa "fail-closed"
 **Problema:** 24 arquivos com `if (empresaId) query = query.eq('empresa_id', …)` literal (39 com variantes), ex. `useNegativacoes.ts:12`, `useIncentivosFiscais.ts:53-55`; 60 de 126 `useQuery` com `empresaId` na key sem `enabled` (`useCobrancas.ts:53-54`, `useFluxoCaixa.ts:27-28`, `useRelatoriosData.ts:38-366`, `useAlertasTributarios.ts:80`). Durante o load do escopo a query traz tudo que a RLS permitir.
-**Ação:** `enabled: ids.length > 0` e `.in('empresa_id', ids)` obrigatório; helper `scoped(query, ids)`.
+**Ação:** `enabled: ids.length > 0` e `.in('empresa_id', ids)` é o alvo **quando houver agregação real**; como a E-050 foi cancelada, o escopo efetivo é **fail-closed sobre a empresa ativa** (`currentEmpresaId`): `enabled: !!currentEmpresaId` e filtro obrigatório, em vez de `if (empresaId)` opcional. 32 hooks em `src/hooks/` têm `useQuery` com `empresaId` e nenhum `enabled:`.
 **Verificação:** teste: `ids=[]` → nenhuma requisição.
 **Esforço:** G · **Depende:** E-050
 

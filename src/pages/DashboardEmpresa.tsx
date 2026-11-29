@@ -53,8 +53,10 @@ export default function DashboardEmpresa() {
 
   const { data: empresas = [], isLoading: loadingEmpresas } = useEmpresas();
   const { data: contasBancarias = [] } = useContasBancarias();
-  const { data: contasPagar = [] } = useContasPagar();
-  const { data: contasReceber = [] } = useContasReceber();
+  const { data: contasPagarAgregado } = useContasPagar();
+  const contasPagar = contasPagarAgregado?.rows ?? [];
+  const { data: contasReceberAgregado } = useContasReceber();
+  const contasReceber = contasReceberAgregado?.rows ?? [];
   const { data: kpis } = useDashboardKPIs(
     selectedEmpresa || (empresas.length > 0 ? empresas[0].id : '')
   );
