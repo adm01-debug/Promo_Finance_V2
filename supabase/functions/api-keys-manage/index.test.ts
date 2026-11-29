@@ -98,7 +98,7 @@ Deno.test('api-keys: usuário não autenticado não alcança o banco', async () 
 
 Deno.test('api-keys: payload inválido não gera escrita', async () => {
   const { handler, insercoes } = depsDeTeste();
-  assertEquals((await handler(requisicao({ ...payloadValido, scopes: ['root'] }))).status, 400);
+  assertEquals((await handler(requisicao({ ...payloadValido, scopes: ['root'] }))).status, 422);
   assertEquals(insercoes.length, 0);
 });
 

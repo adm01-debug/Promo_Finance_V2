@@ -83,7 +83,16 @@ export const erros = {
     req: Request | undefined,
     headers?: Record<string, string>,
     message = 'JSON malformado'
-  ) => problem(req, 'INVALID_JSON', message, undefined, undefined, undefined, headers),
+  ) =>
+    problem(
+      req,
+      'INVALID_JSON',
+      message,
+      [{ path: '$', message, code: 'invalid_json' }],
+      undefined,
+      undefined,
+      headers
+    ),
   naoAutorizado: (req: Request | undefined, message = 'N?o autenticado') =>
     problem(req, 'UNAUTHORIZED', message),
   proibido: (req: Request | undefined, message = 'Acesso negado') =>
