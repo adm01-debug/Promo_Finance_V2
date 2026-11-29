@@ -63,18 +63,24 @@ beforeEach(() => {
 });
 
 describe('useContratos (listagem)', () => {
-  it('lista contratos com join de cliente/fornecedor e order desc', async () => {
+  it('nao consulta sem empresa e lista com join quando ha empresa', async () => {
     const contratos = [{ id: 'c1', descricao: 'Contrato A' }];
     const chain = criarChain({ data: contratos, error: null });
     mockFrom.mockReturnValue(chain);
 
-    const { result } = renderHook(() => useContratos(), { wrapper });
+    const semEmpresa = renderHook(() => useContratos(), { wrapper });
+
+    // E-051: sem empresa o hook nao consulta ? nao ha "listar tudo" por engano.
+    await waitFor(() => expect(semEmpresa.result.current.fetchStatus).toBe('idle'));
+    expect(mockFrom).not.toHaveBeenCalled();
+
+    const { result } = renderHook(() => useContratos('emp-1'), { wrapper });
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
 
     expect(mockFrom).toHaveBeenCalledWith('contratos');
     expect(chain.select).toHaveBeenCalledWith(SELECT_JOIN);
     expect(chain.order).toHaveBeenCalledWith('created_at', { ascending: false });
-    expect(chain.eq).not.toHaveBeenCalled();
+    expect(chain.eq).toHaveBeenCalledWith('empresa_id', 'emp-1');
     expect(result.current.data).toEqual(contratos);
   });
 
@@ -91,7 +97,7 @@ describe('useContratos (listagem)', () => {
   it('propaga erro da listagem', async () => {
     mockFrom.mockReturnValue(criarChain({ data: null, error: { message: 'falha' } }));
 
-    const { result } = renderHook(() => useContratos(), { wrapper });
+    const { result } = renderHook(() => useContratos('emp-1'), { wrapper });
     await waitFor(() => expect(result.current.isError).toBe(true));
 
     expect((result.current.error as { message: string }).message).toBe('falha');

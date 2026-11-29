@@ -23,6 +23,7 @@ import { Switch } from '@/components/ui/switch';
 import { Skeleton } from '@/components/ui/skeleton';
 import { formatCurrency, formatDate } from '@/lib/formatters';
 import { useContratos, useCreateContrato, useDeleteContrato } from '@/hooks/useContratos';
+import { useAuth } from '@/hooks/useAuth';
 
 const statusColors: Record<string, string> = {
   ativo: 'bg-success/10 text-success border-success/30',
@@ -32,7 +33,8 @@ const statusColors: Record<string, string> = {
 };
 
 export function GestaoContratos() {
-  const { data: contratos, isLoading } = useContratos();
+  const { currentEmpresaId } = useAuth();
+  const { data: contratos, isLoading } = useContratos(currentEmpresaId ?? undefined);
   const createContrato = useCreateContrato();
   const deleteContrato = useDeleteContrato();
   const [formOpen, setFormOpen] = useState(false);
