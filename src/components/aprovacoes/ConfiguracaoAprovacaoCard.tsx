@@ -22,6 +22,8 @@ import {
   useConfiguracaoAprovacaoEditavel,
   useUpdateConfiguracaoAprovacao,
   useFluxosNiveis,
+  useCriarFluxoNivel,
+  useExcluirFluxoNivel,
 } from '@/hooks/useAprovacoes';
 import { formatCurrency } from '@/lib/formatters';
 import { Separator } from '@/components/ui/separator';
@@ -35,13 +37,21 @@ export const ConfiguracaoAprovacaoCard = () => {
   const { data: config, isLoading: loadingConfig } = useConfiguracaoAprovacaoEditavel(
     currentEmpresaId ?? undefined
   );
-  const { data: niveis, isLoading: loadingNiveis } = useFluxosNiveis();
+  const { data: niveis, isLoading: loadingNiveis } = useFluxosNiveis(currentEmpresaId ?? undefined);
   const updateMutation = useUpdateConfiguracaoAprovacao();
+  const criarNivelMutation = useCriarFluxoNivel(currentEmpresaId ?? undefined);
+  const excluirNivelMutation = useExcluirFluxoNivel();
 
   const [valorMinimo, setValorMinimo] = useState('5000');
   const [aprovadores, setAprovadores] = useState('1');
   const [ativo, setAtivo] = useState(true);
   const [hasChanges, setHasChanges] = useState(false);
+  const [novoNivel, setNovoNivel] = useState<{
+    nome: string;
+    descricao: string;
+    valorMinimo: string;
+    aprovadores: string;
+  } | null>(null);
 
   useEffect(() => {
     if (config) {
@@ -207,10 +217,74 @@ export const ConfiguracaoAprovacaoCard = () => {
                   Configure sequências de aprovação para governança enterprise
                 </p>
               </div>
-              <Button variant="outline" size="sm" className="gap-2 border-dashed">
+              <Button
+                variant="outline"
+                size="sm"
+                className="gap-2 border-dashed"
+                onClick={() =>
+                  setNovoNivel({ nome: '', descricao: '', valorMinimo: '0', aprovadores: '1' })
+                }
+              >
                 <Plus className="h-4 w-4" /> Adicionar Etapa
               </Button>
             </div>
+
+            {novoNivel && (
+              <div className="grid gap-3 md:grid-cols-[2fr_2fr_1fr_1fr_auto_auto] items-end p-4 rounded-lg bg-muted/20 border border-dashed border-border/50">
+                <div className="space-y-1">
+                  <Label className="text-[10px] uppercase font-bold">Nome</Label>
+                  <Input
+                    value={novoNivel.nome}
+                    onChange={(e) => setNovoNivel({ ...novoNivel, nome: e.target.value })}
+                    placeholder="Diretoria"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <Label className="text-[10px] uppercase font-bold">Descrição</Label>
+                  <Input
+                    value={novoNivel.descricao}
+                    onChange={(e) => setNovoNivel({ ...novoNivel, descricao: e.target.value })}
+                  />
+                </div>
+                <div className="space-y-1">
+                  <Label className="text-[10px] uppercase font-bold">Valor mín.</Label>
+                  <Input
+                    type="number"
+                    value={novoNivel.valorMinimo}
+                    onChange={(e) => setNovoNivel({ ...novoNivel, valorMinimo: e.target.value })}
+                    min="0"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <Label className="text-[10px] uppercase font-bold">Aprovadores</Label>
+                  <Input
+                    type="number"
+                    value={novoNivel.aprovadores}
+                    onChange={(e) => setNovoNivel({ ...novoNivel, aprovadores: e.target.value })}
+                    min="1"
+                  />
+                </div>
+                <Button variant="ghost" onClick={() => setNovoNivel(null)}>
+                  Cancelar
+                </Button>
+                <Button
+                  disabled={!novoNivel.nome.trim() || criarNivelMutation.isPending}
+                  onClick={() =>
+                    criarNivelMutation.mutate(
+                      {
+                        nome: novoNivel.nome.trim(),
+                        descricao: novoNivel.descricao.trim(),
+                        valor_minimo: parseFloat(novoNivel.valorMinimo) || 0,
+                        aprovadores_obrigatorios: parseInt(novoNivel.aprovadores) || 1,
+                      },
+                      { onSuccess: () => setNovoNivel(null) }
+                    )
+                  }
+                >
+                  Adicionar
+                </Button>
+              </div>
+            )}
 
             <div className="space-y-3">
               {niveis && niveis.length > 0 ? (
@@ -245,6 +319,8 @@ export const ConfiguracaoAprovacaoCard = () => {
                         variant="ghost"
                         size="icon"
                         className="opacity-0 group-hover:opacity-100 transition-opacity text-destructive"
+                        disabled={excluirNivelMutation.isPending}
+                        onClick={() => excluirNivelMutation.mutate(nivel.id)}
                       >
                         <Trash2 className="h-4 w-4" />
                       </Button>
@@ -257,7 +333,14 @@ export const ConfiguracaoAprovacaoCard = () => {
                   <p className="text-sm text-muted-foreground">
                     Apenas aprovação global configurada.
                   </p>
-                  <Button variant="link" size="sm" className="mt-2 text-primary font-bold">
+                  <Button
+                    variant="link"
+                    size="sm"
+                    className="mt-2 text-primary font-bold"
+                    onClick={() =>
+                      setNovoNivel({ nome: '', descricao: '', valorMinimo: '0', aprovadores: '1' })
+                    }
+                  >
                     Configurar primeiro nível sequencial
                   </Button>
                 </div>
