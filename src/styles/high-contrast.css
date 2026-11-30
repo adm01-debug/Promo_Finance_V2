@@ -1,7 +1,9 @@
 @media (prefers-contrast: high) {
   :root {
-    --background: #000;
-    --foreground: #fff;
-    --border: #fff;
+    /* Variáveis consumidas via hsl(var(--x)) (ver tailwind.config.ts) -
+       precisam estar no formato "H S% L%", não hex. */
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+    --border: 0 0% 100%;
   }
 }
