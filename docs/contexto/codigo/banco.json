@@ -17385,6 +17385,7 @@
    "usada_em_edges": [
     "analise-preditiva",
     "asaas-proxy",
+    "asaas-webhook",
     "bitrix24-sync",
     "calcular-health-score-operacional",
     "copilot-global",

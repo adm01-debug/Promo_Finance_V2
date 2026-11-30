@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ef4bfc3a4e595823694cefe2e800eaca196daf41",
+  "sha": "0a261e2dbf3a042e317ce5ba31164853436a543b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-11-30 04:39 UTC",
+  "generated_at": "2026-11-30 09:58 UTC",
   "files_total": 4205,
   "code_files": 3781,
-  "code_lines": 544707
+  "code_lines": 544729
  },
  "version": "1.3.2",
- "facts_hash": "51c047977b50e982",
+ "facts_hash": "26eaa06dcc395bf6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -63621,6 +63621,7 @@
      "asaas_audit_trail",
      "asaas_payments",
      "asaas_transfers",
+     "contas_receber",
      "edge_function_logs",
      "integration_secrets",
      "user_empresas",
@@ -63633,6 +63634,7 @@
     "invokes": [],
     "doc": "",
     "errors": [
+     "baixa contas_receber: ${baixaErr.message}",
      "select asaas_payments: ${selErr.message}",
      "select asaas_transfers: ${selErr.message}",
      "update asaas_payments: ${updErr.message}",
@@ -72638,7 +72640,7 @@
   {
    "module": "supabase/functions",
    "files": 276,
-   "lines": 60705,
+   "lines": 60727,
    "tables": [
     "acoes_recomendadas",
     "alertas",
@@ -73810,6 +73812,7 @@
      "src/hooks/useCobrancas.ts",
      "src/hooks/useContasReceberLogic.ts",
      "supabase/functions/asaas-proxy/index.ts",
+     "supabase/functions/asaas-webhook/index.ts",
      "supabase/functions/bitrix24-sync/index.ts"
     ],
     "insert": [
@@ -75776,6 +75779,7 @@
    "asaas_payments": [
     "asaas_customer_id",
     "asaas_id",
+    "conta_receber_id",
     "created_at",
     "data_pagamento",
     "data_vencimento",
@@ -85194,6 +85198,10 @@
    {
     "file": "supabase/functions/asaas-proxy/index.ts",
     "msg": "Pagamento sem ID Asaas"
+   },
+   {
+    "file": "supabase/functions/asaas-webhook/index.ts",
+    "msg": "baixa contas_receber: ${baixaErr.message}"
    },
    {
     "file": "supabase/functions/asaas-webhook/index.ts",
@@ -117106,6 +117114,24 @@
     "file": "supabase/functions/asaas-proxy/index.ts",
     "field": "status",
     "value": "FAILED",
+    "kind": "filtra"
+   },
+   {
+    "file": "supabase/functions/asaas-webhook/index.ts",
+    "field": "status",
+    "value": "pago",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/asaas-webhook/index.ts",
+    "field": "status",
+    "value": "pago",
+    "kind": "filtra"
+   },
+   {
+    "file": "supabase/functions/asaas-webhook/index.ts",
+    "field": "status",
+    "value": "cancelado",
     "kind": "filtra"
    },
    {
@@ -162017,12 +162043,14 @@
       "escreve:src/hooks/useContasPagarLogic.ts",
       "escreve:src/hooks/useContasReceberLogic.ts",
       "escreve:supabase/functions/asaas-proxy/index.ts",
+      "escreve:supabase/functions/asaas-webhook/index.ts",
       "filtra:src/components/contas-receber/BaixaAutomaticaDialog.tsx",
       "filtra:src/components/contas-receber/VincularManualmenteDialog.tsx",
       "filtra:src/hooks/useBudget.ts",
       "filtra:src/hooks/useCobrancas.ts",
       "filtra:src/hooks/useInadimplenciaSegmentada.ts",
       "filtra:src/hooks/useRelatoriosData.ts",
+      "filtra:supabase/functions/asaas-webhook/index.ts",
       "filtra:supabase/functions/bitrix24-sync/index.ts",
       "filtra:supabase/functions/executar-relatorios/index.ts",
       "filtra:supabase/functions/gerar-alertas-tributarios/index.ts",
@@ -162267,6 +162295,7 @@
       "filtra:src/components/contas-receber/BaixaAutomaticaDialog.tsx",
       "filtra:src/components/contas-receber/VincularManualmenteDialog.tsx",
       "filtra:src/lib/contabilidade/fontes-contabeis.ts",
+      "filtra:supabase/functions/asaas-webhook/index.ts",
       "filtra:supabase/functions/gerar-sped-ecd/index.ts",
       "filtra:supabase/functions/gerar-sped-ecf/index.ts"
      ],
@@ -242882,7 +242911,7 @@
   },
   "supabase/functions/asaas-webhook/index.ts": {
    "path": "supabase/functions/asaas-webhook/index.ts",
-   "lines": 240,
+   "lines": 262,
    "exports": [
     "const handler"
    ],
@@ -242900,6 +242929,10 @@
      "op": "insert"
     },
     {
+     "table": "contas_receber",
+     "op": "update"
+    },
+    {
      "table": "asaas_transfers",
      "op": "select"
     },
@@ -242915,6 +242948,12 @@
    "table_cols": {
     "asaas_payments": [
      "asaas_id",
+     "conta_receber_id",
+     "id",
+     "status",
+     "valor"
+    ],
+    "contas_receber": [
      "id",
      "status"
     ],
@@ -242928,10 +242967,28 @@
     "ASAAS_WEBHOOK_TOKEN"
    ],
    "errors": [
+    "baixa contas_receber: ${baixaErr.message}",
     "select asaas_payments: ${selErr.message}",
     "select asaas_transfers: ${selErr.message}",
     "update asaas_payments: ${updErr.message}",
     "update asaas_transfers: ${updErr.message}"
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "pago",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "pago",
+     "kind": "filtra"
+    },
+    {
+     "field": "status",
+     "value": "cancelado",
+     "kind": "filtra"
+    }
    ],
    "rule_comments": [
     "Rate limit defensivo (defesa em profundidade — token continua sendo a defesa primária)."
@@ -258246,10 +258303,19 @@
   }
  },
  "git": {
-  "sha": "ef4bfc3a4e595823694cefe2e800eaca196daf41",
+  "sha": "0a261e2dbf3a042e317ce5ba31164853436a543b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "0a261e2",
+    "date": "2026-11-30",
+    "author": "adm01-debug",
+    "subject": "fix: webhook Asaas não dava baixa na conta a receber ao confirmar pagamento (#618)",
+    "files": [
+     "supabase/functions/asaas-webhook/index.ts"
+    ]
+   },
    {
     "sha": "ef4bfc3",
     "date": "2026-11-30",
@@ -258791,16 +258857,6 @@
      "src/hooks/__tests__/useAcordosParcelamento.criacao.test.tsx",
      "src/hooks/useAcordosParcelamento.ts"
     ]
-   },
-   {
-    "sha": "0a94bed",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "fix: neutraliza XSS e injeção de fórmula nos exports PDF/CSV (E-001/E-004) (#584)",
-    "files": [
-     "src/lib/__tests__/export-utils.seguranca.test.ts",
-     "src/lib/export-utils.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -258881,7 +258937,7 @@
     2
    ],
    [
-    "src/hooks/useBoletos.ts",
+    "supabase/functions/asaas-webhook/index.ts",
     1
    ]
   ]

@@ -419,7 +419,7 @@
    "nome": "asaas-webhook",
    "entrada": "supabase/functions/asaas-webhook/index.ts",
    "arquivos": 1,
-   "linhas": 239,
+   "linhas": 261,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -427,7 +427,8 @@
    "tabelas": [
     "asaas_audit_trail",
     "asaas_payments",
-    "asaas_transfers"
+    "asaas_transfers",
+    "contas_receber"
    ],
    "rpcs": [],
    "env": [
