@@ -5,10 +5,12 @@ CREATE OR REPLACE FUNCTION public.cleanup_log_tables()
  SET search_path TO 'public', 'pg_catalog'
 AS $function$
 DECLARE
-  v_start TIMESTAMPTZ := now();
-  v_result JSONB := '{}'::jsonb;
-  v_count BIGINT;
-  v_log_id UUID;
+  v_start   timestamptz := now();
+  v_result  jsonb := '{}'::jsonb;
+  v_log_id  uuid;
+  v_count   bigint;
+  v_rec     RECORD;
+  v_deleted bigint;
 BEGIN
   IF NOT pg_try_advisory_xact_lock(hashtext('cleanup_log_tables')) THEN
     RETURN jsonb_build_object('skipped', true, 'reason', 'lock_held');
@@ -35,62 +37,49 @@ BEGIN
   GET DIAGNOSTICS v_count = ROW_COUNT;
   v_result := v_result || jsonb_build_object('audit_logs', v_count);
 
-  DELETE FROM public.auth_logs WHERE created_at < now() - INTERVAL '90 days';
-  GET DIAGNOSTICS v_count = ROW_COUNT;
-  v_result := v_result || jsonb_build_object('auth_logs', v_count);
+  FOR v_rec IN
+    SELECT tabela, coluna, dias, filtro
+      FROM public.retencao_politicas
+     WHERE ativo IS TRUE AND dias IS NOT NULL
+     ORDER BY tabela
+  LOOP
+    IF to_regclass(v_rec.tabela) IS NULL THEN
+      CONTINUE;
+    END IF;
 
-  DELETE FROM public.frontend_error_logs WHERE created_at < now() - INTERVAL '30 days';
-  GET DIAGNOSTICS v_count = ROW_COUNT;
-  v_result := v_result || jsonb_build_object('frontend_error_logs', v_count);
+    BEGIN
+      v_deleted := public.purge_old_rows(
+        v_rec.tabela::regclass, v_rec.coluna, v_rec.dias, v_rec.filtro
+      );
+    EXCEPTION WHEN OTHERS THEN
+      v_result := v_result || jsonb_build_object(
+        'erro_' || split_part(v_rec.tabela, '.', 2), SQLERRM
+      );
+      CONTINUE;
+    END;
 
-  DELETE FROM public.frontend_performance_logs WHERE created_at < now() - INTERVAL '14 days';
-  GET DIAGNOSTICS v_count = ROW_COUNT;
-  v_result := v_result || jsonb_build_object('frontend_performance_logs', v_count);
-
-  DELETE FROM public.runtime_error_logs WHERE created_at < now() - INTERVAL '30 days';
-  GET DIAGNOSTICS v_count = ROW_COUNT;
-  v_result := v_result || jsonb_build_object('runtime_error_logs', v_count);
-
-  DELETE FROM public.query_telemetry WHERE created_at < now() - INTERVAL '30 days';
-  GET DIAGNOSTICS v_count = ROW_COUNT;
-  v_result := v_result || jsonb_build_object('query_telemetry', v_count);
-
-  DELETE FROM public.rate_limit_logs WHERE created_at < now() - INTERVAL '30 days';
-  GET DIAGNOSTICS v_count = ROW_COUNT;
-  v_result := v_result || jsonb_build_object('rate_limit_logs', v_count);
-
-  DELETE FROM public.webhooks_log
-    WHERE created_at < now() - INTERVAL '60 days'
-      AND status NOT IN ('dead','retrying');
-  GET DIAGNOSTICS v_count = ROW_COUNT;
-  v_result := v_result || jsonb_build_object('webhooks_log', v_count);
-
-  DELETE FROM public.sso_login_attempts WHERE created_at < now() - INTERVAL '90 days';
-  GET DIAGNOSTICS v_count = ROW_COUNT;
-  v_result := v_result || jsonb_build_object('sso_login_attempts', v_count);
-
-  DELETE FROM public.cron_job_logs WHERE created_at < now() - INTERVAL '30 days';
-  GET DIAGNOSTICS v_count = ROW_COUNT;
-  v_result := v_result || jsonb_build_object('cron_job_logs', v_count);
+    IF v_deleted > 0 THEN
+      v_result := v_result || jsonb_build_object(split_part(v_rec.tabela, '.', 2), v_deleted);
+    END IF;
+  END LOOP;
 
   v_result := v_result || jsonb_build_object(
-    'duration_ms', EXTRACT(MILLISECONDS FROM (now() - v_start))::integer,
+    'politicas_aplicadas', (SELECT count(*) FROM public.retencao_politicas WHERE ativo AND dias IS NOT NULL),
+    'duration_ms', (EXTRACT(EPOCH FROM (now() - v_start)) * 1000)::integer,
     'success', true
   );
 
   UPDATE public.cron_job_logs
      SET completed_at = now(),
-         duration_ms = (v_result->>'duration_ms')::integer,
-         result = v_result,
-         success = true
+         duration_ms  = (v_result->>'duration_ms')::integer,
+         result       = v_result,
+         success      = true
    WHERE id = v_log_id;
 
   RETURN v_result;
 EXCEPTION WHEN OTHERS THEN
   UPDATE public.cron_job_logs
-     SET completed_at = now(),
-         success = false,
-         error_message = SQLERRM
+     SET completed_at = now(), success = false, error_message = SQLERRM
    WHERE id = v_log_id;
   RAISE;
 END;

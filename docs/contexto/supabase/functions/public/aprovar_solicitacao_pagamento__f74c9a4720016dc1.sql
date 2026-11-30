@@ -7,6 +7,7 @@ DECLARE
   v_uid uuid := auth.uid();
   v_conta_pagar_id uuid;
   v_empresa_id uuid;
+  v_solicitante_id uuid;
   v_fornecedor text;
   v_linhas integer;
   v_assinaturas integer;
@@ -20,8 +21,8 @@ BEGIN
   -- segunda transação só enxerga a linha depois do commit da primeira, já fora
   -- do filtro `status = 'pendente'` (ou já com o quorum atingido no status
   -- 'aprovado').
-  SELECT s.conta_pagar_id, cp.empresa_id
-    INTO v_conta_pagar_id, v_empresa_id
+  SELECT s.conta_pagar_id, cp.empresa_id, s.user_id
+    INTO v_conta_pagar_id, v_empresa_id, v_solicitante_id
   FROM public.solicitacoes_aprovacao s
   LEFT JOIN public.contas_pagar cp ON cp.id = s.conta_pagar_id
   WHERE s.id = p_solicitacao_id
@@ -34,6 +35,12 @@ BEGIN
 
   IF v_conta_pagar_id IS NULL THEN
     RAISE EXCEPTION 'solicitacao_sem_conta_pagar' USING ERRCODE = '22023';
+  END IF;
+
+  -- Segregação de função: quem solicitou nunca pode contar como aprovador da
+  -- própria solicitação, nenhuma faixa de alçada admite exceção.
+  IF v_uid = v_solicitante_id THEN
+    RAISE EXCEPTION 'autoaprovacao_nao_permitida' USING ERRCODE = '42501';
   END IF;
 
   -- Quorum = aprovadores_obrigatorios da menor faixa ativa da empresa

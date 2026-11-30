@@ -69334,12 +69334,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": "Registra assinatura e aprova a solicitação apenas ao atingir o quorum configurado (achado #6). Quorum = 1 mantém o comportamento anterior. SECURITY INVOKER + RLS: o isolamento continua nas policies. Liga app.aprovacao_rpc só no UPDATE de contas_pagar.aprovado_por, único caminho aceito pelo gatilho trg_contas_pagar_alcada_aprovacao.",
+        "comment": "Registra assinatura de aprovação e, ao atingir o quorum da alçada, aprova de fato (libera o gatilho private.contas_pagar_alcada_aprovacao via app.aprovacao_rpc). SECURITY INVOKER: roda com RLS do chamador em solicitacoes_aprovacao/contas_pagar. Bloqueia explicitamente quem solicitou (autoaprovacao_nao_permitida, 42501) — a assinatura do próprio solicitante nunca é registrada.",
         "config": [
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "b5d2aef3b85c3fdc",
+        "definition_sha": "a94d31f540b641c3",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -69373,9 +69373,13 @@
             {
               "file": "supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql",
               "hits": 7
+            },
+            {
+              "file": "supabase/migrations/20261130130000_retencao_5_anos_audit_logs_financeiro.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [
@@ -70343,9 +70347,13 @@
             {
               "file": "supabase/migrations/20260825130000_fixes_phd_validation.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261130130000_retencao_5_anos_audit_logs_financeiro.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 7,
           "cron": [
             "31:daily-log-retention"
           ],
@@ -70353,12 +70361,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": "Retenção diária dos logs: audit_logs fica 5 anos para as 6 tabelas financeiras (contas_pagar, contas_receber, transacoes_bancarias, contas_bancarias, boletos, lancamentos_contabeis — guarda fiscal/contábil, decisão do dono em 2026-11-30) e 180 dias para o resto (ex.: user_roles, permissions); demais tabelas de log com seus prazos originais (auth_logs 90d, webhooks_log 60d, frontend/runtime/query/rate_limit 14-30d, cron_job_logs 30d).",
+        "comment": "Retenção diária (cron daily-log-retention): audit_logs tratada à parte (5 anos para contas_pagar/contas_receber/transacoes_bancarias/contas_bancarias/boletos/lancamentos_contabeis, 180d pro resto — retencao_politicas não suporta 2 TTLs por tabela). Todas as outras tabelas (58 políticas ativas em 2026-11-30, incluindo ~50 antes sem nenhuma purga) via loop data-driven sobre public.retencao_politicas + public.purge_old_rows() (Gate #35). maintain_monthly_partitions() já roda em cron próprio (maintain-monthly-partitions, mensal) — não duplicado aqui.",
         "config": [
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "410cd05ac15a2f62",
+        "definition_sha": "661c8c5efd1d0322",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -77100,7 +77108,9 @@
           ],
           "code_total_files": 6,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.cleanup_log_tables"
+          ],
           "triggers": [],
           "views": []
         },
@@ -77155,7 +77165,9 @@
           ],
           "code_total_files": 6,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.cleanup_log_tables"
+          ],
           "triggers": [],
           "views": []
         },
@@ -78854,6 +78866,36 @@
         "security_definer": true,
         "strict": false,
         "volatility": "volatile"
+      },
+      {
+        "args": "p_entidade_id uuid, p_entidade_tipo text, p_conta_pagar_id uuid",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Resolve o empresa_id de uma solicitacoes_aprovacao via entidade_id (ou conta_pagar_id legado) contra contas_pagar/contas_receber. DEFINER porque authenticated comum não vê linhas de outra empresa nessas tabelas; usado só para RLS de visibilidade/aprovação, não para liberar dados.",
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "b7a31a440c58516c",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "solicitacao_aprovacao_empresa_id",
+        "owner": "postgres",
+        "returns": "uuid",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
       },
       {
         "args": "",
@@ -95559,6 +95601,30 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.solicitacoes_aprovacao.solicitacoes_aprovacao_delete",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.solicitacoes_aprovacao.solicitacoes_aprovacao_insert",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.solicitacoes_aprovacao.solicitacoes_aprovacao_select",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.solicitacoes_aprovacao.solicitacoes_aprovacao_update",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.split_payment_transacoes.Admin pode deletar split_payment_transacoes",
         "severity": "BAIXA"
       },
@@ -101930,6 +101996,12 @@
         "statements": 1,
         "statements_sha": "2ed007021d0e2b65",
         "version": "20261130130000"
+      },
+      {
+        "name": "liga_cleanup_log_tables_no_gate_35",
+        "statements": 1,
+        "statements_sha": "11015b37de886106",
+        "version": "20261130140000"
       }
     ],
     "policies": [
@@ -107971,16 +108043,52 @@
         "with_check": null
       },
       {
-        "cmd": "ALL",
-        "name": "Owner manage aprovacoes",
+        "cmd": "DELETE",
+        "name": "solicitacoes_aprovacao_delete",
         "permissive": "PERMISSIVE",
         "roles": [
           "authenticated"
         ],
         "schema": "public",
         "table": "solicitacoes_aprovacao",
-        "using": "(( SELECT auth.uid() AS uid) = user_id)",
-        "with_check": "(( SELECT auth.uid() AS uid) = user_id)"
+        "using": "((user_id = auth.uid()) AND (status = 'pendente'::text))",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "solicitacoes_aprovacao_insert",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "solicitacoes_aprovacao",
+        "using": null,
+        "with_check": "(user_id = auth.uid())"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "solicitacoes_aprovacao_select",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "solicitacoes_aprovacao",
+        "using": "((user_id = auth.uid()) OR (has_role(auth.uid(), 'admin'::app_role) AND ((solicitacao_aprovacao_empresa_id(entidade_id, entidade_tipo, conta_pagar_id) IS NULL) OR empresa_acessivel(solicitacao_aprovacao_empresa_id(entidade_id, entidade_tipo, conta_pagar_id)))) OR (has_role(auth.uid(), 'financeiro'::app_role) AND empresa_acessivel(solicitacao_aprovacao_empresa_id(entidade_id, entidade_tipo, conta_pagar_id))))",
+        "with_check": null
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "solicitacoes_aprovacao_update",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "solicitacoes_aprovacao",
+        "using": "((user_id = auth.uid()) OR (has_role(auth.uid(), 'admin'::app_role) AND ((solicitacao_aprovacao_empresa_id(entidade_id, entidade_tipo, conta_pagar_id) IS NULL) OR empresa_acessivel(solicitacao_aprovacao_empresa_id(entidade_id, entidade_tipo, conta_pagar_id)))) OR (has_role(auth.uid(), 'financeiro'::app_role) AND empresa_acessivel(solicitacao_aprovacao_empresa_id(entidade_id, entidade_tipo, conta_pagar_id))))",
+        "with_check": "(((user_id = auth.uid()) AND (status <> 'aprovado'::text) AND (aprovado_por IS NULL)) OR ((user_id <> auth.uid()) AND ((has_role(auth.uid(), 'admin'::app_role) AND ((solicitacao_aprovacao_empresa_id(entidade_id, entidade_tipo, conta_pagar_id) IS NULL) OR empresa_acessivel(solicitacao_aprovacao_empresa_id(entidade_id, entidade_tipo, conta_pagar_id)))) OR (has_role(auth.uid(), 'financeiro'::app_role) AND empresa_acessivel(solicitacao_aprovacao_empresa_id(entidade_id, entidade_tipo, conta_pagar_id))))))"
       },
       {
         "cmd": "ALL",

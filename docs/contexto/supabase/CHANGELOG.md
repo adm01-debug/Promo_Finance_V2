@@ -2,6 +2,15 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-11-30 18:21 UTC
+
+- **functions** adicionado (1): `public.solicitacao_aprovacao_empresa_id(p_entidade_id uuid, p_entidade_tipo text, p_conta_pagar_id uuid)`
+- **functions** alterado (5): `public.aprovar_solicitacao_pagamento(p_solicitacao_id uuid)`, `public.audit_trigger_generic()`, `public.cleanup_log_tables()`, `public.purge_old_rows(p_table regclass, p_column text, p_days integer, p_where text, p_batch integer, p_max_batches integer)`, `public.purge_old_rows(p_table text, p_column text, p_days integer)`
+- **lints** adicionado (4): `policy_auth_fn_not_wrapped:public.solicitacoes_aprovacao.solicitacoes_aprovacao_delete`, `policy_auth_fn_not_wrapped:public.solicitacoes_aprovacao.solicitacoes_aprovacao_insert`, `policy_auth_fn_not_wrapped:public.solicitacoes_aprovacao.solicitacoes_aprovacao_select`, `policy_auth_fn_not_wrapped:public.solicitacoes_aprovacao.solicitacoes_aprovacao_update`
+- **migrations** adicionado (1): `20261130140000_liga_cleanup_log_tables_no_gate_35`
+- **policies (RLS)** adicionado (4): `public.solicitacoes_aprovacao.solicitacoes_aprovacao_delete`, `public.solicitacoes_aprovacao.solicitacoes_aprovacao_insert`, `public.solicitacoes_aprovacao.solicitacoes_aprovacao_select`, `public.solicitacoes_aprovacao.solicitacoes_aprovacao_update`
+- **policies (RLS)** removido (1): `public.solicitacoes_aprovacao.Owner manage aprovacoes`
+
 ## 2026-11-30 13:18 UTC
 
 - **functions** alterado (14): `public.audit_trigger_generic()`, `public.check_catalogos_tributarios_invariants()`, `public.check_integrity_invariants()`, `public.check_nfe_xml_path_invariants()`, `public.cleanup_log_tables()`, `public.close_stale_integrity_alerts()`, `public.close_stale_integrity_alerts(p_hour timestamp with time zone, p_domains text[], p_grace interval)`, `public.escalate_stale_integrity_alerts()`, `public.escalate_stale_integrity_alerts(p_age interval)`, `public.has_role(_user_id uuid, _role app_role)`, `public.resolve_integrity_alert(p_alert_id uuid)`, `public.resolve_integrity_alert(p_alert_id uuid, p_resolution text)`, `public.run_integrity_cycle()`, `public.sefaz_run_observability_checks()`

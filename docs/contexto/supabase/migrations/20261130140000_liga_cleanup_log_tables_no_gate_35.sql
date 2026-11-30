@@ -1,0 +1,6 @@
+-- Liga cleanup_log_tables() na governança data-driven do Gate #35
+-- (public.retencao_politicas + public.purge_old_rows), já construída em
+-- produção mas nunca consultada pela função. audit_logs isenta do loop
+-- genérico (tratada à parte, 5 anos financeiro / 180d resto). Aplicado
+-- manualmente via MCP. Arquivo completo em
+-- supabase/migrations/20261130140000_liga_cleanup_log_tables_no_gate_35.sql

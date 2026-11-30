@@ -8,7 +8,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 1 |
+| policies | 4 |
 | realtime (publication) | sim |
 | replica identity | default |
 | vem de extensão | não |
@@ -62,15 +62,45 @@
 
 ## Policies (RLS)
 
-### `Owner manage aprovacoes`
+### `solicitacoes_aprovacao_delete`
 
 | campo | valor |
 |---|---|
-| comando | ALL |
+| comando | DELETE |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(( SELECT auth.uid() AS uid) = user_id)` |
-| WITH CHECK | `(( SELECT auth.uid() AS uid) = user_id)` |
+| USING | `((user_id = auth.uid()) AND (status = 'pendente'::text))` |
+| WITH CHECK |  |
+
+### `solicitacoes_aprovacao_insert`
+
+| campo | valor |
+|---|---|
+| comando | INSERT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING |  |
+| WITH CHECK | `(user_id = auth.uid())` |
+
+### `solicitacoes_aprovacao_select`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `((user_id = auth.uid()) OR (has_role(auth.uid(), 'admin'::app_role) AND ((solicitacao_aprovacao_empresa_id(entidade_id, entidade_tipo, conta_pagar_id) IS NULL) OR empresa_acessivel(solicitacao_aprovacao_empresa_id(entidade_id, entidade_tipo, conta_pagar_id)))) OR (has_role(auth.uid(), 'financeiro'::app_role) AND empresa_acessivel(solicitacao_aprovacao_empresa_id(entidade_id, entidade_tipo, conta_pagar_id))))` |
+| WITH CHECK |  |
+
+### `solicitacoes_aprovacao_update`
+
+| campo | valor |
+|---|---|
+| comando | UPDATE |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `((user_id = auth.uid()) OR (has_role(auth.uid(), 'admin'::app_role) AND ((solicitacao_aprovacao_empresa_id(entidade_id, entidade_tipo, conta_pagar_id) IS NULL) OR empresa_acessivel(solicitacao_aprovacao_empresa_id(entidade_id, entidade_tipo, conta_pagar_id)))) OR (has_role(auth.uid(), 'financeiro'::app_role) AND empresa_acessivel(solicitacao_aprovacao_empresa_id(entidade_id, entidade_tipo, conta_pagar_id))))` |
+| WITH CHECK | `(((user_id = auth.uid()) AND (status <> 'aprovado'::text) AND (aprovado_por IS NULL)) OR ((user_id <> auth.uid()) AND ((has_role(auth.uid(), 'admin'::app_role) AND ((solicitacao_aprovacao_empresa_id(entidade_id, entidade_tipo, conta_pagar_id) IS NULL) OR empresa_acessivel(solicitacao_aprovacao_empresa_id(entidade_id, entidade_tipo, conta_pagar_id)))) OR (has_role(auth.uid(), 'financeiro'::app_role) AND empresa_acessivel(solicitacao_aprovacao_empresa_id(entidade_id, entidade_tipo, conta_pagar_id))))))` |
 
 
 ## Triggers
