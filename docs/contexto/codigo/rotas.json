@@ -3426,7 +3426,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 36
+   "arquivos_puxados": 37
   },
   {
    "protegida": true,
@@ -3789,6 +3789,7 @@
     "regua_cobranca",
     "security_settings",
     "templates_cobranca",
+    "transacoes_bancarias",
     "user_empresas",
     "user_onboarding_progress",
     "user_preferences",
@@ -4356,6 +4357,7 @@
     "plano_contas",
     "regras_conciliacao",
     "regras_roteamento_financeiro",
+    "transacoes_bancarias",
     "transferencias",
     "vw_contas_pagar_painel",
     "vw_contas_receber_painel"
@@ -4898,12 +4900,14 @@
    "hooks": [
     "useAceitarConvite",
     "useAtualizarMembro",
+    "useAtualizarOrganizacao",
     "useAuth",
     "useContext",
     "useConvitesOrganizacao",
     "useCriarConvite",
     "useCriarOrganizacao",
     "useEffect",
+    "useExcluirOrganizacao",
     "useMembrosOrganizacao",
     "useMotionValue",
     "useMutation",
@@ -4919,10 +4923,12 @@
    "hooks_locais": [
     "useAceitarConvite",
     "useAtualizarMembro",
+    "useAtualizarOrganizacao",
     "useAuth",
     "useConvitesOrganizacao",
     "useCriarConvite",
     "useCriarOrganizacao",
+    "useExcluirOrganizacao",
     "useMembrosOrganizacao",
     "useOrganizacoes",
     "useRevogarConvite"
@@ -6627,6 +6633,7 @@
    "hooks": [
     "useAceitarConvite",
     "useAtualizarMembro",
+    "useAtualizarOrganizacao",
     "useAuth",
     "useContext",
     "useConvitesOrganizacao",
@@ -6635,6 +6642,7 @@
     "useDefinirEmpresaPadrao",
     "useEffect",
     "useEmpresaScope",
+    "useExcluirOrganizacao",
     "useMembrosOrganizacao",
     "useMemo",
     "useMotionValue",
@@ -6651,12 +6659,14 @@
    "hooks_locais": [
     "useAceitarConvite",
     "useAtualizarMembro",
+    "useAtualizarOrganizacao",
     "useAuth",
     "useConvitesOrganizacao",
     "useCriarConvite",
     "useCriarOrganizacao",
     "useDefinirEmpresaPadrao",
     "useEmpresaScope",
+    "useExcluirOrganizacao",
     "useMembrosOrganizacao",
     "useOrganizacoes",
     "useRevogarConvite",
@@ -6686,7 +6696,7 @@
     "RESPONSAVEL",
     "alert"
    ],
-   "arquivos_puxados": 41
+   "arquivos_puxados": 42
   },
   {
    "protegida": true,

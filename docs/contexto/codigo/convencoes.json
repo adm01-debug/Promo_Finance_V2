@@ -6,7 +6,7 @@
    "src/pages (128)"
   ],
   "componentes": [
-   "src/components (774)",
+   "src/components (775)",
    "src/pages (209)",
    "src/hooks (2)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 34,
  "extensao_componentes": [
-  ".tsx (988)"
+  ".tsx (989)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: Benchmarking Setorial não deixa indicador fabricado distorcer o Score Geral (#614)",
    "fix: 3 achados da varredura — boleto Asaas, SMS fake e contagens desatualizadas (#613)",
    "chore: corrige contagem defasada de Edge Functions e stack (AGENTS.md/sistema.md/catálogo) (#612)",
    "docs: reverifica auditoria de 20/11 contra 101 commits e audita planos novos (#611)",
-   "fix: alçada de aprovação de pagamento garantida no banco (contas_pagar) (#610)",
-   "infra: admin-ops checa e aplica disable_signup no Auth do projeto (#607)"
+   "fix: alçada de aprovação de pagamento garantida no banco (contas_pagar) (#610)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1094,
+ "migrations": 1095,
  "seeds": [],
  "avisos": [
   "204 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -34648,6 +34648,12 @@
      "tipo": "permissive"
     },
     {
+     "nome": "pedidos_compra_financeiro_update",
+     "comando": "update",
+     "para": "public",
+     "tipo": "permissive"
+    },
+    {
      "nome": "Users can create their own purchase orders",
      "comando": "insert",
      "para": "public",
@@ -34717,7 +34723,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 2,
+   "usada_no_front": 3,
    "usada_em_edges": [],
    "triggers": [
     "update_pedidos_compra_updated_at"
@@ -46105,7 +46111,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 13,
+   "usada_no_front": 14,
    "usada_em_edges": [
     "analise-preditiva",
     "calcular-health-score-operacional",

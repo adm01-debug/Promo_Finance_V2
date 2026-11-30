@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2051,
- "arestas": 8628,
+ "nos": 2052,
+ "arestas": 8636,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 530
+   "importado_por": 531
   },
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -14,11 +14,11 @@
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 454
+   "importado_por": 455
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 322
+   "importado_por": 323
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -26,7 +26,7 @@
   },
   {
    "arquivo": "src/lib/formatters.ts",
-   "importado_por": 304
+   "importado_por": 305
   },
   {
    "arquivo": "src/components/ui/input.tsx",
@@ -42,7 +42,7 @@
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 141
+   "importado_por": 142
   },
   {
    "arquivo": "src/components/ui/table.tsx",
@@ -130,7 +130,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "importado_por": 39
+   "importado_por": 40
   },
   {
    "arquivo": "supabase/functions/_shared/zod.ts",
@@ -279,7 +279,7 @@
   {
    "modulo": "lib",
    "depende_de": 13,
-   "importado_por": 85
+   "importado_por": 86
   },
   {
    "modulo": "hooks",

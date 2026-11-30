@@ -1930,6 +1930,14 @@
    "src/components/compliance/verificar-integridade/manifest-utils.ts",
    "src/components/compliance/verificar-integridade/types.ts"
   ],
+  "src/components/compras/PedidoCompraDetailDialog.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/integrations/supabase/client.ts",
+   "src/integrations/supabase/types.ts",
+   "src/lib/formatters.ts"
+  ],
   "src/components/compras/PedidoCompraForm.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
@@ -8864,6 +8872,7 @@
    "src/lib/utils.ts"
   ],
   "src/pages/Compras.tsx": [
+   "src/components/compras/PedidoCompraDetailDialog.tsx",
    "src/components/compras/PedidoCompraForm.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -10047,6 +10056,7 @@
   ],
   "src/pages/organizacoes/Organizacoes.tsx": [
    "src/components/layout/PageHeader.tsx",
+   "src/components/ui/alert-dialog.tsx",
    "src/components/ui/alert.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",

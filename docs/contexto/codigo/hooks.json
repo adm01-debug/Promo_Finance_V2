@@ -5089,14 +5089,16 @@
    "hooks_exportados": [
     "useAceitarConvite",
     "useAtualizarMembro",
+    "useAtualizarOrganizacao",
     "useConvitesOrganizacao",
     "useCriarConvite",
     "useCriarOrganizacao",
+    "useExcluirOrganizacao",
     "useMembrosOrganizacao",
     "useOrganizacoes",
     "useRevogarConvite"
    ],
-   "linhas": 303,
+   "linhas": 341,
    "dominio": "hooks",
    "tabelas": [
     "convites",

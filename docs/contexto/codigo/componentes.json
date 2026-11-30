@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 988,
+ "total": 989,
  "orfaos": 29,
  "nomes_duplicados": {
   "Accordion": [
@@ -1419,7 +1419,7 @@
     "BenchmarkingSetorial"
    ],
    "export_default": null,
-   "linhas": 310,
+   "linhas": 324,
    "dominio": "components/analytics",
    "hooks_locais": [],
    "tabelas": [
@@ -3486,6 +3486,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/compras/PedidoCompraDetailDialog.tsx",
+   "exports": [
+    "PedidoCompraDetailDialog"
+   ],
+   "export_default": null,
+   "linhas": 190,
+   "dominio": "components/compras",
+   "hooks_locais": [],
+   "tabelas": [
+    "pedidos_compra"
+   ],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/compras/PedidoCompraForm.tsx",
    "exports": [
     "PedidoCompraForm"
@@ -3876,13 +3892,14 @@
     "RegrasConciliacaoPanel"
    ],
    "export_default": null,
-   "linhas": 405,
+   "linhas": 409,
    "dominio": "components/conciliacao",
    "hooks_locais": [
     "useAuth"
    ],
    "tabelas": [
-    "regras_conciliacao"
+    "regras_conciliacao",
+    "transacoes_bancarias"
    ],
    "edges": [],
    "usado_por": 3,
@@ -11052,7 +11069,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 15,
+   "usado_por": 16,
    "orfao": false
   },
   {
@@ -11106,7 +11123,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 453,
+   "usado_por": 454,
    "orfao": false
   },
   {
@@ -11155,7 +11172,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 528,
+   "usado_por": 529,
    "orfao": false
   },
   {
@@ -11392,7 +11409,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 141,
+   "usado_por": 142,
    "orfao": false
   },
   {
@@ -13435,7 +13452,7 @@
     "Compras"
    ],
    "export_default": "Compras",
-   "linhas": 306,
+   "linhas": 325,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [
@@ -14428,14 +14445,16 @@
     "Organizacoes"
    ],
    "export_default": "Organizacoes",
-   "linhas": 275,
+   "linhas": 387,
    "dominio": "pages/organizacoes",
    "hooks_locais": [
     "useAtualizarMembro",
+    "useAtualizarOrganizacao",
     "useAuth",
     "useConvitesOrganizacao",
     "useCriarConvite",
     "useCriarOrganizacao",
+    "useExcluirOrganizacao",
     "useMembrosOrganizacao",
     "useOrganizacoes",
     "useRevogarConvite"

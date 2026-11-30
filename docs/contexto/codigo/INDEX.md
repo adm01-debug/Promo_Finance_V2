@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `feec139a13610bf05a45c95e9cd508dd0af4bf10` (2026-11-29T23:17:41-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4ba6c6a7ae9b84c2106628b7bfe4c4a762493db3` (2026-11-29T23:52:37-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2485), SQL (1168), Markdown (233), JavaScript (77), Python (46), JSON (45), Shell (29), YAML (26)
+- linguagens: TypeScript (2486), SQL (1169), Markdown (233), JavaScript (77), Python (46), JSON (45), Shell (29), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,19 +34,19 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4160 |
-| arquivos_codigo | 2606 |
-| linhas_codigo | 469622 |
+| arquivos_total | 4162 |
+| arquivos_codigo | 2607 |
+| linhas_codigo | 469999 |
 | rotas | 131 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
 | itens_menu | 120 |
 | modulos | 129 |
-| componentes | 988 |
+| componentes | 989 |
 | hooks | 280 |
 | edge_functions | 114 |
 | tabelas | 321 |
-| migrations | 1094 |
+| migrations | 1095 |
 | cron_jobs | 30 |
 | testes | 563 |
 | workflows | 20 |
@@ -55,7 +55,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Onde ficam as coisas
 - telas: src/pages (128)
-- componentes: src/components (774), src/pages (209), src/hooks (2)
+- componentes: src/components (775), src/pages (209), src/hooks (2)
 - hooks: src/hooks (244), src/components (27), src/pages (5)
 - servicos_logica: src/lib (281), scripts/graphify (7), src/integrations (3)
 - testes: co-localizado (__tests__) (352), outro (118), co-localizado (*.test) (50)
@@ -86,7 +86,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/conciliacao | 0 | 0 | 30 | 36 | 3 | 32 |
 | components/configuracoes | 0 | 0 | 9 | 6 | 2 | 10 |
 | components/contabilidade | 0 | 0 | 106 | 45 | 5 | 31 |
-| components/contas-bancarias | 0 | 0 | 6 | 25 | 1 | 19 |
+| components/contas-bancarias | 0 | 0 | 6 | 25 | 1 | 20 |
 | components/contas-pagar | 0 | 0 | 19 | 33 | 4 | 21 |
 | components/contas-receber | 0 | 0 | 37 | 32 | 3 | 26 |
 | components/dashboard | 0 | 0 | 26 | 95 | 9 | 44 |
@@ -107,7 +107,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/tesouraria | 0 | 0 | 5 | 16 | 1 | 14 |
 | components/tributario | 0 | 0 | 55 | 36 | 13 | 33 |
 | components/ui | 0 | 0 | 91 | 17 | 0 | 3 |
-| hooks | 0 | 0 | 234 | 448 | 59 | 187 |
+| hooks | 0 | 0 | 234 | 450 | 59 | 187 |
 | hooks/bling | 0 | 0 | 11 | 39 | 2 | 9 |
 | hooks/financial | 0 | 0 | 10 | 18 | 1 | 13 |
 | lib | 0 | 0 | 69 | 10 | 3 | 9 |
@@ -128,9 +128,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | pages/clientes | 3 | 3 | 6 | 26 | 1 | 16 |
 | pages/configuracoes | 1 | 4 | 14 | 5 | 0 | 7 |
 | pages/dev | 0 | 1 | 1 | 1 | 0 | 0 |
-| pages/organizacoes | 1 | 2 | 3 | 12 | 2 | 8 |
+| pages/organizacoes | 1 | 2 | 3 | 14 | 2 | 8 |
 | pages/tributario | 33 | 41 | 85 | 80 | 21 | 51 |
-| routes | 0 | 0 | 17 | 466 | 65 | 207 |
+| routes | 0 | 0 | 17 | 468 | 65 | 207 |
 | types/reforma-tributaria | 0 | 0 | 13 | 0 | 0 | 0 |
 
 ## Rotas (url → arquivo)
@@ -479,13 +479,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Hotspots (arquivos mais alterados, 90 dias)
 - package.json (22)
 - bun.lock (21)
-- scripts/integrity/baseline/schema-counts.json (11)
+- scripts/integrity/baseline/schema-counts.json (12)
+- scripts/integrity/baseline/expected-policies.json (10)
 - src/integrations/supabase/types.ts (10)
 - .github/workflows/ci.yml (9)
 - docs/receitafederal/PLANO_100_ETAPAS_RT_RFB.md (9)
 - docs/receitafederal/PLANO_CONFORMIDADE_RT_RECEITAFEDERAL_100_ETAPAS.md (9)
 - scripts/automation.config.json (9)
-- scripts/integrity/baseline/expected-policies.json (9)
 - .github/workflows/prod-migrate.yml (7)
 - env.manifest.json (7)
 - src/hooks/useImportacaoXMLNFe.ts (7)
@@ -652,6 +652,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-29 `4ba6c6a` fix: Benchmarking Setorial não deixa indicador fabricado distorcer o Score Geral (#614)
 - 2026-11-29 `feec139` fix: 3 achados da varredura — boleto Asaas, SMS fake e contagens desatualizadas (#613)
 - 2026-11-29 `bbec774` chore: corrige contagem defasada de Edge Functions e stack (AGENTS.md/sistema.md/catálogo) (#612)
 - 2026-11-29 `4373f63` docs: reverifica auditoria de 20/11 contra 101 commits e audita planos novos (#611)
@@ -666,7 +667,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-28 `15d0123` feat: cobre as 9 rotas do E-030 no E2E de RBAC (#598)
 - 2026-11-28 `c96f016` feat: matriz de contrato E-165 gerada por biseccao sobre os schemas (#600)
 - 2026-11-29 `5d849cd` fix: anti-replay temporal nos webhooks (timestamp + nonce) e equals timing-safe (#599)
-- 2026-11-28 `60d74bd` feat: exige desafio MFA aal2 antes de liberar rotas protegidas (#596)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

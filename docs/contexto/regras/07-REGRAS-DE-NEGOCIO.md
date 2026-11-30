@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `feec139a13` · branch `main` · 2026-11-30 02:18 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4ba6c6a7ae` · branch `main` · 2026-11-30 02:53 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `solicitacoes_lgpd` | lgpd_owner_insert | INSERT | authenticated | permissive |  | `((user_id = ( SELECT auth.uid() AS uid)) AND ((empresa_id IS NULL) OR public.empresa_acessivel(empresa_id)))` |
 | `solicitacoes_lgpd` | lgpd_scoped_select | SELECT | authenticated | permissive | `((user_id = ( SELECT auth.uid() AS uid)) OR (public.has_role(( SELECT auth.uid() AS uid), 'admin'::public.app_role) AND (empresa_id IS NOT NULL) AND public.empresa_membro_ativo(empresa_id)))` |  |
 | `solicitacoes_lgpd` | lgpd_scoped_update | UPDATE | authenticated | permissive | `(public.has_role(( SELECT auth.uid() AS uid), 'admin'::public.app_role) AND (empresa_id IS NOT NULL) AND public.empresa_membro_ativo(empresa_id))` | `(public.has_role(( SELECT auth.uid() AS uid), 'admin'::public.app_role) AND (empresa_id IS NOT NULL) AND public.empresa_membro_ativo(empresa_id))` |
-| … +531 linhas — lista completa em `context.json` | | | | | | |
+| … +532 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -1364,7 +1364,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `all` | compara, escreve | `src/hooks/financial/useContasPagar.ts`<br>`src/hooks/financial/useContasReceber.ts`<br>`src/pages/Clientes.tsx`<br>`src/pages/Fornecedores.tsx` |
 | `status` | `analyzing` | compara, escreve | `src/components/comprovantes/ComprovanteOCR.tsx`<br>`src/components/expert/DocumentAnalyzer.tsx` |
 | `status` | `aprovada` | compara | `src/components/contas-pagar/ContaPagarRowAprovacaoBadge.tsx` |
-| `status` | `aprovado` | compara, escreve, filtra | `src/components/aprovacoes/HistoricoAprovacoes.tsx`<br>`src/components/aprovacoes/PasswordResetApprovals.tsx`<br>`src/components/clientes/AnaliseCreditoPanel.tsx`<br>`src/components/contas-pagar/RegistrarPagamentoDialog.tsx`<br>`src/hooks/useConformidadeFiscal.ts`<br>… +6 |
+| `status` | `aprovado` | compara, escreve, filtra | `src/components/aprovacoes/HistoricoAprovacoes.tsx`<br>`src/components/aprovacoes/PasswordResetApprovals.tsx`<br>`src/components/clientes/AnaliseCreditoPanel.tsx`<br>`src/components/compras/PedidoCompraDetailDialog.tsx`<br>`src/components/contas-pagar/RegistrarPagamentoDialog.tsx`<br>… +7 |
 | `status` | `assinado` | compara | `src/components/documentos/AssinaturaDigital.tsx` |
 | `status` | `atencao` | compara | `src/lib/tributario/catalogos/saude.ts`<br>`src/pages/OrcamentoEvento.tsx`<br>`supabase/functions/verificar-conformidade-fiscal/index.ts` |
 | `status` | `atendida` | compara, escreve | `src/pages/CentroPrivacidadeLGPD.tsx`<br>`supabase/functions/processar-solicitacao-lgpd/escrita.ts` |
@@ -1452,7 +1452,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `parcial` | compara | `src/components/clientes/ClienteDetailDialog.tsx`<br>`src/components/cobranca/previsao/risco.ts`<br>`src/components/contas-pagar/ContasPagarTableRow.tsx`<br>`src/components/fornecedores/FornecedorDetailDialog.tsx`<br>`src/lib/transaction-matcher/converters.ts` |
 | `status` | `partial` | compara, escreve | `src/pages/benchmarking/BenchmarkingConcorrentes.tsx` |
 | `status` | `pendente` | compara, escreve, filtra | `src/components/aprovacoes/AprovacoesPendentesConteudo.tsx`<br>`src/components/aprovacoes/HistoricoAprovacoes.tsx`<br>`src/components/aprovacoes/PasswordResetApprovals.tsx`<br>`src/components/asaas/NovaCobrancaDialog.tsx`<br>`src/components/clientes/ClienteDetailDialog.tsx`<br>… +61 |
-| `status` | `pendente_aprovacao` | compara, escreve | `src/components/compras/PedidoCompraForm.tsx`<br>`src/lib/compras/pedidos.ts`<br>`src/pages/Compras.tsx` |
+| `status` | `pendente_aprovacao` | compara, escreve | `src/components/compras/PedidoCompraDetailDialog.tsx`<br>`src/components/compras/PedidoCompraForm.tsx`<br>`src/lib/compras/pedidos.ts`<br>`src/pages/Compras.tsx` |
 | `status` | `pending` | compara, escreve | `src/components/admin/WebhookSimulator.tsx`<br>`src/components/ui/file-upload.tsx`<br>`src/components/ui/ux-validator.tsx`<br>`src/components/ui/ux-validator/ReportModal.tsx`<br>`src/components/ui/ux-validator/helpers.tsx`<br>… +2 |
 | `status` | `pior` | compara | `src/components/analytics/BenchmarkingSetorial.tsx` |
 | `status` | `processado` | compara, escreve, filtra | `src/components/reforma-tributaria/OperacoesLista.tsx`<br>`src/hooks/useOperacoesTributaveis.ts`<br>`src/hooks/useSplitPayment.ts` |
@@ -2591,7 +2591,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
 - **generatePreview()** — `src/components/conciliacao/RegrasConciliacaoPanel.tsx`
   ```
-  const mockExtrato = [ { id: 'm1', data: '2024-05-01', descricao: 'PIX FORNECEDOR ABC SERVICOS', valor: -1500.0, tipo: 'debito', }, { id: 'm2', data: '2024-05-02', descricao: 'RECEBIMENTO CLIENTE XYZ LTDA', valor: 4500.0, tipo: 'credito', }, { id: 'm3', data: '2024-05-03', descricao: 'TARIFA BANCARIA MANUTENCAO', valor: -45.9, tipo: 'debito', }, ]; const preview = mockExtrato.map((item) => { const match = regras?.find( (r) => r.ativo && r.padrao_descricao && item.descricao.toUpperCase().includes( …
+  setLoadingPreview(true); try { const { data, error } = await supabase .from('transacoes_bancarias') .select('id, data, descricao, valor, tipo, contas_bancarias(empresa_id)') .order('data', { ascending: false }) .limit(50); if (error) throw error; const extratoDaEmpresa = (data ?? []).filter((item) => { const cb = item.contas_bancarias as { empresa_id?: string } | null; return !currentEmpresaId || cb?.empresa_id === currentEmpresaId; }); if (extratoDaEmpresa.length === 0) { toast.info('Nenhuma tr …
   ```
 - **ScoreBadgeIA({ score, confianca, size = 'default', }: { score: number; confianca: 'alta' | 'media' | 'baixa'; size?: 'default' | 'sm')** — `src/components/conciliacao/ia/ScoreBadgeIA.tsx`
   ```
@@ -4843,6 +4843,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | 120 | `src/components/admin/telemetry/CatalogosTributariosHealthPanel.tsx` |
 | 50 | `src/components/centros-custo/CentroCustoHistorico.tsx` |
 | 1000 | `src/components/conciliacao/ConciliacaoExport.tsx` |
+| 50 | `src/components/conciliacao/RegrasConciliacaoPanel.tsx` |
 | 1 | `src/components/configuracoes/RegrasDuplicidadeTab.tsx` |
 | 20 | `src/components/configuracoes/SecuritySettings.tsx` |
 | 50 | `src/components/contabilidade/contabilizacao-automatica/useContabilizacaoQueries.ts` |
@@ -5228,6 +5229,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Falha ao ler ZIP: ${e instanceof Error ? e.message :  | `src/components/compliance/verificar-integridade/useIntegridadeVerifier.ts` |
 | JSON inválido: ${e instanceof Error ? e.message :  | `src/components/compliance/verificar-integridade/useIntegridadeVerifier.ts` |
 | manifest.json não encontrado ou inválido dentro do ZIP. | `src/components/compliance/verificar-integridade/useIntegridadeVerifier.ts` |
+| Erro ao atualizar pedido:  | `src/components/compras/PedidoCompraDetailDialog.tsx` |
 | Erro ao criar pedido:  | `src/components/compras/PedidoCompraForm.tsx` |
 | Usuário não autenticado | `src/components/compras/PedidoCompraForm.tsx` |
 | Erro ao analisar  | `src/components/comprovantes/ComprovanteOCR.tsx` |
@@ -5240,6 +5242,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Erro ao salvar configurações | `src/components/conciliacao/ConfiguracaoConciliacaoPanel.tsx` |
 | Open Finance não homologado | `src/components/conciliacao/ImportarExtratoDialog.tsx` |
 | Erro ao criar regra | `src/components/conciliacao/RegrasConciliacaoPanel.tsx` |
+| Não foi possível carregar o extrato real para o preview. | `src/components/conciliacao/RegrasConciliacaoPanel.tsx` |
 | Erro ao registrar rejeição | `src/components/conciliacao/SugestoesMatchIA.tsx` |
 | Erro ao atualizar job | `src/components/configuracoes/CronJobsPanel.tsx` |
 | Erro ao remover job | `src/components/configuracoes/CronJobsPanel.tsx` |
@@ -5270,9 +5273,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Conta de débito e crédito devem ser diferentes | `src/components/contabilidade/contabilizacao-automatica/useContabilizacaoMutations.ts` |
 | Contas de débito e crédito devem ser diferentes | `src/components/contabilidade/contabilizacao-automatica/useContabilizacaoMutations.ts` |
 | Falha na simulação:  | `src/components/contabilidade/contabilizacao-automatica/useContabilizacaoMutations.ts` |
-| Mapeamento incompleto: preencha nome e contas de D/C | `src/components/contabilidade/contabilizacao-automatica/useContabilizacaoMutations.ts` |
-| Preencha nome, conta débito e conta crédito | `src/components/contabilidade/contabilizacao-automatica/useContabilizacaoMutations.ts` |
-| … +832 linhas — lista completa em `context.json` | |
+| … +834 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
