@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: 4 problemas de UI/acessibilidade da auditoria UX 2026-11-22 (#643)",
    "fix: 4 problemas de navegação da auditoria UX 2026-11-22 (#642)",
    "fix: modo alto contraste não aplicava nada + remove host CSP não usado (#641)",
    "fix: CNPJ alfanumérico (Receita Federal) rejeitado por validadores e máscaras (#640)",
-   "fix: vencimento de boleto some após reinício do fator FEBRABAN (#639)",
-   "fix: menu lateral mostrava itens de admin pra qualquer papel (#638)"
+   "fix: vencimento de boleto some após reinício do fator FEBRABAN (#639)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

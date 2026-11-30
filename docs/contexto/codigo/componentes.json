@@ -166,9 +166,10 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 143,
+   "linhas": 155,
    "dominio": null,
    "hooks_locais": [
+    "useIsMobile",
     "useSelectiveEmpresaInvalidation"
    ],
    "tabelas": [],
@@ -7776,7 +7777,7 @@
     "MainLayout"
    ],
    "export_default": null,
-   "linhas": 129,
+   "linhas": 130,
    "dominio": "components/layout",
    "hooks_locais": [
     "useFinancialAlerts",
@@ -11653,7 +11654,7 @@
     "TableShimmerSkeleton"
    ],
    "export_default": null,
-   "linhas": 370,
+   "linhas": 374,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],

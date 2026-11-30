@@ -73,6 +73,7 @@
    "src/components/ui/tooltip.tsx",
    "src/components/ui/ux-validator.tsx",
    "src/hooks/AuthProvider.tsx",
+   "src/hooks/use-mobile.tsx",
    "src/hooks/useSelectiveEmpresaInvalidation.ts",
    "src/lib/queryClient.ts",
    "src/pages/Auth.tsx",

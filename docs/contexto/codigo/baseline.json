@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a9344698dd9c8fc5ad3fd061ea47cb20db3e87fe",
+  "commit": "d2fc24d73fa917422e77329d30cd47360c13ee13",
   "branch": "main",
-  "data_commit": "2026-11-30T20:42:23-03:00",
+  "data_commit": "2026-11-30T20:57:26-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "d2fc24d",
+    "data": "2026-11-30",
+    "assunto": "fix: 4 problemas de UI/acessibilidade da auditoria UX 2026-11-22 (#643)"
+   },
    {
     "sha": "a934469",
     "data": "2026-11-30",
@@ -126,14 +131,9 @@
     "sha": "cde1a7c",
     "data": "2026-11-29",
     "assunto": "fix: baixa em lote de contas a pagar respeita a alçada de aprovação (#609)"
-   },
-   {
-    "sha": "4a4ccc4",
-    "data": "2026-11-29",
-    "assunto": "fix: remove autocadastro público da tela de login (#606)"
    }
   ],
-  "arquivos_mudados_7d": 593,
+  "arquivos_mudados_7d": 595,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 123
+    "mudancas": 124
    },
    {
     "pasta": "src/components/admin",
@@ -230,6 +230,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "src/App.tsx",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/hooks/useImportacaoXMLNFe.ts",
     "mudancas": 7
    },
@@ -251,10 +255,6 @@
    },
    {
     "arquivo": "scripts/integrity/baseline/expected-crons.json",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/App.tsx",
     "mudancas": 6
    },
    {
@@ -301,18 +301,18 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 285
+    "commits": 286
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 15
+    "commits": 14
    }
   ]
  },
  "contagens": {
   "arquivos_total": 4173,
   "arquivos_codigo": 2607,
-  "linhas_codigo": 470245,
+  "linhas_codigo": 470262,
   "rotas": 131,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -632,7 +632,7 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 143
+   "linhas": 155
   },
   "src/__tests__": {
    "arquivos": 1,
@@ -640,7 +640,7 @@
   },
   "src/components": {
    "arquivos": 1015,
-   "linhas": 168254
+   "linhas": 168259
   },
   "src/config": {
    "arquivos": 2,

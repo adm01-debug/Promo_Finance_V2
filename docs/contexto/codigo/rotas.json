@@ -2693,7 +2693,9 @@
    ],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
+   "papeis": [
+    "status"
+   ],
    "arquivos_puxados": 47
   },
   {
@@ -2758,7 +2760,9 @@
    "edges": [],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
+   "papeis": [
+    "status"
+   ],
    "arquivos_puxados": 48
   },
   {
@@ -4391,7 +4395,8 @@
    "papeis": [
     "button",
     "dialog",
-    "progressbar"
+    "progressbar",
+    "status"
    ],
    "arquivos_puxados": 69
   },
@@ -5708,7 +5713,8 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
-    "dialog"
+    "dialog",
+    "status"
    ],
    "arquivos_puxados": 74
   },
@@ -5876,7 +5882,9 @@
    ],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
+   "papeis": [
+    "status"
+   ],
    "arquivos_puxados": 31
   },
   {
@@ -10421,7 +10429,8 @@
     "admin",
     "alert",
     "financeiro",
-    "operacional"
+    "operacional",
+    "status"
    ],
    "arquivos_puxados": 26
   },

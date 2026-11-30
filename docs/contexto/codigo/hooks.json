@@ -1048,8 +1048,9 @@
     "useEffect"
    ],
    "canais_realtime": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_arquivos": [
+    "src/App.tsx",
     "src/components/layout/MainLayout.tsx",
     "src/components/layout/ResponsiveSidebar.tsx",
     "src/components/ui/sidebar.tsx"
