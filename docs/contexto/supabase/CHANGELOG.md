@@ -2,6 +2,15 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-11-30 03:22 UTC
+
+- **cron jobs** removido (1): `24:processar-regua-cobranca-diario`
+- **functions** alterado (3): `public.empresa_acessivel(_empresa_id uuid)`, `public.has_any_role(_user_id uuid, _roles app_role[])`, `public.processar_regua_cobranca(p_empresa_id uuid, p_simulate boolean)`
+- **lints** adicionado (4): `policy_auth_fn_not_wrapped:storage.objects.comprovantes_delete_auth`, `policy_auth_fn_not_wrapped:storage.objects.comprovantes_insert_auth`, `policy_auth_fn_not_wrapped:storage.objects.comprovantes_select_auth`, `policy_auth_fn_not_wrapped:storage.objects.comprovantes_update_auth`
+- **migrations** adicionado (3): `20261130022800_update_pedidos_compra_rls`, `20261130030500_isola_bucket_comprovantes_financeiro`, `20261130031500_remove_cron_processar_regua_cobranca_duplicado`
+- **policies (RLS)** adicionado (1): `public.pedidos_compra.pedidos_compra_financeiro_update`
+- **policies (RLS)** alterado (4): `storage.objects.comprovantes_delete_auth`, `storage.objects.comprovantes_insert_auth`, `storage.objects.comprovantes_select_auth`, `storage.objects.comprovantes_update_auth`
+
 ## 2026-11-30 01:19 UTC
 
 - **functions** adicionado (1): `private.contas_pagar_alcada_aprovacao()`

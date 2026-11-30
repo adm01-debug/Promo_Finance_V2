@@ -1098,3 +1098,6 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261129040000 | [e168_webhook_nonce](migrations/20261129040000_e168_webhook_nonce.sql) | 6 |
 | 20261129050000 | [alinha_buckets_nfe_storage](migrations/20261129050000_alinha_buckets_nfe_storage.sql) | 4 |
 | 20261129061500 | [alcada_aprovacao_contas_pagar](migrations/20261129061500_alcada_aprovacao_contas_pagar.sql) | 10 |
+| 20261130022800 | [update_pedidos_compra_rls](migrations/20261130022800_update_pedidos_compra_rls.sql) | 1 |
+| 20261130030500 | [isola_bucket_comprovantes_financeiro](migrations/20261130030500_isola_bucket_comprovantes_financeiro.sql) | 1 |
+| 20261130031500 | [remove_cron_processar_regua_cobranca_duplicado](migrations/20261130031500_remove_cron_processar_regua_cobranca_duplicado.sql) | 1 |

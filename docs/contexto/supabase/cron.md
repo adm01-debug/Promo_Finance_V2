@@ -22,7 +22,6 @@ Horários em UTC. Execuções recentes em `cron-runs.md`.
 | 20 | snapshot-table-bloat-daily | `30 2 * * *` | sim | postgres | postgres | `SELECT public.snapshot_table_bloat()` |
 | 22 | gerar-alertas-vencimento-diario | `0 8 * * *` | sim | postgres | postgres | `select public.gerar_alertas_vencimento();` |
 | 23 | gerar-contas-recorrentes-diario | `35 3 * * *` | sim | postgres | postgres | `select public.gerar_contas_recorrentes();` |
-| 24 | processar-regua-cobranca-diario | `0 9 * * *` | sim | postgres | postgres | `select public.processar_regua_cobranca(null, false);` |
 | 29 | pgss-weekly-baseline | `0 4 * * 0` | sim | postgres | postgres | `SELECT public.compare_pg_stat_baseline();` |
 | 30 | cron-failure-watch | `10 * * * *` | sim | postgres | postgres | `SELECT public.watch_cron_failures(90,36);` |
 | 31 | daily-log-retention | `0 3 * * *` | sim | postgres | postgres | `SELECT public.cleanup_log_tables();` |

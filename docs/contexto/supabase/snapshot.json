@@ -68833,15 +68833,6 @@
         },
         {
           "active": true,
-          "command": "select public.processar_regua_cobranca(null, false);",
-          "database": "postgres",
-          "jobid": 24,
-          "jobname": "processar-regua-cobranca-diario",
-          "schedule": "0 9 * * *",
-          "username": "postgres"
-        },
-        {
-          "active": true,
           "command": "SELECT public.compare_pg_stat_baseline();",
           "database": "postgres",
           "jobid": 29,
@@ -71544,7 +71535,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 69,
+          "code_total_files": 70,
           "cron": [],
           "db": [
             "public.cancelar_nfe_estornar_xml_destacado",
@@ -74639,7 +74630,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 43,
+          "code_total_files": 44,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -76695,9 +76686,7 @@
             }
           ],
           "code_total_files": 7,
-          "cron": [
-            "24:processar-regua-cobranca-diario"
-          ],
+          "cron": [],
           "db": [],
           "triggers": [],
           "views": []
@@ -95377,6 +95366,30 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "storage.objects.comprovantes_delete_auth",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "storage.objects.comprovantes_insert_auth",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "storage.objects.comprovantes_select_auth",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "storage.objects.comprovantes_update_auth",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "storage.objects.nfe_xml_empresa_read",
         "severity": "BAIXA"
       },
@@ -101556,6 +101569,24 @@
         "statements": 10,
         "statements_sha": "cdbe7d42669f720d",
         "version": "20261129061500"
+      },
+      {
+        "name": "update_pedidos_compra_rls",
+        "statements": 1,
+        "statements_sha": "eec96f91415cf025",
+        "version": "20261130022800"
+      },
+      {
+        "name": "isola_bucket_comprovantes_financeiro",
+        "statements": 1,
+        "statements_sha": "c9ea4b49af2d0f65",
+        "version": "20261130030500"
+      },
+      {
+        "name": "remove_cron_processar_regua_cobranca_duplicado",
+        "statements": 1,
+        "statements_sha": "72ec0cc29f8c5eba",
+        "version": "20261130031500"
       }
     ],
     "policies": [
@@ -106301,6 +106332,18 @@
         "with_check": "(has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role]) AND empresa_acessivel(empresa_id))"
       },
       {
+        "cmd": "UPDATE",
+        "name": "pedidos_compra_financeiro_update",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "public"
+        ],
+        "schema": "public",
+        "table": "pedidos_compra",
+        "using": "(has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role]) AND empresa_acessivel(empresa_id))",
+        "with_check": "(has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role]) AND empresa_acessivel(empresa_id))"
+      },
+      {
         "cmd": "DELETE",
         "name": "Admin pode deletar per_dcomp",
         "permissive": "PERMISSIVE",
@@ -108805,7 +108848,7 @@
         ],
         "schema": "storage",
         "table": "objects",
-        "using": "(bucket_id = 'comprovantes-financeiro'::text)",
+        "using": "((bucket_id = 'comprovantes-financeiro'::text) AND (EXISTS ( SELECT 1\n   FROM user_empresas ue\n  WHERE ((ue.user_id = auth.uid()) AND (ue.ativo = true) AND ((ue.empresa_id)::text = split_part(objects.name, '/'::text, 1))))))",
         "with_check": null
       },
       {
@@ -108818,7 +108861,7 @@
         "schema": "storage",
         "table": "objects",
         "using": null,
-        "with_check": "(bucket_id = 'comprovantes-financeiro'::text)"
+        "with_check": "((bucket_id = 'comprovantes-financeiro'::text) AND (EXISTS ( SELECT 1\n   FROM user_empresas ue\n  WHERE ((ue.user_id = auth.uid()) AND (ue.ativo = true) AND ((ue.empresa_id)::text = split_part(objects.name, '/'::text, 1))))))"
       },
       {
         "cmd": "SELECT",
@@ -108829,7 +108872,7 @@
         ],
         "schema": "storage",
         "table": "objects",
-        "using": "(bucket_id = 'comprovantes-financeiro'::text)",
+        "using": "((bucket_id = 'comprovantes-financeiro'::text) AND (EXISTS ( SELECT 1\n   FROM user_empresas ue\n  WHERE ((ue.user_id = auth.uid()) AND (ue.ativo = true) AND ((ue.empresa_id)::text = split_part(objects.name, '/'::text, 1))))))",
         "with_check": null
       },
       {
@@ -108841,8 +108884,8 @@
         ],
         "schema": "storage",
         "table": "objects",
-        "using": "(bucket_id = 'comprovantes-financeiro'::text)",
-        "with_check": "(bucket_id = 'comprovantes-financeiro'::text)"
+        "using": "((bucket_id = 'comprovantes-financeiro'::text) AND (EXISTS ( SELECT 1\n   FROM user_empresas ue\n  WHERE ((ue.user_id = auth.uid()) AND (ue.ativo = true) AND ((ue.empresa_id)::text = split_part(objects.name, '/'::text, 1))))))",
+        "with_check": "((bucket_id = 'comprovantes-financeiro'::text) AND (EXISTS ( SELECT 1\n   FROM user_empresas ue\n  WHERE ((ue.user_id = auth.uid()) AND (ue.ativo = true) AND ((ue.empresa_id)::text = split_part(objects.name, '/'::text, 1))))))"
       },
       {
         "cmd": "ALL",
