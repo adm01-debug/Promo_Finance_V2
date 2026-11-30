@@ -2,6 +2,14 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-11-30 04:21 UTC
+
+- **functions** alterado (4): `public.empresa_acessivel(_empresa_id uuid)`, `public.has_any_role(_user_id uuid, _roles app_role[])`, `public.invocar_regua_cobranca(p_dry_run boolean)`, `public.processar_regua_cobranca(p_empresa_id uuid, p_simulate boolean)`
+- **migrations** adicionado (2): `20261130033000_isola_fornecedores_por_empresa`, `20261130034500_remove_policies_asaas_config_sem_role`
+- **policies (RLS)** adicionado (2): `public.fornecedores.fornecedores_tenant_manage`, `public.fornecedores.fornecedores_tenant_select`
+- **policies (RLS)** removido (7): `public.asaas_config.Users can insert their own company asaas config`, `public.asaas_config.Users can update their own company asaas config`, `public.asaas_config.Users can view their own company asaas config`, `public.fornecedores.fornecedores_owner_delete`, `public.fornecedores.fornecedores_owner_insert`, `public.fornecedores.fornecedores_owner_select`, `public.fornecedores.fornecedores_owner_update`
+- **realtime** removido (1): `supabase_realtime_messages_publication:realtime.messages_2026_11_26`
+
 ## 2026-11-30 03:22 UTC
 
 - **cron jobs** removido (1): `24:processar-regua-cobranca-diario`

@@ -8,7 +8,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 8 |
+| policies | 5 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -46,36 +46,6 @@
 
 
 ## Policies (RLS)
-
-### `Users can insert their own company asaas config`
-
-| campo | valor |
-|---|---|
-| comando | INSERT |
-| tipo | PERMISSIVE |
-| roles | public |
-| USING |  |
-| WITH CHECK | `empresa_acessivel(empresa_id)` |
-
-### `Users can update their own company asaas config`
-
-| campo | valor |
-|---|---|
-| comando | UPDATE |
-| tipo | PERMISSIVE |
-| roles | public |
-| USING | `empresa_acessivel(empresa_id)` |
-| WITH CHECK |  |
-
-### `Users can view their own company asaas config`
-
-| campo | valor |
-|---|---|
-| comando | SELECT |
-| tipo | PERMISSIVE |
-| roles | public |
-| USING | `empresa_acessivel(empresa_id)` |
-| WITH CHECK |  |
 
 ### `asaas_config_delete_admin`
 
