@@ -79,6 +79,7 @@
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
 | trg_saved_filter_subs_updated_at | BEFORE | UPDATE | ROW | enabled | public.handle_updated_at |
+| trg_validate_saved_filter_subscription_rules | BEFORE | INSERT OR UPDATE | ROW | enabled | public.validate_saved_filter_subscription_rules |
 
 
 ## Grants

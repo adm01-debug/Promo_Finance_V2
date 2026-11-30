@@ -2,6 +2,12 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-11-30 10:17 UTC
+
+- **functions** adicionado (2): `public.validate_saved_filter_subscription_rules()`, `public.validate_user_anomalia_preferences()`
+- **migrations** adicionado (2): `20261130040000_valida_preferencias_anomalia`, `20261130041500_valida_saved_filter_subscription_rules`
+- **triggers** adicionado (2): `public.saved_filter_subscriptions.trg_validate_saved_filter_subscription_rules`, `public.user_anomalia_preferences.trg_validate_user_anomalia_preferences`
+
 ## 2026-11-30 04:21 UTC
 
 - **functions** alterado (4): `public.empresa_acessivel(_empresa_id uuid)`, `public.has_any_role(_user_id uuid, _roles app_role[])`, `public.invocar_regua_cobranca(p_dry_run boolean)`, `public.processar_regua_cobranca(p_empresa_id uuid, p_simulate boolean)`

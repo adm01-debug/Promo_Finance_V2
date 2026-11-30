@@ -1103,3 +1103,5 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261130031500 | [remove_cron_processar_regua_cobranca_duplicado](migrations/20261130031500_remove_cron_processar_regua_cobranca_duplicado.sql) | 1 |
 | 20261130033000 | [isola_fornecedores_por_empresa](migrations/20261130033000_isola_fornecedores_por_empresa.sql) | 1 |
 | 20261130034500 | [remove_policies_asaas_config_sem_role](migrations/20261130034500_remove_policies_asaas_config_sem_role.sql) | 1 |
+| 20261130040000 | [valida_preferencias_anomalia](migrations/20261130040000_valida_preferencias_anomalia.sql) | 1 |
+| 20261130041500 | [valida_saved_filter_subscription_rules](migrations/20261130041500_valida_saved_filter_subscription_rules.sql) | 1 |

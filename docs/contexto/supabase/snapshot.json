@@ -79352,6 +79352,80 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/migrations/20260423125524_a22acea3-3f44-4a31-81fd-818a7e36d6b4.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.saved_filter_subscriptions.trg_validate_saved_filter_subscription_rules"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "cda9a4a064f4b457",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "validate_saved_filter_subscription_rules",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20260422114156_c45227d3-2189-476c-afb4-f52c958c281a.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.user_anomalia_preferences.trg_validate_user_anomalia_preferences"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "e33813354177220b",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "validate_user_anomalia_preferences",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
               "file": "supabase/migrations/20261122040000_corrige_trigger_totais_ibscbs_so_header.sql",
               "hits": 1
             }
@@ -101603,6 +101677,18 @@
         "statements": 1,
         "statements_sha": "33d92053f04a452f",
         "version": "20261130034500"
+      },
+      {
+        "name": "valida_preferencias_anomalia",
+        "statements": 1,
+        "statements_sha": "fd75e8a36a3fa8c7",
+        "version": "20261130040000"
+      },
+      {
+        "name": "valida_saved_filter_subscription_rules",
+        "statements": 1,
+        "statements_sha": "53a827616c2a9be4",
+        "version": "20261130041500"
       }
     ],
     "policies": [
@@ -115096,6 +115182,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER trg_validate_saved_filter_subscription_rules BEFORE INSERT OR UPDATE ON saved_filter_subscriptions FOR EACH ROW EXECUTE FUNCTION validate_saved_filter_subscription_rules()",
+        "events": "INSERT OR UPDATE",
+        "function": "public.validate_saved_filter_subscription_rules",
+        "level": "ROW",
+        "name": "trg_validate_saved_filter_subscription_rules",
+        "schema": "public",
+        "status": "enabled",
+        "table": "saved_filter_subscriptions",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER trg_saved_filters_updated_at BEFORE UPDATE ON saved_filters FOR EACH ROW EXECUTE FUNCTION handle_updated_at()",
         "events": "UPDATE",
         "function": "public.handle_updated_at",
@@ -115310,6 +115407,17 @@
         "function": "public.handle_updated_at",
         "level": "ROW",
         "name": "tr_user_anomalia_preferences_updated_at",
+        "schema": "public",
+        "status": "enabled",
+        "table": "user_anomalia_preferences",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_validate_user_anomalia_preferences BEFORE INSERT OR UPDATE ON user_anomalia_preferences FOR EACH ROW EXECUTE FUNCTION validate_user_anomalia_preferences()",
+        "events": "INSERT OR UPDATE",
+        "function": "public.validate_user_anomalia_preferences",
+        "level": "ROW",
+        "name": "trg_validate_user_anomalia_preferences",
         "schema": "public",
         "status": "enabled",
         "table": "user_anomalia_preferences",
