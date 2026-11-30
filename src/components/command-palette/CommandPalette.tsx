@@ -47,7 +47,17 @@ export function CommandPalette() {
     };
 
     document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
+
+    // Abertura por clique (ex.: campo "Comando (Ctrl+K)..." do Header) -
+    // disparar um KeyboardEvent sintético em window não chega aqui, porque
+    // este listener está em document, não em window.
+    const onOpenEvent = () => setOpen(true);
+    window.addEventListener('open-command-palette', onOpenEvent);
+
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('open-command-palette', onOpenEvent);
+    };
   }, []);
 
   const runCommand = useCallback((command: () => void) => {
