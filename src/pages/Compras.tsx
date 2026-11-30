@@ -18,6 +18,7 @@ import { formatCurrency } from '@/lib/formatters';
 import { calcularMetricasPedidosCompra } from '@/lib/compras/pedidos';
 import { useState } from 'react';
 import { PedidoCompraForm } from '@/components/compras/PedidoCompraForm';
+import { PedidoCompraDetailDialog } from '@/components/compras/PedidoCompraDetailDialog';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import type { Tables } from '@/integrations/supabase/types';
@@ -36,12 +37,18 @@ const itemVariants = {
 
 type PedidoCompraComRelacoes = Tables<'pedidos_compra'> & {
   fornecedores: Pick<Tables<'fornecedores'>, 'nome_fantasia' | 'razao_social'> | null;
-  itens_pedido_compra: Array<Pick<Tables<'itens_pedido_compra'>, 'id'>>;
+  itens_pedido_compra: Array<
+    Pick<
+      Tables<'itens_pedido_compra'>,
+      'id' | 'descricao' | 'quantidade' | 'valor_unitario' | 'valor_total'
+    >
+  >;
 };
 
 export default function Compras() {
   const [searchTerm, setSearchTerm] = useState('');
   const [formOpen, setFormOpen] = useState(false);
+  const [pedidoSelecionado, setPedidoSelecionado] = useState<PedidoCompraComRelacoes | null>(null);
 
   const {
     data: pedidos = [],
@@ -53,7 +60,7 @@ export default function Compras() {
       const { data, error } = await supabase
         .from('pedidos_compra')
         .select(
-          'id, data_emissao, previsao_entrega, valor_total, status, fornecedores(nome_fantasia, razao_social), itens_pedido_compra(id)'
+          'id, data_emissao, previsao_entrega, valor_total, status, observacoes, empresa_id, user_id, centro_custo_id, fornecedor_id, created_at, fornecedores(nome_fantasia, razao_social), itens_pedido_compra(id, descricao, quantidade, valor_unitario, valor_total)'
         )
         .order('data_emissao', { ascending: false });
 
@@ -257,7 +264,11 @@ export default function Compras() {
                     </tr>
                   )}
                   {pedidosFiltrados.map((pedido) => (
-                    <tr key={pedido.id} className="hover:bg-card/[0.02] transition-colors group">
+                    <tr
+                      key={pedido.id}
+                      className="hover:bg-card/[0.02] transition-colors group cursor-pointer"
+                      onClick={() => setPedidoSelecionado(pedido)}
+                    >
                       <td className="p-6">
                         <div className="font-black text-sm">#{pedido.id.slice(0, 8)}</div>
                         <div className="text-[10px] text-muted-foreground">
@@ -287,6 +298,10 @@ export default function Compras() {
                           variant="ghost"
                           size="icon"
                           className="rounded-full hover:bg-primary/10 hover:text-primary opacity-0 group-hover:opacity-100 transition-opacity"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setPedidoSelecionado(pedido);
+                          }}
                         >
                           <ArrowRight className="h-4 w-4" />
                         </Button>
@@ -301,6 +316,10 @@ export default function Compras() {
       </motion.div>
 
       <PedidoCompraForm open={formOpen} onOpenChange={setFormOpen} />
+      <PedidoCompraDetailDialog
+        pedido={pedidoSelecionado}
+        onOpenChange={(open) => !open && setPedidoSelecionado(null)}
+      />
     </div>
   );
 }
