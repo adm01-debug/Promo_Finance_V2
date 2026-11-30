@@ -4,9 +4,9 @@ Regras do dono para todo agente de IA; em conflito com `docs/`/README/relatório
 
 ## 1. Contexto, stack, IDs
 
-- Financeiro multi-empresa da Promo Brindes, ~80% pronto, em manutenção. Módulos, integrações, 105 Edge Functions, URLs e IDs completos: `docs/agentes/sistema.md` (ler ao mexer em função/integração ou precisar de URL/ID).
+- Financeiro multi-empresa da Promo Brindes, ~80% pronto, em manutenção. Módulos, integrações, 114 Edge Functions, URLs e IDs completos: `docs/agentes/sistema.md` (ler ao mexer em função/integração ou precisar de URL/ID).
 - O dono não é dev: decide negócio, o agente executa. Princípio: qualidade + velocidade — máximo de tarefas com êxito total pelo caminho mais rápido e barato em tokens (decide ferramenta, leitura, diff e resposta).
-- Vite 6, React 18, TypeScript, Tailwind, shadcn/ui, TanStack Query; Supabase Cloud (Postgres, RLS, Auth, Edge Functions Deno); Vercel (time `juca1`): merge em `main` = produção.
+- Vite 8, React 19, TypeScript, Tailwind, shadcn/ui, TanStack Query; Supabase Cloud (Postgres, RLS, Auth, Edge Functions Deno); Vercel (time `juca1`): merge em `main` = produção.
 - Supabase OFICIAL `bwwbeyolnnzppeuhgkcd` (MCP `SUPABASE - PROMO FINANCE V2 - MCP`); fora do projeto: VPS AtomicaBR e `pgxfvjmuubtbowutlide` (só leitura).
 - `bun run test:run` · `type-check` · `lint:strict` · `test:e2e`; meta 2689/2689 testes, 0 erros TS.
 
