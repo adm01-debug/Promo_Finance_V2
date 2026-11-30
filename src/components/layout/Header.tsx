@@ -172,6 +172,7 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(({ sidebarCollapsed }
                 <Button
                   variant="ghost"
                   size="icon"
+                  data-theme-toggle
                   className="h-9 w-9 text-muted-foreground hover:text-foreground hover:bg-muted"
                 >
                   <ThemeIcon className="h-4 w-4" />

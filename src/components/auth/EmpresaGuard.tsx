@@ -1,8 +1,9 @@
 import { ReactNode } from 'react';
-import { Loader2 } from 'lucide-react';
+import { Loader2, AlertTriangle } from 'lucide-react';
 import { useUserEmpresas } from '@/hooks/useUserEmpresas';
 import { EmpresaSelectionGate } from './EmpresaSelectionGate';
 import { EmpresaScopeProvider } from '@/contexts/EmpresaScopeContext';
+import { Button } from '@/components/ui/button';
 
 interface EmpresaGuardProps {
   children: ReactNode;
@@ -21,7 +22,7 @@ interface EmpresaGuardProps {
  * legada `pf:current-empresa-id`.
  */
 export function EmpresaGuard({ children }: EmpresaGuardProps) {
-  const { data: vinculos = [], isLoading } = useUserEmpresas();
+  const { data: vinculos = [], isLoading, isError, refetch } = useUserEmpresas();
 
   if (isLoading) {
     return (
@@ -29,6 +30,25 @@ export function EmpresaGuard({ children }: EmpresaGuardProps) {
         <div className="flex flex-col items-center gap-3">
           <Loader2 className="h-8 w-8 animate-spin text-primary" />
           <p className="text-sm text-muted-foreground">Carregando empresas…</p>
+        </div>
+      </div>
+    );
+  }
+
+  // Falha ao buscar (rede/API) não é a mesma coisa que "sem vínculos" -
+  // mostrar a tela de seleção aqui faria o usuário achar que não tem
+  // empresa nenhuma, quando o problema é só a requisição ter falhado.
+  if (isError) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-background">
+        <div className="flex flex-col items-center gap-3 text-center max-w-sm">
+          <AlertTriangle className="h-8 w-8 text-destructive" />
+          <p className="text-sm text-muted-foreground">
+            Não foi possível carregar suas empresas. Verifique sua conexão.
+          </p>
+          <Button variant="outline" size="sm" onClick={() => refetch()}>
+            Tentar novamente
+          </Button>
         </div>
       </div>
     );
