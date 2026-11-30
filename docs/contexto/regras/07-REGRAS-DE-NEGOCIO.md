@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6873898fb7` · branch `main` · 2026-11-30 20:16 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `02568d2fa1` · branch `main` · 2026-11-30 22:25 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `historico_score_saude` | `score` | obrigatório |
 | `historico_score_saude` | `data_calculo` | default now() |
 | `historico_score_saude` | `created_at` | default now() |
-| … +2347 linhas — lista completa em `context.json` | | |
+| … +2348 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -923,7 +923,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_contas_pagar_alcada_aprovacao | BEFORE UPDATE OF STATUS, VALOR_PAGO, APROVADO_POR | `contas_pagar` | `contas_pagar_alcada_aprovacao` | `OLD.status IS DISTINCT FROM NEW.status OR OLD.valor_pago IS DISTINCT FROM NEW.valor_pago OR OLD.aprovado_por IS DISTINCT FROM NEW.aprovado_por` |
 | trg_validate_user_anomalia_preferences | BEFORE INSERT OR UPDATE | `user_anomalia_preferences` | `validate_user_anomalia_preferences` |  |
 | trg_validate_saved_filter_subscription_rules | BEFORE INSERT OR UPDATE | `saved_filter_subscriptions` | `validate_saved_filter_subscription_rules` |  |
-| … +6 linhas — lista completa em `context.json` | | | | |
+| … +7 linhas — lista completa em `context.json` | | | | |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -1101,6 +1101,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `validate_saved_filter_subscription_rules` | rate_limit_max deve estar entre 1 e 100 (recebido: %) | `supabase/migrations/20261130041500_valida_saved_filter_subscription_rules.sql` |
 | `validate_saved_filter_subscription_rules` | rate_limit_window_min deve estar entre 1 e 1440 (recebido: %) | `supabase/migrations/20261130041500_valida_saved_filter_subscription_rules.sql` |
 | `validate_saved_filter_subscription_rules` | severidades_criticas contém valor inválido: % | `supabase/migrations/20261130041500_valida_saved_filter_subscription_rules.sql` |
+| `fn_valida_aprovacao_pedido_compra` | Quem solicitou o pedido não pode aprovar o próprio pedido (segregação de funções). | `supabase/migrations/20261130160000_segregacao_aprovacao_pedidos_compra.sql` |
 
 ## E. Estados, máquinas de estado e transições
 

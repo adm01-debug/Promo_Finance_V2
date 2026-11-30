@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6873898fb7d9e935afac7efd00320230d99459c5",
+  "sha": "02568d2fa19ab2506f0b9d63ede7c05096e99753",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-11-30 20:16 UTC",
-  "files_total": 4211,
-  "code_files": 3787,
-  "code_lines": 545303
+  "generated_at": "2026-11-30 22:25 UTC",
+  "files_total": 4212,
+  "code_files": 3788,
+  "code_lines": 545356
  },
  "version": "1.3.2",
- "facts_hash": "ce1cd256be8e39fc",
+ "facts_hash": "be8a571329f48e82",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -341,7 +341,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 1349,
-   ".sql": 1179,
+   ".sql": 1180,
    ".tsx": 1137,
    ".mjs": 68,
    ".py": 46,
@@ -18792,6 +18792,27 @@
       "fk": "centros_custo.id ON DELETE SET NULL",
       "generated": "",
       "src": "supabase/migrations/20261113163037_colunas_campos_formulario.sql"
+     },
+     {
+      "name": "aprovado_por",
+      "type": "uuid REFERENCES auth.users(id)",
+      "fk": "users.id",
+      "generated": "",
+      "src": "supabase/migrations/20261130160000_segregacao_aprovacao_pedidos_compra.sql"
+     },
+     {
+      "name": "aprovado_em",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261130160000_segregacao_aprovacao_pedidos_compra.sql"
+     },
+     {
+      "name": "motivo_rejeicao",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261130160000_segregacao_aprovacao_pedidos_compra.sql"
      }
     ],
     "constraints": [],
@@ -40551,6 +40572,15 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261130044500_trilha_auditoria_tributaria.sql"
+   },
+   {
+    "name": "trg_valida_aprovacao_pedido_compra",
+    "when": "BEFORE UPDATE",
+    "table": "pedidos_compra",
+    "function": "fn_valida_aprovacao_pedido_compra",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261130160000_segregacao_aprovacao_pedidos_compra.sql"
    }
   ],
   "functions": {
@@ -44520,6 +44550,19 @@
      "v_solicitacao_id",
      "v_uid"
     ]
+   },
+   "fn_valida_aprovacao_pedido_compra": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261130160000_segregacao_aprovacao_pedidos_compra.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN IF NEW.status = 'aprovado' AND OLD.status IS DISTINCT FROM 'aprovado' THEN IF NEW.user_id = auth.uid() THEN RAISE EXCEPTION 'Quem solicitou o pedido não pode aprovar o próprio pedido (segregação de funções).'; END IF; NEW.aprovado_por := auth.uid(); NEW.aprovado_em := now(); END IF; IF NEW.status = 'cancelado' AND OLD.status IS DISTINCT FROM 'cancelado' THEN NEW.aprovado_por := NULL; NEW.aprovado_em := NULL; END IF; RETURN NEW; END;",
+    "raises": [
+     "Quem solicitou o pedido não pode aprovar o próprio pedido (segregação de funções)."
+    ],
+    "tables": []
    },
    "como_usuario": {
     "args": "",
@@ -52106,6 +52149,7 @@
    "supabase/migrations/20261130043000_revoga_assinaturas_filtro_orfas.sql",
    "supabase/migrations/20261130044500_trilha_auditoria_tributaria.sql",
    "supabase/migrations/20261130130000_retencao_5_anos_audit_logs_financeiro.sql",
+   "supabase/migrations/20261130160000_segregacao_aprovacao_pedidos_compra.sql",
    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
    "supabase/tests/sql/catalogos_tributarios.test.sql",
    "supabase/tests/sql/infra.test.sql",
@@ -61426,6 +61470,11 @@
     "function": "validate_saved_filter_subscription_rules",
     "msg": "severidades_criticas contém valor inválido: %",
     "src": "supabase/migrations/20261130041500_valida_saved_filter_subscription_rules.sql"
+   },
+   {
+    "function": "fn_valida_aprovacao_pedido_compra",
+    "msg": "Quem solicitou o pedido não pode aprovar o próprio pedido (segregação de funções).",
+    "src": "supabase/migrations/20261130160000_segregacao_aprovacao_pedidos_compra.sql"
    }
   ],
   "seed": [
@@ -62638,7 +62687,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 36
+    "deps_count": 37
    },
    {
     "path": "/conciliacao",
@@ -71569,7 +71618,7 @@
   {
    "module": "src/components",
    "files": 1015,
-   "lines": 169243,
+   "lines": 169251,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -73022,8 +73071,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1105,
-   "lines": 85451,
+   "files": 1106,
+   "lines": 85496,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -97564,6 +97613,11 @@
     "table": "pedidos_compra",
     "column": "centro_custo_id",
     "rule": "FK → centros_custo.id ON DELETE SET NULL"
+   },
+   {
+    "table": "pedidos_compra",
+    "column": "aprovado_por",
+    "rule": "FK → users.id"
    },
    {
     "table": "itens_pedido_compra",
@@ -154703,6 +154757,15 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261130044500_trilha_auditoria_tributaria.sql"
+   },
+   {
+    "name": "trg_valida_aprovacao_pedido_compra",
+    "when": "BEFORE UPDATE",
+    "table": "pedidos_compra",
+    "function": "fn_valida_aprovacao_pedido_compra",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261130160000_segregacao_aprovacao_pedidos_compra.sql"
    }
   ],
   "db_functions": {
@@ -158673,6 +158736,19 @@
      "v_uid"
     ]
    },
+   "fn_valida_aprovacao_pedido_compra": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261130160000_segregacao_aprovacao_pedidos_compra.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN IF NEW.status = 'aprovado' AND OLD.status IS DISTINCT FROM 'aprovado' THEN IF NEW.user_id = auth.uid() THEN RAISE EXCEPTION 'Quem solicitou o pedido não pode aprovar o próprio pedido (segregação de funções).'; END IF; NEW.aprovado_por := auth.uid(); NEW.aprovado_em := now(); END IF; IF NEW.status = 'cancelado' AND OLD.status IS DISTINCT FROM 'cancelado' THEN NEW.aprovado_por := NULL; NEW.aprovado_em := NULL; END IF; RETURN NEW; END;",
+    "raises": [
+     "Quem solicitou o pedido não pode aprovar o próprio pedido (segregação de funções)."
+    ],
+    "tables": []
+   },
    "como_usuario": {
     "args": "",
     "returns": "void",
@@ -159902,6 +159978,11 @@
     "function": "validate_saved_filter_subscription_rules",
     "msg": "severidades_criticas contém valor inválido: %",
     "src": "supabase/migrations/20261130041500_valida_saved_filter_subscription_rules.sql"
+   },
+   {
+    "function": "fn_valida_aprovacao_pedido_compra",
+    "msg": "Quem solicitou o pedido não pode aprovar o próprio pedido (segregação de funções).",
+    "src": "supabase/migrations/20261130160000_segregacao_aprovacao_pedidos_compra.sql"
    }
   ],
   "db_generated": [
@@ -192823,7 +192904,7 @@
   },
   "src/components/compras/PedidoCompraDetailDialog.tsx": {
    "path": "src/components/compras/PedidoCompraDetailDialog.tsx",
-   "lines": 191,
+   "lines": 199,
    "exports": [
     "function PedidoCompraDetailDialog"
    ],
@@ -258445,6 +258526,10 @@
    "path": "supabase/migrations/20261130130000_retencao_5_anos_audit_logs_financeiro.sql",
    "lines": 126
   },
+  "supabase/migrations/20261130160000_segregacao_aprovacao_pedidos_compra.sql": {
+   "path": "supabase/migrations/20261130160000_segregacao_aprovacao_pedidos_compra.sql",
+   "lines": 45
+  },
   "supabase/tests/test_harness.js": {
    "path": "supabase/tests/test_harness.js",
    "lines": 454,
@@ -258576,10 +258661,22 @@
   }
  },
  "git": {
-  "sha": "6873898fb7d9e935afac7efd00320230d99459c5",
+  "sha": "02568d2fa19ab2506f0b9d63ede7c05096e99753",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "02568d2",
+    "date": "2026-11-30",
+    "author": "adm01-debug",
+    "subject": "fix: pedido de compra podia ser aprovado pelo próprio solicitante (#637)",
+    "files": [
+     "scripts/integrity/baseline/expected-policies.json",
+     "scripts/integrity/baseline/schema-counts.json",
+     "src/components/compras/PedidoCompraDetailDialog.tsx",
+     "supabase/migrations/20261130160000_segregacao_aprovacao_pedidos_compra.sql"
+    ]
+   },
    {
     "sha": "6873898",
     "date": "2026-11-30",
@@ -258979,26 +259076,20 @@
      "src/hooks/useResumosExecutivos.ts",
      "src/hooks/useViews.ts"
     ]
-   },
-   {
-    "sha": "02afbdb",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "fix: retry não repete RLS/4xx e refetch ao remontar respeita o staleTime (E-042/E-043) (#593)",
-    "files": [
-     "src/lib/__tests__/queryClient.retry.test.ts",
-     "src/lib/queryClient.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/integrity/baseline/schema-counts.json",
-    6
+    7
    ],
    [
     "scripts/integrity/baseline/expected-policies.json",
-    4
+    5
+   ],
+   [
+    "src/components/compras/PedidoCompraDetailDialog.tsx",
+    2
    ],
    [
     "AGENTS.md",
@@ -259015,6 +259106,10 @@
    [
     "scripts/integrity/baseline/expected-crons.json",
     2
+   ],
+   [
+    "supabase/migrations/20261130160000_segregacao_aprovacao_pedidos_compra.sql",
+    1
    ],
    [
     "supabase/migrations/20261130130000_retencao_5_anos_audit_logs_financeiro.sql",
@@ -259062,14 +259157,6 @@
    ],
    [
     "src/hooks/useBoletos.types.ts",
-    1
-   ],
-   [
-    "src/pages/Boletos.helpers.ts",
-    1
-   ],
-   [
-    "src/pages/Boletos.tsx",
     1
    ]
   ]

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6873898fb7d9e935afac7efd00320230d99459c5",
+  "commit": "02568d2fa19ab2506f0b9d63ede7c05096e99753",
   "branch": "main",
-  "data_commit": "2026-11-30T16:26:47-03:00",
+  "data_commit": "2026-11-30T19:24:47-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "02568d2",
+    "data": "2026-11-30",
+    "assunto": "fix: pedido de compra podia ser aprovado pelo próprio solicitante (#637)"
+   },
    {
     "sha": "6873898",
     "data": "2026-11-30",
@@ -126,14 +131,9 @@
     "sha": "15d0123",
     "data": "2026-11-28",
     "assunto": "feat: cobre as 9 rotas do E-030 no E2E de RBAC (#598)"
-   },
-   {
-    "sha": "c96f016",
-    "data": "2026-11-28",
-    "assunto": "feat: matriz de contrato E-165 gerada por biseccao sobre os schemas (#600)"
    }
   ],
-  "arquivos_mudados_7d": 579,
+  "arquivos_mudados_7d": 580,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -188,12 +188,12 @@
     "mudancas": 43
    },
    {
-    "pasta": "src/pages/admin",
+    "pasta": "scripts/integrity/baseline",
     "mudancas": 39
    },
    {
-    "pasta": "scripts/integrity/baseline",
-    "mudancas": 37
+    "pasta": "src/pages/admin",
+    "mudancas": 39
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -207,19 +207,15 @@
    },
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
-    "mudancas": 16
+    "mudancas": 17
    },
    {
     "arquivo": "scripts/integrity/baseline/expected-policies.json",
-    "mudancas": 12
+    "mudancas": 13
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 10
-   },
-   {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 9
    },
    {
     "arquivo": "docs/receitafederal/PLANO_100_ETAPAS_RT_RFB.md",
@@ -230,12 +226,12 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/hooks/useImportacaoXMLNFe.ts",
-    "mudancas": 7
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 8
    },
    {
-    "arquivo": ".github/workflows/prod-migrate.yml",
-    "mudancas": 6
+    "arquivo": "src/hooks/useImportacaoXMLNFe.ts",
+    "mudancas": 7
    },
    {
     "arquivo": "docs/ci/README.md",
@@ -282,6 +278,10 @@
     "mudancas": 6
    },
    {
+    "arquivo": ".github/workflows/prod-migrate.yml",
+    "mudancas": 5
+   },
+   {
     "arquivo": "docs/agentes/auditoria-branches-2026-11-17.md",
     "mudancas": 5
    },
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4172,
+  "arquivos_total": 4173,
   "arquivos_codigo": 2607,
-  "linhas_codigo": 470145,
+  "linhas_codigo": 470153,
   "rotas": 131,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -322,7 +322,7 @@
   "hooks": 280,
   "edge_functions": 114,
   "tabelas": 321,
-  "migrations": 1105,
+  "migrations": 1106,
   "cron_jobs": 30,
   "testes": 563,
   "workflows": 20,
@@ -640,7 +640,7 @@
   },
   "src/components": {
    "arquivos": 1015,
-   "linhas": 168228
+   "linhas": 168236
   },
   "src/config": {
    "arquivos": 2,

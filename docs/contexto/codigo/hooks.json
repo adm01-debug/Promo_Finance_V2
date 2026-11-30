@@ -1911,7 +1911,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 114,
+   "usado_por": 115,
    "usado_por_arquivos": [
     "src/components/admin/AnomaliaToastHistorico.tsx",
     "src/components/admin/CronJobsStatus.tsx",
@@ -1928,6 +1928,7 @@
     "src/components/cobranca/FilaCobrancasPanel.tsx",
     "src/components/cobranca/NegativacoesProtestosPanel.tsx",
     "src/components/compliance/EvidenciasTab.tsx",
+    "src/components/compras/PedidoCompraDetailDialog.tsx",
     "src/components/conciliacao/ExtratoPreviewStep.tsx",
     "src/components/conciliacao/RegrasConciliacaoPanel.tsx",
     "src/components/configuracoes/SecuritySettings.tsx",
@@ -1941,8 +1942,7 @@
     "src/components/contas-receber/WebhookDlqPanel.tsx",
     "src/components/contratos/GestaoContratos.tsx",
     "src/components/dashboard-receber/ReceberKpis.tsx",
-    "src/components/dashboard/AlertasOrcamento.tsx",
-    "src/components/dashboard/DashboardExecutivo.tsx"
+    "src/components/dashboard/AlertasOrcamento.tsx"
    ],
    "coberto_por_testes": 1
   },

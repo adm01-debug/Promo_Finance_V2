@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6873898fb7d9e935afac7efd00320230d99459c5` (2026-11-30T16:26:47-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `02568d2fa19ab2506f0b9d63ede7c05096e99753` (2026-11-30T19:24:47-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2486), SQL (1179), Markdown (233), JavaScript (77), Python (46), JSON (45), Shell (29), YAML (26)
+- linguagens: TypeScript (2486), SQL (1180), Markdown (233), JavaScript (77), Python (46), JSON (45), Shell (29), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4172 |
+| arquivos_total | 4173 |
 | arquivos_codigo | 2607 |
-| linhas_codigo | 470145 |
+| linhas_codigo | 470153 |
 | rotas | 131 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 280 |
 | edge_functions | 114 |
 | tabelas | 321 |
-| migrations | 1105 |
+| migrations | 1106 |
 | cron_jobs | 30 |
 | testes | 563 |
 | workflows | 20 |
@@ -479,19 +479,19 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Hotspots (arquivos mais alterados, 90 dias)
 - package.json (22)
 - bun.lock (21)
-- scripts/integrity/baseline/schema-counts.json (16)
-- scripts/integrity/baseline/expected-policies.json (12)
+- scripts/integrity/baseline/schema-counts.json (17)
+- scripts/integrity/baseline/expected-policies.json (13)
 - src/integrations/supabase/types.ts (10)
-- .github/workflows/ci.yml (9)
 - docs/receitafederal/PLANO_100_ETAPAS_RT_RFB.md (9)
 - docs/receitafederal/PLANO_CONFORMIDADE_RT_RECEITAFEDERAL_100_ETAPAS.md (9)
+- .github/workflows/ci.yml (8)
 - src/hooks/useImportacaoXMLNFe.ts (7)
-- .github/workflows/prod-migrate.yml (6)
 - docs/ci/README.md (6)
 - docs/prod-readiness.md (6)
 - env.manifest.json (6)
 - scripts/automation.config.json (6)
 - scripts/integrity/baseline/expected-crons.json (6)
+- src/hooks/useAprovacoes.ts (6)
 
 ## Workflows
 - `actionlint.yml` — Workflow Linter (actionlint + zizmor) (pull_request, push, workflow_dispatch)
@@ -652,6 +652,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-30 `02568d2` fix: pedido de compra podia ser aprovado pelo próprio solicitante (#637)
 - 2026-11-30 `6873898` docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#623)
 - 2026-11-30 `73dbe06` fix: retenção de 5 anos para audit_logs das 6 tabelas financeiras (#624)
 - 2026-11-30 `c99e58a` fix: trilha de auditoria nas tabelas financeiras, fim do log forjado e monitor de integridade restaurado (#608)
@@ -666,7 +667,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-29 `4ba6c6a` fix: Benchmarking Setorial não deixa indicador fabricado distorcer o Score Geral (#614)
 - 2026-11-29 `feec139` fix: 3 achados da varredura — boleto Asaas, SMS fake e contagens desatualizadas (#613)
 - 2026-11-29 `bbec774` chore: corrige contagem defasada de Edge Functions e stack (AGENTS.md/sistema.md/catálogo) (#612)
-- 2026-11-29 `4373f63` docs: reverifica auditoria de 20/11 contra 101 commits e audita planos novos (#611)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

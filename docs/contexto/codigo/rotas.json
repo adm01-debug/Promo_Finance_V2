@@ -3358,6 +3358,7 @@
    "definida_em": "src/routes/financeiroRoutes.tsx",
    "redireciona": null,
    "hooks": [
+    "useAuth",
     "useCallback",
     "useCentrosCusto",
     "useClientes",
@@ -3389,6 +3390,7 @@
     "useUpdateContaPagar"
    ],
    "hooks_locais": [
+    "useAuth",
     "useCentrosCusto",
     "useClientes",
     "useClientesPaginated",
@@ -3430,7 +3432,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 37
+   "arquivos_puxados": 38
   },
   {
    "protegida": true,

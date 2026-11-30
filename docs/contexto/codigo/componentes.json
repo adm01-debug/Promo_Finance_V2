@@ -3493,9 +3493,11 @@
     "PedidoCompraDetailDialog"
    ],
    "export_default": null,
-   "linhas": 190,
+   "linhas": 198,
    "dominio": "components/compras",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useAuth"
+   ],
    "tabelas": [
     "pedidos_compra"
    ],

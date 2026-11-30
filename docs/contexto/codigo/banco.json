@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1105,
+ "migrations": 1106,
  "seeds": [],
  "avisos": [
   "204 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -388,6 +388,7 @@
   "fn_sync_valor_cr",
   "fn_sync_valor_pago_movimentacao",
   "fn_transferencia_movimentacao",
+  "fn_valida_aprovacao_pedido_compra",
   "fn_validar_sso_provider",
   "fn_verificar_vencidos",
   "frontend_error_logs_sanitize",
@@ -1906,6 +1907,13 @@
    "evento": "insert",
    "tabela": "password_reset_tokens",
    "funcao": "set_token_expiration"
+  },
+  {
+   "nome": "trg_valida_aprovacao_pedido_compra",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "pedidos_compra",
+   "funcao": "fn_valida_aprovacao_pedido_compra"
   },
   {
    "nome": "update_pedidos_compra_updated_at",
@@ -34565,6 +34573,20 @@
   },
   "pedidos_compra": {
    "colunas": {
+    "aprovado_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "aprovado_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "auth"
+    },
     "centro_custo_id": {
      "tipo": "uuid",
      "nn": false,
@@ -34619,6 +34641,13 @@
      "nn": true,
      "pk": true,
      "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "motivo_rejeicao": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
      "ref": null
     },
     "observacoes": {
@@ -34727,6 +34756,7 @@
     }
    ],
    "fks": [
+    "aprovado_por->auth",
     "centro_custo_id->centros_custo",
     "empresa_id->empresas",
     "fornecedor_id->fornecedores",
@@ -34750,13 +34780,17 @@
     "so_na_migration": [
      "data_pedido",
      "data_entrega_prevista",
-     "updated_at"
+     "updated_at",
+     "aprovado_por",
+     "aprovado_em",
+     "motivo_rejeicao"
     ],
     "so_no_types": []
    },
    "usada_no_front": 3,
    "usada_em_edges": [],
    "triggers": [
+    "trg_valida_aprovacao_pedido_compra",
     "update_pedidos_compra_updated_at"
    ],
    "sem_rls": false,
