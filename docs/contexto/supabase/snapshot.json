@@ -69130,6 +69130,43 @@
         "volatility": "volatile"
       },
       {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.contas_pagar.trg_contas_pagar_alcada_aprovacao"
+          ],
+          "views": []
+        },
+        "comment": "Gatilho BEFORE UPDATE de contas_pagar: exige solicitação aprovada (com quorum) para pagar título >= menor alçada ativa da empresa e bloqueia aprovado_por fora de aprovar_solicitacao_pagamento. Sessões sem auth.uid() (service_role/cron) passam direto. SECURITY DEFINER para decidir sobre todas as solicitações da conta, independente da RLS de quem paga.",
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "8f035b06d4313d1e",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "contas_pagar_alcada_aprovacao",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "private",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "_tipo text, _entidade uuid",
         "callers": {
           "code": [
@@ -69306,12 +69343,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": "Registra assinatura e aprova a solicitação apenas ao atingir o quorum configurado (achado #6). Quorum = 1 mantém o comportamento anterior. SECURITY INVOKER + RLS: o isolamento continua nas policies.",
+        "comment": "Registra assinatura e aprova a solicitação apenas ao atingir o quorum configurado (achado #6). Quorum = 1 mantém o comportamento anterior. SECURITY INVOKER + RLS: o isolamento continua nas policies. Liga app.aprovacao_rpc só no UPDATE de contas_pagar.aprovado_por, único caminho aceito pelo gatilho trg_contas_pagar_alcada_aprovacao.",
         "config": [
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "153538c1a618cb77",
+        "definition_sha": "b5d2aef3b85c3fdc",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -70714,9 +70751,13 @@
             {
               "file": "supabase/migrations/20260913140000_rpcs_atomicas_fluxos_multi_passo.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 7,
+          "code_total_files": 8,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -70773,9 +70814,13 @@
             {
               "file": "supabase/migrations/20260913140000_rpcs_atomicas_fluxos_multi_passo.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 7,
+          "code_total_files": 8,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -70832,9 +70877,13 @@
             {
               "file": "supabase/migrations/20260913140000_rpcs_atomicas_fluxos_multi_passo.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 7,
+          "code_total_files": 8,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -75923,9 +75972,13 @@
             {
               "file": "supabase/migrations/20261117010000_marcar_contas_vencidas.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [
             "49:marcar-contas-vencidas"
           ],
@@ -101497,6 +101550,12 @@
         "statements": 4,
         "statements_sha": "70b5ffe80c343016",
         "version": "20261129050000"
+      },
+      {
+        "name": "alcada_aprovacao_contas_pagar",
+        "statements": 10,
+        "statements_sha": "cdbe7d42669f720d",
+        "version": "20261129061500"
       }
     ],
     "policies": [
@@ -108954,6 +109013,11 @@
           "publication": "supabase_realtime_messages_publication",
           "schema": "realtime",
           "table": "messages_2026_12_02"
+        },
+        {
+          "publication": "supabase_realtime_messages_publication",
+          "schema": "realtime",
+          "table": "messages_2026_12_03"
         }
       ]
     },
@@ -113947,6 +114011,17 @@
         "status": "enabled",
         "table": "contas_pagar",
         "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_contas_pagar_alcada_aprovacao BEFORE UPDATE OF status, valor_pago, aprovado_por ON contas_pagar FOR EACH ROW WHEN (old.status::text IS DISTINCT FROM new.status::text OR old.valor_pago IS DISTINCT FROM new.valor_pago OR old.aprovado_por IS DISTINCT FROM new.aprovado_por) EXECUTE FUNCTION private.contas_pagar_alcada_aprovacao()",
+        "events": "UPDATE",
+        "function": "private.contas_pagar_alcada_aprovacao",
+        "level": "ROW",
+        "name": "trg_contas_pagar_alcada_aprovacao",
+        "schema": "public",
+        "status": "enabled",
+        "table": "contas_pagar",
+        "timing": "BEFORE"
       },
       {
         "definition": "CREATE TRIGGER set_updated_at_f4f31d38308fe5dff30a BEFORE UPDATE ON contas_receber FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",

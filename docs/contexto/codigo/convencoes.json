@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore: corrige contagem defasada de Edge Functions e stack (AGENTS.md/sistema.md/catálogo) (#612)",
+   "docs: reverifica auditoria de 20/11 contra 101 commits e audita planos novos (#611)",
    "fix: alçada de aprovação de pagamento garantida no banco (contas_pagar) (#610)",
    "infra: admin-ops checa e aplica disable_signup no Auth do projeto (#607)",
-   "fix: baixa em lote de contas a pagar respeita a alçada de aprovação (#609)",
-   "fix: remove autocadastro público da tela de login (#606)",
-   "fix: alinha limites e MIME dos buckets NF-e ao contrato do prod-migrate (#603)"
+   "fix: baixa em lote de contas a pagar respeita a alçada de aprovação (#609)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

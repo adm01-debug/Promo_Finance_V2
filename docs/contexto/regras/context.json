@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "f8e79772c2ee84025a30de296696ca155ab7baa9",
+  "sha": "bbec774649f06451ef7e3f163753dd603c1e0775",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-11-30 01:14 UTC",
+  "generated_at": "2026-11-30 01:19 UTC",
   "files_total": 4210,
   "code_files": 3786,
   "code_lines": 546464
@@ -258047,10 +258047,30 @@
   }
  },
  "git": {
-  "sha": "f8e79772c2ee84025a30de296696ca155ab7baa9",
+  "sha": "bbec774649f06451ef7e3f163753dd603c1e0775",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "bbec774",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "chore: corrige contagem defasada de Edge Functions e stack (AGENTS.md/sistema.md/catálogo) (#612)",
+    "files": [
+     "AGENTS.md",
+     "docs/EDGE_FUNCTIONS_CATALOG.md",
+     "docs/agentes/sistema.md"
+    ]
+   },
+   {
+    "sha": "4373f63",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "docs: reverifica auditoria de 20/11 contra 101 commits e audita planos novos (#611)",
+    "files": [
+     "docs/auditoria/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_2026-11-20.md"
+    ]
+   },
    {
     "sha": "f8e7977",
     "date": "2026-11-29",
@@ -258566,29 +258586,6 @@
      "supabase/migrations/20261126123000_endurece_rls_relatorios_agendados.sql",
      "supabase/migrations/20261126123500_normaliza_proximo_envio_agendados.sql"
     ]
-   },
-   {
-    "sha": "e7ba866",
-    "date": "2026-11-27",
-    "author": "adm01-debug",
-    "subject": "infra: libera os 4 syncs de catalogos RFB no deploy controlado de Edge Functions (#567)",
-    "files": [
-     ".github/workflows/functions-deploy.yml",
-     "docs/agentes/vercel-deploy.md",
-     "supabase/functions/sync-catalogo-ncm-nbs/__tests__/gravar_test.ts",
-     "supabase/functions/sync-catalogo-ncm-nbs/__tests__/montar_test.ts",
-     "supabase/functions/sync-catalogo-ncm-nbs/index.ts",
-     "supabase/functions/sync-catalogo-ncm-nbs/montar.ts"
-    ]
-   },
-   {
-    "sha": "858a8f1",
-    "date": "2026-11-27",
-    "author": "adm01-debug",
-    "subject": "fix(db): reconcilia colunas de elisao_simulacoes_regime nas migrations (#576)",
-    "files": [
-     "supabase/migrations/20261126121500_reconciliar_elisao_simulacoes_regime.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -258661,15 +258658,15 @@
     2
    ],
    [
-    "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql",
+    "AGENTS.md",
     1
    ],
    [
-    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
+    "docs/EDGE_FUNCTIONS_CATALOG.md",
     1
    ],
    [
-    ".github/workflows/supabase-admin-ops.yml",
+    "docs/agentes/sistema.md",
     1
    ]
   ]

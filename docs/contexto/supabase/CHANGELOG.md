@@ -2,6 +2,14 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-11-30 01:19 UTC
+
+- **functions** adicionado (1): `private.contas_pagar_alcada_aprovacao()`
+- **functions** alterado (5): `public.aprovar_solicitacao_pagamento(p_solicitacao_id uuid)`, `public.confirmar_conciliacao_manual(p_transacao_id uuid, p_conta_pagar_id uuid, p_conta_receber_id uuid, p_ajuste_centavos numeric)`, `public.confirmar_conciliacao_manual(p_transacao_id uuid, p_user_id uuid, p_conta_pagar_id uuid, p_conta_receber_id uuid, p_ajuste_centavos numeric)`, `public.confirmar_conciliacao_manual(p_transacao_id uuid, p_user_id uuid, p_conta_pagar_id uuid, p_conta_receber_id uuid, p_ajuste_centavos numeric, p_metadados jsonb)`, `public.marcar_contas_vencidas()`
+- **migrations** adicionado (1): `20261129061500_alcada_aprovacao_contas_pagar`
+- **realtime** adicionado (1): `supabase_realtime_messages_publication:realtime.messages_2026_12_03`
+- **triggers** adicionado (1): `public.contas_pagar.trg_contas_pagar_alcada_aprovacao`
+
 ## 2026-11-29 05:16 UTC
 
 - **migrations** adicionado (1): `20261129050000_alinha_buckets_nfe_storage`

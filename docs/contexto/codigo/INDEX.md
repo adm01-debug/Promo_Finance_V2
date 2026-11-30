@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f8e79772c2ee84025a30de296696ca155ab7baa9` (2026-11-29T22:07:33-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `bbec774649f06451ef7e3f163753dd603c1e0775` (2026-11-29T22:14:52-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -477,8 +477,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. Neste repo NÃO execute `graphify update .` (proibido por AGENTS.md, seção Graphify). O fluxo autorizado é o piloto: `npm run graphify:pilot`, ou `npm run graphify:analyze -- --profile NOME` (revise antes com `npm run graphify:inventory -- --profile NOME`). Resultados privados em graphify-out/piloto-*/; consulte apenas grafo cuja evidencia.json tenha piloto validado e hashes compatíveis com os arquivos atuais.
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- package.json (23)
-- bun.lock (21)
+- package.json (22)
+- bun.lock (20)
 - scripts/integrity/baseline/schema-counts.json (11)
 - src/integrations/supabase/types.ts (10)
 - .github/workflows/ci.yml (9)
@@ -607,7 +607,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/DB_HEALTH.md` — DB_HEALTH — Painel de Saúde do Banco (256 linhas)
 - `docs/DEPLOYMENT.md` — Deployment Guide (60 linhas)
 - `docs/DIAGRAMA_ER.md` — Diagrama ER — núcleo financeiro (155 linhas)
-- `docs/EDGE_FUNCTIONS_CATALOG.md` — Catálogo de Edge Functions (98 linhas)
+- `docs/EDGE_FUNCTIONS_CATALOG.md` — Catálogo de Edge Functions (120 linhas)
 - `docs/FUNCIONALIDADES_SEM_UI.md` — 🔍 Funcionalidades sem UI completa — Promo Finance (168 linhas)
 - `docs/FUNCIONALIDADES_SISTEMA.md` — 📋 Funcionalidades do Sistema — Promo Finance (358 linhas)
 - `docs/GAPS_ENTERPRISE.md` — 🌐 Análise de Gaps Enterprise — Promo Finance (325 linhas)
@@ -652,6 +652,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-29 `bbec774` chore: corrige contagem defasada de Edge Functions e stack (AGENTS.md/sistema.md/catálogo) (#612)
+- 2026-11-29 `4373f63` docs: reverifica auditoria de 20/11 contra 101 commits e audita planos novos (#611)
 - 2026-11-29 `f8e7977` fix: alçada de aprovação de pagamento garantida no banco (contas_pagar) (#610)
 - 2026-11-29 `11f2453` infra: admin-ops checa e aplica disable_signup no Auth do projeto (#607)
 - 2026-11-29 `cde1a7c` fix: baixa em lote de contas a pagar respeita a alçada de aprovação (#609)
@@ -665,8 +667,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-29 `5d849cd` fix: anti-replay temporal nos webhooks (timestamp + nonce) e equals timing-safe (#599)
 - 2026-11-28 `60d74bd` feat: exige desafio MFA aal2 antes de liberar rotas protegidas (#596)
 - 2026-11-28 `0ec48d2` feat: modulo unico de erro HTTP das edge functions (E-154) (#594)
-- 2026-11-28 `050f46e` fix: escopo de empresa fail-closed em hooks de leitura (#597)
-- 2026-11-28 `02afbdb` fix: retry não repete RLS/4xx e refetch ao remontar respeita o staleTime (E-042/E-043) (#593)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f8e79772c2ee84025a30de296696ca155ab7baa9",
+  "commit": "bbec774649f06451ef7e3f163753dd603c1e0775",
   "branch": "main",
-  "data_commit": "2026-11-29T22:07:33-03:00",
+  "data_commit": "2026-11-29T22:14:52-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "bbec774",
+    "data": "2026-11-29",
+    "assunto": "chore: corrige contagem defasada de Edge Functions e stack (AGENTS.md/sistema.md/catálogo) (#612)"
+   },
+   {
+    "sha": "4373f63",
+    "data": "2026-11-29",
+    "assunto": "docs: reverifica auditoria de 20/11 contra 101 commits e audita planos novos (#611)"
+   },
    {
     "sha": "f8e7977",
     "data": "2026-11-29",
@@ -121,19 +131,9 @@
     "sha": "0a94bed",
     "data": "2026-11-28",
     "assunto": "fix: neutraliza XSS e injeção de fórmula nos exports PDF/CSV (E-001/E-004) (#584)"
-   },
-   {
-    "sha": "c09fa73",
-    "data": "2026-11-28",
-    "assunto": "fix: alertas isolados por empresa e aprovação da IA exige UUID no escopo (E-002/E-003) (#586)"
-   },
-   {
-    "sha": "987c91a",
-    "data": "2026-11-28",
-    "assunto": "infra: prod-migrate exige SUPABASE_DB_PASSWORD antes do apply (#583)"
    }
   ],
-  "arquivos_mudados_7d": 524,
+  "arquivos_mudados_7d": 527,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "package.json",
-    "mudancas": 23
+    "mudancas": 22
    },
    {
     "arquivo": "bun.lock",
-    "mudancas": 21
+    "mudancas": 20
    },
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 281
+    "commits": 283
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 19
+    "commits": 17
    }
   ]
  },

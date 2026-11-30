@@ -68,6 +68,10 @@ BEGIN
   END IF;
 
   -- Quorum atingido: aprova de fato, na mesma transação.
+  -- Libera a guarda de autoaprovação do gatilho private.contas_pagar_alcada_aprovacao
+  -- só para este UPDATE (local à transação).
+  PERFORM set_config('app.aprovacao_rpc', 'on', true);
+
   UPDATE public.contas_pagar
      SET aprovado_por = v_uid,
          updated_at = now()
@@ -75,6 +79,7 @@ BEGIN
   RETURNING fornecedor_nome INTO v_fornecedor;
 
   GET DIAGNOSTICS v_linhas = ROW_COUNT;
+  PERFORM set_config('app.aprovacao_rpc', 'off', true);
   IF v_linhas <> 1 THEN
     RAISE EXCEPTION 'conta_pagar_inacessivel' USING ERRCODE = '42501';
   END IF;
