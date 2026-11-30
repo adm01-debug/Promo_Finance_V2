@@ -1,5 +1,5 @@
 -- scripts/migrate-cron-jobs.sql
--- Recria os 33 cron jobs ativos do projeto de origem no projeto de destino.
+-- Recria os 32 cron jobs ativos do projeto de origem no projeto de destino.
 -- Fonte: cron.job WHERE active=true de produção (regenerado em 2026-11-21).
 --
 -- Placeholder substituído por envsubst no wrapper migrate-cron-jobs.sh:
@@ -322,28 +322,21 @@ SELECT cron.schedule(
   $cron$ SELECT public.compare_pg_stat_baseline(); $cron$
 );
 
--- 27. processar-regua-cobranca-diario — processamento da régua de cobrança
-SELECT pg_temp.safe_unschedule('processar-regua-cobranca-diario');
-SELECT cron.schedule(
-  'processar-regua-cobranca-diario', '0 9 * * *',
-  $cron$ select public.processar_regua_cobranca(null, false); $cron$
-);
-
--- 28. recarregar-seeds-fiscais-diario — recarga de seeds fiscais
+-- 27. recarregar-seeds-fiscais-diario — recarga de seeds fiscais
 SELECT pg_temp.safe_unschedule('recarregar-seeds-fiscais-diario');
 SELECT cron.schedule(
   'recarregar-seeds-fiscais-diario', '0 0 * * *',
   $cron$ SELECT public.recarregar_seeds_fiscais('cron') $cron$
 );
 
--- 29. refresh-performance-alerts-weekly — alertas de performance semanais
+-- 28. refresh-performance-alerts-weekly — alertas de performance semanais
 SELECT pg_temp.safe_unschedule('refresh-performance-alerts-weekly');
 SELECT cron.schedule(
   'refresh-performance-alerts-weekly', '0 1 * * 0',
   $cron$ SELECT public.refresh_performance_alerts_weekly() $cron$
 );
 
--- 30. sefaz-dfe-dispatcher-15min — dispatch DFe SEFAZ (edge)
+-- 29. sefaz-dfe-dispatcher-15min — dispatch DFe SEFAZ (edge)
 SELECT pg_temp.safe_unschedule('sefaz-dfe-dispatcher-15min');
 SELECT cron.schedule(
   'sefaz-dfe-dispatcher-15min', '*/15 * * * *',
@@ -357,21 +350,21 @@ SELECT cron.schedule(
   ); $cron$
 );
 
--- 31. sefaz-observability-hourly — checagens de observabilidade SEFAZ
+-- 30. sefaz-observability-hourly — checagens de observabilidade SEFAZ
 SELECT pg_temp.safe_unschedule('sefaz-observability-hourly');
 SELECT cron.schedule(
   'sefaz-observability-hourly', '15 * * * *',
   $cron$ SELECT public.sefaz_run_observability_checks() $cron$
 );
 
--- 32. snapshot-table-bloat-daily — snapshot de bloat de tabelas
+-- 31. snapshot-table-bloat-daily — snapshot de bloat de tabelas
 SELECT pg_temp.safe_unschedule('snapshot-table-bloat-daily');
 SELECT cron.schedule(
   'snapshot-table-bloat-daily', '30 2 * * *',
   $cron$ SELECT public.snapshot_table_bloat() $cron$
 );
 
--- 33. webhook-retry-worker-1min — retry de webhooks (edge)
+-- 32. webhook-retry-worker-1min — retry de webhooks (edge)
 SELECT pg_temp.safe_unschedule('webhook-retry-worker-1min');
 SELECT cron.schedule(
   'webhook-retry-worker-1min', '* * * * *',
@@ -382,17 +375,17 @@ SELECT cron.schedule(
   ) AS request_id; $cron$
 );
 
--- Validação inline: todos os 33 names presentes e ativos
+-- Validação inline: todos os 32 names presentes e ativos
 DO $$
 DECLARE v_count int;
 BEGIN
   SELECT count(*) INTO v_count FROM cron.job
    WHERE active = true
-     AND jobname IN ('auditar-acessos-cross-tenant', 'capture-index-usage-daily', 'capture-slow-queries', 'cleanup-cron-logs', 'cleanup-expired-tokens', 'cleanup-login-attempts', 'cleanup-rpc-obs-metrics-daily', 'cron-failure-watch', 'daily-log-cleanup', 'daily-log-retention', 'detect-query-regressions-5min', 'digest-silenciamentos-erro', 'enviar-digest-conformidade-diario', 'enviar-digest-conformidade-horario', 'executar-regua-cobranca-diaria', 'gerar-alertas-vencimento-diario', 'gerar-contas-recorrentes-diario', 'gerar-snapshots-conformidade-mensal', 'integrity-invariants-hourly', 'maintain-monthly-partitions', 'marcar-contas-vencidas', 'monitor-health-check', 'monitor-table-bloat-daily', 'monitorar-erros-frontend', 'pgss-baseline-cleanup', 'pgss-weekly-baseline', 'processar-regua-cobranca-diario', 'recarregar-seeds-fiscais-diario', 'refresh-performance-alerts-weekly', 'sefaz-dfe-dispatcher-15min', 'sefaz-observability-hourly', 'snapshot-table-bloat-daily', 'webhook-retry-worker-1min');
-  IF v_count <> 33 THEN
-    RAISE EXCEPTION 'Esperado 33 jobs registrados, encontrado %', v_count;
+     AND jobname IN ('auditar-acessos-cross-tenant', 'capture-index-usage-daily', 'capture-slow-queries', 'cleanup-cron-logs', 'cleanup-expired-tokens', 'cleanup-login-attempts', 'cleanup-rpc-obs-metrics-daily', 'cron-failure-watch', 'daily-log-cleanup', 'daily-log-retention', 'detect-query-regressions-5min', 'digest-silenciamentos-erro', 'enviar-digest-conformidade-diario', 'enviar-digest-conformidade-horario', 'executar-regua-cobranca-diaria', 'gerar-alertas-vencimento-diario', 'gerar-contas-recorrentes-diario', 'gerar-snapshots-conformidade-mensal', 'integrity-invariants-hourly', 'maintain-monthly-partitions', 'marcar-contas-vencidas', 'monitor-health-check', 'monitor-table-bloat-daily', 'monitorar-erros-frontend', 'pgss-baseline-cleanup', 'pgss-weekly-baseline', 'recarregar-seeds-fiscais-diario', 'refresh-performance-alerts-weekly', 'sefaz-dfe-dispatcher-15min', 'sefaz-observability-hourly', 'snapshot-table-bloat-daily', 'webhook-retry-worker-1min');
+  IF v_count <> 32 THEN
+    RAISE EXCEPTION 'Esperado 32 jobs registrados, encontrado %', v_count;
   END IF;
-  RAISE NOTICE '✅ 33 cron jobs registrados com sucesso.';
+  RAISE NOTICE '✅ 32 cron jobs registrados com sucesso.';
 END $$;
 
 -- 99. Provisiona anon_key no vault do destino (idempotente) quando presente.
