@@ -54,7 +54,7 @@
       "papeis": [],
       "redireciona": null,
       "menu": [],
-      "arquivos_lidos": 27,
+      "arquivos_lidos": 24,
       "hooks": [
         {
           "nome": "useAuth",
