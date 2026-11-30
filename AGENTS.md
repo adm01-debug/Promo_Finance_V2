@@ -2,6 +2,18 @@
 
 Regras do dono para todo agente de IA; em conflito com `docs/`/README/relatórios, vence este arquivo. Sempre PT-BR. `docs/agentes/`: ler quando indicado.
 
+## Onde fica o código nesta máquina (regra do dono)
+
+- Clone oficial: `~/projetos/Promo_Finance_V2`. **Não trabalhe nele**: pode ser espelho da `main`, sobrescrito por rotina automática.
+- Trabalho local: **worktree em `~/projetos/_worktrees/Promo_Finance_V2/<nome-curto>`**:
+  `git -C ~/projetos/Promo_Finance_V2 worktree add ~/projetos/_worktrees/Promo_Finance_V2/<nome> -b <branch> origin/main`
+- **Proibido** criar clone ou worktree em `/tmp` (some no reboot), `~/` solto, `~/work`, `~/tmp`,
+  `~/hermes-workspaces`, `C:\`, `C:\Temp`, `D:\` ou dentro de pastas de app (`.copilot`, `.codex`).
+  Pasta fora do lugar se perde ou faz outro agente refazer o trabalho. No Claude Code um hook recusa
+  esses comandos; um vigia diário resgata para o repo oficial o que ficar fora do lugar.
+- Ao terminar: push da branch, PR e `git worktree remove <pasta>`. Não deixe commit só local.
+- Sessão de nuvem (cada sessão com o próprio clone) não usa esta máquina: branch nova basta.
+
 ## 1. Contexto, stack, IDs
 
 - Financeiro multi-empresa da Promo Brindes, ~80% pronto, em manutenção. Módulos, integrações, 114 Edge Functions, URLs e IDs completos: `docs/agentes/sistema.md` (ler ao mexer em função/integração ou precisar de URL/ID).
