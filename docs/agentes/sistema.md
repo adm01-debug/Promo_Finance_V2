@@ -29,13 +29,13 @@ Bancos que NÃO são deste projeto: Supabase self-hosted VPS AtomicaBR; `pgxfvjm
 
 | Camada   | Tech                                                              |
 | -------- | ----------------------------------------------------------------- |
-| Frontend | Vite 6, React 18, TypeScript, Tailwind, shadcn/ui, TanStack Query |
+| Frontend | Vite 8, React 19, TypeScript, Tailwind, shadcn/ui, TanStack Query |
 | Backend  | Supabase Cloud (Postgres + RLS + Auth + Edge Functions Deno)      |
 | Testes   | Vitest + Testing Library, Playwright E2E                          |
 | Deploy   | Vercel (time `juca1`) — merge em `main` dispara deploy automático |
 | URL prod | https://app.promo-finance.com                                     |
 
-## Edge Functions (106 funções Deno — principais abaixo)
+## Edge Functions (114 funções Deno — principais abaixo)
 
 - **Financeiro:** categorizar-despesa, conciliacao-ia, executar-regua-cobranca, processar-fila-cobrancas
 - **Tributário:** calculo-iva, decidir-regime, executar-fechamento-tributario, gerar-dre-tributaria,
