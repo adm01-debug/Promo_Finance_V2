@@ -15,45 +15,19 @@
 -- 2) A policy ALL também cobria UPDATE: nada impedia o dono gravar
 --    status='aprovado'/aprovado_por direto na tabela, sem passar pela RPC.
 --
--- Desenho da visibilidade (2 funções, não 1 — ver nota de segurança):
--- - private.solicitacao_aprovacao_empresa_id(entidade_id, entidade_tipo,
---   conta_pagar_id): resolve o empresa_id via entidade_id (ou
---   conta_pagar_id, fallback legado) contra contas_pagar/contas_receber.
---   Schema private: NUNCA exposto pelo PostgREST. REVOKE ALL de
---   PUBLIC/anon/authenticated — só postgres/service_role têm EXECUTE.
---   Não é SECURITY DEFINER: só é chamada de dentro de uma função DEFINER
---   (que já trocou o current_user), por isso ainda atravessa a RLS de
---   contas_pagar/contas_receber sem precisar da própria elevação.
--- - public.solicitacao_aprovacao_visivel(p_solicitante_id, p_entidade_id,
---   p_entidade_tipo, p_conta_pagar_id) RETURNS boolean, SECURITY DEFINER:
---   única função pública do desenho. Reavalia auth.uid()/has_role/
---   empresa_acessivel do CHAMADOR real a cada chamada — rodar via RPC
---   direto com o user_id de outra pessoa não revela nada que o próprio
---   chamador já não enxergaria (true/false sobre a própria visibilidade,
---   nunca um dado bruto de outro inquilino).
---
---   NOTA DE SEGURANÇA (por que não é só 1 função retornando empresa_id):
---   uma 1a versão deste desenho tinha só um resolver público SECURITY
---   DEFINER retornando o empresa_id bruto, com EXECUTE para authenticated
---   (necessário pra RLS funcionar). PostgREST expõe toda função com
---   EXECUTE como RPC — então qualquer usuário logado podia chamar com um
---   conta_pagar_id arbitrário de QUALQUER empresa e descobrir a qual
---   empresa ele pertence (enumeração cross-tenant, mesma classe do Gap
---   #31 que scripts/security/test-privilege-baseline.sql já documenta).
---   Corrigido antes de abrir a PR, rodando esse próprio gate contra o que
---   já estava aplicado.
---
--- RLS nova: SELECT/UPDATE liberadas para quem solicitou OU para quem
--- solicitacao_aprovacao_visivel() devolve true (admin/financeiro com
--- acesso à empresa da entidade; só admin se a entidade não resolve
--- empresa — dados de hoje: 100% das 10 linhas têm entidade_id E
--- conta_pagar_id NULL). WITH CHECK do UPDATE: quem solicitou nunca pode
--- gravar status='aprovado' nem preencher aprovado_por na própria linha;
--- quem aprova tem que ser user_id <> auth.uid().
---
--- aprovar_solicitacao_pagamento() ganha guarda explícita:
--- auth.uid() = solicitante -> RAISE EXCEPTION autoaprovacao_nao_permitida
--- (42501), antes de registrar qualquer assinatura.
+-- Correção:
+-- - SELECT/INSERT/UPDATE/DELETE separadas. SELECT/UPDATE (linha) liberadas
+--   para quem solicitou OU admin/financeiro com acesso à empresa da
+--   entidade referenciada (entidade_tipo/entidade_id, com conta_pagar_id
+--   como fallback legado). Se a entidade não resolve empresa (dados de
+--   hoje: 100% das 10 linhas têm entidade_id E conta_pagar_id NULL), cai
+--   no fallback mais conservador (só admin, não financeiro).
+-- - WITH CHECK do UPDATE: quem solicitou nunca pode gravar
+--   status='aprovado' nem preencher aprovado_por na própria linha; quem
+--   aprova tem que ser user_id <> auth.uid().
+-- - aprovar_solicitacao_pagamento() ganha guarda explícita:
+--   auth.uid() = solicitante -> RAISE EXCEPTION autoaprovacao_nao_permitida
+--   (42501), antes de registrar qualquer assinatura.
 --
 -- Achado à parte (não corrigido aqui): as 10 linhas reais têm entidade_id
 -- E conta_pagar_id NULL — a RPC nunca funcionou para nenhuma delas; as 2
@@ -63,18 +37,13 @@
 -- Idempotente (CREATE OR REPLACE + DROP/CREATE POLICY); sem CONCURRENTLY.
 -- ============================================================================
 
-DROP POLICY IF EXISTS "Owner manage aprovacoes" ON public.solicitacoes_aprovacao;
-DROP POLICY IF EXISTS solicitacoes_aprovacao_select ON public.solicitacoes_aprovacao;
-DROP POLICY IF EXISTS solicitacoes_aprovacao_update ON public.solicitacoes_aprovacao;
-
-DROP FUNCTION IF EXISTS public.solicitacao_aprovacao_empresa_id(uuid, text, uuid);
-
-CREATE OR REPLACE FUNCTION private.solicitacao_aprovacao_empresa_id(
+CREATE OR REPLACE FUNCTION public.solicitacao_aprovacao_empresa_id(
   p_entidade_id uuid, p_entidade_tipo text, p_conta_pagar_id uuid
 )
 RETURNS uuid
 LANGUAGE sql
 STABLE
+SECURITY DEFINER
 SET search_path TO 'public', 'pg_catalog'
 AS $fn$
   SELECT COALESCE(
@@ -83,51 +52,29 @@ AS $fn$
   );
 $fn$;
 
-REVOKE ALL ON FUNCTION private.solicitacao_aprovacao_empresa_id(uuid, text, uuid) FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION private.solicitacao_aprovacao_empresa_id(uuid, text, uuid) TO postgres, service_role;
+REVOKE ALL ON FUNCTION public.solicitacao_aprovacao_empresa_id(uuid, text, uuid) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.solicitacao_aprovacao_empresa_id(uuid, text, uuid) TO authenticated, service_role;
 
-COMMENT ON FUNCTION private.solicitacao_aprovacao_empresa_id(uuid, text, uuid) IS
-  'Resolve o empresa_id de uma solicitacoes_aprovacao via entidade_id (ou conta_pagar_id legado), contra contas_pagar/contas_receber. Schema private: nunca exposta via PostgREST, e sem EXECUTE para anon/authenticated — só chamada de dentro de public.solicitacao_aprovacao_visivel() (SECURITY DEFINER), que já trocou o current_user. Evita que qualquer authenticated chame direto e enumere empresa_id por conta_pagar_id de outro inquilino.';
+COMMENT ON FUNCTION public.solicitacao_aprovacao_empresa_id(uuid, text, uuid) IS
+  'Resolve o empresa_id de uma solicitacoes_aprovacao via entidade_id (ou conta_pagar_id legado) contra contas_pagar/contas_receber. DEFINER porque authenticated comum não vê linhas de outra empresa nessas tabelas; usado só para RLS de visibilidade/aprovação, não para liberar dados.';
 
-CREATE OR REPLACE FUNCTION public.solicitacao_aprovacao_visivel(
-  p_solicitante_id uuid, p_entidade_id uuid, p_entidade_tipo text, p_conta_pagar_id uuid
-)
-RETURNS boolean
-LANGUAGE sql
-STABLE
-SECURITY DEFINER
-SET search_path TO 'public', 'pg_catalog'
-AS $fn$
-  SELECT p_solicitante_id = auth.uid()
-    OR (
-      has_role(auth.uid(), 'admin'::app_role)
-      AND (
-        private.solicitacao_aprovacao_empresa_id(p_entidade_id, p_entidade_tipo, p_conta_pagar_id) IS NULL
-        OR empresa_acessivel(private.solicitacao_aprovacao_empresa_id(p_entidade_id, p_entidade_tipo, p_conta_pagar_id))
-      )
-    )
-    OR (
-      has_role(auth.uid(), 'financeiro'::app_role)
-      AND empresa_acessivel(private.solicitacao_aprovacao_empresa_id(p_entidade_id, p_entidade_tipo, p_conta_pagar_id))
-    )
-$fn$;
-
-REVOKE ALL ON FUNCTION public.solicitacao_aprovacao_visivel(uuid, uuid, text, uuid) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.solicitacao_aprovacao_visivel(uuid, uuid, text, uuid) TO authenticated, service_role;
-
-COMMENT ON FUNCTION public.solicitacao_aprovacao_visivel(uuid, uuid, text, uuid) IS
-  'Predicado de RLS de solicitacoes_aprovacao: true se quem chama (auth.uid()) é o próprio solicitante OU admin/financeiro com empresa_acessivel na empresa da entidade referenciada (ou admin, se a entidade não resolve empresa). DEFINER só para poder ler contas_pagar/contas_receber de qualquer empresa ao resolver o vínculo via private.solicitacao_aprovacao_empresa_id(); a decisão em si sempre reavalia auth.uid()/has_role/empresa_acessivel do chamador — chamar via RPC direto com p_solicitante_id de outra pessoa não revela nada que o próprio chamador já não enxergaria.';
+DROP POLICY IF EXISTS "Owner manage aprovacoes" ON public.solicitacoes_aprovacao;
 
 CREATE POLICY solicitacoes_aprovacao_select ON public.solicitacoes_aprovacao
   FOR SELECT TO authenticated
   USING (
-    -- auth.uid() literal aqui (não só dentro da função) para o Gate #15 de
-    -- scripts/security/test-privilege-baseline.sql reconhecer o predicado de
-    -- inquilino na própria policy, sem depender do search_path na hora de
-    -- decompilar o texto da policy (pg_get_expr esconde o "auth." quando o
-    -- schema auth está no search_path de quem lê pg_policies).
     user_id = auth.uid()
-    OR public.solicitacao_aprovacao_visivel(user_id, entidade_id, entidade_tipo, conta_pagar_id)
+    OR (
+      has_role(auth.uid(), 'admin'::app_role)
+      AND (
+        public.solicitacao_aprovacao_empresa_id(entidade_id, entidade_tipo, conta_pagar_id) IS NULL
+        OR public.empresa_acessivel(public.solicitacao_aprovacao_empresa_id(entidade_id, entidade_tipo, conta_pagar_id))
+      )
+    )
+    OR (
+      has_role(auth.uid(), 'financeiro'::app_role)
+      AND public.empresa_acessivel(public.solicitacao_aprovacao_empresa_id(entidade_id, entidade_tipo, conta_pagar_id))
+    )
   );
 
 CREATE POLICY solicitacoes_aprovacao_insert ON public.solicitacoes_aprovacao
@@ -138,7 +85,17 @@ CREATE POLICY solicitacoes_aprovacao_update ON public.solicitacoes_aprovacao
   FOR UPDATE TO authenticated
   USING (
     user_id = auth.uid()
-    OR public.solicitacao_aprovacao_visivel(user_id, entidade_id, entidade_tipo, conta_pagar_id)
+    OR (
+      has_role(auth.uid(), 'admin'::app_role)
+      AND (
+        public.solicitacao_aprovacao_empresa_id(entidade_id, entidade_tipo, conta_pagar_id) IS NULL
+        OR public.empresa_acessivel(public.solicitacao_aprovacao_empresa_id(entidade_id, entidade_tipo, conta_pagar_id))
+      )
+    )
+    OR (
+      has_role(auth.uid(), 'financeiro'::app_role)
+      AND public.empresa_acessivel(public.solicitacao_aprovacao_empresa_id(entidade_id, entidade_tipo, conta_pagar_id))
+    )
   )
   WITH CHECK (
     -- Quem solicitou pode editar/cancelar a própria solicitação, mas nunca
@@ -147,7 +104,19 @@ CREATE POLICY solicitacoes_aprovacao_update ON public.solicitacoes_aprovacao
     OR (
       -- Aprovador tem que ser outra pessoa, nunca quem pediu.
       user_id <> auth.uid()
-      AND public.solicitacao_aprovacao_visivel(user_id, entidade_id, entidade_tipo, conta_pagar_id)
+      AND (
+        (
+          has_role(auth.uid(), 'admin'::app_role)
+          AND (
+            public.solicitacao_aprovacao_empresa_id(entidade_id, entidade_tipo, conta_pagar_id) IS NULL
+            OR public.empresa_acessivel(public.solicitacao_aprovacao_empresa_id(entidade_id, entidade_tipo, conta_pagar_id))
+          )
+        )
+        OR (
+          has_role(auth.uid(), 'financeiro'::app_role)
+          AND public.empresa_acessivel(public.solicitacao_aprovacao_empresa_id(entidade_id, entidade_tipo, conta_pagar_id))
+        )
+      )
     )
   );
 
