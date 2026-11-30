@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2496)",
+   "TypeScript (2485)",
    "SQL (1168)",
    "Markdown (233)",
    "JavaScript (77)",
@@ -97,7 +97,7 @@
    "type-check:e2e": "tsc -p tsconfig.e2e.json",
    "type-check:strict": "bash scripts/ci/typecheck-strict-baseline.sh"
   },
-  "dependencias": 79,
+  "dependencias": 75,
   "dev_dependencias": 39,
   "principais": {
    "@supabase/supabase-js": "^2.38.4",
@@ -1056,7 +1056,7 @@
   {
    "arquivo": "docs/FUNCIONALIDADES_SISTEMA.md",
    "titulo": "📋 Funcionalidades do Sistema — Promo Finance",
-   "linhas": 358
+   "linhas": 359
   },
   {
    "arquivo": "docs/GAPS_ENTERPRISE.md",
@@ -2135,10 +2135,6 @@
     "ocorrencias": 5
    },
    {
-    "papel": "region",
-    "ocorrencias": 5
-   },
-   {
     "papel": "AMBOS",
     "ocorrencias": 4
    },
@@ -2164,6 +2160,10 @@
    },
    {
     "papel": "progressbar",
+    "ocorrencias": 4
+   },
+   {
+    "papel": "region",
     "ocorrencias": 4
    },
    {
@@ -2199,14 +2199,6 @@
     "ocorrencias": 2
    },
    {
-    "papel": "group",
-    "ocorrencias": 2
-   },
-   {
-    "papel": "separator",
-    "ocorrencias": 2
-   },
-   {
     "papel": "MEMBRO",
     "ocorrencias": 1
    },
@@ -2224,6 +2216,10 @@
    },
    {
     "papel": "editor",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "group",
     "ocorrencias": 1
    },
    {
@@ -2248,6 +2244,10 @@
    },
    {
     "papel": "root",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "separator",
     "ocorrencias": 1
    },
    {

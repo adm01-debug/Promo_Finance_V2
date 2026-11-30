@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "bbec774649f06451ef7e3f163753dd603c1e0775",
+  "sha": "feec139a13610bf05a45c95e9cd508dd0af4bf10",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-11-30 01:19 UTC",
-  "files_total": 4210,
-  "code_files": 3786,
-  "code_lines": 546464
+  "generated_at": "2026-11-30 02:18 UTC",
+  "files_total": 4199,
+  "code_files": 3775,
+  "code_lines": 544043
  },
  "version": "1.3.2",
- "facts_hash": "68a2b3142cfa3a0d",
+ "facts_hash": "8a857615e7dd2c25",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -340,9 +340,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1350,
+   ".ts": 1349,
    ".sql": 1168,
-   ".tsx": 1146,
+   ".tsx": 1136,
    ".mjs": 68,
    ".py": 46,
    ".js": 8,
@@ -68334,7 +68334,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1027,
+  "components_count": 1016,
   "hooks": [
    {
     "name": "useContacts",
@@ -71431,8 +71431,8 @@
   },
   {
    "module": "src/components",
-   "files": 1025,
-   "lines": 171382,
+   "files": 1014,
+   "lines": 168962,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -71548,14 +71548,12 @@
     "@hookform/resolvers",
     "@radix-ui/react-accordion",
     "@radix-ui/react-alert-dialog",
-    "@radix-ui/react-aspect-ratio",
     "@radix-ui/react-collapsible",
     "@radix-ui/react-context-menu",
     "@radix-ui/react-dialog",
     "@radix-ui/react-dropdown-menu",
     "@radix-ui/react-hover-card",
     "@radix-ui/react-label",
-    "@radix-ui/react-menubar",
     "@radix-ui/react-navigation-menu",
     "@radix-ui/react-popover",
     "@radix-ui/react-radio-group",
@@ -71569,7 +71567,9 @@
     "@radix-ui/react-toggle",
     "@radix-ui/react-toggle-group",
     "@radix-ui/react-tooltip",
-    "@tanstack/react-query"
+    "@tanstack/react-query",
+    "@testing-library/react",
+    "@testing-library/user-event"
    ],
    "imports_modules": [
     "src/config",
@@ -72257,7 +72257,7 @@
   {
    "module": "src/pages",
    "files": 269,
-   "lines": 46683,
+   "lines": 46682,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -76964,6 +76964,7 @@
    ],
    "DEV": [
     "src/App.tsx",
+    "src/components/ui/ux-validator.tsx",
     "src/config/env.ts",
     "src/hooks/financial/views.schemas.ts",
     "src/hooks/useLancamentosContabeis.ts",
@@ -82990,10 +82991,6 @@
     "msg": "\n      className={cn("
    },
    {
-    "file": "src/components/ui/carousel.tsx",
-    "msg": "useCarousel must be used within a <Carousel />"
-   },
-   {
     "file": "src/components/ui/chart.tsx",
     "msg": "useChart must be used within a <ChartContainer />"
    },
@@ -86296,6 +86293,14 @@
    {
     "file": "src/components/ui/micro-interactions.helpers.ts",
     "text": "Confetti color palette (hex required by canvas-confetti library)"
+   },
+   {
+    "file": "src/components/ui/ux-validator.tsx",
+    "text": "Ferramenta interna de QA visual (captura/diff de tela, roadmap de validação);"
+   },
+   {
+    "file": "src/components/ui/ux-validator.tsx",
+    "text": "nunca deve aparecer para o usuário final em produção."
    },
    {
     "file": "src/contexts/EmpresaScopeContext.tsx",
@@ -119761,24 +119766,6 @@
     "body": "let score = 0; if (password.length >= 8) score++; if (/[A-Z]/.test(password)) score++; if (/[a-z]/.test(password)) score++; if (/[0-9]/.test(password)) score++; if (/[^A-Za-z0-9]/.test(password)) score++; return score;"
    },
    {
-    "file": "src/components/ui/phone-input.utils.ts",
-    "name": "applyMask",
-    "params": "value: string, mask: string",
-    "body": "const digits = value.replace(/\\D/g, ''); let result = ''; let digitIndex = 0; for (const char of mask) { if (digitIndex >= digits.length) break; if (char === '#') { result += digits[digitIndex]; digitIndex++; } else { result += char; } } return result;"
-   },
-   {
-    "file": "src/components/ui/phone-input.utils.ts",
-    "name": "validatePhone",
-    "params": "phone: string, countryCode: string = 'BR'",
-    "body": "const digits = phone.replace(/\\D/g, ''); const validations: Record<string, (d: string) => boolean> = { BR: (d) => d.length === 10 || d.length === 11, US: (d) => d.length === 10, PT: (d) => d.length === 9, ES: (d) => d.length === 9, FR: (d) => d.length === 9, DE: (d) => d.length >= 10 && d.length <= 11, IT: (d) => d.length === 10, UK: (d) => d.length >= 10 && d.length <= 11, AR: (d) => d.length === 10, MX: (d) => d.length === 10, }; return validations[countryCode]?.(digits) ?? digits.length >= 8;"
-   },
-   {
-    "file": "src/components/ui/phone-input.utils.ts",
-    "name": "validation",
-    "params": "s",
-    "body": "boolean> = {"
-   },
-   {
     "file": "src/components/ui/rank-badge.tsx",
     "name": "RankBadge",
     "params": "{ rank, size = 'md', label, value, showIcon = true, showTrend, animate = true, className, }: RankBadgeProps",
@@ -121851,22 +121838,6 @@
    {
     "file": "src/components/tributario/dashboard/CalculadoraWidget.tsx",
     "line": "staleTime: 5 * 60 * 1000,"
-   },
-   {
-    "file": "src/components/ui/date-range-picker.tsx",
-    "line": "const lastMonth = subMonths(new Date(), 1);"
-   },
-   {
-    "file": "src/components/ui/date-range-picker.tsx",
-    "line": "const yesterday = subDays(new Date(), 1);"
-   },
-   {
-    "file": "src/components/ui/date-range-picker.tsx",
-    "line": "start: subDays(new Date(), 29),"
-   },
-   {
-    "file": "src/components/ui/date-range-picker.tsx",
-    "line": "start: subDays(new Date(), 6),"
    },
    {
     "file": "src/components/ui/lazy-load.utils.tsx",
@@ -126187,6 +126158,10 @@
    {
     "file": "src/components/contas-receber/__tests__/EnviarCobrancaDialog.test.tsx",
     "name": "alterna canal ao clicar"
+   },
+   {
+    "file": "src/components/contas-receber/__tests__/EnviarCobrancaDialog.test.tsx",
+    "name": "canal SMS vem desabilitado (funcionalidade ainda não existe)"
    },
    {
     "file": "src/components/contas-receber/__tests__/WebhookDlqPanel.test.tsx",
@@ -190961,7 +190936,7 @@
   },
   "src/components/boletos/BoletoPreviewPanel.tsx": {
    "path": "src/components/boletos/BoletoPreviewPanel.tsx",
-   "lines": 309,
+   "lines": 311,
    "exports": [
     "function BoletoPreviewPanel"
    ],
@@ -191564,7 +191539,7 @@
   },
   "src/components/cobranca/NegociacaoIA.tsx": {
    "path": "src/components/cobranca/NegociacaoIA.tsx",
-   "lines": 347,
+   "lines": 353,
    "exports": [
     "function NegociacaoIA"
    ],
@@ -196771,7 +196746,7 @@
   },
   "src/components/contas-receber/EnviarCobrancaDialog.tsx": {
    "path": "src/components/contas-receber/EnviarCobrancaDialog.tsx",
-   "lines": 143,
+   "lines": 150,
    "exports": [
     "function EnviarCobrancaDialog"
    ]
@@ -197194,7 +197169,7 @@
   },
   "src/components/contas-receber/__tests__/EnviarCobrancaDialog.test.tsx": {
    "path": "src/components/contas-receber/__tests__/EnviarCobrancaDialog.test.tsx",
-   "lines": 115,
+   "lines": 123,
    "is_test": true,
    "tests": [
     "EnviarCobrancaDialog",
@@ -197211,7 +197186,8 @@
     "fecha dialog ao clicar cancelar",
     "fecha dialog após enviar",
     "inclui nome do cliente na mensagem WhatsApp",
-    "alterna canal ao clicar"
+    "alterna canal ao clicar",
+    "canal SMS vem desabilitado (funcionalidade ainda não existe)"
    ]
   },
   "src/components/contas-receber/__tests__/WebhookDlqPanel.test.tsx": {
@@ -204404,10 +204380,6 @@
     "\n      className={cn("
    ]
   },
-  "src/components/ui/aspect-ratio.tsx": {
-   "path": "src/components/ui/aspect-ratio.tsx",
-   "lines": 6
-  },
   "src/components/ui/avatar.tsx": {
    "path": "src/components/ui/avatar.tsx",
    "lines": 253,
@@ -204491,13 +204463,6 @@
      "value": "spring",
      "kind": "escreve"
     }
-   ]
-  },
-  "src/components/ui/carousel.tsx": {
-   "path": "src/components/ui/carousel.tsx",
-   "lines": 241,
-   "errors": [
-    "useCarousel must be used within a <Carousel />"
    ]
   },
   "src/components/ui/chart.tsx": {
@@ -204609,15 +204574,6 @@
    "lines": 295,
    "doc": "Enhanced Context Menu - Com animações, ícones e ações rápidas"
   },
-  "src/components/ui/currency-input.tsx": {
-   "path": "src/components/ui/currency-input.tsx",
-   "lines": 195,
-   "exports": [
-    "const CurrencyInput",
-    "const SimpleCurrencyInput",
-    "function LabeledCurrencyInput"
-   ]
-  },
   "src/components/ui/data-grid.tsx": {
    "path": "src/components/ui/data-grid.tsx",
    "lines": 420,
@@ -204639,20 +204595,6 @@
      "name": "SortDirection",
      "values": "asc | desc"
     }
-   ]
-  },
-  "src/components/ui/date-range-picker.tsx": {
-   "path": "src/components/ui/date-range-picker.tsx",
-   "lines": 301,
-   "exports": [
-    "interface DateRange",
-    "function DateRangePicker"
-   ],
-   "temporal": [
-    "const lastMonth = subMonths(new Date(), 1);",
-    "const yesterday = subDays(new Date(), 1);",
-    "start: subDays(new Date(), 29),",
-    "start: subDays(new Date(), 6),"
    ]
   },
   "src/components/ui/dialog.tsx": {
@@ -204823,10 +204765,6 @@
     "function QuickHelpCard"
    ]
   },
-  "src/components/ui/input-otp.tsx": {
-   "path": "src/components/ui/input-otp.tsx",
-   "lines": 70
-  },
   "src/components/ui/input.tsx": {
    "path": "src/components/ui/input.tsx",
    "lines": 376,
@@ -204885,10 +204823,6 @@
     "function PageLoading",
     "function TableShimmerSkeleton"
    ]
-  },
-  "src/components/ui/menubar.tsx": {
-   "path": "src/components/ui/menubar.tsx",
-   "lines": 220
   },
   "src/components/ui/micro-interactions.helpers.ts": {
    "path": "src/components/ui/micro-interactions.helpers.ts",
@@ -204978,43 +204912,6 @@
     "function Pagination",
     "function PaginationWithInfo",
     "function PaginationWithPageSize"
-   ]
-  },
-  "src/components/ui/phone-input.tsx": {
-   "path": "src/components/ui/phone-input.tsx",
-   "lines": 267,
-   "exports": [
-    "const PhoneInput",
-    "function BrazilPhoneInput"
-   ]
-  },
-  "src/components/ui/phone-input.utils.ts": {
-   "path": "src/components/ui/phone-input.utils.ts",
-   "lines": 65,
-   "exports": [
-    "interface Country",
-    "const countries",
-    "function applyMask",
-    "function removeMask",
-    "function validatePhone",
-    "function formatPhone"
-   ],
-   "calc_fns": [
-    {
-     "name": "applyMask",
-     "params": "value: string, mask: string",
-     "body": "const digits = value.replace(/\\D/g, ''); let result = ''; let digitIndex = 0; for (const char of mask) { if (digitIndex >= digits.length) break; if (char === '#') { result += digits[digitIndex]; digitIndex++; } else { result += char; } } return result;"
-    },
-    {
-     "name": "validatePhone",
-     "params": "phone: string, countryCode: string = 'BR'",
-     "body": "const digits = phone.replace(/\\D/g, ''); const validations: Record<string, (d: string) => boolean> = { BR: (d) => d.length === 10 || d.length === 11, US: (d) => d.length === 10, PT: (d) => d.length === 9, ES: (d) => d.length === 9, FR: (d) => d.length === 9, DE: (d) => d.length >= 10 && d.length <= 11, IT: (d) => d.length === 10, UK: (d) => d.length >= 10 && d.length <= 11, AR: (d) => d.length === 10, MX: (d) => d.length === 10, }; return validations[countryCode]?.(digits) ?? digits.length >= 8;"
-    },
-    {
-     "name": "validation",
-     "params": "s",
-     "body": "boolean> = {"
-    }
    ]
   },
   "src/components/ui/popover.tsx": {
@@ -205161,14 +205058,6 @@
    "path": "src/components/ui/resizable.tsx",
    "lines": 60
   },
-  "src/components/ui/rich-text-editor.tsx": {
-   "path": "src/components/ui/rich-text-editor.tsx",
-   "lines": 439,
-   "exports": [
-    "function RichTextEditor",
-    "function MarkdownEditor"
-   ]
-  },
   "src/components/ui/scroll-area.tsx": {
    "path": "src/components/ui/scroll-area.tsx",
    "lines": 45
@@ -205283,14 +205172,6 @@
     }
    ]
   },
-  "src/components/ui/split-button.tsx": {
-   "path": "src/components/ui/split-button.tsx",
-   "lines": 289,
-   "exports": [
-    "function SplitButton",
-    "function DropdownButton"
-   ]
-  },
   "src/components/ui/status-badge.tsx": {
    "path": "src/components/ui/status-badge.tsx",
    "lines": 234,
@@ -205336,16 +205217,6 @@
      "value": "spring",
      "kind": "escreve"
     }
-   ]
-  },
-  "src/components/ui/tag-input.tsx": {
-   "path": "src/components/ui/tag-input.tsx",
-   "lines": 356,
-   "exports": [
-    "function TagInput",
-    "function TagsDisplay",
-    "function TagButton",
-    "function TagFilter"
    ]
   },
   "src/components/ui/textarea.tsx": {
@@ -205421,9 +205292,12 @@
   },
   "src/components/ui/ux-validator.tsx": {
    "path": "src/components/ui/ux-validator.tsx",
-   "lines": 332,
+   "lines": 338,
    "exports": [
     "const VisualValidator"
+   ],
+   "env": [
+    "DEV"
    ],
    "errors": [
     "Erro ao capturar screenshot"
@@ -205504,6 +205378,10 @@
      "value": "pending",
      "kind": "escreve"
     }
+   ],
+   "rule_comments": [
+    "Ferramenta interna de QA visual (captura/diff de tela, roadmap de validação);",
+    "nunca deve aparecer para o usuário final em produção."
    ],
    "calc_fns": [
     {
@@ -232979,7 +232857,7 @@
   },
   "src/pages/Asaas.parts.tsx": {
    "path": "src/pages/Asaas.parts.tsx",
-   "lines": 407,
+   "lines": 406,
    "exports": [
     "function AsaasHeader",
     "function AsaasKpis",
@@ -258047,10 +257925,40 @@
   }
  },
  "git": {
-  "sha": "bbec774649f06451ef7e3f163753dd603c1e0775",
+  "sha": "feec139a13610bf05a45c95e9cd508dd0af4bf10",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "feec139",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "fix: 3 achados da varredura — boleto Asaas, SMS fake e contagens desatualizadas (#613)",
+    "files": [
+     "ESTADO_ATUAL.md",
+     "bun.lock",
+     "docs/FUNCIONALIDADES_SISTEMA.md",
+     "docs/ci/MATRIZ_EDGE_TABELA.md",
+     "package.json",
+     "src/components/boletos/BoletoPreviewPanel.tsx",
+     "src/components/cobranca/NegociacaoIA.tsx",
+     "src/components/contas-receber/EnviarCobrancaDialog.tsx",
+     "src/components/contas-receber/__tests__/EnviarCobrancaDialog.test.tsx",
+     "src/components/ui/aspect-ratio.tsx",
+     "src/components/ui/carousel.tsx",
+     "src/components/ui/currency-input.tsx",
+     "src/components/ui/date-range-picker.tsx",
+     "src/components/ui/input-otp.tsx",
+     "src/components/ui/menubar.tsx",
+     "src/components/ui/phone-input.tsx",
+     "src/components/ui/phone-input.utils.ts",
+     "src/components/ui/rich-text-editor.tsx",
+     "src/components/ui/split-button.tsx",
+     "src/components/ui/tag-input.tsx",
+     "src/components/ui/ux-validator.tsx",
+     "src/pages/Asaas.parts.tsx"
+    ]
+   },
    {
     "sha": "bbec774",
     "date": "2026-11-29",
@@ -258563,29 +258471,6 @@
      "supabase/migrations/20261126193000_analises_credito.sql",
      "supabase/migrations/20261126200000_analises_credito_limite_aplicado.sql"
     ]
-   },
-   {
-    "sha": "254c8f9",
-    "date": "2026-11-27",
-    "author": "adm01-debug",
-    "subject": "infra: agendar os crons tributarios que nunca rodavam (#572)",
-    "files": [
-     "src/hooks/__tests__/useAlertasTributarios.realtime.test.ts",
-     "src/hooks/__tests__/useRelatoriosTributariosAgendados.test.ts",
-     "src/hooks/useAlertasTributarios.ts",
-     "src/hooks/useRelatoriosTributariosAgendados.ts",
-     "src/lib/__tests__/crons-tributarios.contract.test.ts",
-     "src/lib/arquitetura/grafo-observado.json",
-     "supabase/config.toml",
-     "supabase/functions/_shared/cors.ts",
-     "supabase/functions/gerar-alertas-tributarios/__tests__/bootstrapHttp.test.ts",
-     "supabase/functions/gerar-alertas-tributarios/__tests__/decidirAlerta.test.ts",
-     "supabase/functions/gerar-alertas-tributarios/index.ts",
-     "supabase/functions/gerar-relatorio-anual/index.ts",
-     "supabase/migrations/20261126122000_cron_tributarios_alertas_relatorios.sql",
-     "supabase/migrations/20261126123000_endurece_rls_relatorios_agendados.sql",
-     "supabase/migrations/20261126123500_normaliza_proximo_envio_agendados.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -258599,10 +258484,6 @@
    ],
    [
     "src/hooks/useContasPagarLogic.ts",
-    2
-   ],
-   [
-    "supabase/migrations/20261126122000_cron_tributarios_alertas_relatorios.sql",
     2
    ],
    [
@@ -258654,19 +258535,23 @@
     2
    ],
    [
-    "supabase/functions/gerar-relatorio-anual/index.ts",
-    2
-   ],
-   [
-    "AGENTS.md",
+    "ESTADO_ATUAL.md",
     1
    ],
    [
-    "docs/EDGE_FUNCTIONS_CATALOG.md",
+    "bun.lock",
     1
    ],
    [
-    "docs/agentes/sistema.md",
+    "docs/FUNCIONALIDADES_SISTEMA.md",
+    1
+   ],
+   [
+    "docs/ci/MATRIZ_EDGE_TABELA.md",
+    1
+   ],
+   [
+    "package.json",
     1
    ]
   ]

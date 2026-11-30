@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "bbec774649f06451ef7e3f163753dd603c1e0775",
+  "commit": "feec139a13610bf05a45c95e9cd508dd0af4bf10",
   "branch": "main",
-  "data_commit": "2026-11-29T22:14:52-03:00",
+  "data_commit": "2026-11-29T23:17:41-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "feec139",
+    "data": "2026-11-29",
+    "assunto": "fix: 3 achados da varredura — boleto Asaas, SMS fake e contagens desatualizadas (#613)"
+   },
    {
     "sha": "bbec774",
     "data": "2026-11-29",
@@ -126,14 +131,9 @@
     "sha": "51c04e2",
     "data": "2026-11-28",
     "assunto": "fix: parcelas do acordo no dia certo e em centavos inteiros (E-017/E-018) (#585)"
-   },
-   {
-    "sha": "0a94bed",
-    "data": "2026-11-28",
-    "assunto": "fix: neutraliza XSS e injeção de fórmula nos exports PDF/CSV (E-001/E-004) (#584)"
    }
   ],
-  "arquivos_mudados_7d": 527,
+  "arquivos_mudados_7d": 546,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -148,16 +148,16 @@
     "mudancas": 136
    },
    {
+    "pasta": "src/components/ui",
+    "mudancas": 123
+   },
+   {
     "pasta": "src/components/admin",
     "mudancas": 120
    },
    {
     "pasta": "src/components/reforma-tributaria",
     "mudancas": 116
-   },
-   {
-    "pasta": "src/components/ui",
-    "mudancas": 111
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/components/contas-receber",
-    "mudancas": 67
+    "mudancas": 69
    },
    {
     "pasta": "src/components/tributario",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "bun.lock",
-    "mudancas": 20
+    "mudancas": 21
    },
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
@@ -238,10 +238,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "docs/ci/README.md",
-    "mudancas": 7
-   },
-   {
     "arquivo": "env.manifest.json",
     "mudancas": 7
    },
@@ -256,6 +252,10 @@
    {
     "arquivo": "supabase/functions/asaas-proxy/index.ts",
     "mudancas": 7
+   },
+   {
+    "arquivo": "docs/ci/README.md",
+    "mudancas": 6
    },
    {
     "arquivo": "docs/prod-readiness.md",
@@ -278,6 +278,10 @@
     "mudancas": 5
    },
    {
+    "arquivo": "docs/ci/MATRIZ_EDGE_TABELA.md",
+    "mudancas": 5
+   },
+   {
     "arquivo": "scripts/generate-env-manifest.mjs",
     "mudancas": 5
    },
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": "src/App.tsx",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "src/components/dashboard/DashboardExecutivo.tsx",
     "mudancas": 5
    }
   ],
@@ -310,15 +310,15 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4171,
-  "arquivos_codigo": 2617,
-  "linhas_codigo": 472032,
+  "arquivos_total": 4160,
+  "arquivos_codigo": 2606,
+  "linhas_codigo": 469622,
   "rotas": 131,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 120,
   "modulos": 129,
-  "componentes": 997,
+  "componentes": 988,
   "hooks": 280,
   "edge_functions": 114,
   "tabelas": 321,
@@ -639,8 +639,8 @@
    "linhas": 44
   },
   "src/components": {
-   "arquivos": 1025,
-   "linhas": 170357
+   "arquivos": 1014,
+   "linhas": 167948
   },
   "src/config": {
    "arquivos": 2,
@@ -672,7 +672,7 @@
   },
   "src/pages": {
    "arquivos": 269,
-   "linhas": 46414
+   "linhas": 46413
   },
   "src/routes": {
    "arquivos": 17,
@@ -1111,33 +1111,24 @@
    "src/components/nfe/SefazStatusPanel.tsx",
    "src/components/reforma-tributaria/KPIComparativo.tsx",
    "src/components/tributario/pf/ResultadoPf.tsx",
-   "src/components/ui/carousel.tsx",
    "src/components/ui/chart.tsx",
    "src/components/ui/collapse.tsx",
    "src/components/ui/context-menu.tsx",
-   "src/components/ui/currency-input.tsx",
    "src/components/ui/data-grid.tsx",
    "src/components/ui/data-table.tsx",
-   "src/components/ui/date-range-picker.tsx",
    "src/components/ui/drawer.tsx",
    "src/components/ui/dropdown.tsx",
    "src/components/ui/file-upload.tsx",
    "src/components/ui/hover-card.tsx",
-   "src/components/ui/input-otp.tsx",
-   "src/components/ui/menubar.tsx",
    "src/components/ui/modal.tsx",
    "src/components/ui/navigation-menu.tsx",
    "src/components/ui/pagination.tsx",
-   "src/components/ui/phone-input.tsx",
    "src/components/ui/radio.tsx",
    "src/components/ui/resizable-panels.tsx",
    "src/components/ui/resizable.tsx",
-   "src/components/ui/rich-text-editor.tsx",
    "src/components/ui/search-input.tsx",
    "src/components/ui/sidebar.tsx",
-   "src/components/ui/split-button.tsx",
    "src/components/ui/status-badge.tsx",
-   "src/components/ui/tag-input.tsx",
    "src/components/ui/tree-view.tsx",
    "src/components/ui/wizard.tsx",
    "src/hooks/usePrefetchRoutes.tsx"

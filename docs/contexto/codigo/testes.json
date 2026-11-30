@@ -1100,11 +1100,11 @@
   {
    "arquivo": "src/components/contas-receber/__tests__/EnviarCobrancaDialog.test.tsx",
    "tipo": "unit",
-   "linhas": 114,
+   "linhas": 122,
    "testa": [
     "src/components/contas-receber/EnviarCobrancaDialog.tsx"
    ],
-   "casos": 13
+   "casos": 14
   },
   {
    "arquivo": "src/components/contas-receber/__tests__/vincular-manualmente-baixa.test.tsx",

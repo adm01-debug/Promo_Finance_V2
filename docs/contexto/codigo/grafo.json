@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2062,
- "arestas": 8645,
+ "nos": 2051,
+ "arestas": 8628,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 533
+   "importado_por": 530
   },
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -22,7 +22,7 @@
   },
   {
    "arquivo": "src/lib/utils.ts",
-   "importado_por": 315
+   "importado_por": 306
   },
   {
    "arquivo": "src/lib/formatters.ts",
@@ -30,7 +30,7 @@
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 222
+   "importado_por": 221
   },
   {
    "arquivo": "src/components/ui/select.tsx",
@@ -42,7 +42,7 @@
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 142
+   "importado_por": 141
   },
   {
    "arquivo": "src/components/ui/table.tsx",
@@ -241,38 +241,28 @@
   "src/components/tributario/calculadora/schemas.ts",
   "src/components/tributario/pf/ResultadoPf.tsx",
   "src/components/ui/action-button.hooks.ts",
-  "src/components/ui/aspect-ratio.tsx",
-  "src/components/ui/carousel.tsx",
   "src/components/ui/chart.tsx",
   "src/components/ui/collapse.tsx",
   "src/components/ui/command.hooks.ts",
   "src/components/ui/confirmation-dialog.hooks.tsx",
   "src/components/ui/context-menu.tsx",
-  "src/components/ui/currency-input.tsx",
   "src/components/ui/data-grid.tsx",
   "src/components/ui/data-table.tsx",
-  "src/components/ui/date-range-picker.tsx",
   "src/components/ui/drawer.tsx",
   "src/components/ui/dropdown.tsx",
   "src/components/ui/file-upload.tsx",
   "src/components/ui/hover-card.tsx",
-  "src/components/ui/input-otp.tsx",
   "src/components/ui/lazy-load.utils.tsx",
-  "src/components/ui/menubar.tsx",
   "src/components/ui/modal.tsx",
   "src/components/ui/navigation-menu.tsx",
   "src/components/ui/pagination.tsx",
-  "src/components/ui/phone-input.tsx",
   "src/components/ui/radio.tsx",
   "src/components/ui/resizable-panels.tsx",
   "src/components/ui/resizable.tsx",
-  "src/components/ui/rich-text-editor.tsx",
   "src/components/ui/search-input.tsx",
   "src/components/ui/sidebar.tsx",
   "src/components/ui/sonner.tsx",
-  "src/components/ui/split-button.tsx",
   "src/components/ui/status-badge.tsx",
-  "src/components/ui/tag-input.tsx",
   "src/components/ui/tree-view.tsx",
   "src/components/ui/wizard.tsx",
   "src/hooks/useCancelamentoNFe.ts",

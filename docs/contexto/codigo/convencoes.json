@@ -6,7 +6,7 @@
    "src/pages (128)"
   ],
   "componentes": [
-   "src/components (783)",
+   "src/components (774)",
    "src/pages (209)",
    "src/hooks (2)"
   ],
@@ -39,7 +39,7 @@
   ]
  },
  "nomenclatura": {
-  "componentes": "PascalCase (90%)",
+  "componentes": "PascalCase (91%)",
   "hooks": "use + PascalCase",
   "servicos": "camelCase (49%)",
   "edge_functions": "kebab-case (99%)",
@@ -47,7 +47,7 @@
  },
  "barrels_index": 34,
  "extensao_componentes": [
-  ".tsx (997)"
+  ".tsx (988)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: 3 achados da varredura — boleto Asaas, SMS fake e contagens desatualizadas (#613)",
    "chore: corrige contagem defasada de Edge Functions e stack (AGENTS.md/sistema.md/catálogo) (#612)",
    "docs: reverifica auditoria de 20/11 contra 101 commits e audita planos novos (#611)",
    "fix: alçada de aprovação de pagamento garantida no banco (contas_pagar) (#610)",
-   "infra: admin-ops checa e aplica disable_signup no Auth do projeto (#607)",
-   "fix: baixa em lote de contas a pagar respeita a alçada de aprovação (#609)"
+   "infra: admin-ops checa e aplica disable_signup no Auth do projeto (#607)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bbec774649` · branch `main` · 2026-11-30 01:19 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `feec139a13` · branch `main` · 2026-11-30 02:18 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2753,18 +2753,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
   let score = 0; if (password.length >= 8) score++; if (/[A-Z]/.test(password)) score++; if (/[a-z]/.test(password)) score++; if (/[0-9]/.test(password)) score++; if (/[^A-Za-z0-9]/.test(password)) score++; return score;
   ```
-- **applyMask(value: string, mask: string)** — `src/components/ui/phone-input.utils.ts`
-  ```
-  const digits = value.replace(/\D/g, ''); let result = ''; let digitIndex = 0; for (const char of mask) { if (digitIndex >= digits.length) break; if (char === '#') { result += digits[digitIndex]; digitIndex++; } else { result += char; } } return result;
-  ```
-- **validatePhone(phone: string, countryCode: string = 'BR')** — `src/components/ui/phone-input.utils.ts`
-  ```
-  const digits = phone.replace(/\D/g, ''); const validations: Record<string, (d: string) => boolean> = { BR: (d) => d.length === 10 || d.length === 11, US: (d) => d.length === 10, PT: (d) => d.length === 9, ES: (d) => d.length === 9, FR: (d) => d.length === 9, DE: (d) => d.length >= 10 && d.length <= 11, IT: (d) => d.length === 10, UK: (d) => d.length >= 10 && d.length <= 11, AR: (d) => d.length === 10, MX: (d) => d.length === 10, }; return validations[countryCode]?.(digits) ?? digits.length >= 8;
-  ```
-- **validation(s)** — `src/components/ui/phone-input.utils.ts`
-  ```
-  boolean> = {
-  ```
 - **RankBadge({ rank, size = 'md', label, value, showIcon = true, showTrend, animate = true, className, }: RankBadgeProps)** — `src/components/ui/rank-badge.tsx`
   ```
   const config = rankConfig[rank]; const sizeStyles = sizeConfig[size]; const Icon = config.icon; const TrendIcon = showTrend === 'up' ? TrendingUp : showTrend === 'down' ? TrendingDown : Minus; const content = ( <span className={cn( 'inline-flex items-center rounded-lg font-semibold transition-all duration-200', sizeStyles.container, config.className, animate && rank === 'gold' && 'hover:animate-wiggle', className )} > {showIcon && <Icon className={cn(sizeStyles.icon, 'shrink-0')} />} <span>{labe …
@@ -4652,10 +4640,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `window.setTimeout(() => observer.disconnect(), 5000);` | `src/components/providers/NavigationTracker.tsx` |
 | `const dias = Math.floor((alvo - Date.now()) / (1000 * 60 * 60 * 24));` | `src/components/tributario/CertificadosDigitaisTab.tsx` |
 | `staleTime: 5 * 60 * 1000,` | `src/components/tributario/dashboard/CalculadoraWidget.tsx` |
-| `const lastMonth = subMonths(new Date(), 1);` | `src/components/ui/date-range-picker.tsx` |
-| `const yesterday = subDays(new Date(), 1);` | `src/components/ui/date-range-picker.tsx` |
-| `start: subDays(new Date(), 29),` | `src/components/ui/date-range-picker.tsx` |
-| `start: subDays(new Date(), 6),` | `src/components/ui/date-range-picker.tsx` |
 | `setTimeout(() => resolve(lazyImport()), 1000 * Math.pow(2, retryCount - 1))` | `src/components/ui/lazy-load.utils.tsx` |
 | `end: subDays(startOfDay(new Date()), 1),` | `src/components/ui/quick-date-filters.tsx` |
 | `start: startOfDay(subDays(new Date(), 29)),` | `src/components/ui/quick-date-filters.tsx` |
@@ -5288,7 +5272,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Falha na simulação:  | `src/components/contabilidade/contabilizacao-automatica/useContabilizacaoMutations.ts` |
 | Mapeamento incompleto: preencha nome e contas de D/C | `src/components/contabilidade/contabilizacao-automatica/useContabilizacaoMutations.ts` |
 | Preencha nome, conta débito e conta crédito | `src/components/contabilidade/contabilizacao-automatica/useContabilizacaoMutations.ts` |
-| … +833 linhas — lista completa em `context.json` | |
+| … +832 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5347,7 +5331,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261101120500_rls_elisao_catalogo.sql` |
 | `admin_global` | `supabase/migrations/20261101120500_rls_elisao_catalogo.sql` |
 
-## K. Testes como especificação (4388 testes em 389 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4389 testes em 389 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5424,12 +5408,12 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/tributario/calculadora/__tests__/regimes.test.ts` | 17 | calcularLucroPresumido · comércio presume 8% IRPJ / 12% CSLL · rejeita receita > R$ 78 mi · PIS/COFINS cumulativo (0,65% + 3%) … |
 | `src/lib/tributario/elisao/__tests__/orquestrador-elisao.e2e.test.ts` | 17 | E2E orquestrador-elisao — cobertura das 9 estratégias · Lucro Real maximiza estratégias aplicáveis vs Lucro Presumido vs Simples · JCP só é aplicável em Lucro Real com PL e lucro suficientes · REINTEGRA aplicável apenas com receita de exportação > 0 … |
 | `src/components/contas-receber/__tests__/ContasReceberFilters.test.tsx` | 16 | ContasReceberFilters · Busca textual · renderiza input de busca · chama onSearchChange ao digitar … |
+| `src/components/contas-receber/__tests__/EnviarCobrancaDialog.test.tsx` | 16 | EnviarCobrancaDialog · Gap #2 - Enviar Cobrança funcional · renderiza dialog quando open=true · não renderiza quando conta é null … |
 | `src/components/ui/__tests__/alert.test.tsx` | 16 | Alert · renders with children · has role= · renders default variant with bg-muted … |
 | `src/lib/__tests__/regua-cobranca-template.contract.test.ts` | 16 | executar-regua-cobranca — usa o template real · consulta templates_cobranca · carrega o template em cada envio (chamada real, não código morto) · seleciona assunto e corpo do template … |
 | `src/lib/tributario/__tests__/catalogos-coerencia-iss.test.ts` | 16 | normalizarItemIss · padroniza zeros à esquerda e espaços · devolve o valor original quando o formato é inesperado · compararItensIssComCatalogo … |
 | `src/lib/tributario/__tests__/icms-overlay-mva.test.ts` | 16 | overlay de MVA/ST — validação defensiva · normaliza MVA em percentual e indexa por NCM · rejeita NCM fora do formato, MVA acima do teto e duplicidade · rejeita vínculo sem UF signatária válida … |
 | `src/components/contas-receber/__tests__/AplicarDescontoDialog.test.tsx` | 15 | AplicarDescontoDialog · Gap #12 - Aplicar desconto · renderiza dialog quando open=true · não renderiza quando conta é null … |
-| `src/components/contas-receber/__tests__/EnviarCobrancaDialog.test.tsx` | 15 | EnviarCobrancaDialog · Gap #2 - Enviar Cobrança funcional · renderiza dialog quando open=true · não renderiza quando conta é null … |
 | `src/components/ui/__tests__/button.test.tsx` | 15 | Button · renders with text · renders default variant with bg-acc (Vela) · renders destructive variant … |
 | `src/components/ui/__tests__/input.test.tsx` | 15 | Input · renders with placeholder · renders default variant with border · renders filled variant … |
 | `src/hooks/__tests__/savedFilterDedup.test.ts` | 15 | savedFilterDedup > checkShouldDispatch · aceita evento novo nunca visto · rejeita duplicata in-session via Set · rejeita evento mais antigo ou igual ao last_seen_at (cross-refresh) … |
@@ -6063,6 +6047,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Radix ou gerenciador ausente) não pode fechar os de baixo junto. | `src/components/ui/confirmation-dialog.tsx` |
 | INPUT WITH VALIDATION | `src/components/ui/input.tsx` |
 | Confetti color palette (hex required by canvas-confetti library) | `src/components/ui/micro-interactions.helpers.ts` |
+| Ferramenta interna de QA visual (captura/diff de tela, roadmap de validação); | `src/components/ui/ux-validator.tsx` |
+| nunca deve aparecer para o usuário final em produção. | `src/components/ui/ux-validator.tsx` |
 | mudou: eles só reagem a estes eventos, disparados historicamente apenas pelo | `src/contexts/EmpresaScopeContext.tsx` |
 | leem `currentEmpresaId`. Use `ids` apenas para escolher alvos de ação | `src/contexts/useEmpresaScope.ts` |
 | - Severidades: somente valores conhecidos. Lista vazia só é aceita se o | `src/hooks/anomaliaPreferencesValidation.ts` |
@@ -6244,6 +6230,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | * O PostgREST corta a resposta no seu limite de linhas e nao sinaliza o corte, | `src/lib/paginar-postgrest.ts` |
 | * Y-coordinate (mm) onde o conteúdo da página deve começar, | `src/lib/pdf-layout.ts` |
 | Deve ser chamado APÓS todo o conteúdo ter sido escrito. | `src/lib/pdf-layout.ts` |
-| validação contábil seja integralmente testável em unidade. | `src/lib/plano-contas-csv-importer.ts` |
-| - `natureza` deve ser devedora ou credora; `tipo` deve pertencer ao conjunto | `src/lib/plano-contas-csv-importer.ts` |
-| … +591 linhas — lista completa em `context.json` | |
+| … +593 linhas — lista completa em `context.json` | |

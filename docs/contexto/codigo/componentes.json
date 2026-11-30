@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 997,
- "orfaos": 38,
+ "total": 988,
+ "orfaos": 29,
  "nomes_duplicados": {
   "Accordion": [
    "src/components/ui/accordion.tsx",
@@ -2721,7 +2721,7 @@
     "BoletoPreviewPanel"
    ],
    "export_default": null,
-   "linhas": 308,
+   "linhas": 310,
    "dominio": "components/boletos",
    "hooks_locais": [],
    "tabelas": [],
@@ -3092,7 +3092,7 @@
     "NegociacaoIA"
    ],
    "export_default": null,
-   "linhas": 346,
+   "linhas": 352,
    "dominio": "components/cobranca",
    "hooks_locais": [],
    "tabelas": [],
@@ -5857,7 +5857,7 @@
     "EnviarCobrancaDialog"
    ],
    "export_default": null,
-   "linhas": 142,
+   "linhas": 149,
    "dominio": "components/contas-receber",
    "hooks_locais": [],
    "tabelas": [],
@@ -11155,7 +11155,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 531,
+   "usado_por": 528,
    "orfao": false
   },
   {
@@ -11198,25 +11198,6 @@
    "edges": [],
    "usado_por": 481,
    "orfao": false
-  },
-  {
-   "arquivo": "src/components/ui/carousel.tsx",
-   "exports": [
-    "Carousel",
-    "CarouselApi",
-    "CarouselContent",
-    "CarouselItem",
-    "CarouselNext",
-    "CarouselPrevious"
-   ],
-   "export_default": null,
-   "linhas": 240,
-   "dominio": "components/ui",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
   },
   {
    "arquivo": "src/components/ui/chart.tsx",
@@ -11359,22 +11340,6 @@
    "orfao": true
   },
   {
-   "arquivo": "src/components/ui/currency-input.tsx",
-   "exports": [
-    "CurrencyInput",
-    "LabeledCurrencyInput",
-    "SimpleCurrencyInput"
-   ],
-   "export_default": "CurrencyInput",
-   "linhas": 194,
-   "dominio": "components/ui",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
-  },
-  {
    "arquivo": "src/components/ui/data-grid.tsx",
    "exports": [
     "Column",
@@ -11408,21 +11373,6 @@
    "orfao": true
   },
   {
-   "arquivo": "src/components/ui/date-range-picker.tsx",
-   "exports": [
-    "DateRange",
-    "DateRangePicker"
-   ],
-   "export_default": "DateRangePicker",
-   "linhas": 300,
-   "dominio": "components/ui",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
-  },
-  {
    "arquivo": "src/components/ui/dialog.tsx",
    "exports": [
     "Dialog",
@@ -11442,7 +11392,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 142,
+   "usado_por": 141,
    "orfao": false
   },
   {
@@ -11622,23 +11572,6 @@
    "orfao": false
   },
   {
-   "arquivo": "src/components/ui/input-otp.tsx",
-   "exports": [
-    "InputOTP",
-    "InputOTPGroup",
-    "InputOTPSeparator",
-    "InputOTPSlot"
-   ],
-   "export_default": null,
-   "linhas": 69,
-   "dominio": "components/ui",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
-  },
-  {
    "arquivo": "src/components/ui/input.tsx",
    "exports": [
     "FloatingLabelInput",
@@ -11656,7 +11589,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 220,
+   "usado_por": 219,
    "orfao": false
   },
   {
@@ -11706,35 +11639,6 @@
    "edges": [],
    "usado_por": 9,
    "orfao": false
-  },
-  {
-   "arquivo": "src/components/ui/menubar.tsx",
-   "exports": [
-    "Menubar",
-    "MenubarCheckboxItem",
-    "MenubarContent",
-    "MenubarGroup",
-    "MenubarItem",
-    "MenubarLabel",
-    "MenubarMenu",
-    "MenubarPortal",
-    "MenubarRadioGroup",
-    "MenubarRadioItem",
-    "MenubarSeparator",
-    "MenubarShortcut",
-    "MenubarSub",
-    "MenubarSubContent",
-    "MenubarSubTrigger",
-    "MenubarTrigger"
-   ],
-   "export_default": null,
-   "linhas": 219,
-   "dominio": "components/ui",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
   },
   {
    "arquivo": "src/components/ui/micro-interactions.tsx",
@@ -11823,21 +11727,6 @@
    ],
    "export_default": "Pagination",
    "linhas": 232,
-   "dominio": "components/ui",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
-  },
-  {
-   "arquivo": "src/components/ui/phone-input.tsx",
-   "exports": [
-    "BrazilPhoneInput",
-    "PhoneInput"
-   ],
-   "export_default": "PhoneInput",
-   "linhas": 266,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -11971,21 +11860,6 @@
    ],
    "export_default": null,
    "linhas": 59,
-   "dominio": "components/ui",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
-  },
-  {
-   "arquivo": "src/components/ui/rich-text-editor.tsx",
-   "exports": [
-    "MarkdownEditor",
-    "RichTextEditor"
-   ],
-   "export_default": "RichTextEditor",
-   "linhas": 438,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -12177,22 +12051,6 @@
    "orfao": false
   },
   {
-   "arquivo": "src/components/ui/split-button.tsx",
-   "exports": [
-    "DropdownButton",
-    "SplitButton",
-    "SplitButtonOption"
-   ],
-   "export_default": "SplitButton",
-   "linhas": 288,
-   "dominio": "components/ui",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
-  },
-  {
    "arquivo": "src/components/ui/status-badge.tsx",
    "exports": [
     "StatusBadge",
@@ -12275,24 +12133,6 @@
    "edges": [],
    "usado_por": 90,
    "orfao": false
-  },
-  {
-   "arquivo": "src/components/ui/tag-input.tsx",
-   "exports": [
-    "Tag",
-    "TagButton",
-    "TagFilter",
-    "TagInput",
-    "TagsDisplay"
-   ],
-   "export_default": "TagInput",
-   "linhas": 355,
-   "dominio": "components/ui",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
   },
   {
    "arquivo": "src/components/ui/textarea.tsx",
@@ -12398,7 +12238,7 @@
     "VisualValidator"
    ],
    "export_default": null,
-   "linhas": 331,
+   "linhas": 337,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -13003,7 +12843,7 @@
     "ReprocessDialog"
    ],
    "export_default": null,
-   "linhas": 406,
+   "linhas": 405,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],

@@ -6234,10 +6234,6 @@
   "src/components/ui/card.tsx": [
    "src/lib/utils.ts"
   ],
-  "src/components/ui/carousel.tsx": [
-   "src/components/ui/button.tsx",
-   "src/lib/utils.ts"
-  ],
   "src/components/ui/chart.tsx": [
    "src/lib/utils.ts"
   ],
@@ -6267,18 +6263,10 @@
   "src/components/ui/context-menu.tsx": [
    "src/lib/utils.ts"
   ],
-  "src/components/ui/currency-input.tsx": [
-   "src/lib/currency.ts",
-   "src/lib/utils.ts"
-  ],
   "src/components/ui/data-grid.tsx": [
    "src/lib/utils.ts"
   ],
   "src/components/ui/data-table.tsx": [
-   "src/components/ui/button.tsx",
-   "src/lib/utils.ts"
-  ],
-  "src/components/ui/date-range-picker.tsx": [
    "src/components/ui/button.tsx",
    "src/lib/utils.ts"
   ],
@@ -6320,9 +6308,6 @@
    "src/components/ui/tooltip.tsx",
    "src/lib/utils.ts"
   ],
-  "src/components/ui/input-otp.tsx": [
-   "src/lib/utils.ts"
-  ],
   "src/components/ui/input.tsx": [
    "src/lib/utils.ts"
   ],
@@ -6338,9 +6323,6 @@
   "src/components/ui/loading-skeleton.tsx": [
    "src/components/ui/card.tsx",
    "src/components/ui/skeleton.tsx",
-   "src/lib/utils.ts"
-  ],
-  "src/components/ui/menubar.tsx": [
    "src/lib/utils.ts"
   ],
   "src/components/ui/micro-interactions.helpers.ts": [
@@ -6367,10 +6349,6 @@
   ],
   "src/components/ui/pagination.tsx": [
    "src/components/ui/button.tsx",
-   "src/lib/utils.ts"
-  ],
-  "src/components/ui/phone-input.tsx": [
-   "src/components/ui/phone-input.utils.ts",
    "src/lib/utils.ts"
   ],
   "src/components/ui/popover.tsx": [
@@ -6403,12 +6381,6 @@
    "src/lib/utils.ts"
   ],
   "src/components/ui/resizable.tsx": [
-   "src/lib/utils.ts"
-  ],
-  "src/components/ui/rich-text-editor.tsx": [
-   "src/components/ui/button.tsx",
-   "src/components/ui/dialog.tsx",
-   "src/components/ui/input.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/ui/scroll-area.tsx": [
@@ -6450,9 +6422,6 @@
    "src/components/ui/button.tsx",
    "src/lib/utils.ts"
   ],
-  "src/components/ui/split-button.tsx": [
-   "src/lib/utils.ts"
-  ],
   "src/components/ui/status-badge.tsx": [
    "src/lib/utils.ts"
   ],
@@ -6467,10 +6436,6 @@
    "src/lib/utils.ts"
   ],
   "src/components/ui/tabs.tsx": [
-   "src/lib/utils.ts"
-  ],
-  "src/components/ui/tag-input.tsx": [
-   "src/lib/secure-random.ts",
    "src/lib/utils.ts"
   ],
   "src/components/ui/textarea.tsx": [
