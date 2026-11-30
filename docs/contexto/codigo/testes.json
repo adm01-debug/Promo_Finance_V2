@@ -2273,11 +2273,11 @@
   {
    "arquivo": "src/lib/__tests__/brazilian-validators.test.ts",
    "tipo": "unit",
-   "linhas": 175,
+   "linhas": 183,
    "testa": [
     "src/lib/brazilian-validators.ts"
    ],
-   "casos": 59
+   "casos": 63
   },
   {
    "arquivo": "src/lib/__tests__/cashflow-scenarios.test.ts",
@@ -2446,11 +2446,11 @@
   {
    "arquivo": "src/lib/__tests__/formatters.test.ts",
    "tipo": "unit",
-   "linhas": 352,
+   "linhas": 354,
    "testa": [
     "src/lib/formatters.ts"
    ],
-   "casos": 90
+   "casos": 91
   },
   {
    "arquivo": "src/lib/__tests__/import-checkpoint.test.ts",
@@ -2482,11 +2482,11 @@
   {
    "arquivo": "src/lib/__tests__/masks.test.ts",
    "tipo": "unit",
-   "linhas": 117,
+   "linhas": 127,
    "testa": [
     "src/lib/masks.ts"
    ],
-   "casos": 29
+   "casos": 33
   },
   {
    "arquivo": "src/lib/__tests__/navigation.test.ts",

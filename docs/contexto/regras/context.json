@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f7926eebe3d82bb74f92a49fe2754106fe9b3b80",
+  "sha": "0f21f3b80473148cf828a91be720e235aa763963",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-11-30 22:53 UTC",
+  "generated_at": "2026-11-30 23:07 UTC",
   "files_total": 4212,
   "code_files": 3788,
-  "code_lines": 545388
+  "code_lines": 545437
  },
  "version": "1.3.2",
- "facts_hash": "5eee24ece42e7d92",
+ "facts_hash": "6854cf802c17906e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -72239,7 +72239,7 @@
   {
    "module": "src/lib",
    "files": 460,
-   "lines": 64458,
+   "lines": 64507,
    "tables": [
     "aliquotas_interestaduais",
     "aliquotas_iss_municipal",
@@ -120531,7 +120531,7 @@
     "file": "src/lib/masks.ts",
     "name": "applyCnpjMask",
     "params": "value: string",
-    "body": "const digits = value.replace(/\\D/g, '').substring(0, 14); return digits .replace(/(\\d{2})(\\d)/, '$1.$2') .replace(/(\\d{3})(\\d)/, '$1.$2') .replace(/(\\d{3})(\\d)/, '$1/$2') .replace(/(\\d{4})(\\d{1,2})$/, '$1-$2');"
+    "body": "const alnum = value .toUpperCase() .replace(/[^0-9A-Z]/g, '') .substring(0, 14); return alnum .replace(/([0-9A-Z]{2})([0-9A-Z])/, '$1.$2') .replace(/([0-9A-Z]{3})([0-9A-Z])/, '$1.$2') .replace(/([0-9A-Z]{3})([0-9A-Z])/, '$1/$2') .replace(/([0-9A-Z]{4})([0-9A-Z]{1,2})$/, '$1-$2');"
    },
    {
     "file": "src/lib/masks.ts",
@@ -120555,7 +120555,7 @@
     "file": "src/lib/masks.ts",
     "name": "validateCNPJ",
     "params": "cnpj: string",
-    "body": "const digits = cnpj.replace(/\\D/g, ''); if (digits.length !== 14) return false; // Check for known invalid patterns if (/^(\\d)\\1{13}$/.test(digits)) return false; // Validate first check digit const weights1 = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]; let sum = 0; for (let i = 0; i < 12; i++) { sum += parseInt(digits[i]) * weights1[i]; } let remainder = sum % 11; const digit1 = remainder < 2 ? 0 : 11 - remainder; if (digit1 !== parseInt(digits[12])) return false; // Validate second check digit const …"
+    "body": "const alnum = cnpj.toUpperCase().replace(/[^0-9A-Z]/g, ''); if (alnum.length !== 14) return false; // Check for known invalid patterns if (/^(.)\\1{13}$/.test(alnum)) return false; // Valor de cada caractere = ASCII - 48 (dígito mantém valor, A=17...Z=42) const charValue = (c: string) => c.charCodeAt(0) - 48; // Validate first check digit const weights1 = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]; let sum = 0; for (let i = 0; i < 12; i++) { sum += charValue(alnum[i]) * weights1[i]; } let remainder = s …"
    },
    {
     "file": "src/lib/masks.ts",
@@ -120639,7 +120639,7 @@
     "file": "src/lib/brazilian-validators/cnpj.ts",
     "name": "validateCNPJ",
     "params": "cnpj: string",
-    "body": "const cleanCNPJ = cnpj.replace(/\\D/g, ''); if (cleanCNPJ.length !== 14) return false; if (/^(\\d)\\1{13}$/.test(cleanCNPJ)) return false; const weights1 = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]; let sum = 0; for (let i = 0; i < 12; i++) sum += parseInt(cleanCNPJ.charAt(i)) * weights1[i]; let remainder = sum % 11; const digit1 = remainder < 2 ? 0 : 11 - remainder; if (digit1 !== parseInt(cleanCNPJ.charAt(12))) return false; const weights2 = [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]; sum = 0; for (let i …"
+    "body": "const cleanCNPJ = cnpj.toUpperCase().replace(/[^0-9A-Z]/g, ''); if (cleanCNPJ.length !== 14) return false; if (/^(.)\\1{13}$/.test(cleanCNPJ)) return false; const weights1 = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]; let sum = 0; for (let i = 0; i < 12; i++) sum += cnpjCharValue(cleanCNPJ.charAt(i)) * weights1[i]; let remainder = sum % 11; const digit1 = remainder < 2 ? 0 : 11 - remainder; if (digit1 !== parseInt(cleanCNPJ.charAt(12))) return false; const weights2 = [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3 …"
    },
    {
     "file": "src/lib/brazilian-validators/cnpj.ts",
@@ -120663,7 +120663,7 @@
     "file": "src/lib/brazilian-validators/documento.ts",
     "name": "validateCPFOrCNPJ",
     "params": "document: string",
-    "body": "const clean = document.replace(/\\D/g, ''); if (clean.length === 11) return validateCPF(clean); if (clean.length === 14) return validateCNPJ(clean); return false;"
+    "body": "const alnum = document.toUpperCase().replace(/[^0-9A-Z]/g, ''); const clean = document.replace(/\\D/g, ''); // CPF nunca tem letra; CNPJ alfanumérico pode. if (!/[A-Z]/.test(alnum) && clean.length === 11) return validateCPF(clean); if (alnum.length === 14) return validateCNPJ(alnum); return false;"
    },
    {
     "file": "src/lib/brazilian-validators/estados.ts",
@@ -130837,6 +130837,18 @@
    },
    {
     "file": "src/lib/__tests__/brazilian-validators.test.ts",
+    "name": "CNPJ alfanumérico válido"
+   },
+   {
+    "file": "src/lib/__tests__/brazilian-validators.test.ts",
+    "name": "CNPJ alfanumérico válido formatado"
+   },
+   {
+    "file": "src/lib/__tests__/brazilian-validators.test.ts",
+    "name": "CNPJ alfanumérico inválido - dígito errado"
+   },
+   {
+    "file": "src/lib/__tests__/brazilian-validators.test.ts",
     "name": "formatCNPJ"
    },
    {
@@ -130846,6 +130858,10 @@
    {
     "file": "src/lib/__tests__/brazilian-validators.test.ts",
     "name": "curto retorna original"
+   },
+   {
+    "file": "src/lib/__tests__/brazilian-validators.test.ts",
+    "name": "formata CNPJ alfanumérico"
    },
    {
     "file": "src/lib/__tests__/brazilian-validators.test.ts",
@@ -132309,6 +132325,10 @@
    },
    {
     "file": "src/lib/__tests__/formatters.test.ts",
+    "name": "formata CNPJ alfanumérico"
+   },
+   {
+    "file": "src/lib/__tests__/formatters.test.ts",
     "name": "getStatusLabel"
    },
    {
@@ -132406,10 +132426,6 @@
    {
     "file": "src/lib/__tests__/formatters.test.ts",
     "name": "formata MB"
-   },
-   {
-    "file": "src/lib/__tests__/formatters.test.ts",
-    "name": "formata GB"
    },
    {
     "file": "src/lib/__tests__/import-checkpoint.test.ts",
@@ -132621,6 +132637,10 @@
    },
    {
     "file": "src/lib/__tests__/masks.test.ts",
+    "name": "aplica máscara CNPJ alfanumérico"
+   },
+   {
+    "file": "src/lib/__tests__/masks.test.ts",
     "name": "applyCnpjMask"
    },
    {
@@ -132630,6 +132650,10 @@
    {
     "file": "src/lib/__tests__/masks.test.ts",
     "name": "limita a 14 dígitos"
+   },
+   {
+    "file": "src/lib/__tests__/masks.test.ts",
+    "name": "aplica máscara CNPJ alfanumérico"
    },
    {
     "file": "src/lib/__tests__/masks.test.ts",
@@ -132725,6 +132749,10 @@
    },
    {
     "file": "src/lib/__tests__/masks.test.ts",
+    "name": "CNPJ alfanumérico válido"
+   },
+   {
+    "file": "src/lib/__tests__/masks.test.ts",
     "name": "validateCnpjCpf"
    },
    {
@@ -132734,6 +132762,10 @@
    {
     "file": "src/lib/__tests__/masks.test.ts",
     "name": "CNPJ válido"
+   },
+   {
+    "file": "src/lib/__tests__/masks.test.ts",
+    "name": "CNPJ alfanumérico válido"
    },
    {
     "file": "src/lib/__tests__/masks.test.ts",
@@ -221072,7 +221104,7 @@
   },
   "src/lib/formatters.ts": {
    "path": "src/lib/formatters.ts",
-   "lines": 312,
+   "lines": 317,
    "exports": [
     "const toLocalDate",
     "const formatCurrency",
@@ -221330,7 +221362,7 @@
   },
   "src/lib/masks.ts": {
    "path": "src/lib/masks.ts",
-   "lines": 157,
+   "lines": 169,
    "exports": [
     "function maskCnpjCpf",
     "function applyCnpjMask",
@@ -221364,7 +221396,7 @@
     {
      "name": "applyCnpjMask",
      "params": "value: string",
-     "body": "const digits = value.replace(/\\D/g, '').substring(0, 14); return digits .replace(/(\\d{2})(\\d)/, '$1.$2') .replace(/(\\d{3})(\\d)/, '$1.$2') .replace(/(\\d{3})(\\d)/, '$1/$2') .replace(/(\\d{4})(\\d{1,2})$/, '$1-$2');"
+     "body": "const alnum = value .toUpperCase() .replace(/[^0-9A-Z]/g, '') .substring(0, 14); return alnum .replace(/([0-9A-Z]{2})([0-9A-Z])/, '$1.$2') .replace(/([0-9A-Z]{3})([0-9A-Z])/, '$1.$2') .replace(/([0-9A-Z]{3})([0-9A-Z])/, '$1/$2') .replace(/([0-9A-Z]{4})([0-9A-Z]{1,2})$/, '$1-$2');"
     },
     {
      "name": "applyPhoneMask",
@@ -221384,7 +221416,7 @@
     {
      "name": "validateCNPJ",
      "params": "cnpj: string",
-     "body": "const digits = cnpj.replace(/\\D/g, ''); if (digits.length !== 14) return false; // Check for known invalid patterns if (/^(\\d)\\1{13}$/.test(digits)) return false; // Validate first check digit const weights1 = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]; let sum = 0; for (let i = 0; i < 12; i++) { sum += parseInt(digits[i]) * weights1[i]; } let remainder = sum % 11; const digit1 = remainder < 2 ? 0 : 11 - remainder; if (digit1 !== parseInt(digits[12])) return false; // Validate second check digit const …"
+     "body": "const alnum = cnpj.toUpperCase().replace(/[^0-9A-Z]/g, ''); if (alnum.length !== 14) return false; // Check for known invalid patterns if (/^(.)\\1{13}$/.test(alnum)) return false; // Valor de cada caractere = ASCII - 48 (dígito mantém valor, A=17...Z=42) const charValue = (c: string) => c.charCodeAt(0) - 48; // Validate first check digit const weights1 = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]; let sum = 0; for (let i = 0; i < 12; i++) { sum += charValue(alnum[i]) * weights1[i]; } let remainder = s …"
     },
     {
      "name": "validateCnpjCpf",
@@ -222409,7 +222441,7 @@
   },
   "src/lib/__tests__/brazilian-validators.test.ts": {
    "path": "src/lib/__tests__/brazilian-validators.test.ts",
-   "lines": 176,
+   "lines": 184,
    "is_test": true,
    "tests": [
     "validateCPF",
@@ -222430,9 +222462,13 @@
     "CNPJ inválido - dígito errado",
     "CNPJ inválido - todos iguais",
     "CNPJ inválido - curto",
+    "CNPJ alfanumérico válido",
+    "CNPJ alfanumérico válido formatado",
+    "CNPJ alfanumérico inválido - dígito errado",
     "formatCNPJ",
     "formata corretamente",
     "curto retorna original",
+    "formata CNPJ alfanumérico",
     "validateCPFOrCNPJ",
     "valida CPF",
     "valida CNPJ",
@@ -223060,7 +223096,7 @@
   },
   "src/lib/__tests__/formatters.test.ts": {
    "path": "src/lib/__tests__/formatters.test.ts",
-   "lines": 353,
+   "lines": 355,
    "is_test": true,
    "tests": [
     "formatCurrency",
@@ -223117,6 +223153,7 @@
     "getCNPJFormatted",
     "formata CNPJ válido",
     "já formatado retorna idêntico",
+    "formata CNPJ alfanumérico",
     "getStatusLabel",
     "retorna Pago",
     "retorna Pendente",
@@ -223141,8 +223178,7 @@
     "formatBytes",
     "formata 0 bytes",
     "formata KB",
-    "formata MB",
-    "formata GB"
+    "formata MB"
    ]
   },
   "src/lib/__tests__/import-checkpoint.test.ts": {
@@ -223223,7 +223259,7 @@
   },
   "src/lib/__tests__/masks.test.ts": {
    "path": "src/lib/__tests__/masks.test.ts",
-   "lines": 118,
+   "lines": 128,
    "is_test": true,
    "tests": [
     "maskCnpjCpf",
@@ -223232,9 +223268,11 @@
     "aplica máscara CNPJ",
     "aplica máscara CNPJ parcial",
     "vazio retorna vazio",
+    "aplica máscara CNPJ alfanumérico",
     "applyCnpjMask",
     "aplica máscara CNPJ",
     "limita a 14 dígitos",
+    "aplica máscara CNPJ alfanumérico",
     "maskPhone",
     "celular",
     "fixo",
@@ -223258,9 +223296,11 @@
     "validateCNPJ (masks)",
     "CNPJ válido",
     "todos iguais inválido",
+    "CNPJ alfanumérico válido",
     "validateCnpjCpf",
     "CPF válido",
     "CNPJ válido",
+    "CNPJ alfanumérico válido",
     "CPF inválido",
     "tamanho errado",
     "vazio é válido (opcional)"
@@ -224158,18 +224198,18 @@
   },
   "src/lib/brazilian-validators/cnpj.ts": {
    "path": "src/lib/brazilian-validators/cnpj.ts",
-   "lines": 47,
+   "lines": 56,
    "exports": [
     "function validateCNPJ",
     "function formatCNPJ",
     "function generateCNPJ"
    ],
-   "doc": "Validates a Brazilian CNPJ",
+   "doc": "CNPJ alfanumérico (Receita Federal, IN RFB 2229/2024): 12 primeiros caracteres podem ser dígitos ou letras A-Z, os 2 DVs finais são sempre numéricos. Valor de cada caractere = ASCII - 48 (dígito mantém seu valor, A=17...Z=42).",
    "calc_fns": [
     {
      "name": "validateCNPJ",
      "params": "cnpj: string",
-     "body": "const cleanCNPJ = cnpj.replace(/\\D/g, ''); if (cleanCNPJ.length !== 14) return false; if (/^(\\d)\\1{13}$/.test(cleanCNPJ)) return false; const weights1 = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]; let sum = 0; for (let i = 0; i < 12; i++) sum += parseInt(cleanCNPJ.charAt(i)) * weights1[i]; let remainder = sum % 11; const digit1 = remainder < 2 ? 0 : 11 - remainder; if (digit1 !== parseInt(cleanCNPJ.charAt(12))) return false; const weights2 = [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]; sum = 0; for (let i …"
+     "body": "const cleanCNPJ = cnpj.toUpperCase().replace(/[^0-9A-Z]/g, ''); if (cleanCNPJ.length !== 14) return false; if (/^(.)\\1{13}$/.test(cleanCNPJ)) return false; const weights1 = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]; let sum = 0; for (let i = 0; i < 12; i++) sum += cnpjCharValue(cleanCNPJ.charAt(i)) * weights1[i]; let remainder = sum % 11; const digit1 = remainder < 2 ? 0 : 11 - remainder; if (digit1 !== parseInt(cleanCNPJ.charAt(12))) return false; const weights2 = [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3 …"
     },
     {
      "name": "generateCNPJ",
@@ -224202,7 +224242,7 @@
   },
   "src/lib/brazilian-validators/documento.ts": {
    "path": "src/lib/brazilian-validators/documento.ts",
-   "lines": 17,
+   "lines": 20,
    "exports": [
     "function validateCPFOrCNPJ",
     "function formatCPFOrCNPJ"
@@ -224211,7 +224251,7 @@
     {
      "name": "validateCPFOrCNPJ",
      "params": "document: string",
-     "body": "const clean = document.replace(/\\D/g, ''); if (clean.length === 11) return validateCPF(clean); if (clean.length === 14) return validateCNPJ(clean); return false;"
+     "body": "const alnum = document.toUpperCase().replace(/[^0-9A-Z]/g, ''); const clean = document.replace(/\\D/g, ''); // CPF nunca tem letra; CNPJ alfanumérico pode. if (!/[A-Z]/.test(alnum) && clean.length === 11) return validateCPF(clean); if (alnum.length === 14) return validateCNPJ(alnum); return false;"
     }
    ]
   },
@@ -258677,10 +258717,25 @@
   }
  },
  "git": {
-  "sha": "f7926eebe3d82bb74f92a49fe2754106fe9b3b80",
+  "sha": "0f21f3b80473148cf828a91be720e235aa763963",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "0f21f3b",
+    "date": "2026-11-30",
+    "author": "adm01-debug",
+    "subject": "fix: CNPJ alfanumérico (Receita Federal) rejeitado por validadores e máscaras (#640)",
+    "files": [
+     "src/lib/__tests__/brazilian-validators.test.ts",
+     "src/lib/__tests__/formatters.test.ts",
+     "src/lib/__tests__/masks.test.ts",
+     "src/lib/brazilian-validators/cnpj.ts",
+     "src/lib/brazilian-validators/documento.ts",
+     "src/lib/formatters.ts",
+     "src/lib/masks.ts"
+    ]
+   },
    {
     "sha": "f7926ee",
     "date": "2026-11-30",
@@ -259021,19 +259076,6 @@
      "supabase/functions/_shared/webhook-auth_test.ts",
      "supabase/migrations/20261129040000_e168_webhook_nonce.sql"
     ]
-   },
-   {
-    "sha": "60d74bd",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "feat: exige desafio MFA aal2 antes de liberar rotas protegidas (#596)",
-    "files": [
-     "src/components/auth/MfaChallenge.tsx",
-     "src/components/auth/ProtectedRoute.tsx",
-     "src/components/auth/__tests__/ProtectedRoute.mfa.test.tsx",
-     "src/components/auth/__tests__/ProtectedRoute.papel.test.tsx",
-     "src/hooks/useNivelGarantia.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -259066,6 +259108,34 @@
     2
    ],
    [
+    "src/lib/__tests__/brazilian-validators.test.ts",
+    1
+   ],
+   [
+    "src/lib/__tests__/formatters.test.ts",
+    1
+   ],
+   [
+    "src/lib/__tests__/masks.test.ts",
+    1
+   ],
+   [
+    "src/lib/brazilian-validators/cnpj.ts",
+    1
+   ],
+   [
+    "src/lib/brazilian-validators/documento.ts",
+    1
+   ],
+   [
+    "src/lib/formatters.ts",
+    1
+   ],
+   [
+    "src/lib/masks.ts",
+    1
+   ],
+   [
     "src/lib/__tests__/barcode-parser.test.ts",
     1
    ],
@@ -259087,34 +259157,6 @@
    ],
    [
     "docs/SECURITY_DEFINER_ATTESTATION.md",
-    1
-   ],
-   [
-    "scripts/security/test-canonical-db-gates.mjs",
-    1
-   ],
-   [
-    "scripts/security/test-privilege-baseline.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261130044500_trilha_auditoria_tributaria.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261130043000_revoga_assinaturas_filtro_orfas.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261130041500_valida_saved_filter_subscription_rules.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261130040000_valida_preferencias_anomalia.sql",
     1
    ]
   ]

@@ -1249,7 +1249,7 @@
     "validateCNPJ"
    ],
    "export_default": null,
-   "linhas": 46,
+   "linhas": 55,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1299,7 +1299,7 @@
     "validateCPFOrCNPJ"
    ],
    "export_default": null,
-   "linhas": 16,
+   "linhas": 19,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2546,7 +2546,7 @@
     "truncate"
    ],
    "export_default": null,
-   "linhas": 311,
+   "linhas": 316,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2825,7 +2825,7 @@
     "validateCnpjCpf"
    ],
    "export_default": null,
-   "linhas": 156,
+   "linhas": 168,
    "tabelas": [],
    "rpcs": [],
    "edges": [],

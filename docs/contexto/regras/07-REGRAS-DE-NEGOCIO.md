@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f7926eebe3` · branch `main` · 2026-11-30 22:53 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0f21f3b804` · branch `main` · 2026-11-30 23:07 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3043,7 +3043,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
 - **applyCnpjMask(value: string)** — `src/lib/masks.ts`
   ```
-  const digits = value.replace(/\D/g, '').substring(0, 14); return digits .replace(/(\d{2})(\d)/, '$1.$2') .replace(/(\d{3})(\d)/, '$1.$2') .replace(/(\d{3})(\d)/, '$1/$2') .replace(/(\d{4})(\d{1,2})$/, '$1-$2');
+  const alnum = value .toUpperCase() .replace(/[^0-9A-Z]/g, '') .substring(0, 14); return alnum .replace(/([0-9A-Z]{2})([0-9A-Z])/, '$1.$2') .replace(/([0-9A-Z]{3})([0-9A-Z])/, '$1.$2') .replace(/([0-9A-Z]{3})([0-9A-Z])/, '$1/$2') .replace(/([0-9A-Z]{4})([0-9A-Z]{1,2})$/, '$1-$2');
   ```
 - **applyPhoneMask(value: string)** — `src/lib/masks.ts`
   ```
@@ -3059,7 +3059,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
 - **validateCNPJ(cnpj: string)** — `src/lib/masks.ts`
   ```
-  const digits = cnpj.replace(/\D/g, ''); if (digits.length !== 14) return false; // Check for known invalid patterns if (/^(\d)\1{13}$/.test(digits)) return false; // Validate first check digit const weights1 = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]; let sum = 0; for (let i = 0; i < 12; i++) { sum += parseInt(digits[i]) * weights1[i]; } let remainder = sum % 11; const digit1 = remainder < 2 ? 0 : 11 - remainder; if (digit1 !== parseInt(digits[12])) return false; // Validate second check digit const …
+  const alnum = cnpj.toUpperCase().replace(/[^0-9A-Z]/g, ''); if (alnum.length !== 14) return false; // Check for known invalid patterns if (/^(.)\1{13}$/.test(alnum)) return false; // Valor de cada caractere = ASCII - 48 (dígito mantém valor, A=17...Z=42) const charValue = (c: string) => c.charCodeAt(0) - 48; // Validate first check digit const weights1 = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]; let sum = 0; for (let i = 0; i < 12; i++) { sum += charValue(alnum[i]) * weights1[i]; } let remainder = s …
   ```
 - **validateCnpjCpf(value: string)** — `src/lib/masks.ts`
   ```
@@ -3115,7 +3115,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
 - **validateCNPJ(cnpj: string)** — `src/lib/brazilian-validators/cnpj.ts`
   ```
-  const cleanCNPJ = cnpj.replace(/\D/g, ''); if (cleanCNPJ.length !== 14) return false; if (/^(\d)\1{13}$/.test(cleanCNPJ)) return false; const weights1 = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]; let sum = 0; for (let i = 0; i < 12; i++) sum += parseInt(cleanCNPJ.charAt(i)) * weights1[i]; let remainder = sum % 11; const digit1 = remainder < 2 ? 0 : 11 - remainder; if (digit1 !== parseInt(cleanCNPJ.charAt(12))) return false; const weights2 = [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]; sum = 0; for (let i …
+  const cleanCNPJ = cnpj.toUpperCase().replace(/[^0-9A-Z]/g, ''); if (cleanCNPJ.length !== 14) return false; if (/^(.)\1{13}$/.test(cleanCNPJ)) return false; const weights1 = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]; let sum = 0; for (let i = 0; i < 12; i++) sum += cnpjCharValue(cleanCNPJ.charAt(i)) * weights1[i]; let remainder = sum % 11; const digit1 = remainder < 2 ? 0 : 11 - remainder; if (digit1 !== parseInt(cleanCNPJ.charAt(12))) return false; const weights2 = [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3 …
   ```
 - **generateCNPJ()** — `src/lib/brazilian-validators/cnpj.ts`
   ```
@@ -3131,7 +3131,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
 - **validateCPFOrCNPJ(document: string)** — `src/lib/brazilian-validators/documento.ts`
   ```
-  const clean = document.replace(/\D/g, ''); if (clean.length === 11) return validateCPF(clean); if (clean.length === 14) return validateCNPJ(clean); return false;
+  const alnum = document.toUpperCase().replace(/[^0-9A-Z]/g, ''); const clean = document.replace(/\D/g, ''); // CPF nunca tem letra; CNPJ alfanumérico pode. if (!/[A-Z]/.test(alnum) && clean.length === 11) return validateCPF(clean); if (alnum.length === 14) return validateCNPJ(alnum); return false;
   ```
 - **validateState(state: string)** — `src/lib/brazilian-validators/estados.ts`
   ```
@@ -5338,20 +5338,20 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261101120500_rls_elisao_catalogo.sql` |
 | `admin_global` | `supabase/migrations/20261101120500_rls_elisao_catalogo.sql` |
 
-## K. Testes como especificação (4390 testes em 389 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4398 testes em 389 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
+| `src/lib/__tests__/brazilian-validators.test.ts` | 80 | validateCPF · CPF válido · CPF válido sem formatação · CPF inválido - dígito errado … |
 | `src/lib/__tests__/emitTelemetry.test.ts` | 80 | emitTelemetry: severity classification · 0ms → normal · 1ms → normal · 100ms → normal … |
 | `src/lib/__tests__/formatters.test.ts` | 80 | formatCurrency · formata valor positivo · formata zero · formata null … |
-| `src/lib/__tests__/brazilian-validators.test.ts` | 76 | validateCPF · CPF válido · CPF válido sem formatação · CPF inválido - dígito errado … |
 | `src/pages/__tests__/AdminTelemetria.test.tsx` | 68 | formatDuration · formats 0ms · formats 1ms · formats 500ms … |
 | `src/components/contas-receber/__tests__/ContasReceberTableRow.test.tsx` | 61 | ContasReceberTableRow · Gap #14 - Coluna Empresa · mostra coluna empresa quando showEmpresa=true · não mostra coluna empresa quando showEmpresa=false … |
 | `src/lib/__tests__/reforma-tributaria-calculator.test.ts` | 54 | Reforma Tributária Calculator · determinarFaseTransicao · 2025 → 2026_teste · 2026 → 2026_teste … |
 | `src/lib/contabil/__tests__/indices.test.ts` | 50 | safeDiv / round2 · divide normalmente · retorna null para divisor zero · retorna null para divisor infinitesimal … |
 | `src/pages/__tests__/admin-telemetria-logica.test.ts` | 50 | Severity classification thresholds · < 3000ms = no color class · >= 3000ms = yellow · >= 8000ms = destructive … |
+| `src/lib/__tests__/masks.test.ts` | 42 | maskCnpjCpf · aplica máscara CPF parcial · aplica máscara CPF completo · aplica máscara CNPJ … |
 | `src/lib/tributario/produtos/__tests__/cclasstrib-padrao.test.ts` | 41 | normalizarNcm · aceita NCM com mascara e devolve so digitos · recusa NCM incompleto, vazio ou ausente · normalizarCodigo … |
-| `src/lib/__tests__/masks.test.ts` | 38 | maskCnpjCpf · aplica máscara CPF parcial · aplica máscara CPF completo · aplica máscara CNPJ … |
 | `src/lib/contabilidade/__tests__/simulacao-regimes.test.ts` | 36 | montarDadosSimulacao · distribui vendas e serviços conforme o percentual informado · trava o percentual de vendas no intervalo 0..100 · só envia alíquota CBS livre quando o cenário é livre … |
 | `src/lib/financeiro/__tests__/divergencias-pendentes.test.ts` | 35 | origemDoExtrato · usa banco, agência e conta do arquivo como identidade · devolve null quando o arquivo não traz o número da conta · origemDaTransacao … |
 | `src/lib/tributario/__tests__/historico-simulacao.test.ts` | 32 | normalizarParametrosSnapshot · aceita objeto com faturamentoAnual numérico finito · rejeita %s · coage faturamento persistido como string numérica … |

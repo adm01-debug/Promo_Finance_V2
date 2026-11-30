@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f7926eebe3d82bb74f92a49fe2754106fe9b3b80` (2026-11-30T19:52:50-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0f21f3b80473148cf828a91be720e235aa763963` (2026-11-30T20:06:59-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 4173 |
 | arquivos_codigo | 2607 |
-| linhas_codigo | 470185 |
+| linhas_codigo | 470234 |
 | rotas | 131 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -652,6 +652,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-30 `0f21f3b` fix: CNPJ alfanumérico (Receita Federal) rejeitado por validadores e máscaras (#640)
 - 2026-11-30 `f7926ee` fix: vencimento de boleto some após reinício do fator FEBRABAN (#639)
 - 2026-11-30 `adf547b` fix: menu lateral mostrava itens de admin pra qualquer papel (#638)
 - 2026-11-30 `02568d2` fix: pedido de compra podia ser aprovado pelo próprio solicitante (#637)
@@ -666,7 +667,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-30 `ef4bfc3` fix: boleto Asaas nunca era salvo localmente — insert gravava status inválido (#617)
 - 2026-11-30 `d5bac39` fix: isola fornecedores por empresa + workflow multi-etapa de aprovação funcional (#616)
 - 2026-11-30 `05220a8` fix: destrava quorum de aprovação na UI e corrige horário do cron tributário (#615)
-- 2026-11-29 `4ba6c6a` fix: Benchmarking Setorial não deixa indicador fabricado distorcer o Score Geral (#614)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
