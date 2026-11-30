@@ -8,7 +8,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | sim |
-| policies | 3 |
+| policies | 2 |
 | realtime (publication) | sim |
 | replica identity | default |
 | vem de extensão | não |
@@ -60,16 +60,6 @@
 | roles | authenticated |
 | USING | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |
 | WITH CHECK |  |
-
-### `System can insert audit logs`
-
-| campo | valor |
-|---|---|
-| comando | INSERT |
-| tipo | PERMISSIVE |
-| roles | authenticated |
-| USING |  |
-| WITH CHECK | `true` |
 
 ### `audit_logs_insert_self_attributed`
 

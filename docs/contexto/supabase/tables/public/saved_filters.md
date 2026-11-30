@@ -92,6 +92,7 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| trg_revoke_orphan_subs_saved_filters | AFTER | DELETE OR UPDATE | ROW | enabled | public.fn_revoke_orphan_saved_filter_subscriptions |
 | trg_saved_filters_updated_at | BEFORE | UPDATE | ROW | enabled | public.handle_updated_at |
 
 

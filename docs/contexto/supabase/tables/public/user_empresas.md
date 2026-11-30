@@ -79,6 +79,7 @@
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
 | set_updated_at_09910d2394bcdefb9694 | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
+| trg_revoke_orphan_subs_user_empresas | AFTER | DELETE OR UPDATE | ROW | enabled | public.fn_revoke_orphan_saved_filter_subscriptions |
 
 
 ## Grants

@@ -65,6 +65,7 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| trg_audit_regime_decision_cache | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.fn_audit_tributario |
 | trg_regime_cache_updated_at | BEFORE | UPDATE | ROW | enabled | public.handle_updated_at |
 
 

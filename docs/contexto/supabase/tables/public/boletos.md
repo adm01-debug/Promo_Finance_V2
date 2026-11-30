@@ -143,6 +143,7 @@
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
 | set_updated_at_6ccc02b67895ed316b66 | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
+| trg_audit_boletos | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.audit_trigger_generic |
 
 
 ## Grants

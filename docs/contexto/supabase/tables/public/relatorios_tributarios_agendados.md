@@ -98,6 +98,7 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| trg_audit_relatorios_tributarios_agendados | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.fn_audit_tributario |
 | trg_rel_trib_agend_updated_at | BEFORE | UPDATE | ROW | enabled | public.handle_updated_at |
 
 

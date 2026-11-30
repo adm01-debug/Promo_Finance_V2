@@ -1097,6 +1097,7 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261126200000 | [analises_credito_limite_aplicado](migrations/20261126200000_analises_credito_limite_aplicado.sql) | 2 |
 | 20261129040000 | [e168_webhook_nonce](migrations/20261129040000_e168_webhook_nonce.sql) | 6 |
 | 20261129050000 | [alinha_buckets_nfe_storage](migrations/20261129050000_alinha_buckets_nfe_storage.sql) | 4 |
+| 20261129060000 | [trilha_auditoria_e_monitor_integridade](migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql) | 1 |
 | 20261129061500 | [alcada_aprovacao_contas_pagar](migrations/20261129061500_alcada_aprovacao_contas_pagar.sql) | 10 |
 | 20261130022800 | [update_pedidos_compra_rls](migrations/20261130022800_update_pedidos_compra_rls.sql) | 1 |
 | 20261130030500 | [isola_bucket_comprovantes_financeiro](migrations/20261130030500_isola_bucket_comprovantes_financeiro.sql) | 1 |
@@ -1105,3 +1106,5 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261130034500 | [remove_policies_asaas_config_sem_role](migrations/20261130034500_remove_policies_asaas_config_sem_role.sql) | 1 |
 | 20261130040000 | [valida_preferencias_anomalia](migrations/20261130040000_valida_preferencias_anomalia.sql) | 1 |
 | 20261130041500 | [valida_saved_filter_subscription_rules](migrations/20261130041500_valida_saved_filter_subscription_rules.sql) | 1 |
+| 20261130043000 | [revoga_assinaturas_filtro_orfas](migrations/20261130043000_revoga_assinaturas_filtro_orfas.sql) | 1 |
+| 20261130044500 | [trilha_auditoria_tributaria](migrations/20261130044500_trilha_auditoria_tributaria.sql) | 1 |

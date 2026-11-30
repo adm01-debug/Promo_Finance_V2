@@ -138,6 +138,7 @@
 |---|---|---|---|---|---|
 | set_updated_at_891eba3b06036ba9ea7e | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 | trg_anexos_sync_empresa | AFTER | UPDATE | ROW | enabled | private.sincroniza_empresa_dos_anexos |
+| trg_audit_contas_pagar | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.audit_trigger_generic |
 | trg_contas_pagar_alcada_aprovacao | BEFORE | UPDATE | ROW | enabled | private.contas_pagar_alcada_aprovacao |
 
 

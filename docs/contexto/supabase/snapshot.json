@@ -69378,14 +69378,20 @@
             "public.alert_configurations.trg_audit_alert_configurations",
             "public.allowed_countries.trg_audit_allowed_countries",
             "public.allowed_ips.trg_audit_allowed_ips",
+            "public.boletos.trg_audit_boletos",
+            "public.contas_bancarias.trg_audit_contas_bancarias",
+            "public.contas_pagar.trg_audit_contas_pagar",
+            "public.contas_receber.trg_audit_contas_receber",
             "public.geo_blocks.trg_audit_geo_blocks",
             "public.ip_whitelist.trg_audit_ip_whitelist",
+            "public.lancamentos_contabeis.trg_audit_lancamentos_contabeis",
             "public.permissions.trg_audit_permissions",
             "public.regras_roteamento_financeiro.trg_audit_regras_roteamento_financeiro",
             "public.risk_rules.trg_audit_risk_rules",
             "public.role_permissions.trg_audit_role_permissions",
             "public.security_settings.trg_audit_security_settings",
             "public.sso_providers.trg_audit_sso_providers",
+            "public.transacoes_bancarias.trg_audit_transacoes_bancarias",
             "public.user_roles.trg_audit_user_roles"
           ],
           "views": []
@@ -69555,6 +69561,51 @@
         "name": "calcular_potencial_elisao",
         "owner": "postgres",
         "returns": "TABLE(tipo_oportunidade text, descricao text, valor_estimado numeric, ncm_relacionado text)",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_user_id uuid, p_filter_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20260422120756_9ff79b5f-4781-4825-9569-dffd8d06df9f.sql",
+              "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20260423132042_22382edf-ccb2-49ea-9ca8-97c0738082bc.sql",
+              "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261130043000_revoga_assinaturas_filtro_orfas.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 3,
+          "cron": [],
+          "db": [
+            "public.fn_revoke_orphan_saved_filter_subscriptions"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "dcccdabf85b49793",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "can_access_saved_filter",
+        "owner": "postgres",
+        "returns": "boolean",
         "schema": "public",
         "security_definer": false,
         "strict": false,
@@ -69910,7 +69961,9 @@
           ],
           "code_total_files": 6,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.run_integrity_cycle"
+          ],
           "triggers": [],
           "views": []
         },
@@ -69965,7 +70018,9 @@
           ],
           "code_total_files": 6,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.run_integrity_cycle"
+          ],
           "triggers": [],
           "views": []
         },
@@ -70082,7 +70137,9 @@
           ],
           "code_total_files": 4,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.run_integrity_cycle"
+          ],
           "triggers": [],
           "views": []
         },
@@ -70556,7 +70613,9 @@
           ],
           "code_total_files": 5,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.run_integrity_cycle"
+          ],
           "triggers": [],
           "views": []
         },
@@ -70607,7 +70666,9 @@
           ],
           "code_total_files": 5,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.run_integrity_cycle"
+          ],
           "triggers": [],
           "views": []
         },
@@ -71880,7 +71941,9 @@
           ],
           "code_total_files": 2,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.run_integrity_cycle"
+          ],
           "triggers": [],
           "views": []
         },
@@ -71919,7 +71982,9 @@
           ],
           "code_total_files": 2,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.run_integrity_cycle"
+          ],
           "triggers": [],
           "views": []
         },
@@ -72132,6 +72197,58 @@
         "security_definer": true,
         "strict": false,
         "volatility": "immutable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20260418140233_7d5861e9-57bc-4df3-827b-b9fda80cc806.sql",
+              "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20260418141743_5b1fb723-b585-42a7-908e-9fdbb79f420a.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20260418143540_10bd7364-4c7c-4962-8a95-260d4cc151e1.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261130044500_trilha_auditoria_tributaria.sql",
+              "hits": 4
+            }
+          ],
+          "code_total_files": 4,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.apuracoes_tributarias.trg_audit_apuracoes_tributarias",
+            "public.regime_decision_cache.trg_audit_regime_decision_cache",
+            "public.relatorios_tributarios_agendados.trg_audit_relatorios_tributarios_agendados",
+            "public.verificacoes_conformidade.trg_audit_verificacoes_conformidade"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "225cd0b8814eefd5",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "fn_audit_tributario",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
       },
       {
         "args": "p_empresa_id uuid, p_data_inicio date, p_data_fim date, p_nivel_max integer",
@@ -72452,6 +72569,48 @@
         "returns": "trigger",
         "schema": "public",
         "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20260423132042_22382edf-ccb2-49ea-9ca8-97c0738082bc.sql",
+              "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261130043000_revoga_assinaturas_filtro_orfas.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.saved_filters.trg_revoke_orphan_subs_saved_filters",
+            "public.user_empresas.trg_revoke_orphan_subs_user_empresas"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "ca0d379c7cde7f2e",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "fn_revoke_orphan_saved_filter_subscriptions",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
         "strict": false,
         "volatility": "volatile"
       },
@@ -77702,12 +77861,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "Encerra manualmente um alerta de integridade com motivo. DEFINER porque authenticated não tem policy de UPDATE em integrity_alerts; exige has_role(admin) (42501). Sem DEFAULT para não ficar ambígua com a sobrecarga (uuid).",
         "config": [
-          "search_path=public, extensions, pg_temp"
+          "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "15c1bf5af321aeb7",
+        "definition_sha": "ec9639619b5ffa95",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -77718,7 +77877,7 @@
         "owner": "postgres",
         "returns": "boolean",
         "schema": "public",
-        "security_definer": false,
+        "security_definer": true,
         "strict": false,
         "volatility": "volatile"
       },
@@ -77892,12 +78051,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "Ciclo horário (cron integrity-invariants-hourly): roda as invariantes financeiras, NF-e, SEFAZ e tributárias, encerra alertas não reproduzidos e escala críticos abertos há mais de 24h. DEFINER para gravar em integrity_alerts/performance_alerts; EXECUTE só service_role.",
         "config": [
-          "search_path=public, extensions, pg_temp"
+          "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "6aecc5c475880c1d",
+        "definition_sha": "92a2d1dc226542a8",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -77908,7 +78067,7 @@
         "owner": "postgres",
         "returns": "jsonb",
         "schema": "public",
-        "security_definer": false,
+        "security_definer": true,
         "strict": false,
         "volatility": "volatile"
       },
@@ -78219,7 +78378,9 @@
           "cron": [
             "19:sefaz-observability-hourly"
           ],
-          "db": [],
+          "db": [
+            "public.run_integrity_cycle"
+          ],
           "triggers": [],
           "views": []
         },
@@ -79354,9 +79515,13 @@
             {
               "file": "supabase/migrations/20260423125524_a22acea3-3f44-4a31-81fd-818a7e36d6b4.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261130041500_valida_saved_filter_subscription_rules.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -79391,9 +79556,13 @@
             {
               "file": "supabase/migrations/20260422114156_c45227d3-2189-476c-afb4-f52c958c281a.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261130040000_valida_preferencias_anomalia.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -101643,6 +101812,12 @@
         "version": "20261129050000"
       },
       {
+        "name": "trilha_auditoria_e_monitor_integridade",
+        "statements": 1,
+        "statements_sha": "b855215ddeb088f0",
+        "version": "20261129060000"
+      },
+      {
         "name": "alcada_aprovacao_contas_pagar",
         "statements": 10,
         "statements_sha": "cdbe7d42669f720d",
@@ -101689,6 +101864,18 @@
         "statements": 1,
         "statements_sha": "53a827616c2a9be4",
         "version": "20261130041500"
+      },
+      {
+        "name": "revoga_assinaturas_filtro_orfas",
+        "statements": 1,
+        "statements_sha": "258401e56122dd3b",
+        "version": "20261130043000"
+      },
+      {
+        "name": "trilha_auditoria_tributaria",
+        "statements": 1,
+        "statements_sha": "8be9e22f804d1f1d",
+        "version": "20261130044500"
       }
     ],
     "policies": [
@@ -102699,18 +102886,6 @@
         "table": "audit_logs",
         "using": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)",
         "with_check": null
-      },
-      {
-        "cmd": "INSERT",
-        "name": "System can insert audit logs",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "audit_logs",
-        "using": null,
-        "with_check": "true"
       },
       {
         "cmd": "INSERT",
@@ -113807,6 +113982,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER trg_audit_apuracoes_tributarias AFTER INSERT OR DELETE OR UPDATE ON apuracoes_tributarias FOR EACH ROW EXECUTE FUNCTION fn_audit_tributario()",
+        "events": "INSERT OR DELETE OR UPDATE",
+        "function": "public.fn_audit_tributario",
+        "level": "ROW",
+        "name": "trg_audit_apuracoes_tributarias",
+        "schema": "public",
+        "status": "enabled",
+        "table": "apuracoes_tributarias",
+        "timing": "AFTER"
+      },
+      {
         "definition": "CREATE TRIGGER set_updated_at_c9b96759e48801387f71 BEFORE UPDATE ON asaas_config FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
         "events": "UPDATE",
         "function": "public.update_updated_at_column",
@@ -113950,6 +114136,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER trg_audit_boletos AFTER INSERT OR DELETE OR UPDATE ON boletos FOR EACH ROW EXECUTE FUNCTION audit_trigger_generic()",
+        "events": "INSERT OR DELETE OR UPDATE",
+        "function": "public.audit_trigger_generic",
+        "level": "ROW",
+        "name": "trg_audit_boletos",
+        "schema": "public",
+        "status": "enabled",
+        "table": "boletos",
+        "timing": "AFTER"
+      },
+      {
         "definition": "CREATE TRIGGER set_updated_at_b7d9e68ed31698bcfe97 BEFORE UPDATE ON budgets FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
         "events": "UPDATE",
         "function": "public.update_updated_at_column",
@@ -114071,6 +114268,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER trg_audit_contas_bancarias AFTER INSERT OR DELETE OR UPDATE ON contas_bancarias FOR EACH ROW EXECUTE FUNCTION audit_trigger_generic()",
+        "events": "INSERT OR DELETE OR UPDATE",
+        "function": "public.audit_trigger_generic",
+        "level": "ROW",
+        "name": "trg_audit_contas_bancarias",
+        "schema": "public",
+        "status": "enabled",
+        "table": "contas_bancarias",
+        "timing": "AFTER"
+      },
+      {
         "definition": "CREATE TRIGGER set_updated_at_891eba3b06036ba9ea7e BEFORE UPDATE ON contas_pagar FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
         "events": "UPDATE",
         "function": "public.update_updated_at_column",
@@ -114087,6 +114295,17 @@
         "function": "private.sincroniza_empresa_dos_anexos",
         "level": "ROW",
         "name": "trg_anexos_sync_empresa",
+        "schema": "public",
+        "status": "enabled",
+        "table": "contas_pagar",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_audit_contas_pagar AFTER INSERT OR DELETE OR UPDATE ON contas_pagar FOR EACH ROW EXECUTE FUNCTION audit_trigger_generic()",
+        "events": "INSERT OR DELETE OR UPDATE",
+        "function": "public.audit_trigger_generic",
+        "level": "ROW",
+        "name": "trg_audit_contas_pagar",
         "schema": "public",
         "status": "enabled",
         "table": "contas_pagar",
@@ -114120,6 +114339,17 @@
         "function": "private.sincroniza_empresa_dos_anexos",
         "level": "ROW",
         "name": "trg_anexos_sync_empresa",
+        "schema": "public",
+        "status": "enabled",
+        "table": "contas_receber",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_audit_contas_receber AFTER INSERT OR DELETE OR UPDATE ON contas_receber FOR EACH ROW EXECUTE FUNCTION audit_trigger_generic()",
+        "events": "INSERT OR DELETE OR UPDATE",
+        "function": "public.audit_trigger_generic",
+        "level": "ROW",
+        "name": "trg_audit_contas_receber",
         "schema": "public",
         "status": "enabled",
         "table": "contas_receber",
@@ -114509,6 +114739,17 @@
         "status": "enabled",
         "table": "kpis_operacionais",
         "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_audit_lancamentos_contabeis AFTER INSERT OR DELETE OR UPDATE ON lancamentos_contabeis FOR EACH ROW EXECUTE FUNCTION audit_trigger_generic()",
+        "events": "INSERT OR DELETE OR UPDATE",
+        "function": "public.audit_trigger_generic",
+        "level": "ROW",
+        "name": "trg_audit_lancamentos_contabeis",
+        "schema": "public",
+        "status": "enabled",
+        "table": "lancamentos_contabeis",
+        "timing": "AFTER"
       },
       {
         "definition": "CREATE TRIGGER trg_lancamento_contabil_before_insert BEFORE INSERT ON lancamentos_contabeis FOR EACH ROW EXECUTE FUNCTION lancamento_contabil_before_insert()",
@@ -115006,6 +115247,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER trg_audit_regime_decision_cache AFTER INSERT OR DELETE OR UPDATE ON regime_decision_cache FOR EACH ROW EXECUTE FUNCTION fn_audit_tributario()",
+        "events": "INSERT OR DELETE OR UPDATE",
+        "function": "public.fn_audit_tributario",
+        "level": "ROW",
+        "name": "trg_audit_regime_decision_cache",
+        "schema": "public",
+        "status": "enabled",
+        "table": "regime_decision_cache",
+        "timing": "AFTER"
+      },
+      {
         "definition": "CREATE TRIGGER trg_regime_cache_updated_at BEFORE UPDATE ON regime_decision_cache FOR EACH ROW EXECUTE FUNCTION handle_updated_at()",
         "events": "UPDATE",
         "function": "public.handle_updated_at",
@@ -115105,6 +115357,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER trg_audit_relatorios_tributarios_agendados AFTER INSERT OR DELETE OR UPDATE ON relatorios_tributarios_agendados FOR EACH ROW EXECUTE FUNCTION fn_audit_tributario()",
+        "events": "INSERT OR DELETE OR UPDATE",
+        "function": "public.fn_audit_tributario",
+        "level": "ROW",
+        "name": "trg_audit_relatorios_tributarios_agendados",
+        "schema": "public",
+        "status": "enabled",
+        "table": "relatorios_tributarios_agendados",
+        "timing": "AFTER"
+      },
+      {
         "definition": "CREATE TRIGGER trg_rel_trib_agend_updated_at BEFORE UPDATE ON relatorios_tributarios_agendados FOR EACH ROW EXECUTE FUNCTION handle_updated_at()",
         "events": "UPDATE",
         "function": "public.handle_updated_at",
@@ -115191,6 +115454,17 @@
         "status": "enabled",
         "table": "saved_filter_subscriptions",
         "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_revoke_orphan_subs_saved_filters AFTER DELETE OR UPDATE ON saved_filters FOR EACH ROW EXECUTE FUNCTION fn_revoke_orphan_saved_filter_subscriptions()",
+        "events": "DELETE OR UPDATE",
+        "function": "public.fn_revoke_orphan_saved_filter_subscriptions",
+        "level": "ROW",
+        "name": "trg_revoke_orphan_subs_saved_filters",
+        "schema": "public",
+        "status": "enabled",
+        "table": "saved_filters",
+        "timing": "AFTER"
       },
       {
         "definition": "CREATE TRIGGER trg_saved_filters_updated_at BEFORE UPDATE ON saved_filters FOR EACH ROW EXECUTE FUNCTION handle_updated_at()",
@@ -115358,6 +115632,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER trg_audit_transacoes_bancarias AFTER INSERT OR DELETE OR UPDATE ON transacoes_bancarias FOR EACH ROW EXECUTE FUNCTION audit_trigger_generic()",
+        "events": "INSERT OR DELETE OR UPDATE",
+        "function": "public.audit_trigger_generic",
+        "level": "ROW",
+        "name": "trg_audit_transacoes_bancarias",
+        "schema": "public",
+        "status": "enabled",
+        "table": "transacoes_bancarias",
+        "timing": "AFTER"
+      },
+      {
         "definition": "CREATE TRIGGER trg_transferencia_movimentacao AFTER INSERT OR UPDATE ON transferencias FOR EACH ROW EXECUTE FUNCTION fn_transferencia_movimentacao()",
         "events": "INSERT OR UPDATE",
         "function": "public.fn_transferencia_movimentacao",
@@ -115457,6 +115742,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER trg_revoke_orphan_subs_user_empresas AFTER DELETE OR UPDATE ON user_empresas FOR EACH ROW EXECUTE FUNCTION fn_revoke_orphan_saved_filter_subscriptions()",
+        "events": "DELETE OR UPDATE",
+        "function": "public.fn_revoke_orphan_saved_filter_subscriptions",
+        "level": "ROW",
+        "name": "trg_revoke_orphan_subs_user_empresas",
+        "schema": "public",
+        "status": "enabled",
+        "table": "user_empresas",
+        "timing": "AFTER"
+      },
+      {
         "definition": "CREATE TRIGGER set_updated_at_94b77f57a764fd8b2a8c BEFORE UPDATE ON user_filter_presets FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
         "events": "UPDATE",
         "function": "public.update_updated_at_column",
@@ -115532,6 +115828,17 @@
         "status": "enabled",
         "table": "user_roles",
         "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_audit_verificacoes_conformidade AFTER INSERT OR DELETE OR UPDATE ON verificacoes_conformidade FOR EACH ROW EXECUTE FUNCTION fn_audit_tributario()",
+        "events": "INSERT OR DELETE OR UPDATE",
+        "function": "public.fn_audit_tributario",
+        "level": "ROW",
+        "name": "trg_audit_verificacoes_conformidade",
+        "schema": "public",
+        "status": "enabled",
+        "table": "verificacoes_conformidade",
+        "timing": "AFTER"
       },
       {
         "definition": "CREATE TRIGGER trg_webhook_dlq_updated BEFORE UPDATE ON webhook_dlq FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",

@@ -2,6 +2,14 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-11-30 11:17 UTC
+
+- **functions** adicionado (3): `public.can_access_saved_filter(p_user_id uuid, p_filter_id uuid)`, `public.fn_audit_tributario()`, `public.fn_revoke_orphan_saved_filter_subscriptions()`
+- **functions** alterado (13): `public.audit_trigger_generic()`, `public.check_catalogos_tributarios_invariants()`, `public.check_integrity_invariants()`, `public.check_nfe_xml_path_invariants()`, `public.close_stale_integrity_alerts()`, `public.close_stale_integrity_alerts(p_hour timestamp with time zone, p_domains text[], p_grace interval)`, `public.escalate_stale_integrity_alerts()`, `public.escalate_stale_integrity_alerts(p_age interval)`, `public.resolve_integrity_alert(p_alert_id uuid, p_resolution text)`, `public.run_integrity_cycle()`, `public.sefaz_run_observability_checks()`, `public.validate_saved_filter_subscription_rules()`, `public.validate_user_anomalia_preferences()`
+- **migrations** adicionado (3): `20261129060000_trilha_auditoria_e_monitor_integridade`, `20261130043000_revoga_assinaturas_filtro_orfas`, `20261130044500_trilha_auditoria_tributaria`
+- **policies (RLS)** removido (1): `public.audit_logs.System can insert audit logs`
+- **triggers** adicionado (12): `public.apuracoes_tributarias.trg_audit_apuracoes_tributarias`, `public.boletos.trg_audit_boletos`, `public.contas_bancarias.trg_audit_contas_bancarias`, `public.contas_pagar.trg_audit_contas_pagar`, `public.contas_receber.trg_audit_contas_receber`, `public.lancamentos_contabeis.trg_audit_lancamentos_contabeis`, `public.regime_decision_cache.trg_audit_regime_decision_cache`, `public.relatorios_tributarios_agendados.trg_audit_relatorios_tributarios_agendados`, `public.saved_filters.trg_revoke_orphan_subs_saved_filters`, `public.transacoes_bancarias.trg_audit_transacoes_bancarias`, `public.user_empresas.trg_revoke_orphan_subs_user_empresas`, `public.verificacoes_conformidade.trg_audit_verificacoes_conformidade`
+
 ## 2026-11-30 10:17 UTC
 
 - **functions** adicionado (2): `public.validate_saved_filter_subscription_rules()`, `public.validate_user_anomalia_preferences()`

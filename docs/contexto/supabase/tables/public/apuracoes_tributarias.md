@@ -154,6 +154,7 @@
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
 | set_updated_at_414e25aed7d9071a4748 | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
+| trg_audit_apuracoes_tributarias | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.fn_audit_tributario |
 
 
 ## Grants

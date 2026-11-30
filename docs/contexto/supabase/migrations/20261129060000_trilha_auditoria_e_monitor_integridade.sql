@@ -1,0 +1,5 @@
+-- ============================================================================
+-- Trilha de auditoria financeira + fim do log forjado + monitor de integridade
+-- aplicado manualmente via MCP (PR #608 bloqueada pelo gate live do banco
+-- canônico até esta aplicação); arquivo completo em
+-- supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql

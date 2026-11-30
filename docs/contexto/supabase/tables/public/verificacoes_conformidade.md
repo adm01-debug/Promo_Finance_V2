@@ -69,7 +69,9 @@
 
 ## Triggers
 
-_nenhum_
+| nome | timing | eventos | nível | status | função |
+|---|---|---|---|---|---|
+| trg_audit_verificacoes_conformidade | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.fn_audit_tributario |
 
 
 ## Grants
