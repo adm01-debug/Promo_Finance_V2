@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "cde1a7c1a04d3e9aa0ea7de4072227a7711e09ca",
+  "commit": "11f245384ee168323881d5b09d580166996286a8",
   "branch": "main",
-  "data_commit": "2026-11-29T11:10:52-03:00",
+  "data_commit": "2026-11-29T22:07:30-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "11f2453",
+    "data": "2026-11-29",
+    "assunto": "infra: admin-ops checa e aplica disable_signup no Auth do projeto (#607)"
+   },
    {
     "sha": "cde1a7c",
     "data": "2026-11-29",
@@ -126,14 +131,9 @@
     "sha": "42a1262",
     "data": "2026-11-27",
     "assunto": "infra: verificacao de drift do prod-migrate deixa de falhar por limitacao do shadow replay (#558)"
-   },
-   {
-    "sha": "a9d1124",
-    "data": "2026-11-27",
-    "assunto": "feat: fila de análise de crédito da 1ª venda (Champions → Finance → Champions) (#578)"
    }
   ],
-  "arquivos_mudados_7d": 521,
+  "arquivos_mudados_7d": 522,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 4169,
   "arquivos_codigo": 2617,
-  "linhas_codigo": 471987,
+  "linhas_codigo": 472032,
   "rotas": 131,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -480,7 +480,7 @@
   },
   "scripts/admin": {
    "arquivos": 3,
-   "linhas": 951
+   "linhas": 996
   },
   "scripts/ai-context": {
    "arquivos": 3,

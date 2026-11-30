@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "cde1a7c1a04d3e9aa0ea7de4072227a7711e09ca",
+  "sha": "11f245384ee168323881d5b09d580166996286a8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-11-29 14:11 UTC",
+  "generated_at": "2026-11-30 01:13 UTC",
   "files_total": 4208,
   "code_files": 3784,
-  "code_lines": 545899
+  "code_lines": 545944
  },
  "version": "1.3.2",
- "facts_hash": "6aa2e57253cd89ab",
+ "facts_hash": "d68abd87e9e43714",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -71040,7 +71040,7 @@
   {
    "module": "scripts",
    "files": 154,
-   "lines": 50837,
+   "lines": 50882,
    "tables": [
     "9comeca_com_digito",
     "a",
@@ -183259,7 +183259,7 @@
   },
   "scripts/admin/supabase_admin_ops.py": {
    "path": "scripts/admin/supabase_admin_ops.py",
-   "lines": 339,
+   "lines": 350,
    "exports": [
     "class _SemRedirect",
     "def req",
@@ -183288,7 +183288,7 @@
   },
   "scripts/admin/test_supabase_admin_ops_main_scenarios.py": {
    "path": "scripts/admin/test_supabase_admin_ops_main_scenarios.py",
-   "lines": 352,
+   "lines": 386,
    "exports": [
     "def usuario",
     "class Roteador",
@@ -257832,10 +257832,22 @@
   }
  },
  "git": {
-  "sha": "cde1a7c1a04d3e9aa0ea7de4072227a7711e09ca",
+  "sha": "11f245384ee168323881d5b09d580166996286a8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "11f2453",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "infra: admin-ops checa e aplica disable_signup no Auth do projeto (#607)",
+    "files": [
+     ".github/workflows/supabase-admin-ops.yml",
+     "docs/agentes/github-ci.md",
+     "scripts/admin/supabase_admin_ops.py",
+     "scripts/admin/test_supabase_admin_ops_main_scenarios.py"
+    ]
+   },
    {
     "sha": "cde1a7c",
     "date": "2026-11-29",
@@ -258371,19 +258383,6 @@
      "supabase/functions/gerar-pdf-tributario/index_test.ts",
      "supabase/functions/gerar-pdf-tributario/memoria-calculo.ts"
     ]
-   },
-   {
-    "sha": "4bed532",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "feat: liga a pré-validação do grupo IBS/CBS na tela de nova NF-e (#581)",
-    "files": [
-     "docs/receitafederal/BLING_NFE_IBSCBS.md",
-     "src/components/nfe/NovaNFeForm.tsx",
-     "src/components/nfe/PreValidacaoIbscbs.tsx",
-     "src/components/nfe/__tests__/nova-nfe-form-troca-de-sku.test.tsx",
-     "src/lib/nfe/pre-validacao-nota.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -258460,11 +258459,11 @@
     2
    ],
    [
-    "src/hooks/__tests__/useBulkActions.test.ts",
+    ".github/workflows/supabase-admin-ops.yml",
     1
    ],
    [
-    "src/hooks/__tests__/useContasPagarLogic.baixaEmMassa.test.ts",
+    "docs/agentes/github-ci.md",
     1
    ]
   ]

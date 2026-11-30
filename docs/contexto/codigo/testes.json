@@ -279,7 +279,7 @@
   {
    "arquivo": "scripts/admin/test_supabase_admin_ops_main_scenarios.py",
    "tipo": "pytest",
-   "linhas": 351,
+   "linhas": 385,
    "testa": [],
    "casos": 0
   },

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `cde1a7c1a04d3e9aa0ea7de4072227a7711e09ca` (2026-11-29T11:10:52-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `11f245384ee168323881d5b09d580166996286a8` (2026-11-29T22:07:30-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 4169 |
 | arquivos_codigo | 2617 |
-| linhas_codigo | 471987 |
+| linhas_codigo | 472032 |
 | rotas | 131 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -652,6 +652,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-29 `11f2453` infra: admin-ops checa e aplica disable_signup no Auth do projeto (#607)
 - 2026-11-29 `cde1a7c` fix: baixa em lote de contas a pagar respeita a alçada de aprovação (#609)
 - 2026-11-29 `4a4ccc4` fix: remove autocadastro público da tela de login (#606)
 - 2026-11-29 `2b45156` fix: alinha limites e MIME dos buckets NF-e ao contrato do prod-migrate (#603)
@@ -666,7 +667,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-28 `050f46e` fix: escopo de empresa fail-closed em hooks de leitura (#597)
 - 2026-11-28 `02afbdb` fix: retry não repete RLS/4xx e refetch ao remontar respeita o staleTime (E-042/E-043) (#593)
 - 2026-11-28 `7729a77` fix: remove teto silencioso de 20.000 linhas dos KPIs de contas a pagar/receber (#595)
-- 2026-11-28 `7ffee39` feat: layout autenticado monta uma vez e troca só o conteúdo da rota (E-066) (#588)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

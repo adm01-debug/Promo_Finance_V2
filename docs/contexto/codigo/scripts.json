@@ -6,7 +6,7 @@
   {
    "arquivo": "scripts/admin/supabase_admin_ops.py",
    "descricao": "scripts/admin/supabase_admin_ops.py Operações administrativas no projeto Supabase canônico via Management API.",
-   "linhas": 338,
+   "linhas": 349,
    "env": [],
    "npm_scripts": [],
    "workflows": [
