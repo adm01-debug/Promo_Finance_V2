@@ -252,17 +252,19 @@ export function BoletoPreviewPanel({ boleto, onUpdateStatus }: BoletoPreviewPane
           <Printer className="h-4 w-4" />
           Imprimir
         </Button>
-        <Button
-          variant="outline"
-          onClick={() => {
-            onUpdateStatus({ id: boleto.id, status: 'enviado' });
-            toast.success('Boleto enviado!');
-          }}
-          className="gap-2"
-        >
-          <Mail className="h-4 w-4" />
-          Enviar
-        </Button>
+        {!boleto.asaas_id && (
+          <Button
+            variant="outline"
+            onClick={() => {
+              onUpdateStatus({ id: boleto.id, status: 'enviado' });
+              toast.success('Boleto enviado!');
+            }}
+            className="gap-2"
+          >
+            <Mail className="h-4 w-4" />
+            Enviar
+          </Button>
+        )}
 
         {boleto.asaas_id && (
           <Badge
@@ -292,7 +294,7 @@ export function BoletoPreviewPanel({ boleto, onUpdateStatus }: BoletoPreviewPane
           </Button>
         )}
 
-        {boleto.status !== 'pago' && boleto.status !== 'cancelado' && (
+        {!boleto.asaas_id && boleto.status !== 'pago' && boleto.status !== 'cancelado' && (
           <Button
             variant="outline"
             onClick={() => onUpdateStatus({ id: boleto.id, status: 'pago' })}
