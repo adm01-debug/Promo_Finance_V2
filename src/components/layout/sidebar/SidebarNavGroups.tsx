@@ -55,6 +55,7 @@ import { useTranslation } from 'react-i18next';
 import { isSidebarNavItemActive, sidebarNavItemAriaCurrent } from './sidebarNavState';
 import { fiscalNavGroup } from './sidebarFiscalNavGroup';
 import type { NavGroup, NavItem } from './sidebarNav.types';
+import { ROUTE_META } from '@/lib/navigation';
 
 // Define navigation groups - Consolidado para 5 grupos (melhor UX)
 const navGroups: NavGroup[] = [
@@ -200,7 +201,15 @@ export const SidebarNavGroups = ({ collapsed }: SidebarNavGroupsProps) => {
   const { data: alertasNaoLidos = 0 } = useAlertasNaoLidos();
   const { data: alertasTributarios = 0 } = useAlertasTributariosCount();
   const { data: whatsappUnread = 0 } = useWhatsAppUnreadCount();
-  const { user } = useAuth();
+  const { user, hasRole } = useAuth();
+
+  // Mesmo gate de ROUTE_META[href].requiredRoles que o ProtectedRoute aplica
+  // na rota (navigation.ts) — sem isso o menu mostra item de admin pra quem
+  // não tem o papel, que só descobre ao clicar e cair num 403.
+  const itemVisivel = (item: NavItem) => {
+    const requiredRoles = ROUTE_META[item.href]?.requiredRoles;
+    return !requiredRoles || hasRole(requiredRoles);
+  };
 
   useRealtimeAlertas();
   useRealtimeAnomalias();
@@ -210,7 +219,9 @@ export const SidebarNavGroups = ({ collapsed }: SidebarNavGroupsProps) => {
     const initial: Record<string, boolean> = {};
     navGroups.forEach((group) => {
       // Open group if it contains current route or is defaultOpen
-      const hasActiveItem = group.items.some((item) => isSidebarNavItemActive(item.href, location));
+      const hasActiveItem = group.items
+        .filter(itemVisivel)
+        .some((item) => isSidebarNavItemActive(item.href, location));
       initial[group.id] = hasActiveItem;
     });
     return initial;
@@ -246,7 +257,9 @@ export const SidebarNavGroups = ({ collapsed }: SidebarNavGroupsProps) => {
 
   // Check if group has active item
   const groupHasActiveItem = (group: NavGroup): boolean => {
-    return group.items.some((item) => isSidebarNavItemActive(item.href, location));
+    return group.items
+      .filter(itemVisivel)
+      .some((item) => isSidebarNavItemActive(item.href, location));
   };
 
   // Render nav item
@@ -386,7 +399,7 @@ export const SidebarNavGroups = ({ collapsed }: SidebarNavGroupsProps) => {
                     className="overflow-hidden"
                   >
                     <div className="pl-3 space-y-0.5 mt-1 transition-all">
-                      {group.items.map((item) => (
+                      {group.items.filter(itemVisivel).map((item) => (
                         <Fragment key={item.href}>
                           {item.sectionHeader && (
                             <div className="border-t border-line my-2 px-3 py-2">
@@ -407,7 +420,7 @@ export const SidebarNavGroups = ({ collapsed }: SidebarNavGroupsProps) => {
             {/* Collapsed state - show items in tooltip */}
             {collapsed && (
               <div className="space-y-0.5">
-                {group.items.map((item) => (
+                {group.items.filter(itemVisivel).map((item) => (
                   <NavItemComponent key={item.href} item={item} />
                 ))}
               </div>
