@@ -49,7 +49,7 @@ evidência, não confirmação de configuração errada — mesma ressalva do Za
 | `prod-migrate.yml` | **só `workflow_dispatch`** | aplica migrations pendentes em prod; gate `Production-Ops` (revisor obrigatório) + confirmação digitada do project-ref |
 | `staging-migrate.yml` | **só `workflow_dispatch`** | |
 | `migration-ledger.yml` | **só `workflow_dispatch`** | diagnóstico read-only: ledger remoto vs. `supabase/migrations/` local |
-| `supabase-admin-ops.yml` | **só `workflow_dispatch`** | |
+| `supabase-admin-ops.yml` | **só `workflow_dispatch`** | check/apply no PROD via Management API: MFA TOTP, `disable_signup=true`, `verify_jwt`, bucket `financeiro`, contas de teste; o check imprime `password_min_length`/`password_hibp_enabled` (só informa). Gate `Production-Ops` + project-ref digitado |
 
 **Diferenças de design vs. Zapp Web V2** (conferir antes de assumir que o Zapp é a referência):
 

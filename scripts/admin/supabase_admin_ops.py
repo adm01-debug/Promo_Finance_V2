@@ -12,6 +12,8 @@
 #
 # O que cobre (check → apply):
 #   1. Auth config: mfa_totp_enroll_enabled / mfa_totp_verify_enabled / max factors
+#      e disable_signup=true (cadastro público fechado); password_min_length e
+#      password_hibp_enabled são só impressos (informativo, nunca aplicados)
 #   2. Edge functions: verify_jwt divergente do supabase/config.toml
 #   3. Storage: bucket `financeiro` ausente — criação é responsabilidade da
 #      migration 20261002093000 (bucket + coluna storage_path + policies);
@@ -171,9 +173,15 @@ def main():
     code, cfg = req("GET", "/config/auth")
     if code == 200 and isinstance(cfg, dict):
         # A resposta de /config/auth inclui segredos (captcha, hooks). Nunca
-        # imprimir o payload inteiro — só as chaves de MFA que nos interessam.
-        seguro = {k: v for k, v in cfg.items() if k.startswith("mfa_")}
+        # imprimir o payload inteiro — só as chaves de MFA, cadastro e senha.
+        info = ("disable_signup", "password_min_length", "password_hibp_enabled")
+        seguro = {k: v for k, v in cfg.items() if k.startswith("mfa_") or k in info}
         print(json.dumps(seguro, indent=2))
+        # Cadastro aberto deixa qualquer e-mail criar conta no PROD pela tela
+        # de login; com disable_signup a GoTrue recusa /signup e a Admin API
+        # (/admin/users) continua criando contas. Ausente = aberto (default).
+        if not cfg.get("disable_signup"):
+            pendencias.append("disable_signup")
         # enroll+verify ligados não bastam: com mfa_max_enrolled_factors=0
         # nenhum usuário consegue cadastrar um fator e o apply sairia verde
         # sem MFA utilizável.
@@ -290,6 +298,9 @@ def main():
             # Default do Supabase: 10 fatores por usuário.
             corpo["mfa_max_enrolled_factors"] = 10
         mutate("MFA TOTP", "PATCH", "/config/auth", corpo)
+
+    if "disable_signup" in pendencias:
+        mutate("disable_signup", "PATCH", "/config/auth", {"disable_signup": True})
 
     if "verify_jwt" in pendencias:
         for slug, d in divergentes.items():

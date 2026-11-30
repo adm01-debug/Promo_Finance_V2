@@ -3,6 +3,8 @@ name: Ops administrativas do Supabase canônico
 # Checa (check) e aplica (apply) correções operacionais no projeto de PROD
 # via Management API, usando SUPABASE_ACCESS_TOKEN já configurado no repo:
 #   - MFA TOTP habilitado no auth config
+#   - disable_signup=true no auth config (cadastro público fechado); o check
+#     também imprime password_min_length e password_hibp_enabled (só informa)
 #   - verify_jwt das edge functions divergente de supabase/config.toml
 #   - bucket `financeiro` (exigido por upload-anexo)
 #   - usuários de teste/não confirmados no auth.users
@@ -73,4 +75,5 @@ jobs:
       - name: Executar ops (${{ inputs.mode }})
         env:
           DELETE_TEST_USERS: ${{ inputs.excluir_contas_teste && '1' || '0' }}
-        run: python3 scripts/admin/supabase_admin_ops.py ${{ inputs.mode }}
+          MODE: ${{ inputs.mode }}
+        run: python3 scripts/admin/supabase_admin_ops.py "$MODE"
