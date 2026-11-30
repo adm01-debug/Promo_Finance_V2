@@ -18,7 +18,20 @@ BEGIN
   VALUES ('daily-log-retention', v_start)
   RETURNING id INTO v_log_id;
 
-  DELETE FROM public.audit_logs WHERE created_at < now() - INTERVAL '180 days';
+  DELETE FROM public.audit_logs
+   WHERE (
+     table_name IN (
+       'contas_pagar', 'contas_receber', 'transacoes_bancarias',
+       'contas_bancarias', 'boletos', 'lancamentos_contabeis'
+     )
+     AND created_at < now() - INTERVAL '5 years'
+   ) OR (
+     (table_name IS NULL OR table_name NOT IN (
+       'contas_pagar', 'contas_receber', 'transacoes_bancarias',
+       'contas_bancarias', 'boletos', 'lancamentos_contabeis'
+     ))
+     AND created_at < now() - INTERVAL '180 days'
+   );
   GET DIAGNOSTICS v_count = ROW_COUNT;
   v_result := v_result || jsonb_build_object('audit_logs', v_count);
 

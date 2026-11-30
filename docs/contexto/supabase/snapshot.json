@@ -69369,9 +69369,13 @@
             {
               "file": "supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql",
               "hits": 12
+            },
+            {
+              "file": "supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql",
+              "hits": 7
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [
@@ -69957,9 +69961,13 @@
             {
               "file": "supabase/migrations/20261121103000_alinhar_ddl_catalogos.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 7,
           "cron": [],
           "db": [
             "public.run_integrity_cycle"
@@ -70014,9 +70022,13 @@
             {
               "file": "supabase/migrations/20260728122339_3830e7ef-be38-411c-ad3c-c952ea97ab89.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 7,
           "cron": [],
           "db": [
             "public.run_integrity_cycle"
@@ -70133,9 +70145,13 @@
             {
               "file": "supabase/migrations/20260728122339_3830e7ef-be38-411c-ad3c-c952ea97ab89.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.run_integrity_cycle"
@@ -70337,12 +70353,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "Retenção diária dos logs: audit_logs fica 5 anos para as 6 tabelas financeiras (contas_pagar, contas_receber, transacoes_bancarias, contas_bancarias, boletos, lancamentos_contabeis — guarda fiscal/contábil, decisão do dono em 2026-11-30) e 180 dias para o resto (ex.: user_roles, permissions); demais tabelas de log com seus prazos originais (auth_logs 90d, webhooks_log 60d, frontend/runtime/query/rate_limit 14-30d, cron_job_logs 30d).",
         "config": [
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "73017d0075d1d2d8",
+        "definition_sha": "410cd05ac15a2f62",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -70609,9 +70625,13 @@
             {
               "file": "supabase/migrations/20260728122339_3830e7ef-be38-411c-ad3c-c952ea97ab89.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql",
+              "hits": 4
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [
             "public.run_integrity_cycle"
@@ -70662,9 +70682,13 @@
             {
               "file": "supabase/migrations/20260728122339_3830e7ef-be38-411c-ad3c-c952ea97ab89.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql",
+              "hits": 4
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [
             "public.run_integrity_cycle"
@@ -71937,9 +71961,13 @@
             {
               "file": "supabase/migrations/20260728122339_3830e7ef-be38-411c-ad3c-c952ea97ab89.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.run_integrity_cycle"
@@ -71978,9 +72006,13 @@
             {
               "file": "supabase/migrations/20260728122339_3830e7ef-be38-411c-ad3c-c952ea97ab89.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.run_integrity_cycle"
@@ -74975,7 +75007,7 @@
               "hits": 6
             }
           ],
-          "code_total_files": 197,
+          "code_total_files": 198,
           "cron": [],
           "db": [
             "public.auditar_acessos_cross_tenant",
@@ -77801,7 +77833,7 @@
           "code": [
             {
               "file": "scripts/security/test-privilege-baseline.sql",
-              "hits": 1
+              "hits": 2
             },
             {
               "file": "src/components/admin/telemetry/IntegrityAlertsPanel.tsx",
@@ -77810,9 +77842,13 @@
             {
               "file": "src/hooks/useSefazObservability.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -77844,7 +77880,7 @@
           "code": [
             {
               "file": "scripts/security/test-privilege-baseline.sql",
-              "hits": 1
+              "hits": 2
             },
             {
               "file": "src/components/admin/telemetry/IntegrityAlertsPanel.tsx",
@@ -77853,9 +77889,13 @@
             {
               "file": "src/hooks/useSefazObservability.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -78041,9 +78081,13 @@
             {
               "file": "supabase/migrations/20260728112858_6c25315e-5812-4d54-916d-5e5f0c07aadc.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [
             "12:integrity-invariants-hourly"
           ],
@@ -78372,9 +78416,13 @@
             {
               "file": "supabase/migrations/20260728122339_3830e7ef-be38-411c-ad3c-c952ea97ab89.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 9,
+          "code_total_files": 10,
           "cron": [
             "19:sefaz-observability-hourly"
           ],
@@ -101876,6 +101924,12 @@
         "statements": 1,
         "statements_sha": "8be9e22f804d1f1d",
         "version": "20261130044500"
+      },
+      {
+        "name": "retencao_5_anos_audit_logs_financeiro",
+        "statements": 1,
+        "statements_sha": "2ed007021d0e2b65",
+        "version": "20261130130000"
       }
     ],
     "policies": [

@@ -1,0 +1,3 @@
+-- Retenção estendida (5 anos) para a trilha de auditoria financeira em
+-- audit_logs; aplicado manualmente via MCP. Arquivo completo em
+-- supabase/migrations/20261130130000_retencao_5_anos_audit_logs_financeiro.sql
