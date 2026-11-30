@@ -5,7 +5,7 @@
     "urls": 9,
     "urls_protegidas": 0,
     "itens_de_menu": 92,
-    "hooks_distintos": 9,
+    "hooks_distintos": 10,
     "problemas": 92
   },
   "urls": [
@@ -17,12 +17,20 @@
       "papeis": [],
       "redireciona": null,
       "menu": [],
-      "arquivos_lidos": 2,
-      "hooks": [],
+      "arquivos_lidos": 9,
+      "hooks": [
+        {
+          "nome": "useSmartBack",
+          "arquivo": "src/hooks/useSmartBack.ts"
+        }
+      ],
       "buckets": [],
       "edges": [],
       "rpcs": [],
-      "tabelas": [],
+      "tabelas": [
+        "frontend_error_logs",
+        "frontend_performance_logs"
+      ],
       "imports_quebrados": []
     },
     {
@@ -269,6 +277,12 @@
       "arquivo": "src/hooks/useDeviceDetection.ts",
       "rotas": [
         "/auth"
+      ]
+    },
+    "useSmartBack": {
+      "arquivo": "src/hooks/useSmartBack.ts",
+      "rotas": [
+        "*"
       ]
     },
     "useSsoDomainResolver": {
