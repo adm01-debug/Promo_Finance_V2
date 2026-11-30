@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d5bac396285d974a456f5c7a903d23505b525175` (2026-11-30T01:02:21-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ef4bfc3a4e595823694cefe2e800eaca196daf41` (2026-11-30T01:38:21-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 4166 |
 | arquivos_codigo | 2607 |
-| linhas_codigo | 470121 |
+| linhas_codigo | 470124 |
 | rotas | 131 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -485,7 +485,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - .github/workflows/ci.yml (9)
 - docs/receitafederal/PLANO_100_ETAPAS_RT_RFB.md (9)
 - docs/receitafederal/PLANO_CONFORMIDADE_RT_RECEITAFEDERAL_100_ETAPAS.md (9)
-- scripts/automation.config.json (9)
+- scripts/automation.config.json (8)
 - .github/workflows/prod-migrate.yml (7)
 - src/hooks/useImportacaoXMLNFe.ts (7)
 - supabase/config.toml (7)
@@ -652,6 +652,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-30 `ef4bfc3` fix: boleto Asaas nunca era salvo localmente — insert gravava status inválido (#617)
 - 2026-11-30 `d5bac39` fix: isola fornecedores por empresa + workflow multi-etapa de aprovação funcional (#616)
 - 2026-11-30 `05220a8` fix: destrava quorum de aprovação na UI e corrige horário do cron tributário (#615)
 - 2026-11-29 `4ba6c6a` fix: Benchmarking Setorial não deixa indicador fabricado distorcer o Score Geral (#614)
@@ -666,7 +667,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-29 `efb1196` chore: regera baselines de integridade apos as migrations de producao (#605)
 - 2026-11-29 `2da3ced` fix: restaura default de integration_secrets.valor antes de semear segredos (#602)
 - 2026-11-29 `90b563d` infra: input reparar_versoes no prod-migrate para reconciliar o ledger de PROD (#601)
-- 2026-11-28 `15d0123` feat: cobre as 9 rotas do E-030 no E2E de RBAC (#598)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -2186,7 +2186,7 @@
   {
    "arquivo": "src/hooks/useBoletos.types.ts",
    "hooks_exportados": [],
-   "linhas": 57,
+   "linhas": 60,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
