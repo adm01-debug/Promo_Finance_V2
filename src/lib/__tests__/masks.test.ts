@@ -21,6 +21,8 @@ describe('maskCnpjCpf', () => {
   it('aplica máscara CNPJ', () => expect(maskCnpjCpf('12345678000195')).toBe('12.345.678/0001-95'));
   it('aplica máscara CNPJ parcial', () => expect(maskCnpjCpf('12345678')).toBe('123.456.78'));
   it('vazio retorna vazio', () => expect(maskCnpjCpf('')).toBe(''));
+  it('aplica máscara CNPJ alfanumérico', () =>
+    expect(maskCnpjCpf('12ABC34501DE35')).toBe('12.ABC.345/01DE-35'));
 });
 
 // ============================
@@ -31,6 +33,8 @@ describe('applyCnpjMask', () => {
     expect(applyCnpjMask('12345678000195')).toBe('12.345.678/0001-95'));
   it('limita a 14 dígitos', () =>
     expect(applyCnpjMask('123456780001951234').replace(/\D/g, '').length).toBeLessThanOrEqual(14));
+  it('aplica máscara CNPJ alfanumérico', () =>
+    expect(applyCnpjMask('12ABC34501DE35')).toBe('12.ABC.345/01DE-35'));
 });
 
 // ============================
@@ -83,6 +87,7 @@ describe('validateCPF (masks)', () => {
 describe('validateCNPJ (masks)', () => {
   it('CNPJ válido', () => expect(validateCNPJ('11222333000181')).toBe(true));
   it('todos iguais inválido', () => expect(validateCNPJ('11111111111111')).toBe(false));
+  it('CNPJ alfanumérico válido', () => expect(validateCNPJ('12ABC34501DE35')).toBe(true));
 });
 
 // ============================
@@ -96,6 +101,11 @@ describe('validateCnpjCpf', () => {
   });
   it('CNPJ válido', () => {
     const r = validateCnpjCpf('11222333000181');
+    expect(r.valid).toBe(true);
+    expect(r.type).toBe('cnpj');
+  });
+  it('CNPJ alfanumérico válido', () => {
+    const r = validateCnpjCpf('12.ABC.345/01DE-35');
     expect(r.valid).toBe(true);
     expect(r.type).toBe('cnpj');
   });
