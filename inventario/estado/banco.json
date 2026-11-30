@@ -8,7 +8,7 @@
     },
     {
       "detalhe": [
-        "251273 linhas com mais de 7 dias"
+        "252241 linhas com mais de 7 dias"
       ],
       "tipo": "historico_cron_sem_limpeza"
     },
@@ -30,10 +30,10 @@
       "max_worker_processes": "6"
     },
     "historico": {
-      "bytes": 150847488,
-      "linhas": 264320,
+      "bytes": 151511040,
+      "linhas": 265314,
       "mais_antigo": "2026-08-23T12:00:00Z",
-      "mais_de_7_dias": 251273
+      "mais_de_7_dias": 252241
     },
     "horas_paradas_7d": [],
     "jobs": [
@@ -220,7 +220,7 @@
           "public.invocar_digest_silenciamentos"
         ],
         "duracao_max_s_7d": 0,
-        "execucoes_24h": 0,
+        "execucoes_24h": 1,
         "execucoes_7d": 1,
         "falhas_24h": 0,
         "falhas_7d": 0,
@@ -267,7 +267,7 @@
         ],
         "duracao_max_s_7d": 0,
         "execucoes_24h": 24,
-        "execucoes_7d": 30,
+        "execucoes_7d": 43,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "enviar-relatorios-tributarios",
@@ -361,7 +361,7 @@
         "chama": [
           "public.run_integrity_cycle"
         ],
-        "duracao_max_s_7d": 0,
+        "duracao_max_s_7d": 1,
         "execucoes_24h": 24,
         "execucoes_7d": 168,
         "falhas_24h": 0,
@@ -523,7 +523,7 @@
         ],
         "duracao_max_s_7d": 0,
         "execucoes_24h": 24,
-        "execucoes_7d": 117,
+        "execucoes_7d": 130,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "reprocessar-creditos-ibscbs",
@@ -1497,7 +1497,7 @@
   ],
   "fonte": "scripts/inventario/banco.sql + GET /functions + .from() em src/ e supabase/functions/ (scripts/inventario/gerar-banco.mjs)",
   "format_version": 1,
-  "medido_em": "2026-11-30T09:58:10Z",
+  "medido_em": "2026-11-30T22:38:20Z",
   "origem": {
     "tabelas_em_comum_com_types_ts": 271,
     "tabelas_em_types_ts": 271
@@ -1505,16 +1505,16 @@
   "resumo": {
     "cron_ativos": 40,
     "cron_jobs": 40,
-    "funcoes_public": 221,
-    "ledger_registros": 1099,
-    "ledger_versao_max": "20261130034500",
+    "funcoes_public": 228,
+    "ledger_registros": 1108,
+    "ledger_versao_max": "20261130160000",
     "max_connections": 60,
-    "policies": 591,
+    "policies": 593,
     "postgres": "17.6",
     "tabelas_public": 273,
     "tabelas_sem_rls": 0,
-    "tamanho_bytes": 451521683,
-    "triggers_public": 177,
+    "tamanho_bytes": 455847059,
+    "triggers_public": 192,
     "views_public": 18
   },
   "tabelas": [
@@ -1872,7 +1872,7 @@
       "policies": 6,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 1,
+      "triggers": 2,
       "uso_no_codigo": {
         "edges": 9,
         "src": 10
@@ -2019,7 +2019,7 @@
       "linhas": 430,
       "linhas_exatas": true,
       "nome": "audit_logs",
-      "policies": 3,
+      "policies": 2,
       "rls": true,
       "rls_forcado": true,
       "triggers": 0,
@@ -2059,9 +2059,9 @@
       }
     },
     {
-      "bytes": 884736,
-      "citada_no_banco": true,
-      "linhas": 3734,
+      "bytes": 901120,
+      "citada_no_banco": false,
+      "linhas": 3822,
       "linhas_exatas": true,
       "nome": "auth_logs",
       "policies": 3,
@@ -2254,9 +2254,9 @@
       }
     },
     {
-      "bytes": 7004160,
+      "bytes": 7012352,
       "citada_no_banco": true,
-      "linhas": 24833,
+      "linhas": 24561,
       "linhas_exatas": true,
       "nome": "bloat_snapshots",
       "policies": 1,
@@ -2307,7 +2307,7 @@
       "policies": 5,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 1,
+      "triggers": 2,
       "uso_no_codigo": {
         "edges": 0,
         "src": 9
@@ -2421,7 +2421,7 @@
     {
       "bytes": 81920,
       "citada_no_banco": true,
-      "linhas": 1,
+      "linhas": 2,
       "linhas_exatas": true,
       "nome": "catalogos_tributarios_health_history",
       "policies": 1,
@@ -2622,7 +2622,7 @@
       "policies": 2,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 1,
+      "triggers": 2,
       "uso_no_codigo": {
         "edges": 8,
         "src": 26
@@ -2637,7 +2637,7 @@
       "policies": 2,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 3,
+      "triggers": 4,
       "uso_no_codigo": {
         "edges": 13,
         "src": 29
@@ -2652,7 +2652,7 @@
       "policies": 2,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 2,
+      "triggers": 3,
       "uso_no_codigo": {
         "edges": 26,
         "src": 64
@@ -2719,9 +2719,9 @@
       }
     },
     {
-      "bytes": 1032192,
+      "bytes": 1064960,
       "citada_no_banco": true,
-      "linhas": 1840,
+      "linhas": 1892,
       "linhas_exatas": true,
       "nome": "cron_job_logs",
       "policies": 1,
@@ -2781,7 +2781,7 @@
     {
       "bytes": 49152,
       "citada_no_banco": false,
-      "linhas": 15,
+      "linhas": 0,
       "linhas_exatas": true,
       "nome": "digest_envios_log",
       "policies": 2,
@@ -2824,9 +2824,9 @@
       }
     },
     {
-      "bytes": 93765632,
+      "bytes": 96477184,
       "citada_no_banco": true,
-      "linhas": 281180,
+      "linhas": 309356,
       "linhas_exatas": false,
       "nome": "edge_function_logs",
       "policies": 1,
@@ -3455,8 +3455,8 @@
     },
     {
       "bytes": 39182336,
-      "citada_no_banco": true,
-      "linhas": 32752,
+      "citada_no_banco": false,
+      "linhas": 29891,
       "linhas_exatas": true,
       "nome": "frontend_performance_logs",
       "policies": 2,
@@ -3679,9 +3679,9 @@
       }
     },
     {
-      "bytes": 2203648,
+      "bytes": 2228224,
       "citada_no_banco": true,
-      "linhas": 2322,
+      "linhas": 2354,
       "linhas_exatas": true,
       "nome": "integrity_alerts",
       "policies": 2,
@@ -3762,16 +3762,16 @@
       "policies": 1,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 3,
+      "triggers": 4,
       "uso_no_codigo": {
         "edges": 4,
         "src": 5
       }
     },
     {
-      "bytes": 4628480,
+      "bytes": 4636672,
       "citada_no_banco": true,
-      "linhas": 3368,
+      "linhas": 3399,
       "linhas_exatas": true,
       "nome": "login_attempts",
       "policies": 4,
@@ -4212,7 +4212,7 @@
       "policies": 3,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 0,
+      "triggers": 1,
       "uso_no_codigo": {
         "edges": 0,
         "src": 3
@@ -4236,7 +4236,7 @@
     {
       "bytes": 4866048,
       "citada_no_banco": true,
-      "linhas": 5260,
+      "linhas": 5304,
       "linhas_exatas": true,
       "nome": "performance_alerts",
       "policies": 1,
@@ -4491,7 +4491,7 @@
     {
       "bytes": 13230080,
       "citada_no_banco": true,
-      "linhas": 7194,
+      "linhas": 6889,
       "linhas_exatas": true,
       "nome": "query_telemetry",
       "policies": 3,
@@ -4504,9 +4504,9 @@
       }
     },
     {
-      "bytes": 1269760,
+      "bytes": 1294336,
       "citada_no_banco": true,
-      "linhas": 3736,
+      "linhas": 3824,
       "linhas_exatas": true,
       "nome": "rate_limit_logs",
       "policies": 2,
@@ -4542,7 +4542,7 @@
       "policies": 1,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 1,
+      "triggers": 2,
       "uso_no_codigo": {
         "edges": 5,
         "src": 1
@@ -4722,7 +4722,7 @@
       "policies": 4,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 1,
+      "triggers": 2,
       "uso_no_codigo": {
         "edges": 4,
         "src": 6
@@ -4820,7 +4820,7 @@
     },
     {
       "bytes": 16384,
-      "citada_no_banco": true,
+      "citada_no_banco": false,
       "linhas": 0,
       "linhas_exatas": true,
       "nome": "runtime_error_logs",
@@ -4835,14 +4835,14 @@
     },
     {
       "bytes": 98304,
-      "citada_no_banco": false,
+      "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
       "nome": "saved_filter_subscriptions",
       "policies": 1,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 1,
+      "triggers": 2,
       "uso_no_codigo": {
         "edges": 0,
         "src": 7
@@ -4857,7 +4857,7 @@
       "policies": 3,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 1,
+      "triggers": 2,
       "uso_no_codigo": {
         "edges": 0,
         "src": 14
@@ -5029,9 +5029,9 @@
       }
     },
     {
-      "bytes": 16949248,
+      "bytes": 15818752,
       "citada_no_banco": true,
-      "linhas": 8109,
+      "linhas": 7877,
       "linhas_exatas": true,
       "nome": "slow_query_alerts",
       "policies": 1,
@@ -5049,7 +5049,7 @@
       "linhas": 10,
       "linhas_exatas": true,
       "nome": "solicitacoes_aprovacao",
-      "policies": 1,
+      "policies": 4,
       "rls": true,
       "rls_forcado": false,
       "triggers": 0,
@@ -5217,7 +5217,7 @@
       "policies": 3,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 0,
+      "triggers": 1,
       "uso_no_codigo": {
         "edges": 7,
         "src": 19
@@ -5292,7 +5292,7 @@
       "policies": 1,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 2,
+      "triggers": 3,
       "uso_no_codigo": {
         "edges": 0,
         "src": 4
@@ -5352,7 +5352,7 @@
       "policies": 2,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 1,
+      "triggers": 2,
       "uso_no_codigo": {
         "edges": 45,
         "src": 6
@@ -5472,7 +5472,7 @@
       "policies": 1,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 0,
+      "triggers": 1,
       "uso_no_codigo": {
         "edges": 2,
         "src": 3
@@ -5556,7 +5556,7 @@
     {
       "bytes": 49152,
       "citada_no_banco": false,
-      "linhas": 4,
+      "linhas": 0,
       "linhas_exatas": true,
       "nome": "webhook_simulation_results",
       "policies": 1,
@@ -5571,7 +5571,7 @@
     {
       "bytes": 49152,
       "citada_no_banco": false,
-      "linhas": 4,
+      "linhas": 0,
       "linhas_exatas": true,
       "nome": "webhook_simulation_runs",
       "policies": 2,
@@ -5638,6 +5638,7 @@
       "operacoes_icms",
       "projecoes_reforma",
       "risk_rules",
+      "runtime_error_logs",
       "security_audit_logs",
       "simulacao_tributos_detalhados",
       "simulacoes",
