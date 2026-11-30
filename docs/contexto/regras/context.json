@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "73dbe0646893a4956a1882d92826e457b94ecc02",
+  "sha": "6873898fb7d9e935afac7efd00320230d99459c5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-11-30 18:05 UTC",
+  "generated_at": "2026-11-30 20:16 UTC",
   "files_total": 4211,
   "code_files": 3787,
   "code_lines": 545303
@@ -258576,10 +258576,19 @@
   }
  },
  "git": {
-  "sha": "73dbe0646893a4956a1882d92826e457b94ecc02",
+  "sha": "6873898fb7d9e935afac7efd00320230d99459c5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "6873898",
+    "date": "2026-11-30",
+    "author": "adm01-debug",
+    "subject": "docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#623)",
+    "files": [
+     "AGENTS.md"
+    ]
+   },
    {
     "sha": "73dbe06",
     "date": "2026-11-30",
@@ -258980,34 +258989,6 @@
      "src/lib/__tests__/queryClient.retry.test.ts",
      "src/lib/queryClient.ts"
     ]
-   },
-   {
-    "sha": "7729a77",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "fix: remove teto silencioso de 20.000 linhas dos KPIs de contas a pagar/receber (#595)",
-    "files": [
-     "docs/PLANO_FRONTEND_190_ETAPAS_2026-11-22.md",
-     "src/components/demonstrativos/FluxoCaixaContabil.tsx",
-     "src/components/tesouraria/ConsolidacaoMultiCNPJ.tsx",
-     "src/components/tesouraria/TesourariaCentralizada.tsx",
-     "src/components/vendedores/VendedorDashboard.tsx",
-     "src/hooks/__tests__/useDashboardMetrics.test.ts",
-     "src/hooks/financial/__tests__/useContasReceberPagar.test.tsx",
-     "src/hooks/financial/useContasPagar.ts",
-     "src/hooks/financial/useContasReceber.ts",
-     "src/hooks/useConciliacaoPage.ts",
-     "src/hooks/useContasPagarLogic.ts",
-     "src/hooks/useContasReceberLogic.ts",
-     "src/hooks/useDashboardMetrics.ts",
-     "src/hooks/useDemonstrativosContabeis.ts",
-     "src/pages/BI.tsx",
-     "src/pages/BenchmarkingSetorial.tsx",
-     "src/pages/DashboardEmpresa.tsx",
-     "src/pages/DashboardReceber.tsx",
-     "src/pages/Empresas.tsx",
-     "src/pages/Financeiro.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -259020,6 +259001,10 @@
     4
    ],
    [
+    "AGENTS.md",
+    2
+   ],
+   [
     "src/components/aprovacoes/ConfiguracaoAprovacaoCard.tsx",
     2
    ],
@@ -259029,10 +259014,6 @@
    ],
    [
     "scripts/integrity/baseline/expected-crons.json",
-    2
-   ],
-   [
-    "src/hooks/useContasPagarLogic.ts",
     2
    ],
    [

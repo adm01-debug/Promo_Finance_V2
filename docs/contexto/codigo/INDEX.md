@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `73dbe0646893a4956a1882d92826e457b94ecc02` (2026-11-30T15:05:06-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6873898fb7d9e935afac7efd00320230d99459c5` (2026-11-30T16:26:47-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -486,12 +486,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/receitafederal/PLANO_100_ETAPAS_RT_RFB.md (9)
 - docs/receitafederal/PLANO_CONFORMIDADE_RT_RECEITAFEDERAL_100_ETAPAS.md (9)
 - src/hooks/useImportacaoXMLNFe.ts (7)
-- supabase/config.toml (7)
 - .github/workflows/prod-migrate.yml (6)
 - docs/ci/README.md (6)
 - docs/prod-readiness.md (6)
 - env.manifest.json (6)
 - scripts/automation.config.json (6)
+- scripts/integrity/baseline/expected-crons.json (6)
 
 ## Workflows
 - `actionlint.yml` — Workflow Linter (actionlint + zizmor) (pull_request, push, workflow_dispatch)
@@ -571,7 +571,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Documentos (raiz e docs/)
 - `.github/PULL_REQUEST_TEMPLATE.md` (21 linhas)
 - `.github/copilot-instructions.md` (1 linhas)
-- `AGENTS.md` — AGENTS.md — Promo_Finance_V2 (67 linhas)
+- `AGENTS.md` — AGENTS.md — Promo_Finance_V2 (79 linhas)
 - `AI_RULES.md` — AI_RULES (78 linhas)
 - `AUDITORIA.md` — AUDITORIA — Promo Finance V2 (647 linhas)
 - `CHANGELOG.md` — Changelog (123 linhas)
@@ -652,6 +652,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-30 `6873898` docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#623)
 - 2026-11-30 `73dbe06` fix: retenção de 5 anos para audit_logs das 6 tabelas financeiras (#624)
 - 2026-11-30 `c99e58a` fix: trilha de auditoria nas tabelas financeiras, fim do log forjado e monitor de integridade restaurado (#608)
 - 2026-11-30 `254cbf0` fix: trilha de auditoria tributária automática nunca existia em produção (#622)
@@ -666,7 +667,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-29 `feec139` fix: 3 achados da varredura — boleto Asaas, SMS fake e contagens desatualizadas (#613)
 - 2026-11-29 `bbec774` chore: corrige contagem defasada de Edge Functions e stack (AGENTS.md/sistema.md/catálogo) (#612)
 - 2026-11-29 `4373f63` docs: reverifica auditoria de 20/11 contra 101 commits e audita planos novos (#611)
-- 2026-11-29 `f8e7977` fix: alçada de aprovação de pagamento garantida no banco (contas_pagar) (#610)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
