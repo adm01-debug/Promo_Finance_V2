@@ -125,8 +125,13 @@ export const getRelativeTime = (date: Date | string): string => {
 };
 
 export const getCNPJFormatted = (cnpj: string): string => {
-  const numbers = cnpj.replace(/\D/g, '');
-  return numbers.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, '$1.$2.$3/$4-$5');
+  // Aceita CNPJ alfanumérico (Receita Federal): 12 primeiros caracteres
+  // podem ser letras A-Z, os 2 DVs finais são sempre numéricos.
+  const alnum = cnpj.toUpperCase().replace(/[^0-9A-Z]/g, '');
+  return alnum.replace(
+    /^([0-9A-Z]{2})([0-9A-Z]{3})([0-9A-Z]{3})([0-9A-Z]{4})(\d{2})$/,
+    '$1.$2.$3/$4-$5'
+  );
 };
 
 export const getStatusLabel = (status: string): string => {
