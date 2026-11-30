@@ -1547,11 +1547,13 @@
     "ConfiguracaoAprovacaoCard"
    ],
    "export_default": null,
-   "linhas": 296,
+   "linhas": 379,
    "dominio": "components/aprovacoes",
    "hooks_locais": [
     "useAuth",
     "useConfiguracaoAprovacaoEditavel",
+    "useCriarFluxoNivel",
+    "useExcluirFluxoNivel",
     "useFluxosNiveis",
     "useUpdateConfiguracaoAprovacao"
    ],

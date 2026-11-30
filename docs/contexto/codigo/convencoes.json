@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: isola fornecedores por empresa + workflow multi-etapa de aprovação funcional (#616)",
    "fix: destrava quorum de aprovação na UI e corrige horário do cron tributário (#615)",
    "fix: Benchmarking Setorial não deixa indicador fabricado distorcer o Score Geral (#614)",
    "fix: 3 achados da varredura — boleto Asaas, SMS fake e contagens desatualizadas (#613)",
-   "chore: corrige contagem defasada de Edge Functions e stack (AGENTS.md/sistema.md/catálogo) (#612)",
-   "docs: reverifica auditoria de 20/11 contra 101 commits e audita planos novos (#611)"
+   "chore: corrige contagem defasada de Edge Functions e stack (AGENTS.md/sistema.md/catálogo) (#612)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

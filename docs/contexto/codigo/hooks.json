@@ -1579,7 +1579,9 @@
     "useComentariosAprovacao",
     "useConfiguracaoAprovacao",
     "useConfiguracaoAprovacaoEditavel",
+    "useCriarFluxoNivel",
     "useCriarSolicitacaoAprovacao",
+    "useExcluirFluxoNivel",
     "useFluxosNiveis",
     "useRejeitarSolicitacao",
     "useSolicitacoesAprovacao",
@@ -1588,7 +1590,7 @@
     "useUpdateFluxoNivel",
     "useVerificarAprovacaoNecessaria"
    ],
-   "linhas": 521,
+   "linhas": 578,
    "dominio": "hooks",
    "tabelas": [
     "aprovacao_comentarios",

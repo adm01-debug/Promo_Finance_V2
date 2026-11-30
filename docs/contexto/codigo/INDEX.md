@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `05220a8ad4fae7531cfaf9ff58bf32b270d0017f` (2026-11-30T00:27:30-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d5bac396285d974a456f5c7a903d23505b525175` (2026-11-30T01:02:21-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2486), SQL (1171), Markdown (233), JavaScript (77), Python (46), JSON (45), Shell (29), YAML (26)
+- linguagens: TypeScript (2486), SQL (1173), Markdown (233), JavaScript (77), Python (46), JSON (45), Shell (29), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4164 |
+| arquivos_total | 4166 |
 | arquivos_codigo | 2607 |
-| linhas_codigo | 469977 |
+| linhas_codigo | 470121 |
 | rotas | 131 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 280 |
 | edge_functions | 114 |
 | tabelas | 321 |
-| migrations | 1097 |
+| migrations | 1099 |
 | cron_jobs | 30 |
 | testes | 563 |
 | workflows | 20 |
@@ -71,7 +71,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|---|---|---|---|---|
 | components/admin | 0 | 0 | 101 | 69 | 10 | 46 |
 | components/analytics | 0 | 0 | 6 | 10 | 0 | 12 |
-| components/aprovacoes | 0 | 0 | 6 | 16 | 0 | 7 |
+| components/aprovacoes | 0 | 0 | 6 | 18 | 0 | 7 |
 | components/asaas | 0 | 0 | 26 | 6 | 2 | 14 |
 | components/audit | 0 | 0 | 10 | 3 | 0 | 3 |
 | components/auth | 0 | 0 | 14 | 11 | 2 | 8 |
@@ -107,7 +107,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/tesouraria | 0 | 0 | 5 | 16 | 1 | 14 |
 | components/tributario | 0 | 0 | 55 | 36 | 13 | 33 |
 | components/ui | 0 | 0 | 91 | 17 | 0 | 3 |
-| hooks | 0 | 0 | 234 | 450 | 59 | 187 |
+| hooks | 0 | 0 | 234 | 452 | 59 | 187 |
 | hooks/bling | 0 | 0 | 11 | 39 | 2 | 9 |
 | hooks/financial | 0 | 0 | 10 | 18 | 1 | 13 |
 | lib | 0 | 0 | 69 | 10 | 3 | 9 |
@@ -121,7 +121,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | lib/sefaz-simulator | 0 | 0 | 6 | 0 | 0 | 0 |
 | lib/transaction-matcher | 0 | 0 | 6 | 0 | 0 | 0 |
 | lib/tributario | 0 | 0 | 126 | 0 | 0 | 14 |
-| pages | 58 | 64 | 109 | 355 | 44 | 174 |
+| pages | 58 | 64 | 109 | 357 | 44 | 174 |
 | pages/admin | 4 | 15 | 24 | 99 | 13 | 56 |
 | pages/auth | 0 | 1 | 2 | 3 | 1 | 2 |
 | pages/bloqueios-duplicidade | 0 | 0 | 7 | 1 | 0 | 4 |
@@ -130,7 +130,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | pages/dev | 0 | 1 | 1 | 1 | 0 | 0 |
 | pages/organizacoes | 1 | 2 | 3 | 14 | 2 | 8 |
 | pages/tributario | 33 | 41 | 85 | 80 | 21 | 51 |
-| routes | 0 | 0 | 17 | 468 | 65 | 207 |
+| routes | 0 | 0 | 17 | 470 | 65 | 207 |
 | types/reforma-tributaria | 0 | 0 | 13 | 0 | 0 | 0 |
 
 ## Rotas (url → arquivo)
@@ -479,8 +479,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Hotspots (arquivos mais alterados, 90 dias)
 - package.json (22)
 - bun.lock (21)
-- scripts/integrity/baseline/schema-counts.json (12)
-- scripts/integrity/baseline/expected-policies.json (10)
+- scripts/integrity/baseline/schema-counts.json (13)
+- scripts/integrity/baseline/expected-policies.json (11)
 - src/integrations/supabase/types.ts (10)
 - .github/workflows/ci.yml (9)
 - docs/receitafederal/PLANO_100_ETAPAS_RT_RFB.md (9)
@@ -489,9 +489,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - .github/workflows/prod-migrate.yml (7)
 - src/hooks/useImportacaoXMLNFe.ts (7)
 - supabase/config.toml (7)
-- supabase/functions/asaas-proxy/index.ts (7)
 - docs/ci/README.md (6)
 - docs/prod-readiness.md (6)
+- env.manifest.json (6)
 
 ## Workflows
 - `actionlint.yml` — Workflow Linter (actionlint + zizmor) (pull_request, push, workflow_dispatch)
@@ -652,6 +652,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-30 `d5bac39` fix: isola fornecedores por empresa + workflow multi-etapa de aprovação funcional (#616)
 - 2026-11-30 `05220a8` fix: destrava quorum de aprovação na UI e corrige horário do cron tributário (#615)
 - 2026-11-29 `4ba6c6a` fix: Benchmarking Setorial não deixa indicador fabricado distorcer o Score Geral (#614)
 - 2026-11-29 `feec139` fix: 3 achados da varredura — boleto Asaas, SMS fake e contagens desatualizadas (#613)
@@ -666,7 +667,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-29 `2da3ced` fix: restaura default de integration_secrets.valor antes de semear segredos (#602)
 - 2026-11-29 `90b563d` infra: input reparar_versoes no prod-migrate para reconciliar o ledger de PROD (#601)
 - 2026-11-28 `15d0123` feat: cobre as 9 rotas do E-030 no E2E de RBAC (#598)
-- 2026-11-28 `c96f016` feat: matriz de contrato E-165 gerada por biseccao sobre os schemas (#600)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

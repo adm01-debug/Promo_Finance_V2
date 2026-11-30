@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1097,
+ "migrations": 1099,
  "seeds": [],
  "avisos": [
   "204 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -8482,24 +8482,6 @@
      "nome": "asaas_config_update_admin",
      "comando": "update",
      "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Users can insert their own company asaas config",
-     "comando": "insert",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Users can update their own company asaas config",
-     "comando": "update",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Users can view their own company asaas config",
-     "comando": "select",
-     "para": "public",
      "tipo": "permissive"
     }
    ],
@@ -24536,26 +24518,14 @@
    "rls": true,
    "policies": [
     {
-     "nome": "fornecedores_owner_delete",
-     "comando": "delete",
+     "nome": "fornecedores_tenant_manage",
+     "comando": "all",
      "para": "authenticated",
      "tipo": "permissive"
     },
     {
-     "nome": "fornecedores_owner_insert",
-     "comando": "insert",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "fornecedores_owner_select",
+     "nome": "fornecedores_tenant_select",
      "comando": "select",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "fornecedores_owner_update",
-     "comando": "update",
      "para": "authenticated",
      "tipo": "permissive"
     },

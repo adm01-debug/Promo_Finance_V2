@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "05220a8ad4fae7531cfaf9ff58bf32b270d0017f",
+  "sha": "d5bac396285d974a456f5c7a903d23505b525175",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-11-30 03:28 UTC",
-  "files_total": 4203,
-  "code_files": 3779,
-  "code_lines": 544503
+  "generated_at": "2026-11-30 04:03 UTC",
+  "files_total": 4205,
+  "code_files": 3781,
+  "code_lines": 544704
  },
  "version": "1.3.2",
- "facts_hash": "107c9e874d8665b5",
+ "facts_hash": "4c2ed83aa217d7e3",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -341,7 +341,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 1349,
-   ".sql": 1171,
+   ".sql": 1173,
    ".tsx": 1137,
    ".mjs": 68,
    ".py": 46,
@@ -34027,46 +34027,6 @@
     "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
    },
    {
-    "name": "fornecedores_owner_delete",
-    "table": "fornecedores",
-    "cmd": "DELETE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "((SELECT auth.uid()) = user_id)",
-    "check": "",
-    "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
-   },
-   {
-    "name": "fornecedores_owner_insert",
-    "table": "fornecedores",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "((SELECT auth.uid()) = user_id)",
-    "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
-   },
-   {
-    "name": "fornecedores_owner_select",
-    "table": "fornecedores",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "((SELECT auth.uid()) = user_id)",
-    "check": "",
-    "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
-   },
-   {
-    "name": "fornecedores_owner_update",
-    "table": "fornecedores",
-    "cmd": "UPDATE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "((SELECT auth.uid()) = user_id)",
-    "check": "((SELECT auth.uid()) = user_id)",
-    "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
-   },
-   {
     "name": "fe_alert_state_admin_select",
     "table": "frontend_error_alert_state",
     "cmd": "SELECT",
@@ -37027,36 +36987,6 @@
     "src": "supabase/migrations/20260902220000_fix_rls_cross_tenant_leak_sensiveis.sql"
    },
    {
-    "name": "Users can view their own company asaas config",
-    "table": "asaas_config",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "empresa_acessivel(empresa_id)",
-    "check": "",
-    "src": "supabase/migrations/20260902230000_fix_rls_tautologia_empresas_asaas_elisao.sql"
-   },
-   {
-    "name": "Users can update their own company asaas config",
-    "table": "asaas_config",
-    "cmd": "UPDATE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "empresa_acessivel(empresa_id)",
-    "check": "",
-    "src": "supabase/migrations/20260902230000_fix_rls_tautologia_empresas_asaas_elisao.sql"
-   },
-   {
-    "name": "Users can insert their own company asaas config",
-    "table": "asaas_config",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "empresa_acessivel(empresa_id)",
-    "src": "supabase/migrations/20260902230000_fix_rls_tautologia_empresas_asaas_elisao.sql"
-   },
-   {
     "name": "Admins can insert transfers",
     "table": "asaas_transfers",
     "cmd": "INSERT",
@@ -37845,6 +37775,26 @@
     "using": "bucket_id = 'comprovantes-financeiro' and exists ( select 1 from public.user_empresas ue where ue.user_id = auth.uid() and ue.ativo = true and ue.empresa_id::text = split_part(objects.name, '/', 1) )",
     "check": "",
     "src": "supabase/migrations/20261130030500_isola_bucket_comprovantes_financeiro.sql"
+   },
+   {
+    "name": "fornecedores_tenant_select",
+    "table": "fornecedores",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "empresa_acessivel(empresa_id)",
+    "check": "",
+    "src": "supabase/migrations/20261130033000_isola_fornecedores_por_empresa.sql"
+   },
+   {
+    "name": "fornecedores_tenant_manage",
+    "table": "fornecedores",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "has_any_role((select auth.uid()), array['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) and empresa_acessivel(empresa_id)",
+    "check": "has_any_role((select auth.uid()), array['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) and empresa_acessivel(empresa_id)",
+    "src": "supabase/migrations/20261130033000_isola_fornecedores_por_empresa.sql"
    }
   ],
   "triggers": [
@@ -52068,6 +52018,8 @@
    "supabase/migrations/20261130022800_update_pedidos_compra_rls.sql",
    "supabase/migrations/20261130030500_isola_bucket_comprovantes_financeiro.sql",
    "supabase/migrations/20261130031500_remove_cron_processar_regua_cobranca_duplicado.sql",
+   "supabase/migrations/20261130033000_isola_fornecedores_por_empresa.sql",
+   "supabase/migrations/20261130034500_remove_policies_asaas_config_sem_role.sql",
    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
    "supabase/tests/sql/catalogos_tributarios.test.sql",
    "supabase/tests/sql/infra.test.sql",
@@ -68842,6 +68794,14 @@
     "file": "src/hooks/useAprovacoes.ts"
    },
    {
+    "name": "useCriarFluxoNivel",
+    "file": "src/hooks/useAprovacoes.ts"
+   },
+   {
+    "name": "useExcluirFluxoNivel",
+    "file": "src/hooks/useAprovacoes.ts"
+   },
+   {
     "name": "useUpdateFluxoNivel",
     "file": "src/hooks/useAprovacoes.ts"
    },
@@ -71489,7 +71449,7 @@
   {
    "module": "src/components",
    "files": 1015,
-   "lines": 169158,
+   "lines": 169243,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -71768,7 +71728,7 @@
   {
    "module": "src/hooks",
    "files": 342,
-   "lines": 51969,
+   "lines": 52026,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -72110,7 +72070,7 @@
   {
    "module": "src/lib",
    "files": 460,
-   "lines": 64437,
+   "lines": 64439,
    "tables": [
     "aliquotas_interestaduais",
     "aliquotas_iss_municipal",
@@ -72942,8 +72902,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1097,
-   "lines": 84820,
+   "files": 1099,
+   "lines": 84877,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -74229,6 +74189,12 @@
    },
    "fluxos_aprovacao_niveis": {
     "select": [
+     "src/hooks/useAprovacoes.ts"
+    ],
+    "insert": [
+     "src/hooks/useAprovacoes.ts"
+    ],
+    "delete": [
      "src/hooks/useAprovacoes.ts"
     ],
     "update": [
@@ -76268,7 +76234,9 @@
     "tentativas"
    ],
    "fluxos_aprovacao_niveis": [
-    "id"
+    "empresa_id",
+    "id",
+    "ordem"
    ],
    "folha_pagamento": [
     "ano",
@@ -83302,6 +83270,10 @@
    {
     "file": "src/hooks/useAprovacoes.ts",
     "msg": "Pagamento rejeitado"
+   },
+   {
+    "file": "src/hooks/useAprovacoes.ts",
+    "msg": "Selecione uma empresa."
    },
    {
     "file": "src/hooks/useAprovacoes.ts",
@@ -107165,6 +107137,12 @@
     "kind": "compara"
    },
    {
+    "file": "src/components/contabilidade/dre-balanco/LancamentosDrillDown.tsx",
+    "field": "tipo",
+    "value": "debito",
+    "kind": "compara"
+   },
+   {
     "file": "src/components/contabilidade/elisao/ElisaoFiscalTab.tsx",
     "field": "status",
     "value": "done",
@@ -107174,6 +107152,18 @@
     "file": "src/components/contabilidade/razao-diario/FiltersBar.tsx",
     "field": "tipo",
     "value": "analitica",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/contabilidade/razao-diario/useRazaoDiarioData.ts",
+    "field": "tipo",
+    "value": "debito",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/contabilidade/razao-diario/useRazaoDiarioData.ts",
+    "field": "tipo",
+    "value": "credito",
     "kind": "compara"
    },
    {
@@ -112679,6 +112669,18 @@
     "kind": "compara"
    },
    {
+    "file": "src/hooks/usePreValidacaoSped.ts",
+    "field": "tipo",
+    "value": "debito",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/usePreValidacaoSped.ts",
+    "field": "tipo",
+    "value": "credito",
+    "kind": "compara"
+   },
+   {
     "file": "src/hooks/useProtestos.ts",
     "field": "status",
     "value": "pendente",
@@ -113006,6 +113008,24 @@
     "file": "src/hooks/useTrilhaAuditoria.ts",
     "field": "tipo",
     "value": "sistema",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/useVerificacaoIntegracoes.ts",
+    "field": "tipo",
+    "value": "debito",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useVerificacaoIntegracoes.ts",
+    "field": "tipo",
+    "value": "debito",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/useVerificacaoIntegracoes.ts",
+    "field": "tipo",
+    "value": "credito",
     "kind": "compara"
    },
    {
@@ -113665,98 +113685,92 @@
    {
     "file": "src/lib/contabilidade/demonstrativos-competencia.ts",
     "field": "tipo",
-    "value": "receita",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/lib/contabilidade/demonstrativos-competencia.ts",
-    "field": "tipo",
-    "value": "despesa",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/lib/contabilidade/demonstrativos-competencia.ts",
-    "field": "tipo",
-    "value": "resultado",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/lib/contabilidade/demonstrativos-competencia.ts",
-    "field": "tipo",
-    "value": "despesa",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/lib/contabilidade/demonstrativos-competencia.ts",
-    "field": "tipo",
-    "value": "resultado",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/lib/contabilidade/demonstrativos-competencia.ts",
-    "field": "tipo",
-    "value": "despesa",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/lib/contabilidade/demonstrativos-competencia.ts",
-    "field": "tipo",
-    "value": "despesa",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/lib/contabilidade/demonstrativos-competencia.ts",
-    "field": "tipo",
-    "value": "despesa",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/lib/contabilidade/demonstrativos-competencia.ts",
-    "field": "tipo",
-    "value": "despesa",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/lib/contabilidade/demonstrativos-competencia.ts",
-    "field": "tipo",
-    "value": "resultado",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/lib/contabilidade/demonstrativos-competencia.ts",
-    "field": "tipo",
-    "value": "resultado",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/lib/contabilidade/demonstrativos-competencia.ts",
-    "field": "tipo",
-    "value": "resultado",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/lib/contabilidade/demonstrativos-competencia.ts",
-    "field": "tipo",
-    "value": "despesa",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/lib/contabilidade/demonstrativos-competencia.ts",
-    "field": "tipo",
-    "value": "resultado",
+    "value": "debito",
     "kind": "escreve"
    },
    {
     "file": "src/lib/contabilidade/demonstrativos-competencia.ts",
     "field": "tipo",
     "value": "receita",
-    "kind": "compara"
+    "kind": "escreve"
    },
    {
     "file": "src/lib/contabilidade/demonstrativos-competencia.ts",
     "field": "tipo",
     "value": "despesa",
-    "kind": "compara"
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/contabilidade/demonstrativos-competencia.ts",
+    "field": "tipo",
+    "value": "resultado",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/contabilidade/demonstrativos-competencia.ts",
+    "field": "tipo",
+    "value": "despesa",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/contabilidade/demonstrativos-competencia.ts",
+    "field": "tipo",
+    "value": "resultado",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/contabilidade/demonstrativos-competencia.ts",
+    "field": "tipo",
+    "value": "despesa",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/contabilidade/demonstrativos-competencia.ts",
+    "field": "tipo",
+    "value": "despesa",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/contabilidade/demonstrativos-competencia.ts",
+    "field": "tipo",
+    "value": "despesa",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/contabilidade/demonstrativos-competencia.ts",
+    "field": "tipo",
+    "value": "despesa",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/contabilidade/demonstrativos-competencia.ts",
+    "field": "tipo",
+    "value": "resultado",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/contabilidade/demonstrativos-competencia.ts",
+    "field": "tipo",
+    "value": "resultado",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/contabilidade/demonstrativos-competencia.ts",
+    "field": "tipo",
+    "value": "resultado",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/contabilidade/demonstrativos-competencia.ts",
+    "field": "tipo",
+    "value": "despesa",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/contabilidade/demonstrativos-competencia.ts",
+    "field": "tipo",
+    "value": "resultado",
+    "kind": "escreve"
    },
    {
     "file": "src/lib/contabilidade/demonstrativos-competencia.ts",
@@ -113768,12 +113782,60 @@
     "file": "src/lib/contabilidade/demonstrativos-competencia.ts",
     "field": "tipo",
     "value": "despesa",
+    "kind": "compara"
+   },
+   {
+    "file": "src/lib/contabilidade/demonstrativos-competencia.ts",
+    "field": "tipo",
+    "value": "credito",
+    "kind": "compara"
+   },
+   {
+    "file": "src/lib/contabilidade/demonstrativos-competencia.ts",
+    "field": "tipo",
+    "value": "debito",
+    "kind": "compara"
+   },
+   {
+    "file": "src/lib/contabilidade/demonstrativos-competencia.ts",
+    "field": "tipo",
+    "value": "receita",
+    "kind": "compara"
+   },
+   {
+    "file": "src/lib/contabilidade/demonstrativos-competencia.ts",
+    "field": "tipo",
+    "value": "credito",
+    "kind": "compara"
+   },
+   {
+    "file": "src/lib/contabilidade/demonstrativos-competencia.ts",
+    "field": "tipo",
+    "value": "despesa",
+    "kind": "compara"
+   },
+   {
+    "file": "src/lib/contabilidade/demonstrativos-competencia.ts",
+    "field": "tipo",
+    "value": "debito",
     "kind": "compara"
    },
    {
     "file": "src/lib/contabilidade/demonstrativos-competencia.ts",
     "field": "tipo",
     "value": "ativo",
+    "kind": "compara"
+   },
+   {
+    "file": "src/lib/contabilidade/demonstrativos-competencia.ts",
+    "field": "tipo",
+    "value": "debito",
+    "kind": "compara"
+   },
+   {
+    "file": "src/lib/contabilidade/demonstrativos-competencia.ts",
+    "field": "tipo",
+    "value": "credito",
     "kind": "compara"
    },
    {
@@ -126472,7 +126534,7 @@
    },
    {
     "file": "src/components/fornecedores/__tests__/FornecedorForm.user-id.test.tsx",
-    "name": "envia user_id no insert, sem o qual a policy fornecedores_owner_insert rejeita"
+    "name": "continua enviando user_id no insert"
    },
    {
     "file": "src/components/integracoes/__tests__/open-finance-sem-extrato-fabricado.test.tsx",
@@ -143413,6 +143475,10 @@
    {
     "file": "supabase/migrations/20261118002000_rate_limit_check_atomico.sql",
     "call": "asaas"
+   },
+   {
+    "file": "supabase/migrations/20261130034500_remove_policies_asaas_config_sem_role.sql",
+    "call": "asaas"
    }
   ],
   "db_policies": [
@@ -147957,46 +148023,6 @@
     "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
    },
    {
-    "name": "fornecedores_owner_delete",
-    "table": "fornecedores",
-    "cmd": "DELETE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "((SELECT auth.uid()) = user_id)",
-    "check": "",
-    "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
-   },
-   {
-    "name": "fornecedores_owner_insert",
-    "table": "fornecedores",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "((SELECT auth.uid()) = user_id)",
-    "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
-   },
-   {
-    "name": "fornecedores_owner_select",
-    "table": "fornecedores",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "((SELECT auth.uid()) = user_id)",
-    "check": "",
-    "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
-   },
-   {
-    "name": "fornecedores_owner_update",
-    "table": "fornecedores",
-    "cmd": "UPDATE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "((SELECT auth.uid()) = user_id)",
-    "check": "((SELECT auth.uid()) = user_id)",
-    "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
-   },
-   {
     "name": "fe_alert_state_admin_select",
     "table": "frontend_error_alert_state",
     "cmd": "SELECT",
@@ -150957,36 +150983,6 @@
     "src": "supabase/migrations/20260902220000_fix_rls_cross_tenant_leak_sensiveis.sql"
    },
    {
-    "name": "Users can view their own company asaas config",
-    "table": "asaas_config",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "empresa_acessivel(empresa_id)",
-    "check": "",
-    "src": "supabase/migrations/20260902230000_fix_rls_tautologia_empresas_asaas_elisao.sql"
-   },
-   {
-    "name": "Users can update their own company asaas config",
-    "table": "asaas_config",
-    "cmd": "UPDATE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "empresa_acessivel(empresa_id)",
-    "check": "",
-    "src": "supabase/migrations/20260902230000_fix_rls_tautologia_empresas_asaas_elisao.sql"
-   },
-   {
-    "name": "Users can insert their own company asaas config",
-    "table": "asaas_config",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "empresa_acessivel(empresa_id)",
-    "src": "supabase/migrations/20260902230000_fix_rls_tautologia_empresas_asaas_elisao.sql"
-   },
-   {
     "name": "Admins can insert transfers",
     "table": "asaas_transfers",
     "cmd": "INSERT",
@@ -151775,6 +151771,26 @@
     "using": "bucket_id = 'comprovantes-financeiro' and exists ( select 1 from public.user_empresas ue where ue.user_id = auth.uid() and ue.ativo = true and ue.empresa_id::text = split_part(objects.name, '/', 1) )",
     "check": "",
     "src": "supabase/migrations/20261130030500_isola_bucket_comprovantes_financeiro.sql"
+   },
+   {
+    "name": "fornecedores_tenant_select",
+    "table": "fornecedores",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "empresa_acessivel(empresa_id)",
+    "check": "",
+    "src": "supabase/migrations/20261130033000_isola_fornecedores_por_empresa.sql"
+   },
+   {
+    "name": "fornecedores_tenant_manage",
+    "table": "fornecedores",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "has_any_role((select auth.uid()), array['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) and empresa_acessivel(empresa_id)",
+    "check": "has_any_role((select auth.uid()), array['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) and empresa_acessivel(empresa_id)",
+    "src": "supabase/migrations/20261130033000_isola_fornecedores_por_empresa.sql"
    }
   ],
   "db_triggers": [
@@ -163112,9 +163128,13 @@
       "compara:src/components/conciliacao/ExtratoPreviewStep.tsx",
       "compara:src/components/conciliacao/ia/DetalhesExpandidosDialog.tsx",
       "compara:src/components/conciliacao/ia/SugestoesMatchSections.tsx",
+      "compara:src/components/contabilidade/razao-diario/useRazaoDiarioData.ts",
       "compara:src/components/contas-receber/BaixaAutomaticaDialog.tsx",
       "compara:src/hooks/useConciliacao.ts",
+      "compara:src/hooks/usePreValidacaoSped.ts",
       "compara:src/hooks/useSavedFilterAlerts.ts",
+      "compara:src/hooks/useVerificacaoIntegracoes.ts",
+      "compara:src/lib/contabilidade/demonstrativos-competencia.ts",
       "compara:src/lib/transaction-matcher/matcher.ts",
       "compara:src/pages/ConciliacaoPendentesConteudo.tsx",
       "escreve:src/components/conciliacao/ConciliacaoManualDialog.tsx",
@@ -163130,6 +163150,13 @@
      ],
      "debito": [
       "compara:src/components/conciliacao/ExtratoPreviewStep.tsx",
+      "compara:src/components/contabilidade/dre-balanco/LancamentosDrillDown.tsx",
+      "compara:src/components/contabilidade/razao-diario/useRazaoDiarioData.ts",
+      "compara:src/hooks/usePreValidacaoSped.ts",
+      "compara:src/hooks/useVerificacaoIntegracoes.ts",
+      "compara:src/lib/contabilidade/demonstrativos-competencia.ts",
+      "escreve:src/hooks/useVerificacaoIntegracoes.ts",
+      "escreve:src/lib/contabilidade/demonstrativos-competencia.ts",
       "escreve:supabase/functions/contabilizar-evento/index.ts"
      ],
      "todos": [
@@ -164530,17 +164557,14 @@
     "rls": "enabled",
     "SELECT": [
      "authenticated: (has_role(( SELECT (SELECT auth.uid()) AS uid), 'admin'::app_role) AND empresa_acessivel(empresa_id))",
-     "public: empresa_acessivel(empresa_id)",
      "authenticated: empresa_acessivel(empresa_id) AND EXISTS ( SELECT 1 FROM public.user_empresas ue WHERE ue.user_id = (SELECT auth.uid()) AND u …"
     ],
     "INSERT": [
      "authenticated: (has_role(( SELECT (SELECT auth.uid()) AS uid), 'admin'::app_role) AND empresa_acessivel(empresa_id))",
-     "public: empresa_acessivel(empresa_id)",
      "authenticated: empresa_acessivel(empresa_id) AND EXISTS ( SELECT 1 FROM public.user_empresas ue WHERE ue.user_id = (SELECT auth.uid()) AND u …"
     ],
     "UPDATE": [
      "authenticated: (has_role(( SELECT (SELECT auth.uid()) AS uid), 'admin'::app_role) AND empresa_acessivel(empresa_id))",
-     "public: empresa_acessivel(empresa_id)",
      "authenticated: empresa_acessivel(empresa_id) AND EXISTS ( SELECT 1 FROM public.user_empresas ue WHERE ue.user_id = (SELECT auth.uid()) AND u …"
     ],
     "DELETE": [
@@ -166039,24 +166063,25 @@
     "rls": "enabled",
     "SELECT": [
      "public: auth.uid() = user_id",
-     "authenticated: ((SELECT auth.uid()) = user_id)",
      "authenticated: public.has_any_role(auth.uid(), ARRAY['admin', 'financeiro', 'operacional']::app_role[]) AND empresa_acessivel(empresa_id)",
-     "authenticated: public.has_any_role(auth.uid(), ARRAY['admin'::public.app_role, 'financeiro'::public.app_role, 'operacional'::public.app_role …"
+     "authenticated: public.has_any_role(auth.uid(), ARRAY['admin'::public.app_role, 'financeiro'::public.app_role, 'operacional'::public.app_role …",
+     "authenticated: empresa_acessivel(empresa_id)",
+     "authenticated: has_any_role((select auth.uid()), array['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) and empresa_aces …"
     ],
     "INSERT": [
      "public: auth.uid() = user_id",
-     "authenticated: ((SELECT auth.uid()) = user_id)",
-     "authenticated: public.has_any_role(auth.uid(), ARRAY['admin', 'financeiro', 'operacional']::app_role[]) AND empresa_acessivel(empresa_id)"
+     "authenticated: public.has_any_role(auth.uid(), ARRAY['admin', 'financeiro', 'operacional']::app_role[]) AND empresa_acessivel(empresa_id)",
+     "authenticated: has_any_role((select auth.uid()), array['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) and empresa_aces …"
     ],
     "UPDATE": [
      "public: auth.uid() = user_id",
-     "authenticated: ((SELECT auth.uid()) = user_id)",
-     "authenticated: public.has_any_role(auth.uid(), ARRAY['admin', 'financeiro', 'operacional']::app_role[]) AND empresa_acessivel(empresa_id)"
+     "authenticated: public.has_any_role(auth.uid(), ARRAY['admin', 'financeiro', 'operacional']::app_role[]) AND empresa_acessivel(empresa_id)",
+     "authenticated: has_any_role((select auth.uid()), array['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) and empresa_aces …"
     ],
     "DELETE": [
      "public: auth.uid() = user_id",
-     "authenticated: ((SELECT auth.uid()) = user_id)",
-     "authenticated: public.has_any_role(auth.uid(), ARRAY['admin', 'financeiro', 'operacional']::app_role[]) AND empresa_acessivel(empresa_id)"
+     "authenticated: public.has_any_role(auth.uid(), ARRAY['admin', 'financeiro', 'operacional']::app_role[]) AND empresa_acessivel(empresa_id)",
+     "authenticated: has_any_role((select auth.uid()), array['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) and empresa_aces …"
     ]
    },
    "frontend_error_alert_state": {
@@ -189683,7 +189708,7 @@
   },
   "src/components/aprovacoes/ConfiguracaoAprovacaoCard.tsx": {
    "path": "src/components/aprovacoes/ConfiguracaoAprovacaoCard.tsx",
-   "lines": 297,
+   "lines": 380,
    "exports": [
     "const ConfiguracaoAprovacaoCard"
    ],
@@ -194987,6 +195012,11 @@
      "field": "tipo",
      "value": "passivo",
      "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "debito",
+     "kind": "compara"
     }
    ]
   },
@@ -195308,6 +195338,18 @@
    "lines": 125,
    "exports": [
     "function useRazaoDiarioData"
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "debito",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "credito",
+     "kind": "compara"
+    }
    ],
    "hooks": [
     "useRazaoDiarioData"
@@ -199619,13 +199661,12 @@
   },
   "src/components/fornecedores/__tests__/FornecedorForm.user-id.test.tsx": {
    "path": "src/components/fornecedores/__tests__/FornecedorForm.user-id.test.tsx",
-   "lines": 100,
+   "lines": 102,
    "is_test": true,
-   "doc": "Regressão: o cadastro de fornecedor precisa enviar `user_id`. A única policy de INSERT de public.fornecedores é `fornecedores_owner_insert`, com `WITH CHECK ((SELECT auth.uid()) = user_id)`, e não há trigger nem DEFAULT que preencha a coluna. Sem o campo no payload, todo cadastro era rejeitado pela …",
    "tests": [
     "FornecedorForm — cadastro",
     "envia empresa_id no insert, sem o qual o fornecedor nasce sem empresa",
-    "envia user_id no insert, sem o qual a policy fornecedores_owner_insert rejeita"
+    "continua enviando user_id no insert"
    ]
   },
   "src/components/fornecedores/form/FornecedorContatoEndereco.tsx": {
@@ -207380,7 +207421,7 @@
   },
   "src/hooks/useAprovacoes.ts": {
    "path": "src/hooks/useAprovacoes.ts",
-   "lines": 522,
+   "lines": 579,
    "exports": [
     "interface ConfiguracaoAprovacao",
     "interface SolicitacaoAprovacao",
@@ -207390,6 +207431,8 @@
     "const useConfiguracaoAprovacaoEditavel",
     "const useUpdateConfiguracaoAprovacao",
     "const useFluxosNiveis",
+    "const useCriarFluxoNivel",
+    "const useExcluirFluxoNivel",
     "const useUpdateFluxoNivel",
     "const useComentariosAprovacao",
     "const useAdicionarComentario",
@@ -207420,6 +207463,18 @@
     {
      "table": "fluxos_aprovacao_niveis",
      "op": "select"
+    },
+    {
+     "table": "fluxos_aprovacao_niveis",
+     "op": "select"
+    },
+    {
+     "table": "fluxos_aprovacao_niveis",
+     "op": "insert,select"
+    },
+    {
+     "table": "fluxos_aprovacao_niveis",
+     "op": "delete"
     },
     {
      "table": "fluxos_aprovacao_niveis",
@@ -207457,7 +207512,9 @@
      "valor_minimo_aprovacao"
     ],
     "fluxos_aprovacao_niveis": [
-     "id"
+     "empresa_id",
+     "id",
+     "ordem"
     ],
     "aprovacao_comentarios": [
      "solicitacao_id"
@@ -207479,6 +207536,7 @@
     "Existe outra faixa ativa em ${fmt(menorOutra)} para esta empresa. ",
     "Existe outra faixa ativa em ${fmt(menorOutra)}, ${porque} Remova a duplicidade de faixas antes.",
     "Pagamento rejeitado",
+    "Selecione uma empresa.",
     "Usuário não autenticado"
    ],
    "status_values": [
@@ -207510,6 +207568,8 @@
     "useConfiguracaoAprovacaoEditavel",
     "useUpdateConfiguracaoAprovacao",
     "useFluxosNiveis",
+    "useCriarFluxoNivel",
+    "useExcluirFluxoNivel",
     "useUpdateFluxoNivel",
     "useComentariosAprovacao",
     "useAdicionarComentario",
@@ -214512,6 +214572,18 @@
      "value": "0.01"
     }
    ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "debito",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "credito",
+     "kind": "compara"
+    }
+   ],
    "rule_comments": [
     "Pré-validação de dados antes de gerar SPED ECD/ECF."
    ],
@@ -217246,6 +217318,23 @@
     {
      "name": "StatusConsistencia",
      "values": "ok | desbalanceado | sem_partidas | orfao"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "debito",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "debito",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "credito",
+     "kind": "compara"
     }
    ],
    "hooks": [
@@ -224124,7 +224213,7 @@
   },
   "src/lib/contabilidade/demonstrativos-competencia.ts": {
    "path": "src/lib/contabilidade/demonstrativos-competencia.ts",
-   "lines": 412,
+   "lines": 414,
    "exports": [
     "type FonteDemonstrativo",
     "interface DRELinha",
@@ -224153,83 +224242,78 @@
     },
     {
      "field": "tipo",
-     "value": "receita",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "despesa",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "resultado",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "despesa",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "resultado",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "despesa",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "despesa",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "despesa",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "despesa",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "resultado",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "resultado",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "resultado",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "despesa",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "resultado",
+     "value": "debito",
      "kind": "escreve"
     },
     {
      "field": "tipo",
      "value": "receita",
-     "kind": "compara"
+     "kind": "escreve"
     },
     {
      "field": "tipo",
      "value": "despesa",
-     "kind": "compara"
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "resultado",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "despesa",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "resultado",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "despesa",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "despesa",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "despesa",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "despesa",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "resultado",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "resultado",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "resultado",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "despesa",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "resultado",
+     "kind": "escreve"
     },
     {
      "field": "tipo",
@@ -224239,11 +224323,51 @@
     {
      "field": "tipo",
      "value": "despesa",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "credito",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "debito",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "receita",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "credito",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "despesa",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "debito",
      "kind": "compara"
     },
     {
      "field": "tipo",
      "value": "ativo",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "debito",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "credito",
      "kind": "compara"
     }
    ],
@@ -257979,6 +258103,17 @@
    "path": "supabase/migrations/20261130031500_remove_cron_processar_regua_cobranca_duplicado.sql",
    "lines": 20
   },
+  "supabase/migrations/20261130033000_isola_fornecedores_por_empresa.sql": {
+   "path": "supabase/migrations/20261130033000_isola_fornecedores_por_empresa.sql",
+   "lines": 44
+  },
+  "supabase/migrations/20261130034500_remove_policies_asaas_config_sem_role.sql": {
+   "path": "supabase/migrations/20261130034500_remove_policies_asaas_config_sem_role.sql",
+   "lines": 13,
+   "side_effects": [
+    "asaas"
+   ]
+  },
   "supabase/tests/test_harness.js": {
    "path": "supabase/tests/test_harness.js",
    "lines": 454,
@@ -258110,10 +258245,30 @@
   }
  },
  "git": {
-  "sha": "05220a8ad4fae7531cfaf9ff58bf32b270d0017f",
+  "sha": "d5bac396285d974a456f5c7a903d23505b525175",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "d5bac39",
+    "date": "2026-11-30",
+    "author": "adm01-debug",
+    "subject": "fix: isola fornecedores por empresa + workflow multi-etapa de aprovação funcional (#616)",
+    "files": [
+     "scripts/integrity/baseline/expected-policies.json",
+     "scripts/integrity/baseline/schema-counts.json",
+     "src/components/aprovacoes/ConfiguracaoAprovacaoCard.tsx",
+     "src/components/contabilidade/dre-balanco/LancamentosDrillDown.tsx",
+     "src/components/contabilidade/razao-diario/useRazaoDiarioData.ts",
+     "src/components/fornecedores/__tests__/FornecedorForm.user-id.test.tsx",
+     "src/hooks/useAprovacoes.ts",
+     "src/hooks/usePreValidacaoSped.ts",
+     "src/hooks/useVerificacaoIntegracoes.ts",
+     "src/lib/contabilidade/demonstrativos-competencia.ts",
+     "supabase/migrations/20261130033000_isola_fornecedores_por_empresa.sql",
+     "supabase/migrations/20261130034500_remove_policies_asaas_config_sem_role.sql"
+    ]
+   },
    {
     "sha": "05220a8",
     "date": "2026-11-30",
@@ -258646,29 +258801,27 @@
      "src/hooks/useAlertas.ts",
      "src/hooks/useExpertActions.ts"
     ]
-   },
-   {
-    "sha": "987c91a",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "infra: prod-migrate exige SUPABASE_DB_PASSWORD antes do apply (#583)",
-    "files": [
-     ".github/workflows/prod-migrate.yml",
-     "tsconfig.tsbuildinfo"
-    ]
    }
   ],
   "hot_files": [
    [
-    "scripts/integrity/baseline/expected-crons.json",
-    2
-   ],
-   [
     "scripts/integrity/baseline/expected-policies.json",
-    2
+    3
    ],
    [
     "scripts/integrity/baseline/schema-counts.json",
+    3
+   ],
+   [
+    "src/components/aprovacoes/ConfiguracaoAprovacaoCard.tsx",
+    2
+   ],
+   [
+    "src/hooks/useAprovacoes.ts",
+    2
+   ],
+   [
+    "scripts/integrity/baseline/expected-crons.json",
     2
    ],
    [
@@ -258681,10 +258834,6 @@
    ],
    [
     "src/hooks/useContasPagarLogic.ts",
-    2
-   ],
-   [
-    ".github/workflows/prod-migrate.yml",
     2
    ],
    [
@@ -258728,15 +258877,11 @@
     2
    ],
    [
-    "tsconfig.tsbuildinfo",
-    2
-   ],
-   [
-    "scripts/migrate-cron-jobs.sql",
+    "src/components/contabilidade/dre-balanco/LancamentosDrillDown.tsx",
     1
    ],
    [
-    "scripts/test_migrate_cron_jobs.py",
+    "src/components/contabilidade/razao-diario/useRazaoDiarioData.ts",
     1
    ]
   ]
