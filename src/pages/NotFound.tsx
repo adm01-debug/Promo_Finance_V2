@@ -4,9 +4,11 @@ import { motion } from 'framer-motion';
 import { Home, ArrowLeft, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { logger } from '@/lib/logger';
+import { useSmartBack } from '@/hooks/useSmartBack';
 
 const NotFound = () => {
   const location = useLocation();
+  const { goBack } = useSmartBack('button');
 
   useEffect(() => {
     logger.error('404 Error: User attempted to access non-existent route:', location.pathname);
@@ -54,7 +56,7 @@ const NotFound = () => {
           transition={{ delay: 0.4 }}
           className="flex flex-col sm:flex-row gap-3 justify-center"
         >
-          <Button variant="outline" onClick={() => window.history.back()}>
+          <Button variant="outline" onClick={goBack}>
             <ArrowLeft className="h-4 w-4 mr-2" />
             Voltar
           </Button>

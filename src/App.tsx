@@ -81,7 +81,9 @@ function AppRoutes() {
               <Route path="/reset-password" element={<ResetPassword />} />
               <Route path="/contador/:token" element={<ContadorReadonly />} />
               <Route path="/status" element={<StatusPage />} />
-              <Route path="/design-system-debug" element={<DesignSystemDebug />} />
+              {import.meta.env.DEV && (
+                <Route path="/design-system-debug" element={<DesignSystemDebug />} />
+              )}
               {import.meta.env.DEV && <Route path="/__especimes" element={<Especimes />} />}
               <Route path="/theme-diagnostics" element={<ThemeDiagnostics />} />
 
