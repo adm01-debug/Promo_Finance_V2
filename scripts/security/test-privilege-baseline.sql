@@ -45,6 +45,7 @@ INSERT INTO _allow VALUES
   ('public.get_retention_history(p_days integer)',                                                          'authenticated', 'RetentionHistoryPanel; exige admin'),
   ('public.get_integrity_alerts(p_limit integer, p_incluir_resolvidos boolean)',                            'authenticated', 'IntegrityAlertsPanel; exige admin'),
   ('public.resolve_integrity_alert(p_alert_id uuid)',                                                       'authenticated', 'IntegrityAlertsPanel; exige admin'),
+  ('public.resolve_integrity_alert(p_alert_id uuid, p_resolution text)',                                    'authenticated', 'Sobrecarga com motivo; exige admin'),
   ('public.get_performance_alerts(p_days integer, p_severity text, p_source text, p_incluir_resolvidos boolean)', 'authenticated', 'PerformanceAlertsPanel; exige admin'),
   ('public.get_performance_alerts_weekly(p_weeks integer)',                                                 'authenticated', 'weekly-trend; exige admin'),
   ('public.get_catalogos_tributarios_health()',                                                             'authenticated', 'FiscalHealthBadge; exige admin'),
