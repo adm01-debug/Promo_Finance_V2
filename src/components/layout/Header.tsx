@@ -119,7 +119,7 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(({ sidebarCollapsed }
               onFocus={(e) => {
                 e.preventDefault();
                 e.target.blur();
-                window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', metaKey: true }));
+                window.dispatchEvent(new CustomEvent('open-command-palette'));
               }}
             />
           </div>

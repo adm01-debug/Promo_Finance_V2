@@ -58,7 +58,7 @@ describe('useKeyboardShortcuts', () => {
     expect(mockNavigate).toHaveBeenCalledWith('/');
   });
 
-  it('não navega quando o foco está num input (exceto Ctrl+K)', () => {
+  it('não navega quando o foco está num input', () => {
     renderHook(() => useKeyboardShortcuts());
     const input = document.createElement('input');
     document.body.appendChild(input);
@@ -69,7 +69,7 @@ describe('useKeyboardShortcuts', () => {
     input.remove();
   });
 
-  it('Ctrl+K foca a busca mesmo com foco no input', () => {
+  it('Ctrl+K não é tratado aqui - CommandPalette é a única fonte desse atalho', () => {
     renderHook(() => useKeyboardShortcuts());
     const input = document.createElement('input');
     input.placeholder = 'Buscar...';
@@ -78,7 +78,7 @@ describe('useKeyboardShortcuts', () => {
 
     input.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true }));
 
-    expect(focusSpy).toHaveBeenCalledTimes(1);
+    expect(focusSpy).not.toHaveBeenCalled();
     input.remove();
   });
 

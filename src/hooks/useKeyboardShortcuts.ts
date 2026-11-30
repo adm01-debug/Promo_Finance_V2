@@ -140,22 +140,6 @@ export const useKeyboardShortcuts = () => {
         description: 'Exportar',
       },
 
-      // Search shortcut
-      {
-        key: 'k',
-        ctrl: true,
-        action: () => {
-          const searchInput = document.querySelector(
-            'input[placeholder*="Buscar"]'
-          ) as HTMLInputElement;
-          if (searchInput) {
-            searchInput.focus();
-            searchInput.select();
-          }
-        },
-        description: 'Focar na busca',
-      },
-
       // Theme toggle
       {
         key: 't',
@@ -215,8 +199,7 @@ export const useKeyboardShortcuts = () => {
       const isInputFocused =
         target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable;
 
-      // Allow Ctrl+K even when in input for search focus
-      if (isInputFocused && !(event.ctrlKey && event.key === 'k')) {
+      if (isInputFocused) {
         return;
       }
 
