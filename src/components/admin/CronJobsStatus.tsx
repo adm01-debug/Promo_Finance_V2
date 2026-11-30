@@ -152,7 +152,7 @@ export function CronJobsStatus() {
 
             {(!history || history.length === 0) && (
               <p className="text-sm text-muted-foreground">
-                Nenhuma execução registrada ainda. O job roda diariamente às 06:00.
+                Nenhuma execução registrada ainda. O job roda diariamente às 06:15.
               </p>
             )}
           </>
