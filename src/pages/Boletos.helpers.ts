@@ -14,7 +14,7 @@ export const itemVariants = {
 };
 
 export const statusConfig = {
-  gerado: {
+  pendente: {
     label: 'Gerado',
     color: 'bg-secondary/10 text-secondary border-secondary/20',
     icon: FileText,

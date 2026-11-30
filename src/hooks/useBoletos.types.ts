@@ -20,7 +20,10 @@ export interface Boleto {
   conta: string;
   linha_digitavel: string;
   codigo_barras: string;
-  status: 'gerado' | 'enviado' | 'pago' | 'vencido' | 'cancelado' | 'rastreio';
+  // chk_boletos_status em produção só aceita estes 5 valores — 'gerado' e
+  // 'rastreio' nunca existiram no banco (todo insert com 'gerado' violava a
+  // constraint e nunca salvava o boleto localmente).
+  status: 'pendente' | 'enviado' | 'pago' | 'vencido' | 'cancelado';
   asaas_id?: string | null;
   external_provider?: string | null;
   bitrix_id?: string | null;

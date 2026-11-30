@@ -106,7 +106,7 @@ export function useBoletos() {
         banco: contaBancaria.banco,
         agencia: contaBancaria.agencia,
         conta: contaBancaria.conta,
-        status: 'gerado',
+        status: 'pendente',
         descricao: data.descricao || null,
         conta_receber_id: data.conta_receber_id || null,
         conta_pagar_id: data.conta_pagar_id || null,
@@ -375,9 +375,9 @@ export function useBoletos() {
       0,
     totalPendente:
       boletos
-        ?.filter((b) => ['gerado', 'enviado'].includes(b.status))
+        ?.filter((b) => ['pendente', 'enviado'].includes(b.status))
         .reduce((acc, b) => acc + Number(b.valor), 0) || 0,
-    countGerado: boletos?.filter((b) => b.status === 'gerado').length || 0,
+    countGerado: boletos?.filter((b) => b.status === 'pendente').length || 0,
     countEnviado: boletos?.filter((b) => b.status === 'enviado').length || 0,
     countPago: boletos?.filter((b) => b.status === 'pago').length || 0,
     countVencido: boletos?.filter((b) => b.status === 'vencido').length || 0,
