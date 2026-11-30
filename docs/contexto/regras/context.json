@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c99e58aab8f5f6630d94bb13778d065aba504d8d",
+  "sha": "73dbe0646893a4956a1882d92826e457b94ecc02",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-11-30 12:25 UTC",
-  "files_total": 4210,
-  "code_files": 3786,
-  "code_lines": 545177
+  "generated_at": "2026-11-30 18:05 UTC",
+  "files_total": 4211,
+  "code_files": 3787,
+  "code_lines": 545303
  },
  "version": "1.3.2",
- "facts_hash": "67a350e49aa1c552",
+ "facts_hash": "ce1cd256be8e39fc",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -341,7 +341,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 1349,
-   ".sql": 1178,
+   ".sql": 1179,
    ".tsx": 1137,
    ".mjs": 68,
    ".py": 46,
@@ -40558,15 +40558,23 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260730125124_6afdd9ff-fa70-478c-b8a7-6eb63dc2524f.sql",
+    "src": "supabase/migrations/20261130130000_retencao_5_anos_audit_logs_financeiro.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_start timestamptz := now(); v_result jsonb := '{}'::jsonb; v_log_id uuid; v_rec RECORD; v_deleted bigint; BEGIN IF NOT pg_try_advisory_xact_lock(hashtext('cleanup_log_tables')) THEN RETURN jsonb_build_object('skipped', true, 'reason', 'lock_held'); END IF; INSERT INTO public.cron_job_logs (job_name, executed_at) VALUES ('daily-log-retention', v_start) RETURNING id INTO v_log_id; FOR v_rec IN SELECT tabela, coluna, dias, filtro FROM public.retencao_politicas WHERE ativo IS TRUE AND dias IS NOT NULL ORDER BY tabela LOOP IF to_regclass(v_rec.tabela) IS NULL THEN CONTINUE; END IF; BEGIN v_deleted := public.purge_old_rows( v_rec.tabela::regclass, v_rec.coluna, v_rec.dias, v_rec.filtro ) …",
+    "body": "DECLARE v_start TIMESTAMPTZ := now(); v_result JSONB := '{}'::jsonb; v_count BIGINT; v_log_id UUID; BEGIN IF NOT pg_try_advisory_xact_lock(hashtext('cleanup_log_tables')) THEN RETURN jsonb_build_object('skipped', true, 'reason', 'lock_held'); END IF; INSERT INTO public.cron_job_logs (job_name, executed_at) VALUES ('daily-log-retention', v_start) RETURNING id INTO v_log_id; DELETE FROM public.audit_logs WHERE ( table_name IN ( 'contas_pagar', 'contas_receber', 'transacoes_bancarias', 'contas_bancarias', 'boletos', 'lancamentos_contabeis' ) AND created_at < now() - INTERVAL '5 years' ) OR ( (table_name IS NULL OR table_name NOT IN ( 'contas_pagar', 'contas_receber', 'transacoes_bancarias', 'co …",
     "raises": [],
     "tables": [
+     "audit_logs",
+     "auth_logs",
      "cron_job_logs",
-     "retencao_politicas",
-     "v_log_id"
+     "frontend_error_logs",
+     "frontend_performance_logs",
+     "query_telemetry",
+     "rate_limit_logs",
+     "runtime_error_logs",
+     "sso_login_attempts",
+     "v_log_id",
+     "webhooks_log"
     ]
    },
    "get_retencao_politicas_status": {
@@ -52097,6 +52105,7 @@
    "supabase/migrations/20261130041500_valida_saved_filter_subscription_rules.sql",
    "supabase/migrations/20261130043000_revoga_assinaturas_filtro_orfas.sql",
    "supabase/migrations/20261130044500_trilha_auditoria_tributaria.sql",
+   "supabase/migrations/20261130130000_retencao_5_anos_audit_logs_financeiro.sql",
    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
    "supabase/tests/sql/catalogos_tributarios.test.sql",
    "supabase/tests/sql/infra.test.sql",
@@ -73013,8 +73022,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1104,
-   "lines": 85325,
+   "files": 1105,
+   "lines": 85451,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -154701,15 +154710,23 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260730125124_6afdd9ff-fa70-478c-b8a7-6eb63dc2524f.sql",
+    "src": "supabase/migrations/20261130130000_retencao_5_anos_audit_logs_financeiro.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_start timestamptz := now(); v_result jsonb := '{}'::jsonb; v_log_id uuid; v_rec RECORD; v_deleted bigint; BEGIN IF NOT pg_try_advisory_xact_lock(hashtext('cleanup_log_tables')) THEN RETURN jsonb_build_object('skipped', true, 'reason', 'lock_held'); END IF; INSERT INTO public.cron_job_logs (job_name, executed_at) VALUES ('daily-log-retention', v_start) RETURNING id INTO v_log_id; FOR v_rec IN SELECT tabela, coluna, dias, filtro FROM public.retencao_politicas WHERE ativo IS TRUE AND dias IS NOT NULL ORDER BY tabela LOOP IF to_regclass(v_rec.tabela) IS NULL THEN CONTINUE; END IF; BEGIN v_deleted := public.purge_old_rows( v_rec.tabela::regclass, v_rec.coluna, v_rec.dias, v_rec.filtro ) …",
+    "body": "DECLARE v_start TIMESTAMPTZ := now(); v_result JSONB := '{}'::jsonb; v_count BIGINT; v_log_id UUID; BEGIN IF NOT pg_try_advisory_xact_lock(hashtext('cleanup_log_tables')) THEN RETURN jsonb_build_object('skipped', true, 'reason', 'lock_held'); END IF; INSERT INTO public.cron_job_logs (job_name, executed_at) VALUES ('daily-log-retention', v_start) RETURNING id INTO v_log_id; DELETE FROM public.audit_logs WHERE ( table_name IN ( 'contas_pagar', 'contas_receber', 'transacoes_bancarias', 'contas_bancarias', 'boletos', 'lancamentos_contabeis' ) AND created_at < now() - INTERVAL '5 years' ) OR ( (table_name IS NULL OR table_name NOT IN ( 'contas_pagar', 'contas_receber', 'transacoes_bancarias', 'co …",
     "raises": [],
     "tables": [
+     "audit_logs",
+     "auth_logs",
      "cron_job_logs",
-     "retencao_politicas",
-     "v_log_id"
+     "frontend_error_logs",
+     "frontend_performance_logs",
+     "query_telemetry",
+     "rate_limit_logs",
+     "runtime_error_logs",
+     "sso_login_attempts",
+     "v_log_id",
+     "webhooks_log"
     ]
    },
    "get_retencao_politicas_status": {
@@ -258424,6 +258441,10 @@
    "path": "supabase/migrations/20261130044500_trilha_auditoria_tributaria.sql",
    "lines": 55
   },
+  "supabase/migrations/20261130130000_retencao_5_anos_audit_logs_financeiro.sql": {
+   "path": "supabase/migrations/20261130130000_retencao_5_anos_audit_logs_financeiro.sql",
+   "lines": 126
+  },
   "supabase/tests/test_harness.js": {
    "path": "supabase/tests/test_harness.js",
    "lines": 454,
@@ -258555,10 +258576,21 @@
   }
  },
  "git": {
-  "sha": "c99e58aab8f5f6630d94bb13778d065aba504d8d",
+  "sha": "73dbe0646893a4956a1882d92826e457b94ecc02",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "73dbe06",
+    "date": "2026-11-30",
+    "author": "adm01-debug",
+    "subject": "fix: retenção de 5 anos para audit_logs das 6 tabelas financeiras (#624)",
+    "files": [
+     "scripts/integrity/baseline/expected-policies.json",
+     "scripts/integrity/baseline/schema-counts.json",
+     "supabase/migrations/20261130130000_retencao_5_anos_audit_logs_financeiro.sql"
+    ]
+   },
    {
     "sha": "c99e58a",
     "date": "2026-11-30",
@@ -258976,126 +259008,16 @@
      "src/pages/Empresas.tsx",
      "src/pages/Financeiro.tsx"
     ]
-   },
-   {
-    "sha": "7ffee39",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "feat: layout autenticado monta uma vez e troca só o conteúdo da rota (E-066) (#588)",
-    "files": [
-     "src/App.tsx",
-     "src/pages/AdminTelemetria.tsx",
-     "src/pages/Aprovacoes.tsx",
-     "src/pages/Asaas.tsx",
-     "src/pages/AssinaturaDigital.tsx",
-     "src/pages/AuditLogs.tsx",
-     "src/pages/BI.tsx",
-     "src/pages/BenchmarkingSetorial.tsx",
-     "src/pages/Bling.tsx",
-     "src/pages/BloqueiosDuplicidade.tsx",
-     "src/pages/Boletos.tsx",
-     "src/pages/Categorias.tsx",
-     "src/pages/CentroCustos.tsx",
-     "src/pages/Clientes.tsx",
-     "src/pages/Cobrancas.tsx",
-     "src/pages/Compras.tsx",
-     "src/pages/ComprovanteOCR.tsx",
-     "src/pages/Conciliacao.tsx",
-     "src/pages/Contabilidade.tsx",
-     "src/pages/ContasBancarias.tsx",
-     "src/pages/ContasPagar.tsx",
-     "src/pages/ContasReceber.tsx",
-     "src/pages/Contratos.tsx",
-     "src/pages/DashboardEmpresa.tsx",
-     "src/pages/DashboardReceber.tsx",
-     "src/pages/Demonstrativos.tsx",
-     "src/pages/Expert.tsx",
-     "src/pages/Financeiro.tsx",
-     "src/pages/FluxoCaixa.tsx",
-     "src/pages/Fornecedores.tsx",
-     "src/pages/Index.tsx",
-     "src/pages/Integracoes.tsx",
-     "src/pages/InteligenciaOperacional.tsx",
-     "src/pages/MetasFinanceiras.tsx",
-     "src/pages/MeuPerfil.tsx",
-     "src/pages/Movimentacoes.tsx",
-     "src/pages/NotasFiscais.tsx",
-     "src/pages/OrcamentoEvento.tsx",
-     "src/pages/Orcamentos.tsx",
-     "src/pages/PixHub.tsx",
-     "src/pages/ReformaTributaria.tsx",
-     "src/pages/SimuladorAntecipacao.tsx",
-     "src/pages/StyleGuide.tsx",
-     "src/pages/Tesouraria.tsx",
-     "src/pages/Usuarios.tsx",
-     "src/pages/Vendedores.tsx",
-     "src/pages/admin/AdminErrosFrontend.tsx",
-     "src/pages/admin/AnomaliaDetalhe.tsx",
-     "src/pages/admin/ApiManagement.tsx",
-     "src/pages/admin/AuditSsoProfileSync.tsx",
-     "src/pages/admin/ComplianceAuditoria.tsx",
-     "src/pages/admin/CustomFieldsAdmin.tsx",
-     "src/pages/admin/InsightsIA.tsx",
-     "src/pages/admin/SRECommandCenter.tsx",
-     "src/pages/admin/SSOJitEvents.tsx",
-     "src/pages/admin/SharedFiltersAdmin.tsx",
-     "src/pages/clientes/AnaliseCredito.tsx",
-     "src/pages/clientes/PortalTokens.tsx",
-     "src/pages/clientes/ScoringClientes.tsx",
-     "src/pages/configuracoes/FiltrosSalvos.tsx",
-     "src/pages/configuracoes/MinhasPreferencias.tsx",
-     "src/pages/organizacoes/Organizacoes.tsx",
-     "src/pages/tributario/AuditoriaCompliance.tsx",
-     "src/pages/tributario/AuditoriaOverlay.tsx",
-     "src/pages/tributario/CashbackSimulador.tsx",
-     "src/pages/tributario/CatalogosFiscais.tsx",
-     "src/pages/tributario/CertificadosDigitais.tsx",
-     "src/pages/tributario/ComparativoConformidade.tsx",
-     "src/pages/tributario/ComparativoRegimes.tsx",
-     "src/pages/tributario/ConciliacaoTributaria.tsx",
-     "src/pages/tributario/ConsultaRapidaFiscal.tsx",
-     "src/pages/tributario/DarfConsolidado.tsx",
-     "src/pages/tributario/DashboardTributario.tsx",
-     "src/pages/tributario/FechamentoMensal.tsx",
-     "src/pages/tributario/FolhaEncargos.tsx",
-     "src/pages/tributario/GlossarioTributario.tsx",
-     "src/pages/tributario/IcmsStDifal.tsx",
-     "src/pages/tributario/ImportacaoXML.tsx",
-     "src/pages/tributario/IncentivosFiscais.tsx",
-     "src/pages/tributario/IpiIss.tsx",
-     "src/pages/tributario/IrpjCsllLucroReal.tsx",
-     "src/pages/tributario/Monofasico.tsx",
-     "src/pages/tributario/ObrigacoesAcessorias.tsx",
-     "src/pages/tributario/ObservabilidadeDigest.tsx",
-     "src/pages/tributario/PerDcomp.tsx",
-     "src/pages/tributario/PisCofinsCreditos.tsx",
-     "src/pages/tributario/PreferenciasDigest.tsx",
-     "src/pages/tributario/RelatoriosContabeis.tsx",
-     "src/pages/tributario/RetencoesFonte.tsx",
-     "src/pages/tributario/SpedExport.tsx",
-     "src/pages/tributario/SplitPayment.tsx",
-     "src/routes/adminRoutes.tsx",
-     "src/routes/analiseRoutes.tsx",
-     "src/routes/contabilRoutes.tsx",
-     "src/routes/financeiroRoutes.tsx",
-     "src/routes/geralRoutes.tsx",
-     "src/routes/layoutRoutes.tsx",
-     "tsconfig.tsbuildinfo"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/integrity/baseline/schema-counts.json",
-    5
+    6
    ],
    [
     "scripts/integrity/baseline/expected-policies.json",
-    3
-   ],
-   [
-    "src/pages/Boletos.tsx",
-    2
+    4
    ],
    [
     "src/components/aprovacoes/ConfiguracaoAprovacaoCard.tsx",
@@ -259110,36 +259032,12 @@
     2
    ],
    [
-    "src/pages/Compras.tsx",
-    2
-   ],
-   [
-    "src/pages/organizacoes/Organizacoes.tsx",
-    2
-   ],
-   [
     "src/hooks/useContasPagarLogic.ts",
     2
    ],
    [
-    "src/pages/BI.tsx",
-    2
-   ],
-   [
-    "src/pages/BenchmarkingSetorial.tsx",
-    2
-   ],
-   [
-    "src/pages/DashboardEmpresa.tsx",
-    2
-   ],
-   [
-    "src/pages/DashboardReceber.tsx",
-    2
-   ],
-   [
-    "src/pages/Financeiro.tsx",
-    2
+    "supabase/migrations/20261130130000_retencao_5_anos_audit_logs_financeiro.sql",
+    1
    ],
    [
     "docs/SECURITY_DEFINER_ATTESTATION.md",
@@ -259163,6 +259061,34 @@
    ],
    [
     "supabase/migrations/20261130043000_revoga_assinaturas_filtro_orfas.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261130041500_valida_saved_filter_subscription_rules.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261130040000_valida_preferencias_anomalia.sql",
+    1
+   ],
+   [
+    "supabase/functions/asaas-webhook/index.ts",
+    1
+   ],
+   [
+    "src/hooks/useBoletos.ts",
+    1
+   ],
+   [
+    "src/hooks/useBoletos.types.ts",
+    1
+   ],
+   [
+    "src/pages/Boletos.helpers.ts",
+    1
+   ],
+   [
+    "src/pages/Boletos.tsx",
     1
    ]
   ]

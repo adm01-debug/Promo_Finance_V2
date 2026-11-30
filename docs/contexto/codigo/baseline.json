@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c99e58aab8f5f6630d94bb13778d065aba504d8d",
+  "commit": "73dbe0646893a4956a1882d92826e457b94ecc02",
   "branch": "main",
-  "data_commit": "2026-11-30T09:24:57-03:00",
+  "data_commit": "2026-11-30T15:05:06-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "73dbe06",
+    "data": "2026-11-30",
+    "assunto": "fix: retenção de 5 anos para audit_logs das 6 tabelas financeiras (#624)"
+   },
    {
     "sha": "c99e58a",
     "data": "2026-11-30",
@@ -126,14 +131,9 @@
     "sha": "5d849cd",
     "data": "2026-11-29",
     "assunto": "fix: anti-replay temporal nos webhooks (timestamp + nonce) e equals timing-safe (#599)"
-   },
-   {
-    "sha": "60d74bd",
-    "data": "2026-11-28",
-    "assunto": "feat: exige desafio MFA aal2 antes de liberar rotas protegidas (#596)"
    }
   ],
-  "arquivos_mudados_7d": 578,
+  "arquivos_mudados_7d": 579,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -193,7 +193,7 @@
    },
    {
     "pasta": "scripts/integrity/baseline",
-    "mudancas": 35
+    "mudancas": 37
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -207,11 +207,11 @@
    },
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
-    "mudancas": 15
+    "mudancas": 16
    },
    {
     "arquivo": "scripts/integrity/baseline/expected-policies.json",
-    "mudancas": 11
+    "mudancas": 12
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -228,10 +228,6 @@
    {
     "arquivo": "docs/receitafederal/PLANO_CONFORMIDADE_RT_RECEITAFEDERAL_100_ETAPAS.md",
     "mudancas": 9
-   },
-   {
-    "arquivo": "scripts/automation.config.json",
-    "mudancas": 7
    },
    {
     "arquivo": "src/hooks/useImportacaoXMLNFe.ts",
@@ -255,6 +251,10 @@
    },
    {
     "arquivo": "env.manifest.json",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "scripts/automation.config.json",
     "mudancas": 6
    },
    {
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4171,
+  "arquivos_total": 4172,
   "arquivos_codigo": 2607,
   "linhas_codigo": 470145,
   "rotas": 131,
@@ -322,7 +322,7 @@
   "hooks": 280,
   "edge_functions": 114,
   "tabelas": 321,
-  "migrations": 1104,
+  "migrations": 1105,
   "cron_jobs": 30,
   "testes": 563,
   "workflows": 20,
