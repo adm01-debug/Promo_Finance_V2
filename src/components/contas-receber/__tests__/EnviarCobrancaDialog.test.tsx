@@ -49,7 +49,7 @@ describe('EnviarCobrancaDialog', () => {
       render(<EnviarCobrancaDialog conta={conta} open={true} onOpenChange={vi.fn()} />);
       expect(screen.getByText('WhatsApp')).toBeInTheDocument();
       expect(screen.getByText('E-mail')).toBeInTheDocument();
-      expect(screen.getByText('SMS')).toBeInTheDocument();
+      expect(screen.getByText(/SMS/)).toBeInTheDocument();
     });
 
     it('WhatsApp é selecionado por padrão', () => {
@@ -107,8 +107,16 @@ describe('EnviarCobrancaDialog', () => {
 
     it('alterna canal ao clicar', () => {
       render(<EnviarCobrancaDialog conta={conta} open={true} onOpenChange={vi.fn()} />);
-      fireEvent.click(screen.getByText('SMS'));
-      expect(screen.getByText(/Enviar via SMS/)).toBeInTheDocument();
+      fireEvent.click(screen.getByText('E-mail'));
+      expect(screen.getByText(/Enviar via E-mail/)).toBeInTheDocument();
+    });
+
+    it('canal SMS vem desabilitado (funcionalidade ainda não existe)', () => {
+      render(<EnviarCobrancaDialog conta={conta} open={true} onOpenChange={vi.fn()} />);
+      const smsBtn = screen.getByText(/SMS/).closest('button');
+      expect(smsBtn).toBeDisabled();
+      fireEvent.click(smsBtn as HTMLButtonElement);
+      expect(screen.queryByText(/Enviar via SMS/)).not.toBeInTheDocument();
     });
   });
 });

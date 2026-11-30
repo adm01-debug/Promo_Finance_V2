@@ -41,7 +41,13 @@ const canais = [
     icon: Mail,
     color: 'bg-primary/10 text-primary hover:bg-primary/20',
   },
-  { id: 'sms', label: 'SMS', icon: Phone, color: 'bg-warning/10 text-warning hover:bg-warning/20' },
+  {
+    id: 'sms',
+    label: 'SMS (em breve)',
+    icon: Phone,
+    color: 'bg-warning/10 text-warning hover:bg-warning/20',
+    disabled: true,
+  },
 ];
 
 export function EnviarCobrancaDialog({ conta, open, onOpenChange }: EnviarCobrancaDialogProps) {
@@ -104,6 +110,7 @@ export function EnviarCobrancaDialog({ conta, open, onOpenChange }: EnviarCobran
                   key={c.id}
                   type="button"
                   variant="outline"
+                  disabled={c.disabled}
                   className={cn('flex-1 gap-2 transition-all', canal === c.id && c.color)}
                   onClick={() => setCanal(c.id)}
                 >

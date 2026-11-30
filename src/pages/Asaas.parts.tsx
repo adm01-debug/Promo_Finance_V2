@@ -1,7 +1,6 @@
 // Sub-componentes da página Asaas — extraídos para zerar max-lines.
 import { format, parseISO } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
-import { toast } from 'sonner';
 import {
   AlertTriangle,
   CheckCircle2,
@@ -394,9 +393,9 @@ export function BoletoPreviewDialog({
               cedente_cnpj: empresaCnpj ?? null,
               vencimento: payment.data_vencimento,
             }}
-            onUpdateStatus={({ status }) => {
-              onClose();
-              toast.success(`Status atualizado para ${status}`);
+            onUpdateStatus={() => {
+              // status de cobrança Asaas vem do Asaas (webhook), nunca de override manual;
+              // BoletoPreviewPanel não mostra os botões de alterar status quando asaas_id existe.
             }}
           />
         )}

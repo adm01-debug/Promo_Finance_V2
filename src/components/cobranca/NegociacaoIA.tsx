@@ -295,8 +295,14 @@ Pergunta do usuário: ${mensagemUsuario}
                           size="sm"
                           className="w-full"
                           onClick={() => {
-                            onPropostaAceita?.(proposta);
-                            toast.success('Proposta aceita! Gerando acordo...');
+                            if (onPropostaAceita) {
+                              onPropostaAceita(proposta);
+                              toast.success('Proposta aceita! Gerando acordo...');
+                            } else {
+                              toast.info(
+                                'Proposta registrada. Formalize o acordo em Cobranças > Acordo de Parcelamento.'
+                              );
+                            }
                           }}
                         >
                           <Sparkles className="h-3 w-3 mr-1" />

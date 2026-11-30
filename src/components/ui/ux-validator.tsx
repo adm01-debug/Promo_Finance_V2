@@ -37,6 +37,10 @@ const INITIAL_STEPS: ValidationStep[] = [
 ];
 
 export const VisualValidator = () => {
+  // Ferramenta interna de QA visual (captura/diff de tela, roadmap de validação);
+  // nunca deve aparecer para o usuário final em produção.
+  const isDev = import.meta.env.DEV;
+
   const [isOpen, setIsOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<'regression' | 'audit' | 'breakpoints'>('regression');
   const [overlayOpacity, setOverlayOpacity] = useState(0.5);
@@ -192,6 +196,8 @@ export const VisualValidator = () => {
       reader.readAsDataURL(file);
     }
   };
+
+  if (!isDev) return null;
 
   return (
     <>
