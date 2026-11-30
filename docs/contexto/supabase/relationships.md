@@ -176,6 +176,7 @@
 | public.partidas_contabeis | conta_contabil_id | public.plano_contas | id | RESTRICT | NO ACTION |
 | public.partidas_contabeis | lancamento_id | public.lancamentos_contabeis | id | CASCADE | NO ACTION |
 | public.password_reset_requests | reviewed_by | auth.users | id | NO ACTION | NO ACTION |
+| public.pedidos_compra | aprovado_por | auth.users | id | NO ACTION | NO ACTION |
 | public.pedidos_compra | centro_custo_id | public.centros_custo | id | SET NULL | NO ACTION |
 | public.pedidos_compra | fornecedor_id | public.fornecedores | id | NO ACTION | NO ACTION |
 | public.pedidos_compra | user_id | auth.users | id | SET NULL | NO ACTION |

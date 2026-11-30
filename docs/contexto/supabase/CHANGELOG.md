@@ -2,6 +2,15 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-11-30 22:18 UTC
+
+- **colunas** adicionado (3): `public.pedidos_compra.aprovado_em`, `public.pedidos_compra.aprovado_por`, `public.pedidos_compra.motivo_rejeicao`
+- **constraints** adicionado (1): `public.pedidos_compra.pedidos_compra_aprovado_por_fkey`
+- **functions** adicionado (1): `public.fn_valida_aprovacao_pedido_compra()`
+- **lints** adicionado (1): `fk_without_index:public.pedidos_compra.pedidos_compra_aprovado_por_fkey`
+- **migrations** adicionado (1): `20261130160000_segregacao_aprovacao_pedidos_compra`
+- **triggers** adicionado (1): `public.pedidos_compra.trg_valida_aprovacao_pedido_compra`
+
 ## 2026-11-30 19:14 UTC
 
 - **functions** adicionado (2): `private.solicitacao_aprovacao_empresa_id(p_entidade_id uuid, p_entidade_tipo text, p_conta_pagar_id uuid)`, `public.solicitacao_aprovacao_visivel(p_solicitante_id uuid, p_entidade_id uuid, p_entidade_tipo text, p_conta_pagar_id uuid)`

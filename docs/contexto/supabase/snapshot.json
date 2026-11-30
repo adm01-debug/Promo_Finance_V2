@@ -34805,6 +34805,45 @@
         "type": "uuid"
       },
       {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "aprovado_por",
+        "nullable": true,
+        "position": 12,
+        "schema": "public",
+        "table": "pedidos_compra",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "aprovado_em",
+        "nullable": true,
+        "position": 13,
+        "schema": "public",
+        "table": "pedidos_compra",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "motivo_rejeicao",
+        "nullable": true,
+        "position": 14,
+        "schema": "public",
+        "table": "pedidos_compra",
+        "type": "text"
+      },
+      {
         "comment": "Dicionário estrutural da coluna id em public.per_dcomp. Papel funcional indicado pelo identificador: id; o catálogo não especifica significado adicional. Tipo: uuid. Nulabilidade: NOT NULL. Geração: não declarada como gerada. Default: gen_random_uuid(). Valores de enum: não aplicável. Restrições que envolvem a coluna: PRIMARY KEY (id). Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum",
         "default": "gen_random_uuid()",
         "generated": null,
@@ -63315,6 +63354,25 @@
       },
       {
         "columns": [
+          "aprovado_por"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (aprovado_por) REFERENCES auth.users(id)",
+        "name": "pedidos_compra_aprovado_por_fkey",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "auth",
+        "ref_table": "users",
+        "schema": "public",
+        "table": "pedidos_compra",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
           "centro_custo_id"
         ],
         "deferrable": false,
@@ -72807,6 +72865,38 @@
         "returns": "trigger",
         "schema": "public",
         "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.pedidos_compra.trg_valida_aprovacao_pedido_compra"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "76de4fd8d38e25a8",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "fn_valida_aprovacao_pedido_compra",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
         "strict": false,
         "volatility": "volatile"
       },
@@ -94973,6 +95063,12 @@
         "severity": "BAIXA"
       },
       {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['aprovado_por']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.pedidos_compra.pedidos_compra_aprovado_por_fkey",
+        "severity": "BAIXA"
+      },
+      {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.alert_configurations.alert_configurations_tenant_delete",
@@ -102042,6 +102138,12 @@
         "statements": 1,
         "statements_sha": "fc313ba5396346c3",
         "version": "20261130150000"
+      },
+      {
+        "name": "segregacao_aprovacao_pedidos_compra",
+        "statements": 1,
+        "statements_sha": "b7a321847b57ef25",
+        "version": "20261130160000"
       }
     ],
     "policies": [
@@ -115281,6 +115383,17 @@
         "schema": "public",
         "status": "enabled",
         "table": "password_reset_tokens",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_valida_aprovacao_pedido_compra BEFORE UPDATE ON pedidos_compra FOR EACH ROW EXECUTE FUNCTION fn_valida_aprovacao_pedido_compra()",
+        "events": "UPDATE",
+        "function": "public.fn_valida_aprovacao_pedido_compra",
+        "level": "ROW",
+        "name": "trg_valida_aprovacao_pedido_compra",
+        "schema": "public",
+        "status": "enabled",
+        "table": "pedidos_compra",
         "timing": "BEFORE"
       },
       {
