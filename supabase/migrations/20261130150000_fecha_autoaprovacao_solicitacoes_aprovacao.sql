@@ -120,7 +120,15 @@ COMMENT ON FUNCTION public.solicitacao_aprovacao_visivel(uuid, uuid, text, uuid)
 
 CREATE POLICY solicitacoes_aprovacao_select ON public.solicitacoes_aprovacao
   FOR SELECT TO authenticated
-  USING (public.solicitacao_aprovacao_visivel(user_id, entidade_id, entidade_tipo, conta_pagar_id));
+  USING (
+    -- auth.uid() literal aqui (não só dentro da função) para o Gate #15 de
+    -- scripts/security/test-privilege-baseline.sql reconhecer o predicado de
+    -- inquilino na própria policy, sem depender do search_path na hora de
+    -- decompilar o texto da policy (pg_get_expr esconde o "auth." quando o
+    -- schema auth está no search_path de quem lê pg_policies).
+    user_id = auth.uid()
+    OR public.solicitacao_aprovacao_visivel(user_id, entidade_id, entidade_tipo, conta_pagar_id)
+  );
 
 CREATE POLICY solicitacoes_aprovacao_insert ON public.solicitacoes_aprovacao
   FOR INSERT TO authenticated
@@ -128,7 +136,10 @@ CREATE POLICY solicitacoes_aprovacao_insert ON public.solicitacoes_aprovacao
 
 CREATE POLICY solicitacoes_aprovacao_update ON public.solicitacoes_aprovacao
   FOR UPDATE TO authenticated
-  USING (public.solicitacao_aprovacao_visivel(user_id, entidade_id, entidade_tipo, conta_pagar_id))
+  USING (
+    user_id = auth.uid()
+    OR public.solicitacao_aprovacao_visivel(user_id, entidade_id, entidade_tipo, conta_pagar_id)
+  )
   WITH CHECK (
     -- Quem solicitou pode editar/cancelar a própria solicitação, mas nunca
     -- aprová-la: nem status='aprovado' nem aprovado_por preenchido.
