@@ -19,14 +19,27 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { Building2, Plus, ShieldCheck } from 'lucide-react';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog';
+import { Building2, Pencil, Plus, ShieldCheck, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { useAuth } from '@/hooks/useAuth';
 import {
   useAtualizarMembro,
+  useAtualizarOrganizacao,
   useConvitesOrganizacao,
   useCriarConvite,
   useCriarOrganizacao,
+  useExcluirOrganizacao,
   useMembrosOrganizacao,
   useOrganizacoes,
   useRevogarConvite,
@@ -56,6 +69,11 @@ export default function Organizacoes() {
   const criarConvite = useCriarConvite(orgSelecionada);
   const revogarConvite = useRevogarConvite(orgSelecionada);
   const atualizarMembro = useAtualizarMembro(orgSelecionada);
+  const atualizarOrganizacao = useAtualizarOrganizacao();
+  const excluirOrganizacao = useExcluirOrganizacao();
+
+  const [editando, setEditando] = useState(false);
+  const [edicaoOrg, setEdicaoOrg] = useState({ nome: '', cnpj: '' });
 
   const [novaOrg, setNovaOrg] = useState({ nome: '', cnpj: '' });
   const [novoConvite, setNovoConvite] = useState<{ email: string; papel: OrgPapel }>({
@@ -186,7 +204,7 @@ export default function Organizacoes() {
               </Alert>
             )}
 
-            {organizacaoAtual && (
+            {organizacaoAtual && !editando && (
               <div className="flex flex-wrap items-center gap-2">
                 <Badge variant="outline">{organizacaoAtual.tipo}</Badge>
                 {ehResponsavel && (
@@ -201,7 +219,101 @@ export default function Organizacoes() {
                       {ROTULO_ORG_PAPEL[papel as OrgPapel]}: {total}
                     </Badge>
                   ))}
+                {ehResponsavel && (
+                  <div className="ml-auto flex items-center gap-2">
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={() => {
+                        setEdicaoOrg({
+                          nome: organizacaoAtual.nome,
+                          cnpj: organizacaoAtual.cnpj ?? '',
+                        });
+                        setEditando(true);
+                      }}
+                    >
+                      <Pencil className="h-3.5 w-3.5 mr-1" /> Editar
+                    </Button>
+                    <AlertDialog>
+                      <AlertDialogTrigger asChild>
+                        <Button type="button" variant="destructive" size="sm">
+                          <Trash2 className="h-3.5 w-3.5 mr-1" /> Excluir
+                        </Button>
+                      </AlertDialogTrigger>
+                      <AlertDialogContent>
+                        <AlertDialogHeader>
+                          <AlertDialogTitle>Excluir "{organizacaoAtual.nome}"?</AlertDialogTitle>
+                          <AlertDialogDescription>
+                            Remove a organização, seus membros e convites pendentes. Essa ação não
+                            pode ser desfeita.
+                          </AlertDialogDescription>
+                        </AlertDialogHeader>
+                        <AlertDialogFooter>
+                          <AlertDialogCancel>Cancelar</AlertDialogCancel>
+                          <AlertDialogAction
+                            onClick={() =>
+                              excluirOrganizacao.mutate(organizacaoAtual.id, {
+                                onSuccess: () => {
+                                  toast.success('Organização excluída.');
+                                  setOrgSelecionada(null);
+                                },
+                                onError: (erro) => toast.error(mensagemErro(erro)),
+                              })
+                            }
+                          >
+                            Excluir
+                          </AlertDialogAction>
+                        </AlertDialogFooter>
+                      </AlertDialogContent>
+                    </AlertDialog>
+                  </div>
+                )}
               </div>
+            )}
+
+            {organizacaoAtual && editando && (
+              <form
+                className="grid gap-4 md:grid-cols-[2fr_1fr_auto_auto] md:items-end"
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  atualizarOrganizacao.mutate(
+                    { id: organizacaoAtual.id, nome: edicaoOrg.nome, cnpj: edicaoOrg.cnpj },
+                    {
+                      onSuccess: () => {
+                        toast.success('Organização atualizada.');
+                        setEditando(false);
+                      },
+                      onError: (erro) => toast.error(mensagemErro(erro)),
+                    }
+                  );
+                }}
+              >
+                <div className="space-y-2">
+                  <Label htmlFor="edicao-org-nome">Nome</Label>
+                  <Input
+                    id="edicao-org-nome"
+                    value={edicaoOrg.nome}
+                    onChange={(e) => setEdicaoOrg((s) => ({ ...s, nome: e.target.value }))}
+                    required
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="edicao-org-cnpj">CNPJ</Label>
+                  <Input
+                    id="edicao-org-cnpj"
+                    value={edicaoOrg.cnpj}
+                    onChange={(e) => setEdicaoOrg((s) => ({ ...s, cnpj: e.target.value }))}
+                    inputMode="numeric"
+                  />
+                </div>
+                <Button type="submit" disabled={atualizarOrganizacao.isPending}>
+                  {atualizarOrganizacao.isPending ? 'Salvando...' : 'Salvar'}
+                </Button>
+                <Button type="button" variant="ghost" onClick={() => setEditando(false)}>
+                  Cancelar
+                </Button>
+              </form>
             )}
           </CardContent>
         </Card>

@@ -171,6 +171,44 @@ export function useCriarOrganizacao() {
   });
 }
 
+export function useAtualizarOrganizacao() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (input: { id: string; nome?: string; cnpj?: string | null }) => {
+      const patch: { nome?: string; cnpj?: string | null } = {};
+      if (input.nome !== undefined) {
+        const nome = input.nome.trim();
+        if (nome.length < 2) throw new Error('Informe um nome válido para a organização.');
+        patch.nome = nome;
+      }
+      if (input.cnpj !== undefined) {
+        patch.cnpj = input.cnpj?.replace(/\D/g, '') || null;
+      }
+
+      const { error } = await supabase.from('organizacoes').update(patch).eq('id', input.id);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: CHAVE.organizacoes });
+    },
+  });
+}
+
+export function useExcluirOrganizacao() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (organizacaoId: string) => {
+      const { error } = await supabase.from('organizacoes').delete().eq('id', organizacaoId);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: CHAVE.organizacoes });
+    },
+  });
+}
+
 export function useCriarConvite(organizacaoId: string | null) {
   const queryClient = useQueryClient();
   const { user } = useAuth();
