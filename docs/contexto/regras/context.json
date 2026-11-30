@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "adf547bc9873352786063eb5bc3726aa2fa37793",
+  "sha": "f7926eebe3d82bb74f92a49fe2754106fe9b3b80",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-11-30 22:38 UTC",
+  "generated_at": "2026-11-30 22:53 UTC",
   "files_total": 4212,
   "code_files": 3788,
-  "code_lines": 545369
+  "code_lines": 545388
  },
  "version": "1.3.2",
- "facts_hash": "94ac45f218ad4014",
+ "facts_hash": "5eee24ece42e7d92",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -72239,7 +72239,7 @@
   {
    "module": "src/lib",
    "files": 460,
-   "lines": 64439,
+   "lines": 64458,
    "tables": [
     "aliquotas_interestaduais",
     "aliquotas_iss_municipal",
@@ -103217,6 +103217,11 @@
     "value": "'open-anomalia-drawer'"
    },
    {
+    "file": "src/lib/barcode-parser.ts",
+    "name": "CICLO_DIAS",
+    "value": "9000"
+   },
+   {
     "file": "src/lib/export-utils.ts",
     "name": "BOM",
     "value": "'\\uFEFF'"
@@ -130693,6 +130698,10 @@
    {
     "file": "src/lib/__tests__/barcode-parser.test.ts",
     "name": "extrai código do banco"
+   },
+   {
+    "file": "src/lib/__tests__/barcode-parser.test.ts",
+    "name": "fator de vencimento reiniciado (pós 22/02/2025) não perde a data"
    },
    {
     "file": "src/lib/__tests__/barcode-parser.test.ts",
@@ -220445,7 +220454,7 @@
   },
   "src/lib/barcode-parser.ts": {
    "path": "src/lib/barcode-parser.ts",
-   "lines": 296,
+   "lines": 306,
    "exports": [
     "interface DadosBoleto",
     "function parseBoleto",
@@ -220455,6 +220464,12 @@
    "errors": [
     "Código de barras deve ter 44 dígitos",
     "Linha digitável deve ter 47 dígitos"
+   ],
+   "params": [
+    {
+     "name": "CICLO_DIAS",
+     "value": "9000"
+    }
    ],
    "status_values": [
     {
@@ -222357,7 +222372,7 @@
   },
   "src/lib/__tests__/barcode-parser.test.ts": {
    "path": "src/lib/__tests__/barcode-parser.test.ts",
-   "lines": 103,
+   "lines": 112,
    "is_test": true,
    "tests": [
     "Barcode Parser",
@@ -222367,6 +222382,7 @@
     "47 dígitos é reconhecido como linha digitável",
     "48 dígitos é reconhecido como convênio",
     "extrai código do banco",
+    "fator de vencimento reiniciado (pós 22/02/2025) não perde a data",
     "banco desconhecido mostra fallback",
     "extrai valor em reais do código de barras",
     "remove caracteres não numéricos",
@@ -258661,10 +258677,20 @@
   }
  },
  "git": {
-  "sha": "adf547bc9873352786063eb5bc3726aa2fa37793",
+  "sha": "f7926eebe3d82bb74f92a49fe2754106fe9b3b80",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "f7926ee",
+    "date": "2026-11-30",
+    "author": "adm01-debug",
+    "subject": "fix: vencimento de boleto some após reinício do fator FEBRABAN (#639)",
+    "files": [
+     "src/lib/__tests__/barcode-parser.test.ts",
+     "src/lib/barcode-parser.ts"
+    ]
+   },
    {
     "sha": "adf547b",
     "date": "2026-11-30",
@@ -259008,63 +259034,6 @@
      "src/components/auth/__tests__/ProtectedRoute.papel.test.tsx",
      "src/hooks/useNivelGarantia.ts"
     ]
-   },
-   {
-    "sha": "0ec48d2",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "feat: modulo unico de erro HTTP das edge functions (E-154) (#594)",
-    "files": [
-     "supabase/functions/_shared/contract-coverage_test.ts",
-     "supabase/functions/_shared/http-errors.ts",
-     "supabase/functions/_shared/http-errors_test.ts",
-     "supabase/functions/_shared/validation.ts",
-     "supabase/functions/aceitar-convite/index.ts",
-     "supabase/functions/analise-preditiva/index.ts",
-     "supabase/functions/analyze-document/index.ts",
-     "supabase/functions/api-keys-manage/index.test.ts",
-     "supabase/functions/api-keys-manage/index.ts",
-     "supabase/functions/asaas-proxy/index.ts",
-     "supabase/functions/benchmarking-setorial/index.ts",
-     "supabase/functions/bitrix24-sync/index.ts",
-     "supabase/functions/bling-proxy/index.ts",
-     "supabase/functions/calcular-health-score-operacional/index.ts",
-     "supabase/functions/calculo-iva/index.ts",
-     "supabase/functions/categorizar-despesa/index.ts",
-     "supabase/functions/cnpja-lookup/index.ts",
-     "supabase/functions/comparar-benchmark-setorial/index.ts",
-     "supabase/functions/consulta-tributaria/index.ts",
-     "supabase/functions/contabilizar-evento/index.ts",
-     "supabase/functions/convidar-usuario/index.test.ts",
-     "supabase/functions/convidar-usuario/index.ts",
-     "supabase/functions/credito-analise/index.ts",
-     "supabase/functions/decidir-regime/index.ts",
-     "supabase/functions/enviar-alerta-email/index.ts",
-     "supabase/functions/enviar-convite-organizacao/index.ts",
-     "supabase/functions/enviar-digest-conformidade/index.ts",
-     "supabase/functions/executar-regua-cobranca/index.ts",
-     "supabase/functions/executar-relatorios/index.ts",
-     "supabase/functions/gerar-dre-tributaria/index.ts",
-     "supabase/functions/gerar-heatmap-tributario/index.ts",
-     "supabase/functions/gerar-snapshots-conformidade/index.ts",
-     "supabase/functions/mcp-query/index.ts",
-     "supabase/functions/n8n-callback/index.ts",
-     "supabase/functions/n8n-dispatch/index.ts",
-     "supabase/functions/notify-performance-alert/index.ts",
-     "supabase/functions/notify-saved-filter/index.ts",
-     "supabase/functions/prever-carga-tributaria/index.ts",
-     "supabase/functions/processar-nf-ocr/index.ts",
-     "supabase/functions/projecao-reforma/index.ts",
-     "supabase/functions/send-device-alert/index.ts",
-     "supabase/functions/send-push-notification/index.ts",
-     "supabase/functions/simular-presumido/index.ts",
-     "supabase/functions/simular-real/index.ts",
-     "supabase/functions/simular-simples/index.ts",
-     "supabase/functions/sso-generate-metadata/index.ts",
-     "supabase/functions/sso-initiate/index.ts",
-     "supabase/functions/sso-validate-config/index.ts",
-     "supabase/functions/whatsapp-ia-proativo/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -259095,6 +259064,14 @@
    [
     "scripts/integrity/baseline/expected-crons.json",
     2
+   ],
+   [
+    "src/lib/__tests__/barcode-parser.test.ts",
+    1
+   ],
+   [
+    "src/lib/barcode-parser.ts",
+    1
    ],
    [
     "src/components/layout/sidebar/SidebarNavGroups.tsx",
@@ -259138,14 +259115,6 @@
    ],
    [
     "supabase/migrations/20261130040000_valida_preferencias_anomalia.sql",
-    1
-   ],
-   [
-    "supabase/functions/asaas-webhook/index.ts",
-    1
-   ],
-   [
-    "src/hooks/useBoletos.ts",
     1
    ]
   ]

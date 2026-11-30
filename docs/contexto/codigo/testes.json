@@ -2255,11 +2255,11 @@
   {
    "arquivo": "src/lib/__tests__/barcode-parser.test.ts",
    "tipo": "unit",
-   "linhas": 102,
+   "linhas": 111,
    "testa": [
     "src/lib/barcode-parser.ts"
    ],
-   "casos": 15
+   "casos": 16
   },
   {
    "arquivo": "src/lib/__tests__/brazilian-validators.regression.test.ts",

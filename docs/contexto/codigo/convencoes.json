@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: vencimento de boleto some após reinício do fator FEBRABAN (#639)",
    "fix: menu lateral mostrava itens de admin pra qualquer papel (#638)",
    "fix: pedido de compra podia ser aprovado pelo próprio solicitante (#637)",
    "docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#623)",
-   "fix: retenção de 5 anos para audit_logs das 6 tabelas financeiras (#624)",
-   "fix: trilha de auditoria nas tabelas financeiras, fim do log forjado e monitor de integridade restaurado (#608)"
+   "fix: retenção de 5 anos para audit_logs das 6 tabelas financeiras (#624)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

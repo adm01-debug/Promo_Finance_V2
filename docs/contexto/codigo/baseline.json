@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "adf547bc9873352786063eb5bc3726aa2fa37793",
+  "commit": "f7926eebe3d82bb74f92a49fe2754106fe9b3b80",
   "branch": "main",
-  "data_commit": "2026-11-30T19:37:48-03:00",
+  "data_commit": "2026-11-30T19:52:50-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "f7926ee",
+    "data": "2026-11-30",
+    "assunto": "fix: vencimento de boleto some após reinício do fator FEBRABAN (#639)"
+   },
    {
     "sha": "adf547b",
     "data": "2026-11-30",
@@ -126,14 +131,9 @@
     "sha": "2da3ced",
     "data": "2026-11-29",
     "assunto": "fix: restaura default de integration_secrets.valor antes de semear segredos (#602)"
-   },
-   {
-    "sha": "90b563d",
-    "data": "2026-11-29",
-    "assunto": "infra: input reparar_versoes no prod-migrate para reconciliar o ledger de PROD (#601)"
    }
   ],
-  "arquivos_mudados_7d": 580,
+  "arquivos_mudados_7d": 582,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 81
+    "mudancas": 82
    },
    {
     "pasta": "src/components/contas-receber",
@@ -227,7 +227,7 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 8
+    "mudancas": 7
    },
    {
     "arquivo": "src/hooks/useImportacaoXMLNFe.ts",
@@ -301,18 +301,18 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 284
+    "commits": 285
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 16
+    "commits": 15
    }
   ]
  },
  "contagens": {
   "arquivos_total": 4173,
   "arquivos_codigo": 2607,
-  "linhas_codigo": 470166,
+  "linhas_codigo": 470185,
   "rotas": 131,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -664,7 +664,7 @@
   },
   "src/lib": {
    "arquivos": 460,
-   "linhas": 63979
+   "linhas": 63998
   },
   "src/main.tsx": {
    "arquivos": 1,
