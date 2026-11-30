@@ -69312,6 +69312,38 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_entidade_id uuid, p_entidade_tipo text, p_conta_pagar_id uuid",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [
+            "public.solicitacao_aprovacao_visivel"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Resolve o empresa_id de uma solicitacoes_aprovacao via entidade_id (ou conta_pagar_id legado), contra contas_pagar/contas_receber. Schema private: nunca exposta via PostgREST, só chamada de dentro de public.solicitacao_aprovacao_visivel() (SECURITY DEFINER), evitando que qualquer authenticated chame direto e enumere empresa_id por conta_pagar_id de outro inquilino.",
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "06d7f728e6b51e14",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "solicitacao_aprovacao_empresa_id",
+        "owner": "postgres",
+        "returns": "uuid",
+        "schema": "private",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "p_solicitacao_id uuid",
         "callers": {
           "code": [
@@ -71650,7 +71682,8 @@
             "public.registrar_evento_pagar",
             "public.registrar_evento_receber",
             "public.registrar_nfe_com_creditos",
-            "public.salvar_nfe_autorizada"
+            "public.salvar_nfe_autorizada",
+            "public.solicitacao_aprovacao_visivel"
           ],
           "triggers": [],
           "views": []
@@ -75062,6 +75095,7 @@
             "public.sefaz_run_observability_checks",
             "public.silenciar_alerta_erro_frontend",
             "public.snapshot_table_bloat",
+            "public.solicitacao_aprovacao_visivel",
             "public.toggle_cron_job",
             "public.webhook_replay"
           ],
@@ -78868,7 +78902,7 @@
         "volatility": "volatile"
       },
       {
-        "args": "p_entidade_id uuid, p_entidade_tipo text, p_conta_pagar_id uuid",
+        "args": "p_solicitante_id uuid, p_entidade_id uuid, p_entidade_tipo text, p_conta_pagar_id uuid",
         "callers": {
           "code": [],
           "code_total_files": 0,
@@ -78877,21 +78911,21 @@
           "triggers": [],
           "views": []
         },
-        "comment": "Resolve o empresa_id de uma solicitacoes_aprovacao via entidade_id (ou conta_pagar_id legado) contra contas_pagar/contas_receber. DEFINER porque authenticated comum não vê linhas de outra empresa nessas tabelas; usado só para RLS de visibilidade/aprovação, não para liberar dados.",
+        "comment": "Predicado de RLS de solicitacoes_aprovacao: true se quem chama (auth.uid()) é o próprio solicitante OU admin/financeiro com empresa_acessivel na empresa da entidade referenciada (ou admin, se a entidade não resolve empresa). DEFINER só para poder ler contas_pagar/contas_receber de qualquer empresa ao resolver o vínculo via private.solicitacao_aprovacao_empresa_id(); a decisão em si sempre reavalia auth.uid()/has_role/empresa_acessivel do chamador — chamar via RPC direto com p_solicitante_id de outra pessoa não revela nada que o próprio chamador já não enxergaria.",
         "config": [
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "b7a31a440c58516c",
+        "definition_sha": "a0e5f910fdadd70d",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
         "language": "sql",
         "leakproof": false,
-        "name": "solicitacao_aprovacao_empresa_id",
+        "name": "solicitacao_aprovacao_visivel",
         "owner": "postgres",
-        "returns": "uuid",
+        "returns": "boolean",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -102002,6 +102036,12 @@
         "statements": 1,
         "statements_sha": "11015b37de886106",
         "version": "20261130140000"
+      },
+      {
+        "name": "fecha_autoaprovacao_solicitacoes_aprovacao",
+        "statements": 1,
+        "statements_sha": "fc313ba5396346c3",
+        "version": "20261130150000"
       }
     ],
     "policies": [
@@ -108075,7 +108115,7 @@
         ],
         "schema": "public",
         "table": "solicitacoes_aprovacao",
-        "using": "((user_id = auth.uid()) OR (has_role(auth.uid(), 'admin'::app_role) AND ((solicitacao_aprovacao_empresa_id(entidade_id, entidade_tipo, conta_pagar_id) IS NULL) OR empresa_acessivel(solicitacao_aprovacao_empresa_id(entidade_id, entidade_tipo, conta_pagar_id)))) OR (has_role(auth.uid(), 'financeiro'::app_role) AND empresa_acessivel(solicitacao_aprovacao_empresa_id(entidade_id, entidade_tipo, conta_pagar_id))))",
+        "using": "((user_id = auth.uid()) OR solicitacao_aprovacao_visivel(user_id, entidade_id, entidade_tipo, conta_pagar_id))",
         "with_check": null
       },
       {
@@ -108087,8 +108127,8 @@
         ],
         "schema": "public",
         "table": "solicitacoes_aprovacao",
-        "using": "((user_id = auth.uid()) OR (has_role(auth.uid(), 'admin'::app_role) AND ((solicitacao_aprovacao_empresa_id(entidade_id, entidade_tipo, conta_pagar_id) IS NULL) OR empresa_acessivel(solicitacao_aprovacao_empresa_id(entidade_id, entidade_tipo, conta_pagar_id)))) OR (has_role(auth.uid(), 'financeiro'::app_role) AND empresa_acessivel(solicitacao_aprovacao_empresa_id(entidade_id, entidade_tipo, conta_pagar_id))))",
-        "with_check": "(((user_id = auth.uid()) AND (status <> 'aprovado'::text) AND (aprovado_por IS NULL)) OR ((user_id <> auth.uid()) AND ((has_role(auth.uid(), 'admin'::app_role) AND ((solicitacao_aprovacao_empresa_id(entidade_id, entidade_tipo, conta_pagar_id) IS NULL) OR empresa_acessivel(solicitacao_aprovacao_empresa_id(entidade_id, entidade_tipo, conta_pagar_id)))) OR (has_role(auth.uid(), 'financeiro'::app_role) AND empresa_acessivel(solicitacao_aprovacao_empresa_id(entidade_id, entidade_tipo, conta_pagar_id))))))"
+        "using": "((user_id = auth.uid()) OR solicitacao_aprovacao_visivel(user_id, entidade_id, entidade_tipo, conta_pagar_id))",
+        "with_check": "(((user_id = auth.uid()) AND (status <> 'aprovado'::text) AND (aprovado_por IS NULL)) OR ((user_id <> auth.uid()) AND solicitacao_aprovacao_visivel(user_id, entidade_id, entidade_tipo, conta_pagar_id)))"
       },
       {
         "cmd": "ALL",

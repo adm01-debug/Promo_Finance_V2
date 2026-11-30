@@ -1,0 +1,6 @@
+-- Fecha a autoaprovação em solicitacoes_aprovacao: RLS trocada de
+-- "Owner manage ALL" (só o dono vê/edita) para SELECT/INSERT/UPDATE/DELETE
+-- separadas com visibilidade para admin/financeiro da empresa, e
+-- aprovar_solicitacao_pagamento() ganhou guarda explícita contra
+-- autoaprovação. Aplicado manualmente via MCP. Arquivo completo em
+-- supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql

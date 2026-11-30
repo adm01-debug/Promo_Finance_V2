@@ -1110,3 +1110,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261130044500 | [trilha_auditoria_tributaria](migrations/20261130044500_trilha_auditoria_tributaria.sql) | 1 |
 | 20261130130000 | [retencao_5_anos_audit_logs_financeiro](migrations/20261130130000_retencao_5_anos_audit_logs_financeiro.sql) | 1 |
 | 20261130140000 | [liga_cleanup_log_tables_no_gate_35](migrations/20261130140000_liga_cleanup_log_tables_no_gate_35.sql) | 1 |
+| 20261130150000 | [fecha_autoaprovacao_solicitacoes_aprovacao](migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql) | 1 |

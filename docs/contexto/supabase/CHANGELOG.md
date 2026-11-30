@@ -2,6 +2,14 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-11-30 19:14 UTC
+
+- **functions** adicionado (2): `private.solicitacao_aprovacao_empresa_id(p_entidade_id uuid, p_entidade_tipo text, p_conta_pagar_id uuid)`, `public.solicitacao_aprovacao_visivel(p_solicitante_id uuid, p_entidade_id uuid, p_entidade_tipo text, p_conta_pagar_id uuid)`
+- **functions** removido (1): `public.solicitacao_aprovacao_empresa_id(p_entidade_id uuid, p_entidade_tipo text, p_conta_pagar_id uuid)`
+- **functions** alterado (2): `public.empresa_acessivel(_empresa_id uuid)`, `public.has_role(_user_id uuid, _role app_role)`
+- **migrations** adicionado (1): `20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao`
+- **policies (RLS)** alterado (2): `public.solicitacoes_aprovacao.solicitacoes_aprovacao_select`, `public.solicitacoes_aprovacao.solicitacoes_aprovacao_update`
+
 ## 2026-11-30 18:21 UTC
 
 - **functions** adicionado (1): `public.solicitacao_aprovacao_empresa_id(p_entidade_id uuid, p_entidade_tipo text, p_conta_pagar_id uuid)`

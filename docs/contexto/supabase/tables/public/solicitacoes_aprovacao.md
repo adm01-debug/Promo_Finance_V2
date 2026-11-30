@@ -89,7 +89,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `((user_id = auth.uid()) OR (has_role(auth.uid(), 'admin'::app_role) AND ((solicitacao_aprovacao_empresa_id(entidade_id, entidade_tipo, conta_pagar_id) IS NULL) OR empresa_acessivel(solicitacao_aprovacao_empresa_id(entidade_id, entidade_tipo, conta_pagar_id)))) OR (has_role(auth.uid(), 'financeiro'::app_role) AND empresa_acessivel(solicitacao_aprovacao_empresa_id(entidade_id, entidade_tipo, conta_pagar_id))))` |
+| USING | `((user_id = auth.uid()) OR solicitacao_aprovacao_visivel(user_id, entidade_id, entidade_tipo, conta_pagar_id))` |
 | WITH CHECK |  |
 
 ### `solicitacoes_aprovacao_update`
@@ -99,8 +99,8 @@
 | comando | UPDATE |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `((user_id = auth.uid()) OR (has_role(auth.uid(), 'admin'::app_role) AND ((solicitacao_aprovacao_empresa_id(entidade_id, entidade_tipo, conta_pagar_id) IS NULL) OR empresa_acessivel(solicitacao_aprovacao_empresa_id(entidade_id, entidade_tipo, conta_pagar_id)))) OR (has_role(auth.uid(), 'financeiro'::app_role) AND empresa_acessivel(solicitacao_aprovacao_empresa_id(entidade_id, entidade_tipo, conta_pagar_id))))` |
-| WITH CHECK | `(((user_id = auth.uid()) AND (status <> 'aprovado'::text) AND (aprovado_por IS NULL)) OR ((user_id <> auth.uid()) AND ((has_role(auth.uid(), 'admin'::app_role) AND ((solicitacao_aprovacao_empresa_id(entidade_id, entidade_tipo, conta_pagar_id) IS NULL) OR empresa_acessivel(solicitacao_aprovacao_empresa_id(entidade_id, entidade_tipo, conta_pagar_id)))) OR (has_role(auth.uid(), 'financeiro'::app_role) AND empresa_acessivel(solicitacao_aprovacao_empresa_id(entidade_id, entidade_tipo, conta_pagar_id))))))` |
+| USING | `((user_id = auth.uid()) OR solicitacao_aprovacao_visivel(user_id, entidade_id, entidade_tipo, conta_pagar_id))` |
+| WITH CHECK | `(((user_id = auth.uid()) AND (status <> 'aprovado'::text) AND (aprovado_por IS NULL)) OR ((user_id <> auth.uid()) AND solicitacao_aprovacao_visivel(user_id, entidade_id, entidade_tipo, conta_pagar_id)))` |
 
 
 ## Triggers
