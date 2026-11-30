@@ -1,9 +1,12 @@
 // Mask utilities for Brazilian document and phone formats
 
 export function maskCnpjCpf(value: string): string {
+  // CPF nunca tem letra; CNPJ alfanumérico (Receita Federal) pode ter
+  // letras nos 12 primeiros caracteres. Se já digitou letra, é CNPJ.
+  const alnum = value.toUpperCase().replace(/[^0-9A-Z]/g, '');
   const digits = value.replace(/\D/g, '');
 
-  if (digits.length <= 11) {
+  if (!/[A-Z]/.test(alnum) && digits.length <= 11) {
     // CPF: 000.000.000-00
     return digits
       .replace(/(\d{3})(\d)/, '$1.$2')
@@ -11,23 +14,26 @@ export function maskCnpjCpf(value: string): string {
       .replace(/(\d{3})(\d{1,2})$/, '$1-$2');
   } else {
     // CNPJ: 00.000.000/0000-00
-    return digits
+    return alnum
       .substring(0, 14)
-      .replace(/(\d{2})(\d)/, '$1.$2')
-      .replace(/(\d{3})(\d)/, '$1.$2')
-      .replace(/(\d{3})(\d)/, '$1/$2')
-      .replace(/(\d{4})(\d{1,2})$/, '$1-$2');
+      .replace(/([0-9A-Z]{2})([0-9A-Z])/, '$1.$2')
+      .replace(/([0-9A-Z]{3})([0-9A-Z])/, '$1.$2')
+      .replace(/([0-9A-Z]{3})([0-9A-Z])/, '$1/$2')
+      .replace(/([0-9A-Z]{4})([0-9A-Z]{1,2})$/, '$1-$2');
   }
 }
 
 // Alias functions for better semantics
 export function applyCnpjMask(value: string): string {
-  const digits = value.replace(/\D/g, '').substring(0, 14);
-  return digits
-    .replace(/(\d{2})(\d)/, '$1.$2')
-    .replace(/(\d{3})(\d)/, '$1.$2')
-    .replace(/(\d{3})(\d)/, '$1/$2')
-    .replace(/(\d{4})(\d{1,2})$/, '$1-$2');
+  const alnum = value
+    .toUpperCase()
+    .replace(/[^0-9A-Z]/g, '')
+    .substring(0, 14);
+  return alnum
+    .replace(/([0-9A-Z]{2})([0-9A-Z])/, '$1.$2')
+    .replace(/([0-9A-Z]{3})([0-9A-Z])/, '$1.$2')
+    .replace(/([0-9A-Z]{3})([0-9A-Z])/, '$1/$2')
+    .replace(/([0-9A-Z]{4})([0-9A-Z]{1,2})$/, '$1-$2');
 }
 
 export function applyPhoneMask(value: string): string {
@@ -88,34 +94,38 @@ export function validateCPF(cpf: string): boolean {
   return true;
 }
 
-// Validate CNPJ using the official algorithm
+// Validate CNPJ using the official algorithm (aceita CNPJ alfanumérico -
+// Receita Federal: 12 primeiros caracteres podem ser letras A-Z)
 export function validateCNPJ(cnpj: string): boolean {
-  const digits = cnpj.replace(/\D/g, '');
+  const alnum = cnpj.toUpperCase().replace(/[^0-9A-Z]/g, '');
 
-  if (digits.length !== 14) return false;
+  if (alnum.length !== 14) return false;
 
   // Check for known invalid patterns
-  if (/^(\d)\1{13}$/.test(digits)) return false;
+  if (/^(.)\1{13}$/.test(alnum)) return false;
+
+  // Valor de cada caractere = ASCII - 48 (dígito mantém valor, A=17...Z=42)
+  const charValue = (c: string) => c.charCodeAt(0) - 48;
 
   // Validate first check digit
   const weights1 = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
   let sum = 0;
   for (let i = 0; i < 12; i++) {
-    sum += parseInt(digits[i]) * weights1[i];
+    sum += charValue(alnum[i]) * weights1[i];
   }
   let remainder = sum % 11;
   const digit1 = remainder < 2 ? 0 : 11 - remainder;
-  if (digit1 !== parseInt(digits[12])) return false;
+  if (digit1 !== parseInt(alnum[12])) return false;
 
   // Validate second check digit
   const weights2 = [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
   sum = 0;
   for (let i = 0; i < 13; i++) {
-    sum += parseInt(digits[i]) * weights2[i];
+    sum += charValue(alnum[i]) * weights2[i];
   }
   remainder = sum % 11;
   const digit2 = remainder < 2 ? 0 : 11 - remainder;
-  if (digit2 !== parseInt(digits[13])) return false;
+  if (digit2 !== parseInt(alnum[13])) return false;
 
   return true;
 }
@@ -126,11 +136,13 @@ export function validateCnpjCpf(value: string): {
   type: 'cpf' | 'cnpj' | null;
   message?: string;
 } {
+  const alnum = value.toUpperCase().replace(/[^0-9A-Z]/g, '');
   const digits = value.replace(/\D/g, '');
 
-  if (!digits) return { valid: true, type: null }; // Empty is valid (optional field)
+  if (!alnum) return { valid: true, type: null }; // Empty is valid (optional field)
 
-  if (digits.length === 11) {
+  // CPF nunca tem letra; só cai aqui se o valor inteiro já for numérico.
+  if (!/[A-Z]/.test(alnum) && digits.length === 11) {
     const valid = validateCPF(digits);
     return {
       valid,
@@ -139,8 +151,8 @@ export function validateCnpjCpf(value: string): {
     };
   }
 
-  if (digits.length === 14) {
-    const valid = validateCNPJ(digits);
+  if (alnum.length === 14) {
+    const valid = validateCNPJ(alnum);
     return {
       valid,
       type: 'cnpj',
@@ -151,6 +163,6 @@ export function validateCnpjCpf(value: string): {
   return {
     valid: false,
     type: null,
-    message: 'Documento deve ter 11 dígitos (CPF) ou 14 dígitos (CNPJ)',
+    message: 'Documento deve ter 11 dígitos (CPF) ou 14 caracteres (CNPJ)',
   };
 }
