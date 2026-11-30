@@ -16,7 +16,7 @@ import { formatCurrency } from '@/lib/formatters';
 import { useLancamentosContabeis } from '@/hooks/useLancamentosContabeis';
 
 interface PartidaRaw {
-  tipo?: 'D' | 'C';
+  tipo?: 'debito' | 'credito';
   valor: number | string;
   conta?: {
     codigo?: string;
@@ -177,7 +177,7 @@ export function LancamentosDrillDown({
                       variant="outline"
                       className={cn(
                         'text-[8px] font-black px-1.5 py-0 border-none',
-                        p.tipo === 'D'
+                        p.tipo === 'debito'
                           ? 'bg-success/20 text-success'
                           : 'bg-destructive/20 text-destructive'
                       )}

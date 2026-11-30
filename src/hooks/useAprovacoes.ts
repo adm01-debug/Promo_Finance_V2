@@ -257,17 +257,74 @@ export const useUpdateConfiguracaoAprovacao = () => {
   });
 };
 
-export const useFluxosNiveis = () => {
+export const useFluxosNiveis = (empresaId?: string) => {
   return useQuery({
-    queryKey: ['fluxos-aprovacao-niveis'],
+    queryKey: ['fluxos-aprovacao-niveis', empresaId ?? 'all'],
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from('fluxos_aprovacao_niveis')
-        .select('*')
-        .order('ordem', { ascending: true });
+      // Sem filtro de empresa_id, usuário com acesso a mais de uma empresa via
+      // RLS veria os níveis de todas misturados numa só lista (mesmo risco de
+      // bleed já corrigido em useConfiguracaoAprovacaoEditavel).
+      let q = supabase.from('fluxos_aprovacao_niveis').select('*').order('ordem', {
+        ascending: true,
+      });
+      if (empresaId) q = q.eq('empresa_id', empresaId);
+
+      const { data, error } = await q;
 
       if (error) throw error;
       return data as FluxoNivel[];
+    },
+  });
+};
+
+export const useCriarFluxoNivel = (empresaId?: string) => {
+  const queryClient = useQueryClient();
+  const { toast } = useToast();
+
+  return useMutation({
+    mutationFn: async (
+      nivel: Pick<FluxoNivel, 'nome' | 'descricao' | 'valor_minimo' | 'aprovadores_obrigatorios'>
+    ) => {
+      if (!empresaId) throw new Error('Selecione uma empresa.');
+
+      const { data: existentes, error: erroExistentes } = await supabase
+        .from('fluxos_aprovacao_niveis')
+        .select('ordem')
+        .eq('empresa_id', empresaId)
+        .order('ordem', { ascending: false })
+        .limit(1);
+      if (erroExistentes) throw erroExistentes;
+
+      const proximaOrdem = (existentes?.[0]?.ordem ?? 0) + 1;
+
+      const { data, error } = await supabase
+        .from('fluxos_aprovacao_niveis')
+        .insert({ ...nivel, empresa_id: empresaId, ordem: proximaOrdem })
+        .select()
+        .single();
+
+      if (error) throw error;
+      return data;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['fluxos-aprovacao-niveis'] });
+      toast({ title: 'Etapa adicionada' });
+    },
+  });
+};
+
+export const useExcluirFluxoNivel = () => {
+  const queryClient = useQueryClient();
+  const { toast } = useToast();
+
+  return useMutation({
+    mutationFn: async (id: string) => {
+      const { error } = await supabase.from('fluxos_aprovacao_niveis').delete().eq('id', id);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['fluxos-aprovacao-niveis'] });
+      toast({ title: 'Etapa removida' });
     },
   });
 };
