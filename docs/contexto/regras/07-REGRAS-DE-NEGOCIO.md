@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0371eedf68` · branch `main` · 2026-11-30 10:44 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `254cbf0741` · branch `main` · 2026-11-30 10:58 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -690,9 +690,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_benchmarks_setoriais_updated_at | BEFORE UPDATE | `benchmarks_setoriais` | `update_updated_at_column` |  |
 | trg_invalidar_regime_cache | AFTER INSERT OR UPDATE OR DELETE | `apuracoes_tributarias` | `fn_invalidar_regime_cache` |  |
 | trg_verif_conf_updated_at | BEFORE UPDATE | `verificacoes_conformidade` | `update_updated_at_column` |  |
-| trg_audit_apuracoes_tributarias | AFTER INSERT OR UPDATE OR DELETE | `apuracoes_tributarias` | `fn_audit_tributario` |  |
-| trg_audit_regime_decision_cache | AFTER INSERT OR UPDATE OR DELETE | `regime_decision_cache` | `fn_audit_tributario` |  |
-| trg_audit_verificacoes_conformidade | AFTER INSERT OR UPDATE OR DELETE | `verificacoes_conformidade` | `fn_audit_tributario` |  |
 | trg_audit_relatorios_agendados | AFTER INSERT OR UPDATE OR DELETE | `relatorios_tributarios_agendados` | `fn_audit_tributario` |  |
 | trg_audit_fechamentos | AFTER INSERT OR UPDATE OR DELETE | `fechamentos_tributarios` | `fn_audit_tributario` |  |
 | trg_push_subs_updated_at | BEFORE UPDATE | `push_subscriptions` | `update_updated_at_column` |  |
@@ -923,6 +920,10 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_validate_saved_filter_subscription_rules | BEFORE INSERT OR UPDATE | `saved_filter_subscriptions` | `validate_saved_filter_subscription_rules` |  |
 | trg_revoke_orphan_subs_saved_filters | AFTER UPDATE OR DELETE | `saved_filters` | `fn_revoke_orphan_saved_filter_subscriptions` |  |
 | trg_revoke_orphan_subs_user_empresas | AFTER UPDATE OR DELETE | `user_empresas` | `fn_revoke_orphan_saved_filter_subscriptions` |  |
+| trg_audit_apuracoes_tributarias | AFTER INSERT OR UPDATE OR DELETE | `apuracoes_tributarias` | `fn_audit_tributario` |  |
+| trg_audit_regime_decision_cache | AFTER INSERT OR UPDATE OR DELETE | `regime_decision_cache` | `fn_audit_tributario` |  |
+| trg_audit_verificacoes_conformidade | AFTER INSERT OR UPDATE OR DELETE | `verificacoes_conformidade` | `fn_audit_tributario` |  |
+| … +1 linhas — lista completa em `context.json` | | | | |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 

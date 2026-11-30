@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1102,
+ "migrations": 1103,
  "seeds": [],
  "avisos": [
   "204 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -2189,6 +2189,13 @@
   },
   {
    "nome": "trg_audit_relatorios_agendados",
+   "quando": "after",
+   "evento": "insert or update or delete",
+   "tabela": "relatorios_tributarios_agendados",
+   "funcao": "fn_audit_tributario"
+  },
+  {
+   "nome": "trg_audit_relatorios_tributarios_agendados",
    "quando": "after",
    "evento": "insert or update or delete",
    "tabela": "relatorios_tributarios_agendados",
@@ -40210,6 +40217,7 @@
    ],
    "triggers": [
     "trg_audit_relatorios_agendados",
+    "trg_audit_relatorios_tributarios_agendados",
     "trg_rel_trib_agend_updated_at"
    ],
    "sem_rls": false,

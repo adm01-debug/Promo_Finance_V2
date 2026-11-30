@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: trilha de auditoria tributária automática nunca existia em produção (#622)",
    "fix: trigger de revogação de assinaturas órfãs de filtro salvo nunca existia em produção (#621)",
    "fix: trigger de validação de regras de assinatura de filtro nunca existia em produção (#620)",
    "fix: trigger de validação de preferências de anomalia nunca existia em produção (#619)",
-   "fix: webhook Asaas não dava baixa na conta a receber ao confirmar pagamento (#618)",
-   "fix: boleto Asaas nunca era salvo localmente — insert gravava status inválido (#617)"
+   "fix: webhook Asaas não dava baixa na conta a receber ao confirmar pagamento (#618)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
