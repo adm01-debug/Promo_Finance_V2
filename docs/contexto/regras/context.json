@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "02568d2fa19ab2506f0b9d63ede7c05096e99753",
+  "sha": "adf547bc9873352786063eb5bc3726aa2fa37793",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-11-30 22:25 UTC",
+  "generated_at": "2026-11-30 22:38 UTC",
   "files_total": 4212,
   "code_files": 3788,
-  "code_lines": 545356
+  "code_lines": 545369
  },
  "version": "1.3.2",
- "facts_hash": "be8a571329f48e82",
+ "facts_hash": "94ac45f218ad4014",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -71618,7 +71618,7 @@
   {
    "module": "src/components",
    "files": 1015,
-   "lines": 169251,
+   "lines": 169264,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -200493,7 +200493,7 @@
   },
   "src/components/layout/sidebar/SidebarNavGroups.tsx": {
    "path": "src/components/layout/sidebar/SidebarNavGroups.tsx",
-   "lines": 421,
+   "lines": 434,
    "exports": [
     "const SidebarNavGroups"
    ],
@@ -258661,10 +258661,19 @@
   }
  },
  "git": {
-  "sha": "02568d2fa19ab2506f0b9d63ede7c05096e99753",
+  "sha": "adf547bc9873352786063eb5bc3726aa2fa37793",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "adf547b",
+    "date": "2026-11-30",
+    "author": "adm01-debug",
+    "subject": "fix: menu lateral mostrava itens de admin pra qualquer papel (#638)",
+    "files": [
+     "src/components/layout/sidebar/SidebarNavGroups.tsx"
+    ]
+   },
    {
     "sha": "02568d2",
     "date": "2026-11-30",
@@ -259056,26 +259065,6 @@
      "supabase/functions/sso-validate-config/index.ts",
      "supabase/functions/whatsapp-ia-proativo/index.ts"
     ]
-   },
-   {
-    "sha": "050f46e",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "fix: escopo de empresa fail-closed em hooks de leitura (#597)",
-    "files": [
-     "src/components/admin/ResumosExecutivosTab.tsx",
-     "src/components/cobranca/FilaCobrancasPanel.tsx",
-     "src/components/cobranca/NegativacoesProtestosPanel.tsx",
-     "src/components/contratos/GestaoContratos.tsx",
-     "src/hooks/__tests__/useContratos.test.tsx",
-     "src/hooks/useContratos.ts",
-     "src/hooks/useIncentivosFiscais.ts",
-     "src/hooks/useNegativacoes.ts",
-     "src/hooks/useProtestos.ts",
-     "src/hooks/useReguaCobranca.ts",
-     "src/hooks/useResumosExecutivos.ts",
-     "src/hooks/useViews.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -259106,6 +259095,10 @@
    [
     "scripts/integrity/baseline/expected-crons.json",
     2
+   ],
+   [
+    "src/components/layout/sidebar/SidebarNavGroups.tsx",
+    1
    ],
    [
     "supabase/migrations/20261130160000_segregacao_aprovacao_pedidos_compra.sql",
@@ -259153,10 +259146,6 @@
    ],
    [
     "src/hooks/useBoletos.ts",
-    1
-   ],
-   [
-    "src/hooks/useBoletos.types.ts",
     1
    ]
   ]

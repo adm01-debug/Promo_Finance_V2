@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "02568d2fa19ab2506f0b9d63ede7c05096e99753",
+  "commit": "adf547bc9873352786063eb5bc3726aa2fa37793",
   "branch": "main",
-  "data_commit": "2026-11-30T19:24:47-03:00",
+  "data_commit": "2026-11-30T19:37:48-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "adf547b",
+    "data": "2026-11-30",
+    "assunto": "fix: menu lateral mostrava itens de admin pra qualquer papel (#638)"
+   },
    {
     "sha": "02568d2",
     "data": "2026-11-30",
@@ -126,11 +131,6 @@
     "sha": "90b563d",
     "data": "2026-11-29",
     "assunto": "infra: input reparar_versoes no prod-migrate para reconciliar o ledger de PROD (#601)"
-   },
-   {
-    "sha": "15d0123",
-    "data": "2026-11-28",
-    "assunto": "feat: cobre as 9 rotas do E-030 no E2E de RBAC (#598)"
    }
   ],
   "arquivos_mudados_7d": 580,
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "package.json",
-    "mudancas": 22
+    "mudancas": 21
    },
    {
     "arquivo": "bun.lock",
-    "mudancas": 21
+    "mudancas": 20
    },
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
@@ -301,18 +301,18 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 283
+    "commits": 284
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 17
+    "commits": 16
    }
   ]
  },
  "contagens": {
   "arquivos_total": 4173,
   "arquivos_codigo": 2607,
-  "linhas_codigo": 470153,
+  "linhas_codigo": 470166,
   "rotas": 131,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -640,7 +640,7 @@
   },
   "src/components": {
    "arquivos": 1015,
-   "linhas": 168236
+   "linhas": 168249
   },
   "src/config": {
    "arquivos": 2,

@@ -4499,6 +4499,7 @@
    "src/hooks/useRealtimeAlertas.ts",
    "src/hooks/useRealtimeAnomalias.ts",
    "src/hooks/useWhatsAppUnreadCount.ts",
+   "src/lib/navigation.ts",
    "src/lib/utils.ts"
   ],
   "src/components/layout/sidebar/sidebarFiscalNavGroup.ts": [
