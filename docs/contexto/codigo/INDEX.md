@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2845b3f817f2eecd905a1339bb737de0d0334cc5` (2026-11-30T10:19:11Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6731a65c5244b76449ed06fe35e82fa84d30b7ac` (2026-11-30T10:31:52Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2486), SQL (1174), Markdown (233), JavaScript (77), Python (46), JSON (45), Shell (29), YAML (26)
+- linguagens: TypeScript (2486), SQL (1175), Markdown (233), JavaScript (77), Python (46), JSON (45), Shell (29), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4167 |
+| arquivos_total | 4168 |
 | arquivos_codigo | 2607 |
 | linhas_codigo | 470146 |
 | rotas | 131 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 280 |
 | edge_functions | 114 |
 | tabelas | 321 |
-| migrations | 1100 |
+| migrations | 1101 |
 | cron_jobs | 30 |
 | testes | 563 |
 | workflows | 20 |
@@ -652,6 +652,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-30 `6731a65` fix: trigger de validação de regras de assinatura de filtro nunca existia em produção (#620)
 - 2026-11-30 `2845b3f` fix: trigger de validação de preferências de anomalia nunca existia em produção (#619)
 - 2026-11-30 `0a261e2` fix: webhook Asaas não dava baixa na conta a receber ao confirmar pagamento (#618)
 - 2026-11-30 `ef4bfc3` fix: boleto Asaas nunca era salvo localmente — insert gravava status inválido (#617)
@@ -666,7 +667,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-29 `cde1a7c` fix: baixa em lote de contas a pagar respeita a alçada de aprovação (#609)
 - 2026-11-29 `4a4ccc4` fix: remove autocadastro público da tela de login (#606)
 - 2026-11-29 `2b45156` fix: alinha limites e MIME dos buckets NF-e ao contrato do prod-migrate (#603)
-- 2026-11-29 `efb1196` chore: regera baselines de integridade apos as migrations de producao (#605)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

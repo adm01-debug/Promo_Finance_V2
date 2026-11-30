@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2845b3f817f2eecd905a1339bb737de0d0334cc5",
+  "sha": "6731a65c5244b76449ed06fe35e82fa84d30b7ac",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-11-30 10:19 UTC",
-  "files_total": 4206,
-  "code_files": 3782,
-  "code_lines": 544760
+  "generated_at": "2026-11-30 10:32 UTC",
+  "files_total": 4207,
+  "code_files": 3783,
+  "code_lines": 544796
  },
  "version": "1.3.2",
- "facts_hash": "850dfffe69edcf72",
+ "facts_hash": "8ad116c3e69b594e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -341,7 +341,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 1349,
-   ".sql": 1174,
+   ".sql": 1175,
    ".tsx": 1137,
    ".mjs": 68,
    ".py": 46,
@@ -38627,15 +38627,6 @@
     "src": "supabase/migrations/20260423122628_eff99f1b-06e6-4ebd-a091-c8ca96e5627a.sql"
    },
    {
-    "name": "trg_validate_saved_filter_subscription_rules",
-    "when": "BEFORE INSERT OR UPDATE",
-    "table": "saved_filter_subscriptions",
-    "function": "validate_saved_filter_subscription_rules",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20260423125524_a22acea3-3f44-4a31-81fd-818a7e36d6b4.sql"
-   },
-   {
     "name": "trg_revoke_orphan_subs_on_saved_filter",
     "when": "AFTER UPDATE OR DELETE",
     "table": "saved_filters",
@@ -40479,6 +40470,15 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261130040000_valida_preferencias_anomalia.sql"
+   },
+   {
+    "name": "trg_validate_saved_filter_subscription_rules",
+    "when": "BEFORE INSERT OR UPDATE",
+    "table": "saved_filter_subscriptions",
+    "function": "validate_saved_filter_subscription_rules",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261130041500_valida_saved_filter_subscription_rules.sql"
    }
   ],
   "functions": {
@@ -41047,14 +41047,14 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260423130838_10838681-f277-4fb6-aaf1-4bd7e3b7fbce.sql",
+    "src": "supabase/migrations/20261130041500_valida_saved_filter_subscription_rules.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "DECLARE sev TEXT; BEGIN IF NEW.severidades_criticas IS NOT NULL THEN FOREACH sev IN ARRAY NEW.severidades_criticas LOOP IF sev NOT IN ('baixa','media','alta','critica') THEN RAISE EXCEPTION 'Severidade invalida em severidades_criticas: %', sev; END IF; END LOOP; END IF; IF NEW.rate_limit_max IS NOT NULL AND (NEW.rate_limit_max < 1 OR NEW.rate_limit_max > 100) THEN RAISE EXCEPTION 'rate_limit_max deve estar entre 1 e 100'; END IF; IF NEW.rate_limit_window_min IS NOT NULL AND (NEW.rate_limit_window_min < 1 OR NEW.rate_limit_window_min > 1440) THEN RAISE EXCEPTION 'rate_limit_window_min deve estar entre 1 e 1440 minutos'; END IF; RETURN NEW; END;",
+    "body": "BEGIN IF NEW.rate_limit_max < 1 OR NEW.rate_limit_max > 100 THEN RAISE EXCEPTION 'rate_limit_max deve estar entre 1 e 100 (recebido: %)', NEW.rate_limit_max; END IF; IF NEW.rate_limit_window_min < 1 OR NEW.rate_limit_window_min > 1440 THEN RAISE EXCEPTION 'rate_limit_window_min deve estar entre 1 e 1440 (recebido: %)', NEW.rate_limit_window_min; END IF; IF NOT (NEW.severidades_criticas <@ ARRAY['baixa','media','alta','critica']::text[]) THEN RAISE EXCEPTION 'severidades_criticas contém valor inválido: %', NEW.severidades_criticas; END IF; RETURN NEW; END;",
     "raises": [
-     "Severidade invalida em severidades_criticas: %",
-     "rate_limit_max deve estar entre 1 e 100",
-     "rate_limit_window_min deve estar entre 1 e 1440 minutos"
+     "rate_limit_max deve estar entre 1 e 100 (recebido: %)",
+     "rate_limit_window_min deve estar entre 1 e 1440 (recebido: %)",
+     "severidades_criticas contém valor inválido: %"
     ],
     "tables": []
    },
@@ -52021,6 +52021,7 @@
    "supabase/migrations/20261130033000_isola_fornecedores_por_empresa.sql",
    "supabase/migrations/20261130034500_remove_policies_asaas_config_sem_role.sql",
    "supabase/migrations/20261130040000_valida_preferencias_anomalia.sql",
+   "supabase/migrations/20261130041500_valida_saved_filter_subscription_rules.sql",
    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
    "supabase/tests/sql/catalogos_tributarios.test.sql",
    "supabase/tests/sql/infra.test.sql",
@@ -60466,21 +60467,6 @@
     "src": "supabase/migrations/20260421115901_ddfe6f1a-4ea1-40b8-9fb4-07d923b4a604.sql"
    },
    {
-    "function": "validate_saved_filter_subscription_rules",
-    "msg": "Severidade invalida em severidades_criticas: %",
-    "src": "supabase/migrations/20260423130838_10838681-f277-4fb6-aaf1-4bd7e3b7fbce.sql"
-   },
-   {
-    "function": "validate_saved_filter_subscription_rules",
-    "msg": "rate_limit_max deve estar entre 1 e 100",
-    "src": "supabase/migrations/20260423130838_10838681-f277-4fb6-aaf1-4bd7e3b7fbce.sql"
-   },
-   {
-    "function": "validate_saved_filter_subscription_rules",
-    "msg": "rate_limit_window_min deve estar entre 1 e 1440 minutos",
-    "src": "supabase/migrations/20260423130838_10838681-f277-4fb6-aaf1-4bd7e3b7fbce.sql"
-   },
-   {
     "function": "validar_duplicidade_pagamento",
     "msg": "%",
     "src": "supabase/migrations/20260508195736_b880b70f-497f-491d-888a-57851d990304.sql"
@@ -61309,6 +61295,21 @@
     "function": "validate_user_anomalia_preferences",
     "msg": "toast_severidades_ativas contém valor inválido: %",
     "src": "supabase/migrations/20261130040000_valida_preferencias_anomalia.sql"
+   },
+   {
+    "function": "validate_saved_filter_subscription_rules",
+    "msg": "rate_limit_max deve estar entre 1 e 100 (recebido: %)",
+    "src": "supabase/migrations/20261130041500_valida_saved_filter_subscription_rules.sql"
+   },
+   {
+    "function": "validate_saved_filter_subscription_rules",
+    "msg": "rate_limit_window_min deve estar entre 1 e 1440 (recebido: %)",
+    "src": "supabase/migrations/20261130041500_valida_saved_filter_subscription_rules.sql"
+   },
+   {
+    "function": "validate_saved_filter_subscription_rules",
+    "msg": "severidades_criticas contém valor inválido: %",
+    "src": "supabase/migrations/20261130041500_valida_saved_filter_subscription_rules.sql"
    }
   ],
   "seed": [
@@ -72905,8 +72906,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1100,
-   "lines": 84908,
+   "files": 1101,
+   "lines": 84944,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -152650,15 +152651,6 @@
     "src": "supabase/migrations/20260423122628_eff99f1b-06e6-4ebd-a091-c8ca96e5627a.sql"
    },
    {
-    "name": "trg_validate_saved_filter_subscription_rules",
-    "when": "BEFORE INSERT OR UPDATE",
-    "table": "saved_filter_subscriptions",
-    "function": "validate_saved_filter_subscription_rules",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20260423125524_a22acea3-3f44-4a31-81fd-818a7e36d6b4.sql"
-   },
-   {
     "name": "trg_revoke_orphan_subs_on_saved_filter",
     "when": "AFTER UPDATE OR DELETE",
     "table": "saved_filters",
@@ -154502,6 +154494,15 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261130040000_valida_preferencias_anomalia.sql"
+   },
+   {
+    "name": "trg_validate_saved_filter_subscription_rules",
+    "when": "BEFORE INSERT OR UPDATE",
+    "table": "saved_filter_subscriptions",
+    "function": "validate_saved_filter_subscription_rules",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261130041500_valida_saved_filter_subscription_rules.sql"
    }
   ],
   "db_functions": {
@@ -155070,14 +155071,14 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260423130838_10838681-f277-4fb6-aaf1-4bd7e3b7fbce.sql",
+    "src": "supabase/migrations/20261130041500_valida_saved_filter_subscription_rules.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "DECLARE sev TEXT; BEGIN IF NEW.severidades_criticas IS NOT NULL THEN FOREACH sev IN ARRAY NEW.severidades_criticas LOOP IF sev NOT IN ('baixa','media','alta','critica') THEN RAISE EXCEPTION 'Severidade invalida em severidades_criticas: %', sev; END IF; END LOOP; END IF; IF NEW.rate_limit_max IS NOT NULL AND (NEW.rate_limit_max < 1 OR NEW.rate_limit_max > 100) THEN RAISE EXCEPTION 'rate_limit_max deve estar entre 1 e 100'; END IF; IF NEW.rate_limit_window_min IS NOT NULL AND (NEW.rate_limit_window_min < 1 OR NEW.rate_limit_window_min > 1440) THEN RAISE EXCEPTION 'rate_limit_window_min deve estar entre 1 e 1440 minutos'; END IF; RETURN NEW; END;",
+    "body": "BEGIN IF NEW.rate_limit_max < 1 OR NEW.rate_limit_max > 100 THEN RAISE EXCEPTION 'rate_limit_max deve estar entre 1 e 100 (recebido: %)', NEW.rate_limit_max; END IF; IF NEW.rate_limit_window_min < 1 OR NEW.rate_limit_window_min > 1440 THEN RAISE EXCEPTION 'rate_limit_window_min deve estar entre 1 e 1440 (recebido: %)', NEW.rate_limit_window_min; END IF; IF NOT (NEW.severidades_criticas <@ ARRAY['baixa','media','alta','critica']::text[]) THEN RAISE EXCEPTION 'severidades_criticas contém valor inválido: %', NEW.severidades_criticas; END IF; RETURN NEW; END;",
     "raises": [
-     "Severidade invalida em severidades_criticas: %",
-     "rate_limit_max deve estar entre 1 e 100",
-     "rate_limit_window_min deve estar entre 1 e 1440 minutos"
+     "rate_limit_max deve estar entre 1 e 100 (recebido: %)",
+     "rate_limit_window_min deve estar entre 1 e 1440 (recebido: %)",
+     "severidades_criticas contém valor inválido: %"
     ],
     "tables": []
    },
@@ -158850,21 +158851,6 @@
     "src": "supabase/migrations/20260421115901_ddfe6f1a-4ea1-40b8-9fb4-07d923b4a604.sql"
    },
    {
-    "function": "validate_saved_filter_subscription_rules",
-    "msg": "Severidade invalida em severidades_criticas: %",
-    "src": "supabase/migrations/20260423130838_10838681-f277-4fb6-aaf1-4bd7e3b7fbce.sql"
-   },
-   {
-    "function": "validate_saved_filter_subscription_rules",
-    "msg": "rate_limit_max deve estar entre 1 e 100",
-    "src": "supabase/migrations/20260423130838_10838681-f277-4fb6-aaf1-4bd7e3b7fbce.sql"
-   },
-   {
-    "function": "validate_saved_filter_subscription_rules",
-    "msg": "rate_limit_window_min deve estar entre 1 e 1440 minutos",
-    "src": "supabase/migrations/20260423130838_10838681-f277-4fb6-aaf1-4bd7e3b7fbce.sql"
-   },
-   {
     "function": "validar_duplicidade_pagamento",
     "msg": "%",
     "src": "supabase/migrations/20260508195736_b880b70f-497f-491d-888a-57851d990304.sql"
@@ -159693,6 +159679,21 @@
     "function": "validate_user_anomalia_preferences",
     "msg": "toast_severidades_ativas contém valor inválido: %",
     "src": "supabase/migrations/20261130040000_valida_preferencias_anomalia.sql"
+   },
+   {
+    "function": "validate_saved_filter_subscription_rules",
+    "msg": "rate_limit_max deve estar entre 1 e 100 (recebido: %)",
+    "src": "supabase/migrations/20261130041500_valida_saved_filter_subscription_rules.sql"
+   },
+   {
+    "function": "validate_saved_filter_subscription_rules",
+    "msg": "rate_limit_window_min deve estar entre 1 e 1440 (recebido: %)",
+    "src": "supabase/migrations/20261130041500_valida_saved_filter_subscription_rules.sql"
+   },
+   {
+    "function": "validate_saved_filter_subscription_rules",
+    "msg": "severidades_criticas contém valor inválido: %",
+    "src": "supabase/migrations/20261130041500_valida_saved_filter_subscription_rules.sql"
    }
   ],
   "db_generated": [
@@ -258177,6 +258178,10 @@
    "path": "supabase/migrations/20261130040000_valida_preferencias_anomalia.sql",
    "lines": 31
   },
+  "supabase/migrations/20261130041500_valida_saved_filter_subscription_rules.sql": {
+   "path": "supabase/migrations/20261130041500_valida_saved_filter_subscription_rules.sql",
+   "lines": 36
+  },
   "supabase/tests/test_harness.js": {
    "path": "supabase/tests/test_harness.js",
    "lines": 454,
@@ -258308,10 +258313,19 @@
   }
  },
  "git": {
-  "sha": "2845b3f817f2eecd905a1339bb737de0d0334cc5",
+  "sha": "6731a65c5244b76449ed06fe35e82fa84d30b7ac",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "6731a65",
+    "date": "2026-11-30",
+    "author": "adm01-debug",
+    "subject": "fix: trigger de validação de regras de assinatura de filtro nunca existia em produção (#620)",
+    "files": [
+     "supabase/migrations/20261130041500_valida_saved_filter_subscription_rules.sql"
+    ]
+   },
    {
     "sha": "2845b3f",
     "date": "2026-11-30",
@@ -258848,20 +258862,6 @@
      "supabase/functions/webhook-simulator/index.ts",
      "supabase/functions/whatsapp-ai-analyzer/index.ts"
     ]
-   },
-   {
-    "sha": "7f67977",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "fix: gate de rota espera o papel do usuário e aplica requiredRoles em admin/tesouraria (E-030/E-031) (#587)",
-    "files": [
-     "src/components/auth/ProtectedRoute.tsx",
-     "src/components/auth/__tests__/ProtectedRoute.papel.test.tsx",
-     "src/hooks/AuthProvider.tsx",
-     "src/hooks/useAuth.tsx",
-     "src/routes/adminRoutes.tsx",
-     "src/routes/financeiroRoutes.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -258902,14 +258902,6 @@
     2
    ],
    [
-    "src/components/auth/ProtectedRoute.tsx",
-    2
-   ],
-   [
-    "src/components/auth/__tests__/ProtectedRoute.papel.test.tsx",
-    2
-   ],
-   [
     "src/pages/BI.tsx",
     2
    ],
@@ -258934,15 +258926,23 @@
     2
    ],
    [
-    "src/routes/adminRoutes.tsx",
-    2
-   ],
-   [
-    "src/routes/financeiroRoutes.tsx",
-    2
+    "supabase/migrations/20261130041500_valida_saved_filter_subscription_rules.sql",
+    1
    ],
    [
     "supabase/migrations/20261130040000_valida_preferencias_anomalia.sql",
+    1
+   ],
+   [
+    "supabase/functions/asaas-webhook/index.ts",
+    1
+   ],
+   [
+    "src/hooks/useBoletos.ts",
+    1
+   ],
+   [
+    "src/hooks/useBoletos.types.ts",
     1
    ]
   ]
