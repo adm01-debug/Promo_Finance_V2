@@ -100,7 +100,7 @@ export default function Boletos() {
       icon: Clock,
       color: 'text-warning',
       bg: 'bg-warning/10',
-      filter: 'gerado',
+      filter: 'pendente',
     },
   ];
 
@@ -186,7 +186,7 @@ export default function Boletos() {
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="todos">Todos os Status</SelectItem>
-            <SelectItem value="gerado">Gerado</SelectItem>
+            <SelectItem value="pendente">Gerado</SelectItem>
             <SelectItem value="enviado">Enviado</SelectItem>
             <SelectItem value="pago">Pago</SelectItem>
             <SelectItem value="vencido">Vencido</SelectItem>
@@ -220,7 +220,7 @@ export default function Boletos() {
                     {filteredBoletos.map((boleto) => {
                       const status =
                         statusConfig[boleto.status as keyof typeof statusConfig] ??
-                        statusConfig.gerado;
+                        statusConfig.pendente;
                       const StatusIcon = status.icon;
 
                       return (
