@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "0f21f3b80473148cf828a91be720e235aa763963",
+  "sha": "40f48636a715c5c83d94c59244e8bb248edc1a0e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-11-30 23:07 UTC",
+  "generated_at": "2026-11-30 23:19 UTC",
   "files_total": 4212,
   "code_files": 3788,
   "code_lines": 545437
@@ -258717,10 +258717,20 @@
   }
  },
  "git": {
-  "sha": "0f21f3b80473148cf828a91be720e235aa763963",
+  "sha": "40f48636a715c5c83d94c59244e8bb248edc1a0e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "40f4863",
+    "date": "2026-11-30",
+    "author": "adm01-debug",
+    "subject": "fix: modo alto contraste não aplicava nada + remove host CSP não usado (#641)",
+    "files": [
+     "src/styles/high-contrast.css",
+     "vercel.json"
+    ]
+   },
    {
     "sha": "0f21f3b",
     "date": "2026-11-30",
@@ -259065,17 +259075,6 @@
     "files": [
      "supabase/functions/_shared/contract_matrix_test.ts"
     ]
-   },
-   {
-    "sha": "5d849cd",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "fix: anti-replay temporal nos webhooks (timestamp + nonce) e equals timing-safe (#599)",
-    "files": [
-     "supabase/functions/_shared/webhook-auth.ts",
-     "supabase/functions/_shared/webhook-auth_test.ts",
-     "supabase/migrations/20261129040000_e168_webhook_nonce.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -259106,6 +259105,14 @@
    [
     "scripts/integrity/baseline/expected-crons.json",
     2
+   ],
+   [
+    "src/styles/high-contrast.css",
+    1
+   ],
+   [
+    "vercel.json",
+    1
    ],
    [
     "src/lib/__tests__/brazilian-validators.test.ts",
@@ -259149,14 +259156,6 @@
    ],
    [
     "supabase/migrations/20261130160000_segregacao_aprovacao_pedidos_compra.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261130130000_retencao_5_anos_audit_logs_financeiro.sql",
-    1
-   ],
-   [
-    "docs/SECURITY_DEFINER_ATTESTATION.md",
     1
    ]
   ]
