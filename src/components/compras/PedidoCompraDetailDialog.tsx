@@ -15,6 +15,7 @@ import type { Tables } from '@/integrations/supabase/types';
 import { toast } from 'sonner';
 import { format, parseISO } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
+import { useAuth } from '@/hooks/useAuth';
 
 type PedidoCompraComItens = Tables<'pedidos_compra'> & {
   fornecedores: Pick<Tables<'fornecedores'>, 'nome_fantasia' | 'razao_social'> | null;
@@ -40,7 +41,9 @@ const STATUS_LABEL: Record<string, string> = {
 
 export function PedidoCompraDetailDialog({ pedido, onOpenChange }: PedidoCompraDetailDialogProps) {
   const queryClient = useQueryClient();
+  const { user } = useAuth();
   const [updating, setUpdating] = useState(false);
+  const ehProprioSolicitante = !!pedido && pedido.user_id === user?.id;
 
   async function atualizarStatus(novoStatus: string) {
     if (!pedido) return;
@@ -154,7 +157,12 @@ export function PedidoCompraDetailDialog({ pedido, onOpenChange }: PedidoCompraD
                   <Button
                     type="button"
                     className="bg-primary font-black"
-                    disabled={updating}
+                    disabled={updating || ehProprioSolicitante}
+                    title={
+                      ehProprioSolicitante
+                        ? 'Quem solicitou o pedido não pode aprovar o próprio pedido'
+                        : undefined
+                    }
                     onClick={() => atualizarStatus('aprovado')}
                   >
                     Aprovar
