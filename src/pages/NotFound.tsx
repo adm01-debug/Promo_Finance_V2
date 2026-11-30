@@ -11,7 +11,7 @@ const NotFound = () => {
   const { goBack } = useSmartBack('button');
 
   useEffect(() => {
-    logger.error('404 Error: User attempted to access non-existent route:', location.pathname);
+    logger.warn('404: rota não encontrada:', location.pathname);
   }, [location.pathname]);
 
   return (

@@ -5,7 +5,7 @@ import { Card, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { useContasReceber, useEmpresas, useClientes } from '@/hooks/useFinancialData';
-import { useVendedores } from '@/hooks/useInadimplenciaSegmentada';
+import { useVendedoresAtivos } from '@/hooks/useVendedores';
 import {
   format,
   subDays,
@@ -76,7 +76,7 @@ export default function DashboardReceber() {
   const contasReceber = contasReceberAgregado?.rows ?? [];
   const { data: empresas = [] } = useEmpresas();
   const { data: clientes = [] } = useClientes();
-  const { data: vendedores = [] } = useVendedores();
+  const { data: vendedores = [] } = useVendedoresAtivos();
 
   const ramosAtividade = useMemo(() => {
     return ([...new Set(clientes.map((c) => c.ramo_atividade).filter(Boolean))] as string[]).sort(
