@@ -82,43 +82,46 @@ export function RegrasConciliacaoPanel() {
     },
   });
 
-  const generatePreview = () => {
-    const mockExtrato = [
-      {
-        id: 'm1',
-        data: '2024-05-01',
-        descricao: 'PIX FORNECEDOR ABC SERVICOS',
-        valor: -1500.0,
-        tipo: 'debito',
-      },
-      {
-        id: 'm2',
-        data: '2024-05-02',
-        descricao: 'RECEBIMENTO CLIENTE XYZ LTDA',
-        valor: 4500.0,
-        tipo: 'credito',
-      },
-      {
-        id: 'm3',
-        data: '2024-05-03',
-        descricao: 'TARIFA BANCARIA MANUTENCAO',
-        valor: -45.9,
-        tipo: 'debito',
-      },
-    ];
+  const [loadingPreview, setLoadingPreview] = useState(false);
 
-    const preview = mockExtrato.map((item) => {
-      const match = regras?.find(
-        (r) =>
-          r.ativo &&
-          r.padrao_descricao &&
-          item.descricao.toUpperCase().includes(r.padrao_descricao.toUpperCase())
-      );
-      return { ...item, match };
-    });
+  const generatePreview = async () => {
+    setLoadingPreview(true);
+    try {
+      const { data, error } = await supabase
+        .from('transacoes_bancarias')
+        .select('id, data, descricao, valor, tipo, contas_bancarias(empresa_id)')
+        .order('data', { ascending: false })
+        .limit(50);
+      if (error) throw error;
 
-    setPreviewExtrato(preview);
-    setShowPreview(true);
+      const extratoDaEmpresa = (data ?? []).filter((item) => {
+        const cb = item.contas_bancarias as { empresa_id?: string } | null;
+        return !currentEmpresaId || cb?.empresa_id === currentEmpresaId;
+      });
+
+      if (extratoDaEmpresa.length === 0) {
+        toast.info('Nenhuma transação do extrato bancário encontrada para testar as regras.');
+        return;
+      }
+
+      const amostra = extratoDaEmpresa.slice(0, 5);
+      const preview = amostra.map((item) => {
+        const match = regras?.find(
+          (r) =>
+            r.ativo &&
+            r.padrao_descricao &&
+            item.descricao.toUpperCase().includes(r.padrao_descricao.toUpperCase())
+        );
+        return { ...item, match };
+      });
+
+      setPreviewExtrato(preview);
+      setShowPreview(true);
+    } catch {
+      toast.error('Não foi possível carregar o extrato real para o preview.');
+    } finally {
+      setLoadingPreview(false);
+    }
   };
 
   const filtered =
@@ -149,6 +152,7 @@ export function RegrasConciliacaoPanel() {
               size="sm"
               variant="ghost"
               onClick={generatePreview}
+              disabled={loadingPreview}
               className="gap-2 h-9 px-4 rounded-xl hover:bg-primary/10 text-primary font-bold"
             >
               <Eye className="h-4 w-4" /> Preview
