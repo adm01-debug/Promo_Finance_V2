@@ -1,11 +1,13 @@
 /**
  * Regressão: o cadastro de fornecedor precisa enviar `user_id`.
  *
- * A única policy de INSERT de public.fornecedores é `fornecedores_owner_insert`,
- * com `WITH CHECK ((SELECT auth.uid()) = user_id)`, e não há trigger nem DEFAULT
+ * Histórico: a policy de INSERT então vigente (`fornecedores_owner_insert`,
+ * substituída em 2026-11-30 por `fornecedores_tenant_manage`) exigia
+ * `WITH CHECK ((SELECT auth.uid()) = user_id)`, e não há trigger nem DEFAULT
  * que preencha a coluna. Sem o campo no payload, todo cadastro era rejeitado
  * pela RLS e caía no toast genérico — nenhum fornecedor foi criado entre
- * 2026-07-28 e a correção.
+ * 2026-07-28 e a correção. O formulário continua enviando `user_id`, mesmo
+ * não sendo mais exigido pela policy atual.
  *
  * `user_id` é opcional no tipo gerado em src/integrations/supabase/types.ts,
  * então nem type-check nem lint pegam a omissão: só este teste pega.
@@ -78,7 +80,7 @@ describe('FornecedorForm — cadastro', () => {
     );
   });
 
-  it('envia user_id no insert, sem o qual a policy fornecedores_owner_insert rejeita', async () => {
+  it('continua enviando user_id no insert', async () => {
     renderForm();
 
     fireEvent.change(screen.getByPlaceholderText('Razão social'), {
