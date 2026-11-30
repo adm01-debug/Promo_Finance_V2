@@ -166,7 +166,7 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 141,
+   "linhas": 143,
    "dominio": null,
    "hooks_locais": [
     "useSelectiveEmpresaInvalidation"
@@ -2230,7 +2230,7 @@
     "ProtectedRoute"
    ],
    "export_default": null,
-   "linhas": 141,
+   "linhas": 146,
    "dominio": "components/auth",
    "hooks_locais": [
     "useAuth",
@@ -14350,9 +14350,11 @@
     "NotFound"
    ],
    "export_default": "NotFound",
-   "linhas": 83,
+   "linhas": 85,
    "dominio": "pages",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useSmartBack"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,

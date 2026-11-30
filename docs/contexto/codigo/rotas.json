@@ -339,17 +339,31 @@
    "definida_em": "src/App.tsx",
    "redireciona": null,
    "hooks": [
+    "useAuth",
+    "useCallback",
+    "useContext",
     "useEffect",
-    "useLocation"
+    "useLocation",
+    "useNavigate",
+    "useSmartBack",
+    "useSyncExternalStore"
    ],
-   "hooks_locais": [],
-   "tabelas": [],
+   "hooks_locais": [
+    "useAuth",
+    "useSmartBack"
+   ],
+   "tabelas": [
+    "frontend_error_logs",
+    "frontend_performance_logs"
+   ],
    "rpcs": [],
    "edges": [],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 4
+   "papeis": [
+    "dialog"
+   ],
+   "arquivos_puxados": 14
   },
   {
    "protegida": true,

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `40f48636a715c5c83d94c59244e8bb248edc1a0e` (2026-11-30T20:19:05-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a9344698dd9c8fc5ad3fd061ea47cb20db3e87fe` (2026-11-30T20:42:23-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 4173 |
 | arquivos_codigo | 2607 |
-| linhas_codigo | 470234 |
+| linhas_codigo | 470245 |
 | rotas | 131 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -121,7 +121,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | lib/sefaz-simulator | 0 | 0 | 6 | 0 | 0 | 0 |
 | lib/transaction-matcher | 0 | 0 | 6 | 0 | 0 | 0 |
 | lib/tributario | 0 | 0 | 126 | 0 | 0 | 14 |
-| pages | 58 | 64 | 109 | 357 | 44 | 174 |
+| pages | 58 | 64 | 109 | 358 | 44 | 174 |
 | pages/admin | 4 | 15 | 24 | 99 | 13 | 56 |
 | pages/auth | 0 | 1 | 2 | 3 | 1 | 2 |
 | pages/bloqueios-duplicidade | 0 | 0 | 7 | 1 | 0 | 4 |
@@ -477,8 +477,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. Neste repo NÃO execute `graphify update .` (proibido por AGENTS.md, seção Graphify). O fluxo autorizado é o piloto: `npm run graphify:pilot`, ou `npm run graphify:analyze -- --profile NOME` (revise antes com `npm run graphify:inventory -- --profile NOME`). Resultados privados em graphify-out/piloto-*/; consulte apenas grafo cuja evidencia.json tenha piloto validado e hashes compatíveis com os arquivos atuais.
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- package.json (21)
-- bun.lock (20)
+- package.json (20)
+- bun.lock (19)
 - scripts/integrity/baseline/schema-counts.json (17)
 - scripts/integrity/baseline/expected-policies.json (13)
 - src/integrations/supabase/types.ts (10)
@@ -491,7 +491,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - env.manifest.json (6)
 - scripts/automation.config.json (6)
 - scripts/integrity/baseline/expected-crons.json (6)
-- src/hooks/useAprovacoes.ts (6)
+- src/App.tsx (6)
 
 ## Workflows
 - `actionlint.yml` — Workflow Linter (actionlint + zizmor) (pull_request, push, workflow_dispatch)
@@ -652,6 +652,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-30 `a934469` fix: 4 problemas de navegação da auditoria UX 2026-11-22 (#642)
 - 2026-11-30 `40f4863` fix: modo alto contraste não aplicava nada + remove host CSP não usado (#641)
 - 2026-11-30 `0f21f3b` fix: CNPJ alfanumérico (Receita Federal) rejeitado por validadores e máscaras (#640)
 - 2026-11-30 `f7926ee` fix: vencimento de boleto some após reinício do fator FEBRABAN (#639)
@@ -666,7 +667,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-30 `2845b3f` fix: trigger de validação de preferências de anomalia nunca existia em produção (#619)
 - 2026-11-30 `0a261e2` fix: webhook Asaas não dava baixa na conta a receber ao confirmar pagamento (#618)
 - 2026-11-30 `ef4bfc3` fix: boleto Asaas nunca era salvo localmente — insert gravava status inválido (#617)
-- 2026-11-30 `d5bac39` fix: isola fornecedores por empresa + workflow multi-etapa de aprovação funcional (#616)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

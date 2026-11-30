@@ -9380,6 +9380,7 @@
   ],
   "src/pages/NotFound.tsx": [
    "src/components/ui/button.tsx",
+   "src/hooks/useSmartBack.ts",
    "src/lib/logger.ts"
   ],
   "src/pages/NotasFiscais.tsx": [

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "40f48636a715c5c83d94c59244e8bb248edc1a0e",
+  "sha": "a9344698dd9c8fc5ad3fd061ea47cb20db3e87fe",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-11-30 23:19 UTC",
+  "generated_at": "2026-11-30 23:43 UTC",
   "files_total": 4212,
   "code_files": 3788,
-  "code_lines": 545437
+  "code_lines": 545448
  },
  "version": "1.3.2",
- "facts_hash": "6854cf802c17906e",
+ "facts_hash": "995a64099d4b6bb7",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -62236,10 +62236,13 @@
     "path": "*",
     "file": "src/pages/NotFound.tsx",
     "component": "NotFound",
-    "tables_transitive": [],
+    "tables_transitive": [
+     "frontend_error_logs",
+     "frontend_performance_logs"
+    ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 4
+    "deps_count": 13
    },
    {
     "path": "/, /dashboard",
@@ -71231,7 +71234,7 @@
   {
    "module": "e2e",
    "files": 35,
-   "lines": 3777,
+   "lines": 3779,
    "tables": [],
    "exports": [
     "fixtures.ts: test, DashboardPage, ContasPagarPage, ClientesPage, FornecedoresPage, ConciliacaoPage",
@@ -71561,7 +71564,7 @@
   {
    "module": "src",
    "files": 4,
-   "lines": 307,
+   "lines": 309,
    "tables": [],
    "exports": [
     "App.tsx: App",
@@ -71618,7 +71621,7 @@
   {
    "module": "src/components",
    "files": 1015,
-   "lines": 169264,
+   "lines": 169269,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -72443,7 +72446,7 @@
   {
    "module": "src/pages",
    "files": 269,
-   "lines": 46813,
+   "lines": 46815,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -183199,7 +183202,7 @@
   },
   "e2e/auth/login.e2e.ts": {
    "path": "e2e/auth/login.e2e.ts",
-   "lines": 150,
+   "lines": 152,
    "env": [
     "E2E_USER_EMAIL",
     "E2E_USER_PASSWORD"
@@ -183209,7 +183212,7 @@
    ],
    "temporal": [
     "await expect(page).not.toHaveURL(/\\/auth(?:\\?|$)/, { timeout: 20_000 });",
-    "await expect(page).toHaveURL(/\\/auth$/, { timeout: 10_000 });"
+    "await expect(page).toHaveURL(/\\/auth\\?redirect=/, { timeout: 10_000 });"
    ]
   },
   "e2e/auth/logout-real.e2e.ts": {
@@ -187800,7 +187803,7 @@
   },
   "src/App.tsx": {
    "path": "src/App.tsx",
-   "lines": 142,
+   "lines": 144,
    "exports": [
     "default App"
    ],
@@ -190902,7 +190905,7 @@
   },
   "src/components/auth/ProtectedRoute.tsx": {
    "path": "src/components/auth/ProtectedRoute.tsx",
-   "lines": 142,
+   "lines": 147,
    "exports": [
     "function ProtectedRoute"
    ]
@@ -235173,7 +235176,7 @@
   },
   "src/pages/NotFound.tsx": {
    "path": "src/pages/NotFound.tsx",
-   "lines": 84,
+   "lines": 86,
    "exports": [
     "default NotFound"
    ],
@@ -258717,10 +258720,23 @@
   }
  },
  "git": {
-  "sha": "40f48636a715c5c83d94c59244e8bb248edc1a0e",
+  "sha": "a9344698dd9c8fc5ad3fd061ea47cb20db3e87fe",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "a934469",
+    "date": "2026-11-30",
+    "author": "adm01-debug",
+    "subject": "fix: 4 problemas de navegação da auditoria UX 2026-11-22 (#642)",
+    "files": [
+     "e2e/auth/login.e2e.ts",
+     "e2e/error-states.e2e.ts",
+     "src/App.tsx",
+     "src/components/auth/ProtectedRoute.tsx",
+     "src/pages/NotFound.tsx"
+    ]
+   },
    {
     "sha": "40f4863",
     "date": "2026-11-30",
@@ -259066,15 +259082,6 @@
     "files": [
      "e2e/auth/admin-rbac.e2e.ts"
     ]
-   },
-   {
-    "sha": "c96f016",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "feat: matriz de contrato E-165 gerada por biseccao sobre os schemas (#600)",
-    "files": [
-     "supabase/functions/_shared/contract_matrix_test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -259085,6 +259092,10 @@
    [
     "scripts/integrity/baseline/expected-policies.json",
     5
+   ],
+   [
+    "e2e/auth/login.e2e.ts",
+    2
    ],
    [
     "src/components/compras/PedidoCompraDetailDialog.tsx",
@@ -259105,6 +259116,22 @@
    [
     "scripts/integrity/baseline/expected-crons.json",
     2
+   ],
+   [
+    "e2e/error-states.e2e.ts",
+    1
+   ],
+   [
+    "src/App.tsx",
+    1
+   ],
+   [
+    "src/components/auth/ProtectedRoute.tsx",
+    1
+   ],
+   [
+    "src/pages/NotFound.tsx",
+    1
    ],
    [
     "src/styles/high-contrast.css",
@@ -259136,26 +259163,6 @@
    ],
    [
     "src/lib/formatters.ts",
-    1
-   ],
-   [
-    "src/lib/masks.ts",
-    1
-   ],
-   [
-    "src/lib/__tests__/barcode-parser.test.ts",
-    1
-   ],
-   [
-    "src/lib/barcode-parser.ts",
-    1
-   ],
-   [
-    "src/components/layout/sidebar/SidebarNavGroups.tsx",
-    1
-   ],
-   [
-    "supabase/migrations/20261130160000_segregacao_aprovacao_pedidos_compra.sql",
     1
    ]
   ]

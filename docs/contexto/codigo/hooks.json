@@ -6461,12 +6461,13 @@
     "useSyncExternalStore"
    ],
    "canais_realtime": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "usado_por_arquivos": [
     "src/components/auth/ProtectedRoute.tsx",
     "src/components/navigation/BackButton.tsx",
     "src/hooks/useKeyboardNavigation.ts",
-    "src/hooks/useSwipeBack.ts"
+    "src/hooks/useSwipeBack.ts",
+    "src/pages/NotFound.tsx"
    ],
    "coberto_por_testes": 0
   },
