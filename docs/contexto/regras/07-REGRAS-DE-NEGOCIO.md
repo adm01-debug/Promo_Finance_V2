@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4ba6c6a7ae` · branch `main` · 2026-11-30 02:53 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `05220a8ad4` · branch `main` · 2026-11-30 03:28 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `solicitacoes_lgpd` | lgpd_owner_insert | INSERT | authenticated | permissive |  | `((user_id = ( SELECT auth.uid() AS uid)) AND ((empresa_id IS NULL) OR public.empresa_acessivel(empresa_id)))` |
 | `solicitacoes_lgpd` | lgpd_scoped_select | SELECT | authenticated | permissive | `((user_id = ( SELECT auth.uid() AS uid)) OR (public.has_role(( SELECT auth.uid() AS uid), 'admin'::public.app_role) AND (empresa_id IS NOT NULL) AND public.empresa_membro_ativo(empresa_id)))` |  |
 | `solicitacoes_lgpd` | lgpd_scoped_update | UPDATE | authenticated | permissive | `(public.has_role(( SELECT auth.uid() AS uid), 'admin'::public.app_role) AND (empresa_id IS NOT NULL) AND public.empresa_membro_ativo(empresa_id))` | `(public.has_role(( SELECT auth.uid() AS uid), 'admin'::public.app_role) AND (empresa_id IS NOT NULL) AND public.empresa_membro_ativo(empresa_id))` |
-| … +532 linhas — lista completa em `context.json` | | | | | | |
+| … +536 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -5273,7 +5273,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Conta de débito e crédito devem ser diferentes | `src/components/contabilidade/contabilizacao-automatica/useContabilizacaoMutations.ts` |
 | Contas de débito e crédito devem ser diferentes | `src/components/contabilidade/contabilizacao-automatica/useContabilizacaoMutations.ts` |
 | Falha na simulação:  | `src/components/contabilidade/contabilizacao-automatica/useContabilizacaoMutations.ts` |
-| … +834 linhas — lista completa em `context.json` | |
+| … +833 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5964,7 +5964,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | * { "<tabela>": <linhas removidas> } — apenas chaves numéricas do resultado. */ | `src/components/admin/telemetry/RetentionHistoryPanel.tsx` |
 | o que foi purgado por tabela — antes essa informação existia apenas dentro de | `src/components/admin/telemetry/RetentionHistoryPanel.tsx` |
 | Ajuste para prazo desde emissão | `src/components/analytics/BenchmarkingSetorial.tsx` |
-| isso a guarda de gravação bloquearia qualquer correção de limite ou | `src/components/aprovacoes/ConfiguracaoAprovacaoCard.tsx` |
 | andam juntas (senao o limite salvo nao faz efeito) e as faixas de outro | `src/components/aprovacoes/ConfiguracaoAprovacaoCard.tsx` |
 | Valor Mínimo */} | `src/components/aprovacoes/ConfiguracaoAprovacaoCard.tsx` |
 | DIALOG: Estorno de Cobrança ASAAS | `src/components/asaas/EstornoDialog.tsx` |
@@ -6231,4 +6230,5 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | * O PostgREST corta a resposta no seu limite de linhas e nao sinaliza o corte, | `src/lib/paginar-postgrest.ts` |
 | * Y-coordinate (mm) onde o conteúdo da página deve começar, | `src/lib/pdf-layout.ts` |
 | Deve ser chamado APÓS todo o conteúdo ter sido escrito. | `src/lib/pdf-layout.ts` |
-| … +593 linhas — lista completa em `context.json` | |
+| validação contábil seja integralmente testável em unidade. | `src/lib/plano-contas-csv-importer.ts` |
+| … +592 linhas — lista completa em `context.json` | |

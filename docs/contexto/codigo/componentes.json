@@ -1547,7 +1547,7 @@
     "ConfiguracaoAprovacaoCard"
    ],
    "export_default": null,
-   "linhas": 309,
+   "linhas": 296,
    "dominio": "components/aprovacoes",
    "hooks_locais": [
     "useAuth",

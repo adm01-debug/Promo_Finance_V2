@@ -957,7 +957,7 @@
   {
    "arquivo": "scripts/migrate-cron-jobs.sql",
    "descricao": null,
-   "linhas": 419,
+   "linhas": 412,
    "env": [],
    "npm_scripts": [],
    "workflows": [],

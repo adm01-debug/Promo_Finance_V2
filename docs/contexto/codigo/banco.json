@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1095,
+ "migrations": 1097,
  "seeds": [],
  "avisos": [
   "204 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -45382,6 +45382,30 @@
      "comando": "insert",
      "para": "authenticated",
      "tipo": "restrictive"
+    },
+    {
+     "nome": "comprovantes_delete_auth",
+     "comando": "delete",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "comprovantes_insert_auth",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "comprovantes_select_auth",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "comprovantes_update_auth",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
     },
     {
      "nome": "nfe_cert_service_all",
