@@ -360,6 +360,8 @@ export const SidebarNavGroups = ({ collapsed }: SidebarNavGroupsProps) => {
             ) : (
               <button
                 onClick={() => toggleGroup(group.id)}
+                aria-expanded={isOpen}
+                aria-controls={`sidebar-group-${group.id}`}
                 className={cn(
                   'w-full flex items-center justify-between px-2 py-1.5 text-[10px] font-semibold uppercase tracking-wider transition-colors group mt-2 first:mt-0',
                   hasActive ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'
@@ -392,6 +394,7 @@ export const SidebarNavGroups = ({ collapsed }: SidebarNavGroupsProps) => {
               <AnimatePresence initial={false}>
                 {isOpen && (
                   <motion.div
+                    id={`sidebar-group-${group.id}`}
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: 'auto', opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}

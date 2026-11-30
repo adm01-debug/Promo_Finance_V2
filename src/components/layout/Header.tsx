@@ -103,6 +103,7 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(({ sidebarCollapsed }
   return (
     <header
       ref={ref}
+      aria-label="Cabeçalho"
       className={cn(
         'fixed top-0 right-0 z-30 h-16 border-b border-border transition-all duration-200 glass-effect bg-background/60 backdrop-blur-xl',
         sidebarCollapsed ? 'left-[80px]' : 'left-[280px]'
