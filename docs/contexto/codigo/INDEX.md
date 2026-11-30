@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `11f245384ee168323881d5b09d580166996286a8` (2026-11-29T22:07:30-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f8e79772c2ee84025a30de296696ca155ab7baa9` (2026-11-29T22:07:33-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2496), SQL (1166), Markdown (233), JavaScript (77), Python (46), JSON (45), Shell (29), YAML (26)
+- linguagens: TypeScript (2496), SQL (1168), Markdown (233), JavaScript (77), Python (46), JSON (45), Shell (29), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4169 |
+| arquivos_total | 4171 |
 | arquivos_codigo | 2617 |
 | linhas_codigo | 472032 |
 | rotas | 131 |
@@ -46,9 +46,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 280 |
 | edge_functions | 114 |
 | tabelas | 321 |
-| migrations | 1093 |
+| migrations | 1094 |
 | cron_jobs | 30 |
-| testes | 562 |
+| testes | 563 |
 | workflows | 20 |
 | scripts | 117 |
 | docs_md | 233 |
@@ -477,8 +477,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. Neste repo NÃO execute `graphify update .` (proibido por AGENTS.md, seção Graphify). O fluxo autorizado é o piloto: `npm run graphify:pilot`, ou `npm run graphify:analyze -- --profile NOME` (revise antes com `npm run graphify:inventory -- --profile NOME`). Resultados privados em graphify-out/piloto-*/; consulte apenas grafo cuja evidencia.json tenha piloto validado e hashes compatíveis com os arquivos atuais.
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- package.json (24)
-- bun.lock (22)
+- package.json (23)
+- bun.lock (21)
 - scripts/integrity/baseline/schema-counts.json (11)
 - src/integrations/supabase/types.ts (10)
 - .github/workflows/ci.yml (9)
@@ -652,6 +652,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-29 `f8e7977` fix: alçada de aprovação de pagamento garantida no banco (contas_pagar) (#610)
 - 2026-11-29 `11f2453` infra: admin-ops checa e aplica disable_signup no Auth do projeto (#607)
 - 2026-11-29 `cde1a7c` fix: baixa em lote de contas a pagar respeita a alçada de aprovação (#609)
 - 2026-11-29 `4a4ccc4` fix: remove autocadastro público da tela de login (#606)
@@ -666,7 +667,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-28 `0ec48d2` feat: modulo unico de erro HTTP das edge functions (E-154) (#594)
 - 2026-11-28 `050f46e` fix: escopo de empresa fail-closed em hooks de leitura (#597)
 - 2026-11-28 `02afbdb` fix: retry não repete RLS/4xx e refetch ao remontar respeita o staleTime (E-042/E-043) (#593)
-- 2026-11-28 `7729a77` fix: remove teto silencioso de 20.000 linhas dos KPIs de contas a pagar/receber (#595)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

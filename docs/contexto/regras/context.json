@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "11f245384ee168323881d5b09d580166996286a8",
+  "sha": "f8e79772c2ee84025a30de296696ca155ab7baa9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-11-30 01:13 UTC",
-  "files_total": 4208,
-  "code_files": 3784,
-  "code_lines": 545944
+  "generated_at": "2026-11-30 01:14 UTC",
+  "files_total": 4210,
+  "code_files": 3786,
+  "code_lines": 546464
  },
  "version": "1.3.2",
- "facts_hash": "d68abd87e9e43714",
+ "facts_hash": "68a2b3142cfa3a0d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -341,7 +341,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 1350,
-   ".sql": 1166,
+   ".sql": 1168,
    ".tsx": 1146,
    ".mjs": 68,
    ".py": 46,
@@ -40470,6 +40470,15 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261126193000_analises_credito.sql"
+   },
+   {
+    "name": "trg_contas_pagar_alcada_aprovacao",
+    "when": "BEFORE UPDATE OF STATUS, VALOR_PAGO, APROVADO_POR",
+    "table": "contas_pagar",
+    "function": "contas_pagar_alcada_aprovacao",
+    "condition": "OLD.status IS DISTINCT FROM NEW.status OR OLD.valor_pago IS DISTINCT FROM NEW.valor_pago OR OLD.aprovado_por IS DISTINCT FROM NEW.aprovado_por",
+    "each": "row",
+    "src": "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql"
    }
   ],
   "functions": {
@@ -43935,7 +43944,7 @@
     "args": "p_solicitacao_id uuid",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261120235900_quorum_aprovacao_assinaturas.sql",
+    "src": "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql",
     "security_definer": false,
     "search_path": true,
     "body": "DECLARE v_uid uuid := auth.uid(); v_conta_pagar_id uuid; v_empresa_id uuid; v_fornecedor text; v_linhas integer; v_assinaturas integer; v_quorum integer; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'not_authenticated' USING ERRCODE = '42501'; END IF; SELECT s.conta_pagar_id, cp.empresa_id INTO v_conta_pagar_id, v_empresa_id FROM public.solicitacoes_aprovacao s LEFT JOIN public.contas_pagar cp ON cp.id = s.conta_pagar_id WHERE s.id = p_solicitacao_id AND s.status = 'pendente' FOR UPDATE OF s; IF NOT FOUND THEN RAISE EXCEPTION 'solicitacao_nao_pendente' USING ERRCODE = 'P0002'; END IF; IF v_conta_pagar_id IS NULL THEN RAISE EXCEPTION 'solicitacao_sem_conta_pagar' USING ERRCODE = '22023'; END I …",
@@ -44406,6 +44415,53 @@
     "security_definer": false,
     "search_path": true,
     "body": "BEGIN NEW.updated_at := now(); RETURN NEW; END;",
+    "raises": [],
+    "tables": []
+   },
+   "contas_pagar_alcada_aprovacao": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_pagamento boolean; v_limite numeric; v_quorum integer; v_solicitacao_id uuid; v_solicitacao_status text; v_assinaturas integer; BEGIN IF v_uid IS NULL THEN RETURN NEW; END IF; IF NEW.aprovado_por IS DISTINCT FROM OLD.aprovado_por AND NOT ( current_setting('app.aprovacao_rpc', true) IS NOT DISTINCT FROM 'on' AND NEW.aprovado_por IS NOT DISTINCT FROM v_uid ) THEN RAISE EXCEPTION 'aprovado_por só pode ser gravado pela aprovação formal do pagamento' USING ERRCODE = '42501', HINT = 'Use a solicitação de aprovação (aprovar_solicitacao_pagamento).'; END IF; v_pagamento := (NEW.status = 'pago' AND OLD.status IS DISTINCT FROM 'pago') OR (NEW.status = 'parcial' AND …",
+    "raises": [
+     "aprovado_por só pode ser gravado pela aprovação formal do pagamento",
+     "Pagamento acima da alçada exige aprovação"
+    ],
+    "tables": [
+     "OLD",
+     "aprovacao_assinaturas",
+     "configuracoes_aprovacao",
+     "solicitacoes_aprovacao",
+     "v_assinaturas",
+     "v_limite",
+     "v_solicitacao_id",
+     "v_uid"
+    ]
+   },
+   "como_usuario": {
+    "args": "",
+    "returns": "void",
+    "lang": "sql",
+    "src": "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT set_config('request.jwt.claim.sub', (SELECT u1::text FROM _fx), true), set_config('request.jwt.claims', json_build_object('sub', (SELECT u1 FROM _fx), 'role', 'authenticated')::text, true);",
+    "raises": [],
+    "tables": [
+     "_fx"
+    ]
+   },
+   "como_servico": {
+    "args": "",
+    "returns": "void",
+    "lang": "sql",
+    "src": "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claims', '{\"role\":\"service_role\"}', true);",
     "raises": [],
     "tables": []
    },
@@ -51964,6 +52020,8 @@
    "supabase/migrations/20261126200000_analises_credito_limite_aplicado.sql",
    "supabase/migrations/20261129040000_e168_webhook_nonce.sql",
    "supabase/migrations/20261129050000_alinha_buckets_nfe_storage.sql",
+   "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql",
+   "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
    "supabase/tests/sql/catalogos_tributarios.test.sql",
    "supabase/tests/sql/infra.test.sql",
    "supabase/tests/sql/integrity_cycle.test.sql",
@@ -60365,6 +60423,30 @@
     "objkind": "table",
     "roles": "service_role",
     "src": "supabase/migrations/20261129040000_e168_webhook_nonce.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.contas_pagar_alcada_aprovacao",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "aprovar_solicitacao_pagamento",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "aprovar_solicitacao_pagamento",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql"
    }
   ],
   "raises": [
@@ -61039,31 +61121,6 @@
     "src": "supabase/migrations/20261118002000_rate_limit_check_atomico.sql"
    },
    {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "not_authenticated",
-    "src": "supabase/migrations/20261120235900_quorum_aprovacao_assinaturas.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "solicitacao_nao_pendente",
-    "src": "supabase/migrations/20261120235900_quorum_aprovacao_assinaturas.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "solicitacao_sem_conta_pagar",
-    "src": "supabase/migrations/20261120235900_quorum_aprovacao_assinaturas.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "conta_pagar_inacessivel",
-    "src": "supabase/migrations/20261120235900_quorum_aprovacao_assinaturas.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "solicitacao_inacessivel",
-    "src": "supabase/migrations/20261120235900_quorum_aprovacao_assinaturas.sql"
-   },
-   {
     "function": "check_catalogos_tributarios_invariants",
     "msg": "acesso negado: requer papel admin",
     "src": "supabase/migrations/20261121103000_alinhar_ddl_catalogos.sql"
@@ -61217,6 +61274,41 @@
     "function": "registrar_nfe_com_creditos",
     "msg": "itens_nao_gravados: % de % linhas",
     "src": "supabase/migrations/20261124095500_rpc_registrar_nfe_grava_itens.sql"
+   },
+   {
+    "function": "contas_pagar_alcada_aprovacao",
+    "msg": "aprovado_por só pode ser gravado pela aprovação formal do pagamento",
+    "src": "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql"
+   },
+   {
+    "function": "contas_pagar_alcada_aprovacao",
+    "msg": "Pagamento acima da alçada exige aprovação",
+    "src": "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "not_authenticated",
+    "src": "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "solicitacao_nao_pendente",
+    "src": "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "solicitacao_sem_conta_pagar",
+    "src": "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "conta_pagar_inacessivel",
+    "src": "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "solicitacao_inacessivel",
+    "src": "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql"
    }
   ],
   "seed": [
@@ -72793,8 +72885,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1093,
-   "lines": 84413,
+   "files": 1094,
+   "lines": 84709,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -72887,8 +72979,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 9,
-   "lines": 3544,
+   "files": 10,
+   "lines": 3768,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -72902,6 +72994,7 @@
    "file_list": [
     "supabase/tests/test_harness.js",
     "supabase/tests/test_harness_v2.js",
+    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
     "supabase/tests/sql/catalogos_tributarios.test.sql",
     "supabase/tests/sql/infra.test.sql",
     "supabase/tests/sql/integrity_cycle.test.sql",
@@ -89291,6 +89384,14 @@
    {
     "file": "supabase/migrations/20261117195500_restaura_cnpja_rate_limit.sql",
     "text": "a tabela tem RLS com policy apenas de SELECT — não há policy de INSERT,"
+   },
+   {
+    "file": "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql",
+    "text": "limite = valor_minimo_aprovacao da MENOR faixa ativa da empresa"
+   },
+   {
+    "file": "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql",
+    "text": "precisa de aprovação quando valor >= limite (usa o maior entre o valor"
    }
   ],
   "db_constraints": [
@@ -154257,6 +154358,15 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261126193000_analises_credito.sql"
+   },
+   {
+    "name": "trg_contas_pagar_alcada_aprovacao",
+    "when": "BEFORE UPDATE OF STATUS, VALOR_PAGO, APROVADO_POR",
+    "table": "contas_pagar",
+    "function": "contas_pagar_alcada_aprovacao",
+    "condition": "OLD.status IS DISTINCT FROM NEW.status OR OLD.valor_pago IS DISTINCT FROM NEW.valor_pago OR OLD.aprovado_por IS DISTINCT FROM NEW.aprovado_por",
+    "each": "row",
+    "src": "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql"
    }
   ],
   "db_functions": {
@@ -157722,7 +157832,7 @@
     "args": "p_solicitacao_id uuid",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261120235900_quorum_aprovacao_assinaturas.sql",
+    "src": "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql",
     "security_definer": false,
     "search_path": true,
     "body": "DECLARE v_uid uuid := auth.uid(); v_conta_pagar_id uuid; v_empresa_id uuid; v_fornecedor text; v_linhas integer; v_assinaturas integer; v_quorum integer; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'not_authenticated' USING ERRCODE = '42501'; END IF; SELECT s.conta_pagar_id, cp.empresa_id INTO v_conta_pagar_id, v_empresa_id FROM public.solicitacoes_aprovacao s LEFT JOIN public.contas_pagar cp ON cp.id = s.conta_pagar_id WHERE s.id = p_solicitacao_id AND s.status = 'pendente' FOR UPDATE OF s; IF NOT FOUND THEN RAISE EXCEPTION 'solicitacao_nao_pendente' USING ERRCODE = 'P0002'; END IF; IF v_conta_pagar_id IS NULL THEN RAISE EXCEPTION 'solicitacao_sem_conta_pagar' USING ERRCODE = '22023'; END I …",
@@ -158193,6 +158303,53 @@
     "security_definer": false,
     "search_path": true,
     "body": "BEGIN NEW.updated_at := now(); RETURN NEW; END;",
+    "raises": [],
+    "tables": []
+   },
+   "contas_pagar_alcada_aprovacao": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_pagamento boolean; v_limite numeric; v_quorum integer; v_solicitacao_id uuid; v_solicitacao_status text; v_assinaturas integer; BEGIN IF v_uid IS NULL THEN RETURN NEW; END IF; IF NEW.aprovado_por IS DISTINCT FROM OLD.aprovado_por AND NOT ( current_setting('app.aprovacao_rpc', true) IS NOT DISTINCT FROM 'on' AND NEW.aprovado_por IS NOT DISTINCT FROM v_uid ) THEN RAISE EXCEPTION 'aprovado_por só pode ser gravado pela aprovação formal do pagamento' USING ERRCODE = '42501', HINT = 'Use a solicitação de aprovação (aprovar_solicitacao_pagamento).'; END IF; v_pagamento := (NEW.status = 'pago' AND OLD.status IS DISTINCT FROM 'pago') OR (NEW.status = 'parcial' AND …",
+    "raises": [
+     "aprovado_por só pode ser gravado pela aprovação formal do pagamento",
+     "Pagamento acima da alçada exige aprovação"
+    ],
+    "tables": [
+     "OLD",
+     "aprovacao_assinaturas",
+     "configuracoes_aprovacao",
+     "solicitacoes_aprovacao",
+     "v_assinaturas",
+     "v_limite",
+     "v_solicitacao_id",
+     "v_uid"
+    ]
+   },
+   "como_usuario": {
+    "args": "",
+    "returns": "void",
+    "lang": "sql",
+    "src": "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT set_config('request.jwt.claim.sub', (SELECT u1::text FROM _fx), true), set_config('request.jwt.claims', json_build_object('sub', (SELECT u1 FROM _fx), 'role', 'authenticated')::text, true);",
+    "raises": [],
+    "tables": [
+     "_fx"
+    ]
+   },
+   "como_servico": {
+    "args": "",
+    "returns": "void",
+    "lang": "sql",
+    "src": "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claims', '{\"role\":\"service_role\"}', true);",
     "raises": [],
     "tables": []
    },
@@ -159213,31 +159370,6 @@
     "src": "supabase/migrations/20261118002000_rate_limit_check_atomico.sql"
    },
    {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "not_authenticated",
-    "src": "supabase/migrations/20261120235900_quorum_aprovacao_assinaturas.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "solicitacao_nao_pendente",
-    "src": "supabase/migrations/20261120235900_quorum_aprovacao_assinaturas.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "solicitacao_sem_conta_pagar",
-    "src": "supabase/migrations/20261120235900_quorum_aprovacao_assinaturas.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "conta_pagar_inacessivel",
-    "src": "supabase/migrations/20261120235900_quorum_aprovacao_assinaturas.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "solicitacao_inacessivel",
-    "src": "supabase/migrations/20261120235900_quorum_aprovacao_assinaturas.sql"
-   },
-   {
     "function": "check_catalogos_tributarios_invariants",
     "msg": "acesso negado: requer papel admin",
     "src": "supabase/migrations/20261121103000_alinhar_ddl_catalogos.sql"
@@ -159391,6 +159523,41 @@
     "function": "registrar_nfe_com_creditos",
     "msg": "itens_nao_gravados: % de % linhas",
     "src": "supabase/migrations/20261124095500_rpc_registrar_nfe_grava_itens.sql"
+   },
+   {
+    "function": "contas_pagar_alcada_aprovacao",
+    "msg": "aprovado_por só pode ser gravado pela aprovação formal do pagamento",
+    "src": "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql"
+   },
+   {
+    "function": "contas_pagar_alcada_aprovacao",
+    "msg": "Pagamento acima da alçada exige aprovação",
+    "src": "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "not_authenticated",
+    "src": "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "solicitacao_nao_pendente",
+    "src": "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "solicitacao_sem_conta_pagar",
+    "src": "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "conta_pagar_inacessivel",
+    "src": "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "solicitacao_inacessivel",
+    "src": "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql"
    }
   ],
   "db_generated": [
@@ -168638,6 +168805,8 @@
    "supabase/migrations/20261126120000_produto_cclasstrib_padrao.sql",
    "supabase/migrations/20261126193000_analises_credito.sql",
    "supabase/migrations/20261129040000_e168_webhook_nonce.sql",
+   "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql",
+   "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
    "supabase/tests/sql/lint_function_repairs.test.sql",
    "supabase/tests/sql/rls_multi_empresa.sql",
    "supabase/tests/test_harness.js",
@@ -168677,6 +168846,7 @@
    "confirmar_envio_cobranca",
    "contabilizar_movimentacao",
    "contabilizar_movimentacao_registro",
+   "contas_pagar_alcada_aprovacao",
    "definir_empresa_padrao",
    "delete_cron_job",
    "desfazer_conciliacao",
@@ -177030,6 +177200,30 @@
     "objkind": "table",
     "roles": "service_role",
     "src": "supabase/migrations/20261129040000_e168_webhook_nonce.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.contas_pagar_alcada_aprovacao",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "aprovar_solicitacao_pagamento",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "aprovar_solicitacao_pagamento",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql"
    }
   ],
   "guards": [
@@ -257713,6 +257907,15 @@
    "path": "supabase/migrations/20261129050000_alinha_buckets_nfe_storage.sql",
    "lines": 40
   },
+  "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql": {
+   "path": "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql",
+   "lines": 296,
+   "rule_comments": [
+    "limite = valor_minimo_aprovacao da MENOR faixa ativa da empresa",
+    "precisa de aprovação quando valor >= limite (usa o maior entre o valor"
+   ],
+   "uses_service_role": true
+  },
   "supabase/tests/test_harness.js": {
    "path": "supabase/tests/test_harness.js",
    "lines": 454,
@@ -257766,6 +257969,18 @@
     "ok(A,\"anon statement_timeout=8s\",cfgStr.includes(\"statement_timeout=8s\"),cfgStr.slice(0,200));",
     "ok(A,\"authenticated lock_timeout=3s\",cfgStr.includes(\"lock_timeout=3s\"));",
     "ok(A,\"service_role statement_timeout=60s\",cfgStr.includes(\"statement_timeout=60s\"));"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql": {
+   "path": "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
+   "lines": 224,
+   "is_test": true,
+   "rule_comments": [
+    "estorno (pago -> parcial com valor_pago menor) passa"
+   ],
+   "temporal": [
+    "SELECT sol_pendente, u1, conta_alta, u1, 'pendente', now() - interval '1 hour' FROM _fx;"
    ],
    "uses_service_role": true
   },
@@ -257832,10 +258047,20 @@
   }
  },
  "git": {
-  "sha": "11f245384ee168323881d5b09d580166996286a8",
+  "sha": "f8e79772c2ee84025a30de296696ca155ab7baa9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "f8e7977",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "fix: alçada de aprovação de pagamento garantida no banco (contas_pagar) (#610)",
+    "files": [
+     "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql",
+     "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql"
+    ]
+   },
    {
     "sha": "11f2453",
     "date": "2026-11-29",
@@ -258364,25 +258589,6 @@
     "files": [
      "supabase/migrations/20261126121500_reconciliar_elisao_simulacoes_regime.sql"
     ]
-   },
-   {
-    "sha": "afc23fe",
-    "date": "2026-11-27",
-    "author": "adm01-debug",
-    "subject": "fix: corrige origem do credito na memoria de calculo do PDF tributario (#582)",
-    "files": [
-     "src/components/reforma-tributaria/ApuracaoMensal.tsx",
-     "src/components/reforma-tributaria/DashboardReformaTributaria.tsx",
-     "src/components/reforma-tributaria/GestorCreditosTributarios.tsx",
-     "src/components/reforma-tributaria/ModuloIRPJCSLL.tsx",
-     "src/components/reforma-tributaria/OperacoesLista.tsx",
-     "src/components/reforma-tributaria/__tests__/GestorCreditosTributarios.test.tsx",
-     "src/components/reforma-tributaria/__tests__/formCalculoIRPJCSLL.test.ts",
-     "src/components/reforma-tributaria/irpj-csll/form-calculo.ts",
-     "supabase/functions/gerar-pdf-tributario/index.ts",
-     "supabase/functions/gerar-pdf-tributario/index_test.ts",
-     "supabase/functions/gerar-pdf-tributario/memoria-calculo.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -258451,19 +258657,19 @@
     2
    ],
    [
-    "supabase/functions/gerar-pdf-tributario/index.ts",
-    2
-   ],
-   [
     "supabase/functions/gerar-relatorio-anual/index.ts",
     2
    ],
    [
-    ".github/workflows/supabase-admin-ops.yml",
+    "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql",
     1
    ],
    [
-    "docs/agentes/github-ci.md",
+    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
+    1
+   ],
+   [
+    ".github/workflows/supabase-admin-ops.yml",
     1
    ]
   ]

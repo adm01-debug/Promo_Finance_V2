@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: alçada de aprovação de pagamento garantida no banco (contas_pagar) (#610)",
    "infra: admin-ops checa e aplica disable_signup no Auth do projeto (#607)",
    "fix: baixa em lote de contas a pagar respeita a alçada de aprovação (#609)",
    "fix: remove autocadastro público da tela de login (#606)",
-   "fix: alinha limites e MIME dos buckets NF-e ao contrato do prod-migrate (#603)",
-   "chore: regera baselines de integridade apos as migrations de producao (#605)"
+   "fix: alinha limites e MIME dos buckets NF-e ao contrato do prod-migrate (#603)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

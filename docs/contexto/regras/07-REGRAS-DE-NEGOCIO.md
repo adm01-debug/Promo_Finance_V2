@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `11f245384e` · branch `main` · 2026-11-30 01:13 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f8e79772c2` · branch `main` · 2026-11-30 01:14 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -920,6 +920,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | notas_fiscais_itens_verifica_totais_ibscbs | AFTER INSERT OR UPDATE OR DELETE | `notas_fiscais_itens` | `verificar_totais_ibscbs_item` |  |
 | tr_registrar_decisao_elisao | BEFORE UPDATE | `elisao_creditos_auditoria` | `registrar_decisao_elisao` |  |
 | trg_analises_credito_updated_at | BEFORE UPDATE | `analises_credito` | `tg_analises_credito_updated_at` |  |
+| trg_contas_pagar_alcada_aprovacao | BEFORE UPDATE OF STATUS, VALOR_PAGO, APROVADO_POR | `contas_pagar` | `contas_pagar_alcada_aprovacao` | `OLD.status IS DISTINCT FROM NEW.status OR OLD.valor_pago IS DISTINCT FROM NEW.valor_pago OR OLD.aprovado_por IS DISTINCT FROM NEW.aprovado_por` |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -1059,11 +1060,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `webhook_replay` | unauthorized: admin role required to replay webhooks | `supabase/migrations/20261117074000_webhook_replay_resolve_dlq.sql` |
 | `webhook_replay` | webhook % not found | `supabase/migrations/20261117074000_webhook_replay_resolve_dlq.sql` |
 | `rate_limit_check` | rate_limit_check: _endpoint, _ip e _limit sao obrigatorios | `supabase/migrations/20261118002000_rate_limit_check_atomico.sql` |
-| `aprovar_solicitacao_pagamento` | not_authenticated | `supabase/migrations/20261120235900_quorum_aprovacao_assinaturas.sql` |
-| `aprovar_solicitacao_pagamento` | solicitacao_nao_pendente | `supabase/migrations/20261120235900_quorum_aprovacao_assinaturas.sql` |
-| `aprovar_solicitacao_pagamento` | solicitacao_sem_conta_pagar | `supabase/migrations/20261120235900_quorum_aprovacao_assinaturas.sql` |
-| `aprovar_solicitacao_pagamento` | conta_pagar_inacessivel | `supabase/migrations/20261120235900_quorum_aprovacao_assinaturas.sql` |
-| `aprovar_solicitacao_pagamento` | solicitacao_inacessivel | `supabase/migrations/20261120235900_quorum_aprovacao_assinaturas.sql` |
 | `check_catalogos_tributarios_invariants` | acesso negado: requer papel admin | `supabase/migrations/20261121103000_alinhar_ddl_catalogos.sql` |
 | `verificar_totais_ibscbs_nota` | rejeicao_1091_total_divergente_dos_itens | `supabase/migrations/20261122021500_totais_nota_ibscbs.sql` |
 | `verificar_totais_ibscbs_por_id` | rejeicao_1091_total_divergente_dos_itens | `supabase/migrations/20261122040000_corrige_trigger_totais_ibscbs_so_header.sql` |
@@ -1095,6 +1091,13 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `registrar_nfe_com_creditos` | nota_sem_campos | `supabase/migrations/20261124095500_rpc_registrar_nfe_grava_itens.sql` |
 | `registrar_nfe_com_creditos` | creditos_nao_gravados: % de % linhas | `supabase/migrations/20261124095500_rpc_registrar_nfe_grava_itens.sql` |
 | `registrar_nfe_com_creditos` | itens_nao_gravados: % de % linhas | `supabase/migrations/20261124095500_rpc_registrar_nfe_grava_itens.sql` |
+| `contas_pagar_alcada_aprovacao` | aprovado_por só pode ser gravado pela aprovação formal do pagamento | `supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql` |
+| `contas_pagar_alcada_aprovacao` | Pagamento acima da alçada exige aprovação | `supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql` |
+| `aprovar_solicitacao_pagamento` | not_authenticated | `supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql` |
+| `aprovar_solicitacao_pagamento` | solicitacao_nao_pendente | `supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql` |
+| `aprovar_solicitacao_pagamento` | solicitacao_sem_conta_pagar | `supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql` |
+| `aprovar_solicitacao_pagamento` | conta_pagar_inacessivel | `supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql` |
+| `aprovar_solicitacao_pagamento` | solicitacao_inacessivel | `supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -6243,4 +6246,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Deve ser chamado APÓS todo o conteúdo ter sido escrito. | `src/lib/pdf-layout.ts` |
 | validação contábil seja integralmente testável em unidade. | `src/lib/plano-contas-csv-importer.ts` |
 | - `natureza` deve ser devedora ou credora; `tipo` deve pertencer ao conjunto | `src/lib/plano-contas-csv-importer.ts` |
-| … +589 linhas — lista completa em `context.json` | |
+| … +591 linhas — lista completa em `context.json` | |

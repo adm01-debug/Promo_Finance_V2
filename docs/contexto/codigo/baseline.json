@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "11f245384ee168323881d5b09d580166996286a8",
+  "commit": "f8e79772c2ee84025a30de296696ca155ab7baa9",
   "branch": "main",
-  "data_commit": "2026-11-29T22:07:30-03:00",
+  "data_commit": "2026-11-29T22:07:33-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "f8e7977",
+    "data": "2026-11-29",
+    "assunto": "fix: alçada de aprovação de pagamento garantida no banco (contas_pagar) (#610)"
+   },
    {
     "sha": "11f2453",
     "data": "2026-11-29",
@@ -126,14 +131,9 @@
     "sha": "987c91a",
     "data": "2026-11-28",
     "assunto": "infra: prod-migrate exige SUPABASE_DB_PASSWORD antes do apply (#583)"
-   },
-   {
-    "sha": "42a1262",
-    "data": "2026-11-27",
-    "assunto": "infra: verificacao de drift do prod-migrate deixa de falhar por limitacao do shadow replay (#558)"
    }
   ],
-  "arquivos_mudados_7d": 522,
+  "arquivos_mudados_7d": 524,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "package.json",
-    "mudancas": 24
+    "mudancas": 23
    },
    {
     "arquivo": "bun.lock",
-    "mudancas": 22
+    "mudancas": 21
    },
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4169,
+  "arquivos_total": 4171,
   "arquivos_codigo": 2617,
   "linhas_codigo": 472032,
   "rotas": 131,
@@ -322,9 +322,9 @@
   "hooks": 280,
   "edge_functions": 114,
   "tabelas": 321,
-  "migrations": 1093,
+  "migrations": 1094,
   "cron_jobs": 30,
-  "testes": 562,
+  "testes": 563,
   "workflows": 20,
   "scripts": 117,
   "docs_md": 233
