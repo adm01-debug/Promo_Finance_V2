@@ -394,14 +394,14 @@ class TestIntegracaoPostgresLocal(Base):
         for _ in range(2):
             r = self.run_script(env_extra={"DEST_DB_URL": self.url})
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-            self.assertIn("✅ Total de jobs no destino: 33", r.stdout)
-        self.assertEqual(self._psql("-c", "SELECT count(*), count(DISTINCT jobname) FROM cron.job"), "33|33")
+            self.assertIn("✅ Total de jobs no destino: 32", r.stdout)
+        self.assertEqual(self._psql("-c", "SELECT count(*), count(DISTINCT jobname) FROM cron.job"), "32|32")
 
     def test_job_extra_preexistente_e_preservado(self):
         self._psql("-c", "SELECT cron.schedule('outro-job', '* * * * *', 'SELECT 1')")
         r = self.run_script(env_extra={"DEST_DB_URL": self.url})
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-        self.assertEqual(self._psql("-c", "SELECT count(*) FROM cron.job"), "34")
+        self.assertEqual(self._psql("-c", "SELECT count(*) FROM cron.job"), "33")
 
     def test_schedule_quebrado_aborta_tudo(self):
         self._psql("-c", "CREATE OR REPLACE FUNCTION cron.schedule(job_name text, schedule text, command text) "

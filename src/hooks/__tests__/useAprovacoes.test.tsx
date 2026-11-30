@@ -300,12 +300,12 @@ describe('useUpdateConfiguracaoAprovacao (gravacao na faixa editada)', () => {
     expect(chain.eq).toHaveBeenCalledWith('id', 'z');
     expect(chain.eq).not.toHaveBeenCalledWith('empresa_id', expect.anything());
   });
-  it('recusa gravar quorum acima de 1 (backend ainda nao exige multiplas assinaturas)', async () => {
-    // Achado #6 do inventário: aprovadores_obrigatorios > 1 era um controle
-    // fantasma — a RPC aprovar_solicitacao_pagamento desconhecia quorum e a
-    // primeira assinatura aprovava. Recusar com mensagem explicita em vez de
-    // persistir uma promessa que o backend não cumpre.
-    const consulta = buildChain({ data: [{ valor_minimo_aprovacao: 5000 }], error: null });
+  it('grava quorum acima de 1 (RPC aprovar_solicitacao_pagamento ja exige multiplas assinaturas)', async () => {
+    // Achado #6 do inventário dizia que aprovadores_obrigatorios > 1 era um
+    // controle fantasma; a migration 20261129061500 passou a exigir quorum
+    // real em aprovar_solicitacao_pagamento, então a tela não precisa mais
+    // recusar o valor.
+    const consulta = buildChain({ data: [{ id: 'a' }], error: null });
     mockFrom.mockReturnValue(consulta);
 
     const { result } = renderHook(() => useUpdateConfiguracaoAprovacao(), {
@@ -320,10 +320,10 @@ describe('useUpdateConfiguracaoAprovacao (gravacao na faixa editada)', () => {
       ativo: true,
     });
 
-    await waitFor(() => expect(result.current.isError).toBe(true));
-    expect(String(result.current.error?.message)).toMatch(/bloqueado em 1/i);
-    // recusou ANTES de qualquer consulta/gravação
-    expect(consulta.update).not.toHaveBeenCalled();
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+    expect(consulta.update).toHaveBeenCalledWith(
+      expect.objectContaining({ aprovadores_obrigatorios: 2 })
+    );
   });
   it('recusa subir o limite acima de outra faixa ativa, em vez de nao fazer efeito', async () => {
     // Revisao da PR #400, round 6 (Codex): salvar 100.000 atualizava as
