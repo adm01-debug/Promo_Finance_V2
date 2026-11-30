@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0a261e2dbf3a042e317ce5ba31164853436a543b",
+  "commit": "2845b3f817f2eecd905a1339bb737de0d0334cc5",
   "branch": "main",
-  "data_commit": "2026-11-30T09:57:31Z",
+  "data_commit": "2026-11-30T10:19:11Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "2845b3f",
+    "data": "2026-11-30",
+    "assunto": "fix: trigger de validação de preferências de anomalia nunca existia em produção (#619)"
+   },
    {
     "sha": "0a261e2",
     "data": "2026-11-30",
@@ -126,14 +131,9 @@
     "sha": "7729a77",
     "data": "2026-11-28",
     "assunto": "fix: remove teto silencioso de 20.000 linhas dos KPIs de contas a pagar/receber (#595)"
-   },
-   {
-    "sha": "7ffee39",
-    "data": "2026-11-28",
-    "assunto": "feat: layout autenticado monta uma vez e troca só o conteúdo da rota (E-066) (#588)"
    }
   ],
-  "arquivos_mudados_7d": 571,
+  "arquivos_mudados_7d": 572,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
-    "mudancas": 13
+    "mudancas": 14
    },
    {
     "arquivo": "scripts/integrity/baseline/expected-policies.json",
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4166,
+  "arquivos_total": 4167,
   "arquivos_codigo": 2607,
   "linhas_codigo": 470146,
   "rotas": 131,
@@ -322,7 +322,7 @@
   "hooks": 280,
   "edge_functions": 114,
   "tabelas": 321,
-  "migrations": 1099,
+  "migrations": 1100,
   "cron_jobs": 30,
   "testes": 563,
   "workflows": 20,

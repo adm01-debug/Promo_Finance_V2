@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0a261e2dbf` · branch `main` · 2026-11-30 09:58 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2845b3f817` · branch `main` · 2026-11-30 10:19 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -709,7 +709,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trigger_saved_filters_updated_at | BEFORE UPDATE | `saved_filters` | `update_updated_at_column` |  |
 | trigger_single_default_filter | BEFORE INSERT OR UPDATE OF IS_DEFAULT | `saved_filters` | `ensure_single_default_filter` | `NEW.is_default = true` |
 | trg_user_anomalia_prefs_updated | BEFORE UPDATE | `user_anomalia_preferences` | `update_updated_at_column` |  |
-| trg_validate_user_anomalia_preferences | BEFORE INSERT OR UPDATE | `user_anomalia_preferences` | `validate_user_anomalia_preferences` |  |
 | trg_sfs_updated_at | BEFORE UPDATE | `saved_filter_subscriptions` | `update_updated_at_column` |  |
 | trg_audit_lancamentos_contabeis | AFTER INSERT OR UPDATE OR DELETE | `lancamentos_contabeis` | `fn_auditoria_financeira` |  |
 | trg_audit_partidas_contabeis | AFTER INSERT OR UPDATE OR DELETE | `partidas_contabeis` | `fn_auditoria_financeira` |  |
@@ -921,6 +920,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | tr_registrar_decisao_elisao | BEFORE UPDATE | `elisao_creditos_auditoria` | `registrar_decisao_elisao` |  |
 | trg_analises_credito_updated_at | BEFORE UPDATE | `analises_credito` | `tg_analises_credito_updated_at` |  |
 | trg_contas_pagar_alcada_aprovacao | BEFORE UPDATE OF STATUS, VALOR_PAGO, APROVADO_POR | `contas_pagar` | `contas_pagar_alcada_aprovacao` | `OLD.status IS DISTINCT FROM NEW.status OR OLD.valor_pago IS DISTINCT FROM NEW.valor_pago OR OLD.aprovado_por IS DISTINCT FROM NEW.aprovado_por` |
+| trg_validate_user_anomalia_preferences | BEFORE INSERT OR UPDATE | `user_anomalia_preferences` | `validate_user_anomalia_preferences` |  |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -929,8 +929,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `fn_validar_sso_provider` | force_sso_for_domains requer ao menos um domínio em allowed_domains | `supabase/migrations/20260421115901_ddfe6f1a-4ea1-40b8-9fb4-07d923b4a604.sql` |
 | `fn_validar_sso_provider` | Provedor OIDC ativo requer client_id e discovery_url ou endpoints manuais | `supabase/migrations/20260421115901_ddfe6f1a-4ea1-40b8-9fb4-07d923b4a604.sql` |
 | `fn_validar_sso_provider` | Provedor SAML ativo requer sso_url e x509_cert | `supabase/migrations/20260421115901_ddfe6f1a-4ea1-40b8-9fb4-07d923b4a604.sql` |
-| `validate_user_anomalia_preferences` | toast_duracao_segundos deve estar entre 3 e 30 segundos | `supabase/migrations/20260422114156_c45227d3-2189-476c-afb4-f52c958c281a.sql` |
-| `validate_user_anomalia_preferences` | Severidade invalida em toast_severidades_ativas: % | `supabase/migrations/20260422114156_c45227d3-2189-476c-afb4-f52c958c281a.sql` |
 | `validate_saved_filter_subscription_rules` | Severidade invalida em severidades_criticas: % | `supabase/migrations/20260423130838_10838681-f277-4fb6-aaf1-4bd7e3b7fbce.sql` |
 | `validate_saved_filter_subscription_rules` | rate_limit_max deve estar entre 1 e 100 | `supabase/migrations/20260423130838_10838681-f277-4fb6-aaf1-4bd7e3b7fbce.sql` |
 | `validate_saved_filter_subscription_rules` | rate_limit_window_min deve estar entre 1 e 1440 minutos | `supabase/migrations/20260423130838_10838681-f277-4fb6-aaf1-4bd7e3b7fbce.sql` |
@@ -1098,6 +1096,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `aprovar_solicitacao_pagamento` | solicitacao_sem_conta_pagar | `supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql` |
 | `aprovar_solicitacao_pagamento` | conta_pagar_inacessivel | `supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql` |
 | `aprovar_solicitacao_pagamento` | solicitacao_inacessivel | `supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql` |
+| `validate_user_anomalia_preferences` | toast_duracao_segundos deve estar entre 3 e 30 segundos (recebido: %) | `supabase/migrations/20261130040000_valida_preferencias_anomalia.sql` |
+| `validate_user_anomalia_preferences` | toast_severidades_ativas contém valor inválido: % | `supabase/migrations/20261130040000_valida_preferencias_anomalia.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
