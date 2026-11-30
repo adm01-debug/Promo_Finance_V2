@@ -99,10 +99,11 @@ export const MainLayout = ({ children }: MainLayoutProps) => {
         }}
       >
         <div className="layout-container w-full">
-          {/* Contextual Breadcrumbs with Back Button */}
-          <div className="mb-8">
-            <ContextualBreadcrumbs />
-          </div>
+          {/* Contextual Breadcrumbs with Back Button - o espaçamento
+              inferior já vem do próprio componente (mb-6); envolver aqui
+              de novo em mb-8 somava 56px e deixava vazio extra quando a
+              trilha se auto-oculta (retorna null). */}
+          <ContextualBreadcrumbs />
 
           {/* Onboarding Checklist - show on dashboard */}
           {showOnboarding && (
