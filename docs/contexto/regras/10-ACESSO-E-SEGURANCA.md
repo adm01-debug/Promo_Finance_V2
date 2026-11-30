@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6731a65c52` · branch `main` · 2026-11-30 10:32 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0371eedf68` · branch `main` · 2026-11-30 10:44 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -470,7 +470,6 @@
 - `auditar_acessos_cross_tenant`
 - `auto_vincular_empresa_padrao`
 - `backfill_empresa_id`
-- `can_access_saved_filter`
 - `cancelar_nfe_estornar_xml_destacado`
 - `capture_index_usage_snapshot`
 - `capture_pg_stat_statements_baseline`
@@ -523,7 +522,6 @@
 - `fn_lanc_numero_sequencial`
 - `fn_notificar_alerta_critico_push`
 - `fn_notificar_filtro_compartilhado`
-- `fn_revoke_orphan_saved_filter_subscriptions`
 - `fn_sync_valor_cp`
 - `fn_sync_valor_cr`
 - `fn_sync_valor_pago_movimentacao`

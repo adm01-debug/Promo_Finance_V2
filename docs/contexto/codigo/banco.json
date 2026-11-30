@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1101,
+ "migrations": 1102,
  "seeds": [],
  "avisos": [
   "204 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -2279,6 +2279,13 @@
    "funcao": "fn_revoke_orphan_saved_filter_subscriptions"
   },
   {
+   "nome": "trg_revoke_orphan_subs_saved_filters",
+   "quando": "after",
+   "evento": "update or delete",
+   "tabela": "saved_filters",
+   "funcao": "fn_revoke_orphan_saved_filter_subscriptions"
+  },
+  {
    "nome": "trg_saved_filters_updated_at",
    "quando": "before",
    "evento": "update",
@@ -2518,6 +2525,13 @@
   },
   {
    "nome": "trg_revoke_orphan_subs_on_user_empresas",
+   "quando": "after",
+   "evento": "update or delete",
+   "tabela": "user_empresas",
+   "funcao": "fn_revoke_orphan_saved_filter_subscriptions"
+  },
+  {
+   "nome": "trg_revoke_orphan_subs_user_empresas",
    "quando": "after",
    "evento": "update or delete",
    "tabela": "user_empresas",
@@ -41710,6 +41724,7 @@
    "usada_em_edges": [],
    "triggers": [
     "trg_revoke_orphan_subs_on_saved_filter",
+    "trg_revoke_orphan_subs_saved_filters",
     "trg_saved_filters_updated_at",
     "trigger_saved_filters_updated_at",
     "trigger_single_default_filter"
@@ -47820,6 +47835,7 @@
    "triggers": [
     "set_updated_at_09910d2394bcdefb9694",
     "trg_revoke_orphan_subs_on_user_empresas",
+    "trg_revoke_orphan_subs_user_empresas",
     "trg_user_empresas_updated"
    ],
    "sem_rls": false,

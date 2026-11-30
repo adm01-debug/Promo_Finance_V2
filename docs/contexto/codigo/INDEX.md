@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6731a65c5244b76449ed06fe35e82fa84d30b7ac` (2026-11-30T10:31:52Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0371eedf68c28d255ad38345f5d52b3f5144c349` (2026-11-30T10:43:36Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2486), SQL (1175), Markdown (233), JavaScript (77), Python (46), JSON (45), Shell (29), YAML (26)
+- linguagens: TypeScript (2486), SQL (1176), Markdown (233), JavaScript (77), Python (46), JSON (45), Shell (29), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4168 |
+| arquivos_total | 4169 |
 | arquivos_codigo | 2607 |
 | linhas_codigo | 470146 |
 | rotas | 131 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 280 |
 | edge_functions | 114 |
 | tabelas | 321 |
-| migrations | 1101 |
+| migrations | 1102 |
 | cron_jobs | 30 |
 | testes | 563 |
 | workflows | 20 |
@@ -479,16 +479,16 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Hotspots (arquivos mais alterados, 90 dias)
 - package.json (22)
 - bun.lock (21)
-- scripts/integrity/baseline/schema-counts.json (14)
+- scripts/integrity/baseline/schema-counts.json (15)
 - scripts/integrity/baseline/expected-policies.json (11)
 - src/integrations/supabase/types.ts (10)
 - .github/workflows/ci.yml (9)
 - docs/receitafederal/PLANO_100_ETAPAS_RT_RFB.md (9)
 - docs/receitafederal/PLANO_CONFORMIDADE_RT_RECEITAFEDERAL_100_ETAPAS.md (9)
 - scripts/automation.config.json (8)
-- .github/workflows/prod-migrate.yml (7)
 - src/hooks/useImportacaoXMLNFe.ts (7)
 - supabase/config.toml (7)
+- .github/workflows/prod-migrate.yml (6)
 - docs/ci/README.md (6)
 - docs/prod-readiness.md (6)
 - env.manifest.json (6)
@@ -652,6 +652,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-30 `0371eed` fix: trigger de revogação de assinaturas órfãs de filtro salvo nunca existia em produção (#621)
 - 2026-11-30 `6731a65` fix: trigger de validação de regras de assinatura de filtro nunca existia em produção (#620)
 - 2026-11-30 `2845b3f` fix: trigger de validação de preferências de anomalia nunca existia em produção (#619)
 - 2026-11-30 `0a261e2` fix: webhook Asaas não dava baixa na conta a receber ao confirmar pagamento (#618)
@@ -666,7 +667,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-29 `11f2453` infra: admin-ops checa e aplica disable_signup no Auth do projeto (#607)
 - 2026-11-29 `cde1a7c` fix: baixa em lote de contas a pagar respeita a alçada de aprovação (#609)
 - 2026-11-29 `4a4ccc4` fix: remove autocadastro público da tela de login (#606)
-- 2026-11-29 `2b45156` fix: alinha limites e MIME dos buckets NF-e ao contrato do prod-migrate (#603)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

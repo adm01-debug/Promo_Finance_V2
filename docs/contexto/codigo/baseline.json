@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6731a65c5244b76449ed06fe35e82fa84d30b7ac",
+  "commit": "0371eedf68c28d255ad38345f5d52b3f5144c349",
   "branch": "main",
-  "data_commit": "2026-11-30T10:31:52Z",
+  "data_commit": "2026-11-30T10:43:36Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "0371eed",
+    "data": "2026-11-30",
+    "assunto": "fix: trigger de revogação de assinaturas órfãs de filtro salvo nunca existia em produção (#621)"
+   },
    {
     "sha": "6731a65",
     "data": "2026-11-30",
@@ -126,14 +131,9 @@
     "sha": "050f46e",
     "data": "2026-11-28",
     "assunto": "fix: escopo de empresa fail-closed em hooks de leitura (#597)"
-   },
-   {
-    "sha": "02afbdb",
-    "data": "2026-11-28",
-    "assunto": "fix: retry não repete RLS/4xx e refetch ao remontar respeita o staleTime (E-042/E-043) (#593)"
    }
   ],
-  "arquivos_mudados_7d": 573,
+  "arquivos_mudados_7d": 574,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -192,7 +192,7 @@
     "mudancas": 39
    },
    {
-    "pasta": "src/components/dashboard",
+    "pasta": "scripts/integrity/baseline",
     "mudancas": 35
    }
   ],
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
-    "mudancas": 14
+    "mudancas": 15
    },
    {
     "arquivo": "scripts/integrity/baseline/expected-policies.json",
@@ -234,16 +234,16 @@
     "mudancas": 8
    },
    {
-    "arquivo": ".github/workflows/prod-migrate.yml",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/hooks/useImportacaoXMLNFe.ts",
     "mudancas": 7
    },
    {
     "arquivo": "supabase/config.toml",
     "mudancas": 7
+   },
+   {
+    "arquivo": ".github/workflows/prod-migrate.yml",
+    "mudancas": 6
    },
    {
     "arquivo": "docs/ci/README.md",
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4168,
+  "arquivos_total": 4169,
   "arquivos_codigo": 2607,
   "linhas_codigo": 470146,
   "rotas": 131,
@@ -322,7 +322,7 @@
   "hooks": 280,
   "edge_functions": 114,
   "tabelas": 321,
-  "migrations": 1101,
+  "migrations": 1102,
   "cron_jobs": 30,
   "testes": 563,
   "workflows": 20,
