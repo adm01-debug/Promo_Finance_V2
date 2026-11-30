@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-11-30 23:15 UTC
+
+- **functions** alterado (1): `public.fn_valida_aprovacao_pedido_compra()`
+
 ## 2026-11-30 22:18 UTC
 
 - **colunas** adicionado (3): `public.pedidos_compra.aprovado_em`, `public.pedidos_compra.aprovado_por`, `public.pedidos_compra.motivo_rejeicao`
