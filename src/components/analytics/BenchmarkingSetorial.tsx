@@ -15,6 +15,8 @@ interface IndicadorBenchmark {
   valorMercado: number;
   unidade: 'percent' | 'currency' | 'days' | 'ratio';
   melhorQuando: 'maior' | 'menor' | 'igual';
+  /** Valor da empresa ainda não calculado a partir de dados reais; fica de fora do Score Geral. */
+  estimado?: boolean;
 }
 
 // Dados de benchmark do setor (simulados - em produção viriam de uma API)
@@ -125,19 +127,23 @@ export function BenchmarkingSetorial() {
       },
       {
         nome: 'Liquidez Corrente',
-        descricao: 'Capacidade de pagar dívidas de curto prazo',
-        valorEmpresa: 1.8, // Simulado
+        descricao:
+          'Capacidade de pagar dívidas de curto prazo. Estimado — ainda não calculado a partir do ativo/passivo circulante real.',
+        valorEmpresa: 1.8,
         valorMercado: BENCHMARKS_SETOR.liquidezCorrente,
         unidade: 'ratio',
         melhorQuando: 'maior',
+        estimado: true,
       },
       {
         nome: 'Custo Operacional',
-        descricao: 'Percentual dos custos operacionais sobre receita',
-        valorEmpresa: 7.5, // Simulado
+        descricao:
+          'Percentual dos custos operacionais sobre receita. Estimado — ainda não calculado a partir dos lançamentos reais.',
+        valorEmpresa: 7.5,
         valorMercado: BENCHMARKS_SETOR.custoOperacional,
         unidade: 'percent',
         melhorQuando: 'menor',
+        estimado: true,
       },
     ];
   }, [dadosEmpresa]);
@@ -196,15 +202,18 @@ export function BenchmarkingSetorial() {
     }
   };
 
-  // Calcular score geral
+  // Calcular score geral — só com indicadores calculados a partir de dados reais,
+  // para não deixar um valor estimado distorcer a nota mostrada ao usuário.
   const scoreGeral = useMemo(() => {
+    const indicadoresReais = indicadores.filter((ind) => !ind.estimado);
+    if (indicadoresReais.length === 0) return 0;
     let pontos = 0;
-    indicadores.forEach((ind) => {
+    indicadoresReais.forEach((ind) => {
       const { status } = getComparativo(ind);
       if (status === 'melhor') pontos += 2;
       else if (status === 'igual') pontos += 1;
     });
-    return Math.round((pontos / (indicadores.length * 2)) * 100);
+    return Math.round((pontos / (indicadoresReais.length * 2)) * 100);
   }, [indicadores]);
 
   return (
@@ -253,6 +262,11 @@ export function BenchmarkingSetorial() {
                       </TooltipContent>
                     </Tooltip>
                     <span className="font-medium text-sm">{ind.nome}</span>
+                    {ind.estimado && (
+                      <Badge variant="outline" className="text-xs text-muted-foreground">
+                        Estimado
+                      </Badge>
+                    )}
                   </div>
                   <div className="flex items-center gap-2">
                     {getStatusIcon(status)}
