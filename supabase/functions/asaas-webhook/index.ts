@@ -99,7 +99,7 @@ export const handler = async (req: Request) => {
         if (payment) {
           const { data: localPayment, error: selErr } = await supabase
             .from('asaas_payments')
-            .select('id, status, asaas_id')
+            .select('id, status, asaas_id, conta_receber_id, valor')
             .eq('asaas_id', payment.id)
             .maybeSingle();
           if (selErr) throw new RetryableError(`select asaas_payments: ${selErr.message}`);
@@ -131,6 +131,28 @@ export const handler = async (req: Request) => {
                 new_status: newStatus,
                 details: { event, message: `Status alterado via Webhook: ${event}` },
               });
+
+              // Baixa automática: cobrança confirmada/recebida no Asaas dá
+              // baixa na conta a receber vinculada (idempotente — só avança
+              // se ainda não estiver 'pago'/'cancelado').
+              if (
+                (newStatus === 'RECEIVED' || newStatus === 'CONFIRMED') &&
+                localPayment.conta_receber_id
+              ) {
+                const { error: baixaErr } = await supabase
+                  .from('contas_receber')
+                  .update({
+                    status: 'pago',
+                    data_recebimento: new Date().toISOString().slice(0, 10),
+                    valor_recebido: localPayment.valor,
+                  })
+                  .eq('id', localPayment.conta_receber_id)
+                  .neq('status', 'pago')
+                  .neq('status', 'cancelado');
+                if (baixaErr) {
+                  throw new RetryableError(`baixa contas_receber: ${baixaErr.message}`);
+                }
+              }
             }
           }
         }
