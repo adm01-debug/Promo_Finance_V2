@@ -1056,7 +1056,7 @@
   {
    "arquivo": "scripts/security/test-canonical-db-gates.mjs",
    "descricao": null,
-   "linhas": 707,
+   "linhas": 706,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -1114,7 +1114,7 @@
   {
    "arquivo": "scripts/security/test-privilege-baseline.sql",
    "descricao": null,
-   "linhas": 874,
+   "linhas": 875,
    "env": [],
    "npm_scripts": [],
    "workflows": [],

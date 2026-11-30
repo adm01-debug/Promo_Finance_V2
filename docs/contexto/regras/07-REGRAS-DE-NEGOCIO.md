@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `254cbf0741` · branch `main` · 2026-11-30 10:58 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c99e58aab8` · branch `main` · 2026-11-30 12:25 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -707,7 +707,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trigger_single_default_filter | BEFORE INSERT OR UPDATE OF IS_DEFAULT | `saved_filters` | `ensure_single_default_filter` | `NEW.is_default = true` |
 | trg_user_anomalia_prefs_updated | BEFORE UPDATE | `user_anomalia_preferences` | `update_updated_at_column` |  |
 | trg_sfs_updated_at | BEFORE UPDATE | `saved_filter_subscriptions` | `update_updated_at_column` |  |
-| trg_audit_lancamentos_contabeis | AFTER INSERT OR UPDATE OR DELETE | `lancamentos_contabeis` | `fn_auditoria_financeira` |  |
 | trg_audit_partidas_contabeis | AFTER INSERT OR UPDATE OR DELETE | `partidas_contabeis` | `fn_auditoria_financeira` |  |
 | trg_user_active_filters_uat | BEFORE UPDATE | `user_active_filters` | `update_updated_at` |  |
 | trg_scim_setup_checklist_updated_at | BEFORE UPDATE | `scim_setup_checklist` | `update_updated_at_column` |  |
@@ -915,15 +914,16 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | notas_fiscais_itens_verifica_totais_ibscbs | AFTER INSERT OR UPDATE OR DELETE | `notas_fiscais_itens` | `verificar_totais_ibscbs_item` |  |
 | tr_registrar_decisao_elisao | BEFORE UPDATE | `elisao_creditos_auditoria` | `registrar_decisao_elisao` |  |
 | trg_analises_credito_updated_at | BEFORE UPDATE | `analises_credito` | `tg_analises_credito_updated_at` |  |
+| trg_audit_contas_pagar | AFTER INSERT OR UPDATE OR DELETE | `contas_pagar` | `audit_trigger_generic` |  |
+| trg_audit_contas_receber | AFTER INSERT OR UPDATE OR DELETE | `contas_receber` | `audit_trigger_generic` |  |
+| trg_audit_transacoes_bancarias | AFTER INSERT OR UPDATE OR DELETE | `transacoes_bancarias` | `audit_trigger_generic` |  |
+| trg_audit_contas_bancarias | AFTER INSERT OR UPDATE OR DELETE | `contas_bancarias` | `audit_trigger_generic` |  |
+| trg_audit_boletos | AFTER INSERT OR UPDATE OR DELETE | `boletos` | `audit_trigger_generic` |  |
+| trg_audit_lancamentos_contabeis | AFTER INSERT OR UPDATE OR DELETE | `lancamentos_contabeis` | `audit_trigger_generic` |  |
 | trg_contas_pagar_alcada_aprovacao | BEFORE UPDATE OF STATUS, VALOR_PAGO, APROVADO_POR | `contas_pagar` | `contas_pagar_alcada_aprovacao` | `OLD.status IS DISTINCT FROM NEW.status OR OLD.valor_pago IS DISTINCT FROM NEW.valor_pago OR OLD.aprovado_por IS DISTINCT FROM NEW.aprovado_por` |
 | trg_validate_user_anomalia_preferences | BEFORE INSERT OR UPDATE | `user_anomalia_preferences` | `validate_user_anomalia_preferences` |  |
 | trg_validate_saved_filter_subscription_rules | BEFORE INSERT OR UPDATE | `saved_filter_subscriptions` | `validate_saved_filter_subscription_rules` |  |
-| trg_revoke_orphan_subs_saved_filters | AFTER UPDATE OR DELETE | `saved_filters` | `fn_revoke_orphan_saved_filter_subscriptions` |  |
-| trg_revoke_orphan_subs_user_empresas | AFTER UPDATE OR DELETE | `user_empresas` | `fn_revoke_orphan_saved_filter_subscriptions` |  |
-| trg_audit_apuracoes_tributarias | AFTER INSERT OR UPDATE OR DELETE | `apuracoes_tributarias` | `fn_audit_tributario` |  |
-| trg_audit_regime_decision_cache | AFTER INSERT OR UPDATE OR DELETE | `regime_decision_cache` | `fn_audit_tributario` |  |
-| trg_audit_verificacoes_conformidade | AFTER INSERT OR UPDATE OR DELETE | `verificacoes_conformidade` | `fn_audit_tributario` |  |
-| … +1 linhas — lista completa em `context.json` | | | | |
+| … +6 linhas — lista completa em `context.json` | | | | |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -996,7 +996,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `registrar_evento_receber` | Conta nao informada | `supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql` |
 | `registrar_evento_receber` | Conta a receber inexistente | `supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql` |
 | `registrar_evento_receber` | Acesso negado a empresa da conta informada | `supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql` |
-| `resolve_integrity_alert` | access denied: admin role required | `supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql` |
 | `run_observability_rpc` | not authorized | `supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql` |
 | `run_observability_rpc` | function % not allowed | `supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql` |
 | `toggle_cron_job` | Apenas administradores podem gerenciar tarefas agendadas | `supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql` |
@@ -1089,6 +1088,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `registrar_nfe_com_creditos` | nota_sem_campos | `supabase/migrations/20261124095500_rpc_registrar_nfe_grava_itens.sql` |
 | `registrar_nfe_com_creditos` | creditos_nao_gravados: % de % linhas | `supabase/migrations/20261124095500_rpc_registrar_nfe_grava_itens.sql` |
 | `registrar_nfe_com_creditos` | itens_nao_gravados: % de % linhas | `supabase/migrations/20261124095500_rpc_registrar_nfe_grava_itens.sql` |
+| `resolve_integrity_alert` | access denied: admin role required | `supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql` |
 | `contas_pagar_alcada_aprovacao` | aprovado_por só pode ser gravado pela aprovação formal do pagamento | `supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql` |
 | `contas_pagar_alcada_aprovacao` | Pagamento acima da alçada exige aprovação | `supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql` |
 | `aprovar_solicitacao_pagamento` | not_authenticated | `supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql` |
@@ -4835,6 +4835,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `WHERE snapshot_date < current_date - interval '180 days';` | `supabase/migrations/20260831153000_corrigir_12_erros_lint_funcoes.sql` |
 | `WHERE a.created_at >= v_ini - interval '7 days' AND a.created_at < v_ini` | `supabase/migrations/20260903000700_fix_auditar_cross_tenant_coalesce_ativo.sql` |
 | `v_end := (v_start + interval '1 month')::date;` | `supabase/migrations/20261113114335_ensure_monthly_partitions_ignora_pai_nao_particionado.sql` |
+| `date_trunc('hour', now()), ARRAY['nfe_sefaz'], interval '3 hours'` | `supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql` |
+| `v_esc := public.escalate_stale_integrity_alerts(interval '24 hours');` | `supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql` |
 
 ### H.3 Limites de paginação
 
@@ -5276,7 +5278,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Conta de débito e crédito devem ser diferentes | `src/components/contabilidade/contabilizacao-automatica/useContabilizacaoMutations.ts` |
 | Contas de débito e crédito devem ser diferentes | `src/components/contabilidade/contabilizacao-automatica/useContabilizacaoMutations.ts` |
 | Falha na simulação:  | `src/components/contabilidade/contabilizacao-automatica/useContabilizacaoMutations.ts` |
-| … +835 linhas — lista completa em `context.json` | |
+| … +836 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 

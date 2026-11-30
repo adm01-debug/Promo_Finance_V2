@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "254cbf07414d763b68815eaa6a32583e44066cc9",
+  "sha": "c99e58aab8f5f6630d94bb13778d065aba504d8d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-11-30 10:58 UTC",
-  "files_total": 4209,
-  "code_files": 3785,
-  "code_lines": 544934
+  "generated_at": "2026-11-30 12:25 UTC",
+  "files_total": 4210,
+  "code_files": 3786,
+  "code_lines": 545177
  },
  "version": "1.3.2",
- "facts_hash": "31a9103f3bcdd5da",
+ "facts_hash": "67a350e49aa1c552",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -341,7 +341,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 1349,
-   ".sql": 1177,
+   ".sql": 1178,
    ".tsx": 1137,
    ".mjs": 68,
    ".py": 46,
@@ -38555,15 +38555,6 @@
     "src": "supabase/migrations/20260422120756_9ff79b5f-4781-4825-9569-dffd8d06df9f.sql"
    },
    {
-    "name": "trg_audit_lancamentos_contabeis",
-    "when": "AFTER INSERT OR UPDATE OR DELETE",
-    "table": "lancamentos_contabeis",
-    "function": "fn_auditoria_financeira",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20260422174201_f5188340-31c4-4f70-8003-b8e365e9b727.sql"
-   },
-   {
     "name": "trg_audit_partidas_contabeis",
     "when": "AFTER INSERT OR UPDATE OR DELETE",
     "table": "partidas_contabeis",
@@ -40425,6 +40416,60 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261126193000_analises_credito.sql"
+   },
+   {
+    "name": "trg_audit_contas_pagar",
+    "when": "AFTER INSERT OR UPDATE OR DELETE",
+    "table": "contas_pagar",
+    "function": "audit_trigger_generic",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql"
+   },
+   {
+    "name": "trg_audit_contas_receber",
+    "when": "AFTER INSERT OR UPDATE OR DELETE",
+    "table": "contas_receber",
+    "function": "audit_trigger_generic",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql"
+   },
+   {
+    "name": "trg_audit_transacoes_bancarias",
+    "when": "AFTER INSERT OR UPDATE OR DELETE",
+    "table": "transacoes_bancarias",
+    "function": "audit_trigger_generic",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql"
+   },
+   {
+    "name": "trg_audit_contas_bancarias",
+    "when": "AFTER INSERT OR UPDATE OR DELETE",
+    "table": "contas_bancarias",
+    "function": "audit_trigger_generic",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql"
+   },
+   {
+    "name": "trg_audit_boletos",
+    "when": "AFTER INSERT OR UPDATE OR DELETE",
+    "table": "boletos",
+    "function": "audit_trigger_generic",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql"
+   },
+   {
+    "name": "trg_audit_lancamentos_contabeis",
+    "when": "AFTER INSERT OR UPDATE OR DELETE",
+    "table": "lancamentos_contabeis",
+    "function": "audit_trigger_generic",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql"
    },
    {
     "name": "trg_contas_pagar_alcada_aprovacao",
@@ -42674,10 +42719,10 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260728122339_3830e7ef-be38-411c-ad3c-c952ea97ab89.sql",
+    "src": "supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_core jsonb := '{}'::jsonb; v_nfe jsonb := '{}'::jsonb; v_sefaz jsonb := '{}'::jsonb; v_trib jsonb := '{}'::jsonb; v_esc jsonb := '{}'::jsonb; v_closed integer := 0; v_hour timestamptz; BEGIN BEGIN v_core := public.check_integrity_invariants(); EXCEPTION WHEN OTHERS THEN v_core := jsonb_build_object('success', false, 'error', SQLERRM, 'sqlstate', SQLSTATE); END; IF COALESCE((v_core->>'success')::boolean, false) THEN v_hour := (v_core->>'alert_hour')::timestamptz; v_closed := v_closed + public.close_stale_integrity_alerts( v_hour, ARRAY['entrega','screening','financeiro'], interval '0' ); END IF; BEGIN v_nfe := public.check_nfe_xml_path_invariants(); EXCEPTION WHEN OTHERS THEN v_nfe …",
+    "body": "DECLARE v_core jsonb := '{}'::jsonb; v_nfe jsonb := '{}'::jsonb; v_sefaz jsonb := '{}'::jsonb; v_trib jsonb := '{}'::jsonb; v_esc jsonb := '{}'::jsonb; v_closed integer := 0; BEGIN BEGIN v_core := public.check_integrity_invariants(); EXCEPTION WHEN OTHERS THEN v_core := jsonb_build_object('success', false, 'error', SQLERRM, 'sqlstate', SQLSTATE); END; IF COALESCE((v_core->>'success')::boolean, false) THEN v_closed := v_closed + public.close_stale_integrity_alerts( (v_core->>'alert_hour')::timestamptz, ARRAY['financeiro'], interval '0' ); END IF; BEGIN v_nfe := public.check_nfe_xml_path_invariants(); EXCEPTION WHEN OTHERS THEN v_nfe := jsonb_build_object('success', false, 'error', SQLERRM, 's …",
     "raises": [],
     "tables": []
    },
@@ -42704,21 +42749,6 @@
     "security_definer": true,
     "search_path": true,
     "body": "BEGIN IF NOT public.has_role(auth.uid(), 'admin') THEN RAISE EXCEPTION 'access denied: admin role required' USING ERRCODE = '42501'; END IF; RETURN QUERY SELECT a.id, a.domain, a.invariant, a.severity, a.affected_count, a.reason, a.sample_ids, a.alert_hour, a.resolved_at, a.resolved_reason, a.created_at FROM public.integrity_alerts a WHERE (p_incluir_resolvidos OR a.resolved_at IS NULL) ORDER BY (a.resolved_at IS NOT NULL), a.alert_hour DESC, a.severity LIMIT GREATEST(1, LEAST(COALESCE(p_limit, 100), 500)); END;",
-    "raises": [
-     "access denied: admin role required"
-    ],
-    "tables": [
-     "integrity_alerts"
-    ]
-   },
-   "resolve_integrity_alert": {
-    "args": "p_alert_id uuid",
-    "returns": "boolean",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_rows integer := 0; BEGIN IF NOT public.has_role(auth.uid(), 'admin') THEN RAISE EXCEPTION 'access denied: admin role required' USING ERRCODE = '42501'; END IF; UPDATE public.integrity_alerts SET resolved_at = now(), resolved_by = auth.uid(), resolved_reason = 'manual: encerrado por administrador' WHERE id = p_alert_id AND resolved_at IS NULL; GET DIAGNOSTICS v_rows = ROW_COUNT; RETURN v_rows > 0; END;",
     "raises": [
      "access denied: admin role required"
     ],
@@ -44444,6 +44474,21 @@
     "body": "BEGIN NEW.updated_at := now(); RETURN NEW; END;",
     "raises": [],
     "tables": []
+   },
+   "resolve_integrity_alert": {
+    "args": "p_alert_id uuid, p_resolution text",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_rows integer := 0; BEGIN IF NOT COALESCE(public.has_role(auth.uid(), 'admin'), false) THEN RAISE EXCEPTION 'access denied: admin role required' USING ERRCODE = '42501'; END IF; UPDATE public.integrity_alerts SET resolved_at = now(), resolved_by = auth.uid(), resolved_reason = 'manual: ' || left( COALESCE(NULLIF(btrim(p_resolution), ''), 'encerrado por administrador'), 500) WHERE id = p_alert_id AND resolved_at IS NULL; GET DIAGNOSTICS v_rows = ROW_COUNT; RETURN v_rows > 0; END;",
+    "raises": [
+     "access denied: admin role required"
+    ],
+    "tables": [
+     "integrity_alerts"
+    ]
    },
    "contas_pagar_alcada_aprovacao": {
     "args": "",
@@ -52041,6 +52086,7 @@
    "supabase/migrations/20261126200000_analises_credito_limite_aplicado.sql",
    "supabase/migrations/20261129040000_e168_webhook_nonce.sql",
    "supabase/migrations/20261129050000_alinha_buckets_nfe_storage.sql",
+   "supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql",
    "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql",
    "supabase/migrations/20261130022800_update_pedidos_compra_rls.sql",
    "supabase/migrations/20261130030500_isola_bucket_comprovantes_financeiro.sql",
@@ -60457,6 +60503,38 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "run_integrity_cycle",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "run_integrity_cycle",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "resolve_integrity_alert",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "resolve_integrity_alert",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "private.contas_pagar_alcada_aprovacao",
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
@@ -60813,11 +60891,6 @@
    {
     "function": "registrar_evento_receber",
     "msg": "Acesso negado a empresa da conta informada",
-    "src": "supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql"
-   },
-   {
-    "function": "resolve_integrity_alert",
-    "msg": "access denied: admin role required",
     "src": "supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql"
    },
    {
@@ -61279,6 +61352,11 @@
     "function": "registrar_nfe_com_creditos",
     "msg": "itens_nao_gravados: % de % linhas",
     "src": "supabase/migrations/20261124095500_rpc_registrar_nfe_grava_itens.sql"
+   },
+   {
+    "function": "resolve_integrity_alert",
+    "msg": "access denied: admin role required",
+    "src": "supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql"
    },
    {
     "function": "contas_pagar_alcada_aprovacao",
@@ -72935,8 +73013,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1103,
-   "lines": 85082,
+   "files": 1104,
+   "lines": 85325,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -85701,6 +85779,10 @@
    {
     "file": "supabase/migrations/20260913120000_corrige_credenciais_automacoes_internas.sql",
     "msg": ", jsonb_build_object(\n      "
+   },
+   {
+    "file": "supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql",
+    "msg": ",\n--    { p_alert_id })) é ambígua: "
    }
   ],
   "role_checks": [
@@ -122792,6 +122874,14 @@
    {
     "file": "supabase/migrations/20261113114335_ensure_monthly_partitions_ignora_pai_nao_particionado.sql",
     "line": "v_end := (v_start + interval '1 month')::date;"
+   },
+   {
+    "file": "supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql",
+    "line": "date_trunc('hour', now()), ARRAY['nfe_sefaz'], interval '3 hours'"
+   },
+   {
+    "file": "supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql",
+    "line": "v_esc := public.escalate_stale_integrity_alerts(interval '24 hours');"
    }
   ],
   "percents": [
@@ -152608,15 +152698,6 @@
     "src": "supabase/migrations/20260422120756_9ff79b5f-4781-4825-9569-dffd8d06df9f.sql"
    },
    {
-    "name": "trg_audit_lancamentos_contabeis",
-    "when": "AFTER INSERT OR UPDATE OR DELETE",
-    "table": "lancamentos_contabeis",
-    "function": "fn_auditoria_financeira",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20260422174201_f5188340-31c4-4f70-8003-b8e365e9b727.sql"
-   },
-   {
     "name": "trg_audit_partidas_contabeis",
     "when": "AFTER INSERT OR UPDATE OR DELETE",
     "table": "partidas_contabeis",
@@ -154478,6 +154559,60 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261126193000_analises_credito.sql"
+   },
+   {
+    "name": "trg_audit_contas_pagar",
+    "when": "AFTER INSERT OR UPDATE OR DELETE",
+    "table": "contas_pagar",
+    "function": "audit_trigger_generic",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql"
+   },
+   {
+    "name": "trg_audit_contas_receber",
+    "when": "AFTER INSERT OR UPDATE OR DELETE",
+    "table": "contas_receber",
+    "function": "audit_trigger_generic",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql"
+   },
+   {
+    "name": "trg_audit_transacoes_bancarias",
+    "when": "AFTER INSERT OR UPDATE OR DELETE",
+    "table": "transacoes_bancarias",
+    "function": "audit_trigger_generic",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql"
+   },
+   {
+    "name": "trg_audit_contas_bancarias",
+    "when": "AFTER INSERT OR UPDATE OR DELETE",
+    "table": "contas_bancarias",
+    "function": "audit_trigger_generic",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql"
+   },
+   {
+    "name": "trg_audit_boletos",
+    "when": "AFTER INSERT OR UPDATE OR DELETE",
+    "table": "boletos",
+    "function": "audit_trigger_generic",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql"
+   },
+   {
+    "name": "trg_audit_lancamentos_contabeis",
+    "when": "AFTER INSERT OR UPDATE OR DELETE",
+    "table": "lancamentos_contabeis",
+    "function": "audit_trigger_generic",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql"
    },
    {
     "name": "trg_contas_pagar_alcada_aprovacao",
@@ -156727,10 +156862,10 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260728122339_3830e7ef-be38-411c-ad3c-c952ea97ab89.sql",
+    "src": "supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_core jsonb := '{}'::jsonb; v_nfe jsonb := '{}'::jsonb; v_sefaz jsonb := '{}'::jsonb; v_trib jsonb := '{}'::jsonb; v_esc jsonb := '{}'::jsonb; v_closed integer := 0; v_hour timestamptz; BEGIN BEGIN v_core := public.check_integrity_invariants(); EXCEPTION WHEN OTHERS THEN v_core := jsonb_build_object('success', false, 'error', SQLERRM, 'sqlstate', SQLSTATE); END; IF COALESCE((v_core->>'success')::boolean, false) THEN v_hour := (v_core->>'alert_hour')::timestamptz; v_closed := v_closed + public.close_stale_integrity_alerts( v_hour, ARRAY['entrega','screening','financeiro'], interval '0' ); END IF; BEGIN v_nfe := public.check_nfe_xml_path_invariants(); EXCEPTION WHEN OTHERS THEN v_nfe …",
+    "body": "DECLARE v_core jsonb := '{}'::jsonb; v_nfe jsonb := '{}'::jsonb; v_sefaz jsonb := '{}'::jsonb; v_trib jsonb := '{}'::jsonb; v_esc jsonb := '{}'::jsonb; v_closed integer := 0; BEGIN BEGIN v_core := public.check_integrity_invariants(); EXCEPTION WHEN OTHERS THEN v_core := jsonb_build_object('success', false, 'error', SQLERRM, 'sqlstate', SQLSTATE); END; IF COALESCE((v_core->>'success')::boolean, false) THEN v_closed := v_closed + public.close_stale_integrity_alerts( (v_core->>'alert_hour')::timestamptz, ARRAY['financeiro'], interval '0' ); END IF; BEGIN v_nfe := public.check_nfe_xml_path_invariants(); EXCEPTION WHEN OTHERS THEN v_nfe := jsonb_build_object('success', false, 'error', SQLERRM, 's …",
     "raises": [],
     "tables": []
    },
@@ -156757,21 +156892,6 @@
     "security_definer": true,
     "search_path": true,
     "body": "BEGIN IF NOT public.has_role(auth.uid(), 'admin') THEN RAISE EXCEPTION 'access denied: admin role required' USING ERRCODE = '42501'; END IF; RETURN QUERY SELECT a.id, a.domain, a.invariant, a.severity, a.affected_count, a.reason, a.sample_ids, a.alert_hour, a.resolved_at, a.resolved_reason, a.created_at FROM public.integrity_alerts a WHERE (p_incluir_resolvidos OR a.resolved_at IS NULL) ORDER BY (a.resolved_at IS NOT NULL), a.alert_hour DESC, a.severity LIMIT GREATEST(1, LEAST(COALESCE(p_limit, 100), 500)); END;",
-    "raises": [
-     "access denied: admin role required"
-    ],
-    "tables": [
-     "integrity_alerts"
-    ]
-   },
-   "resolve_integrity_alert": {
-    "args": "p_alert_id uuid",
-    "returns": "boolean",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_rows integer := 0; BEGIN IF NOT public.has_role(auth.uid(), 'admin') THEN RAISE EXCEPTION 'access denied: admin role required' USING ERRCODE = '42501'; END IF; UPDATE public.integrity_alerts SET resolved_at = now(), resolved_by = auth.uid(), resolved_reason = 'manual: encerrado por administrador' WHERE id = p_alert_id AND resolved_at IS NULL; GET DIAGNOSTICS v_rows = ROW_COUNT; RETURN v_rows > 0; END;",
     "raises": [
      "access denied: admin role required"
     ],
@@ -158498,6 +158618,21 @@
     "raises": [],
     "tables": []
    },
+   "resolve_integrity_alert": {
+    "args": "p_alert_id uuid, p_resolution text",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_rows integer := 0; BEGIN IF NOT COALESCE(public.has_role(auth.uid(), 'admin'), false) THEN RAISE EXCEPTION 'access denied: admin role required' USING ERRCODE = '42501'; END IF; UPDATE public.integrity_alerts SET resolved_at = now(), resolved_by = auth.uid(), resolved_reason = 'manual: ' || left( COALESCE(NULLIF(btrim(p_resolution), ''), 'encerrado por administrador'), 500) WHERE id = p_alert_id AND resolved_at IS NULL; GET DIAGNOSTICS v_rows = ROW_COUNT; RETURN v_rows > 0; END;",
+    "raises": [
+     "access denied: admin role required"
+    ],
+    "tables": [
+     "integrity_alerts"
+    ]
+   },
    "contas_pagar_alcada_aprovacao": {
     "args": "",
     "returns": "trigger",
@@ -159227,11 +159362,6 @@
     "src": "supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql"
    },
    {
-    "function": "resolve_integrity_alert",
-    "msg": "access denied: admin role required",
-    "src": "supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql"
-   },
-   {
     "function": "run_observability_rpc",
     "msg": "not authorized",
     "src": "supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql"
@@ -159690,6 +159820,11 @@
     "function": "registrar_nfe_com_creditos",
     "msg": "itens_nao_gravados: % de % linhas",
     "src": "supabase/migrations/20261124095500_rpc_registrar_nfe_grava_itens.sql"
+   },
+   {
+    "function": "resolve_integrity_alert",
+    "msg": "access denied: admin role required",
+    "src": "supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql"
    },
    {
     "function": "contas_pagar_alcada_aprovacao",
@@ -169015,6 +169150,7 @@
    "supabase/migrations/20261126120000_produto_cclasstrib_padrao.sql",
    "supabase/migrations/20261126193000_analises_credito.sql",
    "supabase/migrations/20261129040000_e168_webhook_nonce.sql",
+   "supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql",
    "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql",
    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
    "supabase/tests/sql/lint_function_repairs.test.sql",
@@ -177408,6 +177544,38 @@
     "objkind": "table",
     "roles": "service_role",
     "src": "supabase/migrations/20261129040000_e168_webhook_nonce.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "run_integrity_cycle",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "run_integrity_cycle",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "resolve_integrity_alert",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "resolve_integrity_alert",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql"
    },
    {
     "kind": "revoke",
@@ -187014,7 +187182,7 @@
   },
   "scripts/security/test-canonical-db-gates.mjs": {
    "path": "scripts/security/test-canonical-db-gates.mjs",
-   "lines": 708,
+   "lines": 707,
    "exports": [
     "const EXPECTED_PROJECT_REF",
     "const REQUIRED_MIGRATIONS",
@@ -187133,7 +187301,7 @@
   },
   "scripts/security/test-privilege-baseline.sql": {
    "path": "scripts/security/test-privilege-baseline.sql",
-   "lines": 875,
+   "lines": 876,
    "rule_comments": [
     "28); exige has_role admin, somente leitura, clamp de 720h'),"
    ],
@@ -258196,6 +258364,18 @@
    "path": "supabase/migrations/20261129050000_alinha_buckets_nfe_storage.sql",
    "lines": 40
   },
+  "supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql": {
+   "path": "supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql",
+   "lines": 243,
+   "errors": [
+    ",\n--    { p_alert_id })) é ambígua: "
+   ],
+   "temporal": [
+    "date_trunc('hour', now()), ARRAY['nfe_sefaz'], interval '3 hours'",
+    "v_esc := public.escalate_stale_integrity_alerts(interval '24 hours');"
+   ],
+   "uses_service_role": true
+  },
   "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql": {
    "path": "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql",
    "lines": 296,
@@ -258375,10 +258555,22 @@
   }
  },
  "git": {
-  "sha": "254cbf07414d763b68815eaa6a32583e44066cc9",
+  "sha": "c99e58aab8f5f6630d94bb13778d065aba504d8d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "c99e58a",
+    "date": "2026-11-30",
+    "author": "adm01-debug",
+    "subject": "fix: trilha de auditoria nas tabelas financeiras, fim do log forjado e monitor de integridade restaurado (#608)",
+    "files": [
+     "docs/SECURITY_DEFINER_ATTESTATION.md",
+     "scripts/security/test-canonical-db-gates.mjs",
+     "scripts/security/test-privilege-baseline.sql",
+     "supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql"
+    ]
+   },
    {
     "sha": "254cbf0",
     "date": "2026-11-30",
@@ -258890,15 +259082,6 @@
      "src/routes/layoutRoutes.tsx",
      "tsconfig.tsbuildinfo"
     ]
-   },
-   {
-    "sha": "3b2f142",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "chore: registra auditoria técnica de 20 dimensões (2026-11-28) (#592)",
-    "files": [
-     "docs/auditoria/AUDITORIA_TECNICA_20_DIMENSOES_2026-11-28.md"
-    ]
    }
   ],
   "hot_files": [
@@ -258959,27 +259142,27 @@
     2
    ],
    [
+    "docs/SECURITY_DEFINER_ATTESTATION.md",
+    1
+   ],
+   [
+    "scripts/security/test-canonical-db-gates.mjs",
+    1
+   ],
+   [
+    "scripts/security/test-privilege-baseline.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql",
+    1
+   ],
+   [
     "supabase/migrations/20261130044500_trilha_auditoria_tributaria.sql",
     1
    ],
    [
     "supabase/migrations/20261130043000_revoga_assinaturas_filtro_orfas.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261130041500_valida_saved_filter_subscription_rules.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261130040000_valida_preferencias_anomalia.sql",
-    1
-   ],
-   [
-    "supabase/functions/asaas-webhook/index.ts",
-    1
-   ],
-   [
-    "src/hooks/useBoletos.ts",
     1
    ]
   ]

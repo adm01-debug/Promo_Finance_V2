@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1103,
+ "migrations": 1104,
  "seeds": [],
  "avisos": [
   "204 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -935,6 +935,13 @@
    "funcao": "update_updated_at_column"
   },
   {
+   "nome": "trg_audit_boletos",
+   "quando": "after",
+   "evento": "insert or update or delete",
+   "tabela": "boletos",
+   "funcao": "audit_trigger_generic"
+  },
+  {
    "nome": "update_boletos_updated_at",
    "quando": "before",
    "evento": "update",
@@ -1068,6 +1075,13 @@
    "funcao": "update_updated_at_column"
   },
   {
+   "nome": "trg_audit_contas_bancarias",
+   "quando": "after",
+   "evento": "insert or update or delete",
+   "tabela": "contas_bancarias",
+   "funcao": "audit_trigger_generic"
+  },
+  {
    "nome": "trg_auditoria_contas_bancarias",
    "quando": "after",
    "evento": "insert or update or delete",
@@ -1101,6 +1115,13 @@
    "evento": "update of empresa_id",
    "tabela": "contas_pagar",
    "funcao": "private"
+  },
+  {
+   "nome": "trg_audit_contas_pagar",
+   "quando": "after",
+   "evento": "insert or update or delete",
+   "tabela": "contas_pagar",
+   "funcao": "audit_trigger_generic"
   },
   {
    "nome": "trg_auditoria_contas_pagar",
@@ -1164,6 +1185,13 @@
    "evento": "update of empresa_id",
    "tabela": "contas_receber",
    "funcao": "private"
+  },
+  {
+   "nome": "trg_audit_contas_receber",
+   "quando": "after",
+   "evento": "insert or update or delete",
+   "tabela": "contas_receber",
+   "funcao": "audit_trigger_generic"
   },
   {
    "nome": "trg_auditoria_contas_receber",
@@ -1597,7 +1625,7 @@
    "quando": "after",
    "evento": "insert or update or delete",
    "tabela": "lancamentos_contabeis",
-   "funcao": "fn_auditoria_financeira"
+   "funcao": "audit_trigger_generic"
   },
   {
    "nome": "trg_lanc_numero",
@@ -2438,6 +2466,13 @@
    "evento": "update",
    "tabela": "templates_cobranca",
    "funcao": "update_updated_at"
+  },
+  {
+   "nome": "trg_audit_transacoes_bancarias",
+   "quando": "after",
+   "evento": "insert or update or delete",
+   "tabela": "transacoes_bancarias",
+   "funcao": "audit_trigger_generic"
   },
   {
    "nome": "trg_auditoria_transferencias",
@@ -12755,6 +12790,7 @@
    "usada_em_edges": [],
    "triggers": [
     "set_updated_at_6ccc02b67895ed316b66",
+    "trg_audit_boletos",
     "update_boletos_updated_at"
    ],
    "sem_rls": false,
@@ -15959,6 +15995,7 @@
    ],
    "triggers": [
     "set_updated_at_e4fd639d8315ad49b4d1",
+    "trg_audit_contas_bancarias",
     "trg_auditoria_contas_bancarias",
     "update_contas_bancarias_updated_at"
    ],
@@ -16668,6 +16705,7 @@
     "audit_contas_pagar",
     "set_updated_at_891eba3b06036ba9ea7e",
     "trg_anexos_sync_empresa",
+    "trg_audit_contas_pagar",
     "trg_auditoria_contas_pagar",
     "trg_sync_valor_cp",
     "trg_validar_duplicidade_pagar",
@@ -17422,6 +17460,7 @@
     "on_etapa_cobranca_change",
     "set_updated_at_f4f31d38308fe5dff30a",
     "trg_anexos_sync_empresa",
+    "trg_audit_contas_receber",
     "trg_auditoria_contas_receber",
     "trg_log_receber_status",
     "trg_sync_valor_cr",
@@ -46138,7 +46177,9 @@
     "executar-fechamento-tributario",
     "open-finance"
    ],
-   "triggers": [],
+   "triggers": [
+    "trg_audit_transacoes_bancarias"
+   ],
    "sem_rls": false,
    "nao_usada": false
   },
