@@ -19,7 +19,7 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 | 001 | Inventário executável de `empresa_id` | 1 | não | aberta | — | — | — |
 | 002 | Piloto do predicado em `movimentacoes` | 1 | sim | aberta | — | — | — |
 | 003 | `clientes`: fechar insert sem empresa | 1 | sim | aberta | — | — | — |
-| 004 | `clientes`: trocar as `tenant_*` | 1 | sim | aberta | — | — | — |
+| 004 | `clientes`: trocar as `tenant_*` | 1 | sim | em PR | `claude/fix-clientes-tenant-predicado-261201-1510` / PR a seguir | — | ver bloco `004` |
 | 005 | `clientes`: aposentar `owner_*` | 1 | sim | aberta | — | — | — |
 | 006 | `fornecedores`: backfill de `empresa_id` | 1 | sim | aberta | — | — | — |
 | 007 | `fornecedores`: predicado por empresa | 1 | sim | aberta | — | — | — |
@@ -356,6 +356,29 @@ Os 16 achados refutados pela verificação adversarial não entram nesta tabela:
 | `ACH-TST-03` | Média | Integracao Asaas (Pix, estorno, antecipacao, cobranca) nao tem um unico teste | 090–092 | não |
 | `ACH-TST-04` | Baixa | docs/TESTING.md descreve comandos, diretorio, arquivos e meta de cobertura que nao existem | — | — |
 | `ACH-TST-05` | Baixa | AGENTS.md declara meta de 2689 testes; a contagem real do repo e 2784 em 289 arquivos | 221 | não |
+
+### 004 · `clientes`: as três `tenant_*` passam ao predicado canônico
+
+DDL aplicado em produção por `supabase_db_query` dentro de um `DO` block, arquivo em `supabase/migrations/20261201151000_clientes_tenant_predicado_unico.sql`, versão `20261201151000` no ledger.
+
+**Antes**: `clientes_tenant_select`, `_update` e `_delete` com `(empresa_id IS NULL) OR empresa_membro_ativo(empresa_id)`.
+
+**Depois** — policies de `clientes` que usam o predicado canônico:
+
+```
+clientes_owner_insert/INSERT, clientes_tenant_delete/DELETE,
+clientes_tenant_insert/INSERT, clientes_tenant_select/SELECT,
+clientes_tenant_update/UPDATE
+```
+
+```
+escapes_null     1      (era 6 antes da etapa 003, 4 depois dela)
+total_policies  11      (inalterado: as três foram recriadas, não removidas)
+```
+
+**Divergência do plano**: a verificação da etapa 004 pede `escapes_null = 0`, mas manda explicitamente não tocar nas `clientes_owner_*`, e é `clientes_owner_update` que carrega o último escape. O 0 só é alcançável com a etapa 005, que aposenta as `owner_*`. Medido aqui: **1**, e é essa policy.
+
+**Não executado**: UPDATE/DELETE reais como `authenticated` — mesma limitação do bloco `003` (`exec_sql` é `SECURITY DEFINER` e recusa `SET LOCAL ROLE`).
 
 ## Desvios
 
