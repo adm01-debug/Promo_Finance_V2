@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { useLocation, useNavigationType } from 'react-router-dom';
+import { useLocation, useNavigate, useNavigationType } from 'react-router-dom';
 import { useRecentItems } from '@/hooks/useRecentItems';
 import { useAuth } from '@/hooks/useAuth';
 import {
@@ -10,6 +10,8 @@ import {
   resetNavStack,
 } from '@/lib/navigation';
 import { getScrollPosition, persistScrollPositions, saveScrollPosition } from '@/lib/scrollMemory';
+import { navigateWithUnsavedGuard } from '@/lib/unsaved-guard';
+import { resolveSwNavTarget } from '@/lib/sw-nav';
 
 // Routes to exclude from tracking
 const excludedRoutes = ['/auth', '/404'];
@@ -21,6 +23,24 @@ export function NavigationTracker() {
   const { hasRole } = useAuth();
   const prevPathRef = useRef<string | null>(null);
   const firstRenderRef = useRef(true);
+  const navigate = useNavigate();
+
+  // Clique em notificação com a aba aberta: o service worker foca a aba e
+  // pede a navegação por mensagem (em vez de client.navigate, que recarrega
+  // o documento). Navega in-app, passando pela guarda de não salvos.
+  useEffect(() => {
+    const sw = typeof navigator !== 'undefined' ? navigator.serviceWorker : undefined;
+    if (!sw) return;
+    const onMessage = (event: MessageEvent) => {
+      if (event.origin && event.origin !== window.location.origin) return;
+      const target = resolveSwNavTarget(event.data, window.location.origin);
+      if (!target) return;
+      navigateWithUnsavedGuard(() => navigate(target));
+    };
+    sw.addEventListener('message', onMessage);
+    sw.startMessages?.();
+    return () => sw.removeEventListener('message', onMessage);
+  }, [navigate]);
 
   // Persiste continuamente a posição de scroll da entrada corrente do histórico
   // (memória LRU espelhada em sessionStorage — sobrevive ao reload).
