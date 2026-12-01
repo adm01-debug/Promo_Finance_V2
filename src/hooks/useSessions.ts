@@ -101,9 +101,13 @@ export function useSessions() {
     try {
       const deviceInfo = parseUserAgent(navigator.userAgent);
 
-      // E-012: o IP não sai mais do navegador (era forjável e ia a terceiros).
-      // A linha nasce sem IP e a edge `validate-ip-geo` grava o IP real lido
-      // dos headers do proxy (x-forwarded-for) para a sessão deste usuário.
+      // E-012: o navegador não consulta mais terceiros (ipify) para o IP. A
+      // linha nasce sem IP e a edge `validate-ip-geo` grava o IP lido dos
+      // headers do proxy. ATENÇÃO: isso não torna o IP confiável — as policies
+      // "Users can insert/update own sessions" ainda deixam o próprio usuário
+      // gravar `ip_address` via PostgREST. Falta revogar a coluna para
+      // `authenticated` (DDL) e a edge gravar com service_role após conferir o
+      // dono da sessão. Hoje `createSession` não tem chamador no app.
       const { data: criada, error } = await supabase
         .from('user_sessions')
         .insert({
