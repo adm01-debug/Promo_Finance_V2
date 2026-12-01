@@ -94,7 +94,7 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 | 076 | bling-proxy: refresh que falha para de devolver credencial expirada e… | 1 | não | aberta | — | — | — |
 | 077 | bitrix24-sync: refresh que falha marca a integração e avisa, em vez de… | 1 | não | aberta | — | — | — |
 | 078 | Migration: índice UNIQUE (empresa_id, idempotency_key) em… | 1 | sim | concluída | [#655](https://github.com/adm01-debug/Promo_Finance_V2/pull/655) | `6b5065d` | ver bloco `078` em "Evidências por etapa" |
-| 079 | asaas-proxy: reservar a chave de idempotência no banco ANTES de mandar… | 1 | não | em PR | `claude/fix-reserva-idempotencia-pix-261201-1420` / [#656](https://github.com/adm01-debug/Promo_Finance_V2/pull/656) | — | 9 testes Deno verdes (3 novos) e `deno check` limpo; ver bloco `079` |
+| 079 | asaas-proxy: reservar a chave de idempotência no banco ANTES de mandar… | 1 | não | concluída | [#656](https://github.com/adm01-debug/Promo_Finance_V2/pull/656) | `4f05aae` | 9 testes Deno verdes (3 novos) e `deno check` limpo; ver bloco `079` |
 | 080 | Religar required_status_checks.strict=true no branch protection da main… | 1 | sim | aberta | — | — | — |
 | 081 | Criar o secret SETTINGS_GUARD_TOKEN (PAT fine-grained,… | 1 | sim | aberta | — | — | — |
 | 082 | Settings Guard deve falhar (vermelho) quando o ponto cego ocorrer com… | 1 | sim | aberta | — | — | — |
@@ -423,6 +423,23 @@ Antes da mudança o mesmo comando dava `6 passed`. `deno check --no-config supab
 **Não executado**: a prova de concorrência contra o sandbox do Asaas (duas chamadas simultâneas com a mesma chave) — exige credencial de sandbox e mover dinheiro de verdade, que esta sessão não faz. O comportamento está coberto pelos três testes acima e pelo índice único da etapa 078, medido em produção.
 
 **Herdado do `main`, não introduzido aqui**: `deno lint` acusa 2 `no-empty` em `supabase/functions/asaas-proxy/index.ts:479` e `:487` — presentes antes desta mudança (conferido com `git stash`) e fora do escopo do arquivo no gate de lint do CI.
+### Fora do plano · destinatário de alerta administrativo (0 → 2)
+
+Trabalho pedido pelo dono em 2026-12-01 ("alerta crítico chega a uma pessoa"). O diagnóstico mostrou que o canal de entrega **existe e está armado** — `RESEND_API_KEY`, `RESEND_FROM`, `ALERTS_EMAIL_TO` e `ALERTS_EMAIL_FROM` constam dos segredos do projeto `bwwbeyolnnzppeuhgkcd` (consulta à API de management, só nomes) — e que o que estava quebrado era o **destinatário**: três funções resolviam o e-mail do admin por `profiles.user_id`, coluna preenchida em 1 dos 3 perfis, enquanto os 2 admins casam por `profiles.id`.
+
+Medição em produção, antes e depois do filtro:
+
+```
+destinatarios_filtro_antigo (p.user_id = ur.user_id)  0
+destinatarios_filtro_novo   (p.id      = ur.user_id)  2
+preferencias_cadastradas    (user_digest_preferences) 0
+```
+
+Corrigido em `supabase/functions/monitorar-erros-frontend/index.ts:178-185`, `supabase/functions/digest-silenciamentos-erro/index.ts:180-187` e `supabase/functions/enviar-digest-conformidade/index.ts:71-78` (fallback de admins) e `:263-275` (mapa de e-mail das preferências, hoje dormente por não haver preferência cadastrada). O filtro passa a ser o mesmo que `relatorio-diario-anomalias/index.ts:224` já usava e funciona.
+
+**Herdado do `main`, não introduzido aqui**: `deno check supabase/functions/enviar-digest-conformidade/index.ts` acusa 2 erros `TS2345` na assinatura de `destinatariosAdmin(admin)` — presentes antes da mudança (conferido com `git stash`).
+
+**Não executado**: nenhum e-mail de teste foi disparado em produção; a prova é a contagem de destinatários acima, não um envio.
 
 ## Desvios
 
