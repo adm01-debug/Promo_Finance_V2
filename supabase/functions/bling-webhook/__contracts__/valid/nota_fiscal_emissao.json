@@ -1,0 +1,13 @@
+{
+  "eventId": "01930000-0000-7000-8000-000000000003",
+  "date": "2026-11-20T12:00:00Z",
+  "version": "v1",
+  "companyId": "empresa-anonimizada-0001",
+  "event": "emissao",
+  "module": "Nota Fiscal",
+  "data": {
+    "id": 23456790,
+    "numero": "000124",
+    "serie": "1"
+  }
+}
