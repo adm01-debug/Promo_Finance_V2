@@ -16,14 +16,14 @@
    "src/pages (5)"
   ],
   "servicos_logica": [
-   "src/lib (281)",
+   "src/lib (282)",
    "scripts/graphify (7)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (356)",
+   "co-localizado (__tests__) (367)",
    "outro (118)",
-   "co-localizado (*.test) (50)"
+   "co-localizado (*.test) (53)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "chore(db): regenera tipos Supabase após drift de schema (#647)",
-   "chore(db): versiona 2 migrations já aplicadas em produção (#635, #636) (#646)",
-   "fix: preferência de reduzir movimento reativa (hook próprio com matchMedia)",
-   "fix: contenção de Tab do ConfirmDialog só no diálogo do topo",
-   "fix: CI do env.manifest + 4 achados da revisão automática da PR #645"
+   "chore: matriz de papéis avisa que o E2E RBAC das 9 rotas não roda no CI (E-030)",
+   "chore: matriz de papéis lista as 29 rotas com requiredRoles e ganha teste de contrato (E-030)",
+   "fix: E2E do 404 cobre Voltar em entrada direta e usa seletor por papel (N-005, N-161)",
+   "fix: N-123 guarda de não salvos em todo caminho que troca a empresa dos dados",
+   "fix: N-052 contraste alto no tema claro ganha paleta própria (superfícies brancas)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

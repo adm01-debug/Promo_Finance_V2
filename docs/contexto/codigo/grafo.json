@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2053,
- "arestas": 8650,
+ "nos": 2054,
+ "arestas": 8680,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -54,7 +54,7 @@
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
-   "importado_por": 116
+   "importado_por": 118
   },
   {
    "arquivo": "supabase/functions/_shared/edge-observability.ts",
@@ -93,12 +93,12 @@
    "importado_por": 70
   },
   {
-   "arquivo": "supabase/functions/_shared/auth-guard.ts",
-   "importado_por": 61
+   "arquivo": "src/components/ui/tooltip.tsx",
+   "importado_por": 62
   },
   {
-   "arquivo": "src/components/ui/tooltip.tsx",
-   "importado_por": 60
+   "arquivo": "supabase/functions/_shared/auth-guard.ts",
+   "importado_por": 61
   },
   {
    "arquivo": "supabase/functions/_shared/validation.ts",
@@ -161,7 +161,7 @@
    "importado_por": 26
   },
   {
-   "arquivo": "src/lib/ofx-parser.ts",
+   "arquivo": "src/lib/escopoEmpresa.ts",
    "importado_por": 26
   }
  ],
@@ -279,7 +279,7 @@
   {
    "modulo": "lib",
    "depende_de": 13,
-   "importado_por": 87
+   "importado_por": 88
   },
   {
    "modulo": "hooks",
@@ -289,7 +289,7 @@
   {
    "modulo": "components/ui",
    "depende_de": 4,
-   "importado_por": 82
+   "importado_por": 83
   },
   {
    "modulo": "pages",

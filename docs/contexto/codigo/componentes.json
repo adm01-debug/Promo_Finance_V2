@@ -166,7 +166,7 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 155,
+   "linhas": 160,
    "dominio": null,
    "hooks_locais": [
     "useIsMobile",
@@ -3931,9 +3931,10 @@
     "SessoesConciliacaoPanel"
    ],
    "export_default": null,
-   "linhas": 78,
+   "linhas": 80,
    "dominio": "components/conciliacao",
    "hooks_locais": [
+    "useAuth",
     "useConciliacoes"
    ],
    "tabelas": [],
@@ -6239,7 +6240,7 @@
     "CentroAcoesInteligentes"
    ],
    "export_default": null,
-   "linhas": 170,
+   "linhas": 172,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useAcoesRecomendadas"
@@ -6269,7 +6270,7 @@
     "DashboardExecutivo"
    ],
    "export_default": null,
-   "linhas": 377,
+   "linhas": 379,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useAuth",
@@ -6829,7 +6830,7 @@
     "EmpresaScopeBar"
    ],
    "export_default": null,
-   "linhas": 228,
+   "linhas": 230,
    "dominio": "components/empresa",
    "hooks_locais": [
     "useEmpresaScope"
@@ -7730,7 +7731,7 @@
     "EmpresaSwitcher"
    ],
    "export_default": null,
-   "linhas": 263,
+   "linhas": 274,
    "dominio": "components/layout",
    "hooks_locais": [
     "useUserEmpresas"
@@ -7905,7 +7906,7 @@
     "SidebarNavGroups"
    ],
    "export_default": null,
-   "linhas": 436,
+   "linhas": 438,
    "dominio": "components/layout",
    "hooks_locais": [
     "useAlertasNaoLidos",
@@ -8034,7 +8035,7 @@
     "UnsavedGuardProvider"
    ],
    "export_default": null,
-   "linhas": 330,
+   "linhas": 340,
    "dominio": "components/navigation",
    "hooks_locais": [],
    "tabelas": [],
@@ -8468,7 +8469,7 @@
     "OnboardingTour"
    ],
    "export_default": null,
-   "linhas": 127,
+   "linhas": 137,
    "dominio": "components/onboarding",
    "hooks_locais": [
     "useOnboardingProgress"
@@ -8699,7 +8700,7 @@
     "AlertasTributarios"
    ],
    "export_default": "AlertasTributarios",
-   "linhas": 394,
+   "linhas": 413,
    "dominio": "components/reforma-tributaria",
    "hooks_locais": [
     "useAlertasTributarios",
@@ -8775,7 +8776,7 @@
     "AuditoriaCompliancePanel"
    ],
    "export_default": "AuditoriaCompliancePanel",
-   "linhas": 152,
+   "linhas": 154,
    "dominio": "components/reforma-tributaria",
    "hooks_locais": [
     "useAuditoriaCompliance"
@@ -8923,7 +8924,7 @@
     "DashboardReformaTributaria"
    ],
    "export_default": "DashboardReformaTributaria",
-   "linhas": 315,
+   "linhas": 317,
    "dominio": "components/reforma-tributaria",
    "hooks_locais": [
     "useAlertasTributarios",
@@ -10106,7 +10107,7 @@
     "StandardFilterSection"
    ],
    "export_default": null,
-   "linhas": 60,
+   "linhas": 63,
    "dominio": "components/shared",
    "hooks_locais": [],
    "tabelas": [],
@@ -10369,7 +10370,7 @@
     "CertificadosDigitaisTab"
    ],
    "export_default": null,
-   "linhas": 324,
+   "linhas": 327,
    "dominio": "components/tributario",
    "hooks_locais": [
     "useCertificadosDigitais",
@@ -11664,7 +11665,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 9,
+   "usado_por": 10,
    "orfao": false
   },
   {
@@ -12408,7 +12409,7 @@
     "EmpresaScopeProvider"
    ],
    "export_default": null,
-   "linhas": 194,
+   "linhas": 232,
    "dominio": "contexts",
    "hooks_locais": [
     "useUserEmpresas"
@@ -14263,9 +14264,11 @@
     "InteligenciaOperacionalPage"
    ],
    "export_default": "InteligenciaOperacionalPage",
-   "linhas": 101,
+   "linhas": 104,
    "dominio": "pages",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useAuth"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -14526,7 +14529,7 @@
     "Relatorios"
    ],
    "export_default": "Relatorios",
-   "linhas": 377,
+   "linhas": 383,
    "dominio": "pages",
    "hooks_locais": [
     "useComparativoPeriodos",
@@ -15316,7 +15319,7 @@
     "OnboardingTributario"
    ],
    "export_default": "OnboardingTributario",
-   "linhas": 351,
+   "linhas": 375,
    "dominio": "pages/tributario",
    "hooks_locais": [
     "useAllEmpresas",
@@ -15785,7 +15788,7 @@
     "LayoutProtegido"
    ],
    "export_default": null,
-   "linhas": 18,
+   "linhas": 34,
    "dominio": "routes",
    "hooks_locais": [],
    "tabelas": [],

@@ -2145,6 +2145,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/skeleton.tsx",
+   "src/hooks/useAuth.tsx",
    "src/hooks/useExtratoWebhooks.ts",
    "src/lib/formatters.ts"
   ],
@@ -3700,6 +3701,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/useAcoesRecomendadas.ts",
+   "src/lib/escopoEmpresa.ts",
    "src/lib/formatters.ts",
    "src/lib/utils.ts"
   ],
@@ -4400,6 +4402,7 @@
    "src/components/ui/popover.tsx",
    "src/components/ui/tooltip.tsx",
    "src/hooks/useUserEmpresas.ts",
+   "src/lib/unsaved-guard.ts",
    "src/lib/utils.ts"
   ],
   "src/components/layout/Header.tsx": [
@@ -4981,6 +4984,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/progress.tsx",
    "src/hooks/useAuditoriaCompliance.ts",
+   "src/lib/escopoEmpresa.ts",
    "src/lib/formatters.ts"
   ],
   "src/components/reforma-tributaria/CalculadoraTributos.tsx": [
@@ -6545,7 +6549,8 @@
   ],
   "src/contexts/EmpresaScopeContext.tsx": [
    "src/contexts/useEmpresaScope.ts",
-   "src/hooks/useUserEmpresas.ts"
+   "src/hooks/useUserEmpresas.ts",
+   "src/lib/unsaved-guard.ts"
   ],
   "src/contexts/useEmpresaScope.ts": [
    "src/hooks/useUserEmpresas.ts"
@@ -6704,7 +6709,8 @@
    "src/hooks/useSavedFilterSubscriptions.ts"
   ],
   "src/hooks/useAcoesRecomendadas.ts": [
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/escopoEmpresa.ts"
   ],
   "src/hooks/useAcordosParcelamento.ts": [
    "src/hooks/useAcordosParcelamento.types.ts",
@@ -6718,6 +6724,7 @@
   "src/hooks/useAlertas.ts": [
    "src/contexts/useEmpresaScope.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/escopoEmpresa.ts",
    "src/lib/formatters.ts",
    "src/lib/logger.ts"
   ],
@@ -6726,7 +6733,8 @@
    "src/lib/logger.ts"
   ],
   "src/hooks/useAlertasTributarios.ts": [
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/escopoEmpresa.ts"
   ],
   "src/hooks/useAlertasTributariosCount.ts": [
    "src/integrations/supabase/client.ts"
@@ -6769,6 +6777,7 @@
   "src/hooks/useAprovacoes.ts": [
    "src/hooks/use-toast.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/escopoEmpresa.ts",
    "src/lib/supabase-write.ts",
    "src/lib/toast-confetti.tsx"
   ],
@@ -6777,6 +6786,7 @@
   ],
   "src/hooks/useApuracoesTributarias.ts": [
    "src/integrations/supabase/client.ts",
+   "src/lib/escopoEmpresa.ts",
    "src/lib/formatters.ts"
   ],
   "src/hooks/useAsaas.helpers.ts": [
@@ -6798,6 +6808,7 @@
   ],
   "src/hooks/useAuditoriaCompliance.ts": [
    "src/integrations/supabase/client.ts",
+   "src/lib/escopoEmpresa.ts",
    "src/lib/logger.ts",
    "src/types/reforma-tributaria.ts"
   ],
@@ -6805,7 +6816,8 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/useAuditoriaLancamentos.ts": [
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/escopoEmpresa.ts"
   ],
   "src/hooks/useAuth.tsx": [
    "src/integrations/supabase/types.ts"
@@ -6913,7 +6925,8 @@
   ],
   "src/hooks/useCertificadosDigitais.ts": [
    "src/integrations/supabase/client.ts",
-   "src/lib/edge-function-error.ts"
+   "src/lib/edge-function-error.ts",
+   "src/lib/escopoEmpresa.ts"
   ],
   "src/hooks/useCnaes.ts": [
    "src/lib/tributario/catalogos/repositorio.ts"
@@ -6925,6 +6938,7 @@
   "src/hooks/useCobrancas.ts": [
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts",
+   "src/lib/escopoEmpresa.ts",
    "src/lib/financeiro/valor-recebido-efetivo.ts",
    "src/lib/formatters.ts"
   ],
@@ -7053,6 +7067,7 @@
   ],
   "src/hooks/useCreditosTributarios.ts": [
    "src/integrations/supabase/client.ts",
+   "src/lib/escopoEmpresa.ts",
    "src/lib/formatters.ts"
   ],
   "src/hooks/useCustomFields.ts": [
@@ -7140,6 +7155,7 @@
   ],
   "src/hooks/useExtratoWebhooks.ts": [
    "src/integrations/supabase/client.ts",
+   "src/lib/escopoEmpresa.ts",
    "src/lib/queryClient.ts"
   ],
   "src/hooks/useFechamentoTributario.ts": [
@@ -7164,12 +7180,14 @@
    "src/hooks/financial/useEmpresasConfig.ts"
   ],
   "src/hooks/useFinancialOperations.ts": [
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/escopoEmpresa.ts"
   ],
   "src/hooks/useFluxoCaixa.ts": [
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts",
-   "src/lib/cashflow-scenarios.ts"
+   "src/lib/cashflow-scenarios.ts",
+   "src/lib/escopoEmpresa.ts"
   ],
   "src/hooks/useFluxoCaixaPage.ts": [
    "src/components/ui/quick-date-filters.hooks.ts",
@@ -7189,7 +7207,8 @@
    "src/hooks/useUserEmpresas.ts"
   ],
   "src/hooks/useHealthScoreOperacional.ts": [
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/escopoEmpresa.ts"
   ],
   "src/hooks/useHeatmapTributario.ts": [
    "src/integrations/supabase/client.ts"
@@ -7208,7 +7227,8 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/useIRPJCSLL.ts": [
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/escopoEmpresa.ts"
   ],
   "src/hooks/useImportPlanoContas.ts": [
    "src/integrations/supabase/client.ts",
@@ -7291,7 +7311,8 @@
   ],
   "src/hooks/useNfeRecebidas.ts": [
    "src/contexts/useEmpresaScope.ts",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/escopoEmpresa.ts"
   ],
   "src/hooks/useNfeVinculo.ts": [
    "src/lib/edge-function-error.ts",
@@ -7317,6 +7338,7 @@
   ],
   "src/hooks/useOperacoesTributaveis.ts": [
    "src/integrations/supabase/client.ts",
+   "src/lib/escopoEmpresa.ts",
    "src/lib/formatters.ts",
    "src/types/reforma-tributaria.ts"
   ],
@@ -7350,7 +7372,8 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/usePerDcomp.ts": [
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/escopoEmpresa.ts"
   ],
   "src/hooks/usePermissions.ts": [
    "src/hooks/useAuth.tsx",
@@ -7381,7 +7404,6 @@
    "src/integrations/supabase/types.ts"
   ],
   "src/hooks/usePrefetchRoutes.ts": [
-   "src/hooks/useAlertas.ts",
    "src/pages/Alertas.tsx",
    "src/pages/Aprovacoes.tsx",
    "src/pages/BI.tsx",
@@ -7447,12 +7469,14 @@
   "src/hooks/useReformaTributaria.ts": [
    "src/hooks/use-toast.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/escopoEmpresa.ts",
    "src/lib/reforma-tributaria-calculator.ts",
    "src/lib/secure-random.ts",
    "src/types/reforma-tributaria.ts"
   ],
   "src/hooks/useRegimesEspeciais.ts": [
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/escopoEmpresa.ts"
   ],
   "src/hooks/useRegrasConciliacao.ts": [
    "src/integrations/supabase/client.ts"
@@ -7471,10 +7495,12 @@
   ],
   "src/hooks/useRelatoriosData.ts": [
    "src/integrations/supabase/client.ts",
-   "src/integrations/supabase/types.ts"
+   "src/integrations/supabase/types.ts",
+   "src/lib/escopoEmpresa.ts"
   ],
   "src/hooks/useRelatoriosTributariosAgendados.ts": [
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/escopoEmpresa.ts"
   ],
   "src/hooks/useResumosExecutivos.ts": [
    "src/integrations/supabase/client.ts",
@@ -7482,6 +7508,7 @@
   ],
   "src/hooks/useRetencoesFonte.ts": [
    "src/integrations/supabase/client.ts",
+   "src/lib/escopoEmpresa.ts",
    "src/lib/supabase-write.ts"
   ],
   "src/hooks/useSLOMetrics.ts": [
@@ -7582,7 +7609,8 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/useSplitPayment.ts": [
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/escopoEmpresa.ts"
   ],
   "src/hooks/useSsoDomainResolver.ts": [
    "src/integrations/supabase/client.ts",
@@ -9362,7 +9390,8 @@
    "src/components/dashboard/CentroAcoesInteligentes.tsx",
    "src/components/dashboard/HealthScoreCard.tsx",
    "src/components/dashboard/MetasFinanceirasPanel.tsx",
-   "src/components/dashboard/PlanosAcaoPanel.tsx"
+   "src/components/dashboard/PlanosAcaoPanel.tsx",
+   "src/hooks/useAuth.tsx"
   ],
   "src/pages/MetasFinanceiras.tsx": [
    "src/components/dashboard/MetasFinanceirasPanel.tsx",
@@ -10938,7 +10967,8 @@
   ],
   "src/routes/layoutRoutes.tsx": [
    "src/components/auth/ProtectedRoute.tsx",
-   "src/components/layout/MainLayout.tsx"
+   "src/components/layout/MainLayout.tsx",
+   "src/components/ui/loading-skeleton.tsx"
   ],
   "src/routes/reformaTributariaPages.ts": [
    "src/pages/ReformaTributaria.tsx",

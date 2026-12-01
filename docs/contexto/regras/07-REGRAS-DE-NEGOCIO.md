@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a4c6ed75df` · branch `main` · 2026-12-01 01:40 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f20fa26003` · branch `main` · 2026-12-01 03:04 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5276,7 +5276,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Conta de débito e crédito devem ser diferentes | `src/components/contabilidade/contabilizacao-automatica/useContabilizacaoMutations.ts` |
 | Contas de débito e crédito devem ser diferentes | `src/components/contabilidade/contabilizacao-automatica/useContabilizacaoMutations.ts` |
 | Falha na simulação:  | `src/components/contabilidade/contabilizacao-automatica/useContabilizacaoMutations.ts` |
-| … +836 linhas — lista completa em `context.json` | |
+| … +843 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5335,7 +5335,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261101120500_rls_elisao_catalogo.sql` |
 | `admin_global` | `supabase/migrations/20261101120500_rls_elisao_catalogo.sql` |
 
-## K. Testes como especificação (4416 testes em 393 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4493 testes em 407 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5461,6 +5461,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/components/contas-receber/__tests__/WebhookDlqPanel.test.tsx` | 12 | WebhookDlqPanel · lista so as falhas em aberto, da tabela webhook_dlq · erro de leitura NAO vira fila vazia · usuario sem papel admin NAO ve  … |
 | `src/components/contas-receber/__tests__/vincular-manualmente-baixa.test.tsx` | 12 | VincularManualmenteDialog · consulta os títulos em aberto da empresa, ignorando pagos, recebidos e cancelados · ordena pelo título de valor mais próximo da entrada bancária · não oferece títulos já vinculados no mesmo lote … |
 | `src/components/navigation/__tests__/BackButton.test.tsx` | 12 | BackButton · renders on non-home pages · does NOT render on home page · does NOT render on /dashboard … |
+| `src/hooks/expert-actions/__tests__/financial-actions.aprovacao.test.ts` | 12 | aprovarPagamento · aprova as duas tabelas numa transação só, sem escrita do cliente · usa o fornecedor lido dentro da transação, não o retrato anterior · não confirma ao usuário quando a função recusa a gravação … |
 | `src/lib/__tests__/filterHydrationTelemetry.test.ts` | 12 | filterHydrationTelemetry · registra evento com timestamp ISO · filtra falhas via getHydrationFailures · mantém buffer FIFO limitado a 100 eventos … |
 | `src/lib/__tests__/sefaz-rejection-monitor.test.ts` | 12 | sefaz-rejection-monitor · retorna null quando não há rejeições suficientes · gera alerta tipo aviso ao atingir limite mínimo · gera alerta crítico ao atingir limite superior … |
 | `src/lib/__tests__/sefaz-sem-status-fabricado.test.ts` | 12 | SEFAZ não fabrica status (F11) · sem nada gravado, o status é desconhecido — não  · status gravado sem lastCheck não vira 01/01/1970 · registro gravado pela versão que sorteava status é descartado na leitura … |
@@ -5491,7 +5492,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/hooks/__tests__/useContratos.test.tsx` | 10 | useContratos (listagem) · nao consulta sem empresa e lista com join quando ha empresa · aplica filtro eq(empresa_id) quando empresaId é informado · propaga erro da listagem … |
 | `src/hooks/__tests__/useRegrasConciliacao.test.ts` | 10 | aprenderRegra · ignora padrão curto após normalização · incrementa contador quando regra já existe · insere nova regra quando não encontra padrão … |
 | `src/hooks/__tests__/useRetencoesFonte.darf.test.tsx` | 10 | gerarDARF · emite a guia e marca as retenções numa única transação · não soma valores no cliente: o valor da guia não viaja no payload · id repetido não vira lote parcial … |
-| `src/hooks/expert-actions/__tests__/financial-actions.aprovacao.test.ts` | 10 | aprovarPagamento · aprova as duas tabelas numa transação só, sem escrita do cliente · usa o fornecedor lido dentro da transação, não o retrato anterior · não confirma ao usuário quando a função recusa a gravação … |
 | `src/lib/__tests__/anomalia-routes.test.ts` | 10 | anomalia-routes · getEntidadeUrl · fallback para drill-down quando faltam dados · roteia %s → %s … |
 | `src/lib/__tests__/format-filter-value.test.ts` | 10 | formatFilterValue · valores vazios viram travessão · booleans · números pt-BR … |
 | `src/lib/__tests__/sso-slo-state.test.ts` | 10 | sso-slo-state · persiste e recupera snapshot com timestamp · readSloFailure retorna null quando vazio · readSloFailure retorna null para JSON inválido … |
@@ -5505,11 +5505,14 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/components/contabilidade/elisao/__tests__/nova-simulacao-elisao.test.tsx` | 9 | NovaSimulacaoElisaoDialog · preenche faturamento e compras com os dados reais do periodo · nao conta folha nem impostos como compras (nao geram credito de CBS/IBS) · nao soma notas de compra (sem cliente) ao faturamento … |
 | `src/components/layout/sidebar/sidebarNavState.test.ts` | 9 | isSidebarNavItemActive · exige hash correspondente quando o link aponta para uma âncora · mantém rotas sem hash ativas no mesmo pathname · mantém o item-pai ativo em rotas filhas (detalhe/edição) … |
 | `src/components/tributario/dashboard/__tests__/fiscal-sem-dado.test.tsx` | 9 | heatmap tributario — ano sem faturamento · renderiza o estado vazio em vez de quebrar no insights.mes_pico · resposta sem a chave insights ainda renderiza (nao le antes da guarda) · heatmap tributario — ano parcial … |
+| `src/contexts/__tests__/EmpresaScopeContext.guardaTroca.test.tsx` | 9 | EmpresaScopeContext + guarda de não salvos (N-123) · sidebar: trocar empresa com formulário sujo pede confirmação; cancelar mantém · sidebar: confirmar troca a empresa · sidebar: sem alterações pendentes troca direto … |
 | `src/hooks/__tests__/use-toast.test.ts` | 9 | use-toast (adapter sonner) · variant default delega para sonner com title e description · variant destructive delega para sonner.error · propaga duration … |
+| `src/hooks/__tests__/useAcordosParcelamento.pagamento-rateio.test.tsx` | 9 | registrarPagamento — rateio em contas_receber · rateia pelo saldo devedor quando há pagamento parcial anterior · soma valor_recebido em centavos, sem resíduo de ponto flutuante (E-018) · aborta a quitação quando uma conta contratada não volta do select … |
 | `src/hooks/__tests__/useCashbackSimulador.test.ts` | 9 | useCashbackSimulador · estado inicial: elegível, cesta padrão e alíquotas de 2026 · calcula cashback por categoria conforme LC 214/2025 · inelegível quando renda acima do limite (3 salários mínimos) … |
 | `src/hooks/__tests__/useConsultaTributaria.test.tsx` | 9 | consultarTributos · propaga erro de transporte da edge function · propaga erro lógico devolvido no corpo (status 200 com { error }) · encaminha os parâmetros no body da invocação … |
 | `src/hooks/__tests__/useDashboardMetrics.test.ts` | 9 | useDashboardMetrics · soma saldoTotal corretamente · repassa totalReceber calculado pela RPC totais_contas_receber · calcula inadimplência como percentual de vencidas sobre total a receber … |
 | `src/hooks/__tests__/useKeyboardShortcuts.test.ts` | 9 | useKeyboardShortcuts · registra o listener de keydown UMA única vez mesmo com re-renders · remove o listener de keydown no unmount · Alt+D navega para o dashboard … |
+| `src/lib/__tests__/export-utils.seguranca.test.ts` | 9 | escapeHtml · escapa caracteres que abrem HTML · exportToCSV · neutraliza fórmulas vindas de texto (CSV injection) … |
 | `src/lib/__tests__/paginar-postgrest.test.ts` | 9 | paginarTudo · le tudo quando cabe numa pagina · le todas as paginas quando o total passa de uma · servidor que devolve menos que a janela: avanca pelo RECEBIDO … |
 | `src/lib/__tests__/sefaz-contingency-state.test.ts` | 9 | sefaz-contingency :: state · activateContingency salva modo, motivo e activatedAt · deactivateContingency reseta modo e contadores · registerCommunicationFailure ativa offline após 3 falhas … |
 | `src/lib/__tests__/sharedFiltersExport.test.ts` | 9 | sharedFiltersExport > buildBundle · constrói bundle limpo, ignorando papéis inválidos · sharedFiltersExport > parseBundle · aceita bundle válido e higieniza papéis … |
@@ -5528,8 +5531,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/components/cobranca/previsao/__tests__/risco.test.ts` | 8 | teveAtraso · titulo ABERTO e ja vencido conta como atraso · vencido conta, cancelado nao conta · pago depois do vencimento conta; pago antes, nao … |
 | `src/components/financeiro/__tests__/AnexoList.storage.test.tsx` | 8 | AnexoList — remoção · remove o objeto do storage usando o caminho extraído da URL · não apaga a linha quando o storage recusa a remoção · falha quando o delete do banco não atinge linha alguma … |
 | `src/components/nfe/__tests__/sefaz-sem-metrica-fabricada.test.tsx` | 8 | painel da SEFAZ não exibe métrica fabricada (F11) · status desconhecido: banner diz  · status desconhecido:  · sem medição, os cards não mostram latência nem uptime numéricos … |
+| `src/components/onboarding/__tests__/OnboardingTour.retomada.test.tsx` | 8 | indiceRetomada · retoma no passo seguinte ao último concluído, limitado ao último passo · OnboardingTour - retomada (N-122) · usuário novo começa do passo 0 … |
 | `src/hooks/__tests__/colunasReligadas.test.tsx` | 8 | movimentações e transferências · insert de movimentação leva conta, vínculos, origem e observações · cancelar transferência grava cancelado_em · créditos tributários … |
-| `src/hooks/__tests__/useAcordosParcelamento.pagamento-rateio.test.tsx` | 8 | registrarPagamento — rateio em contas_receber · rateia pelo saldo devedor quando há pagamento parcial anterior · aborta a quitação quando uma conta contratada não volta do select · propaga falha de escrita em contas_receber sem quitar o acordo … |
 | `src/hooks/__tests__/useImportacaoXMLNFe.creditos.test.tsx` | 8 | importarNFes — créditos CBS/IBS · grava nota e créditos numa chamada só, e contabiliza depois de confirmado · invalida a lista de notas fiscais para a nota importada aparecer · manda natureza_operacao e created_by para a função decidir, não os descarta … |
 | `src/hooks/__tests__/useKeyboardNavigation.test.tsx` | 8 | useKeyboardNavigation · navigates back to in-app entry on Alt+ArrowLeft · goes up to parent route on Alt+ArrowLeft without in-app history · navigates forward on Alt+ArrowRight … |
 | `src/lib/__tests__/ip-mask.test.ts` | 8 | ip-mask · retorna  · não mascara quando desabilitado · mascara os dois últimos octetos de IPv4 … |
@@ -5557,7 +5560,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/hooks/financial/__tests__/views.schemas.test.ts` | 7 | views.schemas — parseRows · aceita linhas válidas mínimas de contas a receber · aceita linhas válidas mínimas de contas a pagar · preserva colunas adicionais via passthrough … |
 | `src/lib/__tests__/adaptive-chunk.test.ts` | 7 | adaptive-chunk (AIMD) · respeita clamp inicial entre min e max · cresce aditivamente quando latência ≤ alvo · reduz multiplicativamente quando latência acima da tolerância … |
 | `src/lib/__tests__/edge-functions.security.test.ts` | 7 | Edge Functions — superfície com service_role · encontra as edge functions do projeto · as funções privilegiadas auditadas provam a origem antes da ação · webhooks públicos autenticam a origem e falham fechados … |
-| `src/lib/__tests__/export-utils.seguranca.test.ts` | 7 | escapeHtml · escapa caracteres que abrem HTML · exportToCSV · neutraliza fórmulas vindas de texto (CSV injection) … |
 | `src/lib/__tests__/optimistic-lock.test.ts` | 7 | updateComLockOtimista · atualiza quando a versão vista ainda é a atual e devolve a nova versão · rejeita com ConflitoVersaoError quando a linha mudou desde a leitura · rejeita quando a linha não existe mais (erro genérico, não conflito) … |
 | `src/lib/__tests__/postgrest-filtros.test.ts` | 7 | valorPostgrest · envolve o valor em aspas duplas · escapa aspas duplas e barras invertidas · padraoIlikeContem … |
 | `src/lib/__tests__/queryClient.retry.test.ts` | 7 | shouldRetryQuery · não repete PostgrestError de RLS (42501) · não repete PGRST116 (nenhuma linha) · não repete violação de constraint (23*) nem erro de dados (22*) … |
@@ -5578,7 +5580,9 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `supabase/functions/reprocessar-creditos-ibscbs/__tests__/reprocessar_test.ts` | 7 | montarCreditos — nota 2026 destacada gera credito informativo (saldo 0) · montarCreditos — nota 2027+ destacada gera credito apropriavel (saldo cheio) · montarCreditos — sem grupo nao inventa credito · montarCreditos — grupo presente com valores zerados nao gera credito … |
 | `src/components/admin/__tests__/fiscal-health-ibscbs.test.tsx` | 6 | FiscalHealthBadge -- metrica IBS/CBS nao fabricada (etapa 57) · sem empresaId -> badge IBS/CBS nao aparece · com empresaId mas sem verificacao previa -> badge IBS/CBS nao aparece · 20 de 100 sem IBS/CBS -> exibe IBS/CBS 80% … |
 | `src/components/contabilidade/contabilizacao-automatica/buildDryRunPayload.test.ts` | 6 | buildDryRunPayload · passa no schema strict (sem lote_quantidade, evento_id uuid) · com ignoreRules envia ignore_rules e continua válido · categoria  … |
+| `src/components/reforma-tributaria/__tests__/AlertasTributarios.test.tsx` | 6 | AlertasTributarios — escopo de empresa (E-051) · sem empresa escolhida, consulta as empresas do seletor em lista explícita · usa a empresa do filtro do dashboard · sem nenhuma empresa, pede seleção em vez de afirmar que está tudo em dia … |
 | `src/components/ui/__tests__/confirm-dialog.foco.test.tsx` | 6 | ConfirmDialog — gestão de foco · ao abrir, o foco vai para Cancelar · Tab no último controle volta para o primeiro (não escapa do diálogo) · Shift+Tab no primeiro controle vai para o último … |
+| `src/hooks/__tests__/escopoEmpresa.failClosed.test.tsx` | 6 | E-051 — escopo de empresa fail-closed · sem empresa ativa → supabase.from não é chamado · com empresa ativa → toda consulta filtra pela empresa · sem empresa (%s) → supabase.from não é chamado … |
 | `src/hooks/__tests__/useAlertasPreditivos.test.ts` | 6 | useAlertasPreditivos · gera alerta de ruptura quando saldo projetado fica negativo · detecta concentração de risco quando cliente >30% do total · não gera alertas se cenário saudável … |
 | `src/hooks/__tests__/useCertificadosDigitais.upload.test.tsx` | 6 | useUploadCertificado — erro da Edge Function · leva o motivo devolvido pela função até o toast · aceita  · cai para a mensagem PT-BR do status quando o corpo não traz motivo … |
 | `src/hooks/__tests__/useConciliacao.confirmar.test.tsx` | 6 | confirmarConciliacao · confirma pelo proxy sem reescrever nada fora da transação · manda os metadados de compensação junto com a confirmação · não manda bloco de compensação quando não houve ajuste … |
@@ -5587,6 +5591,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/hooks/__tests__/useCreditosTributarios.test.tsx` | 6 | useCreditosTributarios ? informativo x dispon?vel (etapa 48) · cr?dito destacado no XML conta como dispon?vel · cr?dito estimado N?O conta como dispon?vel e vai para informativo · cr?dito sem efeito tribut?rio (2026) N?O conta como dispon?vel … |
 | `src/hooks/__tests__/useExpertContext.inadimplencia.test.tsx` | 6 | indicadores do EXPERT com a carteira vencida · carteira 100% vencida reporta 100%, não 0% · carteira mista continua proporcional · liquidez e cobertura contam a dívida a pagar vencida … |
 | `src/hooks/__tests__/useFluxoCaixa.test.ts` | 6 | useFluxoCaixaKPIs · calcula saldoTotal, totalReceber, totalPagar e previsão · useFluxoCaixaProjetado · retorna dias+1 entradas iniciadas com saldo inicial … |
+| `src/hooks/__tests__/useKeyboardShortcuts.filtroLocal.test.tsx` | 6 | atalho  · o campo de busca das listas é o filtro local marcado · com o foco em input, textarea ou contenteditable o  · sem filtro local na tela não intercepta a tecla … |
 | `src/hooks/__tests__/useLancamentosContabeis.rollback.test.tsx` | 6 | useImportLancamentosLote — rollback do cabeçalho órfão · importa sem remover nada quando as partidas gravam · remove o cabeçalho quando as partidas falham · denuncia no relatório quando o próprio rollback é recusado … |
 | `src/hooks/expert-actions/__tests__/financial-actions.colunas.test.ts` | 6 | criarContaPagar · grava user_id do autor e data_emissao · criarContaReceber · grava user_id do autor (e não created_by) … |
 | `src/lib/__tests__/concurrency-limiter.test.ts` | 6 | concurrency-limiter · nunca ultrapassa o limite configurado · setLimit aumenta libera tarefas pendentes imediatamente · setLimit trata valores inválidos (mínimo 1) … |
@@ -5601,6 +5606,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/tributario/__tests__/rbt12.test.ts` | 6 | calcularRBT12 · deve somar os últimos 12 meses quando houver histórico completo · deve proporcionalizar quando houver menos de 12 meses (início de atividade) · deve retornar 0 se não houver faturamento anterior … |
 | `src/lib/tributario/__tests__/resumo-mva-st.test.ts` | 6 | resumo de cobertura da carga real de protocolos · aceita integralmente a carga semeada, sem rejeições · cobre as 27 unidades federadas em todos os protocolos · descreve a faixa de MVA por protocolo … |
 | `src/lib/tributario/calculadora/__tests__/presumido-atividade-servicos.test.ts` | 6 | presunção da parcela de serviços por atividade · aplica o percentual legal de %s com 100%% de serviços · mantém 32% na parcela de serviços quando a atividade é mercantil · respeita overrides explícitos acima da derivação por atividade … |
+| `src/pages/tributario/OnboardingTributario.retomada.test.tsx` | 6 | passoComApoio · recua para o passo que tem dado de apoio · OnboardingTributario - retomada do rascunho (N-121) · rascunho no passo 2 com cnpjData salvo retoma direto no passo 2 … |
 | `src/pages/tributario/oportunidades-elisao/__tests__/AnaliseTab.catalogo.test.tsx` | 6 | AnaliseTab — catálogo não avaliado · lista a estratégia catalogada que não tem detector, com o valor de referência · NÃO lista a catalogada cujo equivalente o motor já avalia · soma só o que não é avaliado … |
 | `src/test/scenarios/__tests__/faults.spec.ts` | 6 | faults · reorder é permutação (mesmo multiset) · duplicate mantém todos os originais e não perde nenhum · shouldFail(none) nunca falha … |
 | `src/test/scenarios/__tests__/indices-simulation.spec.ts` | 6 | simulação de índices contábeis · executa ${CENARIOS} cenários sem NaN, Infinity ou exceção · empresa sem movimento não gera indicadores de razão zerados (usa  · classificação é monotônica em relação ao valor … |
@@ -5629,17 +5635,11 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/tributario/__tests__/catalogos-lotes.test.ts` | 5 | buscarReferenciasFiscais — leitura em lotes · divide 301 NCMs em dois lotes e soma as linhas dos dois · divide cClassTribs no mesmo tamanho de lote · le os fundamentos dos mesmos codigos sem contá-los como lote de catalogo … |
 | `src/lib/tributario/__tests__/catalogos-saude.test.ts` | 5 | calcularSaudeCatalogos · retorna saudável e score 100 sem divergências nem rejeições · classifica como crítico quando há divergência crítica · conta rejeições de overlay como atenção mesmo sem divergências … |
 | `src/lib/tributario/__tests__/restauracao-snapshot.test.ts` | 5 | restauração reprodutível de snapshots · remove campos opcionais ausentes no snapshot · preserva os campos presentes no snapshot · não muta o objeto de parâmetros correntes … |
+| `src/routes/__tests__/matriz-papeis.contract.test.ts` | 5 | MATRIZ_PAPEIS.md × requiredRoles das rotas (E-030) · o parser encontra as rotas protegidas por papel no código · o documento lista exatamente as rotas com requiredRoles, com os mesmos papéis · as 9 rotas do E-030 aparecem no documento … |
 | `src/types/__tests__/tipo-cobranca-vocabulario.test.ts` | 5 | vocabulário de tipo_cobranca · as opções de Contas a Receber são todas valores do enum do banco · nenhuma opção oferece o valor inexistente  · cartão aparece dividido em crédito e débito, como no banco … |
 | `supabase/functions/ci-security-gate-log/index.test.ts` | 5 | ci-security-gate-log: OPTIONS responde 200 sem efeitos colaterais · ci-security-gate-log: 405 em método diferente de POST · ci-security-gate-log: 503 quando o segredo não está configurado · ci-security-gate-log: 401 com segredo incorreto e zero efeitos antes do guard … |
 | `supabase/functions/monitor-health/index.test.ts` | 5 | problema novo: grava alerta e notifica · alerta não lido das últimas 2h: não grava e não notifica · alerta já marcado como lido e incidente persistindo: grava de novo, mas NÃO notifica · recriações sem envio não renovam o cooldown: passadas 2h do envio, o lembrete volta … |
-| `supabase/functions/n8n-callback/index.test.ts` | 5 | n8n-callback: OPTIONS responde 200 sem tocar body ou DB · n8n-callback: 405 para método inválido · n8n-callback: 503 quando o segredo não está configurado · n8n-callback: 401 com segredo incorreto … |
-| `supabase/functions/notify-performance-alert/index.test.ts` | 5 | notify-performance-alert: OPTIONS responde 200 sem guard nem I/O · notify-performance-alert: 405 em método inválido · notify-performance-alert: preserva falha de misconfig do guard e não toca body/fetch/DB · notify-performance-alert: 401 do guard bloqueia efeitos antes do body … |
-| `supabase/functions/sefaz-dfe-puxar/__tests__/telemetry_concurrency_test.ts` | 5 | telemetria: logs estruturados contêm cStat, cb_open e duration_ms por CNPJ · circuit breaker aberto pula execução sem chamar SEFAZ · backoff pendente (next_run_at futuro) pula execução · concorrência: dois CNPJs em paralelo mantêm cursores independentes … |
-| `src/components/admin/telemetry/__tests__/AcessosSuspeitosPanel.test.tsx` | 4 | AcessosSuspeitosPanel · consulta get_acessos_suspeitos com os parametros canonicos · falha na consulta NAO vira auditoria limpa · achado critico aparece na tabela |
-| `src/components/auth/__tests__/ProtectedRoute.papel.test.tsx` | 4 | ProtectedRoute + papel · mostra carregando enquanto o papel não resolveu, sem  · libera a rota quando o papel chega · usuário visualizador recebe  |
-| `src/components/contabilidade/elisao/__tests__/simulador-tab.test.tsx` | 4 | SimuladorTab · mostra estado vazio quando não há cenários · renderiza os números reais gravados no cenário · abre a memória de cálculo no  |
-| `src/components/dashboard/__tests__/DashboardExecutivo.duplicidades.test.tsx` | 4 | DashboardExecutivo — escopo por empresa do card de duplicidades · usa a empresa atual no queryKey e filtra a consulta por ela · a seleção explícita do filtro tem precedência sobre a empresa atual · sem empresa atual não aplica filtro (sentinela  |
-| … +93 linhas — lista completa em `context.json` | | |
+| … +107 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6235,4 +6235,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | no limite de 400 linhas do eslint) e mantido aqui porque o problema nao e | `src/lib/paginar-postgrest.ts` |
 | * O PostgREST corta a resposta no seu limite de linhas e nao sinaliza o corte, | `src/lib/paginar-postgrest.ts` |
 | * Y-coordinate (mm) onde o conteúdo da página deve começar, | `src/lib/pdf-layout.ts` |
-| … +594 linhas — lista completa em `context.json` | |
+| … +593 linhas — lista completa em `context.json` | |

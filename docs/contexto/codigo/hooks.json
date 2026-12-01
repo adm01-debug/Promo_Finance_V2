@@ -406,7 +406,7 @@
     "src/components/contas-receber/ContaReceberForm.tsx",
     "src/components/navigation/UnsavedGuardProvider.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/components/quick-create/QuickCreateModal.hooks.tsx",
@@ -627,7 +627,7 @@
     "src/pages/Orcamentos.tsx",
     "src/pages/tributario/ObrigacoesAcessorias.tsx"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/hooks/bling/useContatos.ts",
@@ -1103,7 +1103,7 @@
    "hooks_exportados": [
     "useAcoesRecomendadas"
    ],
-   "linhas": 56,
+   "linhas": 64,
    "dominio": "hooks",
    "tabelas": [
     "acoes_recomendadas"
@@ -1122,7 +1122,7 @@
    "usado_por_arquivos": [
     "src/components/dashboard/CentroAcoesInteligentes.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useAcordosParcelamento.helpers.ts",
@@ -1145,7 +1145,7 @@
    "hooks_exportados": [
     "useAcordosParcelamento"
    ],
-   "linhas": 468,
+   "linhas": 471,
    "dominio": "hooks",
    "tabelas": [
     "acordos_parcelamento",
@@ -1194,7 +1194,7 @@
     "useMarcarAlertaComoLido",
     "useMarcarTodosAlertasComoLidos"
    ],
-   "linhas": 210,
+   "linhas": 204,
    "dominio": "hooks",
    "tabelas": [
     "alertas",
@@ -1210,16 +1210,15 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 6,
+   "usado_por": 5,
    "usado_por_arquivos": [
     "src/components/alertas/AlertaComponents.tsx",
     "src/components/alertas/alerta-components.config.ts",
     "src/components/layout/Header.tsx",
     "src/components/layout/sidebar/SidebarNavGroups.tsx",
-    "src/hooks/usePrefetchRoutes.ts",
     "src/pages/Alertas.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useAlertasPreditivos.ts",
@@ -1249,7 +1248,7 @@
    "hooks_exportados": [
     "useAlertasTributarios"
    ],
-   "linhas": 346,
+   "linhas": 367,
    "dominio": "hooks",
    "tabelas": [
     "alertas_tributarios",
@@ -1279,7 +1278,7 @@
     "src/components/tributario/dashboard/ProximosVencimentosTimeline.tsx",
     "src/hooks/useDashboardTributario.ts"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 5
   },
   {
    "arquivo": "src/hooks/useAlertasTributariosCount.ts",
@@ -1593,7 +1592,7 @@
     "useUpdateFluxoNivel",
     "useVerificarAprovacaoNecessaria"
    ],
-   "linhas": 578,
+   "linhas": 579,
    "dominio": "hooks",
    "tabelas": [
     "aprovacao_comentarios",
@@ -1622,7 +1621,7 @@
     "src/components/pix-hub/AprovacaoRapidaMobile.tsx",
     "src/hooks/useContasPagarLogic.ts"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/hooks/useAprovacoesPendentesCount.ts",
@@ -1657,7 +1656,7 @@
    "hooks_exportados": [
     "useApuracoesTributarias"
    ],
-   "linhas": 395,
+   "linhas": 400,
    "dominio": "hooks",
    "tabelas": [
     "apuracoes_tributarias",
@@ -1684,7 +1683,7 @@
     "src/components/reforma-tributaria/RelatoriosContabeisTributarios.tsx",
     "src/components/reforma-tributaria/apuracao/ApuracaoDetalheCard.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useAsaas.helpers.ts",
@@ -1830,7 +1829,7 @@
    "hooks_exportados": [
     "useAuditoriaCompliance"
    ],
-   "linhas": 251,
+   "linhas": 257,
    "dominio": "hooks",
    "tabelas": [
     "apuracoes_tributarias",
@@ -1849,7 +1848,7 @@
    "usado_por_arquivos": [
     "src/components/reforma-tributaria/AuditoriaCompliancePanel.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useAuditoriaIA.ts",
@@ -1883,7 +1882,7 @@
    "hooks_exportados": [
     "useAuditoriaLancamentos"
    ],
-   "linhas": 107,
+   "linhas": 110,
    "dominio": "hooks",
    "tabelas": [
     "auditoria_financeira"
@@ -1898,7 +1897,7 @@
    "usado_por_arquivos": [
     "src/components/contabilidade/AuditoriaLancamentosPanel.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
@@ -1914,7 +1913,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 115,
+   "usado_por": 117,
    "usado_por_arquivos": [
     "src/components/admin/AnomaliaToastHistorico.tsx",
     "src/components/admin/CronJobsStatus.tsx",
@@ -1934,6 +1933,7 @@
     "src/components/compras/PedidoCompraDetailDialog.tsx",
     "src/components/conciliacao/ExtratoPreviewStep.tsx",
     "src/components/conciliacao/RegrasConciliacaoPanel.tsx",
+    "src/components/conciliacao/SessoesConciliacaoPanel.tsx",
     "src/components/configuracoes/SecuritySettings.tsx",
     "src/components/configuracoes/SecurityStatusBanner.tsx",
     "src/components/contabilidade/DreBalancoTab.tsx",
@@ -1944,8 +1944,7 @@
     "src/components/contas-receber/ContaReceberForm.tsx",
     "src/components/contas-receber/WebhookDlqPanel.tsx",
     "src/components/contratos/GestaoContratos.tsx",
-    "src/components/dashboard-receber/ReceberKpis.tsx",
-    "src/components/dashboard/AlertasOrcamento.tsx"
+    "src/components/dashboard-receber/ReceberKpis.tsx"
    ],
    "coberto_por_testes": 1
   },
@@ -2494,7 +2493,7 @@
     "useToggleCertificado",
     "useUploadCertificado"
    ],
-   "linhas": 107,
+   "linhas": 114,
    "dominio": "hooks",
    "tabelas": [
     "empresas_certificados"
@@ -2513,7 +2512,7 @@
    "usado_por_arquivos": [
     "src/components/tributario/CertificadosDigitaisTab.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useCnaes.ts",
@@ -2557,7 +2556,7 @@
     "src/pages/tributario/OnboardingTributario.parts.tsx",
     "src/pages/tributario/OnboardingTributario.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useCobrancas.ts",
@@ -2570,7 +2569,7 @@
     "useTopDevedores",
     "useUpdateEtapaCobranca"
    ],
-   "linhas": 367,
+   "linhas": 368,
    "dominio": "hooks",
    "tabelas": [
     "contas_receber",
@@ -2590,7 +2589,7 @@
     "src/hooks/useDashboardMetrics.ts",
     "src/pages/Cobrancas.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useComparativoConformidade.ts",
@@ -3171,7 +3170,7 @@
     "useCreditosPorChaves",
     "useCreditosTributarios"
    ],
-   "linhas": 445,
+   "linhas": 446,
    "dominio": "hooks",
    "tabelas": [
     "creditos_tributarios",
@@ -3196,7 +3195,7 @@
     "src/components/reforma-tributaria/RelatoriosContabeisTributarios.tsx",
     "src/components/reforma-tributaria/RelatoriosContabeisTributariosTabs.tsx"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/hooks/useCustomFields.ts",
@@ -3737,7 +3736,7 @@
     "useWebhooksLog",
     "useWebhooksRecentes"
    ],
-   "linhas": 82,
+   "linhas": 84,
    "dominio": "hooks",
    "tabelas": [
     "conciliacoes",
@@ -3759,7 +3758,7 @@
     "src/components/conciliacao/ExtratoBancarioPanel.tsx",
     "src/components/conciliacao/SessoesConciliacaoPanel.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useFechamentoTributario.ts",
@@ -3910,7 +3909,7 @@
     "usePlanoContas",
     "useTransferencias"
    ],
-   "linhas": 284,
+   "linhas": 285,
    "dominio": "hooks",
    "tabelas": [
     "formas_pagamento",
@@ -3931,7 +3930,7 @@
     "src/components/contas-bancarias/TransferenciaDialog.tsx",
     "src/pages/Movimentacoes.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useFluxoCaixa.ts",
@@ -3940,7 +3939,7 @@
     "useFluxoCaixaKPIs",
     "useFluxoCaixaProjetado"
    ],
-   "linhas": 252,
+   "linhas": 257,
    "dominio": "hooks",
    "tabelas": [
     "contas_bancarias",
@@ -3959,7 +3958,7 @@
    "usado_por_arquivos": [
     "src/hooks/useFluxoCaixaPage.ts"
    ],
-   "coberto_por_testes": 3
+   "coberto_por_testes": 4
   },
   {
    "arquivo": "src/hooks/useFluxoCaixaPage.ts",
@@ -4094,7 +4093,7 @@
    "hooks_exportados": [
     "useHealthScoreOperacional"
    ],
-   "linhas": 54,
+   "linhas": 56,
    "dominio": "hooks",
    "tabelas": [
     "health_scores_operacionais"
@@ -4113,7 +4112,7 @@
    "usado_por_arquivos": [
     "src/components/dashboard/HealthScoreCard.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useHeatmapTributario.ts",
@@ -4464,7 +4463,7 @@
    "hooks_exportados": [
     "useIRPJCSLL"
    ],
-   "linhas": 386,
+   "linhas": 385,
    "dominio": "hooks",
    "tabelas": [
     "apuracoes_irpj_csll",
@@ -4482,7 +4481,7 @@
    "usado_por_arquivos": [
     "src/components/reforma-tributaria/ModuloIRPJCSLL.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useKeyboardNavigation.ts",
@@ -4512,7 +4511,7 @@
    "hooks_exportados": [
     "useKeyboardShortcuts"
    ],
-   "linhas": 276,
+   "linhas": 290,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -4530,7 +4529,7 @@
     "src/components/layout/KeyboardShortcutsDialog.tsx",
     "src/components/layout/KeyboardShortcutsProvider.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useLancamentosContabeis.ts",
@@ -4837,7 +4836,7 @@
    "hooks_exportados": [
     "useNfeRecebidas"
    ],
-   "linhas": 82,
+   "linhas": 84,
    "dominio": "hooks",
    "tabelas": [
     "nfe_recebidas"
@@ -4855,7 +4854,7 @@
     "src/pages/tributario/NfeRecebidas.helpers.ts",
     "src/pages/tributario/NfeRecebidas.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useNfeVinculo.ts",
@@ -4940,7 +4939,7 @@
    "hooks_exportados": [
     "useOnboardingProgress"
    ],
-   "linhas": 114,
+   "linhas": 125,
    "dominio": "hooks",
    "tabelas": [
     "user_onboarding_progress"
@@ -4959,7 +4958,7 @@
     "src/components/configuracoes/NotificacoesPreferencias.tsx",
     "src/components/onboarding/OnboardingTour.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useOpenFinance.ts",
@@ -4992,7 +4991,7 @@
    "hooks_exportados": [
     "useOperacoesTributaveis"
    ],
-   "linhas": 435,
+   "linhas": 433,
    "dominio": "hooks",
    "tabelas": [
     "notas_fiscais",
@@ -5014,7 +5013,7 @@
     "src/components/reforma-tributaria/OperacoesLista.tsx",
     "src/components/reforma-tributaria/RelatoriosContabeisTributarios.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useOportunidadesElisao.ts",
@@ -5233,7 +5232,7 @@
     "src/components/reforma-tributaria/per-dcomp/PerDcompFormDialog.tsx",
     "src/components/reforma-tributaria/per-dcomp/PerDcompTable.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/usePermissions.ts",
@@ -5823,7 +5822,7 @@
    "hooks_exportados": [
     "useReformaTributaria"
    ],
-   "linhas": 366,
+   "linhas": 375,
    "dominio": "hooks",
    "tabelas": [
     "apuracoes_tributarias",
@@ -5850,7 +5849,7 @@
     "src/components/reforma-tributaria/DashboardReformaTributaria.tsx",
     "src/components/reforma-tributaria/SimuladorCenariosTributarios.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useRegimesEspeciais.ts",
@@ -5875,7 +5874,7 @@
    "usado_por_arquivos": [
     "src/components/reforma-tributaria/ComparativoRegimesPanel.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useRegrasConciliacao.ts",
@@ -5999,7 +5998,7 @@
     "useRelatorioKPIs",
     "useResumosSemanais"
    ],
-   "linhas": 415,
+   "linhas": 423,
    "dominio": "hooks",
    "tabelas": [
     "contas_pagar",
@@ -6017,14 +6016,14 @@
     "src/components/relatorios/RelatoriosResumosSemanais.tsx",
     "src/pages/Relatorios.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useRelatoriosTributariosAgendados.ts",
    "hooks_exportados": [
     "useRelatoriosTributariosAgendados"
    ],
-   "linhas": 123,
+   "linhas": 124,
    "dominio": "hooks",
    "tabelas": [
     "relatorios_tributarios_agendados"
@@ -6041,7 +6040,7 @@
    "usado_por_arquivos": [
     "src/components/tributario/dashboard/RelatoriosAgendadosCard.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useResumosExecutivos.ts",
@@ -6074,7 +6073,7 @@
    "hooks_exportados": [
     "useRetencoesFonte"
    ],
-   "linhas": 332,
+   "linhas": 330,
    "dominio": "hooks",
    "tabelas": [
     "darfs",
@@ -6099,7 +6098,7 @@
     "src/components/reforma-tributaria/retencoes/ResumoPorTipoGrid.tsx",
     "src/components/reforma-tributaria/retencoes/RetencoesTable.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useSavedFilterAlerts.ts",
@@ -6638,7 +6637,7 @@
    "usado_por_arquivos": [
     "src/components/reforma-tributaria/SplitPaymentPanel.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useSSO.ts",

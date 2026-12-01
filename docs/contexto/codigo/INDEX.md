@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a4c6ed75df5a4dad96e50fd46334e3bd9b23d737` (2026-11-30T22:38:30-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f20fa260033f029a141462ae5ad7f2caa2d5bded` (2026-11-30T23:58:03-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2491), SQL (1182), Markdown (233), JavaScript (77), Python (46), JSON (45), Shell (29), YAML (26)
+- linguagens: TypeScript (2506), SQL (1182), Markdown (233), JavaScript (77), Python (46), JSON (45), Shell (29), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,21 +34,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4180 |
-| arquivos_codigo | 2612 |
-| linhas_codigo | 470804 |
+| arquivos_total | 4195 |
+| arquivos_codigo | 2627 |
+| linhas_codigo | 472899 |
 | rotas | 131 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
 | itens_menu | 120 |
-| modulos | 129 |
+| modulos | 130 |
 | componentes | 989 |
 | hooks | 281 |
 | edge_functions | 114 |
 | tabelas | 321 |
 | migrations | 1108 |
 | cron_jobs | 30 |
-| testes | 567 |
+| testes | 581 |
 | workflows | 20 |
 | scripts | 117 |
 | docs_md | 233 |
@@ -57,8 +57,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - telas: src/pages (128)
 - componentes: src/components (775), src/pages (209), src/hooks (2)
 - hooks: src/hooks (245), src/components (27), src/pages (5)
-- servicos_logica: src/lib (281), scripts/graphify (7), src/integrations (3)
-- testes: co-localizado (__tests__) (356), outro (118), co-localizado (*.test) (50)
+- servicos_logica: src/lib (282), scripts/graphify (7), src/integrations (3)
+- testes: co-localizado (__tests__) (367), outro (118), co-localizado (*.test) (53)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/integrity (17), scripts/security (16), scripts/ci (15)
@@ -110,7 +110,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 0 | 0 | 235 | 454 | 59 | 187 |
 | hooks/bling | 0 | 0 | 11 | 39 | 2 | 9 |
 | hooks/financial | 0 | 0 | 10 | 18 | 1 | 13 |
-| lib | 0 | 0 | 69 | 10 | 3 | 9 |
+| lib | 0 | 0 | 70 | 10 | 3 | 9 |
 | lib/brazilian-validators | 0 | 0 | 9 | 0 | 0 | 0 |
 | lib/contabil | 0 | 0 | 5 | 0 | 0 | 0 |
 | lib/export-contabil | 0 | 0 | 8 | 0 | 0 | 0 |
@@ -451,7 +451,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - env de integração (só nomes): ASAAS_API_KEY, ASAAS_WEBHOOK_TOKEN, BITRIX24_ACCESS_TOKEN, BITRIX24_CLIENT_ID, BITRIX24_CLIENT_SECRET, BLING_CLIENT_ID, BLING_CLIENT_SECRET, CHAMPIONS_CREDITO_CALLBACK_SECRET, CHAMPIONS_CREDITO_WEBHOOK_SECRET, CI_GATE_LOG_SECRET, CNPJA_API_KEY, CONTADOR_INVITE_SECRET, CRON_DISPATCH_SECRET, EDGE_SENTRY_DSN, LOVABLE_API_KEY, MAPBOX_ACCESS_TOKEN, N8N_DISPATCH_SECRET, OPENAI_API_KEY, OPEN_FINANCE_CLIENT_ID, OPEN_FINANCE_CLIENT_SECRET, REGUA_CRON_SECRET, RESEND_API_KEY, RESEND_FROM, SEFAZ_CRON_SECRET, SENTRY_DSN, SENTRY_ENVIRONMENT, SLACK_WEBHOOK_URL, SUPABASE_JWT_SECRET, VITE_BLING_CLIENT_ID, VITE_SENTRY_DSN
 
 ## Permissões / papéis
-- papéis no código: user (24), alert (19), system (19), admin (18), status (14), assistant (5), AMBOS (4), ORIGEM (4), dialog (4), financeiro (4), img (4), list (4), progressbar (4), region (4), DESTINO (3), presentation (3), visualizador (3), RESPONSAVEL (2), anon (2), authenticated (2), combobox (2), contador_readonly (2), MEMBRO (1), agent (1), button (1), checkbox (1), editor (1), group (1), link (1), listitem (1), note (1), operacional (1), radiogroup (1), root (1), separator (1), service_role (1), sup (1), tool (1), treeitem (1)
+- papéis no código: user (24), admin (19), alert (19), system (19), status (15), assistant (5), AMBOS (4), ORIGEM (4), dialog (4), financeiro (4), img (4), list (4), progressbar (4), region (4), DESTINO (3), presentation (3), visualizador (3), RESPONSAVEL (2), anon (2), authenticated (2), combobox (2), contador_readonly (2), MEMBRO (1), agent (1), button (1), checkbox (1), editor (1), group (1), link (1), listitem (1), note (1), operacional (1), radiogroup (1), root (1), separator (1), service_role (1), sup (1), tool (1), treeitem (1)
 - enums de papel: app_role: admin|financeiro|operacional|visualizador|financeiro|operacional|visualizador|financeiro|operacional|visualizador|contador|viewer|manager|operator|viewer; org_papel: RESPONSAVEL|ADMIN|MEMBRO|LEITOR
 - guards: src/components/auth/EmpresaGuard.tsx, src/components/auth/ProtectedRoute.tsx, src/components/navigation/UnsavedGuardProvider.tsx · rotas protegidas: 121 · públicas: /__especimes, /*, /auth, /auth/corporate, /contador/:token, /convite/:token, /design-system-debug, /reset-password, /status, /theme-diagnostics
 - feature flags: ENABLE_AUTHENTICATED_VISUAL_SNAPSHOTS, ENABLE_PRODUCTION_SIMULATION_AUDIT, FEATURE_X, nova-tela, novo-inbox
@@ -481,17 +481,17 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - bun.lock (19)
 - scripts/integrity/baseline/schema-counts.json (17)
 - scripts/integrity/baseline/expected-policies.json (13)
-- src/integrations/supabase/types.ts (11)
+- src/integrations/supabase/types.ts (10)
 - docs/receitafederal/PLANO_100_ETAPAS_RT_RFB.md (9)
 - docs/receitafederal/PLANO_CONFORMIDADE_RT_RECEITAFEDERAL_100_ETAPAS.md (9)
-- .github/workflows/ci.yml (7)
+- src/App.tsx (7)
+- src/hooks/useAprovacoes.ts (7)
 - src/hooks/useImportacaoXMLNFe.ts (7)
+- supabase/config.toml (7)
+- .github/workflows/ci.yml (6)
 - docs/ci/README.md (6)
-- docs/prod-readiness.md (6)
-- env.manifest.json (6)
 - scripts/automation.config.json (6)
 - scripts/integrity/baseline/expected-crons.json (6)
-- src/App.tsx (6)
 
 ## Workflows
 - `actionlint.yml` — Workflow Linter (actionlint + zizmor) (pull_request, push, workflow_dispatch)
@@ -617,7 +617,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/HEALTHCHECK.md` — Healthcheck pós-corte (68 linhas)
 - `docs/INVENTARIO_FUNCIONALIDADES.md` — 📋 Inventário Completo de Funcionalidades e Ferramentas (586 linhas)
 - `docs/INVENTARIO_REPOSITORIO.md` — 📋 INVENTÁRIO COMPLETO DO PROJETO FINANCEIRO (181 linhas)
-- `docs/MATRIZ_PAPEIS.md` — Matriz papel × rota × acesso a dados (62 linhas)
+- `docs/MATRIZ_PAPEIS.md` — Matriz papel × rota × acesso a dados (103 linhas)
 - `docs/MIGRATIONS_ADR.md` — ADR — Migrations Consolidadas (356 migrations) (79 linhas)
 - `docs/MIGRATION_CHECKLIST.md` — Checklist de Migração — Schema, RLS/Policies e Índices entre Projetos Supabase (199 linhas)
 - `docs/MODULARIZATION_REPORT.md` — Relatório de Modularização (>400 linhas) (41 linhas)
@@ -652,21 +652,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
-- 2026-11-30 `a4c6ed7` chore(db): regenera tipos Supabase após drift de schema (#647)
-- 2026-11-30 `8fbb446` chore(db): versiona 2 migrations já aplicadas em produção (#635, #636) (#646)
-- 2026-11-30 `6c23b7d` fix: preferência de reduzir movimento reativa (hook próprio com matchMedia)
-- 2026-11-30 `e2018de` fix: contenção de Tab do ConfirmDialog só no diálogo do topo
-- 2026-11-30 `6a636d1` fix: CI do env.manifest + 4 achados da revisão automática da PR #645
-- 2026-11-30 `f688ac2` fix: preferência "reduzir movimento" ignorada em 2 pontos (N-106, N-107)
-- 2026-11-30 `6a9df96` fix: regra ESLint de env nunca disparava + horário do cron sem fuso
-- 2026-11-30 `c916c84` fix: Configurações mostrava controles e garantias que não existem
-- 2026-11-30 `252ec20` fix: score de crédito tratava título que vence hoje como atrasado (E-019)
-- 2026-11-30 `de2dc01` fix: Ctrl+K com dois handlers em conflito + campo de busca do Header decorativo
-- 2026-11-30 `8e35165` fix: 7 gaps da auditoria de frontend 2026-11-22 (E-026/035/048/098/115/121/127)
-- 2026-11-30 `4ff0c7e` fix: 3 gaps da auditoria UX 2026-11-22 (manifest, breadcrumb, aprovação de pagamento)
-- 2026-11-30 `40bd97f` fix: 6 gaps de acessibilidade da auditoria UX 2026-11-22 (#644)
-- 2026-11-30 `d2fc24d` fix: 4 problemas de UI/acessibilidade da auditoria UX 2026-11-22 (#643)
-- 2026-11-30 `a934469` fix: 4 problemas de navegação da auditoria UX 2026-11-22 (#642)
+- 2026-11-30 `f20fa26` chore: matriz de papéis avisa que o E2E RBAC das 9 rotas não roda no CI (E-030)
+- 2026-11-30 `7ea2cc5` chore: matriz de papéis lista as 29 rotas com requiredRoles e ganha teste de contrato (E-030)
+- 2026-11-30 `3613820` fix: E2E do 404 cobre Voltar em entrada direta e usa seletor por papel (N-005, N-161)
+- 2026-11-30 `6128e58` fix: N-123 guarda de não salvos em todo caminho que troca a empresa dos dados
+- 2026-11-30 `0e4b082` fix: N-052 contraste alto no tema claro ganha paleta própria (superfícies brancas)
+- 2026-11-30 `c3c9d6e` chore: N-185 teste do ?redirect= do ProtectedRoute no deep-link anônimo
+- 2026-11-30 `de004be` feat: N-177 atalho "/" foca o filtro local da tela
+- 2026-11-30 `28c50ae` fix: N-123 trocar de empresa com formulário sujo pede confirmação
+- 2026-11-30 `81bc5b9` fix: N-122 tour de onboarding retoma do passo salvo
+- 2026-11-30 `a8a68a1` fix: N-121 retomar onboarding tributário não cai mais em tela vazia
+- 2026-11-30 `2f383fc` fix: N-052 tokens de navegação e foco no modo alto contraste + teste
+- 2026-11-30 `655d8b3` fix: modo alto contraste ainda não aplicava em produção (prefers-contrast: high)
+- 2026-11-30 `0b2f441` fix: N-051 barra à esquerda no item ativo da sidebar + teste
+- 2026-11-30 `dc3a542` feat: E-066 Suspense com esqueleto dentro do layout de rota
+- 2026-11-30 `f0e2c23` fix: aba de alertas tributários não mostra "em dia" sem empresa (E-051)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

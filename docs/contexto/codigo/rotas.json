@@ -288,7 +288,7 @@
     "dialog",
     "progressbar"
    ],
-   "arquivos_puxados": 153
+   "arquivos_puxados": 154
   },
   {
    "protegida": false,
@@ -1819,7 +1819,7 @@
     "dialog",
     "progressbar"
    ],
-   "arquivos_puxados": 30
+   "arquivos_puxados": 31
   },
   {
    "protegida": true,
@@ -1906,7 +1906,7 @@
    "papeis": [
     "dialog"
    ],
-   "arquivos_puxados": 42
+   "arquivos_puxados": 43
   },
   {
    "protegida": true,
@@ -1990,7 +1990,7 @@
     "dialog",
     "progressbar"
    ],
-   "arquivos_puxados": 93
+   "arquivos_puxados": 94
   },
   {
    "protegida": true,
@@ -2433,7 +2433,7 @@
    "papeis": [
     "progressbar"
    ],
-   "arquivos_puxados": 61
+   "arquivos_puxados": 62
   },
   {
    "protegida": true,
@@ -2639,7 +2639,7 @@
    "papeis": [
     "dialog"
    ],
-   "arquivos_puxados": 78
+   "arquivos_puxados": 79
   },
   {
    "protegida": true,
@@ -3359,7 +3359,7 @@
     "system",
     "user"
    ],
-   "arquivos_puxados": 77
+   "arquivos_puxados": 78
   },
   {
    "protegida": true,
@@ -3713,7 +3713,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 171
+   "arquivos_puxados": 172
   },
   {
    "protegida": true,
@@ -4253,7 +4253,7 @@
     "region",
     "status"
    ],
-   "arquivos_puxados": 260
+   "arquivos_puxados": 261
   },
   {
    "protegida": false,
@@ -4403,7 +4403,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 69
+   "arquivos_puxados": 70
   },
   {
    "protegida": true,
@@ -4607,7 +4607,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 139
+   "arquivos_puxados": 140
   },
   {
    "protegida": true,
@@ -5266,7 +5266,7 @@
     "dialog",
     "progressbar"
    ],
-   "arquivos_puxados": 153
+   "arquivos_puxados": 154
   },
   {
    "protegida": true,
@@ -5953,7 +5953,7 @@
    "papeis": [
     "progressbar"
    ],
-   "arquivos_puxados": 50
+   "arquivos_puxados": 51
   },
   {
    "protegida": true,
@@ -6222,7 +6222,7 @@
    "papeis": [
     "progressbar"
    ],
-   "arquivos_puxados": 33
+   "arquivos_puxados": 34
   },
   {
    "protegida": true,
@@ -6401,7 +6401,7 @@
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 22
+   "arquivos_puxados": 23
   },
   {
    "protegida": true,
@@ -6534,7 +6534,7 @@
     "alert",
     "progressbar"
    ],
-   "arquivos_puxados": 134
+   "arquivos_puxados": 135
   },
   {
    "protegida": true,
@@ -6940,7 +6940,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 63
+   "arquivos_puxados": 64
   },
   {
    "protegida": true,
@@ -7092,7 +7092,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 173
+   "arquivos_puxados": 174
   },
   {
    "protegida": true,
@@ -7244,7 +7244,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 173
+   "arquivos_puxados": 174
   },
   {
    "protegida": true,
@@ -7368,7 +7368,7 @@
     "alert",
     "progressbar"
    ],
-   "arquivos_puxados": 91
+   "arquivos_puxados": 92
   },
   {
    "protegida": false,
@@ -7864,7 +7864,7 @@
     "progressbar",
     "user"
    ],
-   "arquivos_puxados": 161
+   "arquivos_puxados": 162
   },
   {
    "protegida": true,
@@ -7954,7 +7954,7 @@
    "papeis": [
     "progressbar"
    ],
-   "arquivos_puxados": 53
+   "arquivos_puxados": 54
   },
   {
    "protegida": true,
@@ -8265,7 +8265,7 @@
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 29
+   "arquivos_puxados": 30
   },
   {
    "protegida": true,
@@ -8323,7 +8323,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 57
+   "arquivos_puxados": 58
   },
   {
    "protegida": true,
@@ -8444,7 +8444,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 58
+   "arquivos_puxados": 59
   },
   {
    "protegida": true,
@@ -8733,7 +8733,7 @@
     "progressbar",
     "user"
    ],
-   "arquivos_puxados": 161
+   "arquivos_puxados": 162
   },
   {
    "protegida": true,
@@ -9101,7 +9101,7 @@
    "papeis": [
     "progressbar"
    ],
-   "arquivos_puxados": 73
+   "arquivos_puxados": 74
   },
   {
    "protegida": true,
@@ -9393,7 +9393,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 29
+   "arquivos_puxados": 30
   },
   {
    "protegida": true,
@@ -9731,7 +9731,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 46
+   "arquivos_puxados": 47
   },
   {
    "protegida": true,
@@ -10050,7 +10050,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 67
+   "arquivos_puxados": 68
   },
   {
    "protegida": true,
@@ -10119,7 +10119,7 @@
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 49
+   "arquivos_puxados": 50
   },
   {
    "protegida": true,
@@ -10333,7 +10333,7 @@
     "alert",
     "progressbar"
    ],
-   "arquivos_puxados": 64
+   "arquivos_puxados": 65
   },
   {
    "protegida": true,
@@ -10397,7 +10397,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 41
+   "arquivos_puxados": 42
   },
   {
    "protegida": true,

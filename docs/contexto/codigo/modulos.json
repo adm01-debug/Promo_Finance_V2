@@ -6,7 +6,7 @@
   {
    "modulo": "__tests__",
    "arquivos": 0,
-   "testes": 1,
+   "testes": 2,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -793,7 +793,7 @@
   {
    "modulo": "components/auth",
    "arquivos": 14,
-   "testes": 2,
+   "testes": 3,
    "linhas": 2237,
    "itens_menu": [],
    "telas": [],
@@ -1883,7 +1883,7 @@
    "modulo": "components/conciliacao",
    "arquivos": 30,
    "testes": 2,
-   "linhas": 6104,
+   "linhas": 6106,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2821,7 +2821,7 @@
    "modulo": "components/dashboard",
    "arquivos": 26,
    "testes": 2,
-   "linhas": 4541,
+   "linhas": 4545,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3363,7 +3363,7 @@
    "modulo": "components/empresa",
    "arquivos": 3,
    "testes": 0,
-   "linhas": 498,
+   "linhas": 500,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4125,8 +4125,8 @@
   {
    "modulo": "components/layout",
    "arquivos": 27,
-   "testes": 2,
-   "linhas": 2540,
+   "testes": 3,
+   "linhas": 2553,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4304,8 +4304,8 @@
   {
    "modulo": "components/navigation",
    "arquivos": 5,
-   "testes": 1,
-   "linhas": 1031,
+   "testes": 2,
+   "linhas": 1041,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4536,8 +4536,8 @@
   {
    "modulo": "components/onboarding",
    "arquivos": 3,
-   "testes": 1,
-   "linhas": 943,
+   "testes": 2,
+   "linhas": 953,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5392,8 +5392,8 @@
   {
    "modulo": "components/reforma-tributaria",
    "arquivos": 68,
-   "testes": 9,
-   "linhas": 11756,
+   "testes": 10,
+   "linhas": 11779,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5781,7 +5781,7 @@
    "modulo": "components/shared",
    "arquivos": 15,
    "testes": 0,
-   "linhas": 2068,
+   "linhas": 2071,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6044,7 +6044,7 @@
    "modulo": "components/tributario",
    "arquivos": 55,
    "testes": 5,
-   "linhas": 7106,
+   "linhas": 7109,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6366,7 +6366,8 @@
     "pages/dev",
     "pages/fornecedores",
     "pages/organizacoes",
-    "pages/tributario"
+    "pages/tributario",
+    "routes"
    ],
    "depende_de_modulos": [
     "components/filters",
@@ -6655,7 +6656,7 @@
    "modulo": "contexts",
    "arquivos": 2,
    "testes": 0,
-   "linhas": 239,
+   "linhas": 277,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6693,7 +6694,9 @@
     "VITE_VAPID_PUBLIC_KEY"
    ],
    "flags": [],
-   "papeis": [],
+   "papeis": [
+    "dialog"
+   ],
    "diretos": {
     "edges": [],
     "tabelas": [],
@@ -6710,14 +6713,15 @@
     "pages/tributario"
    ],
    "depende_de_modulos": [
-    "hooks"
+    "hooks",
+    "lib"
    ],
    "pacotes_externos": []
   },
   {
    "modulo": "contexts/__tests__",
    "arquivos": 0,
-   "testes": 1,
+   "testes": 2,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -6746,7 +6750,7 @@
    "modulo": "hooks",
    "arquivos": 235,
    "testes": 9,
-   "linhas": 37493,
+   "linhas": 37593,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -8326,7 +8330,7 @@
   {
    "modulo": "hooks/__tests__",
    "arquivos": 0,
-   "testes": 66,
+   "testes": 69,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -8501,7 +8505,7 @@
    "modulo": "hooks/expert-actions",
    "arquivos": 4,
    "testes": 4,
-   "linhas": 705,
+   "linhas": 708,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -8912,9 +8916,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 69,
+   "arquivos": 70,
    "testes": 2,
-   "linhas": 9722,
+   "linhas": 9778,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -9053,6 +9057,7 @@
     "components/ui",
     "components/vendedores",
     "components/wrappers",
+    "contexts",
     "hooks",
     "hooks/bling",
     "hooks/expert-actions",
@@ -9098,6 +9103,7 @@
     "@tanstack/react-query",
     "canvas-confetti",
     "clsx",
+    "dompurify",
     "jspdf",
     "jspdf-autotable",
     "jszip",
@@ -9940,7 +9946,7 @@
    "modulo": "pages",
    "arquivos": 109,
    "testes": 1,
-   "linhas": 20413,
+   "linhas": 20422,
    "itens_menu": [
     "Action Matrix Audit",
     "Alertas",
@@ -11953,8 +11959,8 @@
   {
    "modulo": "pages/tributario",
    "arquivos": 85,
-   "testes": 1,
-   "linhas": 12443,
+   "testes": 2,
+   "linhas": 12483,
    "itens_menu": [
     "Arquitetura Modular",
     "Cashback Simulador",
@@ -12271,7 +12277,7 @@
    "modulo": "routes",
    "arquivos": 17,
    "testes": 0,
-   "linhas": 1360,
+   "linhas": 1376,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -13140,6 +13146,7 @@
    "depende_de_modulos": [
     "components/auth",
     "components/layout",
+    "components/ui",
     "pages",
     "pages/admin",
     "pages/clientes",
@@ -13152,9 +13159,37 @@
    ]
   },
   {
+   "modulo": "routes/__tests__",
+   "arquivos": 0,
+   "testes": 2,
+   "linhas": 0,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [],
+   "depende_de_modulos": [],
+   "pacotes_externos": []
+  },
+  {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 21,
+   "testes": 22,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

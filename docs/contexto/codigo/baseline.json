@@ -2,197 +2,197 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a4c6ed75df5a4dad96e50fd46334e3bd9b23d737",
+  "commit": "f20fa260033f029a141462ae5ad7f2caa2d5bded",
   "branch": "main",
-  "data_commit": "2026-11-30T22:38:30-03:00",
+  "data_commit": "2026-11-30T23:58:03-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
    {
-    "sha": "a4c6ed7",
+    "sha": "f20fa26",
     "data": "2026-11-30",
-    "assunto": "chore(db): regenera tipos Supabase após drift de schema (#647)"
+    "assunto": "chore: matriz de papéis avisa que o E2E RBAC das 9 rotas não roda no CI (E-030)"
    },
    {
-    "sha": "8fbb446",
+    "sha": "7ea2cc5",
     "data": "2026-11-30",
-    "assunto": "chore(db): versiona 2 migrations já aplicadas em produção (#635, #636) (#646)"
+    "assunto": "chore: matriz de papéis lista as 29 rotas com requiredRoles e ganha teste de contrato (E-030)"
    },
    {
-    "sha": "6c23b7d",
+    "sha": "3613820",
     "data": "2026-11-30",
-    "assunto": "fix: preferência de reduzir movimento reativa (hook próprio com matchMedia)"
+    "assunto": "fix: E2E do 404 cobre Voltar em entrada direta e usa seletor por papel (N-005, N-161)"
    },
    {
-    "sha": "e2018de",
+    "sha": "6128e58",
     "data": "2026-11-30",
-    "assunto": "fix: contenção de Tab do ConfirmDialog só no diálogo do topo"
+    "assunto": "fix: N-123 guarda de não salvos em todo caminho que troca a empresa dos dados"
    },
    {
-    "sha": "6a636d1",
+    "sha": "0e4b082",
     "data": "2026-11-30",
-    "assunto": "fix: CI do env.manifest + 4 achados da revisão automática da PR #645"
+    "assunto": "fix: N-052 contraste alto no tema claro ganha paleta própria (superfícies brancas)"
    },
    {
-    "sha": "f688ac2",
+    "sha": "c3c9d6e",
     "data": "2026-11-30",
-    "assunto": "fix: preferência \"reduzir movimento\" ignorada em 2 pontos (N-106, N-107)"
+    "assunto": "chore: N-185 teste do ?redirect= do ProtectedRoute no deep-link anônimo"
    },
    {
-    "sha": "6a9df96",
+    "sha": "de004be",
     "data": "2026-11-30",
-    "assunto": "fix: regra ESLint de env nunca disparava + horário do cron sem fuso"
+    "assunto": "feat: N-177 atalho \"/\" foca o filtro local da tela"
    },
    {
-    "sha": "c916c84",
+    "sha": "28c50ae",
     "data": "2026-11-30",
-    "assunto": "fix: Configurações mostrava controles e garantias que não existem"
+    "assunto": "fix: N-123 trocar de empresa com formulário sujo pede confirmação"
    },
    {
-    "sha": "252ec20",
+    "sha": "81bc5b9",
     "data": "2026-11-30",
-    "assunto": "fix: score de crédito tratava título que vence hoje como atrasado (E-019)"
+    "assunto": "fix: N-122 tour de onboarding retoma do passo salvo"
    },
    {
-    "sha": "de2dc01",
+    "sha": "a8a68a1",
     "data": "2026-11-30",
-    "assunto": "fix: Ctrl+K com dois handlers em conflito + campo de busca do Header decorativo"
+    "assunto": "fix: N-121 retomar onboarding tributário não cai mais em tela vazia"
    },
    {
-    "sha": "8e35165",
+    "sha": "2f383fc",
     "data": "2026-11-30",
-    "assunto": "fix: 7 gaps da auditoria de frontend 2026-11-22 (E-026/035/048/098/115/121/127)"
+    "assunto": "fix: N-052 tokens de navegação e foco no modo alto contraste + teste"
    },
    {
-    "sha": "4ff0c7e",
+    "sha": "655d8b3",
     "data": "2026-11-30",
-    "assunto": "fix: 3 gaps da auditoria UX 2026-11-22 (manifest, breadcrumb, aprovação de pagamento)"
+    "assunto": "fix: modo alto contraste ainda não aplicava em produção (prefers-contrast: high)"
    },
    {
-    "sha": "40bd97f",
+    "sha": "0b2f441",
     "data": "2026-11-30",
-    "assunto": "fix: 6 gaps de acessibilidade da auditoria UX 2026-11-22 (#644)"
+    "assunto": "fix: N-051 barra à esquerda no item ativo da sidebar + teste"
    },
    {
-    "sha": "d2fc24d",
+    "sha": "dc3a542",
     "data": "2026-11-30",
-    "assunto": "fix: 4 problemas de UI/acessibilidade da auditoria UX 2026-11-22 (#643)"
+    "assunto": "feat: E-066 Suspense com esqueleto dentro do layout de rota"
    },
    {
-    "sha": "a934469",
+    "sha": "f0e2c23",
     "data": "2026-11-30",
-    "assunto": "fix: 4 problemas de navegação da auditoria UX 2026-11-22 (#642)"
+    "assunto": "fix: aba de alertas tributários não mostra \"em dia\" sem empresa (E-051)"
    },
    {
-    "sha": "40f4863",
+    "sha": "e860f58",
     "data": "2026-11-30",
-    "assunto": "fix: modo alto contraste não aplicava nada + remove host CSP não usado (#641)"
+    "assunto": "fix: realtime de alertas tributários respeita o escopo de empresa (E-051)"
    },
    {
-    "sha": "0f21f3b",
+    "sha": "457aa6b",
     "data": "2026-11-30",
-    "assunto": "fix: CNPJ alfanumérico (Receita Federal) rejeitado por validadores e máscaras (#640)"
+    "assunto": "fix: escopo de empresa fail-closed em alertas, painéis de inteligência e auditoria contábil (E-051)"
    },
    {
-    "sha": "f7926ee",
+    "sha": "82c486a",
     "data": "2026-11-30",
-    "assunto": "fix: vencimento de boleto some após reinício do fator FEBRABAN (#639)"
+    "assunto": "fix: escopo de empresa fail-closed no painel de aprovações (E-051)"
    },
    {
-    "sha": "adf547b",
+    "sha": "dbb3415",
     "data": "2026-11-30",
-    "assunto": "fix: menu lateral mostrava itens de admin pra qualquer papel (#638)"
+    "assunto": "fix: escopo de empresa fail-closed nos hooks tributários (E-051)"
    },
    {
-    "sha": "02568d2",
+    "sha": "3709093",
     "data": "2026-11-30",
-    "assunto": "fix: pedido de compra podia ser aprovado pelo próprio solicitante (#637)"
+    "assunto": "fix: escopo de empresa fail-closed nos hooks de leitura restantes (E-051)"
    },
    {
-    "sha": "6873898",
+    "sha": "683ad98",
     "data": "2026-11-30",
-    "assunto": "docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#623)"
+    "assunto": "fix: N-004 corrige registro do que /status pública expõe"
    },
    {
-    "sha": "73dbe06",
+    "sha": "451c582",
     "data": "2026-11-30",
-    "assunto": "fix: retenção de 5 anos para audit_logs das 6 tabelas financeiras (#624)"
+    "assunto": "fix: E-009/N-004 /theme-diagnostics só em DEV; /status pública documentada"
    },
    {
-    "sha": "c99e58a",
+    "sha": "74da005",
     "data": "2026-11-30",
-    "assunto": "fix: trilha de auditoria nas tabelas financeiras, fim do log forjado e monitor de integridade restaurado (#608)"
+    "assunto": "fix: E-018 soma valor_recebido da quitação do acordo em centavos"
    },
    {
-    "sha": "254cbf0",
+    "sha": "a9db65e",
     "data": "2026-11-30",
-    "assunto": "fix: trilha de auditoria tributária automática nunca existia em produção (#622)"
+    "assunto": "fix: E-002 aprovação pela IA recusa solicitação fora do escopo de empresas"
    },
    {
-    "sha": "0371eed",
+    "sha": "1229bcf",
     "data": "2026-11-30",
-    "assunto": "fix: trigger de revogação de assinaturas órfãs de filtro salvo nunca existia em produção (#621)"
+    "assunto": "fix: E-001 sanitiza popup de impressão do exportToPDF sem document.write"
    }
   ],
-  "arquivos_mudados_7d": 567,
+  "arquivos_mudados_7d": 626,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
-    "mudancas": 255
+    "mudancas": 243
    },
    {
     "pasta": "src/pages/tributario",
-    "mudancas": 142
-   },
-   {
-    "pasta": "src/components/contabilidade",
-    "mudancas": 138
+    "mudancas": 135
    },
    {
     "pasta": "src/components/ui",
     "mudancas": 129
    },
    {
+    "pasta": "src/components/contabilidade",
+    "mudancas": 127
+   },
+   {
     "pasta": "src/components/admin",
-    "mudancas": 122
+    "mudancas": 118
    },
    {
     "pasta": "src/components/reforma-tributaria",
-    "mudancas": 116
+    "mudancas": 114
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 108
+    "mudancas": 107
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 90
+    "mudancas": 98
    },
    {
     "pasta": "src/lib/__tests__",
     "mudancas": 85
    },
    {
-    "pasta": "src/components/contas-receber",
-    "mudancas": 69
-   },
-   {
     "pasta": "src/components/tributario",
     "mudancas": 66
    },
    {
+    "pasta": "src/components/contas-receber",
+    "mudancas": 64
+   },
+   {
     "pasta": "src/components/nfe",
-    "mudancas": 65
+    "mudancas": 61
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 44
-   },
-   {
-    "pasta": "src/components/conciliacao",
-    "mudancas": 43
+    "mudancas": 47
    },
    {
     "pasta": "scripts/integrity/baseline",
+    "mudancas": 39
+   },
+   {
+    "pasta": "src/components/conciliacao",
     "mudancas": 39
    }
   ],
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 11
+    "mudancas": 10
    },
    {
     "arquivo": "docs/receitafederal/PLANO_100_ETAPAS_RT_RFB.md",
@@ -226,7 +226,11 @@
     "mudancas": 9
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
+    "arquivo": "src/App.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/hooks/useAprovacoes.ts",
     "mudancas": 7
    },
    {
@@ -234,15 +238,15 @@
     "mudancas": 7
    },
    {
+    "arquivo": "supabase/config.toml",
+    "mudancas": 7
+   },
+   {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 6
+   },
+   {
     "arquivo": "docs/ci/README.md",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "docs/prod-readiness.md",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "env.manifest.json",
     "mudancas": 6
    },
    {
@@ -254,23 +258,15 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/App.tsx",
+    "arquivo": "src/components/layout/sidebar/SidebarNavGroups.tsx",
     "mudancas": 6
    },
    {
-    "arquivo": "src/hooks/useAprovacoes.ts",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/lib/arquitetura/grafo-observado.json",
+    "arquivo": "src/components/reforma-tributaria/DashboardReformaTributaria.tsx",
     "mudancas": 6
    },
    {
     "arquivo": "src/lib/tributario/catalogos/cclasstrib.ts",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "supabase/config.toml",
     "mudancas": 6
    },
    {
@@ -290,45 +286,49 @@
     "mudancas": 5
    },
    {
-    "arquivo": "scripts/security/test-canonical-db-gates.mjs",
+    "arquivo": "env.manifest.json",
     "mudancas": 5
    },
    {
     "arquivo": "src/components/aprovacoes/ConfiguracaoAprovacaoCard.tsx",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "src/components/layout/Header.tsx",
     "mudancas": 5
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 276
+    "commits": 251
+   },
+   {
+    "autor": "Claude",
+    "commits": 35
    },
    {
     "autor": "dependabot[bot]",
     "commits": 14
-   },
-   {
-    "autor": "Claude",
-    "commits": 10
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 4180,
-  "arquivos_codigo": 2612,
-  "linhas_codigo": 470804,
+  "arquivos_total": 4195,
+  "arquivos_codigo": 2627,
+  "linhas_codigo": 472899,
   "rotas": 131,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 120,
-  "modulos": 129,
+  "modulos": 130,
   "componentes": 989,
   "hooks": 281,
   "edge_functions": 114,
   "tabelas": 321,
   "migrations": 1108,
   "cron_jobs": 30,
-  "testes": 567,
+  "testes": 581,
   "workflows": 20,
   "scripts": 117,
   "docs_md": 233
@@ -368,7 +368,7 @@
   },
   "e2e/error-states.e2e.ts": {
    "arquivos": 1,
-   "linhas": 37
+   "linhas": 69
   },
   "e2e/financeiro": {
    "arquivos": 2,
@@ -636,27 +636,27 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 155
+   "linhas": 160
   },
   "src/__tests__": {
-   "arquivos": 1,
-   "linhas": 44
+   "arquivos": 2,
+   "linhas": 126
   },
   "src/components": {
-   "arquivos": 1017,
-   "linhas": 168493
+   "arquivos": 1022,
+   "linhas": 168973
   },
   "src/config": {
    "arquivos": 2,
    "linhas": 151
   },
   "src/contexts": {
-   "arquivos": 3,
-   "linhas": 343
+   "arquivos": 4,
+   "linhas": 566
   },
   "src/hooks": {
-   "arquivos": 345,
-   "linhas": 51789
+   "arquivos": 348,
+   "linhas": 52438
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -667,24 +667,24 @@
    "linhas": 20447
   },
   "src/lib": {
-   "arquivos": 460,
-   "linhas": 64049
+   "arquivos": 461,
+   "linhas": 64150
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 76
   },
   "src/pages": {
-   "arquivos": 269,
-   "linhas": 46546
+   "arquivos": 270,
+   "linhas": 46735
   },
   "src/routes": {
-   "arquivos": 17,
-   "linhas": 1360
+   "arquivos": 19,
+   "linhas": 1543
   },
   "src/test": {
-   "arquivos": 21,
-   "linhas": 2108
+   "arquivos": 22,
+   "linhas": 2258
   },
   "src/types": {
    "arquivos": 17,
@@ -692,7 +692,7 @@
   },
   "supabase/functions": {
    "arquivos": 276,
-   "linhas": 60451
+   "linhas": 60452
   },
   "supabase/tests": {
    "arquivos": 2,
@@ -854,7 +854,7 @@
   },
   {
    "arquivo": "src/hooks/useFluxoCaixa.ts",
-   "linha": 30,
+   "linha": 33,
    "tipo": "TODO",
    "texto": "o"
   },
