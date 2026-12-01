@@ -3,7 +3,7 @@
  * Melhora a navegação com acesso rápido
  */
 
-import { NavLink, useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Clock, Star, StarOff, X, ChevronDown, Building2, CheckCircle } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -119,7 +119,7 @@ export function RecentAndFavorites({ collapsed }: RecentAndFavoritesProps) {
                 <div className="space-y-0.5 pl-2">
                   {favoriteItems.map((item) => (
                     <div key={item.path} className="flex items-center gap-1 group/item">
-                      <NavLink
+                      <Link
                         to={item.path}
                         className={cn(
                           'flex-1 px-3 py-1.5 text-xs rounded-md transition-all truncate font-medium',
@@ -129,7 +129,7 @@ export function RecentAndFavorites({ collapsed }: RecentAndFavoritesProps) {
                         )}
                       >
                         {item.label}
-                      </NavLink>
+                      </Link>
                       <Button
                         variant="ghost"
                         size="icon"
@@ -190,7 +190,7 @@ export function RecentAndFavorites({ collapsed }: RecentAndFavoritesProps) {
                 <div className="space-y-0.5 pl-2">
                   {recentItems.map((item) => (
                     <div key={item.path} className="flex items-center gap-1 group/item">
-                      <NavLink
+                      <Link
                         to={item.path}
                         className={cn(
                           'flex-1 px-3 py-1.5 text-xs rounded-md transition-all truncate font-medium',
@@ -200,7 +200,7 @@ export function RecentAndFavorites({ collapsed }: RecentAndFavoritesProps) {
                         )}
                       >
                         {item.label}
-                      </NavLink>
+                      </Link>
                       <Button
                         variant="ghost"
                         size="icon"
