@@ -1,9 +1,13 @@
 # Erros das Edge Functions — envelope e semântica de status
 
 Fonte única: `supabase/functions/_shared/http-errors.ts` (`problem()` e `erros.*`).
-Nenhuma função monta erro à mão: `JSON.stringify({ error ... })` e o status 400
-literal reprovam o teste `supabase/functions/_shared/contract-coverage_test.ts`
-(E-157/E-158).
+O contrato ainda **não é uniforme**: 41 funções respondem erro com a chave
+`error` fora do envelope (lista em [Dívida restante](#dívida-restante)). O teste
+`supabase/functions/_shared/contract-coverage_test.ts` reprova
+`JSON.stringify({ error ... })` como primeira chave e o status 400 literal
+(E-157/E-158), e trava a dívida de corpo `{ error }` em qualquer forma —
+helper local (`json({ error }, 401)`, `jsonComCors`, `res`) e
+`{ ok|success: false, error }` — para não crescer.
 
 ## Envelope
 
@@ -78,3 +82,36 @@ mcp-query, n8n-callback, nfe-vinculo-proxy, notify-performance-alert,
 sefaz-manifestar, sso-callback, sso-generate-metadata, sso-initiate, sso-logout,
 sso-validate-config, validar-token-contador e whatsapp-ia-proativo. Migrar para
 `problem()` função a função, conferindo o consumidor (app ou integração).
+
+### Corpo `{ error }` fora do envelope
+
+212 respostas em 41 funções ainda devolvem `error` em vez de `{ code, message }`.
+Contagem por arquivo em `DIVIDA_CORPO_ERROR` (`contract-coverage_test.ts`): o
+teste falha se o número de um arquivo subir e também se cair sem a lista ser
+atualizada. Quem consome essas funções deve ler `message ?? error`.
+
+- **Helper local com `{ error }`** (`json`, `res`, `jsonComCors`, `jsonResp`,
+  `jsonResponse`, `respostaJson`): aceitar-convite 12, api-keys-manage 1,
+  bling-proxy 11, ci-security-gate-log 4, comparar-benchmark-setorial 3,
+  consulta-tributaria 12, convidar-contador 5, convidar-usuario 1 (405 responde
+  `{ error: codigo, message }`), enviar-convite-organizacao 9,
+  enviar-digest-conformidade 12, executar-regua-cobranca 4,
+  gerar-dre-tributaria 3, gerar-heatmap-tributario 3,
+  gerar-snapshots-conformidade 8, mcp-query 29, n8n-callback 7,
+  notify-performance-alert 2, overlay-rejeicoes-auditoria 7,
+  prever-carga-tributaria 3, sso-callback 7, sso-generate-metadata 2,
+  sso-initiate 6, sso-logout 5, sync-catalogo-cclasstrib 4 (inclui
+  `{ ok: false, error }`), sync-profile-to-bitrix 7, validar-token-contador 9,
+  whatsapp-ia-proativo 17.
+- **`{ ok|success: false, error }` por helper**: digest-silenciamentos-erro 2,
+  monitorar-erros-frontend 2, sync-aliquota-referencia 2,
+  sync-catalogo-ncm-nbs 2, sync-fundamentacao-legal 2.
+- **`{ ok|success: false, error }` direto no `Response`** (7): executar-relatorios,
+  gerar-alertas, gerar-alertas-tributarios, monitor-health,
+  open-finance (503 sem provedor), reprocessar-creditos-ibscbs,
+  sefaz-dfe-dispatcher.
+- **Contrato lido pelo app, manter até migrar o consumidor**: external-data
+  (`error: 'EXTERNAL_DB_NOT_CONFIGURED'`, lido por
+  `src/hooks/financial/externalData.ts`) e o evento SSE de erro de
+  gerar-pacote-evidencias (`send({ error })`, lido por
+  `src/hooks/useGerarEvidenciasStream.ts`).
