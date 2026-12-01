@@ -9,6 +9,11 @@ import { useEmpresaScope } from '@/contexts/useEmpresaScope';
 const ALERTAS_KEY = ['alertas'] as const;
 const ALERTAS_NAO_LIDOS_KEY = ['alertas-nao-lidos-count'] as const;
 const LIMITE_ALERTAS = 50;
+/**
+ * Teto da lista que o Header busca em toda página (E-045): o dropdown mostra
+ * 5 e o selo usa o contador leve de `useAlertasNaoLidos`, então 20 sobra.
+ */
+export const LIMITE_ALERTAS_HEADER = 20;
 
 export type PrioridadeAlerta = 'baixa' | 'media' | 'alta' | 'critica';
 
@@ -26,13 +31,16 @@ export interface Alerta {
   created_at: string;
 }
 
-export async function buscarAlertas(empresaId: string | null): Promise<Alerta[]> {
+export async function buscarAlertas(
+  empresaId: string | null,
+  limite: number = LIMITE_ALERTAS
+): Promise<Alerta[]> {
   const { data, error } = await supabase
     .from('alertas')
     .select('*')
     .eq('empresa_id', exigirEmpresa(empresaId))
     .order('created_at', { ascending: false })
-    .limit(LIMITE_ALERTAS);
+    .limit(limite);
 
   if (error) throw error;
 
@@ -51,14 +59,14 @@ export async function buscarAlertas(empresaId: string | null): Promise<Alerta[]>
   }));
 }
 
-export function useAlertas() {
+export function useAlertas({ limite = LIMITE_ALERTAS }: { limite?: number } = {}) {
   const { currentEmpresaId } = useEmpresaScope();
 
   return useQuery({
     // O escopo entra na chave para não vazar cache entre empresas.
-    queryKey: [...ALERTAS_KEY, currentEmpresaId ?? 'sem-empresa'],
+    queryKey: [...ALERTAS_KEY, currentEmpresaId ?? 'sem-empresa', limite],
     enabled: !!currentEmpresaId,
-    queryFn: () => buscarAlertas(currentEmpresaId),
+    queryFn: () => buscarAlertas(currentEmpresaId, limite),
   });
 }
 
@@ -69,9 +77,12 @@ export function useAlertasNaoLidos() {
     queryKey: [...ALERTAS_NAO_LIDOS_KEY, currentEmpresaId ?? 'sem-empresa'],
     enabled: !!currentEmpresaId,
     queryFn: async (): Promise<number> => {
+      // `head: true` não traz linhas; `estimated` conta exato até o teto do
+      // PostgREST e usa a estimativa do planner acima dele (E-045), então o
+      // selo continua preciso nos números pequenos sem COUNT(*) caro.
       const { count, error } = await supabase
         .from('alertas')
-        .select('*', { count: 'exact', head: true })
+        .select('id', { count: 'estimated', head: true })
         .eq('lido', false)
         .eq('empresa_id', exigirEmpresa(currentEmpresaId));
 

@@ -29,7 +29,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { papelEfetivo } from '@/lib/papel-efetivo';
 import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
-import { useAlertas } from '@/hooks/useAlertas';
+import { LIMITE_ALERTAS_HEADER, useAlertas, useAlertasNaoLidos } from '@/hooks/useAlertas';
 import { useUserEmpresas } from '@/hooks/useUserEmpresas';
 import { KeyboardShortcutsDialog } from './KeyboardShortcutsDialog';
 import { EmpresaScopeBar } from '@/components/empresa/EmpresaScopeBar';
@@ -65,7 +65,7 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(({ sidebarCollapsed }
   const { user, profile, role, roleAtual, currentEmpresaId, signOut } = useAuth();
   const navigate = useNavigate();
   const { i18n } = useTranslation();
-  const { data: alertas = [] } = useAlertas();
+  const { data: alertas = [] } = useAlertas({ limite: LIMITE_ALERTAS_HEADER });
   const { data: vinculos = [] } = useUserEmpresas();
 
   const changeLanguage = (lng: string) => {
@@ -75,7 +75,8 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(({ sidebarCollapsed }
     );
   };
 
-  const unreadAlerts = useMemo(() => alertas.filter((a) => !a.lido).length, [alertas]);
+  // Selo pelo contador leve (head), não pela lista recortada em 20 (E-045).
+  const { data: unreadAlerts = 0 } = useAlertasNaoLidos();
 
   const handleSignOut = async () => {
     await signOut();
