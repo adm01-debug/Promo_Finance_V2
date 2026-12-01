@@ -33,15 +33,21 @@ async function carregarEntidade(tipo: string, id: string | null): Promise<Entida
         eq: (
           col: string,
           v: string
-        ) => { maybeSingle: () => Promise<{ data: Record<string, unknown> | null }> };
+        ) => {
+          maybeSingle: () => Promise<{
+            data: Record<string, unknown> | null;
+            error: { message: string } | null;
+          }>;
+        };
       };
     };
   };
-  const { data } = await (supabase as unknown as DynamicClient)
+  const { data, error: erroRegistro } = await (supabase as unknown as DynamicClient)
     .from(cfg.table)
     .select('*')
     .eq('id', id)
     .maybeSingle();
+  if (erroRegistro) throw erroRegistro;
   return {
     tipo,
     encontrada: !!data,
@@ -54,13 +60,14 @@ async function carregarHistorico(anomalia: Anomalia): Promise<PontoHistorico[]> 
   const trintaDias = new Date(Date.now() - 30 * 24 * 3600 * 1000).toISOString().slice(0, 10);
   try {
     if (anomalia.entidade_tipo === 'movimentacao' && anomalia.empresa_id) {
-      const { data } = await supabase
+      const { data, error: erroLeitura } = await supabase
         .from('movimentacoes')
         .select('id, data_movimentacao, valor, descricao')
         .eq('empresa_id', anomalia.empresa_id)
         .gte('data_movimentacao', trintaDias)
         .order('data_movimentacao', { ascending: true })
         .limit(100);
+      if (erroLeitura) throw erroLeitura;
       return (data ?? []).map((r) => ({
         id: r.id,
         data: r.data_movimentacao ?? '',
@@ -69,13 +76,14 @@ async function carregarHistorico(anomalia: Anomalia): Promise<PontoHistorico[]> 
       }));
     }
     if (anomalia.entidade_tipo === 'conta_pagar' && anomalia.empresa_id) {
-      const { data } = await supabase
+      const { data, error: erroLeitura } = await supabase
         .from('contas_pagar')
         .select('id, data_vencimento, valor, descricao')
         .eq('empresa_id', anomalia.empresa_id)
         .gte('data_vencimento', trintaDias)
         .order('data_vencimento', { ascending: true })
         .limit(100);
+      if (erroLeitura) throw erroLeitura;
       return (data ?? []).map((r) => ({
         id: r.id,
         data: r.data_vencimento,
@@ -84,12 +92,13 @@ async function carregarHistorico(anomalia: Anomalia): Promise<PontoHistorico[]> 
       }));
     }
     if (anomalia.entidade_tipo === 'transacao_bancaria') {
-      const { data } = await supabase
+      const { data, error: erroLeitura } = await supabase
         .from('transacoes_bancarias')
         .select('id, data, valor, descricao')
         .gte('data', trintaDias)
         .order('data', { ascending: true })
         .limit(100);
+      if (erroLeitura) throw erroLeitura;
       return (data ?? []).map((r) => ({
         id: r.id,
         data: r.data,

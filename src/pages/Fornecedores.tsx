@@ -164,8 +164,12 @@ export default function Fornecedores() {
         queryClient.invalidateQueries({ queryKey: ['fornecedores'] });
       },
       onRestore: async () => {
-        // eslint-disable-next-line local/no-floating-supabase-write -- débito de integridade de escrita, herdado do inventário da Etapa 15
-        await supabase.from('fornecedores').update({ ativo: true }).eq('id', fornecedorBackup.id);
+        // Desfazer que falha não pode sumir em silêncio (E-055).
+        const { error } = await supabase
+          .from('fornecedores')
+          .update({ ativo: true })
+          .eq('id', fornecedorBackup.id);
+        if (error) throw error;
         queryClient.invalidateQueries({ queryKey: ['fornecedores'] });
       },
     });

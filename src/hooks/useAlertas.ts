@@ -194,19 +194,21 @@ export async function gerarAlertasAutomaticos() {
   const emTresDias = toISOLocal(new Date(Date.now() + 3 * 24 * 60 * 60 * 1000));
 
   // Buscar contas a pagar próximas do vencimento
-  const { data: contasPagar } = await supabase
+  const { data: contasPagar, error: erroContasPagar } = await supabase
     .from('contas_pagar')
     .select('id, descricao, valor, data_vencimento, fornecedor_nome')
     .lte('data_vencimento', emTresDias)
     .gte('data_vencimento', hoje)
     .eq('status', 'pendente');
+  if (erroContasPagar) throw erroContasPagar;
 
   // Buscar contas a receber vencidas
-  const { data: contasVencidas } = await supabase
+  const { data: contasVencidas, error: erroContasVencidas } = await supabase
     .from('contas_receber')
     .select('id, descricao, valor, data_vencimento, cliente_nome')
     .lt('data_vencimento', hoje)
     .in('status', ['pendente', 'vencido']);
+  if (erroContasVencidas) throw erroContasVencidas;
 
   return {
     contasProximasVencimento: contasPagar || [],

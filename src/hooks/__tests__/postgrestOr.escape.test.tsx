@@ -18,7 +18,19 @@ vi.mock('@/integrations/supabase/client', () => ({
     from: () => {
       const q: Record<string, unknown> = {};
       const passa = () => q;
-      for (const m of ['select', 'eq', 'in', 'gte', 'lte', 'ilike', 'is', 'not', 'order', 'limit', 'range']) {
+      for (const m of [
+        'select',
+        'eq',
+        'in',
+        'gte',
+        'lte',
+        'ilike',
+        'is',
+        'not',
+        'order',
+        'limit',
+        'range',
+      ]) {
         q[m] = passa;
       }
       q.or = (expr: string) => {

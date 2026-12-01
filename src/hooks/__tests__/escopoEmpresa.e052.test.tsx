@@ -76,7 +76,10 @@ const hooks: [string, () => unknown][] = [
   ['useExpertContext', () => useExpertContext()],
   ['useClientes (fallback local)', () => cf.useClientes()],
   ['useFornecedores (fallback local)', () => cf.useFornecedores()],
-  ['useClientesPaginated (fallback local)', () => cf.useClientesPaginated({ page: 1, pageSize: 10 })],
+  [
+    'useClientesPaginated (fallback local)',
+    () => cf.useClientesPaginated({ page: 1, pageSize: 10 }),
+  ],
   [
     'useFornecedoresPaginated (fallback local)',
     () => cf.useFornecedoresPaginated({ page: 1, pageSize: 10 }),
@@ -127,19 +130,17 @@ describe('E-052 — escopo de empresa fail-closed', () => {
 
 describe('E-052 — conciliação', () => {
   it('transações da conta: sem empresa não consulta; com empresa recorta pela conta da empresa', async () => {
-    const { carregarTransacoesBanco, buscarConfigConciliacao } = await import(
-      '@/lib/conciliacao-page-helpers'
-    );
+    const { carregarTransacoesBanco, buscarConfigConciliacao } =
+      await import('@/lib/conciliacao-page-helpers');
     expect(await carregarTransacoesBanco('conta-1', null)).toBeNull();
-    await expect(buscarConfigConciliacao('conta-1', null)).rejects.toThrow(/Empresa/);
+    // Sem empresa: configuração conservadora (sem aceite automático), sem consulta.
+    expect(await buscarConfigConciliacao('conta-1', null)).toMatchObject({
+      aceite_automatico: false,
+    });
     expect(from).not.toHaveBeenCalled();
 
     await carregarTransacoesBanco('conta-1', 'e1');
-    expect(filtros).toContainEqual([
-      'transacoes_bancarias',
-      'contas_bancarias.empresa_id',
-      'e1',
-    ]);
+    expect(filtros).toContainEqual(['transacoes_bancarias', 'contas_bancarias.empresa_id', 'e1']);
   });
 });
 

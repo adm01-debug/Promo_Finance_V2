@@ -238,11 +238,12 @@ export function useAlertasTributarios(empresaId?: EscopoEmpresas) {
         [];
 
       // Verificar DARFs pendentes
-      const { data: darfsPendentes } = await supabase
+      const { data: darfsPendentes, error: erroDarfsPendentes } = await supabase
         .from('darfs')
         .select('id, data_vencimento, codigo_receita, descricao_receita, valor_total')
         .eq('empresa_id', empresaId)
         .eq('status', 'gerado');
+      if (erroDarfsPendentes) throw erroDarfsPendentes;
 
       darfsPendentes?.forEach((darf) => {
         if (!darf.data_vencimento) return;
@@ -265,9 +266,13 @@ export function useAlertasTributarios(empresaId?: EscopoEmpresas) {
       });
 
       // Verificar retenções pendentes
-      const { data: retencoesPendentes } = await supabase.rpc('get_retencoes_pendentes_count', {
-        p_empresa_id: empresaId,
-      });
+      const { data: retencoesPendentes, error: erroRetencoesPendentes } = await supabase.rpc(
+        'get_retencoes_pendentes_count',
+        {
+          p_empresa_id: empresaId,
+        }
+      );
+      if (erroRetencoesPendentes) throw erroRetencoesPendentes;
       const countRetencoes = (retencoesPendentes as number) || 0;
 
       if (countRetencoes > 5) {
@@ -283,11 +288,12 @@ export function useAlertasTributarios(empresaId?: EscopoEmpresas) {
       }
 
       // Verificar créditos próximos de expirar
-      const { data: creditos } = await supabase
+      const { data: creditos, error: erroCreditos } = await supabase
         .from('creditos_tributarios')
         .select('id, data_origem, saldo_disponivel, tipo_tributo, competencia_origem')
         .eq('empresa_id', empresaId)
         .eq('status', 'disponivel');
+      if (erroCreditos) throw erroCreditos;
 
       // Créditos com mais de 5 anos podem expirar
       creditos?.forEach((credito) => {

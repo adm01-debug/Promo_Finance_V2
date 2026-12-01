@@ -298,11 +298,12 @@ export function useOportunidadesElisao({ empresaId, contexto }: UseElisaoOptions
 
         if (status === 'aprovado') {
           // Busca dados do crédito para criar a tarefa
-          const { data: credito } = await supabase
+          const { data: credito, error: erroCredito } = await supabase
             .from('elisao_creditos_auditoria')
             .select('*')
             .eq('id', id)
             .single();
+          if (erroCredito) throw erroCredito;
 
           if (credito) {
             // eslint-disable-next-line local/no-floating-supabase-write -- débito de integridade de escrita, herdado do inventário da Etapa 15

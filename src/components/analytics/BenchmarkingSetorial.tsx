@@ -39,16 +39,18 @@ export function BenchmarkingSetorial() {
     queryKey: ['benchmarking-empresa'],
     queryFn: async () => {
       // Contas a receber
-      const { data: receber } = await supabase
+      const { data: receber, error: erroReceber } = await supabase
         .from('contas_receber')
         .select('valor, data_vencimento, status, data_recebimento')
         .gte('data_vencimento', format(subMonths(hoje, 6), 'yyyy-MM-dd'));
+      if (erroReceber) throw erroReceber;
 
       // Contas a pagar
-      const { data: pagar } = await supabase
+      const { data: pagar, error: erroPagar } = await supabase
         .from('contas_pagar')
         .select('valor, data_vencimento, status, data_pagamento')
         .gte('data_vencimento', format(subMonths(hoje, 6), 'yyyy-MM-dd'));
+      if (erroPagar) throw erroPagar;
 
       const totalReceber = receber?.reduce((sum, r) => sum + r.valor, 0) || 0;
       const vencidos = receber?.filter((r) => r.status === 'vencido') || [];

@@ -183,17 +183,34 @@ export async function persistirExtratoImportado(params: {
   }
 }
 
+/**
+ * Sem empresa ou com falha na leitura, NÃO usa o default permissivo
+ * (`aceite_automatico: true`): antes o `.error` era descartado e uma RLS
+ * negada caía no default, conciliando automaticamente sem a configuração da
+ * conta (E-055). Aqui a importação segue, mas tudo vai para revisão manual.
+ */
+const CONFIG_CONSERVADORA: ConfigConciliacaoConta = {
+  tolerancia_centavos: TOLERANCIA_CENTAVOS,
+  aceite_automatico: false,
+};
+
 export async function buscarConfigConciliacao(
   contaId: string,
   empresaId: string | null | undefined
 ): Promise<ConfigConciliacaoConta> {
-  const empresa = exigirEmpresa(empresaId);
-  const { data: contaInfo } = await supabase
+  if (!empresaId) return CONFIG_CONSERVADORA;
+  const { data: contaInfo, error } = await supabase
     .from('contas_bancarias')
     .select('configuracoes_conciliacao')
     .eq('id', contaId)
-    .eq('empresa_id', empresa)
+    .eq('empresa_id', empresaId)
     .single();
+  if (error) {
+    toast.warning('Configuração de conciliação da conta indisponível', {
+      description: 'Aceite automático desligado nesta importação: revise os matches.',
+    });
+    return CONFIG_CONSERVADORA;
+  }
 
   const config = (contaInfo?.configuracoes_conciliacao as {
     tolerancia_centavos?: number;

@@ -15,11 +15,12 @@ export function useConflitoNotifier(
   const resolverAutor = useCallback(async (userId: string | null) => {
     if (!userId) return { nome: 'outro revisor', email: null as string | null };
     try {
-      const { data: prof } = await supabase
+      const { data: prof, error: erroProf } = await supabase
         .from('profiles')
         .select('full_name, email')
         .eq('id', userId)
         .maybeSingle();
+      if (erroProf) throw erroProf;
       const nome = (prof?.full_name as string | null)?.trim() || null;
       const email = (prof?.email as string | null)?.trim() || null;
       return { nome: nome || email || 'outro revisor', email };

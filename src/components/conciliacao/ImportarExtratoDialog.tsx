@@ -98,11 +98,12 @@ export function ImportarExtratoDialog({
 
         let mapeamento: Record<string, string> | undefined = undefined;
         if (contaBancariaId) {
-          const { data: conta } = await supabase
+          const { data: conta, error: erroConta } = await supabase
             .from('contas_bancarias')
             .select('configuracoes_conciliacao')
             .eq('id', contaBancariaId)
             .maybeSingle();
+          if (erroConta) throw erroConta;
           const cfg = conta?.configuracoes_conciliacao as {
             mapeamento_extrato?: Record<string, string>;
           } | null;

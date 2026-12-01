@@ -1,51 +1,50 @@
-import js from "@eslint/js";
-import globals from "globals";
-import reactHooks from "eslint-plugin-react-hooks";
-import reactRefresh from "eslint-plugin-react-refresh";
-import tseslint from "typescript-eslint";
-import noFloatingSupabaseWrite from "./eslint-rules/no-floating-supabase-write.js";
-import noLiteralQueryKey from "./eslint-rules/no-literal-query-key.js";
-import noUnescapedPostgrestOr from "./eslint-rules/no-unescaped-postgrest-or.js";
+import js from '@eslint/js';
+import globals from 'globals';
+import reactHooks from 'eslint-plugin-react-hooks';
+import reactRefresh from 'eslint-plugin-react-refresh';
+import tseslint from 'typescript-eslint';
+import noFloatingSupabaseWrite from './eslint-rules/no-floating-supabase-write.js';
+import noLiteralQueryKey from './eslint-rules/no-literal-query-key.js';
+import noUnescapedPostgrestOr from './eslint-rules/no-unescaped-postgrest-or.js';
+import noUncheckedSupabaseResult from './eslint-rules/no-unchecked-supabase-result.js';
 
 export default tseslint.config(
   {
     ignores: [
-      "dist",
-      "build",
-      "node_modules",
-      "coverage",
-      "playwright-report",
-      "test-results",
-      "supabase/functions/**",
-      "scripts/**",
-      "*.config.{js,ts,cjs}",
-      "src/integrations/supabase/types.ts",
+      'dist',
+      'build',
+      'node_modules',
+      'coverage',
+      'playwright-report',
+      'test-results',
+      'supabase/functions/**',
+      'scripts/**',
+      '*.config.{js,ts,cjs}',
+      'src/integrations/supabase/types.ts',
     ],
   },
   {
-    extends: [
-      js.configs.recommended,
-      ...tseslint.configs.recommended,
-    ],
-    files: ["**/*.{ts,tsx}"],
+    extends: [js.configs.recommended, ...tseslint.configs.recommended],
+    files: ['**/*.{ts,tsx}'],
     languageOptions: {
       ecmaVersion: 2022,
       globals: { ...globals.browser, ...globals.node },
     },
     plugins: {
-      "react-hooks": reactHooks,
-      "react-refresh": reactRefresh,
+      'react-hooks': reactHooks,
+      'react-refresh': reactRefresh,
       local: {
         rules: {
-          "no-floating-supabase-write": noFloatingSupabaseWrite,
-          "no-literal-query-key": noLiteralQueryKey,
-          "no-unescaped-postgrest-or": noUnescapedPostgrestOr,
+          'no-floating-supabase-write': noFloatingSupabaseWrite,
+          'no-literal-query-key': noLiteralQueryKey,
+          'no-unescaped-postgrest-or': noUnescapedPostgrestOr,
+          'no-unchecked-supabase-result': noUncheckedSupabaseResult,
         },
       },
     },
     rules: {
       ...reactHooks.configs.recommended.rules,
-      "react-refresh/only-export-components": ["warn", { allowConstantExport: true }],
+      'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
 
       // ─── Integridade de escrita ────────────────────────────────────────────────────────────────────────────────────────────
       // O cliente do Supabase não lança: descartar o resultado de um
@@ -57,99 +56,107 @@ export default tseslint.config(
       // número da etapa que as corrige. Como `lint` roda com
       // `--report-unused-disable-directives`, um disable que sobra depois da
       // correção reprova o lint — a lista se esvazia sozinha.
-      "local/no-floating-supabase-write": "error",
+      'local/no-floating-supabase-write': 'error',
 
       // ─── Filtros `.or()` do PostgREST (E-053) ──────────────────────────────────────────────────────────────────────────────
       // Interpolação crua em `.or()` deixa `,` `.` `(` `)` do valor virarem
       // gramática do filtro. Use valorPostgrest/padraoIlikeContem
       // (src/lib/postgrest-filtros.ts).
-      "local/no-unescaped-postgrest-or": "error",
+      'local/no-unescaped-postgrest-or': 'error',
+
+      // ─── Integridade de leitura (E-055) ────────────────────────────────────────────────────────────────────────────────────
+      // `const { data } = await supabase.from(x)...` sem `error` faz RLS negada
+      // ou timeout virar `data: null` — lista vazia, saldo zero, fluxo seguindo.
+      // Desestruture `{ data, error }` e trate.
+      'local/no-unchecked-supabase-result': 'error',
 
       // ─── Fonte única de configuração ───────────────────────────────────────────────────────────────────────────────────────
       // Nenhum arquivo pode ler `import.meta.env.VITE_*` diretamente.
       // Toda configuração passa por src/config/env.ts (validada com Zod).
       // Exceção explícita: env.ts (fonte).
-      "no-restricted-syntax": [
-        "error",
+      'no-restricted-syntax': [
+        'error',
         {
-          "selector": "MemberExpression[object.object.type='MetaProperty'][object.property.name='env'][property.name=/^VITE_/]",
-          "message": "Leia variáveis de ambiente via import { env } from '@/config/env' — não use import.meta.env.VITE_* diretamente. Veja src/config/env.ts."
-        }
+          selector:
+            "MemberExpression[object.object.type='MetaProperty'][object.property.name='env'][property.name=/^VITE_/]",
+          message:
+            "Leia variáveis de ambiente via import { env } from '@/config/env' — não use import.meta.env.VITE_* diretamente. Veja src/config/env.ts.",
+        },
       ],
 
       // ─── URLs externas (E-006) ─────────────────────────────────────────────
       // window.open só via src/lib/open-external.ts: valida o esquema (https:,
       // blob:, mailto:, mesma origem) e abre com noopener,noreferrer.
-      "no-restricted-properties": [
-        "error",
+      'no-restricted-properties': [
+        'error',
         {
-          "object": "window",
-          "property": "open",
-          "message": "Use openExternal()/abrirAbaVazia() de '@/lib/open-external' — valida o esquema da URL e corta o opener."
+          object: 'window',
+          property: 'open',
+          message:
+            "Use openExternal()/abrirAbaVazia() de '@/lib/open-external' — valida o esquema da URL e corta o opener.",
         },
         {
-          "object": "globalThis",
-          "property": "open",
-          "message": "Use openExternal()/abrirAbaVazia() de '@/lib/open-external' — valida o esquema da URL e corta o opener."
-        }
+          object: 'globalThis',
+          property: 'open',
+          message:
+            "Use openExternal()/abrirAbaVazia() de '@/lib/open-external' — valida o esquema da URL e corta o opener.",
+        },
       ],
-      "no-restricted-globals": [
-        "error",
+      'no-restricted-globals': [
+        'error',
         {
-          "name": "open",
-          "message": "Use openExternal()/abrirAbaVazia() de '@/lib/open-external' — valida o esquema da URL e corta o opener."
-        }
+          name: 'open',
+          message:
+            "Use openExternal()/abrirAbaVazia() de '@/lib/open-external' — valida o esquema da URL e corta o opener.",
+        },
       ],
 
-      "no-debugger": "error",
-      "no-console": ["warn", { allow: ["warn", "error"] }],
+      'no-debugger': 'error',
+      'no-console': ['warn', { allow: ['warn', 'error'] }],
 
       // Pre-existing legacy violations across the codebase. Demoted to
       // warnings so CI doesn't stay red while we fix them in dedicated
       // follow-up PRs. New code should still avoid them — they show up
       // in eslint output and lint:strict.
-      "no-alert": "warn",
-      "no-empty": ["warn", { allowEmptyCatch: true }],
-      "no-useless-escape": "warn",
-      "no-constant-condition": ["warn", { checkLoops: false }],
-      "no-empty-pattern": "warn",
-      "@typescript-eslint/no-unused-expressions": [
-        "warn",
+      'no-alert': 'warn',
+      'no-empty': ['warn', { allowEmptyCatch: true }],
+      'no-useless-escape': 'warn',
+      'no-constant-condition': ['warn', { checkLoops: false }],
+      'no-empty-pattern': 'warn',
+      '@typescript-eslint/no-unused-expressions': [
+        'warn',
         { allowShortCircuit: true, allowTernary: true },
       ],
-      "@typescript-eslint/no-empty-object-type": "warn",
-      "@typescript-eslint/no-require-imports": "warn",
+      '@typescript-eslint/no-empty-object-type': 'warn',
+      '@typescript-eslint/no-require-imports': 'warn',
 
-      "@typescript-eslint/no-explicit-any": "warn",
-      "@typescript-eslint/no-unused-vars": [
-        "warn",
+      '@typescript-eslint/no-explicit-any': 'warn',
+      '@typescript-eslint/no-unused-vars': [
+        'warn',
         {
-          argsIgnorePattern: "^_",
-          varsIgnorePattern: "^_",
-          caughtErrorsIgnorePattern: "^_",
-          destructuredArrayIgnorePattern: "^_",
+          argsIgnorePattern: '^_',
+          varsIgnorePattern: '^_',
+          caughtErrorsIgnorePattern: '^_',
+          destructuredArrayIgnorePattern: '^_',
           ignoreRestSiblings: true,
         },
       ],
-      "@typescript-eslint/ban-ts-comment": [
-        "warn",
+      '@typescript-eslint/ban-ts-comment': [
+        'warn',
         {
-          "ts-expect-error": "allow-with-description",
-          "ts-ignore": true,
-          "ts-nocheck": true,
+          'ts-expect-error': 'allow-with-description',
+          'ts-ignore': true,
+          'ts-nocheck': true,
         },
       ],
-      "@typescript-eslint/no-non-null-asserted-optional-chain": "error",
-      "react-hooks/rules-of-hooks": "error",
-      "react-hooks/exhaustive-deps": "warn",
+      '@typescript-eslint/no-non-null-asserted-optional-chain': 'error',
+      'react-hooks/rules-of-hooks': 'error',
+      'react-hooks/exhaustive-deps': 'warn',
 
       // Modularização: alertar em arquivos > 400 linhas (excluindo brancos/comentários).
       // Warning (não error) para não bloquear build em arquivos legados;
       // `lint:strict` (npm run) trata warnings como error.
-      "max-lines": [
-        "warn",
-        { max: 400, skipBlankLines: true, skipComments: true },
-      ],
+      'max-lines': ['warn', { max: 400, skipBlankLines: true, skipComments: true }],
     },
   },
   // ─── Fábrica única de queryKeys (E-049) ───────────────────────────────────────────────────────────────────────────────────
@@ -158,47 +165,49 @@ export default tseslint.config(
   // `src/**`) é como ela avança; os demais ~700 literais seguem tolerados.
   {
     files: [
-      "src/hooks/financial/**/*.ts",
-      "src/hooks/useOptimizedQueries.ts",
-      "src/hooks/useCentrosCusto.ts",
-      "src/hooks/useEmpresas.ts",
-      "src/components/admin/AnomaliaPreferencesDialog.tsx",
-      "src/components/compras/PedidoCompraForm.tsx",
+      'src/hooks/financial/**/*.ts',
+      'src/hooks/useOptimizedQueries.ts',
+      'src/hooks/useCentrosCusto.ts',
+      'src/hooks/useEmpresas.ts',
+      'src/components/admin/AnomaliaPreferencesDialog.tsx',
+      'src/components/compras/PedidoCompraForm.tsx',
     ],
-    ignores: ["**/*.test.{ts,tsx}", "**/__tests__/**"],
+    ignores: ['**/*.test.{ts,tsx}', '**/__tests__/**'],
     rules: {
-      "local/no-literal-query-key": "error",
+      'local/no-literal-query-key': 'error',
     },
   },
   // env.ts é a única fonte legítima para leitura direta de VITE_*
   {
-    files: ["src/config/env.ts"],
+    files: ['src/config/env.ts'],
     rules: {
-      "no-restricted-syntax": "off",
+      'no-restricted-syntax': 'off',
     },
   },
   {
     // Arquivos gerados ou de configuração — sem limite de tamanho
     files: [
-      "src/integrations/**/*.{ts,tsx}",
-      "src/components/ui/**/*.{ts,tsx}",
-      "tailwind.config.{ts,js}",
+      'src/integrations/**/*.{ts,tsx}',
+      'src/components/ui/**/*.{ts,tsx}',
+      'tailwind.config.{ts,js}',
     ],
     rules: {
-      "max-lines": "off",
+      'max-lines': 'off',
     },
   },
   {
-    files: ["**/*.test.{ts,tsx}", "**/__tests__/**/*.{ts,tsx}", "e2e/**/*.{ts,tsx}"],
+    files: ['**/*.test.{ts,tsx}', '**/__tests__/**/*.{ts,tsx}', 'e2e/**/*.{ts,tsx}'],
     rules: {
       // Testes substituem/espiam window.open para observar o helper.
-      "no-restricted-properties": "off",
-      "no-restricted-globals": "off",
-      "@typescript-eslint/no-explicit-any": "off",
-      "no-console": "off",
-      "no-restricted-syntax": "off",
+      'no-restricted-properties': 'off',
+      'no-restricted-globals': 'off',
+      '@typescript-eslint/no-explicit-any': 'off',
+      'no-console': 'off',
+      'no-restricted-syntax': 'off',
       // Fixtures do Playwright usam `use()` (não é hook React)
-      "react-hooks/rules-of-hooks": "off",
+      'react-hooks/rules-of-hooks': 'off',
+      // Mocks de teste desestruturam respostas fabricadas.
+      'local/no-unchecked-supabase-result': 'off',
     },
   },
   {
@@ -206,38 +215,38 @@ export default tseslint.config(
     // Ao encostar em qualquer arquivo destes diretórios você DEVE tipar
     // corretamente. Expansão progressiva conforme código legado é refatorado.
     files: [
-      "src/lib/tributario/**/*.{ts,tsx}",
-      "src/lib/correlation-id.ts",
-      "src/lib/audit-logger.ts",
-      "src/lib/logger.ts",
-      "src/hooks/useSelectiveEmpresaInvalidation.ts",
-      "src/lib/telemetry.ts",
-      "src/lib/export-utils.ts",
-      "src/lib/ofx-parser.ts",
-      "src/lib/console-guard.ts",
-      "src/lib/auth-cleanup.ts",
-      "src/lib/ip-mask.ts",
-      "src/lib/masks.ts",
-      "src/lib/validators.ts",
-      "src/lib/haptic-feedback.ts",
-      "src/lib/sound-feedback.ts",
-      "src/lib/queryClient.ts",
-      "src/lib/adaptive-chunk.ts",
-      "src/lib/audit-diff.ts",
-      "src/lib/audit-priority.ts",
-      "src/lib/barcode-parser.ts",
-      "src/lib/cfc-validator.ts",
-      "src/lib/format-filter-value.ts",
-      "src/lib/persisted-ui-state.ts",
-      "src/lib/pdf-layout.ts",
-      "src/config/env.ts",
-      "supabase/functions/_shared/**/*.ts",
-      "supabase/functions/gerar-alertas-dispatcher/**/*.ts",
-      "supabase/functions/validate-ip-geo/**/*.ts",
+      'src/lib/tributario/**/*.{ts,tsx}',
+      'src/lib/correlation-id.ts',
+      'src/lib/audit-logger.ts',
+      'src/lib/logger.ts',
+      'src/hooks/useSelectiveEmpresaInvalidation.ts',
+      'src/lib/telemetry.ts',
+      'src/lib/export-utils.ts',
+      'src/lib/ofx-parser.ts',
+      'src/lib/console-guard.ts',
+      'src/lib/auth-cleanup.ts',
+      'src/lib/ip-mask.ts',
+      'src/lib/masks.ts',
+      'src/lib/validators.ts',
+      'src/lib/haptic-feedback.ts',
+      'src/lib/sound-feedback.ts',
+      'src/lib/queryClient.ts',
+      'src/lib/adaptive-chunk.ts',
+      'src/lib/audit-diff.ts',
+      'src/lib/audit-priority.ts',
+      'src/lib/barcode-parser.ts',
+      'src/lib/cfc-validator.ts',
+      'src/lib/format-filter-value.ts',
+      'src/lib/persisted-ui-state.ts',
+      'src/lib/pdf-layout.ts',
+      'src/config/env.ts',
+      'supabase/functions/_shared/**/*.ts',
+      'supabase/functions/gerar-alertas-dispatcher/**/*.ts',
+      'supabase/functions/validate-ip-geo/**/*.ts',
     ],
 
     rules: {
-      "@typescript-eslint/no-explicit-any": "error",
+      '@typescript-eslint/no-explicit-any': 'error',
     },
-  },
+  }
 );

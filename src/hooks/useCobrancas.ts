@@ -316,11 +316,12 @@ export function useUpdateEtapaCobranca() {
 
   const updateEtapaMutation = useMutation({
     mutationFn: async ({ id, etapa }: { id: string; etapa: ContaVencida['etapa_cobranca'] }) => {
-      const { data: conta } = await supabase
+      const { data: conta, error: erroConta } = await supabase
         .from('contas_receber')
         .select('cliente_id, empresa_id')
         .eq('id', id)
         .single();
+      if (erroConta) throw erroConta;
 
       const { error } = await supabase
         .from('contas_receber')

@@ -91,13 +91,14 @@ export function useMembrosOrganizacao(organizacaoId: string | null) {
       if (membros.length === 0) return membros;
 
       // Enriquecimento best-effort: perfis podem estar fora do alcance do RLS.
-      const { data: perfis } = await supabase
+      const { data: perfis, error: erroPerfis } = await supabase
         .from('profiles')
         .select('id, full_name, email')
         .in(
           'id',
           membros.map((m) => m.usuario_id)
         );
+      if (erroPerfis) throw erroPerfis;
 
       const indice = new Map(
         (perfis ?? []).map((p) => [

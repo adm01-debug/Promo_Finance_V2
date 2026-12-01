@@ -218,10 +218,11 @@ export function useConciliacao() {
       }));
 
       const hashes = rows.map((r) => r.hash_transacao).filter(Boolean) as string[];
-      const { data: existing } = await supabase
+      const { data: existing, error: erroExisting } = await supabase
         .from('extrato_bancario')
         .select('hash_transacao')
         .in('hash_transacao', hashes);
+      if (erroExisting) throw erroExisting;
 
       const existingHashes = new Set((existing || []).map((e) => e.hash_transacao));
       const newRows = rows.filter((r) => !existingHashes.has(r.hash_transacao ?? ''));

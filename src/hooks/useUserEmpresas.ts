@@ -128,11 +128,13 @@ export async function setCurrentEmpresaId(id: string) {
       data: { user },
     } = await supabase.auth.getUser();
     if (user) {
-      const { data: empresa } = await supabase
+      const { data: empresa, error: erroEmpresa } = await supabase
         .from('empresas')
         .select('nome_fantasia, razao_social')
         .eq('id', id)
         .maybeSingle();
+      // Só nomeia a empresa no toast/auditoria: falha não impede a troca.
+      if (erroEmpresa) logger.warn('[useUserEmpresas] nome da empresa indisponível', erroEmpresa);
 
       const nomeEmpresa = empresa?.nome_fantasia || empresa?.razao_social || 'Desconhecida';
 

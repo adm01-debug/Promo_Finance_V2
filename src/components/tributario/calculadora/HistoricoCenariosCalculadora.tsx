@@ -21,7 +21,7 @@ export function HistoricoCenariosCalculadora({ empresaId }: { empresaId?: string
     queryKey: ['calculadora-historico', empresaId],
     enabled: !!empresaId,
     queryFn: async (): Promise<Row[]> => {
-      const { data } = await supabase
+      const { data, error: erroLeitura } = await supabase
         .from('regimes_simulados')
         .select(
           'id, data_simulacao, regime_atual, regime_recomendado, economia_anual_estimada, parametros'
@@ -30,6 +30,7 @@ export function HistoricoCenariosCalculadora({ empresaId }: { empresaId?: string
         .contains('parametros', { tipo_calculo: 'calculadora' })
         .order('data_simulacao', { ascending: false })
         .limit(20);
+      if (erroLeitura) throw erroLeitura;
       return (data ?? []) as Row[];
     },
   });

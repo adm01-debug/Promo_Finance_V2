@@ -256,11 +256,12 @@ export function useBoletos() {
       bitrix_status?: string;
       eventos_pagamento?: EventoPagamento[];
     }) => {
-      const { data: currentBoleto } = await supabase
+      const { data: currentBoleto, error: erroCurrentBoleto } = await supabase
         .from('boletos')
         .select('rastreio_status, eventos_pagamento')
         .eq('id', id)
         .single();
+      if (erroCurrentBoleto) throw erroCurrentBoleto;
       const currentRastreio = Array.isArray(currentBoleto?.rastreio_status)
         ? currentBoleto.rastreio_status
         : [];

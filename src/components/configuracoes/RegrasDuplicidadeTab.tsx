@@ -70,7 +70,11 @@ export function RegrasDuplicidadeTab() {
     }) => {
       const { data: userData } = await supabase.auth.getUser();
 
-      const { data: perfil } = await supabase.from('profiles').select('empresa_id').single();
+      const { data: perfil, error: erroPerfil } = await supabase
+        .from('profiles')
+        .select('empresa_id')
+        .single();
+      if (erroPerfil) throw erroPerfil;
 
       if (!perfil?.empresa_id) throw new Error('Empresa não encontrada');
 

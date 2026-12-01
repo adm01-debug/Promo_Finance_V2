@@ -83,10 +83,11 @@ export async function buscarContasBancarias(empresaId?: string): Promise<ContaBa
   if (!response.ok) throw new Error('Erro ao buscar contas bancárias');
   const data = await response.json();
 
-  const { data: rules } = await supabaseDyn
+  const { data: rules, error: erroRules } = await supabaseDyn
     .from<RegraRoteamento>('regras_roteamento_financeiro')
     .select('*')
     .eq('ativo', true);
+  if (erroRules) throw erroRules;
 
   return ((data || []) as ContaBancaria[]).map((conta) => ({
     ...conta,

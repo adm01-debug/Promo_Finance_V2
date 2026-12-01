@@ -92,12 +92,13 @@ export function ConciliacaoExport({ transacoes, stats, filters }: ConciliacaoExp
     );
     if (txIds.length === 0) return [];
 
-    const { data: txs } = await supabase
+    const { data: txs, error: erroTxs } = await supabase
       .from('transacoes_bancarias')
       .select(
         'id,descricao,valor,data,tipo,conciliada,compensacao_valor,compensacao_motivo,compensacao_classificacao,compensacao_regra'
       )
       .in('id', txIds);
+    if (erroTxs) throw erroTxs;
     const txMap = new Map((txs ?? []).map((t) => [t.id, t]));
 
     const seen = new Set<string>();

@@ -7,6 +7,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { Play, CheckCircle2, XCircle, Loader2, AlertTriangle, ShieldCheck } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
+import { logger } from '@/lib/logger';
 
 interface WebhookSimulationResult {
   id: string;
@@ -71,17 +72,19 @@ export function WebhookSimulator() {
 
   const pollResults = async (runId: string) => {
     const interval = setInterval(async () => {
-      const { data: run } = await supabase
+      const { data: run, error: erroRun } = await supabase
         .from('webhook_simulation_runs')
         .select('*')
         .eq('id', runId)
         .single();
+      if (erroRun) logger.warn('[WebhookSimulator.tsx] leitura falhou', erroRun);
 
-      const { data: resultsData } = await supabase
+      const { data: resultsData, error: erroResultsData } = await supabase
         .from('webhook_simulation_results')
         .select('*')
         .eq('run_id', runId)
         .order('created_at', { ascending: false });
+      if (erroResultsData) logger.warn('[WebhookSimulator.tsx] leitura falhou', erroResultsData);
 
       if (resultsData) {
         setResults(resultsData);

@@ -12,11 +12,12 @@ export function useConciliacaoAudit(empresaId?: string) {
       const threeDaysAgo = new Date();
       threeDaysAgo.setDate(threeDaysAgo.getDate() - 3);
 
-      const { data: pendentes } = await supabase
+      const { data: pendentes, error: erroPendentes } = await supabase
         .from('transacoes_bancarias')
         .select('*, contas_bancarias(empresa_id)')
         .eq('conciliada', false)
         .lt('data', threeDaysAgo.toISOString());
+      if (erroPendentes) throw erroPendentes;
 
       const pendentesDaEmpresa = (pendentes ?? []).filter((p) => {
         const cb = (
@@ -41,10 +42,11 @@ export function useConciliacaoAudit(empresaId?: string) {
       }
 
       // 2. Buscar divergências de saldo registradas
-      const { data: divergencias } = await supabase
+      const { data: divergencias, error: erroDivergencias } = await supabase
         .from('divergencias_conciliacao')
         .select('*')
         .eq('status', 'pendente');
+      if (erroDivergencias) throw erroDivergencias;
 
       if (divergencias && divergencias.length > 0) {
         // Alertas já são criados na importação, mas podemos reforçar aqui se necessário

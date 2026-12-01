@@ -104,13 +104,14 @@ export function ContaReceberDetailDrawer({
     queryKey: ['audit-conta-receber', conta?.id],
     queryFn: async () => {
       if (!conta?.id) return [];
-      const { data } = await supabase
+      const { data, error: erroLeitura } = await supabase
         .from('auditoria_financeira')
         .select('*')
         .eq('tabela', 'contas_receber')
         .eq('registro_id', conta.id)
         .order('created_at', { ascending: false })
         .limit(20);
+      if (erroLeitura) throw erroLeitura;
       return data || [];
     },
     enabled: !!conta?.id && open,
@@ -121,12 +122,13 @@ export function ContaReceberDetailDrawer({
     queryKey: ['anexos-conta-receber', conta?.id],
     queryFn: async () => {
       if (!conta?.id) return [];
-      const { data } = await supabase
+      const { data, error: erroLeitura } = await supabase
         .from('anexos_financeiros')
         .select('*')
         .in('entidade_tipo', ['conta_receber', 'contas_receber'])
         .eq('entidade_id', conta.id)
         .order('created_at', { ascending: false });
+      if (erroLeitura) throw erroLeitura;
       return data || [];
     },
     enabled: !!conta?.id && open,
@@ -137,12 +139,13 @@ export function ContaReceberDetailDrawer({
     queryKey: ['cobrancas-conta-receber', conta?.id],
     queryFn: async () => {
       if (!conta?.id) return [];
-      const { data } = await supabase
+      const { data, error: erroLeitura } = await supabase
         .from('execucoes_cobranca')
         .select('*')
         .eq('conta_receber_id', conta.id)
         .order('created_at', { ascending: false })
         .limit(20);
+      if (erroLeitura) throw erroLeitura;
       return data || [];
     },
     enabled: !!conta?.id && open,
@@ -153,11 +156,12 @@ export function ContaReceberDetailDrawer({
     queryKey: ['acordos-conta-receber', conta?.id],
     queryFn: async () => {
       if (!conta?.id) return [];
-      const { data } = await supabase
+      const { data, error: erroLeitura } = await supabase
         .from('acordos_parcelamento')
         .select('*')
         .contains('contas_receber_ids', [conta.id])
         .order('created_at', { ascending: false });
+      if (erroLeitura) throw erroLeitura;
       return data || [];
     },
     enabled: !!conta?.id && open,
@@ -168,11 +172,12 @@ export function ContaReceberDetailDrawer({
     queryKey: ['boletos-conta-receber', conta?.id],
     queryFn: async () => {
       if (!conta?.id) return [];
-      const { data } = await supabase
+      const { data, error: erroLeitura } = await supabase
         .from('boletos')
         .select('*')
         .eq('conta_receber_id', conta.id)
         .order('created_at', { ascending: false });
+      if (erroLeitura) throw erroLeitura;
       return data || [];
     },
     enabled: !!conta?.id && open,

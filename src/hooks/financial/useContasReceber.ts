@@ -25,10 +25,7 @@ export interface ContasReceberAgregado {
   truncado: boolean;
 }
 
-export function useContasReceber(
-  empresaId?: string,
-  opcoes: OpcoesConsultaFinanceira = {}
-) {
+export function useContasReceber(empresaId?: string, opcoes: OpcoesConsultaFinanceira = {}) {
   return useQuery<ContasReceberAgregado>({
     queryKey: queryKeys.contasReceber.agregado(empresaId),
     enabled: opcoes.enabled ?? true,

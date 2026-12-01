@@ -76,12 +76,13 @@ export function useAuthValidation() {
     if (!ip) return false;
 
     try {
-      const { data: blockedIp } = await supabase
+      const { data: blockedIp, error: erroBlockedIp } = await supabase
         .from('blocked_ips')
         .select('id')
         .eq('ip_address', ip)
         .is('unblocked_at', null)
         .maybeSingle();
+      if (erroBlockedIp) throw erroBlockedIp;
 
       if (blockedIp) {
         setIpBlocked(true);

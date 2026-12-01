@@ -125,11 +125,12 @@ async function postBitrixLog(payload: {
   arquivoId?: string | null;
 }) {
   try {
-    const { data: emp } = await supabase
+    const { data: emp, error: erroEmp } = await supabase
       .from('empresas')
       .select('cnpj, razao_social')
       .eq('id', payload.empresaId)
       .maybeSingle();
+    if (erroEmp) throw erroEmp;
     await supabase.functions.invoke('log-sped-bitrix24', {
       body: {
         ...payload,

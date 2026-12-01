@@ -146,9 +146,13 @@ export function useScoringClientes() {
       const cliente = clientesComScore.find((c) => c.clienteId === clienteId);
       if (!cliente) throw new Error('Cliente não encontrado');
 
-      // Atualizar score no banco
-      // eslint-disable-next-line local/no-floating-supabase-write -- débito de integridade de escrita, herdado do inventário da Etapa 15
-      await supabase.from('clientes').update({ score: cliente.score }).eq('id', clienteId);
+      // Atualizar score no banco — falha propaga (E-055): antes o toast de
+      // sucesso aparecia mesmo com o update negado.
+      const { error } = await supabase
+        .from('clientes')
+        .update({ score: cliente.score })
+        .eq('id', clienteId);
+      if (error) throw error;
 
       return cliente;
     },

@@ -52,11 +52,12 @@ export function useUpsertPlanoConta() {
       // Snapshot anterior para auditoria (apenas em UPDATE)
       let oldData: Record<string, unknown> | null = null;
       if (isUpdate) {
-        const { data: prev } = await supabase
+        const { data: prev, error: erroPrev } = await supabase
           .from('plano_contas')
           .select('*')
           .eq('id', input.id!)
           .maybeSingle();
+        if (erroPrev) throw erroPrev;
         oldData = prev as Record<string, unknown> | null;
       }
 

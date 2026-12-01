@@ -125,13 +125,14 @@ export function BaixaAutomaticaDialog({
 
   const findMatches = async (extrato: ExtratoOFX) => {
     // Busca contas a receber pendentes da empresa
-    const { data: contas } = await supabase
+    const { data: contas, error: erroContas } = await supabase
       .from('contas_receber')
       .select('id, valor, data_vencimento, cliente_nome, status')
       .eq('empresa_id', empresaId)
       .neq('status', 'pago')
       .neq('status', 'recebido')
       .neq('status', 'cancelado');
+    if (erroContas) throw erroContas;
 
     if (!contas) return { matched: [], unmatched: [] };
 

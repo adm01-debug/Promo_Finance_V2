@@ -108,11 +108,12 @@ export default function Usuarios() {
 
   const updateRoleMutation = useMutation({
     mutationFn: async ({ userId, newRole }: { userId: string; newRole: AppRole }) => {
-      const { data: existing } = await supabase
+      const { data: existing, error: erroExisting } = await supabase
         .from('user_roles')
         .select('id')
         .eq('user_id', userId)
         .maybeSingle();
+      if (erroExisting) throw erroExisting;
 
       if (existing) {
         const { error } = await supabase

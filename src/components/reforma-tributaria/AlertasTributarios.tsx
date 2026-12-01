@@ -34,6 +34,7 @@ import useAlertasTributarios, {
 } from '@/hooks/useAlertasTributarios';
 import { useAllEmpresas } from '@/hooks/useEmpresas';
 import { urlExternaSegura } from '@/lib/open-external';
+import { toast } from 'sonner';
 
 const PRIORIDADE_CONFIG: Record<
   PrioridadeAlerta,
@@ -94,7 +95,15 @@ export function AlertasTributarios({ empresaId: empresaIdProp }: AlertasTributar
 
   const handleGerarAlertas = async () => {
     if (!empresaId) return;
-    await gerarAlertasAutomaticos(empresaId);
+    try {
+      await gerarAlertasAutomaticos(empresaId);
+    } catch (e) {
+      // Leitura falhou (E-055): avisa em vez de "gerar" alertas sobre dados vazios.
+      toast.error('Não foi possível gerar os alertas', {
+        description:
+          e instanceof Error ? e.message : String((e as { message?: string })?.message ?? e),
+      });
+    }
   };
 
   return (

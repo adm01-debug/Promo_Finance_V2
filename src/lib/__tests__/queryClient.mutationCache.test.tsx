@@ -72,16 +72,18 @@ describe('E-054 — erro global de mutação', () => {
   it('useLogAudit sem onError próprio: falha vira toast; sucesso invalida o log de auditoria', async () => {
     rpc.mockResolvedValueOnce({ data: null, error: { message: 'permission denied' } });
     const { result } = renderHook(() => useLogAudit(), { wrapper });
-    act(() =>
-      result.current.mutate({ action: 'UPDATE', tableName: 't', recordId: '1' } as never)
-    );
+    act(() => result.current.mutate({ action: 'UPDATE', tableName: 't', recordId: '1' } as never));
     await waitFor(() => expect(toast.error).toHaveBeenCalled());
 
     queryClient.setQueryData(['audit-logs', 'x'], []);
     queryClient.setQueryData(['trilha-auditoria', 'sistema'], []);
     rpc.mockResolvedValueOnce({ data: 'ok', error: null });
     await act(async () => {
-      await result.current.mutateAsync({ action: 'UPDATE', tableName: 't', recordId: '1' } as never);
+      await result.current.mutateAsync({
+        action: 'UPDATE',
+        tableName: 't',
+        recordId: '1',
+      } as never);
     });
     expect(queryClient.getQueryState(['audit-logs', 'x'])?.isInvalidated).toBe(true);
     expect(queryClient.getQueryState(['trilha-auditoria', 'sistema'])?.isInvalidated).toBe(true);

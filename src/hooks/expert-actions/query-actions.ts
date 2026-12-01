@@ -194,21 +194,23 @@ export async function consultarVencimentos(periodo: string): Promise<ActionResul
   fim.setDate(fim.getDate() + dias);
   const fimStr = toISOLocal(fim);
 
-  const { data: pagar } = await supabase
+  const { data: pagar, error: erroPagar } = await supabase
     .from('contas_pagar')
     .select('fornecedor_nome, descricao, valor, data_vencimento')
     .eq('status', 'pendente')
     .gte('data_vencimento', hoje)
     .lte('data_vencimento', fimStr)
     .order('data_vencimento');
+  if (erroPagar) throw erroPagar;
 
-  const { data: receber } = await supabase
+  const { data: receber, error: erroReceber } = await supabase
     .from('contas_receber')
     .select('cliente_nome, descricao, valor, data_vencimento')
     .in('status', ['pendente'])
     .gte('data_vencimento', hoje)
     .lte('data_vencimento', fimStr)
     .order('data_vencimento');
+  if (erroReceber) throw erroReceber;
 
   let mensagem = `📅 **VENCIMENTOS NOS PRÓXIMOS ${dias} DIAS**\n\n`;
 
