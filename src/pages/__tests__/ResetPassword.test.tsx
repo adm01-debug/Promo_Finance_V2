@@ -81,6 +81,18 @@ describe('ResetPassword (E-034)', () => {
     expect(screen.queryByLabelText('Nova Senha')).not.toBeInTheDocument();
   });
 
+  it.each(['magiclink', 'otp'])(
+    'sessão recente com amr %s (ex.: login SSO por magic link) vê "Link Inválido"',
+    async (metodo) => {
+      mocks.session = { user: { id: 'u1' } };
+      mocks.metodos = [{ method: metodo, timestamp: agora() - 30 }];
+      renderPagina();
+
+      expect(await screen.findByText('Link Inválido ou Expirado')).toBeInTheDocument();
+      expect(screen.queryByLabelText('Nova Senha')).not.toBeInTheDocument();
+    }
+  );
+
   it('evento PASSWORD_RECOVERY libera o formulário', async () => {
     renderPagina();
     await screen.findByText('Link Inválido ou Expirado');

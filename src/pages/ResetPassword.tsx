@@ -12,12 +12,14 @@ import { KeyRound, Loader2, CheckCircle2, Eye, EyeOff, ShieldCheck } from 'lucid
 import { REGRAS_SENHA, erroSenhaForte } from '@/lib/senha-regras';
 
 /**
- * Métodos de autenticação (claim `amr`) que provam posse do link enviado por
- * e-mail. Com PKCE o supabase-js não emite PASSWORD_RECOVERY na troca do code
- * (só SIGNED_IN), então a sessão de recuperação é reconhecida pelo `amr`.
- * Sessão aberta por senha/SSO/OAuth NÃO serve: trocaria a senha sem a atual.
+ * Método de autenticação (claim `amr`) que prova posse do link de
+ * `resetPasswordForEmail`. Com PKCE o supabase-js não emite PASSWORD_RECOVERY
+ * na troca do code (só SIGNED_IN), então a sessão de recuperação é reconhecida
+ * pelo `amr`. Só `recovery` serve: `magiclink`/`otp` ficam de fora porque o
+ * login SSO (sso-callback) abre a sessão por magic link, e aceitá-los deixaria
+ * quem entrou pelo IdP gravar uma senha local sem informar a atual.
  */
-const METODOS_RECUPERACAO = new Set(['recovery', 'otp', 'magiclink']);
+const METODOS_RECUPERACAO = new Set(['recovery']);
 const JANELA_RECUPERACAO_S = 60 * 60;
 
 /** Lê `error_description` (ou `error`) do query string ou do hash do link. */
