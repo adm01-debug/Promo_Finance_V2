@@ -15,6 +15,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
+import { useTheme } from '@/components/theme/ThemeContext';
 import {
   Select,
   SelectContent,
@@ -48,6 +49,9 @@ interface SistemaTabProps {
 }
 
 export function SistemaTab({ preferencias, onPreferenciasChange, onSave }: SistemaTabProps) {
+  // O tema efetivo vem do ThemeContext (mesmo do Header); antes o switch só
+  // gravava `temaEscuro` nas preferências e nada aplicava o tema.
+  const { setTheme, isDark } = useTheme();
   const set = (key: keyof Preferencias, value: string | boolean) =>
     onPreferenciasChange({ ...preferencias, [key]: value });
 
@@ -73,8 +77,11 @@ export function SistemaTab({ preferencias, onPreferenciasChange, onSave }: Siste
                 <p className="text-sm text-muted-foreground">Alternar entre claro e escuro</p>
               </div>
               <Switch
-                checked={preferencias.temaEscuro}
-                onCheckedChange={(v) => set('temaEscuro', v)}
+                checked={isDark}
+                onCheckedChange={(v) => {
+                  setTheme(v ? 'dark' : 'light');
+                  set('temaEscuro', v);
+                }}
               />
             </div>
           </CardContent>
@@ -94,14 +101,14 @@ export function SistemaTab({ preferencias, onPreferenciasChange, onSave }: Siste
                   Iniciar com o menu lateral recolhido
                 </p>
               </div>
-              <Switch checked={false} />
+              <Switch checked={false} disabled title="Ainda não configurável" />
             </div>
             <div className="flex items-center justify-between">
               <div>
                 <p className="font-medium">Animações de Transição</p>
                 <p className="text-sm text-muted-foreground">Efeitos suaves ao mudar de página</p>
               </div>
-              <Switch checked={true} />
+              <Switch checked disabled title="Ainda não configurável" />
             </div>
             <div className="flex items-center justify-between">
               <div>
@@ -110,7 +117,7 @@ export function SistemaTab({ preferencias, onPreferenciasChange, onSave }: Siste
                   Alertas sonoros para eventos críticos
                 </p>
               </div>
-              <Switch checked={true} />
+              <Switch checked disabled title="Ainda não configurável" />
             </div>
           </CardContent>
         </Card>
@@ -129,7 +136,7 @@ export function SistemaTab({ preferencias, onPreferenciasChange, onSave }: Siste
                   Otimiza o carregamento de módulos pesados
                 </p>
               </div>
-              <Switch checked={true} />
+              <Switch checked disabled title="Ainda não configurável" />
             </div>
             <div className="flex items-center justify-between">
               <div>
@@ -138,7 +145,7 @@ export function SistemaTab({ preferencias, onPreferenciasChange, onSave }: Siste
                   Persistência local para respostas instantâneas
                 </p>
               </div>
-              <Switch checked={true} />
+              <Switch checked disabled title="Ainda não configurável" />
             </div>
           </CardContent>
         </Card>
@@ -229,7 +236,7 @@ export function SistemaTab({ preferencias, onPreferenciasChange, onSave }: Siste
                   Ativar análise preditiva de riscos e elisão fiscal IA
                 </p>
               </div>
-              <Switch checked={true} />
+              <Switch checked disabled title="Ainda não configurável" />
             </div>
             <div className="flex items-center justify-between">
               <div>
@@ -238,7 +245,7 @@ export function SistemaTab({ preferencias, onPreferenciasChange, onSave }: Siste
                   Exibir insights do Expert IA durante a navegação
                 </p>
               </div>
-              <Switch checked={true} />
+              <Switch checked disabled title="Ainda não configurável" />
             </div>
           </CardContent>
         </Card>
