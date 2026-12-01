@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import type { BloqueiosFilters } from './types';
 import { padraoIlikeContem } from '@/lib/postgrest-filtros';
+import { faixaDoFiltroValor } from './filtroValor';
 
 export function useBloqueiosData(filters: BloqueiosFilters) {
   const bloqueiosQuery = useQuery({
@@ -29,8 +30,9 @@ export function useBloqueiosData(filters: BloqueiosFilters) {
       }
       if (filters.documento)
         query = query.ilike('dados_tentativa->>numero_documento', `%${filters.documento}%`);
-      if (filters.valor)
-        query = query.eq('valor_bloqueado', parseFloat(filters.valor.replace(',', '.')));
+      const faixaValor = filters.valor ? faixaDoFiltroValor(filters.valor) : null;
+      if (faixaValor)
+        query = query.gte('valor_bloqueado', faixaValor.min).lte('valor_bloqueado', faixaValor.max);
 
       if (filters.periodo !== 'all') {
         const now = new Date();
