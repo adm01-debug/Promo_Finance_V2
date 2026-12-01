@@ -221,7 +221,11 @@ export function NovaNFeForm({ onClose }: NovaNFeFormProps) {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6 max-h-[70vh] overflow-y-auto p-1">
+    // Sem rolagem própria (E-131): quem rola é o DialogContent (max-h-[90vh]),
+    // então o DialogHeader sticky e a barra de ações sticky ficam visíveis. Na barra,
+    // margem negativa + padding (-mb-6 pb-6 / sm:-mb-10 sm:pb-10) mantém a altura e
+    // cobre o padding inferior do DialogContent, sem conteúdo aparecendo por baixo.
+    <form onSubmit={handleSubmit} className="space-y-6 p-1">
       <div className="flex gap-2 rounded-md border border-warning/40 bg-warning/10 p-3 text-sm text-muted-foreground">
         <AlertTriangle className="h-4 w-4 shrink-0 text-warning" />
         Esta tela não transmite NF-e até que a integração SEFAZ esteja homologada. Nenhum protocolo
@@ -468,7 +472,7 @@ export function NovaNFeForm({ onClose }: NovaNFeFormProps) {
         />
       </div>
 
-      <div className="flex gap-2 pt-4 sticky bottom-0 bg-background">
+      <div className="sticky -bottom-6 z-10 -mb-6 flex gap-2 bg-background/95 pb-6 pt-4 backdrop-blur-xl sm:-bottom-10 sm:-mb-10 sm:pb-10">
         <Button type="submit" className="flex-1 gap-2" disabled>
           <AlertTriangle className="h-4 w-4" /> Emissão indisponível
         </Button>
