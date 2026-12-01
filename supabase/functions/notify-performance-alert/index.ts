@@ -205,6 +205,6 @@ function json(
   });
 }
 
-if (!Deno.env.get('DENO_TESTING')) {
+if (import.meta.main) {
   Deno.serve(withEdgeObservability('notify-performance-alert', createHandler(defaultDeps())));
 }

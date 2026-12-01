@@ -178,7 +178,7 @@ function json(
   });
 }
 
-if (!Deno.env.get('DENO_TESTING')) {
+if (import.meta.main) {
   const handler = createHandler(defaultDeps());
   Deno.serve(
     withEdgeObservability('ci-security-gate-log', async (req) => {

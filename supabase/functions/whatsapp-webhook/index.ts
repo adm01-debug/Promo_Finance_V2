@@ -1,4 +1,3 @@
-import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import {
   WhatsappWebhookSchema,
   WhatsappWebhookV2Schema,
@@ -18,6 +17,7 @@ import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
+import { depsServicoPadrao, type DepsServico } from '../_shared/handler-deps.ts';
 const log = createLogger('whatsapp-webhook');
 
 async function sha256(value: string): Promise<string> {
@@ -25,7 +25,7 @@ async function sha256(value: string): Promise<string> {
   return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('');
 }
 
-export const handler = async (req: Request) => {
+async function processar(req: Request, deps: DepsServico): Promise<Response> {
   const corsHeaders = corsHeadersPara(req);
   if (req.method === 'OPTIONS') return new Response(null, { headers: corsHeaders });
   // Só POST é contrato de webhook — os demais métodos não passam pelo
@@ -42,9 +42,7 @@ export const handler = async (req: Request) => {
     );
 
   try {
-    const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
-    const serviceRoleKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
-    const supabase = createClient(supabaseUrl, serviceRoleKey);
+    const supabase = deps.supabase();
 
     // Prova de origem antes de qualquer escrita: HMAC (x-hub-signature-256 /
     // x-signature) ou x-webhook-token via helper. Fail-closed: sem segredo
@@ -185,7 +183,14 @@ export const handler = async (req: Request) => {
     log.error('Erro whatsapp webhook:', { error_message: mensagemErro(errMsg.slice(0, 100)) });
     return problem(req, 'INTERNAL', errMsg);
   }
-};
+}
+
+/** E-160: handler testável em memória (deps injetáveis). */
+export function createHandler(deps: DepsServico = depsServicoPadrao) {
+  return (req: Request) => processar(req, deps);
+}
+
+export const handler = createHandler();
 
 if (import.meta.main) {
   Deno.serve(

@@ -249,4 +249,6 @@ export function handler(req: Request): Promise<Response> {
   })(req);
 }
 
-Deno.serve(handler);
+if (import.meta.main) {
+  Deno.serve(handler);
+}

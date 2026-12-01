@@ -9,11 +9,8 @@ import {
 } from '../_shared/versioned-contract.ts';
 import { createLogger } from '../_shared/logger.ts';
 import { checkRateLimit, rateLimitResponse } from '../_shared/rate-limit.ts';
-import {
-  processWithIdempotency,
-  RetryableError,
-  serviceClient,
-} from '../_shared/webhook-idempotency.ts';
+import { processWithIdempotency, RetryableError } from '../_shared/webhook-idempotency.ts';
+import { depsServicoPadrao, type DepsServico } from '../_shared/handler-deps.ts';
 import { createValidationErrorResponse } from '../_shared/contract-response.ts';
 import { segredosIguais } from '../_shared/auth-guard.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
@@ -22,7 +19,7 @@ import { problem } from '../_shared/http-errors.ts';
 
 const logger = createLogger('asaas-webhook');
 
-export const handler = async (req: Request) => {
+async function processar(req: Request, deps: DepsServico): Promise<Response> {
   const corsHeaders = corsHeadersPara(req);
   const startTime = Date.now();
   if (req.method === 'OPTIONS') {
@@ -33,7 +30,7 @@ export const handler = async (req: Request) => {
   const ip_origem = req.headers.get('x-forwarded-for') || 'desconhecido';
 
   try {
-    const WEBHOOK_TOKEN = Deno.env.get('ASAAS_WEBHOOK_TOKEN');
+    const WEBHOOK_TOKEN = deps.env('ASAAS_WEBHOOK_TOKEN');
     if (!WEBHOOK_TOKEN) {
       logger.error('ASAAS_WEBHOOK_TOKEN não configurado — rejeitando webhook', { correlation_id });
       return createErrorResponse('Webhook não configurado', 503, undefined, req);
@@ -70,7 +67,7 @@ export const handler = async (req: Request) => {
     }
     const { event, payment, transfer } = validation.data;
 
-    const supabase = serviceClient();
+    const supabase = deps.supabase();
 
     // Rate limit defensivo (defesa em profundidade — token continua sendo a defesa primária).
     const rl = await checkRateLimit(supabase, {
@@ -252,7 +249,14 @@ export const handler = async (req: Request) => {
     });
     return problem(req, 'INTERNAL', (error as Error).message);
   }
-};
+}
+
+/** E-160: handler testável em memória (deps injetáveis). */
+export function createHandler(deps: DepsServico = depsServicoPadrao) {
+  return (req: Request) => processar(req, deps);
+}
+
+export const handler = createHandler();
 
 if (import.meta.main) {
   Deno.serve(withEdgeObservability('asaas-webhook', handler));
