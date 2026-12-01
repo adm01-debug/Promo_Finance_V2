@@ -56,6 +56,14 @@ function corpoDoRamo(source: string, apos: number): string {
  */
 const DIVIDA_400_CONHECIDA: readonly string[] = [];
 
+/**
+ * Exceções por PROTOCOLO, não dívida: o contrato externo manda 400.
+ * `scim-server`: RFC 7644 §3.12 — erro de requisição SCIM é 400 com
+ * `scimType` (invalidSyntax/invalidValue) no envelope SCIM, que é o que os
+ * IdPs de provisionamento interpretam (E-167).
+ */
+const EXCECAO_PROTOCOLO_400: readonly string[] = ['scim-server'];
+
 function endpointsComSchemaEm400(source: string): boolean {
   // `success` é o discriminante de todos os validadores do projeto
   // (`validatePayload`, `validateContract`, `safeParse`).
@@ -292,7 +300,9 @@ Deno.test('a dívida de 400 para falha de schema não cresce', async () => {
     }
   }
 
-  const novos = encontrados.filter((e) => !DIVIDA_400_CONHECIDA.includes(e));
+  const novos = encontrados.filter(
+    (e) => !DIVIDA_400_CONHECIDA.includes(e) && !EXCECAO_PROTOCOLO_400.includes(e)
+  );
   const jaCorrigidos = DIVIDA_400_CONHECIDA.filter((e) => !encontrados.includes(e));
 
   assertEquals(

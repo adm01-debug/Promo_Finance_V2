@@ -20,6 +20,7 @@ import { createLogger } from '../_shared/logger.ts';
 import { problem, type CodigoErro } from '../_shared/http-errors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import type { SupabaseClient } from 'npm:@supabase/supabase-js@2.49.4';
+import { erroDoUpload, RequestSchema } from './schema.ts';
 const log = createLogger('upload-anexo');
 
 /** E-160: dependências injetáveis (guard de usuário e client de serviço). */
@@ -37,9 +38,6 @@ const depsPadrao: DepsUploadAnexo = {
 };
 
 const BUCKET = 'financeiro';
-const TAMANHO_MAX = 10 * 1024 * 1024;
-const ENTIDADES = new Set(['contas_pagar', 'contas_receber', 'movimentacoes']);
-const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /**
  * Erro no envelope canônico (E-157). `codigo` segue legível em `reason`;
@@ -72,23 +70,22 @@ async function processar(req: Request, deps: DepsUploadAnexo): Promise<Response>
     if (!auth.ok) return auth.resposta;
     const { userId } = auth.dados;
 
-    const form = await req.formData();
-    const arquivo = form.get('arquivo');
-    const entidadeTipo = String(form.get('entidade_tipo') ?? '');
-    const entidadeId = String(form.get('entidade_id') ?? '');
+    // Corpo que não é multipart/form-data era 500 (exceção do parser).
+    const form = await req.formData().catch(() => null);
+    if (!form) return erro(req, 400, 'form_invalido', 'Envie multipart/form-data.');
 
-    if (!(arquivo instanceof File)) {
-      return erro(req, 400, 'arquivo_ausente', 'Campo "arquivo" é obrigatório.');
+    // E-167: contrato do multipart em Zod (schema.ts), com os mesmos
+    // status/códigos de antes — o front lê `error` para a mensagem.
+    const validacao = RequestSchema.safeParse({
+      arquivo: form.get('arquivo'),
+      entidade_tipo: String(form.get('entidade_tipo') ?? ''),
+      entidade_id: String(form.get('entidade_id') ?? ''),
+    });
+    if (!validacao.success) {
+      const falha = erroDoUpload(validacao.error.issues);
+      return erro(req, falha.status, falha.codigo, falha.mensagem);
     }
-    if (!ENTIDADES.has(entidadeTipo)) {
-      return erro(req, 400, 'entidade_invalida', 'entidade_tipo fora da lista aceita.');
-    }
-    if (!UUID_RE.test(entidadeId)) {
-      return erro(req, 400, 'entidade_invalida', 'entidade_id precisa ser UUID.');
-    }
-    if (arquivo.size === 0 || arquivo.size > TAMANHO_MAX) {
-      return erro(req, 413, 'arquivo_tamanho', 'Arquivo vazio ou acima de 10MB.');
-    }
+    const { arquivo, entidade_tipo: entidadeTipo, entidade_id: entidadeId } = validacao.data;
 
     // 32 KiB: mesma janela do validador do front — precisa cobrir as
     // primeiras entradas do zip para identificar pacotes de escritório.
