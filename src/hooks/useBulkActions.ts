@@ -5,7 +5,7 @@
  */
 
 import { useState, useCallback, useMemo } from 'react';
-import { toast } from '@/hooks/use-toast';
+import { notify } from '@/lib/notify';
 import { Trash2, CheckCircle } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 
@@ -169,16 +169,11 @@ export function useBulkActions<T extends { id: string }>({
       try {
         await action.handler(selectedItems);
         setSelectedIds(new Set());
-        toast({
-          title: successMessage,
-          description: `${selectedItems.length} item(s) processado(s)`,
-        });
+        notify.ok(successMessage, { description: `${selectedItems.length} item(s) processado(s)` });
         onSuccess?.();
       } catch (error: unknown) {
-        toast({
-          title: errorMessage,
+        notify.err(errorMessage, {
           description: error instanceof Error ? error.message : 'Erro desconhecido',
-          variant: 'destructive',
         });
         onError?.(error instanceof Error ? error : new Error('Unknown error'));
       } finally {
@@ -221,21 +216,17 @@ export function useBulkActions<T extends { id: string }>({
           }
         }
         setSelectedIds(new Set());
-        toast({
-          title: falharam.size ? errorMessage : successMessage,
-          description:
-            (falharam.size
-              ? `${completed} de ${total} item(s) processado(s); ${falharam.size} falharam (conflito de versão ou erro). Recarregue e tente de novo.`
-              : `${total} item(s) processado(s)`) +
-            (options?.resumoExtra ? ` — ${options.resumoExtra}` : ''),
-          variant: falharam.size ? 'destructive' : 'default',
-        });
+        const description =
+          (falharam.size
+            ? `${completed} de ${total} item(s) processado(s); ${falharam.size} falharam (conflito de versão ou erro). Recarregue e tente de novo.`
+            : `${total} item(s) processado(s)`) +
+          (options?.resumoExtra ? ` — ${options.resumoExtra}` : '');
+        if (falharam.size) notify.err(errorMessage, { description });
+        else notify.ok(successMessage, { description });
         onSuccess?.();
       } catch (error: unknown) {
-        toast({
-          title: errorMessage,
+        notify.err(errorMessage, {
           description: error instanceof Error ? error.message : 'Erro desconhecido',
-          variant: 'destructive',
         });
         onError?.(error instanceof Error ? error : new Error('Unknown error'));
       } finally {
