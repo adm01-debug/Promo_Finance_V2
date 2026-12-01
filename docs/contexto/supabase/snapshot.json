@@ -1802,7 +1802,9 @@
     },
     "url": "https://bwwbeyolnnzppeuhgkcd.supabase.co"
   },
-  "carried": [],
+  "carried": [
+    "api.network_restrictions"
+  ],
   "db": {
     "columns": [
       {
@@ -117203,6 +117205,11 @@
     ],
     "webhooks": []
   },
-  "errors": [],
+  "errors": [
+    {
+      "error": "The read operation timed out",
+      "section": "api.network_restrictions"
+    }
+  ],
   "format_version": 2
 }
