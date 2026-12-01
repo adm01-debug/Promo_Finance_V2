@@ -26,6 +26,10 @@ Todo erro responde `Content-Type: application/json`, com CORS, neste formato:
 | `request_id` | com `x-request-id` | correlaciona a tela com `edge_function_logs`                    |
 | extras       | conforme a função  | ex.: `retry_after`, `reason`, `details`, `checklist`            |
 
+No app, `edgeFieldErrors(err)` e `applyEdgeFieldErrors(form, err, mapPath?)`
+(`src/lib/edge-function-error.ts`) levam `fields` para o campo do formulário
+(react-hook-form `setError`); exemplo em `ConviteUsuarioDialog`.
+
 ## Códigos e status
 
 | Situação                                        | `code`               | Status | Helper                               |
