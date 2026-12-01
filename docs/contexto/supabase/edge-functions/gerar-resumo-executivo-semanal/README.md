@@ -4,7 +4,7 @@
 |---|---|
 | nome | gerar-resumo-executivo-semanal |
 | status | ACTIVE |
-| versão | 164 |
+| versão | 165 |
 | verify_jwt | sim |
 | entrypoint | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/gerar-resumo-executivo-semanal/index.ts |
 | import_map |  |

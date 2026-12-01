@@ -4,7 +4,7 @@
 |---|---|
 | nome | sync-fundamentacao-legal |
 | status | ACTIVE |
-| versão | 1 |
+| versão | 2 |
 | verify_jwt | não |
 | entrypoint | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/sync-fundamentacao-legal/index.ts |
 | import_map |  |

@@ -4,7 +4,7 @@
 |---|---|
 | nome | sincronizar-anomalia-bitrix24 |
 | status | ACTIVE |
-| versão | 159 |
+| versão | 160 |
 | verify_jwt | sim |
 | entrypoint | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/sincronizar-anomalia-bitrix24/index.ts |
 | import_map |  |
