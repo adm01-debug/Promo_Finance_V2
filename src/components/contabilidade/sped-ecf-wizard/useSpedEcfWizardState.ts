@@ -8,6 +8,7 @@ import {
 import { usePreValidacaoSped } from '@/hooks/usePreValidacaoSped';
 import { useAuditoriaCFC } from '@/hooks/useAuditoriaCFC';
 import { baixarSpedZip } from '@/lib/sped-zip';
+import { useUnsavedChangesGuard } from '@/components/navigation/unsaved-guard-context';
 import { WIZARD_DRAFT_KEY, type Step, type WizardResultado } from './types';
 
 /**
@@ -35,6 +36,17 @@ export function useSpedEcfWizardState(params: {
   const transmitir = useRegistrarTransmissaoSped();
   const preValidacao = usePreValidacaoSped(empresaId, anoCalendario);
   const auditoriaCFC = useAuditoriaCFC(empresaId);
+
+  // Revisão em andamento (passo 2) ou recibo digitado e ainda não
+  // registrado (passo 3): sair pede confirmação (N-124).
+  useUnsavedChangesGuard(open && (step === 2 || (step === 3 && recibo.trim() !== '')));
+
+  /** Recua um passo; false no primeiro (o Voltar fecha o wizard) — N-125. */
+  const voltarPasso = () => {
+    if (step === 1) return false;
+    setStep(step === 3 ? 2 : 1);
+    return true;
+  };
 
   useEffect(
     () => () => {
@@ -152,6 +164,7 @@ export function useSpedEcfWizardState(params: {
     copyHash,
     baixarZip,
     handleRegistrar,
+    voltarPasso,
   };
 }
 

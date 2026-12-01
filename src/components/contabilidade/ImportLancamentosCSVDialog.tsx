@@ -16,6 +16,11 @@ import {
   type ParsedLancamento,
 } from '@/lib/lancamentos-csv-importer';
 import { peekImportCheckpoint, quickHash } from '@/lib/import-checkpoint';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
+import {
+  useStepBackHandler,
+  useUnsavedChangesGuard,
+} from '@/components/navigation/unsaved-guard-context';
 import type { PlanoContaRow } from '@/hooks/usePlanoContas';
 import { UploadStep } from './import-lancamentos-csv/UploadStep';
 import { PreviewStep } from './import-lancamentos-csv/PreviewStep';
@@ -54,6 +59,18 @@ export function ImportLancamentosCSVDialog({ empresaId, planoContas, ano }: Prop
   const emaRateRef = useRef<number>(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const importar = useImportLancamentosLote();
+  const [confirmarDescarte, setConfirmarDescarte] = useState(false);
+  // Interrupção do lote: quantos lançamentos o checkpoint já confirmou
+  // (N-130) e, se a gravação caiu no meio, a mensagem do erro.
+  const [interrupcao, setInterrupcao] = useState<{
+    confirmados: number;
+    total: number;
+    erro: string | null;
+  } | null>(null);
+
+  // Arquivo já lido (preview) ou lote gravando: Voltar, link e fechar a
+  // aba pedem confirmação (N-124, N-130).
+  useUnsavedChangesGuard(open && (step === 'preview' || importar.isPending));
 
   const reset = () => {
     setStep('upload');
@@ -63,13 +80,33 @@ export function ImportLancamentosCSVDialog({ empresaId, planoContas, ano }: Prop
     setImportResult(null);
     setCheckpointKey(null);
     setRetomada(null);
+    setInterrupcao(null);
+  };
+
+  const fechar = () => {
+    setOpen(false);
+    setTimeout(reset, 200);
   };
 
   const handleClose = (next: boolean) => {
     if (!next && importar.isPending) return;
-    setOpen(next);
-    if (!next) setTimeout(reset, 200);
+    // Overlay, Escape ou X com o arquivo já lido: confirma antes de
+    // descartar o preview (N-129).
+    if (!next && step === 'preview') {
+      setConfirmarDescarte(true);
+      return;
+    }
+    if (next) setOpen(true);
+    else fechar();
   };
+
+  // Voltar do browser/swipe no preview volta ao upload em vez de fechar
+  // a importação inteira (N-125).
+  const stepBackRef = useStepBackHandler(open, () => {
+    if (step !== 'preview') return false;
+    reset();
+    return true;
+  });
 
   const handleFile = async (f: File | null) => {
     if (!f) return;
@@ -136,34 +173,53 @@ export function ImportLancamentosCSVDialog({ empresaId, planoContas, ano }: Prop
     emaRateRef.current = 0;
     setProgress({ done: 0, total, rate: 0, etaMs: 0, elapsedMs: 0 });
 
-    const res = await importar.mutateAsync({
-      empresa_id: empresaId,
-      lancamentos: lancamentosImportaveis,
-      checkpointKey: checkpointKey ?? undefined,
-      onProgress: (done, totalArg, chunkSize) => {
-        const t = performance.now();
-        const last = lastSampleRef.current;
-        const dt = (t - last.t) / 1000;
-        const dn = done - last.done;
-        if (dt < 0.12 && done < totalArg) return;
+    const res = await importar
+      .mutateAsync({
+        empresa_id: empresaId,
+        lancamentos: lancamentosImportaveis,
+        checkpointKey: checkpointKey ?? undefined,
+        onProgress: (done, totalArg, chunkSize) => {
+          const t = performance.now();
+          const last = lastSampleRef.current;
+          const dt = (t - last.t) / 1000;
+          const dn = done - last.done;
+          if (dt < 0.12 && done < totalArg) return;
 
-        const instantRate = dt > 0 ? dn / dt : 0;
-        const ALPHA = 0.3;
-        const ema =
-          emaRateRef.current === 0
-            ? instantRate
-            : ALPHA * instantRate + (1 - ALPHA) * emaRateRef.current;
-        emaRateRef.current = ema;
-        lastSampleRef.current = { t, done };
+          const instantRate = dt > 0 ? dn / dt : 0;
+          const ALPHA = 0.3;
+          const ema =
+            emaRateRef.current === 0
+              ? instantRate
+              : ALPHA * instantRate + (1 - ALPHA) * emaRateRef.current;
+          emaRateRef.current = ema;
+          lastSampleRef.current = { t, done };
 
-        const restantes = Math.max(0, totalArg - done);
-        const etaMs = ema > 0 ? (restantes / ema) * 1000 : 0;
-        const elapsedMs = t - startedAtRef.current;
-        setProgress({ done, total: totalArg, chunkSize, rate: ema, etaMs, elapsedMs });
-      },
-    });
+          const restantes = Math.max(0, totalArg - done);
+          const etaMs = ema > 0 ? (restantes / ema) * 1000 : 0;
+          const elapsedMs = t - startedAtRef.current;
+          setProgress({ done, total: totalArg, chunkSize, rate: ema, etaMs, elapsedMs });
+        },
+      })
+      .catch((e: unknown) => {
+        setInterrupcao({
+          confirmados: confirmadosNoCheckpoint(),
+          total,
+          erro: e instanceof Error ? e.message : 'Erro desconhecido',
+        });
+        return null;
+      });
+    if (!res) return;
     setImportResult(res);
+    // Com falhas, o checkpoint guarda o que já entrou: o usuário vê quanto
+    // fica para a retomada. Sucesso total limpa o checkpoint (0 → oculto).
+    const confirmados = confirmadosNoCheckpoint();
+    if (res.falhas.length > 0 && confirmados > 0) {
+      setInterrupcao({ confirmados, total, erro: null });
+    }
   };
+
+  const confirmadosNoCheckpoint = () =>
+    checkpointKey ? (peekImportCheckpoint(checkpointKey)?.refs.length ?? 0) : 0;
 
   return (
     <Dialog open={open} onOpenChange={handleClose}>
@@ -173,7 +229,7 @@ export function ImportLancamentosCSVDialog({ empresaId, planoContas, ano }: Prop
           Importar CSV
         </Button>
       </DialogTrigger>
-      <DialogContent className="max-w-4xl">
+      <DialogContent ref={stepBackRef} className="max-w-4xl">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-4 text-3xl font-black tracking-tighter">
             <div className="p-3.5 bg-primary/20 rounded-2xl shadow-[0_0_30px_rgba(var(--primary),0.3)] ring-1 ring-primary/30">
@@ -215,9 +271,24 @@ export function ImportLancamentosCSVDialog({ empresaId, planoContas, ano }: Prop
             isPending={importar.isPending}
             progress={progress}
             importResult={importResult}
+            interrupcao={interrupcao}
             onClose={() => handleClose(false)}
           />
         )}
+
+        <ConfirmDialog
+          open={confirmarDescarte}
+          onOpenChange={setConfirmarDescarte}
+          variant="warning"
+          title="Descartar a importação em andamento?"
+          description={`O arquivo ${file?.name ?? ''} já foi lido e validado. Ao fechar, o preview é descartado e será preciso enviar o arquivo de novo.`}
+          confirmText="Descartar"
+          cancelText="Continuar importação"
+          onConfirm={() => {
+            setConfirmarDescarte(false);
+            fechar();
+          }}
+        />
       </DialogContent>
     </Dialog>
   );

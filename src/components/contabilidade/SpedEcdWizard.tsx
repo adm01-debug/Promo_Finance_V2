@@ -42,6 +42,10 @@ import { PreValidacaoSpedPanel } from './PreValidacaoSpedPanel';
 import { AuditoriaCFCPanel } from './AuditoriaCFCPanel';
 import { cn } from '@/lib/utils';
 import { StepPills, MetaField, KpiChip, type Step } from './SpedEcdWizardBits';
+import {
+  useStepBackHandler,
+  useUnsavedChangesGuard,
+} from '@/components/navigation/unsaved-guard-context';
 import { SpedEcdWizardStep3 } from './SpedEcdWizardStep3';
 
 interface Props {
@@ -59,6 +63,17 @@ export function SpedEcdWizard({ open, onOpenChange, empresaId, anoCalendario }: 
   const gerar = useGerarSpedContabil();
   const preValidacao = usePreValidacaoSped(empresaId, anoCalendario);
   const auditoriaCFC = useAuditoriaCFC(empresaId);
+
+  // Passo 2 é revisão em andamento (antes da geração): sair por Voltar,
+  // link ou fechar a aba pede confirmação (N-124). No passo 3 o arquivo
+  // já foi gerado e salvo — nada se perde.
+  useUnsavedChangesGuard(open && step === 2);
+  // Voltar do browser/swipe recua um passo em vez de fechar o wizard (N-125).
+  const stepBackRef = useStepBackHandler(open, () => {
+    if (step === 1) return false;
+    setStep(step === 3 ? 2 : 1);
+    return true;
+  });
 
   useEffect(() => {
     if (open && empresaId && anoCalendario) {
@@ -116,7 +131,7 @@ export function SpedEcdWizard({ open, onOpenChange, empresaId, anoCalendario }: 
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto">
+      <DialogContent ref={stepBackRef} className="max-w-3xl max-h-[90vh] overflow-y-auto">
         <DialogHeader className="space-y-1">
           <DialogTitle className="text-xl font-display font-semibold tracking-tight flex items-center gap-2">
             <Sparkles className="h-5 w-5 text-primary" />

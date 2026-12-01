@@ -14,6 +14,7 @@ import { Step2Validacoes } from './sped-ecf-wizard/Step2Validacoes';
 import { Step3Download } from './sped-ecf-wizard/Step3Download';
 import { useSpedEcfWizardState } from './sped-ecf-wizard/useSpedEcfWizardState';
 import type { WizardProps } from './sped-ecf-wizard/types';
+import { useStepBackHandler } from '@/components/navigation/unsaved-guard-context';
 
 /**
  * Wizard de geração da SPED ECF em 3 passos:
@@ -28,6 +29,8 @@ import type { WizardProps } from './sped-ecf-wizard/types';
  */
 export function SpedEcfWizard({ open, onOpenChange, empresaId, anoCalendario }: WizardProps) {
   const state = useSpedEcfWizardState({ open, empresaId, anoCalendario });
+  // Voltar do browser/swipe recua um passo em vez de fechar o wizard (N-125).
+  const stepBackRef = useStepBackHandler(open, state.voltarPasso);
   const {
     step,
     setStep,
@@ -75,7 +78,7 @@ export function SpedEcfWizard({ open, onOpenChange, empresaId, anoCalendario }: 
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto">
+      <DialogContent ref={stepBackRef} className="max-w-3xl max-h-[90vh] overflow-y-auto">
         <DialogHeader className="space-y-1">
           <DialogTitle className="text-xl font-display font-semibold tracking-tight flex items-center gap-2">
             <Sparkles className="h-5 w-5 text-primary" />
