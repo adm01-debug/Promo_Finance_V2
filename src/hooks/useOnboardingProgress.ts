@@ -19,6 +19,17 @@ const EMPTY: OnboardingProgress = {
   last_step: null,
 };
 
+/**
+ * Passo de onde o tour (OnboardingTour) retoma: `last_step` guarda o último passo concluído
+ * (`step_N`, gravado no step:after), então retoma no seguinte. Sem registro
+ * ou com 'welcome', começa do primeiro.
+ */
+export function indiceRetomada(progress: OnboardingProgress | null, total: number): number {
+  const m = /^step_(\d+)$/.exec(progress?.last_step ?? '');
+  if (!m) return 0;
+  return Math.min(Number(m[1]) + 1, total - 1);
+}
+
 export function useOnboardingProgress() {
   const { user } = useAuth();
   const [progress, setProgress] = useState<OnboardingProgress | null>(null);

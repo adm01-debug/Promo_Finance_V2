@@ -3,6 +3,7 @@
 
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { exigirEmpresa } from '@/lib/escopoEmpresa';
 import { toast } from 'sonner';
 import { format, endOfMonth } from 'date-fns';
 import { mustSucceed } from '@/lib/supabase-write';
@@ -89,9 +90,7 @@ export function useRetencoesFonte(empresaId?: string, competencia?: string) {
         .select('*')
         .order('data_vencimento', { ascending: true });
 
-      if (empresaId) {
-        query = query.eq('empresa_id', empresaId);
-      }
+      query = query.eq('empresa_id', exigirEmpresa(empresaId));
 
       if (competencia) {
         query = query.eq('competencia', competencia);
@@ -101,18 +100,17 @@ export function useRetencoesFonte(empresaId?: string, competencia?: string) {
       if (error) throw error;
       return data as RetencaoFonte[];
     },
-    enabled: true,
+    enabled: !!empresaId,
   });
 
   // Buscar DARFs
   const { data: darfs = [], isLoading: isLoadingDarfs } = useQuery({
     queryKey: ['darfs', empresaId, competencia],
+    enabled: !!empresaId,
     queryFn: async () => {
       let query = supabase.from('darfs').select('*').order('data_vencimento', { ascending: true });
 
-      if (empresaId) {
-        query = query.eq('empresa_id', empresaId);
-      }
+      query = query.eq('empresa_id', exigirEmpresa(empresaId));
 
       if (competencia) {
         query = query.eq('competencia', competencia);

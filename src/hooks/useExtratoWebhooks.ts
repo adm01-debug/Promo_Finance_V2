@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { STALE_TIMES } from '@/lib/queryClient';
+import { exigirEmpresa } from '@/lib/escopoEmpresa';
 
 export function useExtratoBancario(contaBancariaId?: string) {
   return useQuery({
@@ -19,16 +20,17 @@ export function useExtratoBancario(contaBancariaId?: string) {
   });
 }
 
-export function useConciliacoes(empresaId?: string) {
+export function useConciliacoes(empresaId?: string | null) {
   return useQuery({
     queryKey: ['conciliacoes', empresaId],
+    // E-051: sem empresa, nenhuma requisição (a RLS misturaria as empresas).
+    enabled: !!empresaId,
     queryFn: async () => {
-      let query = supabase
+      const { data, error } = await supabase
         .from('conciliacoes')
         .select('*')
+        .eq('empresa_id', exigirEmpresa(empresaId))
         .order('created_at', { ascending: false });
-      if (empresaId) query = query.eq('empresa_id', empresaId);
-      const { data, error } = await query;
       if (error) throw error;
       return data || [];
     },
