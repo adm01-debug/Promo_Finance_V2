@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import type { Json } from '@/integrations/supabase/types';
 import { startOfMonth, endOfMonth, subMonths, format } from 'date-fns';
+import { idsDoEscopo, type EscopoEmpresas } from '@/lib/escopoEmpresa';
 
 export interface ComparativoPeriodo {
   mes: string;
@@ -34,11 +35,14 @@ export interface InadimplenciaMes {
   valor: number;
 }
 
-export function useComparativoPeriodos(meses: number = 6, empresaId?: string) {
+export function useComparativoPeriodos(meses: number = 6, empresaId?: EscopoEmpresas) {
+  const ids = idsDoEscopo(empresaId);
   return useQuery({
-    queryKey: ['comparativo-periodos', meses, empresaId],
+    queryKey: ['comparativo-periodos', meses, ids],
+    // E-051: sem empresa no escopo, nenhuma requisição.
+    enabled: ids.length > 0,
     queryFn: async ({ queryKey }): Promise<ComparativoPeriodo[]> => {
-      const [_, mesesParam, empresaIdParam] = queryKey as [string, number, string | undefined];
+      const [_, mesesParam] = queryKey as [string, number, string[]];
       const hoje = new Date();
       const resultados: ComparativoPeriodo[] = [];
 
@@ -65,10 +69,8 @@ export function useComparativoPeriodos(meses: number = 6, empresaId?: string) {
           .lte('data_recebimento', fimAnterior.toISOString())
           .eq('status', 'pago');
 
-        if (empresaIdParam && empresaIdParam !== 'all') {
-          queryAtual = queryAtual.eq('empresa_id', empresaIdParam);
-          queryAnterior = queryAnterior.eq('empresa_id', empresaIdParam);
-        }
+        queryAtual = queryAtual.in('empresa_id', ids);
+        queryAnterior = queryAnterior.in('empresa_id', ids);
 
         const [receitasAtuais, receitasAnteriores] = await Promise.all([queryAtual, queryAnterior]);
 
@@ -85,11 +87,14 @@ export function useComparativoPeriodos(meses: number = 6, empresaId?: string) {
   });
 }
 
-export function useFluxoMensal(meses: number = 6, empresaId?: string) {
+export function useFluxoMensal(meses: number = 6, empresaId?: EscopoEmpresas) {
+  const ids = idsDoEscopo(empresaId);
   return useQuery({
-    queryKey: ['fluxo-mensal', meses, empresaId],
+    queryKey: ['fluxo-mensal', meses, ids],
+    // E-051: sem empresa no escopo, nenhuma requisição.
+    enabled: ids.length > 0,
     queryFn: async ({ queryKey }): Promise<FluxoMensal[]> => {
-      const [_, mesesParam, empresaIdParam] = queryKey as [string, number, string | undefined];
+      const [_, mesesParam] = queryKey as [string, number, string[]];
       const hoje = new Date();
       const resultados: FluxoMensal[] = [];
 
@@ -113,10 +118,8 @@ export function useFluxoMensal(meses: number = 6, empresaId?: string) {
           .lte('data_pagamento', fim.toISOString())
           .eq('status', 'pago');
 
-        if (empresaIdParam && empresaIdParam !== 'all') {
-          queryReceitas = queryReceitas.eq('empresa_id', empresaIdParam);
-          queryDespesas = queryDespesas.eq('empresa_id', empresaIdParam);
-        }
+        queryReceitas = queryReceitas.in('empresa_id', ids);
+        queryDespesas = queryDespesas.in('empresa_id', ids);
 
         const [receitas, despesas] = await Promise.all([queryReceitas, queryDespesas]);
 
@@ -137,20 +140,20 @@ export function useFluxoMensal(meses: number = 6, empresaId?: string) {
   });
 }
 
-export function useDespesasPorCategoria(empresaId?: string) {
+export function useDespesasPorCategoria(empresaId?: EscopoEmpresas) {
+  const ids = idsDoEscopo(empresaId);
   return useQuery({
-    queryKey: ['despesas-por-categoria', empresaId],
-    queryFn: async ({ queryKey }): Promise<DespesaCategoria[]> => {
-      const [_, empresaIdParam] = queryKey as [string, string | undefined];
+    queryKey: ['despesas-por-categoria', ids],
+    // E-051: sem empresa no escopo, nenhuma requisição.
+    enabled: ids.length > 0,
+    queryFn: async (): Promise<DespesaCategoria[]> => {
       let query = supabase
         .from('contas_pagar')
         .select('valor_pago, centros_custo(nome)')
         .eq('status', 'pago')
         .not('centro_custo_id', 'is', null);
 
-      if (empresaIdParam && empresaIdParam !== 'all') {
-        query = query.eq('empresa_id', empresaIdParam);
-      }
+      query = query.in('empresa_id', ids);
 
       const { data, error } = await query;
       if (error) throw error;
@@ -180,19 +183,20 @@ export function useDespesasPorCategoria(empresaId?: string) {
   });
 }
 
-export function useReceitasPorCliente(limit: number = 6, empresaId?: string) {
+export function useReceitasPorCliente(limit: number = 6, empresaId?: EscopoEmpresas) {
+  const ids = idsDoEscopo(empresaId);
   return useQuery({
-    queryKey: ['receitas-por-cliente', limit, empresaId],
+    queryKey: ['receitas-por-cliente', limit, ids],
+    // E-051: sem empresa no escopo, nenhuma requisição.
+    enabled: ids.length > 0,
     queryFn: async ({ queryKey }): Promise<ReceitaCliente[]> => {
-      const [_, limitParam, empresaIdParam] = queryKey as [string, number, string | undefined];
+      const [_, limitParam] = queryKey as [string, number, string[]];
       let query = supabase
         .from('contas_receber')
         .select('cliente_nome, valor_recebido')
         .eq('status', 'pago');
 
-      if (empresaIdParam && empresaIdParam !== 'all') {
-        query = query.eq('empresa_id', empresaIdParam);
-      }
+      query = query.in('empresa_id', ids);
 
       const { data, error } = await query;
       if (error) throw error;
@@ -232,11 +236,14 @@ export function useReceitasPorCliente(limit: number = 6, empresaId?: string) {
   });
 }
 
-export function useInadimplenciaPorMes(meses: number = 6, empresaId?: string) {
+export function useInadimplenciaPorMes(meses: number = 6, empresaId?: EscopoEmpresas) {
+  const ids = idsDoEscopo(empresaId);
   return useQuery({
-    queryKey: ['inadimplencia-por-mes', meses, empresaId],
+    queryKey: ['inadimplencia-por-mes', meses, ids],
+    // E-051: sem empresa no escopo, nenhuma requisição.
+    enabled: ids.length > 0,
     queryFn: async ({ queryKey }): Promise<InadimplenciaMes[]> => {
-      const [_, mesesParam, empresaIdParam] = queryKey as [string, number, string | undefined];
+      const [_, mesesParam] = queryKey as [string, number, string[]];
       const hoje = new Date();
       const resultados: InadimplenciaMes[] = [];
 
@@ -259,10 +266,8 @@ export function useInadimplenciaPorMes(meses: number = 6, empresaId?: string) {
           .lte('data_vencimento', fim.toISOString())
           .eq('status', 'vencido');
 
-        if (empresaIdParam && empresaIdParam !== 'all') {
-          queryTotal = queryTotal.eq('empresa_id', empresaIdParam);
-          queryVencidos = queryVencidos.eq('empresa_id', empresaIdParam);
-        }
+        queryTotal = queryTotal.in('empresa_id', ids);
+        queryVencidos = queryVencidos.in('empresa_id', ids);
 
         const [total, vencidos] = await Promise.all([queryTotal, queryVencidos]);
 
@@ -282,15 +287,20 @@ export function useInadimplenciaPorMes(meses: number = 6, empresaId?: string) {
   });
 }
 
-export function useRelatorioKPIs(periodoInicio: string, periodoFim: string, empresaId?: string) {
+export function useRelatorioKPIs(
+  periodoInicio: string,
+  periodoFim: string,
+  empresaId?: EscopoEmpresas
+) {
+  const ids = idsDoEscopo(empresaId);
   return useQuery({
-    queryKey: ['relatorio-kpis', periodoInicio, periodoFim, empresaId],
+    queryKey: ['relatorio-kpis', periodoInicio, periodoFim, ids],
     queryFn: async ({ queryKey }) => {
-      const [_, periodoInicioParam, periodoFimParam, empresaIdParam] = queryKey as [
+      const [_, periodoInicioParam, periodoFimParam] = queryKey as [
         string,
         string,
         string,
-        string | undefined,
+        string[],
       ];
 
       let queryReceitas = supabase
@@ -307,10 +317,8 @@ export function useRelatorioKPIs(periodoInicio: string, periodoFim: string, empr
         .lte('data_pagamento', periodoFimParam)
         .eq('status', 'pago');
 
-      if (empresaIdParam && empresaIdParam !== 'all') {
-        queryReceitas = queryReceitas.eq('empresa_id', empresaIdParam);
-        queryDespesas = queryDespesas.eq('empresa_id', empresaIdParam);
-      }
+      queryReceitas = queryReceitas.in('empresa_id', ids);
+      queryDespesas = queryDespesas.in('empresa_id', ids);
 
       const [receitas, despesas] = await Promise.all([queryReceitas, queryDespesas]);
 
@@ -324,7 +332,7 @@ export function useRelatorioKPIs(periodoInicio: string, periodoFim: string, empr
         saldoPeriodo: totalReceitas - totalDespesas,
       };
     },
-    enabled: !!periodoInicio && !!periodoFim,
+    enabled: ids.length > 0 && !!periodoInicio && !!periodoFim,
   });
 }
 
@@ -361,10 +369,13 @@ export function useResumosSemanais() {
 export function useRelatorioDetalhado(
   periodoInicio: string,
   periodoFim: string,
-  empresaId?: string
+  empresaId?: EscopoEmpresas
 ) {
+  const ids = idsDoEscopo(empresaId);
   return useQuery({
-    queryKey: ['relatorio-detalhado', periodoInicio, periodoFim, empresaId],
+    queryKey: ['relatorio-detalhado', periodoInicio, periodoFim, ids],
+    // E-051: sem empresa no escopo, nenhuma requisição.
+    enabled: ids.length > 0,
     queryFn: async () => {
       const [receber, pagar] = await Promise.all([
         supabase
@@ -372,6 +383,7 @@ export function useRelatorioDetalhado(
           .select(
             'id, data_vencimento, data_recebimento, cliente_nome, valor, valor_recebido, status, centros_custo(nome)'
           )
+          .in('empresa_id', ids)
           .or(`data_vencimento.gte.${periodoInicio},data_recebimento.gte.${periodoInicio}`)
           .or(`data_vencimento.lte.${periodoFim},data_recebimento.lte.${periodoFim}`),
         supabase
@@ -379,6 +391,7 @@ export function useRelatorioDetalhado(
           .select(
             'id, data_vencimento, data_pagamento, fornecedor_nome, valor, valor_pago, status, centros_custo(nome)'
           )
+          .in('empresa_id', ids)
           .or(`data_vencimento.gte.${periodoInicio},data_pagamento.gte.${periodoInicio}`)
           .or(`data_vencimento.lte.${periodoFim},data_pagamento.lte.${periodoFim}`),
       ]);
@@ -403,11 +416,6 @@ export function useRelatorioDetalhado(
           status: p.status === 'pago' ? 'Conciliado' : 'Pendente',
         })),
       ];
-
-      if (empresaId && empresaId !== 'all') {
-        // We should have filtered in query, but Supabase OR combined with EQ is tricky in a single call without complex nesting
-        // For simplicity and correctness in this enterprise context, we filter here or refine queries
-      }
 
       return transacoes.sort((a, b) => new Date(b.data).getTime() - new Date(a.data).getTime());
     },

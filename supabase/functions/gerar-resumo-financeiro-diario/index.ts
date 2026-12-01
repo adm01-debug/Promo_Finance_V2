@@ -5,6 +5,7 @@ import { getRequestId, correlationHeaders } from '../_shared/correlation.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
 const log = createLogger('gerar-resumo-financeiro-diario');
 
 export const handler = async (req: Request) => {
@@ -34,10 +35,7 @@ export const handler = async (req: Request) => {
     if (ctx.dados.origem === 'usuario' && ctx.dados.userId) {
       escopoEmpresas = await empresasDoUsuario(ctx.dados.userId);
       if (escopoEmpresas === null) {
-        return new Response(JSON.stringify({ error: 'Falha ao validar vínculo de empresa.' }), {
-          status: 500,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'INTERNAL', 'Falha ao validar vínculo de empresa.');
       }
       if (escopoEmpresas.length === 0) {
         return new Response(JSON.stringify({ success: true }), {
@@ -118,10 +116,7 @@ export const handler = async (req: Request) => {
       error_message: mensagemErro(error),
       context: contextoErro(error),
     });
-    return new Response(JSON.stringify({ error: 'Erro interno ao gerar o relatório diário.' }), {
-      status: 500,
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-    });
+    return problem(req, 'INTERNAL', 'Erro interno ao gerar o relatório diário.');
   }
 };
 

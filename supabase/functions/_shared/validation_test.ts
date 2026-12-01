@@ -1,5 +1,16 @@
 import { assertEquals } from 'https://deno.land/x/std@0.208.0/assert/mod.ts';
-import { parseJsonBody } from './validation.ts';
+import {
+  AsaasWebhookSchema,
+  AsaasWebhookV2Schema,
+  Bitrix24WebhookSchema,
+  Bitrix24WebhookV2Schema,
+  createErrorResponse,
+  parseJsonBody,
+  validatePayload,
+  WhatsappWebhookSchema,
+  WhatsappWebhookV2Schema,
+} from './validation.ts';
+import { z } from './zod.ts';
 
 /**
  * Execução real do helper (não só a detecção textual do gate zod-coverage):
@@ -62,4 +73,70 @@ Deno.test('headers explícitos têm precedência sobre o CORS calculado', async 
   if (r.success) return;
   assertEquals(r.response.headers.get('access-control-allow-origin'), explicito);
   assertEquals(r.response.headers.get('x-marcador'), 'sim');
+});
+
+// E-155: o validador devolve a Response pronta; ninguém mais remonta o 422 a
+// partir de uma string mágica, e `createErrorResponse` respeita o status pedido.
+Deno.test('validatePayload devolve 422 pronto, sem campo `error`', async () => {
+  const r = validatePayload(
+    z.object({ empresa_id: z.string().uuid() }),
+    { empresa_id: 'x' },
+    'teste',
+    req('{}')
+  );
+  assertEquals(r.success, false);
+  if (r.success) return;
+  assertEquals('error' in r, false);
+  assertEquals(r.response.status, 422);
+  const body = await r.response.json();
+  assertEquals(body.code, 'VALIDATION_ERROR');
+  assertEquals(body.fields[0].path, 'empresa_id');
+  assertEquals(typeof r.response.headers.get('access-control-allow-origin'), 'string');
+});
+
+Deno.test('createErrorResponse não converte mais "Contract Violation" em 422', async () => {
+  const res = createErrorResponse('Invalid payload schema (Contract Violation)', 400);
+  assertEquals(res.status, 400);
+  assertEquals((await res.json()).code, 'INTERNAL');
+});
+
+// E-169: payloads reais trazem chaves que o schema não declara. A raiz tolera
+// (.strip()) em vez de devolver 422 a um evento legítimo; os obrigatórios
+// continuam obrigatórios.
+Deno.test('E-169: webhooks aceitam chaves extras na raiz e descartam', () => {
+  const asaas = {
+    event: 'PAYMENT_RECEIVED',
+    id: 'evt_1',
+    dateCreated: '2026-11-30 10:00:00',
+    account: { id: 'acc_1' },
+    payment: { id: 'pay_1', status: 'RECEIVED', value: 10 },
+  };
+  for (const schema of [AsaasWebhookSchema, AsaasWebhookV2Schema]) {
+    const r = schema.safeParse(asaas);
+    assertEquals(r.success, true);
+    if (r.success) assertEquals('dateCreated' in r.data, false);
+  }
+
+  const bitrix = {
+    event: 'ONCRMDEALADD',
+    event_id: 'e1',
+    event_handler_id: '7',
+    data: { FIELDS: { ID: '1' } },
+    ts: '1764500000',
+  };
+  for (const schema of [Bitrix24WebhookSchema, Bitrix24WebhookV2Schema]) {
+    assertEquals(schema.safeParse(bitrix).success, true);
+  }
+
+  const whatsapp = { event: 'message', messageId: 'm1', from: '5511', session: 'promo' };
+  for (const schema of [WhatsappWebhookSchema, WhatsappWebhookV2Schema]) {
+    assertEquals(schema.safeParse(whatsapp).success, true);
+  }
+});
+
+Deno.test('E-169: obrigatórios seguem obrigatórios mesmo com .strip()', () => {
+  assertEquals(AsaasWebhookSchema.safeParse({ extra: 1 }).success, false);
+  assertEquals(AsaasWebhookV2Schema.safeParse({ event: 'X' }).success, false);
+  assertEquals(Bitrix24WebhookSchema.safeParse({ event: 'X', extra: 1 }).success, false);
+  assertEquals(WhatsappWebhookSchema.safeParse({ event: 'message' }).success, false);
 });

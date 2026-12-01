@@ -6,11 +6,14 @@ import { PlanosAcaoPanel } from '@/components/dashboard/PlanosAcaoPanel';
 import { BrainCircuit } from 'lucide-react';
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { useAuth } from '@/hooks/useAuth';
 
 import { motion } from 'framer-motion';
 
 export default function InteligenciaOperacionalPage() {
   const { hash } = useLocation();
+  // E-051: a página não tem seletor; mostra a empresa ativa.
+  const { currentEmpresaId } = useAuth();
 
   useEffect(() => {
     if (hash !== '#action-matrix') return;
@@ -52,7 +55,7 @@ export default function InteligenciaOperacionalPage() {
           animate={{ opacity: 1, y: 0 }}
           className="lg:col-span-1"
         >
-          <HealthScoreCard />
+          <HealthScoreCard empresaId={currentEmpresaId} />
         </motion.div>
 
         <motion.div
@@ -61,7 +64,7 @@ export default function InteligenciaOperacionalPage() {
           transition={{ delay: 0.1 }}
           className="lg:col-span-2"
         >
-          <CentroAcoesInteligentes />
+          <CentroAcoesInteligentes empresaId={currentEmpresaId} />
         </motion.div>
       </div>
 

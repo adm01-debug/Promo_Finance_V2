@@ -24,6 +24,7 @@ import {
 } from '@/components/ui/dialog';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import {
   useSolicitacoesPendentes,
   useAprovarSolicitacao,
@@ -60,6 +61,10 @@ export const AprovacoesPendentes = () => {
   });
   const [motivoRejeicao, setMotivoRejeicao] = useState('');
   const [novoComentario, setNovoComentario] = useState('');
+  const [confirmAprovar, setConfirmAprovar] = useState<{
+    id: string;
+    descricao?: string;
+  } | null>(null);
 
   const { data: comentarios } = useComentariosAprovacao(detailsDialog.solicitacao?.id || '');
 
@@ -246,7 +251,10 @@ export const AprovacoesPendentes = () => {
                       </Button>
                       <Button
                         onClick={() =>
-                          handleAprovar(solicitacao.id, solicitacao.conta_pagar?.descricao)
+                          setConfirmAprovar({
+                            id: solicitacao.id,
+                            descricao: solicitacao.conta_pagar?.descricao,
+                          })
                         }
                         disabled={aprovarMutation.isPending}
                         className="flex-1 gap-2 bg-success hover:bg-success/90"
@@ -368,6 +376,24 @@ export const AprovacoesPendentes = () => {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      <ConfirmDialog
+        open={!!confirmAprovar}
+        onOpenChange={(open) => !open && setConfirmAprovar(null)}
+        title="Aprovar pagamento"
+        description={
+          confirmAprovar?.descricao
+            ? `Confirma a aprovação de "${confirmAprovar.descricao}"? Essa ação libera o pagamento.`
+            : 'Confirma a aprovação deste pagamento? Essa ação libera o pagamento.'
+        }
+        confirmText="Aprovar"
+        variant="success"
+        isLoading={aprovarMutation.isPending}
+        onConfirm={() => {
+          if (confirmAprovar) handleAprovar(confirmAprovar.id, confirmAprovar.descricao);
+          setConfirmAprovar(null);
+        }}
+      />
     </>
   );
 };

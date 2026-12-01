@@ -232,7 +232,8 @@ verify_jwt = false
 
 [functions.health]
 # Monitor externo de uptime precisa alcançar o endpoint sem JWT; a resposta
-# pública já é só {status, timestamp} — os detalhes de infra exigem login.
+# pública traz {status, timestamp, services} com o status por dependência
+# (database, realtime, ASAAS, Bling), praticamente igual à resposta logada.
 verify_jwt = false
 
 [functions.log-sped-bitrix24]
@@ -371,6 +372,16 @@ verify_jwt = false
 # verify_jwt=false: sync das fundamentacoes legais por cClassTrib/CST da RFB
 # (etapa 82), pelo mesmo motivo dos catalogos acima.
 [functions.sync-fundamentacao-legal]
+verify_jwt = false
+
+# verify_jwt=false: chamada máquina-a-máquina do Promo Champions; a guarda é a
+# assinatura HMAC (CHAMPIONS_CREDITO_WEBHOOK_SECRET), fail-closed com 503.
+[functions.credito-solicitacao]
+verify_jwt = false
+
+# verify_jwt=false: a guarda é exigirPapel (JWT validado no Auth + user_roles,
+# papéis admin/financeiro), como nas demais funções da fila de crédito.
+[functions.credito-analise]
 verify_jwt = false
 
 [functions.calculo-iva]

@@ -31,7 +31,7 @@ import {
   StepIndicator,
   type Step,
 } from './OnboardingTributario.parts';
-import { regimeLabel } from './OnboardingTributario.helpers';
+import { passoComApoio, regimeLabel } from './OnboardingTributario.helpers';
 
 const DRAFT_KEY = 'tributario:onboarding:draft';
 
@@ -39,6 +39,8 @@ interface Draft {
   step: Step;
   cnpjInput: string;
   empresaSelecionadaId: string;
+  /** Resultado do CNPJá: sem ele o passo 2 não tem o que mostrar ao retomar. */
+  cnpjData?: CnpjaData | null;
 }
 
 function loadDraft(): Draft | null {
@@ -55,11 +57,15 @@ export default function OnboardingTributario() {
   const draft = loadDraft();
   const [step, setStep] = useState<Step>(draft?.step ?? 1);
   const [cnpjInput, setCnpjInput] = useState(draft?.cnpjInput ?? '');
-  const [cnpjData, setCnpjData] = useState<CnpjaData | null>(null);
+  const [cnpjData, setCnpjData] = useState<CnpjaData | null>(draft?.cnpjData ?? null);
   const [cached, setCached] = useState<{ at?: string } | null>(null);
   const [empresaSelecionadaId, setEmpresaSelecionadaId] = useState<string>(
     draft?.empresaSelecionadaId ?? ''
   );
+
+  // Passo exibido: recua quando o rascunho aponta para um passo sem o dado de
+  // apoio (rascunho antigo sem cnpjData, empresa perdida), nunca tela vazia.
+  const passo = passoComApoio(step, !!cnpjData, !!empresaSelecionadaId);
 
   const lookup = useCnpjaLookup();
   const { data: empresas = [] } = useAllEmpresas();
@@ -77,12 +83,18 @@ export default function OnboardingTributario() {
     try {
       localStorage.setItem(
         DRAFT_KEY,
-        JSON.stringify({ step, cnpjInput, empresaSelecionadaId } satisfies Draft)
+        JSON.stringify({
+          step: passo,
+          cnpjInput,
+          empresaSelecionadaId,
+          // `raw` (resposta bruta da API) não é usado na tela: fica fora do rascunho.
+          cnpjData: cnpjData ? { ...cnpjData, raw: null } : null,
+        } satisfies Draft)
       );
     } catch {
       /* ignore */
     }
-  }, [step, cnpjInput, empresaSelecionadaId]);
+  }, [passo, cnpjInput, empresaSelecionadaId, cnpjData]);
 
   const handleBuscar = async () => {
     const result = await lookup.mutateAsync(cnpjInput);
@@ -96,6 +108,18 @@ export default function OnboardingTributario() {
       if (existente) setEmpresaSelecionadaId(existente.id);
     }
   };
+
+  // Rascunho de antes de cnpjData ser salvo: refaz a consulta (cacheada no
+  // CNPJá) com o CNPJ já preenchido; ao chegar o dado o passo salvo volta.
+  useEffect(() => {
+    if (draft && draft.step >= 2 && !draft.cnpjData && cnpjInput.replace(/\D/g, '').length === 14) {
+      handleBuscar().catch(() => {
+        /* useCnpjaLookup já avisa o erro; o usuário segue no passo 1 */
+      });
+    }
+    // Só na montagem: retomada do rascunho.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const handleCriarEmpresa = async () => {
     if (!cnpjData) return;
@@ -162,10 +186,10 @@ export default function OnboardingTributario() {
         </p>
       </motion.div>
 
-      <StepIndicator current={step} />
+      <StepIndicator current={passo} />
 
       <AnimatePresence mode="wait">
-        {step === 1 && (
+        {passo === 1 && (
           <motion.div
             key="step-1"
             initial={{ opacity: 0, x: 16 }}
@@ -238,7 +262,7 @@ export default function OnboardingTributario() {
           </motion.div>
         )}
 
-        {step === 2 && cnpjData && (
+        {passo === 2 && cnpjData && (
           <motion.div
             key="step-2"
             initial={{ opacity: 0, x: 16 }}
@@ -316,7 +340,7 @@ export default function OnboardingTributario() {
           </motion.div>
         )}
 
-        {step === 3 && (
+        {passo === 3 && (
           <StepImportarHistorico
             key="step-3"
             onVoltar={() => setStep(2)}
@@ -325,7 +349,7 @@ export default function OnboardingTributario() {
           />
         )}
 
-        {step === 4 && (
+        {passo === 4 && (
           <motion.div
             key="step-4"
             initial={{ opacity: 0, x: 16 }}

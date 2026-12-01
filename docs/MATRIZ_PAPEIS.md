@@ -17,18 +17,59 @@ limitação tenant-agnóstica de `has_role()`: `docs/ADR-003-PAPEIS-POR-EMPRESA.
 Papéis de organização (`OrgPapel`, não confundir com `app_role`): `RESPONSAVEL`,
 `ADMIN`, `MEMBRO` — ver `src/hooks/useOrganizacoes.ts`.
 
-## Rotas privilegiadas (`src/App.tsx` + `ProtectedRoute`)
+## Rotas privilegiadas (`src/routes/*Routes.tsx` + `ProtectedRoute`)
 
-Todas as rotas exigem autenticação (`ProtectedRoute`); `requiredRoles` é usado
-apenas nas rotas abaixo. Páginas `Admin*` sem `requiredRoles` confiam no papel
-via `useAuth().role`/`hasRole` no próprio componente.
+As rotas do app exigem autenticação (`ProtectedRoute`); `requiredRoles` é usado
+apenas nas 29 rotas abaixo (lidas de `src/routes/*Routes.tsx`; o teste
+`src/routes/__tests__/matriz-papeis.contract.test.ts` falha se esta tabela
+divergir do código). Papel fora da lista recebe o cartão "Acesso restrito".
 
-| Rota                                                                                     | Requisito                    | Observação                                            |
-| ---------------------------------------------------------------------------------------- | ---------------------------- | ----------------------------------------------------- |
-| `/admin/*` (`/admin/sso`, `/admin/filtros-compartilhados`, `/admin/campos-customizados`) | `admin`                      | Gate duplo: `ProtectedRoute` + checagem no componente |
-| `Admin*` (`AdminEdgeHealth`, `AdminSystemHealth`, `AdminTelemetria`, `AuditLogs`)        | `admin`                      | Telemetria e trilha de auditoria                      |
-| `CentroPrivacidadeLGPD`                                                                  | autenticado + papel por ação | Ações sensíveis (exportação/exclusão) reavaliam papel |
-| Todas as demais (`/contas-pagar`, `/conciliacao`, `/relatorios`, …)                      | autenticado                  | Autorização fina delegada a RLS + `user_empresas`     |
+| Rota                              | `requiredRoles`       | Arquivo                |
+| --------------------------------- | --------------------- | ---------------------- |
+| `/usuarios`                       | `admin`               | `adminRoutes.tsx`      |
+| `/audit-logs`                     | `admin`               | `adminRoutes.tsx`      |
+| `/seguranca`                      | `admin`               | `adminRoutes.tsx`      |
+| `/integracoes`                    | `admin`               | `adminRoutes.tsx`      |
+| `/audit-sso-profile-sync`         | `admin`               | `adminRoutes.tsx`      |
+| `/admin/erros-frontend`           | `admin`               | `adminRoutes.tsx`      |
+| `/admin/telemetria`               | `admin`               | `adminRoutes.tsx`      |
+| `/admin/edge-health`              | `admin`               | `adminRoutes.tsx`      |
+| `/admin/system-health`            | `admin`               | `adminRoutes.tsx`      |
+| `/admin/sre`                      | `admin`               | `adminRoutes.tsx`      |
+| `/admin/bloat-monitor`            | `admin`               | `adminRoutes.tsx`      |
+| `/admin/sso`                      | `admin`               | `adminRoutes.tsx`      |
+| `/admin/sso-jit-events`           | `admin`               | `adminRoutes.tsx`      |
+| `/admin/scim-audit`               | `admin`               | `adminRoutes.tsx`      |
+| `/admin/sso-events`               | `admin`               | `adminRoutes.tsx`      |
+| `/admin/compliance`               | `admin`               | `adminRoutes.tsx`      |
+| `/admin/filtros-compartilhados`   | `admin`               | `adminRoutes.tsx`      |
+| `/admin/api`                      | `admin`               | `adminRoutes.tsx`      |
+| `/admin/campos-customizados`      | `admin`               | `adminRoutes.tsx`      |
+| `/admin/insights-ia`              | `admin`, `financeiro` | `adminRoutes.tsx`      |
+| `/admin/insights-ia/anomalia/:id` | `admin`, `financeiro` | `adminRoutes.tsx`      |
+| `/admin/auditoria-ia`             | `admin`, `financeiro` | `adminRoutes.tsx`      |
+| `/aprovacoes`                     | `admin`, `financeiro` | `financeiroRoutes.tsx` |
+| `/pagamentos-recorrentes`         | `admin`, `financeiro` | `financeiroRoutes.tsx` |
+| `/asaas`                          | `admin`, `financeiro` | `financeiroRoutes.tsx` |
+| `/bling`                          | `admin`, `financeiro` | `financeiroRoutes.tsx` |
+| `/tesouraria`                     | `admin`, `financeiro` | `financeiroRoutes.tsx` |
+| `/clientes/analise-credito`       | `admin`, `financeiro` | `financeiroRoutes.tsx` |
+| `/contabilidade`                  | `admin`, `financeiro` | `contabilRoutes.tsx`   |
+
+Todas as demais rotas (`/contas-pagar`, `/conciliacao`, `/configuracoes`, …) exigem só
+autenticação; a autorização fina fica com RLS + `user_empresas`.
+`CentroPrivacidadeLGPD` fica nesse grupo, mas as ações sensíveis
+(exportação/exclusão) reavaliam o papel. As rotas de E-030 (`/usuarios`,
+`/audit-logs`, `/seguranca`, `/integracoes`, `/aprovacoes`,
+`/pagamentos-recorrentes`, `/asaas`, `/bling`, `/tesouraria`) têm E2E de RBAC
+negativo em `e2e/auth/admin-rbac.e2e.ts` (roda só com
+`E2E_NONADMIN_EMAIL`/`E2E_NONADMIN_PASSWORD`).
+
+> **Não roda no CI hoje.** O passo "E2E crítico obrigatório" de
+> `.github/workflows/ci.yml` executa esse arquivo, mas só recebe `E2E_USER_*`;
+> sem `E2E_NONADMIN_*` o bloco das 9 rotas é pulado (`testInfo.skip`). Até os
+> secrets existirem no environment do CI e serem passados a esse passo, o gate
+> das 9 rotas não tem cobertura automatizada (E-030 parcial).
 
 ## Edge Functions — padrão de autorização
 

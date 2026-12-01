@@ -239,7 +239,9 @@ export const DashboardExecutivo = () => {
             {/* Smart Actions Panel */}
             <motion.div variants={itemVariants}>
               <CentroAcoesInteligentes
-                empresaId={empresaFilter !== 'all' ? empresaFilter : undefined}
+                empresaId={
+                  empresaFilter !== 'all' ? empresaFilter : metrics.empresas.map((e) => e.id)
+                }
               />
             </motion.div>
 

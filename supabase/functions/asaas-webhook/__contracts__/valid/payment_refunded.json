@@ -1,0 +1,16 @@
+{
+  "id": "evt_payment_refunded_0001",
+  "event": "PAYMENT_REFUNDED",
+  "payment": {
+    "object": "payment",
+    "id": "pay_0000000000000001",
+    "dateCreated": "2026-11-02",
+    "customer": "cus_000000000001",
+    "value": 150.0,
+    "netValue": 147.01,
+    "billingType": "BOLETO",
+    "dueDate": "2026-11-30",
+    "externalReference": "cr-00000000-0000-4000-8000-000000000001",
+    "status": "REFUNDED"
+  }
+}

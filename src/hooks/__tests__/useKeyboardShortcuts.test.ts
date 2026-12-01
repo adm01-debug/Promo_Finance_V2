@@ -8,8 +8,14 @@ import { renderHook } from '@testing-library/react';
 import { toast } from 'sonner';
 import { useKeyboardShortcuts } from '../useKeyboardShortcuts';
 
-const { mockNavigate } = vi.hoisted(() => ({
+const { mockNavigate, mockSetTheme, tema } = vi.hoisted(() => ({
   mockNavigate: vi.fn(),
+  mockSetTheme: vi.fn(),
+  tema: { isDark: false },
+}));
+
+vi.mock('@/components/theme/ThemeContext', () => ({
+  useTheme: () => ({ isDark: tema.isDark, setTheme: mockSetTheme }),
 }));
 
 vi.mock('react-router-dom', () => ({
@@ -58,7 +64,7 @@ describe('useKeyboardShortcuts', () => {
     expect(mockNavigate).toHaveBeenCalledWith('/');
   });
 
-  it('não navega quando o foco está num input (exceto Ctrl+K)', () => {
+  it('não navega quando o foco está num input', () => {
     renderHook(() => useKeyboardShortcuts());
     const input = document.createElement('input');
     document.body.appendChild(input);
@@ -69,7 +75,7 @@ describe('useKeyboardShortcuts', () => {
     input.remove();
   });
 
-  it('Ctrl+K foca a busca mesmo com foco no input', () => {
+  it('Ctrl+K não é tratado aqui - CommandPalette é a única fonte desse atalho', () => {
     renderHook(() => useKeyboardShortcuts());
     const input = document.createElement('input');
     input.placeholder = 'Buscar...';
@@ -78,8 +84,25 @@ describe('useKeyboardShortcuts', () => {
 
     input.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true }));
 
-    expect(focusSpy).toHaveBeenCalledTimes(1);
+    expect(focusSpy).not.toHaveBeenCalled();
     input.remove();
+  });
+
+  it('Alt+Shift+T alterna o tema de verdade (claro -> escuro -> claro)', () => {
+    tema.isDark = false;
+    const { rerender } = renderHook(() => useKeyboardShortcuts());
+    const altShiftT = () =>
+      window.dispatchEvent(
+        new KeyboardEvent('keydown', { key: 'T', altKey: true, shiftKey: true, bubbles: true })
+      );
+
+    altShiftT();
+    expect(mockSetTheme).toHaveBeenLastCalledWith('dark');
+
+    tema.isDark = true;
+    rerender();
+    altShiftT();
+    expect(mockSetTheme).toHaveBeenLastCalledWith('light');
   });
 
   it('Ctrl+Shift+R dispara toast de atualização de dados', () => {

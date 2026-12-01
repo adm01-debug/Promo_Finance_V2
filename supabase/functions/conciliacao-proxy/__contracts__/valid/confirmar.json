@@ -1,0 +1,14 @@
+{
+  "action": "confirmar",
+  "transacaoId": "22222222-2222-4222-8222-222222222222",
+  "contaPagarId": "33333333-3333-4333-8333-333333333333",
+  "ajusteCentavos": -0.03,
+  "metadados": {
+    "regra_id": null,
+    "compensacao_valor": -0.03,
+    "compensacao_motivo": "Tolerância configurada",
+    "compensacao_classificacao": "Desconto",
+    "compensacao_regra": "Ajuste automático de centavos",
+    "compensacao_evidencia_url": null
+  }
+}

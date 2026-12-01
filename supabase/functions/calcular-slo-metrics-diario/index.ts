@@ -5,6 +5,7 @@ import { corsHeadersComSegredoPara, exigirChamadaInterna } from '../_shared/auth
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
 const log = createLogger('calcular-slo-metrics-diario');
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
@@ -146,9 +147,9 @@ export const handler = async (req: Request) => {
       error_message: mensagemErro(e),
       context: contextoErro(e),
     });
-    return new Response(JSON.stringify({ error: (e as Error).message }), {
-      status: 500,
-      headers: { ...corsHeadersComSegredoPara(req), 'Content-Type': 'application/json' },
+    return problem(req, 'INTERNAL', (e as Error).message, undefined, undefined, undefined, {
+      ...corsHeadersComSegredoPara(req),
+      'Content-Type': 'application/json',
     });
   }
 };

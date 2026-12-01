@@ -60,10 +60,12 @@ export function useCnpjaLookup() {
         if (ctx && typeof ctx.json === 'function') {
           try {
             const payload = await ctx.json();
+            // Envelope canônico (docs/api/ERROS.md): { code, message }; `error` é o formato antigo.
+            const detalhe = payload?.message ?? payload?.error;
             if (ctx.status === 429) {
-              throw new Error(payload?.error || 'Limite de consultas atingido. Tente mais tarde.');
+              throw new Error(detalhe || 'Limite de consultas atingido. Tente mais tarde.');
             }
-            if (payload?.error) throw new Error(payload.error);
+            if (detalhe) throw new Error(detalhe);
           } catch (parseErr) {
             if (parseErr instanceof Error && parseErr.message) throw parseErr;
           }

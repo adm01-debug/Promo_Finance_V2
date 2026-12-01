@@ -1,0 +1,23 @@
+{
+  "descricao": "Contato atualizado: v1 sem eventId; v2 com eventId = <module>:<data.id>:<event>.",
+  "headers": {
+    "x-webhook-token": "bling-compat"
+  },
+  "v1": {
+    "event": "updated",
+    "module": "Contatos",
+    "data": {
+      "id": 9,
+      "nome": "Cliente Compat"
+    }
+  },
+  "v2": {
+    "event": "updated",
+    "module": "Contatos",
+    "data": {
+      "id": 9,
+      "nome": "Cliente Compat"
+    },
+    "eventId": "Contatos:9:updated"
+  }
+}

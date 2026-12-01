@@ -3,6 +3,7 @@
 import { corsHeaders } from '../_shared/cors.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
 
 Deno.serve(
   withEdgeObservability('get-mapbox-token', (req) => {
@@ -10,10 +11,7 @@ Deno.serve(
     if (req.method === 'OPTIONS') return new Response(null, { headers: corsHeaders });
     const token = Deno.env.get('MAPBOX_ACCESS_TOKEN');
     if (!token) {
-      return new Response(JSON.stringify({ error: 'MAPBOX_ACCESS_TOKEN não configurado' }), {
-        status: 500,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return problem(req, 'INTERNAL', 'MAPBOX_ACCESS_TOKEN não configurado');
     }
     return new Response(JSON.stringify({ token }), {
       headers: {

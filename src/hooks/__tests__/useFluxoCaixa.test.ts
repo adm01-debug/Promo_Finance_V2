@@ -18,15 +18,16 @@ vi.mock('@/integrations/supabase/client', () => ({
   },
 }));
 
-// Os hooks passaram a ler a empresa selecionada (useAuth). Sem este mock o
-// wrapper só tem QueryClientProvider e useAuth lança "must be used within an
-// AuthProvider" antes de qualquer consulta. currentEmpresaId: null mantém o
-// que esta suíte mede — a aritmética dos KPIs — sem o .eq('empresa_id') extra
-// na cadeia mockada; o escopo por empresa é coberto em
-// useFluxoCaixa.escopo.test.tsx.
+// Os hooks leem a empresa selecionada (useAuth). Sem empresa eles não
+// consultam nada (E-051, fail-closed), então a suíte usa uma empresa e cada
+// cadeia mockada termina no .eq('empresa_id') que agora é sempre aplicado; o
+// escopo por empresa é coberto em useFluxoCaixa.escopo.test.tsx.
 vi.mock('@/hooks/useAuth', () => ({
-  useAuth: () => ({ currentEmpresaId: null }),
+  useAuth: () => ({ currentEmpresaId: 'empresa-1' }),
 }));
+
+/** Fim da cadeia: o .eq('empresa_id') resolve o resultado. */
+const comEmpresa = (resultado: unknown) => ({ eq: () => Promise.resolve(resultado) });
 
 /**
  * Dentro da janela de 30 dias que a previsão passou a respeitar.
@@ -57,27 +58,30 @@ describe('useFluxoCaixaKPIs', () => {
       if (call === 1) {
         // contas_bancarias.select(...).eq(...)
         return {
-          eq: eqMock.mockResolvedValueOnce({
-            data: [{ saldo_atual: 5000 }, { saldo_atual: 3000 }],
-            error: null,
-          }),
+          eq: eqMock.mockReturnValueOnce(
+            comEmpresa({ data: [{ saldo_atual: 5000 }, { saldo_atual: 3000 }], error: null })
+          ),
         };
       }
       if (call === 2) {
         // contas_receber.select(...).in(...)
         return {
-          in: inMock.mockResolvedValueOnce({
-            data: [{ valor: 1000, valor_recebido: 200, data_vencimento: VENC_NA_JANELA }],
-            error: null,
-          }),
+          in: inMock.mockReturnValueOnce(
+            comEmpresa({
+              data: [{ valor: 1000, valor_recebido: 200, data_vencimento: VENC_NA_JANELA }],
+              error: null,
+            })
+          ),
         };
       }
       // contas_pagar.select(...).in(...)
       return {
-        in: inMock.mockResolvedValueOnce({
-          data: [{ valor: 600, valor_pago: 100, data_vencimento: VENC_NA_JANELA }],
-          error: null,
-        }),
+        in: inMock.mockReturnValueOnce(
+          comEmpresa({
+            data: [{ valor: 600, valor_pago: 100, data_vencimento: VENC_NA_JANELA }],
+            error: null,
+          })
+        ),
       };
     });
   });
@@ -100,14 +104,16 @@ describe('useFluxoCaixaProjetado', () => {
       call++;
       if (call === 1) {
         return {
-          eq: vi.fn().mockResolvedValueOnce({ data: [{ saldo_atual: 10000 }], error: null }),
+          eq: vi
+            .fn()
+            .mockReturnValueOnce(comEmpresa({ data: [{ saldo_atual: 10000 }], error: null })),
         };
       }
       // receber & pagar
       return {
         gte: vi.fn().mockReturnValue({
           lte: vi.fn().mockReturnValue({
-            in: vi.fn().mockResolvedValueOnce({ data: [], error: null }),
+            in: vi.fn().mockReturnValueOnce(comEmpresa({ data: [], error: null })),
           }),
         }),
       };
