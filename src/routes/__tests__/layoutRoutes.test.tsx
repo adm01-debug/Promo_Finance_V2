@@ -1,0 +1,84 @@
+/**
+ * E-066 - o shell autenticado monta uma vez e a rota fria (pagina lazy ainda
+ * baixando) mostra o esqueleto DENTRO do layout, sem cair no PageLoading de
+ * tela cheia do Suspense de App.tsx.
+ */
+import { describe, expect, it, vi, beforeEach } from 'vitest';
+import { lazy, Suspense, useEffect, type ReactNode } from 'react';
+import { act, render, screen } from '@testing-library/react';
+import { MemoryRouter, Route, Routes, useNavigate } from 'react-router-dom';
+
+const mocks = vi.hoisted(() => ({ montagensLayout: 0 }));
+
+vi.mock('@/components/auth/ProtectedRoute', () => ({
+  ProtectedRoute: ({ children }: { children: ReactNode }) => <>{children}</>,
+}));
+
+function LayoutFalso({ children }: { children: ReactNode }) {
+  useEffect(() => {
+    mocks.montagensLayout += 1;
+  }, []);
+  return (
+    <div>
+      <nav>sidebar</nav>
+      <main>{children}</main>
+    </div>
+  );
+}
+
+vi.mock('@/components/layout/MainLayout', () => ({
+  MainLayout: ({ children }: { children: ReactNode }) => <LayoutFalso>{children}</LayoutFalso>,
+}));
+
+import { LayoutProtegido } from '../layoutRoutes';
+
+// Pagina lazy que nunca resolve: simula o chunk da rota fria ainda em rede.
+const PaginaFria = lazy(() => new Promise<{ default: () => JSX.Element }>(() => {}));
+
+let navegar: (to: string) => void = () => {};
+function CapturaNavigate() {
+  navegar = useNavigate();
+  return null;
+}
+
+function renderApp(inicial: string) {
+  return render(
+    <MemoryRouter initialEntries={[inicial]}>
+      <CapturaNavigate />
+      <Suspense fallback={<p>PageLoading tela cheia</p>}>
+        <Routes>
+          <Route element={<LayoutProtegido />}>
+            <Route path="/a" element={<p>pagina A</p>} />
+            <Route path="/b" element={<p>pagina B</p>} />
+            <Route path="/fria" element={<PaginaFria />} />
+          </Route>
+        </Routes>
+      </Suspense>
+    </MemoryRouter>
+  );
+}
+
+beforeEach(() => {
+  mocks.montagensLayout = 0;
+});
+
+describe('LayoutProtegido (E-066)', () => {
+  it('rota fria mostra o esqueleto dentro do shell, nao o PageLoading de tela cheia', () => {
+    renderApp('/fria');
+    expect(screen.getByText('sidebar')).toBeInTheDocument();
+    expect(screen.getByRole('status', { name: 'Carregando página' })).toBeInTheDocument();
+    expect(screen.queryByText('PageLoading tela cheia')).not.toBeInTheDocument();
+  });
+
+  it('navegar entre rotas (inclusive fria) nao remonta o layout', () => {
+    renderApp('/a');
+    expect(screen.getByText('pagina A')).toBeInTheDocument();
+    act(() => navegar('/b'));
+    expect(screen.getByText('pagina B')).toBeInTheDocument();
+    act(() => navegar('/fria'));
+    expect(screen.getByText('sidebar')).toBeInTheDocument();
+    act(() => navegar('/a'));
+    expect(screen.getByText('pagina A')).toBeInTheDocument();
+    expect(mocks.montagensLayout).toBe(1);
+  });
+});
