@@ -83,7 +83,11 @@ export default function Fornecedores() {
   const queryClient = useQueryClient();
 
   // Server-side paginated query with debounced search
-  const { data: paginatedResult, isLoading } = useFornecedoresPaginated({
+  const {
+    data: paginatedResult,
+    isLoading,
+    isPlaceholderData,
+  } = useFornecedoresPaginated({
     page: currentPage,
     pageSize,
     search: debouncedSearch,
@@ -247,6 +251,7 @@ export default function Fornecedores() {
       <motion.div variants={itemVariants}>
         <StandardTableCard
           isLoading={isLoading}
+          isUpdating={isPlaceholderData}
           pageSize={pageSize}
           pagination={
             filteredFornecedores.length > 0

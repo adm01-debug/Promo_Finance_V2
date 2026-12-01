@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { STALE_TIMES } from '@/lib/queryClient';
+import { STALE_TIMES, manterPaginaAnterior } from '@/lib/queryClient';
 import { queryKeys } from '@/lib/query-keys';
 import { exigirEmpresa } from '@/lib/escopoEmpresa';
 import { useEmpresaScope } from '@/contexts/useEmpresaScope';
@@ -137,6 +137,10 @@ export function useClientesPaginated(params: PaginatedClientesParams) {
       };
     },
     staleTime: STALE_TIMES.config,
+    // Paginar mantém a página atual na tela ("Atualizando…") em vez de trocar
+    // a tabela pelo skeleton; só dentro da mesma empresa (E-044).
+    meta: { escopo: currentEmpresaId },
+    placeholderData: manterPaginaAnterior(currentEmpresaId),
   });
 }
 
@@ -185,5 +189,9 @@ export function useFornecedoresPaginated(params: PaginatedFornecedoresParams) {
       };
     },
     staleTime: STALE_TIMES.config,
+    // Paginar mantém a página atual na tela ("Atualizando…") em vez de trocar
+    // a tabela pelo skeleton; só dentro da mesma empresa (E-044).
+    meta: { escopo: currentEmpresaId },
+    placeholderData: manterPaginaAnterior(currentEmpresaId),
   });
 }

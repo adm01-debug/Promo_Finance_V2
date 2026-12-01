@@ -86,7 +86,11 @@ export default function Clientes() {
   const [pageSize, setPageSize] = useState(10);
   const queryClient = useQueryClient();
 
-  const { data: paginatedResult, isLoading } = useClientesPaginated({
+  const {
+    data: paginatedResult,
+    isLoading,
+    isPlaceholderData,
+  } = useClientesPaginated({
     page: currentPage,
     pageSize,
     search: debouncedSearch,
@@ -283,6 +287,7 @@ export default function Clientes() {
             <motion.div variants={itemVariants}>
               <StandardTableCard
                 isLoading={isLoading}
+                isUpdating={isPlaceholderData}
                 pageSize={pageSize}
                 pagination={
                   totalCount > 0
