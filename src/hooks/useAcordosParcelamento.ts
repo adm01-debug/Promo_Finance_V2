@@ -330,7 +330,10 @@ export function useAcordosParcelamento() {
                   .update({
                     status: 'recebido',
                     data_recebimento: hoje,
-                    valor_recebido: (c.valor_recebido || 0) + quota,
+                    // Soma em centavos: 0,1 + 0,2 em float grava 0,30000000000000004.
+                    valor_recebido: centsToValue(
+                      valueToCents(c.valor_recebido || 0) + valueToCents(quota)
+                    ),
                     // Cota gravada no próprio registro: num retry, o peso
                     // dela é a cota já consumida (não o nominal), então o
                     // rateio sai idêntico ao da 1ª tentativa.
