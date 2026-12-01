@@ -3,6 +3,7 @@
  * notificações é anunciada por região viva.
  * N-090 - o atalho da paleta é um botão (não campo de texto) e só abre por
  * ativação, nunca ao receber foco.
+ * N-094 - o header desktop tem nome próprio, distinto do mobile.
  */
 import { describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
@@ -105,5 +106,13 @@ describe('Header - atalho da paleta de comandos (N-090)', () => {
     await user.click(atalho);
     expect(aberturas).toHaveBeenCalledTimes(2);
     window.removeEventListener('open-command-palette', aberturas);
+  });
+});
+
+describe('Header - landmark (N-094)', () => {
+  it('é um banner nomeado "Barra superior"', () => {
+    mocks.alertas = [];
+    renderHeader();
+    expect(screen.getByRole('banner', { name: 'Barra superior' })).toBeInTheDocument();
   });
 });

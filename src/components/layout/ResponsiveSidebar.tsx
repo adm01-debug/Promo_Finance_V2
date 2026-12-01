@@ -101,14 +101,14 @@ export const ResponsiveSidebar = forwardRef<HTMLElement, ResponsiveSidebarProps>
         </button>
 
         {!collapsed && (
-          <div className="p-4 border-t border-sidebar-border">
+          <footer className="p-4 border-t border-sidebar-border">
             <div className="p-3 rounded bg-muted border border-sidebar-border group/support cursor-pointer hover:bg-accent transition-colors">
               <p className="text-caption text-primary mb-0.5">Suporte</p>
               <p className="text-[11px] text-muted-foreground font-medium group-hover:text-foreground transition-colors">
                 Falar com especialista
               </p>
             </div>
-          </div>
+          </footer>
         )}
       </motion.aside>
     );

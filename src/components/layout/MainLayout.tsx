@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import { useLocation } from 'react-router-dom';
@@ -23,6 +23,7 @@ import { useKeyboardNavigation } from '@/hooks/useKeyboardNavigation';
 import { CopilotGlobalFloat } from '@/components/copilot/CopilotGlobalFloat';
 import { OnboardingTour } from '@/components/onboarding/OnboardingTour';
 import { useFinancialAlerts } from '@/hooks/useFinancialAlerts';
+import { useMainHeadingLabel } from '@/hooks/useMainHeadingLabel';
 
 interface MainLayoutProps {
   children: React.ReactNode;
@@ -36,6 +37,9 @@ export const MainLayout = ({ children }: MainLayoutProps) => {
   // continuaria animando 500ms a cada colapso da sidebar.
   const prefersReduced = usePrefersReducedMotion();
   const location = useLocation();
+  const mainRef = useRef<HTMLElement>(null);
+  // <main> nomeado pelo h1 da página atual (N-094).
+  useMainHeadingLabel(mainRef);
 
   // Navigation enhancements
   useSwipeBack({ enabled: isMobile });
@@ -88,6 +92,7 @@ export const MainLayout = ({ children }: MainLayoutProps) => {
       </div>
 
       <motion.main
+        ref={mainRef}
         id="main-content"
         initial={false}
         animate={{
