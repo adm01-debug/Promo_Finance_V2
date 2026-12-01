@@ -8,7 +8,7 @@ test.describe('Freight Quest - Error States & Validation', () => {
   });
 
   test('should show validation errors on invalid form submission', async ({ page }) => {
-    await page.goto('/dashboard/contas-receber');
+    await page.goto('/contas-receber');
     await page.click('button:has-text("Novo Lançamento")');
 
     // Submit empty form

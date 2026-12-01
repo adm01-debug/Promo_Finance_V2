@@ -325,7 +325,11 @@ export function PedidoCompraForm({ open, onOpenChange }: PedidoCompraFormProps) 
               <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>
                 Cancelar
               </Button>
-              <Button type="submit" className="bg-primary font-black">
+              <Button
+                type="submit"
+                disabled={form.formState.isSubmitting}
+                className="bg-primary font-black"
+              >
                 Gerar Pedido
               </Button>
             </DialogFooter>

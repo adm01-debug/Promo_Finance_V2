@@ -116,10 +116,17 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(({ sidebarCollapsed }
             <Input
               placeholder="Comando (Ctrl+K)..."
               className="pl-11 bg-muted/40 border-black/5 focus:bg-background focus:ring-1 focus:ring-primary/20 h-10 rounded-xl transition-all text-[13px] font-medium placeholder:text-muted-foreground/50 shadow-sm group-hover:bg-muted/60"
-              onFocus={(e) => {
-                e.preventDefault();
-                e.target.blur();
-                window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', metaKey: true }));
+              readOnly
+              aria-label="Abrir paleta de comandos (Ctrl+K)"
+              aria-haspopup="dialog"
+              // Abre por ativação (clique, Enter, Espaço), não ao receber foco:
+              // só passar por aqui com Tab não pode abrir um modal.
+              onClick={() => window.dispatchEvent(new CustomEvent('open-command-palette'))}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  window.dispatchEvent(new CustomEvent('open-command-palette'));
+                }
               }}
             />
           </div>
