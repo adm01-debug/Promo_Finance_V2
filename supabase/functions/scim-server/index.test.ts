@@ -104,3 +104,11 @@ Deno.test('scim-server: DELETE de usuário inexistente é 404 (era 500)', async 
   const r = await scim(handler, { method: 'DELETE', path: `${BASE}/Users/nao-existe` });
   assertEquals(r.status, 404);
 });
+
+Deno.test('scim-server: método sem rota no recurso é 405 (E-166)', async () => {
+  const { handler } = await cenario();
+  const r = await scim(handler, { method: 'POST', path: `${BASE}/Users/u-1`, body: {} });
+  assertEquals(r.status, 405);
+  const semId = await scim(handler, { method: 'DELETE', path: `${BASE}/Groups` });
+  assertEquals(semId.status, 405);
+});
