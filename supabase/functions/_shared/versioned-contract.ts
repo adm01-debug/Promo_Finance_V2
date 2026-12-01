@@ -1,5 +1,6 @@
 import type { ZodSchema } from './zod.ts';
 import { createValidationErrorResponse } from './contract-response.ts';
+import { corsHeadersPara } from './cors.ts';
 
 export const CONTRACT_VERSION_HEADER = 'x-contract-version';
 export const SUPPORTED_CONTRACT_VERSIONS = ['v1', 'v2'] as const;
@@ -55,7 +56,7 @@ export function validateVersionedContract<V1, V2>(
             },
           ],
         }),
-        { status: 422, headers: { 'Content-Type': 'application/json' } }
+        { status: 422, headers: { ...corsHeadersPara(req), 'Content-Type': 'application/json' } }
       ),
     };
   }
@@ -65,10 +66,10 @@ export function validateVersionedContract<V1, V2>(
   if (!result.success) {
     return {
       success: false,
-      response: createValidationErrorResponse(
-        result.error,
-        contractVersionHeaders(version as ContractVersion)
-      ),
+      response: createValidationErrorResponse(result.error, {
+        ...corsHeadersPara(req),
+        ...contractVersionHeaders(version as ContractVersion),
+      }),
     };
   }
 
