@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b91297fdcfb98077ca79da39dd65292f94f5af3e",
+  "commit": "27e9dfbf9a7fd6bf31a0dffbed99d4d881359c39",
   "branch": "main",
-  "data_commit": "2026-12-01T18:08:15Z",
+  "data_commit": "2026-12-01T18:19:48Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "27e9dfb",
+    "data": "2026-12-01",
+    "assunto": "fix: notificação de alerta passa a deixar rastro — hoje nenhuma deixava (DDL em produção) (#658)"
+   },
    {
     "sha": "b91297f",
     "data": "2026-12-01",
@@ -126,14 +131,9 @@
     "sha": "539cbfb",
     "data": "2026-12-01",
     "assunto": "fix: webhook-retry-worker aceita trigger do webhook-replay (E-162/E-164/E-165)"
-   },
-   {
-    "sha": "dedc3ac",
-    "data": "2026-12-01",
-    "assunto": "feat: matriz de segurança dos webhooks e testes das funções com segredo (E-166)"
    }
   ],
-  "arquivos_mudados_7d": 764,
+  "arquivos_mudados_7d": 766,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/components/tributario",
-    "mudancas": 66
+    "mudancas": 64
    },
    {
     "pasta": "src/components/nfe",
@@ -266,6 +266,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "docs/qa/05-PROGRESSO.md",
+    "mudancas": 6
+   },
+   {
     "arquivo": "env.manifest.json",
     "mudancas": 6
    },
@@ -292,10 +296,6 @@
    {
     "arquivo": "supabase/functions/contabilizar-evento/index.ts",
     "mudancas": 6
-   },
-   {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 5
    }
   ],
   "autores_30d": [
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4293,
+  "arquivos_total": 4294,
   "arquivos_codigo": 2670,
-  "linhas_codigo": 477932,
+  "linhas_codigo": 478038,
   "rotas": 131,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -326,7 +326,7 @@
   "hooks": 281,
   "edge_functions": 114,
   "tabelas": 321,
-  "migrations": 1109,
+  "migrations": 1110,
   "cron_jobs": 30,
   "testes": 603,
   "workflows": 20,
@@ -692,7 +692,7 @@
   },
   "supabase/functions": {
    "arquivos": 317,
-   "linhas": 65131
+   "linhas": 65237
   },
   "supabase/tests": {
    "arquivos": 2,
@@ -1051,6 +1051,7 @@
    "partidas_contabeis",
    "password_reset_requests",
    "pedidos_compra",
+   "performance_alerts",
    "permissions",
    "planos_acao",
    "portal_cliente_acessos",

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b91297fdcfb98077ca79da39dd65292f94f5af3e` (2026-12-01T18:08:15Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `27e9dfbf9a7fd6bf31a0dffbed99d4d881359c39` (2026-12-01T18:19:48Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2549), SQL (1183), Markdown (235), JSON (96), JavaScript (77), Python (46), Shell (29), YAML (26)
+- linguagens: TypeScript (2549), SQL (1184), Markdown (235), JSON (96), JavaScript (77), Python (46), Shell (29), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4293 |
+| arquivos_total | 4294 |
 | arquivos_codigo | 2670 |
-| linhas_codigo | 477932 |
+| linhas_codigo | 478038 |
 | rotas | 131 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 281 |
 | edge_functions | 114 |
 | tabelas | 321 |
-| migrations | 1109 |
+| migrations | 1110 |
 | cron_jobs | 30 |
 | testes | 603 |
 | workflows | 20 |
@@ -369,7 +369,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `n8n-dispatch` — tabelas: n8n_dispatch_logs, n8n_workflow_configs; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `nfe-upload-certificado` — tabelas: sefaz_dfe_cursor; chamada por 1 arquivo(s) do front
 - `nfe-vinculo-proxy` — tabelas: -; chamada por 1 arquivo(s) do front
-- `notify-performance-alert` (verify_jwt=false) — tabelas: query_telemetry; chamada por 0 arquivo(s) do front, por SQL/cron
+- `notify-performance-alert` (verify_jwt=false) — tabelas: performance_alerts; chamada por 0 arquivo(s) do front, por SQL/cron
 - `notify-saved-filter` — tabelas: notification_history; chamada por 1 arquivo(s) do front
 - `open-finance` — tabelas: contas_bancarias, open_finance_consents, transacoes_bancarias; chamada por 1 arquivo(s) do front
 - `overlay-rejeicoes-auditoria` — tabelas: overlay_rejeicoes_auditoria; chamada por 1 arquivo(s) do front
@@ -464,7 +464,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - edges_chamadas_sem_pasta: 1 — ex.: receive-credit-decision
 - tabelas_sem_rls: 0
 - tabelas_usadas_sem_definicao: 2 — ex.: companies, relatorios_tributarios
-- tabelas_com_drift_migration_vs_types: 155 — ex.: acessos_suspeitos, acoes_recomendadas, alertas_preditivos
+- tabelas_com_drift_migration_vs_types: 156 — ex.: acessos_suspeitos, acoes_recomendadas, alertas_preditivos
 - rpcs_sem_definicao: 3 — ex.: exec_sql, get_cron_run_history, pg_try_advisory_lock
 - componentes_orfaos: 29 — ex.: src/components/charts/RechartsExample.tsx, src/components/contabilidade/SpedEcdDownloadStep.tsx, src/components/empresa/EmpresaActionPicker.tsx
 - componentes_com_nome_duplicado: 35 — ex.: Accordion, AccordionItem, Alertas
@@ -652,6 +652,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-01 `27e9dfb` fix: notificação de alerta passa a deixar rastro — hoje nenhuma deixava (DDL em produção) (#658)
 - 2026-12-01 `b91297f` fix: alerta administrativo volta a ter destinatário (0 → 2) — filtro de perfil era a coluna errada (#657)
 - 2026-12-01 `4f05aae` fix: asaas-proxy reserva a chave de idempotência antes de mandar o PIX ao provedor (#656)
 - 2026-12-01 `6b5065d` fix: índice UNIQUE (empresa_id, idempotency_key) em asaas_transfers — banco passa a recusar PIX duplicado (#655)
@@ -666,7 +667,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-01 `753590a` fix: integração P1 Edge — webhooks/versão (E-168..E-175) sobre contratos e envelope canônico
 - 2026-12-01 `26ddf88` fix: E-168 documenta que o anti-replay só fecha com WEBHOOK_AUTH_LEGADO=off
 - 2026-12-01 `f07fbd2` chore: E-175 golden JSON Schema impede restringir contrato v1 por acidente
-- 2026-12-01 `f63d658` chore: E-174 testes de retrocompatibilidade v1 -> v2 dos webhooks
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

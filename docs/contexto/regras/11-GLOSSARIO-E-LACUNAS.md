@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b91297fdcf` · branch `main` · 2026-12-01 18:09 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `27e9dfbf9a` · branch `main` · 2026-12-01 18:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -193,7 +193,7 @@
 | `password_reset_tokens` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `pedidos_compra` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `per_dcomp` | _(sem COMMENT ON TABLE — significado não documentado)_ | 25 colunas | migration |
-| `performance_alerts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
+| `performance_alerts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | migration |
 | `permissions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `pg_stat_statements_baseline` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `pix_templates` | _(sem COMMENT ON TABLE — significado não documentado)_ | 23 colunas | migration |

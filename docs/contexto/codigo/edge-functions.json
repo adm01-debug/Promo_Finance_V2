@@ -3187,14 +3187,14 @@
    "nome": "notify-performance-alert",
    "entrada": "supabase/functions/notify-performance-alert/index.ts",
    "arquivos": 2,
-   "linhas": 218,
+   "linhas": 253,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
     "POST"
    ],
    "tabelas": [
-    "query_telemetry"
+    "performance_alerts"
    ],
    "rpcs": [],
    "env": [

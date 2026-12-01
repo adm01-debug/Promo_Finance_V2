@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b91297fdcfb98077ca79da39dd65292f94f5af3e",
+  "sha": "27e9dfbf9a7fd6bf31a0dffbed99d4d881359c39",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-01 18:09 UTC",
-  "files_total": 4332,
-  "code_files": 3854,
-  "code_lines": 553475
+  "generated_at": "2026-12-01 18:20 UTC",
+  "files_total": 4333,
+  "code_files": 3855,
+  "code_lines": 553616
  },
  "version": "1.3.2",
- "facts_hash": "4e7ae944f0e76e1f",
+ "facts_hash": "027d7fa479ab0c47",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -341,7 +341,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 1396,
-   ".sql": 1183,
+   ".sql": 1184,
    ".tsx": 1153,
    ".mjs": 68,
    ".py": 46,
@@ -21329,6 +21329,20 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20260728112139_84b58e78-3b93-4d78-b095-f0365d75e2d5.sql"
+     },
+     {
+      "name": "notified_at",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261201144000_performance_alerts_trilha_de_entrega.sql"
+     },
+     {
+      "name": "notified_channels",
+      "type": "jsonb",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261201144000_performance_alerts_trilha_de_entrega.sql"
      }
     ],
     "constraints": [
@@ -52212,6 +52226,7 @@
    "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql",
    "supabase/migrations/20261130160000_segregacao_aprovacao_pedidos_compra.sql",
    "supabase/migrations/20261201131000_unique_idempotency_asaas_transfers.sql",
+   "supabase/migrations/20261201144000_performance_alerts_trilha_de_entrega.sql",
    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
    "supabase/tests/sql/catalogos_tributarios.test.sql",
    "supabase/tests/sql/infra.test.sql",
@@ -61651,7 +61666,9 @@
    "function:obter_totais_movimentacoes": "Agregação server-side dos totais de Movimentações (Entradas/Saídas/Saldo). Exclui origem=transferencia: transferências internas movimentam saldo, não são receita/despesa. origem=transferencia_externa é contada normalmente (saída real a favorecido externo). SECURITY INVOKER: respeita a RLS de movimentacoes por empresa.",
    "table:asaas_payment_links": "Espelho local de paymentLinks criados via asaas-proxy, com empresa_id — permite a listar_links_pagamento filtrar por empresa, já que a API do Asaas não amarra paymentLinks a empresa.",
    "column:analises_credito.limite_aplicado_em": "Quando o limite aprovado foi gravado no cadastro do cliente; reenvio ao Champions não reescreve limite já aplicado.",
-   "table:webhook_nonce": "E-168: nonces de webhook para anti-replay. Retencao sugerida: 24h."
+   "table:webhook_nonce": "E-168: nonces de webhook para anti-replay. Retencao sugerida: 24h.",
+   "column:performance_alerts.notified_at": "Quando a notificacao saiu com sucesso em pelo menos um canal. NULL = ninguem foi avisado (canal ausente, provedor recusou ou a funcao nao rodou).",
+   "column:performance_alerts.notified_channels": "Resultado por canal da ultima tentativa de notificacao: {\"slack\":{\"status\":200,\"ok\":true},\"email\":{...}}. {} significa que nenhum canal estava configurado."
   },
   "types_file": "src/integrations/supabase/types.ts",
   "policies_dinamicas": [
@@ -65861,7 +65878,7 @@
     "tables": [
      "edge_function_logs",
      "integration_secrets",
-     "query_telemetry",
+     "performance_alerts",
      "user_empresas",
      "user_roles"
     ],
@@ -72943,7 +72960,7 @@
   {
    "module": "supabase/functions",
    "files": 317,
-   "lines": 65448,
+   "lines": 65554,
    "tables": [
     "acoes_recomendadas",
     "alertas",
@@ -73025,6 +73042,7 @@
     "organizacoes",
     "overlay_rejeicoes_auditoria",
     "partidas_contabeis",
+    "performance_alerts",
     "plano_contas",
     "profiles",
     "protocolos_st_ncms",
@@ -73209,8 +73227,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1109,
-   "lines": 85968,
+   "files": 1110,
+   "lines": 86003,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -74997,6 +75015,11 @@
      "src/hooks/usePerDcomp.ts"
     ]
    },
+   "performance_alerts": {
+    "update": [
+     "supabase/functions/notify-performance-alert/index.ts"
+    ]
+   },
    "permissions": {
     "select": [
      "src/components/admin/GerenciadorPermissoes.tsx",
@@ -75164,7 +75187,6 @@
     ],
     "insert": [
      "supabase/functions/external-data/index.ts",
-     "supabase/functions/notify-performance-alert/index.ts",
      "supabase/functions/sefaz-dfe-puxar/index.ts"
     ]
    },
@@ -76833,6 +76855,9 @@
     "valor_total"
    ],
    "per_dcomp": [
+    "id"
+   ],
+   "performance_alerts": [
     "id"
    ],
    "pix_templates": [
@@ -78595,7 +78620,6 @@
    "mfa_sessions",
    "operacoes_icms",
    "password_reset_tokens",
-   "performance_alerts",
    "pg_stat_statements_baseline",
    "projecoes_reforma",
    "protocolos_st",
@@ -89786,10 +89810,6 @@
    {
     "file": "supabase/functions/n8n-dispatch/index.ts",
     "text": "Depois da validação do secret — request sem o x-n8n-secret recebe 401 e não o 503 que vazaria a config do kill-switch."
-   },
-   {
-    "file": "supabase/functions/notify-performance-alert/index.ts",
-    "text": "Telemetria não deve bloquear a resposta."
    },
    {
     "file": "supabase/functions/notify-saved-filter/index.ts",
@@ -143093,6 +143113,18 @@
     "name": "notify-performance-alert: warning interno notifica canais configurados e grava telemetria"
    },
    {
+    "file": "supabase/functions/notify-performance-alert/index.test.ts",
+    "name": "notify-performance-alert: trilha de entrega marca o alerta com os canais e a hora"
+   },
+   {
+    "file": "supabase/functions/notify-performance-alert/index.test.ts",
+    "name": "notify-performance-alert: sem canal configurado registra entrega nula, sem I/O"
+   },
+   {
+    "file": "supabase/functions/notify-performance-alert/index.test.ts",
+    "name": "notify-performance-alert: falha ao gravar a trilha não derruba a resposta"
+   },
+   {
     "file": "supabase/functions/processar-solicitacao-lgpd/escrita.test.ts",
     "name": "anonimização grava só colunas que existem em profiles"
    },
@@ -145079,6 +145111,10 @@
    {
     "file": "supabase/migrations/20261201131000_unique_idempotency_asaas_transfers.sql",
     "call": "asaas"
+   },
+   {
+    "file": "supabase/migrations/20261201144000_performance_alerts_trilha_de_entrega.sql",
+    "call": "notify"
    }
   ],
   "db_policies": [
@@ -252066,7 +252102,7 @@
   },
   "supabase/functions/notify-performance-alert/index.test.ts": {
    "path": "supabase/functions/notify-performance-alert/index.test.ts",
-   "lines": 151,
+   "lines": 222,
    "is_test": true,
    "errors": [
     ", {\n    method,\n    headers: {\n      "
@@ -252076,7 +252112,10 @@
     "notify-performance-alert: 405 em método inválido",
     "notify-performance-alert: preserva falha de misconfig do guard e não toca body/fetch/DB",
     "notify-performance-alert: 401 do guard bloqueia efeitos antes do body",
-    "notify-performance-alert: warning interno notifica canais configurados e grava telemetria"
+    "notify-performance-alert: warning interno notifica canais configurados e grava telemetria",
+    "notify-performance-alert: trilha de entrega marca o alerta com os canais e a hora",
+    "notify-performance-alert: sem canal configurado registra entrega nula, sem I/O",
+    "notify-performance-alert: falha ao gravar a trilha não derruba a resposta"
    ],
    "side_effects": [
     "notify",
@@ -252086,26 +252125,28 @@
   },
   "supabase/functions/notify-performance-alert/index.ts": {
    "path": "supabase/functions/notify-performance-alert/index.ts",
-   "lines": 194,
+   "lines": 229,
    "exports": [
     "interface HandlerDeps",
     "function createHandler"
    ],
    "tables": [
     {
-     "table": "query_telemetry",
-     "op": "insert"
+     "table": "performance_alerts",
+     "op": "update"
     }
    ],
+   "table_cols": {
+    "performance_alerts": [
+     "id"
+    ]
+   },
    "external_urls": [
     "https://api.resend.com/emails"
    ],
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
-   ],
-   "rule_comments": [
-    "Telemetria não deve bloquear a resposta."
    ],
    "doc": "Envia notificação (Slack e/ou e-mail via Resend) para alertas críticos de performance. Chamado por automações internas autenticadas via service_role ou x-cron-secret.",
    "side_effects": [
@@ -261423,6 +261464,13 @@
     "asaas"
    ]
   },
+  "supabase/migrations/20261201144000_performance_alerts_trilha_de_entrega.sql": {
+   "path": "supabase/migrations/20261201144000_performance_alerts_trilha_de_entrega.sql",
+   "lines": 35,
+   "side_effects": [
+    "notify"
+   ]
+  },
   "supabase/tests/test_harness.js": {
    "path": "supabase/tests/test_harness.js",
    "lines": 454,
@@ -261554,10 +261602,22 @@
   }
  },
  "git": {
-  "sha": "b91297fdcfb98077ca79da39dd65292f94f5af3e",
+  "sha": "27e9dfbf9a7fd6bf31a0dffbed99d4d881359c39",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "27e9dfb",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "fix: notificação de alerta passa a deixar rastro — hoje nenhuma deixava (DDL em produção) (#658)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/functions/notify-performance-alert/index.test.ts",
+     "supabase/functions/notify-performance-alert/index.ts",
+     "supabase/migrations/20261201144000_performance_alerts_trilha_de_entrega.sql"
+    ]
+   },
    {
     "sha": "b91297f",
     "date": "2026-12-01",
@@ -261950,36 +262010,12 @@
      "supabase/functions/webhook-retry-worker/schema.ts",
      "supabase/functions/whatsapp-webhook/schema.ts"
     ]
-   },
-   {
-    "sha": "700d935",
-    "date": "2026-12-01",
-    "author": "Claude",
-    "subject": "feat: Zod em scim-server, sso-callback, sso-logout e upload-anexo; gate zod-coverage em 0 (E-167)",
-    "files": [
-     "scripts/security/test_gates_shell.py",
-     "scripts/security/zod-coverage.baseline",
-     "scripts/security/zod-coverage.sh",
-     "supabase/functions/_shared/contract-coverage_test.ts",
-     "supabase/functions/scim-server/index.test.ts",
-     "supabase/functions/scim-server/index.ts",
-     "supabase/functions/scim-server/schema.ts",
-     "supabase/functions/sso-callback/index.ts",
-     "supabase/functions/sso-callback/schema.ts",
-     "supabase/functions/sso-callback/schema_test.ts",
-     "supabase/functions/sso-logout/index.test.ts",
-     "supabase/functions/sso-logout/index.ts",
-     "supabase/functions/sso-logout/schema.ts",
-     "supabase/functions/upload-anexo/index.test.ts",
-     "supabase/functions/upload-anexo/index.ts",
-     "supabase/functions/upload-anexo/schema.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    4
+    5
    ],
    [
     "supabase/functions/bitrix24-webhook/index.ts",
@@ -262014,8 +262050,8 @@
     3
    ],
    [
-    "supabase/functions/_shared/contract-coverage_test.ts",
-    3
+    "supabase/functions/notify-performance-alert/index.ts",
+    2
    ],
    [
     "supabase/functions/_shared/webhook-pipeline.ts",
@@ -262034,6 +262070,10 @@
     2
    ],
    [
+    "supabase/functions/_shared/contract-coverage_test.ts",
+    2
+   ],
+   [
     "supabase/functions/n8n-callback/index.test.ts",
     2
    ],
@@ -262042,19 +262082,15 @@
     2
    ],
    [
-    "supabase/functions/upload-anexo/index.test.ts",
-    2
-   ],
-   [
-    "supabase/functions/upload-anexo/schema.ts",
-    2
-   ],
-   [
     "supabase/functions/_shared/schema-por-funcao_test.ts",
     2
    ],
    [
     "supabase/functions/webhook-retry-worker/schema.ts",
+    2
+   ],
+   [
+    "supabase/functions/webhook-retry-worker/index.ts",
     2
    ]
   ]

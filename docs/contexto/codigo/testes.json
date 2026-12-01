@@ -5136,11 +5136,11 @@
   {
    "arquivo": "supabase/functions/notify-performance-alert/index.test.ts",
    "tipo": "unit",
-   "linhas": 150,
+   "linhas": 221,
    "testa": [
     "supabase/functions/notify-performance-alert/index.ts"
    ],
-   "casos": 5
+   "casos": 8
   },
   {
    "arquivo": "supabase/functions/open-finance/index_test.ts",
