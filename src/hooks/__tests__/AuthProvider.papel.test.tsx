@@ -3,12 +3,14 @@
  * vínculo em B, não pode ganhar `hasRole(['admin'])` quando B está ativa.
  */
 import { describe, expect, it, vi, beforeEach } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 const mocks = vi.hoisted(() => ({
   empresaAtual: null as string | null,
   vinculos: {} as Record<string, Array<{ role: string }>>,
+  // Segura a resposta de `user_empresas` de uma empresa até o teste liberar.
+  portoes: {} as Record<string, Promise<void>>,
 }));
 
 vi.mock('@/hooks/useUserEmpresas', () => ({
@@ -41,8 +43,13 @@ vi.mock('@/integrations/supabase/client', () => {
         return b;
       },
       maybeSingle: () => Promise.resolve(resolver()),
-      then: (ok: (v: unknown) => unknown, err?: (e: unknown) => unknown) =>
-        Promise.resolve(resolver()).then(ok, err),
+      then: (ok: (v: unknown) => unknown, err?: (e: unknown) => unknown) => {
+        const portao =
+          tabela === 'user_empresas' ? mocks.portoes[filtros.empresa_id as string] : undefined;
+        return Promise.resolve(portao)
+          .then(() => resolver())
+          .then(ok, err);
+      },
     };
     return b;
   };
@@ -73,19 +80,44 @@ function Sonda() {
   );
 }
 
-function renderProvider() {
+/** Mostra o papel mesmo durante o carregamento, para flagrar herança no intervalo. */
+function SondaCrua() {
+  const { isRoleLoading, hasRole, isAdmin } = useAuth();
+  return (
+    <p>
+      carregando={String(isRoleLoading)} admin={String(hasRole(['admin']))} isAdmin=
+      {String(isAdmin)}
+    </p>
+  );
+}
+
+function renderProvider(sonda = <Sonda />) {
   const qc = new QueryClient();
   return render(
     <QueryClientProvider client={qc}>
-      <AuthProvider>
-        <Sonda />
-      </AuthProvider>
+      <AuthProvider>{sonda}</AuthProvider>
     </QueryClientProvider>
   );
 }
 
+function trocarEmpresa(id: string) {
+  mocks.empresaAtual = id;
+  act(() => {
+    window.dispatchEvent(new CustomEvent('current-empresa-changed', { detail: id }));
+  });
+}
+
+function portao() {
+  let abrir = () => undefined as void;
+  const p = new Promise<void>((r) => {
+    abrir = r;
+  });
+  return { p, abrir };
+}
+
 beforeEach(() => {
   mocks.vinculos = { 'empresa-a': [{ role: 'admin' }], 'empresa-b': [] };
+  mocks.portoes = {};
 });
 
 describe('AuthProvider — papel efetivo por empresa (E-032)', () => {
@@ -99,6 +131,43 @@ describe('AuthProvider — papel efetivo por empresa (E-032)', () => {
     mocks.empresaAtual = 'empresa-a';
     renderProvider();
     expect(await screen.findByText('admin=true isAdmin=true')).toBeInTheDocument();
+  });
+
+  it('troca A→B: papel de A não vale em B enquanto a resposta de B não chega', async () => {
+    mocks.empresaAtual = 'empresa-a';
+    renderProvider(<SondaCrua />);
+    expect(await screen.findByText('carregando=false admin=true isAdmin=true')).toBeInTheDocument();
+
+    const b = portao();
+    mocks.portoes['empresa-b'] = b.p;
+    trocarEmpresa('empresa-b');
+    // Logo após a troca: sem papel herdado e com o gate em "carregando".
+    expect(screen.getByText('carregando=true admin=false isAdmin=false')).toBeInTheDocument();
+
+    await act(async () => b.abrir());
+    expect(
+      await screen.findByText('carregando=false admin=false isAdmin=false')
+    ).toBeInTheDocument();
+  });
+
+  it('troca A→B→C: resposta atrasada de B não vale com C ativa', async () => {
+    mocks.vinculos = {
+      'empresa-a': [{ role: 'visualizador' }],
+      'empresa-b': [{ role: 'admin' }],
+      'empresa-c': [],
+    };
+    mocks.empresaAtual = 'empresa-a';
+    renderProvider(<SondaCrua />);
+    await screen.findByText('carregando=false admin=false isAdmin=false');
+
+    const b = portao();
+    mocks.portoes['empresa-b'] = b.p;
+    trocarEmpresa('empresa-b');
+    trocarEmpresa('empresa-c');
+    await screen.findByText('carregando=false admin=false isAdmin=false');
+
+    await act(async () => b.abrir());
+    expect(screen.getByText('carregando=false admin=false isAdmin=false')).toBeInTheDocument();
   });
 
   it('sem empresa selecionada vale o papel global de user_roles', async () => {

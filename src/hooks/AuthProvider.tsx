@@ -63,9 +63,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   );
   const [isLoading, setIsLoading] = useState(true);
   const [carregandoPapel, setCarregandoPapel] = useState(false);
+  const [carregandoPapelEmpresa, setCarregandoPapelEmpresa] = useState(false);
   // Descarta resposta de papel de uma empresa/troca anterior: sem isso, trocar
   // de empresa rápido deixava o papel da empresa antiga valendo.
   const requisicaoPapel = useRef(0);
+  // Contador próprio do papel por empresa: a troca de empresa descarta só a
+  // resposta de `user_empresas` anterior, sem perder o papel global em voo.
+  const requisicaoEmpresa = useRef(0);
+  // Última troca de empresa: só ela desliga o "carregando" da troca, mesmo que
+  // uma recarga de sessão posterior tenha descartado a resposta dela.
+  const ultimaTroca = useRef(0);
 
   /**
    * Busca perfil + papéis e devolve `true` quando a gravação ainda é a atual.
@@ -109,9 +116,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   const fetchRoleForEmpresa = async (userId: string, empresaId: string | null, token?: number) => {
-    const atual = token ?? requisicaoPapel.current;
+    const atual = token ?? requisicaoEmpresa.current;
     if (!empresaId) {
-      if (atual === requisicaoPapel.current) setRoleAtual(null);
+      if (atual === requisicaoEmpresa.current) setRoleAtual(null);
       return;
     }
     try {
@@ -121,7 +128,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         .eq('user_id', userId)
         .eq('empresa_id', empresaId)
         .eq('ativo', true);
-      if (atual !== requisicaoPapel.current) return;
+      if (atual !== requisicaoEmpresa.current) return;
       if (error) {
         logger.error('[useAuth] Error fetching role per empresa:', error);
         setRoleAtual(null);
@@ -130,7 +137,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setRoleAtual(pickHighestRole(data as Array<{ role: string | null }> | null));
     } catch (err) {
       logger.warn('[useAuth] fetchRoleForEmpresa falhou', err);
-      if (atual === requisicaoPapel.current) setRoleAtual(null);
+      if (atual === requisicaoEmpresa.current) setRoleAtual(null);
     }
   };
 
@@ -138,7 +145,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (user) {
       const token = ++requisicaoPapel.current;
       await fetchProfile(user.id, token);
-      await fetchRoleForEmpresa(user.id, currentEmpresaId, token);
+      await fetchRoleForEmpresa(user.id, currentEmpresaId, ++requisicaoEmpresa.current);
     }
   };
 
@@ -162,13 +169,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
       if (session?.user) {
         const token = ++requisicaoPapel.current;
+        const tokenEmpresa = ++requisicaoEmpresa.current;
         setCarregandoPapel(true);
         safeTimeout(async () => {
           const empresaId = getCurrentEmpresaId();
           try {
             await Promise.all([
               fetchProfile(session.user.id, token),
-              fetchRoleForEmpresa(session.user.id, empresaId, token),
+              fetchRoleForEmpresa(session.user.id, empresaId, tokenEmpresa),
             ]);
           } finally {
             if (mounted && token === requisicaoPapel.current) setCarregandoPapel(false);
@@ -207,10 +215,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
       if (session?.user) {
         const token = ++requisicaoPapel.current;
+        const tokenEmpresa = ++requisicaoEmpresa.current;
         setCarregandoPapel(true);
         Promise.all([
           fetchProfile(session.user.id, token),
-          fetchRoleForEmpresa(session.user.id, getCurrentEmpresaId(), token),
+          fetchRoleForEmpresa(session.user.id, getCurrentEmpresaId(), tokenEmpresa),
         ]).finally(() => {
           if (mounted && token === requisicaoPapel.current) setCarregandoPapel(false);
         });
@@ -234,7 +243,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const detail = (e as CustomEvent<string>).detail;
       const next = typeof detail === 'string' ? detail : getCurrentEmpresaId();
       setCurrentEmpresaIdState(next);
-      if (user) fetchRoleForEmpresa(user.id, next);
+      if (!user) return;
+      // E-032: o papel da empresa anterior não vale na nova enquanto a resposta
+      // não chega, e só a troca mais recente grava (A→B→C não deixa B em C).
+      const token = ++requisicaoEmpresa.current;
+      const troca = ++ultimaTroca.current;
+      setRoleAtual(null);
+      setCarregandoPapelEmpresa(true);
+      fetchRoleForEmpresa(user.id, next, token).finally(() => {
+        if (troca === ultimaTroca.current) setCarregandoPapelEmpresa(false);
+      });
     };
     window.addEventListener('current-empresa-changed', handler);
     return () => window.removeEventListener('current-empresa-changed', handler);
@@ -389,7 +407,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     roleAtual,
     currentEmpresaId,
     isLoading,
-    isRoleLoading: isLoading || carregandoPapel,
+    isRoleLoading: isLoading || carregandoPapel || carregandoPapelEmpresa,
     isAdmin: effectiveRole === 'admin',
     isFinanceiro: effectiveRole === 'financeiro' || effectiveRole === 'admin',
     isOperacional:
