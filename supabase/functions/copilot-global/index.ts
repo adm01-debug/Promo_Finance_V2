@@ -8,6 +8,7 @@ import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { checkRateLimit, rateLimitResponse } from '../_shared/rate-limit.ts';
+import { problem } from '../_shared/http-errors.ts';
 const log = createLogger('copilot-global');
 
 const CopilotGlobalBodySchema = z.object({
@@ -161,20 +162,30 @@ Deno.serve(
         const auth = req.headers.get('Authorization') ?? '';
         const token = auth.replace('Bearer ', '');
         if (!token)
-          return new Response(JSON.stringify({ error: 'no auth' }), {
-            status: 401,
-            headers: corsHeaders,
-          });
+          return problem(
+            req,
+            'UNAUTHORIZED',
+            'no auth',
+            undefined,
+            undefined,
+            undefined,
+            corsHeaders
+          );
 
         const sbUser = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
           global: { headers: { Authorization: auth } },
         });
         const { data: userData } = await sbUser.auth.getUser(token);
         if (!userData?.user)
-          return new Response(JSON.stringify({ error: 'invalid auth' }), {
-            status: 401,
-            headers: corsHeaders,
-          });
+          return problem(
+            req,
+            'UNAUTHORIZED',
+            'invalid auth',
+            undefined,
+            undefined,
+            undefined,
+            corsHeaders
+          );
 
         // RBAC
         const sbAdmin = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
@@ -189,10 +200,15 @@ Deno.serve(
           .eq('is_active', true)
           .in('role', Array.from(ROLES_PERMITIDOS));
         if (!roleRows || roleRows.length === 0) {
-          return new Response(JSON.stringify({ error: 'forbidden' }), {
-            status: 403,
-            headers: corsHeaders,
-          });
+          return problem(
+            req,
+            'FORBIDDEN',
+            'forbidden',
+            undefined,
+            undefined,
+            undefined,
+            corsHeaders
+          );
         }
 
         // Chamada ao Lovable AI Gateway tem custo por requisicao: sem teto, um
@@ -239,25 +255,37 @@ Deno.serve(
           });
 
           if (resp.status === 429)
-            return new Response(
-              JSON.stringify({ error: 'Rate limit. Tente em alguns segundos.' }),
-              {
-                status: 429,
-                headers: corsHeaders,
-              }
+            return problem(
+              req,
+              'RATE_LIMITED',
+              'Rate limit. Tente em alguns segundos.',
+              undefined,
+              undefined,
+              undefined,
+              corsHeaders
             );
           if (resp.status === 402)
-            return new Response(JSON.stringify({ error: 'Créditos de IA esgotados.' }), {
-              status: 402,
-              headers: corsHeaders,
-            });
+            return problem(
+              req,
+              'UPSTREAM_ERROR',
+              'Créditos de IA esgotados.',
+              undefined,
+              undefined,
+              402,
+              corsHeaders
+            );
           if (!resp.ok) {
             const t = await resp.text();
             log.error('AI gateway:', { context: { args: [resp.status, t] } });
-            return new Response(JSON.stringify({ error: 'AI gateway error' }), {
-              status: 500,
-              headers: corsHeaders,
-            });
+            return problem(
+              req,
+              'INTERNAL',
+              'AI gateway error',
+              undefined,
+              undefined,
+              undefined,
+              corsHeaders
+            );
           }
 
           const data = await resp.json();
@@ -303,16 +331,26 @@ Deno.serve(
           });
         }
 
-        return new Response(JSON.stringify({ error: 'tool loop excedido' }), {
-          status: 500,
-          headers: corsHeaders,
-        });
+        return problem(
+          req,
+          'INTERNAL',
+          'tool loop excedido',
+          undefined,
+          undefined,
+          undefined,
+          corsHeaders
+        );
       } catch (e) {
         log.error('copilot-global:', { error_message: mensagemErro(e), context: contextoErro(e) });
-        return new Response(JSON.stringify({ error: (e as Error).message }), {
-          status: 500,
-          headers: corsHeaders,
-        });
+        return problem(
+          req,
+          'INTERNAL',
+          (e as Error).message,
+          undefined,
+          undefined,
+          undefined,
+          corsHeaders
+        );
       }
     } finally {
       log.info('request', { duration_ms: Date.now() - _t0 });

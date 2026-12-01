@@ -10,6 +10,7 @@ import { corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
 const log = createLogger('calcular-health-score-operacional');
 
 const PESOS = {
@@ -230,13 +231,7 @@ serve(
           });
           if (!isAdmin) {
             if (!empresaIdFiltro) {
-              return new Response(
-                JSON.stringify({ error: 'Apenas admin pode rodar para todas as empresas' }),
-                {
-                  status: 403,
-                  headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-                }
-              );
+              return problem(req, 'FORBIDDEN', 'Apenas admin pode rodar para todas as empresas');
             }
             const { data: vinculo } = await client
               .from('user_empresas')
@@ -246,10 +241,7 @@ serve(
               .eq('ativo', true)
               .maybeSingle();
             if (!vinculo) {
-              return new Response(JSON.stringify({ error: 'Sem permissão para esta empresa' }), {
-                status: 403,
-                headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-              });
+              return problem(req, 'FORBIDDEN', 'Sem permissão para esta empresa');
             }
           }
         }
@@ -312,10 +304,7 @@ serve(
           error_message: mensagemErro(e),
           context: contextoErro(e),
         });
-        return new Response(JSON.stringify({ error: e instanceof Error ? e.message : 'unknown' }), {
-          status: 500,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'INTERNAL', e instanceof Error ? e.message : 'unknown');
       }
     } finally {
       log.info('request', { duration_ms: Date.now() - _t0 });

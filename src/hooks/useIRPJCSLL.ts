@@ -3,6 +3,7 @@
 
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { exigirEmpresa } from '@/lib/escopoEmpresa';
 import { toast } from 'sonner';
 
 export interface ApuracaoIRPJCSLL {
@@ -140,6 +141,7 @@ export function useIRPJCSLL(empresaId?: string) {
   // Buscar apurações
   const { data: apuracoes, isLoading } = useQuery({
     queryKey: ['apuracoes_irpj_csll', empresaId],
+    enabled: !!empresaId,
     queryFn: async () => {
       let query = supabase
         .from('apuracoes_irpj_csll')
@@ -147,9 +149,7 @@ export function useIRPJCSLL(empresaId?: string) {
         .order('ano', { ascending: false })
         .order('trimestre', { ascending: false });
 
-      if (empresaId) {
-        query = query.eq('empresa_id', empresaId);
-      }
+      query = query.eq('empresa_id', exigirEmpresa(empresaId));
 
       const { data, error } = await query;
       if (error) throw error;
@@ -160,6 +160,7 @@ export function useIRPJCSLL(empresaId?: string) {
   // Buscar prejuízos fiscais
   const { data: prejuizos } = useQuery({
     queryKey: ['prejuizos_fiscais', empresaId],
+    enabled: !!empresaId,
     queryFn: async () => {
       let query = supabase
         .from('prejuizos_fiscais')
@@ -167,9 +168,7 @@ export function useIRPJCSLL(empresaId?: string) {
         .eq('status', 'disponivel')
         .order('ano_origem', { ascending: true });
 
-      if (empresaId) {
-        query = query.eq('empresa_id', empresaId);
-      }
+      query = query.eq('empresa_id', exigirEmpresa(empresaId));
 
       const { data, error } = await query;
       if (error) throw error;

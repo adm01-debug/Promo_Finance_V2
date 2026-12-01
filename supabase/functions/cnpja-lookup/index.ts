@@ -14,6 +14,7 @@ import {
 import { getRequestId } from '../_shared/correlation.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
 const CACHE_TTL_DAYS = 30;
 const RATE_LIMIT_MAX = 10;
 const RATE_LIMIT_WINDOW_MIN = 60;
@@ -90,20 +91,14 @@ Deno.serve(
     try {
       const authHeader = req.headers.get('Authorization');
       if (!authHeader?.startsWith('Bearer ')) {
-        return new Response(JSON.stringify({ error: 'Não autenticado' }), {
-          status: 401,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'UNAUTHORIZED', 'Não autenticado');
       }
 
       const supabaseUrl = Deno.env.get('SUPABASE_URL');
       const supabaseAnonKey = Deno.env.get('SUPABASE_ANON_KEY');
       const serviceRoleKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
       if (!supabaseUrl || !supabaseAnonKey || !serviceRoleKey) {
-        return new Response(JSON.stringify({ error: 'Configuração Supabase ausente' }), {
-          status: 500,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'INTERNAL', 'Configuração Supabase ausente');
       }
 
       const userClient = createClient(supabaseUrl, supabaseAnonKey, {
@@ -115,19 +110,13 @@ Deno.serve(
       // Exigir `sub`: a anon key (pública) também é um JWT válido do projeto,
       // mas não carrega subject — sem esta checagem ela passaria o guard.
       if (claimsError || !claims?.claims?.sub) {
-        return new Response(JSON.stringify({ error: 'Token inválido' }), {
-          status: 401,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'UNAUTHORIZED', 'Token inválido');
       }
 
       const userId = claims.claims.sub as string;
 
       if (req.method !== 'POST') {
-        return new Response(JSON.stringify({ error: 'Método não permitido' }), {
-          status: 405,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'METHOD_NOT_ALLOWED', 'Método não permitido');
       }
 
       const rawBody = await req.json().catch(() => ({}));
@@ -188,11 +177,13 @@ Deno.serve(
           context: { userId },
         });
         await logger.flush();
-        return new Response(
-          JSON.stringify({
-            error: 'Serviço de rate limit indisponível. Tente novamente em instantes.',
-          }),
-          { status: 503, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        return problem(
+          req,
+          'UPSTREAM_ERROR',
+          'Serviço de rate limit indisponível. Tente novamente em instantes.',
+          undefined,
+          undefined,
+          503
         );
       } else if (allowed === false) {
         logger.warn('rate_limit_exceeded', {
@@ -200,24 +191,17 @@ Deno.serve(
           context: { userId, max: RATE_LIMIT_MAX, window_min: RATE_LIMIT_WINDOW_MIN },
         });
         await logger.flush();
-        return new Response(
-          JSON.stringify({
-            error: `Limite de ${RATE_LIMIT_MAX} consultas por ${RATE_LIMIT_WINDOW_MIN} minutos atingido. Tente novamente mais tarde.`,
-          }),
-          {
-            status: 429,
-            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-          }
+        return problem(
+          req,
+          'RATE_LIMITED',
+          `Limite de ${RATE_LIMIT_MAX} consultas por ${RATE_LIMIT_WINDOW_MIN} minutos atingido. Tente novamente mais tarde.`
         );
       }
 
       // 3) Chamada externa
       const apiKey = Deno.env.get('CNPJA_API_KEY');
       if (!apiKey) {
-        return new Response(JSON.stringify({ error: 'CNPJA_API_KEY não configurada' }), {
-          status: 500,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'INTERNAL', 'CNPJA_API_KEY não configurada');
       }
 
       const tApi = Date.now();
@@ -230,15 +214,14 @@ Deno.serve(
       });
 
       if (!res.ok) {
-        return new Response(
-          JSON.stringify({
-            error: `CNPJá retornou ${res.status}`,
-            detail: text.slice(0, 500),
-          }),
-          {
-            status: res.status,
-            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-          }
+        // Repassa o status do provedor (ex.: 404 de CNPJ inexistente).
+        return problem(
+          req,
+          'UPSTREAM_ERROR',
+          `CNPJá retornou ${res.status}`,
+          undefined,
+          { detail: text.slice(0, 500) },
+          res.status
         );
       }
 
@@ -246,10 +229,7 @@ Deno.serve(
       try {
         raw = JSON.parse(text);
       } catch {
-        return new Response(JSON.stringify({ error: 'Resposta CNPJá inválida' }), {
-          status: 502,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'UPSTREAM_ERROR', 'Resposta CNPJá inválida');
       }
 
       const company = raw?.company ?? {};
@@ -336,10 +316,7 @@ Deno.serve(
         error_message: message,
       });
       await logger.flush();
-      return new Response(JSON.stringify({ error: message }), {
-        status: 500,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return problem(req, 'INTERNAL', message);
     }
   })
 );

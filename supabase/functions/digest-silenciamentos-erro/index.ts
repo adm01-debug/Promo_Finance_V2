@@ -180,7 +180,11 @@ Deno.serve(
           const { data: perfis } = await supabase
             .from('profiles')
             .select('email')
-            .in('user_id', adminIds)
+            // `profiles.id` É o uid de auth; `profiles.user_id` está preenchido
+            // em 1 dos 3 perfis de produção, e filtrar por ele devolvia ZERO
+            // destinatário (os 2 admins casam por `id`). Mesmo filtro que
+            // relatorio-diario-anomalias/index.ts:224 já usa.
+            .in('id', adminIds)
             .not('email', 'is', null);
           destinatarios = (perfis ?? [])
             .map((p: { email: string | null }) => p.email)

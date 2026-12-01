@@ -7,6 +7,7 @@ import { corsHeadersPara } from '../_shared/cors.ts';
 
 import { getRequestId } from '../_shared/correlation.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
 const _ConfFiscalSchema = z.object({
   empresa_id: z.string().uuid(),
   periodo: z
@@ -42,10 +43,7 @@ Deno.serve(
       const auth = req.headers.get('Authorization');
       if (!auth) {
         await logger.flush();
-        return new Response(JSON.stringify({ error: 'Não autorizado' }), {
-          status: 401,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'UNAUTHORIZED', 'Não autorizado');
       }
       const userClient = createClient(SUPABASE_URL, ANON_KEY, {
         global: { headers: { Authorization: auth } },
@@ -53,10 +51,7 @@ Deno.serve(
       const { data: userData } = await userClient.auth.getUser();
       if (!userData?.user) {
         await logger.flush();
-        return new Response(JSON.stringify({ error: 'Não autenticado' }), {
-          status: 401,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'UNAUTHORIZED', 'Não autenticado');
       }
 
       const admin = createClient(SUPABASE_URL, SERVICE_KEY);
@@ -67,10 +62,7 @@ Deno.serve(
       const userRoles = (roles ?? []).map((r) => r.role);
       if (!userRoles.some((r) => ['admin', 'financeiro', 'visualizador'].includes(r))) {
         await logger.flush();
-        return new Response(JSON.stringify({ error: 'Sem permissão' }), {
-          status: 403,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'FORBIDDEN', 'Sem permissão');
       }
 
       const _raw = await req.json().catch(() => ({}));
@@ -82,10 +74,7 @@ Deno.serve(
 
       if (!empresa_id) {
         await logger.flush();
-        return new Response(JSON.stringify({ error: 'empresa_id obrigatório' }), {
-          status: 400,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'VALIDATION_ERROR', 'empresa_id obrigatório');
       }
 
       // user_roles é global (não por empresa) — sem esta checagem, qualquer
@@ -101,10 +90,7 @@ Deno.serve(
         .maybeSingle();
       if (!vinculo) {
         await logger.flush();
-        return new Response(JSON.stringify({ error: 'Sem permissão para esta empresa' }), {
-          status: 403,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'FORBIDDEN', 'Sem permissão para esta empresa');
       }
 
       const [ano, mes] = periodo.split('-').map(Number);
@@ -361,10 +347,7 @@ Deno.serve(
         error_message: msg,
       });
       await logger.flush();
-      return new Response(JSON.stringify({ error: msg }), {
-        status: 500,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return problem(req, 'INTERNAL', msg);
     }
   })
 );

@@ -12,7 +12,7 @@ import {
   CommandList,
   CommandSeparator,
 } from '@/components/ui/command';
-import { DialogDescription } from '@/components/ui/dialog';
+import { DialogDescription, DialogTitle } from '@/components/ui/dialog';
 import { Search } from 'lucide-react';
 import { useTheme } from '@/components/theme/ThemeContext';
 import { Badge } from '@/components/ui/badge';
@@ -47,7 +47,17 @@ export function CommandPalette() {
     };
 
     document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
+
+    // Abertura por clique (ex.: campo "Comando (Ctrl+K)..." do Header) -
+    // disparar um KeyboardEvent sintético em window não chega aqui, porque
+    // este listener está em document, não em window.
+    const onOpenEvent = () => setOpen(true);
+    window.addEventListener('open-command-palette', onOpenEvent);
+
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('open-command-palette', onOpenEvent);
+    };
   }, []);
 
   const runCommand = useCallback((command: () => void) => {
@@ -93,6 +103,7 @@ export function CommandPalette() {
 
   return (
     <CommandDialog open={open} onOpenChange={setOpen}>
+      <DialogTitle className="sr-only">Paleta de comandos</DialogTitle>
       <DialogDescription className="sr-only">
         Busque páginas, ações e registros do sistema.
       </DialogDescription>

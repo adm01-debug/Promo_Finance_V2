@@ -116,12 +116,13 @@ describe('useFluxoCaixaKPIs', () => {
     expect(result.current.data?.previsaoSaldo30d).toBe(1000);
   });
 
-  it('sem empresa selecionada não aplica filtro de empresa', async () => {
+  it('sem empresa selecionada não faz nenhuma consulta (E-051, fail-closed)', async () => {
     mockUseAuth.mockReturnValue({ currentEmpresaId: null });
 
     const { result } = renderHook(() => useFluxoCaixaKPIs(), { wrapper });
-    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+    await new Promise((r) => setTimeout(r, 20));
 
-    expect(filtros['contas_receber'].some(([c]) => c === 'empresa_id')).toBe(false);
+    expect(result.current.fetchStatus).toBe('idle');
+    expect(Object.keys(filtros)).toHaveLength(0);
   });
 });

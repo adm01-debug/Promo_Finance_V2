@@ -8,6 +8,7 @@ import { corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
 const log = createLogger('insights-relatorio');
 
 const InsightsRelatorioBodySchema = z.object({
@@ -95,23 +96,20 @@ Forneça entre 3 e 5 insights ordenados por impacto. Seja específico com númer
 
     if (!response.ok) {
       if (response.status === 429) {
-        return new Response(
-          JSON.stringify({ error: 'Rate limit exceeded. Tente novamente em alguns segundos.' }),
-          {
-            status: 429,
-            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-          }
+        return problem(
+          req,
+          'RATE_LIMITED',
+          'Rate limit exceeded. Tente novamente em alguns segundos.'
         );
       }
       if (response.status === 402) {
-        return new Response(
-          JSON.stringify({
-            error: 'Créditos insuficientes. Adicione fundos em Settings > Workspace > Usage.',
-          }),
-          {
-            status: 402,
-            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-          }
+        return problem(
+          req,
+          'UPSTREAM_ERROR',
+          'Créditos insuficientes. Adicione fundos em Settings > Workspace > Usage.',
+          undefined,
+          undefined,
+          402
         );
       }
       const errorText = await response.text();
@@ -153,13 +151,7 @@ Forneça entre 3 e 5 insights ordenados por impacto. Seja específico com númer
       error_message: mensagemErro(e),
       context: contextoErro(e),
     });
-    return new Response(
-      JSON.stringify({ error: e instanceof Error ? e.message : 'Erro desconhecido' }),
-      {
-        status: 500,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      }
-    );
+    return problem(req, 'INTERNAL', e instanceof Error ? e.message : 'Erro desconhecido');
   }
 };
 

@@ -27,16 +27,46 @@ const ORIGENS_PADRAO = [
   'http://127.0.0.1:3000',
 ];
 
-/** Allowlist efetiva (env `ALLOWED_ORIGINS` ou o padrao) — so leitura, para testes. */
-export const origensPermitidas: readonly string[] = (() => {
-  const bruto = Deno.env.get('ALLOWED_ORIGINS');
+/**
+ * E-172: `*` em `ALLOWED_ORIGINS` ecoa qualquer origem — aceitável só no
+ * ambiente local (testes, `supabase start`). Fora dele a função falha no boot
+ * em vez de servir CORS aberto em silêncio.
+ */
+export function ambienteLocal(get: (nome: string) => string | undefined): boolean {
+  if (get('DENO_TESTING')) return true;
+  const url = get('SUPABASE_URL');
+  if (!url) return true;
+  try {
+    const host = new URL(url).hostname;
+    return ['localhost', '127.0.0.1', '0.0.0.0', 'kong', 'host.docker.internal'].includes(host);
+  } catch {
+    return false;
+  }
+}
+
+/** Interpreta `ALLOWED_ORIGINS`; lança se houver `*` fora do ambiente local. */
+export function resolverOrigens(
+  bruto: string | undefined,
+  get: (nome: string) => string | undefined
+): readonly string[] {
   if (!bruto) return ORIGENS_PADRAO;
   const lista = bruto
     .split(',')
     .map((s) => s.trim())
     .filter(Boolean);
+  if (lista.includes('*') && !ambienteLocal(get)) {
+    throw new Error(
+      "ALLOWED_ORIGINS='*' não é permitido fora do ambiente local — liste as origens explicitamente."
+    );
+  }
   return lista.length > 0 ? lista : ORIGENS_PADRAO;
-})();
+}
+
+/** Allowlist efetiva (env `ALLOWED_ORIGINS` ou o padrao) — so leitura, para testes. */
+export const origensPermitidas: readonly string[] = resolverOrigens(
+  Deno.env.get('ALLOWED_ORIGINS'),
+  (nome) => Deno.env.get(nome)
+);
 
 /**
  * `true` se a origem está na allowlist CORS — ignorando `*` (wildcard libera
@@ -52,7 +82,9 @@ const BASE_HEADERS: Record<string, string> = {
     'x-supabase-client-platform, x-supabase-client-platform-version, ' +
     'x-supabase-client-platform-runtime, x-supabase-client-platform-runtime-version, ' +
     'x-supabase-client-runtime, x-supabase-client-runtime-version, ' +
-    'x-request-id, x-correlation-id, x-n8n-secret',
+    'x-request-id, x-correlation-id, x-n8n-secret, x-contract-version',
+  // Sem expor, o browser não lê a versão/descontinuação devolvida (E-172/E-173).
+  'Access-Control-Expose-Headers': 'x-request-id, x-contract-version, deprecation, sunset',
   'Access-Control-Allow-Methods': 'GET, POST, PUT, PATCH, DELETE, OPTIONS',
   'Access-Control-Max-Age': '86400',
 };
@@ -62,7 +94,8 @@ const BASE_HEADERS: Record<string, string> = {
  * Origem da requisição presente na allowlist → echo; ausente ou fora da lista
  * → primeira origem permitida (o navegador bloqueia a resposta para origens
  * não autorizadas, que é o comportamento desejado). `*` na allowlist ecoa
- * qualquer origem — escape hatch explícito para depuração.
+ * qualquer origem — escape hatch de depuração aceito só no ambiente local
+ * (`resolverOrigens` derruba o boot em produção).
  *
  * Side-effect: este módulo importa `console-persist.ts`, que faz tee de
  * console.* para `edge_function_logs` — importado aqui para cobrir toda

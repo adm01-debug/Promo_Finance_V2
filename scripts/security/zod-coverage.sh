@@ -43,9 +43,12 @@ for d in "$FUNCS_DIR"/*/; do
   # `parseJsonBody(` conta como leitura do corpo: a função delega o
   # `req.json()` a `_shared/validation.ts`, e sem esta alternativa as funções
   # que a adotam sairiam do conjunto avaliado — o gate deixaria de cobri-las.
-  if grep -qE '(req|request)(\.clone\(\))?\.json\(\)|parseJsonBody\(' <<<"$compact"; then
+  # E-167: `req.text()` (webhooks que assinam o corpo bruto) e `req.formData()`
+  # (upload-anexo, sso-callback) também são leitura do corpo — antes ficavam
+  # fora do gate e uma função nova assim passava sem Zod.
+  if grep -qE '(req|request)(\.clone\(\))?\.(json|text|formData)\(\)|parseJsonBody\(' <<<"$compact"; then
     # Exige a CHAMADA: só importar `_shared/validation` não valida nada.
-    if ! grep -qE 'validatePayload\(|validateContract\(|\.safeParse\(' <<<"$compact"; then
+    if ! grep -qE 'validatePayload\(|validateContract\(|validateVersionedContract\(|\.safeParse\(' <<<"$compact"; then
       missing+=("$name")
     fi
   fi
