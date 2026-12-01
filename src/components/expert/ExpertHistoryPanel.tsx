@@ -15,6 +15,7 @@ import {
 import { cn } from '@/lib/utils';
 import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
+import { clickable } from '@/lib/clickable';
 
 interface Conversation {
   id: string;
@@ -108,7 +109,7 @@ export function ExpertHistoryPanel({
                   {filteredConversations.map((conv) => (
                     <div
                       key={conv.id}
-                      onClick={() => onLoadConversation(conv.id)}
+                      {...clickable(() => onLoadConversation(conv.id))}
                       className={cn(
                         'flex items-center justify-between p-3 rounded-lg border cursor-pointer transition-colors hover:bg-muted/50 group',
                         currentConversationId === conv.id && 'bg-muted border-primary'

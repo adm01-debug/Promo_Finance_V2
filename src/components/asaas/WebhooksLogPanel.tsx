@@ -7,6 +7,7 @@ import { formatDate } from '@/lib/formatters';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { clickable } from '@/lib/clickable';
 
 interface WebhookLogRow {
   id: string;
@@ -92,7 +93,7 @@ function WebhookRow({ wh }: { wh: WebhookLogRow }) {
     <div className="rounded-lg border bg-card text-card-foreground shadow-sm">
       <div
         className="flex items-center justify-between p-3 cursor-pointer hover:bg-accent/50 transition-colors"
-        onClick={() => setExpanded(!expanded)}
+        {...clickable(() => setExpanded(!expanded))}
       >
         <div className="flex items-center gap-3">
           {wh.processado ? (

@@ -17,6 +17,7 @@ import { toast } from 'sonner';
 import type { Props } from './SSOWizardDialog.types';
 import { STEPS } from './SSOWizardDialog.helpers';
 import { SSOWizardDialogDominiosEmailPermitidos } from './SSOWizardDialogDominiosEmailPermitidos';
+import { clickable } from '@/lib/clickable';
 
 export function SSOWizardDialog({ open, onOpenChange, editing }: Props) {
   const [step, setStep] = useState(0);
@@ -179,7 +180,7 @@ export function SSOWizardDialog({ open, onOpenChange, editing }: Props) {
               {IDP_PRESETS.map((p) => (
                 <Card
                   key={p.id}
-                  onClick={() => selectPreset(p)}
+                  {...clickable(() => selectPreset(p))}
                   className={cn(
                     'cursor-pointer transition-all hover:border-primary hover:shadow-md',
                     preset?.id === p.id && 'border-primary ring-2 ring-primary/20'

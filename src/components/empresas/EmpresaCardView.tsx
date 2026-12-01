@@ -25,6 +25,7 @@ import { formatCurrency } from '@/lib/formatters';
 import { cn } from '@/lib/utils';
 import { StaggerContainer, StaggerItem } from '@/components/ui/micro-interactions';
 import type { EmpresaCardViewProps } from './EmpresaCardView.types';
+import { clickable } from '@/lib/clickable';
 
 export function EmpresaCardView({
   empresas,
@@ -217,7 +218,7 @@ export function EmpresaCardView({
         >
           <Card
             className="border-dashed border-2 border-primary/15 hover:border-primary/40 hover:bg-primary/5 transition-all cursor-pointer h-full min-h-[260px] flex items-center justify-center group"
-            onClick={onAdd}
+            {...clickable(onAdd)}
           >
             <CardContent className="flex flex-col items-center justify-center text-center p-6">
               <motion.div

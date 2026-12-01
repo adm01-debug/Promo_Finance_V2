@@ -16,6 +16,7 @@ import {
 import { formatCurrency } from '@/lib/formatters';
 import { ResponsiveContainer, AreaChart, Area, XAxis, YAxis, Tooltip } from 'recharts';
 import { cn } from '@/lib/utils';
+import { clickable } from '@/lib/clickable';
 
 interface FuturisticMetricCardProps {
   title: string;
@@ -53,7 +54,7 @@ const FuturisticMetricCard = ({
   onClick,
 }: FuturisticMetricCardProps) => (
   <div
-    onClick={onClick}
+    {...clickable(onClick)}
     className={cn(
       'premium-card p-6 border border-white/10 bg-gradient-to-b from-card/80 to-card/40 backdrop-blur-md relative group transition-all duration-500 overflow-hidden cursor-pointer',
       'hover:border-primary/50 hover:shadow-[0_0_20px_rgba(var(--primary),0.1)] active:scale-95'

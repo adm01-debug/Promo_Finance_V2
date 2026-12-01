@@ -17,6 +17,7 @@ import { cn } from '@/lib/utils';
 import { supabase } from '@/integrations/supabase/client';
 import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
+import { clickable } from '@/lib/clickable';
 
 interface WebhookLog {
   id: string;
@@ -116,7 +117,7 @@ export function WebhookConfigPanel() {
             logs.map((log) => (
               <div key={log.id} className="group space-y-2">
                 <div
-                  onClick={() => setExpandedLogId(expandedLogId === log.id ? null : log.id)}
+                  {...clickable(() => setExpandedLogId(expandedLogId === log.id ? null : log.id))}
                   className={cn(
                     'p-3 rounded-xl bg-card/5 border border-white/5 flex items-center justify-between text-xs transition-all hover:bg-card/10 cursor-pointer',
                     expandedLogId === log.id && 'bg-card/10 border-primary/20'

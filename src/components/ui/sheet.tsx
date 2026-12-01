@@ -243,6 +243,7 @@ const ResizableSheetContent = React.forwardRef<
       >
         {/* Resize handle */}
         <div
+          aria-hidden="true"
           onMouseDown={handleMouseDown}
           className={cn(
             'absolute left-0 top-0 bottom-0 w-1 cursor-ew-resize group',

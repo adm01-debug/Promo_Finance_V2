@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/button';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { downloadLancamentosCsvTemplate } from '@/lib/lancamentos-csv-importer';
 import { cn } from '@/lib/utils';
+import { clickable } from '@/lib/clickable';
 
 interface Props {
   parsing: boolean;
@@ -55,7 +56,7 @@ export function UploadStep({ parsing, inputRef, onFile }: Props) {
           'border-2 border-dashed rounded-[2.5rem] p-12 text-center transition-all duration-700 cursor-pointer group/dropzone relative overflow-hidden',
           'border-white/10 bg-card/[0.02] hover:border-primary/40 hover:bg-primary/5 hover:shadow-2xl'
         )}
-        onClick={() => inputRef.current?.click()}
+        {...clickable(() => inputRef.current?.click())}
         onDragOver={(e) => e.preventDefault()}
         onDrop={(e) => {
           e.preventDefault();

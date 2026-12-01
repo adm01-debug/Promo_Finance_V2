@@ -78,8 +78,14 @@ export default tseslint.config(
       'jsx-a11y/no-redundant-roles': ['error', { nav: ['navigation'], ul: ['list'], ol: ['list'] }],
       // Dívida herdada (medida em 2026-12-01 com `eslint . --rule`):
       'jsx-a11y/label-has-associated-control': 'warn', // E-096: 495 em 121 arquivos
-      'jsx-a11y/click-events-have-key-events': 'warn', // E-095: 38 em 29 arquivos
-      'jsx-a11y/no-static-element-interactions': 'warn', // E-095: 40 em 32 arquivos
+      // E-095: KPIs, cards e linhas clicáveis já respondem a Tab + Enter/Espaço.
+      // Para tornar um elemento não nativo acionável use `clickable()` de
+      // src/lib/clickable.ts (role, tabIndex, onClick e onKeyDown juntos).
+      'jsx-a11y/click-events-have-key-events': 'error',
+      'jsx-a11y/no-static-element-interactions': [
+        'error',
+        jsxA11y.flatConfigs.recommended.rules['jsx-a11y/no-static-element-interactions'][1],
+      ],
       'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
 
       // ─── Integridade de escrita ────────────────────────────────────────────────────────────────────────────────────────────

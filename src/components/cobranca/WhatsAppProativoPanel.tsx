@@ -23,6 +23,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { formatCurrency } from '@/lib/formatters';
 import { openExternal } from '@/lib/open-external';
+import { clickable } from '@/lib/clickable';
 
 interface AlertaWhatsApp {
   tipo: 'vencimento' | 'inadimplencia' | 'meta' | 'fluxo' | 'oportunidade';
@@ -308,10 +309,10 @@ export function WhatsAppProativoPanel() {
                       ) : (
                         <div
                           className="text-sm text-muted-foreground bg-muted/30 rounded-lg p-2.5 cursor-pointer hover:bg-muted/50 transition-colors"
-                          onClick={() => {
+                          {...clickable(() => {
                             setEditingIdx(idx);
                             setEditText(alerta.mensagem);
-                          }}
+                          })}
                           title="Clique para editar"
                         >
                           "{alerta.mensagem}"

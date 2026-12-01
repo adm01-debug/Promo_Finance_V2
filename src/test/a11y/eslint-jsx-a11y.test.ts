@@ -24,6 +24,9 @@ describe('eslint jsx-a11y (N-096)', () => {
     ['jsx-a11y/role-has-required-aria-props', '<span role="combobox" tabIndex={0} />'],
     ['jsx-a11y/no-autofocus', '<input aria-label="x" autoFocus />'],
     ['jsx-a11y/no-autofocus', '<Input aria-label="x" autoFocus />'],
+    // E-095: Card/div clicável sem teclado
+    ['jsx-a11y/click-events-have-key-events', '<Card onClick={() => {}}>KPI</Card>'],
+    ['jsx-a11y/no-static-element-interactions', '<div onClick={() => {}}>linha</div>'],
   ])('%s reprova o lint', async (rule, jsx) => {
     const msgs = await lint(wrap(jsx));
     expect(msgs).toContainEqual({ rule, severity: 2 });

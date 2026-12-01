@@ -26,6 +26,7 @@ import { Collapsible, CollapsibleContent } from '@/components/ui/collapsible';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { clickable } from '@/lib/clickable';
 
 interface Props {
   extrato: ExtratoOFX;
@@ -332,7 +333,7 @@ function TransacaoPreviewItem({
         'flex items-center gap-3 p-4 cursor-pointer transition-all hover:bg-primary/[0.03]',
         selected ? 'bg-primary/[0.01]' : 'opacity-60'
       )}
-      onClick={onToggle}
+      {...clickable(onToggle)}
     >
       <div
         className={cn(

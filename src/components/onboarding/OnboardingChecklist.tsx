@@ -19,6 +19,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { useNavigate } from 'react-router-dom';
+import { clickable } from '@/lib/clickable';
 
 interface ChecklistItem {
   id: string;
@@ -248,7 +249,7 @@ export const OnboardingChecklist = forwardRef<HTMLDivElement, Record<string, nev
           {/* Header */}
           <div
             className="flex items-center justify-between px-4 py-3 bg-gradient-to-r from-primary/10 to-accent/10 cursor-pointer"
-            onClick={() => setIsExpanded(!isExpanded)}
+            {...clickable(() => setIsExpanded(!isExpanded))}
           >
             <div className="flex items-center gap-3">
               <div className="h-8 w-8 rounded-lg bg-primary/20 flex items-center justify-center">

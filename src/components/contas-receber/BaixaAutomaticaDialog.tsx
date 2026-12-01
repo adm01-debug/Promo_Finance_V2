@@ -43,6 +43,7 @@ import {
   origemDoExtrato,
   type DivergenciaPendente,
 } from '@/lib/financeiro/divergencias-pendentes';
+import { clickable } from '@/lib/clickable';
 
 // Radix Select não aceita valor vazio: o item "sem conta" é o sentinela de ''.
 const SEM_CONTA = 'sem-conta';
@@ -593,7 +594,7 @@ export function BaixaAutomaticaDialog({
                 onDragLeave={handleDrag}
                 onDragOver={handleDrag}
                 onDrop={handleDrop}
-                onClick={() => document.getElementById('retorno-upload')?.click()}
+                {...clickable(() => document.getElementById('retorno-upload')?.click())}
               >
                 <input
                   id="retorno-upload"

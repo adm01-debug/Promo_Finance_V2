@@ -2,6 +2,7 @@ import * as React from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 
 import { cn } from '@/lib/utils';
+import { clickable } from '@/lib/clickable';
 
 // CARD BASE
 
@@ -195,7 +196,7 @@ const FlipCard = ({ front, back, className, flipOnHover = true }: FlipCardProps)
   return (
     <div
       className={cn('perspective-1000 cursor-pointer', className)}
-      onClick={() => !flipOnHover && setIsFlipped(!isFlipped)}
+      {...clickable(flipOnHover ? undefined : () => setIsFlipped(!isFlipped))}
       onMouseEnter={() => flipOnHover && setIsFlipped(true)}
       onMouseLeave={() => flipOnHover && setIsFlipped(false)}
     >

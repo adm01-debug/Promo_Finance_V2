@@ -15,6 +15,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { formatCurrency } from '@/lib/formatters';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
+import { clickable } from '@/lib/clickable';
 
 interface ContasReceberKPIsProps {
   totalReceber: number;
@@ -136,7 +137,7 @@ export function ContasReceberKPIs({
                   onKpiClick &&
                     'cursor-pointer hover:ring-primary/40 hover:shadow-[0_32px_64px_-16px_rgba(0,0,0,0.6)]'
                 )}
-                onClick={() => onKpiClick?.(kpi.filter)}
+                {...clickable(onKpiClick && (() => onKpiClick(kpi.filter)))}
               >
                 <CardContent className="p-6 relative">
                   <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
@@ -308,7 +309,7 @@ export function ContasReceberKPIs({
                   'border-none bg-warning/10 backdrop-blur-xl shadow-lg rounded-2xl overflow-hidden ring-1 ring-warning/20 group transition-all',
                   onKpiClick && 'cursor-pointer hover:ring-warning/40'
                 )}
-                onClick={() => onKpiClick?.('vence_hoje')}
+                {...clickable(onKpiClick && (() => onKpiClick('vence_hoje')))}
               >
                 <CardContent className="p-4 flex items-center justify-between">
                   <div className="flex items-center gap-4">
@@ -350,7 +351,7 @@ export function ContasReceberKPIs({
                   'border-none bg-primary/10 backdrop-blur-xl shadow-lg rounded-2xl overflow-hidden ring-1 ring-primary/20 group transition-all',
                   onKpiClick && 'cursor-pointer hover:ring-primary/40'
                 )}
-                onClick={() => onKpiClick?.('vence_semana')}
+                {...clickable(onKpiClick && (() => onKpiClick('vence_semana')))}
               >
                 <CardContent className="p-4 flex items-center justify-between">
                   <div className="flex items-center gap-4">

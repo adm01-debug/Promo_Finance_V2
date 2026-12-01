@@ -14,6 +14,7 @@ import { cn } from '@/lib/utils';
 import { formatFileSize } from '@/lib/file';
 import { validarMagicBytes } from '@/lib/magic-bytes';
 import { Button } from '@/components/ui/button';
+import { clickable } from '@/lib/clickable';
 
 interface FileUploadProps {
   value?: File[];
@@ -181,7 +182,7 @@ export function FileUpload({
   return (
     <div className={cn('space-y-4', className)}>
       <div
-        onClick={() => !disabled && inputRef.current?.click()}
+        {...clickable(disabled ? undefined : () => inputRef.current?.click())}
         onDragEnter={handleDragEnter}
         onDragLeave={handleDragLeave}
         onDragOver={handleDragOver}

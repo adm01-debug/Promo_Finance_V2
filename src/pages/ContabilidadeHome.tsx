@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import type { ContabilidadeHomeProps } from './Contabilidade.types';
 import { HOME_CARDS } from './Contabilidade.helpers';
+import { clickable } from '@/lib/clickable';
 
 export function ContabilidadeHome({
   onSelect,
@@ -32,7 +33,7 @@ export function ContabilidadeHome({
               transition={{ delay: idx * 0.05 }}
             >
               <Card
-                onClick={() => onSelect(card.id)}
+                {...clickable(() => onSelect(card.id))}
                 className="group cursor-pointer border-border/50 transition-all hover:border-primary/50 hover:shadow-lg hover:-translate-y-0.5"
               >
                 <CardHeader className="pb-3">

@@ -1,5 +1,6 @@
 import { Check, Copy } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { clickable } from '@/lib/clickable';
 
 interface Props {
   errosCount: number;
@@ -50,7 +51,7 @@ export function StatsHeader({
       </div>
       <div
         className="rounded-[2rem] border border-white/5 bg-card/[0.02] p-6 text-center transition-all hover:bg-card/[0.04] shadow-2xl flex flex-col justify-center overflow-hidden group/stat cursor-pointer relative"
-        onClick={onCopyHash}
+        {...clickable(onCopyHash)}
       >
         <div className="text-[10px] uppercase font-black text-foreground/20 tracking-[0.3em] mb-2 group-hover/stat:text-primary transition-colors flex items-center justify-center gap-1">
           Hash Alpha{' '}

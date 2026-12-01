@@ -16,6 +16,7 @@ import { ptBR } from 'date-fns/locale';
 import { toast } from 'sonner';
 import { formatCurrency } from '@/lib/formatters';
 import { itemVariants, type BloqueioRow } from './types';
+import { clickable } from '@/lib/clickable';
 
 interface BloqueiosTableProps {
   bloqueios: BloqueioRow[] | undefined;
@@ -167,10 +168,10 @@ export function BloqueiosTable({ bloqueios, isLoading, onOpenDetails }: Bloqueio
                       {idempotencyKey ? (
                         <div
                           className="flex flex-col items-center gap-1 group/key cursor-help"
-                          onClick={() => {
+                          {...clickable(() => {
                             void navigator.clipboard.writeText(idempotencyKey);
                             toast.success('Chave copiada para o clipboard!');
-                          }}
+                          })}
                         >
                           <Badge className="bg-streak/20 text-streak text-[9px] border-none font-mono">
                             {idempotencyKey.substring(0, 12)}...
