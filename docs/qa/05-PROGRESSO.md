@@ -440,6 +440,36 @@ Corrigido em `supabase/functions/monitorar-erros-frontend/index.ts:178-185`, `su
 **Herdado do `main`, não introduzido aqui**: `deno check supabase/functions/enviar-digest-conformidade/index.ts` acusa 2 erros `TS2345` na assinatura de `destinatariosAdmin(admin)` — presentes antes da mudança (conferido com `git stash`).
 
 **Não executado**: nenhum e-mail de teste foi disparado em produção; a prova é a contagem de destinatários acima, não um envio.
+### Fora do plano · trilha de entrega do alerta de performance
+
+Segunda metade do pedido "alerta crítico chega a uma pessoa". A função `notify-performance-alert` registrava o envio em `public.query_telemetry` com as colunas `source`, `message` e `metadata`, **que não existem** nessa tabela (reais: `operation, table_name, rpc_name, duration_ms, record_count, query_limit, query_offset, count_mode, severity, error_message, user_id, created_at, empresa_id`). O insert falhava sempre, dentro de um `try/catch` vazio, e o parâmetro era `Record<string, unknown>`, então o TypeScript não acusava: **nenhuma notificação deixava rastro**.
+
+`public.alerts_sent` tem as colunas certas e está vazia, mas `alert_id` é FK para `public.alerts(id)` — outra tabela, outro domínio: gravar ali o id de um `performance_alerts` violaria a FK (`alerts_sent_alert_id_fkey`). A trilha foi para a própria linha do alerta.
+
+DDL aplicado em produção por `supabase_db_query` + arquivo `supabase/migrations/20261201144000_performance_alerts_trilha_de_entrega.sql` (AGENTS §4):
+
+```
+colunas_novas  notified_at:timestamp with time zone, notified_channels:jsonb
+max_version    20261201144000
+indexes        766   (inalterado: ALTER ... ADD COLUMN não cria índice)
+ja_notificados 0
+```
+
+Código: `supabase/functions/notify-performance-alert/index.ts` — a dep `telemetryInsert` virou `registrarEntrega({alertId, canais, entregueEm})`; `entregueEm` só é preenchido quando **algum canal confirma** (`ok: true`), e o caso "nenhum canal configurado" passa a gravar `notified_channels = {}` com `notified_at` nulo, mais um `console.warn`. Falha ao gravar a trilha virou `console.error` em vez de silêncio.
+
+Testes executados nesta máquina (Deno 2.9.8, flags do job `Unit tests (offline, deterministic)`):
+
+```
+notify-performance-alert: trilha de entrega marca o alerta com os canais e a hora ... ok
+notify-performance-alert: sem canal configurado registra entrega nula, sem I/O ... ok
+notify-performance-alert: falha ao gravar a trilha não derruba a resposta ... ok
+
+ok | 8 passed | 0 failed (13ms)
+```
+
+Antes eram 5 testes. `deno check` e `deno lint` limpos nos dois arquivos.
+
+**Não executado**: prova em produção. A função só é redeployada no merge, e invocá-la à mão dispararia e-mail de verdade para `ALERTS_EMAIL_TO`. Depois do merge, a prova é `SELECT id, severity, notified_at, notified_channels FROM public.performance_alerts WHERE created_at > now() - interval '2 hours' AND severity IN ('critical','warning') ORDER BY created_at DESC LIMIT 5` — esperado `notified_at` preenchido ou `notified_channels = {}` dizendo que ninguém foi avisado.
 
 ## Desvios
 
