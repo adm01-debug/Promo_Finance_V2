@@ -168,7 +168,9 @@ Deno.test('E-165 transversal: schema .strict() rejeita chave extra com 422', asy
     verificados++;
     await esperaEnvelopeDeErro(schema, mutado, `${nome} chave extra`);
   }
-  assert(verificados >= 7, `esperava 7+ schemas .strict(), verifiquei ${verificados}`);
+  // E-169 tirou o .strict() da raiz de 6 schemas de webhook (Asaas, Bitrix24 e
+  // WhatsApp, v1/v2): payload real traz chave extra e não pode virar 422.
+  assert(verificados >= 4, `esperava 4+ schemas .strict(), verifiquei ${verificados}`);
 });
 
 // ── E-165 por função: handler REAL de cada entrada do registry (E-163) ──────
