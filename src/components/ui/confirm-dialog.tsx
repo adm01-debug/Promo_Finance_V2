@@ -97,7 +97,9 @@ export function ConfirmDialog({
     cancelRef.current?.focus();
     const el = dialogRef.current;
     const onTab = (e: KeyboardEvent) => {
-      if (e.key !== 'Tab' || !el) return;
+      // Só o diálogo do topo contém o Tab: com outro modal aberto por cima
+      // (ex.: paleta via Ctrl+K), a navegação é dele, não desta confirmação.
+      if (e.key !== 'Tab' || !el || !isTopOpenDialog(el)) return;
       const focaveis = Array.from(
         el.querySelectorAll<HTMLElement>(
           'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
