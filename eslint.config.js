@@ -10,6 +10,7 @@ import noUnescapedPostgrestOr from './eslint-rules/no-unescaped-postgrest-or.js'
 import noUncheckedSupabaseResult from './eslint-rules/no-unchecked-supabase-result.js';
 import noDateOnlyConstructor from './eslint-rules/no-date-only-constructor.js';
 import iconButtonNeedsLabel from './eslint-rules/icon-button-needs-label.js';
+import queryHandlesError from './eslint-rules/query-handles-error.js';
 
 export default tseslint.config(
   {
@@ -44,6 +45,7 @@ export default tseslint.config(
           'no-unchecked-supabase-result': noUncheckedSupabaseResult,
           'no-date-only-constructor': noDateOnlyConstructor,
           'icon-button-needs-label': iconButtonNeedsLabel,
+          'query-handles-error': queryHandlesError,
         },
       },
       'jsx-a11y': jsxA11y,
@@ -227,6 +229,27 @@ export default tseslint.config(
     ignores: ['**/*.test.{ts,tsx}', '**/__tests__/**'],
     rules: {
       'local/no-literal-query-key': 'error',
+    },
+  },
+  // ─── Erro de consulta não vira lista vazia (E-118) ─────────────────────────
+  // Catraca: ligada nas telas que já tratam o erro com QueryBoundary /
+  // QueryErrorState. Ao migrar outra tela, acrescente-a aqui; quando a lista
+  // cobrir o app, troque por 'src/**/*.tsx'.
+  {
+    files: [
+      'src/pages/Alertas.tsx',
+      'src/pages/Financeiro.tsx',
+      'src/pages/Empresas.tsx',
+      'src/pages/Cobrancas.tsx',
+      'src/pages/FluxoCaixa.tsx',
+      'src/hooks/useFluxoCaixaPage.ts',
+      'src/pages/Boletos.tsx',
+      'src/pages/OrcamentoEvento.tsx',
+      'src/components/admin/sso/SSOProvidersList.tsx',
+      'src/pages/admin/AuditoriaIA.tsx',
+    ],
+    rules: {
+      'local/query-handles-error': 'error',
     },
   },
   // env.ts é a única fonte legítima para leitura direta de VITE_*

@@ -27,6 +27,7 @@ import {
 } from '@/components/orcamento/OrcamentoCardsView';
 import { OrcamentoChartsView } from '@/components/orcamento/OrcamentoChartsView';
 import { valorRecebidoEfetivo } from '@/lib/financeiro/valor-recebido-efetivo';
+import { QueryErrorState } from '@/components/ui/query-boundary';
 
 export default function OrcamentoEvento() {
   const [filtroStatus, setFiltroStatus] = useState<string>('todos');
@@ -37,7 +38,7 @@ export default function OrcamentoEvento() {
   // Escopo de empresa (E-052): antes lia centros e contas de todas as empresas
   // e descartava `.error` (falha virava orçamento zerado). Agora filtra pela
   // empresa ativa, não consulta sem empresa e propaga erro.
-  const { data: centrosComGastos, isLoading } = useQuery({
+  const consulta = useQuery({
     queryKey: ['orcamento-vs-realizado', currentEmpresaId],
     enabled: !!currentEmpresaId,
     queryFn: async () => {
@@ -58,9 +59,9 @@ export default function OrcamentoEvento() {
           .select('centro_custo_id, valor, valor_recebido, status, metadata')
           .eq('empresa_id', empresaId),
       ]);
-      if (centrosRes.error) throw centrosRes.error;
-      if (pagarRes.error) throw pagarRes.error;
-      if (receberRes.error) throw receberRes.error;
+      // E-118: o cliente não lança; sem isto a falha virava "nenhum centro".
+      const falha = centrosRes.error ?? pagarRes.error ?? receberRes.error;
+      if (falha) throw falha;
 
       const centros = centrosRes.data || [];
       const pagar = pagarRes.data || [];
@@ -98,6 +99,7 @@ export default function OrcamentoEvento() {
       });
     },
   });
+  const { data: centrosComGastos, isLoading } = consulta;
 
   const kpis = useMemo(() => {
     if (!centrosComGastos) return null;
@@ -147,6 +149,13 @@ export default function OrcamentoEvento() {
       disponivel: Math.max(0, c.orcamento_previsto - c.gasto_real_pagar),
     }));
   }, [centrosFiltrados]);
+
+  // E-118: erro não vira "orçamento sem gastos".
+  if (consulta.isError) {
+    return (
+      <QueryErrorState queries={consulta} title="Não foi possível carregar o orçamento do evento" />
+    );
+  }
 
   if (isLoading) {
     return (

@@ -31,6 +31,7 @@ import { BoletoPreviewPanel } from '@/components/boletos/BoletoPreviewPanel';
 import { BoletoGlobalHistory } from '@/components/boletos/BoletoGlobalHistory';
 import { containerVariants, itemVariants, statusConfig } from './Boletos.helpers';
 import { BoletosHeader } from './BoletosHeader';
+import { QueryErrorState } from '@/components/ui/query-boundary';
 
 export default function Boletos() {
   const [searchTerm, setSearchTerm] = useState('');
@@ -44,6 +45,8 @@ export default function Boletos() {
   const {
     boletos,
     isLoading,
+    error,
+    refetch,
     stats,
     empresas,
     contasBancarias,
@@ -103,6 +106,13 @@ export default function Boletos() {
       filter: 'pendente',
     },
   ];
+
+  // E-118: erro na consulta não vira "0 boletos encontrados" nem KPIs zerados.
+  if (error) {
+    return (
+      <QueryErrorState queries={{ error, refetch }} title="Não foi possível carregar os boletos" />
+    );
+  }
 
   return (
     <motion.div

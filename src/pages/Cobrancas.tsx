@@ -42,6 +42,7 @@ import { MetricasPorCanal } from '@/components/cobranca/MetricasPorCanal';
 import { InadimplenciaSegmentada } from '@/components/analytics/InadimplenciaSegmentada';
 import { CustomerDeepScore } from '@/components/cobranca/CustomerDeepScore';
 import { AcordoParcelamentoDialog } from '@/components/cobranca/AcordoParcelamentoDialog';
+import { QueryBoundary } from '@/components/ui/query-boundary';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -103,10 +104,14 @@ const etapasRegua = [
 
 export default function Cobrancas() {
   const { user, currentEmpresaId } = useAuth();
-  const { data: kpis, isLoading: loadingKpis } = useCobrancaKPIs();
-  const { data: agingData, isLoading: loadingAging } = useAgingData();
-  const { data: topDevedores, isLoading: loadingDevedores } = useTopDevedores(10);
-  const { data: etapasCount } = useEtapasCobranca();
+  const consultaKpis = useCobrancaKPIs();
+  const consultaAging = useAgingData();
+  const consultaDevedores = useTopDevedores(10);
+  const consultaEtapas = useEtapasCobranca();
+  const { data: kpis, isLoading: loadingKpis } = consultaKpis;
+  const { data: agingData, isLoading: loadingAging } = consultaAging;
+  const { data: topDevedores, isLoading: loadingDevedores } = consultaDevedores;
+  const { data: etapasCount } = consultaEtapas;
 
   const [selectedDevedor, setSelectedDevedor] = useState<TopDevedor | null>(null);
   const [acordoDialogOpen, setAcordoDialogOpen] = useState(false);
@@ -211,178 +216,185 @@ export default function Cobrancas() {
         </TabsContent>
 
         <TabsContent value="dashboard" className="space-y-6">
-          <CobrancaKpis kpis={kpis} isLoading={loadingKpis} />
-          <ReguaCobrancaVisual etapas={etapasRegua} getEtapaCount={getEtapaCount} />
+          {/* E-118: erro nas consultas do painel não vira KPI/aging/devedores zerados. */}
+          <QueryBoundary
+            queries={[consultaKpis, consultaAging, consultaDevedores, consultaEtapas]}
+            renderWhileLoading
+            errorTitle="Não foi possível carregar o painel de cobrança"
+          >
+            <CobrancaKpis kpis={kpis} isLoading={loadingKpis} />
+            <ReguaCobrancaVisual etapas={etapasRegua} getEtapaCount={getEtapaCount} />
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <motion.div variants={itemVariants} className="lg:col-span-2">
-              <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-xl ring-1 ring-white/10 rounded-[2.5rem] h-[480px]">
-                <CardHeader className="pb-2">
-                  <CardTitle className="text-lg font-display flex items-center gap-2">
-                    <BarChart3 className="h-5 w-5 text-primary" />
-                    Aging de Inadimplência
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="h-[400px]">
-                  {loadingAging ? (
-                    <div className="flex items-center justify-center h-full">
-                      <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
-                    </div>
-                  ) : (
-                    <ResponsiveContainer width="100%" height="100%">
-                      <BarChart data={agingData || []}>
-                        <XAxis
-                          dataKey="faixa"
-                          stroke="hsl(var(--muted-foreground))"
-                          fontSize={12}
-                        />
-                        <YAxis
-                          tickFormatter={(v) => `${(v / 1000).toFixed(0)}K`}
-                          stroke="hsl(var(--muted-foreground))"
-                          fontSize={12}
-                        />
-                        <Tooltip
-                          formatter={(v: number, name) => [
-                            formatCurrency(v),
-                            name === 'valor' ? 'Valor' : 'Qtd',
-                          ]}
-                          contentStyle={{
-                            background: 'hsl(var(--card))',
-                            border: '1px solid hsl(var(--border))',
-                            borderRadius: '8px',
-                          }}
-                        />
-                        <Bar
-                          dataKey="valor"
-                          fill="hsl(var(--destructive))"
-                          radius={[4, 4, 0, 0]}
-                          name="Valor"
-                        />
-                      </BarChart>
-                    </ResponsiveContainer>
-                  )}
-                </CardContent>
-              </Card>
-            </motion.div>
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <motion.div variants={itemVariants} className="lg:col-span-2">
+                <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-xl ring-1 ring-white/10 rounded-[2.5rem] h-[480px]">
+                  <CardHeader className="pb-2">
+                    <CardTitle className="text-lg font-display flex items-center gap-2">
+                      <BarChart3 className="h-5 w-5 text-primary" />
+                      Aging de Inadimplência
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="h-[400px]">
+                    {loadingAging ? (
+                      <div className="flex items-center justify-center h-full">
+                        <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
+                      </div>
+                    ) : (
+                      <ResponsiveContainer width="100%" height="100%">
+                        <BarChart data={agingData || []}>
+                          <XAxis
+                            dataKey="faixa"
+                            stroke="hsl(var(--muted-foreground))"
+                            fontSize={12}
+                          />
+                          <YAxis
+                            tickFormatter={(v) => `${(v / 1000).toFixed(0)}K`}
+                            stroke="hsl(var(--muted-foreground))"
+                            fontSize={12}
+                          />
+                          <Tooltip
+                            formatter={(v: number, name) => [
+                              formatCurrency(v),
+                              name === 'valor' ? 'Valor' : 'Qtd',
+                            ]}
+                            contentStyle={{
+                              background: 'hsl(var(--card))',
+                              border: '1px solid hsl(var(--border))',
+                              borderRadius: '8px',
+                            }}
+                          />
+                          <Bar
+                            dataKey="valor"
+                            fill="hsl(var(--destructive))"
+                            radius={[4, 4, 0, 0]}
+                            name="Valor"
+                          />
+                        </BarChart>
+                      </ResponsiveContainer>
+                    )}
+                  </CardContent>
+                </Card>
+              </motion.div>
 
-            <motion.div variants={itemVariants} className="space-y-6">
-              <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-xl ring-1 ring-white/10 rounded-[2.5rem] max-h-[480px]">
-                <CardHeader className="pb-2">
-                  <CardTitle className="text-lg font-display flex items-center gap-2">
-                    <AlertTriangle className="h-5 w-5 text-destructive" />
-                    Top Devedores
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-3 overflow-y-auto max-h-[400px]">
-                  {loadingDevedores ? (
-                    Array.from({ length: 5 }).map((_, i) => (
-                      <Skeleton key={i} className="h-16 w-full" />
-                    ))
-                  ) : topDevedores && topDevedores.length > 0 ? (
-                    topDevedores.map((devedor, index) => (
-                      <motion.div
-                        key={devedor.cliente_id || devedor.cliente_nome}
-                        initial={{ opacity: 0, x: -20 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: index * 0.08 }}
-                        onClick={() => setSelectedDevedor(devedor)}
-                        className={cn(
-                          'flex items-center justify-between p-3 rounded-xl border transition-all cursor-pointer',
-                          selectedDevedor?.cliente_id === devedor.cliente_id
-                            ? 'bg-primary/10 border-primary/30 ring-2 ring-primary/20'
-                            : 'bg-destructive/5 border-destructive/10 hover:bg-destructive/10'
-                        )}
-                      >
-                        <div className="flex items-center gap-3">
-                          <span className="h-8 w-8 rounded-full bg-destructive/20 text-destructive flex items-center justify-center text-sm font-bold">
-                            {index + 1}
-                          </span>
-                          <div>
-                            <p className="font-bold text-sm">{devedor.cliente_nome}</p>
-                            <p className="text-[10px] text-muted-foreground uppercase font-semibold">
-                              {devedor.dias_atraso} dias • {devedor.qtd_titulos} títulos
-                            </p>
+              <motion.div variants={itemVariants} className="space-y-6">
+                <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-xl ring-1 ring-white/10 rounded-[2.5rem] max-h-[480px]">
+                  <CardHeader className="pb-2">
+                    <CardTitle className="text-lg font-display flex items-center gap-2">
+                      <AlertTriangle className="h-5 w-5 text-destructive" />
+                      Top Devedores
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-3 overflow-y-auto max-h-[400px]">
+                    {loadingDevedores ? (
+                      Array.from({ length: 5 }).map((_, i) => (
+                        <Skeleton key={i} className="h-16 w-full" />
+                      ))
+                    ) : topDevedores && topDevedores.length > 0 ? (
+                      topDevedores.map((devedor, index) => (
+                        <motion.div
+                          key={devedor.cliente_id || devedor.cliente_nome}
+                          initial={{ opacity: 0, x: -20 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ delay: index * 0.08 }}
+                          onClick={() => setSelectedDevedor(devedor)}
+                          className={cn(
+                            'flex items-center justify-between p-3 rounded-xl border transition-all cursor-pointer',
+                            selectedDevedor?.cliente_id === devedor.cliente_id
+                              ? 'bg-primary/10 border-primary/30 ring-2 ring-primary/20'
+                              : 'bg-destructive/5 border-destructive/10 hover:bg-destructive/10'
+                          )}
+                        >
+                          <div className="flex items-center gap-3">
+                            <span className="h-8 w-8 rounded-full bg-destructive/20 text-destructive flex items-center justify-center text-sm font-bold">
+                              {index + 1}
+                            </span>
+                            <div>
+                              <p className="font-bold text-sm">{devedor.cliente_nome}</p>
+                              <p className="text-[10px] text-muted-foreground uppercase font-semibold">
+                                {devedor.dias_atraso} dias • {devedor.qtd_titulos} títulos
+                              </p>
+                            </div>
                           </div>
-                        </div>
-                        <div className="text-right">
-                          <p className="font-black text-destructive text-sm">
-                            {formatCurrency(devedor.valor_total)}
-                          </p>
-                          <Badge
-                            variant="outline"
-                            className={cn(
-                              'text-[10px] h-4 px-1',
-                              (devedor.score ?? 0) >= 700
-                                ? 'text-success border-success/20'
-                                : (devedor.score ?? 0) >= 500
-                                  ? 'text-warning border-warning/20'
-                                  : 'text-destructive border-destructive/20'
-                            )}
-                          >
-                            Score: {devedor.score}
-                          </Badge>
-                        </div>
-                      </motion.div>
-                    ))
-                  ) : (
-                    <div className="flex flex-col items-center justify-center h-[250px] text-muted-foreground">
-                      <CheckCircle2 className="h-12 w-12 mb-2 text-success" />
-                      <p>Nenhum devedor encontrado</p>
-                    </div>
+                          <div className="text-right">
+                            <p className="font-black text-destructive text-sm">
+                              {formatCurrency(devedor.valor_total)}
+                            </p>
+                            <Badge
+                              variant="outline"
+                              className={cn(
+                                'text-[10px] h-4 px-1',
+                                (devedor.score ?? 0) >= 700
+                                  ? 'text-success border-success/20'
+                                  : (devedor.score ?? 0) >= 500
+                                    ? 'text-warning border-warning/20'
+                                    : 'text-destructive border-destructive/20'
+                              )}
+                            >
+                              Score: {devedor.score}
+                            </Badge>
+                          </div>
+                        </motion.div>
+                      ))
+                    ) : (
+                      <div className="flex flex-col items-center justify-center h-[250px] text-muted-foreground">
+                        <CheckCircle2 className="h-12 w-12 mb-2 text-success" />
+                        <p>Nenhum devedor encontrado</p>
+                      </div>
+                    )}
+                  </CardContent>
+                </Card>
+
+                {selectedDevedor && (
+                  <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
+                    <CustomerDeepScore score={selectedDevedor.score || 0} />
+                  </motion.div>
+                )}
+              </motion.div>
+            </div>
+
+            <MetricasPorCanal />
+
+            <motion.div variants={itemVariants} className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <NegociacaoIA
+                contasVencidas={
+                  topDevedores?.map((d) => ({
+                    id: d.cliente_id || '',
+                    cliente_nome: d.cliente_nome,
+                    valor: d.valor_total,
+                    data_vencimento: new Date().toISOString(),
+                    diasAtraso: d.dias_atraso,
+                  })) || []
+                }
+              />
+              <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-xl ring-1 ring-white/10 rounded-[2.5rem]">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <FileText className="h-5 w-5 text-primary" />
+                    Acordos de Parcelamento
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <p className="text-sm text-muted-foreground">
+                    Crie acordos de parcelamento para clientes em atraso, com descontos e condições
+                    especiais.
+                  </p>
+                  <Button
+                    className="w-full gap-2 rounded-xl"
+                    disabled={!currentEmpresaId || !selectedDevedor}
+                    onClick={() => setAcordoDialogOpen(true)}
+                  >
+                    <Plus className="h-4 w-4" />
+                    Novo Acordo Proativo
+                  </Button>
+                  {!selectedDevedor && (
+                    <p className="text-xs text-muted-foreground text-center">
+                      Selecione um devedor na lista ao lado para criar um acordo.
+                    </p>
                   )}
                 </CardContent>
               </Card>
-
-              {selectedDevedor && (
-                <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-                  <CustomerDeepScore score={selectedDevedor.score || 0} />
-                </motion.div>
-              )}
             </motion.div>
-          </div>
-
-          <MetricasPorCanal />
-
-          <motion.div variants={itemVariants} className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <NegociacaoIA
-              contasVencidas={
-                topDevedores?.map((d) => ({
-                  id: d.cliente_id || '',
-                  cliente_nome: d.cliente_nome,
-                  valor: d.valor_total,
-                  data_vencimento: new Date().toISOString(),
-                  diasAtraso: d.dias_atraso,
-                })) || []
-              }
-            />
-            <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-xl ring-1 ring-white/10 rounded-[2.5rem]">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <FileText className="h-5 w-5 text-primary" />
-                  Acordos de Parcelamento
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <p className="text-sm text-muted-foreground">
-                  Crie acordos de parcelamento para clientes em atraso, com descontos e condições
-                  especiais.
-                </p>
-                <Button
-                  className="w-full gap-2 rounded-xl"
-                  disabled={!currentEmpresaId || !selectedDevedor}
-                  onClick={() => setAcordoDialogOpen(true)}
-                >
-                  <Plus className="h-4 w-4" />
-                  Novo Acordo Proativo
-                </Button>
-                {!selectedDevedor && (
-                  <p className="text-xs text-muted-foreground text-center">
-                    Selecione um devedor na lista ao lado para criar um acordo.
-                  </p>
-                )}
-              </CardContent>
-            </Card>
-          </motion.div>
+          </QueryBoundary>
         </TabsContent>
         {currentEmpresaId && (
           <AcordoParcelamentoDialog

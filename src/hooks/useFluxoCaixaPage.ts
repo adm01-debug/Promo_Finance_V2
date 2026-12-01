@@ -37,10 +37,16 @@ export function useFluxoCaixaPage() {
 
   const dias = periodoDias[periodo] || 30;
 
-  const { data: kpis, isLoading: loadingKpis, refetch: refetchKpis } = useFluxoCaixaKPIs();
+  const {
+    data: kpis,
+    isLoading: loadingKpis,
+    error: erroKpis,
+    refetch: refetchKpis,
+  } = useFluxoCaixaKPIs();
   const {
     data: fluxoProjetado,
     isLoading: loadingFluxo,
+    error: erroFluxo,
     refetch: refetchFluxo,
   } = useFluxoCaixaProjetado(dias);
 
@@ -157,6 +163,8 @@ export function useFluxoCaixaPage() {
     isLoading,
     loadingKpis,
     loadingFluxo,
+    // E-118: falha em qualquer das duas consultas (a tela não pode projetar com saldo 0).
+    error: erroKpis ?? erroFluxo ?? null,
 
     // Handlers
     handleDismissAlerta,
