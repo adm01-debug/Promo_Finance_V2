@@ -4,8 +4,7 @@
    classes de tema de index.css, sem depender da ordem de importação. */
 @media (prefers-contrast: more) {
   :root,
-  :root.dark,
-  :root.light {
+  :root.dark {
     /* Variáveis consumidas via hsl(var(--x)) (ver tailwind.config.ts) -
        precisam estar no formato "H S% L%", não hex. */
     --background: 0 0% 0%;
@@ -17,5 +16,32 @@
     --sidebar-border: 0 0% 100%;
     --muted-foreground: 0 0% 85%;
     --ring: 60 100% 50%;
+  }
+
+  /* Tema claro: paleta própria (fundo branco, texto preto). Reaproveitar a do
+     escuro deixava cinza 85% e borda branca sobre os cards brancos do .light
+     (~1.4:1 e 1:1). Por isso sobrescreve também as superfícies e seus
+     *-foreground - cobre todos os tokens do bloco acima. */
+  :root.light {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 0%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 0%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 0%;
+    --secondary: 0 0% 94%;
+    --secondary-foreground: 0 0% 0%;
+    --muted: 0 0% 94%;
+    --muted-foreground: 0 0% 20%;
+    --accent: 0 0% 90%;
+    --accent-foreground: 0 0% 0%;
+    --border: 0 0% 0%;
+    --input: 0 0% 0%;
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 0 0% 15%;
+    --sidebar-accent: 0 0% 90%;
+    --sidebar-accent-foreground: 0 0% 0%;
+    --sidebar-border: 0 0% 0%;
+    --ring: 240 100% 35%;
   }
 }

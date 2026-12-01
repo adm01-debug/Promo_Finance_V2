@@ -13,6 +13,18 @@ import { afterEach, describe, expect, it } from 'vitest';
 
 const cssPath = join(process.cwd(), 'src/styles/high-contrast.css');
 const root = postcss.parse(readFileSync(cssPath, 'utf8'));
+const indexCss = postcss.parse(readFileSync(join(process.cwd(), 'src/index.css'), 'utf8'));
+
+/** Regras de tema de topo de index.css (:root/.dark/.light) - só os tokens, sem
+ *  @tailwind/@layer que o jsdom não entende. Simula a cascata real: tema primeiro,
+ *  high-contrast.css por cima. */
+function regrasDeTema() {
+  const regras: string[] = [];
+  indexCss.each((n) => {
+    if (n.type === 'rule' && /^(:root|\.dark|\.light)/.test(n.selector)) regras.push(n.toString());
+  });
+  return regras.join('\n');
+}
 
 function blocoAltoContraste(): AtRule | undefined {
   let bloco: AtRule | undefined;
@@ -50,19 +62,25 @@ function contraste(a: string, b: string) {
   return (l1 + 0.05) / (l2 + 0.05);
 }
 
-let estilo: HTMLStyleElement | null = null;
+let estilos: HTMLStyleElement[] = [];
 afterEach(() => {
-  estilo?.remove();
-  estilo = null;
+  estilos.forEach((e) => e.remove());
+  estilos = [];
   document.documentElement.className = '';
 });
+
+function injetar(css: string) {
+  const el = document.createElement('style');
+  el.textContent = css;
+  document.head.appendChild(el);
+  estilos.push(el);
+}
 
 function forcarMediaQuery() {
   const bloco = blocoAltoContraste();
   if (!bloco) throw new Error('bloco prefers-contrast: more ausente');
-  estilo = document.createElement('style');
-  estilo.textContent = bloco.nodes?.map((n) => n.toString()).join('\n') ?? '';
-  document.head.appendChild(estilo);
+  injetar(regrasDeTema());
+  injetar(bloco.nodes?.map((n) => n.toString()).join('\n') ?? '');
 }
 
 function token(nome: string) {
@@ -98,18 +116,35 @@ describe('high-contrast.css (N-052)', () => {
     }
   );
 
-  it('os pares do shell atingem o contraste mínimo WCAG', () => {
-    forcarMediaQuery();
-    // 1.4.3 texto: 4.5:1
-    expect(contraste(token('--foreground'), token('--background'))).toBeGreaterThanOrEqual(4.5);
-    expect(contraste(token('--muted-foreground'), token('--background'))).toBeGreaterThanOrEqual(
-      4.5
-    );
-    // 1.4.11 não-texto (bordas e anel de foco): 3:1
-    expect(contraste(token('--border'), token('--background'))).toBeGreaterThanOrEqual(3);
-    expect(
-      contraste(token('--sidebar-border'), token('--sidebar-background'))
-    ).toBeGreaterThanOrEqual(3);
-    expect(contraste(token('--ring'), token('--background'))).toBeGreaterThanOrEqual(3);
-  });
+  it.each(['', 'dark', 'light'])(
+    'tema "%s": pares do shell e das superfícies atingem o contraste mínimo WCAG',
+    (tema) => {
+      document.documentElement.className = tema;
+      forcarMediaQuery();
+      const texto: Array<[string, string]> = [
+        ['--foreground', '--background'],
+        ['--muted-foreground', '--background'],
+        ['--card-foreground', '--card'],
+        ['--muted-foreground', '--card'],
+        ['--muted-foreground', '--muted'],
+        ['--popover-foreground', '--popover'],
+        ['--sidebar-foreground', '--sidebar-background'],
+      ];
+      // 1.4.3 texto: 4.5:1
+      for (const [fg, bg] of texto) {
+        expect(contraste(token(fg), token(bg)), `${fg} x ${bg}`).toBeGreaterThanOrEqual(4.5);
+      }
+      // 1.4.11 não-texto (bordas e anel de foco): 3:1
+      const naoTexto: Array<[string, string]> = [
+        ['--border', '--background'],
+        ['--border', '--card'],
+        ['--sidebar-border', '--sidebar-background'],
+        ['--ring', '--background'],
+        ['--ring', '--card'],
+      ];
+      for (const [fg, bg] of naoTexto) {
+        expect(contraste(token(fg), token(bg)), `${fg} x ${bg}`).toBeGreaterThanOrEqual(3);
+      }
+    }
+  );
 });
