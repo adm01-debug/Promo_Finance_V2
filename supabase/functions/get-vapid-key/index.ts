@@ -3,6 +3,7 @@ import { corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
 const log = createLogger('get-vapid-key');
 
 serve(
@@ -19,10 +20,7 @@ serve(
 
         if (!vapidPublicKey) {
           log.error('[get-vapid-key] VAPID_PUBLIC_KEY not configured');
-          return new Response(JSON.stringify({ error: 'VAPID key not configured' }), {
-            status: 500,
-            headers: { 'Content-Type': 'application/json', ...corsHeaders },
-          });
+          return problem(req, 'INTERNAL', 'VAPID key not configured');
         }
 
         log.info('[get-vapid-key] Returning VAPID public key');
@@ -37,10 +35,7 @@ serve(
           error_message: mensagemErro(errorMessage),
           context: contextoErro(errorMessage),
         });
-        return new Response(JSON.stringify({ error: errorMessage }), {
-          status: 500,
-          headers: { 'Content-Type': 'application/json', ...corsHeaders },
-        });
+        return problem(req, 'INTERNAL', errorMessage);
       }
     } finally {
       log.info('request', { duration_ms: Date.now() - _t0 });

@@ -29,6 +29,16 @@ import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { checkRateLimit, rateLimitResponse } from '../_shared/rate-limit.ts';
+import { problem, type CodigoErro } from '../_shared/http-errors.ts';
+
+const CODIGO_POR_STATUS: Record<number, CodigoErro> = {
+  400: 'VALIDATION_ERROR',
+  403: 'FORBIDDEN',
+  404: 'NOT_FOUND',
+  422: 'UNPROCESSABLE',
+  500: 'INTERNAL',
+  502: 'UPSTREAM_ERROR',
+};
 const log = createLogger('asaas-proxy');
 
 const ASAAS_BASE_URL = 'https://api.asaas.com/v3';
@@ -86,10 +96,7 @@ export const handler = async (req: Request) => {
     const authHeader = req.headers.get('Authorization');
 
     if (!authHeader) {
-      return new Response(JSON.stringify({ error: 'Não autorizado' }), {
-        status: 401,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return problem(req, 'UNAUTHORIZED', 'Não autorizado');
     }
 
     // Verificar autenticação
@@ -101,10 +108,7 @@ export const handler = async (req: Request) => {
       error: authError,
     } = await userClient.auth.getUser();
     if (authError || !user) {
-      return new Response(JSON.stringify({ error: 'Não autorizado' }), {
-        status: 401,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return problem(req, 'UNAUTHORIZED', 'Não autorizado');
     }
 
     // Verificar role
@@ -118,10 +122,7 @@ export const handler = async (req: Request) => {
       .maybeSingle();
 
     if (!roleData) {
-      return new Response(JSON.stringify({ error: 'Sem permissão para acessar ASAAS' }), {
-        status: 403,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return problem(req, 'FORBIDDEN', 'Sem permissão para acessar ASAAS');
     }
 
     // Step 36 — Rate limit uniforme: 30 req/min por IP (mesmo padrão de categorizar-despesa)
@@ -175,11 +176,17 @@ export const handler = async (req: Request) => {
       new Response(JSON.stringify(result), {
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
+    // E-157: envelope canônico. O 400 de entrada vira 422 (VALIDATION_ERROR);
+    // os demais status seguem o código equivalente de `_shared/http-errors.ts`.
     const err = (msg: string, status = 400) =>
-      new Response(JSON.stringify({ error: msg }), {
-        status,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      problem(
+        req,
+        CODIGO_POR_STATUS[status] ?? 'INTERNAL',
+        msg,
+        undefined,
+        undefined,
+        CODIGO_POR_STATUS[status] ? undefined : status
+      );
     const checkErrors = (result: any) => {
       if (result.errors) {
         log.error(`Erro ASAAS ${action}:`, {
@@ -728,15 +735,57 @@ export const handler = async (req: Request) => {
         const vinculoErrPix = await exigirEmpresaDoRecurso(data.empresa_id);
         if (vinculoErrPix) return vinculoErrPix;
 
-        const { data: existing } = await supabase
-          .from('asaas_transfers')
-          .select('*')
-          .eq('idempotency_key', data.idempotency_key)
-          .eq('empresa_id', data.empresa_id)
-          .maybeSingle();
+        // A chave de idempotência é RESERVADA no banco ANTES de o PIX ir ao
+        // provedor. O árbitro da concorrência é o índice único
+        // `idx_asaas_transfers_idempotency (empresa_id, idempotency_key)`
+        // (migration 20261201131000): duas requisições com a mesma chave
+        // produzem UMA reserva, e quem perde a disputa devolve a linha
+        // existente sem chamar o Asaas. O read-then-write anterior (SELECT,
+        // chamada ao provedor, INSERT) deixava a janela aberta: duplo clique,
+        // retry de rede ou reprocessamento de fila transferia duas vezes.
+        const linhaReserva = {
+          empresa_id: data.empresa_id,
+          valor: data.valor,
+          chave_pix: data.chave_pix,
+          tipo_chave: data.tipo_chave || 'CPF',
+          descricao: data.descricao || null,
+          status: 'PENDING',
+          idempotency_key: data.idempotency_key,
+          user_id: user.id,
+        };
 
-        if (existing) {
-          return ok(existing);
+        const { data: reservadas, error: erroReserva } = await supabase
+          .from('asaas_transfers')
+          .upsert(linhaReserva, {
+            onConflict: 'empresa_id,idempotency_key',
+            ignoreDuplicates: true,
+          })
+          .select('*');
+
+        if (erroReserva) {
+          log.error('Erro ao reservar idempotency_key de PIX:', {
+            error_message: mensagemErro(erroReserva),
+            context: contextoErro(erroReserva),
+          });
+          return err('Não foi possível registrar a transferência', 500);
+        }
+
+        const reserva = reservadas?.[0] ?? null;
+
+        if (!reserva) {
+          // A chave já era de outra requisição: devolve a linha dela e NÃO
+          // chama o provedor.
+          const { data: existing } = await supabase
+            .from('asaas_transfers')
+            .select('*')
+            .eq('idempotency_key', data.idempotency_key)
+            .eq('empresa_id', data.empresa_id)
+            .maybeSingle();
+
+          if (existing) {
+            return ok(existing);
+          }
+          return err('Transferência com esta idempotency_key está em processamento', 409);
         }
 
         const transferPayload: any = {
@@ -752,20 +801,31 @@ export const handler = async (req: Request) => {
         });
 
         const errTransf = checkErrors(result);
-        if (errTransf) return errTransf;
+        if (errTransf) {
+          // A reserva NÃO é apagada: é o registro da tentativa recusada.
+          // Apagá-la deixaria um retry imediato mover dinheiro de novo.
+          await supabase
+            .from('asaas_transfers')
+            .update({
+              status: 'FAILED',
+              metadata: {
+                ...(reserva.metadata ?? {}),
+                falha_em: new Date().toISOString(),
+                erro_provedor: result?.errors ?? null,
+              },
+            })
+            .eq('id', reserva.id);
+          return errTransf;
+        }
 
         if (result.id) {
-          const { error: dbError } = await supabase.from('asaas_transfers').insert({
-            asaas_id: result.id,
-            empresa_id: data.empresa_id,
-            valor: data.valor,
-            chave_pix: data.chave_pix,
-            tipo_chave: data.tipo_chave || 'CPF',
-            descricao: data.descricao || null,
-            status: result.status || 'PENDING',
-            idempotency_key: data.idempotency_key,
-            user_id: user.id,
-          });
+          const { error: dbError } = await supabase
+            .from('asaas_transfers')
+            .update({
+              asaas_id: result.id,
+              status: result.status || 'PENDING',
+            })
+            .eq('id', reserva.id);
           if (dbError)
             log.error('Erro DB asaas_transfers:', {
               error_message: mensagemErro(dbError),
@@ -1414,10 +1474,7 @@ export const handler = async (req: Request) => {
       error_message: mensagemErro(error),
       context: contextoErro(error),
     });
-    return new Response(JSON.stringify({ error: error.message }), {
-      status: 500,
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-    });
+    return problem(req, 'INTERNAL', error.message);
   }
 };
 

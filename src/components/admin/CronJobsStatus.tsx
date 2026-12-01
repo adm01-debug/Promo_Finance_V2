@@ -152,7 +152,8 @@ export function CronJobsStatus() {
 
             {(!history || history.length === 0) && (
               <p className="text-sm text-muted-foreground">
-                Nenhuma execução registrada ainda. O job roda diariamente às 06:15.
+                Nenhuma execução registrada ainda. O job roda diariamente às 06:15 UTC (03:15 de
+                Brasília).
               </p>
             )}
           </>

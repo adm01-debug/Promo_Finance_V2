@@ -1,0 +1,55 @@
+/**
+ * N-051 - o item da rota ativa recebe destaque visível (fundo + barra à
+ * esquerda), não só a cor do ícone; os demais itens ficam sem destaque.
+ */
+import { describe, expect, it, vi } from 'vitest';
+import { render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
+
+vi.mock('@/hooks/useAprovacoesPendentesCount', () => ({
+  useAprovacoesPendentesCount: () => ({ count: 0 }),
+}));
+vi.mock('@/hooks/useAlertas', () => ({ useAlertasNaoLidos: () => ({ data: 0 }) }));
+vi.mock('@/hooks/useAlertasTributariosCount', () => ({
+  useAlertasTributariosCount: () => ({ data: 0 }),
+}));
+vi.mock('@/hooks/useWhatsAppUnreadCount', () => ({
+  useWhatsAppUnreadCount: () => ({ data: 0 }),
+}));
+vi.mock('@/hooks/useRealtimeAlertas', () => ({ useRealtimeAlertas: () => undefined }));
+vi.mock('@/hooks/useRealtimeAnomalias', () => ({ useRealtimeAnomalias: () => undefined }));
+vi.mock('@/hooks/useAuth', () => ({
+  useAuth: () => ({ user: { id: 'u1' }, hasRole: () => true }),
+}));
+vi.mock('react-i18next', () => ({
+  useTranslation: () => ({ t: (_k: string, fallback: string) => fallback }),
+}));
+
+import { SidebarNavGroups } from './SidebarNavGroups';
+
+function renderEm(rota: string) {
+  return render(
+    <MemoryRouter initialEntries={[rota]}>
+      <SidebarNavGroups collapsed={false} />
+    </MemoryRouter>
+  );
+}
+
+describe('SidebarNavGroups - destaque do item ativo (N-051)', () => {
+  it('aplica fundo e barra à esquerda no item da rota ativa', () => {
+    renderEm('/contas-pagar');
+    const ativo = screen.getByRole('link', { name: /Contas a Pagar/ });
+    expect(ativo).toHaveAttribute('aria-current', 'page');
+    expect(ativo).toHaveClass('bg-accent', 'text-accent-foreground', 'border-primary');
+    expect(ativo).not.toHaveClass('text-muted-foreground');
+  });
+
+  it('item inativo do mesmo grupo não recebe o destaque', () => {
+    renderEm('/contas-pagar');
+    const inativo = screen.getByRole('link', { name: /Contas a Receber/ });
+    expect(inativo).not.toHaveAttribute('aria-current');
+    expect(inativo).toHaveClass('text-muted-foreground', 'border-transparent');
+    expect(inativo).not.toHaveClass('bg-accent');
+    expect(inativo).not.toHaveClass('border-primary');
+  });
+});

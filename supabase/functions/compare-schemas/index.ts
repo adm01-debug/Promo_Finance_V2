@@ -2,6 +2,7 @@ import { corsHeadersComSegredoPara, exigirPapel } from '../_shared/auth-guard.ts
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
 const log = createLogger('compare-schemas');
 
 /** Auditoria administrativa: exige admin e obtém toda credencial do ambiente. */
@@ -12,10 +13,15 @@ Deno.serve(
       if (req.method === 'OPTIONS')
         return new Response('ok', { headers: corsHeadersComSegredoPara(req) });
       if (req.method !== 'POST')
-        return new Response(JSON.stringify({ error: 'method_not_allowed' }), {
-          status: 405,
-          headers: { ...corsHeadersComSegredoPara(req), 'Content-Type': 'application/json' },
-        });
+        return problem(
+          req,
+          'METHOD_NOT_ALLOWED',
+          'method_not_allowed',
+          undefined,
+          undefined,
+          undefined,
+          { ...corsHeadersComSegredoPara(req), 'Content-Type': 'application/json' }
+        );
 
       const auth = await exigirPapel(req, ['admin']);
       if (!auth.ok) return auth.resposta;
@@ -24,10 +30,15 @@ Deno.serve(
       const externalUrl = Deno.env.get('SCHEMA_COMPARE_EXTERNAL_URL')?.replace(/\/$/, '');
       const externalKey = Deno.env.get('SCHEMA_COMPARE_EXTERNAL_SERVICE_ROLE_KEY');
       if (!localDbUrl || !externalUrl || !externalKey) {
-        return new Response(JSON.stringify({ error: 'comparacao_externa_nao_configurada' }), {
-          status: 503,
-          headers: { ...corsHeadersComSegredoPara(req), 'Content-Type': 'application/json' },
-        });
+        return problem(
+          req,
+          'SECRET_MISSING',
+          'comparacao_externa_nao_configurada',
+          undefined,
+          undefined,
+          undefined,
+          { ...corsHeadersComSegredoPara(req), 'Content-Type': 'application/json' }
+        );
       }
 
       try {
@@ -109,9 +120,9 @@ Deno.serve(
           error_message: mensagemErro(error),
           context: contextoErro(error),
         });
-        return new Response(JSON.stringify({ error: 'falha_na_comparacao' }), {
-          status: 500,
-          headers: { ...corsHeadersComSegredoPara(req), 'Content-Type': 'application/json' },
+        return problem(req, 'INTERNAL', 'falha_na_comparacao', undefined, undefined, undefined, {
+          ...corsHeadersComSegredoPara(req),
+          'Content-Type': 'application/json',
         });
       }
     } finally {

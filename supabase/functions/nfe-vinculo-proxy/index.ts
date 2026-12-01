@@ -73,7 +73,7 @@ export function createHandler(deps: HandlerDeps) {
         {
           code: VALIDATION_ERROR_CODE,
           message: 'Payload inválido',
-          fields: normalizeValidationFields(parsed.details ?? parsed.error),
+          fields: normalizeValidationFields(parsed.details),
         },
         { reason: 'schema_violation' }
       );
@@ -158,6 +158,6 @@ function defaultDeps(): HandlerDeps {
   };
 }
 
-if (!Deno.env.get('DENO_TESTING')) {
+if (import.meta.main) {
   Deno.serve(withEdgeObservability('nfe-vinculo-proxy', createHandler(defaultDeps())));
 }

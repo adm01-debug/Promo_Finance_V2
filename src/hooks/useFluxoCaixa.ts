@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { addDays, format } from 'date-fns';
 import { useAuth } from '@/hooks/useAuth';
+import { exigirEmpresa } from '@/lib/escopoEmpresa';
 import {
   ProjecaoDiaria,
   ProjecaoCenario,
@@ -26,7 +27,9 @@ export function useFluxoCaixaKPIs() {
 
   return useQuery({
     queryKey: ['fluxo-caixa-kpis', currentEmpresaId],
+    enabled: !!currentEmpresaId,
     queryFn: async (): Promise<FluxoKPIs> => {
+      const empresaId = exigirEmpresa(currentEmpresaId);
       // Janela da previsão: o cartão se chama "30 dias" e somava TODO o
       // pendente, inclusive vencimento de anos à frente. As linhas de
       // useFluxoCaixaProjetado já usavam .gte/.lte('data_vencimento'), então a
@@ -41,7 +44,7 @@ export function useFluxoCaixaKPIs() {
 
       // Buscar saldo total das contas bancárias
       let qContas = supabase.from('contas_bancarias').select('saldo_atual').eq('ativo', true);
-      if (currentEmpresaId) qContas = qContas.eq('empresa_id', currentEmpresaId);
+      qContas = qContas.eq('empresa_id', empresaId);
       const { data: contas, error: errorContas } = await qContas;
 
       if (errorContas) throw errorContas;
@@ -53,7 +56,7 @@ export function useFluxoCaixaKPIs() {
         .from('contas_receber')
         .select('valor, valor_recebido, data_vencimento')
         .in('status', ['pendente', 'vencido', 'parcial']);
-      if (currentEmpresaId) qReceber = qReceber.eq('empresa_id', currentEmpresaId);
+      qReceber = qReceber.eq('empresa_id', empresaId);
       const { data: receber, error: errorReceber } = await qReceber;
 
       if (errorReceber) throw errorReceber;
@@ -70,7 +73,7 @@ export function useFluxoCaixaKPIs() {
         .from('contas_pagar')
         .select('valor, valor_pago, data_vencimento')
         .in('status', ['pendente', 'vencido', 'parcial']);
-      if (currentEmpresaId) qPagar = qPagar.eq('empresa_id', currentEmpresaId);
+      qPagar = qPagar.eq('empresa_id', empresaId);
       const { data: pagar, error: errorPagar } = await qPagar;
 
       if (errorPagar) throw errorPagar;
@@ -102,7 +105,9 @@ export function useFluxoCaixaProjetado(dias: number = 30) {
 
   return useQuery({
     queryKey: ['fluxo-caixa-projetado', dias, currentEmpresaId],
+    enabled: !!currentEmpresaId,
     queryFn: async (): Promise<ProjecaoDiaria[]> => {
+      const empresaId = exigirEmpresa(currentEmpresaId);
       const hoje = new Date();
       const dataFim = addDays(hoje, dias);
       const hojeStr = format(hoje, 'yyyy-MM-dd');
@@ -110,7 +115,7 @@ export function useFluxoCaixaProjetado(dias: number = 30) {
 
       // Buscar saldo inicial das contas bancárias
       let qContas = supabase.from('contas_bancarias').select('saldo_atual').eq('ativo', true);
-      if (currentEmpresaId) qContas = qContas.eq('empresa_id', currentEmpresaId);
+      qContas = qContas.eq('empresa_id', empresaId);
       const { data: contas, error: errorContas } = await qContas;
 
       if (errorContas) throw errorContas;
@@ -124,7 +129,7 @@ export function useFluxoCaixaProjetado(dias: number = 30) {
         .gte('data_vencimento', hojeStr)
         .lte('data_vencimento', dataFimStr)
         .in('status', ['pendente', 'vencido', 'parcial']);
-      if (currentEmpresaId) qReceber = qReceber.eq('empresa_id', currentEmpresaId);
+      qReceber = qReceber.eq('empresa_id', empresaId);
       const { data: receber, error: errorReceber } = await qReceber;
 
       if (errorReceber) throw errorReceber;
@@ -136,7 +141,7 @@ export function useFluxoCaixaProjetado(dias: number = 30) {
         .gte('data_vencimento', hojeStr)
         .lte('data_vencimento', dataFimStr)
         .in('status', ['pendente', 'vencido', 'parcial']);
-      if (currentEmpresaId) qPagar = qPagar.eq('empresa_id', currentEmpresaId);
+      qPagar = qPagar.eq('empresa_id', empresaId);
       const { data: pagar, error: errorPagar } = await qPagar;
 
       if (errorPagar) throw errorPagar;

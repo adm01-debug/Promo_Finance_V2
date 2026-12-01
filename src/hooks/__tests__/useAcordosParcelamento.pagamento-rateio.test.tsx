@@ -98,6 +98,42 @@ describe('registrarPagamento — rateio em contas_receber', () => {
     expect(recebidos).toEqual([500, 300]);
   });
 
+  it('soma valor_recebido em centavos, sem resíduo de ponto flutuante (E-018)', async () => {
+    // 0,1 já recebido + cota de 0,2 somados em float gravavam 0,30000000000000004.
+    const { result, escritas } = await montaHook({
+      acordos_parcelamento: [
+        { data: [], error: null },
+        {
+          data: [{ id: 'ac-1', contas_receber_ids: ['cr-1'], valor_total_acordo: 0.2 }],
+          error: null,
+        },
+      ],
+      parcelas_acordo: filaParcelas({
+        data: [{ status: 'pago' }],
+        error: null,
+      }),
+      contas_receber: [
+        {
+          data: [{ id: 'cr-1', valor: 0.3, valor_recebido: 0.1, status: 'em_acordo' }],
+          error: null,
+        },
+        { data: [{ id: 'cr-ok' }], error: null },
+      ],
+    });
+
+    act(() => result.current.registrarPagamento(PAGAMENTO));
+
+    await waitFor(() =>
+      expect(escritas.some((e) => e.tabela === 'contas_receber' && e.metodo === 'update')).toBe(
+        true
+      )
+    );
+
+    const updates = escritas.filter((e) => e.tabela === 'contas_receber' && e.metodo === 'update');
+    const recebidos = updates.map((e) => (e.payload as { valor_recebido?: number }).valor_recebido);
+    expect(recebidos).toEqual([0.3]);
+  });
+
   it('aborta a quitação quando uma conta contratada não volta do select', async () => {
     // Regressão: conta ausente (exclusão física ou RLS) tinha a cota
     // redistribuída às demais, inflando valor_recebido. Agora aborta e o

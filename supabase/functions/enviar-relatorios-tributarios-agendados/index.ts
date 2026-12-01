@@ -9,6 +9,7 @@ import { exigirChamadaInterna } from '../_shared/auth-guard.ts';
 import { getRequestId, correlationHeaders } from '../_shared/correlation.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
 
 interface Agendamento {
   id: string;
@@ -215,10 +216,7 @@ Deno.serve(
         error_message: msg,
       });
       await logger.flush();
-      return new Response(JSON.stringify({ error: msg }), {
-        status: 500,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return problem(req, 'INTERNAL', msg);
     }
   })
 );

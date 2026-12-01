@@ -3,6 +3,7 @@
 
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { exigirEmpresa, idsDoEscopo } from '@/lib/escopoEmpresa';
 import { toast } from 'sonner';
 import { todayISOLocal } from '@/lib/formatters';
 
@@ -76,8 +77,10 @@ export interface CreateCreditoInput {
   observacoes?: string;
 }
 
-export function useCreditosTributarios(empresaId?: string) {
+export function useCreditosTributarios(empresaIdParam?: string) {
   const queryClient = useQueryClient();
+  // E-051: sentinelas ('all'/'todas'/'default') e vazio não consultam.
+  const empresaId = idsDoEscopo(empresaIdParam)[0];
 
   // Buscar créditos
   const {
@@ -86,15 +89,14 @@ export function useCreditosTributarios(empresaId?: string) {
     error,
   } = useQuery({
     queryKey: ['creditos_tributarios', empresaId],
+    enabled: !!empresaId,
     queryFn: async () => {
       let query = supabase
         .from('creditos_tributarios')
         .select('*')
         .order('data_origem', { ascending: false });
 
-      if (empresaId && empresaId !== 'all' && empresaId !== 'todas' && empresaId !== 'default') {
-        query = query.eq('empresa_id', empresaId);
-      }
+      query = query.eq('empresa_id', exigirEmpresa(empresaId));
 
       const { data, error } = await query;
       if (error) throw error;
@@ -105,6 +107,7 @@ export function useCreditosTributarios(empresaId?: string) {
   // Resumo de créditos
   const { data: resumoCreditos } = useQuery({
     queryKey: ['creditos_tributarios_resumo', empresaId],
+    enabled: !!empresaId,
     queryFn: async () => {
       let query = supabase
         .from('creditos_tributarios')
@@ -112,9 +115,7 @@ export function useCreditosTributarios(empresaId?: string) {
           'tipo_tributo, status, valor_credito, valor_utilizado, saldo_disponivel, origem, efeito_tributario'
         );
 
-      if (empresaId && empresaId !== 'all' && empresaId !== 'todas' && empresaId !== 'default') {
-        query = query.eq('empresa_id', empresaId);
-      }
+      query = query.eq('empresa_id', exigirEmpresa(empresaId));
 
       const { data, error } = await query;
       if (error) throw error;

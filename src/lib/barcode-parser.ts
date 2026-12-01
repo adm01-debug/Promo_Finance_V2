@@ -94,17 +94,27 @@ function calculaModulo11(bloco: string): number {
 function fatorParaData(fator: number): Date | null {
   if (fator === 0) return null;
 
-  const dataBase = new Date(2000, 6, 3); // 03/07/2000
-  const diasDesdeBase = fator - 1000;
+  const dataBase = new Date(2000, 6, 3); // 03/07/2000, fator 1000
+  // FEBRABAN: fator é campo de 4 dígitos (1000-9999); zerou de volta para 1000
+  // em 22/02/2025. Ciclo completo: 9999-1000+1 = 9000 dias.
+  const CICLO_DIAS = 9000;
 
-  const dataVencimento = new Date(dataBase);
-  dataVencimento.setDate(dataVencimento.getDate() + diasDesdeBase);
-
-  // Validação básica - se a data for muito antiga ou futura demais
   const hoje = new Date();
   const anoMinimo = hoje.getFullYear() - 10;
   const anoMaximo = hoje.getFullYear() + 5;
 
+  let diasDesdeBase = fator - 1000;
+  let dataVencimento = new Date(dataBase);
+  dataVencimento.setDate(dataVencimento.getDate() + diasDesdeBase);
+
+  if (dataVencimento.getFullYear() < anoMinimo) {
+    // Fator já reiniciou o ciclo (pós 22/02/2025): soma um ciclo completo.
+    diasDesdeBase += CICLO_DIAS;
+    dataVencimento = new Date(dataBase);
+    dataVencimento.setDate(dataVencimento.getDate() + diasDesdeBase);
+  }
+
+  // Validação básica - se a data for muito antiga ou futura demais
   if (dataVencimento.getFullYear() < anoMinimo || dataVencimento.getFullYear() > anoMaximo) {
     return null;
   }

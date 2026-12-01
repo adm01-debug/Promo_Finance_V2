@@ -38,6 +38,15 @@ describe('Barcode Parser', () => {
       expect(r.banco).toContain('Bradesco');
     });
 
+    it('fator de vencimento reiniciado (pós 22/02/2025) não perde a data', () => {
+      // fator 1005: sem ajuste de ciclo cairia em 2000 (muito antigo) e
+      // dataVencimento seria descartada como null.
+      const codigo = '00190' + '1005' + '0000000000' + '0'.repeat(25);
+      const r = parseBoleto(codigo);
+      expect(r.dataVencimento).toBeTruthy();
+      expect(r.dataVencimento?.getFullYear()).toBeGreaterThanOrEqual(2025);
+    });
+
     it('banco desconhecido mostra fallback', () => {
       const codigo = '99990000000000000000000000000000000000000000';
       const r = parseBoleto(codigo);

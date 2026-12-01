@@ -6,6 +6,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { format, differenceInDays, parseISO } from 'date-fns';
+import { idsDoEscopo, type EscopoEmpresas } from '@/lib/escopoEmpresa';
 
 export type TipoAlerta =
   | 'vencimento_apuracao'
@@ -68,9 +69,16 @@ export const ALERTA_CONFIG: Record<
   saldo_negativo: { icone: 'TrendingDown', cor: 'red', label: 'Saldo Negativo' },
 };
 
-export function useAlertasTributarios(empresaId?: string) {
+/**
+ * `empresaId`: uma empresa, ou a lista de empresas da visão "Todas"
+ * (DashboardReformaTributaria). Sem empresa, nenhuma requisição (E-051).
+ */
+export function useAlertasTributarios(empresaId?: EscopoEmpresas) {
   const queryClient = useQueryClient();
   const [alertasRealtime, setAlertasRealtime] = useState<AlertaTributario[]>([]);
+  const ids = idsDoEscopo(empresaId);
+  // Chave estável do escopo: o canal realtime é refeito quando o escopo muda.
+  const idsKey = ids.join(',');
 
   // Buscar alertas do banco
   const {
@@ -78,11 +86,15 @@ export function useAlertasTributarios(empresaId?: string) {
     isLoading,
     refetch,
   } = useQuery({
-    queryKey: ['alertas-tributarios', empresaId],
+    queryKey: ['alertas-tributarios', ids],
+    enabled: ids.length > 0,
     queryFn: async () => {
-      let q = supabase.from('alertas_tributarios').select('*').eq('resolvido', false);
-      if (empresaId) q = q.eq('empresa_id', empresaId);
-      const { data, error } = await q
+      if (ids.length === 0) throw new Error('Empresa não selecionada');
+      const { data, error } = await supabase
+        .from('alertas_tributarios')
+        .select('*')
+        .eq('resolvido', false)
+        .in('empresa_id', ids)
         .order('prioridade', { ascending: false })
         .order('data_vencimento', { ascending: true });
 
@@ -91,8 +103,11 @@ export function useAlertasTributarios(empresaId?: string) {
     },
   });
 
-  // Configurar listener realtime
+  // Configurar listener realtime. Sem escopo, nenhum canal (E-051); com
+  // escopo, eventos de empresa fora dele são ignorados (sem toast nem lista).
   useEffect(() => {
+    if (!idsKey) return;
+    const escopo = new Set(idsKey.split(','));
     const channel = supabase
       .channel(`alertas-tributarios-realtime-${Math.random().toString(36).slice(2, 8)}`)
       .on(
@@ -104,6 +119,7 @@ export function useAlertasTributarios(empresaId?: string) {
         },
         (payload) => {
           const novoAlerta = payload.new as AlertaTributario;
+          if (!novoAlerta.empresa_id || !escopo.has(novoAlerta.empresa_id)) return;
 
           // Notificar usuário
           toast[novoAlerta.prioridade === 'critica' ? 'error' : 'warning'](novoAlerta.titulo, {
@@ -140,7 +156,7 @@ export function useAlertasTributarios(empresaId?: string) {
     return () => {
       supabase.removeChannel(channel);
     };
-  }, [queryClient]);
+  }, [queryClient, idsKey]);
 
   // Criar alerta
   const criarAlerta = useMutation({
@@ -324,10 +340,15 @@ export function useAlertasTributarios(empresaId?: string) {
     .sort((a, b) => new Date(a.data_vencimento!).getTime() - new Date(b.data_vencimento!).getTime())
     .slice(0, 5);
 
+  // Alertas realtime de um escopo anterior não entram no escopo atual.
+  const realtimeNoEscopo = alertasRealtime.filter(
+    (r) => !!r.empresa_id && ids.includes(r.empresa_id)
+  );
+
   return {
     alertas: [
-      ...alertasRealtime,
-      ...alertas.filter((a) => !alertasRealtime.find((r) => r.id === a.id)),
+      ...realtimeNoEscopo,
+      ...alertas.filter((a) => !realtimeNoEscopo.find((r) => r.id === a.id)),
     ],
     isLoading,
     naoLidos,

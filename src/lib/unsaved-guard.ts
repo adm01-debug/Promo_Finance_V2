@@ -25,10 +25,17 @@ export function artificialHistoryState(marker: string): Record<string, unknown> 
   return base;
 }
 
+/** Textos do diálogo de confirmação; o que faltar usa o texto padrão de saída. */
+export interface UnsavedGuardTexto {
+  titulo?: string;
+  descricao?: string;
+  confirmar?: string;
+}
+
 export interface UnsavedGuardHandlers {
   isDirty: () => boolean;
   /** Exibe confirmação; chama `proceed` se o usuário aceitar sair. */
-  requestLeave: (proceed: () => void) => void;
+  requestLeave: (proceed: () => void, texto?: UnsavedGuardTexto) => void;
 }
 
 let handlers: UnsavedGuardHandlers | null = null;
@@ -46,12 +53,26 @@ export function hasUnsavedChanges(): boolean {
  * Executa `proceed` imediatamente se não houver alterações não salvas;
  * caso contrário delega a confirmação ao provider.
  */
-export function navigateWithUnsavedGuard(proceed: () => void): void {
+export function navigateWithUnsavedGuard(proceed: () => void, texto?: UnsavedGuardTexto): void {
   if (!handlers || !handlers.isDirty()) {
     proceed();
     return;
   }
-  handlers.requestLeave(proceed);
+  handlers.requestLeave(proceed, texto);
+}
+
+/**
+ * Texto da guarda para troca de empresa: a tela continua montada, então o
+ * risco não é só perder o que foi digitado — é gravar na empresa errada.
+ */
+export function textoTrocaEmpresa(empresaAtual?: string | null): UnsavedGuardTexto {
+  return {
+    titulo: 'Trocar de empresa com alterações não salvas?',
+    descricao: `Você tem alterações não salvas nesta tela${
+      empresaAtual ? ` (empresa ${empresaAtual})` : ''
+    }. Ao trocar de empresa elas deixam de valer e podem acabar gravadas na empresa errada. Salve antes de trocar.`,
+    confirmar: 'Trocar mesmo assim',
+  };
 }
 
 /**
