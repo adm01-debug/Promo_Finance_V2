@@ -31,6 +31,37 @@ function segredosIguais(a: string | null | undefined, b: string | null | undefin
   return diff === 0;
 }
 
+const CHAVES_PROIBIDAS = new Set(['__proto__', 'prototype', 'constructor']);
+
+/**
+ * E-170: eventos nativos do Bitrix24 chegam como
+ * `application/x-www-form-urlencoded` (`event=...&data[FIELDS][ID]=1&
+ * auth[application_token]=...`). Converte as chaves com colchetes em objeto
+ * aninhado — o mesmo formato do JSON, que segue aceito.
+ */
+export function parseFormBitrix(rawBody: string): Record<string, unknown> {
+  const raiz: Record<string, unknown> = {};
+  for (const [chave, valor] of new URLSearchParams(rawBody)) {
+    const partes = chave.replace(/\]/g, '').split('[');
+    if (partes.some((p) => CHAVES_PROIBIDAS.has(p) || p === '')) continue;
+    let atual = raiz;
+    for (const parte of partes.slice(0, -1)) {
+      const prox = atual[parte];
+      if (typeof prox !== 'object' || prox === null) atual[parte] = {};
+      atual = atual[parte] as Record<string, unknown>;
+    }
+    atual[partes[partes.length - 1]] = valor;
+  }
+  return raiz;
+}
+
+/** JSON por padrão; form-urlencoded quando o Content-Type diz. */
+export function parseCorpoBitrix(rawBody: string, req: Request): Record<string, unknown> {
+  const tipo = req.headers.get('content-type')?.toLowerCase() ?? '';
+  if (tipo.includes('application/x-www-form-urlencoded')) return parseFormBitrix(rawBody);
+  return JSON.parse(rawBody) as Record<string, unknown>;
+}
+
 async function sha256(value: string): Promise<string> {
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
   return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('');
@@ -80,7 +111,7 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
           data?: { auth?: { application_token?: string } };
         };
         try {
-          bruto = JSON.parse(rawBody);
+          bruto = parseCorpoBitrix(rawBody, req) as typeof bruto;
         } catch {
           return respostaJsonMalformado(corsHeaders);
         }
@@ -95,6 +126,7 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
       },
       // 120 req/min por IP (defesa em profundidade apos autenticacao).
       rateLimit: rateLimitPorIp(supabase, { req, endpoint: 'bitrix24-webhook', corsHeaders }),
+      parse: parseCorpoBitrix,
       validate: (payload) => {
         const bruto = payload as Record<string, unknown> | null;
         log.info('[bitrix24-webhook] Event received:', {
