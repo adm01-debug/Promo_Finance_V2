@@ -19,7 +19,7 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 | 001 | Inventário executável de `empresa_id` | 1 | não | aberta | — | — | — |
 | 002 | Piloto do predicado em `movimentacoes` | 1 | sim | aberta | — | — | — |
 | 003 | `clientes`: fechar insert sem empresa | 1 | sim | em PR | `claude/fix-clientes-insert-exige-empresa-261201-1500` / [#660](https://github.com/adm01-debug/Promo_Finance_V2/pull/660) | — | ver bloco `003` |
-| 004 | `clientes`: trocar as `tenant_*` | 1 | sim | aberta | — | — | — |
+| 004 | `clientes`: trocar as `tenant_*` | 1 | sim | em PR | `claude/fix-clientes-tenant-predicado-261201-1510` / [#659](https://github.com/adm01-debug/Promo_Finance_V2/pull/659) | — | ver bloco `004` |
 | 005 | `clientes`: aposentar `owner_*` | 1 | sim | aberta | — | — | — |
 | 006 | `fornecedores`: backfill de `empresa_id` | 1 | sim | aberta | — | — | — |
 | 007 | `fornecedores`: predicado por empresa | 1 | sim | aberta | — | — | — |
@@ -506,6 +506,28 @@ Com `empresa_acessivel(NULL) = false` (medido), nenhum dos dois caminhos aceita 
 **Não executado**: o INSERT de verdade como `authenticated`. O `exec_sql` do MCP é `SECURITY DEFINER` e recusa `SET LOCAL ROLE` (`42501: cannot set parameter "role" within security-definer function`), então não há como impersonar o papel por esse caminho. A prova acima é a avaliação dos predicados com as claims do usuário — é o que o motor de RLS avalia —, não o INSERT barrado pelo motor.
 
 **Dependência declarada e não cumprida**: a etapa 003 depende da 002 (piloto do predicado em `movimentacoes`), que não foi executada — `movimentacoes` está fora do que o dono pediu. O propósito da 002 (provar o predicado antes de adotá-lo) foi cumprido por medição direta: corpo de `empresa_acessivel` lido em `pg_proc` (começa com `_empresa_id IS NOT NULL AND EXISTS (...)`), `empresa_acessivel(NULL)=false` e `empresa_acessivel(empresa)=true` para membro ativo. `empresa_membro_ativo` tem **corpo idêntico** (achado ACH-RLS-06 confirmado).
+### 004 · `clientes`: as três `tenant_*` passam ao predicado canônico
+
+DDL aplicado em produção por `supabase_db_query` dentro de um `DO` block, arquivo em `supabase/migrations/20261201151000_clientes_tenant_predicado_unico.sql`, versão `20261201151000` no ledger.
+
+**Antes**: `clientes_tenant_select`, `_update` e `_delete` com `(empresa_id IS NULL) OR empresa_membro_ativo(empresa_id)`.
+
+**Depois** — policies de `clientes` que usam o predicado canônico:
+
+```
+clientes_owner_insert/INSERT, clientes_tenant_delete/DELETE,
+clientes_tenant_insert/INSERT, clientes_tenant_select/SELECT,
+clientes_tenant_update/UPDATE
+```
+
+```
+escapes_null     1      (era 6 antes da etapa 003, 4 depois dela)
+total_policies  11      (inalterado: as três foram recriadas, não removidas)
+```
+
+**Divergência do plano**: a verificação da etapa 004 pede `escapes_null = 0`, mas manda explicitamente não tocar nas `clientes_owner_*`, e é `clientes_owner_update` que carrega o último escape. O 0 só é alcançável com a etapa 005, que aposenta as `owner_*`. Medido aqui: **1**, e é essa policy.
+
+**Não executado**: UPDATE/DELETE reais como `authenticated` — mesma limitação do bloco `003` (`exec_sql` é `SECURITY DEFINER` e recusa `SET LOCAL ROLE`).
 
 ## Desvios
 
