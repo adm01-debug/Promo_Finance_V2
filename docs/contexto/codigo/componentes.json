@@ -12376,7 +12376,7 @@
     "ConviteUsuarioDialog"
    ],
    "export_default": null,
-   "linhas": 151,
+   "linhas": 175,
    "dominio": "components/usuarios",
    "hooks_locais": [],
    "tabelas": [],

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `759074cb0e6528b6c639cb3acb8ff4001aa38c70` (2026-12-01T00:35:56-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `def3456eda098e3074686286377ae81d7e4062f3` (2026-12-01T03:07:42-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2506), SQL (1182), Markdown (233), JavaScript (77), Python (46), JSON (45), Shell (29), YAML (26)
+- linguagens: TypeScript (2549), SQL (1182), Markdown (234), JSON (96), JavaScript (77), Python (46), Shell (29), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4195 |
-| arquivos_codigo | 2627 |
-| linhas_codigo | 472973 |
+| arquivos_total | 4291 |
+| arquivos_codigo | 2670 |
+| linhas_codigo | 477694 |
 | rotas | 131 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -48,17 +48,17 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 321 |
 | migrations | 1108 |
 | cron_jobs | 30 |
-| testes | 581 |
+| testes | 603 |
 | workflows | 20 |
 | scripts | 117 |
-| docs_md | 233 |
+| docs_md | 234 |
 
 ## Onde ficam as coisas
 - telas: src/pages (128)
 - componentes: src/components (775), src/pages (209), src/hooks (2)
 - hooks: src/hooks (245), src/components (27), src/pages (5)
 - servicos_logica: src/lib (282), scripts/graphify (7), src/integrations (3)
-- testes: co-localizado (__tests__) (367), outro (118), co-localizado (*.test) (53)
+- testes: co-localizado (__tests__) (369), outro (132), co-localizado (*.test) (59)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/integrity (17), scripts/security (16), scripts/ci (15)
@@ -446,12 +446,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Integrações externas
 - SDKs: Sentry, Supabase, i18next, react-query, zod
-- hosts mais citados: ai.gateway.lovable.dev, api.resend.com, www.portalfiscal.inf.br, test.supabase.co, app.promo-finance.com, api.supabase.com, app.test, bwwbeyolnnzppeuhgkcd.supabase.co, exemplo.com, idp.acme, x.supabase.co, exemplo.test, ipapi.co, wa.me, www1.nfe.fazenda.gov.br
+- hosts mais citados: ai.gateway.lovable.dev, api.resend.com, www.portalfiscal.inf.br, app.promo-finance.com, test.supabase.co, api.supabase.com, app.test, bwwbeyolnnzppeuhgkcd.supabase.co, x.supabase.co, exemplo.com, idp.acme, exemplo.test, ipapi.co, wa.me, www1.nfe.fazenda.gov.br
 - webhooks recebidos: analise-fluxo-ia, analyze-document, api-keys-manage, asaas-proxy, asaas-webhook, benchmarking-setorial, bitrix24-webhook, bling-proxy, bling-webhook, categorizar-despesa, ci-security-gate-log, cnpja-lookup, compare-schemas, convidar-usuario, credito-analise, credito-solicitacao, decidir-regime, digest-silenciamentos-erro, enviar-alerta-email, enviar-bitrix24-tributario, enviar-relatorios-tributarios-agendados, executar-analise-preditiva, executar-regua-cobranca, executar-relatorios, expert-agent, external-data, gerar-alertas, gerar-alertas-dispatcher, gerar-alertas-tributarios, gerar-dre-tributaria, gerar-heatmap-tributario, gerar-pdf-tributario, gerar-relatorio-anual, get-vapid-key, guardar-xml-nfe-autorizada, health, insights-relatorio, mcp-query, monitor-health, monitorar-erros-frontend, n8n-callback, notify-performance-alert, prever-carga-tributaria, reprocessar-creditos-ibscbs, scim-server, sefaz-dfe-dispatcher, sefaz-dfe-puxar, send-device-alert, send-push-notification, sso-callback, sso-initiate, sso-logout, sync-aliquota-referencia, sync-catalogo-cclasstrib, sync-catalogo-ncm-nbs, sync-fundamentacao-legal, validar-token-contador, validate-ip-geo, webhook-replay, webhook-retry-worker, whatsapp-ia-proativo, whatsapp-webhook
-- env de integração (só nomes): ASAAS_API_KEY, ASAAS_WEBHOOK_TOKEN, BITRIX24_ACCESS_TOKEN, BITRIX24_CLIENT_ID, BITRIX24_CLIENT_SECRET, BLING_CLIENT_ID, BLING_CLIENT_SECRET, CHAMPIONS_CREDITO_CALLBACK_SECRET, CHAMPIONS_CREDITO_WEBHOOK_SECRET, CI_GATE_LOG_SECRET, CNPJA_API_KEY, CONTADOR_INVITE_SECRET, CRON_DISPATCH_SECRET, EDGE_SENTRY_DSN, LOVABLE_API_KEY, MAPBOX_ACCESS_TOKEN, N8N_DISPATCH_SECRET, OPENAI_API_KEY, OPEN_FINANCE_CLIENT_ID, OPEN_FINANCE_CLIENT_SECRET, REGUA_CRON_SECRET, RESEND_API_KEY, RESEND_FROM, SEFAZ_CRON_SECRET, SENTRY_DSN, SENTRY_ENVIRONMENT, SLACK_WEBHOOK_URL, SUPABASE_JWT_SECRET, VITE_BLING_CLIENT_ID, VITE_SENTRY_DSN
+- env de integração (só nomes): ASAAS_API_KEY, ASAAS_WEBHOOK_TOKEN, BITRIX24_ACCESS_TOKEN, BITRIX24_CLIENT_ID, BITRIX24_CLIENT_SECRET, BLING_CLIENT_ID, BLING_CLIENT_SECRET, CHAMPIONS_CREDITO_CALLBACK_SECRET, CHAMPIONS_CREDITO_WEBHOOK_SECRET, CI_GATE_LOG_SECRET, CNPJA_API_KEY, CONTADOR_INVITE_SECRET, CRON_DISPATCH_SECRET, EDGE_SENTRY_DSN, LOVABLE_API_KEY, MAPBOX_ACCESS_TOKEN, N8N_DISPATCH_SECRET, OPENAI_API_KEY, OPEN_FINANCE_CLIENT_ID, OPEN_FINANCE_CLIENT_SECRET, REGUA_CRON_SECRET, RESEND_API_KEY, RESEND_FROM, SEFAZ_CRON_SECRET, SENTRY_DSN, SENTRY_ENVIRONMENT, SLACK_WEBHOOK_URL, SUPABASE_JWT_SECRET, VITE_BLING_CLIENT_ID, VITE_SENTRY_DSN, WEBHOOK_AUTH_LEGADO
 
 ## Permissões / papéis
-- papéis no código: user (24), admin (19), alert (19), system (19), status (15), assistant (5), AMBOS (4), ORIGEM (4), dialog (4), financeiro (4), img (4), list (4), progressbar (4), region (4), DESTINO (3), presentation (3), visualizador (3), RESPONSAVEL (2), anon (2), authenticated (2), combobox (2), contador_readonly (2), MEMBRO (1), agent (1), button (1), checkbox (1), editor (1), group (1), link (1), listitem (1), note (1), operacional (1), radiogroup (1), root (1), separator (1), service_role (1), sup (1), tool (1), treeitem (1)
+- papéis no código: user (24), admin (20), alert (20), system (19), status (15), assistant (5), visualizador (5), AMBOS (4), ORIGEM (4), dialog (4), financeiro (4), img (4), list (4), progressbar (4), region (4), DESTINO (3), contador_readonly (3), presentation (3), RESPONSAVEL (2), anon (2), authenticated (2), combobox (2), MEMBRO (1), agent (1), button (1), checkbox (1), editor (1), group (1), link (1), listitem (1), note (1), operacional (1), radiogroup (1), root (1), separator (1), service_role (1), sup (1), tool (1), treeitem (1)
 - enums de papel: app_role: admin|financeiro|operacional|visualizador|financeiro|operacional|visualizador|financeiro|operacional|visualizador|contador|viewer|manager|operator|viewer; org_papel: RESPONSAVEL|ADMIN|MEMBRO|LEITOR
 - guards: src/components/auth/EmpresaGuard.tsx, src/components/auth/ProtectedRoute.tsx, src/components/navigation/UnsavedGuardProvider.tsx · rotas protegidas: 121 · públicas: /__especimes, /*, /auth, /auth/corporate, /contador/:token, /convite/:token, /design-system-debug, /reset-password, /status, /theme-diagnostics
 - feature flags: ENABLE_AUTHENTICATED_VISUAL_SNAPSHOTS, ENABLE_PRODUCTION_SIMULATION_AUDIT, FEATURE_X, nova-tela, novo-inbox
@@ -477,21 +477,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. Neste repo NÃO execute `graphify update .` (proibido por AGENTS.md, seção Graphify). O fluxo autorizado é o piloto: `npm run graphify:pilot`, ou `npm run graphify:analyze -- --profile NOME` (revise antes com `npm run graphify:inventory -- --profile NOME`). Resultados privados em graphify-out/piloto-*/; consulte apenas grafo cuja evidencia.json tenha piloto validado e hashes compatíveis com os arquivos atuais.
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- package.json (20)
-- bun.lock (19)
+- package.json (21)
+- bun.lock (20)
 - scripts/integrity/baseline/schema-counts.json (17)
 - scripts/integrity/baseline/expected-policies.json (13)
 - src/integrations/supabase/types.ts (10)
+- supabase/functions/_shared/contract-coverage_test.ts (10)
 - docs/receitafederal/PLANO_100_ETAPAS_RT_RFB.md (9)
 - docs/receitafederal/PLANO_CONFORMIDADE_RT_RECEITAFEDERAL_100_ETAPAS.md (9)
+- supabase/functions/asaas-webhook/index.ts (9)
+- supabase/functions/n8n-callback/index.ts (9)
 - supabase/config.toml (8)
 - src/App.tsx (7)
 - src/hooks/useAprovacoes.ts (7)
 - src/hooks/useImportacaoXMLNFe.ts (7)
-- .github/workflows/ci.yml (6)
-- docs/ci/README.md (6)
-- scripts/automation.config.json (6)
-- scripts/integrity/baseline/expected-crons.json (6)
+- supabase/functions/bitrix24-webhook/index.ts (7)
 
 ## Workflows
 - `actionlint.yml` — Workflow Linter (actionlint + zizmor) (pull_request, push, workflow_dispatch)
@@ -648,25 +648,25 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/contract-conformance-summary.md` — Conformidade de Contratos — Edge Functions (117 linhas)
 - `docs/prod-readiness.md` — Prontidão para produção — Promo_Finance_V2 (907 linhas)
 - `docs/testing-architecture.md` — Freight Quest Testing Architecture (38 linhas)
-- subpastas de docs/: docs/archive (16), docs/agentes (13), docs/receitafederal (11), docs/guides (9), docs/execucao-cline (5), docs/qa (5), docs/runbooks (5), docs/auditoria (3), docs/auditoria-financeira-20260910 (2), docs/ci (2), docs/contexto (2), docs/migracao (2), docs/adr (1), docs/auditoria-20260912 (1), docs/evidencias (1)
+- subpastas de docs/: docs/archive (16), docs/agentes (13), docs/receitafederal (11), docs/guides (9), docs/execucao-cline (5), docs/qa (5), docs/runbooks (5), docs/auditoria (3), docs/auditoria-financeira-20260910 (2), docs/ci (2), docs/contexto (2), docs/migracao (2), docs/adr (1), docs/api (1), docs/auditoria-20260912 (1), docs/evidencias (1)
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
-- 2026-12-01 `759074c` fix: config.toml declara verify_jwt das funções da fila de crédito (#578) (#650)
-- 2026-12-01 `cc196ae` fix: validatePayload devolve o 422 pronto e fim da string mágica (E-155)
-- 2026-12-01 `ea4e138` fix: 422 do contrato versionado sai com CORS (E-153)
-- 2026-11-30 `f20fa26` chore: matriz de papéis avisa que o E2E RBAC das 9 rotas não roda no CI (E-030)
-- 2026-11-30 `7ea2cc5` chore: matriz de papéis lista as 29 rotas com requiredRoles e ganha teste de contrato (E-030)
-- 2026-11-30 `3613820` fix: E2E do 404 cobre Voltar em entrada direta e usa seletor por papel (N-005, N-161)
-- 2026-11-30 `6128e58` fix: N-123 guarda de não salvos em todo caminho que troca a empresa dos dados
-- 2026-11-30 `0e4b082` fix: N-052 contraste alto no tema claro ganha paleta própria (superfícies brancas)
-- 2026-11-30 `c3c9d6e` chore: N-185 teste do ?redirect= do ProtectedRoute no deep-link anônimo
-- 2026-11-30 `de004be` feat: N-177 atalho "/" foca o filtro local da tela
-- 2026-11-30 `28c50ae` fix: N-123 trocar de empresa com formulário sujo pede confirmação
-- 2026-11-30 `81bc5b9` fix: N-122 tour de onboarding retoma do passo salvo
-- 2026-11-30 `a8a68a1` fix: N-121 retomar onboarding tributário não cai mais em tela vazia
-- 2026-11-30 `2f383fc` fix: N-052 tokens de navegação e foco no modo alto contraste + teste
-- 2026-11-30 `655d8b3` fix: modo alto contraste ainda não aplicava em produção (prefers-contrast: high)
+- 2026-12-01 `def3456` fix: env.manifest reconhece deps.env() e registra as 2 vars novas dos webhooks
+- 2026-12-01 `9c11464` chore: formata webhook-pipeline.ts com o Prettier do lock (3.8.0)
+- 2026-12-01 `f4ab2f8` fix(deps): react-router 7.18.7 e cross-spawn 7.1.2 contra alertas de segurança novos
+- 2026-12-01 `7f150d6` fix: 405 dos webhooks Bitrix24/WhatsApp sem Content-Type duplicado
+- 2026-12-01 `7b247f2` fix: integração P1 Edge — snapshot do grafo de arquitetura conta o import novo do E-159
+- 2026-12-01 `753590a` fix: integração P1 Edge — webhooks/versão (E-168..E-175) sobre contratos e envelope canônico
+- 2026-12-01 `26ddf88` fix: E-168 documenta que o anti-replay só fecha com WEBHOOK_AUTH_LEGADO=off
+- 2026-12-01 `f07fbd2` chore: E-175 golden JSON Schema impede restringir contrato v1 por acidente
+- 2026-12-01 `f63d658` chore: E-174 testes de retrocompatibilidade v1 -> v2 dos webhooks
+- 2026-12-01 `ff6ee4e` feat: E-170 bitrix24-webhook aceita application/x-www-form-urlencoded
+- 2026-12-01 `2b02bc0` fix: E-171 webhooks seguem auth -> rate limit -> parse -> validate
+- 2026-12-01 `8315329` fix: E-168 anti-replay assina timestamp+nonce, cobre token e falha fechado
+- 2026-12-01 `dfb376d` fix: E-169 schemas de webhook toleram chaves extras e as registram
+- 2026-12-01 `9627dc0` feat: E-173 defineContract com N versões, upgrade, Deprecation/Sunset e 410
+- 2026-12-01 `016f809` feat: E-172 x-contract-version liberado no CORS e no cliente
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

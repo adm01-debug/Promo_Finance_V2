@@ -6529,7 +6529,8 @@
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/edge-function-error.ts"
   ],
   "src/components/vendedores/VendedorDashboard.tsx": [
    "src/components/ui/card.tsx",
@@ -11120,6 +11121,25 @@
   "supabase/functions/_shared/sped/bloco9.ts": [
    "supabase/functions/_shared/sped/push-helper.ts"
   ],
+  "supabase/functions/_shared/testing/contracts.registry.ts": [
+   "supabase/functions/_shared/rate-limit.ts",
+   "supabase/functions/_shared/testing/contract-harness.ts",
+   "supabase/functions/_shared/zod.ts",
+   "supabase/functions/asaas-webhook/index.ts",
+   "supabase/functions/asaas-webhook/schema.ts",
+   "supabase/functions/ci-security-gate-log/index.ts",
+   "supabase/functions/ci-security-gate-log/schema.ts",
+   "supabase/functions/conciliacao-proxy/index.ts",
+   "supabase/functions/conciliacao-proxy/schema.ts",
+   "supabase/functions/convidar-usuario/index.ts",
+   "supabase/functions/convidar-usuario/schema.ts",
+   "supabase/functions/n8n-callback/index.ts",
+   "supabase/functions/n8n-callback/schema.ts",
+   "supabase/functions/sso-logout/index.ts",
+   "supabase/functions/sso-logout/schema.ts",
+   "supabase/functions/webhook-retry-worker/index.ts",
+   "supabase/functions/webhook-retry-worker/schema.ts"
+  ],
   "supabase/functions/_shared/validation.ts": [
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/http-errors.ts",
@@ -11129,6 +11149,14 @@
   "supabase/functions/_shared/versioned-contract.ts": [
    "supabase/functions/_shared/contract-response.ts",
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/observability.ts",
+   "supabase/functions/_shared/zod.ts"
+  ],
+  "supabase/functions/_shared/webhook-pipeline.ts": [
+   "supabase/functions/_shared/contract-response.ts",
+   "supabase/functions/_shared/rate-limit.ts"
+  ],
+  "supabase/functions/_shared/zod-json-schema.ts": [
    "supabase/functions/_shared/zod.ts"
   ],
   "supabase/functions/aceitar-convite/index.ts": [
@@ -11143,6 +11171,7 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
    "supabase/functions/_shared/erros.ts",
+   "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts",
    "supabase/functions/_shared/rate-limit.ts",
    "supabase/functions/_shared/zod.ts"
@@ -11152,6 +11181,7 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
    "supabase/functions/_shared/erros.ts",
+   "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts",
    "supabase/functions/_shared/rate-limit.ts",
    "supabase/functions/_shared/validation.ts"
@@ -11161,6 +11191,7 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
    "supabase/functions/_shared/erros.ts",
+   "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts",
    "supabase/functions/_shared/rate-limit.ts",
    "supabase/functions/_shared/validation.ts"
@@ -11178,6 +11209,7 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
    "supabase/functions/_shared/erros.ts",
+   "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts",
    "supabase/functions/_shared/rate-limit.ts",
    "supabase/functions/_shared/resilience.ts",
@@ -11186,20 +11218,25 @@
   ],
   "supabase/functions/asaas-webhook/index.ts": [
    "supabase/functions/_shared/auth-guard.ts",
-   "supabase/functions/_shared/contract-response.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
+   "supabase/functions/_shared/handler-deps.ts",
+   "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/logger.ts",
-   "supabase/functions/_shared/rate-limit.ts",
    "supabase/functions/_shared/validation.ts",
    "supabase/functions/_shared/versioned-contract.ts",
-   "supabase/functions/_shared/webhook-idempotency.ts"
+   "supabase/functions/_shared/webhook-idempotency.ts",
+   "supabase/functions/_shared/webhook-pipeline.ts"
+  ],
+  "supabase/functions/asaas-webhook/schema.ts": [
+   "supabase/functions/_shared/validation.ts"
   ],
   "supabase/functions/benchmarking-setorial/index.ts": [
    "supabase/functions/_shared/auth-guard.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
    "supabase/functions/_shared/erros.ts",
+   "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts",
    "supabase/functions/_shared/rate-limit.ts",
    "supabase/functions/_shared/validation.ts"
@@ -11213,16 +11250,20 @@
    "supabase/functions/_shared/validation.ts"
   ],
   "supabase/functions/bitrix24-webhook/index.ts": [
-   "supabase/functions/_shared/contract-response.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
    "supabase/functions/_shared/erros.ts",
+   "supabase/functions/_shared/handler-deps.ts",
+   "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts",
-   "supabase/functions/_shared/rate-limit.ts",
    "supabase/functions/_shared/validation.ts",
    "supabase/functions/_shared/versioned-contract.ts",
    "supabase/functions/_shared/webhook-auth.ts",
-   "supabase/functions/_shared/webhook-idempotency.ts"
+   "supabase/functions/_shared/webhook-idempotency.ts",
+   "supabase/functions/_shared/webhook-pipeline.ts"
+  ],
+  "supabase/functions/bitrix24-webhook/schema.ts": [
+   "supabase/functions/_shared/validation.ts"
   ],
   "supabase/functions/bling-proxy/index.ts": [
    "supabase/functions/_shared/cors.ts",
@@ -11238,6 +11279,8 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
    "supabase/functions/_shared/erros.ts",
+   "supabase/functions/_shared/handler-deps.ts",
+   "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts",
    "supabase/functions/_shared/rate-limit.ts",
    "supabase/functions/_shared/validation.ts",
@@ -11245,11 +11288,15 @@
    "supabase/functions/_shared/webhook-auth.ts",
    "supabase/functions/_shared/webhook-idempotency.ts"
   ],
+  "supabase/functions/bling-webhook/schema.ts": [
+   "supabase/functions/_shared/validation.ts"
+  ],
   "supabase/functions/calcular-health-score-operacional/index.ts": [
    "supabase/functions/_shared/auth-guard.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
    "supabase/functions/_shared/erros.ts",
+   "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts",
    "supabase/functions/_shared/validation.ts"
   ],
@@ -11257,12 +11304,14 @@
    "supabase/functions/_shared/auth-guard.ts",
    "supabase/functions/_shared/edge-observability.ts",
    "supabase/functions/_shared/erros.ts",
+   "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts"
   ],
   "supabase/functions/calculo-iva/index.ts": [
    "supabase/functions/_shared/auth-guard.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
+   "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/validation.ts"
   ],
   "supabase/functions/categorizar-despesa/index.ts": [
@@ -11270,6 +11319,7 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
    "supabase/functions/_shared/erros.ts",
+   "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts",
    "supabase/functions/_shared/rate-limit.ts",
    "supabase/functions/_shared/validation.ts"
@@ -11281,12 +11331,17 @@
    "supabase/functions/_shared/edge-observability.ts",
    "supabase/functions/_shared/erros.ts",
    "supabase/functions/_shared/observability.ts",
-   "supabase/functions/_shared/string-utils.ts"
+   "supabase/functions/_shared/string-utils.ts",
+   "supabase/functions/ci-security-gate-log/schema.ts"
+  ],
+  "supabase/functions/ci-security-gate-log/schema.ts": [
+   "supabase/functions/_shared/zod.ts"
   ],
   "supabase/functions/cnpja-lookup/index.ts": [
    "supabase/functions/_shared/correlation.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
+   "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts",
    "supabase/functions/_shared/validation.ts"
   ],
@@ -11303,6 +11358,7 @@
    "supabase/functions/_shared/auth-guard.ts",
    "supabase/functions/_shared/edge-observability.ts",
    "supabase/functions/_shared/erros.ts",
+   "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts"
   ],
   "supabase/functions/conciliacao-ia/index.ts": [
@@ -11311,6 +11367,7 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
    "supabase/functions/_shared/erros.ts",
+   "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts",
    "supabase/functions/_shared/rate-limit.ts"
   ],
@@ -11319,6 +11376,9 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
    "supabase/functions/_shared/proxy-audit.ts",
+   "supabase/functions/_shared/validation.ts"
+  ],
+  "supabase/functions/conciliacao-proxy/schema.ts": [
    "supabase/functions/_shared/validation.ts"
   ],
   "supabase/functions/consulta-tributaria/index.ts": [
@@ -11333,6 +11393,7 @@
   "supabase/functions/contabilizar-evento/index.ts": [
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
+   "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/validation.ts"
   ],
   "supabase/functions/convidar-contador/index.ts": [
@@ -11350,6 +11411,10 @@
    "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts",
    "supabase/functions/_shared/rate-limit.ts",
+   "supabase/functions/_shared/zod.ts",
+   "supabase/functions/convidar-usuario/schema.ts"
+  ],
+  "supabase/functions/convidar-usuario/schema.ts": [
    "supabase/functions/_shared/zod.ts"
   ],
   "supabase/functions/copilot-global/index.ts": [
@@ -11357,6 +11422,7 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
    "supabase/functions/_shared/erros.ts",
+   "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts",
    "supabase/functions/_shared/rate-limit.ts"
   ],
@@ -11365,6 +11431,7 @@
    "supabase/functions/_shared/correlation.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
+   "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts"
   ],
   "supabase/functions/credito-analise/index.ts": [
@@ -11393,6 +11460,7 @@
    "supabase/functions/_shared/correlation.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
+   "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts",
    "supabase/functions/_shared/tributario-logic.ts",
    "supabase/functions/_shared/validation.ts"
@@ -11404,6 +11472,7 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
    "supabase/functions/_shared/erros.ts",
+   "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts"
   ],
   "supabase/functions/digest-silenciamentos-erro/index.ts": [
@@ -11420,6 +11489,7 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
    "supabase/functions/_shared/erros.ts",
+   "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts",
    "supabase/functions/_shared/validation.ts",
    "supabase/functions/enviar-alerta-email/html.ts"
@@ -11429,6 +11499,7 @@
    "supabase/functions/_shared/correlation.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
+   "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts",
    "supabase/functions/_shared/resilience.ts"
   ],
@@ -11456,6 +11527,7 @@
    "supabase/functions/_shared/correlation.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
+   "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts"
   ],
   "supabase/functions/executar-analise-preditiva/index.ts": [
@@ -11464,6 +11536,7 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
    "supabase/functions/_shared/erros.ts",
+   "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts"
   ],
   "supabase/functions/executar-fechamento-tributario/index.ts": [
@@ -11472,6 +11545,7 @@
    "supabase/functions/_shared/correlation.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
+   "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts"
   ],
   "supabase/functions/executar-regua-cobranca/index.ts": [
@@ -11489,6 +11563,7 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
    "supabase/functions/_shared/erros.ts",
+   "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts",
    "supabase/functions/_shared/validation.ts"
   ],
@@ -11497,6 +11572,7 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
    "supabase/functions/_shared/erros.ts",
+   "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts",
    "supabase/functions/_shared/rate-limit.ts",
    "supabase/functions/_shared/validation.ts"
@@ -11505,6 +11581,7 @@
    "supabase/functions/_shared/correlation.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
+   "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts",
    "supabase/functions/_shared/validation.ts",
    "supabase/functions/exportar-sped-contribuicoes/layout.ts"
@@ -11517,6 +11594,7 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
    "supabase/functions/_shared/erros.ts",
+   "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts"
   ],
   "supabase/functions/gerar-acoes-recomendadas/index.ts": [
@@ -11525,6 +11603,7 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
    "supabase/functions/_shared/erros.ts",
+   "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts"
   ],
   "supabase/functions/gerar-alertas-dispatcher/index.ts": [
@@ -11532,6 +11611,7 @@
    "supabase/functions/_shared/correlation.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
+   "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/logger.ts",
    "supabase/functions/_shared/zod.ts"
   ],
@@ -11548,6 +11628,7 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
    "supabase/functions/_shared/erros.ts",
+   "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts"
   ],
   "supabase/functions/gerar-dre-tributaria/index.ts": [
@@ -11569,6 +11650,7 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
    "supabase/functions/_shared/erros.ts",
+   "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts"
   ],
   "supabase/functions/gerar-pdf-tributario/index.ts": [
@@ -11576,6 +11658,7 @@
    "supabase/functions/_shared/correlation.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
+   "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts",
    "supabase/functions/_shared/rate-limit.ts",
    "supabase/functions/gerar-pdf-tributario/memoria-calculo.ts"
@@ -11586,6 +11669,7 @@
    "supabase/functions/_shared/correlation.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
+   "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts"
   ],
   "supabase/functions/gerar-resumo-executivo-semanal/index.ts": [
@@ -11594,6 +11678,7 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
    "supabase/functions/_shared/erros.ts",
+   "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts"
   ],
   "supabase/functions/gerar-resumo-financeiro-diario/index.ts": [
@@ -11603,6 +11688,7 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
    "supabase/functions/_shared/erros.ts",
+   "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts"
   ],
   "supabase/functions/gerar-snapshots-conformidade/index.ts": [
@@ -11620,6 +11706,7 @@
   "supabase/functions/gerar-sped-ecd/index.ts": [
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
+   "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/validation.ts",
    "supabase/functions/gerar-sped-ecd/layout.ts"
   ],
@@ -11630,6 +11717,7 @@
   "supabase/functions/gerar-sped-ecf/index.ts": [
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
+   "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/validation.ts",
    "supabase/functions/gerar-sped-ecf/layout.ts"
   ],
@@ -11639,12 +11727,14 @@
   ],
   "supabase/functions/get-mapbox-token/index.ts": [
    "supabase/functions/_shared/cors.ts",
-   "supabase/functions/_shared/edge-observability.ts"
+   "supabase/functions/_shared/edge-observability.ts",
+   "supabase/functions/_shared/http-errors.ts"
   ],
   "supabase/functions/get-vapid-key/index.ts": [
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
    "supabase/functions/_shared/erros.ts",
+   "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts"
   ],
   "supabase/functions/guardar-xml-nfe-autorizada/index.ts": [
@@ -11670,6 +11760,7 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
    "supabase/functions/_shared/erros.ts",
+   "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts",
    "supabase/functions/_shared/rate-limit.ts",
    "supabase/functions/_shared/zod.ts"
@@ -11678,6 +11769,7 @@
    "supabase/functions/_shared/correlation.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
+   "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts",
    "supabase/functions/_shared/resilience.ts",
    "supabase/functions/_shared/validation.ts"
@@ -11714,16 +11806,23 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
    "supabase/functions/_shared/erros.ts",
+   "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts",
    "supabase/functions/_shared/sentry.ts",
    "supabase/functions/_shared/string-utils.ts",
-   "supabase/functions/_shared/validation.ts"
+   "supabase/functions/_shared/validation.ts",
+   "supabase/functions/_shared/webhook-pipeline.ts",
+   "supabase/functions/n8n-callback/schema.ts"
+  ],
+  "supabase/functions/n8n-callback/schema.ts": [
+   "supabase/functions/_shared/zod.ts"
   ],
   "supabase/functions/n8n-dispatch/index.ts": [
    "supabase/functions/_shared/auth-guard.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
    "supabase/functions/_shared/erros.ts",
+   "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts",
    "supabase/functions/_shared/resilience.ts",
    "supabase/functions/_shared/validation.ts"
@@ -11734,6 +11833,7 @@
    "supabase/functions/_shared/contract-validator.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
+   "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts",
    "supabase/functions/_shared/validation.ts"
   ],
@@ -11749,12 +11849,17 @@
    "supabase/functions/_shared/contract-response.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
-   "supabase/functions/_shared/validation.ts"
+   "supabase/functions/_shared/validation.ts",
+   "supabase/functions/notify-performance-alert/schema.ts"
+  ],
+  "supabase/functions/notify-performance-alert/schema.ts": [
+   "supabase/functions/_shared/zod.ts"
   ],
   "supabase/functions/notify-saved-filter/index.ts": [
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
    "supabase/functions/_shared/erros.ts",
+   "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts",
    "supabase/functions/_shared/validation.ts"
   ],
@@ -11764,6 +11869,7 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
    "supabase/functions/_shared/erros.ts",
+   "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts",
    "supabase/functions/_shared/resilience.ts"
   ],
@@ -11788,6 +11894,7 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
    "supabase/functions/_shared/erros.ts",
+   "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts"
   ],
   "supabase/functions/processar-nf-ocr/index.ts": [
@@ -11803,6 +11910,7 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
    "supabase/functions/_shared/erros.ts",
+   "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts",
    "supabase/functions/_shared/validation.ts",
    "supabase/functions/processar-solicitacao-lgpd/escrita.ts"
@@ -11811,6 +11919,7 @@
    "supabase/functions/_shared/correlation.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
+   "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts",
    "supabase/functions/_shared/validation.ts"
   ],
@@ -11820,6 +11929,7 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
    "supabase/functions/_shared/erros.ts",
+   "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts"
   ],
   "supabase/functions/reprocessar-creditos-ibscbs/index.ts": [
@@ -11834,13 +11944,19 @@
   ],
   "supabase/functions/scim-server/index.ts": [
    "supabase/functions/_shared/cors.ts",
-   "supabase/functions/_shared/edge-observability.ts"
+   "supabase/functions/_shared/edge-observability.ts",
+   "supabase/functions/_shared/handler-deps.ts",
+   "supabase/functions/scim-server/schema.ts"
+  ],
+  "supabase/functions/scim-server/schema.ts": [
+   "supabase/functions/_shared/zod.ts"
   ],
   "supabase/functions/sefaz-dfe-dispatcher/index.ts": [
    "supabase/functions/_shared/concurrency-limiter.ts",
    "supabase/functions/_shared/correlation.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
+   "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/logger.ts",
    "supabase/functions/sefaz-dfe-dispatcher/policy.ts"
   ],
@@ -11872,6 +11988,7 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
    "supabase/functions/_shared/erros.ts",
+   "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts",
    "supabase/functions/_shared/validation.ts"
   ],
@@ -11880,6 +11997,7 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
    "supabase/functions/_shared/erros.ts",
+   "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts",
    "supabase/functions/_shared/validation.ts"
   ],
@@ -11909,6 +12027,7 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
    "supabase/functions/_shared/erros.ts",
+   "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts",
    "supabase/functions/_shared/resilience.ts"
   ],
@@ -11917,8 +12036,13 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
    "supabase/functions/_shared/observability.ts",
+   "supabase/functions/_shared/validation.ts",
    "supabase/functions/sso-callback/claims.ts",
-   "supabase/functions/sso-callback/profile-sync-delta.ts"
+   "supabase/functions/sso-callback/profile-sync-delta.ts",
+   "supabase/functions/sso-callback/schema.ts"
+  ],
+  "supabase/functions/sso-callback/schema.ts": [
+   "supabase/functions/_shared/zod.ts"
   ],
   "supabase/functions/sso-generate-metadata/index.ts": [
    "supabase/functions/_shared/cors.ts",
@@ -11935,7 +12059,12 @@
   ],
   "supabase/functions/sso-logout/index.ts": [
    "supabase/functions/_shared/cors.ts",
-   "supabase/functions/_shared/edge-observability.ts"
+   "supabase/functions/_shared/edge-observability.ts",
+   "supabase/functions/_shared/validation.ts",
+   "supabase/functions/sso-logout/schema.ts"
+  ],
+  "supabase/functions/sso-logout/schema.ts": [
+   "supabase/functions/_shared/zod.ts"
   ],
   "supabase/functions/sso-test-login/index.ts": [
    "supabase/functions/_shared/cors.ts",
@@ -12008,20 +12137,31 @@
    "supabase/functions/_shared/auth-guard.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
+   "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/logger.ts",
-   "supabase/functions/_shared/magic-bytes.ts"
+   "supabase/functions/_shared/magic-bytes.ts",
+   "supabase/functions/upload-anexo/schema.ts"
+  ],
+  "supabase/functions/upload-anexo/schema.ts": [
+   "supabase/functions/_shared/zod.ts"
   ],
   "supabase/functions/validar-token-contador/index.ts": [
    "supabase/functions/_shared/contract-validator.ts",
    "supabase/functions/_shared/correlation.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
-   "supabase/functions/_shared/observability.ts"
+   "supabase/functions/_shared/handler-deps.ts",
+   "supabase/functions/_shared/observability.ts",
+   "supabase/functions/validar-token-contador/schema.ts"
+  ],
+  "supabase/functions/validar-token-contador/schema.ts": [
+   "supabase/functions/_shared/zod.ts"
   ],
   "supabase/functions/validate-ip-geo/index.ts": [
    "supabase/functions/_shared/contract-validator.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
+   "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/rate-limit.ts"
   ],
   "supabase/functions/verificar-conformidade-fiscal/index.ts": [
@@ -12029,6 +12169,7 @@
    "supabase/functions/_shared/correlation.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
+   "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts"
   ],
   "supabase/functions/webhook-replay/index.ts": [
@@ -12044,9 +12185,14 @@
    "supabase/functions/_shared/contract-response.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
+   "supabase/functions/_shared/handler-deps.ts",
+   "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/logger.ts",
    "supabase/functions/_shared/validation.ts",
    "supabase/functions/_shared/webhook-idempotency.ts",
+   "supabase/functions/webhook-retry-worker/schema.ts"
+  ],
+  "supabase/functions/webhook-retry-worker/schema.ts": [
    "supabase/functions/_shared/zod.ts"
   ],
   "supabase/functions/webhook-simulator/index.ts": [
@@ -12055,33 +12201,40 @@
    "supabase/functions/_shared/contract-validator.ts",
    "supabase/functions/_shared/correlation.ts",
    "supabase/functions/_shared/edge-observability.ts",
+   "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/webhook-auth.ts"
   ],
   "supabase/functions/whatsapp-ai-analyzer/index.ts": [
    "supabase/functions/_shared/contract-validator.ts",
    "supabase/functions/_shared/cors.ts",
-   "supabase/functions/_shared/edge-observability.ts"
+   "supabase/functions/_shared/edge-observability.ts",
+   "supabase/functions/_shared/http-errors.ts"
   ],
   "supabase/functions/whatsapp-ia-proativo/index.ts": [
    "supabase/functions/_shared/auth-guard.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
    "supabase/functions/_shared/erros.ts",
+   "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts",
    "supabase/functions/_shared/rate-limit.ts",
    "supabase/functions/_shared/validation.ts"
   ],
   "supabase/functions/whatsapp-webhook/index.ts": [
-   "supabase/functions/_shared/contract-response.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
    "supabase/functions/_shared/erros.ts",
+   "supabase/functions/_shared/handler-deps.ts",
+   "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts",
-   "supabase/functions/_shared/rate-limit.ts",
    "supabase/functions/_shared/validation.ts",
    "supabase/functions/_shared/versioned-contract.ts",
    "supabase/functions/_shared/webhook-auth.ts",
-   "supabase/functions/_shared/webhook-idempotency.ts"
+   "supabase/functions/_shared/webhook-idempotency.ts",
+   "supabase/functions/_shared/webhook-pipeline.ts"
+  ],
+  "supabase/functions/whatsapp-webhook/schema.ts": [
+   "supabase/functions/_shared/validation.ts"
   ]
  }
 }

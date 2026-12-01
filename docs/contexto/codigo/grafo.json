@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2054,
- "arestas": 8681,
+ "nos": 2075,
+ "arestas": 8798,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -18,7 +18,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 323
+   "importado_por": 324
   },
   {
    "arquivo": "src/lib/formatters.ts",
@@ -30,7 +30,7 @@
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 221
+   "importado_por": 222
   },
   {
    "arquivo": "src/components/ui/select.tsx",
@@ -62,7 +62,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/cors.ts",
-   "importado_por": 112
+   "importado_por": 113
   },
   {
    "arquivo": "src/lib/logger.ts",
@@ -73,8 +73,12 @@
    "importado_por": 92
   },
   {
+   "arquivo": "supabase/functions/_shared/http-errors.ts",
+   "importado_por": 83
+  },
+  {
    "arquivo": "supabase/functions/_shared/observability.ts",
-   "importado_por": 82
+   "importado_por": 83
   },
   {
    "arquivo": "src/components/ui/alert.tsx",
@@ -93,16 +97,16 @@
    "importado_por": 70
   },
   {
+   "arquivo": "supabase/functions/_shared/validation.ts",
+   "importado_por": 65
+  },
+  {
    "arquivo": "src/components/ui/tooltip.tsx",
    "importado_por": 62
   },
   {
    "arquivo": "supabase/functions/_shared/auth-guard.ts",
-   "importado_por": 61
-  },
-  {
-   "arquivo": "supabase/functions/_shared/validation.ts",
-   "importado_por": 57
+   "importado_por": 62
   },
   {
    "arquivo": "supabase/functions/_shared/erros.ts",
@@ -111,6 +115,10 @@
   {
    "arquivo": "src/hooks/useFinancialData.ts",
    "importado_por": 54
+  },
+  {
+   "arquivo": "supabase/functions/_shared/zod.ts",
+   "importado_por": 51
   },
   {
    "arquivo": "src/components/ui/separator.tsx",
@@ -133,10 +141,6 @@
    "importado_por": 40
   },
   {
-   "arquivo": "supabase/functions/_shared/zod.ts",
-   "importado_por": 38
-  },
-  {
    "arquivo": "src/lib/supabase-dynamic.ts",
    "importado_por": 35
   },
@@ -150,7 +154,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/contract-response.ts",
-   "importado_por": 30
+   "importado_por": 28
   },
   {
    "arquivo": "supabase/functions/_shared/contract-validator.ts",
@@ -158,10 +162,6 @@
   },
   {
    "arquivo": "src/hooks/useEmpresas.ts",
-   "importado_por": 26
-  },
-  {
-   "arquivo": "src/lib/escopoEmpresa.ts",
    "importado_por": 26
   }
  ],
@@ -272,14 +272,17 @@
   "src/lib/reforma-tributaria/totalizar.ts",
   "src/lib/tributario/natureza-operacao.ts",
   "supabase/functions/asaas-proxy/test_plan.ts",
+  "supabase/functions/bitrix24-webhook/schema.ts",
+  "supabase/functions/bling-webhook/schema.ts",
   "supabase/functions/external-data/validate_contract.ts",
-  "supabase/functions/sso-test-login/mocks.ts"
+  "supabase/functions/sso-test-login/mocks.ts",
+  "supabase/functions/whatsapp-webhook/schema.ts"
  ],
  "modulos_mais_acoplados": [
   {
    "modulo": "lib",
    "depende_de": 13,
-   "importado_por": 88
+   "importado_por": 89
   },
   {
    "modulo": "hooks",

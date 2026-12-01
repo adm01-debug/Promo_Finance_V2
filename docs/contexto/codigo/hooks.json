@@ -2541,7 +2541,7 @@
    "hooks_exportados": [
     "useCnpjaLookup"
    ],
-   "linhas": 94,
+   "linhas": 96,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -2556,7 +2556,7 @@
     "src/pages/tributario/OnboardingTributario.parts.tsx",
     "src/pages/tributario/OnboardingTributario.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useCobrancas.ts",

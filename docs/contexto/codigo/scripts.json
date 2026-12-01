@@ -496,7 +496,7 @@
   {
    "arquivo": "scripts/generate-env-manifest.mjs",
    "descricao": "* scripts/generate-env-manifest.mjs",
-   "linhas": 231,
+   "linhas": 233,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -1193,7 +1193,7 @@
   {
    "arquivo": "scripts/security/zod-coverage.sh",
    "descricao": "Zod coverage gate for Supabase Edge Functions. Emite a lista de funções que consomem `req.json()` sem passar por",
-   "linhas": 91,
+   "linhas": 94,
    "env": [],
    "npm_scripts": [],
    "workflows": [

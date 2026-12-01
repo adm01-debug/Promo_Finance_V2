@@ -3,12 +3,12 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2506)",
+   "TypeScript (2549)",
    "SQL (1182)",
-   "Markdown (233)",
+   "Markdown (234)",
+   "JSON (96)",
    "JavaScript (77)",
    "Python (46)",
-   "JSON (45)",
    "Shell (29)",
    "YAML (26)"
   ],
@@ -116,7 +116,7 @@
    "react-joyride": "^3.2.0",
    "react-markdown": "^10.1.0",
    "react-resizable-panels": "^4.7.1",
-   "react-router-dom": "^7.18.2",
+   "react-router-dom": "^7.18.7",
    "react-window": "^2.2.7",
    "recharts": "^2.10.3",
    "tailwindcss-animate": "^1.0.7",
@@ -1303,6 +1303,10 @@
    "arquivos_md": 1
   },
   {
+   "pasta": "docs/api",
+   "arquivos_md": 1
+  },
+  {
    "pasta": "docs/auditoria-20260912",
    "arquivos_md": 1
   },
@@ -1400,8 +1404,7 @@
    "DENO_TESTING",
    "EDGE_FUNCTION_NAME",
    "EDGE_SENTRY_DSN",
-   "EXTERNAL_SUPABASE_SERVICE_KEY",
-   "EXTERNAL_SUPABASE_URL",
+   "HARNESS_X",
    "INTEGRACOES_DESATIVADAS",
    "LOVABLE_API_KEY",
    "MAPBOX_ACCESS_TOKEN",
@@ -1428,10 +1431,12 @@
    "SUPABASE_JWT_SECRET",
    "SUPABASE_SERVICE_ROLE_KEY",
    "SUPABASE_URL",
+   "UPDATE_GOLDEN",
    "VAPID_PRIVATE_KEY",
    "VAPID_PUBLIC_KEY",
    "VITE_SUPABASE_PUBLISHABLE_KEY",
-   "VITE_SUPABASE_URL"
+   "VITE_SUPABASE_URL",
+   "WEBHOOK_AUTH_LEGADO"
   ],
   "usadas_no_python": [
    "AI_CONTEXT_INDEX",
@@ -1558,11 +1563,11 @@
     "arquivos": 12
    },
    {
-    "host": "test.supabase.co",
-    "arquivos": 8
+    "host": "app.promo-finance.com",
+    "arquivos": 10
    },
    {
-    "host": "app.promo-finance.com",
+    "host": "test.supabase.co",
     "arquivos": 7
    },
    {
@@ -1571,11 +1576,15 @@
    },
    {
     "host": "app.test",
-    "arquivos": 4
+    "arquivos": 5
    },
    {
     "host": "bwwbeyolnnzppeuhgkcd.supabase.co",
-    "arquivos": 4
+    "arquivos": 5
+   },
+   {
+    "host": "x.supabase.co",
+    "arquivos": 5
    },
    {
     "host": "exemplo.com",
@@ -1583,10 +1592,6 @@
    },
    {
     "host": "idp.acme",
-    "arquivos": 4
-   },
-   {
-    "host": "x.supabase.co",
     "arquivos": 4
    },
    {
@@ -1647,6 +1652,10 @@
    },
    {
     "host": "hom.nfe.fazenda.gov.br",
+    "arquivos": 2
+   },
+   {
+    "host": "idp.test",
     "arquivos": 2
    },
    {
@@ -1794,6 +1803,10 @@
     "arquivos": 1
    },
    {
+    "host": "fn.local",
+    "arquivos": 1
+   },
+   {
     "host": "hooks.slack.com",
     "arquivos": 1
    },
@@ -1899,6 +1912,10 @@
    },
    {
     "host": "prev.png",
+    "arquivos": 1
+   },
+   {
+    "host": "preview.promo-finance.com",
     "arquivos": 1
    },
    {
@@ -2024,7 +2041,8 @@
    "SLACK_WEBHOOK_URL",
    "SUPABASE_JWT_SECRET",
    "VITE_BLING_CLIENT_ID",
-   "VITE_SENTRY_DSN"
+   "VITE_SENTRY_DSN",
+   "WEBHOOK_AUTH_LEGADO"
   ],
   "webhooks_recebidos": [
    "analise-fluxo-ia",
@@ -2118,11 +2136,11 @@
    },
    {
     "papel": "admin",
-    "ocorrencias": 19
+    "ocorrencias": 20
    },
    {
     "papel": "alert",
-    "ocorrencias": 19
+    "ocorrencias": 20
    },
    {
     "papel": "system",
@@ -2134,6 +2152,10 @@
    },
    {
     "papel": "assistant",
+    "ocorrencias": 5
+   },
+   {
+    "papel": "visualizador",
     "ocorrencias": 5
    },
    {
@@ -2173,11 +2195,11 @@
     "ocorrencias": 3
    },
    {
-    "papel": "presentation",
+    "papel": "contador_readonly",
     "ocorrencias": 3
    },
    {
-    "papel": "visualizador",
+    "papel": "presentation",
     "ocorrencias": 3
    },
    {
@@ -2194,10 +2216,6 @@
    },
    {
     "papel": "combobox",
-    "ocorrencias": 2
-   },
-   {
-    "papel": "contador_readonly",
     "ocorrencias": 2
    },
    {

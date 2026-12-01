@@ -837,7 +837,7 @@
     "pages/configuracoes",
     "pages/tributario"
    ],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {
@@ -1959,30 +1959,36 @@
    "arquivo": "src/lib/edge-function-error.ts",
    "camada": "lib",
    "exports": [
+    "CONTRACT_VERSION_HEADER",
     "EdgeErrorBody",
+    "EdgeFieldError",
     "EdgeFunctionError",
+    "applyEdgeFieldErrors",
+    "edgeFieldErrors",
     "handleEdgeError",
     "invokeEdge",
     "normalizeEdgeError"
    ],
    "export_default": null,
-   "linhas": 264,
+   "linhas": 325,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "env": [],
    "externos": [
     "@supabase/supabase-js",
+    "react-hook-form",
     "sonner"
    ],
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 7,
+   "usado_por": 8,
    "usado_por_modulos": [
+    "components/usuarios",
     "hooks"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {

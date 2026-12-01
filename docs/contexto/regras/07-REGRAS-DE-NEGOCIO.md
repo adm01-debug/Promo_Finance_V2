@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `759074cb0e` · branch `main` · 2026-12-01 03:36 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `def3456eda` · branch `main` · 2026-12-01 06:08 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1260,14 +1260,14 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `analisar_fluxo` | compara | `src/hooks/useExpertActions.ts` |
 | `type` | `aprovacoes` | escreve | `src/hooks/useDashboardConfig.ts` |
 | `type` | `aprovar_pagamento` | compara | `src/components/expert/ExpertChatMessages.tsx`<br>`src/hooks/useExpertActions.ts` |
-| `type` | `array` | escreve | `src/lib/ofx-parser/xlsx.ts`<br>`supabase/functions/analise-fluxo-ia/index.ts` |
+| `type` | `array` | escreve | `src/lib/ofx-parser/xlsx.ts`<br>`supabase/functions/_shared/zod-json-schema.ts`<br>`supabase/functions/analise-fluxo-ia/index.ts` |
 | `type` | `atualizar_score_cliente` | compara | `src/hooks/useExpertActions.ts` |
 | `type` | `audit` | compara, escreve | `src/components/contas-receber/DrawerTimelineTab.tsx` |
 | `type` | `barras` | escreve | `src/components/boletos/BoletoBarcode.tsx` |
 | `type` | `bling-financeiro` | escreve | `src/hooks/useDashboardConfig.ts` |
 | `type` | `bling-nfe` | escreve | `src/hooks/useDashboardConfig.ts` |
 | `type` | `blob` | escreve | `src/lib/sped-zip.ts` |
-| `type` | `boolean` | escreve | `supabase/functions/scim-server/index.ts` |
+| `type` | `boolean` | escreve | `supabase/functions/_shared/zod-json-schema.ts`<br>`supabase/functions/scim-server/index.ts` |
 | `type` | `change` | escreve | `src/hooks/useNetworkStatus.ts` |
 | `type` | `checkbox` | compara | `src/hooks/useZodForm.ts` |
 | `type` | `click` | compara | `src/lib/sound-feedback.ts` |
@@ -1310,9 +1310,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `lote` | compara, escreve | `src/components/contabilidade/contabilizacao-automatica/SimulacaoDialog.tsx`<br>`src/components/contabilidade/contabilizacao-automatica/types.ts`<br>`src/components/contabilidade/contabilizacao-automatica/useContabilizacaoMutations.ts` |
 | `type` | `magiclink` | escreve | `supabase/functions/sso-callback/index.ts` |
 | `type` | `navegar` | compara | `src/components/expert/ExpertChatMessages.tsx`<br>`src/hooks/useExpertActions.ts` |
-| `type` | `number` | compara, escreve | `src/hooks/useZodForm.ts`<br>`supabase/functions/analise-fluxo-ia/index.ts`<br>`supabase/functions/processar-nf-ocr/index.ts` |
+| `type` | `null` | escreve | `supabase/functions/_shared/zod-json-schema.ts` |
+| `type` | `number` | compara, escreve | `src/hooks/useZodForm.ts`<br>`supabase/functions/_shared/zod-json-schema.ts`<br>`supabase/functions/analise-fluxo-ia/index.ts`<br>`supabase/functions/processar-nf-ocr/index.ts` |
 | `type` | `oauthbearertoken` | escreve | `supabase/functions/scim-server/index.ts` |
-| `type` | `object` | escreve | `eslint-rules/no-floating-supabase-write.js`<br>`supabase/functions/analise-fluxo-ia/index.ts`<br>`supabase/functions/copilot-global/index.ts`<br>`supabase/functions/processar-nf-ocr/index.ts` |
+| `type` | `object` | escreve | `eslint-rules/no-floating-supabase-write.js`<br>`supabase/functions/_shared/zod-json-schema.ts`<br>`supabase/functions/analise-fluxo-ia/index.ts`<br>`supabase/functions/copilot-global/index.ts`<br>`supabase/functions/processar-nf-ocr/index.ts` |
 | `type` | `oidc` | escreve | `supabase/functions/sso-initiate/index.ts` |
 | `type` | `oportunidade` | compara, escreve | `src/components/expert/ProactiveSuggestions.tsx` |
 | `type` | `otimizacao` | compara, escreve | `src/components/expert/ProactiveSuggestions.tsx` |
@@ -1328,10 +1329,11 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `risco` | compara, escreve | `src/components/expert/ProactiveSuggestions.tsx` |
 | `type` | `saml` | escreve | `supabase/functions/sso-initiate/index.ts` |
 | `type` | `schedule` | compara, escreve | `src/components/nfe/AutoContingenciaConfig.tsx`<br>`src/components/nfe/auto-contingencia/ContingenciaRuleDialog.tsx`<br>`src/components/nfe/auto-contingencia/ContingenciaRulesList.tsx`<br>`src/lib/sefaz-contingency/constants.ts`<br>`src/lib/sefaz-contingency/rules.ts` |
+| `type` | `server` | escreve | `src/lib/edge-function-error.ts` |
 | `type` | `single` | compara, escreve | `src/components/contabilidade/contabilizacao-automatica/SimulacaoDialog.tsx`<br>`src/components/contabilidade/contabilizacao-automatica/types.ts`<br>`src/components/contabilidade/contabilizacao-automatica/useContabilizacaoMutations.ts` |
 | `type` | `spring` | escreve | `src/components/alertas/AlertaComponents.tsx`<br>`src/components/auth/AuthBackground.tsx`<br>`src/components/auth/ForgotPasswordForm.tsx`<br>`src/components/cobranca/CobrancaKpis.tsx`<br>`src/components/cobranca/MetricasPorCanal.tsx`<br>… +52 |
 | `type` | `sso-slo-initiated` | compara, escreve | `src/lib/sso-sync.ts` |
-| `type` | `string` | escreve | `eslint-rules/no-floating-supabase-write.js`<br>`supabase/functions/analise-fluxo-ia/index.ts`<br>`supabase/functions/processar-nf-ocr/index.ts`<br>`supabase/functions/scim-server/index.ts` |
+| `type` | `string` | escreve | `eslint-rules/no-floating-supabase-write.js`<br>`supabase/functions/_shared/zod-json-schema.ts`<br>`supabase/functions/analise-fluxo-ia/index.ts`<br>`supabase/functions/processar-nf-ocr/index.ts`<br>`supabase/functions/scim-server/index.ts` |
 | `type` | `success` | compara | `src/components/nfe/SefazMonitor.tsx`<br>`src/components/nfe/sefaz-monitor/SefazAlertsPanel.tsx` |
 | `type` | `text` | escreve | `supabase/functions/analyze-document/index.ts`<br>`supabase/functions/processar-nf-ocr/index.ts` |
 | `type` | `time_window` | compara, escreve | `src/components/nfe/AutoContingenciaConfig.tsx`<br>`src/components/nfe/auto-contingencia/ContingenciaRuleDialog.tsx`<br>`src/components/nfe/auto-contingencia/ContingenciaRulesList.tsx`<br>`src/lib/sefaz-contingency/constants.ts`<br>`src/lib/sefaz-contingency/rules.ts` |
@@ -1357,13 +1359,13 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `OPEN` | compara | `supabase/functions/_shared/resilience.ts` |
 | `status` | `OVERDUE` | compara | `src/components/asaas/tabs/CobrancasTabConteudo.tsx`<br>`src/hooks/useAsaas.ts`<br>`src/pages/Asaas.parts.tsx` |
 | `status` | `PENDENTE` | compara | `src/pages/organizacoes/Organizacoes.parts.tsx` |
-| `status` | `PENDING` | compara, escreve, filtra | `src/components/asaas/TransferenciaPixHistoryPanel.tsx`<br>`src/components/asaas/tabs/CobrancasTabConteudo.tsx`<br>`src/hooks/financial/useDashboardKPIs.ts`<br>`src/hooks/useAsaas.ts`<br>`src/pages/Asaas.parts.tsx`<br>… +2 |
+| `status` | `PENDING` | compara, escreve, filtra | `src/components/asaas/TransferenciaPixHistoryPanel.tsx`<br>`src/components/asaas/tabs/CobrancasTabConteudo.tsx`<br>`src/hooks/financial/useDashboardKPIs.ts`<br>`src/hooks/useAsaas.ts`<br>`src/pages/Asaas.parts.tsx`<br>… +3 |
 | `status` | `PROCESSING` | compara | `src/components/asaas/TransferenciaPixHistoryPanel.tsx` |
-| `status` | `RECEIVED` | compara, escreve, filtra | `src/components/pix-hub/PixRecebimento.tsx`<br>`src/pages/Asaas.parts.tsx`<br>`supabase/functions/gerar-resumo-financeiro-diario/index.ts`<br>`supabase/functions/webhook-simulator/contract_test.ts`<br>`supabase/functions/webhook-simulator/index.ts` |
+| `status` | `RECEIVED` | compara, escreve, filtra | `src/components/pix-hub/PixRecebimento.tsx`<br>`src/pages/Asaas.parts.tsx`<br>`supabase/functions/_shared/validation_test.ts`<br>`supabase/functions/gerar-resumo-financeiro-diario/index.ts`<br>`supabase/functions/webhook-simulator/contract_test.ts`<br>… +1 |
 | `status` | `REFUNDED` | escreve | `supabase/functions/asaas-proxy/index.ts` |
 | `status` | `SUBSCRIBED` | compara | `src/components/admin/telemetry/PerformanceAlertsPanel.tsx` |
 | `status` | `UTILIZADO` | compara | `src/lib/organizacoes/convites.ts`<br>`src/pages/organizacoes/Organizacoes.parts.tsx` |
-| `status` | `aberta` | compara, escreve, filtra | `src/hooks/useSolicitacoesLGPD.ts`<br>`src/pages/CentroPrivacidadeLGPD.tsx`<br>`src/types/reforma-tributaria/operacoes.ts`<br>`supabase/functions/calcular-health-score-operacional/index.ts`<br>`supabase/functions/gerar-acoes-recomendadas/index.ts` |
+| `status` | `aberta` | compara, escreve, filtra | `src/hooks/useSolicitacoesLGPD.ts`<br>`src/pages/CentroPrivacidadeLGPD.tsx`<br>`src/types/reforma-tributaria/operacoes.ts`<br>`supabase/functions/_shared/testing/contract-harness_test.ts`<br>`supabase/functions/calcular-health-score-operacional/index.ts`<br>… +1 |
 | `status` | `aceito` | compara, escreve, filtra | `src/components/conciliacao/ConciliacaoAuditPanel.tsx`<br>`src/components/conciliacao/DivergenciasConciliacaoPanel.tsx`<br>`src/hooks/useDivergenciasConciliacao.ts` |
 | `status` | `active` | compara, escreve | `src/components/integracoes/open-finance/OpenFinanceConnectDialog.tsx`<br>`supabase/functions/open-finance/index.ts` |
 | `status` | `all` | compara, escreve | `src/hooks/financial/useContasPagar.ts`<br>`src/hooks/financial/useContasReceber.ts`<br>`src/pages/Clientes.tsx`<br>`src/pages/Fornecedores.tsx` |
@@ -1453,6 +1455,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `online` | escreve | `src/components/ui/badge.tsx` |
 | `status` | `operational` | compara, escreve | `src/pages/StatusPage.tsx`<br>`supabase/functions/health/index.ts` |
 | `status` | `outage` | compara | `src/pages/StatusPage.tsx`<br>`supabase/functions/health/index.ts` |
+| `status` | `paga` | escreve, filtra | `supabase/functions/_shared/testing/contract-harness_test.ts` |
 | `status` | `pago` | compara, escreve, filtra | `src/components/analytics/BenchmarkingSetorial.tsx`<br>`src/components/bi/BIDrillDown.tsx`<br>`src/components/bitrix/BitrixDealsTab.tsx`<br>`src/components/boletos/BoletoPreviewPanel.tsx`<br>`src/components/clientes/ClienteDetailDialog.tsx`<br>… +48 |
 | `status` | `parcial` | compara | `src/components/clientes/ClienteDetailDialog.tsx`<br>`src/components/cobranca/previsao/risco.ts`<br>`src/components/contas-pagar/ContasPagarTableRow.tsx`<br>`src/components/fornecedores/FornecedorDetailDialog.tsx`<br>`src/lib/transaction-matcher/converters.ts` |
 | `status` | `partial` | compara, escreve | `src/pages/benchmarking/BenchmarkingConcorrentes.tsx` |
@@ -1463,6 +1466,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `processado` | compara, escreve, filtra | `src/components/reforma-tributaria/OperacoesLista.tsx`<br>`src/hooks/useOperacoesTributaveis.ts`<br>`src/hooks/useSplitPayment.ts` |
 | `status` | `processando` | compara, escreve | `src/components/cobranca/FilaCobrancasPanel.tsx`<br>`src/components/conciliacao/ConciliacaoRetroativaPanel.tsx`<br>`src/hooks/useConciliacaoRetroativa.ts`<br>`supabase/functions/executar-regua-cobranca/index.ts`<br>`supabase/functions/processar-nf-ocr/index.ts` |
 | `status` | `processed` | escreve | `supabase/functions/credito-solicitacao/index.ts` |
+| `status` | `processing` | escreve | `supabase/functions/_shared/compat-harness.ts`<br>`supabase/functions/_shared/testing/contract-harness.ts` |
 | `status` | `protocolado` | escreve | `src/components/cobranca/NegativacoesProtestosPanel.tsx` |
 | `status` | `queued` | escreve, filtra | `src/hooks/useAnomaliaDetectionRun.ts`<br>`supabase/functions/detectar-anomalias-financeiras/index.ts` |
 | `status` | `quitado` | compara, escreve | `src/hooks/useAcordosParcelamento.ts` |
@@ -1493,7 +1497,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `simulado` | compara, escreve | `src/components/contabilidade/contabilizacao-automatica/SimulacaoDialog.tsx`<br>`supabase/functions/contabilizar-evento/index.ts` |
 | `status` | `skipped` | compara | `src/components/admin/sso/sandbox/ClaimFocusCard.tsx`<br>`src/components/admin/sso/sandbox/RulesAppliedCard.tsx` |
 | `status` | `succeeded` | compara | `src/components/admin/AutomacoesTab.tsx`<br>`src/components/admin/CronJobsStatus.tsx`<br>`supabase/functions/calcular-slo-metrics-diario/index.ts` |
-| `status` | `success` | compara, escreve | `src/components/compliance/EvidenciaStatusDialog.tsx`<br>`src/components/compliance/EvidenciasTab.tsx`<br>`src/components/contas-receber/WebhookConfigPanel.tsx`<br>`src/components/ui/file-upload.tsx`<br>`src/components/ui/ux-validator/ReportModal.tsx`<br>… +4 |
+| `status` | `success` | compara, escreve | `src/components/compliance/EvidenciaStatusDialog.tsx`<br>`src/components/compliance/EvidenciasTab.tsx`<br>`src/components/contas-receber/WebhookConfigPanel.tsx`<br>`src/components/ui/file-upload.tsx`<br>`src/components/ui/ux-validator/ReportModal.tsx`<br>… +5 |
 | `status` | `sucesso` | compara, escreve, filtra | `src/components/contabilidade/contabilizacao-automatica/LogsTable.tsx`<br>`src/components/contabilidade/contabilizacao-automatica/StatsCards.tsx`<br>`src/components/tributario/dashboard/UploadNotaFiscalOCR.tsx`<br>`supabase/functions/contabilizar-evento/index.ts`<br>`supabase/functions/executar-relatorios/index.ts`<br>… +1 |
 | `status` | `todas` | compara | `src/components/admin/AnomaliasDetectadasPanel.tsx`<br>`src/hooks/saved-filter-alerts/matchers.ts` |
 | `status` | `todos` | compara, escreve | `src/hooks/useNfeRecebidas.ts`<br>`src/pages/tributario/NfeRecebidas.tsx`<br>`supabase/functions/credito-analise/index.ts` |
@@ -1524,11 +1528,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `tipo` | `0001` | escreve | `src/lib/sped-generator/efd-contribuicoes.ts` |
 | `tipo` | `0990` | escreve | `src/lib/sped-generator/efd-contribuicoes.ts` |
 | `tipo` | `210200` | compara, escreve | `supabase/functions/_shared/sefaz/manifestacao.ts`<br>`supabase/functions/sefaz-manifestar/index.ts` |
-| `tipo` | `210210` | compara | `supabase/functions/_shared/sefaz/manifestacao.ts` |
-| `tipo` | `210220` | compara | `supabase/functions/_shared/sefaz/manifestacao.ts` |
-| `tipo` | `210240` | compara | `src/hooks/useManifestarNfe.ts`<br>`src/pages/tributario/NfeRecebidas.tsx`<br>`supabase/functions/_shared/sefaz/manifestacao.ts`<br>`supabase/functions/sefaz-manifestar/index.ts` |
-| `tipo` | `9001` | escreve | `src/lib/sped-generator/efd-contribuicoes.ts` |
-| … +232 linhas — lista completa em `context.json` | | | |
+| … +239 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -1814,8 +1814,11 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | ManifTipo | 210200 \| 210210 \| 210220 \| 210240 | `supabase/functions/_shared/sefaz/manifestacao.ts` |
 | SchemaTipo | procNFe \| resNFe \| procEventoNFe \| resEvento | `supabase/functions/_shared/sefaz/parser.ts` |
 | SefazResponseKind | batch \| empty \| rate_limit \| service_down \| timeout \| network_error \| gzip_corrupt \| xml_corrupt \| malformed_envelope \| nsu_gap \| duplicate | `supabase/functions/_shared/sefaz/__mocks__/soap-mock.ts` |
+| Kind | json \| text \| form \| none | `supabase/functions/_shared/testing/contracts.registry.ts` |
+| Auth | jwt \| secret \| hmac \| public | `supabase/functions/_shared/testing/contracts.registry.ts` |
 | CANAIS_REGUA | 'email', 'whatsapp', 'sms', 'telefone' | `supabase/functions/executar-regua-cobranca/domain.ts` |
 | TributoAliquota | cbs \| ibs_uf \| ibs_mun | `supabase/functions/sync-aliquota-referencia/montar.ts` |
+| ENTIDADES | 'contas_pagar', 'contas_receber', 'movimentacoes' | `supabase/functions/upload-anexo/schema.ts` |
 
 ## F. Validações de entrada
 
@@ -2098,6 +2101,26 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```ts
   { event: z.string().trim().min(1) }
   ```
+- **comData** (`supabase/functions/_shared/versioned-contract_test.ts`, z.object):
+  ```ts
+  { event: z.string(), data: z.record(z.unknown()) }
+  ```
+- **tolerante** (`supabase/functions/_shared/versioned-contract_test.ts`, z.object):
+  ```ts
+  { event: z.string() }
+  ```
+- **pedidoV1** (`supabase/functions/_shared/versioned-contract_test.ts`, z.object):
+  ```ts
+  { valor: z.number() }
+  ```
+- **pedidoV2** (`supabase/functions/_shared/versioned-contract_test.ts`, z.object):
+  ```ts
+  { valor_centavos: z.number().int() }
+  ```
+- **pedidoV3** (`supabase/functions/_shared/versioned-contract_test.ts`, z.object):
+  ```ts
+  { valor_centavos: z.number().int(), moeda: z.literal('BRL') }
+  ```
 - **uuid** (`supabase/functions/_shared/credito/schemas.ts`, z.string):
   ```ts
   
@@ -2127,7 +2150,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   { action: z.literal('create'), empresa_id: z.string().uuid(), name: z.string().trim().min(2).max(120), scopes: z.array(z.enum(ESCOPOS_PERMITIDOS)).min(1).max(ESCOPOS_PERMITIDOS.length), expires_at: z.string().datetime({ offset: true }).optional(), }
   ```
   - Regras cruzadas (refine): “A expiração deve estar no futuro.”
-- **bodySchema** (`supabase/functions/ci-security-gate-log/index.ts`, z.object):
+- **bodySchema** (`supabase/functions/ci-security-gate-log/schema.ts`, z.object):
   ```ts
   { git_sha: z.string().optional(), git_ref: z.string().optional(), workflow_run_url: z.string().optional(), migration_revision: z.string().optional(), failures: z .array( z.object({ matrix: z.string().optional(), function_name: z.string().optional(), role_tested: z.enum(['anon', 'authenticated', 'service_role']), expected_state: z.enum(['allow', 'deny']), observed_status: z.number().int().optional(), observed_code: z.string().nullable().optional(), observed_message: z.string().nullable().optional(), exception_notes: z.string().nullable().optional(), severity: z.enum(['info', 'warning', 'error', 'critical']).optional(), raw: z.record(z.unknown()).optional(), }) ) .max(500), }
   ```
@@ -2163,11 +2186,11 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```ts
   { empresa_id: z.string().uuid(), email: z.string().trim().email().max(255), nome: z.string().trim().max(120).optional(), origin: z.string().url().optional(), }
   ```
-- **PapelSchema** (`supabase/functions/convidar-usuario/index.ts`, z.enum):
+- **PapelSchema** (`supabase/functions/convidar-usuario/schema.ts`, z.enum):
   ```ts
   ['admin', 'financeiro', 'operacional', 'visualizador']
   ```
-- **ConviteSchema** (`supabase/functions/convidar-usuario/index.ts`, z.object):
+- **ConviteSchema** (`supabase/functions/convidar-usuario/schema.ts`, z.object):
   ```ts
   { email: z.string().trim().email().max(255), role: PapelSchema, }
   ```
@@ -2267,7 +2290,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```ts
   { windowMinutes: z.union([z.number(), z.string().trim().min(1)]).optional(), threshold: z.union([z.number(), z.string().trim().min(1)]).optional(), cooldownMinutes: z.union([z.number(), z.string().trim().min(1)]).optional(), limit: z.union([z.number(), z.string().trim().min(1)]).optional(), }
   ```
-- **schema** (`supabase/functions/n8n-callback/index.ts`, z.object):
+- **schema** (`supabase/functions/n8n-callback/schema.ts`, z.object):
   ```ts
   { action: z.enum(['create_task', 'create_alert', 'log']), payload: z.record(z.unknown()), }
   ```
@@ -2279,11 +2302,11 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```ts
   { empresa_id: z.string().uuid(), pfx_base64: z.string().min(100), password: z.string().min(1).max(256), ambiente: z.enum(['homologacao', 'producao']).default('homologacao'), uf: z.string().length(2), }
   ```
-- **alertShape** (`supabase/functions/notify-performance-alert/index.ts`, z.object):
+- **alertShape** (`supabase/functions/notify-performance-alert/schema.ts`, z.object):
   ```ts
   { id: z.string().optional(), source: z.string().optional(), alert_key: z.string().optional(), severity: z.string(), reason: z.string().nullable().optional(), current_value: z.number().nullable().optional(), baseline_value: z.number().nullable().optional(), ratio: z.number().nullable().optional(), sample_count: z.number().nullable().optional(), query_snippet: z.string().nullable().optional(), created_at: z.string().optional(), }
   ```
-- **schema** (`supabase/functions/notify-performance-alert/index.ts`, z.union):
+- **schema** (`supabase/functions/notify-performance-alert/schema.ts`, z.union):
   ```ts
   [z.object({ alert: alertShape }).passthrough(), alertShape]
   ```
@@ -2323,6 +2346,30 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```ts
   { limite: z.coerce.number().int().positive().catch(LOTE_PADRAO), empresa_id: z.string().uuid().optional(), }
   ```
+- **Texto** (`supabase/functions/scim-server/schema.ts`, z.string):
+  ```ts
+  
+  ```
+- **EmailSchema** (`supabase/functions/scim-server/schema.ts`, z.object):
+  ```ts
+  { value: Texto, primary: z.union([z.boolean(), z.string()]).nullish(), type: Texto }
+  ```
+- **UserSchema** (`supabase/functions/scim-server/schema.ts`, z.object):
+  ```ts
+  { schemas: z.array(z.string()).optional(), userName: Texto, externalId: Texto, displayName: Texto, active: z.union([z.boolean(), z.string()]).nullish(), emails: z.array(EmailSchema).nullish(), name: z .object({ formatted: Texto, givenName: Texto, familyName: Texto }) .passthrough() .nullish(), 'urn:ietf:params:scim:schemas:extension:enterprise:2.0:User': z .object({ department: Texto }) .passthrough() .nullish(), }
+  ```
+- **PatchOpSchema** (`supabase/functions/scim-server/schema.ts`, z.object):
+  ```ts
+  { schemas: z.array(z.string()).optional(), Operations: z .array( z .object({ op: z.string().min(1), path: z.string().nullish(), value: z.unknown() }) .passthrough() ) .nonempty(), }
+  ```
+- **MemberSchema** (`supabase/functions/scim-server/schema.ts`, z.object):
+  ```ts
+  { value: Texto, display: Texto }
+  ```
+- **GroupSchema** (`supabase/functions/scim-server/schema.ts`, z.object):
+  ```ts
+  { schemas: z.array(z.string()).optional(), displayName: Texto, externalId: Texto, members: z.array(MemberSchema).nullish(), }
+  ```
 - **RequestBodySchema** (`supabase/functions/sefaz-dfe-puxar/index.ts`, z.object):
   ```ts
   { empresa_id: z.string().uuid().optional(), // Enviados pelo sefaz-dfe-dispatcher: restringe ao certificado do cursor elegível. cnpj: z.string().optional(), ambiente: z.enum(['producao', 'homologacao']).optional(), }
@@ -2343,6 +2390,14 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```ts
   { anomaliaId: z.string().uuid(), evento: z.enum(['confirmada', 'falso_positivo', 'parecer', 'reaberta']), }
   ```
+- **SamlFinalizeSchema** (`supabase/functions/sso-callback/schema.ts`, z.object):
+  ```ts
+  { kind: z.enum(['saml-finalize', 'saml_finalize']), provider_id: z.string().trim().min(1), }
+  ```
+- **OidcCallbackSchema** (`supabase/functions/sso-callback/schema.ts`, z.object):
+  ```ts
+  { code: z.string().min(1), state: z.string().min(1), verifier: z.string().nullable(), }
+  ```
 - **Schema** (`supabase/functions/sso-generate-metadata/index.ts`, z.object):
   ```ts
   { tipo: z.enum(['oidc', 'saml']), nome: z.string().optional() }
@@ -2350,6 +2405,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 - **Schema** (`supabase/functions/sso-initiate/index.ts`, z.object):
   ```ts
   { provider_id: z.string().uuid(), redirect_to: z.string().url().optional().nullable(), }
+  ```
+- **RequestSchema** (`supabase/functions/sso-logout/schema.ts`, z.object):
+  ```ts
+  { provider_id: z.string().trim().min(1), return_origin: z.string().url().optional(), }
   ```
 - **Schema** (`supabase/functions/sso-test-login/index.ts`, z.object):
   ```ts
@@ -2363,7 +2422,12 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```ts
   { full_name: z.string().optional(), avatar_url: z.string().url().nullable().optional(), telefone: z.string().nullable().optional(), }
   ```
-- **_TokenSchema** (`supabase/functions/validar-token-contador/index.ts`, z.object):
+- **RequestSchema** (`supabase/functions/upload-anexo/schema.ts`, z.object):
+  ```ts
+  { arquivo: z .instanceof(File, { message: 'Campo "arquivo" é obrigatório.' }) .superRefine((arquivo, ctx) => { if (arquivo.size === 0 || arquivo.size > TAMANHO_MAX) { ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Arquivo vazio ou acima de 10MB.', params: { status: 413, codigo: 'arquivo_tamanho' }, }); } else if (!MIME_RE.test(arquivo.type)) { ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Tipo MIME do arquivo inválido.', params: { status: 415, codigo: 'conteudo_invalido' }, }); } }), entidade_tipo: z.enum(ENTIDADES, { errorMap: () => ({ message: 'entidade_tipo fora da lista aceita.' }), }), entidade_id: z.string().regex(UUID_RE, 'entidade_id precisa ser UUID.'), }
+  ```
+  - Regras cruzadas (refine): “Arquivo vazio ou acima de 10MB.”
+- **_TokenSchema** (`supabase/functions/validar-token-contador/schema.ts`, z.object):
   ```ts
   { token: z.string().min(10) }
   ```
@@ -2379,9 +2443,9 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```ts
   { ids: z.array(z.string().uuid()).optional(), source: z.string().trim().min(1).optional(), status: z.string().trim().min(1).optional(), limit: z.number().int().min(1).max(500).optional(), }
   ```
-- **RetryBodySchema** (`supabase/functions/webhook-retry-worker/index.ts`, z.object):
+- **RetryBodySchema** (`supabase/functions/webhook-retry-worker/schema.ts`, z.object):
   ```ts
-  { limit: z.number().int().min(1).max(200).optional() }
+  { trigger: z.enum(['cron', 'replay']).optional(), limit: z.number().int().min(1).max(200).optional(), }
   ```
 - **_WebhookSimSchema** (`supabase/functions/webhook-simulator/index.ts`, z.object):
   ```ts
@@ -3762,6 +3826,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
   if (!hist?.length) return 0; const ord = [...hist].sort((a, b) => (a.ano !== b.ano ? b.ano - a.ano : b.mes - a.mes)); const ant = ord.filter((f) => f.ano < ano || (f.ano === ano && f.mes < mes)); const u12 = ant.slice(0, 12); const soma = u12.reduce((a, f) => a + (f.total_folha || 0), 0); return u12.length < 12 && u12.length > 0 ? (soma / u12.length) * 12 : soma;
   ```
+- **depoisDoSunset()** — `supabase/functions/_shared/versioned-contract_test.ts`
+  ```
+  Date.parse(SUNSET_V1);
+  ```
 - **validaTimestamp(req: Request)** — `supabase/functions/_shared/webhook-auth.ts`
   ```
   ok: true
@@ -4338,6 +4406,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `MAX_PAGINAS_CONTAS_RECEBER` | `10` | `src/hooks/financial/useContasReceber.ts` |
 | `ANOMALIA_DRAWER_EVENT` | `'open-anomalia-drawer'` | `src/lib/anomalia-routes.ts` |
 | `CICLO_DIAS` | `9000` | `src/lib/barcode-parser.ts` |
+| `CONTRACT_VERSION_HEADER` | `'x-contract-version'` | `src/lib/edge-function-error.ts` |
 | `BOM` | `'\uFEFF'` | `src/lib/export-utils.ts` |
 | `BUFFER_MAX` | `100` | `src/lib/filterHydrationTelemetry.ts` |
 | `MAX_VALUE_LEN` | `32` | `src/lib/format-filter-value.ts` |
@@ -4524,6 +4593,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `LIMITE_PRESUMIDO` | `78000000` | `supabase/functions/_shared/tributario-logic.ts` |
 | `TERCEIROS_PADRAO` | `0.058` | `supabase/functions/_shared/tributario-logic.ts` |
 | `CONTRACT_VERSION_HEADER` | `'x-contract-version'` | `supabase/functions/_shared/versioned-contract.ts` |
+| `DEPRECACAO_V1_PADRAO` | `'2026-11-25T00:00:00Z'` | `supabase/functions/_shared/versioned-contract.ts` |
+| `SUNSET_V1` | `'2027-01-31T00:00:00Z'` | `supabase/functions/_shared/versioned-contract_test.ts` |
 | `JANELA_TIMESTAMP_MS` | `5` | `supabase/functions/_shared/webhook-auth.ts` |
 | `NONCE_HEADER` | `'x-webhook-nonce'` | `supabase/functions/_shared/webhook-auth.ts` |
 | `MESES_MINIMOS_ATIVIDADE` | `12` | `supabase/functions/_shared/credito/regras.ts` |
@@ -4534,6 +4605,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `PESO_ENTREGUE` | `1` | `supabase/functions/_shared/obrigacoes/conformidade.ts` |
 | `PESO_ATRASADO` | `0.6` | `supabase/functions/_shared/obrigacoes/conformidade.ts` |
 | `PESO_VENCE_HOJE` | `0.8` | `supabase/functions/_shared/obrigacoes/conformidade.ts` |
+| `ORIGEM_TESTE` | `'http://localhost:5173'` | `supabase/functions/_shared/testing/contract-harness.ts` |
+| `SEGREDO` | `'segredo-de-teste-contrato'` | `supabase/functions/_shared/testing/contracts.registry.ts` |
+| `UUID_USUARIO` | `'11111111-1111-4111-8111-111111111111'` | `supabase/functions/_shared/testing/contracts.registry.ts` |
+| `SEGREDO` | `'segredo-matriz-seguranca'` | `supabase/functions/_shared/testing/security_matrix_test.ts` |
 | `ASAAS_FETCH_TIMEOUT_MS` | `10000` | `supabase/functions/asaas-proxy/index.ts` |
 | `BLING_API_BASE` | `'https://api.bling.com.br/Api/v3'` | `supabase/functions/bling-proxy/index.ts` |
 | `BLING_AUTH_BASE` | `'https://www.bling.com.br/Api/v3/oauth'` | `supabase/functions/bling-proxy/index.ts` |
@@ -4560,14 +4635,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `ADMIN_TIMEOUT_MS` | `5000` | `supabase/functions/mcp-query/index.ts` |
 | `TIMEOUT_CANAL_MS` | `5000` | `supabase/functions/monitor-health/index.ts` |
 | `COOLDOWN_ALERTA_MS` | `2` | `supabase/functions/monitor-health/index.ts` |
-| `CHAVE_NOTIFICADO` | `'notificado_em'` | `supabase/functions/monitor-health/index.ts` |
-| `UUID_A` | `'11111111-1111-4111-8111-111111111111'` | `supabase/functions/nfe-vinculo-proxy/index_test.ts` |
-| `UUID_B` | `'22222222-2222-4222-8222-222222222222'` | `supabase/functions/nfe-vinculo-proxy/index_test.ts` |
-| `ANO_INICIO_APROPRIACAO` | `2027` | `supabase/functions/reprocessar-creditos-ibscbs/index.ts` |
-| `LOTE_PADRAO` | `200` | `supabase/functions/reprocessar-creditos-ibscbs/index.ts` |
-| `ENTERPRISE_URN` | `'urn:ietf:params:scim:schemas:extension:enterprise:2.0:user'` | `supabase/functions/scim-server/index.ts` |
-| `USER_URN` | `'urn:ietf:params:scim:schemas:core:2.0:user'` | `supabase/functions/scim-server/index.ts` |
-| … +49 linhas — lista completa em `context.json` | | |
+| … +56 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5276,7 +5344,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Conta de débito e crédito devem ser diferentes | `src/components/contabilidade/contabilizacao-automatica/useContabilizacaoMutations.ts` |
 | Contas de débito e crédito devem ser diferentes | `src/components/contabilidade/contabilizacao-automatica/useContabilizacaoMutations.ts` |
 | Falha na simulação:  | `src/components/contabilidade/contabilizacao-automatica/useContabilizacaoMutations.ts` |
-| … +843 linhas — lista completa em `context.json` | |
+| … +848 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5335,7 +5403,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261101120500_rls_elisao_catalogo.sql` |
 | `admin_global` | `supabase/migrations/20261101120500_rls_elisao_catalogo.sql` |
 
-## K. Testes como especificação (4493 testes em 407 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4548 testes em 417 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5406,6 +5474,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/hooks/__tests__/useNotasFiscaisLocais.test.ts` | 17 | notas fiscais locais — leitura real do banco · traduz o status TEXT da tabela para o enum da tela · usa a URL de arquivo que existe e devolve undefined quando não há arquivo · recusa URL de origem desconhecida gravada na nota … |
 | `src/lib/__tests__/cfc-validator.test.ts` | 17 | validarFormatoCFC · aceita 4 níveis · aceita 5 níveis com subconta 1-3 dígitos · rejeita formatos inválidos … |
 | `src/lib/__tests__/csv-importer.test.ts` | 17 | csv-importer — faturamento · parse UTF-8 com separador  · parse com separador  · parse com separador TAB … |
+| `src/lib/__tests__/edge-function-error.test.ts` | 17 | EdgeFunctionError flags · classifica status em auth/forbidden/client/server · normalizeEdgeError · usa mensagem do body quando presente em FunctionsHttpError … |
 | `src/lib/__tests__/ofx-parser-xlsx-valor.test.ts` | 17 | parseExcel — valor monetario BRL · nao perde a grandeza de 1.234,56 (antes virava 1.234) · preserva a grandeza do negativo e o classifica como debito · rejeita celula nao numerica em vez de criar transacao NaN … |
 | `src/lib/nfe/__tests__/pre-validar-ibscbs.test.ts` | 17 | preValidarIbscbs · nota regular completa passa sem achados · UB12-10: CRT 3 a partir de 03/08/2026 sem grupo bloqueia o envio · UB12-10 não vale antes de 03/08/2026 … |
 | `src/lib/reforma-tributaria/__tests__/regras-tipos.test.ts` | 17 | LinhaCronograma — shape e campos obrigatórios (etapa 13) · todos os 10 campos obrigatórios presentes em cada linha · cobertura: há linhas para cada ano de 2026 a 2033 · 2026 — ibsMun=0 (ano-teste, art. 343 LC 214/2025) … |
@@ -5431,7 +5500,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/hooks/__tests__/useAcordosParcelamento.pagamento.test.tsx` | 14 | registrarPagamento · grava data_pagamento e valor_pago na parcela · quita o acordo quando todas as parcelas estão pagas · quita o acordo e reverte contas_receber vinculadas para  … |
 | `src/hooks/__tests__/usePreferenciasSistema.test.tsx` | 14 | usePreferenciasSistema — estados de leitura · carregado=false enquanto a leitura está pendente · carregado=true com os defaults quando não há registro · carrega o payload salvo mesclado aos defaults … |
 | `src/lib/__tests__/collection-engine.test.ts` | 14 | collection-engine :: calculateCollectionStage · retorna null para status pago ou cancelado · classifica como PREVENTIVA quando ainda não venceu · classifica como LEMBRETE entre 0 e 5 dias de atraso … |
-| `src/lib/__tests__/edge-function-error.test.ts` | 14 | EdgeFunctionError flags · classifica status em auth/forbidden/client/server · normalizeEdgeError · usa mensagem do body quando presente em FunctionsHttpError … |
 | `src/lib/contabil/__tests__/termos-livro.test.ts` | 14 | formatarDataIso · converte ISO para dd/MM/yyyy · não altera entrada inválida · dataPorExtenso … |
 | `src/lib/sso/__tests__/sandbox-bulk-runner.test.ts` | 14 | runBulk — classification · classifica seria_jit para usuário novo elegível · classifica usuario_existente quando user_exists=true · classifica sem_email quando email vazio … |
 | `src/lib/tributario/__tests__/alertas-conformidade.test.ts` | 14 | avaliarAlertasConformidade — regras isoladas · não emite alertas para série vazia · não emite alertas quando o score está saudável e estável · emite score_baixo abaixo do mínimo e escala para crítica … |
@@ -5499,7 +5567,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/tributario/__tests__/catalogos-coerencia-ufs.test.ts` | 10 | coerência das UFs entre catálogo e motor ICMS · cobre as 27 unidades federativas · não acusa divergência quando o catálogo espelha o motor · detecta alíquota interna divergente (regressão MA/PI/RN) … |
 | `src/lib/tributario/__tests__/sanitizacao-parametros.test.ts` | 10 | sanitizarParametros — domínio legal dos parâmetros · limita percentuais ao intervalo [0, 100] · renormaliza o mix quando serviços + indústria + revenda excede 100% · neutraliza NaN, Infinity e valores negativos … |
 | `src/lib/tributario/calculadora/__tests__/atividade-cnae.test.ts` | 10 | normalizarCnae · normaliza %s para %s · rejeita entrada inválida %s · derivarAtividadePresumido … |
-| `supabase/functions/convidar-usuario/index.test.ts` | 10 | convite de usuário: preflight não exige autenticação · convite de usuário: anônimo não alcança Auth nem banco · convite de usuário: payload inválido não cria convite · convite de usuário: rate limit bloqueia antes de consultar ou convidar … |
+| `supabase/functions/convidar-usuario/index.test.ts` | 10 | convite de usuário: preflight não exige autenticação · convite de usuário: anônimo não alcança Auth nem banco · convite de usuário: payload inválido devolve 422 com os campos e não cria convite · convite de usuário: rate limit bloqueia antes de consultar ou convidar … |
 | `supabase/functions/sso-callback/build-profile-sync-delta.test.ts` | 10 | idempotência: incoming idêntico ao current → changes/updates vazios · idempotência: espaços extras nas pontas (incoming) são ignorados · idempotência: espaços extras no current também são ignorados · idempotência: incoming vazio/whitespace-only nunca sobrescreve … |
 | `src/components/admin/telemetry/__tests__/TelemetryCharts.test.tsx` | 9 | TelemetryCharts · renders nothing when rows is empty · renders three chart cards when rows have data · renders without error for timeFilter=%s … |
 | `src/components/contabilidade/elisao/__tests__/nova-simulacao-elisao.test.tsx` | 9 | NovaSimulacaoElisaoDialog · preenche faturamento e compras com os dados reais do periodo · nao conta folha nem impostos como compras (nao geram credito de CBS/IBS) · nao soma notas de compra (sem cliente) ao faturamento … |
@@ -5577,7 +5645,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/pages/__tests__/notas-fiscais-arquivos-reais.test.tsx` | 7 | /notas-fiscais — lista e arquivos reais · sem notas mostra estado vazio e não divide por zero na taxa de autorização · abre só o XML/DANFE que a nota realmente tem · não abre XML de host desconhecido mesmo gravado na nota … |
 | `src/pages/auth/__tests__/CorporateOnboarding.test.tsx` | 7 | /auth/corporate — CorporateOnboarding · renderiza o formulário inicial sem providers nem chamadas SSO · domínio SEM match em allowed_domains: mostra fallback e navega para /auth com o e-mail · domínio COM match sem force_sso: lista providers e dispara invoke ao escolher manualmente … |
 | `src/pages/auth/__tests__/CorporateOnboardingUi.test.tsx` | 7 | /auth/corporate · CTAs aparecem nos momentos corretos · estado inicial: não exibe nenhum dos CTAs contextuais · domínio sem providers: exibe  · domínio com provider sem force: NÃO mostra cancelar/tentar novamente, só lista o provider … |
+| `supabase/functions/n8n-callback/index.test.ts` | 7 | n8n-callback: OPTIONS responde 200 sem tocar body ou DB · n8n-callback: 405 para método inválido · n8n-callback: 503 quando o segredo não está configurado · n8n-callback: 401 com segredo incorreto … |
 | `supabase/functions/reprocessar-creditos-ibscbs/__tests__/reprocessar_test.ts` | 7 | montarCreditos — nota 2026 destacada gera credito informativo (saldo 0) · montarCreditos — nota 2027+ destacada gera credito apropriavel (saldo cheio) · montarCreditos — sem grupo nao inventa credito · montarCreditos — grupo presente com valores zerados nao gera credito … |
+| `supabase/functions/upload-anexo/index.test.ts` | 7 | upload-anexo: 405 fora de POST · upload-anexo: anônimo não chega ao Zod nem ao banco · upload-anexo: corpo que não é multipart vira 422 (antes 500) · upload-anexo: ${nome} → ${status} ${codigo} … |
+| `supabase/functions/validar-token-contador/index.test.ts` | 7 | validar-token-contador: token ausente ou curto é 422 de contrato · validar-token-contador: assinatura com outra chave é 401 (E-166) · validar-token-contador: sem nenhuma chave configurada falha fechado (401) · validar-token-contador: com a chave dedicada, a service role não valida … |
 | `src/components/admin/__tests__/fiscal-health-ibscbs.test.tsx` | 6 | FiscalHealthBadge -- metrica IBS/CBS nao fabricada (etapa 57) · sem empresaId -> badge IBS/CBS nao aparece · com empresaId mas sem verificacao previa -> badge IBS/CBS nao aparece · 20 de 100 sem IBS/CBS -> exibe IBS/CBS 80% … |
 | `src/components/contabilidade/contabilizacao-automatica/buildDryRunPayload.test.ts` | 6 | buildDryRunPayload · passa no schema strict (sem lote_quantidade, evento_id uuid) · com ignoreRules envia ignore_rules e continua válido · categoria  … |
 | `src/components/reforma-tributaria/__tests__/AlertasTributarios.test.tsx` | 6 | AlertasTributarios — escopo de empresa (E-051) · sem empresa escolhida, consulta as empresas do seletor em lista explícita · usa a empresa do filtro do dashboard · sem nenhuma empresa, pede seleção em vez de afirmar que está tudo em dia … |
@@ -5612,7 +5683,9 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/test/scenarios/__tests__/indices-simulation.spec.ts` | 6 | simulação de índices contábeis · executa ${CENARIOS} cenários sem NaN, Infinity ou exceção · empresa sem movimento não gera indicadores de razão zerados (usa  · classificação é monotônica em relação ao valor … |
 | `supabase/functions/_shared/sefaz/__tests__/manifestacao_test.ts` | 6 | buildInfEvento gera Id ID<tipo><chave><seq2> · buildInfEvento inclui xJust apenas em 210240 · buildEnvEvento serializa envelope SOAP · recepcaoEventoEndpoint distingue produção/homologação … |
 | `supabase/functions/gerar-alertas-tributarios/__tests__/alertas_rt_test.ts` | 6 | CRT 3 (lucro_presumido) com NF-e sem IBS/CBS apos FG gera alerta alto · CRT 3 com todas as NF-e com IBS/CBS nao gera alerta · Simples Nacional com NF-e sem IBS/CBS apos 01/12/2026 gera alerta · Simples Nacional sem NF-e pendente nao gera alerta … |
+| `supabase/functions/scim-server/index.test.ts` | 6 | scim-server: discovery é público · scim-server: sem token, token inválido e token expirado são 401 · scim-server: ${nome} → 400 invalidValue · scim-server: corpo que não é JSON é 400 invalidSyntax … |
 | `supabase/functions/sefaz-dfe-puxar/__tests__/integration_test.ts` | 6 | runPuxador processa NFe + evento e avança cursor · runPuxador — cStat=137 (empty) não persiste nada · runPuxador — cStat=656 (rate_limit) marca erro no cursor sem persistir docs · runPuxador — reprocessamento é idempotente (mesmo NSU não avança cursor duas vezes) … |
+| `supabase/functions/webhook-retry-worker/index.test.ts` | 6 | webhook-retry-worker: 405 fora de POST (E-166) · webhook-retry-worker: sem credencial interna é 401 e não desenfileira · webhook-retry-worker: limit fora do contrato é 422 · webhook-retry-worker: reenvia o Asaas com o token e marca sucesso … |
 | `src/components/__tests__/regression-fixes.test.tsx` | 5 | EmpresaHeroKPI (regressão: require() no render quebrava a página) · renderiza sem lançar com dados consolidados · PageHeader (regressão: prop icon era aceito e nunca renderizado) · renderiza o ícone quando fornecido … |
 | `src/components/admin/telemetry/__tests__/RetentionPoliciesPanel.test.tsx` | 5 | RetentionPoliciesPanel · sinaliza cobertura total quando todas as tabelas têm política · destaca tabelas sem política de retenção · filtra apenas as tabelas com registros vencidos … |
 | `src/components/auth/__tests__/ProtectedRoute.mfa.test.tsx` | 5 | ProtectedRoute + n?vel de garantia · libera quem n?o tem fator MFA (aal1 para aal1) · bloqueia a rota e pede o c?digo quando h? fator e a sess?o ? aal1 · libera depois que a sess?o vira aal2 … |
@@ -5634,12 +5707,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/__tests__/secure-random.test.ts` | 5 | secureRandomInt · returns integers inside [min, max) · handles a single-element range and rejects inverted bounds · rejects ranges wider than the 32-bit source instead of looping … |
 | `src/lib/tributario/__tests__/catalogos-lotes.test.ts` | 5 | buscarReferenciasFiscais — leitura em lotes · divide 301 NCMs em dois lotes e soma as linhas dos dois · divide cClassTribs no mesmo tamanho de lote · le os fundamentos dos mesmos codigos sem contá-los como lote de catalogo … |
 | `src/lib/tributario/__tests__/catalogos-saude.test.ts` | 5 | calcularSaudeCatalogos · retorna saudável e score 100 sem divergências nem rejeições · classifica como crítico quando há divergência crítica · conta rejeições de overlay como atenção mesmo sem divergências … |
-| `src/lib/tributario/__tests__/restauracao-snapshot.test.ts` | 5 | restauração reprodutível de snapshots · remove campos opcionais ausentes no snapshot · preserva os campos presentes no snapshot · não muta o objeto de parâmetros correntes … |
-| `src/routes/__tests__/matriz-papeis.contract.test.ts` | 5 | MATRIZ_PAPEIS.md × requiredRoles das rotas (E-030) · o parser encontra as rotas protegidas por papel no código · o documento lista exatamente as rotas com requiredRoles, com os mesmos papéis · as 9 rotas do E-030 aparecem no documento … |
-| `src/types/__tests__/tipo-cobranca-vocabulario.test.ts` | 5 | vocabulário de tipo_cobranca · as opções de Contas a Receber são todas valores do enum do banco · nenhuma opção oferece o valor inexistente  · cartão aparece dividido em crédito e débito, como no banco … |
-| `supabase/functions/ci-security-gate-log/index.test.ts` | 5 | ci-security-gate-log: OPTIONS responde 200 sem efeitos colaterais · ci-security-gate-log: 405 em método diferente de POST · ci-security-gate-log: 503 quando o segredo não está configurado · ci-security-gate-log: 401 com segredo incorreto e zero efeitos antes do guard … |
-| `supabase/functions/monitor-health/index.test.ts` | 5 | problema novo: grava alerta e notifica · alerta não lido das últimas 2h: não grava e não notifica · alerta já marcado como lido e incidente persistindo: grava de novo, mas NÃO notifica · recriações sem envio não renovam o cooldown: passadas 2h do envio, o lembrete volta … |
-| … +107 linhas — lista completa em `context.json` | | |
+| … +117 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -5798,21 +5866,41 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `asaas` | `supabase/functions/stress_test.ts` |
 | `asaas` | `supabase/functions/_shared/asaas-config.ts` |
 | `asaas` | `supabase/functions/_shared/asaas-config_test.ts` |
+| `asaas` | `supabase/functions/_shared/compat-harness.ts` |
+| `asaas` | `supabase/functions/_shared/contract-coverage_test.ts` |
+| `notify` | `supabase/functions/_shared/contract-coverage_test.ts` |
+| `asaas` | `supabase/functions/_shared/contract-schemas_test.ts` |
+| `invoke(` | `supabase/functions/_shared/contract_matrix_test.ts` |
 | `asaas` | `supabase/functions/_shared/cors.ts` |
+| `notify` | `supabase/functions/_shared/create-handler-gate_test.ts` |
 | `enqueue(` | `supabase/functions/_shared/edge-observability.ts` |
 | `enqueue(` | `supabase/functions/_shared/edge-observability_test.ts` |
 | `asaas` | `supabase/functions/_shared/rate-limit.ts` |
 | `asaas` | `supabase/functions/_shared/rate-limit_test.ts` |
 | `asaas` | `supabase/functions/_shared/resilience.ts` |
 | `asaas` | `supabase/functions/_shared/resilience_test.ts` |
+| `notify` | `supabase/functions/_shared/schema-por-funcao_test.ts` |
 | `notify` | `supabase/functions/_shared/sql-write-guard.ts` |
 | `asaas` | `supabase/functions/_shared/validation.ts` |
+| `asaas` | `supabase/functions/_shared/validation_test.ts` |
 | `enqueue(` | `supabase/functions/_shared/sefaz/__mocks__/soap-mock.ts` |
+| `asaas` | `supabase/functions/_shared/testing/contract-harness.ts` |
+| `invoke(` | `supabase/functions/_shared/testing/contract-harness.ts` |
+| `asaas` | `supabase/functions/_shared/testing/contract-harness_test.ts` |
+| `invoke(` | `supabase/functions/_shared/testing/contract-harness_test.ts` |
+| `asaas` | `supabase/functions/_shared/testing/contracts.fixtures_test.ts` |
+| `invoke(` | `supabase/functions/_shared/testing/contracts.fixtures_test.ts` |
+| `asaas` | `supabase/functions/_shared/testing/contracts.registry.ts` |
+| `notify` | `supabase/functions/_shared/testing/contracts.registry.ts` |
+| `asaas` | `supabase/functions/_shared/testing/security_matrix_test.ts` |
+| `invoke(` | `supabase/functions/_shared/testing/security_matrix_test.ts` |
 | `asaas` | `supabase/functions/asaas-proxy/index.ts` |
 | `invoke(` | `supabase/functions/asaas-proxy/index.ts` |
 | `asaas` | `supabase/functions/asaas-proxy/test_plan.ts` |
+| `asaas` | `supabase/functions/asaas-webhook/compat_test.ts` |
 | `asaas` | `supabase/functions/asaas-webhook/index.ts` |
 | `asaas` | `supabase/functions/bling-proxy/index.ts` |
+| `invoke(` | `supabase/functions/conciliacao-proxy/index_test.ts` |
 | `enqueue(` | `supabase/functions/copilot-global/index.ts` |
 | `asaas` | `supabase/functions/enviar-alerta-email/html.ts` |
 | `asaas` | `supabase/functions/enviar-alerta-email/index.ts` |
@@ -6235,4 +6323,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | no limite de 400 linhas do eslint) e mantido aqui porque o problema nao e | `src/lib/paginar-postgrest.ts` |
 | * O PostgREST corta a resposta no seu limite de linhas e nao sinaliza o corte, | `src/lib/paginar-postgrest.ts` |
 | * Y-coordinate (mm) onde o conteúdo da página deve começar, | `src/lib/pdf-layout.ts` |
-| … +593 linhas — lista completa em `context.json` | |
+| … +620 linhas — lista completa em `context.json` | |

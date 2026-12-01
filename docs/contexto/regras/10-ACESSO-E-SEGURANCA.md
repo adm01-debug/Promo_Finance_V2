@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `759074cb0e` · branch `main` · 2026-12-01 03:36 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `def3456eda` · branch `main` · 2026-12-01 06:08 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -308,7 +308,7 @@
 >
 > Origem: `supabase/migrations/20260314212617_0a1622f1-b87c-45b4-96af-b589c5f843e0.sql`, `supabase/migrations/20260314213748_9f7b6de3-00ed-4be1-a331-21da0a4ce4d2.sql`, `supabase/migrations/20260518165422_5d19ef90-1069-47a2-9850-897c841223f5.sql`, `supabase/migrations/20260531123734_e923a347-4d43-4af5-b68f-db154ca7f62b.sql`, `supabase/migrations/20260531123935_090ff7cb-3843-4573-a977-3eae18581dd7.sql`, `supabase/migrations/20260711183150_5cd96ae1-0804-4d73-b367-904722df8877.sql`, `supabase/migrations/20260728104255_519fc6e0-ce25-48fc-870f-064bbcff22cb.sql`, `supabase/migrations/20260728173440_c9548968-94e3-4c53-939e-2d7cf890be29.sql`, `supabase/migrations/20260728213519_18e89190-27ac-4f1a-9ec9-0fa78dd00208.sql`, `supabase/migrations/20260728215040_cc625266-ea37-4fa7-9fc3-02b304292281.sql`, `supabase/migrations/20260728215129_68943d1e-0b53-4955-980b-d5c220bdfc46.sql`, `supabase/migrations/20260825230000_initplan_rls_e67.sql`, `supabase/migrations/20260902240000_fix_rls_gaps_pos_pr54.sql`
 
-## Onde o RLS é IGNORADO (service_role) — 382 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 383 arquivo(s)
 
 - `db/functions/observability/capture_slow_queries.sql`
 - `db/functions/retention/cleanup_log_tables.sql`
@@ -365,10 +365,12 @@
 - `supabase/functions/_shared/auth-guard_test.ts`
 - `supabase/functions/_shared/console-persist.ts`
 - `supabase/functions/_shared/contract-coverage_test.ts`
+- `supabase/functions/_shared/handler-deps.ts`
 - `supabase/functions/_shared/nfe/xml-storage.ts`
 - `supabase/functions/_shared/observability.ts`
 - `supabase/functions/_shared/proxy-audit.ts`
 - `supabase/functions/_shared/sefaz/pfx.ts`
+- `supabase/functions/_shared/testing/contracts.registry.ts`
 - `supabase/functions/_shared/webhook-auth.ts`
 - `supabase/functions/_shared/webhook-idempotency.ts`
 - `supabase/functions/aceitar-convite/index.ts`
@@ -378,11 +380,9 @@
 - `supabase/functions/analyze-document/index.ts`
 - `supabase/functions/asaas-proxy/index.test.ts`
 - `supabase/functions/asaas-proxy/index.ts`
-- `supabase/functions/asaas-webhook/index.test.ts`
 - `supabase/functions/benchmarking-setorial/index.ts`
 - `supabase/functions/bitrix24-sync/index.ts`
 - `supabase/functions/bitrix24-webhook/index.test.ts`
-- `supabase/functions/bitrix24-webhook/index.ts`
 - `supabase/functions/bling-proxy/index.ts`
 - `supabase/functions/bling-webhook/index.test.ts`
 - `supabase/functions/bling-webhook/index.ts`
@@ -390,6 +390,7 @@
 - `supabase/functions/calcular-slo-metrics-diario/index.ts`
 - `supabase/functions/categorizar-despesa/index.ts`
 - `supabase/functions/ci-security-gate-log/index.ts`
+- `supabase/functions/ci-security-gate-log/schema.ts`
 - `supabase/functions/cnpja-lookup/index.ts`
 - `supabase/functions/comparar-benchmark-setorial/index.ts`
 - `supabase/functions/compare-schemas/index.ts`
@@ -452,7 +453,6 @@
 - `supabase/functions/processar-solicitacao-lgpd/index.ts`
 - `supabase/functions/relatorio-diario-anomalias/index.ts`
 - `supabase/functions/reprocessar-creditos-ibscbs/index.ts`
-- `supabase/functions/scim-server/index.ts`
 - `supabase/functions/sefaz-dfe-dispatcher/index.ts`
 - `supabase/functions/send-push-notification/index.test.ts`
 - `supabase/functions/send-push-notification/index.ts`
@@ -460,7 +460,7 @@
 - `supabase/functions/sso-callback/index.ts`
 - `supabase/functions/sso-initiate/index.ts`
 - `supabase/functions/sso-logout/index.ts`
-- … +232 (lista completa em `context.json`)
+- … +233 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 

@@ -6415,7 +6415,7 @@
    "modulo": "components/usuarios",
    "arquivos": 1,
    "testes": 1,
-   "linhas": 151,
+   "linhas": 175,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6444,7 +6444,9 @@
     "VITE_VAPID_PUBLIC_KEY"
    ],
    "flags": [],
-   "papeis": [],
+   "papeis": [
+    "alert"
+   ],
    "diretos": {
     "edges": [
      "convidar-usuario"
@@ -6457,7 +6459,8 @@
    ],
    "depende_de_modulos": [
     "components/ui",
-    "integrations/supabase"
+    "integrations/supabase",
+    "lib"
    ],
    "pacotes_externos": [
     "lucide-react",
@@ -6750,7 +6753,7 @@
    "modulo": "hooks",
    "arquivos": 235,
    "testes": 9,
-   "linhas": 37593,
+   "linhas": 37595,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -8330,7 +8333,7 @@
   {
    "modulo": "hooks/__tests__",
    "arquivos": 0,
-   "testes": 69,
+   "testes": 70,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -8918,7 +8921,7 @@
    "modulo": "lib",
    "arquivos": 70,
    "testes": 2,
-   "linhas": 9778,
+   "linhas": 9839,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -9055,6 +9058,7 @@
     "components/tesouraria",
     "components/tributario",
     "components/ui",
+    "components/usuarios",
     "components/vendedores",
     "components/wrappers",
     "contexts",
@@ -9108,6 +9112,7 @@
     "jspdf-autotable",
     "jszip",
     "lucide-react",
+    "react-hook-form",
     "sonner",
     "tailwind-merge",
     "web-vitals"
@@ -9116,7 +9121,7 @@
   {
    "modulo": "lib/__tests__",
    "arquivos": 0,
-   "testes": 63,
+   "testes": 64,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

@@ -5,25 +5,25 @@
   "vitest",
   "playwright"
  ],
- "total": 581,
+ "total": 603,
  "por_tipo": {
-  "contrato": 9,
+  "contrato": 13,
   "e2e": 36,
   "pytest": 31,
-  "unit": 497
+  "unit": 515
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 367
+   "arquivos": 369
   },
   {
    "padrao": "outro",
-   "arquivos": 118
+   "arquivos": 132
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 53
+   "arquivos": 59
   },
   {
    "padrao": "e2e/",
@@ -694,7 +694,7 @@
   {
    "arquivo": "scripts/security/test_gates_shell.py",
    "tipo": "pytest",
-   "linhas": 665,
+   "linhas": 669,
    "testa": [],
    "casos": 0
   },
@@ -1552,11 +1552,11 @@
   {
    "arquivo": "src/components/usuarios/__tests__/ConviteUsuarioDialog.test.tsx",
    "tipo": "unit",
-   "linhas": 62,
+   "linhas": 89,
    "testa": [
     "src/components/usuarios/ConviteUsuarioDialog.tsx"
    ],
-   "casos": 2
+   "casos": 3
   },
   {
    "arquivo": "src/contexts/__tests__/EmpresaScopeContext.guardaTroca.test.tsx",
@@ -1836,6 +1836,15 @@
     "src/hooks/useCatalogoCclasstrib.ts"
    ],
    "casos": 1
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useCnpjaLookup.erro.test.tsx",
+   "tipo": "unit",
+   "linhas": 66,
+   "testa": [
+    "src/hooks/useCnpjaLookup.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/hooks/__tests__/useConciliacao.confirmar.test.tsx",
@@ -2532,13 +2541,25 @@
    "casos": 12
   },
   {
-   "arquivo": "src/lib/__tests__/edge-function-error.test.ts",
+   "arquivo": "src/lib/__tests__/edge-function-error.fields.test.tsx",
    "tipo": "unit",
-   "linhas": 149,
+   "linhas": 141,
    "testa": [
+    "src/components/ui/form.tsx",
+    "src/components/ui/input.tsx",
     "src/lib/edge-function-error.ts"
    ],
-   "casos": 11
+   "casos": 3
+  },
+  {
+   "arquivo": "src/lib/__tests__/edge-function-error.test.ts",
+   "tipo": "unit",
+   "linhas": 176,
+   "testa": [
+    "src/integrations/supabase/client.ts",
+    "src/lib/edge-function-error.ts"
+   ],
+   "casos": 13
   },
   {
    "arquivo": "src/lib/__tests__/edge-functions.security.test.ts",
@@ -4447,20 +4468,22 @@
   {
    "arquivo": "supabase/functions/_shared/contract_matrix_test.ts",
    "tipo": "contrato",
-   "linhas": 169,
+   "linhas": 321,
    "testa": [
     "supabase/functions/_shared/contract-validator.ts",
+    "supabase/functions/_shared/testing/contract-harness.ts",
+    "supabase/functions/_shared/testing/contracts.registry.ts",
     "supabase/functions/_shared/validation.ts",
     "supabase/functions/_shared/zod.ts"
    ],
-   "casos": 5
+   "casos": 6
   },
   {
    "arquivo": "supabase/functions/_shared/contract-coverage_test.ts",
    "tipo": "contrato",
-   "linhas": 281,
+   "linhas": 505,
    "testa": [],
-   "casos": 9
+   "casos": 14
   },
   {
    "arquivo": "supabase/functions/_shared/contract-response_test.ts",
@@ -4473,6 +4496,17 @@
    "casos": 2
   },
   {
+   "arquivo": "supabase/functions/_shared/contract-schemas_test.ts",
+   "tipo": "contrato",
+   "linhas": 122,
+   "testa": [
+    "supabase/functions/_shared/validation.ts",
+    "supabase/functions/_shared/zod-json-schema.ts",
+    "supabase/functions/_shared/zod.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "supabase/functions/_shared/contract-validator_test.ts",
    "tipo": "contrato",
    "linhas": 49,
@@ -4482,6 +4516,22 @@
     "supabase/functions/_shared/zod.ts"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "supabase/functions/_shared/cors_test.ts",
+   "tipo": "unit",
+   "linhas": 66,
+   "testa": [
+    "supabase/functions/_shared/cors.ts"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "supabase/functions/_shared/create-handler-gate_test.ts",
+   "tipo": "unit",
+   "linhas": 142,
+   "testa": [],
+   "casos": 2
   },
   {
    "arquivo": "supabase/functions/_shared/credito/regras_test.ts",
@@ -4565,6 +4615,16 @@
    "casos": 5
   },
   {
+   "arquivo": "supabase/functions/_shared/schema-por-funcao_test.ts",
+   "tipo": "unit",
+   "linhas": 148,
+   "testa": [
+    "supabase/functions/_shared/fuzzer.ts",
+    "supabase/functions/_shared/zod.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "supabase/functions/_shared/sefaz/__mocks__/soap-mock_test.ts",
    "tipo": "unit",
    "linhas": 169,
@@ -4611,6 +4671,47 @@
    "casos": 6
   },
   {
+   "arquivo": "supabase/functions/_shared/testing/contract-harness_test.ts",
+   "tipo": "contrato",
+   "linhas": 83,
+   "testa": [
+    "supabase/functions/_shared/testing/contract-harness.ts",
+    "supabase/functions/_shared/webhook-auth.ts"
+   ],
+   "casos": 6
+  },
+  {
+   "arquivo": "supabase/functions/_shared/testing/contracts.fixtures_test.ts",
+   "tipo": "contrato",
+   "linhas": 117,
+   "testa": [
+    "supabase/functions/_shared/testing/contract-harness.ts",
+    "supabase/functions/_shared/testing/contracts.registry.ts"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "supabase/functions/_shared/testing/contracts.registry_test.ts",
+   "tipo": "contrato",
+   "linhas": 77,
+   "testa": [
+    "supabase/functions/_shared/testing/contracts.registry.ts"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "supabase/functions/_shared/testing/security_matrix_test.ts",
+   "tipo": "unit",
+   "linhas": 211,
+   "testa": [
+    "supabase/functions/_shared/testing/contract-harness.ts",
+    "supabase/functions/_shared/testing/contracts.registry.ts",
+    "supabase/functions/_shared/webhook-auth.ts",
+    "supabase/functions/asaas-webhook/index.ts"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "supabase/functions/_shared/tributario-logic_test.ts",
    "tipo": "unit",
    "linhas": 54,
@@ -4622,32 +4723,41 @@
   {
    "arquivo": "supabase/functions/_shared/validation_test.ts",
    "tipo": "unit",
-   "linhas": 91,
+   "linhas": 142,
    "testa": [
     "supabase/functions/_shared/validation.ts",
     "supabase/functions/_shared/zod.ts"
    ],
-   "casos": 6
+   "casos": 8
   },
   {
    "arquivo": "supabase/functions/_shared/versioned-contract_test.ts",
    "tipo": "contrato",
-   "linhas": 95,
+   "linhas": 260,
    "testa": [
     "supabase/functions/_shared/versioned-contract.ts",
     "supabase/functions/_shared/zod.ts"
    ],
-   "casos": 6
+   "casos": 16
   },
   {
    "arquivo": "supabase/functions/_shared/webhook-auth_test.ts",
    "tipo": "unit",
-   "linhas": 222,
+   "linhas": 380,
    "testa": [
     "supabase/functions/_shared/cors.ts",
     "supabase/functions/_shared/webhook-auth.ts"
    ],
-   "casos": 6
+   "casos": 13
+  },
+  {
+   "arquivo": "supabase/functions/_shared/webhook-pipeline_test.ts",
+   "tipo": "unit",
+   "linhas": 77,
+   "testa": [
+    "supabase/functions/_shared/webhook-pipeline.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "supabase/functions/analise-fluxo-ia/auth_test.ts",
@@ -4683,34 +4793,65 @@
   {
    "arquivo": "supabase/functions/asaas-proxy/index.test.ts",
    "tipo": "unit",
-   "linhas": 132,
+   "linhas": 134,
    "testa": [
     "supabase/functions/asaas-proxy/index.ts"
    ],
    "casos": 3
   },
   {
-   "arquivo": "supabase/functions/asaas-webhook/index.test.ts",
+   "arquivo": "supabase/functions/asaas-webhook/compat_test.ts",
    "tipo": "unit",
-   "linhas": 77,
+   "linhas": 11,
    "testa": [
+    "supabase/functions/_shared/compat-harness.ts",
     "supabase/functions/asaas-webhook/index.ts"
    ],
-   "casos": 2
+   "casos": 0
+  },
+  {
+   "arquivo": "supabase/functions/asaas-webhook/index.test.ts",
+   "tipo": "unit",
+   "linhas": 108,
+   "testa": [
+    "supabase/functions/_shared/testing/contract-harness.ts",
+    "supabase/functions/asaas-webhook/index.ts"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "supabase/functions/bitrix24-webhook/compat_test.ts",
+   "tipo": "unit",
+   "linhas": 11,
+   "testa": [
+    "supabase/functions/_shared/compat-harness.ts",
+    "supabase/functions/bitrix24-webhook/index.ts"
+   ],
+   "casos": 0
   },
   {
    "arquivo": "supabase/functions/bitrix24-webhook/index.test.ts",
    "tipo": "unit",
-   "linhas": 79,
+   "linhas": 178,
    "testa": [
     "supabase/functions/bitrix24-webhook/index.ts"
    ],
-   "casos": 2
+   "casos": 5
+  },
+  {
+   "arquivo": "supabase/functions/bling-webhook/compat_test.ts",
+   "tipo": "unit",
+   "linhas": 11,
+   "testa": [
+    "supabase/functions/_shared/compat-harness.ts",
+    "supabase/functions/bling-webhook/index.ts"
+   ],
+   "casos": 0
   },
   {
    "arquivo": "supabase/functions/bling-webhook/index.test.ts",
    "tipo": "unit",
-   "linhas": 290,
+   "linhas": 291,
    "testa": [
     "supabase/functions/bling-webhook/index.ts"
    ],
@@ -4739,9 +4880,10 @@
    "tipo": "unit",
    "linhas": 183,
    "testa": [
+    "supabase/functions/_shared/testing/contract-harness.ts",
     "supabase/functions/conciliacao-proxy/index.ts"
    ],
-   "casos": 13
+   "casos": 14
   },
   {
    "arquivo": "supabase/functions/consulta-tributaria/index.test.ts",
@@ -4755,7 +4897,7 @@
   {
    "arquivo": "supabase/functions/contabilizar-evento/index.test.ts",
    "tipo": "unit",
-   "linhas": 479,
+   "linhas": 480,
    "testa": [
     "supabase/functions/contabilizar-evento/index.ts"
    ],
@@ -4764,8 +4906,10 @@
   {
    "arquivo": "supabase/functions/convidar-usuario/index.test.ts",
    "tipo": "unit",
-   "linhas": 177,
+   "linhas": 162,
    "testa": [
+    "supabase/functions/_shared/rate-limit.ts",
+    "supabase/functions/_shared/testing/contract-harness.ts",
     "supabase/functions/convidar-usuario/index.ts"
    ],
    "casos": 10
@@ -4821,6 +4965,16 @@
    "linhas": 119,
    "testa": [
     "supabase/functions/exportar-sped-contribuicoes/layout.ts"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "supabase/functions/external-data/index.test.ts",
+   "tipo": "unit",
+   "linhas": 76,
+   "testa": [
+    "supabase/functions/_shared/testing/contract-harness.ts",
+    "supabase/functions/external-data/index.ts"
    ],
    "casos": 5
   },
@@ -4964,11 +5118,11 @@
   {
    "arquivo": "supabase/functions/n8n-callback/index.test.ts",
    "tipo": "unit",
-   "linhas": 127,
+   "linhas": 155,
    "testa": [
     "supabase/functions/n8n-callback/index.ts"
    ],
-   "casos": 5
+   "casos": 7
   },
   {
    "arquivo": "supabase/functions/nfe-vinculo-proxy/index_test.ts",
@@ -5015,6 +5169,16 @@
     "supabase/functions/reprocessar-creditos-ibscbs/index.ts"
    ],
    "casos": 7
+  },
+  {
+   "arquivo": "supabase/functions/scim-server/index.test.ts",
+   "tipo": "unit",
+   "linhas": 114,
+   "testa": [
+    "supabase/functions/_shared/testing/contract-harness.ts",
+    "supabase/functions/scim-server/index.ts"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "supabase/functions/sefaz-dfe-dispatcher/policy_test.ts",
@@ -5111,6 +5275,25 @@
    "casos": 31
   },
   {
+   "arquivo": "supabase/functions/sso-callback/schema_test.ts",
+   "tipo": "unit",
+   "linhas": 38,
+   "testa": [
+    "supabase/functions/sso-callback/schema.ts"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "supabase/functions/sso-logout/index.test.ts",
+   "tipo": "unit",
+   "linhas": 75,
+   "testa": [
+    "supabase/functions/_shared/testing/contract-harness.ts",
+    "supabase/functions/sso-logout/index.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "supabase/functions/sso-test-login/index.test.ts",
    "tipo": "unit",
    "linhas": 257,
@@ -5184,6 +5367,37 @@
    "casos": 14
   },
   {
+   "arquivo": "supabase/functions/upload-anexo/index.test.ts",
+   "tipo": "unit",
+   "linhas": 120,
+   "testa": [
+    "supabase/functions/_shared/testing/contract-harness.ts",
+    "supabase/functions/upload-anexo/index.ts"
+   ],
+   "casos": 7
+  },
+  {
+   "arquivo": "supabase/functions/validar-token-contador/index.test.ts",
+   "tipo": "unit",
+   "linhas": 123,
+   "testa": [
+    "supabase/functions/_shared/testing/contract-harness.ts",
+    "supabase/functions/validar-token-contador/index.ts"
+   ],
+   "casos": 7
+  },
+  {
+   "arquivo": "supabase/functions/webhook-retry-worker/index.test.ts",
+   "tipo": "unit",
+   "linhas": 117,
+   "testa": [
+    "supabase/functions/_shared/auth-guard.ts",
+    "supabase/functions/_shared/testing/contract-harness.ts",
+    "supabase/functions/webhook-retry-worker/index.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "supabase/functions/webhook-simulator/contract_test.ts",
    "tipo": "contrato",
    "linhas": 112,
@@ -5200,6 +5414,16 @@
     "supabase/functions/whatsapp-ia-proativo/index.ts"
    ],
    "casos": 19
+  },
+  {
+   "arquivo": "supabase/functions/whatsapp-webhook/compat_test.ts",
+   "tipo": "unit",
+   "linhas": 11,
+   "testa": [
+    "supabase/functions/_shared/compat-harness.ts",
+    "supabase/functions/whatsapp-webhook/index.ts"
+   ],
+   "casos": 0
   },
   {
    "arquivo": "supabase/functions/whatsapp-webhook/index.test.ts",
@@ -5361,7 +5585,8 @@
   "src/components/ui/calendar.tsx": 1,
   "src/components/ui/card.tsx": 1,
   "src/components/ui/confirm-dialog.tsx": 1,
-  "src/components/ui/input.tsx": 2,
+  "src/components/ui/form.tsx": 1,
+  "src/components/ui/input.tsx": 3,
   "src/components/ui/label.tsx": 1,
   "src/components/ui/table.tsx": 1,
   "src/components/ui/tabs.tsx": 2,
@@ -5405,7 +5630,7 @@
   "src/hooks/useCategorias.ts": 2,
   "src/hooks/useCentrosCusto.ts": 1,
   "src/hooks/useCertificadosDigitais.ts": 2,
-  "src/hooks/useCnpjaLookup.ts": 1,
+  "src/hooks/useCnpjaLookup.ts": 2,
   "src/hooks/useCobrancas.ts": 1,
   "src/hooks/useConciliacao.ts": 1,
   "src/hooks/useConciliacaoIA.ts": 1,
@@ -5460,7 +5685,7 @@
   "src/hooks/useUrlTab.ts": 1,
   "src/hooks/useUserEmpresas.ts": 1,
   "src/hooks/useWebAuthn.ts": 1,
-  "src/integrations/supabase/client.ts": 2,
+  "src/integrations/supabase/client.ts": 3,
   "src/integrations/supabase/types.ts": 2,
   "src/lib/adaptive-chunk.ts": 1,
   "src/lib/anomalia-routes.ts": 1,
@@ -5487,7 +5712,7 @@
   "src/lib/correlation-id.ts": 1,
   "src/lib/csv-importer.ts": 1,
   "src/lib/currency.ts": 1,
-  "src/lib/edge-function-error.ts": 1,
+  "src/lib/edge-function-error.ts": 2,
   "src/lib/error-tracking.ts": 1,
   "src/lib/export-utils.ts": 1,
   "src/lib/filterHydrationTelemetry.ts": 1,
@@ -5639,15 +5864,16 @@
   "src/types/reforma-tributaria.ts": 1,
   "src/types/tipo-cobranca-rotulo.ts": 1,
   "supabase/functions/_shared/asaas-config.ts": 1,
-  "supabase/functions/_shared/auth-guard.ts": 1,
+  "supabase/functions/_shared/auth-guard.ts": 2,
   "supabase/functions/_shared/carga-tributaria.ts": 1,
   "supabase/functions/_shared/cnae.ts": 1,
+  "supabase/functions/_shared/compat-harness.ts": 4,
   "supabase/functions/_shared/contract-response.ts": 2,
   "supabase/functions/_shared/contract-validator.ts": 2,
-  "supabase/functions/_shared/cors.ts": 2,
+  "supabase/functions/_shared/cors.ts": 3,
   "supabase/functions/_shared/credito/regras.ts": 1,
   "supabase/functions/_shared/edge-observability.ts": 1,
-  "supabase/functions/_shared/fuzzer.ts": 1,
+  "supabase/functions/_shared/fuzzer.ts": 2,
   "supabase/functions/_shared/http-errors.ts": 1,
   "supabase/functions/_shared/load-tester.ts": 1,
   "supabase/functions/_shared/magic-bytes.ts": 1,
@@ -5658,7 +5884,7 @@
   "supabase/functions/_shared/obrigacoes/calendario.ts": 1,
   "supabase/functions/_shared/obrigacoes/catalogo.ts": 1,
   "supabase/functions/_shared/obrigacoes/conformidade.ts": 1,
-  "supabase/functions/_shared/rate-limit.ts": 1,
+  "supabase/functions/_shared/rate-limit.ts": 2,
   "supabase/functions/_shared/resilience.ts": 1,
   "supabase/functions/_shared/rfb-dados-abertos.ts": 2,
   "supabase/functions/_shared/sefaz/gunzip.ts": 3,
@@ -5669,20 +5895,24 @@
   "supabase/functions/_shared/sped/bloco9.ts": 1,
   "supabase/functions/_shared/sped/push-helper.ts": 1,
   "supabase/functions/_shared/sql-write-guard.ts": 1,
+  "supabase/functions/_shared/testing/contract-harness.ts": 13,
+  "supabase/functions/_shared/testing/contracts.registry.ts": 4,
   "supabase/functions/_shared/tributario-logic.ts": 2,
-  "supabase/functions/_shared/validation.ts": 4,
+  "supabase/functions/_shared/validation.ts": 5,
   "supabase/functions/_shared/versioned-contract.ts": 1,
-  "supabase/functions/_shared/webhook-auth.ts": 1,
-  "supabase/functions/_shared/zod.ts": 5,
+  "supabase/functions/_shared/webhook-auth.ts": 3,
+  "supabase/functions/_shared/webhook-pipeline.ts": 1,
+  "supabase/functions/_shared/zod-json-schema.ts": 1,
+  "supabase/functions/_shared/zod.ts": 7,
   "supabase/functions/analise-fluxo-ia/index.ts": 1,
   "supabase/functions/analyze-document/index.ts": 1,
   "supabase/functions/api-keys-manage/index.ts": 1,
   "supabase/functions/asaas-proxy/credit-risk.ts": 1,
   "supabase/functions/asaas-proxy/index.ts": 1,
-  "supabase/functions/asaas-webhook/index.ts": 1,
+  "supabase/functions/asaas-webhook/index.ts": 3,
   "supabase/functions/benchmarking-setorial/index.ts": 1,
-  "supabase/functions/bitrix24-webhook/index.ts": 1,
-  "supabase/functions/bling-webhook/index.ts": 1,
+  "supabase/functions/bitrix24-webhook/index.ts": 2,
+  "supabase/functions/bling-webhook/index.ts": 2,
   "supabase/functions/calcular-slo-metrics-diario/index.ts": 1,
   "supabase/functions/categorizar-despesa/index.ts": 1,
   "supabase/functions/ci-security-gate-log/index.ts": 1,
@@ -5695,6 +5925,7 @@
   "supabase/functions/executar-analise-preditiva/index.ts": 1,
   "supabase/functions/executar-regua-cobranca/domain.ts": 2,
   "supabase/functions/exportar-sped-contribuicoes/layout.ts": 2,
+  "supabase/functions/external-data/index.ts": 1,
   "supabase/functions/gerar-alertas-tributarios/index.ts": 4,
   "supabase/functions/gerar-heatmap-tributario/index.ts": 1,
   "supabase/functions/gerar-pdf-tributario/memoria-calculo.ts": 1,
@@ -5711,12 +5942,15 @@
   "supabase/functions/open-finance/index.ts": 1,
   "supabase/functions/processar-solicitacao-lgpd/escrita.ts": 1,
   "supabase/functions/reprocessar-creditos-ibscbs/index.ts": 1,
+  "supabase/functions/scim-server/index.ts": 1,
   "supabase/functions/sefaz-dfe-dispatcher/policy.ts": 1,
   "supabase/functions/sefaz-dfe-puxar/index.ts": 3,
   "supabase/functions/sefaz-manifestar/index.ts": 1,
   "supabase/functions/send-push-notification/index.ts": 1,
   "supabase/functions/sso-callback/claims.ts": 1,
   "supabase/functions/sso-callback/profile-sync-delta.ts": 1,
+  "supabase/functions/sso-callback/schema.ts": 1,
+  "supabase/functions/sso-logout/index.ts": 1,
   "supabase/functions/sso-test-login/mocks.ts": 1,
   "supabase/functions/sso-test-login/pipeline.ts": 1,
   "supabase/functions/sync-aliquota-referencia/montar.ts": 1,
@@ -5724,8 +5958,11 @@
   "supabase/functions/sync-catalogo-ncm-nbs/index.ts": 1,
   "supabase/functions/sync-catalogo-ncm-nbs/montar.ts": 1,
   "supabase/functions/sync-fundamentacao-legal/montar.ts": 1,
+  "supabase/functions/upload-anexo/index.ts": 1,
+  "supabase/functions/validar-token-contador/index.ts": 1,
+  "supabase/functions/webhook-retry-worker/index.ts": 1,
   "supabase/functions/whatsapp-ia-proativo/index.ts": 1,
-  "supabase/functions/whatsapp-webhook/index.ts": 1
+  "supabase/functions/whatsapp-webhook/index.ts": 2
  },
  "sem_teste": {
   "telas": [
@@ -6083,7 +6320,6 @@
    "executar-fechamento-tributario",
    "executar-relatorios",
    "expert-agent",
-   "external-data",
    "gerar-acoes-recomendadas",
    "gerar-alertas",
    "gerar-alertas-dispatcher",
@@ -6107,20 +6343,15 @@
    "processar-fila-cobrancas",
    "processar-nf-ocr",
    "relatorio-diario-anomalias",
-   "scim-server",
    "send-device-alert",
    "sincronizar-anomalia-bitrix24",
    "sso-generate-metadata",
    "sso-initiate",
-   "sso-logout",
    "sso-validate-config",
    "sync-profile-to-bitrix",
-   "upload-anexo",
-   "validar-token-contador",
    "validate-ip-geo",
    "verificar-conformidade-fiscal",
    "webhook-replay",
-   "webhook-retry-worker",
    "whatsapp-ai-analyzer"
   ],
   "servicos": []
