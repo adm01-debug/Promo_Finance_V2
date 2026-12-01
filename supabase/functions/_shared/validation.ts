@@ -14,9 +14,6 @@ import { erros, problem } from './http-errors.ts';
 export { corsHeaders };
 export const buildCorsHeaders = corsHeadersPara;
 
-/** Texto legado do erro de contrato — `createErrorResponse` ainda compara com ele. */
-const MENSAGEM_VALIDACAO = 'Contract Violation';
-
 const logger = createLogger('Validation');
 
 export function validatePayload<T>(
@@ -29,7 +26,9 @@ export function validatePayload<T>(
       success: true;
       data: T;
     }
-  | { success: false; error: string; details: unknown; response: Response } {
+  // `details` (o ZodError) fica para os poucos handlers que montam o 422 pelo
+  // próprio caminho auditado; o normal é devolver `response` direto.
+  | { success: false; details: unknown; response: Response } {
   const result = schema.safeParse(payload);
   if (result.success) {
     return { success: true, data: result.data };
@@ -42,7 +41,6 @@ export function validatePayload<T>(
 
   return {
     success: false,
-    error: MENSAGEM_VALIDACAO,
     details: result.error,
     // O handler repassa esta Response direto: o 422 sai garantido pelo
     // modulo de erros e nao depende de ninguem inspecionar `error`.
@@ -88,9 +86,6 @@ export function createErrorResponse(
   details?: unknown,
   req?: Request
 ) {
-  if (message.includes(MENSAGEM_VALIDACAO)) {
-    return problem(req, 'VALIDATION_ERROR', 'Payload inválido', details);
-  }
   return problem(req, 'INTERNAL', message, undefined, { details }, status);
 }
 

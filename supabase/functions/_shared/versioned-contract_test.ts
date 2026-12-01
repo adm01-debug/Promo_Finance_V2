@@ -58,3 +58,38 @@ Deno.test('contrato versionado rejeita versão descontinuada/desconhecida', asyn
     assertEquals((await result.response.json()).code, 'UNSUPPORTED_CONTRACT_VERSION');
   }
 });
+
+// E-153: os dois 422 do contrato versionado saem com CORS (sem ele o browser
+// veria erro de CORS em vez do envelope) e mantêm o header de versão.
+Deno.test('contrato versionado: 422 de versão desconhecida sai com CORS', () => {
+  const req = new Request('https://local/webhook', {
+    headers: { 'x-contract-version': 'v0', origin: 'http://localhost:5173' },
+  });
+  const result = validateVersionedContract(req, { event: 'created' }, options);
+  assertEquals(result.success, false);
+  if (!result.success) {
+    assertEquals(result.response.status, 422);
+    assertEquals(
+      result.response.headers.get('Access-Control-Allow-Origin'),
+      'http://localhost:5173'
+    );
+    assertEquals(result.response.headers.get('Vary'), 'Origin');
+    assertEquals(result.response.headers.get('Content-Type'), 'application/json');
+  }
+});
+
+Deno.test('contrato versionado: 422 de schema sai com CORS e header de versão', () => {
+  const req = new Request('https://local/webhook', {
+    headers: { 'x-contract-version': 'v2', origin: 'http://localhost:5173' },
+  });
+  const result = validateVersionedContract(req, { event: 'created' }, options);
+  assertEquals(result.success, false);
+  if (!result.success) {
+    assertEquals(result.response.status, 422);
+    assertEquals(
+      result.response.headers.get('Access-Control-Allow-Origin'),
+      'http://localhost:5173'
+    );
+    assertEquals(result.response.headers.get('X-Contract-Version'), 'v2');
+  }
+});
