@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useId } from 'react';
 import { Landmark, Check, ChevronsUpDown, Wallet } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
@@ -33,6 +33,7 @@ function setCurrentBankAccountId(id: string | null) {
 export function BankAccountSwitcher() {
   const { data: accounts = [], isLoading } = useBankAccounts();
   const [open, setOpen] = useState(false);
+  const listaId = useId();
   const [currentId, setCurrentId] = useState<string | null>(getCurrentBankAccountId());
 
   useEffect(() => {
@@ -84,6 +85,7 @@ export function BankAccountSwitcher() {
             variant="outline"
             role="combobox"
             aria-expanded={open}
+            aria-controls={listaId}
             className="w-[240px] justify-between h-11 bg-card/5 border-border hover:bg-card/10 hover:border-white/20 transition-all rounded-xl backdrop-blur-sm group"
           >
             <div className="flex items-center gap-2 overflow-hidden">
@@ -114,6 +116,7 @@ export function BankAccountSwitcher() {
           </Button>
         </PopoverTrigger>
         <PopoverContent
+          id={listaId}
           className="w-[300px] p-0 bg-popover/95 border-border backdrop-blur-xl shadow-2xl rounded-2xl overflow-hidden"
           align="start"
         >

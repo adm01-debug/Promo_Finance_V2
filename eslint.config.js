@@ -3,6 +3,7 @@ import globals from 'globals';
 import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefresh from 'eslint-plugin-react-refresh';
 import tseslint from 'typescript-eslint';
+import jsxA11y from 'eslint-plugin-jsx-a11y';
 import noFloatingSupabaseWrite from './eslint-rules/no-floating-supabase-write.js';
 import noLiteralQueryKey from './eslint-rules/no-literal-query-key.js';
 import noUnescapedPostgrestOr from './eslint-rules/no-unescaped-postgrest-or.js';
@@ -43,9 +44,42 @@ export default tseslint.config(
           'no-date-only-constructor': noDateOnlyConstructor,
         },
       },
+      'jsx-a11y': jsxA11y,
+    },
+    settings: {
+      // Os componentes do shadcn/ui renderizam o elemento nativo indicado: sem
+      // este mapa o jsx-a11y só enxergaria <label>/<div> crus e deixaria passar
+      // <Label> sem controle e <Card onClick> sem teclado.
+      'jsx-a11y': {
+        components: {
+          Label: 'label',
+          Card: 'div',
+          Input: 'input',
+          Textarea: 'textarea',
+          Button: 'button',
+          TableRow: 'tr',
+          TableCell: 'td',
+        },
+      },
     },
     rules: {
       ...reactHooks.configs.recommended.rules,
+
+      // ─── Acessibilidade (N-096) ────────────────────────────────────────────────────────────────────────────────────────────
+      // Preset recommended inteiro como erro: as regras já zeradas não podem
+      // regredir. As que ainda têm dívida herdada ficam em `warn` logo abaixo,
+      // com a contagem do dia; sobem para `error` quando zerarem.
+      ...jsxA11y.flatConfigs.recommended.rules,
+      // `autoFocus` em componente não-DOM (ex.: <Calendar> do react-day-picker)
+      // é foco interno do componente, não o autofocus de página que a regra mira.
+      'jsx-a11y/no-autofocus': ['error', { ignoreNonDOM: true }],
+      // `role="list"` em <ul> é intencional: o preflight do Tailwind zera o
+      // list-style e o Safari/VoiceOver deixa de anunciar a lista sem o papel explícito.
+      'jsx-a11y/no-redundant-roles': ['error', { nav: ['navigation'], ul: ['list'], ol: ['list'] }],
+      // Dívida herdada (medida em 2026-12-01 com `eslint . --rule`):
+      'jsx-a11y/label-has-associated-control': 'warn', // E-096: 495 em 121 arquivos
+      'jsx-a11y/click-events-have-key-events': 'warn', // E-095: 38 em 29 arquivos
+      'jsx-a11y/no-static-element-interactions': 'warn', // E-095: 40 em 32 arquivos
       'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
 
       // ─── Integridade de escrita ────────────────────────────────────────────────────────────────────────────────────────────

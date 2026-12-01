@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import {
   Building2,
   Check,
@@ -43,6 +43,7 @@ function getInitials(label: string): string {
 export function EmpresaSwitcher() {
   const { data: vinculos = [], isLoading } = useUserEmpresas();
   const [open, setOpen] = useState(false);
+  const listaId = useId();
   const [currentId, setCurrentId] = useState<string | null>(getCurrentEmpresaId());
 
   useEffect(() => {
@@ -169,6 +170,8 @@ export function EmpresaSwitcher() {
           <Button
             variant="outline"
             role="combobox"
+            aria-expanded={open}
+            aria-controls={listaId}
             className="gap-2 max-w-[260px] h-10 rounded-xl border-white/10 bg-card/5 hover:bg-card/10 text-foreground transition-all duration-300"
             aria-label="Selecionar empresa"
           >
@@ -186,6 +189,7 @@ export function EmpresaSwitcher() {
           </Button>
         </PopoverTrigger>
         <PopoverContent
+          id={listaId}
           className="w-[360px] p-0 rounded-2xl overflow-hidden border-border/40 shadow-2xl"
           align="end"
         >

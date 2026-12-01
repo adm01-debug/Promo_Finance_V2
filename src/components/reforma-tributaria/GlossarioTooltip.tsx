@@ -102,6 +102,7 @@ export function GlossarioTooltip({
       <Tooltip>
         <TooltipTrigger asChild>
           <span
+            role="button"
             tabIndex={0}
             className={cn(
               'inline-flex items-center gap-1 cursor-help border-b border-dashed border-muted-foreground/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring',

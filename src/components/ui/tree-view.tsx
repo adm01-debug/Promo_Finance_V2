@@ -223,6 +223,7 @@ function TreeNodeComponent({ node, level }: { node: TreeNode; level: number }) {
               if (e.key === 'Escape') setIsEditing(false);
             }}
             className="flex-1 px-1 py-0.5 text-sm bg-background border border-primary rounded outline-none"
+            // eslint-disable-next-line jsx-a11y/no-autofocus -- campo surge após o usuário pedir para renomear; o foco segue a ação dele
             autoFocus
             onClick={(e) => e.stopPropagation()}
           />

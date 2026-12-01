@@ -215,6 +215,7 @@ export default function CorporateOnboarding() {
                     type="email"
                     inputMode="email"
                     autoComplete="username"
+                    // eslint-disable-next-line jsx-a11y/no-autofocus -- tela de passo único: o e-mail é o único campo do formulário
                     autoFocus
                     placeholder="voce@empresa.com"
                     value={email}
