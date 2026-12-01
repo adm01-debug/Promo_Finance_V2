@@ -302,7 +302,7 @@
         "is_default": true,
         "name": "main",
         "persistent": false,
-        "status": "MIGRATIONS_FAILED"
+        "status": "FUNCTIONS_FAILED"
       }
     ],
     "custom_hostname": null,
@@ -69372,8 +69372,13 @@
       {
         "args": "p_entidade_id uuid, p_entidade_tipo text, p_conta_pagar_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql",
+              "hits": 5
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.solicitacao_aprovacao_visivel"
@@ -69416,9 +69421,13 @@
             {
               "file": "supabase/migrations/20260913140000_rpcs_atomicas_fluxos_multi_passo.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -70441,9 +70450,13 @@
             {
               "file": "supabase/migrations/20261130130000_retencao_5_anos_audit_logs_financeiro.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261130140000_liga_cleanup_log_tables_no_gate_35.sql",
+              "hits": 4
             }
           ],
-          "code_total_files": 7,
+          "code_total_files": 8,
           "cron": [
             "31:daily-log-retention"
           ],
@@ -71718,7 +71731,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 72,
+          "code_total_files": 73,
           "cron": [],
           "db": [
             "public.cancelar_nfe_estornar_xml_destacado",
@@ -75143,7 +75156,7 @@
               "hits": 6
             }
           ],
-          "code_total_files": 198,
+          "code_total_files": 199,
           "cron": [],
           "db": [
             "public.auditar_acessos_cross_tenant",
@@ -76254,9 +76267,13 @@
             {
               "file": "supabase/migrations/20261118003500_drop_particoes_orfas_e_views_mortas.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261130140000_liga_cleanup_log_tables_no_gate_35.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 11,
+          "code_total_files": 12,
           "cron": [
             "13:maintain-monthly-partitions"
           ],
@@ -77233,9 +77250,13 @@
             {
               "file": "supabase/migrations/20260826050000_revoke_execute_authenticated_e09.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261130140000_liga_cleanup_log_tables_no_gate_35.sql",
+              "hits": 4
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 7,
           "cron": [],
           "db": [
             "public.cleanup_log_tables"
@@ -77290,9 +77311,13 @@
             {
               "file": "supabase/migrations/20260826050000_revoke_execute_authenticated_e09.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261130140000_liga_cleanup_log_tables_no_gate_35.sql",
+              "hits": 4
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 7,
           "cron": [],
           "db": [
             "public.cleanup_log_tables"
@@ -78999,8 +79024,17 @@
       {
         "args": "p_solicitante_id uuid, p_entidade_id uuid, p_entidade_tipo text, p_conta_pagar_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "scripts/security/test-privilege-baseline.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql",
+              "hits": 6
+            }
+          ],
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
