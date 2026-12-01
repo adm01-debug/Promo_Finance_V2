@@ -8,6 +8,7 @@ import { getCurrentEmpresaId } from '@/hooks/useUserEmpresas';
 import { broadcastSsoSlo, subscribeSsoSlo } from '@/lib/sso-sync';
 import { runAuthCleanup } from '@/lib/auth-cleanup';
 import { setSloFailure } from '@/lib/sso-slo-state';
+import { urlLogoutSsoSegura } from '@/lib/sso-logout-url';
 import {
   AuthContext,
   type AppRole,
@@ -277,7 +278,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           providerLogoutFailed = true;
           providerErrorMessage = error.message ?? 'Erro ao chamar sso-logout';
         } else {
-          if (data?.logout_url) ssoLogoutUrl = data.logout_url as string;
+          // E-010: só segue URL https do host do IdP; senão o redirect final é /auth.
+          ssoLogoutUrl = urlLogoutSsoSegura(data?.logout_url, data?.idp_host);
+          if (data?.logout_url && !ssoLogoutUrl) {
+            logger.warn('[useAuth] logout_url do SSO recusada (esquema/host fora do IdP)');
+          }
           if (data?.provider_nome) providerNome = data.provider_nome as string;
         }
       } catch (e) {
