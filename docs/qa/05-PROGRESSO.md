@@ -18,7 +18,7 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 001 | Inventário executável de `empresa_id` | 1 | não | aberta | — | — | — |
 | 002 | Piloto do predicado em `movimentacoes` | 1 | sim | aberta | — | — | — |
-| 003 | `clientes`: fechar insert sem empresa | 1 | sim | em PR | `claude/fix-clientes-insert-exige-empresa-261201-1500` / PR a seguir | — | ver bloco `003` |
+| 003 | `clientes`: fechar insert sem empresa | 1 | sim | em PR | `claude/fix-clientes-insert-exige-empresa-261201-1500` / [#660](https://github.com/adm01-debug/Promo_Finance_V2/pull/660) | — | ver bloco `003` |
 | 004 | `clientes`: trocar as `tenant_*` | 1 | sim | aberta | — | — | — |
 | 005 | `clientes`: aposentar `owner_*` | 1 | sim | aberta | — | — | — |
 | 006 | `fornecedores`: backfill de `empresa_id` | 1 | sim | aberta | — | — | — |
