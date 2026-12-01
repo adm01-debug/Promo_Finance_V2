@@ -895,7 +895,7 @@ describe('BaixaAutomaticaDialog — erro, retomada e trabalho não salvo', () =>
     ls.getItem.mockImplementation((k: string) =>
       k.startsWith('import-checkpoint:emp-1:retorno.ofx:')
         ? JSON.stringify({
-            refs: ['|2026-04-20|1500|TED RECEBIDA'],
+            refs: ['|2026-04-20|1500|TED RECEBIDA#1'],
             total: 2,
             updatedAt: Date.now(),
           })
@@ -905,6 +905,38 @@ describe('BaixaAutomaticaDialog — erro, retomada e trabalho não salvo', () =>
     await importar(1);
     expect(screen.getByText('Importação anterior detectada')).toBeInTheDocument();
     expect(screen.getByText(/1 crédito\(s\) deste arquivo já foram baixados/)).toBeInTheDocument();
+  });
+
+  it('dois créditos idênticos do arquivo liquidam os dois títulos (N-131)', async () => {
+    // CSV sem FITID: mesmo dia, valor e descrição (ex.: duas parcelas via PIX).
+    const pix = (id: string) => ({
+      id,
+      tipo: 'credito',
+      data: new Date('2026-04-10T00:00:00'),
+      valor: 1500,
+      descricao: 'PIX RECEBIDO BETA ME',
+    });
+    parseExtratoBancarioMock.mockReturnValue(extratoCom([pix('csv-0'), pix('csv-1')]));
+    titulosEmAberto.push({ ...titulosEmAberto[0], id: 'conta-2' });
+    try {
+      abrirDialogo();
+      enviarArquivo();
+      await waitFor(() =>
+        expect(screen.getByText('Correspondências Automáticas (2)')).toBeInTheDocument()
+      );
+      fireEvent.click(screen.getByText('CONFIRMAR BAIXA EM MASSA'));
+      await waitFor(() => expect(screen.getByText('Volume Recuperado')).toBeInTheDocument());
+    } finally {
+      titulosEmAberto.pop();
+    }
+    const updates = chamadas.filter((c) => c.tabela === 'contas_receber' && c.metodo === 'update');
+    expect(updates).toHaveLength(2);
+    const logs = chamadas.find((c) => c.tabela === 'logs_baixa_automatica');
+    expect(logs?.args[0]).toEqual([
+      expect.objectContaining({
+        detalhes: expect.objectContaining({ sucesso_count: 2, falha_count: 0 }),
+      }),
+    ]);
   });
 
   it('preview marca trabalho não salvo (N-124)', async () => {

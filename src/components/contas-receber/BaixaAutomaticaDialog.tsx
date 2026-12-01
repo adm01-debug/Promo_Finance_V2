@@ -65,6 +65,24 @@ const SEM_CONTA = 'sem-conta';
 const refCredito = (t: TransacaoOFX) =>
   `${t.numeroReferencia ?? ''}|${toISOLocal(t.data)}|${t.valor}|${t.descricao.slice(0, 30)}`;
 
+/**
+ * Refs únicas dentro do arquivo: sem FITID (CSV), dois créditos do mesmo
+ * dia, valor e descrição teriam a mesma ref e o segundo seria pulado como
+ * "já baixado". A n-ésima ocorrência no arquivo desempata — reler o mesmo
+ * arquivo dá a mesma ordem.
+ */
+const refsDoArquivo = (transacoes: TransacaoOFX[]) => {
+  const vistas = new Map<string, number>();
+  const refs = new Map<TransacaoOFX, string>();
+  for (const t of transacoes) {
+    const base = refCredito(t);
+    const n = (vistas.get(base) ?? 0) + 1;
+    vistas.set(base, n);
+    refs.set(t, `${base}#${n}`);
+  }
+  return refs;
+};
+
 export function BaixaAutomaticaDialog({
   open,
   onOpenChange,
@@ -100,6 +118,9 @@ export function BaixaAutomaticaDialog({
   const [retomada, setRetomada] = useState<{ ja: number; updatedAt: number } | null>(null);
   // Último arquivo lido: "Tentar novamente" reprocessa sem pedir de novo (N-134).
   const lastFileRef = useRef<File | null>(null);
+  // Ref de checkpoint de cada crédito do arquivo lido (N-131).
+  const refsRef = useRef(new Map<TransacaoOFX, string>());
+  const refDe = (t: TransacaoOFX) => refsRef.current.get(t) ?? refCredito(t);
 
   // Correspondências revisadas ou baixa gravando: Voltar, link e fechar a
   // aba pedem confirmação (N-124).
@@ -214,7 +235,8 @@ export function BaixaAutomaticaDialog({
         setCheckpointKey(key);
         const prev = peekImportCheckpoint(key);
         const jaBaixados = new Set(prev?.refs ?? []);
-        const pendentes = result.extrato.transacoes.filter((t) => !jaBaixados.has(refCredito(t)));
+        refsRef.current = refsDoArquivo(result.extrato.transacoes);
+        const pendentes = result.extrato.transacoes.filter((t) => !jaBaixados.has(refDe(t)));
         const ja = result.extrato.transacoes.length - pendentes.length;
         setRetomada(prev && ja > 0 ? { ja, updatedAt: prev.updatedAt } : null);
         const { matched: foundMatches, unmatched: foundUnmatched } = await findMatches({
@@ -353,7 +375,7 @@ export function BaixaAutomaticaDialog({
 
     try {
       for (const m of matches) {
-        if (checkpoint?.has(refCredito(m.transacao))) {
+        if (checkpoint?.has(refDe(m.transacao))) {
           pulados++;
           continue;
         }
@@ -402,7 +424,7 @@ export function BaixaAutomaticaDialog({
 
         successCount++;
         totalValue += m.transacao.valor;
-        checkpoint?.confirm(refCredito(m.transacao));
+        checkpoint?.confirm(refDe(m.transacao));
 
         // Registra transação bancária confirmada para conciliação.
         // OFX não traz a conta: usa o id escolhido no preview. Sem conta
