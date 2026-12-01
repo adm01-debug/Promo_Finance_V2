@@ -21,11 +21,11 @@ Nesta auditoria nada foi corrigido — só lido, consultado e medido. O que foi 
 
 ## Os 10 maiores riscos, em linguagem de negócio
 
-1. **Revogar o acesso de alguém pode não revogar nada.** A função que o sistema usa para decidir "esta pessoa tem este papel?" ignora os campos que dizem se o papel está ativo e quando ele expira. Tirar o papel de um ex-funcionário pode não tirar o acesso dele.
-2. **A cobrança automática das 9h está quebrada há semanas, e ninguém foi avisado.** A rotina falha todos os dias desde 14/11. Pior: mesmo quando "funcionava", ela nunca cobrou ninguém — o trecho que deveria disparar as cobranças está vazio, devolvendo "0 enfileirados". Existe uma segunda rotina, às 12h, que funciona de verdade — então a cobrança não parou, mas metade do que você acha que roda é fachada.
-3. **O sistema detecta os próprios problemas e guarda só para ele.** O vigia de automações gerou **18 alertas críticos** sobre a falha acima e mais de 100 sobre outras. Todos ficaram numa tabela. Nenhum virou e-mail, mensagem ou aviso para uma pessoa.
-4. **Um fornecedor cadastrado por um funcionário é invisível para os colegas.** As regras de acesso de fornecedores olham só quem criou o registro, e ignoram a empresa. Com três pessoas na mesma empresa, cada uma vê apenas os seus — o que gera cadastro duplicado, pagamento duplicado e conciliação travada. **Este é um defeito de hoje, não de amanhã.**
-5. **Transferência de dinheiro pode ser gravada duas vezes.** A proteção que impediria a mesma transferência de entrar em duplicidade está escrita no projeto, mas **não existe no banco de produção**.
+1. **Revogar o acesso de alguém pode não revogar nada.** A função que decide "esta pessoa tem este papel?" ignora os dois campos que dizem se o papel está ativo e quando ele expira. Hoje ninguém usa esses campos — são 3 papéis, nenhum inativo ou expirado —, então **ainda não houve dano**; o problema aparece na primeira vez que alguém desativar um papel em vez de apagar a linha, achando que cortou o acesso.
+2. **Uma transferência de dinheiro pode ser gravada duas vezes.** A proteção que impediria a mesma transferência de entrar em duplicidade está declarada no projeto, mas **não existe no banco de produção**: o campo que serve de chave contra repetição aceita ficar vazio e não tem índice de unicidade.
+3. **O sistema detecta os próprios problemas e guarda só para ele.** O vigia de automações funciona e já gerou mais de 130 alertas críticos sobre rotinas que falhavam — inclusive 18 sobre a cobrança automática e 112 sobre um relatório que falhou 309 vezes seguidas por uma senha ausente. Todos ficaram numa tabela do banco. Nenhum virou e-mail, mensagem ou aviso para uma pessoa. Os dois casos citados acabaram corrigidos, mas por outro caminho — não porque o alerta chegou a alguém.
+4. **As regras de acesso dos clientes, em produção, não vêm de nenhuma migração do projeto.** Seis das onze regras da tabela de clientes aceitam um cliente "sem empresa" — e qualquer pessoa logada pode ler, alterar e apagar esse cliente. Pior que a brecha: essas regras foram criadas direto no banco, fora do histórico do projeto. Quem reconstruir o banco a partir do código não terá as mesmas regras — e ninguém consegue dizer quem as criou nem quando.
+5. **Dezesseis funções privilegiadas do banco podem ser chamadas por qualquer usuário logado, sem checar quem está chamando** — e duas delas deveriam estar fechadas por uma ordem de revogação que está escrita numa migração mas não vigora em produção.
 6. **A integração com o ERP (Bling) apaga as credenciais de todas as empresas quando uma reconecta** — e a credencial nova não é salva. Além disso, quando o sistema precisa de um token, ele pega "o mais recente de qualquer empresa", o que mistura dados de empresas diferentes.
 7. **Um webhook do ERP marca eventos como processados sem ter processado.** Todas as tentativas de gravar o alerta correspondente falham por um campo obrigatório ausente, o erro não é verificado, e o evento é dado como concluído. O dado simplesmente não chega.
 8. **A conciliação bancária pode quitar um título pelo valor cheio mesmo quando o valor que entrou no banco foi outro.** O título fica como "pago" sem que o dinheiro correspondente tenha entrado.
@@ -34,7 +34,15 @@ Nesta auditoria nada foi corrigido — só lido, consultado e medido. O que foi 
 
 ## Contagem por severidade
 
-<!-- CONTAGEM -->
+| Severidade | Quantidade | O que significa |
+|---|---|---|
+| **Crítica** | **0** | nenhum achado está causando perda ou vazamento de dado neste momento (ver a explicação no fim de `03-ACHADOS.md`) |
+| **Alta** | **24** | função importante falha ou dá resultado errado |
+| **Média** | **53** | funciona com defeito ou fragilidade |
+| **Baixa** | **31** | acabamento e higiene |
+| **Total de achados** | **108** | 12 do primeiro lote (reverificados) + 96 das dez camadas |
+| Levantados e **derrubados** pela verificação | **16** | um verificador cético leu o código e provou que não se sustentavam |
+| Já **corrigidos** por outros agentes desde a varredura | **8** | remedidos em 2026-12-01; não geram etapa |
 
 Como ler: **Crítica** = perda ou vazamento de dado, falha de segurança, fluxo principal quebrado · **Alta** = função importante falha ou dá resultado errado · **Média** = funciona com defeito ou fragilidade · **Baixa** = acabamento e higiene.
 
