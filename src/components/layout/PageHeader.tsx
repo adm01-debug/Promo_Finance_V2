@@ -40,7 +40,7 @@ export const PageHeader = ({
       animate={{ opacity: 1, y: 0 }}
       transition={{ type: 'spring', stiffness: 300, damping: 24 }}
       className={cn(
-        'flex flex-col lg:flex-row lg:items-end justify-between gap-8 pt-4 mb-12',
+        'flex flex-col lg:flex-row lg:items-end justify-between gap-8 pt-4 mb-8',
         className
       )}
     >
