@@ -39,7 +39,7 @@ function corpoDoRamo(source: string, apos: number): string {
  * Endpoints cujo ramo de falha de schema responde 400 na prática.
  *
  * A versão anterior deste guard era um regex único exigindo a forma literal
- * `return new Response(JSON.stringify({ error: ... status: 400`. Ele passava
+ * `return new Response(JSON.stringify({ error: ... ` com o status 400 literal. Ele passava
  * verde sobre 21 violações, porque quase ninguém escreve a resposta assim: a
  * maioria usa um helper local (`json`, `jsonComCors`, `resposta`, `erro`) que
  * o regex não enxergava. Um guard que só reconhece uma forma de escrever não
@@ -145,6 +145,22 @@ Deno.test('nenhuma função monta erro ad-hoc `JSON.stringify({ error })` (E-157
     ofensores,
     [],
     `Use problem()/erros.* de _shared/http-errors.ts em vez de {error}: ${ofensores.join(', ')}`
+  );
+});
+
+Deno.test('nenhuma função responde `status` 400 literal (E-158)', async () => {
+  // Semântica em docs/api/ERROS.md: entrada inválida (schema, JSON, regra de
+  // negócio) é 422; auth 401/403; segredo ausente 503. O 400 genérico
+  // misturava esses casos e não dizia ao cliente o que corrigir.
+  const ofensores: string[] = [];
+  for await (const caminho of fontesDeFuncao()) {
+    const fonte = await Deno.readTextFile(new URL(caminho, FUNCTIONS_ROOT));
+    if (/\bstatus\s*:\s*400\b/.test(fonte)) ofensores.push(caminho);
+  }
+  assertEquals(
+    ofensores,
+    [],
+    `Use problem()/erros.* (422/401/403/503) em vez de 400: ${ofensores.join(', ')}`
   );
 });
 
