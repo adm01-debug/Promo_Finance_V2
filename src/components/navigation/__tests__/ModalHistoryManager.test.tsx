@@ -16,6 +16,32 @@ vi.mock('@/lib/navigation', async (orig) => ({
 }));
 
 import { ModalHistoryManager } from '../ModalHistoryManager';
+import { useStepBackHandler } from '../unsaved-guard-context';
+
+/** Wizard de 3 passos em dialog que recua um passo no Voltar (N-125). */
+function Wizard() {
+  const [aberto, setAberto] = useState(true);
+  const [passo, setPasso] = useState(1);
+  const ref = useStepBackHandler(aberto, () => {
+    if (passo === 1) return false;
+    setPasso(passo - 1);
+    return true;
+  });
+  return (
+    <>
+      <Rota />
+      <Dialog open={aberto} onOpenChange={setAberto}>
+        <DialogContent ref={ref}>
+          <DialogTitle>Wizard</DialogTitle>
+          <DialogDescription>Passo {passo}</DialogDescription>
+          <button type="button" onClick={() => setPasso(passo + 1)}>
+            Avançar
+          </button>
+        </DialogContent>
+      </Dialog>
+    </>
+  );
+}
 
 function Rota() {
   const loc = useLocation();
@@ -166,5 +192,33 @@ describe('ModalHistoryManager (N-163)', () => {
 
     await waitFor(() => expect(marcador()).toBeDefined(), { timeout: 1000 });
     expect(screen.getByRole('dialog')).toBeInTheDocument();
+  });
+
+  it('wizard com handler de passo: Voltar recua um passo e só fecha no primeiro (N-125)', async () => {
+    montar(<Wizard />);
+    await waitFor(() => expect(marcador()).toBeDefined());
+    await act(async () => {
+      screen.getByRole('button', { name: 'Avançar' }).click();
+    });
+    await act(async () => {
+      screen.getByRole('button', { name: 'Avançar' }).click();
+    });
+    expect(screen.getByText('Passo 3')).toBeInTheDocument();
+
+    await voltar();
+    await waitFor(() => expect(screen.getByText('Passo 2')).toBeInTheDocument());
+    // Dialog segue aberto e o marcador foi reempilhado para o próximo Voltar.
+    await waitFor(() => expect(marcador()).toBeDefined());
+    expect(screen.getByRole('dialog', { name: 'Wizard' })).toBeInTheDocument();
+
+    await voltar();
+    await waitFor(() => expect(screen.getByText('Passo 1')).toBeInTheDocument());
+    await waitFor(() => expect(marcador()).toBeDefined());
+
+    await voltar();
+    await waitFor(() =>
+      expect(screen.queryByRole('dialog', { name: 'Wizard' })).not.toBeInTheDocument()
+    );
+    expect(screen.getByTestId('rota')).toHaveTextContent('/contas-pagar');
   });
 });

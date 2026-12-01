@@ -215,3 +215,31 @@ export function isTopOpenDialog(el: HTMLElement): boolean {
   const dialogs = document.querySelectorAll(OPEN_DIALOG_SELECTOR);
   return dialogs[dialogs.length - 1] === el;
 }
+
+/**
+ * Recuo de passo dos wizards em dialog (N-125). O dialog registra, para o
+ * próprio elemento, um handler que recua um passo e devolve true — ou
+ * false quando já está no primeiro passo. No Voltar do browser/swipe, o
+ * ModalHistoryManager (dialog limpo) e a guarda de não-salvos (dialog
+ * sujo, sentinela acima do marcador) consultam o handler do dialog do
+ * topo antes de fechá-lo ou pedir confirmação de saída; se ele recuou,
+ * a entrada artificial é reempilhada e o dialog continua aberto.
+ */
+type StepBackHandler = () => boolean;
+
+const stepBackHandlers = new WeakMap<HTMLElement, StepBackHandler>();
+
+export function registerStepBackHandler(el: HTMLElement, handler: StepBackHandler): () => void {
+  stepBackHandlers.set(el, handler);
+  return () => {
+    if (stepBackHandlers.get(el) === handler) stepBackHandlers.delete(el);
+  };
+}
+
+/** Recua um passo no wizard do dialog do topo; true se recuou. */
+export function tryStepBack(): boolean {
+  const dialogs = Array.from(document.querySelectorAll<HTMLElement>(OPEN_DIALOG_SELECTOR));
+  const top = dialogs.find((el) => isTopOpenDialog(el));
+  if (!top) return false;
+  return stepBackHandlers.get(top)?.() ?? false;
+}
