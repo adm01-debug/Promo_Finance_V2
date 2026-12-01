@@ -93,8 +93,8 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 | 075 | Migration: estado de invalidação das credenciais em bling_tokens e… | 1 | sim | aberta | — | — | — |
 | 076 | bling-proxy: refresh que falha para de devolver credencial expirada e… | 1 | não | aberta | — | — | — |
 | 077 | bitrix24-sync: refresh que falha marca a integração e avisa, em vez de… | 1 | não | aberta | — | — | — |
-| 078 | Migration: índice UNIQUE (empresa_id, idempotency_key) em… | 1 | sim | aberta | — | — | — |
-| 079 | asaas-proxy: reservar a chave de idempotência no banco ANTES de mandar… | 1 | não | aberta | — | — | — |
+| 078 | Migration: índice UNIQUE (empresa_id, idempotency_key) em… | 1 | sim | concluída | [#655](https://github.com/adm01-debug/Promo_Finance_V2/pull/655) | `6b5065d` | ver bloco `078` em "Evidências por etapa" |
+| 079 | asaas-proxy: reservar a chave de idempotência no banco ANTES de mandar… | 1 | não | concluída | [#656](https://github.com/adm01-debug/Promo_Finance_V2/pull/656) | `4f05aae` | 9 testes Deno verdes (3 novos) e `deno check` limpo; ver bloco `079` |
 | 080 | Religar required_status_checks.strict=true no branch protection da main… | 1 | sim | aberta | — | — | — |
 | 081 | Criar o secret SETTINGS_GUARD_TOKEN (PAT fine-grained,… | 1 | sim | aberta | — | — | — |
 | 082 | Settings Guard deve falhar (vermelho) quando o ponto cego ocorrer com… | 1 | sim | aberta | — | — | — |
@@ -357,6 +357,72 @@ Os 16 achados refutados pela verificação adversarial não entram nesta tabela:
 | `ACH-TST-04` | Baixa | docs/TESTING.md descreve comandos, diretorio, arquivos e meta de cobertura que nao existem | — | — |
 | `ACH-TST-05` | Baixa | AGENTS.md declara meta de 2689 testes; a contagem real do repo e 2784 em 289 arquivos | 221 | não |
 
+## Evidências por etapa
+
+Saída literal dos comandos de verificação, colada no PR da etapa. Etapa com `Precisa de aprovação humana: sim` fica no máximo `em PR` até o aval do dono.
+
+### 078 · índice UNIQUE (empresa_id, idempotency_key) em asaas_transfers
+
+DDL aplicado em produção (`bwwbeyolnnzppeuhgkcd`) por `supabase_db_query` em 2026-12-01, com o arquivo versionado em `supabase/migrations/20261201131000_unique_idempotency_asaas_transfers.sql` (AGENTS §4).
+
+Estado medido **antes**:
+
+```
+dups          0
+linhas        0
+indices       asaas_transfers_asaas_id_key, asaas_transfers_pkey, idx_asaas_transfers_empresa_id, idx_asaas_transfers_user_id
+notnull_idem  false
+nullable_cols empresa_id=YES, idempotency_key=YES
+check_status  (nenhum)
+max_version   20261201090000
+server_version 17.6
+```
+
+**Depois** — `select indexname, indexdef from pg_indexes where schemaname='public' and tablename='asaas_transfers' and indexname='idx_asaas_transfers_idempotency'`:
+
+```
+idx_asaas_transfers_idempotency | CREATE UNIQUE INDEX idx_asaas_transfers_idempotency ON public.asaas_transfers USING btree (empresa_id, idempotency_key) NULLS NOT DISTINCT
+```
+
+**Prova de que o banco recusa a duplicata** — dois INSERTs com a mesma `(empresa_id, idempotency_key)` na mesma chamada:
+
+```
+ERRO 23505: duplicate key value violates unique constraint "idx_asaas_transfers_idempotency"
+details: Key (empresa_id, idempotency_key)=(610db558-22b8-45e9-821f-f203cca01c3a, teste-dup-078) already exists.
+```
+
+Nada ficou da prova — a transação implícita do statement reverteu os dois INSERTs: `select count(*) ... from public.asaas_transfers` → `total=0, teste=0`.
+
+**Ledger e NOT NULL**: `max(version)` = `20261201131000` (novo máximo, registrado com os dois statements) e `attnotnull` de `idempotency_key` segue `false`, como a etapa previu.
+
+**Baseline de integridade**: o Gate #26 do CI reprovou em `674a0c5` com `counts.indexes drift: baseline=765 atual=766 (Δ=1)` — o Δ é exatamente este índice. `scripts/integrity/baseline/schema-counts.json` foi atualizado para `766`; as outras quatro contagens foram remedidas e seguem iguais ao baseline (`tables=273`, `views=17`, `functions=228`, `policies=593`).
+
+Pendente para fechar: aval do dono (DDL em produção) e merge da [#655](https://github.com/adm01-debug/Promo_Finance_V2/pull/655).
+### 079 · asaas-proxy reserva a chave antes de chamar o Asaas
+
+A ordem no `case 'transferir_pix'` passou de **consultar → chamar o provedor → registrar** para **reservar → chamar o provedor → atualizar a mesma linha**. A reserva é um `upsert` com `onConflict: 'empresa_id,idempotency_key'` e `ignoreDuplicates: true`: quem perde a disputa recebe zero linhas, releia a linha existente e a devolve **sem** chamar o Asaas.
+
+`supabase/functions/asaas-proxy/index.ts:739-789` (reserva e desvio do perdedor) e `:803-817` (recusa do provedor marca `status='FAILED'` e grava o motivo em `metadata`, sem apagar a linha).
+
+Testes executados nesta máquina (Deno 2.9.8, mesmos flags do job `Unit tests (offline, deterministic)` de `.github/workflows/deno-tests.yml:124`):
+
+```
+$ DENO_TESTING=1 SUPABASE_URL=http://localhost:54321 SUPABASE_SERVICE_ROLE_KEY=test-service-role-key \
+  SUPABASE_ANON_KEY=test-anon-key deno test --no-config --allow-env --allow-read \
+  --allow-net=0.0.0.0:8000,127.0.0.1,localhost supabase/functions/asaas-proxy/
+
+Asaas Proxy: PIX reserva a chave antes de chamar o Asaas e transfere uma única vez ... ok (2ms)
+Asaas Proxy: PIX com reserva perdida devolve a linha existente e NÃO chama o Asaas ... ok (1ms)
+Asaas Proxy: PIX recusado pelo Asaas mantém a reserva marcada como falha ... ok (4ms)
+
+ok | 9 passed | 0 failed (187ms)
+```
+
+Antes da mudança o mesmo comando dava `6 passed`. `deno check --no-config supabase/functions/asaas-proxy/index.ts` → limpo.
+
+**Não executado**: a prova de concorrência contra o sandbox do Asaas (duas chamadas simultâneas com a mesma chave) — exige credencial de sandbox e mover dinheiro de verdade, que esta sessão não faz. O comportamento está coberto pelos três testes acima e pelo índice único da etapa 078, medido em produção.
+
+**Herdado do `main`, não introduzido aqui**: `deno lint` acusa 2 `no-empty` em `supabase/functions/asaas-proxy/index.ts:479` e `:487` — presentes antes desta mudança (conferido com `git stash`) e fora do escopo do arquivo no gate de lint do CI.
 ### Fora do plano · destinatário de alerta administrativo (0 → 2)
 
 Trabalho pedido pelo dono em 2026-12-01 ("alerta crítico chega a uma pessoa"). O diagnóstico mostrou que o canal de entrega **existe e está armado** — `RESEND_API_KEY`, `RESEND_FROM`, `ALERTS_EMAIL_TO` e `ALERTS_EMAIL_FROM` constam dos segredos do projeto `bwwbeyolnnzppeuhgkcd` (consulta à API de management, só nomes) — e que o que estava quebrado era o **destinatário**: três funções resolviam o e-mail do admin por `profiles.user_id`, coluna preenchida em 1 dos 3 perfis, enquanto os 2 admins casam por `profiles.id`.
