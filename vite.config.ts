@@ -42,9 +42,15 @@ function assertSupabaseEnv(mode: string, env: Record<string, string>) {
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
   assertSupabaseEnv(mode, env);
+  // E-008: só o plugin do Sentry apaga os .map depois do upload; sem ele, mapas
+  // gerados ficariam públicos em dist/assets. Mesma condição do plugin abaixo.
+  const sentryAtivo = Boolean(
+    process.env.SENTRY_AUTH_TOKEN && process.env.SENTRY_ORG && process.env.SENTRY_PROJECT
+  );
   return {
     plugins: [
-      dyadComponentTagger(),
+      // E-008: o tagger injeta caminhos de arquivo (data-dyad-*) no DOM — só em dev.
+      mode === 'development' && dyadComponentTagger(),
       react(),
       mode === 'development' && componentTagger(),
       process.env.ANALYZE === '1' &&
@@ -61,9 +67,7 @@ export default defineConfig(({ mode }) => {
       // evita quebrar o build de quem tem só o token. Build local sem eles passa.
       // Para ativar: adicione os três secrets nas configurações do repositório
       // (Settings → Secrets and variables → Actions).
-      process.env.SENTRY_AUTH_TOKEN &&
-        process.env.SENTRY_ORG &&
-        process.env.SENTRY_PROJECT &&
+      sentryAtivo &&
         sentryVitePlugin({
           org: process.env.SENTRY_ORG,
           project: process.env.SENTRY_PROJECT,
@@ -125,7 +129,7 @@ export default defineConfig(({ mode }) => {
         },
       },
       chunkSizeWarningLimit: 1200,
-      sourcemap: 'hidden',
+      sourcemap: sentryAtivo ? 'hidden' : false,
       minify: 'oxc',
       target: 'es2020',
       cssMinify: true,
