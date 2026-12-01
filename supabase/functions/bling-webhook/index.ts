@@ -16,6 +16,7 @@ import { corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
 const log = createLogger('bling-webhook');
 
 export const handler = async (req: Request) => {
@@ -49,9 +50,10 @@ export const handler = async (req: Request) => {
       failureMode: 'closed',
     });
     if (rl.unavailable) {
-      return new Response(JSON.stringify({ error: 'rate_limit_indisponivel' }), {
-        status: 503,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json', 'Retry-After': '1' },
+      return problem(req, 'UPSTREAM_ERROR', 'rate_limit_indisponivel', undefined, undefined, 503, {
+        ...corsHeaders,
+        'Content-Type': 'application/json',
+        'Retry-After': '1',
       });
     }
     if (!rl.allowed) return rateLimitResponse(rl, corsHeaders);
@@ -171,15 +173,7 @@ export const handler = async (req: Request) => {
       error_message: mensagemErro(error),
       context: contextoErro(error),
     });
-    return new Response(
-      JSON.stringify({
-        error: error instanceof Error ? error.message : 'Internal error',
-      }),
-      {
-        status: 500,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      }
-    );
+    return problem(req, 'INTERNAL', error instanceof Error ? error.message : 'Internal error');
   }
 };
 

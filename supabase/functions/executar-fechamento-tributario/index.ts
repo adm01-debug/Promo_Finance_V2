@@ -11,6 +11,7 @@ import { corsHeadersPara } from '../_shared/cors.ts';
 
 import { getRequestId } from '../_shared/correlation.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
 const _FechamentoSchema = z.object({
   empresa_id: z.string().uuid(),
   ano: z.number().int().min(2000).max(2100),
@@ -47,10 +48,7 @@ Deno.serve(
       const service = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
       const authHeader = req.headers.get('Authorization');
       if (!authHeader) {
-        return new Response(JSON.stringify({ error: 'missing_auth' }), {
-          status: 401,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'UNAUTHORIZED', 'missing_auth');
       }
 
       const userClient = createClient(url, anon, {
@@ -58,10 +56,7 @@ Deno.serve(
       });
       const { data: userData, error: userErr } = await userClient.auth.getUser();
       if (userErr || !userData.user) {
-        return new Response(JSON.stringify({ error: 'invalid_token' }), {
-          status: 401,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'UNAUTHORIZED', 'invalid_token');
       }
       const uid = userData.user.id;
 
@@ -70,10 +65,7 @@ Deno.serve(
       const { data: roles } = await admin.from('user_roles').select('role').eq('user_id', uid);
       const hasRole = (roles ?? []).some((r) => r.role === 'admin' || r.role === 'financeiro');
       if (!hasRole) {
-        return new Response(JSON.stringify({ error: 'forbidden' }), {
-          status: 403,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'FORBIDDEN', 'forbidden');
       }
       const isAdmin = (roles ?? []).some((r) => r.role === 'admin');
 
@@ -82,10 +74,7 @@ Deno.serve(
       if (!_v.success) return _v.response;
       const body = _v.data as unknown as ReqBody;
       if (!body.empresa_id || !body.ano || !body.mes) {
-        return new Response(JSON.stringify({ error: 'invalid_payload' }), {
-          status: 400,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'VALIDATION_ERROR', 'invalid_payload');
       }
 
       // O RBAC acima é global (user_roles não tem empresa_id): ser "financeiro"
@@ -226,13 +215,7 @@ Deno.serve(
         criticalFails.length === 0 || (body.forcar && isAdmin && body.justificativa);
 
       if (!podeFechar && body.forcar && !isAdmin) {
-        return new Response(
-          JSON.stringify({
-            error: 'force_requires_admin',
-            checks,
-          }),
-          { status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-        );
+        return problem(req, 'FORBIDDEN', 'force_requires_admin', undefined, { checks });
       }
 
       if (!podeFechar) {
@@ -359,10 +342,7 @@ Deno.serve(
       const msg = err instanceof Error ? err.message : String(err);
       log.error('erro_fechamento', { error_message: msg, duration_ms: Date.now() - startedAt });
       await log.flush();
-      return new Response(JSON.stringify({ error: 'Erro interno no fechamento tributário' }), {
-        status: 500,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return problem(req, 'INTERNAL', 'Erro interno no fechamento tributário');
     }
   })
 );

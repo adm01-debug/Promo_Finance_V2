@@ -38,7 +38,8 @@ Deno.test({
       const response = await handler(req);
       assertEquals(response.status, 401);
       const body = await response.json();
-      assertEquals(body.error, 'Não autorizado');
+      assertEquals(body.code, 'UNAUTHORIZED');
+      assertEquals(body.message, 'Não autorizado');
     } finally {
       restoreEnv();
     }
@@ -46,7 +47,7 @@ Deno.test({
 });
 
 Deno.test({
-  name: 'Asaas Proxy: returns 400 for invalid action (Ação desconhecida)',
+  name: 'Asaas Proxy: returns 422 for invalid action (Ação desconhecida)',
   sanitizeOps: false,
   sanitizeResources: false,
   async fn() {
@@ -76,8 +77,9 @@ Deno.test({
 
       const response = await handler(req);
       const body = await response.json();
-      assertEquals(response.status, 400);
-      assertEquals(body.error, 'Ação desconhecida: unknown_action_test');
+      assertEquals(response.status, 422);
+      assertEquals(body.code, 'VALIDATION_ERROR');
+      assertEquals(body.message, 'Ação desconhecida: unknown_action_test');
     } finally {
       globalThis.fetch = originalFetch;
       restoreEnv();

@@ -17,6 +17,7 @@ import {
   validarZipDiretorioCompleto,
 } from '../_shared/magic-bytes.ts';
 import { createLogger } from '../_shared/logger.ts';
+import { problem, type CodigoErro } from '../_shared/http-errors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 const log = createLogger('upload-anexo');
 
@@ -25,11 +26,21 @@ const TAMANHO_MAX = 10 * 1024 * 1024;
 const ENTIDADES = new Set(['contas_pagar', 'contas_receber', 'movimentacoes']);
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
+/**
+ * Erro no envelope canônico (E-157). `codigo` segue legível em `reason`;
+ * 400 vira 422 (VALIDATION_ERROR) e 413/415 mantêm o status específico.
+ */
 function erro(req: Request, status: number, codigo: string, mensagem: string): Response {
-  return new Response(JSON.stringify({ error: codigo, message: mensagem }), {
-    status,
-    headers: { ...corsHeadersPara(req), 'Content-Type': 'application/json' },
-  });
+  const code: CodigoErro =
+    status === 405 ? 'METHOD_NOT_ALLOWED' : status >= 500 ? 'INTERNAL' : 'VALIDATION_ERROR';
+  return problem(
+    req,
+    code,
+    mensagem,
+    undefined,
+    { reason: codigo },
+    status === 400 ? undefined : status
+  );
 }
 
 Deno.serve(

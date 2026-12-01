@@ -6,6 +6,7 @@ import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { parseJsonBody } from '../_shared/validation.ts';
+import { problem } from '../_shared/http-errors.ts';
 const log = createLogger('send-push-notification');
 
 interface PushNotificationRequest {
@@ -149,10 +150,7 @@ export async function handler(req: Request): Promise<Response> {
     return new Response(null, { headers: corsHeaders });
   }
   if (req.method !== 'POST') {
-    return new Response(JSON.stringify({ error: 'method_not_allowed' }), {
-      status: 405,
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-    });
+    return problem(req, 'METHOD_NOT_ALLOWED', 'method_not_allowed');
   }
 
   const acesso = await exigirInternaOuUsuario(req, 'send_push_notification');
@@ -192,10 +190,7 @@ export async function handler(req: Request): Promise<Response> {
       // Automação não possui identidade de usuário. Exigir destinatário evita
       // que service_role transforme este endpoint em broadcast global.
       if (!userId) {
-        return new Response(JSON.stringify({ error: 'user_id_obrigatorio_para_automacao' }), {
-          status: 422,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'UNPROCESSABLE', 'user_id_obrigatorio_para_automacao');
       }
       targetUserId = userId;
     } else {
@@ -347,10 +342,7 @@ export async function handler(req: Request): Promise<Response> {
       error_message: mensagemErro(errorMessage),
       context: contextoErro(errorMessage),
     });
-    return new Response(JSON.stringify({ error: errorMessage }), {
-      status: 500,
-      headers: { 'Content-Type': 'application/json', ...corsHeaders },
-    });
+    return problem(req, 'INTERNAL', errorMessage);
   }
 }
 

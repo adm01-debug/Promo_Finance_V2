@@ -8,6 +8,7 @@ import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { respostaIntegracaoDesativada } from '../_shared/resilience.ts';
+import { problem } from '../_shared/http-errors.ts';
 const log = createLogger('open-finance');
 
 const _OFSchema = z.object({
@@ -89,10 +90,7 @@ serve(
         // Get authorization header
         const authHeader = req.headers.get('authorization');
         if (!authHeader) {
-          return new Response(JSON.stringify({ error: 'Authorization required' }), {
-            status: 401,
-            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-          });
+          return problem(req, 'UNAUTHORIZED', 'Authorization required');
         }
 
         // Verify user
@@ -103,10 +101,7 @@ serve(
         } = await supabase.auth.getUser(token);
 
         if (authError || !user) {
-          return new Response(JSON.stringify({ error: 'Invalid token' }), {
-            status: 401,
-            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-          });
+          return problem(req, 'UNAUTHORIZED', 'Invalid token');
         }
 
         const _raw = await req.json();
@@ -181,10 +176,7 @@ serve(
               .eq('id', contaBancariaId)
               .maybeSingle();
             if (contaBancariaError || !contaBancariaAlvo?.empresa_id) {
-              return new Response(JSON.stringify({ error: 'Conta bancária não encontrada' }), {
-                status: 404,
-                headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-              });
+              return problem(req, 'NOT_FOUND', 'Conta bancária não encontrada');
             }
             const vinculo = await exigirVinculoEmpresa(user.id, contaBancariaAlvo.empresa_id, req);
             if (!vinculo.ok) return vinculo.resposta;
@@ -225,10 +217,7 @@ serve(
           error_message: mensagemErro(error),
           context: contextoErro(error),
         });
-        return new Response(JSON.stringify({ error: error.message }), {
-          status: 500,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'INTERNAL', error.message);
       }
     } finally {
       log.info('request', { duration_ms: Date.now() - _t0 });

@@ -16,6 +16,7 @@ import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { parseJsonBody } from '../_shared/validation.ts';
+import { problem } from '../_shared/http-errors.ts';
 const log = createLogger('notify-saved-filter');
 
 interface NotifyRequest {
@@ -54,10 +55,7 @@ const handler = async (req: Request): Promise<Response> => {
     });
     const { data: userData, error: authError } = await userClient.auth.getUser();
     if (authError || !userData.user) {
-      return new Response(JSON.stringify({ error: 'unauthenticated' }), {
-        status: 401,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return problem(req, 'UNAUTHORIZED', 'unauthenticated');
     }
     const userId = userData.user.id;
     const userEmail = userData.user.email ?? null;
@@ -86,10 +84,7 @@ const handler = async (req: Request): Promise<Response> => {
     if (!parsed.success) return parsed.response;
     const payload = parsed.data as NotifyRequest;
     if (!payload?.title || !payload?.filterName || !payload?.channels) {
-      return new Response(JSON.stringify({ error: 'invalid_payload' }), {
-        status: 400,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return problem(req, 'VALIDATION_ERROR', 'invalid_payload');
     }
 
     // Cliente admin para inserts no histórico (RLS bloqueia inserts client-side).
@@ -194,10 +189,7 @@ const handler = async (req: Request): Promise<Response> => {
       error_message: mensagemErro(e),
       context: contextoErro(e),
     });
-    return new Response(JSON.stringify({ error: (e as Error).message }), {
-      status: 500,
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-    });
+    return problem(req, 'INTERNAL', (e as Error).message);
   }
 };
 

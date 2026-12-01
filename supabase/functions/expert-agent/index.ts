@@ -7,6 +7,7 @@ import { corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
 const log = createLogger('expert-agent');
 
 const SYSTEM_PROMPT = `Você é o EXPERT, um assistente de IA especializado em finanças corporativas para a empresa Promo Finance.
@@ -190,28 +191,26 @@ Baseado nos dados financeiros acima, você DEVE:
     if (!response.ok) {
       if (response.status === 429) {
         log.error('Rate limit exceeded');
-        return new Response(
-          JSON.stringify({
-            error: 'Limite de requisições excedido. Por favor, aguarde alguns instantes.',
-          }),
-          { status: 429, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        return problem(
+          req,
+          'RATE_LIMITED',
+          'Limite de requisições excedido. Por favor, aguarde alguns instantes.'
         );
       }
       if (response.status === 402) {
         log.error('Payment required');
-        return new Response(
-          JSON.stringify({
-            error: 'Créditos insuficientes. Entre em contato com o administrador.',
-          }),
-          { status: 402, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        return problem(
+          req,
+          'UPSTREAM_ERROR',
+          'Créditos insuficientes. Entre em contato com o administrador.',
+          undefined,
+          undefined,
+          402
         );
       }
       const errorText = await response.text();
       log.error('AI gateway error:', { context: { args: [response.status, errorText] } });
-      return new Response(JSON.stringify({ error: 'Erro ao processar sua solicitação' }), {
-        status: 500,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return problem(req, 'INTERNAL', 'Erro ao processar sua solicitação');
     }
 
     return new Response(response.body, {
@@ -222,10 +221,7 @@ Baseado nos dados financeiros acima, você DEVE:
       error_message: mensagemErro(error),
       context: contextoErro(error),
     });
-    return new Response(
-      JSON.stringify({ error: error instanceof Error ? error.message : 'Erro desconhecido' }),
-      { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-    );
+    return problem(req, 'INTERNAL', error instanceof Error ? error.message : 'Erro desconhecido');
   }
 };
 

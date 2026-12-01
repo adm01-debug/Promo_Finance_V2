@@ -11,6 +11,7 @@ import {
   validatePayload,
   createErrorResponse,
 } from '../_shared/validation.ts';
+import { problem } from '../_shared/http-errors.ts';
 
 // Body interface removed in favor of Zod schema
 
@@ -33,10 +34,7 @@ export function handler(req: Request): Promise<Response> {
 
     const auth = req.headers.get('Authorization');
     if (!auth) {
-      return new Response(JSON.stringify({ error: 'unauthorized' }), {
-        status: 401,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return problem(req, 'UNAUTHORIZED', 'unauthorized');
     }
 
     // Validar JWT
@@ -45,10 +43,7 @@ export function handler(req: Request): Promise<Response> {
     });
     const { data: userData, error: userErr } = await userClient.auth.getUser();
     if (userErr || !userData?.user) {
-      return new Response(JSON.stringify({ error: 'invalid token' }), {
-        status: 401,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return problem(req, 'UNAUTHORIZED', 'invalid token');
     }
     const userId = userData.user.id;
 
@@ -85,13 +80,7 @@ export function handler(req: Request): Promise<Response> {
           .maybeSingle(),
       ]);
       if (!papeis?.length || !vinculo) {
-        return new Response(
-          JSON.stringify({ error: 'Sem permissão para contabilizar eventos desta empresa' }),
-          {
-            status: 403,
-            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-          }
-        );
+        return problem(req, 'FORBIDDEN', 'Sem permissão para contabilizar eventos desta empresa');
       }
     }
 
@@ -127,10 +116,7 @@ export function handler(req: Request): Promise<Response> {
       .order('prioridade', { ascending: true });
 
     if (regrasErr) {
-      return new Response(JSON.stringify({ error: regrasErr.message }), {
-        status: 500,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return problem(req, 'INTERNAL', regrasErr.message);
     }
 
     // Selecionar regra: prioriza categoria match
@@ -205,10 +191,7 @@ export function handler(req: Request): Promise<Response> {
         status: 'erro',
         detalhe: lancErr?.message ?? 'falha lancamento',
       });
-      return new Response(JSON.stringify({ error: lancErr?.message ?? 'falha lancamento' }), {
-        status: 500,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return problem(req, 'INTERNAL', lancErr?.message ?? 'falha lancamento');
     }
 
     const { error: partErr } = await admin.from('partidas_contabeis').insert([
@@ -239,10 +222,7 @@ export function handler(req: Request): Promise<Response> {
         status: 'erro',
         detalhe: partErr.message,
       });
-      return new Response(JSON.stringify({ error: partErr.message }), {
-        status: 500,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return problem(req, 'INTERNAL', partErr.message);
     }
 
     await admin.from('eventos_contabilizacao_log').insert({

@@ -29,6 +29,16 @@ import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { checkRateLimit, rateLimitResponse } from '../_shared/rate-limit.ts';
+import { problem, type CodigoErro } from '../_shared/http-errors.ts';
+
+const CODIGO_POR_STATUS: Record<number, CodigoErro> = {
+  400: 'VALIDATION_ERROR',
+  403: 'FORBIDDEN',
+  404: 'NOT_FOUND',
+  422: 'UNPROCESSABLE',
+  500: 'INTERNAL',
+  502: 'UPSTREAM_ERROR',
+};
 const log = createLogger('asaas-proxy');
 
 const ASAAS_BASE_URL = 'https://api.asaas.com/v3';
@@ -86,10 +96,7 @@ export const handler = async (req: Request) => {
     const authHeader = req.headers.get('Authorization');
 
     if (!authHeader) {
-      return new Response(JSON.stringify({ error: 'Não autorizado' }), {
-        status: 401,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return problem(req, 'UNAUTHORIZED', 'Não autorizado');
     }
 
     // Verificar autenticação
@@ -101,10 +108,7 @@ export const handler = async (req: Request) => {
       error: authError,
     } = await userClient.auth.getUser();
     if (authError || !user) {
-      return new Response(JSON.stringify({ error: 'Não autorizado' }), {
-        status: 401,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return problem(req, 'UNAUTHORIZED', 'Não autorizado');
     }
 
     // Verificar role
@@ -118,10 +122,7 @@ export const handler = async (req: Request) => {
       .maybeSingle();
 
     if (!roleData) {
-      return new Response(JSON.stringify({ error: 'Sem permissão para acessar ASAAS' }), {
-        status: 403,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return problem(req, 'FORBIDDEN', 'Sem permissão para acessar ASAAS');
     }
 
     // Step 36 — Rate limit uniforme: 30 req/min por IP (mesmo padrão de categorizar-despesa)
@@ -175,11 +176,17 @@ export const handler = async (req: Request) => {
       new Response(JSON.stringify(result), {
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
+    // E-157: envelope canônico. O 400 de entrada vira 422 (VALIDATION_ERROR);
+    // os demais status seguem o código equivalente de `_shared/http-errors.ts`.
     const err = (msg: string, status = 400) =>
-      new Response(JSON.stringify({ error: msg }), {
-        status,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      problem(
+        req,
+        CODIGO_POR_STATUS[status] ?? 'INTERNAL',
+        msg,
+        undefined,
+        undefined,
+        CODIGO_POR_STATUS[status] ? undefined : status
+      );
     const checkErrors = (result: any) => {
       if (result.errors) {
         log.error(`Erro ASAAS ${action}:`, {
@@ -1414,10 +1421,7 @@ export const handler = async (req: Request) => {
       error_message: mensagemErro(error),
       context: contextoErro(error),
     });
-    return new Response(JSON.stringify({ error: error.message }), {
-      status: 500,
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-    });
+    return problem(req, 'INTERNAL', error.message);
   }
 };
 

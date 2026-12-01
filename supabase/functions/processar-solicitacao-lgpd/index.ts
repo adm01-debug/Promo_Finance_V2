@@ -8,6 +8,7 @@ import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { anonimizarTitular, fecharSolicitacao } from './escrita.ts';
+import { problem } from '../_shared/http-errors.ts';
 const log = createLogger('processar-solicitacao-lgpd');
 
 interface Payload {
@@ -36,10 +37,7 @@ serve(
 
         const { data: userData, error: userErr } = await userClient.auth.getUser();
         if (userErr || !userData.user) {
-          return new Response(JSON.stringify({ error: 'Unauthorized' }), {
-            status: 401,
-            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-          });
+          return problem(req, 'UNAUTHORIZED', 'Unauthorized');
         }
         const userId = userData.user.id;
 
@@ -54,10 +52,7 @@ serve(
         );
         if (!__contract.success) return __contract.response;
         if (!body?.solicitacao_id) {
-          return new Response(JSON.stringify({ error: 'solicitacao_id required' }), {
-            status: 400,
-            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-          });
+          return problem(req, 'VALIDATION_ERROR', 'solicitacao_id required');
         }
 
         const { data: sol, error: solErr } = await adminClient
@@ -66,10 +61,7 @@ serve(
           .eq('id', body.solicitacao_id)
           .maybeSingle();
         if (solErr || !sol) {
-          return new Response(JSON.stringify({ error: 'Solicitação não encontrada' }), {
-            status: 404,
-            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-          });
+          return problem(req, 'NOT_FOUND', 'Solicitação não encontrada');
         }
 
         // Permissão: dono ou admin
@@ -78,10 +70,7 @@ serve(
           _role: 'admin',
         });
         if (sol.user_id !== userId && !isAdmin) {
-          return new Response(JSON.stringify({ error: 'Forbidden' }), {
-            status: 403,
-            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-          });
+          return problem(req, 'FORBIDDEN', 'Forbidden');
         }
         // Admin operando a solicitação de outro titular: exige aal2 quando o
         // MFA-admin estiver ligado — mesma regra do guard exigirPapel.
@@ -89,10 +78,7 @@ serve(
           sol.user_id !== userId &&
           mfaAdminInsuficiente(['admin'], authHeader.replace(/^Bearer\s+/i, ''))
         ) {
-          return new Response(JSON.stringify({ error: 'mfa_required' }), {
-            status: 403,
-            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-          });
+          return problem(req, 'FORBIDDEN', 'mfa_required');
         }
 
         const targetUserId = sol.user_id;
@@ -214,10 +200,7 @@ serve(
           error_message: mensagemErro(e),
           context: contextoErro(e),
         });
-        return new Response(JSON.stringify({ error: e instanceof Error ? e.message : 'unknown' }), {
-          status: 500,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'INTERNAL', e instanceof Error ? e.message : 'unknown');
       }
     } finally {
       log.info('request', { duration_ms: Date.now() - _t0 });

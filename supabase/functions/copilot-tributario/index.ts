@@ -7,6 +7,7 @@ import { corsHeadersPara } from '../_shared/cors.ts';
 
 import { getRequestId } from '../_shared/correlation.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
 const CopilotTributarioBodySchema = z.object({
   messages: z
     .array(
@@ -53,10 +54,7 @@ Deno.serve(
       // Auth manual
       const authHeader = req.headers.get('authorization');
       if (!authHeader) {
-        return new Response(JSON.stringify({ error: 'Não autorizado' }), {
-          status: 401,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'UNAUTHORIZED', 'Não autorizado');
       }
 
       const supaUrl = Deno.env.get('SUPABASE_URL')!;
@@ -68,10 +66,7 @@ Deno.serve(
       const { data: userRes } = await userClient.auth.getUser();
       const user = userRes?.user;
       if (!user) {
-        return new Response(JSON.stringify({ error: 'Sessão inválida' }), {
-          status: 401,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'UNAUTHORIZED', 'Sessão inválida');
       }
 
       // RBAC
@@ -85,10 +80,7 @@ Deno.serve(
       if (!allowed) {
         log.warn('rbac_denied', { context: { userId: user.id, roles } });
         await log.flush();
-        return new Response(JSON.stringify({ error: 'Sem permissão' }), {
-          status: 403,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'FORBIDDEN', 'Sem permissão');
       }
 
       const rawBody = await req.json().catch(() => ({}));
@@ -130,19 +122,22 @@ Deno.serve(
         if (aiResp.status === 429) {
           log.warn('rate_limit', { status_code: 429 });
           await log.flush();
-          return new Response(
-            JSON.stringify({ error: 'Limite de requisições atingido. Tente em alguns segundos.' }),
-            { status: 429, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+          return problem(
+            req,
+            'RATE_LIMITED',
+            'Limite de requisições atingido. Tente em alguns segundos.'
           );
         }
         if (aiResp.status === 402) {
           log.warn('credits_exhausted', { status_code: 402 });
           await log.flush();
-          return new Response(
-            JSON.stringify({
-              error: 'Créditos Lovable AI esgotados. Adicione fundos na Workspace.',
-            }),
-            { status: 402, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+          return problem(
+            req,
+            'UPSTREAM_ERROR',
+            'Créditos Lovable AI esgotados. Adicione fundos na Workspace.',
+            undefined,
+            undefined,
+            402
           );
         }
         const txt = await aiResp.text();
@@ -151,10 +146,7 @@ Deno.serve(
           error_message: txt.slice(0, 500),
         });
         await log.flush();
-        return new Response(JSON.stringify({ error: 'Erro no gateway de IA' }), {
-          status: 500,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'INTERNAL', 'Erro no gateway de IA');
       }
 
       log.info('stream_started', { duration_ms: Date.now() - t0 });
@@ -167,10 +159,7 @@ Deno.serve(
     } catch (e) {
       log.error('exception', { error_message: e instanceof Error ? e.message : String(e) });
       await log.flush();
-      return new Response(JSON.stringify({ error: 'Erro interno' }), {
-        status: 500,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return problem(req, 'INTERNAL', 'Erro interno');
     }
   })
 );

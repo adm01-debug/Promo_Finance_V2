@@ -9,6 +9,7 @@ import { corsHeadersPara } from '../_shared/cors.ts';
 import { getRequestId, correlationHeaders } from '../_shared/correlation.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { exigirInternaOuUsuarioComPapel } from '../_shared/auth-guard.ts';
+import { problem } from '../_shared/http-errors.ts';
 
 const RelatorioAnualBodySchema = z.object({
   empresa_id: z.string().uuid(),
@@ -71,10 +72,7 @@ Deno.serve(
           .eq('ativo', true)
           .maybeSingle();
         if (!vinculo) {
-          return new Response(JSON.stringify({ error: 'Forbidden' }), {
-            status: 403,
-            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-          });
+          return problem(req, 'FORBIDDEN', 'Forbidden');
         }
       }
 
@@ -181,10 +179,7 @@ Deno.serve(
         error_message: msg,
       });
       await logger.flush();
-      return new Response(JSON.stringify({ error: msg }), {
-        status: 500,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return problem(req, 'INTERNAL', msg);
     }
   })
 );

@@ -3,6 +3,7 @@ import { corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger, redigirTexto } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
 const log = createLogger('external-data');
 
 // ── Telemetry constants ─────────────────────────────────────────────────
@@ -120,10 +121,7 @@ Deno.serve(
         // Verify caller is authenticated
         const authHeader = req.headers.get('Authorization');
         if (!authHeader?.startsWith('Bearer ')) {
-          return new Response(JSON.stringify({ error: 'Unauthorized' }), {
-            status: 401,
-            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-          });
+          return problem(req, 'UNAUTHORIZED', 'Unauthorized');
         }
 
         const localSupabase = createClient(
@@ -137,10 +135,7 @@ Deno.serve(
           error: userError,
         } = await localSupabase.auth.getUser();
         if (userError || !user) {
-          return new Response(JSON.stringify({ error: 'Unauthorized' }), {
-            status: 401,
-            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-          });
+          return problem(req, 'UNAUTHORIZED', 'Unauthorized');
         }
         userId = user.id;
 
@@ -158,13 +153,7 @@ Deno.serve(
           .limit(1)
           .maybeSingle();
         if (!activeEmpresa) {
-          return new Response(
-            JSON.stringify({ error: 'Sem empresa ativa associada ao usuário.' }),
-            {
-              status: 403,
-              headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-            }
-          );
+          return problem(req, 'FORBIDDEN', 'Sem empresa ativa associada ao usuário.');
         }
         const empresaId = activeEmpresa.empresa_id as string;
 
@@ -182,12 +171,10 @@ Deno.serve(
         const offset = (page - 1) * limit;
 
         if (!tabela || !['clientes', 'fornecedores'].includes(tabela)) {
-          return new Response(
-            JSON.stringify({ error: 'Parâmetro "tabela" inválido. Use: clientes ou fornecedores' }),
-            {
-              status: 400,
-              headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-            }
+          return problem(
+            req,
+            'VALIDATION_ERROR',
+            'Parâmetro "tabela" inválido. Use: clientes ou fornecedores'
           );
         }
 
@@ -283,10 +270,7 @@ Deno.serve(
             empresa_id: empresaId,
           });
 
-          return new Response(JSON.stringify({ error: error.message, details: error }), {
-            status: 500,
-            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-          });
+          return problem(req, 'INTERNAL', error.message, undefined, { details: error });
         }
 
         // Emit telemetry for successful queries
@@ -381,10 +365,7 @@ Deno.serve(
           user_id: userId,
         });
 
-        return new Response(JSON.stringify({ error: (error as Error).message }), {
-          status: 500,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'INTERNAL', (error as Error).message);
       }
     } finally {
       log.info('request', { duration_ms: Date.now() - _t0 });
