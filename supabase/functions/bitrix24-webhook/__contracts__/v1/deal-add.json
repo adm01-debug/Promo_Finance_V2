@@ -1,0 +1,25 @@
+{
+  "descricao": "Negócio criado: v1 sem event_id; v2 com event_id = <evento>:<ts> (chave que a v1 deriva).",
+  "headers": {
+    "x-webhook-token": "bitrix-compat"
+  },
+  "v1": {
+    "event": "ONCRMDEALADD",
+    "data": {
+      "FIELDS": {
+        "ID": "42"
+      }
+    },
+    "ts": "1764500000"
+  },
+  "v2": {
+    "event": "ONCRMDEALADD",
+    "data": {
+      "FIELDS": {
+        "ID": "42"
+      }
+    },
+    "ts": "1764500000",
+    "event_id": "ONCRMDEALADD:1764500000"
+  }
+}

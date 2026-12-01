@@ -1,7 +1,7 @@
 {
   "nodeModulesDir": "auto",
   "tasks": {
-    "test:contracts": "SUPABASE_URL=http://localhost:54321 SUPABASE_SERVICE_ROLE_KEY=test-service-role-key SUPABASE_ANON_KEY=test-anon-key DENO_TESTING=1 deno test --no-config --allow-env --allow-read --allow-net=0.0.0.0:8000,127.0.0.1,localhost supabase/functions/_shared/contract_matrix_test.ts supabase/functions/_shared/schema-por-funcao_test.ts supabase/functions/_shared/testing/",
+    "test:contracts": "SUPABASE_URL=http://localhost:54321 SUPABASE_SERVICE_ROLE_KEY=test-service-role-key SUPABASE_ANON_KEY=test-anon-key DENO_TESTING=1 deno test --no-config --allow-env --allow-read --allow-net=0.0.0.0:8000,127.0.0.1,localhost supabase/functions/_shared/contract_matrix_test.ts supabase/functions/_shared/schema-por-funcao_test.ts supabase/functions/_shared/testing/ supabase/functions/asaas-webhook/compat_test.ts supabase/functions/bitrix24-webhook/compat_test.ts supabase/functions/bling-webhook/compat_test.ts supabase/functions/whatsapp-webhook/compat_test.ts supabase/functions/_shared/versioned-contract_test.ts",
     "test:contracts:update": "SUPABASE_URL=http://localhost:54321 SUPABASE_SERVICE_ROLE_KEY=test-service-role-key SUPABASE_ANON_KEY=test-anon-key DENO_TESTING=1 deno test --no-config --allow-env --allow-read --allow-write=supabase/functions/_shared/__snapshots__ --allow-net=0.0.0.0:8000,127.0.0.1,localhost supabase/functions/_shared/contract_matrix_test.ts -- --update"
   }
 }
