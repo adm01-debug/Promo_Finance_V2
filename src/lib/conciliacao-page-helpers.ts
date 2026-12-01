@@ -311,6 +311,7 @@ export async function aplicarConciliacoesAutomaticas(params: {
               .select('conciliada')
               .eq('id', transacao.id)
               .single();
+            if (re.error) throw re.error;
             persistida = Boolean(re.data?.conciliada);
           } catch {
             // Consulta de re-checagem falhou: não há informação melhor.

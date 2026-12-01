@@ -52,6 +52,8 @@ export function RelatorioDrillDown() {
           .gte('data_vencimento', format(dataInicio, 'yyyy-MM-dd'))
           .lte('data_vencimento', format(dataFim, 'yyyy-MM-dd')),
       ]);
+      if (receitas.error) throw receitas.error;
+      if (despesas.error) throw despesas.error;
 
       const totalReceitas = receitas.data?.reduce((acc, r) => acc + r.valor, 0) || 0;
       const receitasRecebidas =

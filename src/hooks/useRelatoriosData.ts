@@ -404,6 +404,8 @@ export function useRelatorioDetalhado(
             `data_vencimento.lte.${valorPostgrest(periodoFim)},data_pagamento.lte.${valorPostgrest(periodoFim)}`
           ),
       ]);
+      if (receber.error) throw receber.error;
+      if (pagar.error) throw pagar.error;
 
       const transacoes = [
         ...(receber.data || []).map((r) => ({

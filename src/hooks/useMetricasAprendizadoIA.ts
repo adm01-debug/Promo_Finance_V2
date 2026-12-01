@@ -70,6 +70,10 @@ export function useMetricasAprendizadoIA() {
           .select('tipo_anomalia, detectada_em')
           .gte('detectada_em', desde.toISOString()),
       ]);
+      if (feedbacksRes.error) throw feedbacksRes.error;
+      if (historicoRes.error) throw historicoRes.error;
+      if (regrasRes.error) throw regrasRes.error;
+      if (anomaliasRes.error) throw anomaliasRes.error;
 
       const feedbacks = feedbacksRes.data ?? [];
       const historico = historicoRes.data ?? [];

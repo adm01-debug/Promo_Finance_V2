@@ -45,6 +45,9 @@ export function useCalculadoraDadosReais(empresaId: string | undefined, enabled 
           .eq('empresa_id', empresaId!)
           .gte('data_emissao', dozeIso),
       ]);
+      if (receber.error) throw receber.error;
+      if (folha.error) throw folha.error;
+      if (nfe.error) throw nfe.error;
 
       // Receita efetivamente recebida: só títulos liquidados usam o helper
       // (nele 0 sem marcador de acordo = legado "não gravado" → nominal).

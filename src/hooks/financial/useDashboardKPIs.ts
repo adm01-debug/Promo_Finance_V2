@@ -12,12 +12,14 @@ export function useDashboardKPIs(empresaId?: string) {
         .select('*', { count: 'exact', head: true })
         .eq('status', 'PENDING')
         .eq('empresa_id', empresaId ?? '');
+      if (boletos.error) throw boletos.error;
 
       const divergencias = await supabaseDyn
         .from('divergencias_conciliacao')
         .select('*', { count: 'exact', head: true })
         .eq('resolvido', false)
         .eq('empresa_id', empresaId ?? '');
+      if (divergencias.error) throw divergencias.error;
 
       return {
         boletosAbertos: boletos.count || 0,

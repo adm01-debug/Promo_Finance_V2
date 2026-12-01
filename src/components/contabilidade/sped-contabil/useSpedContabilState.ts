@@ -220,7 +220,11 @@ export function useSpedContabilState({ tipo, empresaId }: Params) {
       .select('cnpj, razao_social')
       .eq('id', empresaId)
       .maybeSingle()
-      .then(({ data }) => {
+      .then(({ data, error }) => {
+        if (error) {
+          toast.error('Não foi possível carregar CNPJ e razão social da empresa');
+          return;
+        }
         if (data) setEmpresaDados({ ...data, cnpj: data.cnpj ?? '' });
       });
   }, [empresaId]);
