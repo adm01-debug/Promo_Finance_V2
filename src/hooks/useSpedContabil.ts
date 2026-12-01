@@ -1,6 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
+import { openExternal } from '@/lib/open-external';
 
 export interface ChecklistItem {
   id: string;
@@ -207,7 +208,7 @@ export function useGerarSpedContabil() {
         signedUrl: data.url,
         arquivoId: data.arquivo_id ?? null,
       });
-      if (!data._silent) window.open(data.url, '_blank');
+      if (!data._silent) openExternal(data.url);
     },
     onError: (e: Error) => toast.error(`Falha ao gerar SPED: ${e.message}`),
   });

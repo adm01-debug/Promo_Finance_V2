@@ -7,6 +7,7 @@ import { toast } from 'sonner';
 import { validarMagicBytes } from '@/lib/magic-bytes';
 import { mustSucceed } from '@/lib/supabase-write';
 import { caminhoNoStorage, BUCKET_FINANCEIRO as BUCKET } from '@/lib/storage-path';
+import { abrirAbaVazia } from '@/lib/open-external';
 
 interface AnexoListProps {
   entidadeId: string;
@@ -131,8 +132,7 @@ export function AnexoList({ entidadeId, entidadeTipo, readonly = false }: AnexoL
     // bloqueado no Safari (mesmo padrão de DrawerAnexosTab.abrir). Sem
     // 'noopener' aqui — ele faz window.open retornar null e a referência se
     // perde; o opener é cortado manualmente logo abaixo.
-    const abaNova = window.open('', '_blank');
-    if (abaNova) abaNova.opener = null;
+    const abaNova = abrirAbaVazia();
     try {
       const { data, error } = await supabase.storage.from(BUCKET).createSignedUrl(caminho, 60);
       if (error || !data?.signedUrl) {

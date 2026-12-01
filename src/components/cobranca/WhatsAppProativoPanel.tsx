@@ -22,6 +22,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { formatCurrency } from '@/lib/formatters';
+import { openExternal } from '@/lib/open-external';
 
 interface AlertaWhatsApp {
   tipo: 'vencimento' | 'inadimplencia' | 'meta' | 'fluxo' | 'oportunidade';
@@ -97,7 +98,7 @@ export function WhatsAppProativoPanel() {
       });
       if (error) throw error;
       if (data?.whatsapp_link) {
-        window.open(data.whatsapp_link, '_blank');
+        openExternal(data.whatsapp_link);
         setSentIds((prev) => new Set(prev).add(idx));
         toast.success(`Mensagem gerada para ${alerta.cliente_nome}`);
       }

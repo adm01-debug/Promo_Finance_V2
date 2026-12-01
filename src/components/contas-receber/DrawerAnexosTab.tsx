@@ -4,6 +4,7 @@ import { formatDateTime } from '@/lib/formatters';
 import { supabase } from '@/integrations/supabase/client';
 import { caminhoNoStorage, BUCKET_FINANCEIRO as BUCKET } from '@/lib/storage-path';
 import { toast } from 'sonner';
+import { abrirAbaVazia } from '@/lib/open-external';
 
 interface Anexo {
   id: string;
@@ -39,9 +40,8 @@ export function DrawerAnexosTab({ anexos }: { anexos: Anexo[] }) {
     // NÃO usar 'noopener' aqui: com ele window.open retorna null e perderíamos
     // a referência para navegar a aba depois do await (o fallback levava o
     // usuário para a signed URL na aba atual e deixava uma aba vazia morta).
-    const abaNova = window.open('', '_blank');
-    // opener cortado manualmente — mesmo efeito do noopener, sem perder a ref.
-    if (abaNova) abaNova.opener = null;
+    // opener cortado dentro do helper — mesmo efeito do noopener, sem perder a ref.
+    const abaNova = abrirAbaVazia();
     try {
       const { data, error } = await supabase.storage.from(BUCKET).createSignedUrl(caminho, 60);
       if (error || !data?.signedUrl) {

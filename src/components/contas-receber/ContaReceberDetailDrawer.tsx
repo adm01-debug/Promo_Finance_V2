@@ -34,6 +34,7 @@ import { cn } from '@/lib/utils';
 import { rotuloTipoCobranca } from '@/types/tipo-cobranca-rotulo';
 import type { ContaReceberWithRelations } from './ContasReceberTableRow';
 import type { StatusPagamento } from '@/types/financial';
+import { openExternal } from '@/lib/open-external';
 
 interface ContaReceberDetailDrawerProps {
   conta: ContaReceberWithRelations | null;
@@ -378,7 +379,7 @@ export function ContaReceberDetailDrawer({
                             variant="ghost"
                             size="sm"
                             className="h-8 text-xs gap-1.5"
-                            onClick={() => window.open(b.url_pdf || '#', '_blank')}
+                            onClick={() => openExternal(b.url_pdf)}
                           >
                             <FileText className="h-3.5 w-3.5" /> PDF
                           </Button>

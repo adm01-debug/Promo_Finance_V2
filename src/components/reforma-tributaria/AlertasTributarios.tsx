@@ -33,6 +33,7 @@ import useAlertasTributarios, {
   ALERTA_CONFIG,
 } from '@/hooks/useAlertasTributarios';
 import { useAllEmpresas } from '@/hooks/useEmpresas';
+import { urlExternaSegura } from '@/lib/open-external';
 
 const PRIORIDADE_CONFIG: Record<
   PrioridadeAlerta,
@@ -337,7 +338,7 @@ export function AlertasTributarios({ empresaId: empresaIdProp }: AlertasTributar
                           <div className="flex items-center gap-2 shrink-0">
                             {alerta.acao_url && (
                               <Button size="sm" variant="outline" asChild>
-                                <a href={alerta.acao_url}>
+                                <a href={urlExternaSegura(alerta.acao_url) ?? undefined}>
                                   <ExternalLink className="h-3 w-3 mr-1" />
                                   {alerta.acao_label || 'Ver'}
                                 </a>

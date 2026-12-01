@@ -16,6 +16,7 @@ import {
 import { formatCurrency } from '@/lib/formatters';
 import { baixarRelatorioAuditoriaCreditos } from '@/lib/tributario/relatorio-pdf';
 import type { Database } from '@/integrations/supabase/types';
+import { openExternal } from '@/lib/open-external';
 
 type CreditoAuditoriaRow = Database['public']['Tables']['elisao_creditos_auditoria']['Row'];
 
@@ -200,7 +201,7 @@ export function AuditoriaTab({
                     <Button
                       variant="outline"
                       size="sm"
-                      onClick={() => window.open(c.nota?.arquivo_url || undefined, '_blank')}
+                      onClick={() => openExternal(c.nota?.arquivo_url)}
                     >
                       <FileText className="h-4 w-4 mr-2" />
                       Ver XML/DANFE

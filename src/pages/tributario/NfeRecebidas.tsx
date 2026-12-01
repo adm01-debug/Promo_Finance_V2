@@ -57,6 +57,7 @@ import { useDesvincularNfe } from '@/hooks/useNfeVinculo';
 import { NfeVinculoDialog } from '@/components/tributario/NfeVinculoDialog';
 import { KpiCard } from './KpiCard';
 import { currency, STATUS_LABELS } from './NfeRecebidas.helpers';
+import { openExternal } from '@/lib/open-external';
 
 export default function NfeRecebidasPage() {
   const [filtros, setFiltros] = useState<NfeFiltros>({
@@ -90,7 +91,7 @@ export default function NfeRecebidasPage() {
       toast.error('Falha ao gerar link do XML');
       return;
     }
-    window.open(url, '_blank', 'noopener');
+    openExternal(url);
   }
 
   function iniciarManifestacao(nfe: NfeRecebida, tipo: ManifestacaoTipo) {

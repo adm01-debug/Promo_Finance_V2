@@ -63,6 +63,30 @@ export default tseslint.config(
         }
       ],
 
+      // ─── URLs externas (E-006) ─────────────────────────────────────────────
+      // window.open só via src/lib/open-external.ts: valida o esquema (https:,
+      // blob:, mailto:, mesma origem) e abre com noopener,noreferrer.
+      "no-restricted-properties": [
+        "error",
+        {
+          "object": "window",
+          "property": "open",
+          "message": "Use openExternal()/abrirAbaVazia() de '@/lib/open-external' — valida o esquema da URL e corta o opener."
+        },
+        {
+          "object": "globalThis",
+          "property": "open",
+          "message": "Use openExternal()/abrirAbaVazia() de '@/lib/open-external' — valida o esquema da URL e corta o opener."
+        }
+      ],
+      "no-restricted-globals": [
+        "error",
+        {
+          "name": "open",
+          "message": "Use openExternal()/abrirAbaVazia() de '@/lib/open-external' — valida o esquema da URL e corta o opener."
+        }
+      ],
+
       "no-debugger": "error",
       "no-console": ["warn", { allow: ["warn", "error"] }],
 
@@ -135,6 +159,9 @@ export default tseslint.config(
   {
     files: ["**/*.test.{ts,tsx}", "**/__tests__/**/*.{ts,tsx}", "e2e/**/*.{ts,tsx}"],
     rules: {
+      // Testes substituem/espiam window.open para observar o helper.
+      "no-restricted-properties": "off",
+      "no-restricted-globals": "off",
       "@typescript-eslint/no-explicit-any": "off",
       "no-console": "off",
       "no-restricted-syntax": "off",

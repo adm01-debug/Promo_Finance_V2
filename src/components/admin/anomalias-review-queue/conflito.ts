@@ -3,6 +3,7 @@ import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import { TIPO_LABEL, tempoDecorrido, truncarDescricao } from './helpers';
 import type { Anomalia, ConflitoBanner } from './types';
+import { openExternal } from '@/lib/open-external';
 
 /**
  * Notificações de conflito/remoção da fila de revisão. Recebe o setter do
@@ -60,11 +61,7 @@ export function useConflitoNotifier(
         action: {
           label: 'Ver no log',
           onClick: () => {
-            window.open(
-              `/audit-logs?table=anomalias_detectadas&record=${original.id}`,
-              '_blank',
-              'noopener,noreferrer'
-            );
+            openExternal(`/audit-logs?table=anomalias_detectadas&record=${original.id}`);
           },
         },
       });

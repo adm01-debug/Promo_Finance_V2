@@ -18,6 +18,7 @@ import {
   type StatusFilter,
   type ValidacaoFilter,
 } from './types';
+import { openExternal } from '@/lib/open-external';
 
 interface Params {
   tipo: 'ECD' | 'ECF';
@@ -232,7 +233,7 @@ export function useSpedContabilState({ tipo, empresaId }: Params) {
       toast.error('Falha ao gerar link');
       return;
     }
-    window.open(data.signedUrl, '_blank');
+    openExternal(data.signedUrl);
   };
 
   const handleDownloadZip = async (h: HistoricoRow) => {
