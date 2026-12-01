@@ -54,15 +54,18 @@ Deno.serve(
         ping('https://api.asaas.com/v3/ping'),
         ping('https://api.bling.com.br/Api/v3/ping'),
       ]);
-      const falhou = dbErr || asaasRes !== 'operational' || blingRes !== 'operational';
+      // Banco fora = app fora ('outage'). Integração externa sem resposta 2xx
+      // (ex.: ping sem credencial) só degrada — não derruba o status geral.
+      const externaDegradada = asaasRes !== 'operational' || blingRes !== 'operational';
+      const statusGeral = dbErr ? 'outage' : externaDegradada ? 'degraded' : 'ok';
       // Semântica de liveness: 503 só quando o app não consegue servir (banco
       // fora). APIs externas degradadas não mudam o HTTP — o corpo agregado
-      // continua marcando 'outage' para monitores que o leem. O esqueleto de
+      // marca 'degraded' para monitores que o leem. O esqueleto de
       // services (só status agregado, sem internals) mantém a StatusPage
       // funcionando para visitantes anônimos da rota pública /status.
       return json(
         {
-          status: falhou ? 'outage' : 'ok',
+          status: statusGeral,
           timestamp: new Date().toISOString(),
           services: {
             edge_runtime: { status: 'operational' },
