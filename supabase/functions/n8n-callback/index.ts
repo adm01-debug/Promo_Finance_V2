@@ -1,7 +1,8 @@
 // n8n-callback — recebe callbacks do n8n para materializar ações no banco.
 // Autenticado por HMAC-SHA256 do body (x-n8n-signature: sha256=<hex>),
 // com fallback transitório para segredo estático (x-n8n-secret) durante
-// migração do N8N. Remover o fallback após migração concluída.
+// migração do N8N. E-168: `N8N_CALLBACK_SEGREDO_ESTATICO=off` desliga o
+// fallback sem redeploy assim que o N8N enviar só HMAC.
 
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { createErrorResponse, validatePayload } from '../_shared/validation.ts';
@@ -59,7 +60,8 @@ export function createHandler(deps: HandlerDeps) {
       secret,
       rawBytes,
       req.headers.get('x-n8n-signature'),
-      req.headers.get('x-n8n-secret')
+      req.headers.get('x-n8n-secret'),
+      segredoEstaticoPermitido(deps.getEnv('N8N_CALLBACK_SEGREDO_ESTATICO'))
     );
     if (!authResult.ok) return authResult.response;
 
@@ -104,11 +106,18 @@ export function createHandler(deps: HandlerDeps) {
  * aceita x-n8n-secret com comparação timing-safe, emitindo aviso de migração.
  * Remover o bloco de fallback após o N8N ser atualizado para enviar HMAC.
  */
+/** E-168: fallback estático vale até `N8N_CALLBACK_SEGREDO_ESTATICO=off`. */
+export function segredoEstaticoPermitido(valor: string | undefined): boolean {
+  const v = valor?.trim().toLowerCase();
+  return !(v === 'off' || v === 'false' || v === '0' || v === 'desligado');
+}
+
 async function authorizeHmacOrSharedSecret(
   secret: string | undefined,
   body: Uint8Array,
   hmacHeader: string | null,
-  staticHeader: string | null
+  staticHeader: string | null,
+  aceitaEstatico: boolean
 ): Promise<{ ok: true } | { ok: false; response: Response }> {
   const normalizedSecret = secret?.trim();
   if (!normalizedSecret) {
@@ -145,6 +154,10 @@ async function authorizeHmacOrSharedSecret(
 
   // --- Fallback: segredo estático x-n8n-secret (modo de migração) ---
   const normalizedStatic = staticHeader?.trim();
+  if (!aceitaEstatico) {
+    if (normalizedStatic) console.warn('[n8n-callback] x-n8n-secret recusado: fallback desligado.');
+    return { ok: false, response: json({ error: 'unauthorized' }, 401) };
+  }
   if (normalizedStatic && timingSafeEqual(normalizedSecret, normalizedStatic)) {
     console.warn(
       '[n8n-callback] Autenticação via segredo estático (x-n8n-secret). ' +
