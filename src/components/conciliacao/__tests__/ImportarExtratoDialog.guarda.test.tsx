@@ -3,7 +3,9 @@
  * - N-124: preview marca trabalho não salvo;
  * - N-129: Escape no preview pede confirmação antes de descartar;
  * - N-134: "Tentar novamente" reprocessa o mesmo arquivo; "Começar do zero" volta ao upload;
- * - N-131: transações já enviadas do mesmo arquivo vêm desmarcadas com aviso.
+ * - N-131: transações já enviadas do mesmo arquivo vêm desmarcadas com aviso;
+ *   o checkpoint só registra o que o importador confirmou no banco, por empresa
+ *   e conta.
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
@@ -29,8 +31,16 @@ vi.mock('framer-motion', () => ({
   ),
   AnimatePresence: ({ children }: { children?: ReactNode }) => <>{children}</>,
 }));
+vi.mock('@/hooks/useUserEmpresas', () => ({ getCurrentEmpresaId: () => 'empresa-A' }));
 vi.mock('@/lib/magic-bytes', () => ({ validarMagicBytes: vi.fn(async () => null) }));
-vi.mock('@/integrations/supabase/client', () => ({ supabase: {} }));
+vi.mock('@/integrations/supabase/client', () => {
+  const chain = {
+    select: () => chain,
+    eq: () => chain,
+    maybeSingle: async () => ({ data: null }),
+  };
+  return { supabase: { from: () => chain } };
+});
 vi.mock('@/lib/ofx-parser', async (orig) => ({
   ...(await orig<typeof import('@/lib/ofx-parser')>()),
   parseExtratoBancario: mocks.parse,
@@ -66,11 +76,16 @@ function arquivo() {
   return f;
 }
 
-function montar(onImportSuccess = vi.fn()) {
+function montar(onImportSuccess = vi.fn(), contaBancariaId: string | null = 'conta-1') {
   render(
     <MemoryRouter>
       <UnsavedGuardProvider>
-        <ImportarExtratoDialog open onOpenChange={vi.fn()} onImportSuccess={onImportSuccess} />
+        <ImportarExtratoDialog
+          open
+          onOpenChange={vi.fn()}
+          onImportSuccess={onImportSuccess}
+          contaBancariaId={contaBancariaId ?? undefined}
+        />
       </UnsavedGuardProvider>
     </MemoryRouter>
   );
@@ -123,9 +138,13 @@ describe('ImportarExtratoDialog', () => {
       total: 2,
       updatedAt: Date.now(),
     });
-    const onImportSuccess = vi.fn();
+    const onImportSuccess = vi.fn(async () => ({ saved: 1, duplicates: 0 }));
     montar(onImportSuccess);
     expect(await screen.findByText('Importação anterior detectada')).toBeInTheDocument();
+    // A chave do checkpoint separa empresa e conta.
+    expect(mocks.peek).toHaveBeenCalledWith(
+      expect.stringMatching(/^empresa-A:conta-1:extrato\.ofx:/)
+    );
     expect(screen.getByTestId('selecionadas')).toHaveTextContent(/^b$/);
 
     await userEvent.click(screen.getByRole('button', { name: /Importar 1 transações/ }));
@@ -133,5 +152,26 @@ describe('ImportarExtratoDialog', () => {
       expect.objectContaining({ transacoes: [expect.objectContaining({ id: 'b' })] })
     );
     await waitFor(() => expect(mocks.confirm).toHaveBeenCalledWith('|2026-01-06|-5|TARIFA'));
+  });
+
+  it('falha ao gravar (saved 0) não marca nada como enviado (N-131)', async () => {
+    const onImportSuccess = vi.fn(async () => ({ saved: 0, duplicates: 0 }));
+    montar(onImportSuccess);
+    await screen.findByTestId('selecionadas');
+    await userEvent.click(screen.getByRole('button', { name: /Importar 2 transações/ }));
+    await waitFor(() => expect(onImportSuccess).toHaveBeenCalled());
+    await Promise.resolve();
+    expect(mocks.confirm).not.toHaveBeenCalled();
+  });
+
+  it('importador que não persiste e lote sem conta não gravam checkpoint (N-131)', async () => {
+    const onImportSuccess = vi.fn();
+    montar(onImportSuccess, null);
+    expect(await screen.findByTestId('selecionadas')).toHaveTextContent('a,b');
+    expect(mocks.peek).not.toHaveBeenCalled();
+    await userEvent.click(screen.getByRole('button', { name: /Importar 2 transações/ }));
+    await waitFor(() => expect(onImportSuccess).toHaveBeenCalled());
+    await Promise.resolve();
+    expect(mocks.confirm).not.toHaveBeenCalled();
   });
 });

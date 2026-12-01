@@ -223,6 +223,8 @@ export function useConciliacaoPage() {
       });
       setShowReportDialog(true);
       setIsProcessingImport(false);
+      // O diálogo de importação só marca como enviado o que entrou (N-131).
+      return { saved: savedCount, duplicates: duplicateCount };
     },
     [
       selectedBanco,

@@ -30,6 +30,7 @@ import {
 } from '@/lib/import-checkpoint';
 import { toISOLocal } from '@/lib/formatters';
 import type { TransacaoOFX } from '@/lib/ofx-parser';
+import { getCurrentEmpresaId } from '@/hooks/useUserEmpresas';
 
 /**
  * Identidade estável da transação para o checkpoint (N-131): o id do
@@ -87,11 +88,19 @@ export function ImportarExtratoDialog({
 
   /** Marca as transações já enviadas deste arquivo e as tira da seleção. */
   const aplicarCheckpoint = async (file: File, transacoes: TransacaoOFX[]) => {
+    // Sem conta não há onde o extrato ser gravado: nada a retomar.
+    if (!contaBancariaId) {
+      setCheckpointKey(null);
+      setRetomada(null);
+      setSelectedTransacoes(new Set(transacoes.map((t) => t.id)));
+      return;
+    }
     const head = await file
       .slice(0, 64 * 1024)
       .text()
       .catch(() => '');
-    const key = `${contaBancariaId ?? 'sem-conta'}:${file.name}:${file.size}:${quickHash(head)}`;
+    const empresa = getCurrentEmpresaId() ?? 'sem-empresa';
+    const key = `${empresa}:${contaBancariaId}:${file.name}:${file.size}:${quickHash(head)}`;
     setCheckpointKey(key);
     const prev = peekImportCheckpoint(key);
     const enviadas = new Set(prev?.refs ?? []);
@@ -238,16 +247,19 @@ export function ImportarExtratoDialog({
     const enviadas = resultado.extrato.transacoes.filter((t) => selectedTransacoes.has(t.id));
     const key = checkpointKey;
     const total = resultado.extrato.transacoes.length;
-    // O checkpoint só registra o envio depois que o importador aceitou o
-    // lote: reabrir o mesmo arquivo traz essas transações desmarcadas.
+    // O checkpoint só registra o que o importador confirmou no banco: a
+    // gravação é tudo-ou-nada, então gravadas + duplicadas cobrindo o lote
+    // significa que todas estão lá. Falha, lote sem conta ou importador que
+    // não persiste devolvem menos (ou nada) e o arquivo segue inteiro.
     Promise.resolve(
       onImportSuccess({
         ...resultado.extrato,
         transacoes: enviadas,
       })
     )
-      .then(() => {
-        if (!key) return;
+      .then((persistido) => {
+        if (!key || !persistido || persistido.saved === 0) return;
+        if (persistido.saved + persistido.duplicates < enviadas.length) return;
         const checkpoint = createImportCheckpoint(key, total);
         enviadas.forEach((t) => checkpoint.confirm(refTransacao(t)));
       })

@@ -20,7 +20,9 @@ interface ConciliacaoPageHeaderProps {
   filters: ConciliacaoFilterState;
   setShowImportDialog: import('react').Dispatch<import('react').SetStateAction<boolean>>;
   showImportDialog: boolean;
-  handleImportSuccess: (extrato: import('@/lib/ofx-parser').ExtratoOFX) => Promise<void>;
+  handleImportSuccess: (
+    extrato: import('@/lib/ofx-parser').ExtratoOFX
+  ) => Promise<{ saved: number; duplicates: number }>;
   selectedBanco: string;
 }
 
