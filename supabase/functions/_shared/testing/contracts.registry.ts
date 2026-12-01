@@ -1,0 +1,374 @@
+/**
+ * E-163: registro único de contratos das Edge Functions.
+ *
+ * `FUNCOES` lista TODAS as pastas de `supabase/functions` com:
+ *  - `kind`: como o corpo é lido (`json`, `text` bruto p/ assinatura, `form`
+ *    multipart/urlencoded, `none`);
+ *  - `auth`: prova de origem exigida (`jwt` do usuário, `secret` compartilhado
+ *    ou token de serviço, `hmac` do corpo bruto, `public`);
+ *  - `verifyJwt`: espelho de `supabase/config.toml` — o teste do registry
+ *    reprova se divergir, então ligar/desligar `verify_jwt` obriga a revisar a
+ *    linha daqui.
+ *
+ * `CONTRATOS` traz, para as funções já no padrão `createHandler(deps)`
+ * (E-160), o `RequestSchema` (E-162) e como montar o handler REAL com fakes do
+ * harness (E-161). É o que a matriz de contrato (E-165) e as fixtures válidas
+ * (E-164, `<fn>/__contracts__/valid/*.json`) percorrem.
+ *
+ * Função nova sem linha aqui reprova `contracts.registry_test.ts`.
+ */
+import type { ZodTypeAny } from '../zod.ts';
+import {
+  fakeEnv,
+  fakeSupabase,
+  hmacHex,
+  rpcsWebhook,
+  signHmac,
+  type Handler,
+} from './contract-harness.ts';
+
+export type Kind = 'json' | 'text' | 'form' | 'none';
+export type Auth = 'jwt' | 'secret' | 'hmac' | 'public';
+
+export interface Montagem {
+  handler: Handler;
+  /** Headers de autenticação para o corpo bruto (HMAC cobre os bytes). */
+  autenticar: (corpoBruto: string) => Promise<Record<string, string>>;
+  path?: string;
+}
+
+export interface CasoContrato {
+  schema: () => Promise<ZodTypeAny>;
+  /** Handler real com fakes novos a cada chamada (sem estado entre casos). */
+  montar: () => Promise<Montagem>;
+  /** Status aceitos para uma fixture válida. */
+  sucesso: readonly number[];
+}
+
+export interface EntradaRegistry {
+  name: string;
+  kind: Kind;
+  auth: Auth;
+  verifyJwt: boolean;
+  contrato?: CasoContrato;
+}
+
+/** [nome, kind, auth, verify_jwt] — ordem alfabética, uma linha por pasta. */
+const FUNCOES: ReadonlyArray<readonly [string, Kind, Auth, boolean]> = [
+  ['aceitar-convite', 'json', 'jwt', true],
+  ['analise-fluxo-ia', 'json', 'jwt', false],
+  ['analise-preditiva', 'json', 'jwt', true],
+  ['analyze-document', 'json', 'jwt', false],
+  ['api-keys-manage', 'json', 'jwt', false],
+  ['asaas-proxy', 'json', 'jwt', false],
+  ['asaas-webhook', 'text', 'secret', false],
+  ['benchmarking-setorial', 'json', 'jwt', false],
+  ['bitrix24-sync', 'json', 'jwt', true],
+  ['bitrix24-webhook', 'text', 'hmac', false],
+  ['bling-proxy', 'json', 'jwt', false],
+  ['bling-webhook', 'text', 'hmac', false],
+  ['calcular-health-score-operacional', 'json', 'jwt', true],
+  ['calcular-slo-metrics-diario', 'none', 'secret', true],
+  ['calculo-iva', 'json', 'jwt', true],
+  ['categorizar-despesa', 'json', 'jwt', false],
+  ['ci-security-gate-log', 'json', 'secret', false],
+  ['cnpja-lookup', 'json', 'jwt', false],
+  ['comparar-benchmark-setorial', 'json', 'jwt', true],
+  ['compare-schemas', 'none', 'jwt', false],
+  ['conciliacao-ia', 'json', 'jwt', true],
+  ['conciliacao-proxy', 'json', 'jwt', true],
+  ['consulta-tributaria', 'json', 'jwt', true],
+  ['contabilizar-evento', 'json', 'jwt', true],
+  ['convidar-contador', 'text', 'jwt', true],
+  ['convidar-usuario', 'json', 'jwt', false],
+  ['copilot-global', 'json', 'jwt', true],
+  ['copilot-tributario', 'json', 'jwt', true],
+  ['credito-analise', 'json', 'jwt', true],
+  ['credito-solicitacao', 'text', 'jwt', true],
+  ['decidir-regime', 'json', 'jwt', false],
+  ['detectar-anomalias-financeiras', 'json', 'jwt', true],
+  ['digest-silenciamentos-erro', 'json', 'secret', false],
+  ['enviar-alerta-email', 'json', 'secret', false],
+  ['enviar-bitrix24-tributario', 'json', 'jwt', false],
+  ['enviar-convite-organizacao', 'json', 'jwt', true],
+  ['enviar-digest-conformidade', 'json', 'jwt', true],
+  ['enviar-relatorios-tributarios-agendados', 'none', 'secret', false],
+  ['executar-analise-preditiva', 'none', 'secret', false],
+  ['executar-fechamento-tributario', 'json', 'jwt', true],
+  ['executar-regua-cobranca', 'json', 'secret', false],
+  ['executar-relatorios', 'json', 'jwt', false],
+  ['expert-agent', 'json', 'jwt', false],
+  ['exportar-sped-contribuicoes', 'json', 'jwt', true],
+  ['external-data', 'none', 'jwt', false],
+  ['gerar-acoes-recomendadas', 'json', 'jwt', true],
+  ['gerar-alertas', 'json', 'secret', false],
+  ['gerar-alertas-dispatcher', 'text', 'jwt', false],
+  ['gerar-alertas-tributarios', 'none', 'secret', false],
+  ['gerar-dre-tributaria', 'json', 'jwt', false],
+  ['gerar-heatmap-tributario', 'json', 'jwt', false],
+  ['gerar-pacote-evidencias', 'json', 'jwt', true],
+  ['gerar-pdf-tributario', 'json', 'jwt', false],
+  ['gerar-relatorio-anual', 'json', 'jwt', false],
+  ['gerar-resumo-executivo-semanal', 'json', 'jwt', true],
+  ['gerar-resumo-financeiro-diario', 'none', 'jwt', true],
+  ['gerar-snapshots-conformidade', 'json', 'jwt', true],
+  ['gerar-sped-ecd', 'json', 'jwt', true],
+  ['gerar-sped-ecf', 'json', 'jwt', true],
+  ['get-mapbox-token', 'none', 'jwt', true],
+  ['get-vapid-key', 'none', 'public', false],
+  ['guardar-xml-nfe-autorizada', 'json', 'jwt', false],
+  ['health', 'none', 'jwt', false],
+  ['insights-relatorio', 'json', 'jwt', false],
+  ['log-sped-bitrix24', 'json', 'jwt', true],
+  ['mcp-query', 'none', 'secret', false],
+  ['monitor-health', 'none', 'secret', false],
+  ['monitorar-erros-frontend', 'json', 'secret', false],
+  ['n8n-callback', 'text', 'hmac', false],
+  ['n8n-dispatch', 'json', 'secret', false],
+  ['nfe-upload-certificado', 'json', 'jwt', true],
+  ['nfe-vinculo-proxy', 'json', 'jwt', true],
+  ['notify-performance-alert', 'json', 'secret', false],
+  ['notify-saved-filter', 'json', 'jwt', true],
+  ['open-finance', 'json', 'jwt', true],
+  ['overlay-rejeicoes-auditoria', 'json', 'jwt', true],
+  ['prever-carga-tributaria', 'json', 'jwt', false],
+  ['processar-fila-cobrancas', 'none', 'jwt', true],
+  ['processar-nf-ocr', 'json', 'jwt', true],
+  ['processar-solicitacao-lgpd', 'json', 'jwt', true],
+  ['projecao-reforma', 'json', 'jwt', true],
+  ['relatorio-diario-anomalias', 'json', 'jwt', true],
+  ['reprocessar-creditos-ibscbs', 'none', 'secret', false],
+  ['scim-server', 'json', 'secret', false],
+  ['sefaz-dfe-dispatcher', 'none', 'secret', false],
+  ['sefaz-dfe-puxar', 'text', 'secret', false],
+  ['sefaz-manifestar', 'json', 'jwt', true],
+  ['send-device-alert', 'json', 'jwt', false],
+  ['send-push-notification', 'json', 'jwt', false],
+  ['simular-presumido', 'json', 'jwt', true],
+  ['simular-real', 'json', 'jwt', true],
+  ['simular-simples', 'json', 'jwt', true],
+  ['sincronizar-anomalia-bitrix24', 'json', 'jwt', true],
+  ['sso-callback', 'form', 'jwt', false],
+  ['sso-generate-metadata', 'json', 'jwt', true],
+  ['sso-initiate', 'json', 'public', false],
+  ['sso-logout', 'json', 'jwt', false],
+  ['sso-test-login', 'json', 'jwt', true],
+  ['sso-validate-config', 'json', 'jwt', true],
+  ['sync-aliquota-referencia', 'none', 'secret', false],
+  ['sync-catalogo-cclasstrib', 'none', 'secret', false],
+  ['sync-catalogo-ncm-nbs', 'none', 'secret', false],
+  ['sync-fundamentacao-legal', 'none', 'secret', false],
+  ['sync-profile-to-bitrix', 'text', 'jwt', true],
+  ['upload-anexo', 'form', 'jwt', true],
+  ['validar-token-contador', 'json', 'jwt', false],
+  ['validate-ip-geo', 'json', 'public', false],
+  ['verificar-conformidade-fiscal', 'json', 'jwt', true],
+  ['webhook-replay', 'json', 'jwt', false],
+  ['webhook-retry-worker', 'json', 'secret', false],
+  ['webhook-simulator', 'json', 'jwt', true],
+  ['whatsapp-ai-analyzer', 'json', 'jwt', true],
+  ['whatsapp-ia-proativo', 'json', 'jwt', false],
+  ['whatsapp-webhook', 'text', 'hmac', false],
+];
+
+const SEGREDO = 'segredo-de-teste-contrato';
+const UUID_USUARIO = '11111111-1111-4111-8111-111111111111';
+
+/** Segredo de webhook em `integration_secrets`, como `resolveSecret` lê. */
+function bancoDeWebhook(provedor: string) {
+  return fakeSupabase({
+    tabelas: { integration_secrets: [{ chave: `${provedor}_webhook_secret`, valor: SEGREDO }] },
+    unicos: { webhook_nonce: ['source', 'nonce'] },
+    rpc: rpcsWebhook(),
+  });
+}
+
+function webhookHmac(provedor: 'bling' | 'bitrix24' | 'whatsapp', fn: string): CasoContrato {
+  return {
+    schema: async () => (await import(`../../${fn}/schema.ts`)).RequestSchema,
+    montar: async () => {
+      const { createHandler } = await import(`../../${fn}/index.ts`);
+      const banco = bancoDeWebhook(provedor);
+      return {
+        handler: createHandler({ supabase: () => banco.client, env: () => undefined }),
+        autenticar: (corpo) => signHmac(SEGREDO, corpo, provedor),
+      };
+    },
+    sucesso: [200],
+  };
+}
+
+const CONTRATOS: Readonly<Record<string, CasoContrato>> = {
+  'asaas-webhook': {
+    schema: async () => (await import('../../asaas-webhook/schema.ts')).RequestSchema,
+    montar: async () => {
+      const { createHandler } = await import('../../asaas-webhook/index.ts');
+      const banco = fakeSupabase({ rpc: rpcsWebhook() });
+      const env = fakeEnv({ ASAAS_WEBHOOK_TOKEN: SEGREDO });
+      return {
+        handler: createHandler({ supabase: () => banco.client, env: env.get }),
+        autenticar: async () => ({ 'asaas-access-token': SEGREDO }),
+      };
+    },
+    sucesso: [200],
+  },
+  'bling-webhook': webhookHmac('bling', 'bling-webhook'),
+  'bitrix24-webhook': webhookHmac('bitrix24', 'bitrix24-webhook'),
+  'whatsapp-webhook': webhookHmac('whatsapp', 'whatsapp-webhook'),
+  'n8n-callback': {
+    schema: async () => (await import('../../n8n-callback/schema.ts')).RequestSchema,
+    montar: async () => {
+      const { createHandler } = await import('../../n8n-callback/index.ts');
+      const banco = fakeSupabase();
+      return {
+        handler: createHandler({
+          getEnv: fakeEnv({ N8N_CALLBACK_SECRET: SEGREDO }).get,
+          readBytes: async (req: Request) => new Uint8Array(await req.arrayBuffer()),
+          admin: banco.client,
+        }),
+        autenticar: async (corpo) => ({
+          'x-n8n-signature': `sha256=${await hmacHex(SEGREDO, corpo)}`,
+        }),
+      };
+    },
+    sucesso: [200],
+  },
+  'ci-security-gate-log': {
+    schema: async () => (await import('../../ci-security-gate-log/schema.ts')).RequestSchema,
+    montar: async () => {
+      const { createHandler } = await import('../../ci-security-gate-log/index.ts');
+      return {
+        handler: createHandler({
+          getEnv: fakeEnv({ CI_GATE_LOG_SECRET: SEGREDO }).get,
+          readJson: (req: Request) => req.json(),
+          insertRows: async (rows: unknown[]) => ({ error: null, count: rows.length }),
+        }),
+        autenticar: async () => ({ 'x-ci-gate-secret': SEGREDO }),
+      };
+    },
+    sucesso: [200, 201],
+  },
+  'conciliacao-proxy': {
+    schema: async () => (await import('../../conciliacao-proxy/schema.ts')).RequestSchema,
+    montar: async () => {
+      const { createHandler } = await import('../../conciliacao-proxy/index.ts');
+      const banco = fakeSupabase({
+        rpc: {
+          confirmar_conciliacao_manual: () => null,
+          desfazer_conciliacao_manual: () => null,
+        },
+      });
+      return {
+        handler: createHandler({
+          verifyJwt: async () => ({ userId: UUID_USUARIO }),
+          admin: banco.client,
+        }),
+        autenticar: async () => ({ Authorization: 'Bearer jwt-de-teste' }),
+      };
+    },
+    sucesso: [200],
+  },
+  'convidar-usuario': {
+    schema: async () => (await import('../../convidar-usuario/schema.ts')).RequestSchema,
+    montar: async () => {
+      const { createHandler } = await import('../../convidar-usuario/index.ts');
+      const banco = fakeSupabase({
+        rpc: { rate_limit_check: () => [{ permitido: true, contagem: 1 }] },
+        auth: {
+          admin: {
+            inviteUserByEmail: async () => ({
+              data: { user: { id: crypto.randomUUID() } },
+              error: null,
+            }),
+            deleteUser: async () => ({ data: null, error: null }),
+          },
+        },
+      });
+      const { checkRateLimit } = await import('../rate-limit.ts');
+      return {
+        handler: createHandler({
+          exigirPapel: async () => ({
+            ok: true,
+            dados: {
+              userId: UUID_USUARIO,
+              email: 'a@e.test',
+              token: 't',
+              clientDoUsuario: {} as never,
+            },
+          }),
+          clientDeServico: () => banco.client as never,
+          appBaseUrl: () => 'https://app.promo-finance.com',
+          registrarErro: () => undefined,
+          verificarRateLimit: checkRateLimit as never,
+        }),
+        autenticar: async () => ({}),
+      };
+    },
+    sucesso: [201],
+  },
+  'sso-logout': {
+    schema: async () => (await import('../../sso-logout/schema.ts')).RequestSchema,
+    montar: async () => {
+      const { createHandler } = await import('../../sso-logout/index.ts');
+      const banco = fakeSupabase({
+        tabelas: {
+          sso_providers: [
+            {
+              id: 'prov-entra',
+              nome: 'Entra ID',
+              tipo: 'oidc',
+              slo_url: 'https://idp.test/logout',
+              client_id: 'c',
+            },
+          ],
+        },
+      });
+      return {
+        handler: createHandler({
+          claimsDoToken: async () => ({ sub: UUID_USUARIO, email: 'a@e.test' }),
+          supabase: () => banco.client,
+          fetch: () => Promise.reject(new Error('sem rede')),
+        }),
+        autenticar: async () => ({ Authorization: 'Bearer jwt-de-teste' }),
+      };
+    },
+    sucesso: [200],
+  },
+  'webhook-retry-worker': {
+    schema: async () => (await import('../../webhook-retry-worker/schema.ts')).RequestSchema,
+    montar: async () => {
+      const { createHandler } = await import('../../webhook-retry-worker/index.ts');
+      const banco = fakeSupabase({ rpc: { webhook_dequeue_retries: () => [] } });
+      return {
+        handler: createHandler({
+          supabase: () => banco.client,
+          env: () => undefined,
+          exigirChamadaInterna: async () => ({ ok: true, dados: { origem: 'service_role' } }),
+          fetch: () => Promise.reject(new Error('sem rede')),
+        }),
+        autenticar: async () => ({ Authorization: 'Bearer service-role' }),
+      };
+    },
+    sucesso: [200],
+  },
+};
+
+export const REGISTRY: readonly EntradaRegistry[] = FUNCOES.map(
+  ([name, kind, auth, verifyJwt]) => ({
+    name,
+    kind,
+    auth,
+    verifyJwt,
+    ...(CONTRATOS[name] ? { contrato: CONTRATOS[name] } : {}),
+  })
+);
+
+/** Nomes em `CONTRATOS` que não existem em `FUNCOES` (erro de digitação). */
+export const CONTRATOS_ORFAOS: readonly string[] = Object.keys(CONTRATOS).filter(
+  (n) => !FUNCOES.some(([nome]) => nome === n)
+);
+
+/** Pasta das fixtures válidas de uma função (E-164). */
+export function pastaFixtures(nome: string): URL {
+  return new URL(`../../${nome}/__contracts__/valid/`, import.meta.url);
+}
