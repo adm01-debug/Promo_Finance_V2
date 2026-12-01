@@ -174,11 +174,13 @@ describe('confirmação antes de excluir via Supabase (E-117)', () => {
 
   it('GerenciadorPermissoes: salvar com permissão revogada pede confirmação', async () => {
     const user = userEvent.setup();
-    // Ids sem hífen: saveChanges separa role/permissão com split('-').
+    // Ids uuid reais (com hífens), como em permissions.id / role_permissions.id.
+    const permId = '11111111-2222-4333-8444-555555555555';
+    const rpId = 'aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee';
     dados.permissions = [
-      { id: 'p1', name: 'financeiro.aprovar', description: null, module: 'financeiro' },
+      { id: permId, name: 'financeiro.aprovar', description: null, module: 'financeiro' },
     ];
-    dados.role_permissions = [{ id: 'rp1', role: 'financeiro', permission_id: 'p1' }];
+    dados.role_permissions = [{ id: rpId, role: 'financeiro', permission_id: permId }];
     render(<GerenciadorPermissoes />, { wrapper });
 
     await user.click(await screen.findByRole('tab', { name: /Financeiro/ }));
@@ -190,6 +192,11 @@ describe('confirmação antes de excluir via Supabase (E-117)', () => {
 
     await user.click(screen.getByRole('button', { name: 'Salvar e revogar' }));
     await waitFor(() => expect(deletes).toEqual(['role_permissions']));
+    // O DELETE recebe o id da role_permission, não um pedaço do uuid.
+    const cadeiaDelete = mockFrom.mock.results
+      .map((r) => r.value as Record<string, ReturnType<typeof vi.fn>>)
+      .find((c) => c.delete.mock.calls.length > 0)!;
+    expect(cadeiaDelete.in).toHaveBeenCalledWith('id', [rpId]);
   });
 
   it('AdminTelemetria: limpar telemetria antiga pede confirmação', async () => {

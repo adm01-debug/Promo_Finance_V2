@@ -145,7 +145,10 @@ export function GerenciadorPermissoes() {
       const toRemove: string[] = [];
 
       pendingChanges.forEach((newValue, key) => {
-        const [role, permissionId] = key.split('-');
+        // permission_id é uuid (tem hífens): separa só no primeiro hífen.
+        const sep = key.indexOf('-');
+        const role = key.slice(0, sep);
+        const permissionId = key.slice(sep + 1);
         if (newValue) {
           toAdd.push({ role: role as Role, permission_id: permissionId });
         } else {
