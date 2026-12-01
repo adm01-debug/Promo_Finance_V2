@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
+import { BackButton } from '@/components/navigation/BackButton';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -181,9 +182,13 @@ export default function ResetPassword() {
                 {linkError}
               </p>
             )}
-            <Button onClick={() => navigate('/auth')} className="w-full">
-              Voltar ao Login
-            </Button>
+            <BackButton
+              placement="page"
+              showLabel
+              fallbackPath="/auth"
+              label="Voltar ao Login"
+              className="w-full"
+            />
           </CardContent>
         </Card>
       </div>

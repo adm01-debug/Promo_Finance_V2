@@ -1,9 +1,9 @@
 import { ReactNode } from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
-import { useSmartBack } from '@/hooks/useSmartBack';
 import { useAuth } from '@/hooks/useAuth';
 import { papelEfetivo, isRotaEscopoGlobal } from '@/lib/papel-efetivo';
-import { Loader2, ShieldAlert, ArrowLeft, Mail } from 'lucide-react';
+import { Loader2, ShieldAlert, Mail } from 'lucide-react';
+import { BackButton } from '@/components/navigation/BackButton';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -34,7 +34,6 @@ export function ProtectedRoute({ children, requiredRoles }: ProtectedRouteProps)
   const effectiveRole = isRotaEscopoGlobal(location.pathname)
     ? role
     : papelEfetivo(role, roleAtual, currentEmpresaId ?? null);
-  const { goBack } = useSmartBack('button');
   const { desafioPendente, carregando: aalCarregando } = useNivelGarantia();
 
   // Espera o papel chegar junto com a sessão. Antes só `isLoading` era
@@ -132,10 +131,7 @@ export function ProtectedRoute({ children, requiredRoles }: ProtectedRouteProps)
             </div>
 
             <div className="flex flex-col gap-2 sm:flex-row">
-              <Button variant="outline" className="flex-1" onClick={goBack}>
-                <ArrowLeft className="mr-2 h-4 w-4" />
-                Voltar
-              </Button>
+              <BackButton placement="page" showLabel className="flex-1" />
               <Button asChild className="flex-1">
                 <a href={adminMailto}>
                   <Mail className="mr-2 h-4 w-4" />
