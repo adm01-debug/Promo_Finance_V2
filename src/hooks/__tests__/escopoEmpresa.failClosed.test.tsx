@@ -14,6 +14,7 @@ import type { ReactNode } from 'react';
 
 const mockUseAuth = vi.fn();
 vi.mock('@/hooks/useAuth', () => ({ useAuth: () => mockUseAuth() }));
+vi.mock('@/contexts/useEmpresaScope', () => ({ useEmpresaScope: () => mockUseAuth() }));
 
 /** Filtros de empresa aplicados: [tabela, método, valor]. */
 const filtrosEmpresa: [string, string, unknown][] = [];
@@ -37,7 +38,20 @@ function montarFrom() {
   from.mockImplementation((tabela: string) => {
     const alvo: Record<string, unknown> = {};
     const passa = () => alvo;
-    for (const m of ['select', 'gte', 'lte', 'lt', 'order', 'or', 'not', 'is', 'limit', 'range']) {
+    for (const m of [
+      'select',
+      'gte',
+      'lte',
+      'lt',
+      'gt',
+      'order',
+      'or',
+      'not',
+      'is',
+      'limit',
+      'range',
+      'maybeSingle',
+    ]) {
       alvo[m] = passa;
     }
     alvo.eq = (col: string, val: unknown) => {
@@ -60,6 +74,19 @@ const { useTransferencias } = await import('@/hooks/useFinancialOperations');
 const { useRegimesEspeciaisEmpresa } = await import('@/hooks/useRegimesEspeciais');
 const { useAlertasTributarios } = await import('@/hooks/useAlertasTributarios');
 const relatorios = await import('@/hooks/useRelatoriosData');
+const { useRetencoesFonte } = await import('@/hooks/useRetencoesFonte');
+const { useOperacoesTributaveis } = await import('@/hooks/useOperacoesTributaveis');
+const { useIRPJCSLL } = await import('@/hooks/useIRPJCSLL');
+const { usePerDcomp } = await import('@/hooks/usePerDcomp');
+const { useSplitPayment } = await import('@/hooks/useSplitPayment');
+const { useRelatoriosTributariosAgendados } =
+  await import('@/hooks/useRelatoriosTributariosAgendados');
+const { useCreditosTributarios } = await import('@/hooks/useCreditosTributarios');
+const { useApuracoesTributarias } = await import('@/hooks/useApuracoesTributarias');
+const { useAuditoriaCompliance } = await import('@/hooks/useAuditoriaCompliance');
+const { useReformaTributaria } = await import('@/hooks/useReformaTributaria');
+const { useCertificadosDigitais } = await import('@/hooks/useCertificadosDigitais');
+const { useNfeRecebidas } = await import('@/hooks/useNfeRecebidas');
 
 function wrapper({ children }: { children: ReactNode }) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
@@ -76,6 +103,7 @@ const hooksDaEmpresaAtiva: [string, () => unknown][] = [
   ['useReguaCobrancaStatus', () => cobrancas.useReguaCobrancaStatus()],
   ['useFluxoCaixaKPIs', () => fluxo.useFluxoCaixaKPIs()],
   ['useFluxoCaixaProjetado', () => fluxo.useFluxoCaixaProjetado()],
+  ['useNfeRecebidas', () => useNfeRecebidas()],
 ];
 
 /** Hooks que recebem o escopo por parâmetro (id único ou lista). */
@@ -91,6 +119,20 @@ const hooksPorParametro: [string, (escopo: string | string[] | undefined) => unk
   ['useInadimplenciaPorMes', (e) => relatorios.useInadimplenciaPorMes(1, e)],
   ['useRelatorioKPIs', (e) => relatorios.useRelatorioKPIs('2026-01-01', '2026-01-31', e)],
   ['useRelatorioDetalhado', (e) => relatorios.useRelatorioDetalhado('2026-01-01', '2026-01-31', e)],
+  ['useRetencoesFonte', (e) => useRetencoesFonte(e as string | undefined)],
+  ['useOperacoesTributaveis', (e) => useOperacoesTributaveis(e as string | undefined)],
+  ['useIRPJCSLL', (e) => useIRPJCSLL(e as string | undefined)],
+  ['usePerDcomp', (e) => usePerDcomp(e as string | undefined)],
+  ['useSplitPayment', (e) => useSplitPayment(e as string | undefined)],
+  [
+    'useRelatoriosTributariosAgendados',
+    (e) => useRelatoriosTributariosAgendados(e as string | undefined),
+  ],
+  ['useCreditosTributarios', (e) => useCreditosTributarios(e as string | undefined)],
+  ['useApuracoesTributarias', (e) => useApuracoesTributarias(e)],
+  ['useAuditoriaCompliance', (e) => useAuditoriaCompliance(e)],
+  ['useReformaTributaria', (e) => useReformaTributaria(e)],
+  ['useCertificadosDigitais', (e) => useCertificadosDigitais(e)],
 ];
 
 /** Hooks multiempresa: aceitam a lista explícita da visão "Todas". */
@@ -103,6 +145,10 @@ const hooksMultiempresa = new Set([
   'useInadimplenciaPorMes',
   'useRelatorioKPIs',
   'useRelatorioDetalhado',
+  'useApuracoesTributarias',
+  'useAuditoriaCompliance',
+  'useReformaTributaria',
+  'useCertificadosDigitais',
 ]);
 
 /** Espera o React Query ter chance de disparar a consulta. */

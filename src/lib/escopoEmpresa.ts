@@ -16,13 +16,16 @@ export function exigirEmpresa(empresaId: string | null | undefined): string {
 
 /**
  * Escopo de telas multiempresa: um id, `'all'` ou a lista de ids acessíveis.
- * `'all'` sozinho não vira "sem filtro": a tela passa a lista explícita.
+ * `'all'` (e os sentinelas legados `'todas'`/`'default'`) sozinho não vira
+ * "sem filtro": a tela passa a lista explícita.
  */
 export type EscopoEmpresas = string | readonly string[] | null | undefined;
+
+const SENTINELAS_TODAS = new Set(['all', 'todas', 'default']);
 
 /** Normaliza o escopo em lista de ids; vazia quando não há empresa. */
 export function idsDoEscopo(escopo: EscopoEmpresas): string[] {
   if (!escopo) return [];
-  if (typeof escopo === 'string') return escopo === 'all' ? [] : [escopo];
-  return escopo.filter(Boolean);
+  if (typeof escopo === 'string') return SENTINELAS_TODAS.has(escopo) ? [] : [escopo];
+  return escopo.filter((id) => id && !SENTINELAS_TODAS.has(id));
 }
