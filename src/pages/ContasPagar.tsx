@@ -232,7 +232,6 @@ export default function ContasPagar() {
                 >['profilesMap']
               }
               valorMinimoAprovacao={logic.valorMinimoAprovacao}
-              getRowAnimation={logic.getRowAnimation}
             />
           </StandardTableCard>
         </motion.div>

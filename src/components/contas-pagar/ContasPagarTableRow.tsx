@@ -1,5 +1,4 @@
 import { memo, useState } from 'react';
-import { motion } from 'framer-motion';
 import {
   MoreVertical,
   Edit,
@@ -47,7 +46,6 @@ import { statusConfig, tipoCobrancaIcons } from './ContasPagarTableRow.helpers';
 export const ContasPagarTableRow = memo(
   ({
     conta,
-    index,
     isSelected,
     onToggleSelect,
     onEdit,
@@ -61,8 +59,6 @@ export const ContasPagarTableRow = memo(
     historico,
     profilesMap,
     valorMinimoAprovacao,
-    getRowAnimation,
-    isVirtual = false,
   }: ContasPagarTableRowProps) => {
     const [historyOpen, setHistoryOpen] = useState(false);
     const status = statusConfig[conta.status as StatusPagamento];
@@ -323,28 +319,8 @@ export const ContasPagarTableRow = memo(
       </>
     );
 
-    if (isVirtual) {
-      return (
-        <tr className="group hover:bg-card/[0.03] transition-all duration-300 border-none">
-          {Content}
-        </tr>
-      );
-    }
-
-    const animation = getRowAnimation(index);
-    const isMotion = !!animation.transition;
-
-    if (isMotion) {
-      return (
-        <motion.tr
-          {...animation}
-          className="group hover:bg-card/[0.03] transition-all duration-300 border-none"
-        >
-          {Content}
-        </motion.tr>
-      );
-    }
-
+    // Sem motion por linha (E-069): a lista é virtualizada e a animação de
+    // entrada reanimava as linhas a cada scroll.
     return (
       <tr className="group hover:bg-card/[0.03] transition-all duration-300 border-none">
         {Content}

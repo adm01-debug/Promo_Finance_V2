@@ -51,8 +51,7 @@ const VIRTUALIZE_THRESHOLD = 60;
 const ROW_HEIGHT = 57;
 
 // Larguras fixas para alinhar o cabeçalho estático com as linhas virtualizadas
-// (cada linha virtualizada é sua própria mini-tabela `table-fixed`, mesmo
-// padrão usado em src/pages/ContasPagar/components/List.tsx).
+// (cada linha virtualizada é sua própria mini-tabela `table-fixed`).
 const COL_WIDTHS = {
   data: 'w-[110px]',
   tipo: 'w-[130px]',
