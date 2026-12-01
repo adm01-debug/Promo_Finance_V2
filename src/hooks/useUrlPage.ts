@@ -33,8 +33,10 @@ export function useUrlPage(param = 'page') {
     setParamsRef.current = setSearchParams;
   }, [page, setSearchParams]);
 
+  // opts.replace: correção sem nova entrada no histórico (ex.: página além do
+  // total, vinda de link ou do Voltar com filtro aplicado).
   const setPage = useCallback(
-    (action: SetStateAction<number>) => {
+    (action: SetStateAction<number>, opts?: { replace?: boolean }) => {
       const base = pageRef.current;
       const next = typeof action === 'function' ? action(base) : action;
       const normalized = Number.isSafeInteger(next) && next >= 1 ? next : DEFAULT_PAGE;
@@ -47,7 +49,7 @@ export function useUrlPage(param = 'page') {
           else params.set(param, String(normalized));
           return params;
         },
-        { replace: normalized === DEFAULT_PAGE }
+        { replace: opts?.replace ?? normalized === DEFAULT_PAGE }
       );
     },
     [param]

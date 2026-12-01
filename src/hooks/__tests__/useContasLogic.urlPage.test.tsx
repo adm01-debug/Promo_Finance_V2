@@ -3,7 +3,8 @@
  * dentro de um EmpresaScopeProvider (o ProtectedRoute de cada rota monta um).
  *  - o 'sync-financial-filters' que o provider dispara ao montar, com a mesma
  *    empresa, não pode apagar a página da URL (reload, link, Voltar);
- *  - troca real de empresa volta à página 1.
+ *  - troca real de empresa volta à página 1;
+ *  - página além do total é corrigida para a última, sem nova entrada no histórico.
  */
 import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, render, screen } from '@testing-library/react';
@@ -172,5 +173,13 @@ describe.each(telas)('N-021 — ?page= em %s com EmpresaScopeProvider', (_nome, 
       );
     });
     expect(url()).toBe(rota);
+  });
+
+  it('página além do total vai para a última, sem nova entrada no histórico', () => {
+    paginacao.totalPages = 2;
+    montar(Probe, ['/inicio', `${rota}?page=99`]);
+    expect(url()).toBe(`${rota}?page=2`);
+    act(() => nav(-1));
+    expect(url()).toBe('/inicio');
   });
 });

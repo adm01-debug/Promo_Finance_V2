@@ -129,6 +129,15 @@ export function useContasPagarLogic() {
   const totalCount = paginatedResult?.totalCount || 0;
   const totalPages = paginatedResult?.totalPages || 1;
 
+  // N-021: página da URL além do total (link ?page=99, ou Voltar para ?page=6
+  // com um filtro que só tem 1 página) deixaria a tabela vazia e o paginador
+  // escondido. Corrige para a última página sem empilhar no histórico.
+  useEffect(() => {
+    if (paginatedResult && currentPage > totalPages) {
+      setCurrentPage(totalPages, { replace: true });
+    }
+  }, [paginatedResult, currentPage, totalPages, setCurrentPage]);
+
   // Fetch approval requests
   const {
     data: solicitacoesAprovacao = [],
