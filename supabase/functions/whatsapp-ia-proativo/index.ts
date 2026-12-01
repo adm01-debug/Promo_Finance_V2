@@ -12,6 +12,7 @@ import { corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
 const log = createLogger('whatsapp-ia-proativo');
 
 interface AlertaProativo {
@@ -809,24 +810,13 @@ export function createHandler(overrides: Partial<WhatsappIaProativoDependencies>
         );
       }
 
-      return new Response(JSON.stringify({ error: 'Ação não reconhecida' }), {
-        status: 400,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return problem(req, 'VALIDATION_ERROR', 'Ação não reconhecida');
     } catch (error) {
       log.error('[whatsapp-ia-proativo] Erro:', {
         error_message: mensagemErro(error),
         context: contextoErro(error),
       });
-      return new Response(
-        JSON.stringify({
-          error: error instanceof Error ? error.message : 'Erro interno',
-        }),
-        {
-          status: 500,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        }
-      );
+      return problem(req, 'INTERNAL', error instanceof Error ? error.message : 'Erro interno');
     }
   };
 }

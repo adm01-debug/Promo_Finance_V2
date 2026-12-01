@@ -13,6 +13,7 @@ import { renderNotaCreditoApuracao } from './memoria-calculo.ts';
 import { getRequestId } from '../_shared/correlation.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { checkRateLimit, rateLimitResponse } from '../_shared/rate-limit.ts';
+import { problem } from '../_shared/http-errors.ts';
 const PdfTributarioBodySchema = z.object({
   empresaId: z.string().uuid(),
   anoReferencia: z.number().int().min(2020).max(2100),
@@ -44,10 +45,7 @@ Deno.serve(
     try {
       const authHeader = req.headers.get('Authorization');
       if (!authHeader?.startsWith('Bearer ')) {
-        return new Response(JSON.stringify({ error: 'Unauthorized' }), {
-          status: 401,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'UNAUTHORIZED', 'Unauthorized');
       }
 
       const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
@@ -62,10 +60,7 @@ Deno.serve(
       // Exigir `sub`: a anon key (pública) também é um JWT válido do projeto,
       // mas não carrega subject — sem esta checagem ela passaria o guard.
       if (claimsErr || !claimsData?.claims?.sub) {
-        return new Response(JSON.stringify({ error: 'Unauthorized' }), {
-          status: 401,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'UNAUTHORIZED', 'Unauthorized');
       }
 
       // Step 36: rate limit 30 req/min — geração de PDF consome CPU e storage
@@ -103,10 +98,7 @@ Deno.serve(
           .eq('ativo', true)
           .maybeSingle();
         if (!vinculo) {
-          return new Response(JSON.stringify({ error: 'Sem permissão para esta empresa' }), {
-            status: 403,
-            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-          });
+          return problem(req, 'FORBIDDEN', 'Sem permissão para esta empresa');
         }
       }
 
@@ -436,10 +428,7 @@ Deno.serve(
         error_message: msg,
       });
       await logger.flush();
-      return new Response(JSON.stringify({ error: msg }), {
-        status: 500,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return problem(req, 'INTERNAL', msg);
     }
   })
 );

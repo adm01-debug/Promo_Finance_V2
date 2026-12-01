@@ -17,6 +17,7 @@ import { corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
 const log = createLogger('bitrix24-webhook');
 
 /** Comparação de segredos em tempo constante-ish (mesmo estilo do auth-guard). */
@@ -38,10 +39,15 @@ export const handler = async (req: Request) => {
   // Só POST é contrato de webhook — os demais métodos não passam pelo
   // fluxo de auth (o provider nunca os envia; bling-webhook já faz o mesmo).
   if (req.method !== 'POST')
-    return new Response(JSON.stringify({ error: 'method_not_allowed' }), {
-      status: 405,
-      headers: { ...corsHeaders, 'content-type': 'application/json' },
-    });
+    return problem(
+      req,
+      'METHOD_NOT_ALLOWED',
+      'method_not_allowed',
+      undefined,
+      undefined,
+      undefined,
+      { ...corsHeaders, 'content-type': 'application/json' }
+    );
 
   try {
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;

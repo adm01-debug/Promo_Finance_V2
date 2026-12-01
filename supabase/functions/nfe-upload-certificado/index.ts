@@ -13,6 +13,7 @@ import { createLogger } from '../_shared/observability.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { parseJsonBody } from '../_shared/validation.ts';
+import { problem } from '../_shared/http-errors.ts';
 
 const BodySchema = z.object({
   empresa_id: z.string().uuid(),
@@ -45,28 +46,19 @@ Deno.serve(
     const t0 = Date.now();
     try {
       if (req.method !== 'POST') {
-        return new Response(JSON.stringify({ error: 'method_not_allowed' }), {
-          status: 405,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'METHOD_NOT_ALLOWED', 'method_not_allowed');
       }
 
       const authHeader = req.headers.get('Authorization') ?? '';
       if (!authHeader.startsWith('Bearer ')) {
-        return new Response(JSON.stringify({ error: 'unauthorized' }), {
-          status: 401,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'UNAUTHORIZED', 'unauthorized');
       }
 
       const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
       const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
       const MASTER_KEY = Deno.env.get('NFE_CERT_MASTER_KEY');
       if (!MASTER_KEY) {
-        return new Response(JSON.stringify({ error: 'server_missing_master_key' }), {
-          status: 500,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'INTERNAL', 'server_missing_master_key');
       }
 
       // Cliente com o JWT do usuário para checar role
@@ -75,10 +67,7 @@ Deno.serve(
       });
       const { data: userRes, error: userErr } = await userClient.auth.getUser();
       if (userErr || !userRes.user) {
-        return new Response(JSON.stringify({ error: 'invalid_session' }), {
-          status: 401,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'UNAUTHORIZED', 'invalid_session');
       }
       const user = userRes.user;
 
@@ -88,21 +77,18 @@ Deno.serve(
         _role: 'admin',
       });
       if (!isAdmin) {
-        return new Response(JSON.stringify({ error: 'forbidden_admin_only' }), {
-          status: 403,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'FORBIDDEN', 'forbidden_admin_only');
       }
 
       // Admin confirmado — a troca do certificado que assina NF-e exige
       // segundo fator quando MFA_ADMIN_ENFORCED está ligado (sessão aal2).
       if (mfaAdminInsuficiente(['admin'], authHeader.slice(7))) {
-        return new Response(
-          JSON.stringify({
-            error: 'mfa_requerido',
-            message: 'Esta operação exige segundo fator (TOTP) ativo na sessão.',
-          }),
-          { status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        return problem(
+          req,
+          'FORBIDDEN',
+          'Esta operação exige segundo fator (TOTP) ativo na sessão.',
+          undefined,
+          { reason: 'mfa_requerido' }
         );
       }
 
@@ -127,10 +113,7 @@ Deno.serve(
       try {
         pfxBytes = Uint8Array.from(atob(pfx_base64), (c) => c.charCodeAt(0));
       } catch {
-        return new Response(JSON.stringify({ error: 'pfx_base64_invalid' }), {
-          status: 400,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'VALIDATION_ERROR', 'pfx_base64_invalid');
       }
 
       // Parseia com node-forge
@@ -176,16 +159,12 @@ Deno.serve(
       } catch (err) {
         const msg = err instanceof Error ? err.message : String(err);
         log('parse_error', msg);
-        return new Response(JSON.stringify({ error: 'pfx_parse_failed' }), {
-          status: 400,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'VALIDATION_ERROR', 'pfx_parse_failed');
       }
 
       if (new Date(validoAte!) < new Date()) {
-        return new Response(JSON.stringify({ error: 'cert_expired', valido_ate: validoAte }), {
-          status: 400,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        return problem(req, 'VALIDATION_ERROR', 'cert_expired', undefined, {
+          valido_ate: validoAte,
         });
       }
 
@@ -199,13 +178,9 @@ Deno.serve(
         });
       if (upErr) {
         log('storage_error', upErr.message);
-        return new Response(
-          JSON.stringify({ error: 'storage_upload_failed', details: upErr.message }),
-          {
-            status: 500,
-            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-          }
-        );
+        return problem(req, 'INTERNAL', 'storage_upload_failed', undefined, {
+          details: upErr.message,
+        });
       }
 
       // Persiste via RPC (criptografa a senha com pgp_sym_encrypt)
@@ -224,13 +199,7 @@ Deno.serve(
       });
       if (rpcErr) {
         log('rpc_error', rpcErr.message);
-        return new Response(
-          JSON.stringify({ error: 'db_upsert_failed', details: rpcErr.message }),
-          {
-            status: 500,
-            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-          }
-        );
+        return problem(req, 'INTERNAL', 'db_upsert_failed', undefined, { details: rpcErr.message });
       }
 
       // Inicializa cursor de NSU se não existir
@@ -261,10 +230,7 @@ Deno.serve(
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
       log('unhandled', msg);
-      return new Response(JSON.stringify({ error: 'internal_error' }), {
-        status: 500,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return problem(req, 'INTERNAL', 'internal_error');
     } finally {
       await logger.flush();
     }

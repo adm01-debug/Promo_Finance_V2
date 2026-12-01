@@ -8,6 +8,7 @@ import { corsHeadersPara } from '../_shared/cors.ts';
 
 import { getRequestId } from '../_shared/correlation.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
 Deno.serve(
   withEdgeObservability('exportar-sped-contribuicoes', async (req) => {
     const corsHeaders = corsHeadersPara(req);
@@ -26,10 +27,7 @@ Deno.serve(
       const auth = req.headers.get('Authorization');
       if (!auth) {
         await logger.flush();
-        return new Response(JSON.stringify({ error: 'Não autorizado' }), {
-          status: 401,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'UNAUTHORIZED', 'Não autorizado');
       }
       const userClient = createClient(SUPABASE_URL, ANON_KEY, {
         global: { headers: { Authorization: auth } },
@@ -37,10 +35,7 @@ Deno.serve(
       const { data: userData } = await userClient.auth.getUser();
       if (!userData?.user) {
         await logger.flush();
-        return new Response(JSON.stringify({ error: 'Não autenticado' }), {
-          status: 401,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'UNAUTHORIZED', 'Não autenticado');
       }
 
       const admin = createClient(SUPABASE_URL, SERVICE_KEY);
@@ -52,10 +47,7 @@ Deno.serve(
       const userRoles = (roles ?? []).map((r) => r.role);
       if (!userRoles.some((r) => ['admin', 'financeiro'].includes(r))) {
         await logger.flush();
-        return new Response(JSON.stringify({ error: 'Sem permissão' }), {
-          status: 403,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'FORBIDDEN', 'Sem permissão');
       }
 
       const body = await req.json().catch(() => ({}));
@@ -71,30 +63,19 @@ Deno.serve(
 
       if (!empresa_id || !periodo || !/^\d{4}-\d{2}$/.test(periodo)) {
         await logger.flush();
-        return new Response(
-          JSON.stringify({ error: 'empresa_id e periodo (YYYY-MM) obrigatórios' }),
-          {
-            status: 400,
-            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-          }
-        );
+        return problem(req, 'VALIDATION_ERROR', 'empresa_id e periodo (YYYY-MM) obrigatórios');
       }
 
       // EFD-Contribuições foi extinto a partir de 01/01/2027 (LC 214/2025 art. 125).
       // Competências >= 2027-01 não geram mais esse arquivo.
       if (periodo >= '2027-01') {
         await logger.flush();
-        return new Response(
-          JSON.stringify({
-            error:
-              'EFD-Contribuições extinta a partir de 01/01/2027 (LC 214/2025 art. 125). Use a apuração IBS/CBS para competências a partir de 2027.',
-            codigo: 'EFD_CONTRIBUICOES_EXTINTA',
-            vigencia_fim: '2026-12',
-          }),
-          {
-            status: 422,
-            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-          }
+        return problem(
+          req,
+          'UNPROCESSABLE',
+          'EFD-Contribuições extinta a partir de 01/01/2027 (LC 214/2025 art. 125). Use a apuração IBS/CBS para competências a partir de 2027.',
+          undefined,
+          { codigo: 'EFD_CONTRIBUICOES_EXTINTA', vigencia_fim: '2026-12' }
         );
       }
 
@@ -111,10 +92,7 @@ Deno.serve(
           .maybeSingle();
         if (!vinculo) {
           await logger.flush();
-          return new Response(JSON.stringify({ error: 'Sem permissão para esta empresa' }), {
-            status: 403,
-            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-          });
+          return problem(req, 'FORBIDDEN', 'Sem permissão para esta empresa');
         }
       }
 
@@ -191,10 +169,7 @@ Deno.serve(
         error_message: msg,
       });
       await logger.flush();
-      return new Response(JSON.stringify({ error: 'Erro interno ao exportar SPED' }), {
-        status: 500,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return problem(req, 'INTERNAL', 'Erro interno ao exportar SPED');
     }
   })
 );

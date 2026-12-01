@@ -17,6 +17,7 @@ import { checkRateLimit, rateLimitResponse } from '../_shared/rate-limit.ts';
 import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
 
 // max(254): limite prático de RFC 5321 — evita gravar strings arbitrariamente
 // grandes em auth_logs.metadata.email_informado (endpoint pré-login, sem auth).
@@ -84,10 +85,7 @@ Deno.serve(
     const url = Deno.env.get('SUPABASE_URL');
     const key = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
     if (!url || !key) {
-      return new Response(JSON.stringify({ error: 'server_misconfigured' }), {
-        status: 500,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return problem(req, 'INTERNAL', 'server_misconfigured');
     }
     const admin = createClient(url, key);
 

@@ -118,6 +118,36 @@ Deno.test('nenhum handler remonta o 422 a partir de `<validador>.error` (E-155)'
   assertEquals(ofensores, [], `Use \`return <validador>.response\`: ${ofensores.join(', ')}`);
 });
 
+/** Arquivos de código de função (fora de `_shared/` e sem os testes) — E-157. */
+async function* fontesDeFuncao(dir: URL = FUNCTIONS_ROOT, rel = ''): AsyncGenerator<string> {
+  for await (const entry of Deno.readDir(dir)) {
+    const caminho = rel ? `${rel}/${entry.name}` : entry.name;
+    if (entry.isDirectory) {
+      if (!rel && entry.name === '_shared') continue;
+      if (entry.name === '__fixtures__' || entry.name === 'node_modules') continue;
+      yield* fontesDeFuncao(new URL(`${entry.name}/`, dir), caminho);
+    } else if (/\.tsx?$/.test(entry.name) && !/(_test|\.test)\.tsx?$|^test_/.test(entry.name)) {
+      yield caminho;
+    }
+  }
+}
+
+Deno.test('nenhuma função monta erro ad-hoc `JSON.stringify({ error })` (E-157)', async () => {
+  // Erro sai de `problem()`/`erros.*` em `_shared/http-errors.ts`:
+  // `{ code, message, fields?, request_id }`. O corpo `{ error }` à mão era o
+  // formato que o app e o n8n não conseguiam tratar de forma uniforme.
+  const ofensores: string[] = [];
+  for await (const caminho of fontesDeFuncao()) {
+    const fonte = await Deno.readTextFile(new URL(caminho, FUNCTIONS_ROOT));
+    if (/JSON\.stringify\(\s*\{\s*error\b/.test(fonte)) ofensores.push(caminho);
+  }
+  assertEquals(
+    ofensores,
+    [],
+    `Use problem()/erros.* de _shared/http-errors.ts em vez de {error}: ${ofensores.join(', ')}`
+  );
+});
+
 Deno.test('a dívida de 400 para falha de schema não cresce', async () => {
   // Catraca, não asserção de lista vazia: a asserção limpa seria uma mentira
   // com 19 violações no disco, e a saída honesta não é apagar o teste nem

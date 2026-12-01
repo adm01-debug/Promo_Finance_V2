@@ -18,6 +18,7 @@ import { createValidationErrorResponse } from '../_shared/contract-response.ts';
 import { segredosIguais } from '../_shared/auth-guard.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
 
 const logger = createLogger('asaas-webhook');
 
@@ -249,10 +250,7 @@ export const handler = async (req: Request) => {
       error: (error as Error).message,
       duration_ms: Date.now() - startTime,
     });
-    return new Response(JSON.stringify({ error: (error as Error).message }), {
-      status: 500,
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-    });
+    return problem(req, 'INTERNAL', (error as Error).message);
   }
 };
 
