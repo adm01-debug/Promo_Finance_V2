@@ -75,13 +75,13 @@ export default tseslint.config(
       // `autoFocus` em componente não-DOM (ex.: <Calendar> do react-day-picker)
       // é foco interno do componente, não o autofocus de página que a regra mira.
       'jsx-a11y/no-autofocus': ['error', { ignoreNonDOM: true }],
-      // `role="list"` em <ul> é intencional: o preflight do Tailwind zera o
-      // list-style e o Safari/VoiceOver deixa de anunciar a lista sem o papel explícito.
-      // E-093: <Button size="icon"> precisa de aria-label/title ou filho sr-only.
+      // E-093: <Button size='icon'> precisa de aria-label/title ou filho sr-only.
       'local/icon-button-needs-label': 'error',
+      // `role='list'` em <ul> é intencional: o preflight do Tailwind zera o
+      // list-style e o Safari/VoiceOver deixa de anunciar a lista sem o papel explícito.
       'jsx-a11y/no-redundant-roles': ['error', { nav: ['navigation'], ul: ['list'], ol: ['list'] }],
       // Dívida herdada (medida em 2026-12-01 com `eslint . --rule`):
-      'jsx-a11y/label-has-associated-control': 'warn', // E-096: 495 em 121 arquivos
+      'jsx-a11y/label-has-associated-control': 'warn', // E-096: 459 em 117 arquivos (<Label> sem htmlFor; associe com id no controle)
       // E-095: KPIs, cards e linhas clicáveis já respondem a Tab + Enter/Espaço.
       // Para tornar um elemento não nativo acionável use `clickable()` de
       // src/lib/clickable.ts (role, tabIndex, onClick e onKeyDown juntos).
