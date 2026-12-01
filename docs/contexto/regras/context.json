@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "5c02b7a742803f5d228b5e7e4d2c4a56ea04b826",
+  "sha": "c42e23e25625d0f045eff95fabe84b206ded09e6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-01 06:28 UTC",
-  "files_total": 4330,
+  "generated_at": "2026-12-01 13:23 UTC",
+  "files_total": 4331,
   "code_files": 3853,
   "code_lines": 553191
  },
@@ -261499,10 +261499,23 @@
   }
  },
  "git": {
-  "sha": "5c02b7a742803f5d228b5e7e4d2c4a56ea04b826",
+  "sha": "c42e23e25625d0f045eff95fabe84b206ded09e6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "c42e23e",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "docs(qa): Add comprehensive QA audit report with 128 scenarios (#654)",
+    "files": [
+     "docs/qa/00-RESUMO.md",
+     "docs/qa/02-CENARIOS.md",
+     "docs/qa/03-ACHADOS.md",
+     "docs/qa/04-PLANO.md",
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "5c02b7a",
     "date": "2026-12-01",
@@ -261924,19 +261937,6 @@
      "src/hooks/useCnpjaLookup.ts",
      "src/pages/Expert.tsx"
     ]
-   },
-   {
-    "sha": "1296736",
-    "date": "2026-12-01",
-    "author": "Claude",
-    "subject": "feat: front lê fields[] do 422 e marca o erro no campo (E-159)",
-    "files": [
-     "docs/api/ERROS.md",
-     "src/components/usuarios/ConviteUsuarioDialog.tsx",
-     "src/components/usuarios/__tests__/ConviteUsuarioDialog.test.tsx",
-     "src/lib/__tests__/edge-function-error.fields.test.tsx",
-     "src/lib/edge-function-error.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -261977,10 +261977,6 @@
     3
    ],
    [
-    "docs/api/ERROS.md",
-    3
-   ],
-   [
     "supabase/functions/webhook-retry-worker/index.ts",
     3
    ],
@@ -262005,7 +262001,7 @@
     2
    ],
    [
-    "src/lib/edge-function-error.ts",
+    "docs/api/ERROS.md",
     2
    ],
    [
@@ -262018,6 +262014,10 @@
    ],
    [
     "supabase/functions/upload-anexo/schema.ts",
+    2
+   ],
+   [
+    "supabase/functions/_shared/schema-por-funcao_test.ts",
     2
    ]
   ]

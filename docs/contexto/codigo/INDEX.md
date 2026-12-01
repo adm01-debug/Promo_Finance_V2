@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5c02b7a742803f5d228b5e7e4d2c4a56ea04b826` (2026-12-01T03:27:53-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c42e23e25625d0f045eff95fabe84b206ded09e6` (2026-12-01T13:05:22Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2549), SQL (1182), Markdown (234), JSON (96), JavaScript (77), Python (46), Shell (29), YAML (26)
+- linguagens: TypeScript (2549), SQL (1182), Markdown (235), JSON (96), JavaScript (77), Python (46), Shell (29), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4291 |
+| arquivos_total | 4292 |
 | arquivos_codigo | 2670 |
 | linhas_codigo | 477697 |
 | rotas | 131 |
@@ -51,7 +51,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | testes | 603 |
 | workflows | 20 |
 | scripts | 117 |
-| docs_md | 234 |
+| docs_md | 235 |
 
 ## Onde ficam as coisas
 - telas: src/pages (128)
@@ -648,10 +648,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/contract-conformance-summary.md` — Conformidade de Contratos — Edge Functions (117 linhas)
 - `docs/prod-readiness.md` — Prontidão para produção — Promo_Finance_V2 (907 linhas)
 - `docs/testing-architecture.md` — Freight Quest Testing Architecture (38 linhas)
-- subpastas de docs/: docs/archive (16), docs/agentes (13), docs/receitafederal (11), docs/guides (9), docs/execucao-cline (5), docs/qa (5), docs/runbooks (5), docs/auditoria (3), docs/auditoria-financeira-20260910 (2), docs/ci (2), docs/contexto (2), docs/migracao (2), docs/adr (1), docs/api (1), docs/auditoria-20260912 (1), docs/evidencias (1)
+- subpastas de docs/: docs/archive (16), docs/agentes (13), docs/receitafederal (11), docs/guides (9), docs/qa (6), docs/execucao-cline (5), docs/runbooks (5), docs/auditoria (3), docs/auditoria-financeira-20260910 (2), docs/ci (2), docs/contexto (2), docs/migracao (2), docs/adr (1), docs/api (1), docs/auditoria-20260912 (1), docs/evidencias (1)
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-01 `c42e23e` docs(qa): Add comprehensive QA audit report with 128 scenarios (#654)
 - 2026-12-01 `5c02b7a` fix: health não declara 'outage' quando só ASAAS/Bling estão degradados (#652)
 - 2026-12-01 `def3456` fix: env.manifest reconhece deps.env() e registra as 2 vars novas dos webhooks
 - 2026-12-01 `9c11464` chore: formata webhook-pipeline.ts com o Prettier do lock (3.8.0)
@@ -666,7 +667,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-01 `2b02bc0` fix: E-171 webhooks seguem auth -> rate limit -> parse -> validate
 - 2026-12-01 `8315329` fix: E-168 anti-replay assina timestamp+nonce, cobre token e falha fechado
 - 2026-12-01 `dfb376d` fix: E-169 schemas de webhook toleram chaves extras e as registram
-- 2026-12-01 `9627dc0` feat: E-173 defineContract com N versões, upgrade, Deprecation/Sunset e 410
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5c02b7a742803f5d228b5e7e4d2c4a56ea04b826",
+  "commit": "c42e23e25625d0f045eff95fabe84b206ded09e6",
   "branch": "main",
-  "data_commit": "2026-12-01T03:27:53-03:00",
+  "data_commit": "2026-12-01T13:05:22Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "c42e23e",
+    "data": "2026-12-01",
+    "assunto": "docs(qa): Add comprehensive QA audit report with 128 scenarios (#654)"
+   },
    {
     "sha": "5c02b7a",
     "data": "2026-12-01",
@@ -126,14 +131,9 @@
     "sha": "60d89bb",
     "data": "2026-12-01",
     "assunto": "feat: schema.ts por função com RequestSchema, catraca de z.object inline e fuzz de todos (E-162)"
-   },
-   {
-    "sha": "700d935",
-    "data": "2026-12-01",
-    "assunto": "feat: Zod em scim-server, sso-callback, sso-logout e upload-anexo; gate zod-coverage em 0 (E-167)"
    }
   ],
-  "arquivos_mudados_7d": 771,
+  "arquivos_mudados_7d": 772,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4291,
+  "arquivos_total": 4292,
   "arquivos_codigo": 2670,
   "linhas_codigo": 477697,
   "rotas": 131,
@@ -331,7 +331,7 @@
   "testes": 603,
   "workflows": 20,
   "scripts": 117,
-  "docs_md": 234
+  "docs_md": 235
  },
  "por_pasta": {
   "docs/auditoria-20260912": {

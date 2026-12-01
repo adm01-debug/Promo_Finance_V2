@@ -5,7 +5,7 @@
   "linguagens": [
    "TypeScript (2549)",
    "SQL (1182)",
-   "Markdown (234)",
+   "Markdown (235)",
    "JSON (96)",
    "JavaScript (77)",
    "Python (46)",
@@ -1267,11 +1267,11 @@
    "arquivos_md": 9
   },
   {
-   "pasta": "docs/execucao-cline",
-   "arquivos_md": 5
+   "pasta": "docs/qa",
+   "arquivos_md": 6
   },
   {
-   "pasta": "docs/qa",
+   "pasta": "docs/execucao-cline",
    "arquivos_md": 5
   },
   {
