@@ -22,6 +22,8 @@ export default {
         sans: ['var(--font-body)', 'Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
         heading: ['var(--font-heading)', 'Outfit', 'Plus Jakarta Sans', 'system-ui', 'sans-serif'],
         mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+        /* font-display (103 usos) não tinha entrada e caía na fonte do corpo (E-140). */
+        display: ['var(--font-heading)', 'Outfit', 'Plus Jakarta Sans', 'system-ui', 'sans-serif'],
       },
       colors: {
         border: 'hsl(var(--border))',
@@ -126,6 +128,11 @@ export default {
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
+      },
+      /* shadow-glow-* eram usadas sem definição (E-140); valores em index.css. */
+      boxShadow: {
+        'glow-primary': 'var(--shadow-glow-primary)',
+        'glow-coins': 'var(--shadow-glow-coins)',
       },
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',

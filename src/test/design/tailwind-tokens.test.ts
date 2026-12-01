@@ -3,6 +3,8 @@
  * CSS no Tailwind 3 se a cor do tema aceitar opacidade. Compila as classes com
  * o tailwind.config.ts real e confere o CSS gerado.
  */
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import postcss from 'postcss';
 import tailwindcss from 'tailwindcss';
 import { describe, expect, it } from 'vitest';
@@ -30,6 +32,16 @@ describe('tokens Vela no Tailwind (E-139)', () => {
     expect(css).toContain('.bg-bg-3\\/50');
     expect(css).toContain('.ring-ok\\/20');
     expect(css).toContain('.bg-info\\/10');
+  });
+
+  it('E-140: font-display e shadow-glow-* têm definição no tema', async () => {
+    const css = await compilar(['font-display', 'shadow-glow-primary', 'shadow-glow-coins']);
+    expect(css).toMatch(/\.font-display\s*\{[^}]*font-family:\s*var\(--font-heading\)/);
+    expect(css).toMatch(/\.shadow-glow-primary\s*\{[^}]*var\(--shadow-glow-primary\)/);
+    expect(css).toMatch(/\.shadow-glow-coins\s*\{[^}]*var\(--shadow-glow-coins\)/);
+    const indexCss = readFileSync(join(process.cwd(), 'src/index.css'), 'utf8');
+    expect(indexCss).toMatch(/--shadow-glow-primary:\s*[^;]+;/);
+    expect(indexCss).toMatch(/--shadow-glow-coins:\s*[^;]+;/);
   });
 
   it('classe sem modificador continua opaca', async () => {
