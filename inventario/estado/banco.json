@@ -8,7 +8,7 @@
     },
     {
       "detalhe": [
-        "253719 linhas com mais de 7 dias"
+        "253737 linhas com mais de 7 dias"
       ],
       "tipo": "historico_cron_sem_limpeza"
     }
@@ -20,10 +20,10 @@
       "max_worker_processes": "6"
     },
     "historico": {
-      "bytes": 152494080,
-      "linhas": 266835,
+      "bytes": 152518656,
+      "linhas": 266854,
       "mais_antigo": "2026-08-23T12:00:00Z",
-      "mais_de_7_dias": 253719
+      "mais_de_7_dias": 253737
     },
     "horas_paradas_7d": [],
     "jobs": [
@@ -65,7 +65,7 @@
         "chama": [
           "public.capture_slow_queries"
         ],
-        "duracao_max_s_7d": 2,
+        "duracao_max_s_7d": 1,
         "execucoes_24h": 24,
         "execucoes_7d": 168,
         "falhas_24h": 0,
@@ -257,7 +257,7 @@
         ],
         "duracao_max_s_7d": 0,
         "execucoes_24h": 24,
-        "execucoes_7d": 62,
+        "execucoes_7d": 63,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "enviar-relatorios-tributarios",
@@ -431,7 +431,7 @@
         "chama": [
           "net.http_post"
         ],
-        "duracao_max_s_7d": 1,
+        "duracao_max_s_7d": 0,
         "execucoes_24h": 48,
         "execucoes_7d": 336,
         "falhas_24h": 0,
@@ -527,7 +527,7 @@
         "chama": [
           "net.http_post"
         ],
-        "duracao_max_s_7d": 1,
+        "duracao_max_s_7d": 0,
         "execucoes_24h": 96,
         "execucoes_7d": 672,
         "falhas_24h": 0,
@@ -1516,7 +1516,7 @@
   ],
   "fonte": "scripts/inventario/banco.sql + GET /functions + .from() em src/ e supabase/functions/ (scripts/inventario/gerar-banco.mjs)",
   "format_version": 1,
-  "medido_em": "2026-12-01T17:55:40Z",
+  "medido_em": "2026-12-01T18:08:49Z",
   "origem": {
     "tabelas_em_comum_com_types_ts": 273,
     "tabelas_em_types_ts": 273
@@ -1532,7 +1532,7 @@
     "postgres": "17.6",
     "tabelas_public": 273,
     "tabelas_sem_rls": 0,
-    "tamanho_bytes": 466766995,
+    "tamanho_bytes": 466889875,
     "triggers_public": 192,
     "views_public": 18
   },
@@ -2080,7 +2080,7 @@
     {
       "bytes": 950272,
       "citada_no_banco": false,
-      "linhas": 4084,
+      "linhas": 4087,
       "linhas_exatas": true,
       "nome": "auth_logs",
       "policies": 3,
@@ -2740,7 +2740,7 @@
     {
       "bytes": 1081344,
       "citada_no_banco": true,
-      "linhas": 1970,
+      "linhas": 1971,
       "linhas_exatas": true,
       "nome": "cron_job_logs",
       "policies": 1,
@@ -2843,7 +2843,7 @@
       }
     },
     {
-      "bytes": 98975744,
+      "bytes": 99016704,
       "citada_no_banco": true,
       "linhas": 291941,
       "linhas_exatas": false,
@@ -3475,7 +3475,7 @@
     {
       "bytes": 39182336,
       "citada_no_banco": false,
-      "linhas": 30708,
+      "linhas": 30840,
       "linhas_exatas": true,
       "nome": "frontend_performance_logs",
       "policies": 2,
@@ -3790,7 +3790,7 @@
     {
       "bytes": 4636672,
       "citada_no_banco": true,
-      "linhas": 3504,
+      "linhas": 3505,
       "linhas_exatas": true,
       "nome": "login_attempts",
       "policies": 4,
@@ -4255,7 +4255,7 @@
     {
       "bytes": 4866048,
       "citada_no_banco": true,
-      "linhas": 5338,
+      "linhas": 5347,
       "linhas_exatas": true,
       "nome": "performance_alerts",
       "policies": 1,
@@ -4413,7 +4413,7 @@
       "rls_forcado": true,
       "triggers": 2,
       "uso_no_codigo": {
-        "edges": 20,
+        "edges": 21,
         "src": 14
       }
     },
@@ -4510,7 +4510,7 @@
     {
       "bytes": 13230080,
       "citada_no_banco": true,
-      "linhas": 7025,
+      "linhas": 7037,
       "linhas_exatas": true,
       "nome": "query_telemetry",
       "policies": 3,
@@ -4525,7 +4525,7 @@
     {
       "bytes": 1368064,
       "citada_no_banco": true,
-      "linhas": 4086,
+      "linhas": 4089,
       "linhas_exatas": true,
       "nome": "rate_limit_logs",
       "policies": 2,
@@ -5050,7 +5050,7 @@
     {
       "bytes": 15818752,
       "citada_no_banco": true,
-      "linhas": 7941,
+      "linhas": 7948,
       "linhas_exatas": true,
       "nome": "slow_query_alerts",
       "policies": 1,
