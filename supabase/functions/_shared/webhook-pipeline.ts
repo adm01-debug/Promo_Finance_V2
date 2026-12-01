@@ -33,7 +33,8 @@ export interface WebhookPipelineSpec<V> {
 }
 
 export type WebhookPipelineResult<V> =
-  { ok: true; rawBody: string; payload: unknown; validated: V } | { ok: false; response: Response };
+  | { ok: true; rawBody: string; payload: unknown; validated: V }
+  | { ok: false; response: Response };
 
 export function respostaJsonMalformado(corsHeaders: Record<string, string>): Response {
   return createValidationErrorResponse(
