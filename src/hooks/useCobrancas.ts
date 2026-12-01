@@ -4,6 +4,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { differenceInDays, parseISO, subDays } from 'date-fns';
 import { useAuth } from '@/hooks/useAuth';
 import { valorRecebidoEfetivo } from '@/lib/financeiro/valor-recebido-efetivo';
+import { exigirEmpresa } from '@/lib/escopoEmpresa';
 
 export interface ContaVencida {
   id: string;
@@ -52,7 +53,9 @@ export function useContasVencidas() {
   const { currentEmpresaId } = useAuth();
   return useQuery({
     queryKey: ['contas-vencidas', currentEmpresaId],
+    enabled: !!currentEmpresaId,
     queryFn: async (): Promise<ContaVencida[]> => {
+      const empresaId = exigirEmpresa(currentEmpresaId);
       const hoje = todayISOLocal();
 
       let query = supabase
@@ -72,9 +75,7 @@ export function useContasVencidas() {
         )
         .or(`status.eq.vencido,and(status.eq.pendente,data_vencimento.lt.${hoje})`);
 
-      if (currentEmpresaId) {
-        query = query.eq('empresa_id', currentEmpresaId);
-      }
+      query = query.eq('empresa_id', empresaId);
 
       const { data, error } = await query.order('data_vencimento', { ascending: true });
 
@@ -100,7 +101,9 @@ export function useCobrancaKPIs() {
   const { currentEmpresaId } = useAuth();
   return useQuery({
     queryKey: ['cobranca-kpis', currentEmpresaId],
+    enabled: !!currentEmpresaId,
     queryFn: async (): Promise<CobrancaKPIs> => {
+      const empresaId = exigirEmpresa(currentEmpresaId);
       const hoje = todayISOLocal();
       const trintaDiasAtras = toISOLocal(subDays(new Date(), 30));
 
@@ -110,9 +113,7 @@ export function useCobrancaKPIs() {
         .select('id, valor, valor_recebido')
         .or(`status.eq.vencido,and(status.eq.pendente,data_vencimento.lt.${hoje})`);
 
-      if (currentEmpresaId) {
-        vencidasQuery = vencidasQuery.eq('empresa_id', currentEmpresaId);
-      }
+      vencidasQuery = vencidasQuery.eq('empresa_id', empresaId);
 
       const { data: vencidas, error: errorVencidas } = await vencidasQuery;
 
@@ -125,9 +126,7 @@ export function useCobrancaKPIs() {
         .eq('status', 'pago')
         .gte('data_recebimento', trintaDiasAtras);
 
-      if (currentEmpresaId) {
-        recuperadasQuery = recuperadasQuery.eq('empresa_id', currentEmpresaId);
-      }
+      recuperadasQuery = recuperadasQuery.eq('empresa_id', empresaId);
 
       const { data: recuperadasAll, error: errorRecuperadas } = await recuperadasQuery;
 
@@ -170,7 +169,9 @@ export function useAgingData() {
   const { currentEmpresaId } = useAuth();
   return useQuery({
     queryKey: ['aging-inadimplencia', currentEmpresaId],
+    enabled: !!currentEmpresaId,
     queryFn: async (): Promise<AgingData[]> => {
+      const empresaId = exigirEmpresa(currentEmpresaId);
       const hoje = todayISOLocal();
 
       let query = supabase
@@ -178,9 +179,7 @@ export function useAgingData() {
         .select('id, valor, valor_recebido, data_vencimento')
         .or(`status.eq.vencido,and(status.eq.pendente,data_vencimento.lt.${hoje})`);
 
-      if (currentEmpresaId) {
-        query = query.eq('empresa_id', currentEmpresaId);
-      }
+      query = query.eq('empresa_id', empresaId);
 
       const { data, error } = await query;
 
@@ -214,7 +213,9 @@ export function useTopDevedores(limit: number = 10) {
   const { currentEmpresaId } = useAuth();
   return useQuery({
     queryKey: ['top-devedores', limit, currentEmpresaId],
+    enabled: !!currentEmpresaId,
     queryFn: async (): Promise<TopDevedor[]> => {
+      const empresaId = exigirEmpresa(currentEmpresaId);
       const hoje = todayISOLocal();
 
       let query = supabase
@@ -232,9 +233,7 @@ export function useTopDevedores(limit: number = 10) {
         )
         .or(`status.eq.vencido,and(status.eq.pendente,data_vencimento.lt.${hoje})`);
 
-      if (currentEmpresaId) {
-        query = query.eq('empresa_id', currentEmpresaId);
-      }
+      query = query.eq('empresa_id', empresaId);
 
       const { data, error } = await query;
 
@@ -274,7 +273,9 @@ export function useEtapasCobranca() {
   const { currentEmpresaId } = useAuth();
   return useQuery({
     queryKey: ['etapas-cobranca', currentEmpresaId],
+    enabled: !!currentEmpresaId,
     queryFn: async (): Promise<EtapaCount[]> => {
+      const empresaId = exigirEmpresa(currentEmpresaId);
       const hoje = todayISOLocal();
 
       let query = supabase
@@ -282,9 +283,7 @@ export function useEtapasCobranca() {
         .select('id, valor, valor_recebido, etapa_cobranca')
         .or(`status.eq.vencido,and(status.eq.pendente,data_vencimento.lt.${hoje})`);
 
-      if (currentEmpresaId) {
-        query = query.eq('empresa_id', currentEmpresaId);
-      }
+      query = query.eq('empresa_id', empresaId);
 
       const { data, error } = await query;
 
@@ -356,9 +355,11 @@ export function useReguaCobrancaStatus() {
   const { currentEmpresaId } = useAuth();
   return useQuery({
     queryKey: ['regua-cobranca-status', currentEmpresaId],
+    enabled: !!currentEmpresaId,
     queryFn: async () => {
+      const empresaId = exigirEmpresa(currentEmpresaId);
       let query = supabase.from('regua_cobranca_status').select('*');
-      if (currentEmpresaId) query = query.eq('empresa_id', currentEmpresaId);
+      query = query.eq('empresa_id', empresaId);
       const { data, error } = await query;
       if (error) throw error;
       return data;
