@@ -86,3 +86,19 @@ Deno.test(
     assertEquals(banco.de('asaas_audit_trail', 'insert').length, 1);
   }
 );
+
+Deno.test('Asaas Webhook: E-169 chave extra do payload real não vira 422', async () => {
+  const { handler, banco } = cenarioAsaas();
+  const r = await invoke(handler, {
+    body: {
+      event: 'PAYMENT_RECEIVED',
+      dateCreated: '2026-11-30 10:00:00',
+      account: { id: 'acc_1' },
+      payment: { id: 'pay_123', status: 'RECEIVED' },
+    },
+    headers: headersAsaas(),
+  });
+  assertEquals(r.status, 200, r.texto);
+  assertEquals(r.corpo, { success: true });
+  assertEquals(banco.tabelas.asaas_payments[0].status, 'RECEIVED');
+});

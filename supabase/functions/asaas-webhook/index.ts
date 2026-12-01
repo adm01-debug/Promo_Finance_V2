@@ -69,6 +69,13 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
     if (!validation.success) {
       return validation.response;
     }
+    // E-169: chave extra não derruba o evento (schema .strip()), mas fica no log.
+    if (validation.unknownKeys.length > 0) {
+      logger.warn('Chaves desconhecidas no payload', {
+        correlation_id,
+        unknown_keys: validation.unknownKeys,
+      });
+    }
     const { event, payment, transfer } = validation.data;
 
     const supabase = deps.supabase();

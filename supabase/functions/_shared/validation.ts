@@ -141,10 +141,12 @@ export const AsaasWebhookSchema = z
       .optional(),
     id: z.string().optional(),
   })
-  .strict();
+  // E-169: payload real do Asaas traz chaves extras (dateCreated, account…);
+  // .strip() descarta e o handler registra quais chegaram (unknownKeys).
+  .strip();
 export const AsaasWebhookV2Schema = AsaasWebhookSchema.extend({
   id: z.string().trim().min(1),
-}).strict();
+}).strip();
 
 export const BlingWebhookSchema = z
   .object({
@@ -179,10 +181,11 @@ export const Bitrix24WebhookSchema = z
       })
       .optional(),
   })
-  .strict();
+  // E-169: o Bitrix24 manda chaves extras (event_handler_id…) — tolerar e logar.
+  .strip();
 export const Bitrix24WebhookV2Schema = Bitrix24WebhookSchema.extend({
   event_id: z.string().trim().min(1),
-}).strict();
+}).strip();
 
 export const AsaasProxySchema = z
   .object({
@@ -213,10 +216,11 @@ export const WhatsappWebhookSchema = z
     from: z.string(),
     text: z.string().optional(),
   })
-  .strict();
+  // E-169: provedores (WPPConnect, Meta…) anexam chaves extras — tolerar e logar.
+  .strip();
 export const WhatsappWebhookV2Schema = WhatsappWebhookSchema.extend({
   messageId: z.string().trim().min(1),
-}).strict();
+}).strip();
 
 export const CnpjaLookupSchema = z
   .object({
