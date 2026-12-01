@@ -267,7 +267,7 @@ Deno.serve(
         return res(422, {
           code: VALIDATION_ERROR_CODE,
           message: 'Payload inválido',
-          fields: normalizeValidationFields(__c.details ?? __c.error),
+          fields: normalizeValidationFields(__c.details),
         });
       body = __c.data as ManifestarArgs;
     } catch {

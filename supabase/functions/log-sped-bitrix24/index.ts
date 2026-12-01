@@ -2,7 +2,7 @@
 // Registra no Bitrix24 (timeline + status do deal) o resultado de cada geração SPED ECF/ECD,
 // informando se foi BLOQUEADA ou GERADA e a quantidade de erros/avisos retornados.
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
-import { createErrorResponse, validatePayload, parseJsonBody } from '../_shared/validation.ts';
+import { validatePayload, parseJsonBody } from '../_shared/validation.ts';
 import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
@@ -105,10 +105,10 @@ Deno.serve(
           })
           .passthrough(),
         (typeof body === 'object' ? body : {}) as unknown,
-        'log-sped-bitrix24'
+        'log-sped-bitrix24',
+        req
       );
-      if (!__contract.success)
-        return createErrorResponse(__contract.error, 422, __contract.details, req);
+      if (!__contract.success) return __contract.response;
 
       if (
         !body.empresaId ||

@@ -1,5 +1,5 @@
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
-import { createErrorResponse, validatePayload, parseJsonBody } from '../_shared/validation.ts';
+import { validatePayload, parseJsonBody } from '../_shared/validation.ts';
 import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
 import { buildEcdLinhas, type EcdConta, type EcdEmpresa, type EcdLancamento } from './layout.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
@@ -83,10 +83,10 @@ Deno.serve(
           mode: z.enum(['validate', 'generate']).optional(),
         }),
         (typeof body === 'object' ? body : {}) as unknown,
-        'gerar-sped-ecd'
+        'gerar-sped-ecd',
+        req
       );
-      if (!__contract.success)
-        return createErrorResponse(__contract.error, 422, __contract.details, req);
+      if (!__contract.success) return __contract.response;
 
       const empresa_id: string = body.empresa_id;
       const ano_calendario: number = body.ano_calendario;

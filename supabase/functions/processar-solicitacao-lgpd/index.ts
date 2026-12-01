@@ -1,5 +1,5 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
-import { createErrorResponse, validatePayload, parseJsonBody } from '../_shared/validation.ts';
+import { validatePayload, parseJsonBody } from '../_shared/validation.ts';
 import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { corsHeadersPara } from '../_shared/cors.ts';
@@ -49,10 +49,10 @@ serve(
         const __contract = validatePayload(
           z.object({ solicitacao_id: z.string().uuid() }),
           (typeof body === 'object' ? body : {}) as unknown,
-          'processar-solicitacao-lgpd'
+          'processar-solicitacao-lgpd',
+          req
         );
-        if (!__contract.success)
-          return createErrorResponse(__contract.error, 422, __contract.details, req);
+        if (!__contract.success) return __contract.response;
         if (!body?.solicitacao_id) {
           return new Response(JSON.stringify({ error: 'solicitacao_id required' }), {
             status: 400,

@@ -1,5 +1,6 @@
 import { assertEquals } from 'https://deno.land/x/std@0.208.0/assert/mod.ts';
-import { parseJsonBody } from './validation.ts';
+import { createErrorResponse, parseJsonBody, validatePayload } from './validation.ts';
+import { z } from './zod.ts';
 
 /**
  * Execução real do helper (não só a detecção textual do gate zod-coverage):
@@ -62,4 +63,29 @@ Deno.test('headers explícitos têm precedência sobre o CORS calculado', async 
   if (r.success) return;
   assertEquals(r.response.headers.get('access-control-allow-origin'), explicito);
   assertEquals(r.response.headers.get('x-marcador'), 'sim');
+});
+
+// E-155: o validador devolve a Response pronta; ninguém mais remonta o 422 a
+// partir de uma string mágica, e `createErrorResponse` respeita o status pedido.
+Deno.test('validatePayload devolve 422 pronto, sem campo `error`', async () => {
+  const r = validatePayload(
+    z.object({ empresa_id: z.string().uuid() }),
+    { empresa_id: 'x' },
+    'teste',
+    req('{}')
+  );
+  assertEquals(r.success, false);
+  if (r.success) return;
+  assertEquals('error' in r, false);
+  assertEquals(r.response.status, 422);
+  const body = await r.response.json();
+  assertEquals(body.code, 'VALIDATION_ERROR');
+  assertEquals(body.fields[0].path, 'empresa_id');
+  assertEquals(typeof r.response.headers.get('access-control-allow-origin'), 'string');
+});
+
+Deno.test('createErrorResponse não converte mais "Contract Violation" em 422', async () => {
+  const res = createErrorResponse('Invalid payload schema (Contract Violation)', 400);
+  assertEquals(res.status, 400);
+  assertEquals((await res.json()).code, 'INTERNAL');
 });

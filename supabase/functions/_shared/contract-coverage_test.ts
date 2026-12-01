@@ -61,8 +61,9 @@ function endpointsComSchemaEm400(source: string): boolean {
   // (`validatePayload`, `validateContract`, `safeParse`).
   for (const m of source.matchAll(/!\s*\(?\s*(\w+)\.success\s*\)/g)) {
     const corpo = corpoDoRamo(source, (m.index ?? 0) + m[0].length);
+    // Sem exceção para `createErrorResponse(`: desde o E-155 ele respeita o
+    // status pedido, então um `400` ali é 400 de verdade.
     if (!/\b400\b/.test(corpo)) continue;
-    if (corpo.includes('createErrorResponse(')) continue;
     return true;
   }
   return false;
@@ -99,6 +100,22 @@ Deno.test('helpers compartilhados preservam o envelope 422 canônico', async () 
   assertEquals(validation.includes('erros.validacao'), true);
   assertEquals(validation.includes('createValidationErrorResponse'), false);
   assertEquals(httpErrors.includes('VALIDATION_ERROR: 422'), true);
+});
+
+Deno.test('nenhum handler remonta o 422 a partir de `<validador>.error` (E-155)', async () => {
+  const ofensores: string[] = [];
+  for await (const entry of Deno.readDir(FUNCTIONS_ROOT)) {
+    if (!entry.isDirectory || entry.name === '_shared') continue;
+    try {
+      const source = await Deno.readTextFile(new URL(`${entry.name}/index.ts`, FUNCTIONS_ROOT));
+      if (/createErrorResponse\(\s*\w+\.error\b/.test(source)) ofensores.push(entry.name);
+    } catch (error) {
+      if (!(error instanceof Deno.errors.NotFound)) throw error;
+    }
+  }
+  const validation = await Deno.readTextFile(new URL('validation.ts', import.meta.url));
+  assertEquals(validation.includes('Contract Violation'), false);
+  assertEquals(ofensores, [], `Use \`return <validador>.response\`: ${ofensores.join(', ')}`);
 });
 
 Deno.test('a dívida de 400 para falha de schema não cresce', async () => {
