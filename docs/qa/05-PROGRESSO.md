@@ -357,6 +357,24 @@ Os 16 achados refutados pela verificação adversarial não entram nesta tabela:
 | `ACH-TST-04` | Baixa | docs/TESTING.md descreve comandos, diretorio, arquivos e meta de cobertura que nao existem | — | — |
 | `ACH-TST-05` | Baixa | AGENTS.md declara meta de 2689 testes; a contagem real do repo e 2784 em 289 arquivos | 221 | não |
 
+### Fora do plano · destinatário de alerta administrativo (0 → 2)
+
+Trabalho pedido pelo dono em 2026-12-01 ("alerta crítico chega a uma pessoa"). O diagnóstico mostrou que o canal de entrega **existe e está armado** — `RESEND_API_KEY`, `RESEND_FROM`, `ALERTS_EMAIL_TO` e `ALERTS_EMAIL_FROM` constam dos segredos do projeto `bwwbeyolnnzppeuhgkcd` (consulta à API de management, só nomes) — e que o que estava quebrado era o **destinatário**: três funções resolviam o e-mail do admin por `profiles.user_id`, coluna preenchida em 1 dos 3 perfis, enquanto os 2 admins casam por `profiles.id`.
+
+Medição em produção, antes e depois do filtro:
+
+```
+destinatarios_filtro_antigo (p.user_id = ur.user_id)  0
+destinatarios_filtro_novo   (p.id      = ur.user_id)  2
+preferencias_cadastradas    (user_digest_preferences) 0
+```
+
+Corrigido em `supabase/functions/monitorar-erros-frontend/index.ts:178-185`, `supabase/functions/digest-silenciamentos-erro/index.ts:180-187` e `supabase/functions/enviar-digest-conformidade/index.ts:71-78` (fallback de admins) e `:263-275` (mapa de e-mail das preferências, hoje dormente por não haver preferência cadastrada). O filtro passa a ser o mesmo que `relatorio-diario-anomalias/index.ts:224` já usava e funciona.
+
+**Herdado do `main`, não introduzido aqui**: `deno check supabase/functions/enviar-digest-conformidade/index.ts` acusa 2 erros `TS2345` na assinatura de `destinatariosAdmin(admin)` — presentes antes da mudança (conferido com `git stash`).
+
+**Não executado**: nenhum e-mail de teste foi disparado em produção; a prova é a contagem de destinatários acima, não um envio.
+
 ## Desvios
 
 | Data | Etapa | O que mudou | Motivo | Autorizou |
