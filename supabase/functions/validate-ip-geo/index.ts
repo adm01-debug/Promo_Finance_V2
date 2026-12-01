@@ -9,8 +9,8 @@
 // Body: { email?: string } | { session_id: uuid }
 // Resposta: { allowed: boolean, reason?: string, ip: string, country: string|null }
 //
-// Com `session_id` (E-012), exige JWT de usuário e grava o IP resolvido aqui em
-// user_sessions.ip_address da sessão desse usuário — o navegador não informa IP.
+// Com `session_id` (E-012), grava o IP resolvido aqui em user_sessions.ip_address
+// com o JWT do chamador (RLS: só a própria sessão) — o navegador não informa IP.
 // Resposta: { recorded: boolean, ip: string|null }
 //
 // verify_jwt = false — chamada antes do login. Não retorna dados sensíveis.
@@ -111,23 +111,29 @@ Deno.serve(
 
     const ip = await resolveClientIp(req);
 
-    // E-012: registro do IP da sessão (pós-login). Só a sessão do próprio usuário.
+    // E-012: registro do IP da sessão (pós-login). A escrita usa o JWT de quem
+    // chamou (não o service_role): a RLS de user_sessions ("Users can update own
+    // sessions") só deixa gravar na sessão do próprio usuário; anon ou sessão de
+    // outro usuário atualizam 0 linhas.
     if (body.session_id) {
       const json = (b: unknown, status = 200) =>
         new Response(JSON.stringify(b), {
           status,
           headers: { ...corsHeaders, 'Content-Type': 'application/json' },
         });
-      const token = (req.headers.get('Authorization') ?? '').replace(/^Bearer\s+/i, '');
-      const { data: auth } = token ? await admin.auth.getUser(token) : { data: { user: null } };
-      if (!auth?.user) return json({ error: 'Unauthorized' }, 401);
+      const anonKey = Deno.env.get('SUPABASE_ANON_KEY');
+      const authHeader = req.headers.get('Authorization');
+      if (!anonKey || !authHeader) return json({ error: 'Unauthorized' }, 401);
       if (!ip) return json({ recorded: false, ip: null });
-      const { error: upErr } = await admin
+      const clienteDoUsuario = createClient(url, anonKey, {
+        global: { headers: { Authorization: authHeader } },
+      });
+      const { data: linhas, error: upErr } = await clienteDoUsuario
         .from('user_sessions')
         .update({ ip_address: ip })
         .eq('id', body.session_id)
-        .eq('user_id', auth.user.id);
-      return json({ recorded: !upErr, ip });
+        .select('id');
+      return json({ recorded: !upErr && (linhas?.length ?? 0) > 0, ip });
     }
     if (!ip) {
       // Sem IP resolvido, não podemos afirmar bloqueio nem liberação — negar por padrão
