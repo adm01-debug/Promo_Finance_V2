@@ -26,7 +26,13 @@ vi.mock('@/integrations/supabase/client', () => ({
   },
 }));
 
-import { EdgeFunctionError, handleEdgeError, normalizeEdgeError } from '../edge-function-error';
+import { supabase } from '@/integrations/supabase/client';
+import {
+  EdgeFunctionError,
+  handleEdgeError,
+  invokeEdge,
+  normalizeEdgeError,
+} from '../edge-function-error';
 
 beforeEach(() => {
   toastMocks.error.mockClear();
@@ -145,5 +151,26 @@ describe('handleEdgeError toast', () => {
       'Erro ao salvar',
       expect.objectContaining({ description: 'qualquer' })
     );
+  });
+});
+
+// E-172: o cliente só manda x-contract-version quando pedido — chamadas
+// existentes seguem no contrato padrão (v1) sem header novo.
+describe('invokeEdge x-contract-version', () => {
+  const invoke = supabase.functions.invoke as unknown as ReturnType<typeof vi.fn>;
+
+  it('envia o header quando contractVersion é informado', async () => {
+    invoke.mockResolvedValueOnce({ data: { ok: true }, error: null });
+    await invokeEdge('fn-x', { a: 1 }, { contractVersion: 'v2' });
+    expect(invoke).toHaveBeenLastCalledWith('fn-x', {
+      body: { a: 1 },
+      headers: { 'x-contract-version': 'v2' },
+    });
+  });
+
+  it('não envia o header sem contractVersion', async () => {
+    invoke.mockResolvedValueOnce({ data: { ok: true }, error: null });
+    await invokeEdge('fn-x', { a: 1 });
+    expect(invoke).toHaveBeenLastCalledWith('fn-x', { body: { a: 1 } });
   });
 });

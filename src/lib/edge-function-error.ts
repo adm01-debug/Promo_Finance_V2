@@ -164,7 +164,14 @@ interface InvokeOptions {
   signOutOn401?: boolean;
   /** Silencia envio ao rastreador de erros para 4xx esperados. */
   silent?: boolean;
+  /**
+   * Versão do contrato da Edge Function (`x-contract-version`). Sem ela a
+   * função aplica o padrão (v1); informe 'v2' ao migrar para o contrato novo.
+   */
+  contractVersion?: 'v1' | 'v2';
 }
+
+export const CONTRACT_VERSION_HEADER = 'x-contract-version';
 
 /**
  * Invoca uma Edge Function e normaliza erros. Também trata payloads `{ error }`
@@ -175,11 +182,14 @@ export async function invokeEdge<T = unknown>(
   body: Record<string, unknown>,
   options: InvokeOptions = {}
 ): Promise<T> {
-  const { signOutOn401 = true, silent = false } = options;
+  const { signOutOn401 = true, silent = false, contractVersion } = options;
 
   const { data, error } = await supabase.functions.invoke<
     { data?: T; ok?: boolean; error?: string; code?: string } | T
-  >(functionName, { body });
+  >(
+    functionName,
+    contractVersion ? { body, headers: { [CONTRACT_VERSION_HEADER]: contractVersion } } : { body }
+  );
 
   if (error) {
     const normalized = await normalizeEdgeError(functionName, error);
