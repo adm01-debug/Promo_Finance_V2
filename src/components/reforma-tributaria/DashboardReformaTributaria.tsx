@@ -225,7 +225,7 @@ export function DashboardReformaTributaria({ initialTab }: { initialTab?: string
       case 'exportacao':
         return <ExportacaoSPED />;
       case 'alertas':
-        return <AlertasTributarios />;
+        return <AlertasTributarios key={chaveEmpresaAba} empresaId={empresaIdFiltro} />;
       case 'relatorios':
         return <RelatoriosContabeisTributarios />;
       case 'metricas':

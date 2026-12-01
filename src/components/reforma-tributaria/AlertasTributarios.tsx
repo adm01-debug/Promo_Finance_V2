@@ -60,20 +60,30 @@ const PRIORIDADE_CONFIG: Record<
   },
 };
 
-export function AlertasTributarios() {
-  const [empresaId, setEmpresaId] = useState<string>('');
+interface AlertasTributariosProps {
+  /** Empresa do filtro do dashboard; sem ela, a aba mostra todas as empresas do seletor. */
+  empresaId?: string;
+}
+
+export function AlertasTributarios({ empresaId: empresaIdProp }: AlertasTributariosProps = {}) {
+  const [empresaId, setEmpresaId] = useState<string>(empresaIdProp ?? '');
   const [filtroPrioridade, setFiltroPrioridade] = useState<PrioridadeAlerta | 'todas'>('todas');
   const [filtroTipo, setFiltroTipo] = useState<TipoAlerta | 'todos'>('todos');
 
   const { data: empresas = [] } = useAllEmpresas();
+  // Sem empresa escolhida: lista explícita das empresas do seletor (E-051), em
+  // vez de consulta desligada caindo no estado "todos os prazos em dia".
+  const escopo = empresaId || empresas.map((e) => e.id);
+  const semEscopo = !empresaId && empresas.length === 0;
   const {
     alertas,
+    isLoading,
     naoLidos,
     criticos,
     proximosVencimentos,
     resolverAlerta,
     gerarAlertasAutomaticos,
-  } = useAlertasTributarios(empresaId || undefined);
+  } = useAlertasTributarios(escopo);
 
   const alertasFiltrados = alertas.filter((a) => {
     if (filtroPrioridade !== 'todas' && a.prioridade !== filtroPrioridade) return false;
@@ -121,7 +131,7 @@ export function AlertasTributarios() {
             <div className="space-y-2 min-w-48">
               <Select value={empresaId} onValueChange={setEmpresaId}>
                 <SelectTrigger>
-                  <SelectValue placeholder="Selecione a empresa" />
+                  <SelectValue placeholder="Todas as empresas" />
                 </SelectTrigger>
                 <SelectContent>
                   {empresas.map((emp) => (
@@ -250,7 +260,16 @@ export function AlertasTributarios() {
           <CardTitle className="text-lg">Alertas Ativos ({alertasFiltrados.length})</CardTitle>
         </CardHeader>
         <CardContent>
-          {alertasFiltrados.length === 0 ? (
+          {semEscopo ? (
+            <div className="text-center py-12 text-muted-foreground">
+              <p className="font-medium">Selecione uma empresa</p>
+              <p className="text-sm">Os alertas aparecem quando houver empresa disponível.</p>
+            </div>
+          ) : isLoading ? (
+            <div className="text-center py-12 text-muted-foreground">
+              <p className="font-medium">Carregando alertas…</p>
+            </div>
+          ) : alertasFiltrados.length === 0 ? (
             <div className="text-center py-12 text-muted-foreground">
               <CheckCircle2 className="h-12 w-12 mx-auto mb-4 text-success" />
               <p className="font-medium">Nenhum alerta pendente</p>
