@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6c23b7dd837fd34321839fc848c2c2f3660357d3` (2026-11-30T22:11:07-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8fbb4460e40c9976ae9a8c2f344160b9ac61ff98` (2026-11-30T22:26:00-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2491), SQL (1180), Markdown (233), JavaScript (77), Python (46), JSON (45), Shell (29), YAML (26)
+- linguagens: TypeScript (2491), SQL (1182), Markdown (233), JavaScript (77), Python (46), JSON (45), Shell (29), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4178 |
+| arquivos_total | 4180 |
 | arquivos_codigo | 2612 |
 | linhas_codigo | 470609 |
 | rotas | 131 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 281 |
 | edge_functions | 114 |
 | tabelas | 321 |
-| migrations | 1106 |
+| migrations | 1108 |
 | cron_jobs | 30 |
 | testes | 567 |
 | workflows | 20 |
@@ -640,7 +640,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/RUNBOOK.md` — Runbook Operacional — Promo Finance (234 linhas)
 - `docs/SCENARIOS.md` — Scenario Harness (102 linhas)
 - `docs/SECURITY.md` — Segurança (57 linhas)
-- `docs/SECURITY_DEFINER_ATTESTATION.md` — SECURITY DEFINER — Attestation & Justificativas (216 linhas)
+- `docs/SECURITY_DEFINER_ATTESTATION.md` — SECURITY DEFINER — Attestation & Justificativas (217 linhas)
 - `docs/STAGING_MIGRATION.md` — Runbook — Migração para Staging (137 linhas)
 - `docs/TESTING.md` — Guia de Testes (60 linhas)
 - `docs/VALIDACAO_EXAUSTIVA_R2_2026-09-03.md` — Validação Exaustiva R2 — 2026-09-03 (182 linhas)
@@ -652,6 +652,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-30 `8fbb446` chore(db): versiona 2 migrations já aplicadas em produção (#635, #636) (#646)
 - 2026-11-30 `6c23b7d` fix: preferência de reduzir movimento reativa (hook próprio com matchMedia)
 - 2026-11-30 `e2018de` fix: contenção de Tab do ConfirmDialog só no diálogo do topo
 - 2026-11-30 `6a636d1` fix: CI do env.manifest + 4 achados da revisão automática da PR #645
@@ -666,7 +667,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-30 `d2fc24d` fix: 4 problemas de UI/acessibilidade da auditoria UX 2026-11-22 (#643)
 - 2026-11-30 `a934469` fix: 4 problemas de navegação da auditoria UX 2026-11-22 (#642)
 - 2026-11-30 `40f4863` fix: modo alto contraste não aplicava nada + remove host CSP não usado (#641)
-- 2026-11-30 `0f21f3b` fix: CNPJ alfanumérico (Receita Federal) rejeitado por validadores e máscaras (#640)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

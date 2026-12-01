@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6c23b7dd837fd34321839fc848c2c2f3660357d3",
+  "sha": "8fbb4460e40c9976ae9a8c2f344160b9ac61ff98",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-01 01:11 UTC",
-  "files_total": 4217,
-  "code_files": 3793,
-  "code_lines": 545817
+  "generated_at": "2026-12-01 01:26 UTC",
+  "files_total": 4219,
+  "code_files": 3795,
+  "code_lines": 546240
  },
  "version": "1.3.2",
- "facts_hash": "763c1ea27db1e501",
+ "facts_hash": "0b2f388e9a6f716b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -341,7 +341,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 1352,
-   ".sql": 1180,
+   ".sql": 1182,
    ".tsx": 1139,
    ".mjs": 68,
    ".py": 46,
@@ -35598,16 +35598,6 @@
     "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
    },
    {
-    "name": "Owner manage aprovacoes",
-    "table": "solicitacoes_aprovacao",
-    "cmd": "ALL",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "((SELECT auth.uid()) = user_id)",
-    "check": "((SELECT auth.uid()) = user_id)",
-    "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
-   },
-   {
     "name": "solicitacoes_lgpd_admin_all",
     "table": "solicitacoes_lgpd",
     "cmd": "ALL",
@@ -37816,6 +37806,46 @@
     "using": "has_any_role((select auth.uid()), array['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) and empresa_acessivel(empresa_id)",
     "check": "has_any_role((select auth.uid()), array['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) and empresa_acessivel(empresa_id)",
     "src": "supabase/migrations/20261130033000_isola_fornecedores_por_empresa.sql"
+   },
+   {
+    "name": "solicitacoes_aprovacao_select",
+    "table": "solicitacoes_aprovacao",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "user_id = auth.uid() OR public.solicitacao_aprovacao_visivel(user_id, entidade_id, entidade_tipo, conta_pagar_id)",
+    "check": "",
+    "src": "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql"
+   },
+   {
+    "name": "solicitacoes_aprovacao_insert",
+    "table": "solicitacoes_aprovacao",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "user_id = auth.uid()",
+    "src": "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql"
+   },
+   {
+    "name": "solicitacoes_aprovacao_update",
+    "table": "solicitacoes_aprovacao",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "user_id = auth.uid() OR public.solicitacao_aprovacao_visivel(user_id, entidade_id, entidade_tipo, conta_pagar_id)",
+    "check": "(user_id = auth.uid() AND status <> 'aprovado' AND aprovado_por IS NULL) OR ( user_id <> auth.uid() AND public.solicitacao_aprovacao_visivel(user_id, entidade_id, entidade_tipo, conta_pagar_id) )",
+    "src": "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql"
+   },
+   {
+    "name": "solicitacoes_aprovacao_delete",
+    "table": "solicitacoes_aprovacao",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "user_id = auth.uid() AND status = 'pendente'",
+    "check": "",
+    "src": "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql"
    }
   ],
   "triggers": [
@@ -40588,23 +40618,16 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261130130000_retencao_5_anos_audit_logs_financeiro.sql",
+    "src": "supabase/migrations/20261130140000_liga_cleanup_log_tables_no_gate_35.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_start TIMESTAMPTZ := now(); v_result JSONB := '{}'::jsonb; v_count BIGINT; v_log_id UUID; BEGIN IF NOT pg_try_advisory_xact_lock(hashtext('cleanup_log_tables')) THEN RETURN jsonb_build_object('skipped', true, 'reason', 'lock_held'); END IF; INSERT INTO public.cron_job_logs (job_name, executed_at) VALUES ('daily-log-retention', v_start) RETURNING id INTO v_log_id; DELETE FROM public.audit_logs WHERE ( table_name IN ( 'contas_pagar', 'contas_receber', 'transacoes_bancarias', 'contas_bancarias', 'boletos', 'lancamentos_contabeis' ) AND created_at < now() - INTERVAL '5 years' ) OR ( (table_name IS NULL OR table_name NOT IN ( 'contas_pagar', 'contas_receber', 'transacoes_bancarias', 'co …",
+    "body": "DECLARE v_start timestamptz := now(); v_result jsonb := '{}'::jsonb; v_log_id uuid; v_count bigint; v_rec RECORD; v_deleted bigint; BEGIN IF NOT pg_try_advisory_xact_lock(hashtext('cleanup_log_tables')) THEN RETURN jsonb_build_object('skipped', true, 'reason', 'lock_held'); END IF; INSERT INTO public.cron_job_logs (job_name, executed_at) VALUES ('daily-log-retention', v_start) RETURNING id INTO v_log_id; DELETE FROM public.audit_logs WHERE ( table_name IN ( 'contas_pagar', 'contas_receber', 'transacoes_bancarias', 'contas_bancarias', 'boletos', 'lancamentos_contabeis' ) AND created_at < now() - INTERVAL '5 years' ) OR ( (table_name IS NULL OR table_name NOT IN ( 'contas_pagar', 'contas_receb …",
     "raises": [],
     "tables": [
      "audit_logs",
-     "auth_logs",
      "cron_job_logs",
-     "frontend_error_logs",
-     "frontend_performance_logs",
-     "query_telemetry",
-     "rate_limit_logs",
-     "runtime_error_logs",
-     "sso_login_attempts",
-     "v_log_id",
-     "webhooks_log"
+     "retencao_politicas",
+     "v_log_id"
     ]
    },
    "get_retencao_politicas_status": {
@@ -44039,14 +44062,15 @@
     "args": "p_solicitacao_id uuid",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql",
+    "src": "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "DECLARE v_uid uuid := auth.uid(); v_conta_pagar_id uuid; v_empresa_id uuid; v_fornecedor text; v_linhas integer; v_assinaturas integer; v_quorum integer; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'not_authenticated' USING ERRCODE = '42501'; END IF; SELECT s.conta_pagar_id, cp.empresa_id INTO v_conta_pagar_id, v_empresa_id FROM public.solicitacoes_aprovacao s LEFT JOIN public.contas_pagar cp ON cp.id = s.conta_pagar_id WHERE s.id = p_solicitacao_id AND s.status = 'pendente' FOR UPDATE OF s; IF NOT FOUND THEN RAISE EXCEPTION 'solicitacao_nao_pendente' USING ERRCODE = 'P0002'; END IF; IF v_conta_pagar_id IS NULL THEN RAISE EXCEPTION 'solicitacao_sem_conta_pagar' USING ERRCODE = '22023'; END I …",
+    "body": "DECLARE v_uid uuid := auth.uid(); v_conta_pagar_id uuid; v_empresa_id uuid; v_solicitante_id uuid; v_fornecedor text; v_linhas integer; v_assinaturas integer; v_quorum integer; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'not_authenticated' USING ERRCODE = '42501'; END IF; SELECT s.conta_pagar_id, cp.empresa_id, s.user_id INTO v_conta_pagar_id, v_empresa_id, v_solicitante_id FROM public.solicitacoes_aprovacao s LEFT JOIN public.contas_pagar cp ON cp.id = s.conta_pagar_id WHERE s.id = p_solicitacao_id AND s.status = 'pendente' FOR UPDATE OF s; IF NOT FOUND THEN RAISE EXCEPTION 'solicitacao_nao_pendente' USING ERRCODE = 'P0002'; END IF; IF v_conta_pagar_id IS NULL THEN RAISE EXCEPTION 'solicit …",
     "raises": [
      "not_authenticated",
      "solicitacao_nao_pendente",
      "solicitacao_sem_conta_pagar",
+     "autoaprovacao_nao_permitida",
      "conta_pagar_inacessivel",
      "solicitacao_inacessivel"
     ],
@@ -44550,6 +44574,31 @@
      "v_solicitacao_id",
      "v_uid"
     ]
+   },
+   "solicitacao_aprovacao_empresa_id": {
+    "args": "p_entidade_id uuid, p_entidade_tipo text, p_conta_pagar_id uuid",
+    "returns": "uuid",
+    "lang": "sql",
+    "src": "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "SELECT COALESCE( (SELECT cp.empresa_id FROM public.contas_pagar cp WHERE cp.id = COALESCE(p_entidade_id, p_conta_pagar_id)), (SELECT cr.empresa_id FROM public.contas_receber cr WHERE cr.id = COALESCE(p_entidade_id, p_conta_pagar_id)) );",
+    "raises": [],
+    "tables": [
+     "contas_pagar",
+     "contas_receber"
+    ]
+   },
+   "solicitacao_aprovacao_visivel": {
+    "args": "p_solicitante_id uuid, p_entidade_id uuid, p_entidade_tipo text, p_conta_pagar_id uuid",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT p_solicitante_id = auth.uid() OR ( has_role(auth.uid(), 'admin'::app_role) AND ( private.solicitacao_aprovacao_empresa_id(p_entidade_id, p_entidade_tipo, p_conta_pagar_id) IS NULL OR empresa_acessivel(private.solicitacao_aprovacao_empresa_id(p_entidade_id, p_entidade_tipo, p_conta_pagar_id)) ) ) OR ( has_role(auth.uid(), 'financeiro'::app_role) AND empresa_acessivel(private.solicitacao_aprovacao_empresa_id(p_entidade_id, p_entidade_tipo, p_conta_pagar_id)) )",
+    "raises": [],
+    "tables": []
    },
    "fn_valida_aprovacao_pedido_compra": {
     "args": "",
@@ -52149,6 +52198,8 @@
    "supabase/migrations/20261130043000_revoga_assinaturas_filtro_orfas.sql",
    "supabase/migrations/20261130044500_trilha_auditoria_tributaria.sql",
    "supabase/migrations/20261130130000_retencao_5_anos_audit_logs_financeiro.sql",
+   "supabase/migrations/20261130140000_liga_cleanup_log_tables_no_gate_35.sql",
+   "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql",
    "supabase/migrations/20261130160000_segregacao_aprovacao_pedidos_compra.sql",
    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
    "supabase/tests/sql/catalogos_tributarios.test.sql",
@@ -60608,6 +60659,38 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.solicitacao_aprovacao_empresa_id",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "private.solicitacao_aprovacao_empresa_id",
+    "objkind": "function",
+    "roles": "postgres, service_role",
+    "src": "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "solicitacao_aprovacao_visivel",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "solicitacao_aprovacao_visivel",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql"
    }
   ],
   "raises": [
@@ -61422,31 +61505,6 @@
     "src": "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql"
    },
    {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "not_authenticated",
-    "src": "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "solicitacao_nao_pendente",
-    "src": "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "solicitacao_sem_conta_pagar",
-    "src": "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "conta_pagar_inacessivel",
-    "src": "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "solicitacao_inacessivel",
-    "src": "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql"
-   },
-   {
     "function": "validate_user_anomalia_preferences",
     "msg": "toast_duracao_segundos deve estar entre 3 e 30 segundos (recebido: %)",
     "src": "supabase/migrations/20261130040000_valida_preferencias_anomalia.sql"
@@ -61470,6 +61528,36 @@
     "function": "validate_saved_filter_subscription_rules",
     "msg": "severidades_criticas contém valor inválido: %",
     "src": "supabase/migrations/20261130041500_valida_saved_filter_subscription_rules.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "not_authenticated",
+    "src": "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "solicitacao_nao_pendente",
+    "src": "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "solicitacao_sem_conta_pagar",
+    "src": "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "autoaprovacao_nao_permitida",
+    "src": "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "conta_pagar_inacessivel",
+    "src": "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "solicitacao_inacessivel",
+    "src": "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql"
    },
    {
     "function": "fn_valida_aprovacao_pedido_compra",
@@ -73073,8 +73161,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1106,
-   "lines": 85496,
+   "files": 1108,
+   "lines": 85919,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -149894,16 +149982,6 @@
     "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
    },
    {
-    "name": "Owner manage aprovacoes",
-    "table": "solicitacoes_aprovacao",
-    "cmd": "ALL",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "((SELECT auth.uid()) = user_id)",
-    "check": "((SELECT auth.uid()) = user_id)",
-    "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
-   },
-   {
     "name": "solicitacoes_lgpd_admin_all",
     "table": "solicitacoes_lgpd",
     "cmd": "ALL",
@@ -152112,6 +152190,46 @@
     "using": "has_any_role((select auth.uid()), array['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) and empresa_acessivel(empresa_id)",
     "check": "has_any_role((select auth.uid()), array['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) and empresa_acessivel(empresa_id)",
     "src": "supabase/migrations/20261130033000_isola_fornecedores_por_empresa.sql"
+   },
+   {
+    "name": "solicitacoes_aprovacao_select",
+    "table": "solicitacoes_aprovacao",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "user_id = auth.uid() OR public.solicitacao_aprovacao_visivel(user_id, entidade_id, entidade_tipo, conta_pagar_id)",
+    "check": "",
+    "src": "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql"
+   },
+   {
+    "name": "solicitacoes_aprovacao_insert",
+    "table": "solicitacoes_aprovacao",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "user_id = auth.uid()",
+    "src": "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql"
+   },
+   {
+    "name": "solicitacoes_aprovacao_update",
+    "table": "solicitacoes_aprovacao",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "user_id = auth.uid() OR public.solicitacao_aprovacao_visivel(user_id, entidade_id, entidade_tipo, conta_pagar_id)",
+    "check": "(user_id = auth.uid() AND status <> 'aprovado' AND aprovado_por IS NULL) OR ( user_id <> auth.uid() AND public.solicitacao_aprovacao_visivel(user_id, entidade_id, entidade_tipo, conta_pagar_id) )",
+    "src": "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql"
+   },
+   {
+    "name": "solicitacoes_aprovacao_delete",
+    "table": "solicitacoes_aprovacao",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "user_id = auth.uid() AND status = 'pendente'",
+    "check": "",
+    "src": "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql"
    }
   ],
   "db_triggers": [
@@ -154884,23 +155002,16 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261130130000_retencao_5_anos_audit_logs_financeiro.sql",
+    "src": "supabase/migrations/20261130140000_liga_cleanup_log_tables_no_gate_35.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_start TIMESTAMPTZ := now(); v_result JSONB := '{}'::jsonb; v_count BIGINT; v_log_id UUID; BEGIN IF NOT pg_try_advisory_xact_lock(hashtext('cleanup_log_tables')) THEN RETURN jsonb_build_object('skipped', true, 'reason', 'lock_held'); END IF; INSERT INTO public.cron_job_logs (job_name, executed_at) VALUES ('daily-log-retention', v_start) RETURNING id INTO v_log_id; DELETE FROM public.audit_logs WHERE ( table_name IN ( 'contas_pagar', 'contas_receber', 'transacoes_bancarias', 'contas_bancarias', 'boletos', 'lancamentos_contabeis' ) AND created_at < now() - INTERVAL '5 years' ) OR ( (table_name IS NULL OR table_name NOT IN ( 'contas_pagar', 'contas_receber', 'transacoes_bancarias', 'co …",
+    "body": "DECLARE v_start timestamptz := now(); v_result jsonb := '{}'::jsonb; v_log_id uuid; v_count bigint; v_rec RECORD; v_deleted bigint; BEGIN IF NOT pg_try_advisory_xact_lock(hashtext('cleanup_log_tables')) THEN RETURN jsonb_build_object('skipped', true, 'reason', 'lock_held'); END IF; INSERT INTO public.cron_job_logs (job_name, executed_at) VALUES ('daily-log-retention', v_start) RETURNING id INTO v_log_id; DELETE FROM public.audit_logs WHERE ( table_name IN ( 'contas_pagar', 'contas_receber', 'transacoes_bancarias', 'contas_bancarias', 'boletos', 'lancamentos_contabeis' ) AND created_at < now() - INTERVAL '5 years' ) OR ( (table_name IS NULL OR table_name NOT IN ( 'contas_pagar', 'contas_receb …",
     "raises": [],
     "tables": [
      "audit_logs",
-     "auth_logs",
      "cron_job_logs",
-     "frontend_error_logs",
-     "frontend_performance_logs",
-     "query_telemetry",
-     "rate_limit_logs",
-     "runtime_error_logs",
-     "sso_login_attempts",
-     "v_log_id",
-     "webhooks_log"
+     "retencao_politicas",
+     "v_log_id"
     ]
    },
    "get_retencao_politicas_status": {
@@ -158335,14 +158446,15 @@
     "args": "p_solicitacao_id uuid",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql",
+    "src": "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "DECLARE v_uid uuid := auth.uid(); v_conta_pagar_id uuid; v_empresa_id uuid; v_fornecedor text; v_linhas integer; v_assinaturas integer; v_quorum integer; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'not_authenticated' USING ERRCODE = '42501'; END IF; SELECT s.conta_pagar_id, cp.empresa_id INTO v_conta_pagar_id, v_empresa_id FROM public.solicitacoes_aprovacao s LEFT JOIN public.contas_pagar cp ON cp.id = s.conta_pagar_id WHERE s.id = p_solicitacao_id AND s.status = 'pendente' FOR UPDATE OF s; IF NOT FOUND THEN RAISE EXCEPTION 'solicitacao_nao_pendente' USING ERRCODE = 'P0002'; END IF; IF v_conta_pagar_id IS NULL THEN RAISE EXCEPTION 'solicitacao_sem_conta_pagar' USING ERRCODE = '22023'; END I …",
+    "body": "DECLARE v_uid uuid := auth.uid(); v_conta_pagar_id uuid; v_empresa_id uuid; v_solicitante_id uuid; v_fornecedor text; v_linhas integer; v_assinaturas integer; v_quorum integer; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'not_authenticated' USING ERRCODE = '42501'; END IF; SELECT s.conta_pagar_id, cp.empresa_id, s.user_id INTO v_conta_pagar_id, v_empresa_id, v_solicitante_id FROM public.solicitacoes_aprovacao s LEFT JOIN public.contas_pagar cp ON cp.id = s.conta_pagar_id WHERE s.id = p_solicitacao_id AND s.status = 'pendente' FOR UPDATE OF s; IF NOT FOUND THEN RAISE EXCEPTION 'solicitacao_nao_pendente' USING ERRCODE = 'P0002'; END IF; IF v_conta_pagar_id IS NULL THEN RAISE EXCEPTION 'solicit …",
     "raises": [
      "not_authenticated",
      "solicitacao_nao_pendente",
      "solicitacao_sem_conta_pagar",
+     "autoaprovacao_nao_permitida",
      "conta_pagar_inacessivel",
      "solicitacao_inacessivel"
     ],
@@ -158846,6 +158958,31 @@
      "v_solicitacao_id",
      "v_uid"
     ]
+   },
+   "solicitacao_aprovacao_empresa_id": {
+    "args": "p_entidade_id uuid, p_entidade_tipo text, p_conta_pagar_id uuid",
+    "returns": "uuid",
+    "lang": "sql",
+    "src": "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "SELECT COALESCE( (SELECT cp.empresa_id FROM public.contas_pagar cp WHERE cp.id = COALESCE(p_entidade_id, p_conta_pagar_id)), (SELECT cr.empresa_id FROM public.contas_receber cr WHERE cr.id = COALESCE(p_entidade_id, p_conta_pagar_id)) );",
+    "raises": [],
+    "tables": [
+     "contas_pagar",
+     "contas_receber"
+    ]
+   },
+   "solicitacao_aprovacao_visivel": {
+    "args": "p_solicitante_id uuid, p_entidade_id uuid, p_entidade_tipo text, p_conta_pagar_id uuid",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT p_solicitante_id = auth.uid() OR ( has_role(auth.uid(), 'admin'::app_role) AND ( private.solicitacao_aprovacao_empresa_id(p_entidade_id, p_entidade_tipo, p_conta_pagar_id) IS NULL OR empresa_acessivel(private.solicitacao_aprovacao_empresa_id(p_entidade_id, p_entidade_tipo, p_conta_pagar_id)) ) ) OR ( has_role(auth.uid(), 'financeiro'::app_role) AND empresa_acessivel(private.solicitacao_aprovacao_empresa_id(p_entidade_id, p_entidade_tipo, p_conta_pagar_id)) )",
+    "raises": [],
+    "tables": []
    },
    "fn_valida_aprovacao_pedido_compra": {
     "args": "",
@@ -160041,31 +160178,6 @@
     "src": "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql"
    },
    {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "not_authenticated",
-    "src": "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "solicitacao_nao_pendente",
-    "src": "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "solicitacao_sem_conta_pagar",
-    "src": "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "conta_pagar_inacessivel",
-    "src": "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "solicitacao_inacessivel",
-    "src": "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql"
-   },
-   {
     "function": "validate_user_anomalia_preferences",
     "msg": "toast_duracao_segundos deve estar entre 3 e 30 segundos (recebido: %)",
     "src": "supabase/migrations/20261130040000_valida_preferencias_anomalia.sql"
@@ -160089,6 +160201,36 @@
     "function": "validate_saved_filter_subscription_rules",
     "msg": "severidades_criticas contém valor inválido: %",
     "src": "supabase/migrations/20261130041500_valida_saved_filter_subscription_rules.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "not_authenticated",
+    "src": "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "solicitacao_nao_pendente",
+    "src": "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "solicitacao_sem_conta_pagar",
+    "src": "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "autoaprovacao_nao_permitida",
+    "src": "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "conta_pagar_inacessivel",
+    "src": "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "solicitacao_inacessivel",
+    "src": "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql"
    },
    {
     "function": "fn_valida_aprovacao_pedido_compra",
@@ -164575,7 +164717,8 @@
    "has_role",
    "is_org_membro",
    "is_org_responsavel",
-   "profile_sensitive_fields_unchanged"
+   "profile_sensitive_fields_unchanged",
+   "solicitacao_aprovacao_visivel"
   ],
   "matrix": {
    "_rep": {
@@ -168336,18 +168479,18 @@
     "rls": "enabled",
     "SELECT": [
      "authenticated: solicitado_por = auth.uid() OR public.has_any_role(auth.uid(), ARRAY['admin'::public.app_role, 'financeiro'::public.app_role] …",
-     "authenticated: ((SELECT auth.uid()) = user_id)"
+     "authenticated: user_id = auth.uid() OR public.solicitacao_aprovacao_visivel(user_id, entidade_id, entidade_tipo, conta_pagar_id)"
     ],
     "INSERT": [
      "public: public.has_any_role(auth.uid(), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role])",
-     "authenticated: ((SELECT auth.uid()) = user_id)"
+     "authenticated: user_id = auth.uid()"
     ],
     "UPDATE": [
      "public: public.has_any_role(auth.uid(), ARRAY['admin'::app_role, 'financeiro'::app_role])",
-     "authenticated: ((SELECT auth.uid()) = user_id)"
+     "authenticated: user_id = auth.uid() OR public.solicitacao_aprovacao_visivel(user_id, entidade_id, entidade_tipo, conta_pagar_id)"
     ],
     "DELETE": [
-     "authenticated: ((SELECT auth.uid()) = user_id)"
+     "authenticated: user_id = auth.uid() AND status = 'pendente'"
     ]
    },
    "solicitacoes_lgpd": {
@@ -169361,6 +169504,7 @@
    "supabase/migrations/20261129040000_e168_webhook_nonce.sql",
    "supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql",
    "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql",
+   "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql",
    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
    "supabase/tests/sql/lint_function_repairs.test.sql",
    "supabase/tests/sql/rls_multi_empresa.sql",
@@ -169543,6 +169687,7 @@
    "silenciar_alerta_erro_frontend",
    "sincroniza_empresa_dos_anexos",
    "snapshot_table_bloat",
+   "solicitacao_aprovacao_visivel",
    "sync_regime_tributario_empresa",
    "toggle_cron_job",
    "trigger_bitrix24_sync",
@@ -177809,6 +177954,38 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.solicitacao_aprovacao_empresa_id",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "private.solicitacao_aprovacao_empresa_id",
+    "objkind": "function",
+    "roles": "postgres, service_role",
+    "src": "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "solicitacao_aprovacao_visivel",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "solicitacao_aprovacao_visivel",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql"
    }
   ],
   "guards": [
@@ -258697,6 +258874,15 @@
    "path": "supabase/migrations/20261130130000_retencao_5_anos_audit_logs_financeiro.sql",
    "lines": 126
   },
+  "supabase/migrations/20261130140000_liga_cleanup_log_tables_no_gate_35.sql": {
+   "path": "supabase/migrations/20261130140000_liga_cleanup_log_tables_no_gate_35.sql",
+   "lines": 142
+  },
+  "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql": {
+   "path": "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql",
+   "lines": 281,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261130160000_segregacao_aprovacao_pedidos_compra.sql": {
    "path": "supabase/migrations/20261130160000_segregacao_aprovacao_pedidos_compra.sql",
    "lines": 45
@@ -258832,10 +259018,22 @@
   }
  },
  "git": {
-  "sha": "6c23b7dd837fd34321839fc848c2c2f3660357d3",
+  "sha": "8fbb4460e40c9976ae9a8c2f344160b9ac61ff98",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "8fbb446",
+    "date": "2026-11-30",
+    "author": "adm01-debug",
+    "subject": "chore(db): versiona 2 migrations já aplicadas em produção (#635, #636) (#646)",
+    "files": [
+     "docs/SECURITY_DEFINER_ATTESTATION.md",
+     "scripts/security/test-privilege-baseline.sql",
+     "supabase/migrations/20261130140000_liga_cleanup_log_tables_no_gate_35.sql",
+     "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql"
+    ]
+   },
    {
     "sha": "6c23b7d",
     "date": "2026-12-01",
@@ -259182,36 +259380,15 @@
      "supabase/migrations/20261130030500_isola_bucket_comprovantes_financeiro.sql",
      "supabase/migrations/20261130031500_remove_cron_processar_regua_cobranca_duplicado.sql"
     ]
-   },
-   {
-    "sha": "4ba6c6a",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "fix: Benchmarking Setorial não deixa indicador fabricado distorcer o Score Geral (#614)",
-    "files": [
-     "scripts/integrity/baseline/expected-policies.json",
-     "scripts/integrity/baseline/schema-counts.json",
-     "src/components/analytics/BenchmarkingSetorial.tsx",
-     "src/components/compras/PedidoCompraDetailDialog.tsx",
-     "src/components/conciliacao/RegrasConciliacaoPanel.tsx",
-     "src/hooks/useOrganizacoes.ts",
-     "src/pages/Compras.tsx",
-     "src/pages/organizacoes/Organizacoes.tsx",
-     "supabase/migrations/20261130022800_update_pedidos_compra_rls.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/integrity/baseline/schema-counts.json",
-    6
+    5
    ],
    [
     "src/components/layout/Header.tsx",
-    4
-   ],
-   [
-    "scripts/integrity/baseline/expected-policies.json",
     4
    ],
    [
@@ -259225,6 +259402,18 @@
    [
     "src/components/layout/sidebar/SidebarNavGroups.tsx",
     3
+   ],
+   [
+    "scripts/integrity/baseline/expected-policies.json",
+    3
+   ],
+   [
+    "docs/SECURITY_DEFINER_ATTESTATION.md",
+    2
+   ],
+   [
+    "scripts/security/test-privilege-baseline.sql",
+    2
    ],
    [
     "src/components/motion/AnimatedNumber.tsx",
@@ -259271,15 +259460,7 @@
     2
    ],
    [
-    "src/components/compras/PedidoCompraDetailDialog.tsx",
-    2
-   ],
-   [
     "src/components/aprovacoes/ConfiguracaoAprovacaoCard.tsx",
-    2
-   ],
-   [
-    "src/hooks/useAprovacoes.ts",
     2
    ]
   ]

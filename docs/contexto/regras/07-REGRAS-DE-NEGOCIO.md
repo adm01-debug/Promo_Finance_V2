@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6c23b7dd83` · branch `main` · 2026-12-01 01:11 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8fbb4460e4` · branch `main` · 2026-12-01 01:26 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `solicitacoes_lgpd` | lgpd_owner_insert | INSERT | authenticated | permissive |  | `((user_id = ( SELECT auth.uid() AS uid)) AND ((empresa_id IS NULL) OR public.empresa_acessivel(empresa_id)))` |
 | `solicitacoes_lgpd` | lgpd_scoped_select | SELECT | authenticated | permissive | `((user_id = ( SELECT auth.uid() AS uid)) OR (public.has_role(( SELECT auth.uid() AS uid), 'admin'::public.app_role) AND (empresa_id IS NOT NULL) AND public.empresa_membro_ativo(empresa_id)))` |  |
 | `solicitacoes_lgpd` | lgpd_scoped_update | UPDATE | authenticated | permissive | `(public.has_role(( SELECT auth.uid() AS uid), 'admin'::public.app_role) AND (empresa_id IS NOT NULL) AND public.empresa_membro_ativo(empresa_id))` | `(public.has_role(( SELECT auth.uid() AS uid), 'admin'::public.app_role) AND (empresa_id IS NOT NULL) AND public.empresa_membro_ativo(empresa_id))` |
-| … +531 linhas — lista completa em `context.json` | | | | | | |
+| … +534 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -1091,16 +1091,17 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `resolve_integrity_alert` | access denied: admin role required | `supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql` |
 | `contas_pagar_alcada_aprovacao` | aprovado_por só pode ser gravado pela aprovação formal do pagamento | `supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql` |
 | `contas_pagar_alcada_aprovacao` | Pagamento acima da alçada exige aprovação | `supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql` |
-| `aprovar_solicitacao_pagamento` | not_authenticated | `supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql` |
-| `aprovar_solicitacao_pagamento` | solicitacao_nao_pendente | `supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql` |
-| `aprovar_solicitacao_pagamento` | solicitacao_sem_conta_pagar | `supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql` |
-| `aprovar_solicitacao_pagamento` | conta_pagar_inacessivel | `supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql` |
-| `aprovar_solicitacao_pagamento` | solicitacao_inacessivel | `supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql` |
 | `validate_user_anomalia_preferences` | toast_duracao_segundos deve estar entre 3 e 30 segundos (recebido: %) | `supabase/migrations/20261130040000_valida_preferencias_anomalia.sql` |
 | `validate_user_anomalia_preferences` | toast_severidades_ativas contém valor inválido: % | `supabase/migrations/20261130040000_valida_preferencias_anomalia.sql` |
 | `validate_saved_filter_subscription_rules` | rate_limit_max deve estar entre 1 e 100 (recebido: %) | `supabase/migrations/20261130041500_valida_saved_filter_subscription_rules.sql` |
 | `validate_saved_filter_subscription_rules` | rate_limit_window_min deve estar entre 1 e 1440 (recebido: %) | `supabase/migrations/20261130041500_valida_saved_filter_subscription_rules.sql` |
 | `validate_saved_filter_subscription_rules` | severidades_criticas contém valor inválido: % | `supabase/migrations/20261130041500_valida_saved_filter_subscription_rules.sql` |
+| `aprovar_solicitacao_pagamento` | not_authenticated | `supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql` |
+| `aprovar_solicitacao_pagamento` | solicitacao_nao_pendente | `supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql` |
+| `aprovar_solicitacao_pagamento` | solicitacao_sem_conta_pagar | `supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql` |
+| `aprovar_solicitacao_pagamento` | autoaprovacao_nao_permitida | `supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql` |
+| `aprovar_solicitacao_pagamento` | conta_pagar_inacessivel | `supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql` |
+| `aprovar_solicitacao_pagamento` | solicitacao_inacessivel | `supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql` |
 | `fn_valida_aprovacao_pedido_compra` | Quem solicitou o pedido não pode aprovar o próprio pedido (segregação de funções). | `supabase/migrations/20261130160000_segregacao_aprovacao_pedidos_compra.sql` |
 
 ## E. Estados, máquinas de estado e transições

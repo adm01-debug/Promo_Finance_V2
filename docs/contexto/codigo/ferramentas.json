@@ -4,7 +4,7 @@
  "stack": {
   "linguagens": [
    "TypeScript (2491)",
-   "SQL (1180)",
+   "SQL (1182)",
    "Markdown (233)",
    "JavaScript (77)",
    "Python (46)",
@@ -1211,7 +1211,7 @@
   {
    "arquivo": "docs/SECURITY_DEFINER_ATTESTATION.md",
    "titulo": "SECURITY DEFINER — Attestation & Justificativas",
-   "linhas": 216
+   "linhas": 217
   },
   {
    "arquivo": "docs/STAGING_MIGRATION.md",

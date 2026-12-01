@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1106,
+ "migrations": 1108,
  "seeds": [],
  "avisos": [
   "204 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -529,6 +529,7 @@
   "silenciar_alerta_erro_frontend",
   "sincronizar_conta_partida",
   "snapshot_table_bloat",
+  "solicitacao_aprovacao_visivel",
   "sync_integration_secret_identifier",
   "sync_regime_tributario_empresa",
   "tg_analises_credito_updated_at",
@@ -43720,14 +43721,32 @@
      "tipo": "permissive"
     },
     {
-     "nome": "Owner manage aprovacoes",
-     "comando": "all",
+     "nome": "Solicitações visíveis ao solicitante ou financeiro+",
+     "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
     },
     {
-     "nome": "Solicitações visíveis ao solicitante ou financeiro+",
+     "nome": "solicitacoes_aprovacao_delete",
+     "comando": "delete",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "solicitacoes_aprovacao_insert",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "solicitacoes_aprovacao_select",
      "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "solicitacoes_aprovacao_update",
+     "comando": "update",
      "para": "authenticated",
      "tipo": "permissive"
     }

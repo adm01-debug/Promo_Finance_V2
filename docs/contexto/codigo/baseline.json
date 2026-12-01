@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6c23b7dd837fd34321839fc848c2c2f3660357d3",
+  "commit": "8fbb4460e40c9976ae9a8c2f344160b9ac61ff98",
   "branch": "main",
-  "data_commit": "2026-11-30T22:11:07-03:00",
+  "data_commit": "2026-11-30T22:26:00-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "8fbb446",
+    "data": "2026-11-30",
+    "assunto": "chore(db): versiona 2 migrations já aplicadas em produção (#635, #636) (#646)"
+   },
    {
     "sha": "6c23b7d",
     "data": "2026-11-30",
@@ -126,14 +131,9 @@
     "sha": "6731a65",
     "data": "2026-11-30",
     "assunto": "fix: trigger de validação de regras de assinatura de filtro nunca existia em produção (#620)"
-   },
-   {
-    "sha": "2845b3f",
-    "data": "2026-11-30",
-    "assunto": "fix: trigger de validação de preferências de anomalia nunca existia em produção (#619)"
    }
   ],
-  "arquivos_mudados_7d": 565,
+  "arquivos_mudados_7d": 567,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4178,
+  "arquivos_total": 4180,
   "arquivos_codigo": 2612,
   "linhas_codigo": 470609,
   "rotas": 131,
@@ -326,7 +326,7 @@
   "hooks": 281,
   "edge_functions": 114,
   "tabelas": 321,
-  "migrations": 1106,
+  "migrations": 1108,
   "cron_jobs": 30,
   "testes": 567,
   "workflows": 20,

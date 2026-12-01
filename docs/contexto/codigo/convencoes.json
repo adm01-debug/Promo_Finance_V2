@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(db): versiona 2 migrations já aplicadas em produção (#635, #636) (#646)",
    "fix: preferência de reduzir movimento reativa (hook próprio com matchMedia)",
    "fix: contenção de Tab do ConfirmDialog só no diálogo do topo",
    "fix: CI do env.manifest + 4 achados da revisão automática da PR #645",
-   "fix: preferência \"reduzir movimento\" ignorada em 2 pontos (N-106, N-107)",
-   "fix: regra ESLint de env nunca disparava + horário do cron sem fuso"
+   "fix: preferência \"reduzir movimento\" ignorada em 2 pontos (N-106, N-107)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
