@@ -37,6 +37,7 @@
 | `has_permission` | `_user_id uuid, _permission_name text` | Idem `has_role`, mas para permissões granulares via `role_permissions`. | authenticated, service_role |
 | `get_user_roles` | `user_id uuid` | Retorna todos os roles do usuário; usada no bootstrap do frontend. | authenticated, service_role |
 | `get_user_permissions` | `user_id uuid` | Idem para permissões. | authenticated, service_role |
+| `solicitacao_aprovacao_visivel` | `p_solicitante_id uuid, p_entidade_id uuid, p_entidade_tipo text, p_conta_pagar_id uuid` | Predicado de RLS de `solicitacoes_aprovacao`: `RETURNS boolean`, reavalia `auth.uid()`/`has_role`/`empresa_acessivel` do chamador a cada chamada (nunca confia nos parâmetros recebidos para a decisão). DEFINER só para poder resolver o `empresa_id` da entidade via `private.solicitacao_aprovacao_empresa_id()` (não exposta, sem EXECUTE para anon/authenticated) contra `contas_pagar`/`contas_receber` de qualquer empresa. | authenticated, service_role |
 
 **Risco:** baixo. Funções são `STABLE`, `RETURNS boolean/TABLE`, sem escrita.
 Validam o `_user_id` recebido apenas para leitura.
