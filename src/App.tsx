@@ -9,6 +9,7 @@ import { AuthProvider } from '@/hooks/AuthProvider';
 import { KeyboardShortcutsProvider } from '@/components/layout/KeyboardShortcutsProvider';
 import { DataPrefetcher } from '@/components/providers/DataPrefetcher';
 import { NavigationTracker } from '@/components/providers/NavigationTracker';
+import { RouteAnnouncer } from '@/components/accessibility/RouteAnnouncer';
 import { ErrorBoundary } from '@/components/error/ErrorBoundary';
 import { PageLoading } from '@/components/ui/loading-skeleton';
 import { MotionConfig } from 'framer-motion';
@@ -61,6 +62,7 @@ function AppRoutes() {
     <KeyboardShortcutsProvider>
       <DataPrefetcher>
         <NavigationTracker />
+        <RouteAnnouncer />
         <CommandPalette />
         {/* No mobile, "top-right" cai sobre o MobileHeader fixo (BackButton
             inclusive) - desloca para o fim da tela, com offset acima da
