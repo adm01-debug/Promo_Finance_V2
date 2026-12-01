@@ -8,7 +8,7 @@
     },
     {
       "detalhe": [
-        "253737 linhas com mais de 7 dias"
+        "253753 linhas com mais de 7 dias"
       ],
       "tipo": "historico_cron_sem_limpeza"
     }
@@ -20,10 +20,10 @@
       "max_worker_processes": "6"
     },
     "historico": {
-      "bytes": 152518656,
-      "linhas": 266854,
+      "bytes": 152535040,
+      "linhas": 266871,
       "mais_antigo": "2026-08-23T12:00:00Z",
-      "mais_de_7_dias": 253737
+      "mais_de_7_dias": 253753
     },
     "horas_paradas_7d": [],
     "jobs": [
@@ -513,7 +513,7 @@
         ],
         "duracao_max_s_7d": 0,
         "execucoes_24h": 24,
-        "execucoes_7d": 149,
+        "execucoes_7d": 150,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "reprocessar-creditos-ibscbs",
@@ -1516,7 +1516,7 @@
   ],
   "fonte": "scripts/inventario/banco.sql + GET /functions + .from() em src/ e supabase/functions/ (scripts/inventario/gerar-banco.mjs)",
   "format_version": 1,
-  "medido_em": "2026-12-01T18:08:49Z",
+  "medido_em": "2026-12-01T18:20:20Z",
   "origem": {
     "tabelas_em_comum_com_types_ts": 273,
     "tabelas_em_types_ts": 273
@@ -1532,7 +1532,7 @@
     "postgres": "17.6",
     "tabelas_public": 273,
     "tabelas_sem_rls": 0,
-    "tamanho_bytes": 466889875,
+    "tamanho_bytes": 467037331,
     "triggers_public": 192,
     "views_public": 18
   },
@@ -2080,7 +2080,7 @@
     {
       "bytes": 950272,
       "citada_no_banco": false,
-      "linhas": 4087,
+      "linhas": 4092,
       "linhas_exatas": true,
       "nome": "auth_logs",
       "policies": 3,
@@ -2740,7 +2740,7 @@
     {
       "bytes": 1081344,
       "citada_no_banco": true,
-      "linhas": 1971,
+      "linhas": 1972,
       "linhas_exatas": true,
       "nome": "cron_job_logs",
       "policies": 1,
@@ -2843,7 +2843,7 @@
       }
     },
     {
-      "bytes": 99016704,
+      "bytes": 99106816,
       "citada_no_banco": true,
       "linhas": 291941,
       "linhas_exatas": false,
@@ -3475,7 +3475,7 @@
     {
       "bytes": 39182336,
       "citada_no_banco": false,
-      "linhas": 30840,
+      "linhas": 30999,
       "linhas_exatas": true,
       "nome": "frontend_performance_logs",
       "policies": 2,
@@ -3698,9 +3698,9 @@
       }
     },
     {
-      "bytes": 2260992,
+      "bytes": 2269184,
       "citada_no_banco": true,
-      "linhas": 2413,
+      "linhas": 2414,
       "linhas_exatas": true,
       "nome": "integrity_alerts",
       "policies": 2,
@@ -3790,7 +3790,7 @@
     {
       "bytes": 4636672,
       "citada_no_banco": true,
-      "linhas": 3505,
+      "linhas": 3508,
       "linhas_exatas": true,
       "nome": "login_attempts",
       "policies": 4,
@@ -4263,7 +4263,7 @@
       "rls_forcado": false,
       "triggers": 1,
       "uso_no_codigo": {
-        "edges": 0,
+        "edges": 1,
         "src": 0
       }
     },
@@ -4510,7 +4510,7 @@
     {
       "bytes": 13230080,
       "citada_no_banco": true,
-      "linhas": 7037,
+      "linhas": 7038,
       "linhas_exatas": true,
       "nome": "query_telemetry",
       "policies": 3,
@@ -4518,14 +4518,14 @@
       "rls_forcado": false,
       "triggers": 0,
       "uso_no_codigo": {
-        "edges": 3,
+        "edges": 2,
         "src": 2
       }
     },
     {
       "bytes": 1368064,
       "citada_no_banco": true,
-      "linhas": 4089,
+      "linhas": 4094,
       "linhas_exatas": true,
       "nome": "rate_limit_logs",
       "policies": 2,
