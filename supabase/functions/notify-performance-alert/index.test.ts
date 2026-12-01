@@ -205,20 +205,17 @@ Deno.test(
   }
 );
 
-Deno.test(
-  'notify-performance-alert: falha ao gravar a trilha não derruba a resposta',
-  async () => {
-    const { deps, calls } = makeDeps({
-      falharRegistro: true,
-      env: { RESEND_API_KEY: 'resend-key', ALERTS_EMAIL_TO: 'ops@empresa.com' },
-      readJsonResult: {
-        alert: { id: 'alert-9', severity: 'warning', source: 'pg', reason: 'ratio alto' },
-      },
-    });
-    const res = await createHandler(deps)(req());
-    const payload = await res.json();
-    assertEquals(res.status, 200);
-    assertEquals(payload.ok, true);
-    assertEquals(calls.telemetry, 1);
-  }
-);
+Deno.test('notify-performance-alert: falha ao gravar a trilha não derruba a resposta', async () => {
+  const { deps, calls } = makeDeps({
+    falharRegistro: true,
+    env: { RESEND_API_KEY: 'resend-key', ALERTS_EMAIL_TO: 'ops@empresa.com' },
+    readJsonResult: {
+      alert: { id: 'alert-9', severity: 'warning', source: 'pg', reason: 'ratio alto' },
+    },
+  });
+  const res = await createHandler(deps)(req());
+  const payload = await res.json();
+  assertEquals(res.status, 200);
+  assertEquals(payload.ok, true);
+  assertEquals(calls.telemetry, 1);
+});
