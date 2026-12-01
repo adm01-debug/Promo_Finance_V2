@@ -18,7 +18,7 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 001 | Inventário executável de `empresa_id` | 1 | não | aberta | — | — | — |
 | 002 | Piloto do predicado em `movimentacoes` | 1 | sim | aberta | — | — | — |
-| 003 | `clientes`: fechar insert sem empresa | 1 | sim | aberta | — | — | — |
+| 003 | `clientes`: fechar insert sem empresa | 1 | sim | em PR | `claude/fix-clientes-insert-exige-empresa-261201-1500` / PR a seguir | — | ver bloco `003` |
 | 004 | `clientes`: trocar as `tenant_*` | 1 | sim | aberta | — | — | — |
 | 005 | `clientes`: aposentar `owner_*` | 1 | sim | aberta | — | — | — |
 | 006 | `fornecedores`: backfill de `empresa_id` | 1 | sim | aberta | — | — | — |
@@ -356,6 +356,43 @@ Os 16 achados refutados pela verificação adversarial não entram nesta tabela:
 | `ACH-TST-03` | Média | Integracao Asaas (Pix, estorno, antecipacao, cobranca) nao tem um unico teste | 090–092 | não |
 | `ACH-TST-04` | Baixa | docs/TESTING.md descreve comandos, diretorio, arquivos e meta de cobertura que nao existem | — | — |
 | `ACH-TST-05` | Baixa | AGENTS.md declara meta de 2689 testes; a contagem real do repo e 2784 em 289 arquivos | 221 | não |
+
+### 003 · `clientes`: fechar a criação de cliente sem empresa
+
+DDL aplicado em produção por `supabase_db_query` dentro de um `DO` block (transação única, para não existir instante sem policy de INSERT), com o arquivo em `supabase/migrations/20261201150000_clientes_insert_exige_empresa.sql` (AGENTS §4). Versão registrada no ledger: `20261201150000`.
+
+**Antes** — as duas policies de INSERT aceitavam empresa nula:
+
+```
+clientes_tenant_insert  WITH CHECK ((empresa_id IS NULL) OR empresa_membro_ativo(empresa_id))
+clientes_owner_insert   WITH CHECK (((SELECT uid()) = user_id) AND ((empresa_id IS NULL) OR empresa_membro_ativo(empresa_id)))
+```
+
+**Prova do furo, executada** (DO block com `set_config('request.jwt.claims')` do usuário de papel `visualizador`, revertido por `RAISE EXCEPTION` — nenhuma linha gravada):
+
+```
+uid_visto=f7a409e0-2d69-439b-99ce-755c6c976a4b
+empresa_acessivel(NULL)=false
+empresa_acessivel(empresa_do_usuario)=true
+empresa_membro_ativo(NULL)=false
+has_any_role(visualizador,[admin,financeiro,operacional])=false
+predicado_tenant_insert_hoje(empresa_nula)=true      <-- o furo
+```
+
+**Depois** — `SELECT policyname, cmd, with_check FROM pg_policies WHERE tablename='clientes' AND cmd='INSERT'`:
+
+```
+clientes_owner_insert   ((( SELECT uid() AS uid) = user_id) AND empresa_acessivel(empresa_id))
+clientes_tenant_insert  empresa_acessivel(empresa_id)
+```
+
+Com `empresa_acessivel(NULL) = false` (medido), nenhum dos dois caminhos aceita mais cliente sem empresa. Escapes `empresa_id IS NULL` restantes na tabela: **4** — são as policies de SELECT/UPDATE/DELETE, que são a etapa 004.
+
+**Divergência do plano** (regra 2 do executor): a etapa 003 afirma que `clientes_owner_insert` "não abre o caminho para empresa nula". Abre — o `with_check` dela tinha o mesmo `(empresa_id IS NULL) OR ...`. Como a própria etapa exige provar que a inserção *com autoria* também passa a ser recusada, as duas policies de INSERT entraram nesta etapa.
+
+**Não executado**: o INSERT de verdade como `authenticated`. O `exec_sql` do MCP é `SECURITY DEFINER` e recusa `SET LOCAL ROLE` (`42501: cannot set parameter "role" within security-definer function`), então não há como impersonar o papel por esse caminho. A prova acima é a avaliação dos predicados com as claims do usuário — é o que o motor de RLS avalia —, não o INSERT barrado pelo motor.
+
+**Dependência declarada e não cumprida**: a etapa 003 depende da 002 (piloto do predicado em `movimentacoes`), que não foi executada — `movimentacoes` está fora do que o dono pediu. O propósito da 002 (provar o predicado antes de adotá-lo) foi cumprido por medição direta: corpo de `empresa_acessivel` lido em `pg_proc` (começa com `_empresa_id IS NOT NULL AND EXISTS (...)`), `empresa_acessivel(NULL)=false` e `empresa_acessivel(empresa)=true` para membro ativo. `empresa_membro_ativo` tem **corpo idêntico** (achado ACH-RLS-06 confirmado).
 
 ## Desvios
 
