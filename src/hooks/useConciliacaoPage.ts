@@ -26,7 +26,7 @@ import {
 import { useConciliacaoIgnorarActions } from './useConciliacaoIgnorarActions';
 
 export function useConciliacaoPage() {
-  const { currentBankAccountId } = useGlobalFinancialFilter();
+  const { currentBankAccountId, currentEmpresaId } = useGlobalFinancialFilter();
   const [mainTab, setMainTab] = useState('conciliacao');
   const [statusTab, setStatusTab] = useState('pendentes');
   const [selectedBanco, setSelectedBanco] = useContaBancariaSelecionada(currentBankAccountId);
@@ -46,7 +46,7 @@ export function useConciliacaoPage() {
   const { transacoes, setTransacoes, ...query } = useTransacoesBancariasSelecionadas(selectedBanco);
   const [extratoImportado, setExtratoImportado] = useState<ExtratoOFX | null>(null);
   const [transacoesImportadas, setTransacoesImportadas] = useState<TransacaoOFX[]>([]);
-  const [filters, setFilters] = useFiltrosConciliacaoPersistidos();
+  const [filters, setFilters] = useFiltrosConciliacaoPersistidos(currentEmpresaId);
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [showReportDialog, setShowReportDialog] = useState(false);
   const [importReport, setImportReport] = useState<ImportReport | null>(null);
@@ -147,16 +147,14 @@ export function useConciliacaoPage() {
         }
       }
 
-      const novasTransacoes = extrato.transacoes.map(
-        (t: TransacaoOFX): TransacaoExtrato => ({
-          id: t.id,
-          data: t.data,
-          descricao: t.descricao,
-          valor: t.valor,
-          tipo: t.tipo,
-          conciliada: false,
-        })
-      );
+      const novasTransacoes = extrato.transacoes.map((t: TransacaoOFX): TransacaoExtrato => ({
+        id: t.id,
+        data: t.data,
+        descricao: t.descricao,
+        valor: t.valor,
+        tipo: t.tipo,
+        conciliada: false,
+      }));
 
       // `totalSalvas` só pode afirmar o que a persistência confirmou: antes
       // partia do total do arquivo, então gravação que falhava (ou importação

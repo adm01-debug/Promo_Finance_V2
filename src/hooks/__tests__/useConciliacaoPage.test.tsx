@@ -163,7 +163,7 @@ describe('useConciliacaoPage — persistência de filtros', () => {
     act(() => result.current.setFilters({ ...stored, valorMin: '42' }));
     await waitFor(() =>
       expect(window.localStorage.setItem).toHaveBeenCalledWith(
-        'conciliacao_filters',
+        'conciliacao_filters:todas',
         expect.stringContaining('"valorMin":"42"')
       )
     );
