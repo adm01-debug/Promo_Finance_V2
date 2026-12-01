@@ -5,6 +5,7 @@ import reactRefresh from "eslint-plugin-react-refresh";
 import tseslint from "typescript-eslint";
 import noFloatingSupabaseWrite from "./eslint-rules/no-floating-supabase-write.js";
 import noLiteralQueryKey from "./eslint-rules/no-literal-query-key.js";
+import noUnescapedPostgrestOr from "./eslint-rules/no-unescaped-postgrest-or.js";
 
 export default tseslint.config(
   {
@@ -38,6 +39,7 @@ export default tseslint.config(
         rules: {
           "no-floating-supabase-write": noFloatingSupabaseWrite,
           "no-literal-query-key": noLiteralQueryKey,
+          "no-unescaped-postgrest-or": noUnescapedPostgrestOr,
         },
       },
     },
@@ -56,6 +58,12 @@ export default tseslint.config(
       // `--report-unused-disable-directives`, um disable que sobra depois da
       // correção reprova o lint — a lista se esvazia sozinha.
       "local/no-floating-supabase-write": "error",
+
+      // ─── Filtros `.or()` do PostgREST (E-053) ──────────────────────────────────────────────────────────────────────────────
+      // Interpolação crua em `.or()` deixa `,` `.` `(` `)` do valor virarem
+      // gramática do filtro. Use valorPostgrest/padraoIlikeContem
+      // (src/lib/postgrest-filtros.ts).
+      "local/no-unescaped-postgrest-or": "error",
 
       // ─── Fonte única de configuração ───────────────────────────────────────────────────────────────────────────────────────
       // Nenhum arquivo pode ler `import.meta.env.VITE_*` diretamente.

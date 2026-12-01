@@ -12,6 +12,7 @@ import type {
   RejeicaoAuditavel,
   SeveridadeRejeicao,
 } from '@/lib/tributario/catalogos/rejeicoes-auditoria';
+import { padraoIlikeContem } from '@/lib/postgrest-filtros';
 
 export interface RejeicaoAuditoriaRegistro {
   id: string;
@@ -57,7 +58,7 @@ export function useOverlayRejeicoesAuditoria(filtros: FiltrosAuditoriaOverlay = 
       if (situacao === 'abertas') query = query.is('resolvido_em', null);
       if (situacao === 'resolvidas') query = query.not('resolvido_em', 'is', null);
       if (busca.trim()) {
-        const termo = `%${busca.trim()}%`;
+        const termo = padraoIlikeContem(busca.trim());
         query = query.or(
           `identificador.ilike.${termo},descricao.ilike.${termo},motivo.ilike.${termo},campo.ilike.${termo}`
         );

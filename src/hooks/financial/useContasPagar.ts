@@ -11,6 +11,7 @@ import { ConflitoVersaoError, updateComLockOtimista } from '@/lib/optimistic-loc
 import { sel, type StatusPagamento } from './types';
 import type { ContasPagarPainelRow } from './views.types';
 import { parseContasPagarRows } from './views.schemas';
+import { padraoIlikeContem } from '@/lib/postgrest-filtros';
 
 /** Tamanho de cada página lida da view. */
 const PAGINA_CONTAS_PAGAR = 1000;
@@ -138,7 +139,8 @@ export function useContasPagarPaginated(params: PaginatedContasPagarParams) {
         .range(from, to);
 
       if (search) {
-        const searchFilter = `fornecedor_nome.ilike.%${search}%,descricao.ilike.%${search}%`;
+        const termo = padraoIlikeContem(search);
+        const searchFilter = `fornecedor_nome.ilike.${termo},descricao.ilike.${termo}`;
         countQuery = countQuery.or(searchFilter);
         dataQuery = dataQuery.or(searchFilter);
       }

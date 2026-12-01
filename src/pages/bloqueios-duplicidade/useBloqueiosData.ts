@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import type { BloqueiosFilters } from './types';
+import { padraoIlikeContem } from '@/lib/postgrest-filtros';
 
 export function useBloqueiosData(filters: BloqueiosFilters) {
   const bloqueiosQuery = useQuery({
@@ -23,7 +24,7 @@ export function useBloqueiosData(filters: BloqueiosFilters) {
         query = query.ilike('dados_tentativa->>mes_vencimento', `%${filters.competencia}%`);
       if (filters.fornecedor) {
         query = query.or(
-          `dados_tentativa->>fornecedor_nome.ilike.%${filters.fornecedor}%,dados_tentativa->>cnpj_fornecedor.ilike.%${filters.fornecedor}%`
+          `dados_tentativa->>fornecedor_nome.ilike.${padraoIlikeContem(filters.fornecedor)},dados_tentativa->>cnpj_fornecedor.ilike.${padraoIlikeContem(filters.fornecedor)}`
         );
       }
       if (filters.documento)

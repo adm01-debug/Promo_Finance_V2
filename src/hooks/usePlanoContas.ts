@@ -1,6 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
+import { valorPostgrest } from '@/lib/postgrest-filtros';
 
 export interface PlanoContaRow {
   id: string;
@@ -21,7 +22,7 @@ export function usePlanoContas(empresaId?: string) {
     queryKey: ['plano-contas', empresaId || 'all'],
     queryFn: async () => {
       let q = supabase.from('plano_contas').select('*').order('codigo');
-      if (empresaId) q = q.or(`empresa_id.eq.${empresaId},empresa_id.is.null`);
+      if (empresaId) q = q.or(`empresa_id.eq.${valorPostgrest(empresaId)},empresa_id.is.null`);
       const { data, error } = await q;
       if (error) throw error;
       return (data || []) as PlanoContaRow[];

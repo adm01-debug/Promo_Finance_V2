@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { manterPaginaAnterior } from '@/lib/queryClient';
 import { supabase } from '@/integrations/supabase/client';
+import { padraoIlikeContem } from '@/lib/postgrest-filtros';
 
 export type TrilhaTipo = 'financeira' | 'tributaria' | 'sistema' | 'conformidade';
 
@@ -66,12 +67,19 @@ function aplicarFiltros(q: QueryBuilder, tipo: TrilhaTipo, f: TrilhaFiltros): Qu
     q = q.eq(cfg.userCol, f.usuario);
   }
   if (f.busca) {
-    if (tipo === 'financeira') q = q.or(`tabela.ilike.%${f.busca}%,acao.ilike.%${f.busca}%`);
+    // Texto livre vai escapado (E-053): `,` `.` `(` `)` digitados pelo usuário
+    // eram lidos como gramática do `.or()` e quebravam ou alteravam o filtro.
+    if (tipo === 'financeira')
+      q = q.or(
+        `tabela.ilike.${padraoIlikeContem(f.busca)},acao.ilike.${padraoIlikeContem(f.busca)}`
+      );
     else if (tipo === 'tributaria')
-      q = q.or(`entidade_tipo.ilike.%${f.busca}%,user_email.ilike.%${f.busca}%`);
+      q = q.or(
+        `entidade_tipo.ilike.${padraoIlikeContem(f.busca)},user_email.ilike.${padraoIlikeContem(f.busca)}`
+      );
     else if (tipo === 'sistema')
       q = q.or(
-        `details.ilike.%${f.busca}%,user_email.ilike.%${f.busca}%,table_name.ilike.%${f.busca}%`
+        `details.ilike.${padraoIlikeContem(f.busca)},user_email.ilike.${padraoIlikeContem(f.busca)},table_name.ilike.${padraoIlikeContem(f.busca)}`
       );
   }
   return q;

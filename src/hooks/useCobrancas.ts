@@ -5,6 +5,7 @@ import { differenceInDays, parseISO, subDays } from 'date-fns';
 import { useAuth } from '@/hooks/useAuth';
 import { valorRecebidoEfetivo } from '@/lib/financeiro/valor-recebido-efetivo';
 import { exigirEmpresa } from '@/lib/escopoEmpresa';
+import { valorPostgrest } from '@/lib/postgrest-filtros';
 
 export interface ContaVencida {
   id: string;
@@ -73,7 +74,7 @@ export function useContasVencidas() {
           clientes:cliente_id (score)
         `
         )
-        .or(`status.eq.vencido,and(status.eq.pendente,data_vencimento.lt.${hoje})`);
+        .or(`status.eq.vencido,and(status.eq.pendente,data_vencimento.lt.${valorPostgrest(hoje)})`);
 
       query = query.eq('empresa_id', empresaId);
 
@@ -111,7 +112,7 @@ export function useCobrancaKPIs() {
       let vencidasQuery = supabase
         .from('contas_receber')
         .select('id, valor, valor_recebido')
-        .or(`status.eq.vencido,and(status.eq.pendente,data_vencimento.lt.${hoje})`);
+        .or(`status.eq.vencido,and(status.eq.pendente,data_vencimento.lt.${valorPostgrest(hoje)})`);
 
       vencidasQuery = vencidasQuery.eq('empresa_id', empresaId);
 
@@ -177,7 +178,7 @@ export function useAgingData() {
       let query = supabase
         .from('contas_receber')
         .select('id, valor, valor_recebido, data_vencimento')
-        .or(`status.eq.vencido,and(status.eq.pendente,data_vencimento.lt.${hoje})`);
+        .or(`status.eq.vencido,and(status.eq.pendente,data_vencimento.lt.${valorPostgrest(hoje)})`);
 
       query = query.eq('empresa_id', empresaId);
 
@@ -231,7 +232,7 @@ export function useTopDevedores(limit: number = 10) {
           clientes:cliente_id (score)
         `
         )
-        .or(`status.eq.vencido,and(status.eq.pendente,data_vencimento.lt.${hoje})`);
+        .or(`status.eq.vencido,and(status.eq.pendente,data_vencimento.lt.${valorPostgrest(hoje)})`);
 
       query = query.eq('empresa_id', empresaId);
 
@@ -281,7 +282,7 @@ export function useEtapasCobranca() {
       let query = supabase
         .from('contas_receber')
         .select('id, valor, valor_recebido, etapa_cobranca')
-        .or(`status.eq.vencido,and(status.eq.pendente,data_vencimento.lt.${hoje})`);
+        .or(`status.eq.vencido,and(status.eq.pendente,data_vencimento.lt.${valorPostgrest(hoje)})`);
 
       query = query.eq('empresa_id', empresaId);
 

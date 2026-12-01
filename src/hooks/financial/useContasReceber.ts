@@ -7,6 +7,7 @@ import { logger } from '@/lib/logger';
 import type { StatusPagamento } from './types';
 import type { ContasReceberPainelRow } from './views.types';
 import { parseContasReceberRows } from './views.schemas';
+import { padraoIlikeContem } from '@/lib/postgrest-filtros';
 
 /** Tamanho de cada página lida da view. */
 const PAGINA_CONTAS_RECEBER = 1000;
@@ -139,7 +140,8 @@ export function useContasReceberPaginated(params: PaginatedContasReceberParams) 
         .range(from, to);
 
       if (search) {
-        const searchFilter = `cliente_nome.ilike.%${search}%,descricao.ilike.%${search}%`;
+        const termo = padraoIlikeContem(search);
+        const searchFilter = `cliente_nome.ilike.${termo},descricao.ilike.${termo}`;
         countQuery = countQuery.or(searchFilter);
         dataQuery = dataQuery.or(searchFilter);
       }
