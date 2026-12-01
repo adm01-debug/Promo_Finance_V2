@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c42e23e25625d0f045eff95fabe84b206ded09e6",
+  "commit": "e3b68b5bb28fbb487a17e04ab2fd0dadf0c417da",
   "branch": "main",
-  "data_commit": "2026-12-01T13:05:22Z",
+  "data_commit": "2026-12-01T13:04:10-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "e3b68b5",
+    "data": "2026-12-01",
+    "assunto": "fix: fecha autoaprovação em solicitacoes_aprovacao (#636)"
+   },
    {
     "sha": "c42e23e",
     "data": "2026-12-01",
@@ -126,14 +131,9 @@
     "sha": "5ca7980",
     "data": "2026-12-01",
     "assunto": "feat: registro de contratos das 114 Edge Functions (E-163)"
-   },
-   {
-    "sha": "60d89bb",
-    "data": "2026-12-01",
-    "assunto": "feat: schema.ts por função com RequestSchema, catraca de z.object inline e fuzz de todos (E-162)"
    }
   ],
-  "arquivos_mudados_7d": 772,
+  "arquivos_mudados_7d": 770,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/pages/tributario",
-    "mudancas": 135
+    "mudancas": 132
    },
    {
     "pasta": "src/components/ui",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "scripts/integrity/baseline",
-    "mudancas": 39
+    "mudancas": 41
    },
    {
     "pasta": "src/components/conciliacao",
@@ -207,11 +207,11 @@
    },
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
-    "mudancas": 17
+    "mudancas": 18
    },
    {
     "arquivo": "scripts/integrity/baseline/expected-policies.json",
-    "mudancas": 13
+    "mudancas": 14
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",

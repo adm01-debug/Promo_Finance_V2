@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "c42e23e25625d0f045eff95fabe84b206ded09e6",
+  "sha": "e3b68b5bb28fbb487a17e04ab2fd0dadf0c417da",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-01 13:23 UTC",
+  "generated_at": "2026-12-01 16:23 UTC",
   "files_total": 4331,
   "code_files": 3853,
   "code_lines": 553191
@@ -261499,10 +261499,20 @@
   }
  },
  "git": {
-  "sha": "c42e23e25625d0f045eff95fabe84b206ded09e6",
+  "sha": "e3b68b5bb28fbb487a17e04ab2fd0dadf0c417da",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "e3b68b5",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "fix: fecha autoaprovação em solicitacoes_aprovacao (#636)",
+    "files": [
+     "scripts/integrity/baseline/expected-policies.json",
+     "scripts/integrity/baseline/schema-counts.json"
+    ]
+   },
    {
     "sha": "c42e23e",
     "date": "2026-12-01",
@@ -261925,17 +261935,6 @@
     "files": [
      "docs/api/ERROS.md",
      "supabase/functions/_shared/contract-coverage_test.ts"
-    ]
-   },
-   {
-    "sha": "a8bae05",
-    "date": "2026-12-01",
-    "author": "Claude",
-    "subject": "fix: front lê message do envelope canônico no cnpja-lookup e no Expert (E-157)",
-    "files": [
-     "src/hooks/__tests__/useCnpjaLookup.erro.test.tsx",
-     "src/hooks/useCnpjaLookup.ts",
-     "src/pages/Expert.tsx"
     ]
    }
   ],

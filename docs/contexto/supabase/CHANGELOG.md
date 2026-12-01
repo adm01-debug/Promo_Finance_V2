@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-01 16:24 UTC
+
+- **config: storage_config** alterado (1): `storage_config`
+
 ## 2026-12-01 15:21 UTC
 
 - **colunas** adicionado (2): `public.performance_alerts.notified_at`, `public.performance_alerts.notified_channels`

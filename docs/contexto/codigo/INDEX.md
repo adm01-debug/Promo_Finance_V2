@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c42e23e25625d0f045eff95fabe84b206ded09e6` (2026-12-01T13:05:22Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e3b68b5bb28fbb487a17e04ab2fd0dadf0c417da` (2026-12-01T13:04:10-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -479,8 +479,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Hotspots (arquivos mais alterados, 90 dias)
 - package.json (21)
 - bun.lock (20)
-- scripts/integrity/baseline/schema-counts.json (17)
-- scripts/integrity/baseline/expected-policies.json (13)
+- scripts/integrity/baseline/schema-counts.json (18)
+- scripts/integrity/baseline/expected-policies.json (14)
 - src/integrations/supabase/types.ts (10)
 - supabase/functions/_shared/contract-coverage_test.ts (10)
 - docs/receitafederal/PLANO_100_ETAPAS_RT_RFB.md (9)
@@ -652,6 +652,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-01 `e3b68b5` fix: fecha autoaprovação em solicitacoes_aprovacao (#636)
 - 2026-12-01 `c42e23e` docs(qa): Add comprehensive QA audit report with 128 scenarios (#654)
 - 2026-12-01 `5c02b7a` fix: health não declara 'outage' quando só ASAAS/Bling estão degradados (#652)
 - 2026-12-01 `def3456` fix: env.manifest reconhece deps.env() e registra as 2 vars novas dos webhooks
@@ -666,7 +667,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-01 `ff6ee4e` feat: E-170 bitrix24-webhook aceita application/x-www-form-urlencoded
 - 2026-12-01 `2b02bc0` fix: E-171 webhooks seguem auth -> rate limit -> parse -> validate
 - 2026-12-01 `8315329` fix: E-168 anti-replay assina timestamp+nonce, cobre token e falha fechado
-- 2026-12-01 `dfb376d` fix: E-169 schemas de webhook toleram chaves extras e as registram
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

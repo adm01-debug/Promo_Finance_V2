@@ -18,7 +18,7 @@ Policies de `storage.objects`/`storage.buckets` em `policies.md`. Contagens em `
   "capabilities": {
     "iceberg_catalog": true,
     "list_v2": true,
-    "object_versioning": false
+    "object_versioning": true
   },
   "external": {
     "upstreamTarget": "main"
