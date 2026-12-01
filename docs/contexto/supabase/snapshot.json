@@ -274,7 +274,11 @@
       "webauthn_rp_id": null,
       "webauthn_rp_origins": null
     },
-    "backups_config": null,
+    "backups_config": {
+      "pitr_enabled": false,
+      "region": "us-east-1",
+      "walg_enabled": true
+    },
     "branches": [
       {
         "git_branch": "claude/fix-supabase-preview-cron-260928-1235",
@@ -1798,10 +1802,7 @@
     },
     "url": "https://bwwbeyolnnzppeuhgkcd.supabase.co"
   },
-  "carried": [
-    "api.ssl_enforcement",
-    "api.branches"
-  ],
+  "carried": [],
   "db": {
     "columns": [
       {
@@ -117210,27 +117211,6 @@
     ],
     "webhooks": []
   },
-  "errors": [
-    {
-      "error": "HTTP 502 em /projects/bwwbeyolnnzppeuhgkcd/ssl-enforcement",
-      "section": "api.ssl_enforcement"
-    },
-    {
-      "error": "HTTP 502 em /projects/bwwbeyolnnzppeuhgkcd/custom-hostname",
-      "section": "api.custom_hostname"
-    },
-    {
-      "error": "HTTP 502 em /projects/bwwbeyolnnzppeuhgkcd/branches",
-      "section": "api.branches"
-    },
-    {
-      "error": "HTTP 502 em /projects/bwwbeyolnnzppeuhgkcd/database/backups",
-      "section": "api.backups"
-    },
-    {
-      "error": "HTTP 502 em /projects/bwwbeyolnnzppeuhgkcd/health?services=auth,db,pooler,realtime,rest,storage",
-      "section": "api.health"
-    }
-  ],
+  "errors": [],
   "format_version": 2
 }
