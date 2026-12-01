@@ -1,5 +1,5 @@
 import { useLocation } from 'react-router-dom';
-import { useReducedMotion } from 'framer-motion';
+import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import { useMemo } from 'react';
 import { REDUCED_MOTION_PRESET, resolvePreset } from './presets';
 import { resolveRouteEffect } from './routeTransitions';
@@ -14,7 +14,7 @@ import type { ResolvedPreset, TransitionConfig } from './types';
 export function useTransition(override?: TransitionConfig): ResolvedPreset {
   const location = useLocation();
   const defaults = useTransitionDefaults();
-  const prefersReduced = useReducedMotion();
+  const prefersReduced = usePrefersReducedMotion();
 
   return useMemo<ResolvedPreset>(() => {
     if (prefersReduced) return REDUCED_MOTION_PRESET;
