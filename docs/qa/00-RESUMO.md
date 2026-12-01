@@ -42,11 +42,24 @@ Nesta auditoria nada foi corrigido — só lido, consultado e medido. O que foi 
 | **Baixa** | **31** | acabamento e higiene |
 | **Total de achados** | **108** | 12 do primeiro lote (reverificados) + 96 das dez camadas |
 | Levantados e **derrubados** pela verificação | **16** | um verificador cético leu o código e provou que não se sustentavam |
-| Já **corrigidos** por outros agentes desde a varredura | **8** | remedidos em 2026-12-01; não geram etapa |
+| Já **corrigidos** por outros agentes desde a varredura | **8** na reverificação de 2026-12-01, mais 4 achados inteiros e 15 pedaços de achado que os redatores das etapas encontraram resolvidos | não geram etapa; cada um com a evidência da correção em "Backlog e itens sem etapa" de `04-PLANO.md` |
 
 Como ler: **Crítica** = perda ou vazamento de dado, falha de segurança, fluxo principal quebrado · **Alta** = função importante falha ou dá resultado errado · **Média** = funciona com defeito ou fragilidade · **Baixa** = acabamento e higiene.
 
 Um problema que aparece em dez arquivos conta como **um** achado com dez locais, não dez achados.
+
+## O plano de correção
+
+| | |
+|---|---|
+| Etapas escritas | **221** (`001`–`221`), cada uma com evidência, caminho de correção e verificação executável |
+| Etapas que exigem seu aval antes do merge | **127** (mexem em banco de produção, CI, segredos, infraestrutura, dado ou custo) |
+| Etapas que o agente executa e mergeia sozinho | **94** |
+| Achados com pelo menos uma etapa | **100 de 108** |
+
+As 8 restantes não geram etapa: 4 foram corrigidas por outros agentes entre a varredura e hoje e 4 já estão nos dois planos de front-end/UX que o repositório já tinha. Os motivos, com evidência, estão em "Backlog e itens sem etapa" no fim de `04-PLANO.md`.
+
+**O pedido era 300 etapas; saíram 221.** As 79 que faltam não foram escritas porque não há achado que as sustente — inventá-las faria o agente executor gastar PR em problema inexistente. A ordem é por onda: 57 etapas de segurança e risco de perda de dado primeiro, depois 16 de fluxo quebrado, 38 de integridade de dado, 13 de funcionalidade pela metade, 19 de robustez, 12 de performance, 13 de experiência de uso e 18 de higiene (as 35 primeiras etapas se distribuem nas mesmas ondas).
 
 ## O que não foi coberto, e por quê
 
@@ -66,5 +79,5 @@ Isto é o limite honesto desta auditoria:
 | `01-INVENTARIO.md` | Mapa do sistema e o registro de o que foi e o que não foi revisado |
 | `02-CENARIOS.md` | Os 128 cenários simulados, com esperado × encontrado |
 | `03-ACHADOS.md` | Todos os achados, com evidência e agrupados por causa raiz |
-| `04-PLANO.md` | As etapas de correção, em ordem, para o agente que vai executar |
+| `04-PLANO.md` | As 221 etapas de correção, em ordem, mais o backlog do que ficou fora |
 | `05-PROGRESSO.md` | A lista que o executor vai marcando conforme entrega |
