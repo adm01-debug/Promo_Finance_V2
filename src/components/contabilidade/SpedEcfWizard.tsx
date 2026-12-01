@@ -118,6 +118,8 @@ export function SpedEcfWizard({ open, onOpenChange, empresaId, anoCalendario }: 
               motivoBloqueio={motivoBloqueio}
               onBack={() => setStep(1)}
               onGerar={handleGerar}
+              rascunhoTs={state.rascunhoTs}
+              onComecarDoZero={state.comecarDoZero}
             />
           )}
 
