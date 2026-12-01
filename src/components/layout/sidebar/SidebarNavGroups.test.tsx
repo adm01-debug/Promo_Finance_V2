@@ -103,7 +103,8 @@ describe('rótulos do menu × ROUTE_META (N-082)', () => {
     renderEm('/bi');
     expect(screen.getByRole('link', { name: 'BI Analytics' })).toHaveAttribute('href', '/bi');
     expect(screen.queryByText('BI Gestão Estratégica')).not.toBeInTheDocument();
-  });
+    // Renderiza a sidebar inteira duas vezes: sob coverage em máquina carregada passa de 10 s.
+  }, 30_000);
 });
 
 /**
