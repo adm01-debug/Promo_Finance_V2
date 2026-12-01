@@ -123,7 +123,7 @@ Deno.serve(
         });
       const anonKey = Deno.env.get('SUPABASE_ANON_KEY');
       const authHeader = req.headers.get('Authorization');
-      if (!anonKey || !authHeader) return json({ error: 'Unauthorized' }, 401);
+      if (!anonKey || !authHeader) return problem(req, 'UNAUTHORIZED', 'Unauthorized');
       if (!ip) return json({ recorded: false, ip: null });
       const clienteDoUsuario = createClient(url, anonKey, {
         global: { headers: { Authorization: authHeader } },
