@@ -4,6 +4,7 @@ import { cn } from '@/lib/utils';
 import { ReactNode } from 'react';
 import { EmpresaScopeBar } from '@/components/empresa/EmpresaScopeBar';
 import { LazyVisualValidator } from '@/components/ui/visual-validator-lazy';
+import { BackButton } from '@/components/navigation/BackButton';
 
 interface PageHeaderProps {
   title: string;
@@ -18,6 +19,12 @@ interface PageHeaderProps {
   className?: string;
   showEmpresaSwitcher?: boolean;
   showUxValidator?: boolean;
+  /**
+   * Voltar no canto superior esquerdo do título. Só para telas fora do
+   * MainLayout: dentro do shell o Voltar já está nos breadcrumbs e no
+   * MobileHeader, e ligar aqui duplicaria o botão.
+   */
+  showBack?: boolean;
 }
 
 export const PageHeader = ({
@@ -33,6 +40,7 @@ export const PageHeader = ({
   className,
   showEmpresaSwitcher = false,
   showUxValidator = false,
+  showBack = false,
 }: PageHeaderProps) => {
   return (
     <motion.div
@@ -52,6 +60,7 @@ export const PageHeader = ({
           </div>
         )}
         <div className="flex items-center gap-3">
+          {showBack && <BackButton placement="page" />}
           {Icon && (
             <div className="inline-flex items-center justify-center h-12 w-12 rounded-2xl bg-primary/10 border border-primary/20 text-primary shrink-0">
               <Icon className="h-6 w-6" aria-hidden="true" />
