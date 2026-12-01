@@ -1,77 +1,88 @@
-import { assertEquals } from 'https://deno.land/x/std@0.208.0/assert/mod.ts';
-import { handler } from './index.ts';
+import { assertEquals } from 'https://deno.land/std@0.224.0/assert/mod.ts';
+import {
+  expectProblem,
+  fakeEnv,
+  fakeSupabase,
+  invoke,
+  rpcsWebhook,
+  type OpcoesFakeSupabase,
+} from '../_shared/testing/contract-harness.ts';
+import { createHandler } from './index.ts';
 
-const originalEnvGet = Deno.env.get;
+const TOKEN = 'test-asaas-token';
 
-function setupMockEnv() {
-  Deno.env.get = (key: string) => {
-    if (key === 'SUPABASE_URL') return 'https://test.supabase.co';
-    if (key === 'SUPABASE_SERVICE_ROLE_KEY') return 'test-service-key';
-    if (key === 'ASAAS_WEBHOOK_TOKEN') return 'test-asaas-token';
-    return originalEnvGet(key);
-  };
+function cenarioAsaas(
+  opts: {
+    token?: string | undefined;
+    banco?: OpcoesFakeSupabase;
+    rateLimitPermitido?: boolean;
+  } = {}
+) {
+  const banco = fakeSupabase({
+    tabelas: {
+      asaas_payments: [
+        {
+          id: 'local-1',
+          asaas_id: 'pay_123',
+          status: 'PENDING',
+          conta_receber_id: 'cr-1',
+          valor: 150,
+        },
+      ],
+      asaas_transfers: [{ id: 'local-t1', asaas_id: 'tra_1', status: 'PENDING' }],
+      contas_receber: [{ id: 'cr-1', status: 'pendente' }],
+    },
+    rpc: rpcsWebhook({ rateLimitPermitido: opts.rateLimitPermitido }),
+    ...opts.banco,
+  });
+  const env = fakeEnv({ ASAAS_WEBHOOK_TOKEN: 'token' in opts ? opts.token : TOKEN });
+  const handler = createHandler({ supabase: () => banco.client, env: env.get });
+  return { handler, banco };
 }
 
-function restoreEnv() {
-  Deno.env.get = originalEnvGet;
-}
-
-Deno.test({
-  name: 'Asaas Webhook: v1 inválido retorna 422 com header de versão',
-  sanitizeOps: false,
-  sanitizeResources: false,
-  async fn() {
-    setupMockEnv();
-    const originalFetch = globalThis.fetch;
-    globalThis.fetch = async () => new Response(JSON.stringify(null), { status: 200 });
-    try {
-      const response = await handler(
-        new Request('http://localhost/asaas-webhook', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'asaas-access-token': 'test-asaas-token',
-          },
-          body: JSON.stringify({ payment: { id: 'pay_123' } }),
-        })
-      );
-
-      const body = await response.json();
-      assertEquals(response.status, 422);
-      assertEquals(body.code, 'VALIDATION_ERROR');
-      assertEquals(response.headers.get('x-contract-version'), 'v1');
-      assertEquals(response.headers.get('deprecation'), 'true');
-    } finally {
-      globalThis.fetch = originalFetch;
-      restoreEnv();
-    }
-  },
+const headersAsaas = (extra: Record<string, string> = {}) => ({
+  'asaas-access-token': TOKEN,
+  ...extra,
 });
 
-Deno.test({
-  name: 'Asaas Webhook: v2 JSON malformado retorna 422',
-  sanitizeOps: false,
-  sanitizeResources: false,
-  async fn() {
-    setupMockEnv();
-    try {
-      const response = await handler(
-        new Request('http://localhost/asaas-webhook', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'asaas-access-token': 'test-asaas-token',
-            'x-contract-version': 'v2',
-          },
-          body: '{',
-        })
-      );
-      const body = await response.json();
-      assertEquals(response.status, 422);
-      assertEquals(body.code, 'VALIDATION_ERROR');
-      assertEquals(body.fields[0].code, 'invalid_json');
-    } finally {
-      restoreEnv();
-    }
-  },
+Deno.test('Asaas Webhook: v1 inválido retorna 422 com header de versão', async () => {
+  const { handler } = cenarioAsaas();
+  const r = await invoke(handler, {
+    body: { payment: { id: 'pay_123' } },
+    headers: headersAsaas(),
+  });
+  expectProblem(r, { status: 422, code: 'VALIDATION_ERROR', fieldPaths: ['event'] });
+  assertEquals(r.headers.get('x-contract-version'), 'v1');
+  assertEquals(r.headers.get('deprecation'), 'true');
 });
+
+Deno.test('Asaas Webhook: v2 JSON malformado retorna 422', async () => {
+  const { handler, banco } = cenarioAsaas();
+  const r = await invoke(handler, {
+    rawBody: '{',
+    headers: headersAsaas({ 'content-type': 'application/json', 'x-contract-version': 'v2' }),
+  });
+  const corpo = expectProblem(r, { status: 422, code: 'VALIDATION_ERROR', fieldPaths: ['$'] });
+  assertEquals((corpo.fields as Array<{ code: string }>)[0].code, 'invalid_json');
+  assertEquals(banco.chamadas.length, 0);
+});
+
+Deno.test(
+  'Asaas Webhook: PAYMENT_RECEIVED atualiza a cobrança e baixa a conta a receber',
+  async () => {
+    const { handler, banco } = cenarioAsaas();
+    const r = await invoke(handler, {
+      body: {
+        id: 'evt_1',
+        event: 'PAYMENT_RECEIVED',
+        payment: { id: 'pay_123', status: 'RECEIVED' },
+      },
+      headers: headersAsaas(),
+    });
+    assertEquals(r.status, 200);
+    assertEquals(r.corpo, { success: true });
+    assertEquals(banco.tabelas.asaas_payments[0].status, 'RECEIVED');
+    assertEquals(banco.tabelas.contas_receber[0].status, 'pago');
+    assertEquals(banco.de('asaas_audit_trail', 'insert').length, 1);
+  }
+);
