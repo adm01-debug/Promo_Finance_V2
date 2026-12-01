@@ -1,4 +1,4 @@
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 
 type AuditAction =
@@ -12,6 +12,7 @@ type AuditAction =
   | 'REJECT';
 
 export function useLogAudit() {
+  const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async (params: {
       action: AuditAction;
@@ -31,6 +32,13 @@ export function useLogAudit() {
       });
       if (error) throw error;
       return data;
+    },
+    // O registro novo aparece no log de auditoria, no histórico de versões e
+    // na trilha do sistema sem recarregar (E-054).
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ['audit-logs'] });
+      void queryClient.invalidateQueries({ queryKey: ['audit_logs'] });
+      void queryClient.invalidateQueries({ queryKey: ['trilha-auditoria'] });
     },
   });
 }
