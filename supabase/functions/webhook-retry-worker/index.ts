@@ -7,6 +7,7 @@ import { markSuccess, markFailure } from '../_shared/webhook-idempotency.ts';
 import { createValidationErrorResponse } from '../_shared/contract-response.ts';
 import { exigirChamadaInterna } from '../_shared/auth-guard.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
+import { problem } from '../_shared/http-errors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { depsServicoPadrao, type DepsServico } from '../_shared/handler-deps.ts';
 import { RetryBodySchema } from './schema.ts';
@@ -60,6 +61,10 @@ async function processar(req: Request, deps: DepsRetryWorker): Promise<Response>
   const corsHeaders = corsHeadersPara(req);
   if (req.method === 'OPTIONS') {
     return new Response(null, { headers: corsHeaders });
+  }
+  // E-166: pg_cron e webhook-replay chamam por POST; outro método é erro do chamador.
+  if (req.method !== 'POST') {
+    return problem(req, 'METHOD_NOT_ALLOWED', 'Use POST neste endpoint.');
   }
 
   const guard = await deps.exigirChamadaInterna(req);

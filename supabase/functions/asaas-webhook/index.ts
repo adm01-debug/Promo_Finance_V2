@@ -14,6 +14,7 @@ import { depsServicoPadrao, type DepsServico } from '../_shared/handler-deps.ts'
 import { createValidationErrorResponse } from '../_shared/contract-response.ts';
 import { segredosIguais } from '../_shared/auth-guard.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
+import { problem } from '../_shared/http-errors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
 
@@ -24,6 +25,10 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
   const startTime = Date.now();
   if (req.method === 'OPTIONS') {
     return new Response(null, { headers: corsHeaders });
+  }
+  // E-166: o Asaas só envia POST; outro método não passa pelo token nem pelo banco.
+  if (req.method !== 'POST') {
+    return problem(req, 'METHOD_NOT_ALLOWED', 'Use POST neste endpoint.');
   }
 
   const correlation_id = crypto.randomUUID();
