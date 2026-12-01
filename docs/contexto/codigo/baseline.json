@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "cc196ae52e245f00c13e88142c823f234dffef1c",
+  "commit": "759074cb0e6528b6c639cb3acb8ff4001aa38c70",
   "branch": "main",
-  "data_commit": "2026-12-01T00:17:22-03:00",
+  "data_commit": "2026-12-01T00:35:56-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "759074c",
+    "data": "2026-12-01",
+    "assunto": "fix: config.toml declara verify_jwt das funções da fila de crédito (#578) (#650)"
+   },
    {
     "sha": "cc196ae",
     "data": "2026-12-01",
@@ -126,11 +131,6 @@
     "sha": "451c582",
     "data": "2026-11-30",
     "assunto": "fix: E-009/N-004 /theme-diagnostics só em DEV; /status pública documentada"
-   },
-   {
-    "sha": "74da005",
-    "data": "2026-11-30",
-    "assunto": "fix: E-018 soma valor_recebido da quitação do acordo em centavos"
    }
   ],
   "arquivos_mudados_7d": 639,
@@ -226,6 +226,10 @@
     "mudancas": 9
    },
    {
+    "arquivo": "supabase/config.toml",
+    "mudancas": 8
+   },
+   {
     "arquivo": "src/App.tsx",
     "mudancas": 7
    },
@@ -235,10 +239,6 @@
    },
    {
     "arquivo": "src/hooks/useImportacaoXMLNFe.ts",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "supabase/config.toml",
     "mudancas": 7
    },
    {
@@ -923,8 +923,6 @@
   "edges_orfas": [
    "calcular-slo-metrics-diario",
    "calculo-iva",
-   "credito-analise",
-   "credito-solicitacao",
    "gerar-snapshots-conformidade",
    "get-mapbox-token",
    "n8n-dispatch",

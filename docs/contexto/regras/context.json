@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "cc196ae52e245f00c13e88142c823f234dffef1c",
+  "sha": "759074cb0e6528b6c639cb3acb8ff4001aa38c70",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-01 03:18 UTC",
+  "generated_at": "2026-12-01 03:36 UTC",
   "files_total": 4234,
   "code_files": 3810,
   "code_lines": 548424
  },
  "version": "1.3.2",
- "facts_hash": "b9a4997f1ea72c9d",
+ "facts_hash": "249d3a6611cbe977",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -414,7 +414,9 @@
     "sync-catalogo-cclasstrib",
     "sync-catalogo-ncm-nbs",
     "sync-aliquota-referencia",
-    "sync-fundamentacao-legal"
+    "sync-fundamentacao-legal",
+    "credito-solicitacao",
+    "credito-analise"
    ],
    "auth": {}
   },
@@ -64527,7 +64529,7 @@
     "methods": [
      "OPTIONS"
     ],
-    "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
+    "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
      "analises_credito",
      "clientes",
@@ -64555,7 +64557,7 @@
     "methods": [
      "OPTIONS"
     ],
-    "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
+    "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
      "analises_credito",
      "clientes",
@@ -170155,7 +170157,9 @@
    "sync-catalogo-cclasstrib",
    "sync-catalogo-ncm-nbs",
    "sync-aliquota-referencia",
-   "sync-fundamentacao-legal"
+   "sync-fundamentacao-legal",
+   "credito-solicitacao",
+   "credito-analise"
   ],
   "auth_config": {},
   "grants": [
@@ -259692,10 +259696,19 @@
   }
  },
  "git": {
-  "sha": "cc196ae52e245f00c13e88142c823f234dffef1c",
+  "sha": "759074cb0e6528b6c639cb3acb8ff4001aa38c70",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "759074c",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "fix: config.toml declara verify_jwt das funções da fila de crédito (#578) (#650)",
+    "files": [
+     "supabase/config.toml"
+    ]
+   },
    {
     "sha": "cc196ae",
     "date": "2026-12-01",
@@ -260042,21 +260055,6 @@
      "supabase/migrations/20261130140000_liga_cleanup_log_tables_no_gate_35.sql",
      "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql"
     ]
-   },
-   {
-    "sha": "6c23b7d",
-    "date": "2026-12-01",
-    "author": "Claude",
-    "subject": "fix: preferência de reduzir movimento reativa (hook próprio com matchMedia)",
-    "files": [
-     "src/components/layout/MainLayout.tsx",
-     "src/components/layout/transitions/useTransition.ts",
-     "src/components/motion/AnimatedNumber.tsx",
-     "src/components/motion/__tests__/AnimatedNumber.test.tsx",
-     "src/hooks/__tests__/usePrefersReducedMotion.test.ts",
-     "src/hooks/useKeyboardShortcuts.ts",
-     "src/hooks/usePrefersReducedMotion.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -260071,6 +260069,10 @@
    [
     "src/components/reforma-tributaria/DashboardReformaTributaria.tsx",
     3
+   ],
+   [
+    "supabase/config.toml",
+    2
    ],
    [
     "docs/MATRIZ_PAPEIS.md",
@@ -260090,10 +260092,6 @@
    ],
    [
     "src/test/a11y/high-contrast.test.ts",
-    2
-   ],
-   [
-    "src/hooks/useKeyboardShortcuts.ts",
     2
    ],
    [

@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: config.toml declara verify_jwt das funções da fila de crédito (#578) (#650)",
    "fix: validatePayload devolve o 422 pronto e fim da string mágica (E-155)",
    "fix: 422 do contrato versionado sai com CORS (E-153)",
    "chore: matriz de papéis avisa que o E2E RBAC das 9 rotas não roda no CI (E-030)",
-   "chore: matriz de papéis lista as 29 rotas com requiredRoles e ganha teste de contrato (E-030)",
-   "fix: E2E do 404 cobre Voltar em entrada direta e usa seletor por papel (N-005, N-161)"
+   "chore: matriz de papéis lista as 29 rotas com requiredRoles e ganha teste de contrato (E-030)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
