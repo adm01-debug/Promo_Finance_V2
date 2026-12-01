@@ -97,6 +97,15 @@ Deno.test('n8n-callback: 401 com segredo incorreto', async () => {
   assertEquals(calls.inserts.length, 0);
 });
 
+Deno.test('n8n-callback: E-168 x-n8n-secret recusado com o fallback desligado', async () => {
+  const { deps, calls } = makeDeps({ secret: 'segredo-correto' });
+  const getEnv = (name: string) =>
+    name === 'N8N_CALLBACK_SEGREDO_ESTATICO' ? 'off' : deps.getEnv(name);
+  const res = await createHandler({ ...deps, getEnv })(req());
+  assertEquals(res.status, 401);
+  assertEquals(calls.inserts.length, 0);
+});
+
 Deno.test('n8n-callback: create_task insere em bitrix24_activities', async () => {
   const { deps, calls } = makeDeps({
     secret: 'segredo-correto',
