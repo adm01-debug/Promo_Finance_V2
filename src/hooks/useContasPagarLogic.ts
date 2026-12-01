@@ -21,6 +21,7 @@ import { useQuickDateFilter } from '@/components/ui/quick-date-filters.hooks';
 import { supabase } from '@/integrations/supabase/client';
 import { AdvancedFilters } from '@/components/ui/advanced-filters';
 import { useGlobalFinancialFilter } from '@/hooks/useGlobalFinancialFilter';
+import { useUrlPage } from '@/hooks/useUrlPage';
 import type { ContaPagarType } from './useContasPagarLogic.types';
 import {
   calcularKpisContasPagar,
@@ -48,7 +49,8 @@ export function useContasPagarLogic() {
   const [editingConta, setEditingConta] = useState<ContaPagarType | null>(null);
   const [observacoesAprovacao, setObservacoesAprovacao] = useState('');
   const [advancedFilters, setAdvancedFilters] = useState<AdvancedFilters>({});
-  const [currentPage, setCurrentPage] = useState(1);
+  // Página na URL (?page=): Voltar do detalhe e link compartilhado (N-021).
+  const [currentPage, setCurrentPage] = useUrlPage();
   const [pageSize, setPageSize] = useState(10);
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [deletingConta, setDeletingConta] = useState<ContaPagarType | null>(null);
@@ -66,7 +68,7 @@ export function useContasPagarLogic() {
     };
     window.addEventListener('sync-financial-filters', handleSync);
     return () => window.removeEventListener('sync-financial-filters', handleSync);
-  }, []);
+  }, [setCurrentPage]);
 
   const { filterType, handleFilterChange, filterByDate } = useQuickDateFilter();
   const queryClient = useQueryClient();
