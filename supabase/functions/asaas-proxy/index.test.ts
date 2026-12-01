@@ -180,7 +180,10 @@ function montarFetchPix(opcoes: {
     if (urlStr.includes('/rest/v1/asaas_audit_trail')) {
       return new Response(JSON.stringify([]), { status: 201 });
     }
-    if (urlStr.includes('api.asaas.com') && urlStr.includes('/transfers')) {
+    // Prefixo completo, não substring: CodeQL (incomplete URL substring
+    // sanitization) reprova `includes('api.asaas.com')`, porque um host
+    // arbitrário pode vir antes ou depois dele.
+    if (urlStr.startsWith('https://api.asaas.com/') && urlStr.includes('/transfers')) {
       chamadas.asaasTransfers++;
       const resp = opcoes.respostaAsaas ?? {
         status: 200,
