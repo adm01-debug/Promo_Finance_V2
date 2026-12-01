@@ -2,6 +2,7 @@ import { todayISOLocal, toISOLocal } from '@/lib/formatters';
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
+import type { z } from 'zod';
 import { Building2, DollarSign, Edit, Scan, Loader2 } from 'lucide-react';
 import { LeitorCodigoBarras } from './LeitorCodigoBarras';
 import { DadosBoleto } from '@/lib/barcode-parser';
@@ -51,7 +52,7 @@ export function ContaPagarForm({ open, onOpenChange, conta }: ContaPagarFormProp
   const createMutation = useCreateContaPagar();
   const updateMutation = useUpdateContaPagar();
 
-  const form = useForm<ContaPagarFormData>({
+  const form = useForm<z.input<typeof contaPagarSchema>, unknown, ContaPagarFormData>({
     resolver: zodResolver(contaPagarSchema),
     defaultValues: {
       fornecedor_nome: '',

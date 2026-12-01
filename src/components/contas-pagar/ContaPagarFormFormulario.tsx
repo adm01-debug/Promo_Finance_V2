@@ -40,7 +40,7 @@ interface ContaPagarFormFormularioProps {
         | 'cartao_debito'
         | 'transferencia'
         | 'dinheiro';
-      recorrente: boolean;
+      recorrente?: boolean; // entrada do schema: tem .default(false)
       fornecedor_id?: string;
       data_emissao?: string;
       centro_custo_id?: string;

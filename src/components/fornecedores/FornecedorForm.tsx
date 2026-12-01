@@ -93,7 +93,7 @@ export function FornecedorForm({ open, onOpenChange, fornecedor }: FornecedorFor
   const { customCelebration } = useConfetti();
   const isEditing = !!fornecedor;
 
-  const form = useForm<FornecedorFormData>({
+  const form = useForm<z.input<typeof fornecedorSchema>, unknown, FornecedorFormData>({
     resolver: zodResolver(fornecedorSchema),
     defaultValues: DEFAULT_VALUES,
   });

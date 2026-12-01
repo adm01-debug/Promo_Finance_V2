@@ -68,7 +68,7 @@ export function CentroCustoForm({
     return true;
   });
 
-  const form = useForm<FormValues>({
+  const form = useForm<z.input<typeof formSchema>, unknown, FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       codigo: centroCusto?.codigo || '',
@@ -205,7 +205,15 @@ export function CentroCustoForm({
               <FormItem>
                 <FormLabel>Orçamento Previsto *</FormLabel>
                 <FormControl>
-                  <Input type="number" step="0.01" min="0" placeholder="0.00" {...field} />
+                  <Input
+                    type="number"
+                    step="0.01"
+                    min="0"
+                    placeholder="0.00"
+                    {...field}
+                    // entrada de z.coerce.number() é `unknown`; o campo guarda número/texto
+                    value={field.value as number | string}
+                  />
                 </FormControl>
                 <FormMessage />
               </FormItem>
