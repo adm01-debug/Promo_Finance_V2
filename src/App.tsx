@@ -92,12 +92,15 @@ function AppRoutes() {
               <Route path="/auth/corporate" element={<CorporateOnboarding />} />
               <Route path="/reset-password" element={<ResetPassword />} />
               <Route path="/contador/:token" element={<ContadorReadonly />} />
+              {/* Pública de propósito: status agregado (o `health` anônimo devolve só {status}). */}
               <Route path="/status" element={<StatusPage />} />
               {import.meta.env.DEV && (
                 <Route path="/design-system-debug" element={<DesignSystemDebug />} />
               )}
               {import.meta.env.DEV && <Route path="/__especimes" element={<Especimes />} />}
-              <Route path="/theme-diagnostics" element={<ThemeDiagnostics />} />
+              {import.meta.env.DEV && (
+                <Route path="/theme-diagnostics" element={<ThemeDiagnostics />} />
+              )}
 
               {/* Casca unica autenticada: MainLayout monta uma vez e so
                   o conteudo do <Outlet> troca entre rotas. */}
