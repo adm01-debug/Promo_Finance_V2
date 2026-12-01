@@ -141,7 +141,7 @@ export default function Cobrancas() {
       {/* Page Header */}
       <motion.div
         variants={itemVariants}
-        className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 p-8 rounded-[2.5rem] bg-gradient-to-br from-primary/10 via-background to-purple-500/5 border border-white/10 shadow-2xl relative overflow-hidden group"
+        className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 p-8 rounded-[2.5rem] bg-gradient-to-br from-primary/10 via-background to-purple-500/5 border border-line-2 shadow-2xl relative overflow-hidden group"
       >
         <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:opacity-20 transition-opacity">
           <Target className="h-24 w-24 text-primary" />
@@ -171,7 +171,7 @@ export default function Cobrancas() {
           }
         }}
       >
-        <TabsList className="mb-8 p-1.5 bg-background/20 backdrop-blur-xl border border-white/10 rounded-2xl h-14 overflow-x-auto overflow-y-hidden">
+        <TabsList className="mb-8 p-1.5 bg-background/20 backdrop-blur-xl border border-line-2 rounded-2xl h-14 overflow-x-auto overflow-y-hidden">
           <TabsTrigger value="dashboard">Dashboard</TabsTrigger>
           <TabsTrigger value="analytics">Analytics & IA</TabsTrigger>
           <TabsTrigger value="previsao">Previsão 30 dias</TabsTrigger>
@@ -227,7 +227,7 @@ export default function Cobrancas() {
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               <motion.div variants={itemVariants} className="lg:col-span-2">
-                <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-xl ring-1 ring-white/10 rounded-[2.5rem] h-[480px]">
+                <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-xl ring-1 ring-line-2 rounded-[2.5rem] h-[480px]">
                   <CardHeader className="pb-2">
                     <CardTitle className="text-lg font-display flex items-center gap-2">
                       <BarChart3 className="h-5 w-5 text-primary" />
@@ -277,7 +277,7 @@ export default function Cobrancas() {
               </motion.div>
 
               <motion.div variants={itemVariants} className="space-y-6">
-                <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-xl ring-1 ring-white/10 rounded-[2.5rem] max-h-[480px]">
+                <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-xl ring-1 ring-line-2 rounded-[2.5rem] max-h-[480px]">
                   <CardHeader className="pb-2">
                     <CardTitle className="text-lg font-display flex items-center gap-2">
                       <AlertTriangle className="h-5 w-5 text-destructive" />
@@ -366,7 +366,7 @@ export default function Cobrancas() {
                   })) || []
                 }
               />
-              <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-xl ring-1 ring-white/10 rounded-[2.5rem]">
+              <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-xl ring-1 ring-line-2 rounded-[2.5rem]">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <FileText className="h-5 w-5 text-primary" />

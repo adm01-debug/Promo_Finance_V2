@@ -159,12 +159,12 @@ export default function StatusPage() {
               <Globe className="h-5 w-5 text-primary" />
               Status por Serviço
             </h3>
-            <Badge variant="outline" className="border-white/20 text-foreground/40">
+            <Badge variant="outline" className="border-line-2 text-foreground/40">
               Atualizado agora
             </Badge>
           </div>
           <CardContent className="p-0">
-            <div className="divide-y divide-white/5">
+            <div className="divide-y divide-line">
               {dynamicServices.map((service) => (
                 <div
                   key={service.id}

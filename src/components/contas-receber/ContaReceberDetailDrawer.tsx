@@ -354,7 +354,7 @@ export function ContaReceberDetailDrawer({
                 {boletos.length > 0 ? (
                   <div className="space-y-3">
                     {boletos.map((b) => (
-                      <Card key={b.id} className="p-4 border-white/5 bg-card/[0.02]">
+                      <Card key={b.id} className="p-4 border-line bg-card/[0.02]">
                         <div className="flex justify-between items-start mb-2">
                           <div>
                             <p className="text-sm font-black tabular-nums tracking-tight">
@@ -393,7 +393,7 @@ export function ContaReceberDetailDrawer({
                     ))}
                   </div>
                 ) : (
-                  <div className="text-center py-10 px-4 rounded-2xl border border-dashed border-white/5 bg-black/10">
+                  <div className="text-center py-10 px-4 rounded-2xl border border-dashed border-line bg-black/10">
                     <Banknote className="h-8 w-8 text-foreground/5 mx-auto mb-3" />
                     <p className="text-xs font-black uppercase tracking-widest text-muted-foreground/30">
                       Nenhum boleto gerado

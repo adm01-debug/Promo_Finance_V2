@@ -35,7 +35,7 @@ export function StandardTableCard({
   return (
     <Card
       className={cn(
-        'premium-card border-none bg-background/20 backdrop-blur-3xl overflow-hidden ring-1 ring-white/10',
+        'premium-card border-none bg-background/20 backdrop-blur-3xl overflow-hidden ring-1 ring-line-2',
         className
       )}
     >
@@ -47,7 +47,7 @@ export function StandardTableCard({
             <div
               role="status"
               aria-live="polite"
-              className="px-6 py-2 text-xs text-muted-foreground border-b border-white/5"
+              className="px-6 py-2 text-xs text-muted-foreground border-b border-line"
             >
               Atualizando…
             </div>
@@ -59,7 +59,7 @@ export function StandardTableCard({
             {children}
           </div>
           {pagination && (
-            <div className="p-6 border-t border-white/5 bg-black/20">
+            <div className="p-6 border-t border-line bg-black/20">
               <TablePagination
                 currentPage={pagination.currentPage}
                 totalPages={pagination.totalPages}

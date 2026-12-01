@@ -223,11 +223,11 @@ export const ContasPagarList: React.FC<ContasPagarListProps> = ({
   return (
     <div
       ref={parentRef}
-      className="w-full max-h-[800px] overflow-auto custom-scrollbar rounded-[1.5rem] border border-white/5 bg-background/5"
+      className="w-full max-h-[800px] overflow-auto custom-scrollbar rounded-[1.5rem] border border-line bg-background/5"
     >
       <table className="w-full caption-bottom text-sm min-w-[1200px]">
         <TableHeader className="sticky top-0 z-10 bg-background">
-          <tr className="bg-card/[0.02] border-b border-white/5">
+          <tr className="bg-card/[0.02] border-b border-line">
             <th className="w-16 p-6 text-center">
               <Checkbox
                 checked={isAllSelected}

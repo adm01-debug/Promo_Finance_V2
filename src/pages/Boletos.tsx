@@ -148,7 +148,7 @@ export default function Boletos() {
             >
               <Card
                 className={cn(
-                  'stat-card group hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 h-full border-white/5 bg-card/[0.02]',
+                  'stat-card group hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 h-full border-line bg-card/[0.02]',
                   statusFilter === kpi.filter && 'ring-2 ring-primary/50 bg-primary/5'
                 )}
               >

@@ -30,7 +30,7 @@ export function BloqueiosTable({ bloqueios, isLoading, onOpenDetails }: Bloqueio
       <Card className="border border-border bg-card/[0.01] backdrop-blur-3xl shadow-2xl rounded-[2.5rem] overflow-hidden">
         <Table>
           <TableHeader>
-            <TableRow className="hover:bg-transparent border-b border-white/5 bg-card/[0.02]">
+            <TableRow className="hover:bg-transparent border-b border-line bg-card/[0.02]">
               <TableHead className="p-6 text-[10px] uppercase tracking-widest font-black text-muted-foreground/60">
                 Evento / Timestamp
               </TableHead>
@@ -54,7 +54,7 @@ export function BloqueiosTable({ bloqueios, isLoading, onOpenDetails }: Bloqueio
               </TableHead>
             </TableRow>
           </TableHeader>
-          <TableBody className="divide-y divide-white/5">
+          <TableBody className="divide-y divide-line">
             {isLoading ? (
               <TableRow>
                 <TableCell colSpan={7} className="h-64 text-center">

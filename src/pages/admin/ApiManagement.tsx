@@ -161,7 +161,7 @@ export default function ApiManagement() {
                         apiKeys.map((key) => (
                           <TableRow
                             key={key.id}
-                            className="border-white/5 hover:bg-card/5 transition-colors"
+                            className="border-line hover:bg-card/5 transition-colors"
                           >
                             <TableCell className="font-bold text-foreground">{key.name}</TableCell>
                             <TableCell>

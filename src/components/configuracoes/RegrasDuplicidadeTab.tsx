@@ -148,8 +148,8 @@ export function RegrasDuplicidadeTab() {
       animate="visible"
     >
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <Card className="lg:col-span-2 border border-white/10 bg-card/[0.02] backdrop-blur-xl rounded-[2rem] overflow-hidden">
-          <CardHeader className="bg-card/[0.02] border-b border-white/5 p-8">
+        <Card className="lg:col-span-2 border border-line-2 bg-card/[0.02] backdrop-blur-xl rounded-[2rem] overflow-hidden">
+          <CardHeader className="bg-card/[0.02] border-b border-line p-8">
             <div className="flex items-center justify-between">
               <div className="space-y-1">
                 <CardTitle className="text-2xl font-black flex items-center gap-2">
@@ -172,7 +172,7 @@ export function RegrasDuplicidadeTab() {
               {fields.map((field) => (
                 <div
                   key={field.id}
-                  className="flex items-start justify-between p-5 rounded-2xl bg-card/[0.03] hover:bg-card/[0.06] transition-all border border-white/5 group"
+                  className="flex items-start justify-between p-5 rounded-2xl bg-card/[0.03] hover:bg-card/[0.06] transition-all border border-line group"
                 >
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
@@ -197,7 +197,7 @@ export function RegrasDuplicidadeTab() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
-              <div className="p-6 rounded-2xl bg-card/[0.03] border border-white/5 space-y-4">
+              <div className="p-6 rounded-2xl bg-card/[0.03] border border-line space-y-4">
                 <div className="flex items-center justify-between">
                   <div className="space-y-1">
                     <Label className="text-sm font-bold flex items-center gap-2">
@@ -211,7 +211,7 @@ export function RegrasDuplicidadeTab() {
                 </div>
               </div>
 
-              <div className="p-6 rounded-2xl bg-card/[0.03] border border-white/5 space-y-4">
+              <div className="p-6 rounded-2xl bg-card/[0.03] border border-line space-y-4">
                 <div className="space-y-1">
                   <Label className="text-sm font-bold flex items-center gap-2">
                     <Sliders className="h-4 w-4 text-primary" /> Tolerância (Dias)
@@ -222,7 +222,7 @@ export function RegrasDuplicidadeTab() {
                 </div>
                 <Input
                   type="number"
-                  className="h-10 bg-card/5 border-white/5 rounded-xl font-bold"
+                  className="h-10 bg-card/5 border-line rounded-xl font-bold"
                   value={toleranciaDias}
                   onChange={(e) => setToleranciaDias(Number(e.target.value))}
                 />
@@ -273,7 +273,7 @@ export function RegrasDuplicidadeTab() {
             </CardContent>
           </Card>
 
-          <Card className="border border-white/10 bg-card/[0.02] backdrop-blur-xl rounded-[2rem]">
+          <Card className="border border-line-2 bg-card/[0.02] backdrop-blur-xl rounded-[2rem]">
             <CardHeader className="p-6 pb-2">
               <CardTitle className="text-sm font-black uppercase tracking-widest text-muted-foreground flex items-center gap-2">
                 <History className="h-4 w-4" /> Histórico de Regras

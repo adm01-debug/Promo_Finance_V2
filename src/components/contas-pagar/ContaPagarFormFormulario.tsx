@@ -209,7 +209,7 @@ export function ContaPagarFormFormulario({
           />
 
           {isEditing && conta?.id && (
-            <div className="pt-6 border-t border-white/5">
+            <div className="pt-6 border-t border-line">
               <AnexoList entidadeId={conta.id} entidadeTipo="contas_pagar" />
             </div>
           )}

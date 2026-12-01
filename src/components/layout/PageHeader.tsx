@@ -88,9 +88,9 @@ export const PageHeader = ({
         )}
       </div>
 
-      <div className="flex flex-col sm:flex-row items-center gap-3 bg-background/40 p-2 rounded-2xl md:rounded-[2rem] border border-white/10 backdrop-blur-2xl shadow-2xl ring-1 ring-white/10">
+      <div className="flex flex-col sm:flex-row items-center gap-3 bg-background/40 p-2 rounded-2xl md:rounded-[2rem] border border-line-2 backdrop-blur-2xl shadow-2xl ring-1 ring-line-2">
         {showEmpresaSwitcher && (
-          <div className="hidden lg:flex items-center gap-3 pr-3 border-r border-white/10">
+          <div className="hidden lg:flex items-center gap-3 pr-3 border-r border-line-2">
             <EmpresaScopeBar />
           </div>
         )}

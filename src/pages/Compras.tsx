@@ -184,7 +184,7 @@ export default function Compras() {
           ].map((stat, i) => (
             <Card
               key={i}
-              className="p-6 border-none bg-background/40 backdrop-blur-xl ring-1 ring-white/10 shadow-lg"
+              className="p-6 border-none bg-background/40 backdrop-blur-xl ring-1 ring-line-2 shadow-lg"
             >
               <div className="flex items-center justify-between mb-2">
                 <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">
@@ -203,14 +203,14 @@ export default function Compras() {
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground/50" />
             <Input
               placeholder="Buscar por fornecedor ou ID do pedido..."
-              className="pl-10 h-12 bg-background/40 border-white/10 rounded-xl focus:ring-primary/20"
+              className="pl-10 h-12 bg-background/40 border-line-2 rounded-xl focus:ring-primary/20"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
           </div>
           <Button
             variant="outline"
-            className="h-12 px-4 rounded-xl border-white/10 bg-background/40 gap-2 font-bold"
+            className="h-12 px-4 rounded-xl border-line-2 bg-background/40 gap-2 font-bold"
           >
             <Filter className="h-4 w-4" /> Filtros Avançados
           </Button>
@@ -218,11 +218,11 @@ export default function Compras() {
 
         {/* Orders Table */}
         <motion.div variants={itemVariants}>
-          <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-2xl rounded-[2rem] overflow-hidden ring-1 ring-white/10">
+          <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-2xl rounded-[2rem] overflow-hidden ring-1 ring-line-2">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="bg-card/[0.02] border-b border-white/5">
+                  <tr className="bg-card/[0.02] border-b border-line">
                     <th className="p-6 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/60">
                       ID / Data
                     </th>
@@ -241,7 +241,7 @@ export default function Compras() {
                     <th className="p-6"></th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/5">
+                <tbody className="divide-y divide-line">
                   {isLoading && (
                     <tr>
                       <td colSpan={6} className="p-8 text-center text-muted-foreground">

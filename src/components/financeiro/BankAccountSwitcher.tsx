@@ -86,7 +86,7 @@ export function BankAccountSwitcher() {
             role="combobox"
             aria-expanded={open}
             aria-controls={listaId}
-            className="w-[240px] justify-between h-11 bg-card/5 border-border hover:bg-card/10 hover:border-white/20 transition-all rounded-xl backdrop-blur-sm group"
+            className="w-[240px] justify-between h-11 bg-card/5 border-border hover:bg-card/10 hover:border-line-2 transition-all rounded-xl backdrop-blur-sm group"
           >
             <div className="flex items-center gap-2 overflow-hidden">
               <div
@@ -174,7 +174,7 @@ export function BankAccountSwitcher() {
               </CommandGroup>
             </CommandList>
           </Command>
-          <div className="p-2 border-t border-white/5 bg-card/5 flex items-center justify-between">
+          <div className="p-2 border-t border-line bg-card/5 flex items-center justify-between">
             <span className="text-[10px] text-muted-foreground">Consolidado Bancário</span>
             <Button
               variant="ghost"

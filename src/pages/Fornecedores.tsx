@@ -268,7 +268,7 @@ export default function Fornecedores() {
         >
           <Table>
             <TableHeader>
-              <TableRow className="hover:bg-transparent border-b border-white/5">
+              <TableRow className="hover:bg-transparent border-b border-line">
                 <TableHead className="w-[250px] font-black text-[10px] uppercase tracking-widest text-muted-foreground/60 p-6">
                   Fornecedor
                 </TableHead>
@@ -284,7 +284,7 @@ export default function Fornecedores() {
                 <TableHead className="w-[80px] p-6"></TableHead>
               </TableRow>
             </TableHeader>
-            <TableBody className="divide-y divide-white/5">
+            <TableBody className="divide-y divide-line">
               {fornecedores.length === 0 ? (
                 <TableRow>
                   <TableCell colSpan={5} className="p-0">

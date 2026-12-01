@@ -56,7 +56,7 @@ const FuturisticMetricCard = ({
   <div
     {...clickable(onClick)}
     className={cn(
-      'premium-card p-6 border border-white/10 bg-gradient-to-b from-card/80 to-card/40 backdrop-blur-md relative group transition-all duration-500 overflow-hidden cursor-pointer',
+      'premium-card p-6 border border-line-2 bg-gradient-to-b from-card/80 to-card/40 backdrop-blur-md relative group transition-all duration-500 overflow-hidden cursor-pointer',
       'hover:border-primary/50 hover:shadow-[0_0_20px_rgba(var(--primary),0.1)] active:scale-95'
     )}
   >
@@ -78,7 +78,7 @@ const FuturisticMetricCard = ({
       <h3 className="text-3xl font-bold tracking-tight text-foreground mb-4">{value}</h3>
 
       {trend !== undefined && (
-        <div className="flex items-center gap-2 bg-background/40 backdrop-blur-sm w-fit px-2 py-1 rounded-lg border border-white/5">
+        <div className="flex items-center gap-2 bg-background/40 backdrop-blur-sm w-fit px-2 py-1 rounded-lg border border-line">
           <span
             className={
               trend >= 0
@@ -126,7 +126,7 @@ export function FuturisticDashboard({
               Sistema Ativo
             </span>
           </div>
-          <div className="h-4 w-[1px] bg-white/10" />
+          <div className="h-4 w-[1px] bg-line-2" />
           <div className="flex items-center gap-2 text-muted-foreground">
             <Clock className="w-3 h-3" />
             <span className="text-[10px] font-medium uppercase">Última atualização: agora</span>
@@ -176,7 +176,7 @@ export function FuturisticDashboard({
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2 premium-card p-6 border border-white/10 relative overflow-hidden">
+        <div className="lg:col-span-2 premium-card p-6 border border-line-2 relative overflow-hidden">
           <div className="absolute top-0 right-0 p-6">
             <Zap className="w-24 h-24 text-primary opacity-[0.03] rotate-12" />
           </div>
@@ -261,7 +261,7 @@ export function FuturisticDashboard({
           </div>
         </div>
 
-        <div className="premium-card p-6 border border-white/10 relative overflow-hidden group">
+        <div className="premium-card p-6 border border-line-2 relative overflow-hidden group">
           <div className="flex items-center justify-between mb-8">
             <h3 className="text-xl font-bold flex items-center gap-2">
               <Building2 className="w-5 h-5 text-primary" />
@@ -276,7 +276,7 @@ export function FuturisticDashboard({
             {evolucaoMensal.slice(0, 5).map((item, i) => (
               <div
                 key={i}
-                className="flex justify-between items-center p-4 rounded-xl bg-background/40 backdrop-blur-sm border border-white/5 hover:border-primary/30 transition-all duration-300 group/item"
+                className="flex justify-between items-center p-4 rounded-xl bg-background/40 backdrop-blur-sm border border-line hover:border-primary/30 transition-all duration-300 group/item"
               >
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center font-bold text-primary group-hover/item:scale-110 transition-transform">
@@ -304,12 +304,12 @@ export function FuturisticDashboard({
             ))}
           </div>
 
-          <div className="mt-6 pt-6 border-t border-white/5">
+          <div className="mt-6 pt-6 border-t border-line">
             <div className="flex items-center justify-between text-xs font-bold uppercase tracking-widest text-muted-foreground mb-4">
               <span>Score de Saúde Global</span>
               <span className="text-primary">94/100</span>
             </div>
-            <div className="h-2 w-full bg-white/5 rounded-full overflow-hidden">
+            <div className="h-2 w-full bg-line rounded-full overflow-hidden">
               <motion.div
                 initial={{ width: 0 }}
                 animate={{ width: '94%' }}

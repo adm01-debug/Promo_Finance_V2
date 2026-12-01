@@ -295,7 +295,7 @@ export const FluxoCaixaContabil = ({ mes, ano, empresaId }: FluxoCaixaContabilPr
       {/* Cards Resumo */}
       <FluxoCaixaContabilCardsResumo fluxo={fluxo} />
 
-      <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-2xl rounded-[2.5rem] overflow-hidden ring-1 ring-white/10 relative">
+      <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-2xl rounded-[2.5rem] overflow-hidden ring-1 ring-line-2 relative">
         <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent pointer-events-none" />
         <CardHeader className="p-10 pb-4 relative z-10">
           <div className="flex items-center justify-between">
@@ -313,11 +313,11 @@ export const FluxoCaixaContabil = ({ mes, ano, empresaId }: FluxoCaixaContabilPr
           </div>
         </CardHeader>
         <CardContent className="p-10 pt-4 relative z-10">
-          <div className="rounded-[2rem] border border-white/5 overflow-hidden bg-black/20 shadow-inner">
+          <div className="rounded-[2rem] border border-line overflow-hidden bg-black/20 shadow-inner">
             <div className="overflow-x-auto">
               <table className="w-full border-collapse">
                 <thead>
-                  <tr className="bg-card/[0.02] border-b border-white/5">
+                  <tr className="bg-card/[0.02] border-b border-line">
                     <th className="text-left p-6 font-black text-[10px] uppercase tracking-[0.2em] text-muted-foreground/60 w-24">
                       Código
                     </th>
@@ -329,7 +329,7 @@ export const FluxoCaixaContabil = ({ mes, ano, empresaId }: FluxoCaixaContabilPr
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/5">
+                <tbody className="divide-y divide-line">
                   {/* Saldo Inicial */}
                   <tr className="bg-primary/10 font-black">
                     <td className="p-6 text-[11px] font-mono opacity-40">-</td>
@@ -385,7 +385,7 @@ export const FluxoCaixaContabil = ({ mes, ano, empresaId }: FluxoCaixaContabilPr
             </div>
           </div>
 
-          <div className="mt-8 flex items-center gap-3 p-6 rounded-2xl bg-card/[0.02] border border-white/5">
+          <div className="mt-8 flex items-center gap-3 p-6 rounded-2xl bg-card/[0.02] border border-line">
             <div className="p-2 rounded-lg bg-card/5">
               <Coins className="h-4 w-4 text-muted-foreground" />
             </div>

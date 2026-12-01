@@ -588,7 +588,7 @@ export function BaixaAutomaticaDialog({
                   'border-2 border-dashed rounded-2xl p-10 text-center transition-all cursor-pointer',
                   dragActive
                     ? 'border-primary bg-primary/5 scale-[1.02]'
-                    : 'border-white/10 hover:border-primary/50 hover:bg-card/5'
+                    : 'border-line-2 hover:border-primary/50 hover:bg-card/5'
                 )}
                 onDragEnter={handleDrag}
                 onDragLeave={handleDrag}
@@ -716,7 +716,7 @@ export function BaixaAutomaticaDialog({
                     — registre-as com o botão abaixo, sem reimportar o arquivo.
                   </p>
                 )}
-                <div className="mt-4 p-4 rounded-2xl bg-card/5 border border-white/5 inline-block">
+                <div className="mt-4 p-4 rounded-2xl bg-card/5 border border-line inline-block">
                   <p className="text-[10px] uppercase font-black tracking-widest opacity-40">
                     Volume Recuperado
                   </p>

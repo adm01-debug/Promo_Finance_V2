@@ -80,14 +80,14 @@ export function FilterPresetsManager<T extends object>({
           <Button
             variant="outline"
             size="sm"
-            className="h-10 rounded-xl border-white/10 bg-card/5 gap-2 px-4 font-bold"
+            className="h-10 rounded-xl border-line-2 bg-card/5 gap-2 px-4 font-bold"
           >
             <FolderOpen className="h-4 w-4 text-primary" />
             <span className="hidden sm:inline">Presets</span>
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent
-          className="w-56 rounded-2xl border-white/10 bg-background/95 backdrop-blur-xl"
+          className="w-56 rounded-2xl border-line-2 bg-background/95 backdrop-blur-xl"
           align="end"
         >
           <DropdownMenuLabel className="text-[10px] font-black uppercase tracking-widest opacity-40">
@@ -150,7 +150,7 @@ export function FilterPresetsManager<T extends object>({
               placeholder="Ex: Fechamento Mensal, Auditoria Anual..."
               value={newPresetName}
               onChange={(e) => setNewPresetName(e.target.value)}
-              className="h-12 bg-card/5 border-white/10 rounded-xl font-bold"
+              className="h-12 bg-card/5 border-line-2 rounded-xl font-bold"
             />
           </div>
           <DialogFooter>

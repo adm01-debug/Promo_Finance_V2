@@ -98,7 +98,7 @@ export function PreviewStep({
         ].map((c, i) => (
           <Card
             key={i}
-            className="bg-card/[0.03] border-white/10 rounded-2xl shadow-xl hover:bg-card/[0.05] transition-colors"
+            className="bg-card/[0.03] border-line-2 rounded-2xl shadow-xl hover:bg-card/[0.05] transition-colors"
           >
             <CardContent className="p-4 text-center">
               <div className="text-xs text-muted-foreground">{c.label}</div>

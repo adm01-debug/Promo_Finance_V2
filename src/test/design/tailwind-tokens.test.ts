@@ -59,6 +59,14 @@ describe('tokens Vela no Tailwind (E-139)', () => {
     expect(css).toMatch(/\.bg-info\s*\{[^}]*var\(--info-rgb\)/);
   });
 
+  it('E-141: border-line/divide-line/ring-line-2 (substitutos de white/NN) geram CSS', async () => {
+    const css = await compilar(['border-line', 'border-line-2', 'divide-line', 'ring-line-2']);
+    expect(css).toMatch(/\.border-line\s*\{[^}]*border-color:\s*var\(--line\)/);
+    expect(css).toMatch(/\.border-line-2\s*\{[^}]*border-color:\s*var\(--line-2\)/);
+    expect(css).toMatch(/\.divide-line[^{]*\{[^}]*var\(--line\)/);
+    expect(css).toMatch(/\.ring-line-2\s*\{[^}]*var\(--line-2\)/);
+  });
+
   it('classe sem modificador continua opaca', async () => {
     const css = await compilar(['bg-acc', 'text-t0']);
     expect(css).toMatch(/\.bg-acc\s*\{[^}]*rgb\(var\(--acc-rgb\) \/ var\(--tw-bg-opacity/);

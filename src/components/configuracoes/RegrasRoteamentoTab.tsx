@@ -125,7 +125,7 @@ export function RegrasRoteamentoTab() {
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: 20 }}
                   transition={{ delay: index * 0.1 }}
-                  className="p-4 rounded-xl border border-white/5 bg-card/5 hover:bg-card/10 transition-all group"
+                  className="p-4 rounded-xl border border-line bg-card/5 hover:bg-card/10 transition-all group"
                 >
                   <div className="flex flex-col md:flex-row gap-4 items-start md:items-center justify-between">
                     <div className="flex items-center gap-4 flex-1">
@@ -172,7 +172,7 @@ export function RegrasRoteamentoTab() {
                             setRegras(newRegras);
                           }}
                         >
-                          <SelectTrigger className="h-9 w-full md:w-[180px] bg-black/20 border-white/10">
+                          <SelectTrigger className="h-9 w-full md:w-[180px] bg-black/20 border-line-2">
                             <SelectValue placeholder="CNPJ" />
                           </SelectTrigger>
                           <SelectContent>
@@ -192,7 +192,7 @@ export function RegrasRoteamentoTab() {
                             setRegras(newRegras);
                           }}
                         >
-                          <SelectTrigger className="h-9 w-full md:w-[180px] bg-black/20 border-white/10">
+                          <SelectTrigger className="h-9 w-full md:w-[180px] bg-black/20 border-line-2">
                             <SelectValue placeholder="Conta Destino" />
                           </SelectTrigger>
                           <SelectContent>
@@ -227,7 +227,7 @@ export function RegrasRoteamentoTab() {
             </AnimatePresence>
 
             {regras.length === 0 && (
-              <div className="text-center py-12 border-2 border-dashed border-white/5 rounded-xl">
+              <div className="text-center py-12 border-2 border-dashed border-line rounded-xl">
                 <Route className="h-12 w-12 text-muted-foreground mx-auto mb-4 opacity-20" />
                 <p className="text-muted-foreground font-medium">
                   Nenhuma regra de roteamento configurada.

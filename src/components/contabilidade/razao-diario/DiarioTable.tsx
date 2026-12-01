@@ -33,7 +33,7 @@ export function DiarioTable({ diario, totais }: Props) {
 
   if (diario.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center py-20 text-muted-foreground border border-dashed border-white/10 rounded-[2.5rem] bg-card/[0.02]">
+      <div className="flex flex-col items-center justify-center py-20 text-muted-foreground border border-dashed border-line-2 rounded-[2.5rem] bg-card/[0.02]">
         <Activity className="h-10 w-10 opacity-20 mb-4" />
         <p className="text-sm font-bold uppercase tracking-widest">Nenhuma partida no período</p>
       </div>
@@ -50,13 +50,13 @@ export function DiarioTable({ diario, totais }: Props) {
     <div
       ref={parentRef}
       className={cn(
-        'rounded-[2rem] border border-white/5 bg-card/[0.01] shadow-inner',
+        'rounded-[2rem] border border-line bg-card/[0.01] shadow-inner',
         enabled ? 'max-h-[70vh] overflow-auto' : 'overflow-hidden'
       )}
     >
       <Table>
         <TableHeader className="bg-card/5">
-          <TableRow className="border-white/5 hover:bg-transparent">
+          <TableRow className="border-line hover:bg-transparent">
             <TableHead className="text-[10px] font-black uppercase tracking-widest p-6">
               Data
             </TableHead>
@@ -82,7 +82,7 @@ export function DiarioTable({ diario, totais }: Props) {
             </tr>
           )}
           {(linhas ?? partidas.map((p, i) => ({ p, i }))).map(({ p, i }) => (
-            <tr key={i} className="border-white/5 hover:bg-card/5 transition-colors group/row">
+            <tr key={i} className="border-line hover:bg-card/5 transition-colors group/row">
               <TableCell className="p-6 text-[10px] font-black uppercase tracking-widest opacity-60">
                 {format(new Date(`${p.data}T00:00:00`), 'dd/MM/yyyy')}
               </TableCell>

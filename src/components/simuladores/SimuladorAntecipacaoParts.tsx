@@ -24,7 +24,7 @@ export function RecebivelItem({
         'p-5 rounded-2xl cursor-pointer transition-all border group',
         selecionado
           ? 'bg-primary/10 border-primary shadow-[0_0_20px_rgba(var(--primary),0.1)]'
-          : 'bg-card/5 border-white/5 hover:bg-card/10 hover:border-white/10'
+          : 'bg-card/5 border-line hover:bg-card/10 hover:border-line-2'
       )}
       onClick={onClick}
     >

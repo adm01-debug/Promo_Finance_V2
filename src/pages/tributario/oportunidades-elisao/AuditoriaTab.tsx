@@ -151,11 +151,11 @@ export function AuditoriaTab({
                 </div>
               )}
 
-              <div className="flex gap-2 justify-end pt-4 border-t border-white/5 mt-4">
+              <div className="flex gap-2 justify-end pt-4 border-t border-line mt-4">
                 <Button
                   variant="outline"
                   size="sm"
-                  className="gap-2 h-9 rounded-xl border-white/10 hover:bg-card/5"
+                  className="gap-2 h-9 rounded-xl border-line-2 hover:bg-card/5"
                   onClick={() => {
                     const csvContent =
                       'data:text/csv;charset=utf-8,' +
@@ -176,7 +176,7 @@ export function AuditoriaTab({
                 <Button
                   variant="outline"
                   size="sm"
-                  className="gap-2 h-9 rounded-xl border-white/10 hover:bg-card/5"
+                  className="gap-2 h-9 rounded-xl border-line-2 hover:bg-card/5"
                   onClick={() =>
                     baixarRelatorioAuditoriaCreditos(empresaRazaoSocial || 'Empresa', [
                       {

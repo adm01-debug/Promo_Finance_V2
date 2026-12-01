@@ -62,8 +62,8 @@ export function PlanosAcaoPanel() {
   };
 
   return (
-    <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-2xl rounded-[2.5rem] overflow-hidden ring-1 ring-white/10">
-      <CardHeader className="p-8 pb-4 border-b border-white/5">
+    <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-2xl rounded-[2.5rem] overflow-hidden ring-1 ring-line-2">
+      <CardHeader className="p-8 pb-4 border-b border-line">
         <div className="flex items-center justify-between gap-4 flex-wrap">
           <div className="flex items-center gap-4">
             <div className="h-12 w-12 rounded-2xl bg-indigo-500 shadow-lg shadow-indigo-500/20 flex items-center justify-center text-white">
@@ -83,7 +83,7 @@ export function PlanosAcaoPanel() {
                 <Button
                   variant="outline"
                   size="sm"
-                  className="rounded-xl border-white/10 bg-card/5 font-bold gap-2"
+                  className="rounded-xl border-line-2 bg-card/5 font-bold gap-2"
                 >
                   <Filter className="h-4 w-4" />
                   {filtroStatus === 'todos'
@@ -93,7 +93,7 @@ export function PlanosAcaoPanel() {
               </DropdownMenuTrigger>
               <DropdownMenuContent
                 align="end"
-                className="rounded-xl border-white/10 bg-background/95 backdrop-blur-xl"
+                className="rounded-xl border-line-2 bg-background/95 backdrop-blur-xl"
               >
                 <DropdownMenuItem onClick={() => setFiltroStatus('todos')}>Todos</DropdownMenuItem>
                 <DropdownMenuItem onClick={() => setFiltroStatus('pendente')}>
@@ -142,7 +142,7 @@ export function PlanosAcaoPanel() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: idx * 0.05 }}
                     className={cn(
-                      'group relative p-5 rounded-2xl border border-white/5 bg-card/[0.03] transition-all hover:bg-card/[0.07]',
+                      'group relative p-5 rounded-2xl border border-line bg-card/[0.03] transition-all hover:bg-card/[0.07]',
                       plano.status === 'concluido' && 'opacity-60'
                     )}
                   >

@@ -226,7 +226,7 @@ export function AnexoList({ entidadeId, entidadeTipo, readonly = false }: AnexoL
 
       <div className="grid grid-cols-1 gap-2">
         {anexos.length === 0 && !uploading && (
-          <p className="text-[10px] text-muted-foreground italic bg-muted/20 p-3 rounded-lg border border-dashed border-white/5">
+          <p className="text-[10px] text-muted-foreground italic bg-muted/20 p-3 rounded-lg border border-dashed border-line">
             Nenhum comprovante anexado.
           </p>
         )}
@@ -234,7 +234,7 @@ export function AnexoList({ entidadeId, entidadeTipo, readonly = false }: AnexoL
         {anexos.map((anexo) => (
           <div
             key={anexo.id}
-            className="group flex items-center justify-between p-2.5 rounded-xl bg-card/5 border border-white/5 hover:border-white/10 transition-all"
+            className="group flex items-center justify-between p-2.5 rounded-xl bg-card/5 border border-line hover:border-line-2 transition-all"
           >
             <div className="flex items-center gap-3 min-w-0">
               <div className="h-9 w-9 rounded-lg bg-primary/10 flex items-center justify-center text-primary shrink-0">

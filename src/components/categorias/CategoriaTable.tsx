@@ -51,7 +51,7 @@ export function CategoriaTable({ categorias, isLoading, onEdit }: CategoriaTable
     <>
       <Table>
         <TableHeader>
-          <TableRow className="border-white/5 hover:bg-transparent">
+          <TableRow className="border-line hover:bg-transparent">
             <TableHead className="w-12"></TableHead>
             <TableHead>Nome</TableHead>
             <TableHead>Tipo</TableHead>
@@ -70,7 +70,7 @@ export function CategoriaTable({ categorias, isLoading, onEdit }: CategoriaTable
             return (
               <TableRow
                 key={categoria.id}
-                className="border-white/5 group hover:bg-card/5 transition-colors"
+                className="border-line group hover:bg-card/5 transition-colors"
               >
                 <TableCell>
                   <div

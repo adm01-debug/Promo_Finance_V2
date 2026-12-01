@@ -135,7 +135,7 @@ export function ContasReceberConteudoConteudo({
         >
           <Table>
             <TableHeader>
-              <tr className="bg-card/[0.02] border-b border-white/5">
+              <tr className="bg-card/[0.02] border-b border-line">
                 <th className="w-16 p-6 text-center">
                   <Checkbox checked={isAllSelected} onChange={selectAll} />
                 </th>
@@ -183,7 +183,7 @@ export function ContasReceberConteudoConteudo({
                 <th className="w-20 p-6"></th>
               </tr>
             </TableHeader>
-            <TableBody className="divide-y divide-white/5">
+            <TableBody className="divide-y divide-line">
               {sortedContas.length === 0 ? (
                 <tr>
                   <TableCell colSpan={colCount} className="p-0 h-[400px]">

@@ -74,7 +74,7 @@ export function ContasReceberKanban({ contas, onSelectConta }: ContasReceberKanb
           <div key={col.id} className="space-y-4">
             <Card
               className={cn(
-                'border-none bg-background/20 backdrop-blur-3xl shadow-xl rounded-2xl overflow-hidden ring-1 ring-white/10',
+                'border-none bg-background/20 backdrop-blur-3xl shadow-xl rounded-2xl overflow-hidden ring-1 ring-line-2',
                 col.ring
               )}
             >
@@ -90,7 +90,7 @@ export function ContasReceberKanban({ contas, onSelectConta }: ContasReceberKanb
                   </div>
                   <Badge
                     variant="outline"
-                    className="text-[10px] font-black border-white/10 bg-card/5 rounded-md px-2 py-0.5"
+                    className="text-[10px] font-black border-line-2 bg-card/5 rounded-md px-2 py-0.5"
                   >
                     {items.length}
                   </Badge>
@@ -109,7 +109,7 @@ export function ContasReceberKanban({ contas, onSelectConta }: ContasReceberKanb
             <ScrollArea className="h-[600px] rounded-[1.5rem] pr-2">
               <div className="space-y-3 p-1">
                 {items.length === 0 ? (
-                  <div className="rounded-2xl border border-dashed border-white/5 p-8 text-center bg-black/10">
+                  <div className="rounded-2xl border border-dashed border-line p-8 text-center bg-black/10">
                     <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/20 italic">
                       Nenhum título
                     </p>
@@ -125,7 +125,7 @@ export function ContasReceberKanban({ contas, onSelectConta }: ContasReceberKanb
                         transition={{ delay: i * 0.05 }}
                         onClick={() => onSelectConta(conta)}
                         className={cn(
-                          'p-4 rounded-[1.25rem] border border-white/5 bg-background/30 backdrop-blur-md cursor-pointer hover:shadow-2xl transition-all duration-500 group relative overflow-hidden ring-1 ring-white/5 hover:ring-white/20',
+                          'p-4 rounded-[1.25rem] border border-line bg-background/30 backdrop-blur-md cursor-pointer hover:shadow-2xl transition-all duration-500 group relative overflow-hidden ring-1 ring-line hover:ring-line-2',
                           col.bg
                         )}
                       >

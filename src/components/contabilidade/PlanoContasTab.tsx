@@ -89,7 +89,7 @@ export function PlanoContasTab({ empresaId }: Props) {
   };
 
   return (
-    <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-2xl rounded-[2.5rem] overflow-hidden ring-1 ring-white/10 relative group">
+    <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-2xl rounded-[2.5rem] overflow-hidden ring-1 ring-line-2 relative group">
       <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent pointer-events-none opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-700" />
       <CardHeader className="p-8 pb-4 relative z-10">
         <div className="flex flex-wrap items-center justify-between gap-6">
@@ -113,7 +113,7 @@ export function PlanoContasTab({ empresaId }: Props) {
               variant="outline"
               onClick={() => setHistoryOpen(true)}
               disabled={!empresaId}
-              className="h-12 rounded-2xl border-white/10 bg-card/5 hover:bg-card/10 font-bold px-5 transition-all hover:translate-y-[-2px] active:translate-y-[0px]"
+              className="h-12 rounded-2xl border-line-2 bg-card/5 hover:bg-card/10 font-bold px-5 transition-all hover:translate-y-[-2px] active:translate-y-[0px]"
             >
               <History className="h-4 w-4 mr-2 text-primary" />
               Histórico
@@ -130,7 +130,7 @@ export function PlanoContasTab({ empresaId }: Props) {
               variant="outline"
               onClick={() => setAuditOpen(true)}
               disabled={!empresaId}
-              className="h-12 rounded-2xl border-white/10 bg-card/5 hover:bg-card/10 font-bold px-5 transition-all hover:translate-y-[-2px] active:translate-y-[0px]"
+              className="h-12 rounded-2xl border-line-2 bg-card/5 hover:bg-card/10 font-bold px-5 transition-all hover:translate-y-[-2px] active:translate-y-[0px]"
             >
               <ShieldCheck className="h-4 w-4 mr-2 text-success" />
               Auditar CFC
@@ -170,7 +170,7 @@ export function PlanoContasTab({ empresaId }: Props) {
                         value={form.codigo}
                         onChange={(e) => setForm({ ...form, codigo: e.target.value })}
                         placeholder="1.1.01.001"
-                        className="h-12 bg-card/5 border-white/10 rounded-xl font-bold transition-all focus:ring-primary/20"
+                        className="h-12 bg-card/5 border-line-2 rounded-xl font-bold transition-all focus:ring-primary/20"
                       />
                     </div>
                     <div className="space-y-2">
@@ -181,7 +181,7 @@ export function PlanoContasTab({ empresaId }: Props) {
                         value={form.codigo_referencial}
                         onChange={(e) => setForm({ ...form, codigo_referencial: e.target.value })}
                         placeholder="1.01.01.01.01"
-                        className="h-12 bg-card/5 border-white/10 rounded-xl font-bold transition-all focus:ring-primary/20"
+                        className="h-12 bg-card/5 border-line-2 rounded-xl font-bold transition-all focus:ring-primary/20"
                       />
                     </div>
                   </div>
@@ -192,7 +192,7 @@ export function PlanoContasTab({ empresaId }: Props) {
                     <Input
                       value={form.descricao}
                       onChange={(e) => setForm({ ...form, descricao: e.target.value })}
-                      className="h-12 bg-card/5 border-white/10 rounded-xl font-bold transition-all focus:ring-primary/20"
+                      className="h-12 bg-card/5 border-line-2 rounded-xl font-bold transition-all focus:ring-primary/20"
                     />
                   </div>
                   <div className="grid grid-cols-2 gap-6">
@@ -204,10 +204,10 @@ export function PlanoContasTab({ empresaId }: Props) {
                         value={form.natureza}
                         onValueChange={(v) => setForm({ ...form, natureza: v })}
                       >
-                        <SelectTrigger className="h-12 rounded-xl border-white/10 bg-card/5 font-bold">
+                        <SelectTrigger className="h-12 rounded-xl border-line-2 bg-card/5 font-bold">
                           <SelectValue />
                         </SelectTrigger>
-                        <SelectContent className="rounded-2xl border-white/10 bg-background/95 backdrop-blur-xl">
+                        <SelectContent className="rounded-2xl border-line-2 bg-background/95 backdrop-blur-xl">
                           <SelectItem value="ativo">Ativo</SelectItem>
                           <SelectItem value="passivo">Passivo</SelectItem>
                           <SelectItem value="patrimonio">Patrimônio Líquido</SelectItem>
@@ -225,10 +225,10 @@ export function PlanoContasTab({ empresaId }: Props) {
                         value={form.tipo}
                         onValueChange={(v) => setForm({ ...form, tipo: v })}
                       >
-                        <SelectTrigger className="h-12 rounded-xl border-white/10 bg-card/5 font-bold">
+                        <SelectTrigger className="h-12 rounded-xl border-line-2 bg-card/5 font-bold">
                           <SelectValue />
                         </SelectTrigger>
-                        <SelectContent className="rounded-2xl border-white/10 bg-background/95 backdrop-blur-xl">
+                        <SelectContent className="rounded-2xl border-line-2 bg-background/95 backdrop-blur-xl">
                           <SelectItem value="sintetica">Sintética</SelectItem>
                           <SelectItem value="analitica">Analítica</SelectItem>
                         </SelectContent>
@@ -254,7 +254,7 @@ export function PlanoContasTab({ empresaId }: Props) {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="p-4 rounded-3xl bg-card/5 border border-white/5 flex items-center gap-4 group/stat"
+            className="p-4 rounded-3xl bg-card/5 border border-line flex items-center gap-4 group/stat"
           >
             <div className="p-3 rounded-2xl bg-primary/10 text-primary group-hover:scale-110 transition-transform">
               <BookOpen className="h-5 w-5" />
@@ -270,7 +270,7 @@ export function PlanoContasTab({ empresaId }: Props) {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="p-4 rounded-3xl bg-card/5 border border-white/5 flex items-center gap-4 group/stat"
+            className="p-4 rounded-3xl bg-card/5 border border-line flex items-center gap-4 group/stat"
           >
             <div className="p-3 rounded-2xl bg-purple-500/10 text-purple-400 group-hover:scale-110 transition-transform">
               <Layers className="h-5 w-5" />
@@ -286,7 +286,7 @@ export function PlanoContasTab({ empresaId }: Props) {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
-            className="p-4 rounded-3xl bg-card/5 border border-white/5 flex items-center gap-4 group/stat"
+            className="p-4 rounded-3xl bg-card/5 border border-line flex items-center gap-4 group/stat"
           >
             <div className="p-3 rounded-2xl bg-blue-500/10 text-blue-400 group-hover:scale-110 transition-transform">
               <TrendingUp className="h-5 w-5" />
@@ -302,7 +302,7 @@ export function PlanoContasTab({ empresaId }: Props) {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4 }}
-            className="p-4 rounded-3xl bg-card/5 border border-white/5 flex items-center gap-4 group/stat"
+            className="p-4 rounded-3xl bg-card/5 border border-line flex items-center gap-4 group/stat"
           >
             <div className="p-3 rounded-2xl bg-success/10 text-success group-hover:scale-110 transition-transform">
               <CheckCircle className="h-5 w-5" />
@@ -323,17 +323,17 @@ export function PlanoContasTab({ empresaId }: Props) {
               placeholder="Buscar por código, descrição ou referencial..."
               value={busca}
               onChange={(e) => setBusca(e.target.value)}
-              className="h-14 pl-12 bg-card/5 border-white/10 rounded-2xl font-bold text-lg transition-all focus:ring-primary/20 placeholder:text-muted-foreground/40"
+              className="h-14 pl-12 bg-card/5 border-line-2 rounded-2xl font-bold text-lg transition-all focus:ring-primary/20 placeholder:text-muted-foreground/40"
             />
           </div>
           <TooltipProvider>
             <Tooltip>
               <TooltipTrigger asChild>
-                <div className="text-[10px] font-black uppercase tracking-[0.2em] opacity-40 bg-card/5 px-5 py-4 rounded-2xl border border-white/5 cursor-help">
+                <div className="text-[10px] font-black uppercase tracking-[0.2em] opacity-40 bg-card/5 px-5 py-4 rounded-2xl border border-line cursor-help">
                   {filtered.length} / {contas.length} registros
                 </div>
               </TooltipTrigger>
-              <TooltipContent className="bg-background/95 backdrop-blur-xl border-white/10 p-4 rounded-2xl">
+              <TooltipContent className="bg-background/95 backdrop-blur-xl border-line-2 p-4 rounded-2xl">
                 <p className="text-xs font-bold">
                   Filtro ativo: <span className="text-primary">{busca || 'Nenhum'}</span>
                 </p>

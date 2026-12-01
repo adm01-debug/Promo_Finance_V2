@@ -150,7 +150,7 @@ export default function ContasReceber() {
 
   const headerActions = (
     <>
-      <div className="hidden lg:flex items-center gap-3 pr-3 border-r border-white/10">
+      <div className="hidden lg:flex items-center gap-3 pr-3 border-r border-line-2">
         <BankAccountSwitcher />
       </div>
       <div className="flex items-center gap-1 bg-black/20 rounded-xl p-1 shadow-inner">
@@ -211,7 +211,7 @@ export default function ContasReceber() {
           aria-label="Configurar webhooks"
           variant="outline"
           size="icon"
-          className="premium-button bg-transparent border-white/5 w-12 h-12"
+          className="premium-button bg-transparent border-line w-12 h-12"
           onClick={() => setWebhookDialogOpen(true)}
         >
           <Settings className="h-5 w-5" />

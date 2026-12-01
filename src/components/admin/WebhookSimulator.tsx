@@ -110,7 +110,7 @@ export function WebhookSimulator() {
 
   return (
     <div className="space-y-6">
-      <Card className="border-white/5 bg-black/40 backdrop-blur-xl">
+      <Card className="border-line bg-black/40 backdrop-blur-xl">
         <CardHeader>
           <div className="flex items-center justify-between">
             <div>
@@ -142,7 +142,7 @@ export function WebhookSimulator() {
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-            <Card className="bg-card/5 border-white/5 p-4 text-center">
+            <Card className="bg-card/5 border-line p-4 text-center">
               <p className="text-sm text-muted-foreground uppercase tracking-wider mb-1">
                 Cenários Executados
               </p>
@@ -168,7 +168,7 @@ export function WebhookSimulator() {
             </div>
           )}
 
-          <ScrollArea className="h-[300px] rounded-md border border-white/5 bg-black/20 p-4">
+          <ScrollArea className="h-[300px] rounded-md border border-line bg-black/20 p-4">
             <div className="space-y-3">
               {results.length === 0 ? (
                 <div className="flex flex-col items-center justify-center h-full py-10 text-muted-foreground">
@@ -179,7 +179,7 @@ export function WebhookSimulator() {
                 results.map((res) => (
                   <div
                     key={res.id}
-                    className="flex items-center justify-between p-2 rounded bg-card/5 border border-white/5"
+                    className="flex items-center justify-between p-2 rounded bg-card/5 border border-line"
                   >
                     <div className="flex items-center gap-3">
                       {res.success ? (

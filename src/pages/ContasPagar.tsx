@@ -84,7 +84,7 @@ export default function ContasPagar() {
 
   const headerActions = (
     <>
-      <div className="hidden lg:flex items-center gap-3 pr-3 border-r border-white/10">
+      <div className="hidden lg:flex items-center gap-3 pr-3 border-r border-line-2">
         <BankAccountSwitcher />
       </div>
       <div className="flex items-center gap-3">
@@ -107,7 +107,7 @@ export default function ContasPagar() {
         <Button
           size="lg"
           variant="outline"
-          className="premium-button bg-transparent border-white/10 hover:bg-destructive/10 hover:text-destructive"
+          className="premium-button bg-transparent border-line-2 hover:bg-destructive/10 hover:text-destructive"
           onClick={() => navigate('/contas-pagar/bloqueios')}
         >
           <ShieldAlert className="h-5 w-5" /> Auditoria

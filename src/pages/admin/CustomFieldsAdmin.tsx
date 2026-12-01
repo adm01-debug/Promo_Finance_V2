@@ -190,7 +190,7 @@ export default function CustomFieldsAdmin() {
                       definitions.map((def) => (
                         <TableRow
                           key={def.id}
-                          className="border-white/5 hover:bg-card/5 transition-colors"
+                          className="border-line hover:bg-card/5 transition-colors"
                         >
                           <TableCell>
                             <Badge

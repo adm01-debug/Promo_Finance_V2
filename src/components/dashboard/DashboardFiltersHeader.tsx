@@ -101,7 +101,7 @@ export function DashboardFiltersHeader({
         </Button>
       </div>
 
-      <div className="flex flex-col sm:flex-row items-center gap-4 p-2.5 rounded-2xl glass-effect bg-card/40 dark:bg-zinc-900/40 border border-white/20 dark:border-white/5 shadow-xl backdrop-blur-xl">
+      <div className="flex flex-col sm:flex-row items-center gap-4 p-2.5 rounded-2xl glass-effect bg-card/40 dark:bg-zinc-900/40 border border-line-2 dark:border-white/5 shadow-xl backdrop-blur-xl">
         <div className="flex items-center px-2">
           <LazyVisualValidator />
         </div>

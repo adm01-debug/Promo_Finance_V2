@@ -54,7 +54,7 @@ export function UploadStep({ parsing, inputRef, onFile }: Props) {
       <div
         className={cn(
           'border-2 border-dashed rounded-[2.5rem] p-12 text-center transition-all duration-700 cursor-pointer group/dropzone relative overflow-hidden',
-          'border-white/10 bg-card/[0.02] hover:border-primary/40 hover:bg-primary/5 hover:shadow-2xl'
+          'border-line-2 bg-card/[0.02] hover:border-primary/40 hover:bg-primary/5 hover:shadow-2xl'
         )}
         {...clickable(() => inputRef.current?.click())}
         onDragOver={(e) => e.preventDefault()}

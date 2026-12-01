@@ -89,8 +89,8 @@ export function PixRecebimento() {
         </Card>
       </div>
 
-      <Card className="border-none bg-background/40 backdrop-blur-xl shadow-2xl rounded-[2rem] overflow-hidden ring-1 ring-white/10">
-        <CardHeader className="border-b border-white/5 bg-card/[0.02] p-8">
+      <Card className="border-none bg-background/40 backdrop-blur-xl shadow-2xl rounded-[2rem] overflow-hidden ring-1 ring-line-2">
+        <CardHeader className="border-b border-line bg-card/[0.02] p-8">
           <CardTitle className="text-xl font-black tracking-tight flex items-center gap-2">
             <Clock className="h-5 w-5 text-primary" />
             Cobranças PIX Recentes
@@ -106,7 +106,7 @@ export function PixRecebimento() {
               </p>
             </div>
           ) : (
-            <div className="divide-y divide-white/5">
+            <div className="divide-y divide-line">
               {pixPayments.map((payment) => (
                 <div
                   key={payment.id}

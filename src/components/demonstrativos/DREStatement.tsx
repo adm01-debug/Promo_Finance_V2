@@ -50,7 +50,7 @@ export const DREStatement = ({
   ];
 
   return (
-    <Card className="border-none bg-card/[0.02] backdrop-blur-3xl shadow-[0_48px_96px_-24px_rgba(0,0,0,0.6)] rounded-[3rem] overflow-hidden ring-1 ring-white/10 relative group/card">
+    <Card className="border-none bg-card/[0.02] backdrop-blur-3xl shadow-[0_48px_96px_-24px_rgba(0,0,0,0.6)] rounded-[3rem] overflow-hidden ring-1 ring-line-2 relative group/card">
       {/* Decorative gradient overlay */}
       <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-purple-500/5 pointer-events-none" />
 
@@ -72,8 +72,8 @@ export const DREStatement = ({
             </div>
           </div>
 
-          <div className="flex items-center gap-6 flex-wrap bg-card/[0.03] p-3.5 rounded-[2.5rem] border border-white/10 backdrop-blur-md shadow-2xl ring-1 ring-white/10">
-            <div className="flex items-center gap-3 px-6 py-2 rounded-[1.5rem] bg-card/5 border border-white/10">
+          <div className="flex items-center gap-6 flex-wrap bg-card/[0.03] p-3.5 rounded-[2.5rem] border border-line-2 backdrop-blur-md shadow-2xl ring-1 ring-line-2">
+            <div className="flex items-center gap-3 px-6 py-2 rounded-[1.5rem] bg-card/5 border border-line-2">
               <span className="text-xs font-bold uppercase tracking-widest opacity-50">Regime</span>
               <Badge
                 variant="outline"
@@ -167,11 +167,11 @@ export const DREStatement = ({
             <Skeleton className="h-96 w-full rounded-2xl bg-card/5" />
           </div>
         ) : (
-          <div className="rounded-[2.5rem] border border-white/10 overflow-hidden bg-black/40 shadow-[0_24px_48px_rgba(0,0,0,0.4)] backdrop-blur-2xl">
+          <div className="rounded-[2.5rem] border border-line-2 overflow-hidden bg-black/40 shadow-[0_24px_48px_rgba(0,0,0,0.4)] backdrop-blur-2xl">
             <div className="overflow-x-auto">
               <table className="w-full border-collapse">
                 <thead>
-                  <tr className="bg-card/[0.02] border-b border-white/5">
+                  <tr className="bg-card/[0.02] border-b border-line">
                     <th className="text-left p-6 font-black text-[10px] uppercase tracking-[0.2em] text-muted-foreground/60">
                       Ref.
                     </th>
@@ -186,7 +186,7 @@ export const DREStatement = ({
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/5">
+                <tbody className="divide-y divide-line">
                   {dre.linhas.map((linha, index) => (
                     <motion.tr
                       key={linha.codigo}
@@ -270,7 +270,7 @@ export const DREStatement = ({
           </div>
         )}
 
-        <div className="mt-8 flex items-center gap-3 p-6 rounded-2xl bg-card/[0.02] border border-white/5">
+        <div className="mt-8 flex items-center gap-3 p-6 rounded-2xl bg-card/[0.02] border border-line">
           <div className="p-2 rounded-lg bg-card/5">
             <Settings2 className="h-4 w-4 text-muted-foreground" />
           </div>

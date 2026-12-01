@@ -100,7 +100,7 @@ export function SpedContabilTab({ tipo, empresaId }: Props) {
         onDownloadZip={() => s.validacoesArquivo && s.handleDownloadZip(s.validacoesArquivo)}
       />
 
-      <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-2xl rounded-[2.5rem] overflow-hidden ring-1 ring-white/10 relative group">
+      <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-2xl rounded-[2.5rem] overflow-hidden ring-1 ring-line-2 relative group">
         <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-transparent pointer-events-none opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-700" />
 
         <CardHeader className="p-10 pb-6 relative z-10">
@@ -143,7 +143,7 @@ export function SpedContabilTab({ tipo, empresaId }: Props) {
                 max={new Date().getFullYear()}
                 value={s.ano}
                 onChange={(e) => s.setAno(Number(e.target.value))}
-                className="h-14 bg-card/5 border-white/10 rounded-2xl font-black text-xl tracking-tighter focus:ring-primary/40 focus:border-primary transition-all text-center"
+                className="h-14 bg-card/5 border-line-2 rounded-2xl font-black text-xl tracking-tighter focus:ring-primary/40 focus:border-primary transition-all text-center"
               />
             </div>
 
@@ -153,7 +153,7 @@ export function SpedContabilTab({ tipo, empresaId }: Props) {
                   disabled={!empresaId}
                   variant="outline"
                   onClick={() => s.setPreviewOpen(true)}
-                  className="flex-1 h-14 rounded-2xl border-white/10 bg-card/5 hover:bg-card/10 font-bold gap-3 transition-all hover:translate-y-[-2px] active:translate-y-[0px]"
+                  className="flex-1 h-14 rounded-2xl border-line-2 bg-card/5 hover:bg-card/10 font-bold gap-3 transition-all hover:translate-y-[-2px] active:translate-y-[0px]"
                 >
                   <FileSearch className="h-5 w-5 text-primary" />
                   Pré-visualizar
@@ -164,7 +164,7 @@ export function SpedContabilTab({ tipo, empresaId }: Props) {
                 disabled={!empresaId}
                 variant="outline"
                 onClick={() => s.setWizardOpen(true)}
-                className="flex-1 h-14 rounded-2xl border-white/10 bg-card/5 hover:bg-card/10 font-bold gap-3 transition-all hover:translate-y-[-2px] active:translate-y-[0px]"
+                className="flex-1 h-14 rounded-2xl border-line-2 bg-card/5 hover:bg-card/10 font-bold gap-3 transition-all hover:translate-y-[-2px] active:translate-y-[0px]"
               >
                 <Wand2 className="h-5 w-5 text-purple-400" />
                 Inteligência Assistida
@@ -191,7 +191,7 @@ export function SpedContabilTab({ tipo, empresaId }: Props) {
               animate={{ opacity: 1, scale: 1 }}
               className={cn(
                 'flex items-center gap-4 rounded-[1.5rem] border p-6 backdrop-blur-md shadow-lg',
-                s.exportStatus === 'queued' && 'border-white/10 bg-card/5 text-muted-foreground',
+                s.exportStatus === 'queued' && 'border-line-2 bg-card/5 text-muted-foreground',
                 s.exportStatus === 'processing' && 'border-primary/20 bg-primary/5 text-primary',
                 s.exportStatus === 'done' && 'border-success/20 bg-success/5 text-success',
                 s.exportStatus === 'error' &&
@@ -245,7 +245,7 @@ export function SpedContabilTab({ tipo, empresaId }: Props) {
         </CardContent>
       </Card>
 
-      <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-2xl rounded-[2.5rem] overflow-hidden ring-1 ring-white/10 relative mt-10">
+      <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-2xl rounded-[2.5rem] overflow-hidden ring-1 ring-line-2 relative mt-10">
         <CardHeader className="p-10 pb-6 relative z-10">
           <div>
             <CardTitle className="text-3xl font-black tracking-tight">

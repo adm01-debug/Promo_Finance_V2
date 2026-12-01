@@ -181,7 +181,7 @@ export function RazaoDiarioTab({ empresaId, ano }: Props) {
 
   if (!empresaId) {
     return (
-      <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-2xl rounded-[2.5rem] overflow-hidden ring-1 ring-white/10 relative group p-12">
+      <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-2xl rounded-[2.5rem] overflow-hidden ring-1 ring-line-2 relative group p-12">
         <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent pointer-events-none" />
         <CardContent className="relative z-10 text-center space-y-4">
           <div className="p-4 bg-primary/10 rounded-3xl w-fit mx-auto animate-pulse">
@@ -204,7 +204,7 @@ export function RazaoDiarioTab({ empresaId, ano }: Props) {
       : `${razao.length.toLocaleString('pt-BR')} contas`;
 
   return (
-    <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-2xl rounded-[2.5rem] overflow-hidden ring-1 ring-white/10 relative group">
+    <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-2xl rounded-[2.5rem] overflow-hidden ring-1 ring-line-2 relative group">
       <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent pointer-events-none opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-700" />
       <CardHeader className="p-8 pb-4 relative z-10">
         <div className="flex flex-wrap items-center justify-between gap-6">
@@ -252,7 +252,7 @@ export function RazaoDiarioTab({ empresaId, ano }: Props) {
           countLabel={countLabel}
         />
 
-        <div className="flex flex-wrap items-center justify-between gap-6 bg-card/[0.03] p-4 rounded-3xl border border-white/5">
+        <div className="flex flex-wrap items-center justify-between gap-6 bg-card/[0.03] p-4 rounded-3xl border border-line">
           <div className="flex items-center gap-4">
             <FilterPresetsManager
               entityType="razao-diario"
@@ -264,7 +264,7 @@ export function RazaoDiarioTab({ empresaId, ano }: Props) {
               type="single"
               value={modo}
               onValueChange={(v) => v && setModo(v as 'diario' | 'razao')}
-              className="bg-background/40 p-1 rounded-2xl border border-white/5"
+              className="bg-background/40 p-1 rounded-2xl border border-line"
             >
               <ToggleGroupItem
                 value="diario"
@@ -292,14 +292,14 @@ export function RazaoDiarioTab({ empresaId, ano }: Props) {
               <Button
                 size="sm"
                 variant="outline"
-                className="h-10 rounded-2xl font-black gap-2 border-white/10 bg-card/5 hover:bg-card/10 px-6 transition-all hover:translate-y-[-2px]"
+                className="h-10 rounded-2xl font-black gap-2 border-line-2 bg-card/5 hover:bg-card/10 px-6 transition-all hover:translate-y-[-2px]"
               >
                 <Download className="h-4 w-4 text-primary" /> Exportar Livros
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent
               align="end"
-              className="w-56 p-2 rounded-2xl border-white/10 bg-background/95 backdrop-blur-xl"
+              className="w-56 p-2 rounded-2xl border-line-2 bg-background/95 backdrop-blur-xl"
             >
               <DropdownMenuLabel className="text-[10px] font-black uppercase tracking-widest opacity-40 px-3 py-2">
                 Selecionar Formato

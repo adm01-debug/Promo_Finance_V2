@@ -112,7 +112,7 @@ export function EmpresaSwitcher() {
   return (
     <div className="flex items-center gap-2">
       {/* Quick switch pills - 4 empresas do Grupo Promo Brindes */}
-      <div className="hidden lg:flex items-center gap-1.5 p-1 rounded-2xl bg-card/5 border border-white/10 backdrop-blur-sm">
+      <div className="hidden lg:flex items-center gap-1.5 p-1 rounded-2xl bg-card/5 border border-line-2 backdrop-blur-sm">
         {quickAccess.map((v) => {
           const label = v.empresa.nome_fantasia || v.empresa.razao_social;
           const isActive = v.empresa_id === currentId;
@@ -128,7 +128,7 @@ export function EmpresaSwitcher() {
                     'relative h-9 px-3 rounded-xl flex items-center gap-2 text-[10px] font-black transition-all duration-500 border group',
                     isActive
                       ? 'bg-primary text-primary-foreground border-primary shadow-[0_8px_20px_-4px_rgba(var(--primary),0.4)] scale-105 z-10'
-                      : 'bg-transparent text-foreground/40 border-transparent hover:bg-card/10 hover:text-white hover:border-white/10'
+                      : 'bg-transparent text-foreground/40 border-transparent hover:bg-card/10 hover:text-white hover:border-line-2'
                   )}
                 >
                   <span className="tracking-tighter uppercase whitespace-nowrap">
@@ -150,7 +150,7 @@ export function EmpresaSwitcher() {
               </TooltipTrigger>
               <TooltipContent
                 side="bottom"
-                className="text-[10px] font-bold bg-background/95 backdrop-blur-md border-white/10"
+                className="text-[10px] font-bold bg-background/95 backdrop-blur-md border-line-2"
               >
                 <div className="flex flex-col gap-0.5">
                   <span className="text-foreground uppercase tracking-wider">{label}</span>
@@ -172,7 +172,7 @@ export function EmpresaSwitcher() {
             role="combobox"
             aria-expanded={open}
             aria-controls={listaId}
-            className="gap-2 max-w-[260px] h-10 rounded-xl border-white/10 bg-card/5 hover:bg-card/10 text-foreground transition-all duration-300"
+            className="gap-2 max-w-[260px] h-10 rounded-xl border-line-2 bg-card/5 hover:bg-card/10 text-foreground transition-all duration-300"
             aria-label="Selecionar empresa"
           >
             <Building2 className="h-4 w-4 shrink-0 text-primary" />

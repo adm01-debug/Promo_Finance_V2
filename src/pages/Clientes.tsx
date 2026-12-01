@@ -304,7 +304,7 @@ export default function Clientes() {
               >
                 <Table>
                   <TableHeader>
-                    <TableRow className="hover:bg-transparent border-b border-white/5">
+                    <TableRow className="hover:bg-transparent border-b border-line">
                       <TableHead className="w-[250px] text-caption p-6">Cliente</TableHead>
                       <TableHead className="text-caption p-6">Contato</TableHead>
                       <TableHead className="text-caption p-6">Localização</TableHead>
@@ -319,7 +319,7 @@ export default function Clientes() {
                       <TableHead className="w-[80px] p-6"></TableHead>
                     </TableRow>
                   </TableHeader>
-                  <TableBody className="divide-y divide-white/5">
+                  <TableBody className="divide-y divide-line">
                     {clientes.length === 0 ? (
                       <TableRow>
                         <TableCell colSpan={7} className="p-0">

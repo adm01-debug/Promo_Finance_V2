@@ -52,7 +52,7 @@ export function RegressionTab({
   return (
     <div className="space-y-8">
       <div className="grid md:grid-cols-3 gap-6">
-        <Card className="bg-card/5 border-white/5 premium-card">
+        <Card className="bg-card/5 border-line premium-card">
           <CardHeader className="p-4">
             <CardTitle className="text-sm text-foreground">Referência</CardTitle>
           </CardHeader>
@@ -73,7 +73,7 @@ export function RegressionTab({
           </CardContent>
         </Card>
 
-        <Card className="bg-card/5 border-white/5 premium-card">
+        <Card className="bg-card/5 border-line premium-card">
           <CardHeader className="p-4">
             <CardTitle className="text-sm text-foreground">Atual</CardTitle>
           </CardHeader>
@@ -98,7 +98,7 @@ export function RegressionTab({
           </CardContent>
         </Card>
 
-        <Card className="bg-card/5 border-white/5 premium-card">
+        <Card className="bg-card/5 border-line premium-card">
           <CardHeader className="p-4">
             <CardTitle className="text-sm text-foreground">Ferramentas de Comparação</CardTitle>
           </CardHeader>
@@ -160,7 +160,7 @@ export function RegressionTab({
         </Card>
       </div>
 
-      <div className="border border-white/5 rounded-2xl bg-black p-4 min-h-[400px]">
+      <div className="border border-line rounded-2xl bg-black p-4 min-h-[400px]">
         {viewMode === 'side-by-side' && (
           <div className="grid grid-cols-2 gap-4 h-full">
             <div className="space-y-2">

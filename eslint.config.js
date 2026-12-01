@@ -11,6 +11,7 @@ import noUncheckedSupabaseResult from './eslint-rules/no-unchecked-supabase-resu
 import noDateOnlyConstructor from './eslint-rules/no-date-only-constructor.js';
 import iconButtonNeedsLabel from './eslint-rules/icon-button-needs-label.js';
 import queryHandlesError from './eslint-rules/query-handles-error.js';
+import noRawWhiteAlpha from './eslint-rules/no-raw-white-alpha.js';
 
 export default tseslint.config(
   {
@@ -46,6 +47,7 @@ export default tseslint.config(
           'no-date-only-constructor': noDateOnlyConstructor,
           'icon-button-needs-label': iconButtonNeedsLabel,
           'query-handles-error': queryHandlesError,
+          'no-raw-white-alpha': noRawWhiteAlpha,
         },
       },
       'jsx-a11y': jsxA11y,
@@ -123,6 +125,11 @@ export default tseslint.config(
       // 21h do dia anterior em BRT. Use `parseDateOnly` (src/lib/formatters).
       // Sem allowlist: ocorrência nova reprova o lint.
       'local/no-date-only-constructor': 'error',
+
+      // ─── Tema claro (E-141) ────────────────────────────────────────────────
+      // border-/ring-/divide-/bg-/text-white/NN somem no tema claro. Use
+      // border-line / border-line-2 (tokens Vela que trocam com o tema).
+      'local/no-raw-white-alpha': 'error',
 
       // ─── Fonte única de configuração ───────────────────────────────────────────────────────────────────────────────────────
       // Nenhum arquivo pode ler `import.meta.env.VITE_*` diretamente.
@@ -250,6 +257,14 @@ export default tseslint.config(
     ],
     rules: {
       'local/query-handles-error': 'error',
+    },
+  },
+  // Login: o fundo aurora é sempre escuro (#05060d, index.css .vela-aurora),
+  // então branco translúcido ali é intencional nos dois temas.
+  {
+    files: ['src/pages/Auth.tsx'],
+    rules: {
+      'local/no-raw-white-alpha': 'off',
     },
   },
   // env.ts é a única fonte legítima para leitura direta de VITE_*

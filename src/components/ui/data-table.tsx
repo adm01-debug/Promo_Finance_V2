@@ -151,13 +151,13 @@ export function DataTable<T>({
   return (
     <div
       className={cn(
-        'bg-background/20 backdrop-blur-3xl rounded-[2.5rem] border border-white/10 shadow-2xl overflow-hidden',
+        'bg-background/20 backdrop-blur-3xl rounded-[2.5rem] border border-line-2 shadow-2xl overflow-hidden',
         className
       )}
     >
       <div className="overflow-x-auto">
         <table className="w-full">
-          <thead className="bg-card/[0.02] border-b border-white/5">
+          <thead className="bg-card/[0.02] border-b border-line">
             <tr>
               {selectable && (
                 <th className="w-12 px-4 py-3">
@@ -200,7 +200,7 @@ export function DataTable<T>({
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-white/5">
+          <tbody className="divide-y divide-line">
             {loading ? (
               <tr>
                 <td
@@ -270,7 +270,7 @@ export function DataTable<T>({
         </table>
       </div>
       {pagination && sortedData.length > 0 && (
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 px-6 py-6 border-t border-white/5 bg-black/20 backdrop-blur-xl">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 px-6 py-6 border-t border-line bg-black/20 backdrop-blur-xl">
           <div className="flex items-center gap-2">
             <span className="text-sm text-muted-foreground">Mostrando</span>
             <select

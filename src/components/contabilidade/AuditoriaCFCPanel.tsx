@@ -56,7 +56,7 @@ export function AuditoriaCFCPanel({ resultado, empresa, className, compact = fal
   return (
     <Card
       className={cn(
-        'border-none bg-background/20 backdrop-blur-3xl shadow-2xl rounded-[2rem] overflow-hidden ring-1 ring-white/10 relative group',
+        'border-none bg-background/20 backdrop-blur-3xl shadow-2xl rounded-[2rem] overflow-hidden ring-1 ring-line-2 relative group',
         className
       )}
     >
@@ -90,7 +90,7 @@ export function AuditoriaCFCPanel({ resultado, empresa, className, compact = fal
               <Button
                 size="sm"
                 variant="outline"
-                className="rounded-xl font-bold gap-2 border-white/10 bg-card/5 hover:bg-card/10"
+                className="rounded-xl font-bold gap-2 border-line-2 bg-card/5 hover:bg-card/10"
                 onClick={() => exportAuditoriaCFCCSV(resultado, empresa)}
                 disabled={tudoOk}
               >
@@ -99,7 +99,7 @@ export function AuditoriaCFCPanel({ resultado, empresa, className, compact = fal
               <Button
                 size="sm"
                 variant="outline"
-                className="rounded-xl font-bold gap-2 border-white/10 bg-card/5 hover:bg-card/10"
+                className="rounded-xl font-bold gap-2 border-line-2 bg-card/5 hover:bg-card/10"
                 onClick={() => exportAuditoriaCFCPDF(resultado, empresa)}
                 disabled={tudoOk}
               >

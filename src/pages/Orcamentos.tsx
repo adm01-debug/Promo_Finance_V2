@@ -254,7 +254,7 @@ const Orcamentos = () => {
                       return (
                         <div
                           key={budget.id}
-                          className="group p-4 rounded-2xl bg-card/5 border border-white/5 hover:border-border transition-all"
+                          className="group p-4 rounded-2xl bg-card/5 border border-line hover:border-border transition-all"
                         >
                           <div className="flex justify-between items-start mb-4">
                             <div>
