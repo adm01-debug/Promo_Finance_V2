@@ -8,7 +8,7 @@
     },
     {
       "detalhe": [
-        "252355 linhas com mais de 7 dias"
+        "252473 linhas com mais de 7 dias"
       ],
       "tipo": "historico_cron_sem_limpeza"
     },
@@ -30,10 +30,10 @@
       "max_worker_processes": "6"
     },
     "historico": {
-      "bytes": 151584768,
-      "linhas": 265432,
+      "bytes": 151674880,
+      "linhas": 265553,
       "mais_antigo": "2026-08-23T12:00:00Z",
-      "mais_de_7_dias": 252355
+      "mais_de_7_dias": 252473
     },
     "horas_paradas_7d": [],
     "jobs": [
@@ -267,7 +267,7 @@
         ],
         "duracao_max_s_7d": 0,
         "execucoes_24h": 24,
-        "execucoes_7d": 45,
+        "execucoes_7d": 46,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "enviar-relatorios-tributarios",
@@ -523,7 +523,7 @@
         ],
         "duracao_max_s_7d": 0,
         "execucoes_24h": 24,
-        "execucoes_7d": 131,
+        "execucoes_7d": 133,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "reprocessar-creditos-ibscbs",
@@ -1497,10 +1497,10 @@
   ],
   "fonte": "scripts/inventario/banco.sql + GET /functions + .from() em src/ e supabase/functions/ (scripts/inventario/gerar-banco.mjs)",
   "format_version": 1,
-  "medido_em": "2026-12-01T00:08:56Z",
+  "medido_em": "2026-12-01T01:39:38Z",
   "origem": {
-    "tabelas_em_comum_com_types_ts": 271,
-    "tabelas_em_types_ts": 271
+    "tabelas_em_comum_com_types_ts": 273,
+    "tabelas_em_types_ts": 273
   },
   "resumo": {
     "cron_ativos": 40,
@@ -1513,7 +1513,7 @@
     "postgres": "17.6",
     "tabelas_public": 273,
     "tabelas_sem_rls": 0,
-    "tamanho_bytes": 457223315,
+    "tamanho_bytes": 457862291,
     "triggers_public": 192,
     "views_public": 18
   },
@@ -2059,9 +2059,9 @@
       }
     },
     {
-      "bytes": 917504,
+      "bytes": 925696,
       "citada_no_banco": false,
-      "linhas": 3889,
+      "linhas": 3935,
       "linhas_exatas": true,
       "nome": "auth_logs",
       "policies": 3,
@@ -2254,7 +2254,7 @@
       }
     },
     {
-      "bytes": 7012352,
+      "bytes": 7004160,
       "citada_no_banco": true,
       "linhas": 24561,
       "linhas_exatas": true,
@@ -2421,7 +2421,7 @@
     {
       "bytes": 81920,
       "citada_no_banco": true,
-      "linhas": 2,
+      "linhas": 3,
       "linhas_exatas": true,
       "nome": "catalogos_tributarios_health_history",
       "policies": 1,
@@ -2721,7 +2721,7 @@
     {
       "bytes": 1073152,
       "citada_no_banco": true,
-      "linhas": 1898,
+      "linhas": 1904,
       "linhas_exatas": true,
       "nome": "cron_job_logs",
       "policies": 1,
@@ -2824,7 +2824,7 @@
       }
     },
     {
-      "bytes": 97370112,
+      "bytes": 97648640,
       "citada_no_banco": true,
       "linhas": 291941,
       "linhas_exatas": false,
@@ -3456,7 +3456,7 @@
     {
       "bytes": 39182336,
       "citada_no_banco": false,
-      "linhas": 30397,
+      "linhas": 30866,
       "linhas_exatas": true,
       "nome": "frontend_performance_logs",
       "policies": 2,
@@ -3681,7 +3681,7 @@
     {
       "bytes": 2236416,
       "citada_no_banco": true,
-      "linhas": 2359,
+      "linhas": 2363,
       "linhas_exatas": true,
       "nome": "integrity_alerts",
       "policies": 2,
@@ -3771,7 +3771,7 @@
     {
       "bytes": 4636672,
       "citada_no_banco": true,
-      "linhas": 3427,
+      "linhas": 3444,
       "linhas_exatas": true,
       "nome": "login_attempts",
       "policies": 4,
@@ -4236,7 +4236,7 @@
     {
       "bytes": 4866048,
       "citada_no_banco": true,
-      "linhas": 5310,
+      "linhas": 5307,
       "linhas_exatas": true,
       "nome": "performance_alerts",
       "policies": 1,
@@ -4491,7 +4491,7 @@
     {
       "bytes": 13230080,
       "citada_no_banco": true,
-      "linhas": 6918,
+      "linhas": 6932,
       "linhas_exatas": true,
       "nome": "query_telemetry",
       "policies": 3,
@@ -4504,9 +4504,9 @@
       }
     },
     {
-      "bytes": 1310720,
+      "bytes": 1327104,
       "citada_no_banco": true,
-      "linhas": 3891,
+      "linhas": 3937,
       "linhas_exatas": true,
       "nome": "rate_limit_logs",
       "policies": 2,
@@ -5031,7 +5031,7 @@
     {
       "bytes": 15818752,
       "citada_no_banco": true,
-      "linhas": 7876,
+      "linhas": 7880,
       "linhas_exatas": true,
       "nome": "slow_query_alerts",
       "policies": 1,
@@ -5460,7 +5460,7 @@
       "triggers": 0,
       "uso_no_codigo": {
         "edges": 0,
-        "src": 7
+        "src": 6
       }
     },
     {

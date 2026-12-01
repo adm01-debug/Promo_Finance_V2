@@ -5,7 +5,7 @@
     "urls": 9,
     "urls_protegidas": 0,
     "itens_de_menu": 92,
-    "hooks_distintos": 10,
+    "hooks_distintos": 11,
     "problemas": 92
   },
   "urls": [
@@ -41,8 +41,12 @@
       "papeis": [],
       "redireciona": null,
       "menu": [],
-      "arquivos_lidos": 10,
+      "arquivos_lidos": 11,
       "hooks": [
+        {
+          "nome": "usePrefersReducedMotion",
+          "arquivo": "src/hooks/usePrefersReducedMotion.ts"
+        },
         {
           "nome": "useTheme",
           "arquivo": "src/components/theme/ThemeContext.ts"
@@ -277,6 +281,12 @@
       "arquivo": "src/hooks/useDeviceDetection.ts",
       "rotas": [
         "/auth"
+      ]
+    },
+    "usePrefersReducedMotion": {
+      "arquivo": "src/hooks/usePrefersReducedMotion.ts",
+      "rotas": [
+        "/__especimes"
       ]
     },
     "useSmartBack": {
