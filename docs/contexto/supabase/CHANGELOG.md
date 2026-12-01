@@ -2,6 +2,14 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-01 15:21 UTC
+
+- **colunas** adicionado (2): `public.performance_alerts.notified_at`, `public.performance_alerts.notified_channels`
+- **colunas** alterado (1): `public.clientes.empresa_id`
+- **migrations** adicionado (4): `20261201144000_performance_alerts_trilha_de_entrega`, `20261201150000_clientes_insert_exige_empresa`, `20261201151000_clientes_tenant_predicado_unico`, `20261201152000_clientes_aposenta_owner_e_trava_empresa`
+- **policies (RLS)** removido (3): `public.clientes.clientes_owner_delete`, `public.clientes.clientes_owner_select`, `public.clientes.clientes_owner_update`
+- **policies (RLS)** alterado (5): `public.clientes.clientes_owner_insert`, `public.clientes.clientes_tenant_delete`, `public.clientes.clientes_tenant_insert`, `public.clientes.clientes_tenant_select`, `public.clientes.clientes_tenant_update`
+
 ## 2026-12-01 14:23 UTC
 
 - **indexes** adicionado (1): `public.idx_asaas_transfers_idempotency`

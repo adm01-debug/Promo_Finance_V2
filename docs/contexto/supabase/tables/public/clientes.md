@@ -8,7 +8,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 11 |
+| policies | 8 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -40,7 +40,7 @@
 | 19 | `observacoes` | `text` | sim |  |  | Dicionário estrutural da coluna observacoes em public.clientes. Papel funcional indicado pelo identificador: observacoes; o catálogo não especifica significado adicional. Tipo: text. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum |
 | 20 | `score` | `numeric(5,2)` | sim |  |  | Dicionário estrutural da coluna score em public.clientes. Papel funcional indicado pelo identificador: score; o catálogo não especifica significado adicional. Tipo: numeric(5,2). Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum |
 | 21 | `ativo` | `boolean` | sim | `true` |  | Dicionário estrutural da coluna ativo em public.clientes. Papel funcional indicado pelo identificador: ativo; o catálogo não especifica significado adicional. Tipo: boolean. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: true. Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum |
-| 22 | `empresa_id` | `uuid` | sim |  |  | Dicionário estrutural da coluna empresa_id em public.clientes. Papel funcional indicado pelo identificador: empresa_id; o catálogo não especifica significado adicional. Tipo: uuid. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum |
+| 22 | `empresa_id` | `uuid` | não |  |  | Dicionário estrutural da coluna empresa_id em public.clientes. Papel funcional indicado pelo identificador: empresa_id; o catálogo não especifica significado adicional. Tipo: uuid. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum |
 | 23 | `bitrix_contact_id` | `text` | sim |  |  | Dicionário estrutural da coluna bitrix_contact_id em public.clientes. Papel funcional indicado pelo identificador: bitrix_contact_id; o catálogo não especifica significado adicional. Tipo: text. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum |
 | 24 | `bitrix_company_id` | `text` | sim |  |  | Dicionário estrutural da coluna bitrix_company_id em public.clientes. Papel funcional indicado pelo identificador: bitrix_company_id; o catálogo não especifica significado adicional. Tipo: text. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum |
 
@@ -121,16 +121,6 @@
 | USING | `empresa_membro_ativo(empresa_id)` |
 | WITH CHECK | `empresa_membro_ativo(empresa_id)` |
 
-### `clientes_owner_delete`
-
-| campo | valor |
-|---|---|
-| comando | DELETE |
-| tipo | PERMISSIVE |
-| roles | authenticated |
-| USING | `(( SELECT auth.uid() AS uid) = user_id)` |
-| WITH CHECK |  |
-
 ### `clientes_owner_insert`
 
 | campo | valor |
@@ -139,27 +129,7 @@
 | tipo | PERMISSIVE |
 | roles | authenticated |
 | USING |  |
-| WITH CHECK | `((( SELECT ( SELECT auth.uid() AS uid) AS uid) = user_id) AND ((empresa_id IS NULL) OR empresa_membro_ativo(empresa_id)))` |
-
-### `clientes_owner_select`
-
-| campo | valor |
-|---|---|
-| comando | SELECT |
-| tipo | PERMISSIVE |
-| roles | authenticated |
-| USING | `(( SELECT auth.uid() AS uid) = user_id)` |
-| WITH CHECK |  |
-
-### `clientes_owner_update`
-
-| campo | valor |
-|---|---|
-| comando | UPDATE |
-| tipo | PERMISSIVE |
-| roles | authenticated |
-| USING | `(( SELECT ( SELECT auth.uid() AS uid) AS uid) = user_id)` |
-| WITH CHECK | `((( SELECT ( SELECT auth.uid() AS uid) AS uid) = user_id) AND ((empresa_id IS NULL) OR empresa_membro_ativo(empresa_id)))` |
+| WITH CHECK | `((( SELECT auth.uid() AS uid) = user_id) AND empresa_acessivel(empresa_id))` |
 
 ### `clientes_tenant_delete`
 
@@ -168,7 +138,7 @@
 | comando | DELETE |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `((empresa_id IS NULL) OR empresa_membro_ativo(empresa_id))` |
+| USING | `empresa_acessivel(empresa_id)` |
 | WITH CHECK |  |
 
 ### `clientes_tenant_insert`
@@ -179,7 +149,7 @@
 | tipo | PERMISSIVE |
 | roles | authenticated |
 | USING |  |
-| WITH CHECK | `((empresa_id IS NULL) OR empresa_membro_ativo(empresa_id))` |
+| WITH CHECK | `empresa_acessivel(empresa_id)` |
 
 ### `clientes_tenant_select`
 
@@ -188,7 +158,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `((empresa_id IS NULL) OR empresa_membro_ativo(empresa_id))` |
+| USING | `empresa_acessivel(empresa_id)` |
 | WITH CHECK |  |
 
 ### `clientes_tenant_update`
@@ -198,8 +168,8 @@
 | comando | UPDATE |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `((empresa_id IS NULL) OR empresa_membro_ativo(empresa_id))` |
-| WITH CHECK | `((empresa_id IS NULL) OR empresa_membro_ativo(empresa_id))` |
+| USING | `empresa_acessivel(empresa_id)` |
+| WITH CHECK | `empresa_acessivel(empresa_id)` |
 
 
 ## Triggers

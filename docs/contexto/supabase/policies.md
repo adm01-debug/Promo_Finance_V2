@@ -152,14 +152,11 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.clientes | Operacional+ can manage clientes | ALL | PERMISSIVE | authenticated | `(has_any_role(auth.uid(), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AND empresa_membro_ativo(empresa_id))` | `(has_any_role(auth.uid(), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AND empresa_membro_ativo(empresa_id))` |
 | public.clientes | clientes_grupo_select | SELECT | PERMISSIVE | authenticated | `((empresa_id IS NOT NULL) AND (empresa_id IN ( SELECT user_empresas.empresa_id    FROM user_empresas   WHERE ((user_empresas.user_id = ( SELECT auth.uid() AS uid)) AND (user_empresas.ativo = true)))))` |  |
 | public.clientes | clientes_grupo_update | UPDATE | PERMISSIVE | authenticated | `empresa_membro_ativo(empresa_id)` | `empresa_membro_ativo(empresa_id)` |
-| public.clientes | clientes_owner_delete | DELETE | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
-| public.clientes | clientes_owner_insert | INSERT | PERMISSIVE | authenticated |  | `((( SELECT ( SELECT auth.uid() AS uid) AS uid) = user_id) AND ((empresa_id IS NULL) OR empresa_membro_ativo(empresa_id)))` |
-| public.clientes | clientes_owner_select | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) = user_id)` |  |
-| public.clientes | clientes_owner_update | UPDATE | PERMISSIVE | authenticated | `(( SELECT ( SELECT auth.uid() AS uid) AS uid) = user_id)` | `((( SELECT ( SELECT auth.uid() AS uid) AS uid) = user_id) AND ((empresa_id IS NULL) OR empresa_membro_ativo(empresa_id)))` |
-| public.clientes | clientes_tenant_delete | DELETE | PERMISSIVE | authenticated | `((empresa_id IS NULL) OR empresa_membro_ativo(empresa_id))` |  |
-| public.clientes | clientes_tenant_insert | INSERT | PERMISSIVE | authenticated |  | `((empresa_id IS NULL) OR empresa_membro_ativo(empresa_id))` |
-| public.clientes | clientes_tenant_select | SELECT | PERMISSIVE | authenticated | `((empresa_id IS NULL) OR empresa_membro_ativo(empresa_id))` |  |
-| public.clientes | clientes_tenant_update | UPDATE | PERMISSIVE | authenticated | `((empresa_id IS NULL) OR empresa_membro_ativo(empresa_id))` | `((empresa_id IS NULL) OR empresa_membro_ativo(empresa_id))` |
+| public.clientes | clientes_owner_insert | INSERT | PERMISSIVE | authenticated |  | `((( SELECT auth.uid() AS uid) = user_id) AND empresa_acessivel(empresa_id))` |
+| public.clientes | clientes_tenant_delete | DELETE | PERMISSIVE | authenticated | `empresa_acessivel(empresa_id)` |  |
+| public.clientes | clientes_tenant_insert | INSERT | PERMISSIVE | authenticated |  | `empresa_acessivel(empresa_id)` |
+| public.clientes | clientes_tenant_select | SELECT | PERMISSIVE | authenticated | `empresa_acessivel(empresa_id)` |  |
+| public.clientes | clientes_tenant_update | UPDATE | PERMISSIVE | authenticated | `empresa_acessivel(empresa_id)` | `empresa_acessivel(empresa_id)` |
 | public.cnaes | cnaes_select_authenticated | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.cnaes | cnaes_write_admin | ALL | PERMISSIVE | authenticated | `has_role(( SELECT ( SELECT auth.uid() AS uid) AS uid), 'admin'::app_role)` | `has_role(( SELECT ( SELECT auth.uid() AS uid) AS uid), 'admin'::app_role)` |
 | public.cnpja_cache | cnpja_cache_service_role_only | ALL | PERMISSIVE | service_role | `true` | `true` |

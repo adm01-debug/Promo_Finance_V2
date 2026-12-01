@@ -20,17 +20,17 @@ Gerado automaticamente a cada 10 min pelo workflow `contexto` (job `banco`). **N
 | categoria | quantidade |
 |---|---|
 | tabelas | 273 |
-| colunas | 3940 |
+| colunas | 3942 |
 | views | 18 |
 | functions | 235 |
 | triggers | 203 |
-| policies (RLS) | 610 |
+| policies (RLS) | 607 |
 | índices | 766 |
 | tipos/enums | 27 |
 | extensões | 8 |
 | cron jobs | 40 |
 | filas pgmq | 0 |
-| migrations | 1110 |
+| migrations | 1114 |
 | buckets | 6 |
 | edge functions | 114 |
 | webhooks | 0 |
@@ -88,3 +88,21 @@ Cada fonte é atualizada independentemente; referências anteriores não comprov
 | `manifest.json` | data UTC da coleta concluída, erros e seções reaproveitadas; usado pelo índice de contexto |
 | `CHANGELOG.md` | diff semântico a cada mudança |
 | `errors.md` | seções que falharam na última coleta |
+
+## ⚠️ Problemas na última coleta
+
+Seções reaproveitadas da coleta anterior: `api.project`, `api.edge_functions`, `api.auth_config`, `api.postgrest_config`, `api.postgres_config`, `api.pooler_config`, `api.storage_config`, `api.network_restrictions`, `api.ssl_enforcement`, `api.branches`.
+
+| seção | erro |
+|---|---|
+| api.project | HTTP 502 em /projects/bwwbeyolnnzppeuhgkcd |
+| api.edge_functions | HTTP 502 em /projects/bwwbeyolnnzppeuhgkcd/functions |
+| api.auth_config | HTTP 502 em /projects/bwwbeyolnnzppeuhgkcd/config/auth |
+| api.postgrest_config | HTTP 502 em /projects/bwwbeyolnnzppeuhgkcd/postgrest |
+| api.postgres_config | HTTP 502 em /projects/bwwbeyolnnzppeuhgkcd/config/database/postgres |
+| api.pooler_config | HTTP 502 em /projects/bwwbeyolnnzppeuhgkcd/config/database/pooler |
+| api.storage_config | HTTP 502 em /projects/bwwbeyolnnzppeuhgkcd/config/storage |
+| api.network_restrictions | HTTP 502 em /projects/bwwbeyolnnzppeuhgkcd/network-restrictions |
+| api.ssl_enforcement | HTTP 502 em /projects/bwwbeyolnnzppeuhgkcd/ssl-enforcement |
+| api.custom_hostname | HTTP 502 em /projects/bwwbeyolnnzppeuhgkcd/custom-hostname |
+| api.branches | HTTP 502 em /projects/bwwbeyolnnzppeuhgkcd/branches |

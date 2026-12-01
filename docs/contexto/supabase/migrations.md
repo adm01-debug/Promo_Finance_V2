@@ -1114,3 +1114,7 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261130160000 | [segregacao_aprovacao_pedidos_compra](migrations/20261130160000_segregacao_aprovacao_pedidos_compra.sql) | 1 |
 | 20261201090000 | [fk_transacoes_bancarias_conta](migrations/20261201090000_fk_transacoes_bancarias_conta.sql) | 0 |
 | 20261201131000 | [unique_idempotency_asaas_transfers](migrations/20261201131000_unique_idempotency_asaas_transfers.sql) | 2 |
+| 20261201144000 | [performance_alerts_trilha_de_entrega](migrations/20261201144000_performance_alerts_trilha_de_entrega.sql) | 1 |
+| 20261201150000 | [clientes_insert_exige_empresa](migrations/20261201150000_clientes_insert_exige_empresa.sql) | 4 |
+| 20261201151000 | [clientes_tenant_predicado_unico](migrations/20261201151000_clientes_tenant_predicado_unico.sql) | 6 |
+| 20261201152000 | [clientes_aposenta_owner_e_trava_empresa](migrations/20261201152000_clientes_aposenta_owner_e_trava_empresa.sql) | 4 |

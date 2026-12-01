@@ -1802,7 +1802,18 @@
     },
     "url": "https://bwwbeyolnnzppeuhgkcd.supabase.co"
   },
-  "carried": [],
+  "carried": [
+    "api.project",
+    "api.edge_functions",
+    "api.auth_config",
+    "api.postgrest_config",
+    "api.postgres_config",
+    "api.pooler_config",
+    "api.storage_config",
+    "api.network_restrictions",
+    "api.ssl_enforcement",
+    "api.branches"
+  ],
   "db": {
     "columns": [
       {
@@ -13863,7 +13874,7 @@
         "identity": null,
         "is_enum": false,
         "name": "empresa_id",
-        "nullable": true,
+        "nullable": false,
         "position": 22,
         "schema": "public",
         "table": "clientes",
@@ -35422,6 +35433,32 @@
         "schema": "public",
         "table": "performance_alerts",
         "type": "text"
+      },
+      {
+        "comment": "Quando a notificacao saiu com sucesso em pelo menos um canal. NULL = ninguem foi avisado (canal ausente, provedor recusou ou a funcao nao rodou).",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "notified_at",
+        "nullable": true,
+        "position": 16,
+        "schema": "public",
+        "table": "performance_alerts",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": "Resultado por canal da ultima tentativa de notificacao: {\"slack\":{\"status\":200,\"ok\":true},\"email\":{...}}. {} significa que nenhum canal estava configurado.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "notified_channels",
+        "nullable": true,
+        "position": 17,
+        "schema": "public",
+        "table": "performance_alerts",
+        "type": "jsonb"
       },
       {
         "comment": "Dicionário estrutural da coluna id em public.permissions. Papel funcional indicado pelo identificador: id; o catálogo não especifica significado adicional. Tipo: uuid. Nulabilidade: NOT NULL. Geração: não declarada como gerada. Default: gen_random_uuid(). Valores de enum: não aplicável. Restrições que envolvem a coluna: PRIMARY KEY (id). Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum",
@@ -102288,6 +102325,30 @@
         "statements": 2,
         "statements_sha": "134afce191539fda",
         "version": "20261201131000"
+      },
+      {
+        "name": "performance_alerts_trilha_de_entrega",
+        "statements": 1,
+        "statements_sha": "37d6223acaa0f499",
+        "version": "20261201144000"
+      },
+      {
+        "name": "clientes_insert_exige_empresa",
+        "statements": 4,
+        "statements_sha": "ae5610c29f9f6c49",
+        "version": "20261201150000"
+      },
+      {
+        "name": "clientes_tenant_predicado_unico",
+        "statements": 6,
+        "statements_sha": "89205551351d9acf",
+        "version": "20261201151000"
+      },
+      {
+        "name": "clientes_aposenta_owner_e_trava_empresa",
+        "statements": 4,
+        "statements_sha": "bb21f83e6d335f93",
+        "version": "20261201152000"
       }
     ],
     "policies": [
@@ -104056,18 +104117,6 @@
         "with_check": "empresa_membro_ativo(empresa_id)"
       },
       {
-        "cmd": "DELETE",
-        "name": "clientes_owner_delete",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "clientes",
-        "using": "(( SELECT auth.uid() AS uid) = user_id)",
-        "with_check": null
-      },
-      {
         "cmd": "INSERT",
         "name": "clientes_owner_insert",
         "permissive": "PERMISSIVE",
@@ -104077,31 +104126,7 @@
         "schema": "public",
         "table": "clientes",
         "using": null,
-        "with_check": "((( SELECT ( SELECT auth.uid() AS uid) AS uid) = user_id) AND ((empresa_id IS NULL) OR empresa_membro_ativo(empresa_id)))"
-      },
-      {
-        "cmd": "SELECT",
-        "name": "clientes_owner_select",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "clientes",
-        "using": "(( SELECT auth.uid() AS uid) = user_id)",
-        "with_check": null
-      },
-      {
-        "cmd": "UPDATE",
-        "name": "clientes_owner_update",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "clientes",
-        "using": "(( SELECT ( SELECT auth.uid() AS uid) AS uid) = user_id)",
-        "with_check": "((( SELECT ( SELECT auth.uid() AS uid) AS uid) = user_id) AND ((empresa_id IS NULL) OR empresa_membro_ativo(empresa_id)))"
+        "with_check": "((( SELECT auth.uid() AS uid) = user_id) AND empresa_acessivel(empresa_id))"
       },
       {
         "cmd": "DELETE",
@@ -104112,7 +104137,7 @@
         ],
         "schema": "public",
         "table": "clientes",
-        "using": "((empresa_id IS NULL) OR empresa_membro_ativo(empresa_id))",
+        "using": "empresa_acessivel(empresa_id)",
         "with_check": null
       },
       {
@@ -104125,7 +104150,7 @@
         "schema": "public",
         "table": "clientes",
         "using": null,
-        "with_check": "((empresa_id IS NULL) OR empresa_membro_ativo(empresa_id))"
+        "with_check": "empresa_acessivel(empresa_id)"
       },
       {
         "cmd": "SELECT",
@@ -104136,7 +104161,7 @@
         ],
         "schema": "public",
         "table": "clientes",
-        "using": "((empresa_id IS NULL) OR empresa_membro_ativo(empresa_id))",
+        "using": "empresa_acessivel(empresa_id)",
         "with_check": null
       },
       {
@@ -104148,8 +104173,8 @@
         ],
         "schema": "public",
         "table": "clientes",
-        "using": "((empresa_id IS NULL) OR empresa_membro_ativo(empresa_id))",
-        "with_check": "((empresa_id IS NULL) OR empresa_membro_ativo(empresa_id))"
+        "using": "empresa_acessivel(empresa_id)",
+        "with_check": "empresa_acessivel(empresa_id)"
       },
       {
         "cmd": "SELECT",
@@ -117189,6 +117214,51 @@
     ],
     "webhooks": []
   },
-  "errors": [],
+  "errors": [
+    {
+      "error": "HTTP 502 em /projects/bwwbeyolnnzppeuhgkcd",
+      "section": "api.project"
+    },
+    {
+      "error": "HTTP 502 em /projects/bwwbeyolnnzppeuhgkcd/functions",
+      "section": "api.edge_functions"
+    },
+    {
+      "error": "HTTP 502 em /projects/bwwbeyolnnzppeuhgkcd/config/auth",
+      "section": "api.auth_config"
+    },
+    {
+      "error": "HTTP 502 em /projects/bwwbeyolnnzppeuhgkcd/postgrest",
+      "section": "api.postgrest_config"
+    },
+    {
+      "error": "HTTP 502 em /projects/bwwbeyolnnzppeuhgkcd/config/database/postgres",
+      "section": "api.postgres_config"
+    },
+    {
+      "error": "HTTP 502 em /projects/bwwbeyolnnzppeuhgkcd/config/database/pooler",
+      "section": "api.pooler_config"
+    },
+    {
+      "error": "HTTP 502 em /projects/bwwbeyolnnzppeuhgkcd/config/storage",
+      "section": "api.storage_config"
+    },
+    {
+      "error": "HTTP 502 em /projects/bwwbeyolnnzppeuhgkcd/network-restrictions",
+      "section": "api.network_restrictions"
+    },
+    {
+      "error": "HTTP 502 em /projects/bwwbeyolnnzppeuhgkcd/ssl-enforcement",
+      "section": "api.ssl_enforcement"
+    },
+    {
+      "error": "HTTP 502 em /projects/bwwbeyolnnzppeuhgkcd/custom-hostname",
+      "section": "api.custom_hostname"
+    },
+    {
+      "error": "HTTP 502 em /projects/bwwbeyolnnzppeuhgkcd/branches",
+      "section": "api.branches"
+    }
+  ],
   "format_version": 2
 }
