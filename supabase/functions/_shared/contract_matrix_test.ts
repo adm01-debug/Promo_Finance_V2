@@ -198,7 +198,7 @@ function tipoDe(v: unknown): string {
   return v === null ? 'null' : Array.isArray(v) ? 'array' : typeof v;
 }
 
-function casosDoSchema(schema: z.ZodTypeAny, base: Corpo): Caso[] {
+function casosDoSchema(schema: z.ZodTypeAny, base: Corpo, aceitaForm = false): Caso[] {
   const casos: Caso[] = [];
   const rejeita = (c: unknown) => !schema.safeParse(c).success;
   const json = (rotulo: string, corpo: unknown, campo: string) =>
@@ -254,7 +254,9 @@ function casosDoSchema(schema: z.ZodTypeAny, base: Corpo): Caso[] {
       rotulo: 'Content-Type form-urlencoded',
       bruto: new URLSearchParams({ payload: 'x' }).toString(),
       contentType: 'application/x-www-form-urlencoded',
-      campo: '$',
+      // E-170: quem lê form-urlencoded (kind `form`) parseia o corpo e o 422
+      // aponta os campos do schema, não `$`.
+      campo: aceitaForm ? '' : '$',
     }
   );
   return casos;
@@ -275,7 +277,7 @@ for (const entrada of REGISTRO_FUNCOES.filter((e) => e.contrato)) {
   Deno.test(`E-165 ${entrada.name}: matriz de contrato no handler real`, async (t) => {
     const schema = await contrato.schema();
     const base = await primeiraFixture(entrada.name);
-    const casos = casosDoSchema(schema, base);
+    const casos = casosDoSchema(schema, base, entrada.kind === 'form');
     const obrigatorios = Object.keys(base).filter((c) => {
       const sem = { ...base };
       delete sem[c];

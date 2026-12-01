@@ -64,7 +64,11 @@ Deno.test('Asaas Webhook: v2 JSON malformado retorna 422', async () => {
   });
   const corpo = expectProblem(r, { status: 422, code: 'VALIDATION_ERROR', fieldPaths: ['$'] });
   assertEquals((corpo.fields as Array<{ code: string }>)[0].code, 'invalid_json');
-  assertEquals(banco.chamadas.length, 0);
+  // E-171: rate limit roda antes do parse; nada além dele toca o banco.
+  assertEquals(
+    banco.chamadas.map((c) => c.alvo),
+    ['rate_limit_check']
+  );
 });
 
 Deno.test(
