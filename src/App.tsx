@@ -39,7 +39,7 @@ import { fiscalRoutes } from './routes/fiscalRoutes';
 import { adminRoutes } from './routes/adminRoutes';
 import { reformaTributariaRoutes } from './routes/reformaTributariaRoutes';
 import { tributarioRoutes } from './routes/tributarioRoutes';
-import { LayoutProtegido } from './routes/layoutRoutes';
+import { LayoutProtegido, LayoutPublico } from './routes/layoutRoutes';
 const Auth = lazy(() => import('./pages/Auth'));
 const CorporateOnboarding = lazy(() => import('./pages/auth/CorporateOnboarding'));
 const ResetPassword = lazy(() => import('./pages/ResetPassword'));
@@ -88,21 +88,24 @@ function AppRoutes() {
               páginas, com ou sem MainLayout. */}
           <UnsavedGuardProvider>
             <Routes>
-              <Route path="/auth" element={<Auth />} />
-              <Route path="/auth/corporate" element={<CorporateOnboarding />} />
-              <Route path="/reset-password" element={<ResetPassword />} />
-              <Route path="/contador/:token" element={<ContadorReadonly />} />
-              {/* Pública (decisão pendente do dono; o plano N-004 pede ProtectedRoute admin):
+              {/* Rotas sem shell: mesma transição de página do app (N-030). */}
+              <Route element={<LayoutPublico />}>
+                <Route path="/auth" element={<Auth />} />
+                <Route path="/auth/corporate" element={<CorporateOnboarding />} />
+                <Route path="/reset-password" element={<ResetPassword />} />
+                <Route path="/contador/:token" element={<ContadorReadonly />} />
+                {/* Pública (decisão pendente do dono; o plano N-004 pede ProtectedRoute admin):
                   o `health` anônimo devolve o status agregado e o status por dependência
                   (database, realtime, integrações ASAAS e Bling) — quase o mesmo que o logado vê. */}
-              <Route path="/status" element={<StatusPage />} />
-              {import.meta.env.DEV && (
-                <Route path="/design-system-debug" element={<DesignSystemDebug />} />
-              )}
-              {import.meta.env.DEV && <Route path="/__especimes" element={<Especimes />} />}
-              {import.meta.env.DEV && (
-                <Route path="/theme-diagnostics" element={<ThemeDiagnostics />} />
-              )}
+                <Route path="/status" element={<StatusPage />} />
+                {import.meta.env.DEV && (
+                  <Route path="/design-system-debug" element={<DesignSystemDebug />} />
+                )}
+                {import.meta.env.DEV && <Route path="/__especimes" element={<Especimes />} />}
+                {import.meta.env.DEV && (
+                  <Route path="/theme-diagnostics" element={<ThemeDiagnostics />} />
+                )}
+              </Route>
 
               {/* Casca unica autenticada: MainLayout monta uma vez e so
                   o conteudo do <Outlet> troca entre rotas. */}
@@ -124,7 +127,9 @@ function AppRoutes() {
                 {tributarioRoutes()}
               </Route>
 
-              <Route path="*" element={<NotFound />} />
+              <Route element={<LayoutPublico />}>
+                <Route path="*" element={<NotFound />} />
+              </Route>
             </Routes>
           </UnsavedGuardProvider>
         </Suspense>

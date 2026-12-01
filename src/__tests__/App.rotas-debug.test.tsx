@@ -40,7 +40,10 @@ vi.mock('@/routes/fiscalRoutes', () => ({ fiscalRoutes: nada }));
 vi.mock('@/routes/adminRoutes', () => ({ adminRoutes: nada }));
 vi.mock('@/routes/reformaTributariaRoutes', () => ({ reformaTributariaRoutes: nada }));
 vi.mock('@/routes/tributarioRoutes', () => ({ tributarioRoutes: nada }));
-vi.mock('@/routes/layoutRoutes', () => ({ LayoutProtegido: nada }));
+vi.mock('@/routes/layoutRoutes', async () => {
+  const { Outlet } = await import('react-router-dom');
+  return { LayoutProtegido: nada, LayoutPublico: () => <Outlet /> };
+});
 vi.mock('@/pages/ThemeDiagnostics', () => ({ default: () => <p>pagina-theme-diagnostics</p> }));
 vi.mock('@/pages/design-system-debug', () => ({ default: () => <p>pagina-ds-debug</p> }));
 vi.mock('@/pages/StatusPage', () => ({ default: () => <p>pagina-status</p> }));
