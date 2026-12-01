@@ -312,6 +312,7 @@ export function SecuritySettings() {
                         {ip.ativo ? 'Ativo' : 'Inativo'}
                       </Badge>
                       <Button
+                        aria-label="Remover IP"
                         size="icon"
                         variant="ghost"
                         onClick={() => deleteIpMutation.mutate(ip.id)}

@@ -159,6 +159,7 @@ export function WebAuthnManager() {
                     </div>
                   </div>
                   <Button
+                    aria-label="Remover dispositivo"
                     variant="ghost"
                     size="icon"
                     onClick={() => handleRemove(cred.id, cred.device_name)}

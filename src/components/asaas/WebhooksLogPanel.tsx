@@ -127,7 +127,12 @@ function WebhookRow({ wh }: { wh: WebhookLogRow }) {
             </Badge>
             <span className="text-[10px] text-muted-foreground">{formatDate(wh.created_at)}</span>
           </div>
-          <Button variant="ghost" size="icon" className="h-8 w-8">
+          <Button
+            aria-label={expanded ? 'Recolher detalhes' : 'Expandir detalhes'}
+            variant="ghost"
+            size="icon"
+            className="h-8 w-8"
+          >
             {expanded ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
           </Button>
         </div>

@@ -337,7 +337,12 @@ export default function ScimAudit() {
                         {formatMs(r.duration_ms)}
                       </TableCell>
                       <TableCell>
-                        <Button size="icon" variant="ghost" onClick={() => setSelected(r)}>
+                        <Button
+                          aria-label="Ver detalhes"
+                          size="icon"
+                          variant="ghost"
+                          onClick={() => setSelected(r)}
+                        >
                           <Eye className="h-4 w-4" />
                         </Button>
                       </TableCell>

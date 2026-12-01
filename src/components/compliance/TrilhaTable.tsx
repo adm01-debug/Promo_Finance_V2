@@ -257,7 +257,12 @@ export function TrilhaTable({ tipo, colunas, acoes, filename }: Props) {
                       </TableCell>
                     ))}
                     <TableCell>
-                      <Button size="icon" variant="ghost" onClick={() => setDetalhe(row)}>
+                      <Button
+                        aria-label="Ver detalhes"
+                        size="icon"
+                        variant="ghost"
+                        onClick={() => setDetalhe(row)}
+                      >
                         <Eye className="h-4 w-4" />
                       </Button>
                     </TableCell>

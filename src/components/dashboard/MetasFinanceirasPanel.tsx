@@ -283,6 +283,7 @@ export function MetasFinanceirasPanel(_props: { defaultExpanded?: boolean }) {
                       <div className="flex items-center justify-between">
                         <span className="text-[10px] font-bold text-emerald-600">35% atingido</span>
                         <Button
+                          aria-label="Excluir meta"
                           variant="ghost"
                           size="icon"
                           onClick={() => deleteMeta.mutate(meta.id)}

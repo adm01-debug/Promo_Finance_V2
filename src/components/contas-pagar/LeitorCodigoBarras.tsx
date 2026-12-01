@@ -315,6 +315,7 @@ export function LeitorCodigoBarras({
                         </p>
                       </div>
                       <Button
+                        aria-label="Copiar linha digitável"
                         variant="ghost"
                         size="icon"
                         onClick={() => copyToClipboard(dadosBoleto.linhaDigitavel)}

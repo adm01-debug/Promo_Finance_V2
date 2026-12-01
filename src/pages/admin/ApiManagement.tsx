@@ -179,6 +179,7 @@ export default function ApiManagement() {
                             </TableCell>
                             <TableCell className="text-right">
                               <Button
+                                aria-label="Revogar chave"
                                 variant="ghost"
                                 size="icon"
                                 className="text-foreground/20 hover:text-destructive"
@@ -331,6 +332,7 @@ export default function ApiManagement() {
                   {generatedKey}
                 </code>
                 <Button
+                  aria-label="Copiar chave"
                   variant="ghost"
                   size="icon"
                   className="absolute right-2 top-2 h-8 w-8 hover:bg-primary/20"

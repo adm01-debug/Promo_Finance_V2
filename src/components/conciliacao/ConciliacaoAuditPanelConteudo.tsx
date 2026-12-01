@@ -101,7 +101,13 @@ export function ConciliacaoAuditPanelConteudo({
                 </TableCell>
                 <TableCell className="text-right">
                   {item.evidencia_url ? (
-                    <Button variant="ghost" size="icon" asChild className="h-8 w-8 text-primary">
+                    <Button
+                      aria-label="Abrir evidência"
+                      variant="ghost"
+                      size="icon"
+                      asChild
+                      className="h-8 w-8 text-primary"
+                    >
                       <a
                         href={urlExternaSegura(item.evidencia_url) ?? undefined}
                         target="_blank"

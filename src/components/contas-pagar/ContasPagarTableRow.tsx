@@ -245,7 +245,12 @@ export const ContasPagarTableRow = memo(
         <TableCell className="p-6 text-right">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="icon" className="h-8 w-8 rounded-lg hover:bg-card/5">
+              <Button
+                aria-label="Mais ações"
+                variant="ghost"
+                size="icon"
+                className="h-8 w-8 rounded-lg hover:bg-card/5"
+              >
                 <MoreVertical className="h-4 w-4" />
               </Button>
             </DropdownMenuTrigger>

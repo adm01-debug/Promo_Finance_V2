@@ -131,6 +131,7 @@ export function RecentAndFavorites({ collapsed }: RecentAndFavoritesProps) {
                         {item.label}
                       </Link>
                       <Button
+                        aria-label="Remover dos favoritos"
                         variant="ghost"
                         size="icon"
                         className="h-7 w-7 opacity-0 group-hover/item:opacity-100 transition-all hover:bg-destructive/10 hover:text-destructive rounded-lg"
@@ -202,6 +203,7 @@ export function RecentAndFavorites({ collapsed }: RecentAndFavoritesProps) {
                         {item.label}
                       </Link>
                       <Button
+                        aria-label="Adicionar aos favoritos"
                         variant="ghost"
                         size="icon"
                         className={cn(

@@ -102,6 +102,7 @@ export function EmpresaCardView({
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
                         <Button
+                          aria-label="Mais ações"
                           variant="ghost"
                           size="icon"
                           className="h-8 w-8 shrink-0 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity"

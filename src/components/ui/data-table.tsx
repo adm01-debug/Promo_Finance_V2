@@ -295,6 +295,7 @@ export function DataTable<T>({
             </span>
             <div className="flex gap-1">
               <Button
+                aria-label="Primeira página"
                 variant="outline"
                 size="icon-sm"
                 onClick={() => setCurrentPage(1)}
@@ -304,6 +305,7 @@ export function DataTable<T>({
                 <ChevronLeft className="h-4 w-4 -ml-2" />
               </Button>
               <Button
+                aria-label="Página anterior"
                 variant="outline"
                 size="icon-sm"
                 onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
@@ -312,6 +314,7 @@ export function DataTable<T>({
                 <ChevronLeft className="h-4 w-4" />
               </Button>
               <Button
+                aria-label="Próxima página"
                 variant="outline"
                 size="icon-sm"
                 onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
@@ -320,6 +323,7 @@ export function DataTable<T>({
                 <ChevronRight className="h-4 w-4" />
               </Button>
               <Button
+                aria-label="Última página"
                 variant="outline"
                 size="icon-sm"
                 onClick={() => setCurrentPage(totalPages)}

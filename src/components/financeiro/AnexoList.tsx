@@ -248,6 +248,7 @@ export function AnexoList({ entidadeId, entidadeTipo, readonly = false }: AnexoL
 
             <div className="flex items-center gap-1">
               <Button
+                aria-label="Baixar anexo"
                 variant="ghost"
                 size="icon"
                 className="h-8 w-8 text-muted-foreground hover:text-foreground"
@@ -257,6 +258,7 @@ export function AnexoList({ entidadeId, entidadeTipo, readonly = false }: AnexoL
               </Button>
               {!readonly && (
                 <Button
+                  aria-label="Excluir anexo"
                   variant="ghost"
                   size="icon"
                   className="h-8 w-8 text-muted-foreground hover:text-destructive"

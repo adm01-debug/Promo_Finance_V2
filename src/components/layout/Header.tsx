@@ -152,6 +152,7 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(({ sidebarCollapsed }
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button
+                  aria-label="Idioma"
                   variant="ghost"
                   size="icon"
                   aria-label="Idioma"
@@ -179,6 +180,7 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(({ sidebarCollapsed }
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button
+                  aria-label="Alternar tema"
                   variant="ghost"
                   size="icon"
                   aria-label="Tema"
@@ -213,6 +215,7 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(({ sidebarCollapsed }
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button
+                  aria-label="Notificações"
                   variant="ghost"
                   size="icon"
                   aria-label={

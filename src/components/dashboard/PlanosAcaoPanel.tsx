@@ -109,6 +109,7 @@ export function PlanosAcaoPanel() {
             </DropdownMenu>
 
             <Button
+              aria-label="Novo plano de ação"
               size="icon"
               className="h-10 w-10 rounded-xl bg-primary text-primary-foreground shadow-lg shadow-primary/20"
             >
@@ -147,6 +148,7 @@ export function PlanosAcaoPanel() {
                   >
                     <div className="flex items-start gap-4">
                       <Button
+                        aria-label="Alternar status do plano"
                         variant="ghost"
                         size="icon"
                         className="mt-1 h-6 w-6 rounded-full p-0 shrink-0"
@@ -211,6 +213,7 @@ export function PlanosAcaoPanel() {
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
                           <Button
+                            aria-label="Mais ações"
                             variant="ghost"
                             size="icon"
                             className="h-8 w-8 rounded-lg opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity"

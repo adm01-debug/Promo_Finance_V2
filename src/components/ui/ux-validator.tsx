@@ -243,6 +243,7 @@ export const VisualValidator = () => {
                   </div>
                 </div>
                 <Button
+                  aria-label="Fechar"
                   variant="ghost"
                   size="icon"
                   onClick={() => setIsOpen(false)}

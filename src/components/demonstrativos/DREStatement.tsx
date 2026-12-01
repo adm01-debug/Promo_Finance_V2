@@ -104,6 +104,7 @@ export const DREStatement = ({
             <div className="flex items-center gap-2 pl-2">
               {temNaoClass && origem === 'competencia' && (
                 <Button
+                  aria-label="Ver contas não classificadas"
                   variant="ghost"
                   size="icon"
                   onClick={() => setNaoClassOpen(true)}

@@ -211,6 +211,7 @@ export function RegrasRoteamentoTab() {
                           onCheckedChange={() => toggleRegra(regra.id)}
                         />
                         <Button
+                          aria-label="Remover regra"
                           variant="ghost"
                           size="icon"
                           onClick={() => handleRemoveRegra(regra.id)}

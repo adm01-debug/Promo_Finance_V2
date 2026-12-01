@@ -216,7 +216,12 @@ export function EventosHistorico() {
                         </div>
                         <Dialog>
                           <DialogTrigger asChild>
-                            <Button variant="ghost" size="icon" className="shrink-0">
+                            <Button
+                              aria-label="Ver detalhes do evento"
+                              variant="ghost"
+                              size="icon"
+                              className="shrink-0"
+                            >
                               <Eye className="h-4 w-4" />
                             </Button>
                           </DialogTrigger>

@@ -9,6 +9,7 @@ import noLiteralQueryKey from './eslint-rules/no-literal-query-key.js';
 import noUnescapedPostgrestOr from './eslint-rules/no-unescaped-postgrest-or.js';
 import noUncheckedSupabaseResult from './eslint-rules/no-unchecked-supabase-result.js';
 import noDateOnlyConstructor from './eslint-rules/no-date-only-constructor.js';
+import iconButtonNeedsLabel from './eslint-rules/icon-button-needs-label.js';
 
 export default tseslint.config(
   {
@@ -42,6 +43,7 @@ export default tseslint.config(
           'no-unescaped-postgrest-or': noUnescapedPostgrestOr,
           'no-unchecked-supabase-result': noUncheckedSupabaseResult,
           'no-date-only-constructor': noDateOnlyConstructor,
+          'icon-button-needs-label': iconButtonNeedsLabel,
         },
       },
       'jsx-a11y': jsxA11y,
@@ -75,6 +77,8 @@ export default tseslint.config(
       'jsx-a11y/no-autofocus': ['error', { ignoreNonDOM: true }],
       // `role="list"` em <ul> é intencional: o preflight do Tailwind zera o
       // list-style e o Safari/VoiceOver deixa de anunciar a lista sem o papel explícito.
+      // E-093: <Button size="icon"> precisa de aria-label/title ou filho sr-only.
+      'local/icon-button-needs-label': 'error',
       'jsx-a11y/no-redundant-roles': ['error', { nav: ['navigation'], ul: ['list'], ol: ['list'] }],
       // Dívida herdada (medida em 2026-12-01 com `eslint . --rule`):
       'jsx-a11y/label-has-associated-control': 'warn', // E-096: 495 em 121 arquivos

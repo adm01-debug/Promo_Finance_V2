@@ -230,11 +230,18 @@ function TreeNodeItem({
               <History className="h-3.5 w-3.5" />
             </Button>
           )}
-          <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => onEdit(node)}>
+          <Button
+            aria-label="Editar"
+            variant="ghost"
+            size="icon"
+            className="h-7 w-7"
+            onClick={() => onEdit(node)}
+          >
             <Edit2 className="h-3.5 w-3.5" />
           </Button>
           {node.ativo ? (
             <Button
+              aria-label="Excluir"
               variant="ghost"
               size="icon"
               className="h-7 w-7 text-destructive hover:text-destructive"
@@ -244,6 +251,7 @@ function TreeNodeItem({
             </Button>
           ) : (
             <Button
+              aria-label="Reativar"
               variant="ghost"
               size="icon"
               className="h-7 w-7 text-success hover:text-success"

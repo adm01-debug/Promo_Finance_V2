@@ -257,6 +257,7 @@ export default function Boletos() {
                               <Dialog>
                                 <DialogTrigger asChild>
                                   <Button
+                                    aria-label="Ver boleto"
                                     variant="ghost"
                                     size="icon"
                                     onClick={() => setSelectedBoleto(boleto)}
@@ -278,6 +279,7 @@ export default function Boletos() {
                                 </DialogContent>
                               </Dialog>
                               <Button
+                                aria-label="Copiar linha digitável"
                                 variant="ghost"
                                 size="icon"
                                 onClick={() => {
@@ -289,6 +291,7 @@ export default function Boletos() {
                               </Button>
                               {boleto.status !== 'cancelado' && boleto.status !== 'pago' && (
                                 <Button
+                                  aria-label="Cancelar boleto"
                                   variant="ghost"
                                   size="icon"
                                   className="text-destructive hover:text-destructive"

@@ -159,10 +159,16 @@ export function ContingenciaRulesList({
                           checked={rule.enabled}
                           onCheckedChange={(enabled) => onToggleRule(rule.id, enabled)}
                         />
-                        <Button variant="ghost" size="icon" onClick={() => onEditRule(rule)}>
+                        <Button
+                          aria-label="Editar regra"
+                          variant="ghost"
+                          size="icon"
+                          onClick={() => onEditRule(rule)}
+                        >
                           <Edit2 className="h-4 w-4" />
                         </Button>
                         <Button
+                          aria-label="Excluir regra"
                           variant="ghost"
                           size="icon"
                           onClick={() => onDeleteRule(rule.id)}

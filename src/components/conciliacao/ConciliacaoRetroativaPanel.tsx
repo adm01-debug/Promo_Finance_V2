@@ -100,7 +100,13 @@ export function ConciliacaoRetroativaPanel({ contaBancariaId }: Props) {
             <Layers className="h-4 w-4" />{' '}
             {showAllBanks ? 'Mostrando Tudo' : 'Filtro por Banco Ativo'}
           </Button>
-          <Button variant="outline" size="icon" onClick={() => refetch()} className="h-9 w-9">
+          <Button
+            aria-label="Atualizar"
+            variant="outline"
+            size="icon"
+            onClick={() => refetch()}
+            className="h-9 w-9"
+          >
             <RefreshCw className="h-4 w-4" />
           </Button>
         </div>

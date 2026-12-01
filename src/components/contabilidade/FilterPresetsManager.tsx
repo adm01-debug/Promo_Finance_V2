@@ -109,6 +109,7 @@ export function FilterPresetsManager<T extends object>({
                   <span className="font-bold">{preset.name}</span>
                 </DropdownMenuItem>
                 <Button
+                  aria-label="Excluir preset"
                   variant="ghost"
                   size="icon"
                   className="h-8 w-8 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 text-destructive hover:bg-destructive/10"

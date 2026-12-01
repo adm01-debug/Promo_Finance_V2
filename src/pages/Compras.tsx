@@ -295,6 +295,7 @@ export default function Compras() {
                       <td className="p-6">{getStatusBadge(pedido.status)}</td>
                       <td className="p-6 text-right">
                         <Button
+                          aria-label="Ver pedido"
                           variant="ghost"
                           size="icon"
                           className="rounded-full hover:bg-primary/10 hover:text-primary opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity"

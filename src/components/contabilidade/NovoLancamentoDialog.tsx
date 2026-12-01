@@ -225,6 +225,7 @@ export function NovoLancamentoDialog({ empresaId, planoContas }: Props) {
                       />
                     </div>
                     <Button
+                      aria-label="Remover partida"
                       size="icon"
                       variant="ghost"
                       onClick={() => setPartidas(partidas.filter((_, j) => j !== i))}

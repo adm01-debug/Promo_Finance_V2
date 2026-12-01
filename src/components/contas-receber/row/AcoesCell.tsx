@@ -113,6 +113,7 @@ export function AcoesCell({
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button
+              aria-label="Mais ações"
               variant="ghost"
               size="icon"
               className="h-9 w-9 rounded-xl hover:bg-card/10 transition-all opacity-0 group-hover:opacity-100 group-focus-within:opacity-100"

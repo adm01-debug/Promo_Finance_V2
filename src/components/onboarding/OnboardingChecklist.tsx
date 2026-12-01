@@ -271,6 +271,7 @@ export const OnboardingChecklist = forwardRef<HTMLDivElement, Record<string, nev
             </div>
             <div className="flex items-center gap-2">
               <Button
+                aria-label="Fechar checklist"
                 variant="ghost"
                 size="icon"
                 className="h-6 w-6"
@@ -388,6 +389,7 @@ export const OnboardingChecklist = forwardRef<HTMLDivElement, Record<string, nev
                         </div>
                         {!item.completed && (
                           <Button
+                            aria-label="Ir para o item"
                             variant="ghost"
                             size="icon"
                             className="h-7 w-7 flex-shrink-0 hover:text-primary hover:bg-primary/10"

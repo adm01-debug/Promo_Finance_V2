@@ -188,6 +188,7 @@ export function PixRecebimento() {
 
                     <div className="flex items-center gap-2">
                       <Button
+                        aria-label="Ver QR Code"
                         variant="ghost"
                         size="icon"
                         className="h-10 w-10 rounded-xl hover:bg-primary/10 hover:text-primary transition-all"
@@ -202,6 +203,7 @@ export function PixRecebimento() {
                         <QrCode className="h-5 w-5" />
                       </Button>
                       <Button
+                        aria-label="Copiar Pix copia e cola"
                         variant="ghost"
                         size="icon"
                         className="h-10 w-10 rounded-xl hover:bg-blue-500/10 hover:text-blue-500 transition-all"

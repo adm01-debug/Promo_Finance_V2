@@ -77,7 +77,12 @@ export default function Bling() {
               <Link2 className="h-4 w-4" /> Conectar ao Bling
             </Button>
           )}
-          <Button variant="outline" size="icon" onClick={() => refetchStatus()}>
+          <Button
+            aria-label="Atualizar status"
+            variant="outline"
+            size="icon"
+            onClick={() => refetchStatus()}
+          >
             <RefreshCw className="h-4 w-4" />
           </Button>
         </div>

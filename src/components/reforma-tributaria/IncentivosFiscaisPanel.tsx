@@ -357,6 +357,7 @@ export function IncentivosFiscaisPanel({ empresaId }: Props) {
                         <TableCell className="text-right">
                           <div className="flex justify-end gap-1 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity">
                             <Button
+                              aria-label="Editar incentivo"
                               variant="ghost"
                               size="icon"
                               onClick={() => handleEdit(incentivo)}
@@ -364,6 +365,7 @@ export function IncentivosFiscaisPanel({ empresaId }: Props) {
                               <Edit className="h-4 w-4" />
                             </Button>
                             <Button
+                              aria-label="Excluir incentivo"
                               variant="ghost"
                               size="icon"
                               onClick={() => excluirIncentivo.mutate(incentivo.id)}

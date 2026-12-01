@@ -155,6 +155,7 @@ export default function ContasReceber() {
       </div>
       <div className="flex items-center gap-1 bg-black/20 rounded-xl p-1 shadow-inner">
         <Button
+          aria-label="Visualizar em tabela"
           variant={viewMode === 'table' ? 'default' : 'ghost'}
           size="icon"
           onClick={() => setViewMode('table')}
@@ -166,6 +167,7 @@ export default function ContasReceber() {
           <TableIcon className="h-5 w-5" />
         </Button>
         <Button
+          aria-label="Visualizar em kanban"
           variant={viewMode === 'kanban' ? 'default' : 'ghost'}
           size="icon"
           onClick={() => setViewMode('kanban')}
@@ -206,6 +208,7 @@ export default function ContasReceber() {
           <Zap className="h-5 w-5" /> Baixa Automática
         </Button>
         <Button
+          aria-label="Configurar webhooks"
           variant="outline"
           size="icon"
           className="premium-button bg-transparent border-white/5 w-12 h-12"

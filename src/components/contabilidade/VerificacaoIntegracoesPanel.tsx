@@ -337,6 +337,7 @@ export function VerificacaoIntegracoesPanel({ empresaId, ano }: Props) {
                               <Tooltip>
                                 <TooltipTrigger asChild>
                                   <Button
+                                    aria-label="Ver lançamento completo"
                                     variant="ghost"
                                     size="icon"
                                     className="h-8 w-8 rounded-lg opacity-0 group-hover/row:opacity-100 transition-opacity"

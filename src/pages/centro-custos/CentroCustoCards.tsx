@@ -82,6 +82,7 @@ export function CentroCustoCards({
                   </div>
                   <div className="flex items-center gap-1">
                     <Button
+                      aria-label="Editar"
                       variant="ghost"
                       size="icon"
                       className="h-8 w-8"
@@ -91,6 +92,7 @@ export function CentroCustoCards({
                     </Button>
                     {centro.ativo ? (
                       <Button
+                        aria-label="Excluir"
                         variant="ghost"
                         size="icon"
                         className="h-8 w-8 text-destructive hover:text-destructive"
@@ -100,6 +102,7 @@ export function CentroCustoCards({
                       </Button>
                     ) : (
                       <Button
+                        aria-label="Reativar"
                         variant="ghost"
                         size="icon"
                         className="h-8 w-8 text-success hover:text-success"

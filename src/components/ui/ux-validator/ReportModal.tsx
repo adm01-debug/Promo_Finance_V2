@@ -37,6 +37,7 @@ export function ReportModal({ validationSteps, onClose }: Props) {
             </div>
           </div>
           <Button
+            aria-label="Fechar relatório"
             variant="ghost"
             size="icon"
             onClick={onClose}
@@ -135,7 +136,9 @@ export function ReportModal({ validationSteps, onClose }: Props) {
                   <div className="grid grid-cols-3 gap-3">
                     {(['desktop', 'tablet', 'mobile'] as const).map((bp) => {
                       const diffKey = `diff${bp.charAt(0).toUpperCase() + bp.slice(1)}` as
-                        'diffDesktop' | 'diffTablet' | 'diffMobile';
+                        | 'diffDesktop'
+                        | 'diffTablet'
+                        | 'diffMobile';
                       return (
                         <div key={bp} className="space-y-2 group">
                           <div className="flex items-center justify-between px-1">

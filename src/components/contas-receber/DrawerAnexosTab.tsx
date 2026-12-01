@@ -71,7 +71,12 @@ export function DrawerAnexosTab({ anexos }: { anexos: Anexo[] }) {
             <p className="text-xs text-muted-foreground">{formatDateTime(a.created_at)}</p>
           </div>
           {(a.url || a.url_publica || a.storage_path) && (
-            <Button variant="ghost" size="icon-sm" onClick={() => void abrir(a)}>
+            <Button
+              aria-label="Abrir anexo"
+              variant="ghost"
+              size="icon-sm"
+              onClick={() => void abrir(a)}
+            >
               <ExternalLink className="h-3.5 w-3.5" />
             </Button>
           )}

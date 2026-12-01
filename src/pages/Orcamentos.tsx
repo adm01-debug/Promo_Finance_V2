@@ -268,6 +268,7 @@ const Orcamentos = () => {
                             </div>
                             <div className="flex items-center gap-2">
                               <Button
+                                aria-label="Editar orçamento"
                                 variant="ghost"
                                 size="icon"
                                 onClick={() => handleEdit(budget)}
@@ -276,6 +277,7 @@ const Orcamentos = () => {
                                 <Pencil className="h-4 w-4" />
                               </Button>
                               <Button
+                                aria-label="Excluir orçamento"
                                 variant="ghost"
                                 size="icon"
                                 onClick={() => deleteBudget.mutate(budget.id)}

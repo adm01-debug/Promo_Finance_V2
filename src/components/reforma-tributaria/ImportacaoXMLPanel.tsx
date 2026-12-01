@@ -310,6 +310,7 @@ export function ImportacaoXMLPanel({ empresaId }: Props) {
                       </TableCell>
                       <TableCell>
                         <Button
+                          aria-label="Remover NF-e"
                           variant="ghost"
                           size="icon"
                           onClick={() => removerNFe(nfe.chaveAcesso)}

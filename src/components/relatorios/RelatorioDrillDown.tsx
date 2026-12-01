@@ -205,7 +205,7 @@ export function RelatorioDrillDown() {
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             {drillState.level !== 'resumo' && (
-              <Button variant="ghost" size="icon" onClick={handleBack}>
+              <Button aria-label="Voltar" variant="ghost" size="icon" onClick={handleBack}>
                 <ArrowLeft className="h-4 w-4" />
               </Button>
             )}

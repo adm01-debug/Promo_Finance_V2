@@ -169,6 +169,7 @@ export function RelatoriosAgendadosCard({ empresaId }: Props) {
               <div className="flex items-center gap-2">
                 <Switch checked={a.ativo} onCheckedChange={(v) => toggle({ id: a.id, ativo: v })} />
                 <Button
+                  aria-label="Excluir agendamento"
                   size="icon"
                   variant="ghost"
                   className="h-7 w-7 text-destructive"

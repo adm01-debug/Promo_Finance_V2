@@ -244,7 +244,12 @@ export function PreviewStep({
                           <TableCell className="p-0 pl-2">
                             {temDetalhes && (
                               <CollapsibleTrigger asChild>
-                                <Button variant="ghost" size="icon" className="h-6 w-6">
+                                <Button
+                                  aria-label="Mostrar detalhes"
+                                  variant="ghost"
+                                  size="icon"
+                                  className="h-6 w-6"
+                                >
                                   <ChevronRight className="h-3 w-3 transition-transform data-[state=open]:rotate-90" />
                                 </Button>
                               </CollapsibleTrigger>
