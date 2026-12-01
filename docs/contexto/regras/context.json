@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4f05aae421776c8d0345d8b3c9066c841b8178e6",
+  "sha": "b91297fdcfb98077ca79da39dd65292f94f5af3e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-01 17:57 UTC",
+  "generated_at": "2026-12-01 18:09 UTC",
   "files_total": 4332,
   "code_files": 3854,
-  "code_lines": 553457
+  "code_lines": 553475
  },
  "version": "1.3.2",
- "facts_hash": "f1ebc39aea4d6ff1",
+ "facts_hash": "4e7ae944f0e76e1f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -72943,7 +72943,7 @@
   {
    "module": "supabase/functions",
    "files": 317,
-   "lines": 65430,
+   "lines": 65448,
    "tables": [
     "acoes_recomendadas",
     "alertas",
@@ -248236,7 +248236,7 @@
   },
   "supabase/functions/digest-silenciamentos-erro/index.ts": {
    "path": "supabase/functions/digest-silenciamentos-erro/index.ts",
-   "lines": 263,
+   "lines": 267,
    "tables": [
     {
      "table": "user_roles",
@@ -248253,8 +248253,7 @@
      "user_id"
     ],
     "profiles": [
-     "email",
-     "user_id"
+     "email"
     ]
    },
    "rpc": [
@@ -248492,7 +248491,7 @@
   },
   "supabase/functions/enviar-digest-conformidade/index.ts": {
    "path": "supabase/functions/enviar-digest-conformidade/index.ts",
-   "lines": 473,
+   "lines": 483,
    "tables": [
     {
      "table": "user_roles",
@@ -248523,6 +248522,10 @@
      "op": "select"
     },
     {
+     "table": "profiles",
+     "op": "select"
+    },
+    {
      "table": "user_digest_preferences",
      "op": "update"
     },
@@ -248542,6 +248545,7 @@
     ],
     "profiles": [
      "email",
+     "id",
      "user_id"
     ],
     "integration_secrets": [
@@ -251838,7 +251842,7 @@
   },
   "supabase/functions/monitorar-erros-frontend/index.ts": {
    "path": "supabase/functions/monitorar-erros-frontend/index.ts",
-   "lines": 262,
+   "lines": 266,
    "tables": [
     {
      "table": "user_roles",
@@ -251855,8 +251859,7 @@
      "user_id"
     ],
     "profiles": [
-     "email",
-     "user_id"
+     "email"
     ]
    },
    "rpc": [
@@ -261551,10 +261554,22 @@
   }
  },
  "git": {
-  "sha": "4f05aae421776c8d0345d8b3c9066c841b8178e6",
+  "sha": "b91297fdcfb98077ca79da39dd65292f94f5af3e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "b91297f",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "fix: alerta administrativo volta a ter destinatário (0 → 2) — filtro de perfil era a coluna errada (#657)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/functions/digest-silenciamentos-erro/index.ts",
+     "supabase/functions/enviar-digest-conformidade/index.ts",
+     "supabase/functions/monitorar-erros-frontend/index.ts"
+    ]
+   },
    {
     "sha": "4f05aae",
     "date": "2026-12-01",
@@ -261959,32 +261974,19 @@
      "supabase/functions/upload-anexo/index.ts",
      "supabase/functions/upload-anexo/schema.ts"
     ]
-   },
-   {
-    "sha": "5e2a63c",
-    "date": "2026-12-01",
-    "author": "Claude",
-    "subject": "feat: harness de teste de contrato das Edge Functions (E-161)",
-    "files": [
-     "supabase/functions/_shared/testing/contract-harness.ts",
-     "supabase/functions/_shared/testing/contract-harness_test.ts",
-     "supabase/functions/asaas-webhook/index.test.ts",
-     "supabase/functions/conciliacao-proxy/index_test.ts",
-     "supabase/functions/convidar-usuario/index.test.ts"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "docs/qa/05-PROGRESSO.md",
+    4
+   ],
    [
     "supabase/functions/bitrix24-webhook/index.ts",
     4
    ],
    [
     "supabase/functions/_shared/testing/contracts.registry.ts",
-    4
-   ],
-   [
-    "supabase/functions/asaas-webhook/index.test.ts",
     4
    ],
    [
@@ -261996,15 +261998,15 @@
     4
    ],
    [
-    "docs/qa/05-PROGRESSO.md",
-    3
-   ],
-   [
     "supabase/functions/whatsapp-webhook/index.ts",
     3
    ],
    [
     "supabase/functions/_shared/contract_matrix_test.ts",
+    3
+   ],
+   [
+    "supabase/functions/asaas-webhook/index.test.ts",
     3
    ],
    [

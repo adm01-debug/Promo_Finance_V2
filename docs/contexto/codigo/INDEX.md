@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4f05aae421776c8d0345d8b3c9066c841b8178e6` (2026-12-01T17:48:58Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b91297fdcfb98077ca79da39dd65292f94f5af3e` (2026-12-01T18:08:15Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 4293 |
 | arquivos_codigo | 2670 |
-| linhas_codigo | 477914 |
+| linhas_codigo | 477932 |
 | rotas | 131 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -652,6 +652,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-01 `b91297f` fix: alerta administrativo volta a ter destinatário (0 → 2) — filtro de perfil era a coluna errada (#657)
 - 2026-12-01 `4f05aae` fix: asaas-proxy reserva a chave de idempotência antes de mandar o PIX ao provedor (#656)
 - 2026-12-01 `6b5065d` fix: índice UNIQUE (empresa_id, idempotency_key) em asaas_transfers — banco passa a recusar PIX duplicado (#655)
 - 2026-12-01 `e3b68b5` fix: fecha autoaprovação em solicitacoes_aprovacao (#636)
@@ -666,7 +667,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-01 `26ddf88` fix: E-168 documenta que o anti-replay só fecha com WEBHOOK_AUTH_LEGADO=off
 - 2026-12-01 `f07fbd2` chore: E-175 golden JSON Schema impede restringir contrato v1 por acidente
 - 2026-12-01 `f63d658` chore: E-174 testes de retrocompatibilidade v1 -> v2 dos webhooks
-- 2026-12-01 `ff6ee4e` feat: E-170 bitrix24-webhook aceita application/x-www-form-urlencoded
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

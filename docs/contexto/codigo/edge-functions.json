@@ -1518,7 +1518,7 @@
    "nome": "digest-silenciamentos-erro",
    "entrada": "supabase/functions/digest-silenciamentos-erro/index.ts",
    "arquivos": 1,
-   "linhas": 262,
+   "linhas": 266,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -1688,7 +1688,7 @@
    "nome": "enviar-digest-conformidade",
    "entrada": "supabase/functions/enviar-digest-conformidade/index.ts",
    "arquivos": 1,
-   "linhas": 472,
+   "linhas": 482,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -2985,7 +2985,7 @@
    "nome": "monitorar-erros-frontend",
    "entrada": "supabase/functions/monitorar-erros-frontend/index.ts",
    "arquivos": 1,
-   "linhas": 261,
+   "linhas": 265,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"

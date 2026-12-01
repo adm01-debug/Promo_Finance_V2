@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4f05aae421776c8d0345d8b3c9066c841b8178e6",
+  "commit": "b91297fdcfb98077ca79da39dd65292f94f5af3e",
   "branch": "main",
-  "data_commit": "2026-12-01T17:48:58Z",
+  "data_commit": "2026-12-01T18:08:15Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "b91297f",
+    "data": "2026-12-01",
+    "assunto": "fix: alerta administrativo volta a ter destinatário (0 → 2) — filtro de perfil era a coluna errada (#657)"
+   },
    {
     "sha": "4f05aae",
     "data": "2026-12-01",
@@ -126,14 +131,9 @@
     "sha": "dedc3ac",
     "data": "2026-12-01",
     "assunto": "feat: matriz de segurança dos webhooks e testes das funções com segredo (E-166)"
-   },
-   {
-    "sha": "e51e7e4",
-    "data": "2026-12-01",
-    "assunto": "feat: matriz de contrato roda no handler real de cada função do registry (E-165)"
    }
   ],
-  "arquivos_mudados_7d": 762,
+  "arquivos_mudados_7d": 764,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -270,10 +270,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "scripts/automation.config.json",
-    "mudancas": 6
-   },
-   {
     "arquivo": "scripts/integrity/baseline/expected-crons.json",
     "mudancas": 6
    },
@@ -296,6 +292,10 @@
    {
     "arquivo": "supabase/functions/contabilizar-evento/index.ts",
     "mudancas": 6
+   },
+   {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 5
    }
   ],
   "autores_30d": [
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 4293,
   "arquivos_codigo": 2670,
-  "linhas_codigo": 477914,
+  "linhas_codigo": 477932,
   "rotas": 131,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -692,7 +692,7 @@
   },
   "supabase/functions": {
    "arquivos": 317,
-   "linhas": 65113
+   "linhas": 65131
   },
   "supabase/tests": {
    "arquivos": 2,
