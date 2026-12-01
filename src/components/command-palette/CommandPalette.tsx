@@ -12,7 +12,7 @@ import {
   CommandList,
   CommandSeparator,
 } from '@/components/ui/command';
-import { DialogDescription } from '@/components/ui/dialog';
+import { DialogDescription, DialogTitle } from '@/components/ui/dialog';
 import { Search } from 'lucide-react';
 import { useTheme } from '@/components/theme/ThemeContext';
 import { Badge } from '@/components/ui/badge';
@@ -93,6 +93,7 @@ export function CommandPalette() {
 
   return (
     <CommandDialog open={open} onOpenChange={setOpen}>
+      <DialogTitle className="sr-only">Paleta de comandos</DialogTitle>
       <DialogDescription className="sr-only">
         Busque páginas, ações e registros do sistema.
       </DialogDescription>
