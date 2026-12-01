@@ -10,6 +10,7 @@ import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { respostaIntegracaoDesativada } from '../_shared/resilience.ts';
 import { parseJsonBody } from '../_shared/validation.ts';
+import { problem } from '../_shared/http-errors.ts';
 const log = createLogger('n8n-dispatch');
 
 interface DispatchRequest {
@@ -97,10 +98,7 @@ Deno.serve(
       try {
         const expected = Deno.env.get('N8N_DISPATCH_SECRET');
         if (!expected || !segredosIguais(req.headers.get('x-n8n-secret'), expected)) {
-          return new Response(JSON.stringify({ error: 'unauthorized' }), {
-            status: 401,
-            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-          });
+          return problem(req, 'UNAUTHORIZED', 'unauthorized');
         }
 
         // Depois da validação do secret — request sem o x-n8n-secret recebe 401 e não o 503 que vazaria a config do kill-switch.
@@ -124,10 +122,7 @@ Deno.serve(
         if (!parsed.success) return parsed.response;
         const body = parsed.data as DispatchRequest;
         if (!body.event_type || !body.payload) {
-          return new Response(JSON.stringify({ error: 'event_type e payload são obrigatórios' }), {
-            status: 400,
-            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-          });
+          return problem(req, 'VALIDATION_ERROR', 'event_type e payload são obrigatórios');
         }
         const risk =
           typeof body.risk_score === 'number' ? Math.max(0, Math.min(100, body.risk_score)) : 0;
@@ -203,10 +198,7 @@ Deno.serve(
           error_message: mensagemErro(msg),
           context: contextoErro(msg),
         });
-        return new Response(JSON.stringify({ error: 'Erro interno no dispatch.' }), {
-          status: 500,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'INTERNAL', 'Erro interno no dispatch.');
       }
     } finally {
       log.info('request', { duration_ms: Date.now() - _t0 });

@@ -95,6 +95,8 @@ const LEITURAS_DE_ENV = [
   // deps.getEnv('X') — indireção dos handlers testáveis (n8n-callback,
   // enviar-alerta-email, alertas): mesma leitura de env por outro nome.
   /getEnv\(\s*['"`]([A-Z0-9_]+)['"`]\s*\)/g,
+  // deps.env('X') — createHandler(deps) do E-160 (_shared/handler-deps.ts).
+  /\bdeps\.env\(\s*['"`]([A-Z0-9_]+)['"`]\s*\)/g,
   // runtimeValue(deps.x, 'X') — indireção do mcp-query (valor injetado em
   // teste ou lido do env pelo nome do 2º argumento).
   /runtimeValue\([^,()]*,\s*['"`]([A-Z0-9_]+)['"`]\s*\)/g,

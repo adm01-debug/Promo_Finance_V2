@@ -1,9 +1,10 @@
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
-import { createErrorResponse, validatePayload, parseJsonBody } from '../_shared/validation.ts';
+import { validatePayload, parseJsonBody } from '../_shared/validation.ts';
 import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
 import { buildEcfLinhas, calcularApuracaoEcf } from './layout.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
 
 const cleanCnpj = (c: string) => c.replace(/\D/g, '');
 
@@ -31,11 +32,7 @@ Deno.serve(
 
     try {
       const authHeader = req.headers.get('Authorization');
-      if (!authHeader)
-        return new Response(JSON.stringify({ error: 'Não autorizado' }), {
-          status: 401,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+      if (!authHeader) return problem(req, 'UNAUTHORIZED', 'Não autorizado');
 
       const supabase = createClient(
         Deno.env.get('SUPABASE_URL')!,
@@ -46,11 +43,7 @@ Deno.serve(
       const {
         data: { user },
       } = await supabase.auth.getUser();
-      if (!user)
-        return new Response(JSON.stringify({ error: 'Não autenticado' }), {
-          status: 401,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+      if (!user) return problem(req, 'UNAUTHORIZED', 'Não autenticado');
 
       const { data: roles } = await supabase
         .from('user_roles')
@@ -60,11 +53,7 @@ Deno.serve(
       const allowed = (roles || []).some((r: { role: string }) =>
         ['admin', 'financeiro'].includes(r.role)
       );
-      if (!allowed)
-        return new Response(JSON.stringify({ error: 'Acesso negado' }), {
-          status: 403,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+      if (!allowed) return problem(req, 'FORBIDDEN', 'Acesso negado');
 
       const __json = await parseJsonBody(req, 'gerar-sped-ecf');
       if (!__json.success) return __json.response;
@@ -76,20 +65,16 @@ Deno.serve(
           mode: z.enum(['validate', 'generate']).optional(),
         }),
         (typeof body === 'object' ? body : {}) as unknown,
-        'gerar-sped-ecf'
+        'gerar-sped-ecf',
+        req
       );
-      if (!__contract.success)
-        return createErrorResponse(__contract.error, 422, __contract.details, req);
+      if (!__contract.success) return __contract.response;
 
-      const empresa_id: string = body.empresa_id;
-      const ano_calendario: number = body.ano_calendario;
-      const mode: 'validate' | 'generate' = body.mode === 'validate' ? 'validate' : 'generate';
-      if (!empresa_id || !ano_calendario) {
-        return new Response(
-          JSON.stringify({ error: 'empresa_id e ano_calendario são obrigatórios' }),
-          { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-        );
-      }
+      // O schema exige empresa_id (uuid) e ano_calendario (2000-2100): campo
+      // ausente já sai como 422 com `fields` (E-157), sem checagem manual.
+      const { empresa_id, ano_calendario } = __contract.data;
+      const mode: 'validate' | 'generate' =
+        __contract.data.mode === 'validate' ? 'validate' : 'generate';
 
       // financeiro sem vínculo ativo com a empresa pedia ECF de QUALQUER
       // empresa via empresa_id arbitrário (achado do cubic-dev-ai); admin
@@ -103,10 +88,7 @@ Deno.serve(
           .eq('ativo', true)
           .maybeSingle();
         if (!vinculo) {
-          return new Response(JSON.stringify({ error: 'Sem permissão para esta empresa' }), {
-            status: 403,
-            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-          });
+          return problem(req, 'FORBIDDEN', 'Sem permissão para esta empresa');
         }
       }
 
@@ -118,11 +100,7 @@ Deno.serve(
         .select('cnpj, razao_social, estado, inscricao_estadual')
         .eq('id', empresa_id)
         .maybeSingle();
-      if (!empresa)
-        return new Response(JSON.stringify({ error: 'Empresa não encontrada' }), {
-          status: 404,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+      if (!empresa) return problem(req, 'NOT_FOUND', 'Empresa não encontrada');
 
       const { data: planoRaw } = await supabase
         .from('plano_contas')
@@ -305,13 +283,12 @@ Deno.serve(
       }
 
       if (erros.length > 0) {
-        return new Response(
-          JSON.stringify({
-            error: 'Validações bloqueiam a geração do arquivo',
-            checklist,
-            validacoes: { erros, avisos },
-          }),
-          { status: 422, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        return problem(
+          req,
+          'UNPROCESSABLE',
+          'Validações bloqueiam a geração do arquivo',
+          undefined,
+          { checklist, validacoes: { erros, avisos } }
         );
       }
 
@@ -382,10 +359,7 @@ Deno.serve(
         { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
     } catch (e) {
-      return new Response(JSON.stringify({ error: 'Erro interno ao gerar SPED ECF' }), {
-        status: 500,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return problem(req, 'INTERNAL', 'Erro interno ao gerar SPED ECF');
     }
   })
 );

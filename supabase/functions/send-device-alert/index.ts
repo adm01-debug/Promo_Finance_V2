@@ -5,6 +5,7 @@ import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { parseJsonBody } from '../_shared/validation.ts';
+import { problem } from '../_shared/http-errors.ts';
 const log = createLogger('send-device-alert');
 
 const RESEND_API_KEY = Deno.env.get('RESEND_API_KEY');
@@ -24,10 +25,7 @@ const handler = async (req: Request): Promise<Response> => {
     return new Response(null, { headers: corsHeaders });
   }
   if (req.method !== 'POST') {
-    return new Response(JSON.stringify({ error: 'method_not_allowed' }), {
-      status: 405,
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-    });
+    return problem(req, 'METHOD_NOT_ALLOWED', 'method_not_allowed');
   }
 
   const auth = await exigirUsuario(req);
@@ -53,18 +51,12 @@ const handler = async (req: Request): Promise<Response> => {
     if (!parsed.success) return parsed.response;
     const { userId, email, browser, os, deviceType, timestamp } = parsed.data as DeviceAlertRequest;
     if (userId !== auth.dados.userId || !auth.dados.email) {
-      return new Response(JSON.stringify({ error: 'destinatario_nao_autorizado' }), {
-        status: 403,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return problem(req, 'FORBIDDEN', 'destinatario_nao_autorizado');
     }
     // O email do body é apenas legado de contrato; a identidade autenticada é
     // a única fonte autorizada do destinatário.
     if (email.toLowerCase() !== auth.dados.email.toLowerCase()) {
-      return new Response(JSON.stringify({ error: 'destinatario_nao_autorizado' }), {
-        status: 403,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return problem(req, 'FORBIDDEN', 'destinatario_nao_autorizado');
     }
 
     log.info(`Sending new device alert to authenticated user ${userId}`);
@@ -163,10 +155,7 @@ const handler = async (req: Request): Promise<Response> => {
       error_message: mensagemErro(error),
       context: contextoErro(error),
     });
-    return new Response(JSON.stringify({ error: error.message }), {
-      status: 500,
-      headers: { 'Content-Type': 'application/json', ...corsHeaders },
-    });
+    return problem(req, 'INTERNAL', error.message);
   }
 };
 

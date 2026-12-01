@@ -26,6 +26,7 @@ import { cn } from '@/lib/utils';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
+import { navigateWithUnsavedGuard, textoTrocaEmpresa } from '@/lib/unsaved-guard';
 
 function getInitials(label: string): string {
   return (
@@ -66,12 +67,22 @@ export function EmpresaSwitcher() {
   if (isLoading || vinculos.length === 0) return null;
 
   const switchTo = (id: string) => {
-    setCurrentEmpresaId(id);
-    setCurrentId(id);
     setOpen(false);
-    toast.success('Empresa alterada com sucesso', {
-      description: 'Todos os dashboards e filtros foram sincronizados.',
-    });
+    const trocar = () => {
+      setCurrentEmpresaId(id);
+      setCurrentId(id);
+      toast.success('Empresa alterada com sucesso', {
+        description: 'Todos os dashboards e filtros foram sincronizados.',
+      });
+    };
+    if (id === currentId) return trocar();
+    // Formulário sujo: a troca resetaria o cache por baixo de um lançamento
+    // ainda na tela — confirma antes (N-123).
+    const atual = vinculos.find((v) => v.empresa_id === currentId)?.empresa;
+    navigateWithUnsavedGuard(
+      trocar,
+      textoTrocaEmpresa(atual?.nome_fantasia || atual?.razao_social)
+    );
   };
 
   const goTo = (path: string) => {

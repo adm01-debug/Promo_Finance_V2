@@ -12,7 +12,14 @@ import { corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
 const log = createLogger('categorizar-despesa');
+
+// E-157: lista vazia é falha de schema (422 com `fields`), não checagem manual
+// depois do parse.
+const CategorizarDespesaNaoVazia = CategorizarDespesaSchema.extend({
+  despesas: CategorizarDespesaSchema.shape.despesas.min(1, 'Nenhuma despesa fornecida'),
+});
 
 interface Despesa {
   id?: string;
@@ -58,18 +65,16 @@ export const handler = async (req: Request): Promise<Response> => {
     }
 
     const rawBody = await req.json();
-    const validation = validatePayload(CategorizarDespesaSchema, rawBody, 'categorizar-despesa');
+    const validation = validatePayload(
+      CategorizarDespesaNaoVazia,
+      rawBody,
+      'categorizar-despesa',
+      req
+    );
     if (!validation.success) {
       return validation.response;
     }
     const { despesas } = validation.data;
-
-    if (!despesas || despesas.length === 0) {
-      return new Response(JSON.stringify({ error: 'Nenhuma despesa fornecida' }), {
-        status: 400,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
-    }
 
     const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
     if (!LOVABLE_API_KEY) {
@@ -179,10 +184,7 @@ Responda APENAS com o array JSON, sem texto adicional.`;
       context: contextoErro(error),
     });
     const errorMessage = error instanceof Error ? error.message : 'Erro interno';
-    return new Response(JSON.stringify({ error: errorMessage }), {
-      status: 500,
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-    });
+    return problem(req, 'INTERNAL', errorMessage);
   }
 };
 

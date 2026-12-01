@@ -2,7 +2,7 @@
 // Registra no Bitrix24 (timeline + status do deal) o resultado de cada geração SPED ECF/ECD,
 // informando se foi BLOQUEADA ou GERADA e a quantidade de erros/avisos retornados.
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
-import { createErrorResponse, validatePayload, parseJsonBody } from '../_shared/validation.ts';
+import { validatePayload, parseJsonBody } from '../_shared/validation.ts';
 import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
@@ -10,6 +10,7 @@ import { corsHeadersPara } from '../_shared/cors.ts';
 import { getRequestId } from '../_shared/correlation.ts';
 import { withEdgeObservability, segundoPlano } from '../_shared/edge-observability.ts';
 import { respostaIntegracaoDesativada } from '../_shared/resilience.ts';
+import { problem } from '../_shared/http-errors.ts';
 interface ReqBody {
   empresaId: string;
   empresaNome: string;
@@ -68,10 +69,7 @@ Deno.serve(
     try {
       const authHeader = req.headers.get('Authorization');
       if (!authHeader?.startsWith('Bearer ')) {
-        return new Response(JSON.stringify({ error: 'Unauthorized' }), {
-          status: 401,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'UNAUTHORIZED', 'Unauthorized');
       }
 
       const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
@@ -82,10 +80,7 @@ Deno.serve(
       const token = authHeader.replace('Bearer ', '');
       const { data: claimsData, error: claimsErr } = await supabaseAuth.auth.getClaims(token);
       if (claimsErr || !claimsData?.claims) {
-        return new Response(JSON.stringify({ error: 'Unauthorized' }), {
-          status: 401,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'UNAUTHORIZED', 'Unauthorized');
       }
 
       const inativa = respostaIntegracaoDesativada('bitrix24', corsHeaders);
@@ -105,10 +100,10 @@ Deno.serve(
           })
           .passthrough(),
         (typeof body === 'object' ? body : {}) as unknown,
-        'log-sped-bitrix24'
+        'log-sped-bitrix24',
+        req
       );
-      if (!__contract.success)
-        return createErrorResponse(__contract.error, 422, __contract.details, req);
+      if (!__contract.success) return __contract.response;
 
       if (
         !body.empresaId ||
@@ -117,10 +112,7 @@ Deno.serve(
         !body.anoCalendario ||
         !body.status
       ) {
-        return new Response(JSON.stringify({ error: 'Campos obrigatórios ausentes' }), {
-          status: 400,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'VALIDATION_ERROR', 'Campos obrigatórios ausentes');
       }
 
       const statusLabel =
@@ -233,10 +225,7 @@ Deno.serve(
       await segundoPlano(logger.flush());
       // Detalhe do erro (inclui error_description do Bitrix24) fica só no
       // log — ao cliente vai mensagem genérica, sem internals de terceiros.
-      return new Response(JSON.stringify({ error: 'Erro ao comunicar com o Bitrix24' }), {
-        status: 500,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return problem(req, 'INTERNAL', 'Erro ao comunicar com o Bitrix24');
     }
   })
 );

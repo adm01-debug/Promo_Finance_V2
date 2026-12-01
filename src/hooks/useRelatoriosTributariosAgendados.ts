@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { exigirEmpresa } from '@/lib/escopoEmpresa';
 import { toast } from 'sonner';
 
 export interface RelatorioTributarioAgendado {
@@ -59,7 +60,7 @@ export function useRelatoriosTributariosAgendados(empresaId?: string) {
         .from('relatorios_tributarios_agendados' as never)
         .select('*')
         .order('created_at', { ascending: false });
-      if (empresaId) q = q.eq('empresa_id' as never, empresaId as never);
+      q = q.eq('empresa_id' as never, exigirEmpresa(empresaId) as never);
       const { data, error } = await q;
       if (error) throw error;
       return (data ?? []) as unknown as RelatorioTributarioAgendado[];

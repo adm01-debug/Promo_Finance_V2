@@ -13,6 +13,7 @@ import { corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
 const log = createLogger('benchmarking-setorial');
 
 export const handler = async (req: Request): Promise<Response> => {
@@ -124,19 +125,10 @@ Use referências reais do mercado brasileiro de eventos. Métricas importantes:
 
     if (!response.ok) {
       if (response.status === 429) {
-        return new Response(
-          JSON.stringify({ error: 'Rate limit. Tente novamente em alguns segundos.' }),
-          {
-            status: 429,
-            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-          }
-        );
+        return problem(req, 'RATE_LIMITED', 'Rate limit. Tente novamente em alguns segundos.');
       }
       if (response.status === 402) {
-        return new Response(JSON.stringify({ error: 'Créditos insuficientes.' }), {
-          status: 402,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'UPSTREAM_ERROR', 'Créditos insuficientes.', undefined, undefined, 402);
       }
       throw new Error(`AI gateway error: ${response.status}`);
     }
@@ -165,10 +157,7 @@ Use referências reais do mercado brasileiro de eventos. Métricas importantes:
     });
   } catch (e) {
     log.error('benchmarking error:', { error_message: mensagemErro(e), context: contextoErro(e) });
-    return new Response(JSON.stringify({ error: e instanceof Error ? e.message : 'Erro' }), {
-      status: 500,
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-    });
+    return problem(req, 'INTERNAL', e instanceof Error ? e.message : 'Erro');
   }
 };
 

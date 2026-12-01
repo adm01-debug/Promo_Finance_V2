@@ -11,6 +11,7 @@ import { corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
 const log = createLogger('executar-relatorios');
 
 serve(
@@ -78,9 +79,10 @@ serve(
         // atravessando todos os tenants. Isso só pode partir do cron interno —
         // um usuário autenticado enviando corpo vazio pulava o guard inteiro.
         if (!relatorioId && guard.dados.origem !== 'interna') {
-          return new Response(
-            JSON.stringify({ error: 'relatorio_id obrigatório para chamadas de usuário' }),
-            { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+          return problem(
+            req,
+            'VALIDATION_ERROR',
+            'relatorio_id obrigatório para chamadas de usuário'
           );
         }
 
@@ -101,10 +103,7 @@ serve(
               .in('empresa_id', empresaIds);
             const permitidas = new Set((vinculos ?? []).map((v) => v.empresa_id));
             if (!empresaIds.every((id) => permitidas.has(id))) {
-              return new Response(JSON.stringify({ error: 'Sem permissão para este relatório' }), {
-                status: 403,
-                headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-              });
+              return problem(req, 'FORBIDDEN', 'Sem permissão para este relatório');
             }
           }
         }

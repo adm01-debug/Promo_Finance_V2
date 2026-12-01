@@ -84,30 +84,36 @@ export default function Relatorios() {
 
   const { data: empresas } = useEmpresas();
   const { data: contasBancarias } = useContasBancarias();
+  // E-051: "Todas" vira a lista explícita das empresas do seletor; sem lista,
+  // os hooks não disparam (antes a consulta saía sem filtro de empresa).
+  const escopoEmpresas = useMemo(
+    () => (empresaSelecionada === 'all' ? (empresas || []).map((e) => e.id) : empresaSelecionada),
+    [empresaSelecionada, empresas]
+  );
   const { data: comparativoPeriodos, isLoading: loadingComparativo } = useComparativoPeriodos(
     6,
-    empresaSelecionada
+    escopoEmpresas
   );
-  const { data: fluxoMensal, isLoading: loadingFluxo } = useFluxoMensal(6, empresaSelecionada);
+  const { data: fluxoMensal, isLoading: loadingFluxo } = useFluxoMensal(6, escopoEmpresas);
   const { data: despesasPorCategoria, isLoading: loadingDespesas } =
-    useDespesasPorCategoria(empresaSelecionada);
+    useDespesasPorCategoria(escopoEmpresas);
   const { data: receitasPorCliente, isLoading: loadingReceitas } = useReceitasPorCliente(
     6,
-    empresaSelecionada
+    escopoEmpresas
   );
   const { data: inadimplenciaPorMes, isLoading: loadingInadimplencia } = useInadimplenciaPorMes(
     6,
-    empresaSelecionada
+    escopoEmpresas
   );
   const {
     data: kpis,
     isLoading: loadingKpis,
     refetch: refetchKpis,
-  } = useRelatorioKPIs(periodoInicio, periodoFim, empresaSelecionada);
+  } = useRelatorioKPIs(periodoInicio, periodoFim, escopoEmpresas);
   const { data: transacoesDetalhadas, isLoading: loadingDetalhado } = useRelatorioDetalhado(
     periodoInicio,
     periodoFim,
-    empresaSelecionada
+    escopoEmpresas
   );
 
   const isLoading =

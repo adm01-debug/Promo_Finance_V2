@@ -1,9 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 const EMPTY_STORAGE = { cookies: [], origins: [] };
-const HAS_E2E_CREDENTIALS = Boolean(
-  process.env.E2E_USER_EMAIL && process.env.E2E_USER_PASSWORD,
-);
+const HAS_E2E_CREDENTIALS = Boolean(process.env.E2E_USER_EMAIL && process.env.E2E_USER_PASSWORD);
 
 test.use({ storageState: EMPTY_STORAGE });
 
@@ -110,7 +108,7 @@ test.describe('Autenticação', () => {
 
     test('confirma uma solicitação aceita pelo backend', async ({ page }) => {
       await page.route('**/rest/v1/password_reset_requests*', (route) =>
-        route.fulfill({ status: 201, contentType: 'application/json', body: '[]' }),
+        route.fulfill({ status: 201, contentType: 'application/json', body: '[]' })
       );
 
       await page.locator('#forgot-email').fill('usuario@example.com');
@@ -141,7 +139,11 @@ test.describe('Autenticação', () => {
     for (const route of protectedRoutes) {
       test(`${route} redireciona visitantes para /auth`, async ({ page }) => {
         await page.goto(route);
-        await expect(page).toHaveURL(/\/auth$/, { timeout: 10_000 });
+        // ProtectedRoute preserva o destino em ?redirect= pra voltar lá
+        // depois do login (redirectPosLogin() em Auth.hooks.ts valida isso).
+        await expect(page).toHaveURL(/\/auth\?redirect=/, { timeout: 10_000 });
+        const url = new URL(page.url());
+        expect(url.searchParams.get('redirect')).toBe(route);
         await expect(page.locator('#login-email')).toBeVisible();
       });
     }

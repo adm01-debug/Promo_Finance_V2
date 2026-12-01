@@ -7,6 +7,7 @@ import { corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability, segundoPlano } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
 const log = createLogger('gerar-pacote-evidencias');
 
 const _EvidBodySchema = z.object({
@@ -289,10 +290,11 @@ serve(
 
       const auth = await autenticar(req);
       if ('error' in auth) {
-        return new Response(JSON.stringify({ error: auth.error }), {
-          status: auth.status,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(
+          req,
+          auth.status === 401 ? 'UNAUTHORIZED' : 'FORBIDDEN',
+          auth.error ?? 'forbidden'
+        );
       }
 
       let body: Body;
@@ -302,10 +304,7 @@ serve(
         if (!_v.success) return _v.response;
         body = _v.data as unknown as Body;
       } catch {
-        return new Response(JSON.stringify({ error: 'invalid json' }), {
-          status: 400,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'VALIDATION_ERROR', 'invalid json');
       }
 
       if (
@@ -314,23 +313,16 @@ serve(
         !Array.isArray(body.escopos) ||
         body.escopos.length === 0
       ) {
-        return new Response(JSON.stringify({ error: 'invalid payload' }), {
-          status: 400,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'VALIDATION_ERROR', 'invalid payload');
       }
 
       const exigeEmpresa = body.escopos.some((e) => ESCOPOS_POR_EMPRESA.includes(e));
       if (exigeEmpresa) {
         if (!body.empresa_id) {
-          return new Response(
-            JSON.stringify({
-              error: 'empresa_id é obrigatório para os escopos financeiro/tributario/conformidade',
-            }),
-            {
-              status: 400,
-              headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-            }
+          return problem(
+            req,
+            'VALIDATION_ERROR',
+            'empresa_id é obrigatório para os escopos financeiro/tributario/conformidade'
           );
         }
         // "admin" em user_roles é papel global (RBAC), não vínculo com empresa —
@@ -344,13 +336,7 @@ serve(
           .eq('ativo', true)
           .maybeSingle();
         if (!vinculo) {
-          return new Response(
-            JSON.stringify({ error: 'forbidden: sem vínculo com a empresa informada' }),
-            {
-              status: 403,
-              headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-            }
-          );
+          return problem(req, 'FORBIDDEN', 'forbidden: sem vínculo com a empresa informada');
         }
       }
 
@@ -400,10 +386,7 @@ serve(
           error_message: mensagemErro(e),
           context: contextoErro(e),
         });
-        return new Response(JSON.stringify({ error: 'Erro ao gerar o pacote de evidências' }), {
-          status: 500,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'INTERNAL', 'Erro ao gerar o pacote de evidências');
       }
     } finally {
       log.info('request', { duration_ms: Date.now() - _t0 });

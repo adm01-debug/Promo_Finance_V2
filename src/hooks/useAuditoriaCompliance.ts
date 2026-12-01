@@ -4,6 +4,7 @@
 import { useState, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { idsDoEscopo, type EscopoEmpresas } from '@/lib/escopoEmpresa';
 import { toast } from 'sonner';
 import { logger } from '@/lib/logger';
 import { ALIQUOTAS_TRANSICAO } from '@/types/reforma-tributaria';
@@ -37,18 +38,23 @@ export interface ResumoAuditoria {
   scoreCompliance: number;
 }
 
-export function useAuditoriaCompliance(empresaId?: string) {
+/**
+ * `empresaId`: uma empresa, ou a lista de empresas da visão "Todas"
+ * (DashboardReformaTributaria). Sem empresa, nenhuma requisição (E-051).
+ */
+export function useAuditoriaCompliance(empresaId?: EscopoEmpresas) {
+  const ids = idsDoEscopo(empresaId);
   const [isExecutando, setIsExecutando] = useState(false);
   const [achamentos, setAchamentos] = useState<AchamentoAuditoria[]>([]);
 
   // Buscar dados para auditoria
   const { data: notasFiscais } = useQuery({
-    queryKey: ['notas-auditoria', empresaId],
+    queryKey: ['notas-auditoria', ids],
+    enabled: ids.length > 0,
     queryFn: async () => {
       let query = supabase.from('notas_fiscais').select('*');
-      if (empresaId && empresaId !== 'todas' && empresaId !== 'all' && empresaId !== 'default') {
-        query = query.eq('empresa_id', empresaId);
-      }
+      if (ids.length === 0) throw new Error('Empresa não selecionada');
+      query = query.in('empresa_id', ids);
       const { data, error } = await query;
       if (error) throw error;
       return data || [];
@@ -56,12 +62,12 @@ export function useAuditoriaCompliance(empresaId?: string) {
   });
 
   const { data: apuracoes } = useQuery({
-    queryKey: ['apuracoes-auditoria', empresaId],
+    queryKey: ['apuracoes-auditoria', ids],
+    enabled: ids.length > 0,
     queryFn: async () => {
       let query = supabase.from('apuracoes_tributarias').select('*');
-      if (empresaId && empresaId !== 'todas' && empresaId !== 'all' && empresaId !== 'default') {
-        query = query.eq('empresa_id', empresaId);
-      }
+      if (ids.length === 0) throw new Error('Empresa não selecionada');
+      query = query.in('empresa_id', ids);
       const { data, error } = await query;
       if (error) throw error;
       return data || [];
@@ -69,12 +75,12 @@ export function useAuditoriaCompliance(empresaId?: string) {
   });
 
   const { data: creditos } = useQuery({
-    queryKey: ['creditos-auditoria', empresaId],
+    queryKey: ['creditos-auditoria', ids],
+    enabled: ids.length > 0,
     queryFn: async () => {
       let query = supabase.from('creditos_tributarios').select('*');
-      if (empresaId && empresaId !== 'todas' && empresaId !== 'all' && empresaId !== 'default') {
-        query = query.eq('empresa_id', empresaId);
-      }
+      if (ids.length === 0) throw new Error('Empresa não selecionada');
+      query = query.in('empresa_id', ids);
       const { data, error } = await query;
       if (error) throw error;
       return data || [];
