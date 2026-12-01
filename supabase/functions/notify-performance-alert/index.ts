@@ -20,7 +20,16 @@ export interface HandlerDeps {
   ) => Promise<{ ok: true; dados: ChamadaInterna } | { ok: false; resposta: Response }>;
   readJson: (req: Request) => Promise<unknown>;
   fetch: typeof fetch;
-  telemetryInsert: (row: Record<string, unknown>) => Promise<void>;
+  /**
+   * Grava a trilha de entrega na própria linha do alerta. `entregueEm` vem
+   * nulo quando nenhum canal confirmou o envio — é assim que "ninguém foi
+   * avisado" fica registrado em vez de desaparecer.
+   */
+  registrarEntrega: (entrega: {
+    alertId: string | null;
+    canais: Record<string, unknown>;
+    entregueEm: string | null;
+  }) => Promise<void>;
   nowIso: () => string;
 }
 
@@ -126,15 +135,34 @@ export function createHandler(deps: HandlerDeps) {
       results.email = { status: resendRes.status, ok: resendRes.ok };
     }
 
+    // Entregue = algum canal confirmou. Sem canal configurado, `results` fica
+    // vazio e `entregueEm` nulo: o alerta registra que ninguém foi avisado.
+    const algumCanalOk = Object.values(results).some(
+      (r) => typeof r === 'object' && r !== null && (r as { ok?: boolean }).ok === true
+    );
+    const entregueEm = algumCanalOk ? deps.nowIso() : null;
+
+    if (!algumCanalOk) {
+      console.warn(
+        `[notify-performance-alert] nenhum canal confirmou o envio (canais=${JSON.stringify(results)}, origem=${auth.dados.origem})`
+      );
+    }
+
     try {
-      await deps.telemetryInsert({
-        source: 'performance_alert_notifier',
-        severity: 'info',
-        message: `Alerta ${alert.severity} notificado`,
-        metadata: { alert_id: alert.id, channels: results, origem: auth.dados.origem },
+      await deps.registrarEntrega({
+        alertId: alert.id ?? null,
+        canais: results,
+        entregueEm,
       });
-    } catch {
-      // Telemetria não deve bloquear a resposta.
+    } catch (erro) {
+      // A trilha não bloqueia a resposta, mas a falha dela precisa aparecer:
+      // engolir o erro em silêncio foi o que escondeu por meses que nenhuma
+      // notificação deixava rastro.
+      console.error(
+        `[notify-performance-alert] falha ao gravar a trilha de entrega do alerta ${alert.id ?? '(sem id)'}: ${
+          erro instanceof Error ? erro.message : String(erro)
+        }`
+      );
     }
 
     return res({ ok: true, results }, 200);
@@ -151,9 +179,16 @@ function defaultDeps(): HandlerDeps {
     guardInternal: (req, secretKey) => exigirChamadaInterna(req, secretKey),
     readJson: (req) => req.json(),
     fetch: globalThis.fetch,
-    telemetryInsert: async (row) => {
-      if (!admin) return;
-      await admin.from('query_telemetry').insert(row);
+    registrarEntrega: async ({ alertId, canais, entregueEm }) => {
+      if (!admin || !alertId) return;
+      // A trilha vive na linha do alerta (colunas `notified_at` e
+      // `notified_channels`, migration 20261201144000). `alerts_sent` não
+      // serve: `alert_id` é FK para public.alerts(id), outra tabela.
+      const { error } = await admin
+        .from('performance_alerts')
+        .update({ notified_at: entregueEm, notified_channels: canais })
+        .eq('id', alertId);
+      if (error) throw new Error(error.message);
     },
     nowIso: () => new Date().toISOString(),
   };
