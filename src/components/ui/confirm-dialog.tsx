@@ -1,4 +1,4 @@
-import { ReactNode, useEffect, useId, useRef } from 'react';
+import { ReactNode, useEffect, useId, useRef, useState } from 'react';
 import { AlertTriangle, Info, CheckCircle, XCircle, Loader2, X } from 'lucide-react';
 import { Button } from './button';
 import { cn } from '@/lib/utils';
@@ -21,6 +21,11 @@ interface ConfirmDialogProps {
   variant?: 'default' | 'danger' | 'warning' | 'success' | 'info';
   isLoading?: boolean;
   icon?: ReactNode;
+  /**
+   * Confirmação por digitação (ação irreversível): o botão de confirmar só
+   * habilita quando o usuário digita exatamente este texto.
+   */
+  confirmationText?: string;
 }
 
 const variantConfig = {
@@ -67,8 +72,17 @@ export function ConfirmDialog({
   variant = 'default',
   isLoading = false,
   icon,
+  confirmationText,
 }: ConfirmDialogProps) {
   const isOpen = open ?? isOpenProp ?? false;
+  const [digitado, setDigitado] = useState('');
+  const inputId = useId();
+  // Cada abertura começa sem o texto digitado da vez anterior.
+  useEffect(() => {
+    if (!isOpen) setDigitado('');
+  }, [isOpen]);
+  const aguardandoDigitacao =
+    confirmationText !== undefined && digitado.trim() !== confirmationText;
   const handleClose = () => {
     onClose?.();
     onOpenChange?.(false);
@@ -188,6 +202,20 @@ export function ConfirmDialog({
               </h3>
               {description && <p className="mt-2 text-sm text-muted-foreground">{description}</p>}
               {children && <div className="mt-4">{children}</div>}
+              {confirmationText !== undefined && (
+                <div className="mt-4 space-y-1">
+                  <label htmlFor={inputId} className="text-sm text-foreground">
+                    Digite <strong className="font-mono">{confirmationText}</strong> para confirmar
+                  </label>
+                  <input
+                    id={inputId}
+                    value={digitado}
+                    onChange={(e) => setDigitado(e.target.value)}
+                    autoComplete="off"
+                    className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm font-mono"
+                  />
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -208,7 +236,7 @@ export function ConfirmDialog({
                     : 'default'
             }
             onClick={handleConfirm}
-            disabled={isLoading}
+            disabled={isLoading || aguardandoDigitacao}
           >
             {isLoading && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
             {resolvedConfirmText}
