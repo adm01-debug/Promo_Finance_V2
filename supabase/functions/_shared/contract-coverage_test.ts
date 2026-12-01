@@ -330,8 +330,67 @@ Deno.test('bling autentica o corpo bruto antes de validar ou gravar', async () =
   assertEquals(validation < claim, true);
 });
 
+// E-171: auth → rate limit → parse → validate → idempotência nos 5 webhooks.
+// Quem usa `webhookPipeline(` herda a ordem do helper (coberta em
+// webhook-pipeline_test.ts); os demais são conferidos pela posição no fonte.
+const ORDEM_WEBHOOKS: Record<string, string[]> = {
+  'bling-webhook': [
+    'authenticateWebhook(',
+    'checkRateLimit(',
+    'JSON.parse(rawBody)',
+    'validateVersionedContract(',
+    'processWithIdempotency(',
+  ],
+  'n8n-callback': [
+    'authorizeHmacOrSharedSecret(',
+    'deps.rateLimit(',
+    'JSON.parse(',
+    'validatePayload(',
+  ],
+};
+
+Deno.test(
+  'E-171: webhooks seguem auth → rate limit → parse → validate → idempotência',
+  async () => {
+    for (const endpoint of [
+      'asaas-webhook',
+      'bitrix24-webhook',
+      'bling-webhook',
+      'n8n-callback',
+      'whatsapp-webhook',
+    ]) {
+      const source = await Deno.readTextFile(new URL(`../${endpoint}/index.ts`, import.meta.url));
+      const ordem = ORDEM_WEBHOOKS[endpoint] ?? [
+        'webhookPipeline(',
+        'auth:',
+        'rateLimit:',
+        'validate:',
+        'processWithIdempotency(',
+      ];
+      const posicoes = ordem.map((trecho) => source.indexOf(trecho));
+      for (const [i, pos] of posicoes.entries()) {
+        assertEquals(pos >= 0, true, `${endpoint}: não achei "${ordem[i]}"`);
+        if (i > 0) {
+          assertEquals(
+            posicoes[i - 1] < pos,
+            true,
+            `${endpoint}: "${ordem[i - 1]}" deve vir antes de "${ordem[i]}"`
+          );
+        }
+      }
+    }
+    const n8n = await Deno.readTextFile(new URL('../n8n-callback/index.ts', import.meta.url));
+    assertEquals(n8n.includes('rateLimitPorIp('), true, 'n8n-callback sem rate limit real');
+  }
+);
+
 Deno.test('webhooks com efeitos colaterais usam idempotência atômica', async () => {
-  for (const endpoint of ['bling-webhook', 'bitrix24-webhook', 'whatsapp-webhook']) {
+  for (const endpoint of [
+    'asaas-webhook',
+    'bling-webhook',
+    'bitrix24-webhook',
+    'whatsapp-webhook',
+  ]) {
     const source = await Deno.readTextFile(new URL(`../${endpoint}/index.ts`, import.meta.url));
     assertEquals(
       source.includes('processWithIdempotency('),

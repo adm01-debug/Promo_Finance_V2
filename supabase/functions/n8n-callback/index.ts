@@ -15,6 +15,7 @@ import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { timingSafeEqual } from '../_shared/string-utils.ts';
 import { schema } from './schema.ts';
+import { rateLimitPorIp } from '../_shared/webhook-pipeline.ts';
 const log = createLogger('n8n-callback');
 
 type Action = z.infer<typeof schema>['action'];
@@ -28,6 +29,8 @@ export interface HandlerDeps {
   getEnv: (name: string) => string | undefined;
   /** Lê o body bruto como bytes — necessário para HMAC e depois JSON.parse. */
   readBytes: (req: Request) => Promise<Uint8Array>;
+  /** E-171: rate limit por IP, depois da auth e antes do parse. `Response` = 429. */
+  rateLimit: (req: Request, corsHeaders: Record<string, string>) => Promise<Response | null>;
   admin: {
     from: (table: string) => {
       insert: (row: Record<string, unknown>) => {
@@ -64,6 +67,10 @@ export function createHandler(deps: HandlerDeps) {
       segredoEstaticoPermitido(deps.getEnv('N8N_CALLBACK_SEGREDO_ESTATICO'))
     );
     if (!authResult.ok) return authResult.response;
+
+    // E-171: auth → rate limit → parse → validate.
+    const limitado = await deps.rateLimit(req, corsHeaders);
+    if (limitado) return limitado;
 
     let raw: unknown;
     try {
@@ -231,6 +238,8 @@ function defaultDeps(): HandlerDeps {
   return {
     getEnv: (name) => Deno.env.get(name),
     readBytes: async (req) => new Uint8Array(await req.arrayBuffer()),
+    rateLimit: (req, corsHeaders) =>
+      rateLimitPorIp(admin, { req, endpoint: 'n8n-callback', corsHeaders })(),
     admin,
   };
 }
