@@ -11,10 +11,12 @@ function makeDeps(
     secret?: string;
     bodyResult?: unknown;
     insertResult?: { data: unknown; error: { message: string } | null };
+    rateLimited?: boolean;
   } = {}
 ) {
   const calls = {
     readBytes: 0,
+    rateLimit: 0,
     inserts: [] as InsertCall[],
   };
 
@@ -43,6 +45,10 @@ function makeDeps(
       readBytes: (_req: Request) => {
         calls.readBytes++;
         return Promise.resolve(new TextEncoder().encode(JSON.stringify(defaultBody)));
+      },
+      rateLimit: (_req: Request, _cors: Record<string, string>) => {
+        calls.rateLimit++;
+        return Promise.resolve(options.rateLimited ? new Response(null, { status: 429 }) : null);
       },
       admin,
     },
@@ -103,6 +109,19 @@ Deno.test('n8n-callback: E-168 x-n8n-secret recusado com o fallback desligado', 
     name === 'N8N_CALLBACK_SEGREDO_ESTATICO' ? 'off' : deps.getEnv(name);
   const res = await createHandler({ ...deps, getEnv })(req());
   assertEquals(res.status, 401);
+  assertEquals(calls.inserts.length, 0);
+});
+
+Deno.test('n8n-callback: E-171 rate limit depois da auth e antes de gravar', async () => {
+  const negado = makeDeps({ secret: 'segredo-correto' });
+  const r401 = await createHandler(negado.deps)(req({ 'x-n8n-secret': 'segredo-errado' }));
+  assertEquals(r401.status, 401);
+  assertEquals(negado.calls.rateLimit, 0);
+
+  const { deps, calls } = makeDeps({ secret: 'segredo-correto', rateLimited: true });
+  const res = await createHandler(deps)(req());
+  assertEquals(res.status, 429);
+  assertEquals(calls.rateLimit, 1);
   assertEquals(calls.inserts.length, 0);
 });
 

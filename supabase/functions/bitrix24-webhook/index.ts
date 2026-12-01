@@ -8,9 +8,12 @@ import {
   contractVersionHeaders,
   validateVersionedContract,
 } from '../_shared/versioned-contract.ts';
-import { checkRateLimit, rateLimitResponse } from '../_shared/rate-limit.ts';
+import {
+  rateLimitPorIp,
+  respostaJsonMalformado,
+  webhookPipeline,
+} from '../_shared/webhook-pipeline.ts';
 import { authenticateWebhook, resolveSecret } from '../_shared/webhook-auth.ts';
-import { createValidationErrorResponse } from '../_shared/contract-response.ts';
 import { processWithIdempotency } from '../_shared/webhook-idempotency.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
@@ -52,98 +55,63 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
   try {
     const supabase = deps.supabase();
 
+    // E-171: auth → rate limit → parse → validate (idempotência logo abaixo).
     // Prova de origem antes de qualquer escrita: HMAC (x-bitrix-signature) ou
     // x-webhook-token via helper; fallback para o application_token nativo que o
     // Bitrix24 envia no corpo quando o webhook de saida e criado com secret key.
     // Fail-closed: sem segredo configurado -> 503, sem credencial valida -> 401.
-    const rawBody = await req.text();
-    let rawPayload: Record<string, unknown> | undefined;
-
-    const auth = await authenticateWebhook(supabase, {
-      provider: 'bitrix24',
+    const entrada = await webhookPipeline({
       req,
-      rawBody,
       corsHeaders,
-    });
-    if (auth.ok) {
-      // Autenticado por header (HMAC ou token compartilhado).
-    } else if (auth.reason === 'missing_credential') {
-      const segredo = await resolveSecret(supabase, 'bitrix24');
-      if (!segredo) return createErrorResponse('Webhook nao configurado', 503, undefined, req);
-      try {
-        rawPayload = JSON.parse(rawBody) as Record<string, unknown>;
-      } catch {
-        return createValidationErrorResponse(
-          [
-            {
-              path: '$',
-              message: 'JSON malformado',
-              code: 'invalid_json',
-            },
-          ],
-          corsHeaders
-        );
-      }
-      // O token nativo pode vir no nível externo (v1) ou dentro de `data`
-      // quando o corpo usa o envelope {contract_version, data} (v2).
-      const bruto = rawPayload as {
-        auth?: { application_token?: string };
-        data?: { auth?: { application_token?: string } };
-      };
-      const applicationToken = bruto.auth?.application_token ?? bruto.data?.auth?.application_token;
-      if (!applicationToken || !segredosIguais(applicationToken, segredo)) {
-        return createErrorResponse('Token invalido', 401, undefined, req);
-      }
-    } else {
-      return auth.response;
-    }
+      auth: async (rawBody) => {
+        const auth = await authenticateWebhook(supabase, {
+          provider: 'bitrix24',
+          req,
+          rawBody,
+          corsHeaders,
+        });
+        if (auth.ok) return null; // Autenticado por header (HMAC ou token compartilhado).
+        if (auth.reason !== 'missing_credential') return auth.response;
 
-    if (rawPayload === undefined) {
-      try {
-        rawPayload = JSON.parse(rawBody) as Record<string, unknown>;
-      } catch {
-        return createValidationErrorResponse(
-          [
-            {
-              path: '$',
-              message: 'JSON malformado',
-              code: 'invalid_json',
-            },
-          ],
-          corsHeaders
-        );
-      }
-    }
-    log.info('[bitrix24-webhook] Event received:', {
-      context: {
-        args: [
-          {
-            evento: rawPayload?.event,
-            ts: rawPayload?.ts,
-          },
-        ],
+        const segredo = await resolveSecret(supabase, 'bitrix24');
+        if (!segredo) return createErrorResponse('Webhook nao configurado', 503, undefined, req);
+        let bruto: {
+          auth?: { application_token?: string };
+          data?: { auth?: { application_token?: string } };
+        };
+        try {
+          bruto = JSON.parse(rawBody);
+        } catch {
+          return respostaJsonMalformado(corsHeaders);
+        }
+        // O token nativo pode vir no nível externo (v1) ou dentro de `data`
+        // quando o corpo usa o envelope {contract_version, data} (v2).
+        const applicationToken =
+          bruto?.auth?.application_token ?? bruto?.data?.auth?.application_token;
+        if (!applicationToken || !segredosIguais(applicationToken, segredo)) {
+          return createErrorResponse('Token invalido', 401, undefined, req);
+        }
+        return null;
+      },
+      // 120 req/min por IP (defesa em profundidade apos autenticacao).
+      rateLimit: rateLimitPorIp(supabase, { req, endpoint: 'bitrix24-webhook', corsHeaders }),
+      validate: (payload) => {
+        const bruto = payload as Record<string, unknown> | null;
+        log.info('[bitrix24-webhook] Event received:', {
+          context: { args: [{ evento: bruto?.event, ts: bruto?.ts }] },
+        });
+        const v = validateVersionedContract(req, payload, {
+          v1: Bitrix24WebhookSchema,
+          v2: Bitrix24WebhookV2Schema,
+          functionName: 'bitrix24-webhook',
+        });
+        return v.success ? { success: true, value: v } : v;
       },
     });
-
-    // Rate limit: 120 req/min por IP (defesa em profundidade apos autenticacao)
-    const ip = (req.headers.get('x-forwarded-for') || '0.0.0.0').split(',')[0].trim();
-    const rl = await checkRateLimit(supabase, {
-      endpoint: 'bitrix24-webhook',
-      ip,
-      limit: 120,
-      windowSeconds: 60,
-      userAgent: req.headers.get('user-agent'),
-    });
-    if (!rl.allowed) return rateLimitResponse(rl, corsHeaders);
-
-    const validation = validateVersionedContract(req, rawPayload, {
-      v1: Bitrix24WebhookSchema,
-      v2: Bitrix24WebhookV2Schema,
-      functionName: 'bitrix24-webhook',
-    });
-    if (!validation.success) {
-      return validation.response;
-    }
+    if (!entrada.ok) return entrada.response;
+    const rawBody = entrada.rawBody;
+    const rawPayload = entrada.payload as Record<string, unknown>;
+    const validation = entrada.validated;
     // E-169: chave extra não derruba o evento (schema .strip()), mas fica no log.
     if (validation.unknownKeys.length > 0) {
       log.warn('payload_unknown_keys', { context: { unknown_keys: validation.unknownKeys } });

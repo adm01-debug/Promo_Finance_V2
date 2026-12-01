@@ -9,8 +9,7 @@ import {
   validateVersionedContract,
 } from '../_shared/versioned-contract.ts';
 import { authenticateWebhook } from '../_shared/webhook-auth.ts';
-import { createValidationErrorResponse } from '../_shared/contract-response.ts';
-import { checkRateLimit, rateLimitResponse } from '../_shared/rate-limit.ts';
+import { rateLimitPorIp, webhookPipeline } from '../_shared/webhook-pipeline.ts';
 import { processWithIdempotency, RetryableError } from '../_shared/webhook-idempotency.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
@@ -44,65 +43,49 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
   try {
     const supabase = deps.supabase();
 
+    // E-171: auth → rate limit → parse → validate (idempotência logo abaixo).
     // Prova de origem antes de qualquer escrita: HMAC (x-hub-signature-256 /
     // x-signature) ou x-webhook-token via helper. Fail-closed: sem segredo
-    // configurado -> 503, sem credencial valida -> 401.
-    const rawBody = await req.text();
-
-    const auth = await authenticateWebhook(supabase, {
-      provider: 'whatsapp',
+    // configurado -> 503, sem credencial valida -> 401. Rate limit de
+    // 120 req/min por IP (defesa em profundidade apos autenticacao).
+    const entrada = await webhookPipeline({
       req,
-      rawBody,
       corsHeaders,
-    });
-    if (!auth.ok) return auth.response;
-
-    let rawPayload: Record<string, unknown>;
-    try {
-      rawPayload = JSON.parse(rawBody) as Record<string, unknown>;
-    } catch {
-      return createValidationErrorResponse(
-        [
-          {
-            path: '$',
-            message: 'JSON malformado',
-            code: 'invalid_json',
+      auth: async (rawBody) => {
+        const auth = await authenticateWebhook(supabase, {
+          provider: 'whatsapp',
+          req,
+          rawBody,
+          corsHeaders,
+        });
+        return auth.ok ? null : auth.response;
+      },
+      rateLimit: rateLimitPorIp(supabase, { req, endpoint: 'whatsapp-webhook', corsHeaders }),
+      validate: (payload) => {
+        const bruto = payload as Record<string, unknown> | null;
+        log.info('[whatsapp-webhook] Event received:', {
+          context: {
+            args: [
+              {
+                evento: bruto?.event,
+                messageId: bruto?.messageId,
+                status: bruto?.status,
+              },
+            ],
           },
-        ],
-        corsHeaders
-      );
-    }
-    log.info('[whatsapp-webhook] Event received:', {
-      context: {
-        args: [
-          {
-            evento: rawPayload?.event,
-            messageId: rawPayload?.messageId,
-            status: rawPayload?.status,
-          },
-        ],
+        });
+        const v = validateVersionedContract(req, payload, {
+          v1: WhatsappWebhookSchema,
+          v2: WhatsappWebhookV2Schema,
+          functionName: 'whatsapp-webhook',
+        });
+        return v.success ? { success: true, value: v } : v;
       },
     });
-
-    // Rate limit: 120 req/min por IP (defesa em profundidade apos autenticacao)
-    const ip = (req.headers.get('x-forwarded-for') || '0.0.0.0').split(',')[0].trim();
-    const rl = await checkRateLimit(supabase, {
-      endpoint: 'whatsapp-webhook',
-      ip,
-      limit: 120,
-      windowSeconds: 60,
-      userAgent: req.headers.get('user-agent'),
-    });
-    if (!rl.allowed) return rateLimitResponse(rl, corsHeaders);
-
-    const validation = validateVersionedContract(req, rawPayload, {
-      v1: WhatsappWebhookSchema,
-      v2: WhatsappWebhookV2Schema,
-      functionName: 'whatsapp-webhook',
-    });
-    if (!validation.success) {
-      return validation.response;
-    }
+    if (!entrada.ok) return entrada.response;
+    const rawBody = entrada.rawBody;
+    const rawPayload = entrada.payload as Record<string, unknown>;
+    const validation = entrada.validated;
     // E-169: chave extra não derruba o evento (schema .strip()), mas fica no log.
     if (validation.unknownKeys.length > 0) {
       log.warn('payload_unknown_keys', { context: { unknown_keys: validation.unknownKeys } });
