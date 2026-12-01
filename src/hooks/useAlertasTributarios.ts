@@ -77,6 +77,8 @@ export function useAlertasTributarios(empresaId?: EscopoEmpresas) {
   const queryClient = useQueryClient();
   const [alertasRealtime, setAlertasRealtime] = useState<AlertaTributario[]>([]);
   const ids = idsDoEscopo(empresaId);
+  // Chave estável do escopo: o canal realtime é refeito quando o escopo muda.
+  const idsKey = ids.join(',');
 
   // Buscar alertas do banco
   const {
@@ -101,8 +103,11 @@ export function useAlertasTributarios(empresaId?: EscopoEmpresas) {
     },
   });
 
-  // Configurar listener realtime
+  // Configurar listener realtime. Sem escopo, nenhum canal (E-051); com
+  // escopo, eventos de empresa fora dele são ignorados (sem toast nem lista).
   useEffect(() => {
+    if (!idsKey) return;
+    const escopo = new Set(idsKey.split(','));
     const channel = supabase
       .channel(`alertas-tributarios-realtime-${Math.random().toString(36).slice(2, 8)}`)
       .on(
@@ -114,6 +119,7 @@ export function useAlertasTributarios(empresaId?: EscopoEmpresas) {
         },
         (payload) => {
           const novoAlerta = payload.new as AlertaTributario;
+          if (!novoAlerta.empresa_id || !escopo.has(novoAlerta.empresa_id)) return;
 
           // Notificar usuário
           toast[novoAlerta.prioridade === 'critica' ? 'error' : 'warning'](novoAlerta.titulo, {
@@ -150,7 +156,7 @@ export function useAlertasTributarios(empresaId?: EscopoEmpresas) {
     return () => {
       supabase.removeChannel(channel);
     };
-  }, [queryClient]);
+  }, [queryClient, idsKey]);
 
   // Criar alerta
   const criarAlerta = useMutation({
@@ -334,10 +340,15 @@ export function useAlertasTributarios(empresaId?: EscopoEmpresas) {
     .sort((a, b) => new Date(a.data_vencimento!).getTime() - new Date(b.data_vencimento!).getTime())
     .slice(0, 5);
 
+  // Alertas realtime de um escopo anterior não entram no escopo atual.
+  const realtimeNoEscopo = alertasRealtime.filter(
+    (r) => !!r.empresa_id && ids.includes(r.empresa_id)
+  );
+
   return {
     alertas: [
-      ...alertasRealtime,
-      ...alertas.filter((a) => !alertasRealtime.find((r) => r.id === a.id)),
+      ...realtimeNoEscopo,
+      ...alertas.filter((a) => !realtimeNoEscopo.find((r) => r.id === a.id)),
     ],
     isLoading,
     naoLidos,
