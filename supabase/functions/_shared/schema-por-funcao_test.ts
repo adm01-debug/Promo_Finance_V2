@@ -15,13 +15,16 @@ import type { ZodTypeAny } from './zod.ts';
 const PENDENTES_Z_OBJECT_INLINE: readonly string[] = [
   'aceitar-convite',
   'analise-fluxo-ia',
+  'api-keys-manage',
   'comparar-benchmark-setorial',
   'conciliacao-ia',
   'consulta-tributaria',
   'convidar-contador',
   'copilot-global',
   'copilot-tributario',
+  'decidir-regime',
   'detectar-anomalias-financeiras',
+  'digest-silenciamentos-erro',
   'enviar-bitrix24-tributario',
   'enviar-convite-organizacao',
   'enviar-digest-conformidade',
@@ -29,6 +32,7 @@ const PENDENTES_Z_OBJECT_INLINE: readonly string[] = [
   'executar-regua-cobranca',
   'exportar-sped-contribuicoes',
   'gerar-acoes-recomendadas',
+  'gerar-alertas',
   'gerar-dre-tributaria',
   'gerar-heatmap-tributario',
   'gerar-pacote-evidencias',
@@ -38,20 +42,39 @@ const PENDENTES_Z_OBJECT_INLINE: readonly string[] = [
   'gerar-snapshots-conformidade',
   'gerar-sped-ecd',
   'gerar-sped-ecf',
+  'guardar-xml-nfe-autorizada',
   'insights-relatorio',
+  'log-sped-bitrix24',
+  'mcp-query',
+  'monitorar-erros-frontend',
+  'n8n-dispatch',
   'nfe-upload-certificado',
   'notify-saved-filter',
   'open-finance',
   'overlay-rejeicoes-auditoria',
   'prever-carga-tributaria',
+  'processar-nf-ocr',
   'processar-solicitacao-lgpd',
+  'projecao-reforma',
+  'relatorio-diario-anomalias',
+  'reprocessar-creditos-ibscbs',
+  'sefaz-dfe-puxar',
   'sefaz-manifestar',
+  'send-device-alert',
+  'send-push-notification',
+  'sincronizar-anomalia-bitrix24',
+  'sso-generate-metadata',
+  'sso-initiate',
+  'sso-test-login',
+  'sso-validate-config',
   'sync-aliquota-referencia',
   'sync-catalogo-cclasstrib',
   'sync-catalogo-ncm-nbs',
   'sync-fundamentacao-legal',
+  'sync-profile-to-bitrix',
   'validate-ip-geo',
   'verificar-conformidade-fiscal',
+  'webhook-replay',
   'webhook-simulator',
   'whatsapp-ai-analyzer',
 ];
@@ -78,7 +101,8 @@ Deno.test('E-162: z.object inline em index.ts só diminui', async () => {
   const comInline: string[] = [];
   for (const nome of await pastasDeFuncao()) {
     const fonte = await ler(`${nome}/index.ts`);
-    if (fonte && /\bz\.object\(/.test(fonte)) comInline.push(nome);
+    // `\s*` pega o `z` / `.object(` em linhas separadas que o prettier gera.
+    if (fonte && /\bz\s*\.\s*object\s*\(/.test(fonte)) comInline.push(nome);
   }
   const pendentes = new Set(PENDENTES_Z_OBJECT_INLINE);
   const novos = comInline.filter((n) => !pendentes.has(n));
