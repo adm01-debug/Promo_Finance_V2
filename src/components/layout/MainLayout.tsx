@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { useLocation } from 'react-router-dom';
 import { ResponsiveSidebar } from './ResponsiveSidebar';
 import { Header } from './Header';
@@ -31,6 +31,9 @@ export const MainLayout = ({ children }: MainLayoutProps) => {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const isMobile = useIsMobile();
+  // MotionConfig reducedMotion="user" só suprime transform/layout; marginLeft
+  // continuaria animando 500ms a cada colapso da sidebar.
+  const prefersReduced = useReducedMotion();
   const location = useLocation();
 
   // Navigation enhancements
@@ -89,9 +92,9 @@ export const MainLayout = ({ children }: MainLayoutProps) => {
         animate={{
           marginLeft: isMobile ? 0 : sidebarCollapsed ? 80 : 280,
         }}
-        transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
+        transition={{ duration: prefersReduced ? 0 : 0.5, ease: [0.25, 0.1, 0.25, 1] }}
         className={cn(
-          'min-h-screen w-full transition-all duration-500',
+          'min-h-screen w-full transition-all duration-500 motion-reduce:transition-none',
           isMobile ? 'pt-[calc(4rem+env(safe-area-inset-top))] pb-24' : 'pt-20'
         )}
         style={{

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useReducedMotion } from 'framer-motion';
 
 interface Parsed {
   prefix: string;
@@ -21,9 +22,6 @@ function parse(value: string | number): Parsed | null {
   return { prefix, suffix, target, decimals: num.includes(',') };
 }
 
-const prefersReduced =
-  typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-
 /**
  * Counts up from 0 to a numeric value on mount, preserving the original
  * currency prefix, %/unit suffix, decimal precision and thousands separators.
@@ -40,6 +38,9 @@ export function AnimatedNumber({
   className?: string;
 }) {
   const parsed = parse(value);
+  // Hook reativo: antes era lido uma vez no import do módulo, então mudar a
+  // preferência do SO não parava a contagem sem recarregar a página.
+  const prefersReduced = useReducedMotion();
   const [display, setDisplay] = useState(() =>
     parsed && !prefersReduced ? format(parsed, 0) : String(value)
   );
@@ -61,7 +62,7 @@ export function AnimatedNumber({
     frame.current = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame.current);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [value, duration]);
+  }, [value, duration, prefersReduced]);
 
   return <span className={className}>{display}</span>;
 }
