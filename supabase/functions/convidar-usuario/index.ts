@@ -227,14 +227,16 @@ export const handler = createHandler({
   verificarRateLimit: checkRateLimit,
 });
 
-Deno.serve(
-  withEdgeObservability('convidar-usuario', async (req) => {
-    const _t0 = Date.now();
-    try {
-      return await handler(req);
-    } finally {
-      log.info('request', { duration_ms: Date.now() - _t0 });
-      await log.flush();
-    }
-  })
-);
+if (import.meta.main) {
+  Deno.serve(
+    withEdgeObservability('convidar-usuario', async (req) => {
+      const _t0 = Date.now();
+      try {
+        return await handler(req);
+      } finally {
+        log.info('request', { duration_ms: Date.now() - _t0 });
+        await log.flush();
+      }
+    })
+  );
+}

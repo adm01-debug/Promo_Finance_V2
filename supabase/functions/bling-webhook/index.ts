@@ -1,4 +1,3 @@
-import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import {
   BlingWebhookSchema,
   BlingWebhookV2Schema,
@@ -17,17 +16,16 @@ import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
+import { depsServicoPadrao, type DepsServico } from '../_shared/handler-deps.ts';
 const log = createLogger('bling-webhook');
 
-export const handler = async (req: Request) => {
+async function processar(req: Request, deps: DepsServico): Promise<Response> {
   const corsHeaders = corsHeadersPara(req);
   if (req.method === 'OPTIONS') return new Response(null, { headers: corsHeaders });
   if (req.method !== 'POST') return createErrorResponse('Method not allowed', 405, undefined, req);
 
   try {
-    const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
-    const serviceRoleKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
-    const supabase = createClient(supabaseUrl, serviceRoleKey);
+    const supabase = deps.supabase();
 
     // A assinatura cobre o corpo bruto; autentique antes de qualquer parse,
     // rate limit persistido ou escrita com service_role.
@@ -175,7 +173,14 @@ export const handler = async (req: Request) => {
     });
     return problem(req, 'INTERNAL', error instanceof Error ? error.message : 'Internal error');
   }
-};
+}
+
+/** E-160: handler testável em memória (deps injetáveis). */
+export function createHandler(deps: DepsServico = depsServicoPadrao) {
+  return (req: Request) => processar(req, deps);
+}
+
+export const handler = createHandler();
 
 if (import.meta.main) {
   Deno.serve(

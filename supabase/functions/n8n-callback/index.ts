@@ -249,7 +249,7 @@ function json(
   });
 }
 
-if (!Deno.env.get('DENO_TESTING')) {
+if (import.meta.main) {
   const handler = createHandler(defaultDeps());
   Deno.serve(
     withEdgeObservability('n8n-callback', async (req) => {
