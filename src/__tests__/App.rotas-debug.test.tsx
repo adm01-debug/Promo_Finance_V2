@@ -2,8 +2,8 @@
  * E-009 / N-004 — rotas de diagnóstico só existem em DEV.
  *
  * Em build de produção (`import.meta.env.DEV === false`) `/theme-diagnostics`
- * e `/design-system-debug` precisam cair no NotFound; `/status` é pública de
- * propósito (status agregado) e continua acessível.
+ * e `/design-system-debug` precisam cair no NotFound; `/status` segue pública
+ * (expõe status por dependência, ASAAS/Bling inclusos; decisão pendente do dono).
  */
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import type { ReactNode } from 'react';

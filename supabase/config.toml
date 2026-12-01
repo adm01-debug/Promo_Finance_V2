@@ -232,7 +232,8 @@ verify_jwt = false
 
 [functions.health]
 # Monitor externo de uptime precisa alcançar o endpoint sem JWT; a resposta
-# pública já é só {status, timestamp} — os detalhes de infra exigem login.
+# pública traz {status, timestamp, services} com o status por dependência
+# (database, realtime, ASAAS, Bling), praticamente igual à resposta logada.
 verify_jwt = false
 
 [functions.log-sped-bitrix24]
