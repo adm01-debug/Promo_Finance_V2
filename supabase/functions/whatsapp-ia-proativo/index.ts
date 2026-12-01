@@ -12,6 +12,7 @@ import { corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { erros, problem } from '../_shared/http-errors.ts';
 const log = createLogger('whatsapp-ia-proativo');
 
 interface AlertaProativo {
@@ -483,15 +484,14 @@ export function createHandler(overrides: Partial<WhatsappIaProativoDependencies>
           typeof mensagem !== 'string' ||
           mensagem.trim().length === 0
         ) {
-          return new Response(
-            JSON.stringify({
-              success: false,
-              error: 'telefone e mensagem são obrigatórios',
-            }),
-            {
-              status: 400,
-              headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-            }
+          const vazio = (v: unknown) => typeof v !== 'string' || v.trim().length === 0;
+          return problem(
+            req,
+            'VALIDATION_ERROR',
+            'telefone e mensagem são obrigatórios',
+            (['telefone', 'mensagem'] as const)
+              .filter((campo) => vazio(data[campo]))
+              .map((campo) => ({ path: `data.${campo}`, message: 'obrigatório', code: 'required' }))
           );
         }
         const numeroFormatado = formatarTelefone(telefone);
@@ -742,16 +742,8 @@ export function createHandler(overrides: Partial<WhatsappIaProativoDependencies>
         }
 
         if (!lovableApiKey) {
-          return new Response(
-            JSON.stringify({
-              success: false,
-              error: 'API Key não configurada',
-            }),
-            {
-              status: 400,
-              headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-            }
-          );
+          // Segredo ausente é falha do servidor (503), não do cliente (E-158).
+          return erros.segredoAusente(req, 'LOVABLE_API_KEY');
         }
 
         const aiResponse = await dependencies.buscar(
@@ -809,24 +801,13 @@ export function createHandler(overrides: Partial<WhatsappIaProativoDependencies>
         );
       }
 
-      return new Response(JSON.stringify({ error: 'Ação não reconhecida' }), {
-        status: 400,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return problem(req, 'VALIDATION_ERROR', 'Ação não reconhecida');
     } catch (error) {
       log.error('[whatsapp-ia-proativo] Erro:', {
         error_message: mensagemErro(error),
         context: contextoErro(error),
       });
-      return new Response(
-        JSON.stringify({
-          error: error instanceof Error ? error.message : 'Erro interno',
-        }),
-        {
-          status: 500,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        }
-      );
+      return problem(req, 'INTERNAL', error instanceof Error ? error.message : 'Erro interno');
     }
   };
 }

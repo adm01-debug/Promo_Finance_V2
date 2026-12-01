@@ -47,11 +47,19 @@ describe('validateCNPJ', () => {
   it('CNPJ inválido - dígito errado', () => expect(validateCNPJ('11222333000182')).toBe(false));
   it('CNPJ inválido - todos iguais', () => expect(validateCNPJ('11111111111111')).toBe(false));
   it('CNPJ inválido - curto', () => expect(validateCNPJ('123')).toBe(false));
+  // CNPJ alfanumérico (Receita Federal) - exemplo oficial 12.ABC.345/01DE-35
+  it('CNPJ alfanumérico válido', () => expect(validateCNPJ('12ABC34501DE35')).toBe(true));
+  it('CNPJ alfanumérico válido formatado', () =>
+    expect(validateCNPJ('12.ABC.345/01DE-35')).toBe(true));
+  it('CNPJ alfanumérico inválido - dígito errado', () =>
+    expect(validateCNPJ('12ABC34501DE36')).toBe(false));
 });
 
 describe('formatCNPJ', () => {
   it('formata corretamente', () => expect(formatCNPJ('11222333000181')).toBe('11.222.333/0001-81'));
   it('curto retorna original', () => expect(formatCNPJ('123')).toBe('123'));
+  it('formata CNPJ alfanumérico', () =>
+    expect(formatCNPJ('12ABC34501DE35')).toBe('12.ABC.345/01DE-35'));
 });
 
 // ============================

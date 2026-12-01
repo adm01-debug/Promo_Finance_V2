@@ -979,6 +979,151 @@ export type Database = {
         }
         Relationships: []
       }
+      analises_credito: {
+        Row: {
+          alertas: Json
+          callback_em: string | null
+          callback_erro: string | null
+          callback_status: string
+          cliente_email: string | null
+          cliente_empresa: string | null
+          cliente_id: string | null
+          cliente_nome: string | null
+          cliente_telefone: string | null
+          cnpj: string | null
+          correlation_key: string | null
+          created_at: string
+          dados_cnpja: Json | null
+          dados_consulta_financeira: Json | null
+          dados_escavador: Json | null
+          decidido_em: string | null
+          decidido_por: string | null
+          empresa_id: string | null
+          id: string
+          limite_aplicado_em: string | null
+          limite_aprovado: number | null
+          origem: string
+          parcelas_max: number | null
+          parecer: string | null
+          pedido_numero: string | null
+          referencia_externa: string
+          solicitado_em: string | null
+          status: string
+          updated_at: string
+          valor_pedido: number | null
+          vendedor_email: string | null
+        }
+        Insert: {
+          alertas?: Json
+          callback_em?: string | null
+          callback_erro?: string | null
+          callback_status?: string
+          cliente_email?: string | null
+          cliente_empresa?: string | null
+          cliente_id?: string | null
+          cliente_nome?: string | null
+          cliente_telefone?: string | null
+          cnpj?: string | null
+          correlation_key?: string | null
+          created_at?: string
+          dados_cnpja?: Json | null
+          dados_consulta_financeira?: Json | null
+          dados_escavador?: Json | null
+          decidido_em?: string | null
+          decidido_por?: string | null
+          empresa_id?: string | null
+          id?: string
+          limite_aplicado_em?: string | null
+          limite_aprovado?: number | null
+          origem?: string
+          parcelas_max?: number | null
+          parecer?: string | null
+          pedido_numero?: string | null
+          referencia_externa: string
+          solicitado_em?: string | null
+          status?: string
+          updated_at?: string
+          valor_pedido?: number | null
+          vendedor_email?: string | null
+        }
+        Update: {
+          alertas?: Json
+          callback_em?: string | null
+          callback_erro?: string | null
+          callback_status?: string
+          cliente_email?: string | null
+          cliente_empresa?: string | null
+          cliente_id?: string | null
+          cliente_nome?: string | null
+          cliente_telefone?: string | null
+          cnpj?: string | null
+          correlation_key?: string | null
+          created_at?: string
+          dados_cnpja?: Json | null
+          dados_consulta_financeira?: Json | null
+          dados_escavador?: Json | null
+          decidido_em?: string | null
+          decidido_por?: string | null
+          empresa_id?: string | null
+          id?: string
+          limite_aplicado_em?: string | null
+          limite_aprovado?: number | null
+          origem?: string
+          parcelas_max?: number | null
+          parecer?: string | null
+          pedido_numero?: string | null
+          referencia_externa?: string
+          solicitado_em?: string | null
+          status?: string
+          updated_at?: string
+          valor_pedido?: number | null
+          vendedor_email?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "analises_credito_cliente_id_fkey"
+            columns: ["cliente_id"]
+            isOneToOne: false
+            referencedRelation: "clientes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "analises_credito_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "analises_credito_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "vw_fluxo_caixa"
+            referencedColumns: ["empresa_id"]
+          },
+          {
+            foreignKeyName: "analises_credito_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "vw_fluxo_caixa_diario"
+            referencedColumns: ["empresa_id"]
+          },
+          {
+            foreignKeyName: "analises_credito_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "vw_saldos_contas"
+            referencedColumns: ["empresa_id"]
+          },
+          {
+            foreignKeyName: "analises_credito_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "vw_tributario_dashboard"
+            referencedColumns: ["empresa_id"]
+          },
+        ]
+      }
       anexos_financeiros: {
         Row: {
           created_at: string
@@ -3589,33 +3734,6 @@ export type Database = {
         }
         Relationships: []
       }
-      catalogo_nbs: {
-        Row: {
-          carregado_em: string
-          descricao: string
-          fim_vigencia: string | null
-          fonte: string
-          inicio_vigencia: string
-          nbs: string
-        }
-        Insert: {
-          carregado_em?: string
-          descricao: string
-          fim_vigencia?: string | null
-          fonte?: string
-          inicio_vigencia: string
-          nbs: string
-        }
-        Update: {
-          carregado_em?: string
-          descricao?: string
-          fim_vigencia?: string | null
-          fonte?: string
-          inicio_vigencia?: string
-          nbs?: string
-        }
-        Relationships: []
-      }
       catalogo_fundamentacao: {
         Row: {
           cclasstrib: string
@@ -3658,6 +3776,33 @@ export type Database = {
           texto?: string | null
           texto_curto?: string | null
           versao_it?: string
+        }
+        Relationships: []
+      }
+      catalogo_nbs: {
+        Row: {
+          carregado_em: string
+          descricao: string
+          fim_vigencia: string | null
+          fonte: string
+          inicio_vigencia: string
+          nbs: string
+        }
+        Insert: {
+          carregado_em?: string
+          descricao: string
+          fim_vigencia?: string | null
+          fonte?: string
+          inicio_vigencia: string
+          nbs: string
+        }
+        Update: {
+          carregado_em?: string
+          descricao?: string
+          fim_vigencia?: string | null
+          fonte?: string
+          inicio_vigencia?: string
+          nbs?: string
         }
         Relationships: []
       }
@@ -9221,7 +9366,7 @@ export type Database = {
           id?: string
           nome: string
           updated_at?: string
-          valor: string
+          valor?: string
         }
         Update: {
           chave?: string
@@ -10517,6 +10662,7 @@ export type Database = {
           v_is: number | null
           v_prod: number
           v_un_com: number
+          x_prod: string | null
         }
         Insert: {
           ad_rem_is?: number | null
@@ -10547,6 +10693,7 @@ export type Database = {
           v_is?: number | null
           v_prod?: number
           v_un_com?: number
+          x_prod?: string | null
         }
         Update: {
           ad_rem_is?: number | null
@@ -10577,6 +10724,7 @@ export type Database = {
           v_is?: number | null
           v_prod?: number
           v_un_com?: number
+          x_prod?: string | null
         }
         Relationships: [
           {
@@ -11741,12 +11889,15 @@ export type Database = {
       }
       pedidos_compra: {
         Row: {
+          aprovado_em: string | null
+          aprovado_por: string | null
           centro_custo_id: string | null
           created_at: string | null
           data_emissao: string | null
           empresa_id: string | null
           fornecedor_id: string | null
           id: string
+          motivo_rejeicao: string | null
           observacoes: string | null
           previsao_entrega: string | null
           status: string
@@ -11754,12 +11905,15 @@ export type Database = {
           valor_total: number
         }
         Insert: {
+          aprovado_em?: string | null
+          aprovado_por?: string | null
           centro_custo_id?: string | null
           created_at?: string | null
           data_emissao?: string | null
           empresa_id?: string | null
           fornecedor_id?: string | null
           id?: string
+          motivo_rejeicao?: string | null
           observacoes?: string | null
           previsao_entrega?: string | null
           status?: string
@@ -11767,12 +11921,15 @@ export type Database = {
           valor_total?: number
         }
         Update: {
+          aprovado_em?: string | null
+          aprovado_por?: string | null
           centro_custo_id?: string | null
           created_at?: string | null
           data_emissao?: string | null
           empresa_id?: string | null
           fornecedor_id?: string | null
           id?: string
+          motivo_rejeicao?: string | null
           observacoes?: string | null
           previsao_entrega?: string | null
           status?: string
@@ -12450,6 +12607,36 @@ export type Database = {
           },
         ]
       }
+      produto_cclasstrib_padrao: {
+        Row: {
+          atualizado_em: string
+          atualizado_por: string | null
+          cclasstrib: string
+          codigo: string | null
+          cst: string
+          ncm: string | null
+          produto_id: string
+        }
+        Insert: {
+          atualizado_em?: string
+          atualizado_por?: string | null
+          cclasstrib: string
+          codigo?: string | null
+          cst: string
+          ncm?: string | null
+          produto_id: string
+        }
+        Update: {
+          atualizado_em?: string
+          atualizado_por?: string | null
+          cclasstrib?: string
+          codigo?: string | null
+          cst?: string
+          ncm?: string | null
+          produto_id?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar_url: string | null
@@ -12486,36 +12673,6 @@ export type Database = {
           telefone?: string | null
           updated_at?: string
           user_id?: string | null
-        }
-        Relationships: []
-      }
-      produto_cclasstrib_padrao: {
-        Row: {
-          atualizado_em: string
-          atualizado_por: string | null
-          cclasstrib: string
-          codigo: string | null
-          cst: string
-          ncm: string | null
-          produto_id: string
-        }
-        Insert: {
-          atualizado_em?: string
-          atualizado_por?: string | null
-          cclasstrib: string
-          codigo?: string | null
-          cst: string
-          ncm?: string | null
-          produto_id: string
-        }
-        Update: {
-          atualizado_em?: string
-          atualizado_por?: string | null
-          cclasstrib?: string
-          codigo?: string | null
-          cst?: string
-          ncm?: string | null
-          produto_id?: string
         }
         Relationships: []
       }
@@ -17421,6 +17578,24 @@ export type Database = {
         }
         Relationships: []
       }
+      webhook_nonce: {
+        Row: {
+          created_at: string
+          nonce: string
+          source: string
+        }
+        Insert: {
+          created_at?: string
+          nonce: string
+          source: string
+        }
+        Update: {
+          created_at?: string
+          nonce?: string
+          source?: string
+        }
+        Relationships: []
+      }
       webhook_simulation_results: {
         Row: {
           created_at: string | null
@@ -18426,21 +18601,6 @@ export type Database = {
           tabela: string
         }[]
       }
-      cancelar_nfe_estornar_xml_destacado: {
-        Args: {
-          p_chave_acesso?: string
-          p_nota_id: string
-                p_protocolo: string
-                p_sefaz_confirmado?: boolean
-        }
-        Returns: {
-                cancelado_em: string
-                chave_acesso: string | null
-          creditos_estornados: number
-          nota_id: string
-                protocolo: string
-        }
-      }
       calcular_potencial_elisao: {
         Args: { p_empresa_id: string }
         Returns: {
@@ -18449,6 +18609,19 @@ export type Database = {
           tipo_oportunidade: string
           valor_estimado: number
         }[]
+      }
+      can_access_saved_filter: {
+        Args: { p_filter_id: string; p_user_id: string }
+        Returns: boolean
+      }
+      cancelar_nfe_estornar_xml_destacado: {
+        Args: {
+          p_chave_acesso?: string
+          p_nota_id: string
+          p_protocolo: string
+          p_sefaz_confirmado?: boolean
+        }
+        Returns: Json
       }
       capture_index_usage_snapshot: { Args: never; Returns: number }
       capture_pg_stat_statements_baseline: {
@@ -19442,7 +19615,12 @@ export type Database = {
             Returns: string
           }
       registrar_nfe_com_creditos: {
-        Args: { p_creditos?: Json; p_empresa_id: string; p_itens?: Json; p_nota: Json }
+        Args: {
+          p_creditos?: Json
+          p_empresa_id: string
+          p_itens?: Json
+          p_nota: Json
+        }
         Returns: {
           chave_acesso: string | null
           cliente_cnpj: string | null
@@ -19478,11 +19656,15 @@ export type Database = {
         Args: { p_dlq_id: string; p_notes?: string }
         Returns: string
       }
+      reprocessar_creditos_nfe: {
+        Args: { p_chave_acesso: string; p_creditos: Json }
+        Returns: Json
+      }
       reset_failed_attempts: { Args: { _email: string }; Returns: undefined }
       resolve_integrity_alert:
         | { Args: { p_alert_id: string }; Returns: boolean }
         | {
-            Args: { p_alert_id: string; p_resolution?: string }
+            Args: { p_alert_id: string; p_resolution: string }
             Returns: boolean
           }
       resolve_sso_providers_for_domain: {
@@ -19502,6 +19684,10 @@ export type Database = {
       run_observability_rpc: {
         Args: { _function_name: string }
         Returns: undefined
+      }
+      salvar_nfe_autorizada: {
+        Args: { p_empresa_id: string; p_itens: Json; p_nota: Json }
+        Returns: Json
       }
       sefaz_cursor_advance: {
         Args: {
@@ -19563,6 +19749,15 @@ export type Database = {
         }
       }
       snapshot_table_bloat: { Args: never; Returns: Json }
+      solicitacao_aprovacao_visivel: {
+        Args: {
+          p_conta_pagar_id: string
+          p_entidade_id: string
+          p_entidade_tipo: string
+          p_solicitante_id: string
+        }
+        Returns: boolean
+      }
       toggle_cron_job: {
         Args: { is_active: boolean; job_id: number }
         Returns: boolean

@@ -13,3 +13,19 @@ export function regimeLabel(r: CnpjaData['regimeAtual']): string {
       return r;
   }
 }
+
+/**
+ * Passo que pode ser exibido com os dados em mãos. O rascunho salvo pode
+ * apontar para um passo cujo dado de apoio não sobreviveu (ex.: retomar no
+ * passo 2 sem o resultado do CNPJá): nesse caso recua até o passo que
+ * consegue renderizar, em vez de mostrar o stepper sobre uma área vazia.
+ */
+export function passoComApoio(
+  step: 1 | 2 | 3 | 4,
+  temCnpjData: boolean,
+  temEmpresa: boolean
+): 1 | 2 | 3 | 4 {
+  if (step >= 3 && !temEmpresa) return temCnpjData ? 2 : 1;
+  if (step === 2 && !temCnpjData) return 1;
+  return step;
+}

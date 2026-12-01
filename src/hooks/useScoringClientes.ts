@@ -2,7 +2,8 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { toast } from 'sonner';
-import { differenceInDays, subMonths } from 'date-fns';
+import { differenceInDays, parseISO, subMonths } from 'date-fns';
+import { todayISOLocal } from '@/lib/formatters';
 import { valorRecebidoEfetivo } from '@/lib/financeiro/valor-recebido-efetivo';
 
 export interface ClienteScore {
@@ -202,13 +203,19 @@ export function useScoringClientes() {
   };
 }
 
-function calcularHistorico(contas: ContaReceberScoring[]): DadosHistorico {
-  const hoje = new Date();
+export function calcularHistorico(
+  contas: ContaReceberScoring[],
+  hojeISO: string = todayISOLocal()
+): DadosHistorico {
+  // Compara por data local (YYYY-MM-DD): `new Date('2026-11-30')` é meia-noite
+  // UTC (21h do dia anterior em Brasília), então o título que vence hoje já
+  // contava como atrasado e derrubava o score antes de vencer de verdade.
+  const hoje = parseISO(hojeISO);
+  const vencido = (c: ContaReceberScoring) =>
+    c.status !== 'pago' && c.data_vencimento.slice(0, 10) < hojeISO;
   const totalTitulos = contas.length;
   const titulosPagos = contas.filter((c) => c.status === 'pago').length;
-  const titulosVencidos = contas.filter(
-    (c) => c.status !== 'pago' && new Date(c.data_vencimento) < hoje
-  ).length;
+  const titulosVencidos = contas.filter(vencido).length;
 
   let diasAtrasoTotal = 0;
   let maiorAtraso = 0;
@@ -220,8 +227,8 @@ function calcularHistorico(contas: ContaReceberScoring[]): DadosHistorico {
         diasAtrasoTotal += atraso;
         maiorAtraso = Math.max(maiorAtraso, atraso);
       }
-    } else if (c.status !== 'pago' && new Date(c.data_vencimento) < hoje) {
-      const atraso = differenceInDays(hoje, new Date(c.data_vencimento));
+    } else if (vencido(c)) {
+      const atraso = differenceInDays(hoje, parseISO(c.data_vencimento.slice(0, 10)));
       diasAtrasoTotal += atraso;
       maiorAtraso = Math.max(maiorAtraso, atraso);
     }

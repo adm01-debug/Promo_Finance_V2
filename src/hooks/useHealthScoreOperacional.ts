@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
+import { exigirEmpresa } from '@/lib/escopoEmpresa';
 
 export interface HealthScore {
   id: string;
@@ -22,14 +23,15 @@ export function useHealthScoreOperacional(empresaId?: string | null) {
 
   const latest = useQuery({
     queryKey: ['health-score', empresaId],
+    enabled: !!empresaId,
     queryFn: async () => {
-      let q = supabase
+      const { data, error } = await supabase
         .from('health_scores_operacionais')
         .select('*')
+        .eq('empresa_id', exigirEmpresa(empresaId))
         .order('snapshot_data', { ascending: false })
-        .limit(1);
-      if (empresaId) q = q.eq('empresa_id', empresaId);
-      const { data, error } = await q.maybeSingle();
+        .limit(1)
+        .maybeSingle();
       if (error) throw error;
       return data as HealthScore | null;
     },

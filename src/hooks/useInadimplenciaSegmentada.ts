@@ -314,19 +314,3 @@ export function useRamosAtividade() {
     },
   });
 }
-
-export function useVendedores() {
-  return useQuery({
-    queryKey: ['vendedores'],
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from('vendedores')
-        .select('*')
-        .eq('ativo', true)
-        .order('nome');
-
-      if (error) throw error;
-      return data || [];
-    },
-  });
-}

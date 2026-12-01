@@ -62,6 +62,11 @@ const envSchema = z.object({
   /** DSN do Sentry (observabilidade de erro do frontend). Opcional — sem ela,
    * errorTracker cai no fallback de console (ver src/lib/error-tracking.ts). */
   SENTRY_DSN: z.string().url('VITE_SENTRY_DSN deve ser uma URL válida').optional(),
+
+  /** Overrides opcionais das alíquotas de referência da Reforma Tributária
+   * (src/config/reforma-tributaria.ts); ausentes → valor padrão de lá. */
+  RT_REF_CBS: z.string().optional(),
+  RT_REF_IBS: z.string().optional(),
 });
 
 export type Env = z.infer<typeof envSchema>;
@@ -78,6 +83,8 @@ function loadEnv(): Env {
     BLING_CLIENT_ID: import.meta.env.VITE_BLING_CLIENT_ID || undefined,
     VAPID_PUBLIC_KEY: import.meta.env.VITE_VAPID_PUBLIC_KEY || undefined,
     SENTRY_DSN: import.meta.env.VITE_SENTRY_DSN || undefined,
+    RT_REF_CBS: import.meta.env.VITE_RT_REF_CBS || undefined,
+    RT_REF_IBS: import.meta.env.VITE_RT_REF_IBS || undefined,
   };
 
   const result = envSchema.safeParse(raw);

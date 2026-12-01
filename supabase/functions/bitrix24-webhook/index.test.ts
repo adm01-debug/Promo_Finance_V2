@@ -1,5 +1,5 @@
 import { assertEquals } from 'https://deno.land/x/std@0.208.0/assert/mod.ts';
-import { handler } from './index.ts';
+import { handler, parseFormBitrix } from './index.ts';
 
 const originalEnvGet = Deno.env.get;
 
@@ -73,6 +73,105 @@ Deno.test({
       assertEquals(body.code, 'VALIDATION_ERROR');
       assertEquals(body.fields[0].code, 'invalid_json');
     } finally {
+      restoreEnv();
+    }
+  },
+});
+
+Deno.test('Bitrix24: E-170 parseFormBitrix monta o objeto aninhado e ignora __proto__', () => {
+  const obj = parseFormBitrix(
+    'event=ONCRMDEALADD&data%5BFIELDS%5D%5BID%5D=42&auth%5Bapplication_token%5D=t&' +
+      '__proto__%5Bpolluted%5D=1&ts=1764500000'
+  );
+  assertEquals(obj, {
+    event: 'ONCRMDEALADD',
+    data: { FIELDS: { ID: '42' } },
+    auth: { application_token: 't' },
+    ts: '1764500000',
+  });
+  assertEquals(({} as Record<string, unknown>).polluted, undefined);
+});
+
+function urlDe(input: string | URL | Request): string {
+  if (typeof input === 'string') return input;
+  return input instanceof URL ? input.href : input.url;
+}
+
+Deno.test({
+  name: 'Bitrix24: E-170 evento nativo form-urlencoded -> 200 e webhook_claim gravado',
+  sanitizeOps: false,
+  sanitizeResources: false,
+  async fn() {
+    setupMockEnv();
+    const originalFetch = globalThis.fetch;
+    const claims: Record<string, unknown>[] = [];
+    globalThis.fetch = async (input: string | URL | Request, init?: RequestInit) => {
+      const url = urlDe(input);
+      if (url.includes('/rpc/webhook_claim')) {
+        claims.push(JSON.parse(String(init?.body ?? (input as Request).body)));
+        return new Response(
+          JSON.stringify([
+            { id: 'c1', status: 'processing', attempts: 1, already_processed: false },
+          ]),
+          { status: 200, headers: { 'Content-Type': 'application/json' } }
+        );
+      }
+      return new Response(JSON.stringify(null), { status: 200 });
+    };
+    try {
+      const form = new URLSearchParams({
+        event: 'ONCRMDEALADD',
+        event_handler_id: '7',
+        'data[FIELDS][ID]': '42',
+        ts: '1764500000',
+        'auth[domain]': 'promo.bitrix24.com.br',
+        'auth[application_token]': 'bitrix-secret',
+      });
+      const response = await handler(
+        new Request('http://localhost/bitrix24-webhook', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: form.toString(),
+        })
+      );
+      assertEquals(response.status, 200);
+      assertEquals(await response.json(), { success: true });
+      assertEquals(claims.length, 1);
+      assertEquals(claims[0].p_source, 'bitrix24');
+      assertEquals(claims[0].p_external_id, 'ONCRMDEALADD:1764500000');
+      const payload = claims[0].p_payload as {
+        data: { FIELDS: { ID: string } };
+        auth: Record<string, string>;
+      };
+      assertEquals(payload.data.FIELDS.ID, '42');
+      // O application_token nunca é persistido.
+      assertEquals(payload.auth, { domain: 'promo.bitrix24.com.br' });
+    } finally {
+      globalThis.fetch = originalFetch;
+      restoreEnv();
+    }
+  },
+});
+
+Deno.test({
+  name: 'Bitrix24: E-170 form-urlencoded com application_token errado -> 401',
+  sanitizeOps: false,
+  sanitizeResources: false,
+  async fn() {
+    setupMockEnv();
+    const originalFetch = globalThis.fetch;
+    globalThis.fetch = async () => new Response(JSON.stringify(null), { status: 200 });
+    try {
+      const response = await handler(
+        new Request('http://localhost/bitrix24-webhook', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: 'event=ONCRMDEALADD&data%5BFIELDS%5D%5BID%5D=1&auth%5Bapplication_token%5D=errado',
+        })
+      );
+      assertEquals(response.status, 401);
+    } finally {
+      globalThis.fetch = originalFetch;
       restoreEnv();
     }
   },

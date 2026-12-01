@@ -3,6 +3,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { toastApprovalSuccess } from '@/lib/toast-confetti';
 import { mustSucceed } from '@/lib/supabase-write';
+import { exigirEmpresa } from '@/lib/escopoEmpresa';
 
 export interface ConfiguracaoAprovacao {
   id: string;
@@ -115,17 +116,17 @@ export const useConfiguracaoAprovacao = (empresaId?: string) => {
  */
 export const useConfiguracaoAprovacaoEditavel = (empresaId?: string) => {
   return useQuery({
-    queryKey: ['configuracao-aprovacao-editavel', empresaId ?? 'all'],
+    queryKey: ['configuracao-aprovacao-editavel', empresaId],
+    // E-051: sem empresa o painel não lê nada (editaria a faixa de outra).
+    enabled: !!empresaId,
     queryFn: async () => {
-      let q = supabase
+      const { data, error } = await supabase
         .from('configuracoes_aprovacao')
         .select('*')
+        .eq('empresa_id', exigirEmpresa(empresaId))
         .order('ativo', { ascending: false, nullsFirst: false })
         .order('valor_minimo_aprovacao', { ascending: true })
         .limit(1);
-      if (empresaId) q = q.eq('empresa_id', empresaId);
-
-      const { data, error } = await q;
 
       if (error) throw error;
       return (data?.[0] ?? null) as ConfiguracaoAprovacao | null;
@@ -259,17 +260,17 @@ export const useUpdateConfiguracaoAprovacao = () => {
 
 export const useFluxosNiveis = (empresaId?: string) => {
   return useQuery({
-    queryKey: ['fluxos-aprovacao-niveis', empresaId ?? 'all'],
+    queryKey: ['fluxos-aprovacao-niveis', empresaId],
+    enabled: !!empresaId,
     queryFn: async () => {
       // Sem filtro de empresa_id, usuário com acesso a mais de uma empresa via
       // RLS veria os níveis de todas misturados numa só lista (mesmo risco de
       // bleed já corrigido em useConfiguracaoAprovacaoEditavel).
-      let q = supabase.from('fluxos_aprovacao_niveis').select('*').order('ordem', {
-        ascending: true,
-      });
-      if (empresaId) q = q.eq('empresa_id', empresaId);
-
-      const { data, error } = await q;
+      const { data, error } = await supabase
+        .from('fluxos_aprovacao_niveis')
+        .select('*')
+        .eq('empresa_id', exigirEmpresa(empresaId))
+        .order('ordem', { ascending: true });
 
       if (error) throw error;
       return data as FluxoNivel[];

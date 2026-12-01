@@ -13,6 +13,7 @@ import { ErrorBoundary } from '@/components/error/ErrorBoundary';
 import { PageLoading } from '@/components/ui/loading-skeleton';
 import { MotionConfig } from 'framer-motion';
 import { CommandPalette } from '@/components/command-palette/CommandPalette';
+import { useIsMobile } from '@/hooks/use-mobile';
 import { StartupDiagnostic } from '@/components/common/StartupDiagnostic';
 // Ferramentas visuais de debug: carregadas sob demanda e só com `?visualDebug`
 // (o ux-validator arrasta html2canvas para o chunk de entrada).
@@ -54,13 +55,24 @@ function AppRoutes() {
   // Sprint 2.3: invalidação seletiva do cache ao trocar de empresa
   // (evita refetch storm de `queryClient.clear()`).
   useSelectiveEmpresaInvalidation();
+  const isMobile = useIsMobile();
 
   return (
     <KeyboardShortcutsProvider>
       <DataPrefetcher>
         <NavigationTracker />
         <CommandPalette />
-        <Toaster richColors closeButton position="top-right" />
+        {/* No mobile, "top-right" cai sobre o MobileHeader fixo (BackButton
+            inclusive) - desloca para o fim da tela, com offset acima da
+            MobileBottomNav (h-20 + safe-area) nesse viewport. */}
+        <Toaster
+          richColors
+          closeButton
+          position={isMobile ? 'bottom-center' : 'top-right'}
+          offset={
+            isMobile ? { bottom: 'calc(5rem + env(safe-area-inset-bottom) + 12px)' } : undefined
+          }
+        />
         {visualDebugAtivo && (
           <Suspense fallback={null}>
             <VisualValidator />
@@ -80,10 +92,17 @@ function AppRoutes() {
               <Route path="/auth/corporate" element={<CorporateOnboarding />} />
               <Route path="/reset-password" element={<ResetPassword />} />
               <Route path="/contador/:token" element={<ContadorReadonly />} />
+              {/* Pública (decisão pendente do dono; o plano N-004 pede ProtectedRoute admin):
+                  o `health` anônimo devolve o status agregado e o status por dependência
+                  (database, realtime, integrações ASAAS e Bling) — quase o mesmo que o logado vê. */}
               <Route path="/status" element={<StatusPage />} />
-              <Route path="/design-system-debug" element={<DesignSystemDebug />} />
+              {import.meta.env.DEV && (
+                <Route path="/design-system-debug" element={<DesignSystemDebug />} />
+              )}
               {import.meta.env.DEV && <Route path="/__especimes" element={<Especimes />} />}
-              <Route path="/theme-diagnostics" element={<ThemeDiagnostics />} />
+              {import.meta.env.DEV && (
+                <Route path="/theme-diagnostics" element={<ThemeDiagnostics />} />
+              )}
 
               {/* Casca unica autenticada: MainLayout monta uma vez e so
                   o conteudo do <Outlet> troca entre rotas. */}

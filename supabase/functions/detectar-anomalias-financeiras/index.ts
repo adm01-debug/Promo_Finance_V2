@@ -8,6 +8,7 @@ import { corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
 const log = createLogger('detectar-anomalias-financeiras');
 
 const AnomaliaRunInputSchema = z.object({
@@ -152,13 +153,7 @@ serve(
           .select('id')
           .single();
         if (createErr || !newRun) {
-          return new Response(
-            JSON.stringify({ error: createErr?.message ?? 'failed_to_create_run' }),
-            {
-              status: 500,
-              headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-            }
-          );
+          return problem(req, 'INTERNAL', createErr?.message ?? 'failed_to_create_run');
         }
         runId = newRun.id;
       }
@@ -416,10 +411,7 @@ serve(
           finished_at: new Date().toISOString(),
           duration_ms: Date.now() - startedAt,
         });
-        return new Response(JSON.stringify({ error: msg, run_id: runId }), {
-          status: 500,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'INTERNAL', msg, undefined, { run_id: runId });
       }
     } finally {
       log.info('request', { duration_ms: Date.now() - _t0 });

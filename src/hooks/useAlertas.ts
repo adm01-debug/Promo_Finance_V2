@@ -1,11 +1,11 @@
 import { todayISOLocal, toISOLocal } from '@/lib/formatters';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { exigirEmpresa } from '@/lib/escopoEmpresa';
 import { toast } from 'sonner';
 import { logger } from '@/lib/logger';
 import { useEmpresaScope } from '@/contexts/useEmpresaScope';
 
-/** Mesma query-key de `usePrefetchRoutes` — não alterar sem atualizar o prefetch. */
 const ALERTAS_KEY = ['alertas'] as const;
 const ALERTAS_NAO_LIDOS_KEY = ['alertas-nao-lidos-count'] as const;
 const LIMITE_ALERTAS = 50;
@@ -26,16 +26,13 @@ export interface Alerta {
   created_at: string;
 }
 
-export async function buscarAlertas(empresaId?: string | null): Promise<Alerta[]> {
-  let query = supabase
+export async function buscarAlertas(empresaId: string | null): Promise<Alerta[]> {
+  const { data, error } = await supabase
     .from('alertas')
     .select('*')
+    .eq('empresa_id', exigirEmpresa(empresaId))
     .order('created_at', { ascending: false })
     .limit(LIMITE_ALERTAS);
-
-  if (empresaId) query = query.eq('empresa_id', empresaId);
-
-  const { data, error } = await query;
 
   if (error) throw error;
 
@@ -58,10 +55,9 @@ export function useAlertas() {
   const { currentEmpresaId } = useEmpresaScope();
 
   return useQuery({
-    // A chave mantém o formato histórico (`['alertas']`) para o prefetch de
-    // rota continuar casando; o escopo entra nela para não vazar cache entre
-    // empresas.
+    // O escopo entra na chave para não vazar cache entre empresas.
     queryKey: [...ALERTAS_KEY, currentEmpresaId ?? 'sem-empresa'],
+    enabled: !!currentEmpresaId,
     queryFn: () => buscarAlertas(currentEmpresaId),
   });
 }
@@ -71,15 +67,13 @@ export function useAlertasNaoLidos() {
 
   return useQuery({
     queryKey: [...ALERTAS_NAO_LIDOS_KEY, currentEmpresaId ?? 'sem-empresa'],
+    enabled: !!currentEmpresaId,
     queryFn: async (): Promise<number> => {
-      let query = supabase
+      const { count, error } = await supabase
         .from('alertas')
         .select('*', { count: 'exact', head: true })
-        .eq('lido', false);
-
-      if (currentEmpresaId) query = query.eq('empresa_id', currentEmpresaId);
-
-      const { count, error } = await query;
+        .eq('lido', false)
+        .eq('empresa_id', exigirEmpresa(currentEmpresaId));
 
       if (error) throw error;
       return count || 0;

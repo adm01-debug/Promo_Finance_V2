@@ -7,6 +7,7 @@ import { corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
 const log = createLogger('gerar-alertas');
 
 const _GerarAlertasSchema = z
@@ -26,10 +27,7 @@ serve(
         return new Response(null, { headers: corsHeaders });
       }
       if (req.method !== 'POST') {
-        return new Response(JSON.stringify({ error: 'method_not_allowed' }), {
-          status: 405,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'METHOD_NOT_ALLOWED', 'method_not_allowed');
       }
 
       // Rotina global: somente cron/automação autenticada pode dispará-la.
