@@ -94,7 +94,7 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 | 076 | bling-proxy: refresh que falha para de devolver credencial expirada e… | 1 | não | aberta | — | — | — |
 | 077 | bitrix24-sync: refresh que falha marca a integração e avisa, em vez de… | 1 | não | aberta | — | — | — |
 | 078 | Migration: índice UNIQUE (empresa_id, idempotency_key) em… | 1 | sim | aberta | — | — | — |
-| 079 | asaas-proxy: reservar a chave de idempotência no banco ANTES de mandar… | 1 | não | em PR | `claude/fix-reserva-idempotencia-pix-261201-1420` / PR a seguir | — | 9 testes Deno verdes (3 novos) e `deno check` limpo; ver bloco `079` |
+| 079 | asaas-proxy: reservar a chave de idempotência no banco ANTES de mandar… | 1 | não | em PR | `claude/fix-reserva-idempotencia-pix-261201-1420` / [#656](https://github.com/adm01-debug/Promo_Finance_V2/pull/656) | — | 9 testes Deno verdes (3 novos) e `deno check` limpo; ver bloco `079` |
 | 080 | Religar required_status_checks.strict=true no branch protection da main… | 1 | sim | aberta | — | — | — |
 | 081 | Criar o secret SETTINGS_GUARD_TOKEN (PAT fine-grained,… | 1 | sim | aberta | — | — | — |
 | 082 | Settings Guard deve falhar (vermelho) quando o ponto cego ocorrer com… | 1 | sim | aberta | — | — | — |
