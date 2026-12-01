@@ -16,7 +16,7 @@ const mocks = vi.hoisted(() => {
   const orderFinal = vi.fn();
   const orderMock = vi.fn();
   const eqMock = vi.fn();
-  const chain = { eq: eqMock, order: orderMock };
+  const chain = { eq: eqMock, in: eqMock, order: orderMock };
   const channelMock = { on: vi.fn(), subscribe: vi.fn() };
   return { handlers, removeChannel, orderFinal, orderMock, eqMock, chain, channelMock };
 });

@@ -1,6 +1,8 @@
 import { createClient, type SupabaseClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { resolveClaim, resolveClaimArray } from './claims.ts';
 import { getAppBaseUrl } from '../_shared/app-url.ts';
+import { OidcCallbackSchema, SamlFinalizeSchema } from './schema.ts';
+import { validatePayload } from '../_shared/validation.ts';
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
 const SERVICE_ROLE = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
@@ -629,9 +631,10 @@ async function handleSamlFinalize(
   }
   const userId = claimsResp.claims.sub as string;
 
-  const body = (await safeJson(req)) ?? {};
-  const providerId = body.provider_id as string | undefined;
-  if (!providerId) return jsonResp({ error: 'provider_id_required' }, 400, headers);
+  // E-167: contrato em Zod; falha é o 422 canônico (o app só registra o erro).
+  const corpo = validatePayload(SamlFinalizeSchema, await safeJson(req), 'sso-callback', req);
+  if (!corpo.success) return corpo.response;
+  const providerId = corpo.data.provider_id;
 
   // Busca provider
   const { data: provider } = await admin
@@ -862,11 +865,14 @@ Deno.serve(
         const bv = bodyJson?.[k];
         return typeof bv === 'string' ? bv : null;
       };
-      const code = param('code');
-      const state = param('state');
-      const verifier = param('verifier');
+      // E-167: code/state em Zod. Falha mantém o redirect de antes.
+      const oidc = OidcCallbackSchema.safeParse({
+        code: param('code'),
+        state: param('state'),
+        verifier: param('verifier'),
+      });
 
-      if (!code || !state) {
+      if (!oidc.success) {
         await logAttempt({
           admin,
           providerId: null,
@@ -880,6 +886,7 @@ Deno.serve(
         });
         return redirectErr(req, 'missing_code_or_state');
       }
+      const { code, state, verifier } = oidc.data;
 
       let appRedirect: string | null = null;
 

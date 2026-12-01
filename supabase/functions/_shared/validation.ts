@@ -14,9 +14,6 @@ import { erros, problem } from './http-errors.ts';
 export { corsHeaders };
 export const buildCorsHeaders = corsHeadersPara;
 
-/** Texto legado do erro de contrato — `createErrorResponse` ainda compara com ele. */
-const MENSAGEM_VALIDACAO = 'Contract Violation';
-
 const logger = createLogger('Validation');
 
 export function validatePayload<T>(
@@ -29,7 +26,9 @@ export function validatePayload<T>(
       success: true;
       data: T;
     }
-  | { success: false; error: string; details: unknown; response: Response } {
+  // `details` (o ZodError) fica para os poucos handlers que montam o 422 pelo
+  // próprio caminho auditado; o normal é devolver `response` direto.
+  | { success: false; details: unknown; response: Response } {
   const result = schema.safeParse(payload);
   if (result.success) {
     return { success: true, data: result.data };
@@ -42,7 +41,6 @@ export function validatePayload<T>(
 
   return {
     success: false,
-    error: MENSAGEM_VALIDACAO,
     details: result.error,
     // O handler repassa esta Response direto: o 422 sai garantido pelo
     // modulo de erros e nao depende de ninguem inspecionar `error`.
@@ -88,9 +86,6 @@ export function createErrorResponse(
   details?: unknown,
   req?: Request
 ) {
-  if (message.includes(MENSAGEM_VALIDACAO)) {
-    return problem(req, 'VALIDATION_ERROR', 'Payload inválido', details);
-  }
   return problem(req, 'INTERNAL', message, undefined, { details }, status);
 }
 
@@ -146,10 +141,12 @@ export const AsaasWebhookSchema = z
       .optional(),
     id: z.string().optional(),
   })
-  .strict();
+  // E-169: payload real do Asaas traz chaves extras (dateCreated, account…);
+  // .strip() descarta e o handler registra quais chegaram (unknownKeys).
+  .strip();
 export const AsaasWebhookV2Schema = AsaasWebhookSchema.extend({
   id: z.string().trim().min(1),
-}).strict();
+}).strip();
 
 export const BlingWebhookSchema = z
   .object({
@@ -184,10 +181,11 @@ export const Bitrix24WebhookSchema = z
       })
       .optional(),
   })
-  .strict();
+  // E-169: o Bitrix24 manda chaves extras (event_handler_id…) — tolerar e logar.
+  .strip();
 export const Bitrix24WebhookV2Schema = Bitrix24WebhookSchema.extend({
   event_id: z.string().trim().min(1),
-}).strict();
+}).strip();
 
 export const AsaasProxySchema = z
   .object({
@@ -218,10 +216,11 @@ export const WhatsappWebhookSchema = z
     from: z.string(),
     text: z.string().optional(),
   })
-  .strict();
+  // E-169: provedores (WPPConnect, Meta…) anexam chaves extras — tolerar e logar.
+  .strip();
 export const WhatsappWebhookV2Schema = WhatsappWebhookSchema.extend({
   messageId: z.string().trim().min(1),
-}).strict();
+}).strip();
 
 export const CnpjaLookupSchema = z
   .object({

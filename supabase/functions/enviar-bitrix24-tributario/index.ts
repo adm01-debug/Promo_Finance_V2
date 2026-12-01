@@ -9,6 +9,7 @@ import { corsHeadersPara } from '../_shared/cors.ts';
 import { getRequestId } from '../_shared/correlation.ts';
 import { withEdgeObservability, segundoPlano } from '../_shared/edge-observability.ts';
 import { respostaIntegracaoDesativada } from '../_shared/resilience.ts';
+import { problem } from '../_shared/http-errors.ts';
 const _BxTribSchema = z.object({
   empresaId: z.string().uuid(),
   signedUrl: z.string().url(),
@@ -75,10 +76,7 @@ Deno.serve(
     try {
       const authHeader = req.headers.get('Authorization');
       if (!authHeader?.startsWith('Bearer ')) {
-        return new Response(JSON.stringify({ error: 'Unauthorized' }), {
-          status: 401,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'UNAUTHORIZED', 'Unauthorized');
       }
 
       const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
@@ -91,10 +89,7 @@ Deno.serve(
       // Exigir `sub`: a anon key (pública) também é um JWT válido do projeto,
       // mas não carrega subject — sem esta checagem ela passaria o guard.
       if (claimsErr || !claimsData?.claims?.sub) {
-        return new Response(JSON.stringify({ error: 'Unauthorized' }), {
-          status: 401,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'UNAUTHORIZED', 'Unauthorized');
       }
 
       const _raw = await req.json();
@@ -102,10 +97,7 @@ Deno.serve(
       if (!_v.success) return _v.response;
       const body = _v.data as unknown as ReqBody;
       if (!body.empresaId || !body.signedUrl || !body.empresaNome) {
-        return new Response(JSON.stringify({ error: 'Campos obrigatórios ausentes' }), {
-          status: 400,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'VALIDATION_ERROR', 'Campos obrigatórios ausentes');
       }
 
       const userId = claimsData.claims.sub;
@@ -117,10 +109,7 @@ Deno.serve(
         .eq('ativo', true)
         .maybeSingle();
       if (acessoErr || !acesso) {
-        return new Response(JSON.stringify({ error: 'Acesso negado a esta empresa' }), {
-          status: 403,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'FORBIDDEN', 'Acesso negado a esta empresa');
       }
 
       // Depois da autorização por empresa — um usuário sem vínculo recebe 403 e
@@ -191,10 +180,7 @@ Deno.serve(
       await segundoPlano(logger.flush());
       // Detalhe do erro (inclui error_description do Bitrix24) fica só no
       // log — ao cliente vai mensagem genérica, sem internals de terceiros.
-      return new Response(JSON.stringify({ error: 'Erro ao comunicar com o Bitrix24' }), {
-        status: 500,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return problem(req, 'INTERNAL', 'Erro ao comunicar com o Bitrix24');
     }
   })
 );

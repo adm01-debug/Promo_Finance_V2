@@ -36,7 +36,8 @@ INSERT INTO _allow VALUES
   ('public.has_role(_user_id uuid, _role app_role)',              'authenticated', 'predicado de RLS em ~429 políticas'),
   ('public.empresa_acessivel(_empresa_id uuid)',                  'authenticated', 'predicado de RLS multi-empresa'),
   ('public.is_org_membro(_org_id uuid, _user_id uuid)',           'authenticated', 'predicado de RLS de organizações'),
-  ('public.is_org_responsavel(_org_id uuid, _user_id uuid)',      'authenticated', 'predicado de RLS de organizações');
+  ('public.is_org_responsavel(_org_id uuid, _user_id uuid)',      'authenticated', 'predicado de RLS de organizações'),
+  ('public.solicitacao_aprovacao_visivel(p_solicitante_id uuid, p_entidade_id uuid, p_entidade_tipo text, p_conta_pagar_id uuid)', 'authenticated', 'predicado de RLS de solicitacoes_aprovacao; reavalia auth.uid()/has_role/empresa_acessivel do chamador, não devolve dado bruto de outro inquilino');
 
 -- (b) Painéis administrativos — todas exigem papel `admin` no corpo.
 INSERT INTO _allow VALUES
@@ -871,5 +872,4 @@ BEGIN
 END $$;
 
 ROLLBACK;
-
 

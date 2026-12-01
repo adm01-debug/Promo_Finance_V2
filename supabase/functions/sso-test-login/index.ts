@@ -15,7 +15,7 @@ Deno.serve(
     try {
       const raw = await req.json().catch(() => ({}));
       const { z } = await import('https://deno.land/x/zod@v3.22.4/mod.ts');
-      const { createErrorResponse, validatePayload } = await import('../_shared/validation.ts');
+      const { validatePayload } = await import('../_shared/validation.ts');
       const Schema = z
         .object({
           mock_claims: z.record(z.any()),
@@ -26,8 +26,8 @@ Deno.serve(
           provider_id: z.string().uuid().optional(),
         })
         .passthrough();
-      const parsed = validatePayload(Schema, raw, 'sso-test-login');
-      if (!parsed.success) return createErrorResponse(parsed.error, 422, parsed.details, req);
+      const parsed = validatePayload(Schema, raw, 'sso-test-login', req);
+      if (!parsed.success) return parsed.response;
       const payload = parsed.data as {
         mock_claims: Record<string, unknown>;
         claim_mapping?: ClaimMapping;

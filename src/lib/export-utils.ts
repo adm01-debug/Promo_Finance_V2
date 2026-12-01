@@ -1,5 +1,6 @@
 // Utilitários para exportação de dados em PDF e Excel (CSV)
 
+import DOMPurify from 'dompurify';
 import { toast } from 'sonner';
 import { formatCurrency, formatDate, todayISOLocal } from './formatters';
 
@@ -123,11 +124,13 @@ export function exportToPDF<T extends object>(
   }
 ): void {
   // Criar HTML para impressão
+  // 'noopener' faria window.open devolver null; o vínculo é cortado logo abaixo.
   const printWindow = window.open('', '_blank');
   if (!printWindow) {
     toast.error('Permita pop-ups para exportar PDF');
     return;
   }
+  printWindow.opener = null;
 
   const tableRows = data
     .map((row) => {
@@ -159,24 +162,7 @@ export function exportToPDF<T extends object>(
     )
     .join('');
 
-  const html = `
-    <!DOCTYPE html>
-    <html>
-    <head>
-      <title>${escapeHtml(title)}</title>
-      <style>
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; padding: 20px; }
-        h1 { font-size: 24px; margin-bottom: 8px; color: #111827; }
-        .date { color: #6b7280; font-size: 14px; margin-bottom: 24px; }
-        table { width: 100%; border-collapse: collapse; font-size: 13px; }
-        tr:nth-child(even) { background: #f9fafb; }
-        @media print {
-          body { padding: 0; }
-          @page { margin: 1cm; }
-        }
-      </style>
-    </head>
-    <body>
+  const bodyHtml = `
       <h1>${escapeHtml(title)}</h1>
       <p class="date">Gerado em ${formatDate(new Date())} às ${new Date().toLocaleTimeString('pt-BR')}</p>
       
@@ -220,14 +206,32 @@ export function exportToPDF<T extends object>(
         <thead><tr>${tableHeaders}</tr></thead>
         <tbody>${tableRows}</tbody>
       </table>
-      <script>window.onload = function() { window.print(); }</script>
-    </body>
-    </html>
   `;
 
-  printWindow.document.write(html);
-  printWindow.document.close();
-  printWindow.opener = null;
+  const doc = printWindow.document;
+  doc.title = title;
+  const style = doc.createElement('style');
+  style.textContent = `
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; padding: 20px; }
+        h1 { font-size: 24px; margin-bottom: 8px; color: #111827; }
+        .date { color: #6b7280; font-size: 14px; margin-bottom: 24px; }
+        table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        tr:nth-child(even) { background: #f9fafb; }
+        @media print {
+          body { padding: 0; }
+          @page { margin: 1cm; }
+        }
+  `;
+  doc.head.appendChild(style);
+  // Dados do banco entram no body: sanitiza além do escape, sem document.write
+  // nem <script> inline na janela da mesma origem.
+  doc.body.innerHTML = DOMPurify.sanitize(bodyHtml);
+
+  if (doc.readyState === 'complete') {
+    printWindow.print();
+  } else {
+    printWindow.addEventListener('load', () => printWindow.print(), { once: true });
+  }
 }
 
 // Configurações de colunas pré-definidas para entidades comuns

@@ -1,7 +1,8 @@
 // n8n-callback — recebe callbacks do n8n para materializar ações no banco.
 // Autenticado por HMAC-SHA256 do body (x-n8n-signature: sha256=<hex>),
 // com fallback transitório para segredo estático (x-n8n-secret) durante
-// migração do N8N. Remover o fallback após migração concluída.
+// migração do N8N. E-168: `N8N_CALLBACK_SEGREDO_ESTATICO=off` desliga o
+// fallback sem redeploy assim que o N8N enviar só HMAC.
 
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { createErrorResponse, validatePayload } from '../_shared/validation.ts';
@@ -13,14 +14,10 @@ import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { timingSafeEqual } from '../_shared/string-utils.ts';
+import { schema } from './schema.ts';
+import { rateLimitPorIp } from '../_shared/webhook-pipeline.ts';
+import { problem } from '../_shared/http-errors.ts';
 const log = createLogger('n8n-callback');
-
-const schema = z
-  .object({
-    action: z.enum(['create_task', 'create_alert', 'log']),
-    payload: z.record(z.unknown()),
-  })
-  .passthrough();
 
 type Action = z.infer<typeof schema>['action'];
 type CallbackBody = z.infer<typeof schema>;
@@ -33,6 +30,8 @@ export interface HandlerDeps {
   getEnv: (name: string) => string | undefined;
   /** Lê o body bruto como bytes — necessário para HMAC e depois JSON.parse. */
   readBytes: (req: Request) => Promise<Uint8Array>;
+  /** E-171: rate limit por IP, depois da auth e antes do parse. `Response` = 429. */
+  rateLimit: (req: Request, corsHeaders: Record<string, string>) => Promise<Response | null>;
   admin: {
     from: (table: string) => {
       insert: (row: Record<string, unknown>) => {
@@ -65,9 +64,14 @@ export function createHandler(deps: HandlerDeps) {
       secret,
       rawBytes,
       req.headers.get('x-n8n-signature'),
-      req.headers.get('x-n8n-secret')
+      req.headers.get('x-n8n-secret'),
+      segredoEstaticoPermitido(deps.getEnv('N8N_CALLBACK_SEGREDO_ESTATICO'))
     );
     if (!authResult.ok) return authResult.response;
+
+    // E-171: auth → rate limit → parse → validate.
+    const limitado = await deps.rateLimit(req, corsHeaders);
+    if (limitado) return limitado;
 
     let raw: unknown;
     try {
@@ -110,11 +114,18 @@ export function createHandler(deps: HandlerDeps) {
  * aceita x-n8n-secret com comparação timing-safe, emitindo aviso de migração.
  * Remover o bloco de fallback após o N8N ser atualizado para enviar HMAC.
  */
+/** E-168: fallback estático vale até `N8N_CALLBACK_SEGREDO_ESTATICO=off`. */
+export function segredoEstaticoPermitido(valor: string | undefined): boolean {
+  const v = valor?.trim().toLowerCase();
+  return !(v === 'off' || v === 'false' || v === '0' || v === 'desligado');
+}
+
 async function authorizeHmacOrSharedSecret(
   secret: string | undefined,
   body: Uint8Array,
   hmacHeader: string | null,
-  staticHeader: string | null
+  staticHeader: string | null,
+  aceitaEstatico: boolean
 ): Promise<{ ok: true } | { ok: false; response: Response }> {
   const normalizedSecret = secret?.trim();
   if (!normalizedSecret) {
@@ -151,6 +162,10 @@ async function authorizeHmacOrSharedSecret(
 
   // --- Fallback: segredo estático x-n8n-secret (modo de migração) ---
   const normalizedStatic = staticHeader?.trim();
+  if (!aceitaEstatico) {
+    if (normalizedStatic) console.warn('[n8n-callback] x-n8n-secret recusado: fallback desligado.');
+    return { ok: false, response: problem(undefined, 'UNAUTHORIZED', 'unauthorized') };
+  }
   if (normalizedStatic && timingSafeEqual(normalizedSecret, normalizedStatic)) {
     console.warn(
       '[n8n-callback] Autenticação via segredo estático (x-n8n-secret). ' +
@@ -224,6 +239,8 @@ function defaultDeps(): HandlerDeps {
   return {
     getEnv: (name) => Deno.env.get(name),
     readBytes: async (req) => new Uint8Array(await req.arrayBuffer()),
+    rateLimit: (req, corsHeaders) =>
+      rateLimitPorIp(admin, { req, endpoint: 'n8n-callback', corsHeaders })(),
     admin,
   };
 }
@@ -249,7 +266,7 @@ function json(
   });
 }
 
-if (!Deno.env.get('DENO_TESTING')) {
+if (import.meta.main) {
   const handler = createHandler(defaultDeps());
   Deno.serve(
     withEdgeObservability('n8n-callback', async (req) => {

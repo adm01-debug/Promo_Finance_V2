@@ -3,6 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useConciliacoes } from '@/hooks/useExtratoWebhooks';
+import { useAuth } from '@/hooks/useAuth';
 import { formatDate } from '@/lib/formatters';
 
 const statusConfig: Record<string, { icon: React.ElementType; color: string; label: string }> = {
@@ -12,7 +13,8 @@ const statusConfig: Record<string, { icon: React.ElementType; color: string; lab
 };
 
 export function SessoesConciliacaoPanel() {
-  const { data: conciliacoes, isLoading } = useConciliacoes();
+  const { currentEmpresaId } = useAuth();
+  const { data: conciliacoes, isLoading } = useConciliacoes(currentEmpresaId);
 
   return (
     <Card>

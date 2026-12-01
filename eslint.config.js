@@ -58,7 +58,7 @@ export default tseslint.config(
       "no-restricted-syntax": [
         "error",
         {
-          "selector": "MemberExpression[object.object.name='meta'][object.property.name='env'][property.name=/^VITE_/]",
+          "selector": "MemberExpression[object.object.type='MetaProperty'][object.property.name='env'][property.name=/^VITE_/]",
           "message": "Leia variáveis de ambiente via import { env } from '@/config/env' — não use import.meta.env.VITE_* diretamente. Veja src/config/env.ts."
         }
       ],

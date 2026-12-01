@@ -3,6 +3,7 @@
 
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { idsDoEscopo, type EscopoEmpresas } from '@/lib/escopoEmpresa';
 import { toast } from 'sonner';
 import { toISOLocal } from '@/lib/formatters';
 
@@ -106,8 +107,13 @@ export interface CreateApuracaoInput {
   mes: number;
 }
 
-export function useApuracoesTributarias(empresaId?: string) {
+/**
+ * `empresaId`: uma empresa, ou a lista de empresas da visão "Todas"
+ * (DashboardReformaTributaria). Sem empresa, nenhuma requisição (E-051).
+ */
+export function useApuracoesTributarias(empresaId?: EscopoEmpresas) {
   const queryClient = useQueryClient();
+  const ids = idsDoEscopo(empresaId);
 
   // Buscar apurações
   const {
@@ -115,7 +121,7 @@ export function useApuracoesTributarias(empresaId?: string) {
     isLoading,
     error,
   } = useQuery({
-    queryKey: ['apuracoes_tributarias', empresaId],
+    queryKey: ['apuracoes_tributarias', ids],
     queryFn: async () => {
       let query = supabase
         .from('apuracoes_tributarias')
@@ -123,15 +129,14 @@ export function useApuracoesTributarias(empresaId?: string) {
         .order('ano', { ascending: false })
         .order('mes', { ascending: false });
 
-      if (empresaId && empresaId !== 'all' && empresaId !== 'todas' && empresaId !== 'default') {
-        query = query.eq('empresa_id', empresaId);
-      }
+      if (ids.length === 0) throw new Error('Empresa não selecionada');
+      query = query.in('empresa_id', ids);
 
       const { data, error } = await query;
       if (error) throw error;
       return data as ApuracaoTributaria[];
     },
-    enabled: true,
+    enabled: ids.length > 0,
   });
 
   // Buscar apuração específica

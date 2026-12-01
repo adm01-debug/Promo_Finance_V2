@@ -71,7 +71,7 @@ export function createHandler(deps: HandlerDeps) {
         {
           code: VALIDATION_ERROR_CODE,
           message: 'Payload inválido',
-          fields: normalizeValidationFields(parsed.details ?? parsed.error),
+          fields: normalizeValidationFields(parsed.details),
         },
         { reason: 'schema_violation' }
       );

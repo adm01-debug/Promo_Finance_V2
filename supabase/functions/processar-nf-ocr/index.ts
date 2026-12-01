@@ -69,10 +69,7 @@ serve(
           data: { user },
         } = await supabase.auth.getUser();
         if (!user) {
-          return new Response(JSON.stringify({ error: 'Unauthorized' }), {
-            status: 401,
-            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-          });
+          return problem(req, 'UNAUTHORIZED', 'Unauthorized');
         }
 
         const rawJson = await req.json().catch(() => ({}));
@@ -150,10 +147,14 @@ serve(
             .from('notas_fiscais_ocr')
             .update({ status: 'erro', mensagem_erro: `${msg}: ${errTxt}` })
             .eq('id', registro.id);
-          return new Response(JSON.stringify({ error: msg }), {
-            status,
-            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-          });
+          return problem(
+            req,
+            status === 429 ? 'RATE_LIMITED' : status === 402 ? 'UPSTREAM_ERROR' : 'INTERNAL',
+            msg,
+            undefined,
+            undefined,
+            status
+          );
         }
 
         const aiData = await aiResp.json();
@@ -180,10 +181,7 @@ serve(
         );
       } catch (e) {
         log.error('ocr error:', { error_message: mensagemErro(e), context: contextoErro(e) });
-        return new Response(JSON.stringify({ error: e instanceof Error ? e.message : 'erro' }), {
-          status: 500,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'INTERNAL', e instanceof Error ? e.message : 'erro');
       }
     } finally {
       log.info('request', { duration_ms: Date.now() - _t0 });

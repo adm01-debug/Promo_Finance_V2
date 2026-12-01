@@ -159,7 +159,7 @@ export function RegrasDuplicidadeTab() {
                 variant="outline"
                 className="h-6 px-2 text-[10px] font-black uppercase tracking-widest border-primary/20 text-primary"
               >
-                Versão {config?.versao || 1} ATIVA
+                {config ? `Versão ${config.versao} salva` : 'Nenhuma versão salva'}
               </Badge>
             </div>
           </CardHeader>
@@ -230,8 +230,8 @@ export function RegrasDuplicidadeTab() {
               <div className="space-y-1">
                 <p className="text-sm font-bold text-primary">Garantia de Idempotência</p>
                 <p className="text-xs text-primary/70 leading-relaxed">
-                  O sistema valida tokens de idempotência em todas as APIs críticas de pagamento
-                  10/10.
+                  Tokens de idempotência são validados nas transferências PIX e nos webhooks de
+                  integração (Asaas, Bling, Bitrix24, WhatsApp).
                 </p>
               </div>
             </div>
@@ -278,7 +278,9 @@ export function RegrasDuplicidadeTab() {
             <CardContent className="p-6 pt-2 space-y-4">
               <div className="space-y-3">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="text-muted-foreground">v{config?.versao || 1} (Atual)</span>
+                  <span className="text-muted-foreground">
+                    {config ? `v${config.versao} (Atual)` : 'Sem versão salva'}
+                  </span>
                   <span className="font-bold">
                     {config?.created_at ? format(new Date(config.created_at), 'dd/MM/yy') : '--/--'}
                   </span>

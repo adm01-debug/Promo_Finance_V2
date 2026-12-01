@@ -12,30 +12,8 @@ import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { timingSafeEqual } from '../_shared/string-utils.ts';
+import { bodySchema } from './schema.ts';
 const log = createLogger('ci-security-gate-log');
-
-const bodySchema = z.object({
-  git_sha: z.string().optional(),
-  git_ref: z.string().optional(),
-  workflow_run_url: z.string().optional(),
-  migration_revision: z.string().optional(),
-  failures: z
-    .array(
-      z.object({
-        matrix: z.string().optional(),
-        function_name: z.string().optional(),
-        role_tested: z.enum(['anon', 'authenticated', 'service_role']),
-        expected_state: z.enum(['allow', 'deny']),
-        observed_status: z.number().int().optional(),
-        observed_code: z.string().nullable().optional(),
-        observed_message: z.string().nullable().optional(),
-        exception_notes: z.string().nullable().optional(),
-        severity: z.enum(['info', 'warning', 'error', 'critical']).optional(),
-        raw: z.record(z.unknown()).optional(),
-      })
-    )
-    .max(500),
-});
 
 type FailurePayload = z.infer<typeof bodySchema>['failures'][number];
 type RequestBody = z.infer<typeof bodySchema>;
@@ -178,7 +156,7 @@ function json(
   });
 }
 
-if (!Deno.env.get('DENO_TESTING')) {
+if (import.meta.main) {
   const handler = createHandler(defaultDeps());
   Deno.serve(
     withEdgeObservability('ci-security-gate-log', async (req) => {

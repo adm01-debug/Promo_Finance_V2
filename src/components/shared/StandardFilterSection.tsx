@@ -37,6 +37,9 @@ export function StandardFilterSection({
             placeholder={searchPlaceholder}
             value={searchTerm}
             onChange={(e) => onSearchChange(e.target.value)}
+            // Alvo do atalho "/" (useKeyboardShortcuts): filtro local da tela.
+            data-filtro-local=""
+            aria-keyshortcuts="/"
             className="pl-16 bg-card/[0.03] border-white/5 focus:bg-background/80 focus:border-primary/40 h-16 rounded-[1.5rem] transition-all duration-700 font-bold text-sm shadow-inner"
           />
         </div>

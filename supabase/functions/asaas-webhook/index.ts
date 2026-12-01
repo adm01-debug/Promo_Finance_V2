@@ -8,81 +8,83 @@ import {
   validateVersionedContract,
 } from '../_shared/versioned-contract.ts';
 import { createLogger } from '../_shared/logger.ts';
-import { checkRateLimit, rateLimitResponse } from '../_shared/rate-limit.ts';
-import {
-  processWithIdempotency,
-  RetryableError,
-  serviceClient,
-} from '../_shared/webhook-idempotency.ts';
-import { createValidationErrorResponse } from '../_shared/contract-response.ts';
+import { rateLimitPorIp, webhookPipeline } from '../_shared/webhook-pipeline.ts';
+import { processWithIdempotency, RetryableError } from '../_shared/webhook-idempotency.ts';
+import { depsServicoPadrao, type DepsServico } from '../_shared/handler-deps.ts';
 import { segredosIguais } from '../_shared/auth-guard.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
+import { problem } from '../_shared/http-errors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 
 const logger = createLogger('asaas-webhook');
 
-export const handler = async (req: Request) => {
+async function processar(req: Request, deps: DepsServico): Promise<Response> {
   const corsHeaders = corsHeadersPara(req);
   const startTime = Date.now();
   if (req.method === 'OPTIONS') {
     return new Response(null, { headers: corsHeaders });
+  }
+  // E-166: o Asaas só envia POST; outro método não passa pelo token nem pelo banco.
+  if (req.method !== 'POST') {
+    return problem(req, 'METHOD_NOT_ALLOWED', 'Use POST neste endpoint.');
   }
 
   const correlation_id = crypto.randomUUID();
   const ip_origem = req.headers.get('x-forwarded-for') || 'desconhecido';
 
   try {
-    const WEBHOOK_TOKEN = Deno.env.get('ASAAS_WEBHOOK_TOKEN');
-    if (!WEBHOOK_TOKEN) {
-      logger.error('ASAAS_WEBHOOK_TOKEN não configurado — rejeitando webhook', { correlation_id });
-      return createErrorResponse('Webhook não configurado', 503, undefined, req);
-    }
-    const receivedToken = req.headers.get('asaas-access-token');
-    if (!segredosIguais(receivedToken, WEBHOOK_TOKEN)) {
-      logger.error('Token de webhook inválido', { ip_origem, correlation_id });
-      return createErrorResponse('Token inválido', 403, undefined, req);
-    }
+    let cliente: ReturnType<DepsServico['supabase']> | undefined;
+    const db = () => (cliente ??= deps.supabase());
 
-    const rawBody = await req.text();
-    let body: unknown;
-    try {
-      body = JSON.parse(rawBody);
-    } catch {
-      return createValidationErrorResponse(
-        [
-          {
-            path: '$',
-            message: 'JSON malformado',
-            code: 'invalid_json',
-          },
-        ],
-        corsHeaders
-      );
-    }
-    const validation = validateVersionedContract(req, body, {
-      v1: AsaasWebhookSchema,
-      v2: AsaasWebhookV2Schema,
-      functionName: 'asaas-webhook',
+    // E-171: auth → rate limit → parse → validate (idempotência logo abaixo).
+    const entrada = await webhookPipeline({
+      req,
+      corsHeaders,
+      auth: async () => {
+        const WEBHOOK_TOKEN = deps.env('ASAAS_WEBHOOK_TOKEN');
+        if (!WEBHOOK_TOKEN) {
+          logger.error('ASAAS_WEBHOOK_TOKEN não configurado — rejeitando webhook', {
+            correlation_id,
+          });
+          return createErrorResponse('Webhook não configurado', 503, undefined, req);
+        }
+        const receivedToken = req.headers.get('asaas-access-token');
+        if (!segredosIguais(receivedToken, WEBHOOK_TOKEN)) {
+          logger.error('Token de webhook inválido', { ip_origem, correlation_id });
+          return createErrorResponse('Token inválido', 403, undefined, req);
+        }
+        return null;
+      },
+      // Defesa em profundidade — o token continua sendo a defesa primária.
+      rateLimit: rateLimitPorIp(db, {
+        req,
+        endpoint: 'asaas-webhook',
+        corsHeaders,
+        ipPadrao: 'desconhecido',
+        aoBloquear: () => logger.warn('Rate limit atingido', { ip_origem, correlation_id }),
+      }),
+      validate: (payload) => {
+        const v = validateVersionedContract(req, payload, {
+          v1: AsaasWebhookSchema,
+          v2: AsaasWebhookV2Schema,
+          functionName: 'asaas-webhook',
+        });
+        return v.success ? { success: true, value: v } : v;
+      },
     });
-    if (!validation.success) {
-      return validation.response;
+    if (!entrada.ok) return entrada.response;
+    const body = entrada.payload;
+    const validation = entrada.validated;
+    // E-169: chave extra não derruba o evento (schema .strip()), mas fica no log.
+    if (validation.unknownKeys.length > 0) {
+      logger.warn('Chaves desconhecidas no payload', {
+        correlation_id,
+        unknown_keys: validation.unknownKeys,
+      });
     }
     const { event, payment, transfer } = validation.data;
 
-    const supabase = serviceClient();
-
-    // Rate limit defensivo (defesa em profundidade — token continua sendo a defesa primária).
-    const rl = await checkRateLimit(supabase, {
-      endpoint: 'asaas-webhook',
-      ip: ip_origem.split(',')[0].trim(),
-      limit: 120,
-      windowSeconds: 60,
-      userAgent: req.headers.get('user-agent'),
-    });
-    if (!rl.allowed) {
-      logger.warn('Rate limit atingido', { ip_origem, correlation_id });
-      return rateLimitResponse(rl, corsHeaders);
-    }
+    const supabase = db();
 
     // Idempotência atômica + reprocessamento seguro
     const externalId: string | null =
@@ -249,12 +251,16 @@ export const handler = async (req: Request) => {
       error: (error as Error).message,
       duration_ms: Date.now() - startTime,
     });
-    return new Response(JSON.stringify({ error: (error as Error).message }), {
-      status: 500,
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-    });
+    return problem(req, 'INTERNAL', (error as Error).message);
   }
-};
+}
+
+/** E-160: handler testável em memória (deps injetáveis). */
+export function createHandler(deps: DepsServico = depsServicoPadrao) {
+  return (req: Request) => processar(req, deps);
+}
+
+export const handler = createHandler();
 
 if (import.meta.main) {
   Deno.serve(withEdgeObservability('asaas-webhook', handler));
