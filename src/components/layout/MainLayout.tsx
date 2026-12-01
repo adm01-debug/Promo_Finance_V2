@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { usePersistedState } from '@/lib/persisted-ui-state';
 import { motion } from 'framer-motion';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import { useLocation } from 'react-router-dom';
@@ -30,7 +31,8 @@ interface MainLayoutProps {
 }
 
 export const MainLayout = ({ children }: MainLayoutProps) => {
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  // Persistido: o colapso sobrevive a reload e à reabertura do PWA (N-007).
+  const [sidebarCollapsed, setSidebarCollapsed] = usePersistedState('ui:sidebar_collapsed', false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const isMobile = useIsMobile();
   // MotionConfig reducedMotion="user" só suprime transform/layout; marginLeft
@@ -65,7 +67,9 @@ export const MainLayout = ({ children }: MainLayoutProps) => {
       {isMobile && <MobileHeader />}
 
       {/* Responsive Sidebar - Desktop */}
-      {!isMobile && <ResponsiveSidebar onCollapseChange={setSidebarCollapsed} />}
+      {!isMobile && (
+        <ResponsiveSidebar collapsed={sidebarCollapsed} onCollapseChange={setSidebarCollapsed} />
+      )}
 
       {/* Mobile Sidebar Drawer */}
       {isMobile && (

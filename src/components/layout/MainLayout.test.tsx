@@ -1,9 +1,10 @@
 /**
  * N-097 - ordem do DOM (= ordem de Tab) do shell: SkipLinks → header → nav →
  * main → overlays (banners, tours, indicadores).
+ * N-007 - o colapso da sidebar é persistido e sobrevive a reload.
  */
 import { describe, expect, it, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 
 const { mocks, marca } = vi.hoisted(() => ({
@@ -18,7 +19,18 @@ vi.mock('@/hooks/useFinancialAlerts', () => ({ useFinancialAlerts: () => undefin
 vi.mock('@/components/accessibility/SkipLinks', () => ({ SkipLinks: marca('skiplinks') }));
 vi.mock('./Header', () => ({ Header: marca('header') }));
 vi.mock('./MobileHeader', () => ({ MobileHeader: marca('header') }));
-vi.mock('./ResponsiveSidebar', () => ({ ResponsiveSidebar: marca('nav') }));
+vi.mock('./ResponsiveSidebar', () => ({
+  ResponsiveSidebar: (p: { collapsed: boolean; onCollapseChange: (c: boolean) => void }) => (
+    <button
+      type="button"
+      data-testid="nav"
+      aria-pressed={p.collapsed}
+      onClick={() => p.onCollapseChange(!p.collapsed)}
+    >
+      sidebar
+    </button>
+  ),
+}));
 vi.mock('./sidebar/MobileSidebarDrawer', () => ({ MobileSidebarDrawer: () => null }));
 vi.mock('./sidebar/MobileBottomNav', () => ({ MobileBottomNav: marca('bottom-nav') }));
 vi.mock('@/components/pwa/PWAInstallBanner', () => ({ PWAInstallBanner: marca('pwa-banner') }));
@@ -83,5 +95,31 @@ describe('MainLayout - ordem de tabulação (N-097)', () => {
     for (const id of OVERLAYS) {
       expect(antes(main, screen.getByTestId(id))).toBe(true);
     }
+  });
+});
+
+describe('MainLayout - colapso da sidebar persistido (N-007)', () => {
+  it('lê o valor salvo, grava ao alternar e mantém após remontar (reload)', () => {
+    mocks.isMobile = false;
+    // O setup global troca localStorage por vi.fn(); aqui um store em memória.
+    const store = new Map<string, string>([['ui:sidebar_collapsed', 'true']]);
+    vi.mocked(window.localStorage.getItem).mockImplementation((k) => store.get(k) ?? null);
+    vi.mocked(window.localStorage.setItem).mockImplementation((k, v) => {
+      store.set(k, String(v));
+    });
+    const primeiro = renderLayout();
+    expect(screen.getByTestId('nav')).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('main').getAttribute('style')).toContain('calc(100% - 80px)');
+
+    fireEvent.click(screen.getByTestId('nav'));
+    expect(store.get('ui:sidebar_collapsed')).toBe('false');
+    fireEvent.click(screen.getByTestId('nav'));
+    expect(store.get('ui:sidebar_collapsed')).toBe('true');
+
+    primeiro.unmount();
+    renderLayout();
+    expect(screen.getByTestId('nav')).toHaveAttribute('aria-pressed', 'true');
+    vi.mocked(window.localStorage.getItem).mockReset();
+    vi.mocked(window.localStorage.setItem).mockReset();
   });
 });

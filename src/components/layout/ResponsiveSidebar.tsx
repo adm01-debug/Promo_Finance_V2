@@ -10,18 +10,18 @@ import { QuickCreateButton } from './sidebar/QuickCreateButton';
 import { MobileBottomNav } from './sidebar/MobileBottomNav';
 
 interface ResponsiveSidebarProps {
-  onCollapseChange?: (collapsed: boolean) => void;
+  /** Controlado pelo MainLayout, que persiste o valor (N-007). */
+  collapsed: boolean;
+  onCollapseChange: (collapsed: boolean) => void;
 }
 
 export const ResponsiveSidebar = forwardRef<HTMLElement, ResponsiveSidebarProps>(
-  function ResponsiveSidebar({ onCollapseChange }, ref) {
-    const [collapsed, setCollapsed] = useState(false);
+  function ResponsiveSidebar({ collapsed, onCollapseChange }, ref) {
     const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
     const isMobile = useIsMobile();
 
     const handleCollapse = (value: boolean) => {
-      setCollapsed(value);
-      onCollapseChange?.(value);
+      onCollapseChange(value);
     };
 
     if (isMobile) {
