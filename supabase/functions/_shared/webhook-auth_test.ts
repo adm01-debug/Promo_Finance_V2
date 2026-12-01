@@ -287,6 +287,29 @@ Deno.test('E-168: HMAC capturado não vale com timestamp e nonce novos', async (
   });
 });
 
+// RISCO CONHECIDO (fixa o comportamento atual, não o desejado): com o modo
+// legado no padrão (env ausente = ligado), um HMAC só do corpo capturado é
+// reaceito com timestamp/nonce novos, porque a assinatura não os cobre; o
+// nonce só barra a cópia exata. Fecha com WEBHOOK_AUTH_LEGADO=off (teste
+// seguinte). Quando o padrão virar desligado, este teste deve ser invertido.
+Deno.test('E-168: legado padrão reaceita HMAC só do corpo com nonce novo', async () => {
+  await comSegredo(async (secret) => {
+    const rawBody = '{"event":"capturado"}';
+    const sig = await hmacHex(secret, rawBody);
+    const original = await autentica(headersAntiReplay(sig, 'n-capturado-1'), rawBody);
+    assertEquals(original, { ok: true, mode: 'hmac' });
+
+    // Cópia exata (mesmo nonce): o anti-replay barra.
+    const copia = await autentica(headersAntiReplay(sig, 'n-capturado-1'), rawBody);
+    assertEquals(copia.ok, false);
+    if (!copia.ok) assertEquals(copia.reason, 'replay');
+
+    // Mesma assinatura com timestamp/nonce trocados: passa (risco em aberto).
+    const reenvio = await autentica(headersAntiReplay(sig, 'n-forjado-2'), rawBody);
+    assertEquals(reenvio, { ok: true, mode: 'hmac' });
+  });
+});
+
 Deno.test('E-168: com WEBHOOK_AUTH_LEGADO=off, HMAC só do corpo é recusado', async () => {
   await comSegredo(async (secret) => {
     const rawBody = '{}';

@@ -8,16 +8,26 @@
  *
  * Modos aceitos, nesta ordem:
  *  1. Assinatura HMAC-SHA256 (hex ou base64) em um dos headers configurados
- *     pelo provedor, com anti-replay (timestamp + nonce). A base assinada é
- *     `${timestamp}.${nonce}.${corpoBruto}` — assim um HMAC capturado não
- *     serve com timestamp/nonce novos. HMAC só do corpo é o formato legado.
+ *     pelo provedor, com anti-replay (timestamp + nonce). Formato novo: a base
+ *     assinada é `${timestamp}.${nonce}.${corpoBruto}` — um HMAC capturado
+ *     nesse formato não serve com timestamp/nonce novos. HMAC só do corpo é o
+ *     formato legado.
  *  2. Token compartilhado estático em `x-webhook-token`, com o mesmo
  *     timestamp + nonce quando o remetente os envia.
  *
  * E-168 — modo legado (HMAC só do corpo; token sem timestamp/nonce): aceito
- * com aviso enquanto `WEBHOOK_AUTH_LEGADO` não for `off`. Desligar quando
- * todos os remetentes assinarem timestamp+nonce; com ele desligado, só o
- * formato novo passa.
+ * com aviso enquanto `WEBHOOK_AUTH_LEGADO` não for `off`, e o padrão (env
+ * ausente) é LIGADO. RISCO ABERTO enquanto ele estiver ligado: a assinatura
+ * legada não cobre timestamp/nonce, então um HMAC só do corpo capturado pode
+ * ser reenviado indefinidamente trocando `x-webhook-timestamp` e
+ * `x-webhook-nonce` — o nonce barra só a cópia exata. Hoje nenhum remetente
+ * em produção assina `timestamp.nonce.corpo`; o anti-replay só fecha de fato
+ * com `WEBHOOK_AUTH_LEGADO=off`, depois de migrar os remetentes.
+ * TAREFA E-168 (data-alvo proposta 2027-01-31, confirmar com o dono):
+ * (1) migrar n8n, Bitrix24, Bling e WhatsApp para assinar
+ * `timestamp.nonce.corpo` ou mandar token + timestamp + nonce; (2) acompanhar
+ * o aviso "assina só o corpo (legado)" nos logs até zerar; (3) setar o secret
+ * `WEBHOOK_AUTH_LEGADO=off` e inverter o teste "legado padrão reaceita…".
  *
  * O segredo é lido de `integration_secrets` (tabela server-only, sem policies)
  * com fallback para variável de ambiente. Se nenhum segredo estiver
