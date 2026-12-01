@@ -49,14 +49,15 @@ Deno.test('external-data: usuário sem empresa ativa é 403', async () => {
   assertEquals(externos, []);
 });
 
-Deno.test('external-data: tabela fora da lista é 400', async () => {
+Deno.test('external-data: tabela fora da lista é 422', async () => {
   const { handler } = cenario();
   const r = await invoke(handler, {
     method: 'GET',
     path: '/external-data?tabela=auth.users',
     headers: autenticado,
   });
-  assertEquals(r.status, 400);
+  assertEquals(r.status, 422);
+  assertEquals(r.corpo.code, 'VALIDATION_ERROR');
 });
 
 Deno.test(

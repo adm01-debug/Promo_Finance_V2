@@ -16,7 +16,6 @@ import { segredosIguais } from '../_shared/auth-guard.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { problem } from '../_shared/http-errors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
-import { problem } from '../_shared/http-errors.ts';
 
 const logger = createLogger('asaas-webhook');
 
