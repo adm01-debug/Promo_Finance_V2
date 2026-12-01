@@ -80,6 +80,9 @@ export function DashboardReformaTributaria({ initialTab }: { initialTab?: string
   );
   const [empresaId, setEmpresaId] = useState<string>('all');
   const empresaIdFiltro = normalizarEmpresaId(empresaId);
+  const { data: empresas = [] } = useAllEmpresas();
+  // "Todas" = as empresas do seletor, em lista explícita (E-051).
+  const escopoEmpresas = empresaIdFiltro ?? empresas.map((e) => e.id);
 
   const {
     anoReferencia,
@@ -88,16 +91,12 @@ export function DashboardReformaTributaria({ initialTab }: { initialTab?: string
     aliquotasAtuais,
     metricas,
     isLoadingMetricas,
-  } = useReformaTributaria(empresaIdFiltro);
+  } = useReformaTributaria(escopoEmpresas);
 
   // Dados reais
-  const { data: empresas = [] } = useAllEmpresas();
-  // "Todas" = as empresas do seletor, em lista explícita (E-051).
-  const { alertas: alertasData } = useAlertasTributarios(
-    empresaIdFiltro ?? empresas.map((e) => e.id)
-  );
+  const { alertas: alertasData } = useAlertasTributarios(escopoEmpresas);
   const chaveEmpresaAba = empresaIdFiltro ?? empresas?.[0]?.id ?? 'todas';
-  const { apuracoes } = useApuracoesTributarias(empresaIdFiltro);
+  const { apuracoes } = useApuracoesTributarias(escopoEmpresas);
 
   // Contagem real de alertas críticos
   const alertasCriticos = (alertasData || []).filter(
@@ -240,7 +239,7 @@ export function DashboardReformaTributaria({ initialTab }: { initialTab?: string
       case 'incentivos':
         return <IncentivosFiscaisPanel empresaId={empresaIdFiltro || 'default'} />;
       case 'auditoria':
-        return <AuditoriaCompliancePanel empresaId={empresaIdFiltro || 'default'} />;
+        return <AuditoriaCompliancePanel empresaId={escopoEmpresas} />;
       case 'comparativo':
         return <ComparativoRegimesPanel />;
       case 'cashback':
