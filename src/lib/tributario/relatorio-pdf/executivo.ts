@@ -3,6 +3,7 @@ import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import { type OpcoesRelatorio, fmt, pct, NOME_REGIME, formatCnpj } from './shared';
 import { gerarGraficoComparativoBase64, gerarTimelineReformaBase64 } from './charts';
+import { todayISOLocal } from '@/lib/formatters';
 
 export function gerarRelatorioPdfExecutivo(opts: OpcoesRelatorio): jsPDF {
   const doc = new jsPDF({ unit: 'mm', format: 'a4' });
@@ -288,5 +289,5 @@ export function baixarRelatorioPdf(opts: OpcoesRelatorio) {
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .slice(0, 40);
-  doc.save(`relatorio-tributario-${slug}-${new Date().toISOString().slice(0, 10)}.pdf`);
+  doc.save(`relatorio-tributario-${slug}-${todayISOLocal()}.pdf`);
 }

@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import type { Anomalia } from '@/hooks/useAnomaliasDetectadas';
 import { getEntidadeUrl } from '@/lib/anomalia-routes';
+import { toISOLocal } from '@/lib/formatters';
 
 export interface EntidadeRelacionada {
   tipo: string;
@@ -57,7 +58,7 @@ async function carregarEntidade(tipo: string, id: string | null): Promise<Entida
 }
 
 async function carregarHistorico(anomalia: Anomalia): Promise<PontoHistorico[]> {
-  const trintaDias = new Date(Date.now() - 30 * 24 * 3600 * 1000).toISOString().slice(0, 10);
+  const trintaDias = toISOLocal(new Date(Date.now() - 30 * 24 * 3600 * 1000));
   try {
     if (anomalia.entidade_tipo === 'movimentacao' && anomalia.empresa_id) {
       const { data, error: erroLeitura } = await supabase

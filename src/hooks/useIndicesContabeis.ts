@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { supabase } from '@/integrations/supabase/client';
 import { calcularIndices } from '@/lib/contabil/indices';
 import { type AgregadosContabeis, type Indicador } from '@/lib/contabil/indices.types';
+import { toISODateUTC } from '@/lib/formatters';
 
 const numero = z.coerce.number().finite().catch(0);
 
@@ -76,8 +77,8 @@ export function periodoAnterior(dataInicio: string, dataFim: string) {
   const novoFim = new Date(ini.getTime() - 86_400_000);
   const novoIni = new Date(novoFim.getTime() - (dias - 1) * 86_400_000);
   return {
-    dataInicio: novoIni.toISOString().slice(0, 10),
-    dataFim: novoFim.toISOString().slice(0, 10),
+    dataInicio: toISODateUTC(novoIni),
+    dataFim: toISODateUTC(novoFim),
   };
 }
 
@@ -148,8 +149,8 @@ export function mesesDoIntervalo(dataInicio: string, dataFim: string) {
     const primeiro = new Date(Date.UTC(cursor.getUTCFullYear(), cursor.getUTCMonth(), 1));
     const ultimo = new Date(Date.UTC(cursor.getUTCFullYear(), cursor.getUTCMonth() + 1, 0));
     out.push({
-      inicio: primeiro.toISOString().slice(0, 10),
-      fim: ultimo.toISOString().slice(0, 10),
+      inicio: toISODateUTC(primeiro),
+      fim: toISODateUTC(ultimo),
       competencia: primeiro.toISOString().slice(0, 7),
     });
     cursor.setUTCMonth(cursor.getUTCMonth() + 1);

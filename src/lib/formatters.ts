@@ -300,6 +300,19 @@ export const toISOLocal = (date: Date): string => {
   return `${yyyy}-${mm}-${dd}`;
 };
 
+/**
+ * YYYY-MM-DD pelos getters UTC. Só para datas montadas inteiramente em UTC
+ * (`Date.UTC(...)`, `'YYYY-MM-DDT00:00:00Z'`, `getUTC*`/`setUTC*`) — calendário
+ * fiscal, feriados, aritmética de períodos. Para "hoje" ou datas vindas de
+ * getters locais use `todayISOLocal`/`toISOLocal`.
+ */
+export const toISODateUTC = (date: Date): string => {
+  const yyyy = date.getUTCFullYear();
+  const mm = String(date.getUTCMonth() + 1).padStart(2, '0');
+  const dd = String(date.getUTCDate()).padStart(2, '0');
+  return `${yyyy}-${mm}-${dd}`;
+};
+
 /** Returns today as YYYY-MM-DD in local timezone (avoids UTC offset bugs in BRT). */
 export const todayISOLocal = (): string => toISOLocal(new Date());
 

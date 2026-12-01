@@ -22,6 +22,7 @@ import {
 } from '@/components/ui/table';
 import type { ImportLoteResult } from '@/hooks/useLancamentosContabeis';
 import { formatDuration, formatPct, formatRate, type ImportProgress } from './format-helpers';
+import { todayISOLocal } from '@/lib/formatters';
 
 interface Props {
   isPending: boolean;
@@ -175,7 +176,7 @@ function FalhasAgrupadas({ importResult }: { importResult: ImportLoteResult }) {
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `falhas-importacao-${new Date().toISOString().slice(0, 10)}.csv`;
+            a.download = `falhas-importacao-${todayISOLocal()}.csv`;
             a.click();
             URL.revokeObjectURL(url);
           }}

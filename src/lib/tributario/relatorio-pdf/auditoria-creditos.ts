@@ -2,6 +2,7 @@
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import { fmt } from './shared';
+import { todayISOLocal } from '@/lib/formatters';
 
 export interface CreditoAuditoriaItem {
   ncm: string;
@@ -46,5 +47,5 @@ export function baixarRelatorioAuditoriaCreditos(
     styles: { fontSize: 8 },
   });
 
-  doc.save(`auditoria-creditos-${new Date().toISOString().slice(0, 10)}.pdf`);
+  doc.save(`auditoria-creditos-${todayISOLocal()}.pdf`);
 }

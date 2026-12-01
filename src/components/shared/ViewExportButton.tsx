@@ -12,6 +12,7 @@ import {
 import { toast } from 'sonner';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
+import { todayISOLocal } from '@/lib/formatters';
 
 export interface ViewExportColumn<T> {
   key: string;
@@ -88,7 +89,7 @@ export function ViewExportButton<T>({
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `${filename}_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.download = `${filename}_${todayISOLocal()}.csv`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -130,7 +131,7 @@ export function ViewExportButton<T>({
         headStyles: { fillColor: [59, 130, 246] },
         styles: { fontSize: 8, cellPadding: 2 },
       });
-      doc.save(`${filename}_${new Date().toISOString().slice(0, 10)}.pdf`);
+      doc.save(`${filename}_${todayISOLocal()}.pdf`);
       toast.success('PDF exportado para auditoria');
     } catch (e) {
       console.error(e);

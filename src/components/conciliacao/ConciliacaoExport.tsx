@@ -20,7 +20,7 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { formatCurrency, formatDate } from '@/lib/formatters';
+import { formatCurrency, formatDate, todayISOLocal } from '@/lib/formatters';
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import type { ConciliacaoFilterState } from '@/components/conciliacao/ConciliacaoFilters';
@@ -236,7 +236,7 @@ export function ConciliacaoExport({ transacoes, stats, filters }: ConciliacaoExp
         const url = URL.createObjectURL(blob);
         const link = document.createElement('a');
         link.href = url;
-        link.download = `conciliacao_${filenameSuffix}_${new Date().toISOString().slice(0, 10)}.csv`;
+        link.download = `conciliacao_${filenameSuffix}_${todayISOLocal()}.csv`;
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
@@ -332,7 +332,7 @@ export function ConciliacaoExport({ transacoes, stats, filters }: ConciliacaoExp
           },
         });
 
-        doc.save(`conciliacao_${filenameSuffix}_${new Date().toISOString().slice(0, 10)}.pdf`);
+        doc.save(`conciliacao_${filenameSuffix}_${todayISOLocal()}.pdf`);
         toast.success(`PDF exportado — ${scopeLabel}`);
       }
     } catch (e) {

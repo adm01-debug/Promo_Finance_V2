@@ -12,7 +12,7 @@ import {
 import { Separator } from '@/components/ui/separator';
 import { Textarea } from '@/components/ui/textarea';
 import { Plus, XCircle, AlertTriangle, Package, User } from 'lucide-react';
-import { formatCurrency } from '@/lib/formatters';
+import { formatCurrency, todayISOLocal } from '@/lib/formatters';
 import { useEmpresas } from '@/hooks/useFinancialData';
 import { useCatalogoCclasstrib } from '@/hooks/useCatalogoCclasstrib';
 import { useProdutoCclasstribPadrao } from '@/hooks/useProdutoCclasstribPadrao';
@@ -207,7 +207,7 @@ export function NovaNFeForm({ onClose }: NovaNFeFormProps) {
   const empresaEmitente = empresas.find((emp) => emp.id === formData.empresa);
   const preValidacao = preValidarIbscbs({
     crt: crtDoRegime(empresaEmitente?.regime_tributario),
-    dataEmissao: new Date().toISOString().slice(0, 10),
+    dataEmissao: todayISOLocal(),
     itens: itens.map((item, indice) => adaptarItem({ ...item, nItem: indice + 1 })),
     totais: totaisDaNota(itens),
     cclasstribVigentes: codigos,

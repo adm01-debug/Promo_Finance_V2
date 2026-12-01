@@ -27,6 +27,7 @@ import { useAllEmpresas } from '@/hooks/useEmpresas';
 import { gerarPdfMemorialCalculo } from '@/lib/tributario/relatorio-pdf/memorial';
 import { ParametrosCard } from './CalculadoraTributaria.parts';
 import { DEFAULT_INPUT, buildInput, type CampoInput } from './CalculadoraTributaria.helpers';
+import { todayISOLocal } from '@/lib/formatters';
 
 export default function CalculadoraTributaria() {
   const [form, setForm] = useState<CampoInput>(DEFAULT_INPUT);
@@ -107,7 +108,7 @@ export default function CalculadoraTributaria() {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `memorial-tributario-${new Date().toISOString().slice(0, 10)}.pdf`;
+      a.download = `memorial-tributario-${todayISOLocal()}.pdf`;
       a.click();
       URL.revokeObjectURL(url);
       toast.success('PDF gerado');
