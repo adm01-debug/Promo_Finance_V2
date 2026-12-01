@@ -1,5 +1,5 @@
 /**
- * N-123 - trocar de empresa (EmpresaSwitcher e EmpresaScopeBar) com
+ * N-123 - trocar de empresa (EmpresaSwitcher) com
  * formulário sujo pede confirmação com texto de troca de empresa; sem
  * alterações pendentes a troca é imediata.
  */
@@ -13,7 +13,6 @@ import { useUnsavedChangesGuard } from '../unsaved-guard-context';
 
 const mocks = vi.hoisted(() => ({
   setCurrentEmpresaId: vi.fn(),
-  focusEmpresa: vi.fn(),
 }));
 
 const vinculos = [
@@ -26,24 +25,9 @@ vi.mock('@/hooks/useUserEmpresas', () => ({
   getCurrentEmpresaId: () => 'e1',
   setCurrentEmpresaId: mocks.setCurrentEmpresaId,
 }));
-vi.mock('@/contexts/useEmpresaScope', () => ({
-  useEmpresaScope: () => ({
-    mode: 'focused',
-    ids: ['e1'],
-    availableEmpresas: vinculos,
-    isLoading: false,
-    setMode: vi.fn(),
-    toggleEmpresa: vi.fn(),
-    selectAll: vi.fn(),
-    focusEmpresa: mocks.focusEmpresa,
-    currentEmpresaId: 'e1',
-  }),
-}));
-vi.mock('@/components/empresa/EmpresaBadge', () => ({ EmpresaBadge: () => null }));
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 
 import { EmpresaSwitcher } from '@/components/layout/EmpresaSwitcher';
-import { EmpresaScopeBar } from '@/components/empresa/EmpresaScopeBar';
 
 function FormSujo({ sujo }: { sujo: boolean }) {
   useUnsavedChangesGuard(sujo);
@@ -64,10 +48,7 @@ function renderCom(ui: React.ReactNode, sujo: boolean) {
 }
 
 beforeEach(() => {
-  // cmdk (lista do EmpresaScopeBar) rola o item ativo; jsdom não implementa.
-  Element.prototype.scrollIntoView = vi.fn();
   mocks.setCurrentEmpresaId.mockReset();
-  mocks.focusEmpresa.mockReset();
 });
 
 describe('EmpresaSwitcher + guarda de não salvos (N-123)', () => {
@@ -100,25 +81,5 @@ describe('EmpresaSwitcher + guarda de não salvos (N-123)', () => {
   });
 });
 
-describe('EmpresaScopeBar + guarda de não salvos (N-123)', () => {
-  it('com formulário sujo o foco em outra empresa espera a confirmação', async () => {
-    renderCom(<EmpresaScopeBar />, true);
-    await userEvent.click(screen.getByRole('button', { name: /Selecionar empresas/ }));
-    await userEvent.click(await screen.findByText('BETA SA'));
-
-    const dialogo = await screen.findByRole('alertdialog');
-    expect(dialogo).toHaveTextContent('Trocar de empresa com alterações não salvas?');
-    expect(mocks.focusEmpresa).not.toHaveBeenCalled();
-
-    await userEvent.click(screen.getByRole('button', { name: 'Trocar mesmo assim' }));
-    await waitFor(() => expect(mocks.focusEmpresa).toHaveBeenCalledWith('e2'));
-  });
-
-  it('sem alterações pendentes foca direto', async () => {
-    renderCom(<EmpresaScopeBar />, false);
-    await userEvent.click(screen.getByRole('button', { name: /Selecionar empresas/ }));
-    await userEvent.click(await screen.findByText('BETA SA'));
-    expect(mocks.focusEmpresa).toHaveBeenCalledWith('e2');
-    expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
-  });
-});
+// EmpresaScopeBar/sidebar: a guarda vive em EmpresaScopeContext - coberto com o
+// provider real em src/contexts/__tests__/EmpresaScopeContext.guardaTroca.test.tsx.
