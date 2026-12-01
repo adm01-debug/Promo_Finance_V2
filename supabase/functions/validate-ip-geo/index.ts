@@ -6,8 +6,12 @@
 // - Registra tentativa em auth_logs para rastreabilidade
 //
 // Rota: POST /functions/v1/validate-ip-geo
-// Body: { email?: string }
+// Body: { email?: string } | { session_id: uuid }
 // Resposta: { allowed: boolean, reason?: string, ip: string, country: string|null }
+//
+// Com `session_id` (E-012), exige JWT de usuário e grava o IP resolvido aqui em
+// user_sessions.ip_address da sessão desse usuário — o navegador não informa IP.
+// Resposta: { recorded: boolean, ip: string|null }
 //
 // verify_jwt = false — chamada antes do login. Não retorna dados sensíveis.
 
@@ -21,7 +25,12 @@ import { problem } from '../_shared/http-errors.ts';
 
 // max(254): limite prático de RFC 5321 — evita gravar strings arbitrariamente
 // grandes em auth_logs.metadata.email_informado (endpoint pré-login, sem auth).
-const _IpGeoSchema = z.object({ email: z.string().email().max(254).optional() }).partial();
+const _IpGeoSchema = z
+  .object({
+    email: z.string().email().max(254).optional(),
+    session_id: z.string().uuid().optional(),
+  })
+  .partial();
 
 interface GeoLookup {
   ip: string;
@@ -89,18 +98,37 @@ Deno.serve(
     }
     const admin = createClient(url, key);
 
-    let body: { email?: string } = {};
+    let body: { email?: string; session_id?: string } = {};
     try {
       const _raw = await req.json();
       const _v = await validateContract(_IpGeoSchema, _raw, req);
       if (!_v.success) return _v.response;
-      body = _v.data as { email?: string };
+      body = _v.data as { email?: string; session_id?: string };
     } catch {
       // ok — body opcional
     }
     const email = (body.email ?? '').toString().toLowerCase().trim() || null;
 
     const ip = await resolveClientIp(req);
+
+    // E-012: registro do IP da sessão (pós-login). Só a sessão do próprio usuário.
+    if (body.session_id) {
+      const json = (b: unknown, status = 200) =>
+        new Response(JSON.stringify(b), {
+          status,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        });
+      const token = (req.headers.get('Authorization') ?? '').replace(/^Bearer\s+/i, '');
+      const { data: auth } = token ? await admin.auth.getUser(token) : { data: { user: null } };
+      if (!auth?.user) return json({ error: 'Unauthorized' }, 401);
+      if (!ip) return json({ recorded: false, ip: null });
+      const { error: upErr } = await admin
+        .from('user_sessions')
+        .update({ ip_address: ip })
+        .eq('id', body.session_id)
+        .eq('user_id', auth.user.id);
+      return json({ recorded: !upErr, ip });
+    }
     if (!ip) {
       // Sem IP resolvido, não podemos afirmar bloqueio nem liberação — negar por padrão
       // é seguro, mas quebraria previews sem proxy. Optamos por permitir e registrar.
