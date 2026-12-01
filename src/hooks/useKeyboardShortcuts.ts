@@ -268,7 +268,7 @@ export const getShortcutsList = () => [
   {
     category: 'Geral',
     shortcuts: [
-      { keys: ['Ctrl', 'K'], description: 'Focar na busca' },
+      { keys: ['Ctrl', 'K'], description: 'Abrir paleta de comandos' },
       { keys: ['Esc'], description: 'Fechar modal/dropdown' },
       { keys: ['Alt', '?'], description: 'Lista de atalhos' },
     ],

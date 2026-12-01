@@ -2,7 +2,9 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
 
 const reduced = vi.hoisted(() => ({ value: false as boolean | null }));
-vi.mock('framer-motion', () => ({ useReducedMotion: () => reduced.value }));
+vi.mock('@/hooks/usePrefersReducedMotion', () => ({
+  usePrefersReducedMotion: () => reduced.value,
+}));
 
 import { AnimatedNumber } from '../AnimatedNumber';
 

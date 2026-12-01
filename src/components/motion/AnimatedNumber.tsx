@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { useReducedMotion } from 'framer-motion';
+import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 
 interface Parsed {
   prefix: string;
@@ -38,9 +38,8 @@ export function AnimatedNumber({
   className?: string;
 }) {
   const parsed = parse(value);
-  // Hook reativo: antes era lido uma vez no import do módulo, então mudar a
-  // preferência do SO não parava a contagem sem recarregar a página.
-  const prefersReduced = useReducedMotion();
+  // Reativo à preferência do SO (antes era lida uma vez no import do módulo).
+  const prefersReduced = usePrefersReducedMotion();
   const [display, setDisplay] = useState(() =>
     parsed && !prefersReduced ? format(parsed, 0) : String(value)
   );

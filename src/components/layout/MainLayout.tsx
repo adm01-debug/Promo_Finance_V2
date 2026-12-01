@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import { useLocation } from 'react-router-dom';
 import { ResponsiveSidebar } from './ResponsiveSidebar';
 import { Header } from './Header';
@@ -33,7 +34,7 @@ export const MainLayout = ({ children }: MainLayoutProps) => {
   const isMobile = useIsMobile();
   // MotionConfig reducedMotion="user" só suprime transform/layout; marginLeft
   // continuaria animando 500ms a cada colapso da sidebar.
-  const prefersReduced = useReducedMotion();
+  const prefersReduced = usePrefersReducedMotion();
   const location = useLocation();
 
   // Navigation enhancements
