@@ -6,10 +6,11 @@ import { withEdgeObservability } from '../_shared/edge-observability.ts';
 /**
  * Liveness probe público e mínimo; probe profundo para usuário autenticado.
  *
- * Visitante anônimo recebe apenas `{status:'ok'}` — o check de dependências
- * (database/realtime/asaas/bling) expõe contorno interno da infra e por isso
- * exige JWT válido. A StatusPage chama a função com a sessão do usuário e
- * continua recebendo `services.*` para o painel.
+ * Visitante anônimo recebe `{status, timestamp, services}` com o status de
+ * cada dependência (edge_runtime, database, realtime e as integrações ASAAS e
+ * Bling: operational/degraded/outage), sem mensagem de erro — é o que a
+ * StatusPage anônima da rota pública /status exibe. Com JWT válido o corpo é
+ * praticamente o mesmo (só distingue banco 'degraded' de 'outage').
  */
 Deno.serve(
   withEdgeObservability('health', async (req) => {
@@ -24,8 +25,8 @@ Deno.serve(
 
     const usuario = await exigirUsuario(req);
     if (!usuario.ok) {
-      // Probe público: roda os mesmos checks, mas devolve só o status agregado —
-      // o monitor externo detecta indisponibilidade sem ver o contorno da infra.
+      // Probe público: roda os mesmos checks e devolve o status agregado mais o
+      // status por dependência (nomes ASAAS/Bling inclusos), sem mensagem de erro.
       const url = Deno.env.get('SUPABASE_URL');
       const key = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
       if (!url || !key) return json({ status: 'ok', timestamp: new Date().toISOString() });
