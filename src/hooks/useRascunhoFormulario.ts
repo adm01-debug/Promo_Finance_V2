@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import type { FieldValues, UseFormReturn } from 'react-hook-form';
 import { usePersistedState } from '@/lib/persisted-ui-state';
 import { useAuth } from '@/hooks/useAuth';
-import { getCurrentEmpresaId } from '@/hooks/useUserEmpresas';
 
 const DEBOUNCE_MS = 800;
 
@@ -31,10 +30,11 @@ export function useRascunhoFormulario<T extends FieldValues>({
   /** Dialog aberto em modo criação (edição não usa rascunho). */
   ativo: boolean;
 }) {
-  const { user } = useAuth();
+  // Empresa do contexto: a troca de empresa re-renderiza e a chave muda junto.
+  const { user, currentEmpresaId } = useAuth();
   // Ler o proxy no render assina o isDirty — sem isso o RHF não o calcula.
   void form.formState.isDirty;
-  const chave = `rascunho:${tipo}:${getCurrentEmpresaId() ?? 'sem-empresa'}:${user?.id ?? 'anon'}`;
+  const chave = `rascunho:${tipo}:${currentEmpresaId ?? 'sem-empresa'}:${user?.id ?? 'anon'}`;
   const [salvo, setSalvo] = usePersistedState<Rascunho<T> | null>(chave, null);
   // Rascunho oferecido nesta abertura (null = nada a oferecer / já decidido).
   const [oferta, setOferta] = useState<number | null>(null);
@@ -47,10 +47,11 @@ export function useRascunhoFormulario<T extends FieldValues>({
   useEffect(() => {
     if (ativo) setOferta(salvoRef.current?.ts ?? null);
     else setOferta(null);
-  }, [ativo]);
+  }, [ativo, chave]);
 
   // Grava com debounce enquanto o form estiver sujo. Escrever sem responder
   // à oferta vale como "começar outro": o rascunho novo substitui o antigo.
+  // Trocar de empresa cancela a gravação pendente (não vaza para a outra).
   useEffect(() => {
     if (!ativo) return;
     let timer: ReturnType<typeof setTimeout> | undefined;
@@ -66,7 +67,7 @@ export function useRascunhoFormulario<T extends FieldValues>({
       if (timer) clearTimeout(timer);
       sub.unsubscribe();
     };
-  }, [ativo, form, setSalvo]);
+  }, [ativo, form, setSalvo, chave]);
 
   return {
     /** Data do rascunho a oferecer nesta abertura, ou null. */

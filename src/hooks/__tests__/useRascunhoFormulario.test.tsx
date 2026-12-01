@@ -1,14 +1,17 @@
 /**
  * N-127 - rascunho automático do formulário de conta: grava com debounce de
  * 800 ms enquanto o form está sujo, oferece recuperar ao reabrir e é limpo
- * no sucesso do salvamento.
+ * no sucesso do salvamento. A troca de empresa não leva o rascunho de uma
+ * para a outra.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, renderHook, screen } from '@testing-library/react';
 import { useForm } from 'react-hook-form';
 
-vi.mock('@/hooks/useAuth', () => ({ useAuth: () => ({ user: { id: 'u1' } }) }));
-vi.mock('@/hooks/useUserEmpresas', () => ({ getCurrentEmpresaId: () => 'e1' }));
+const auth = vi.hoisted(() => ({ empresa: 'e1' }));
+vi.mock('@/hooks/useAuth', () => ({
+  useAuth: () => ({ user: { id: 'u1' }, currentEmpresaId: auth.empresa }),
+}));
 
 import { useRascunhoFormulario } from '../useRascunhoFormulario';
 import { RascunhoBanner } from '@/components/shared/RascunhoBanner';
@@ -29,6 +32,7 @@ function useCenario(ativo: boolean) {
 }
 
 beforeEach(() => {
+  auth.empresa = 'e1';
   vi.useFakeTimers();
   store.clear();
   ls.getItem.mockImplementation((k: string) => (store.has(k) ? store.get(k) : null));
@@ -114,6 +118,60 @@ describe('useRascunhoFormulario (N-127)', () => {
       vi.advanceTimersByTime(1000);
     });
     expect(salvo().valores.descricao).toBe('Luz');
+  });
+});
+
+describe('useRascunhoFormulario — troca de empresa (N-127)', () => {
+  const CHAVE_E2 = 'rascunho:conta-pagar:e2:u1';
+
+  it('form montado e fechado não grava o rascunho de uma empresa na outra', () => {
+    store.set(CHAVE, JSON.stringify({ valores: { descricao: 'Luz E1', valor: 1 }, ts: 1 }));
+    store.set(CHAVE_E2, JSON.stringify({ valores: { descricao: 'Água E2', valor: 2 }, ts: 2 }));
+    const { result, rerender } = renderHook(({ ativo }) => useCenario(ativo), {
+      initialProps: { ativo: false },
+    });
+
+    auth.empresa = 'e2';
+    rerender({ ativo: false });
+    // O rascunho de E2 continua o de E2, e E1 não foi tocado.
+    expect(JSON.parse(store.get(CHAVE_E2) ?? 'null').valores.descricao).toBe('Água E2');
+    expect(salvo().valores.descricao).toBe('Luz E1');
+
+    // Ao abrir em E2, oferece o rascunho de E2.
+    rerender({ ativo: true });
+    expect(result.current.rascunho.rascunhoEm).toBe(2);
+    act(() => result.current.rascunho.recuperar());
+    expect(result.current.form.getValues().descricao).toBe('Água E2');
+  });
+
+  it('empresa sem rascunho não herda o da anterior nem apaga o dela', () => {
+    store.set(CHAVE, JSON.stringify({ valores: { descricao: 'Luz E1', valor: 1 }, ts: 1 }));
+    const { result, rerender } = renderHook(({ ativo }) => useCenario(ativo), {
+      initialProps: { ativo: false },
+    });
+    auth.empresa = 'e2';
+    rerender({ ativo: true });
+    expect(result.current.rascunho.rascunhoEm).toBeNull();
+    expect(JSON.parse(store.get(CHAVE_E2) ?? 'null')).toBeNull();
+
+    auth.empresa = 'e1';
+    rerender({ ativo: true });
+    expect(result.current.rascunho.rascunhoEm).toBe(1);
+  });
+
+  it('gravação pendente é cancelada na troca de empresa', () => {
+    const { result, rerender } = renderHook(({ ativo }) => useCenario(ativo), {
+      initialProps: { ativo: true },
+    });
+    act(() => {
+      result.current.form.setValue('descricao', 'Digitado em E1', { shouldDirty: true });
+    });
+    auth.empresa = 'e2';
+    rerender({ ativo: true });
+    act(() => {
+      vi.advanceTimersByTime(1000);
+    });
+    expect(JSON.parse(store.get(CHAVE_E2) ?? 'null')).toBeNull();
   });
 });
 
