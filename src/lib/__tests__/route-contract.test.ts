@@ -11,7 +11,10 @@ import { describe, expect, it, vi } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROUTE_META, getRouteMeta } from '@/lib/navigation';
-import { buildNavigationCommandGroups } from '@/components/command-palette/commandPaletteNavigation';
+import {
+  buildNavigationCommandGroups,
+  destinosDosComandos,
+} from '@/components/command-palette/commandPaletteNavigation';
 import { buildManagementCommandGroups } from '@/components/command-palette/commandPaletteManagement';
 
 const RAIZ = process.cwd();
@@ -33,7 +36,7 @@ const SEM_META_PERMITIDO = new Set([
  * Patamar de rotas (com metadado) alcançáveis pela paleta. Abaixo disso o
  * teste avisa sem falhar; suba o número quando a cobertura crescer.
  */
-const PATAMAR_COBERTURA_PALETA = 41;
+const PATAMAR_COBERTURA_PALETA = 119;
 
 type Rotas = Map<string, string | null>;
 
@@ -66,9 +69,13 @@ function rotasDeclaradas(): Rotas {
 
 function hrefsDaPaleta(): string[] {
   const navigate = vi.fn();
+  const gestao = buildManagementCommandGroups(navigate, vi.fn());
   const grupos = [
-    ...buildNavigationCommandGroups(navigate),
-    ...buildManagementCommandGroups(navigate, vi.fn()),
+    ...buildNavigationCommandGroups(navigate, {
+      hasRole: () => true,
+      excluir: destinosDosComandos(gestao),
+    }),
+    ...gestao,
   ];
   for (const item of grupos.flatMap((g) => g.items)) item.action();
   return navigate.mock.calls

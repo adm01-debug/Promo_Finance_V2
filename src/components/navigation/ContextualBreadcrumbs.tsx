@@ -9,61 +9,11 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb';
-import {
-  Home,
-  BarChart3,
-  FileText,
-  Users,
-  Building2,
-  ArrowDownCircle,
-  ArrowUpCircle,
-  PiggyBank,
-  Receipt,
-  Settings,
-  Shield,
-  Bell,
-  CheckCircle,
-  Brain,
-  Calculator,
-  TrendingUp,
-  CreditCard,
-  Repeat,
-  Landmark,
-  ChevronRight,
-} from 'lucide-react';
+import { Home, ChevronRight } from 'lucide-react';
 import { getRouteLabel, getRouteMeta, resolveParentRoute } from '@/lib/navigation';
 import { cn } from '@/lib/utils';
 import { BackButton } from './BackButton';
-
-// Ícones por rota quando conhecidos; rotas sem mapeamento usam ChevronRight.
-const iconByRoute: Record<string, React.ElementType> = {
-  '/': Home,
-  '/dashboard': Home,
-  '/bi': BarChart3,
-  '/fluxo-caixa': TrendingUp,
-  '/contas-pagar': ArrowDownCircle,
-  '/contas-receber': ArrowUpCircle,
-  '/cobrancas': CreditCard,
-  '/boletos': Receipt,
-  '/conciliacao': CheckCircle,
-  '/notas-fiscais': FileText,
-  '/relatorios': BarChart3,
-  '/demonstrativos': FileText,
-  '/clientes': Users,
-  '/fornecedores': Building2,
-  '/empresas': Building2,
-  '/centro-custos': PiggyBank,
-  '/contas-bancarias': Landmark,
-  '/pagamentos-recorrentes': Repeat,
-  '/reforma-tributaria': Calculator,
-  '/tributario': Calculator,
-  '/expert': Brain,
-  '/configuracoes': Settings,
-  '/seguranca': Shield,
-  '/alertas': Bell,
-  '/aprovacoes': CheckCircle,
-  '/usuarios': Users,
-};
+import { iconByRoute } from './routeIcons';
 
 interface BreadcrumbItemData {
   path: string;
