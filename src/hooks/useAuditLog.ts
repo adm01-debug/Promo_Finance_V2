@@ -1,5 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { logger } from '@/lib/logger';
 
 type AuditAction =
   | 'INSERT'
@@ -14,6 +15,10 @@ type AuditAction =
 export function useLogAudit() {
   const queryClient = useQueryClient();
   return useMutation({
+    // Auditoria é best-effort: os chamadores seguem com a ação principal e
+    // engolem a falha (`.catch(() => undefined)`). Sem toast global, que
+    // diria "Não foi possível concluir a operação" de uma ação que deu certo.
+    meta: { silenciarErroGlobal: true },
     mutationFn: async (params: {
       action: AuditAction;
       tableName: string;
@@ -39,6 +44,9 @@ export function useLogAudit() {
       void queryClient.invalidateQueries({ queryKey: ['audit-logs'] });
       void queryClient.invalidateQueries({ queryKey: ['audit_logs'] });
       void queryClient.invalidateQueries({ queryKey: ['trilha-auditoria'] });
+    },
+    onError: (error, params) => {
+      logger.warn('Falha ao registrar auditoria', { error, tableName: params.tableName });
     },
   });
 }

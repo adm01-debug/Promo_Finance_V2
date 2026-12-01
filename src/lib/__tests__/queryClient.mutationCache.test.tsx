@@ -9,15 +9,26 @@ import type { ReactNode } from 'react';
  * (ou `meta.silenciarErroGlobal`) o global não duplica a mensagem.
  */
 
-const { toast, rpc } = vi.hoisted(() => ({
+const { toast, rpc, from, invoke, warn } = vi.hoisted(() => ({
   toast: { error: vi.fn(), success: vi.fn(), warning: vi.fn() },
   rpc: vi.fn(),
+  from: vi.fn(),
+  invoke: vi.fn(),
+  warn: vi.fn(),
 }));
 vi.mock('sonner', () => ({ toast }));
-vi.mock('@/integrations/supabase/client', () => ({ supabase: { rpc } }));
+vi.mock('@/integrations/supabase/client', () => ({
+  supabase: { rpc, from, functions: { invoke } },
+}));
+vi.mock('@/lib/logger', () => ({
+  logger: { warn, error: vi.fn(), info: vi.fn(), debug: vi.fn() },
+}));
+vi.mock('@/hooks/useAuth', () => ({ useAuth: () => ({ user: { id: 'u1' } }) }));
 
 const { queryClient } = await import('@/lib/queryClient');
 const { useLogAudit } = await import('@/hooks/useAuditLog');
+const { useExcluirOrganizacao } = await import('@/hooks/useOrganizacoes');
+const { useResolverRejeicaoOverlay } = await import('@/hooks/useOverlayRejeicoesAuditoria');
 
 function wrapper({ children }: { children: ReactNode }) {
   return <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>;
@@ -69,11 +80,16 @@ describe('E-054 — erro global de mutação', () => {
     expect(toast.error).not.toHaveBeenCalled();
   });
 
-  it('useLogAudit sem onError próprio: falha vira toast; sucesso invalida o log de auditoria', async () => {
+  it('useLogAudit (best-effort): falha não vira toast, só logger.warn; sucesso invalida a auditoria', async () => {
     rpc.mockResolvedValueOnce({ data: null, error: { message: 'permission denied' } });
     const { result } = renderHook(() => useLogAudit(), { wrapper });
-    act(() => result.current.mutate({ action: 'UPDATE', tableName: 't', recordId: '1' } as never));
-    await waitFor(() => expect(toast.error).toHaveBeenCalled());
+    await act(async () => {
+      await result.current
+        .mutateAsync({ action: 'UPDATE', tableName: 't', recordId: '1' } as never)
+        .catch(() => undefined);
+    });
+    expect(warn).toHaveBeenCalledTimes(1);
+    expect(toast.error).not.toHaveBeenCalled();
 
     queryClient.setQueryData(['audit-logs', 'x'], []);
     queryClient.setQueryData(['trilha-auditoria', 'sistema'], []);
@@ -87,5 +103,30 @@ describe('E-054 — erro global de mutação', () => {
     });
     expect(queryClient.getQueryState(['audit-logs', 'x'])?.isInvalidated).toBe(true);
     expect(queryClient.getQueryState(['trilha-auditoria', 'sistema'])?.isInvalidated).toBe(true);
+  });
+
+  it('mutate(vars, { onError }) da tela: sai um único toast, o da tela', async () => {
+    from.mockReturnValue({
+      delete: () => ({ eq: async () => ({ error: { message: 'violates foreign key' } }) }),
+    });
+    const { result } = renderHook(() => useExcluirOrganizacao(), { wrapper });
+    act(() => result.current.mutate('org-1', { onError: () => toast.error('Erro da tela') }));
+    await waitFor(() => expect(result.current.isError).toBe(true));
+    await waitFor(() => expect(toast.error).toHaveBeenCalledTimes(1));
+    expect(toast.error).toHaveBeenCalledWith('Erro da tela');
+  });
+
+  it('mutateAsync com catch da tela: sai um único toast, o da tela', async () => {
+    invoke.mockResolvedValueOnce({ data: null, error: { message: 'forbidden' } });
+    const { result } = renderHook(() => useResolverRejeicaoOverlay(), { wrapper });
+    await act(async () => {
+      try {
+        await result.current.mutateAsync({ id: 'r1', resolvido: true });
+      } catch {
+        toast.error('Erro da tela');
+      }
+    });
+    expect(toast.error).toHaveBeenCalledTimes(1);
+    expect(toast.error).toHaveBeenCalledWith('Erro da tela');
   });
 });

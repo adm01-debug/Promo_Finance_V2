@@ -58,6 +58,11 @@ export function toastErroPadrao(error: unknown): void {
  * Agora toda falha vira toast — exceto quando a mutação já trata o erro
  * (`onError` nas opções) ou declara `meta: { silenciarErroGlobal: true }`
  * (quem chama `mutateAsync` e mostra a própria mensagem no `catch`).
+ *
+ * Este handler NÃO enxerga o `onError` passado em `mutate(vars, { onError })`
+ * nem o `try/catch` em volta de `mutateAsync`: o hook cujas telas tratam o
+ * erro precisa declarar `meta: { silenciarErroGlobal: true }`, senão sai toast
+ * duplicado.
  */
 export function tratarErroGlobalDeMutacao(
   error: unknown,
