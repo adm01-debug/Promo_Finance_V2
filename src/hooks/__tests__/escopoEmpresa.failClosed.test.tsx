@@ -88,6 +88,10 @@ const { useReformaTributaria } = await import('@/hooks/useReformaTributaria');
 const { useCertificadosDigitais } = await import('@/hooks/useCertificadosDigitais');
 const { useNfeRecebidas } = await import('@/hooks/useNfeRecebidas');
 const aprovacoes = await import('@/hooks/useAprovacoes');
+const { useAcoesRecomendadas } = await import('@/hooks/useAcoesRecomendadas');
+const { useHealthScoreOperacional } = await import('@/hooks/useHealthScoreOperacional');
+const { useAuditoriaLancamentos } = await import('@/hooks/useAuditoriaLancamentos');
+const alertas = await import('@/hooks/useAlertas');
 
 function wrapper({ children }: { children: ReactNode }) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
@@ -105,6 +109,8 @@ const hooksDaEmpresaAtiva: [string, () => unknown][] = [
   ['useFluxoCaixaKPIs', () => fluxo.useFluxoCaixaKPIs()],
   ['useFluxoCaixaProjetado', () => fluxo.useFluxoCaixaProjetado()],
   ['useNfeRecebidas', () => useNfeRecebidas()],
+  ['useAlertas', () => alertas.useAlertas()],
+  ['useAlertasNaoLidos', () => alertas.useAlertasNaoLidos()],
 ];
 
 /** Hooks que recebem o escopo por parâmetro (id único ou lista). */
@@ -139,6 +145,12 @@ const hooksPorParametro: [string, (escopo: string | string[] | undefined) => unk
     (e) => aprovacoes.useConfiguracaoAprovacaoEditavel(e as string | undefined),
   ],
   ['useFluxosNiveis', (e) => aprovacoes.useFluxosNiveis(e as string | undefined)],
+  ['useAcoesRecomendadas', (e) => useAcoesRecomendadas(e)],
+  ['useHealthScoreOperacional', (e) => useHealthScoreOperacional(e as string | undefined)],
+  [
+    'useAuditoriaLancamentos',
+    (e) => useAuditoriaLancamentos({ empresaId: e as string | undefined }),
+  ],
 ];
 
 /** Hooks multiempresa: aceitam a lista explícita da visão "Todas". */
@@ -155,6 +167,7 @@ const hooksMultiempresa = new Set([
   'useAuditoriaCompliance',
   'useReformaTributaria',
   'useCertificadosDigitais',
+  'useAcoesRecomendadas',
 ]);
 
 /** Espera o React Query ter chance de disparar a consulta. */
