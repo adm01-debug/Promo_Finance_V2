@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8fbb4460e40c9976ae9a8c2f344160b9ac61ff98",
+  "commit": "a4c6ed75df5a4dad96e50fd46334e3bd9b23d737",
   "branch": "main",
-  "data_commit": "2026-11-30T22:26:00-03:00",
+  "data_commit": "2026-11-30T22:38:30-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "a4c6ed7",
+    "data": "2026-11-30",
+    "assunto": "chore(db): regenera tipos Supabase após drift de schema (#647)"
+   },
    {
     "sha": "8fbb446",
     "data": "2026-11-30",
@@ -126,11 +131,6 @@
     "sha": "0371eed",
     "data": "2026-11-30",
     "assunto": "fix: trigger de revogação de assinaturas órfãs de filtro salvo nunca existia em produção (#621)"
-   },
-   {
-    "sha": "6731a65",
-    "data": "2026-11-30",
-    "assunto": "fix: trigger de validação de regras de assinatura de filtro nunca existia em produção (#620)"
    }
   ],
   "arquivos_mudados_7d": 567,
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 46
+    "mudancas": 44
    },
    {
     "pasta": "src/components/conciliacao",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 10
+    "mudancas": 11
    },
    {
     "arquivo": "docs/receitafederal/PLANO_100_ETAPAS_RT_RFB.md",
@@ -227,10 +227,6 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/App.tsx",
     "mudancas": 7
    },
    {
@@ -258,7 +254,7 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/layout/sidebar/SidebarNavGroups.tsx",
+    "arquivo": "src/App.tsx",
     "mudancas": 6
    },
    {
@@ -296,6 +292,10 @@
    {
     "arquivo": "scripts/security/test-canonical-db-gates.mjs",
     "mudancas": 5
+   },
+   {
+    "arquivo": "src/components/aprovacoes/ConfiguracaoAprovacaoCard.tsx",
+    "mudancas": 5
    }
   ],
   "autores_30d": [
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 4180,
   "arquivos_codigo": 2612,
-  "linhas_codigo": 470609,
+  "linhas_codigo": 470804,
   "rotas": 131,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -664,7 +664,7 @@
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 20252
+   "linhas": 20447
   },
   "src/lib": {
    "arquivos": 460,
@@ -714,7 +714,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 20116
+   "linhas": 20311
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -1041,7 +1041,6 @@
    "negativacoes",
    "new_device_alerts",
    "notas_fiscais",
-   "notas_fiscais_itens",
    "notas_fiscais_ocr",
    "open_finance_consents",
    "operacoes_icms",

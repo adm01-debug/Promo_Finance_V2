@@ -6113,6 +6113,43 @@
     "empresa_id->empresas"
    ],
    "criada_em": "20261126193000_analises_credito.sql",
+   "colunas_types": {
+    "alertas": "Json",
+    "callback_em": "string | null",
+    "callback_erro": "string | null",
+    "callback_status": "string",
+    "cliente_email": "string | null",
+    "cliente_empresa": "string | null",
+    "cliente_id": "string | null",
+    "cliente_nome": "string | null",
+    "cliente_telefone": "string | null",
+    "cnpj": "string | null",
+    "correlation_key": "string | null",
+    "created_at": "string",
+    "dados_cnpja": "Json | null",
+    "dados_consulta_financeira": "Json | null",
+    "dados_escavador": "Json | null",
+    "decidido_em": "string | null",
+    "decidido_por": "string | null",
+    "empresa_id": "string | null",
+    "id": "string",
+    "limite_aplicado_em": "string | null",
+    "limite_aprovado": "number | null",
+    "origem": "string",
+    "parcelas_max": "number | null",
+    "parecer": "string | null",
+    "pedido_numero": "string | null",
+    "referencia_externa": "string",
+    "solicitado_em": "string | null",
+    "status": "string",
+    "updated_at": "string",
+    "valor_pedido": "number | null",
+    "vendedor_email": "string | null"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [
     "credito-analise",
@@ -31656,12 +31693,11 @@
     "v_ibs_uf": "number | null",
     "v_is": "number | null",
     "v_prod": "number",
-    "v_un_com": "number"
+    "v_un_com": "number",
+    "x_prod": "string | null"
    },
    "drift": {
-    "so_na_migration": [
-     "x_prod"
-    ],
+    "so_na_migration": [],
     "so_no_types": []
    },
    "usada_no_front": 1,
@@ -34765,12 +34801,15 @@
    ],
    "criada_em": "20260509124809_15e4585b-8aa7-4c90-bed7-97264b3f8b77.sql",
    "colunas_types": {
+    "aprovado_em": "string | null",
+    "aprovado_por": "string | null",
     "centro_custo_id": "string | null",
     "created_at": "string | null",
     "data_emissao": "string | null",
     "empresa_id": "string | null",
     "fornecedor_id": "string | null",
     "id": "string",
+    "motivo_rejeicao": "string | null",
     "observacoes": "string | null",
     "previsao_entrega": "string | null",
     "status": "string",
@@ -34781,10 +34820,7 @@
     "so_na_migration": [
      "data_pedido",
      "data_entrega_prevista",
-     "updated_at",
-     "aprovado_por",
-     "aprovado_em",
-     "motivo_rejeicao"
+     "updated_at"
     ],
     "so_no_types": []
    },
@@ -49623,6 +49659,15 @@
    ],
    "fks": [],
    "criada_em": "20261129040000_e168_webhook_nonce.sql",
+   "colunas_types": {
+    "created_at": "string",
+    "nonce": "string",
+    "source": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [
     "_shared"

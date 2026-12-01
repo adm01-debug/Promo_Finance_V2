@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8fbb4460e40c9976ae9a8c2f344160b9ac61ff98` (2026-11-30T22:26:00-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a4c6ed75df5a4dad96e50fd46334e3bd9b23d737` (2026-11-30T22:38:30-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 4180 |
 | arquivos_codigo | 2612 |
-| linhas_codigo | 470609 |
+| linhas_codigo | 470804 |
 | rotas | 131 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -464,7 +464,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - edges_chamadas_sem_pasta: 1 — ex.: receive-credit-decision
 - tabelas_sem_rls: 0
 - tabelas_usadas_sem_definicao: 2 — ex.: companies, relatorios_tributarios
-- tabelas_com_drift_migration_vs_types: 156 — ex.: acessos_suspeitos, acoes_recomendadas, alertas_preditivos
+- tabelas_com_drift_migration_vs_types: 155 — ex.: acessos_suspeitos, acoes_recomendadas, alertas_preditivos
 - rpcs_sem_definicao: 3 — ex.: exec_sql, get_cron_run_history, pg_try_advisory_lock
 - componentes_orfaos: 29 — ex.: src/components/charts/RechartsExample.tsx, src/components/contabilidade/SpedEcdDownloadStep.tsx, src/components/empresa/EmpresaActionPicker.tsx
 - componentes_com_nome_duplicado: 35 — ex.: Accordion, AccordionItem, Alertas
@@ -481,17 +481,17 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - bun.lock (19)
 - scripts/integrity/baseline/schema-counts.json (17)
 - scripts/integrity/baseline/expected-policies.json (13)
-- src/integrations/supabase/types.ts (10)
+- src/integrations/supabase/types.ts (11)
 - docs/receitafederal/PLANO_100_ETAPAS_RT_RFB.md (9)
 - docs/receitafederal/PLANO_CONFORMIDADE_RT_RECEITAFEDERAL_100_ETAPAS.md (9)
 - .github/workflows/ci.yml (7)
-- src/App.tsx (7)
 - src/hooks/useImportacaoXMLNFe.ts (7)
 - docs/ci/README.md (6)
 - docs/prod-readiness.md (6)
 - env.manifest.json (6)
 - scripts/automation.config.json (6)
 - scripts/integrity/baseline/expected-crons.json (6)
+- src/App.tsx (6)
 
 ## Workflows
 - `actionlint.yml` — Workflow Linter (actionlint + zizmor) (pull_request, push, workflow_dispatch)
@@ -652,6 +652,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-30 `a4c6ed7` chore(db): regenera tipos Supabase após drift de schema (#647)
 - 2026-11-30 `8fbb446` chore(db): versiona 2 migrations já aplicadas em produção (#635, #636) (#646)
 - 2026-11-30 `6c23b7d` fix: preferência de reduzir movimento reativa (hook próprio com matchMedia)
 - 2026-11-30 `e2018de` fix: contenção de Tab do ConfirmDialog só no diálogo do topo
@@ -666,7 +667,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-30 `40bd97f` fix: 6 gaps de acessibilidade da auditoria UX 2026-11-22 (#644)
 - 2026-11-30 `d2fc24d` fix: 4 problemas de UI/acessibilidade da auditoria UX 2026-11-22 (#643)
 - 2026-11-30 `a934469` fix: 4 problemas de navegação da auditoria UX 2026-11-22 (#642)
-- 2026-11-30 `40f4863` fix: modo alto contraste não aplicava nada + remove host CSP não usado (#641)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
