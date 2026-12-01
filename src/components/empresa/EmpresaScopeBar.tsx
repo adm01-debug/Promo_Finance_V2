@@ -23,7 +23,6 @@ import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 import { useEmpresaScope } from '@/contexts/useEmpresaScope';
 import { EmpresaBadge } from '@/components/empresa/EmpresaBadge';
-import { navigateWithUnsavedGuard, textoTrocaEmpresa } from '@/lib/unsaved-guard';
 
 export function EmpresaScopeBar() {
   const {
@@ -187,14 +186,10 @@ export function EmpresaScopeBar() {
                       onSelect={() => {
                         if (isConsolidated) toggleEmpresa(v.empresa_id);
                         else {
+                          // A guarda de não salvos (N-123) fica em focusEmpresa
+                          // (EmpresaScopeContext), que cobre todos os caminhos.
                           setOpen(false);
-                          if (v.empresa_id === currentEmpresaId) return;
-                          // Formulário sujo: confirma antes de trocar a
-                          // empresa por baixo dele (N-123).
-                          navigateWithUnsavedGuard(
-                            () => focusEmpresa(v.empresa_id),
-                            textoTrocaEmpresa(nomeEmpresaDosDados)
-                          );
+                          focusEmpresa(v.empresa_id);
                         }
                       }}
                       className="cursor-pointer gap-3 py-2.5"
