@@ -4,9 +4,9 @@
 |---|---|
 | nome | monitor-health |
 | status | ACTIVE |
-| versão | 146 |
+| versão | 147 |
 | verify_jwt | não |
-| entrypoint | file:///app/supabase/functions/monitor-health/index.ts |
+| entrypoint | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/monitor-health/index.ts |
 | import_map |  |
 | URL | https://bwwbeyolnnzppeuhgkcd.supabase.co/functions/v1/monitor-health |
 | fonte no repo | `supabase/functions/monitor-health/` |

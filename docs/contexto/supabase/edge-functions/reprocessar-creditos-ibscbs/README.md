@@ -4,9 +4,9 @@
 |---|---|
 | nome | reprocessar-creditos-ibscbs |
 | status | ACTIVE |
-| versão | 5 |
+| versão | 6 |
 | verify_jwt | não |
-| entrypoint | file:///app/supabase/functions/reprocessar-creditos-ibscbs/index.ts |
+| entrypoint | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/reprocessar-creditos-ibscbs/index.ts |
 | import_map |  |
 | URL | https://bwwbeyolnnzppeuhgkcd.supabase.co/functions/v1/reprocessar-creditos-ibscbs |
 | fonte no repo | `supabase/functions/reprocessar-creditos-ibscbs/` |

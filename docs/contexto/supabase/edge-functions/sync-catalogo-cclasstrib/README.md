@@ -4,9 +4,9 @@
 |---|---|
 | nome | sync-catalogo-cclasstrib |
 | status | ACTIVE |
-| versão | 5 |
+| versão | 6 |
 | verify_jwt | não |
-| entrypoint | file:///app/supabase/functions/sync-catalogo-cclasstrib/index.ts |
+| entrypoint | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/sync-catalogo-cclasstrib/index.ts |
 | import_map |  |
 | URL | https://bwwbeyolnnzppeuhgkcd.supabase.co/functions/v1/sync-catalogo-cclasstrib |
 | fonte no repo | `supabase/functions/sync-catalogo-cclasstrib/` |
