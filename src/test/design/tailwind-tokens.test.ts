@@ -1,0 +1,40 @@
+/**
+ * E-139 - tokens Vela com <alpha-value>: bg-acc/20, border-bad/40 etc. só geram
+ * CSS no Tailwind 3 se a cor do tema aceitar opacidade. Compila as classes com
+ * o tailwind.config.ts real e confere o CSS gerado.
+ */
+import postcss from 'postcss';
+import tailwindcss from 'tailwindcss';
+import { describe, expect, it } from 'vitest';
+
+import config from '../../../tailwind.config';
+
+async function compilar(classes: string[]) {
+  const resultado = await postcss([
+    tailwindcss({ ...config, content: [{ raw: classes.join(' '), extension: 'html' }] }),
+  ]).process('@tailwind utilities;', { from: undefined });
+  return resultado.css;
+}
+
+describe('tokens Vela no Tailwind (E-139)', () => {
+  it('modificador de opacidade gera regra com o canal RGB do token', async () => {
+    const css = await compilar([
+      'border-acc/20',
+      'bg-bad/90',
+      'bg-bg-3/50',
+      'ring-ok/20',
+      'bg-info/10',
+    ]);
+    expect(css).toMatch(/\.border-acc\\\/20\s*\{[^}]*rgb\(var\(--acc-rgb\) \/ 0\.2\)/);
+    expect(css).toMatch(/\.bg-bad\\\/90\s*\{[^}]*rgb\(var\(--bad-rgb\) \/ 0\.9\)/);
+    expect(css).toContain('.bg-bg-3\\/50');
+    expect(css).toContain('.ring-ok\\/20');
+    expect(css).toContain('.bg-info\\/10');
+  });
+
+  it('classe sem modificador continua opaca', async () => {
+    const css = await compilar(['bg-acc', 'text-t0']);
+    expect(css).toMatch(/\.bg-acc\s*\{[^}]*rgb\(var\(--acc-rgb\) \/ var\(--tw-bg-opacity/);
+    expect(css).toContain('.text-t0');
+  });
+});

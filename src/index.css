@@ -2,36 +2,53 @@
 @import 'tailwindcss/components';
 @import 'tailwindcss/utilities';
 
-/* ============ Vela Design Tokens (Ported from Vela Template) ============ */
+/* ============ Vela Design Tokens (Ported from Vela Template) ============
+   Cores sólidas guardam o canal em --x-rgb ("R G B") e --x = rgb(var(--x-rgb)):
+   o Tailwind mapeia rgb(var(--x-rgb) / <alpha-value>) para que bg-acc/20,
+   border-bad/40 etc. gerem CSS (E-139). */
 :root {
   color-scheme: dark;
 
   /* Superfícies - Backgrounds */
-  --bg-0: #090a0f;
-  --bg-1: #0c0e15;
-  --bg-2: #12141d;
-  --bg-3: #1a1d28;
-  --bg-inset: #0c0e15;
+  --bg-0-rgb: 9 10 15;
+  --bg-0: rgb(var(--bg-0-rgb));
+  --bg-1-rgb: 12 14 21;
+  --bg-1: rgb(var(--bg-1-rgb));
+  --bg-2-rgb: 18 20 29;
+  --bg-2: rgb(var(--bg-2-rgb));
+  --bg-3-rgb: 26 29 40;
+  --bg-3: rgb(var(--bg-3-rgb));
+  --bg-inset-rgb: 12 14 21;
+  --bg-inset: rgb(var(--bg-inset-rgb));
 
   /* Bordas */
   --line: rgba(255, 255, 255, 0.07);
   --line-2: rgba(255, 255, 255, 0.13);
 
   /* Tipografia */
-  --t0: #f3f4f9;
-  --t1: #9aa1b2;
-  --t2: #5f6678;
+  --t0-rgb: 243 244 249;
+  --t0: rgb(var(--t0-rgb));
+  --t1-rgb: 154 161 178;
+  --t1: rgb(var(--t1-rgb));
+  --t2-rgb: 95 102 120;
+  --t2: rgb(var(--t2-rgb));
 
   /* Acentos */
-  --acc: #7c5cff;
-  --acc-2: #9d86ff;
+  --acc-rgb: 124 92 255;
+  --acc: rgb(var(--acc-rgb));
+  --acc-2-rgb: 157 134 255;
+  --acc-2: rgb(var(--acc-2-rgb));
   --acc-soft: rgba(124, 92, 255, 0.15);
 
   /* Status */
-  --ok: #33d493;
-  --warn: #f7b84e;
-  --bad: #f76d7d;
-  --info: #56a8ff;
+  --ok-rgb: 51 212 147;
+  --ok: rgb(var(--ok-rgb));
+  --warn-rgb: 247 184 78;
+  --warn: rgb(var(--warn-rgb));
+  --bad-rgb: 247 109 125;
+  --bad: rgb(var(--bad-rgb));
+  --info-rgb: 86 168 255;
+  --info: rgb(var(--info-rgb));
   --ok-soft: rgba(51, 212, 147, 0.14);
   --bad-soft: rgba(247, 109, 125, 0.14);
   --warn-soft: rgba(247, 184, 78, 0.16);
@@ -52,31 +69,45 @@
   color-scheme: light;
 
   /* Superfícies - Backgrounds */
-  --bg-0: #eef0f5;
-  --bg-1: #ffffff;
-  --bg-2: #ffffff;
-  --bg-3: #f3f4f9;
-  --bg-inset: #f5f6fb;
+  --bg-0-rgb: 238 240 245;
+  --bg-0: rgb(var(--bg-0-rgb));
+  --bg-1-rgb: 255 255 255;
+  --bg-1: rgb(var(--bg-1-rgb));
+  --bg-2-rgb: 255 255 255;
+  --bg-2: rgb(var(--bg-2-rgb));
+  --bg-3-rgb: 243 244 249;
+  --bg-3: rgb(var(--bg-3-rgb));
+  --bg-inset-rgb: 245 246 251;
+  --bg-inset: rgb(var(--bg-inset-rgb));
 
   /* Bordas */
   --line: rgba(17, 20, 32, 0.08);
   --line-2: rgba(17, 20, 32, 0.14);
 
   /* Tipografia */
-  --t0: #171a23;
-  --t1: #5a6173;
-  --t2: #9097a8;
+  --t0-rgb: 23 26 35;
+  --t0: rgb(var(--t0-rgb));
+  --t1-rgb: 90 97 115;
+  --t1: rgb(var(--t1-rgb));
+  --t2-rgb: 144 151 168;
+  --t2: rgb(var(--t2-rgb));
 
   /* Acentos */
-  --acc: #6a4cff;
-  --acc-2: #8b6dff;
+  --acc-rgb: 106 76 255;
+  --acc: rgb(var(--acc-rgb));
+  --acc-2-rgb: 139 109 255;
+  --acc-2: rgb(var(--acc-2-rgb));
   --acc-soft: rgba(106, 76, 255, 0.11);
 
   /* Status */
-  --ok: #16b67e;
-  --warn: #df9626;
-  --bad: #e8556a;
-  --info: #3b8ef0;
+  --ok-rgb: 22 182 126;
+  --ok: rgb(var(--ok-rgb));
+  --warn-rgb: 223 150 38;
+  --warn: rgb(var(--warn-rgb));
+  --bad-rgb: 232 85 106;
+  --bad: rgb(var(--bad-rgb));
+  --info-rgb: 59 142 240;
+  --info: rgb(var(--info-rgb));
   --ok-soft: rgba(22, 182, 126, 0.12);
   --bad-soft: rgba(232, 85, 106, 0.12);
   --warn-soft: rgba(223, 150, 38, 0.14);
@@ -94,31 +125,45 @@
 
 .dark {
   /* Superfícies - Backgrounds */
-  --bg-0: #090a0f;
-  --bg-1: #0c0e15;
-  --bg-2: #12141d;
-  --bg-3: #1a1d28;
-  --bg-inset: #0c0e15;
+  --bg-0-rgb: 9 10 15;
+  --bg-0: rgb(var(--bg-0-rgb));
+  --bg-1-rgb: 12 14 21;
+  --bg-1: rgb(var(--bg-1-rgb));
+  --bg-2-rgb: 18 20 29;
+  --bg-2: rgb(var(--bg-2-rgb));
+  --bg-3-rgb: 26 29 40;
+  --bg-3: rgb(var(--bg-3-rgb));
+  --bg-inset-rgb: 12 14 21;
+  --bg-inset: rgb(var(--bg-inset-rgb));
 
   /* Bordas */
   --line: rgba(255, 255, 255, 0.07);
   --line-2: rgba(255, 255, 255, 0.13);
 
   /* Tipografia */
-  --t0: #f3f4f9;
-  --t1: #9aa1b2;
-  --t2: #5f6678;
+  --t0-rgb: 243 244 249;
+  --t0: rgb(var(--t0-rgb));
+  --t1-rgb: 154 161 178;
+  --t1: rgb(var(--t1-rgb));
+  --t2-rgb: 95 102 120;
+  --t2: rgb(var(--t2-rgb));
 
   /* Acentos */
-  --acc: #7c5cff;
-  --acc-2: #9d86ff;
+  --acc-rgb: 124 92 255;
+  --acc: rgb(var(--acc-rgb));
+  --acc-2-rgb: 157 134 255;
+  --acc-2: rgb(var(--acc-2-rgb));
   --acc-soft: rgba(124, 92, 255, 0.15);
 
   /* Status */
-  --ok: #33d493;
-  --warn: #f7b84e;
-  --bad: #f76d7d;
-  --info: #56a8ff;
+  --ok-rgb: 51 212 147;
+  --ok: rgb(var(--ok-rgb));
+  --warn-rgb: 247 184 78;
+  --warn: rgb(var(--warn-rgb));
+  --bad-rgb: 247 109 125;
+  --bad: rgb(var(--bad-rgb));
+  --info-rgb: 86 168 255;
+  --info: rgb(var(--info-rgb));
   --ok-soft: rgba(51, 212, 147, 0.14);
   --bad-soft: rgba(247, 109, 125, 0.14);
   --warn-soft: rgba(247, 184, 78, 0.16);
