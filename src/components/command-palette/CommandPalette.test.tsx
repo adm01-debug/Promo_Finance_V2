@@ -39,12 +39,13 @@ describe('CommandPalette - itens por papel (N-178)', () => {
     abrirComo(['admin']);
     expect(screen.getByText('Auditoria SCIM')).toBeInTheDocument();
     expect(screen.getByText('Calculadora Tributária')).toBeInTheDocument();
+    expect(screen.getByText('Tesouraria Multi-CNPJ')).toBeInTheDocument();
   });
 
   it('visualizador não vê telas restritas, mas vê as abertas', () => {
     abrirComo(['visualizador']);
     expect(screen.queryByText('Auditoria SCIM')).not.toBeInTheDocument();
-    expect(screen.queryByText('Tesouraria')).not.toBeInTheDocument();
+    expect(screen.queryByText('Tesouraria Multi-CNPJ')).not.toBeInTheDocument();
     expect(screen.queryByText('Logs de Auditoria')).not.toBeInTheDocument();
     expect(screen.getByText('Calculadora Tributária')).toBeInTheDocument();
   });

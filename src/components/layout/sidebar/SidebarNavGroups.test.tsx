@@ -29,6 +29,8 @@ import { SidebarNavGroups } from './SidebarNavGroups';
 import { navGroups } from './sidebarNavGroupsData';
 import { bottomNavItems } from './mobileBottomNavItems';
 import { getRouteMeta, getRouteMenuLabel } from '@/lib/navigation';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 
 function renderEm(rota: string) {
   return render(
@@ -101,5 +103,57 @@ describe('rótulos do menu × ROUTE_META (N-082)', () => {
     renderEm('/bi');
     expect(screen.getByRole('link', { name: 'BI Analytics' })).toHaveAttribute('href', '/bi');
     expect(screen.queryByText('BI Gestão Estratégica')).not.toBeInTheDocument();
+  });
+});
+
+/**
+ * N-082 - o menu lê o nome do ROUTE_META, então o metadado tem de ser o
+ * nome com que a tela se apresenta (h1/PageHeader). Nas telas em que o
+ * rótulo antigo do menu já era o título, o ROUTE_META guarda esse nome
+ * longo; senão o usuário clica num nome e chega numa página com outro.
+ */
+describe('ROUTE_META × título da página (N-082)', () => {
+  const PAGINA_DA_ROTA: Record<string, string> = {
+    '/contas-pagar/bloqueios': 'src/pages/BloqueiosDuplicidade.tsx',
+    '/relatorios': 'src/pages/Relatorios.tsx',
+    '/clientes': 'src/pages/Clientes.tsx',
+    '/contas-bancarias': 'src/pages/ContasBancarias.tsx',
+    '/tesouraria': 'src/pages/Tesouraria.tsx',
+    '/orcamento-evento': 'src/pages/OrcamentoEvento.tsx',
+    '/compras': 'src/pages/Compras.tsx',
+    '/benchmarking': 'src/pages/BenchmarkingSetorial.tsx',
+    '/inteligencia': 'src/pages/InteligenciaOperacional.tsx',
+    '/asaas': 'src/pages/Asaas.parts.tsx',
+    '/admin/api': 'src/pages/admin/ApiManagement.tsx',
+    '/tributario/arquitetura': 'src/pages/tributario/ArquiteturaModular.tsx',
+    '/tributario/auditoria': 'src/pages/tributario/AuditoriaCompliance.tsx',
+    '/tributario/darf': 'src/pages/tributario/DarfConsolidado.tsx',
+    '/tributario/importacao-xml': 'src/pages/tributario/ImportacaoXML.tsx',
+    '/tributario/ipi-iss': 'src/pages/tributario/IpiIss.tsx',
+    '/tributario/sped': 'src/pages/tributario/SpedExport.tsx',
+  };
+
+  /** Títulos literais da página: `title="..."` do PageHeader e texto dos <h1>. */
+  function titulosDaPagina(arquivo: string): string[] {
+    const fonte = readFileSync(join(process.cwd(), arquivo), 'utf8');
+    const doHeader = [...fonte.matchAll(/<PageHeader[^>]*?\btitle="([^"]+)"/g)].map((m) => m[1]);
+    const dosH1 = [...fonte.matchAll(/<h1[^>]*>([\s\S]*?)<\/h1>/g)].map((m) =>
+      m[1]
+        .replace(/\{' '\}/g, ' ')
+        .replace(/<[^>]*>/g, '')
+        .replace(/\s+/g, ' ')
+        .trim()
+    );
+    return [...doHeader, ...dosH1].filter(Boolean);
+  }
+
+  it.each(Object.entries(PAGINA_DA_ROTA))('%s: metadado = título da tela', (rota, arquivo) => {
+    const titulos = titulosDaPagina(arquivo);
+    expect(titulos.length, arquivo).toBeGreaterThan(0);
+    for (const titulo of titulos) expect(titulo, arquivo).toBe(getRouteMeta(rota)?.label);
+  });
+
+  it('o menu mostra para /contas-pagar/bloqueios o mesmo nome do título', () => {
+    expect(getRouteMenuLabel('/contas-pagar/bloqueios')).toBe('Cofre de Integridade');
   });
 });
