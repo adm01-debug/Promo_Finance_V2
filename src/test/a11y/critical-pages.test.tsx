@@ -15,7 +15,10 @@ expect.extend(axeMatchers as never);
 // N-081: páginas renderizadas com os painéis filhos mockados (o alvo é o
 // cabeçalho, não os dados).
 const nulo = () => null;
-vi.mock('@/hooks/useAuth', () => ({ useAuth: () => ({ isAdmin: true, isLoading: false }) }));
+vi.mock('@/hooks/useAuth', () => ({
+  // E-032: SSOAdmin (/admin/*) avalia o papel global.
+  useAuth: () => ({ isAdmin: true, isAdminGlobal: true, isLoading: false }),
+}));
 vi.mock('@/hooks/useSavedFilterAlerts', () => ({ useSavedFilterAlerts: nulo }));
 vi.mock('@/hooks/useRealtimeAuditToasts', () => ({ useRealtimeAuditToasts: nulo }));
 vi.mock('@/components/insights-ia/InsightsIAKpis', () => ({ InsightsIAKpis: nulo }));

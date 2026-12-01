@@ -29,7 +29,12 @@ vi.mock('@/hooks/useAuth', () => ({
     signOut: vi.fn(),
   }),
 }));
-vi.mock('@/hooks/useAlertas', () => ({ useAlertas: () => ({ data: mocks.alertas }) }));
+// E-045: lista com teto e contador de não lidas vêm de hooks separados.
+vi.mock('@/hooks/useAlertas', () => ({
+  LIMITE_ALERTAS_HEADER: 20,
+  useAlertas: () => ({ data: mocks.alertas }),
+  useAlertasNaoLidos: () => ({ data: mocks.alertas.filter((a) => !a.lido).length }),
+}));
 vi.mock('@/hooks/useUserEmpresas', () => ({ useUserEmpresas: () => ({ data: [] }) }));
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({ i18n: { changeLanguage: vi.fn() } }),

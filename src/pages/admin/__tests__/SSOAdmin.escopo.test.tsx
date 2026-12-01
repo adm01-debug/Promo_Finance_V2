@@ -102,13 +102,19 @@ beforeEach(() => {
 describe('SSOAdmin — papel global em rota de escopo global (E-032)', () => {
   it('admin global sem papel na empresa ativa abre a página', async () => {
     renderSso();
-    expect(await screen.findByText('SSO Empresarial')).toBeInTheDocument();
+    // N-081: o título vem do PageHeader (texto quebrado por palavra no h1).
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'SSO Empresarial' })
+    ).toBeInTheDocument();
   });
 
   it('admin global com vínculo financeiro na empresa ativa abre a página', async () => {
     mocks.vinculoEmpresa = [{ role: 'financeiro' }];
     renderSso();
-    expect(await screen.findByText('SSO Empresarial')).toBeInTheDocument();
+    // N-081: o título vem do PageHeader (texto quebrado por palavra no h1).
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'SSO Empresarial' })
+    ).toBeInTheDocument();
   });
 
   it('admin só na empresa ativa (global financeiro) volta para o início', async () => {

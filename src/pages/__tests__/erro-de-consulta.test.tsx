@@ -35,6 +35,11 @@ vi.mock('@/integrations/supabase/client', () => {
 vi.mock('@/hooks/useAuth', () => ({
   useAuth: () => ({ user: { id: 'u-1' }, currentEmpresaId: 'emp-1', isAdmin: true }),
 }));
+// E-052: OrcamentoEvento só consulta com empresa ativa no escopo.
+vi.mock('@/contexts/useEmpresaScope', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/contexts/useEmpresaScope')>()),
+  useEmpresaScope: () => ({ currentEmpresaId: 'emp-1' }),
+}));
 vi.mock('@/hooks/useCobrancas', () => ({
   useCobrancaKPIs: ok,
   useAgingData: falha,

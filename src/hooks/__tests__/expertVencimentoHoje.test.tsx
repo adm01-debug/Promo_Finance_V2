@@ -31,6 +31,11 @@ vi.mock('@/integrations/supabase/client', () => ({
   },
 }));
 
+// E-052: o Expert só lê com empresa ativa no escopo.
+vi.mock('@/contexts/useEmpresaScope', () => ({
+  useEmpresaScope: () => ({ currentEmpresaId: 'emp-1' }),
+}));
+
 const { useExpertContext } = await import('@/hooks/useExpertContext');
 const { analisarFluxo } = await import('@/hooks/expert-actions/query-actions');
 const { toISOLocal } = await import('@/lib/formatters');
