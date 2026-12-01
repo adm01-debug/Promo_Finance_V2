@@ -3237,7 +3237,7 @@
     "CommandPalette"
    ],
    "export_default": null,
-   "linhas": 197,
+   "linhas": 198,
    "dominio": "components/command-palette",
    "hooks_locais": [
     "useTheme"
@@ -7744,7 +7744,7 @@
     "Header"
    ],
    "export_default": null,
-   "linhas": 305,
+   "linhas": 306,
    "dominio": "components/layout",
    "hooks_locais": [
     "useAlertas",
@@ -7796,7 +7796,7 @@
     "MobileHeader"
    ],
    "export_default": null,
-   "linhas": 23,
+   "linhas": 26,
    "dominio": "components/layout",
    "hooks_locais": [],
    "tabelas": [],
@@ -7825,7 +7825,7 @@
     "ResponsiveSidebar"
    ],
    "export_default": null,
-   "linhas": 115,
+   "linhas": 117,
    "dominio": "components/layout",
    "hooks_locais": [
     "useIsMobile"
@@ -7902,7 +7902,7 @@
     "SidebarNavGroups"
    ],
    "export_default": null,
-   "linhas": 433,
+   "linhas": 436,
    "dominio": "components/layout",
    "hooks_locais": [
     "useAlertasNaoLidos",
@@ -8015,7 +8015,7 @@
     "ContextualBreadcrumbs"
    ],
    "export_default": "ContextualBreadcrumbs",
-   "linhas": 188,
+   "linhas": 189,
    "dominio": "components/navigation",
    "hooks_locais": [],
    "tabelas": [],

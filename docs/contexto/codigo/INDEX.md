@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d2fc24d73fa917422e77329d30cd47360c13ee13` (2026-11-30T20:57:26-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `40bd97f17e5599d375439b71de8743c51440105f` (2026-11-30T21:08:03-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 4173 |
 | arquivos_codigo | 2607 |
-| linhas_codigo | 470262 |
+| linhas_codigo | 470273 |
 | rotas | 131 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -652,6 +652,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-30 `40bd97f` fix: 6 gaps de acessibilidade da auditoria UX 2026-11-22 (#644)
 - 2026-11-30 `d2fc24d` fix: 4 problemas de UI/acessibilidade da auditoria UX 2026-11-22 (#643)
 - 2026-11-30 `a934469` fix: 4 problemas de navegação da auditoria UX 2026-11-22 (#642)
 - 2026-11-30 `40f4863` fix: modo alto contraste não aplicava nada + remove host CSP não usado (#641)
@@ -666,7 +667,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-30 `0371eed` fix: trigger de revogação de assinaturas órfãs de filtro salvo nunca existia em produção (#621)
 - 2026-11-30 `6731a65` fix: trigger de validação de regras de assinatura de filtro nunca existia em produção (#620)
 - 2026-11-30 `2845b3f` fix: trigger de validação de preferências de anomalia nunca existia em produção (#619)
-- 2026-11-30 `0a261e2` fix: webhook Asaas não dava baixa na conta a receber ao confirmar pagamento (#618)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
