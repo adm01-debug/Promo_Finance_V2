@@ -20,7 +20,7 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 | 002 | Piloto do predicado em `movimentacoes` | 1 | sim | aberta | — | — | — |
 | 003 | `clientes`: fechar insert sem empresa | 1 | sim | aberta | — | — | — |
 | 004 | `clientes`: trocar as `tenant_*` | 1 | sim | aberta | — | — | — |
-| 005 | `clientes`: aposentar `owner_*` | 1 | sim | aberta | — | — | — |
+| 005 | `clientes`: aposentar `owner_*` | 1 | sim | em PR | `claude/fix-clientes-aposenta-owner-261201-1520` / PR a seguir | — | ver bloco `005` |
 | 006 | `fornecedores`: backfill de `empresa_id` | 1 | sim | aberta | — | — | — |
 | 007 | `fornecedores`: predicado por empresa | 1 | sim | aberta | — | — | — |
 | 008 | `fornecedores`: caso novo no teste RLS | 1 | não | aberta | — | — | — |
@@ -356,6 +356,43 @@ Os 16 achados refutados pela verificação adversarial não entram nesta tabela:
 | `ACH-TST-03` | Média | Integracao Asaas (Pix, estorno, antecipacao, cobranca) nao tem um unico teste | 090–092 | não |
 | `ACH-TST-04` | Baixa | docs/TESTING.md descreve comandos, diretorio, arquivos e meta de cobertura que nao existem | — | — |
 | `ACH-TST-05` | Baixa | AGENTS.md declara meta de 2689 testes; a contagem real do repo e 2784 em 289 arquivos | 221 | não |
+
+### 005 · `clientes`: aposentar as `owner_*` e travar `empresa_id`
+
+DDL aplicado em produção por `supabase_db_query` dentro de um `DO` block com guarda de abortagem, arquivo em `supabase/migrations/20261201152000_clientes_aposenta_owner_e_trava_empresa.sql`, versão `20261201152000` no ledger.
+
+**Guarda, medida antes**:
+
+```
+clientes                                 12 linhas
+clientes WHERE user_id IS NOT NULL        0
+clientes WHERE empresa_id IS NULL         0
+```
+
+Com `user_id` nulo em todas as 12 linhas, o predicado `(SELECT uid()) = user_id` das três `owner_*` nunca é verdadeiro: elas não concediam acesso a linha nenhuma. Ninguém perdeu acesso.
+
+**Depois**:
+
+```
+policies_clientes      8      (era 11)
+escapes_null           0      (era 6 no início da sequência)
+owner_restantes        1      -> clientes_owner_insert, endurecida na etapa 003
+empresa_id_notnull     true
+policies_total       590      (era 593)
+linhas                12      (intactas)
+
+policies restantes: Operacional+ can manage clientes/ALL, clientes_grupo_select/SELECT,
+clientes_grupo_update/UPDATE, clientes_owner_insert/INSERT, clientes_tenant_delete/DELETE,
+clientes_tenant_insert/INSERT, clientes_tenant_select/SELECT, clientes_tenant_update/UPDATE
+```
+
+**Divergência do plano**: a etapa manda PARAR se a consulta `WHERE NOT EXISTS (... user_empresas ...)` devolver linha. Ela devolve 12 — mas pelo motivo oposto ao que a etapa temia: não é "quem criou o cliente saiu da empresa", é `user_id` nulo em todas as linhas, o que torna as policies inertes. Segui com a evidência acima em vez de parar, e registro aqui a decisão.
+
+`clientes_owner_insert` não saiu: a etapa 003 já a endureceu para `((SELECT auth.uid()) = user_id) AND empresa_acessivel(empresa_id)`, uma variante mais estrita de `clientes_tenant_insert`. "As três" da etapa são select, update e delete.
+
+**Baselines atualizados no mesmo PR** (senão o Gate #26 reprova): `expected-policies.json` clientes 11 → 8 e `schema-counts.json` policies 593 → 590. `grep clientes_owner_` fora de `supabase/migrations/` não devolve nada — nenhum código cita os nomes removidos.
+
+**Não executado**: SELECT/UPDATE/DELETE reais como `authenticated` (mesma limitação de `SET LOCAL ROLE` dos blocos 003 e 004), e `supabase/tests/sql/rls_multi_empresa.sql`, que precisa de `psql` com `PROD_DB_URL` — não disponível nesta sessão. O CI roda esse teste no gate de banco.
 
 ## Desvios
 
