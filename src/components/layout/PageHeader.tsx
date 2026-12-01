@@ -3,7 +3,7 @@ import { LucideIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { ReactNode } from 'react';
 import { EmpresaScopeBar } from '@/components/empresa/EmpresaScopeBar';
-import { VisualValidator } from '@/components/ui/ux-validator';
+import { LazyVisualValidator } from '@/components/ui/visual-validator-lazy';
 
 interface PageHeaderProps {
   title: string;
@@ -94,7 +94,7 @@ export const PageHeader = ({
             <EmpresaScopeBar />
           </div>
         )}
-        {showUxValidator && <VisualValidator />}
+        {showUxValidator && <LazyVisualValidator />}
         {children}
         {actions && <div className="flex items-center gap-3">{actions}</div>}
       </div>
