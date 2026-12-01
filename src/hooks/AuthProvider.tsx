@@ -409,6 +409,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     isLoading,
     isRoleLoading: isLoading || carregandoPapel || carregandoPapelEmpresa,
     isAdmin: effectiveRole === 'admin',
+    isAdminGlobal: role === 'admin',
     isFinanceiro: effectiveRole === 'financeiro' || effectiveRole === 'admin',
     isOperacional:
       effectiveRole === 'operacional' ||

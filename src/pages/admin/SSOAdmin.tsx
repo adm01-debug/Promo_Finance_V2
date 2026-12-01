@@ -20,12 +20,13 @@ import { useAuth } from '@/hooks/useAuth';
 import { Navigate } from 'react-router-dom';
 
 export default function SSOAdmin() {
-  const { isAdmin, isLoading } = useAuth();
+  // Rota /admin/sso é de escopo global: vale o papel global, como no ProtectedRoute.
+  const { isAdminGlobal, isLoading } = useAuth();
   const [wizardOpen, setWizardOpen] = useState(false);
   const [editing, setEditing] = useState<SSOProvider | null>(null);
 
   if (isLoading) return null;
-  if (!isAdmin) return <Navigate to="/" replace />;
+  if (!isAdminGlobal) return <Navigate to="/" replace />;
 
   const openCreate = () => {
     setEditing(null);
