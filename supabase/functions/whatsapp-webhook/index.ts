@@ -29,16 +29,7 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
   if (req.method === 'OPTIONS') return new Response(null, { headers: corsHeaders });
   // Só POST é contrato de webhook — os demais métodos não passam pelo
   // fluxo de auth (o provider nunca os envia; bling-webhook já faz o mesmo).
-  if (req.method !== 'POST')
-    return problem(
-      req,
-      'METHOD_NOT_ALLOWED',
-      'method_not_allowed',
-      undefined,
-      undefined,
-      undefined,
-      { ...corsHeaders, 'content-type': 'application/json' }
-    );
+  if (req.method !== 'POST') return problem(req, 'METHOD_NOT_ALLOWED', 'method_not_allowed');
 
   try {
     const supabase = deps.supabase();
