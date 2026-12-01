@@ -156,9 +156,11 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(({ sidebarCollapsed }
                 <Button
                   variant="ghost"
                   size="icon"
+                  aria-label="Idioma"
+                  title="Idioma"
                   className="h-9 w-9 text-muted-foreground hover:text-foreground hover:bg-muted"
                 >
-                  <Languages className="h-4 w-4" />
+                  <Languages className="h-4 w-4" aria-hidden="true" />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-40">
@@ -181,9 +183,11 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(({ sidebarCollapsed }
                 <Button
                   variant="ghost"
                   size="icon"
+                  aria-label="Tema"
+                  title="Tema"
                   className="h-9 w-9 text-muted-foreground hover:text-foreground hover:bg-muted"
                 >
-                  <ThemeIcon className="h-4 w-4" />
+                  <ThemeIcon className="h-4 w-4" aria-hidden="true" />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-40">
@@ -213,11 +217,18 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(({ sidebarCollapsed }
                 <Button
                   variant="ghost"
                   size="icon"
+                  aria-label={
+                    unreadAlerts > 0 ? `Notificações (${unreadAlerts} não lidas)` : 'Notificações'
+                  }
+                  title="Notificações"
                   className="h-9 w-9 text-muted-foreground hover:text-foreground hover:bg-muted relative"
                 >
-                  <Bell className="h-4 w-4" />
+                  <Bell className="h-4 w-4" aria-hidden="true" />
                   {unreadAlerts > 0 && (
-                    <span className="absolute top-2 right-2 h-2 w-2 bg-rose-500 rounded-full border-2 border-white" />
+                    <span
+                      aria-hidden="true"
+                      className="absolute top-2 right-2 h-2 w-2 bg-rose-500 rounded-full border-2 border-white"
+                    />
                   )}
                 </Button>
               </DropdownMenuTrigger>
@@ -253,6 +264,11 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(({ sidebarCollapsed }
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
+            {/* Fora do botão: o aria-label do botão sobrescreve o conteúdo, e a
+                região viva anuncia quando chega notificação nova. */}
+            <span className="sr-only" aria-live="polite">
+              {unreadAlerts > 0 ? `${unreadAlerts} notificações não lidas` : ''}
+            </span>
           </div>
 
           <div className="w-px h-6 bg-border mx-1 hidden lg:block" />
