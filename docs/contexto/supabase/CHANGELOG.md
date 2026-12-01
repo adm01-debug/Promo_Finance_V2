@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-01 04:25 UTC
+
+- **edge functions** adicionado (2): `credito-analise`, `credito-solicitacao`
+
 ## 2026-12-01 03:27 UTC
 
 - **edge functions** adicionado (3): `sync-aliquota-referencia`, `sync-catalogo-ncm-nbs`, `sync-fundamentacao-legal`

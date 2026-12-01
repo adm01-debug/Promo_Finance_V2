@@ -32,6 +32,8 @@ URL base: `https://bwwbeyolnnzppeuhgkcd.supabase.co/functions/v1/<slug>`. Metada
 | convidar-usuario | convidar-usuario | ACTIVE | 154 | não | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/convidar-usuario/index.ts |
 | copilot-global | copilot-global | ACTIVE | 164 | sim | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/copilot-global/index.ts |
 | copilot-tributario | copilot-tributario | ACTIVE | 164 | sim | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/copilot-tributario/index.ts |
+| credito-analise | credito-analise | ACTIVE | 1 | não | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/credito-analise/index.ts |
+| credito-solicitacao | credito-solicitacao | ACTIVE | 1 | não | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/credito-solicitacao/index.ts |
 | decidir-regime | decidir-regime | ACTIVE | 166 | não | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/decidir-regime/index.ts |
 | detectar-anomalias-financeiras | detectar-anomalias-financeiras | ACTIVE | 165 | sim | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/detectar-anomalias-financeiras/index.ts |
 | digest-silenciamentos-erro | digest-silenciamentos-erro | ACTIVE | 165 | não | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/digest-silenciamentos-erro/index.ts |

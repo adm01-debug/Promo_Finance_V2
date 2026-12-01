@@ -644,6 +644,30 @@
         "version": 164
       },
       {
+        "created_at": 1796096211970,
+        "entrypoint_path": "file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/credito-analise/index.ts",
+        "import_map": null,
+        "import_map_path": null,
+        "name": "credito-analise",
+        "slug": "credito-analise",
+        "status": "ACTIVE",
+        "updated_at": 1796096211970,
+        "verify_jwt": false,
+        "version": 1
+      },
+      {
+        "created_at": 1796096210067,
+        "entrypoint_path": "file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/credito-solicitacao/index.ts",
+        "import_map": null,
+        "import_map_path": null,
+        "name": "credito-solicitacao",
+        "slug": "credito-solicitacao",
+        "status": "ACTIVE",
+        "updated_at": 1796096210067,
+        "verify_jwt": false,
+        "version": 1
+      },
+      {
         "created_at": 1787416826942,
         "entrypoint_path": "file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/decidir-regime/index.ts",
         "import_map": false,
