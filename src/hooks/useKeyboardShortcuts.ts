@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import type { NavigateFunction, NavigateOptions, To } from 'react-router-dom';
 import { toast } from 'sonner';
 import { navigateWithUnsavedGuard } from '@/lib/unsaved-guard';
+import { useTheme } from '@/components/theme/ThemeContext';
 
 interface ShortcutConfig {
   key: string;
@@ -30,6 +31,14 @@ export const useKeyboardShortcuts = () => {
       });
     }) as NavigateFunction;
   }, [navigate]);
+
+  // Mesmo padrão do navigate: o atalho de tema lê o estado mais recente sem
+  // recriar os atalhos (o listener continua registrado uma única vez).
+  const { isDark, setTheme } = useTheme();
+  const themeRef = useRef({ isDark, setTheme });
+  useEffect(() => {
+    themeRef.current = { isDark, setTheme };
+  }, [isDark, setTheme]);
 
   const shortcuts = useMemo<ShortcutConfig[]>(
     () => [
@@ -146,8 +155,8 @@ export const useKeyboardShortcuts = () => {
         alt: true,
         shift: true,
         action: () => {
-          const themeBtn = document.querySelector('[data-theme-toggle]') as HTMLButtonElement;
-          if (themeBtn) themeBtn.click();
+          const { isDark: escuro, setTheme: definir } = themeRef.current;
+          definir(escuro ? 'light' : 'dark');
         },
         description: 'Alternar tema',
       },

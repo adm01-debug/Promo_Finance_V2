@@ -84,7 +84,43 @@ export function ConfirmDialog({
   };
 
   const dialogRef = useRef<HTMLDivElement>(null);
+  const cancelRef = useRef<HTMLButtonElement>(null);
   const titleId = useId();
+
+  // Foco: ao abrir vai para Cancelar (ação menos destrutiva, padrão WAI-ARIA
+  // de confirmação), Tab fica contido no diálogo e, ao fechar, volta para o
+  // elemento que abriu. Sem isso o foco ficava no botão atrás do overlay e
+  // Tab seguia percorrendo a página com o modal aberto.
+  useEffect(() => {
+    if (!isOpen) return;
+    const anterior = document.activeElement as HTMLElement | null;
+    cancelRef.current?.focus();
+    const el = dialogRef.current;
+    const onTab = (e: KeyboardEvent) => {
+      if (e.key !== 'Tab' || !el) return;
+      const focaveis = Array.from(
+        el.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+      );
+      if (focaveis.length === 0) return;
+      const primeiro = focaveis[0];
+      const ultimo = focaveis[focaveis.length - 1];
+      const ativo = document.activeElement;
+      if (e.shiftKey && (ativo === primeiro || !el.contains(ativo))) {
+        e.preventDefault();
+        ultimo.focus();
+      } else if (!e.shiftKey && (ativo === ultimo || !el.contains(ativo))) {
+        e.preventDefault();
+        primeiro.focus();
+      }
+    };
+    document.addEventListener('keydown', onTab);
+    return () => {
+      document.removeEventListener('keydown', onTab);
+      if (anterior && document.contains(anterior)) anterior.focus();
+    };
+  }, [isOpen]);
 
   // Escape roteado pelo ModalHistoryManager chama este handler direto
   // (registrado para o elemento) (só ele fecha, nunca um dialog de baixo); o listener no
@@ -128,7 +164,9 @@ export function ConfirmDialog({
       >
         {/* Close button */}
         <button
+          type="button"
           onClick={handleClose}
+          aria-label="Fechar"
           className="absolute top-4 right-4 p-1 text-muted-foreground hover:text-foreground"
         >
           <X className="w-5 h-5" />
@@ -153,7 +191,7 @@ export function ConfirmDialog({
 
         {/* Actions */}
         <div className="flex items-center justify-end gap-3 px-6 py-4 bg-muted/50 rounded-b-lg">
-          <Button variant="outline" onClick={handleClose} disabled={isLoading}>
+          <Button ref={cancelRef} variant="outline" onClick={handleClose} disabled={isLoading}>
             {resolvedCancelText}
           </Button>
           <Button

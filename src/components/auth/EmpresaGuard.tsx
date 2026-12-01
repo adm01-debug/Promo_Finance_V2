@@ -38,7 +38,10 @@ export function EmpresaGuard({ children }: EmpresaGuardProps) {
   // Falha ao buscar (rede/API) não é a mesma coisa que "sem vínculos" -
   // mostrar a tela de seleção aqui faria o usuário achar que não tem
   // empresa nenhuma, quando o problema é só a requisição ter falhado.
-  if (isError) {
+  // Só bloqueia sem vínculos em cache: um refetch que falha (ex.: ao
+  // reconectar) mantém os dados anteriores e não pode derrubar a página
+  // aberta nem descartar formulário em andamento.
+  if (isError && vinculos.length === 0) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="flex flex-col items-center gap-3 text-center max-w-sm">
