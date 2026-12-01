@@ -4,6 +4,7 @@ import reactHooks from "eslint-plugin-react-hooks";
 import reactRefresh from "eslint-plugin-react-refresh";
 import tseslint from "typescript-eslint";
 import noFloatingSupabaseWrite from "./eslint-rules/no-floating-supabase-write.js";
+import noLiteralQueryKey from "./eslint-rules/no-literal-query-key.js";
 
 export default tseslint.config(
   {
@@ -33,7 +34,12 @@ export default tseslint.config(
     plugins: {
       "react-hooks": reactHooks,
       "react-refresh": reactRefresh,
-      local: { rules: { "no-floating-supabase-write": noFloatingSupabaseWrite } },
+      local: {
+        rules: {
+          "no-floating-supabase-write": noFloatingSupabaseWrite,
+          "no-literal-query-key": noLiteralQueryKey,
+        },
+      },
     },
     rules: {
       ...reactHooks.configs.recommended.rules,
@@ -136,6 +142,28 @@ export default tseslint.config(
         "warn",
         { max: 400, skipBlankLines: true, skipComments: true },
       ],
+    },
+  },
+  // ─── Fábrica única de queryKeys (E-049) ───────────────────────────────────────────────────────────────────────────────────
+  // Arquivos já migrados para `queryKeys` (src/lib/query-keys.ts): chave
+  // literal é erro. A migração é progressiva — ampliar esta lista (até virar
+  // `src/**`) é como ela avança; os demais ~700 literais seguem tolerados.
+  {
+    files: [
+      "src/hooks/financial/useContasPagar.ts",
+      "src/hooks/financial/useContasReceber.ts",
+      "src/hooks/financial/useDashboardKPIs.ts",
+      "src/hooks/financial/useEmpresasConfig.ts",
+      "src/hooks/financial/useTotaisFinanceiros.ts",
+      "src/hooks/useOptimizedQueries.ts",
+      "src/hooks/useCentrosCusto.ts",
+      "src/hooks/useEmpresas.ts",
+      "src/components/admin/AnomaliaPreferencesDialog.tsx",
+      "src/components/compras/PedidoCompraForm.tsx",
+    ],
+    ignores: ["**/*.test.{ts,tsx}", "**/__tests__/**"],
+    rules: {
+      "local/no-literal-query-key": "error",
     },
   },
   // env.ts é a única fonte legítima para leitura direta de VITE_*

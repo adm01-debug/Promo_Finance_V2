@@ -3,6 +3,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { supabaseDyn } from '@/lib/supabase-dynamic';
 import type { Database } from '@/integrations/supabase/types';
 import { STALE_TIMES, manterPaginaAnterior } from '@/lib/queryClient';
+import { queryKeys } from '@/lib/query-keys';
 import { toast } from 'sonner';
 import { logger } from '@/lib/logger';
 import { sounds } from '@/lib/sound-feedback';
@@ -29,7 +30,7 @@ export interface ContasPagarAgregado {
 
 export function useContasPagar(empresaId?: string) {
   return useQuery<ContasPagarAgregado>({
-    queryKey: ['contas-pagar', empresaId],
+    queryKey: queryKeys.contasPagar.agregado(empresaId),
     queryFn: async () => {
       // Este hook é consumido como agregado (KPIs do painel, tesouraria,
       // fluxo de caixa contábil), não como lista paginada — a tabela usa
@@ -112,9 +113,7 @@ export function useContasPagarPaginated(params: PaginatedContasPagarParams) {
   const to = from + pageSize - 1;
 
   return useQuery({
-    queryKey: [
-      'contas-pagar',
-      'paginated',
+    queryKey: queryKeys.contasPagar.paginated({
       page,
       pageSize,
       search,
@@ -122,7 +121,7 @@ export function useContasPagarPaginated(params: PaginatedContasPagarParams) {
       centroCustoId,
       empresaId,
       contaBancariaId,
-    ],
+    }),
     queryFn: async () => {
       let countQuery = supabase.from('contas_pagar').select('*', { count: 'exact', head: true });
 
@@ -193,7 +192,7 @@ export function useCreateContaPagar() {
       if (error) throw error;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['contas-pagar'] });
+      queryClient.invalidateQueries({ queryKey: queryKeys.contasPagar.all() });
       sounds.success();
     },
     onError: (error: Error) => {
@@ -219,14 +218,14 @@ export function useUpdateContaPagar() {
     onSuccess: async () => {
       // Aguarda o refetch antes de liberar o UI: reabrir a conta com a lista
       // ainda desatualizada mandaria a versão antiga e geraria falso conflito.
-      await queryClient.invalidateQueries({ queryKey: ['contas-pagar'] });
+      await queryClient.invalidateQueries({ queryKey: queryKeys.contasPagar.all() });
       sounds.success();
     },
     onError: (error: Error) => {
       logger.error('Error updating conta pagar:', error);
       if (error instanceof ConflitoVersaoError) {
         toast.error('Esta conta foi alterada por outra pessoa. Revise e salve novamente.');
-        queryClient.invalidateQueries({ queryKey: ['contas-pagar'] });
+        queryClient.invalidateQueries({ queryKey: queryKeys.contasPagar.all() });
       } else {
         toast.error(error.message || 'Erro ao salvar conta a pagar');
       }
@@ -243,7 +242,7 @@ export function useDeleteContaPagar() {
       if (error) throw error;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['contas-pagar'] });
+      queryClient.invalidateQueries({ queryKey: queryKeys.contasPagar.all() });
       toast.success('Conta excluída com sucesso');
       sounds.success();
     },

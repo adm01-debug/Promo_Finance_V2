@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { STALE_TIMES, manterPaginaAnterior } from '@/lib/queryClient';
+import { queryKeys } from '@/lib/query-keys';
 import { logger } from '@/lib/logger';
 import type { StatusPagamento } from './types';
 import type { ContasReceberPainelRow } from './views.types';
@@ -24,7 +25,7 @@ export interface ContasReceberAgregado {
 
 export function useContasReceber(empresaId?: string) {
   return useQuery<ContasReceberAgregado>({
-    queryKey: ['contas-receber', empresaId],
+    queryKey: queryKeys.contasReceber.agregado(empresaId),
     queryFn: async () => {
       // Mesmo defeito corrigido em useContasPagar: este hook é consumido como
       // agregado (KPIs do painel de receber, BI, dashboards, demonstrativos,
@@ -107,9 +108,7 @@ export function useContasReceberPaginated(params: PaginatedContasReceberParams) 
   const to = from + pageSize - 1;
 
   return useQuery({
-    queryKey: [
-      'contas-receber',
-      'paginated',
+    queryKey: queryKeys.contasReceber.paginated({
       page,
       pageSize,
       search,
@@ -117,7 +116,7 @@ export function useContasReceberPaginated(params: PaginatedContasReceberParams) 
       centroCustoId,
       empresaId,
       contaBancariaId,
-    ],
+    }),
     queryFn: async () => {
       let countQuery = supabase.from('contas_receber').select('*', { count: 'exact', head: true });
 

@@ -3,6 +3,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { logger } from '@/lib/logger';
 import { useAuth } from '@/hooks/useAuth';
+import { queryKeys } from '@/lib/query-keys';
 import type { Tables, TablesInsert, TablesUpdate } from '@/integrations/supabase/types';
 
 export type CentroCusto = Tables<'centros_custo'>;
@@ -11,7 +12,7 @@ export type CentroCustoUpdate = TablesUpdate<'centros_custo'>;
 
 export function useCentrosCusto(empresaId?: string) {
   return useQuery({
-    queryKey: ['centros_custo', empresaId || 'all'],
+    queryKey: queryKeys.centrosCusto.porCodigo(empresaId),
     queryFn: async () => {
       let query = supabase.from('centros_custo').select('*').eq('ativo', true).order('codigo');
 
@@ -28,7 +29,7 @@ export function useCentrosCusto(empresaId?: string) {
 
 export function useAllCentrosCusto() {
   return useQuery({
-    queryKey: ['centros_custo', 'all'],
+    queryKey: queryKeys.centrosCusto.todos(),
     queryFn: async () => {
       const { data, error } = await supabase.from('centros_custo').select('*').order('codigo');
       if (error) throw error;
@@ -55,7 +56,8 @@ export function useCriarCentroCusto() {
       return data;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['centros_custo'] });
+      // Pela raiz: alcança selects, prefetch e as listas por empresa (E-047).
+      queryClient.invalidateQueries({ queryKey: queryKeys.centrosCusto.all() });
       toast.success('Centro de custo cadastrado com sucesso!');
     },
     onError: (error: Error) => {
@@ -85,7 +87,8 @@ export function useAtualizarCentroCusto() {
       return result;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['centros_custo'] });
+      // Pela raiz: alcança selects, prefetch e as listas por empresa (E-047).
+      queryClient.invalidateQueries({ queryKey: queryKeys.centrosCusto.all() });
       toast.success('Centro de custo atualizado com sucesso!');
     },
     onError: (error: Error) => {
@@ -112,7 +115,8 @@ export function useExcluirCentroCusto() {
       if (error) throw error;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['centros_custo'] });
+      // Pela raiz: alcança selects, prefetch e as listas por empresa (E-047).
+      queryClient.invalidateQueries({ queryKey: queryKeys.centrosCusto.all() });
       toast.success('Centro de custo desativado com sucesso!');
     },
     onError: (error: Error) => {
@@ -138,7 +142,8 @@ export function useReativarCentroCusto() {
       if (error) throw error;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['centros_custo'] });
+      // Pela raiz: alcança selects, prefetch e as listas por empresa (E-047).
+      queryClient.invalidateQueries({ queryKey: queryKeys.centrosCusto.all() });
       toast.success('Centro de custo reativado com sucesso!');
     },
     onError: (error: Error) => {

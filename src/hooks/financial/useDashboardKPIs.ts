@@ -1,10 +1,11 @@
 import { useQuery } from '@tanstack/react-query';
 import { supabaseDyn } from '@/lib/supabase-dynamic';
 import { STALE_TIMES } from '@/lib/queryClient';
+import { queryKeys } from '@/lib/query-keys';
 
 export function useDashboardKPIs(empresaId?: string) {
   return useQuery({
-    queryKey: ['dashboard-kpis', empresaId],
+    queryKey: queryKeys.dashboard.kpis(empresaId),
     queryFn: async () => {
       const boletos = await supabaseDyn
         .from('boletos')

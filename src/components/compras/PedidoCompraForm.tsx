@@ -27,6 +27,7 @@ import {
 } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { useQuery } from '@tanstack/react-query';
+import { queryKeys } from '@/lib/query-keys';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { useEmpresas } from '@/hooks/useFinancialData';
@@ -62,7 +63,7 @@ export function PedidoCompraForm({ open, onOpenChange }: PedidoCompraFormProps) 
   const { data: empresas = [] } = useEmpresas();
 
   const { data: fornecedores } = useQuery({
-    queryKey: ['fornecedores'],
+    queryKey: queryKeys.fornecedores.select(),
     queryFn: async () => {
       const { data, error } = await supabase
         .from('fornecedores')
@@ -73,7 +74,7 @@ export function PedidoCompraForm({ open, onOpenChange }: PedidoCompraFormProps) 
   });
 
   const { data: centrosCusto } = useQuery({
-    queryKey: ['centros_custo'],
+    queryKey: queryKeys.centrosCusto.min(true),
     queryFn: async () => {
       const { data, error } = await supabase.from('centros_custo').select('id, nome');
       if (error) throw error;
