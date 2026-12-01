@@ -8,8 +8,17 @@ import { registerUnsavedGuard } from '@/lib/unsaved-guard';
 vi.mock('@/hooks/useRecentItems', () => ({
   useRecentItems: () => ({ addRecentItem: vi.fn() }),
 }));
+const authState = vi.hoisted(() => ({ currentEmpresaId: null as string | null }));
 vi.mock('@/hooks/useAuth', () => ({
-  useAuth: () => ({ hasRole: () => true }),
+  useAuth: () => ({ hasRole: () => true, currentEmpresaId: authState.currentEmpresaId }),
+}));
+vi.mock('@/hooks/useUserEmpresas', () => ({
+  useUserEmpresas: () => ({
+    data: [
+      { empresa_id: 'e1', empresa: { nome_fantasia: 'Matriz', razao_social: 'Promo Matriz Ltda' } },
+      { empresa_id: 'e2', empresa: { nome_fantasia: null, razao_social: 'Promo Filial Ltda' } },
+    ],
+  }),
 }));
 
 import { NavigationTracker } from '../NavigationTracker';
@@ -103,5 +112,37 @@ describe('NavigationTracker — clique em notificação via service worker (N-18
     postFromSw({ type: 'nav', url: 'https://evil.example/x' });
     postFromSw({ type: 'outro', url: '/alertas' });
     expect(screen.getByTestId('loc')).toHaveTextContent('/contas-pagar');
+  });
+});
+
+describe('NavigationTracker — document.title com a empresa (N-200)', () => {
+  afterEach(() => {
+    authState.currentEmpresaId = null;
+  });
+
+  it('inclui o nome fantasia (ou razão social) da empresa ativa', () => {
+    authState.currentEmpresaId = 'e1';
+    const { rerender } = renderTracker('/contas-pagar');
+    expect(document.title).toBe('Contas a Pagar · Matriz — Promo Finance');
+
+    authState.currentEmpresaId = 'e2';
+    rerender(
+      <MemoryRouter initialEntries={['/contas-pagar']}>
+        <NavCapture />
+        <NavigationTracker />
+      </MemoryRouter>
+    );
+    expect(document.title).toBe('Contas a Pagar · Promo Filial Ltda — Promo Finance');
+  });
+
+  it('sem empresa resolvida, mantém só a rota', () => {
+    renderTracker('/contas-pagar');
+    expect(document.title).toBe('Contas a Pagar — Promo Finance');
+  });
+
+  it('rota sensível não expõe empresa nem token', () => {
+    authState.currentEmpresaId = 'e1';
+    renderTracker('/contador/tok-123');
+    expect(document.title).toBe('Promo Finance');
   });
 });

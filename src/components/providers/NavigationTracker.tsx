@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { useLocation, useNavigate, useNavigationType } from 'react-router-dom';
 import { useRecentItems } from '@/hooks/useRecentItems';
 import { useAuth } from '@/hooks/useAuth';
+import { useUserEmpresas } from '@/hooks/useUserEmpresas';
 import {
   getRouteLabel,
   getRouteMeta,
@@ -20,7 +21,10 @@ export function NavigationTracker() {
   const location = useLocation();
   const navigationType = useNavigationType();
   const { addRecentItem } = useRecentItems();
-  const { hasRole } = useAuth();
+  const { hasRole, currentEmpresaId } = useAuth();
+  const { data: vinculos = [] } = useUserEmpresas();
+  const empresaAtual = vinculos.find((v) => v.empresa_id === currentEmpresaId)?.empresa;
+  const empresaLabel = empresaAtual?.nome_fantasia || empresaAtual?.razao_social || null;
   const prevPathRef = useRef<string | null>(null);
   const firstRenderRef = useRef(true);
   const navigate = useNavigate();
@@ -41,6 +45,22 @@ export function NavigationTracker() {
     sw.startMessages?.();
     return () => sw.removeEventListener('message', onMessage);
   }, [navigate]);
+
+  // Título do documento reflete a rota e a empresa dos números (abas,
+  // histórico, leitores de tela) — com duas abas em empresas diferentes, o
+  // título diz qual é qual (N-200). Rotas com token no path não expõem o
+  // segmento no título.
+  useEffect(() => {
+    const { pathname } = location;
+    if (excludedRoutes.includes(pathname) || isSensitiveRoute(pathname)) {
+      // Rotas excluídas (/auth, /404) ou sensíveis recebem título genérico —
+      // não carregar o contexto da tela anterior (ex.: logout para /auth).
+      document.title = 'Promo Finance';
+      return;
+    }
+    const empresa = empresaLabel ? ` · ${empresaLabel}` : '';
+    document.title = `${getRouteLabel(pathname)}${empresa} — Promo Finance`;
+  }, [location, empresaLabel]);
 
   // Persiste continuamente a posição de scroll da entrada corrente do histórico
   // (memória LRU espelhada em sessionStorage — sobrevive ao reload).
@@ -72,16 +92,6 @@ export function NavigationTracker() {
       resetNavStack();
     } else {
       recordNavEntry({ key, pathname, search }, navigationType);
-    }
-
-    // Título do documento reflete a rota (abas, histórico, leitores de tela).
-    // Rotas com token no path não expõem o segmento no título.
-    if (!untracked) {
-      document.title = `${getRouteLabel(pathname)} — Promo Finance`;
-    } else {
-      // Rotas excluídas (/auth, /404) ou sensíveis recebem título genérico —
-      // não carregar o contexto da tela anterior (ex.: logout para /auth).
-      document.title = 'Promo Finance';
     }
 
     const isFirst = firstRenderRef.current;
