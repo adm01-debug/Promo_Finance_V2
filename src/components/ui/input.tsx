@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Eye, EyeOff, Search, X, Check, AlertCircle, Loader2 } from 'lucide-react';
 
 import { cn } from '@/lib/utils';
+import { pontuacaoSenha } from '@/lib/senha-regras';
 
 export interface InputProps extends React.ComponentProps<'input'> {
   variant?: 'default' | 'filled' | 'underline';
@@ -127,15 +128,7 @@ const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputProps>(
     const [showPassword, setShowPassword] = React.useState(false);
     const [strength, setStrength] = React.useState(0);
 
-    const calculateStrength = (password: string) => {
-      let score = 0;
-      if (password.length >= 8) score++;
-      if (/[A-Z]/.test(password)) score++;
-      if (/[a-z]/.test(password)) score++;
-      if (/[0-9]/.test(password)) score++;
-      if (/[^A-Za-z0-9]/.test(password)) score++;
-      return score;
-    };
+    const calculateStrength = pontuacaoSenha;
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
       if (showStrength) {
