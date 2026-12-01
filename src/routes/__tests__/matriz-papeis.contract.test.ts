@@ -73,4 +73,11 @@ describe('MATRIZ_PAPEIS.md × requiredRoles das rotas (E-030)', () => {
       expect(documento.get(rota)?.papeis).toBe('admin,financeiro');
     }
   });
+
+  it('o documento só omite o aviso "não roda no CI" quando o CI passa E2E_NONADMIN_*', () => {
+    const ci = readFileSync(join(RAIZ, '.github', 'workflows', 'ci.yml'), 'utf8');
+    const doc = readFileSync(DOC, 'utf8');
+    const ciPassaNonAdmin = /E2E_NONADMIN_EMAIL:\s*\$\{\{\s*secrets\.E2E_NONADMIN_EMAIL/.test(ci);
+    expect(doc.includes('Não roda no CI hoje')).toBe(!ciPassaNonAdmin);
+  });
 });
