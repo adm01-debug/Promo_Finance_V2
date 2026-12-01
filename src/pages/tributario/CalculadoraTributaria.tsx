@@ -97,10 +97,10 @@ export default function CalculadoraTributaria() {
   const resultadoAtivo: ResultadoRegime | undefined =
     resultado.cenarios.find((c) => c.regime === regimeSelecionado) ?? resultado.cenarios[0];
 
-  function exportarPDF() {
+  async function exportarPDF() {
     if (!resultadoAtivo) return;
     try {
-      const blob = gerarPdfMemorialCalculo(resultado, resultadoAtivo, {
+      const blob = await gerarPdfMemorialCalculo(resultado, resultadoAtivo, {
         nome: empresaSelecionada?.nome_fantasia ?? empresaSelecionada?.razao_social ?? 'Empresa',
         cnpj: empresaSelecionada?.cnpj ?? undefined,
         periodo: String(new Date().getFullYear()),

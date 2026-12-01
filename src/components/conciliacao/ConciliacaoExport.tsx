@@ -25,8 +25,7 @@ import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import type { ConciliacaoFilterState } from '@/components/conciliacao/ConciliacaoFilters';
 
-import jsPDF from 'jspdf';
-import autoTable from 'jspdf-autotable';
+import { carregarJsPDF } from '@/lib/jspdf-lazy';
 
 interface TransacaoExport {
   id: string;
@@ -243,6 +242,7 @@ export function ConciliacaoExport({ transacoes, stats, filters }: ConciliacaoExp
         URL.revokeObjectURL(url);
         toast.success(`CSV exportado — ${scopeLabel}`);
       } else {
+        const { jsPDF, autoTable } = await carregarJsPDF();
         const doc = new jsPDF();
         doc.setFontSize(18);
         doc.text('Relatório de Conciliação Bancária', 14, 20);

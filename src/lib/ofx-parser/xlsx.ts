@@ -1,11 +1,15 @@
 // Excel (XLSX) bank statement parser
-import * as XLSX from 'xlsx';
 import type { ResultadoImportacao, TransacaoOFX } from './types';
 import { parseData, parseValorMonetario } from './utils';
 
-export function parseExcel(content: ArrayBuffer, fileName: string): ResultadoImportacao {
+export async function parseExcel(
+  content: ArrayBuffer,
+  fileName: string
+): Promise<ResultadoImportacao> {
   const avisos: string[] = [];
   try {
+    // E-072: SheetJS só é baixado quando o extrato é .xlsx/.xls.
+    const XLSX = await import('xlsx');
     const workbook = XLSX.read(content, { type: 'array' });
     const firstSheetName = workbook.SheetNames[0];
     const worksheet = workbook.Sheets[firstSheetName];

@@ -10,9 +10,8 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { toast } from 'sonner';
-import jsPDF from 'jspdf';
-import autoTable from 'jspdf-autotable';
 import { todayISOLocal } from '@/lib/formatters';
+import { carregarJsPDF } from '@/lib/jspdf-lazy';
 
 export interface ViewExportColumn<T> {
   key: string;
@@ -103,9 +102,10 @@ export function ViewExportButton<T>({
     }
   };
 
-  const exportPdf = () => {
+  const exportPdf = async () => {
     setBusy(true);
     try {
+      const { jsPDF, autoTable } = await carregarJsPDF();
       const doc = new jsPDF({ orientation: 'landscape' });
       doc.setFontSize(14);
       doc.text(title, 14, 16);

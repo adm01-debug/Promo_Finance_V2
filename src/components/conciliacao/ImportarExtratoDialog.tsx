@@ -78,7 +78,7 @@ export function ImportarExtratoDialog({
         if (ext === 'xlsx' || ext === 'xls') {
           const buffer = await file.arrayBuffer();
           const { parseExcel } = await import('@/lib/ofx-parser');
-          const result = parseExcel(buffer, file.name);
+          const result = await parseExcel(buffer, file.name);
           setProgress(100);
           setResultado(result);
           if (result.sucesso && result.extrato) {

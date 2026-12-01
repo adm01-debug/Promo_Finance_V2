@@ -148,16 +148,16 @@ export function RazaoDiarioTab({ empresaId, ano }: Props) {
 
   const ctxExport = { empresa: empresaHeader, dataInicio, dataFim };
 
-  const exportar = (formato: 'csv' | 'pdf') => {
+  const exportar = async (formato: 'csv' | 'pdf') => {
     if (modo === 'diario') {
       if (diario.length === 0) return toast.warning('Nada para exportar.');
       if (formato === 'csv') exportDiarioCSV(diario, ctxExport);
-      else exportDiarioPDF(diario, ctxExport);
+      else await exportDiarioPDF(diario, ctxExport);
       toast.success(`Diário exportado (${diario.length} partidas).`);
     } else {
       if (razao.length === 0) return toast.warning('Nada para exportar.');
       if (formato === 'csv') exportRazaoCSV(razao, ctxExport);
-      else exportRazaoPDF(razao, ctxExport);
+      else await exportRazaoPDF(razao, ctxExport);
       toast.success(`Razão exportado (${razao.length} contas).`);
     }
   };
@@ -166,15 +166,15 @@ export function RazaoDiarioTab({ empresaId, ano }: Props) {
    * Livro oficial: mesma base do relatório de tela, porém com termo de
    * abertura/encerramento e numeração sequencial de folhas.
    */
-  const exportarLivroOficial = () => {
+  const exportarLivroOficial = async () => {
     const params: LivroOficialParams = { numeroLivro: ano - 2000 };
     if (modo === 'diario') {
       if (diario.length === 0) return toast.warning('Nada para exportar.');
-      exportLivroDiarioOficialPDF(diario, ctxExport, params);
+      await exportLivroDiarioOficialPDF(diario, ctxExport, params);
       toast.success('Livro Diário oficial gerado com termos de abertura e encerramento.');
     } else {
       if (razao.length === 0) return toast.warning('Nada para exportar.');
-      exportLivroRazaoOficialPDF(razao, ctxExport, params);
+      await exportLivroRazaoOficialPDF(razao, ctxExport, params);
       toast.success('Livro Razão oficial gerado com termos de abertura e encerramento.');
     }
   };

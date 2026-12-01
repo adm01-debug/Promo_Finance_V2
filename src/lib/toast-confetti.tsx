@@ -1,5 +1,5 @@
 import { toast } from 'sonner';
-import confetti from 'canvas-confetti';
+import { confetti } from '@/lib/confetti-lazy';
 import { CheckCircle2, Trophy, Sparkles, PartyPopper, Banknote, TrendingUp } from 'lucide-react';
 import { ReactNode } from 'react';
 

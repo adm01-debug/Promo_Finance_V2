@@ -116,7 +116,6 @@ export default defineConfig(({ mode }) => {
               'date-vendor': ['date-fns'],
               'animation-vendor': ['framer-motion'],
               'form-vendor': ['react-hook-form', 'zod', '@hookform/resolvers'],
-              'pdf-vendor': ['jspdf', 'jspdf-autotable'],
               'confetti-vendor': ['canvas-confetti'],
             };
 

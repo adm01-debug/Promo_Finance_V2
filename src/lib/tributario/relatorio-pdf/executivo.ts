@@ -1,11 +1,12 @@
 // Relatório executivo tributário: capa + comparativo + elisão + timeline.
-import jsPDF from 'jspdf';
-import autoTable from 'jspdf-autotable';
+import type jsPDF from 'jspdf';
+import { carregarJsPDF } from '@/lib/jspdf-lazy';
 import { type OpcoesRelatorio, fmt, pct, NOME_REGIME, formatCnpj } from './shared';
 import { gerarGraficoComparativoBase64, gerarTimelineReformaBase64 } from './charts';
 import { todayISOLocal } from '@/lib/formatters';
 
-export function gerarRelatorioPdfExecutivo(opts: OpcoesRelatorio): jsPDF {
+export async function gerarRelatorioPdfExecutivo(opts: OpcoesRelatorio): Promise<jsPDF> {
+  const { jsPDF, autoTable } = await carregarJsPDF();
   const doc = new jsPDF({ unit: 'mm', format: 'a4' });
   const pageWidth = doc.internal.pageSize.getWidth();
   const pageHeight = doc.internal.pageSize.getHeight();
@@ -283,8 +284,8 @@ export function gerarRelatorioPdfExecutivo(opts: OpcoesRelatorio): jsPDF {
   return doc;
 }
 
-export function baixarRelatorioPdf(opts: OpcoesRelatorio) {
-  const doc = gerarRelatorioPdfExecutivo(opts);
+export async function baixarRelatorioPdf(opts: OpcoesRelatorio) {
+  const doc = await gerarRelatorioPdfExecutivo(opts);
   const slug = opts.empresaNome
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')

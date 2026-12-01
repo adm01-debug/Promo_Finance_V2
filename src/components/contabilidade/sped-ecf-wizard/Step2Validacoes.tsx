@@ -97,9 +97,9 @@ export function Step2Validacoes({
         <Button
           size="sm"
           variant="outline"
-          onClick={() => {
+          onClick={async () => {
             try {
-              const name = exportChecklistEcfPdf({
+              const name = await exportChecklistEcfPdf({
                 data,
                 cfcCriticos,
                 preValidacaoOk: preValidacao.podeGerar,
