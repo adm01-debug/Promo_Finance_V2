@@ -94,7 +94,7 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 | 076 | bling-proxy: refresh que falha para de devolver credencial expirada e… | 1 | não | aberta | — | — | — |
 | 077 | bitrix24-sync: refresh que falha marca a integração e avisa, em vez de… | 1 | não | aberta | — | — | — |
 | 078 | Migration: índice UNIQUE (empresa_id, idempotency_key) em… | 1 | sim | aberta | — | — | — |
-| 079 | asaas-proxy: reservar a chave de idempotência no banco ANTES de mandar… | 1 | não | aberta | — | — | — |
+| 079 | asaas-proxy: reservar a chave de idempotência no banco ANTES de mandar… | 1 | não | em PR | `claude/fix-reserva-idempotencia-pix-261201-1420` / PR a seguir | — | 9 testes Deno verdes (3 novos) e `deno check` limpo; ver bloco `079` |
 | 080 | Religar required_status_checks.strict=true no branch protection da main… | 1 | sim | aberta | — | — | — |
 | 081 | Criar o secret SETTINGS_GUARD_TOKEN (PAT fine-grained,… | 1 | sim | aberta | — | — | — |
 | 082 | Settings Guard deve falhar (vermelho) quando o ponto cego ocorrer com… | 1 | sim | aberta | — | — | — |
@@ -356,6 +356,32 @@ Os 16 achados refutados pela verificação adversarial não entram nesta tabela:
 | `ACH-TST-03` | Média | Integracao Asaas (Pix, estorno, antecipacao, cobranca) nao tem um unico teste | 090–092 | não |
 | `ACH-TST-04` | Baixa | docs/TESTING.md descreve comandos, diretorio, arquivos e meta de cobertura que nao existem | — | — |
 | `ACH-TST-05` | Baixa | AGENTS.md declara meta de 2689 testes; a contagem real do repo e 2784 em 289 arquivos | 221 | não |
+
+### 079 · asaas-proxy reserva a chave antes de chamar o Asaas
+
+A ordem no `case 'transferir_pix'` passou de **consultar → chamar o provedor → registrar** para **reservar → chamar o provedor → atualizar a mesma linha**. A reserva é um `upsert` com `onConflict: 'empresa_id,idempotency_key'` e `ignoreDuplicates: true`: quem perde a disputa recebe zero linhas, releia a linha existente e a devolve **sem** chamar o Asaas.
+
+`supabase/functions/asaas-proxy/index.ts:739-789` (reserva e desvio do perdedor) e `:803-817` (recusa do provedor marca `status='FAILED'` e grava o motivo em `metadata`, sem apagar a linha).
+
+Testes executados nesta máquina (Deno 2.9.8, mesmos flags do job `Unit tests (offline, deterministic)` de `.github/workflows/deno-tests.yml:124`):
+
+```
+$ DENO_TESTING=1 SUPABASE_URL=http://localhost:54321 SUPABASE_SERVICE_ROLE_KEY=test-service-role-key \
+  SUPABASE_ANON_KEY=test-anon-key deno test --no-config --allow-env --allow-read \
+  --allow-net=0.0.0.0:8000,127.0.0.1,localhost supabase/functions/asaas-proxy/
+
+Asaas Proxy: PIX reserva a chave antes de chamar o Asaas e transfere uma única vez ... ok (2ms)
+Asaas Proxy: PIX com reserva perdida devolve a linha existente e NÃO chama o Asaas ... ok (1ms)
+Asaas Proxy: PIX recusado pelo Asaas mantém a reserva marcada como falha ... ok (4ms)
+
+ok | 9 passed | 0 failed (187ms)
+```
+
+Antes da mudança o mesmo comando dava `6 passed`. `deno check --no-config supabase/functions/asaas-proxy/index.ts` → limpo.
+
+**Não executado**: a prova de concorrência contra o sandbox do Asaas (duas chamadas simultâneas com a mesma chave) — exige credencial de sandbox e mover dinheiro de verdade, que esta sessão não faz. O comportamento está coberto pelos três testes acima e pelo índice único da etapa 078, medido em produção.
+
+**Herdado do `main`, não introduzido aqui**: `deno lint` acusa 2 `no-empty` em `supabase/functions/asaas-proxy/index.ts:479` e `:487` — presentes antes desta mudança (conferido com `git stash`) e fora do escopo do arquivo no gate de lint do CI.
 
 ## Desvios
 
