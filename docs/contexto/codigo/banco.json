@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1108,
+ "migrations": 1109,
  "seeds": [],
  "avisos": [
   "204 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -9776,8 +9776,8 @@
     },
     {
      "nome": "idx_asaas_transfers_idempotency",
-     "colunas": "idempotency_key",
-     "unico": false
+     "colunas": "empresa_id, idempotency_key",
+     "unico": true
     }
    ],
    "fks": [

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e3b68b5bb2` · branch `main` · 2026-12-01 16:23 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6b5065d044` · branch `main` · 2026-12-01 17:37 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6018,6 +6018,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `notify_push` | `supabase/migrations/20261117223000_converge_saved_filter_subscriptions.sql` |
 | `asaas` | `supabase/migrations/20261118002000_rate_limit_check_atomico.sql` |
 | `asaas` | `supabase/migrations/20261130034500_remove_policies_asaas_config_sem_role.sql` |
+| `asaas` | `supabase/migrations/20261201131000_unique_idempotency_asaas_transfers.sql` |
 
 ## N. Regras citadas em comentários do código
 
