@@ -85571,6 +85571,21 @@
       },
       {
         "columns": [
+          "empresa_id",
+          "idempotency_key"
+        ],
+        "definition": "CREATE UNIQUE INDEX idx_asaas_transfers_idempotency ON public.asaas_transfers USING btree (empresa_id, idempotency_key) NULLS NOT DISTINCT",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_asaas_transfers_idempotency",
+        "predicate": null,
+        "schema": "public",
+        "table": "asaas_transfers"
+      },
+      {
+        "columns": [
           "user_id"
         ],
         "definition": "CREATE INDEX idx_asaas_transfers_user_id ON public.asaas_transfers USING btree (user_id)",
@@ -102267,6 +102282,12 @@
         "name": "fk_transacoes_bancarias_conta",
         "statements": null,
         "version": "20261201090000"
+      },
+      {
+        "name": "unique_idempotency_asaas_transfers",
+        "statements": 2,
+        "statements_sha": "134afce191539fda",
+        "version": "20261201131000"
       }
     ],
     "policies": [

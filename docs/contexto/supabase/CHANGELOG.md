@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-01 14:23 UTC
+
+- **indexes** adicionado (1): `public.idx_asaas_transfers_idempotency`
+- **migrations** adicionado (1): `20261201131000_unique_idempotency_asaas_transfers`
+
 ## 2026-12-01 09:25 UTC
 
 - **constraints** adicionado (1): `public.transacoes_bancarias.transacoes_bancarias_conta_bancaria_id_fkey`

@@ -1113,3 +1113,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261130150000 | [fecha_autoaprovacao_solicitacoes_aprovacao](migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql) | 1 |
 | 20261130160000 | [segregacao_aprovacao_pedidos_compra](migrations/20261130160000_segregacao_aprovacao_pedidos_compra.sql) | 1 |
 | 20261201090000 | [fk_transacoes_bancarias_conta](migrations/20261201090000_fk_transacoes_bancarias_conta.sql) | 0 |
+| 20261201131000 | [unique_idempotency_asaas_transfers](migrations/20261201131000_unique_idempotency_asaas_transfers.sql) | 2 |

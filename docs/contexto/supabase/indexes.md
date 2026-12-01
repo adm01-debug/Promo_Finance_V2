@@ -94,6 +94,7 @@ Uso e tamanho em `stats.md`.
 | public.asaas_transfers | asaas_transfers_asaas_id_key | btree | asaas_id | sim | sim |  |
 | public.asaas_transfers | asaas_transfers_pkey | btree | id | sim | sim |  |
 | public.asaas_transfers | idx_asaas_transfers_empresa_id | btree | empresa_id | não | sim |  |
+| public.asaas_transfers | idx_asaas_transfers_idempotency | btree | empresa_id, idempotency_key | sim | sim |  |
 | public.asaas_transfers | idx_asaas_transfers_user_id | btree | user_id | não | sim |  |
 | public.audit_logs | audit_logs_pkey | btree | id, created_at | sim | sim |  |
 | public.audit_logs | idx_audit_logs_created_at | btree | created_at | não | sim |  |
