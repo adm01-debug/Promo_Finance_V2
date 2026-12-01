@@ -36,6 +36,7 @@ export interface SolicitacaoAprovacao {
     fornecedor_nome: string;
     data_vencimento: string;
     status: string;
+    empresa_id?: string | null;
   };
   solicitante?: {
     full_name: string | null;
@@ -428,7 +429,7 @@ export const useSolicitacoesPendentes = () => {
         .select(
           `
           *,
-          conta_pagar:contas_pagar(id, descricao, valor, fornecedor_nome, data_vencimento, status)
+          conta_pagar:contas_pagar(id, descricao, valor, fornecedor_nome, data_vencimento, status, empresa_id)
         `
         )
         .eq('status', 'pendente')
