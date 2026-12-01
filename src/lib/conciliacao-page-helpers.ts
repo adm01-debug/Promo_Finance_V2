@@ -113,15 +113,26 @@ export async function carregarTransacoesBanco(
   empresaId: string | null | undefined
 ): Promise<TransacaoImportada[] | null> {
   try {
-    // `transacoes_bancarias` não tem empresa_id: o recorte vem da conta
-    // bancária (embed `!inner` + filtro), então uma conta de outra empresa não
-    // lista nada (E-052). Sem empresa, `exigirEmpresa` lança e cai no catch.
+    // `transacoes_bancarias` não tem empresa_id nem FK para contas_bancarias
+    // (um embed `!inner` falharia no PostgREST): o recorte confere antes que a
+    // conta é da empresa ativa, então conta de outra empresa não lista nada
+    // (E-052). Sem empresa, `exigirEmpresa` lança e cai no catch.
     const empresa = exigirEmpresa(empresaId);
+    const { data: conta, error: contaError } = await supabase
+      .from('contas_bancarias')
+      .select('id')
+      .eq('id', contaId)
+      .eq('empresa_id', empresa)
+      .maybeSingle();
+    if (contaError) {
+      toast.error('Erro ao carregar transações');
+      return null;
+    }
+    if (!conta) return [];
     const { data, error } = await supabase
       .from('transacoes_bancarias')
-      .select('*, contas_bancarias!inner(empresa_id)')
+      .select('*')
       .eq('conta_bancaria_id', contaId)
-      .eq('contas_bancarias.empresa_id', empresa)
       .limit(500)
       .order('data', { ascending: false });
 

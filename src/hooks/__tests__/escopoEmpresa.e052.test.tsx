@@ -140,7 +140,8 @@ describe('E-052 — conciliação', () => {
     expect(from).not.toHaveBeenCalled();
 
     await carregarTransacoesBanco('conta-1', 'e1');
-    expect(filtros).toContainEqual(['transacoes_bancarias', 'contas_bancarias.empresa_id', 'e1']);
+    // A conta é conferida na empresa antes de listar (sem embed: não há FK usável no PostgREST).
+    expect(filtros).toContainEqual(['contas_bancarias', 'empresa_id', 'e1']);
   });
 });
 

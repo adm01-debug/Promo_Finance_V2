@@ -137,10 +137,17 @@ describe('ROUTE_META × título da página (N-082)', () => {
   function titulosDaPagina(arquivo: string): string[] {
     const fonte = readFileSync(join(process.cwd(), arquivo), 'utf8');
     const doHeader = [...fonte.matchAll(/<PageHeader[^>]*?\btitle="([^"]+)"/g)].map((m) => m[1]);
+    // Remove tags até estabilizar (tags aninhadas/quebradas não sobram no texto).
+    const semTags = (texto: string) => {
+      let atual = texto;
+      for (let antes = ''; antes !== atual; ) {
+        antes = atual;
+        atual = atual.replace(/<[^>]*>/g, '');
+      }
+      return atual;
+    };
     const dosH1 = [...fonte.matchAll(/<h1[^>]*>([\s\S]*?)<\/h1>/g)].map((m) =>
-      m[1]
-        .replace(/\{' '\}/g, ' ')
-        .replace(/<[^>]*>/g, '')
+      semTags(m[1].replace(/\{' '\}/g, ' '))
         .replace(/\s+/g, ' ')
         .trim()
     );

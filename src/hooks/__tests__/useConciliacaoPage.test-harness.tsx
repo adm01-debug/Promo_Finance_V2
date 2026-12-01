@@ -118,6 +118,15 @@ vi.mock('@/integrations/supabase/client', () => {
       single: vi.fn(() =>
         Promise.resolve(mocks.supabase.singleResp[table] ?? { data: null, error: null })
       ),
+      // Conferência da conta na empresa (E-052): por padrão a conta é da empresa.
+      maybeSingle: vi.fn(() =>
+        Promise.resolve(
+          mocks.supabase.singleResp[table] ??
+            (table === 'contas_bancarias'
+              ? { data: { id: 'conta-1' }, error: null }
+              : { data: null, error: null })
+        )
+      ),
       insert: vi.fn((payload: any) => {
         (mocks.supabase.inserts[table] ??= []).push(payload);
         const response = mocks.supabase.insertResp[table];

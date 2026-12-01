@@ -86,7 +86,9 @@ export const MainLayout = ({ children }: MainLayoutProps) => {
         transition={{ duration: prefersReduced ? 0 : 0.5, ease: [0.25, 0.1, 0.25, 1] }}
         className={cn(
           'min-h-screen w-full transition-all duration-500 motion-reduce:transition-none',
-          isMobile ? 'pt-[calc(4rem+env(safe-area-inset-top))] pb-24' : 'pt-20'
+          // Folga inferior >= área do botão flutuante do Copilot (bottom + h-14),
+          // para a última linha/ação da página poder rolar para fora dele.
+          isMobile ? 'pt-[calc(4rem+env(safe-area-inset-top))] pb-40' : 'pt-20 pb-36'
         )}
         style={{
           width: isMobile ? '100%' : `calc(100% - ${sidebarCollapsed ? 80 : 280}px)`,
