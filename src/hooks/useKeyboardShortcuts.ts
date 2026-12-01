@@ -212,6 +212,19 @@ export const useKeyboardShortcuts = () => {
         return;
       }
 
+      // "/" foca o filtro local da tela ([data-filtro-local]). Shift é
+      // ignorado porque em alguns layouts "/" exige Shift. Sem filtro na tela
+      // a tecla segue livre (ex.: busca rápida do navegador).
+      if (event.key === '/' && !event.ctrlKey && !event.altKey && !event.metaKey) {
+        const filtro = document.querySelector<HTMLInputElement>('[data-filtro-local]');
+        if (filtro) {
+          event.preventDefault();
+          filtro.focus();
+          filtro.select();
+        }
+        return;
+      }
+
       for (const shortcut of shortcuts) {
         const keyMatch = event.key.toLowerCase() === shortcut.key.toLowerCase();
         const ctrlMatch = shortcut.ctrl ? event.ctrlKey : !event.ctrlKey;
@@ -269,6 +282,7 @@ export const getShortcutsList = () => [
     category: 'Geral',
     shortcuts: [
       { keys: ['Ctrl', 'K'], description: 'Abrir paleta de comandos' },
+      { keys: ['/'], description: 'Filtrar nesta tela' },
       { keys: ['Esc'], description: 'Fechar modal/dropdown' },
       { keys: ['Alt', '?'], description: 'Lista de atalhos' },
     ],
