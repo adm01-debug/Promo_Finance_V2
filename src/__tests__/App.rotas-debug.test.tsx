@@ -22,7 +22,7 @@ vi.mock('@/components/layout/KeyboardShortcutsProvider', () => ({
 vi.mock('@/components/providers/DataPrefetcher', () => ({ DataPrefetcher: passa }));
 vi.mock('@/components/providers/NavigationTracker', () => ({ NavigationTracker: nada }));
 vi.mock('@/components/error/ErrorBoundary', () => ({ ErrorBoundary: passa }));
-vi.mock('@/components/ui/loading-skeleton', () => ({ PageLoading: nada }));
+vi.mock('@/components/layout/RouteFallback', () => ({ RouteFallback: nada }));
 vi.mock('@/components/command-palette/CommandPalette', () => ({ CommandPalette: nada }));
 vi.mock('@/hooks/use-mobile', () => ({ useIsMobile: () => false }));
 vi.mock('@/components/common/StartupDiagnostic', () => ({ StartupDiagnostic: passa }));
