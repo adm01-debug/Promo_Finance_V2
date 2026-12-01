@@ -53,7 +53,7 @@ Deno.test('Asaas Webhook: v1 inválido retorna 422 com header de versão', async
   });
   expectProblem(r, { status: 422, code: 'VALIDATION_ERROR', fieldPaths: ['event'] });
   assertEquals(r.headers.get('x-contract-version'), 'v1');
-  assertEquals(r.headers.get('deprecation'), 'true');
+  assertEquals(r.headers.get('deprecation'), '@1795564800');
 });
 
 Deno.test('Asaas Webhook: v2 JSON malformado retorna 422', async () => {
