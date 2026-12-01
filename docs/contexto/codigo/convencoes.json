@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: leitura e escrita de clientes exigem empresa acessível (etapa 004) (#659)",
    "fix: cliente não pode mais ser criado sem empresa (etapa 003) (#660)",
    "fix: notificação de alerta passa a deixar rastro — hoje nenhuma deixava (DDL em produção) (#658)",
    "fix: alerta administrativo volta a ter destinatário (0 → 2) — filtro de perfil era a coluna errada (#657)",
-   "fix: asaas-proxy reserva a chave de idempotência antes de mandar o PIX ao provedor (#656)",
-   "fix: índice UNIQUE (empresa_id, idempotency_key) em asaas_transfers — banco passa a recusar PIX duplicado (#655)"
+   "fix: asaas-proxy reserva a chave de idempotência antes de mandar o PIX ao provedor (#656)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

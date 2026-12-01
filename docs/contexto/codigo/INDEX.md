@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `00f1d690ed52105d74721da4310d39395454ba0d` (2026-12-01T18:29:48Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `79c7ef29daeb13cf09de71e318596f83a5db4c4d` (2026-12-01T18:41:29Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2549), SQL (1185), Markdown (235), JSON (96), JavaScript (77), Python (46), Shell (29), YAML (26)
+- linguagens: TypeScript (2549), SQL (1186), Markdown (235), JSON (96), JavaScript (77), Python (46), Shell (29), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4295 |
+| arquivos_total | 4296 |
 | arquivos_codigo | 2670 |
 | linhas_codigo | 478038 |
 | rotas | 131 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 281 |
 | edge_functions | 114 |
 | tabelas | 321 |
-| migrations | 1111 |
+| migrations | 1112 |
 | cron_jobs | 30 |
 | testes | 603 |
 | workflows | 20 |
@@ -477,8 +477,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. Neste repo NÃO execute `graphify update .` (proibido por AGENTS.md, seção Graphify). O fluxo autorizado é o piloto: `npm run graphify:pilot`, ou `npm run graphify:analyze -- --profile NOME` (revise antes com `npm run graphify:inventory -- --profile NOME`). Resultados privados em graphify-out/piloto-*/; consulte apenas grafo cuja evidencia.json tenha piloto validado e hashes compatíveis com os arquivos atuais.
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- package.json (21)
-- bun.lock (20)
+- package.json (20)
+- bun.lock (19)
 - scripts/integrity/baseline/schema-counts.json (18)
 - scripts/integrity/baseline/expected-policies.json (14)
 - src/integrations/supabase/types.ts (10)
@@ -487,8 +487,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/receitafederal/PLANO_CONFORMIDADE_RT_RECEITAFEDERAL_100_ETAPAS.md (9)
 - supabase/functions/asaas-webhook/index.ts (9)
 - supabase/functions/n8n-callback/index.ts (9)
+- docs/qa/05-PROGRESSO.md (8)
 - supabase/config.toml (8)
-- docs/qa/05-PROGRESSO.md (7)
 - src/App.tsx (7)
 - src/hooks/useImportacaoXMLNFe.ts (7)
 - supabase/functions/asaas-proxy/index.ts (7)
@@ -652,6 +652,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-01 `79c7ef2` fix: leitura e escrita de clientes exigem empresa acessível (etapa 004) (#659)
 - 2026-12-01 `00f1d69` fix: cliente não pode mais ser criado sem empresa (etapa 003) (#660)
 - 2026-12-01 `27e9dfb` fix: notificação de alerta passa a deixar rastro — hoje nenhuma deixava (DDL em produção) (#658)
 - 2026-12-01 `b91297f` fix: alerta administrativo volta a ter destinatário (0 → 2) — filtro de perfil era a coluna errada (#657)
@@ -666,7 +667,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-01 `7f150d6` fix: 405 dos webhooks Bitrix24/WhatsApp sem Content-Type duplicado
 - 2026-12-01 `7b247f2` fix: integração P1 Edge — snapshot do grafo de arquitetura conta o import novo do E-159
 - 2026-12-01 `753590a` fix: integração P1 Edge — webhooks/versão (E-168..E-175) sobre contratos e envelope canônico
-- 2026-12-01 `26ddf88` fix: E-168 documenta que o anti-replay só fecha com WEBHOOK_AUTH_LEGADO=off
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

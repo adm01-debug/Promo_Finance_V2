@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "00f1d690ed52105d74721da4310d39395454ba0d",
+  "commit": "79c7ef29daeb13cf09de71e318596f83a5db4c4d",
   "branch": "main",
-  "data_commit": "2026-12-01T18:29:48Z",
+  "data_commit": "2026-12-01T18:41:29Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "79c7ef2",
+    "data": "2026-12-01",
+    "assunto": "fix: leitura e escrita de clientes exigem empresa acessível (etapa 004) (#659)"
+   },
    {
     "sha": "00f1d69",
     "data": "2026-12-01",
@@ -126,14 +131,9 @@
     "sha": "402689e",
     "data": "2026-12-01",
     "assunto": "fix: integração P1 Edge — contratos (E-160..E-167) no envelope canônico (E-157/E-158)"
-   },
-   {
-    "sha": "b6a2d09",
-    "data": "2026-12-01",
-    "assunto": "fix: catraca de z.object inline pega schema quebrado em linhas (E-162)"
    }
   ],
-  "arquivos_mudados_7d": 767,
+  "arquivos_mudados_7d": 768,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "package.json",
-    "mudancas": 21
+    "mudancas": 20
    },
    {
     "arquivo": "bun.lock",
-    "mudancas": 20
+    "mudancas": 19
    },
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
@@ -238,12 +238,12 @@
     "mudancas": 9
    },
    {
-    "arquivo": "supabase/config.toml",
+    "arquivo": "docs/qa/05-PROGRESSO.md",
     "mudancas": 8
    },
    {
-    "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 7
+    "arquivo": "supabase/config.toml",
+    "mudancas": 8
    },
    {
     "arquivo": "src/App.tsx",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4295,
+  "arquivos_total": 4296,
   "arquivos_codigo": 2670,
   "linhas_codigo": 478038,
   "rotas": 131,
@@ -326,7 +326,7 @@
   "hooks": 281,
   "edge_functions": 114,
   "tabelas": 321,
-  "migrations": 1111,
+  "migrations": 1112,
   "cron_jobs": 30,
   "testes": 603,
   "workflows": 20,

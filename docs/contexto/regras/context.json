@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "00f1d690ed52105d74721da4310d39395454ba0d",
+  "sha": "79c7ef29daeb13cf09de71e318596f83a5db4c4d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-01 18:30 UTC",
-  "files_total": 4334,
-  "code_files": 3856,
-  "code_lines": 553665
+  "generated_at": "2026-12-01 18:42 UTC",
+  "files_total": 4335,
+  "code_files": 3857,
+  "code_lines": 553701
  },
  "version": "1.3.2",
- "facts_hash": "a2ac982a028cc79e",
+ "facts_hash": "81c3d8feb3e67986",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -341,7 +341,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 1396,
-   ".sql": 1185,
+   ".sql": 1186,
    ".tsx": 1153,
    ".mjs": 68,
    ".py": 46,
@@ -37872,6 +37872,36 @@
     "using": "",
     "check": "((SELECT auth.uid()) = user_id) AND public.empresa_acessivel(empresa_id)",
     "src": "supabase/migrations/20261201150000_clientes_insert_exige_empresa.sql"
+   },
+   {
+    "name": "clientes_tenant_select",
+    "table": "clientes",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.empresa_acessivel(empresa_id)",
+    "check": "",
+    "src": "supabase/migrations/20261201151000_clientes_tenant_predicado_unico.sql"
+   },
+   {
+    "name": "clientes_tenant_update",
+    "table": "clientes",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.empresa_acessivel(empresa_id)",
+    "check": "public.empresa_acessivel(empresa_id)",
+    "src": "supabase/migrations/20261201151000_clientes_tenant_predicado_unico.sql"
+   },
+   {
+    "name": "clientes_tenant_delete",
+    "table": "clientes",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.empresa_acessivel(empresa_id)",
+    "check": "",
+    "src": "supabase/migrations/20261201151000_clientes_tenant_predicado_unico.sql"
    }
   ],
   "triggers": [
@@ -52238,6 +52268,7 @@
    "supabase/migrations/20261201131000_unique_idempotency_asaas_transfers.sql",
    "supabase/migrations/20261201144000_performance_alerts_trilha_de_entrega.sql",
    "supabase/migrations/20261201150000_clientes_insert_exige_empresa.sql",
+   "supabase/migrations/20261201151000_clientes_tenant_predicado_unico.sql",
    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
    "supabase/tests/sql/catalogos_tributarios.test.sql",
    "supabase/tests/sql/infra.test.sql",
@@ -73238,8 +73269,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1111,
-   "lines": 86052,
+   "files": 1112,
+   "lines": 86088,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -153478,6 +153509,36 @@
     "using": "",
     "check": "((SELECT auth.uid()) = user_id) AND public.empresa_acessivel(empresa_id)",
     "src": "supabase/migrations/20261201150000_clientes_insert_exige_empresa.sql"
+   },
+   {
+    "name": "clientes_tenant_select",
+    "table": "clientes",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.empresa_acessivel(empresa_id)",
+    "check": "",
+    "src": "supabase/migrations/20261201151000_clientes_tenant_predicado_unico.sql"
+   },
+   {
+    "name": "clientes_tenant_update",
+    "table": "clientes",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.empresa_acessivel(empresa_id)",
+    "check": "public.empresa_acessivel(empresa_id)",
+    "src": "supabase/migrations/20261201151000_clientes_tenant_predicado_unico.sql"
+   },
+   {
+    "name": "clientes_tenant_delete",
+    "table": "clientes",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.empresa_acessivel(empresa_id)",
+    "check": "",
+    "src": "supabase/migrations/20261201151000_clientes_tenant_predicado_unico.sql"
    }
   ],
   "db_triggers": [
@@ -167039,7 +167100,8 @@
      "public: auth.uid() = user_id",
      "authenticated: ((empresa_id IS NOT NULL) AND (empresa_id IN ( SELECT user_empresas.empresa_id FROM user_empresas WHERE ((user_empresas.user_ …",
      "authenticated: ((SELECT auth.uid()) = user_id)",
-     "authenticated: public.has_any_role(auth.uid(), ARRAY['admin', 'financeiro', 'operacional']::app_role[]) AND empresa_membro_ativo(empresa_id)"
+     "authenticated: public.has_any_role(auth.uid(), ARRAY['admin', 'financeiro', 'operacional']::app_role[]) AND empresa_membro_ativo(empresa_id)",
+     "authenticated: public.empresa_acessivel(empresa_id)"
     ],
     "INSERT": [
      "public: auth.uid() = user_id",
@@ -167051,12 +167113,14 @@
      "public: auth.uid() = user_id",
      "authenticated: public.empresa_membro_ativo(empresa_id)",
      "authenticated: (( SELECT (SELECT auth.uid()) AS uid) = user_id)",
-     "authenticated: public.has_any_role(auth.uid(), ARRAY['admin', 'financeiro', 'operacional']::app_role[]) AND empresa_membro_ativo(empresa_id)"
+     "authenticated: public.has_any_role(auth.uid(), ARRAY['admin', 'financeiro', 'operacional']::app_role[]) AND empresa_membro_ativo(empresa_id)",
+     "authenticated: public.empresa_acessivel(empresa_id)"
     ],
     "DELETE": [
      "public: auth.uid() = user_id",
      "authenticated: ((SELECT auth.uid()) = user_id)",
-     "authenticated: public.has_any_role(auth.uid(), ARRAY['admin', 'financeiro', 'operacional']::app_role[]) AND empresa_membro_ativo(empresa_id)"
+     "authenticated: public.has_any_role(auth.uid(), ARRAY['admin', 'financeiro', 'operacional']::app_role[]) AND empresa_membro_ativo(empresa_id)",
+     "authenticated: public.empresa_acessivel(empresa_id)"
     ]
    },
    "cnaes": {
@@ -261497,6 +261561,10 @@
    "path": "supabase/migrations/20261201150000_clientes_insert_exige_empresa.sql",
    "lines": 49
   },
+  "supabase/migrations/20261201151000_clientes_tenant_predicado_unico.sql": {
+   "path": "supabase/migrations/20261201151000_clientes_tenant_predicado_unico.sql",
+   "lines": 36
+  },
   "supabase/tests/test_harness.js": {
    "path": "supabase/tests/test_harness.js",
    "lines": 454,
@@ -261628,10 +261696,20 @@
   }
  },
  "git": {
-  "sha": "00f1d690ed52105d74721da4310d39395454ba0d",
+  "sha": "79c7ef29daeb13cf09de71e318596f83a5db4c4d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "79c7ef2",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "fix: leitura e escrita de clientes exigem empresa acessível (etapa 004) (#659)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/migrations/20261201151000_clientes_tenant_predicado_unico.sql"
+    ]
+   },
    {
     "sha": "00f1d69",
     "date": "2026-12-01",
@@ -262010,29 +262088,15 @@
      "supabase/functions/whatsapp-webhook/__contracts__/valid/status_delivered.json",
      "supabase/functions/whatsapp-webhook/__contracts__/valid/status_read.json"
     ]
-   },
-   {
-    "sha": "5ca7980",
-    "date": "2026-12-01",
-    "author": "Claude",
-    "subject": "feat: registro de contratos das 114 Edge Functions (E-163)",
-    "files": [
-     "supabase/functions/_shared/testing/contracts.registry.ts",
-     "supabase/functions/_shared/testing/contracts.registry_test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    6
+    7
    ],
    [
     "supabase/functions/bitrix24-webhook/index.ts",
-    4
-   ],
-   [
-    "supabase/functions/_shared/testing/contracts.registry.ts",
     4
    ],
    [
@@ -262045,6 +262109,10 @@
    ],
    [
     "supabase/functions/_shared/contract_matrix_test.ts",
+    3
+   ],
+   [
+    "supabase/functions/_shared/testing/contracts.registry.ts",
     3
    ],
    [
@@ -262088,6 +262156,10 @@
     2
    ],
    [
+    "supabase/migrations/20261201151000_clientes_tenant_predicado_unico.sql",
+    1
+   ],
+   [
     "supabase/migrations/20261201150000_clientes_insert_exige_empresa.sql",
     1
    ],
@@ -262097,10 +262169,6 @@
    ],
    [
     "supabase/functions/notify-performance-alert/index.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261201144000_performance_alerts_trilha_de_entrega.sql",
     1
    ]
   ]
