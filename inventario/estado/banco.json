@@ -8,7 +8,7 @@
     },
     {
       "detalhe": [
-        "252338 linhas com mais de 7 dias"
+        "252355 linhas com mais de 7 dias"
       ],
       "tipo": "historico_cron_sem_limpeza"
     },
@@ -30,10 +30,10 @@
       "max_worker_processes": "6"
     },
     "historico": {
-      "bytes": 151568384,
-      "linhas": 265413,
+      "bytes": 151584768,
+      "linhas": 265432,
       "mais_antigo": "2026-08-23T12:00:00Z",
-      "mais_de_7_dias": 252338
+      "mais_de_7_dias": 252355
     },
     "horas_paradas_7d": [],
     "jobs": [
@@ -267,7 +267,7 @@
         ],
         "duracao_max_s_7d": 0,
         "execucoes_24h": 24,
-        "execucoes_7d": 44,
+        "execucoes_7d": 45,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "enviar-relatorios-tributarios",
@@ -377,9 +377,9 @@
         "chama": [
           "public.maintain_monthly_partitions"
         ],
-        "duracao_max_s_7d": null,
-        "execucoes_24h": 0,
-        "execucoes_7d": 0,
+        "duracao_max_s_7d": 0,
+        "execucoes_24h": 1,
+        "execucoes_7d": 1,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "maintain-monthly-partitions",
@@ -1497,7 +1497,7 @@
   ],
   "fonte": "scripts/inventario/banco.sql + GET /functions + .from() em src/ e supabase/functions/ (scripts/inventario/gerar-banco.mjs)",
   "format_version": 1,
-  "medido_em": "2026-11-30T23:57:59Z",
+  "medido_em": "2026-12-01T00:08:56Z",
   "origem": {
     "tabelas_em_comum_com_types_ts": 271,
     "tabelas_em_types_ts": 271
@@ -1513,7 +1513,7 @@
     "postgres": "17.6",
     "tabelas_public": 273,
     "tabelas_sem_rls": 0,
-    "tamanho_bytes": 457010323,
+    "tamanho_bytes": 457223315,
     "triggers_public": 192,
     "views_public": 18
   },
@@ -2061,7 +2061,7 @@
     {
       "bytes": 917504,
       "citada_no_banco": false,
-      "linhas": 3879,
+      "linhas": 3889,
       "linhas_exatas": true,
       "nome": "auth_logs",
       "policies": 3,
@@ -2721,7 +2721,7 @@
     {
       "bytes": 1073152,
       "citada_no_banco": true,
-      "linhas": 1897,
+      "linhas": 1898,
       "linhas_exatas": true,
       "nome": "cron_job_logs",
       "policies": 1,
@@ -2824,7 +2824,7 @@
       }
     },
     {
-      "bytes": 97320960,
+      "bytes": 97370112,
       "citada_no_banco": true,
       "linhas": 291941,
       "linhas_exatas": false,
@@ -3456,7 +3456,7 @@
     {
       "bytes": 39182336,
       "citada_no_banco": false,
-      "linhas": 30378,
+      "linhas": 30397,
       "linhas_exatas": true,
       "nome": "frontend_performance_logs",
       "policies": 2,
@@ -3771,7 +3771,7 @@
     {
       "bytes": 4636672,
       "citada_no_banco": true,
-      "linhas": 3424,
+      "linhas": 3427,
       "linhas_exatas": true,
       "nome": "login_attempts",
       "policies": 4,
@@ -4236,7 +4236,7 @@
     {
       "bytes": 4866048,
       "citada_no_banco": true,
-      "linhas": 5306,
+      "linhas": 5310,
       "linhas_exatas": true,
       "nome": "performance_alerts",
       "policies": 1,
@@ -4491,7 +4491,7 @@
     {
       "bytes": 13230080,
       "citada_no_banco": true,
-      "linhas": 6906,
+      "linhas": 6918,
       "linhas_exatas": true,
       "nome": "query_telemetry",
       "policies": 3,
@@ -4504,9 +4504,9 @@
       }
     },
     {
-      "bytes": 1302528,
+      "bytes": 1310720,
       "citada_no_banco": true,
-      "linhas": 3881,
+      "linhas": 3891,
       "linhas_exatas": true,
       "nome": "rate_limit_logs",
       "policies": 2,
@@ -5031,7 +5031,7 @@
     {
       "bytes": 15818752,
       "citada_no_banco": true,
-      "linhas": 7872,
+      "linhas": 7876,
       "linhas_exatas": true,
       "nome": "slow_query_alerts",
       "policies": 1,
