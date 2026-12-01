@@ -6,6 +6,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { format, differenceInDays, parseISO } from 'date-fns';
+import { idsDoEscopo, type EscopoEmpresas } from '@/lib/escopoEmpresa';
 
 export type TipoAlerta =
   | 'vencimento_apuracao'
@@ -68,9 +69,14 @@ export const ALERTA_CONFIG: Record<
   saldo_negativo: { icone: 'TrendingDown', cor: 'red', label: 'Saldo Negativo' },
 };
 
-export function useAlertasTributarios(empresaId?: string) {
+/**
+ * `empresaId`: uma empresa, ou a lista de empresas da visão "Todas"
+ * (DashboardReformaTributaria). Sem empresa, nenhuma requisição (E-051).
+ */
+export function useAlertasTributarios(empresaId?: EscopoEmpresas) {
   const queryClient = useQueryClient();
   const [alertasRealtime, setAlertasRealtime] = useState<AlertaTributario[]>([]);
+  const ids = idsDoEscopo(empresaId);
 
   // Buscar alertas do banco
   const {
@@ -78,11 +84,15 @@ export function useAlertasTributarios(empresaId?: string) {
     isLoading,
     refetch,
   } = useQuery({
-    queryKey: ['alertas-tributarios', empresaId],
+    queryKey: ['alertas-tributarios', ids],
+    enabled: ids.length > 0,
     queryFn: async () => {
-      let q = supabase.from('alertas_tributarios').select('*').eq('resolvido', false);
-      if (empresaId) q = q.eq('empresa_id', empresaId);
-      const { data, error } = await q
+      if (ids.length === 0) throw new Error('Empresa não selecionada');
+      const { data, error } = await supabase
+        .from('alertas_tributarios')
+        .select('*')
+        .eq('resolvido', false)
+        .in('empresa_id', ids)
         .order('prioridade', { ascending: false })
         .order('data_vencimento', { ascending: true });
 

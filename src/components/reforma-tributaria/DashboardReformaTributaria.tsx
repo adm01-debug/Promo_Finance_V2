@@ -92,7 +92,10 @@ export function DashboardReformaTributaria({ initialTab }: { initialTab?: string
 
   // Dados reais
   const { data: empresas = [] } = useAllEmpresas();
-  const { alertas: alertasData } = useAlertasTributarios(empresaIdFiltro);
+  // "Todas" = as empresas do seletor, em lista explícita (E-051).
+  const { alertas: alertasData } = useAlertasTributarios(
+    empresaIdFiltro ?? empresas.map((e) => e.id)
+  );
   const chaveEmpresaAba = empresaIdFiltro ?? empresas?.[0]?.id ?? 'todas';
   const { apuracoes } = useApuracoesTributarias(empresaIdFiltro);
 
