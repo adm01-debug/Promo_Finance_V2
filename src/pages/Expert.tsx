@@ -173,7 +173,7 @@ export default function Expert() {
       });
       if (!response.ok) {
         const errorData = await response.json();
-        throw new Error(errorData.error || 'Erro ao processar solicitação');
+        throw new Error(errorData.message ?? errorData.error ?? 'Erro ao processar solicitação');
       }
       if (!response.body) throw new Error('Resposta vazia');
       const reader = response.body.getReader();
