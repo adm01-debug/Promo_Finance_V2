@@ -2,6 +2,7 @@ import { ReactNode } from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
 import { useSmartBack } from '@/hooks/useSmartBack';
 import { useAuth } from '@/hooks/useAuth';
+import { papelEfetivo, isRotaEscopoGlobal } from '@/lib/papel-efetivo';
 import { Loader2, ShieldAlert, ArrowLeft, Mail } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -26,11 +27,13 @@ interface ProtectedRouteProps {
 
 export function ProtectedRoute({ children, requiredRoles }: ProtectedRouteProps) {
   const location = useLocation();
-  const { user, role, roleAtual, isRoleLoading, hasRole } = useAuth();
-  // hasRole() checks the empresa-scoped role first, falling back to the
-  // global role. Mirror that here so the access-denied card shows the same
-  // role the gate actually evaluated, not just the global one.
-  const effectiveRole = roleAtual ?? role;
+  const { user, role, roleAtual, currentEmpresaId, isRoleLoading } = useAuth();
+  // E-032: telas de escopo global (gestão de usuários e /admin/*) avaliam o
+  // papel global; as demais, só o vínculo da empresa ativa (sem herdar o papel
+  // de outra empresa). O cartão de acesso negado mostra o papel avaliado.
+  const effectiveRole = isRotaEscopoGlobal(location.pathname)
+    ? role
+    : papelEfetivo(role, roleAtual, currentEmpresaId ?? null);
   const { goBack } = useSmartBack('button');
   const { desafioPendente, carregando: aalCarregando } = useNivelGarantia();
 
@@ -69,7 +72,11 @@ export function ProtectedRoute({ children, requiredRoles }: ProtectedRouteProps)
     return <MfaChallenge />;
   }
 
-  if (requiredRoles && requiredRoles.length > 0 && !hasRole(requiredRoles)) {
+  if (
+    requiredRoles &&
+    requiredRoles.length > 0 &&
+    !(effectiveRole && requiredRoles.includes(effectiveRole))
+  ) {
     const requiredLabels = requiredRoles.map((r) => ROLE_LABELS[r]);
     const currentLabel = effectiveRole ? ROLE_LABELS[effectiveRole] : 'Não definido';
     const adminMailto = `mailto:?subject=${encodeURIComponent(

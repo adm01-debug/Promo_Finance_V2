@@ -15,6 +15,7 @@ import {
   type AuthContextType,
   type Profile,
 } from './useAuth';
+import { papelEfetivo } from '@/lib/papel-efetivo';
 
 const ROLE_PRIORITY: Record<AppRole, number> = {
   admin: 4,
@@ -367,14 +368,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     window.location.replace(ssoLogoutUrl ?? '/auth');
   };
 
-  const effectiveRole: AppRole | null = roleAtual ?? role;
+  const effectiveRole: AppRole | null = papelEfetivo(role, roleAtual, currentEmpresaId);
 
   const hasRole = (roles: AppRole[]) => {
-    // Mesma composição do `effectiveRole`: vínculo da empresa ativa quando
-    // existe, senão o papel global de `user_roles`.
-    const papel = roleAtual ?? role;
-    if (!papel) return false;
-    return roles.includes(papel);
+    // Mesma composição do `effectiveRole`: com empresa ativa, só o vínculo dela.
+    if (!effectiveRole) return false;
+    return roles.includes(effectiveRole);
   };
 
   const value: AuthContextType = {

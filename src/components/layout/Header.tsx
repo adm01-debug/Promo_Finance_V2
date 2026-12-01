@@ -26,6 +26,7 @@ import { useTheme } from '@/components/theme/ThemeContext';
 import { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/hooks/useAuth';
+import { papelEfetivo } from '@/lib/papel-efetivo';
 import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
 import { useAlertas } from '@/hooks/useAlertas';
@@ -92,7 +93,7 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(({ sidebarCollapsed }
   };
 
   const ThemeIcon = getThemeIcon();
-  const effectiveRole = roleAtual ?? role;
+  const effectiveRole = papelEfetivo(role, roleAtual, currentEmpresaId);
   const roleInfo = effectiveRole ? roleLabels[effectiveRole] : null;
   const currentEmpresa = useMemo(
     () => vinculos.find((v) => v.empresa_id === currentEmpresaId)?.empresa ?? null,

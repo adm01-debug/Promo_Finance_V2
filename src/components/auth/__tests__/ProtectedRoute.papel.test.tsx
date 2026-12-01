@@ -28,9 +28,9 @@ vi.mock('../EmpresaGuard', () => ({
 
 import { ProtectedRoute } from '../ProtectedRoute';
 
-function renderRota(requiredRoles: ('admin' | 'financeiro')[]) {
+function renderRota(requiredRoles: ('admin' | 'financeiro')[], rota = '/usuarios') {
   return render(
-    <MemoryRouter initialEntries={['/usuarios']}>
+    <MemoryRouter initialEntries={[rota]}>
       <ProtectedRoute requiredRoles={requiredRoles}>
         <p>conteúdo restrito</p>
       </ProtectedRoute>
@@ -78,5 +78,20 @@ describe('ProtectedRoute + papel', () => {
 
     expect(screen.getByText('Acesso restrito')).toBeInTheDocument();
     expect(screen.queryByText('conteúdo restrito')).not.toBeInTheDocument();
+  });
+
+  it('E-032: papel global não é herdado em rota de empresa sem vínculo na empresa ativa', () => {
+    auth({ role: 'admin', roleAtual: null, currentEmpresaId: 'empresa-b' });
+    renderRota(['admin', 'financeiro'], '/contas-pagar');
+
+    expect(screen.getByText('Acesso restrito')).toBeInTheDocument();
+    expect(screen.getByText('Não definido')).toBeInTheDocument();
+  });
+
+  it('E-032: rotas de escopo global (/usuarios, /admin/*) avaliam o papel global', () => {
+    auth({ role: 'admin', roleAtual: null, currentEmpresaId: 'empresa-b' });
+    renderRota(['admin'], '/admin/sso');
+
+    expect(screen.getByText('conteúdo restrito')).toBeInTheDocument();
   });
 });
