@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `27e9dfbf9a7fd6bf31a0dffbed99d4d881359c39` (2026-12-01T18:19:48Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `00f1d690ed52105d74721da4310d39395454ba0d` (2026-12-01T18:29:48Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2549), SQL (1184), Markdown (235), JSON (96), JavaScript (77), Python (46), Shell (29), YAML (26)
+- linguagens: TypeScript (2549), SQL (1185), Markdown (235), JSON (96), JavaScript (77), Python (46), Shell (29), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4294 |
+| arquivos_total | 4295 |
 | arquivos_codigo | 2670 |
 | linhas_codigo | 478038 |
 | rotas | 131 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 281 |
 | edge_functions | 114 |
 | tabelas | 321 |
-| migrations | 1110 |
+| migrations | 1111 |
 | cron_jobs | 30 |
 | testes | 603 |
 | workflows | 20 |
@@ -488,8 +488,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - supabase/functions/asaas-webhook/index.ts (9)
 - supabase/functions/n8n-callback/index.ts (9)
 - supabase/config.toml (8)
+- docs/qa/05-PROGRESSO.md (7)
 - src/App.tsx (7)
-- src/hooks/useAprovacoes.ts (7)
 - src/hooks/useImportacaoXMLNFe.ts (7)
 - supabase/functions/asaas-proxy/index.ts (7)
 
@@ -652,6 +652,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-01 `00f1d69` fix: cliente não pode mais ser criado sem empresa (etapa 003) (#660)
 - 2026-12-01 `27e9dfb` fix: notificação de alerta passa a deixar rastro — hoje nenhuma deixava (DDL em produção) (#658)
 - 2026-12-01 `b91297f` fix: alerta administrativo volta a ter destinatário (0 → 2) — filtro de perfil era a coluna errada (#657)
 - 2026-12-01 `4f05aae` fix: asaas-proxy reserva a chave de idempotência antes de mandar o PIX ao provedor (#656)
@@ -666,7 +667,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-01 `7b247f2` fix: integração P1 Edge — snapshot do grafo de arquitetura conta o import novo do E-159
 - 2026-12-01 `753590a` fix: integração P1 Edge — webhooks/versão (E-168..E-175) sobre contratos e envelope canônico
 - 2026-12-01 `26ddf88` fix: E-168 documenta que o anti-replay só fecha com WEBHOOK_AUTH_LEGADO=off
-- 2026-12-01 `f07fbd2` chore: E-175 golden JSON Schema impede restringir contrato v1 por acidente
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

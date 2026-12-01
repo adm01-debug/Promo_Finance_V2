@@ -9,10 +9,10 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1110,
+ "migrations": 1111,
  "seeds": [],
  "avisos": [
-  "204 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "205 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "ignorado",
@@ -14591,6 +14591,12 @@
     {
      "nome": "clientes_owner_update",
      "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "clientes_tenant_insert",
+     "comando": "insert",
      "para": "authenticated",
      "tipo": "permissive"
     },
