@@ -395,6 +395,8 @@ Nada ficou da prova — a transação implícita do statement reverteu os dois I
 
 **Ledger e NOT NULL**: `max(version)` = `20261201131000` (novo máximo, registrado com os dois statements) e `attnotnull` de `idempotency_key` segue `false`, como a etapa previu.
 
+**Baseline de integridade**: o Gate #26 do CI reprovou em `674a0c5` com `counts.indexes drift: baseline=765 atual=766 (Δ=1)` — o Δ é exatamente este índice. `scripts/integrity/baseline/schema-counts.json` foi atualizado para `766`; as outras quatro contagens foram remedidas e seguem iguais ao baseline (`tables=273`, `views=17`, `functions=228`, `policies=593`).
+
 Pendente para fechar: aval do dono (DDL em produção) e merge da [#655](https://github.com/adm01-debug/Promo_Finance_V2/pull/655).
 
 ## Desvios
