@@ -19,6 +19,22 @@ export const toLocalDate = (input: Date | string): Date => {
   return new Date(s);
 };
 
+/**
+ * Substituto de `new Date(x)` para colunas de data (`data_vencimento`,
+ * `data_emissao`, `data_*`). `YYYY-MM-DD` vira meia-noite LOCAL — `new Date`
+ * leria meia-noite UTC, que em BRT é 21h do dia anterior e tira o dia inicial
+ * dos filtros de período. Timestamps com fuso seguem o parse nativo. Sempre
+ * devolve um Date novo (pode ser mutado com `setHours` sem efeito colateral).
+ * Imposto pela regra `local/no-date-only-constructor`.
+ */
+export const parseDateOnly = (input: Date | string | number | null | undefined): Date => {
+  if (typeof input === 'string') return toLocalDate(input);
+  if (input instanceof Date) return new Date(input.getTime());
+  // Preserva o comportamento de `new Date(x)`: null → epoch, undefined → inválido.
+  if (input === null) return new Date(0);
+  return input === undefined ? new Date(NaN) : new Date(input);
+};
+
 export const formatCurrency = (value: number | null | undefined): string => {
   if (value == null || isNaN(value)) return 'R$ 0,00';
   return new Intl.NumberFormat('pt-BR', {

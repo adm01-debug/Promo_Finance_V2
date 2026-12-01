@@ -5,6 +5,7 @@ import { ptBR } from 'date-fns/locale';
 import { env } from '@/config/env';
 import { useEmpresaScope } from '@/contexts/useEmpresaScope';
 import { exigirEmpresa } from '@/lib/escopoEmpresa';
+import { parseDateOnly } from '@/lib/formatters';
 
 interface ExpertContextData {
   resumoFinanceiro: string;
@@ -144,7 +145,7 @@ export function useExpertContext(): ExpertContextData {
     const pagarPendente = contasPagar?.filter((c) => c.status === 'pendente') || [];
     const pagarVencido = contasPagar?.filter((c) => c.status === 'vencido') || [];
     const pagarProximos7Dias = pagarPendente.filter(
-      (c) => new Date(c.data_vencimento) <= em7Dias && new Date(c.data_vencimento) >= hoje
+      (c) => parseDateOnly(c.data_vencimento) <= em7Dias && parseDateOnly(c.data_vencimento) >= hoje
     );
     const totalPagarPendente = pagarPendente.reduce((acc, c) => acc + Number(c.valor), 0);
     const totalPagarVencido = pagarVencido.reduce((acc, c) => acc + Number(c.valor), 0);
@@ -154,7 +155,7 @@ export function useExpertContext(): ExpertContextData {
     const receberPendente = contasReceber?.filter((c) => c.status === 'pendente') || [];
     const receberVencido = contasReceber?.filter((c) => c.status === 'vencido') || [];
     const receberProximos7Dias = receberPendente.filter(
-      (c) => new Date(c.data_vencimento) <= em7Dias && new Date(c.data_vencimento) >= hoje
+      (c) => parseDateOnly(c.data_vencimento) <= em7Dias && parseDateOnly(c.data_vencimento) >= hoje
     );
     const totalReceberPendente = receberPendente.reduce((acc, c) => acc + Number(c.valor), 0);
     const totalReceberVencido = receberVencido.reduce((acc, c) => acc + Number(c.valor), 0);
@@ -211,7 +212,7 @@ ${contasBancarias?.map((c) => `  • ${c.banco}: ${formatCurrency(Number(c.saldo
     if (pagarProximos7Dias.length > 0) {
       context += `\n**Vencimentos Próximos (7 dias):**\n`;
       pagarProximos7Dias.slice(0, 5).forEach((c) => {
-        context += `  • ${format(new Date(c.data_vencimento), 'dd/MM')}: ${c.fornecedor_nome} - ${c.descricao} (${formatCurrency(Number(c.valor))})\n`;
+        context += `  • ${format(parseDateOnly(c.data_vencimento), 'dd/MM')}: ${c.fornecedor_nome} - ${c.descricao} (${formatCurrency(Number(c.valor))})\n`;
       });
       if (pagarProximos7Dias.length > 5) {
         context += `  • ... e mais ${pagarProximos7Dias.length - 5} títulos\n`;
@@ -228,7 +229,7 @@ ${contasBancarias?.map((c) => `  • ${c.banco}: ${formatCurrency(Number(c.saldo
     if (receberVencido.length > 0) {
       context += `\n**Títulos Vencidos (Inadimplência):**\n`;
       receberVencido.slice(0, 5).forEach((c) => {
-        context += `  • ${c.cliente_nome}: ${formatCurrency(Number(c.valor))} - vencido em ${format(new Date(c.data_vencimento), 'dd/MM/yyyy')}\n`;
+        context += `  • ${c.cliente_nome}: ${formatCurrency(Number(c.valor))} - vencido em ${format(parseDateOnly(c.data_vencimento), 'dd/MM/yyyy')}\n`;
       });
       if (receberVencido.length > 5) {
         context += `  • ... e mais ${receberVencido.length - 5} títulos vencidos\n`;

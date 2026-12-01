@@ -1,4 +1,4 @@
-import { todayISOLocal } from '@/lib/formatters';
+import { parseDateOnly, todayISOLocal } from '@/lib/formatters';
 import { useState, useMemo, useCallback, useEffect } from 'react';
 import { toast } from 'sonner';
 import { toastDeleteWithUndo } from '@/lib/toast-with-undo';
@@ -234,10 +234,10 @@ export function useContasReceberLogic() {
     return filterByDate(contas).filter((c) => {
       let match = true;
       if (advancedFilters.dataVencimentoInicio) {
-        match = new Date(c.data_vencimento) >= advancedFilters.dataVencimentoInicio;
+        match = parseDateOnly(c.data_vencimento) >= advancedFilters.dataVencimentoInicio;
       }
       if (advancedFilters.dataVencimentoFim) {
-        match = match && new Date(c.data_vencimento) <= advancedFilters.dataVencimentoFim;
+        match = match && parseDateOnly(c.data_vencimento) <= advancedFilters.dataVencimentoFim;
       }
       if (advancedFilters.valorMinimo !== undefined) {
         match = match && c.valor >= advancedFilters.valorMinimo;

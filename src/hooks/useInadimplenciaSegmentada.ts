@@ -1,4 +1,4 @@
-import { todayISOLocal, toISOLocal } from '@/lib/formatters';
+import { parseDateOnly, todayISOLocal, toISOLocal } from '@/lib/formatters';
 
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
@@ -112,7 +112,7 @@ export function useInadimplenciaPorRamo() {
         const isVencido = conta.data_vencimento < hoje;
         const diasAtraso = isVencido
           ? Math.floor(
-              (new Date().getTime() - new Date(conta.data_vencimento).getTime()) /
+              (new Date().getTime() - parseDateOnly(conta.data_vencimento).getTime()) /
                 (1000 * 60 * 60 * 24)
             )
           : 0;
@@ -218,7 +218,7 @@ export function useInadimplenciaPorVendedor() {
         const isVencido = conta.data_vencimento < hoje && conta.status !== 'pago';
         const diasAtraso = isVencido
           ? Math.floor(
-              (new Date().getTime() - new Date(conta.data_vencimento).getTime()) /
+              (new Date().getTime() - parseDateOnly(conta.data_vencimento).getTime()) /
                 (1000 * 60 * 60 * 24)
             )
           : 0;

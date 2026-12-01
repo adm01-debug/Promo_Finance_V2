@@ -1,5 +1,5 @@
 import { supabase } from '@/integrations/supabase/client';
-import { formatCurrency, todayISOLocal, toISOLocal } from '@/lib/formatters';
+import { formatCurrency, parseDateOnly, todayISOLocal, toISOLocal } from '@/lib/formatters';
 import type { ActionResult } from './types';
 
 export async function consultarSaldos(): Promise<ActionResult> {
@@ -146,7 +146,7 @@ export async function analisarFluxo(periodo: string, empresaId?: string): Promis
     const receitasSemana =
       contasReceber
         ?.filter((c) => {
-          const d = new Date(c.data_vencimento);
+          const d = parseDateOnly(c.data_vencimento);
           return d >= inicioSemana && d <= fimSemana;
         })
         .reduce((sum, c) => sum + Number(c.valor), 0) || 0;
@@ -154,7 +154,7 @@ export async function analisarFluxo(periodo: string, empresaId?: string): Promis
     const despesasSemana =
       contasPagar
         ?.filter((c) => {
-          const d = new Date(c.data_vencimento);
+          const d = parseDateOnly(c.data_vencimento);
           return d >= inicioSemana && d <= fimSemana;
         })
         .reduce((sum, c) => sum + Number(c.valor), 0) || 0;
