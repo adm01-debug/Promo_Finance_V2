@@ -168,7 +168,6 @@ export function ContingenciaRulesList({
                           <Edit2 className="h-4 w-4" />
                         </Button>
                         <Button
-                          aria-label="Excluir regra"
                           variant="ghost"
                           size="icon"
                           aria-label={`Excluir regra ${rule.name}`}

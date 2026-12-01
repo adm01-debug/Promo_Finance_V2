@@ -258,7 +258,6 @@ export function GeoRestrictionPanel() {
                     </Badge>
                     {isAdmin && countries.length > 1 && (
                       <Button
-                        aria-label="Remover país"
                         variant="ghost"
                         size="icon"
                         aria-label={`Remover ${country.country_name} da whitelist`}
