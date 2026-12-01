@@ -73,6 +73,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   // Última troca de empresa: só ela desliga o "carregando" da troca, mesmo que
   // uma recarga de sessão posterior tenha descartado a resposta dela.
   const ultimaTroca = useRef(0);
+  // Empresa cujo papel já foi pedido: o evento de troca chega também quando a
+  // empresa não muda (seleção automática a cada montagem do layout) e, sem
+  // este filtro, zerar o papel desmontava o layout em loop.
+  const empresaDoPapel = useRef<string | null>(null);
 
   /**
    * Busca perfil + papéis e devolve `true` quando a gravação ainda é a atual.
@@ -117,6 +121,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const fetchRoleForEmpresa = async (userId: string, empresaId: string | null, token?: number) => {
     const atual = token ?? requisicaoEmpresa.current;
+    empresaDoPapel.current = empresaId;
     if (!empresaId) {
       if (atual === requisicaoEmpresa.current) setRoleAtual(null);
       return;
@@ -243,7 +248,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const detail = (e as CustomEvent<string>).detail;
       const next = typeof detail === 'string' ? detail : getCurrentEmpresaId();
       setCurrentEmpresaIdState(next);
-      if (!user) return;
+      if (!user || next === empresaDoPapel.current) return;
       // E-032: o papel da empresa anterior não vale na nova enquanto a resposta
       // não chega, e só a troca mais recente grava (A→B→C não deixa B em C).
       const token = ++requisicaoEmpresa.current;
