@@ -1595,6 +1595,10 @@
     "arquivos": 4
    },
    {
+    "host": "api.asaas.com",
+    "arquivos": 3
+   },
+   {
     "host": "exemplo.test",
     "arquivos": 3
    },
@@ -1609,10 +1613,6 @@
    {
     "host": "www1.nfe.fazenda.gov.br",
     "arquivos": 3
-   },
-   {
-    "host": "api.asaas.com",
-    "arquivos": 2
    },
    {
     "host": "api.bling.com.br",

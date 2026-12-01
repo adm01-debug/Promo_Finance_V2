@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: asaas-proxy reserva a chave de idempotência antes de mandar o PIX ao provedor (#656)",
    "fix: índice UNIQUE (empresa_id, idempotency_key) em asaas_transfers — banco passa a recusar PIX duplicado (#655)",
    "fix: fecha autoaprovação em solicitacoes_aprovacao (#636)",
    "docs(qa): Add comprehensive QA audit report with 128 scenarios (#654)",
-   "fix: health não declara 'outage' quando só ASAAS/Bling estão degradados (#652)",
-   "fix: env.manifest reconhece deps.env() e registra as 2 vars novas dos webhooks"
+   "fix: health não declara 'outage' quando só ASAAS/Bling estão degradados (#652)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -4793,11 +4793,11 @@
   {
    "arquivo": "supabase/functions/asaas-proxy/index.test.ts",
    "tipo": "unit",
-   "linhas": 134,
+   "linhas": 298,
    "testa": [
     "supabase/functions/asaas-proxy/index.ts"
    ],
-   "casos": 3
+   "casos": 6
   },
   {
    "arquivo": "supabase/functions/asaas-webhook/compat_test.ts",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6b5065d0443ac1fcc7441f88a2436cf0b1c0d28a",
+  "commit": "4f05aae421776c8d0345d8b3c9066c841b8178e6",
   "branch": "main",
-  "data_commit": "2026-12-01T17:36:31Z",
+  "data_commit": "2026-12-01T17:48:58Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "4f05aae",
+    "data": "2026-12-01",
+    "assunto": "fix: asaas-proxy reserva a chave de idempotência antes de mandar o PIX ao provedor (#656)"
+   },
    {
     "sha": "6b5065d",
     "data": "2026-12-01",
@@ -126,11 +131,6 @@
     "sha": "e51e7e4",
     "data": "2026-12-01",
     "assunto": "feat: matriz de contrato roda no handler real de cada função do registry (E-165)"
-   },
-   {
-    "sha": "9db039f",
-    "data": "2026-12-01",
-    "assunto": "feat: fixtures válidas por função e por evento de webhook (E-164)"
    }
   ],
   "arquivos_mudados_7d": 762,
@@ -254,6 +254,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "supabase/functions/asaas-proxy/index.ts",
+    "mudancas": 7
+   },
+   {
     "arquivo": "supabase/functions/bitrix24-webhook/index.ts",
     "mudancas": 7
    },
@@ -290,10 +294,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "supabase/functions/asaas-proxy/index.ts",
-    "mudancas": 6
-   },
-   {
     "arquivo": "supabase/functions/contabilizar-evento/index.ts",
     "mudancas": 6
    }
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 4293,
   "arquivos_codigo": 2670,
-  "linhas_codigo": 477697,
+  "linhas_codigo": 477914,
   "rotas": 131,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -692,7 +692,7 @@
   },
   "supabase/functions": {
    "arquivos": 317,
-   "linhas": 64896
+   "linhas": 65113
   },
   "supabase/tests": {
    "arquivos": 2,
@@ -726,7 +726,7 @@
   },
   {
    "arquivo": "supabase/functions/asaas-proxy/index.ts",
-   "linhas": 1440
+   "linhas": 1493
   },
   {
    "arquivo": "scripts/graphify-local.mjs",
