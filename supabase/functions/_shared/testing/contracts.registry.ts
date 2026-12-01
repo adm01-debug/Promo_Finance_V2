@@ -43,6 +43,11 @@ export interface CasoContrato {
   montar: () => Promise<Montagem>;
   /** Status aceitos para uma fixture válida. */
   sucesso: readonly number[];
+  /**
+   * Corpo vazio/ilegível vira `{}` em vez de 422 (cron que chama sem corpo).
+   * A matriz (E-165) afirma o sucesso nesses casos em vez do 422.
+   */
+  toleraCorpoInvalido?: boolean;
 }
 
 export interface EntradaRegistry {
@@ -350,6 +355,8 @@ const CONTRATOS: Readonly<Record<string, CasoContrato>> = {
       };
     },
     sucesso: [200],
+    // `req.json().catch(() => ({}))`: o pg_cron chama sem corpo.
+    toleraCorpoInvalido: true,
   },
 };
 
