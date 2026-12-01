@@ -43,10 +43,6 @@ export default {
           DEFAULT: 'hsl(var(--warning))',
           foreground: 'hsl(var(--warning-foreground))',
         },
-        info: {
-          DEFAULT: 'hsl(var(--info))',
-          foreground: 'hsl(var(--info-foreground))',
-        },
         secondary: {
           DEFAULT: 'hsl(var(--secondary))',
           foreground: 'hsl(var(--secondary-foreground))',
@@ -96,13 +92,21 @@ export default {
         acc: 'rgb(var(--acc-rgb) / <alpha-value>)',
         'acc-2': 'rgb(var(--acc-2-rgb) / <alpha-value>)',
         'acc-soft': 'var(--acc-soft)',
+        'acc-strong': 'rgb(var(--acc-strong-rgb) / <alpha-value>)',
+        'on-acc': 'rgb(var(--on-acc-rgb) / <alpha-value>)',
+        'on-status': 'rgb(var(--on-status-rgb) / <alpha-value>)',
         ok: 'rgb(var(--ok-rgb) / <alpha-value>)',
         'ok-soft': 'var(--ok-soft)',
         warn: 'rgb(var(--warn-rgb) / <alpha-value>)',
         'warn-soft': 'var(--warn-soft)',
         bad: 'rgb(var(--bad-rgb) / <alpha-value>)',
         'bad-soft': 'var(--bad-soft)',
-        info: 'rgb(var(--info-rgb) / <alpha-value>)',
+        /* Uma chave só: a duplicada (shadcn acima + Vela aqui) fazia a segunda
+           apagar a primeira e text-info-foreground não gerava CSS (E-101). */
+        info: {
+          DEFAULT: 'rgb(var(--info-rgb) / <alpha-value>)',
+          foreground: 'hsl(var(--info-foreground))',
+        },
         'info-soft': 'var(--info-soft)',
       },
       borderRadius: {

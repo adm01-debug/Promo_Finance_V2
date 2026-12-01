@@ -44,6 +44,21 @@ describe('tokens Vela no Tailwind (E-139)', () => {
     expect(indexCss).toMatch(/--shadow-glow-coins:\s*[^;]+;/);
   });
 
+  it('E-101: tokens de botão e text-info-foreground geram CSS', async () => {
+    const css = await compilar([
+      'bg-acc-strong',
+      'text-on-acc',
+      'text-on-status',
+      'text-info-foreground',
+      'bg-info',
+    ]);
+    expect(css).toContain('.bg-acc-strong');
+    expect(css).toContain('.text-on-acc');
+    expect(css).toContain('.text-on-status');
+    expect(css).toMatch(/\.text-info-foreground\s*\{[^}]*hsl\(var\(--info-foreground\)\)/);
+    expect(css).toMatch(/\.bg-info\s*\{[^}]*var\(--info-rgb\)/);
+  });
+
   it('classe sem modificador continua opaca', async () => {
     const css = await compilar(['bg-acc', 'text-t0']);
     expect(css).toMatch(/\.bg-acc\s*\{[^}]*rgb\(var\(--acc-rgb\) \/ var\(--tw-bg-opacity/);

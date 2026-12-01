@@ -39,6 +39,12 @@
   --acc-2-rgb: 157 134 255;
   --acc-2: rgb(var(--acc-2-rgb));
   --acc-soft: rgba(124, 92, 255, 0.15);
+  /* Botões de cor sólida (E-101): acc-strong com texto branco (6,1:1) e
+     texto escuro sobre ok/warn/bad (>= 5,4:1). Iguais nos dois temas,
+     herdados por .light/.dark. Conferido por scripts/a11y/contrast.mjs. */
+  --acc-strong-rgb: 91 61 245;
+  --on-acc-rgb: 255 255 255;
+  --on-status-rgb: 12 14 21;
 
   /* Status */
   --ok-rgb: 51 212 147;
@@ -207,13 +213,13 @@
   --accent: 227 21% 13%;
   --accent-foreground: 230 33% 96%;
   --destructive: 353 90% 70%;
-  --destructive-foreground: 0 0% 100%;
+  --destructive-foreground: 230 25% 8%;
   --success: 156 65% 52%;
-  --success-foreground: 0 0% 100%;
+  --success-foreground: 230 25% 8%;
   --warning: 38 91% 64%;
   --warning-foreground: 230 25% 8%;
   --info: 211 100% 67%;
-  --info-foreground: 0 0% 100%;
+  --info-foreground: 230 25% 8%;
   --border: 225 12% 13%;
   --input: 228 10% 19%;
   --ring: 252 100% 68%;
@@ -248,13 +254,13 @@
   --accent: 230 30% 96%;
   --accent-foreground: 225 21% 11%;
   --destructive: 351 76% 62%;
-  --destructive-foreground: 0 0% 100%;
+  --destructive-foreground: 225 21% 11%;
   --success: 159 78% 40%;
-  --success-foreground: 0 0% 100%;
+  --success-foreground: 225 21% 11%;
   --warning: 36 74% 51%;
   --warning-foreground: 225 21% 11%;
   --info: 213 86% 59%;
-  --info-foreground: 0 0% 100%;
+  --info-foreground: 225 21% 11%;
   --border: 225 10% 93%;
   --input: 225 10% 93%;
   --ring: 250 99% 65%;
