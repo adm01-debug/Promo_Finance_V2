@@ -12,7 +12,6 @@ import {
   Languages,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -114,23 +113,22 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(({ sidebarCollapsed }
       <div className="h-full flex items-center justify-between px-8 gap-6">
         <div className="flex items-center flex-1 max-w-xl gap-4">
           <div className="relative w-full max-w-sm group">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-primary transition-colors" />
-            <Input
-              placeholder="Comando (Ctrl+K)..."
-              className="pl-11 bg-muted/40 border-black/5 focus:bg-background focus:ring-1 focus:ring-primary/20 h-10 rounded-xl transition-all text-[13px] font-medium placeholder:text-muted-foreground/50 shadow-sm group-hover:bg-muted/60"
-              readOnly
-              aria-label="Abrir paleta de comandos (Ctrl+K)"
-              aria-haspopup="dialog"
-              // Abre por ativação (clique, Enter, Espaço), não ao receber foco:
-              // só passar por aqui com Tab não pode abrir um modal.
-              onClick={() => window.dispatchEvent(new CustomEvent('open-command-palette'))}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  window.dispatchEvent(new CustomEvent('open-command-palette'));
-                }
-              }}
+            <Search
+              aria-hidden="true"
+              className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-primary transition-colors"
             />
+            {/* Botão, não <input readOnly>: o leitor de tela anunciava "editar
+                texto" num campo que não aceita texto. Abre por ativação
+                (clique, Enter, Espaço), nunca ao receber foco. */}
+            <button
+              type="button"
+              aria-label="Comando (Ctrl+K): abrir paleta de comandos"
+              aria-haspopup="dialog"
+              onClick={() => window.dispatchEvent(new CustomEvent('open-command-palette'))}
+              className="flex w-full items-center text-left pl-11 pr-4 py-2 bg-muted/40 border border-black/5 dark:border-white/5 hover:bg-muted/60 focus-visible:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ring-offset-background h-10 rounded-xl transition-all text-[13px] font-medium text-muted-foreground/50 shadow-sm"
+            >
+              Comando (Ctrl+K)...
+            </button>
           </div>
 
           {empresaLabel && (

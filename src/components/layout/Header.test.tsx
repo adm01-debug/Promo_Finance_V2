@@ -1,9 +1,12 @@
 /**
  * E-091 - botões só-ícone do Header têm nome acessível e a contagem de
  * notificações é anunciada por região viva.
+ * N-090 - o atalho da paleta é um botão (não campo de texto) e só abre por
+ * ativação, nunca ao receber foco.
  */
 import { describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { axe } from 'vitest-axe';
 import * as axeMatchers from 'vitest-axe/matchers';
@@ -72,5 +75,35 @@ describe('Header - nomes acessíveis (E-091)', () => {
       runOnly: { type: 'rule', values: ['button-name'] },
     });
     expect(results).toHaveNoViolations();
+  });
+});
+
+describe('Header - atalho da paleta de comandos (N-090)', () => {
+  it('é um botão, não um campo de texto', () => {
+    mocks.alertas = [];
+    renderHeader();
+    const atalho = screen.getByRole('button', { name: /Comando \(Ctrl\+K\)/ });
+    expect(atalho).toHaveAttribute('type', 'button');
+    expect(atalho).toHaveAttribute('aria-haspopup', 'dialog');
+    expect(screen.queryByRole('textbox')).not.toBeInTheDocument();
+  });
+
+  it('Tab só foca; Enter e clique abrem a paleta', async () => {
+    mocks.alertas = [];
+    const user = userEvent.setup();
+    const aberturas = vi.fn();
+    window.addEventListener('open-command-palette', aberturas);
+    renderHeader();
+    const atalho = screen.getByRole('button', { name: /Comando \(Ctrl\+K\)/ });
+
+    await user.tab();
+    expect(atalho).toHaveFocus();
+    expect(aberturas).not.toHaveBeenCalled();
+
+    await user.keyboard('{Enter}');
+    expect(aberturas).toHaveBeenCalledTimes(1);
+    await user.click(atalho);
+    expect(aberturas).toHaveBeenCalledTimes(2);
+    window.removeEventListener('open-command-palette', aberturas);
   });
 });
