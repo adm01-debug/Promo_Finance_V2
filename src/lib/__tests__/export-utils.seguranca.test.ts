@@ -58,14 +58,23 @@ describe('exportToCSV', () => {
 });
 
 describe('exportToPDF', () => {
-  it('escapa valores e cabeçalhos injetados no HTML da janela', () => {
-    const written: string[] = [];
+  function janelaFalsa(readyState: DocumentReadyState = 'complete') {
+    const doc = document.implementation.createHTMLDocument('');
+    Object.defineProperty(doc, 'readyState', { value: readyState });
     const win = {
-      document: { write: (html: string) => written.push(html), close: vi.fn() },
-      opener: {},
+      document: doc,
+      opener: {} as unknown,
       print: vi.fn(),
+      addEventListener: vi.fn(),
     };
     vi.spyOn(window, 'open').mockReturnValue(win as unknown as Window);
+    return { win, doc };
+  }
+
+  afterEach(() => vi.restoreAllMocks());
+
+  it('escapa valores e cabeçalhos injetados no HTML da janela', () => {
+    const { win, doc } = janelaFalsa();
 
     exportToPDF(
       [{ descricao: '<script>alert(1)</script>' }],
@@ -73,12 +82,48 @@ describe('exportToPDF', () => {
       '<img src=x onerror=alert(1)>'
     );
 
-    const html = written.join('');
+    const html = doc.body.innerHTML;
     expect(html).not.toContain('<script>alert(1)</script>');
     expect(html).toContain('&lt;script&gt;alert(1)&lt;/script&gt;');
     expect(html).toContain('&lt;b&gt;Desc&lt;/b&gt;');
     expect(html).not.toContain('<img src=x');
+    expect(doc.querySelector('img, script')).toBeNull();
+    expect(doc.title).toBe('<img src=x onerror=alert(1)>');
     expect(win.opener).toBeNull();
-    vi.restoreAllMocks();
+  });
+
+  it('não usa document.write nem <script> inline; imprime sem script na janela', () => {
+    const { win, doc } = janelaFalsa();
+    const write = vi.spyOn(doc, 'write');
+
+    exportToPDF(
+      [{ descricao: 'ok', obs: '<img src=x onerror=alert(1)>' }],
+      [
+        { key: 'descricao', header: 'Desc' },
+        // formatter que devolve HTML cru: sai como texto, nunca como elemento
+        { key: 'obs', header: 'Obs', formatter: () => '<img src=x onerror=alert(1)>' },
+      ],
+      'Relatório'
+    );
+
+    expect(write).not.toHaveBeenCalled();
+    expect(doc.querySelector('script')).toBeNull();
+    expect(doc.querySelector('img, [onerror]')).toBeNull();
+    expect(doc.head.querySelector('style')).not.toBeNull();
+    expect(win.print).toHaveBeenCalledTimes(1);
+  });
+
+  it('com a janela ainda carregando, imprime no evento load (sem script inline)', () => {
+    const { win } = janelaFalsa('loading');
+
+    exportToPDF([{ a: 1 }], [{ key: 'a', header: 'A' }], 'Relatório');
+
+    expect(win.print).not.toHaveBeenCalled();
+    expect(win.addEventListener).toHaveBeenCalledWith('load', expect.any(Function), {
+      once: true,
+    });
+    const onLoad = win.addEventListener.mock.calls[0][1] as () => void;
+    onLoad();
+    expect(win.print).toHaveBeenCalledTimes(1);
   });
 });
