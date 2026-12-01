@@ -17,14 +17,16 @@
  * 11,3%").
  */
 
-function overrideNumerico(env: string | undefined, padrao: number): number {
-  if (!env) return padrao;
-  const parsed = Number(env);
+import { env } from '@/config/env';
+
+function overrideNumerico(valor: string | undefined, padrao: number): number {
+  if (!valor) return padrao;
+  const parsed = Number(valor);
   return Number.isFinite(parsed) ? parsed : padrao;
 }
 
 /** % CBS plena a partir de 2027 — origem: simulado (TCU, pendente do Senado). */
-export const REF_CBS_2027 = overrideNumerico(import.meta.env.VITE_RT_REF_CBS, 11.3);
+export const REF_CBS_2027 = overrideNumerico(env.RT_REF_CBS, 11.3);
 
 /** % IBS plena em 2033 (soma UF+Mun) — origem: simulado, sem fonte confirmada. */
-export const REF_IBS = overrideNumerico(import.meta.env.VITE_RT_REF_IBS, 17.7);
+export const REF_IBS = overrideNumerico(env.RT_REF_IBS, 17.7);
