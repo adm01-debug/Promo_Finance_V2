@@ -1,7 +1,8 @@
 /**
  * N-124/N-125/N-129/N-130 - importação de lançamentos por CSV:
  * - preview e lote gravando marcam trabalho não salvo;
- * - Voltar do browser no preview volta ao upload sem fechar o dialog;
+ * - Voltar do browser no preview pede confirmação e, confirmado, volta ao
+ *   upload sem fechar o dialog;
  * - Escape/overlay no preview pede confirmação antes de descartar;
  * - lote interrompido mostra quantos lançamentos o checkpoint confirmou.
  */
@@ -127,7 +128,7 @@ describe('ImportLancamentosCSVDialog — trabalho não salvo', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
-  it('Voltar do browser no preview volta ao upload e mantém o dialog aberto (N-125)', async () => {
+  it('Voltar do browser no preview pede confirmação antes de descartar (N-125, N-129)', async () => {
     montar();
     await abrirComArquivo();
     // Aguarda marcador do modal e sentinela da guarda.
@@ -137,6 +138,24 @@ describe('ImportLancamentosCSVDialog — trabalho não salvo', () => {
       window.history.back();
     });
 
+    // O arquivo lido não some em silêncio: o Voltar pede confirmação.
+    expect(await screen.findByText('Descartar a importação em andamento?')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Importar 1 lançamento/ })).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Continuar importação' }));
+    await waitFor(() =>
+      expect(screen.queryByText('Descartar a importação em andamento?')).not.toBeInTheDocument()
+    );
+    expect(screen.getByRole('button', { name: /Importar 1 lançamento/ })).toBeInTheDocument();
+    expect(hasUnsavedChanges()).toBe(true);
+
+    await waitFor(() => expect(window.history.state?.__unsaved_guard__).toBe(true));
+    await act(async () => {
+      window.history.back();
+    });
+    await userEvent.click(await screen.findByRole('button', { name: 'Descartar' }));
+
+    // Confirmado: recua ao upload sem fechar a importação.
     await waitFor(() =>
       expect(
         screen.queryByRole('button', { name: /Importar 1 lançamento/ })
@@ -144,8 +163,6 @@ describe('ImportLancamentosCSVDialog — trabalho não salvo', () => {
     );
     expect(screen.getByRole('dialog')).toBeInTheDocument();
     expect(document.querySelector('input[type="file"]')).toBeInTheDocument();
-    // Nada de confirmação de saída: o Voltar recuou um passo.
-    expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
     await waitFor(() => expect(hasUnsavedChanges()).toBe(false));
   });
 

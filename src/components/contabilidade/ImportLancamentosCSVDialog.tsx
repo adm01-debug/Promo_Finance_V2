@@ -59,7 +59,9 @@ export function ImportLancamentosCSVDialog({ empresaId, planoContas, ano }: Prop
   const emaRateRef = useRef<number>(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const importar = useImportLancamentosLote();
-  const [confirmarDescarte, setConfirmarDescarte] = useState(false);
+  // Descarte do preview pendente de confirmação: fechar tudo (X/Escape/overlay)
+  // ou recuar ao upload (Voltar do browser).
+  const [confirmarDescarte, setConfirmarDescarte] = useState<false | 'fechar' | 'voltar'>(false);
   // Interrupção do lote: quantos lançamentos o checkpoint já confirmou
   // (N-130) e, se a gravação caiu no meio, a mensagem do erro.
   const [interrupcao, setInterrupcao] = useState<{
@@ -93,18 +95,19 @@ export function ImportLancamentosCSVDialog({ empresaId, planoContas, ano }: Prop
     // Overlay, Escape ou X com o arquivo já lido: confirma antes de
     // descartar o preview (N-129).
     if (!next && step === 'preview') {
-      setConfirmarDescarte(true);
+      setConfirmarDescarte('fechar');
       return;
     }
     if (next) setOpen(true);
     else fechar();
   };
 
-  // Voltar do browser/swipe no preview volta ao upload em vez de fechar
-  // a importação inteira (N-125).
+  // Voltar do browser/swipe no preview recua ao upload em vez de fechar a
+  // importação inteira (N-125), mas o arquivo lido só é descartado depois
+  // de confirmar, como no X/Escape (N-129).
   const stepBackRef = useStepBackHandler(open, () => {
     if (step !== 'preview') return false;
-    reset();
+    setConfirmarDescarte('voltar');
     return true;
   });
 
@@ -277,16 +280,20 @@ export function ImportLancamentosCSVDialog({ empresaId, planoContas, ano }: Prop
         )}
 
         <ConfirmDialog
-          open={confirmarDescarte}
-          onOpenChange={setConfirmarDescarte}
+          open={confirmarDescarte !== false}
+          onOpenChange={(aberto) => {
+            if (!aberto) setConfirmarDescarte(false);
+          }}
           variant="warning"
           title="Descartar a importação em andamento?"
           description={`O arquivo ${file?.name ?? ''} já foi lido e validado. Ao fechar, o preview é descartado e será preciso enviar o arquivo de novo.`}
           confirmText="Descartar"
           cancelText="Continuar importação"
           onConfirm={() => {
+            const voltar = confirmarDescarte === 'voltar';
             setConfirmarDescarte(false);
-            fechar();
+            if (voltar) reset();
+            else fechar();
           }}
         />
       </DialogContent>
