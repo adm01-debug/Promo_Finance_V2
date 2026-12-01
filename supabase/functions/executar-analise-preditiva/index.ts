@@ -6,6 +6,7 @@ import { getRequestId, correlationHeaders } from '../_shared/correlation.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
 const log = createLogger('executar-analise-preditiva');
 
 interface ResultadoEmpresa {
@@ -453,15 +454,7 @@ export const handler = async (req: Request): Promise<Response> => {
       error_message: mensagemErro(error),
       context: contextoErro(error),
     });
-    return new Response(
-      JSON.stringify({
-        error: error instanceof Error ? error.message : 'Erro desconhecido',
-      }),
-      {
-        status: 500,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      }
-    );
+    return problem(req, 'INTERNAL', error instanceof Error ? error.message : 'Erro desconhecido');
   }
 };
 

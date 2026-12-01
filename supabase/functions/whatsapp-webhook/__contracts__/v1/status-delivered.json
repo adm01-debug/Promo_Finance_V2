@@ -1,0 +1,19 @@
+{
+  "descricao": "Status de entrega: a v2 só torna messageId obrigatório (a v1 já o envia).",
+  "headers": {
+    "x-webhook-token": "whatsapp-compat"
+  },
+  "v1": {
+    "event": "message-status",
+    "messageId": "wamid.1",
+    "status": "delivered",
+    "from": "5511999990000"
+  },
+  "v2": {
+    "event": "message-status",
+    "messageId": "wamid.1",
+    "status": "delivered",
+    "from": "5511999990000"
+  },
+  "efeitos": ["PATCH execucoes_cobranca"]
+}

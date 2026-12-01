@@ -1,0 +1,44 @@
+{
+  "type": "object",
+  "properties": {
+    "event": {
+      "type": "string"
+    },
+    "payment": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "required": ["id"],
+      "additionalProperties": true
+    },
+    "transfer": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "transactionReceiptUrl": {
+          "type": "string"
+        }
+      },
+      "required": ["id"],
+      "additionalProperties": true
+    },
+    "id": {
+      "type": "string",
+      "x-trim": true,
+      "minLength": 1
+    }
+  },
+  "required": ["event", "id"],
+  "additionalProperties": true
+}

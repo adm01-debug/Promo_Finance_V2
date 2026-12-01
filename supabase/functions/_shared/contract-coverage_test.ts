@@ -39,7 +39,7 @@ function corpoDoRamo(source: string, apos: number): string {
  * Endpoints cujo ramo de falha de schema responde 400 na prática.
  *
  * A versão anterior deste guard era um regex único exigindo a forma literal
- * `return new Response(JSON.stringify({ error: ... status: 400`. Ele passava
+ * `return new Response(JSON.stringify({ error: ... ` com o status 400 literal. Ele passava
  * verde sobre 21 violações, porque quase ninguém escreve a resposta assim: a
  * maioria usa um helper local (`json`, `jsonComCors`, `resposta`, `erro`) que
  * o regex não enxergava. Um guard que só reconhece uma forma de escrever não
@@ -55,6 +55,14 @@ function corpoDoRamo(source: string, apos: number): string {
  * vem de `erros.validacao` em `_shared/http-errors.ts`.
  */
 const DIVIDA_400_CONHECIDA: readonly string[] = [];
+
+/**
+ * Exceções por PROTOCOLO, não dívida: o contrato externo manda 400.
+ * `scim-server`: RFC 7644 §3.12 — erro de requisição SCIM é 400 com
+ * `scimType` (invalidSyntax/invalidValue) no envelope SCIM, que é o que os
+ * IdPs de provisionamento interpretam (E-167).
+ */
+const EXCECAO_PROTOCOLO_400: readonly string[] = ['scim-server'];
 
 function endpointsComSchemaEm400(source: string): boolean {
   // `success` é o discriminante de todos os validadores do projeto
@@ -118,6 +126,161 @@ Deno.test('nenhum handler remonta o 422 a partir de `<validador>.error` (E-155)'
   assertEquals(ofensores, [], `Use \`return <validador>.response\`: ${ofensores.join(', ')}`);
 });
 
+/** Arquivos de código de função (fora de `_shared/` e sem os testes) — E-157. */
+async function* fontesDeFuncao(dir: URL = FUNCTIONS_ROOT, rel = ''): AsyncGenerator<string> {
+  for await (const entry of Deno.readDir(dir)) {
+    const caminho = rel ? `${rel}/${entry.name}` : entry.name;
+    if (entry.isDirectory) {
+      if (!rel && entry.name === '_shared') continue;
+      if (entry.name === '__fixtures__' || entry.name === 'node_modules') continue;
+      yield* fontesDeFuncao(new URL(`${entry.name}/`, dir), caminho);
+    } else if (/\.tsx?$/.test(entry.name) && !/(_test|\.test)\.tsx?$|^test_/.test(entry.name)) {
+      yield caminho;
+    }
+  }
+}
+
+Deno.test('nenhuma função monta erro ad-hoc `JSON.stringify({ error })` (E-157)', async () => {
+  // Erro sai de `problem()`/`erros.*` em `_shared/http-errors.ts`:
+  // `{ code, message, fields?, request_id }`. O corpo `{ error }` à mão era o
+  // formato que o app e o n8n não conseguiam tratar de forma uniforme.
+  const ofensores: string[] = [];
+  for await (const caminho of fontesDeFuncao()) {
+    const fonte = await Deno.readTextFile(new URL(caminho, FUNCTIONS_ROOT));
+    if (/JSON\.stringify\(\s*\{\s*error\b/.test(fonte)) ofensores.push(caminho);
+  }
+  assertEquals(
+    ofensores,
+    [],
+    `Use problem()/erros.* de _shared/http-errors.ts em vez de {error}: ${ofensores.join(', ')}`
+  );
+});
+
+/**
+ * Corpo de resposta com a chave `error` fora do envelope `{ code, message }`,
+ * em qualquer forma de escrever: `JSON.stringify({ error })`, helper local
+ * (`json({ error: ... }, 401)`, `jsonComCors(...)`, `res(...)`) e o envelope
+ * `{ ok|success: false, error }`. Fica de fora a desestruturação
+ * `.then(({ error: e }) => ...)`, o `{ data, error: null }` de mock e `push()`.
+ */
+const CORPO_COM_ERROR =
+  /(\w+)\(\s*\{[^{}()]*?(?<=[{,]\s*)error\s*(?=[:,}])(?!:\s*null\b)(?![^{}]*\}\s*\)\s*=>)/g;
+
+function corposComError(fonte: string): number {
+  return [...fonte.matchAll(CORPO_COM_ERROR)].filter((m) => m[1] !== 'push').length;
+}
+
+/**
+ * Dívida de corpo `{ error }` por arquivo (E-158), listada em docs/api/ERROS.md.
+ * `external-data` (EXTERNAL_DB_NOT_CONFIGURED) e o evento SSE de erro de
+ * `gerar-pacote-evidencias` são contrato lido pelo app; o resto é migrar para
+ * `problem()` conferindo o consumidor.
+ */
+const DIVIDA_CORPO_ERROR: Readonly<Record<string, number>> = {
+  'aceitar-convite/index.ts': 12,
+  'api-keys-manage/index.ts': 1,
+  'bling-proxy/index.ts': 11,
+  'ci-security-gate-log/index.ts': 4,
+  'comparar-benchmark-setorial/index.ts': 3,
+  'consulta-tributaria/index.ts': 12,
+  'convidar-contador/index.ts': 5,
+  'convidar-usuario/index.ts': 1,
+  'digest-silenciamentos-erro/index.ts': 2,
+  'enviar-convite-organizacao/index.ts': 9,
+  'enviar-digest-conformidade/index.ts': 12,
+  'executar-regua-cobranca/index.ts': 4,
+  'executar-relatorios/index.ts': 1,
+  'external-data/index.ts': 1,
+  'gerar-alertas-tributarios/index.ts': 1,
+  'gerar-alertas/index.ts': 1,
+  'gerar-dre-tributaria/index.ts': 3,
+  'gerar-heatmap-tributario/index.ts': 3,
+  'gerar-pacote-evidencias/index.ts': 1,
+  'gerar-snapshots-conformidade/index.ts': 8,
+  'mcp-query/index.ts': 29,
+  'monitor-health/index.ts': 1,
+  'monitorar-erros-frontend/index.ts': 2,
+  'n8n-callback/index.ts': 7,
+  'notify-performance-alert/index.ts': 2,
+  'open-finance/index.ts': 1,
+  'overlay-rejeicoes-auditoria/index.ts': 7,
+  'prever-carga-tributaria/index.ts': 3,
+  'reprocessar-creditos-ibscbs/index.ts': 1,
+  'sefaz-dfe-dispatcher/index.ts': 1,
+  'sso-callback/index.ts': 6,
+  'sso-generate-metadata/index.ts': 2,
+  'sso-initiate/index.ts': 6,
+  'sso-logout/index.ts': 4,
+  'sync-aliquota-referencia/index.ts': 2,
+  'sync-catalogo-cclasstrib/index.ts': 4,
+  'sync-catalogo-ncm-nbs/index.ts': 2,
+  'sync-fundamentacao-legal/index.ts': 2,
+  'sync-profile-to-bitrix/index.ts': 7,
+  'validar-token-contador/index.ts': 9,
+  'whatsapp-ia-proativo/index.ts': 17,
+};
+
+Deno.test('o regex de corpo `{ error }` pega as formas conhecidas e ignora as inocentes', () => {
+  const pega = [
+    `return new Response(JSON.stringify({ error: 'x' }), { status: 500 })`,
+    `return json({ error: 'unauthorized' }, 401)`,
+    `return jsonComCors({ error, message }, status, req)`,
+    `return res(\n  { ok: false, error: 'sync_failed', details: 'y' },\n  500\n)`,
+    `return new Response(JSON.stringify({ success: false, error: msg }), init)`,
+  ];
+  const ignora = [
+    `supabase.from('t').insert(x).then(({ error: insertErr }) => insertErr)`,
+    `Promise.resolve({ data: [], error: null })`,
+    `results.push({ id, ok: !error, error: error?.message })`,
+    `return problem(req, 'INTERNAL', msg, undefined, { details: error })`,
+    `logger.error('falhou', err)`,
+  ];
+  assertEquals(pega.map(corposComError), [1, 1, 1, 1, 1]);
+  assertEquals(ignora.map(corposComError), [0, 0, 0, 0, 0]);
+});
+
+Deno.test('a dívida de corpo `{ error }` fora do envelope não cresce (E-158)', async () => {
+  // Catraca nos dois sentidos, como a do 400: cresceu → vermelho; diminuiu sem
+  // atualizar DIVIDA_CORPO_ERROR (e o ERROS.md) → vermelho também.
+  const encontrados: Record<string, number> = {};
+  for await (const caminho of fontesDeFuncao()) {
+    const n = corposComError(await Deno.readTextFile(new URL(caminho, FUNCTIONS_ROOT)));
+    if (n > 0) encontrados[caminho] = n;
+  }
+  const cresceu = Object.entries(encontrados)
+    .filter(([f, n]) => n > (DIVIDA_CORPO_ERROR[f] ?? 0))
+    .map(([f, n]) => `${f} (${DIVIDA_CORPO_ERROR[f] ?? 0} → ${n})`);
+  const diminuiu = Object.entries(DIVIDA_CORPO_ERROR)
+    .filter(([f, n]) => (encontrados[f] ?? 0) < n)
+    .map(([f, n]) => `${f} (${n} → ${encontrados[f] ?? 0})`);
+  assertEquals(
+    cresceu,
+    [],
+    `Erro sai de problem()/erros.* com {code,message}, não {error}: ${cresceu.join(', ')}`
+  );
+  assertEquals(
+    diminuiu,
+    [],
+    `Dívida paga — atualize DIVIDA_CORPO_ERROR e docs/api/ERROS.md: ${diminuiu.join(', ')}`
+  );
+});
+
+Deno.test('nenhuma função responde `status` 400 literal (E-158)', async () => {
+  // Semântica em docs/api/ERROS.md: entrada inválida (schema, JSON, regra de
+  // negócio) é 422; auth 401/403; segredo ausente 503. O 400 genérico
+  // misturava esses casos e não dizia ao cliente o que corrigir.
+  const ofensores: string[] = [];
+  for await (const caminho of fontesDeFuncao()) {
+    const fonte = await Deno.readTextFile(new URL(caminho, FUNCTIONS_ROOT));
+    if (/\bstatus\s*:\s*400\b/.test(fonte)) ofensores.push(caminho);
+  }
+  assertEquals(
+    ofensores,
+    [],
+    `Use problem()/erros.* (422/401/403/503) em vez de 400: ${ofensores.join(', ')}`
+  );
+});
+
 Deno.test('a dívida de 400 para falha de schema não cresce', async () => {
   // Catraca, não asserção de lista vazia: a asserção limpa seria uma mentira
   // com 19 violações no disco, e a saída honesta não é apagar o teste nem
@@ -137,7 +300,9 @@ Deno.test('a dívida de 400 para falha de schema não cresce', async () => {
     }
   }
 
-  const novos = encontrados.filter((e) => !DIVIDA_400_CONHECIDA.includes(e));
+  const novos = encontrados.filter(
+    (e) => !DIVIDA_400_CONHECIDA.includes(e) && !EXCECAO_PROTOCOLO_400.includes(e)
+  );
   const jaCorrigidos = DIVIDA_400_CONHECIDA.filter((e) => !encontrados.includes(e));
 
   assertEquals(
@@ -165,8 +330,67 @@ Deno.test('bling autentica o corpo bruto antes de validar ou gravar', async () =
   assertEquals(validation < claim, true);
 });
 
+// E-171: auth → rate limit → parse → validate → idempotência nos 5 webhooks.
+// Quem usa `webhookPipeline(` herda a ordem do helper (coberta em
+// webhook-pipeline_test.ts); os demais são conferidos pela posição no fonte.
+const ORDEM_WEBHOOKS: Record<string, string[]> = {
+  'bling-webhook': [
+    'authenticateWebhook(',
+    'checkRateLimit(',
+    'JSON.parse(rawBody)',
+    'validateVersionedContract(',
+    'processWithIdempotency(',
+  ],
+  'n8n-callback': [
+    'authorizeHmacOrSharedSecret(',
+    'deps.rateLimit(',
+    'JSON.parse(',
+    'validatePayload(',
+  ],
+};
+
+Deno.test(
+  'E-171: webhooks seguem auth → rate limit → parse → validate → idempotência',
+  async () => {
+    for (const endpoint of [
+      'asaas-webhook',
+      'bitrix24-webhook',
+      'bling-webhook',
+      'n8n-callback',
+      'whatsapp-webhook',
+    ]) {
+      const source = await Deno.readTextFile(new URL(`../${endpoint}/index.ts`, import.meta.url));
+      const ordem = ORDEM_WEBHOOKS[endpoint] ?? [
+        'webhookPipeline(',
+        'auth:',
+        'rateLimit:',
+        'validate:',
+        'processWithIdempotency(',
+      ];
+      const posicoes = ordem.map((trecho) => source.indexOf(trecho));
+      for (const [i, pos] of posicoes.entries()) {
+        assertEquals(pos >= 0, true, `${endpoint}: não achei "${ordem[i]}"`);
+        if (i > 0) {
+          assertEquals(
+            posicoes[i - 1] < pos,
+            true,
+            `${endpoint}: "${ordem[i - 1]}" deve vir antes de "${ordem[i]}"`
+          );
+        }
+      }
+    }
+    const n8n = await Deno.readTextFile(new URL('../n8n-callback/index.ts', import.meta.url));
+    assertEquals(n8n.includes('rateLimitPorIp('), true, 'n8n-callback sem rate limit real');
+  }
+);
+
 Deno.test('webhooks com efeitos colaterais usam idempotência atômica', async () => {
-  for (const endpoint of ['bling-webhook', 'bitrix24-webhook', 'whatsapp-webhook']) {
+  for (const endpoint of [
+    'asaas-webhook',
+    'bling-webhook',
+    'bitrix24-webhook',
+    'whatsapp-webhook',
+  ]) {
     const source = await Deno.readTextFile(new URL(`../${endpoint}/index.ts`, import.meta.url));
     assertEquals(
       source.includes('processWithIdempotency('),

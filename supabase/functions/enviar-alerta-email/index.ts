@@ -13,6 +13,7 @@ import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { assuntoSeguro, escaparHtml, textoParaHtml } from './html.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
 const log = createLogger('enviar-alerta-email');
 
 const corsHeaders = {
@@ -270,10 +271,7 @@ export const handler = async (req: Request): Promise<Response> => {
       context: contextoErro(error),
     });
     const message = error instanceof Error ? error.message : 'Erro desconhecido';
-    return new Response(JSON.stringify({ error: message }), {
-      status: 500,
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-    });
+    return problem(req, 'INTERNAL', message);
   }
 };
 

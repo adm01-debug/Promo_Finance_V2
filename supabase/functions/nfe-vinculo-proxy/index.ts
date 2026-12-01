@@ -158,6 +158,6 @@ function defaultDeps(): HandlerDeps {
   };
 }
 
-if (!Deno.env.get('DENO_TESTING')) {
+if (import.meta.main) {
   Deno.serve(withEdgeObservability('nfe-vinculo-proxy', createHandler(defaultDeps())));
 }

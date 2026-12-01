@@ -13,6 +13,7 @@ import { z } from '../_shared/zod.ts';
 import { createValidationErrorResponse } from '../_shared/contract-response.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
 
 const ALERT_TYPES = ['financeiro', 'tributario', 'preditivo', 'health-score'] as const;
 type AlertType = (typeof ALERT_TYPES)[number];
@@ -46,10 +47,15 @@ Deno.serve(
 
       if (!ALERT_TYPES.includes(tipo)) {
         logger.warn('tipo inválido', { tipo });
-        return new Response(JSON.stringify({ error: 'tipo inválido', allowed: ALERT_TYPES }), {
-          headers,
-          status: 400,
-        });
+        return problem(
+          req,
+          'VALIDATION_ERROR',
+          'tipo inválido',
+          undefined,
+          { allowed: ALERT_TYPES },
+          undefined,
+          headers
+        );
       }
 
       const targetFunction = FUNCTION_MAP[tipo];
@@ -78,12 +84,14 @@ Deno.serve(
       return new Response(data, { headers, status: resp.status });
     } catch (err) {
       logger.error('dispatch failed', { error: (err as Error).message });
-      return new Response(
-        JSON.stringify({ error: (err as Error).message, request_id: requestId }),
-        {
-          headers,
-          status: 500,
-        }
+      return problem(
+        req,
+        'INTERNAL',
+        (err as Error).message,
+        undefined,
+        { request_id: requestId },
+        undefined,
+        headers
       );
     }
   })

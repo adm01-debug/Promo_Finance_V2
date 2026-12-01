@@ -140,7 +140,8 @@ function mockSupabase(layout: {
             message: 'duplicate key value violates unique constraint partidas_pk',
             details: 'Já existe partida para este lançamento',
           }),
-          { status: 400, headers: { 'Content-Type': 'application/json' } }
+          // PostgREST responde 409 para violação de unicidade (23505).
+          { status: 409, headers: { 'Content-Type': 'application/json' } }
         );
       }
       calls.push({

@@ -211,7 +211,8 @@ Deno.test({
       assertEquals(response.status, 503);
       assertEquals(response.headers.get('Retry-After'), '1');
       const body = await response.json();
-      assertEquals(body.error, 'rate_limit_indisponivel');
+      assertEquals(body.code, 'UPSTREAM_ERROR');
+      assertEquals(body.message, 'rate_limit_indisponivel');
     } finally {
       globalThis.fetch = originalFetch;
       restoreEnv();
