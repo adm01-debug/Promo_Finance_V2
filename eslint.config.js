@@ -54,7 +54,7 @@ export default tseslint.config(
       // ─── Fonte única de configuração ───────────────────────────────────────────────────────────────────────────────────────
       // Nenhum arquivo pode ler `import.meta.env.VITE_*` diretamente.
       // Toda configuração passa por src/config/env.ts (validada com Zod).
-      // Excepções explícitas: env.ts (fonte) e useWebPushSubscription.ts (VAPID).
+      // Exceção explícita: env.ts (fonte).
       "no-restricted-syntax": [
         "error",
         {
@@ -115,10 +115,8 @@ export default tseslint.config(
     },
   },
   // env.ts é a única fonte legítima para leitura direta de VITE_*
-  // useWebPushSubscription.ts lê VITE_VAPID_PUBLIC_KEY diretamente
-  // (VAPID não está centralizado no env.ts por ser uma feature-flag opcional)
   {
-    files: ["src/config/env.ts", "src/hooks/useWebPushSubscription.ts"],
+    files: ["src/config/env.ts"],
     rules: {
       "no-restricted-syntax": "off",
     },
