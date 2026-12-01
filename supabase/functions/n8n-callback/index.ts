@@ -13,14 +13,8 @@ import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { timingSafeEqual } from '../_shared/string-utils.ts';
+import { schema } from './schema.ts';
 const log = createLogger('n8n-callback');
-
-const schema = z
-  .object({
-    action: z.enum(['create_task', 'create_alert', 'log']),
-    payload: z.record(z.unknown()),
-  })
-  .passthrough();
 
 type Action = z.infer<typeof schema>['action'];
 type CallbackBody = z.infer<typeof schema>;

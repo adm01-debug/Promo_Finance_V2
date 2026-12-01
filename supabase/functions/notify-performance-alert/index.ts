@@ -8,24 +8,7 @@ import { VALIDATION_ERROR_CODE } from '../_shared/contract-response.ts';
 import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
 import { corsHeaders, corsHeadersPara } from '../_shared/cors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
-
-const alertShape = z
-  .object({
-    id: z.string().optional(),
-    source: z.string().optional(),
-    alert_key: z.string().optional(),
-    severity: z.string(),
-    reason: z.string().nullable().optional(),
-    current_value: z.number().nullable().optional(),
-    baseline_value: z.number().nullable().optional(),
-    ratio: z.number().nullable().optional(),
-    sample_count: z.number().nullable().optional(),
-    query_snippet: z.string().nullable().optional(),
-    created_at: z.string().optional(),
-  })
-  .passthrough();
-
-const schema = z.union([z.object({ alert: alertShape }).passthrough(), alertShape]);
+import { alertShape, schema } from './schema.ts';
 
 type AlertBody = { alert: AlertPayload } | AlertPayload;
 

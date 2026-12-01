@@ -4,12 +4,12 @@
 import { createErrorResponse } from '../_shared/validation.ts';
 import { createLogger } from '../_shared/logger.ts';
 import { markSuccess, markFailure } from '../_shared/webhook-idempotency.ts';
-import { z } from '../_shared/zod.ts';
 import { createValidationErrorResponse } from '../_shared/contract-response.ts';
 import { exigirChamadaInterna } from '../_shared/auth-guard.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { depsServicoPadrao, type DepsServico } from '../_shared/handler-deps.ts';
+import { RetryBodySchema } from './schema.ts';
 
 /** E-160: dependências injetáveis do worker (auth interna e HTTP de replay). */
 export interface DepsRetryWorker extends DepsServico {
@@ -24,7 +24,6 @@ const depsPadrao: DepsRetryWorker = {
 };
 
 const logger = createLogger('webhook-retry-worker');
-const RetryBodySchema = z.object({ limit: z.number().int().min(1).max(200).optional() }).strict();
 
 // Mapa source → função de reprocessamento. Cada handler recebe o payload salvo
 // e deve reexecutar a lógica de negócio de forma idempotente.

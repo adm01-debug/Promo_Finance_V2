@@ -17,15 +17,8 @@ import { corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
+import { PapelSchema, ConviteSchema } from './schema.ts';
 const log = createLogger('convidar-usuario');
-
-const PapelSchema = z.enum(['admin', 'financeiro', 'operacional', 'visualizador']);
-const ConviteSchema = z
-  .object({
-    email: z.string().trim().email().max(255),
-    role: PapelSchema,
-  })
-  .strict();
 
 type Papel = z.infer<typeof PapelSchema>;
 
