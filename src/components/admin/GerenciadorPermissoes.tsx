@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { toast } from 'sonner';
 import { logger } from '@/lib/logger';
+import { useConfirm } from '@/hooks/useConfirm';
 import {
   Shield,
   Users,
@@ -79,6 +80,7 @@ export function GerenciadorPermissoes() {
   const [isSaving, setIsSaving] = useState(false);
   const [pendingChanges, setPendingChanges] = useState<Map<string, boolean>>(new Map());
   const [activeRole, setActiveRole] = useState<Role>('admin');
+  const { confirmar, confirmDialog } = useConfirm();
 
   useEffect(() => {
     fetchData();
@@ -179,6 +181,24 @@ export function GerenciadorPermissoes() {
     }
   };
 
+  // Revogar permissão tira acesso de todos os usuários do papel: pede
+  // confirmação quando o lote salvo remove alguma (E-117). Só adições salvam direto.
+  const solicitarSalvar = () => {
+    const remocoes = [...pendingChanges.values()].filter((v) => !v).length;
+    if (remocoes === 0) {
+      void saveChanges();
+      return;
+    }
+    confirmar(
+      {
+        title: `Revogar ${remocoes} permiss${remocoes > 1 ? 'ões' : 'ão'}?`,
+        description: 'Os usuários dos papéis alterados perdem esse acesso assim que salvar.',
+        confirmText: 'Salvar e revogar',
+      },
+      saveChanges
+    );
+  };
+
   const discardChanges = () => {
     setPendingChanges(new Map());
   };
@@ -240,7 +260,7 @@ export function GerenciadorPermissoes() {
                   <XCircle className="h-4 w-4 mr-1" />
                   Descartar
                 </Button>
-                <Button size="sm" onClick={saveChanges} disabled={isSaving}>
+                <Button size="sm" onClick={solicitarSalvar} disabled={isSaving}>
                   {isSaving ? (
                     <Loader2 className="h-4 w-4 mr-1 animate-spin" />
                   ) : (
@@ -373,6 +393,7 @@ export function GerenciadorPermissoes() {
           ))}
         </Tabs>
       </CardContent>
+      {confirmDialog}
     </Card>
   );
 }

@@ -171,6 +171,7 @@ export function ContingenciaRulesList({
                           aria-label="Excluir regra"
                           variant="ghost"
                           size="icon"
+                          aria-label={`Excluir regra ${rule.name}`}
                           onClick={() => onDeleteRule(rule.id)}
                           className="text-destructive hover:text-destructive hover:bg-destructive/10"
                         >

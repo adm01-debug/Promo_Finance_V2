@@ -8,6 +8,7 @@ import { validarMagicBytes } from '@/lib/magic-bytes';
 import { mustSucceed } from '@/lib/supabase-write';
 import { caminhoNoStorage, BUCKET_FINANCEIRO as BUCKET } from '@/lib/storage-path';
 import { abrirAbaVazia } from '@/lib/open-external';
+import { useConfirm } from '@/hooks/useConfirm';
 
 interface AnexoListProps {
   entidadeId: string;
@@ -18,6 +19,7 @@ interface AnexoListProps {
 export function AnexoList({ entidadeId, entidadeTipo, readonly = false }: AnexoListProps) {
   const qc = useQueryClient();
   const [uploading, setUploading] = useState(false);
+  const { confirmar, confirmDialog } = useConfirm();
 
   const { data: anexos = [], isLoading } = useQuery({
     queryKey: ['anexos', entidadeTipo, entidadeId],
@@ -262,7 +264,17 @@ export function AnexoList({ entidadeId, entidadeTipo, readonly = false }: AnexoL
                   variant="ghost"
                   size="icon"
                   className="h-8 w-8 text-muted-foreground hover:text-destructive"
-                  onClick={() => deleteMutation.mutate(anexo)}
+                  aria-label={`Excluir anexo ${anexo.nome_arquivo}`}
+                  onClick={() =>
+                    confirmar(
+                      {
+                        title: `Excluir o anexo "${anexo.nome_arquivo}"?`,
+                        description:
+                          'O arquivo é apagado do armazenamento e não pode ser recuperado.',
+                      },
+                      () => deleteMutation.mutate(anexo)
+                    )
+                  }
                 >
                   <Trash2 className="h-4 w-4" />
                 </Button>
@@ -278,6 +290,7 @@ export function AnexoList({ entidadeId, entidadeTipo, readonly = false }: AnexoL
           </div>
         )}
       </div>
+      {confirmDialog}
     </div>
   );
 }
