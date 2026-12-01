@@ -251,7 +251,7 @@ const ResizableSheetContent = React.forwardRef<
             isResizing && 'bg-primary/30'
           )}
         >
-          <div className="absolute left-0 top-1/2 -translate-y-1/2 p-1 opacity-0 group-hover:opacity-100 transition-opacity">
+          <div className="absolute left-0 top-1/2 -translate-y-1/2 p-1 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity">
             <GripVertical className="h-4 w-4 text-muted-foreground" />
           </div>
         </div>

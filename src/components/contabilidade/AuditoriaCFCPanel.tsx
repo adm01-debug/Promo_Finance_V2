@@ -60,7 +60,7 @@ export function AuditoriaCFCPanel({ resultado, empresa, className, compact = fal
         className
       )}
     >
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+      <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent pointer-events-none opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-700" />
       <CardHeader className="p-8 pb-4">
         <div className="flex flex-wrap items-start justify-between gap-6">
           <div className="flex items-center gap-5">

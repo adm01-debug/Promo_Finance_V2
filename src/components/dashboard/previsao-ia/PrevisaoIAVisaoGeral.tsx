@@ -37,7 +37,7 @@ export function PrevisaoIAVisaoGeral({ indicadores, inadimplencia, getTendenciaI
           </h3>
           <div className="grid gap-4 grid-cols-2 md:grid-cols-5">
             <Card className="relative group overflow-hidden border-white/5 bg-card/5 backdrop-blur-xl transition-all hover:scale-105">
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100" />
+              <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 group-focus-within:opacity-100" />
               <CardContent className="p-4 flex flex-col items-center justify-center text-center relative z-10">
                 <Clock className="h-5 w-5 text-primary mb-2 opacity-60" />
                 <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60 mb-1">
@@ -50,7 +50,7 @@ export function PrevisaoIAVisaoGeral({ indicadores, inadimplencia, getTendenciaI
             </Card>
 
             <Card className="relative group overflow-hidden border-white/5 bg-card/5 backdrop-blur-xl transition-all hover:scale-105">
-              <div className="absolute inset-0 bg-gradient-to-br from-streak/5 to-transparent opacity-0 group-hover:opacity-100" />
+              <div className="absolute inset-0 bg-gradient-to-br from-streak/5 to-transparent opacity-0 group-hover:opacity-100 group-focus-within:opacity-100" />
               <CardContent className="p-4 flex flex-col items-center justify-center text-center relative z-10">
                 <Clock className="h-5 w-5 text-streak mb-2 opacity-60" />
                 <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60 mb-1">
@@ -63,7 +63,7 @@ export function PrevisaoIAVisaoGeral({ indicadores, inadimplencia, getTendenciaI
             </Card>
 
             <Card className="relative group overflow-hidden border-white/5 bg-card/5 backdrop-blur-xl transition-all hover:scale-105">
-              <div className="absolute inset-0 bg-gradient-to-br from-secondary/5 to-transparent opacity-0 group-hover:opacity-100" />
+              <div className="absolute inset-0 bg-gradient-to-br from-secondary/5 to-transparent opacity-0 group-hover:opacity-100 group-focus-within:opacity-100" />
               <CardContent className="p-4 flex flex-col items-center justify-center text-center relative z-10">
                 <Activity className="h-5 w-5 text-secondary mb-2 opacity-60" />
                 <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60 mb-1">
@@ -74,7 +74,7 @@ export function PrevisaoIAVisaoGeral({ indicadores, inadimplencia, getTendenciaI
             </Card>
 
             <Card className="relative group overflow-hidden border-white/5 bg-card/5 backdrop-blur-xl transition-all hover:scale-105">
-              <div className="absolute inset-0 bg-gradient-to-br from-success/5 to-transparent opacity-0 group-hover:opacity-100" />
+              <div className="absolute inset-0 bg-gradient-to-br from-success/5 to-transparent opacity-0 group-hover:opacity-100 group-focus-within:opacity-100" />
               <CardContent className="p-4 flex flex-col items-center justify-center text-center relative z-10">
                 <Wallet className="h-5 w-5 text-success mb-2 opacity-60" />
                 <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60 mb-1">
@@ -85,7 +85,7 @@ export function PrevisaoIAVisaoGeral({ indicadores, inadimplencia, getTendenciaI
             </Card>
 
             <Card className="relative group overflow-hidden border-white/5 bg-card/5 backdrop-blur-xl transition-all hover:scale-105 md:col-span-1">
-              <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-transparent opacity-0 group-hover:opacity-100" />
+              <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-transparent opacity-0 group-hover:opacity-100 group-focus-within:opacity-100" />
               <CardContent className="p-4 flex flex-col items-center justify-center text-center relative z-10">
                 <DollarSign className="h-5 w-5 text-blue-500 mb-2 opacity-60" />
                 <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60 mb-1">

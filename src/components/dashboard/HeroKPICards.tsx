@@ -76,7 +76,7 @@ export function HeroKPICard({
     >
       <div
         className={cn(
-          'absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -mr-16 -mt-16 blur-3xl transition-opacity group-hover:opacity-100 opacity-50',
+          'absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -mr-16 -mt-16 blur-3xl transition-opacity group-hover:opacity-100 group-focus-within:opacity-100 opacity-50',
           size === 'hero' ? 'opacity-70' : 'opacity-0',
           riskLevel === 'critical' && 'bg-rose-500/10'
         )}

@@ -129,7 +129,7 @@ export function ContasReceberKanban({ contas, onSelectConta }: ContasReceberKanb
                           col.bg
                         )}
                       >
-                        <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                        <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity" />
 
                         <div className="relative z-10">
                           <div className="flex justify-between items-start gap-2">

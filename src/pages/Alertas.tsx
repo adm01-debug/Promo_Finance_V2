@@ -276,7 +276,7 @@ export default function Alertas() {
                         </div>
                         <Button
                           size="sm"
-                          className="gap-1 opacity-70 group-hover:opacity-100 transition-opacity"
+                          className="gap-1 opacity-70 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity"
                           onClick={() => handleNavigate(alerta)}
                         >
                           Resolver<span className="h-3 w-3">→</span>

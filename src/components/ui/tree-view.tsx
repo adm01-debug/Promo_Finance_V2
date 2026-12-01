@@ -243,7 +243,7 @@ function TreeNodeComponent({ node, level }: { node: TreeNode; level: number }) {
                 e.stopPropagation();
                 setShowMenu(!showMenu);
               }}
-              className="p-1 rounded hover:bg-accent opacity-0 group-hover:opacity-100 transition-opacity"
+              className="p-1 rounded hover:bg-accent opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity"
             >
               <MoreHorizontal className="w-4 h-4" />
             </button>

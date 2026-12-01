@@ -297,7 +297,7 @@ export default function Compras() {
                         <Button
                           variant="ghost"
                           size="icon"
-                          className="rounded-full hover:bg-primary/10 hover:text-primary opacity-0 group-hover:opacity-100 transition-opacity"
+                          className="rounded-full hover:bg-primary/10 hover:text-primary opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity"
                           onClick={(e) => {
                             e.stopPropagation();
                             setPedidoSelecionado(pedido);

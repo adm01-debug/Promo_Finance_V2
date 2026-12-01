@@ -76,7 +76,7 @@ export function DetailsDialog({ open, onOpenChange, selectedBlock }: DetailsDial
             </div>
 
             <div className="p-5 rounded-2xl bg-black/40 border border-white/5 font-mono text-xs overflow-hidden relative group">
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+              <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity" />
               <p className="text-primary font-black mb-2 flex items-center gap-2">
                 <Lock className="h-3 w-3" /> KEY:{' '}
                 {selectedBlock?.dados_tentativa?.idempotency_key || 'GERADA_PELO_SISTEMA'}

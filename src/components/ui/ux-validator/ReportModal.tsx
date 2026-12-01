@@ -135,9 +135,7 @@ export function ReportModal({ validationSteps, onClose }: Props) {
                   <div className="grid grid-cols-3 gap-3">
                     {(['desktop', 'tablet', 'mobile'] as const).map((bp) => {
                       const diffKey = `diff${bp.charAt(0).toUpperCase() + bp.slice(1)}` as
-                        | 'diffDesktop'
-                        | 'diffTablet'
-                        | 'diffMobile';
+                        'diffDesktop' | 'diffTablet' | 'diffMobile';
                       return (
                         <div key={bp} className="space-y-2 group">
                           <div className="flex items-center justify-between px-1">
@@ -157,7 +155,7 @@ export function ReportModal({ validationSteps, onClose }: Props) {
                               alt={bp}
                             />
                             {step.screenshots?.[diffKey] && (
-                              <div className="absolute inset-0 z-10 opacity-0 group-hover:opacity-100 transition-all duration-500 backdrop-blur-[2px]">
+                              <div className="absolute inset-0 z-10 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-all duration-500 backdrop-blur-[2px]">
                                 <img
                                   src={step.screenshots?.[diffKey]}
                                   className="w-full h-full object-cover mix-blend-screen bg-rose-600/20"

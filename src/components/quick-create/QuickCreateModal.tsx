@@ -156,7 +156,7 @@ export function QuickCreateModal({ open, onOpenChange }: QuickCreateModalProps) 
               <p className="font-medium text-foreground">{entity.label}</p>
               <p className="text-xs text-muted-foreground">{entity.description}</p>
             </div>
-            <ArrowRight className="h-4 w-4 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
+            <ArrowRight className="h-4 w-4 text-muted-foreground opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity" />
           </motion.button>
         );
       })}

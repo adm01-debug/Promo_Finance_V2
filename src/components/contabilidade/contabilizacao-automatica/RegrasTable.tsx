@@ -210,7 +210,7 @@ export function RegrasTable({
                       <Button
                         size="icon"
                         variant="ghost"
-                        className="h-6 w-6 absolute -right-6 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity"
+                        className="h-6 w-6 absolute -right-6 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity"
                         title="Restaurar contas"
                         onClick={() =>
                           setEditingRegra({

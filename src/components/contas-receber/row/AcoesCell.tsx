@@ -60,7 +60,7 @@ export function AcoesCell({
                 <Button
                   variant="outline"
                   size="icon"
-                  className="h-9 w-9 rounded-xl border-white/5 bg-card/5 hover:bg-primary hover:text-primary-foreground transition-all duration-300 opacity-0 group-hover:opacity-100"
+                  className="h-9 w-9 rounded-xl border-white/5 bg-card/5 hover:bg-primary hover:text-primary-foreground transition-all duration-300 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100"
                   onClick={() => onView(conta)}
                   aria-label="Visualizar"
                 >
@@ -78,7 +78,7 @@ export function AcoesCell({
                 <Button
                   variant="outline"
                   size="icon"
-                  className="h-9 w-9 rounded-xl border-white/5 bg-card/5 hover:bg-blue-500 hover:text-white transition-all duration-300 opacity-0 group-hover:opacity-100"
+                  className="h-9 w-9 rounded-xl border-white/5 bg-card/5 hover:bg-blue-500 hover:text-white transition-all duration-300 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100"
                   onClick={() => onEnviarCobranca(conta)}
                   aria-label="Enviar cobrança"
                 >
@@ -96,7 +96,7 @@ export function AcoesCell({
                 <Button
                   variant="outline"
                   size="icon"
-                  className="h-9 w-9 rounded-xl border-white/5 bg-card/5 hover:bg-success hover:text-primary-foreground transition-all duration-300 opacity-0 group-hover:opacity-100"
+                  className="h-9 w-9 rounded-xl border-white/5 bg-card/5 hover:bg-success hover:text-primary-foreground transition-all duration-300 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100"
                   onClick={() => onRegistrarRecebimento(conta)}
                   aria-label="Registrar recebimento"
                 >
@@ -115,7 +115,7 @@ export function AcoesCell({
             <Button
               variant="ghost"
               size="icon"
-              className="h-9 w-9 rounded-xl hover:bg-card/10 transition-all opacity-0 group-hover:opacity-100"
+              className="h-9 w-9 rounded-xl hover:bg-card/10 transition-all opacity-0 group-hover:opacity-100 group-focus-within:opacity-100"
             >
               <MoreHorizontal className="h-5 w-5" />
             </Button>

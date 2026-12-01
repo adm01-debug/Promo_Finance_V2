@@ -318,7 +318,7 @@ export const ConfiguracaoAprovacaoCard = () => {
                       <Button
                         variant="ghost"
                         size="icon"
-                        className="opacity-0 group-hover:opacity-100 transition-opacity text-destructive"
+                        className="opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity text-destructive"
                         disabled={excluirNivelMutation.isPending}
                         onClick={() => excluirNivelMutation.mutate(nivel.id)}
                       >

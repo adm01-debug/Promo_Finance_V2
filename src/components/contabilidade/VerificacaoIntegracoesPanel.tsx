@@ -130,7 +130,7 @@ export function VerificacaoIntegracoesPanel({ empresaId, ano }: Props) {
 
       {/* Resumo por origem */}
       <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-2xl rounded-[2.5rem] overflow-hidden ring-1 ring-white/10 relative group">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent pointer-events-none opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-700" />
         <CardHeader className="p-8 pb-4 relative z-10">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
@@ -180,7 +180,7 @@ export function VerificacaoIntegracoesPanel({ empresaId, ano }: Props) {
 
       {/* Lista detalhada com filtros */}
       <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-2xl rounded-[2.5rem] overflow-hidden ring-1 ring-white/10 relative group">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent pointer-events-none opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-700" />
         <CardHeader className="p-8 pb-4 relative z-10">
           <CardTitle className="text-xl font-black tracking-tight flex items-center gap-3">
             <Activity className="h-6 w-6 text-primary" />

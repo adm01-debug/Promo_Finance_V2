@@ -214,7 +214,7 @@ export function RegrasRoteamentoTab() {
                           variant="ghost"
                           size="icon"
                           onClick={() => handleRemoveRegra(regra.id)}
-                          className="text-destructive opacity-0 group-hover:opacity-100 transition-opacity"
+                          className="text-destructive opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity"
                         >
                           <Trash2 className="h-4 w-4" />
                         </Button>

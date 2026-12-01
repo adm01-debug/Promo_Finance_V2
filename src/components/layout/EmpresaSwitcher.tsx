@@ -144,7 +144,7 @@ export function EmpresaSwitcher() {
                     </motion.span>
                   )}
                   {!isActive && (
-                    <div className="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 blur-md rounded-xl transition-opacity" />
+                    <div className="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 blur-md rounded-xl transition-opacity" />
                   )}
                 </button>
               </TooltipTrigger>

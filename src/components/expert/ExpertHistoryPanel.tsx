@@ -134,7 +134,7 @@ export function ExpertHistoryPanel({
                       <Button
                         variant="ghost"
                         size="icon"
-                        className="h-8 w-8 opacity-0 group-hover:opacity-100 transition-opacity"
+                        className="h-8 w-8 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity"
                         onClick={(e) => onDeleteConversation(conv.id, e)}
                       >
                         <Trash2 className="h-4 w-4 text-destructive" />

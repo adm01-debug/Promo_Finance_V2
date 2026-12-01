@@ -63,7 +63,7 @@ export function RegressionTab({
               ) : (
                 <Layers className="h-8 w-8 text-foreground/10" />
               )}
-              <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+              <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity flex items-center justify-center">
                 <label className="cursor-pointer bg-card text-card-foreground px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-widest">
                   Upload Ref
                   <input type="file" className="hidden" accept="image/*" onChange={onFileChange} />
@@ -84,7 +84,7 @@ export function RegressionTab({
               ) : (
                 <Camera className="h-8 w-8 text-foreground/10" />
               )}
-              <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+              <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity flex items-center justify-center">
                 <Button
                   size="sm"
                   onClick={onCapture}

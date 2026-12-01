@@ -140,7 +140,7 @@ export function ContasReceberKPIs({
                 {...clickable(onKpiClick && (() => onKpiClick(kpi.filter)))}
               >
                 <CardContent className="p-6 relative">
-                  <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+                  <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-700" />
 
                   <div className="relative z-10 flex flex-col justify-between h-full gap-4">
                     <div className="flex items-start justify-between gap-4">

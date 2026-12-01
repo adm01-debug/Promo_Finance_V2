@@ -45,7 +45,7 @@ export function RecentAndFavorites({ collapsed }: RecentAndFavoritesProps) {
             <motion.div
               animate={{ rotate: isEmpresasOpen ? 180 : 0 }}
               transition={{ duration: 0.4, ease: 'backOut' }}
-              className="opacity-40 group-hover:opacity-100"
+              className="opacity-40 group-hover:opacity-100 group-focus-within:opacity-100"
             >
               <ChevronDown className="h-3.5 w-3.5" />
             </motion.div>
@@ -101,7 +101,7 @@ export function RecentAndFavorites({ collapsed }: RecentAndFavoritesProps) {
             <motion.div
               animate={{ rotate: isFavoritesOpen ? 180 : 0 }}
               transition={{ duration: 0.4, ease: 'backOut' }}
-              className="opacity-40 group-hover:opacity-100"
+              className="opacity-40 group-hover:opacity-100 group-focus-within:opacity-100"
             >
               <ChevronDown className="h-3.5 w-3.5" />
             </motion.div>
@@ -162,7 +162,7 @@ export function RecentAndFavorites({ collapsed }: RecentAndFavoritesProps) {
               <motion.div
                 animate={{ rotate: isRecentOpen ? 180 : 0 }}
                 transition={{ duration: 0.4, ease: 'backOut' }}
-                className="opacity-40 group-hover:opacity-100"
+                className="opacity-40 group-hover:opacity-100 group-focus-within:opacity-100"
               >
                 <ChevronDown className="h-3.5 w-3.5" />
               </motion.div>
