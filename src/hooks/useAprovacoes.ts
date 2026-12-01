@@ -492,12 +492,21 @@ export const useAprovarSolicitacao = () => {
         'aprovar a solicitação de pagamento'
       );
     },
-    onSuccess: () => {
+    onSuccess: (_data, solicitacaoId) => {
+      // Conta aprovada, lida do cache antes de invalidar: o toast ganha
+      // "Ver conta" até a linha na lista de contas a pagar (N-077).
+      const contaPagarId = queryClient
+        .getQueryData<SolicitacaoAprovacao[]>(['solicitacoes-pendentes'])
+        ?.find((s) => s.id === solicitacaoId)?.conta_pagar_id;
       queryClient.invalidateQueries({ queryKey: ['solicitacoes-aprovacao'] });
       queryClient.invalidateQueries({ queryKey: ['solicitacoes-pendentes'] });
       queryClient.invalidateQueries({ queryKey: ['contas-pagar'] });
-      // Use confetti toast for approval success
-      toastApprovalSuccess('O pagamento foi aprovado e liberado para execução.');
+      toastApprovalSuccess(
+        'O pagamento foi aprovado e liberado para execução.',
+        contaPagarId
+          ? { label: 'Ver conta', to: `/contas-pagar?highlight=${contaPagarId}` }
+          : undefined
+      );
     },
     onError: (error) => {
       notify.err('Erro ao aprovar', { description: error.message });

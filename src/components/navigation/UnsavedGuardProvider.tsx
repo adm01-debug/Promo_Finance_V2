@@ -11,6 +11,7 @@ import {
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
 import { dropForwardEntries } from '@/lib/navigation';
+import { registerNotifyNavigate } from '@/lib/notify';
 import {
   artificialHistoryState,
   MODAL_HISTORY_MARKER,
@@ -89,6 +90,9 @@ export function UnsavedGuardProvider({ children }: { children: React.ReactNode }
     registerUnsavedGuard({ isDirty: () => dirtyRef.current, requestLeave });
     return () => registerUnsavedGuard(null);
   }, [requestLeave]);
+
+  // Ação "Ver registro" dos toasts (N-077) navega pelo router, não por reload.
+  useEffect(() => registerNotifyNavigate((to) => navigate(to)), [navigate]);
 
   // O ModalHistoryManager pergunta isto para não despachar Escape nos pops
   // que a própria guarda planejou — senão a confirmação de descarte

@@ -169,7 +169,11 @@ export function RegistrarPagamentoDialog({
       sounds.success();
       haptic('success');
       // Use confetti toast for successful payment
-      toastPaymentSuccess(formatCurrency(form.getValues('valor_pago')));
+      // "Ver conta" leva direto à linha recém-paga na lista (N-077).
+      toastPaymentSuccess(
+        formatCurrency(form.getValues('valor_pago')),
+        conta ? { label: 'Ver conta', to: `/contas-pagar?highlight=${conta.id}` } : undefined
+      );
       onOpenChange(false);
     },
     onError: (error: unknown) => {
