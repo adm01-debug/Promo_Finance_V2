@@ -5,7 +5,6 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import type { ContabilidadeHomeProps } from './Contabilidade.types';
 import { HOME_CARDS } from './Contabilidade.helpers';
-import { clickable } from '@/lib/clickable';
 
 export function ContabilidadeHome({
   onSelect,
@@ -33,7 +32,10 @@ export function ContabilidadeHome({
               transition={{ delay: idx * 0.05 }}
             >
               <Card
-                {...clickable(() => onSelect(card.id))}
+                // Clique em qualquer ponto do card; pelo teclado o caminho é o botão
+                // "Abrir", cujo clique sobe até aqui (sem botão dentro de role=button).
+                role="presentation"
+                onClick={() => onSelect(card.id)}
                 className="group cursor-pointer border-border/50 transition-all hover:border-primary/50 hover:shadow-lg hover:-translate-y-0.5"
               >
                 <CardHeader className="pb-3">
@@ -56,6 +58,7 @@ export function ContabilidadeHome({
                 </CardHeader>
                 <CardContent className="pt-0">
                   <Button
+                    aria-label={`Abrir ${card.label}`}
                     variant="ghost"
                     size="sm"
                     className="w-full justify-between -mx-2 group-hover:bg-primary/5 group-hover:text-primary"

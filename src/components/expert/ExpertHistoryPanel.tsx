@@ -15,7 +15,6 @@ import {
 import { cn } from '@/lib/utils';
 import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
-import { clickable } from '@/lib/clickable';
 
 interface Conversation {
   id: string;
@@ -109,14 +108,24 @@ export function ExpertHistoryPanel({
                   {filteredConversations.map((conv) => (
                     <div
                       key={conv.id}
-                      {...clickable(() => onLoadConversation(conv.id))}
+                      // Clique na linha toda; pelo teclado o caminho é o botão do título,
+                      // cujo clique sobe até aqui. "Excluir" fica irmão dele, fora de
+                      // qualquer role=button (o handler de exclusão para a propagação).
+                      role="presentation"
+                      onClick={() => onLoadConversation(conv.id)}
                       className={cn(
                         'flex items-center justify-between p-3 rounded-lg border cursor-pointer transition-colors hover:bg-muted/50 group',
                         currentConversationId === conv.id && 'bg-muted border-primary'
                       )}
                     >
                       <div className="flex-1 min-w-0">
-                        <p className="font-medium text-sm truncate">{conv.titulo}</p>
+                        <button
+                          type="button"
+                          aria-current={currentConversationId === conv.id ? 'true' : undefined}
+                          className="block w-full truncate text-left font-medium text-sm rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        >
+                          {conv.titulo}
+                        </button>
                         <div className="flex items-center gap-2">
                           <p className="text-xs text-muted-foreground">
                             {formatDistanceToNow(new Date(conv.updated_at), {

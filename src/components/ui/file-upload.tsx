@@ -202,7 +202,9 @@ export function FileUpload({
           multiple={multiple}
           onChange={handleInputChange}
           disabled={disabled}
-          className="sr-only"
+          // Fora da ordem do Tab e da árvore de acessibilidade: a área role=button
+          // acima já é o controle (o .click() programático continua funcionando).
+          hidden
         />
         <Upload className="w-12 h-12 mx-auto text-muted-foreground mb-4" />
         <p className="text-sm text-muted-foreground mb-2">{placeholder}</p>

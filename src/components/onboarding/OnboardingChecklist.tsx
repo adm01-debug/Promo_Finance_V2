@@ -19,7 +19,6 @@ import {
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { useNavigate } from 'react-router-dom';
-import { clickable } from '@/lib/clickable';
 
 interface ChecklistItem {
   id: string;
@@ -249,14 +248,25 @@ export const OnboardingChecklist = forwardRef<HTMLDivElement, Record<string, nev
           {/* Header */}
           <div
             className="flex items-center justify-between px-4 py-3 bg-gradient-to-r from-primary/10 to-accent/10 cursor-pointer"
-            {...clickable(() => setIsExpanded(!isExpanded))}
+            // Clique no cabeçalho todo; pelo teclado o caminho é o botão do título,
+            // cujo clique sobe até aqui. "Fechar" fica irmão dele, fora do botão.
+            role="presentation"
+            onClick={() => setIsExpanded(!isExpanded)}
           >
             <div className="flex items-center gap-3">
               <div className="h-8 w-8 rounded-lg bg-primary/20 flex items-center justify-center">
                 <Sparkles className="h-4 w-4 text-primary" />
               </div>
               <div>
-                <h3 className="font-semibold text-sm">Configuração Inicial</h3>
+                <h3 className="font-semibold text-sm">
+                  <button
+                    type="button"
+                    aria-expanded={isExpanded}
+                    className="text-left rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    Configuração Inicial
+                  </button>
+                </h3>
                 <div className="flex items-center gap-2">
                   <p className="text-xs text-muted-foreground">
                     {completedCount} de {totalItems} concluídos

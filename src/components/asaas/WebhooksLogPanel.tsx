@@ -7,7 +7,6 @@ import { formatDate } from '@/lib/formatters';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { clickable } from '@/lib/clickable';
 
 interface WebhookLogRow {
   id: string;
@@ -93,7 +92,10 @@ function WebhookRow({ wh }: { wh: WebhookLogRow }) {
     <div className="rounded-lg border bg-card text-card-foreground shadow-sm">
       <div
         className="flex items-center justify-between p-3 cursor-pointer hover:bg-accent/50 transition-colors"
-        {...clickable(() => setExpanded(!expanded))}
+        // Atalho de mouse na linha toda; pelo teclado o caminho é o botão de expandir
+        // abaixo, cujo clique sobe até aqui (sem role=button aninhando outro botão).
+        role="presentation"
+        onClick={() => setExpanded(!expanded)}
       >
         <div className="flex items-center gap-3">
           {wh.processado ? (
@@ -129,6 +131,7 @@ function WebhookRow({ wh }: { wh: WebhookLogRow }) {
           </div>
           <Button
             aria-label={expanded ? 'Recolher detalhes' : 'Expandir detalhes'}
+            aria-expanded={expanded}
             variant="ghost"
             size="icon"
             className="h-8 w-8"
