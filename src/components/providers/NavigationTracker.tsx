@@ -9,12 +9,10 @@ import {
   recordNavEntry,
   resetNavStack,
 } from '@/lib/navigation';
+import { getScrollPosition, persistScrollPositions, saveScrollPosition } from '@/lib/scrollMemory';
 
 // Routes to exclude from tracking
 const excludedRoutes = ['/auth', '/404'];
-
-/** Scroll salvo por location.key para restaurar em navegação POP. */
-const scrollPositions = new Map<string, number>();
 
 export function NavigationTracker() {
   const location = useLocation();
@@ -24,14 +22,22 @@ export function NavigationTracker() {
   const prevPathRef = useRef<string | null>(null);
   const firstRenderRef = useRef(true);
 
-  // Persiste continuamente a posição de scroll da entrada corrente do histórico.
+  // Persiste continuamente a posição de scroll da entrada corrente do histórico
+  // (memória LRU espelhada em sessionStorage — sobrevive ao reload).
   useEffect(() => {
     const key = location.key;
-    const onScroll = () => scrollPositions.set(key, window.scrollY);
+    const onScroll = () => saveScrollPosition(key, window.scrollY);
+    const onPageHide = () => {
+      onScroll();
+      persistScrollPositions();
+    };
     window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('pagehide', onPageHide);
     return () => {
       window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('pagehide', onPageHide);
       onScroll();
+      persistScrollPositions();
     };
   }, [location.key]);
 
@@ -65,8 +71,8 @@ export function NavigationTracker() {
 
     if (!isFirst) {
       // Scroll: restaura posição salva em POP; sobe ao topo em navegação nova.
-      if (navigationType === 'POP' && scrollPositions.has(key)) {
-        const saved = scrollPositions.get(key) ?? 0;
+      const saved = navigationType === 'POP' ? getScrollPosition(key) : undefined;
+      if (saved !== undefined) {
         requestAnimationFrame(() => window.scrollTo(0, saved));
       } else if (pathnameChanged) {
         window.scrollTo(0, 0);
