@@ -56,17 +56,13 @@ export const MainLayout = ({ children }: MainLayoutProps) => {
           alvo é a bottom nav sempre montada (#mobile-bottom-nav). */}
       <SkipLinks navTarget={isMobile ? '#mobile-bottom-nav' : '#main-nav'} />
 
-      {/* Banner de instalação PWA (só aparece se beforeinstallprompt disparou) */}
-      <PWAInstallBanner />
+      {/* Ordem do DOM = ordem de Tab (N-097): SkipLinks → header → nav →
+          main → overlays. Banners, tours e indicadores são fixed, então
+          ficar depois do <main> não muda nada na tela. */}
 
-      {/* Guided Tour for new users */}
-      <GuidedTour />
-
-      {/* Onboarding Tour P14 (react-joyride) */}
-      <OnboardingTour />
-
-      {/* Offline Banner */}
-      <OfflineBanner position="top" />
+      {/* Header - only show on desktop; MobileHeader com Voltar visível no mobile */}
+      {!isMobile && <Header sidebarCollapsed={sidebarCollapsed} />}
+      {isMobile && <MobileHeader />}
 
       {/* Responsive Sidebar - Desktop */}
       {!isMobile && <ResponsiveSidebar onCollapseChange={setSidebarCollapsed} />}
@@ -75,21 +71,6 @@ export const MainLayout = ({ children }: MainLayoutProps) => {
       {isMobile && (
         <MobileSidebarDrawer isOpen={mobileMenuOpen} onClose={() => setMobileMenuOpen(false)} />
       )}
-
-      {/* Header - only show on desktop; MobileHeader com Voltar visível no mobile */}
-      {!isMobile && <Header sidebarCollapsed={sidebarCollapsed} />}
-      {isMobile && <MobileHeader />}
-
-      {/* Network status indicator - fixed position */}
-      <div
-        className={cn(
-          'fixed z-40 flex items-center gap-2',
-          isMobile ? 'bottom-20 right-4' : 'bottom-4 right-4'
-        )}
-      >
-        <InstallPWA />
-        <NetworkStatusIndicator showDetails />
-      </div>
 
       <motion.main
         ref={mainRef}
@@ -131,6 +112,30 @@ export const MainLayout = ({ children }: MainLayoutProps) => {
 
       {/* Mobile Bottom Navigation */}
       {isMobile && <MobileBottomNav onMenuClick={() => setMobileMenuOpen(true)} />}
+
+      {/* Overlays (fixed) */}
+      {/* Banner de instalação PWA (só aparece se beforeinstallprompt disparou) */}
+      <PWAInstallBanner />
+
+      {/* Guided Tour for new users */}
+      <GuidedTour />
+
+      {/* Onboarding Tour P14 (react-joyride) */}
+      <OnboardingTour />
+
+      {/* Offline Banner */}
+      <OfflineBanner position="top" />
+
+      {/* Network status indicator - fixed position */}
+      <div
+        className={cn(
+          'fixed z-40 flex items-center gap-2',
+          isMobile ? 'bottom-20 right-4' : 'bottom-4 right-4'
+        )}
+      >
+        <InstallPWA />
+        <NetworkStatusIndicator showDetails />
+      </div>
 
       {/* Copilot Global IA P14 */}
       <CopilotGlobalFloat />
