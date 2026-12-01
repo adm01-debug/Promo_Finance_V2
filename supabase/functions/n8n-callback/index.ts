@@ -16,6 +16,7 @@ import { captureException } from '../_shared/sentry.ts';
 import { timingSafeEqual } from '../_shared/string-utils.ts';
 import { schema } from './schema.ts';
 import { rateLimitPorIp } from '../_shared/webhook-pipeline.ts';
+import { problem } from '../_shared/http-errors.ts';
 const log = createLogger('n8n-callback');
 
 type Action = z.infer<typeof schema>['action'];
@@ -163,7 +164,7 @@ async function authorizeHmacOrSharedSecret(
   const normalizedStatic = staticHeader?.trim();
   if (!aceitaEstatico) {
     if (normalizedStatic) console.warn('[n8n-callback] x-n8n-secret recusado: fallback desligado.');
-    return { ok: false, response: json({ error: 'unauthorized' }, 401) };
+    return { ok: false, response: problem(undefined, 'UNAUTHORIZED', 'unauthorized') };
   }
   if (normalizedStatic && timingSafeEqual(normalizedSecret, normalizedStatic)) {
     console.warn(

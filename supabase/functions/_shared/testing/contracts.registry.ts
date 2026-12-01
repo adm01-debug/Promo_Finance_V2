@@ -69,7 +69,7 @@ const FUNCOES: ReadonlyArray<readonly [string, Kind, Auth, boolean]> = [
   ['asaas-webhook', 'text', 'secret', false],
   ['benchmarking-setorial', 'json', 'jwt', false],
   ['bitrix24-sync', 'json', 'jwt', true],
-  ['bitrix24-webhook', 'text', 'hmac', false],
+  ['bitrix24-webhook', 'form', 'hmac', false], // E-170: JSON ou form-urlencoded
   ['bling-proxy', 'json', 'jwt', false],
   ['bling-webhook', 'text', 'hmac', false],
   ['calcular-health-score-operacional', 'json', 'jwt', true],
@@ -230,6 +230,8 @@ const CONTRATOS: Readonly<Record<string, CasoContrato>> = {
           getEnv: fakeEnv({ N8N_CALLBACK_SECRET: SEGREDO }).get,
           readBytes: async (req: Request) => new Uint8Array(await req.arrayBuffer()),
           admin: banco.client,
+          // E-171: rate limit coberto em n8n-callback/index.test.ts; aqui sempre libera.
+          rateLimit: async () => null,
         }),
         autenticar: async (corpo) => ({
           'x-n8n-signature': `sha256=${await hmacHex(SEGREDO, corpo)}`,
