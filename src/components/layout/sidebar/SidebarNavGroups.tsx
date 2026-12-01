@@ -1,46 +1,7 @@
 import { useState, Fragment } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import {
-  LayoutDashboard,
-  ArrowDownCircle,
-  ArrowUpCircle,
-  Landmark,
-  FileText,
-  PieChart,
-  Palette,
-  Bell,
-  Settings,
-  Settings2,
-  ChevronDown,
-  ShoppingCart,
-  Key,
-  Building2,
-  CreditCard,
-  BarChart3,
-  Receipt,
-  RefreshCcw,
-  Users,
-  Zap,
-  ScrollText,
-  User,
-  Truck,
-  ShieldCheck,
-  Bot,
-  Shield,
-  Scale,
-  Wallet,
-  UserCog,
-  Calculator,
-  ArrowLeftRight,
-  Target,
-  Brain,
-  BrainCircuit,
-  MessageSquare,
-  Tag,
-  Code2,
-  ClipboardCheck,
-} from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Badge } from '@/components/ui/badge';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
@@ -53,141 +14,9 @@ import { useWhatsAppUnreadCount } from '@/hooks/useWhatsAppUnreadCount';
 import { useAuth } from '@/hooks/useAuth';
 import { useTranslation } from 'react-i18next';
 import { isSidebarNavItemActive, sidebarNavItemAriaCurrent } from './sidebarNavState';
-import { fiscalNavGroup } from './sidebarFiscalNavGroup';
 import type { NavGroup, NavItem } from './sidebarNav.types';
-import { ROUTE_META } from '@/lib/navigation';
-
-// Define navigation groups - Consolidado para 5 grupos (melhor UX)
-const navGroups: NavGroup[] = [
-  {
-    id: 'overview',
-    label: 'Visão Geral',
-    icon: LayoutDashboard,
-    items: [
-      { label: 'Dashboard Executivo', icon: LayoutDashboard, href: '/' },
-      { label: 'Dashboard Empresa', icon: Building2, href: '/dashboard-empresa' },
-      { label: 'BI Gestão Estratégica', icon: BarChart3, href: '/bi', highlight: true },
-      {
-        label: 'Inteligência Operacional 360°',
-        icon: BrainCircuit,
-        href: '/inteligencia',
-        highlight: true,
-      },
-      {
-        label: 'Action Matrix Audit',
-        icon: ClipboardCheck,
-        href: '/inteligencia#action-matrix',
-        highlight: true,
-      },
-      { label: 'Benchmarking Setorial', icon: Scale, href: '/benchmarking', highlight: true },
-      { label: 'EXPERT IA Financeira', icon: Bot, href: '/expert', highlight: true },
-      { label: 'Alertas do Sistema', icon: Bell, href: '/alertas', badgeKey: 'alertas' },
-    ],
-  },
-
-  {
-    id: 'financial',
-    label: 'Financeiro',
-    icon: Wallet,
-    items: [
-      {
-        label: 'Visão Geral Financeira',
-        icon: LayoutDashboard,
-        href: '/financeiro',
-        highlight: true,
-      },
-      { label: 'Contas a Pagar', icon: ArrowUpCircle, href: '/contas-pagar' },
-      { label: 'Contas a Receber', icon: ArrowDownCircle, href: '/contas-receber' },
-      { label: 'Movimentações', icon: ArrowLeftRight, href: '/movimentacoes' },
-      { label: 'Conciliação', icon: RefreshCcw, href: '/conciliacao' },
-      { label: 'Gestão de Cobrança', icon: Receipt, href: '/cobrancas' },
-      { label: 'Fluxo de Caixa', icon: BarChart3, href: '/fluxo-caixa' },
-      { label: 'Tesouraria Multi-CNPJ', icon: Landmark, href: '/tesouraria' },
-      { label: 'Simulador Antecipação', icon: Calculator, href: '/simulador-antecipacao' },
-      { label: 'Asaas Pagamentos', icon: CreditCard, href: '/asaas', highlight: true },
-      { label: 'Metas Financeiras', icon: Target, href: '/metas', highlight: true },
-      { label: 'Orçamentos', icon: Scale, href: '/orcamentos', highlight: true },
-      {
-        label: 'Quantum-Sentinel: Riscos',
-        icon: Brain,
-        href: '/inteligencia#alertas-preditivos',
-        highlight: true,
-      },
-      { label: 'Gestão de Compras', icon: ShoppingCart, href: '/compras', highlight: true },
-    ],
-  },
-  fiscalNavGroup,
-  {
-    id: 'records',
-    label: 'Cadastros',
-    icon: Users,
-    items: [
-      { label: 'Gestão de Clientes', icon: User, href: '/clientes' },
-      {
-        label: 'Histórico & Chat WA',
-        icon: MessageSquare,
-        href: '/cobrancas#whatsapp',
-        badgeKey: 'whatsapp',
-        highlight: true,
-      },
-      {
-        label: 'Scoring de Crédito & Risco',
-        icon: Target,
-        href: '/clientes/scoring',
-        highlight: true,
-      },
-      {
-        label: 'Análise de Crédito (1ª venda)',
-        icon: ShieldCheck,
-        href: '/clientes/analise-credito',
-        highlight: true,
-      },
-      { label: 'Portal de Tokens API', icon: Key, href: '/clientes/portal-tokens' },
-      { label: 'Gestão de Fornecedores', icon: Truck, href: '/fornecedores' },
-      { label: 'Gestão de Vendedores', icon: UserCog, href: '/vendedores' },
-      { label: 'Empresas (Multicnpj)', icon: Building2, href: '/empresas' },
-      { label: 'Gestão de Contas Bancárias', icon: Landmark, href: '/contas-bancarias' },
-      { label: 'Centros de Custo', icon: PieChart, href: '/centro-custos' },
-      { label: 'Categorias de Lançamento', icon: Tag, href: '/categorias' },
-      { label: 'Orçamento vs Realizado', icon: Scale, href: '/orcamento-evento', highlight: true },
-      { label: 'Área de Gestão de Boletos', icon: FileText, href: '/boletos', highlight: true },
-    ],
-  },
-  {
-    id: 'admin',
-    label: 'Administração',
-    icon: ShieldCheck,
-    items: [
-      { label: 'Aprovações', icon: ShieldCheck, href: '/aprovacoes', badgeKey: 'aprovacoes' },
-      { label: 'Segurança', icon: Shield, href: '/seguranca', highlight: true },
-      { label: 'Logs de Auditoria', icon: ScrollText, href: '/audit-logs' },
-      { label: 'Eventos JIT (SSO)', icon: ShieldCheck, href: '/admin/sso-jit-events' },
-      { label: 'Erros do Front-end', icon: ScrollText, href: '/admin/erros-frontend' },
-      {
-        label: 'Privacidade & LGPD',
-        icon: Shield,
-        href: '/configuracoes/privacidade',
-        highlight: true,
-      },
-      { label: 'Usuários', icon: UserCog, href: '/usuarios' },
-      { label: 'Organizações & Equipes', icon: Users, href: '/organizacoes', highlight: true },
-
-      { label: 'Integrações Hub', icon: Zap, href: '/integracoes', highlight: true },
-      { label: 'Configurações', icon: Settings, href: '/configuracoes' },
-      { label: 'Preferências', icon: Settings2, href: '/configuracoes/preferencias' },
-      { label: 'Meu Perfil', icon: User, href: '/meu-perfil' },
-      { label: 'Guia de Estilo', icon: Palette, href: '/style-guide', highlight: true },
-      { label: 'API & Integrações', icon: Code2, href: '/admin/api', highlight: true },
-      {
-        label: 'Campos Customizados',
-        icon: Settings2,
-        href: '/admin/campos-customizados',
-        highlight: true,
-      },
-      { label: 'Arquitetura Modular', icon: Code2, href: '/tributario/arquitetura' },
-    ],
-  },
-];
+import { navGroups } from './sidebarNavGroupsData';
+import { ROUTE_META, getRouteMenuLabel } from '@/lib/navigation';
 
 interface SidebarNavGroupsProps {
   collapsed: boolean;
@@ -267,6 +96,8 @@ export const SidebarNavGroups = ({ collapsed }: SidebarNavGroupsProps) => {
     const isActive = isSidebarNavItemActive(item.href, location);
     const Icon = item.icon;
     const badge = getBadgeCount(item.badgeKey);
+    const label = item.label ?? getRouteMenuLabel(item.href);
+    const translatedLabel = t(label.toLowerCase().replace(/\s+/g, '_'), label);
 
     const content = (
       <Link
@@ -290,9 +121,7 @@ export const SidebarNavGroups = ({ collapsed }: SidebarNavGroupsProps) => {
           )}
         />
         {!collapsed && (
-          <span className="flex-1 whitespace-nowrap overflow-hidden">
-            {t(item.label.toLowerCase().replace(/\s+/g, '_'), item.label)}
-          </span>
+          <span className="flex-1 whitespace-nowrap overflow-hidden">{translatedLabel}</span>
         )}
         {badge && !collapsed && (
           <Badge
@@ -315,9 +144,7 @@ export const SidebarNavGroups = ({ collapsed }: SidebarNavGroupsProps) => {
       return (
         <Tooltip delayDuration={0}>
           <TooltipTrigger asChild>{content}</TooltipTrigger>
-          <TooltipContent side="right">
-            {t(item.label.toLowerCase().replace(/\s+/g, '_'), item.label)}
-          </TooltipContent>
+          <TooltipContent side="right">{translatedLabel}</TooltipContent>
         </Tooltip>
       );
     }

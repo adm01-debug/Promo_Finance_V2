@@ -1,15 +1,10 @@
 import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { LayoutDashboard, ArrowDownCircle, ArrowUpCircle, Bot, Menu } from 'lucide-react';
+import { Menu } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useAprovacoesPendentesCount } from '@/hooks/useAprovacoesPendentesCount';
-
-interface BottomNavItem {
-  label: string;
-  icon: React.ElementType;
-  href: string;
-  badge?: number;
-}
+import { getRouteMenuLabel } from '@/lib/navigation';
+import { bottomNavItems } from './mobileBottomNavItems';
 
 interface MobileBottomNavProps {
   onMenuClick: () => void;
@@ -19,13 +14,6 @@ export const MobileBottomNav = ({ onMenuClick }: MobileBottomNavProps) => {
   const location = useLocation();
   const { count: aprovacoesPendentes } = useAprovacoesPendentesCount();
 
-  const navItems: BottomNavItem[] = [
-    { label: 'Home', icon: LayoutDashboard, href: '/' },
-    { label: 'Receber', icon: ArrowDownCircle, href: '/contas-receber' },
-    { label: 'Pagar', icon: ArrowUpCircle, href: '/contas-pagar' },
-    { label: 'Expert', icon: Bot, href: '/expert' },
-  ];
-
   return (
     <nav
       id="mobile-bottom-nav"
@@ -33,7 +21,7 @@ export const MobileBottomNav = ({ onMenuClick }: MobileBottomNavProps) => {
       className="fixed bottom-0 left-0 right-0 z-50 bg-background/40 backdrop-blur-3xl border-t border-line-2 md:hidden pb-[env(safe-area-inset-bottom)] shadow-[0_-20px_50px_rgba(0,0,0,0.3)] ring-1 ring-line"
     >
       <div className="flex items-center justify-around h-20 px-4">
-        {navItems.map((item) => {
+        {bottomNavItems.map((item) => {
           const Icon = item.icon;
           const isActive =
             location.pathname === item.href ||
@@ -81,7 +69,7 @@ export const MobileBottomNav = ({ onMenuClick }: MobileBottomNavProps) => {
                     isActive ? 'font-black' : 'font-bold opacity-60'
                   )}
                 >
-                  {item.label}
+                  {item.label ?? getRouteMenuLabel(item.href)}
                 </span>
               </motion.div>
             </Link>

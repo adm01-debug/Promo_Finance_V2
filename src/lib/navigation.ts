@@ -29,7 +29,7 @@ export const ROUTE_META: Record<string, RouteMeta> = {
   '/dashboard-empresa': { label: 'Dashboard Empresa' },
   '/bi': { label: 'BI Analytics' },
   '/contas-pagar': { label: 'Contas a Pagar' },
-  '/contas-pagar/bloqueios': { label: 'Bloqueios', parent: '/contas-pagar' },
+  '/contas-pagar/bloqueios': { label: 'Bloqueios por Duplicidade', parent: '/contas-pagar' },
   '/contas-receber': { label: 'Contas a Receber' },
   '/notas-fiscais': { label: 'Notas Fiscais' },
   '/fluxo-caixa': { label: 'Fluxo de Caixa' },
@@ -38,10 +38,15 @@ export const ROUTE_META: Record<string, RouteMeta> = {
   '/conciliacao': { label: 'Conciliação' },
   '/cobrancas': { label: 'Cobranças' },
   '/boletos': { label: 'Boletos' },
-  '/financeiro': { label: 'Financeiro' },
+  '/financeiro': { label: 'Visão Geral Financeira' },
   '/clientes': { label: 'Clientes' },
   '/clientes/portal-tokens': { label: 'Tokens do Portal', parent: '/clientes' },
   '/clientes/scoring': { label: 'Scoring de Clientes', parent: '/clientes' },
+  '/clientes/analise-credito': {
+    label: 'Análise de Crédito',
+    parent: '/clientes',
+    requiredRoles: ['admin', 'financeiro'],
+  },
   '/fornecedores': { label: 'Fornecedores' },
   '/empresas': { label: 'Empresas' },
   '/organizacoes': { label: 'Organizações' },
@@ -50,7 +55,7 @@ export const ROUTE_META: Record<string, RouteMeta> = {
   '/categorias': { label: 'Categorias' },
   '/movimentacoes': { label: 'Movimentações' },
   '/tesouraria': { label: 'Tesouraria' },
-  '/metas': { label: 'Metas' },
+  '/metas': { label: 'Metas Financeiras' },
   '/orcamentos': { label: 'Orçamentos' },
   '/orcamento-evento': { label: 'Orçamento de Evento' },
   '/contratos': { label: 'Contratos' },
@@ -62,7 +67,7 @@ export const ROUTE_META: Record<string, RouteMeta> = {
   '/simulador-antecipacao': { label: 'Simulador de Antecipação' },
   '/pagamentos-recorrentes': { label: 'Pagamentos Recorrentes' },
   '/benchmarking': { label: 'Benchmarking' },
-  '/inteligencia': { label: 'Inteligência' },
+  '/inteligencia': { label: 'Inteligência Operacional' },
   '/reforma-tributaria': { label: 'Reforma Tributária' },
   '/tributario': { label: 'Tributário' },
   '/tributario/arquitetura': { label: 'Arquitetura Tributária', parent: '/tributario' },
@@ -85,14 +90,14 @@ export const ROUTE_META: Record<string, RouteMeta> = {
   '/tributario/folha-encargos': { label: 'Folha e Encargos', parent: '/tributario' },
   '/tributario/glossario': { label: 'Glossário', parent: '/tributario' },
   '/tributario/historico-financeiro': { label: 'Histórico Financeiro', parent: '/tributario' },
-  '/tributario/icms-st': { label: 'ICMS-ST', parent: '/tributario' },
+  '/tributario/icms-st': { label: 'ICMS-ST e DIFAL', parent: '/tributario' },
   '/tributario/importacao-xml': { label: 'Importação de XML', parent: '/tributario' },
   '/tributario/incentivos': { label: 'Incentivos Fiscais', parent: '/tributario' },
   '/tributario/ipi-iss': { label: 'IPI/ISS', parent: '/tributario' },
   '/tributario/irpj-csll': { label: 'IRPJ/CSLL', parent: '/tributario' },
   '/tributario/monofasico': { label: 'Monofásico', parent: '/tributario' },
   '/tributario/nfe-recebidas': { label: 'NF-e Recebidas', parent: '/tributario' },
-  '/tributario/obrigacoes': { label: 'Obrigações', parent: '/tributario' },
+  '/tributario/obrigacoes': { label: 'Obrigações Acessórias', parent: '/tributario' },
   '/tributario/observabilidade-digest': {
     label: 'Digest de Observabilidade',
     parent: '/tributario',
@@ -106,7 +111,7 @@ export const ROUTE_META: Record<string, RouteMeta> = {
   '/tributario/projecao-reforma': { label: 'Projeção da Reforma', parent: '/tributario' },
   '/tributario/recomendacao': { label: 'Recomendações', parent: '/tributario' },
   '/tributario/relatorios-contabeis': { label: 'Relatórios Contábeis', parent: '/tributario' },
-  '/tributario/retencoes': { label: 'Retenções', parent: '/tributario' },
+  '/tributario/retencoes': { label: 'Retenções na Fonte', parent: '/tributario' },
   '/tributario/sefaz-observabilidade': { label: 'Observabilidade SEFAZ', parent: '/tributario' },
   '/tributario/simulacao-regimes': { label: 'Simulação de Regimes', parent: '/tributario' },
   '/tributario/sped': { label: 'SPED', parent: '/tributario' },
@@ -178,7 +183,7 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     parent: '/configuracoes',
   },
   '/configuracoes/preferencias': { label: 'Preferências', parent: '/configuracoes' },
-  '/configuracoes/privacidade': { label: 'Privacidade', parent: '/configuracoes' },
+  '/configuracoes/privacidade': { label: 'Privacidade & LGPD', parent: '/configuracoes' },
   '/usuarios': { label: 'Usuários', parent: '/configuracoes' },
   '/meu-perfil': { label: 'Meu Perfil', parent: '/configuracoes' },
   '/alertas': { label: 'Alertas' },
@@ -197,7 +202,7 @@ export const ROUTE_META: Record<string, RouteMeta> = {
   '/bling': { label: 'Bling', parent: '/integracoes' },
   '/integracoes': { label: 'Integrações' },
   '/status': { label: 'Status do Sistema' },
-  '/style-guide': { label: 'Style Guide' },
+  '/style-guide': { label: 'Guia de Estilo' },
 };
 
 /** Rotas com parâmetros — casadas por segmento. */
@@ -271,6 +276,16 @@ export function getRouteLabel(pathname: string): string {
   // Fallback: último segmento legível
   const last = pathname.split('/').filter(Boolean).pop() ?? 'dashboard';
   return last.replace(/-/g, ' ').replace(/^\w/, (c) => c.toUpperCase());
+}
+
+/**
+ * Nome de menu de um href (sidebar, bottom nav, paleta): o label do
+ * ROUTE_META — rota exata ou padrão —, nunca o rótulo da aba. Assim o
+ * nome clicado é o mesmo do título, do breadcrumb e dos recentes.
+ */
+export function getRouteMenuLabel(href: string): string {
+  const path = href.split(/[?#]/)[0] || '/';
+  return getRouteMeta(path)?.label ?? getRouteLabel(path);
 }
 
 function isKnownRoute(pathname: string): boolean {

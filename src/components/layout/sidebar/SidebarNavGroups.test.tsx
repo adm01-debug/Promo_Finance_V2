@@ -26,6 +26,9 @@ vi.mock('react-i18next', () => ({
 }));
 
 import { SidebarNavGroups } from './SidebarNavGroups';
+import { navGroups } from './sidebarNavGroupsData';
+import { bottomNavItems } from './mobileBottomNavItems';
+import { getRouteMeta, getRouteMenuLabel } from '@/lib/navigation';
 
 function renderEm(rota: string) {
   return render(
@@ -51,5 +54,52 @@ describe('SidebarNavGroups - destaque do item ativo (N-051)', () => {
     expect(inativo).toHaveClass('text-muted-foreground', 'border-transparent');
     expect(inativo).not.toHaveClass('bg-accent');
     expect(inativo).not.toHaveClass('border-primary');
+  });
+});
+
+/**
+ * N-082 - o nome que o usuário clica no menu é o nome da rota em
+ * ROUTE_META (título da aba, breadcrumb e recentes saem dali).
+ */
+describe('rótulos do menu × ROUTE_META (N-082)', () => {
+  const itens = navGroups.flatMap((g) => g.items);
+
+  it('todo item que aponta para uma tela tem metadado e usa o nome dele', () => {
+    const divergentes = itens
+      .filter((item) => !item.href.includes('#'))
+      .flatMap((item) => {
+        const meta = getRouteMeta(item.href);
+        if (!meta) return [`${item.href}: sem ROUTE_META`];
+        if (item.label !== undefined) return [`${item.href}: rótulo próprio "${item.label}"`];
+        return getRouteMenuLabel(item.href) === meta.label ? [] : [item.href];
+      });
+    expect(divergentes).toEqual([]);
+  });
+
+  it('rótulo explícito só em âncora (#seção), que nomeia um trecho e não a tela', () => {
+    const explicitos = itens.filter((item) => item.label !== undefined);
+    expect(explicitos.length).toBeGreaterThan(0);
+    for (const item of explicitos) expect(item.href).toContain('#');
+  });
+
+  it('bottom nav: rótulo explícito é abreviação contida no nome canônico', () => {
+    for (const item of bottomNavItems) {
+      const canonico = getRouteMeta(item.href)?.label;
+      expect(canonico, item.href).toBeDefined();
+      if (item.label === undefined) continue;
+      expect(` ${canonico} `.toLowerCase()).toContain(` ${item.label.toLowerCase()} `);
+    }
+    expect(bottomNavItems.find((i) => i.href === '/')?.label).toBeUndefined();
+  });
+
+  it('o link renderizado mostra o mesmo nome do título da rota', () => {
+    renderEm('/financeiro');
+    expect(screen.getByRole('link', { name: 'Visão Geral Financeira' })).toHaveAttribute(
+      'href',
+      '/financeiro'
+    );
+    renderEm('/bi');
+    expect(screen.getByRole('link', { name: 'BI Analytics' })).toHaveAttribute('href', '/bi');
+    expect(screen.queryByText('BI Gestão Estratégica')).not.toBeInTheDocument();
   });
 });
