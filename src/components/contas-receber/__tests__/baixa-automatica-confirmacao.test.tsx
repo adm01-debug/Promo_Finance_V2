@@ -1,6 +1,9 @@
 import { describe, it, expect, vi, beforeEach, beforeAll } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { MemoryRouter } from 'react-router-dom';
+import { UnsavedGuardProvider } from '@/components/navigation/UnsavedGuardProvider';
+import { hasUnsavedChanges } from '@/lib/unsaved-guard';
 import { BaixaAutomaticaDialog } from '../BaixaAutomaticaDialog';
 
 beforeAll(() => {
@@ -835,5 +838,88 @@ describe('BaixaAutomaticaDialog — vínculo manual e confirmação do lote', ()
     expect(toastError).toHaveBeenCalledWith(
       'Empresa alterada — importe novamente o arquivo de retorno desta empresa.'
     );
+  });
+});
+
+describe('BaixaAutomaticaDialog — erro, retomada e trabalho não salvo', () => {
+  const ls = window.localStorage as unknown as { getItem: ReturnType<typeof vi.fn> };
+
+  const enviarArquivo = () => {
+    const arquivo = new File(['OFX'], 'retorno.ofx');
+    Object.defineProperty(arquivo, 'text', { value: () => Promise.resolve('OFX') });
+    fireEvent.change(document.getElementById('retorno-upload') as HTMLInputElement, {
+      target: { files: [arquivo] },
+    });
+  };
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    chamadas.length = 0;
+    titulosLiquidados = null;
+    ls.getItem.mockReset();
+    parseExtratoBancarioMock.mockReturnValue(
+      extratoCom([
+        transacaoCredito(1500, 'TED RECEBIDA', '2026-04-20'),
+        transacaoCredito(999, 'PIX SEM PAR', '2026-04-20'),
+      ])
+    );
+  });
+
+  it('"Tentar novamente" reprocessa o mesmo arquivo sem voltar ao upload (N-134)', async () => {
+    parseExtratoBancarioMock.mockReturnValueOnce({
+      sucesso: false,
+      erro: 'Arquivo truncado',
+      avisos: [],
+    });
+    abrirDialogo();
+    enviarArquivo();
+    expect(await screen.findByText('Arquivo truncado')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Tentar novamente' }));
+    await waitFor(() =>
+      expect(screen.getByText('Divergências Detectadas (2)')).toBeInTheDocument()
+    );
+    expect(parseExtratoBancarioMock).toHaveBeenCalledTimes(2);
+  });
+
+  it('"Começar do zero" no erro volta ao upload sem reprocessar (N-134)', async () => {
+    parseExtratoBancarioMock.mockReturnValueOnce({ sucesso: false, erro: 'Falhou', avisos: [] });
+    abrirDialogo();
+    enviarArquivo();
+    fireEvent.click(await screen.findByRole('button', { name: 'Começar do zero' }));
+    expect(document.getElementById('retorno-upload')).toBeInTheDocument();
+    expect(parseExtratoBancarioMock).toHaveBeenCalledTimes(1);
+  });
+
+  it('crédito já baixado numa execução anterior do arquivo fica fora do lote (N-131)', async () => {
+    ls.getItem.mockImplementation((k: string) =>
+      k.startsWith('import-checkpoint:emp-1:retorno.ofx:')
+        ? JSON.stringify({
+            refs: ['|2026-04-20|1500|TED RECEBIDA'],
+            total: 2,
+            updatedAt: Date.now(),
+          })
+        : null
+    );
+    abrirDialogo();
+    await importar(1);
+    expect(screen.getByText('Importação anterior detectada')).toBeInTheDocument();
+    expect(screen.getByText(/1 crédito\(s\) deste arquivo já foram baixados/)).toBeInTheDocument();
+  });
+
+  it('preview marca trabalho não salvo (N-124)', async () => {
+    const cliente = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    render(
+      <MemoryRouter>
+        <UnsavedGuardProvider>
+          <QueryClientProvider client={cliente}>
+            <BaixaAutomaticaDialog open={true} onOpenChange={vi.fn()} empresaId="emp-1" />
+          </QueryClientProvider>
+        </UnsavedGuardProvider>
+      </MemoryRouter>
+    );
+    expect(hasUnsavedChanges()).toBe(false);
+    await importar();
+    expect(hasUnsavedChanges()).toBe(true);
   });
 });
