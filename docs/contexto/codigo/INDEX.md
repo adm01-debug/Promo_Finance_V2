@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `40bd97f17e5599d375439b71de8743c51440105f` (2026-11-30T21:08:03-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6c23b7dd837fd34321839fc848c2c2f3660357d3` (2026-11-30T22:11:07-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2486), SQL (1180), Markdown (233), JavaScript (77), Python (46), JSON (45), Shell (29), YAML (26)
+- linguagens: TypeScript (2491), SQL (1180), Markdown (233), JavaScript (77), Python (46), JSON (45), Shell (29), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,21 +34,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4173 |
-| arquivos_codigo | 2607 |
-| linhas_codigo | 470273 |
+| arquivos_total | 4178 |
+| arquivos_codigo | 2612 |
+| linhas_codigo | 470609 |
 | rotas | 131 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
 | itens_menu | 120 |
 | modulos | 129 |
 | componentes | 989 |
-| hooks | 280 |
+| hooks | 281 |
 | edge_functions | 114 |
 | tabelas | 321 |
 | migrations | 1106 |
 | cron_jobs | 30 |
-| testes | 563 |
+| testes | 567 |
 | workflows | 20 |
 | scripts | 117 |
 | docs_md | 233 |
@@ -56,9 +56,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Onde ficam as coisas
 - telas: src/pages (128)
 - componentes: src/components (775), src/pages (209), src/hooks (2)
-- hooks: src/hooks (244), src/components (27), src/pages (5)
+- hooks: src/hooks (245), src/components (27), src/pages (5)
 - servicos_logica: src/lib (281), scripts/graphify (7), src/integrations (3)
-- testes: co-localizado (__tests__) (352), outro (118), co-localizado (*.test) (50)
+- testes: co-localizado (__tests__) (356), outro (118), co-localizado (*.test) (50)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/integrity (17), scripts/security (16), scripts/ci (15)
@@ -70,7 +70,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | módulo | itens de menu | telas/rotas | arquivos | hooks locais | edges | tabelas |
 |---|---|---|---|---|---|---|
 | components/admin | 0 | 0 | 101 | 69 | 10 | 46 |
-| components/analytics | 0 | 0 | 6 | 10 | 0 | 12 |
+| components/analytics | 0 | 0 | 6 | 9 | 0 | 12 |
 | components/aprovacoes | 0 | 0 | 6 | 18 | 0 | 7 |
 | components/asaas | 0 | 0 | 26 | 6 | 2 | 14 |
 | components/audit | 0 | 0 | 10 | 3 | 0 | 3 |
@@ -83,13 +83,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/clientes | 0 | 0 | 6 | 25 | 1 | 15 |
 | components/cobranca | 0 | 0 | 18 | 36 | 3 | 23 |
 | components/compliance | 0 | 0 | 16 | 6 | 1 | 5 |
-| components/conciliacao | 0 | 0 | 30 | 36 | 3 | 32 |
-| components/configuracoes | 0 | 0 | 9 | 6 | 2 | 10 |
+| components/conciliacao | 0 | 0 | 30 | 37 | 3 | 32 |
+| components/configuracoes | 0 | 0 | 9 | 7 | 2 | 10 |
 | components/contabilidade | 0 | 0 | 106 | 45 | 5 | 31 |
 | components/contas-bancarias | 0 | 0 | 6 | 25 | 1 | 20 |
-| components/contas-pagar | 0 | 0 | 19 | 33 | 4 | 21 |
+| components/contas-pagar | 0 | 0 | 19 | 34 | 4 | 21 |
 | components/contas-receber | 0 | 0 | 37 | 32 | 3 | 26 |
-| components/dashboard | 0 | 0 | 26 | 95 | 9 | 44 |
+| components/dashboard | 0 | 0 | 26 | 94 | 9 | 44 |
 | components/demonstrativos | 0 | 0 | 9 | 22 | 1 | 16 |
 | components/empresas | 0 | 0 | 9 | 11 | 0 | 12 |
 | components/expert | 0 | 0 | 7 | 12 | 2 | 13 |
@@ -97,17 +97,17 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/fornecedores | 0 | 0 | 7 | 19 | 1 | 13 |
 | components/insights-ia | 0 | 0 | 15 | 14 | 3 | 9 |
 | components/integracoes | 0 | 0 | 6 | 1 | 3 | 5 |
-| components/layout | 0 | 0 | 27 | 30 | 1 | 14 |
+| components/layout | 0 | 0 | 27 | 31 | 1 | 14 |
 | components/navigation | 0 | 0 | 5 | 3 | 0 | 2 |
 | components/nfe | 0 | 0 | 32 | 27 | 3 | 30 |
-| components/reforma-tributaria | 0 | 0 | 68 | 31 | 1 | 32 |
+| components/reforma-tributaria | 0 | 0 | 68 | 32 | 1 | 32 |
 | components/relatorios | 0 | 0 | 22 | 27 | 3 | 16 |
 | components/security | 0 | 0 | 6 | 5 | 2 | 10 |
 | components/shared | 0 | 0 | 15 | 4 | 0 | 6 |
 | components/tesouraria | 0 | 0 | 5 | 16 | 1 | 14 |
 | components/tributario | 0 | 0 | 55 | 36 | 13 | 33 |
 | components/ui | 0 | 0 | 91 | 17 | 0 | 3 |
-| hooks | 0 | 0 | 234 | 452 | 59 | 187 |
+| hooks | 0 | 0 | 235 | 454 | 59 | 187 |
 | hooks/bling | 0 | 0 | 11 | 39 | 2 | 9 |
 | hooks/financial | 0 | 0 | 10 | 18 | 1 | 13 |
 | lib | 0 | 0 | 69 | 10 | 3 | 9 |
@@ -121,16 +121,16 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | lib/sefaz-simulator | 0 | 0 | 6 | 0 | 0 | 0 |
 | lib/transaction-matcher | 0 | 0 | 6 | 0 | 0 | 0 |
 | lib/tributario | 0 | 0 | 126 | 0 | 0 | 14 |
-| pages | 58 | 64 | 109 | 358 | 44 | 174 |
+| pages | 58 | 64 | 109 | 359 | 44 | 174 |
 | pages/admin | 4 | 15 | 24 | 99 | 13 | 56 |
 | pages/auth | 0 | 1 | 2 | 3 | 1 | 2 |
 | pages/bloqueios-duplicidade | 0 | 0 | 7 | 1 | 0 | 4 |
 | pages/clientes | 3 | 3 | 6 | 26 | 1 | 16 |
 | pages/configuracoes | 1 | 4 | 14 | 5 | 0 | 7 |
-| pages/dev | 0 | 1 | 1 | 1 | 0 | 0 |
+| pages/dev | 0 | 1 | 1 | 2 | 0 | 0 |
 | pages/organizacoes | 1 | 2 | 3 | 14 | 2 | 8 |
 | pages/tributario | 33 | 41 | 85 | 80 | 21 | 51 |
-| routes | 0 | 0 | 17 | 470 | 65 | 207 |
+| routes | 0 | 0 | 17 | 471 | 65 | 207 |
 | types/reforma-tributaria | 0 | 0 | 13 | 0 | 0 | 0 |
 
 ## Rotas (url → arquivo)
@@ -652,21 +652,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-30 `6c23b7d` fix: preferência de reduzir movimento reativa (hook próprio com matchMedia)
+- 2026-11-30 `e2018de` fix: contenção de Tab do ConfirmDialog só no diálogo do topo
+- 2026-11-30 `6a636d1` fix: CI do env.manifest + 4 achados da revisão automática da PR #645
+- 2026-11-30 `f688ac2` fix: preferência "reduzir movimento" ignorada em 2 pontos (N-106, N-107)
+- 2026-11-30 `6a9df96` fix: regra ESLint de env nunca disparava + horário do cron sem fuso
+- 2026-11-30 `c916c84` fix: Configurações mostrava controles e garantias que não existem
+- 2026-11-30 `252ec20` fix: score de crédito tratava título que vence hoje como atrasado (E-019)
+- 2026-11-30 `de2dc01` fix: Ctrl+K com dois handlers em conflito + campo de busca do Header decorativo
+- 2026-11-30 `8e35165` fix: 7 gaps da auditoria de frontend 2026-11-22 (E-026/035/048/098/115/121/127)
+- 2026-11-30 `4ff0c7e` fix: 3 gaps da auditoria UX 2026-11-22 (manifest, breadcrumb, aprovação de pagamento)
 - 2026-11-30 `40bd97f` fix: 6 gaps de acessibilidade da auditoria UX 2026-11-22 (#644)
 - 2026-11-30 `d2fc24d` fix: 4 problemas de UI/acessibilidade da auditoria UX 2026-11-22 (#643)
 - 2026-11-30 `a934469` fix: 4 problemas de navegação da auditoria UX 2026-11-22 (#642)
 - 2026-11-30 `40f4863` fix: modo alto contraste não aplicava nada + remove host CSP não usado (#641)
 - 2026-11-30 `0f21f3b` fix: CNPJ alfanumérico (Receita Federal) rejeitado por validadores e máscaras (#640)
-- 2026-11-30 `f7926ee` fix: vencimento de boleto some após reinício do fator FEBRABAN (#639)
-- 2026-11-30 `adf547b` fix: menu lateral mostrava itens de admin pra qualquer papel (#638)
-- 2026-11-30 `02568d2` fix: pedido de compra podia ser aprovado pelo próprio solicitante (#637)
-- 2026-11-30 `6873898` docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#623)
-- 2026-11-30 `73dbe06` fix: retenção de 5 anos para audit_logs das 6 tabelas financeiras (#624)
-- 2026-11-30 `c99e58a` fix: trilha de auditoria nas tabelas financeiras, fim do log forjado e monitor de integridade restaurado (#608)
-- 2026-11-30 `254cbf0` fix: trilha de auditoria tributária automática nunca existia em produção (#622)
-- 2026-11-30 `0371eed` fix: trigger de revogação de assinaturas órfãs de filtro salvo nunca existia em produção (#621)
-- 2026-11-30 `6731a65` fix: trigger de validação de regras de assinatura de filtro nunca existia em produção (#620)
-- 2026-11-30 `2845b3f` fix: trigger de validação de preferências de anomalia nunca existia em produção (#619)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

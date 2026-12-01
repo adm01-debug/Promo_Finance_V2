@@ -643,12 +643,14 @@
     "env"
    ],
    "export_default": null,
-   "linhas": 112,
+   "linhas": 119,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "env": [
     "VITE_BLING_CLIENT_ID",
+    "VITE_RT_REF_CBS",
+    "VITE_RT_REF_IBS",
     "VITE_SENTRY_DSN",
     "VITE_SUPABASE_PROJECT_ID",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
@@ -661,13 +663,14 @@
    "zod_schemas": 1,
    "flags": [],
    "papeis": [],
-   "usado_por": 17,
+   "usado_por": 18,
    "usado_por_modulos": [
     "components/admin",
     "components/copilot",
     "components/expert",
     "components/integracoes",
     "components/tributario",
+    "config",
     "hooks",
     "hooks/bling",
     "hooks/financial",
@@ -686,14 +689,11 @@
     "REF_IBS"
    ],
    "export_default": null,
-   "linhas": 30,
+   "linhas": 32,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
-   "env": [
-    "VITE_RT_REF_CBS",
-    "VITE_RT_REF_IBS"
-   ],
+   "env": [],
    "externos": [],
    "zod_schemas": 0,
    "flags": [],
@@ -1944,11 +1944,12 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 11,
+   "usado_por": 12,
    "usado_por_modulos": [
     "components/asaas",
     "components/clientes",
     "hooks",
+    "lib/tributario",
     "pages"
    ],
    "coberto_por_testes": 1,
@@ -2555,7 +2556,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 302,
+   "usado_por": 303,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
@@ -8081,7 +8082,7 @@
     "ultimasFalhas"
    ],
    "export_default": null,
-   "linhas": 209,
+   "linhas": 211,
    "tabelas": [],
    "rpcs": [],
    "edges": [],

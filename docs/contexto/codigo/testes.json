@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 563,
+ "total": 567,
  "por_tipo": {
   "contrato": 8,
   "e2e": 36,
   "pytest": 31,
-  "unit": 480
+  "unit": 484
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 352
+   "arquivos": 356
   },
   {
    "padrao": "outro",
@@ -1201,6 +1201,15 @@
    "casos": 6
   },
   {
+   "arquivo": "src/components/motion/__tests__/AnimatedNumber.test.tsx",
+   "tipo": "unit",
+   "linhas": 31,
+   "testa": [
+    "src/components/motion/AnimatedNumber.tsx"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/components/navigation/__tests__/BackButton.test.tsx",
    "tipo": "unit",
    "linhas": 107,
@@ -1462,6 +1471,15 @@
     "src/components/ui/card.tsx"
    ],
    "casos": 11
+  },
+  {
+   "arquivo": "src/components/ui/__tests__/confirm-dialog.foco.test.tsx",
+   "tipo": "unit",
+   "linhas": 69,
+   "testa": [
+    "src/components/ui/confirm-dialog.tsx"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "src/components/ui/__tests__/input.test.tsx",
@@ -1943,11 +1961,11 @@
   {
    "arquivo": "src/hooks/__tests__/useKeyboardShortcuts.test.ts",
    "tipo": "unit",
-   "linhas": 102,
+   "linhas": 125,
    "testa": [
     "src/hooks/useKeyboardShortcuts.ts"
    ],
-   "casos": 7
+   "casos": 8
   },
   {
    "arquivo": "src/hooks/__tests__/useLancamentosContabeis.rollback.test.tsx",
@@ -2007,6 +2025,15 @@
    "casos": 12
   },
   {
+   "arquivo": "src/hooks/__tests__/usePrefersReducedMotion.test.ts",
+   "tipo": "unit",
+   "linhas": 41,
+   "testa": [
+    "src/hooks/usePrefersReducedMotion.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/hooks/__tests__/useProdutoCclasstribPadrao.mutations.test.tsx",
    "tipo": "unit",
    "linhas": 107,
@@ -2059,6 +2086,15 @@
     "src/hooks/useRetencoesFonte.ts"
    ],
    "casos": 8
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useScoringClientes.historico.test.ts",
+   "tipo": "unit",
+   "linhas": 32,
+   "testa": [
+    "src/hooks/useScoringClientes.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/hooks/__tests__/useSsoDomainResolver.test.tsx",
@@ -5120,6 +5156,7 @@
   "src/components/layout/sidebar/sidebarNavState.ts": 1,
   "src/components/layout/transitions/presets.ts": 1,
   "src/components/layout/transitions/types.ts": 1,
+  "src/components/motion/AnimatedNumber.tsx": 1,
   "src/components/navigation/BackButton.tsx": 1,
   "src/components/nfe/CancelamentoNFe.tsx": 1,
   "src/components/nfe/EventosHistorico.tsx": 1,
@@ -5154,6 +5191,7 @@
   "src/components/ui/button.tsx": 2,
   "src/components/ui/calendar.tsx": 1,
   "src/components/ui/card.tsx": 1,
+  "src/components/ui/confirm-dialog.tsx": 1,
   "src/components/ui/input.tsx": 2,
   "src/components/ui/label.tsx": 1,
   "src/components/ui/table.tsx": 1,
@@ -5224,12 +5262,14 @@
   "src/hooks/usePixTemplates.ts": 1,
   "src/hooks/usePlanoContas.ts": 1,
   "src/hooks/usePreferenciasSistema.ts": 1,
+  "src/hooks/usePrefersReducedMotion.ts": 1,
   "src/hooks/useProdutoCclasstribPadrao.ts": 1,
   "src/hooks/useQueuedMessage.ts": 1,
   "src/hooks/useRegrasConciliacao.ts": 1,
   "src/hooks/useReguaCobranca.ts": 1,
   "src/hooks/useRelatoriosTributariosAgendados.ts": 1,
   "src/hooks/useRetencoesFonte.ts": 1,
+  "src/hooks/useScoringClientes.ts": 1,
   "src/hooks/useSelectiveEmpresaInvalidation.ts": 1,
   "src/hooks/useSimulacaoRegimes.ts": 1,
   "src/hooks/useSsoDomainResolver.ts": 1,
@@ -5805,7 +5845,6 @@
    "src/hooks/useSavedFilterSubscriptions.ts",
    "src/hooks/useScimChecklist.ts",
    "src/hooks/useScimTokens.ts",
-   "src/hooks/useScoringClientes.ts",
    "src/hooks/useSecurityAlerts.ts",
    "src/hooks/useSefazObservability.ts",
    "src/hooks/useSessions.ts",

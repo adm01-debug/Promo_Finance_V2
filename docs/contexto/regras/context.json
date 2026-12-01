@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "40bd97f17e5599d375439b71de8743c51440105f",
+  "sha": "6c23b7dd837fd34321839fc848c2c2f3660357d3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-01 00:08 UTC",
-  "files_total": 4212,
-  "code_files": 3788,
-  "code_lines": 545476
+  "generated_at": "2026-12-01 01:11 UTC",
+  "files_total": 4217,
+  "code_files": 3793,
+  "code_lines": 545817
  },
  "version": "1.3.2",
- "facts_hash": "f540ef195d43a3b7",
+ "facts_hash": "763c1ea27db1e501",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -340,9 +340,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1349,
+   ".ts": 1352,
    ".sql": 1180,
-   ".tsx": 1137,
+   ".tsx": 1139,
    ".mjs": 68,
    ".py": 46,
    ".js": 8,
@@ -62404,7 +62404,7 @@
     "rpc_transitive": [
      "aprovar_solicitacao_pagamento"
     ],
-    "deps_count": 39
+    "deps_count": 41
    },
    {
     "path": "/asaas",
@@ -62738,7 +62738,7 @@
      "log_audit",
      "registrar_auditoria_config"
     ],
-    "deps_count": 157
+    "deps_count": 158
    },
    {
     "path": "/configuracoes",
@@ -62783,7 +62783,7 @@
      "registrar_auditoria_config",
      "toggle_cron_job"
     ],
-    "deps_count": 69
+    "deps_count": 70
    },
    {
     "path": "/configuracoes/privacidade",
@@ -62923,7 +62923,7 @@
      "aprovar_solicitacao_pagamento",
      "registrar_auditoria_config"
     ],
-    "deps_count": 137
+    "deps_count": 138
    },
    {
     "path": "/contas-pagar/bloqueios",
@@ -63016,14 +63016,13 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 38
+    "deps_count": 39
    },
    {
     "path": "/dashboard-receber",
     "file": "src/pages/DashboardReceber.tsx",
     "component": "DashboardReceber",
     "tables_transitive": [
-     "alertas_preditivos",
      "boletos",
      "centros_custo",
      "clientes",
@@ -63044,7 +63043,7 @@
     "rpc_transitive": [
      "registrar_auditoria_config"
     ],
-    "deps_count": 51
+    "deps_count": 52
    },
    {
     "path": "/demonstrativos",
@@ -68507,7 +68506,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1017,
+  "components_count": 1019,
   "hooks": [
    {
     "name": "useContacts",
@@ -69694,10 +69693,6 @@
     "file": "src/hooks/useInadimplenciaSegmentada.ts"
    },
    {
-    "name": "useVendedores",
-    "file": "src/hooks/useInadimplenciaSegmentada.ts"
-   },
-   {
     "name": "useIncentivosFiscais",
     "file": "src/hooks/useIncentivosFiscais.ts"
    },
@@ -70016,6 +70011,10 @@
    {
     "name": "usePreferenciasSistema",
     "file": "src/hooks/usePreferenciasSistema.ts"
+   },
+   {
+    "name": "usePrefersReducedMotion",
+    "file": "src/hooks/usePrefersReducedMotion.ts"
    },
    {
     "name": "usePrefetchRoutes",
@@ -71620,8 +71619,8 @@
   },
   {
    "module": "src/components",
-   "files": 1015,
-   "lines": 169285,
+   "files": 1017,
+   "lines": 169510,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -71855,7 +71854,7 @@
   {
    "module": "src/config",
    "files": 2,
-   "lines": 144,
+   "lines": 153,
    "tables": [],
    "exports": [
     "env.ts: Env, env, edgeFunctionUrl",
@@ -71899,8 +71898,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 342,
-   "lines": 52029,
+   "files": 345,
+   "lines": 52134,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -72242,7 +72241,7 @@
   {
    "module": "src/lib",
    "files": 460,
-   "lines": 64507,
+   "lines": 64509,
    "tables": [
     "aliquotas_interestaduais",
     "aliquotas_iss_municipal",
@@ -77607,10 +77606,10 @@
     "src/config/env.ts"
    ],
    "VITE_RT_REF_CBS": [
-    "src/config/reforma-tributaria.ts"
+    "src/config/env.ts"
    ],
    "VITE_RT_REF_IBS": [
-    "src/config/reforma-tributaria.ts"
+    "src/config/env.ts"
    ],
    "VITE_SENTRY_DSN": [
     "src/config/env.ts"
@@ -86210,6 +86209,10 @@
     "text": "Valor, Vencimento e Parcelas */}"
    },
    {
+    "file": "src/components/auth/EmpresaGuard.tsx",
+    "text": "reconectar) mantém os dados anteriores e não pode derrubar a página"
+   },
+   {
     "file": "src/components/auth/PermissionGate.tsx",
     "text": "No permission specified, allow access"
    },
@@ -86416,6 +86419,10 @@
    {
     "file": "src/components/insights-ia/anomalia/ExportarEvidenciasButton.tsx",
     "text": "*Regra:** ${d.regra}`);"
+   },
+   {
+    "file": "src/components/layout/Header.tsx",
+    "text": "só passar por aqui com Tab não pode abrir um modal."
    },
    {
     "file": "src/components/layout/VisualCorrectionOverlay.tsx",
@@ -113041,12 +113048,6 @@
     "kind": "compara"
    },
    {
-    "file": "src/hooks/useScoringClientes.ts",
-    "field": "status",
-    "value": "pago",
-    "kind": "compara"
-   },
-   {
     "file": "src/hooks/useSolicitacoesLGPD.ts",
     "field": "status",
     "value": "aberta",
@@ -120316,12 +120317,6 @@
    },
    {
     "file": "src/hooks/useScoringClientes.ts",
-    "name": "calcularHistorico",
-    "params": "contas: ContaReceberScoring[]",
-    "body": "const hoje = new Date(); const totalTitulos = contas.length; const titulosPagos = contas.filter((c) => c.status === 'pago').length; const titulosVencidos = contas.filter( (c) => c.status !== 'pago' && new Date(c.data_vencimento) < hoje ).length; let diasAtrasoTotal = 0; let maiorAtraso = 0; contas.forEach((c) => { if (c.status === 'pago' && c.data_recebimento) { const atraso = differenceInDays(new Date(c.data_recebimento), new Date(c.data_vencimento)); if (atraso > 0) { diasAtrasoTotal += atraso …"
-   },
-   {
-    "file": "src/hooks/useScoringClientes.ts",
     "name": "calcularScore",
     "params": "historico: DadosHistorico",
     "body": "score: number; fatores: FatorScore[]; classificacao: 'A' | 'B' | 'C' | 'D' | 'E'; risco: 'baixo' | 'medio' | 'alto' | 'critico';"
@@ -126835,6 +126830,22 @@
     "name": "respeita distance custom em slide"
    },
    {
+    "file": "src/components/motion/__tests__/AnimatedNumber.test.tsx",
+    "name": "AnimatedNumber"
+   },
+   {
+    "file": "src/components/motion/__tests__/AnimatedNumber.test.tsx",
+    "name": "com reduzir movimento, mostra o valor final direto"
+   },
+   {
+    "file": "src/components/motion/__tests__/AnimatedNumber.test.tsx",
+    "name": "sem reduzir movimento, começa do zero para animar"
+   },
+   {
+    "file": "src/components/motion/__tests__/AnimatedNumber.test.tsx",
+    "name": "valor não numérico aparece inalterado"
+   },
+   {
     "file": "src/components/navigation/__tests__/BackButton.test.tsx",
     "name": "BackButton"
    },
@@ -128001,6 +128012,30 @@
    {
     "file": "src/components/ui/__tests__/card.test.tsx",
     "name": "renders complete card"
+   },
+   {
+    "file": "src/components/ui/__tests__/confirm-dialog.foco.test.tsx",
+    "name": "ConfirmDialog — gestão de foco"
+   },
+   {
+    "file": "src/components/ui/__tests__/confirm-dialog.foco.test.tsx",
+    "name": "ao abrir, o foco vai para Cancelar"
+   },
+   {
+    "file": "src/components/ui/__tests__/confirm-dialog.foco.test.tsx",
+    "name": "Tab no último controle volta para o primeiro (não escapa do diálogo)"
+   },
+   {
+    "file": "src/components/ui/__tests__/confirm-dialog.foco.test.tsx",
+    "name": "Shift+Tab no primeiro controle vai para o último"
+   },
+   {
+    "file": "src/components/ui/__tests__/confirm-dialog.foco.test.tsx",
+    "name": "com outro modal aberto por cima, não rouba o Tab"
+   },
+   {
+    "file": "src/components/ui/__tests__/confirm-dialog.foco.test.tsx",
+    "name": "ao fechar, o foco volta para quem abriu"
    },
    {
     "file": "src/components/ui/__tests__/input.test.tsx",
@@ -129868,11 +129903,15 @@
    },
    {
     "file": "src/hooks/__tests__/useKeyboardShortcuts.test.ts",
-    "name": "não navega quando o foco está num input (exceto Ctrl+K)"
+    "name": "não navega quando o foco está num input"
    },
    {
     "file": "src/hooks/__tests__/useKeyboardShortcuts.test.ts",
-    "name": "Ctrl+K foca a busca mesmo com foco no input"
+    "name": "Ctrl+K não é tratado aqui - CommandPalette é a única fonte desse atalho"
+   },
+   {
+    "file": "src/hooks/__tests__/useKeyboardShortcuts.test.ts",
+    "name": "Alt+Shift+T alterna o tema de verdade (claro -> escuro -> claro)"
    },
    {
     "file": "src/hooks/__tests__/useKeyboardShortcuts.test.ts",
@@ -130087,6 +130126,18 @@
     "name": "edições feitas DURANTE a gravação pendente não são descartadas na falha"
    },
    {
+    "file": "src/hooks/__tests__/usePrefersReducedMotion.test.ts",
+    "name": "usePrefersReducedMotion"
+   },
+   {
+    "file": "src/hooks/__tests__/usePrefersReducedMotion.test.ts",
+    "name": "lê a preferência atual"
+   },
+   {
+    "file": "src/hooks/__tests__/usePrefersReducedMotion.test.ts",
+    "name": "reage à troca da preferência com o componente já montado"
+   },
+   {
     "file": "src/hooks/__tests__/useProdutoCclasstribPadrao.mutations.test.tsx",
     "name": "useProdutoCclasstribPadraoMutations.salvarVarios"
    },
@@ -130233,6 +130284,22 @@
    {
     "file": "src/hooks/__tests__/useRetencoesFonte.darf.test.tsx",
     "name": "avisa o usuário quando a função recusa o pagamento"
+   },
+   {
+    "file": "src/hooks/__tests__/useScoringClientes.historico.test.ts",
+    "name": "calcularHistorico — vencimento por data local"
+   },
+   {
+    "file": "src/hooks/__tests__/useScoringClientes.historico.test.ts",
+    "name": "título que vence hoje não conta como atrasado"
+   },
+   {
+    "file": "src/hooks/__tests__/useScoringClientes.historico.test.ts",
+    "name": "título vencido ontem conta 1 dia de atraso"
+   },
+   {
+    "file": "src/hooks/__tests__/useScoringClientes.historico.test.ts",
+    "name": "título pago nunca conta como vencido"
    },
    {
     "file": "src/hooks/__tests__/useSsoDomainResolver.test.tsx",
@@ -188252,7 +188319,7 @@
   },
   "src/components/admin/CronJobsStatus.tsx": {
    "path": "src/components/admin/CronJobsStatus.tsx",
-   "lines": 182,
+   "lines": 183,
    "exports": [
     "function CronJobsStatus"
    ],
@@ -190065,7 +190132,7 @@
   },
   "src/components/aprovacoes/AprovacoesPendentes.tsx": {
    "path": "src/components/aprovacoes/AprovacoesPendentes.tsx",
-   "lines": 374,
+   "lines": 400,
    "exports": [
     "const AprovacoesPendentes"
    ],
@@ -190795,9 +190862,12 @@
   },
   "src/components/auth/EmpresaGuard.tsx": {
    "path": "src/components/auth/EmpresaGuard.tsx",
-   "lines": 51,
+   "lines": 74,
    "exports": [
     "function EmpresaGuard"
+   ],
+   "rule_comments": [
+    "reconectar) mantém os dados anteriores e não pode derrubar a página"
    ]
   },
   "src/components/auth/EmpresaSelectionGate.tsx": {
@@ -190834,7 +190904,7 @@
   },
   "src/components/auth/LoginForm.tsx": {
    "path": "src/components/auth/LoginForm.tsx",
-   "lines": 271,
+   "lines": 270,
    "exports": [
     "const LoginForm"
    ],
@@ -192556,7 +192626,7 @@
   },
   "src/components/command-palette/CommandPalette.tsx": {
    "path": "src/components/command-palette/CommandPalette.tsx",
-   "lines": 199,
+   "lines": 209,
    "exports": [
     "function CommandPalette"
    ],
@@ -192981,7 +193051,7 @@
   },
   "src/components/compras/PedidoCompraForm.tsx": {
    "path": "src/components/compras/PedidoCompraForm.tsx",
-   "lines": 338,
+   "lines": 342,
    "exports": [
     "function PedidoCompraForm"
    ],
@@ -194195,7 +194265,7 @@
   },
   "src/components/configuracoes/RegrasDuplicidadeTab.tsx": {
    "path": "src/components/configuracoes/RegrasDuplicidadeTab.tsx",
-   "lines": 300,
+   "lines": 302,
    "exports": [
     "function RegrasDuplicidadeTab"
    ],
@@ -194318,7 +194388,7 @@
   },
   "src/components/configuracoes/SistemaTab.tsx": {
    "path": "src/components/configuracoes/SistemaTab.tsx",
-   "lines": 291,
+   "lines": 298,
    "exports": [
     "function SistemaTab"
    ]
@@ -200387,7 +200457,7 @@
   },
   "src/components/layout/Header.tsx": {
    "path": "src/components/layout/Header.tsx",
-   "lines": 307,
+   "lines": 314,
    "exports": [
     "const Header"
    ],
@@ -200396,6 +200466,9 @@
     "/auth",
     "/configuracoes",
     "/meu-perfil"
+   ],
+   "rule_comments": [
+    "só passar por aqui com Tab não pode abrir um modal."
    ]
   },
   "src/components/layout/KeyboardShortcutsDialog.tsx": {
@@ -200417,7 +200490,7 @@
   },
   "src/components/layout/MainLayout.tsx": {
    "path": "src/components/layout/MainLayout.tsx",
-   "lines": 131,
+   "lines": 135,
    "exports": [
     "const MainLayout"
    ]
@@ -200720,6 +200793,17 @@
   "src/components/motion/index.ts": {
    "path": "src/components/motion/index.ts",
    "lines": 4
+  },
+  "src/components/motion/__tests__/AnimatedNumber.test.tsx": {
+   "path": "src/components/motion/__tests__/AnimatedNumber.test.tsx",
+   "lines": 32,
+   "is_test": true,
+   "tests": [
+    "AnimatedNumber",
+    "com reduzir movimento, mostra o valor final direto",
+    "sem reduzir movimento, começa do zero para animar",
+    "valor não numérico aparece inalterado"
+   ]
   },
   "src/components/navigation/BackButton.tsx": {
    "path": "src/components/navigation/BackButton.tsx",
@@ -205118,7 +205202,7 @@
   },
   "src/components/ui/confirm-dialog.tsx": {
    "path": "src/components/ui/confirm-dialog.tsx",
-   "lines": 264,
+   "lines": 304,
    "exports": [
     "function ConfirmDialog",
     "function DeleteConfirmDialog",
@@ -206106,6 +206190,19 @@
     "renders complete card"
    ]
   },
+  "src/components/ui/__tests__/confirm-dialog.foco.test.tsx": {
+   "path": "src/components/ui/__tests__/confirm-dialog.foco.test.tsx",
+   "lines": 70,
+   "is_test": true,
+   "tests": [
+    "ConfirmDialog — gestão de foco",
+    "ao abrir, o foco vai para Cancelar",
+    "Tab no último controle volta para o primeiro (não escapa do diálogo)",
+    "Shift+Tab no primeiro controle vai para o último",
+    "com outro modal aberto por cima, não rouba o Tab",
+    "ao fechar, o foco volta para quem abriu"
+   ]
+  },
   "src/components/ui/__tests__/input.test.tsx": {
    "path": "src/components/ui/__tests__/input.test.tsx",
    "lines": 79,
@@ -206325,7 +206422,7 @@
   },
   "src/config/env.ts": {
    "path": "src/config/env.ts",
-   "lines": 113,
+   "lines": 120,
    "exports": [
     "type Env",
     "const env",
@@ -206334,6 +206431,8 @@
    "env": [
     "DEV",
     "VITE_BLING_CLIENT_ID",
+    "VITE_RT_REF_CBS",
+    "VITE_RT_REF_IBS",
     "VITE_SENTRY_DSN",
     "VITE_SUPABASE_PROJECT_ID",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
@@ -206358,14 +206457,10 @@
   },
   "src/config/reforma-tributaria.ts": {
    "path": "src/config/reforma-tributaria.ts",
-   "lines": 31,
+   "lines": 33,
    "exports": [
     "const REF_CBS_2027",
     "const REF_IBS"
-   ],
-   "env": [
-    "VITE_RT_REF_CBS",
-    "VITE_RT_REF_IBS"
    ],
    "percents": [
     "* 11,3%\").",
@@ -212957,7 +213052,7 @@
   },
   "src/hooks/useInadimplenciaSegmentada.ts": {
    "path": "src/hooks/useInadimplenciaSegmentada.ts",
-   "lines": 333,
+   "lines": 317,
    "exports": [
     "interface PredicaoInadimplencia",
     "interface VendedorData",
@@ -212967,8 +213062,7 @@
     "function useInadimplenciaPorRamo",
     "function useInadimplenciaPorVendedor",
     "function usePrevisoesInadimplencia",
-    "function useRamosAtividade",
-    "function useVendedores"
+    "function useRamosAtividade"
    ],
    "tables": [
     {
@@ -212993,10 +213087,6 @@
     },
     {
      "table": "clientes",
-     "op": "select"
-    },
-    {
-     "table": "vendedores",
      "op": "select"
     }
    ],
@@ -213058,8 +213148,7 @@
     "useInadimplenciaPorRamo",
     "useInadimplenciaPorVendedor",
     "usePrevisoesInadimplencia",
-    "useRamosAtividade",
-    "useVendedores"
+    "useRamosAtividade"
    ],
    "temporal": [
     "(1000 * 60 * 60 * 24)"
@@ -213300,7 +213389,7 @@
   },
   "src/hooks/useKeyboardShortcuts.ts": {
    "path": "src/hooks/useKeyboardShortcuts.ts",
-   "lines": 285,
+   "lines": 277,
    "exports": [
     "const useKeyboardShortcuts",
     "const getShortcutsList"
@@ -215023,6 +215112,16 @@
     "usePreferenciasSistema"
    ]
   },
+  "src/hooks/usePrefersReducedMotion.ts": {
+   "path": "src/hooks/usePrefersReducedMotion.ts",
+   "lines": 24,
+   "exports": [
+    "function usePrefersReducedMotion"
+   ],
+   "hooks": [
+    "usePrefersReducedMotion"
+   ]
+  },
   "src/hooks/usePrefetchRoutes.ts": {
    "path": "src/hooks/usePrefetchRoutes.ts",
    "lines": 185,
@@ -216596,11 +216695,12 @@
   },
   "src/hooks/useScoringClientes.ts": {
    "path": "src/hooks/useScoringClientes.ts",
-   "lines": 394,
+   "lines": 401,
    "exports": [
     "interface ClienteScore",
     "interface FatorScore",
-    "function useScoringClientes"
+    "function useScoringClientes",
+    "function calcularHistorico"
    ],
    "tables": [
     {
@@ -216676,11 +216776,6 @@
      "field": "status",
      "value": "pago",
      "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "pago",
-     "kind": "compara"
     }
    ],
    "rule_comments": [
@@ -216691,11 +216786,6 @@
     "useScoringClientes"
    ],
    "calc_fns": [
-    {
-     "name": "calcularHistorico",
-     "params": "contas: ContaReceberScoring[]",
-     "body": "const hoje = new Date(); const totalTitulos = contas.length; const titulosPagos = contas.filter((c) => c.status === 'pago').length; const titulosVencidos = contas.filter( (c) => c.status !== 'pago' && new Date(c.data_vencimento) < hoje ).length; let diasAtrasoTotal = 0; let maiorAtraso = 0; contas.forEach((c) => { if (c.status === 'pago' && c.data_recebimento) { const atraso = differenceInDays(new Date(c.data_recebimento), new Date(c.data_vencimento)); if (atraso > 0) { diasAtrasoTotal += atraso …"
-    },
     {
      "name": "calcularScore",
      "params": "historico: DadosHistorico",
@@ -218955,7 +219045,7 @@
   },
   "src/hooks/__tests__/useKeyboardShortcuts.test.ts": {
    "path": "src/hooks/__tests__/useKeyboardShortcuts.test.ts",
-   "lines": 103,
+   "lines": 126,
    "is_test": true,
    "doc": "Testes — useKeyboardShortcuts Cobre o registro ÚNICO do listener de keydown (deps estáveis via ref de navigate), remoção no unmount e disparo de atalhos (navegação, busca, refresh).",
    "tests": [
@@ -218963,8 +219053,9 @@
     "registra o listener de keydown UMA única vez mesmo com re-renders",
     "remove o listener de keydown no unmount",
     "Alt+D navega para o dashboard",
-    "não navega quando o foco está num input (exceto Ctrl+K)",
-    "Ctrl+K foca a busca mesmo com foco no input",
+    "não navega quando o foco está num input",
+    "Ctrl+K não é tratado aqui - CommandPalette é a única fonte desse atalho",
+    "Alt+Shift+T alterna o tema de verdade (claro -> escuro -> claro)",
     "Ctrl+Shift+R dispara toast de atualização de dados",
     "Shift+? mostra ajuda de atalhos"
    ]
@@ -219089,6 +219180,16 @@
     "edições feitas DURANTE a gravação pendente não são descartadas na falha"
    ]
   },
+  "src/hooks/__tests__/usePrefersReducedMotion.test.ts": {
+   "path": "src/hooks/__tests__/usePrefersReducedMotion.test.ts",
+   "lines": 42,
+   "is_test": true,
+   "tests": [
+    "usePrefersReducedMotion",
+    "lê a preferência atual",
+    "reage à troca da preferência com o componente já montado"
+   ]
+  },
   "src/hooks/__tests__/useProdutoCclasstribPadrao.mutations.test.tsx": {
    "path": "src/hooks/__tests__/useProdutoCclasstribPadrao.mutations.test.tsx",
    "lines": 108,
@@ -219170,6 +219271,17 @@
     "pagarDARF",
     "paga a guia e recolhe as retenções numa única transação",
     "avisa o usuário quando a função recusa o pagamento"
+   ]
+  },
+  "src/hooks/__tests__/useScoringClientes.historico.test.ts": {
+   "path": "src/hooks/__tests__/useScoringClientes.historico.test.ts",
+   "lines": 33,
+   "is_test": true,
+   "tests": [
+    "calcularHistorico — vencimento por data local",
+    "título que vence hoje não conta como atrasado",
+    "título vencido ontem conta 1 dia de atraso",
+    "título pago nunca conta como vencido"
    ]
   },
   "src/hooks/__tests__/useSsoDomainResolver.test.tsx": {
@@ -232820,7 +232932,7 @@
   },
   "src/lib/tributario/obrigacoes/observabilidade-digest.ts": {
    "path": "src/lib/tributario/obrigacoes/observabilidade-digest.ts",
-   "lines": 210,
+   "lines": 212,
    "exports": [
     "type SituacaoEnvioDigest",
     "interface RegistroEnvioDigest",
@@ -258720,10 +258832,133 @@
   }
  },
  "git": {
-  "sha": "40bd97f17e5599d375439b71de8743c51440105f",
+  "sha": "6c23b7dd837fd34321839fc848c2c2f3660357d3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "6c23b7d",
+    "date": "2026-12-01",
+    "author": "Claude",
+    "subject": "fix: preferência de reduzir movimento reativa (hook próprio com matchMedia)",
+    "files": [
+     "src/components/layout/MainLayout.tsx",
+     "src/components/layout/transitions/useTransition.ts",
+     "src/components/motion/AnimatedNumber.tsx",
+     "src/components/motion/__tests__/AnimatedNumber.test.tsx",
+     "src/hooks/__tests__/usePrefersReducedMotion.test.ts",
+     "src/hooks/useKeyboardShortcuts.ts",
+     "src/hooks/usePrefersReducedMotion.ts"
+    ]
+   },
+   {
+    "sha": "e2018de",
+    "date": "2026-12-01",
+    "author": "Claude",
+    "subject": "fix: contenção de Tab do ConfirmDialog só no diálogo do topo",
+    "files": [
+     "src/components/ui/__tests__/confirm-dialog.foco.test.tsx",
+     "src/components/ui/confirm-dialog.tsx"
+    ]
+   },
+   {
+    "sha": "6a636d1",
+    "date": "2026-12-01",
+    "author": "Claude",
+    "subject": "fix: CI do env.manifest + 4 achados da revisão automática da PR #645",
+    "files": [
+     "env.manifest.json",
+     "src/components/auth/EmpresaGuard.tsx",
+     "src/components/layout/Header.tsx",
+     "src/components/ui/__tests__/confirm-dialog.foco.test.tsx",
+     "src/components/ui/confirm-dialog.tsx",
+     "src/hooks/__tests__/useKeyboardShortcuts.test.ts",
+     "src/hooks/useKeyboardShortcuts.ts"
+    ]
+   },
+   {
+    "sha": "f688ac2",
+    "date": "2026-12-01",
+    "author": "Claude",
+    "subject": "fix: preferência \"reduzir movimento\" ignorada em 2 pontos (N-106, N-107)",
+    "files": [
+     "src/components/layout/MainLayout.tsx",
+     "src/components/motion/AnimatedNumber.tsx",
+     "src/components/motion/__tests__/AnimatedNumber.test.tsx"
+    ]
+   },
+   {
+    "sha": "6a9df96",
+    "date": "2026-12-01",
+    "author": "Claude",
+    "subject": "fix: regra ESLint de env nunca disparava + horário do cron sem fuso",
+    "files": [
+     "eslint.config.js",
+     "src/components/admin/CronJobsStatus.tsx",
+     "src/config/env.ts",
+     "src/config/reforma-tributaria.ts"
+    ]
+   },
+   {
+    "sha": "c916c84",
+    "date": "2026-12-01",
+    "author": "Claude",
+    "subject": "fix: Configurações mostrava controles e garantias que não existem",
+    "files": [
+     "src/components/configuracoes/RegrasDuplicidadeTab.tsx",
+     "src/components/configuracoes/SistemaTab.tsx"
+    ]
+   },
+   {
+    "sha": "252ec20",
+    "date": "2026-11-30",
+    "author": "Claude",
+    "subject": "fix: score de crédito tratava título que vence hoje como atrasado (E-019)",
+    "files": [
+     "src/hooks/__tests__/useScoringClientes.historico.test.ts",
+     "src/hooks/useScoringClientes.ts"
+    ]
+   },
+   {
+    "sha": "de2dc01",
+    "date": "2026-11-30",
+    "author": "Claude",
+    "subject": "fix: Ctrl+K com dois handlers em conflito + campo de busca do Header decorativo",
+    "files": [
+     "e2e/error-states.e2e.ts",
+     "src/components/command-palette/CommandPalette.tsx",
+     "src/components/layout/Header.tsx",
+     "src/hooks/__tests__/useKeyboardShortcuts.test.ts",
+     "src/hooks/useKeyboardShortcuts.ts"
+    ]
+   },
+   {
+    "sha": "8e35165",
+    "date": "2026-11-30",
+    "author": "Claude",
+    "subject": "fix: 7 gaps da auditoria de frontend 2026-11-22 (E-026/035/048/098/115/121/127)",
+    "files": [
+     "src/components/auth/EmpresaGuard.tsx",
+     "src/components/auth/LoginForm.tsx",
+     "src/components/compras/PedidoCompraForm.tsx",
+     "src/components/layout/Header.tsx",
+     "src/hooks/useInadimplenciaSegmentada.ts",
+     "src/lib/tributario/obrigacoes/observabilidade-digest.ts",
+     "src/pages/DashboardReceber.tsx",
+     "src/pages/NotFound.tsx"
+    ]
+   },
+   {
+    "sha": "4ff0c7e",
+    "date": "2026-11-30",
+    "author": "Claude",
+    "subject": "fix: 3 gaps da auditoria UX 2026-11-22 (manifest, breadcrumb, aprovação de pagamento)",
+    "files": [
+     "public/manifest.json",
+     "src/components/aprovacoes/AprovacoesPendentes.tsx",
+     "src/components/ui/breadcrumb.tsx"
+    ]
+   },
    {
     "sha": "40bd97f",
     "date": "2026-11-30",
@@ -258964,162 +259199,79 @@
      "src/pages/organizacoes/Organizacoes.tsx",
      "supabase/migrations/20261130022800_update_pedidos_compra_rls.sql"
     ]
-   },
-   {
-    "sha": "feec139",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "fix: 3 achados da varredura — boleto Asaas, SMS fake e contagens desatualizadas (#613)",
-    "files": [
-     "ESTADO_ATUAL.md",
-     "bun.lock",
-     "docs/FUNCIONALIDADES_SISTEMA.md",
-     "docs/ci/MATRIZ_EDGE_TABELA.md",
-     "package.json",
-     "src/components/boletos/BoletoPreviewPanel.tsx",
-     "src/components/cobranca/NegociacaoIA.tsx",
-     "src/components/contas-receber/EnviarCobrancaDialog.tsx",
-     "src/components/contas-receber/__tests__/EnviarCobrancaDialog.test.tsx",
-     "src/components/ui/aspect-ratio.tsx",
-     "src/components/ui/carousel.tsx",
-     "src/components/ui/currency-input.tsx",
-     "src/components/ui/date-range-picker.tsx",
-     "src/components/ui/input-otp.tsx",
-     "src/components/ui/menubar.tsx",
-     "src/components/ui/phone-input.tsx",
-     "src/components/ui/phone-input.utils.ts",
-     "src/components/ui/rich-text-editor.tsx",
-     "src/components/ui/split-button.tsx",
-     "src/components/ui/tag-input.tsx",
-     "src/components/ui/ux-validator.tsx",
-     "src/pages/Asaas.parts.tsx"
-    ]
-   },
-   {
-    "sha": "bbec774",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "chore: corrige contagem defasada de Edge Functions e stack (AGENTS.md/sistema.md/catálogo) (#612)",
-    "files": [
-     "AGENTS.md",
-     "docs/EDGE_FUNCTIONS_CATALOG.md",
-     "docs/agentes/sistema.md"
-    ]
-   },
-   {
-    "sha": "4373f63",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "docs: reverifica auditoria de 20/11 contra 101 commits e audita planos novos (#611)",
-    "files": [
-     "docs/auditoria/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_2026-11-20.md"
-    ]
-   },
-   {
-    "sha": "f8e7977",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "fix: alçada de aprovação de pagamento garantida no banco (contas_pagar) (#610)",
-    "files": [
-     "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql",
-     "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql"
-    ]
-   },
-   {
-    "sha": "11f2453",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "infra: admin-ops checa e aplica disable_signup no Auth do projeto (#607)",
-    "files": [
-     ".github/workflows/supabase-admin-ops.yml",
-     "docs/agentes/github-ci.md",
-     "scripts/admin/supabase_admin_ops.py",
-     "scripts/admin/test_supabase_admin_ops_main_scenarios.py"
-    ]
-   },
-   {
-    "sha": "cde1a7c",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "fix: baixa em lote de contas a pagar respeita a alçada de aprovação (#609)",
-    "files": [
-     "src/hooks/__tests__/useBulkActions.test.ts",
-     "src/hooks/__tests__/useContasPagarLogic.baixaEmMassa.test.ts",
-     "src/hooks/useBulkActions.ts",
-     "src/hooks/useContasPagarLogic.calculos.ts",
-     "src/hooks/useContasPagarLogic.ts"
-    ]
-   },
-   {
-    "sha": "4a4ccc4",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "fix: remove autocadastro público da tela de login (#606)",
-    "files": [
-     "e2e/auth/login.e2e.ts",
-     "src/components/auth/PasswordStrengthIndicator.tsx",
-     "src/components/auth/RegisterForm.tsx",
-     "src/pages/Auth.hooks.ts",
-     "src/pages/Auth.tsx"
-    ]
-   },
-   {
-    "sha": "2b45156",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "fix: alinha limites e MIME dos buckets NF-e ao contrato do prod-migrate (#603)",
-    "files": [
-     "supabase/migrations/20261129050000_alinha_buckets_nfe_storage.sql"
-    ]
-   },
-   {
-    "sha": "efb1196",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "chore: regera baselines de integridade apos as migrations de producao (#605)",
-    "files": [
-     "scripts/integrity/baseline/expected-crons.json",
-     "scripts/integrity/baseline/expected-policies.json",
-     "scripts/integrity/baseline/schema-counts.json"
-    ]
-   },
-   {
-    "sha": "2da3ced",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "fix: restaura default de integration_secrets.valor antes de semear segredos (#602)",
-    "files": [
-     "supabase/migrations/20261126122000_cron_tributarios_alertas_relatorios.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/integrity/baseline/schema-counts.json",
-    7
+    6
+   ],
+   [
+    "src/components/layout/Header.tsx",
+    4
    ],
    [
     "scripts/integrity/baseline/expected-policies.json",
-    5
+    4
+   ],
+   [
+    "src/components/layout/MainLayout.tsx",
+    3
+   ],
+   [
+    "src/hooks/useKeyboardShortcuts.ts",
+    3
    ],
    [
     "src/components/layout/sidebar/SidebarNavGroups.tsx",
     3
    ],
    [
+    "src/components/motion/AnimatedNumber.tsx",
+    2
+   ],
+   [
+    "src/components/motion/__tests__/AnimatedNumber.test.tsx",
+    2
+   ],
+   [
+    "src/components/ui/__tests__/confirm-dialog.foco.test.tsx",
+    2
+   ],
+   [
+    "src/components/ui/confirm-dialog.tsx",
+    2
+   ],
+   [
+    "src/components/auth/EmpresaGuard.tsx",
+    2
+   ],
+   [
+    "src/hooks/__tests__/useKeyboardShortcuts.test.ts",
+    2
+   ],
+   [
+    "src/components/admin/CronJobsStatus.tsx",
+    2
+   ],
+   [
+    "e2e/error-states.e2e.ts",
+    2
+   ],
+   [
+    "src/components/command-palette/CommandPalette.tsx",
+    2
+   ],
+   [
+    "src/pages/NotFound.tsx",
+    2
+   ],
+   [
     "src/App.tsx",
     2
    ],
    [
-    "e2e/auth/login.e2e.ts",
-    2
-   ],
-   [
     "src/components/compras/PedidoCompraDetailDialog.tsx",
-    2
-   ],
-   [
-    "AGENTS.md",
     2
    ],
    [
@@ -259129,50 +259281,6 @@
    [
     "src/hooks/useAprovacoes.ts",
     2
-   ],
-   [
-    "scripts/integrity/baseline/expected-crons.json",
-    2
-   ],
-   [
-    "src/components/command-palette/CommandPalette.tsx",
-    1
-   ],
-   [
-    "src/components/layout/Header.tsx",
-    1
-   ],
-   [
-    "src/components/layout/MobileHeader.tsx",
-    1
-   ],
-   [
-    "src/components/layout/ResponsiveSidebar.tsx",
-    1
-   ],
-   [
-    "src/components/navigation/ContextualBreadcrumbs.tsx",
-    1
-   ],
-   [
-    "src/index.css",
-    1
-   ],
-   [
-    "src/components/layout/MainLayout.tsx",
-    1
-   ],
-   [
-    "src/components/ui/loading-skeleton.tsx",
-    1
-   ],
-   [
-    "e2e/error-states.e2e.ts",
-    1
-   ],
-   [
-    "src/components/auth/ProtectedRoute.tsx",
-    1
    ]
   ]
  }

@@ -11,7 +11,7 @@
    "src/hooks (2)"
   ],
   "hooks": [
-   "src/hooks (244)",
+   "src/hooks (245)",
    "src/components (27)",
    "src/pages (5)"
   ],
@@ -21,7 +21,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (352)",
+   "co-localizado (__tests__) (356)",
    "outro (118)",
    "co-localizado (*.test) (50)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix: 6 gaps de acessibilidade da auditoria UX 2026-11-22 (#644)",
-   "fix: 4 problemas de UI/acessibilidade da auditoria UX 2026-11-22 (#643)",
-   "fix: 4 problemas de navegação da auditoria UX 2026-11-22 (#642)",
-   "fix: modo alto contraste não aplicava nada + remove host CSP não usado (#641)",
-   "fix: CNPJ alfanumérico (Receita Federal) rejeitado por validadores e máscaras (#640)"
+   "fix: preferência de reduzir movimento reativa (hook próprio com matchMedia)",
+   "fix: contenção de Tab do ConfirmDialog só no diálogo do topo",
+   "fix: CI do env.manifest + 4 achados da revisão automática da PR #645",
+   "fix: preferência \"reduzir movimento\" ignorada em 2 pontos (N-106, N-107)",
+   "fix: regra ESLint de env nunca disparava + horário do cron sem fuso"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

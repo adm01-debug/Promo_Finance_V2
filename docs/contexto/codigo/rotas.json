@@ -125,8 +125,7 @@
     "useUpdateContaPagar",
     "useUpdateEtapaCobranca",
     "useUpdateMeta",
-    "useUserEmpresas",
-    "useVendedores"
+    "useUserEmpresas"
    ],
    "hooks_locais": [
     "useAcoesRecomendadas",
@@ -217,8 +216,7 @@
     "useUpdateContaPagar",
     "useUpdateEtapaCobranca",
     "useUpdateMeta",
-    "useUserEmpresas",
-    "useVendedores"
+    "useUserEmpresas"
    ],
    "tabelas": [
     "acoes_recomendadas",
@@ -309,13 +307,16 @@
     "useEffect",
     "useMemo",
     "useMotionValue",
+    "usePrefersReducedMotion",
     "useSpring",
     "useState",
+    "useSyncExternalStore",
     "useTheme",
     "useTransform",
     "useVarValues"
    ],
    "hooks_locais": [
+    "usePrefersReducedMotion",
     "useTheme"
    ],
    "tabelas": [],
@@ -324,7 +325,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 20
+   "arquivos_puxados": 21
   },
   {
    "protegida": false,
@@ -1851,6 +1852,7 @@
     "useExcluirFluxoNivel",
     "useFluxosNiveis",
     "useHaptic",
+    "useId",
     "useMotionValue",
     "useMutation",
     "useQuery",
@@ -1901,8 +1903,10 @@
    "edges": [],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 40
+   "papeis": [
+    "dialog"
+   ],
+   "arquivos_puxados": 42
   },
   {
    "protegida": true,
@@ -2367,7 +2371,6 @@
     "useState",
     "useTransform",
     "useUpdateContaPagar",
-    "useVendedores",
     "useWebhooksLog",
     "useWebhooksRecentes"
    ],
@@ -2396,7 +2399,6 @@
     "useRamosAtividade",
     "useSoundFeedback",
     "useUpdateContaPagar",
-    "useVendedores",
     "useWebhooksLog",
     "useWebhooksRecentes"
    ],
@@ -3256,7 +3258,6 @@
     "useUpdateReguaCobranca",
     "useUpdateTemplate",
     "useUserEmpresas",
-    "useVendedores",
     "useWhatsAppCobrancaHistory",
     "useWhatsAppConversas"
    ],
@@ -3306,7 +3307,6 @@
     "useUpdateReguaCobranca",
     "useUpdateTemplate",
     "useUserEmpresas",
-    "useVendedores",
     "useWhatsAppCobrancaHistory",
     "useWhatsAppConversas"
    ],
@@ -3557,6 +3557,7 @@
     "useMotionValue",
     "useMutation",
     "useNumericInput",
+    "usePrefersReducedMotion",
     "usePrefetchCriticalData",
     "useQuery",
     "useQueryClient",
@@ -3571,6 +3572,7 @@
     "useSoundFeedback",
     "useSpring",
     "useState",
+    "useSyncExternalStore",
     "useThrottledCallback",
     "useToast",
     "useTransacoesBancarias",
@@ -3631,6 +3633,7 @@
     "useHistoricoConciliacaoIA",
     "useInvalidateRelatedQueries",
     "useNumericInput",
+    "usePrefersReducedMotion",
     "usePrefetchCriticalData",
     "useSavedFilterAlerts",
     "useSavedFilterAlertsConciliacao",
@@ -3710,7 +3713,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 170
+   "arquivos_puxados": 171
   },
   {
    "protegida": true,
@@ -3756,6 +3759,7 @@
     "useSpring",
     "useState",
     "useTemplatesCobranca",
+    "useTheme",
     "useToast",
     "useTransform",
     "useUpdateContrato",
@@ -3786,6 +3790,7 @@
     "usePushNotifications",
     "useReguaCobranca",
     "useTemplatesCobranca",
+    "useTheme",
     "useToast",
     "useUpdateContrato",
     "useUpdateReguaCobranca",
@@ -3843,7 +3848,7 @@
     "list",
     "progressbar"
    ],
-   "arquivos_puxados": 70
+   "arquivos_puxados": 71
   },
   {
    "protegida": true,
@@ -4469,6 +4474,7 @@
     "useMutation",
     "useNavigate",
     "useNumericInput",
+    "usePrefersReducedMotion",
     "usePrefetchCriticalData",
     "useProcessarNFMutation",
     "useProcessarNFOCR",
@@ -4483,6 +4489,7 @@
     "useSoundFeedback",
     "useSpring",
     "useState",
+    "useSyncExternalStore",
     "useTableOptimization",
     "useThrottledCallback",
     "useToast",
@@ -4537,6 +4544,7 @@
     "useInvalidateRelatedQueries",
     "useListaNotasFiscaisOCR",
     "useNumericInput",
+    "usePrefersReducedMotion",
     "usePrefetchCriticalData",
     "useProcessarNFMutation",
     "useProcessarNFOCR",
@@ -4599,7 +4607,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 138
+   "arquivos_puxados": 139
   },
   {
    "protegida": true,
@@ -5095,8 +5103,7 @@
     "useUpdateContaPagar",
     "useUpdateEtapaCobranca",
     "useUpdateMeta",
-    "useUserEmpresas",
-    "useVendedores"
+    "useUserEmpresas"
    ],
    "hooks_locais": [
     "useAcoesRecomendadas",
@@ -5187,8 +5194,7 @@
     "useUpdateContaPagar",
     "useUpdateEtapaCobranca",
     "useUpdateMeta",
-    "useUserEmpresas",
-    "useVendedores"
+    "useUserEmpresas"
    ],
    "tabelas": [
     "acoes_recomendadas",
@@ -5298,11 +5304,13 @@
     "useMemo",
     "useMotionValue",
     "useMutation",
+    "usePrefersReducedMotion",
     "useQuery",
     "useQueryClient",
     "useSoundFeedback",
     "useSpring",
     "useState",
+    "useSyncExternalStore",
     "useTransform",
     "useUpdateContaPagar"
    ],
@@ -5322,6 +5330,7 @@
     "useEmpresas",
     "useFornecedores",
     "useFornecedoresPaginated",
+    "usePrefersReducedMotion",
     "useSoundFeedback",
     "useUpdateContaPagar"
    ],
@@ -5349,7 +5358,7 @@
    "papeis": [
     "progressbar"
    ],
-   "arquivos_puxados": 40
+   "arquivos_puxados": 41
   },
   {
    "protegida": true,
@@ -5378,31 +5387,33 @@
     "useContasReceberPaginated",
     "useContext",
     "useCreateContaPagar",
+    "useCreateVendedor",
     "useDashboardKPIs",
     "useDefinirEmpresaPadrao",
     "useDeleteContaPagar",
+    "useDeleteVendedor",
     "useEffect",
     "useEmpresas",
     "useFornecedores",
     "useFornecedoresPaginated",
     "useId",
-    "useInadimplenciaPorRamo",
-    "useInadimplenciaPorVendedor",
     "useMemo",
     "useMotionValue",
     "useMutation",
-    "usePrevisoesInadimplencia",
+    "usePrefersReducedMotion",
     "useQuery",
     "useQueryClient",
-    "useRamosAtividade",
     "useRef",
     "useSoundFeedback",
     "useSpring",
     "useState",
+    "useSyncExternalStore",
     "useTransform",
     "useUpdateContaPagar",
+    "useUpdateVendedor",
     "useUserEmpresas",
-    "useVendedores"
+    "useVendedores",
+    "useVendedoresAtivos"
    ],
    "hooks_locais": [
     "useAuth",
@@ -5415,23 +5426,23 @@
     "useContasReceber",
     "useContasReceberPaginated",
     "useCreateContaPagar",
+    "useCreateVendedor",
     "useDashboardKPIs",
     "useDefinirEmpresaPadrao",
     "useDeleteContaPagar",
+    "useDeleteVendedor",
     "useEmpresas",
     "useFornecedores",
     "useFornecedoresPaginated",
-    "useInadimplenciaPorRamo",
-    "useInadimplenciaPorVendedor",
-    "usePrevisoesInadimplencia",
-    "useRamosAtividade",
+    "usePrefersReducedMotion",
     "useSoundFeedback",
     "useUpdateContaPagar",
+    "useUpdateVendedor",
     "useUserEmpresas",
-    "useVendedores"
+    "useVendedores",
+    "useVendedoresAtivos"
    ],
    "tabelas": [
-    "alertas_preditivos",
     "boletos",
     "centros_custo",
     "clientes",
@@ -5462,7 +5473,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 52
+   "arquivos_puxados": 53
   },
   {
    "protegida": true,
@@ -6977,6 +6988,7 @@
     "useOperacoesTributaveis",
     "useParams",
     "usePerDcomp",
+    "usePrefersReducedMotion",
     "useQuery",
     "useQueryClient",
     "useReativarEmpresa",
@@ -6986,6 +6998,7 @@
     "useSplitPayment",
     "useSpring",
     "useState",
+    "useSyncExternalStore",
     "useToast",
     "useTransform",
     "useUpdateRegimeEspecial",
@@ -7015,6 +7028,7 @@
     "useNotasFiscaisLocais",
     "useOperacoesTributaveis",
     "usePerDcomp",
+    "usePrefersReducedMotion",
     "useReativarEmpresa",
     "useReformaTributaria",
     "useRegimesEspeciaisEmpresa",
@@ -7078,7 +7092,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 172
+   "arquivos_puxados": 173
   },
   {
    "protegida": true,
@@ -7126,6 +7140,7 @@
     "useOperacoesTributaveis",
     "useParams",
     "usePerDcomp",
+    "usePrefersReducedMotion",
     "useQuery",
     "useQueryClient",
     "useReativarEmpresa",
@@ -7135,6 +7150,7 @@
     "useSplitPayment",
     "useSpring",
     "useState",
+    "useSyncExternalStore",
     "useToast",
     "useTransform",
     "useUpdateRegimeEspecial",
@@ -7164,6 +7180,7 @@
     "useNotasFiscaisLocais",
     "useOperacoesTributaveis",
     "usePerDcomp",
+    "usePrefersReducedMotion",
     "useReativarEmpresa",
     "useReformaTributaria",
     "useRegimesEspeciaisEmpresa",
@@ -7227,7 +7244,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 172
+   "arquivos_puxados": 173
   },
   {
    "protegida": true,
@@ -9499,7 +9516,7 @@
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 39
+   "arquivos_puxados": 40
   },
   {
    "protegida": true,
@@ -9747,7 +9764,7 @@
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 34
+   "arquivos_puxados": 35
   },
   {
    "protegida": true,
@@ -9890,7 +9907,7 @@
     "alert",
     "img"
    ],
-   "arquivos_puxados": 12
+   "arquivos_puxados": 13
   },
   {
    "protegida": true,

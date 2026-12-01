@@ -2,11 +2,61 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "40bd97f17e5599d375439b71de8743c51440105f",
+  "commit": "6c23b7dd837fd34321839fc848c2c2f3660357d3",
   "branch": "main",
-  "data_commit": "2026-11-30T21:08:03-03:00",
+  "data_commit": "2026-11-30T22:11:07-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "6c23b7d",
+    "data": "2026-11-30",
+    "assunto": "fix: preferência de reduzir movimento reativa (hook próprio com matchMedia)"
+   },
+   {
+    "sha": "e2018de",
+    "data": "2026-11-30",
+    "assunto": "fix: contenção de Tab do ConfirmDialog só no diálogo do topo"
+   },
+   {
+    "sha": "6a636d1",
+    "data": "2026-11-30",
+    "assunto": "fix: CI do env.manifest + 4 achados da revisão automática da PR #645"
+   },
+   {
+    "sha": "f688ac2",
+    "data": "2026-11-30",
+    "assunto": "fix: preferência \"reduzir movimento\" ignorada em 2 pontos (N-106, N-107)"
+   },
+   {
+    "sha": "6a9df96",
+    "data": "2026-11-30",
+    "assunto": "fix: regra ESLint de env nunca disparava + horário do cron sem fuso"
+   },
+   {
+    "sha": "c916c84",
+    "data": "2026-11-30",
+    "assunto": "fix: Configurações mostrava controles e garantias que não existem"
+   },
+   {
+    "sha": "252ec20",
+    "data": "2026-11-30",
+    "assunto": "fix: score de crédito tratava título que vence hoje como atrasado (E-019)"
+   },
+   {
+    "sha": "de2dc01",
+    "data": "2026-11-30",
+    "assunto": "fix: Ctrl+K com dois handlers em conflito + campo de busca do Header decorativo"
+   },
+   {
+    "sha": "8e35165",
+    "data": "2026-11-30",
+    "assunto": "fix: 7 gaps da auditoria de frontend 2026-11-22 (E-026/035/048/098/115/121/127)"
+   },
+   {
+    "sha": "4ff0c7e",
+    "data": "2026-11-30",
+    "assunto": "fix: 3 gaps da auditoria UX 2026-11-22 (manifest, breadcrumb, aprovação de pagamento)"
+   },
    {
     "sha": "40bd97f",
     "data": "2026-11-30",
@@ -81,63 +131,13 @@
     "sha": "2845b3f",
     "data": "2026-11-30",
     "assunto": "fix: trigger de validação de preferências de anomalia nunca existia em produção (#619)"
-   },
-   {
-    "sha": "0a261e2",
-    "data": "2026-11-30",
-    "assunto": "fix: webhook Asaas não dava baixa na conta a receber ao confirmar pagamento (#618)"
-   },
-   {
-    "sha": "ef4bfc3",
-    "data": "2026-11-30",
-    "assunto": "fix: boleto Asaas nunca era salvo localmente — insert gravava status inválido (#617)"
-   },
-   {
-    "sha": "d5bac39",
-    "data": "2026-11-30",
-    "assunto": "fix: isola fornecedores por empresa + workflow multi-etapa de aprovação funcional (#616)"
-   },
-   {
-    "sha": "05220a8",
-    "data": "2026-11-30",
-    "assunto": "fix: destrava quorum de aprovação na UI e corrige horário do cron tributário (#615)"
-   },
-   {
-    "sha": "4ba6c6a",
-    "data": "2026-11-29",
-    "assunto": "fix: Benchmarking Setorial não deixa indicador fabricado distorcer o Score Geral (#614)"
-   },
-   {
-    "sha": "feec139",
-    "data": "2026-11-29",
-    "assunto": "fix: 3 achados da varredura — boleto Asaas, SMS fake e contagens desatualizadas (#613)"
-   },
-   {
-    "sha": "bbec774",
-    "data": "2026-11-29",
-    "assunto": "chore: corrige contagem defasada de Edge Functions e stack (AGENTS.md/sistema.md/catálogo) (#612)"
-   },
-   {
-    "sha": "4373f63",
-    "data": "2026-11-29",
-    "assunto": "docs: reverifica auditoria de 20/11 contra 101 commits e audita planos novos (#611)"
-   },
-   {
-    "sha": "f8e7977",
-    "data": "2026-11-29",
-    "assunto": "fix: alçada de aprovação de pagamento garantida no banco (contas_pagar) (#610)"
-   },
-   {
-    "sha": "11f2453",
-    "data": "2026-11-29",
-    "assunto": "infra: admin-ops checa e aplica disable_signup no Auth do projeto (#607)"
    }
   ],
-  "arquivos_mudados_7d": 601,
+  "arquivos_mudados_7d": 565,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
-    "mudancas": 254
+    "mudancas": 255
    },
    {
     "pasta": "src/pages/tributario",
@@ -149,11 +149,11 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 124
+    "mudancas": 129
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 121
+    "mudancas": 122
    },
    {
     "pasta": "src/components/reforma-tributaria",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 86
+    "mudancas": 90
    },
    {
     "pasta": "src/lib/__tests__",
@@ -184,12 +184,12 @@
     "mudancas": 65
    },
    {
-    "pasta": "src/components/conciliacao",
-    "mudancas": 43
+    "pasta": "src/components/layout",
+    "mudancas": 46
    },
    {
-    "pasta": "src/components/layout",
-    "mudancas": 40
+    "pasta": "src/components/conciliacao",
+    "mudancas": 43
    },
    {
     "pasta": "scripts/integrity/baseline",
@@ -282,10 +282,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "supabase/functions/contabilizar-evento/index.ts",
-    "mudancas": 6
-   },
-   {
     "arquivo": ".github/workflows/prod-migrate.yml",
     "mudancas": 5
    },
@@ -296,35 +292,43 @@
    {
     "arquivo": "docs/ci/MATRIZ_EDGE_TABELA.md",
     "mudancas": 5
+   },
+   {
+    "arquivo": "scripts/security/test-canonical-db-gates.mjs",
+    "mudancas": 5
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 286
+    "commits": 276
    },
    {
     "autor": "dependabot[bot]",
     "commits": 14
+   },
+   {
+    "autor": "Claude",
+    "commits": 10
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 4173,
-  "arquivos_codigo": 2607,
-  "linhas_codigo": 470273,
+  "arquivos_total": 4178,
+  "arquivos_codigo": 2612,
+  "linhas_codigo": 470609,
   "rotas": 131,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 120,
   "modulos": 129,
   "componentes": 989,
-  "hooks": 280,
+  "hooks": 281,
   "edge_functions": 114,
   "tabelas": 321,
   "migrations": 1106,
   "cron_jobs": 30,
-  "testes": 563,
+  "testes": 567,
   "workflows": 20,
   "scripts": 117,
   "docs_md": 233
@@ -639,20 +643,20 @@
    "linhas": 44
   },
   "src/components": {
-   "arquivos": 1015,
-   "linhas": 168270
+   "arquivos": 1017,
+   "linhas": 168493
   },
   "src/config": {
    "arquivos": 2,
-   "linhas": 142
+   "linhas": 151
   },
   "src/contexts": {
    "arquivos": 3,
    "linhas": 343
   },
   "src/hooks": {
-   "arquivos": 342,
-   "linhas": 51687
+   "arquivos": 345,
+   "linhas": 51789
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -664,7 +668,7 @@
   },
   "src/lib": {
    "arquivos": 460,
-   "linhas": 64047
+   "linhas": 64049
   },
   "src/main.tsx": {
    "arquivos": 1,

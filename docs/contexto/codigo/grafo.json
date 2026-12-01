@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2052,
- "arestas": 8640,
+ "nos": 2053,
+ "arestas": 8650,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 531
+   "importado_por": 532
   },
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -21,12 +21,12 @@
    "importado_por": 323
   },
   {
-   "arquivo": "src/lib/utils.ts",
+   "arquivo": "src/lib/formatters.ts",
    "importado_por": 306
   },
   {
-   "arquivo": "src/lib/formatters.ts",
-   "importado_por": 305
+   "arquivo": "src/lib/utils.ts",
+   "importado_por": 306
   },
   {
    "arquivo": "src/components/ui/input.tsx",
@@ -279,12 +279,12 @@
   {
    "modulo": "lib",
    "depende_de": 13,
-   "importado_por": 86
+   "importado_por": 87
   },
   {
    "modulo": "hooks",
-   "depende_de": 24,
-   "importado_por": 67
+   "depende_de": 25,
+   "importado_por": 68
   },
   {
    "modulo": "components/ui",
@@ -312,14 +312,14 @@
    "importado_por": 8
   },
   {
+   "modulo": "lib/tributario",
+   "depende_de": 4,
+   "importado_por": 12
+  },
+  {
    "modulo": "components/contabilidade",
    "depende_de": 14,
    "importado_por": 1
-  },
-  {
-   "modulo": "lib/tributario",
-   "depende_de": 3,
-   "importado_por": 12
   },
   {
    "modulo": "components/contas-receber",

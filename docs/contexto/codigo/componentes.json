@@ -559,7 +559,7 @@
     "CronJobsStatus"
    ],
    "export_default": null,
-   "linhas": 181,
+   "linhas": 182,
    "dominio": "components/admin",
    "hooks_locais": [
     "useAuth"
@@ -1513,7 +1513,7 @@
     "AprovacoesPendentes"
    ],
    "export_default": null,
-   "linhas": 373,
+   "linhas": 399,
    "dominio": "components/aprovacoes",
    "hooks_locais": [
     "useAdicionarComentario",
@@ -2118,7 +2118,7 @@
     "EmpresaGuard"
    ],
    "export_default": null,
-   "linhas": 50,
+   "linhas": 73,
    "dominio": "components/auth",
    "hooks_locais": [
     "useUserEmpresas"
@@ -2166,7 +2166,7 @@
     "LoginForm"
    ],
    "export_default": null,
-   "linhas": 270,
+   "linhas": 269,
    "dominio": "components/auth",
    "hooks_locais": [],
    "tabelas": [],
@@ -3237,7 +3237,7 @@
     "CommandPalette"
    ],
    "export_default": null,
-   "linhas": 198,
+   "linhas": 208,
    "dominio": "components/command-palette",
    "hooks_locais": [
     "useTheme"
@@ -3512,7 +3512,7 @@
     "PedidoCompraForm"
    ],
    "export_default": null,
-   "linhas": 337,
+   "linhas": 341,
    "dominio": "components/compras",
    "hooks_locais": [
     "useEmpresas"
@@ -4027,7 +4027,7 @@
     "RegrasDuplicidadeTab"
    ],
    "export_default": null,
-   "linhas": 299,
+   "linhas": 301,
    "dominio": "components/configuracoes",
    "hooks_locais": [],
    "tabelas": [
@@ -4096,9 +4096,11 @@
     "SistemaTab"
    ],
    "export_default": null,
-   "linhas": 290,
+   "linhas": 297,
    "dominio": "components/configuracoes",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useTheme"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -7744,7 +7746,7 @@
     "Header"
    ],
    "export_default": null,
-   "linhas": 306,
+   "linhas": 313,
    "dominio": "components/layout",
    "hooks_locais": [
     "useAlertas",
@@ -7777,12 +7779,13 @@
     "MainLayout"
    ],
    "export_default": null,
-   "linhas": 130,
+   "linhas": 134,
    "dominio": "components/layout",
    "hooks_locais": [
     "useFinancialAlerts",
     "useIsMobile",
     "useKeyboardNavigation",
+    "usePrefersReducedMotion",
     "useSwipeBack"
    ],
    "tabelas": [],
@@ -7972,7 +7975,9 @@
    "export_default": null,
    "linhas": 74,
    "dominio": "components/motion",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "usePrefersReducedMotion"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 2,
@@ -11177,7 +11182,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 529,
+   "usado_por": 530,
    "orfao": false
   },
   {
@@ -11308,12 +11313,12 @@
     "LogoutConfirmDialog"
    ],
    "export_default": "ConfirmDialog",
-   "linhas": 263,
+   "linhas": 303,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 16,
+   "usado_por": 17,
    "orfao": false
   },
   {
@@ -14010,7 +14015,7 @@
     "useClientes",
     "useContasReceber",
     "useEmpresas",
-    "useVendedores"
+    "useVendedoresAtivos"
    ],
    "tabelas": [],
    "edges": [],
