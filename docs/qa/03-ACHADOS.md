@@ -180,6 +180,8 @@ Os doze achados acima foram levantados em 2026-11-22 sobre `2c2486f`. A `main` a
 
 # Achados por camada (varredura de 10 camadas)
 
+> **Prefixo**: os achados de infraestrutura desta varredura usam `ACH-CI-NN`. O prefixo `ACH-INF-` pertence ao primeiro lote (`ACH-INF-01` registry privado, `ACH-INF-02` instalação só por `bun`), citado pelas etapas 028–031 do plano; os dois conjuntos são diferentes e não se confundem.
+
 > Levantados sobre `main` em `2c2486f` (2026-11-22) por dez auditores, um por camada, e submetidos a **refutação adversarial**: um verificador cético por achado grave, com a instrução de derrubá-lo lendo o código. Os refutados estão listados no fim e **não** entraram na contagem.
 
 ## Índice e contagem
@@ -223,16 +225,16 @@ Os doze achados acima foram levantados em 2026-11-22 sobre `2c2486f`. A `main` a
 | `ACH-HK-08` | Média | Chaves secundárias da mesma entidade nunca invalidadas: drawer da conta a receber e painel de tesouraria… |
 | `ACH-HK-09` | Média | Falha de leitura em telas de segurança é exibida como estado vazio tranquilizador (MFA aparece desativado,… |
 | `ACH-HK-10` | Média | Criação de acordo faz três escritas sem transação: falha no meio deixa acordo órfão sem parcelas |
-| `ACH-INF-01` | Média | Teste de RBAC negativo dentro do gate obrigatorio e sempre pulado: os secrets existem mas nenhum workflow os… |
-| `ACH-INF-02` | Média | Branch protection real divergente do baseline versionado (strict=false vs true) num campo que o… |
-| `ACH-INF-03` | Média | Segredos de producao (string de conexao do Postgres e service_role key) sao secrets de repositorio, nao do… |
-| `ACH-INF-04` | Média | Tres detectores de drift nunca conseguem abrir a PR que sao sua unica forma de avisar: Actions esta sem… |
-| `ACH-INF-05` | Média | Quatro gates de seguranca de banco do check obrigatorio ficam verdes sem rodar quando PROD_DB_URL falta — por… |
-| `ACH-INF-06` | Média | Os 289 arquivos de teste de src/ nunca passam por type-check, e o tsconfig usado pelo gate 'types' do… |
-| `ACH-INF-07` | Média | CSP de producao permite unsafe-inline e unsafe-eval em script-src, e nenhum gate de CI valida vercel.json |
-| `ACH-INF-08` | Média | O vigia de falhas de cron encerra o alerta critico no mesmo instante em que o cria quando o job tem qualquer… |
-| `ACH-INF-09` | Média | Quatro verificacoes que rodam em toda PR nao sao required status checks: CodeQL, Dependency Review,… |
-| `ACH-INF-10` | Média | Nada reconcilia o inventario de variaveis e segredos com a realidade: 9 secrets orfaos no repositorio (2… |
+| `ACH-CI-01` | Média | Teste de RBAC negativo dentro do gate obrigatorio e sempre pulado: os secrets existem mas nenhum workflow os… |
+| `ACH-CI-02` | Média | Branch protection real divergente do baseline versionado (strict=false vs true) num campo que o… |
+| `ACH-CI-03` | Média | Segredos de producao (string de conexao do Postgres e service_role key) sao secrets de repositorio, nao do… |
+| `ACH-CI-04` | Média | Tres detectores de drift nunca conseguem abrir a PR que sao sua unica forma de avisar: Actions esta sem… |
+| `ACH-CI-05` | Média | Quatro gates de seguranca de banco do check obrigatorio ficam verdes sem rodar quando PROD_DB_URL falta — por… |
+| `ACH-CI-06` | Média | Os 289 arquivos de teste de src/ nunca passam por type-check, e o tsconfig usado pelo gate 'types' do… |
+| `ACH-CI-07` | Média | CSP de producao permite unsafe-inline e unsafe-eval em script-src, e nenhum gate de CI valida vercel.json |
+| `ACH-CI-08` | Média | O vigia de falhas de cron encerra o alerta critico no mesmo instante em que o cria quando o job tem qualquer… |
+| `ACH-CI-09` | Média | Quatro verificacoes que rodam em toda PR nao sao required status checks: CodeQL, Dependency Review,… |
+| `ACH-CI-10` | Média | Nada reconcilia o inventario de variaveis e segredos com a realidade: 9 secrets orfaos no repositorio (2… |
 | `ACH-INT-02` | Média | Migration 20260508200043 consta como aplicada mas nenhum dos seus 4 objetos existe em produção (coluna,… |
 | `ACH-INT-03` | Média | Drift de índice no caminho financeiro: índices declarados e nunca dropados que não existem em produção —… |
 | `ACH-INT-04` | Média | valor_pago/status de contas_pagar e contas_receber têm dois escritores com modelos incompatíveis; o trigger… |
@@ -267,9 +269,9 @@ Os doze achados acima foram levantados em 2026-11-22 sobre `2c2486f`. A `main` a
 | `ACH-EF-07` | Baixa | validar-token-contador usa a SUPABASE_SERVICE_ROLE_KEY como segredo de assinatura HMAC dos convites de… |
 | `ACH-EF-08` | Baixa | Tres funcoes de SPED validam com Zod e depois usam o corpo cru, descartando o resultado validado |
 | `ACH-HK-11` | Baixa | Lista de assinaturas ASAAS fora do TanStack Query: invalidações mortas e atualização dependendo de remontagem… |
-| `ACH-INF-11` | Baixa | CI roda lint nao-estrito: lint:strict existe e nunca e invocado, e no-explicit-any esta como warning |
-| `ACH-INF-12` | Baixa | 30 das 52 Edge Functions com verify_jwt=false nao tem a justificativa que o AGENTS.md exige, e o gate de… |
-| `ACH-INF-13` | Baixa | Cron fantasma com comando SELECT 1 ativo em producao e reportando sucesso: nenhum gate compara cron.job com… |
+| `ACH-CI-11` | Baixa | CI roda lint nao-estrito: lint:strict existe e nunca e invocado, e no-explicit-any esta como warning |
+| `ACH-CI-12` | Baixa | 30 das 52 Edge Functions com verify_jwt=false nao tem a justificativa que o AGENTS.md exige, e o gate de… |
+| `ACH-CI-13` | Baixa | Cron fantasma com comando SELECT 1 ativo em producao e reportando sucesso: nenhum gate compara cron.job com… |
 | `ACH-INT-08` | Baixa | login_attempts sem índice em created_at: a tela de Segurança ordena por created_at e faz seq scan da tabela… |
 | `ACH-INT-09` | Baixa | transferencias e lancamentos_contabeis sem nenhum CHECK, e movimentacoes.valor sem piso: valor negativo e… |
 | `ACH-INT-10` | Baixa | Dois triggers BEFORE UPDATE escrevendo updated_at na mesma linha em 3 tabelas |
@@ -2494,7 +2496,7 @@ grep por comparação de header com segredo em supabase/functions (excluindo tes
 
 13 achados confirmados · 1 refutados pela verificação adversarial.
 
-### ACH-INF-01 · Teste de RBAC negativo dentro do gate obrigatorio e sempre pulado: os secrets existem mas nenhum workflow os injeta
+### ACH-CI-01 · Teste de RBAC negativo dentro do gate obrigatorio e sempre pulado: os secrets existem mas nenhum workflow os injeta
 
 - **Severidade**: Média · **Confiança**: confirmado · **Modo**: EXECUTADO · **Refutação**: EXECUTADO
 - **Onde**: `e2e/auth/admin-rbac.e2e.ts:109`
@@ -2519,7 +2521,7 @@ github_list_actions_secrets: E2E_NONADMIN_EMAIL (created 2026-10-15T21:56:01Z), 
 - **Caminho de correção**: Adicionar E2E_NONADMIN_EMAIL e E2E_NONADMIN_PASSWORD ao bloco env: do job e2e-critical em ci.yml, no mesmo formato das linhas vizinhas. Em seguida trocar o skip por falha quando CI=true: o padrao do repo para isso e scripts/ci/require-env.sh --mode fail (veja o step 'Preflight do gate Runtime RPC', ci.yml:386-397), que reprova por variavel ausente em vez de pular — chame-o como preflight do job. Atalho tentador a evitar: so adicionar o env e deixar o skip no lugar, porque a proxima rotacao de secret devolve o gate ao estado atual sem ninguem perceber.
 - **Etapas estimadas**: 2
 
-### ACH-INF-02 · Branch protection real divergente do baseline versionado (strict=false vs true) num campo que o settings-guard declara como ponto cego
+### ACH-CI-02 · Branch protection real divergente do baseline versionado (strict=false vs true) num campo que o settings-guard declara como ponto cego
 
 - **Severidade**: Média · **Confiança**: confirmado · **Modo**: EXECUTADO · **Refutação**: EXECUTADO
 - **Onde**: `scripts/ci/github-settings-baseline.json:11`
@@ -2546,7 +2548,7 @@ github_get_branch_protection(adm01-debug/Promo_Finance_V2, main) -> "required_st
 - **Caminho de correção**: Duas mudancas independentes. (a) Decidir e alinhar: se strict deve ser true, religar em Settings -> Branches e manter o baseline; se false e intencional, atualizar scripts/ci/github-settings-baseline.json no mesmo PR, como o proprio cabecalho do arquivo manda ("Toda mudanca nestes campos atualiza ESTE arquivo no mesmo PR"). (b) Criar o secret SETTINGS_GUARD_TOKEN (PAT fine-grained, administration:read, so este repo) para o guard parar de reportar ponto cego — o comentario em settings-guard.yml:54-58 ja descreve o escopo exato. Atalho tentador a evitar: editar o baseline para "strict": false sem decidir a politica, o que transforma a regressao em norma. Mudanca em branch protection e secret fica em PR aberta para o dono (AGENTS.md secao 6.6).
 - **Etapas estimadas**: 2
 
-### ACH-INF-03 · Segredos de producao (string de conexao do Postgres e service_role key) sao secrets de repositorio, nao do environment Production
+### ACH-CI-03 · Segredos de producao (string de conexao do Postgres e service_role key) sao secrets de repositorio, nao do environment Production
 
 - **Severidade**: Média · **Confiança**: confirmado · **Modo**: EXECUTADO · **Refutação**: EXECUTADO
 - **Onde**: `.github/workflows/ci.yml:779`
@@ -2571,7 +2573,7 @@ github_list_actions_secrets: total_count=22, inclui PROD_DB_URL, SUPABASE_SERVIC
 - **Caminho de correção**: Mover PROD_DB_URL e SUPABASE_SERVICE_ROLE_KEY para o environment Production (e os de ops para Production-Ops), depois adicionar environment: Production ao job quality-gate e environment: Production-Ops ao post-merge-audit — supabase-linter.yml:50 e o arquivo de referencia de como este repo declara isso. Fazer na ordem inversa derruba o CI: criar o secret no environment antes de remover do repositorio. Atalho tentador a evitar: duplicar o secret nos dois niveis e deixar assim, porque o do repositorio continua valendo para qualquer workflow e a rotacao passa a ter dois lugares para esquecer. Mexer em secret/environment e item de PR aberta para o dono (AGENTS.md secao 6.6).
 - **Etapas estimadas**: 2
 
-### ACH-INF-04 · Tres detectores de drift nunca conseguem abrir a PR que sao sua unica forma de avisar: Actions esta sem permissao de criar pull request
+### ACH-CI-04 · Tres detectores de drift nunca conseguem abrir a PR que sao sua unica forma de avisar: Actions esta sem permissao de criar pull request
 
 - **Severidade**: Média · **Confiança**: confirmado · **Modo**: EXECUTADO · **Refutação**: EXECUTADO
 - **Onde**: `.github/workflows/schema-drift.yml:132`
@@ -2597,7 +2599,7 @@ github_get_workflow_permissions(adm01-debug/Promo_Finance_V2) -> {"default_workf
 - **Caminho de correção**: Escolher um dos dois caminhos e aplicar aos tres workflows de uma vez, porque a causa raiz e unica. (a) Habilitar Settings -> Actions -> General -> Allow GitHub Actions to create and approve pull requests e atualizar can_approve_pull_request_reviews em scripts/ci/github-settings-baseline.json:41-45 no mesmo PR. (b) Se a permissao deve continuar desligada por politica, trocar o ramo de degradacao por abertura/atualizacao de issue com dedupe — o padrao ja existe no repo em .github/workflows/settings-guard.yml (issue [settings-guard]) e em rfb-upstream-watch.yml:89 (gh label create). Atalho tentador a evitar: fazer o job falhar (exit 1) no ramo de degradacao, que transforma um aviso silencioso em run vermelho recorrente sem endereco e treina todos a ignorar.
 - **Etapas estimadas**: 2
 
-### ACH-INF-05 · Quatro gates de seguranca de banco do check obrigatorio ficam verdes sem rodar quando PROD_DB_URL falta — por desenho, via --mode summary
+### ACH-CI-05 · Quatro gates de seguranca de banco do check obrigatorio ficam verdes sem rodar quando PROD_DB_URL falta — por desenho, via --mode summary
 
 - **Severidade**: Média · **Confiança**: confirmado · **Modo**: RASTREADO · **Refutação**: EXECUTADO
 - **Onde**: `.github/workflows/ci.yml:372`
@@ -2625,7 +2627,7 @@ github_list_actions_secrets confirma que PROD_DB_URL existe hoje (created 2026-1
 - **Caminho de correção**: Trocar o preflight de --mode summary para --mode fail no job quality-gate, exatamente como o step 'Preflight do gate Runtime RPC' (ci.yml:386-397) ja faz para SUPABASE_URL/ANON_KEY/E2E_*: e o padrao do proprio repo e nao precisa de script novo. Se a tolerancia tiver de existir para PR de fork/dependabot, condicione-a ao mesmo guard usado nas linhas 387 e 399 (github.actor != 'dependabot[bot]' && !fork) em vez de a presenca do secret, para que a ausencia inesperada reprove. Atalho tentador a evitar: deixar como esta porque 'o secret existe hoje' — e precisamente o tipo de gate que falha aberto na pior hora, quando a credencial e rotacionada.
 - **Etapas estimadas**: 1
 
-### ACH-INF-06 · Os 289 arquivos de teste de src/ nunca passam por type-check, e o tsconfig usado pelo gate 'types' do maintenance tem strict:false e noImplicitAny:false
+### ACH-CI-06 · Os 289 arquivos de teste de src/ nunca passam por type-check, e o tsconfig usado pelo gate 'types' do maintenance tem strict:false e noImplicitAny:false
 
 - **Severidade**: Média · **Confiança**: confirmado · **Modo**: EXECUTADO · **Refutação**: EXECUTADO
 - **Onde**: `tsconfig.json:29`
@@ -2654,7 +2656,7 @@ find src -name "*.test.ts" -o -name "*.test.tsx" | wc -l -> 289. node node_modul
 - **Caminho de correção**: Duas mudancas independentes. (a) Criar um tsconfig.test.json nos moldes exatos de tsconfig.e2e.json (extends ./tsconfig.json, include dos testes de src, types de vitest) e adicionar o step correspondente em ci.yml logo abaixo da linha 448; se o volume de erros for alto, usar o mesmo ratchet de scripts/ci/typecheck-strict-baseline.sh em vez de bloquear tudo de uma vez. (b) Alinhar tsconfig.app.json com tsconfig.json (strict:true, sem noImplicitAny:false) ou, se ele existir so por heranca do scaffold, apontar scripts/maintenance/config.json para tsconfig.json e tsconfig.e2e.json. Atalho tentador a evitar: simplesmente remover as linhas de exclude de tsconfig.json — isso joga os testes dentro do type-check bloqueante e do programa do baseline de strictNullChecks no mesmo commit, com erro em massa e sem ratchet.
 - **Etapas estimadas**: 2
 
-### ACH-INF-07 · CSP de producao permite unsafe-inline e unsafe-eval em script-src, e nenhum gate de CI valida vercel.json
+### ACH-CI-07 · CSP de producao permite unsafe-inline e unsafe-eval em script-src, e nenhum gate de CI valida vercel.json
 
 - **Severidade**: Média · **Confiança**: confirmado · **Modo**: RASTREADO · **Refutação**: RASTREADO
 - **Onde**: `vercel.json:40`
@@ -2673,7 +2675,7 @@ find src -name "*.test.ts" -o -name "*.test.tsx" | wc -l -> 289. node node_modul
 - **Caminho de correção**: Remover 'unsafe-eval' primeiro, que e a parte provavelmente desnecessaria: subir uma PR so com isso e verificar o deploy de preview com o console do navegador (o repo tem Playwright e MCP de browser para isso). Depois atacar 'unsafe-inline' com nonce ou hash: index.html e o unico HTML do projeto, entao o inventario de scripts inline e pequeno — leia index.html antes de decidir. Fechar com um gate barato que leia vercel.json e reprove a reintroducao, no padrao dos gates node de scripts/ci/ (ex.: scripts/ci/check-colunas-select.mjs tem a estrutura de script + teste unitario que o CI ja executa). Atalho tentador a evitar: tirar as duas diretivas no mesmo commit e confiar no build local — se algum script inline quebrar, quebra em producao, porque nenhum teste atual exercita a CSP.
 - **Etapas estimadas**: 3
 
-### ACH-INF-08 · O vigia de falhas de cron encerra o alerta critico no mesmo instante em que o cria quando o job tem qualquer sucesso posterior: falha intermitente e invisivel
+### ACH-CI-08 · O vigia de falhas de cron encerra o alerta critico no mesmo instante em que o cria quando o job tem qualquer sucesso posterior: falha intermitente e invisivel
 
 - **Severidade**: Média · **Confiança**: confirmado · **Modo**: EXECUTADO · **Refutação**: EXECUTADO
 - **Onde**: `supabase/migrations/20260905130000_fix_notify_performance_alert_destino.sql:23`
@@ -2700,7 +2702,7 @@ SELECT em public.performance_alerts WHERE source='cron': alert_key='job_failed:w
 - **Caminho de correção**: Restringir o auto-encerramento a sucesso ocorrido depois do fim da janela de falhas, nao depois do created_at do alerta: no CTE ultimo_ok, considerar apenas execucoes 'succeeded' com end_time > a ultima falha daquele jobname (a funcao ja calcula max(d.end_time) das falhas no CTE falhas, entao o dado esta a mao). Alternativa equivalente: separar a execucao em duas transacoes/chamadas, encerrando so na rodada seguinte. Alterar funcao em producao exige DDL e arquivo em supabase/migrations/ com timestamp estritamente crescente conferido por SELECT max(version), nunca supabase_apply_migration (AGENTS.md secao 4), e a PR fica aberta para o dono (secao 6.6). Atalho tentador a evitar: desligar o passo 3 de encerramento — o repo o criou de proposito para o alerta nao virar ruido permanente; o defeito e o critério, nao a existencia do encerramento.
 - **Etapas estimadas**: 1
 
-### ACH-INF-09 · Quatro verificacoes que rodam em toda PR nao sao required status checks: CodeQL, Dependency Review, actionlint e Automacao local
+### ACH-CI-09 · Quatro verificacoes que rodam em toda PR nao sao required status checks: CodeQL, Dependency Review, actionlint e Automacao local
 
 - **Severidade**: Média · **Confiança**: confirmado · **Modo**: EXECUTADO · **Refutação**: EXECUTADO
 - **Onde**: `.github/workflows/dependency-review.yml:34`
@@ -2727,7 +2729,7 @@ github_get_branch_protection contexts = ["Supabase DB Linter","Quality Gate & Te
 - **Caminho de correção**: Adicionar "Dependency Review", "Lint GitHub Actions workflows" e "Contratos da automacao local" aos required status checks e atualizar scripts/ci/github-settings-baseline.json:16-25 no mesmo PR, como o cabecalho do baseline exige. Atencao a um detalhe que trava PR: codeql.yml tem filtro paths (src/**, supabase/functions/**) e actionlint.yml tambem; com strict/required, uma PR que nao toque esses caminhos nunca reporta o check. O repo ja resolveu exatamente isso em supabase-linter.yml:31-33 — retirar o filtro paths do trigger e detectar a relevancia dentro do job, completando com sucesso quando nao ha mudanca relevante. Siga esse arquivo como referencia antes de tornar CodeQL obrigatorio. Atalho tentador a evitar: marcar os quatro como obrigatorios sem tratar os filtros paths, o que deixa PRs de documentacao penduradas em 'Expected'. Mudanca em branch protection vai em PR aberta para o dono (AGENTS.md secao 6.6).
 - **Etapas estimadas**: 2
 
-### ACH-INF-10 · Nada reconcilia o inventario de variaveis e segredos com a realidade: 9 secrets orfaos no repositorio (2 deles secret keys de outros projetos Supabase) e .env.example divergente do manifest
+### ACH-CI-10 · Nada reconcilia o inventario de variaveis e segredos com a realidade: 9 secrets orfaos no repositorio (2 deles secret keys de outros projetos Supabase) e .env.example divergente do manifest
 
 - **Severidade**: Média · **Confiança**: confirmado · **Modo**: EXECUTADO · **Refutação**: EXECUTADO
 - **Onde**: `env.manifest.json:3`
@@ -2752,7 +2754,7 @@ github_list_actions_secrets (22) sem referencia alguma no repo (git grep -ln por
 - **Caminho de correção**: Tres passos independentes, do mais barato ao mais caro. (a) Confirmar com o dono e apagar os 9 secrets sem consumidor, comecando pelas duas *_SECRET_KEY, e rotaciona-las nos projetos de origem por precaucao — deletar secret e item de confirmacao explicita (AGENTS.md secao 6.6 e secao 7). (b) Acertar .env.example: remover OPEN_FINANCE_BASE_URL e OPEN_FINANCE_CLIENT_SECRET (nenhum e lido) e acrescentar VITE_RT_REF_CBS e VITE_RT_REF_IBS. (c) Fechar o circuito: estender scripts/generate-env-manifest.mjs --check para tambem comparar o manifest com .env.example, que e exatamente o tipo de divergencia que ele existe para impedir; o gerador ja tem modo --check e teste unitario (scripts/generate-env-manifest.unit.mjs), entao siga esse arquivo. Atalho tentador a evitar: editar env.manifest.json a mao para 'resolver' a divergencia — o cabecalho do proprio arquivo proibe e o gate de CI reverte no proximo run.
 - **Etapas estimadas**: 3
 
-### ACH-INF-11 · CI roda lint nao-estrito: lint:strict existe e nunca e invocado, e no-explicit-any esta como warning
+### ACH-CI-11 · CI roda lint nao-estrito: lint:strict existe e nunca e invocado, e no-explicit-any esta como warning
 
 - **Severidade**: Baixa · **Confiança**: confirmado · **Modo**: EXECUTADO · **Refutação**: EXECUTADO
 - **Onde**: `.github/workflows/ci.yml:296`
@@ -2779,7 +2781,7 @@ package.json: lint = "cross-env ESLINT_USE_FLAT_CONFIG=true eslint . --report-un
 - **Caminho de correção**: Primeiro medir: rodar bun run lint:strict e ver o numero de warnings. Se for pequeno, trocar ci.yml:296 para `bun run lint:strict` e corrigir. Se for grande, aplicar o padrao de ratchet que o repo ja usa duas vezes — scripts/ci/typecheck-strict-baseline.sh (baseline so encolhe) e o 'Format check (arquivos alterados)' em ci.yml:280-292 (gate incremental sobre o diff da PR); o gate de formato e a referencia mais simples: rode o lint estrito apenas nos arquivos alterados contra o merge-base. Atalho tentador a evitar: subir as 15 regras de warn para error de uma vez sem medir, que deixa o CI vermelho e empurra todo mundo para --no-verify.
 - **Etapas estimadas**: 2
 
-### ACH-INF-12 · 30 das 52 Edge Functions com verify_jwt=false nao tem a justificativa que o AGENTS.md exige, e o gate de config so valida o tipo do booleano
+### ACH-CI-12 · 30 das 52 Edge Functions com verify_jwt=false nao tem a justificativa que o AGENTS.md exige, e o gate de config so valida o tipo do booleano
 
 - **Severidade**: Baixa · **Confiança**: confirmado · **Modo**: EXECUTADO · **Refutação**: EXECUTADO
 - **Onde**: `supabase/config.toml:6`
@@ -2807,7 +2809,7 @@ Parse TOML de supabase/config.toml: total verify_jwt=false = 52; sem comentario 
 - **Caminho de correção**: Estender scripts/security/test-supabase-config.py com uma checagem de que todo bloco com verify_jwt=false tem comentario imediatamente antes comecando por '# verify_jwt=false:' — o arquivo ja le o TOML e ja acumula uma lista failures, entao e um laco a mais no mesmo padrao, e ele ja roda no gate obrigatorio. Como o estado atual reprovaria 30 blocos, aplicar o mesmo modelo de ratchet do repo: um arquivo de excecoes versionado que so encolhe, nos moldes de scripts/security/zod-coverage.baseline. Depois, preencher a justificativa das funcoes sensiveis primeiro (api-keys-manage, mcp-query, validar-token-contador, external-data, sso-initiate/sso-logout), lendo o guard real de cada index.ts. Atalho tentador a evitar: colar um comentario genérico do tipo '# webhook publico' sem abrir o index.ts — a justificativa sem o guard conferido e pior que a ausencia dela, porque transmite seguranca falsa.
 - **Etapas estimadas**: 3
 
-### ACH-INF-13 · Cron fantasma com comando SELECT 1 ativo em producao e reportando sucesso: nenhum gate compara cron.job com as migrations
+### ACH-CI-13 · Cron fantasma com comando SELECT 1 ativo em producao e reportando sucesso: nenhum gate compara cron.job com as migrations
 
 - **Severidade**: Baixa · **Confiança**: confirmado · **Modo**: EXECUTADO · **Refutação**: EXECUTADO
 - **Onde**: `supabase/migrations/20260726180528_stub-cron-digest-conformidade-diario.sql:7`
@@ -3310,8 +3312,8 @@ Dez auditores trabalharam em paralelo, um por camada, sem ver o resultado dos ou
 | `ACH-DB-02` + `ACH-RLS-02` | policies frouxas de `clientes` | Um trabalho só, mas `ACH-RLS-02` acrescenta um fato que o outro não tinha: **essas policies existem em produção e nenhuma migration do repositório as cria**. A correção tem de incluir gravar o estado real em migration, senão o próximo `db reset` traz as frouxas de volta. |
 | `ACH-DB-01` + `ACH-RLS-07` | isolamento escrito em quatro dialetos | `ACH-DB-01` conta as tabelas; `ACH-RLS-07` nomeia os dialetos e mostra duas funções de corpo idêntico. Mesma frente de trabalho, etapas em lote por tabela. |
 | `ACH-DB-04` + `ACH-RLS-06` | dois vocabulários de papel | `ACH-RLS-06` mede a consequência: **57 policies exigem papel que nenhum usuário possui hoje**. Usar esse número como critério de pronto. |
-| `ACH-EF-*` + `ACH-INF-*` sobre `verify_jwt` | Edge Functions sem justificativa no `config.toml` | Três camadas apontaram o mesmo arquivo. Uma etapa, não três. |
-| `ACH-RN-01` + `ACH-INF-02` sobre a régua | cron duplicado e função stub | **Já corrigido** (ver abaixo). |
+| `ACH-EF-*` + `ACH-CI-*` sobre `verify_jwt` | Edge Functions sem justificativa no `config.toml` | Três camadas apontaram o mesmo arquivo. Uma etapa, não três. |
+| `ACH-RN-01` + `ACH-CI-02` sobre a régua | cron duplicado e função stub | **Já corrigido** (ver abaixo). |
 
 ### Já corrigidos depois da varredura — não gaste etapa neles
 
