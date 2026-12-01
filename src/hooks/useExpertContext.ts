@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
-import { format, startOfMonth, addDays } from 'date-fns';
+import { format, startOfMonth, startOfDay, addDays } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { env } from '@/config/env';
 import { useEmpresaScope } from '@/contexts/useEmpresaScope';
@@ -23,8 +23,11 @@ export function useExpertContext(): ExpertContextData {
   const { currentEmpresaId } = useEmpresaScope();
   const temEmpresa = !!currentEmpresaId;
   const hoje = new Date();
+  // parseDateOnly devolve meia-noite local: comparar com `hoje` (com hora) tirava
+  // do filtro a conta que vence hoje.
+  const inicioHoje = startOfDay(hoje);
   const inicioMes = startOfMonth(hoje);
-  const em7Dias = addDays(hoje, 7);
+  const em7Dias = addDays(inicioHoje, 7);
   const em30Dias = addDays(hoje, 30);
 
   // Fetch all financial data in parallel
@@ -145,7 +148,9 @@ export function useExpertContext(): ExpertContextData {
     const pagarPendente = contasPagar?.filter((c) => c.status === 'pendente') || [];
     const pagarVencido = contasPagar?.filter((c) => c.status === 'vencido') || [];
     const pagarProximos7Dias = pagarPendente.filter(
-      (c) => parseDateOnly(c.data_vencimento) <= em7Dias && parseDateOnly(c.data_vencimento) >= hoje
+      (c) =>
+        parseDateOnly(c.data_vencimento) <= em7Dias &&
+        parseDateOnly(c.data_vencimento) >= inicioHoje
     );
     const totalPagarPendente = pagarPendente.reduce((acc, c) => acc + Number(c.valor), 0);
     const totalPagarVencido = pagarVencido.reduce((acc, c) => acc + Number(c.valor), 0);
@@ -155,7 +160,9 @@ export function useExpertContext(): ExpertContextData {
     const receberPendente = contasReceber?.filter((c) => c.status === 'pendente') || [];
     const receberVencido = contasReceber?.filter((c) => c.status === 'vencido') || [];
     const receberProximos7Dias = receberPendente.filter(
-      (c) => parseDateOnly(c.data_vencimento) <= em7Dias && parseDateOnly(c.data_vencimento) >= hoje
+      (c) =>
+        parseDateOnly(c.data_vencimento) <= em7Dias &&
+        parseDateOnly(c.data_vencimento) >= inicioHoje
     );
     const totalReceberPendente = receberPendente.reduce((acc, c) => acc + Number(c.valor), 0);
     const totalReceberVencido = receberVencido.reduce((acc, c) => acc + Number(c.valor), 0);

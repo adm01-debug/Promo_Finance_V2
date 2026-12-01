@@ -106,6 +106,9 @@ export async function consultarFornecedor(nome: string): Promise<ActionResult> {
 export async function analisarFluxo(periodo: string, empresaId?: string): Promise<ActionResult> {
   const dias = parseInt(periodo) || 30;
   const hoje = new Date();
+  // Meia-noite local, como parseDateOnly: com a hora atual, a conta que vence no
+  // primeiro dia de cada semana caía fora de todas as semanas.
+  hoje.setHours(0, 0, 0, 0);
   const fim = new Date(hoje);
   fim.setDate(fim.getDate() + dias);
 
