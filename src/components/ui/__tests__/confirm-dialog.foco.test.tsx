@@ -43,6 +43,21 @@ describe('ConfirmDialog — gestão de foco', () => {
     expect(screen.getByRole('button', { name: 'Confirmar' })).toHaveFocus();
   });
 
+  it('com outro modal aberto por cima, não rouba o Tab', () => {
+    render(<Cenario />);
+    fireEvent.click(screen.getByText('Aprovar'));
+    const outro = document.createElement('div');
+    outro.setAttribute('role', 'dialog');
+    outro.setAttribute('data-state', 'open');
+    outro.innerHTML = '<button>Outro</button><button>Outro 2</button>';
+    document.body.appendChild(outro);
+    const botao = outro.querySelector('button') as HTMLButtonElement;
+    botao.focus();
+    fireEvent.keyDown(document, { key: 'Tab' });
+    expect(botao).toHaveFocus();
+    outro.remove();
+  });
+
   it('ao fechar, o foco volta para quem abriu', () => {
     render(<Cenario />);
     const abrir = screen.getByText('Aprovar');
