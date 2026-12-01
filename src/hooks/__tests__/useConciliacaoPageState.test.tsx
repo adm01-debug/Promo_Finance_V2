@@ -59,13 +59,13 @@ describe('useTransacoesBancariasSelecionadas', () => {
     mocks.carregarTransacoesBanco.mockReturnValueOnce(contaA).mockReturnValueOnce(contaB);
 
     const { result, rerender } = renderHook(
-      ({ conta }) => useTransacoesBancariasSelecionadas(conta),
+      ({ conta }) => useTransacoesBancariasSelecionadas(conta, 'emp-1'),
       { initialProps: { conta: 'conta-a' }, wrapper }
     );
-    await waitFor(() => expect(mocks.carregarTransacoesBanco).toHaveBeenCalledWith('conta-a'));
+    await waitFor(() => expect(mocks.carregarTransacoesBanco).toHaveBeenCalledWith('conta-a', 'emp-1'));
 
     rerender({ conta: 'conta-b' });
-    await waitFor(() => expect(mocks.carregarTransacoesBanco).toHaveBeenCalledWith('conta-b'));
+    await waitFor(() => expect(mocks.carregarTransacoesBanco).toHaveBeenCalledWith('conta-b', 'emp-1'));
     expect(result.current.transacoes).toEqual([]);
 
     await act(async () => resolverContaA!([transacaoAntiga]));
@@ -80,7 +80,7 @@ describe('useTransacoesBancariasSelecionadas', () => {
   it('expõe isLoading/isError e permite tentar novamente após falha', async () => {
     mocks.carregarTransacoesBanco.mockResolvedValueOnce(null);
 
-    const { result } = renderHook(() => useTransacoesBancariasSelecionadas('conta-c'), {
+    const { result } = renderHook(() => useTransacoesBancariasSelecionadas('conta-c', 'emp-1'), {
       wrapper,
     });
 
@@ -105,8 +105,20 @@ describe('useTransacoesBancariasSelecionadas', () => {
     expect(result.current.transacoes).toEqual([transacaoRetry]);
   });
 
+  it('não consulta sem empresa ativa, mesmo com conta selecionada (E-052)', () => {
+    const { result } = renderHook(() => useTransacoesBancariasSelecionadas('conta-a', null), {
+      wrapper,
+    });
+
+    expect(result.current.isLoading).toBe(false);
+    expect(result.current.transacoes).toEqual([]);
+    expect(mocks.carregarTransacoesBanco).not.toHaveBeenCalled();
+  });
+
   it('não consulta quando nenhuma conta está selecionada', () => {
-    const { result } = renderHook(() => useTransacoesBancariasSelecionadas(''), { wrapper });
+    const { result } = renderHook(() => useTransacoesBancariasSelecionadas('', 'emp-1'), {
+      wrapper,
+    });
 
     expect(result.current.isLoading).toBe(false);
     expect(result.current.transacoes).toEqual([]);

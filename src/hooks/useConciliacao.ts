@@ -280,16 +280,14 @@ export function useTransacoesBancarias(contaBancariaId?: string) {
   const queryClient = useQueryClient();
 
   const fetchTransacoes = async () => {
-    let query = supabase
+    // Fail-closed (E-052): sem conta, a consulta listava as transações de
+    // todas as contas (e empresas) acessíveis.
+    if (!contaBancariaId) throw new Error('Conta bancária não selecionada');
+    const { data, error } = await supabase
       .from('transacoes_bancarias')
       .select('*')
+      .eq('conta_bancaria_id', contaBancariaId)
       .order('data', { ascending: false });
-
-    if (contaBancariaId) {
-      query = query.eq('conta_bancaria_id', contaBancariaId);
-    }
-
-    const { data, error } = await query;
     if (error) throw error;
     return data as Tables<'transacoes_bancarias'>[];
   };

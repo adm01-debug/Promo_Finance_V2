@@ -94,9 +94,10 @@ export async function buscarContasBancarias(empresaId?: string): Promise<ContaBa
   })) as ContaBancariaComRegras[];
 }
 
-export function useContasBancarias(empresaId?: string) {
+export function useContasBancarias(empresaId?: string, opcoes: { enabled?: boolean } = {}) {
   return useQuery({
     queryKey: queryKeys.contasBancarias.list(empresaId),
+    enabled: opcoes.enabled ?? true,
     queryFn: () => buscarContasBancarias(empresaId),
     staleTime: STALE_TIMES.config,
   });

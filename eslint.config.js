@@ -150,11 +150,7 @@ export default tseslint.config(
   // `src/**`) é como ela avança; os demais ~700 literais seguem tolerados.
   {
     files: [
-      "src/hooks/financial/useContasPagar.ts",
-      "src/hooks/financial/useContasReceber.ts",
-      "src/hooks/financial/useDashboardKPIs.ts",
-      "src/hooks/financial/useEmpresasConfig.ts",
-      "src/hooks/financial/useTotaisFinanceiros.ts",
+      "src/hooks/financial/**/*.ts",
       "src/hooks/useOptimizedQueries.ts",
       "src/hooks/useCentrosCusto.ts",
       "src/hooks/useEmpresas.ts",

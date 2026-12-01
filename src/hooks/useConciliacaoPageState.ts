@@ -73,14 +73,18 @@ type TransacoesUpdater = TransacaoExtrato[] | ((prev: TransacaoExtrato[]) => Tra
  * real e erro, e cada conta bancária tem seu próprio cache — trocar de conta
  * não herda dados da conta anterior.
  */
-export function useTransacoesBancariasSelecionadas(selectedBanco: string) {
+export function useTransacoesBancariasSelecionadas(
+  selectedBanco: string,
+  empresaId: string | null | undefined
+) {
   const queryClient = useQueryClient();
-  const queryKey = ['conciliacao', 'transacoes-banco', selectedBanco] as const;
+  // Empresa na chave e na consulta (E-052): conta de outra empresa não lista.
+  const queryKey = ['conciliacao', 'transacoes-banco', empresaId ?? null, selectedBanco] as const;
 
   const query = useQuery<TransacaoExtrato[]>({
     queryKey,
     queryFn: async () => {
-      const rows = await carregarTransacoesBanco(selectedBanco);
+      const rows = await carregarTransacoesBanco(selectedBanco, empresaId);
       // `carregarTransacoesBanco` já notifica o erro (toast) e retorna `null`
       // em vez de lançar. Relançamos aqui para que `useQuery` marque
       // `isError` — sem isso a tela nunca distingue erro de lista vazia.
@@ -89,7 +93,7 @@ export function useTransacoesBancariasSelecionadas(selectedBanco: string) {
       }
       return rows;
     },
-    enabled: !!selectedBanco,
+    enabled: !!selectedBanco && !!empresaId,
     // Opt-out do `placeholderData: previousData` global (queryClient.ts): aqui
     // trocar de conta deve mostrar o estado de carregamento, não a lista da
     // conta anterior enquanto a nova busca termina.

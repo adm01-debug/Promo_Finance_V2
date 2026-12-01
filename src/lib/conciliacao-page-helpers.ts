@@ -1,4 +1,5 @@
 import { supabase } from '@/integrations/supabase/client';
+import { exigirEmpresa } from '@/lib/escopoEmpresa';
 import { toast } from 'sonner';
 import type { ExtratoOFX, TransacaoOFX } from '@/lib/ofx-parser';
 import type { LancamentoSistema, MatchSugestao } from '@/lib/transaction-matcher';
@@ -108,13 +109,19 @@ export function montarLancamentosSistema(
 }
 
 export async function carregarTransacoesBanco(
-  contaId: string
+  contaId: string,
+  empresaId: string | null | undefined
 ): Promise<TransacaoImportada[] | null> {
   try {
+    // `transacoes_bancarias` não tem empresa_id: o recorte vem da conta
+    // bancária (embed `!inner` + filtro), então uma conta de outra empresa não
+    // lista nada (E-052). Sem empresa, `exigirEmpresa` lança e cai no catch.
+    const empresa = exigirEmpresa(empresaId);
     const { data, error } = await supabase
       .from('transacoes_bancarias')
-      .select('*')
+      .select('*, contas_bancarias!inner(empresa_id)')
       .eq('conta_bancaria_id', contaId)
+      .eq('contas_bancarias.empresa_id', empresa)
       .limit(500)
       .order('data', { ascending: false });
 
@@ -176,11 +183,16 @@ export async function persistirExtratoImportado(params: {
   }
 }
 
-export async function buscarConfigConciliacao(contaId: string): Promise<ConfigConciliacaoConta> {
+export async function buscarConfigConciliacao(
+  contaId: string,
+  empresaId: string | null | undefined
+): Promise<ConfigConciliacaoConta> {
+  const empresa = exigirEmpresa(empresaId);
   const { data: contaInfo } = await supabase
     .from('contas_bancarias')
     .select('configuracoes_conciliacao')
     .eq('id', contaId)
+    .eq('empresa_id', empresa)
     .single();
 
   const config = (contaInfo?.configuracoes_conciliacao as {

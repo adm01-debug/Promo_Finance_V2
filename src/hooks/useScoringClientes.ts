@@ -1,6 +1,8 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
+import { useEmpresaScope } from '@/contexts/useEmpresaScope';
+import { exigirEmpresa } from '@/lib/escopoEmpresa';
 import { toast } from 'sonner';
 import { differenceInDays, parseISO, subMonths } from 'date-fns';
 import { todayISOLocal } from '@/lib/formatters';
@@ -61,16 +63,20 @@ const PESOS_MODELO = {
 
 export function useScoringClientes() {
   const { user } = useAuth();
+  const { currentEmpresaId } = useEmpresaScope();
   const queryClient = useQueryClient();
 
-  // Buscar todos os clientes com scores
+  // Buscar todos os clientes com scores — só da empresa ativa (E-052): sem o
+  // filtro, o ranking misturava clientes e títulos de todas as empresas.
   const { data: clientesComScore = [], isLoading } = useQuery({
-    queryKey: ['scoring-clientes'],
+    queryKey: ['scoring-clientes', currentEmpresaId],
     queryFn: async () => {
+      const empresaId = exigirEmpresa(currentEmpresaId);
       // Buscar clientes
       const { data: clientes, error: clientesError } = await supabase
         .from('clientes')
         .select('id, razao_social, nome_fantasia, score, limite_credito, created_at')
+        .eq('empresa_id', empresaId)
         .eq('ativo', true)
         .order('razao_social');
 
@@ -82,6 +88,7 @@ export function useScoringClientes() {
         .select(
           'cliente_id, valor, valor_recebido, data_vencimento, data_recebimento, status, created_at, metadata'
         )
+        .eq('empresa_id', empresaId)
         .order('created_at', { ascending: false });
 
       if (contasError) throw contasError;
@@ -129,7 +136,7 @@ export function useScoringClientes() {
 
       return clientesProcessados.sort((a, b) => b.score - a.score);
     },
-    enabled: !!user,
+    enabled: !!user && !!currentEmpresaId,
     staleTime: 5 * 60 * 1000, // Cache por 5 minutos
   });
 

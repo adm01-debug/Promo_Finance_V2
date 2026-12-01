@@ -28,9 +28,15 @@ export interface ContasPagarAgregado {
   truncado: boolean;
 }
 
-export function useContasPagar(empresaId?: string) {
+/** `enabled: false` impede a busca (ex.: tela que exige empresa e ainda não tem). */
+export interface OpcoesConsultaFinanceira {
+  enabled?: boolean;
+}
+
+export function useContasPagar(empresaId?: string, opcoes: OpcoesConsultaFinanceira = {}) {
   return useQuery<ContasPagarAgregado>({
     queryKey: queryKeys.contasPagar.agregado(empresaId),
+    enabled: opcoes.enabled ?? true,
     queryFn: async () => {
       // Este hook é consumido como agregado (KPIs do painel, tesouraria,
       // fluxo de caixa contábil), não como lista paginada — a tabela usa

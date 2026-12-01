@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { STALE_TIMES, manterPaginaAnterior } from '@/lib/queryClient';
 import { queryKeys } from '@/lib/query-keys';
+import type { OpcoesConsultaFinanceira } from './useContasPagar';
 import { logger } from '@/lib/logger';
 import type { StatusPagamento } from './types';
 import type { ContasReceberPainelRow } from './views.types';
@@ -23,9 +24,13 @@ export interface ContasReceberAgregado {
   truncado: boolean;
 }
 
-export function useContasReceber(empresaId?: string) {
+export function useContasReceber(
+  empresaId?: string,
+  opcoes: OpcoesConsultaFinanceira = {}
+) {
   return useQuery<ContasReceberAgregado>({
     queryKey: queryKeys.contasReceber.agregado(empresaId),
+    enabled: opcoes.enabled ?? true,
     queryFn: async () => {
       // Mesmo defeito corrigido em useContasPagar: este hook é consumido como
       // agregado (KPIs do painel de receber, BI, dashboards, demonstrativos,

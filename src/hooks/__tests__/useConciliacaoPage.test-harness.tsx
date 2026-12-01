@@ -10,6 +10,10 @@ const internalMocks = vi.hoisted(() => ({
     currentBankAccountId: null as string | null,
     currentEmpresaId: null as string | null,
   },
+  /** Empresa ativa (useEmpresaScope) — E-052. */
+  empresaScope: { currentEmpresaId: 'emp-1' as string | null },
+  /** Argumentos recebidos pelos hooks de dados financeiros (escopo). */
+  financialArgs: [] as unknown[][],
   financial: {
     contasBancarias: [{ id: 'bank-1', empresa_id: 'emp-1' }],
     contasPagar: [] as any[],
@@ -68,10 +72,22 @@ vi.mock('@/hooks/useOptimizedQueries', () => ({ useDebounce: <T,>(value: T) => v
 vi.mock('@/hooks/useGlobalFinancialFilter', () => ({
   useGlobalFinancialFilter: () => mocks.globalFilter,
 }));
+vi.mock('@/contexts/useEmpresaScope', () => ({
+  useEmpresaScope: () => mocks.empresaScope,
+}));
 vi.mock('@/hooks/useFinancialData', () => ({
-  useContasBancarias: () => ({ data: mocks.financial.contasBancarias }),
-  useContasPagar: () => ({ data: mocks.financial.contasPagar }),
-  useContasReceber: () => ({ data: mocks.financial.contasReceber }),
+  useContasBancarias: (...args: unknown[]) => {
+    mocks.financialArgs.push(['useContasBancarias', ...args]);
+    return { data: mocks.financial.contasBancarias };
+  },
+  useContasPagar: (...args: unknown[]) => {
+    mocks.financialArgs.push(['useContasPagar', ...args]);
+    return { data: mocks.financial.contasPagar };
+  },
+  useContasReceber: (...args: unknown[]) => {
+    mocks.financialArgs.push(['useContasReceber', ...args]);
+    return { data: mocks.financial.contasReceber };
+  },
 }));
 vi.mock('@/hooks/useConciliacao', () => ({ useConciliacao: () => mocks.mutations }));
 vi.mock('@/lib/transaction-matcher', async (importOriginal) => ({
@@ -139,6 +155,8 @@ export function resetConciliacaoPageMocks() {
   mocks.supabase.insertResp = {};
   mocks.supabase.updateResp = {};
   mocks.globalFilter.currentBankAccountId = null;
+  mocks.empresaScope.currentEmpresaId = 'emp-1';
+  mocks.financialArgs.length = 0;
   mocks.financial.contasBancarias = [{ id: 'bank-1', empresa_id: 'emp-1' }];
   mocks.financial.contasPagar = [];
   mocks.financial.contasReceber = [];
