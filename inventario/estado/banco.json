@@ -8,7 +8,7 @@
     },
     {
       "detalhe": [
-        "252473 linhas com mais de 7 dias"
+        "252580 linhas com mais de 7 dias"
       ],
       "tipo": "historico_cron_sem_limpeza"
     },
@@ -30,10 +30,10 @@
       "max_worker_processes": "6"
     },
     "historico": {
-      "bytes": 151674880,
-      "linhas": 265553,
+      "bytes": 151740416,
+      "linhas": 265662,
       "mais_antigo": "2026-08-23T12:00:00Z",
-      "mais_de_7_dias": 252473
+      "mais_de_7_dias": 252580
     },
     "horas_paradas_7d": [],
     "jobs": [
@@ -187,7 +187,7 @@
         "chama": [
           "public.cleanup_log_tables"
         ],
-        "duracao_max_s_7d": 5,
+        "duracao_max_s_7d": 6,
         "execucoes_24h": 1,
         "execucoes_7d": 7,
         "falhas_24h": 0,
@@ -267,7 +267,7 @@
         ],
         "duracao_max_s_7d": 0,
         "execucoes_24h": 24,
-        "execucoes_7d": 46,
+        "execucoes_7d": 47,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "enviar-relatorios-tributarios",
@@ -523,7 +523,7 @@
         ],
         "duracao_max_s_7d": 0,
         "execucoes_24h": 24,
-        "execucoes_7d": 133,
+        "execucoes_7d": 134,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "reprocessar-creditos-ibscbs",
@@ -1497,7 +1497,7 @@
   ],
   "fonte": "scripts/inventario/banco.sql + GET /functions + .from() em src/ e supabase/functions/ (scripts/inventario/gerar-banco.mjs)",
   "format_version": 1,
-  "medido_em": "2026-12-01T01:39:38Z",
+  "medido_em": "2026-12-01T03:00:20Z",
   "origem": {
     "tabelas_em_comum_com_types_ts": 273,
     "tabelas_em_types_ts": 273
@@ -1513,7 +1513,7 @@
     "postgres": "17.6",
     "tabelas_public": 273,
     "tabelas_sem_rls": 0,
-    "tamanho_bytes": 457862291,
+    "tamanho_bytes": 458173587,
     "triggers_public": 192,
     "views_public": 18
   },
@@ -2061,7 +2061,7 @@
     {
       "bytes": 925696,
       "citada_no_banco": false,
-      "linhas": 3935,
+      "linhas": 3948,
       "linhas_exatas": true,
       "nome": "auth_logs",
       "policies": 3,
@@ -2256,7 +2256,7 @@
     {
       "bytes": 7004160,
       "citada_no_banco": true,
-      "linhas": 24561,
+      "linhas": 24563,
       "linhas_exatas": true,
       "nome": "bloat_snapshots",
       "policies": 1,
@@ -2721,7 +2721,7 @@
     {
       "bytes": 1073152,
       "citada_no_banco": true,
-      "linhas": 1904,
+      "linhas": 1911,
       "linhas_exatas": true,
       "nome": "cron_job_logs",
       "policies": 1,
@@ -2824,7 +2824,7 @@
       }
     },
     {
-      "bytes": 97648640,
+      "bytes": 97837056,
       "citada_no_banco": true,
       "linhas": 291941,
       "linhas_exatas": false,
@@ -3456,7 +3456,7 @@
     {
       "bytes": 39182336,
       "citada_no_banco": false,
-      "linhas": 30866,
+      "linhas": 29273,
       "linhas_exatas": true,
       "nome": "frontend_performance_logs",
       "policies": 2,
@@ -3679,9 +3679,9 @@
       }
     },
     {
-      "bytes": 2236416,
+      "bytes": 2252800,
       "citada_no_banco": true,
-      "linhas": 2363,
+      "linhas": 2368,
       "linhas_exatas": true,
       "nome": "integrity_alerts",
       "policies": 2,
@@ -3771,7 +3771,7 @@
     {
       "bytes": 4636672,
       "citada_no_banco": true,
-      "linhas": 3444,
+      "linhas": 3449,
       "linhas_exatas": true,
       "nome": "login_attempts",
       "policies": 4,
@@ -4236,7 +4236,7 @@
     {
       "bytes": 4866048,
       "citada_no_banco": true,
-      "linhas": 5307,
+      "linhas": 5317,
       "linhas_exatas": true,
       "nome": "performance_alerts",
       "policies": 1,
@@ -4491,7 +4491,7 @@
     {
       "bytes": 13230080,
       "citada_no_banco": true,
-      "linhas": 6932,
+      "linhas": 6851,
       "linhas_exatas": true,
       "nome": "query_telemetry",
       "policies": 3,
@@ -4506,7 +4506,7 @@
     {
       "bytes": 1327104,
       "citada_no_banco": true,
-      "linhas": 3937,
+      "linhas": 3950,
       "linhas_exatas": true,
       "nome": "rate_limit_logs",
       "policies": 2,
@@ -5031,7 +5031,7 @@
     {
       "bytes": 15818752,
       "citada_no_banco": true,
-      "linhas": 7880,
+      "linhas": 7895,
       "linhas_exatas": true,
       "nome": "slow_query_alerts",
       "policies": 1,
