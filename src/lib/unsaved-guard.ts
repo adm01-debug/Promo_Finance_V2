@@ -62,6 +62,38 @@ export function navigateWithUnsavedGuard(proceed: () => void, texto?: UnsavedGua
 }
 
 /**
+ * Roda `fn` quando o topo do histórico voltar a ser uma entrada real — sem
+ * sentinela da guarda nem marcador de modal. Para quem fecha um dialog e
+ * navega em seguida: navegar com a sentinela/marcador ainda no topo os
+ * deixa órfãos abaixo da rota nova, e o Voltar no destino pousa neles em
+ * vez de voltar à origem (N-124). `limiteMs` evita travar a navegação se
+ * nenhum pop vier.
+ */
+export function quandoHistoricoAssentar(fn: () => void, limiteMs = 1000): void {
+  const artificial = () => {
+    const s = window.history.state as Record<string, unknown> | null;
+    return Boolean(s?.[UNSAVED_GUARD_SENTINEL] || s?.[MODAL_HISTORY_MARKER]);
+  };
+  let feito = false;
+  const rodar = () => {
+    if (feito) return;
+    feito = true;
+    window.removeEventListener('popstate', onPop);
+    window.clearTimeout(limite);
+    fn();
+  };
+  const conferir = () => {
+    if (!artificial()) rodar();
+  };
+  // Confere depois dos outros listeners do mesmo popstate (guarda e
+  // marcadores), que podem emitir mais um back().
+  const onPop = () => window.setTimeout(conferir, 0);
+  window.addEventListener('popstate', onPop);
+  const limite = window.setTimeout(rodar, limiteMs);
+  window.setTimeout(conferir, 0);
+}
+
+/**
  * Texto da guarda para troca de empresa: a tela continua montada, então o
  * risco não é só perder o que foi digitado — é gravar na empresa errada.
  */
