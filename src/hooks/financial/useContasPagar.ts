@@ -2,7 +2,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { supabaseDyn } from '@/lib/supabase-dynamic';
 import type { Database } from '@/integrations/supabase/types';
-import { STALE_TIMES } from '@/lib/queryClient';
+import { STALE_TIMES, manterPaginaAnterior } from '@/lib/queryClient';
 import { toast } from 'sonner';
 import { logger } from '@/lib/logger';
 import { sounds } from '@/lib/sound-feedback';
@@ -167,6 +167,8 @@ export function useContasPagarPaginated(params: PaginatedContasPagarParams) {
       };
     },
     staleTime: STALE_TIMES.financial,
+    meta: { escopo: empresaId },
+    placeholderData: manterPaginaAnterior(empresaId),
   });
 }
 

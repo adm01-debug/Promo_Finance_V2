@@ -75,6 +75,7 @@ export function useContasPagarLogic() {
   const {
     data: paginatedResult,
     isLoading,
+    isPlaceholderData: isUpdating,
     ...paginatedQuery
   } = useContasPagarPaginated({
     page: currentPage,
@@ -440,6 +441,7 @@ export function useContasPagarLogic() {
     totalCount,
     totalPages,
     isLoading,
+    isUpdating,
     isError: paginatedQuery.isError,
     error: paginatedQuery.error,
     refetchContas: paginatedQuery.refetch,

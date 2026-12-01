@@ -21,6 +21,7 @@ interface ContasReceberConteudoConteudoProps {
     conta: import('@/components/contas-receber/ContasReceberTableRow').ContaReceberWithRelations
   ) => void;
   isLoading: boolean;
+  isUpdating?: boolean;
   pageSize: number;
   currentPage: number;
   totalPages: number;
@@ -84,6 +85,7 @@ export function ContasReceberConteudoConteudo({
   sortedContas,
   handleViewConta,
   isLoading,
+  isUpdating,
   pageSize,
   currentPage,
   totalPages,
@@ -120,6 +122,7 @@ export function ContasReceberConteudoConteudo({
       ) : (
         <StandardTableCard
           isLoading={isLoading}
+          isUpdating={isUpdating}
           pageSize={pageSize}
           pagination={{
             currentPage,

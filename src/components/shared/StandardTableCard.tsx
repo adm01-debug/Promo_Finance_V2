@@ -7,6 +7,11 @@ import { cn } from '@/lib/utils';
 interface StandardTableCardProps {
   children: ReactNode;
   isLoading?: boolean;
+  /**
+   * Página anterior exibida enquanto a nova carrega (`isPlaceholderData`,
+   * E-044): mostra o aviso "Atualizando…" em vez de dados velhos silenciosos.
+   */
+  isUpdating?: boolean;
   pagination?: {
     currentPage: number;
     totalPages: number;
@@ -22,6 +27,7 @@ interface StandardTableCardProps {
 export function StandardTableCard({
   children,
   isLoading = false,
+  isUpdating = false,
   pagination,
   className,
   pageSize = 10,
@@ -37,7 +43,21 @@ export function StandardTableCard({
         <TableShimmerSkeleton rows={pageSize} columns={8} showCheckbox showAvatar />
       ) : (
         <>
-          <div className="overflow-x-auto">{children}</div>
+          {isUpdating && (
+            <div
+              role="status"
+              aria-live="polite"
+              className="px-6 py-2 text-xs text-muted-foreground border-b border-white/5"
+            >
+              Atualizando…
+            </div>
+          )}
+          <div
+            className={cn('overflow-x-auto', isUpdating && 'opacity-60 transition-opacity')}
+            aria-busy={isUpdating || undefined}
+          >
+            {children}
+          </div>
           {pagination && (
             <div className="p-6 border-t border-white/5 bg-black/20">
               <TablePagination

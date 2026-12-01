@@ -193,6 +193,7 @@ export default function ContasPagar() {
         <motion.div variants={itemVariants} className="min-h-[600px]">
           <StandardTableCard
             isLoading={logic.isLoading}
+            isUpdating={logic.isUpdating}
             pageSize={logic.pageSize}
             pagination={{
               currentPage: logic.currentPage,

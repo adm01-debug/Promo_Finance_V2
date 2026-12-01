@@ -42,6 +42,7 @@ export default function ContasReceber() {
     deletingConta,
     isDeleting,
     isLoading,
+    isUpdating,
     filterType,
     viewMode,
     detailDrawerOpen,
@@ -260,6 +261,7 @@ export default function ContasReceber() {
         sortedContas={sortedContas}
         handleViewConta={handleViewConta}
         isLoading={isLoading}
+        isUpdating={isUpdating}
         pageSize={pageSize}
         currentPage={currentPage}
         totalPages={totalPages}

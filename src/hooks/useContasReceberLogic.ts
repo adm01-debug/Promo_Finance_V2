@@ -75,7 +75,11 @@ export function useContasReceberLogic() {
 
   const { filterType, handleFilterChange, filterByDate } = useQuickDateFilter();
 
-  const { data: paginatedResult, isLoading } = useContasReceberPaginated({
+  const {
+    data: paginatedResult,
+    isLoading,
+    isPlaceholderData: isUpdating,
+  } = useContasReceberPaginated({
     page: currentPage,
     pageSize,
     search: debouncedSearch,
@@ -325,6 +329,7 @@ export function useContasReceberLogic() {
     deletingConta,
     isDeleting,
     isLoading,
+    isUpdating,
     filterType,
     viewMode,
     detailDrawerOpen,

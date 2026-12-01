@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
-import { STALE_TIMES } from '@/lib/queryClient';
+import { STALE_TIMES, manterPaginaAnterior } from '@/lib/queryClient';
 import { logger } from '@/lib/logger';
 import type { StatusPagamento } from './types';
 import type { ContasReceberPainelRow } from './views.types';
@@ -169,5 +169,7 @@ export function useContasReceberPaginated(params: PaginatedContasReceberParams) 
       };
     },
     staleTime: STALE_TIMES.financial,
+    meta: { escopo: empresaId },
+    placeholderData: manterPaginaAnterior(empresaId),
   });
 }

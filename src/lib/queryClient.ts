@@ -35,6 +35,20 @@ export function shouldRetryQuery(error: unknown, failureCount: number): boolean 
   return failureCount < 3;
 }
 
+/**
+ * `placeholderData` das listas paginadas (E-044): mantém a página anterior na
+ * tela enquanto a próxima carrega (`isPlaceholderData` = "atualizando"), mas
+ * só dentro do mesmo escopo (a empresa, ou a tabela consultada). A query
+ * declara `meta: { escopo }` com o mesmo valor; trocar de empresa nunca
+ * exibe, nem por um instante, a lista da empresa anterior.
+ */
+export function manterPaginaAnterior(escopo: unknown) {
+  return <T>(
+    previousData: T | undefined,
+    previousQuery?: { meta?: Record<string, unknown> } | undefined
+  ): T | undefined => (previousQuery?.meta?.escopo === escopo ? previousData : undefined);
+}
+
 export const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
@@ -55,7 +69,12 @@ export const queryClient = new QueryClient({
       refetchOnReconnect: true,
       // structuralSharing está ativo por padrão — preserva referências e evita
       // re-renderizações desnecessárias em consumidores que usam selectors.
-      placeholderData: (previousData: unknown) => previousData,
+      //
+      // Sem `placeholderData` global (E-044): o default anterior
+      // `(prev) => prev` fazia toda troca de filtro exibir os dados do filtro
+      // ANTERIOR com `isLoading=false`, sem nenhum sinal de carregamento.
+      // Só as listas paginadas usam `keepPreviousData` (mantém a página atual
+      // na tela ao paginar) e exibem `isPlaceholderData` como "atualizando".
       networkMode: 'online',
     },
     mutations: {

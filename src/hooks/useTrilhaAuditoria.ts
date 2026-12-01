@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
+import { manterPaginaAnterior } from '@/lib/queryClient';
 import { supabase } from '@/integrations/supabase/client';
 
 export type TrilhaTipo = 'financeira' | 'tributaria' | 'sistema' | 'conformidade';
@@ -102,6 +103,10 @@ export function useTrilhaAuditoria(tipo: TrilhaTipo, filtros: TrilhaFiltros = {}
       if (error) throw error;
       return { rows: (data ?? []) as Record<string, unknown>[], total: count ?? 0 };
     },
+    // Paginação/filtro mantém a página atual como "atualizando"; trocar de
+    // trilha (outra tabela, outras colunas) não reaproveita a lista (E-044).
+    meta: { escopo: tipo },
+    placeholderData: manterPaginaAnterior(tipo),
   });
 }
 
