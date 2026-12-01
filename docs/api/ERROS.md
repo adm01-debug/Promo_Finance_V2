@@ -85,7 +85,7 @@ sso-validate-config, validar-token-contador e whatsapp-ia-proativo. Migrar para
 
 ### Corpo `{ error }` fora do envelope
 
-212 respostas em 41 funções ainda devolvem `error` em vez de `{ code, message }`.
+210 respostas em 41 funções ainda devolvem `error` em vez de `{ code, message }`.
 Contagem por arquivo em `DIVIDA_CORPO_ERROR` (`contract-coverage_test.ts`): o
 teste falha se o número de um arquivo subir e também se cair sem a lista ser
 atualizada. Quem consome essas funções deve ler `message ?? error`.
@@ -99,8 +99,8 @@ atualizada. Quem consome essas funções deve ler `message ?? error`.
   gerar-dre-tributaria 3, gerar-heatmap-tributario 3,
   gerar-snapshots-conformidade 8, mcp-query 29, n8n-callback 7,
   notify-performance-alert 2, overlay-rejeicoes-auditoria 7,
-  prever-carga-tributaria 3, sso-callback 7, sso-generate-metadata 2,
-  sso-initiate 6, sso-logout 5, sync-catalogo-cclasstrib 4 (inclui
+  prever-carga-tributaria 3, sso-callback 6, sso-generate-metadata 2,
+  sso-initiate 6, sso-logout 4, sync-catalogo-cclasstrib 4 (inclui
   `{ ok: false, error }`), sync-profile-to-bitrix 7, validar-token-contador 9,
   whatsapp-ia-proativo 17.
 - **`{ ok|success: false, error }` por helper**: digest-silenciamentos-erro 2,

@@ -8,7 +8,10 @@ const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
 /** `tipo/subtipo` opcionalmente com parâmetros; vazio é aceito (o navegador às vezes não sabe). */
 const MIME_RE = /^$|^[\w.+-]+\/[\w.+-]+(\s*;.*)?$/;
 
-/** Status/código de cada violação — os mesmos que o handler devolvia antes do Zod. */
+/**
+ * Status/código de cada violação. Entrada inválida é 422 (E-158); 413/415
+ * mantêm o status específico. `codigo` sai em `reason` do envelope (E-157).
+ */
 export interface ErroCampo {
   status: number;
   codigo: string;
@@ -43,7 +46,7 @@ export type RequestUploadAnexo = z.infer<typeof RequestSchema>;
 
 /**
  * Primeira violação na ordem em que o handler checava (arquivo ausente,
- * entidade_tipo, entidade_id, depois tamanho/MIME), com o status de antes.
+ * entidade_tipo, entidade_id, depois tamanho/MIME).
  */
 export function erroDoUpload(issues: ZodIssue[]): ErroCampo {
   const ordem = (i: ZodIssue) => {
@@ -57,7 +60,7 @@ export function erroDoUpload(issues: ZodIssue[]): ErroCampo {
     return { status: params.status, codigo: params.codigo, mensagem: issue.message };
   }
   if (issue.path[0] === 'arquivo') {
-    return { status: 400, codigo: 'arquivo_ausente', mensagem: 'Campo "arquivo" é obrigatório.' };
+    return { status: 422, codigo: 'arquivo_ausente', mensagem: 'Campo "arquivo" é obrigatório.' };
   }
-  return { status: 400, codigo: 'entidade_invalida', mensagem: issue.message };
+  return { status: 422, codigo: 'entidade_invalida', mensagem: issue.message };
 }

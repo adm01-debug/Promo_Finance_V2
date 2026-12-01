@@ -54,25 +54,27 @@ Deno.test('upload-anexo: anônimo não chega ao Zod nem ao banco', async () => {
   assertEquals(banco.chamadas.length, 0);
 });
 
-Deno.test('upload-anexo: corpo que não é multipart vira 400 (antes 500)', async () => {
+Deno.test('upload-anexo: corpo que não é multipart vira 422 (antes 500)', async () => {
   const { handler } = cenario();
   const r = await invoke(handler, { body: { arquivo: 'x' } });
-  assertEquals(r.status, 400);
-  assertEquals(r.corpo.error, 'form_invalido');
+  assertEquals(r.status, 422);
+  assertEquals(r.corpo.code, 'VALIDATION_ERROR');
+  assertEquals(r.corpo.reason, 'form_invalido');
 });
 
-// E-167: o contrato do multipart passou para Zod mantendo status e códigos.
+// E-167: o contrato do multipart passou para Zod mantendo os códigos (em `reason`,
+// E-157); entrada inválida é 422 (E-158), 413/415 seguem específicos.
 const casos: Array<[string, ReturnType<typeof valido> | Record<string, unknown>, number, string]> =
   [
-    ['arquivo ausente', { ...valido(), arquivo: undefined }, 400, 'arquivo_ausente'],
-    ['arquivo como texto', { ...valido(), arquivo: 'nao-e-arquivo' }, 400, 'arquivo_ausente'],
+    ['arquivo ausente', { ...valido(), arquivo: undefined }, 422, 'arquivo_ausente'],
+    ['arquivo como texto', { ...valido(), arquivo: 'nao-e-arquivo' }, 422, 'arquivo_ausente'],
     [
       'entidade_tipo fora da lista',
       { ...valido(), entidade_tipo: 'empresas' },
-      400,
+      422,
       'entidade_invalida',
     ],
-    ['entidade_id não UUID', { ...valido(), entidade_id: '123' }, 400, 'entidade_invalida'],
+    ['entidade_id não UUID', { ...valido(), entidade_id: '123' }, 422, 'entidade_invalida'],
     ['arquivo vazio', { ...valido(), arquivo: pdf('') }, 413, 'arquivo_tamanho'],
     [
       'MIME malformado',
@@ -87,7 +89,7 @@ for (const [nome, campos, status, codigo] of casos) {
     const { handler, banco } = cenario();
     const r = await invoke(handler, { rawBody: form(campos as Parameters<typeof form>[0]) });
     assertEquals(r.status, status, r.texto);
-    assertEquals(r.corpo.error, codigo);
+    assertEquals(r.corpo.reason, codigo);
     assertEquals(banco.chamadas.filter((c) => c.tipo === 'storage').length, 0);
   });
 }
@@ -97,7 +99,7 @@ Deno.test('upload-anexo: entidade_tipo inválido tem precedência sobre arquivo 
   const r = await invoke(handler, {
     rawBody: form({ ...valido(), arquivo: pdf(''), entidade_tipo: 'x' }),
   });
-  assertEquals([r.status, r.corpo.error], [400, 'entidade_invalida']);
+  assertEquals([r.status, r.corpo.reason], [422, 'entidade_invalida']);
 });
 
 Deno.test('upload-anexo: visualizador não grava (somente leitura)', async () => {
