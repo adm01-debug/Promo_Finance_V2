@@ -144,7 +144,7 @@ export const ContextualBreadcrumbs = forwardRef<HTMLDivElement, { className?: st
         ref={ref}
       >
         {/* Back Button integrated with breadcrumbs */}
-        <BackButton size="sm" variant="ghost" className="shrink-0" />
+        <BackButton placement="breadcrumb" />
 
         <Breadcrumb>
           <BreadcrumbList>
