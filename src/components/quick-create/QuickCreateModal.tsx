@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useUnsavedChangesGuard } from '@/components/navigation/unsaved-guard-context';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
@@ -88,6 +89,12 @@ export function QuickCreateModal({ open, onOpenChange }: QuickCreateModalProps) 
     value: '',
     name: '',
   });
+
+  // Formulário com algo digitado: sair por Voltar, link ou fechar a aba
+  // pede confirmação (N-124).
+  useUnsavedChangesGuard(
+    open && step === 'form' && Object.values(formData).some((v) => v.trim() !== '')
+  );
 
   const handleSelectEntity = (entity: EntityType) => {
     setSelectedEntity(entity);

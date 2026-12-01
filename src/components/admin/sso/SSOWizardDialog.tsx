@@ -18,6 +18,10 @@ import type { Props } from './SSOWizardDialog.types';
 import { STEPS } from './SSOWizardDialog.helpers';
 import { SSOWizardDialogDominiosEmailPermitidos } from './SSOWizardDialogDominiosEmailPermitidos';
 import { clickable } from '@/lib/clickable';
+import {
+  useStepBackHandler,
+  useUnsavedChangesGuard,
+} from '@/components/navigation/unsaved-guard-context';
 
 export function SSOWizardDialog({ open, onOpenChange, editing }: Props) {
   const [step, setStep] = useState(0);
@@ -138,9 +142,21 @@ export function SSOWizardDialog({ open, onOpenChange, editing }: Props) {
   const next = () => setStep((s) => Math.min(s + 1, 3));
   const prev = () => setStep((s) => Math.max(s - 1, 0));
 
+  // Edição abre no passo 1 (provedor já escolhido); criação, no 0.
+  const primeiroPasso = editing ? 1 : 0;
+  // Além do primeiro passo há configuração preenchida: sair pede confirmação (N-124).
+  useUnsavedChangesGuard(open && step !== primeiroPasso);
+  // Voltar do browser/swipe recua um passo, mantendo o que foi preenchido (N-125).
+  const stepBackRef = useStepBackHandler(open, () => {
+    if (step <= primeiroPasso) return false;
+    prev();
+    return true;
+  });
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
+        ref={stepBackRef}
         aria-describedby={undefined}
         className="max-w-3xl max-h-[90vh] overflow-y-auto"
       >

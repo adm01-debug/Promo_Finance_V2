@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useUnsavedChangesGuard } from '@/components/navigation/unsaved-guard-context';
 import { motion } from 'framer-motion';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -20,6 +21,10 @@ export function TwoFactorSetup({ onComplete, onSkip }: TwoFactorSetupProps) {
   const [qrCode, setQrCode] = useState<string | null>(null);
   const [secret, setSecret] = useState<string | null>(null);
   const [verifyCode, setVerifyCode] = useState('');
+
+  // Fator já criado e ainda não verificado: sair no meio deixa o 2FA
+  // pela metade, então pede confirmação (N-124).
+  useUnsavedChangesGuard(step !== 'intro');
 
   const handleEnroll = async () => {
     setIsLoading(true);
