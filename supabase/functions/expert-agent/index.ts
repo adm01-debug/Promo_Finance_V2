@@ -1,12 +1,13 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
-import { ExpertAgentSchema, validatePayload, createErrorResponse } from '../_shared/validation.ts';
+import { ExpertAgentSchema, validatePayload } from '../_shared/validation.ts';
 import { checkRateLimit, rateLimitResponse } from '../_shared/rate-limit.ts';
 import { exigirUsuario } from '../_shared/auth-guard.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
 const log = createLogger('expert-agent');
 
 const SYSTEM_PROMPT = `Você é o EXPERT, um assistente de IA especializado em finanças corporativas para a empresa Promo Finance.
@@ -139,9 +140,9 @@ export const handler = async (req: Request) => {
     }
 
     const rawBody = await req.json().catch(() => null);
-    const validation = validatePayload(ExpertAgentSchema, rawBody, 'expert-agent');
+    const validation = validatePayload(ExpertAgentSchema, rawBody, 'expert-agent', req);
     if (!validation.success) {
-      return createErrorResponse(validation.error, 422, validation.details, req);
+      return validation.response;
     }
     const { messages, context, conversationSummary } = validation.data;
 
@@ -190,28 +191,26 @@ Baseado nos dados financeiros acima, você DEVE:
     if (!response.ok) {
       if (response.status === 429) {
         log.error('Rate limit exceeded');
-        return new Response(
-          JSON.stringify({
-            error: 'Limite de requisições excedido. Por favor, aguarde alguns instantes.',
-          }),
-          { status: 429, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        return problem(
+          req,
+          'RATE_LIMITED',
+          'Limite de requisições excedido. Por favor, aguarde alguns instantes.'
         );
       }
       if (response.status === 402) {
         log.error('Payment required');
-        return new Response(
-          JSON.stringify({
-            error: 'Créditos insuficientes. Entre em contato com o administrador.',
-          }),
-          { status: 402, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        return problem(
+          req,
+          'UPSTREAM_ERROR',
+          'Créditos insuficientes. Entre em contato com o administrador.',
+          undefined,
+          undefined,
+          402
         );
       }
       const errorText = await response.text();
       log.error('AI gateway error:', { context: { args: [response.status, errorText] } });
-      return new Response(JSON.stringify({ error: 'Erro ao processar sua solicitação' }), {
-        status: 500,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return problem(req, 'INTERNAL', 'Erro ao processar sua solicitação');
     }
 
     return new Response(response.body, {
@@ -222,10 +221,7 @@ Baseado nos dados financeiros acima, você DEVE:
       error_message: mensagemErro(error),
       context: contextoErro(error),
     });
-    return new Response(
-      JSON.stringify({ error: error instanceof Error ? error.message : 'Erro desconhecido' }),
-      { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-    );
+    return problem(req, 'INTERNAL', error instanceof Error ? error.message : 'Erro desconhecido');
   }
 };
 

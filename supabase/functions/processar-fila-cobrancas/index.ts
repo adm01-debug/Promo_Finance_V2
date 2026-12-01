@@ -4,6 +4,7 @@ import { getRequestId, correlationHeaders } from '../_shared/correlation.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
 const log = createLogger('processar-fila-cobrancas');
 
 export const handler = async (req: Request) => {
@@ -139,10 +140,7 @@ export const handler = async (req: Request) => {
       error_message: mensagemErro(error),
       context: contextoErro(error),
     });
-    return new Response(JSON.stringify({ error: 'Erro interno ao processar a fila.' }), {
-      status: 500,
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-    });
+    return problem(req, 'INTERNAL', 'Erro interno ao processar a fila.');
   }
 };
 

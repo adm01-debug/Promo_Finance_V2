@@ -14,6 +14,8 @@
  *  - Toda divisão é protegida contra denominador zero.
  */
 
+import { roundCurrency } from '@/lib/currency';
+
 export type SituacaoEnvioDigest = 'enviado' | 'ignorado' | 'falhou' | 'simulado';
 
 export interface RegistroEnvioDigest {
@@ -129,7 +131,7 @@ export function resumirEnvios(
     taxaEntrega: pct(enviados, tentativas),
     taxaFalha: pct(falhas, tentativas),
     totalAlertas,
-    multaTotal: Number(multaTotal.toFixed(2)),
+    multaTotal: roundCurrency(multaTotal),
     destinatariosUnicos: emails.size,
     execucoes: execucoes.size,
     ultimaExecucaoEm: ultima,

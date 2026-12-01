@@ -3,6 +3,7 @@ import { CalculoIvaSchema, validatePayload, createErrorResponse } from '../_shar
 import { exigirUsuario } from '../_shared/auth-guard.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
 
 // Alíquotas de transição da Reforma Tributária (P7)
 const CRONOGRAMA = [
@@ -61,10 +62,7 @@ serve(
         }
       );
     } catch (e) {
-      return new Response(JSON.stringify({ error: e.message }), {
-        status: 500,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return problem(req, 'INTERNAL', e.message);
     }
   })
 );

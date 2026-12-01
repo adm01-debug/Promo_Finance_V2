@@ -1,0 +1,8 @@
+{
+  "action": "create_alert",
+  "payload": {
+    "severity": "warning",
+    "title": "Pedido parado",
+    "message": "Pedido PED-1001 sem movimentação há 3 dias"
+  }
+}

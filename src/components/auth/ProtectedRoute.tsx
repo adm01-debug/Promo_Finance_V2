@@ -1,5 +1,5 @@
 import { ReactNode } from 'react';
-import { Navigate } from 'react-router-dom';
+import { Navigate, useLocation } from 'react-router-dom';
 import { useSmartBack } from '@/hooks/useSmartBack';
 import { useAuth } from '@/hooks/useAuth';
 import { Loader2, ShieldAlert, ArrowLeft, Mail } from 'lucide-react';
@@ -25,6 +25,7 @@ interface ProtectedRouteProps {
 }
 
 export function ProtectedRoute({ children, requiredRoles }: ProtectedRouteProps) {
+  const location = useLocation();
   const { user, role, roleAtual, isRoleLoading, hasRole } = useAuth();
   // hasRole() checks the empresa-scoped role first, falling back to the
   // global role. Mirror that here so the access-denied card shows the same
@@ -48,7 +49,11 @@ export function ProtectedRoute({ children, requiredRoles }: ProtectedRouteProps)
   }
 
   if (!user) {
-    return <Navigate to="/auth" replace />;
+    // Preserva o destino (lido e revalidado por redirectPosLogin() em
+    // Auth.hooks.ts) para voltar pra lá depois do login, em vez de sempre
+    // cair no Dashboard.
+    const destino = encodeURIComponent(location.pathname + location.search);
+    return <Navigate to={`/auth?redirect=${destino}`} replace />;
   }
 
   // Sessao em aal1 com fator verificado: falta o segundo fator nesta sessao.

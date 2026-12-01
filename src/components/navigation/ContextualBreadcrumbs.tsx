@@ -167,9 +167,10 @@ export const ContextualBreadcrumbs = forwardRef<HTMLDivElement, { className?: st
                       <BreadcrumbLink asChild>
                         <Link
                           to={item.path}
+                          aria-label={item.label}
                           className="flex items-center gap-1.5 hover:text-primary transition-colors"
                         >
-                          <Icon className="h-3.5 w-3.5" />
+                          <Icon className="h-3.5 w-3.5" aria-hidden="true" />
                           <span className="hidden sm:inline">{item.label}</span>
                         </Link>
                       </BreadcrumbLink>

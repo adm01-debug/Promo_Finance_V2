@@ -1,0 +1,8 @@
+{
+  "action": "log",
+  "payload": {
+    "action": "sync_concluida",
+    "table_name": "pedidos",
+    "record_id": "PED-1001"
+  }
+}

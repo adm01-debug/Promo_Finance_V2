@@ -13,9 +13,11 @@ import {
 } from '@/components/ui/accordion';
 import { useAuditoriaCompliance } from '@/hooks/useAuditoriaCompliance';
 import { formatCurrency } from '@/lib/formatters';
+import type { EscopoEmpresas } from '@/lib/escopoEmpresa';
 
 interface Props {
-  empresaId: string;
+  /** Uma empresa ou a lista da visão "Todas" (E-051). */
+  empresaId: EscopoEmpresas;
 }
 
 export function AuditoriaCompliancePanel({ empresaId }: Props) {

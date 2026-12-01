@@ -89,12 +89,14 @@ export const ResponsiveSidebar = forwardRef<HTMLElement, ResponsiveSidebarProps>
 
         <button
           onClick={() => handleCollapse(!collapsed)}
+          aria-label={collapsed ? 'Expandir menu lateral' : 'Recolher menu lateral'}
+          aria-expanded={!collapsed}
           className="absolute -right-3 top-16 h-6 w-6 rounded-full bg-sidebar border border-sidebar-border flex items-center justify-center shadow-sm hover:bg-accent transition-all z-50"
         >
           {collapsed ? (
-            <ChevronRight className="h-3 w-3 text-muted-foreground" />
+            <ChevronRight className="h-3 w-3 text-muted-foreground" aria-hidden="true" />
           ) : (
-            <ChevronLeft className="h-3 w-3 text-muted-foreground" />
+            <ChevronLeft className="h-3 w-3 text-muted-foreground" aria-hidden="true" />
           )}
         </button>
 

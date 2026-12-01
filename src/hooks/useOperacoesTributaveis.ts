@@ -1,5 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { exigirEmpresa } from '@/lib/escopoEmpresa';
 import { toast } from 'sonner';
 import { toISOLocal } from '@/lib/formatters';
 import { ALIQUOTAS_TRANSICAO, REGIMES_ESPECIAIS } from '@/types/reforma-tributaria';
@@ -159,6 +160,7 @@ export function useOperacoesTributaveis(empresaId?: string) {
     error,
   } = useQuery({
     queryKey: ['operacoes_tributaveis', empresaId],
+    enabled: !!empresaId,
     queryFn: async () => {
       let query = supabase
         .from('operacoes_tributaveis')
@@ -166,9 +168,7 @@ export function useOperacoesTributaveis(empresaId?: string) {
         .order('data_operacao', { ascending: false })
         .limit(500);
 
-      if (empresaId) {
-        query = query.eq('empresa_id', empresaId);
-      }
+      query = query.eq('empresa_id', exigirEmpresa(empresaId));
 
       const { data, error } = await query;
       if (error) throw error;
@@ -376,9 +376,7 @@ export function useOperacoesTributaveis(empresaId?: string) {
           .lte('data_operacao', fimMes)
           .eq('status', 'processado');
 
-        if (empresaId) {
-          query = query.eq('empresa_id', empresaId);
-        }
+        query = query.eq('empresa_id', exigirEmpresa(empresaId));
 
         const { data, error } = await query;
         if (error) throw error;
@@ -419,7 +417,7 @@ export function useOperacoesTributaveis(empresaId?: string) {
 
         return stats;
       },
-      enabled: !!ano && !!mes,
+      enabled: !!empresaId && !!ano && !!mes,
     });
   };
 
