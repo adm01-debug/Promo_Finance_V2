@@ -22,7 +22,9 @@ vi.mock('@/components/layout/KeyboardShortcutsProvider', () => ({
 vi.mock('@/components/providers/DataPrefetcher', () => ({ DataPrefetcher: passa }));
 vi.mock('@/components/providers/NavigationTracker', () => ({ NavigationTracker: nada }));
 vi.mock('@/components/error/ErrorBoundary', () => ({ ErrorBoundary: passa }));
-vi.mock('@/components/layout/RouteFallback', () => ({ RouteFallback: nada }));
+vi.mock('@/components/ui/loading-skeleton', () => ({
+  PageLoading: () => <p>page-loading-neutro</p>,
+}));
 vi.mock('@/components/command-palette/CommandPalette', () => ({ CommandPalette: nada }));
 vi.mock('@/hooks/use-mobile', () => ({ useIsMobile: () => false }));
 vi.mock('@/components/common/StartupDiagnostic', () => ({ StartupDiagnostic: passa }));
@@ -81,5 +83,18 @@ describe('rotas de diagnóstico (E-009 / N-004)', () => {
   it('/status segue pública em produção (página de status intencional)', async () => {
     await renderEm('/status', false);
     expect(await screen.findByText('pagina-status')).toBeInTheDocument();
+  });
+});
+
+// N-072: o Suspense de App.tsx só dispara em rota lazy FORA do LayoutProtegido
+// (as protegidas suspendem no Suspense do layout, com o esqueleto dentro do
+// shell — E-066). Fora do layout não existe shell, então o fallback é neutro:
+// uma URL de 404 não pode piscar sidebar/header antes da tela cheia do NotFound.
+describe('fallback do Suspense de App.tsx (N-072)', () => {
+  it('URL inexistente (/authx) mostra PageLoading neutro e depois o NotFound', async () => {
+    await renderEm('/authx', false);
+    expect(screen.getByText('page-loading-neutro')).toBeInTheDocument();
+    expect(document.querySelector('aside')).toBeNull();
+    expect(await screen.findByText('pagina-not-found')).toBeInTheDocument();
   });
 });

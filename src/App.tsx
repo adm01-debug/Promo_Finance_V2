@@ -10,7 +10,7 @@ import { KeyboardShortcutsProvider } from '@/components/layout/KeyboardShortcuts
 import { DataPrefetcher } from '@/components/providers/DataPrefetcher';
 import { NavigationTracker } from '@/components/providers/NavigationTracker';
 import { ErrorBoundary } from '@/components/error/ErrorBoundary';
-import { RouteFallback } from '@/components/layout/RouteFallback';
+import { PageLoading } from '@/components/ui/loading-skeleton';
 import { MotionConfig } from 'framer-motion';
 import { CommandPalette } from '@/components/command-palette/CommandPalette';
 import { useIsMobile } from '@/hooks/use-mobile';
@@ -83,7 +83,10 @@ function AppRoutes() {
             (montada acima) pode abrir um dialog enquanto o chunk lazy
             carrega — o gerenciador precisa já estar montado. */}
         <ModalHistoryManager />
-        <Suspense fallback={<RouteFallback />}>
+        {/* Fallback neutro (N-072): rota protegida suspende no Suspense do
+            LayoutProtegido, com o esqueleto dentro do shell (E-066). Este só
+            dispara em rota fora do layout (login, 404...), que não tem shell. */}
+        <Suspense fallback={<PageLoading />}>
           {/* Guarda de não-salvos acima das rotas: vale para todas as
               páginas, com ou sem MainLayout. */}
           <UnsavedGuardProvider>
