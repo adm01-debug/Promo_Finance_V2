@@ -20,8 +20,25 @@ describe('urlLogoutSsoSegura (E-010)', () => {
     expect(urlLogoutSsoSegura(url, idp)).toBeNull();
   });
 
-  it('recusa quando a função não devolve idp_host (fallback /auth)', () => {
-    expect(urlLogoutSsoSegura('https://login.idp.example.com/logout', undefined)).toBeNull();
+  it('recusa quando a função não devolve logout_url (fallback /auth)', () => {
     expect(urlLogoutSsoSegura(undefined, idp)).toBeNull();
+    expect(urlLogoutSsoSegura(null, idp)).toBeNull();
+  });
+
+  // sso-logout publicada antes do E-010 (deploy de edge é manual): sem idp_host
+  // o logout no IdP continua funcionando, e só https passa.
+  it('sem idp_host (edge antiga) aceita https', () => {
+    const url = 'https://login.idp.example.com/logout';
+    expect(urlLogoutSsoSegura(url, undefined)).toBe(url);
+    expect(urlLogoutSsoSegura(url, null)).toBe(url);
+  });
+
+  it.each([
+    ['javascript:', 'javascript:alert(document.cookie)'],
+    ['data:', 'data:text/html,<script>alert(1)</script>'],
+    ['http:', 'http://login.idp.example.com/logout'],
+    ['URL inválida', 'não é url'],
+  ])('sem idp_host (edge antiga) ainda recusa %s', (_rotulo, url) => {
+    expect(urlLogoutSsoSegura(url, undefined)).toBeNull();
   });
 });

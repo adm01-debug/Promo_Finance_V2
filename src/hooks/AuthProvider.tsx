@@ -296,7 +296,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           providerLogoutFailed = true;
           providerErrorMessage = error.message ?? 'Erro ao chamar sso-logout';
         } else {
-          // E-010: só segue URL https do host do IdP; senão o redirect final é /auth.
+          // E-010: só segue URL https (e do host do IdP quando a edge envia idp_host); senão /auth.
           ssoLogoutUrl = urlLogoutSsoSegura(data?.logout_url, data?.idp_host);
           if (data?.logout_url && !ssoLogoutUrl) {
             logger.warn('[useAuth] logout_url do SSO recusada (esquema/host fora do IdP)');
