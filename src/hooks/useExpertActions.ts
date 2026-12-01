@@ -30,7 +30,7 @@ import type { ExpertAction, ActionResult } from './expert-actions/types';
 export function useExpertActions() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
-  const { currentEmpresaId } = useEmpresaScope();
+  const { ids: empresaIds } = useEmpresaScope();
 
   const executeAction = async (action: ExpertAction): Promise<ActionResult> => {
     try {
@@ -42,7 +42,7 @@ export function useExpertActions() {
         case 'listar_aprovacoes':
           return await listarAprovacoes();
         case 'aprovar_pagamento':
-          return await aprovarPagamento(action.id || '', queryClient, currentEmpresaId);
+          return await aprovarPagamento(action.id || '', queryClient, empresaIds);
         case 'navegar':
           navigate(action.pagina || '/');
           return { success: true, message: `Navegando para ${action.pagina}` };

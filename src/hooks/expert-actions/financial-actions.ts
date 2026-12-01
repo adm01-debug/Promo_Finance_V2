@@ -60,35 +60,38 @@ const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
  *
  * O id precisa ser o UUID completo: com prefixo parcial (`ilike`) um id vazio
  * ou ambíguo casava com qualquer solicitação pendente e a IA aprovava a
- * errada. Quando `empresaId` é informado, a conta a pagar da solicitação
- * precisa ser dessa empresa — o mesmo recorte que o usuário está vendo.
+ * errada. A conta a pagar da solicitação precisa ser de uma das empresas em
+ * escopo (`ids` do `useEmpresaScope`) — o mesmo recorte que o usuário vê.
  */
 export async function aprovarPagamento(
   id: string,
   queryClient: ReturnType<typeof useQueryClient>,
-  empresaId?: string | null
+  empresaIds: readonly string[]
 ): Promise<ActionResult> {
   if (!UUID_RE.test(id)) {
     return { success: false, message: 'Solicitação inválida: informe o ID completo.' };
+  }
+  if (empresaIds.length === 0) {
+    return { success: false, message: 'Selecione uma empresa para aprovar pagamentos.' };
   }
 
   const {
     data: { user },
   } = await supabase.auth.getUser();
 
-  let busca = supabase
-    .from('solicitacoes_aprovacao')
-    .select('*, contas_pagar(*)')
-    .eq('id', id)
-    .eq('status', 'pendente');
-
   // `solicitacoes_aprovacao` não tem `empresa_id`; o tenant da solicitação é o
-  // da conta a pagar vinculada.
-  if (empresaId) busca = busca.eq('contas_pagar.empresa_id', empresaId);
+  // da conta a pagar vinculada. Sem `!inner` o PostgREST só filtra o embutido:
+  // a solicitação de outra empresa voltaria com `contas_pagar: null`.
+  const { data: solicitacao, error: findError } = await supabase
+    .from('solicitacoes_aprovacao')
+    .select('*, contas_pagar!inner(*)')
+    .eq('id', id)
+    .eq('status', 'pendente')
+    .in('contas_pagar.empresa_id', [...empresaIds])
+    .maybeSingle();
 
-  const { data: solicitacao, error: findError } = await busca.maybeSingle();
-
-  if (findError || !solicitacao) {
+  // `contas_pagar` nulo = fora do escopo (ou sem conta): nunca segue para a RPC.
+  if (findError || !solicitacao || !solicitacao.contas_pagar) {
     return { success: false, message: `Solicitação ${id} não encontrada ou já processada` };
   }
 
