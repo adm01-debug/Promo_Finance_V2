@@ -2,6 +2,8 @@ import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { corsHeaders, corsHeadersPara } from '../_shared/cors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import type { SupabaseClient } from 'npm:@supabase/supabase-js@2.49.4';
+import { validatePayload } from '../_shared/validation.ts';
+import { RequestSchema } from './schema.ts';
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
 const SUPABASE_ANON_KEY = Deno.env.get('SUPABASE_ANON_KEY')!;
@@ -49,11 +51,12 @@ async function processar(req: Request, deps: DepsSsoLogout): Promise<Response> {
     const userId = claims.sub;
     const userEmail = claims.email ?? null;
 
-    const body = await safeJson(req);
-    const providerId: string | undefined = body?.provider_id;
-    const returnOrigin: string = body?.return_origin || new URL(req.url).origin;
-
-    if (!providerId) return res({ error: 'provider_id required' }, 400);
+    // E-167: sem provider_id (ou com return_origin que não é URL) é 422 de
+    // contrato, com CORS e `fields[].path`.
+    const validacao = validatePayload(RequestSchema, await safeJson(req), 'sso-logout', req);
+    if (!validacao.success) return validacao.response;
+    const providerId = validacao.data.provider_id;
+    const returnOrigin: string = validacao.data.return_origin || new URL(req.url).origin;
 
     const admin = deps.supabase();
     const { data: provider } = await admin

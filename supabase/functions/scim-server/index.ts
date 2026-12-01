@@ -5,6 +5,7 @@ import type { SupabaseClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { depsServicoPadrao, type DepsServico } from '../_shared/handler-deps.ts';
+import { schemaDoCorpo } from './schema.ts';
 
 const APP_ROLES = ['admin', 'financeiro', 'operacional', 'visualizador'] as const;
 type AppRole = (typeof APP_ROLES)[number];
@@ -1077,8 +1078,21 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
           .catch(() => null)
       : null;
 
+    // E-167: corpo validado por Zod antes de qualquer escrita. Erro de
+    // contrato é 400 SCIM (RFC 7644 §3.12), não 422 — é o que os IdPs tratam.
+    const schemaCorpo = schemaDoCorpo(resource, req.method);
+    const validacaoCorpo = schemaCorpo?.safeParse(reqBody);
+    if (validacaoCorpo && !validacaoCorpo.success) {
+      const issue = validacaoCorpo.error.issues[0];
+      resp = err(
+        400,
+        `Invalid request body at ${issue.path.join('.') || '$'}: ${issue.message}`,
+        reqBody === null ? 'invalidSyntax' : 'invalidValue'
+      );
+      opName = 'invalid_body';
+    }
     // ---------- Users ----------
-    if (resource === 'Users') {
+    else if (resource === 'Users') {
       if (req.method === 'GET' && !id) {
         resp = await listUsers(admin, empresaId, url);
         opName = 'list';
