@@ -1,0 +1,15 @@
+{
+  "event": "ONCRMDEALADD",
+  "data": {
+    "FIELDS": {
+      "ID": "1234"
+    }
+  },
+  "ts": "1764590400",
+  "auth": {
+    "domain": "empresa-anonimizada.bitrix24.com.br",
+    "client_endpoint": "https://empresa-anonimizada.bitrix24.com.br/rest/",
+    "server_endpoint": "https://oauth.bitrix.info/rest/",
+    "member_id": "00000000000000000000000000000000"
+  }
+}
