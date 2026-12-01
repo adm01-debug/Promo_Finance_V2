@@ -4,7 +4,7 @@ import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
-import { formatCurrency } from '@/lib/formatters';
+import { formatCurrency, parseDateOnly } from '@/lib/formatters';
 import type { RecebiveisDisponiveis, SimulacaoResultado } from './simulador-antecipacao.config';
 
 export function RecebivelItem({
@@ -44,7 +44,7 @@ export function RecebivelItem({
             <p className="font-black text-sm tracking-tight">{rec.cliente_nome}</p>
             <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/50 flex items-center gap-2">
               <Calendar className="h-3 w-3" />
-              {format(new Date(rec.data_vencimento), 'dd MMM yyyy', { locale: ptBR })}
+              {format(parseDateOnly(rec.data_vencimento), 'dd MMM yyyy', { locale: ptBR })}
               <span className="w-1 h-1 rounded-full bg-card/20" />
               Horizonte: {rec.diasParaVencimento}d
             </p>

@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { Wallet, ArrowUpCircle, ArrowDownCircle, Coins } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { useContasPagar, useContasReceber, useContasBancarias } from '@/hooks/useFinancialData';
-import { formatCurrency } from '@/lib/formatters';
+import { formatCurrency, parseDateOnly } from '@/lib/formatters';
 import { cn } from '@/lib/utils';
 import { valorRecebidoEfetivo } from '@/lib/financeiro/valor-recebido-efetivo';
 import type { FluxoCaixaContabilProps, FluxoLinha } from './FluxoCaixaContabil.types';
@@ -39,14 +39,14 @@ export const FluxoCaixaContabil = ({ mes, ano, empresaId }: FluxoCaixaContabilPr
     // Recebimentos no período
     const recebimentosPeriodo = receberEmpresa.filter((cr) => {
       if (!cr.data_recebimento) return false;
-      const data = new Date(cr.data_recebimento);
+      const data = parseDateOnly(cr.data_recebimento);
       return data >= dataInicio && data <= dataFim && cr.status === 'pago';
     });
 
     // Pagamentos no período
     const pagamentosPeriodo = pagarEmpresa.filter((cp) => {
       if (!cp.data_pagamento) return false;
-      const data = new Date(cp.data_pagamento);
+      const data = parseDateOnly(cp.data_pagamento);
       return data >= dataInicio && data <= dataFim && cp.status === 'pago';
     });
 

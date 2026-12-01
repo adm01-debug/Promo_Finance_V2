@@ -17,7 +17,7 @@ import { Label } from '@/components/ui/label';
 import { Slider } from '@/components/ui/slider';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { formatCurrency } from '@/lib/formatters';
+import { formatCurrency, parseDateOnly } from '@/lib/formatters';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { format, differenceInDays } from 'date-fns';
@@ -55,7 +55,7 @@ export function SimuladorAntecipacao() {
 
       return (data || []).map((r) => ({
         ...r,
-        diasParaVencimento: differenceInDays(new Date(r.data_vencimento), hoje),
+        diasParaVencimento: differenceInDays(parseDateOnly(r.data_vencimento), hoje),
       })) as RecebiveisDisponiveis[];
     },
   });

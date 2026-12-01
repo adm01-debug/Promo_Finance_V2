@@ -4,6 +4,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { Badge } from '@/components/ui/badge';
 import { supabase } from '@/integrations/supabase/client';
 import { History } from 'lucide-react';
+import { parseDateOnly } from '@/lib/formatters';
 
 const BRL = (v: number) =>
   v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
@@ -52,7 +53,7 @@ export function HistoricoCenariosCalculadora({ empresaId }: { empresaId?: string
                 <li key={r.id} className="p-3 text-xs space-y-1">
                   <div className="flex items-center justify-between">
                     <span className="font-medium">
-                      {new Date(r.data_simulacao).toLocaleString('pt-BR')}
+                      {parseDateOnly(r.data_simulacao).toLocaleString('pt-BR')}
                     </span>
                     <Badge variant="outline" className="text-[10px]">
                       {r.regime_recomendado}

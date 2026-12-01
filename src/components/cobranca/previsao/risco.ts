@@ -5,6 +5,7 @@
  * sao funcoes puras -- dao teste direto, sem renderizar a tela.
  */
 import { differenceInDays } from 'date-fns';
+import { parseDateOnly } from '@/lib/formatters';
 
 export interface ClienteRiscoEntrada {
   score: number | null;
@@ -94,7 +95,7 @@ export function calcularProbabilidadeAtraso(
   }
 
   const proximoVencimento = contasPendentes
-    .map((c) => new Date(c.data_vencimento))
+    .map((c) => parseDateOnly(c.data_vencimento))
     .sort((a, b) => a.getTime() - b.getTime())[0];
 
   if (proximoVencimento) {
@@ -138,7 +139,7 @@ export function gerarFatoresRisco(
     fatores.push('Limite de crédito excedido');
   }
   const proximoVencimento = contasPendentes
-    .map((c) => new Date(c.data_vencimento))
+    .map((c) => parseDateOnly(c.data_vencimento))
     .sort((a, b) => a.getTime() - b.getTime())[0];
   if (proximoVencimento && differenceInDays(proximoVencimento, new Date()) <= 7) {
     fatores.push('Vencimento próximo');

@@ -5,7 +5,7 @@ import { useEmpresaScope } from '@/contexts/useEmpresaScope';
 import { exigirEmpresa } from '@/lib/escopoEmpresa';
 import { toast } from 'sonner';
 import { differenceInDays, parseISO, subMonths } from 'date-fns';
-import { todayISOLocal } from '@/lib/formatters';
+import { todayISOLocal, parseDateOnly } from '@/lib/formatters';
 import { valorRecebidoEfetivo } from '@/lib/financeiro/valor-recebido-efetivo';
 
 export interface ClienteScore {
@@ -233,7 +233,10 @@ export function calcularHistorico(
 
   contas.forEach((c) => {
     if (c.status === 'pago' && c.data_recebimento) {
-      const atraso = differenceInDays(new Date(c.data_recebimento), new Date(c.data_vencimento));
+      const atraso = differenceInDays(
+        parseDateOnly(c.data_recebimento),
+        parseDateOnly(c.data_vencimento)
+      );
       if (atraso > 0) {
         diasAtrasoTotal += atraso;
         maiorAtraso = Math.max(maiorAtraso, atraso);

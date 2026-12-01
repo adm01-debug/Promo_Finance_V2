@@ -3,7 +3,7 @@ import { BarChart3, TrendingUp, TrendingDown, Minus, Info, Building2 } from 'luc
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
-import { formatCurrency } from '@/lib/formatters';
+import { formatCurrency, parseDateOnly } from '@/lib/formatters';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { subMonths, format } from 'date-fns';
@@ -62,7 +62,8 @@ export function BenchmarkingSetorial() {
         recebidos.length > 0
           ? recebidos.reduce((sum, r) => {
               const diff =
-                new Date(r.data_recebimento!).getTime() - new Date(r.data_vencimento).getTime();
+                parseDateOnly(r.data_recebimento!).getTime() -
+                parseDateOnly(r.data_vencimento).getTime();
               return sum + diff / (1000 * 60 * 60 * 24);
             }, 0) / recebidos.length
           : 45;
@@ -72,7 +73,8 @@ export function BenchmarkingSetorial() {
         pagos.length > 0
           ? pagos.reduce((sum, p) => {
               const diff =
-                new Date(p.data_pagamento!).getTime() - new Date(p.data_vencimento).getTime();
+                parseDateOnly(p.data_pagamento!).getTime() -
+                parseDateOnly(p.data_vencimento).getTime();
               return sum + diff / (1000 * 60 * 60 * 24);
             }, 0) / pagos.length
           : 35;

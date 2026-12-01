@@ -7,6 +7,7 @@ import noFloatingSupabaseWrite from './eslint-rules/no-floating-supabase-write.j
 import noLiteralQueryKey from './eslint-rules/no-literal-query-key.js';
 import noUnescapedPostgrestOr from './eslint-rules/no-unescaped-postgrest-or.js';
 import noUncheckedSupabaseResult from './eslint-rules/no-unchecked-supabase-result.js';
+import noDateOnlyConstructor from './eslint-rules/no-date-only-constructor.js';
 
 export default tseslint.config(
   {
@@ -39,6 +40,7 @@ export default tseslint.config(
           'no-literal-query-key': noLiteralQueryKey,
           'no-unescaped-postgrest-or': noUnescapedPostgrestOr,
           'no-unchecked-supabase-result': noUncheckedSupabaseResult,
+          'no-date-only-constructor': noDateOnlyConstructor,
         },
       },
     },
@@ -69,6 +71,12 @@ export default tseslint.config(
       // ou timeout virar `data: null` — lista vazia, saldo zero, fluxo seguindo.
       // Desestruture `{ data, error }` e trate.
       'local/no-unchecked-supabase-result': 'error',
+
+      // ─── Datas sem fuso ───────────────────────────────────────────────────
+      // `new Date(c.data_vencimento)` lê 'YYYY-MM-DD' como meia-noite UTC —
+      // 21h do dia anterior em BRT. Use `parseDateOnly` (src/lib/formatters).
+      // Sem allowlist: ocorrência nova reprova o lint.
+      'local/no-date-only-constructor': 'error',
 
       // ─── Fonte única de configuração ───────────────────────────────────────────────────────────────────────────────────────
       // Nenhum arquivo pode ler `import.meta.env.VITE_*` diretamente.

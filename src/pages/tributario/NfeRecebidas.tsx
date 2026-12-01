@@ -58,6 +58,7 @@ import { NfeVinculoDialog } from '@/components/tributario/NfeVinculoDialog';
 import { KpiCard } from './KpiCard';
 import { currency, STATUS_LABELS } from './NfeRecebidas.helpers';
 import { openExternal } from '@/lib/open-external';
+import { parseDateOnly } from '@/lib/formatters';
 
 export default function NfeRecebidasPage() {
   const [filtros, setFiltros] = useState<NfeFiltros>({
@@ -267,7 +268,7 @@ export default function NfeRecebidasPage() {
                       </TableCell>
                       <TableCell className="text-sm">
                         {n.data_emissao
-                          ? formatDistanceToNow(new Date(n.data_emissao), {
+                          ? formatDistanceToNow(parseDateOnly(n.data_emissao), {
                               addSuffix: true,
                               locale: ptBR,
                             })

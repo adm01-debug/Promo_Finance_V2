@@ -15,6 +15,7 @@ import { format, differenceInDays, addDays } from 'date-fns';
 import { PrevisaoKPIs } from './previsao/PrevisaoKPIs';
 import { PrevisaoClientesList } from './previsao/PrevisaoClientesList';
 import type { ClienteRisco } from './previsao/PrevisaoClienteCard';
+import { parseDateOnly } from '@/lib/formatters';
 
 interface AnaliseInadimplencia {
   clientes: ClienteRisco[];
@@ -262,7 +263,7 @@ function useAnaliseInadimplencia(empresaId?: string) {
           0
         );
         const proximoVencimento = contas
-          .map((c: ContaReceberData) => new Date(c.data_vencimento))
+          .map((c: ContaReceberData) => parseDateOnly(c.data_vencimento))
           .sort((a: Date, b: Date) => a.getTime() - b.getTime())[0];
 
         clientesAnalise.push({

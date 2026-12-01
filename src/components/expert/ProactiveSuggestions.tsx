@@ -15,7 +15,7 @@ import { Badge } from '@/components/ui/badge';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { cn } from '@/lib/utils';
 import { supabase } from '@/integrations/supabase/client';
-import { formatCurrency, toISOLocal } from '@/lib/formatters';
+import { formatCurrency, toISOLocal, parseDateOnly } from '@/lib/formatters';
 import { logger } from '@/lib/logger';
 
 interface ProactiveSuggestion {
@@ -133,7 +133,7 @@ export function ProactiveSuggestions({ onSuggestionClick }: ProactiveSuggestions
       // 3. Verificar concentração de vencimentos
       const vencimentosProximos =
         contasPagar?.filter((c) => {
-          const dataVenc = new Date(c.data_vencimento);
+          const dataVenc = parseDateOnly(c.data_vencimento);
           return dataVenc >= hoje && dataVenc <= em7Dias;
         }) || [];
 

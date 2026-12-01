@@ -7,6 +7,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { format, differenceInDays, parseISO } from 'date-fns';
 import { idsDoEscopo, type EscopoEmpresas } from '@/lib/escopoEmpresa';
+import { parseDateOnly } from '@/lib/formatters';
 
 export type TipoAlerta =
   | 'vencimento_apuracao'
@@ -343,7 +344,10 @@ export function useAlertasTributarios(empresaId?: EscopoEmpresas) {
   // Próximos vencimentos
   const proximosVencimentos = alertas
     .filter((a) => a.data_vencimento)
-    .sort((a, b) => new Date(a.data_vencimento!).getTime() - new Date(b.data_vencimento!).getTime())
+    .sort(
+      (a, b) =>
+        parseDateOnly(a.data_vencimento!).getTime() - parseDateOnly(b.data_vencimento!).getTime()
+    )
     .slice(0, 5);
 
   // Alertas realtime de um escopo anterior não entram no escopo atual.
