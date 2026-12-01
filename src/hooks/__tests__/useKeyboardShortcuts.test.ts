@@ -8,8 +8,14 @@ import { renderHook } from '@testing-library/react';
 import { toast } from 'sonner';
 import { useKeyboardShortcuts } from '../useKeyboardShortcuts';
 
-const { mockNavigate } = vi.hoisted(() => ({
+const { mockNavigate, mockSetTheme, tema } = vi.hoisted(() => ({
   mockNavigate: vi.fn(),
+  mockSetTheme: vi.fn(),
+  tema: { isDark: false },
+}));
+
+vi.mock('@/components/theme/ThemeContext', () => ({
+  useTheme: () => ({ isDark: tema.isDark, setTheme: mockSetTheme }),
 }));
 
 vi.mock('react-router-dom', () => ({
@@ -80,6 +86,23 @@ describe('useKeyboardShortcuts', () => {
 
     expect(focusSpy).not.toHaveBeenCalled();
     input.remove();
+  });
+
+  it('Alt+Shift+T alterna o tema de verdade (claro -> escuro -> claro)', () => {
+    tema.isDark = false;
+    const { rerender } = renderHook(() => useKeyboardShortcuts());
+    const altShiftT = () =>
+      window.dispatchEvent(
+        new KeyboardEvent('keydown', { key: 'T', altKey: true, shiftKey: true, bubbles: true })
+      );
+
+    altShiftT();
+    expect(mockSetTheme).toHaveBeenLastCalledWith('dark');
+
+    tema.isDark = true;
+    rerender();
+    altShiftT();
+    expect(mockSetTheme).toHaveBeenLastCalledWith('light');
   });
 
   it('Ctrl+Shift+R dispara toast de atualização de dados', () => {
