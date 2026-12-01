@@ -87,6 +87,7 @@ const { useAuditoriaCompliance } = await import('@/hooks/useAuditoriaCompliance'
 const { useReformaTributaria } = await import('@/hooks/useReformaTributaria');
 const { useCertificadosDigitais } = await import('@/hooks/useCertificadosDigitais');
 const { useNfeRecebidas } = await import('@/hooks/useNfeRecebidas');
+const aprovacoes = await import('@/hooks/useAprovacoes');
 
 function wrapper({ children }: { children: ReactNode }) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
@@ -133,6 +134,11 @@ const hooksPorParametro: [string, (escopo: string | string[] | undefined) => unk
   ['useAuditoriaCompliance', (e) => useAuditoriaCompliance(e)],
   ['useReformaTributaria', (e) => useReformaTributaria(e)],
   ['useCertificadosDigitais', (e) => useCertificadosDigitais(e)],
+  [
+    'useConfiguracaoAprovacaoEditavel',
+    (e) => aprovacoes.useConfiguracaoAprovacaoEditavel(e as string | undefined),
+  ],
+  ['useFluxosNiveis', (e) => aprovacoes.useFluxosNiveis(e as string | undefined)],
 ];
 
 /** Hooks multiempresa: aceitam a lista explícita da visão "Todas". */
