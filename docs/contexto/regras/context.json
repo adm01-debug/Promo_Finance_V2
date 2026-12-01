@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "def3456eda098e3074686286377ae81d7e4062f3",
+  "sha": "5c02b7a742803f5d228b5e7e4d2c4a56ea04b826",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-01 06:08 UTC",
+  "generated_at": "2026-12-01 06:28 UTC",
   "files_total": 4330,
   "code_files": 3853,
-  "code_lines": 553188
+  "code_lines": 553191
  },
  "version": "1.3.2",
- "facts_hash": "f9dd436b5171cd3a",
+ "facts_hash": "310340010a835cdf",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -72934,7 +72934,7 @@
   {
    "module": "supabase/functions",
    "files": 317,
-   "lines": 65210,
+   "lines": 65213,
    "tables": [
     "acoes_recomendadas",
     "alertas",
@@ -251314,7 +251314,7 @@
   },
   "supabase/functions/health/index.ts": {
    "path": "supabase/functions/health/index.ts",
-   "lines": 139,
+   "lines": 142,
    "tables": [
     {
      "table": "asaas_config",
@@ -261499,10 +261499,19 @@
   }
  },
  "git": {
-  "sha": "def3456eda098e3074686286377ae81d7e4062f3",
+  "sha": "5c02b7a742803f5d228b5e7e4d2c4a56ea04b826",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "5c02b7a",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "fix: health não declara 'outage' quando só ASAAS/Bling estão degradados (#652)",
+    "files": [
+     "supabase/functions/health/index.ts"
+    ]
+   },
    {
     "sha": "def3456",
     "date": "2026-12-01",
@@ -261928,18 +261937,6 @@
      "src/lib/__tests__/edge-function-error.fields.test.tsx",
      "src/lib/edge-function-error.ts"
     ]
-   },
-   {
-    "sha": "9d15919",
-    "date": "2026-12-01",
-    "author": "Claude",
-    "subject": "feat: semântica de status de erro documentada e catraca contra 400 (E-158)",
-    "files": [
-     "docs/api/ERROS.md",
-     "supabase/functions/_shared/contract-coverage_test.ts",
-     "supabase/functions/contabilizar-evento/index.test.ts",
-     "supabase/functions/whatsapp-ia-proativo/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -261949,10 +261946,6 @@
    ],
    [
     "supabase/functions/n8n-callback/index.ts",
-    5
-   ],
-   [
-    "supabase/functions/_shared/contract-coverage_test.ts",
     5
    ],
    [
@@ -261972,7 +261965,7 @@
     4
    ],
    [
-    "docs/api/ERROS.md",
+    "supabase/functions/_shared/contract-coverage_test.ts",
     4
    ],
    [
@@ -261981,6 +261974,10 @@
    ],
    [
     "deno.json",
+    3
+   ],
+   [
+    "docs/api/ERROS.md",
     3
    ],
    [

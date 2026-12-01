@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "def3456eda098e3074686286377ae81d7e4062f3",
+  "commit": "5c02b7a742803f5d228b5e7e4d2c4a56ea04b826",
   "branch": "main",
-  "data_commit": "2026-12-01T03:07:42-03:00",
+  "data_commit": "2026-12-01T03:27:53-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "5c02b7a",
+    "data": "2026-12-01",
+    "assunto": "fix: health não declara 'outage' quando só ASAAS/Bling estão degradados (#652)"
+   },
    {
     "sha": "def3456",
     "data": "2026-12-01",
@@ -126,11 +131,6 @@
     "sha": "700d935",
     "data": "2026-12-01",
     "assunto": "feat: Zod em scim-server, sso-callback, sso-logout e upload-anexo; gate zod-coverage em 0 (E-167)"
-   },
-   {
-    "sha": "5e2a63c",
-    "data": "2026-12-01",
-    "assunto": "feat: harness de teste de contrato das Edge Functions (E-161)"
    }
   ],
   "arquivos_mudados_7d": 771,
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 4291,
   "arquivos_codigo": 2670,
-  "linhas_codigo": 477694,
+  "linhas_codigo": 477697,
   "rotas": 131,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -692,7 +692,7 @@
   },
   "supabase/functions": {
    "arquivos": 317,
-   "linhas": 64893
+   "linhas": 64896
   },
   "supabase/tests": {
    "arquivos": 2,

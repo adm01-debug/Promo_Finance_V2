@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: health não declara 'outage' quando só ASAAS/Bling estão degradados (#652)",
    "fix: env.manifest reconhece deps.env() e registra as 2 vars novas dos webhooks",
    "chore: formata webhook-pipeline.ts com o Prettier do lock (3.8.0)",
    "fix(deps): react-router 7.18.7 e cross-spawn 7.1.2 contra alertas de segurança novos",
-   "fix: 405 dos webhooks Bitrix24/WhatsApp sem Content-Type duplicado",
-   "fix: integração P1 Edge — snapshot do grafo de arquitetura conta o import novo do E-159"
+   "fix: 405 dos webhooks Bitrix24/WhatsApp sem Content-Type duplicado"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
