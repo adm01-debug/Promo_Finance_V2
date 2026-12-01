@@ -1,18 +1,40 @@
 # E-021 — Diagnóstico das datas gravadas com deslocamento de fuso (2026-12-01)
 
-**Status:** consulta pronta, **não executada**. Nenhum dado foi lido nem alterado em produção.
-Qualquer `UPDATE` de correção é decisão do dono (AGENTS.md, regra 6.6).
+**Status:** executado em 01/12/2026 no banco oficial `bwwbeyolnnzppeuhgkcd` (MCP
+`SUPABASE - PROMO FINANCE V2 - MCP`, `supabase_db_query`, só `SELECT`). **Nenhuma linha afetada
+pelo bug de fuso em nenhum dos 5 caminhos** — não há o que corrigir no banco hoje. Nada foi
+alterado. Qualquer `UPDATE` futuro é decisão do dono (AGENTS.md, regra 6.6).
+
+## Resultado (01/12/2026)
+
+| Caminho                                           | Linhas na tabela                               | Afetadas pelo bug | Observação                                                                                                                                                                                 |
+| ------------------------------------------------- | ---------------------------------------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1/1b. Parcelas de acordo                          | `acordos_parcelamento` 0, `parcelas_acordo` 0  | **0**             | Bloco 1 rodado: 0 linhas por classe; amostra 1b vazia (nenhuma parcela a listar).                                                                                                          |
+| 2. Quitação de acordo com "amanhã"                | `contas_receber` com `acordo_rateio`: 0        | **0**             | Bloco 2 rodado: 0 linhas.                                                                                                                                                                  |
+| 3. Oportunidade de elisão com "amanhã"            | `oportunidades_elisao`: 4                      | **0**             | As 4 (empresa `610db558…`) têm `data_identificacao` 25/08/2026 e `created_at` 29/07/2026 14:17 UTC: carga única (mesmo timestamp), não gravação pela tela; diferença de 27 dias, não de 1. |
+| 4. Retenção com vencimento = fato − 1 dia         | `retencoes_fonte`: 14                          | **0**             | 8 com vencimento = fato gerador + 5 ou + 10 dias (`outra_regra`), 6 sem `data_vencimento`/`tipo_retencao` (criadas em 28/07 às 19:09 e 19:16 UTC, em lote de 3). Nenhuma com fato − 1.     |
+| 5. Operação de 01/01 com alíquota do ano anterior | `operacoes_tributaveis`: 8 (06/2026 a 08/2026) | **0**             | Nenhuma operação com `data_operacao` em 01/01. Todas as 8 gravaram CBS 0,009 / IBS 0,001 (alíquotas de 2026).                                                                              |
+
+Amostra de 50 linhas: não há linha fora da classe correta em nenhum caminho, então a amostra é
+vazia. As linhas lidas dos caminhos 3, 4 e 5 estão resumidas na tabela acima.
+
+Como reexecutar: os blocos abaixo são somente leitura e rodam pelo MCP (`supabase_db_query`).
+Até o E-022 chegar a produção, os caminhos 4 (toda retenção criada pela tela) e 5 (operação
+lançada em 01/01) continuam gravando com o bug: reexecutar os blocos 4 e 5 depois do deploy.
 
 ## Por que existe
 
-Até o E-017 (commit `51c04e22`, 28/11/2026) e o E-023 (commit `851e9cb9`, 01/12/2026), o front
+Até o E-017 (commit `51c04e22`, 28/11/2026), o E-023 (commit `851e9cb9`, 01/12/2026) e o E-022
+(commit `229ce9e1`, 01/12/2026), o front
 gravava datas a partir de `Date` em UTC enquanto o usuário está em BRT (UTC−3):
 
-| Origem do erro                                            | Código antigo                                      | Efeito no banco                                                                                                                                               |
-| --------------------------------------------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Parcelas de acordo (`useAcordosParcelamento.ts`, criação) | `new Date(data_primeiro_vencimento)` + `addMonths` | `'2026-03-01'` vira 28/02 21h local → **toda a série** parte do dia anterior: 28/02, 28/03, 28/04… (não é só −1 dia: ao cruzar fim de mês a diferença cresce) |
-| Quitação de acordo (`useAcordosParcelamento.ts`, quitar)  | `new Date().toISOString().slice(0, 10)`            | quitação feita entre 21h e 24h BRT gravou `data_recebimento` = **amanhã**                                                                                     |
-| Oportunidade de elisão (`useOportunidadesElisao.ts`)      | idem                                               | `data_identificacao` = amanhã quando criada depois das 21h                                                                                                    |
+| Origem do erro                                              | Código antigo                                       | Efeito no banco                                                                                                                                                                              |
+| ----------------------------------------------------------- | --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Parcelas de acordo (`useAcordosParcelamento.ts`, criação)   | `new Date(data_primeiro_vencimento)` + `addMonths`  | `'2026-03-01'` vira 28/02 21h local → **toda a série** parte do dia anterior: 28/02, 28/03, 28/04… (não é só −1 dia: ao cruzar fim de mês a diferença cresce)                                |
+| Quitação de acordo (`useAcordosParcelamento.ts`, quitar)    | `new Date().toISOString().slice(0, 10)`             | quitação feita entre 21h e 24h BRT gravou `data_recebimento` = **amanhã**                                                                                                                    |
+| Oportunidade de elisão (`useOportunidadesElisao.ts`)        | idem                                                | `data_identificacao` = amanhã quando criada depois das 21h                                                                                                                                   |
+| Retenções na Fonte (`RetencoesFonte.tsx`, criar)            | `format(new Date(data_fato_gerador), 'yyyy-MM-dd')` | `'2026-07-18'` vira 17/07 21h local → `data_vencimento` = **fato gerador − 1 dia** (corrigido no E-022, commit `229ce9e1`)                                                                   |
+| Operações tributáveis (`useOperacoesTributaveis.ts`, criar) | `new Date(data_operacao).getFullYear()`             | operação de **01/01** vira 31/12 21h do ano anterior → `obterAliquotasAno` usa as alíquotas CBS/IBS/residuais **do ano anterior**, gravadas na linha (corrigido no E-022, commit `229ce9e1`) |
 
 Corrigir só o código deixa acordos antigos com vencimentos um dia (ou mais) antes do combinado
 com o cliente, misturados com os novos, já corretos.
@@ -33,14 +55,21 @@ com o cliente, misturados com os novos, já corretos.
    caso some do resultado (falso negativo, nunca falso positivo do tipo "amanhã").
 3. **Oportunidades de elisão com identificação de amanhã.** `data_identificacao` = data local
    do `created_at` + 1.
+4. **Retenções com vencimento no dia anterior ao fato gerador.** `data_vencimento` =
+   `data_fato_gerador` − 1 (o código antigo gravava o próprio fato gerador, deslocado).
+5. **Operações tributáveis de 01/01 com alíquota do ano anterior.** Para cada operação em 01/01
+   (não isenta, não exportação), compara CBS/IBS gravadas com as mais frequentes nas outras
+   operações do mesmo ano e mesmo regime especial. Diferente = suspeita (o ano anterior a 2026
+   não está no cronograma e cai nas alíquotas "pós-2033", 0,088/0,172 — fácil de ver).
 
 Fora do alcance: acordos sem `data_primeiro_vencimento` (anteriores à coluna, migração
 `20260519121027`) — sem a data de origem não há como saber a série esperada.
 
 ## Consulta (somente leitura)
 
-Rodar no SQL Editor do projeto `bwwbeyolnnzppeuhgkcd` com papel que enxergue todas as
-empresas. A transação é `READ ONLY`: qualquer escrita acidental falha.
+Executada pelo MCP `supabase_db_query` (service_role, enxerga todas as empresas), um bloco por
+chamada, só `SELECT`. O `BEGIN TRANSACTION READ ONLY`/`ROLLBACK` fica no texto para quem rodar o
+arquivo inteiro de uma vez: qualquer escrita acidental falha.
 
 ```sql
 BEGIN TRANSACTION READ ONLY;
@@ -121,6 +150,36 @@ WHERE o.data_identificacao::date = (o.created_at AT TIME ZONE 'America/Sao_Paulo
 ORDER BY o.created_at DESC
 LIMIT 200;
 
+-- 4) Retenções na fonte com vencimento = fato gerador - 1 dia
+SELECT r.empresa_id, r.id AS retencao_id, r.tipo_retencao, r.status,
+       r.data_fato_gerador, r.data_vencimento, r.created_at
+FROM public.retencoes_fonte r
+WHERE r.data_vencimento IS NOT NULL
+  AND r.data_vencimento::date = r.data_fato_gerador::date - 1
+ORDER BY r.created_at DESC
+LIMIT 200;
+
+-- 5) Operações tributáveis de 01/01 com alíquota diferente da do ano
+SELECT o.empresa_id, o.id AS operacao_id, o.data_operacao, o.tipo_operacao, o.regime_especial,
+       o.cbs_aliquota, o.ibs_aliquota, ref.cbs_do_ano, ref.ibs_do_ano,
+       CASE WHEN ref.cbs_do_ano IS NULL THEN 'sem_referencia_no_ano'
+            WHEN o.cbs_aliquota IS NOT DISTINCT FROM ref.cbs_do_ano
+             AND o.ibs_aliquota IS NOT DISTINCT FROM ref.ibs_do_ano THEN 'aliquota_do_ano'
+            ELSE 'aliquota_diferente_suspeita_ano_anterior' END AS classe
+FROM public.operacoes_tributaveis o
+LEFT JOIN LATERAL (
+  SELECT mode() WITHIN GROUP (ORDER BY x.cbs_aliquota) AS cbs_do_ano,
+         mode() WITHIN GROUP (ORDER BY x.ibs_aliquota) AS ibs_do_ano
+  FROM public.operacoes_tributaveis x
+  WHERE extract(year FROM x.data_operacao) = extract(year FROM o.data_operacao)
+    AND to_char(x.data_operacao, 'MM-DD') <> '01-01'
+    AND x.isento IS NOT TRUE AND x.tipo_operacao <> 'exportacao'
+    AND x.regime_especial IS NOT DISTINCT FROM o.regime_especial
+) ref ON true
+WHERE to_char(o.data_operacao, 'MM-DD') = '01-01'
+  AND o.isento IS NOT TRUE AND o.tipo_operacao <> 'exportacao'
+ORDER BY o.data_operacao DESC;
+
 ROLLBACK;
 ```
 
@@ -141,12 +200,14 @@ Esboço, **não executar sem aprovação**: para cada parcela `deslocada_bug_fus
 migração datada com backup prévio (`CREATE TABLE ... AS SELECT` das linhas afetadas) e conferência
 de boletos já emitidos com a data antiga.
 
-## Premissas não verificadas
+## Premissas e limites
 
-- A consulta **não foi executada** em nenhum banco (nem local: não havia Postgres utilizável
-  nesta sessão). Sintaxe revisada à mão; rodar primeiro o bloco 1 e conferir a amostra 1b.
-
-- Tipos de coluna lidos das migrações e de `src/integrations/supabase/types.ts`
-  (`parcelas_acordo.data_vencimento DATE`, `contas_receber.data_recebimento DATE`), não do banco.
-- Que nenhum outro caminho (função SQL, Edge Function) grava `parcelas_acordo`: `rg` em
-  `supabase/functions` não acha insert; migrações só tratam RLS/colunas.
+- Executado em 01/12/2026; os números da tabela "Resultado" valem para essa data.
+- O MCP roda como service_role: as contagens não sofrem filtro de RLS.
+- Caminhos cobertos: os 3 do E-017/E-023 e os 2 corrigidos no E-022 que **gravam** dado
+  (retenções e operações tributáveis). As demais trocas do E-022 (BI, aging, simuladores,
+  conciliação, scoring, relatórios) só leem e calculam na tela; não deixaram dado errado no banco.
+- O caminho 5 usa como referência as alíquotas mais frequentes no mesmo ano: se todas as
+  operações de um ano forem de 01/01, o resultado é `sem_referencia_no_ano` e exige olhar à mão.
+- `parcelas_acordo` não é gravada por função SQL nem Edge Function (`rg` em `supabase/functions`
+  não acha insert; migrações só tratam RLS/colunas).
