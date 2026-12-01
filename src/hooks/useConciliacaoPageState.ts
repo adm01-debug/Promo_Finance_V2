@@ -5,6 +5,8 @@ import {
   type ConciliacaoFilterState,
 } from '@/components/conciliacao/conciliacaoFiltersState';
 import { carregarTransacoesBanco } from '@/lib/conciliacao-page-helpers';
+import { useEmpresaScope } from '@/contexts/useEmpresaScope';
+import { useContasBancarias, useContasPagar, useContasReceber } from '@/hooks/useFinancialData';
 import type { TransacaoExtrato } from './conciliacaoPage.types';
 
 const FILTERS_STORAGE_KEY = 'conciliacao_filters';
@@ -73,11 +75,9 @@ type TransacoesUpdater = TransacaoExtrato[] | ((prev: TransacaoExtrato[]) => Tra
  * real e erro, e cada conta bancária tem seu próprio cache — trocar de conta
  * não herda dados da conta anterior.
  */
-export function useTransacoesBancariasSelecionadas(
-  selectedBanco: string,
-  empresaId: string | null | undefined
-) {
+export function useTransacoesBancariasSelecionadas(selectedBanco: string) {
   const queryClient = useQueryClient();
+  const { currentEmpresaId: empresaId } = useEmpresaScope();
   // Empresa na chave e na consulta (E-052): conta de outra empresa não lista.
   const queryKey = ['conciliacao', 'transacoes-banco', empresaId ?? null, selectedBanco] as const;
 
@@ -119,5 +119,25 @@ export function useTransacoesBancariasSelecionadas(
     isError: query.isError,
     error: query.error,
     refetch: query.refetch,
+  };
+}
+
+/**
+ * Dados da empresa ativa usados pela conciliação (E-052): contas bancárias e
+ * os lançamentos candidatos a casamento vinham de todas as empresas — um
+ * extrato de A podia ser conciliado contra título de B. Sem empresa ativa,
+ * nenhuma dessas listas é buscada.
+ */
+export function useDadosConciliacaoDaEmpresa() {
+  const { currentEmpresaId } = useEmpresaScope();
+  const escopo = [currentEmpresaId ?? undefined, { enabled: !!currentEmpresaId }] as const;
+  const { data: contasBancarias } = useContasBancarias(...escopo);
+  const { data: pagar } = useContasPagar(...escopo);
+  const { data: receber } = useContasReceber(...escopo);
+  return {
+    currentEmpresaId,
+    contasBancarias,
+    contasPagar: pagar?.rows ?? [],
+    contasReceber: receber?.rows ?? [],
   };
 }

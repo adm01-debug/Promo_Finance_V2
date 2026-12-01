@@ -1,8 +1,6 @@
 import { useState, useCallback, useMemo, useEffect } from 'react';
 import { useDebounce } from '@/hooks/useOptimizedQueries';
-import { useContasBancarias, useContasPagar, useContasReceber } from '@/hooks/useFinancialData';
 import { useGlobalFinancialFilter } from '@/hooks/useGlobalFinancialFilter';
-import { useEmpresaScope } from '@/contexts/useEmpresaScope';
 import { useConciliacao } from '@/hooks/useConciliacao';
 import { supabase } from '@/integrations/supabase/client';
 import { ExtratoOFX, TransacaoOFX } from '@/lib/ofx-parser';
@@ -21,6 +19,7 @@ import {
 import type { TransacaoExtrato } from './conciliacaoPage.types';
 import {
   useContaBancariaSelecionada,
+  useDadosConciliacaoDaEmpresa,
   useFiltrosConciliacaoPersistidos,
   useTransacoesBancariasSelecionadas,
 } from './useConciliacaoPageState';
@@ -28,12 +27,6 @@ import { useConciliacaoIgnorarActions } from './useConciliacaoIgnorarActions';
 
 export function useConciliacaoPage() {
   const { currentBankAccountId } = useGlobalFinancialFilter();
-  // Escopo de empresa (E-052): contas bancárias e os lançamentos candidatos a
-  // casamento vinham de todas as empresas — um extrato de A podia ser
-  // conciliado contra título de B. Sem empresa ativa, nada é buscado.
-  const { currentEmpresaId } = useEmpresaScope();
-  const empresaId = currentEmpresaId ?? undefined;
-  const comEmpresa = { enabled: !!currentEmpresaId };
   const [mainTab, setMainTab] = useState('conciliacao');
   const [statusTab, setStatusTab] = useState('pendentes');
   const [selectedBanco, setSelectedBanco] = useContaBancariaSelecionada(currentBankAccountId);
@@ -50,10 +43,7 @@ export function useConciliacaoPage() {
   const [selectedTransacaoSplit, setSelectedTransacaoSplit] = useState<TransacaoExtrato | null>(
     null
   );
-  const { transacoes, setTransacoes, ...query } = useTransacoesBancariasSelecionadas(
-    selectedBanco,
-    currentEmpresaId
-  );
+  const { transacoes, setTransacoes, ...query } = useTransacoesBancariasSelecionadas(selectedBanco);
   const [extratoImportado, setExtratoImportado] = useState<ExtratoOFX | null>(null);
   const [transacoesImportadas, setTransacoesImportadas] = useState<TransacaoOFX[]>([]);
   const [filters, setFilters] = useFiltrosConciliacaoPersistidos();
@@ -62,11 +52,9 @@ export function useConciliacaoPage() {
   const [importReport, setImportReport] = useState<ImportReport | null>(null);
   const [isProcessingImport, setIsProcessingImport] = useState(false);
 
-  const { data: contasBancarias } = useContasBancarias(empresaId, comEmpresa);
-  const { data: contasPagarAgregado } = useContasPagar(empresaId, comEmpresa);
-  const contasPagar = contasPagarAgregado?.rows ?? [];
-  const { data: contasReceberAgregado } = useContasReceber(empresaId, comEmpresa);
-  const contasReceber = contasReceberAgregado?.rows ?? [];
+  // Só a empresa ativa (E-052) — ver useDadosConciliacaoDaEmpresa.
+  const { currentEmpresaId, contasBancarias, contasPagar, contasReceber } =
+    useDadosConciliacaoDaEmpresa();
   const { confirmarConciliacao, salvarExtratoBanco, desfazerConciliacao } = useConciliacao();
 
   const lancamentosSistema = useMemo(
@@ -240,6 +228,7 @@ export function useConciliacaoPage() {
     },
     [
       selectedBanco,
+      currentEmpresaId,
       lancamentosSistema,
       salvarExtratoBanco,
       confirmarConciliacao,
