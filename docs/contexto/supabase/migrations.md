@@ -1112,3 +1112,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261130140000 | [liga_cleanup_log_tables_no_gate_35](migrations/20261130140000_liga_cleanup_log_tables_no_gate_35.sql) | 1 |
 | 20261130150000 | [fecha_autoaprovacao_solicitacoes_aprovacao](migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql) | 1 |
 | 20261130160000 | [segregacao_aprovacao_pedidos_compra](migrations/20261130160000_segregacao_aprovacao_pedidos_compra.sql) | 1 |
+| 20261201090000 | [fk_transacoes_bancarias_conta](migrations/20261201090000_fk_transacoes_bancarias_conta.sql) | 0 |

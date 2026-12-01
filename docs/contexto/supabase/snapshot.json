@@ -67332,6 +67332,25 @@
       },
       {
         "columns": [
+          "conta_bancaria_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (conta_bancaria_id) REFERENCES contas_bancarias(id)",
+        "name": "transacoes_bancarias_conta_bancaria_id_fkey",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "contas_bancarias",
+        "schema": "public",
+        "table": "transacoes_bancarias",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
           "id"
         ],
         "deferrable": false,
@@ -102243,6 +102262,11 @@
         "statements": 1,
         "statements_sha": "b7a321847b57ef25",
         "version": "20261130160000"
+      },
+      {
+        "name": "fk_transacoes_bancarias_conta",
+        "statements": null,
+        "version": "20261201090000"
       }
     ],
     "policies": [

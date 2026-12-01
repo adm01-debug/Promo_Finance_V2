@@ -242,6 +242,7 @@
 | public.sso_user_groups | provider_id | public.sso_providers | id | CASCADE | NO ACTION |
 | public.tax_audit_trail | empresa_id | public.empresas | id | CASCADE | NO ACTION |
 | public.transacoes_bancarias | confirmado_por | auth.users | id | NO ACTION | NO ACTION |
+| public.transacoes_bancarias | conta_bancaria_id | public.contas_bancarias | id | NO ACTION | NO ACTION |
 | public.transacoes_bancarias | regra_id | public.regras_conciliacao | id | NO ACTION | NO ACTION |
 | public.transferencias | conta_destino_id | public.contas_bancarias | id | NO ACTION | NO ACTION |
 | public.transferencias | conta_origem_id | public.contas_bancarias | id | NO ACTION | NO ACTION |

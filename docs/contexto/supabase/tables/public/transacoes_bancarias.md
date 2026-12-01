@@ -49,6 +49,7 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | transacoes_bancarias_confirmado_por_fkey | FOREIGN KEY | `FOREIGN KEY (confirmado_por) REFERENCES auth.users(id)` | NO ACTION | NO ACTION | sim |
+| transacoes_bancarias_conta_bancaria_id_fkey | FOREIGN KEY | `FOREIGN KEY (conta_bancaria_id) REFERENCES contas_bancarias(id)` | NO ACTION | NO ACTION | sim |
 | transacoes_bancarias_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | transacoes_bancarias_regra_id_fkey | FOREIGN KEY | `FOREIGN KEY (regra_id) REFERENCES regras_conciliacao(id)` | NO ACTION | NO ACTION | sim |
 

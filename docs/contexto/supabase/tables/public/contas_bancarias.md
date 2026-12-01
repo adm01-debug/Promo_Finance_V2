@@ -61,6 +61,7 @@
 | public.movimentacoes | movimentacoes_conta_bancaria_id_fkey | conta_bancaria_id | NO ACTION |
 | public.regras_roteamento_financeiro | regras_roteamento_financeiro_conta_bancaria_id_fkey | conta_bancaria_id | NO ACTION |
 | public.sessoes_conciliacao | sessoes_conciliacao_conta_bancaria_id_fkey | conta_bancaria_id | NO ACTION |
+| public.transacoes_bancarias | transacoes_bancarias_conta_bancaria_id_fkey | conta_bancaria_id | NO ACTION |
 | public.transferencias | transferencias_conta_destino_id_fkey | conta_destino_id | NO ACTION |
 | public.transferencias | transferencias_conta_origem_id_fkey | conta_origem_id | NO ACTION |
 
