@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f20fa26003` · branch `main` · 2026-12-01 03:04 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `cc196ae52e` · branch `main` · 2026-12-01 03:18 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4523,7 +4523,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `LIMITE_SIMPLES` | `4800000` | `supabase/functions/_shared/tributario-logic.ts` |
 | `LIMITE_PRESUMIDO` | `78000000` | `supabase/functions/_shared/tributario-logic.ts` |
 | `TERCEIROS_PADRAO` | `0.058` | `supabase/functions/_shared/tributario-logic.ts` |
-| `MENSAGEM_VALIDACAO` | `'Contract Violation'` | `supabase/functions/_shared/validation.ts` |
 | `CONTRACT_VERSION_HEADER` | `'x-contract-version'` | `supabase/functions/_shared/versioned-contract.ts` |
 | `JANELA_TIMESTAMP_MS` | `5` | `supabase/functions/_shared/webhook-auth.ts` |
 | `NONCE_HEADER` | `'x-webhook-nonce'` | `supabase/functions/_shared/webhook-auth.ts` |
@@ -4567,7 +4566,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `ANO_INICIO_APROPRIACAO` | `2027` | `supabase/functions/reprocessar-creditos-ibscbs/index.ts` |
 | `LOTE_PADRAO` | `200` | `supabase/functions/reprocessar-creditos-ibscbs/index.ts` |
 | `ENTERPRISE_URN` | `'urn:ietf:params:scim:schemas:extension:enterprise:2.0:user'` | `supabase/functions/scim-server/index.ts` |
-| … +50 linhas — lista completa em `context.json` | | |
+| `USER_URN` | `'urn:ietf:params:scim:schemas:core:2.0:user'` | `supabase/functions/scim-server/index.ts` |
+| … +49 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 

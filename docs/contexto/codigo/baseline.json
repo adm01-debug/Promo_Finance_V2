@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f20fa260033f029a141462ae5ad7f2caa2d5bded",
+  "commit": "cc196ae52e245f00c13e88142c823f234dffef1c",
   "branch": "main",
-  "data_commit": "2026-11-30T23:58:03-03:00",
+  "data_commit": "2026-12-01T00:17:22-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "cc196ae",
+    "data": "2026-12-01",
+    "assunto": "fix: validatePayload devolve o 422 pronto e fim da string mágica (E-155)"
+   },
+   {
+    "sha": "ea4e138",
+    "data": "2026-12-01",
+    "assunto": "fix: 422 do contrato versionado sai com CORS (E-153)"
+   },
    {
     "sha": "f20fa26",
     "data": "2026-11-30",
@@ -121,19 +131,9 @@
     "sha": "74da005",
     "data": "2026-11-30",
     "assunto": "fix: E-018 soma valor_recebido da quitação do acordo em centavos"
-   },
-   {
-    "sha": "a9db65e",
-    "data": "2026-11-30",
-    "assunto": "fix: E-002 aprovação pela IA recusa solicitação fora do escopo de empresas"
-   },
-   {
-    "sha": "1229bcf",
-    "data": "2026-11-30",
-    "assunto": "fix: E-001 sanitiza popup de impressão do exportToPDF sem document.write"
    }
   ],
-  "arquivos_mudados_7d": 626,
+  "arquivos_mudados_7d": 639,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 107
+    "mudancas": 112
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 251
+    "commits": 249
    },
    {
     "autor": "Claude",
-    "commits": 35
+    "commits": 37
    },
    {
     "autor": "dependabot[bot]",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 4195,
   "arquivos_codigo": 2627,
-  "linhas_codigo": 472899,
+  "linhas_codigo": 472973,
   "rotas": 131,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -692,7 +692,7 @@
   },
   "supabase/functions": {
    "arquivos": 276,
-   "linhas": 60452
+   "linhas": 60526
   },
   "supabase/tests": {
    "arquivos": 2,

@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: validatePayload devolve o 422 pronto e fim da string mágica (E-155)",
+   "fix: 422 do contrato versionado sai com CORS (E-153)",
    "chore: matriz de papéis avisa que o E2E RBAC das 9 rotas não roda no CI (E-030)",
    "chore: matriz de papéis lista as 29 rotas com requiredRoles e ganha teste de contrato (E-030)",
-   "fix: E2E do 404 cobre Voltar em entrada direta e usa seletor por papel (N-005, N-161)",
-   "fix: N-123 guarda de não salvos em todo caminho que troca a empresa dos dados",
-   "fix: N-052 contraste alto no tema claro ganha paleta própria (superfícies brancas)"
+   "fix: E2E do 404 cobre Voltar em entrada direta e usa seletor por papel (N-005, N-161)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

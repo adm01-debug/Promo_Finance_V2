@@ -11128,6 +11128,7 @@
   ],
   "supabase/functions/_shared/versioned-contract.ts": [
    "supabase/functions/_shared/contract-response.ts",
+   "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/zod.ts"
   ],
   "supabase/functions/aceitar-convite/index.ts": [

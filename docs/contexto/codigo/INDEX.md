@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f20fa260033f029a141462ae5ad7f2caa2d5bded` (2026-11-30T23:58:03-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `cc196ae52e245f00c13e88142c823f234dffef1c` (2026-12-01T00:17:22-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 4195 |
 | arquivos_codigo | 2627 |
-| linhas_codigo | 472899 |
+| linhas_codigo | 472973 |
 | rotas | 131 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -652,6 +652,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-01 `cc196ae` fix: validatePayload devolve o 422 pronto e fim da string mágica (E-155)
+- 2026-12-01 `ea4e138` fix: 422 do contrato versionado sai com CORS (E-153)
 - 2026-11-30 `f20fa26` chore: matriz de papéis avisa que o E2E RBAC das 9 rotas não roda no CI (E-030)
 - 2026-11-30 `7ea2cc5` chore: matriz de papéis lista as 29 rotas com requiredRoles e ganha teste de contrato (E-030)
 - 2026-11-30 `3613820` fix: E2E do 404 cobre Voltar em entrada direta e usa seletor por papel (N-005, N-161)
@@ -665,8 +667,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-30 `2f383fc` fix: N-052 tokens de navegação e foco no modo alto contraste + teste
 - 2026-11-30 `655d8b3` fix: modo alto contraste ainda não aplicava em produção (prefers-contrast: high)
 - 2026-11-30 `0b2f441` fix: N-051 barra à esquerda no item ativo da sidebar + teste
-- 2026-11-30 `dc3a542` feat: E-066 Suspense com esqueleto dentro do layout de rota
-- 2026-11-30 `f0e2c23` fix: aba de alertas tributários não mostra "em dia" sem empresa (E-051)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

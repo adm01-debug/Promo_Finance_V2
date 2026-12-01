@@ -4458,9 +4458,9 @@
   {
    "arquivo": "supabase/functions/_shared/contract-coverage_test.ts",
    "tipo": "contrato",
-   "linhas": 264,
+   "linhas": 281,
    "testa": [],
-   "casos": 8
+   "casos": 9
   },
   {
    "arquivo": "supabase/functions/_shared/contract-response_test.ts",
@@ -4622,21 +4622,22 @@
   {
    "arquivo": "supabase/functions/_shared/validation_test.ts",
    "tipo": "unit",
-   "linhas": 65,
+   "linhas": 91,
    "testa": [
-    "supabase/functions/_shared/validation.ts"
+    "supabase/functions/_shared/validation.ts",
+    "supabase/functions/_shared/zod.ts"
    ],
-   "casos": 4
+   "casos": 6
   },
   {
    "arquivo": "supabase/functions/_shared/versioned-contract_test.ts",
    "tipo": "contrato",
-   "linhas": 60,
+   "linhas": 95,
    "testa": [
     "supabase/functions/_shared/versioned-contract.ts",
     "supabase/functions/_shared/zod.ts"
    ],
-   "casos": 4
+   "casos": 6
   },
   {
    "arquivo": "supabase/functions/_shared/webhook-auth_test.ts",
@@ -5672,7 +5673,7 @@
   "supabase/functions/_shared/validation.ts": 4,
   "supabase/functions/_shared/versioned-contract.ts": 1,
   "supabase/functions/_shared/webhook-auth.ts": 1,
-  "supabase/functions/_shared/zod.ts": 4,
+  "supabase/functions/_shared/zod.ts": 5,
   "supabase/functions/analise-fluxo-ia/index.ts": 1,
   "supabase/functions/analyze-document/index.ts": 1,
   "supabase/functions/api-keys-manage/index.ts": 1,
