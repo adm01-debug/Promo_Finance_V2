@@ -55,6 +55,10 @@ export function useContasPagarLogic() {
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [deletingConta, setDeletingConta] = useState<ContaPagarType | null>(null);
 
+  // Empresa já conhecida: o EmpresaScopeProvider de cada rota redispara
+  // 'sync-financial-filters' com a mesma empresa ao montar (reload, link, Voltar)
+  // e isso não pode apagar o ?page= da URL. Só troca real volta à página 1.
+  const ultimaEmpresaRef = useRef(currentEmpresaId);
   useEffect(() => {
     const handleSync = (e: Event) => {
       const detail = (e as CustomEvent).detail;
@@ -63,7 +67,9 @@ export function useContasPagarLogic() {
       const { empresaId } = detail;
       if (empresaId && empresaId !== 'all') {
         setAdvancedFilters((prev) => ({ ...prev, empresaId }));
-        setCurrentPage(1);
+        const anterior = ultimaEmpresaRef.current;
+        ultimaEmpresaRef.current = empresaId;
+        if (anterior && anterior !== empresaId) setCurrentPage(1);
       }
     };
     window.addEventListener('sync-financial-filters', handleSync);

@@ -1,5 +1,5 @@
 import { parseDateOnly, todayISOLocal } from '@/lib/formatters';
-import { useState, useMemo, useCallback, useEffect } from 'react';
+import { useState, useMemo, useCallback, useEffect, useRef } from 'react';
 import { toast } from 'sonner';
 import { toastDeleteWithUndo } from '@/lib/toast-with-undo';
 import {
@@ -53,6 +53,10 @@ export function useContasReceberLogic() {
   const [baixaDialogOpen, setBaixaDialogOpen] = useState(false);
   const [webhookDialogOpen, setWebhookDialogOpen] = useState(false);
 
+  // Empresa já conhecida: o EmpresaScopeProvider de cada rota redispara
+  // 'sync-financial-filters' com a mesma empresa ao montar (reload, link, Voltar)
+  // e isso não pode apagar o ?page= da URL. Só troca real volta à página 1.
+  const ultimaEmpresaRef = useRef(currentEmpresaId);
   // Sincroniza com filtros globais via eventos
   useEffect(() => {
     const handleSync = (e: Event) => {
@@ -62,7 +66,9 @@ export function useContasReceberLogic() {
       const { empresaId, bankAccountId } = detail;
       if (empresaId && empresaId !== 'all') {
         setEmpresaFilter(empresaId);
-        setCurrentPage(1);
+        const anterior = ultimaEmpresaRef.current;
+        ultimaEmpresaRef.current = empresaId;
+        if (anterior && anterior !== empresaId) setCurrentPage(1);
       }
       if (bankAccountId !== undefined) {
         setContaBancariaFilter(bankAccountId || 'all');
