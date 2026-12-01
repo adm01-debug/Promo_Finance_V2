@@ -1802,9 +1802,7 @@
     },
     "url": "https://bwwbeyolnnzppeuhgkcd.supabase.co"
   },
-  "carried": [
-    "api.network_restrictions"
-  ],
+  "carried": [],
   "db": {
     "columns": [
       {
@@ -71838,7 +71836,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 73,
+          "code_total_files": 75,
           "cron": [],
           "db": [
             "public.cancelar_nfe_estornar_xml_destacado",
@@ -71953,9 +71951,17 @@
             {
               "file": "supabase/migrations/20261122020001_corrige_rls_notas_fiscais_itens.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261201150000_clientes_insert_exige_empresa.sql",
+              "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261201151000_clientes_tenant_predicado_unico.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 16,
+          "code_total_files": 18,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -75077,7 +75083,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 45,
+          "code_total_files": 46,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -117205,11 +117211,6 @@
     ],
     "webhooks": []
   },
-  "errors": [
-    {
-      "error": "The read operation timed out",
-      "section": "api.network_restrictions"
-    }
-  ],
+  "errors": [],
   "format_version": 2
 }
