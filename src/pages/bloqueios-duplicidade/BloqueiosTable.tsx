@@ -176,7 +176,7 @@ export function BloqueiosTable({ bloqueios, isLoading, onOpenDetails }: Bloqueio
                           <Badge className="bg-streak/20 text-streak text-[9px] border-none font-mono">
                             {idempotencyKey.substring(0, 12)}...
                           </Badge>
-                          <span className="text-[8px] text-muted-foreground uppercase opacity-0 group-hover/key:opacity-100 transition-opacity">
+                          <span className="text-[8px] text-muted-foreground uppercase opacity-0 group-hover/key:opacity-100 group-focus-within/key:opacity-100 transition-opacity">
                             Copy Key
                           </span>
                         </div>

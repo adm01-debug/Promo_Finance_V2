@@ -134,7 +134,7 @@ export function RecentAndFavorites({ collapsed }: RecentAndFavoritesProps) {
                         aria-label="Remover dos favoritos"
                         variant="ghost"
                         size="icon"
-                        className="h-7 w-7 opacity-0 group-hover/item:opacity-100 transition-all hover:bg-destructive/10 hover:text-destructive rounded-lg"
+                        className="h-7 w-7 opacity-0 group-hover/item:opacity-100 focus-visible:opacity-100 transition-all hover:bg-destructive/10 hover:text-destructive rounded-lg"
                         onClick={() => toggleFavorite(item.path, item.label)}
                       >
                         <StarOff className="h-3.5 w-3.5" />
@@ -207,7 +207,7 @@ export function RecentAndFavorites({ collapsed }: RecentAndFavoritesProps) {
                         variant="ghost"
                         size="icon"
                         className={cn(
-                          'h-7 w-7 opacity-0 group-hover/item:opacity-100 transition-all rounded-lg',
+                          'h-7 w-7 opacity-0 group-hover/item:opacity-100 focus-visible:opacity-100 transition-all rounded-lg',
                           isFavorite(item.path) && 'opacity-100'
                         )}
                         onClick={() => toggleFavorite(item.path, item.label)}

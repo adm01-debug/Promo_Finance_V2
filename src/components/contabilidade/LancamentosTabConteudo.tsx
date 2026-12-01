@@ -296,7 +296,7 @@ export function LancamentosTabConteudo({
                                 aria-label="Ver detalhes das partidas"
                                 variant="ghost"
                                 size="icon"
-                                className="h-8 w-8 rounded-lg opacity-0 group-hover/row:opacity-100 transition-opacity"
+                                className="h-8 w-8 rounded-lg opacity-0 group-hover/row:opacity-100 focus-visible:opacity-100 transition-opacity"
                               >
                                 <Eye className="h-4 w-4 opacity-40 hover:opacity-100" />
                               </Button>
