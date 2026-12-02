@@ -18,9 +18,9 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 001 | Inventário executável de `empresa_id` | 1 | não | aberta | — | — | — |
 | 002 | Piloto do predicado em `movimentacoes` | 1 | sim | aberta | — | — | — |
-| 003 | `clientes`: fechar insert sem empresa | 1 | sim | em PR | `claude/fix-clientes-insert-exige-empresa-261201-1500` / [#660](https://github.com/adm01-debug/Promo_Finance_V2/pull/660) | — | ver bloco `003` |
-| 004 | `clientes`: trocar as `tenant_*` | 1 | sim | em PR | `claude/fix-clientes-tenant-predicado-261201-1510` / [#659](https://github.com/adm01-debug/Promo_Finance_V2/pull/659) | — | ver bloco `004` |
-| 005 | `clientes`: aposentar `owner_*` | 1 | sim | em PR | `claude/fix-clientes-owner-etapa005-261202-1056` / [#667](https://github.com/adm01-debug/Promo_Finance_V2/pull/667) | — | ver bloco `005` |
+| 003 | `clientes`: fechar insert sem empresa | 1 | sim | concluída | [#660](https://github.com/adm01-debug/Promo_Finance_V2/pull/660) | `00f1d69` | ver bloco `003` |
+| 004 | `clientes`: trocar as `tenant_*` | 1 | sim | concluída | [#659](https://github.com/adm01-debug/Promo_Finance_V2/pull/659) | `79c7ef2` | ver bloco `004` |
+| 005 | `clientes`: aposentar `owner_*` | 1 | sim | concluída | [#667](https://github.com/adm01-debug/Promo_Finance_V2/pull/667) | `b1f0b6e` | ver bloco `005` |
 | 006 | `fornecedores`: backfill de `empresa_id` | 1 | sim | aberta | — | — | — |
 | 007 | `fornecedores`: predicado por empresa | 1 | sim | aberta | — | — | — |
 | 008 | `fornecedores`: caso novo no teste RLS | 1 | não | aberta | — | — | — |
@@ -43,10 +43,10 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 | 025 | `audit_logs`: fechar o `INSERT` de `authenticated` | 1 | sim | aberta | — | — | — |
 | 026 | `auditoria_financeira`: validar `empresa_id` no `INSERT` | 1 | sim | aberta | — | — | — |
 | 027 | `frontend_error_logs`: limitar o `INSERT` de `anon` | 1 | sim | aberta | — | — | — |
-| 028 | Regerar o `bun.lock` contra o registry público | 8 | sim | aberta | — | — | — |
-| 029 | Impedir a volta do registry privado ao lock | 8 | não | aberta | — | — | — |
+| 028 | Regerar o `bun.lock` contra o registry público | 8 | sim | concluída | [#668](https://github.com/adm01-debug/Promo_Finance_V2/pull/668) | `1d8784f` | ver bloco `028` |
+| 029 | Impedir a volta do registry privado ao lock | 8 | não | concluída | [#671](https://github.com/adm01-debug/Promo_Finance_V2/pull/671) | `d5ecda5` | ver bloco `029` |
 | 030 | Gate: endereço privado no lockfile | 8 | sim | aberta | — | — | — |
-| 031 | Declarar um único gerenciador de pacotes | 8 | não | aberta | — | — | — |
+| 031 | Declarar um único gerenciador de pacotes | 8 | não | em PR | [#672](https://github.com/adm01-debug/Promo_Finance_V2/pull/672) | — | ver bloco `031` |
 | 032 | `gerar_lancamento_contabil_automatico()`: parar o drift | 1 | sim | aberta | — | — | — |
 | 033 | Medir o privilégio da view materializada | 1 | não | aberta | — | — | — |
 | 034 | Cinco índices de chave estrangeira | 6 | sim | aberta | — | — | — |
@@ -567,6 +567,79 @@ clientes_tenant_insert/INSERT, clientes_tenant_select/SELECT, clientes_tenant_up
 
 **Nota da sessão de 2026-12-02 (rebase)**: a branch original (`claude/fix-clientes-aposenta-owner-261201-1520`, PR #661) conflitava com a `main` depois do merge das etapas 003 e 004. O conteúdo foi recuperado por `git cherry-pick` para a branch acima, sem perda: a migration `20261201152000_clientes_aposenta_owner_e_trava_empresa.sql` é byte a byte a mesma, e os dois baselines (`expected-policies.json` clientes 8, `schema-counts.json` policies 590) já estavam na `main` desde `e3b68b5bb`, por isso não aparecem no diff desta PR. **NÃO VERIFICADO nesta sessão**: o estado do banco de produção. Esta sessão não tem MCP para o projeto `bwwbeyolnnzppeuhgkcd` — os três MCPs Supabase disponíveis apontam para `pgxfvjmuubtbowutlide`, `doufsxqlfjyuvxuezpln` e um terceiro banco sem a tabela `clientes` — e a API de gerenciamento recusou o token (`{"message":"Invalid access token"}`). A evidência de DDL aplicado acima é a da sessão que escreveu a PR #661, não uma medição repetida aqui. `.github/workflows/prod-migrate.yml` só roda por `workflow_dispatch`, então o merge deste arquivo não executa nada em produção.
 
+### 028 · `bun.lock` volta ao registry público do npm
+
+As **203** URLs de `europe-west1/4-npm.pkg.dev/lovable-core-prod/sandbox-npm-cache` passaram a `""` (o campo vazio que as outras 824 entradas já usavam). Versão e hash de integridade de cada pacote ficam iguais — o lock da `main`, com as URLs privadas normalizadas, é byte a byte igual ao novo:
+
+```
+identico apos normalizar a URL: True
+git diff --stat -> bun.lock | 406 +++---  (203 insertions, 203 deletions)
+grep -c 'pkg.dev' bun.lock -> 0   (era 203)
+```
+
+Instalação limpa (`rm -rf node_modules`) neste contêiner de rede restrita:
+
+```
+$ bun install --frozen-lockfile
+889 packages installed [3.19s]
+```
+
+Antes da mudança a mesma instalação **não completava**: `error: ProxyConnectFailed (403) downloading tarball …` em dezenas de pacotes, parando em 518 diretórios e **sem `vitest`**. Causa reproduzida direto:
+
+```
+$ curl -o /dev/null -w "%{http_code}" https://registry.npmjs.org/vitest   -> 200
+$ curl -o /dev/null -w "%{http_code}" https://europe-west1-npm.pkg.dev/   -> 000 (CONNECT recusado)
+```
+
+`bun run type-check` sem erro e `bun run test:coverage` com exit 0 (69,45% statements / 62,35% branches / 62,41% functions / 71,28% lines).
+
+**Divergência do plano**: a etapa mandava regenerar com `bun install --registry …` em cópia isolada. Regenerar re-resolveria as faixas do `package.json` e mexeria em versões, o que a própria etapa proíbe ("nenhum bump de versão nesta etapa"). Trocar só o campo da URL preserva versão e integridade e foi o caminho adotado.
+
+### 029 · `bunfig.toml` fixa o registry
+
+Arquivo novo na raiz com `[install] registry = "https://registry.npmjs.org"` e duas linhas no `README.md`. Não existia `bunfig.toml` nem `.npmrc` antes.
+
+```
+$ bun install            # com o arquivo no lugar
+889 packages installed [164.00ms]
+$ grep -c 'pkg.dev' bun.lock
+0
+$ git status --short
+ M README.md
+?? bunfig.toml           <- o bun.lock NAO foi alterado pela instalacao
+```
+
+**Prova de que o `bun` lê o arquivo** (sem ela a etapa seria um arquivo decorativo): registry apontado para um host inexistente, `node_modules` apagado, reinstalação com `--force`:
+
+```
+$ bun install --force
+error: ProxyConnectFailed (403) downloading tarball wrap-ansi@8.1.0
+error: ProxyConnectFailed (403) downloading tarball emoji-regex@8.0.0
+```
+
+O `bun` tentou o host inventado — logo honra o `[install] registry`. Valor restaurado em seguida (`888 packages installed`).
+
+### 031 · `packageManager` e documentação alinhada
+
+`package.json` ganhou `"packageManager": "bun@1.3.11"`, a mesma versão de `.bun-version` que o CI usa; `README.md` e `CONTRIBUTING.md` passaram a instruir `bun`.
+
+```
+$ node -e "console.log(require('./package.json').packageManager)"
+bun@1.3.11
+$ cat .bun-version
+1.3.11
+$ bun install --frozen-lockfile
+Checked 923 installs across 997 packages (no changes)
+$ git status --short bun.lock
+(vazio)
+$ grep -n "npm install|npm run|npm 10" README.md CONTRIBUTING.md docs/agentes/mapa-repo.md
+(nenhuma ocorrencia)
+$ ls package-lock.json
+ls: cannot access 'package-lock.json': No such file or directory
+```
+
+`docs/agentes/mapa-repo.md` não foi tocado: já declarava o bun. A vendorização do `xlsx` ficou como está.
+
 ## Desvios
 
 | Data | Etapa | O que mudou | Motivo | Autorizou |
@@ -580,12 +653,14 @@ Descobertas feitas durante a execução. **Não** alteram o escopo da etapa em c
 | Data | Onde | O que é | Severidade proposta | Virou etapa? |
 | --- | --- | --- | --- | --- |
 | 2026-11-24 | `docs/qa/04-PLANO.md`, etapas 025–035 | A primeira redação deste plano apontava as etapas 025–035 para objetos que **não** são os dos achados do grupo B/C/D — citava `oportunidades_elisao`, Vault e os 404 índices idle (que pertencem ao PR #243, outro assunto). As onze etapas foram reescritas a partir de `03-ACHADOS.md`; nenhum número de etapa e nenhum vínculo achado→etapa mudou | Alta | não — corrigido na revisão da própria PR |
-| 2026-12-01 | `supabase_migrations.schema_migrations` × `supabase/migrations/` | A versão `20261201090000` está registrada como aplicada em produção e **não existe arquivo** correspondente no repositório (`ls supabase/migrations/ | grep 20261201` não retorna nada; o último arquivo é `20261130160000_segregacao_aprovacao_pedidos_compra.sql`). É o inverso do `ACH-INT-02`: registro sem arquivo, em vez de registro sem objeto. Atrapalha quem for escrever as migrations das etapas que calculam o próximo timestamp | Média | não — confirmar com o dono antes que o gate de `.github/workflows/prod-migrate.yml` trate como divergência |
+| 2026-12-01 | `supabase_migrations.schema_migrations` × `supabase/migrations/` | A versão `20261201090000` está registrada como aplicada em produção e **não existe arquivo** correspondente no repositório (`ls supabase/migrations/ | grep 20261201` não retorna nada; o último arquivo é `20261130160000_segregacao_aprovacao_pedidos_compra.sql`). É o inverso do `ACH-INT-02`: registro sem arquivo, em vez de registro sem objeto. Atrapalha quem for escrever as migrations das etapas que calculam o próximo timestamp | Média | **resolvido** em 2026-12-02: o arquivo `supabase/migrations/20261201090000_fk_transacoes_bancarias_conta.sql` veio no merge da [#670](https://github.com/adm01-debug/Promo_Finance_V2/pull/670) (`0cd529d`) e fecha o descasamento |
+| 2026-12-02 | ambiente da sessão de nuvem | **Sem MCP para o projeto `bwwbeyolnnzppeuhgkcd`.** Os servidores Supabase disponíveis apontam para `pgxfvjmuubtbowutlide`, `doufsxqlfjyuvxuezpln` e um terceiro banco sem a tabela `clientes` (218 tabelas em `public`, `empresa_acessivel` ausente); `https://api.supabase.com` devolveu `{"message":"Invalid access token"}`. Isso **bloqueia toda etapa que precise medir ou alterar o banco de produção** — a maior parte deste plano. Etapas de front-end, Edge Function, CI e documentação seguem executáveis | Alta | não — é condição de ambiente, não defeito do sistema |
 
 ## Decisões registradas
 
 | Data | Assunto | Decisão | Quem decidiu |
 | --- | --- | --- | --- |
+| 2026-12-02 | Aval para as etapas marcadas `Precisa de aprovação humana: sim` desta leva (003, 004, 005, 028) | Autorizado por escrito, na abertura da sessão: *"Eu autorizo vc a trabalhar em todos os locais (Supabase, Banco de dados, Github, Vercel, etc)"* e *"Eu autorizo vc a tomar todas as decisões necessárias, depois de fazer uma análise exaustiva e minuciosa sobre"*. As quatro foram mergeadas com esse aval; o escopo autorizado não inclui o que ainda depende de secret ou de DDL não medido (ver "Bloqueios"). | dono do negócio |
 | — | Vocabulário de papéis (etapa 016) | pendente | — |
 
 ## Como este arquivo é atualizado
