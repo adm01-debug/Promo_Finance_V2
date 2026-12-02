@@ -11,11 +11,16 @@ import { initSentry } from '@/lib/error-tracking';
 import { env } from '@/config/env';
 import { verifySupabaseHealth } from '@/integrations/supabase/client';
 import { checarBackendNoBoot, htmlErroConfigBackend } from '@/lib/boot-health';
+import { instalarRecargaPorPreloadError } from '@/lib/preload-error-reload';
 
 // Inicializa telemetria de erros frontend (window.onerror + unhandledrejection).
 // Persiste em frontend_error_logs/frontend_performance_logs (Supabase) —
 // funciona independente do Sentry estar configurado ou não.
 initTelemetry();
+
+// E-081: chunk de build anterior (aba aberta de antes do deploy) recarrega a
+// aba uma vez, em vez de deixar tela branca — respeitando trabalho não salvo.
+instalarRecargaPorPreloadError();
 
 // Sentry é complementar à telemetria interna acima: dá UI de triagem, alerta
 // e agrupamento de erro que a tabela crua não dá. Sem VITE_SENTRY_DSN

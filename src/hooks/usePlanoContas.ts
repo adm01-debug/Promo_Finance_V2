@@ -19,7 +19,12 @@ export interface PlanoContaRow {
 
 export function usePlanoContas(empresaId?: string) {
   return useQuery({
-    queryKey: ['plano-contas', empresaId || 'all'],
+    queryKey: ['plano-contas', empresaId],
+    // E-051: sem empresa definida a consulta saía sem filtro e a RLS devolvia o
+    // plano de contas de TODAS as empresas acessíveis misturado. Os 4 consumidores
+    // (LancamentosTab, PlanoContasTab, useRazaoDiarioData, useAuditoriaCFC) sempre
+    // recebem a empresa por prop — nenhum quer o agregado.
+    enabled: !!empresaId,
     queryFn: async () => {
       let q = supabase.from('plano_contas').select('*').order('codigo');
       if (empresaId) q = q.or(`empresa_id.eq.${valorPostgrest(empresaId)},empresa_id.is.null`);
