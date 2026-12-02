@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2016cfcf362efb03ea895fc8a9de135949316977",
+  "commit": "9630e12620fa74b0342b48f7adf637f96580526c",
   "branch": "main",
-  "data_commit": "2026-12-02T10:14:27-03:00",
+  "data_commit": "2026-12-02T10:14:37-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "9630e12",
+    "data": "2026-12-02",
+    "assunto": "docs: etapas 003, 004, 005, 028 e 029 concluídas, com hash na main (#673)"
+   },
    {
     "sha": "2016cfc",
     "data": "2026-12-02",
@@ -126,11 +131,6 @@
     "sha": "f63d658",
     "data": "2026-12-01",
     "assunto": "chore: E-174 testes de retrocompatibilidade v1 -> v2 dos webhooks"
-   },
-   {
-    "sha": "ff6ee4e",
-    "data": "2026-12-01",
-    "assunto": "feat: E-170 bitrix24-webhook aceita application/x-www-form-urlencoded"
    }
   ],
   "arquivos_mudados_7d": 1325,
@@ -214,16 +214,16 @@
     "mudancas": 14
    },
    {
+    "arquivo": "docs/qa/05-PROGRESSO.md",
+    "mudancas": 10
+   },
+   {
     "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 10
    },
    {
     "arquivo": "supabase/functions/_shared/contract-coverage_test.ts",
     "mudancas": 10
-   },
-   {
-    "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 9
    },
    {
     "arquivo": "docs/receitafederal/PLANO_100_ETAPAS_RT_RFB.md",

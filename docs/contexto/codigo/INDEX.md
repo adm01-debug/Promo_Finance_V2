@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2016cfcf362efb03ea895fc8a9de135949316977` (2026-12-02T10:14:27-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9630e12620fa74b0342b48f7adf637f96580526c` (2026-12-02T10:14:37-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -481,9 +481,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - package.json (19)
 - scripts/integrity/baseline/schema-counts.json (18)
 - scripts/integrity/baseline/expected-policies.json (14)
+- docs/qa/05-PROGRESSO.md (10)
 - src/integrations/supabase/types.ts (10)
 - supabase/functions/_shared/contract-coverage_test.ts (10)
-- docs/qa/05-PROGRESSO.md (9)
 - docs/receitafederal/PLANO_100_ETAPAS_RT_RFB.md (9)
 - docs/receitafederal/PLANO_CONFORMIDADE_RT_RECEITAFEDERAL_100_ETAPAS.md (9)
 - supabase/functions/asaas-webhook/index.ts (9)
@@ -652,6 +652,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-02 `9630e12` docs: etapas 003, 004, 005, 028 e 029 concluídas, com hash na main (#673)
 - 2026-12-02 `2016cfc` chore: declara o bun como gerenciador único de pacotes (etapa 031) (#672)
 - 2026-12-02 `d5ecda5` chore: fixa o registry do bun no npm público (etapa 029) (#671)
 - 2026-12-02 `0cd529d` feat: lote P1 de front-end com a cobertura recuperada (resgate da #653) (#670)
@@ -666,7 +667,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-01 `6b5065d` fix: índice UNIQUE (empresa_id, idempotency_key) em asaas_transfers — banco passa a recusar PIX duplicado (#655)
 - 2026-12-01 `e3b68b5` fix: fecha autoaprovação em solicitacoes_aprovacao (#636)
 - 2026-12-01 `c42e23e` docs(qa): Add comprehensive QA audit report with 128 scenarios (#654)
-- 2026-12-01 `5c02b7a` fix: health não declara 'outage' quando só ASAAS/Bling estão degradados (#652)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

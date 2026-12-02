@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs: etapas 003, 004, 005, 028 e 029 concluídas, com hash na main (#673)",
    "chore: declara o bun como gerenciador único de pacotes (etapa 031) (#672)",
    "chore: fixa o registry do bun no npm público (etapa 029) (#671)",
    "feat: lote P1 de front-end com a cobertura recuperada (resgate da #653) (#670)",
-   "fix: clientes sem empresa deixam de ser possíveis e as owner_* saem (etapa 005) (#667)",
-   "chore: bun.lock volta a apontar para o registry público do npm (etapa 028) (#668)"
+   "fix: clientes sem empresa deixam de ser possíveis e as owner_* saem (etapa 005) (#667)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

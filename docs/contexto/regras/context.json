@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "2016cfcf362efb03ea895fc8a9de135949316977",
+  "sha": "9630e12620fa74b0342b48f7adf637f96580526c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-02 13:28 UTC",
+  "generated_at": "2026-12-02 14:48 UTC",
   "files_total": 4485,
   "code_files": 4005,
   "code_lines": 574259
@@ -270538,10 +270538,19 @@
   }
  },
  "git": {
-  "sha": "2016cfcf362efb03ea895fc8a9de135949316977",
+  "sha": "9630e12620fa74b0342b48f7adf637f96580526c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "9630e12",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "docs: etapas 003, 004, 005, 028 e 029 concluídas, com hash na main (#673)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "2016cfc",
     "date": "2026-12-02",
@@ -271593,24 +271602,12 @@
      "supabase/functions/_shared/versioned-contract_test.ts",
      "supabase/functions/asaas-webhook/index.test.ts"
     ]
-   },
-   {
-    "sha": "016f809",
-    "date": "2026-12-01",
-    "author": "Claude",
-    "subject": "feat: E-172 x-contract-version liberado no CORS e no cliente",
-    "files": [
-     "src/lib/__tests__/edge-function-error.test.ts",
-     "src/lib/edge-function-error.ts",
-     "supabase/functions/_shared/cors.ts",
-     "supabase/functions/_shared/cors_test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    8
+    9
    ],
    [
     "bun.lock",
