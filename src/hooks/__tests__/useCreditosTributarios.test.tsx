@@ -40,9 +40,9 @@ type Linha = {
 function montaCliente(linhas: Linha[]) {
   return () => ({
     select: () => ({
-      order: () => Promise.resolve({ data: [], error: null }),
-      then: (resolve: (v: unknown) => unknown) =>
-        Promise.resolve({ data: linhas, error: null }).then(resolve),
+      // Toda consulta filtra a empresa (E-051): detalhe = order().eq(), resumo = eq().
+      order: () => ({ eq: () => Promise.resolve({ data: [], error: null }) }),
+      eq: () => Promise.resolve({ data: linhas, error: null }),
     }),
   });
 }
@@ -53,7 +53,7 @@ function render(linhas: Linha[]) {
   const wrapper = ({ children }: { children: ReactNode }) => (
     <QueryClientProvider client={cliente}>{children}</QueryClientProvider>
   );
-  return renderHook(() => useCreditosTributarios('all'), { wrapper });
+  return renderHook(() => useCreditosTributarios('emp-1'), { wrapper });
 }
 
 describe('useCreditosTributarios ? informativo x dispon?vel (etapa 48)', () => {

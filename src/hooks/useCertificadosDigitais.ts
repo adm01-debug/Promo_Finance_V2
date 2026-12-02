@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { invokeEdge } from '@/lib/edge-function-error';
+import { idsDoEscopo, type EscopoEmpresas } from '@/lib/escopoEmpresa';
 
 export interface CertificadoDigital {
   id: string;
@@ -18,16 +19,22 @@ export interface CertificadoDigital {
   updated_at: string;
 }
 
-export function useCertificadosDigitais(empresaId?: string) {
+/**
+ * `empresaId`: uma empresa, ou a lista das empresas do usuário (aba de
+ * certificados lista todas). Sem empresa, nenhuma requisição (E-051).
+ */
+export function useCertificadosDigitais(empresaId?: EscopoEmpresas) {
+  const ids = idsDoEscopo(empresaId);
   return useQuery({
-    queryKey: ['certificados-digitais', empresaId ?? 'all'],
+    queryKey: ['certificados-digitais', ids],
+    enabled: ids.length > 0,
     queryFn: async () => {
-      let q = supabase
+      if (ids.length === 0) throw new Error('Empresa não selecionada');
+      const { data, error } = await supabase
         .from('empresas_certificados')
         .select('*')
+        .in('empresa_id', ids)
         .order('valido_ate', { ascending: true });
-      if (empresaId) q = q.eq('empresa_id', empresaId);
-      const { data, error } = await q;
       if (error) throw error;
       return (data ?? []) as CertificadoDigital[];
     },

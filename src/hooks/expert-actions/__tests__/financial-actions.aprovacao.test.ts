@@ -42,6 +42,8 @@ type Resultado = { data: unknown; error: unknown; count?: number | null };
 
 /** Cadeia thenable: qualquer método devolve a própria cadeia; `await` resolve o resultado. */
 const ultimosEqs: [string, unknown][] = [];
+const ultimosIns: [string, unknown][] = [];
+const ultimosSelects: string[] = [];
 
 function criarChain(resultado: Resultado, registro: string[], tabela: string) {
   const chain: Record<string, unknown> = {};
@@ -61,6 +63,8 @@ function criarChain(resultado: Resultado, registro: string[], tabela: string) {
         registro.push(`${tabela}.${metodo}`);
       }
       if (metodo === 'eq') ultimosEqs.push([String(args[0]), args[1]]);
+      if (metodo === 'in') ultimosIns.push([String(args[0]), args[1]]);
+      if (metodo === 'select') ultimosSelects.push(String(args[0]));
       return chain;
     });
   }
@@ -71,8 +75,10 @@ function criarChain(resultado: Resultado, registro: string[], tabela: string) {
 const SOLICITACAO = {
   id: '11111111-1111-4111-8111-111111111111',
   conta_pagar_id: 'cp-1',
-  contas_pagar: { fornecedor_nome: 'ACME' },
+  contas_pagar: { fornecedor_nome: 'ACME', empresa_id: 'empresa-1' },
 };
+
+const ESCOPO = ['empresa-1'];
 
 /** @param busca resultado do SELECT da solicitação pendente. */
 function montaCliente(busca: Resultado = { data: SOLICITACAO, error: null }) {
@@ -91,6 +97,8 @@ const queryClient = { invalidateQueries: vi.fn() } as never;
 beforeEach(() => {
   vi.clearAllMocks();
   ultimosEqs.length = 0;
+  ultimosIns.length = 0;
+  ultimosSelects.length = 0;
   mockGetUser.mockResolvedValue({ data: { user: { id: 'user-1' } } });
   mockRpc.mockResolvedValue({
     data: {
@@ -107,7 +115,11 @@ describe('aprovarPagamento', () => {
   it('aprova as duas tabelas numa transação só, sem escrita do cliente', async () => {
     const ordem = montaCliente();
 
-    const resultado = await aprovarPagamento('11111111-1111-4111-8111-111111111111', queryClient);
+    const resultado = await aprovarPagamento(
+      '11111111-1111-4111-8111-111111111111',
+      queryClient,
+      ESCOPO
+    );
 
     expect(resultado.success).toBe(true);
     expect(mockRpc).toHaveBeenCalledTimes(1);
@@ -131,7 +143,11 @@ describe('aprovarPagamento', () => {
     });
     montaCliente();
 
-    const resultado = await aprovarPagamento('11111111-1111-4111-8111-111111111111', queryClient);
+    const resultado = await aprovarPagamento(
+      '11111111-1111-4111-8111-111111111111',
+      queryClient,
+      ESCOPO
+    );
 
     expect(resultado.message).toContain('ACME LTDA');
   });
@@ -144,7 +160,7 @@ describe('aprovarPagamento', () => {
     montaCliente();
 
     await expect(
-      aprovarPagamento('11111111-1111-4111-8111-111111111111', queryClient)
+      aprovarPagamento('11111111-1111-4111-8111-111111111111', queryClient, ESCOPO)
     ).rejects.toThrow(/aprovar a solicitação de pagamento/);
 
     expect(toastMock.success).not.toHaveBeenCalled();
@@ -160,7 +176,7 @@ describe('aprovarPagamento', () => {
     montaCliente();
 
     await expect(
-      aprovarPagamento('11111111-1111-4111-8111-111111111111', queryClient)
+      aprovarPagamento('11111111-1111-4111-8111-111111111111', queryClient, ESCOPO)
     ).rejects.toThrow(/solicitacao_nao_pendente/);
 
     expect(toastMock.success).not.toHaveBeenCalled();
@@ -170,7 +186,11 @@ describe('aprovarPagamento', () => {
     mockGetUser.mockResolvedValue({ data: { user: null } });
     const ordem = montaCliente();
 
-    const resultado = await aprovarPagamento('11111111-1111-4111-8111-111111111111', queryClient);
+    const resultado = await aprovarPagamento(
+      '11111111-1111-4111-8111-111111111111',
+      queryClient,
+      ESCOPO
+    );
 
     expect(resultado).toEqual({
       success: false,
@@ -185,7 +205,11 @@ describe('aprovarPagamento', () => {
     // pré-check é o que mantém a explicação em português na tela.
     montaCliente({ data: { ...SOLICITACAO, conta_pagar_id: null }, error: null });
 
-    const resultado = await aprovarPagamento('11111111-1111-4111-8111-111111111111', queryClient);
+    const resultado = await aprovarPagamento(
+      '11111111-1111-4111-8111-111111111111',
+      queryClient,
+      ESCOPO
+    );
 
     expect(resultado.success).toBe(false);
     expect(resultado.message).toContain('não está vinculada a uma conta a pagar');
@@ -195,7 +219,11 @@ describe('aprovarPagamento', () => {
   it('não chama a função quando a solicitação não está mais pendente', async () => {
     montaCliente({ data: null, error: null });
 
-    const resultado = await aprovarPagamento('11111111-1111-4111-8111-111111111111', queryClient);
+    const resultado = await aprovarPagamento(
+      '11111111-1111-4111-8111-111111111111',
+      queryClient,
+      ESCOPO
+    );
 
     expect(resultado.success).toBe(false);
     expect(resultado.message).toContain('não encontrada ou já processada');
@@ -205,8 +233,10 @@ describe('aprovarPagamento', () => {
   it('recusa id vazio ou parcial sem consultar o banco', async () => {
     const ordem = montaCliente();
 
-    await expect(aprovarPagamento('', queryClient)).resolves.toMatchObject({ success: false });
-    await expect(aprovarPagamento('11111111', queryClient)).resolves.toMatchObject({
+    await expect(aprovarPagamento('', queryClient, ESCOPO)).resolves.toMatchObject({
+      success: false,
+    });
+    await expect(aprovarPagamento('11111111', queryClient, ESCOPO)).resolves.toMatchObject({
       success: false,
     });
 
@@ -215,18 +245,47 @@ describe('aprovarPagamento', () => {
     expect(mockRpc).not.toHaveBeenCalled();
   });
 
-  it('filtra pela empresa da conta a pagar quando o escopo é informado', async () => {
+  it('filtra pelas empresas em escopo com join obrigatório na conta a pagar', async () => {
     montaCliente({ data: null, error: null });
+
+    const resultado = await aprovarPagamento('11111111-1111-4111-8111-111111111111', queryClient, [
+      'empresa-1',
+      'empresa-2',
+    ]);
+
+    expect(mockFrom).toHaveBeenCalledWith('solicitacoes_aprovacao');
+    // Sem `!inner` o filtro só recortaria o embutido e a solicitação viria assim mesmo.
+    expect(ultimosSelects).toEqual(['*, contas_pagar!inner(*)']);
+    expect(ultimosIns).toContainEqual(['contas_pagar.empresa_id', ['empresa-1', 'empresa-2']]);
+    expect(resultado.success).toBe(false);
+    expect(mockRpc).not.toHaveBeenCalled();
+  });
+
+  it('solicitação de outra empresa (embutido nulo) → não encontrada, sem chamar a função', async () => {
+    // Forma que o PostgREST devolve quando o filtro cai só no recurso embutido.
+    montaCliente({ data: { ...SOLICITACAO, contas_pagar: null }, error: null });
+
+    const resultado = await aprovarPagamento('11111111-1111-4111-8111-111111111111', queryClient, [
+      'empresa-2',
+    ]);
+
+    expect(resultado.success).toBe(false);
+    expect(resultado.message).toContain('não encontrada ou já processada');
+    expect(mockRpc).not.toHaveBeenCalled();
+  });
+
+  it('recusa sem empresa em escopo, sem consultar o banco', async () => {
+    const ordem = montaCliente();
 
     const resultado = await aprovarPagamento(
       '11111111-1111-4111-8111-111111111111',
       queryClient,
-      'empresa-1'
+      []
     );
 
-    expect(mockFrom).toHaveBeenCalledWith('solicitacoes_aprovacao');
-    expect(ultimosEqs).toContainEqual(['contas_pagar.empresa_id', 'empresa-1']);
     expect(resultado.success).toBe(false);
+    expect(mockFrom).not.toHaveBeenCalled();
     expect(mockRpc).not.toHaveBeenCalled();
+    expect(ordem).toEqual([]);
   });
 });

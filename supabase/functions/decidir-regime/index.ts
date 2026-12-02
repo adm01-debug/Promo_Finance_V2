@@ -13,6 +13,7 @@ import {
 
 import { getRequestId } from '../_shared/correlation.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { problem } from '../_shared/http-errors.ts';
 function decidirRegimeInternal(
   p: ParametrosSimulacao,
   ano: number,
@@ -123,10 +124,7 @@ Deno.serve(
     try {
       const authHeader = req.headers.get('Authorization');
       if (!authHeader?.startsWith('Bearer ')) {
-        return new Response(JSON.stringify({ error: 'Unauthorized' }), {
-          status: 401,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'UNAUTHORIZED', 'Unauthorized');
       }
 
       // Cliente vinculado ao JWT do chamador: valida a identidade de verdade.
@@ -140,10 +138,7 @@ Deno.serve(
       const { data: userData, error: userError } = await sbUser.auth.getUser();
       const userId = userData?.user?.id;
       if (userError || !userId) {
-        return new Response(JSON.stringify({ error: 'Unauthorized' }), {
-          status: 401,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'UNAUTHORIZED', 'Unauthorized');
       }
 
       const sb = createClient(
@@ -187,10 +182,7 @@ Deno.serve(
       if (empresaError)
         throw new Error(`Falha ao validar acesso a empresa: ${empresaError.message}`);
       if (!empresaPermitida) {
-        return new Response(JSON.stringify({ error: 'Forbidden' }), {
-          status: 403,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        });
+        return problem(req, 'FORBIDDEN', 'Forbidden');
       }
 
       const hoje = new Date();
@@ -376,10 +368,7 @@ Deno.serve(
       const message = e instanceof Error ? e.message : String(e);
       logger.error('decidir_regime_failed', { error_message: message });
       await logger.flush();
-      return new Response(JSON.stringify({ error: 'Erro interno ao decidir regime' }), {
-        status: 500,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return problem(req, 'INTERNAL', 'Erro interno ao decidir regime');
     }
   })
 );

@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Joyride, STATUS, Step, type EventData } from 'react-joyride';
-import { useOnboardingProgress } from '@/hooks/useOnboardingProgress';
+import { indiceRetomada, useOnboardingProgress } from '@/hooks/useOnboardingProgress';
 
 const STEPS: Step[] = [
   {
@@ -53,14 +53,21 @@ const STEPS: Step[] = [
 export function OnboardingTour() {
   const { progress, loading, iniciarTour, completarEtapa, finalizar } = useOnboardingProgress();
   const [run, setRun] = useState(false);
+  // Passo controlado: sem ele o Joyride recomeçava do passo 1 a cada
+  // montagem (novo carregamento/sessão), ignorando o progresso salvo.
+  const [stepIndex, setStepIndex] = useState(0);
+  const iniciado = useRef(false);
 
   useEffect(() => {
-    if (loading) return;
+    if (loading || iniciado.current) return;
     // Auto-inicia para usuários novos (sem registro OU sem finalização)
     if (!progress) {
+      iniciado.current = true;
       iniciarTour();
       setRun(true);
     } else if (!progress.is_completed) {
+      iniciado.current = true;
+      setStepIndex(indiceRetomada(progress, STEPS.length));
       setRun(true);
     }
   }, [loading, progress, iniciarTour]);
@@ -86,9 +93,11 @@ export function OnboardingTour() {
   );
 
   const handleCallback = (data: EventData) => {
-    const { status, index, type } = data;
-    if (type === 'step:after') {
-      completarEtapa(`step_${index}`);
+    const { action, status, index, type } = data;
+    if (type === 'step:after' || type === 'error:target_not_found') {
+      const voltando = action === 'prev';
+      if (type === 'step:after' && !voltando) completarEtapa(`step_${index}`);
+      setStepIndex(index + (voltando ? -1 : 1));
     }
     if (status === STATUS.FINISHED) {
       finalizar(false);
@@ -105,6 +114,7 @@ export function OnboardingTour() {
     <Joyride
       steps={STEPS}
       run={run}
+      stepIndex={stepIndex}
       continuous
       scrollToFirstStep
       styles={styles}

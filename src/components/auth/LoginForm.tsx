@@ -143,7 +143,6 @@ export const LoginForm = forwardRef<HTMLDivElement, LoginFormProps>(function Log
               type="button"
               onClick={() => setShowPassword(!showPassword)}
               className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-primary transition-colors"
-              tabIndex={-1}
               aria-label={showPassword ? 'Esconder senha' : 'Mostrar senha'}
             >
               <AnimatePresence mode="wait">

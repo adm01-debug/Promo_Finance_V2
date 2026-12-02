@@ -1,6 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
+import { exigirEmpresa } from '@/lib/escopoEmpresa';
 
 // NOTE: movimentacoes are primarily created by triggers (transferências, pagamentos).
 // Direct inserts should only be used for manual adjustments by admins.
@@ -165,18 +166,18 @@ export interface TransferenciaInput {
   observacoes?: string;
 }
 
-export function useTransferencias(empresaId?: string) {
+export function useTransferencias(empresaId?: string | null) {
   return useQuery({
     queryKey: ['transferencias', empresaId],
+    // E-051: sem empresa, nenhuma requisição (a RLS misturaria as empresas).
+    enabled: !!empresaId,
     queryFn: async () => {
-      let query = supabase
+      const { data, error } = await supabase
         .from('transferencias')
         .select('*')
-        .order('data_transferencia', { ascending: false });
-
-      if (empresaId) query = query.eq('empresa_id', empresaId);
-
-      const { data, error } = await query.limit(200);
+        .eq('empresa_id', exigirEmpresa(empresaId))
+        .order('data_transferencia', { ascending: false })
+        .limit(200);
       if (error) throw error;
       return (data ?? []) as Record<string, unknown>[];
     },

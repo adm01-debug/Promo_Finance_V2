@@ -20,6 +20,7 @@ import {
   requestMarkerResync,
   topModalMarkerCount,
   UNSAVED_GUARD_SENTINEL as SENTINEL,
+  type UnsavedGuardTexto,
 } from '@/lib/unsaved-guard';
 import { UnsavedGuardContext } from './unsaved-guard-context';
 
@@ -45,6 +46,8 @@ export function UnsavedGuardProvider({ children }: { children: React.ReactNode }
   // chamar junto com history.back() faria dois "voltar" competirem.
   const pendingProceedRef = useRef<(() => void) | null>(null);
   const [pendingLeave, setPendingLeave] = useState<(() => void) | null>(null);
+  // Texto específico do pedido atual (ex.: troca de empresa); null = padrão.
+  const [texto, setTexto] = useState<UnsavedGuardTexto | null>(null);
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -71,11 +74,12 @@ export function UnsavedGuardProvider({ children }: { children: React.ReactNode }
     }
   }, []);
 
-  const requestLeave = useCallback((proceed: () => void) => {
+  const requestLeave = useCallback((proceed: () => void, novoTexto?: UnsavedGuardTexto) => {
     // Um novo pedido de saída substitui o anterior — o pop aguardado do
     // pedido antigo nunca chega, então a flag precisa abrir para o novo
     // fluxo não prender o Voltar em forward() perpétuo.
     awaitingPopRef.current = false;
+    setTexto(novoTexto ?? null);
     setPendingLeave(() => proceed);
   }, []);
 
@@ -168,6 +172,7 @@ export function UnsavedGuardProvider({ children }: { children: React.ReactNode }
       if (window.history.state?.[SENTINEL]) return;
       sentinelActiveRef.current = false;
       awaitingPopRef.current = true;
+      setTexto(null);
       setPendingLeave(() => () => {
         awaitingPopRef.current = false;
         const before = window.history.state;
@@ -314,14 +319,19 @@ export function UnsavedGuardProvider({ children }: { children: React.ReactNode }
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Descartar alterações não salvas?</AlertDialogTitle>
+            <AlertDialogTitle>
+              {texto?.titulo ?? 'Descartar alterações não salvas?'}
+            </AlertDialogTitle>
             <AlertDialogDescription>
-              Você tem alterações não salvas nesta tela. Se sair agora, elas serão perdidas.
+              {texto?.descricao ??
+                'Você tem alterações não salvas nesta tela. Se sair agora, elas serão perdidas.'}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel onClick={dismissLeave}>Continuar editando</AlertDialogCancel>
-            <AlertDialogAction onClick={confirmLeave}>Descartar e sair</AlertDialogAction>
+            <AlertDialogAction onClick={confirmLeave}>
+              {texto?.confirmar ?? 'Descartar e sair'}
+            </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

@@ -12,6 +12,7 @@
  */
 import { useEffect, useMemo, useState, useCallback, type ReactNode } from 'react';
 import { useUserEmpresas } from '@/hooks/useUserEmpresas';
+import { navigateWithUnsavedGuard, textoTrocaEmpresa } from '@/lib/unsaved-guard';
 import {
   EmpresaScopeContext,
   type ScopeMode,
@@ -147,33 +148,70 @@ export function EmpresaScopeProvider({ children }: { children: ReactNode }) {
     [vinculos, ids]
   );
 
-  const setMode = useCallback((next: ScopeMode) => {
-    setModeState(next);
-  }, []);
+  // N-123: toda ação que muda a empresa dos dados (currentEmpresaId, lida pelos
+  // hooks financeiros) passa pela guarda de não salvos. Centralizado aqui para
+  // cobrir todos os caminhos (barra de escopo, sidebar, Múltiplas/Focado,
+  // desmarcar/selecionar todas) - ações que mantêm a empresa seguem direto.
+  const trocarComGuarda = useCallback(
+    (
+      next: { mode: ScopeMode; focusedId: string | null; selectedIds: string[] },
+      aplicar: () => void
+    ) => {
+      const proxima = next.mode === 'focused' ? next.focusedId : (next.selectedIds[0] ?? null);
+      if (proxima === currentEmpresaId) return aplicar();
+      const atual = vinculos.find((v) => v.empresa_id === currentEmpresaId)?.empresa;
+      navigateWithUnsavedGuard(
+        aplicar,
+        textoTrocaEmpresa(atual?.nome_fantasia || atual?.razao_social)
+      );
+    },
+    [currentEmpresaId, vinculos]
+  );
 
-  const setSelectedIds = useCallback((next: string[]) => {
-    setSelectedIdsState(Array.from(new Set(next)));
-  }, []);
+  const setMode = useCallback(
+    (next: ScopeMode) => {
+      trocarComGuarda({ mode: next, focusedId, selectedIds }, () => setModeState(next));
+    },
+    [trocarComGuarda, focusedId, selectedIds]
+  );
 
-  const toggleEmpresa = useCallback((empresaId: string) => {
-    setSelectedIdsState((prev) => {
-      if (prev.includes(empresaId)) {
+  const setSelectedIds = useCallback(
+    (next: string[]) => {
+      const unicos = Array.from(new Set(next));
+      trocarComGuarda({ mode, focusedId, selectedIds: unicos }, () => setSelectedIdsState(unicos));
+    },
+    [trocarComGuarda, mode, focusedId]
+  );
+
+  const toggleEmpresa = useCallback(
+    (empresaId: string) => {
+      let next: string[];
+      if (selectedIds.includes(empresaId)) {
         // Guarda: nunca permitir escopo vazio — bloqueia desmarcar a última.
-        if (prev.length === 1) return prev;
-        return prev.filter((id) => id !== empresaId);
+        if (selectedIds.length === 1) return;
+        next = selectedIds.filter((id) => id !== empresaId);
+      } else {
+        next = [...selectedIds, empresaId];
       }
-      return [...prev, empresaId];
-    });
-  }, []);
+      trocarComGuarda({ mode, focusedId, selectedIds: next }, () => setSelectedIdsState(next));
+    },
+    [trocarComGuarda, mode, focusedId, selectedIds]
+  );
 
   const selectAll = useCallback(() => {
-    setSelectedIdsState(vinculos.map((v) => v.empresa_id));
-  }, [vinculos]);
+    const next = vinculos.map((v) => v.empresa_id);
+    trocarComGuarda({ mode, focusedId, selectedIds: next }, () => setSelectedIdsState(next));
+  }, [trocarComGuarda, vinculos, mode, focusedId]);
 
-  const focusEmpresa = useCallback((empresaId: string) => {
-    setFocusedIdState(empresaId);
-    setModeState('focused');
-  }, []);
+  const focusEmpresa = useCallback(
+    (empresaId: string) => {
+      trocarComGuarda({ mode: 'focused', focusedId: empresaId, selectedIds }, () => {
+        setFocusedIdState(empresaId);
+        setModeState('focused');
+      });
+    },
+    [trocarComGuarda, selectedIds]
+  );
 
   const value: EmpresaScopeContextValue = {
     mode,

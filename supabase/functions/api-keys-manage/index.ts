@@ -164,4 +164,6 @@ export const handler = createHandler({
   gerarHash: hashChaveApi,
 });
 
-Deno.serve(withEdgeObservability('api-keys-manage', handler));
+if (import.meta.main) {
+  Deno.serve(withEdgeObservability('api-keys-manage', handler));
+}

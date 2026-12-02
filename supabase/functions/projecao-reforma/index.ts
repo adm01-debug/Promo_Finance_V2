@@ -4,6 +4,7 @@ import { corsHeadersPara } from '../_shared/cors.ts';
 import { getRequestId } from '../_shared/correlation.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { parseJsonBody } from '../_shared/validation.ts';
+import { problem } from '../_shared/http-errors.ts';
 // --- Tipos e Cronograma (Sincronizado com lib/tributario/projecao-reforma.ts) ---
 interface AliquotaTransicao {
   ano: number;
@@ -212,10 +213,15 @@ Deno.serve(
         error_message: err instanceof Error ? err.message : String(err),
       });
       await logger.flush();
-      return new Response(JSON.stringify({ error: 'Erro interno ao processar a projeção.' }), {
-        status: 500,
-        headers: corsHeaders,
-      });
+      return problem(
+        req,
+        'INTERNAL',
+        'Erro interno ao processar a projeção.',
+        undefined,
+        undefined,
+        undefined,
+        corsHeaders
+      );
     }
   })
 );

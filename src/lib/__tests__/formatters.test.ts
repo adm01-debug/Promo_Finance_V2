@@ -186,6 +186,8 @@ describe('getCNPJFormatted', () => {
     expect(getCNPJFormatted('11222333000181')).toBe('11.222.333/0001-81'));
   it('já formatado retorna idêntico', () =>
     expect(getCNPJFormatted('11.222.333/0001-81')).toBe('11.222.333/0001-81'));
+  it('formata CNPJ alfanumérico', () =>
+    expect(getCNPJFormatted('12ABC34501DE35')).toBe('12.ABC.345/01DE-35'));
 });
 
 // ============================

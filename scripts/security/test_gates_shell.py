@@ -93,6 +93,8 @@ class ZodCoverage(_MiniRepo):
             "multilinha": "const b = await req.json();\nconst p = Schema\n  .safeParse(\n    b,\n  );\n",
             "crlf": "const b = await req.json();\r\nvalidatePayload(S, b);\r\n",
             "parse-json-body": "const j = await parseJsonBody(req, 'x');\nvalidatePayload(S, j.data);\n",
+            "texto-versionado": "const raw = await req.text();\nvalidateVersionedContract(req, JSON.parse(raw), o);\n",
+            "form-safe-parse": "const f = await req.formData();\nSchema.safeParse({ a: f.get('a') });\n",
             "sem-corpo-json": "export default () => new Response('ok');\n",
             "vazio": "",
         }
@@ -116,6 +118,8 @@ class ZodCoverage(_MiniRepo):
             "clone-multilinha": "const b = await req\n  .clone()\n  .json()\n  .catch(() => null);\n",
             "request": "const b = await request.json();\n",
             "parse-json-body-sem-validar": "const j = await parseJsonBody(req, 'x');\nreturn new Response(JSON.stringify(j.data));\n",
+            "texto-sem-validar": "const raw = await req.text();\nconst b = JSON.parse(raw);\n",
+            "form-sem-validar": "const f = await req.formData();\nconst a = f.get('a');\n",
             "com espaço": "const b = await req.json();\n",
             "nome_com-hifen_e_underscore": "const b = await req.json();\n",
         }
