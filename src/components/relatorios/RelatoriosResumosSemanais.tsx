@@ -52,7 +52,7 @@ export function RelatoriosResumosSemanais() {
                   className={`w-full text-left p-4 rounded-xl border transition-all ${
                     selectedResumo?.id === resumo.id
                       ? 'bg-primary/10 border-primary/30 ring-1 ring-primary/20'
-                      : 'bg-card/5 border-white/10 hover:border-white/20 hover:bg-card/10'
+                      : 'bg-card/5 border-line-2 hover:border-line-2 hover:bg-card/10'
                   }`}
                 >
                   <div className="flex justify-between items-start mb-2">
@@ -97,8 +97,8 @@ export function RelatoriosResumosSemanais() {
               exit={{ opacity: 0, x: -20 }}
               className="space-y-6"
             >
-              <Card className="bg-card/5 border-white/10 backdrop-blur-xl h-[600px] flex flex-col">
-                <CardHeader className="border-b border-white/10 flex-shrink-0">
+              <Card className="bg-card/5 border-line-2 backdrop-blur-xl h-[600px] flex flex-col">
+                <CardHeader className="border-b border-line-2 flex-shrink-0">
                   <div className="flex justify-between items-center">
                     <div>
                       <CardTitle className="text-foreground flex items-center gap-2">
@@ -115,7 +115,7 @@ export function RelatoriosResumosSemanais() {
                       <Button
                         variant="outline"
                         size="sm"
-                        className="bg-card/5 border-white/10 text-foreground"
+                        className="bg-card/5 border-line-2 text-foreground"
                       >
                         <Download className="h-4 w-4 mr-2" />
                         PDF
@@ -123,7 +123,7 @@ export function RelatoriosResumosSemanais() {
                       <Button
                         variant="outline"
                         size="sm"
-                        className="bg-card/5 border-white/10 text-foreground"
+                        className="bg-card/5 border-line-2 text-foreground"
                       >
                         <Mail className="h-4 w-4 mr-2" />
                         Reenviar
@@ -141,7 +141,7 @@ export function RelatoriosResumosSemanais() {
               </Card>
             </motion.div>
           ) : (
-            <div className="h-[600px] rounded-xl border border-dashed border-white/10 flex flex-col items-center justify-center text-foreground/20 p-8 text-center">
+            <div className="h-[600px] rounded-xl border border-dashed border-line-2 flex flex-col items-center justify-center text-foreground/20 p-8 text-center">
               <Sparkles className="h-12 w-12 mb-4 opacity-10" />
               <h3 className="text-lg font-bold text-foreground/40 mb-2">Selecione um resumo</h3>
               <p className="max-w-xs text-sm">

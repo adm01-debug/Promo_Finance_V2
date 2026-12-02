@@ -7,23 +7,26 @@ import type { ActionResult } from './types';
 export async function gerarRelatorio(tipo: string): Promise<ActionResult> {
   switch (tipo) {
     case 'fluxo_caixa': {
-      const { data: contasPagar } = await supabase
+      const { data: contasPagar, error: erroContasPagar } = await supabase
         .from('contas_pagar')
         .select('data_vencimento, valor, status')
         // 'vencido' incluido, igual ao lado de contas_receber logo abaixo.
         .in('status', ['pendente', 'vencido'])
         .order('data_vencimento');
+      if (erroContasPagar) throw erroContasPagar;
 
-      const { data: contasReceber } = await supabase
+      const { data: contasReceber, error: erroContasReceber } = await supabase
         .from('contas_receber')
         .select('data_vencimento, valor, status')
         .in('status', ['pendente', 'vencido'])
         .order('data_vencimento');
+      if (erroContasReceber) throw erroContasReceber;
 
-      const { data: saldos } = await supabase
+      const { data: saldos, error: erroSaldos } = await supabase
         .from('contas_bancarias')
         .select('saldo_atual')
         .eq('ativo', true);
+      if (erroSaldos) throw erroSaldos;
 
       const saldoInicial = saldos?.reduce((sum, c) => sum + Number(c.saldo_atual), 0) || 0;
       const fluxoPorData = new Map<string, { receitas: number; despesas: number }>();
@@ -61,12 +64,13 @@ export async function gerarRelatorio(tipo: string): Promise<ActionResult> {
     }
 
     case 'contas_pagar': {
-      const { data } = await supabase
+      const { data, error: erroLeitura } = await supabase
         .from('contas_pagar')
         .select('*')
         // 'vencido' incluido, igual ao relatorio de contas a receber abaixo.
         .in('status', ['pendente', 'vencido'])
         .order('data_vencimento');
+      if (erroLeitura) throw erroLeitura;
 
       if (!data || data.length === 0) {
         return { success: false, message: 'Não há contas a pagar pendentes' };
@@ -81,11 +85,12 @@ export async function gerarRelatorio(tipo: string): Promise<ActionResult> {
     }
 
     case 'contas_receber': {
-      const { data } = await supabase
+      const { data, error: erroLeitura } = await supabase
         .from('contas_receber')
         .select('*')
         .in('status', ['pendente', 'vencido'])
         .order('data_vencimento');
+      if (erroLeitura) throw erroLeitura;
 
       if (!data || data.length === 0) {
         return { success: false, message: 'Não há contas a receber pendentes' };
@@ -101,12 +106,13 @@ export async function gerarRelatorio(tipo: string): Promise<ActionResult> {
 
     case 'inadimplencia': {
       const hoje = todayISOLocal();
-      const { data } = await supabase
+      const { data, error: erroLeitura } = await supabase
         .from('contas_receber')
         .select('*, clientes(razao_social, score)')
         .lt('data_vencimento', hoje)
         .in('status', ['pendente', 'vencido'])
         .order('data_vencimento');
+      if (erroLeitura) throw erroLeitura;
 
       if (!data || data.length === 0) {
         return { success: true, message: 'Não há títulos em atraso - Excelente!' };

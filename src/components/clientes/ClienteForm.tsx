@@ -81,7 +81,7 @@ export function ClienteForm({ open, onOpenChange, cliente }: ClienteFormProps) {
   const { currentEmpresaId } = useAuth();
   const isEditing = !!cliente;
 
-  const form = useForm<ClienteFormData>({
+  const form = useForm<z.input<typeof clienteSchema>, unknown, ClienteFormData>({
     resolver: zodResolver(clienteSchema),
     defaultValues: {
       razao_social: '',

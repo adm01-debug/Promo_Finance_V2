@@ -21,6 +21,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/comp
 import { useScoringClientes, ClienteScore } from '@/hooks/useScoringClientes';
 import { formatCurrency } from '@/lib/formatters';
 import { motion } from 'framer-motion';
+import { clickable } from '@/lib/clickable';
 
 const CORES_CLASSIFICACAO: Record<string, string> = {
   A: 'bg-success',
@@ -72,9 +73,9 @@ export function ScoringClientesPanel() {
             className={`cursor-pointer transition-all ${
               filtroClassificacao === classificacao ? 'ring-2 ring-primary' : 'hover:shadow-md'
             }`}
-            onClick={() =>
+            {...clickable(() =>
               setFiltroClassificacao(filtroClassificacao === classificacao ? null : classificacao)
-            }
+            )}
           >
             <CardContent className="pt-4 pb-3">
               <div className="flex items-center justify-between">

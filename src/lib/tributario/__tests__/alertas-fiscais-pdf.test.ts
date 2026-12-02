@@ -93,16 +93,16 @@ describe('fundamentosDistintos', () => {
 });
 
 describe('gerarAlertasFiscaisPdf', () => {
-  it('gera um PDF com a tabela e a fundamentacao integral', () => {
-    const doc = gerarAlertasFiscaisPdf([
+  it('gera um PDF com a tabela e a fundamentacao integral', async () => {
+    const doc = await gerarAlertasFiscaisPdf([
       nota([{ codigo: 'REG-011', campo: 'cClassTrib', mensagem: 'CST divergente', fundamento }]),
     ]);
     expect(doc.getNumberOfPages()).toBeGreaterThanOrEqual(1);
     expect(doc.output('arraybuffer').byteLength).toBeGreaterThan(1000);
   });
 
-  it('gera PDF vazio sem alerta e sem fundamento', () => {
-    const doc = gerarAlertasFiscaisPdf([nota([])]);
+  it('gera PDF vazio sem alerta e sem fundamento', async () => {
+    const doc = await gerarAlertasFiscaisPdf([nota([])]);
     expect(doc.getNumberOfPages()).toBe(1);
   });
 });

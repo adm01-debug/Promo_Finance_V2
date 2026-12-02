@@ -2,6 +2,7 @@
 // Cada linha = uma partida; agrupa por lancamento_ref
 
 import type { PlanoContaRow } from '@/hooks/usePlanoContas';
+import { todayISOLocal } from '@/lib/formatters';
 
 export interface ParsedPartida {
   conta_id: string;
@@ -353,7 +354,7 @@ export async function parseLancamentosCsv(
 }
 
 export function downloadLancamentosCsvTemplate() {
-  const today = new Date().toISOString().slice(0, 10);
+  const today = todayISOLocal();
   const headers = [...HEADER_REQUIRED, ...HEADER_OPTIONAL].join(';');
   const example = [
     `1;${today};Pgto fornecedor NF 12345;2.1.01;D;1500,00;Parcela 1/3`,

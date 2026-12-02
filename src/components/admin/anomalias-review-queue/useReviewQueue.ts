@@ -286,11 +286,12 @@ export function useReviewQueue({ open, severidadeFilter }: Options) {
         if (err instanceof AnomaliaJaRevisadaError) {
           setTransicionando(true);
           try {
-            const { data } = await supabase
+            const { data, error: erroLeitura } = await supabase
               .from('anomalias_detectadas')
               .select('*')
               .eq('id', alvo.id)
               .maybeSingle();
+            if (erroLeitura) throw erroLeitura;
             if (data) {
               await notificarConflito(alvo, data as Anomalia);
             } else {

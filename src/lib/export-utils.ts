@@ -3,6 +3,7 @@
 import DOMPurify from 'dompurify';
 import { toast } from 'sonner';
 import { formatCurrency, formatDate, todayISOLocal } from './formatters';
+import { abrirAbaVazia } from '@/lib/open-external';
 
 export interface ExportColumn<T> {
   key: keyof T | string;
@@ -124,8 +125,8 @@ export function exportToPDF<T extends object>(
   }
 ): void {
   // Criar HTML para impressão
-  // 'noopener' faria window.open devolver null; o vínculo é cortado logo abaixo.
-  const printWindow = window.open('', '_blank');
+  // abrirAbaVazia já corta o opener ('noopener' faria window.open devolver null).
+  const printWindow = abrirAbaVazia();
   if (!printWindow) {
     toast.error('Permita pop-ups para exportar PDF');
     return;

@@ -67,6 +67,7 @@ export function TablePagination({
       <div className="flex items-center gap-1">
         {/* First page - hidden on mobile */}
         <Button
+          aria-label="Primeira página"
           variant="outline"
           size="icon"
           className="hidden sm:flex h-10 w-10 rounded-xl bg-muted/50 border-border dark:bg-card/5 dark:border-white/10 hover:bg-primary/20 hover:text-primary transition-all"
@@ -76,6 +77,7 @@ export function TablePagination({
           <ChevronsLeft className="h-4 w-4" />
         </Button>
         <Button
+          aria-label="Página anterior"
           variant="outline"
           size="icon"
           className="h-10 w-10 rounded-xl bg-muted/50 border-border dark:bg-card/5 dark:border-white/10 hover:bg-primary/20 hover:text-primary transition-all"
@@ -94,6 +96,7 @@ export function TablePagination({
         </div>
 
         <Button
+          aria-label="Próxima página"
           variant="outline"
           size="icon"
           className="h-10 w-10 rounded-xl bg-muted/50 border-border dark:bg-card/5 dark:border-white/10 hover:bg-primary/20 hover:text-primary transition-all"
@@ -103,6 +106,7 @@ export function TablePagination({
           <ChevronRight className="h-4 w-4" />
         </Button>
         <Button
+          aria-label="Última página"
           variant="outline"
           size="icon"
           className="hidden sm:flex h-10 w-10 rounded-xl bg-muted/50 border-border dark:bg-card/5 dark:border-white/10 hover:bg-primary/20 hover:text-primary transition-all"

@@ -131,7 +131,8 @@ export default function NotasFiscais() {
             </Button>
           </DialogTrigger>
           <DialogContent aria-describedby={undefined} className="max-w-3xl">
-            <DialogHeader>
+            {/* Header sticky cobrindo o padding superior (sm:p-10) ao rolar o formulário. */}
+            <DialogHeader className="sm:-top-10 sm:-mt-10 sm:pt-10">
               <DialogTitle className="flex items-center gap-2">
                 <FileText className="h-5 w-5" /> Emitir Nova NF-e
               </DialogTitle>

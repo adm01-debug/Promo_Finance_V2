@@ -2,7 +2,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { exigirEmpresa } from '@/lib/escopoEmpresa';
 import { toast } from 'sonner';
-import { toISOLocal } from '@/lib/formatters';
+import { toISOLocal, parseDateOnly } from '@/lib/formatters';
 import { ALIQUOTAS_TRANSICAO, REGIMES_ESPECIAIS } from '@/types/reforma-tributaria';
 
 export interface OperacaoTributavel {
@@ -179,7 +179,7 @@ export function useOperacoesTributaveis(empresaId?: string) {
   // Criar operação com cálculo automático
   const criarOperacao = useMutation({
     mutationFn: async (input: CreateOperacaoInput) => {
-      const ano = new Date(input.data_operacao).getFullYear();
+      const ano = parseDateOnly(input.data_operacao).getFullYear();
       const aliquotas = obterAliquotasAno(ano);
       const reducao = obterReducaoRegime(input.regime_especial);
 

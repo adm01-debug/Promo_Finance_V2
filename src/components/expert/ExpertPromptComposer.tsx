@@ -64,6 +64,7 @@ export function ExpertPromptComposer({
               disabled={isLoading}
             />
             <Button
+              aria-label="Enviar pergunta"
               type="submit"
               size="icon"
               disabled={!input.trim() || isLoading}

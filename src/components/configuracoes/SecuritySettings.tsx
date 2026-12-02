@@ -15,6 +15,7 @@ import {
 } from '@/components/ui/dialog';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
+import { useConfirm } from '@/hooks/useConfirm';
 import { toast } from 'sonner';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
@@ -71,6 +72,7 @@ export function SecuritySettings() {
   const [newIp, setNewIp] = useState('');
   const [newIpDesc, setNewIpDesc] = useState('');
   const [ipError, setIpError] = useState('');
+  const { confirmar, confirmDialog } = useConfirm();
 
   // Buscar configurações de segurança
   const { data: settings, isLoading: loadingSettings } = useQuery({
@@ -312,9 +314,14 @@ export function SecuritySettings() {
                         {ip.ativo ? 'Ativo' : 'Inativo'}
                       </Badge>
                       <Button
+                        aria-label="Remover IP"
                         size="icon"
                         variant="ghost"
-                        onClick={() => deleteIpMutation.mutate(ip.id)}
+                        onClick={() =>
+                          confirmar({ title: `Remover o IP ${ip.ip_address}?` }, () =>
+                            deleteIpMutation.mutate(ip.id)
+                          )
+                        }
                         disabled={deleteIpMutation.isPending}
                       >
                         <Trash2 className="h-4 w-4 text-destructive" />
@@ -419,6 +426,7 @@ export function SecuritySettings() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+      {confirmDialog}
     </div>
   );
 }

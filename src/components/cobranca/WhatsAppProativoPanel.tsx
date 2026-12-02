@@ -22,6 +22,8 @@ import { Textarea } from '@/components/ui/textarea';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { formatCurrency } from '@/lib/formatters';
+import { openExternal } from '@/lib/open-external';
+import { clickable } from '@/lib/clickable';
 
 interface AlertaWhatsApp {
   tipo: 'vencimento' | 'inadimplencia' | 'meta' | 'fluxo' | 'oportunidade';
@@ -97,7 +99,7 @@ export function WhatsAppProativoPanel() {
       });
       if (error) throw error;
       if (data?.whatsapp_link) {
-        window.open(data.whatsapp_link, '_blank');
+        openExternal(data.whatsapp_link);
         setSentIds((prev) => new Set(prev).add(idx));
         toast.success(`Mensagem gerada para ${alerta.cliente_nome}`);
       }
@@ -307,10 +309,10 @@ export function WhatsAppProativoPanel() {
                       ) : (
                         <div
                           className="text-sm text-muted-foreground bg-muted/30 rounded-lg p-2.5 cursor-pointer hover:bg-muted/50 transition-colors"
-                          onClick={() => {
+                          {...clickable(() => {
                             setEditingIdx(idx);
                             setEditText(alerta.mensagem);
-                          }}
+                          })}
                           title="Clique para editar"
                         >
                           "{alerta.mensagem}"

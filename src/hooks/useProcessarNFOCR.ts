@@ -1,4 +1,4 @@
-import { useMutation, useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 
@@ -33,6 +33,7 @@ async function fileToBase64(file: File): Promise<string> {
  * that only need the upload capability.
  */
 export function useProcessarNFMutation(empresaId?: string) {
+  const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async (file: File) => {
       const base64 = await fileToBase64(file);
@@ -48,6 +49,8 @@ export function useProcessarNFMutation(empresaId?: string) {
       return data as { success: boolean; id: string; dados_extraidos: DadosExtraidosNF };
     },
     onSuccess: () => {
+      // A Edge Function grava em notas_fiscais_ocr (E-054).
+      void queryClient.invalidateQueries({ queryKey: ['notas-fiscais-ocr'] });
       toast.success('Nota fiscal processada com sucesso');
     },
     onError: (e: Error) => toast.error(`Erro ao processar NF: ${e.message}`),

@@ -201,11 +201,12 @@ export async function estornarCreditosCancelados(ids: number[]) {
         continue;
       }
 
-      const { data: nota } = await supabase
+      const { data: nota, error: erroNota } = await supabase
         .from('notas_fiscais')
         .select('id')
         .eq('chave_acesso', chave)
         .maybeSingle();
+      if (erroNota) throw erroNota;
 
       if (!nota?.id) {
         pendentes.push(String(id));

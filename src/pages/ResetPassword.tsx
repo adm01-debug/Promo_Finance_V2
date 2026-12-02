@@ -1,7 +1,8 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
+import { BackButton } from '@/components/navigation/BackButton';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -9,6 +10,29 @@ import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { logger } from '@/lib/logger';
 import { KeyRound, Loader2, CheckCircle2, Eye, EyeOff, ShieldCheck } from 'lucide-react';
+import { REGRAS_SENHA, erroSenhaForte } from '@/lib/senha-regras';
+
+/**
+ * Método de autenticação (claim `amr`) que prova posse do link de
+ * `resetPasswordForEmail`. Com PKCE o supabase-js não emite PASSWORD_RECOVERY
+ * na troca do code (só SIGNED_IN), então a sessão de recuperação é reconhecida
+ * pelo `amr`. Só `recovery` serve: `magiclink`/`otp` ficam de fora porque o
+ * login SSO (sso-callback) abre a sessão por magic link, e aceitá-los deixaria
+ * quem entrou pelo IdP gravar uma senha local sem informar a atual.
+ */
+const METODOS_RECUPERACAO = new Set(['recovery']);
+const JANELA_RECUPERACAO_S = 60 * 60;
+
+/** Lê `error_description` (ou `error`) do query string ou do hash do link. */
+function erroDoLink(): string | null {
+  const query = new URLSearchParams(window.location.search);
+  const hash = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+  for (const p of [query, hash]) {
+    const descricao = p.get('error_description') ?? p.get('error');
+    if (descricao) return descricao;
+  }
+  return null;
+}
 
 export default function ResetPassword() {
   const navigate = useNavigate();
@@ -21,42 +45,71 @@ export default function ResetPassword() {
   const [errors, setErrors] = useState<{ password?: string; confirm?: string }>({});
   const [isValidSession, setIsValidSession] = useState(false);
   const [checkingSession, setCheckingSession] = useState(true);
+  const [linkError] = useState<string | null>(erroDoLink);
+  const redirectTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    // Listen for PASSWORD_RECOVERY event from the auth link
+    let ativo = true;
+    if (linkError) {
+      setCheckingSession(false);
+      return;
+    }
+
+    // Link de recuperação (fluxo implícito / verifyOtp): evento explícito.
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((event) => {
-      if (event === 'PASSWORD_RECOVERY') {
+      if (event === 'PASSWORD_RECOVERY' && ativo) {
         setIsValidSession(true);
         setCheckingSession(false);
       }
     });
 
-    // Also check if we already have a session (user clicked recovery link)
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      if (session) {
-        setIsValidSession(true);
+    // getSession espera a troca do code (PKCE) terminar; só aceita a sessão se
+    // ela veio do link de e-mail há pouco — não basta estar logado.
+    (async () => {
+      try {
+        const {
+          data: { session },
+        } = await supabase.auth.getSession();
+        let recuperacao = false;
+        if (session) {
+          const { data } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+          const agora = Math.floor(Date.now() / 1000);
+          recuperacao = (data?.currentAuthenticationMethods ?? []).some(
+            (m) => METODOS_RECUPERACAO.has(m.method) && agora - m.timestamp <= JANELA_RECUPERACAO_S
+          );
+        }
+        if (ativo && recuperacao) setIsValidSession(true);
+      } catch (err) {
+        logger.warn('[ResetPassword] falha ao verificar a sessão de recuperação', err);
+      } finally {
+        if (ativo) setCheckingSession(false);
       }
-      setCheckingSession(false);
-    });
+    })();
 
-    return () => subscription.unsubscribe();
-  }, []);
+    return () => {
+      ativo = false;
+      subscription.unsubscribe();
+    };
+  }, [linkError]);
+
+  // Desmontou antes dos 3 s (navegou para outra rota): não dispara o signOut.
+  useEffect(
+    () => () => {
+      if (redirectTimer.current) clearTimeout(redirectTimer.current);
+    },
+    []
+  );
 
   const validate = (): boolean => {
     const newErrors: { password?: string; confirm?: string } = {};
 
     if (!password) {
       newErrors.password = 'Nova senha é obrigatória';
-    } else if (password.length < 8) {
-      newErrors.password = 'Senha deve ter no mínimo 8 caracteres';
-    } else if (!/[A-Z]/.test(password)) {
-      newErrors.password = 'Senha deve conter pelo menos uma letra maiúscula';
-    } else if (!/[0-9]/.test(password)) {
-      newErrors.password = 'Senha deve conter pelo menos um número';
-    } else if (!/[!@#$%^&*(),.?":{}|<>]/.test(password)) {
-      newErrors.password = 'Senha deve conter pelo menos um caractere especial';
+    } else {
+      const erro = erroSenhaForte(password);
+      if (erro) newErrors.password = erro;
     }
 
     if (!confirmPassword) {
@@ -79,7 +132,7 @@ export default function ResetPassword() {
 
       if (error) {
         logger.error('Erro ao redefinir senha:', error);
-        if (error.message.includes('same_password')) {
+        if (error.code === 'same_password') {
           toast.error('A nova senha não pode ser igual à senha anterior');
         } else {
           toast.error('Erro ao redefinir senha. Tente novamente.');
@@ -91,7 +144,7 @@ export default function ResetPassword() {
       toast.success('Senha redefinida com sucesso!');
 
       // Sign out and redirect to login after 3 seconds
-      setTimeout(async () => {
+      redirectTimer.current = setTimeout(async () => {
         await supabase.auth.signOut();
         navigate('/auth', { replace: true });
       }, 3000);
@@ -124,9 +177,18 @@ export default function ResetPassword() {
               Este link de recuperação de senha é inválido ou já expirou. Solicite um novo reset de
               senha.
             </p>
-            <Button onClick={() => navigate('/auth')} className="w-full">
-              Voltar ao Login
-            </Button>
+            {linkError && (
+              <p className="text-sm text-destructive" data-testid="reset-link-error">
+                {linkError}
+              </p>
+            )}
+            <BackButton
+              placement="page"
+              showLabel
+              fallbackPath="/auth"
+              label="Voltar ao Login"
+              className="w-full"
+            />
           </CardContent>
         </Card>
       </div>
@@ -251,16 +313,11 @@ export default function ResetPassword() {
               <div className="text-xs text-muted-foreground space-y-1">
                 <p>A senha deve conter:</p>
                 <ul className="list-disc list-inside space-y-0.5">
-                  <li className={password.length >= 8 ? 'text-success' : ''}>
-                    Mínimo 8 caracteres
-                  </li>
-                  <li className={/[A-Z]/.test(password) ? 'text-success' : ''}>
-                    Uma letra maiúscula
-                  </li>
-                  <li className={/[0-9]/.test(password) ? 'text-success' : ''}>Um número</li>
-                  <li className={/[!@#$%^&*(),.?":{}|<>]/.test(password) ? 'text-success' : ''}>
-                    Um caractere especial
-                  </li>
+                  {REGRAS_SENHA.map((regra) => (
+                    <li key={regra.id} className={regra.ok(password) ? 'text-success' : ''}>
+                      {regra.rotulo}
+                    </li>
+                  ))}
                 </ul>
               </div>
 

@@ -36,7 +36,8 @@ export function ConciliacaoAuditPanel() {
   const { data: profiles } = useQuery({
     queryKey: ['profiles-audit'],
     queryFn: async () => {
-      const { data } = await supabase.from('profiles').select('id, full_name');
+      const { data, error: erroLeitura } = await supabase.from('profiles').select('id, full_name');
+      if (erroLeitura) throw erroLeitura;
       return data || [];
     },
   });
@@ -44,7 +45,10 @@ export function ConciliacaoAuditPanel() {
   const { data: accounts } = useQuery({
     queryKey: ['accounts-audit'],
     queryFn: async () => {
-      const { data } = await supabase.from('contas_bancarias').select('id, nome, banco');
+      const { data, error: erroLeitura } = await supabase
+        .from('contas_bancarias')
+        .select('id, nome, banco');
+      if (erroLeitura) throw erroLeitura;
       return data || [];
     },
   });

@@ -12,8 +12,7 @@ import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { formatCurrency, formatDate } from '@/lib/formatters';
 import { toast } from 'sonner';
-import jsPDF from 'jspdf';
-import autoTable from 'jspdf-autotable';
+import { carregarJsPDF } from '@/lib/jspdf-lazy';
 
 interface ItemNFe {
   codigo: string;
@@ -60,9 +59,10 @@ export function DANFEGenerator({ nota, open, onOpenChange }: DANFEGeneratorProps
 
   if (!nota) return null;
 
-  const generatePDF = () => {
+  const generatePDF = async () => {
     setGenerating(true);
     try {
+      const { jsPDF, autoTable } = await carregarJsPDF();
       const doc = new jsPDF();
       const pageWidth = doc.internal.pageSize.getWidth();
 
