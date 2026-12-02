@@ -45,7 +45,6 @@ function montarFrom() {
       'lt',
       'gt',
       'order',
-      'or',
       'not',
       'is',
       'limit',
@@ -56,6 +55,14 @@ function montarFrom() {
     }
     alvo.eq = (col: string, val: unknown) => {
       if (col === 'empresa_id') filtrosEmpresa.push([tabela, 'eq', val]);
+      return alvo;
+    };
+    // `usePlanoContas` filtra por `.or('empresa_id.eq.<id>,empresa_id.is.null')`
+    // para trazer também as contas globais: o id vai extraído da expressão.
+    alvo.or = (expr: unknown) => {
+      // `valorPostgrest` entrega o id entre aspas (evita injeção no filtro).
+      const m = typeof expr === 'string' && expr.match(/empresa_id\.eq\."?([^",)]+)"?/);
+      if (m) filtrosEmpresa.push([tabela, 'or', m[1]]);
       return alvo;
     };
     alvo.in = (col: string, val: unknown) => {
@@ -92,6 +99,9 @@ const { useAcoesRecomendadas } = await import('@/hooks/useAcoesRecomendadas');
 const { useHealthScoreOperacional } = await import('@/hooks/useHealthScoreOperacional');
 const { useAuditoriaLancamentos } = await import('@/hooks/useAuditoriaLancamentos');
 const alertas = await import('@/hooks/useAlertas');
+const views = await import('@/hooks/useViews');
+const regua = await import('@/hooks/useReguaCobranca');
+const { usePlanoContas } = await import('@/hooks/usePlanoContas');
 
 function wrapper({ children }: { children: ReactNode }) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
@@ -151,6 +161,18 @@ const hooksPorParametro: [string, (escopo: string | string[] | undefined) => unk
     'useAuditoriaLancamentos',
     (e) => useAuditoriaLancamentos({ empresaId: e as string | undefined }),
   ],
+  ['useSaldosContas', (e) => views.useSaldosContas(e as string | undefined)],
+  ['useDREMensal', (e) => views.useDREMensal(e as string | undefined)],
+  ['useFluxoCaixaView', (e) => views.useFluxoCaixaView(e as string | undefined)],
+  ['useFluxoCaixaDiario', (e) => views.useFluxoCaixaDiario(e as string | undefined)],
+  ['useDSOAging', (e) => views.useDSOAging(e as string | undefined)],
+  ['useGastosCentroCusto', (e) => views.useGastosCentroCusto(e as string | undefined)],
+  ['useMetricasCobranca', (e) => views.useMetricasCobranca(e as string | undefined)],
+  ['useTransferenciasPainel', (e) => views.useTransferenciasPainel(e as string | undefined)],
+  ['useReguaCobranca', (e) => regua.useReguaCobranca(e as string | undefined)],
+  ['useTemplatesCobranca', (e) => regua.useTemplatesCobranca(e as string | undefined)],
+  ['useExecucoesCobranca', (e) => regua.useExecucoesCobranca(e as string | undefined)],
+  ['usePlanoContas', (e) => usePlanoContas(e as string | undefined)],
 ];
 
 /** Hooks multiempresa: aceitam a lista explícita da visão "Todas". */
@@ -222,7 +244,7 @@ describe('E-051 — escopo de empresa fail-closed', () => {
       await deixarRodar();
       expect(filtrosEmpresa).toHaveLength(from.mock.calls.length);
       for (const [, metodo, val] of filtrosEmpresa) {
-        expect(metodo === 'eq' ? val : (val as string[]).join(',')).toBe('e1');
+        expect(metodo === 'in' ? (val as string[]).join(',') : val).toBe('e1');
       }
     });
 
