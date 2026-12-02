@@ -1,4 +1,6 @@
 import { Check } from 'lucide-react';
+import { format } from 'date-fns';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { cn } from '@/lib/utils';
 import { AnimatedCounter } from '@/components/reforma-tributaria/AnimatedCounter';
 import { STEPS, type Step } from './SpedEcdWizardConfig';
@@ -129,5 +131,24 @@ export function KpiCard({ label, value }: { label: string; value: number }) {
         <AnimatedCounter value={value} formatFn={(v) => Math.round(v).toLocaleString('pt-BR')} />
       </p>
     </div>
+  );
+}
+
+/**
+ * Avisa que o passo exibido veio de rascunho (N-136). Sem isso a retomada é
+ * silenciosa: a pessoa acha que está começando e a obrigação pode já ter sido
+ * entregue nesse meio-tempo.
+ */
+export function RascunhoRetomadoAviso({ ts }: { ts: number | null }) {
+  if (!ts) return null;
+  return (
+    <Alert variant="info">
+      <AlertTitle className="text-xs">
+        Rascunho de {format(new Date(ts), "dd/MM 'às' HH:mm")}
+      </AlertTitle>
+      <AlertDescription className="text-xs">
+        O wizard retomou deste passo. Confira se a obrigação ainda está pendente.
+      </AlertDescription>
+    </Alert>
   );
 }
