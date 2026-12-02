@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
-import { ArrowLeft, Download, Loader2, RefreshCw, Search, Upload } from 'lucide-react';
+import { Download, Loader2, RefreshCw, Search, Upload } from 'lucide-react';
+import { BackButton } from '@/components/navigation/BackButton';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -106,11 +106,7 @@ export default function SharedFiltersAdmin() {
     >
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div className="flex items-center gap-3">
-          <Button variant="ghost" size="icon" asChild>
-            <Link to="/configuracoes" aria-label="Voltar">
-              <ArrowLeft className="h-4 w-4" />
-            </Link>
-          </Button>
+          <BackButton placement="page" />
           <div>
             <h1 className="text-2xl font-bold tracking-tight font-display">
               Permissões de filtros compartilhados
