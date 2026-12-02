@@ -2,6 +2,7 @@
 import { useMutation } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { invokeEdge, handleEdgeError } from '@/lib/edge-function-error';
+import { openExternal } from '@/lib/open-external';
 
 interface ExportacaoSped {
   url: string;
@@ -23,7 +24,7 @@ export function useExportarSped() {
       ),
     onSuccess: (data) => {
       toast.success(`SPED gerado (${data.total_linhas} linhas)`);
-      window.open(data.url, '_blank');
+      openExternal(data.url);
     },
     onError: (e) => handleEdgeError(e, 'Falha ao gerar SPED'),
   });

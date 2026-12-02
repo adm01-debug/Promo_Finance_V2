@@ -100,7 +100,7 @@ export function BenchmarkSetorialCard({ empresaId }: Props) {
         : 'Na mediana do setor';
 
   return (
-    <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-xl ring-1 ring-white/10 rounded-[2.5rem] overflow-hidden">
+    <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-xl ring-1 ring-line-2 rounded-[2.5rem] overflow-hidden">
       <CardHeader className="pb-3">
         <div className="flex items-center justify-between">
           <CardTitle className="text-base flex items-center gap-2">

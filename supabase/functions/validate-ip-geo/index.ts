@@ -6,8 +6,12 @@
 // - Registra tentativa em auth_logs para rastreabilidade
 //
 // Rota: POST /functions/v1/validate-ip-geo
-// Body: { email?: string }
+// Body: { email?: string } | { session_id: uuid }
 // Resposta: { allowed: boolean, reason?: string, ip: string, country: string|null }
+//
+// Com `session_id` (E-012), grava o IP resolvido aqui em user_sessions.ip_address
+// com o JWT do chamador (RLS: só a própria sessão) — o navegador não informa IP.
+// Resposta: { recorded: boolean, ip: string|null }
 //
 // verify_jwt = false — chamada antes do login. Não retorna dados sensíveis.
 
@@ -21,7 +25,12 @@ import { problem } from '../_shared/http-errors.ts';
 
 // max(254): limite prático de RFC 5321 — evita gravar strings arbitrariamente
 // grandes em auth_logs.metadata.email_informado (endpoint pré-login, sem auth).
-const _IpGeoSchema = z.object({ email: z.string().email().max(254).optional() }).partial();
+const _IpGeoSchema = z
+  .object({
+    email: z.string().email().max(254).optional(),
+    session_id: z.string().uuid().optional(),
+  })
+  .partial();
 
 interface GeoLookup {
   ip: string;
@@ -89,18 +98,43 @@ Deno.serve(
     }
     const admin = createClient(url, key);
 
-    let body: { email?: string } = {};
+    let body: { email?: string; session_id?: string } = {};
     try {
       const _raw = await req.json();
       const _v = await validateContract(_IpGeoSchema, _raw, req);
       if (!_v.success) return _v.response;
-      body = _v.data as { email?: string };
+      body = _v.data as { email?: string; session_id?: string };
     } catch {
       // ok — body opcional
     }
     const email = (body.email ?? '').toString().toLowerCase().trim() || null;
 
     const ip = await resolveClientIp(req);
+
+    // E-012: registro do IP da sessão (pós-login). A escrita usa o JWT de quem
+    // chamou (não o service_role): a RLS de user_sessions ("Users can update own
+    // sessions") só deixa gravar na sessão do próprio usuário; anon ou sessão de
+    // outro usuário atualizam 0 linhas.
+    if (body.session_id) {
+      const json = (b: unknown, status = 200) =>
+        new Response(JSON.stringify(b), {
+          status,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        });
+      const anonKey = Deno.env.get('SUPABASE_ANON_KEY');
+      const authHeader = req.headers.get('Authorization');
+      if (!anonKey || !authHeader) return problem(req, 'UNAUTHORIZED', 'Unauthorized');
+      if (!ip) return json({ recorded: false, ip: null });
+      const clienteDoUsuario = createClient(url, anonKey, {
+        global: { headers: { Authorization: authHeader } },
+      });
+      const { data: linhas, error: upErr } = await clienteDoUsuario
+        .from('user_sessions')
+        .update({ ip_address: ip })
+        .eq('id', body.session_id)
+        .select('id');
+      return json({ recorded: !upErr && (linhas?.length ?? 0) > 0, ip });
+    }
     if (!ip) {
       // Sem IP resolvido, não podemos afirmar bloqueio nem liberação — negar por padrão
       // é seguro, mas quebraria previews sem proxy. Optamos por permitir e registrar.

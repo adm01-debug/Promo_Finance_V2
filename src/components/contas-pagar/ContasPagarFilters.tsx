@@ -76,7 +76,7 @@ export const ContasPagarFilters = forwardRef<HTMLDivElement, ContasPagarFiltersP
               <SelectTrigger className="border-none bg-transparent hover:bg-card/5 h-10 rounded-xl font-bold text-xs focus:ring-0">
                 <SelectValue placeholder="Status" />
               </SelectTrigger>
-              <SelectContent className="bg-background/95 backdrop-blur-xl border-white/10 rounded-xl">
+              <SelectContent className="bg-background/95 backdrop-blur-xl border-line-2 rounded-xl">
                 <SelectItem value="all">Global Status</SelectItem>
                 <SelectItem value="pendente">Pendente</SelectItem>
                 <SelectItem value="vencido">Vencido</SelectItem>
@@ -93,7 +93,7 @@ export const ContasPagarFilters = forwardRef<HTMLDivElement, ContasPagarFiltersP
               <SelectTrigger className="border-none bg-transparent hover:bg-card/5 h-10 rounded-xl font-bold text-xs focus:ring-0">
                 <SelectValue placeholder="Centro Custo" />
               </SelectTrigger>
-              <SelectContent className="bg-background/95 backdrop-blur-xl border-white/10 rounded-xl">
+              <SelectContent className="bg-background/95 backdrop-blur-xl border-line-2 rounded-xl">
                 <SelectItem value="all">Cost Centers</SelectItem>
                 {centrosCusto.map((cc) => (
                   <SelectItem key={cc.id} value={cc.id}>
@@ -110,7 +110,7 @@ export const ContasPagarFilters = forwardRef<HTMLDivElement, ContasPagarFiltersP
               <SelectTrigger className="border-none bg-transparent hover:bg-card/5 h-10 rounded-xl font-bold text-xs focus:ring-0">
                 <SelectValue placeholder="Aprovação" />
               </SelectTrigger>
-              <SelectContent className="bg-background/95 backdrop-blur-xl border-white/10 rounded-xl">
+              <SelectContent className="bg-background/95 backdrop-blur-xl border-line-2 rounded-xl">
                 <SelectItem value="all">Governance Status</SelectItem>
                 <SelectItem value="pendente_aprovacao">
                   <div className="flex items-center gap-2">
@@ -132,7 +132,7 @@ export const ContasPagarFilters = forwardRef<HTMLDivElement, ContasPagarFiltersP
               <SelectTrigger className="border-none bg-transparent hover:bg-card/5 h-10 rounded-xl font-bold text-xs focus:ring-0">
                 <SelectValue placeholder="Ordenar" />
               </SelectTrigger>
-              <SelectContent className="bg-background/95 backdrop-blur-xl border-white/10 rounded-xl">
+              <SelectContent className="bg-background/95 backdrop-blur-xl border-line-2 rounded-xl">
                 <SelectItem value="prioridade_aprovacao">
                   <div className="flex items-center gap-2">
                     <ShieldAlert className="h-4 w-4 text-warning" />

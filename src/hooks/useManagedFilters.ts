@@ -257,12 +257,13 @@ export function useManagedFilters<T extends AnyFilters>(
     let remoteRow: ClearSnapshot<T>['remoteRow'] = null;
     if (user?.id) {
       try {
-        const { data } = await supabase
+        const { data, error: erroLeitura } = await supabase
           .from('user_active_filters')
           .select('user_id, entity_type, payload')
           .eq('user_id', user.id)
           .eq('entity_type', entityType)
           .maybeSingle();
+        if (erroLeitura) throw erroLeitura;
         if (data) remoteRow = data;
       } catch (e) {
         logger.warn('[useManagedFilters] snapshot read failed', { entityType, e });

@@ -19,6 +19,7 @@ import { ConformidadeFiscalTab } from '@/components/compliance/ConformidadeFisca
 import { EvidenciasTab } from '@/components/compliance/EvidenciasTab';
 import { VerificarIntegridadeTab } from '@/components/compliance/VerificarIntegridadeTab';
 import { useRealtimeAuditToasts } from '@/hooks/useRealtimeAuditToasts';
+import { PageHeader } from '@/components/layout/PageHeader';
 
 export default function ComplianceAuditoria() {
   const [searchParams] = useSearchParams();
@@ -35,18 +36,11 @@ export default function ComplianceAuditoria() {
 
   return (
     <div className="container max-w-7xl mx-auto py-6 space-y-6">
-      <div className="flex items-center gap-3">
-        <div className="h-12 w-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
-          <ShieldCheck className="h-6 w-6" />
-        </div>
-        <div>
-          <h1 className="text-2xl font-bold font-display">Compliance & Auditoria</h1>
-          <p className="text-sm text-muted-foreground">
-            Trilhas de auditoria financeira, tributária e de sistema · pacotes de evidências
-            exportáveis
-          </p>
-        </div>
-      </div>
+      <PageHeader
+        title="Compliance & Auditoria"
+        subtitle="Trilhas de auditoria financeira, tributária e de sistema · pacotes de evidências exportáveis"
+        icon={ShieldCheck}
+      />
 
       <ComplianceKpis />
 

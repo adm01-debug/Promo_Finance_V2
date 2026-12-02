@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { valorRecebidoEfetivo } from '@/lib/financeiro/valor-recebido-efetivo';
+import { toISOLocal } from '@/lib/formatters';
 
 export interface DadosReaisAgregados {
   receitaBrutaAnual: number;
@@ -26,7 +27,7 @@ export function useCalculadoraDadosReais(empresaId: string | undefined, enabled 
     queryFn: async (): Promise<DadosReaisAgregados> => {
       const doze = new Date();
       doze.setMonth(doze.getMonth() - 12);
-      const dozeIso = doze.toISOString().slice(0, 10);
+      const dozeIso = toISOLocal(doze);
 
       const [receber, folha, nfe] = await Promise.all([
         supabase
@@ -45,6 +46,9 @@ export function useCalculadoraDadosReais(empresaId: string | undefined, enabled 
           .eq('empresa_id', empresaId!)
           .gte('data_emissao', dozeIso),
       ]);
+      if (receber.error) throw receber.error;
+      if (folha.error) throw folha.error;
+      if (nfe.error) throw nfe.error;
 
       // Receita efetivamente recebida: só títulos liquidados usam o helper
       // (nele 0 sem marcador de acordo = legado "não gravado" → nominal).

@@ -14,7 +14,7 @@ export function VencimentoCell({ conta }: { conta: ContaReceberWithRelations }) 
             'h-12 w-12 rounded-2xl flex items-center justify-center border transition-all duration-700 shadow-2xl group-hover:scale-105',
             overdueDays > 0 && conta.status !== 'pago'
               ? 'bg-destructive/10 border-destructive/30 text-destructive'
-              : 'bg-card/[0.03] border-white/10 text-primary-foreground/20'
+              : 'bg-card/[0.03] border-line-2 text-primary-foreground/20'
           )}
         >
           <Calendar className="h-5 w-5" />

@@ -9,6 +9,8 @@ import { logger } from '@/lib/logger';
 import { initTelemetry } from '@/lib/telemetry';
 import { initSentry } from '@/lib/error-tracking';
 import { env } from '@/config/env';
+import { verifySupabaseHealth } from '@/integrations/supabase/client';
+import { checarBackendNoBoot, htmlErroConfigBackend } from '@/lib/boot-health';
 
 // Inicializa telemetria de erros frontend (window.onerror + unhandledrejection).
 // Persiste em frontend_error_logs/frontend_performance_logs (Supabase) —
@@ -49,28 +51,13 @@ if (!rootElement) {
   );
 }
 
-// Health-check pós-boot: valida que o backend responde antes de montar a
-// árvore React. Se falhar (URL/anon key erradas, projeto pausado, offline
-// total), renderiza tela de erro em vez de app quebrado silencioso.
-(async () => {
-  const { verifySupabaseHealth } = await import('@/integrations/supabase/client');
-  const health = await verifySupabaseHealth();
-  if (!health.ok) {
-    logger.warn('[boot] Supabase health-check falhou', health);
-    // Só bloqueia se claramente não é offline transitório: status 401/403/404
-    // indicam configuração incorreta; ausência de status (network) deixa passar
-    // para não quebrar PWA offline.
-    const isConfigError = typeof health.status === 'number' && health.status >= 400;
-    if (isConfigError) {
-      rootElement.innerHTML = `
-        <div style="max-width:640px;margin:80px auto;padding:24px;font-family:system-ui,sans-serif;color:var(--t0,#0f172a)">
-          <h1 style="font-size:20px;margin:0 0 12px">Erro de configuração do backend</h1>
-          <p style="margin:0 0 8px">Não foi possível conectar ao Supabase (status <b>${health.status}</b>).</p>
-          <p style="margin:0 0 8px">Verifique <code>VITE_SUPABASE_URL</code> e <code>VITE_SUPABASE_PUBLISHABLE_KEY</code> no ambiente de build.</p>
-          <p style="margin:16px 0 0;color:var(--t2,#64748b);font-size:13px">Se você é usuário final, contate o administrador.</p>
-        </div>`;
-      return;
-    }
-  }
-  createRoot(rootElement).render(<App />);
-})();
+// E-071: renderiza já; o health-check corre em paralelo e não atrasa o FCP.
+// Só 401/403/404 (URL/anon key erradas, projeto inexistente) trocam o app pela
+// tela de erro de configuração; 5xx/429 e falha de rede deixam o app aberto.
+const root = createRoot(rootElement);
+root.render(<App />);
+
+void checarBackendNoBoot(verifySupabaseHealth, (status) => {
+  root.unmount();
+  rootElement.innerHTML = htmlErroConfigBackend(status);
+});

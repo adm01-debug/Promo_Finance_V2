@@ -56,7 +56,7 @@ export function OperacoesLista({ empresaId: empresaIdProp }: OperacoesListaProps
                 onChange={(e) => setBusca(e.target.value)}
               />
             </div>
-            <Button variant="outline" size="icon">
+            <Button aria-label="Exportar operações" variant="outline" size="icon">
               <Download className="h-4 w-4" />
             </Button>
           </div>

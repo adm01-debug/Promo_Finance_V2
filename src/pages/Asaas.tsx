@@ -39,6 +39,7 @@ import {
   BoletoPreviewDialog,
   QueueHistoryDialog,
 } from './Asaas.parts';
+import { openExternal } from '@/lib/open-external';
 
 const ASAAS_TABS = [
   'cobrancas',
@@ -137,7 +138,7 @@ export default function Asaas() {
     try {
       const result = await obterComprovante.mutateAsync(asaasId);
       if (result?.url) {
-        window.open(result.url, '_blank');
+        openExternal(result.url);
       } else {
         toast.error('Comprovante ainda não disponível para esta cobrança');
       }

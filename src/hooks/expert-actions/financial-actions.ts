@@ -145,12 +145,13 @@ export async function criarContaPagar(
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  const { data: empresa } = await supabase
+  const { data: empresa, error: erroEmpresa148 } = await supabase
     .from('empresas')
     .select('id')
     .eq('ativo', true)
     .limit(1)
     .maybeSingle();
+  if (erroEmpresa148) throw erroEmpresa148;
 
   if (!empresa) return { success: false, message: 'Nenhuma empresa ativa encontrada.' };
 
@@ -182,12 +183,13 @@ export async function criarContaReceber(
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  const { data: empresa } = await supabase
+  const { data: empresa, error: erroEmpresa } = await supabase
     .from('empresas')
     .select('id')
     .eq('ativo', true)
     .limit(1)
     .maybeSingle();
+  if (erroEmpresa) throw erroEmpresa;
 
   if (!empresa) return { success: false, message: 'Nenhuma empresa ativa encontrada.' };
 

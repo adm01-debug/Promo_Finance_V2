@@ -209,7 +209,7 @@ export function ContaReceberFormFields({
                 <Textarea
                   {...field}
                   placeholder="Descrição do recebível"
-                  className="pl-12 min-h-[100px] rounded-xl bg-card/5 border-white/10 p-4"
+                  className="pl-12 min-h-[100px] rounded-xl bg-card/5 border-line-2 p-4"
                 />
               </div>
             </FormControl>
@@ -238,7 +238,7 @@ export function ContaReceberFormFields({
                     {...field}
                     onChange={(e) => field.onChange(parseFloat(e.target.value) || 0)}
                     placeholder="0,00"
-                    className="pl-12 h-12 rounded-xl bg-card/5 border-white/10 font-bold"
+                    className="pl-12 h-12 rounded-xl bg-card/5 border-line-2 font-bold"
                   />
                 </div>
               </FormControl>
@@ -264,7 +264,7 @@ export function ContaReceberFormFields({
                       size="sm"
                       onClick={() => field.onChange(option.value)}
                       className={cn(
-                        'h-10 px-4 rounded-xl gap-2 transition-all border-white/10',
+                        'h-10 px-4 rounded-xl gap-2 transition-all border-line-2',
                         isSelected
                           ? 'bg-primary text-primary-foreground shadow-lg shadow-primary/20'
                           : 'bg-card/5 hover:bg-card/10 text-muted-foreground'
@@ -298,7 +298,7 @@ export function ContaReceberFormFields({
                   <Input
                     type="date"
                     {...field}
-                    className="pl-12 h-12 rounded-xl bg-card/5 border-white/10"
+                    className="pl-12 h-12 rounded-xl bg-card/5 border-line-2"
                   />
                 </div>
               </FormControl>
@@ -318,7 +318,7 @@ export function ContaReceberFormFields({
                   <Input
                     type="date"
                     {...field}
-                    className="pl-12 h-12 rounded-xl bg-card/5 border-white/10"
+                    className="pl-12 h-12 rounded-xl bg-card/5 border-line-2"
                   />
                 </div>
               </FormControl>
@@ -378,7 +378,7 @@ export function ContaReceberFormFields({
                   <Input
                     {...field}
                     placeholder="NF, Fatura, etc."
-                    className="pl-12 h-12 rounded-xl bg-card/5 border-white/10"
+                    className="pl-12 h-12 rounded-xl bg-card/5 border-line-2"
                   />
                 </div>
               </FormControl>

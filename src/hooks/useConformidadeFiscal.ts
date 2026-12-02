@@ -45,7 +45,7 @@ export function useConformidadeFiscal(
     queryFn: async () => {
       if (!empresaId) return null;
       // Buscar último resultado persistido
-      const { data: ultimo } = await supabase
+      const { data: ultimo, error: erroUltimo } = await supabase
         .from('verificacoes_conformidade')
         .select('*')
         .eq('empresa_id', empresaId)
@@ -53,6 +53,7 @@ export function useConformidadeFiscal(
         .order('created_at', { ascending: false })
         .limit(1)
         .maybeSingle();
+      if (erroUltimo) throw erroUltimo;
 
       if (ultimo) {
         return {

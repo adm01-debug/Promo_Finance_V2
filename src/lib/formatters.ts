@@ -19,6 +19,22 @@ export const toLocalDate = (input: Date | string): Date => {
   return new Date(s);
 };
 
+/**
+ * Substituto de `new Date(x)` para colunas de data (`data_vencimento`,
+ * `data_emissao`, `data_*`). `YYYY-MM-DD` vira meia-noite LOCAL — `new Date`
+ * leria meia-noite UTC, que em BRT é 21h do dia anterior e tira o dia inicial
+ * dos filtros de período. Timestamps com fuso seguem o parse nativo. Sempre
+ * devolve um Date novo (pode ser mutado com `setHours` sem efeito colateral).
+ * Imposto pela regra `local/no-date-only-constructor`.
+ */
+export const parseDateOnly = (input: Date | string | number | null | undefined): Date => {
+  if (typeof input === 'string') return toLocalDate(input);
+  if (input instanceof Date) return new Date(input.getTime());
+  // Preserva o comportamento de `new Date(x)`: null → epoch, undefined → inválido.
+  if (input === null) return new Date(0);
+  return input === undefined ? new Date(NaN) : new Date(input);
+};
+
 export const formatCurrency = (value: number | null | undefined): string => {
   if (value == null || isNaN(value)) return 'R$ 0,00';
   return new Intl.NumberFormat('pt-BR', {
@@ -281,6 +297,19 @@ export const toISOLocal = (date: Date): string => {
   const yyyy = date.getFullYear();
   const mm = String(date.getMonth() + 1).padStart(2, '0');
   const dd = String(date.getDate()).padStart(2, '0');
+  return `${yyyy}-${mm}-${dd}`;
+};
+
+/**
+ * YYYY-MM-DD pelos getters UTC. Só para datas montadas inteiramente em UTC
+ * (`Date.UTC(...)`, `'YYYY-MM-DDT00:00:00Z'`, `getUTC*`/`setUTC*`) — calendário
+ * fiscal, feriados, aritmética de períodos. Para "hoje" ou datas vindas de
+ * getters locais use `todayISOLocal`/`toISOLocal`.
+ */
+export const toISODateUTC = (date: Date): string => {
+  const yyyy = date.getUTCFullYear();
+  const mm = String(date.getUTCMonth() + 1).padStart(2, '0');
+  const dd = String(date.getUTCDate()).padStart(2, '0');
   return `${yyyy}-${mm}-${dd}`;
 };
 

@@ -11,6 +11,7 @@ import {
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
 import { dropForwardEntries } from '@/lib/navigation';
+import { registerNotifyNavigate } from '@/lib/notify';
 import {
   artificialHistoryState,
   MODAL_HISTORY_MARKER,
@@ -19,6 +20,7 @@ import {
   registerUnsavedGuard,
   requestMarkerResync,
   topModalMarkerCount,
+  tryStepBack,
   UNSAVED_GUARD_SENTINEL as SENTINEL,
   type UnsavedGuardTexto,
 } from '@/lib/unsaved-guard';
@@ -88,6 +90,9 @@ export function UnsavedGuardProvider({ children }: { children: React.ReactNode }
     registerUnsavedGuard({ isDirty: () => dirtyRef.current, requestLeave });
     return () => registerUnsavedGuard(null);
   }, [requestLeave]);
+
+  // Ação "Ver registro" dos toasts (N-077) navega pelo router, não por reload.
+  useEffect(() => registerNotifyNavigate((to) => navigate(to)), [navigate]);
 
   // O ModalHistoryManager pergunta isto para não despachar Escape nos pops
   // que a própria guarda planejou — senão a confirmação de descarte
@@ -170,6 +175,23 @@ export function UnsavedGuardProvider({ children }: { children: React.ReactNode }
       // rota acima dela): esse Voltar pertencia ao que estava acima, não
       // é tentativa de sair — a guarda só dispara ao cruzar abaixo dela.
       if (window.history.state?.[SENTINEL]) return;
+      // Wizard sujo no topo recuou um passo (N-125): não é saída — a
+      // sentinela volta depois deste popstate (o ModalHistoryManager
+      // ainda precisa ver o marcador em que o Voltar pousou). Se o recuo
+      // limpou o estado (primeiro passo), ela não volta.
+      if (tryStepBack()) {
+        window.setTimeout(() => {
+          if (dirtyRef.current && !window.history.state?.[SENTINEL]) {
+            window.history.pushState(artificialHistoryState(SENTINEL), '');
+            dropForwardEntries();
+            sentinelActiveRef.current = true;
+            requestMarkerResync();
+          } else if (!dirtyRef.current) {
+            sentinelActiveRef.current = false;
+          }
+        }, 0);
+        return;
+      }
       sentinelActiveRef.current = false;
       awaitingPopRef.current = true;
       setTexto(null);

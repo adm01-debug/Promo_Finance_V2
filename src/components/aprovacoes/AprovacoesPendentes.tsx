@@ -37,6 +37,7 @@ import { formatCurrency, formatDate, formatDateTime } from '@/lib/formatters';
 import { EmptyState } from '@/components/ui/micro-interactions';
 import { useCelebrations } from '@/components/wrappers/CelebrationActions';
 import { AprovacoesPendentesConteudo } from './AprovacoesPendentesConteudo';
+import { useUserEmpresas } from '@/hooks/useUserEmpresas';
 
 export const AprovacoesPendentes = () => {
   const { data: solicitacoes, isLoading } = useSolicitacoesPendentes();
@@ -64,7 +65,24 @@ export const AprovacoesPendentes = () => {
   const [confirmAprovar, setConfirmAprovar] = useState<{
     id: string;
     descricao?: string;
+    valor?: number;
+    fornecedor?: string;
+    empresaId?: string | null;
   } | null>(null);
+  const { data: vinculos } = useUserEmpresas();
+  // Aprovar libera dinheiro: a confirmação mostra valor, fornecedor e
+  // empresa no momento da decisão (N-133).
+  const empresaDaAprovacao = (() => {
+    const v = vinculos?.find((l) => l.empresa_id === confirmAprovar?.empresaId);
+    return v ? v.empresa.nome_fantasia || v.empresa.razao_social : null;
+  })();
+  const textoConfirmarAprovacao = confirmAprovar
+    ? `Aprovar ${formatCurrency(confirmAprovar.valor ?? 0)} para ${
+        confirmAprovar.fornecedor || 'fornecedor não informado'
+      }${empresaDaAprovacao ? ` — ${empresaDaAprovacao}` : ''}${
+        confirmAprovar.descricao ? ` ("${confirmAprovar.descricao}")` : ''
+      }? Essa ação libera o pagamento.`
+    : '';
 
   const { data: comentarios } = useComentariosAprovacao(detailsDialog.solicitacao?.id || '');
 
@@ -254,6 +272,9 @@ export const AprovacoesPendentes = () => {
                           setConfirmAprovar({
                             id: solicitacao.id,
                             descricao: solicitacao.conta_pagar?.descricao,
+                            valor: solicitacao.conta_pagar?.valor,
+                            fornecedor: solicitacao.conta_pagar?.fornecedor_nome,
+                            empresaId: solicitacao.conta_pagar?.empresa_id,
                           })
                         }
                         disabled={aprovarMutation.isPending}
@@ -381,13 +402,9 @@ export const AprovacoesPendentes = () => {
         open={!!confirmAprovar}
         onOpenChange={(open) => !open && setConfirmAprovar(null)}
         title="Aprovar pagamento"
-        description={
-          confirmAprovar?.descricao
-            ? `Confirma a aprovação de "${confirmAprovar.descricao}"? Essa ação libera o pagamento.`
-            : 'Confirma a aprovação deste pagamento? Essa ação libera o pagamento.'
-        }
+        description={textoConfirmarAprovacao}
         confirmText="Aprovar"
-        variant="success"
+        variant="warning"
         isLoading={aprovarMutation.isPending}
         onConfirm={() => {
           if (confirmAprovar) handleAprovar(confirmAprovar.id, confirmAprovar.descricao);

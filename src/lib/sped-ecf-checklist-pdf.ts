@@ -1,5 +1,5 @@
-import jsPDF from 'jspdf';
-import autoTable from 'jspdf-autotable';
+import type jsPDF from 'jspdf';
+import { carregarJsPDF } from '@/lib/jspdf-lazy';
 
 type AutoTableDoc = jsPDF & { lastAutoTable?: { finalY: number } };
 import type { ChecklistItem, SpedEcfValidacaoResult } from '@/hooks/useSpedContabil';
@@ -16,11 +16,12 @@ const STATUS_LABEL: Record<ChecklistItem['status'], string> = {
   error: 'Erro',
 };
 
-export function exportChecklistEcfPdf({
+export async function exportChecklistEcfPdf({
   data,
   cfcCriticos = 0,
   preValidacaoOk = true,
 }: ExportArgs) {
+  const { jsPDF, autoTable } = await carregarJsPDF();
   const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
   const generatedAt = new Date().toLocaleString('pt-BR');
   const erros = data.validacoes.erros.length;

@@ -17,6 +17,7 @@ import { cn } from '@/lib/utils';
 import { supabase } from '@/integrations/supabase/client';
 import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
+import { clickable } from '@/lib/clickable';
 
 interface WebhookLog {
   id: string;
@@ -106,7 +107,7 @@ export function WebhookConfigPanel() {
 
         <div className="space-y-2 max-h-[300px] overflow-y-auto pr-1 custom-scrollbar">
           {logs.length === 0 && !isLoading ? (
-            <div className="p-8 text-center bg-card/5 rounded-xl border border-white/5">
+            <div className="p-8 text-center bg-card/5 rounded-xl border border-line">
               <Braces className="h-8 w-8 text-muted-foreground/20 mx-auto mb-2" />
               <p className="text-[10px] font-bold text-muted-foreground/40 uppercase tracking-widest">
                 Nenhum evento capturado
@@ -116,9 +117,9 @@ export function WebhookConfigPanel() {
             logs.map((log) => (
               <div key={log.id} className="group space-y-2">
                 <div
-                  onClick={() => setExpandedLogId(expandedLogId === log.id ? null : log.id)}
+                  {...clickable(() => setExpandedLogId(expandedLogId === log.id ? null : log.id))}
                   className={cn(
-                    'p-3 rounded-xl bg-card/5 border border-white/5 flex items-center justify-between text-xs transition-all hover:bg-card/10 cursor-pointer',
+                    'p-3 rounded-xl bg-card/5 border border-line flex items-center justify-between text-xs transition-all hover:bg-card/10 cursor-pointer',
                     expandedLogId === log.id && 'bg-card/10 border-primary/20'
                   )}
                 >
@@ -178,7 +179,7 @@ export function WebhookConfigPanel() {
                   <motion.div
                     initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="p-4 rounded-xl bg-black/40 border border-white/5 font-mono text-[10px] overflow-x-auto"
+                    className="p-4 rounded-xl bg-black/40 border border-line font-mono text-[10px] overflow-x-auto"
                   >
                     <div className="flex items-center justify-between mb-2">
                       <span className="text-primary font-bold uppercase tracking-tighter">
@@ -201,7 +202,7 @@ export function WebhookConfigPanel() {
                       {JSON.stringify(log.payload, null, 2)}
                     </pre>
                     {log.erro_detalhe && (
-                      <div className="mt-3 pt-3 border-t border-white/5">
+                      <div className="mt-3 pt-3 border-t border-line">
                         <span className="text-destructive font-bold uppercase tracking-tighter block mb-1">
                           Stack Trace / Error Detail
                         </span>

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Upload, CheckCircle2, Loader2, AlertTriangle, Info, Landmark } from 'lucide-react';
 import {
@@ -20,7 +20,15 @@ import {
 } from '@/components/ui/select';
 import { useContasBancarias } from '@/hooks/useFinancialData';
 import { cn } from '@/lib/utils';
-import { parseExtratoBancario, ExtratoOFX, ResultadoImportacao } from '@/lib/ofx-parser';
+import {
+  parseExtratoBancario,
+  ExtratoOFX,
+  ResultadoImportacao,
+  type TransacaoOFX,
+} from '@/lib/ofx-parser';
+import { format } from 'date-fns';
+import { useUnsavedChangesGuard } from '@/components/navigation/unsaved-guard-context';
+import { createImportCheckpoint, peekImportCheckpoint, quickHash } from '@/lib/import-checkpoint';
 import { useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { registrarEventoFinanceiroOrThrow } from '@/lib/financeiro/registrarEvento';
@@ -43,9 +51,37 @@ import {
   origemDoExtrato,
   type DivergenciaPendente,
 } from '@/lib/financeiro/divergencias-pendentes';
+import { clickable } from '@/lib/clickable';
 
 // Radix Select não aceita valor vazio: o item "sem conta" é o sentinela de ''.
 const SEM_CONTA = 'sem-conta';
+
+/**
+ * Identidade estável do crédito para o checkpoint (N-131): o id do parser
+ * muda a cada leitura. Crédito já liquidado numa execução anterior do mesmo
+ * arquivo não pode voltar ao lote — o título dele já saiu das candidatas e
+ * o crédito viraria divergência ou quitaria outro título.
+ */
+const refCredito = (t: TransacaoOFX) =>
+  `${t.numeroReferencia ?? ''}|${toISOLocal(t.data)}|${t.valor}|${t.descricao.slice(0, 30)}`;
+
+/**
+ * Refs únicas dentro do arquivo: sem FITID (CSV), dois créditos do mesmo
+ * dia, valor e descrição teriam a mesma ref e o segundo seria pulado como
+ * "já baixado". A n-ésima ocorrência no arquivo desempata — reler o mesmo
+ * arquivo dá a mesma ordem.
+ */
+const refsDoArquivo = (transacoes: TransacaoOFX[]) => {
+  const vistas = new Map<string, number>();
+  const refs = new Map<TransacaoOFX, string>();
+  for (const t of transacoes) {
+    const base = refCredito(t);
+    const n = (vistas.get(base) ?? 0) + 1;
+    vistas.set(base, n);
+    refs.set(t, `${base}#${n}`);
+  }
+  return refs;
+};
 
 export function BaixaAutomaticaDialog({
   open,
@@ -77,6 +113,18 @@ export function BaixaAutomaticaDialog({
   // Cada pendência guarda a empresa do lote de origem: sem isso, trocar de empresa
   // antes de repetir a gravação criava o alerta na empresa errada.
   const [divergenciasSemAlerta, setDivergenciasSemAlerta] = useState<DivergenciaPendente[]>([]);
+  // Checkpoint do arquivo e créditos já baixados numa execução anterior (N-131).
+  const [checkpointKey, setCheckpointKey] = useState<string | null>(null);
+  const [retomada, setRetomada] = useState<{ ja: number; updatedAt: number } | null>(null);
+  // Último arquivo lido: "Tentar novamente" reprocessa sem pedir de novo (N-134).
+  const lastFileRef = useRef<File | null>(null);
+  // Ref de checkpoint de cada crédito do arquivo lido (N-131).
+  const refsRef = useRef(new Map<TransacaoOFX, string>());
+  const refDe = (t: TransacaoOFX) => refsRef.current.get(t) ?? refCredito(t);
+
+  // Correspondências revisadas ou baixa gravando: Voltar, link e fechar a
+  // aba pedem confirmação (N-124).
+  useUnsavedChangesGuard(open && (step === 'preview' || processing));
 
   // Pendências de outro lote/empresa continuam válidas e serão gravadas na empresa
   // de origem — a tela avisa para o usuário não estranhar o número.
@@ -107,6 +155,9 @@ export function BaixaAutomaticaDialog({
     setContaBancariaId('');
     setOrigemDoLote(null);
     setEmpresaDoLote('');
+    setCheckpointKey(null);
+    setRetomada(null);
+    lastFileRef.current = null;
     // `divergenciasSemAlerta` sobrevive ao fechamento: são alertas que não
     // entraram no banco e continuam devidos. Só saem daqui quando gravados.
   };
@@ -125,13 +176,14 @@ export function BaixaAutomaticaDialog({
 
   const findMatches = async (extrato: ExtratoOFX) => {
     // Busca contas a receber pendentes da empresa
-    const { data: contas } = await supabase
+    const { data: contas, error: erroContas } = await supabase
       .from('contas_receber')
       .select('id, valor, data_vencimento, cliente_nome, status')
       .eq('empresa_id', empresaId)
       .neq('status', 'pago')
       .neq('status', 'recebido')
       .neq('status', 'cancelado');
+    if (erroContas) throw erroContas;
 
     if (!contas) return { matched: [], unmatched: [] };
 
@@ -168,6 +220,7 @@ export function BaixaAutomaticaDialog({
   };
 
   const processFile = async (file: File) => {
+    lastFileRef.current = file;
     setStep('processing');
     setProgress(0);
     try {
@@ -178,9 +231,18 @@ export function BaixaAutomaticaDialog({
       if (result.sucesso && result.extrato) {
         setEmpresaDoLote(empresaId);
         setOrigemDoLote(origemDoExtrato(result.extrato));
-        const { matched: foundMatches, unmatched: foundUnmatched } = await findMatches(
-          result.extrato
-        );
+        const key = `${empresaId}:${file.name}:${file.size}:${quickHash(content.slice(0, 64 * 1024))}`;
+        setCheckpointKey(key);
+        const prev = peekImportCheckpoint(key);
+        const jaBaixados = new Set(prev?.refs ?? []);
+        refsRef.current = refsDoArquivo(result.extrato.transacoes);
+        const pendentes = result.extrato.transacoes.filter((t) => !jaBaixados.has(refDe(t)));
+        const ja = result.extrato.transacoes.length - pendentes.length;
+        setRetomada(prev && ja > 0 ? { ja, updatedAt: prev.updatedAt } : null);
+        const { matched: foundMatches, unmatched: foundUnmatched } = await findMatches({
+          ...result.extrato,
+          transacoes: pendentes,
+        });
         setMatches(foundMatches);
         setUnmatched(foundUnmatched);
         setResultado(result);
@@ -304,9 +366,19 @@ export function BaixaAutomaticaDialog({
     // valor alterado entre a leitura e a escrita) precisam virar divergência,
     // senão o lote termina sem lançamento bancário e sem alerta de reprocesso.
     const naoConfirmadas: TransacaoBancaria[] = [];
+    // Créditos liquidados nesta execução ficam no checkpoint: se a baixa cair
+    // no meio, confirmar de novo pula o que já entrou (N-131).
+    const checkpoint = checkpointKey
+      ? createImportCheckpoint(checkpointKey, resultado?.extrato?.transacoes.length ?? 0)
+      : null;
+    let pulados = 0;
 
     try {
       for (const m of matches) {
+        if (checkpoint?.has(refDe(m.transacao))) {
+          pulados++;
+          continue;
+        }
         const { data: liquidadas, error } = await supabase
           .from('contas_receber')
           .update({
@@ -352,6 +424,7 @@ export function BaixaAutomaticaDialog({
 
         successCount++;
         totalValue += m.transacao.valor;
+        checkpoint?.confirm(refDe(m.transacao));
 
         // Registra transação bancária confirmada para conciliação.
         // OFX não traz a conta: usa o id escolhido no preview. Sem conta
@@ -458,6 +531,9 @@ export function BaixaAutomaticaDialog({
         toast.error(
           `${failCount} ${failCount === 1 ? 'item não processado' : 'itens não processados'}.`
         );
+      }
+      if (pulados > 0) {
+        toast.info(`${pulados} crédito(s) já baixado(s) na execução anterior foram pulados.`);
       }
       queryClient.invalidateQueries({ queryKey: ['contas-receber'] });
       setStep('success');
@@ -586,13 +662,13 @@ export function BaixaAutomaticaDialog({
                   'border-2 border-dashed rounded-2xl p-10 text-center transition-all cursor-pointer',
                   dragActive
                     ? 'border-primary bg-primary/5 scale-[1.02]'
-                    : 'border-white/10 hover:border-primary/50 hover:bg-card/5'
+                    : 'border-line-2 hover:border-primary/50 hover:bg-card/5'
                 )}
                 onDragEnter={handleDrag}
                 onDragLeave={handleDrag}
                 onDragOver={handleDrag}
                 onDrop={handleDrop}
-                onClick={() => document.getElementById('retorno-upload')?.click()}
+                {...clickable(() => document.getElementById('retorno-upload')?.click())}
               >
                 <input
                   id="retorno-upload"
@@ -669,12 +745,53 @@ export function BaixaAutomaticaDialog({
                 )}
               </div>
 
+              {retomada && (
+                <div
+                  className="rounded-xl border border-warning/40 bg-warning/10 p-3 text-xs"
+                  role="status"
+                >
+                  <p className="font-bold text-warning">Importação anterior detectada</p>
+                  <p className="text-muted-foreground mt-1">
+                    {retomada.ja} crédito(s) deste arquivo já foram baixados em{' '}
+                    {format(new Date(retomada.updatedAt), "dd/MM/yyyy 'às' HH:mm")} e ficaram fora
+                    deste lote para não liquidar outro título.
+                  </p>
+                </div>
+              )}
+
               <BaixaAutomaticaDialogCorrespondenciasAutomaticas
                 matches={matches}
                 unmatched={unmatched}
                 empresaId={empresaId}
                 onVincular={handleVincularManual}
               />
+            </motion.div>
+          )}
+
+          {step === 'error' && (
+            <motion.div key="error" className="py-8 text-center space-y-4">
+              <div className="h-16 w-16 rounded-full bg-destructive/10 text-destructive flex items-center justify-center mx-auto">
+                <AlertTriangle className="h-8 w-8" />
+              </div>
+              <div>
+                <p className="font-bold text-destructive">Erro ao processar o arquivo</p>
+                <p className="text-sm text-muted-foreground mt-1">
+                  {resultado?.erro || 'Erro desconhecido'}
+                </p>
+              </div>
+              <div className="flex justify-center gap-2">
+                <Button variant="outline" onClick={resetState}>
+                  Começar do zero
+                </Button>
+                <Button
+                  onClick={() => {
+                    if (lastFileRef.current) void processFile(lastFileRef.current);
+                    else resetState();
+                  }}
+                >
+                  Tentar novamente
+                </Button>
+              </div>
             </motion.div>
           )}
 
@@ -714,7 +831,7 @@ export function BaixaAutomaticaDialog({
                     — registre-as com o botão abaixo, sem reimportar o arquivo.
                   </p>
                 )}
-                <div className="mt-4 p-4 rounded-2xl bg-card/5 border border-white/5 inline-block">
+                <div className="mt-4 p-4 rounded-2xl bg-card/5 border border-line inline-block">
                   <p className="text-[10px] uppercase font-black tracking-widest opacity-40">
                     Volume Recuperado
                   </p>

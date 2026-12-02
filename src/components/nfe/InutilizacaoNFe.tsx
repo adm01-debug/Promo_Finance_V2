@@ -29,6 +29,7 @@ import {
 import { toast } from 'sonner';
 import type { SefazResponse } from '@/lib/sefaz-simulator';
 import { useEmpresas } from '@/hooks/useFinancialData';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 
 interface InutilizacaoFormData {
   empresa: string;
@@ -54,6 +55,7 @@ export function InutilizacaoNFe() {
   const [isProcessing, setIsProcessing] = useState(false);
   const [currentStep, setCurrentStep] = useState('');
   const [sefazResponse, setSefazResponse] = useState<SefazResponse | null>(null);
+  const [confirmar, setConfirmar] = useState(false);
 
   const steps = [
     { id: 'validating', label: 'Validando dados', icon: ShieldCheck },
@@ -79,8 +81,18 @@ export function InutilizacaoNFe() {
   // nao estiver homologada, a tela RECUSA em vez de inventar protocolo.
   // Emissao (NovaNFeForm) e consulta (NotasFiscaisAbas) ja foram desligadas
   // assim; esta aba era a que continuava alcancavel (achado F12, P0).
-  const handleSubmit = async (e: React.FormEvent) => {
+  // Inutilizar é irreversível: o envio passa por confirmação com a faixa
+  // digitada e empresa/série/faixa no texto (N-132). A barreira fica antes
+  // da ação para valer no dia em que a SEFAZ for homologada.
+  const faixa = `${formData.numeroInicial}-${formData.numeroFinal}`;
+  const empresaSelecionada = empresas.find((emp) => emp.id === formData.empresa);
+  const solicitarConfirmacao = (e: React.FormEvent) => {
     e.preventDefault();
+    setConfirmar(true);
+  };
+
+  const handleSubmit = async () => {
+    setConfirmar(false);
     setCurrentStep('idle');
     setSefazResponse(null);
     setIsProcessing(false);
@@ -107,7 +119,7 @@ export function InutilizacaoNFe() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <form onSubmit={handleSubmit} className="space-y-6">
+          <form onSubmit={solicitarConfirmacao} className="space-y-6">
             <div className="flex gap-2 rounded-md border border-warning/40 bg-warning/10 p-3 text-sm text-muted-foreground">
               <AlertTriangle className="h-4 w-4 shrink-0 text-warning" />
               Esta tela não transmite inutilização até que a integração SEFAZ esteja homologada.
@@ -315,6 +327,23 @@ export function InutilizacaoNFe() {
               )}
             </div>
           </form>
+          <ConfirmDialog
+            open={confirmar}
+            onOpenChange={setConfirmar}
+            variant="danger"
+            title="Inutilizar esta faixa de numeração?"
+            description={`Empresa ${
+              empresaSelecionada
+                ? empresaSelecionada.nome_fantasia || empresaSelecionada.razao_social
+                : '—'
+            } · série ${formData.serie} · números ${faixa} (${quantidadeNumeros} número(s)) · ano ${
+              formData.ano
+            }. A inutilização é irreversível: esses números nunca mais poderão ser usados.`}
+            confirmationText={faixa}
+            confirmText="Inutilizar"
+            cancelText="Voltar"
+            onConfirm={handleSubmit}
+          />
         </CardContent>
       </Card>
 

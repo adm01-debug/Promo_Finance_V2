@@ -33,6 +33,8 @@ import useAlertasTributarios, {
   ALERTA_CONFIG,
 } from '@/hooks/useAlertasTributarios';
 import { useAllEmpresas } from '@/hooks/useEmpresas';
+import { urlExternaSegura } from '@/lib/open-external';
+import { toast } from 'sonner';
 
 const PRIORIDADE_CONFIG: Record<
   PrioridadeAlerta,
@@ -93,7 +95,15 @@ export function AlertasTributarios({ empresaId: empresaIdProp }: AlertasTributar
 
   const handleGerarAlertas = async () => {
     if (!empresaId) return;
-    await gerarAlertasAutomaticos(empresaId);
+    try {
+      await gerarAlertasAutomaticos(empresaId);
+    } catch (e) {
+      // Leitura falhou (E-055): avisa em vez de "gerar" alertas sobre dados vazios.
+      toast.error('Não foi possível gerar os alertas', {
+        description:
+          e instanceof Error ? e.message : String((e as { message?: string })?.message ?? e),
+      });
+    }
   };
 
   return (
@@ -337,7 +347,7 @@ export function AlertasTributarios({ empresaId: empresaIdProp }: AlertasTributar
                           <div className="flex items-center gap-2 shrink-0">
                             {alerta.acao_url && (
                               <Button size="sm" variant="outline" asChild>
-                                <a href={alerta.acao_url}>
+                                <a href={urlExternaSegura(alerta.acao_url) ?? undefined}>
                                   <ExternalLink className="h-3 w-3 mr-1" />
                                   {alerta.acao_label || 'Ver'}
                                 </a>

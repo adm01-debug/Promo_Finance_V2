@@ -20,7 +20,9 @@ interface ConciliacaoPageHeaderProps {
   filters: ConciliacaoFilterState;
   setShowImportDialog: import('react').Dispatch<import('react').SetStateAction<boolean>>;
   showImportDialog: boolean;
-  handleImportSuccess: (extrato: import('@/lib/ofx-parser').ExtratoOFX) => Promise<void>;
+  handleImportSuccess: (
+    extrato: import('@/lib/ofx-parser').ExtratoOFX
+  ) => Promise<{ saved: number; duplicates: number }>;
   selectedBanco: string;
 }
 
@@ -48,7 +50,7 @@ export function ConciliacaoPageHeader({
           </p>
         </div>
 
-        <div className="flex items-center gap-3 bg-card/5 p-2 rounded-2xl border border-white/10 backdrop-blur-sm">
+        <div className="flex items-center gap-3 bg-card/5 p-2 rounded-2xl border border-line-2 backdrop-blur-sm">
           <EmpresaScopeBar />
           <div className="w-px h-6 bg-card/10 mx-1" />
           <BankAccountSwitcher />

@@ -133,11 +133,11 @@ export function LancamentosDrillDown({
         </span>
       </div>
 
-      <div className="rounded-2xl border border-white/5 overflow-hidden">
+      <div className="rounded-2xl border border-line overflow-hidden">
         <ScrollArea className="h-[400px]">
           <Table>
             <TableHeader className="bg-card/5 sticky top-0 z-20">
-              <TableRow className="border-white/5">
+              <TableRow className="border-line">
                 <TableHead className="text-[9px] font-black uppercase tracking-widest">
                   Data
                 </TableHead>
@@ -157,7 +157,7 @@ export function LancamentosDrillDown({
             </TableHeader>
             <TableBody>
               {partidasFiltradas.map((p, i) => (
-                <TableRow key={i} className="border-white/5 hover:bg-card/5 transition-colors">
+                <TableRow key={i} className="border-line hover:bg-card/5 transition-colors">
                   <TableCell className="text-[10px] font-bold py-3">
                     {format(new Date(p.data_lancamento + 'T00:00:00'), 'dd/MM/yy')}
                   </TableCell>

@@ -12,6 +12,7 @@ import type {
   ParcelaAcordo,
   CreateAcordoData,
 } from './useAcordosParcelamento.types';
+import { todayISOLocal } from '@/lib/formatters';
 
 export function useAcordosParcelamento() {
   const { user } = useAuth();
@@ -197,7 +198,7 @@ export function useAcordosParcelamento() {
         // relatórios que filtram por status = 'recebido' nunca veem o valor.
         const contasParaQuitar = acordoParaQuitar.contas_receber_ids ?? [];
         if (contasParaQuitar.length > 0) {
-          const hoje = new Date().toISOString().slice(0, 10);
+          const hoje = todayISOLocal();
           // valor_recebido é por linha e o PostgREST não aceita expressão
           // em update em massa: lemos as contas e atualizamos uma a uma.
           // O select cobre o conjunto CONTRATADO (sem filtro de status): a
