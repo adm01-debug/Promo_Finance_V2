@@ -8,6 +8,23 @@ interface ScrollableList {
 }
 
 /**
+ * Adapta um virtualizer do `@tanstack/react-virtual` à interface que este hook
+ * espera (react-window). As duas listas longas do sistema usam bibliotecas
+ * diferentes — /movimentacoes é react-window, a conciliação é
+ * @tanstack/react-virtual — e só o nome do método difere.
+ */
+export function virtualizerComoLista(virtualizer: {
+  scrollToIndex: (index: number, opts?: { align?: 'start' | 'center' | 'end' | 'auto' }) => void;
+}): { current: ScrollableList } {
+  return {
+    current: {
+      scrollToRow: ({ index, align }) =>
+        virtualizer.scrollToIndex(index, { align: align ?? 'start' }),
+    },
+  };
+}
+
+/**
  * Restauração de scroll de lista virtualizada (react-window) no Voltar.
  * O NavigationTracker só restaura window.scrollY; listas longas rolam no
  * próprio container. Guarda por location.key o primeiro índice visível e,

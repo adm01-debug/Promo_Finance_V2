@@ -6,6 +6,7 @@ import { toast } from 'sonner';
 export function useReguaCobranca(empresaId?: string) {
   return useQuery({
     queryKey: ['regua-cobranca', empresaId],
+    enabled: !!empresaId,
     queryFn: async () => {
       let query = supabase.from('regua_cobranca').select('*').order('ordem');
       if (empresaId) query = query.eq('empresa_id', empresaId);
@@ -72,6 +73,7 @@ export interface NovoTemplateCobranca {
 export function useTemplatesCobranca(empresaId?: string) {
   return useQuery({
     queryKey: ['templates-cobranca', empresaId],
+    enabled: !!empresaId,
     queryFn: async () => {
       let query = supabase.from('templates_cobranca').select('*').order('etapa').order('canal');
       if (empresaId) query = query.eq('empresa_id', empresaId);

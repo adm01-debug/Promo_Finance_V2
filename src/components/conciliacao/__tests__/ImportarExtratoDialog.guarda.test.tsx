@@ -103,7 +103,12 @@ describe('ImportarExtratoDialog', () => {
   it('preview marca trabalho não salvo e Escape pede confirmação (N-124, N-129)', async () => {
     montar();
     await screen.findByTestId('selecionadas');
-    expect(hasUnsavedChanges()).toBe(true);
+    // `findByTestId` resolve quando o nó existe, mas a guarda só fica ativa
+    // dois efeitos depois: `useUnsavedChangesGuard` chama `setDirty` em
+    // useEffect (unsaved-guard-context.ts:21) e o provider registra a guarda
+    // no dele (UnsavedGuardProvider.tsx:90). Sem esperar, a asserção ganhava
+    // a corrida em ~1 de 3 execuções e reprovava o Quality Gate de qualquer PR.
+    await waitFor(() => expect(hasUnsavedChanges()).toBe(true));
 
     await userEvent.keyboard('{Escape}');
     expect(await screen.findByText('Descartar a importação em andamento?')).toBeInTheDocument();
