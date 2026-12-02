@@ -20,7 +20,7 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 | 002 | Piloto do predicado em `movimentacoes` | 1 | sim | aberta | — | — | — |
 | 003 | `clientes`: fechar insert sem empresa | 1 | sim | em PR | `claude/fix-clientes-insert-exige-empresa-261201-1500` / [#660](https://github.com/adm01-debug/Promo_Finance_V2/pull/660) | — | ver bloco `003` |
 | 004 | `clientes`: trocar as `tenant_*` | 1 | sim | em PR | `claude/fix-clientes-tenant-predicado-261201-1510` / [#659](https://github.com/adm01-debug/Promo_Finance_V2/pull/659) | — | ver bloco `004` |
-| 005 | `clientes`: aposentar `owner_*` | 1 | sim | em PR | `claude/fix-clientes-aposenta-owner-261201-1520` / PR a seguir | — | ver bloco `005` |
+| 005 | `clientes`: aposentar `owner_*` | 1 | sim | em PR | `claude/fix-clientes-owner-etapa005-261202-1056` / PR a seguir | — | ver bloco `005` |
 | 006 | `fornecedores`: backfill de `empresa_id` | 1 | sim | aberta | — | — | — |
 | 007 | `fornecedores`: predicado por empresa | 1 | sim | aberta | — | — | — |
 | 008 | `fornecedores`: caso novo no teste RLS | 1 | não | aberta | — | — | — |
@@ -564,6 +564,8 @@ clientes_tenant_insert/INSERT, clientes_tenant_select/SELECT, clientes_tenant_up
 **Baselines atualizados no mesmo PR** (senão o Gate #26 reprova): `expected-policies.json` clientes 11 → 8 e `schema-counts.json` policies 593 → 590. `grep clientes_owner_` fora de `supabase/migrations/` não devolve nada — nenhum código cita os nomes removidos.
 
 **Não executado**: SELECT/UPDATE/DELETE reais como `authenticated` (mesma limitação de `SET LOCAL ROLE` dos blocos 003 e 004), e `supabase/tests/sql/rls_multi_empresa.sql`, que precisa de `psql` com `PROD_DB_URL` — não disponível nesta sessão. O CI roda esse teste no gate de banco.
+
+**Nota da sessão de 2026-12-02 (rebase)**: a branch original (`claude/fix-clientes-aposenta-owner-261201-1520`, PR #661) conflitava com a `main` depois do merge das etapas 003 e 004. O conteúdo foi recuperado por `git cherry-pick` para a branch acima, sem perda: a migration `20261201152000_clientes_aposenta_owner_e_trava_empresa.sql` é byte a byte a mesma, e os dois baselines (`expected-policies.json` clientes 8, `schema-counts.json` policies 590) já estavam na `main` desde `e3b68b5bb`, por isso não aparecem no diff desta PR. **NÃO VERIFICADO nesta sessão**: o estado do banco de produção. Esta sessão não tem MCP para o projeto `bwwbeyolnnzppeuhgkcd` — os três MCPs Supabase disponíveis apontam para `pgxfvjmuubtbowutlide`, `doufsxqlfjyuvxuezpln` e um terceiro banco sem a tabela `clientes` — e a API de gerenciamento recusou o token (`{"message":"Invalid access token"}`). A evidência de DDL aplicado acima é a da sessão que escreveu a PR #661, não uma medição repetida aqui. `.github/workflows/prod-migrate.yml` só roda por `workflow_dispatch`, então o merge deste arquivo não executa nada em produção.
 
 ## Desvios
 
