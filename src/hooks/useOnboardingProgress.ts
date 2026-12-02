@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
+import { logger } from '@/lib/logger';
 
 // Tabela real: user_onboarding_progress
 // Colunas: user_id, steps_completed (jsonb), is_completed (bool), last_step (text)
@@ -37,11 +38,12 @@ export function useOnboardingProgress() {
 
   const fetchProgress = useCallback(async () => {
     if (!user) return;
-    const { data } = await supabase
+    const { data, error: erroLeitura } = await supabase
       .from('user_onboarding_progress' as never)
       .select('user_id, steps_completed, is_completed, last_step, updated_at')
       .eq('user_id', user.id)
       .maybeSingle();
+    if (erroLeitura) logger.warn('[useOnboardingProgress.ts] leitura falhou', erroLeitura);
     if (data) {
       const row = data as unknown as OnboardingProgress;
       setProgress({

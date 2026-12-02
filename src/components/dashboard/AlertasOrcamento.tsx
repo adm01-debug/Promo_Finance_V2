@@ -23,14 +23,14 @@ export const AlertasOrcamento = () => {
 
   if (isLoading)
     return (
-      <Card className="bg-card/5 border-white/10 animate-pulse">
+      <Card className="bg-card/5 border-line-2 animate-pulse">
         <CardContent className="h-40" />
       </Card>
     );
 
   if (criticalBudgets.length === 0) {
     return (
-      <Card className="bg-card/5 border-white/10 backdrop-blur-xl">
+      <Card className="bg-card/5 border-line-2 backdrop-blur-xl">
         <CardHeader className="pb-2">
           <CardTitle className="text-sm font-bold text-foreground flex items-center gap-2">
             <Target className="h-4 w-4 text-primary" />
@@ -58,7 +58,7 @@ export const AlertasOrcamento = () => {
   }
 
   return (
-    <Card className="bg-card/5 border-white/10 backdrop-blur-xl">
+    <Card className="bg-card/5 border-line-2 backdrop-blur-xl">
       <CardHeader className="pb-2">
         <CardTitle className="text-sm font-bold text-foreground flex items-center gap-2">
           <AlertTriangle className="h-4 w-4 text-orange-500" />
@@ -91,7 +91,7 @@ export const AlertasOrcamento = () => {
 
           <Link
             to="/orcamentos"
-            className="flex items-center justify-center w-full py-2 mt-2 border border-white/10 rounded-xl text-[10px] font-bold uppercase tracking-widest text-foreground/60 hover:bg-card/5 transition-colors group"
+            className="flex items-center justify-center w-full py-2 mt-2 border border-line-2 rounded-xl text-[10px] font-bold uppercase tracking-widest text-foreground/60 hover:bg-card/5 transition-colors group"
           >
             Gerenciar Orçamentos
             <ArrowRight className="h-3 w-3 ml-2 group-hover:translate-x-1 transition-transform" />

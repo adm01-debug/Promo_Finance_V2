@@ -1,5 +1,4 @@
 import { useRef, useState } from 'react';
-import JSZip from 'jszip';
 import { toast } from 'sonner';
 import { isManifest, sha256OfBytes } from './manifest-utils';
 import type { Manifest, ResultadoArquivo, Resumo } from './types';
@@ -31,6 +30,8 @@ export function useIntegridadeVerifier() {
     try {
       setVerificando(true);
       setResumo(null);
+      // E-072: jszip só é baixado quando o usuário envia um .zip.
+      const { default: JSZip } = await import('jszip');
       const zip = await JSZip.loadAsync(file);
       const novoMap = new Map<string, Uint8Array>();
       let manifestObj: Manifest | null = null;

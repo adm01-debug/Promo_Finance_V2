@@ -26,7 +26,6 @@ import {
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ShieldCheck, Filter, RefreshCw, Eye, Clock, AlertCircle } from 'lucide-react';
-import { BackButton } from '@/components/navigation/BackButton';
 import { logger } from '@/lib/logger';
 import type { StatusBucket, ScimLogRow } from './ScimAudit.types';
 import { formatMs, resources, operations, statusVariant } from './ScimAudit.helpers';
@@ -147,7 +146,6 @@ export default function ScimAudit() {
     >
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <BackButton />
           <div>
             <h1 className="text-display-md text-foreground flex items-center gap-2">
               <ShieldCheck className="h-7 w-7 text-primary" /> Auditoria SCIM
@@ -337,7 +335,12 @@ export default function ScimAudit() {
                         {formatMs(r.duration_ms)}
                       </TableCell>
                       <TableCell>
-                        <Button size="icon" variant="ghost" onClick={() => setSelected(r)}>
+                        <Button
+                          aria-label="Ver detalhes"
+                          size="icon"
+                          variant="ghost"
+                          onClick={() => setSelected(r)}
+                        >
                           <Eye className="h-4 w-4" />
                         </Button>
                       </TableCell>

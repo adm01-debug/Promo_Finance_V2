@@ -11,7 +11,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { formatCurrency } from '@/lib/formatters';
+import { formatCurrency, parseDateOnly } from '@/lib/formatters';
 
 interface Deal {
   id: string;
@@ -77,7 +77,7 @@ export function BitrixDealsTab({ deals, isLoading, onSync }: BitrixDealsTabProps
                     {formatCurrency(deal.valor)}
                   </TableCell>
                   <TableCell>
-                    {new Date(deal.data_vencimento).toLocaleDateString('pt-BR')}
+                    {parseDateOnly(deal.data_vencimento).toLocaleDateString('pt-BR')}
                   </TableCell>
                   <TableCell>
                     <Badge

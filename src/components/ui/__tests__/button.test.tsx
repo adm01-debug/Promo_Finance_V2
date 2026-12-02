@@ -8,9 +8,9 @@ describe('Button', () => {
     expect(screen.getByRole('button', { name: /click me/i })).toBeInTheDocument();
   });
 
-  it('renders default variant with bg-acc (Vela)', () => {
+  it('renders default variant with bg-acc-strong (Vela, E-101)', () => {
     render(<Button>Default</Button>);
-    expect(screen.getByRole('button')).toHaveClass('bg-acc');
+    expect(screen.getByRole('button')).toHaveClass('bg-acc-strong', 'text-on-acc');
   });
 
   it('renders destructive variant', () => {

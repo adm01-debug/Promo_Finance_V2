@@ -224,7 +224,7 @@ export default function DashboardTributario() {
         </PageHeader>
 
         {!empresaId ? (
-          <Card className="p-12 text-center border-dashed bg-background/20 backdrop-blur-xl border-white/10">
+          <Card className="p-12 text-center border-dashed bg-background/20 backdrop-blur-xl border-line-2">
             <p className="text-muted-foreground font-medium italic">
               Selecione uma empresa para visualizar o dashboard tributário neural
             </p>
@@ -378,7 +378,7 @@ function KpiCard({ icon, label, value, hint, accent }: KpiProps) {
     destructive: 'text-destructive bg-destructive/10',
   };
   return (
-    <Card className="backdrop-blur-xl bg-background/40 border-white/10 hover-scale transition-all shadow-xl">
+    <Card className="backdrop-blur-xl bg-background/40 border-line-2 hover-scale transition-all shadow-xl">
       <CardHeader className="flex flex-row items-center justify-between pb-2">
         <CardTitle className="text-[10px] uppercase font-black tracking-widest text-muted-foreground/60">
           {label}

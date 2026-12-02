@@ -27,6 +27,7 @@ import { useManagedFilters } from '@/hooks/useManagedFilters';
 import { ClearFiltersButton } from '@/components/filters/ClearFiltersButton';
 import { supabase } from '@/integrations/supabase/client';
 import { useQueuedMessage } from '@/hooks/useQueuedMessage';
+import { useConfirm } from '@/hooks/useConfirm';
 import {
   EXPERT_CHAT_URL,
   filtrarConversasExpert,
@@ -61,6 +62,7 @@ export default function Expert() {
   const createConversation = useCreateConversation();
   const updateConversation = useUpdateConversation();
   const deleteConversation = useDeleteConversation();
+  const { confirmar, confirmDialog } = useConfirm();
   const saveMessage = useSaveMessage();
   const updateMessageActions = useUpdateMessageActions();
 
@@ -116,8 +118,11 @@ export default function Expert() {
   };
   const handleDeleteConversation = async (id: string, e: React.MouseEvent) => {
     e.stopPropagation();
-    deleteConversation.mutate(id);
-    if (currentConversationId === id) startNewConversation();
+    const titulo = conversations?.find((c) => c.id === id)?.titulo ?? 'sem título';
+    confirmar({ title: `Excluir a conversa "${titulo}"?` }, () => {
+      deleteConversation.mutate(id);
+      if (currentConversationId === id) startNewConversation();
+    });
   };
 
   const sendMessage = async (messageText: string) => {
@@ -406,6 +411,7 @@ export default function Expert() {
           }}
         />
       </Card>
+      {confirmDialog}
     </div>
   );
 }

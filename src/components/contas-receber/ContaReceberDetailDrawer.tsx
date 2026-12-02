@@ -34,6 +34,7 @@ import { cn } from '@/lib/utils';
 import { rotuloTipoCobranca } from '@/types/tipo-cobranca-rotulo';
 import type { ContaReceberWithRelations } from './ContasReceberTableRow';
 import type { StatusPagamento } from '@/types/financial';
+import { openExternal } from '@/lib/open-external';
 
 interface ContaReceberDetailDrawerProps {
   conta: ContaReceberWithRelations | null;
@@ -103,13 +104,14 @@ export function ContaReceberDetailDrawer({
     queryKey: ['audit-conta-receber', conta?.id],
     queryFn: async () => {
       if (!conta?.id) return [];
-      const { data } = await supabase
+      const { data, error: erroLeitura } = await supabase
         .from('auditoria_financeira')
         .select('*')
         .eq('tabela', 'contas_receber')
         .eq('registro_id', conta.id)
         .order('created_at', { ascending: false })
         .limit(20);
+      if (erroLeitura) throw erroLeitura;
       return data || [];
     },
     enabled: !!conta?.id && open,
@@ -120,12 +122,13 @@ export function ContaReceberDetailDrawer({
     queryKey: ['anexos-conta-receber', conta?.id],
     queryFn: async () => {
       if (!conta?.id) return [];
-      const { data } = await supabase
+      const { data, error: erroLeitura } = await supabase
         .from('anexos_financeiros')
         .select('*')
         .in('entidade_tipo', ['conta_receber', 'contas_receber'])
         .eq('entidade_id', conta.id)
         .order('created_at', { ascending: false });
+      if (erroLeitura) throw erroLeitura;
       return data || [];
     },
     enabled: !!conta?.id && open,
@@ -136,12 +139,13 @@ export function ContaReceberDetailDrawer({
     queryKey: ['cobrancas-conta-receber', conta?.id],
     queryFn: async () => {
       if (!conta?.id) return [];
-      const { data } = await supabase
+      const { data, error: erroLeitura } = await supabase
         .from('execucoes_cobranca')
         .select('*')
         .eq('conta_receber_id', conta.id)
         .order('created_at', { ascending: false })
         .limit(20);
+      if (erroLeitura) throw erroLeitura;
       return data || [];
     },
     enabled: !!conta?.id && open,
@@ -152,11 +156,12 @@ export function ContaReceberDetailDrawer({
     queryKey: ['acordos-conta-receber', conta?.id],
     queryFn: async () => {
       if (!conta?.id) return [];
-      const { data } = await supabase
+      const { data, error: erroLeitura } = await supabase
         .from('acordos_parcelamento')
         .select('*')
         .contains('contas_receber_ids', [conta.id])
         .order('created_at', { ascending: false });
+      if (erroLeitura) throw erroLeitura;
       return data || [];
     },
     enabled: !!conta?.id && open,
@@ -167,11 +172,12 @@ export function ContaReceberDetailDrawer({
     queryKey: ['boletos-conta-receber', conta?.id],
     queryFn: async () => {
       if (!conta?.id) return [];
-      const { data } = await supabase
+      const { data, error: erroLeitura } = await supabase
         .from('boletos')
         .select('*')
         .eq('conta_receber_id', conta.id)
         .order('created_at', { ascending: false });
+      if (erroLeitura) throw erroLeitura;
       return data || [];
     },
     enabled: !!conta?.id && open,
@@ -348,7 +354,7 @@ export function ContaReceberDetailDrawer({
                 {boletos.length > 0 ? (
                   <div className="space-y-3">
                     {boletos.map((b) => (
-                      <Card key={b.id} className="p-4 border-white/5 bg-card/[0.02]">
+                      <Card key={b.id} className="p-4 border-line bg-card/[0.02]">
                         <div className="flex justify-between items-start mb-2">
                           <div>
                             <p className="text-sm font-black tabular-nums tracking-tight">
@@ -378,7 +384,7 @@ export function ContaReceberDetailDrawer({
                             variant="ghost"
                             size="sm"
                             className="h-8 text-xs gap-1.5"
-                            onClick={() => window.open(b.url_pdf || '#', '_blank')}
+                            onClick={() => openExternal(b.url_pdf)}
                           >
                             <FileText className="h-3.5 w-3.5" /> PDF
                           </Button>
@@ -387,7 +393,7 @@ export function ContaReceberDetailDrawer({
                     ))}
                   </div>
                 ) : (
-                  <div className="text-center py-10 px-4 rounded-2xl border border-dashed border-white/5 bg-black/10">
+                  <div className="text-center py-10 px-4 rounded-2xl border border-dashed border-line bg-black/10">
                     <Banknote className="h-8 w-8 text-foreground/5 mx-auto mb-3" />
                     <p className="text-xs font-black uppercase tracking-widest text-muted-foreground/30">
                       Nenhum boleto gerado

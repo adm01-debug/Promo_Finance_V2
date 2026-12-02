@@ -85,8 +85,8 @@ export function AuditoriaLancamentosPanel({ empresaId, ano }: Props) {
   };
 
   return (
-    <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-2xl rounded-[2.5rem] overflow-hidden ring-1 ring-white/10 relative group">
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+    <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-2xl rounded-[2.5rem] overflow-hidden ring-1 ring-line-2 relative group">
+      <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent pointer-events-none opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-700" />
       <CardHeader>
         <div className="flex items-start justify-between gap-3 flex-wrap">
           <div>
@@ -290,7 +290,7 @@ function AuditRow({ log }: { log: AuditoriaLancamentoRow }) {
       <TableCell className="text-right">
         <Dialog>
           <DialogTrigger asChild>
-            <Button variant="ghost" size="icon" className="h-8 w-8">
+            <Button aria-label="Ver detalhes" variant="ghost" size="icon" className="h-8 w-8">
               <Eye className="h-4 w-4" />
             </Button>
           </DialogTrigger>

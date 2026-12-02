@@ -83,7 +83,11 @@ export default function Fornecedores() {
   const queryClient = useQueryClient();
 
   // Server-side paginated query with debounced search
-  const { data: paginatedResult, isLoading } = useFornecedoresPaginated({
+  const {
+    data: paginatedResult,
+    isLoading,
+    isPlaceholderData,
+  } = useFornecedoresPaginated({
     page: currentPage,
     pageSize,
     search: debouncedSearch,
@@ -164,8 +168,12 @@ export default function Fornecedores() {
         queryClient.invalidateQueries({ queryKey: ['fornecedores'] });
       },
       onRestore: async () => {
-        // eslint-disable-next-line local/no-floating-supabase-write -- débito de integridade de escrita, herdado do inventário da Etapa 15
-        await supabase.from('fornecedores').update({ ativo: true }).eq('id', fornecedorBackup.id);
+        // Desfazer que falha não pode sumir em silêncio (E-055).
+        const { error } = await supabase
+          .from('fornecedores')
+          .update({ ativo: true })
+          .eq('id', fornecedorBackup.id);
+        if (error) throw error;
         queryClient.invalidateQueries({ queryKey: ['fornecedores'] });
       },
     });
@@ -243,6 +251,7 @@ export default function Fornecedores() {
       <motion.div variants={itemVariants}>
         <StandardTableCard
           isLoading={isLoading}
+          isUpdating={isPlaceholderData}
           pageSize={pageSize}
           pagination={
             filteredFornecedores.length > 0
@@ -259,7 +268,7 @@ export default function Fornecedores() {
         >
           <Table>
             <TableHeader>
-              <TableRow className="hover:bg-transparent border-b border-white/5">
+              <TableRow className="hover:bg-transparent border-b border-line">
                 <TableHead className="w-[250px] font-black text-[10px] uppercase tracking-widest text-muted-foreground/60 p-6">
                   Fornecedor
                 </TableHead>
@@ -275,7 +284,7 @@ export default function Fornecedores() {
                 <TableHead className="w-[80px] p-6"></TableHead>
               </TableRow>
             </TableHeader>
-            <TableBody className="divide-y divide-white/5">
+            <TableBody className="divide-y divide-line">
               {fornecedores.length === 0 ? (
                 <TableRow>
                   <TableCell colSpan={5} className="p-0">

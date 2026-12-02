@@ -55,6 +55,7 @@ import { RelatoriosDetalhado } from '@/components/relatorios/RelatoriosDetalhado
 import { RelatoriosModelos } from '@/components/relatorios/RelatoriosModelos';
 import { PageBackground } from '@/components/layout/PageHeader';
 import { motion } from 'framer-motion';
+import { useUrlTab } from '@/hooks/useUrlTab';
 
 const relatoriosDisponiveis = [
   { id: '1', nome: 'DRE - Demonstrativo de Resultados', categoria: 'Contábil', icon: FileText },
@@ -70,7 +71,19 @@ const relatoriosDisponiveis = [
   { id: '11', nome: 'Mapa de Riscos Quantum-Sentinel', categoria: 'Inteligência', icon: Brain },
 ];
 
+// Abas na URL (?tab=): Voltar retorna à aba anterior e o link abre na visão certa.
+const RELATORIOS_TABS = [
+  'visao-geral',
+  'drill-down',
+  'comparativo',
+  'detalhado',
+  'modelos',
+  'agendados',
+  'resumos',
+] as const;
+
 export default function Relatorios() {
+  const [tab, setTab] = useUrlTab('visao-geral', RELATORIOS_TABS);
   const [periodoInicio, setPeriodoInicio] = useState(() => {
     const d = new Date();
     d.setMonth(d.getMonth() - 6);
@@ -307,7 +320,7 @@ export default function Relatorios() {
           loadingComparativo={loadingComparativo}
         />
 
-        <Tabs defaultValue="visao-geral" className="space-y-6">
+        <Tabs value={tab} onValueChange={setTab} className="space-y-6">
           <TabsList>
             <TabsTrigger value="visao-geral" className="gap-2">
               <BarChart3 className="h-4 w-4" />

@@ -25,6 +25,7 @@ import type { NFeParsed } from '@/hooks/useImportacaoXMLNFe';
 import { formatCurrency } from '@/lib/formatters';
 import GlossarioTooltip from './GlossarioTooltip';
 import { baixarAlertasFiscaisPdf } from '@/lib/tributario/relatorio-pdf/alertas-fiscais';
+import { clickable } from '@/lib/clickable';
 
 interface Props {
   empresaId: string;
@@ -220,7 +221,7 @@ export function ImportacaoXMLPanel({ empresaId }: Props) {
               className="border-2 border-dashed rounded-lg p-12 text-center cursor-pointer hover:border-primary hover:bg-muted/50"
               onDrop={handleDrop}
               onDragOver={(e) => e.preventDefault()}
-              onClick={() => document.getElementById('xml-input')?.click()}
+              {...clickable(() => document.getElementById('xml-input')?.click())}
             >
               <input
                 id="xml-input"
@@ -309,6 +310,7 @@ export function ImportacaoXMLPanel({ empresaId }: Props) {
                       </TableCell>
                       <TableCell>
                         <Button
+                          aria-label="Remover NF-e"
                           variant="ghost"
                           size="icon"
                           onClick={() => removerNFe(nfe.chaveAcesso)}

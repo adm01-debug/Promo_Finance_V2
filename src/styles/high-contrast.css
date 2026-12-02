@@ -16,6 +16,28 @@
     --sidebar-border: 0 0% 100%;
     --muted-foreground: 0 0% 85%;
     --ring: 60 100% 50%;
+    /* Superfícies e cor primária (N-088): cards pretos com borda branca e
+       primária clara com texto preto (>= 7:1 nos dois sentidos). */
+    --card: 0 0% 0%;
+    --card-foreground: 0 0% 100%;
+    --popover: 0 0% 0%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 252 100% 82%;
+    --primary-foreground: 0 0% 0%;
+    /* Tokens Vela (E-100): telas Vela usam bg-bg-*, text-t*, border-line e
+       acc direto, sem passar pelos tokens shadcn acima. --x vem de
+       rgb(var(--x-rgb)) em index.css, então basta trocar o canal. */
+    --bg-0-rgb: 0 0 0;
+    --bg-1-rgb: 0 0 0;
+    --bg-2-rgb: 0 0 0;
+    --bg-3-rgb: 0 0 0;
+    --bg-inset-rgb: 0 0 0;
+    --t0-rgb: 255 255 255;
+    --t1-rgb: 230 230 230;
+    --t2-rgb: 204 204 204;
+    --line: rgb(255 255 255);
+    --line-2: rgb(255 255 255);
+    --acc-rgb: 180 166 255;
   }
 
   /* Tema claro: paleta própria (fundo branco, texto preto). Reaproveitar a do
@@ -43,5 +65,18 @@
     --sidebar-accent-foreground: 0 0% 0%;
     --sidebar-border: 0 0% 0%;
     --ring: 240 100% 35%;
+    --primary: 250 100% 35%;
+    --primary-foreground: 0 0% 100%;
+    --bg-0-rgb: 255 255 255;
+    --bg-1-rgb: 255 255 255;
+    --bg-2-rgb: 255 255 255;
+    --bg-3-rgb: 240 240 240;
+    --bg-inset-rgb: 255 255 255;
+    --t0-rgb: 0 0 0;
+    --t1-rgb: 38 38 38;
+    --t2-rgb: 64 64 64;
+    --line: rgb(0 0 0);
+    --line-2: rgb(0 0 0);
+    --acc-rgb: 64 32 200;
   }
 }

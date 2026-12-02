@@ -210,7 +210,7 @@ Pergunta do usuário: ${mensagemUsuario}
               <CardDescription>Assistente IA para acordos de dívidas</CardDescription>
             </div>
           </div>
-          <Button variant="ghost" size="icon" onClick={() => setIsOpen(false)}>
+          <Button aria-label="Fechar" variant="ghost" size="icon" onClick={() => setIsOpen(false)}>
             <X className="h-4 w-4" />
           </Button>
         </div>

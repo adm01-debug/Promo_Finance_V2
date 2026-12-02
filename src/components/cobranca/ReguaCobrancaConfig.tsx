@@ -423,6 +423,7 @@ export function ReguaCobrancaConfig({ secao = 'tudo' }: ReguaCobrancaConfigProps
                               {isEditing ? (
                                 <>
                                   <Button
+                                    aria-label="Salvar template"
                                     size="icon"
                                     variant="ghost"
                                     onClick={() => {
@@ -433,6 +434,7 @@ export function ReguaCobrancaConfig({ secao = 'tudo' }: ReguaCobrancaConfigProps
                                     <Check className="h-4 w-4 text-success" />
                                   </Button>
                                   <Button
+                                    aria-label="Cancelar edição"
                                     size="icon"
                                     variant="ghost"
                                     onClick={() => setEditingTemplate(null)}
@@ -442,6 +444,7 @@ export function ReguaCobrancaConfig({ secao = 'tudo' }: ReguaCobrancaConfigProps
                                 </>
                               ) : (
                                 <Button
+                                  aria-label="Editar template"
                                   size="icon"
                                   variant="ghost"
                                   onClick={() => {

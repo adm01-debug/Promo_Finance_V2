@@ -5,6 +5,7 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
+import { TooltipProvider } from '@/components/ui/tooltip';
 
 const mocks = vi.hoisted(() => ({
   auth: {} as Record<string, unknown>,
@@ -21,19 +22,20 @@ vi.mock('@/hooks/useNivelGarantia', () => ({
   }),
 }));
 
-vi.mock('@/hooks/useSmartBack', () => ({ useSmartBack: () => ({ goBack: vi.fn() }) }));
 vi.mock('../EmpresaGuard', () => ({
   EmpresaGuard: ({ children }: { children: unknown }) => children,
 }));
 
 import { ProtectedRoute } from '../ProtectedRoute';
 
-function renderRota(requiredRoles: ('admin' | 'financeiro')[]) {
+function renderRota(requiredRoles: ('admin' | 'financeiro')[], rota = '/usuarios') {
   return render(
-    <MemoryRouter initialEntries={['/usuarios']}>
-      <ProtectedRoute requiredRoles={requiredRoles}>
-        <p>conteúdo restrito</p>
-      </ProtectedRoute>
+    <MemoryRouter initialEntries={[rota]}>
+      <TooltipProvider>
+        <ProtectedRoute requiredRoles={requiredRoles}>
+          <p>conteúdo restrito</p>
+        </ProtectedRoute>
+      </TooltipProvider>
     </MemoryRouter>
   );
 }
@@ -78,5 +80,22 @@ describe('ProtectedRoute + papel', () => {
 
     expect(screen.getByText('Acesso restrito')).toBeInTheDocument();
     expect(screen.queryByText('conteúdo restrito')).not.toBeInTheDocument();
+    // N-013: o Voltar do cartão é o BackButton e anuncia o destino.
+    expect(screen.getByRole('button', { name: 'Voltar para Configurações' })).toBeInTheDocument();
+  });
+
+  it('E-032: papel global não é herdado em rota de empresa sem vínculo na empresa ativa', () => {
+    auth({ role: 'admin', roleAtual: null, currentEmpresaId: 'empresa-b' });
+    renderRota(['admin', 'financeiro'], '/contas-pagar');
+
+    expect(screen.getByText('Acesso restrito')).toBeInTheDocument();
+    expect(screen.getByText('Não definido')).toBeInTheDocument();
+  });
+
+  it('E-032: rotas de escopo global (/usuarios, /admin/*) avaliam o papel global', () => {
+    auth({ role: 'admin', roleAtual: null, currentEmpresaId: 'empresa-b' });
+    renderRota(['admin'], '/admin/sso');
+
+    expect(screen.getByText('conteúdo restrito')).toBeInTheDocument();
   });
 });

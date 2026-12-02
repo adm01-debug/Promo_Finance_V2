@@ -13,6 +13,7 @@ import {
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { useWebAuthn } from '@/hooks/useWebAuthn';
+import { useConfirm } from '@/hooks/useConfirm';
 import { toast } from 'sonner';
 import { formatDate } from '@/lib/formatters';
 
@@ -26,6 +27,7 @@ interface WebAuthnCredential {
 export function WebAuthnManager() {
   const { user } = useAuth();
   const { registerCredential, isServerVerificationAvailable } = useWebAuthn();
+  const { confirmar, confirmDialog } = useConfirm();
   const [credentials, setCredentials] = useState<WebAuthnCredential[]>([]);
   const [loading, setLoading] = useState(true);
   const [registerOpen, setRegisterOpen] = useState(false);
@@ -161,7 +163,18 @@ export function WebAuthnManager() {
                   <Button
                     variant="ghost"
                     size="icon"
-                    onClick={() => handleRemove(cred.id, cred.device_name)}
+                    aria-label={`Remover passkey ${cred.device_name}`}
+                    onClick={() =>
+                      confirmar(
+                        {
+                          title: `Remover a passkey "${cred.device_name}"?`,
+                          description:
+                            'Este dispositivo deixa de entrar na sua conta por biometria. Para usá-lo de novo será preciso registrá-lo outra vez.',
+                          confirmText: 'Remover',
+                        },
+                        () => handleRemove(cred.id, cred.device_name)
+                      )
+                    }
                   >
                     <Trash2 className="h-4 w-4 text-destructive" />
                   </Button>
@@ -208,6 +221,7 @@ export function WebAuthnManager() {
           </div>
         </DialogContent>
       </Dialog>
+      {confirmDialog}
     </Card>
   );
 }

@@ -184,6 +184,7 @@ export function CategoriaForm({
                   const IconComponent = iconeCategoria(pascalName);
                   return (
                     <Button
+                      aria-label={`Ícone ${iconName}`}
                       key={iconName}
                       type="button"
                       variant={form.watch('icone') === iconName ? 'default' : 'outline'}

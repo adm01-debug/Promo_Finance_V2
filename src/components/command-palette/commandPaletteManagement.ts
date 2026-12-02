@@ -31,7 +31,7 @@ function route(
   href: string,
   options: ItemOptions = {}
 ): PaletteCommandItem {
-  return { id, title, icon, action: () => navigate(href), ...options };
+  return { id, title, icon, href, action: () => navigate(href), ...options };
 }
 
 export function buildManagementCommandGroups(

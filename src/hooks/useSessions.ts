@@ -99,29 +99,35 @@ export function useSessions() {
     if (!user) return;
 
     try {
-      // Get IP
-      let ipAddress = null;
-      try {
-        const response = await fetch('https://api.ipify.org?format=json');
-        const data = await response.json();
-        ipAddress = data.ip;
-      } catch {
-        logger.debug('Could not fetch IP');
-      }
-
       const deviceInfo = parseUserAgent(navigator.userAgent);
 
-      const { error } = await supabase.from('user_sessions').insert({
-        user_id: user.id,
-        device_info: deviceInfo,
-        ip_address: ipAddress,
-        user_agent: navigator.userAgent,
-        is_current: true,
-        last_active: new Date().toISOString(),
-      });
+      // E-012: o navegador não consulta mais terceiros (ipify) para o IP. A
+      // linha nasce sem IP e a edge `validate-ip-geo` grava o IP lido dos
+      // headers do proxy. ATENÇÃO: isso não torna o IP confiável — as policies
+      // "Users can insert/update own sessions" ainda deixam o próprio usuário
+      // gravar `ip_address` via PostgREST. Falta revogar a coluna para
+      // `authenticated` (DDL) e a edge gravar com service_role após conferir o
+      // dono da sessão. Hoje `createSession` não tem chamador no app.
+      const { data: criada, error } = await supabase
+        .from('user_sessions')
+        .insert({
+          user_id: user.id,
+          device_info: deviceInfo,
+          ip_address: null,
+          user_agent: navigator.userAgent,
+          is_current: true,
+          last_active: new Date().toISOString(),
+        })
+        .select('id')
+        .single();
 
       if (error) {
         logger.error('[useSessions] Erro ao criar sessão:', error);
+      } else if (criada?.id) {
+        const { error: ipError } = await supabase.functions.invoke('validate-ip-geo', {
+          body: { session_id: criada.id },
+        });
+        if (ipError) logger.warn('[useSessions] IP da sessão não registrado', ipError);
       }
 
       await fetchSessions();

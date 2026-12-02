@@ -61,14 +61,22 @@ describe('EnviarCobrancaDialog', () => {
     it('abre WhatsApp web ao enviar', () => {
       render(<EnviarCobrancaDialog conta={conta} open={true} onOpenChange={vi.fn()} />);
       fireEvent.click(screen.getByText(/Enviar via WhatsApp/i));
-      expect(mockOpen).toHaveBeenCalledWith(expect.stringContaining('wa.me'), '_blank');
+      expect(mockOpen).toHaveBeenCalledWith(
+        expect.stringContaining('wa.me'),
+        '_blank',
+        'noopener,noreferrer'
+      );
     });
 
     it('abre mailto ao enviar por email', () => {
       render(<EnviarCobrancaDialog conta={conta} open={true} onOpenChange={vi.fn()} />);
       fireEvent.click(screen.getByText('E-mail'));
       fireEvent.click(screen.getByText(/Enviar via E-mail/i));
-      expect(mockOpen).toHaveBeenCalledWith(expect.stringContaining('mailto:'), '_blank');
+      expect(mockOpen).toHaveBeenCalledWith(
+        expect.stringContaining('mailto:'),
+        '_blank',
+        'noopener,noreferrer'
+      );
     });
 
     it('exibe mensagem padrão como placeholder', () => {

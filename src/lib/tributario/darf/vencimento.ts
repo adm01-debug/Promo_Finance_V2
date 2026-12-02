@@ -5,6 +5,7 @@ import {
   anteciparDiaUtil,
 } from './tabelas';
 import type { AcrescimosMoratorios, RegraVencimento } from './types';
+import { toISODateUTC } from '@/lib/formatters';
 
 const MS_DIA = 86_400_000;
 
@@ -28,7 +29,7 @@ export function somarMeses(periodo: string, meses: number): string {
 }
 
 function toISO(d: Date): string {
-  return d.toISOString().slice(0, 10);
+  return toISODateUTC(d);
 }
 
 /** Calcula o vencimento do DARF conforme a regra do código de receita. */

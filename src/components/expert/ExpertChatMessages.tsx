@@ -144,7 +144,7 @@ export function ExpertChatMessages({
                 {message.role === 'assistant' && message.content && (
                   <button
                     onClick={() => onCopy(message.content, message.id)}
-                    className="absolute -right-2 -top-2 opacity-0 group-hover:opacity-100 transition-opacity p-1.5 rounded-full bg-background border shadow-sm hover:bg-muted"
+                    className="absolute -right-2 -top-2 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity p-1.5 rounded-full bg-background border shadow-sm hover:bg-muted"
                   >
                     {copiedId === message.id ? (
                       <Check className="h-3 w-3 text-success" />

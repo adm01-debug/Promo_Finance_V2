@@ -112,7 +112,12 @@ export function AprovacoesPendentesConteudo({
               className="text-xs h-9"
               onKeyDown={(e) => e.key === 'Enter' && handleAddComentario()}
             />
-            <Button size="icon" className="h-9 w-9 shrink-0" onClick={handleAddComentario}>
+            <Button
+              aria-label="Enviar comentário"
+              size="icon"
+              className="h-9 w-9 shrink-0"
+              onClick={handleAddComentario}
+            >
               <Send className="h-4 w-4" />
             </Button>
           </div>

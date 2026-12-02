@@ -52,7 +52,7 @@ export function RelatoriosDetalhado({ transacoes, isLoading }: RelatoriosDetalha
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input
             placeholder="Pesquisar descrição ou categoria..."
-            className="pl-9 bg-background/50 border-white/10 rounded-xl"
+            className="pl-9 bg-background/50 border-line-2 rounded-xl"
             value={filter}
             onChange={(e) => setFilter(e.target.value)}
           />
@@ -67,12 +67,12 @@ export function RelatoriosDetalhado({ transacoes, isLoading }: RelatoriosDetalha
             </p>
           </div>
         ) : (
-          <div className="rounded-2xl border border-white/10 overflow-hidden">
+          <div className="rounded-2xl border border-line-2 overflow-hidden">
             <Table>
               <TableHeader className="bg-muted/50">
-                <TableRow className="border-white/10 hover:bg-transparent">
+                <TableRow className="border-line-2 hover:bg-transparent">
                   <TableHead className="w-12">
-                    <Checkbox className="border-white/20" />
+                    <Checkbox className="border-line-2" />
                   </TableHead>
                   <TableHead className="font-bold text-xs uppercase tracking-widest opacity-70">
                     Data
@@ -108,17 +108,17 @@ export function RelatoriosDetalhado({ transacoes, isLoading }: RelatoriosDetalha
                   filteredTransacoes.map((item) => (
                     <TableRow
                       key={item.id}
-                      className="hover:bg-card/5 transition-colors border-white/5"
+                      className="hover:bg-card/5 transition-colors border-line"
                     >
                       <TableCell>
-                        <Checkbox className="border-white/20" />
+                        <Checkbox className="border-line-2" />
                       </TableCell>
                       <TableCell className="font-medium text-muted-foreground">
                         {new Date(item.data).toLocaleDateString('pt-BR')}
                       </TableCell>
                       <TableCell className="font-bold">{item.descricao}</TableCell>
                       <TableCell>
-                        <Badge variant="outline" className="border-white/10 bg-card/5">
+                        <Badge variant="outline" className="border-line-2 bg-card/5">
                           {item.categoria}
                         </Badge>
                       </TableCell>
@@ -150,7 +150,7 @@ export function RelatoriosDetalhado({ transacoes, isLoading }: RelatoriosDetalha
                           className={cn(
                             item.status === 'Conciliado'
                               ? 'bg-primary/20 text-primary border-primary/30'
-                              : 'border-white/10 opacity-50'
+                              : 'border-line-2 opacity-50'
                           )}
                         >
                           {item.status}

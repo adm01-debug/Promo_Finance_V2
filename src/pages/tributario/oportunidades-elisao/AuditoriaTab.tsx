@@ -16,6 +16,7 @@ import {
 import { formatCurrency } from '@/lib/formatters';
 import { baixarRelatorioAuditoriaCreditos } from '@/lib/tributario/relatorio-pdf';
 import type { Database } from '@/integrations/supabase/types';
+import { openExternal } from '@/lib/open-external';
 
 type CreditoAuditoriaRow = Database['public']['Tables']['elisao_creditos_auditoria']['Row'];
 
@@ -150,11 +151,11 @@ export function AuditoriaTab({
                 </div>
               )}
 
-              <div className="flex gap-2 justify-end pt-4 border-t border-white/5 mt-4">
+              <div className="flex gap-2 justify-end pt-4 border-t border-line mt-4">
                 <Button
                   variant="outline"
                   size="sm"
-                  className="gap-2 h-9 rounded-xl border-white/10 hover:bg-card/5"
+                  className="gap-2 h-9 rounded-xl border-line-2 hover:bg-card/5"
                   onClick={() => {
                     const csvContent =
                       'data:text/csv;charset=utf-8,' +
@@ -175,7 +176,7 @@ export function AuditoriaTab({
                 <Button
                   variant="outline"
                   size="sm"
-                  className="gap-2 h-9 rounded-xl border-white/10 hover:bg-card/5"
+                  className="gap-2 h-9 rounded-xl border-line-2 hover:bg-card/5"
                   onClick={() =>
                     baixarRelatorioAuditoriaCreditos(empresaRazaoSocial || 'Empresa', [
                       {
@@ -200,7 +201,7 @@ export function AuditoriaTab({
                     <Button
                       variant="outline"
                       size="sm"
-                      onClick={() => window.open(c.nota?.arquivo_url || undefined, '_blank')}
+                      onClick={() => openExternal(c.nota?.arquivo_url)}
                     >
                       <FileText className="h-4 w-4 mr-2" />
                       Ver XML/DANFE

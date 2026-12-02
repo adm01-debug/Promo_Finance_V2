@@ -170,6 +170,7 @@ export function WhatsAppHistoryIA({
                 disabled={sendMessage.isPending}
               />
               <Button
+                aria-label="Enviar mensagem"
                 size="icon"
                 type="submit"
                 disabled={sendMessage.isPending || !mensagem.trim()}

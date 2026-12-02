@@ -53,9 +53,10 @@ import { useSalvarConformidadeSnapshots } from '@/hooks/useConformidadeSnapshots
 import { brl, dataBR, SITUACAO_LABEL, SITUACAO_VARIANT } from './obrigacoes-helpers';
 import { CatalogoObrigacoesTable } from './CatalogoObrigacoesTable';
 import { SimuladorMultaCard } from './SimuladorMultaCard';
+import { todayISOLocal } from '@/lib/formatters';
 
 export default function ObrigacoesAcessorias() {
-  const hojeISO = new Date().toISOString().slice(0, 10);
+  const hojeISO = todayISOLocal();
   const [regime, setRegime] = useState<RegimeAplicavel>('real');
   const [referencia, setReferencia] = useState(hojeISO.slice(0, 7));
   const [hoje, setHoje] = useState(hojeISO);

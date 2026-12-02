@@ -76,7 +76,7 @@ export function BalanceteTab({ empresaId, ano }: Props) {
     return { razao_social: e.razao_social, nome_fantasia: e.nome_fantasia, cnpj: e.cnpj };
   }, [empresas, empresaId]);
 
-  const exportar = (formato: 'csv' | 'pdf') => {
+  const exportar = async (formato: 'csv' | 'pdf') => {
     if (visiveis.length === 0) {
       toast.warning('Nada para exportar.');
       return;
@@ -87,7 +87,7 @@ export function BalanceteTab({ empresaId, ano }: Props) {
       dataFim: filters.dataFim,
     };
     if (formato === 'csv') exportBalanceteCSV(visiveis, totais, ctx);
-    else exportBalancetePDF(visiveis, totais, ctx);
+    else await exportBalancetePDF(visiveis, totais, ctx);
     toast.success(`Balancete exportado (${visiveis.length} contas).`);
   };
 
