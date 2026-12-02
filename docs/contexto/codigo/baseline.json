@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0cd529d9ea05c0e0ef505f849fbd17dfd5b06b1d",
+  "commit": "2016cfcf362efb03ea895fc8a9de135949316977",
   "branch": "main",
-  "data_commit": "2026-12-02T09:15:37-03:00",
+  "data_commit": "2026-12-02T10:14:27-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "2016cfc",
+    "data": "2026-12-02",
+    "assunto": "chore: declara o bun como gerenciador único de pacotes (etapa 031) (#672)"
+   },
+   {
+    "sha": "d5ecda5",
+    "data": "2026-12-02",
+    "assunto": "chore: fixa o registry do bun no npm público (etapa 029) (#671)"
+   },
    {
     "sha": "0cd529d",
     "data": "2026-12-02",
@@ -121,19 +131,9 @@
     "sha": "ff6ee4e",
     "data": "2026-12-01",
     "assunto": "feat: E-170 bitrix24-webhook aceita application/x-www-form-urlencoded"
-   },
-   {
-    "sha": "2b02bc0",
-    "data": "2026-12-01",
-    "assunto": "fix: E-171 webhooks seguem auth -> rate limit -> parse -> validate"
-   },
-   {
-    "sha": "8315329",
-    "data": "2026-12-01",
-    "assunto": "fix: E-168 anti-replay assina timestamp+nonce, cobre token e falha fechado"
    }
   ],
-  "arquivos_mudados_7d": 1326,
+  "arquivos_mudados_7d": 1325,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -173,11 +173,11 @@
    },
    {
     "pasta": "src/components/tributario",
-    "mudancas": 83
+    "mudancas": 82
    },
    {
     "pasta": "src/components/contas-receber",
-    "mudancas": 80
+    "mudancas": 79
    },
    {
     "pasta": "src/components/nfe",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 18
+    "mudancas": 19
    },
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 221
+    "commits": 222
    },
    {
     "autor": "Claude",
@@ -309,12 +309,12 @@
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 11
+    "commits": 10
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 4448,
+  "arquivos_total": 4449,
   "arquivos_codigo": 2816,
   "linhas_codigo": 498367,
   "rotas": 131,

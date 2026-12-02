@@ -126,7 +126,7 @@
   "engines": {
    "node": ">=22.12.0"
   },
-  "packageManager": null
+  "packageManager": "bun@1.3.11"
  },
  "python": {
   "dependencias": [
@@ -891,7 +891,7 @@
   {
    "arquivo": "CONTRIBUTING.md",
    "titulo": "🤝 Guia de Contribuição",
-   "linhas": 289
+   "linhas": 285
   },
   {
    "arquivo": "ESTADO_ATUAL.md",
@@ -931,7 +931,7 @@
   {
    "arquivo": "README.md",
    "titulo": "Promo Finance",
-   "linhas": 63
+   "linhas": 65
   },
   {
    "arquivo": "RELATORIO_ACEITE_VELA_DARK.md",

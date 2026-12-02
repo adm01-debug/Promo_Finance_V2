@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0cd529d9ea05c0e0ef505f849fbd17dfd5b06b1d` (2026-12-02T09:15:37-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2016cfcf362efb03ea895fc8a9de135949316977` (2026-12-02T10:14:27-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4448 |
+| arquivos_total | 4449 |
 | arquivos_codigo | 2816 |
 | linhas_codigo | 498367 |
 | rotas | 131 |
@@ -478,7 +478,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - bun.lock (19)
-- package.json (18)
+- package.json (19)
 - scripts/integrity/baseline/schema-counts.json (18)
 - scripts/integrity/baseline/expected-policies.json (14)
 - src/integrations/supabase/types.ts (10)
@@ -576,7 +576,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `AUDITORIA.md` — AUDITORIA — Promo Finance V2 (647 linhas)
 - `CHANGELOG.md` — Changelog (123 linhas)
 - `CLAUDE.md` (1 linhas)
-- `CONTRIBUTING.md` — 🤝 Guia de Contribuição (289 linhas)
+- `CONTRIBUTING.md` — 🤝 Guia de Contribuição (285 linhas)
 - `ESTADO_ATUAL.md` — ESTADO ATUAL DO SISTEMA — Promo Finance v2 (778 linhas)
 - `EXECAO_RESTYLE_METRONIC_V9.md` — EXCEÇÃO FORMAL: Epic de Restyle Metronic v9 (118 linhas)
 - `EXECAO_VELA_DARK.md` — EXCEÇÃO FORMAL: Epic de Restyle Vela-dark (137 linhas)
@@ -584,7 +584,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `PENDENCIAS.md` — PENDÊNCIAS — Promo Finance V2 (308 linhas)
 - `PLANO_100.md` (560 linhas)
 - `PLANO_50.md` — PLANO_50 — 50 etapas de melhoria e correção (484 linhas)
-- `README.md` — Promo Finance (63 linhas)
+- `README.md` — Promo Finance (65 linhas)
 - `RELATORIO_ACEITE_VELA_DARK.md` — RELATÓRIO DE ACEITE — Epic Vela-dark · Promo_Finance_V2 (100 linhas)
 - `RELATORIO_CI.md` — RELATÓRIO CI — Promo Finance V2 (339 linhas)
 - `RELATORIO_IMPLEMENTACAO_EXAUSTIVO.md` — RELATÓRIO DE IMPLEMENTAÇÃO EXAUSTIVO — Epic Vela-dark (180 linhas)
@@ -652,6 +652,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-02 `2016cfc` chore: declara o bun como gerenciador único de pacotes (etapa 031) (#672)
+- 2026-12-02 `d5ecda5` chore: fixa o registry do bun no npm público (etapa 029) (#671)
 - 2026-12-02 `0cd529d` feat: lote P1 de front-end com a cobertura recuperada (resgate da #653) (#670)
 - 2026-12-02 `b1f0b6e` fix: clientes sem empresa deixam de ser possíveis e as owner_* saem (etapa 005) (#667)
 - 2026-12-02 `1d8784f` chore: bun.lock volta a apontar para o registry público do npm (etapa 028) (#668)
@@ -665,8 +667,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-01 `e3b68b5` fix: fecha autoaprovação em solicitacoes_aprovacao (#636)
 - 2026-12-01 `c42e23e` docs(qa): Add comprehensive QA audit report with 128 scenarios (#654)
 - 2026-12-01 `5c02b7a` fix: health não declara 'outage' quando só ASAAS/Bling estão degradados (#652)
-- 2026-12-01 `def3456` fix: env.manifest reconhece deps.env() e registra as 2 vars novas dos webhooks
-- 2026-12-01 `9c11464` chore: formata webhook-pipeline.ts com o Prettier do lock (3.8.0)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
