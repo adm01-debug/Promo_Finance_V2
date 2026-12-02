@@ -4867,7 +4867,7 @@
    "hooks_exportados": [
     "useMFA"
    ],
-   "linhas": 183,
+   "linhas": 194,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -4884,7 +4884,7 @@
     "src/components/auth/MFASettings.tsx",
     "src/components/auth/MfaChallenge.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useNegativacoes.ts",
@@ -6494,7 +6494,7 @@
    "hooks_exportados": [
     "useSessions"
    ],
-   "linhas": 204,
+   "linhas": 215,
    "dominio": "hooks",
    "tabelas": [
     "user_sessions"
@@ -6514,7 +6514,7 @@
    "usado_por_arquivos": [
     "src/components/auth/MFASettings.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useSimulacaoRegimes.ts",
@@ -7094,12 +7094,13 @@
     "useSearchParams"
    ],
    "canais_realtime": [],
-   "usado_por": 7,
+   "usado_por": 8,
    "usado_por_arquivos": [
     "src/hooks/useFluxoCaixaPage.ts",
     "src/pages/Asaas.tsx",
     "src/pages/BIFuturista.tsx",
     "src/pages/Configuracoes.tsx",
+    "src/pages/Demonstrativos.tsx",
     "src/pages/Integracoes.tsx",
     "src/pages/Relatorios.tsx",
     "src/pages/Seguranca.tsx"

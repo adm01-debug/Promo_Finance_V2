@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `230e0b44b2` · branch `main` · 2026-12-02 17:35 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d966552170` · branch `main` · 2026-12-02 18:40 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1237,7 +1237,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `ConditionalExpression` | compara | `eslint-rules/icon-button-needs-label.js`<br>`eslint-rules/no-unchecked-supabase-result.js` |
 | `type` | `FunctionExpression` | compara | `eslint-rules/no-unchecked-supabase-result.js` |
 | `type` | `INVALID_UUID` | escreve | `supabase/functions/webhook-simulator/index.ts` |
-| `type` | `Identifier` | compara | `eslint-rules/no-date-only-constructor.js`<br>`eslint-rules/no-floating-supabase-write.js`<br>`eslint-rules/no-literal-query-key.js`<br>`eslint-rules/no-unchecked-supabase-result.js`<br>`eslint-rules/no-unescaped-postgrest-or.js`<br>… +1 |
+| `type` | `Identifier` | compara | `eslint-rules/no-date-only-constructor.js`<br>`eslint-rules/no-floating-supabase-write.js`<br>`eslint-rules/no-literal-query-key.js`<br>`eslint-rules/no-locale-sem-idioma.js`<br>`eslint-rules/no-unchecked-supabase-result.js`<br>… +2 |
 | `type` | `JSXAttribute` | compara | `eslint-rules/icon-button-needs-label.js` |
 | `type` | `JSXElement` | compara | `eslint-rules/icon-button-needs-label.js` |
 | `type` | `JSXEmptyExpression` | compara | `eslint-rules/icon-button-needs-label.js` |
@@ -1251,7 +1251,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `LogicalExpression` | compara | `eslint-rules/icon-button-needs-label.js` |
 | `type` | `MALFORMED` | escreve | `supabase/functions/webhook-simulator/index.ts` |
 | `type` | `MISSING_FIELDS` | escreve | `supabase/functions/webhook-simulator/index.ts` |
-| `type` | `MemberExpression` | compara | `eslint-rules/no-date-only-constructor.js`<br>`eslint-rules/no-floating-supabase-write.js`<br>`eslint-rules/no-unchecked-supabase-result.js`<br>`eslint-rules/no-unescaped-postgrest-or.js` |
+| `type` | `MemberExpression` | compara | `eslint-rules/no-date-only-constructor.js`<br>`eslint-rules/no-floating-supabase-write.js`<br>`eslint-rules/no-locale-sem-idioma.js`<br>`eslint-rules/no-unchecked-supabase-result.js`<br>`eslint-rules/no-unescaped-postgrest-or.js` |
 | `type` | `ONCRMDEALADD` | escreve | `supabase/functions/webhook-simulator/index.ts` |
 | `type` | `ONCRMDEALUPDATE` | escreve | `supabase/functions/webhook-simulator/index.ts` |
 | `type` | `ObjectPattern` | compara | `eslint-rules/no-unchecked-supabase-result.js`<br>`eslint-rules/query-handles-error.js` |
@@ -1343,7 +1343,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `pagar` | compara, escreve | `src/components/boletos/NovoBoletoForm.tsx` |
 | `type` | `phone` | compara | `src/lib/brazilian-validators/pix.ts` |
 | `type` | `previsao-ia` | escreve | `src/hooks/useDashboardConfig.ts` |
-| `type` | `problem` | escreve | `eslint-rules/icon-button-needs-label.js`<br>`eslint-rules/no-date-only-constructor.js`<br>`eslint-rules/no-floating-supabase-write.js`<br>`eslint-rules/no-raw-white-alpha.js`<br>`eslint-rules/no-unchecked-supabase-result.js`<br>… +2 |
+| `type` | `problem` | escreve | `eslint-rules/icon-button-needs-label.js`<br>`eslint-rules/no-date-only-constructor.js`<br>`eslint-rules/no-floating-supabase-write.js`<br>`eslint-rules/no-locale-sem-idioma.js`<br>`eslint-rules/no-raw-white-alpha.js`<br>… +3 |
 | `type` | `public-key` | escreve | `src/hooks/useWebAuthn.ts` |
 | `type` | `random` | compara | `src/lib/brazilian-validators/pix.ts` |
 | `type` | `react-error-boundary` | escreve | `src/lib/error-tracking.ts` |
@@ -5434,7 +5434,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261101120500_rls_elisao_catalogo.sql` |
 | `admin_global` | `supabase/migrations/20261101120500_rls_elisao_catalogo.sql` |
 
-## K. Testes como especificação (5605 testes em 533 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5631 testes em 538 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5609,6 +5609,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/components/cobranca/__tests__/PrevisaoInadimplencia.dados.test.tsx` | 10 | PrevisaoInadimplencia — escala do score e atraso no historico · score 250 (escala 0-1000) pontua risco, e nao passa por cliente bom · score nulo e exibido como nao calculado, sem inventar 100 · titulo sem cadastro de cliente NAO derruba a previsao dos demais … |
 | `src/components/financeiro/__tests__/AnexoList.storage.test.tsx` | 10 | AnexoList — remoção · remove o objeto do storage usando o caminho extraído da URL · não apaga a linha quando o storage recusa a remoção · falha quando o delete do banco não atinge linha alguma … |
 | `src/components/layout/sidebar/SidebarNavGroups.test.tsx` | 10 | SidebarNavGroups - destaque do item ativo (N-051) · aplica fundo e barra à esquerda no item da rota ativa · item inativo do mesmo grupo não recebe o destaque · rótulos do menu × ROUTE_META (N-082) … |
+| `src/components/layout/sidebar/__tests__/MobileBottomNav.ativo.test.tsx` | 10 | MobileBottomNav — item ativo (N-065) · rota exata marca o item como página atual · rota filha mantém o item-pai marcado, como  · nunca marca dois itens, nem duas  … |
 | `src/components/providers/__tests__/NavigationTracker.test.tsx` | 10 | NavigationTracker — restauração de scroll (N-019) · Voltar restaura a posição salva mesmo depois de a memória do módulo zerar (reload) · NavigationTracker — clique em notificação via service worker (N-186) · navega in-app para a URL da notificação, sem recarregar o documento … |
 | `src/hooks/useSelectiveEmpresaInvalidation.test.tsx` | 10 | deveRemoverNaTrocaDeEmpresa · remove queries escopadas por empresa · remove chaves que a heurística antiga deixava passar · preserva identidade do usuário e catálogos nacionais … |
 | `src/hooks/__tests__/escopoEmpresa.e052.test.tsx` | 10 | E-052 — escopo de empresa fail-closed · sem empresa ativa → supabase.from não é chamado · com empresa ativa → toda consulta filtra pela empresa · useExpertContext: sem empresa o resumo enviado à IA fica vazio … |
@@ -5663,6 +5664,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/components/nfe/__tests__/sefaz-sem-protocolo-fabricado.test.tsx` | 8 | NF-e nao anuncia ato fiscal que nao aconteceu (F12) · inutilizacao: botao desabilitado, aviso na tela e simulador nunca chamado · cancelamento: botao desabilitado e sem chamada ao simulador · contingencia: transmissao de pendentes desabilitada … |
 | `src/components/onboarding/__tests__/OnboardingTour.retomada.test.tsx` | 8 | indiceRetomada · retoma no passo seguinte ao último concluído, limitado ao último passo · OnboardingTour - retomada (N-122) · usuário novo começa do passo 0 … |
 | `src/hooks/__tests__/colunasReligadas.test.tsx` | 8 | movimentações e transferências · insert de movimentação leva conta, vínculos, origem e observações · cancelar transferência grava cancelado_em · créditos tributários … |
+| `src/hooks/__tests__/mfa-sessoes-erro.test.tsx` | 8 | useMFA — leitura dos fatores (E-056) · erro do servidor não vira  · exceção também expõe o erro, em vez de falhar calada · sucesso limpa o erro e reflete o fator verificado … |
 | `src/hooks/__tests__/useImportacaoXMLNFe.creditos.test.tsx` | 8 | importarNFes — créditos CBS/IBS · grava nota e créditos numa chamada só, e contabiliza depois de confirmado · invalida a lista de notas fiscais para a nota importada aparecer · manda natureza_operacao e created_by para a função decidir, não os descarta … |
 | `src/hooks/__tests__/useKeyboardNavigation.test.tsx` | 8 | useKeyboardNavigation · navigates back to in-app entry on Alt+ArrowLeft · goes up to parent route on Alt+ArrowLeft without in-app history · navigates forward on Alt+ArrowRight … |
 | `src/lib/__tests__/hojeFusoLocal.test.ts` | 8 | hoje em fuso local após 21h BRT · hojeIso do catálogo fiscal é o dia civil local · normalizarReferencia(Date) usa o dia civil local · cache fiscal não expira antes da meia-noite local do último dia de vigência … |
@@ -5736,9 +5738,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/hooks/__tests__/queryKeys.factory.test.tsx` | 6 | E-049 prefetch do boot acerta a chave dos consumidores · contas bancárias e centros de custo: consumidor lê do cache, sem nova busca · E-046 prefetch de empresas não contamina useEmpresas() · prefetch grava a projeção mínima em outra chave; useEmpresas busca select( … |
 | `src/hooks/__tests__/useAlertas.escopo.test.tsx` | 6 | useAlertas (E-003) · lista só a empresa ativa e limita a 50 · Header pede no máximo 20 alertas (E-045) · contador de não lidos é leve: head sem linhas e count estimado (E-045) … |
 | `src/hooks/__tests__/useAlertasPreditivos.test.ts` | 6 | useAlertasPreditivos · gera alerta de ruptura quando saldo projetado fica negativo · detecta concentração de risco quando cliente >30% do total · não gera alertas se cenário saudável … |
-| `src/hooks/__tests__/useCertificadosDigitais.upload.test.tsx` | 6 | useUploadCertificado — erro da Edge Function · leva o motivo devolvido pela função até o toast · aceita  · cai para a mensagem PT-BR do status quando o corpo não traz motivo … |
-| `src/hooks/__tests__/useConciliacao.confirmar.test.tsx` | 6 | confirmarConciliacao · confirma pelo proxy sem reescrever nada fora da transação · manda os metadados de compensação junto com a confirmação · não manda bloco de compensação quando não houve ajuste … |
-| … +233 linhas — lista completa em `context.json` | | |
+| … +238 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6084,6 +6084,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | * Regra ESLint: no-literal-query-key (E-049) | `eslint-rules/no-literal-query-key.js` |
 | (src/lib/query-keys.ts). A regra recusa `queryKey: [ ... ]` literal — em | `eslint-rules/no-literal-query-key.js` |
 | * A adoção é progressiva: eslint.config.js liga a regra como erro na lista de | `eslint-rules/no-literal-query-key.js` |
+| * Regra ESLint: no-locale-sem-idioma | `eslint-rules/no-locale-sem-idioma.js` |
+| * A regra exige o locale explícito e aponta os helpers de `src/lib/formatters` | `eslint-rules/no-locale-sem-idioma.js` |
 | * Regra ESLint: no-raw-white-alpha (E-141) | `eslint-rules/no-raw-white-alpha.js` |
 | * Regra ESLint: no-unchecked-supabase-result (E-055) | `eslint-rules/no-unchecked-supabase-result.js` |
 | * Regra ESLint: no-unescaped-postgrest-or (E-053) | `eslint-rules/no-unescaped-postgrest-or.js` |
@@ -6116,6 +6118,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Juros, Multa, Desconto | `src/components/asaas/NovaCobrancaDialog.tsx` |
 | Valor, Vencimento e Parcelas */} | `src/components/asaas/NovaCobrancaDialogVincularContaReceber.tsx` |
 | reconectar) mantém os dados anteriores e não pode derrubar a página | `src/components/auth/EmpresaGuard.tsx` |
+| E-056: erro de consulta não pode virar "nenhuma sessão ativa". */} | `src/components/auth/MFASettings.tsx` |
 | No permission specified, allow access | `src/components/auth/PermissionGate.tsx` |
 | Provedor sem end_session_endpoint — apenas confirmamos sucesso local. | `src/components/auth/SloFailureBanner.tsx` |
 | * A versao anterior fabricava os dois a partir de banco + valor + vencimento + | `src/components/boletos/BoletoBarcode.tsx` |
@@ -6359,7 +6362,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Campo 5: FFFFVVVVVVVVVV (14 dígitos - fator vencimento + valor) | `src/lib/barcode-parser.ts` |
 | Posição 6-9: Fator de vencimento | `src/lib/barcode-parser.ts` |
 | Fator de vencimento (posições 6-9) | `src/lib/barcode-parser.ts` |
-| Validação de códigos referenciais CFC (Conselho Federal de Contabilidade) | `src/lib/cfc-validator.ts` |
-| Sugere correção mínima quando o prefixo está errado: troca apenas o 1º dígito. | `src/lib/cfc-validator.ts` |
-| gravação também devolve zero: o relatório de importação não pode afirmar | `src/lib/conciliacao-page-helpers.ts` |
-| … +652 linhas — lista completa em `context.json` | |
+| … +655 linhas — lista completa em `context.json` | |

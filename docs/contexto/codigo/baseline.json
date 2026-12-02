@@ -2,11 +2,36 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "230e0b44b2622e5e2015aa6765fe40a4865002a1",
+  "commit": "d96655217071fb059746641e6f9acfa266974b9f",
   "branch": "main",
-  "data_commit": "2026-12-02T13:46:51-03:00",
+  "data_commit": "2026-12-02T15:31:13-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "d966552",
+    "data": "2026-12-02",
+    "assunto": "fix: aba de Demonstrativos passa a viver na URL (N-024) (#693)"
+   },
+   {
+    "sha": "f996ffc",
+    "data": "2026-12-02",
+    "assunto": "fix: data e número deixam de seguir o idioma do navegador (E-027) (#692)"
+   },
+   {
+    "sha": "8a79942",
+    "data": "2026-12-02",
+    "assunto": "fix: barra inferior marca o item certo em rota filha e ganha rótulos acessíveis (#691)"
+   },
+   {
+    "sha": "8e213c1",
+    "data": "2026-12-02",
+    "assunto": "fix: MFA e sessões deixam de falhar em silêncio (E-056) (#690)"
+   },
+   {
+    "sha": "eacc409",
+    "data": "2026-12-02",
+    "assunto": "fix: intervalo de progresso vazado no upload derrubava o Quality Gate (#689)"
+   },
    {
     "sha": "230e0b4",
     "data": "2026-12-02",
@@ -106,34 +131,9 @@
     "sha": "00f1d69",
     "data": "2026-12-01",
     "assunto": "fix: cliente não pode mais ser criado sem empresa (etapa 003) (#660)"
-   },
-   {
-    "sha": "27e9dfb",
-    "data": "2026-12-01",
-    "assunto": "fix: notificação de alerta passa a deixar rastro — hoje nenhuma deixava (DDL em produção) (#658)"
-   },
-   {
-    "sha": "b91297f",
-    "data": "2026-12-01",
-    "assunto": "fix: alerta administrativo volta a ter destinatário (0 → 2) — filtro de perfil era a coluna errada (#657)"
-   },
-   {
-    "sha": "4f05aae",
-    "data": "2026-12-01",
-    "assunto": "fix: asaas-proxy reserva a chave de idempotência antes de mandar o PIX ao provedor (#656)"
-   },
-   {
-    "sha": "6b5065d",
-    "data": "2026-12-01",
-    "assunto": "fix: índice UNIQUE (empresa_id, idempotency_key) em asaas_transfers — banco passa a recusar PIX duplicado (#655)"
-   },
-   {
-    "sha": "e3b68b5",
-    "data": "2026-12-01",
-    "assunto": "fix: fecha autoaprovação em solicitacoes_aprovacao (#636)"
    }
   ],
-  "arquivos_mudados_7d": 1331,
+  "arquivos_mudados_7d": 1342,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -141,19 +141,19 @@
    },
    {
     "pasta": "src/components/contabilidade",
-    "mudancas": 188
+    "mudancas": 189
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 163
+    "mudancas": 166
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 159
+    "mudancas": 157
    },
    {
     "pasta": "src/pages/tributario",
-    "mudancas": 147
+    "mudancas": 149
    },
    {
     "pasta": "src/components/admin",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 115
+    "mudancas": 116
    },
    {
     "pasta": "src/components/tributario",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 69
+    "mudancas": 71
    },
    {
     "pasta": "src/components/nfe",
@@ -266,10 +266,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "supabase/functions/asaas-proxy/index.ts",
-    "mudancas": 7
-   },
-   {
     "arquivo": "supabase/functions/bitrix24-webhook/index.ts",
     "mudancas": 7
    },
@@ -296,6 +292,10 @@
    {
     "arquivo": "src/components/layout/Header.tsx",
     "mudancas": 6
+   },
+   {
+    "arquivo": "src/components/reforma-tributaria/DashboardReformaTributaria.tsx",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4456,
-  "arquivos_codigo": 2823,
-  "linhas_codigo": 499215,
+  "arquivos_total": 4462,
+  "arquivos_codigo": 2829,
+  "linhas_codigo": 499760,
   "rotas": 131,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 321,
   "migrations": 1114,
   "cron_jobs": 30,
-  "testes": 720,
+  "testes": 725,
   "workflows": 20,
   "scripts": 118,
   "docs_md": 236
@@ -466,6 +466,10 @@
    "arquivos": 1,
    "linhas": 67
   },
+  "eslint-rules/no-locale-sem-idioma.js": {
+   "arquivos": 1,
+   "linhas": 53
+  },
   "eslint-rules/no-raw-white-alpha.js": {
    "arquivos": 1,
    "linhas": 46
@@ -484,7 +488,7 @@
   },
   "eslint.config.js": {
    "arquivos": 1,
-   "linhas": 345
+   "linhas": 354
   },
   "playwright.config.ts": {
    "arquivos": 1,
@@ -679,8 +683,8 @@
    "linhas": 190
   },
   "src/components": {
-   "arquivos": 1063,
-   "linhas": 175081
+   "arquivos": 1065,
+   "linhas": 175324
   },
   "src/config": {
    "arquivos": 3,
@@ -691,8 +695,8 @@
    "linhas": 712
   },
   "src/hooks": {
-   "arquivos": 380,
-   "linhas": 57097
+   "arquivos": 381,
+   "linhas": 57221
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -703,16 +707,16 @@
    "linhas": 20447
   },
   "src/lib": {
-   "arquivos": 512,
-   "linhas": 71325
+   "arquivos": 513,
+   "linhas": 71408
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 68
   },
   "src/pages": {
-   "arquivos": 283,
-   "linhas": 48388
+   "arquivos": 284,
+   "linhas": 48421
   },
   "src/routes": {
    "arquivos": 19,
@@ -854,7 +858,7 @@
   "console_log": 240,
   "ts_ignore": 2,
   "eslint_disable": 1,
-  "todos": 12,
+  "todos": 13,
   "arquivos_acima_500_linhas": 36
  },
  "todos": [
@@ -875,6 +879,12 @@
    "linha": 43,
    "tipo": "TODO",
    "texto": "|FIXME|HACK|em breve/,tipagem:/@ts-nocheck/,simulacao:/mock|simulad/i,limite:/\\.limit\\(/}))"
+  },
+  {
+   "arquivo": "src/components/ui/__tests__/file-upload.intervalo.test.tsx",
+   "linha": 2,
+   "tipo": "TODO",
+   "texto": "caminho."
   },
   {
    "arquivo": "src/hooks/__tests__/colunasReligadas.test.tsx",

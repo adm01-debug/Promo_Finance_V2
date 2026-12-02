@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "230e0b44b2622e5e2015aa6765fe40a4865002a1",
+  "sha": "d96655217071fb059746641e6f9acfa266974b9f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-02 17:35 UTC",
-  "files_total": 4492,
-  "code_files": 4012,
-  "code_lines": 575114
+  "generated_at": "2026-12-02 18:40 UTC",
+  "files_total": 4498,
+  "code_files": 4018,
+  "code_lines": 575665
  },
  "version": "1.3.2",
- "facts_hash": "c01d7af89bf2043f",
+ "facts_hash": "09f84a7e54e747ab",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -340,12 +340,12 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1471,
-   ".tsx": 1223,
+   ".ts": 1473,
+   ".tsx": 1226,
    ".sql": 1188,
    ".mjs": 69,
    ".py": 46,
-   ".js": 15,
+   ".js": 16,
    ".cjs": 1
   },
   "monorepo_packages": [],
@@ -63224,7 +63224,7 @@
     "rpc_transitive": [
      "registrar_auditoria_config"
     ],
-    "deps_count": 62
+    "deps_count": 63
    },
    {
     "path": "/empresas",
@@ -63650,7 +63650,7 @@
      "validate-ip-geo"
     ],
     "rpc_transitive": [],
-    "deps_count": 52
+    "deps_count": 54
    },
    {
     "path": "/status",
@@ -68800,7 +68800,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1066,
+  "components_count": 1068,
   "hooks": [
    {
     "name": "useContacts",
@@ -71443,7 +71443,7 @@
   {
    "module": "(raiz)",
    "files": 9,
-   "lines": 1124,
+   "lines": 1133,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -71625,8 +71625,8 @@
   },
   {
    "module": "eslint-rules",
-   "files": 8,
-   "lines": 885,
+   "files": 9,
+   "lines": 939,
    "tables": [],
    "exports": [],
    "docs": [
@@ -71640,6 +71640,7 @@
     "eslint-rules/no-date-only-constructor.js",
     "eslint-rules/no-floating-supabase-write.js",
     "eslint-rules/no-literal-query-key.js",
+    "eslint-rules/no-locale-sem-idioma.js",
     "eslint-rules/no-raw-white-alpha.js",
     "eslint-rules/no-unchecked-supabase-result.js",
     "eslint-rules/no-unescaped-postgrest-or.js",
@@ -71975,8 +71976,8 @@
   },
   {
    "module": "src/components",
-   "files": 1063,
-   "lines": 176144,
+   "files": 1065,
+   "lines": 176389,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -72267,8 +72268,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 380,
-   "lines": 57477,
+   "files": 381,
+   "lines": 57602,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -72610,8 +72611,8 @@
   },
   {
    "module": "src/lib",
-   "files": 512,
-   "lines": 71837,
+   "files": 513,
+   "lines": 71921,
    "tables": [
     "a",
     "aliquotas_interestaduais",
@@ -72816,8 +72817,8 @@
   },
   {
    "module": "src/pages",
-   "files": 283,
-   "lines": 48671,
+   "files": 284,
+   "lines": 48705,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -86811,6 +86812,14 @@
     "text": "* A adoção é progressiva: eslint.config.js liga a regra como erro na lista de"
    },
    {
+    "file": "eslint-rules/no-locale-sem-idioma.js",
+    "text": "* Regra ESLint: no-locale-sem-idioma"
+   },
+   {
+    "file": "eslint-rules/no-locale-sem-idioma.js",
+    "text": "* A regra exige o locale explícito e aponta os helpers de `src/lib/formatters`"
+   },
+   {
     "file": "eslint-rules/no-raw-white-alpha.js",
     "text": "* Regra ESLint: no-raw-white-alpha (E-141)"
    },
@@ -86937,6 +86946,10 @@
    {
     "file": "src/components/auth/EmpresaGuard.tsx",
     "text": "reconectar) mantém os dados anteriores e não pode derrubar a página"
+   },
+   {
+    "file": "src/components/auth/MFASettings.tsx",
+    "text": "E-056: erro de consulta não pode virar \"nenhuma sessão ativa\". */}"
    },
    {
     "file": "src/components/auth/PermissionGate.tsx",
@@ -105988,6 +106001,24 @@
     "file": "eslint-rules/no-literal-query-key.js",
     "field": "type",
     "value": "ArrayExpression",
+    "kind": "compara"
+   },
+   {
+    "file": "eslint-rules/no-locale-sem-idioma.js",
+    "field": "type",
+    "value": "problem",
+    "kind": "escreve"
+   },
+   {
+    "file": "eslint-rules/no-locale-sem-idioma.js",
+    "field": "type",
+    "value": "MemberExpression",
+    "kind": "compara"
+   },
+   {
+    "file": "eslint-rules/no-locale-sem-idioma.js",
+    "field": "type",
+    "value": "Identifier",
     "kind": "compara"
    },
    {
@@ -129299,6 +129330,46 @@
     "name": "mantém um único aria-current=page por rota"
    },
    {
+    "file": "src/components/layout/sidebar/__tests__/MobileBottomNav.ativo.test.tsx",
+    "name": "MobileBottomNav — item ativo (N-065)"
+   },
+   {
+    "file": "src/components/layout/sidebar/__tests__/MobileBottomNav.ativo.test.tsx",
+    "name": "rota exata marca o item como página atual"
+   },
+   {
+    "file": "src/components/layout/sidebar/__tests__/MobileBottomNav.ativo.test.tsx",
+    "name": "rota filha mantém o item-pai marcado, como "
+   },
+   {
+    "file": "src/components/layout/sidebar/__tests__/MobileBottomNav.ativo.test.tsx",
+    "name": "nunca marca dois itens, nem duas "
+   },
+   {
+    "file": "src/components/layout/sidebar/__tests__/MobileBottomNav.ativo.test.tsx",
+    "name": "/dashboard mantém o item do painel marcado"
+   },
+   {
+    "file": "src/components/layout/sidebar/__tests__/MobileBottomNav.ativo.test.tsx",
+    "name": "rota fora da barra não marca ninguém"
+   },
+   {
+    "file": "src/components/layout/sidebar/__tests__/MobileBottomNav.ativo.test.tsx",
+    "name": "MobileBottomNav — botão Menu (N-066)"
+   },
+   {
+    "file": "src/components/layout/sidebar/__tests__/MobileBottomNav.ativo.test.tsx",
+    "name": "sem pendências, o nome é só "
+   },
+   {
+    "file": "src/components/layout/sidebar/__tests__/MobileBottomNav.ativo.test.tsx",
+    "name": "com pendências, o nome diz quantas e de que são"
+   },
+   {
+    "file": "src/components/layout/sidebar/__tests__/MobileBottomNav.ativo.test.tsx",
+    "name": "uma pendência fala no singular"
+   },
+   {
     "file": "src/components/layout/transitions/__tests__/presets.test.ts",
     "name": "resolvePreset"
    },
@@ -130827,6 +130898,18 @@
     "name": "className do consumidor continua somando ao header/footer"
    },
    {
+    "file": "src/components/ui/__tests__/file-upload.intervalo.test.tsx",
+    "name": "FileUpload — intervalo de progresso"
+   },
+   {
+    "file": "src/components/ui/__tests__/file-upload.intervalo.test.tsx",
+    "name": "upload que falha não deixa intervalo rodando"
+   },
+   {
+    "file": "src/components/ui/__tests__/file-upload.intervalo.test.tsx",
+    "name": "desmontar no meio do upload não deixa intervalo rodando"
+   },
+   {
     "file": "src/components/ui/__tests__/file-upload.test.tsx",
     "name": "FileUpload — área de soltar"
    },
@@ -131621,6 +131704,38 @@
    {
     "file": "src/hooks/__tests__/kpis-comparativo-anterior.test.ts",
     "name": "a pagar: mês anterior sem pagamento vale 0, não 95% do mês atual"
+   },
+   {
+    "file": "src/hooks/__tests__/mfa-sessoes-erro.test.tsx",
+    "name": "useMFA — leitura dos fatores (E-056)"
+   },
+   {
+    "file": "src/hooks/__tests__/mfa-sessoes-erro.test.tsx",
+    "name": "erro do servidor não vira "
+   },
+   {
+    "file": "src/hooks/__tests__/mfa-sessoes-erro.test.tsx",
+    "name": "exceção também expõe o erro, em vez de falhar calada"
+   },
+   {
+    "file": "src/hooks/__tests__/mfa-sessoes-erro.test.tsx",
+    "name": "sucesso limpa o erro e reflete o fator verificado"
+   },
+   {
+    "file": "src/hooks/__tests__/mfa-sessoes-erro.test.tsx",
+    "name": "useSessions — leitura das sessões (E-056)"
+   },
+   {
+    "file": "src/hooks/__tests__/mfa-sessoes-erro.test.tsx",
+    "name": "erro do servidor não vira "
+   },
+   {
+    "file": "src/hooks/__tests__/mfa-sessoes-erro.test.tsx",
+    "name": "exceção também expõe o erro"
+   },
+   {
+    "file": "src/hooks/__tests__/mfa-sessoes-erro.test.tsx",
+    "name": "sucesso limpa o erro e devolve as sessões"
    },
    {
     "file": "src/hooks/__tests__/postgrestOr.escape.test.tsx",
@@ -136549,6 +136664,10 @@
    {
     "file": "src/lib/__tests__/eslint-no-literal-query-key.test.ts",
     "name": "no-literal-query-key"
+   },
+   {
+    "file": "src/lib/__tests__/eslint-no-locale-sem-idioma.test.ts",
+    "name": "no-locale-sem-idioma"
    },
    {
     "file": "src/lib/__tests__/eslint-no-raw-white-alpha.test.ts",
@@ -147149,6 +147268,22 @@
    {
     "file": "src/pages/__tests__/ResetPassword.test.tsx",
     "name": "desmontar antes dos 3 s cancela o signOut agendado"
+   },
+   {
+    "file": "src/pages/__tests__/aba-demonstrativos-url.test.ts",
+    "name": "aba de Demonstrativos na URL (N-024)"
+   },
+   {
+    "file": "src/pages/__tests__/aba-demonstrativos-url.test.ts",
+    "name": "usa useUrlTab com as três abas da tela"
+   },
+   {
+    "file": "src/pages/__tests__/aba-demonstrativos-url.test.ts",
+    "name": "não guarda mais a aba ativa em localStorage"
+   },
+   {
+    "file": "src/pages/__tests__/aba-demonstrativos-url.test.ts",
+    "name": "as abas declaradas são exatamente as renderizadas"
    },
    {
     "file": "src/pages/__tests__/admin-telemetria-logica.test.ts",
@@ -168622,6 +168757,7 @@
       "escreve:eslint-rules/icon-button-needs-label.js",
       "escreve:eslint-rules/no-date-only-constructor.js",
       "escreve:eslint-rules/no-floating-supabase-write.js",
+      "escreve:eslint-rules/no-locale-sem-idioma.js",
       "escreve:eslint-rules/no-raw-white-alpha.js",
       "escreve:eslint-rules/no-unchecked-supabase-result.js",
       "escreve:eslint-rules/no-unescaped-postgrest-or.js",
@@ -168702,6 +168838,7 @@
       "compara:eslint-rules/no-date-only-constructor.js",
       "compara:eslint-rules/no-floating-supabase-write.js",
       "compara:eslint-rules/no-literal-query-key.js",
+      "compara:eslint-rules/no-locale-sem-idioma.js",
       "compara:eslint-rules/no-unchecked-supabase-result.js",
       "compara:eslint-rules/no-unescaped-postgrest-or.js",
       "compara:eslint-rules/query-handles-error.js"
@@ -168709,6 +168846,7 @@
      "MemberExpression": [
       "compara:eslint-rules/no-date-only-constructor.js",
       "compara:eslint-rules/no-floating-supabase-write.js",
+      "compara:eslint-rules/no-locale-sem-idioma.js",
       "compara:eslint-rules/no-unchecked-supabase-result.js",
       "compara:eslint-rules/no-unescaped-postgrest-or.js"
      ],
@@ -189778,7 +189916,7 @@
  "code_files": {
   "eslint.config.js": {
    "path": "eslint.config.js",
-   "lines": 346,
+   "lines": 355,
    "exports": [
     "default tseslint"
    ],
@@ -190934,6 +191072,31 @@
     "* Regra ESLint: no-literal-query-key (E-049)",
     "(src/lib/query-keys.ts). A regra recusa `queryKey: [ ... ]` literal — em",
     "* A adoção é progressiva: eslint.config.js liga a regra como erro na lista de"
+   ]
+  },
+  "eslint-rules/no-locale-sem-idioma.js": {
+   "path": "eslint-rules/no-locale-sem-idioma.js",
+   "lines": 54,
+   "status_values": [
+    {
+     "field": "type",
+     "value": "problem",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "MemberExpression",
+     "kind": "compara"
+    },
+    {
+     "field": "type",
+     "value": "Identifier",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "* Regra ESLint: no-locale-sem-idioma",
+    "* A regra exige o locale explícito e aponta os helpers de `src/lib/formatters`"
    ]
   },
   "eslint-rules/no-raw-white-alpha.js": {
@@ -198818,7 +198981,7 @@
   },
   "src/components/auth/MFASettings.tsx": {
    "path": "src/components/auth/MFASettings.tsx",
-   "lines": 305,
+   "lines": 337,
    "exports": [
     "function MFASettings"
    ],
@@ -198828,6 +198991,9 @@
      "value": "verified",
      "kind": "compara"
     }
+   ],
+   "rule_comments": [
+    "E-056: erro de consulta não pode virar \"nenhuma sessão ativa\". */}"
    ]
   },
   "src/components/auth/MfaChallenge.tsx": {
@@ -203610,7 +203776,7 @@
   },
   "src/components/contabilidade/elisao/ElisaoFiscalTab.tsx": {
    "path": "src/components/contabilidade/elisao/ElisaoFiscalTab.tsx",
-   "lines": 377,
+   "lines": 378,
    "exports": [
     "function ElisaoFiscalTab"
    ],
@@ -207059,7 +207225,7 @@
   },
   "src/components/demonstrativos/FonteDadosToggle.tsx": {
    "path": "src/components/demonstrativos/FonteDadosToggle.tsx",
-   "lines": 96,
+   "lines": 97,
    "exports": [
     "const FonteDadosToggle"
    ],
@@ -208835,7 +209001,7 @@
   },
   "src/components/layout/sidebar/MobileBottomNav.tsx": {
    "path": "src/components/layout/sidebar/MobileBottomNav.tsx",
-   "lines": 103,
+   "lines": 128,
    "exports": [
     "const MobileBottomNav"
    ],
@@ -208986,6 +209152,24 @@
     "interface SidebarLocation",
     "function isSidebarNavItemActive",
     "function sidebarNavItemAriaCurrent"
+   ]
+  },
+  "src/components/layout/sidebar/__tests__/MobileBottomNav.ativo.test.tsx": {
+   "path": "src/components/layout/sidebar/__tests__/MobileBottomNav.ativo.test.tsx",
+   "lines": 93,
+   "is_test": true,
+   "doc": "N-065 — a barra inferior mantém o item-pai marcado em rota filha (antes era só match exato: em `/contas-pagar/bloqueios` nenhum item ficava ativo e a barra perdia o `aria-current`). N-066 — o botão Menu tem nome acessível próprio e o contador diz do que é.",
+   "tests": [
+    "MobileBottomNav — item ativo (N-065)",
+    "rota exata marca o item como página atual",
+    "rota filha mantém o item-pai marcado, como ",
+    "nunca marca dois itens, nem duas ",
+    "/dashboard mantém o item do painel marcado",
+    "rota fora da barra não marca ninguém",
+    "MobileBottomNav — botão Menu (N-066)",
+    "sem pendências, o nome é só ",
+    "com pendências, o nome diz quantas e de que são",
+    "uma pendência fala no singular"
    ]
   },
   "src/components/layout/transitions/PageTransition.tsx": {
@@ -212274,7 +212458,7 @@
   },
   "src/components/security/RateLimitDashboard.tsx": {
    "path": "src/components/security/RateLimitDashboard.tsx",
-   "lines": 363,
+   "lines": 364,
    "exports": [
     "function RateLimitDashboard"
    ],
@@ -213703,7 +213887,7 @@
   },
   "src/components/ui/chart.tsx": {
    "path": "src/components/ui/chart.tsx",
-   "lines": 328,
+   "lines": 329,
    "exports": [
     "type ChartConfig"
    ],
@@ -213909,7 +214093,7 @@
   },
   "src/components/ui/file-upload.tsx": {
    "path": "src/components/ui/file-upload.tsx",
-   "lines": 356,
+   "lines": 379,
    "exports": [
     "function FileUpload",
     "function SimpleFileInput"
@@ -214802,6 +214986,20 @@
     "conteúdo limita a 90vh e rola por dentro sem depender de breakpoint",
     "header e footer ficam fixos com fundo próprio enquanto o corpo rola",
     "className do consumidor continua somando ao header/footer"
+   ]
+  },
+  "src/components/ui/__tests__/file-upload.intervalo.test.tsx": {
+   "path": "src/components/ui/__tests__/file-upload.intervalo.test.tsx",
+   "lines": 68,
+   "is_test": true,
+   "rule_comments": [
+    "O upload resolvendo depois da desmontagem não pode reagendar nada."
+   ],
+   "doc": "O `setInterval` de progresso do FileUpload tem que morrer em TODO caminho. Antes ele só era limpo depois de `await onUpload(...)` dar certo: upload que falhava deixava o intervalo chamando `setFiles` a cada 100ms pelo resto da vida da página, e desmontar a tela no meio de um upload fazia o mesmo. Em …",
+   "tests": [
+    "FileUpload — intervalo de progresso",
+    "upload que falha não deixa intervalo rodando",
+    "desmontar no meio do upload não deixa intervalo rodando"
    ]
   },
   "src/components/ui/__tests__/file-upload.test.tsx": {
@@ -222358,7 +222556,7 @@
   },
   "src/hooks/useMFA.ts": {
    "path": "src/hooks/useMFA.ts",
-   "lines": 184,
+   "lines": 195,
    "exports": [
     "function useMFA"
    ],
@@ -225769,7 +225967,7 @@
   },
   "src/hooks/useSessions.ts": {
    "path": "src/hooks/useSessions.ts",
-   "lines": 205,
+   "lines": 216,
    "exports": [
     "function useSessions"
    ],
@@ -227140,6 +227338,25 @@
     "a receber: os ",
     "a receber: mês anterior sem recebimento vale 0, não 95% do mês atual",
     "a pagar: mês anterior sem pagamento vale 0, não 95% do mês atual"
+   ]
+  },
+  "src/hooks/__tests__/mfa-sessoes-erro.test.tsx": {
+   "path": "src/hooks/__tests__/mfa-sessoes-erro.test.tsx",
+   "lines": 103,
+   "is_test": true,
+   "rule_comments": [
+    "* E-056 — falha de leitura em tela de segurança não pode virar estado"
+   ],
+   "doc": "E-056 — falha de leitura em tela de segurança não pode virar estado tranquilizador. Antes, `useMFA` deixava `isEnabled` em `false` (a tela dizia \"2FA inativo\" para quem tinha 2FA ativo) e `useSessions` deixava a lista vazia (\"nenhuma sessão ativa\" para quem tinha outros logins abertos).",
+   "tests": [
+    "useMFA — leitura dos fatores (E-056)",
+    "erro do servidor não vira ",
+    "exceção também expõe o erro, em vez de falhar calada",
+    "sucesso limpa o erro e reflete o fator verificado",
+    "useSessions — leitura das sessões (E-056)",
+    "erro do servidor não vira ",
+    "exceção também expõe o erro",
+    "sucesso limpa o erro e devolve as sessões"
    ]
   },
   "src/hooks/__tests__/postgrestOr.escape.test.tsx": {
@@ -232968,6 +233185,19 @@
    "doc": "Testes — regra ESLint `no-literal-query-key` (E-049). O arquivo da regra mora fora de `src/`, mas o teste mora aqui porque o vitest só varre `src/**`.",
    "tests": [
     "no-literal-query-key"
+   ]
+  },
+  "src/lib/__tests__/eslint-no-locale-sem-idioma.test.ts": {
+   "path": "src/lib/__tests__/eslint-no-locale-sem-idioma.test.ts",
+   "lines": 84,
+   "is_test": true,
+   "rule_comments": [
+    "* Testes — regra ESLint `no-locale-sem-idioma` (E-027)",
+    "Mesmos textos de sugestão da regra: o RuleTester exige todo placeholder."
+   ],
+   "doc": "Testes — regra ESLint `no-locale-sem-idioma` (E-027) Mora em src/ porque o vitest só varre src/** (padrão das regras locais).",
+   "tests": [
+    "no-locale-sem-idioma"
    ]
   },
   "src/lib/__tests__/eslint-no-raw-white-alpha.test.ts": {
@@ -245551,7 +245781,7 @@
   },
   "src/pages/Demonstrativos.tsx": {
    "path": "src/pages/Demonstrativos.tsx",
-   "lines": 320,
+   "lines": 318,
    "exports": [
     "default Demonstrativos"
    ]
@@ -246577,6 +246807,23 @@
     "same_password é detectado por error.code",
     "aceita _ - + como caractere especial (mesma regra do indicador)",
     "desmontar antes dos 3 s cancela o signOut agendado"
+   ]
+  },
+  "src/pages/__tests__/aba-demonstrativos-url.test.ts": {
+   "path": "src/pages/__tests__/aba-demonstrativos-url.test.ts",
+   "lines": 37,
+   "is_test": true,
+   "params": [
+    {
+     "name": "TELA",
+     "value": "'src/pages/Demonstrativos.tsx'"
+    }
+   ],
+   "tests": [
+    "aba de Demonstrativos na URL (N-024)",
+    "usa useUrlTab com as três abas da tela",
+    "não guarda mais a aba ativa em localStorage",
+    "as abas declaradas são exatamente as renderizadas"
    ]
   },
   "src/pages/__tests__/admin-telemetria-logica.test.ts": {
@@ -249001,7 +249248,7 @@
   },
   "src/pages/tributario/oportunidades-elisao/AlertasTab.tsx": {
    "path": "src/pages/tributario/oportunidades-elisao/AlertasTab.tsx",
-   "lines": 43,
+   "lines": 44,
    "exports": [
     "function AlertasTab"
    ],
@@ -249025,7 +249272,7 @@
   },
   "src/pages/tributario/oportunidades-elisao/AuditoriaTab.tsx": {
    "path": "src/pages/tributario/oportunidades-elisao/AuditoriaTab.tsx",
-   "lines": 253,
+   "lines": 251,
    "exports": [
     "function AuditoriaTab"
    ],
@@ -270872,10 +271119,69 @@
   }
  },
  "git": {
-  "sha": "230e0b44b2622e5e2015aa6765fe40a4865002a1",
+  "sha": "d96655217071fb059746641e6f9acfa266974b9f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "d966552",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix: aba de Demonstrativos passa a viver na URL (N-024) (#693)",
+    "files": [
+     "src/pages/Demonstrativos.tsx",
+     "src/pages/__tests__/aba-demonstrativos-url.test.ts"
+    ]
+   },
+   {
+    "sha": "f996ffc",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix: data e número deixam de seguir o idioma do navegador (E-027) (#692)",
+    "files": [
+     "eslint-rules/no-locale-sem-idioma.js",
+     "eslint.config.js",
+     "src/components/contabilidade/elisao/ElisaoFiscalTab.tsx",
+     "src/components/demonstrativos/FonteDadosToggle.tsx",
+     "src/components/security/RateLimitDashboard.tsx",
+     "src/components/ui/chart.tsx",
+     "src/lib/__tests__/eslint-no-locale-sem-idioma.test.ts",
+     "src/pages/tributario/oportunidades-elisao/AlertasTab.tsx",
+     "src/pages/tributario/oportunidades-elisao/AuditoriaTab.tsx"
+    ]
+   },
+   {
+    "sha": "8a79942",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix: barra inferior marca o item certo em rota filha e ganha rótulos acessíveis (#691)",
+    "files": [
+     "src/components/layout/sidebar/MobileBottomNav.tsx",
+     "src/components/layout/sidebar/__tests__/MobileBottomNav.ativo.test.tsx"
+    ]
+   },
+   {
+    "sha": "8e213c1",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix: MFA e sessões deixam de falhar em silêncio (E-056) (#690)",
+    "files": [
+     "src/components/auth/MFASettings.tsx",
+     "src/hooks/__tests__/mfa-sessoes-erro.test.tsx",
+     "src/hooks/useMFA.ts",
+     "src/hooks/useSessions.ts"
+    ]
+   },
+   {
+    "sha": "eacc409",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix: intervalo de progresso vazado no upload derrubava o Quality Gate (#689)",
+    "files": [
+     "src/components/ui/__tests__/file-upload.intervalo.test.tsx",
+     "src/components/ui/file-upload.tsx"
+    ]
+   },
    {
     "sha": "230e0b4",
     "date": "2026-12-02",
@@ -271861,71 +272167,44 @@
      "scripts/integrity/baseline/expected-policies.json",
      "scripts/integrity/baseline/schema-counts.json"
     ]
-   },
-   {
-    "sha": "c42e23e",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "docs(qa): Add comprehensive QA audit report with 128 scenarios (#654)",
-    "files": [
-     "docs/qa/00-RESUMO.md",
-     "docs/qa/02-CENARIOS.md",
-     "docs/qa/03-ACHADOS.md",
-     "docs/qa/04-PLANO.md",
-     "docs/qa/05-PROGRESSO.md"
-    ]
-   },
-   {
-    "sha": "5c02b7a",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "fix: health não declara 'outage' quando só ASAAS/Bling estão degradados (#652)",
-    "files": [
-     "supabase/functions/health/index.ts"
-    ]
-   },
-   {
-    "sha": "def3456",
-    "date": "2026-12-01",
-    "author": "Claude",
-    "subject": "fix: env.manifest reconhece deps.env() e registra as 2 vars novas dos webhooks",
-    "files": [
-     "env.manifest.json",
-     "scripts/generate-env-manifest.mjs"
-    ]
-   },
-   {
-    "sha": "9c11464",
-    "date": "2026-12-01",
-    "author": "Claude",
-    "subject": "chore: formata webhook-pipeline.ts com o Prettier do lock (3.8.0)",
-    "files": [
-     "supabase/functions/_shared/webhook-pipeline.ts"
-    ]
-   },
-   {
-    "sha": "f4ab2f8",
-    "date": "2026-12-01",
-    "author": "Claude",
-    "subject": "fix(deps): react-router 7.18.7 e cross-spawn 7.1.2 contra alertas de segurança novos",
-    "files": [
-     "bun.lock",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    10
+    9
+   ],
+   [
+    "eslint.config.js",
+    3
    ],
    [
     "bun.lock",
-    4
+    3
    ],
    [
-    "package.json",
-    3
+    "src/pages/Demonstrativos.tsx",
+    2
+   ],
+   [
+    "src/components/demonstrativos/FonteDadosToggle.tsx",
+    2
+   ],
+   [
+    "src/pages/tributario/oportunidades-elisao/AuditoriaTab.tsx",
+    2
+   ],
+   [
+    "src/components/layout/sidebar/MobileBottomNav.tsx",
+    2
+   ],
+   [
+    "src/hooks/useSessions.ts",
+    2
+   ],
+   [
+    "src/components/ui/file-upload.tsx",
+    2
    ],
    [
     "src/lib/sw-nav.ts",
@@ -271941,10 +272220,6 @@
    ],
    [
     "src/components/conciliacao/__tests__/ImportarExtratoDialog.guarda.test.tsx",
-    2
-   ],
-   [
-    "eslint.config.js",
     2
    ],
    [
@@ -271974,26 +272249,6 @@
    [
     "src/components/contabilidade/SpedEcdWizard.tsx",
     2
-   ],
-   [
-    "src/components/contabilidade/SpedEcdWizardBits.tsx",
-    2
-   ],
-   [
-    "src/hooks/usePlanoContas.ts",
-    2
-   ],
-   [
-    "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
-    2
-   ],
-   [
-    "README.md",
-    2
-   ],
-   [
-    "src/lib/__tests__/sw-nav.test.ts",
-    1
    ]
   ]
  }
