@@ -8,7 +8,7 @@
     },
     {
       "detalhe": [
-        "253753 linhas com mais de 7 dias"
+        "255154 linhas com mais de 7 dias"
       ],
       "tipo": "historico_cron_sem_limpeza"
     }
@@ -20,10 +20,10 @@
       "max_worker_processes": "6"
     },
     "historico": {
-      "bytes": 152535040,
-      "linhas": 266871,
+      "bytes": 153452544,
+      "linhas": 268312,
       "mais_antigo": "2026-08-23T12:00:00Z",
-      "mais_de_7_dias": 253753
+      "mais_de_7_dias": 255154
     },
     "horas_paradas_7d": [],
     "jobs": [
@@ -145,7 +145,7 @@
         "chama": [
           "public.watch_cron_failures"
         ],
-        "duracao_max_s_7d": 21,
+        "duracao_max_s_7d": 19,
         "execucoes_24h": 24,
         "execucoes_7d": 168,
         "falhas_24h": 0,
@@ -255,9 +255,9 @@
         "chama": [
           "net.http_post"
         ],
-        "duracao_max_s_7d": 0,
+        "duracao_max_s_7d": 1,
         "execucoes_24h": 24,
-        "execucoes_7d": 63,
+        "execucoes_7d": 81,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "enviar-relatorios-tributarios",
@@ -289,7 +289,7 @@
         ],
         "duracao_max_s_7d": 0,
         "execucoes_24h": 1,
-        "execucoes_7d": 3,
+        "execucoes_7d": 4,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "gerar-alertas-tributarios-diario",
@@ -368,7 +368,7 @@
           "public.maintain_monthly_partitions"
         ],
         "duracao_max_s_7d": 0,
-        "execucoes_24h": 1,
+        "execucoes_24h": 0,
         "execucoes_7d": 1,
         "falhas_24h": 0,
         "falhas_7d": 0,
@@ -513,7 +513,7 @@
         ],
         "duracao_max_s_7d": 0,
         "execucoes_24h": 24,
-        "execucoes_7d": 150,
+        "execucoes_7d": 168,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "reprocessar-creditos-ibscbs",
@@ -593,7 +593,7 @@
         ],
         "duracao_max_s_7d": 0,
         "execucoes_24h": 1,
-        "execucoes_7d": 6,
+        "execucoes_7d": 7,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "sync-aliquota-referencia-uf",
@@ -609,7 +609,7 @@
         ],
         "duracao_max_s_7d": 0,
         "execucoes_24h": 1,
-        "execucoes_7d": 6,
+        "execucoes_7d": 7,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "sync-catalogo-cclasstrib",
@@ -625,7 +625,7 @@
         ],
         "duracao_max_s_7d": 0,
         "execucoes_24h": 1,
-        "execucoes_7d": 6,
+        "execucoes_7d": 7,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "sync-catalogo-ncm-nbs",
@@ -641,7 +641,7 @@
         ],
         "duracao_max_s_7d": 0,
         "execucoes_24h": 1,
-        "execucoes_7d": 6,
+        "execucoes_7d": 7,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "sync-fundamentacao-legal",
@@ -655,15 +655,15 @@
         "chama": [
           "net.http_post"
         ],
-        "duracao_max_s_7d": 0,
+        "duracao_max_s_7d": 1,
         "execucoes_24h": 1440,
         "execucoes_7d": 10080,
-        "falhas_24h": 0,
-        "falhas_7d": 1,
+        "falhas_24h": 1,
+        "falhas_7d": 2,
         "nome": "webhook-retry-worker-1min",
-        "startup_timeout_7d": 1,
+        "startup_timeout_7d": 2,
         "taxa_falha_7d_pct": 0,
-        "ultima_falha": "2026-11-29T02:23:00Z"
+        "ultima_falha": "2026-12-01T19:04:00Z"
       }
     ]
   },
@@ -1516,7 +1516,7 @@
   ],
   "fonte": "scripts/inventario/banco.sql + GET /functions + .from() em src/ e supabase/functions/ (scripts/inventario/gerar-banco.mjs)",
   "format_version": 1,
-  "medido_em": "2026-12-01T18:20:20Z",
+  "medido_em": "2026-12-02T12:33:33Z",
   "origem": {
     "tabelas_em_comum_com_types_ts": 273,
     "tabelas_em_types_ts": 273
@@ -1532,7 +1532,7 @@
     "postgres": "17.6",
     "tabelas_public": 273,
     "tabelas_sem_rls": 0,
-    "tamanho_bytes": 467037331,
+    "tamanho_bytes": 472673427,
     "triggers_public": 192,
     "views_public": 18
   },
@@ -1598,9 +1598,9 @@
       }
     },
     {
-      "bytes": 647168,
+      "bytes": 655360,
       "citada_no_banco": true,
-      "linhas": 2088,
+      "linhas": 2109,
       "linhas_exatas": true,
       "nome": "alertas",
       "policies": 2,
@@ -1748,9 +1748,9 @@
       }
     },
     {
-      "bytes": 90112,
+      "bytes": 131072,
       "citada_no_banco": false,
-      "linhas": 11,
+      "linhas": 49,
       "linhas_exatas": true,
       "nome": "analises_credito",
       "policies": 1,
@@ -2078,9 +2078,9 @@
       }
     },
     {
-      "bytes": 950272,
+      "bytes": 966656,
       "citada_no_banco": false,
-      "linhas": 4092,
+      "linhas": 4148,
       "linhas_exatas": true,
       "nome": "auth_logs",
       "policies": 3,
@@ -2275,7 +2275,7 @@
     {
       "bytes": 7004160,
       "citada_no_banco": true,
-      "linhas": 24563,
+      "linhas": 24565,
       "linhas_exatas": true,
       "nome": "bloat_snapshots",
       "policies": 1,
@@ -2378,7 +2378,7 @@
       }
     },
     {
-      "bytes": 409600,
+      "bytes": 417792,
       "citada_no_banco": false,
       "linhas": 170,
       "linhas_exatas": true,
@@ -2440,7 +2440,7 @@
     {
       "bytes": 81920,
       "citada_no_banco": true,
-      "linhas": 3,
+      "linhas": 4,
       "linhas_exatas": true,
       "nome": "catalogos_tributarios_health_history",
       "policies": 1,
@@ -2479,7 +2479,7 @@
       "triggers": 1,
       "uso_no_codigo": {
         "edges": 0,
-        "src": 13
+        "src": 12
       }
     },
     {
@@ -2738,9 +2738,9 @@
       }
     },
     {
-      "bytes": 1081344,
+      "bytes": 1089536,
       "citada_no_banco": true,
-      "linhas": 1972,
+      "linhas": 2044,
       "linhas_exatas": true,
       "nome": "cron_job_logs",
       "policies": 1,
@@ -2843,7 +2843,7 @@
       }
     },
     {
-      "bytes": 99106816,
+      "bytes": 100212736,
       "citada_no_banco": true,
       "linhas": 291941,
       "linhas_exatas": false,
@@ -2959,7 +2959,7 @@
       "triggers": 1,
       "uso_no_codigo": {
         "edges": 24,
-        "src": 20
+        "src": 19
       }
     },
     {
@@ -3475,7 +3475,7 @@
     {
       "bytes": 39182336,
       "citada_no_banco": false,
-      "linhas": 30999,
+      "linhas": 24944,
       "linhas_exatas": true,
       "nome": "frontend_performance_logs",
       "policies": 2,
@@ -3653,9 +3653,9 @@
       }
     },
     {
-      "bytes": 18694144,
+      "bytes": 18898944,
       "citada_no_banco": true,
-      "linhas": 65850,
+      "linhas": 66616,
       "linhas_exatas": true,
       "nome": "index_usage_snapshots",
       "policies": 1,
@@ -3698,9 +3698,9 @@
       }
     },
     {
-      "bytes": 2269184,
+      "bytes": 2285568,
       "citada_no_banco": true,
-      "linhas": 2414,
+      "linhas": 2468,
       "linhas_exatas": true,
       "nome": "integrity_alerts",
       "policies": 2,
@@ -3790,7 +3790,7 @@
     {
       "bytes": 4636672,
       "citada_no_banco": true,
-      "linhas": 3508,
+      "linhas": 3535,
       "linhas_exatas": true,
       "nome": "login_attempts",
       "policies": 4,
@@ -4253,9 +4253,9 @@
       }
     },
     {
-      "bytes": 4866048,
+      "bytes": 4923392,
       "citada_no_banco": true,
-      "linhas": 5347,
+      "linhas": 5382,
       "linhas_exatas": true,
       "nome": "performance_alerts",
       "policies": 1,
@@ -4510,7 +4510,7 @@
     {
       "bytes": 13230080,
       "citada_no_banco": true,
-      "linhas": 7038,
+      "linhas": 7143,
       "linhas_exatas": true,
       "nome": "query_telemetry",
       "policies": 3,
@@ -4523,9 +4523,9 @@
       }
     },
     {
-      "bytes": 1368064,
+      "bytes": 1392640,
       "citada_no_banco": true,
-      "linhas": 4094,
+      "linhas": 4150,
       "linhas_exatas": true,
       "nome": "rate_limit_logs",
       "policies": 2,
@@ -5050,7 +5050,7 @@
     {
       "bytes": 15818752,
       "citada_no_banco": true,
-      "linhas": 7948,
+      "linhas": 8076,
       "linhas_exatas": true,
       "nome": "slow_query_alerts",
       "policies": 1,
@@ -5463,7 +5463,7 @@
       "rls_forcado": true,
       "triggers": 0,
       "uso_no_codigo": {
-        "edges": 0,
+        "edges": 1,
         "src": 6
       }
     },
