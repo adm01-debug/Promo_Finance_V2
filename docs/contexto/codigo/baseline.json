@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "79c7ef29daeb13cf09de71e318596f83a5db4c4d",
+  "commit": "fdd094dd4edb3cded65c0174a390f2791bd3bfc9",
   "branch": "main",
-  "data_commit": "2026-12-01T18:41:29Z",
+  "data_commit": "2026-12-02T08:30:47-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "fdd094d",
+    "data": "2026-12-02",
+    "assunto": "fix: ws 8.23.1 e advisory do minimatch documentado — desbloqueia o CI (#669)"
+   },
    {
     "sha": "79c7ef2",
     "data": "2026-12-01",
@@ -126,14 +131,9 @@
     "sha": "016f809",
     "data": "2026-12-01",
     "assunto": "feat: E-172 x-contract-version liberado no CORS e no cliente"
-   },
-   {
-    "sha": "402689e",
-    "data": "2026-12-01",
-    "assunto": "fix: integração P1 Edge — contratos (E-160..E-167) no envelope canônico (E-157/E-158)"
    }
   ],
-  "arquivos_mudados_7d": 768,
+  "arquivos_mudados_7d": 754,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -198,11 +198,11 @@
   ],
   "arquivos_mais_mudados_90d": [
    {
-    "arquivo": "package.json",
-    "mudancas": 20
+    "arquivo": "bun.lock",
+    "mudancas": 19
    },
    {
-    "arquivo": "bun.lock",
+    "arquivo": "package.json",
     "mudancas": 19
    },
    {
@@ -266,6 +266,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 6
+   },
+   {
     "arquivo": "env.manifest.json",
     "mudancas": 6
    },
@@ -292,16 +296,12 @@
    {
     "arquivo": "src/lib/tributario/catalogos/cclasstrib.ts",
     "mudancas": 6
-   },
-   {
-    "arquivo": "supabase/functions/contabilizar-evento/index.ts",
-    "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 218
+    "commits": 219
    },
    {
     "autor": "Claude",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 14
+    "commits": 13
    }
   ]
  },

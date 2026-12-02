@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `79c7ef29daeb13cf09de71e318596f83a5db4c4d` (2026-12-01T18:41:29Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `fdd094dd4edb3cded65c0174a390f2791bd3bfc9` (2026-12-02T08:30:47-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -477,8 +477,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. Neste repo NÃO execute `graphify update .` (proibido por AGENTS.md, seção Graphify). O fluxo autorizado é o piloto: `npm run graphify:pilot`, ou `npm run graphify:analyze -- --profile NOME` (revise antes com `npm run graphify:inventory -- --profile NOME`). Resultados privados em graphify-out/piloto-*/; consulte apenas grafo cuja evidencia.json tenha piloto validado e hashes compatíveis com os arquivos atuais.
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- package.json (20)
 - bun.lock (19)
+- package.json (19)
 - scripts/integrity/baseline/schema-counts.json (18)
 - scripts/integrity/baseline/expected-policies.json (14)
 - src/integrations/supabase/types.ts (10)
@@ -652,6 +652,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-02 `fdd094d` fix: ws 8.23.1 e advisory do minimatch documentado — desbloqueia o CI (#669)
 - 2026-12-01 `79c7ef2` fix: leitura e escrita de clientes exigem empresa acessível (etapa 004) (#659)
 - 2026-12-01 `00f1d69` fix: cliente não pode mais ser criado sem empresa (etapa 003) (#660)
 - 2026-12-01 `27e9dfb` fix: notificação de alerta passa a deixar rastro — hoje nenhuma deixava (DDL em produção) (#658)
@@ -666,7 +667,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-01 `f4ab2f8` fix(deps): react-router 7.18.7 e cross-spawn 7.1.2 contra alertas de segurança novos
 - 2026-12-01 `7f150d6` fix: 405 dos webhooks Bitrix24/WhatsApp sem Content-Type duplicado
 - 2026-12-01 `7b247f2` fix: integração P1 Edge — snapshot do grafo de arquitetura conta o import novo do E-159
-- 2026-12-01 `753590a` fix: integração P1 Edge — webhooks/versão (E-168..E-175) sobre contratos e envelope canônico
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

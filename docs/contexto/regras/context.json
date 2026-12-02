@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "79c7ef29daeb13cf09de71e318596f83a5db4c4d",
+  "sha": "fdd094dd4edb3cded65c0174a390f2791bd3bfc9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-01 18:42 UTC",
+  "generated_at": "2026-12-02 11:31 UTC",
   "files_total": 4335,
   "code_files": 3857,
   "code_lines": 553701
@@ -261696,10 +261696,20 @@
   }
  },
  "git": {
-  "sha": "79c7ef29daeb13cf09de71e318596f83a5db4c4d",
+  "sha": "fdd094dd4edb3cded65c0174a390f2791bd3bfc9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "fdd094d",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix: ws 8.23.1 e advisory do minimatch documentado — desbloqueia o CI (#669)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "bun.lock"
+    ]
+   },
    {
     "sha": "79c7ef2",
     "date": "2026-12-01",
@@ -262042,52 +262052,6 @@
      "supabase/functions/_shared/contract_matrix_test.ts",
      "supabase/functions/_shared/testing/contracts.registry.ts"
     ]
-   },
-   {
-    "sha": "9db039f",
-    "date": "2026-12-01",
-    "author": "Claude",
-    "subject": "feat: fixtures válidas por função e por evento de webhook (E-164)",
-    "files": [
-     "supabase/functions/_shared/testing/contracts.fixtures_test.ts",
-     "supabase/functions/asaas-webhook/__contracts__/valid/payment_chargeback_requested.json",
-     "supabase/functions/asaas-webhook/__contracts__/valid/payment_confirmed.json",
-     "supabase/functions/asaas-webhook/__contracts__/valid/payment_deleted.json",
-     "supabase/functions/asaas-webhook/__contracts__/valid/payment_overdue.json",
-     "supabase/functions/asaas-webhook/__contracts__/valid/payment_received.json",
-     "supabase/functions/asaas-webhook/__contracts__/valid/payment_refunded.json",
-     "supabase/functions/asaas-webhook/__contracts__/valid/transfer_cancelled.json",
-     "supabase/functions/asaas-webhook/__contracts__/valid/transfer_done.json",
-     "supabase/functions/asaas-webhook/__contracts__/valid/transfer_failed.json",
-     "supabase/functions/bitrix24-webhook/__contracts__/valid/oncrmcompanyupdate.json",
-     "supabase/functions/bitrix24-webhook/__contracts__/valid/oncrmcontactadd.json",
-     "supabase/functions/bitrix24-webhook/__contracts__/valid/oncrmdealadd.json",
-     "supabase/functions/bitrix24-webhook/__contracts__/valid/oncrmdealupdate.json",
-     "supabase/functions/bling-webhook/__contracts__/valid/contas_pagar_baixa.json",
-     "supabase/functions/bling-webhook/__contracts__/valid/contas_receber_baixa.json",
-     "supabase/functions/bling-webhook/__contracts__/valid/contato_alterar.json",
-     "supabase/functions/bling-webhook/__contracts__/valid/contato_excluir.json",
-     "supabase/functions/bling-webhook/__contracts__/valid/contato_incluir.json",
-     "supabase/functions/bling-webhook/__contracts__/valid/estoque_saldo_abaixo_minimo.json",
-     "supabase/functions/bling-webhook/__contracts__/valid/nfe_autorizacao_sefaz.json",
-     "supabase/functions/bling-webhook/__contracts__/valid/nota_fiscal_emissao.json",
-     "supabase/functions/bling-webhook/__contracts__/valid/pedido_situacao_alterada.json",
-     "supabase/functions/bling-webhook/__contracts__/valid/produto_alterar.json",
-     "supabase/functions/bling-webhook/__contracts__/valid/produto_excluir.json",
-     "supabase/functions/bling-webhook/__contracts__/valid/produto_incluir.json",
-     "supabase/functions/ci-security-gate-log/__contracts__/valid/relatorio.json",
-     "supabase/functions/conciliacao-proxy/__contracts__/valid/confirmar.json",
-     "supabase/functions/conciliacao-proxy/__contracts__/valid/desfazer.json",
-     "supabase/functions/convidar-usuario/__contracts__/valid/convite_financeiro.json",
-     "supabase/functions/n8n-callback/__contracts__/valid/create_alert.json",
-     "supabase/functions/n8n-callback/__contracts__/valid/create_task.json",
-     "supabase/functions/n8n-callback/__contracts__/valid/log.json",
-     "supabase/functions/sso-logout/__contracts__/valid/logout.json",
-     "supabase/functions/webhook-retry-worker/__contracts__/valid/lote_padrao.json",
-     "supabase/functions/whatsapp-webhook/__contracts__/valid/message.json",
-     "supabase/functions/whatsapp-webhook/__contracts__/valid/status_delivered.json",
-     "supabase/functions/whatsapp-webhook/__contracts__/valid/status_read.json"
-    ]
    }
   ],
   "hot_files": [
@@ -262128,6 +262092,10 @@
     3
    ],
    [
+    "bun.lock",
+    2
+   ],
+   [
     "supabase/functions/_shared/webhook-pipeline.ts",
     2
    ],
@@ -262156,19 +262124,15 @@
     2
    ],
    [
+    ".github/workflows/ci.yml",
+    1
+   ],
+   [
     "supabase/migrations/20261201151000_clientes_tenant_predicado_unico.sql",
     1
    ],
    [
     "supabase/migrations/20261201150000_clientes_insert_exige_empresa.sql",
-    1
-   ],
-   [
-    "supabase/functions/notify-performance-alert/index.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/notify-performance-alert/index.ts",
     1
    ]
   ]
