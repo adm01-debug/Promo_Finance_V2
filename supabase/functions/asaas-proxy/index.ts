@@ -735,15 +735,57 @@ export const handler = async (req: Request) => {
         const vinculoErrPix = await exigirEmpresaDoRecurso(data.empresa_id);
         if (vinculoErrPix) return vinculoErrPix;
 
-        const { data: existing } = await supabase
-          .from('asaas_transfers')
-          .select('*')
-          .eq('idempotency_key', data.idempotency_key)
-          .eq('empresa_id', data.empresa_id)
-          .maybeSingle();
+        // A chave de idempotência é RESERVADA no banco ANTES de o PIX ir ao
+        // provedor. O árbitro da concorrência é o índice único
+        // `idx_asaas_transfers_idempotency (empresa_id, idempotency_key)`
+        // (migration 20261201131000): duas requisições com a mesma chave
+        // produzem UMA reserva, e quem perde a disputa devolve a linha
+        // existente sem chamar o Asaas. O read-then-write anterior (SELECT,
+        // chamada ao provedor, INSERT) deixava a janela aberta: duplo clique,
+        // retry de rede ou reprocessamento de fila transferia duas vezes.
+        const linhaReserva = {
+          empresa_id: data.empresa_id,
+          valor: data.valor,
+          chave_pix: data.chave_pix,
+          tipo_chave: data.tipo_chave || 'CPF',
+          descricao: data.descricao || null,
+          status: 'PENDING',
+          idempotency_key: data.idempotency_key,
+          user_id: user.id,
+        };
 
-        if (existing) {
-          return ok(existing);
+        const { data: reservadas, error: erroReserva } = await supabase
+          .from('asaas_transfers')
+          .upsert(linhaReserva, {
+            onConflict: 'empresa_id,idempotency_key',
+            ignoreDuplicates: true,
+          })
+          .select('*');
+
+        if (erroReserva) {
+          log.error('Erro ao reservar idempotency_key de PIX:', {
+            error_message: mensagemErro(erroReserva),
+            context: contextoErro(erroReserva),
+          });
+          return err('Não foi possível registrar a transferência', 500);
+        }
+
+        const reserva = reservadas?.[0] ?? null;
+
+        if (!reserva) {
+          // A chave já era de outra requisição: devolve a linha dela e NÃO
+          // chama o provedor.
+          const { data: existing } = await supabase
+            .from('asaas_transfers')
+            .select('*')
+            .eq('idempotency_key', data.idempotency_key)
+            .eq('empresa_id', data.empresa_id)
+            .maybeSingle();
+
+          if (existing) {
+            return ok(existing);
+          }
+          return err('Transferência com esta idempotency_key está em processamento', 409);
         }
 
         const transferPayload: any = {
@@ -759,20 +801,31 @@ export const handler = async (req: Request) => {
         });
 
         const errTransf = checkErrors(result);
-        if (errTransf) return errTransf;
+        if (errTransf) {
+          // A reserva NÃO é apagada: é o registro da tentativa recusada.
+          // Apagá-la deixaria um retry imediato mover dinheiro de novo.
+          await supabase
+            .from('asaas_transfers')
+            .update({
+              status: 'FAILED',
+              metadata: {
+                ...(reserva.metadata ?? {}),
+                falha_em: new Date().toISOString(),
+                erro_provedor: result?.errors ?? null,
+              },
+            })
+            .eq('id', reserva.id);
+          return errTransf;
+        }
 
         if (result.id) {
-          const { error: dbError } = await supabase.from('asaas_transfers').insert({
-            asaas_id: result.id,
-            empresa_id: data.empresa_id,
-            valor: data.valor,
-            chave_pix: data.chave_pix,
-            tipo_chave: data.tipo_chave || 'CPF',
-            descricao: data.descricao || null,
-            status: result.status || 'PENDING',
-            idempotency_key: data.idempotency_key,
-            user_id: user.id,
-          });
+          const { error: dbError } = await supabase
+            .from('asaas_transfers')
+            .update({
+              asaas_id: result.id,
+              status: result.status || 'PENDING',
+            })
+            .eq('id', reserva.id);
           if (dbError)
             log.error('Erro DB asaas_transfers:', {
               error_message: mensagemErro(dbError),

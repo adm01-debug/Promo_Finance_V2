@@ -11,6 +11,7 @@ function makeDeps(
       | { ok: false; resposta: Response };
     readJsonResult?: unknown;
     env?: Record<string, string | undefined>;
+    falharRegistro?: boolean;
   } = {}
 ) {
   const calls = {
@@ -19,9 +20,15 @@ function makeDeps(
     fetch: 0,
     telemetry: 0,
   };
+  const entregas: Array<{
+    alertId: string | null;
+    canais: Record<string, unknown>;
+    entregueEm: string | null;
+  }> = [];
 
   return {
     calls,
+    entregas,
     deps: {
       getEnv: (name: string) => options.env?.[name],
       guardInternal: () => {
@@ -38,9 +45,16 @@ function makeDeps(
         calls.fetch++;
         return Promise.resolve(new Response(null, { status: 202 }));
       },
-      telemetryInsert: () => {
+      registrarEntrega: (entrega: {
+        alertId: string | null;
+        canais: Record<string, unknown>;
+        entregueEm: string | null;
+      }) => {
         calls.telemetry++;
-        return Promise.resolve();
+        entregas.push(entrega);
+        return options.falharRegistro
+          ? Promise.reject(new Error('column does not exist'))
+          : Promise.resolve();
       },
       nowIso: () => '2026-08-31T12:00:00.000Z',
     },
@@ -148,3 +162,60 @@ Deno.test(
     assertEquals(calls.telemetry, 1);
   }
 );
+
+Deno.test(
+  'notify-performance-alert: trilha de entrega marca o alerta com os canais e a hora',
+  async () => {
+    const { deps, calls, entregas } = makeDeps({
+      env: {
+        RESEND_API_KEY: 'resend-key',
+        ALERTS_EMAIL_TO: 'ops@empresa.com',
+      },
+      readJsonResult: {
+        alert: { id: 'alert-7', severity: 'critical', source: 'cron', reason: 'job falhou' },
+      },
+    });
+    const res = await createHandler(deps)(req());
+    assertEquals(res.status, 200);
+    assertEquals(calls.telemetry, 1);
+    assertEquals(entregas.length, 1);
+    assertEquals(entregas[0].alertId, 'alert-7');
+    // 202 do fetch simulado => ok: true => entrega confirmada
+    assertEquals(entregas[0].entregueEm, '2026-08-31T12:00:00.000Z');
+    assertEquals((entregas[0].canais as { email?: { ok?: boolean } }).email?.ok, true);
+  }
+);
+
+Deno.test(
+  'notify-performance-alert: sem canal configurado registra entrega nula, sem I/O',
+  async () => {
+    const { deps, calls, entregas } = makeDeps({
+      env: {},
+      readJsonResult: {
+        alert: { id: 'alert-8', severity: 'critical', source: 'cron', reason: 'job falhou' },
+      },
+    });
+    const res = await createHandler(deps)(req());
+    assertEquals(res.status, 200);
+    assertEquals(calls.fetch, 0);
+    assertEquals(entregas.length, 1);
+    // ninguem foi avisado, e isso fica registrado em vez de desaparecer
+    assertEquals(entregas[0].entregueEm, null);
+    assertEquals(entregas[0].canais, {});
+  }
+);
+
+Deno.test('notify-performance-alert: falha ao gravar a trilha não derruba a resposta', async () => {
+  const { deps, calls } = makeDeps({
+    falharRegistro: true,
+    env: { RESEND_API_KEY: 'resend-key', ALERTS_EMAIL_TO: 'ops@empresa.com' },
+    readJsonResult: {
+      alert: { id: 'alert-9', severity: 'warning', source: 'pg', reason: 'ratio alto' },
+    },
+  });
+  const res = await createHandler(deps)(req());
+  const payload = await res.json();
+  assertEquals(res.status, 200);
+  assertEquals(payload.ok, true);
+  assertEquals(calls.telemetry, 1);
+});
