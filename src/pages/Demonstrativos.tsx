@@ -19,6 +19,11 @@ import {
   useDemonstrativosContabeis,
   type FonteDemonstrativo,
 } from '@/hooks/useDemonstrativosContabeis';
+import { useUrlTab } from '@/hooks/useUrlTab';
+
+/** Abas em `?tab=`: link de DRE, Balanço ou Fluxo abre na aba certa e o
+ *  Voltar do navegador devolve a anterior (N-024). */
+const DEMONSTRATIVOS_TABS = ['dre', 'balanco', 'fluxo'] as const;
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -49,9 +54,7 @@ const Demonstrativos = () => {
   const [fonte, setFonte] = useState<FonteDemonstrativo>(
     () => (localStorage.getItem('demonstrativos_fonte') as FonteDemonstrativo) || 'competencia'
   );
-  const [activeTab, setActiveTab] = useState(
-    () => localStorage.getItem('demonstrativos_active_tab') || 'dre'
-  );
+  const [activeTab, setActiveTab] = useUrlTab('dre', DEMONSTRATIVOS_TABS);
 
   const handleSetPeriodo = (v: string) => {
     setPeriodo(v);
@@ -76,11 +79,6 @@ const Demonstrativos = () => {
   const handleSetFonte = (v: FonteDemonstrativo) => {
     setFonte(v);
     localStorage.setItem('demonstrativos_fonte', v);
-  };
-
-  const handleTabChange = (v: string) => {
-    setActiveTab(v);
-    localStorage.setItem('demonstrativos_active_tab', v);
   };
 
   const { data: empresas } = useEmpresas();
@@ -252,7 +250,7 @@ const Demonstrativos = () => {
 
         {/* Interactive Navigation Content */}
         <motion.div variants={itemVariants}>
-          <Tabs value={activeTab} onValueChange={handleTabChange} className="space-y-12">
+          <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-12">
             <div className="flex justify-center">
               <TabsList className="inline-flex h-16 items-center justify-center rounded-[2rem] bg-card/[0.03] p-2 text-muted-foreground w-full max-w-[700px] border border-line-2 backdrop-blur-3xl shadow-2xl ring-1 ring-line-2">
                 <TabsTrigger
