@@ -28,6 +28,7 @@ import {
 } from 'lucide-react';
 import { format, formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
+import { ErrorState } from '@/components/ui/empty-state';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -40,8 +41,22 @@ import {
 } from '@/components/ui/alert-dialog';
 
 export function MFASettings() {
-  const { factors, isEnabled, isLoading, unenroll } = useMFA();
-  const { sessions, revokeSession, revokeAllOtherSessions, parseUserAgent } = useSessions();
+  const {
+    factors,
+    isEnabled,
+    isLoading,
+    unenroll,
+    erro: erroMfa,
+    refresh: recarregarMfa,
+  } = useMFA();
+  const {
+    sessions,
+    revokeSession,
+    revokeAllOtherSessions,
+    parseUserAgent,
+    erro: erroSessoes,
+    refresh: recarregarSessoes,
+  } = useSessions();
   const { enabled: maskIpsEnabled } = useIpMaskPreference();
   const [showSetup, setShowSetup] = useState(false);
   const [showDisableDialog, setShowDisableDialog] = useState(false);
@@ -96,95 +111,105 @@ export function MFASettings() {
         </TabsList>
 
         <TabsContent value="mfa" className="mt-4">
-          <Card>
-            <CardHeader>
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div
-                    className={`p-2 rounded-lg ${isEnabled ? 'bg-success/10' : 'bg-warning/10'}`}
-                  >
-                    {isEnabled ? (
-                      <ShieldCheck className="h-6 w-6 text-success" />
-                    ) : (
-                      <ShieldAlert className="h-6 w-6 text-warning" />
-                    )}
-                  </div>
-                  <div>
-                    <CardTitle>Autenticação de Dois Fatores</CardTitle>
-                    <CardDescription>
-                      {isEnabled
-                        ? 'Sua conta está protegida com 2FA'
-                        : 'Adicione uma camada extra de segurança'}
-                    </CardDescription>
-                  </div>
-                </div>
-                <Badge variant={isEnabled ? 'default' : 'secondary'}>
-                  {isEnabled ? 'Ativo' : 'Inativo'}
-                </Badge>
-              </div>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              {!isEnabled ? (
-                <motion.div
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="bg-muted/50 rounded-lg p-4 space-y-4"
-                >
-                  <div className="flex items-start gap-3">
-                    <AlertTriangle className="h-5 w-5 text-warning mt-0.5" />
+          {/* E-056: sem isto a aba anunciava "2FA inativo" quando a consulta
+              falhava — estado errado de controle de segurança. */}
+          {erroMfa ? (
+            <ErrorState
+              title="Não foi possível verificar o 2FA"
+              description={`${erroMfa} O estado real pode ser diferente do exibido.`}
+              onRetry={() => void recarregarMfa()}
+            />
+          ) : (
+            <Card>
+              <CardHeader>
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <div
+                      className={`p-2 rounded-lg ${isEnabled ? 'bg-success/10' : 'bg-warning/10'}`}
+                    >
+                      {isEnabled ? (
+                        <ShieldCheck className="h-6 w-6 text-success" />
+                      ) : (
+                        <ShieldAlert className="h-6 w-6 text-warning" />
+                      )}
+                    </div>
                     <div>
-                      <p className="font-medium">Recomendação de Segurança</p>
-                      <p className="text-sm text-muted-foreground">
-                        A autenticação de dois fatores protege sua conta mesmo que sua senha seja
-                        comprometida.
-                      </p>
+                      <CardTitle>Autenticação de Dois Fatores</CardTitle>
+                      <CardDescription>
+                        {isEnabled
+                          ? 'Sua conta está protegida com 2FA'
+                          : 'Adicione uma camada extra de segurança'}
+                      </CardDescription>
                     </div>
                   </div>
-                  <Button onClick={() => setShowSetup(true)} className="w-full gap-2">
-                    <Shield className="h-4 w-4" />
-                    Configurar 2FA
-                  </Button>
-                </motion.div>
-              ) : (
-                <div className="space-y-4">
-                  {factors
-                    .filter((f) => f.status === 'verified')
-                    .map((factor) => (
-                      <div
-                        key={factor.id}
-                        className="flex items-center justify-between p-4 bg-muted/30 rounded-lg"
-                      >
-                        <div className="flex items-center gap-3">
-                          <Smartphone className="h-5 w-5 text-primary" />
-                          <div>
-                            <p className="font-medium">
-                              {factor.friendly_name || 'Authenticator App'}
-                            </p>
-                            <p className="text-sm text-muted-foreground">
-                              Adicionado em{' '}
-                              {format(new Date(factor.created_at), "dd/MM/yyyy 'às' HH:mm", {
-                                locale: ptBR,
-                              })}
-                            </p>
-                          </div>
-                        </div>
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          className="text-destructive hover:text-destructive"
-                          onClick={() => {
-                            setDisableFactorId(factor.id);
-                            setShowDisableDialog(true);
-                          }}
-                        >
-                          Remover
-                        </Button>
-                      </div>
-                    ))}
+                  <Badge variant={isEnabled ? 'default' : 'secondary'}>
+                    {isEnabled ? 'Ativo' : 'Inativo'}
+                  </Badge>
                 </div>
-              )}
-            </CardContent>
-          </Card>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                {!isEnabled ? (
+                  <motion.div
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="bg-muted/50 rounded-lg p-4 space-y-4"
+                  >
+                    <div className="flex items-start gap-3">
+                      <AlertTriangle className="h-5 w-5 text-warning mt-0.5" />
+                      <div>
+                        <p className="font-medium">Recomendação de Segurança</p>
+                        <p className="text-sm text-muted-foreground">
+                          A autenticação de dois fatores protege sua conta mesmo que sua senha seja
+                          comprometida.
+                        </p>
+                      </div>
+                    </div>
+                    <Button onClick={() => setShowSetup(true)} className="w-full gap-2">
+                      <Shield className="h-4 w-4" />
+                      Configurar 2FA
+                    </Button>
+                  </motion.div>
+                ) : (
+                  <div className="space-y-4">
+                    {factors
+                      .filter((f) => f.status === 'verified')
+                      .map((factor) => (
+                        <div
+                          key={factor.id}
+                          className="flex items-center justify-between p-4 bg-muted/30 rounded-lg"
+                        >
+                          <div className="flex items-center gap-3">
+                            <Smartphone className="h-5 w-5 text-primary" />
+                            <div>
+                              <p className="font-medium">
+                                {factor.friendly_name || 'Authenticator App'}
+                              </p>
+                              <p className="text-sm text-muted-foreground">
+                                Adicionado em{' '}
+                                {format(new Date(factor.created_at), "dd/MM/yyyy 'às' HH:mm", {
+                                  locale: ptBR,
+                                })}
+                              </p>
+                            </div>
+                          </div>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            className="text-destructive hover:text-destructive"
+                            onClick={() => {
+                              setDisableFactorId(factor.id);
+                              setShowDisableDialog(true);
+                            }}
+                          >
+                            Remover
+                          </Button>
+                        </div>
+                      ))}
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+          )}
         </TabsContent>
 
         <TabsContent value="sessions" className="mt-4">
@@ -212,7 +237,14 @@ export function MFASettings() {
               </div>
             </CardHeader>
             <CardContent>
-              {sessions.length === 0 ? (
+              {/* E-056: erro de consulta não pode virar "nenhuma sessão ativa". */}
+              {erroSessoes ? (
+                <ErrorState
+                  title="Não foi possível carregar as sessões"
+                  description={`${erroSessoes} Pode haver login aberto que não aparece aqui.`}
+                  onRetry={() => void recarregarSessoes()}
+                />
+              ) : sessions.length === 0 ? (
                 <div className="text-center py-8 text-muted-foreground">
                   <Globe className="h-12 w-12 mx-auto mb-3 opacity-20" />
                   <p>Nenhuma sessão ativa encontrada</p>
