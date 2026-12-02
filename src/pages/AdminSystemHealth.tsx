@@ -57,13 +57,15 @@ export default function AdminSystemHealth() {
   const { data: cnpjaCacheStats } = useQuery({
     queryKey: ['sys-cnpja-cache'],
     queryFn: async () => {
-      const { count: total } = await supabase
+      const { count: total, error: erroTotal60 } = await supabase
         .from('cnpja_cache')
         .select('*', { count: 'exact', head: true });
-      const { count: validos } = await supabase
+      if (erroTotal60) throw erroTotal60;
+      const { count: validos, error: erroValidos } = await supabase
         .from('cnpja_cache')
         .select('*', { count: 'exact', head: true })
         .gt('expires_at', new Date().toISOString());
+      if (erroValidos) throw erroValidos;
       return { total: total ?? 0, validos: validos ?? 0 };
     },
     enabled: isAdmin === true,
@@ -73,10 +75,11 @@ export default function AdminSystemHealth() {
   const { data: regimeCacheStats } = useQuery({
     queryKey: ['sys-regime-cache'],
     queryFn: async () => {
-      const { count } = await supabase
+      const { count, error: erroContagem } = await supabase
         .from('regime_decision_cache' as never)
         .select('*', { count: 'exact', head: true })
         .gt('expires_at', new Date().toISOString());
+      if (erroContagem) throw erroContagem;
       return { ativos: count ?? 0 };
     },
     enabled: isAdmin === true,
@@ -86,13 +89,15 @@ export default function AdminSystemHealth() {
   const { data: agendamentosStats } = useQuery({
     queryKey: ['sys-agendamentos'],
     queryFn: async () => {
-      const { count: total } = await supabase
+      const { count: total, error: erroTotal } = await supabase
         .from('relatorios_tributarios_agendados' as never)
         .select('*', { count: 'exact', head: true });
-      const { count: ativos } = await supabase
+      if (erroTotal) throw erroTotal;
+      const { count: ativos, error: erroAtivos } = await supabase
         .from('relatorios_tributarios_agendados' as never)
         .select('*', { count: 'exact', head: true })
         .eq('ativo', true);
+      if (erroAtivos) throw erroAtivos;
       return { total: total ?? 0, ativos: ativos ?? 0 };
     },
     enabled: isAdmin === true,

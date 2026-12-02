@@ -125,6 +125,7 @@ export function EventosHistorico() {
             <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
+                aria-label="Buscar eventos"
                 placeholder="Buscar por número, chave, motivo ou status..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
@@ -216,7 +217,12 @@ export function EventosHistorico() {
                         </div>
                         <Dialog>
                           <DialogTrigger asChild>
-                            <Button variant="ghost" size="icon" className="shrink-0">
+                            <Button
+                              aria-label="Ver detalhes do evento"
+                              variant="ghost"
+                              size="icon"
+                              className="shrink-0"
+                            >
                               <Eye className="h-4 w-4" />
                             </Button>
                           </DialogTrigger>

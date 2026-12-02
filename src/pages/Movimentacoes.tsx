@@ -4,6 +4,7 @@ import { useSearchParams } from 'react-router-dom';
 import { List as FixedSizeList, useListRef, type RowComponentProps } from 'react-window';
 import { supabase } from '@/integrations/supabase/client';
 import { useHighlightFromUrl } from '@/hooks/useHighlightFromUrl';
+import { useVirtualListScrollRestoration } from '@/hooks/useVirtualListScrollRestoration';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
@@ -51,8 +52,7 @@ const VIRTUALIZE_THRESHOLD = 60;
 const ROW_HEIGHT = 57;
 
 // Larguras fixas para alinhar o cabeçalho estático com as linhas virtualizadas
-// (cada linha virtualizada é sua própria mini-tabela `table-fixed`, mesmo
-// padrão usado em src/pages/ContasPagar/components/List.tsx).
+// (cada linha virtualizada é sua própria mini-tabela `table-fixed`).
 const COL_WIDTHS = {
   data: 'w-[110px]',
   tipo: 'w-[130px]',
@@ -161,6 +161,16 @@ export default function Movimentacoes() {
     if (index === -1) return;
     listRef.current?.scrollToRow({ index, align: 'center' });
   }, [filtered, searchParams, listRef]);
+
+  // Voltar do detalhe devolve a lista virtualizada à linha em que estava
+  // (o NavigationTracker só restaura o scroll da janela). Deep-link com
+  // ?highlight tem precedência — o efeito acima já posiciona a lista.
+  const onRowsRendered = useVirtualListScrollRestoration(
+    'movimentacoes',
+    listRef,
+    filtered.length > VIRTUALIZE_THRESHOLD ? filtered.length : 0,
+    !searchParams.get('highlight')
+  );
 
   // Soma no banco sobre o período inteiro — o array `movimentacoes` acima
   // fica truncado em MOVIMENTACOES_SAFETY_CAP, e somar só o que chegou ao
@@ -362,6 +372,7 @@ export default function Movimentacoes() {
                   className="min-w-[900px] custom-scrollbar"
                   rowComponent={VirtualRow}
                   rowProps={{ items: filtered }}
+                  onRowsRendered={onRowsRendered}
                 />
               )}
             </div>

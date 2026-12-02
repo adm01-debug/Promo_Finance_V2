@@ -1,7 +1,9 @@
-import { todayISOLocal, toISOLocal } from '@/lib/formatters';
+import { parseDateOnly, todayISOLocal, toISOLocal } from '@/lib/formatters';
 
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { useEmpresaScope } from '@/contexts/useEmpresaScope';
+import { exigirEmpresa } from '@/lib/escopoEmpresa';
 
 interface ContaRamoRow {
   valor: number;
@@ -63,10 +65,16 @@ export interface InadimplenciaPorVendedor {
   atingimento_meta: number;
 }
 
+// Escopo de empresa (E-052): as quatro leituras abaixo eram globais (chave
+// estática, sem filtro) e misturavam carteiras de todas as empresas. Agora
+// filtram sempre pela empresa ativa; sem empresa nenhuma consulta sai.
 export function useInadimplenciaPorRamo() {
+  const { currentEmpresaId } = useEmpresaScope();
   return useQuery({
-    queryKey: ['inadimplencia-por-ramo'],
+    queryKey: ['inadimplencia-por-ramo', currentEmpresaId],
+    enabled: !!currentEmpresaId,
     queryFn: async () => {
+      const empresaId = exigirEmpresa(currentEmpresaId);
       const hoje = todayISOLocal();
 
       const { data: contas, error } = await supabase
@@ -82,6 +90,7 @@ export function useInadimplenciaPorRamo() {
           clientes!inner(ramo_atividade)
         `
         )
+        .eq('empresa_id', empresaId)
         .in('status', ['pendente', 'vencido', 'parcial']);
 
       if (error) throw error;
@@ -103,7 +112,7 @@ export function useInadimplenciaPorRamo() {
         const isVencido = conta.data_vencimento < hoje;
         const diasAtraso = isVencido
           ? Math.floor(
-              (new Date().getTime() - new Date(conta.data_vencimento).getTime()) /
+              (new Date().getTime() - parseDateOnly(conta.data_vencimento).getTime()) /
                 (1000 * 60 * 60 * 24)
             )
           : 0;
@@ -150,15 +159,19 @@ export function useInadimplenciaPorRamo() {
 }
 
 export function useInadimplenciaPorVendedor() {
+  const { currentEmpresaId } = useEmpresaScope();
   return useQuery({
-    queryKey: ['inadimplencia-por-vendedor'],
+    queryKey: ['inadimplencia-por-vendedor', currentEmpresaId],
+    enabled: !!currentEmpresaId,
     queryFn: async () => {
+      const empresaId = exigirEmpresa(currentEmpresaId);
       const hoje = todayISOLocal();
       const inicioMes = toISOLocal(new Date(new Date().getFullYear(), new Date().getMonth(), 1));
 
       const { data: vendedores, error: vendedoresError } = await supabase
         .from('vendedores')
         .select('*')
+        .eq('empresa_id', empresaId)
         .eq('ativo', true);
 
       if (vendedoresError) throw vendedoresError;
@@ -166,6 +179,7 @@ export function useInadimplenciaPorVendedor() {
       const { data: contas, error: contasError } = await supabase
         .from('contas_receber')
         .select('*')
+        .eq('empresa_id', empresaId)
         .not('vendedor_id', 'is', null);
 
       if (contasError) throw contasError;
@@ -173,6 +187,7 @@ export function useInadimplenciaPorVendedor() {
       const { data: recebidosMes, error: recebidosError } = await supabase
         .from('contas_receber')
         .select('vendedor_id, valor_recebido')
+        .eq('empresa_id', empresaId)
         .eq('status', 'pago')
         .gte('data_recebimento', inicioMes)
         .not('vendedor_id', 'is', null);
@@ -203,7 +218,7 @@ export function useInadimplenciaPorVendedor() {
         const isVencido = conta.data_vencimento < hoje && conta.status !== 'pago';
         const diasAtraso = isVencido
           ? Math.floor(
-              (new Date().getTime() - new Date(conta.data_vencimento).getTime()) /
+              (new Date().getTime() - parseDateOnly(conta.data_vencimento).getTime()) /
                 (1000 * 60 * 60 * 24)
             )
           : 0;
@@ -265,13 +280,16 @@ export function useInadimplenciaPorVendedor() {
 }
 
 export function usePrevisoesInadimplencia() {
+  const { currentEmpresaId } = useEmpresaScope();
   return useQuery({
-    queryKey: ['previsoes-inadimplencia'],
+    queryKey: ['previsoes-inadimplencia', currentEmpresaId],
+    enabled: !!currentEmpresaId,
     queryFn: async () => {
       // Prioriza dados reais da tabela de alertas_preditivos (Predictive Engine 10/10)
       const { data, error } = await supabase
         .from('alertas_preditivos')
         .select('*')
+        .eq('empresa_id', exigirEmpresa(currentEmpresaId))
         .eq('tipo', 'inadimplencia')
         .eq('status', 'pendente')
         .order('probabilidade', { ascending: false });
@@ -299,12 +317,15 @@ export function usePrevisoesInadimplencia() {
 }
 
 export function useRamosAtividade() {
+  const { currentEmpresaId } = useEmpresaScope();
   return useQuery({
-    queryKey: ['ramos-atividade'],
+    queryKey: ['ramos-atividade', currentEmpresaId],
+    enabled: !!currentEmpresaId,
     queryFn: async () => {
       const { data, error } = await supabase
         .from('clientes')
         .select('ramo_atividade')
+        .eq('empresa_id', exigirEmpresa(currentEmpresaId))
         .not('ramo_atividade', 'is', null);
 
       if (error) throw error;

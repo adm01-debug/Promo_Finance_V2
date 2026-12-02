@@ -112,6 +112,14 @@
       "reason": "Legado mantido no fluxo existente; referÃªncias literais: .github/workflows/contexto.yml. O dispatcher nÃ£o executa esta operaÃ§Ã£o."
     },
     {
+      "id": "a11y-contraste-tokens",
+      "kind": "legacy",
+      "files": ["scripts/a11y/contrast.mjs"],
+      "manual": ["node", "scripts/a11y/contrast.mjs"],
+      "triggers": ["manual"],
+      "reason": "E-101: contraste WCAG dos pares de token; coberto no CI por src/test/a11y/contrast-tokens.test.ts (vitest). O dispatcher não executa esta operação."
+    },
+    {
       "id": "legacy-ac9e14a43aebfb27",
       "kind": "legacy",
       "files": ["scripts/ai-context/gerar.unit.mjs"],

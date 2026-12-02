@@ -23,7 +23,7 @@ export function FiltersBar({ filters, setFilters, onReset, onRefetch, empresas }
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-primary" />
             <Input
               placeholder="Fornecedor..."
-              className="pl-10 h-14 bg-card/5 border-white/5 rounded-2xl font-medium"
+              className="pl-10 h-14 bg-card/5 border-line rounded-2xl font-medium"
               value={filters.fornecedor}
               onChange={(e) => setFilters((prev) => ({ ...prev, fornecedor: e.target.value }))}
             />
@@ -32,7 +32,7 @@ export function FiltersBar({ filters, setFilters, onReset, onRefetch, empresas }
           <div className="relative group">
             <Building2 className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-primary" />
             <select
-              className="w-full pl-10 h-14 bg-card/5 border-white/5 rounded-2xl font-medium appearance-none text-sm"
+              className="w-full pl-10 h-14 bg-card/5 border-line rounded-2xl font-medium appearance-none text-sm"
               value={filters.empresa_id}
               onChange={(e) => setFilters((prev) => ({ ...prev, empresa_id: e.target.value }))}
             >
@@ -49,7 +49,7 @@ export function FiltersBar({ filters, setFilters, onReset, onRefetch, empresas }
             <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-primary" />
             <Input
               placeholder="Competência (MM/AAAA)..."
-              className="pl-10 h-14 bg-card/5 border-white/5 rounded-2xl font-medium"
+              className="pl-10 h-14 bg-card/5 border-line rounded-2xl font-medium"
               value={filters.competencia}
               onChange={(e) => setFilters((prev) => ({ ...prev, competencia: e.target.value }))}
             />
@@ -59,7 +59,7 @@ export function FiltersBar({ filters, setFilters, onReset, onRefetch, empresas }
             <FileText className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-primary" />
             <Input
               placeholder="Documento..."
-              className="pl-10 h-14 bg-card/5 border-white/5 rounded-2xl font-medium"
+              className="pl-10 h-14 bg-card/5 border-line rounded-2xl font-medium"
               value={filters.documento}
               onChange={(e) => setFilters((prev) => ({ ...prev, documento: e.target.value }))}
             />
@@ -71,7 +71,7 @@ export function FiltersBar({ filters, setFilters, onReset, onRefetch, empresas }
             </Badge>
             <Input
               placeholder="Valor..."
-              className="pl-10 h-14 bg-card/5 border-white/5 rounded-2xl font-medium"
+              className="pl-10 h-14 bg-card/5 border-line rounded-2xl font-medium"
               value={filters.valor}
               onChange={(e) => setFilters((prev) => ({ ...prev, valor: e.target.value }))}
             />
@@ -80,7 +80,7 @@ export function FiltersBar({ filters, setFilters, onReset, onRefetch, empresas }
           <div className="flex gap-2">
             <Button
               variant="secondary"
-              className="h-14 flex-1 rounded-2xl font-bold bg-card/5 hover:bg-card/10 border border-white/5"
+              className="h-14 flex-1 rounded-2xl font-bold bg-card/5 hover:bg-card/10 border border-line"
               onClick={onReset}
             >
               Limpar

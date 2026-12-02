@@ -11,6 +11,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { resolverPadraoPorCodigo } from '@/lib/tributario/produtos/cclasstrib-padrao';
 import { crtDoRegime, totaisDaNota } from '@/lib/nfe/pre-validacao-nota';
 import { formatCurrency } from '@/lib/formatters';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { NovaNFeForm } from '../NovaNFeForm';
 import type { ItemNFe } from '../nfe-types';
 
@@ -224,5 +225,34 @@ describe('NovaNFeForm: totais do grupo e CRT do emitente', () => {
     // nem o aviso de total ausente nem a divergencia 1091 podem aparecer.
     expect(screen.queryByText(/não informa os totais/)).toBeNull();
     expect(screen.queryByText(/difere da soma dos itens/)).toBeNull();
+  });
+});
+
+describe('NovaNFeForm dentro do dialog (E-131)', () => {
+  // jsdom não faz layout; a rolagem foi conferida no Chrome a 1280x768 (só o
+  // DialogContent rola; título e ações parados após rolar 600px). Aqui fica a
+  // estrutura que produz isso: um único contêiner de rolagem e barras sticky.
+  it('só o DialogContent rola e título/ações ficam sticky', () => {
+    render(
+      <Dialog open>
+        <DialogContent aria-describedby={undefined} className="max-w-3xl">
+          <DialogHeader>
+            <DialogTitle>Emitir Nova NF-e</DialogTitle>
+          </DialogHeader>
+          <NovaNFeForm onClose={() => {}} />
+        </DialogContent>
+      </Dialog>
+    );
+    const dialog = screen.getByRole('dialog');
+    const rolagens = [dialog, ...dialog.querySelectorAll('*')].filter((el) =>
+      /\boverflow-y-(auto|scroll)\b/.test(el.getAttribute('class') ?? '')
+    );
+    expect(rolagens).toEqual([dialog]);
+    expect(dialog.querySelector('form')!.className).not.toMatch(/max-h-/);
+
+    expect(screen.getByText('Emitir Nova NF-e').parentElement).toHaveClass('sticky', 'top-0');
+    const acoes = screen.getByRole('button', { name: 'Cancelar' }).parentElement!;
+    expect(acoes).toHaveClass('sticky', 'z-10', '-bottom-6');
+    expect(acoes.parentElement!.tagName).toBe('FORM');
   });
 });

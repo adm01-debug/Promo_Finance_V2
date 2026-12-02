@@ -7,6 +7,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { Play, CheckCircle2, XCircle, Loader2, AlertTriangle, ShieldCheck } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
+import { logger } from '@/lib/logger';
 
 interface WebhookSimulationResult {
   id: string;
@@ -71,17 +72,19 @@ export function WebhookSimulator() {
 
   const pollResults = async (runId: string) => {
     const interval = setInterval(async () => {
-      const { data: run } = await supabase
+      const { data: run, error: erroRun } = await supabase
         .from('webhook_simulation_runs')
         .select('*')
         .eq('id', runId)
         .single();
+      if (erroRun) logger.warn('[WebhookSimulator.tsx] leitura falhou', erroRun);
 
-      const { data: resultsData } = await supabase
+      const { data: resultsData, error: erroResultsData } = await supabase
         .from('webhook_simulation_results')
         .select('*')
         .eq('run_id', runId)
         .order('created_at', { ascending: false });
+      if (erroResultsData) logger.warn('[WebhookSimulator.tsx] leitura falhou', erroResultsData);
 
       if (resultsData) {
         setResults(resultsData);
@@ -107,7 +110,7 @@ export function WebhookSimulator() {
 
   return (
     <div className="space-y-6">
-      <Card className="border-white/5 bg-black/40 backdrop-blur-xl">
+      <Card className="border-line bg-black/40 backdrop-blur-xl">
         <CardHeader>
           <div className="flex items-center justify-between">
             <div>
@@ -139,7 +142,7 @@ export function WebhookSimulator() {
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-            <Card className="bg-card/5 border-white/5 p-4 text-center">
+            <Card className="bg-card/5 border-line p-4 text-center">
               <p className="text-sm text-muted-foreground uppercase tracking-wider mb-1">
                 Cenários Executados
               </p>
@@ -165,7 +168,7 @@ export function WebhookSimulator() {
             </div>
           )}
 
-          <ScrollArea className="h-[300px] rounded-md border border-white/5 bg-black/20 p-4">
+          <ScrollArea className="h-[300px] rounded-md border border-line bg-black/20 p-4">
             <div className="space-y-3">
               {results.length === 0 ? (
                 <div className="flex flex-col items-center justify-center h-full py-10 text-muted-foreground">
@@ -176,7 +179,7 @@ export function WebhookSimulator() {
                 results.map((res) => (
                   <div
                     key={res.id}
-                    className="flex items-center justify-between p-2 rounded bg-card/5 border border-white/5"
+                    className="flex items-center justify-between p-2 rounded bg-card/5 border border-line"
                   >
                     <div className="flex items-center gap-3">
                       {res.success ? (

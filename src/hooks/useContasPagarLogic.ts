@@ -21,6 +21,7 @@ import { useQuickDateFilter } from '@/components/ui/quick-date-filters.hooks';
 import { supabase } from '@/integrations/supabase/client';
 import { AdvancedFilters } from '@/components/ui/advanced-filters';
 import { useGlobalFinancialFilter } from '@/hooks/useGlobalFinancialFilter';
+import { useUrlPage } from '@/hooks/useUrlPage';
 import type { ContaPagarType } from './useContasPagarLogic.types';
 import {
   calcularKpisContasPagar,
@@ -48,11 +49,16 @@ export function useContasPagarLogic() {
   const [editingConta, setEditingConta] = useState<ContaPagarType | null>(null);
   const [observacoesAprovacao, setObservacoesAprovacao] = useState('');
   const [advancedFilters, setAdvancedFilters] = useState<AdvancedFilters>({});
-  const [currentPage, setCurrentPage] = useState(1);
+  // Página na URL (?page=): Voltar do detalhe e link compartilhado (N-021).
+  const [currentPage, setCurrentPage] = useUrlPage();
   const [pageSize, setPageSize] = useState(10);
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [deletingConta, setDeletingConta] = useState<ContaPagarType | null>(null);
 
+  // Empresa já conhecida: o EmpresaScopeProvider de cada rota redispara
+  // 'sync-financial-filters' com a mesma empresa ao montar (reload, link, Voltar)
+  // e isso não pode apagar o ?page= da URL. Só troca real volta à página 1.
+  const ultimaEmpresaRef = useRef(currentEmpresaId);
   useEffect(() => {
     const handleSync = (e: Event) => {
       const detail = (e as CustomEvent).detail;
@@ -61,12 +67,14 @@ export function useContasPagarLogic() {
       const { empresaId } = detail;
       if (empresaId && empresaId !== 'all') {
         setAdvancedFilters((prev) => ({ ...prev, empresaId }));
-        setCurrentPage(1);
+        const anterior = ultimaEmpresaRef.current;
+        ultimaEmpresaRef.current = empresaId;
+        if (anterior && anterior !== empresaId) setCurrentPage(1);
       }
     };
     window.addEventListener('sync-financial-filters', handleSync);
     return () => window.removeEventListener('sync-financial-filters', handleSync);
-  }, []);
+  }, [setCurrentPage]);
 
   const { filterType, handleFilterChange, filterByDate } = useQuickDateFilter();
   const queryClient = useQueryClient();
@@ -75,6 +83,7 @@ export function useContasPagarLogic() {
   const {
     data: paginatedResult,
     isLoading,
+    isPlaceholderData: isUpdating,
     ...paginatedQuery
   } = useContasPagarPaginated({
     page: currentPage,
@@ -119,6 +128,15 @@ export function useContasPagarLogic() {
 
   const totalCount = paginatedResult?.totalCount || 0;
   const totalPages = paginatedResult?.totalPages || 1;
+
+  // N-021: página da URL além do total (link ?page=99, ou Voltar para ?page=6
+  // com um filtro que só tem 1 página) deixaria a tabela vazia e o paginador
+  // escondido. Corrige para a última página sem empilhar no histórico.
+  useEffect(() => {
+    if (paginatedResult && currentPage > totalPages) {
+      setCurrentPage(totalPages, { replace: true });
+    }
+  }, [paginatedResult, currentPage, totalPages, setCurrentPage]);
 
   // Fetch approval requests
   const {
@@ -440,6 +458,7 @@ export function useContasPagarLogic() {
     totalCount,
     totalPages,
     isLoading,
+    isUpdating,
     isError: paginatedQuery.isError,
     error: paginatedQuery.error,
     refetchContas: paginatedQuery.refetch,

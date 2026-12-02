@@ -13,6 +13,7 @@ import {
   type ResultadoItemMonofasico,
   type ResumoMonofasico,
 } from './types';
+import { toISOLocal } from '@/lib/formatters';
 
 const round2 = (v: number) => Math.round((Number.isFinite(v) ? v : 0) * 100) / 100;
 
@@ -178,7 +179,7 @@ export function calcularRecuperacaoRetroativa(
     meses: mesesValidos,
     creditoMensalMedio,
     totalRecuperavel: round2(creditoMensalMedio * mesesValidos),
-    prescreveEm: prescricao.toISOString().slice(0, 10),
+    prescreveEm: toISOLocal(prescricao),
     observacoes: [
       'Recuperação via PER/DCOMP exige retificação prévia da EFD-Contribuições do período.',
       'Valores atualizáveis pela Selic acumulada desde cada recolhimento indevido.',

@@ -254,7 +254,7 @@ const Orcamentos = () => {
                       return (
                         <div
                           key={budget.id}
-                          className="group p-4 rounded-2xl bg-card/5 border border-white/5 hover:border-border transition-all"
+                          className="group p-4 rounded-2xl bg-card/5 border border-line hover:border-border transition-all"
                         >
                           <div className="flex justify-between items-start mb-4">
                             <div>
@@ -268,6 +268,7 @@ const Orcamentos = () => {
                             </div>
                             <div className="flex items-center gap-2">
                               <Button
+                                aria-label="Editar orçamento"
                                 variant="ghost"
                                 size="icon"
                                 onClick={() => handleEdit(budget)}
@@ -276,6 +277,7 @@ const Orcamentos = () => {
                                 <Pencil className="h-4 w-4" />
                               </Button>
                               <Button
+                                aria-label="Excluir orçamento"
                                 variant="ghost"
                                 size="icon"
                                 onClick={() => deleteBudget.mutate(budget.id)}

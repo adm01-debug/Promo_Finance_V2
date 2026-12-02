@@ -12,6 +12,7 @@ import type { SpedGeracaoResult } from '@/hooks/useSpedContabil';
 import { baixarSpedZip } from '@/lib/sped-zip';
 import { ValidacoesPreSpedDialog } from './ValidacoesPreSpedDialog';
 import { KpiCard } from './SpedEcdWizardBits';
+import { openExternal } from '@/lib/open-external';
 
 interface Props {
   resultado: SpedGeracaoResult;
@@ -255,7 +256,7 @@ export function SpedEcdWizardStep3({
           total_lancamentos: resultado.total_lancamentos,
           total_linhas: resultado.total_linhas,
         }}
-        onDownloadTxt={() => window.open(resultado.url, '_blank')}
+        onDownloadTxt={() => openExternal(resultado.url)}
         onDownloadZip={() => baixarZip()}
       />
     </motion.div>

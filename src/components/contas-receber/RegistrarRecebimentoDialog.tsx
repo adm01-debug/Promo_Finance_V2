@@ -276,7 +276,7 @@ export function RegistrarRecebimentoDialog({
                         {...field}
                         onChange={(e) => field.onChange(parseFloat(e.target.value) || 0)}
                         disabled={tipoRecebimento === 'total'}
-                        className="pl-12 h-12 rounded-xl bg-card/5 border-white/10 font-bold"
+                        className="pl-12 h-12 rounded-xl bg-card/5 border-line-2 font-bold"
                       />
                     </div>
                   </FormControl>
@@ -298,7 +298,7 @@ export function RegistrarRecebimentoDialog({
                       <Input
                         type="date"
                         {...field}
-                        className="pl-12 h-12 rounded-xl bg-card/5 border-white/10"
+                        className="pl-12 h-12 rounded-xl bg-card/5 border-line-2"
                       />
                     </div>
                   </FormControl>

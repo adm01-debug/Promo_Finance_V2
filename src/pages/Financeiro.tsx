@@ -24,6 +24,7 @@ import { formatCurrency, formatDate } from '@/lib/formatters';
 import { useContasPagar } from '@/hooks/financial/useContasPagar';
 import { useContasReceber } from '@/hooks/financial/useContasReceber';
 import { useBoletos } from '@/hooks/useBoletos';
+import { QueryErrorState } from '@/components/ui/query-boundary';
 import { valorRecebidoEfetivo } from '@/lib/financeiro/valor-recebido-efetivo';
 
 const containerVariants = {
@@ -65,11 +66,14 @@ const quickLinks = [
 ];
 
 export default function Financeiro() {
-  const { data: contasPagarAgregado, isLoading: loadingPagar } = useContasPagar();
+  const consultaPagar = useContasPagar();
+  const { data: contasPagarAgregado, isLoading: loadingPagar } = consultaPagar;
   const contasPagar = contasPagarAgregado?.rows ?? [];
-  const { data: contasReceberAgregado, isLoading: loadingReceber } = useContasReceber();
+  const consultaReceber = useContasReceber();
+  const { data: contasReceberAgregado, isLoading: loadingReceber } = consultaReceber;
   const contasReceber = contasReceberAgregado?.rows ?? [];
-  const { stats: boletosStats, isLoading: loadingBoletos } = useBoletos();
+  const consultaBoletos = useBoletos();
+  const { stats: boletosStats, isLoading: loadingBoletos } = consultaBoletos;
 
   const kpis = useMemo(() => {
     const toPay = (contasPagar ?? [])
@@ -119,6 +123,14 @@ export default function Financeiro() {
   }, [contasReceber]);
 
   const isLoading = loadingPagar || loadingReceber || loadingBoletos;
+
+  // E-118: com uma consulta em erro os KPIs sairiam R$ 0,00 como se fosse real.
+  const consultas = [consultaPagar, consultaReceber, consultaBoletos];
+  if (consultas.some((q) => q.error)) {
+    return (
+      <QueryErrorState queries={consultas} title="Não foi possível carregar a visão financeira" />
+    );
+  }
 
   return (
     <motion.div

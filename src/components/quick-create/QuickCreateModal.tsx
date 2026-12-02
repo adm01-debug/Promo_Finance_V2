@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { useUnsavedChangesGuard } from '@/components/navigation/unsaved-guard-context';
+import { quandoHistoricoAssentar } from '@/lib/unsaved-guard';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
@@ -89,6 +91,12 @@ export function QuickCreateModal({ open, onOpenChange }: QuickCreateModalProps) 
     name: '',
   });
 
+  // Formulário com algo digitado: sair por Voltar, link ou fechar a aba
+  // pede confirmação (N-124).
+  useUnsavedChangesGuard(
+    open && step === 'form' && Object.values(formData).some((v) => v.trim() !== '')
+  );
+
   const handleSelectEntity = (entity: EntityType) => {
     setSelectedEntity(entity);
     setStep('form');
@@ -115,12 +123,15 @@ export function QuickCreateModal({ open, onOpenChange }: QuickCreateModalProps) 
     await new Promise((resolve) => setTimeout(resolve, 500));
 
     const entity = entityOptions.find((e) => e.id === selectedEntity);
-    if (entity) {
-      navigate(entity.route, { state: { quickCreate: formData } });
-    }
-
+    const dados = formData;
     setIsSubmitting(false);
+    // Fecha antes de navegar: a guarda desarma e tira a sentinela do topo, e
+    // o marcador do modal sai junto. Navegar antes deixaria os dois órfãos
+    // abaixo do cadastro e o Voltar não chegaria à origem (N-124).
     handleClose();
+    if (entity) {
+      quandoHistoricoAssentar(() => navigate(entity.route, { state: { quickCreate: dados } }));
+    }
   };
 
   const selectedEntityData = entityOptions.find((e) => e.id === selectedEntity);
@@ -156,7 +167,7 @@ export function QuickCreateModal({ open, onOpenChange }: QuickCreateModalProps) 
               <p className="font-medium text-foreground">{entity.label}</p>
               <p className="text-xs text-muted-foreground">{entity.description}</p>
             </div>
-            <ArrowRight className="h-4 w-4 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
+            <ArrowRight className="h-4 w-4 text-muted-foreground opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity" />
           </motion.button>
         );
       })}

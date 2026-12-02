@@ -89,6 +89,8 @@ export interface ContasReceberConteudoProps {
     conta: import('@/components/contas-receber/ContasReceberTableRow').ContaReceberWithRelations
   ) => void;
   isLoading: boolean;
+  /** Página anterior exibida enquanto a nova carrega (E-044). */
+  isUpdating?: boolean;
   pageSize: number;
   currentPage: number;
   totalPages: number;

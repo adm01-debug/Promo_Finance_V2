@@ -150,19 +150,20 @@ export default function PisCofinsCreditos() {
               <Card key={`receita-${i}`}>
                 <CardContent className="grid gap-4 pt-6 md:grid-cols-5">
                   <div className="space-y-2 md:col-span-2">
-                    <Label>Descrição</Label>
+                    <Label htmlFor={`piscofins-receita-descricao-${i}`}>Descrição</Label>
                     <Input
+                      id={`piscofins-receita-descricao-${i}`}
                       value={r.descricao ?? ''}
                       onChange={(e) => patchReceita(i, { descricao: e.target.value })}
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label>Natureza</Label>
+                    <Label htmlFor={`piscofins-receita-natureza-${i}`}>Natureza</Label>
                     <Select
                       value={r.natureza}
                       onValueChange={(v) => patchReceita(i, { natureza: v as NaturezaReceita })}
                     >
-                      <SelectTrigger>
+                      <SelectTrigger id={`piscofins-receita-natureza-${i}`}>
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -175,16 +176,18 @@ export default function PisCofinsCreditos() {
                     </Select>
                   </div>
                   <div className="space-y-2">
-                    <Label>Valor</Label>
+                    <Label htmlFor={`piscofins-receita-valor-${i}`}>Valor</Label>
                     <Input
+                      id={`piscofins-receita-valor-${i}`}
                       inputMode="decimal"
                       value={String(r.valor)}
                       onChange={(e) => patchReceita(i, { valor: num(e.target.value) })}
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label>ICMS destacado</Label>
+                    <Label htmlFor={`piscofins-icms-destacado-${i}`}>ICMS destacado</Label>
                     <Input
+                      id={`piscofins-icms-destacado-${i}`}
                       inputMode="decimal"
                       value={String(r.icmsDestacado ?? 0)}
                       onChange={(e) => patchReceita(i, { icmsDestacado: num(e.target.value) })}
@@ -215,19 +218,22 @@ export default function PisCofinsCreditos() {
               <Card key={`credito-${i}`}>
                 <CardContent className="grid gap-4 pt-6 md:grid-cols-5">
                   <div className="space-y-2 md:col-span-2">
-                    <Label>Descrição</Label>
+                    <Label htmlFor={`piscofins-credito-descricao-${i}`}>Descrição</Label>
                     <Input
+                      id={`piscofins-credito-descricao-${i}`}
                       value={c.descricao ?? ''}
                       onChange={(e) => patchCredito(i, { descricao: e.target.value })}
                     />
                   </div>
                   <div className="space-y-2 md:col-span-2">
-                    <Label>Natureza do crédito</Label>
+                    <Label htmlFor={`piscofins-natureza-do-credito-${i}`}>
+                      Natureza do crédito
+                    </Label>
                     <Select
                       value={c.natureza}
                       onValueChange={(v) => patchCredito(i, { natureza: v as NaturezaCredito })}
                     >
-                      <SelectTrigger>
+                      <SelectTrigger id={`piscofins-natureza-do-credito-${i}`}>
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -240,24 +246,27 @@ export default function PisCofinsCreditos() {
                     </Select>
                   </div>
                   <div className="space-y-2">
-                    <Label>Valor</Label>
+                    <Label htmlFor={`piscofins-credito-valor-${i}`}>Valor</Label>
                     <Input
+                      id={`piscofins-credito-valor-${i}`}
                       inputMode="decimal"
                       value={String(c.valor)}
                       onChange={(e) => patchCredito(i, { valor: num(e.target.value) })}
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label>ICMS na entrada</Label>
+                    <Label htmlFor={`piscofins-icms-na-entrada-${i}`}>ICMS na entrada</Label>
                     <Input
+                      id={`piscofins-icms-na-entrada-${i}`}
                       inputMode="decimal"
                       value={String(c.icmsDestacado ?? 0)}
                       onChange={(e) => patchCredito(i, { icmsDestacado: num(e.target.value) })}
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label>Parcelas</Label>
+                    <Label htmlFor={`piscofins-parcelas-${i}`}>Parcelas</Label>
                     <Input
+                      id={`piscofins-parcelas-${i}`}
                       inputMode="numeric"
                       value={String(c.parcelas ?? 1)}
                       onChange={(e) => patchCredito(i, { parcelas: num(e.target.value) })}
@@ -265,17 +274,23 @@ export default function PisCofinsCreditos() {
                   </div>
                   <div className="flex items-center gap-2 pt-8">
                     <Switch
+                      id={`piscofins-fornecedor-pf-${i}`}
                       checked={c.fornecedorPessoaFisica ?? false}
                       onCheckedChange={(v) => patchCredito(i, { fornecedorPessoaFisica: v })}
                     />
-                    <Label className="text-sm">Fornecedor PF</Label>
+                    <Label htmlFor={`piscofins-fornecedor-pf-${i}`} className="text-sm">
+                      Fornecedor PF
+                    </Label>
                   </div>
                   <div className="flex items-center gap-2 pt-8">
                     <Switch
+                      id={`piscofins-entrada-sem-incidencia-${i}`}
                       checked={c.entradaSemIncidencia ?? false}
                       onCheckedChange={(v) => patchCredito(i, { entradaSemIncidencia: v })}
                     />
-                    <Label className="text-sm">Entrada sem incidência</Label>
+                    <Label htmlFor={`piscofins-entrada-sem-incidencia-${i}`} className="text-sm">
+                      Entrada sem incidência
+                    </Label>
                   </div>
                   <div className="md:col-span-5 flex justify-end">
                     <Button

@@ -220,6 +220,7 @@ export function FilaTab({
                       </TableCell>
                       <TableCell className="text-right">
                         <Button
+                          aria-label="Reprocessar"
                           size="icon"
                           variant="ghost"
                           className="h-7 w-7"
@@ -232,6 +233,7 @@ export function FilaTab({
                         </Button>
                         {Array.isArray(item.error_history) && item.error_history.length > 0 && (
                           <Button
+                            aria-label="Ver histórico de erros"
                             size="icon"
                             variant="ghost"
                             className="h-7 w-7 text-muted-foreground"

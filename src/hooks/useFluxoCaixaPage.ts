@@ -1,4 +1,5 @@
 import { useState, useMemo, useCallback } from 'react';
+import { useUrlTab } from '@/hooks/useUrlTab';
 import {
   CenarioTipo,
   detectarAlertasRuptura,
@@ -20,8 +21,11 @@ const periodoDias: Record<string, number> = {
   '90d': 90,
 };
 
+const PERIODOS_FLUXO = Object.keys(periodoDias);
+
 export function useFluxoCaixaPage() {
-  const [periodo, setPeriodo] = useState('30d');
+  // Aba de horizonte na URL (?periodo=): Voltar e link preservam a visão.
+  const [periodo, setPeriodo] = useUrlTab('30d', PERIODOS_FLUXO, 'periodo');
   const [cenarioAtivo, setCenarioAtivo] = useState<CenarioTipo>('realista');
   // Dispensas de alerta POR EMPRESA. detectarAlertasRuptura monta o id só com
   // tipo, cenário e data (cashflow-scenarios.ts:150), sem empresa. Enquanto a
@@ -37,10 +41,16 @@ export function useFluxoCaixaPage() {
 
   const dias = periodoDias[periodo] || 30;
 
-  const { data: kpis, isLoading: loadingKpis, refetch: refetchKpis } = useFluxoCaixaKPIs();
+  const {
+    data: kpis,
+    isLoading: loadingKpis,
+    error: erroKpis,
+    refetch: refetchKpis,
+  } = useFluxoCaixaKPIs();
   const {
     data: fluxoProjetado,
     isLoading: loadingFluxo,
+    error: erroFluxo,
     refetch: refetchFluxo,
   } = useFluxoCaixaProjetado(dias);
 
@@ -157,6 +167,8 @@ export function useFluxoCaixaPage() {
     isLoading,
     loadingKpis,
     loadingFluxo,
+    // E-118: falha em qualquer das duas consultas (a tela não pode projetar com saldo 0).
+    error: erroKpis ?? erroFluxo ?? null,
 
     // Handlers
     handleDismissAlerta,
