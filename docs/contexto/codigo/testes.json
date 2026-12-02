@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 723,
+ "total": 726,
  "por_tipo": {
   "contrato": 14,
   "e2e": 37,
   "pytest": 31,
-  "unit": 633
+  "unit": 636
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 469
+   "arquivos": 472
   },
   {
    "padrao": "outro",
@@ -3362,6 +3362,15 @@
    "casos": 0
   },
   {
+   "arquivo": "src/lib/__tests__/eslint-no-locale-sem-idioma.test.ts",
+   "tipo": "unit",
+   "linhas": 83,
+   "testa": [
+    "eslint-rules/no-locale-sem-idioma.js"
+   ],
+   "casos": 0
+  },
+  {
    "arquivo": "src/lib/__tests__/eslint-no-raw-white-alpha.test.ts",
    "tipo": "unit",
    "linhas": 60,
@@ -5166,6 +5175,13 @@
    "casos": 18
   },
   {
+   "arquivo": "src/pages/__tests__/aba-demonstrativos-url.test.ts",
+   "tipo": "unit",
+   "linhas": 36,
+   "testa": [],
+   "casos": 3
+  },
+  {
    "arquivo": "src/pages/__tests__/admin-telemetria-logica.test.ts",
    "tipo": "unit",
    "linhas": 330,
@@ -5260,6 +5276,15 @@
     "src/pages/ResetPassword.tsx"
    ],
    "casos": 8
+  },
+  {
+   "arquivo": "src/pages/__tests__/scroll-conciliacao-ao-voltar.test.ts",
+   "tipo": "unit",
+   "linhas": 51,
+   "testa": [
+    "src/hooks/useVirtualListScrollRestoration.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "src/pages/__tests__/voltar-configuracoes.test.ts",
@@ -6685,6 +6710,7 @@
   "eslint-rules/no-date-only-constructor.js": 1,
   "eslint-rules/no-floating-supabase-write.js": 1,
   "eslint-rules/no-literal-query-key.js": 1,
+  "eslint-rules/no-locale-sem-idioma.js": 1,
   "eslint-rules/no-raw-white-alpha.js": 1,
   "eslint-rules/no-unchecked-supabase-result.js": 1,
   "eslint-rules/no-unescaped-postgrest-or.js": 1,
@@ -6995,7 +7021,7 @@
   "src/hooks/useUrlTab.ts": 1,
   "src/hooks/useUserEmpresas.ts": 4,
   "src/hooks/useViews.ts": 1,
-  "src/hooks/useVirtualListScrollRestoration.ts": 1,
+  "src/hooks/useVirtualListScrollRestoration.ts": 2,
   "src/hooks/useVirtualRows.ts": 1,
   "src/hooks/useWebAuthn.ts": 1,
   "src/integrations/supabase/client.ts": 3,

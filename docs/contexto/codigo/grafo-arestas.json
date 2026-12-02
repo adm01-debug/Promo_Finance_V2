@@ -7,6 +7,7 @@
    "eslint-rules/no-date-only-constructor.js",
    "eslint-rules/no-floating-supabase-write.js",
    "eslint-rules/no-literal-query-key.js",
+   "eslint-rules/no-locale-sem-idioma.js",
    "eslint-rules/no-raw-white-alpha.js",
    "eslint-rules/no-unchecked-supabase-result.js",
    "eslint-rules/no-unescaped-postgrest-or.js",
@@ -2891,6 +2892,7 @@
    "src/components/ui/progress.tsx",
    "src/components/ui/table.tsx",
    "src/components/ui/tabs.tsx",
+   "src/lib/formatters.ts",
    "src/lib/supabase-dynamic.ts"
   ],
   "src/components/contabilidade/elisao/ElisaoStatCards.tsx": [
@@ -4027,7 +4029,8 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/tabs.tsx",
    "src/components/ui/tooltip.tsx",
-   "src/hooks/useDemonstrativosContabeis.ts"
+   "src/hooks/useDemonstrativosContabeis.ts",
+   "src/lib/formatters.ts"
   ],
   "src/components/design-system-debug/DesignSystemAudit.tsx": [
    "src/components/design-system-debug/DesignSystemAudit.types.ts",
@@ -5791,6 +5794,7 @@
    "src/hooks/useIpMaskPreference.ts",
    "src/hooks/useRateLimitLogs.ts",
    "src/hooks/useSecurityAlerts.ts",
+   "src/lib/formatters.ts",
    "src/lib/ip-mask.ts",
    "src/lib/logger.ts"
   ],
@@ -6418,6 +6422,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/ui/chart.tsx": [
+   "src/lib/formatters.ts",
    "src/lib/utils.ts"
   ],
   "src/components/ui/checkbox.tsx": [
@@ -9318,6 +9323,7 @@
    "src/components/ui/dropdown-menu.tsx",
    "src/components/ui/tooltip.tsx",
    "src/hooks/conciliacaoPage.types.ts",
+   "src/hooks/useVirtualListScrollRestoration.ts",
    "src/hooks/useVirtualRows.ts",
    "src/lib/conciliacao-page-helpers.ts",
    "src/lib/formatters.ts",
@@ -9573,7 +9579,8 @@
    "src/components/ui/select.tsx",
    "src/components/ui/tabs.tsx",
    "src/hooks/useDemonstrativosContabeis.ts",
-   "src/hooks/useFinancialData.ts"
+   "src/hooks/useFinancialData.ts",
+   "src/hooks/useUrlTab.ts"
   ],
   "src/pages/Empresas.tsx": [
    "src/components/empresas/EmpresaCardView.tsx",
@@ -11153,7 +11160,8 @@
    "src/components/ui/alert.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/tabs.tsx",
-   "src/integrations/supabase/types.ts"
+   "src/integrations/supabase/types.ts",
+   "src/lib/formatters.ts"
   ],
   "src/pages/tributario/oportunidades-elisao/AnaliseTab.tsx": [
    "src/components/ui/alert.tsx",

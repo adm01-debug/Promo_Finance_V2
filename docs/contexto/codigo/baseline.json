@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8a7994233771bcafd8de304b37c22eb6c7d5c8a5",
+  "commit": "4befa4106eb39fa7832bb82b721e65bd8c865ea3",
   "branch": "main",
-  "data_commit": "2026-12-02T15:31:00-03:00",
+  "data_commit": "2026-12-02T15:31:27-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "4befa41",
+    "data": "2026-12-02",
+    "assunto": "docs: registra 3 divergências entre o status no plano e o que está no código (#688)"
+   },
+   {
+    "sha": "a0ab245",
+    "data": "2026-12-02",
+    "assunto": "fix: Voltar devolve a conciliação à transação em que o usuário estava (N-020) (#694)"
+   },
+   {
+    "sha": "d966552",
+    "data": "2026-12-02",
+    "assunto": "fix: aba de Demonstrativos passa a viver na URL (N-024) (#693)"
+   },
+   {
+    "sha": "f996ffc",
+    "data": "2026-12-02",
+    "assunto": "fix: data e número deixam de seguir o idioma do navegador (E-027) (#692)"
+   },
    {
     "sha": "8a79942",
     "data": "2026-12-02",
@@ -111,29 +131,9 @@
     "sha": "fdd094d",
     "data": "2026-12-02",
     "assunto": "fix: ws 8.23.1 e advisory do minimatch documentado — desbloqueia o CI (#669)"
-   },
-   {
-    "sha": "79c7ef2",
-    "data": "2026-12-01",
-    "assunto": "fix: leitura e escrita de clientes exigem empresa acessível (etapa 004) (#659)"
-   },
-   {
-    "sha": "00f1d69",
-    "data": "2026-12-01",
-    "assunto": "fix: cliente não pode mais ser criado sem empresa (etapa 003) (#660)"
-   },
-   {
-    "sha": "27e9dfb",
-    "data": "2026-12-01",
-    "assunto": "fix: notificação de alerta passa a deixar rastro — hoje nenhuma deixava (DDL em produção) (#658)"
-   },
-   {
-    "sha": "b91297f",
-    "data": "2026-12-01",
-    "assunto": "fix: alerta administrativo volta a ter destinatário (0 → 2) — filtro de perfil era a coluna errada (#657)"
    }
   ],
-  "arquivos_mudados_7d": 1336,
+  "arquivos_mudados_7d": 1341,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -141,19 +141,19 @@
    },
    {
     "pasta": "src/components/contabilidade",
-    "mudancas": 188
+    "mudancas": 189
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 165
+    "mudancas": 166
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 157
+    "mudancas": 155
    },
    {
     "pasta": "src/pages/tributario",
-    "mudancas": 147
+    "mudancas": 149
    },
    {
     "pasta": "src/components/admin",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 115
+    "mudancas": 116
    },
    {
     "pasta": "src/components/tributario",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/components/nfe",
-    "mudancas": 67
+    "mudancas": 59
    },
    {
     "pasta": "src/components/conciliacao",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 11
+    "mudancas": 12
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -266,10 +266,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "supabase/functions/asaas-proxy/index.ts",
-    "mudancas": 7
-   },
-   {
     "arquivo": "supabase/functions/bitrix24-webhook/index.ts",
     "mudancas": 7
    },
@@ -296,6 +292,10 @@
    {
     "arquivo": "src/components/layout/Header.tsx",
     "mudancas": 6
+   },
+   {
+    "arquivo": "src/components/reforma-tributaria/DashboardReformaTributaria.tsx",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4459,
-  "arquivos_codigo": 2826,
-  "linhas_codigo": 499578,
+  "arquivos_total": 4463,
+  "arquivos_codigo": 2830,
+  "linhas_codigo": 499855,
   "rotas": 131,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 321,
   "migrations": 1114,
   "cron_jobs": 30,
-  "testes": 723,
+  "testes": 726,
   "workflows": 20,
   "scripts": 118,
   "docs_md": 236
@@ -466,6 +466,10 @@
    "arquivos": 1,
    "linhas": 67
   },
+  "eslint-rules/no-locale-sem-idioma.js": {
+   "arquivos": 1,
+   "linhas": 53
+  },
   "eslint-rules/no-raw-white-alpha.js": {
    "arquivos": 1,
    "linhas": 46
@@ -484,7 +488,7 @@
   },
   "eslint.config.js": {
    "arquivos": 1,
-   "linhas": 345
+   "linhas": 354
   },
   "playwright.config.ts": {
    "arquivos": 1,
@@ -680,7 +684,7 @@
   },
   "src/components": {
    "arquivos": 1065,
-   "linhas": 175320
+   "linhas": 175324
   },
   "src/config": {
    "arquivos": 3,
@@ -692,7 +696,7 @@
   },
   "src/hooks": {
    "arquivos": 381,
-   "linhas": 57221
+   "linhas": 57238
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -703,16 +707,16 @@
    "linhas": 20447
   },
   "src/lib": {
-   "arquivos": 512,
-   "linhas": 71325
+   "arquivos": 513,
+   "linhas": 71408
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 68
   },
   "src/pages": {
-   "arquivos": 283,
-   "linhas": 48388
+   "arquivos": 285,
+   "linhas": 48499
   },
   "src/routes": {
    "arquivos": 19,
