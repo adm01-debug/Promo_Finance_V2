@@ -20,9 +20,23 @@ export type BackButtonPlacement = 'header' | 'breadcrumb' | 'page';
 
 const PLACEMENT_STYLE: Record<
   BackButtonPlacement,
-  { size: 'sm' | 'default'; variant: 'ghost' | 'outline'; className: string }
+  {
+    size: 'sm' | 'default';
+    variant: 'ghost' | 'outline';
+    className: string;
+    /** Caixa e ícone do botão só-ícone, quando a posição exige medida própria. */
+    iconOnly?: { box: string; icon: string };
+  }
 > = {
-  header: { size: 'sm', variant: 'ghost', className: 'shrink-0 -ml-1' },
+  // App-bar mobile: 44x44 de alvo de toque (WCAG 2.5.5 AAA / 2.5.8 AA), dentro
+  // do header de 56px. As classes `sm` (28px) ficavam abaixo do mínimo e são
+  // difíceis de acertar com o polegar — é o único Voltar visível no mobile.
+  header: {
+    size: 'sm',
+    variant: 'ghost',
+    className: 'shrink-0 -ml-1',
+    iconOnly: { box: 'h-11 w-11', icon: 'h-5 w-5' },
+  },
   breadcrumb: { size: 'sm', variant: 'ghost', className: 'shrink-0' },
   page: { size: 'default', variant: 'outline', className: '' },
 };
@@ -42,7 +56,7 @@ interface BackButtonProps {
 
 export const BackButton = forwardRef<HTMLButtonElement, BackButtonProps>(
   ({ placement = 'page', fallbackPath, label, showLabel = false, className }, ref) => {
-    const { size, variant, className: placementClassName } = PLACEMENT_STYLE[placement];
+    const { size, variant, className: placementClassName, iconOnly } = PLACEMENT_STYLE[placement];
     const location = useLocation();
     const { goBack, backLabel } = useSmartBack('button');
     const navigate = useNavigate();
@@ -93,12 +107,15 @@ export const BackButton = forwardRef<HTMLButtonElement, BackButtonProps>(
               onClick={handleBack}
               className={cn(
                 'group transition-all duration-200',
-                showLabel ? 'w-full' : sizeClasses[size]
+                showLabel ? 'w-full' : (iconOnly?.box ?? sizeClasses[size])
               )}
               aria-label={tooltipLabel}
             >
               <ArrowLeft
-                className={cn(iconSizes[size], 'transition-transform group-hover:-translate-x-0.5')}
+                className={cn(
+                  showLabel ? iconSizes[size] : (iconOnly?.icon ?? iconSizes[size]),
+                  'transition-transform group-hover:-translate-x-0.5'
+                )}
               />
               {showLabel && <span className="ml-1.5 text-sm">{tooltipLabel}</span>}
             </Button>
