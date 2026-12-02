@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9630e12620fa74b0342b48f7adf637f96580526c",
+  "commit": "51d975bfb3aa8e5ba1750d90c59f42974ac987a7",
   "branch": "main",
-  "data_commit": "2026-12-02T10:14:37-03:00",
+  "data_commit": "2026-12-02T12:08:56-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "51d975b",
+    "data": "2026-12-02",
+    "assunto": "fix: alçada não lida bloqueia o pagamento em vez de liberar (#680)"
+   },
+   {
+    "sha": "7135d8d",
+    "data": "2026-12-02",
+    "assunto": "docs: dois achados novos vistos ao escrever os testes do lote P1 (#677)"
+   },
+   {
+    "sha": "395dc3a",
+    "data": "2026-12-02",
+    "assunto": "docs: useBudget não é mais hook órfão — corrige a auditoria de abril (#676)"
+   },
    {
     "sha": "9630e12",
     "data": "2026-12-02",
@@ -116,24 +131,9 @@
     "sha": "753590a",
     "data": "2026-12-01",
     "assunto": "fix: integração P1 Edge — webhooks/versão (E-168..E-175) sobre contratos e envelope canônico"
-   },
-   {
-    "sha": "26ddf88",
-    "data": "2026-12-01",
-    "assunto": "fix: E-168 documenta que o anti-replay só fecha com WEBHOOK_AUTH_LEGADO=off"
-   },
-   {
-    "sha": "f07fbd2",
-    "data": "2026-12-01",
-    "assunto": "chore: E-175 golden JSON Schema impede restringir contrato v1 por acidente"
-   },
-   {
-    "sha": "f63d658",
-    "data": "2026-12-01",
-    "assunto": "chore: E-174 testes de retrocompatibilidade v1 -> v2 dos webhooks"
    }
   ],
-  "arquivos_mudados_7d": 1325,
+  "arquivos_mudados_7d": 1324,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/components/contas-receber",
-    "mudancas": 79
+    "mudancas": 77
    },
    {
     "pasta": "src/components/nfe",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 19
+    "mudancas": 18
    },
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 10
+    "mudancas": 11
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 4449,
   "arquivos_codigo": 2816,
-  "linhas_codigo": 498367,
+  "linhas_codigo": 498450,
   "rotas": 131,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -680,7 +680,7 @@
   },
   "src/components": {
    "arquivos": 1060,
-   "linhas": 174596
+   "linhas": 174679
   },
   "src/config": {
    "arquivos": 3,

@@ -1193,11 +1193,11 @@
   {
    "arquivo": "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.alcada.test.tsx",
    "tipo": "unit",
-   "linhas": 94,
+   "linhas": 155,
    "testa": [
     "src/components/contas-pagar/RegistrarPagamentoDialog.tsx"
    ],
-   "casos": 2
+   "casos": 6
   },
   {
    "arquivo": "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.linkToast.test.tsx",

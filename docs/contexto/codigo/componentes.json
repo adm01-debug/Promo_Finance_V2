@@ -5572,7 +5572,7 @@
     "RegistrarPagamentoDialog"
    ],
    "export_default": null,
-   "linhas": 439,
+   "linhas": 454,
    "dominio": "components/contas-pagar",
    "hooks_locais": [
     "useConfiguracaoAprovacao",

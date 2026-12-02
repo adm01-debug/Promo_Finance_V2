@@ -2521,7 +2521,7 @@
    "modulo": "components/contas-pagar",
    "arquivos": 19,
    "testes": 2,
-   "linhas": 3324,
+   "linhas": 3346,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

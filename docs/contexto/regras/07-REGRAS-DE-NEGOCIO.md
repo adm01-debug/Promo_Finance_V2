@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9630e12620` · branch `main` · 2026-12-02 14:48 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `51d975bfb3` · branch `main` · 2026-12-02 16:37 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4383,6 +4383,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `ALPHA` | `0.3` | `src/components/contabilidade/ImportLancamentosCSVDialog.tsx` |
 | `TITULO` | `'ÍNDICES ECONÔMICO-FINANCEIROS'` | `src/components/contabilidade/indices/exporters.ts` |
 | `LIMITE_PARTIDAS` | `1000` | `src/components/contabilidade/razao-diario/DiarioTable.tsx` |
+| `MSG_REQUER_APROVACAO` | `'Este pagamento requer aprovação antes de ser efetuado.'` | `src/components/contas-pagar/RegistrarPagamentoDialog.helpers.ts` |
 | `SEM_CONTA` | `'sem-conta'` | `src/components/contas-receber/BaixaAutomaticaDialog.tsx` |
 | `COOLDOWN` | `60000` | `src/components/contas-receber/ContasReceberKPIs.tsx` |
 | `LIMITE_SEM_BUSCA` | `200` | `src/components/contas-receber/VincularManualmenteDialog.tsx` |
@@ -4665,8 +4666,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `SIMPLES_TETO_FEDERAL` | `4` | `supabase/functions/gerar-alertas-tributarios/index.ts` |
 | `FATOR_R_MIN` | `0.28` | `supabase/functions/gerar-alertas-tributarios/index.ts` |
 | `IRPFM_MENSAL_LIMITE` | `50` | `supabase/functions/gerar-alertas-tributarios/index.ts` |
-| `DIAS_VENCIMENTO_ALERTA` | `5` | `supabase/functions/gerar-alertas-tributarios/index.ts` |
-| … +66 linhas — lista completa em `context.json` | | |
+| … +67 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5374,7 +5374,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Falha: ${e instanceof Error ? e.message :  | `src/components/contabilidade/SpedEcfHistorico.tsx` |
 | ; import {   Dialog,   DialogContent,   DialogDescription,   DialogHeader,   DialogTitle, } from  | `src/components/contabilidade/ValidacoesPreSpedDialog.tsx` |
 | Erro ao copiar hash | `src/components/contabilidade/ValidacoesPreSpedDialog.tsx` |
-| … +847 linhas — lista completa em `context.json` | |
+| … +845 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5434,7 +5434,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261101120500_rls_elisao_catalogo.sql` |
 | `admin_global` | `supabase/migrations/20261101120500_rls_elisao_catalogo.sql` |
 
-## K. Testes como especificação (5570 testes em 528 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5575 testes em 528 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5658,6 +5658,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/components/admin/anomalias-review-queue/__tests__/useReviewQueue.idempotency.test.tsx` | 8 | useReviewQueue — idempotência e concorrência · #1 [idempotência] dois handleAcao paralelos para o mesmo id disparam a mutation UMA vez · #2 [retry] erro transitório  · #3 [retry esgotado] 3 falhas transitórias → toast.error + fila e stats intactos … |
 | `src/components/cobranca/__tests__/PrevisaoInadimplencia.escopo.test.tsx` | 8 | PrevisaoInadimplencia — escopo por empresa · filtra contas_receber pela empresa informada · SEM empresa a consulta nao roda: pede para selecionar · historico vem em LOTE, uma consulta para todos os clientes … |
 | `src/components/cobranca/previsao/__tests__/risco.test.ts` | 8 | teveAtraso · titulo ABERTO e ja vencido conta como atraso · vencido conta, cancelado nao conta · pago depois do vencimento conta; pago antes, nao … |
+| `src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.alcada.test.tsx` | 8 | RegistrarPagamentoDialog — empresa da alcada · consulta a alcada da empresa do titulo, nao a do filtro global · registro legado sem empresa_id cai no filtro global · alcada nao lida bloqueia o pagamento … |
 | `src/components/nfe/__tests__/sefaz-sem-metrica-fabricada.test.tsx` | 8 | painel da SEFAZ não exibe métrica fabricada (F11) · status desconhecido: banner diz  · status desconhecido:  · sem medição, os cards não mostram latência nem uptime numéricos … |
 | `src/components/nfe/__tests__/sefaz-sem-protocolo-fabricado.test.tsx` | 8 | NF-e nao anuncia ato fiscal que nao aconteceu (F12) · inutilizacao: botao desabilitado, aviso na tela e simulador nunca chamado · cancelamento: botao desabilitado e sem chamada ao simulador · contingencia: transmissao de pendentes desabilitada … |
 | `src/components/onboarding/__tests__/OnboardingTour.retomada.test.tsx` | 8 | indiceRetomada · retoma no passo seguinte ao último concluído, limitado ao último passo · OnboardingTour - retomada (N-122) · usuário novo começa do passo 0 … |
@@ -5737,7 +5738,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/hooks/__tests__/useContasPagarLogic.baixaEmMassa.test.ts` | 6 | separarBaixaEmMassa — alçada no  · pula título acima da alçada sem aprovação · título acima da alçada com solicitação aprovada passa · solicitação pendente ou rejeitada mais recente revoga aprovado_por legado … |
 | `src/hooks/__tests__/useContasPagarLogic.filtroPeriodo.test.ts` | 6 | filtrarContasPagar — período do filtro avançado (fuso BRT) · parseDateOnly · YYYY-MM-DD vira meia-noite local (mesmo dia civil) · timestamp com fuso segue o parse nativo … |
 | `src/hooks/__tests__/useCreditosTributarios.test.tsx` | 6 | useCreditosTributarios ? informativo x dispon?vel (etapa 48) · cr?dito destacado no XML conta como dispon?vel · cr?dito estimado N?O conta como dispon?vel e vai para informativo · cr?dito sem efeito tribut?rio (2026) N?O conta como dispon?vel … |
-| `src/hooks/__tests__/useExpertContext.inadimplencia.test.tsx` | 6 | indicadores do EXPERT com a carteira vencida · carteira 100% vencida reporta 100%, não 0% · carteira mista continua proporcional · liquidez e cobertura contam a dívida a pagar vencida … |
 | … +228 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)

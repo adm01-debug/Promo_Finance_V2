@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9630e12620fa74b0342b48f7adf637f96580526c",
+  "sha": "51d975bfb3aa8e5ba1750d90c59f42974ac987a7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-02 14:48 UTC",
+  "generated_at": "2026-12-02 16:37 UTC",
   "files_total": 4485,
   "code_files": 4005,
-  "code_lines": 574259
+  "code_lines": 574342
  },
  "version": "1.3.2",
- "facts_hash": "026165f6d01de3a1",
+ "facts_hash": "6500a390e3b57dc6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -71972,7 +71972,7 @@
   {
    "module": "src/components",
    "files": 1060,
-   "lines": 175656,
+   "lines": 175739,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -83296,19 +83296,11 @@
    },
    {
     "file": "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
-    "msg": "Aprovação necessária"
-   },
-   {
-    "file": "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
     "msg": "Conta não encontrada"
    },
    {
     "file": "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
     "msg": "Erro ao registrar pagamento"
-   },
-   {
-    "file": "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
-    "msg": "Este pagamento requer aprovação antes de ser efetuado."
    },
    {
     "file": "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
@@ -103853,6 +103845,11 @@
     "file": "src/components/contabilidade/razao-diario/DiarioTable.tsx",
     "name": "LIMITE_PARTIDAS",
     "value": "1000"
+   },
+   {
+    "file": "src/components/contas-pagar/RegistrarPagamentoDialog.helpers.ts",
+    "name": "MSG_REQUER_APROVACAO",
+    "value": "'Este pagamento requer aprovação antes de ser efetuado.'"
    },
    {
     "file": "src/components/contas-receber/BaixaAutomaticaDialog.tsx",
@@ -128097,6 +128094,26 @@
    {
     "file": "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.alcada.test.tsx",
     "name": "registro legado sem empresa_id cai no filtro global"
+   },
+   {
+    "file": "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.alcada.test.tsx",
+    "name": "alcada nao lida bloqueia o pagamento"
+   },
+   {
+    "file": "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.alcada.test.tsx",
+    "name": "carregando: nao oferece Confirmar nem Solicitar, e avisa que esta verificando"
+   },
+   {
+    "file": "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.alcada.test.tsx",
+    "name": "erro: oferece nova tentativa e refaz a consulta da alcada"
+   },
+   {
+    "file": "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.alcada.test.tsx",
+    "name": "alcada lida e titulo acima da faixa: pede aprovacao"
+   },
+   {
+    "file": "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.alcada.test.tsx",
+    "name": "alcada lida e sem workflow ativo: Confirmar liberado"
    },
    {
     "file": "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.linkToast.test.tsx",
@@ -204580,10 +204597,12 @@
   },
   "src/components/contas-pagar/RegistrarPagamentoDialog.helpers.ts": {
    "path": "src/components/contas-pagar/RegistrarPagamentoDialog.helpers.ts",
-   "lines": 15,
+   "lines": 22,
    "exports": [
     "const pagamentoSchema",
-    "const tiposPagamento"
+    "const tiposPagamento",
+    "const MSG_ALCADA_NAO_LIDA",
+    "const MSG_REQUER_APROVACAO"
    ],
    "zod": [
     {
@@ -204593,11 +204612,17 @@
      "refines": [],
      "chain": []
     }
+   ],
+   "params": [
+    {
+     "name": "MSG_REQUER_APROVACAO",
+     "value": "'Este pagamento requer aprovação antes de ser efetuado.'"
+    }
    ]
   },
   "src/components/contas-pagar/RegistrarPagamentoDialog.tsx": {
    "path": "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
-   "lines": 440,
+   "lines": 455,
    "exports": [
     "function RegistrarPagamentoDialog"
    ],
@@ -204620,10 +204645,8 @@
     ]
    },
    "errors": [
-    "Aprovação necessária",
     "Conta não encontrada",
     "Erro ao registrar pagamento",
-    "Este pagamento requer aprovação antes de ser efetuado.",
     "O valor não pode ser maior que o saldo restante (${formatCurrency(saldoRestante)})"
    ],
    "status_values": [
@@ -204668,7 +204691,7 @@
   },
   "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.alcada.test.tsx": {
    "path": "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.alcada.test.tsx",
-   "lines": 95,
+   "lines": 156,
    "is_test": true,
    "rule_comments": [
     "limite de 5.000 em A e 50.000 em B, um titulo de 10.000 de A seria pago sem"
@@ -204677,7 +204700,12 @@
    "tests": [
     "RegistrarPagamentoDialog — empresa da alcada",
     "consulta a alcada da empresa do titulo, nao a do filtro global",
-    "registro legado sem empresa_id cai no filtro global"
+    "registro legado sem empresa_id cai no filtro global",
+    "alcada nao lida bloqueia o pagamento",
+    "carregando: nao oferece Confirmar nem Solicitar, e avisa que esta verificando",
+    "erro: oferece nova tentativa e refaz a consulta da alcada",
+    "alcada lida e titulo acima da faixa: pede aprovacao",
+    "alcada lida e sem workflow ativo: Confirmar liberado"
    ]
   },
   "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.linkToast.test.tsx": {
@@ -270538,10 +270566,39 @@
   }
  },
  "git": {
-  "sha": "9630e12620fa74b0342b48f7adf637f96580526c",
+  "sha": "51d975bfb3aa8e5ba1750d90c59f42974ac987a7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "51d975b",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix: alçada não lida bloqueia o pagamento em vez de liberar (#680)",
+    "files": [
+     "src/components/contas-pagar/RegistrarPagamentoDialog.helpers.ts",
+     "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
+     "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.alcada.test.tsx"
+    ]
+   },
+   {
+    "sha": "7135d8d",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "docs: dois achados novos vistos ao escrever os testes do lote P1 (#677)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
+   {
+    "sha": "395dc3a",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "docs: useBudget não é mais hook órfão — corrige a auditoria de abril (#676)",
+    "files": [
+     "docs/FUNCIONALIDADES_SEM_UI.md"
+    ]
+   },
    {
     "sha": "9630e12",
     "date": "2026-12-02",
@@ -271564,57 +271621,15 @@
      "supabase/functions/n8n-callback/index.ts",
      "supabase/functions/whatsapp-webhook/index.ts"
     ]
-   },
-   {
-    "sha": "8315329",
-    "date": "2026-12-01",
-    "author": "Claude",
-    "subject": "fix: E-168 anti-replay assina timestamp+nonce, cobre token e falha fechado",
-    "files": [
-     "supabase/functions/_shared/webhook-auth.ts",
-     "supabase/functions/_shared/webhook-auth_test.ts",
-     "supabase/functions/n8n-callback/index.test.ts",
-     "supabase/functions/n8n-callback/index.ts"
-    ]
-   },
-   {
-    "sha": "dfb376d",
-    "date": "2026-12-01",
-    "author": "Claude",
-    "subject": "fix: E-169 schemas de webhook toleram chaves extras e as registram",
-    "files": [
-     "supabase/functions/_shared/contract_matrix_test.ts",
-     "supabase/functions/_shared/validation.ts",
-     "supabase/functions/_shared/validation_test.ts",
-     "supabase/functions/asaas-webhook/index.test.ts",
-     "supabase/functions/asaas-webhook/index.ts",
-     "supabase/functions/bitrix24-webhook/index.ts",
-     "supabase/functions/whatsapp-webhook/index.ts"
-    ]
-   },
-   {
-    "sha": "9627dc0",
-    "date": "2026-12-01",
-    "author": "Claude",
-    "subject": "feat: E-173 defineContract com N versões, upgrade, Deprecation/Sunset e 410",
-    "files": [
-     "supabase/functions/_shared/versioned-contract.ts",
-     "supabase/functions/_shared/versioned-contract_test.ts",
-     "supabase/functions/asaas-webhook/index.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    9
+    10
    ],
    [
     "bun.lock",
-    4
-   ],
-   [
-    "supabase/functions/bitrix24-webhook/index.ts",
     4
    ],
    [
@@ -271622,16 +271637,12 @@
     3
    ],
    [
-    "supabase/functions/whatsapp-webhook/index.ts",
+    "supabase/functions/bitrix24-webhook/index.ts",
     3
    ],
    [
-    "supabase/functions/asaas-webhook/index.test.ts",
-    3
-   ],
-   [
-    "supabase/functions/n8n-callback/index.ts",
-    3
+    "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
+    2
    ],
    [
     "README.md",
@@ -271642,15 +271653,11 @@
     2
    ],
    [
-    "supabase/functions/_shared/contract_matrix_test.ts",
+    "supabase/functions/whatsapp-webhook/index.ts",
     2
    ],
    [
-    "supabase/functions/_shared/webhook-auth.ts",
-    2
-   ],
-   [
-    "supabase/functions/_shared/webhook-auth_test.ts",
+    "supabase/functions/n8n-callback/index.ts",
     2
    ],
    [
@@ -271658,12 +271665,16 @@
     2
    ],
    [
-    "supabase/functions/asaas-webhook/index.ts",
-    2
+    "src/components/contas-pagar/RegistrarPagamentoDialog.helpers.ts",
+    1
    ],
    [
-    "supabase/functions/n8n-callback/index.test.ts",
-    2
+    "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.alcada.test.tsx",
+    1
+   ],
+   [
+    "docs/FUNCIONALIDADES_SEM_UI.md",
+    1
    ],
    [
     "CONTRIBUTING.md",
@@ -271683,6 +271694,14 @@
    ],
    [
     "e2e/navegacao-voltar.e2e.ts",
+    1
+   ],
+   [
+    "eslint-rules/icon-button-needs-label.js",
+    1
+   ],
+   [
+    "eslint-rules/no-date-only-constructor.js",
     1
    ]
   ]
