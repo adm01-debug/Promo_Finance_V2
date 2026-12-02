@@ -70,7 +70,7 @@ export function PedidoCompraDetailDialog({ pedido, onOpenChange }: PedidoCompraD
     <Dialog open={!!pedido} onOpenChange={onOpenChange}>
       <DialogContent
         aria-describedby={undefined}
-        className="max-w-2xl bg-background/95 backdrop-blur-xl border-white/10 max-h-[90vh] overflow-y-auto"
+        className="max-w-2xl bg-background/95 backdrop-blur-xl border-line-2 max-h-[90vh] overflow-y-auto"
       >
         {pedido && (
           <>
@@ -119,7 +119,7 @@ export function PedidoCompraDetailDialog({ pedido, onOpenChange }: PedidoCompraD
                 {pedido.itens_pedido_compra.map((item) => (
                   <div
                     key={item.id}
-                    className="flex items-center justify-between p-3 bg-card/5 rounded-xl border border-white/10 text-sm"
+                    className="flex items-center justify-between p-3 bg-card/5 rounded-xl border border-line-2 text-sm"
                   >
                     <span>{item.descricao}</span>
                     <span className="text-muted-foreground">
@@ -130,7 +130,7 @@ export function PedidoCompraDetailDialog({ pedido, onOpenChange }: PedidoCompraD
                 ))}
               </div>
 
-              <div className="flex items-center justify-between pt-2 border-t border-white/10">
+              <div className="flex items-center justify-between pt-2 border-t border-line-2">
                 <span className="text-sm font-black uppercase tracking-widest text-muted-foreground">
                   Total
                 </span>

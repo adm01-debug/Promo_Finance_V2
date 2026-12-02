@@ -23,6 +23,7 @@ import { ptBR } from 'date-fns/locale';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { cn } from '@/lib/utils';
+import { parseDateOnly } from '@/lib/formatters';
 
 interface Props {
   contaBancariaId?: string;
@@ -99,7 +100,13 @@ export function ConciliacaoRetroativaPanel({ contaBancariaId }: Props) {
             <Layers className="h-4 w-4" />{' '}
             {showAllBanks ? 'Mostrando Tudo' : 'Filtro por Banco Ativo'}
           </Button>
-          <Button variant="outline" size="icon" onClick={() => refetch()} className="h-9 w-9">
+          <Button
+            aria-label="Atualizar"
+            variant="outline"
+            size="icon"
+            onClick={() => refetch()}
+            className="h-9 w-9"
+          >
             <RefreshCw className="h-4 w-4" />
           </Button>
         </div>
@@ -282,8 +289,8 @@ export function ConciliacaoRetroativaPanel({ contaBancariaId }: Props) {
                           Período
                         </p>
                         <p className="text-xs font-semibold">
-                          {format(new Date(log.data_inicio), 'dd/MM/yy')} -{' '}
-                          {format(new Date(log.data_fim), 'dd/MM/yy')}
+                          {format(parseDateOnly(log.data_inicio), 'dd/MM/yy')} -{' '}
+                          {format(parseDateOnly(log.data_fim), 'dd/MM/yy')}
                         </p>
                       </div>
                       <div className="space-y-1">

@@ -29,13 +29,17 @@ import { toastDeleteWithUndo } from '@/lib/toast-with-undo';
 import { containerVariants, itemVariants, heroVariants, tituloEmAberto } from './Empresas.helpers';
 import { EmpresasConteudo } from './EmpresasConteudo';
 import { EmpresasConteudo2 } from './EmpresasConteudo2';
+import { QueryErrorState } from '@/components/ui/query-boundary';
 
 export default function Empresas() {
-  const { data: empresas = [], isLoading } = useAllEmpresas({ includeInactive: true });
+  const consultaEmpresas = useAllEmpresas({ includeInactive: true });
+  const { data: empresas = [], isLoading } = consultaEmpresas;
   const { data: contasBancarias = [] } = useContasBancarias();
-  const { data: contasReceberAgregado } = useContasReceber();
+  const consultaReceber = useContasReceber();
+  const { data: contasReceberAgregado } = consultaReceber;
   const contasReceber = contasReceberAgregado?.rows ?? [];
-  const { data: contasPagarAgregado } = useContasPagar();
+  const consultaPagar = useContasPagar();
+  const { data: contasPagarAgregado } = consultaPagar;
   const contasPagar = contasPagarAgregado?.rows ?? [];
   const excluirEmpresa = useExcluirEmpresa();
   const reativarEmpresa = useReativarEmpresa();
@@ -136,6 +140,12 @@ export default function Empresas() {
       });
     }
   };
+
+  // E-118: erro não vira "nenhuma empresa" nem saldos zerados nos cards.
+  const consultas = [consultaEmpresas, consultaReceber, consultaPagar];
+  if (consultas.some((q) => q.isError)) {
+    return <QueryErrorState queries={consultas} title="Não foi possível carregar as empresas" />;
+  }
 
   if (isLoading) {
     return (

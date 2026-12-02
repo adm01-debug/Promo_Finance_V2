@@ -124,6 +124,7 @@ export function ClientesAsaasDialog({ open, onOpenChange, empresaId }: Props) {
                         <TableCell>
                           <div className="flex gap-1">
                             <Button
+                              aria-label="Salvar"
                               variant="ghost"
                               size="icon"
                               className="h-7 w-7"
@@ -137,6 +138,7 @@ export function ClientesAsaasDialog({ open, onOpenChange, empresaId }: Props) {
                               )}
                             </Button>
                             <Button
+                              aria-label="Cancelar edição"
                               variant="ghost"
                               size="icon"
                               className="h-7 w-7"

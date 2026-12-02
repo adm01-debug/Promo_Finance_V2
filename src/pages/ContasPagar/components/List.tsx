@@ -1,9 +1,9 @@
-import React from 'react';
-import { List as FixedSizeList, type RowComponentProps } from 'react-window';
+import React, { useEffect, useRef, useState } from 'react';
+import { useVirtualRows } from '@/hooks/useVirtualRows';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Button } from '@/components/ui/button';
 import { ContasPagarTableRow } from '@/components/contas-pagar/ContasPagarTableRow';
-import { Table, TableBody, TableHeader } from '@/components/ui/table';
+import { TableBody, TableHeader } from '@/components/ui/table';
 import { Sparkles, AlertTriangle } from 'lucide-react';
 import type { Database } from '@/integrations/supabase/types';
 
@@ -47,7 +47,93 @@ interface ContasPagarListProps {
   historicoAprovacaoPorConta: Map<string, SolicitacaoAprovacao[]>;
   profilesMap: Map<string, Profile>;
   valorMinimoAprovacao: number;
-  getRowAnimation: (index: number) => Record<string, unknown>;
+}
+
+// E-069: callbacks estáveis por id. A linha memoizada (ContasPagarTableRow)
+// recebe sempre os mesmos handlers para a mesma conta, mesmo que a página
+// recrie os callbacks a cada render; eles leem a versão mais recente via ref.
+interface HandlersLinha {
+  onToggleSelect: () => void;
+  onEdit: () => void;
+  onDelete: () => void;
+  onRegistrarPagamento: () => void;
+  onSolicitarAprovacao: () => void;
+}
+
+type CallbacksLinha = Pick<
+  ContasPagarListProps,
+  'toggleSelect' | 'onEdit' | 'onDelete' | 'onRegistrarPagamento' | 'onSolicitarAprovacao'
+>;
+
+const SEM_HISTORICO: SolicitacaoAprovacao[] = [];
+const ALTURA_LINHA = 100;
+const TOTAL_COLUNAS = 9;
+
+function useHandlersPorId(contas: ContaPagar[], callbacks: CallbacksLinha) {
+  const atual = useRef({ contas, ...callbacks });
+  useEffect(() => {
+    atual.current = { contas, ...callbacks };
+  });
+  const [cache] = useState(() => new Map<string, HandlersLinha>());
+  return (id: string): HandlersLinha => {
+    let handlers = cache.get(id);
+    if (!handlers) {
+      const comConta = (fn: (conta: ContaPagar) => void) => {
+        const conta = atual.current.contas.find((c) => c.id === id);
+        if (conta) fn(conta);
+      };
+      handlers = {
+        onToggleSelect: () => atual.current.toggleSelect(id),
+        onEdit: () => comConta(atual.current.onEdit),
+        onDelete: () => comConta(atual.current.onDelete),
+        onRegistrarPagamento: () => comConta(atual.current.onRegistrarPagamento),
+        onSolicitarAprovacao: () => comConta(atual.current.onSolicitarAprovacao),
+      };
+      cache.set(id, handlers);
+    }
+    return handlers;
+  };
+}
+
+interface LinhaProps {
+  conta: ContaPagar;
+  handlers: HandlersLinha;
+  isSelected: boolean;
+  approvalStatus: ApprovalStatus;
+  historico: SolicitacaoAprovacao[];
+  profilesMap: Map<string, Profile>;
+  valorMinimoAprovacao: number;
+}
+
+// Linha em escopo de módulo: o tipo do componente não muda a cada render, então
+// o React não remonta as linhas visíveis.
+function LinhaContaPagar({
+  conta,
+  handlers,
+  isSelected,
+  approvalStatus,
+  historico,
+  profilesMap,
+  valorMinimoAprovacao,
+}: LinhaProps) {
+  return (
+    <ContasPagarTableRow
+      conta={conta}
+      isSelected={isSelected}
+      onToggleSelect={handlers.onToggleSelect}
+      onEdit={handlers.onEdit}
+      onDelete={handlers.onDelete}
+      onRegistrarPagamento={handlers.onRegistrarPagamento}
+      onSolicitarAprovacao={handlers.onSolicitarAprovacao}
+      estaAprovado={approvalStatus.estaAprovado}
+      temSolicitacaoPendente={approvalStatus.temSolicitacaoPendente}
+      foiRejeitado={approvalStatus.foiRejeitado}
+      aguardandoSolicitacao={approvalStatus.aguardandoSolicitacao}
+      historico={historico}
+      profilesMap={profilesMap}
+      valorMinimoAprovacao={valorMinimoAprovacao}
+    />
+  );
 }
 
 export const ContasPagarList: React.FC<ContasPagarListProps> = ({
@@ -68,8 +154,19 @@ export const ContasPagarList: React.FC<ContasPagarListProps> = ({
   historicoAprovacaoPorConta,
   profilesMap,
   valorMinimoAprovacao,
-  getRowAnimation,
 }) => {
+  const handlersPorId = useHandlersPorId(contas, {
+    toggleSelect,
+    onEdit,
+    onDelete,
+    onRegistrarPagamento,
+    onSolicitarAprovacao,
+  });
+  const { parentRef, virtualizer, enabled } = useVirtualRows({
+    count: contas.length,
+    estimateSize: ALTURA_LINHA,
+  });
+
   if (isLoading) {
     return (
       <div className="p-12 text-center text-muted-foreground animate-pulse">
@@ -103,45 +200,34 @@ export const ContasPagarList: React.FC<ContasPagarListProps> = ({
     );
   }
 
-  const Row = ({ index, style }: RowComponentProps) => {
-    const conta = contas[index];
-    const approvalStatus = getApprovalStatus(conta);
-    const historico = historicoAprovacaoPorConta.get(conta.id) || [];
+  const renderLinha = (conta: ContaPagar) => (
+    <LinhaContaPagar
+      key={conta.id}
+      conta={conta}
+      handlers={handlersPorId(conta.id)}
+      isSelected={isSelected(conta.id)}
+      approvalStatus={getApprovalStatus(conta)}
+      historico={historicoAprovacaoPorConta.get(conta.id) ?? SEM_HISTORICO}
+      profilesMap={profilesMap}
+      valorMinimoAprovacao={valorMinimoAprovacao}
+    />
+  );
 
-    return (
-      <div style={style} className="border-b border-white/5">
-        <Table className="table-fixed">
-          <TableBody>
-            <ContasPagarTableRow
-              conta={conta}
-              index={index}
-              isSelected={isSelected(conta.id)}
-              onToggleSelect={() => toggleSelect(conta.id)}
-              onEdit={() => onEdit(conta)}
-              onDelete={() => onDelete(conta)}
-              onRegistrarPagamento={() => onRegistrarPagamento(conta)}
-              onSolicitarAprovacao={() => onSolicitarAprovacao(conta)}
-              estaAprovado={approvalStatus.estaAprovado}
-              temSolicitacaoPendente={approvalStatus.temSolicitacaoPendente}
-              foiRejeitado={approvalStatus.foiRejeitado}
-              aguardandoSolicitacao={approvalStatus.aguardandoSolicitacao}
-              historico={historico}
-              profilesMap={profilesMap}
-              valorMinimoAprovacao={valorMinimoAprovacao}
-              getRowAnimation={getRowAnimation}
-              isVirtual
-            />
-          </TableBody>
-        </Table>
-      </div>
-    );
-  };
+  const itens = enabled ? virtualizer.getVirtualItems() : [];
+  const paddingTop = itens.length > 0 ? itens[0].start : 0;
+  const paddingBottom =
+    itens.length > 0 ? virtualizer.getTotalSize() - itens[itens.length - 1].end : 0;
 
+  // Uma única <table>: cabeçalho fixo (sticky) e <tbody> virtualizado com
+  // linhas de espaçamento, no lugar de uma <Table> por linha.
   return (
-    <div className="w-full overflow-x-auto">
-      <Table className="min-w-[1200px]">
-        <TableHeader>
-          <tr className="bg-card/[0.02] border-b border-white/5">
+    <div
+      ref={parentRef}
+      className="w-full max-h-[800px] overflow-auto custom-scrollbar rounded-[1.5rem] border border-line bg-background/5"
+    >
+      <table className="w-full caption-bottom text-sm min-w-[1200px]">
+        <TableHeader className="sticky top-0 z-10 bg-background">
+          <tr className="bg-card/[0.02] border-b border-line">
             <th className="w-16 p-6 text-center">
               <Checkbox
                 checked={isAllSelected}
@@ -173,15 +259,26 @@ export const ContasPagarList: React.FC<ContasPagarListProps> = ({
             <th className="w-20 p-6"></th>
           </tr>
         </TableHeader>
-      </Table>
-      <FixedSizeList
-        rowCount={contas.length}
-        rowHeight={100}
-        style={{ height: Math.min(800, contas.length * 100 + 20), width: '100%' }}
-        className="min-w-[1200px] custom-scrollbar"
-        rowComponent={Row}
-        rowProps={{}}
-      />
+        <TableBody>
+          {enabled ? (
+            <>
+              {paddingTop > 0 && (
+                <tr aria-hidden style={{ height: paddingTop }}>
+                  <td colSpan={TOTAL_COLUNAS} />
+                </tr>
+              )}
+              {itens.map((vi) => renderLinha(contas[vi.index]))}
+              {paddingBottom > 0 && (
+                <tr aria-hidden style={{ height: paddingBottom }}>
+                  <td colSpan={TOTAL_COLUNAS} />
+                </tr>
+              )}
+            </>
+          ) : (
+            contas.map(renderLinha)
+          )}
+        </TableBody>
+      </table>
     </div>
   );
 };

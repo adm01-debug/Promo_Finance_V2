@@ -140,7 +140,12 @@ export function SSOJitEventsTable({ events }: Props) {
                   <div className="flex gap-1">
                     <Dialog open={openId === e.id} onOpenChange={(o) => setOpenId(o ? e.id : null)}>
                       <DialogTrigger asChild>
-                        <Button variant="ghost" size="icon" className="h-8 w-8">
+                        <Button
+                          aria-label="Ver detalhes"
+                          variant="ghost"
+                          size="icon"
+                          className="h-8 w-8"
+                        >
                           <Eye className="h-4 w-4" />
                         </Button>
                       </DialogTrigger>

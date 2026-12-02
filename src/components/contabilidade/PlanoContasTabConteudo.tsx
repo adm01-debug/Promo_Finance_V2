@@ -18,10 +18,10 @@ interface PlanoContasTabConteudoProps {
 
 export function PlanoContasTabConteudo({ filtered }: PlanoContasTabConteudoProps) {
   return (
-    <div className="rounded-[2rem] border border-white/5 overflow-hidden bg-card/[0.01] shadow-inner">
+    <div className="rounded-[2rem] border border-line overflow-hidden bg-card/[0.01] shadow-inner">
       <Table>
         <TableHeader className="bg-card/5">
-          <TableRow className="border-white/5 hover:bg-transparent">
+          <TableRow className="border-line hover:bg-transparent">
             <TableHead className="w-40 text-[10px] font-black uppercase tracking-widest p-6">
               Código
             </TableHead>
@@ -45,7 +45,7 @@ export function PlanoContasTabConteudo({ filtered }: PlanoContasTabConteudoProps
                 initial={{ opacity: 0, x: -10 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: idx * 0.005 }}
-                className="border-white/5 hover:bg-card/5 transition-colors group/row"
+                className="border-line hover:bg-card/5 transition-colors group/row"
               >
                 <TableCell className="p-6">
                   <Badge
@@ -105,7 +105,7 @@ export function PlanoContasTabConteudo({ filtered }: PlanoContasTabConteudoProps
                           {c.tipo}
                         </span>
                       </TooltipTrigger>
-                      <TooltipContent className="bg-background/95 backdrop-blur-xl border-white/10 p-2 rounded-xl">
+                      <TooltipContent className="bg-background/95 backdrop-blur-xl border-line-2 p-2 rounded-xl">
                         <p className="text-[10px] font-bold">
                           Conta{' '}
                           {c.tipo === 'analitica' ? 'que recebe lançamentos' : 'que soma saldos'}

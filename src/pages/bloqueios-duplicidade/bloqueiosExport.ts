@@ -1,8 +1,7 @@
 import { format } from 'date-fns';
 import { toast } from 'sonner';
 import { saveAs } from 'file-saver';
-import jsPDF from 'jspdf';
-import autoTable from 'jspdf-autotable';
+import { carregarJsPDF } from '@/lib/jspdf-lazy';
 import { formatCurrency } from '@/lib/formatters';
 import type { BloqueioRow } from './types';
 
@@ -34,12 +33,13 @@ export function exportCSV(bloqueios: BloqueioRow[] | undefined) {
   toast.success('Relatório de auditoria exportado com sucesso!');
 }
 
-export function exportPDF(
+export async function exportPDF(
   bloqueios: BloqueioRow[] | undefined,
   totalCount: number,
   totalValue: number
 ) {
   if (!bloqueios || bloqueios.length === 0) return;
+  const { jsPDF, autoTable } = await carregarJsPDF();
   const doc = new jsPDF();
   doc.setFontSize(20);
   doc.text('Relatório de Auditoria de Duplicidade', 14, 22);

@@ -28,6 +28,7 @@ import {
   useIncrementTemplateUso,
 } from '@/hooks/usePixTemplates';
 import { useEmpresas } from '@/hooks/useFinancialData';
+import { useConfirm } from '@/hooks/useConfirm';
 import { toast } from 'sonner';
 
 const TIPOS_CHAVE = [
@@ -44,6 +45,7 @@ export function PixTemplates() {
   const createMutation = useCreatePixTemplate();
   const deleteMutation = useDeletePixTemplate();
   const incrementUso = useIncrementTemplateUso();
+  const { confirmar, confirmDialog } = useConfirm();
 
   const [dialogOpen, setDialogOpen] = useState(false);
   const [busca, setBusca] = useState('');
@@ -221,7 +223,12 @@ export function PixTemplates() {
                       size="sm"
                       variant="ghost"
                       className="text-destructive hover:text-destructive"
-                      onClick={() => deleteMutation.mutate(template.id)}
+                      aria-label={`Excluir template ${template.nome}`}
+                      onClick={() =>
+                        confirmar({ title: `Excluir o template "${template.nome}"?` }, () =>
+                          deleteMutation.mutate(template.id)
+                        )
+                      }
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </Button>
@@ -351,6 +358,7 @@ export function PixTemplates() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+      {confirmDialog}
     </div>
   );
 }

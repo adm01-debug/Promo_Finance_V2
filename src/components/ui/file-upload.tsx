@@ -14,6 +14,7 @@ import { cn } from '@/lib/utils';
 import { formatFileSize } from '@/lib/file';
 import { validarMagicBytes } from '@/lib/magic-bytes';
 import { Button } from '@/components/ui/button';
+import { clickable } from '@/lib/clickable';
 
 interface FileUploadProps {
   value?: File[];
@@ -181,7 +182,7 @@ export function FileUpload({
   return (
     <div className={cn('space-y-4', className)}>
       <div
-        onClick={() => !disabled && inputRef.current?.click()}
+        {...clickable(disabled ? undefined : () => inputRef.current?.click())}
         onDragEnter={handleDragEnter}
         onDragLeave={handleDragLeave}
         onDragOver={handleDragOver}
@@ -201,7 +202,9 @@ export function FileUpload({
           multiple={multiple}
           onChange={handleInputChange}
           disabled={disabled}
-          className="sr-only"
+          // Fora da ordem do Tab e da árvore de acessibilidade: a área role=button
+          // acima já é o controle (o .click() programático continua funcionando).
+          hidden
         />
         <Upload className="w-12 h-12 mx-auto text-muted-foreground mb-4" />
         <p className="text-sm text-muted-foreground mb-2">{placeholder}</p>

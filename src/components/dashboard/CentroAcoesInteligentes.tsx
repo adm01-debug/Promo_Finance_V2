@@ -60,6 +60,7 @@ export function CentroAcoesInteligentes({ empresaId }: Props) {
           </div>
         </div>
         <Button
+          aria-label="Gerar novamente"
           variant="ghost"
           size="icon"
           onClick={() => regenerar.mutate()}

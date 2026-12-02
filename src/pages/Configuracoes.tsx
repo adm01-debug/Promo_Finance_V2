@@ -193,7 +193,7 @@ export default function Configuracoes() {
             <CardContent className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-4">
-                  <div className="flex items-center justify-between p-4 rounded-xl border border-white/5 bg-card/5">
+                  <div className="flex items-center justify-between p-4 rounded-xl border border-line bg-card/5">
                     <div className="space-y-0.5">
                       <Label className="text-sm font-bold">Compras Preditivas</Label>
                       <p className="text-xs text-muted-foreground">
@@ -202,7 +202,7 @@ export default function Configuracoes() {
                     </div>
                     <Switch defaultChecked />
                   </div>
-                  <div className="flex items-center justify-between p-4 rounded-xl border border-white/5 bg-card/5">
+                  <div className="flex items-center justify-between p-4 rounded-xl border border-line bg-card/5">
                     <div className="space-y-0.5">
                       <Label className="text-sm font-bold">Otimização Tributária</Label>
                       <p className="text-xs text-muted-foreground">

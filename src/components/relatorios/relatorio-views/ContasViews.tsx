@@ -8,7 +8,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { formatCurrency } from '@/lib/formatters';
+import { formatCurrency, parseDateOnly } from '@/lib/formatters';
 import { format } from 'date-fns';
 
 function ContasResumo({
@@ -99,7 +99,7 @@ export function ContasPagarView({ data }: { data: Record<string, unknown> }) {
               <TableRow key={conta.id}>
                 <TableCell className="font-medium">{conta.descricao}</TableCell>
                 <TableCell>{conta.fornecedor_nome}</TableCell>
-                <TableCell>{format(new Date(conta.data_vencimento), 'dd/MM/yyyy')}</TableCell>
+                <TableCell>{format(parseDateOnly(conta.data_vencimento), 'dd/MM/yyyy')}</TableCell>
                 <TableCell className="text-right">{formatCurrency(conta.valor)}</TableCell>
                 <TableCell>
                   <Badge variant="outline">{conta.status}</Badge>
@@ -158,7 +158,7 @@ export function ContasReceberView({ data }: { data: Record<string, unknown> }) {
               <TableRow key={conta.id}>
                 <TableCell className="font-medium">{conta.descricao}</TableCell>
                 <TableCell>{conta.cliente_nome}</TableCell>
-                <TableCell>{format(new Date(conta.data_vencimento), 'dd/MM/yyyy')}</TableCell>
+                <TableCell>{format(parseDateOnly(conta.data_vencimento), 'dd/MM/yyyy')}</TableCell>
                 <TableCell className="text-right">{formatCurrency(conta.valor)}</TableCell>
                 <TableCell>
                   <Badge variant="outline">{conta.status}</Badge>

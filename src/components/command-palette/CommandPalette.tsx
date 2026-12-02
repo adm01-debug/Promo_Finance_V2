@@ -18,7 +18,12 @@ import { useTheme } from '@/components/theme/ThemeContext';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 import { buildManagementCommandGroups } from './commandPaletteManagement';
-import { buildNavigationCommandGroups } from './commandPaletteNavigation';
+import {
+  buildNavigationCommandGroups,
+  destinosDosComandos,
+  filtrarComandosPorPapel,
+} from './commandPaletteNavigation';
+import { useAuth } from '@/hooks/useAuth';
 import type { PaletteCommandGroup } from './commandPalette.types';
 
 export function CommandPalette() {
@@ -26,6 +31,7 @@ export function CommandPalette() {
   const [search, setSearch] = useState('');
   const navigate = useNavigate();
   const { setTheme } = useTheme();
+  const { hasRole } = useAuth();
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -78,13 +84,19 @@ export function CommandPalette() {
     [navigate]
   );
 
-  const commandGroups = useMemo<PaletteCommandGroup[]>(
-    () => [
-      ...buildNavigationCommandGroups(guardedNavigate),
-      ...buildManagementCommandGroups(guardedNavigate, setTheme),
-    ],
-    [guardedNavigate, setTheme]
-  );
+  // Navegação gerada do ROUTE_META + gestão escrita à mão, as duas sem
+  // destino que o ProtectedRoute negaria ao papel do usuário (N-178).
+  const commandGroups = useMemo<PaletteCommandGroup[]>(() => {
+    const gestao = filtrarComandosPorPapel(
+      buildManagementCommandGroups(guardedNavigate, setTheme),
+      hasRole
+    );
+    const navegacao = buildNavigationCommandGroups(guardedNavigate, {
+      hasRole,
+      excluir: destinosDosComandos(gestao),
+    });
+    return [...navegacao, ...gestao];
+  }, [guardedNavigate, setTheme, hasRole]);
   const filteredGroups = useMemo(() => {
     if (!search) return commandGroups;
     const searchLower = search.toLowerCase();

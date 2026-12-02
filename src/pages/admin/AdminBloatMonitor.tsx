@@ -24,6 +24,7 @@ import {
   ResponsiveContainer,
   Legend,
 } from 'recharts';
+import { toISOLocal } from '@/lib/formatters';
 
 interface BloatRow {
   schemaname: string;
@@ -133,7 +134,7 @@ export default function AdminBloatMonitor() {
     const map = new Map<string, { day: string; critical: number; warning: number; info: number }>();
     for (const h of hist) {
       const d = new Date(h.created_at);
-      const key = d.toISOString().slice(0, 10);
+      const key = toISOLocal(d);
       const bucket = map.get(key) || { day: key, critical: 0, warning: 0, info: 0 };
       if (h.severity === 'critical') bucket.critical += 1;
       else if (h.severity === 'warning') bucket.warning += 1;

@@ -57,7 +57,9 @@ const BreadcrumbPage = React.forwardRef<HTMLSpanElement, React.ComponentPropsWit
       ref={ref}
       role="link"
       aria-disabled="true"
-      aria-current="page"
+      // "location", não "page": a sidebar é a única fonte de aria-current="page"
+      // na tela; a folha da trilha é a localização atual dentro dela (N-064).
+      aria-current="location"
       className={cn('font-normal text-foreground', className)}
       {...props}
     />

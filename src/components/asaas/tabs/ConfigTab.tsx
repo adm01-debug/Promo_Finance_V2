@@ -41,8 +41,9 @@ export function ConfigTab({ config, salvarConfig, queueStats }: ConfigTabProps) 
       <CardContent className="space-y-6">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="space-y-2">
-            <Label>Limite de Tentativas</Label>
+            <Label htmlFor="asaas-config-limite-de-tentativas">Limite de Tentativas</Label>
             <Input
+              id="asaas-config-limite-de-tentativas"
               type="number"
               value={config?.retry_limit || 5}
               onChange={(e) => salvarConfig.mutate({ retry_limit: parseInt(e.target.value) })}
@@ -52,8 +53,11 @@ export function ConfigTab({ config, salvarConfig, queueStats }: ConfigTabProps) 
             </p>
           </div>
           <div className="space-y-2">
-            <Label>Intervalo Inicial (minutos)</Label>
+            <Label htmlFor="asaas-config-intervalo-inicial-minutos">
+              Intervalo Inicial (minutos)
+            </Label>
             <Input
+              id="asaas-config-intervalo-inicial-minutos"
               type="number"
               value={config?.retry_interval_minutes || 30}
               onChange={(e) =>
@@ -65,8 +69,9 @@ export function ConfigTab({ config, salvarConfig, queueStats }: ConfigTabProps) 
             </p>
           </div>
           <div className="space-y-2">
-            <Label>Multiplicador Backoff</Label>
+            <Label htmlFor="asaas-config-multiplicador-backoff">Multiplicador Backoff</Label>
             <Input
+              id="asaas-config-multiplicador-backoff"
               type="number"
               step="0.5"
               value={config?.backoff_multiplier || 2.0}
@@ -88,8 +93,9 @@ export function ConfigTab({ config, salvarConfig, queueStats }: ConfigTabProps) 
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="space-y-2">
-              <Label>Multa Padrão (%)</Label>
+              <Label htmlFor="asaas-config-multa-padrao">Multa Padrão (%)</Label>
               <Input
+                id="asaas-config-multa-padrao"
                 type="number"
                 step="0.1"
                 value={config?.default_fine_percent || 2.0}
@@ -99,8 +105,9 @@ export function ConfigTab({ config, salvarConfig, queueStats }: ConfigTabProps) 
               />
             </div>
             <div className="space-y-2">
-              <Label>Juros Mensais (%)</Label>
+              <Label htmlFor="asaas-config-juros-mensais">Juros Mensais (%)</Label>
               <Input
+                id="asaas-config-juros-mensais"
                 type="number"
                 step="0.1"
                 value={config?.default_interest_percent || 1.0}
@@ -122,7 +129,10 @@ export function ConfigTab({ config, salvarConfig, queueStats }: ConfigTabProps) 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="flex items-center justify-between p-4 border rounded-lg">
               <div className="space-y-0.5">
-                <Label className="flex items-center gap-2">
+                <Label
+                  htmlFor="asaas-config-alertas-por-e-mail"
+                  className="flex items-center gap-2"
+                >
                   <Mail className="h-4 w-4" /> Alertas por E-mail
                 </Label>
                 <p className="text-xs text-muted-foreground">
@@ -130,6 +140,7 @@ export function ConfigTab({ config, salvarConfig, queueStats }: ConfigTabProps) 
                 </p>
               </div>
               <Switch
+                id="asaas-config-alertas-por-e-mail"
                 checked={config?.alert_email_enabled}
                 onCheckedChange={(v) => salvarConfig.mutate({ alert_email_enabled: v })}
               />
@@ -137,12 +148,16 @@ export function ConfigTab({ config, salvarConfig, queueStats }: ConfigTabProps) 
 
             <div className="flex items-center justify-between p-4 border rounded-lg">
               <div className="space-y-0.5">
-                <Label className="flex items-center gap-2">
+                <Label
+                  htmlFor="asaas-config-alertas-por-whatsapp"
+                  className="flex items-center gap-2"
+                >
                   <Phone className="h-4 w-4" /> Alertas por WhatsApp
                 </Label>
                 <p className="text-xs text-muted-foreground">Avisos via mensagens proativas</p>
               </div>
               <Switch
+                id="asaas-config-alertas-por-whatsapp"
                 checked={config?.alert_whatsapp_enabled}
                 onCheckedChange={(v) => salvarConfig.mutate({ alert_whatsapp_enabled: v })}
               />
@@ -151,24 +166,29 @@ export function ConfigTab({ config, salvarConfig, queueStats }: ConfigTabProps) 
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="space-y-2">
-              <Label>E-mail para Alerta</Label>
+              <Label htmlFor="asaas-config-e-mail-para-alerta">E-mail para Alerta</Label>
               <Input
+                id="asaas-config-e-mail-para-alerta"
                 placeholder="email@exemplo.com"
                 value={config?.alert_email_address || ''}
                 onChange={(e) => salvarConfig.mutate({ alert_email_address: e.target.value })}
               />
             </div>
             <div className="space-y-2">
-              <Label>WhatsApp para Alerta</Label>
+              <Label htmlFor="asaas-config-whatsapp-para-alerta">WhatsApp para Alerta</Label>
               <Input
+                id="asaas-config-whatsapp-para-alerta"
                 placeholder="5511999999999"
                 value={config?.alert_whatsapp_number || ''}
                 onChange={(e) => salvarConfig.mutate({ alert_whatsapp_number: e.target.value })}
               />
             </div>
             <div className="space-y-2">
-              <Label>Limite para Alerta (Falhas/Hora)</Label>
+              <Label htmlFor="asaas-config-limite-para-alerta-falhas-hora">
+                Limite para Alerta (Falhas/Hora)
+              </Label>
               <Input
+                id="asaas-config-limite-para-alerta-falhas-hora"
                 type="number"
                 value={config?.failure_threshold || 5}
                 onChange={(e) =>
@@ -187,8 +207,11 @@ export function ConfigTab({ config, salvarConfig, queueStats }: ConfigTabProps) 
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="space-y-2">
-              <Label>Etapa Gatilho (Auto-Boleto)</Label>
+              <Label htmlFor="asaas-config-etapa-gatilho-auto-boleto">
+                Etapa Gatilho (Auto-Boleto)
+              </Label>
               <Input
+                id="asaas-config-etapa-gatilho-auto-boleto"
                 placeholder="Ex: WON, C1:PREPARATION..."
                 value={config?.bitrix_trigger_stage || 'WON'}
                 onChange={(e) => salvarConfig.mutate({ bitrix_trigger_stage: e.target.value })}

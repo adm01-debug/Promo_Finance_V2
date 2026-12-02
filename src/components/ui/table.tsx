@@ -3,7 +3,7 @@ import { cn } from '@/lib/utils';
 
 const Table = React.forwardRef<HTMLTableElement, React.HTMLAttributes<HTMLTableElement>>(
   ({ className, ...props }, ref) => (
-    <div className="relative w-full overflow-x-auto rounded-[1.5rem] border border-white/5 bg-background/5 backdrop-blur-3xl shadow-2xl">
+    <div className="relative w-full overflow-x-auto rounded-[1.5rem] border border-line bg-background/5 backdrop-blur-3xl shadow-2xl">
       <table
         ref={ref}
         className={cn(
@@ -22,7 +22,7 @@ const TableHeader = React.forwardRef<
   HTMLTableSectionElement,
   React.HTMLAttributes<HTMLTableSectionElement>
 >(({ className, ...props }, ref) => (
-  <thead ref={ref} className={cn('bg-card/[0.02] border-b border-white/5', className)} {...props} />
+  <thead ref={ref} className={cn('bg-card/[0.02] border-b border-line', className)} {...props} />
 ));
 TableHeader.displayName = 'TableHeader';
 
@@ -32,7 +32,7 @@ const TableBody = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <tbody
     ref={ref}
-    className={cn('[&_tr:last-child]:border-0 divide-y divide-white/5', className)}
+    className={cn('[&_tr:last-child]:border-0 divide-y divide-line', className)}
     {...props}
   />
 ));

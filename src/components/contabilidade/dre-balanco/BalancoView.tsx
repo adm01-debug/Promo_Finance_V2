@@ -80,13 +80,13 @@ function BalancoRow({ linha, index, tone, animateFrom, onClick }: BalancoRowProp
 export function BalancoView({ balanco, empresaTitulo, ano, mes, onOpenDrill }: BalancoViewProps) {
   const equilibrado = balanco.equilibrado;
   const sectionClass =
-    'border-none bg-card/[0.02] shadow-2xl rounded-[2.5rem] overflow-hidden ring-1 ring-white/5 group/card';
+    'border-none bg-card/[0.02] shadow-2xl rounded-[2.5rem] overflow-hidden ring-1 ring-line group/card';
 
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         <section className={sectionClass}>
-          <div className="bg-card/5 px-8 py-6 flex items-center justify-between border-b border-white/5">
+          <div className="bg-card/5 px-8 py-6 flex items-center justify-between border-b border-line">
             <div className="flex items-center gap-4">
               <div className="p-3 bg-primary/20 rounded-2xl">
                 <ArrowUpRight className="h-6 w-6 text-primary" />
@@ -126,7 +126,7 @@ export function BalancoView({ balanco, empresaTitulo, ano, mes, onOpenDrill }: B
               ))}
             </AnimatePresence>
           </div>
-          <div className="bg-card/5 p-6 border-t border-white/5 flex items-center justify-between font-black">
+          <div className="bg-card/5 p-6 border-t border-line flex items-center justify-between font-black">
             <span className="text-xs uppercase tracking-widest opacity-60">Total do Ativo</span>
             <span className="font-mono text-lg text-primary tabular-nums">
               {formatCurrency(balanco.totalAtivo)}
@@ -135,7 +135,7 @@ export function BalancoView({ balanco, empresaTitulo, ano, mes, onOpenDrill }: B
         </section>
 
         <section className={sectionClass}>
-          <div className="bg-card/5 px-8 py-6 flex items-center justify-between border-b border-white/5">
+          <div className="bg-card/5 px-8 py-6 flex items-center justify-between border-b border-line">
             <div className="flex items-center gap-4">
               <div className="p-3 bg-secondary/20 rounded-2xl">
                 <Scale className="h-6 w-6 text-secondary" />
@@ -175,7 +175,7 @@ export function BalancoView({ balanco, empresaTitulo, ano, mes, onOpenDrill }: B
               ))}
             </AnimatePresence>
           </div>
-          <div className="bg-card/5 p-6 border-t border-white/5 flex items-center justify-between font-black">
+          <div className="bg-card/5 p-6 border-t border-line flex items-center justify-between font-black">
             <span className="text-xs uppercase tracking-widest opacity-60">Total Passivo + PL</span>
             <span className="font-mono text-lg text-secondary tabular-nums">
               {formatCurrency(balanco.totalPassivo)}
@@ -256,7 +256,7 @@ export function BalancoView({ balanco, empresaTitulo, ano, mes, onOpenDrill }: B
               ].map((item, i) => (
                 <div
                   key={i}
-                  className="bg-card/10 backdrop-blur-md rounded-2xl p-4 border border-white/10 min-w-[140px]"
+                  className="bg-card/10 backdrop-blur-md rounded-2xl p-4 border border-line-2 min-w-[140px]"
                 >
                   <div className="flex items-center gap-2 opacity-40">
                     {item.icon}

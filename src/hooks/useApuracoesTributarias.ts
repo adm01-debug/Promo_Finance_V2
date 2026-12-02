@@ -294,13 +294,14 @@ export function useApuracoesTributarias(empresaId?: EscopoEmpresas) {
       const mesAnterior = mes === 1 ? 12 : mes - 1;
       const anoAnterior = mes === 1 ? ano - 1 : ano;
 
-      const { data: apuracaoAnterior } = await supabase
+      const { data: apuracaoAnterior, error: erroApuracaoAnterior } = await supabase
         .from('apuracoes_tributarias')
         .select('cbs_a_compensar, ibs_a_compensar')
         .eq('empresa_id', empresaId)
         .eq('ano', anoAnterior)
         .eq('mes', mesAnterior)
-        .single();
+        .maybeSingle();
+      if (erroApuracaoAnterior) throw erroApuracaoAnterior;
 
       const cbs_saldo_anterior = Number(apuracaoAnterior?.cbs_a_compensar) || 0;
       const ibs_saldo_anterior = Number(apuracaoAnterior?.ibs_a_compensar) || 0;

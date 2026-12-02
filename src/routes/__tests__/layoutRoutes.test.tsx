@@ -2,6 +2,7 @@
  * E-066 - o shell autenticado monta uma vez e a rota fria (pagina lazy ainda
  * baixando) mostra o esqueleto DENTRO do layout, sem cair no PageLoading de
  * tela cheia do Suspense de App.tsx.
+ * N-030 - rotas sem shell tambem passam pelo PageTransition.
  */
 import { describe, expect, it, vi, beforeEach } from 'vitest';
 import { lazy, Suspense, useEffect, type ReactNode } from 'react';
@@ -30,7 +31,13 @@ vi.mock('@/components/layout/MainLayout', () => ({
   MainLayout: ({ children }: { children: ReactNode }) => <LayoutFalso>{children}</LayoutFalso>,
 }));
 
-import { LayoutProtegido } from '../layoutRoutes';
+vi.mock('@/components/layout/PageTransition', () => ({
+  PageTransition: ({ children }: { children: ReactNode }) => (
+    <div data-testid="page-transition">{children}</div>
+  ),
+}));
+
+import { LayoutProtegido, LayoutPublico } from '../layoutRoutes';
 
 // Pagina lazy que nunca resolve: simula o chunk da rota fria ainda em rede.
 const PaginaFria = lazy(() => new Promise<{ default: () => JSX.Element }>(() => {}));
@@ -80,5 +87,38 @@ describe('LayoutProtegido (E-066)', () => {
     act(() => navegar('/a'));
     expect(screen.getByText('pagina A')).toBeInTheDocument();
     expect(mocks.montagensLayout).toBe(1);
+  });
+});
+
+describe('LayoutPublico (N-030)', () => {
+  function renderPublico(inicial: string) {
+    return render(
+      <MemoryRouter initialEntries={[inicial]}>
+        <CapturaNavigate />
+        <Routes>
+          <Route element={<LayoutPublico />}>
+            <Route path="/auth" element={<p>pagina auth</p>} />
+            <Route path="/status" element={<p>pagina status</p>} />
+          </Route>
+          <Route element={<LayoutPublico />}>
+            <Route path="*" element={<p>pagina 404</p>} />
+          </Route>
+        </Routes>
+      </MemoryRouter>
+    );
+  }
+
+  it('rotas sem shell renderizam dentro do PageTransition', () => {
+    renderPublico('/auth');
+    expect(screen.getByTestId('page-transition')).toContainElement(screen.getByText('pagina auth'));
+    act(() => navegar('/status'));
+    expect(screen.getByTestId('page-transition')).toContainElement(
+      screen.getByText('pagina status')
+    );
+  });
+
+  it('o 404 tambem passa pelo PageTransition', () => {
+    renderPublico('/rota-que-nao-existe');
+    expect(screen.getByTestId('page-transition')).toContainElement(screen.getByText('pagina 404'));
   });
 });

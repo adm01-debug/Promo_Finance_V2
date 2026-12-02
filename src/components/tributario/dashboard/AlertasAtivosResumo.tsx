@@ -18,7 +18,7 @@ export function AlertasAtivosResumo({ alertas }: Props) {
   const ativos = alertas.filter((a) => !a.resolvido).slice(0, 5);
 
   return (
-    <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-xl ring-1 ring-white/10 rounded-[2.5rem] overflow-hidden">
+    <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-xl ring-1 ring-line-2 rounded-[2.5rem] overflow-hidden">
       <CardHeader>
         <CardTitle className="text-lg flex items-center gap-2">
           <Bell className="h-4 w-4 text-primary" />

@@ -12,6 +12,7 @@ import {
 } from '@/lib/tributario/elisao';
 import { toast } from 'sonner';
 import { validarConsistenciaNcmCst } from '@/lib/tributario/validador-ncm-cst';
+import { todayISOLocal } from '@/lib/formatters';
 
 interface UseElisaoOptions {
   empresaId?: string;
@@ -151,7 +152,7 @@ export function useOportunidadesElisao({ empresaId, contexto }: UseElisaoOptions
         risco: o.risco,
         observacoes: `${o.justificativa}\n\nPróximos passos:\n- ${o.proximos_passos.join('\n- ')}${o.observacoes ? `\n\nNota: ${o.observacoes}` : ''}`,
         status: 'identificada',
-        data_identificacao: new Date().toISOString().slice(0, 10),
+        data_identificacao: todayISOLocal(),
         created_by: user?.id ?? null,
       }));
 
@@ -298,11 +299,12 @@ export function useOportunidadesElisao({ empresaId, contexto }: UseElisaoOptions
 
         if (status === 'aprovado') {
           // Busca dados do crédito para criar a tarefa
-          const { data: credito } = await supabase
+          const { data: credito, error: erroCredito } = await supabase
             .from('elisao_creditos_auditoria')
             .select('*')
             .eq('id', id)
             .single();
+          if (erroCredito) throw erroCredito;
 
           if (credito) {
             // eslint-disable-next-line local/no-floating-supabase-write -- débito de integridade de escrita, herdado do inventário da Etapa 15

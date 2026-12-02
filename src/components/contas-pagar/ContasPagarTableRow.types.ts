@@ -34,7 +34,6 @@ export interface ProfileMapItem {
 
 export interface ContasPagarTableRowProps {
   conta: ContaPagarView;
-  index: number;
   isSelected: boolean;
   onToggleSelect: () => void;
   onEdit: (data?: ContaPagarView) => void;
@@ -48,6 +47,4 @@ export interface ContasPagarTableRowProps {
   historico: SolicitacaoAprovacaoHistorico[];
   profilesMap: Map<string, ProfileMapItem>;
   valorMinimoAprovacao: number;
-  getRowAnimation: (index: number) => Record<string, unknown>;
-  isVirtual?: boolean;
 }

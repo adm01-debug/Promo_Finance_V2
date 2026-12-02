@@ -3,7 +3,7 @@
  * Melhora a navegação com acesso rápido
  */
 
-import { NavLink, useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Clock, Star, StarOff, X, ChevronDown, Building2, CheckCircle } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -45,7 +45,7 @@ export function RecentAndFavorites({ collapsed }: RecentAndFavoritesProps) {
             <motion.div
               animate={{ rotate: isEmpresasOpen ? 180 : 0 }}
               transition={{ duration: 0.4, ease: 'backOut' }}
-              className="opacity-40 group-hover:opacity-100"
+              className="opacity-40 group-hover:opacity-100 group-focus-within:opacity-100"
             >
               <ChevronDown className="h-3.5 w-3.5" />
             </motion.div>
@@ -101,7 +101,7 @@ export function RecentAndFavorites({ collapsed }: RecentAndFavoritesProps) {
             <motion.div
               animate={{ rotate: isFavoritesOpen ? 180 : 0 }}
               transition={{ duration: 0.4, ease: 'backOut' }}
-              className="opacity-40 group-hover:opacity-100"
+              className="opacity-40 group-hover:opacity-100 group-focus-within:opacity-100"
             >
               <ChevronDown className="h-3.5 w-3.5" />
             </motion.div>
@@ -119,7 +119,7 @@ export function RecentAndFavorites({ collapsed }: RecentAndFavoritesProps) {
                 <div className="space-y-0.5 pl-2">
                   {favoriteItems.map((item) => (
                     <div key={item.path} className="flex items-center gap-1 group/item">
-                      <NavLink
+                      <Link
                         to={item.path}
                         className={cn(
                           'flex-1 px-3 py-1.5 text-xs rounded-md transition-all truncate font-medium',
@@ -129,11 +129,12 @@ export function RecentAndFavorites({ collapsed }: RecentAndFavoritesProps) {
                         )}
                       >
                         {item.label}
-                      </NavLink>
+                      </Link>
                       <Button
+                        aria-label="Remover dos favoritos"
                         variant="ghost"
                         size="icon"
-                        className="h-7 w-7 opacity-0 group-hover/item:opacity-100 transition-all hover:bg-destructive/10 hover:text-destructive rounded-lg"
+                        className="h-7 w-7 opacity-0 group-hover/item:opacity-100 focus-visible:opacity-100 transition-all hover:bg-destructive/10 hover:text-destructive rounded-lg"
                         onClick={() => toggleFavorite(item.path, item.label)}
                       >
                         <StarOff className="h-3.5 w-3.5" />
@@ -162,7 +163,7 @@ export function RecentAndFavorites({ collapsed }: RecentAndFavoritesProps) {
               <motion.div
                 animate={{ rotate: isRecentOpen ? 180 : 0 }}
                 transition={{ duration: 0.4, ease: 'backOut' }}
-                className="opacity-40 group-hover:opacity-100"
+                className="opacity-40 group-hover:opacity-100 group-focus-within:opacity-100"
               >
                 <ChevronDown className="h-3.5 w-3.5" />
               </motion.div>
@@ -190,7 +191,7 @@ export function RecentAndFavorites({ collapsed }: RecentAndFavoritesProps) {
                 <div className="space-y-0.5 pl-2">
                   {recentItems.map((item) => (
                     <div key={item.path} className="flex items-center gap-1 group/item">
-                      <NavLink
+                      <Link
                         to={item.path}
                         className={cn(
                           'flex-1 px-3 py-1.5 text-xs rounded-md transition-all truncate font-medium',
@@ -200,12 +201,13 @@ export function RecentAndFavorites({ collapsed }: RecentAndFavoritesProps) {
                         )}
                       >
                         {item.label}
-                      </NavLink>
+                      </Link>
                       <Button
+                        aria-label="Adicionar aos favoritos"
                         variant="ghost"
                         size="icon"
                         className={cn(
-                          'h-7 w-7 opacity-0 group-hover/item:opacity-100 transition-all rounded-lg',
+                          'h-7 w-7 opacity-0 group-hover/item:opacity-100 focus-visible:opacity-100 transition-all rounded-lg',
                           isFavorite(item.path) && 'opacity-100'
                         )}
                         onClick={() => toggleFavorite(item.path, item.label)}

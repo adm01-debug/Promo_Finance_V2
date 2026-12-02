@@ -163,7 +163,7 @@ function TreeNodeComponent({ node, level }: { node: TreeNode; level: number }) {
   const isExpanded = expandedIds.includes(node.id);
   const hasChildren = node.children && node.children.length > 0;
 
-  const handleClick = (e: React.MouseEvent) => {
+  const handleClick = (e: React.MouseEvent | React.KeyboardEvent) => {
     if (node.disabled) return;
     onSelect(node.id, e.ctrlKey || e.metaKey);
   };
@@ -189,6 +189,11 @@ function TreeNodeComponent({ node, level }: { node: TreeNode; level: number }) {
         )}
         style={{ paddingLeft: `${level * 16 + 8}px` }}
         onClick={handleClick}
+        onKeyDown={(e) => {
+          if (e.target !== e.currentTarget || (e.key !== 'Enter' && e.key !== ' ')) return;
+          e.preventDefault();
+          handleClick(e);
+        }}
         tabIndex={0}
         role="treeitem"
         aria-selected={isSelected}
@@ -223,6 +228,7 @@ function TreeNodeComponent({ node, level }: { node: TreeNode; level: number }) {
               if (e.key === 'Escape') setIsEditing(false);
             }}
             className="flex-1 px-1 py-0.5 text-sm bg-background border border-primary rounded outline-none"
+            // eslint-disable-next-line jsx-a11y/no-autofocus -- campo surge após o usuário pedir para renomear; o foco segue a ação dele
             autoFocus
             onClick={(e) => e.stopPropagation()}
           />
@@ -237,13 +243,17 @@ function TreeNodeComponent({ node, level }: { node: TreeNode; level: number }) {
                 e.stopPropagation();
                 setShowMenu(!showMenu);
               }}
-              className="p-1 rounded hover:bg-accent opacity-0 group-hover:opacity-100 transition-opacity"
+              className="p-1 rounded hover:bg-accent opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity"
             >
               <MoreHorizontal className="w-4 h-4" />
             </button>
             {showMenu && (
               <>
-                <div className="fixed inset-0 z-10" onClick={() => setShowMenu(false)} />
+                <div
+                  className="fixed inset-0 z-10"
+                  aria-hidden="true"
+                  onClick={() => setShowMenu(false)}
+                />
                 <div className="absolute right-0 top-full mt-1 w-40 bg-popover rounded-lg shadow-lg border border-border py-1 z-20">
                   {editable && (
                     <>

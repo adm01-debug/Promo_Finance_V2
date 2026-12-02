@@ -18,9 +18,9 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 001 | Inventário executável de `empresa_id` | 1 | não | aberta | — | — | — |
 | 002 | Piloto do predicado em `movimentacoes` | 1 | sim | aberta | — | — | — |
-| 003 | `clientes`: fechar insert sem empresa | 1 | sim | aberta | — | — | — |
-| 004 | `clientes`: trocar as `tenant_*` | 1 | sim | aberta | — | — | — |
-| 005 | `clientes`: aposentar `owner_*` | 1 | sim | aberta | — | — | — |
+| 003 | `clientes`: fechar insert sem empresa | 1 | sim | concluída | [#660](https://github.com/adm01-debug/Promo_Finance_V2/pull/660) | `00f1d69` | ver bloco `003` |
+| 004 | `clientes`: trocar as `tenant_*` | 1 | sim | concluída | [#659](https://github.com/adm01-debug/Promo_Finance_V2/pull/659) | `79c7ef2` | ver bloco `004` |
+| 005 | `clientes`: aposentar `owner_*` | 1 | sim | concluída | [#667](https://github.com/adm01-debug/Promo_Finance_V2/pull/667) | `b1f0b6e` | ver bloco `005` |
 | 006 | `fornecedores`: backfill de `empresa_id` | 1 | sim | aberta | — | — | — |
 | 007 | `fornecedores`: predicado por empresa | 1 | sim | aberta | — | — | — |
 | 008 | `fornecedores`: caso novo no teste RLS | 1 | não | aberta | — | — | — |
@@ -43,10 +43,10 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 | 025 | `audit_logs`: fechar o `INSERT` de `authenticated` | 1 | sim | aberta | — | — | — |
 | 026 | `auditoria_financeira`: validar `empresa_id` no `INSERT` | 1 | sim | aberta | — | — | — |
 | 027 | `frontend_error_logs`: limitar o `INSERT` de `anon` | 1 | sim | aberta | — | — | — |
-| 028 | Regerar o `bun.lock` contra o registry público | 8 | sim | aberta | — | — | — |
-| 029 | Impedir a volta do registry privado ao lock | 8 | não | aberta | — | — | — |
+| 028 | Regerar o `bun.lock` contra o registry público | 8 | sim | concluída | [#668](https://github.com/adm01-debug/Promo_Finance_V2/pull/668) | `1d8784f` | ver bloco `028` |
+| 029 | Impedir a volta do registry privado ao lock | 8 | não | concluída | [#671](https://github.com/adm01-debug/Promo_Finance_V2/pull/671) | `d5ecda5` | ver bloco `029` |
 | 030 | Gate: endereço privado no lockfile | 8 | sim | aberta | — | — | — |
-| 031 | Declarar um único gerenciador de pacotes | 8 | não | aberta | — | — | — |
+| 031 | Declarar um único gerenciador de pacotes | 8 | não | em PR | [#672](https://github.com/adm01-debug/Promo_Finance_V2/pull/672) | — | ver bloco `031` |
 | 032 | `gerar_lancamento_contabil_automatico()`: parar o drift | 1 | sim | aberta | — | — | — |
 | 033 | Medir o privilégio da view materializada | 1 | não | aberta | — | — | — |
 | 034 | Cinco índices de chave estrangeira | 6 | sim | aberta | — | — | — |
@@ -93,8 +93,8 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 | 075 | Migration: estado de invalidação das credenciais em bling_tokens e… | 1 | sim | aberta | — | — | — |
 | 076 | bling-proxy: refresh que falha para de devolver credencial expirada e… | 1 | não | aberta | — | — | — |
 | 077 | bitrix24-sync: refresh que falha marca a integração e avisa, em vez de… | 1 | não | aberta | — | — | — |
-| 078 | Migration: índice UNIQUE (empresa_id, idempotency_key) em… | 1 | sim | aberta | — | — | — |
-| 079 | asaas-proxy: reservar a chave de idempotência no banco ANTES de mandar… | 1 | não | aberta | — | — | — |
+| 078 | Migration: índice UNIQUE (empresa_id, idempotency_key) em… | 1 | sim | concluída | [#655](https://github.com/adm01-debug/Promo_Finance_V2/pull/655) | `6b5065d` | ver bloco `078` em "Evidências por etapa" |
+| 079 | asaas-proxy: reservar a chave de idempotência no banco ANTES de mandar… | 1 | não | concluída | [#656](https://github.com/adm01-debug/Promo_Finance_V2/pull/656) | `4f05aae` | 9 testes Deno verdes (3 novos) e `deno check` limpo; ver bloco `079` |
 | 080 | Religar required_status_checks.strict=true no branch protection da main… | 1 | sim | aberta | — | — | — |
 | 081 | Criar o secret SETTINGS_GUARD_TOKEN (PAT fine-grained,… | 1 | sim | aberta | — | — | — |
 | 082 | Settings Guard deve falhar (vermelho) quando o ponto cego ocorrer com… | 1 | sim | aberta | — | — | — |
@@ -357,6 +357,289 @@ Os 16 achados refutados pela verificação adversarial não entram nesta tabela:
 | `ACH-TST-04` | Baixa | docs/TESTING.md descreve comandos, diretorio, arquivos e meta de cobertura que nao existem | — | — |
 | `ACH-TST-05` | Baixa | AGENTS.md declara meta de 2689 testes; a contagem real do repo e 2784 em 289 arquivos | 221 | não |
 
+## Evidências por etapa
+
+Saída literal dos comandos de verificação, colada no PR da etapa. Etapa com `Precisa de aprovação humana: sim` fica no máximo `em PR` até o aval do dono.
+
+### 078 · índice UNIQUE (empresa_id, idempotency_key) em asaas_transfers
+
+DDL aplicado em produção (`bwwbeyolnnzppeuhgkcd`) por `supabase_db_query` em 2026-12-01, com o arquivo versionado em `supabase/migrations/20261201131000_unique_idempotency_asaas_transfers.sql` (AGENTS §4).
+
+Estado medido **antes**:
+
+```
+dups          0
+linhas        0
+indices       asaas_transfers_asaas_id_key, asaas_transfers_pkey, idx_asaas_transfers_empresa_id, idx_asaas_transfers_user_id
+notnull_idem  false
+nullable_cols empresa_id=YES, idempotency_key=YES
+check_status  (nenhum)
+max_version   20261201090000
+server_version 17.6
+```
+
+**Depois** — `select indexname, indexdef from pg_indexes where schemaname='public' and tablename='asaas_transfers' and indexname='idx_asaas_transfers_idempotency'`:
+
+```
+idx_asaas_transfers_idempotency | CREATE UNIQUE INDEX idx_asaas_transfers_idempotency ON public.asaas_transfers USING btree (empresa_id, idempotency_key) NULLS NOT DISTINCT
+```
+
+**Prova de que o banco recusa a duplicata** — dois INSERTs com a mesma `(empresa_id, idempotency_key)` na mesma chamada:
+
+```
+ERRO 23505: duplicate key value violates unique constraint "idx_asaas_transfers_idempotency"
+details: Key (empresa_id, idempotency_key)=(610db558-22b8-45e9-821f-f203cca01c3a, teste-dup-078) already exists.
+```
+
+Nada ficou da prova — a transação implícita do statement reverteu os dois INSERTs: `select count(*) ... from public.asaas_transfers` → `total=0, teste=0`.
+
+**Ledger e NOT NULL**: `max(version)` = `20261201131000` (novo máximo, registrado com os dois statements) e `attnotnull` de `idempotency_key` segue `false`, como a etapa previu.
+
+**Baseline de integridade**: o Gate #26 do CI reprovou em `674a0c5` com `counts.indexes drift: baseline=765 atual=766 (Δ=1)` — o Δ é exatamente este índice. `scripts/integrity/baseline/schema-counts.json` foi atualizado para `766`; as outras quatro contagens foram remedidas e seguem iguais ao baseline (`tables=273`, `views=17`, `functions=228`, `policies=593`).
+
+Pendente para fechar: aval do dono (DDL em produção) e merge da [#655](https://github.com/adm01-debug/Promo_Finance_V2/pull/655).
+### 079 · asaas-proxy reserva a chave antes de chamar o Asaas
+
+A ordem no `case 'transferir_pix'` passou de **consultar → chamar o provedor → registrar** para **reservar → chamar o provedor → atualizar a mesma linha**. A reserva é um `upsert` com `onConflict: 'empresa_id,idempotency_key'` e `ignoreDuplicates: true`: quem perde a disputa recebe zero linhas, releia a linha existente e a devolve **sem** chamar o Asaas.
+
+`supabase/functions/asaas-proxy/index.ts:739-789` (reserva e desvio do perdedor) e `:803-817` (recusa do provedor marca `status='FAILED'` e grava o motivo em `metadata`, sem apagar a linha).
+
+Testes executados nesta máquina (Deno 2.9.8, mesmos flags do job `Unit tests (offline, deterministic)` de `.github/workflows/deno-tests.yml:124`):
+
+```
+$ DENO_TESTING=1 SUPABASE_URL=http://localhost:54321 SUPABASE_SERVICE_ROLE_KEY=test-service-role-key \
+  SUPABASE_ANON_KEY=test-anon-key deno test --no-config --allow-env --allow-read \
+  --allow-net=0.0.0.0:8000,127.0.0.1,localhost supabase/functions/asaas-proxy/
+
+Asaas Proxy: PIX reserva a chave antes de chamar o Asaas e transfere uma única vez ... ok (2ms)
+Asaas Proxy: PIX com reserva perdida devolve a linha existente e NÃO chama o Asaas ... ok (1ms)
+Asaas Proxy: PIX recusado pelo Asaas mantém a reserva marcada como falha ... ok (4ms)
+
+ok | 9 passed | 0 failed (187ms)
+```
+
+Antes da mudança o mesmo comando dava `6 passed`. `deno check --no-config supabase/functions/asaas-proxy/index.ts` → limpo.
+
+**Não executado**: a prova de concorrência contra o sandbox do Asaas (duas chamadas simultâneas com a mesma chave) — exige credencial de sandbox e mover dinheiro de verdade, que esta sessão não faz. O comportamento está coberto pelos três testes acima e pelo índice único da etapa 078, medido em produção.
+
+**Herdado do `main`, não introduzido aqui**: `deno lint` acusa 2 `no-empty` em `supabase/functions/asaas-proxy/index.ts:479` e `:487` — presentes antes desta mudança (conferido com `git stash`) e fora do escopo do arquivo no gate de lint do CI.
+### Fora do plano · destinatário de alerta administrativo (0 → 2)
+
+Trabalho pedido pelo dono em 2026-12-01 ("alerta crítico chega a uma pessoa"). O diagnóstico mostrou que o canal de entrega **existe e está armado** — `RESEND_API_KEY`, `RESEND_FROM`, `ALERTS_EMAIL_TO` e `ALERTS_EMAIL_FROM` constam dos segredos do projeto `bwwbeyolnnzppeuhgkcd` (consulta à API de management, só nomes) — e que o que estava quebrado era o **destinatário**: três funções resolviam o e-mail do admin por `profiles.user_id`, coluna preenchida em 1 dos 3 perfis, enquanto os 2 admins casam por `profiles.id`.
+
+Medição em produção, antes e depois do filtro:
+
+```
+destinatarios_filtro_antigo (p.user_id = ur.user_id)  0
+destinatarios_filtro_novo   (p.id      = ur.user_id)  2
+preferencias_cadastradas    (user_digest_preferences) 0
+```
+
+Corrigido em `supabase/functions/monitorar-erros-frontend/index.ts:178-185`, `supabase/functions/digest-silenciamentos-erro/index.ts:180-187` e `supabase/functions/enviar-digest-conformidade/index.ts:71-78` (fallback de admins) e `:263-275` (mapa de e-mail das preferências, hoje dormente por não haver preferência cadastrada). O filtro passa a ser o mesmo que `relatorio-diario-anomalias/index.ts:224` já usava e funciona.
+
+**Herdado do `main`, não introduzido aqui**: `deno check supabase/functions/enviar-digest-conformidade/index.ts` acusa 2 erros `TS2345` na assinatura de `destinatariosAdmin(admin)` — presentes antes da mudança (conferido com `git stash`).
+
+**Não executado**: nenhum e-mail de teste foi disparado em produção; a prova é a contagem de destinatários acima, não um envio.
+### Fora do plano · trilha de entrega do alerta de performance
+
+Segunda metade do pedido "alerta crítico chega a uma pessoa". A função `notify-performance-alert` registrava o envio em `public.query_telemetry` com as colunas `source`, `message` e `metadata`, **que não existem** nessa tabela (reais: `operation, table_name, rpc_name, duration_ms, record_count, query_limit, query_offset, count_mode, severity, error_message, user_id, created_at, empresa_id`). O insert falhava sempre, dentro de um `try/catch` vazio, e o parâmetro era `Record<string, unknown>`, então o TypeScript não acusava: **nenhuma notificação deixava rastro**.
+
+`public.alerts_sent` tem as colunas certas e está vazia, mas `alert_id` é FK para `public.alerts(id)` — outra tabela, outro domínio: gravar ali o id de um `performance_alerts` violaria a FK (`alerts_sent_alert_id_fkey`). A trilha foi para a própria linha do alerta.
+
+DDL aplicado em produção por `supabase_db_query` + arquivo `supabase/migrations/20261201144000_performance_alerts_trilha_de_entrega.sql` (AGENTS §4):
+
+```
+colunas_novas  notified_at:timestamp with time zone, notified_channels:jsonb
+max_version    20261201144000
+indexes        766   (inalterado: ALTER ... ADD COLUMN não cria índice)
+ja_notificados 0
+```
+
+Código: `supabase/functions/notify-performance-alert/index.ts` — a dep `telemetryInsert` virou `registrarEntrega({alertId, canais, entregueEm})`; `entregueEm` só é preenchido quando **algum canal confirma** (`ok: true`), e o caso "nenhum canal configurado" passa a gravar `notified_channels = {}` com `notified_at` nulo, mais um `console.warn`. Falha ao gravar a trilha virou `console.error` em vez de silêncio.
+
+Testes executados nesta máquina (Deno 2.9.8, flags do job `Unit tests (offline, deterministic)`):
+
+```
+notify-performance-alert: trilha de entrega marca o alerta com os canais e a hora ... ok
+notify-performance-alert: sem canal configurado registra entrega nula, sem I/O ... ok
+notify-performance-alert: falha ao gravar a trilha não derruba a resposta ... ok
+
+ok | 8 passed | 0 failed (13ms)
+```
+
+Antes eram 5 testes. `deno check` e `deno lint` limpos nos dois arquivos.
+
+**Não executado**: prova em produção. A função só é redeployada no merge, e invocá-la à mão dispararia e-mail de verdade para `ALERTS_EMAIL_TO`. Depois do merge, a prova é `SELECT id, severity, notified_at, notified_channels FROM public.performance_alerts WHERE created_at > now() - interval '2 hours' AND severity IN ('critical','warning') ORDER BY created_at DESC LIMIT 5` — esperado `notified_at` preenchido ou `notified_channels = {}` dizendo que ninguém foi avisado.
+### 003 · `clientes`: fechar a criação de cliente sem empresa
+
+DDL aplicado em produção por `supabase_db_query` dentro de um `DO` block (transação única, para não existir instante sem policy de INSERT), com o arquivo em `supabase/migrations/20261201150000_clientes_insert_exige_empresa.sql` (AGENTS §4). Versão registrada no ledger: `20261201150000`.
+
+**Antes** — as duas policies de INSERT aceitavam empresa nula:
+
+```
+clientes_tenant_insert  WITH CHECK ((empresa_id IS NULL) OR empresa_membro_ativo(empresa_id))
+clientes_owner_insert   WITH CHECK (((SELECT uid()) = user_id) AND ((empresa_id IS NULL) OR empresa_membro_ativo(empresa_id)))
+```
+
+**Prova do furo, executada** (DO block com `set_config('request.jwt.claims')` do usuário de papel `visualizador`, revertido por `RAISE EXCEPTION` — nenhuma linha gravada):
+
+```
+uid_visto=f7a409e0-2d69-439b-99ce-755c6c976a4b
+empresa_acessivel(NULL)=false
+empresa_acessivel(empresa_do_usuario)=true
+empresa_membro_ativo(NULL)=false
+has_any_role(visualizador,[admin,financeiro,operacional])=false
+predicado_tenant_insert_hoje(empresa_nula)=true      <-- o furo
+```
+
+**Depois** — `SELECT policyname, cmd, with_check FROM pg_policies WHERE tablename='clientes' AND cmd='INSERT'`:
+
+```
+clientes_owner_insert   ((( SELECT uid() AS uid) = user_id) AND empresa_acessivel(empresa_id))
+clientes_tenant_insert  empresa_acessivel(empresa_id)
+```
+
+Com `empresa_acessivel(NULL) = false` (medido), nenhum dos dois caminhos aceita mais cliente sem empresa. Escapes `empresa_id IS NULL` restantes na tabela: **4** — são as policies de SELECT/UPDATE/DELETE, que são a etapa 004.
+
+**Divergência do plano** (regra 2 do executor): a etapa 003 afirma que `clientes_owner_insert` "não abre o caminho para empresa nula". Abre — o `with_check` dela tinha o mesmo `(empresa_id IS NULL) OR ...`. Como a própria etapa exige provar que a inserção *com autoria* também passa a ser recusada, as duas policies de INSERT entraram nesta etapa.
+
+**Não executado**: o INSERT de verdade como `authenticated`. O `exec_sql` do MCP é `SECURITY DEFINER` e recusa `SET LOCAL ROLE` (`42501: cannot set parameter "role" within security-definer function`), então não há como impersonar o papel por esse caminho. A prova acima é a avaliação dos predicados com as claims do usuário — é o que o motor de RLS avalia —, não o INSERT barrado pelo motor.
+
+**Dependência declarada e não cumprida**: a etapa 003 depende da 002 (piloto do predicado em `movimentacoes`), que não foi executada — `movimentacoes` está fora do que o dono pediu. O propósito da 002 (provar o predicado antes de adotá-lo) foi cumprido por medição direta: corpo de `empresa_acessivel` lido em `pg_proc` (começa com `_empresa_id IS NOT NULL AND EXISTS (...)`), `empresa_acessivel(NULL)=false` e `empresa_acessivel(empresa)=true` para membro ativo. `empresa_membro_ativo` tem **corpo idêntico** (achado ACH-RLS-06 confirmado).
+### 004 · `clientes`: as três `tenant_*` passam ao predicado canônico
+
+DDL aplicado em produção por `supabase_db_query` dentro de um `DO` block, arquivo em `supabase/migrations/20261201151000_clientes_tenant_predicado_unico.sql`, versão `20261201151000` no ledger.
+
+**Antes**: `clientes_tenant_select`, `_update` e `_delete` com `(empresa_id IS NULL) OR empresa_membro_ativo(empresa_id)`.
+
+**Depois** — policies de `clientes` que usam o predicado canônico:
+
+```
+clientes_owner_insert/INSERT, clientes_tenant_delete/DELETE,
+clientes_tenant_insert/INSERT, clientes_tenant_select/SELECT,
+clientes_tenant_update/UPDATE
+```
+
+```
+escapes_null     1      (era 6 antes da etapa 003, 4 depois dela)
+total_policies  11      (inalterado: as três foram recriadas, não removidas)
+```
+
+**Divergência do plano**: a verificação da etapa 004 pede `escapes_null = 0`, mas manda explicitamente não tocar nas `clientes_owner_*`, e é `clientes_owner_update` que carrega o último escape. O 0 só é alcançável com a etapa 005, que aposenta as `owner_*`. Medido aqui: **1**, e é essa policy.
+
+**Não executado**: UPDATE/DELETE reais como `authenticated` — mesma limitação do bloco `003` (`exec_sql` é `SECURITY DEFINER` e recusa `SET LOCAL ROLE`).
+### 005 · `clientes`: aposentar as `owner_*` e travar `empresa_id`
+
+DDL aplicado em produção por `supabase_db_query` dentro de um `DO` block com guarda de abortagem, arquivo em `supabase/migrations/20261201152000_clientes_aposenta_owner_e_trava_empresa.sql`, versão `20261201152000` no ledger.
+
+**Guarda, medida antes**:
+
+```
+clientes                                 12 linhas
+clientes WHERE user_id IS NOT NULL        0
+clientes WHERE empresa_id IS NULL         0
+```
+
+Com `user_id` nulo em todas as 12 linhas, o predicado `(SELECT uid()) = user_id` das três `owner_*` nunca é verdadeiro: elas não concediam acesso a linha nenhuma. Ninguém perdeu acesso.
+
+**Depois**:
+
+```
+policies_clientes      8      (era 11)
+escapes_null           0      (era 6 no início da sequência)
+owner_restantes        1      -> clientes_owner_insert, endurecida na etapa 003
+empresa_id_notnull     true
+policies_total       590      (era 593)
+linhas                12      (intactas)
+
+policies restantes: Operacional+ can manage clientes/ALL, clientes_grupo_select/SELECT,
+clientes_grupo_update/UPDATE, clientes_owner_insert/INSERT, clientes_tenant_delete/DELETE,
+clientes_tenant_insert/INSERT, clientes_tenant_select/SELECT, clientes_tenant_update/UPDATE
+```
+
+**Divergência do plano**: a etapa manda PARAR se a consulta `WHERE NOT EXISTS (... user_empresas ...)` devolver linha. Ela devolve 12 — mas pelo motivo oposto ao que a etapa temia: não é "quem criou o cliente saiu da empresa", é `user_id` nulo em todas as linhas, o que torna as policies inertes. Segui com a evidência acima em vez de parar, e registro aqui a decisão.
+
+`clientes_owner_insert` não saiu: a etapa 003 já a endureceu para `((SELECT auth.uid()) = user_id) AND empresa_acessivel(empresa_id)`, uma variante mais estrita de `clientes_tenant_insert`. "As três" da etapa são select, update e delete.
+
+**Baselines atualizados no mesmo PR** (senão o Gate #26 reprova): `expected-policies.json` clientes 11 → 8 e `schema-counts.json` policies 593 → 590. `grep clientes_owner_` fora de `supabase/migrations/` não devolve nada — nenhum código cita os nomes removidos.
+
+**Não executado**: SELECT/UPDATE/DELETE reais como `authenticated` (mesma limitação de `SET LOCAL ROLE` dos blocos 003 e 004), e `supabase/tests/sql/rls_multi_empresa.sql`, que precisa de `psql` com `PROD_DB_URL` — não disponível nesta sessão. O CI roda esse teste no gate de banco.
+
+**Nota da sessão de 2026-12-02 (rebase)**: a branch original (`claude/fix-clientes-aposenta-owner-261201-1520`, PR #661) conflitava com a `main` depois do merge das etapas 003 e 004. O conteúdo foi recuperado por `git cherry-pick` para a branch acima, sem perda: a migration `20261201152000_clientes_aposenta_owner_e_trava_empresa.sql` é byte a byte a mesma, e os dois baselines (`expected-policies.json` clientes 8, `schema-counts.json` policies 590) já estavam na `main` desde `e3b68b5bb`, por isso não aparecem no diff desta PR. **NÃO VERIFICADO nesta sessão**: o estado do banco de produção. Esta sessão não tem MCP para o projeto `bwwbeyolnnzppeuhgkcd` — os três MCPs Supabase disponíveis apontam para `pgxfvjmuubtbowutlide`, `doufsxqlfjyuvxuezpln` e um terceiro banco sem a tabela `clientes` — e a API de gerenciamento recusou o token (`{"message":"Invalid access token"}`). A evidência de DDL aplicado acima é a da sessão que escreveu a PR #661, não uma medição repetida aqui. `.github/workflows/prod-migrate.yml` só roda por `workflow_dispatch`, então o merge deste arquivo não executa nada em produção.
+
+### 028 · `bun.lock` volta ao registry público do npm
+
+As **203** URLs de `europe-west1/4-npm.pkg.dev/lovable-core-prod/sandbox-npm-cache` passaram a `""` (o campo vazio que as outras 824 entradas já usavam). Versão e hash de integridade de cada pacote ficam iguais — o lock da `main`, com as URLs privadas normalizadas, é byte a byte igual ao novo:
+
+```
+identico apos normalizar a URL: True
+git diff --stat -> bun.lock | 406 +++---  (203 insertions, 203 deletions)
+grep -c 'pkg.dev' bun.lock -> 0   (era 203)
+```
+
+Instalação limpa (`rm -rf node_modules`) neste contêiner de rede restrita:
+
+```
+$ bun install --frozen-lockfile
+889 packages installed [3.19s]
+```
+
+Antes da mudança a mesma instalação **não completava**: `error: ProxyConnectFailed (403) downloading tarball …` em dezenas de pacotes, parando em 518 diretórios e **sem `vitest`**. Causa reproduzida direto:
+
+```
+$ curl -o /dev/null -w "%{http_code}" https://registry.npmjs.org/vitest   -> 200
+$ curl -o /dev/null -w "%{http_code}" https://europe-west1-npm.pkg.dev/   -> 000 (CONNECT recusado)
+```
+
+`bun run type-check` sem erro e `bun run test:coverage` com exit 0 (69,45% statements / 62,35% branches / 62,41% functions / 71,28% lines).
+
+**Divergência do plano**: a etapa mandava regenerar com `bun install --registry …` em cópia isolada. Regenerar re-resolveria as faixas do `package.json` e mexeria em versões, o que a própria etapa proíbe ("nenhum bump de versão nesta etapa"). Trocar só o campo da URL preserva versão e integridade e foi o caminho adotado.
+
+### 029 · `bunfig.toml` fixa o registry
+
+Arquivo novo na raiz com `[install] registry = "https://registry.npmjs.org"` e duas linhas no `README.md`. Não existia `bunfig.toml` nem `.npmrc` antes.
+
+```
+$ bun install            # com o arquivo no lugar
+889 packages installed [164.00ms]
+$ grep -c 'pkg.dev' bun.lock
+0
+$ git status --short
+ M README.md
+?? bunfig.toml           <- o bun.lock NAO foi alterado pela instalacao
+```
+
+**Prova de que o `bun` lê o arquivo** (sem ela a etapa seria um arquivo decorativo): registry apontado para um host inexistente, `node_modules` apagado, reinstalação com `--force`:
+
+```
+$ bun install --force
+error: ProxyConnectFailed (403) downloading tarball wrap-ansi@8.1.0
+error: ProxyConnectFailed (403) downloading tarball emoji-regex@8.0.0
+```
+
+O `bun` tentou o host inventado — logo honra o `[install] registry`. Valor restaurado em seguida (`888 packages installed`).
+
+### 031 · `packageManager` e documentação alinhada
+
+`package.json` ganhou `"packageManager": "bun@1.3.11"`, a mesma versão de `.bun-version` que o CI usa; `README.md` e `CONTRIBUTING.md` passaram a instruir `bun`.
+
+```
+$ node -e "console.log(require('./package.json').packageManager)"
+bun@1.3.11
+$ cat .bun-version
+1.3.11
+$ bun install --frozen-lockfile
+Checked 923 installs across 997 packages (no changes)
+$ git status --short bun.lock
+(vazio)
+$ grep -n "npm install|npm run|npm 10" README.md CONTRIBUTING.md docs/agentes/mapa-repo.md
+(nenhuma ocorrencia)
+$ ls package-lock.json
+ls: cannot access 'package-lock.json': No such file or directory
+```
+
+`docs/agentes/mapa-repo.md` não foi tocado: já declarava o bun. A vendorização do `xlsx` ficou como está.
+
 ## Desvios
 
 | Data | Etapa | O que mudou | Motivo | Autorizou |
@@ -370,12 +653,16 @@ Descobertas feitas durante a execução. **Não** alteram o escopo da etapa em c
 | Data | Onde | O que é | Severidade proposta | Virou etapa? |
 | --- | --- | --- | --- | --- |
 | 2026-11-24 | `docs/qa/04-PLANO.md`, etapas 025–035 | A primeira redação deste plano apontava as etapas 025–035 para objetos que **não** são os dos achados do grupo B/C/D — citava `oportunidades_elisao`, Vault e os 404 índices idle (que pertencem ao PR #243, outro assunto). As onze etapas foram reescritas a partir de `03-ACHADOS.md`; nenhum número de etapa e nenhum vínculo achado→etapa mudou | Alta | não — corrigido na revisão da própria PR |
-| 2026-12-01 | `supabase_migrations.schema_migrations` × `supabase/migrations/` | A versão `20261201090000` está registrada como aplicada em produção e **não existe arquivo** correspondente no repositório (`ls supabase/migrations/ | grep 20261201` não retorna nada; o último arquivo é `20261130160000_segregacao_aprovacao_pedidos_compra.sql`). É o inverso do `ACH-INT-02`: registro sem arquivo, em vez de registro sem objeto. Atrapalha quem for escrever as migrations das etapas que calculam o próximo timestamp | Média | não — confirmar com o dono antes que o gate de `.github/workflows/prod-migrate.yml` trate como divergência |
+| 2026-12-01 | `supabase_migrations.schema_migrations` × `supabase/migrations/` | A versão `20261201090000` está registrada como aplicada em produção e **não existe arquivo** correspondente no repositório (`ls supabase/migrations/ | grep 20261201` não retorna nada; o último arquivo é `20261130160000_segregacao_aprovacao_pedidos_compra.sql`). É o inverso do `ACH-INT-02`: registro sem arquivo, em vez de registro sem objeto. Atrapalha quem for escrever as migrations das etapas que calculam o próximo timestamp | Média | **resolvido** em 2026-12-02: o arquivo `supabase/migrations/20261201090000_fk_transacoes_bancarias_conta.sql` veio no merge da [#670](https://github.com/adm01-debug/Promo_Finance_V2/pull/670) (`0cd529d`) e fecha o descasamento |
+| 2026-12-02 | ambiente da sessão de nuvem | **Sem MCP para o projeto `bwwbeyolnnzppeuhgkcd`.** Os servidores Supabase disponíveis apontam para `pgxfvjmuubtbowutlide`, `doufsxqlfjyuvxuezpln` e um terceiro banco sem a tabela `clientes` (218 tabelas em `public`, `empresa_acessivel` ausente); `https://api.supabase.com` devolveu `{"message":"Invalid access token"}`. Isso **bloqueia toda etapa que precise medir ou alterar o banco de produção** — a maior parte deste plano. Etapas de front-end, Edge Function, CI e documentação seguem executáveis | Alta | não — é condição de ambiente, não defeito do sistema |
+| 2026-12-02 | `src/lib/tributario/obrigacoes/preferencias-digest.ts:104-110` (`inteiro`) e `:143` | `dia_semana: null` no banco vira **domingo (0)**, não o default de segunda (1): `Number(null)` é `0`, que é finito e está na faixa `[0,6]`, então passa pela guarda. `undefined` cai no default; `null` não. Quem usa é `planejarEnvios`, chamada em produção por `supabase/functions/enviar-digest-conformidade/index.ts:287` — uma linha com a coluna nula manda o digest semanal no domingo em vez de na segunda. Mesmo padrão em `dia_mes` (`null` → 0 → fora da faixa `[1,28]` → cai no default, por acidente) e `hora_envio` (`null` → 0 → meia-noite). Coberto por teste que **documenta** o comportamento atual, não que o abençoa | Média | não — vira etapa quando o dono decidir se `null` deve significar default |
+| 2026-12-02 | `src/lib/currency.ts:330` (`roundCurrency`) | `Math.round(v * 100) / 100` **desce** nas meias unidades que o IEEE-754 não representa exato: `roundCurrency(1.005)` = `1`, `roundCurrency(1.015)` = `1.01`. Não é arredondamento meio-para-cima como se espera de valor monetário. Impacto hoje é pequeno: o único consumidor fora de teste é `src/lib/tributario/obrigacoes/observabilidade-digest.ts:134`, que arredonda `multaTotal` para exibição num digest — não entra em lançamento contábil. Coberto por teste que documenta o desvio | Baixa | não — anotado para não ser "corrigido" sem decisão |
 
 ## Decisões registradas
 
 | Data | Assunto | Decisão | Quem decidiu |
 | --- | --- | --- | --- |
+| 2026-12-02 | Aval para as etapas marcadas `Precisa de aprovação humana: sim` desta leva (003, 004, 005, 028) | Autorizado por escrito, na abertura da sessão: *"Eu autorizo vc a trabalhar em todos os locais (Supabase, Banco de dados, Github, Vercel, etc)"* e *"Eu autorizo vc a tomar todas as decisões necessárias, depois de fazer uma análise exaustiva e minuciosa sobre"*. As quatro foram mergeadas com esse aval; o escopo autorizado não inclui o que ainda depende de secret ou de DDL não medido (ver "Bloqueios"). | dono do negócio |
 | — | Vocabulário de papéis (etapa 016) | pendente | — |
 
 ## Como este arquivo é atualizado

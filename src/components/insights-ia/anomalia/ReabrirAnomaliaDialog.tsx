@@ -108,7 +108,6 @@ export function ReabrirAnomaliaDialog({
             placeholder="Ex.: Cliente confirmou que o lançamento estava errado e há novo dado contábil."
             rows={4}
             maxLength={1000}
-            autoFocus
             aria-invalid={mostrarErro}
             aria-describedby={mostrarErro ? 'motivo-reabertura-erro' : undefined}
             className={mostrarErro ? 'border-destructive focus-visible:ring-destructive' : ''}
