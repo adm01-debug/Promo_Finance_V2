@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 281,
+ "total": 286,
  "hooks": [
   {
    "arquivo": "src/components/admin/anomalia-preferences/useSaveAnomaliaPreferences.ts",
@@ -50,7 +50,7 @@
    "hooks_exportados": [
     "useConflitoNotifier"
    ],
-   "linhas": 95,
+   "linhas": 93,
    "dominio": "components/admin",
    "tabelas": [
     "profiles"
@@ -92,7 +92,7 @@
    "hooks_exportados": [
     "useReviewQueue"
    ],
-   "linhas": 449,
+   "linhas": 450,
    "dominio": "components/admin",
    "tabelas": [
     "anomalias_detectadas"
@@ -166,7 +166,7 @@
    "hooks_exportados": [
     "useIntegridadeVerifier"
    ],
-   "linhas": 182,
+   "linhas": 183,
    "dominio": "components/compliance",
    "tabelas": [],
    "rpcs": [],
@@ -257,7 +257,7 @@
    "hooks_exportados": [
     "useSpedContabilState"
    ],
-   "linhas": 309,
+   "linhas": 314,
    "dominio": "components/contabilidade",
    "tabelas": [
     "empresas"
@@ -283,7 +283,7 @@
    "hooks_exportados": [
     "useSpedEcfWizardState"
    ],
-   "linhas": 158,
+   "linhas": 205,
    "dominio": "components/contabilidade",
    "tabelas": [],
    "rpcs": [],
@@ -295,14 +295,15 @@
     "usePreValidacaoSped",
     "useRegistrarTransmissaoSped",
     "useSpedEcfValidacao",
-    "useState"
+    "useState",
+    "useUnsavedChangesGuard"
    ],
    "canais_realtime": [],
    "usado_por": 1,
    "usado_por_arquivos": [
     "src/components/contabilidade/SpedEcfWizard.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/components/layout/page-transition.constants.ts",
@@ -388,25 +389,36 @@
   {
    "arquivo": "src/components/navigation/unsaved-guard-context.ts",
    "hooks_exportados": [
+    "useStepBackHandler",
     "useUnsavedChangesGuard"
    ],
-   "linhas": 24,
+   "linhas": 49,
    "dominio": "components/navigation",
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
     "useContext",
-    "useEffect"
+    "useEffect",
+    "useRef"
    ],
    "canais_realtime": [],
-   "usado_por": 3,
+   "usado_por": 12,
    "usado_por_arquivos": [
+    "src/components/admin/sso/SSOWizardDialog.tsx",
+    "src/components/auth/TwoFactorSetup.tsx",
+    "src/components/conciliacao/ImportarExtratoDialog.tsx",
+    "src/components/contabilidade/ImportLancamentosCSVDialog.tsx",
+    "src/components/contabilidade/SpedEcdWizard.tsx",
+    "src/components/contabilidade/SpedEcfWizard.tsx",
+    "src/components/contabilidade/sped-ecf-wizard/useSpedEcfWizardState.ts",
     "src/components/contas-pagar/ContaPagarForm.tsx",
+    "src/components/contas-receber/BaixaAutomaticaDialog.tsx",
     "src/components/contas-receber/ContaReceberForm.tsx",
-    "src/components/navigation/UnsavedGuardProvider.tsx"
+    "src/components/navigation/UnsavedGuardProvider.tsx",
+    "src/components/quick-create/QuickCreateModal.tsx"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 4
   },
   {
    "arquivo": "src/components/quick-create/QuickCreateModal.hooks.tsx",
@@ -532,7 +544,7 @@
    "hooks_exportados": [
     "useQuickDateFilter"
    ],
-   "linhas": 45,
+   "linhas": 46,
    "dominio": "components/ui",
    "tabelas": [],
    "rpcs": [],
@@ -609,7 +621,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 15,
+   "usado_por": 23,
    "usado_por_arquivos": [
     "src/components/cobranca/ReguaCobrancaConfig.tsx",
     "src/components/dashboard/PrevisaoIA.tsx",
@@ -617,17 +629,25 @@
     "src/components/empresa/EmpresaBadge.tsx",
     "src/components/empresa/EmpresaScopeBar.tsx",
     "src/components/layout/sidebar/RecentAndFavorites.tsx",
+    "src/components/navigation/ContextualBreadcrumbs.tsx",
     "src/contexts/EmpresaScopeContext.tsx",
+    "src/hooks/financial/useClientesFornecedores.ts",
     "src/hooks/useAlertas.ts",
+    "src/hooks/useConciliacaoPageState.ts",
     "src/hooks/useConformidadeSnapshots.ts",
     "src/hooks/useEntregasObrigacoes.ts",
     "src/hooks/useExpertActions.ts",
+    "src/hooks/useExpertContext.ts",
+    "src/hooks/useInadimplenciaSegmentada.ts",
     "src/hooks/useNfeRecebidas.ts",
     "src/hooks/useNotasFiscaisLocais.ts",
+    "src/hooks/useRealtimeAlertas.ts",
+    "src/hooks/useScoringClientes.ts",
+    "src/pages/OrcamentoEvento.tsx",
     "src/pages/Orcamentos.tsx",
     "src/pages/tributario/ObrigacoesAcessorias.tsx"
    ],
-   "coberto_por_testes": 3
+   "coberto_por_testes": 6
   },
   {
    "arquivo": "src/hooks/bling/useContatos.ts",
@@ -861,7 +881,7 @@
     "useFornecedores",
     "useFornecedoresPaginated"
    ],
-   "linhas": 165,
+   "linhas": 197,
    "dominio": "hooks/financial",
    "tabelas": [
     "clientes",
@@ -870,6 +890,7 @@
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
+    "useEmpresaScope",
     "useQuery"
    ],
    "canais_realtime": [],
@@ -877,7 +898,7 @@
    "usado_por_arquivos": [
     "src/hooks/useFinancialData.ts"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/financial/useContasPagar.ts",
@@ -888,7 +909,7 @@
     "useDeleteContaPagar",
     "useUpdateContaPagar"
    ],
-   "linhas": 254,
+   "linhas": 263,
    "dominio": "hooks/financial",
    "tabelas": [
     "contas_pagar",
@@ -902,8 +923,9 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_arquivos": [
+    "src/hooks/financial/useContasReceber.ts",
     "src/hooks/useFinancialData.ts",
     "src/pages/Financeiro.tsx"
    ],
@@ -915,7 +937,7 @@
     "useContasReceber",
     "useContasReceberPaginated"
    ],
-   "linhas": 173,
+   "linhas": 178,
    "dominio": "hooks/financial",
    "tabelas": [
     "contas_receber",
@@ -939,7 +961,7 @@
    "hooks_exportados": [
     "useDashboardKPIs"
    ],
-   "linhas": 29,
+   "linhas": 32,
    "dominio": "hooks/financial",
    "tabelas": [
     "boletos",
@@ -955,7 +977,7 @@
    "usado_por_arquivos": [
     "src/hooks/useFinancialData.ts"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/financial/useEmpresasConfig.ts",
@@ -964,7 +986,7 @@
     "useContasBancarias",
     "useEmpresas"
    ],
-   "linhas": 93,
+   "linhas": 105,
    "dominio": "hooks/financial",
    "tabelas": [
     "centros_custo",
@@ -977,11 +999,12 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_arquivos": [
-    "src/hooks/useFinancialData.ts"
+    "src/hooks/useFinancialData.ts",
+    "src/hooks/useOptimizedQueries.ts"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/financial/useTotaisFinanceiros.ts",
@@ -989,7 +1012,7 @@
     "useTotaisContasPagar",
     "useTotaisContasReceber"
    ],
-   "linhas": 76,
+   "linhas": 77,
    "dominio": "hooks/financial",
    "tabelas": [],
    "rpcs": [
@@ -1041,7 +1064,7 @@
    "hooks_exportados": [
     "useIsMobile"
    ],
-   "linhas": 19,
+   "linhas": 29,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -1057,7 +1080,7 @@
     "src/components/layout/ResponsiveSidebar.tsx",
     "src/components/ui/sidebar.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/use-toast.ts",
@@ -1071,7 +1094,7 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 22,
+   "usado_por": 19,
    "usado_por_arquivos": [
     "src/components/clientes/ClienteForm.tsx",
     "src/components/configuracoes/RegrasRoteamentoTab.tsx",
@@ -1083,10 +1106,7 @@
     "src/components/fornecedores/FornecedorForm.tsx",
     "src/components/relatorios/RelatoriosAgendados.tsx",
     "src/components/relatorios/VisualizarRelatorioDialog.tsx",
-    "src/hooks/useAprovacoes.ts",
     "src/hooks/useBitrix24.ts",
-    "src/hooks/useBoletos.ts",
-    "src/hooks/useBulkActions.ts",
     "src/hooks/useFechamentoTributario.ts",
     "src/hooks/useReformaTributaria.ts",
     "src/hooks/useRelatoriosAgendados.ts",
@@ -1145,7 +1165,7 @@
    "hooks_exportados": [
     "useAcordosParcelamento"
    ],
-   "linhas": 471,
+   "linhas": 472,
    "dominio": "hooks",
    "tabelas": [
     "acordos_parcelamento",
@@ -1194,7 +1214,7 @@
     "useMarcarAlertaComoLido",
     "useMarcarTodosAlertasComoLidos"
    ],
-   "linhas": 204,
+   "linhas": 217,
    "dominio": "hooks",
    "tabelas": [
     "alertas",
@@ -1248,7 +1268,7 @@
    "hooks_exportados": [
     "useAlertasTributarios"
    ],
-   "linhas": 367,
+   "linhas": 377,
    "dominio": "hooks",
    "tabelas": [
     "alertas_tributarios",
@@ -1352,7 +1372,7 @@
    "hooks_exportados": [
     "useAnomaliaDetalhe"
    ],
-   "linhas": 141,
+   "linhas": 151,
    "dominio": "hooks",
    "tabelas": [
     "anomalias_detectadas",
@@ -1412,7 +1432,7 @@
    "hooks_exportados": [
     "useAnomaliaPreferences"
    ],
-   "linhas": 218,
+   "linhas": 219,
    "dominio": "hooks",
    "tabelas": [
     "user_anomalia_preferences"
@@ -1592,7 +1612,7 @@
     "useUpdateFluxoNivel",
     "useVerificarAprovacaoNecessaria"
    ],
-   "linhas": 579,
+   "linhas": 559,
    "dominio": "hooks",
    "tabelas": [
     "aprovacao_comentarios",
@@ -1607,8 +1627,7 @@
    "hooks_internos": [
     "useMutation",
     "useQuery",
-    "useQueryClient",
-    "useToast"
+    "useQueryClient"
    ],
    "canais_realtime": [],
    "usado_por": 7,
@@ -1621,7 +1640,7 @@
     "src/components/pix-hub/AprovacaoRapidaMobile.tsx",
     "src/hooks/useContasPagarLogic.ts"
    ],
-   "coberto_por_testes": 3
+   "coberto_por_testes": 4
   },
   {
    "arquivo": "src/hooks/useAprovacoesPendentesCount.ts",
@@ -1656,7 +1675,7 @@
    "hooks_exportados": [
     "useApuracoesTributarias"
    ],
-   "linhas": 400,
+   "linhas": 401,
    "dominio": "hooks",
    "tabelas": [
     "apuracoes_tributarias",
@@ -1708,7 +1727,7 @@
    "hooks_exportados": [
     "useAsaas"
    ],
-   "linhas": 406,
+   "linhas": 407,
    "dominio": "hooks",
    "tabelas": [
     "asaas_config",
@@ -1776,7 +1795,7 @@
    "hooks_exportados": [
     "useLogAudit"
    ],
-   "linhas": 36,
+   "linhas": 52,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [
@@ -1784,7 +1803,8 @@
    ],
    "edges": [],
    "hooks_internos": [
-    "useMutation"
+    "useMutation",
+    "useQueryClient"
    ],
    "canais_realtime": [],
    "usado_por": 6,
@@ -1796,7 +1816,7 @@
     "src/hooks/useAnomaliasDetectadas.ts",
     "src/hooks/useSincronizarAnomaliaBitrix.ts"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useAuditoriaCFC.ts",
@@ -1829,7 +1849,7 @@
    "hooks_exportados": [
     "useAuditoriaCompliance"
    ],
-   "linhas": 257,
+   "linhas": 258,
    "dominio": "hooks",
    "tabelas": [
     "apuracoes_tributarias",
@@ -1855,7 +1875,7 @@
    "hooks_exportados": [
     "useAuditoriaIA"
    ],
-   "linhas": 166,
+   "linhas": 169,
    "dominio": "hooks",
    "tabelas": [
     "contas_bancarias",
@@ -1875,7 +1895,7 @@
    "usado_por_arquivos": [
     "src/pages/admin/AuditoriaIA.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useAuditoriaLancamentos.ts",
@@ -1904,7 +1924,7 @@
    "hooks_exportados": [
     "useAuth"
    ],
-   "linhas": 49,
+   "linhas": 55,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -1913,7 +1933,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 117,
+   "usado_por": 121,
    "usado_por_arquivos": [
     "src/components/admin/AnomaliaToastHistorico.tsx",
     "src/components/admin/CronJobsStatus.tsx",
@@ -1929,6 +1949,8 @@
     "src/components/clientes/ClienteForm.tsx",
     "src/components/cobranca/FilaCobrancasPanel.tsx",
     "src/components/cobranca/NegativacoesProtestosPanel.tsx",
+    "src/components/command-palette/CommandPalette.tsx",
+    "src/components/command-palette/commandPaletteNavigation.ts",
     "src/components/compliance/EvidenciasTab.tsx",
     "src/components/compras/PedidoCompraDetailDialog.tsx",
     "src/components/conciliacao/ExtratoPreviewStep.tsx",
@@ -1942,18 +1964,16 @@
     "src/components/contabilidade/RazaoDiarioTab.tsx",
     "src/components/contabilidade/elisao/NovaSimulacaoElisaoDialog.tsx",
     "src/components/contas-receber/ContaReceberForm.tsx",
-    "src/components/contas-receber/WebhookDlqPanel.tsx",
-    "src/components/contratos/GestaoContratos.tsx",
-    "src/components/dashboard-receber/ReceberKpis.tsx"
+    "src/components/contas-receber/WebhookDlqPanel.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 5
   },
   {
    "arquivo": "src/hooks/useAuthValidation.ts",
    "hooks_exportados": [
     "useAuthValidation"
    ],
-   "linhas": 163,
+   "linhas": 131,
    "dominio": "hooks",
    "tabelas": [
     "blocked_ips",
@@ -1965,7 +1985,6 @@
    ],
    "hooks_internos": [
     "useCallback",
-    "useEffect",
     "useState"
    ],
    "canais_realtime": [],
@@ -1973,7 +1992,7 @@
    "usado_por_arquivos": [
     "src/pages/Auth.hooks.ts"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useBalancete.ts",
@@ -2107,7 +2126,7 @@
    "hooks_exportados": [
     "useBlingNFe"
    ],
-   "linhas": 427,
+   "linhas": 428,
    "dominio": "hooks",
    "tabelas": [
     "notas_fiscais"
@@ -2155,7 +2174,7 @@
    "hooks_exportados": [
     "useBoletos"
    ],
-   "linhas": 401,
+   "linhas": 377,
    "dominio": "hooks",
    "tabelas": [
     "asaas_customers",
@@ -2173,8 +2192,7 @@
     "useMutation",
     "useQuery",
     "useQueryClient",
-    "useState",
-    "useToast"
+    "useState"
    ],
    "canais_realtime": [],
    "usado_por": 3,
@@ -2242,7 +2260,7 @@
    "hooks_exportados": [
     "useBulkActions"
    ],
-   "linhas": 318,
+   "linhas": 309,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -2266,7 +2284,7 @@
    "hooks_exportados": [
     "useCalculadoraDadosReais"
    ],
-   "linhas": 92,
+   "linhas": 96,
    "dominio": "hooks",
    "tabelas": [
     "contas_receber",
@@ -2283,7 +2301,7 @@
    "usado_por_arquivos": [
     "src/pages/tributario/CalculadoraTributaria.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useCancelamentoNFe.ts",
@@ -2425,7 +2443,7 @@
     "src/pages/Categorias.tsx",
     "src/pages/Orcamentos.tsx"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/hooks/useCategorizacaoIA.ts",
@@ -2460,7 +2478,7 @@
     "useExcluirCentroCusto",
     "useReativarCentroCusto"
    ],
-   "linhas": 149,
+   "linhas": 154,
    "dominio": "hooks",
    "tabelas": [
     "centros_custo"
@@ -2484,7 +2502,7 @@
     "src/pages/CentroCustosArvore.tsx",
     "src/pages/centro-custos/CentroCustoCards.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useCertificadosDigitais.ts",
@@ -2569,7 +2587,7 @@
     "useTopDevedores",
     "useUpdateEtapaCobranca"
    ],
-   "linhas": 368,
+   "linhas": 370,
    "dominio": "hooks",
    "tabelas": [
     "contas_receber",
@@ -2639,7 +2657,7 @@
    "hooks_exportados": [
     "useComplianceKpis"
    ],
-   "linhas": 46,
+   "linhas": 50,
    "dominio": "hooks",
    "tabelas": [
     "audit_logs",
@@ -2656,7 +2674,7 @@
    "usado_por_arquivos": [
     "src/components/compliance/ComplianceKpis.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useConciliacao.ts",
@@ -2665,7 +2683,7 @@
     "useHistoricoCobranca",
     "useTransacoesBancarias"
    ],
-   "linhas": 316,
+   "linhas": 315,
    "dominio": "hooks",
    "tabelas": [
     "extrato_bancario",
@@ -2693,7 +2711,7 @@
    "hooks_exportados": [
     "useConciliacaoAudit"
    ],
-   "linhas": 60,
+   "linhas": 66,
    "dominio": "hooks",
    "tabelas": [
     "alertas",
@@ -2703,7 +2721,8 @@
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
-    "useMutation"
+    "useMutation",
+    "useQueryClient"
    ],
    "canais_realtime": [],
    "usado_por": 1,
@@ -2769,7 +2788,7 @@
    "hooks_exportados": [
     "useConciliacaoPage"
    ],
-   "linhas": 467,
+   "linhas": 469,
    "dominio": "hooks",
    "tabelas": [
     "alertas",
@@ -2782,9 +2801,7 @@
     "useConciliacao",
     "useConciliacaoIgnorarActions",
     "useContaBancariaSelecionada",
-    "useContasBancarias",
-    "useContasPagar",
-    "useContasReceber",
+    "useDadosConciliacaoDaEmpresa",
     "useDebounce",
     "useEffect",
     "useFiltrosConciliacaoPersistidos",
@@ -2805,19 +2822,26 @@
    "arquivo": "src/hooks/useConciliacaoPageState.ts",
    "hooks_exportados": [
     "useContaBancariaSelecionada",
+    "useDadosConciliacaoDaEmpresa",
     "useFiltrosConciliacaoPersistidos",
     "useTransacoesBancariasSelecionadas"
    ],
-   "linhas": 119,
+   "linhas": 249,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
     "useCallback",
+    "useContasBancarias",
+    "useContasPagar",
+    "useContasReceber",
     "useEffect",
+    "useEmpresaScope",
+    "useLayoutEffect",
     "useQueryClient",
     "useRef",
+    "useSearchParams",
     "useState"
    ],
    "canais_realtime": [],
@@ -2825,14 +2849,14 @@
    "usado_por_arquivos": [
     "src/hooks/useConciliacaoPage.ts"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useConciliacaoRetroativa.ts",
    "hooks_exportados": [
     "useConciliacaoRetroativa"
    ],
-   "linhas": 71,
+   "linhas": 72,
    "dominio": "hooks",
    "tabelas": [
     "logs_conciliacao_retroativa"
@@ -2903,11 +2927,42 @@
    "coberto_por_testes": 0
   },
   {
+   "arquivo": "src/hooks/useConfirm.tsx",
+   "hooks_exportados": [
+    "useConfirm"
+   ],
+   "linhas": 67,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 11,
+   "usado_por_arquivos": [
+    "src/components/admin/GerenciadorPermissoes.tsx",
+    "src/components/auth/WebAuthnManager.tsx",
+    "src/components/categorias/CategoriaTable.tsx",
+    "src/components/conciliacao/RegrasConciliacaoPanel.tsx",
+    "src/components/configuracoes/SecuritySettings.tsx",
+    "src/components/financeiro/AnexoList.tsx",
+    "src/components/nfe/AutoContingenciaConfig.tsx",
+    "src/components/pix-hub/PixTemplates.tsx",
+    "src/components/security/GeoRestrictionPanel.tsx",
+    "src/pages/AdminTelemetria.tsx",
+    "src/pages/Expert.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
    "arquivo": "src/hooks/useConformidadeFiscal.ts",
    "hooks_exportados": [
     "useConformidadeFiscal"
    ],
-   "linhas": 96,
+   "linhas": 97,
    "dominio": "hooks",
    "tabelas": [
     "verificacoes_conformidade"
@@ -2984,7 +3039,7 @@
   {
    "arquivo": "src/hooks/useContasPagarLogic.calculos.ts",
    "hooks_exportados": [],
-   "linhas": 331,
+   "linhas": 340,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -2995,14 +3050,14 @@
    "usado_por_arquivos": [
     "src/hooks/useContasPagarLogic.ts"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 5
   },
   {
    "arquivo": "src/hooks/useContasPagarLogic.ts",
    "hooks_exportados": [
     "useContasPagarLogic"
    ],
-   "linhas": 497,
+   "linhas": 516,
    "dominio": "hooks",
    "tabelas": [
     "profiles",
@@ -3032,14 +3087,15 @@
     "useRef",
     "useState",
     "useTableOptimization",
-    "useUpdateContaPagar"
+    "useUpdateContaPagar",
+    "useUrlPage"
    ],
    "canais_realtime": [],
    "usado_por": 1,
    "usado_por_arquivos": [
     "src/pages/ContasPagar.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useContasPagarLogic.types.ts",
@@ -3056,7 +3112,7 @@
     "src/hooks/useContasPagarLogic.calculos.ts",
     "src/hooks/useContasPagarLogic.ts"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/hooks/useContasReceberLogic.calculos.ts",
@@ -3079,7 +3135,7 @@
    "hooks_exportados": [
     "useContasReceberLogic"
    ],
-   "linhas": 381,
+   "linhas": 424,
    "dominio": "hooks",
    "tabelas": [
     "contas_receber"
@@ -3100,9 +3156,11 @@
     "useMemo",
     "useQueryClient",
     "useQuickDateFilter",
+    "useRef",
     "useSorting",
     "useState",
-    "useTableOptimization"
+    "useTableOptimization",
+    "useUrlPage"
    ],
    "canais_realtime": [],
    "usado_por": 3,
@@ -3111,7 +3169,7 @@
     "src/pages/ContasReceberConteudo.types.ts",
     "src/pages/ContasReceberConteudoConteudo.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useContratos.ts",
@@ -3319,7 +3377,7 @@
     "useTypingDetection",
     "useWindowSize"
    ],
-   "linhas": 279,
+   "linhas": 280,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -3337,7 +3395,7 @@
     "src/components/ui/search-input.tsx",
     "src/hooks/useOptimizedQueries.ts"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useDecidirRegimeServer.ts",
@@ -3399,7 +3457,7 @@
    "hooks_exportados": [
     "useDeviceDetection"
    ],
-   "linhas": 220,
+   "linhas": 221,
    "dominio": "hooks",
    "tabelas": [
     "dispositivos_conhecidos",
@@ -3524,7 +3582,7 @@
     "useExcluirEmpresa",
     "useReativarEmpresa"
    ],
-   "linhas": 110,
+   "linhas": 111,
    "dominio": "hooks",
    "tabelas": [
     "empresas"
@@ -3599,7 +3657,7 @@
    "hooks_exportados": [
     "useEvidenciasPacotes"
    ],
-   "linhas": 75,
+   "linhas": 76,
    "dominio": "hooks",
    "tabelas": [
     "evidencias_pacotes"
@@ -3651,7 +3709,7 @@
    "hooks_exportados": [
     "useExpertContext"
    ],
-   "linhas": 272,
+   "linhas": 302,
    "dominio": "hooks",
    "tabelas": [
     "contas_bancarias",
@@ -3664,6 +3722,7 @@
     "external-data"
    ],
    "hooks_internos": [
+    "useEmpresaScope",
     "useQuery"
    ],
    "canais_realtime": [],
@@ -3671,7 +3730,7 @@
    "usado_por_arquivos": [
     "src/pages/Expert.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/hooks/useExpertConversations.ts",
@@ -3684,7 +3743,7 @@
     "useUpdateConversation",
     "useUpdateMessageActions"
    ],
-   "linhas": 216,
+   "linhas": 217,
    "dominio": "hooks",
    "tabelas": [
     "expert_conversations",
@@ -3710,7 +3769,7 @@
    "hooks_exportados": [
     "useExportarSped"
    ],
-   "linhas": 30,
+   "linhas": 31,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -3792,7 +3851,7 @@
    "hooks_exportados": [
     "useFilterPresets"
    ],
-   "linhas": 102,
+   "linhas": 103,
    "dominio": "hooks",
    "tabelas": [
     "user_filter_presets"
@@ -3909,7 +3968,7 @@
     "usePlanoContas",
     "useTransferencias"
    ],
-   "linhas": 285,
+   "linhas": 286,
    "dominio": "hooks",
    "tabelas": [
     "formas_pagamento",
@@ -3965,7 +4024,7 @@
    "hooks_exportados": [
     "useFluxoCaixaPage"
    ],
-   "linhas": 166,
+   "linhas": 178,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -3977,14 +4036,14 @@
     "useFluxoCaixaProjetado",
     "useMemo",
     "useQuickDateFilter",
-    "useState"
+    "useUrlTab"
    ],
    "canais_realtime": [],
    "usado_por": 1,
    "usado_por_arquivos": [
     "src/pages/FluxoCaixa.tsx"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/hooks/useFrontendErrorLogs.ts",
@@ -4293,7 +4352,7 @@
     "usePrevisoesInadimplencia",
     "useRamosAtividade"
    ],
-   "linhas": 316,
+   "linhas": 337,
    "dominio": "hooks",
    "tabelas": [
     "alertas_preditivos",
@@ -4304,6 +4363,7 @@
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
+    "useEmpresaScope",
     "useQuery"
    ],
    "canais_realtime": [],
@@ -4312,7 +4372,7 @@
     "src/components/analytics/InadimplenciaSegmentada.tsx",
     "src/components/analytics/PredicaoTab.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useIncentivosFiscais.ts",
@@ -4344,7 +4404,7 @@
     "useIndicesContabeis",
     "useSerieIndices"
    ],
-   "linhas": 182,
+   "linhas": 183,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [
@@ -4358,14 +4418,14 @@
     "src/components/contabilidade/IndicesTab.tsx",
     "src/components/contabilidade/indices/IndicesSerieChart.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useInsightsIA.ts",
    "hooks_exportados": [
     "useInsightsIAKpis"
    ],
-   "linhas": 56,
+   "linhas": 59,
    "dominio": "hooks",
    "tabelas": [
     "anomalias_detectadas",
@@ -4382,7 +4442,7 @@
    "usado_por_arquivos": [
     "src/components/insights-ia/InsightsIAKpis.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useInstallPrompt.ts",
@@ -4500,9 +4560,10 @@
     "useSmartBack"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_arquivos": [
-    "src/components/layout/MainLayout.tsx"
+    "src/components/layout/MainLayout.tsx",
+    "src/pages/NotFound.tsx"
    ],
    "coberto_por_testes": 1
   },
@@ -4641,11 +4702,31 @@
    "coberto_por_testes": 0
   },
   {
+   "arquivo": "src/hooks/useMainHeadingLabel.ts",
+   "hooks_exportados": [
+    "useMainHeadingLabel"
+   ],
+   "linhas": 42,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useEffect"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/layout/MainLayout.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
    "arquivo": "src/hooks/useManagedFilters.ts",
    "hooks_exportados": [
     "useManagedFilters"
    ],
-   "linhas": 353,
+   "linhas": 354,
    "dominio": "hooks",
    "tabelas": [
     "user_active_filters"
@@ -4739,7 +4820,7 @@
    "hooks_exportados": [
     "useMetricasAprendizadoIA"
    ],
-   "linhas": 142,
+   "linhas": 147,
    "dominio": "hooks",
    "tabelas": [
     "anomalias_detectadas",
@@ -4757,7 +4838,7 @@
    "usado_por_arquivos": [
     "src/components/insights-ia/AprendizadoMetricasTab.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useMFA.ts",
@@ -4836,7 +4917,7 @@
    "hooks_exportados": [
     "useNfeRecebidas"
    ],
-   "linhas": 84,
+   "linhas": 85,
    "dominio": "hooks",
    "tabelas": [
     "nfe_recebidas"
@@ -4854,7 +4935,7 @@
     "src/pages/tributario/NfeRecebidas.helpers.ts",
     "src/pages/tributario/NfeRecebidas.tsx"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/hooks/useNfeVinculo.ts",
@@ -4939,7 +5020,7 @@
    "hooks_exportados": [
     "useOnboardingProgress"
    ],
-   "linhas": 125,
+   "linhas": 127,
    "dominio": "hooks",
    "tabelas": [
     "user_onboarding_progress"
@@ -4965,7 +5046,7 @@
    "hooks_exportados": [
     "useOpenFinance"
    ],
-   "linhas": 267,
+   "linhas": 268,
    "dominio": "hooks",
    "tabelas": [
     "open_finance_consents"
@@ -5020,7 +5101,7 @@
    "hooks_exportados": [
     "useOportunidadesElisao"
    ],
-   "linhas": 343,
+   "linhas": 345,
    "dominio": "hooks",
    "tabelas": [
     "elisao_alertas",
@@ -5061,7 +5142,7 @@
     "useInvalidateRelatedQueries",
     "usePrefetchCriticalData"
    ],
-   "linhas": 273,
+   "linhas": 233,
    "dominio": "hooks",
    "tabelas": [
     "centros_custo",
@@ -5086,7 +5167,7 @@
     "src/pages/Clientes.tsx",
     "src/pages/Fornecedores.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useOrganizacoes.ts",
@@ -5102,7 +5183,7 @@
     "useOrganizacoes",
     "useRevogarConvite"
    ],
-   "linhas": 341,
+   "linhas": 349,
    "dominio": "hooks",
    "tabelas": [
     "convites",
@@ -5128,7 +5209,7 @@
     "src/pages/organizacoes/Organizacoes.parts.tsx",
     "src/pages/organizacoes/Organizacoes.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useOverlayRejeicoesAuditoria.ts",
@@ -5137,7 +5218,7 @@
     "useRegistrarRejeicoesOverlay",
     "useResolverRejeicaoOverlay"
    ],
-   "linhas": 107,
+   "linhas": 110,
    "dominio": "hooks",
    "tabelas": [
     "overlay_rejeicoes_auditoria"
@@ -5155,7 +5236,7 @@
    "usado_por_arquivos": [
     "src/pages/tributario/AuditoriaOverlay.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/usePagamentosRecorrentes.ts",
@@ -5192,7 +5273,7 @@
     "useEnviarBitrix24Tributario",
     "useGerarPdfTributario"
    ],
-   "linhas": 84,
+   "linhas": 85,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -5239,7 +5320,7 @@
    "hooks_exportados": [
     "usePermissions"
    ],
-   "linhas": 125,
+   "linhas": 126,
    "dominio": "hooks",
    "tabelas": [
     "permissions",
@@ -5268,7 +5349,7 @@
     "useIncrementTemplateUso",
     "usePixTemplates"
    ],
-   "linhas": 123,
+   "linhas": 124,
    "dominio": "hooks",
    "tabelas": [
     "pix_templates"
@@ -5317,7 +5398,7 @@
     "usePlanoContas",
     "useUpsertPlanoConta"
    ],
-   "linhas": 100,
+   "linhas": 102,
    "dominio": "hooks",
    "tabelas": [
     "plano_contas"
@@ -5344,7 +5425,7 @@
     "src/lib/cfc-validator.ts",
     "src/lib/lancamentos-csv-importer.ts"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/hooks/usePortalCliente.ts",
@@ -5521,7 +5602,7 @@
     "useProcessarNFMutation",
     "useProcessarNFOCR"
    ],
-   "linhas": 77,
+   "linhas": 80,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -5530,7 +5611,8 @@
    ],
    "hooks_internos": [
     "useMutation",
-    "useQuery"
+    "useQuery",
+    "useQueryClient"
    ],
    "canais_realtime": [],
    "usado_por": 2,
@@ -5670,6 +5752,29 @@
    "coberto_por_testes": 1
   },
   {
+   "arquivo": "src/hooks/useRascunhoFormulario.ts",
+   "hooks_exportados": [
+    "useRascunhoFormulario"
+   ],
+   "linhas": 91,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useEffect",
+    "useRef"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/contas-pagar/ContaPagarForm.tsx",
+    "src/components/contas-receber/ContaReceberForm.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
    "arquivo": "src/hooks/useRateLimitLogs.ts",
    "hooks_exportados": [
     "useRateLimitLogs"
@@ -5700,13 +5805,14 @@
    "hooks_exportados": [
     "useRealtimeAlertas"
    ],
-   "linhas": 51,
+   "linhas": 64,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
     "useEffect",
+    "useEmpresaScope",
     "useQueryClient"
    ],
    "canais_realtime": [
@@ -5716,14 +5822,14 @@
    "usado_por_arquivos": [
     "src/components/layout/sidebar/SidebarNavGroups.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useRealtimeAnomalias.ts",
    "hooks_exportados": [
     "useRealtimeAnomalias"
    ],
-   "linhas": 202,
+   "linhas": 204,
    "dominio": "hooks",
    "tabelas": [
     "anomalia_toast_eventos",
@@ -5998,7 +6104,7 @@
     "useRelatorioKPIs",
     "useResumosSemanais"
    ],
-   "linhas": 423,
+   "linhas": 434,
    "dominio": "hooks",
    "tabelas": [
     "contas_pagar",
@@ -6016,7 +6122,7 @@
     "src/components/relatorios/RelatoriosResumosSemanais.tsx",
     "src/pages/Relatorios.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useRelatoriosTributariosAgendados.ts",
@@ -6073,7 +6179,7 @@
    "hooks_exportados": [
     "useRetencoesFonte"
    ],
-   "linhas": 330,
+   "linhas": 331,
    "dominio": "hooks",
    "tabelas": [
     "darfs",
@@ -6259,7 +6365,7 @@
    "hooks_exportados": [
     "useScoringClientes"
    ],
-   "linhas": 400,
+   "linhas": 414,
    "dominio": "hooks",
    "tabelas": [
     "clientes",
@@ -6269,6 +6375,7 @@
    "edges": [],
    "hooks_internos": [
     "useAuth",
+    "useEmpresaScope",
     "useMutation",
     "useQuery",
     "useQueryClient"
@@ -6278,7 +6385,7 @@
    "usado_por_arquivos": [
     "src/components/clientes/ScoringClientesPanel.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useSecurityAlerts.ts",
@@ -6365,13 +6472,15 @@
    "hooks_exportados": [
     "useSessions"
    ],
-   "linhas": 198,
+   "linhas": 204,
    "dominio": "hooks",
    "tabelas": [
     "user_sessions"
    ],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "validate-ip-geo"
+   ],
    "hooks_internos": [
     "useAuth",
     "useCallback",
@@ -6383,7 +6492,7 @@
    "usado_por_arquivos": [
     "src/components/auth/MFASettings.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useSimulacaoRegimes.ts",
@@ -6485,13 +6594,11 @@
     "useSyncExternalStore"
    ],
    "canais_realtime": [],
-   "usado_por": 5,
+   "usado_por": 3,
    "usado_por_arquivos": [
-    "src/components/auth/ProtectedRoute.tsx",
     "src/components/navigation/BackButton.tsx",
     "src/hooks/useKeyboardNavigation.ts",
-    "src/hooks/useSwipeBack.ts",
-    "src/pages/NotFound.tsx"
+    "src/hooks/useSwipeBack.ts"
    ],
    "coberto_por_testes": 0
   },
@@ -6552,7 +6659,7 @@
     "useSpedEcdValidacao",
     "useSpedEcfValidacao"
    ],
-   "linhas": 277,
+   "linhas": 279,
    "dominio": "hooks",
    "tabelas": [
     "empresas",
@@ -6594,7 +6701,7 @@
    "hooks_exportados": [
     "useSpedEcfHistorico"
    ],
-   "linhas": 62,
+   "linhas": 63,
    "dominio": "hooks",
    "tabelas": [
     "empresas",
@@ -6613,7 +6720,7 @@
     "src/components/contabilidade/sped-ecf-historico/HistoricoRow.tsx",
     "src/components/contabilidade/sped-ecf-historico/ValidacoesDialog.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useSplitPayment.ts",
@@ -6653,7 +6760,7 @@
     "useTestSSOLogin",
     "useToggleSSOProvider"
    ],
-   "linhas": 230,
+   "linhas": 231,
    "dominio": "hooks",
    "tabelas": [
     "sso_login_attempts",
@@ -6813,7 +6920,7 @@
     "useSSOSandboxRuns",
     "useSaveSSOSandboxRun"
    ],
-   "linhas": 114,
+   "linhas": 116,
    "dominio": "hooks",
    "tabelas": [
     "sso_sandbox_runs"
@@ -6910,7 +7017,7 @@
    "hooks_exportados": [
     "useTrilhaAuditoria"
    ],
-   "linhas": 141,
+   "linhas": 154,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -6923,7 +7030,31 @@
    "usado_por_arquivos": [
     "src/components/compliance/TrilhaTable.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useUrlPage.ts",
+   "hooks_exportados": [
+    "useUrlPage"
+   ],
+   "linhas": 59,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useLayoutEffect",
+    "useRef",
+    "useSearchParams"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/hooks/useContasPagarLogic.ts",
+    "src/hooks/useContasReceberLogic.ts"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useUrlTab.ts",
@@ -6941,11 +7072,14 @@
     "useSearchParams"
    ],
    "canais_realtime": [],
-   "usado_por": 4,
+   "usado_por": 7,
    "usado_por_arquivos": [
+    "src/hooks/useFluxoCaixaPage.ts",
     "src/pages/Asaas.tsx",
+    "src/pages/BIFuturista.tsx",
     "src/pages/Configuracoes.tsx",
     "src/pages/Integracoes.tsx",
+    "src/pages/Relatorios.tsx",
     "src/pages/Seguranca.tsx"
    ],
    "coberto_por_testes": 1
@@ -6981,7 +7115,7 @@
     "useDefinirEmpresaPadrao",
     "useUserEmpresas"
    ],
-   "linhas": 215,
+   "linhas": 223,
    "dominio": "hooks",
    "tabelas": [
     "empresas",
@@ -6998,13 +7132,16 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 13,
+   "usado_por": 16,
    "usado_por_arquivos": [
+    "src/components/aprovacoes/AprovacoesPendentes.tsx",
     "src/components/auth/EmpresaGuard.tsx",
     "src/components/auth/EmpresaSelectionGate.tsx",
+    "src/components/conciliacao/ImportarExtratoDialog.tsx",
     "src/components/dashboard-receber/ReceberKpis.tsx",
     "src/components/layout/EmpresaSwitcher.tsx",
     "src/components/layout/Header.tsx",
+    "src/components/providers/NavigationTracker.tsx",
     "src/components/tributario/CertificadosDigitaisTab.tsx",
     "src/contexts/EmpresaScopeContext.tsx",
     "src/contexts/useEmpresaScope.ts",
@@ -7014,7 +7151,7 @@
     "src/hooks/useNotasFiscaisLocais.ts",
     "src/pages/tributario/ComparativoConformidade.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 4
   },
   {
    "arquivo": "src/hooks/useVendedores.ts",
@@ -7106,6 +7243,29 @@
    "coberto_por_testes": 0
   },
   {
+   "arquivo": "src/hooks/useVirtualListScrollRestoration.ts",
+   "hooks_exportados": [
+    "useVirtualListScrollRestoration"
+   ],
+   "linhas": 52,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useEffect",
+    "useLocation",
+    "useNavigationType"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/pages/Movimentacoes.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
    "arquivo": "src/hooks/useVirtualRows.ts",
    "hooks_exportados": [
     "useVirtualRows"
@@ -7119,12 +7279,15 @@
     "useVirtualizer"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 5,
    "usado_por_arquivos": [
     "src/components/audit/AuditLogTable.tsx",
+    "src/components/contabilidade/razao-diario/DiarioTable.tsx",
+    "src/pages/ConciliacaoPendentesConteudo.tsx",
+    "src/pages/ContasPagar/components/List.tsx",
     "src/pages/admin-telemetria/TelemetriaTable.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useWebAuthn.ts",
@@ -7157,7 +7320,7 @@
    "hooks_exportados": [
     "useWebPushSubscription"
    ],
-   "linhas": 151,
+   "linhas": 150,
    "dominio": "hooks",
    "tabelas": [
     "push_subscriptions"
@@ -7301,19 +7464,22 @@
    "hooks_exportados": [
     "usePersistedState"
    ],
-   "linhas": 36,
+   "linhas": 52,
    "dominio": "lib",
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
     "useCallback",
-    "useEffect"
+    "useEffect",
+    "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 4,
    "usado_por_arquivos": [
     "src/components/compliance/AuditFiltersBar.tsx",
+    "src/components/layout/MainLayout.tsx",
+    "src/hooks/useRascunhoFormulario.ts",
     "src/pages/admin/ComplianceAuditoria.tsx"
    ],
    "coberto_por_testes": 0
@@ -7444,7 +7610,7 @@
    "hooks_exportados": [
     "useBloqueiosData"
    ],
-   "linhas": 59,
+   "linhas": 62,
    "dominio": "pages/bloqueios-duplicidade",
    "tabelas": [
     "bloqueios_duplicidade",
@@ -7460,7 +7626,7 @@
    "usado_por_arquivos": [
     "src/pages/BloqueiosDuplicidade.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/pages/configuracoes/filtros-salvos/useFiltrosSalvosDiagnostics.ts",

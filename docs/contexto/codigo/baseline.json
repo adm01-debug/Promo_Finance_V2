@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b1f0b6ed8eb0ac9d8b4d00122f1cb0f91df2fd28",
+  "commit": "0cd529d9ea05c0e0ef505f849fbd17dfd5b06b1d",
   "branch": "main",
-  "data_commit": "2026-12-02T08:43:53-03:00",
+  "data_commit": "2026-12-02T09:15:37-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "0cd529d",
+    "data": "2026-12-02",
+    "assunto": "feat: lote P1 de front-end com a cobertura recuperada (resgate da #653) (#670)"
+   },
    {
     "sha": "b1f0b6e",
     "data": "2026-12-02",
@@ -126,18 +131,21 @@
     "sha": "8315329",
     "data": "2026-12-01",
     "assunto": "fix: E-168 anti-replay assina timestamp+nonce, cobre token e falha fechado"
-   },
-   {
-    "sha": "dfb376d",
-    "data": "2026-12-01",
-    "assunto": "fix: E-169 schemas de webhook toleram chaves extras e as registram"
    }
   ],
-  "arquivos_mudados_7d": 755,
+  "arquivos_mudados_7d": 1326,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
-    "mudancas": 243
+    "mudancas": 261
+   },
+   {
+    "pasta": "src/components/contabilidade",
+    "mudancas": 185
+   },
+   {
+    "pasta": "src/components/ui",
+    "mudancas": 163
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -145,55 +153,47 @@
    },
    {
     "pasta": "src/pages/tributario",
-    "mudancas": 132
-   },
-   {
-    "pasta": "src/components/ui",
-    "mudancas": 128
-   },
-   {
-    "pasta": "src/components/contabilidade",
-    "mudancas": 127
+    "mudancas": 147
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 117
-   },
-   {
-    "pasta": "src/components/reforma-tributaria",
-    "mudancas": 114
+    "mudancas": 132
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 97
+    "mudancas": 128
+   },
+   {
+    "pasta": "src/components/reforma-tributaria",
+    "mudancas": 123
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 86
+    "mudancas": 115
    },
    {
     "pasta": "src/components/tributario",
-    "mudancas": 64
-   },
-   {
-    "pasta": "src/components/nfe",
-    "mudancas": 61
+    "mudancas": 83
    },
    {
     "pasta": "src/components/contas-receber",
-    "mudancas": 56
+    "mudancas": 80
+   },
+   {
+    "pasta": "src/components/nfe",
+    "mudancas": 72
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 47
-   },
-   {
-    "pasta": "scripts/integrity/baseline",
-    "mudancas": 41
+    "mudancas": 69
    },
    {
     "pasta": "src/components/conciliacao",
-    "mudancas": 39
+    "mudancas": 51
+   },
+   {
+    "pasta": "src/pages/admin",
+    "mudancas": 49
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -242,15 +242,27 @@
     "mudancas": 9
    },
    {
+    "arquivo": "src/App.tsx",
+    "mudancas": 8
+   },
+   {
     "arquivo": "supabase/config.toml",
     "mudancas": 8
    },
    {
-    "arquivo": "src/App.tsx",
+    "arquivo": "src/components/layout/sidebar/SidebarNavGroups.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/hooks/useAprovacoes.ts",
     "mudancas": 7
    },
    {
     "arquivo": "src/hooks/useImportacaoXMLNFe.ts",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/lib/tributario/catalogos/cclasstrib.ts",
     "mudancas": 7
    },
    {
@@ -274,27 +286,15 @@
     "mudancas": 6
    },
    {
+    "arquivo": "scripts/automation.config.json",
+    "mudancas": 6
+   },
+   {
     "arquivo": "scripts/integrity/baseline/expected-crons.json",
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/layout/sidebar/SidebarNavGroups.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/components/reforma-tributaria/DashboardReformaTributaria.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/hooks/useAprovacoes.ts",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/lib/arquitetura/grafo-observado.json",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/lib/tributario/catalogos/cclasstrib.ts",
+    "arquivo": "src/components/layout/Header.tsx",
     "mudancas": 6
    }
   ],
@@ -314,24 +314,24 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4297,
-  "arquivos_codigo": 2670,
-  "linhas_codigo": 478038,
+  "arquivos_total": 4448,
+  "arquivos_codigo": 2816,
+  "linhas_codigo": 498367,
   "rotas": 131,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
-  "itens_menu": 120,
-  "modulos": 130,
-  "componentes": 989,
-  "hooks": 281,
+  "itens_menu": 31,
+  "modulos": 131,
+  "componentes": 995,
+  "hooks": 286,
   "edge_functions": 114,
   "tabelas": 321,
-  "migrations": 1113,
+  "migrations": 1114,
   "cron_jobs": 30,
-  "testes": 603,
+  "testes": 715,
   "workflows": 20,
-  "scripts": 117,
-  "docs_md": 235
+  "scripts": 118,
+  "docs_md": 236
  },
  "por_pasta": {
   "docs/auditoria-20260912": {
@@ -390,6 +390,10 @@
    "arquivos": 1,
    "linhas": 8
   },
+  "e2e/navegacao-voltar.e2e.ts": {
+   "arquivos": 1,
+   "linhas": 83
+  },
   "e2e/nfe-fluxo-falhas.e2e.ts": {
    "arquivos": 1,
    "linhas": 143
@@ -446,13 +450,41 @@
    "arquivos": 1,
    "linhas": 158
   },
+  "eslint-rules/icon-button-needs-label.js": {
+   "arquivos": 1,
+   "linhas": 139
+  },
+  "eslint-rules/no-date-only-constructor.js": {
+   "arquivos": 1,
+   "linhas": 76
+  },
   "eslint-rules/no-floating-supabase-write.js": {
    "arquivos": 1,
    "linhas": 156
   },
+  "eslint-rules/no-literal-query-key.js": {
+   "arquivos": 1,
+   "linhas": 67
+  },
+  "eslint-rules/no-raw-white-alpha.js": {
+   "arquivos": 1,
+   "linhas": 46
+  },
+  "eslint-rules/no-unchecked-supabase-result.js": {
+   "arquivos": 1,
+   "linhas": 240
+  },
+  "eslint-rules/no-unescaped-postgrest-or.js": {
+   "arquivos": 1,
+   "linhas": 81
+  },
+  "eslint-rules/query-handles-error.js": {
+   "arquivos": 1,
+   "linhas": 72
+  },
   "eslint.config.js": {
    "arquivos": 1,
-   "linhas": 186
+   "linhas": 342
   },
   "playwright.config.ts": {
    "arquivos": 1,
@@ -476,11 +508,15 @@
   },
   "public/sw-push.js": {
    "arquivos": 1,
-   "linhas": 41
+   "linhas": 47
   },
   "public/sw.js": {
    "arquivos": 1,
-   "linhas": 263
+   "linhas": 266
+  },
+  "scripts/a11y": {
+   "arquivos": 1,
+   "linhas": 118
   },
   "scripts/admin": {
    "arquivos": 3,
@@ -636,27 +672,27 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 160
+   "linhas": 170
   },
   "src/__tests__": {
-   "arquivos": 2,
-   "linhas": 126
+   "arquivos": 3,
+   "linhas": 190
   },
   "src/components": {
-   "arquivos": 1022,
-   "linhas": 169024
+   "arquivos": 1060,
+   "linhas": 174596
   },
   "src/config": {
-   "arquivos": 2,
-   "linhas": 151
+   "arquivos": 3,
+   "linhas": 182
   },
   "src/contexts": {
-   "arquivos": 4,
-   "linhas": 566
+   "arquivos": 5,
+   "linhas": 712
   },
   "src/hooks": {
-   "arquivos": 349,
-   "linhas": 52506
+   "arquivos": 380,
+   "linhas": 57061
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -667,24 +703,24 @@
    "linhas": 20447
   },
   "src/lib": {
-   "arquivos": 462,
-   "linhas": 64379
+   "arquivos": 509,
+   "linhas": 71062
   },
   "src/main.tsx": {
    "arquivos": 1,
-   "linhas": 76
+   "linhas": 63
   },
   "src/pages": {
-   "arquivos": 270,
-   "linhas": 46735
+   "arquivos": 282,
+   "linhas": 48332
   },
   "src/routes": {
    "arquivos": 19,
-   "linhas": 1543
+   "linhas": 1594
   },
   "src/test": {
-   "arquivos": 22,
-   "linhas": 2258
+   "arquivos": 28,
+   "linhas": 2737
   },
   "src/types": {
    "arquivos": 17,
@@ -692,7 +728,7 @@
   },
   "supabase/functions": {
    "arquivos": 317,
-   "linhas": 65237
+   "linhas": 65289
   },
   "supabase/tests": {
    "arquivos": 2,
@@ -700,11 +736,11 @@
   },
   "tailwind.config.ts": {
    "arquivos": 1,
-   "linhas": 135
+   "linhas": 147
   },
   "vite.config.ts": {
    "arquivos": 1,
-   "linhas": 141
+   "linhas": 144
   },
   "vitest.config.ts": {
    "arquivos": 1,
@@ -773,6 +809,10 @@
    "linhas": 901
   },
   {
+   "arquivo": "src/components/contas-receber/BaixaAutomaticaDialog.tsx",
+   "linhas": 893
+  },
+  {
    "arquivo": "scripts/ci/github-settings-guard.mjs",
    "linhas": 826
   },
@@ -783,10 +823,6 @@
   {
    "arquivo": "scripts/maintenance/run.mjs",
    "linhas": 802
-  },
-  {
-   "arquivo": "src/components/contas-receber/BaixaAutomaticaDialog.tsx",
-   "linhas": 776
   },
   {
    "arquivo": "src/components/ui/sidebar.tsx",
@@ -815,11 +851,11 @@
  ],
  "qualidade": {
   "any": 374,
-  "console_log": 239,
+  "console_log": 240,
   "ts_ignore": 2,
   "eslint_disable": 1,
   "todos": 12,
-  "arquivos_acima_500_linhas": 35
+  "arquivos_acima_500_linhas": 36
  },
  "todos": [
   {
@@ -848,7 +884,7 @@
   },
   {
    "arquivo": "src/hooks/useBulkActions.ts",
-   "linha": 276,
+   "linha": 267,
    "tipo": "TODO",
    "texto": "(2026-08-14): cast do tableName para tabelas com coluna status (mark-done só faz sentido nelas)"
   },
@@ -860,7 +896,7 @@
   },
   {
    "arquivo": "src/hooks/useOrganizacoes.ts",
-   "linha": 297,
+   "linha": 304,
    "tipo": "TODO",
    "texto": "(2026-08-14): patch tipado com colunas canônicas de organizacao_membros (types.ts)"
   },
@@ -1181,6 +1217,8 @@
    "NODE_ENV",
    "SCENARIOS_COUNT",
    "TZ",
+   "VITE_",
+   "VITE_QUALQUER",
    "VITE_RT_REF_CBS",
    "VITE_RT_REF_IBS"
   ],

@@ -6,24 +6,24 @@
    "src/pages (128)"
   ],
   "componentes": [
-   "src/components (775)",
+   "src/components (779)",
    "src/pages (209)",
-   "src/hooks (2)"
+   "src/hooks (3)"
   ],
   "hooks": [
-   "src/hooks (245)",
+   "src/hooks (250)",
    "src/components (27)",
    "src/pages (5)"
   ],
   "servicos_logica": [
-   "src/lib (282)",
+   "src/lib (294)",
    "scripts/graphify (7)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (369)",
+   "co-localizado (__tests__) (461)",
    "outro (132)",
-   "co-localizado (*.test) (59)"
+   "co-localizado (*.test) (78)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -41,13 +41,13 @@
  "nomenclatura": {
   "componentes": "PascalCase (91%)",
   "hooks": "use + PascalCase",
-  "servicos": "camelCase (49%)",
+  "servicos": "camelCase (48%)",
   "edge_functions": "kebab-case (99%)",
   "tabelas": "snake_case (79%)"
  },
  "barrels_index": 40,
  "extensao_componentes": [
-  ".tsx (989)"
+  ".tsx (995)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: lote P1 de front-end com a cobertura recuperada (resgate da #653) (#670)",
    "fix: clientes sem empresa deixam de ser possíveis e as owner_* saem (etapa 005) (#667)",
    "chore: bun.lock volta a apontar para o registry público do npm (etapa 028) (#668)",
    "fix: ws 8.23.1 e advisory do minimatch documentado — desbloqueia o CI (#669)",
-   "fix: leitura e escrita de clientes exigem empresa acessível (etapa 004) (#659)",
-   "fix: cliente não pode mais ser criado sem empresa (etapa 003) (#660)"
+   "fix: leitura e escrita de clientes exigem empresa acessível (etapa 004) (#659)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

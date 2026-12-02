@@ -5,7 +5,7 @@
   "urls": 131,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
-  "itens_menu": 120,
+  "itens_menu": 31,
   "lazy": 130
  },
  "urls": [
@@ -285,10 +285,11 @@
     "AMBOS",
     "DESTINO",
     "ORIGEM",
+    "button",
     "dialog",
     "progressbar"
    ],
-   "arquivos_puxados": 154
+   "arquivos_puxados": 161
   },
   {
    "protegida": false,
@@ -324,8 +325,10 @@
    "edges": [],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 21
+   "papeis": [
+    "button"
+   ],
+   "arquivos_puxados": 22
   },
   {
    "protegida": false,
@@ -344,6 +347,7 @@
     "useCallback",
     "useContext",
     "useEffect",
+    "useKeyboardNavigation",
     "useLocation",
     "useNavigate",
     "useSmartBack",
@@ -351,6 +355,7 @@
    ],
    "hooks_locais": [
     "useAuth",
+    "useKeyboardNavigation",
     "useSmartBack"
    ],
    "tabelas": [
@@ -364,7 +369,7 @@
    "papeis": [
     "dialog"
    ],
-   "arquivos_puxados": 14
+   "arquivos_puxados": 17
   },
   {
    "protegida": true,
@@ -383,19 +388,24 @@
    "hooks": [
     "useApiKeys",
     "useAuth",
+    "useCallback",
     "useContext",
     "useCreateApiKey",
     "useDefinirEmpresaPadrao",
     "useEffect",
     "useEmpresaScope",
+    "useLocation",
     "useMemo",
     "useMotionValue",
     "useMutation",
+    "useNavigate",
     "useQuery",
     "useQueryClient",
     "useRevokeApiKey",
+    "useSmartBack",
     "useSpring",
     "useState",
+    "useSyncExternalStore",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -406,6 +416,7 @@
     "useDefinirEmpresaPadrao",
     "useEmpresaScope",
     "useRevokeApiKey",
+    "useSmartBack",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -424,9 +435,11 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
-    "alert"
+    "alert",
+    "button",
+    "dialog"
    ],
-   "arquivos_puxados": 38
+   "arquivos_puxados": 45
   },
   {
    "protegida": true,
@@ -498,10 +511,11 @@
    "flags": [],
    "papeis": [
     "alert",
+    "button",
     "dialog",
     "status"
    ],
-   "arquivos_puxados": 44
+   "arquivos_puxados": 52
   },
   {
    "protegida": true,
@@ -537,8 +551,10 @@
    "edges": [],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 16
+   "papeis": [
+    "button"
+   ],
+   "arquivos_puxados": 19
   },
   {
    "protegida": true,
@@ -556,20 +572,25 @@
    "redireciona": null,
    "hooks": [
     "useAuth",
+    "useCallback",
     "useContext",
     "useCustomFieldDefinitions",
     "useDefinirEmpresaPadrao",
     "useDeleteCustomFieldDefinition",
     "useEffect",
     "useEmpresaScope",
+    "useLocation",
     "useMemo",
     "useMotionValue",
     "useMutation",
+    "useNavigate",
     "useQuery",
     "useQueryClient",
     "useSaveCustomFieldDefinition",
+    "useSmartBack",
     "useSpring",
     "useState",
+    "useSyncExternalStore",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -580,6 +601,7 @@
     "useDeleteCustomFieldDefinition",
     "useEmpresaScope",
     "useSaveCustomFieldDefinition",
+    "useSmartBack",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -596,9 +618,11 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
-    "alert"
+    "alert",
+    "button",
+    "dialog"
    ],
-   "arquivos_puxados": 38
+   "arquivos_puxados": 45
   },
   {
    "protegida": true,
@@ -619,10 +643,13 @@
     "useCallback",
     "useComplianceKpis",
     "useContext",
+    "useDefinirEmpresaPadrao",
     "useEffect",
+    "useEmpresaScope",
     "useEvidenciasPacotes",
     "useGerarEvidenciasStream",
     "useIntegridadeVerifier",
+    "useLocation",
     "useMemo",
     "useMotionValue",
     "useMutation",
@@ -632,29 +659,39 @@
     "useRealtimeAuditToasts",
     "useRef",
     "useSearchParams",
+    "useSmartBack",
     "useSpring",
     "useState",
+    "useSyncExternalStore",
     "useTransform",
-    "useTrilhaAuditoria"
+    "useTrilhaAuditoria",
+    "useUserEmpresas"
    ],
    "hooks_locais": [
     "useAuth",
     "useComplianceKpis",
+    "useDefinirEmpresaPadrao",
+    "useEmpresaScope",
     "useEvidenciasPacotes",
     "useGerarEvidenciasStream",
     "useIntegridadeVerifier",
     "useRealtimeAuditToasts",
-    "useTrilhaAuditoria"
+    "useSmartBack",
+    "useTrilhaAuditoria",
+    "useUserEmpresas"
    ],
    "tabelas": [
     "audit_logs",
+    "empresas",
     "evidencias_pacotes",
     "frontend_error_logs",
     "frontend_performance_logs",
+    "user_empresas",
     "verificacoes_conformidade"
    ],
    "rpcs": [
-    "get_catalogos_tributarios_health"
+    "get_catalogos_tributarios_health",
+    "registrar_auditoria_config"
    ],
    "edges": [
     "gerar-pacote-evidencias"
@@ -665,9 +702,12 @@
    "flags": [],
    "papeis": [
     "alert",
-    "progressbar"
+    "button",
+    "dialog",
+    "progressbar",
+    "status"
    ],
-   "arquivos_puxados": 61
+   "arquivos_puxados": 87
   },
   {
    "protegida": true,
@@ -709,8 +749,10 @@
    "edges": [],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 14
+   "papeis": [
+    "button"
+   ],
+   "arquivos_puxados": 15
   },
   {
    "protegida": true,
@@ -763,9 +805,10 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
-    "alert"
+    "alert",
+    "button"
    ],
-   "arquivos_puxados": 22
+   "arquivos_puxados": 24
   },
   {
    "protegida": true,
@@ -812,8 +855,10 @@
    "edges": [],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 27
+   "papeis": [
+    "button"
+   ],
+   "arquivos_puxados": 30
   },
   {
    "protegida": true,
@@ -844,10 +889,13 @@
     "useConciliacaoIA",
     "useConflitoNotifier",
     "useContext",
+    "useDefinirEmpresaPadrao",
     "useEffect",
+    "useEmpresaScope",
     "useHistoricoConciliacaoIA",
     "useInfiniteQuery",
     "useInsightsIAKpis",
+    "useLocation",
     "useLogAudit",
     "useMemo",
     "useMetricasAprendizadoIA",
@@ -873,10 +921,13 @@
     "useSavedFilterSubscriptions",
     "useSearchParams",
     "useSincronizarAnomaliaBitrix",
+    "useSmartBack",
     "useSpring",
     "useState",
+    "useSyncExternalStore",
     "useToast",
     "useTransform",
+    "useUserEmpresas",
     "useWebPushSubscription"
    ],
    "hooks_locais": [
@@ -892,6 +943,8 @@
     "useAuth",
     "useConciliacaoIA",
     "useConflitoNotifier",
+    "useDefinirEmpresaPadrao",
+    "useEmpresaScope",
     "useHistoricoConciliacaoIA",
     "useInsightsIAKpis",
     "useLogAudit",
@@ -910,7 +963,9 @@
     "useSavedFilterAlertsConciliacao",
     "useSavedFilterSubscriptions",
     "useSincronizarAnomaliaBitrix",
+    "useSmartBack",
     "useToast",
+    "useUserEmpresas",
     "useWebPushSubscription"
    ],
    "tabelas": [
@@ -920,6 +975,7 @@
     "audit_logs",
     "centros_custo",
     "contas_pagar",
+    "empresas",
     "feedback_conciliacao_ia",
     "frontend_error_logs",
     "frontend_performance_logs",
@@ -936,7 +992,8 @@
    ],
    "rpcs": [
     "duplicate_saved_filter",
-    "log_audit"
+    "log_audit",
+    "registrar_auditoria_config"
    ],
    "edges": [
     "conciliacao-ia",
@@ -954,6 +1011,8 @@
    "flags": [],
    "papeis": [
     "alert",
+    "button",
+    "dialog",
     "group",
     "link",
     "note",
@@ -962,7 +1021,7 @@
     "region",
     "status"
    ],
-   "arquivos_puxados": 138
+   "arquivos_puxados": 163
   },
   {
    "protegida": true,
@@ -982,9 +1041,12 @@
     "useAnomaliaAuditHistory",
     "useAnomaliaDetalhe",
     "useAnomaliasDetectadas",
+    "useAuth",
     "useCallback",
+    "useContext",
     "useEffect",
     "useInfiniteQuery",
+    "useLocation",
     "useLogAudit",
     "useMemo",
     "useMotionValue",
@@ -1001,14 +1063,17 @@
     "useResizableSheet",
     "useRevisarAnomalia",
     "useSincronizarAnomaliaBitrix",
+    "useSmartBack",
     "useSpring",
     "useState",
+    "useSyncExternalStore",
     "useTransform"
    ],
    "hooks_locais": [
     "useAnomaliaAuditHistory",
     "useAnomaliaDetalhe",
     "useAnomaliasDetectadas",
+    "useAuth",
     "useLogAudit",
     "usePendingAnomaliasQueue",
     "usePendingAnomaliasQueueInfinite",
@@ -1016,7 +1081,8 @@
     "useReabrirAnomaliasLote",
     "useRefetchAnomaliasOnFocus",
     "useRevisarAnomalia",
-    "useSincronizarAnomaliaBitrix"
+    "useSincronizarAnomaliaBitrix",
+    "useSmartBack"
    ],
    "tabelas": [
     "anomalias_detectadas",
@@ -1038,11 +1104,13 @@
    "flags": [],
    "papeis": [
     "alert",
+    "button",
+    "dialog",
     "link",
     "presentation",
     "progressbar"
    ],
-   "arquivos_puxados": 45
+   "arquivos_puxados": 53
   },
   {
    "protegida": true,
@@ -1060,23 +1128,18 @@
    "redireciona": null,
    "hooks": [
     "useAuth",
-    "useCallback",
     "useContext",
     "useEffect",
-    "useLocation",
     "useMemo",
     "useMotionValue",
     "useNavigate",
     "useQuery",
-    "useSmartBack",
     "useSpring",
     "useState",
-    "useSyncExternalStore",
     "useTransform"
    ],
    "hooks_locais": [
-    "useAuth",
-    "useSmartBack"
+    "useAuth"
    ],
    "tabelas": [
     "empresas",
@@ -1091,9 +1154,9 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
-    "dialog"
+    "button"
    ],
-   "arquivos_puxados": 26
+   "arquivos_puxados": 23
   },
   {
    "protegida": true,
@@ -1121,9 +1184,11 @@
     "useAtalhosTeclado",
     "useAuth",
     "useCallback",
+    "useConfirm",
     "useConflitoNotifier",
     "useContext",
     "useEffect",
+    "useId",
     "useInfiniteQuery",
     "useLogAudit",
     "useMemo",
@@ -1169,6 +1234,7 @@
     "useAnomaliasReabertasIndex",
     "useAtalhosTeclado",
     "useAuth",
+    "useConfirm",
     "useConflitoNotifier",
     "useLogAudit",
     "usePendingAnomaliasQueue",
@@ -1257,6 +1323,8 @@
     "DESTINO",
     "ORIGEM",
     "alert",
+    "button",
+    "dialog",
     "group",
     "link",
     "list",
@@ -1266,7 +1334,7 @@
     "region",
     "status"
    ],
-   "arquivos_puxados": 168
+   "arquivos_puxados": 176
   },
   {
    "protegida": true,
@@ -1297,20 +1365,25 @@
     "useCreateContaPagar",
     "useCreateScimToken",
     "useDashboardKPIs",
+    "useDefinirEmpresaPadrao",
     "useDeleteContaPagar",
     "useDeleteSSOProvider",
     "useDeleteSSOSandboxRun",
     "useEffect",
+    "useEmpresaScope",
     "useEmpresas",
     "useFornecedores",
     "useFornecedoresPaginated",
     "useGenerateSSOMetadata",
     "useId",
+    "useLocation",
     "useMemo",
     "useMotionValue",
     "useMutation",
+    "useNavigate",
     "useQuery",
     "useQueryClient",
+    "useRef",
     "useResizableSheet",
     "useRevokeScimToken",
     "useSSOConsistency",
@@ -1323,14 +1396,19 @@
     "useSaveSSOSandboxRun",
     "useScimChecklist",
     "useScimTokens",
+    "useSmartBack",
     "useSoundFeedback",
     "useSpring",
     "useState",
+    "useStepBackHandler",
+    "useSyncExternalStore",
     "useTestSSOConfig",
     "useTestSSOLogin",
     "useToggleSSOProvider",
     "useTransform",
-    "useUpdateContaPagar"
+    "useUnsavedChangesGuard",
+    "useUpdateContaPagar",
+    "useUserEmpresas"
    ],
    "hooks_locais": [
     "useAuth",
@@ -1345,9 +1423,11 @@
     "useCreateContaPagar",
     "useCreateScimToken",
     "useDashboardKPIs",
+    "useDefinirEmpresaPadrao",
     "useDeleteContaPagar",
     "useDeleteSSOProvider",
     "useDeleteSSOSandboxRun",
+    "useEmpresaScope",
     "useEmpresas",
     "useFornecedores",
     "useFornecedoresPaginated",
@@ -1363,11 +1443,15 @@
     "useSaveSSOSandboxRun",
     "useScimChecklist",
     "useScimTokens",
+    "useSmartBack",
     "useSoundFeedback",
+    "useStepBackHandler",
     "useTestSSOConfig",
     "useTestSSOLogin",
     "useToggleSSOProvider",
-    "useUpdateContaPagar"
+    "useUnsavedChangesGuard",
+    "useUpdateContaPagar",
+    "useUserEmpresas"
    ],
    "tabelas": [
     "boletos",
@@ -1387,10 +1471,13 @@
     "sso_providers",
     "sso_role_mappings",
     "sso_sandbox_runs",
+    "user_empresas",
     "vw_contas_pagar_painel",
     "vw_contas_receber_painel"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "registrar_auditoria_config"
+   ],
    "edges": [
     "external-data",
     "scim-server",
@@ -1402,10 +1489,11 @@
    "flags": [],
    "papeis": [
     "alert",
+    "button",
     "dialog",
     "progressbar"
    ],
-   "arquivos_puxados": 89
+   "arquivos_puxados": 117
   },
   {
    "protegida": true,
@@ -1446,8 +1534,10 @@
    "edges": [],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 24
+   "papeis": [
+    "button"
+   ],
+   "arquivos_puxados": 26
   },
   {
    "protegida": true,
@@ -1524,10 +1614,11 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "button",
     "dialog",
     "status"
    ],
-   "arquivos_puxados": 42
+   "arquivos_puxados": 45
   },
   {
    "protegida": true,
@@ -1664,6 +1755,7 @@
    "flags": [],
    "papeis": [
     "alert",
+    "button",
     "group",
     "link",
     "list",
@@ -1673,7 +1765,7 @@
     "region",
     "status"
    ],
-   "arquivos_puxados": 116
+   "arquivos_puxados": 121
   },
   {
    "protegida": true,
@@ -1691,8 +1783,10 @@
    "redireciona": null,
    "hooks": [
     "useCallback",
+    "useConfirm",
     "useContext",
     "useEffect",
+    "useId",
     "useMemo",
     "useMotionValue",
     "useMutation",
@@ -1706,6 +1800,7 @@
     "useWeeklyTrendData"
    ],
    "hooks_locais": [
+    "useConfirm",
     "useVirtualRows",
     "useWeeklyTrendData"
    ],
@@ -1742,9 +1837,11 @@
     "AMBOS",
     "DESTINO",
     "ORIGEM",
-    "alert"
+    "alert",
+    "button",
+    "dialog"
    ],
-   "arquivos_puxados": 69
+   "arquivos_puxados": 75
   },
   {
    "protegida": true,
@@ -1782,7 +1879,6 @@
     "useQueryClient",
     "useSpring",
     "useState",
-    "useToast",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -1796,7 +1892,6 @@
     "useEmpresaScope",
     "useMarcarAlertaComoLido",
     "useMarcarTodosAlertasComoLidos",
-    "useToast",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -1816,10 +1911,11 @@
    "flags": [],
    "papeis": [
     "alert",
+    "button",
     "dialog",
     "progressbar"
    ],
-   "arquivos_puxados": 31
+   "arquivos_puxados": 34
   },
   {
    "protegida": true,
@@ -1848,6 +1944,7 @@
     "useConfiguracaoAprovacaoEditavel",
     "useContext",
     "useCriarFluxoNivel",
+    "useDefinirEmpresaPadrao",
     "useEffect",
     "useExcluirFluxoNivel",
     "useFluxosNiveis",
@@ -1864,9 +1961,9 @@
     "useSoundFeedback",
     "useSpring",
     "useState",
-    "useToast",
     "useTransform",
-    "useUpdateConfiguracaoAprovacao"
+    "useUpdateConfiguracaoAprovacao",
+    "useUserEmpresas"
    ],
    "hooks_locais": [
     "useAdicionarComentario",
@@ -1878,6 +1975,7 @@
     "useConfiguracaoAprovacao",
     "useConfiguracaoAprovacaoEditavel",
     "useCriarFluxoNivel",
+    "useDefinirEmpresaPadrao",
     "useExcluirFluxoNivel",
     "useFluxosNiveis",
     "useHaptic",
@@ -1885,28 +1983,32 @@
     "useSolicitacoesAprovacao",
     "useSolicitacoesPendentes",
     "useSoundFeedback",
-    "useToast",
-    "useUpdateConfiguracaoAprovacao"
+    "useUpdateConfiguracaoAprovacao",
+    "useUserEmpresas"
    ],
    "tabelas": [
     "aprovacao_comentarios",
     "configuracoes_aprovacao",
+    "empresas",
     "fluxos_aprovacao_niveis",
     "frontend_error_logs",
     "frontend_performance_logs",
     "password_reset_requests",
-    "solicitacoes_aprovacao"
+    "solicitacoes_aprovacao",
+    "user_empresas"
    ],
    "rpcs": [
-    "aprovar_solicitacao_pagamento"
+    "aprovar_solicitacao_pagamento",
+    "registrar_auditoria_config"
    ],
    "edges": [],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "button",
     "dialog"
    ],
-   "arquivos_puxados": 43
+   "arquivos_puxados": 47
   },
   {
    "protegida": true,
@@ -1987,10 +2089,12 @@
    "flags": [],
    "papeis": [
     "alert",
+    "button",
     "dialog",
+    "presentation",
     "progressbar"
    ],
-   "arquivos_puxados": 94
+   "arquivos_puxados": 98
   },
   {
    "protegida": true,
@@ -2018,8 +2122,10 @@
    "edges": [],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 8
+   "papeis": [
+    "button"
+   ],
+   "arquivos_puxados": 10
   },
   {
    "protegida": true,
@@ -2072,10 +2178,11 @@
    "flags": [],
    "papeis": [
     "alert",
+    "button",
     "dialog",
     "status"
    ],
-   "arquivos_puxados": 56
+   "arquivos_puxados": 59
   },
   {
    "protegida": true,
@@ -2116,8 +2223,10 @@
    "edges": [],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 23
+   "papeis": [
+    "button"
+   ],
+   "arquivos_puxados": 25
   },
   {
    "protegida": false,
@@ -2181,9 +2290,10 @@
    "flags": [],
    "papeis": [
     "alert",
+    "button",
     "progressbar"
    ],
-   "arquivos_puxados": 35
+   "arquivos_puxados": 38
   },
   {
    "protegida": false,
@@ -2198,20 +2308,27 @@
    "definida_em": "src/App.tsx",
    "redireciona": null,
    "hooks": [
+    "useAuth",
     "useCallback",
+    "useContext",
     "useCorporateOnboarding",
     "useEffect",
+    "useLocation",
     "useMotionValue",
     "useNavigate",
     "useRef",
+    "useSmartBack",
     "useSpring",
     "useSsoDomainResolver",
     "useSsoOnboardingAudit",
     "useState",
+    "useSyncExternalStore",
     "useTransform"
    ],
    "hooks_locais": [
+    "useAuth",
     "useCorporateOnboarding",
+    "useSmartBack",
     "useSsoDomainResolver",
     "useSsoOnboardingAudit"
    ],
@@ -2230,9 +2347,11 @@
    "flags": [],
    "papeis": [
     "alert",
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 18
+   "arquivos_puxados": 26
   },
   {
    "protegida": true,
@@ -2249,6 +2368,7 @@
    "definida_em": "src/routes/geralRoutes.tsx",
    "redireciona": null,
    "hooks": [
+    "useAuth",
     "useCallback",
     "useCentrosCusto",
     "useClientes",
@@ -2258,10 +2378,13 @@
     "useContasPagarPaginated",
     "useContasReceber",
     "useContasReceberPaginated",
+    "useContext",
     "useCreateContaPagar",
     "useDashboardKPIs",
+    "useDefinirEmpresaPadrao",
     "useDeleteContaPagar",
     "useEffect",
+    "useEmpresaScope",
     "useEmpresas",
     "useFornecedores",
     "useFornecedoresPaginated",
@@ -2274,9 +2397,11 @@
     "useSpring",
     "useState",
     "useTransform",
-    "useUpdateContaPagar"
+    "useUpdateContaPagar",
+    "useUserEmpresas"
    ],
    "hooks_locais": [
+    "useAuth",
     "useCentrosCusto",
     "useClientes",
     "useClientesPaginated",
@@ -2287,12 +2412,15 @@
     "useContasReceberPaginated",
     "useCreateContaPagar",
     "useDashboardKPIs",
+    "useDefinirEmpresaPadrao",
     "useDeleteContaPagar",
+    "useEmpresaScope",
     "useEmpresas",
     "useFornecedores",
     "useFornecedoresPaginated",
     "useSoundFeedback",
-    "useUpdateContaPagar"
+    "useUpdateContaPagar",
+    "useUserEmpresas"
    ],
    "tabelas": [
     "boletos",
@@ -2306,10 +2434,13 @@
     "frontend_error_logs",
     "frontend_performance_logs",
     "regras_roteamento_financeiro",
+    "user_empresas",
     "vw_contas_pagar_painel",
     "vw_contas_receber_painel"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "registrar_auditoria_config"
+   ],
    "edges": [
     "benchmarking-setorial",
     "external-data"
@@ -2317,9 +2448,10 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "button",
     "progressbar"
    ],
-   "arquivos_puxados": 40
+   "arquivos_puxados": 48
   },
   {
    "protegida": true,
@@ -2350,8 +2482,10 @@
     "useContext",
     "useCreateContaPagar",
     "useDashboardKPIs",
+    "useDefinirEmpresaPadrao",
     "useDeleteContaPagar",
     "useEffect",
+    "useEmpresaScope",
     "useEmpresas",
     "useExtratoBancario",
     "useFornecedores",
@@ -2366,11 +2500,14 @@
     "useQuery",
     "useQueryClient",
     "useRamosAtividade",
+    "useSearchParams",
     "useSoundFeedback",
     "useSpring",
     "useState",
     "useTransform",
     "useUpdateContaPagar",
+    "useUrlTab",
+    "useUserEmpresas",
     "useWebhooksLog",
     "useWebhooksRecentes"
    ],
@@ -2387,7 +2524,9 @@
     "useContasReceberPaginated",
     "useCreateContaPagar",
     "useDashboardKPIs",
+    "useDefinirEmpresaPadrao",
     "useDeleteContaPagar",
+    "useEmpresaScope",
     "useEmpresas",
     "useExtratoBancario",
     "useFornecedores",
@@ -2399,6 +2538,8 @@
     "useRamosAtividade",
     "useSoundFeedback",
     "useUpdateContaPagar",
+    "useUrlTab",
+    "useUserEmpresas",
     "useWebhooksLog",
     "useWebhooksRecentes"
    ],
@@ -2418,22 +2559,26 @@
     "frontend_performance_logs",
     "historico_analises_preditivas",
     "regras_roteamento_financeiro",
+    "user_empresas",
     "vendedores",
     "vw_contas_pagar_painel",
     "vw_contas_receber_painel",
     "vw_webhooks_recentes",
     "webhooks_log"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "registrar_auditoria_config"
+   ],
    "edges": [
     "external-data"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "button",
     "progressbar"
    ],
-   "arquivos_puxados": 62
+   "arquivos_puxados": 68
   },
   {
    "protegida": true,
@@ -2481,9 +2626,10 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "button",
     "progressbar"
    ],
-   "arquivos_puxados": 31
+   "arquivos_puxados": 32
   },
   {
    "protegida": true,
@@ -2637,9 +2783,10 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "button",
     "dialog"
    ],
-   "arquivos_puxados": 79
+   "arquivos_puxados": 83
   },
   {
    "protegida": true,
@@ -2668,14 +2815,12 @@
     "useSoundFeedback",
     "useSpring",
     "useState",
-    "useToast",
     "useTransform"
    ],
    "hooks_locais": [
     "useBoletos",
     "useHistoricoBoletos",
-    "useSoundFeedback",
-    "useToast"
+    "useSoundFeedback"
    ],
    "tabelas": [
     "asaas_customers",
@@ -2696,9 +2841,11 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 47
+   "arquivos_puxados": 54
   },
   {
    "protegida": true,
@@ -2716,8 +2863,10 @@
    "redireciona": null,
    "hooks": [
     "useAuth",
+    "useCallback",
     "useCategoria",
     "useCategorias",
+    "useConfirm",
     "useContext",
     "useCreateCategoria",
     "useDefinirEmpresaPadrao",
@@ -2727,13 +2876,17 @@
     "useFormContext",
     "useFormField",
     "useId",
+    "useLocation",
     "useMemo",
     "useMotionValue",
     "useMutation",
+    "useNavigate",
     "useQuery",
     "useQueryClient",
+    "useSmartBack",
     "useSpring",
     "useState",
+    "useSyncExternalStore",
     "useTransform",
     "useUpdateCategoria",
     "useUserEmpresas"
@@ -2742,10 +2895,12 @@
     "useAuth",
     "useCategoria",
     "useCategorias",
+    "useConfirm",
     "useCreateCategoria",
     "useDefinirEmpresaPadrao",
     "useDeleteCategoria",
     "useEmpresaScope",
+    "useSmartBack",
     "useUpdateCategoria",
     "useUserEmpresas"
    ],
@@ -2763,9 +2918,11 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 48
+   "arquivos_puxados": 57
   },
   {
    "protegida": true,
@@ -2827,9 +2984,10 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "button",
     "progressbar"
    ],
-   "arquivos_puxados": 39
+   "arquivos_puxados": 44
   },
   {
    "protegida": true,
@@ -2874,10 +3032,12 @@
     "useFornecedoresPaginated",
     "useId",
     "useInvalidateRelatedQueries",
+    "useLocation",
     "useManagedFilters",
     "useMemo",
     "useMotionValue",
     "useMutation",
+    "useNavigate",
     "useNumericInput",
     "usePrefetchCriticalData",
     "useQuery",
@@ -2886,9 +3046,11 @@
     "useScoringClientes",
     "useScrollPosition",
     "useSearchInput",
+    "useSmartBack",
     "useSoundFeedback",
     "useSpring",
     "useState",
+    "useSyncExternalStore",
     "useThrottledCallback",
     "useToast",
     "useTransform",
@@ -2926,6 +3088,7 @@
     "useScoringClientes",
     "useScrollPosition",
     "useSearchInput",
+    "useSmartBack",
     "useSoundFeedback",
     "useThrottledCallback",
     "useToast",
@@ -2961,11 +3124,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "button",
     "dialog",
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 93
+   "arquivos_puxados": 105
   },
   {
    "protegida": true,
@@ -2984,17 +3148,22 @@
    "hooks": [
     "useAnalisesCredito",
     "useAuth",
+    "useCallback",
     "useContext",
     "useDefinirEmpresaPadrao",
     "useEffect",
     "useEmpresaScope",
+    "useLocation",
     "useMemo",
     "useMotionValue",
     "useMutation",
+    "useNavigate",
     "useQuery",
     "useQueryClient",
+    "useSmartBack",
     "useSpring",
     "useState",
+    "useSyncExternalStore",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -3003,6 +3172,7 @@
     "useAuth",
     "useDefinirEmpresaPadrao",
     "useEmpresaScope",
+    "useSmartBack",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -3017,8 +3187,11 @@
    "edges": [],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 41
+   "papeis": [
+    "button",
+    "dialog"
+   ],
+   "arquivos_puxados": 48
   },
   {
    "protegida": true,
@@ -3056,17 +3229,21 @@
     "useEmpresas",
     "useFornecedores",
     "useFornecedoresPaginated",
+    "useLocation",
     "useMemo",
     "useMotionValue",
     "useMutation",
+    "useNavigate",
     "usePortalClienteAcessos",
     "usePortalClienteTokens",
     "useQuery",
     "useQueryClient",
     "useRevokePortalToken",
+    "useSmartBack",
     "useSoundFeedback",
     "useSpring",
     "useState",
+    "useSyncExternalStore",
     "useTransform",
     "useUpdateContaPagar",
     "useUserEmpresas"
@@ -3093,6 +3270,7 @@
     "usePortalClienteAcessos",
     "usePortalClienteTokens",
     "useRevokePortalToken",
+    "useSmartBack",
     "useSoundFeedback",
     "useUpdateContaPagar",
     "useUserEmpresas"
@@ -3123,8 +3301,11 @@
    ],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 51
+   "papeis": [
+    "button",
+    "dialog"
+   ],
+   "arquivos_puxados": 60
   },
   {
    "protegida": true,
@@ -3142,18 +3323,23 @@
    "redireciona": null,
    "hooks": [
     "useAuth",
+    "useCallback",
     "useContext",
     "useDefinirEmpresaPadrao",
     "useEffect",
     "useEmpresaScope",
+    "useLocation",
     "useMemo",
     "useMotionValue",
     "useMutation",
+    "useNavigate",
     "useQuery",
     "useQueryClient",
     "useScoringClientes",
+    "useSmartBack",
     "useSpring",
     "useState",
+    "useSyncExternalStore",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -3162,6 +3348,7 @@
     "useDefinirEmpresaPadrao",
     "useEmpresaScope",
     "useScoringClientes",
+    "useSmartBack",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -3179,9 +3366,11 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "button",
+    "dialog",
     "progressbar"
    ],
-   "arquivos_puxados": 38
+   "arquivos_puxados": 46
   },
   {
    "protegida": true,
@@ -3355,11 +3544,13 @@
    "papeis": [
     "alert",
     "assistant",
+    "button",
+    "dialog",
     "progressbar",
     "system",
     "user"
    ],
-   "arquivos_puxados": 78
+   "arquivos_puxados": 87
   },
   {
    "protegida": true,
@@ -3389,8 +3580,10 @@
     "useContext",
     "useCreateContaPagar",
     "useDashboardKPIs",
+    "useDefinirEmpresaPadrao",
     "useDeleteContaPagar",
     "useEffect",
+    "useEmpresaScope",
     "useEmpresas",
     "useFormContext",
     "useFormField",
@@ -3405,7 +3598,8 @@
     "useSpring",
     "useState",
     "useTransform",
-    "useUpdateContaPagar"
+    "useUpdateContaPagar",
+    "useUserEmpresas"
    ],
    "hooks_locais": [
     "useAuth",
@@ -3419,12 +3613,15 @@
     "useContasReceberPaginated",
     "useCreateContaPagar",
     "useDashboardKPIs",
+    "useDefinirEmpresaPadrao",
     "useDeleteContaPagar",
+    "useEmpresaScope",
     "useEmpresas",
     "useFornecedores",
     "useFornecedoresPaginated",
     "useSoundFeedback",
-    "useUpdateContaPagar"
+    "useUpdateContaPagar",
+    "useUserEmpresas"
    ],
    "tabelas": [
     "boletos",
@@ -3440,17 +3637,22 @@
     "itens_pedido_compra",
     "pedidos_compra",
     "regras_roteamento_financeiro",
+    "user_empresas",
     "vw_contas_pagar_painel",
     "vw_contas_receber_painel"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "registrar_auditoria_config"
+   ],
    "edges": [
     "external-data"
    ],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 38
+   "papeis": [
+    "button"
+   ],
+   "arquivos_puxados": 45
   },
   {
    "protegida": true,
@@ -3484,9 +3686,10 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "button",
     "progressbar"
    ],
-   "arquivos_puxados": 16
+   "arquivos_puxados": 17
   },
   {
    "protegida": true,
@@ -3524,6 +3727,7 @@
     "useConciliacaoRetroativa",
     "useConciliacoes",
     "useConfetti",
+    "useConfirm",
     "useContaBancariaSelecionada",
     "useContasBancarias",
     "useContasBancariasSelect",
@@ -3533,6 +3737,7 @@
     "useContasReceberPaginated",
     "useContext",
     "useCreateContaPagar",
+    "useDadosConciliacaoDaEmpresa",
     "useDashboardKPIs",
     "useDebounce",
     "useDefinirEmpresaPadrao",
@@ -3553,6 +3758,7 @@
     "useHistoricoConciliacaoIA",
     "useId",
     "useInvalidateRelatedQueries",
+    "useLayoutEffect",
     "useMemo",
     "useMotionValue",
     "useMutation",
@@ -3572,6 +3778,7 @@
     "useSoundFeedback",
     "useSpring",
     "useState",
+    "useStepBackHandler",
     "useSyncExternalStore",
     "useThrottledCallback",
     "useToast",
@@ -3579,8 +3786,11 @@
     "useTransacoesBancariasSelecionadas",
     "useTransform",
     "useTypingDetection",
+    "useUnsavedChangesGuard",
     "useUpdateContaPagar",
     "useUserEmpresas",
+    "useVirtualRows",
+    "useVirtualizer",
     "useWebPushSubscription",
     "useWebhooksLog",
     "useWebhooksRecentes",
@@ -3606,6 +3816,7 @@
     "useConciliacaoRetroativa",
     "useConciliacoes",
     "useConfetti",
+    "useConfirm",
     "useContaBancariaSelecionada",
     "useContasBancarias",
     "useContasBancariasSelect",
@@ -3614,6 +3825,7 @@
     "useContasReceber",
     "useContasReceberPaginated",
     "useCreateContaPagar",
+    "useDadosConciliacaoDaEmpresa",
     "useDashboardKPIs",
     "useDebounce",
     "useDefinirEmpresaPadrao",
@@ -3641,13 +3853,16 @@
     "useScrollPosition",
     "useSearchInput",
     "useSoundFeedback",
+    "useStepBackHandler",
     "useThrottledCallback",
     "useToast",
     "useTransacoesBancarias",
     "useTransacoesBancariasSelecionadas",
     "useTypingDetection",
+    "useUnsavedChangesGuard",
     "useUpdateContaPagar",
     "useUserEmpresas",
+    "useVirtualRows",
     "useWebPushSubscription",
     "useWebhooksLog",
     "useWebhooksRecentes",
@@ -3713,7 +3928,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 172
+   "arquivos_puxados": 184
   },
   {
    "protegida": true,
@@ -3732,6 +3947,7 @@
    "hooks": [
     "useAuth",
     "useCallback",
+    "useConfirm",
     "useConfirmarEnvio",
     "useContext",
     "useContratos",
@@ -3744,6 +3960,7 @@
     "useExcluirTemplate",
     "useExecucoesCobranca",
     "useFilaCobrancas",
+    "useId",
     "useMotionValue",
     "useMutation",
     "useOnboardingProgress",
@@ -3772,6 +3989,7 @@
    ],
    "hooks_locais": [
     "useAuth",
+    "useConfirm",
     "useConfirmarEnvio",
     "useContratos",
     "useCreateContrato",
@@ -3845,10 +4063,12 @@
    "flags": [],
    "papeis": [
     "alert",
+    "button",
+    "dialog",
     "list",
     "progressbar"
    ],
-   "arquivos_puxados": 71
+   "arquivos_puxados": 77
   },
   {
    "protegida": true,
@@ -3889,8 +4109,10 @@
    "edges": [],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 26
+   "papeis": [
+    "button"
+   ],
+   "arquivos_puxados": 28
   },
   {
    "protegida": true,
@@ -3933,8 +4155,10 @@
     "notification-history:${user.id}-${Math.random().toString(36).slice(2, 8)}"
    ],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 18
+   "papeis": [
+    "button"
+   ],
+   "arquivos_puxados": 19
   },
   {
    "protegida": true,
@@ -3986,8 +4210,10 @@
     "saved-filter-permissions-${user.id}-${Math.random().toString(36).slice(2, 8)}"
    ],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 25
+   "papeis": [
+    "button"
+   ],
+   "arquivos_puxados": 26
   },
   {
    "protegida": true,
@@ -4027,8 +4253,10 @@
    "edges": [],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 23
+   "papeis": [
+    "button"
+   ],
+   "arquivos_puxados": 25
   },
   {
    "protegida": true,
@@ -4071,8 +4299,10 @@
    ],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 18
+   "papeis": [
+    "button"
+   ],
+   "arquivos_puxados": 19
   },
   {
    "protegida": true,
@@ -4108,9 +4338,11 @@
     "useCreateContaPagar",
     "useCriarLancamento",
     "useDashboardKPIs",
+    "useDefinirEmpresaPadrao",
     "useDeleteContaPagar",
     "useDemonstrativosContabeis",
     "useEffect",
+    "useEmpresaScope",
     "useEmpresas",
     "useFilterPresets",
     "useFornecedores",
@@ -4143,11 +4375,16 @@
     "useSpedEcfWizardState",
     "useSpring",
     "useState",
+    "useStepBackHandler",
     "useTransform",
+    "useUnsavedChangesGuard",
     "useUpdateContaPagar",
     "useUpsertPlanoConta",
     "useUserDemonstrativoPreferences",
-    "useVerificacaoIntegracoes"
+    "useUserEmpresas",
+    "useVerificacaoIntegracoes",
+    "useVirtualRows",
+    "useVirtualizer"
    ],
    "hooks_locais": [
     "useAuditoriaCFC",
@@ -4167,8 +4404,10 @@
     "useCreateContaPagar",
     "useCriarLancamento",
     "useDashboardKPIs",
+    "useDefinirEmpresaPadrao",
     "useDeleteContaPagar",
     "useDemonstrativosContabeis",
+    "useEmpresaScope",
     "useEmpresas",
     "useFilterPresets",
     "useFornecedores",
@@ -4191,10 +4430,14 @@
     "useSpedEcfHistorico",
     "useSpedEcfValidacao",
     "useSpedEcfWizardState",
+    "useStepBackHandler",
+    "useUnsavedChangesGuard",
     "useUpdateContaPagar",
     "useUpsertPlanoConta",
     "useUserDemonstrativoPreferences",
-    "useVerificacaoIntegracoes"
+    "useUserEmpresas",
+    "useVerificacaoIntegracoes",
+    "useVirtualRows"
    ],
    "tabelas": [
     "audit_logs",
@@ -4225,6 +4468,7 @@
     "user_action_audit",
     "user_active_filters",
     "user_demonstrativo_preferences",
+    "user_empresas",
     "user_filter_presets",
     "vw_contas_pagar_painel",
     "vw_contas_receber_painel"
@@ -4233,7 +4477,8 @@
     "calcular_potencial_elisao",
     "fn_balancete",
     "fn_indices_contabeis",
-    "log_audit"
+    "log_audit",
+    "registrar_auditoria_config"
    ],
    "edges": [
     "contabilizar-evento",
@@ -4246,14 +4491,16 @@
    "flags": [],
    "papeis": [
     "alert",
+    "button",
     "dialog",
     "list",
     "listitem",
+    "presentation",
     "progressbar",
     "region",
     "status"
    ],
-   "arquivos_puxados": 261
+   "arquivos_puxados": 271
   },
   {
    "protegida": false,
@@ -4285,8 +4532,10 @@
    ],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 11
+   "papeis": [
+    "button"
+   ],
+   "arquivos_puxados": 12
   },
   {
    "protegida": true,
@@ -4309,6 +4558,7 @@
     "useCentrosCusto",
     "useClientes",
     "useClientesPaginated",
+    "useConfirm",
     "useContasBancarias",
     "useContasPagar",
     "useContasPagarPaginated",
@@ -4319,9 +4569,11 @@
     "useCreateMovimentacao",
     "useCreateTransferencia",
     "useDashboardKPIs",
+    "useDefinirEmpresaPadrao",
     "useDeleteContaPagar",
     "useDeleteMovimentacao",
     "useEffect",
+    "useEmpresaScope",
     "useEmpresas",
     "useFormasPagamento",
     "useFornecedores",
@@ -4338,9 +4590,12 @@
     "useSoundFeedback",
     "useSpring",
     "useState",
+    "useStepBackHandler",
     "useTransferencias",
     "useTransform",
-    "useUpdateContaPagar"
+    "useUnsavedChangesGuard",
+    "useUpdateContaPagar",
+    "useUserEmpresas"
    ],
    "hooks_locais": [
     "useAuth",
@@ -4348,6 +4603,7 @@
     "useCentrosCusto",
     "useClientes",
     "useClientesPaginated",
+    "useConfirm",
     "useContasBancarias",
     "useContasPagar",
     "useContasPagarPaginated",
@@ -4357,8 +4613,10 @@
     "useCreateMovimentacao",
     "useCreateTransferencia",
     "useDashboardKPIs",
+    "useDefinirEmpresaPadrao",
     "useDeleteContaPagar",
     "useDeleteMovimentacao",
+    "useEmpresaScope",
     "useEmpresas",
     "useFormasPagamento",
     "useFornecedores",
@@ -4366,8 +4624,11 @@
     "useMovimentacoes",
     "usePlanoContas",
     "useSoundFeedback",
+    "useStepBackHandler",
     "useTransferencias",
-    "useUpdateContaPagar"
+    "useUnsavedChangesGuard",
+    "useUpdateContaPagar",
+    "useUserEmpresas"
    ],
    "tabelas": [
     "boletos",
@@ -4388,10 +4649,13 @@
     "regras_roteamento_financeiro",
     "transacoes_bancarias",
     "transferencias",
+    "user_empresas",
     "vw_contas_pagar_painel",
     "vw_contas_receber_painel"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "registrar_auditoria_config"
+   ],
    "edges": [
     "external-data"
    ],
@@ -4403,7 +4667,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 70
+   "arquivos_puxados": 80
   },
   {
    "protegida": true,
@@ -4439,6 +4703,7 @@
     "useClientesPaginated",
     "useConfetti",
     "useConfiguracaoAprovacao",
+    "useConfirm",
     "useContasBancarias",
     "useContasBancariasSelect",
     "useContasPagar",
@@ -4463,10 +4728,12 @@
     "useFornecedores",
     "useFornecedoresPaginated",
     "useGlobalFinancialFilter",
+    "useHandlersPorId",
     "useHaptic",
     "useHighlightFromUrl",
     "useId",
     "useInvalidateRelatedQueries",
+    "useLayoutEffect",
     "useListaNotasFiscaisOCR",
     "useLocation",
     "useMemo",
@@ -4481,14 +4748,17 @@
     "useQuery",
     "useQueryClient",
     "useQuickDateFilter",
+    "useRascunhoFormulario",
     "useRef",
     "useResizableSheet",
     "useScrollPosition",
     "useSearchInput",
     "useSearchParams",
+    "useSmartBack",
     "useSoundFeedback",
     "useSpring",
     "useState",
+    "useStepBackHandler",
     "useSyncExternalStore",
     "useTableOptimization",
     "useThrottledCallback",
@@ -4498,7 +4768,10 @@
     "useUnsavedChangesGuard",
     "useUpdateCategoria",
     "useUpdateContaPagar",
+    "useUrlPage",
     "useUserEmpresas",
+    "useVirtualRows",
+    "useVirtualizer",
     "useWindowSize"
    ],
    "hooks_locais": [
@@ -4519,6 +4792,7 @@
     "useClientesPaginated",
     "useConfetti",
     "useConfiguracaoAprovacao",
+    "useConfirm",
     "useContasBancarias",
     "useContasBancariasSelect",
     "useContasPagar",
@@ -4549,9 +4823,12 @@
     "useProcessarNFMutation",
     "useProcessarNFOCR",
     "useQuickDateFilter",
+    "useRascunhoFormulario",
     "useScrollPosition",
     "useSearchInput",
+    "useSmartBack",
     "useSoundFeedback",
+    "useStepBackHandler",
     "useTableOptimization",
     "useThrottledCallback",
     "useToast",
@@ -4559,7 +4836,9 @@
     "useUnsavedChangesGuard",
     "useUpdateCategoria",
     "useUpdateContaPagar",
+    "useUrlPage",
     "useUserEmpresas",
+    "useVirtualRows",
     "useWindowSize"
    ],
    "tabelas": [
@@ -4602,12 +4881,13 @@
    "flags": [],
    "papeis": [
     "alert",
+    "button",
     "combobox",
     "dialog",
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 140
+   "arquivos_puxados": 157
   },
   {
    "protegida": true,
@@ -4626,17 +4906,22 @@
    "hooks": [
     "useAuth",
     "useBloqueiosData",
+    "useCallback",
     "useContext",
     "useDefinirEmpresaPadrao",
     "useEffect",
     "useEmpresaScope",
+    "useLocation",
     "useMemo",
     "useMotionValue",
     "useMutation",
+    "useNavigate",
     "useQuery",
     "useQueryClient",
+    "useSmartBack",
     "useSpring",
     "useState",
+    "useSyncExternalStore",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -4645,6 +4930,7 @@
     "useBloqueiosData",
     "useDefinirEmpresaPadrao",
     "useEmpresaScope",
+    "useSmartBack",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -4660,8 +4946,11 @@
    "edges": [],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 42
+   "papeis": [
+    "button",
+    "dialog"
+   ],
+   "arquivos_puxados": 53
   },
   {
    "protegida": true,
@@ -4694,6 +4983,7 @@
     "useClientes",
     "useClientesPaginated",
     "useConfetti",
+    "useConfirm",
     "useContasBancarias",
     "useContasBancariasSelect",
     "useContasPagar",
@@ -4724,6 +5014,7 @@
     "useId",
     "useInfiniteQuery",
     "useInvalidateRelatedQueries",
+    "useLayoutEffect",
     "useLocation",
     "useMemo",
     "useMotionValue",
@@ -4734,15 +5025,19 @@
     "useQuery",
     "useQueryClient",
     "useQuickDateFilter",
+    "useRascunhoFormulario",
     "useRef",
     "useResizableSheet",
     "useScrollPosition",
     "useSearchInput",
     "useSearchParams",
+    "useSmartBack",
     "useSorting",
     "useSoundFeedback",
     "useSpring",
     "useState",
+    "useStepBackHandler",
+    "useSyncExternalStore",
     "useTableOptimization",
     "useThrottledCallback",
     "useToast",
@@ -4752,6 +5047,7 @@
     "useUpdateCategoria",
     "useUpdateContaPagar",
     "useUpdateVendedor",
+    "useUrlPage",
     "useUserEmpresas",
     "useVendedores",
     "useVendedoresAtivos",
@@ -4773,6 +5069,7 @@
     "useClientes",
     "useClientesPaginated",
     "useConfetti",
+    "useConfirm",
     "useContasBancarias",
     "useContasBancariasSelect",
     "useContasPagar",
@@ -4800,10 +5097,13 @@
     "useNumericInput",
     "usePrefetchCriticalData",
     "useQuickDateFilter",
+    "useRascunhoFormulario",
     "useScrollPosition",
     "useSearchInput",
+    "useSmartBack",
     "useSorting",
     "useSoundFeedback",
+    "useStepBackHandler",
     "useTableOptimization",
     "useThrottledCallback",
     "useToast",
@@ -4812,6 +5112,7 @@
     "useUpdateCategoria",
     "useUpdateContaPagar",
     "useUpdateVendedor",
+    "useUrlPage",
     "useUserEmpresas",
     "useVendedores",
     "useVendedoresAtivos",
@@ -4863,12 +5164,13 @@
    "papeis": [
     "admin",
     "alert",
+    "button",
     "combobox",
     "dialog",
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 171
+   "arquivos_puxados": 188
   },
   {
    "protegida": true,
@@ -4915,8 +5217,10 @@
    "edges": [],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 23
+   "papeis": [
+    "button"
+   ],
+   "arquivos_puxados": 25
   },
   {
    "protegida": false,
@@ -4983,9 +5287,10 @@
    "flags": [],
    "papeis": [
     "RESPONSAVEL",
-    "alert"
+    "alert",
+    "button"
    ],
-   "arquivos_puxados": 15
+   "arquivos_puxados": 16
   },
   {
    "protegida": true,
@@ -5263,10 +5568,11 @@
     "AMBOS",
     "DESTINO",
     "ORIGEM",
+    "button",
     "dialog",
     "progressbar"
    ],
-   "arquivos_puxados": 154
+   "arquivos_puxados": 161
   },
   {
    "protegida": true,
@@ -5296,8 +5602,10 @@
     "useContext",
     "useCreateContaPagar",
     "useDashboardKPIs",
+    "useDefinirEmpresaPadrao",
     "useDeleteContaPagar",
     "useEffect",
+    "useEmpresaScope",
     "useEmpresas",
     "useFornecedores",
     "useFornecedoresPaginated",
@@ -5312,7 +5620,8 @@
     "useState",
     "useSyncExternalStore",
     "useTransform",
-    "useUpdateContaPagar"
+    "useUpdateContaPagar",
+    "useUserEmpresas"
    ],
    "hooks_locais": [
     "useAuth",
@@ -5326,13 +5635,16 @@
     "useContasReceberPaginated",
     "useCreateContaPagar",
     "useDashboardKPIs",
+    "useDefinirEmpresaPadrao",
     "useDeleteContaPagar",
+    "useEmpresaScope",
     "useEmpresas",
     "useFornecedores",
     "useFornecedoresPaginated",
     "usePrefersReducedMotion",
     "useSoundFeedback",
-    "useUpdateContaPagar"
+    "useUpdateContaPagar",
+    "useUserEmpresas"
    ],
    "tabelas": [
     "boletos",
@@ -5346,19 +5658,23 @@
     "frontend_error_logs",
     "frontend_performance_logs",
     "regras_roteamento_financeiro",
+    "user_empresas",
     "vw_contas_pagar_painel",
     "vw_contas_receber_painel"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "registrar_auditoria_config"
+   ],
    "edges": [
     "external-data"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "button",
     "progressbar"
    ],
-   "arquivos_puxados": 41
+   "arquivos_puxados": 47
   },
   {
    "protegida": true,
@@ -5393,6 +5709,7 @@
     "useDeleteContaPagar",
     "useDeleteVendedor",
     "useEffect",
+    "useEmpresaScope",
     "useEmpresas",
     "useFornecedores",
     "useFornecedoresPaginated",
@@ -5431,6 +5748,7 @@
     "useDefinirEmpresaPadrao",
     "useDeleteContaPagar",
     "useDeleteVendedor",
+    "useEmpresaScope",
     "useEmpresas",
     "useFornecedores",
     "useFornecedoresPaginated",
@@ -5469,11 +5787,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "button",
     "dialog",
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 53
+   "arquivos_puxados": 58
   },
   {
    "protegida": true,
@@ -5490,6 +5809,7 @@
    "definida_em": "src/routes/contabilRoutes.tsx",
    "redireciona": null,
    "hooks": [
+    "useAuth",
     "useCallback",
     "useCentrosCusto",
     "useClientes",
@@ -5499,12 +5819,15 @@
     "useContasPagarPaginated",
     "useContasReceber",
     "useContasReceberPaginated",
+    "useContext",
     "useCreateContaPagar",
     "useCriarLancamento",
     "useDashboardKPIs",
+    "useDefinirEmpresaPadrao",
     "useDeleteContaPagar",
     "useDemonstrativosContabeis",
     "useEffect",
+    "useEmpresaScope",
     "useEmpresas",
     "useFornecedores",
     "useFornecedoresPaginated",
@@ -5522,9 +5845,11 @@
     "useState",
     "useTransform",
     "useUpdateContaPagar",
-    "useUpsertPlanoConta"
+    "useUpsertPlanoConta",
+    "useUserEmpresas"
    ],
    "hooks_locais": [
+    "useAuth",
     "useCentrosCusto",
     "useClientes",
     "useClientesPaginated",
@@ -5536,8 +5861,10 @@
     "useCreateContaPagar",
     "useCriarLancamento",
     "useDashboardKPIs",
+    "useDefinirEmpresaPadrao",
     "useDeleteContaPagar",
     "useDemonstrativosContabeis",
+    "useEmpresaScope",
     "useEmpresas",
     "useFornecedores",
     "useFornecedoresPaginated",
@@ -5546,7 +5873,8 @@
     "usePlanoContas",
     "useSoundFeedback",
     "useUpdateContaPagar",
-    "useUpsertPlanoConta"
+    "useUpsertPlanoConta",
+    "useUserEmpresas"
    ],
    "tabelas": [
     "boletos",
@@ -5563,11 +5891,13 @@
     "partidas_contabeis",
     "plano_contas",
     "regras_roteamento_financeiro",
+    "user_empresas",
     "vw_contas_pagar_painel",
     "vw_contas_receber_painel"
    ],
    "rpcs": [
-    "log_audit"
+    "log_audit",
+    "registrar_auditoria_config"
    ],
    "edges": [
     "external-data"
@@ -5575,9 +5905,10 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
-    "alert"
+    "alert",
+    "button"
    ],
-   "arquivos_puxados": 57
+   "arquivos_puxados": 65
   },
   {
    "protegida": false,
@@ -5604,8 +5935,10 @@
    "edges": [],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 13
+   "papeis": [
+    "button"
+   ],
+   "arquivos_puxados": 14
   },
   {
    "protegida": true,
@@ -5624,6 +5957,7 @@
    "hooks": [
     "useAllEmpresas",
     "useAtualizarEmpresa",
+    "useAuth",
     "useBaseSoundFeedback",
     "useCallback",
     "useCelebrations",
@@ -5637,11 +5971,14 @@
     "useContasPagarPaginated",
     "useContasReceber",
     "useContasReceberPaginated",
+    "useContext",
     "useCreateContaPagar",
     "useCriarEmpresa",
     "useDashboardKPIs",
+    "useDefinirEmpresaPadrao",
     "useDeleteContaPagar",
     "useEffect",
+    "useEmpresaScope",
     "useEmpresas",
     "useExcluirEmpresa",
     "useFornecedores",
@@ -5662,11 +5999,13 @@
     "useState",
     "useToast",
     "useTransform",
-    "useUpdateContaPagar"
+    "useUpdateContaPagar",
+    "useUserEmpresas"
    ],
    "hooks_locais": [
     "useAllEmpresas",
     "useAtualizarEmpresa",
+    "useAuth",
     "useCelebrations",
     "useCentrosCusto",
     "useClientes",
@@ -5681,7 +6020,9 @@
     "useCreateContaPagar",
     "useCriarEmpresa",
     "useDashboardKPIs",
+    "useDefinirEmpresaPadrao",
     "useDeleteContaPagar",
+    "useEmpresaScope",
     "useEmpresas",
     "useExcluirEmpresa",
     "useFornecedores",
@@ -5691,7 +6032,8 @@
     "useResolucaoCnae",
     "useSoundFeedback",
     "useToast",
-    "useUpdateContaPagar"
+    "useUpdateContaPagar",
+    "useUserEmpresas"
    ],
    "tabelas": [
     "aliquotas_interestaduais",
@@ -5714,20 +6056,24 @@
     "protocolos_st_ufs",
     "regras_roteamento_financeiro",
     "ufs",
+    "user_empresas",
     "vw_contas_pagar_painel",
     "vw_contas_receber_painel"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "registrar_auditoria_config"
+   ],
    "edges": [
     "external-data"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "button",
     "dialog",
     "status"
    ],
-   "arquivos_puxados": 74
+   "arquivos_puxados": 86
   },
   {
    "protegida": true,
@@ -5746,6 +6092,7 @@
    "hooks": [
     "useAuth",
     "useCallback",
+    "useConfirm",
     "useContext",
     "useCreateConversation",
     "useDefinirEmpresaPadrao",
@@ -5775,6 +6122,7 @@
    ],
    "hooks_locais": [
     "useAuth",
+    "useConfirm",
     "useCreateConversation",
     "useDefinirEmpresaPadrao",
     "useDeleteConversation",
@@ -5818,12 +6166,14 @@
    "flags": [],
    "papeis": [
     "assistant",
+    "button",
     "dialog",
+    "presentation",
     "progressbar",
     "status",
     "user"
    ],
-   "arquivos_puxados": 53
+   "arquivos_puxados": 58
   },
   {
    "protegida": true,
@@ -5857,7 +6207,6 @@
     "useSoundFeedback",
     "useSpring",
     "useState",
-    "useToast",
     "useTransform",
     "useUpdateContaPagar"
    ],
@@ -5870,7 +6219,6 @@
     "useCreateContaPagar",
     "useDeleteContaPagar",
     "useSoundFeedback",
-    "useToast",
     "useUpdateContaPagar"
    ],
    "tabelas": [
@@ -5894,9 +6242,11 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "button",
+    "dialog",
     "status"
    ],
-   "arquivos_puxados": 31
+   "arquivos_puxados": 37
   },
   {
    "protegida": true,
@@ -5916,6 +6266,7 @@
     "useAuth",
     "useCallback",
     "useContext",
+    "useEffect",
     "useFluxoCaixaHistorico",
     "useFluxoCaixaKPIs",
     "useFluxoCaixaPage",
@@ -5924,9 +6275,11 @@
     "useMotionValue",
     "useQuery",
     "useQuickDateFilter",
+    "useSearchParams",
     "useSpring",
     "useState",
-    "useTransform"
+    "useTransform",
+    "useUrlTab"
    ],
    "hooks_locais": [
     "useAuth",
@@ -5934,7 +6287,8 @@
     "useFluxoCaixaKPIs",
     "useFluxoCaixaPage",
     "useFluxoCaixaProjetado",
-    "useQuickDateFilter"
+    "useQuickDateFilter",
+    "useUrlTab"
    ],
    "tabelas": [
     "contas_bancarias",
@@ -5951,9 +6305,10 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "button",
     "progressbar"
    ],
-   "arquivos_puxados": 51
+   "arquivos_puxados": 57
   },
   {
    "protegida": true,
@@ -5998,10 +6353,12 @@
     "useFornecedoresPaginated",
     "useId",
     "useInvalidateRelatedQueries",
+    "useLocation",
     "useManagedFilters",
     "useMemo",
     "useMotionValue",
     "useMutation",
+    "useNavigate",
     "useNumericInput",
     "usePrefetchCriticalData",
     "useQuery",
@@ -6009,9 +6366,11 @@
     "useRef",
     "useScrollPosition",
     "useSearchInput",
+    "useSmartBack",
     "useSoundFeedback",
     "useSpring",
     "useState",
+    "useSyncExternalStore",
     "useThrottledCallback",
     "useToast",
     "useTransform",
@@ -6048,6 +6407,7 @@
     "usePrefetchCriticalData",
     "useScrollPosition",
     "useSearchInput",
+    "useSmartBack",
     "useSoundFeedback",
     "useThrottledCallback",
     "useToast",
@@ -6083,10 +6443,11 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "button",
     "dialog",
     "status"
    ],
-   "arquivos_puxados": 88
+   "arquivos_puxados": 100
   },
   {
    "protegida": true,
@@ -6137,9 +6498,10 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "button",
     "progressbar"
    ],
-   "arquivos_puxados": 31
+   "arquivos_puxados": 34
   },
   {
    "protegida": true,
@@ -6220,9 +6582,10 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "button",
     "progressbar"
    ],
-   "arquivos_puxados": 34
+   "arquivos_puxados": 36
   },
   {
    "protegida": true,
@@ -6240,6 +6603,7 @@
    "redireciona": null,
    "hooks": [
     "useAuth",
+    "useCallback",
     "useContext",
     "useCreateMeta",
     "useDefinirEmpresaPadrao",
@@ -6247,15 +6611,19 @@
     "useEffect",
     "useEmpresaScope",
     "useHistoricoScoreSaude",
+    "useLocation",
     "useMemo",
     "useMetasFinanceiras",
     "useMotionValue",
     "useMutation",
+    "useNavigate",
     "useQuery",
     "useQueryClient",
     "useRecomendacoesIA",
+    "useSmartBack",
     "useSpring",
     "useState",
+    "useSyncExternalStore",
     "useTransform",
     "useUpdateMeta",
     "useUserEmpresas"
@@ -6269,6 +6637,7 @@
     "useHistoricoScoreSaude",
     "useMetasFinanceiras",
     "useRecomendacoesIA",
+    "useSmartBack",
     "useUpdateMeta",
     "useUserEmpresas"
    ],
@@ -6287,8 +6656,11 @@
    "edges": [],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 39
+   "papeis": [
+    "button",
+    "dialog"
+   ],
+   "arquivos_puxados": 46
   },
   {
    "protegida": true,
@@ -6307,8 +6679,10 @@
    "hooks": [
     "useAuth",
     "useCallback",
+    "useConfirm",
     "useContext",
     "useEffect",
+    "useId",
     "useLastSsoProfileSync",
     "useMemo",
     "useMotionValue",
@@ -6320,6 +6694,7 @@
    ],
    "hooks_locais": [
     "useAuth",
+    "useConfirm",
     "useLastSsoProfileSync",
     "useWebAuthn"
    ],
@@ -6335,9 +6710,11 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
-    "alert"
+    "alert",
+    "button",
+    "dialog"
    ],
-   "arquivos_puxados": 25
+   "arquivos_puxados": 30
   },
   {
    "protegida": true,
@@ -6354,6 +6731,7 @@
    "definida_em": "src/routes/geralRoutes.tsx",
    "redireciona": null,
    "hooks": [
+    "useCallback",
     "useCancelTransferencia",
     "useCreateMovimentacao",
     "useCreateTransferencia",
@@ -6362,10 +6740,12 @@
     "useFormasPagamento",
     "useHighlightFromUrl",
     "useListRef",
+    "useLocation",
     "useMemo",
     "useMotionValue",
     "useMovimentacoes",
     "useMutation",
+    "useNavigationType",
     "usePlanoContas",
     "useQuery",
     "useQueryClient",
@@ -6373,7 +6753,8 @@
     "useSpring",
     "useState",
     "useTransferencias",
-    "useTransform"
+    "useTransform",
+    "useVirtualListScrollRestoration"
    ],
    "hooks_locais": [
     "useCancelTransferencia",
@@ -6384,7 +6765,8 @@
     "useHighlightFromUrl",
     "useMovimentacoes",
     "usePlanoContas",
-    "useTransferencias"
+    "useTransferencias",
+    "useVirtualListScrollRestoration"
    ],
    "tabelas": [
     "formas_pagamento",
@@ -6399,9 +6781,10 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
-    "alert"
+    "alert",
+    "button"
    ],
-   "arquivos_puxados": 23
+   "arquivos_puxados": 28
   },
   {
    "protegida": true,
@@ -6426,6 +6809,7 @@
     "useClassificacaoTributaria",
     "useClientes",
     "useClientesPaginated",
+    "useConfirm",
     "useContasBancarias",
     "useContasPagar",
     "useContasPagarPaginated",
@@ -6441,6 +6825,7 @@
     "useEmpresas",
     "useFornecedores",
     "useFornecedoresPaginated",
+    "useId",
     "useMemo",
     "useMotionValue",
     "useMutation",
@@ -6466,6 +6851,7 @@
     "useClassificacaoTributaria",
     "useClientes",
     "useClientesPaginated",
+    "useConfirm",
     "useContasBancarias",
     "useContasPagar",
     "useContasPagarPaginated",
@@ -6532,9 +6918,12 @@
    "flags": [],
    "papeis": [
     "alert",
+    "button",
+    "dialog",
+    "group",
     "progressbar"
    ],
-   "arquivos_puxados": 135
+   "arquivos_puxados": 144
   },
   {
    "protegida": true,
@@ -6551,32 +6940,48 @@
    "definida_em": "src/routes/geralRoutes.tsx",
    "redireciona": null,
    "hooks": [
+    "useAuth",
+    "useContext",
+    "useDefinirEmpresaPadrao",
+    "useEmpresaScope",
     "useMemo",
     "useMotionValue",
     "useMutation",
     "useQuery",
+    "useQueryClient",
     "useSpring",
     "useState",
-    "useTransform"
+    "useTransform",
+    "useUserEmpresas"
    ],
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useAuth",
+    "useDefinirEmpresaPadrao",
+    "useEmpresaScope",
+    "useUserEmpresas"
+   ],
    "tabelas": [
     "centros_custo",
     "contas_pagar",
     "contas_receber",
+    "empresas",
     "frontend_error_logs",
-    "frontend_performance_logs"
+    "frontend_performance_logs",
+    "user_empresas"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "registrar_auditoria_config"
+   ],
    "edges": [
     "insights-relatorio"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "button",
     "progressbar"
    ],
-   "arquivos_puxados": 22
+   "arquivos_puxados": 30
   },
   {
    "protegida": true,
@@ -6607,13 +7012,17 @@
     "useDeleteCategoria",
     "useEffect",
     "useEmpresaScope",
+    "useLocation",
     "useMemo",
     "useMotionValue",
     "useMutation",
+    "useNavigate",
     "useQuery",
     "useQueryClient",
+    "useSmartBack",
     "useSpring",
     "useState",
+    "useSyncExternalStore",
     "useTransform",
     "useUpdateBudget",
     "useUpdateCategoria",
@@ -6631,6 +7040,7 @@
     "useDeleteBudget",
     "useDeleteCategoria",
     "useEmpresaScope",
+    "useSmartBack",
     "useUpdateBudget",
     "useUpdateCategoria",
     "useUserEmpresas"
@@ -6651,9 +7061,11 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "button",
+    "dialog",
     "progressbar"
    ],
-   "arquivos_puxados": 43
+   "arquivos_puxados": 50
   },
   {
    "protegida": true,
@@ -6674,6 +7086,7 @@
     "useAtualizarMembro",
     "useAtualizarOrganizacao",
     "useAuth",
+    "useCallback",
     "useContext",
     "useConvitesOrganizacao",
     "useCriarConvite",
@@ -6682,16 +7095,20 @@
     "useEffect",
     "useEmpresaScope",
     "useExcluirOrganizacao",
+    "useLocation",
     "useMembrosOrganizacao",
     "useMemo",
     "useMotionValue",
     "useMutation",
+    "useNavigate",
     "useOrganizacoes",
     "useQuery",
     "useQueryClient",
     "useRevogarConvite",
+    "useSmartBack",
     "useSpring",
     "useState",
+    "useSyncExternalStore",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -6709,6 +7126,7 @@
     "useMembrosOrganizacao",
     "useOrganizacoes",
     "useRevogarConvite",
+    "useSmartBack",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -6733,9 +7151,11 @@
    "papeis": [
     "MEMBRO",
     "RESPONSAVEL",
-    "alert"
+    "alert",
+    "button",
+    "dialog"
    ],
-   "arquivos_puxados": 42
+   "arquivos_puxados": 49
   },
   {
    "protegida": true,
@@ -6811,8 +7231,11 @@
    "edges": [],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 35
+   "papeis": [
+    "button",
+    "dialog"
+   ],
+   "arquivos_puxados": 41
   },
   {
    "protegida": true,
@@ -6840,6 +7263,7 @@
     "useClientesPaginated",
     "useConfetti",
     "useConfiguracaoAprovacao",
+    "useConfirm",
     "useContasBancarias",
     "useContasPagar",
     "useContasPagarPaginated",
@@ -6849,13 +7273,16 @@
     "useCreateContaPagar",
     "useCreatePixTemplate",
     "useDashboardKPIs",
+    "useDefinirEmpresaPadrao",
     "useDeleteContaPagar",
     "useDeletePixTemplate",
     "useEffect",
+    "useEmpresaScope",
     "useEmpresas",
     "useFornecedores",
     "useFornecedoresPaginated",
     "useHaptic",
+    "useId",
     "useIncrementTemplateUso",
     "useMemo",
     "useMotionValue",
@@ -6868,9 +7295,9 @@
     "useSoundFeedback",
     "useSpring",
     "useState",
-    "useToast",
     "useTransform",
-    "useUpdateContaPagar"
+    "useUpdateContaPagar",
+    "useUserEmpresas"
    ],
    "hooks_locais": [
     "useAprovarSolicitacao",
@@ -6882,6 +7309,7 @@
     "useClientesPaginated",
     "useConfetti",
     "useConfiguracaoAprovacao",
+    "useConfirm",
     "useContasBancarias",
     "useContasPagar",
     "useContasPagarPaginated",
@@ -6890,8 +7318,10 @@
     "useCreateContaPagar",
     "useCreatePixTemplate",
     "useDashboardKPIs",
+    "useDefinirEmpresaPadrao",
     "useDeleteContaPagar",
     "useDeletePixTemplate",
+    "useEmpresaScope",
     "useEmpresas",
     "useFornecedores",
     "useFornecedoresPaginated",
@@ -6901,8 +7331,8 @@
     "useRejeitarSolicitacao",
     "useSolicitacoesPendentes",
     "useSoundFeedback",
-    "useToast",
-    "useUpdateContaPagar"
+    "useUpdateContaPagar",
+    "useUserEmpresas"
    ],
    "tabelas": [
     "aprovacao_comentarios",
@@ -6927,11 +7357,13 @@
     "regras_roteamento_financeiro",
     "solicitacoes_aprovacao",
     "transferencias",
+    "user_empresas",
     "vw_contas_pagar_painel",
     "vw_contas_receber_painel"
    ],
    "rpcs": [
-    "aprovar_solicitacao_pagamento"
+    "aprovar_solicitacao_pagamento",
+    "registrar_auditoria_config"
    ],
    "edges": [
     "asaas-proxy",
@@ -6939,8 +7371,11 @@
    ],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 64
+   "papeis": [
+    "button",
+    "dialog"
+   ],
+   "arquivos_puxados": 74
   },
   {
    "protegida": true,
@@ -7089,10 +7524,11 @@
    "flags": [],
    "papeis": [
     "alert",
+    "button",
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 174
+   "arquivos_puxados": 180
   },
   {
    "protegida": true,
@@ -7241,10 +7677,11 @@
    "flags": [],
    "papeis": [
     "alert",
+    "button",
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 174
+   "arquivos_puxados": 180
   },
   {
    "protegida": true,
@@ -7285,9 +7722,11 @@
     "useFornecedores",
     "useFornecedoresPaginated",
     "useInadimplenciaPorMes",
+    "useLocation",
     "useMemo",
     "useMotionValue",
     "useMutation",
+    "useNavigate",
     "useQuery",
     "useQueryClient",
     "useReceitasPorCliente",
@@ -7295,12 +7734,16 @@
     "useRelatorioKPIs",
     "useRelatoriosAgendados",
     "useResumosSemanais",
+    "useSearchParams",
+    "useSmartBack",
     "useSoundFeedback",
     "useSpring",
     "useState",
+    "useSyncExternalStore",
     "useToast",
     "useTransform",
     "useUpdateContaPagar",
+    "useUrlTab",
     "useUserEmpresas"
    ],
    "hooks_locais": [
@@ -7330,9 +7773,11 @@
     "useRelatorioKPIs",
     "useRelatoriosAgendados",
     "useResumosSemanais",
+    "useSmartBack",
     "useSoundFeedback",
     "useToast",
     "useUpdateContaPagar",
+    "useUrlTab",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -7366,9 +7811,11 @@
    "flags": [],
    "papeis": [
     "alert",
+    "button",
+    "dialog",
     "progressbar"
    ],
-   "arquivos_puxados": 92
+   "arquivos_puxados": 104
   },
   {
    "protegida": false,
@@ -7383,14 +7830,23 @@
    "definida_em": "src/App.tsx",
    "redireciona": null,
    "hooks": [
+    "useAuth",
+    "useCallback",
+    "useContext",
     "useEffect",
+    "useLocation",
     "useMotionValue",
     "useNavigate",
+    "useSmartBack",
     "useSpring",
     "useState",
+    "useSyncExternalStore",
     "useTransform"
    ],
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useAuth",
+    "useSmartBack"
+   ],
    "tabelas": [
     "frontend_error_logs",
     "frontend_performance_logs"
@@ -7399,8 +7855,11 @@
    "edges": [],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 13
+   "papeis": [
+    "button",
+    "dialog"
+   ],
+   "arquivos_puxados": 21
   },
   {
    "protegida": true,
@@ -7419,9 +7878,11 @@
    "hooks": [
     "useAuth",
     "useCallback",
+    "useConfirm",
     "useContext",
     "useDeviceDetection",
     "useEffect",
+    "useId",
     "useIpMaskPreference",
     "useMFA",
     "useMotionValue",
@@ -7430,16 +7891,20 @@
     "useQuery",
     "useQueryClient",
     "useRateLimitLogs",
+    "useRef",
     "useSearchParams",
     "useSecurityAlerts",
     "useSessions",
     "useSpring",
     "useState",
+    "useStepBackHandler",
     "useTransform",
+    "useUnsavedChangesGuard",
     "useUrlTab"
    ],
    "hooks_locais": [
     "useAuth",
+    "useConfirm",
     "useDeviceDetection",
     "useIpMaskPreference",
     "useMFA",
@@ -7447,6 +7912,8 @@
     "useRateLimitLogs",
     "useSecurityAlerts",
     "useSessions",
+    "useStepBackHandler",
+    "useUnsavedChangesGuard",
     "useUrlTab"
    ],
    "tabelas": [
@@ -7469,16 +7936,19 @@
    "rpcs": [],
    "edges": [
     "send-device-alert",
-    "send-push-notification"
+    "send-push-notification",
+    "validate-ip-geo"
    ],
    "canais_realtime": [
     "security-alerts-realtime-${Math.random().toString(36).slice(2, 8)}"
    ],
    "flags": [],
    "papeis": [
-    "alert"
+    "alert",
+    "button",
+    "dialog"
    ],
-   "arquivos_puxados": 46
+   "arquivos_puxados": 53
   },
   {
    "protegida": true,
@@ -7513,8 +7983,10 @@
    "edges": [],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 22
+   "papeis": [
+    "button"
+   ],
+   "arquivos_puxados": 24
   },
   {
    "protegida": false,
@@ -7529,13 +8001,23 @@
    "definida_em": "src/App.tsx",
    "redireciona": null,
    "hooks": [
+    "useAuth",
+    "useCallback",
+    "useContext",
+    "useLocation",
     "useMotionValue",
+    "useNavigate",
     "useQuery",
+    "useSmartBack",
     "useSpring",
     "useState",
+    "useSyncExternalStore",
     "useTransform"
    ],
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useAuth",
+    "useSmartBack"
+   ],
    "tabelas": [
     "frontend_error_logs",
     "frontend_performance_logs"
@@ -7547,9 +8029,11 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "button",
+    "dialog",
     "progressbar"
    ],
-   "arquivos_puxados": 14
+   "arquivos_puxados": 21
   },
   {
    "protegida": true,
@@ -7577,8 +8061,10 @@
    "edges": [],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 7
+   "papeis": [
+    "button"
+   ],
+   "arquivos_puxados": 9
   },
   {
    "protegida": true,
@@ -7595,6 +8081,7 @@
    "definida_em": "src/routes/financeiroRoutes.tsx",
    "redireciona": null,
    "hooks": [
+    "useAuth",
     "useCallback",
     "useCentrosCusto",
     "useClientes",
@@ -7607,8 +8094,10 @@
     "useContext",
     "useCreateContaPagar",
     "useDashboardKPIs",
+    "useDefinirEmpresaPadrao",
     "useDeleteContaPagar",
     "useEffect",
+    "useEmpresaScope",
     "useEmpresas",
     "useFormContext",
     "useFormField",
@@ -7624,9 +8113,11 @@
     "useSpring",
     "useState",
     "useTransform",
-    "useUpdateContaPagar"
+    "useUpdateContaPagar",
+    "useUserEmpresas"
    ],
    "hooks_locais": [
+    "useAuth",
     "useCentrosCusto",
     "useClientes",
     "useClientesPaginated",
@@ -7637,12 +8128,15 @@
     "useContasReceberPaginated",
     "useCreateContaPagar",
     "useDashboardKPIs",
+    "useDefinirEmpresaPadrao",
     "useDeleteContaPagar",
+    "useEmpresaScope",
     "useEmpresas",
     "useFornecedores",
     "useFornecedoresPaginated",
     "useSoundFeedback",
-    "useUpdateContaPagar"
+    "useUpdateContaPagar",
+    "useUserEmpresas"
    ],
    "tabelas": [
     "boletos",
@@ -7657,19 +8151,23 @@
     "frontend_performance_logs",
     "regras_roteamento_financeiro",
     "transferencias",
+    "user_empresas",
     "vw_contas_pagar_painel",
     "vw_contas_receber_painel"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "registrar_auditoria_config"
+   ],
    "edges": [
     "external-data"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "button",
     "progressbar"
    ],
-   "arquivos_puxados": 43
+   "arquivos_puxados": 51
   },
   {
    "protegida": false,
@@ -7702,8 +8200,10 @@
    "edges": [],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 9
+   "papeis": [
+    "button"
+   ],
+   "arquivos_puxados": 11
   },
   {
    "protegida": true,
@@ -7743,9 +8243,11 @@
     "useFechamentoTributario",
     "useHeatmapTributario",
     "useListaNotasFiscaisOCR",
+    "useLocation",
     "useMemo",
     "useMotionValue",
     "useMutation",
+    "useNavigate",
     "useOportunidadesElisao",
     "usePrevisaoTributaria",
     "useProcessarNFMutation",
@@ -7758,8 +8260,10 @@
     "useResizableSheet",
     "useSalvarConformidadeSnapshots",
     "useSimulacaoRegimes",
+    "useSmartBack",
     "useSpring",
     "useState",
+    "useSyncExternalStore",
     "useToast",
     "useTransform",
     "useUserEmpresas"
@@ -7794,6 +8298,7 @@
     "useRelatoriosTributariosAgendados",
     "useSalvarConformidadeSnapshots",
     "useSimulacaoRegimes",
+    "useSmartBack",
     "useToast",
     "useUserEmpresas"
    ],
@@ -7859,12 +8364,14 @@
     "ORIGEM",
     "alert",
     "assistant",
+    "button",
+    "dialog",
     "img",
     "presentation",
     "progressbar",
     "user"
    ],
-   "arquivos_puxados": 162
+   "arquivos_puxados": 174
   },
   {
    "protegida": true,
@@ -7894,9 +8401,10 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
-    "alert"
+    "alert",
+    "button"
    ],
-   "arquivos_puxados": 7
+   "arquivos_puxados": 8
   },
   {
    "protegida": true,
@@ -7915,17 +8423,22 @@
    "hooks": [
     "useAuditoriaCompliance",
     "useAuth",
+    "useCallback",
     "useContext",
     "useDefinirEmpresaPadrao",
     "useEffect",
     "useEmpresaScope",
+    "useLocation",
     "useMemo",
     "useMotionValue",
     "useMutation",
+    "useNavigate",
     "useQuery",
     "useQueryClient",
+    "useSmartBack",
     "useSpring",
     "useState",
+    "useSyncExternalStore",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -7934,6 +8447,7 @@
     "useAuth",
     "useDefinirEmpresaPadrao",
     "useEmpresaScope",
+    "useSmartBack",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -7952,9 +8466,11 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "button",
+    "dialog",
     "progressbar"
    ],
-   "arquivos_puxados": 54
+   "arquivos_puxados": 60
   },
   {
    "protegida": true,
@@ -7972,21 +8488,26 @@
    "redireciona": null,
    "hooks": [
     "useAuth",
+    "useCallback",
     "useCatalogosFiscais",
     "useContext",
     "useDefinirEmpresaPadrao",
     "useEffect",
     "useEmpresaScope",
+    "useLocation",
     "useMemo",
     "useMotionValue",
     "useMutation",
+    "useNavigate",
     "useOverlayRejeicoesAuditoria",
     "useQuery",
     "useQueryClient",
     "useRegistrarRejeicoesOverlay",
     "useResolverRejeicaoOverlay",
+    "useSmartBack",
     "useSpring",
     "useState",
+    "useSyncExternalStore",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -7998,6 +8519,7 @@
     "useOverlayRejeicoesAuditoria",
     "useRegistrarRejeicoesOverlay",
     "useResolverRejeicaoOverlay",
+    "useSmartBack",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -8028,9 +8550,11 @@
     "AMBOS",
     "DESTINO",
     "ORIGEM",
-    "alert"
+    "alert",
+    "button",
+    "dialog"
    ],
-   "arquivos_puxados": 65
+   "arquivos_puxados": 74
   },
   {
    "protegida": true,
@@ -8084,8 +8608,10 @@
    "edges": [],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 54
+   "papeis": [
+    "button"
+   ],
+   "arquivos_puxados": 59
   },
   {
    "protegida": true,
@@ -8109,13 +8635,17 @@
     "useDefinirEmpresaPadrao",
     "useEffect",
     "useEmpresaScope",
+    "useLocation",
     "useMemo",
     "useMotionValue",
     "useMutation",
+    "useNavigate",
     "useQuery",
     "useQueryClient",
+    "useSmartBack",
     "useSpring",
     "useState",
+    "useSyncExternalStore",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -8124,6 +8654,7 @@
     "useCashbackSimulador",
     "useDefinirEmpresaPadrao",
     "useEmpresaScope",
+    "useSmartBack",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -8138,8 +8669,11 @@
    "edges": [],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 54
+   "papeis": [
+    "button",
+    "dialog"
+   ],
+   "arquivos_puxados": 61
   },
   {
    "protegida": true,
@@ -8157,18 +8691,23 @@
    "redireciona": null,
    "hooks": [
     "useAuth",
+    "useCallback",
     "useCatalogosFiscais",
     "useContext",
     "useDefinirEmpresaPadrao",
     "useEffect",
     "useEmpresaScope",
+    "useLocation",
     "useMemo",
     "useMotionValue",
     "useMutation",
+    "useNavigate",
     "useQuery",
     "useQueryClient",
+    "useSmartBack",
     "useSpring",
     "useState",
+    "useSyncExternalStore",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -8177,6 +8716,7 @@
     "useCatalogosFiscais",
     "useDefinirEmpresaPadrao",
     "useEmpresaScope",
+    "useSmartBack",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -8204,9 +8744,11 @@
     "AMBOS",
     "DESTINO",
     "ORIGEM",
-    "alert"
+    "alert",
+    "button",
+    "dialog"
    ],
-   "arquivos_puxados": 61
+   "arquivos_puxados": 68
   },
   {
    "protegida": true,
@@ -8263,9 +8805,10 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
-    "alert"
+    "alert",
+    "button"
    ],
-   "arquivos_puxados": 30
+   "arquivos_puxados": 32
   },
   {
    "protegida": true,
@@ -8283,19 +8826,24 @@
    "redireciona": null,
    "hooks": [
     "useAuth",
+    "useCallback",
     "useComparativoRegimes",
     "useContext",
     "useDefinirEmpresaPadrao",
     "useEffect",
     "useEmpresaScope",
+    "useLocation",
     "useMemo",
     "useMotionValue",
     "useMutation",
+    "useNavigate",
     "useQuery",
     "useQueryClient",
     "useRegimesEspeciaisEmpresa",
+    "useSmartBack",
     "useSpring",
     "useState",
+    "useSyncExternalStore",
     "useTransform",
     "useUpdateRegimeEspecial",
     "useUserEmpresas"
@@ -8306,6 +8854,7 @@
     "useDefinirEmpresaPadrao",
     "useEmpresaScope",
     "useRegimesEspeciaisEmpresa",
+    "useSmartBack",
     "useUpdateRegimeEspecial",
     "useUserEmpresas"
    ],
@@ -8322,8 +8871,11 @@
    "edges": [],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 58
+   "papeis": [
+    "button",
+    "dialog"
+   ],
+   "arquivos_puxados": 65
   },
   {
    "protegida": true,
@@ -8341,18 +8893,23 @@
    "redireciona": null,
    "hooks": [
     "useAuth",
+    "useCallback",
     "useComparativoConformidade",
     "useContext",
     "useDefinirEmpresaPadrao",
     "useEffect",
     "useEmpresaScope",
+    "useLocation",
     "useMemo",
     "useMotionValue",
     "useMutation",
+    "useNavigate",
     "useQuery",
     "useQueryClient",
+    "useSmartBack",
     "useSpring",
     "useState",
+    "useSyncExternalStore",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -8361,6 +8918,7 @@
     "useComparativoConformidade",
     "useDefinirEmpresaPadrao",
     "useEmpresaScope",
+    "useSmartBack",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -8378,9 +8936,11 @@
    "flags": [],
    "papeis": [
     "alert",
+    "button",
+    "dialog",
     "presentation"
    ],
-   "arquivos_puxados": 53
+   "arquivos_puxados": 60
   },
   {
    "protegida": true,
@@ -8406,13 +8966,17 @@
     "useDefinirEmpresaPadrao",
     "useEffect",
     "useEmpresaScope",
+    "useLocation",
     "useMemo",
     "useMotionValue",
     "useMutation",
+    "useNavigate",
     "useQuery",
     "useQueryClient",
+    "useSmartBack",
     "useSpring",
     "useState",
+    "useSyncExternalStore",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -8423,6 +8987,7 @@
     "useCreditosTributarios",
     "useDefinirEmpresaPadrao",
     "useEmpresaScope",
+    "useSmartBack",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -8441,10 +9006,12 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "button",
+    "dialog",
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 59
+   "arquivos_puxados": 65
   },
   {
    "protegida": true,
@@ -8462,6 +9029,7 @@
    "redireciona": null,
    "hooks": [
     "useAuth",
+    "useCallback",
     "useCatalogoCclasstrib",
     "useClassificacaoTributaria",
     "useConsultaCNAE",
@@ -8471,13 +9039,17 @@
     "useDefinirEmpresaPadrao",
     "useEffect",
     "useEmpresaScope",
+    "useLocation",
     "useMemo",
     "useMotionValue",
     "useMutation",
+    "useNavigate",
     "useQuery",
     "useQueryClient",
+    "useSmartBack",
     "useSpring",
     "useState",
+    "useSyncExternalStore",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -8490,6 +9062,7 @@
     "useConsultaUF",
     "useDefinirEmpresaPadrao",
     "useEmpresaScope",
+    "useSmartBack",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -8518,8 +9091,11 @@
    ],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 66
+   "papeis": [
+    "button",
+    "dialog"
+   ],
+   "arquivos_puxados": 75
   },
   {
    "protegida": true,
@@ -8537,17 +9113,22 @@
    "redireciona": null,
    "hooks": [
     "useAuth",
+    "useCallback",
     "useContext",
     "useDefinirEmpresaPadrao",
     "useEffect",
     "useEmpresaScope",
+    "useLocation",
     "useMemo",
     "useMotionValue",
     "useMutation",
+    "useNavigate",
     "useQuery",
     "useQueryClient",
+    "useSmartBack",
     "useSpring",
     "useState",
+    "useSyncExternalStore",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -8555,6 +9136,7 @@
     "useAuth",
     "useDefinirEmpresaPadrao",
     "useEmpresaScope",
+    "useSmartBack",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -8570,9 +9152,11 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
-    "alert"
+    "alert",
+    "button",
+    "dialog"
    ],
-   "arquivos_puxados": 46
+   "arquivos_puxados": 54
   },
   {
    "protegida": true,
@@ -8612,9 +9196,11 @@
     "useFechamentoTributario",
     "useHeatmapTributario",
     "useListaNotasFiscaisOCR",
+    "useLocation",
     "useMemo",
     "useMotionValue",
     "useMutation",
+    "useNavigate",
     "useOportunidadesElisao",
     "usePrevisaoTributaria",
     "useProcessarNFMutation",
@@ -8627,8 +9213,10 @@
     "useResizableSheet",
     "useSalvarConformidadeSnapshots",
     "useSimulacaoRegimes",
+    "useSmartBack",
     "useSpring",
     "useState",
+    "useSyncExternalStore",
     "useToast",
     "useTransform",
     "useUserEmpresas"
@@ -8663,6 +9251,7 @@
     "useRelatoriosTributariosAgendados",
     "useSalvarConformidadeSnapshots",
     "useSimulacaoRegimes",
+    "useSmartBack",
     "useToast",
     "useUserEmpresas"
    ],
@@ -8728,12 +9317,14 @@
     "ORIGEM",
     "alert",
     "assistant",
+    "button",
+    "dialog",
     "img",
     "presentation",
     "progressbar",
     "user"
    ],
-   "arquivos_puxados": 162
+   "arquivos_puxados": 174
   },
   {
    "protegida": true,
@@ -8751,18 +9342,23 @@
    "redireciona": null,
    "hooks": [
     "useAuth",
+    "useCallback",
     "useContext",
     "useDefinirEmpresaPadrao",
     "useEffect",
     "useEmpresaScope",
     "useFechamentoTributario",
+    "useLocation",
     "useMemo",
     "useMotionValue",
     "useMutation",
+    "useNavigate",
     "useQuery",
     "useQueryClient",
+    "useSmartBack",
     "useSpring",
     "useState",
+    "useSyncExternalStore",
     "useToast",
     "useTransform",
     "useUserEmpresas"
@@ -8772,6 +9368,7 @@
     "useDefinirEmpresaPadrao",
     "useEmpresaScope",
     "useFechamentoTributario",
+    "useSmartBack",
     "useToast",
     "useUserEmpresas"
    ],
@@ -8791,9 +9388,11 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
-    "alert"
+    "alert",
+    "button",
+    "dialog"
    ],
-   "arquivos_puxados": 37
+   "arquivos_puxados": 43
   },
   {
    "protegida": true,
@@ -8811,17 +9410,22 @@
    "redireciona": null,
    "hooks": [
     "useAuth",
+    "useCallback",
     "useContext",
     "useDefinirEmpresaPadrao",
     "useEffect",
     "useEmpresaScope",
+    "useLocation",
     "useMemo",
     "useMotionValue",
     "useMutation",
+    "useNavigate",
     "useQuery",
     "useQueryClient",
+    "useSmartBack",
     "useSpring",
     "useState",
+    "useSyncExternalStore",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -8829,6 +9433,7 @@
     "useAuth",
     "useDefinirEmpresaPadrao",
     "useEmpresaScope",
+    "useSmartBack",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -8844,9 +9449,11 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
-    "alert"
+    "alert",
+    "button",
+    "dialog"
    ],
-   "arquivos_puxados": 43
+   "arquivos_puxados": 50
   },
   {
    "protegida": true,
@@ -8864,17 +9471,22 @@
    "redireciona": null,
    "hooks": [
     "useAuth",
+    "useCallback",
     "useContext",
     "useDefinirEmpresaPadrao",
     "useEffect",
     "useEmpresaScope",
+    "useLocation",
     "useMemo",
     "useMotionValue",
     "useMutation",
+    "useNavigate",
     "useQuery",
     "useQueryClient",
+    "useSmartBack",
     "useSpring",
     "useState",
+    "useSyncExternalStore",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -8882,6 +9494,7 @@
     "useAuth",
     "useDefinirEmpresaPadrao",
     "useEmpresaScope",
+    "useSmartBack",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -8897,8 +9510,11 @@
    "edges": [],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 34
+   "papeis": [
+    "button",
+    "dialog"
+   ],
+   "arquivos_puxados": 41
   },
   {
    "protegida": true,
@@ -8954,11 +9570,12 @@
    "flags": [],
    "papeis": [
     "alert",
+    "button",
     "img",
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 30
+   "arquivos_puxados": 33
   },
   {
    "protegida": true,
@@ -8976,18 +9593,23 @@
    "redireciona": null,
    "hooks": [
     "useAuth",
+    "useCallback",
     "useCatalogosFiscais",
     "useContext",
     "useDefinirEmpresaPadrao",
     "useEffect",
     "useEmpresaScope",
+    "useLocation",
     "useMemo",
     "useMotionValue",
     "useMutation",
+    "useNavigate",
     "useQuery",
     "useQueryClient",
+    "useSmartBack",
     "useSpring",
     "useState",
+    "useSyncExternalStore",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -8996,6 +9618,7 @@
     "useCatalogosFiscais",
     "useDefinirEmpresaPadrao",
     "useEmpresaScope",
+    "useSmartBack",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -9023,9 +9646,11 @@
     "AMBOS",
     "DESTINO",
     "ORIGEM",
-    "alert"
+    "alert",
+    "button",
+    "dialog"
    ],
-   "arquivos_puxados": 72
+   "arquivos_puxados": 80
   },
   {
    "protegida": true,
@@ -9049,15 +9674,19 @@
     "useEffect",
     "useEmpresaScope",
     "useImportacaoXMLNFe",
+    "useLocation",
     "useMemo",
     "useMotionValue",
     "useMutation",
+    "useNavigate",
     "useNfeRecebidas",
     "useNotasFiscaisLocais",
     "useQuery",
     "useQueryClient",
+    "useSmartBack",
     "useSpring",
     "useState",
+    "useSyncExternalStore",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -9068,6 +9697,7 @@
     "useImportacaoXMLNFe",
     "useNfeRecebidas",
     "useNotasFiscaisLocais",
+    "useSmartBack",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -9099,9 +9729,11 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "button",
+    "dialog",
     "progressbar"
    ],
-   "arquivos_puxados": 74
+   "arquivos_puxados": 83
   },
   {
    "protegida": true,
@@ -9119,18 +9751,23 @@
    "redireciona": null,
    "hooks": [
     "useAuth",
+    "useCallback",
     "useContext",
     "useDefinirEmpresaPadrao",
     "useEffect",
     "useEmpresaScope",
     "useIncentivosFiscais",
+    "useLocation",
     "useMemo",
     "useMotionValue",
     "useMutation",
+    "useNavigate",
     "useQuery",
     "useQueryClient",
+    "useSmartBack",
     "useSpring",
     "useState",
+    "useSyncExternalStore",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -9139,6 +9776,7 @@
     "useDefinirEmpresaPadrao",
     "useEmpresaScope",
     "useIncentivosFiscais",
+    "useSmartBack",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -9155,9 +9793,11 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "button",
+    "dialog",
     "progressbar"
    ],
-   "arquivos_puxados": 44
+   "arquivos_puxados": 51
   },
   {
    "protegida": true,
@@ -9175,18 +9815,23 @@
    "redireciona": null,
    "hooks": [
     "useAuth",
+    "useCallback",
     "useCatalogoIssMunicipal",
     "useContext",
     "useDefinirEmpresaPadrao",
     "useEffect",
     "useEmpresaScope",
+    "useLocation",
     "useMemo",
     "useMotionValue",
     "useMutation",
+    "useNavigate",
     "useQuery",
     "useQueryClient",
+    "useSmartBack",
     "useSpring",
     "useState",
+    "useSyncExternalStore",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -9195,6 +9840,7 @@
     "useCatalogoIssMunicipal",
     "useDefinirEmpresaPadrao",
     "useEmpresaScope",
+    "useSmartBack",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -9219,9 +9865,11 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
-    "alert"
+    "alert",
+    "button",
+    "dialog"
    ],
-   "arquivos_puxados": 61
+   "arquivos_puxados": 69
   },
   {
    "protegida": true,
@@ -9239,17 +9887,22 @@
    "redireciona": null,
    "hooks": [
     "useAuth",
+    "useCallback",
     "useContext",
     "useDefinirEmpresaPadrao",
     "useEffect",
     "useEmpresaScope",
+    "useLocation",
     "useMemo",
     "useMotionValue",
     "useMutation",
+    "useNavigate",
     "useQuery",
     "useQueryClient",
+    "useSmartBack",
     "useSpring",
     "useState",
+    "useSyncExternalStore",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -9257,6 +9910,7 @@
     "useAuth",
     "useDefinirEmpresaPadrao",
     "useEmpresaScope",
+    "useSmartBack",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -9272,9 +9926,11 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
-    "alert"
+    "alert",
+    "button",
+    "dialog"
    ],
-   "arquivos_puxados": 47
+   "arquivos_puxados": 54
   },
   {
    "protegida": true,
@@ -9292,17 +9948,22 @@
    "redireciona": null,
    "hooks": [
     "useAuth",
+    "useCallback",
     "useContext",
     "useDefinirEmpresaPadrao",
     "useEffect",
     "useEmpresaScope",
+    "useLocation",
     "useMemo",
     "useMotionValue",
     "useMutation",
+    "useNavigate",
     "useQuery",
     "useQueryClient",
+    "useSmartBack",
     "useSpring",
     "useState",
+    "useSyncExternalStore",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -9310,6 +9971,7 @@
     "useAuth",
     "useDefinirEmpresaPadrao",
     "useEmpresaScope",
+    "useSmartBack",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -9325,9 +9987,11 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
-    "alert"
+    "alert",
+    "button",
+    "dialog"
    ],
-   "arquivos_puxados": 51
+   "arquivos_puxados": 59
   },
   {
    "protegida": true,
@@ -9392,8 +10056,10 @@
    ],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 30
+   "papeis": [
+    "button"
+   ],
+   "arquivos_puxados": 35
   },
   {
    "protegida": true,
@@ -9411,6 +10077,7 @@
    "redireciona": null,
    "hooks": [
     "useAuth",
+    "useCallback",
     "useConformidadeSnapshots",
     "useConformidadeSnapshotsDaEmpresa",
     "useContext",
@@ -9418,15 +10085,19 @@
     "useEffect",
     "useEmpresaScope",
     "useEntregasObrigacoes",
+    "useLocation",
     "useMemo",
     "useMotionValue",
     "useMutation",
+    "useNavigate",
     "useQuery",
     "useQueryClient",
     "useRegistrarEntregaObrigacao",
     "useSalvarConformidadeSnapshots",
+    "useSmartBack",
     "useSpring",
     "useState",
+    "useSyncExternalStore",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -9439,6 +10110,7 @@
     "useEntregasObrigacoes",
     "useRegistrarEntregaObrigacao",
     "useSalvarConformidadeSnapshots",
+    "useSmartBack",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -9457,10 +10129,12 @@
    "flags": [],
    "papeis": [
     "alert",
+    "button",
+    "dialog",
     "presentation",
     "progressbar"
    ],
-   "arquivos_puxados": 63
+   "arquivos_puxados": 71
   },
   {
    "protegida": true,
@@ -9478,18 +10152,23 @@
    "redireciona": null,
    "hooks": [
     "useAuth",
+    "useCallback",
     "useContext",
     "useDefinirEmpresaPadrao",
     "useDigestEnviosLog",
     "useEffect",
     "useEmpresaScope",
+    "useLocation",
     "useMemo",
     "useMotionValue",
     "useMutation",
+    "useNavigate",
     "useQuery",
     "useQueryClient",
+    "useSmartBack",
     "useSpring",
     "useState",
+    "useSyncExternalStore",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -9498,6 +10177,7 @@
     "useDefinirEmpresaPadrao",
     "useDigestEnviosLog",
     "useEmpresaScope",
+    "useSmartBack",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -9514,9 +10194,11 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
-    "alert"
+    "alert",
+    "button",
+    "dialog"
    ],
-   "arquivos_puxados": 40
+   "arquivos_puxados": 46
   },
   {
    "protegida": true,
@@ -9582,8 +10264,12 @@
    ],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 36
+   "papeis": [
+    "button",
+    "list",
+    "progressbar"
+   ],
+   "arquivos_puxados": 42
   },
   {
    "protegida": true,
@@ -9659,9 +10345,10 @@
    "flags": [],
    "papeis": [
     "alert",
+    "button",
     "progressbar"
    ],
-   "arquivos_puxados": 87
+   "arquivos_puxados": 93
   },
   {
    "protegida": true,
@@ -9681,6 +10368,7 @@
     "useAllEmpresas",
     "useAtualizarEmpresa",
     "useAuth",
+    "useCallback",
     "useContext",
     "useCreditosPorChaves",
     "useCreditosTributarios",
@@ -9689,15 +10377,19 @@
     "useEffect",
     "useEmpresaScope",
     "useExcluirEmpresa",
+    "useLocation",
     "useMemo",
     "useMotionValue",
     "useMutation",
+    "useNavigate",
     "usePerDcomp",
     "useQuery",
     "useQueryClient",
     "useReativarEmpresa",
+    "useSmartBack",
     "useSpring",
     "useState",
+    "useSyncExternalStore",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -9713,6 +10405,7 @@
     "useExcluirEmpresa",
     "usePerDcomp",
     "useReativarEmpresa",
+    "useSmartBack",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -9730,8 +10423,11 @@
    "edges": [],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 47
+   "papeis": [
+    "button",
+    "dialog"
+   ],
+   "arquivos_puxados": 55
   },
   {
    "protegida": true,
@@ -9762,9 +10458,10 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
-    "alert"
+    "alert",
+    "button"
    ],
-   "arquivos_puxados": 35
+   "arquivos_puxados": 37
   },
   {
    "protegida": true,
@@ -9782,17 +10479,22 @@
    "redireciona": null,
    "hooks": [
     "useAuth",
+    "useCallback",
     "useContext",
     "useDefinirEmpresaPadrao",
     "useEffect",
     "useEmpresaScope",
+    "useLocation",
     "useMemo",
     "useMotionValue",
     "useMutation",
+    "useNavigate",
     "useQuery",
     "useQueryClient",
+    "useSmartBack",
     "useSpring",
     "useState",
+    "useSyncExternalStore",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -9800,6 +10502,7 @@
     "useAuth",
     "useDefinirEmpresaPadrao",
     "useEmpresaScope",
+    "useSmartBack",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -9815,9 +10518,11 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
-    "alert"
+    "alert",
+    "button",
+    "dialog"
    ],
-   "arquivos_puxados": 47
+   "arquivos_puxados": 54
   },
   {
    "protegida": true,
@@ -9835,18 +10540,23 @@
    "redireciona": null,
    "hooks": [
     "useAuth",
+    "useCallback",
     "useContext",
     "useDefinirEmpresaPadrao",
     "useDigestPreferences",
     "useEffect",
     "useEmpresaScope",
+    "useLocation",
     "useMemo",
     "useMotionValue",
     "useMutation",
+    "useNavigate",
     "useQuery",
     "useQueryClient",
+    "useSmartBack",
     "useSpring",
     "useState",
+    "useSyncExternalStore",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -9855,6 +10565,7 @@
     "useDefinirEmpresaPadrao",
     "useDigestPreferences",
     "useEmpresaScope",
+    "useSmartBack",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -9872,9 +10583,11 @@
    "flags": [],
    "papeis": [
     "alert",
+    "button",
+    "dialog",
     "presentation"
    ],
-   "arquivos_puxados": 45
+   "arquivos_puxados": 52
   },
   {
    "protegida": true,
@@ -9905,9 +10618,10 @@
    "flags": [],
    "papeis": [
     "alert",
+    "button",
     "img"
    ],
-   "arquivos_puxados": 13
+   "arquivos_puxados": 15
   },
   {
    "protegida": true,
@@ -9975,9 +10689,10 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
-    "alert"
+    "alert",
+    "button"
    ],
-   "arquivos_puxados": 67
+   "arquivos_puxados": 72
   },
   {
    "protegida": true,
@@ -9998,6 +10713,7 @@
     "useApuracoesTributarias",
     "useAtualizarEmpresa",
     "useAuth",
+    "useCallback",
     "useContext",
     "useCreditosPorChaves",
     "useCreditosTributarios",
@@ -10006,15 +10722,19 @@
     "useEffect",
     "useEmpresaScope",
     "useExcluirEmpresa",
+    "useLocation",
     "useMemo",
     "useMotionValue",
     "useMutation",
+    "useNavigate",
     "useOperacoesTributaveis",
     "useQuery",
     "useQueryClient",
     "useReativarEmpresa",
+    "useSmartBack",
     "useSpring",
     "useState",
+    "useSyncExternalStore",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -10031,6 +10751,7 @@
     "useExcluirEmpresa",
     "useOperacoesTributaveis",
     "useReativarEmpresa",
+    "useSmartBack",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -10049,8 +10770,11 @@
    "edges": [],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 68
+   "papeis": [
+    "button",
+    "dialog"
+   ],
+   "arquivos_puxados": 77
   },
   {
    "protegida": true,
@@ -10070,21 +10794,26 @@
     "useAllEmpresas",
     "useAtualizarEmpresa",
     "useAuth",
+    "useCallback",
     "useContext",
     "useCriarEmpresa",
     "useDefinirEmpresaPadrao",
     "useEffect",
     "useEmpresaScope",
     "useExcluirEmpresa",
+    "useLocation",
     "useMemo",
     "useMotionValue",
     "useMutation",
+    "useNavigate",
     "useQuery",
     "useQueryClient",
     "useReativarEmpresa",
     "useRetencoesFonte",
+    "useSmartBack",
     "useSpring",
     "useState",
+    "useSyncExternalStore",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -10098,6 +10827,7 @@
     "useExcluirEmpresa",
     "useReativarEmpresa",
     "useRetencoesFonte",
+    "useSmartBack",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -10117,9 +10847,11 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
-    "alert"
+    "alert",
+    "button",
+    "dialog"
    ],
-   "arquivos_puxados": 50
+   "arquivos_puxados": 58
   },
   {
    "protegida": true,
@@ -10165,8 +10897,10 @@
    "edges": [],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 16
+   "papeis": [
+    "button"
+   ],
+   "arquivos_puxados": 17
   },
   {
    "protegida": true,
@@ -10254,10 +10988,11 @@
    "flags": [],
    "papeis": [
     "alert",
+    "button",
     "img",
     "status"
    ],
-   "arquivos_puxados": 98
+   "arquivos_puxados": 104
   },
   {
    "protegida": true,
@@ -10278,6 +11013,7 @@
     "useApuracoesTributarias",
     "useAtualizarEmpresa",
     "useAuth",
+    "useCallback",
     "useContext",
     "useCreditosPorChaves",
     "useCreditosTributarios",
@@ -10286,15 +11022,19 @@
     "useEffect",
     "useEmpresaScope",
     "useExcluirEmpresa",
+    "useLocation",
     "useMemo",
     "useMotionValue",
     "useMutation",
+    "useNavigate",
     "useOperacoesTributaveis",
     "useQuery",
     "useQueryClient",
     "useReativarEmpresa",
+    "useSmartBack",
     "useSpring",
     "useState",
+    "useSyncExternalStore",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -10311,6 +11051,7 @@
     "useExcluirEmpresa",
     "useOperacoesTributaveis",
     "useReativarEmpresa",
+    "useSmartBack",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -10331,9 +11072,11 @@
    "flags": [],
    "papeis": [
     "alert",
+    "button",
+    "dialog",
     "progressbar"
    ],
-   "arquivos_puxados": 65
+   "arquivos_puxados": 73
   },
   {
    "protegida": true,
@@ -10353,21 +11096,26 @@
     "useAllEmpresas",
     "useAtualizarEmpresa",
     "useAuth",
+    "useCallback",
     "useContext",
     "useCriarEmpresa",
     "useDefinirEmpresaPadrao",
     "useEffect",
     "useEmpresaScope",
     "useExcluirEmpresa",
+    "useLocation",
     "useMemo",
     "useMotionValue",
     "useMutation",
+    "useNavigate",
     "useQuery",
     "useQueryClient",
     "useReativarEmpresa",
+    "useSmartBack",
     "useSplitPayment",
     "useSpring",
     "useState",
+    "useSyncExternalStore",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -10380,6 +11128,7 @@
     "useEmpresaScope",
     "useExcluirEmpresa",
     "useReativarEmpresa",
+    "useSmartBack",
     "useSplitPayment",
     "useUserEmpresas"
    ],
@@ -10396,8 +11145,11 @@
    "edges": [],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 42
+   "papeis": [
+    "button",
+    "dialog"
+   ],
+   "arquivos_puxados": 50
   },
   {
    "protegida": true,
@@ -10415,8 +11167,11 @@
    "redireciona": null,
    "hooks": [
     "useAuth",
+    "useCallback",
+    "useConfirm",
     "useContext",
     "useEffect",
+    "useId",
     "useMotionValue",
     "useMutation",
     "useQuery",
@@ -10426,7 +11181,8 @@
     "useTransform"
    ],
    "hooks_locais": [
-    "useAuth"
+    "useAuth",
+    "useConfirm"
    ],
    "tabelas": [
     "frontend_error_logs",
@@ -10445,11 +11201,13 @@
    "papeis": [
     "admin",
     "alert",
+    "button",
+    "dialog",
     "financeiro",
     "operacional",
     "status"
    ],
-   "arquivos_puxados": 27
+   "arquivos_puxados": 32
   },
   {
    "protegida": true,
@@ -10466,6 +11224,7 @@
    "definida_em": "src/routes/geralRoutes.tsx",
    "redireciona": null,
    "hooks": [
+    "useAuth",
     "useCallback",
     "useCentrosCusto",
     "useClientes",
@@ -10475,12 +11234,15 @@
     "useContasPagarPaginated",
     "useContasReceber",
     "useContasReceberPaginated",
+    "useContext",
     "useCreateContaPagar",
     "useCreateVendedor",
     "useDashboardKPIs",
+    "useDefinirEmpresaPadrao",
     "useDeleteContaPagar",
     "useDeleteVendedor",
     "useEffect",
+    "useEmpresaScope",
     "useEmpresas",
     "useFornecedores",
     "useFornecedoresPaginated",
@@ -10495,10 +11257,12 @@
     "useTransform",
     "useUpdateContaPagar",
     "useUpdateVendedor",
+    "useUserEmpresas",
     "useVendedores",
     "useVendedoresAtivos"
    ],
    "hooks_locais": [
+    "useAuth",
     "useCentrosCusto",
     "useClientes",
     "useClientesPaginated",
@@ -10510,14 +11274,17 @@
     "useCreateContaPagar",
     "useCreateVendedor",
     "useDashboardKPIs",
+    "useDefinirEmpresaPadrao",
     "useDeleteContaPagar",
     "useDeleteVendedor",
+    "useEmpresaScope",
     "useEmpresas",
     "useFornecedores",
     "useFornecedoresPaginated",
     "useSoundFeedback",
     "useUpdateContaPagar",
     "useUpdateVendedor",
+    "useUserEmpresas",
     "useVendedores",
     "useVendedoresAtivos"
    ],
@@ -10533,20 +11300,24 @@
     "frontend_error_logs",
     "frontend_performance_logs",
     "regras_roteamento_financeiro",
+    "user_empresas",
     "vendedores",
     "vw_contas_pagar_painel",
     "vw_contas_receber_painel"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "registrar_auditoria_config"
+   ],
    "edges": [
     "external-data"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "button",
     "progressbar"
    ],
-   "arquivos_puxados": 37
+   "arquivos_puxados": 45
   }
  ],
  "rotas_http_backend": [
@@ -11006,7 +11777,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/SidebarNavGroups.tsx",
+   "definido_em": "src/components/layout/sidebar/sidebarNavGroupsData.ts",
    "resolve_para": "src/pages/InteligenciaOperacional.tsx"
   },
   {
@@ -11019,40 +11790,13 @@
    "resolve_para": "src/pages/Alertas.tsx"
   },
   {
-   "rotulo": "Alertas do Sistema",
-   "destino": "/alertas",
+   "rotulo": "Alertas Preditivos",
+   "destino": "/inteligencia#alertas-preditivos",
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/SidebarNavGroups.tsx",
-   "resolve_para": "src/pages/Alertas.tsx"
-  },
-  {
-   "rotulo": "Análise de Crédito (1ª venda)",
-   "destino": "/clientes/analise-credito",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/SidebarNavGroups.tsx",
-   "resolve_para": "src/pages/clientes/AnaliseCredito.tsx"
-  },
-  {
-   "rotulo": "API & Integrações",
-   "destino": "/admin/api",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/SidebarNavGroups.tsx",
-   "resolve_para": "src/pages/admin/ApiManagement.tsx"
-  },
-  {
-   "rotulo": "Aprovações",
-   "destino": "/aprovacoes",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/SidebarNavGroups.tsx",
-   "resolve_para": "src/pages/Aprovacoes.tsx"
+   "definido_em": "src/components/command-palette/commandPaletteNavigation.ts",
+   "resolve_para": "src/pages/InteligenciaOperacional.tsx"
   },
   {
    "rotulo": "Apuração IBS/CBS",
@@ -11064,42 +11808,6 @@
    "resolve_para": null
   },
   {
-   "rotulo": "Área de Gestão de Boletos",
-   "destino": "/boletos",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/SidebarNavGroups.tsx",
-   "resolve_para": "src/pages/Boletos.tsx"
-  },
-  {
-   "rotulo": "Arquitetura Modular",
-   "destino": "/tributario/arquitetura",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/SidebarNavGroups.tsx",
-   "resolve_para": "src/pages/tributario/ArquiteturaModular.tsx"
-  },
-  {
-   "rotulo": "Asaas Pagamentos",
-   "destino": "/asaas",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/SidebarNavGroups.tsx",
-   "resolve_para": "src/pages/Asaas.tsx"
-  },
-  {
-   "rotulo": "Assinatura Digital",
-   "destino": "/assinatura-digital",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/sidebarFiscalNavGroup.ts",
-   "resolve_para": "src/pages/AssinaturaDigital.tsx"
-  },
-  {
    "rotulo": "Auditoria",
    "destino": "auditoria",
    "grupo": null,
@@ -11107,24 +11815,6 @@
    "papeis_nao_resolvidos": null,
    "definido_em": "src/components/reforma-tributaria/NavigationTributaria.tsx",
    "resolve_para": null
-  },
-  {
-   "rotulo": "Benchmarking Setorial",
-   "destino": "/benchmarking",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/SidebarNavGroups.tsx",
-   "resolve_para": "src/pages/BenchmarkingSetorial.tsx"
-  },
-  {
-   "rotulo": "BI Gestão Estratégica",
-   "destino": "/bi",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/SidebarNavGroups.tsx",
-   "resolve_para": "src/pages/BI.tsx"
   },
   {
    "rotulo": "Calculadora",
@@ -11136,15 +11826,6 @@
    "resolve_para": null
   },
   {
-   "rotulo": "Campos Customizados",
-   "destino": "/admin/campos-customizados",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/SidebarNavGroups.tsx",
-   "resolve_para": "src/pages/admin/CustomFieldsAdmin.tsx"
-  },
-  {
    "rotulo": "Cashback",
    "destino": "cashback",
    "grupo": null,
@@ -11152,24 +11833,6 @@
    "papeis_nao_resolvidos": null,
    "definido_em": "src/components/reforma-tributaria/NavigationTributaria.tsx",
    "resolve_para": null
-  },
-  {
-   "rotulo": "Cashback Simulador",
-   "destino": "/tributario/cashback",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/sidebarFiscalNavGroup.ts",
-   "resolve_para": "src/pages/tributario/CashbackSimulador.tsx"
-  },
-  {
-   "rotulo": "Categorias de Lançamento",
-   "destino": "/categorias",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/SidebarNavGroups.tsx",
-   "resolve_para": "src/pages/Categorias.tsx"
   },
   {
    "rotulo": "Cenários",
@@ -11181,33 +11844,6 @@
    "resolve_para": null
   },
   {
-   "rotulo": "Centros de Custo",
-   "destino": "/centro-custos",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/SidebarNavGroups.tsx",
-   "resolve_para": "src/pages/CentroCustos.tsx"
-  },
-  {
-   "rotulo": "Certificados Digitais A1",
-   "destino": "/tributario/certificados-digitais",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/sidebarFiscalNavGroup.ts",
-   "resolve_para": "src/pages/tributario/CertificadosDigitais.tsx"
-  },
-  {
-   "rotulo": "Cofre de Integridade",
-   "destino": "/contas-pagar/bloqueios",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/sidebarFiscalNavGroup.ts",
-   "resolve_para": "src/pages/BloqueiosDuplicidade.tsx"
-  },
-  {
    "rotulo": "Comparativo",
    "destino": "comparativo",
    "grupo": null,
@@ -11217,51 +11853,6 @@
    "resolve_para": null
   },
   {
-   "rotulo": "Comparativo de Conformidade",
-   "destino": "/tributario/comparativo-conformidade",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/sidebarFiscalNavGroup.ts",
-   "resolve_para": "src/pages/tributario/ComparativoConformidade.tsx"
-  },
-  {
-   "rotulo": "Comparativo Regimes",
-   "destino": "/tributario/comparativo",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/sidebarFiscalNavGroup.ts",
-   "resolve_para": "src/pages/tributario/ComparativoRegimes.tsx"
-  },
-  {
-   "rotulo": "Compliance & Auditoria",
-   "destino": "/tributario/auditoria",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/sidebarFiscalNavGroup.ts",
-   "resolve_para": "src/pages/tributario/AuditoriaCompliance.tsx"
-  },
-  {
-   "rotulo": "Comprovante OCR",
-   "destino": "/comprovante-ocr",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/sidebarFiscalNavGroup.ts",
-   "resolve_para": "src/pages/ComprovanteOCR.tsx"
-  },
-  {
-   "rotulo": "Conciliação",
-   "destino": "/conciliacao",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/SidebarNavGroups.tsx",
-   "resolve_para": "src/pages/Conciliacao.tsx"
-  },
-  {
    "rotulo": "Conciliação",
    "destino": "conciliacao",
    "grupo": null,
@@ -11269,69 +11860,6 @@
    "papeis_nao_resolvidos": null,
    "definido_em": "src/components/reforma-tributaria/NavigationTributaria.tsx",
    "resolve_para": "src/pages/Conciliacao.tsx"
-  },
-  {
-   "rotulo": "Conciliação Tributária",
-   "destino": "/tributario/conciliacao",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/sidebarFiscalNavGroup.ts",
-   "resolve_para": "src/pages/tributario/ConciliacaoTributaria.tsx"
-  },
-  {
-   "rotulo": "Configurações",
-   "destino": "/configuracoes",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/SidebarNavGroups.tsx",
-   "resolve_para": "src/pages/Configuracoes.tsx"
-  },
-  {
-   "rotulo": "Consulta Rápida Fiscal",
-   "destino": "/tributario/consulta-rapida",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/sidebarFiscalNavGroup.ts",
-   "resolve_para": "src/pages/tributario/ConsultaRapidaFiscal.tsx"
-  },
-  {
-   "rotulo": "Contabilidade & SPED",
-   "destino": "/contabilidade",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/sidebarFiscalNavGroup.ts",
-   "resolve_para": "src/pages/Contabilidade.tsx"
-  },
-  {
-   "rotulo": "Contas a Pagar",
-   "destino": "/contas-pagar",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/SidebarNavGroups.tsx",
-   "resolve_para": "src/pages/ContasPagar.tsx"
-  },
-  {
-   "rotulo": "Contas a Receber",
-   "destino": "/contas-receber",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/SidebarNavGroups.tsx",
-   "resolve_para": "src/pages/ContasReceber.tsx"
-  },
-  {
-   "rotulo": "Contratos",
-   "destino": "/contratos",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/sidebarFiscalNavGroup.ts",
-   "resolve_para": "src/pages/Contratos.tsx"
   },
   {
    "rotulo": "Créditos",
@@ -11352,15 +11880,6 @@
    "resolve_para": null
   },
   {
-   "rotulo": "DARF Consolidado",
-   "destino": "/tributario/darf",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/sidebarFiscalNavGroup.ts",
-   "resolve_para": "src/pages/tributario/DarfConsolidado.tsx"
-  },
-  {
    "rotulo": "Dashboard",
    "destino": "/",
    "grupo": null,
@@ -11379,103 +11898,13 @@
    "resolve_para": null
   },
   {
-   "rotulo": "Dashboard Empresa",
-   "destino": "/dashboard-empresa",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/SidebarNavGroups.tsx",
-   "resolve_para": "src/pages/DashboardEmpresa.tsx"
-  },
-  {
-   "rotulo": "Dashboard Executivo",
-   "destino": "/",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/SidebarNavGroups.tsx",
-   "resolve_para": "src/pages/Index.tsx"
-  },
-  {
-   "rotulo": "Demonstrativos",
-   "destino": "/demonstrativos",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/sidebarFiscalNavGroup.ts",
-   "resolve_para": "src/pages/Demonstrativos.tsx"
-  },
-  {
-   "rotulo": "Empresas (Multicnpj)",
-   "destino": "/empresas",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/SidebarNavGroups.tsx",
-   "resolve_para": "src/pages/Empresas.tsx"
-  },
-  {
-   "rotulo": "Encargos de Folha (RAT/FAP)",
-   "destino": "/tributario/folha-encargos",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/sidebarFiscalNavGroup.ts",
-   "resolve_para": "src/pages/tributario/FolhaEncargos.tsx"
-  },
-  {
-   "rotulo": "Erros do Front-end",
-   "destino": "/admin/erros-frontend",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/SidebarNavGroups.tsx",
-   "resolve_para": "src/pages/admin/AdminErrosFrontend.tsx"
-  },
-  {
-   "rotulo": "Eventos JIT (SSO)",
-   "destino": "/admin/sso-jit-events",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/SidebarNavGroups.tsx",
-   "resolve_para": "src/pages/admin/SSOJitEvents.tsx"
-  },
-  {
    "rotulo": "Expert",
    "destino": "/expert",
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/MobileBottomNav.tsx",
+   "definido_em": "src/components/layout/sidebar/mobileBottomNavItems.ts",
    "resolve_para": "src/pages/Expert.tsx"
-  },
-  {
-   "rotulo": "EXPERT IA Financeira",
-   "destino": "/expert",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/SidebarNavGroups.tsx",
-   "resolve_para": "src/pages/Expert.tsx"
-  },
-  {
-   "rotulo": "Exportação SPED",
-   "destino": "/tributario/sped",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/sidebarFiscalNavGroup.ts",
-   "resolve_para": "src/pages/tributario/SpedExport.tsx"
-  },
-  {
-   "rotulo": "Fechamento Mensal",
-   "destino": "/tributario/fechamento-mensal",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/sidebarFiscalNavGroup.ts",
-   "resolve_para": "src/pages/tributario/FechamentoMensal.tsx"
   },
   {
    "rotulo": "Fechamento Mensal",
@@ -11487,121 +11916,13 @@
    "resolve_para": null
   },
   {
-   "rotulo": "Fluxo de Caixa",
-   "destino": "/fluxo-caixa",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/SidebarNavGroups.tsx",
-   "resolve_para": "src/pages/FluxoCaixa.tsx"
-  },
-  {
-   "rotulo": "Gestão de Clientes",
-   "destino": "/clientes",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/SidebarNavGroups.tsx",
-   "resolve_para": "src/pages/Clientes.tsx"
-  },
-  {
-   "rotulo": "Gestão de Cobrança",
-   "destino": "/cobrancas",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/SidebarNavGroups.tsx",
-   "resolve_para": "src/pages/Cobrancas.tsx"
-  },
-  {
-   "rotulo": "Gestão de Compras",
-   "destino": "/compras",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/SidebarNavGroups.tsx",
-   "resolve_para": "src/pages/Compras.tsx"
-  },
-  {
-   "rotulo": "Gestão de Contas Bancárias",
-   "destino": "/contas-bancarias",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/SidebarNavGroups.tsx",
-   "resolve_para": "src/pages/ContasBancarias.tsx"
-  },
-  {
-   "rotulo": "Gestão de Fornecedores",
-   "destino": "/fornecedores",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/SidebarNavGroups.tsx",
-   "resolve_para": "src/pages/Fornecedores.tsx"
-  },
-  {
-   "rotulo": "Gestão de Vendedores",
-   "destino": "/vendedores",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/SidebarNavGroups.tsx",
-   "resolve_para": "src/pages/Vendedores.tsx"
-  },
-  {
-   "rotulo": "Guia de Estilo",
-   "destino": "/style-guide",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/SidebarNavGroups.tsx",
-   "resolve_para": "src/pages/StyleGuide.tsx"
-  },
-  {
    "rotulo": "Histórico & Chat WA",
    "destino": "/cobrancas#whatsapp",
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/SidebarNavGroups.tsx",
+   "definido_em": "src/components/layout/sidebar/sidebarNavGroupsData.ts",
    "resolve_para": "src/pages/Cobrancas.tsx"
-  },
-  {
-   "rotulo": "Histórico Tributário",
-   "destino": "/tributario/historico-financeiro",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/sidebarFiscalNavGroup.ts",
-   "resolve_para": "src/pages/tributario/HistoricoFinanceiro.tsx"
-  },
-  {
-   "rotulo": "Home",
-   "destino": "/",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/MobileBottomNav.tsx",
-   "resolve_para": "src/pages/Index.tsx"
-  },
-  {
-   "rotulo": "ICMS-ST e DIFAL",
-   "destino": "/tributario/icms-st",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/sidebarFiscalNavGroup.ts",
-   "resolve_para": "src/pages/tributario/IcmsStDifal.tsx"
-  },
-  {
-   "rotulo": "Importação XML",
-   "destino": "/tributario/importacao-xml",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/sidebarFiscalNavGroup.ts",
-   "resolve_para": "src/pages/tributario/ImportacaoXML.tsx"
   },
   {
    "rotulo": "Importar XML",
@@ -11614,48 +11935,12 @@
   },
   {
    "rotulo": "Incentivos Fiscais",
-   "destino": "/tributario/incentivos",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/sidebarFiscalNavGroup.ts",
-   "resolve_para": "src/pages/tributario/IncentivosFiscais.tsx"
-  },
-  {
-   "rotulo": "Incentivos Fiscais",
    "destino": "incentivos",
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
    "definido_em": "src/components/reforma-tributaria/NavigationTributaria.tsx",
    "resolve_para": null
-  },
-  {
-   "rotulo": "Integrações Hub",
-   "destino": "/integracoes",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/SidebarNavGroups.tsx",
-   "resolve_para": "src/pages/Integracoes.tsx"
-  },
-  {
-   "rotulo": "Inteligência Operacional 360°",
-   "destino": "/inteligencia",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/SidebarNavGroups.tsx",
-   "resolve_para": "src/pages/InteligenciaOperacional.tsx"
-  },
-  {
-   "rotulo": "IPI e ISS",
-   "destino": "/tributario/ipi-iss",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/sidebarFiscalNavGroup.ts",
-   "resolve_para": "src/pages/tributario/IpiIss.tsx"
   },
   {
    "rotulo": "IRPJ/CSLL",
@@ -11667,33 +11952,6 @@
    "resolve_para": null
   },
   {
-   "rotulo": "IRPJ/CSLL (Lucro Real)",
-   "destino": "/tributario/irpj-csll",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/sidebarFiscalNavGroup.ts",
-   "resolve_para": "src/pages/tributario/IrpjCsllLucroReal.tsx"
-  },
-  {
-   "rotulo": "Logs de Auditoria",
-   "destino": "/audit-logs",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/SidebarNavGroups.tsx",
-   "resolve_para": "src/pages/AuditLogs.tsx"
-  },
-  {
-   "rotulo": "Metas Financeiras",
-   "destino": "/metas",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/SidebarNavGroups.tsx",
-   "resolve_para": "src/pages/MetasFinanceiras.tsx"
-  },
-  {
    "rotulo": "Métricas",
    "destino": "metricas",
    "grupo": null,
@@ -11701,51 +11959,6 @@
    "papeis_nao_resolvidos": null,
    "definido_em": "src/components/reforma-tributaria/NavigationTributaria.tsx",
    "resolve_para": null
-  },
-  {
-   "rotulo": "Meu Perfil",
-   "destino": "/meu-perfil",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/SidebarNavGroups.tsx",
-   "resolve_para": "src/pages/MeuPerfil.tsx"
-  },
-  {
-   "rotulo": "Monofásico PIS/COFINS",
-   "destino": "/tributario/monofasico",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/sidebarFiscalNavGroup.ts",
-   "resolve_para": "src/pages/tributario/Monofasico.tsx"
-  },
-  {
-   "rotulo": "Movimentações",
-   "destino": "/movimentacoes",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/SidebarNavGroups.tsx",
-   "resolve_para": "src/pages/Movimentacoes.tsx"
-  },
-  {
-   "rotulo": "NF-e Recebidas (SEFAZ)",
-   "destino": "/tributario/nfe-recebidas",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/sidebarFiscalNavGroup.ts",
-   "resolve_para": "src/pages/tributario/NfeRecebidas.tsx"
-  },
-  {
-   "rotulo": "Notas Fiscais",
-   "destino": "/notas-fiscais",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/sidebarFiscalNavGroup.ts",
-   "resolve_para": "src/pages/NotasFiscais.tsx"
   },
   {
    "rotulo": "Obrigações",
@@ -11757,33 +11970,6 @@
    "resolve_para": null
   },
   {
-   "rotulo": "Obrigações Acessórias",
-   "destino": "/tributario/obrigacoes",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/sidebarFiscalNavGroup.ts",
-   "resolve_para": "src/pages/tributario/ObrigacoesAcessorias.tsx"
-  },
-  {
-   "rotulo": "Observabilidade do Resumo",
-   "destino": "/tributario/observabilidade-digest",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/sidebarFiscalNavGroup.ts",
-   "resolve_para": "src/pages/tributario/ObservabilidadeDigest.tsx"
-  },
-  {
-   "rotulo": "Observabilidade SEFAZ",
-   "destino": "/tributario/sefaz-observabilidade",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/sidebarFiscalNavGroup.ts",
-   "resolve_para": "src/pages/tributario/SefazObservabilidade.tsx"
-  },
-  {
    "rotulo": "Operações",
    "destino": "operacoes",
    "grupo": null,
@@ -11793,58 +11979,13 @@
    "resolve_para": null
   },
   {
-   "rotulo": "Oportunidades de Elisão",
-   "destino": "/tributario/oportunidades-elisao",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/sidebarFiscalNavGroup.ts",
-   "resolve_para": "src/pages/tributario/OportunidadesElisao.tsx"
-  },
-  {
-   "rotulo": "Orçamento vs Realizado",
-   "destino": "/orcamento-evento",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/SidebarNavGroups.tsx",
-   "resolve_para": "src/pages/OrcamentoEvento.tsx"
-  },
-  {
-   "rotulo": "Orçamentos",
-   "destino": "/orcamentos",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/SidebarNavGroups.tsx",
-   "resolve_para": "src/pages/Orcamentos.tsx"
-  },
-  {
-   "rotulo": "Organizações & Equipes",
-   "destino": "/organizacoes",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/SidebarNavGroups.tsx",
-   "resolve_para": "src/pages/organizacoes/Organizacoes.tsx"
-  },
-  {
    "rotulo": "Pagar",
    "destino": "/contas-pagar",
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/MobileBottomNav.tsx",
+   "definido_em": "src/components/layout/sidebar/mobileBottomNavItems.ts",
    "resolve_para": "src/pages/ContasPagar.tsx"
-  },
-  {
-   "rotulo": "PER/DCOMP",
-   "destino": "/tributario/per-dcomp",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/sidebarFiscalNavGroup.ts",
-   "resolve_para": "src/pages/tributario/PerDcomp.tsx"
   },
   {
    "rotulo": "PER/DCOMP",
@@ -11856,76 +11997,13 @@
    "resolve_para": null
   },
   {
-   "rotulo": "PIS/COFINS (créditos)",
-   "destino": "/tributario/pis-cofins",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/sidebarFiscalNavGroup.ts",
-   "resolve_para": "src/pages/tributario/PisCofinsCreditos.tsx"
-  },
-  {
-   "rotulo": "Portal de Tokens API",
-   "destino": "/clientes/portal-tokens",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/SidebarNavGroups.tsx",
-   "resolve_para": "src/pages/clientes/PortalTokens.tsx"
-  },
-  {
-   "rotulo": "Preferências",
-   "destino": "/configuracoes/preferencias",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/SidebarNavGroups.tsx",
-   "resolve_para": "src/pages/configuracoes/MinhasPreferencias.tsx"
-  },
-  {
-   "rotulo": "Preferências do Resumo",
-   "destino": "/tributario/preferencias-digest",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/sidebarFiscalNavGroup.ts",
-   "resolve_para": "src/pages/tributario/PreferenciasDigest.tsx"
-  },
-  {
-   "rotulo": "Privacidade & LGPD",
-   "destino": "/configuracoes/privacidade",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/SidebarNavGroups.tsx",
-   "resolve_para": "src/pages/CentroPrivacidadeLGPD.tsx"
-  },
-  {
-   "rotulo": "Projeção 2026-2033",
-   "destino": "/tributario/projecao-reforma",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/sidebarFiscalNavGroup.ts",
-   "resolve_para": "src/pages/tributario/ProjecaoReforma.tsx"
-  },
-  {
    "rotulo": "Quantum-Sentinel: Riscos",
    "destino": "/inteligencia#alertas-preditivos",
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/SidebarNavGroups.tsx",
+   "definido_em": "src/components/layout/sidebar/sidebarNavGroupsData.ts",
    "resolve_para": "src/pages/InteligenciaOperacional.tsx"
-  },
-  {
-   "rotulo": "Quantum-Sentinel: Tributário",
-   "destino": "/tributario/dashboard",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/sidebarFiscalNavGroup.ts",
-   "resolve_para": "src/pages/tributario/DashboardTributario.tsx"
   },
   {
    "rotulo": "Receber",
@@ -11933,17 +12011,8 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/MobileBottomNav.tsx",
+   "definido_em": "src/components/layout/sidebar/mobileBottomNavItems.ts",
    "resolve_para": "src/pages/ContasReceber.tsx"
-  },
-  {
-   "rotulo": "Reforma Tributária",
-   "destino": "/reforma-tributaria/visao-geral",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/sidebarFiscalNavGroup.ts",
-   "resolve_para": "src/pages/ReformaTributaria.tsx"
   },
   {
    "rotulo": "Relatórios",
@@ -11955,24 +12024,6 @@
    "resolve_para": "src/pages/Relatorios.tsx"
   },
   {
-   "rotulo": "Relatórios & BI",
-   "destino": "/relatorios",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/sidebarFiscalNavGroup.ts",
-   "resolve_para": "src/pages/Relatorios.tsx"
-  },
-  {
-   "rotulo": "Relatórios Contábeis",
-   "destino": "/tributario/relatorios-contabeis",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/sidebarFiscalNavGroup.ts",
-   "resolve_para": "src/pages/tributario/RelatoriosContabeis.tsx"
-  },
-  {
    "rotulo": "Retenções",
    "destino": "retencoes",
    "grupo": null,
@@ -11980,51 +12031,6 @@
    "papeis_nao_resolvidos": null,
    "definido_em": "src/components/reforma-tributaria/NavigationTributaria.tsx",
    "resolve_para": null
-  },
-  {
-   "rotulo": "Retenções na Fonte",
-   "destino": "/tributario/retencoes",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/sidebarFiscalNavGroup.ts",
-   "resolve_para": "src/pages/tributario/RetencoesFonte.tsx"
-  },
-  {
-   "rotulo": "Scoring de Crédito & Risco",
-   "destino": "/clientes/scoring",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/SidebarNavGroups.tsx",
-   "resolve_para": "src/pages/clientes/ScoringClientes.tsx"
-  },
-  {
-   "rotulo": "Segurança",
-   "destino": "/seguranca",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/SidebarNavGroups.tsx",
-   "resolve_para": "src/pages/Seguranca.tsx"
-  },
-  {
-   "rotulo": "Simulação de Regimes",
-   "destino": "/tributario/simulacao-regimes",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/sidebarFiscalNavGroup.ts",
-   "resolve_para": "src/pages/tributario/SimulacaoRegimes.tsx"
-  },
-  {
-   "rotulo": "Simulador Antecipação",
-   "destino": "/simulador-antecipacao",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/SidebarNavGroups.tsx",
-   "resolve_para": "src/pages/SimuladorAntecipacao.tsx"
   },
   {
    "rotulo": "SPED",
@@ -12037,48 +12043,12 @@
   },
   {
    "rotulo": "Split Payment",
-   "destino": "/tributario/split-payment",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/sidebarFiscalNavGroup.ts",
-   "resolve_para": "src/pages/tributario/SplitPayment.tsx"
-  },
-  {
-   "rotulo": "Split Payment",
    "destino": "split-payment",
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
    "definido_em": "src/components/reforma-tributaria/NavigationTributaria.tsx",
    "resolve_para": null
-  },
-  {
-   "rotulo": "Tesouraria Multi-CNPJ",
-   "destino": "/tesouraria",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/SidebarNavGroups.tsx",
-   "resolve_para": "src/pages/Tesouraria.tsx"
-  },
-  {
-   "rotulo": "Usuários",
-   "destino": "/usuarios",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/SidebarNavGroups.tsx",
-   "resolve_para": "src/pages/Usuarios.tsx"
-  },
-  {
-   "rotulo": "Visão Geral Financeira",
-   "destino": "/financeiro",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/sidebar/SidebarNavGroups.tsx",
-   "resolve_para": "src/pages/Financeiro.tsx"
   }
  ],
  "lazy": {

@@ -3,11 +3,11 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2549)",
-   "SQL (1187)",
-   "Markdown (235)",
+   "TypeScript (2687)",
+   "SQL (1188)",
+   "Markdown (236)",
    "JSON (96)",
-   "JavaScript (77)",
+   "JavaScript (85)",
    "Python (46)",
    "Shell (29)",
    "YAML (26)"
@@ -1280,7 +1280,7 @@
   },
   {
    "pasta": "docs/auditoria",
-   "arquivos_md": 3
+   "arquivos_md": 4
   },
   {
    "pasta": "docs/auditoria-financeira-20260910",
@@ -1372,7 +1372,9 @@
    "NODE_ENV",
    "SCENARIOS_COUNT",
    "TZ",
+   "VITE_",
    "VITE_BLING_CLIENT_ID",
+   "VITE_QUALQUER",
    "VITE_RT_REF_CBS",
    "VITE_RT_REF_IBS",
    "VITE_SENTRY_DSN",
@@ -1474,6 +1476,8 @@
    "NODE_ENV",
    "SCENARIOS_COUNT",
    "TZ",
+   "VITE_",
+   "VITE_QUALQUER",
    "VITE_RT_REF_CBS",
    "VITE_RT_REF_IBS"
   ],
@@ -1575,6 +1579,10 @@
     "arquivos": 6
    },
    {
+    "host": "x.supabase.co",
+    "arquivos": 6
+   },
+   {
     "host": "app.test",
     "arquivos": 5
    },
@@ -1583,15 +1591,15 @@
     "arquivos": 5
    },
    {
-    "host": "x.supabase.co",
+    "host": "exemplo.com",
     "arquivos": 5
    },
    {
-    "host": "exemplo.com",
+    "host": "idp.acme",
     "arquivos": 4
    },
    {
-    "host": "idp.acme",
+    "host": "wa.me",
     "arquivos": 4
    },
    {
@@ -1600,14 +1608,6 @@
    },
    {
     "host": "exemplo.test",
-    "arquivos": 3
-   },
-   {
-    "host": "ipapi.co",
-    "arquivos": 3
-   },
-   {
-    "host": "wa.me",
     "arquivos": 3
    },
    {
@@ -1623,11 +1623,11 @@
     "arquivos": 2
    },
    {
-    "host": "api.ipify.org",
+    "host": "api.vercel.com",
     "arquivos": 2
    },
    {
-    "host": "api.vercel.com",
+    "host": "app.local",
     "arquivos": 2
    },
    {
@@ -1659,6 +1659,10 @@
     "arquivos": 2
    },
    {
+    "host": "ipapi.co",
+    "arquivos": 2
+   },
+   {
     "host": "learn.microsoft.com",
     "arquivos": 2
    },
@@ -1672,6 +1676,10 @@
    },
    {
     "host": "piloto-cbs.tributos.gov.br",
+    "arquivos": 2
+   },
+   {
+    "host": "proj.supabase.co",
     "arquivos": 2
    },
    {
@@ -1788,6 +1796,14 @@
    },
    {
     "host": "edge.test",
+    "arquivos": 1
+   },
+   {
+    "host": "evil.example",
+    "arquivos": 1
+   },
+   {
+    "host": "evil.example.net",
     "arquivos": 1
    },
    {
@@ -1932,10 +1948,6 @@
    },
    {
     "host": "production.supabase.co",
-    "arquivos": 1
-   },
-   {
-    "host": "proj.supabase.co",
     "arquivos": 1
    },
    {
@@ -2131,12 +2143,16 @@
  "permissoes": {
   "papeis_no_codigo": [
    {
+    "papel": "admin",
+    "ocorrencias": 24
+   },
+   {
     "papel": "user",
     "ocorrencias": 24
    },
    {
-    "papel": "admin",
-    "ocorrencias": 20
+    "papel": "status",
+    "ocorrencias": 21
    },
    {
     "papel": "alert",
@@ -2147,39 +2163,39 @@
     "ocorrencias": 19
    },
    {
-    "papel": "status",
-    "ocorrencias": 15
+    "papel": "list",
+    "ocorrencias": 8
+   },
+   {
+    "papel": "presentation",
+    "ocorrencias": 8
+   },
+   {
+    "papel": "financeiro",
+    "ocorrencias": 6
+   },
+   {
+    "papel": "visualizador",
+    "ocorrencias": 6
+   },
+   {
+    "papel": "AMBOS",
+    "ocorrencias": 5
+   },
+   {
+    "papel": "ORIGEM",
+    "ocorrencias": 5
    },
    {
     "papel": "assistant",
     "ocorrencias": 5
    },
    {
-    "papel": "visualizador",
+    "papel": "dialog",
     "ocorrencias": 5
    },
    {
-    "papel": "AMBOS",
-    "ocorrencias": 4
-   },
-   {
-    "papel": "ORIGEM",
-    "ocorrencias": 4
-   },
-   {
-    "papel": "dialog",
-    "ocorrencias": 4
-   },
-   {
-    "papel": "financeiro",
-    "ocorrencias": 4
-   },
-   {
     "papel": "img",
-    "ocorrencias": 4
-   },
-   {
-    "papel": "list",
     "ocorrencias": 4
    },
    {
@@ -2195,11 +2211,15 @@
     "ocorrencias": 3
    },
    {
-    "papel": "contador_readonly",
+    "papel": "button",
     "ocorrencias": 3
    },
    {
-    "papel": "presentation",
+    "papel": "combobox",
+    "ocorrencias": 3
+   },
+   {
+    "papel": "contador_readonly",
     "ocorrencias": 3
    },
    {
@@ -2215,7 +2235,7 @@
     "ocorrencias": 2
    },
    {
-    "papel": "combobox",
+    "papel": "group",
     "ocorrencias": 2
    },
    {
@@ -2227,19 +2247,11 @@
     "ocorrencias": 1
    },
    {
-    "papel": "button",
-    "ocorrencias": 1
-   },
-   {
     "papel": "checkbox",
     "ocorrencias": 1
    },
    {
     "papel": "editor",
-    "ocorrencias": 1
-   },
-   {
-    "papel": "group",
     "ocorrencias": 1
    },
    {

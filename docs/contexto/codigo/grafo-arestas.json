@@ -3,7 +3,14 @@
  "format_version": 2,
  "arestas": {
   "eslint.config.js": [
-   "eslint-rules/no-floating-supabase-write.js"
+   "eslint-rules/icon-button-needs-label.js",
+   "eslint-rules/no-date-only-constructor.js",
+   "eslint-rules/no-floating-supabase-write.js",
+   "eslint-rules/no-literal-query-key.js",
+   "eslint-rules/no-raw-white-alpha.js",
+   "eslint-rules/no-unchecked-supabase-result.js",
+   "eslint-rules/no-unescaped-postgrest-or.js",
+   "eslint-rules/query-handles-error.js"
   ],
   "playwright.financeiro.config.ts": [
    "e2e/fixtures/sessao.ts"
@@ -57,6 +64,7 @@
    "src/lib/tributario/obrigacoes/projecao.ts"
   ],
   "src/App.tsx": [
+   "src/components/accessibility/RouteAnnouncer.tsx",
    "src/components/command-palette/CommandPalette.tsx",
    "src/components/common/StartupDiagnostic.tsx",
    "src/components/error/ErrorBoundary.tsx",
@@ -94,6 +102,9 @@
    "src/routes/layoutRoutes.tsx",
    "src/routes/reformaTributariaRoutes.tsx",
    "src/routes/tributarioRoutes.tsx"
+  ],
+  "src/components/accessibility/RouteAnnouncer.tsx": [
+   "src/lib/navigation.ts"
   ],
   "src/components/admin/AlertasProativosErros.tsx": [
    "src/components/admin/SilenciamentosExpirando.tsx",
@@ -151,7 +162,8 @@
    "src/components/ui/separator.tsx",
    "src/components/ui/switch.tsx",
    "src/hooks/useAnomaliaPreferences.ts",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/query-keys.ts"
   ],
   "src/components/admin/AnomaliaToastHistorico.tsx": [
    "src/components/ui/badge.tsx",
@@ -240,7 +252,8 @@
    "src/components/ui/input.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/skeleton.tsx",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/formatters.ts"
   ],
   "src/components/admin/AutomacoesTab.tsx": [
    "src/components/ui/badge.tsx",
@@ -277,6 +290,7 @@
    "src/components/ui/skeleton.tsx",
    "src/components/ui/tabs.tsx",
    "src/components/ui/tooltip.tsx",
+   "src/hooks/useConfirm.tsx",
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts"
   ],
@@ -305,7 +319,8 @@
    "src/components/ui/card.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/table.tsx",
-   "src/hooks/useSLOMetrics.ts"
+   "src/hooks/useSLOMetrics.ts",
+   "src/lib/formatters.ts"
   ],
   "src/components/admin/SilenciamentosExpirando.tsx": [
    "src/components/ui/alert.tsx",
@@ -318,7 +333,8 @@
    "src/components/ui/card.tsx",
    "src/components/ui/progress.tsx",
    "src/components/ui/scroll-area.tsx",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts"
   ],
   "src/components/admin/anomalia-preferences/AcoesSection.tsx": [
    "src/components/ui/checkbox.tsx",
@@ -393,7 +409,8 @@
   "src/components/admin/anomalias-review-queue/conflito.ts": [
    "src/components/admin/anomalias-review-queue/helpers.ts",
    "src/components/admin/anomalias-review-queue/types.ts",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/open-external.ts"
   ],
   "src/components/admin/anomalias-review-queue/helpers.ts": [
    "src/hooks/useAnomaliasDetectadas.ts"
@@ -443,6 +460,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/query-boundary.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/switch.tsx",
    "src/hooks/useSSO.ts"
@@ -507,12 +525,14 @@
    "src/components/admin/sso/SSOWizardDialog.helpers.ts",
    "src/components/admin/sso/SSOWizardDialog.types.ts",
    "src/components/admin/sso/SSOWizardDialogDominiosEmailPermitidos.tsx",
+   "src/components/navigation/unsaved-guard-context.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/dialog.tsx",
    "src/hooks/useSSO.ts",
    "src/hooks/useSSOConsistency.ts",
+   "src/lib/clickable.ts",
    "src/lib/sso/consistency.ts",
    "src/lib/utils.ts"
   ],
@@ -585,7 +605,8 @@
   "src/components/admin/sso/SsoLoginButtons.tsx": [
    "src/components/admin/sso/IdpPresets.ts",
    "src/components/ui/button.tsx",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts"
   ],
   "src/components/admin/sso/sandbox/ClaimFocusCard.tsx": [
    "src/components/admin/sso/sandbox/types.ts",
@@ -789,7 +810,8 @@
    "src/components/ui/badge.tsx"
   ],
   "src/components/admin/telemetry/weekly-trend/exportUtils.ts": [
-   "src/components/admin/telemetry/weekly-trend/types.ts"
+   "src/components/admin/telemetry/weekly-trend/types.ts",
+   "src/lib/formatters.ts"
   ],
   "src/components/admin/telemetry/weekly-trend/useWeeklyTrendData.ts": [
    "src/components/admin/telemetry/weekly-trend/types.ts",
@@ -871,6 +893,7 @@
    "src/components/ui/textarea.tsx",
    "src/components/wrappers/CelebrationActions.tsx",
    "src/hooks/useAprovacoes.ts",
+   "src/hooks/useUserEmpresas.ts",
    "src/lib/formatters.ts"
   ],
   "src/components/aprovacoes/AprovacoesPendentesConteudo.tsx": [
@@ -998,7 +1021,8 @@
    "src/components/ui/table.tsx",
    "src/hooks/useAsaas.ts",
    "src/integrations/supabase/client.ts",
-   "src/lib/currency.ts"
+   "src/lib/currency.ts",
+   "src/lib/open-external.ts"
   ],
   "src/components/asaas/NovaCobrancaDialog.tsx": [
    "src/components/asaas/NovaCobrancaDialog.types.ts",
@@ -1256,12 +1280,13 @@
   "src/components/auth/ProtectedRoute.tsx": [
    "src/components/auth/EmpresaGuard.tsx",
    "src/components/auth/MfaChallenge.tsx",
+   "src/components/navigation/BackButton.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/hooks/useAuth.tsx",
    "src/hooks/useNivelGarantia.ts",
-   "src/hooks/useSmartBack.ts"
+   "src/lib/papel-efetivo.ts"
   ],
   "src/components/auth/SloFailureBanner.tsx": [
    "src/components/ui/alert.tsx",
@@ -1270,10 +1295,12 @@
    "src/lib/auth-cleanup.ts",
    "src/lib/logger.ts",
    "src/lib/sso-error-messages.ts",
+   "src/lib/sso-logout-url.ts",
    "src/lib/sso-slo-audit.ts",
    "src/lib/sso-slo-state.ts"
   ],
   "src/components/auth/TwoFactorSetup.tsx": [
+   "src/components/navigation/unsaved-guard-context.ts",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/input.tsx",
@@ -1286,6 +1313,7 @@
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
    "src/hooks/useAuth.tsx",
+   "src/hooks/useConfirm.tsx",
    "src/hooks/useWebAuthn.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/formatters.ts"
@@ -1318,6 +1346,7 @@
    "src/lib/formatters.ts"
   ],
   "src/components/bi/FuturisticDashboard.tsx": [
+   "src/lib/clickable.ts",
    "src/lib/formatters.ts",
    "src/lib/utils.ts"
   ],
@@ -1552,13 +1581,15 @@
    "src/components/ui/dropdown-menu.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/table.tsx",
-   "src/hooks/useCategorias.ts"
+   "src/hooks/useCategorias.ts",
+   "src/hooks/useConfirm.tsx"
   ],
   "src/components/centros-custo/CentroCustoExport.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/dropdown-menu.tsx",
    "src/hooks/useCentrosCusto.ts",
-   "src/lib/formatters.ts"
+   "src/lib/formatters.ts",
+   "src/lib/jspdf-lazy.ts"
   ],
   "src/components/centros-custo/CentroCustoForm.tsx": [
    "src/components/ui/button.tsx",
@@ -1661,6 +1692,7 @@
    "src/components/ui/scroll-area.tsx",
    "src/components/ui/tooltip.tsx",
    "src/hooks/useScoringClientes.ts",
+   "src/lib/clickable.ts",
    "src/lib/formatters.ts"
   ],
   "src/components/cobranca/AcordoParcelamentoDialog.tsx": [
@@ -1750,6 +1782,7 @@
    "src/components/cobranca/previsao/risco.ts",
    "src/components/ui/button.tsx",
    "src/integrations/supabase/client.ts",
+   "src/lib/formatters.ts",
    "src/lib/paginar-postgrest.ts"
   ],
   "src/components/cobranca/ReguaCobrancaConfig.tsx": [
@@ -1788,7 +1821,9 @@
    "src/components/ui/skeleton.tsx",
    "src/components/ui/textarea.tsx",
    "src/integrations/supabase/client.ts",
-   "src/lib/formatters.ts"
+   "src/lib/clickable.ts",
+   "src/lib/formatters.ts",
+   "src/lib/open-external.ts"
   ],
   "src/components/cobranca/previsao/PrevisaoClienteCard.tsx": [
    "src/components/financeiro/cobranca/WhatsAppHistoryIA.tsx",
@@ -1808,6 +1843,9 @@
    "src/components/ui/card.tsx",
    "src/lib/formatters.ts"
   ],
+  "src/components/cobranca/previsao/risco.ts": [
+   "src/lib/formatters.ts"
+  ],
   "src/components/command-palette/CommandPalette.tsx": [
    "src/components/command-palette/commandPalette.types.ts",
    "src/components/command-palette/commandPaletteManagement.ts",
@@ -1816,6 +1854,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/command.tsx",
    "src/components/ui/dialog.tsx",
+   "src/hooks/useAuth.tsx",
    "src/lib/unsaved-guard.ts",
    "src/lib/utils.ts"
   ],
@@ -1824,7 +1863,11 @@
    "src/lib/navigation-intent.ts"
   ],
   "src/components/command-palette/commandPaletteNavigation.ts": [
-   "src/components/command-palette/commandPalette.types.ts"
+   "src/components/command-palette/commandPalette.types.ts",
+   "src/components/layout/sidebar/sidebarNavGroupsData.ts",
+   "src/components/navigation/routeIcons.ts",
+   "src/hooks/useAuth.tsx",
+   "src/lib/navigation.ts"
   ],
   "src/components/common/DuplicateButton.tsx": [
    "src/components/ui/button.tsx",
@@ -1852,6 +1895,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/select.tsx",
+   "src/lib/formatters.ts",
    "src/lib/persisted-ui-state.ts"
   ],
   "src/components/compliance/ComplianceKpis.tsx": [
@@ -1870,7 +1914,8 @@
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/progress.tsx",
-   "src/hooks/useGerarEvidenciasStream.ts"
+   "src/hooks/useGerarEvidenciasStream.ts",
+   "src/lib/open-external.ts"
   ],
   "src/components/compliance/EvidenciasTab.tsx": [
    "src/components/compliance/AuditFiltersBar.tsx",
@@ -1885,7 +1930,8 @@
    "src/hooks/useAuth.tsx",
    "src/hooks/useEvidenciasPack.ts",
    "src/hooks/useGerarEvidenciasStream.ts",
-   "src/lib/export-utils.ts"
+   "src/lib/export-utils.ts",
+   "src/lib/formatters.ts"
   ],
   "src/components/compliance/TrilhaFinanceiraTab.tsx": [
    "src/components/compliance/TrilhaTable.tsx",
@@ -1950,7 +1996,8 @@
    "src/components/ui/select.tsx",
    "src/components/ui/textarea.tsx",
    "src/hooks/useFinancialData.ts",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/query-keys.ts"
   ],
   "src/components/comprovantes/ComprovanteOCR.tsx": [
    "src/components/ui/badge.tsx",
@@ -1976,6 +2023,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/table.tsx",
    "src/lib/formatters.ts",
+   "src/lib/open-external.ts",
    "src/lib/utils.ts"
   ],
   "src/components/conciliacao/ConciliacaoDashboard.tsx": [
@@ -1991,7 +2039,8 @@
    "src/components/ui/button.tsx",
    "src/components/ui/dropdown-menu.tsx",
    "src/integrations/supabase/client.ts",
-   "src/lib/formatters.ts"
+   "src/lib/formatters.ts",
+   "src/lib/jspdf-lazy.ts"
   ],
   "src/components/conciliacao/ConciliacaoFilters.tsx": [
    "src/components/conciliacao/conciliacaoFiltersState.ts",
@@ -2029,6 +2078,7 @@
    "src/components/ui/progress.tsx",
    "src/hooks/useConciliacaoRetroativa.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/formatters.ts",
    "src/lib/utils.ts"
   ],
   "src/components/conciliacao/ConciliacaoSplitDialog.tsx": [
@@ -2090,6 +2140,7 @@
    "src/components/ui/tooltip.tsx",
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts",
+   "src/lib/clickable.ts",
    "src/lib/formatters.ts",
    "src/lib/ofx-parser.ts",
    "src/lib/utils.ts"
@@ -2098,10 +2149,15 @@
    "src/components/conciliacao/ExtratoPreviewStep.tsx",
    "src/components/conciliacao/ImportarExtratoDialog.types.ts",
    "src/components/conciliacao/ImportarExtratoDialogArquivoLocal.tsx",
+   "src/components/navigation/unsaved-guard-context.ts",
    "src/components/ui/button.tsx",
+   "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/progress.tsx",
+   "src/hooks/useUserEmpresas.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/formatters.ts",
+   "src/lib/import-checkpoint.ts",
    "src/lib/magic-bytes.ts",
    "src/lib/ofx-parser.ts",
    "src/lib/utils.ts"
@@ -2126,6 +2182,7 @@
    "src/components/ui/select.tsx",
    "src/components/ui/switch.tsx",
    "src/hooks/useAuth.tsx",
+   "src/hooks/useConfirm.tsx",
    "src/integrations/supabase/client.ts",
    "src/lib/formatters.ts",
    "src/lib/utils.ts"
@@ -2161,6 +2218,7 @@
    "src/components/ui/scroll-area.tsx",
    "src/hooks/useConciliacaoIA.ts",
    "src/hooks/useHistoricoConciliacaoIA.ts",
+   "src/lib/confetti-lazy.ts",
    "src/lib/ofx-parser.ts",
    "src/lib/transaction-matcher.ts"
   ],
@@ -2291,6 +2349,7 @@
    "src/components/ui/label.tsx",
    "src/components/ui/switch.tsx",
    "src/hooks/useAuth.tsx",
+   "src/hooks/useConfirm.tsx",
    "src/integrations/supabase/client.ts"
   ],
   "src/components/configuracoes/SecurityStatusBanner.tsx": [
@@ -2402,7 +2461,9 @@
    "src/components/contabilidade/import-lancamentos-csv/ResultStep.tsx",
    "src/components/contabilidade/import-lancamentos-csv/UploadStep.tsx",
    "src/components/contabilidade/import-lancamentos-csv/format-helpers.ts",
+   "src/components/navigation/unsaved-guard-context.ts",
    "src/components/ui/button.tsx",
+   "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/dialog.tsx",
    "src/hooks/useLancamentosContabeis.ts",
    "src/hooks/usePlanoContas.ts",
@@ -2573,6 +2634,7 @@
    "src/components/ui/scroll-area.tsx",
    "src/components/ui/tooltip.tsx",
    "src/hooks/useSpedContabil.ts",
+   "src/lib/open-external.ts",
    "src/lib/sped-zip.ts",
    "src/lib/utils.ts"
   ],
@@ -2596,6 +2658,7 @@
    "src/components/contabilidade/SpedChecklistRow.tsx",
    "src/components/contabilidade/SpedEcdWizardBits.tsx",
    "src/components/contabilidade/SpedEcdWizardStep3.tsx",
+   "src/components/navigation/unsaved-guard-context.ts",
    "src/components/ui/alert.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -2623,6 +2686,7 @@
    "src/components/ui/scroll-area.tsx",
    "src/components/ui/tooltip.tsx",
    "src/hooks/useSpedContabil.ts",
+   "src/lib/open-external.ts",
    "src/lib/sped-zip.ts",
    "src/lib/utils.ts"
   ],
@@ -2636,6 +2700,7 @@
    "src/components/ui/table.tsx",
    "src/hooks/useSpedEcfHistorico.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/open-external.ts",
    "src/lib/sped-zip.ts"
   ],
   "src/components/contabilidade/SpedEcfWizard.tsx": [
@@ -2645,6 +2710,7 @@
    "src/components/contabilidade/sped-ecf-wizard/types.ts",
    "src/components/contabilidade/sped-ecf-wizard/useSpedEcfWizardState.ts",
    "src/components/contabilidade/sped-ecf-wizard/wizard-atoms.tsx",
+   "src/components/navigation/unsaved-guard-context.ts",
    "src/components/ui/dialog.tsx",
    "src/components/ui/progress.tsx"
   ],
@@ -2660,6 +2726,7 @@
    "src/components/contabilidade/validacoes-pre-sped/types.ts",
    "src/components/ui/alert.tsx",
    "src/components/ui/dialog.tsx",
+   "src/lib/formatters.ts",
    "src/lib/sped-validacoes-categorias.ts"
   ],
   "src/components/contabilidade/VerificacaoIntegracoesPanel.helpers.tsx": [
@@ -2707,7 +2774,8 @@
    "src/lib/export-contabil.ts",
    "src/lib/export-contabil/pdf-common.ts",
    "src/lib/export-contabil/utils.ts",
-   "src/lib/formatters.ts"
+   "src/lib/formatters.ts",
+   "src/lib/jspdf-lazy.ts"
   ],
   "src/components/contabilidade/balancete/types.ts": [
    "src/lib/contabil/balancete-utils.ts"
@@ -2804,6 +2872,7 @@
   "src/components/contabilidade/dre-balanco/exporters.ts": [
    "src/hooks/useDemonstrativosContabeis.ts",
    "src/lib/formatters.ts",
+   "src/lib/jspdf-lazy.ts",
    "src/lib/pdf-layout.ts"
   ],
   "src/components/contabilidade/elisao/ElisaoFiscalTab.tsx": [
@@ -2879,11 +2948,13 @@
    "src/components/ui/progress.tsx",
    "src/components/ui/scroll-area.tsx",
    "src/components/ui/table.tsx",
-   "src/hooks/useLancamentosContabeis.ts"
+   "src/hooks/useLancamentosContabeis.ts",
+   "src/lib/formatters.ts"
   ],
   "src/components/contabilidade/import-lancamentos-csv/UploadStep.tsx": [
    "src/components/ui/alert.tsx",
    "src/components/ui/button.tsx",
+   "src/lib/clickable.ts",
    "src/lib/lancamentos-csv-importer.ts",
    "src/lib/utils.ts"
   ],
@@ -2918,13 +2989,16 @@
    "src/lib/contabil/indices.types.ts",
    "src/lib/export-contabil.ts",
    "src/lib/export-contabil/pdf-common.ts",
-   "src/lib/export-contabil/utils.ts"
+   "src/lib/export-contabil/utils.ts",
+   "src/lib/jspdf-lazy.ts"
   ],
   "src/components/contabilidade/razao-diario/DiarioTable.tsx": [
    "src/components/contabilidade/razao-diario/types.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/table.tsx",
-   "src/lib/formatters.ts"
+   "src/hooks/useVirtualRows.ts",
+   "src/lib/formatters.ts",
+   "src/lib/utils.ts"
   ],
   "src/components/contabilidade/razao-diario/FiltersBar.tsx": [
    "src/components/contabilidade/razao-diario/types.ts",
@@ -2992,6 +3066,7 @@
    "src/components/contabilidade/sped-contabil/types.ts",
    "src/hooks/useSpedContabil.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/open-external.ts",
    "src/lib/sped-zip.ts",
    "src/lib/utils.ts"
   ],
@@ -3064,6 +3139,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/tooltip.tsx",
    "src/hooks/useSpedContabil.ts",
+   "src/lib/open-external.ts",
    "src/lib/utils.ts"
   ],
   "src/components/contabilidade/sped-ecf-wizard/Step3DownloadParts.tsx": [
@@ -3086,9 +3162,11 @@
   ],
   "src/components/contabilidade/sped-ecf-wizard/useSpedEcfWizardState.ts": [
    "src/components/contabilidade/sped-ecf-wizard/types.ts",
+   "src/components/navigation/unsaved-guard-context.ts",
    "src/hooks/useAuditoriaCFC.ts",
    "src/hooks/usePreValidacaoSped.ts",
    "src/hooks/useSpedContabil.ts",
+   "src/lib/import-checkpoint.ts",
    "src/lib/sped-zip.ts"
   ],
   "src/components/contabilidade/sped-ecf-wizard/wizard-atoms.tsx": [
@@ -3113,10 +3191,12 @@
    "src/components/ui/input.tsx"
   ],
   "src/components/contabilidade/validacoes-pre-sped/StatsHeader.tsx": [
+   "src/lib/clickable.ts",
    "src/lib/utils.ts"
   ],
   "src/components/contabilidade/validacoes-pre-sped/exportUtils.ts": [
    "src/components/contabilidade/validacoes-pre-sped/types.ts",
+   "src/lib/jspdf-lazy.ts",
    "src/lib/pdf-layout.ts",
    "src/lib/sped-validacoes-categorias.ts"
   ],
@@ -3185,6 +3265,7 @@
    "src/components/contas-pagar/ContaPagarFormFormulario.tsx",
    "src/components/contas-pagar/LeitorCodigoBarras.tsx",
    "src/components/navigation/unsaved-guard-context.ts",
+   "src/components/shared/RascunhoBanner.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
@@ -3193,6 +3274,7 @@
    "src/hooks/useCategorias.ts",
    "src/hooks/useFinancialData.ts",
    "src/hooks/useProcessarNFOCR.ts",
+   "src/hooks/useRascunhoFormulario.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/barcode-parser.ts",
    "src/lib/formatters.ts",
@@ -3331,6 +3413,7 @@
    "src/components/contas-receber/BaixaAutomaticaDialog.types.ts",
    "src/components/contas-receber/BaixaAutomaticaDialogCorrespondenciasAutomaticas.tsx",
    "src/components/contas-receber/VincularManualmenteDialog.tsx",
+   "src/components/navigation/unsaved-guard-context.ts",
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/progress.tsx",
@@ -3338,10 +3421,12 @@
    "src/hooks/useFinancialData.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
+   "src/lib/clickable.ts",
    "src/lib/financeiro/conciliacao-extrato.ts",
    "src/lib/financeiro/divergencias-pendentes.ts",
    "src/lib/financeiro/registrarEvento.ts",
    "src/lib/formatters.ts",
+   "src/lib/import-checkpoint.ts",
    "src/lib/ofx-parser.ts",
    "src/lib/utils.ts"
   ],
@@ -3380,6 +3465,7 @@
    "src/components/ui/tabs.tsx",
    "src/integrations/supabase/client.ts",
    "src/lib/formatters.ts",
+   "src/lib/open-external.ts",
    "src/lib/utils.ts",
    "src/types/financial.ts",
    "src/types/tipo-cobranca-rotulo.ts"
@@ -3388,6 +3474,7 @@
    "src/components/contas-receber/ContaReceberFormFields.tsx",
    "src/components/financeiro/AnexoList.tsx",
    "src/components/navigation/unsaved-guard-context.ts",
+   "src/components/shared/RascunhoBanner.tsx",
    "src/components/ui/action-button.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
@@ -3397,6 +3484,7 @@
    "src/hooks/useCategorias.ts",
    "src/hooks/useConfetti.ts",
    "src/hooks/useFinancialData.ts",
+   "src/hooks/useRascunhoFormulario.ts",
    "src/hooks/useVendedores.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/formatters.ts",
@@ -3457,6 +3545,7 @@
   ],
   "src/components/contas-receber/ContasReceberKPIs.tsx": [
    "src/components/ui/card.tsx",
+   "src/lib/clickable.ts",
    "src/lib/formatters.ts",
    "src/lib/utils.ts"
   ],
@@ -3484,6 +3573,7 @@
    "src/components/ui/button.tsx",
    "src/integrations/supabase/client.ts",
    "src/lib/formatters.ts",
+   "src/lib/open-external.ts",
    "src/lib/storage-path.ts"
   ],
   "src/components/contas-receber/DrawerCobrancasTab.tsx": [
@@ -3510,6 +3600,7 @@
    "src/components/ui/dialog.tsx",
    "src/components/ui/textarea.tsx",
    "src/lib/formatters.ts",
+   "src/lib/open-external.ts",
    "src/lib/utils.ts"
   ],
   "src/components/contas-receber/RegistrarRecebimentoDialog.tsx": [
@@ -3551,6 +3642,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/integrations/supabase/client.ts",
+   "src/lib/clickable.ts",
    "src/lib/utils.ts"
   ],
   "src/components/contas-receber/WebhookDlqItem.tsx": [
@@ -3631,7 +3723,8 @@
    "src/components/ui/textarea.tsx",
    "src/config/env.ts",
    "src/integrations/supabase/client.ts",
-   "src/lib/logger.ts"
+   "src/lib/logger.ts",
+   "src/lib/safe-markdown.ts"
   ],
   "src/components/dashboard-empresa/EmpresaCharts.tsx": [
    "src/components/charts/ChartContainer.tsx",
@@ -3755,7 +3848,7 @@
   "src/components/dashboard/DashboardFiltersHeader.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/select.tsx",
-   "src/components/ui/ux-validator.tsx",
+   "src/components/ui/visual-validator-lazy.tsx",
    "src/hooks/useAuth.tsx"
   ],
   "src/components/dashboard/DashboardSkeleton.tsx": [
@@ -3901,6 +3994,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/dropdown-menu.tsx",
    "src/lib/formatters.ts",
+   "src/lib/jspdf-lazy.ts",
    "src/lib/pdf-layout.ts"
   ],
   "src/components/demonstrativos/FluxoCaixaContabil.tsx": [
@@ -3984,6 +4078,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/dropdown-menu.tsx",
    "src/components/ui/micro-interactions.tsx",
+   "src/lib/clickable.ts",
    "src/lib/formatters.ts",
    "src/lib/utils.ts"
   ],
@@ -4026,6 +4121,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/lib/error-tracking.ts",
+   "src/lib/open-external.ts",
    "src/lib/telemetry.ts"
   ],
   "src/components/expert/DocumentAnalyzer.tsx": [
@@ -4033,6 +4129,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/progress.tsx",
    "src/integrations/supabase/client.ts",
+   "src/lib/clickable.ts",
    "src/lib/logger.ts",
    "src/lib/utils.ts"
   ],
@@ -4089,8 +4186,10 @@
   ],
   "src/components/financeiro/AnexoList.tsx": [
    "src/components/ui/button.tsx",
+   "src/hooks/useConfirm.tsx",
    "src/integrations/supabase/client.ts",
    "src/lib/magic-bytes.ts",
+   "src/lib/open-external.ts",
    "src/lib/storage-path.ts",
    "src/lib/supabase-write.ts"
   ],
@@ -4183,6 +4282,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/progress.tsx",
    "src/lib/cashflow-scenarios.ts",
+   "src/lib/clickable.ts",
    "src/lib/formatters.ts",
    "src/lib/utils.ts"
   ],
@@ -4411,10 +4511,10 @@
    "src/components/theme/ThemeContext.ts",
    "src/components/ui/button.tsx",
    "src/components/ui/dropdown-menu.tsx",
-   "src/components/ui/input.tsx",
    "src/hooks/useAlertas.ts",
    "src/hooks/useAuth.tsx",
    "src/hooks/useUserEmpresas.ts",
+   "src/lib/papel-efetivo.ts",
    "src/lib/utils.ts"
   ],
   "src/components/layout/KeyboardShortcutsDialog.tsx": [
@@ -4446,8 +4546,10 @@
    "src/hooks/use-mobile.tsx",
    "src/hooks/useFinancialAlerts.tsx",
    "src/hooks/useKeyboardNavigation.ts",
+   "src/hooks/useMainHeadingLabel.ts",
    "src/hooks/usePrefersReducedMotion.ts",
    "src/hooks/useSwipeBack.ts",
+   "src/lib/persisted-ui-state.ts",
    "src/lib/utils.ts"
   ],
   "src/components/layout/MobileHeader.tsx": [
@@ -4456,7 +4558,8 @@
   ],
   "src/components/layout/PageHeader.tsx": [
    "src/components/empresa/EmpresaScopeBar.tsx",
-   "src/components/ui/ux-validator.tsx",
+   "src/components/navigation/BackButton.tsx",
+   "src/components/ui/visual-validator-lazy.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/layout/PageTransition.tsx": [
@@ -4475,13 +4578,14 @@
    "src/components/design-system-debug/PixelPerfectOverlay.tsx"
   ],
   "src/components/layout/sidebar/MobileBottomNav.tsx": [
+   "src/components/layout/sidebar/mobileBottomNavItems.ts",
    "src/hooks/useAprovacoesPendentesCount.ts",
+   "src/lib/navigation.ts",
    "src/lib/utils.ts"
   ],
   "src/components/layout/sidebar/MobileSidebarDrawer.tsx": [
    "src/components/layout/sidebar/SidebarNavGroups.tsx",
-   "src/components/ui/button.tsx",
-   "src/lib/utils.ts"
+   "src/components/ui/sheet.tsx"
   ],
   "src/components/layout/sidebar/QuickCreateButton.tsx": [
    "src/components/quick-create/QuickCreateModal.tsx",
@@ -4495,8 +4599,8 @@
    "src/lib/utils.ts"
   ],
   "src/components/layout/sidebar/SidebarNavGroups.tsx": [
-   "src/components/layout/sidebar/sidebarFiscalNavGroup.ts",
    "src/components/layout/sidebar/sidebarNav.types.ts",
+   "src/components/layout/sidebar/sidebarNavGroupsData.ts",
    "src/components/layout/sidebar/sidebarNavState.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/tooltip.tsx",
@@ -4511,6 +4615,10 @@
    "src/lib/utils.ts"
   ],
   "src/components/layout/sidebar/sidebarFiscalNavGroup.ts": [
+   "src/components/layout/sidebar/sidebarNav.types.ts"
+  ],
+  "src/components/layout/sidebar/sidebarNavGroupsData.ts": [
+   "src/components/layout/sidebar/sidebarFiscalNavGroup.ts",
    "src/components/layout/sidebar/sidebarNav.types.ts"
   ],
   "src/components/layout/transitions/PageTransition.tsx": [
@@ -4552,6 +4660,7 @@
   "src/components/motion/StatCard.tsx": [
    "src/components/motion/AnimatedNumber.tsx",
    "src/components/ui/card.tsx",
+   "src/lib/clickable.ts",
    "src/lib/utils.ts"
   ],
   "src/components/motion/index.ts": [
@@ -4562,12 +4671,16 @@
    "src/components/ui/button.tsx",
    "src/components/ui/tooltip.tsx",
    "src/hooks/useSmartBack.ts",
+   "src/lib/navigation.ts",
    "src/lib/unsaved-guard.ts",
    "src/lib/utils.ts"
   ],
   "src/components/navigation/ContextualBreadcrumbs.tsx": [
    "src/components/navigation/BackButton.tsx",
+   "src/components/navigation/routeIcons.ts",
    "src/components/ui/breadcrumb.tsx",
+   "src/components/ui/dropdown-menu.tsx",
+   "src/contexts/useEmpresaScope.ts",
    "src/lib/navigation.ts",
    "src/lib/utils.ts"
   ],
@@ -4579,6 +4692,10 @@
    "src/components/navigation/unsaved-guard-context.ts",
    "src/components/ui/alert-dialog.tsx",
    "src/lib/navigation.ts",
+   "src/lib/notify.ts",
+   "src/lib/unsaved-guard.ts"
+  ],
+  "src/components/navigation/unsaved-guard-context.ts": [
    "src/lib/unsaved-guard.ts"
   ],
   "src/components/nfe/AlertasRejeicao.tsx": [
@@ -4596,6 +4713,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/switch.tsx",
+   "src/hooks/useConfirm.tsx",
    "src/lib/sefaz-contingency.ts"
   ],
   "src/components/nfe/BlingNFePanel.tsx": [
@@ -4609,11 +4727,13 @@
    "src/components/ui/switch.tsx",
    "src/hooks/useBlingNFe.ts",
    "src/hooks/useNotasFiscaisLocais.ts",
-   "src/lib/formatters.ts"
+   "src/lib/formatters.ts",
+   "src/lib/open-external.ts"
   ],
   "src/components/nfe/CancelamentoNFe.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
+   "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/progress.tsx",
    "src/components/ui/textarea.tsx",
@@ -4646,7 +4766,8 @@
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/separator.tsx",
-   "src/lib/formatters.ts"
+   "src/lib/formatters.ts",
+   "src/lib/jspdf-lazy.ts"
   ],
   "src/components/nfe/EventoDetalhes.tsx": [
    "src/components/nfe/EventosHistorico.helpers.ts",
@@ -4673,6 +4794,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/progress.tsx",
@@ -4912,6 +5034,7 @@
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/skeleton.tsx",
+   "src/hooks/useConfirm.tsx",
    "src/hooks/useFinancialData.ts",
    "src/hooks/usePixTemplates.ts",
    "src/lib/formatters.ts"
@@ -4929,7 +5052,11 @@
   "src/components/providers/NavigationTracker.tsx": [
    "src/hooks/useAuth.tsx",
    "src/hooks/useRecentItems.ts",
-   "src/lib/navigation.ts"
+   "src/hooks/useUserEmpresas.ts",
+   "src/lib/navigation.ts",
+   "src/lib/scrollMemory.ts",
+   "src/lib/sw-nav.ts",
+   "src/lib/unsaved-guard.ts"
   ],
   "src/components/pwa/InstallPWA.tsx": [
    "src/components/ui/button.tsx"
@@ -4939,10 +5066,12 @@
    "src/hooks/useInstallPrompt.ts"
   ],
   "src/components/quick-create/QuickCreateModal.tsx": [
+   "src/components/navigation/unsaved-guard-context.ts",
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
+   "src/lib/unsaved-guard.ts",
    "src/lib/utils.ts"
   ],
   "src/components/reforma-tributaria/AlertasTributarios.tsx": [
@@ -4952,7 +5081,8 @@
    "src/components/ui/scroll-area.tsx",
    "src/components/ui/select.tsx",
    "src/hooks/useAlertasTributarios.ts",
-   "src/hooks/useEmpresas.ts"
+   "src/hooks/useEmpresas.ts",
+   "src/lib/open-external.ts"
   ],
   "src/components/reforma-tributaria/AnimatedCounter.tsx": [
    "src/lib/utils.ts"
@@ -5120,6 +5250,7 @@
    "src/components/reforma-tributaria/DashboardReformaTributaria.helpers.ts",
    "src/components/reforma-tributaria/GlossarioTooltip.tsx",
    "src/components/ui/card.tsx",
+   "src/lib/clickable.ts",
    "src/lib/formatters.ts",
    "src/types/reforma-tributaria.ts"
   ],
@@ -5140,6 +5271,7 @@
    "src/hooks/useCreditosTributarios.ts",
    "src/hooks/useEmpresas.ts",
    "src/hooks/useOperacoesTributaveis.ts",
+   "src/lib/clickable.ts",
    "src/lib/logger.ts",
    "src/lib/sped-generator.ts"
   ],
@@ -5167,6 +5299,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/progress.tsx",
+   "src/lib/clickable.ts",
    "src/lib/formatters.ts",
    "src/lib/utils.ts"
   ],
@@ -5179,6 +5312,7 @@
    "src/components/ui/scroll-area.tsx",
    "src/components/ui/table.tsx",
    "src/hooks/useImportacaoXMLNFe.ts",
+   "src/lib/clickable.ts",
    "src/lib/formatters.ts",
    "src/lib/tributario/relatorio-pdf/alertas-fiscais.ts"
   ],
@@ -5463,7 +5597,8 @@
   ],
   "src/components/relatorios/ExportRelatorioAvancadoPDF.tsx": [
    "src/components/ui/button.tsx",
-   "src/lib/formatters.ts"
+   "src/lib/formatters.ts",
+   "src/lib/jspdf-lazy.ts"
   ],
   "src/components/relatorios/InsightsIA.tsx": [
    "src/components/ui/badge.tsx",
@@ -5488,6 +5623,7 @@
    "src/components/ui/progress.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/table.tsx",
+   "src/lib/clickable.ts",
    "src/lib/formatters.ts"
   ],
   "src/components/relatorios/RelatoriosAgendados.tsx": [
@@ -5618,6 +5754,7 @@
    "src/components/ui/select.tsx",
    "src/components/ui/switch.tsx",
    "src/hooks/useAuth.tsx",
+   "src/hooks/useConfirm.tsx",
    "src/integrations/supabase/client.ts"
   ],
   "src/components/security/KnownDevicesPanel.tsx": [
@@ -5688,6 +5825,9 @@
   "src/components/shared/ColumnVisibilityMenu.utils.ts": [
    "src/components/shared/ColumnVisibilityMenu.tsx"
   ],
+  "src/components/shared/RascunhoBanner.tsx": [
+   "src/components/ui/button.tsx"
+  ],
   "src/components/shared/SavedFiltersBar.tsx": [
    "src/components/shared/saved-filters-bar/PresetsDropdownMenu.tsx",
    "src/components/shared/saved-filters-bar/RestoreConfirmDialog.tsx",
@@ -5723,7 +5863,9 @@
   ],
   "src/components/shared/ViewExportButton.tsx": [
    "src/components/ui/button.tsx",
-   "src/components/ui/dropdown-menu.tsx"
+   "src/components/ui/dropdown-menu.tsx",
+   "src/lib/formatters.ts",
+   "src/lib/jspdf-lazy.ts"
   ],
   "src/components/shared/saved-filters-bar/PresetListItem.tsx": [
    "src/components/shared/SubscriptionPopover.tsx",
@@ -5791,7 +5933,8 @@
    "src/lib/utils.ts"
   ],
   "src/components/simuladores/simulador-antecipacao.utils.ts": [
-   "src/components/simuladores/simulador-antecipacao.config.ts"
+   "src/components/simuladores/simulador-antecipacao.config.ts",
+   "src/lib/formatters.ts"
   ],
   "src/components/tesouraria/ConsolidacaoMultiCNPJ.tsx": [
    "src/components/ui/card.tsx",
@@ -5911,7 +6054,8 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/scroll-area.tsx",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/formatters.ts"
   ],
   "src/components/tributario/calculadora/MemoriaCalculo.tsx": [
    "src/components/tributario/calculadora/number-field.formatters.ts",
@@ -6003,7 +6147,8 @@
    "src/components/ui/textarea.tsx",
    "src/config/env.ts",
    "src/integrations/supabase/client.ts",
-   "src/lib/logger.ts"
+   "src/lib/logger.ts",
+   "src/lib/safe-markdown.ts"
   ],
   "src/components/tributario/dashboard/DRETributariaPanel.tsx": [
    "src/components/ui/badge.tsx",
@@ -6125,6 +6270,7 @@
   ],
   "src/components/tributario/monofasico/exporters.ts": [
    "src/lib/export-contabil/utils.ts",
+   "src/lib/jspdf-lazy.ts",
    "src/lib/tributario/monofasico/index.ts"
   ],
   "src/components/tributario/monofasico/posicoes.ts": [
@@ -6147,6 +6293,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/tributario/relatorios/RelatorioAnualTributarioPDF.ts": [
+   "src/lib/jspdf-lazy.ts",
    "src/lib/tributario/elisao/orquestrador-elisao.ts",
    "src/lib/tributario/elisao/types.ts"
   ],
@@ -6255,6 +6402,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/ui/card.tsx": [
+   "src/lib/clickable.ts",
    "src/lib/utils.ts"
   ],
   "src/components/ui/chart.tsx": [
@@ -6316,6 +6464,7 @@
   ],
   "src/components/ui/file-upload.tsx": [
    "src/components/ui/button.tsx",
+   "src/lib/clickable.ts",
    "src/lib/file.ts",
    "src/lib/magic-bytes.ts",
    "src/lib/utils.ts"
@@ -6332,6 +6481,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/ui/input.tsx": [
+   "src/lib/senha-regras.ts",
    "src/lib/utils.ts"
   ],
   "src/components/ui/label.tsx": [
@@ -6349,6 +6499,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/ui/micro-interactions.helpers.ts": [
+   "src/lib/confetti-lazy.ts",
    "src/lib/sound-feedback.ts"
   ],
   "src/components/ui/micro-interactions.tsx": [
@@ -6380,8 +6531,13 @@
   "src/components/ui/progress.tsx": [
    "src/lib/utils.ts"
   ],
+  "src/components/ui/query-boundary.tsx": [
+   "src/components/ui/empty-state.tsx",
+   "src/components/ui/skeleton.tsx"
+  ],
   "src/components/ui/quick-date-filters.hooks.ts": [
-   "src/components/ui/quick-date-filters.tsx"
+   "src/components/ui/quick-date-filters.tsx",
+   "src/lib/formatters.ts"
   ],
   "src/components/ui/quick-date-filters.tsx": [
    "src/components/ui/button.tsx",
@@ -6518,6 +6674,9 @@
   "src/components/ui/ux-validator/helpers.tsx": [
    "src/lib/utils.ts"
   ],
+  "src/components/ui/visual-validator-lazy.tsx": [
+   "src/components/ui/ux-validator.tsx"
+  ],
   "src/components/ui/wizard.tsx": [
    "src/components/ui/button.tsx",
    "src/lib/utils.ts"
@@ -6562,6 +6721,8 @@
    "src/integrations/supabase/client.ts",
    "src/lib/auth-cleanup.ts",
    "src/lib/logger.ts",
+   "src/lib/papel-efetivo.ts",
+   "src/lib/sso-logout-url.ts",
    "src/lib/sso-slo-state.ts",
    "src/lib/sso-sync.ts"
   ],
@@ -6640,9 +6801,12 @@
    "src/integrations/supabase/types.ts"
   ],
   "src/hooks/financial/useClientesFornecedores.ts": [
+   "src/contexts/useEmpresaScope.ts",
    "src/hooks/financial/externalData.ts",
    "src/hooks/financial/types.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/escopoEmpresa.ts",
+   "src/lib/query-keys.ts",
    "src/lib/queryClient.ts"
   ],
   "src/hooks/financial/useContasPagar.ts": [
@@ -6653,19 +6817,25 @@
    "src/integrations/supabase/types.ts",
    "src/lib/logger.ts",
    "src/lib/optimistic-lock.ts",
+   "src/lib/postgrest-filtros.ts",
+   "src/lib/query-keys.ts",
    "src/lib/queryClient.ts",
    "src/lib/sound-feedback.ts",
    "src/lib/supabase-dynamic.ts"
   ],
   "src/hooks/financial/useContasReceber.ts": [
    "src/hooks/financial/types.ts",
+   "src/hooks/financial/useContasPagar.ts",
    "src/hooks/financial/views.schemas.ts",
    "src/hooks/financial/views.types.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts",
+   "src/lib/postgrest-filtros.ts",
+   "src/lib/query-keys.ts",
    "src/lib/queryClient.ts"
   ],
   "src/hooks/financial/useDashboardKPIs.ts": [
+   "src/lib/query-keys.ts",
    "src/lib/queryClient.ts",
    "src/lib/supabase-dynamic.ts"
   ],
@@ -6673,11 +6843,13 @@
    "src/config/env.ts",
    "src/hooks/financial/types.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/query-keys.ts",
    "src/lib/queryClient.ts",
    "src/lib/supabase-dynamic.ts"
   ],
   "src/hooks/financial/useTotaisFinanceiros.ts": [
    "src/integrations/supabase/client.ts",
+   "src/lib/query-keys.ts",
    "src/lib/queryClient.ts"
   ],
   "src/hooks/financial/views.schemas.ts": [
@@ -6719,6 +6891,7 @@
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
    "src/lib/currency.ts",
+   "src/lib/formatters.ts",
    "src/lib/logger.ts",
    "src/lib/supabase-write.ts"
   ],
@@ -6735,7 +6908,8 @@
   ],
   "src/hooks/useAlertasTributarios.ts": [
    "src/integrations/supabase/client.ts",
-   "src/lib/escopoEmpresa.ts"
+   "src/lib/escopoEmpresa.ts",
+   "src/lib/formatters.ts"
   ],
   "src/hooks/useAlertasTributariosCount.ts": [
    "src/integrations/supabase/client.ts"
@@ -6750,7 +6924,8 @@
   "src/hooks/useAnomaliaDetalhe.ts": [
    "src/hooks/useAnomaliasDetectadas.ts",
    "src/integrations/supabase/client.ts",
-   "src/lib/anomalia-routes.ts"
+   "src/lib/anomalia-routes.ts",
+   "src/lib/formatters.ts"
   ],
   "src/hooks/useAnomaliaDetectionRun.ts": [
    "src/integrations/supabase/client.ts"
@@ -6776,9 +6951,9 @@
    "src/lib/supabase-dynamic.ts"
   ],
   "src/hooks/useAprovacoes.ts": [
-   "src/hooks/use-toast.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/escopoEmpresa.ts",
+   "src/lib/notify.ts",
    "src/lib/supabase-write.ts",
    "src/lib/toast-confetti.tsx"
   ],
@@ -6801,7 +6976,8 @@
    "src/lib/edge-function-error.ts"
   ],
   "src/hooks/useAuditLog.ts": [
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts"
   ],
   "src/hooks/useAuditoriaCFC.ts": [
    "src/hooks/usePlanoContas.ts",
@@ -6810,6 +6986,7 @@
   "src/hooks/useAuditoriaCompliance.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/escopoEmpresa.ts",
+   "src/lib/formatters.ts",
    "src/lib/logger.ts",
    "src/types/reforma-tributaria.ts"
   ],
@@ -6857,11 +7034,11 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/useBoletos.ts": [
-   "src/hooks/use-toast.ts",
    "src/hooks/useBoletos.helpers.ts",
    "src/hooks/useBoletos.types.ts",
    "src/integrations/supabase/client.ts",
-   "src/lib/financeiro/registrarEvento.ts"
+   "src/lib/financeiro/registrarEvento.ts",
+   "src/lib/notify.ts"
   ],
   "src/hooks/useBoletos.types.ts": [
    "src/integrations/supabase/types.ts"
@@ -6870,12 +7047,13 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/useBulkActions.ts": [
-   "src/hooks/use-toast.ts",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/notify.ts"
   ],
   "src/hooks/useCalculadoraDadosReais.ts": [
    "src/integrations/supabase/client.ts",
-   "src/lib/financeiro/valor-recebido-efetivo.ts"
+   "src/lib/financeiro/valor-recebido-efetivo.ts",
+   "src/lib/formatters.ts"
   ],
   "src/hooks/useCancelamentoNFe.ts": [
    "src/integrations/supabase/client.ts",
@@ -6922,7 +7100,8 @@
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
-   "src/lib/logger.ts"
+   "src/lib/logger.ts",
+   "src/lib/query-keys.ts"
   ],
   "src/hooks/useCertificadosDigitais.ts": [
    "src/integrations/supabase/client.ts",
@@ -6941,7 +7120,8 @@
    "src/integrations/supabase/client.ts",
    "src/lib/escopoEmpresa.ts",
    "src/lib/financeiro/valor-recebido-efetivo.ts",
-   "src/lib/formatters.ts"
+   "src/lib/formatters.ts",
+   "src/lib/postgrest-filtros.ts"
   ],
   "src/hooks/useComparativoConformidade.ts": [
    "src/integrations/supabase/client.ts",
@@ -6985,7 +7165,6 @@
    "src/hooks/useConciliacao.ts",
    "src/hooks/useConciliacaoIgnorarActions.ts",
    "src/hooks/useConciliacaoPageState.ts",
-   "src/hooks/useFinancialData.ts",
    "src/hooks/useGlobalFinancialFilter.ts",
    "src/hooks/useOptimizedQueries.ts",
    "src/integrations/supabase/client.ts",
@@ -6995,7 +7174,9 @@
   ],
   "src/hooks/useConciliacaoPageState.ts": [
    "src/components/conciliacao/conciliacaoFiltersState.ts",
+   "src/contexts/useEmpresaScope.ts",
    "src/hooks/conciliacaoPage.types.ts",
+   "src/hooks/useFinancialData.ts",
    "src/lib/conciliacao-page-helpers.ts"
   ],
   "src/hooks/useConciliacaoRetroativa.ts": [
@@ -7007,6 +7188,9 @@
   ],
   "src/hooks/useConfetti.ts": [
    "src/lib/toast-confetti.tsx"
+  ],
+  "src/hooks/useConfirm.tsx": [
+   "src/components/ui/confirm-dialog.tsx"
   ],
   "src/hooks/useConformidadeFiscal.ts": [
    "src/integrations/supabase/client.ts"
@@ -7022,7 +7206,8 @@
   ],
   "src/hooks/useContasPagarLogic.calculos.ts": [
    "src/components/ui/advanced-filters.tsx",
-   "src/hooks/useContasPagarLogic.types.ts"
+   "src/hooks/useContasPagarLogic.types.ts",
+   "src/lib/formatters.ts"
   ],
   "src/hooks/useContasPagarLogic.ts": [
    "src/components/ui/advanced-filters.tsx",
@@ -7036,6 +7221,7 @@
    "src/hooks/useGlobalFinancialFilter.ts",
    "src/hooks/useOptimizedQueries.ts",
    "src/hooks/useTableOptimization.ts",
+   "src/hooks/useUrlPage.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/formatters.ts",
    "src/lib/toast-with-undo.tsx"
@@ -7057,6 +7243,7 @@
    "src/hooks/useGlobalFinancialFilter.ts",
    "src/hooks/useOptimizedQueries.ts",
    "src/hooks/useTableOptimization.ts",
+   "src/hooks/useUrlPage.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/collection-engine.ts",
    "src/lib/formatters.ts",
@@ -7097,6 +7284,9 @@
    "src/hooks/useSimulacaoRegimes.ts",
    "src/integrations/supabase/client.ts"
   ],
+  "src/hooks/useDebounce.ts": [
+   "src/lib/formatters.ts"
+  ],
   "src/hooks/useDecidirRegimeServer.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/tributario/types.ts"
@@ -7125,14 +7315,16 @@
   "src/hooks/useEmpresas.ts": [
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
-   "src/lib/logger.ts"
+   "src/lib/logger.ts",
+   "src/lib/query-keys.ts"
   ],
   "src/hooks/useEntregasObrigacoes.ts": [
    "src/contexts/useEmpresaScope.ts",
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/useEvidenciasPack.ts": [
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/open-external.ts"
   ],
   "src/hooks/useExpertActions.ts": [
    "src/contexts/useEmpresaScope.ts",
@@ -7144,7 +7336,10 @@
   ],
   "src/hooks/useExpertContext.ts": [
    "src/config/env.ts",
-   "src/integrations/supabase/client.ts"
+   "src/contexts/useEmpresaScope.ts",
+   "src/integrations/supabase/client.ts",
+   "src/lib/escopoEmpresa.ts",
+   "src/lib/formatters.ts"
   ],
   "src/hooks/useExpertConversations.ts": [
    "src/hooks/useExpertActions.ts",
@@ -7152,7 +7347,8 @@
    "src/integrations/supabase/types.ts"
   ],
   "src/hooks/useExportarSped.ts": [
-   "src/lib/edge-function-error.ts"
+   "src/lib/edge-function-error.ts",
+   "src/lib/open-external.ts"
   ],
   "src/hooks/useExtratoWebhooks.ts": [
    "src/integrations/supabase/client.ts",
@@ -7166,7 +7362,8 @@
   "src/hooks/useFilterPresets.ts": [
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts",
-   "src/integrations/supabase/types.ts"
+   "src/integrations/supabase/types.ts",
+   "src/lib/postgrest-filtros.ts"
   ],
   "src/hooks/useFinancialAlerts.tsx": [
    "src/hooks/useAuth.tsx",
@@ -7182,7 +7379,8 @@
   ],
   "src/hooks/useFinancialOperations.ts": [
    "src/integrations/supabase/client.ts",
-   "src/lib/escopoEmpresa.ts"
+   "src/lib/escopoEmpresa.ts",
+   "src/lib/postgrest-filtros.ts"
   ],
   "src/hooks/useFluxoCaixa.ts": [
    "src/hooks/useAuth.tsx",
@@ -7194,6 +7392,7 @@
    "src/components/ui/quick-date-filters.hooks.ts",
    "src/hooks/useAuth.tsx",
    "src/hooks/useFluxoCaixa.ts",
+   "src/hooks/useUrlTab.ts",
    "src/lib/cashflow-scenarios.ts"
   ],
   "src/hooks/useFrontendErrorLogs.ts": [
@@ -7246,7 +7445,9 @@
    "src/types/reforma-tributaria.ts"
   ],
   "src/hooks/useInadimplenciaSegmentada.ts": [
+   "src/contexts/useEmpresaScope.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/escopoEmpresa.ts",
    "src/lib/formatters.ts"
   ],
   "src/hooks/useIncentivosFiscais.ts": [
@@ -7255,7 +7456,8 @@
   "src/hooks/useIndicesContabeis.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/contabil/indices.ts",
-   "src/lib/contabil/indices.types.ts"
+   "src/lib/contabil/indices.types.ts",
+   "src/lib/formatters.ts"
   ],
   "src/hooks/useInsightsIA.ts": [
    "src/integrations/supabase/client.ts"
@@ -7305,7 +7507,8 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/useMetricasAprendizadoIA.ts": [
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/formatters.ts"
   ],
   "src/hooks/useNegativacoes.ts": [
    "src/integrations/supabase/client.ts"
@@ -7313,7 +7516,8 @@
   "src/hooks/useNfeRecebidas.ts": [
    "src/contexts/useEmpresaScope.ts",
    "src/integrations/supabase/client.ts",
-   "src/lib/escopoEmpresa.ts"
+   "src/lib/escopoEmpresa.ts",
+   "src/lib/postgrest-filtros.ts"
   ],
   "src/hooks/useNfeVinculo.ts": [
    "src/lib/edge-function-error.ts",
@@ -7328,14 +7532,17 @@
    "src/contexts/useEmpresaScope.ts",
    "src/hooks/useNfeRecebidas.ts",
    "src/hooks/useUserEmpresas.ts",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/open-external.ts"
   ],
   "src/hooks/useOnboardingProgress.ts": [
    "src/hooks/useAuth.tsx",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts"
   ],
   "src/hooks/useOpenFinance.ts": [
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/open-external.ts"
   ],
   "src/hooks/useOperacoesTributaveis.ts": [
    "src/integrations/supabase/client.ts",
@@ -7346,12 +7553,15 @@
   "src/hooks/useOportunidadesElisao.ts": [
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts",
+   "src/lib/formatters.ts",
    "src/lib/tributario/elisao/index.ts",
    "src/lib/tributario/validador-ncm-cst.ts"
   ],
   "src/hooks/useOptimizedQueries.ts": [
+   "src/hooks/financial/useEmpresasConfig.ts",
    "src/hooks/useDebounce.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/query-keys.ts",
    "src/lib/queryClient.ts"
   ],
   "src/hooks/useOrganizacoes.ts": [
@@ -7361,6 +7571,7 @@
   ],
   "src/hooks/useOverlayRejeicoesAuditoria.ts": [
    "src/integrations/supabase/client.ts",
+   "src/lib/postgrest-filtros.ts",
    "src/lib/tributario/catalogos/rejeicoes-auditoria.ts"
   ],
   "src/hooks/usePagamentosRecorrentes.ts": [
@@ -7370,7 +7581,8 @@
    "src/lib/logger.ts"
   ],
   "src/hooks/usePdfTributario.ts": [
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/open-external.ts"
   ],
   "src/hooks/usePerDcomp.ts": [
    "src/integrations/supabase/client.ts",
@@ -7379,7 +7591,8 @@
   "src/hooks/usePermissions.ts": [
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts",
-   "src/lib/logger.ts"
+   "src/lib/logger.ts",
+   "src/lib/papel-efetivo.ts"
   ],
   "src/hooks/usePixTemplates.ts": [
    "src/hooks/useAuth.tsx",
@@ -7389,7 +7602,8 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/usePlanoContas.ts": [
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/postgrest-filtros.ts"
   ],
   "src/hooks/usePortalCliente.ts": [
    "src/integrations/supabase/client.ts"
@@ -7447,19 +7661,25 @@
    "src/lib/logger.ts",
    "src/lib/supabase-dynamic.ts"
   ],
+  "src/hooks/useRascunhoFormulario.ts": [
+   "src/hooks/useAuth.tsx",
+   "src/lib/persisted-ui-state.ts"
+  ],
   "src/hooks/useRateLimitLogs.ts": [
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts"
   ],
   "src/hooks/useRealtimeAlertas.ts": [
+   "src/contexts/useEmpresaScope.ts",
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/useRealtimeAnomalias.ts": [
    "src/hooks/useAnomaliaPreferences.ts",
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts",
-   "src/lib/anomalia-routes.ts"
+   "src/lib/anomalia-routes.ts",
+   "src/lib/logger.ts"
   ],
   "src/hooks/useRealtimeAuditToasts.ts": [
    "src/hooks/useAuth.tsx",
@@ -7497,7 +7717,8 @@
   "src/hooks/useRelatoriosData.ts": [
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
-   "src/lib/escopoEmpresa.ts"
+   "src/lib/escopoEmpresa.ts",
+   "src/lib/postgrest-filtros.ts"
   ],
   "src/hooks/useRelatoriosTributariosAgendados.ts": [
    "src/integrations/supabase/client.ts",
@@ -7510,6 +7731,7 @@
   "src/hooks/useRetencoesFonte.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/escopoEmpresa.ts",
+   "src/lib/formatters.ts",
    "src/lib/supabase-write.ts"
   ],
   "src/hooks/useSLOMetrics.ts": [
@@ -7556,8 +7778,10 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/useScoringClientes.ts": [
+   "src/contexts/useEmpresaScope.ts",
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts",
+   "src/lib/escopoEmpresa.ts",
    "src/lib/financeiro/valor-recebido-efetivo.ts",
    "src/lib/formatters.ts"
   ],
@@ -7604,7 +7828,8 @@
    "src/lib/sound-feedback.ts"
   ],
   "src/hooks/useSpedContabil.ts": [
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/open-external.ts"
   ],
   "src/hooks/useSpedEcfHistorico.ts": [
    "src/integrations/supabase/client.ts"
@@ -7634,7 +7859,9 @@
    "src/lib/unsaved-guard.ts"
   ],
   "src/hooks/useTrilhaAuditoria.ts": [
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/postgrest-filtros.ts",
+   "src/lib/queryClient.ts"
   ],
   "src/hooks/useUserDemonstrativoPreferences.ts": [
    "src/hooks/useAuth.tsx",
@@ -7656,12 +7883,16 @@
    "src/integrations/supabase/client.ts",
    "src/lib/queryClient.ts"
   ],
+  "src/hooks/useVirtualListScrollRestoration.ts": [
+   "src/lib/scrollMemory.ts"
+  ],
   "src/hooks/useWebAuthn.ts": [
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts"
   ],
   "src/hooks/useWebPushSubscription.ts": [
+   "src/config/env.ts",
    "src/hooks/use-toast.ts",
    "src/integrations/supabase/client.ts"
   ],
@@ -7694,6 +7925,9 @@
   "src/lib/auth-cleanup.ts": [
    "src/lib/logger.ts"
   ],
+  "src/lib/boot-health.ts": [
+   "src/lib/logger.ts"
+  ],
   "src/lib/brazilian-validators.ts": [
    "src/lib/brazilian-validators/index.ts"
   ],
@@ -7722,6 +7956,7 @@
   "src/lib/conciliacao-page-helpers.ts": [
    "src/components/conciliacao/RelatorioImportacaoDialog.tsx",
    "src/integrations/supabase/client.ts",
+   "src/lib/escopoEmpresa.ts",
    "src/lib/formatters.ts",
    "src/lib/ofx-parser.ts",
    "src/lib/transaction-matcher.ts"
@@ -7735,6 +7970,7 @@
   ],
   "src/lib/contabilidade/fontes-contabeis.ts": [
    "src/lib/contabilidade/simulacao-regimes.ts",
+   "src/lib/formatters.ts",
    "src/lib/supabase-dynamic.ts"
   ],
   "src/lib/contabilidade/simulacao-regimes.ts": [
@@ -7757,13 +7993,15 @@
   "src/lib/export-contabil/auditoria-cfc.ts": [
    "src/lib/export-contabil/pdf-common.ts",
    "src/lib/export-contabil/types.ts",
-   "src/lib/export-contabil/utils.ts"
+   "src/lib/export-contabil/utils.ts",
+   "src/lib/jspdf-lazy.ts"
   ],
   "src/lib/export-contabil/diario.ts": [
    "src/lib/export-contabil/pdf-common.ts",
    "src/lib/export-contabil/types.ts",
    "src/lib/export-contabil/utils.ts",
-   "src/lib/formatters.ts"
+   "src/lib/formatters.ts",
+   "src/lib/jspdf-lazy.ts"
   ],
   "src/lib/export-contabil/index.ts": [
    "src/lib/export-contabil/auditoria-cfc.ts",
@@ -7777,7 +8015,8 @@
    "src/lib/export-contabil/pdf-common.ts",
    "src/lib/export-contabil/types.ts",
    "src/lib/export-contabil/utils.ts",
-   "src/lib/formatters.ts"
+   "src/lib/formatters.ts",
+   "src/lib/jspdf-lazy.ts"
   ],
   "src/lib/export-contabil/pdf-common.ts": [
    "src/lib/export-contabil/types.ts",
@@ -7787,13 +8026,15 @@
    "src/lib/export-contabil/pdf-common.ts",
    "src/lib/export-contabil/types.ts",
    "src/lib/export-contabil/utils.ts",
-   "src/lib/formatters.ts"
+   "src/lib/formatters.ts",
+   "src/lib/jspdf-lazy.ts"
   ],
   "src/lib/export-contabil/utils.ts": [
    "src/lib/export-contabil/types.ts"
   ],
   "src/lib/export-utils.ts": [
-   "src/lib/formatters.ts"
+   "src/lib/formatters.ts",
+   "src/lib/open-external.ts"
   ],
   "src/lib/financeiro/conciliacao-extrato.ts": [
    "src/lib/transaction-matcher/similarity.ts"
@@ -7808,7 +8049,8 @@
    "src/integrations/supabase/types.ts"
   ],
   "src/lib/lancamentos-csv-importer.ts": [
-   "src/hooks/usePlanoContas.ts"
+   "src/hooks/usePlanoContas.ts",
+   "src/lib/formatters.ts"
   ],
   "src/lib/navigation.ts": [
    "src/hooks/useAuth.tsx"
@@ -7816,6 +8058,12 @@
   "src/lib/nfe/grupo-ibscbs-item.ts": [
    "src/lib/reforma-tributaria/arredondamento.ts",
    "src/lib/reforma-tributaria/regras.ts"
+  ],
+  "src/lib/notify.ts": [
+   "src/lib/unsaved-guard.ts"
+  ],
+  "src/lib/offline/fiscal-cache.ts": [
+   "src/lib/formatters.ts"
   ],
   "src/lib/ofx-parser.ts": [
    "src/lib/ofx-parser/index.ts"
@@ -7838,8 +8086,14 @@
    "src/lib/ofx-parser/types.ts",
    "src/lib/ofx-parser/utils.ts"
   ],
+  "src/lib/open-external.ts": [
+   "src/lib/logger.ts"
+  ],
   "src/lib/optimistic-lock.ts": [
    "src/integrations/supabase/client.ts"
+  ],
+  "src/lib/papel-efetivo.ts": [
+   "src/hooks/useAuth.tsx"
   ],
   "src/lib/pdf-generator.ts": [
    "src/lib/pdf-generator/benchmarking.ts",
@@ -7861,6 +8115,9 @@
   "src/lib/pdf-generator/fluxo-caixa.ts": [
    "src/lib/formatters.ts",
    "src/lib/pdf-generator/utils.ts"
+  ],
+  "src/lib/pdf-generator/utils.ts": [
+   "src/lib/open-external.ts"
   ],
   "src/lib/reforma-tributaria-calculator.ts": [
    "src/lib/reforma-tributaria/calcular-tributos.ts",
@@ -7958,10 +8215,12 @@
    "src/lib/sefaz-simulator/utils.ts"
   ],
   "src/lib/sharedFiltersExport.ts": [
-   "src/hooks/savedFiltersValidation.ts"
+   "src/hooks/savedFiltersValidation.ts",
+   "src/lib/formatters.ts"
   ],
   "src/lib/sped-ecf-checklist-pdf.ts": [
-   "src/hooks/useSpedContabil.ts"
+   "src/hooks/useSpedContabil.ts",
+   "src/lib/jspdf-lazy.ts"
   ],
   "src/lib/sped-generator.ts": [
    "src/lib/sped-generator/index.ts"
@@ -8002,6 +8261,10 @@
    "src/lib/error-tracking.ts",
    "src/lib/logger.ts"
   ],
+  "src/lib/toast-confetti.tsx": [
+   "src/lib/confetti-lazy.ts",
+   "src/lib/notify.ts"
+  ],
   "src/lib/toast-with-undo.tsx": [
    "src/lib/logger.ts"
   ],
@@ -8009,6 +8272,7 @@
    "src/lib/transaction-matcher/index.ts"
   ],
   "src/lib/transaction-matcher/converters.ts": [
+   "src/lib/formatters.ts",
    "src/lib/transaction-matcher/types.ts"
   ],
   "src/lib/transaction-matcher/index.ts": [
@@ -8081,6 +8345,7 @@
   ],
   "src/lib/tributario/catalogos/cclasstrib.ts": [
    "src/integrations/supabase/client.ts",
+   "src/lib/postgrest-filtros.ts",
    "src/lib/tributario/catalogos/fundamentacao-legal.ts",
    "src/lib/tributario/catalogos/repositorio.ts"
   ],
@@ -8134,6 +8399,7 @@
   ],
   "src/lib/tributario/catalogos/repositorio.ts": [
    "src/integrations/supabase/client.ts",
+   "src/lib/formatters.ts",
    "src/lib/tributario/catalogos/coerencia-ncm.ts",
    "src/lib/tributario/catalogos/types.ts",
    "src/lib/tributario/ipi-iss/overlay-iss.ts",
@@ -8165,6 +8431,7 @@
    "src/lib/tributario/darf/types.ts"
   ],
   "src/lib/tributario/darf/vencimento.ts": [
+   "src/lib/formatters.ts",
    "src/lib/tributario/darf/tabelas.ts",
    "src/lib/tributario/darf/types.ts"
   ],
@@ -8323,6 +8590,7 @@
    "src/lib/tributario/ipi-iss/types.ts"
   ],
   "src/lib/tributario/ipi-iss/overlay-iss.ts": [
+   "src/lib/formatters.ts",
    "src/lib/tributario/ipi-iss/tabelas.helpers.ts"
   ],
   "src/lib/tributario/ipi-iss/overlay-ncm.ts": [
@@ -8348,6 +8616,7 @@
    "src/lib/tributario/irpj-csll/types.ts"
   ],
   "src/lib/tributario/monofasico/calcular.ts": [
+   "src/lib/formatters.ts",
    "src/lib/tributario/monofasico/classificar.ts",
    "src/lib/tributario/monofasico/grupos.ts",
    "src/lib/tributario/monofasico/types.ts"
@@ -8468,10 +8737,13 @@
    "src/lib/tributario/relatorio-pdf/index.ts"
   ],
   "src/lib/tributario/relatorio-pdf/alertas-fiscais.ts": [
+   "src/lib/jspdf-lazy.ts",
    "src/lib/tributario/catalogos/fundamentacao-legal.ts",
    "src/lib/tributario/validador-ncm-cst.ts"
   ],
   "src/lib/tributario/relatorio-pdf/auditoria-creditos.ts": [
+   "src/lib/formatters.ts",
+   "src/lib/jspdf-lazy.ts",
    "src/lib/tributario/relatorio-pdf/shared.ts"
   ],
   "src/lib/tributario/relatorio-pdf/charts.ts": [
@@ -8480,6 +8752,8 @@
    "src/lib/tributario/relatorio-pdf/shared.ts"
   ],
   "src/lib/tributario/relatorio-pdf/executivo.ts": [
+   "src/lib/formatters.ts",
+   "src/lib/jspdf-lazy.ts",
    "src/lib/tributario/relatorio-pdf/charts.ts",
    "src/lib/tributario/relatorio-pdf/shared.ts"
   ],
@@ -8489,6 +8763,7 @@
    "src/lib/tributario/relatorio-pdf/shared.ts"
   ],
   "src/lib/tributario/relatorio-pdf/memorial.ts": [
+   "src/lib/jspdf-lazy.ts",
    "src/lib/tributario/calculadora/index.ts"
   ],
   "src/lib/tributario/relatorio-pdf/shared.ts": [
@@ -8529,6 +8804,7 @@
    "src/i18n.ts",
    "src/index.css",
    "src/integrations/supabase/client.ts",
+   "src/lib/boot-health.ts",
    "src/lib/console-guard.ts",
    "src/lib/error-tracking.ts",
    "src/lib/logger.ts",
@@ -8575,6 +8851,7 @@
    "src/components/admin/telemetry/TelemetriaTopOffenders.tsx",
    "src/components/admin/telemetry/TelemetryCharts.tsx",
    "src/components/ui/button.tsx",
+   "src/hooks/useConfirm.tsx",
    "src/integrations/supabase/client.ts",
    "src/pages/admin-telemetria/TelemetriaTable.tsx"
   ],
@@ -8586,6 +8863,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/checkbox.tsx",
+   "src/components/ui/query-boundary.tsx",
    "src/components/ui/scroll-area.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/tabs.tsx",
@@ -8644,6 +8922,7 @@
    "src/hooks/useEmpresas.ts",
    "src/hooks/useUrlTab.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/open-external.ts",
    "src/pages/Asaas.parts.tsx"
   ],
   "src/pages/AsaasQueueHistoryDialog.tsx": [
@@ -8708,6 +8987,7 @@
    "src/hooks/useAuth.tsx",
    "src/hooks/useFinancialData.ts",
    "src/lib/financeiro/valor-recebido-efetivo.ts",
+   "src/lib/formatters.ts",
    "src/pages/BIFuturista.tsx"
   ],
   "src/pages/BIFuturista.tsx": [
@@ -8722,6 +9002,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/tabs.tsx",
    "src/hooks/financial/types.ts",
+   "src/hooks/useUrlTab.ts",
    "src/lib/utils.ts",
    "src/pages/BI.helpers.ts",
    "src/pages/BIFuturistaConteudo.tsx"
@@ -8782,7 +9063,8 @@
    "src/components/ui/card.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/tabs.tsx",
-   "src/hooks/useBling.ts"
+   "src/hooks/useBling.ts",
+   "src/lib/open-external.ts"
   ],
   "src/pages/BloqueiosDuplicidade.tsx": [
    "src/components/layout/PageHeader.tsx",
@@ -8806,6 +9088,7 @@
    "src/components/ui/input.tsx",
    "src/components/ui/loading-skeleton.tsx",
    "src/components/ui/micro-interactions.tsx",
+   "src/components/ui/query-boundary.tsx",
    "src/components/ui/select.tsx",
    "src/hooks/useBoletos.ts",
    "src/hooks/useBoletos.types.ts",
@@ -8912,6 +9195,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/query-boundary.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/tabs.tsx",
    "src/hooks/useAuth.tsx",
@@ -9014,6 +9298,7 @@
    "src/components/ui/dropdown-menu.tsx",
    "src/components/ui/tooltip.tsx",
    "src/hooks/conciliacaoPage.types.ts",
+   "src/hooks/useVirtualRows.ts",
    "src/lib/conciliacao-page-helpers.ts",
    "src/lib/formatters.ts",
    "src/lib/utils.ts"
@@ -9153,6 +9438,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/checkbox.tsx",
    "src/components/ui/table.tsx",
+   "src/hooks/useVirtualRows.ts",
    "src/integrations/supabase/types.ts"
   ],
   "src/pages/ContasReceber.tsx": [
@@ -9278,6 +9564,7 @@
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/loading-skeleton.tsx",
+   "src/components/ui/query-boundary.tsx",
    "src/hooks/use-toast.ts",
    "src/hooks/useEmpresas.ts",
    "src/hooks/useFinancialData.ts",
@@ -9313,6 +9600,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/hooks/useConfirm.tsx",
    "src/hooks/useExpertActions.ts",
    "src/hooks/useExpertContext.ts",
    "src/hooks/useExpertConversations.ts",
@@ -9327,6 +9615,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/loading-skeleton.tsx",
+   "src/components/ui/query-boundary.tsx",
    "src/hooks/financial/useContasPagar.ts",
    "src/hooks/financial/useContasReceber.ts",
    "src/hooks/useBoletos.ts",
@@ -9347,6 +9636,7 @@
    "src/components/fluxo-caixa/SimulacaoMonteCarlo.tsx",
    "src/components/simuladores/SimuladorAntecipacao.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/query-boundary.tsx",
    "src/components/ui/quick-date-filters.tsx",
    "src/hooks/useFluxoCaixaPage.ts"
   ],
@@ -9409,7 +9699,8 @@
    "src/components/ui/label.tsx",
    "src/components/ui/separator.tsx",
    "src/hooks/useAuth.tsx",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts"
   ],
   "src/pages/Movimentacoes.tsx": [
    "src/components/ui/alert.tsx",
@@ -9422,12 +9713,14 @@
    "src/components/ui/table.tsx",
    "src/hooks/useFinancialOperations.ts",
    "src/hooks/useHighlightFromUrl.ts",
+   "src/hooks/useVirtualListScrollRestoration.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/formatters.ts"
   ],
   "src/pages/NotFound.tsx": [
+   "src/components/navigation/BackButton.tsx",
    "src/components/ui/button.tsx",
-   "src/hooks/useSmartBack.ts",
+   "src/hooks/useKeyboardNavigation.ts",
    "src/lib/logger.ts"
   ],
   "src/pages/NotasFiscais.tsx": [
@@ -9467,9 +9760,12 @@
    "src/components/orcamento/OrcamentoChartsView.tsx",
    "src/components/orcamento/OrcamentoKPIs.tsx",
    "src/components/relatorios/InsightsIA.tsx",
+   "src/components/ui/query-boundary.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/tabs.tsx",
+   "src/contexts/useEmpresaScope.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/escopoEmpresa.ts",
    "src/lib/financeiro/valor-recebido-efetivo.ts"
   ],
   "src/pages/Orcamentos.tsx": [
@@ -9535,16 +9831,19 @@
    "src/hooks/use-toast.ts",
    "src/hooks/useFinancialData.ts",
    "src/hooks/useRelatoriosData.ts",
+   "src/hooks/useUrlTab.ts",
    "src/lib/formatters.ts",
    "src/lib/pdf-generator.ts"
   ],
   "src/pages/ResetPassword.tsx": [
+   "src/components/navigation/BackButton.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/integrations/supabase/client.ts",
-   "src/lib/logger.ts"
+   "src/lib/logger.ts",
+   "src/lib/senha-regras.ts"
   ],
   "src/pages/Seguranca.tsx": [
    "src/components/auth/MFASettings.tsx",
@@ -9562,6 +9861,7 @@
    "src/components/simuladores/SimuladorAntecipacao.tsx"
   ],
   "src/pages/StatusPage.tsx": [
+   "src/components/navigation/BackButton.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -9632,7 +9932,8 @@
    "src/components/ui/input.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/skeleton.tsx",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/formatters.ts"
   ],
   "src/pages/admin/AdminErrosFrontend.tsx": [
    "src/components/admin/AlertasProativosErros.tsx",
@@ -9655,6 +9956,7 @@
    "src/components/insights-ia/anomalia/EntidadeRelacionadaCard.tsx",
    "src/components/insights-ia/anomalia/ExportarEvidenciasButton.tsx",
    "src/components/insights-ia/anomalia/HistoricoContextualCard.tsx",
+   "src/components/navigation/BackButton.tsx",
    "src/components/ui/alert.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/skeleton.tsx",
@@ -9707,6 +10009,7 @@
    "src/components/ui/export-menu.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
+   "src/components/ui/query-boundary.tsx",
    "src/components/ui/scroll-area.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/skeleton.tsx",
@@ -9722,6 +10025,7 @@
    "src/components/compliance/TrilhaSistemaTab.tsx",
    "src/components/compliance/TrilhaTributariaTab.tsx",
    "src/components/compliance/VerificarIntegridadeTab.tsx",
+   "src/components/layout/PageHeader.tsx",
    "src/components/ui/tabs.tsx",
    "src/hooks/useRealtimeAuditToasts.ts",
    "src/lib/persisted-ui-state.ts"
@@ -9746,6 +10050,7 @@
    "src/components/insights-ia/AuditoriaDecisoesTab.tsx",
    "src/components/insights-ia/ConciliacaoHistoricoTab.tsx",
    "src/components/insights-ia/InsightsIAKpis.tsx",
+   "src/components/layout/PageHeader.tsx",
    "src/components/ui/tabs.tsx",
    "src/hooks/useSavedFilterAlerts.ts"
   ],
@@ -9768,6 +10073,7 @@
    "src/components/admin/sso/SSOSandboxPanel.tsx",
    "src/components/admin/sso/SSOWizardDialog.tsx",
    "src/components/admin/sso/ScimTokensTab.tsx",
+   "src/components/layout/PageHeader.tsx",
    "src/components/ui/tabs.tsx",
    "src/hooks/useAuth.tsx",
    "src/hooks/useSSO.ts"
@@ -9791,7 +10097,6 @@
    "src/lib/utils.ts"
   ],
   "src/pages/admin/ScimAudit.tsx": [
-   "src/components/navigation/BackButton.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -9849,6 +10154,7 @@
   ],
   "src/pages/auth/CorporateOnboarding.tsx": [
    "src/components/admin/sso/IdpPresets.ts",
+   "src/components/navigation/BackButton.tsx",
    "src/components/ui/alert.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -9875,6 +10181,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/table.tsx",
+   "src/lib/clickable.ts",
    "src/lib/formatters.ts",
    "src/pages/bloqueios-duplicidade/types.ts"
   ],
@@ -9899,10 +10206,16 @@
   ],
   "src/pages/bloqueios-duplicidade/bloqueiosExport.ts": [
    "src/lib/formatters.ts",
+   "src/lib/jspdf-lazy.ts",
    "src/pages/bloqueios-duplicidade/types.ts"
+  ],
+  "src/pages/bloqueios-duplicidade/filtroValor.ts": [
+   "src/lib/currency.ts"
   ],
   "src/pages/bloqueios-duplicidade/useBloqueiosData.ts": [
    "src/integrations/supabase/client.ts",
+   "src/lib/postgrest-filtros.ts",
+   "src/pages/bloqueios-duplicidade/filtroValor.ts",
    "src/pages/bloqueios-duplicidade/types.ts"
   ],
   "src/pages/centro-custos/CentroCustoCards.tsx": [
@@ -10177,6 +10490,7 @@
    "src/hooks/useEmpresas.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
+   "src/lib/formatters.ts",
    "src/lib/tributario/calculadora/atividade-cnae.ts",
    "src/lib/tributario/calculadora/index.ts",
    "src/lib/tributario/relatorio-pdf/memorial.ts",
@@ -10255,6 +10569,7 @@
    "src/components/ui/switch.tsx",
    "src/components/ui/table.tsx",
    "src/components/ui/tabs.tsx",
+   "src/lib/formatters.ts",
    "src/lib/tributario/darf/index.ts",
    "src/pages/tributario/DarfConsolidado.helpers.ts",
    "src/pages/tributario/DarfConsolidado.types.ts"
@@ -10478,6 +10793,8 @@
    "src/hooks/useManifestarNfe.ts",
    "src/hooks/useNfeRecebidas.ts",
    "src/hooks/useNfeVinculo.ts",
+   "src/lib/formatters.ts",
+   "src/lib/open-external.ts",
    "src/pages/tributario/KpiCard.tsx",
    "src/pages/tributario/NfeRecebidas.helpers.ts"
   ],
@@ -10503,6 +10820,7 @@
    "src/contexts/useEmpresaScope.ts",
    "src/hooks/useConformidadeSnapshots.ts",
    "src/hooks/useEntregasObrigacoes.ts",
+   "src/lib/formatters.ts",
    "src/lib/tributario/obrigacoes/index.ts",
    "src/pages/tributario/CatalogoObrigacoesTable.tsx",
    "src/pages/tributario/SimuladorMultaCard.tsx",
@@ -10528,6 +10846,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/progress.tsx",
    "src/hooks/useCnpjaLookup.ts",
    "src/lib/utils.ts",
    "src/pages/tributario/OnboardingTributario.helpers.ts"
@@ -10545,6 +10864,7 @@
    "src/hooks/useCnaes.ts",
    "src/hooks/useCnpjaLookup.ts",
    "src/hooks/useEmpresas.ts",
+   "src/lib/confetti-lazy.ts",
    "src/lib/masks.ts",
    "src/lib/tributario/folha/fpas-terceiros.ts",
    "src/pages/tributario/OnboardingTributario.helpers.ts",
@@ -10827,6 +11147,7 @@
    "src/components/ui/tabs.tsx",
    "src/integrations/supabase/types.ts",
    "src/lib/formatters.ts",
+   "src/lib/open-external.ts",
    "src/lib/tributario/relatorio-pdf.ts"
   ],
   "src/pages/tributario/oportunidades-elisao/ContextoForm.tsx": [
@@ -10969,6 +11290,7 @@
   "src/routes/layoutRoutes.tsx": [
    "src/components/auth/ProtectedRoute.tsx",
    "src/components/layout/MainLayout.tsx",
+   "src/components/layout/PageTransition.tsx",
    "src/components/ui/loading-skeleton.tsx"
   ],
   "src/routes/reformaTributariaPages.ts": [

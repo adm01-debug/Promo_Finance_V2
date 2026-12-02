@@ -2826,7 +2826,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "insights-relatorio",
@@ -4139,7 +4139,7 @@
    "nome": "sso-logout",
    "entrada": "supabase/functions/sso-logout/index.ts",
    "arquivos": 2,
-   "linhas": 153,
+   "linhas": 171,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -4497,13 +4497,14 @@
    "nome": "validate-ip-geo",
    "entrada": "supabase/functions/validate-ip-geo/index.ts",
    "arquivos": 1,
-   "linhas": 215,
+   "linhas": 249,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
    ],
    "tabelas": [
-    "auth_logs"
+    "auth_logs",
+    "user_sessions"
    ],
    "rpcs": [
     "is_country_allowed_for_login",
@@ -4511,6 +4512,7 @@
     "is_ip_blocked"
    ],
    "env": [
+    "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -4528,7 +4530,8 @@
     "rate-limit.ts"
    ],
    "chamada_pelo_front": [
-    "src/hooks/useAuthValidation.ts"
+    "src/hooks/useAuthValidation.ts",
+    "src/hooks/useSessions.ts"
    ],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,

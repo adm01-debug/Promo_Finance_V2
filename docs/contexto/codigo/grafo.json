@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2075,
- "arestas": 8798,
+ "nos": 2109,
+ "arestas": 9082,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -17,12 +17,12 @@
    "importado_por": 455
   },
   {
-   "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 324
+   "arquivo": "src/lib/formatters.ts",
+   "importado_por": 354
   },
   {
-   "arquivo": "src/lib/formatters.ts",
-   "importado_por": 306
+   "arquivo": "src/integrations/supabase/client.ts",
+   "importado_por": 324
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -42,7 +42,7 @@
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 142
+   "importado_por": 145
   },
   {
    "arquivo": "src/components/ui/table.tsx",
@@ -50,11 +50,11 @@
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 127
+   "importado_por": 128
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
-   "importado_por": 118
+   "importado_por": 126
   },
   {
    "arquivo": "supabase/functions/_shared/edge-observability.ts",
@@ -66,7 +66,7 @@
   },
   {
    "arquivo": "src/lib/logger.ts",
-   "importado_por": 93
+   "importado_por": 101
   },
   {
    "arquivo": "src/components/ui/tabs.tsx",
@@ -86,11 +86,15 @@
   },
   {
    "arquivo": "src/components/ui/progress.tsx",
-   "importado_por": 80
+   "importado_por": 81
   },
   {
    "arquivo": "src/components/ui/scroll-area.tsx",
    "importado_por": 73
+  },
+  {
+   "arquivo": "src/components/ui/tooltip.tsx",
+   "importado_por": 71
   },
   {
    "arquivo": "src/components/ui/switch.tsx",
@@ -99,10 +103,6 @@
   {
    "arquivo": "supabase/functions/_shared/validation.ts",
    "importado_por": 65
-  },
-  {
-   "arquivo": "src/components/ui/tooltip.tsx",
-   "importado_por": 62
   },
   {
    "arquivo": "supabase/functions/_shared/auth-guard.ts",
@@ -121,6 +121,10 @@
    "importado_por": 51
   },
   {
+   "arquivo": "src/components/layout/PageHeader.tsx",
+   "importado_por": 50
+  },
+  {
    "arquivo": "src/components/ui/separator.tsx",
    "importado_por": 48
   },
@@ -129,12 +133,8 @@
    "importado_por": 48
   },
   {
-   "arquivo": "src/components/layout/PageHeader.tsx",
-   "importado_por": 44
-  },
-  {
    "arquivo": "src/components/ui/dropdown-menu.tsx",
-   "importado_por": 44
+   "importado_por": 45
   },
   {
    "arquivo": "src/integrations/supabase/types.ts",
@@ -145,6 +145,10 @@
    "importado_por": 35
   },
   {
+   "arquivo": "src/lib/escopoEmpresa.ts",
+   "importado_por": 32
+  },
+  {
    "arquivo": "src/lib/tributario/types.ts",
    "importado_por": 31
   },
@@ -153,16 +157,12 @@
    "importado_por": 30
   },
   {
-   "arquivo": "supabase/functions/_shared/contract-response.ts",
-   "importado_por": 28
+   "arquivo": "src/lib/open-external.ts",
+   "importado_por": 30
   },
   {
-   "arquivo": "supabase/functions/_shared/contract-validator.ts",
-   "importado_por": 28
-  },
-  {
-   "arquivo": "src/hooks/useEmpresas.ts",
-   "importado_por": 26
+   "arquivo": "src/contexts/useEmpresaScope.ts",
+   "importado_por": 29
   }
  ],
  "ciclos": {
@@ -282,12 +282,12 @@
   {
    "modulo": "lib",
    "depende_de": 13,
-   "importado_por": 89
+   "importado_por": 91
   },
   {
    "modulo": "hooks",
    "depende_de": 25,
-   "importado_por": 68
+   "importado_por": 70
   },
   {
    "modulo": "components/ui",
@@ -296,7 +296,7 @@
   },
   {
    "modulo": "pages",
-   "depende_de": 71,
+   "depende_de": 72,
    "importado_por": 3
   },
   {
@@ -307,22 +307,27 @@
   {
    "modulo": "components/layout",
    "depende_de": 14,
-   "importado_por": 6
+   "importado_por": 7
   },
   {
    "modulo": "components/admin",
-   "depende_de": 10,
+   "depende_de": 11,
    "importado_por": 8
+  },
+  {
+   "modulo": "components/contabilidade",
+   "depende_de": 15,
+   "importado_por": 1
+  },
+  {
+   "modulo": "components/navigation",
+   "depende_de": 4,
+   "importado_por": 12
   },
   {
    "modulo": "lib/tributario",
    "depende_de": 4,
    "importado_por": 12
-  },
-  {
-   "modulo": "components/contabilidade",
-   "depende_de": 14,
-   "importado_por": 1
   },
   {
    "modulo": "components/contas-receber",
@@ -338,6 +343,11 @@
    "modulo": "components/contas-pagar",
    "depende_de": 11,
    "importado_por": 2
+  },
+  {
+   "modulo": "components/conciliacao",
+   "depende_de": 8,
+   "importado_por": 4
   },
   {
    "modulo": "components/reforma-tributaria",
@@ -360,24 +370,14 @@
    "importado_por": 12
   },
   {
+   "modulo": "contexts",
+   "depende_de": 2,
+   "importado_por": 10
+  },
+  {
    "modulo": "pages/tributario",
    "depende_de": 11,
    "importado_por": 1
-  },
-  {
-   "modulo": "components/conciliacao",
-   "depende_de": 7,
-   "importado_por": 4
-  },
-  {
-   "modulo": "lib/financeiro",
-   "depende_de": 5,
-   "importado_por": 6
-  },
-  {
-   "modulo": "components/auth",
-   "depende_de": 7,
-   "importado_por": 3
   }
  ],
  "arestas_em": "docs/contexto/codigo/grafo-arestas.json"

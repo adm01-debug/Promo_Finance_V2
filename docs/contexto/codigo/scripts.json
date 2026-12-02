@@ -1,8 +1,17 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 117,
+ "total": 118,
  "scripts": [
+  {
+   "arquivo": "scripts/a11y/contrast.mjs",
+   "descricao": "* E-101 - razão de contraste WCAG 2.2 (SC 1.4.3) dos pares de token texto/fundo",
+   "linhas": 118,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
   {
    "arquivo": "scripts/admin/supabase_admin_ops.py",
    "descricao": "scripts/admin/supabase_admin_ops.py Operações administrativas no projeto Supabase canônico via Management API.",
