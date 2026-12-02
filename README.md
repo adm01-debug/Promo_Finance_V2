@@ -22,6 +22,8 @@ cp .env.example .env   # preencha VITE_SUPABASE_URL e VITE_SUPABASE_PUBLISHABLE_
 
 # 3. Instale as dependências
 npm install            # ou: bun install
+# O registry fica fixado em bunfig.toml (npm público) — não gere o lock
+# de dentro de ambiente com cache privado de pacotes.
 
 # 4. Suba o dev server (porta 8080)
 npm run dev
