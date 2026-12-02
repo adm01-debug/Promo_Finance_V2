@@ -87,6 +87,7 @@ export function BulkActionsBar({
 
             {/* Clear button - visible on mobile header */}
             <Button
+              aria-label="Limpar seleção"
               variant="ghost"
               size="icon"
               onClick={onClear}
@@ -129,6 +130,7 @@ export function BulkActionsBar({
 
           {/* Clear selection - desktop only */}
           <Button
+            aria-label="Limpar seleção"
             variant="ghost"
             size="icon"
             onClick={onClear}

@@ -3,6 +3,7 @@ import { supabase } from '@/integrations/supabase/client';
 import type { Json } from '@/integrations/supabase/types';
 import { startOfMonth, endOfMonth, subMonths, format } from 'date-fns';
 import { idsDoEscopo, type EscopoEmpresas } from '@/lib/escopoEmpresa';
+import { valorPostgrest } from '@/lib/postgrest-filtros';
 
 export interface ComparativoPeriodo {
   mes: string;
@@ -384,17 +385,27 @@ export function useRelatorioDetalhado(
             'id, data_vencimento, data_recebimento, cliente_nome, valor, valor_recebido, status, centros_custo(nome)'
           )
           .in('empresa_id', ids)
-          .or(`data_vencimento.gte.${periodoInicio},data_recebimento.gte.${periodoInicio}`)
-          .or(`data_vencimento.lte.${periodoFim},data_recebimento.lte.${periodoFim}`),
+          .or(
+            `data_vencimento.gte.${valorPostgrest(periodoInicio)},data_recebimento.gte.${valorPostgrest(periodoInicio)}`
+          )
+          .or(
+            `data_vencimento.lte.${valorPostgrest(periodoFim)},data_recebimento.lte.${valorPostgrest(periodoFim)}`
+          ),
         supabase
           .from('contas_pagar')
           .select(
             'id, data_vencimento, data_pagamento, fornecedor_nome, valor, valor_pago, status, centros_custo(nome)'
           )
           .in('empresa_id', ids)
-          .or(`data_vencimento.gte.${periodoInicio},data_pagamento.gte.${periodoInicio}`)
-          .or(`data_vencimento.lte.${periodoFim},data_pagamento.lte.${periodoFim}`),
+          .or(
+            `data_vencimento.gte.${valorPostgrest(periodoInicio)},data_pagamento.gte.${valorPostgrest(periodoInicio)}`
+          )
+          .or(
+            `data_vencimento.lte.${valorPostgrest(periodoFim)},data_pagamento.lte.${valorPostgrest(periodoFim)}`
+          ),
       ]);
+      if (receber.error) throw receber.error;
+      if (pagar.error) throw pagar.error;
 
       const transacoes = [
         ...(receber.data || []).map((r) => ({

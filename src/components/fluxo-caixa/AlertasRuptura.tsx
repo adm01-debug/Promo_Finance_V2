@@ -244,6 +244,7 @@ function AlertaItem({ alerta, index, onDismiss, onVerDetalhes }: AlertaItemProps
         <div className="flex items-center gap-0.5 sm:gap-1 shrink-0">
           {onVerDetalhes && (
             <Button
+              aria-label="Ver detalhes"
               variant="ghost"
               size="icon"
               className="h-6 w-6 sm:h-7 sm:w-7"
@@ -254,6 +255,7 @@ function AlertaItem({ alerta, index, onDismiss, onVerDetalhes }: AlertaItemProps
           )}
           {onDismiss && (
             <Button
+              aria-label="Dispensar alerta"
               variant="ghost"
               size="icon"
               className="h-6 w-6 sm:h-7 sm:w-7 text-muted-foreground hover:text-destructive"

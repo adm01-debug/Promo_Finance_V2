@@ -18,14 +18,16 @@ import { SSOSandboxPanel } from '@/components/admin/sso/SSOSandboxPanel';
 import type { SSOProvider } from '@/hooks/useSSO';
 import { useAuth } from '@/hooks/useAuth';
 import { Navigate } from 'react-router-dom';
+import { PageHeader } from '@/components/layout/PageHeader';
 
 export default function SSOAdmin() {
-  const { isAdmin, isLoading } = useAuth();
+  // Rota /admin/sso é de escopo global: vale o papel global, como no ProtectedRoute.
+  const { isAdminGlobal, isLoading } = useAuth();
   const [wizardOpen, setWizardOpen] = useState(false);
   const [editing, setEditing] = useState<SSOProvider | null>(null);
 
   if (isLoading) return null;
-  if (!isAdmin) return <Navigate to="/" replace />;
+  if (!isAdminGlobal) return <Navigate to="/" replace />;
 
   const openCreate = () => {
     setEditing(null);
@@ -42,18 +44,11 @@ export default function SSOAdmin() {
       animate={{ opacity: 1, y: 0 }}
       className="container mx-auto p-6 space-y-6"
     >
-      <div className="flex items-center gap-3">
-        <div className="p-2 bg-primary/10 rounded-lg">
-          <KeyRound className="h-6 w-6 text-primary" />
-        </div>
-        <div>
-          <h1 className="text-2xl font-bold">SSO Empresarial</h1>
-          <p className="text-muted-foreground">
-            Configure provedores de identidade (Azure AD, Okta, Google Workspace) para login
-            corporativo
-          </p>
-        </div>
-      </div>
+      <PageHeader
+        title="SSO Empresarial"
+        subtitle="Configure provedores de identidade (Azure AD, Okta, Google Workspace) para login corporativo"
+        icon={KeyRound}
+      />
 
       <Tabs defaultValue="providers">
         <TabsList>

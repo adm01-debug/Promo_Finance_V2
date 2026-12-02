@@ -6,6 +6,7 @@ import { EmpresaScopeContext } from '@/contexts/useEmpresaScope';
 import { getNfeXmlSignedUrl } from '@/hooks/useNfeRecebidas';
 import { env } from '@/config/env';
 import type { ItemNFe, NotaFiscal } from '@/components/nfe/nfe-types';
+import { abrirAbaVazia } from '@/lib/open-external';
 
 /**
  * Linha de `notas_fiscais` como ela existe hoje no banco
@@ -160,8 +161,7 @@ export async function abrirArquivoFiscal(
   nota: Pick<NotaFiscal, 'xmlUrl' | 'pdfUrl' | 'chaveAcesso' | 'empresaId'>,
   tipo: 'xml' | 'pdf'
 ): Promise<ResultadoAbertura> {
-  const aba = typeof window === 'undefined' ? null : window.open('', '_blank');
-  if (aba) aba.opener = null;
+  const aba = abrirAbaVazia();
 
   let url: string | undefined;
   try {

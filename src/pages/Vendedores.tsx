@@ -254,10 +254,16 @@ export default function Vendedores() {
                               {formatCurrency(v.meta_mensal)}/mês
                             </Badge>
                           )}
-                          <Button size="icon" variant="ghost" onClick={() => startEdit(v)}>
+                          <Button
+                            aria-label="Editar vendedor"
+                            size="icon"
+                            variant="ghost"
+                            onClick={() => startEdit(v)}
+                          >
                             <Edit2 className="h-4 w-4" />
                           </Button>
                           <Button
+                            aria-label="Excluir vendedor"
                             size="icon"
                             variant="ghost"
                             onClick={() => deleteVendedor.mutate(v.id)}

@@ -16,7 +16,7 @@ export function DescricaoCell({ conta }: { conta: ContaReceberWithRelations }) {
           {conta.numero_documento && (
             <Badge
               variant="outline"
-              className="text-[9px] font-black uppercase px-1.5 py-0 rounded-md border-white/5 bg-card/5 text-muted-foreground/60 tracking-wider"
+              className="text-[9px] font-black uppercase px-1.5 py-0 rounded-md border-line bg-card/5 text-muted-foreground/60 tracking-wider"
             >
               DOC: {conta.numero_documento}
             </Badge>

@@ -5,6 +5,7 @@ import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { Settings2 } from 'lucide-react';
 import { toast } from 'sonner';
+import { useConfirm } from '@/hooks/useConfirm';
 import {
   ContingencyRule,
   ContingencyMode,
@@ -51,6 +52,7 @@ export function AutoContingenciaConfig() {
   const [editingRule, setEditingRule] = useState<ContingencyRule | null>(null);
   const [formData, setFormData] = useState<RuleFormData>(defaultFormData);
   const [hasChanges, setHasChanges] = useState(false);
+  const { confirmar, confirmDialog } = useConfirm();
 
   const refreshConfig = () => {
     setConfig(getAutoContingencyConfig());
@@ -95,9 +97,18 @@ export function AutoContingenciaConfig() {
   };
 
   const handleDeleteRule = (ruleId: string) => {
-    deleteContingencyRule(ruleId);
-    refreshConfig();
-    toast.success('Regra excluída');
+    const nome = config.rules.find((r) => r.id === ruleId)?.name;
+    confirmar(
+      {
+        title: nome ? `Excluir a regra "${nome}"?` : 'Excluir esta regra de contingência?',
+        description: 'A emissão deixa de entrar em contingência automática por esta regra.',
+      },
+      () => {
+        deleteContingencyRule(ruleId);
+        refreshConfig();
+        toast.success('Regra excluída');
+      }
+    );
   };
 
   const handleSaveRule = () => {
@@ -202,6 +213,7 @@ export function AutoContingenciaConfig() {
         onSave={handleSaveRule}
         onTypeChange={handleTypeChange}
       />
+      {confirmDialog}
     </motion.div>
   );
 }

@@ -8,6 +8,7 @@ import { getCurrentEmpresaId } from '@/hooks/useUserEmpresas';
 import { broadcastSsoSlo, subscribeSsoSlo } from '@/lib/sso-sync';
 import { runAuthCleanup } from '@/lib/auth-cleanup';
 import { setSloFailure } from '@/lib/sso-slo-state';
+import { urlLogoutSsoSegura } from '@/lib/sso-logout-url';
 import {
   AuthContext,
   type AppRole,
@@ -15,6 +16,7 @@ import {
   type AuthContextType,
   type Profile,
 } from './useAuth';
+import { papelEfetivo } from '@/lib/papel-efetivo';
 
 const ROLE_PRIORITY: Record<AppRole, number> = {
   admin: 4,
@@ -61,9 +63,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   );
   const [isLoading, setIsLoading] = useState(true);
   const [carregandoPapel, setCarregandoPapel] = useState(false);
+  const [carregandoPapelEmpresa, setCarregandoPapelEmpresa] = useState(false);
   // Descarta resposta de papel de uma empresa/troca anterior: sem isso, trocar
   // de empresa rápido deixava o papel da empresa antiga valendo.
   const requisicaoPapel = useRef(0);
+  // Contador próprio do papel por empresa: a troca de empresa descarta só a
+  // resposta de `user_empresas` anterior, sem perder o papel global em voo.
+  const requisicaoEmpresa = useRef(0);
+  // Última troca de empresa: só ela desliga o "carregando" da troca, mesmo que
+  // uma recarga de sessão posterior tenha descartado a resposta dela.
+  const ultimaTroca = useRef(0);
+  // Empresa cujo papel já foi pedido: o evento de troca chega também quando a
+  // empresa não muda (seleção automática a cada montagem do layout) e, sem
+  // este filtro, zerar o papel desmontava o layout em loop.
+  const empresaDoPapel = useRef<string | null>(null);
 
   /**
    * Busca perfil + papéis e devolve `true` quando a gravação ainda é a atual.
@@ -107,9 +120,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   const fetchRoleForEmpresa = async (userId: string, empresaId: string | null, token?: number) => {
-    const atual = token ?? requisicaoPapel.current;
+    const atual = token ?? requisicaoEmpresa.current;
+    empresaDoPapel.current = empresaId;
     if (!empresaId) {
-      if (atual === requisicaoPapel.current) setRoleAtual(null);
+      if (atual === requisicaoEmpresa.current) setRoleAtual(null);
       return;
     }
     try {
@@ -119,7 +133,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         .eq('user_id', userId)
         .eq('empresa_id', empresaId)
         .eq('ativo', true);
-      if (atual !== requisicaoPapel.current) return;
+      if (atual !== requisicaoEmpresa.current) return;
       if (error) {
         logger.error('[useAuth] Error fetching role per empresa:', error);
         setRoleAtual(null);
@@ -128,7 +142,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setRoleAtual(pickHighestRole(data as Array<{ role: string | null }> | null));
     } catch (err) {
       logger.warn('[useAuth] fetchRoleForEmpresa falhou', err);
-      if (atual === requisicaoPapel.current) setRoleAtual(null);
+      if (atual === requisicaoEmpresa.current) setRoleAtual(null);
     }
   };
 
@@ -136,7 +150,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (user) {
       const token = ++requisicaoPapel.current;
       await fetchProfile(user.id, token);
-      await fetchRoleForEmpresa(user.id, currentEmpresaId, token);
+      await fetchRoleForEmpresa(user.id, currentEmpresaId, ++requisicaoEmpresa.current);
     }
   };
 
@@ -160,13 +174,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
       if (session?.user) {
         const token = ++requisicaoPapel.current;
+        const tokenEmpresa = ++requisicaoEmpresa.current;
         setCarregandoPapel(true);
         safeTimeout(async () => {
           const empresaId = getCurrentEmpresaId();
           try {
             await Promise.all([
               fetchProfile(session.user.id, token),
-              fetchRoleForEmpresa(session.user.id, empresaId, token),
+              fetchRoleForEmpresa(session.user.id, empresaId, tokenEmpresa),
             ]);
           } finally {
             if (mounted && token === requisicaoPapel.current) setCarregandoPapel(false);
@@ -205,10 +220,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
       if (session?.user) {
         const token = ++requisicaoPapel.current;
+        const tokenEmpresa = ++requisicaoEmpresa.current;
         setCarregandoPapel(true);
         Promise.all([
           fetchProfile(session.user.id, token),
-          fetchRoleForEmpresa(session.user.id, getCurrentEmpresaId(), token),
+          fetchRoleForEmpresa(session.user.id, getCurrentEmpresaId(), tokenEmpresa),
         ]).finally(() => {
           if (mounted && token === requisicaoPapel.current) setCarregandoPapel(false);
         });
@@ -232,7 +248,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const detail = (e as CustomEvent<string>).detail;
       const next = typeof detail === 'string' ? detail : getCurrentEmpresaId();
       setCurrentEmpresaIdState(next);
-      if (user) fetchRoleForEmpresa(user.id, next);
+      if (!user || next === empresaDoPapel.current) return;
+      // E-032: o papel da empresa anterior não vale na nova enquanto a resposta
+      // não chega, e só a troca mais recente grava (A→B→C não deixa B em C).
+      const token = ++requisicaoEmpresa.current;
+      const troca = ++ultimaTroca.current;
+      setRoleAtual(null);
+      setCarregandoPapelEmpresa(true);
+      fetchRoleForEmpresa(user.id, next, token).finally(() => {
+        if (troca === ultimaTroca.current) setCarregandoPapelEmpresa(false);
+      });
     };
     window.addEventListener('current-empresa-changed', handler);
     return () => window.removeEventListener('current-empresa-changed', handler);
@@ -276,7 +301,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           providerLogoutFailed = true;
           providerErrorMessage = error.message ?? 'Erro ao chamar sso-logout';
         } else {
-          if (data?.logout_url) ssoLogoutUrl = data.logout_url as string;
+          // E-010: só segue URL https (e do host do IdP quando a edge envia idp_host); senão /auth.
+          ssoLogoutUrl = urlLogoutSsoSegura(data?.logout_url, data?.idp_host);
+          if (data?.logout_url && !ssoLogoutUrl) {
+            logger.warn('[useAuth] logout_url do SSO recusada (esquema/host fora do IdP)');
+          }
           if (data?.provider_nome) providerNome = data.provider_nome as string;
         }
       } catch (e) {
@@ -367,14 +396,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     window.location.replace(ssoLogoutUrl ?? '/auth');
   };
 
-  const effectiveRole: AppRole | null = roleAtual ?? role;
+  const effectiveRole: AppRole | null = papelEfetivo(role, roleAtual, currentEmpresaId);
 
   const hasRole = (roles: AppRole[]) => {
-    // Mesma composição do `effectiveRole`: vínculo da empresa ativa quando
-    // existe, senão o papel global de `user_roles`.
-    const papel = roleAtual ?? role;
-    if (!papel) return false;
-    return roles.includes(papel);
+    // Mesma composição do `effectiveRole`: com empresa ativa, só o vínculo dela.
+    if (!effectiveRole) return false;
+    return roles.includes(effectiveRole);
   };
 
   const value: AuthContextType = {
@@ -385,8 +412,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     roleAtual,
     currentEmpresaId,
     isLoading,
-    isRoleLoading: isLoading || carregandoPapel,
+    isRoleLoading: isLoading || carregandoPapel || carregandoPapelEmpresa,
     isAdmin: effectiveRole === 'admin',
+    isAdminGlobal: role === 'admin',
     isFinanceiro: effectiveRole === 'financeiro' || effectiveRole === 'admin',
     isOperacional:
       effectiveRole === 'operacional' ||

@@ -27,6 +27,7 @@ import {
 } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { useQuery } from '@tanstack/react-query';
+import { queryKeys } from '@/lib/query-keys';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { useEmpresas } from '@/hooks/useFinancialData';
@@ -62,7 +63,7 @@ export function PedidoCompraForm({ open, onOpenChange }: PedidoCompraFormProps) 
   const { data: empresas = [] } = useEmpresas();
 
   const { data: fornecedores } = useQuery({
-    queryKey: ['fornecedores'],
+    queryKey: queryKeys.fornecedores.select(),
     queryFn: async () => {
       const { data, error } = await supabase
         .from('fornecedores')
@@ -73,7 +74,7 @@ export function PedidoCompraForm({ open, onOpenChange }: PedidoCompraFormProps) 
   });
 
   const { data: centrosCusto } = useQuery({
-    queryKey: ['centros_custo'],
+    queryKey: queryKeys.centrosCusto.min(true),
     queryFn: async () => {
       const { data, error } = await supabase.from('centros_custo').select('id, nome');
       if (error) throw error;
@@ -138,7 +139,7 @@ export function PedidoCompraForm({ open, onOpenChange }: PedidoCompraFormProps) 
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         aria-describedby={undefined}
-        className="max-w-2xl bg-background/95 backdrop-blur-xl border-white/10 max-h-[90vh] overflow-y-auto"
+        className="max-w-2xl bg-background/95 backdrop-blur-xl border-line-2 max-h-[90vh] overflow-y-auto"
       >
         <DialogHeader>
           <DialogTitle className="text-2xl font-black tracking-tight">
@@ -156,7 +157,7 @@ export function PedidoCompraForm({ open, onOpenChange }: PedidoCompraFormProps) 
                   <FormLabel>Empresa</FormLabel>
                   <Select onValueChange={field.onChange} value={field.value}>
                     <FormControl>
-                      <SelectTrigger className="bg-card/5 border-white/10">
+                      <SelectTrigger className="bg-card/5 border-line-2">
                         <SelectValue placeholder="Selecione a empresa" />
                       </SelectTrigger>
                     </FormControl>
@@ -182,7 +183,7 @@ export function PedidoCompraForm({ open, onOpenChange }: PedidoCompraFormProps) 
                     <FormLabel>Fornecedor</FormLabel>
                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                       <FormControl>
-                        <SelectTrigger className="bg-card/5 border-white/10">
+                        <SelectTrigger className="bg-card/5 border-line-2">
                           <SelectValue placeholder="Selecione um fornecedor" />
                         </SelectTrigger>
                       </FormControl>
@@ -207,7 +208,7 @@ export function PedidoCompraForm({ open, onOpenChange }: PedidoCompraFormProps) 
                     <FormLabel>Centro de Custo</FormLabel>
                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                       <FormControl>
-                        <SelectTrigger className="bg-card/5 border-white/10">
+                        <SelectTrigger className="bg-card/5 border-line-2">
                           <SelectValue placeholder="Selecione um centro de custo" />
                         </SelectTrigger>
                       </FormControl>
@@ -248,7 +249,7 @@ export function PedidoCompraForm({ open, onOpenChange }: PedidoCompraFormProps) 
               {form.watch('itens').map((_, index) => (
                 <div
                   key={index}
-                  className="grid grid-cols-1 md:grid-cols-4 gap-4 items-end p-4 bg-card/5 rounded-xl border border-white/10"
+                  className="grid grid-cols-1 md:grid-cols-4 gap-4 items-end p-4 bg-card/5 rounded-xl border border-line-2"
                 >
                   <div className="md:col-span-2">
                     <FormField
@@ -260,7 +261,7 @@ export function PedidoCompraForm({ open, onOpenChange }: PedidoCompraFormProps) 
                             Descrição
                           </FormLabel>
                           <FormControl>
-                            <Input {...field} className="bg-background border-white/10 h-10" />
+                            <Input {...field} className="bg-background border-line-2 h-10" />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -278,7 +279,7 @@ export function PedidoCompraForm({ open, onOpenChange }: PedidoCompraFormProps) 
                             type="number"
                             {...field}
                             onChange={(e) => field.onChange(parseFloat(e.target.value))}
-                            className="bg-background border-white/10 h-10"
+                            className="bg-background border-line-2 h-10"
                           />
                         </FormControl>
                         <FormMessage />
@@ -296,7 +297,7 @@ export function PedidoCompraForm({ open, onOpenChange }: PedidoCompraFormProps) 
                             type="number"
                             {...field}
                             onChange={(e) => field.onChange(parseFloat(e.target.value))}
-                            className="bg-background border-white/10 h-10"
+                            className="bg-background border-line-2 h-10"
                           />
                         </FormControl>
                         <FormMessage />
@@ -314,7 +315,7 @@ export function PedidoCompraForm({ open, onOpenChange }: PedidoCompraFormProps) 
                 <FormItem>
                   <FormLabel>Observações</FormLabel>
                   <FormControl>
-                    <Textarea {...field} className="bg-card/5 border-white/10 min-h-[100px]" />
+                    <Textarea {...field} className="bg-card/5 border-line-2 min-h-[100px]" />
                   </FormControl>
                   <FormMessage />
                 </FormItem>

@@ -40,11 +40,12 @@ export async function updateComLockOtimista(
     // PostgREST devolve seleção vazia sem erro nos dois casos). A linha ainda
     // com o updated_at visto = ninguém escreveu → permissão/remoção; um
     // updated_at diferente = outra pessoa escreveu → conflito de verdade.
-    const { data: atual } = await supabase
+    const { data: atual, error: erroAtual } = await supabase
       .from(tabela)
       .select('updated_at')
       .eq('id', id)
       .maybeSingle();
+    if (erroAtual) throw erroAtual;
     if (atual && atual.updated_at !== updatedAtVisto) throw new ConflitoVersaoError();
     throw new Error('Sem permissão para alterar este registro, ou o registro não existe mais.');
   }

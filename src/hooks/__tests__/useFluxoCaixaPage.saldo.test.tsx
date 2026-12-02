@@ -7,6 +7,7 @@
  * anunciando caixa zerado quando nada havia sido projetado.
  */
 import { describe, it, expect, vi } from 'vitest';
+import { MemoryRouter } from 'react-router-dom';
 import { renderHook } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import React from 'react';
@@ -35,7 +36,12 @@ import { useFluxoCaixaPage } from '../useFluxoCaixaPage';
 
 function wrapper({ children }: { children: React.ReactNode }) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-  return React.createElement(QueryClientProvider, { client }, children);
+  // Router: o horizonte (periodo) vive na URL (N-023).
+  return React.createElement(
+    MemoryRouter,
+    null,
+    React.createElement(QueryClientProvider, { client }, children)
+  );
 }
 
 describe('useFluxoCaixaPage — saldo final zero e projeção vazia (F07)', () => {

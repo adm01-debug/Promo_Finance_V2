@@ -43,6 +43,7 @@ export function ContasReceberConteudo({
   sortedContas,
   handleViewConta,
   isLoading,
+  isUpdating,
   pageSize,
   currentPage,
   totalPages,
@@ -140,6 +141,7 @@ export function ContasReceberConteudo({
         sortedContas={sortedContas}
         handleViewConta={handleViewConta}
         isLoading={isLoading}
+        isUpdating={isUpdating}
         pageSize={pageSize}
         currentPage={currentPage}
         totalPages={totalPages}

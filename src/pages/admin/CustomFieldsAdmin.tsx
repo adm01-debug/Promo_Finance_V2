@@ -190,7 +190,7 @@ export default function CustomFieldsAdmin() {
                       definitions.map((def) => (
                         <TableRow
                           key={def.id}
-                          className="border-white/5 hover:bg-card/5 transition-colors"
+                          className="border-line hover:bg-card/5 transition-colors"
                         >
                           <TableCell>
                             <Badge
@@ -223,6 +223,7 @@ export default function CustomFieldsAdmin() {
                           <TableCell className="text-right">
                             <div className="flex justify-end gap-2">
                               <Button
+                                aria-label="Configurar campo"
                                 variant="ghost"
                                 size="icon"
                                 className="text-foreground/20 hover:text-foreground"
@@ -231,6 +232,7 @@ export default function CustomFieldsAdmin() {
                                 <Settings className="h-4 w-4" />
                               </Button>
                               <Button
+                                aria-label="Excluir campo"
                                 variant="ghost"
                                 size="icon"
                                 className="text-foreground/20 hover:text-destructive"

@@ -6,44 +6,56 @@ import { STEPS, type Step } from './SpedEcdWizardConfig';
 export type { Step } from './SpedEcdWizardConfig';
 
 export function StepPills({ step }: { step: Step }) {
+  const atual = STEPS.find((s) => s.n === step);
+  // Lista ordenada com o passo atual marcado e "Passo X de N" falado (N-128).
   return (
-    <div className="flex items-center gap-2">
-      {STEPS.map((s, i) => {
-        const completed = step > s.n;
-        const current = step === s.n;
-        return (
-          <div key={s.n} className="flex items-center gap-2">
-            <div
-              className={cn(
-                'flex items-center gap-2 rounded-full px-3 py-1 text-xs font-medium transition-all duration-300',
-                completed && 'bg-success/15 text-success',
-                current && 'bg-primary/15 text-primary ring-1 ring-primary/30',
-                !completed && !current && 'bg-muted text-muted-foreground'
-              )}
+    <div className="space-y-1">
+      <ol role="list" aria-label="Etapas do SPED ECD" className="flex items-center gap-2">
+        {STEPS.map((s, i) => {
+          const completed = step > s.n;
+          const current = step === s.n;
+          return (
+            <li
+              key={s.n}
+              aria-current={current ? 'step' : undefined}
+              className="flex items-center gap-2"
             >
-              <span
-                className={cn(
-                  'flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-semibold',
-                  completed && 'bg-success text-success-foreground',
-                  current && 'bg-primary text-primary-foreground',
-                  !completed && !current && 'bg-background text-muted-foreground'
-                )}
-              >
-                {completed ? <Check className="h-3 w-3" /> : s.n}
-              </span>
-              {s.label}
-            </div>
-            {i < STEPS.length - 1 && (
               <div
                 className={cn(
-                  'h-px w-4 transition-colors',
-                  step > s.n ? 'bg-success/40' : 'bg-border'
+                  'flex items-center gap-2 rounded-full px-3 py-1 text-xs font-medium transition-all duration-300',
+                  completed && 'bg-success/15 text-success',
+                  current && 'bg-primary/15 text-primary ring-1 ring-primary/30',
+                  !completed && !current && 'bg-muted text-muted-foreground'
                 )}
-              />
-            )}
-          </div>
-        );
-      })}
+              >
+                <span
+                  className={cn(
+                    'flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-semibold',
+                    completed && 'bg-success text-success-foreground',
+                    current && 'bg-primary text-primary-foreground',
+                    !completed && !current && 'bg-background text-muted-foreground'
+                  )}
+                >
+                  {completed ? <Check className="h-3 w-3" /> : s.n}
+                </span>
+                {s.label}
+              </div>
+              {i < STEPS.length - 1 && (
+                <div
+                  aria-hidden="true"
+                  className={cn(
+                    'h-px w-4 transition-colors',
+                    step > s.n ? 'bg-success/40' : 'bg-border'
+                  )}
+                />
+              )}
+            </li>
+          );
+        })}
+      </ol>
+      <p className="sr-only">
+        Passo {step} de {STEPS.length} — {atual?.label}
+      </p>
     </div>
   );
 }

@@ -16,6 +16,7 @@ import {
   DialogFooter,
 } from '@/components/ui/dialog';
 import { Label } from '@/components/ui/label';
+import { useConfirm } from '@/hooks/useConfirm';
 import {
   Select,
   SelectContent,
@@ -44,6 +45,7 @@ export function RegrasConciliacaoPanel() {
   const [showPreview, setShowPreview] = useState(false);
   const { currentEmpresaId } = useAuth();
   const queryClient = useQueryClient();
+  const { confirmar, confirmDialog } = useConfirm();
 
   const { data: regras, isLoading } = useQuery({
     queryKey: ['regras-conciliacao', currentEmpresaId],
@@ -207,7 +209,16 @@ export function RegrasConciliacaoPanel() {
                     </span>
                   </div>
                 </div>
-                <Button size="icon" variant="ghost" onClick={() => deleteRegra.mutate(r.id)}>
+                <Button
+                  size="icon"
+                  variant="ghost"
+                  aria-label={`Excluir regra ${r.padrao_descricao}`}
+                  onClick={() =>
+                    confirmar({ title: `Excluir a regra "${r.padrao_descricao}"?` }, () =>
+                      deleteRegra.mutate(r.id)
+                    )
+                  }
+                >
                   <Trash2 className="h-4 w-4 text-destructive" />
                 </Button>
               </div>
@@ -294,6 +305,7 @@ export function RegrasConciliacaoPanel() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+      {confirmDialog}
     </Card>
   );
 }

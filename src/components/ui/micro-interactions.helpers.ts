@@ -1,4 +1,4 @@
-import confetti from 'canvas-confetti';
+import { confetti } from '@/lib/confetti-lazy';
 import { sounds } from '@/lib/sound-feedback';
 
 // HAPTIC FEEDBACK

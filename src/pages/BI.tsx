@@ -12,6 +12,7 @@ import { format, subMonths, startOfMonth, endOfMonth, differenceInDays } from 'd
 import { ptBR } from 'date-fns/locale';
 import { valorRecebidoEfetivo } from '@/lib/financeiro/valor-recebido-efetivo';
 import { BIFuturista } from './BIFuturista';
+import { parseDateOnly } from '@/lib/formatters';
 
 export default function BI() {
   const { currentEmpresaId } = useAuth();
@@ -93,7 +94,7 @@ export default function BI() {
         (c) =>
           (c.status === 'pago' || c.status === 'recebido') &&
           c.data_recebimento &&
-          new Date(c.data_recebimento).getMonth() === new Date().getMonth()
+          parseDateOnly(c.data_recebimento).getMonth() === new Date().getMonth()
       )
       .reduce((acc, c) => acc + valorRecebidoEfetivo(c), 0);
     const despesaMes = filteredPagar
@@ -101,7 +102,7 @@ export default function BI() {
         (c) =>
           c.status === 'pago' &&
           c.data_pagamento &&
-          new Date(c.data_pagamento).getMonth() === new Date().getMonth()
+          parseDateOnly(c.data_pagamento).getMonth() === new Date().getMonth()
       )
       .reduce((acc, c) => acc + (c.valor_pago || c.valor), 0);
     const lucroMes = receitaMes - despesaMes;
@@ -112,7 +113,7 @@ export default function BI() {
         (c) =>
           (c.status === 'pago' || c.status === 'recebido') &&
           c.data_recebimento &&
-          new Date(c.data_recebimento).getMonth() === lastMonth.getMonth()
+          parseDateOnly(c.data_recebimento).getMonth() === lastMonth.getMonth()
       )
       .reduce((acc, c) => acc + valorRecebidoEfetivo(c), 0);
     const variacaoReceita =
@@ -153,8 +154,8 @@ export default function BI() {
             (c) =>
               (c.status === 'pago' || c.status === 'recebido') &&
               c.data_recebimento &&
-              new Date(c.data_recebimento) >= inicio &&
-              new Date(c.data_recebimento) <= fim
+              parseDateOnly(c.data_recebimento) >= inicio &&
+              parseDateOnly(c.data_recebimento) <= fim
           )
           .reduce((acc, c) => acc + valorRecebidoEfetivo(c), 0);
         const despesas = filteredPagar
@@ -162,8 +163,8 @@ export default function BI() {
             (c) =>
               c.status === 'pago' &&
               c.data_pagamento &&
-              new Date(c.data_pagamento) >= inicio &&
-              new Date(c.data_pagamento) <= fim
+              parseDateOnly(c.data_pagamento) >= inicio &&
+              parseDateOnly(c.data_pagamento) <= fim
           )
           .reduce((acc, c) => acc + (c.valor_pago || c.valor), 0);
         data.push({
@@ -186,8 +187,8 @@ export default function BI() {
             (c) =>
               (c.status === 'pago' || c.status === 'recebido') &&
               c.data_recebimento &&
-              new Date(c.data_recebimento) >= inicio &&
-              new Date(c.data_recebimento) <= fim
+              parseDateOnly(c.data_recebimento) >= inicio &&
+              parseDateOnly(c.data_recebimento) <= fim
           )
           .reduce((acc, c) => acc + valorRecebidoEfetivo(c), 0);
         const despesas = filteredPagar
@@ -195,8 +196,8 @@ export default function BI() {
             (c) =>
               c.status === 'pago' &&
               c.data_pagamento &&
-              new Date(c.data_pagamento) >= inicio &&
-              new Date(c.data_pagamento) <= fim
+              parseDateOnly(c.data_pagamento) >= inicio &&
+              parseDateOnly(c.data_pagamento) <= fim
           )
           .reduce((acc, c) => acc + (c.valor_pago || c.valor), 0);
         data.push({
@@ -236,7 +237,7 @@ export default function BI() {
       .filter((c) => c.status !== 'pago' && c.status !== 'recebido' && c.status !== 'cancelado')
       .forEach((c) => {
         if (!c.data_vencimento) return;
-        const dias = differenceInDays(hoje, new Date(c.data_vencimento));
+        const dias = differenceInDays(hoje, parseDateOnly(c.data_vencimento));
         if (dias < 0) aging.aVencer += c.valor;
         else if (dias <= 30) aging.ate30 += c.valor;
         else if (dias <= 60) aging.ate60 += c.valor;

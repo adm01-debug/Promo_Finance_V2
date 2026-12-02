@@ -71,7 +71,9 @@ export function DropdownTrigger({ children, asChild, className }: DropdownTrigge
 
   if (asChild) {
     return (
-      <div onClick={handleClick} className={className}>
+      // Delegação: o filho (asChild) é o elemento focável; o clique dele, inclusive
+      // via Enter/Espaço, sobe até aqui.
+      <div role="presentation" onClick={handleClick} className={className}>
         {children}
       </div>
     );

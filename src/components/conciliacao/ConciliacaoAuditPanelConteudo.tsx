@@ -12,6 +12,7 @@ import { formatCurrency, formatDate } from '@/lib/formatters';
 import { User, Clock, Link2, CheckCircle2 } from 'lucide-react';
 import { Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { urlExternaSegura } from '@/lib/open-external';
 
 interface ConciliacaoAuditPanelConteudoProps {
   isLoading: boolean;
@@ -100,8 +101,18 @@ export function ConciliacaoAuditPanelConteudo({
                 </TableCell>
                 <TableCell className="text-right">
                   {item.evidencia_url ? (
-                    <Button variant="ghost" size="icon" asChild className="h-8 w-8 text-primary">
-                      <a href={item.evidencia_url} target="_blank" rel="noopener noreferrer">
+                    <Button
+                      aria-label="Abrir evidência"
+                      variant="ghost"
+                      size="icon"
+                      asChild
+                      className="h-8 w-8 text-primary"
+                    >
+                      <a
+                        href={urlExternaSegura(item.evidencia_url) ?? undefined}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
                         <Link2 className="h-4 w-4" />
                       </a>
                     </Button>

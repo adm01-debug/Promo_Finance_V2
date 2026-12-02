@@ -29,6 +29,7 @@ import { useAllEmpresas } from '@/hooks/useEmpresas';
 import { useOperacoesTributaveis } from '@/hooks/useOperacoesTributaveis';
 import { useCreditosTributarios } from '@/hooks/useCreditosTributarios';
 import { useApuracoesTributarias } from '@/hooks/useApuracoesTributarias';
+import { clickable } from '@/lib/clickable';
 
 type TipoArquivo = 'efd-ibs-cbs' | 'efd-contribuicoes' | 'dctf' | 'per-dcomp';
 
@@ -280,7 +281,7 @@ export function ExportacaoSPED({ empresaId: initialEmpresaId }: Props) {
             className={`cursor-pointer transition-all ${
               tipoArquivo === tipo.id ? 'ring-2 ring-primary' : ''
             } ${!tipo.disponivel ? 'opacity-50' : ''}`}
-            onClick={() => tipo.disponivel && setTipoArquivo(tipo.id)}
+            {...clickable(tipo.disponivel ? () => setTipoArquivo(tipo.id) : undefined)}
           >
             <CardContent className="pt-6">
               <div className="flex items-start justify-between">

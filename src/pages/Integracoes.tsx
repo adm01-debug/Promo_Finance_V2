@@ -157,7 +157,7 @@ export default function Integracoes() {
                 <span className="text-[10px] font-bold text-muted-foreground uppercase">
                   {int.category}
                 </span>
-                <ExternalLink className="h-3 w-3 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
+                <ExternalLink className="h-3 w-3 text-muted-foreground opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity" />
               </div>
             </CardContent>
           </Card>

@@ -66,7 +66,7 @@ export function HeroKPICard({
   const content = (
     <Card
       className={cn(
-        'relative overflow-hidden transition-all duration-500 cursor-pointer group h-full premium-card border-white/10',
+        'relative overflow-hidden transition-all duration-500 cursor-pointer group h-full premium-card border-line-2',
         size === 'hero' &&
           'bg-gradient-to-br from-white to-primary/[0.02] dark:from-zinc-900 dark:to-primary/[0.05]',
         riskLevel === 'high' && 'border-orange-500/30 shadow-[0_0_15px_rgba(249,115,22,0.1)]',
@@ -76,7 +76,7 @@ export function HeroKPICard({
     >
       <div
         className={cn(
-          'absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -mr-16 -mt-16 blur-3xl transition-opacity group-hover:opacity-100 opacity-50',
+          'absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -mr-16 -mt-16 blur-3xl transition-opacity group-hover:opacity-100 group-focus-within:opacity-100 opacity-50',
           size === 'hero' ? 'opacity-70' : 'opacity-0',
           riskLevel === 'critical' && 'bg-rose-500/10'
         )}
@@ -124,7 +124,7 @@ export function HeroKPICard({
 
           <div
             className={cn(
-              'flex items-center justify-center rounded-2xl border border-white/20 shadow-xl transition-transform duration-500 group-hover:rotate-12 group-hover:scale-110',
+              'flex items-center justify-center rounded-2xl border border-line-2 shadow-xl transition-transform duration-500 group-hover:rotate-12 group-hover:scale-110',
               iconBg,
               size === 'hero' ? 'h-14 w-14' : 'h-10 w-10'
             )}

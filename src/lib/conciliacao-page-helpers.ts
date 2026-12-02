@@ -1,4 +1,5 @@
 import { supabase } from '@/integrations/supabase/client';
+import { exigirEmpresa } from '@/lib/escopoEmpresa';
 import { toast } from 'sonner';
 import type { ExtratoOFX, TransacaoOFX } from '@/lib/ofx-parser';
 import type { LancamentoSistema, MatchSugestao } from '@/lib/transaction-matcher';
@@ -108,9 +109,26 @@ export function montarLancamentosSistema(
 }
 
 export async function carregarTransacoesBanco(
-  contaId: string
+  contaId: string,
+  empresaId: string | null | undefined
 ): Promise<TransacaoImportada[] | null> {
   try {
+    // `transacoes_bancarias` não tem empresa_id nem FK para contas_bancarias
+    // (um embed `!inner` falharia no PostgREST): o recorte confere antes que a
+    // conta é da empresa ativa, então conta de outra empresa não lista nada
+    // (E-052). Sem empresa, `exigirEmpresa` lança e cai no catch.
+    const empresa = exigirEmpresa(empresaId);
+    const { data: conta, error: contaError } = await supabase
+      .from('contas_bancarias')
+      .select('id')
+      .eq('id', contaId)
+      .eq('empresa_id', empresa)
+      .maybeSingle();
+    if (contaError) {
+      toast.error('Erro ao carregar transações');
+      return null;
+    }
+    if (!conta) return [];
     const { data, error } = await supabase
       .from('transacoes_bancarias')
       .select('*')
@@ -176,12 +194,34 @@ export async function persistirExtratoImportado(params: {
   }
 }
 
-export async function buscarConfigConciliacao(contaId: string): Promise<ConfigConciliacaoConta> {
-  const { data: contaInfo } = await supabase
+/**
+ * Sem empresa ou com falha na leitura, NÃO usa o default permissivo
+ * (`aceite_automatico: true`): antes o `.error` era descartado e uma RLS
+ * negada caía no default, conciliando automaticamente sem a configuração da
+ * conta (E-055). Aqui a importação segue, mas tudo vai para revisão manual.
+ */
+const CONFIG_CONSERVADORA: ConfigConciliacaoConta = {
+  tolerancia_centavos: TOLERANCIA_CENTAVOS,
+  aceite_automatico: false,
+};
+
+export async function buscarConfigConciliacao(
+  contaId: string,
+  empresaId: string | null | undefined
+): Promise<ConfigConciliacaoConta> {
+  if (!empresaId) return CONFIG_CONSERVADORA;
+  const { data: contaInfo, error } = await supabase
     .from('contas_bancarias')
     .select('configuracoes_conciliacao')
     .eq('id', contaId)
+    .eq('empresa_id', empresaId)
     .single();
+  if (error) {
+    toast.warning('Configuração de conciliação da conta indisponível', {
+      description: 'Aceite automático desligado nesta importação: revise os matches.',
+    });
+    return CONFIG_CONSERVADORA;
+  }
 
   const config = (contaInfo?.configuracoes_conciliacao as {
     tolerancia_centavos?: number;
@@ -282,6 +322,7 @@ export async function aplicarConciliacoesAutomaticas(params: {
               .select('conciliada')
               .eq('id', transacao.id)
               .single();
+            if (re.error) throw re.error;
             persistida = Boolean(re.data?.conciliada);
           } catch {
             // Consulta de re-checagem falhou: não há informação melhor.

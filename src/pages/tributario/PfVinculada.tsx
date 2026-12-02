@@ -315,7 +315,6 @@ export default function PfVinculada() {
             type="number"
             min={0}
             step={1000}
-            autoFocus
             value={uniformeValor}
             onChange={(e) => setUniformeValor(e.target.value)}
             onKeyDown={(e) => {
