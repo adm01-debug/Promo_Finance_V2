@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 315,
+ "total": 316,
  "por_camada": {
   "config": 2,
   "contexts": 1,
   "integrations": 3,
-  "lib": 294,
+  "lib": 295,
   "python": 15
  },
  "arquivos": [
@@ -2799,7 +2799,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 6,
+   "usado_por": 7,
    "usado_por_modulos": [
     "components/conciliacao",
     "components/contabilidade",
@@ -2917,7 +2917,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 101,
+   "usado_por": 102,
    "usado_por_modulos": [
     "components/admin",
     "components/aprovacoes",
@@ -3074,14 +3074,15 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 11,
+   "usado_por": 12,
    "usado_por_modulos": [
     "components/accessibility",
     "components/command-palette",
     "components/layout",
     "components/navigation",
     "components/providers",
-    "hooks"
+    "hooks",
+    "lib"
    ],
    "coberto_por_testes": 10,
    "orfao": false
@@ -3887,6 +3888,29 @@
     "lib/tributario",
     "pages/bloqueios-duplicidade"
    ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/preload-error-reload.ts",
+   "camada": "lib",
+   "exports": [
+    "instalarRecargaPorPreloadError"
+   ],
+   "export_default": null,
+   "linhas": 98,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "sonner"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [],
    "coberto_por_testes": 1,
    "orfao": false
   },
@@ -5435,7 +5459,7 @@
     "resolveSwNavTarget"
    ],
    "export_default": null,
-   "linhas": 19,
+   "linhas": 30,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -5448,7 +5472,7 @@
    "usado_por_modulos": [
     "components/providers"
    ],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -9351,7 +9375,7 @@
    "papeis": [
     "dialog"
    ],
-   "usado_por": 19,
+   "usado_por": 20,
    "usado_por_modulos": [
     "components/command-palette",
     "components/contas-pagar",
@@ -9365,7 +9389,7 @@
     "hooks",
     "lib"
    ],
-   "coberto_por_testes": 8,
+   "coberto_por_testes": 9,
    "orfao": false
   },
   {

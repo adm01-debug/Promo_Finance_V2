@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 286,
+ "total": 287,
  "hooks": [
   {
    "arquivo": "src/components/admin/anomalia-preferences/useSaveAnomaliaPreferences.ts",
@@ -306,6 +306,26 @@
    "coberto_por_testes": 1
   },
   {
+   "arquivo": "src/components/contabilidade/useSpedEcdRascunho.ts",
+   "hooks_exportados": [
+    "useSpedEcdRascunho"
+   ],
+   "linhas": 71,
+   "dominio": "components/contabilidade",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useEffect"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/contabilidade/SpedEcdWizard.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
    "arquivo": "src/components/layout/page-transition.constants.ts",
    "hooks_exportados": [
     "usePageTransition"
@@ -403,10 +423,11 @@
     "useRef"
    ],
    "canais_realtime": [],
-   "usado_por": 12,
+   "usado_por": 14,
    "usado_por_arquivos": [
     "src/components/admin/sso/SSOWizardDialog.tsx",
     "src/components/auth/TwoFactorSetup.tsx",
+    "src/components/clientes/ClienteForm.tsx",
     "src/components/conciliacao/ImportarExtratoDialog.tsx",
     "src/components/contabilidade/ImportLancamentosCSVDialog.tsx",
     "src/components/contabilidade/SpedEcdWizard.tsx",
@@ -415,6 +436,7 @@
     "src/components/contas-pagar/ContaPagarForm.tsx",
     "src/components/contas-receber/BaixaAutomaticaDialog.tsx",
     "src/components/contas-receber/ContaReceberForm.tsx",
+    "src/components/fornecedores/FornecedorForm.tsx",
     "src/components/navigation/UnsavedGuardProvider.tsx",
     "src/components/quick-create/QuickCreateModal.tsx"
    ],
@@ -5398,7 +5420,7 @@
     "usePlanoContas",
     "useUpsertPlanoConta"
    ],
-   "linhas": 102,
+   "linhas": 107,
    "dominio": "hooks",
    "tabelas": [
     "plano_contas"
@@ -5425,7 +5447,7 @@
     "src/lib/cfc-validator.ts",
     "src/lib/lancamentos-csv-importer.ts"
    ],
-   "coberto_por_testes": 3
+   "coberto_por_testes": 4
   },
   {
    "arquivo": "src/hooks/usePortalCliente.ts",
@@ -6015,7 +6037,7 @@
     "useUpdateReguaCobranca",
     "useUpdateTemplate"
    ],
-   "linhas": 269,
+   "linhas": 271,
    "dominio": "hooks",
    "tabelas": [
     "execucoes_cobranca",
@@ -6041,7 +6063,7 @@
     "src/components/cobranca/FilaCobrancasPanel.tsx",
     "src/components/cobranca/ReguaCobrancaConfig.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useRelatorioAnual.ts",
@@ -7218,7 +7240,7 @@
     "useSaldosContas",
     "useTransferenciasPainel"
    ],
-   "linhas": 134,
+   "linhas": 141,
    "dominio": "hooks",
    "tabelas": [
     "vw_dre_mensal",
@@ -7240,7 +7262,7 @@
    "usado_por_arquivos": [
     "src/components/cobranca/FilaCobrancasPanel.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useVirtualListScrollRestoration.ts",

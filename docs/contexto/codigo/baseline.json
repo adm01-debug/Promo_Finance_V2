@@ -2,11 +2,51 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "51d975bfb3aa8e5ba1750d90c59f42974ac987a7",
+  "commit": "230e0b44b2622e5e2015aa6765fe40a4865002a1",
   "branch": "main",
-  "data_commit": "2026-12-02T12:08:56-03:00",
+  "data_commit": "2026-12-02T13:46:51-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "230e0b4",
+    "data": "2026-12-02",
+    "assunto": "fix: destino de notificação push é conferido contra as rotas reais (#687)"
+   },
+   {
+    "sha": "8a86a46",
+    "data": "2026-12-02",
+    "assunto": "feat: sair de cadastro de cliente ou fornecedor preenchido pede confirmação (#686)"
+   },
+   {
+    "sha": "a540e92",
+    "data": "2026-12-02",
+    "assunto": "fix: teste instável da guarda do extrato reprovava o Quality Gate de qualquer PR (#685)"
+   },
+   {
+    "sha": "27b5f3a",
+    "data": "2026-12-02",
+    "assunto": "fix: erro de consulta deixa de virar \"nenhum registro\" em mais 3 telas (#684)"
+   },
+   {
+    "sha": "ccd04a8",
+    "data": "2026-12-02",
+    "assunto": "fix: chunk de build anterior recarrega a aba em vez de deixar tela branca (#683)"
+   },
+   {
+    "sha": "e12c2bc",
+    "data": "2026-12-02",
+    "assunto": "fix: Voltar das telas de filtros passa pelo BackButton e ganha 44px no mobile (#678)"
+   },
+   {
+    "sha": "a72a566",
+    "data": "2026-12-02",
+    "assunto": "feat: wizard do SPED ECD guarda rascunho do passo, como o ECF já fazia (#682)"
+   },
+   {
+    "sha": "e352cd1",
+    "data": "2026-12-02",
+    "assunto": "fix: escopo de empresa fail-closed em 10 consultas que ainda saíam sem filtro (#679)"
+   },
    {
     "sha": "51d975b",
     "data": "2026-12-02",
@@ -91,49 +131,9 @@
     "sha": "e3b68b5",
     "data": "2026-12-01",
     "assunto": "fix: fecha autoaprovação em solicitacoes_aprovacao (#636)"
-   },
-   {
-    "sha": "c42e23e",
-    "data": "2026-12-01",
-    "assunto": "docs(qa): Add comprehensive QA audit report with 128 scenarios (#654)"
-   },
-   {
-    "sha": "5c02b7a",
-    "data": "2026-12-01",
-    "assunto": "fix: health não declara 'outage' quando só ASAAS/Bling estão degradados (#652)"
-   },
-   {
-    "sha": "def3456",
-    "data": "2026-12-01",
-    "assunto": "fix: env.manifest reconhece deps.env() e registra as 2 vars novas dos webhooks"
-   },
-   {
-    "sha": "9c11464",
-    "data": "2026-12-01",
-    "assunto": "chore: formata webhook-pipeline.ts com o Prettier do lock (3.8.0)"
-   },
-   {
-    "sha": "f4ab2f8",
-    "data": "2026-12-01",
-    "assunto": "fix(deps): react-router 7.18.7 e cross-spawn 7.1.2 contra alertas de segurança novos"
-   },
-   {
-    "sha": "7f150d6",
-    "data": "2026-12-01",
-    "assunto": "fix: 405 dos webhooks Bitrix24/WhatsApp sem Content-Type duplicado"
-   },
-   {
-    "sha": "7b247f2",
-    "data": "2026-12-01",
-    "assunto": "fix: integração P1 Edge — snapshot do grafo de arquitetura conta o import novo do E-159"
-   },
-   {
-    "sha": "753590a",
-    "data": "2026-12-01",
-    "assunto": "fix: integração P1 Edge — webhooks/versão (E-168..E-175) sobre contratos e envelope canônico"
    }
   ],
-  "arquivos_mudados_7d": 1324,
+  "arquivos_mudados_7d": 1331,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/contabilidade",
-    "mudancas": 185
+    "mudancas": 188
    },
    {
     "pasta": "src/components/ui",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 128
+    "mudancas": 129
    },
    {
     "pasta": "src/components/reforma-tributaria",
@@ -180,34 +180,34 @@
     "mudancas": 77
    },
    {
-    "pasta": "src/components/nfe",
-    "mudancas": 72
-   },
-   {
     "pasta": "src/components/layout",
     "mudancas": 69
    },
    {
+    "pasta": "src/components/nfe",
+    "mudancas": 67
+   },
+   {
     "pasta": "src/components/conciliacao",
-    "mudancas": 51
+    "mudancas": 52
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 49
+    "mudancas": 50
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "bun.lock",
-    "mudancas": 19
-   },
-   {
-    "arquivo": "package.json",
     "mudancas": 18
    },
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
     "mudancas": 18
+   },
+   {
+    "arquivo": "package.json",
+    "mudancas": 17
    },
    {
     "arquivo": "scripts/integrity/baseline/expected-policies.json",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 222
+    "commits": 223
    },
    {
     "autor": "Claude",
@@ -309,26 +309,26 @@
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 10
+    "commits": 9
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 4449,
-  "arquivos_codigo": 2816,
-  "linhas_codigo": 498450,
+  "arquivos_total": 4456,
+  "arquivos_codigo": 2823,
+  "linhas_codigo": 499215,
   "rotas": 131,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
   "modulos": 131,
   "componentes": 995,
-  "hooks": 286,
+  "hooks": 287,
   "edge_functions": 114,
   "tabelas": 321,
   "migrations": 1114,
   "cron_jobs": 30,
-  "testes": 715,
+  "testes": 720,
   "workflows": 20,
   "scripts": 118,
   "docs_md": 236
@@ -484,7 +484,7 @@
   },
   "eslint.config.js": {
    "arquivos": 1,
-   "linhas": 342
+   "linhas": 345
   },
   "playwright.config.ts": {
    "arquivos": 1,
@@ -679,8 +679,8 @@
    "linhas": 190
   },
   "src/components": {
-   "arquivos": 1060,
-   "linhas": 174679
+   "arquivos": 1063,
+   "linhas": 175081
   },
   "src/config": {
    "arquivos": 3,
@@ -692,7 +692,7 @@
   },
   "src/hooks": {
    "arquivos": 380,
-   "linhas": 57061
+   "linhas": 57097
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -703,16 +703,16 @@
    "linhas": 20447
   },
   "src/lib": {
-   "arquivos": 509,
-   "linhas": 71062
+   "arquivos": 512,
+   "linhas": 71325
   },
   "src/main.tsx": {
    "arquivos": 1,
-   "linhas": 63
+   "linhas": 68
   },
   "src/pages": {
-   "arquivos": 282,
-   "linhas": 48332
+   "arquivos": 283,
+   "linhas": 48388
   },
   "src/routes": {
    "arquivos": 19,

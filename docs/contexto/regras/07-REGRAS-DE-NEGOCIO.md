@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `51d975bfb3` · branch `main` · 2026-12-02 16:37 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `230e0b44b2` · branch `main` · 2026-12-02 17:35 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4454,6 +4454,9 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `HEADER_HEIGHT` | `22` | `src/lib/pdf-layout.ts` |
 | `FOOTER_HEIGHT` | `14` | `src/lib/pdf-layout.ts` |
 | `MARGIN_X` | `14` | `src/lib/pdf-layout.ts` |
+| `CHAVE_ULTIMA_RECARGA` | `'preload-error:ultima-recarga'` | `src/lib/preload-error-reload.ts` |
+| `JANELA_ANTI_LACO_MS` | `60` | `src/lib/preload-error-reload.ts` |
+| `TEXTO_VERSAO_NOVA` | `'Uma versão nova do sistema foi publicada.'` | `src/lib/preload-error-reload.ts` |
 | `SCROLL_MEMORY_MAX_ENTRIES` | `30` | `src/lib/scrollMemory.ts` |
 | `MAX_EVENTOS` | `1000` | `src/lib/sefaz-event-logger.ts` |
 | `SHARED_FILTERS_BUNDLE_VERSION` | `1` | `src/lib/sharedFiltersExport.ts` |
@@ -4663,10 +4666,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `STATUS_NOTIFICADO` | `'notificado'` | `supabase/functions/enviar-digest-conformidade/index.ts` |
 | `FUSO` | `'America/Sao_Paulo'` | `supabase/functions/enviar-digest-conformidade/index.ts` |
 | `SIMPLES_SUBLIMITE` | `3` | `supabase/functions/gerar-alertas-tributarios/index.ts` |
-| `SIMPLES_TETO_FEDERAL` | `4` | `supabase/functions/gerar-alertas-tributarios/index.ts` |
-| `FATOR_R_MIN` | `0.28` | `supabase/functions/gerar-alertas-tributarios/index.ts` |
-| `IRPFM_MENSAL_LIMITE` | `50` | `supabase/functions/gerar-alertas-tributarios/index.ts` |
-| … +67 linhas — lista completa em `context.json` | | |
+| … +70 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5367,14 +5367,14 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Não foi possível copiar o hash | `src/components/contabilidade/SpedEcdDownloadStep.tsx` |
 | ; import { Badge } from  | `src/components/contabilidade/SpedEcdPreviewDialog.tsx` |
 | ; import { Badge } from  | `src/components/contabilidade/SpedEcdWizard.tsx` |
+| ; import { cn } from  | `src/components/contabilidade/SpedEcdWizardBits.tsx` |
 | ; import { Badge } from  | `src/components/contabilidade/SpedEcdWizardStep3.tsx` |
 | Falha ao gerar ZIP: ${e instanceof Error ? e.message :  | `src/components/contabilidade/SpedEcdWizardStep3.tsx` |
 | Não foi possível copiar o hash | `src/components/contabilidade/SpedEcdWizardStep3.tsx` |
 | Falha ao gerar link | `src/components/contabilidade/SpedEcfHistorico.tsx` |
 | Falha: ${e instanceof Error ? e.message :  | `src/components/contabilidade/SpedEcfHistorico.tsx` |
 | ; import {   Dialog,   DialogContent,   DialogDescription,   DialogHeader,   DialogTitle, } from  | `src/components/contabilidade/ValidacoesPreSpedDialog.tsx` |
-| Erro ao copiar hash | `src/components/contabilidade/ValidacoesPreSpedDialog.tsx` |
-| … +845 linhas — lista completa em `context.json` | |
+| … +847 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5434,7 +5434,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261101120500_rls_elisao_catalogo.sql` |
 | `admin_global` | `supabase/migrations/20261101120500_rls_elisao_catalogo.sql` |
 
-## K. Testes como especificação (5575 testes em 528 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5605 testes em 533 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5532,6 +5532,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/tributario/__tests__/catalogos-coerencia-iss.test.ts` | 16 | normalizarItemIss · padroniza zeros à esquerda e espaços · devolve o valor original quando o formato é inesperado · compararItensIssComCatalogo … |
 | `src/lib/tributario/__tests__/icms-overlay-mva.test.ts` | 16 | overlay de MVA/ST — validação defensiva · normaliza MVA em percentual e indexa por NCM · rejeita NCM fora do formato, MVA acima do teto e duplicidade · rejeita vínculo sem UF signatária válida … |
 | `src/components/contas-receber/__tests__/AplicarDescontoDialog.test.tsx` | 15 | AplicarDescontoDialog · Gap #12 - Aplicar desconto · renderiza dialog quando open=true · não renderiza quando conta é null … |
+| `src/components/navigation/__tests__/BackButton.test.tsx` | 15 | BackButton · renders on non-home pages · does NOT render on home page · does NOT render on /dashboard … |
 | `src/components/ui/__tests__/button.test.tsx` | 15 | Button · renders with text · renders default variant with bg-acc-strong (Vela, E-101) · renders destructive variant … |
 | `src/components/ui/__tests__/input.test.tsx` | 15 | Input · renders with placeholder · renders default variant with border · renders filled variant … |
 | `src/hooks/__tests__/savedFilterDedup.test.ts` | 15 | savedFilterDedup > checkShouldDispatch · aceita evento novo nunca visto · rejeita duplicata in-session via Set · rejeita evento mais antigo ou igual ao last_seen_at (cross-refresh) … |
@@ -5545,7 +5546,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/tributario/__tests__/overlay-monofasico.test.ts` | 15 | aplicarOverlayMonofasico · não gera override quando o banco confirma o catálogo embarcado · registra inclusão de NCM não coberto pelo motor · registra exclusão de NCM classificado pelo motor … |
 | `src/lib/tributario/__tests__/robustness-consistency.test.ts` | 15 | Testes de Robustez e Casos de Borda Tributários · Valores Extremos e Arredondamentos · deve lidar com faturamento zero corretamente · deve lidar com margem de lucro de 100% corretamente … |
 | `src/components/contabilidade/validacoes-pre-sped/__tests__/exportUtils.test.ts` | 14 | exportarJson · baixa o arquivo completo com metadados, totais e listas · no modo filtrado exporta só o recorte, marca o termo e muda o nome do arquivo · completa o período e os opcionais ausentes a partir do ano-calendário … |
-| `src/components/navigation/__tests__/BackButton.test.tsx` | 14 | BackButton · renders on non-home pages · does NOT render on home page · does NOT render on /dashboard … |
 | `src/hooks/useBoletos.validation.test.ts` | 14 | validarEmissaoBoletoConfirmada · aceita uma confirmação completa do provedor · impede criar boleto sem identificador externo · impede criar boleto sem instrumentos de pagamento … |
 | `src/hooks/__tests__/useAcordosParcelamento.pagamento.test.tsx` | 14 | registrarPagamento · grava data_pagamento e valor_pago na parcela · quita o acordo quando todas as parcelas estão pagas · quita o acordo e reverte contas_receber vinculadas para  … |
 | `src/hooks/__tests__/usePreferenciasSistema.test.tsx` | 14 | usePreferenciasSistema — estados de leitura · carregado=false enquanto a leitura está pendente · carregado=true com os defaults quando não há registro · carrega o payload salvo mesclado aos defaults … |
@@ -5687,6 +5687,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/components/__tests__/confirmacao-exclusao.supabase.test.tsx` | 7 | confirmação antes de excluir via Supabase (E-117) · WebAuthnManager: remover passkey · RegrasConciliacaoPanel: excluir regra · GeoRestrictionPanel: remover país da whitelist … |
 | `src/components/command-palette/commandPaletteNavigation.test.ts` | 7 | paleta gerada do ROUTE_META (N-178) · admin alcança todas as rotas com metadado (exceto o alias /dashboard) · comando de rota usa o nome do ROUTE_META e navega para ela · agrupa pela rota raiz: subtelas de /tributario e /admin ficam juntas … |
 | `src/components/contabilidade/__tests__/ImportLancamentosCSVDialog.guarda.test.tsx` | 7 | ImportLancamentosCSVDialog — trabalho não salvo · upload é limpo; preview marca trabalho não salvo (N-124) · Escape no preview pede confirmação e só descarta ao confirmar (N-129) · Voltar do browser no preview pede confirmação antes de descartar (N-125, N-129) … |
+| `src/components/contabilidade/__tests__/useSpedEcdRascunho.test.ts` | 7 | useSpedEcdRascunho (N-136) · a chave separa empresa e ano · restaura rascunho recente no passo 2 e expõe a data dele · descarta rascunho com mais de 7 dias … |
 | `src/components/layout/transitions/__tests__/presets.test.ts` | 7 | resolvePreset · retorna variants completas para %s · marca needsPerspective em flip-x/flip-y · aplica duração customizada (ms → s) … |
 | `src/components/reforma-tributaria/__tests__/ImportacaoXMLPanel.test.tsx` | 7 | ImportacaoXMLPanel — etapa 47 · mostra CST, cClassTrib, vIBS e vCBS do XML · classifica 2026 como informativo · classifica 2027 como apropriavel … |
 | `src/components/tributario/consulta-rapida/__tests__/OfflineBadge.test.ts` | 7 | extrairOffline · devolve null para payloads sem metadado · rejeita metadado malformado · extrai metadado válido … |
@@ -5700,8 +5701,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/__tests__/edge-functions.security.test.ts` | 7 | Edge Functions — superfície com service_role · encontra as edge functions do projeto · as funções privilegiadas auditadas provam a origem antes da ação · webhooks públicos autenticam a origem e falham fechados … |
 | `src/lib/__tests__/optimistic-lock.test.ts` | 7 | updateComLockOtimista · atualiza quando a versão vista ainda é a atual e devolve a nova versão · rejeita com ConflitoVersaoError quando a linha mudou desde a leitura · rejeita quando a linha não existe mais (erro genérico, não conflito) … |
 | `src/lib/__tests__/postgrest-filtros.test.ts` | 7 | valorPostgrest · envolve o valor em aspas duplas · escapa aspas duplas e barras invertidas · padraoIlikeContem … |
+| `src/lib/__tests__/preload-error-reload.test.ts` | 7 | instalarRecargaPorPreloadError (E-081) · sem trabalho não salvo: recarrega a aba e marca a hora · com trabalho não salvo: NÃO recarrega, avisa e deixa a decisão com quem usa · segunda falha dentro de 1 minuto não recarrega de novo (sem laço) … |
 | `src/lib/__tests__/queryClient.mutationCache.test.tsx` | 7 | E-054 — erro global de mutação · mutação rejeitada sem onError local exibe toast com a mensagem · com onError local, o global não duplica o toast · meta.silenciarErroGlobal desliga o toast global … |
 | `src/lib/__tests__/queryClient.retry.test.ts` | 7 | shouldRetryQuery · não repete PostgrestError de RLS (42501) · não repete PGRST116 (nenhuma linha) · não repete violação de constraint (23*) nem erro de dados (22*) … |
+| `src/lib/__tests__/sw-nav.test.ts` | 7 | resolveSwNavTarget · rota real: devolve path, query e hash · rota com parâmetro também passa · rota que não existe no app é recusada (N-187) … |
 | `src/lib/__tests__/transaction-matcher.test.ts` | 7 | Intelligent Transaction Matcher · deve encontrar match exato por valor e nome · deve encontrar match por valor próximo (tolerância) · deve encontrar match por data próxima e nome parcial … |
 | `src/lib/__tests__/utils.test.ts` | 7 | cn (classname merge) · mescla classes · resolve conflitos tailwind · ignora undefined … |
 | `src/lib/pdf-generator/__tests__/conciliacao.test.ts` | 7 | generateConciliacaoAuditPDF · não abre janela quando popup é bloqueado · renderiza todas as linhas com classes de valor positivo/negativo · marca evidência quando URL presente e ausente quando não … |
@@ -5735,10 +5738,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/hooks/__tests__/useAlertasPreditivos.test.ts` | 6 | useAlertasPreditivos · gera alerta de ruptura quando saldo projetado fica negativo · detecta concentração de risco quando cliente >30% do total · não gera alertas se cenário saudável … |
 | `src/hooks/__tests__/useCertificadosDigitais.upload.test.tsx` | 6 | useUploadCertificado — erro da Edge Function · leva o motivo devolvido pela função até o toast · aceita  · cai para a mensagem PT-BR do status quando o corpo não traz motivo … |
 | `src/hooks/__tests__/useConciliacao.confirmar.test.tsx` | 6 | confirmarConciliacao · confirma pelo proxy sem reescrever nada fora da transação · manda os metadados de compensação junto com a confirmação · não manda bloco de compensação quando não houve ajuste … |
-| `src/hooks/__tests__/useContasPagarLogic.baixaEmMassa.test.ts` | 6 | separarBaixaEmMassa — alçada no  · pula título acima da alçada sem aprovação · título acima da alçada com solicitação aprovada passa · solicitação pendente ou rejeitada mais recente revoga aprovado_por legado … |
-| `src/hooks/__tests__/useContasPagarLogic.filtroPeriodo.test.ts` | 6 | filtrarContasPagar — período do filtro avançado (fuso BRT) · parseDateOnly · YYYY-MM-DD vira meia-noite local (mesmo dia civil) · timestamp com fuso segue o parse nativo … |
-| `src/hooks/__tests__/useCreditosTributarios.test.tsx` | 6 | useCreditosTributarios ? informativo x dispon?vel (etapa 48) · cr?dito destacado no XML conta como dispon?vel · cr?dito estimado N?O conta como dispon?vel e vai para informativo · cr?dito sem efeito tribut?rio (2026) N?O conta como dispon?vel … |
-| … +228 linhas — lista completa em `context.json` | | |
+| … +233 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6122,6 +6122,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | vencimento FEBRABAN passou de 9999 em fev/2025: qualquer vencimento futuro | `src/components/boletos/BoletoBarcode.tsx` |
 | gravar um limite mil vezes menor. | `src/components/clientes/AnaliseCreditoPanel.tsx` |
 | * Mesmo prazo da edge function: aviso 'pendente' recém-gravado pode estar em curso. */ | `src/components/clientes/AnaliseCreditoPanel.tsx` |
+| * N-028: sair de um cadastro preenchido não pode ser silencioso. `isDirty` | `src/components/clientes/ClienteForm.tsx` |
 | Limite de Crédito */} | `src/components/clientes/ClienteFormFields.tsx` |
 | Proposta 1: Desconto à vista | `src/components/cobranca/NegociacaoIA.tsx` |
 | estourariam o limite de URI. | `src/components/cobranca/PrevisaoInadimplencia.tsx` |
@@ -6137,6 +6138,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | não pode ser apresentada como falha caso esse enriquecimento falhe. | `src/components/conciliacao/ConciliacaoManualDialog.tsx` |
 | Permission Status */} | `src/components/configuracoes/NotificacoesConfig.tsx` |
 | Painel visual de pré-validação cruzada Razão × DRE para SPED ECD/ECF. | `src/components/contabilidade/PreValidacaoSpedPanel.tsx` |
+| empresa e ano, mesmo prazo de 7 dias (N-126): rascunho de obrigação antiga | `src/components/contabilidade/useSpedEcdRascunho.ts` |
 | O schema `ContabilizarEventoSchema` (supabase/functions/_shared/validation.ts) | `src/components/contabilidade/contabilizacao-automatica/useContabilizacaoMutations.ts` |
 | localStorage. Também expõe os handlers de negócio (gerar, copiar hash, baixar | `src/components/contabilidade/sped-ecf-wizard/useSpedEcfWizardState.ts` |
 | mexer no form — resposta tardia da conta A não pode pisar na conta B. | `src/components/contas-pagar/ContaPagarForm.tsx` |
@@ -6168,9 +6170,11 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | cobre apenas Terceiros). Só aplica quando o usuário editou o CNAE agora. | `src/components/empresas/EmpresaForm.tsx` |
 | (useWhatsAppIA.ts:37-62) apenas INSERE em `whatsapp_conversas` com | `src/components/financeiro/cobranca/WhatsAppHistoryIA.tsx` |
 | Saldo Mínimo */} | `src/components/fluxo-caixa/ResumosCenarios.tsx` |
+| * N-028: sair de um cadastro preenchido não pode ser silencioso. `isDirty` | `src/components/fornecedores/FornecedorForm.tsx` |
 | *Regra:** ${d.regra}`); | `src/components/insights-ia/anomalia/ExportarEvidenciasButton.tsx` |
 | Renderiza somente quando explicitamente solicitado para evitar contaminar a UI do app. | `src/components/layout/VisualCorrectionOverlay.tsx` |
 | * When true, parent container must apply perspective */ | `src/components/layout/transitions/types.ts` |
+| do header de 56px. As classes `sm` (28px) ficavam abaixo do mínimo e são | `src/components/navigation/BackButton.tsx` |
 | Apenas [role="dialog"]: alertdialogs ficam fora de propósito — exigem | `src/components/navigation/ModalHistoryManager.tsx` |
 | sentinela não pode remover o marcador do dialog de baixo. | `src/components/navigation/ModalHistoryManager.tsx` |
 | dele não pode ser reinterpretado como nova tentativa de sair. | `src/components/navigation/UnsavedGuardProvider.tsx` |
@@ -6358,8 +6362,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Validação de códigos referenciais CFC (Conselho Federal de Contabilidade) | `src/lib/cfc-validator.ts` |
 | Sugere correção mínima quando o prefixo está errado: troca apenas o 1º dígito. | `src/lib/cfc-validator.ts` |
 | gravação também devolve zero: o relatório de importação não pode afirmar | `src/lib/conciliacao-page-helpers.ts` |
-| local, e um `new Date` cru aqui deslocaria o limite superior em 3h, | `src/lib/conciliacao-page-helpers.ts` |
-| deve crescer (para amortizar overhead) mas a quantidade real de requests | `src/lib/concurrency-limiter.ts` |
-| const limit = createConcurrencyLimiter(4); | `src/lib/concurrency-limiter.ts` |
-| await Promise.all(items.map((it) => limit(() => process(it)))); | `src/lib/concurrency-limiter.ts` |
-| … +648 linhas — lista completa em `context.json` | |
+| … +652 linhas — lista completa em `context.json` | |

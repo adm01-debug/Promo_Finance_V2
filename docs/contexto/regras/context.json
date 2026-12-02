@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "51d975bfb3aa8e5ba1750d90c59f42974ac987a7",
+  "sha": "230e0b44b2622e5e2015aa6765fe40a4865002a1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-02 16:37 UTC",
-  "files_total": 4485,
-  "code_files": 4005,
-  "code_lines": 574342
+  "generated_at": "2026-12-02 17:35 UTC",
+  "files_total": 4492,
+  "code_files": 4012,
+  "code_lines": 575114
  },
  "version": "1.3.2",
- "facts_hash": "6500a390e3b57dc6",
+ "facts_hash": "c01d7af89bf2043f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -340,8 +340,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1465,
-   ".tsx": 1222,
+   ".ts": 1471,
+   ".tsx": 1223,
    ".sql": 1188,
    ".mjs": 69,
    ".py": 46,
@@ -62766,7 +62766,7 @@
     "rpc_transitive": [
      "registrar_auditoria_config"
     ],
-    "deps_count": 96
+    "deps_count": 97
    },
    {
     "path": "/cobrancas",
@@ -62991,7 +62991,7 @@
      "log_audit",
      "registrar_auditoria_config"
     ],
-    "deps_count": 250
+    "deps_count": 251
    },
    {
     "path": "/contador/:token",
@@ -63169,7 +63169,7 @@
     "rpc_transitive": [
      "registrar_auditoria_config"
     ],
-    "deps_count": 45
+    "deps_count": 48
    },
    {
     "path": "/dashboard-receber",
@@ -63355,7 +63355,7 @@
     "rpc_transitive": [
      "registrar_auditoria_config"
     ],
-    "deps_count": 91
+    "deps_count": 92
    },
    {
     "path": "/integracoes",
@@ -63486,7 +63486,7 @@
     "rpc_transitive": [
      "registrar_auditoria_config"
     ],
-    "deps_count": 40
+    "deps_count": 43
    },
    {
     "path": "/pagamentos-recorrentes",
@@ -63742,7 +63742,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 42
+    "deps_count": 44
    }
   ],
   "edge_functions": [
@@ -68800,7 +68800,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1063,
+  "components_count": 1066,
   "hooks": [
    {
     "name": "useContacts",
@@ -68869,6 +68869,10 @@
    {
     "name": "useSpedEcfWizardState",
     "file": "src/components/contabilidade/sped-ecf-wizard/useSpedEcfWizardState.ts"
+   },
+   {
+    "name": "useSpedEcdRascunho",
+    "file": "src/components/contabilidade/useSpedEcdRascunho.ts"
    },
    {
     "name": "usePageTransition",
@@ -71439,7 +71443,7 @@
   {
    "module": "(raiz)",
    "files": 9,
-   "lines": 1121,
+   "lines": 1124,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -71905,7 +71909,7 @@
   {
    "module": "src",
    "files": 4,
-   "lines": 323,
+   "lines": 328,
    "tables": [],
    "exports": [
     "App.tsx: App",
@@ -71971,8 +71975,8 @@
   },
   {
    "module": "src/components",
-   "files": 1060,
-   "lines": 175739,
+   "files": 1063,
+   "lines": 176144,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -72264,7 +72268,7 @@
   {
    "module": "src/hooks",
    "files": 380,
-   "lines": 57441,
+   "lines": 57477,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -72606,8 +72610,8 @@
   },
   {
    "module": "src/lib",
-   "files": 509,
-   "lines": 71571,
+   "files": 512,
+   "lines": 71837,
    "tables": [
     "a",
     "aliquotas_interestaduais",
@@ -72779,6 +72783,7 @@
     "src/lib/persisted-ui-state.ts",
     "src/lib/plano-contas-csv-importer.ts",
     "src/lib/postgrest-filtros.ts",
+    "src/lib/preload-error-reload.ts",
     "src/lib/query-keys.ts",
     "src/lib/queryClient.retry.test.ts",
     "src/lib/queryClient.ts",
@@ -72806,14 +72811,13 @@
     "src/lib/supabase-dynamic.ts",
     "src/lib/supabase-write.ts",
     "src/lib/sw-nav.ts",
-    "src/lib/telemetry.ts",
-    "src/lib/toast-confetti.tsx"
+    "src/lib/telemetry.ts"
    ]
   },
   {
    "module": "src/pages",
-   "files": 282,
-   "lines": 48614,
+   "files": 283,
+   "lines": 48671,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -83087,6 +83091,10 @@
     "msg": ";\nimport { Badge } from "
    },
    {
+    "file": "src/components/contabilidade/SpedEcdWizardBits.tsx",
+    "msg": ";\nimport { cn } from "
+   },
+   {
     "file": "src/components/contabilidade/SpedEcdWizardStep3.tsx",
     "msg": ";\nimport { Badge } from "
    },
@@ -85315,6 +85323,10 @@
     "msg": "Cabeçalho inválido — colunas obrigatórias ausentes: ${faltantes.join("
    },
    {
+    "file": "src/lib/preload-error-reload.ts",
+    "msg": "Não foi possível carregar esta parte do sistema."
+   },
+   {
     "file": "src/lib/queryClient.ts",
     "msg": "Não foi possível concluir a operação"
    },
@@ -86951,6 +86963,10 @@
     "text": "* Mesmo prazo da edge function: aviso 'pendente' recém-gravado pode estar em curso. */"
    },
    {
+    "file": "src/components/clientes/ClienteForm.tsx",
+    "text": "* N-028: sair de um cadastro preenchido não pode ser silencioso. `isDirty`"
+   },
+   {
     "file": "src/components/clientes/ClienteFormFields.tsx",
     "text": "Limite de Crédito */}"
    },
@@ -87009,6 +87025,10 @@
    {
     "file": "src/components/contabilidade/PreValidacaoSpedPanel.tsx",
     "text": "Painel visual de pré-validação cruzada Razão × DRE para SPED ECD/ECF."
+   },
+   {
+    "file": "src/components/contabilidade/useSpedEcdRascunho.ts",
+    "text": "empresa e ano, mesmo prazo de 7 dias (N-126): rascunho de obrigação antiga"
    },
    {
     "file": "src/components/contabilidade/contabilizacao-automatica/useContabilizacaoMutations.ts",
@@ -87135,6 +87155,10 @@
     "text": "Saldo Mínimo */}"
    },
    {
+    "file": "src/components/fornecedores/FornecedorForm.tsx",
+    "text": "* N-028: sair de um cadastro preenchido não pode ser silencioso. `isDirty`"
+   },
+   {
     "file": "src/components/insights-ia/anomalia/ExportarEvidenciasButton.tsx",
     "text": "*Regra:** ${d.regra}`);"
    },
@@ -87145,6 +87169,10 @@
    {
     "file": "src/components/layout/transitions/types.ts",
     "text": "* When true, parent container must apply perspective */"
+   },
+   {
+    "file": "src/components/navigation/BackButton.tsx",
+    "text": "do header de 56px. As classes `sm` (28px) ficavam abaixo do mínimo e são"
    },
    {
     "file": "src/components/navigation/ModalHistoryManager.tsx",
@@ -104200,6 +104228,21 @@
     "file": "src/lib/pdf-layout.ts",
     "name": "MARGIN_X",
     "value": "14"
+   },
+   {
+    "file": "src/lib/preload-error-reload.ts",
+    "name": "CHAVE_ULTIMA_RECARGA",
+    "value": "'preload-error:ultima-recarga'"
+   },
+   {
+    "file": "src/lib/preload-error-reload.ts",
+    "name": "JANELA_ANTI_LACO_MS",
+    "value": "60"
+   },
+   {
+    "file": "src/lib/preload-error-reload.ts",
+    "name": "TEXTO_VERSAO_NOVA",
+    "value": "'Uma versão nova do sistema foi publicada.'"
    },
    {
     "file": "src/lib/scrollMemory.ts",
@@ -127528,6 +127571,22 @@
     "name": "não resolve chaves herdadas do protótipo do objeto"
    },
    {
+    "file": "src/components/clientes/__tests__/cadastros.guarda.test.tsx",
+    "name": "%s — guarda de saída (N-028)"
+   },
+   {
+    "file": "src/components/clientes/__tests__/cadastros.guarda.test.tsx",
+    "name": "formulário intocado fecha direto, sem alarme falso"
+   },
+   {
+    "file": "src/components/clientes/__tests__/cadastros.guarda.test.tsx",
+    "name": "preenchido, Cancelar pede confirmação e "
+   },
+   {
+    "file": "src/components/clientes/__tests__/cadastros.guarda.test.tsx",
+    "name": "preenchido, "
+   },
+   {
     "file": "src/components/cobranca/__tests__/CustomerDeepScore.test.tsx",
     "name": "CustomerDeepScore"
    },
@@ -127922,6 +127981,34 @@
    {
     "file": "src/components/contabilidade/__tests__/ValidacoesPreSpedDialog.test.tsx",
     "name": "não renderiza nada quando arquivo é null"
+   },
+   {
+    "file": "src/components/contabilidade/__tests__/useSpedEcdRascunho.test.ts",
+    "name": "useSpedEcdRascunho (N-136)"
+   },
+   {
+    "file": "src/components/contabilidade/__tests__/useSpedEcdRascunho.test.ts",
+    "name": "a chave separa empresa e ano"
+   },
+   {
+    "file": "src/components/contabilidade/__tests__/useSpedEcdRascunho.test.ts",
+    "name": "restaura rascunho recente no passo 2 e expõe a data dele"
+   },
+   {
+    "file": "src/components/contabilidade/__tests__/useSpedEcdRascunho.test.ts",
+    "name": "descarta rascunho com mais de 7 dias"
+   },
+   {
+    "file": "src/components/contabilidade/__tests__/useSpedEcdRascunho.test.ts",
+    "name": "rascunho no passo 3 (arquivo já gerado) não retoma: começa do passo 1"
+   },
+   {
+    "file": "src/components/contabilidade/__tests__/useSpedEcdRascunho.test.ts",
+    "name": "persiste o passo 2 e não persiste o passo 3"
+   },
+   {
+    "file": "src/components/contabilidade/__tests__/useSpedEcdRascunho.test.ts",
+    "name": "trocar de empresa carrega o rascunho daquela empresa, sem zerar em silêncio"
    },
    {
     "file": "src/components/contabilidade/contabilizacao-automatica/buildDryRunPayload.test.ts",
@@ -129306,6 +129393,10 @@
    {
     "file": "src/components/navigation/__tests__/BackButton.test.tsx",
     "name": "applies custom className no wrapper de layout"
+   },
+   {
+    "file": "src/components/navigation/__tests__/BackButton.test.tsx",
+    "name": "header com rótulo usa o tamanho do Button, não a caixa só-ícone"
    },
    {
     "file": "src/components/navigation/__tests__/BackButton.test.tsx",
@@ -137952,6 +138043,34 @@
     "name": "escapa curingas digitados pelo usuário"
    },
    {
+    "file": "src/lib/__tests__/preload-error-reload.test.ts",
+    "name": "instalarRecargaPorPreloadError (E-081)"
+   },
+   {
+    "file": "src/lib/__tests__/preload-error-reload.test.ts",
+    "name": "sem trabalho não salvo: recarrega a aba e marca a hora"
+   },
+   {
+    "file": "src/lib/__tests__/preload-error-reload.test.ts",
+    "name": "com trabalho não salvo: NÃO recarrega, avisa e deixa a decisão com quem usa"
+   },
+   {
+    "file": "src/lib/__tests__/preload-error-reload.test.ts",
+    "name": "segunda falha dentro de 1 minuto não recarrega de novo (sem laço)"
+   },
+   {
+    "file": "src/lib/__tests__/preload-error-reload.test.ts",
+    "name": "passada a janela anti-laço, uma falha nova volta a recarregar"
+   },
+   {
+    "file": "src/lib/__tests__/preload-error-reload.test.ts",
+    "name": "sessionStorage indisponível (janela privada): ainda recarrega uma vez e não entra em laço"
+   },
+   {
+    "file": "src/lib/__tests__/preload-error-reload.test.ts",
+    "name": "desinstalado, deixa de reagir"
+   },
+   {
     "file": "src/lib/__tests__/privacy-redact.test.ts",
     "name": "redactPath"
    },
@@ -139098,6 +139217,34 @@
    {
     "file": "src/lib/__tests__/supabase-write.test.ts",
     "name": "reporta ao rastreador quando explicitamente pedido"
+   },
+   {
+    "file": "src/lib/__tests__/sw-nav.test.ts",
+    "name": "resolveSwNavTarget"
+   },
+   {
+    "file": "src/lib/__tests__/sw-nav.test.ts",
+    "name": "rota real: devolve path, query e hash"
+   },
+   {
+    "file": "src/lib/__tests__/sw-nav.test.ts",
+    "name": "rota com parâmetro também passa"
+   },
+   {
+    "file": "src/lib/__tests__/sw-nav.test.ts",
+    "name": "rota que não existe no app é recusada (N-187)"
+   },
+   {
+    "file": "src/lib/__tests__/sw-nav.test.ts",
+    "name": "a tela de login não é destino de notificação"
+   },
+   {
+    "file": "src/lib/__tests__/sw-nav.test.ts",
+    "name": "outra origem é recusada"
+   },
+   {
+    "file": "src/lib/__tests__/sw-nav.test.ts",
+    "name": "mensagem que não é de navegação é ignorada"
    },
    {
     "file": "src/lib/__tests__/telemetry.test.ts",
@@ -147282,6 +147429,22 @@
    {
     "file": "src/pages/__tests__/notas-fiscais-arquivos-reais.test.tsx",
     "name": "soma os itens faturados das notas autorizadas"
+   },
+   {
+    "file": "src/pages/__tests__/voltar-configuracoes.test.ts",
+    "name": "Voltar das telas de filtros (N-014/N-058)"
+   },
+   {
+    "file": "src/pages/__tests__/voltar-configuracoes.test.ts",
+    "name": "usa o BackButton do design system"
+   },
+   {
+    "file": "src/pages/__tests__/voltar-configuracoes.test.ts",
+    "name": "não tem Voltar artesanal com destino fixo"
+   },
+   {
+    "file": "src/pages/__tests__/voltar-configuracoes.test.ts",
+    "name": "o BackButton usado é o que passa pelo Voltar semântico"
    },
    {
     "file": "src/pages/__tests__/voltar-telas-de-borda.test.tsx",
@@ -189615,7 +189778,7 @@
  "code_files": {
   "eslint.config.js": {
    "path": "eslint.config.js",
-   "lines": 343,
+   "lines": 346,
    "exports": [
     "default tseslint"
    ],
@@ -195557,7 +195720,7 @@
   },
   "src/main.tsx": {
    "path": "src/main.tsx",
-   "lines": 64,
+   "lines": 69,
    "env": [
     "MODE"
    ],
@@ -199713,7 +199876,7 @@
   },
   "src/components/clientes/ClienteForm.tsx": {
    "path": "src/components/clientes/ClienteForm.tsx",
-   "lines": 291,
+   "lines": 327,
    "exports": [
     "function ClienteForm"
    ],
@@ -199749,6 +199912,9 @@
      ],
      "chain": []
     }
+   ],
+   "rule_comments": [
+    "* N-028: sair de um cadastro preenchido não pode ser silencioso. `isDirty`"
    ]
   },
   "src/components/clientes/ClienteFormFields.tsx": {
@@ -199779,6 +199945,18 @@
    ],
    "percents": [
     "transition={{ delay: idx * 0.02 }}"
+   ]
+  },
+  "src/components/clientes/__tests__/cadastros.guarda.test.tsx": {
+   "path": "src/components/clientes/__tests__/cadastros.guarda.test.tsx",
+   "lines": 106,
+   "is_test": true,
+   "doc": "N-028 — sair de um cadastro de cliente ou fornecedor preenchido pede confirmação, em vez de descartar em silêncio. Mesmo padrão de src/components/conciliacao/__tests__/ImportarExtratoDialog.guarda.test.tsx. Escape e clique no overlay não têm caso próprio: no jsdom, depois do `change` o foco fica no …",
+   "tests": [
+    "%s — guarda de saída (N-028)",
+    "formulário intocado fecha direto, sem alarme falso",
+    "preenchido, Cancelar pede confirmação e ",
+    "preenchido, "
    ]
   },
   "src/components/cobranca/AcordoParcelamentoDialog.helpers.ts": {
@@ -201870,7 +202048,7 @@
   },
   "src/components/conciliacao/__tests__/ImportarExtratoDialog.guarda.test.tsx": {
    "path": "src/components/conciliacao/__tests__/ImportarExtratoDialog.guarda.test.tsx",
-   "lines": 178,
+   "lines": 183,
    "is_test": true,
    "doc": "Importação de extrato: - N-124: preview marca trabalho não salvo; - N-129: Escape no preview pede confirmação antes de descartar; - N-134: \"Tentar novamente\" reprocessa o mesmo arquivo; \"Começar do zero\" volta ao upload; - N-131: transações já enviadas do mesmo arquivo vêm desmarcadas com aviso; o c …",
    "tests": [
@@ -202706,7 +202884,7 @@
   },
   "src/components/contabilidade/SpedEcdWizard.tsx": {
    "path": "src/components/contabilidade/SpedEcdWizard.tsx",
-   "lines": 405,
+   "lines": 408,
    "exports": [
     "function SpedEcdWizard"
    ],
@@ -202738,12 +202916,16 @@
   },
   "src/components/contabilidade/SpedEcdWizardBits.tsx": {
    "path": "src/components/contabilidade/SpedEcdWizardBits.tsx",
-   "lines": 134,
+   "lines": 155,
    "exports": [
     "function StepPills",
     "function MetaField",
     "function KpiChip",
-    "function KpiCard"
+    "function KpiCard",
+    "function RascunhoRetomadoAviso"
+   ],
+   "errors": [
+    ";\nimport { cn } from "
    ]
   },
   "src/components/contabilidade/SpedEcdWizardConfig.ts": {
@@ -202912,6 +203094,20 @@
     "const STEPS"
    ]
   },
+  "src/components/contabilidade/useSpedEcdRascunho.ts": {
+   "path": "src/components/contabilidade/useSpedEcdRascunho.ts",
+   "lines": 72,
+   "exports": [
+    "const ECD_DRAFT_KEY",
+    "function useSpedEcdRascunho"
+   ],
+   "rule_comments": [
+    "empresa e ano, mesmo prazo de 7 dias (N-126): rascunho de obrigação antiga"
+   ],
+   "hooks": [
+    "useSpedEcdRascunho"
+   ]
+  },
   "src/components/contabilidade/__tests__/ImportLancamentosCSVDialog.guarda.test.tsx": {
    "path": "src/components/contabilidade/__tests__/ImportLancamentosCSVDialog.guarda.test.tsx",
    "lines": 195,
@@ -202937,6 +203133,30 @@
     "habilita .txt e .zip quando validacoes.erros está vazio (mesmo com avisos)",
     "habilita downloads quando não há erros nem avisos",
     "não renderiza nada quando arquivo é null"
+   ]
+  },
+  "src/components/contabilidade/__tests__/useSpedEcdRascunho.test.ts": {
+   "path": "src/components/contabilidade/__tests__/useSpedEcdRascunho.test.ts",
+   "lines": 98,
+   "is_test": true,
+   "params": [
+    {
+     "name": "DIA",
+     "value": "24"
+    }
+   ],
+   "rule_comments": [
+    "rascunho por empresa e ano, com o mesmo prazo de 7 dias do ECF (N-126)."
+   ],
+   "doc": "N-136 — o wizard SPED ECD não perde mais o passo em silêncio: guarda rascunho por empresa e ano, com o mesmo prazo de 7 dias do ECF (N-126).",
+   "tests": [
+    "useSpedEcdRascunho (N-136)",
+    "a chave separa empresa e ano",
+    "restaura rascunho recente no passo 2 e expõe a data dele",
+    "descarta rascunho com mais de 7 dias",
+    "rascunho no passo 3 (arquivo já gerado) não retoma: começa do passo 1",
+    "persiste o passo 2 e não persiste o passo 3",
+    "trocar de empresa carrega o rascunho daquela empresa, sem zerar em silêncio"
    ]
   },
   "src/components/contabilidade/balancete/BalanceteTable.tsx": {
@@ -208040,7 +208260,7 @@
   },
   "src/components/fornecedores/FornecedorForm.tsx": {
    "path": "src/components/fornecedores/FornecedorForm.tsx",
-   "lines": 270,
+   "lines": 306,
    "exports": [
     "function FornecedorForm"
    ],
@@ -208076,6 +208296,9 @@
      ],
      "chain": []
     }
+   ],
+   "rule_comments": [
+    "* N-028: sair de um cadastro preenchido não pode ser silencioso. `isDirty`"
    ]
   },
   "src/components/fornecedores/FornecedoresFiltersPanel.tsx": {
@@ -208914,7 +209137,7 @@
   },
   "src/components/navigation/BackButton.tsx": {
    "path": "src/components/navigation/BackButton.tsx",
-   "lines": 122,
+   "lines": 139,
    "exports": [
     "type BackButtonPlacement",
     "const BackButton"
@@ -208924,6 +209147,9 @@
      "name": "BackButtonPlacement",
      "values": "header | breadcrumb | page"
     }
+   ],
+   "rule_comments": [
+    "do header de 56px. As classes `sm` (28px) ficavam abaixo do mínimo e são"
    ]
   },
   "src/components/navigation/ContextualBreadcrumbs.tsx": {
@@ -208987,7 +209213,7 @@
   },
   "src/components/navigation/__tests__/BackButton.test.tsx": {
    "path": "src/components/navigation/__tests__/BackButton.test.tsx",
-   "lines": 144,
+   "lines": 155,
    "is_test": true,
    "tests": [
     "BackButton",
@@ -209003,6 +209229,7 @@
     "com destino fixo anuncia esse destino e não o atalho do Voltar semântico",
     "has proper aria-label for accessibility",
     "applies custom className no wrapper de layout",
+    "header com rótulo usa o tamanho do Button, não a caixa só-ícone",
     "falls back to "
    ]
   },
@@ -223539,7 +223766,7 @@
   },
   "src/hooks/usePlanoContas.ts": {
    "path": "src/hooks/usePlanoContas.ts",
-   "lines": 103,
+   "lines": 108,
    "exports": [
     "interface PlanoContaRow",
     "function usePlanoContas",
@@ -224328,7 +224555,7 @@
   },
   "src/hooks/useReguaCobranca.ts": {
    "path": "src/hooks/useReguaCobranca.ts",
-   "lines": 270,
+   "lines": 272,
    "exports": [
     "function useReguaCobranca",
     "function useUpdateReguaCobranca",
@@ -226471,7 +226698,7 @@
   },
   "src/hooks/useViews.ts": {
    "path": "src/hooks/useViews.ts",
-   "lines": 135,
+   "lines": 142,
    "exports": [
     "function useSaldosContas",
     "function useDREMensal",
@@ -226871,7 +227098,7 @@
   },
   "src/hooks/__tests__/escopoEmpresa.failClosed.test.tsx": {
    "path": "src/hooks/__tests__/escopoEmpresa.failClosed.test.tsx",
-   "lines": 243,
+   "lines": 265,
    "is_test": true,
    "tests": [
     "E-051 — escopo de empresa fail-closed",
@@ -231051,6 +231278,30 @@
     }
    ]
   },
+  "src/lib/preload-error-reload.ts": {
+   "path": "src/lib/preload-error-reload.ts",
+   "lines": 99,
+   "exports": [
+    "function instalarRecargaPorPreloadError"
+   ],
+   "errors": [
+    "Não foi possível carregar esta parte do sistema."
+   ],
+   "params": [
+    {
+     "name": "CHAVE_ULTIMA_RECARGA",
+     "value": "'preload-error:ultima-recarga'"
+    },
+    {
+     "name": "JANELA_ANTI_LACO_MS",
+     "value": "60"
+    },
+    {
+     "name": "TEXTO_VERSAO_NOVA",
+     "value": "'Uma versão nova do sistema foi publicada.'"
+    }
+   ]
+  },
   "src/lib/query-keys.ts": {
    "path": "src/lib/query-keys.ts",
    "lines": 148,
@@ -231632,7 +231883,7 @@
   },
   "src/lib/sw-nav.ts": {
    "path": "src/lib/sw-nav.ts",
-   "lines": 20,
+   "lines": 31,
    "exports": [
     "function resolveSwNavTarget"
    ],
@@ -231647,8 +231898,7 @@
      "value": "nav",
      "kind": "compara"
     }
-   ],
-   "doc": "Mensagem `{ type: 'nav', url }` que o service worker (public/sw.js e public/sw-push.js) envia ao clicar numa notificação com a aba já aberta. Devolve o destino in-app (path + search + hash) ou `null` se a mensagem não for de navegação ou apontar para outra origem."
+   ]
   },
   "src/lib/telemetry.ts": {
    "path": "src/lib/telemetry.ts",
@@ -233457,6 +233707,30 @@
     "escapa curingas digitados pelo usuário"
    ]
   },
+  "src/lib/__tests__/preload-error-reload.test.ts": {
+   "path": "src/lib/__tests__/preload-error-reload.test.ts",
+   "lines": 107,
+   "is_test": true,
+   "errors": [
+    "sem storage"
+   ],
+   "params": [
+    {
+     "name": "CHAVE",
+     "value": "'preload-error:ultima-recarga'"
+    }
+   ],
+   "doc": "E-081 — tela branca depois de deploy: `vite:preloadError` recarrega a aba uma vez, nunca em cima de trabalho não salvo e nunca em laço.",
+   "tests": [
+    "instalarRecargaPorPreloadError (E-081)",
+    "sem trabalho não salvo: recarrega a aba e marca a hora",
+    "com trabalho não salvo: NÃO recarrega, avisa e deixa a decisão com quem usa",
+    "segunda falha dentro de 1 minuto não recarrega de novo (sem laço)",
+    "passada a janela anti-laço, uma falha nova volta a recarregar",
+    "sessionStorage indisponível (janela privada): ainda recarrega uma vez e não entra em laço",
+    "desinstalado, deixa de reagir"
+   ]
+  },
   "src/lib/__tests__/privacy-redact.test.ts": {
    "path": "src/lib/__tests__/privacy-redact.test.ts",
    "lines": 78,
@@ -233996,6 +234270,27 @@
     "absorve rejeição do builder (falha de rede), não só error no corpo",
     "não reporta ao rastreador por padrão — evita laço na telemetria",
     "reporta ao rastreador quando explicitamente pedido"
+   ]
+  },
+  "src/lib/__tests__/sw-nav.test.ts": {
+   "path": "src/lib/__tests__/sw-nav.test.ts",
+   "lines": 49,
+   "is_test": true,
+   "params": [
+    {
+     "name": "ORIGEM",
+     "value": "'https://promo-finance-v2.vercel.app'"
+    }
+   ],
+   "doc": "N-187 — o destino que vem numa notificação push é conferido contra as rotas reais antes de navegar. O payload é montado fora do app (servidor → service worker → aba), então mesma origem não basta.",
+   "tests": [
+    "resolveSwNavTarget",
+    "rota real: devolve path, query e hash",
+    "rota com parâmetro também passa",
+    "rota que não existe no app é recusada (N-187)",
+    "a tela de login não é destino de notificação",
+    "outra origem é recusada",
+    "mensagem que não é de navegação é ignorada"
    ]
   },
   "src/lib/__tests__/telemetry.test.ts": {
@@ -245074,7 +245369,7 @@
   },
   "src/pages/DashboardEmpresa.tsx": {
    "path": "src/pages/DashboardEmpresa.tsx",
-   "lines": 364,
+   "lines": 384,
    "exports": [
     "function DashboardEmpresa"
    ],
@@ -245762,7 +246057,7 @@
   },
   "src/pages/Orcamentos.tsx": {
    "path": "src/pages/Orcamentos.tsx",
-   "lines": 402,
+   "lines": 404,
    "exports": [
     "default Orcamentos"
    ]
@@ -246046,7 +246341,7 @@
   },
   "src/pages/Vendedores.tsx": {
    "path": "src/pages/Vendedores.tsx",
-   "lines": 290,
+   "lines": 295,
    "exports": [
     "function Vendedores"
    ]
@@ -246433,6 +246728,17 @@
     "soma os itens faturados das notas autorizadas"
    ]
   },
+  "src/pages/__tests__/voltar-configuracoes.test.ts": {
+   "path": "src/pages/__tests__/voltar-configuracoes.test.ts",
+   "lines": 50,
+   "is_test": true,
+   "tests": [
+    "Voltar das telas de filtros (N-014/N-058)",
+    "usa o BackButton do design system",
+    "não tem Voltar artesanal com destino fixo",
+    "o BackButton usado é o que passa pelo Voltar semântico"
+   ]
+  },
   "src/pages/__tests__/voltar-telas-de-borda.test.tsx": {
    "path": "src/pages/__tests__/voltar-telas-de-borda.test.tsx",
    "lines": 60,
@@ -246689,7 +246995,7 @@
   },
   "src/pages/admin/SharedFiltersAdmin.tsx": {
    "path": "src/pages/admin/SharedFiltersAdmin.tsx",
-   "lines": 263,
+   "lines": 259,
    "exports": [
     "function SharedFiltersAdmin"
    ]
@@ -247261,7 +247567,7 @@
   },
   "src/pages/configuracoes/FiltrosSalvos.tsx": {
    "path": "src/pages/configuracoes/FiltrosSalvos.tsx",
-   "lines": 202,
+   "lines": 197,
    "exports": [
     "function FiltrosSalvos"
    ],
@@ -247338,7 +247644,7 @@
   },
   "src/pages/configuracoes/MinhasPreferencias.tsx": {
    "path": "src/pages/configuracoes/MinhasPreferencias.tsx",
-   "lines": 290,
+   "lines": 279,
    "exports": [
     "function MinhasPreferencias"
    ],
@@ -270566,10 +270872,101 @@
   }
  },
  "git": {
-  "sha": "51d975bfb3aa8e5ba1750d90c59f42974ac987a7",
+  "sha": "230e0b44b2622e5e2015aa6765fe40a4865002a1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "230e0b4",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix: destino de notificação push é conferido contra as rotas reais (#687)",
+    "files": [
+     "src/lib/__tests__/sw-nav.test.ts",
+     "src/lib/sw-nav.ts"
+    ]
+   },
+   {
+    "sha": "8a86a46",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "feat: sair de cadastro de cliente ou fornecedor preenchido pede confirmação (#686)",
+    "files": [
+     "src/components/clientes/ClienteForm.tsx",
+     "src/components/clientes/__tests__/cadastros.guarda.test.tsx",
+     "src/components/fornecedores/FornecedorForm.tsx"
+    ]
+   },
+   {
+    "sha": "a540e92",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix: teste instável da guarda do extrato reprovava o Quality Gate de qualquer PR (#685)",
+    "files": [
+     "src/components/conciliacao/__tests__/ImportarExtratoDialog.guarda.test.tsx"
+    ]
+   },
+   {
+    "sha": "27b5f3a",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix: erro de consulta deixa de virar \"nenhum registro\" em mais 3 telas (#684)",
+    "files": [
+     "eslint.config.js",
+     "src/pages/DashboardEmpresa.tsx",
+     "src/pages/Orcamentos.tsx",
+     "src/pages/Vendedores.tsx"
+    ]
+   },
+   {
+    "sha": "ccd04a8",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix: chunk de build anterior recarrega a aba em vez de deixar tela branca (#683)",
+    "files": [
+     "src/lib/__tests__/preload-error-reload.test.ts",
+     "src/lib/preload-error-reload.ts",
+     "src/main.tsx"
+    ]
+   },
+   {
+    "sha": "e12c2bc",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix: Voltar das telas de filtros passa pelo BackButton e ganha 44px no mobile (#678)",
+    "files": [
+     "src/components/navigation/BackButton.tsx",
+     "src/components/navigation/__tests__/BackButton.test.tsx",
+     "src/pages/__tests__/voltar-configuracoes.test.ts",
+     "src/pages/admin/SharedFiltersAdmin.tsx",
+     "src/pages/configuracoes/FiltrosSalvos.tsx",
+     "src/pages/configuracoes/MinhasPreferencias.tsx"
+    ]
+   },
+   {
+    "sha": "a72a566",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "feat: wizard do SPED ECD guarda rascunho do passo, como o ECF já fazia (#682)",
+    "files": [
+     "src/components/contabilidade/SpedEcdWizard.tsx",
+     "src/components/contabilidade/SpedEcdWizardBits.tsx",
+     "src/components/contabilidade/__tests__/useSpedEcdRascunho.test.ts",
+     "src/components/contabilidade/useSpedEcdRascunho.ts"
+    ]
+   },
+   {
+    "sha": "e352cd1",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix: escopo de empresa fail-closed em 10 consultas que ainda saíam sem filtro (#679)",
+    "files": [
+     "src/hooks/__tests__/escopoEmpresa.failClosed.test.tsx",
+     "src/hooks/usePlanoContas.ts",
+     "src/hooks/useReguaCobranca.ts",
+     "src/hooks/useViews.ts"
+    ]
+   },
    {
     "sha": "51d975b",
     "date": "2026-12-02",
@@ -271515,112 +271912,6 @@
      "bun.lock",
      "package.json"
     ]
-   },
-   {
-    "sha": "7f150d6",
-    "date": "2026-12-01",
-    "author": "Claude",
-    "subject": "fix: 405 dos webhooks Bitrix24/WhatsApp sem Content-Type duplicado",
-    "files": [
-     "supabase/functions/bitrix24-webhook/index.ts",
-     "supabase/functions/whatsapp-webhook/index.ts"
-    ]
-   },
-   {
-    "sha": "7b247f2",
-    "date": "2026-12-01",
-    "author": "Claude",
-    "subject": "fix: integração P1 Edge — snapshot do grafo de arquitetura conta o import novo do E-159",
-    "files": [
-     "src/lib/arquitetura/grafo-observado.json"
-    ]
-   },
-   {
-    "sha": "753590a",
-    "date": "2026-12-01",
-    "author": "Claude",
-    "subject": "fix: integração P1 Edge — webhooks/versão (E-168..E-175) sobre contratos e envelope canônico",
-    "files": [
-     "supabase/functions/_shared/__snapshots__/contract_matrix_test.ts.snap",
-     "supabase/functions/_shared/contract_matrix_test.ts",
-     "supabase/functions/_shared/testing/contracts.registry.ts",
-     "supabase/functions/asaas-webhook/index.test.ts",
-     "supabase/functions/n8n-callback/index.ts"
-    ]
-   },
-   {
-    "sha": "26ddf88",
-    "date": "2026-12-01",
-    "author": "Claude",
-    "subject": "fix: E-168 documenta que o anti-replay só fecha com WEBHOOK_AUTH_LEGADO=off",
-    "files": [
-     "supabase/functions/_shared/webhook-auth.ts",
-     "supabase/functions/_shared/webhook-auth_test.ts"
-    ]
-   },
-   {
-    "sha": "f07fbd2",
-    "date": "2026-12-01",
-    "author": "Claude",
-    "subject": "chore: E-175 golden JSON Schema impede restringir contrato v1 por acidente",
-    "files": [
-     "deno.json",
-     "supabase/functions/_shared/__contracts__/json-schema/asaas-webhook.v1.json",
-     "supabase/functions/_shared/__contracts__/json-schema/asaas-webhook.v2.json",
-     "supabase/functions/_shared/__contracts__/json-schema/bitrix24-webhook.v1.json",
-     "supabase/functions/_shared/__contracts__/json-schema/bitrix24-webhook.v2.json",
-     "supabase/functions/_shared/__contracts__/json-schema/bling-webhook.v1.json",
-     "supabase/functions/_shared/__contracts__/json-schema/bling-webhook.v2.json",
-     "supabase/functions/_shared/__contracts__/json-schema/whatsapp-webhook.v1.json",
-     "supabase/functions/_shared/__contracts__/json-schema/whatsapp-webhook.v2.json",
-     "supabase/functions/_shared/contract-schemas_test.ts",
-     "supabase/functions/_shared/zod-json-schema.ts"
-    ]
-   },
-   {
-    "sha": "f63d658",
-    "date": "2026-12-01",
-    "author": "Claude",
-    "subject": "chore: E-174 testes de retrocompatibilidade v1 -> v2 dos webhooks",
-    "files": [
-     "deno.json",
-     "supabase/functions/_shared/compat-harness.ts",
-     "supabase/functions/asaas-webhook/__contracts__/v1/payment-received.json",
-     "supabase/functions/asaas-webhook/__contracts__/v1/transfer-done.json",
-     "supabase/functions/asaas-webhook/compat_test.ts",
-     "supabase/functions/bitrix24-webhook/__contracts__/v1/deal-add.json",
-     "supabase/functions/bitrix24-webhook/compat_test.ts",
-     "supabase/functions/bling-webhook/__contracts__/v1/contato-atualizado.json",
-     "supabase/functions/bling-webhook/compat_test.ts",
-     "supabase/functions/whatsapp-webhook/__contracts__/v1/status-delivered.json",
-     "supabase/functions/whatsapp-webhook/compat_test.ts"
-    ]
-   },
-   {
-    "sha": "ff6ee4e",
-    "date": "2026-12-01",
-    "author": "Claude",
-    "subject": "feat: E-170 bitrix24-webhook aceita application/x-www-form-urlencoded",
-    "files": [
-     "supabase/functions/bitrix24-webhook/index.test.ts",
-     "supabase/functions/bitrix24-webhook/index.ts"
-    ]
-   },
-   {
-    "sha": "2b02bc0",
-    "date": "2026-12-01",
-    "author": "Claude",
-    "subject": "fix: E-171 webhooks seguem auth -> rate limit -> parse -> validate",
-    "files": [
-     "supabase/functions/_shared/contract-coverage_test.ts",
-     "supabase/functions/_shared/webhook-pipeline.ts",
-     "supabase/functions/_shared/webhook-pipeline_test.ts",
-     "supabase/functions/asaas-webhook/index.ts",
-     "supabase/functions/bitrix24-webhook/index.ts",
-     "supabase/functions/n8n-callback/index.test.ts",
-     "supabase/functions/n8n-callback/index.ts",
-     "supabase/functions/whatsapp-webhook/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -271637,8 +271928,60 @@
     3
    ],
    [
-    "supabase/functions/bitrix24-webhook/index.ts",
-    3
+    "src/lib/sw-nav.ts",
+    2
+   ],
+   [
+    "src/components/clientes/ClienteForm.tsx",
+    2
+   ],
+   [
+    "src/components/fornecedores/FornecedorForm.tsx",
+    2
+   ],
+   [
+    "src/components/conciliacao/__tests__/ImportarExtratoDialog.guarda.test.tsx",
+    2
+   ],
+   [
+    "eslint.config.js",
+    2
+   ],
+   [
+    "src/pages/Orcamentos.tsx",
+    2
+   ],
+   [
+    "src/pages/Vendedores.tsx",
+    2
+   ],
+   [
+    "src/main.tsx",
+    2
+   ],
+   [
+    "src/components/navigation/BackButton.tsx",
+    2
+   ],
+   [
+    "src/components/navigation/__tests__/BackButton.test.tsx",
+    2
+   ],
+   [
+    "src/pages/admin/SharedFiltersAdmin.tsx",
+    2
+   ],
+   [
+    "src/components/contabilidade/SpedEcdWizard.tsx",
+    2
+   ],
+   [
+    "src/components/contabilidade/SpedEcdWizardBits.tsx",
+    2
+   ],
+   [
+    "src/hooks/usePlanoContas.ts",
+    2
    ],
    [
     "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
@@ -271649,59 +271992,7 @@
     2
    ],
    [
-    "supabase/functions/_shared/webhook-pipeline.ts",
-    2
-   ],
-   [
-    "supabase/functions/whatsapp-webhook/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/n8n-callback/index.ts",
-    2
-   ],
-   [
-    "deno.json",
-    2
-   ],
-   [
-    "src/components/contas-pagar/RegistrarPagamentoDialog.helpers.ts",
-    1
-   ],
-   [
-    "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.alcada.test.tsx",
-    1
-   ],
-   [
-    "docs/FUNCIONALIDADES_SEM_UI.md",
-    1
-   ],
-   [
-    "CONTRIBUTING.md",
-    1
-   ],
-   [
-    "bunfig.toml",
-    1
-   ],
-   [
-    "docs/auditoria/E-021_DATAS_DESLOCADAS_DIAGNOSTICO_2026-12-01.md",
-    1
-   ],
-   [
-    "e2e/error-states.e2e.ts",
-    1
-   ],
-   [
-    "e2e/navegacao-voltar.e2e.ts",
-    1
-   ],
-   [
-    "eslint-rules/icon-button-needs-label.js",
-    1
-   ],
-   [
-    "eslint-rules/no-date-only-constructor.js",
+    "src/lib/__tests__/sw-nav.test.ts",
     1
    ]
   ]

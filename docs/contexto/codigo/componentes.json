@@ -2946,11 +2946,12 @@
     "ClienteForm"
    ],
    "export_default": null,
-   "linhas": 290,
+   "linhas": 326,
    "dominio": "components/clientes",
    "hooks_locais": [
     "useAuth",
-    "useConfetti"
+    "useConfetti",
+    "useUnsavedChangesGuard"
    ],
    "tabelas": [
     "clientes"
@@ -5107,12 +5108,13 @@
     "SpedEcdWizard"
    ],
    "export_default": null,
-   "linhas": 404,
+   "linhas": 407,
    "dominio": "components/contabilidade",
    "hooks_locais": [
     "useAuditoriaCFC",
     "useGerarSpedContabil",
     "usePreValidacaoSped",
+    "useSpedEcdRascunho",
     "useSpedEcdValidacao",
     "useStepBackHandler",
     "useUnsavedChangesGuard"
@@ -5128,11 +5130,12 @@
     "KpiCard",
     "KpiChip",
     "MetaField",
+    "RascunhoRetomadoAviso",
     "Step",
     "StepPills"
    ],
    "export_default": null,
-   "linhas": 133,
+   "linhas": 154,
    "dominio": "components/contabilidade",
    "hooks_locais": [],
    "tabelas": [],
@@ -7422,11 +7425,12 @@
     "FornecedorForm"
    ],
    "export_default": null,
-   "linhas": 269,
+   "linhas": 305,
    "dominio": "components/fornecedores",
    "hooks_locais": [
     "useAuth",
-    "useConfetti"
+    "useConfetti",
+    "useUnsavedChangesGuard"
    ],
    "tabelas": [
     "fornecedores"
@@ -8048,14 +8052,14 @@
     "BackButtonPlacement"
    ],
    "export_default": null,
-   "linhas": 121,
+   "linhas": 138,
    "dominio": "components/navigation",
    "hooks_locais": [
     "useSmartBack"
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 9,
+   "usado_por": 12,
    "orfao": false
   },
   {
@@ -11159,7 +11163,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 80,
+   "usado_por": 81,
    "orfao": false
   },
   {
@@ -11382,7 +11386,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 22,
+   "usado_por": 24,
    "orfao": false
   },
   {
@@ -11871,7 +11875,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 9,
+   "usado_por": 12,
    "orfao": false
   },
   {
@@ -12816,7 +12820,7 @@
     "SharedFiltersAdmin"
    ],
    "export_default": "SharedFiltersAdmin",
-   "linhas": 262,
+   "linhas": 258,
    "dominio": "pages/admin",
    "hooks_locais": [
     "useAuth",
@@ -13816,7 +13820,7 @@
     "FiltrosSalvos"
    ],
    "export_default": "FiltrosSalvos",
-   "linhas": 201,
+   "linhas": 196,
    "dominio": "pages/configuracoes",
    "hooks_locais": [
     "useAuth",
@@ -13867,7 +13871,7 @@
     "MinhasPreferencias"
    ],
    "export_default": "MinhasPreferencias",
-   "linhas": 289,
+   "linhas": 278,
    "dominio": "pages/configuracoes",
    "hooks_locais": [
     "useAuth"
@@ -14119,7 +14123,7 @@
     "DashboardEmpresa"
    ],
    "export_default": "DashboardEmpresa",
-   "linhas": 363,
+   "linhas": 383,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -14528,7 +14532,7 @@
     "Orcamentos"
    ],
    "export_default": "Orcamentos",
-   "linhas": 401,
+   "linhas": 403,
    "dominio": "pages",
    "hooks_locais": [
     "useBudgetsWithSpent",
@@ -15905,7 +15909,7 @@
     "Vendedores"
    ],
    "export_default": "Vendedores",
-   "linhas": 289,
+   "linhas": 294,
    "dominio": "pages",
    "hooks_locais": [
     "useCreateVendedor",

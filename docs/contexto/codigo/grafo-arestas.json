@@ -1654,8 +1654,10 @@
   ],
   "src/components/clientes/ClienteForm.tsx": [
    "src/components/clientes/ClienteFormFields.tsx",
+   "src/components/navigation/unsaved-guard-context.ts",
    "src/components/ui/action-button.tsx",
    "src/components/ui/button.tsx",
+   "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/form.tsx",
    "src/hooks/use-toast.ts",
@@ -2658,6 +2660,7 @@
    "src/components/contabilidade/SpedChecklistRow.tsx",
    "src/components/contabilidade/SpedEcdWizardBits.tsx",
    "src/components/contabilidade/SpedEcdWizardStep3.tsx",
+   "src/components/contabilidade/useSpedEcdRascunho.ts",
    "src/components/navigation/unsaved-guard-context.ts",
    "src/components/ui/alert.tsx",
    "src/components/ui/badge.tsx",
@@ -2675,6 +2678,7 @@
   "src/components/contabilidade/SpedEcdWizardBits.tsx": [
    "src/components/contabilidade/SpedEcdWizardConfig.ts",
    "src/components/reforma-tributaria/AnimatedCounter.tsx",
+   "src/components/ui/alert.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/contabilidade/SpedEcdWizardStep3.tsx": [
@@ -3173,6 +3177,10 @@
    "src/components/contabilidade/sped-ecf-wizard/types.ts",
    "src/components/reforma-tributaria/AnimatedCounter.tsx",
    "src/lib/utils.ts"
+  ],
+  "src/components/contabilidade/useSpedEcdRascunho.ts": [
+   "src/components/contabilidade/SpedEcdWizardConfig.ts",
+   "src/lib/import-checkpoint.ts"
   ],
   "src/components/contabilidade/validacoes-pre-sped/CategoryList.tsx": [
    "src/components/ui/badge.tsx",
@@ -4307,8 +4315,10 @@
    "src/components/fornecedores/form/FornecedorContatoEndereco.tsx",
    "src/components/fornecedores/form/FornecedorDadosBasicos.tsx",
    "src/components/fornecedores/form/FornecedorObservacoes.tsx",
+   "src/components/navigation/unsaved-guard-context.ts",
    "src/components/ui/action-button.tsx",
    "src/components/ui/button.tsx",
+   "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/form.tsx",
    "src/hooks/use-toast.ts",
@@ -8119,6 +8129,10 @@
   "src/lib/pdf-generator/utils.ts": [
    "src/lib/open-external.ts"
   ],
+  "src/lib/preload-error-reload.ts": [
+   "src/lib/logger.ts",
+   "src/lib/unsaved-guard.ts"
+  ],
   "src/lib/reforma-tributaria-calculator.ts": [
    "src/lib/reforma-tributaria/calcular-tributos.ts",
    "src/lib/reforma-tributaria/creditos.ts",
@@ -8253,6 +8267,9 @@
   "src/lib/supabase-write.ts": [
    "src/lib/error-tracking.ts",
    "src/lib/logger.ts"
+  ],
+  "src/lib/sw-nav.ts": [
+   "src/lib/navigation.ts"
   ],
   "src/lib/telemetry.ts": [
    "src/config/env.ts",
@@ -8808,6 +8825,7 @@
    "src/lib/console-guard.ts",
    "src/lib/error-tracking.ts",
    "src/lib/logger.ts",
+   "src/lib/preload-error-reload.ts",
    "src/lib/telemetry.ts",
    "src/styles/high-contrast.css"
   ],
@@ -9514,6 +9532,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/query-boundary.tsx",
    "src/components/ui/select.tsx",
    "src/hooks/useAuth.tsx",
    "src/hooks/useFinancialData.ts",
@@ -9775,6 +9794,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/progress.tsx",
+   "src/components/ui/query-boundary.tsx",
    "src/contexts/useEmpresaScope.ts",
    "src/hooks/useBudget.ts",
    "src/hooks/useCategorias.ts",
@@ -9913,6 +9933,7 @@
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
+   "src/components/ui/query-boundary.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/tabs.tsx",
    "src/components/vendedores/VendedorDashboard.tsx",
@@ -10112,6 +10133,7 @@
    "src/pages/admin/ScimAudit.types.ts"
   ],
   "src/pages/admin/SharedFiltersAdmin.tsx": [
+   "src/components/navigation/BackButton.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/input.tsx",
@@ -10266,6 +10288,7 @@
    "src/components/layout/PageHeader.tsx"
   ],
   "src/pages/configuracoes/FiltrosSalvos.tsx": [
+   "src/components/navigation/BackButton.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/input.tsx",
@@ -10298,6 +10321,7 @@
    "src/pages/configuracoes/savedFiltersCatalog.ts"
   ],
   "src/pages/configuracoes/MinhasPreferencias.tsx": [
+   "src/components/navigation/BackButton.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/input.tsx",

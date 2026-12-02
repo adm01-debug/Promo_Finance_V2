@@ -1366,8 +1366,8 @@
   {
    "modulo": "components/clientes",
    "arquivos": 6,
-   "testes": 0,
-   "linhas": 1769,
+   "testes": 1,
+   "linhas": 1805,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1398,7 +1398,9 @@
     "useRevokePortalToken",
     "useScoringClientes",
     "useSoundFeedback",
+    "useStepBackHandler",
     "useToast",
+    "useUnsavedChangesGuard",
     "useUpdateContaPagar",
     "useUserEmpresas"
    ],
@@ -1460,6 +1462,7 @@
     "pages/clientes"
    ],
    "depende_de_modulos": [
+    "components/navigation",
     "components/ui",
     "hooks",
     "integrations/supabase",
@@ -2213,9 +2216,9 @@
   },
   {
    "modulo": "components/contabilidade",
-   "arquivos": 106,
-   "testes": 8,
-   "linhas": 18015,
+   "arquivos": 107,
+   "testes": 9,
+   "linhas": 18110,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2260,6 +2263,7 @@
     "useSoundFeedback",
     "useSpedContabilHistorico",
     "useSpedContabilState",
+    "useSpedEcdRascunho",
     "useSpedEcdValidacao",
     "useSpedEcfHistorico",
     "useSpedEcfValidacao",
@@ -2278,7 +2282,8 @@
     "useContabilizacaoQueries",
     "useRazaoDiarioData",
     "useSpedContabilState",
-    "useSpedEcfWizardState"
+    "useSpedEcfWizardState",
+    "useSpedEcdRascunho"
    ],
    "edges": [
     "contabilizar-evento",
@@ -4026,7 +4031,7 @@
    "modulo": "components/fornecedores",
    "arquivos": 7,
    "testes": 1,
-   "linhas": 912,
+   "linhas": 948,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4051,7 +4056,9 @@
     "useFornecedores",
     "useFornecedoresPaginated",
     "useSoundFeedback",
+    "useStepBackHandler",
     "useToast",
+    "useUnsavedChangesGuard",
     "useUpdateContaPagar",
     "useUserEmpresas"
    ],
@@ -4109,6 +4116,7 @@
     "pages"
    ],
    "depende_de_modulos": [
+    "components/navigation",
     "components/shared",
     "components/ui",
     "hooks",
@@ -4476,7 +4484,7 @@
    "modulo": "components/navigation",
    "arquivos": 6,
    "testes": 7,
-   "linhas": 1184,
+   "linhas": 1201,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4531,16 +4539,19 @@
    "importado_por_outros_modulos": [
     "components/admin",
     "components/auth",
+    "components/clientes",
     "components/command-palette",
     "components/conciliacao",
     "components/contabilidade",
     "components/contas-pagar",
     "components/contas-receber",
+    "components/fornecedores",
     "components/layout",
     "components/quick-create",
     "pages",
     "pages/admin",
-    "pages/auth"
+    "pages/auth",
+    "pages/configuracoes"
    ],
    "depende_de_modulos": [
     "components/ui",
@@ -7035,7 +7046,7 @@
    "modulo": "hooks",
    "arquivos": 240,
    "testes": 11,
-   "linhas": 38287,
+   "linhas": 38301,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -9225,9 +9236,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 83,
+   "arquivos": 84,
    "testes": 2,
-   "linhas": 10753,
+   "linhas": 10862,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -9430,7 +9441,7 @@
   {
    "modulo": "lib/__tests__",
    "arquivos": 0,
-   "testes": 91,
+   "testes": 93,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -10260,7 +10271,7 @@
    "modulo": "pages",
    "arquivos": 109,
    "testes": 1,
-   "linhas": 20748,
+   "linhas": 20775,
    "itens_menu": [
     "Action Matrix Audit",
     "Alertas",
@@ -10655,6 +10666,7 @@
     "useSoundFeedback",
     "useSpedContabilHistorico",
     "useSpedContabilState",
+    "useSpedEcdRascunho",
     "useSpedEcdValidacao",
     "useSpedEcfHistorico",
     "useSpedEcfValidacao",
@@ -11158,7 +11170,7 @@
   {
    "modulo": "pages/__tests__",
    "arquivos": 0,
-   "testes": 11,
+   "testes": 12,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -11187,7 +11199,7 @@
    "modulo": "pages/admin",
    "arquivos": 24,
    "testes": 2,
-   "linhas": 4426,
+   "linhas": 4422,
    "itens_menu": [],
    "telas": [
     "/admin/api",
@@ -11890,7 +11902,7 @@
    "modulo": "pages/configuracoes",
    "arquivos": 14,
    "testes": 0,
-   "linhas": 2595,
+   "linhas": 2579,
    "itens_menu": [],
    "telas": [
     "/configuracoes/filtros-salvos",
@@ -11904,6 +11916,7 @@
     "useAuth",
     "useFiltrosSalvosDiagnostics",
     "useSavedFilterSubscriptions",
+    "useSmartBack",
     "useToast",
     "useWebPushSubscription"
    ],
@@ -11939,7 +11952,8 @@
    ],
    "flags": [],
    "papeis": [
-    "button"
+    "button",
+    "dialog"
    ],
    "diretos": {
     "edges": [],
@@ -11954,6 +11968,7 @@
     "routes"
    ],
    "depende_de_modulos": [
+    "components/navigation",
     "components/ui",
     "hooks",
     "integrations/supabase",
@@ -12959,6 +12974,7 @@
     "useSoundFeedback",
     "useSpedContabilHistorico",
     "useSpedContabilState",
+    "useSpedEcdRascunho",
     "useSpedEcdValidacao",
     "useSpedEcfHistorico",
     "useSpedEcfValidacao",

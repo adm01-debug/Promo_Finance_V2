@@ -12,16 +12,16 @@
   ],
   "hooks": [
    "src/hooks (250)",
-   "src/components (27)",
+   "src/components (28)",
    "src/pages (5)"
   ],
   "servicos_logica": [
-   "src/lib (294)",
+   "src/lib (295)",
    "scripts/graphify (7)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (461)",
+   "co-localizado (__tests__) (466)",
    "outro (132)",
    "co-localizado (*.test) (78)"
   ],
@@ -41,7 +41,7 @@
  "nomenclatura": {
   "componentes": "PascalCase (91%)",
   "hooks": "use + PascalCase",
-  "servicos": "camelCase (48%)",
+  "servicos": "kebab-case (48%)",
   "edge_functions": "kebab-case (99%)",
   "tabelas": "snake_case (79%)"
  },
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix: alçada não lida bloqueia o pagamento em vez de liberar (#680)",
-   "docs: dois achados novos vistos ao escrever os testes do lote P1 (#677)",
-   "docs: useBudget não é mais hook órfão — corrige a auditoria de abril (#676)",
-   "docs: etapas 003, 004, 005, 028 e 029 concluídas, com hash na main (#673)",
-   "chore: declara o bun como gerenciador único de pacotes (etapa 031) (#672)"
+   "fix: destino de notificação push é conferido contra as rotas reais (#687)",
+   "feat: sair de cadastro de cliente ou fornecedor preenchido pede confirmação (#686)",
+   "fix: teste instável da guarda do extrato reprovava o Quality Gate de qualquer PR (#685)",
+   "fix: erro de consulta deixa de virar \"nenhum registro\" em mais 3 telas (#684)",
+   "fix: chunk de build anterior recarrega a aba em vez de deixar tela branca (#683)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

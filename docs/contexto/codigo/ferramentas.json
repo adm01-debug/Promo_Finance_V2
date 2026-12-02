@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2687)",
+   "TypeScript (2694)",
    "SQL (1188)",
    "Markdown (236)",
    "JSON (96)",
@@ -1579,6 +1579,10 @@
     "arquivos": 6
    },
    {
+    "host": "exemplo.com",
+    "arquivos": 6
+   },
+   {
     "host": "x.supabase.co",
     "arquivos": 6
    },
@@ -1588,10 +1592,6 @@
    },
    {
     "host": "bwwbeyolnnzppeuhgkcd.supabase.co",
-    "arquivos": 5
-   },
-   {
-    "host": "exemplo.com",
     "arquivos": 5
    },
    {
@@ -1952,6 +1952,10 @@
    },
    {
     "host": "project-promofinance-harmony.lovable.app",
+    "arquivos": 1
+   },
+   {
+    "host": "promo-finance-v2.vercel.app",
     "arquivos": 1
    },
    {
