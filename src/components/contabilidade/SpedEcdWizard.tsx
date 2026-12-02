@@ -41,7 +41,8 @@ import { SpedChecklistRow } from './SpedChecklistRow';
 import { PreValidacaoSpedPanel } from './PreValidacaoSpedPanel';
 import { AuditoriaCFCPanel } from './AuditoriaCFCPanel';
 import { cn } from '@/lib/utils';
-import { StepPills, MetaField, KpiChip, type Step } from './SpedEcdWizardBits';
+import { StepPills, MetaField, KpiChip, RascunhoRetomadoAviso } from './SpedEcdWizardBits';
+import { useSpedEcdRascunho } from './useSpedEcdRascunho';
 import {
   useStepBackHandler,
   useUnsavedChangesGuard,
@@ -56,7 +57,7 @@ interface Props {
 }
 
 export function SpedEcdWizard({ open, onOpenChange, empresaId, anoCalendario }: Props) {
-  const [step, setStep] = useState<Step>(1);
+  const { step, setStep, rascunhoTs } = useSpedEcdRascunho({ open, empresaId, anoCalendario });
   const [resultado, setResultado] = useState<SpedGeracaoResult | null>(null);
   const [validacoesOpen, setValidacoesOpen] = useState(false);
   const validar = useSpedEcdValidacao();
@@ -76,8 +77,9 @@ export function SpedEcdWizard({ open, onOpenChange, empresaId, anoCalendario }: 
   });
 
   useEffect(() => {
+    // O passo vem de `useSpedEcdRascunho` (restaura rascunho): aqui só o
+    // resultado e a revalidação.
     if (open && empresaId && anoCalendario) {
-      setStep(1);
       setResultado(null);
       validar.mutate({ empresaId, anoCalendario });
     }
@@ -198,6 +200,7 @@ export function SpedEcdWizard({ open, onOpenChange, empresaId, anoCalendario }: 
               transition={{ duration: 0.25 }}
               className="space-y-4"
             >
+              <RascunhoRetomadoAviso ts={rascunhoTs} />
               <div className="grid grid-cols-3 gap-3">
                 <KpiChip
                   label="Erros"
