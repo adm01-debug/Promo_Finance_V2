@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "fdd094dd4edb3cded65c0174a390f2791bd3bfc9",
+  "commit": "b1f0b6ed8eb0ac9d8b4d00122f1cb0f91df2fd28",
   "branch": "main",
-  "data_commit": "2026-12-02T08:30:47-03:00",
+  "data_commit": "2026-12-02T08:43:53-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "b1f0b6e",
+    "data": "2026-12-02",
+    "assunto": "fix: clientes sem empresa deixam de ser possíveis e as owner_* saem (etapa 005) (#667)"
+   },
+   {
+    "sha": "1d8784f",
+    "data": "2026-12-02",
+    "assunto": "chore: bun.lock volta a apontar para o registry público do npm (etapa 028) (#668)"
+   },
    {
     "sha": "fdd094d",
     "data": "2026-12-02",
@@ -121,19 +131,9 @@
     "sha": "dfb376d",
     "data": "2026-12-01",
     "assunto": "fix: E-169 schemas de webhook toleram chaves extras e as registram"
-   },
-   {
-    "sha": "9627dc0",
-    "data": "2026-12-01",
-    "assunto": "feat: E-173 defineContract com N versões, upgrade, Deprecation/Sunset e 410"
-   },
-   {
-    "sha": "016f809",
-    "data": "2026-12-01",
-    "assunto": "feat: E-172 x-contract-version liberado no CORS e no cliente"
    }
   ],
-  "arquivos_mudados_7d": 754,
+  "arquivos_mudados_7d": 755,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 118
+    "mudancas": 117
    },
    {
     "pasta": "src/components/reforma-tributaria",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 19
+    "mudancas": 18
    },
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
@@ -222,6 +222,10 @@
     "mudancas": 10
    },
    {
+    "arquivo": "docs/qa/05-PROGRESSO.md",
+    "mudancas": 9
+   },
+   {
     "arquivo": "docs/receitafederal/PLANO_100_ETAPAS_RT_RFB.md",
     "mudancas": 9
    },
@@ -236,10 +240,6 @@
    {
     "arquivo": "supabase/functions/n8n-callback/index.ts",
     "mudancas": 9
-   },
-   {
-    "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 8
    },
    {
     "arquivo": "supabase/config.toml",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 219
+    "commits": 221
    },
    {
     "autor": "Claude",
@@ -309,12 +309,12 @@
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 13
+    "commits": 11
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 4296,
+  "arquivos_total": 4297,
   "arquivos_codigo": 2670,
   "linhas_codigo": 478038,
   "rotas": 131,
@@ -326,7 +326,7 @@
   "hooks": 281,
   "edge_functions": 114,
   "tabelas": 321,
-  "migrations": 1112,
+  "migrations": 1113,
   "cron_jobs": 30,
   "testes": 603,
   "workflows": 20,

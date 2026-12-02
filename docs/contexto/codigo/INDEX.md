@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `fdd094dd4edb3cded65c0174a390f2791bd3bfc9` (2026-12-02T08:30:47-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b1f0b6ed8eb0ac9d8b4d00122f1cb0f91df2fd28` (2026-12-02T08:43:53-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2549), SQL (1186), Markdown (235), JSON (96), JavaScript (77), Python (46), Shell (29), YAML (26)
+- linguagens: TypeScript (2549), SQL (1187), Markdown (235), JSON (96), JavaScript (77), Python (46), Shell (29), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4296 |
+| arquivos_total | 4297 |
 | arquivos_codigo | 2670 |
 | linhas_codigo | 478038 |
 | rotas | 131 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 281 |
 | edge_functions | 114 |
 | tabelas | 321 |
-| migrations | 1112 |
+| migrations | 1113 |
 | cron_jobs | 30 |
 | testes | 603 |
 | workflows | 20 |
@@ -478,16 +478,16 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - bun.lock (19)
-- package.json (19)
+- package.json (18)
 - scripts/integrity/baseline/schema-counts.json (18)
 - scripts/integrity/baseline/expected-policies.json (14)
 - src/integrations/supabase/types.ts (10)
 - supabase/functions/_shared/contract-coverage_test.ts (10)
+- docs/qa/05-PROGRESSO.md (9)
 - docs/receitafederal/PLANO_100_ETAPAS_RT_RFB.md (9)
 - docs/receitafederal/PLANO_CONFORMIDADE_RT_RECEITAFEDERAL_100_ETAPAS.md (9)
 - supabase/functions/asaas-webhook/index.ts (9)
 - supabase/functions/n8n-callback/index.ts (9)
-- docs/qa/05-PROGRESSO.md (8)
 - supabase/config.toml (8)
 - src/App.tsx (7)
 - src/hooks/useImportacaoXMLNFe.ts (7)
@@ -652,6 +652,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-02 `b1f0b6e` fix: clientes sem empresa deixam de ser possíveis e as owner_* saem (etapa 005) (#667)
+- 2026-12-02 `1d8784f` chore: bun.lock volta a apontar para o registry público do npm (etapa 028) (#668)
 - 2026-12-02 `fdd094d` fix: ws 8.23.1 e advisory do minimatch documentado — desbloqueia o CI (#669)
 - 2026-12-01 `79c7ef2` fix: leitura e escrita de clientes exigem empresa acessível (etapa 004) (#659)
 - 2026-12-01 `00f1d69` fix: cliente não pode mais ser criado sem empresa (etapa 003) (#660)
@@ -665,8 +667,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-01 `def3456` fix: env.manifest reconhece deps.env() e registra as 2 vars novas dos webhooks
 - 2026-12-01 `9c11464` chore: formata webhook-pipeline.ts com o Prettier do lock (3.8.0)
 - 2026-12-01 `f4ab2f8` fix(deps): react-router 7.18.7 e cross-spawn 7.1.2 contra alertas de segurança novos
-- 2026-12-01 `7f150d6` fix: 405 dos webhooks Bitrix24/WhatsApp sem Content-Type duplicado
-- 2026-12-01 `7b247f2` fix: integração P1 Edge — snapshot do grafo de arquitetura conta o import novo do E-159
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

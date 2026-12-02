@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "fdd094dd4edb3cded65c0174a390f2791bd3bfc9",
+  "sha": "b1f0b6ed8eb0ac9d8b4d00122f1cb0f91df2fd28",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-02 11:31 UTC",
-  "files_total": 4335,
-  "code_files": 3857,
-  "code_lines": 553701
+  "generated_at": "2026-12-02 11:44 UTC",
+  "files_total": 4336,
+  "code_files": 3858,
+  "code_lines": 553756
  },
  "version": "1.3.2",
- "facts_hash": "81c3d8feb3e67986",
+ "facts_hash": "c8fb579f24f1a95f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -341,7 +341,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 1396,
-   ".sql": 1186,
+   ".sql": 1187,
    ".tsx": 1153,
    ".mjs": 68,
    ".py": 46,
@@ -576,7 +576,7 @@
      },
      {
       "name": "empresa_id",
-      "type": "uuid",
+      "type": "uuid not null",
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20260518165826_e969533a-d7d8-43b0-b080-14e45222dca9.sql"
@@ -33374,36 +33374,6 @@
     "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
    },
    {
-    "name": "clientes_owner_delete",
-    "table": "clientes",
-    "cmd": "DELETE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "((SELECT auth.uid()) = user_id)",
-    "check": "",
-    "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
-   },
-   {
-    "name": "clientes_owner_select",
-    "table": "clientes",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "((SELECT auth.uid()) = user_id)",
-    "check": "",
-    "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
-   },
-   {
-    "name": "clientes_owner_update",
-    "table": "clientes",
-    "cmd": "UPDATE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "(( SELECT (SELECT auth.uid()) AS uid) = user_id)",
-    "check": "((( SELECT (SELECT auth.uid()) AS uid) = user_id) AND ((empresa_id IS NULL) OR empresa_membro_ativo(empresa_id)))",
-    "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
-   },
-   {
     "name": "cnaes_write_admin",
     "table": "cnaes",
     "cmd": "ALL",
@@ -52269,6 +52239,7 @@
    "supabase/migrations/20261201144000_performance_alerts_trilha_de_entrega.sql",
    "supabase/migrations/20261201150000_clientes_insert_exige_empresa.sql",
    "supabase/migrations/20261201151000_clientes_tenant_predicado_unico.sql",
+   "supabase/migrations/20261201152000_clientes_aposenta_owner_e_trava_empresa.sql",
    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
    "supabase/tests/sql/catalogos_tributarios.test.sql",
    "supabase/tests/sql/infra.test.sql",
@@ -73269,8 +73240,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1112,
-   "lines": 86088,
+   "files": 1113,
+   "lines": 86143,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -90174,6 +90145,11 @@
     "table": "clientes",
     "column": "ativo",
     "rule": "default true"
+   },
+   {
+    "table": "clientes",
+    "column": "empresa_id",
+    "rule": "obrigatório"
    },
    {
     "table": "clientes",
@@ -149011,36 +148987,6 @@
     "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
    },
    {
-    "name": "clientes_owner_delete",
-    "table": "clientes",
-    "cmd": "DELETE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "((SELECT auth.uid()) = user_id)",
-    "check": "",
-    "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
-   },
-   {
-    "name": "clientes_owner_select",
-    "table": "clientes",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "((SELECT auth.uid()) = user_id)",
-    "check": "",
-    "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
-   },
-   {
-    "name": "clientes_owner_update",
-    "table": "clientes",
-    "cmd": "UPDATE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "(( SELECT (SELECT auth.uid()) AS uid) = user_id)",
-    "check": "((( SELECT (SELECT auth.uid()) AS uid) = user_id) AND ((empresa_id IS NULL) OR empresa_membro_ativo(empresa_id)))",
-    "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
-   },
-   {
     "name": "cnaes_write_admin",
     "table": "cnaes",
     "cmd": "ALL",
@@ -167099,7 +167045,6 @@
     "SELECT": [
      "public: auth.uid() = user_id",
      "authenticated: ((empresa_id IS NOT NULL) AND (empresa_id IN ( SELECT user_empresas.empresa_id FROM user_empresas WHERE ((user_empresas.user_ …",
-     "authenticated: ((SELECT auth.uid()) = user_id)",
      "authenticated: public.has_any_role(auth.uid(), ARRAY['admin', 'financeiro', 'operacional']::app_role[]) AND empresa_membro_ativo(empresa_id)",
      "authenticated: public.empresa_acessivel(empresa_id)"
     ],
@@ -167112,13 +167057,11 @@
     "UPDATE": [
      "public: auth.uid() = user_id",
      "authenticated: public.empresa_membro_ativo(empresa_id)",
-     "authenticated: (( SELECT (SELECT auth.uid()) AS uid) = user_id)",
      "authenticated: public.has_any_role(auth.uid(), ARRAY['admin', 'financeiro', 'operacional']::app_role[]) AND empresa_membro_ativo(empresa_id)",
      "authenticated: public.empresa_acessivel(empresa_id)"
     ],
     "DELETE": [
      "public: auth.uid() = user_id",
-     "authenticated: ((SELECT auth.uid()) = user_id)",
      "authenticated: public.has_any_role(auth.uid(), ARRAY['admin', 'financeiro', 'operacional']::app_role[]) AND empresa_membro_ativo(empresa_id)",
      "authenticated: public.empresa_acessivel(empresa_id)"
     ]
@@ -261565,6 +261508,10 @@
    "path": "supabase/migrations/20261201151000_clientes_tenant_predicado_unico.sql",
    "lines": 36
   },
+  "supabase/migrations/20261201152000_clientes_aposenta_owner_e_trava_empresa.sql": {
+   "path": "supabase/migrations/20261201152000_clientes_aposenta_owner_e_trava_empresa.sql",
+   "lines": 55
+  },
   "supabase/tests/test_harness.js": {
    "path": "supabase/tests/test_harness.js",
    "lines": 454,
@@ -261696,10 +261643,29 @@
   }
  },
  "git": {
-  "sha": "fdd094dd4edb3cded65c0174a390f2791bd3bfc9",
+  "sha": "b1f0b6ed8eb0ac9d8b4d00122f1cb0f91df2fd28",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "b1f0b6e",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix: clientes sem empresa deixam de ser possíveis e as owner_* saem (etapa 005) (#667)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/migrations/20261201152000_clientes_aposenta_owner_e_trava_empresa.sql"
+    ]
+   },
+   {
+    "sha": "1d8784f",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "chore: bun.lock volta a apontar para o registry público do npm (etapa 028) (#668)",
+    "files": [
+     "bun.lock"
+    ]
+   },
    {
     "sha": "fdd094d",
     "date": "2026-12-02",
@@ -262025,58 +261991,23 @@
      "supabase/functions/webhook-retry-worker/__contracts__/valid/replay.json",
      "supabase/functions/webhook-retry-worker/schema.ts"
     ]
-   },
-   {
-    "sha": "dedc3ac",
-    "date": "2026-12-01",
-    "author": "Claude",
-    "subject": "feat: matriz de segurança dos webhooks e testes das funções com segredo (E-166)",
-    "files": [
-     "supabase/functions/_shared/testing/security_matrix_test.ts",
-     "supabase/functions/asaas-webhook/index.ts",
-     "supabase/functions/external-data/index.test.ts",
-     "supabase/functions/scim-server/index.test.ts",
-     "supabase/functions/validar-token-contador/index.test.ts",
-     "supabase/functions/webhook-retry-worker/index.test.ts",
-     "supabase/functions/webhook-retry-worker/index.ts"
-    ]
-   },
-   {
-    "sha": "e51e7e4",
-    "date": "2026-12-01",
-    "author": "Claude",
-    "subject": "feat: matriz de contrato roda no handler real de cada função do registry (E-165)",
-    "files": [
-     "deno.json",
-     "supabase/functions/_shared/__snapshots__/contract_matrix_test.ts.snap",
-     "supabase/functions/_shared/contract_matrix_test.ts",
-     "supabase/functions/_shared/testing/contracts.registry.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    7
+    8
    ],
    [
     "supabase/functions/bitrix24-webhook/index.ts",
     4
    ],
    [
-    "supabase/functions/asaas-webhook/index.ts",
-    4
+    "bun.lock",
+    3
    ],
    [
     "supabase/functions/whatsapp-webhook/index.ts",
-    3
-   ],
-   [
-    "supabase/functions/_shared/contract_matrix_test.ts",
-    3
-   ],
-   [
-    "supabase/functions/_shared/testing/contracts.registry.ts",
     3
    ],
    [
@@ -262088,19 +262019,19 @@
     3
    ],
    [
-    "deno.json",
+    "supabase/functions/asaas-webhook/index.ts",
     3
-   ],
-   [
-    "bun.lock",
-    2
    ],
    [
     "supabase/functions/_shared/webhook-pipeline.ts",
     2
    ],
    [
-    "supabase/functions/_shared/__snapshots__/contract_matrix_test.ts.snap",
+    "supabase/functions/_shared/contract_matrix_test.ts",
+    2
+   ],
+   [
+    "supabase/functions/_shared/testing/contracts.registry.ts",
     2
    ],
    [
@@ -262112,6 +262043,10 @@
     2
    ],
    [
+    "deno.json",
+    2
+   ],
+   [
     "supabase/functions/_shared/contract-coverage_test.ts",
     2
    ],
@@ -262120,8 +262055,8 @@
     2
    ],
    [
-    "supabase/functions/external-data/index.test.ts",
-    2
+    "supabase/migrations/20261201152000_clientes_aposenta_owner_e_trava_empresa.sql",
+    1
    ],
    [
     ".github/workflows/ci.yml",
@@ -262133,6 +262068,10 @@
    ],
    [
     "supabase/migrations/20261201150000_clientes_insert_exige_empresa.sql",
+    1
+   ],
+   [
+    "supabase/functions/notify-performance-alert/index.test.ts",
     1
    ]
   ]
