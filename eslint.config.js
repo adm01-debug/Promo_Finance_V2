@@ -254,6 +254,9 @@ export default tseslint.config(
       'src/pages/OrcamentoEvento.tsx',
       'src/components/admin/sso/SSOProvidersList.tsx',
       'src/pages/admin/AuditoriaIA.tsx',
+      'src/pages/Orcamentos.tsx',
+      'src/pages/Vendedores.tsx',
+      'src/pages/DashboardEmpresa.tsx',
     ],
     rules: {
       'local/query-handles-error': 'error',
