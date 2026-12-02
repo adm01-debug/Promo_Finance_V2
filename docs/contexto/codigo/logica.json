@@ -2683,7 +2683,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 352,
+   "usado_por": 347,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
@@ -2723,7 +2723,6 @@
     "components/pix-hub",
     "components/reforma-tributaria",
     "components/relatorios",
-    "components/security",
     "components/shared",
     "components/simuladores",
     "components/tesouraria",

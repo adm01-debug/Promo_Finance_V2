@@ -5866,14 +5866,12 @@
     "usePlanoContas",
     "useQuery",
     "useQueryClient",
-    "useSearchParams",
     "useSoundFeedback",
     "useSpring",
     "useState",
     "useTransform",
     "useUpdateContaPagar",
     "useUpsertPlanoConta",
-    "useUrlTab",
     "useUserEmpresas"
    ],
    "hooks_locais": [
@@ -5902,7 +5900,6 @@
     "useSoundFeedback",
     "useUpdateContaPagar",
     "useUpsertPlanoConta",
-    "useUrlTab",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -5937,7 +5934,7 @@
     "alert",
     "button"
    ],
-   "arquivos_puxados": 66
+   "arquivos_puxados": 65
   },
   {
    "protegida": false,
@@ -7981,7 +7978,7 @@
     "button",
     "dialog"
    ],
-   "arquivos_puxados": 55
+   "arquivos_puxados": 54
   },
   {
    "protegida": true,

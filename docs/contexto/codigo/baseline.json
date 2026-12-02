@@ -2,21 +2,11 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d96655217071fb059746641e6f9acfa266974b9f",
+  "commit": "8a7994233771bcafd8de304b37c22eb6c7d5c8a5",
   "branch": "main",
-  "data_commit": "2026-12-02T15:31:13-03:00",
+  "data_commit": "2026-12-02T15:31:00-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
-   {
-    "sha": "d966552",
-    "data": "2026-12-02",
-    "assunto": "fix: aba de Demonstrativos passa a viver na URL (N-024) (#693)"
-   },
-   {
-    "sha": "f996ffc",
-    "data": "2026-12-02",
-    "assunto": "fix: data e número deixam de seguir o idioma do navegador (E-027) (#692)"
-   },
    {
     "sha": "8a79942",
     "data": "2026-12-02",
@@ -131,9 +121,19 @@
     "sha": "00f1d69",
     "data": "2026-12-01",
     "assunto": "fix: cliente não pode mais ser criado sem empresa (etapa 003) (#660)"
+   },
+   {
+    "sha": "27e9dfb",
+    "data": "2026-12-01",
+    "assunto": "fix: notificação de alerta passa a deixar rastro — hoje nenhuma deixava (DDL em produção) (#658)"
+   },
+   {
+    "sha": "b91297f",
+    "data": "2026-12-01",
+    "assunto": "fix: alerta administrativo volta a ter destinatário (0 → 2) — filtro de perfil era a coluna errada (#657)"
    }
   ],
-  "arquivos_mudados_7d": 1342,
+  "arquivos_mudados_7d": 1336,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -141,11 +141,11 @@
    },
    {
     "pasta": "src/components/contabilidade",
-    "mudancas": 189
+    "mudancas": 188
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 166
+    "mudancas": 165
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/pages/tributario",
-    "mudancas": 149
+    "mudancas": 147
    },
    {
     "pasta": "src/components/admin",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 116
+    "mudancas": 115
    },
    {
     "pasta": "src/components/tributario",
@@ -266,6 +266,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "supabase/functions/asaas-proxy/index.ts",
+    "mudancas": 7
+   },
+   {
     "arquivo": "supabase/functions/bitrix24-webhook/index.ts",
     "mudancas": 7
    },
@@ -292,10 +296,6 @@
    {
     "arquivo": "src/components/layout/Header.tsx",
     "mudancas": 6
-   },
-   {
-    "arquivo": "src/components/reforma-tributaria/DashboardReformaTributaria.tsx",
-    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4462,
-  "arquivos_codigo": 2829,
-  "linhas_codigo": 499760,
+  "arquivos_total": 4459,
+  "arquivos_codigo": 2826,
+  "linhas_codigo": 499578,
   "rotas": 131,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 321,
   "migrations": 1114,
   "cron_jobs": 30,
-  "testes": 725,
+  "testes": 723,
   "workflows": 20,
   "scripts": 118,
   "docs_md": 236
@@ -466,10 +466,6 @@
    "arquivos": 1,
    "linhas": 67
   },
-  "eslint-rules/no-locale-sem-idioma.js": {
-   "arquivos": 1,
-   "linhas": 53
-  },
   "eslint-rules/no-raw-white-alpha.js": {
    "arquivos": 1,
    "linhas": 46
@@ -488,7 +484,7 @@
   },
   "eslint.config.js": {
    "arquivos": 1,
-   "linhas": 354
+   "linhas": 345
   },
   "playwright.config.ts": {
    "arquivos": 1,
@@ -684,7 +680,7 @@
   },
   "src/components": {
    "arquivos": 1065,
-   "linhas": 175324
+   "linhas": 175320
   },
   "src/config": {
    "arquivos": 3,
@@ -707,16 +703,16 @@
    "linhas": 20447
   },
   "src/lib": {
-   "arquivos": 513,
-   "linhas": 71408
+   "arquivos": 512,
+   "linhas": 71325
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 68
   },
   "src/pages": {
-   "arquivos": 284,
-   "linhas": 48421
+   "arquivos": 283,
+   "linhas": 48388
   },
   "src/routes": {
    "arquivos": 19,

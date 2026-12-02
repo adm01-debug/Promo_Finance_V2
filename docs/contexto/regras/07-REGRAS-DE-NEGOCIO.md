@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d966552170` · branch `main` · 2026-12-02 18:40 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8a79942337` · branch `main` · 2026-12-02 18:50 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1237,7 +1237,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `ConditionalExpression` | compara | `eslint-rules/icon-button-needs-label.js`<br>`eslint-rules/no-unchecked-supabase-result.js` |
 | `type` | `FunctionExpression` | compara | `eslint-rules/no-unchecked-supabase-result.js` |
 | `type` | `INVALID_UUID` | escreve | `supabase/functions/webhook-simulator/index.ts` |
-| `type` | `Identifier` | compara | `eslint-rules/no-date-only-constructor.js`<br>`eslint-rules/no-floating-supabase-write.js`<br>`eslint-rules/no-literal-query-key.js`<br>`eslint-rules/no-locale-sem-idioma.js`<br>`eslint-rules/no-unchecked-supabase-result.js`<br>… +2 |
+| `type` | `Identifier` | compara | `eslint-rules/no-date-only-constructor.js`<br>`eslint-rules/no-floating-supabase-write.js`<br>`eslint-rules/no-literal-query-key.js`<br>`eslint-rules/no-unchecked-supabase-result.js`<br>`eslint-rules/no-unescaped-postgrest-or.js`<br>… +1 |
 | `type` | `JSXAttribute` | compara | `eslint-rules/icon-button-needs-label.js` |
 | `type` | `JSXElement` | compara | `eslint-rules/icon-button-needs-label.js` |
 | `type` | `JSXEmptyExpression` | compara | `eslint-rules/icon-button-needs-label.js` |
@@ -1251,7 +1251,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `LogicalExpression` | compara | `eslint-rules/icon-button-needs-label.js` |
 | `type` | `MALFORMED` | escreve | `supabase/functions/webhook-simulator/index.ts` |
 | `type` | `MISSING_FIELDS` | escreve | `supabase/functions/webhook-simulator/index.ts` |
-| `type` | `MemberExpression` | compara | `eslint-rules/no-date-only-constructor.js`<br>`eslint-rules/no-floating-supabase-write.js`<br>`eslint-rules/no-locale-sem-idioma.js`<br>`eslint-rules/no-unchecked-supabase-result.js`<br>`eslint-rules/no-unescaped-postgrest-or.js` |
+| `type` | `MemberExpression` | compara | `eslint-rules/no-date-only-constructor.js`<br>`eslint-rules/no-floating-supabase-write.js`<br>`eslint-rules/no-unchecked-supabase-result.js`<br>`eslint-rules/no-unescaped-postgrest-or.js` |
 | `type` | `ONCRMDEALADD` | escreve | `supabase/functions/webhook-simulator/index.ts` |
 | `type` | `ONCRMDEALUPDATE` | escreve | `supabase/functions/webhook-simulator/index.ts` |
 | `type` | `ObjectPattern` | compara | `eslint-rules/no-unchecked-supabase-result.js`<br>`eslint-rules/query-handles-error.js` |
@@ -1343,7 +1343,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `pagar` | compara, escreve | `src/components/boletos/NovoBoletoForm.tsx` |
 | `type` | `phone` | compara | `src/lib/brazilian-validators/pix.ts` |
 | `type` | `previsao-ia` | escreve | `src/hooks/useDashboardConfig.ts` |
-| `type` | `problem` | escreve | `eslint-rules/icon-button-needs-label.js`<br>`eslint-rules/no-date-only-constructor.js`<br>`eslint-rules/no-floating-supabase-write.js`<br>`eslint-rules/no-locale-sem-idioma.js`<br>`eslint-rules/no-raw-white-alpha.js`<br>… +3 |
+| `type` | `problem` | escreve | `eslint-rules/icon-button-needs-label.js`<br>`eslint-rules/no-date-only-constructor.js`<br>`eslint-rules/no-floating-supabase-write.js`<br>`eslint-rules/no-raw-white-alpha.js`<br>`eslint-rules/no-unchecked-supabase-result.js`<br>… +2 |
 | `type` | `public-key` | escreve | `src/hooks/useWebAuthn.ts` |
 | `type` | `random` | compara | `src/lib/brazilian-validators/pix.ts` |
 | `type` | `react-error-boundary` | escreve | `src/lib/error-tracking.ts` |
@@ -5434,7 +5434,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261101120500_rls_elisao_catalogo.sql` |
 | `admin_global` | `supabase/migrations/20261101120500_rls_elisao_catalogo.sql` |
 
-## K. Testes como especificação (5631 testes em 538 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5626 testes em 536 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5738,7 +5738,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/hooks/__tests__/queryKeys.factory.test.tsx` | 6 | E-049 prefetch do boot acerta a chave dos consumidores · contas bancárias e centros de custo: consumidor lê do cache, sem nova busca · E-046 prefetch de empresas não contamina useEmpresas() · prefetch grava a projeção mínima em outra chave; useEmpresas busca select( … |
 | `src/hooks/__tests__/useAlertas.escopo.test.tsx` | 6 | useAlertas (E-003) · lista só a empresa ativa e limita a 50 · Header pede no máximo 20 alertas (E-045) · contador de não lidos é leve: head sem linhas e count estimado (E-045) … |
 | `src/hooks/__tests__/useAlertasPreditivos.test.ts` | 6 | useAlertasPreditivos · gera alerta de ruptura quando saldo projetado fica negativo · detecta concentração de risco quando cliente >30% do total · não gera alertas se cenário saudável … |
-| … +238 linhas — lista completa em `context.json` | | |
+| … +236 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6084,8 +6084,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | * Regra ESLint: no-literal-query-key (E-049) | `eslint-rules/no-literal-query-key.js` |
 | (src/lib/query-keys.ts). A regra recusa `queryKey: [ ... ]` literal — em | `eslint-rules/no-literal-query-key.js` |
 | * A adoção é progressiva: eslint.config.js liga a regra como erro na lista de | `eslint-rules/no-literal-query-key.js` |
-| * Regra ESLint: no-locale-sem-idioma | `eslint-rules/no-locale-sem-idioma.js` |
-| * A regra exige o locale explícito e aponta os helpers de `src/lib/formatters` | `eslint-rules/no-locale-sem-idioma.js` |
 | * Regra ESLint: no-raw-white-alpha (E-141) | `eslint-rules/no-raw-white-alpha.js` |
 | * Regra ESLint: no-unchecked-supabase-result (E-055) | `eslint-rules/no-unchecked-supabase-result.js` |
 | * Regra ESLint: no-unescaped-postgrest-or (E-053) | `eslint-rules/no-unescaped-postgrest-or.js` |
@@ -6362,4 +6360,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Campo 5: FFFFVVVVVVVVVV (14 dígitos - fator vencimento + valor) | `src/lib/barcode-parser.ts` |
 | Posição 6-9: Fator de vencimento | `src/lib/barcode-parser.ts` |
 | Fator de vencimento (posições 6-9) | `src/lib/barcode-parser.ts` |
-| … +655 linhas — lista completa em `context.json` | |
+| Validação de códigos referenciais CFC (Conselho Federal de Contabilidade) | `src/lib/cfc-validator.ts` |
+| Sugere correção mínima quando o prefixo está errado: troca apenas o 1º dígito. | `src/lib/cfc-validator.ts` |
+| … +653 linhas — lista completa em `context.json` | |

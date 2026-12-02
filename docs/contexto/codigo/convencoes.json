@@ -21,7 +21,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (471)",
+   "co-localizado (__tests__) (469)",
    "outro (132)",
    "co-localizado (*.test) (78)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix: aba de Demonstrativos passa a viver na URL (N-024) (#693)",
-   "fix: data e número deixam de seguir o idioma do navegador (E-027) (#692)",
    "fix: barra inferior marca o item certo em rota filha e ganha rótulos acessíveis (#691)",
    "fix: MFA e sessões deixam de falhar em silêncio (E-056) (#690)",
-   "fix: intervalo de progresso vazado no upload derrubava o Quality Gate (#689)"
+   "fix: intervalo de progresso vazado no upload derrubava o Quality Gate (#689)",
+   "fix: destino de notificação push é conferido contra as rotas reais (#687)",
+   "feat: sair de cadastro de cliente ou fornecedor preenchido pede confirmação (#686)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -4406,7 +4406,7 @@
     "ElisaoFiscalTab"
    ],
    "export_default": null,
-   "linhas": 377,
+   "linhas": 376,
    "dominio": "components/contabilidade",
    "hooks_locais": [],
    "tabelas": [
@@ -6734,7 +6734,7 @@
     "FonteDadosToggle"
    ],
    "export_default": null,
-   "linhas": 96,
+   "linhas": 95,
    "dominio": "components/demonstrativos",
    "hooks_locais": [],
    "tabelas": [],
@@ -9992,7 +9992,7 @@
     "RateLimitDashboard"
    ],
    "export_default": null,
-   "linhas": 363,
+   "linhas": 362,
    "dominio": "components/security",
    "hooks_locais": [
     "useIpMaskPreference",
@@ -11306,7 +11306,7 @@
     "ChartTooltipContent"
    ],
    "export_default": null,
-   "linhas": 328,
+   "linhas": 327,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -14178,12 +14178,11 @@
     "Demonstrativos"
    ],
    "export_default": "Demonstrativos",
-   "linhas": 317,
+   "linhas": 319,
    "dominio": "pages",
    "hooks_locais": [
     "useDemonstrativosContabeis",
-    "useEmpresas",
-    "useUrlTab"
+    "useEmpresas"
    ],
    "tabelas": [],
    "edges": [],
@@ -15493,7 +15492,7 @@
     "AlertasTab"
    ],
    "export_default": null,
-   "linhas": 43,
+   "linhas": 42,
    "dominio": "pages/tributario",
    "hooks_locais": [],
    "tabelas": [],
@@ -15522,7 +15521,7 @@
     "AuditoriaTab"
    ],
    "export_default": null,
-   "linhas": 250,
+   "linhas": 252,
    "dominio": "pages/tributario",
    "hooks_locais": [],
    "tabelas": [],

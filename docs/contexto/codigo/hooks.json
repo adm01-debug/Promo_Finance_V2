@@ -7094,13 +7094,12 @@
     "useSearchParams"
    ],
    "canais_realtime": [],
-   "usado_por": 8,
+   "usado_por": 7,
    "usado_por_arquivos": [
     "src/hooks/useFluxoCaixaPage.ts",
     "src/pages/Asaas.tsx",
     "src/pages/BIFuturista.tsx",
     "src/pages/Configuracoes.tsx",
-    "src/pages/Demonstrativos.tsx",
     "src/pages/Integracoes.tsx",
     "src/pages/Relatorios.tsx",
     "src/pages/Seguranca.tsx"
