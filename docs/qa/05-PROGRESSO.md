@@ -20,7 +20,7 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 | 002 | Piloto do predicado em `movimentacoes` | 1 | sim | aberta | — | — | — |
 | 003 | `clientes`: fechar insert sem empresa | 1 | sim | em PR | `claude/fix-clientes-insert-exige-empresa-261201-1500` / [#660](https://github.com/adm01-debug/Promo_Finance_V2/pull/660) | — | ver bloco `003` |
 | 004 | `clientes`: trocar as `tenant_*` | 1 | sim | em PR | `claude/fix-clientes-tenant-predicado-261201-1510` / [#659](https://github.com/adm01-debug/Promo_Finance_V2/pull/659) | — | ver bloco `004` |
-| 005 | `clientes`: aposentar `owner_*` | 1 | sim | em PR | `claude/fix-clientes-owner-etapa005-261202-1056` / PR a seguir | — | ver bloco `005` |
+| 005 | `clientes`: aposentar `owner_*` | 1 | sim | em PR | `claude/fix-clientes-owner-etapa005-261202-1056` / [#667](https://github.com/adm01-debug/Promo_Finance_V2/pull/667) | — | ver bloco `005` |
 | 006 | `fornecedores`: backfill de `empresa_id` | 1 | sim | aberta | — | — | — |
 | 007 | `fornecedores`: predicado por empresa | 1 | sim | aberta | — | — | — |
 | 008 | `fornecedores`: caso novo no teste RLS | 1 | não | aberta | — | — | — |
