@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-02 13:10 UTC
+
+- **functions** alterado (1): `public.empresa_acessivel(_empresa_id uuid)`
+- **realtime** removido (1): `supabase_realtime_messages_publication:realtime.messages_2026_11_28`
+
 ## 2026-12-02 11:21 UTC
 
 - **realtime** adicionado (1): `supabase_realtime_messages_publication:realtime.messages_2026_12_05`

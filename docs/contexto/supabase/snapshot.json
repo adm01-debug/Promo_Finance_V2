@@ -302,7 +302,7 @@
         "is_default": true,
         "name": "main",
         "persistent": false,
-        "status": "MIGRATIONS_FAILED"
+        "status": "FUNCTIONS_FAILED"
       }
     ],
     "custom_hostname": null,
@@ -71836,7 +71836,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 75,
+          "code_total_files": 76,
           "cron": [],
           "db": [
             "public.cancelar_nfe_estornar_xml_destacado",
@@ -109708,11 +109708,6 @@
           "publication": "supabase_realtime",
           "schema": "public",
           "table": "user_anomalia_preferences"
-        },
-        {
-          "publication": "supabase_realtime_messages_publication",
-          "schema": "realtime",
-          "table": "messages_2026_11_28"
         },
         {
           "publication": "supabase_realtime_messages_publication",
