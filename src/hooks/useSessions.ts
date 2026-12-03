@@ -21,6 +21,13 @@ export function useSessions() {
   const { user } = useAuth();
   const [sessions, setSessions] = useState<UserSession[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  /**
+   * E-056: antes a consulta falhava em silêncio e a lista ficava vazia — a tela
+   * dizia "nenhuma sessão ativa encontrada" para quem tinha outros logins
+   * abertos. Numa tela de segurança, afirmar que não há sessão é pior que
+   * admitir que não foi possível carregar.
+   */
+  const [erro, setErro] = useState<string | null>(null);
 
   const parseUserAgent = (ua: string | null): string => {
     if (!ua) return 'Dispositivo desconhecido';
@@ -79,13 +86,16 @@ export function useSessions() {
 
       if (error) {
         logger.error('[useSessions] Erro ao buscar sessões:', error);
+        setErro('Não foi possível carregar as sessões ativas desta conta.');
         return;
       }
 
       // ip_address vem como `unknown` do Postgrest (tipo inet do Postgres serializado como string).
       setSessions((data ?? []) as unknown as UserSession[]);
-    } catch {
-      // Silently fail - sessions will remain empty
+      setErro(null);
+    } catch (e: unknown) {
+      logger.error('[useSessions] Falha ao buscar sessões:', e);
+      setErro('Não foi possível carregar as sessões ativas desta conta.');
     } finally {
       setIsLoading(false);
     }
@@ -194,6 +204,7 @@ export function useSessions() {
   return {
     sessions,
     isLoading,
+    erro,
     parseUserAgent,
     createSession,
     revokeSession,

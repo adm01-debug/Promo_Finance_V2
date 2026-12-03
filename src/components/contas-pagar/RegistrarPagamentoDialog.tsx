@@ -44,7 +44,12 @@ import type {
   RegistrarPagamentoDialogProps,
   PagamentoFormData,
 } from './RegistrarPagamentoDialog.types';
-import { pagamentoSchema, tiposPagamento } from './RegistrarPagamentoDialog.helpers';
+import {
+  MSG_ALCADA_NAO_LIDA,
+  MSG_REQUER_APROVACAO,
+  pagamentoSchema,
+  tiposPagamento,
+} from './RegistrarPagamentoDialog.helpers';
 
 export function RegistrarPagamentoDialog({
   conta,
@@ -62,7 +67,8 @@ export function RegistrarPagamentoDialog({
   // do Codex na PR #400). `empresaId` fica como fallback para registro legado
   // sem empresa_id.
   const empresaDaAlcada = conta?.empresa_id ?? empresaId;
-  const { data: configAprovacao } = useConfiguracaoAprovacao(empresaDaAlcada);
+  const alcada = useConfiguracaoAprovacao(empresaDaAlcada);
+  const configAprovacao = alcada.data;
   const criarSolicitacaoMutation = useCriarSolicitacaoAprovacao();
 
   const saldoRestante = conta ? conta.valor - (conta.valor_pago || 0) : 0;
@@ -112,7 +118,13 @@ export function RegistrarPagamentoDialog({
     return conta?.aprovado_por != null && conta?.aprovado_em != null;
   }, [conta, solicitacaoPendente, consultaSolicitacaoNaoResolvida]);
 
-  const aprovacaoBloqueada = requerAprovacao && !estaAprovado;
+  // Alçada ainda não lida (carregando ou erro): `configAprovacao` é undefined,
+  // `requerAprovacao` sai false e o botão liberava título ACIMA da faixa sem
+  // aprovação nessa janela. Bloqueia até a alçada responder — é o mesmo
+  // tratamento que `useContasPagarLogic.handleBulkMarkAsPaid` (:372) já dá à
+  // baixa em massa, e que o comentário de lá diz existir aqui.
+  const alcadaNaoResolvida = alcada.isPending || alcada.isError;
+  const aprovacaoBloqueada = alcadaNaoResolvida || (requerAprovacao && !estaAprovado);
   const temSolicitacaoPendente = solicitacaoPendente?.status === 'pendente';
   const solicitacaoRejeitada = solicitacaoPendente?.status === 'rejeitado';
 
@@ -142,7 +154,7 @@ export function RegistrarPagamentoDialog({
 
       // Validate approval requirement
       if (aprovacaoBloqueada) {
-        throw new Error('Este pagamento requer aprovação antes de ser efetuado.');
+        throw new Error(alcadaNaoResolvida ? MSG_ALCADA_NAO_LIDA : MSG_REQUER_APROVACAO);
       }
 
       const valorPagoAtual = conta.valor_pago || 0;
@@ -206,8 +218,8 @@ export function RegistrarPagamentoDialog({
   const onSubmit = (data: PagamentoFormData) => {
     if (aprovacaoBloqueada) {
       toast({
-        title: 'Aprovação necessária',
-        description: 'Este pagamento requer aprovação antes de ser efetuado.',
+        title: alcadaNaoResolvida ? 'Alçada não verificada' : 'Aprovação necessária',
+        description: alcadaNaoResolvida ? MSG_ALCADA_NAO_LIDA : MSG_REQUER_APROVACAO,
         variant: 'destructive',
       });
       return;
@@ -396,16 +408,17 @@ export function RegistrarPagamentoDialog({
               {/* Consulta sem resposta: nem paga nem solicita — um pedido novo
                   prevaleceria sobre uma aprovação vigente ainda não carregada.
                   Em erro, oferece nova tentativa explícita. */}
-              {requerAprovacao && erroSolicitacao ? (
+              {alcada.isError || (requerAprovacao && erroSolicitacao) ? (
                 <Button
                   type="button"
                   variant="outline"
-                  onClick={() => recarregarSolicitacao()}
+                  onClick={() => (alcada.isError ? alcada.refetch() : recarregarSolicitacao())}
                   className="gap-2"
                 >
                   Tentar novamente
                 </Button>
               ) : aprovacaoBloqueada &&
+                !alcadaNaoResolvida &&
                 !temSolicitacaoPendente &&
                 !consultaSolicitacaoNaoResolvida ? (
                 <Button
@@ -426,8 +439,10 @@ export function RegistrarPagamentoDialog({
                   disabled={updateMutation.isPending || aprovacaoBloqueada}
                   className="gap-2 bg-gradient-to-r from-success to-success/80 shadow-lg shadow-success/25 text-success-foreground"
                 >
-                  {updateMutation.isPending && <Loader2 className="h-4 w-4 animate-spin" />}
-                  Confirmar Pagamento
+                  {(updateMutation.isPending || alcada.isPending) && (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  )}
+                  {alcada.isPending ? 'Verificando alçada…' : 'Confirmar Pagamento'}
                 </Button>
               )}
             </div>

@@ -12,3 +12,10 @@ export const tiposPagamento = [
   { value: 'total', label: 'Pagamento Total', icon: DollarSign },
   { value: 'parcial', label: 'Pagamento Parcial', icon: Wallet },
 ];
+
+/** Alçada de aprovação não lida (carregando ou erro): bloqueia e explica. */
+export const MSG_ALCADA_NAO_LIDA =
+  'Não foi possível verificar a alçada de aprovação. Aguarde ou recarregue a página e tente de novo.';
+
+/** Valor acima da faixa configurada e sem aprovação vigente. */
+export const MSG_REQUER_APROVACAO = 'Este pagamento requer aprovação antes de ser efetuado.';
