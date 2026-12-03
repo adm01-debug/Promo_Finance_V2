@@ -53,18 +53,9 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 | 035   | Gate: FK nova nasce com índice                                           | 8    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 036   | Migration declara os 4 DROP POLICY que produção já aplicou fora do…      | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 037   | Migration declara os REVOKE EXECUTE que produção já aplicou fora do…     | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
-<<<<<<< HEAD
 | 038   | Gates de integridade 07_exec_grants e 02_rls passam a rodar no CI        | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 039   | notas_fiscais_ocr: trocar a policy FOR ALL sem papel por uma policy por… | 1    | sim       | em PR     | [#712](https://github.com/adm01-debug/Promo_Finance_V2/pull/712) | —         | ver bloco `039`; falta aplicar em produção (DDL)                   |
 | 040   | fechamentos_tributarios: exigir papel para inserir e alterar fechamento  | 1    | sim       | em PR     | [#712](https://github.com/adm01-debug/Promo_Finance_V2/pull/712) | —         | ver bloco `040`; falta aplicar em produção (DDL)                   |
-=======
-<<<<<<< HEAD
-=======
-| 038   | Gates de integridade 07_exec_grants e 02_rls passam a rodar no CI        | 1    | aguardando o dono | em PR     | `claude/feat-gates-28-29-integral-261203-2030` — [#710](https://github.com/adm01-debug/Promo_Finance_V2/pull/702) | `fa3d4a017` | ver bloco `038`                                     |
->>>>>>> 9c7a0f437 (docs(qa-038): registra o número da PR no ledger)
-| 039   | notas_fiscais_ocr: trocar a policy FOR ALL sem papel por uma policy por… | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 040   | fechamentos_tributarios: exigir papel para inserir e alterar fechamento  | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
->>>>>>> 8ac107f17 (docs(qa-038): registra o número da PR no ledger)
 | 041   | clientes: exigir papel para alterar e apagar cliente                     | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 042   | Gate: policy de escrita sem papel ao lado de policy de escrita com…      | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 043   | acessos_suspeitos e analises_credito: remover o escape empresa_id IS…    | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
@@ -939,7 +930,6 @@ As 23 policies de `rls.no_overpermissive_true` são nominais: `aliquotas_interes
 | 2026-12-02 | 038 | `07_exec_grants.sql`: `triggers_expostos` isenta `fn_audit_tributario` | O bloco reprovava 1 função. Medidas as 20 trigger functions `SECURITY DEFINER` de `public`, **só `fn_audit_tributario`** tem `EXECUTE` para `anon` e para `authenticated` (as outras 19, nenhum). Não é falso positivo — é anomalia real, causada pelo grant implícito a `PUBLIC`. Revogá-lo é escopo da etapa correspondente; aqui só se documenta a exceção para o gate não nascer com um fail conhecido e alheio | plano (`04-PLANO.md:479-502`), sem ampliar escopo |
 | 2026-12-02 | 040 | DDL aplicado por MCP, não por `psql`/`apply_migration` | Todos os gateways de DDL do MCP falharam: `supabase_db_query` e `db_rls_manage` devolvem `42601 syntax error at or near "LIMIT"`, `db_transaction` devolve `0A000 EXECUTE of transaction commands is not implemented`, e o MCP oficial devolve `-32600 You do not have permission`. A migration foi escrita e **não aplicada** | regra do plano (MCP obrigatório) |
 | 2026-12-02 | 038 | `act -j <job> -n` não rodado | `act` não está instalado nesta máquina; `actionlint` cobre sintaxe e expressões, mas não o fluxo do job | — |
-
 ## Achados novos
 
 Descobertas feitas durante a execução. **Não** alteram o escopo da etapa em curso e **não** são corrigidas na mesma PR.
