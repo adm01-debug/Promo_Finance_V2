@@ -9,7 +9,10 @@ import { MemoryRouter } from 'react-router-dom';
 import type { CnpjaData } from '@/hooks/useCnpjaLookup';
 import { passoComApoio } from './OnboardingTributario.helpers';
 
-const DRAFT_KEY = 'tributario:onboarding:draft';
+const DRAFT_KEY_LEGADO = 'tributario:onboarding:draft';
+const USER_A = 'user-a';
+const USER_B = 'user-b';
+const chave = (userId: string) => `tributario:onboarding:draft:${userId}`;
 
 const cnpjData: CnpjaData = {
   cnpj: '11222333000181',
@@ -37,7 +40,11 @@ const cnpjData: CnpjaData = {
   raw: null,
 };
 
-const mocks = vi.hoisted(() => ({ mutateAsync: vi.fn() }));
+const mocks = vi.hoisted(() => ({ mutateAsync: vi.fn(), usuarioId: { atual: 'user-a' } }));
+
+vi.mock('@/hooks/useAuth', () => ({
+  useAuth: () => ({ user: { id: mocks.usuarioId.atual } }),
+}));
 
 vi.mock('@/hooks/useCnpjaLookup', () => ({
   useCnpjaLookup: () => ({ mutateAsync: mocks.mutateAsync, isPending: false }),
@@ -75,6 +82,7 @@ beforeEach(() => {
   vi.mocked(localStorage.setItem).mockImplementation((k, v) => void store.set(k, String(v)));
   vi.mocked(localStorage.removeItem).mockImplementation((k) => void store.delete(k));
   mocks.mutateAsync.mockReset();
+  mocks.usuarioId.atual = USER_A;
 });
 
 describe('passoComApoio', () => {
@@ -91,7 +99,7 @@ describe('passoComApoio', () => {
 describe('OnboardingTributario - retomada do rascunho (N-121)', () => {
   it('rascunho no passo 2 com cnpjData salvo retoma direto no passo 2', () => {
     localStorage.setItem(
-      DRAFT_KEY,
+      chave(USER_A),
       JSON.stringify({
         step: 2,
         cnpjInput: '11.222.333/0001-81',
@@ -109,7 +117,7 @@ describe('OnboardingTributario - retomada do rascunho (N-121)', () => {
     let resolver: (v: unknown) => void = () => {};
     mocks.mutateAsync.mockReturnValue(new Promise((r) => (resolver = r)));
     localStorage.setItem(
-      DRAFT_KEY,
+      chave(USER_A),
       JSON.stringify({ step: 2, cnpjInput: '11.222.333/0001-81', empresaSelecionadaId: '' })
     );
     renderPagina();
@@ -122,19 +130,63 @@ describe('OnboardingTributario - retomada do rascunho (N-121)', () => {
     // Consulta volta: retoma o passo salvo, agora com dado.
     resolver({ data: cnpjData, cached: true });
     await waitFor(() => expect(screen.getByText('2. Confirmar empresa')).toBeInTheDocument());
-    const salvo = JSON.parse(localStorage.getItem(DRAFT_KEY) ?? '{}');
+    const salvo = JSON.parse(localStorage.getItem(chave(USER_A)) ?? '{}');
     expect(salvo.step).toBe(2);
     expect(salvo.cnpjData.cnpj).toBe('11222333000181');
   });
 
   it('passo 4 sem empresa no rascunho não renderiza o passo do contador vazio', () => {
     localStorage.setItem(
-      DRAFT_KEY,
+      chave(USER_A),
       JSON.stringify({ step: 4, cnpjInput: '', empresaSelecionadaId: '' })
     );
     renderPagina();
     expect(screen.getByText('1. Buscar CNPJ')).toBeInTheDocument();
     expect(screen.queryByText('passo contador')).not.toBeInTheDocument();
     expect(mocks.mutateAsync).not.toHaveBeenCalled();
+  });
+
+  describe('chave por usuário (N-137)', () => {
+    const rascunhoPasso2 = JSON.stringify({
+      step: 2,
+      cnpjInput: '11.222.333/0001-81',
+      empresaSelecionadaId: '',
+      cnpjData,
+    });
+
+    it('rascunho de um usuário não é oferecido a outro no mesmo navegador', () => {
+      localStorage.setItem(chave(USER_A), rascunhoPasso2);
+      mocks.usuarioId.atual = USER_B;
+      renderPagina();
+
+      // B começa do zero: não vê o CNPJ nem a razão social que A consultou.
+      expect(screen.getByText('1. Buscar CNPJ')).toBeInTheDocument();
+      expect(screen.getByLabelText('CNPJ')).toHaveValue('');
+      expect(screen.queryByText('ACME LTDA')).not.toBeInTheDocument();
+      // E o rascunho de A continua intacto.
+      expect(localStorage.getItem(chave(USER_A))).toBe(rascunhoPasso2);
+    });
+
+    it('rascunho da chave antiga é migrado para o usuário atual e a chave sem dono sai', () => {
+      localStorage.setItem(DRAFT_KEY_LEGADO, rascunhoPasso2);
+      renderPagina();
+
+      expect(screen.getByText('2. Confirmar empresa')).toBeInTheDocument();
+      expect(localStorage.getItem(DRAFT_KEY_LEGADO)).toBeNull();
+      const migrado = JSON.parse(localStorage.getItem(chave(USER_A)) ?? '{}');
+      expect(migrado.cnpjInput).toBe('11.222.333/0001-81');
+      expect(migrado.cnpjData.cnpj).toBe('11222333000181');
+    });
+
+    it('chave antiga migrada uma vez não reaparece para o proximo usuario', () => {
+      localStorage.setItem(DRAFT_KEY_LEGADO, rascunhoPasso2);
+      renderPagina();
+      expect(localStorage.getItem(DRAFT_KEY_LEGADO)).toBeNull();
+
+      mocks.usuarioId.atual = USER_B;
+      renderPagina();
+      expect(screen.getAllByText('1. Buscar CNPJ').length).toBeGreaterThan(0);
+      expect(localStorage.getItem(chave(USER_B))).not.toBe(rascunhoPasso2);
+    });
   });
 });

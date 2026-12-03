@@ -13,7 +13,7 @@ import {
   History,
   XCircle,
 } from 'lucide-react';
-import { formatCurrency } from '@/lib/formatters';
+import { formatCurrency, formatDate, formatDateTime } from '@/lib/formatters';
 import { baixarRelatorioAuditoriaCreditos } from '@/lib/tributario/relatorio-pdf';
 import type { Database } from '@/integrations/supabase/types';
 import { openExternal } from '@/lib/open-external';
@@ -124,9 +124,7 @@ export function AuditoriaTab({
                   <span className="text-muted-foreground block text-[10px] uppercase font-semibold">
                     Identificado em
                   </span>
-                  <span className="font-semibold">
-                    {new Date(c.created_at).toLocaleDateString()}
-                  </span>
+                  <span className="font-semibold">{formatDate(c.created_at)}</span>
                 </div>
               </div>
 
@@ -237,7 +235,7 @@ export function AuditoriaTab({
                     {(c.historico_decisoes as Array<{ data: string; status: string }>).map(
                       (h, i: number) => (
                         <div key={i}>
-                          • {new Date(h.data).toLocaleString()} - Alterado para {h.status}
+                          • {formatDateTime(h.data)} - Alterado para {h.status}
                         </div>
                       )
                     )}

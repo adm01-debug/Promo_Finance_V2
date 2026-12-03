@@ -38,6 +38,7 @@ import { useEmpresaScope } from '@/contexts/useEmpresaScope';
 import { OrcamentosFormDialog } from './OrcamentosFormDialog';
 import { budgetSchema, type BudgetFormData, type BudgetWithSpent } from './orcamentos.types';
 import { obterDadosOrcamentos } from './orcamentos.helpers';
+import { QueryErrorState } from '@/components/ui/query-boundary';
 
 const Orcamentos = () => {
   const [selectedPeriod, setSelectedPeriod] = useState(() => format(new Date(), 'yyyy-MM'));
@@ -47,10 +48,8 @@ const Orcamentos = () => {
   // Leitura reativa: `getCurrentEmpresaId()` lia o localStorage cru durante o
   // render, sem inscrição — na troca de empresa o refetch buscava a anterior.
   const { currentEmpresaId: companyId } = useEmpresaScope();
-  const { data: budgets = [], isLoading } = useBudgetsWithSpent(
-    selectedPeriod,
-    companyId || undefined
-  );
+  const consultaBudgets = useBudgetsWithSpent(selectedPeriod, companyId || undefined);
+  const { data: budgets = [], isLoading } = consultaBudgets;
   const { categoriasDespesa } = useCategorias('despesa');
   const createBudget = useCreateBudget();
   const updateBudget = useUpdateBudget();
@@ -99,6 +98,9 @@ const Orcamentos = () => {
 
   const { totals, chartData } = React.useMemo(() => obterDadosOrcamentos(budgets), [budgets]);
 
+  // E-118: consulta que falhou mostrava "Nenhum orçamento definido" e gráfico
+  // zerado — a pessoa decidia achando que não havia orçamento.
+  if (consultaBudgets.isError) return <QueryErrorState queries={consultaBudgets} className="p-8" />;
   if (isLoading) return <div className="p-8">Carregando orçamentos...</div>;
 
   return (

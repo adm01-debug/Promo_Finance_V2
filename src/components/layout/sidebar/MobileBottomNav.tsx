@@ -5,6 +5,7 @@ import { cn } from '@/lib/utils';
 import { useAprovacoesPendentesCount } from '@/hooks/useAprovacoesPendentesCount';
 import { getRouteMenuLabel } from '@/lib/navigation';
 import { bottomNavItems } from './mobileBottomNavItems';
+import { sidebarNavItemAriaCurrent } from './sidebarNavState';
 
 interface MobileBottomNavProps {
   onMenuClick: () => void;
@@ -23,15 +24,24 @@ export const MobileBottomNav = ({ onMenuClick }: MobileBottomNavProps) => {
       <div className="flex items-center justify-around h-20 px-4">
         {bottomNavItems.map((item) => {
           const Icon = item.icon;
+          // N-065: antes era só match exato, então em rota filha
+          // (`/contas-pagar/bloqueios`) a barra ficava SEM item ativo e sem
+          // `aria-current`. Usa o mesmo helper da sidebar
+          // (sidebarNavState.ts:16), que devolve 'page' no exato e 'location'
+          // na filha — assim o pai segue marcado sem anunciar duas "páginas
+          // atuais" (invariante do N-064).
+          const ariaCurrent = sidebarNavItemAriaCurrent(item.href, location);
           const isActive =
-            location.pathname === item.href ||
-            (item.href === '/' && location.pathname === '/dashboard');
+            ariaCurrent !== undefined || (item.href === '/' && location.pathname === '/dashboard');
 
           return (
             <Link
               key={item.href}
               to={item.href}
-              aria-current={isActive ? 'page' : undefined}
+              aria-current={
+                ariaCurrent ??
+                (item.href === '/' && location.pathname === '/dashboard' ? 'page' : undefined)
+              }
               className="flex flex-col items-center justify-center flex-1 py-2 relative min-w-0"
             >
               <motion.div
@@ -77,8 +87,20 @@ export const MobileBottomNav = ({ onMenuClick }: MobileBottomNavProps) => {
         })}
 
         {/* Dynamic Menu Button */}
+        {/* N-066: o nome acessível vem do `aria-label`, não do conteúdo — o
+            contador dentro do botão entrava nele como "3 Menu", sem dizer de
+            que eram os 3. Como `aria-label` sobrescreve o interior, o número
+            precisa entrar AQUI (um `sr-only` dentro do botão não seria lido).
+            `aria-haspopup` diz que o toque abre um menu, não navega. */}
         <button
+          type="button"
           onClick={onMenuClick}
+          aria-label={
+            aprovacoesPendentes > 0
+              ? `Abrir menu, ${aprovacoesPendentes === 1 ? '1 aprovação pendente' : `${aprovacoesPendentes} aprovações pendentes`}`
+              : 'Abrir menu'
+          }
+          aria-haspopup="menu"
           className="flex flex-col items-center justify-center flex-1 py-2 min-w-0"
         >
           <motion.div
@@ -88,7 +110,10 @@ export const MobileBottomNav = ({ onMenuClick }: MobileBottomNavProps) => {
             <div className="relative">
               <Menu className="h-6 w-6" />
               {aprovacoesPendentes > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 h-5 w-5 bg-destructive text-primary-foreground rounded-full text-[10px] flex items-center justify-center font-black shadow-lg ring-2 ring-background">
+                <span
+                  aria-hidden="true"
+                  className="absolute -top-1.5 -right-1.5 h-5 w-5 bg-destructive text-primary-foreground rounded-full text-[10px] flex items-center justify-center font-black shadow-lg ring-2 ring-background"
+                >
                   {aprovacoesPendentes > 9 ? '9+' : aprovacoesPendentes}
                 </span>
               )}

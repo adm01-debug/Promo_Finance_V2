@@ -74,7 +74,10 @@ describe('BackButton', () => {
   it('placement resolve tamanho e variante sem props avulsas', () => {
     const { rerender } = renderWithRouter(<BackButton placement="header" />);
     const header = screen.getByRole('button', { name: /voltar/i });
-    expect(header.className).toContain('h-7');
+    // N-063: 44px de alvo de toque no app-bar mobile, não os 28px de `sm`.
+    expect(header.className).toContain('h-11');
+    expect(header.className).toContain('w-11');
+    expect(header.querySelector('svg')?.getAttribute('class')).toContain('h-5');
     expect(header.parentElement?.className).toContain('-ml-1');
 
     rerender(
@@ -133,6 +136,14 @@ describe('BackButton', () => {
     renderWithRouter(<BackButton className="my-custom-class" />);
     const btn = screen.getByRole('button', { name: /voltar/i });
     expect(btn.parentElement?.className).toContain('my-custom-class');
+  });
+
+  it('header com rótulo usa o tamanho do Button, não a caixa só-ícone', () => {
+    renderWithRouter(<BackButton placement="header" showLabel />);
+    const btn = screen.getByRole('button', { name: /voltar/i });
+    expect(btn.className).toContain('w-full');
+    expect(btn.className).not.toContain('h-11');
+    expect(btn.querySelector('svg')?.getAttribute('class')).toContain('h-3.5');
   });
 
   it('falls back to "/" for unknown routes', () => {
