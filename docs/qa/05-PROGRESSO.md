@@ -77,7 +77,7 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 | 059   | Gate de CI que reprova verify_jwt = false sem justificativa em…          | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 060   | Trilha de auditoria de anomalias: registrar no logger a falha de…        | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
 | 061   | Reabertura em lote de anomalias: recordId com ids concatenados quebra o… | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 062   | Extrair resolverEmpresaDoUsuario para…                                   | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
+| 062   | Extrair resolverEmpresaDoUsuario para…                                   | 1    | não       | em PR     | `claude/fix-qa-integracoes-062-040726-1200`                      | pendente  | ver bloco `062`                                                      |
 | 063   | bling-proxy: callback OAuth para de apagar os tokens de todas as…        | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
 | 064   | bling-proxy: getValidAccessToken passa a exigir a empresa do chamador…   | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
 | 065   | bling-proxy: revogar_token deixa de poder revogar a credencial de outra… | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
@@ -360,6 +360,64 @@ Os 16 achados refutados pela verificação adversarial não entram nesta tabela:
 ## Evidências por etapa
 
 Saída literal dos comandos de verificação, colada no PR da etapa. Etapa com `Precisa de aprovação humana: sim` fica no máximo `em PR` até o aval do dono.
+
+### 062 · Extrair resolverEmpresaDoUsuario para `_shared`
+
+Helper movido de `supabase/functions/bitrix24-sync/index.ts` para `supabase/functions/_shared/empresa-usuario.ts` (etapa 062 do plano de QA) para as etapas 063–066 usarem a mesma regra de empresa. O corpo é idêntico ao original — a única mudança é a tipagem do client, que deixa de ser `any`.
+
+Arquivos: `supabase/functions/_shared/empresa-usuario.ts` (novo), `supabase/functions/_shared/empresa-usuario_test.ts` (novo), `supabase/functions/bitrix24-sync/index.ts` (import + remoção da função local).
+
+**Antes** — a função era privada de uma única função:
+
+```
+$ grep -c 'async function resolverEmpresaDoUsuario' supabase/functions/bitrix24-sync/index.ts
+1
+```
+
+**Depois** — nenhuma cópia local; só o import:
+
+```
+$ grep -c 'async function resolverEmpresaDoUsuario' supabase/functions/bitrix24-sync/index.ts
+0
+```
+
+Type-check dos dois arquivos (`deno check`, Deno 2.9.8):
+
+```
+$ deno check --no-lock supabase/functions/_shared/empresa-usuario.ts
+Check supabase/functions/_shared/empresa-usuario.ts
+exit=0
+
+$ deno check --no-lock supabase/functions/bitrix24-sync/index.ts
+exit=0
+```
+
+Teste do helper (4 casos: vínculo único, vínculo padrão entre dois, sem vínculo ativo, erro do PostgREST):
+
+```
+$ deno test --no-config --no-lock --allow-env --allow-read --allow-net \
+    supabase/functions/_shared/empresa-usuario_test.ts supabase/functions/bitrix24-sync/
+ok | 4 passed | 0 failed (6ms)
+exit=0
+```
+
+Lint:
+
+```
+$ deno lint --no-config --rules-exclude=no-import-prefix,no-explicit-any,no-unused-vars,prefer-const,require-await \
+    supabase/functions/_shared/empresa-usuario.ts \
+    supabase/functions/_shared/empresa-usuario_test.ts \
+    supabase/functions/bitrix24-sync/index.ts
+Checked 3 files
+```
+
+Diff (o helper sai de `index.ts` sem alteração de comportamento):
+
+```
+$ git diff --stat -- supabase/
+ supabase/functions/bitrix24-sync/index.ts | 34 +++++--------------------------
+ 1 file changed, 5 insertions(+), 29 deletions(-)
+```
 
 ### 078 · índice UNIQUE (empresa_id, idempotency_key) em asaas_transfers
 

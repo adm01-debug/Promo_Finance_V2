@@ -11,6 +11,7 @@ import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability, segundoPlano } from '../_shared/edge-observability.ts';
 import { respostaIntegracaoDesativada } from '../_shared/resilience.ts';
+import { resolverEmpresaDoUsuario } from '../_shared/empresa-usuario.ts';
 const log = createLogger('bitrix24-sync');
 
 interface BitrixResponse {
@@ -181,36 +182,11 @@ async function testConnection(
 }
 
 /**
- * Empresa que o usuario autenticado realmente acessa.
- *
- * O sync roda com service_role, que ignora RLS na escrita. Sem empresa_id nem
- * user_id no payload, o registro entra no banco mas nenhuma policy de leitura
- * o devolve (`empresa_acessivel(empresa_id)` ou `user_id = auth.uid()`), e o
- * cliente importado fica invisivel apesar do contador de sucesso.
- *
- * Nao pega "a primeira empresa cadastrada": resolve pelo vinculo do proprio
- * usuario em user_empresas, preferindo a empresa padrao dele.
+ * A resolucao de empresa vive em `_shared/empresa-usuario.ts` (etapa 062 do
+ * plano de QA) para as demais integracoes usarem a mesma regra: service_role
+ * ignora RLS na escrita, entao o registro precisa sair com empresa_id ou
+ * user_id, senao nenhuma policy o devolve.
  */
-async function resolverEmpresaDoUsuario(supabase: any, userId: string): Promise<string> {
-  const { data, error } = await supabase
-    .from('user_empresas')
-    .select('empresa_id, is_default')
-    .eq('user_id', userId)
-    .eq('ativo', true)
-    .order('is_default', { ascending: false })
-    .limit(1)
-    .maybeSingle();
-  if (error) {
-    throw new Error(`resolver empresa do usuario: ${error.message}`);
-  }
-  const empresaId = data?.empresa_id as string | undefined;
-  if (!empresaId) {
-    throw new Error(
-      'Usuario autenticado nao tem empresa ativa vinculada em user_empresas — vincule antes de sincronizar'
-    );
-  }
-  return empresaId;
-}
 
 async function syncDeals(
   supabase: any,
