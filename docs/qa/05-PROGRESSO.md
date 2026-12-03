@@ -30,7 +30,7 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 | 012   | Lote 4: anexos, auditoria, cobrança                                      | 2    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 013   | Lote 5: zerar a lista do inventário                                      | 2    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 014   | Gate de CI para `empresa_id`                                             | 8    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 015   | Matriz papel → capacidade                                                | 3    | não       | aberta    | —                                                                | —         | —                                                                    |
+| 015   | Matriz papel → capacidade                                                | 3    | não       | concluída | [06-MATRIZ_PAPEIS.md](./06-MATRIZ_PAPEIS.md)                      | ver bloco | 589 policies lidas em produção; 8 papéis, todos com uso; 4 divergências citadas |
 | 016   | Decidir o vocabulário de papéis                                          | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 017   | Policies 1: `clientes`, `notas_fiscais`                                  | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 018   | Policies 2: `query_telemetry`                                            | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
@@ -700,6 +700,51 @@ ls: cannot access 'package-lock.json': No such file or directory
 
 `docs/agentes/mapa-repo.md` não foi tocado: já declarava o bun. A vendorização do `xlsx` ficou como está.
 
+### 015 · Matriz papel -> capacidade
+
+**O que mudou**: docs/qa/06-MATRIZ_PAPEIS.md (novo, 34 KB). Descreve as 589 policies
+de public que citam pp_role, agrupadas por papel, tabela e comando.
+
+**De onde veio**: SELECT tablename, policyname, cmd, roles, qual, with_check FROM
+pg_policies WHERE schemaname = 'public' via Management API no projeto
+`bwwbeyolnnzppeuhgkcd`, em 2026-12-03, main em `dc25f9ef6`.
+
+**As quatro divergências do ACH-DB-04, todas citadas com nome de policy**:
+
+1. query_telemetry exige manager (forma A) enquanto clientes e 
+otas_fiscais
+   aceitam dmin, financeiro, operacional (forma B) - quem é inanceiro não lê
+   telemetria e quem é manager não gerencia cliente.
+2. 
+otas_fiscais_tenant_delete aceita dmin ou manager, mas o ALL da mesma
+   tabela (Operacional+ can manage notas_fiscais) omite manager.
+3. nexos_financeiros usa só a forma B (dmin, financeiro, operacional), então o
+   manager que apaga a nota não pode mexer no anexo dela.
+4. uth_logs, ate_limit_logs e webhook_events misturam manager/operator/
+   iewer com dmin dentro da mesma policy - as duas famílias convivem.
+
+**Contagem final por papel** (menções em policies):
+
+| papel | menções | tabelas distintas |
+| ----- | ------: | ----------------: |
+| dmin | 360 | 218 |
+| manager | 41 | 20 |
+| operator | 13 | 9 |
+| iewer | 3 | 3 |
+| inanceiro | 103 | 57 |
+| operacional | 15 | 12 |
+| isualizador | 2 | 2 |
+| contador | 2 | 2 |
+
+**Nenhum dos 8 valores do pp_role está sem uso em policy** - logo a etapa 022
+("aposentar rótulos mortos") não pode ser feita só apagando valor do enum: toda
+tabela que usa o rótulo precisa migrar antes.
+
+**O que este bloco NÃO decide**: qual vocabulário vence. Isso é a etapa 016 e
+depende de decisão do dono (manager=inanceiro? operator=operacional?
+iewer=isualizador?).
+
+---
 ## Desvios
 
 | Data | Etapa | O que mudou | Motivo | Autorizou |
