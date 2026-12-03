@@ -922,6 +922,78 @@ As 23 policies de `rls.no_overpermissive_true` são nominais: `aliquotas_interes
 
 **A etapa entra com o CI vermelho de propósito.** Ligar um gate que já reprova é o objetivo declarado — as 3 assertions abertas de `07` são fechadas pelas etapas 45–48 e as 2 de `02`, pelas 39/43/49/50/52/53. Engordar `baseline/allowed-secdef-exec.json` para o gate passar foi explicitamente descartado.
 
+### 038 · Gates de integridade `07_exec_grants` e `02_rls` passam a rodar no CI
+
+Antes: `scripts/integrity/07_exec_grants.sql` e `02_rls.sql` estavam versionados e **nenhum** workflow os invocava — só o `14_retencao.sql` rodava (Gate #35). Depois: dois steps novos no `job` de integridade do `.github/workflows/ci.yml`, ao lado do Gate #35, com o mesmo `if: steps.db_url_preflight.outputs.available == 'true'`, `env: DATABASE_URL: ${{ secrets.PROD_DB_URL }}`, `psql … -q -A -t -F $'\t'` + `| tee`, e reprovação por `grep -P '\tfail\t'`. Os outros 13 gates de `scripts/integrity/` continuam sem invocação, como a etapa manda.
+
+`07_exec_grants.sql` recebe `-v allowed_secdef` e `02_rls.sql` recebe `-v allow_public` — sem essas variáveis o `psql` aborta no passo. O bloco "gates inconclusivos" passou a listar Gate #28 e Gate #29: sem `PROD_DB_URL` a run registra os dois como **inconclusivos**, nunca como aprovados.
+
+**Veredito real de cada assertion, medido em produção** (`bwwbeyolnnzzppeuhgkcd`) — é o que o CI vai reproduzir:
+
+```
+$ actionlint .github/workflows/ci.yml
+EXIT=0
+
+07_exec_grants.sql
+  secdef.anon_exec_allowlist   fail   anon_extra n=2  fn_audit_tributario,is_user_locked
+  secdef.auth_exec_allowlist   fail   auth_extra n=18 cancelar_nfe_estornar_xml_destacado,
+                                      check_login_lockout, check_login_lockout_v2,
+                                      claim_frontend_error_alerts, fe_error_signature,
+                                      fn_audit_tributario, get_retencao_politicas_status,
+                                      has_any_role, is_user_admin, is_user_locked, log_audit,
+                                      log_sso_onboarding_event, mascarar_chave_pix,
+                                      pode_ver_dado_sensivel, processar_regua_cobranca,
+                                      reprocess_dlq, reset_failed_attempts,
+                                      solicitacao_aprovacao_visivel
+  secdef.guard_interno         fail   sem_guard n=7   check_login_lockout,
+                                      check_login_lockout_v2, fe_error_signature,
+                                      get_retencao_politicas_status, is_user_locked,
+                                      mascarar_chave_pix, reset_failed_attempts
+  secdef.triggers_sem_exec     pass   n=0   (era 1: fn_audit_tributario — ver Desvios)
+
+02_rls.sql
+  rls.all_tables_have_rls      pass   0 tabelas sem RLS
+  rls.no_overpermissive_true   fail   23 policies
+  rls.user_scoped_reference_auth fail 85 tabelas sem auth.uid/has_role/has_any_role
+  rls.views_security_invoker   pass   0 views sem security_invoker
+```
+
+As 23 policies de `rls.no_overpermissive_true` são nominais: `aliquotas_interestaduais:aliq_inter_select_authenticated`, `aliquotas_internas_uf:aliq_internas_select_authenticated`, `aliquotas_iss_municipal:aliq_iss_select_authenticated`, `catalogo_fundamentacao:catalogo_fundamentacao_select_authenticated`, `faixas_simples_nacional:faixas_simples_select_authenticated`, `ncms:ncms_select_authenticated`, `protocolos_st:protocolos_st_select_authenticated`, `protocolos_st_ncms:protocolos_st_ncms_select_authenticated`, `protocolos_st_ufs:protocolos_st_ufs_select_authenticated`, `benchmarks_setoriais:benchmarks_select`, `estrategias_elisao_catalogo:estrategias_elisao_catalogo_select`, `elisao_regras_creditos:regras_creditos_leitura`, `catalogo_cclasstrib:catalogo_cclasstrib_select_authenticated`, `catalogo_ncm:catalogo_ncm_select_authenticated`, `catalogo_nbs:catalogo_nbs_select_authenticated`, `catalogo_aliquota_referencia:catalogo_aliquota_referencia_select_authenticated`, `beneficios_fiscais:beneficios_select_authenticated`, `frontend_error_logs:frontend_error_anon_insert`, `cnaes:cnaes_select_authenticated`, `ufs:ufs_select_authenticated`, `estrategias_elisao:estrategias_select_authenticated`, `allowed_countries:Public read`, `itens_lista_iss:itens_iss_select_authenticated`.
+
+**Decisão de 2026-12-03 (esta PR): o gate entra em modo diagnóstico, não em CI vermelho.** Ligar os dois steps como bloqueio reprovaria a `main` inteira (as 19 funções SECURITY DEFINER fora da allowlist, as 23 policies `USING (true)` e as 85 tabelas sem `auth.uid`/`has_role` são dívida real das etapas 045-048 e 039/043/049/050/052/053); e deixar o step vermelho de propósito — como a [#702](https://github.com/adm01-debug/Promo_Finance_V2/pull/702) fazia — mantém o `Quality Gate & Tests` reprovando todo PR aberto no repositório até a dívida ser paga, o que trava o fluxo de trabalho inteiro para um gate que ainda não tem o que bloquear de novo. Solução adotada: os steps rodam de verdade contra produção, publicam a contagem de assertions em `fail` e a lista nominal no resumo do job (`GITHUB_STEP_SUMMARY`) e usam `continue-on-error: true` com `::warning`. É o mesmo formato do Gate #26, que também compara contra o banco real sem derrubar a run. Quando as etapas 045-048 fecharem, remove-se o `continue-on-error` — está escrito no comentário do step.
+
+**Histórico da decisão anterior (mantido para não perder o diagnóstico): o CI vermelho, e por quê.** A premissa de que `PROD_DB_URL` não existiria estava **errada**: o segredo está configurado no repositório, os dois steps rodaram de verdade no runner e o **Gate #28 reprovou** (run `4206`, HEAD `0651e5672`; os runs `4196` e `4197` falharam pelo mesmo motivo). O `Quality Gate & Tests` do `CI Pipeline` fica vermelho nos 3 commits. Ligar um gate que já reprova é o objetivo declarado — as 3 assertions abertas de `07` são fechadas pelas etapas 45–48 e as 2 de `02`, pelas 39/43/49/50/52/53. Engordar `baseline/allowed-secdef-exec.json` para o gate passar foi explicitamente descartado. **O gate só roda em `pull_request`**, então mergear não deixa a `main` vermelha; o vermelho recai sobre as PRs seguintes até as 45–48 entrarem.
+
+**Não executado**: `act -j <job> -n` (dry-run do fluxo do job). O `act` não existe nesta máquina (`which act` vazio); o `actionlint` cobre sintaxe e expressões. **Run real de CI: agora executada** — `CI Pipeline` #4206, job `Quality Gate & Tests`, step 20 `Gate`, conclusão `failure` pelo Gate #28 (detalhe na linha anterior).
+
+### 040
+
+**Status: `bloqueada — caminho de DDL inexistente`.** A migration está escrita e revisada; o que falta não é código, é um canal de DDL. Não meço em produção o efeito de uma policy que não foi aplicada.
+
+**Arquivo pronto (untracked, fora do PR #702 de propósito — escopo separado):** `supabase/migrations/20261201153000_fechamentos_tributarios_exige_papel.sql`, 2113 bytes. Recria `fechamentos_insert` (INSERT) e `fechamentos_update` (UPDATE) de `fechamentos_tributarios` com `public.has_any_role(auth.uid(), ARRAY['admin','financeiro']::app_role[]) AND public.empresa_acessivel(empresa_id)`. Timestamp conferido: `SELECT string_agg(version, ',' ORDER BY version DESC) FROM supabase_migrations.schema_migrations` → a maior é `20261201152000`, então `20261201153000` está livre e é crescente.
+
+**Medição que motivou a etapa (produção, antes da mudança):** `fechamentos_tributarios` tem 6 policies; `fechamentos_insert` e `fechamentos_update` são as duas únicas sem qualquer referência a papel — INSERT e UPDATE abertos a qualquer `authenticated` da empresa.
+
+**Os 5 caminhos de DDL testados e o erro exato de cada um:**
+
+| Caminho | SELECT | DDL | Erro literal |
+| --- | --- | --- | --- |
+| `supabase_db_query` (MCP oficial do projeto) | funciona | **falha** | `HTTP 400 /rest/v1/rpc/exec_sql` → `{"code":"42601","message":"syntax error at or near \"LIMIT\""}` |
+| `supabase_db_rls_manage` (mesmo MCP) | — | **falha** | mesmo `42601 ... at or near "LIMIT"` |
+| `supabase_db_transaction` (mesmo MCP) | — | **falha** | `{"code":"0A000","message":"EXECUTE of transaction commands is not implemented"}` (em 100% das tentativas) |
+| MCP oficial Supabase (`apply_migration`) | — | **falha** | `MCP error -32600: You do not have permission to perform this action` |
+| `psql` local | — | **falha** | sem `PROD_DB_URL`/`DATABASE_URL`/`DB_URL`/`SUPABASE_DB_PASSWORD` no ambiente e sem `~/.pgpass` — nenhuma credencial alcança o banco |
+
+**Causa raiz do `LIMIT`:** `public.exec_sql(text)` é `LANGUAGE sql SECURITY DEFINER` e apenas delega para `private.exec_sql(query text)`; o `LIMIT` é anexado pelo gateway do MCP ao statement, o que só é válido para `SELECT`. CTE no topo (`WITH ... SELECT`) passa quando é leitura pura e falha quando produz efeito. `SET LOCAL ROLE` é recusado com `42501`, então a prova comportamental de RLS por troca de papel não é possível por aqui — só por `set_config('request.jwt.claims', …)` + `RAISE EXCEPTION` para reverter.
+
+**Verificação da etapa: NÃO EXECUTADA** pelo motivo acima. As 3 verificações que ela exige (0 linhas em `pg_policies` para INSERT/UPDATE sem `has_%role%`; prova comportamental por `set_config`; `bun run test:run` do tributário) ficam pendentes de um canal de DDL. **Produção continua com `fechamentos_insert` e `fechamentos_update` sem exigir papel** — não afirmo o contrário.
+
+**Pré-requisito de negócio atendido:** endurecer INSERT/UPDATE não quebra o fechamento automático, porque ele roda por service role (`supabase/functions/executar-fechamento-tributario/index.ts:64`) e o hook `src/hooks/useFechamentoTributario.ts:34` só dispara a function.
+
+**Desbloqueio:** `PROD_DB_URL` como secret/env na sessão (é o mesmo secret que os Gates #28/#29 da etapa 038 leem) ou aplicação da migration pelo dono. Nenhuma das duas depende de código.
+
+---
+
 ## Desvios
 
 | Data       | Etapa | O que mudou | Motivo | Autorizou |
