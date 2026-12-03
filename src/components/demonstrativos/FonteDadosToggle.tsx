@@ -4,6 +4,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/comp
 import { Badge } from '@/components/ui/badge';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import type { FonteDemonstrativo } from '@/hooks/useDemonstrativosContabeis';
+import { formatNumber } from '@/lib/formatters';
 
 interface Props {
   value: FonteDemonstrativo;
@@ -74,7 +75,7 @@ export const FonteDadosToggle = ({ value, onChange, totalPartidas, hasContabilid
             variant="outline"
             className="ml-auto bg-primary/5 border-primary/20 text-primary font-bold px-3 py-1 rounded-lg"
           >
-            {totalPartidas.toLocaleString()} partidas processadas
+            {formatNumber(totalPartidas)} partidas processadas
           </Badge>
         )}
       </div>
