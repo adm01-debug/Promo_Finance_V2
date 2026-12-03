@@ -16,12 +16,12 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 
 | Etapa | Título curto                                                             | Onda | Aprovação | Status    | Branch / PR                                                      | Commit    | Evidência                                                            |
 | ----- | ------------------------------------------------------------------------ | ---- | --------- | --------- | ---------------------------------------------------------------- | --------- | -------------------------------------------------------------------- |
-| 001   | Inventário executável de `empresa_id`                                    | 1    | não       | em PR     | `claude/feat-isolamento-empresa-inventario-261203-1900`          | —         | ver bloco `001`                                                      |
+| 001   | Inventário executável de `empresa_id`                                    | 1    | não       | concluída | [#697](https://github.com/adm01-debug/Promo_Finance_V2/pull/697) | `a09a221` | ver bloco `001`                                                      |
 | 002   | Piloto do predicado em `movimentacoes`                                   | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 003   | `clientes`: fechar insert sem empresa                                    | 1    | sim       | concluída | [#660](https://github.com/adm01-debug/Promo_Finance_V2/pull/660) | `00f1d69` | ver bloco `003`                                                      |
 | 004   | `clientes`: trocar as `tenant_*`                                         | 1    | sim       | concluída | [#659](https://github.com/adm01-debug/Promo_Finance_V2/pull/659) | `79c7ef2` | ver bloco `004`                                                      |
 | 005   | `clientes`: aposentar `owner_*`                                          | 1    | sim       | concluída | [#667](https://github.com/adm01-debug/Promo_Finance_V2/pull/667) | `b1f0b6e` | ver bloco `005`                                                      |
-| 006   | `fornecedores`: backfill de `empresa_id`                                 | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
+| 006   | `fornecedores`: backfill de `empresa_id`                                 | 1    | sim       | concluída | [#698](https://github.com/adm01-debug/Promo_Finance_V2/pull/698) | —         | ver bloco `006` (dispensada por já estar aplicada)                   |
 | 007   | `fornecedores`: predicado por empresa                                    | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 008   | `fornecedores`: caso novo no teste RLS                                   | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
 | 009   | Lote 1: `notas_fiscais`, `nfe_recebidas`                                 | 2    | sim       | aberta    | —                                                                | —         | —                                                                    |
@@ -582,6 +582,35 @@ max(version)       20261201152000
 ```
 
 As três migrations de `clientes` (`20261201150000_clientes_insert_exige_empresa`, `20261201151000_clientes_tenant_predicado_unico`, `20261201152000_clientes_aposenta_owner_e_trava_empresa`) estão no ledger do Supabase. Medido em `pg_policies` para `public.clientes`: 8 policies, `empresa_id` com `is_nullable = NO`. Ou seja, o "NÃO VERIFICADO" desta nota está resolvido: 003, 004 e 005 estão de fato aplicadas em produção.
+
+### 006 · `fornecedores`: preencher `empresa_id` dos registros existentes
+
+**Dispensada por já estar aplicada em produção.** Nenhum DDL nesta etapa; só medição.
+
+O plano afirma que "os fornecedores existentes estão todos sem empresa" e manda preencher por `user_empresas`. Medido em 2026-12-03:
+
+```
+$ SELECT count(*), count(empresa_id), count(*) FILTER (WHERE empresa_id IS NULL)
+  FROM public.fornecedores;
+total=5  com_empresa=5  sem_empresa=0
+
+$ SELECT count(*) FROM public.fornecedores f
+  WHERE NOT EXISTS (SELECT 1 FROM public.empresas e WHERE e.id = f.empresa_id);
+fornecedores_com_empresa_invalida=0
+```
+
+Ou seja: os 5 registros já têm `empresa_id` e todos apontam para empresa existente. O trabalho da etapa foi feito antes desta leva pela migration `20261130033000_isola_fornecedores_por_empresa` (também existe `20261116200000_fornecedores_empresa_id_reconcilia`), ambas registradas no ledger do Supabase.
+
+**Segunda divergência** (regra 2 do executor): a etapa 006 manda "não tocar nas policies `fornecedores_owner_*`". Essas policies **não existem mais**. Medido em `pg_policies`:
+
+```
+fornecedores_tenant_select  SELECT  {authenticated}  qual = empresa_acessivel(empresa_id)
+fornecedores_tenant_manage  ALL     {authenticated}  qual = has_any_role(uid(), [admin,financeiro,operacional]) AND empresa_acessivel(empresa_id)
+```
+
+São 2 policies, ambas já no predicado canônico e com papel — o objeto da etapa 007 também já está cumprido.
+
+**Não executado**: `UPDATE` de backfill — não há linha para atualizar. Se o `empresa_id` de `fornecedores` ainda aceitasse nulo, o backfill faria falta; conferido: `information_schema.columns` traz `is_nullable = YES` (a coluna continua anulável), mas nenhuma linha usa esse escape. Fechar a nulidade é assunto da etapa 007, não desta.
 
 ### 001 · Inventário executável de `empresa_id` fora do predicado único
 
