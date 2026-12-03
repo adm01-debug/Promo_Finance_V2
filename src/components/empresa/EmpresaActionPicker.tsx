@@ -64,28 +64,22 @@ export function EmpresaActionPicker({
     try {
       const aceitouRecomendacao = empresaId === recomendadaId;
       const rec = ranking.find((r) => r.empresaId === empresaId);
-      const {
-        data: { user },
-      } = await supabase.auth.getUser();
       // eslint-disable-next-line local/no-floating-supabase-write -- débito de integridade de escrita, herdado do inventário da Etapa 15
-      await supabase.from('audit_logs').insert([
-        {
-          user_id: user?.id ?? null,
-          action: 'empresa_action_pick',
-          table_name: 'empresas',
-          record_id: empresaId,
-          details: `Operação ${contexto.tipo} por ${empresaId}${aceitouRecomendacao ? ' (aceitou sugestão IA)' : ' (rejeitou sugestão IA)'}`,
-          new_data: JSON.parse(
-            JSON.stringify({
-              empresa_id: empresaId,
-              recomendada_id: recomendadaId,
-              aceitou_recomendacao: aceitouRecomendacao,
-              score: rec?.score,
-              contexto,
-            })
-          ),
-        },
-      ]);
+      await supabase.rpc('log_audit', {
+        p_action: 'empresa_action_pick',
+        p_table_name: 'empresas',
+        p_record_id: empresaId,
+        p_details: `Operação ${contexto.tipo} por ${empresaId}${aceitouRecomendacao ? ' (aceitou sugestão IA)' : ' (rejeitou sugestão IA)'}`,
+        p_new_data: JSON.parse(
+          JSON.stringify({
+            empresa_id: empresaId,
+            recomendada_id: recomendadaId,
+            aceitou_recomendacao: aceitouRecomendacao,
+            score: rec?.score,
+            contexto,
+          })
+        ) as never,
+      });
     } catch (err) {
       logger.warn('[EmpresaActionPicker] falha ao auditar escolha', err);
     }

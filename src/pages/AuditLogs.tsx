@@ -210,17 +210,13 @@ export default function AuditLogs() {
     total: number
   ) => {
     try {
-      const {
-        data: { user },
-      } = await supabase.auth.getUser();
       // eslint-disable-next-line local/no-floating-supabase-write -- débito de integridade de escrita, herdado do inventário da Etapa 15
-      await supabase.from('audit_logs').insert({
-        user_id: user?.id ?? null,
-        user_email: user?.email ?? null,
-        action: 'EXPORT',
-        table_name: 'audit_logs',
-        details: `Exportação de trilha de auditoria (${formato}) — ${total} registros`,
-        new_data: buildExportMetadata() as never,
+      await supabase.rpc('log_audit', {
+        p_action: 'EXPORT',
+        p_table_name: 'audit_logs',
+        p_record_id: 'export',
+        p_details: `Exportação de trilha de auditoria (${formato}) — ${total} registros`,
+        p_new_data: buildExportMetadata() as never,
       });
     } catch {
       // Falha em log de auditoria não deve bloquear a exportação
