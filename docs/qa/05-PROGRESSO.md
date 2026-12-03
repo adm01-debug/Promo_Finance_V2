@@ -49,7 +49,7 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 | 031   | Declarar um único gerenciador de pacotes                                 | 8    | não       | em PR     | [#672](https://github.com/adm01-debug/Promo_Finance_V2/pull/672) | —         | ver bloco `031`                                                      |
 | 032   | `gerar_lancamento_contabil_automatico()`: parar o drift                  | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 033   | Medir o privilégio da view materializada                                 | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 034   | Cinco índices de chave estrangeira                                       | 6    | sim       | aberta    | —                                                                | —         | —                                                                    |
+| 034   | Cinco índices de chave estrangeira                                       | 6    | sim       | dispensada | —                                                                | —         | os 5 índices já existem em produção: ver bloco `034`               |
 | 035   | Gate: FK nova nasce com índice                                           | 8    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 036   | Migration declara os 4 DROP POLICY que produção já aplicou fora do…      | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 037   | Migration declara os REVOKE EXECUTE que produção já aplicou fora do…     | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
@@ -443,6 +443,40 @@ Corrigido em `supabase/functions/monitorar-erros-frontend/index.ts:178-185`, `su
 
 **Não executado**: nenhum e-mail de teste foi disparado em produção; a prova é a contagem de destinatários acima, não um envio.
 
+### 034 · Cinco índices de chave estrangeira — **divergente: os 5 já existem**
+
+A etapa pede criar cinco índices. Medido em produção (`bwwbeyolnnzppeuhgkcd`) antes de qualquer mudança, **os cinco já estão lá**, com o nome exato que o plano usa:
+
+```
+indice                          tabela.coluna                          existe
+idx_execucoes_cobranca_cliente_id   execucoes_cobranca.cliente_id       true
+idx_asaas_audit_trail_user_id       asaas_audit_trail.user_id           true
+idx_asaas_transfers_user_id         asaas_transfers.user_id             true
+idx_sso_login_attempts_empresa_id   sso_login_attempts.empresa_id       true
+idx_aprovacao_assinaturas_user_id   aprovacao_assinaturas.user_id       true
+```
+
+`indexdef` literal, direto de `pg_indexes`:
+
+```
+CREATE INDEX idx_aprovacao_assinaturas_user_id ON public.aprovacao_assinaturas USING btree (user_id)
+CREATE INDEX idx_asaas_audit_trail_user_id ON public.asaas_audit_trail USING btree (user_id)
+CREATE INDEX idx_asaas_transfers_user_id ON public.asaas_transfers USING btree (user_id)
+CREATE INDEX idx_execucoes_cobranca_cliente_id ON public.execucoes_cobranca USING btree (cliente_id)
+CREATE INDEX idx_sso_login_attempts_empresa_id ON public.sso_login_attempts USING btree (empresa_id)
+```
+
+Estado do banco no momento da medição:
+
+```
+total_indexes (public)  766
+total_fks     (public)  266
+```
+
+**Nenhum DDL foi aplicado**: não há o que criar. A contagem `indexes = 766` de `scripts/integrity/baseline/schema-counts.json` já reflete esses índices, então nada muda no manifesto. **A etapa 035 fica desbloqueada sem trabalho pendente** — ela dependia da existência dos índices, que já existe.
+
+Conferência de FKs **realmente** sem índice (cruzamento `pg_constraint` × `pg_index`, primeira coluna da FK), para não descartar a etapa no escuro: apareceram **duas** — `analises_credito.cliente_id` (51 linhas) e `pedidos_compra.aprovado_por` (6 linhas) — e **nenhuma das duas está no plano**. Registradas em `Achados novos`; não consertadas aqui.
+
 ### Fora do plano · trilha de entrega do alerta de performance
 
 Segunda metade do pedido "alerta crítico chega a uma pessoa". A função `notify-performance-alert` registrava o envio em `public.query_telemetry` com as colunas `source`, `message` e `metadata`, **que não existem** nessa tabela (reais: `operation, table_name, rpc_name, duration_ms, record_count, query_limit, query_offset, count_mode, severity, error_message, user_id, created_at, empresa_id`). O insert falhava sempre, dentro de um `try/catch` vazio, e o parâmetro era `Record<string, unknown>`, então o TypeScript não acusava: **nenhuma notificação deixava rastro**.
@@ -747,9 +781,9 @@ depende de decisão do dono (manager=inanceiro? operator=operacional?
 ---
 ## Desvios
 
-| Data | Etapa | O que mudou | Motivo | Autorizou |
-| ---- | ----- | ----------- | ------ | --------- |
-| —    | —     | —           | —      | —         |
+| Data       | Etapa | O que mudou | Motivo | Autorizou |
+| ---------- | ----- | ----------- | ------ | --------- |
+| 2026-12-02 | 034   | Nenhum dos cinco índices foi criado; status `dispensada` | Os 5 índices já existem em produção, com o nome exato do plano (evidência no bloco `034`) | plano (`04-PLANO.md` §"se já existir, pule") |
 
 ## Achados novos
 
@@ -767,6 +801,7 @@ Descobertas feitas durante a execução. **Não** alteram o escopo da etapa em c
 | 2026-12-02 | `docs/PLANO_FRONTEND_190_ETAPAS_2026-11-22.md` (E-063)                              | **Etapa tratada como front-end, mas depende do banco.** O contador de aprovações pendentes (`src/hooks/useAprovacoesPendentesCount.ts:58-70`) não tem como filtrar por empresa: `solicitacoes_aprovacao` **não tem coluna `empresa_id`** (`src/integrations/supabase/types.ts:15518-15531`) e a empresa só é resolvida por `private.solicitacao_aprovacao_empresa_id()` (`supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql:72-82`), que o cliente não pode chamar. Filtrar por `contas_pagar!inner` deixaria de contar toda solicitação ligada a `contas_receber` ou a `entidade_id` — **subcontaria aprovações pendentes**, pior que misturar empresas. Precisa de coluna, view ou RPC: é migration em produção                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | Média                                                                                                                                                                                                                                                                                | não — reclassificar como dependente de banco                                        |
 | 2026-12-02 | `src/hooks/useViews.ts`                                                             | 7 dos 8 hooks do arquivo (`useSaldosContas`, `useDREMensal`, `useFluxoCaixaView`, `useFluxoCaixaDiario`, `useDSOAging`, `useGastosCentroCusto`, `useTransferenciasPainel`) **não têm nenhum consumidor** — só `useMetricasCobranca` é importado (`FilaCobrancasPanel.tsx:15`). Foram fechados fail-closed na [#679](https://github.com/adm01-debug/Promo_Finance_V2/pull/679) para o próximo consumidor não reabrir a brecha; manter ou remover é decisão da E-065 (código morto da camada de dados). Agrava: `docs/qa/03-ACHADOS.md:1199` registra que `vw_fluxo_caixa_diario` devolve **constantes** em produção (2500/1200/1300 por empresa) e é exposta por `useFluxoCaixaDiario`, comentado como "movimentações reais" — plugar esse hook numa tela exibiria número inventado                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | Média                                                                                                                                                                                                                                                                                | não — insumo para E-065; a view precisa de banco                                    |
 | 2026-12-02 | `docs/PLANO_FRONTEND_190_ETAPAS_2026-11-22.md` (E-015)                              | **"Redigir stack" contradiz uma decisão já tomada e documentada no código.** O `beforeSend` do Sentry (`src/lib/error-tracking.ts:223-252`) apaga `request.data`, redige `request.url`, headers, `transaction` e `data.url`/`from`/`to` dos breadcrumbs, com o comentário em `:224-225`: _"Nunca deixa vazar payload de request/response completo (pode conter dado financeiro) — só stack trace e mensagem"_. Ou seja: deixar passar stack e mensagem é escolha deliberada, e é o que dá valor diagnóstico. Na telemetria própria o mesmo: `telemetry.ts:126` já redige a mensagem com `redactPath` e `:128` sanitiza a URL por `urlSanitizada`/`pathSemSegredo`; só o `error_stack` (`:127`) vai cru, pela mesma razão. A outra metade da etapa ("enviar ao Sentry apenas o id do usuário, não o objeto com e-mail") **já está satisfeita de fato**: `errorTracker.setUser` não tem nenhum chamador em produção (só `src/lib/__tests__/error-tracking.test.ts:125`) e nenhum chamador de `captureException` passa `email` no contexto. Atenção ao executar: aplicar `redactPath` direto no stack o **destrói** — ele faz `.split('?')[0]` e o stack é multilinha com `?v=hash` e `:linha:coluna` no fim. Precisaria de um redator por quadro que preserve arquivo e linha, que é o risco que o próprio lote aponta | Baixa                                                                                                                                                                                                                                                                                | não — virou pergunta de decisão (manter stack no Sentry?), não lacuna de engenharia |
+| 2026-12-02 | `public.analises_credito.cliente_id`, `public.pedidos_compra.aprovado_por` | **Duas FKs sem índice, fora do escopo da 034.** Cruzamento `pg_constraint` (`contype='f'`) × `pg_index` na primeira coluna da FK devolve iguais `analises_credito_cliente_id_fkey` (tabela com 51 linhas) e `pedidos_compra_aprovado_por_fkey` (6 linhas). Nenhuma das duas está no texto da etapa 034, que listava outras cinco tabelas e já está satisfeita. `pedidos_compra.aprovado_por` é o caso mais sensível: é filtro natural de "pedidos aprovados por fulano" e sem índice varre a tabela. | Baixa | não |
 
 ## Decisões registradas
 
