@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f6085907e3` · branch `main` · 2026-12-03 23:09 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `382cb8d3f7` · branch `main` · 2026-12-03 23:12 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -288,16 +288,13 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `eventos_contabilizacao_log` | eventos_contab_select | SELECT | authenticated | permissive | `public.empresa_acessivel(empresa_id)` |  |
 | `execucoes_regua_cobranca` | execucoes_regua_select | SELECT | authenticated | permissive | `public.empresa_acessivel(empresa_id)` |  |
 | `faixas_simples_nacional` | faixas_simples_select_authenticated | SELECT | authenticated | permissive | `true` |  |
-| `fechamentos_tributarios` | fechamentos_insert | INSERT | authenticated | permissive |  | `public.empresa_acessivel(empresa_id)` |
 | `fechamentos_tributarios` | fechamentos_select | SELECT | authenticated | permissive | `public.empresa_acessivel(empresa_id)` |  |
-| `fechamentos_tributarios` | fechamentos_update | UPDATE | authenticated | permissive | `public.empresa_acessivel(empresa_id)` | `public.empresa_acessivel(empresa_id)` |
 | `glossario_tributario` | glossario_leitura | SELECT | authenticated | permissive | `ativo` |  |
 | `incentivos_fiscais` | incentivos_fiscais_acesso | ALL | authenticated | permissive | `public.empresa_acessivel(empresa_id)` | `public.empresa_acessivel(empresa_id)` |
 | `integration_secrets` | integration_secrets_no_client_access | ALL | authenticated, anon | restrictive | `false` | `false` |
 | `integrity_alerts` | integrity_alerts_service_all | ALL | service_role | permissive | `true` | `true` |
 | `itens_lista_iss` | itens_iss_select_authenticated | SELECT | authenticated | permissive | `true` |  |
 | `ncms` | ncms_select_authenticated | SELECT | authenticated | permissive | `true` |  |
-| `notas_fiscais_ocr` | notas_fiscais_ocr_acesso | ALL | authenticated | permissive | `public.empresa_acessivel(empresa_id)` | `public.empresa_acessivel(empresa_id)` |
 | `operacoes_icms` | operacoes_icms_acesso | ALL | authenticated | permissive | `public.empresa_acessivel(empresa_id)` | `public.empresa_acessivel(empresa_id)` |
 | `per_dcomp` | per_dcomp_acesso | ALL | authenticated | permissive | `public.empresa_acessivel(empresa_id)` | `public.empresa_acessivel(empresa_id)` |
 | `projecoes_reforma` | projecoes_reforma_acesso | ALL | authenticated | permissive | `public.empresa_acessivel(empresa_id)` | `public.empresa_acessivel(empresa_id)` |
@@ -311,7 +308,10 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `solicitacoes_lgpd` | lgpd_owner_insert | INSERT | authenticated | permissive |  | `((user_id = ( SELECT auth.uid() AS uid)) AND ((empresa_id IS NULL) OR public.empresa_acessivel(empresa_id)))` |
 | `solicitacoes_lgpd` | lgpd_scoped_select | SELECT | authenticated | permissive | `((user_id = ( SELECT auth.uid() AS uid)) OR (public.has_role(( SELECT auth.uid() AS uid), 'admin'::public.app_role) AND (empresa_id IS NOT NULL) AND public.empresa_membro_ativo(empresa_id)))` |  |
 | `solicitacoes_lgpd` | lgpd_scoped_update | UPDATE | authenticated | permissive | `(public.has_role(( SELECT auth.uid() AS uid), 'admin'::public.app_role) AND (empresa_id IS NOT NULL) AND public.empresa_membro_ativo(empresa_id))` | `(public.has_role(( SELECT auth.uid() AS uid), 'admin'::public.app_role) AND (empresa_id IS NOT NULL) AND public.empresa_membro_ativo(empresa_id))` |
-| … +534 linhas — lista completa em `context.json` | | | | | | |
+| `sped_contabil_arquivos` | sped_arquivos_insert | INSERT | authenticated | permissive |  | `public.empresa_acessivel(empresa_id)` |
+| `sped_contabil_arquivos` | sped_arquivos_select | SELECT | authenticated | permissive | `public.empresa_acessivel(empresa_id)` |  |
+| `ufs` | ufs_select_authenticated | SELECT | authenticated | permissive | `true` |  |
+| … +530 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 

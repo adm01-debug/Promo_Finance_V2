@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f6085907e39bf9707f5e3c3f90c2c4657e5bb6b9",
+  "commit": "382cb8d3f7059f0f266d3dfa903e2ad1ef71a0d8",
   "branch": "main",
-  "data_commit": "2026-12-03T20:06:35-03:00",
+  "data_commit": "2026-12-03T20:08:13-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "382cb8d",
+    "data": "2026-12-03",
+    "assunto": "fix(db): RLS de notas_fiscais_ocr e fechamentos_tributarios passa a exigir papel (#712)"
+   },
    {
     "sha": "f608590",
     "data": "2026-12-03",
@@ -126,14 +131,9 @@
     "sha": "eacc409",
     "data": "2026-12-02",
     "assunto": "fix: intervalo de progresso vazado no upload derrubava o Quality Gate (#689)"
-   },
-   {
-    "sha": "230e0b4",
-    "data": "2026-12-02",
-    "assunto": "fix: destino de notificação push é conferido contra as rotas reais (#687)"
    }
   ],
-  "arquivos_mudados_7d": 1270,
+  "arquivos_mudados_7d": 1271,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -206,12 +206,12 @@
     "mudancas": 19
    },
    {
-    "arquivo": "package.json",
+    "arquivo": "docs/qa/05-PROGRESSO.md",
     "mudancas": 18
    },
    {
-    "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 17
+    "arquivo": "package.json",
+    "mudancas": 18
    },
    {
     "arquivo": "scripts/integrity/baseline/expected-policies.json",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4466,
+  "arquivos_total": 4467,
   "arquivos_codigo": 2830,
   "linhas_codigo": 499932,
   "rotas": 131,
@@ -326,7 +326,7 @@
   "hooks": 287,
   "edge_functions": 114,
   "tabelas": 321,
-  "migrations": 1115,
+  "migrations": 1116,
   "cron_jobs": 30,
   "testes": 726,
   "workflows": 20,

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f6085907e39bf9707f5e3c3f90c2c4657e5bb6b9",
+  "sha": "382cb8d3f7059f0f266d3dfa903e2ad1ef71a0d8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-03 23:09 UTC",
-  "files_total": 4502,
-  "code_files": 4021,
-  "code_lines": 575932
+  "generated_at": "2026-12-03 23:12 UTC",
+  "files_total": 4503,
+  "code_files": 4022,
+  "code_lines": 576049
  },
  "version": "1.3.2",
- "facts_hash": "5dd8b6a83e49877a",
+ "facts_hash": "f0477d917ebacb8e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -342,7 +342,7 @@
   "languages": {
    ".ts": 1474,
    ".tsx": 1226,
-   ".sql": 1190,
+   ".sql": 1191,
    ".mjs": 69,
    ".py": 46,
    ".js": 16,
@@ -32296,16 +32296,6 @@
     "src": "supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql"
    },
    {
-    "name": "fechamentos_insert",
-    "table": "fechamentos_tributarios",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "public.empresa_acessivel(empresa_id)",
-    "src": "supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql"
-   },
-   {
     "name": "fechamentos_select",
     "table": "fechamentos_tributarios",
     "cmd": "SELECT",
@@ -32313,16 +32303,6 @@
     "mode": "permissive",
     "using": "public.empresa_acessivel(empresa_id)",
     "check": "",
-    "src": "supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql"
-   },
-   {
-    "name": "fechamentos_update",
-    "table": "fechamentos_tributarios",
-    "cmd": "UPDATE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.empresa_acessivel(empresa_id)",
-    "check": "public.empresa_acessivel(empresa_id)",
     "src": "supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql"
    },
    {
@@ -32383,16 +32363,6 @@
     "mode": "permissive",
     "using": "true",
     "check": "",
-    "src": "supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql"
-   },
-   {
-    "name": "notas_fiscais_ocr_acesso",
-    "table": "notas_fiscais_ocr",
-    "cmd": "ALL",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.empresa_acessivel(empresa_id)",
-    "check": "public.empresa_acessivel(empresa_id)",
     "src": "supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql"
    },
    {
@@ -36603,16 +36573,6 @@
     "mode": "permissive",
     "using": "public.has_any_role(auth.uid(), ARRAY['admin', 'financeiro', 'operacional']::app_role[]) AND empresa_membro_ativo(empresa_id)",
     "check": "public.has_any_role(auth.uid(), ARRAY['admin', 'financeiro', 'operacional']::app_role[]) AND empresa_membro_ativo(empresa_id)",
-    "src": "supabase/migrations/20260902210000_fix_rls_cross_tenant_leak_grupo_b1.sql"
-   },
-   {
-    "name": "Usuários atualizam suas próprias NFs OCR",
-    "table": "notas_fiscais_ocr",
-    "cmd": "UPDATE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "(auth.uid() = criado_por OR has_role(auth.uid(), 'admin')) AND empresa_acessivel(empresa_id)",
-    "check": "(auth.uid() = criado_por OR has_role(auth.uid(), 'admin')) AND empresa_acessivel(empresa_id)",
     "src": "supabase/migrations/20260902210000_fix_rls_cross_tenant_leak_grupo_b1.sql"
    },
    {
@@ -52234,6 +52194,7 @@
    "supabase/migrations/20261201151000_clientes_tenant_predicado_unico.sql",
    "supabase/migrations/20261201152000_clientes_aposenta_owner_e_trava_empresa.sql",
    "supabase/migrations/20261201153000_fechar_insert_audit_logs.sql",
+   "supabase/migrations/20261203190000_rls_ocr_e_fechamentos_exige_papel.sql",
    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
    "supabase/tests/sql/catalogos_tributarios.test.sql",
    "supabase/tests/sql/infra.test.sql",
@@ -61815,6 +61776,13 @@
      "regimes_especiais_empresa",
      "retencoes_fonte",
      "split_payment_transacoes"
+    ]
+   },
+   {
+    "src": "supabase/migrations/20261203190000_rls_ocr_e_fechamentos_exige_papel.sql",
+    "tabelas": [
+     "fechamentos_tributarios",
+     "notas_fiscais_ocr"
     ]
    }
   ]
@@ -73463,8 +73431,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1115,
-   "lines": 86209,
+   "files": 1116,
+   "lines": 86326,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -153544,16 +153512,6 @@
     "src": "supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql"
    },
    {
-    "name": "fechamentos_insert",
-    "table": "fechamentos_tributarios",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "public.empresa_acessivel(empresa_id)",
-    "src": "supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql"
-   },
-   {
     "name": "fechamentos_select",
     "table": "fechamentos_tributarios",
     "cmd": "SELECT",
@@ -153561,16 +153519,6 @@
     "mode": "permissive",
     "using": "public.empresa_acessivel(empresa_id)",
     "check": "",
-    "src": "supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql"
-   },
-   {
-    "name": "fechamentos_update",
-    "table": "fechamentos_tributarios",
-    "cmd": "UPDATE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.empresa_acessivel(empresa_id)",
-    "check": "public.empresa_acessivel(empresa_id)",
     "src": "supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql"
    },
    {
@@ -153631,16 +153579,6 @@
     "mode": "permissive",
     "using": "true",
     "check": "",
-    "src": "supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql"
-   },
-   {
-    "name": "notas_fiscais_ocr_acesso",
-    "table": "notas_fiscais_ocr",
-    "cmd": "ALL",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.empresa_acessivel(empresa_id)",
-    "check": "public.empresa_acessivel(empresa_id)",
     "src": "supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql"
    },
    {
@@ -157851,16 +157789,6 @@
     "mode": "permissive",
     "using": "public.has_any_role(auth.uid(), ARRAY['admin', 'financeiro', 'operacional']::app_role[]) AND empresa_membro_ativo(empresa_id)",
     "check": "public.has_any_role(auth.uid(), ARRAY['admin', 'financeiro', 'operacional']::app_role[]) AND empresa_membro_ativo(empresa_id)",
-    "src": "supabase/migrations/20260902210000_fix_rls_cross_tenant_leak_grupo_b1.sql"
-   },
-   {
-    "name": "Usuários atualizam suas próprias NFs OCR",
-    "table": "notas_fiscais_ocr",
-    "cmd": "UPDATE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "(auth.uid() = criado_por OR has_role(auth.uid(), 'admin')) AND empresa_acessivel(empresa_id)",
-    "check": "(auth.uid() = criado_por OR has_role(auth.uid(), 'admin')) AND empresa_acessivel(empresa_id)",
     "src": "supabase/migrations/20260902210000_fix_rls_cross_tenant_leak_grupo_b1.sql"
    },
    {
@@ -173578,11 +173506,9 @@
      "authenticated: ((empresa_id IN ( SELECT profiles.empresa_id FROM profiles WHERE (profiles.id = (SELECT auth.uid())))) OR (EXISTS ( SELECT 1 …"
     ],
     "INSERT": [
-     "authenticated: public.empresa_acessivel(empresa_id)",
      "authenticated: (EXISTS ( SELECT 1 FROM profiles WHERE ((profiles.id = (SELECT auth.uid())) AND (profiles.role = ANY (ARRAY['admin'::text, 's …"
     ],
     "UPDATE": [
-     "authenticated: public.empresa_acessivel(empresa_id)",
      "authenticated: (EXISTS ( SELECT 1 FROM profiles WHERE ((profiles.id = (SELECT auth.uid())) AND (profiles.role = ANY (ARRAY['admin'::text, 's …"
     ],
     "DELETE": [
@@ -174378,22 +174304,17 @@
    "notas_fiscais_ocr": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: public.empresa_acessivel(empresa_id)",
      "authenticated: (EXISTS ( SELECT 1 FROM profiles WHERE ((profiles.id = (SELECT auth.uid())) AND (profiles.role = ANY (ARRAY['admin'::text, 's …",
      "authenticated: ((empresa_id IN ( SELECT profiles.empresa_id FROM profiles WHERE (profiles.id = (SELECT auth.uid())))) OR (EXISTS ( SELECT 1 …"
     ],
     "INSERT": [
      "authenticated: auth.uid() = criado_por",
-     "authenticated: public.empresa_acessivel(empresa_id)",
      "authenticated: (EXISTS ( SELECT 1 FROM profiles WHERE ((profiles.id = (SELECT auth.uid())) AND (profiles.role = ANY (ARRAY['admin'::text, 's …"
     ],
     "UPDATE": [
-     "authenticated: public.empresa_acessivel(empresa_id)",
-     "authenticated: (EXISTS ( SELECT 1 FROM profiles WHERE ((profiles.id = (SELECT auth.uid())) AND (profiles.role = ANY (ARRAY['admin'::text, 's …",
-     "authenticated: (auth.uid() = criado_por OR has_role(auth.uid(), 'admin')) AND empresa_acessivel(empresa_id)"
+     "authenticated: (EXISTS ( SELECT 1 FROM profiles WHERE ((profiles.id = (SELECT auth.uid())) AND (profiles.role = ANY (ARRAY['admin'::text, 's …"
     ],
     "DELETE": [
-     "authenticated: public.empresa_acessivel(empresa_id)",
      "authenticated: (EXISTS ( SELECT 1 FROM profiles WHERE ((profiles.id = (SELECT auth.uid())) AND (profiles.role = ANY (ARRAY['admin'::text, 's …",
      "authenticated: has_role(auth.uid(), 'admin') AND empresa_acessivel(empresa_id)"
     ]
@@ -271051,6 +270972,10 @@
    "lines": 38,
    "uses_service_role": true
   },
+  "supabase/migrations/20261203190000_rls_ocr_e_fechamentos_exige_papel.sql": {
+   "path": "supabase/migrations/20261203190000_rls_ocr_e_fechamentos_exige_papel.sql",
+   "lines": 117
+  },
   "supabase/tests/test_harness.js": {
    "path": "supabase/tests/test_harness.js",
    "lines": 454,
@@ -271182,10 +271107,20 @@
   }
  },
  "git": {
-  "sha": "f6085907e39bf9707f5e3c3f90c2c4657e5bb6b9",
+  "sha": "382cb8d3f7059f0f266d3dfa903e2ad1ef71a0d8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "382cb8d",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix(db): RLS de notas_fiscais_ocr e fechamentos_tributarios passa a exigir papel (#712)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/migrations/20261203190000_rls_ocr_e_fechamentos_exige_papel.sql"
+    ]
+   },
    {
     "sha": "f608590",
     "date": "2026-12-03",
@@ -271485,26 +271420,12 @@
      "src/lib/preload-error-reload.ts",
      "src/main.tsx"
     ]
-   },
-   {
-    "sha": "e12c2bc",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix: Voltar das telas de filtros passa pelo BackButton e ganha 44px no mobile (#678)",
-    "files": [
-     "src/components/navigation/BackButton.tsx",
-     "src/components/navigation/__tests__/BackButton.test.tsx",
-     "src/pages/__tests__/voltar-configuracoes.test.ts",
-     "src/pages/admin/SharedFiltersAdmin.tsx",
-     "src/pages/configuracoes/FiltrosSalvos.tsx",
-     "src/pages/configuracoes/MinhasPreferencias.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    6
+    7
    ],
    [
     ".github/workflows/contexto.yml",
@@ -271525,6 +271446,10 @@
    [
     "eslint.config.js",
     2
+   ],
+   [
+    "supabase/migrations/20261203190000_rls_ocr_e_fechamentos_exige_papel.sql",
+    1
    ],
    [
     "src/components/empresa/EmpresaActionPicker.tsx",
@@ -271576,10 +271501,6 @@
    ],
    [
     ".github/workflows/estado-real.yml",
-    1
-   ],
-   [
-    ".github/workflows/inventario-estado.yml",
     1
    ]
   ]

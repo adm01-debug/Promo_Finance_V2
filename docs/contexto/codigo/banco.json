@@ -9,10 +9,10 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1115,
+ "migrations": 1116,
  "seeds": [],
  "avisos": [
-  "207 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "208 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "ignorado",
@@ -23286,12 +23286,6 @@
      "tipo": "permissive"
     },
     {
-     "nome": "fechamentos_insert",
-     "comando": "insert",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
      "nome": "fechamentos_select",
      "comando": "select",
      "para": "authenticated",
@@ -23306,12 +23300,6 @@
     {
      "nome": "fechamentos_tributarios_select_own",
      "comando": "select",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "fechamentos_update",
-     "comando": "update",
      "para": "authenticated",
      "tipo": "permissive"
     }
@@ -31865,12 +31853,6 @@
      "tipo": "permissive"
     },
     {
-     "nome": "notas_fiscais_ocr_acesso",
-     "comando": "all",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
      "nome": "notas_fiscais_ocr_all_admin",
      "comando": "all",
      "para": "authenticated",
@@ -31879,12 +31861,6 @@
     {
      "nome": "notas_fiscais_ocr_select_own",
      "comando": "select",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Usuários atualizam suas próprias NFs OCR",
-     "comando": "update",
      "para": "authenticated",
      "tipo": "permissive"
     },
