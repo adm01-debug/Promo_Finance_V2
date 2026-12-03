@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "a463736000a9cde425c8ed7694c871f0c13a97e9",
+  "sha": "0e517e1c37f4fb46102a3fed6f10e02cb2718044",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-03 16:58 UTC",
+  "generated_at": "2026-12-03 17:03 UTC",
   "files_total": 4500,
   "code_files": 4020,
   "code_lines": 575892
@@ -271202,10 +271202,24 @@
   }
  },
  "git": {
-  "sha": "a463736000a9cde425c8ed7694c871f0c13a97e9",
+  "sha": "0e517e1c37f4fb46102a3fed6f10e02cb2718044",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "0e517e1",
+    "date": "2026-12-03",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps): Bump actions/checkout from 5.1.0 to 7.0.1 (#666)",
+    "files": [
+     ".github/workflows/auto-update-pr-branch.yml",
+     ".github/workflows/automation-local.yml",
+     ".github/workflows/contexto.yml",
+     ".github/workflows/estado-real.yml",
+     ".github/workflows/inventario-estado.yml",
+     ".github/workflows/settings-guard.yml"
+    ]
+   },
    {
     "sha": "a463736",
     "date": "2026-12-03",
@@ -272235,22 +272249,12 @@
      "docs/qa/05-PROGRESSO.md",
      "supabase/migrations/20261201151000_clientes_tenant_predicado_unico.sql"
     ]
-   },
-   {
-    "sha": "00f1d69",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "fix: cliente não pode mais ser criado sem empresa (etapa 003) (#660)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/migrations/20261201150000_clientes_insert_exige_empresa.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    7
+    6
    ],
    [
     "eslint.config.js",

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a463736000a9cde425c8ed7694c871f0c13a97e9` (2026-12-03T13:56:08-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0e517e1c37f4fb46102a3fed6f10e02cb2718044` (2026-12-03T13:59:24-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -652,6 +652,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-03 `0e517e1` chore(deps): Bump actions/checkout from 5.1.0 to 7.0.1 (#666)
 - 2026-12-03 `a463736` fix: rascunho do onboarding tributário é por usuário, não por navegador (#681)
 - 2026-12-03 `5f2a97c` chore: regera baseline de contagens com a funcao criada em producao (#701)
 - 2026-12-03 `a09a221` chore: gate executavel do isolamento por empresa_id (etapa 001) (#697)
@@ -666,7 +667,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-02 `8a86a46` feat: sair de cadastro de cliente ou fornecedor preenchido pede confirmação (#686)
 - 2026-12-02 `a540e92` fix: teste instável da guarda do extrato reprovava o Quality Gate de qualquer PR (#685)
 - 2026-12-02 `27b5f3a` fix: erro de consulta deixa de virar "nenhum registro" em mais 3 telas (#684)
-- 2026-12-02 `ccd04a8` fix: chunk de build anterior recarrega a aba em vez de deixar tela branca (#683)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
