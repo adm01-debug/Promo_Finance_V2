@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e41cbbe67bc17c9846666aeaaab4034f4fd2a3c3` (2026-12-03T16:27:20-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `76f3dff25b64ff131d1fb531896012953818d21b` (2026-12-03T17:37:31-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 4465 |
 | arquivos_codigo | 2830 |
-| linhas_codigo | 499930 |
+| linhas_codigo | 499942 |
 | rotas | 131 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -480,8 +480,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - scripts/integrity/baseline/schema-counts.json (20)
 - bun.lock (19)
 - package.json (18)
+- docs/qa/05-PROGRESSO.md (16)
 - scripts/integrity/baseline/expected-policies.json (15)
-- docs/qa/05-PROGRESSO.md (14)
 - src/integrations/supabase/types.ts (10)
 - supabase/functions/_shared/contract-coverage_test.ts (10)
 - docs/receitafederal/PLANO_100_ETAPAS_RT_RFB.md (9)
@@ -652,6 +652,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-03 `76f3dff` fix(deps): fixa cookie 1.1.1 no msw e destrava os E2E do react-router (#706)
+- 2026-12-03 `53d3d58` chore: registra etapa 006 como dispensada e fecha a 001 no ledger (#699)
+- 2026-12-03 `14b4b73` chore(qa): registra etapa 034 como dispensada (#700)
+- 2026-12-03 `d246d4d` fix(teste): inline do zod no vitest resolve import quebrado (#703)
 - 2026-12-03 `e41cbbe` chore(deps): bumps pendentes do dependabot em uma única PR (#709)
 - 2026-12-03 `4068f50` docs(qa): matriz papel -> capacidade derivada das policies reais (etapa 015) (#708)
 - 2026-12-03 `dc25f9e` fix(ci): baseline de policies em 589 destrava o Quality Gate (#705)
@@ -663,10 +667,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-02 `a0ab245` fix: Voltar devolve a conciliação à transação em que o usuário estava (N-020) (#694)
 - 2026-12-02 `d966552` fix: aba de Demonstrativos passa a viver na URL (N-024) (#693)
 - 2026-12-02 `f996ffc` fix: data e número deixam de seguir o idioma do navegador (E-027) (#692)
-- 2026-12-02 `8a79942` fix: barra inferior marca o item certo em rota filha e ganha rótulos acessíveis (#691)
-- 2026-12-02 `8e213c1` fix: MFA e sessões deixam de falhar em silêncio (E-056) (#690)
-- 2026-12-02 `eacc409` fix: intervalo de progresso vazado no upload derrubava o Quality Gate (#689)
-- 2026-12-02 `230e0b4` fix: destino de notificação push é conferido contra as rotas reais (#687)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

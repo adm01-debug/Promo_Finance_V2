@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e41cbbe67bc17c9846666aeaaab4034f4fd2a3c3",
+  "commit": "76f3dff25b64ff131d1fb531896012953818d21b",
   "branch": "main",
-  "data_commit": "2026-12-03T16:27:20-03:00",
+  "data_commit": "2026-12-03T17:37:31-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "76f3dff",
+    "data": "2026-12-03",
+    "assunto": "fix(deps): fixa cookie 1.1.1 no msw e destrava os E2E do react-router (#706)"
+   },
+   {
+    "sha": "53d3d58",
+    "data": "2026-12-03",
+    "assunto": "chore: registra etapa 006 como dispensada e fecha a 001 no ledger (#699)"
+   },
+   {
+    "sha": "14b4b73",
+    "data": "2026-12-03",
+    "assunto": "chore(qa): registra etapa 034 como dispensada (#700)"
+   },
+   {
+    "sha": "d246d4d",
+    "data": "2026-12-03",
+    "assunto": "fix(teste): inline do zod no vitest resolve import quebrado (#703)"
+   },
    {
     "sha": "e41cbbe",
     "data": "2026-12-03",
@@ -111,29 +131,9 @@
     "sha": "a72a566",
     "data": "2026-12-02",
     "assunto": "feat: wizard do SPED ECD guarda rascunho do passo, como o ECF já fazia (#682)"
-   },
-   {
-    "sha": "e352cd1",
-    "data": "2026-12-02",
-    "assunto": "fix: escopo de empresa fail-closed em 10 consultas que ainda saíam sem filtro (#679)"
-   },
-   {
-    "sha": "51d975b",
-    "data": "2026-12-02",
-    "assunto": "fix: alçada não lida bloqueia o pagamento em vez de liberar (#680)"
-   },
-   {
-    "sha": "7135d8d",
-    "data": "2026-12-02",
-    "assunto": "docs: dois achados novos vistos ao escrever os testes do lote P1 (#677)"
-   },
-   {
-    "sha": "395dc3a",
-    "data": "2026-12-02",
-    "assunto": "docs: useBudget não é mais hook órfão — corrige a auditoria de abril (#676)"
    }
   ],
-  "arquivos_mudados_7d": 1278,
+  "arquivos_mudados_7d": 1264,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -210,12 +210,12 @@
     "mudancas": 18
    },
    {
-    "arquivo": "scripts/integrity/baseline/expected-policies.json",
-    "mudancas": 15
+    "arquivo": "docs/qa/05-PROGRESSO.md",
+    "mudancas": 16
    },
    {
-    "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 14
+    "arquivo": "scripts/integrity/baseline/expected-policies.json",
+    "mudancas": 15
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -270,15 +270,7 @@
     "mudancas": 7
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 6
-   },
-   {
     "arquivo": "env.manifest.json",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "scripts/automation.config.json",
     "mudancas": 6
    },
    {
@@ -296,12 +288,20 @@
    {
     "arquivo": "src/hooks/useAprovacoes.ts",
     "mudancas": 6
+   },
+   {
+    "arquivo": "src/styles/high-contrast.css",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "supabase/functions/contabilizar-evento/index.ts",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 222
+    "commits": 223
    },
    {
     "autor": "Claude",
@@ -309,14 +309,14 @@
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 10
+    "commits": 9
    }
   ]
  },
  "contagens": {
   "arquivos_total": 4465,
   "arquivos_codigo": 2830,
-  "linhas_codigo": 499930,
+  "linhas_codigo": 499942,
   "rotas": 131,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -748,7 +748,7 @@
   },
   "vitest.config.ts": {
    "arquivos": 1,
-   "linhas": 77
+   "linhas": 89
   }
  },
  "maiores_arquivos": [
