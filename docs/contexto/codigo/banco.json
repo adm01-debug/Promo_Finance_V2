@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1114,
+ "migrations": 1115,
  "seeds": [],
  "avisos": [
   "207 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -9919,12 +9919,6 @@
      "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
-    },
-    {
-     "nome": "audit_logs_insert_self_attributed",
-     "comando": "insert",
-     "para": "authenticated",
-     "tipo": "permissive"
     }
    ],
    "indices": [
@@ -9964,7 +9958,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 10,
+   "usada_no_front": 9,
    "usada_em_edges": [
     "_shared",
     "log-sped-bitrix24",
@@ -50679,7 +50673,7 @@
   {
    "nome": "log_audit",
    "definida": true,
-   "usada_em": 5
+   "usada_em": 7
   },
   {
    "nome": "log_sso_onboarding_event",

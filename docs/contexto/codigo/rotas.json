@@ -2179,7 +2179,9 @@
     "frontend_performance_logs",
     "user_active_filters"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "log_audit"
+   ],
    "edges": [],
    "canais_realtime": [],
    "flags": [],

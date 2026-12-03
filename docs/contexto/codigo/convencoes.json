@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(audit): fecha escrita direta em audit_logs e migra front para a RPC log_audit (#704)",
    "chore(deps): Bump actions/download-artifact from 4.3.0 to 8.0.2 (#662)",
    "chore(deps): Bump actions/cache from 5.1.0 to 6.1.0 (#664)",
    "chore(deps): Bump actions/dependency-review-action from 4.7.0 to 5.0.1 (#665)",
-   "infra: cache de node_modules so com chave exata do bun.lock (#674)",
-   "fix(ci): bump do codeql-action 4.39.5 nos três steps (init, autobuild, analyze) (#711)"
+   "infra: cache de node_modules so com chave exata do bun.lock (#674)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

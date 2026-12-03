@@ -3502,7 +3502,7 @@
    "modulo": "components/empresa",
    "arquivos": 3,
    "testes": 0,
-   "linhas": 500,
+   "linhas": 494,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3516,13 +3516,13 @@
    "hooks_definidos": [],
    "edges": [],
    "tabelas": [
-    "audit_logs",
     "empresas",
     "frontend_error_logs",
     "frontend_performance_logs",
     "user_empresas"
    ],
    "rpcs": [
+    "log_audit",
     "registrar_auditoria_config"
    ],
    "buckets": [],
@@ -3542,10 +3542,10 @@
    "papeis": [],
    "diretos": {
     "edges": [],
-    "tabelas": [
-     "audit_logs"
-    ],
-    "rpcs": []
+    "tabelas": [],
+    "rpcs": [
+     "log_audit"
+    ]
    },
    "importado_por_outros_modulos": [
     "components/layout",
@@ -10272,7 +10272,7 @@
    "modulo": "pages",
    "arquivos": 109,
    "testes": 1,
-   "linhas": 20800,
+   "linhas": 20796,
    "itens_menu": [
     "Action Matrix Audit",
     "Alertas",
@@ -11071,6 +11071,7 @@
     "rpcs": [
      "has_role",
      "is_user_locked",
+     "log_audit",
      "reset_failed_attempts"
     ]
    },

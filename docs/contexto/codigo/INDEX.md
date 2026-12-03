@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a9e0b50df1806d33e41f5d0561efa6ba2c0f3eff` (2026-12-03T18:25:52-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f6085907e39bf9707f5e3c3f90c2c4657e5bb6b9` (2026-12-03T20:06:35-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2700), SQL (1189), Markdown (237), JSON (96), JavaScript (86), Python (46), Shell (29), YAML (26)
+- linguagens: TypeScript (2700), SQL (1190), Markdown (237), JSON (96), JavaScript (86), Python (46), Shell (29), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4465 |
+| arquivos_total | 4466 |
 | arquivos_codigo | 2830 |
-| linhas_codigo | 499942 |
+| linhas_codigo | 499932 |
 | rotas | 131 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 287 |
 | edge_functions | 114 |
 | tabelas | 321 |
-| migrations | 1114 |
+| migrations | 1115 |
 | cron_jobs | 30 |
 | testes | 726 |
 | workflows | 20 |
@@ -480,7 +480,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - scripts/integrity/baseline/schema-counts.json (20)
 - bun.lock (19)
 - package.json (18)
-- docs/qa/05-PROGRESSO.md (16)
+- docs/qa/05-PROGRESSO.md (17)
 - scripts/integrity/baseline/expected-policies.json (15)
 - src/integrations/supabase/types.ts (10)
 - supabase/functions/_shared/contract-coverage_test.ts (10)
@@ -652,6 +652,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-03 `f608590` fix(audit): fecha escrita direta em audit_logs e migra front para a RPC log_audit (#704)
 - 2026-12-03 `a9e0b50` chore(deps): Bump actions/download-artifact from 4.3.0 to 8.0.2 (#662)
 - 2026-12-03 `2465280` chore(deps): Bump actions/cache from 5.1.0 to 6.1.0 (#664)
 - 2026-12-03 `918caad` chore(deps): Bump actions/dependency-review-action from 4.7.0 to 5.0.1 (#665)
@@ -666,7 +667,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-03 `dc25f9e` fix(ci): baseline de policies em 589 destrava o Quality Gate (#705)
 - 2026-12-03 `0e517e1` chore(deps): Bump actions/checkout from 5.1.0 to 7.0.1 (#666)
 - 2026-12-03 `a463736` fix: rascunho do onboarding tributário é por usuário, não por navegador (#681)
-- 2026-12-03 `5f2a97c` chore: regera baseline de contagens com a funcao criada em producao (#701)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

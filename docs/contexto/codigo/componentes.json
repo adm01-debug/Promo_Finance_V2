@@ -6835,14 +6835,12 @@
     "EmpresaActionPickerProps"
    ],
    "export_default": null,
-   "linhas": 176,
+   "linhas": 170,
    "dominio": "components/empresa",
    "hooks_locais": [
     "useEmpresaScope"
    ],
-   "tabelas": [
-    "audit_logs"
-   ],
+   "tabelas": [],
    "edges": [],
    "usado_por": 0,
    "orfao": true
@@ -13060,7 +13058,7 @@
     "AuditLogs"
    ],
    "export_default": "AuditLogs",
-   "linhas": 367,
+   "linhas": 363,
    "dominio": "pages",
    "hooks_locais": [
     "useIpMaskPreference",

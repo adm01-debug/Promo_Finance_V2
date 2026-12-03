@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a9e0b50df1806d33e41f5d0561efa6ba2c0f3eff",
+  "sha": "f6085907e39bf9707f5e3c3f90c2c4657e5bb6b9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-03 21:27 UTC",
-  "files_total": 4501,
-  "code_files": 4020,
-  "code_lines": 575904
+  "generated_at": "2026-12-03 23:09 UTC",
+  "files_total": 4502,
+  "code_files": 4021,
+  "code_lines": 575932
  },
  "version": "1.3.2",
- "facts_hash": "a364b6e9339284c5",
+ "facts_hash": "5dd8b6a83e49877a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -342,7 +342,7 @@
   "languages": {
    ".ts": 1474,
    ".tsx": 1226,
-   ".sql": 1189,
+   ".sql": 1190,
    ".mjs": 69,
    ".py": 46,
    ".js": 16,
@@ -32956,16 +32956,6 @@
     "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
    },
    {
-    "name": "audit_logs_insert_self_attributed",
-    "table": "audit_logs",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "((user_id = ( SELECT (SELECT auth.uid()) AS uid)) AND ((user_email IS NULL) OR (user_email = ( SELECT (auth.jwt() ->> 'email'::text)))))",
-    "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
-   },
-   {
     "name": "admin_only_audit_logs_default",
     "table": "audit_logs_default",
     "cmd": "ALL",
@@ -52243,6 +52233,7 @@
    "supabase/migrations/20261201150000_clientes_insert_exige_empresa.sql",
    "supabase/migrations/20261201151000_clientes_tenant_predicado_unico.sql",
    "supabase/migrations/20261201152000_clientes_aposenta_owner_e_trava_empresa.sql",
+   "supabase/migrations/20261201153000_fechar_insert_audit_logs.sql",
    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
    "supabase/tests/sql/catalogos_tributarios.test.sql",
    "supabase/tests/sql/infra.test.sql",
@@ -71978,7 +71969,7 @@
   {
    "module": "src/components",
    "files": 1065,
-   "lines": 176389,
+   "lines": 176383,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -72819,7 +72810,7 @@
   {
    "module": "src/pages",
    "files": 285,
-   "lines": 48859,
+   "lines": 48855,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -73472,8 +73463,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1114,
-   "lines": 86171,
+   "files": 1115,
+   "lines": 86209,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -73951,11 +73942,7 @@
      "src/pages/AuditLogs.tsx",
      "supabase/functions/processar-solicitacao-lgpd/index.ts"
     ],
-    "ref": [
-     "src/components/empresa/EmpresaActionPicker.tsx"
-    ],
     "insert": [
-     "src/pages/AuditLogs.tsx",
      "supabase/functions/_shared/proxy-audit.ts",
      "supabase/functions/log-sped-bitrix24/index.ts",
      "supabase/functions/sso-callback/index.ts",
@@ -78176,9 +78163,11 @@
     "src/pages/Auth.hooks.ts"
    ],
    "log_audit": [
+    "src/components/empresa/EmpresaActionPicker.tsx",
     "src/hooks/useAuditLog.ts",
     "src/hooks/usePlanoContas.ts",
     "src/hooks/useSavedFilters.ts",
+    "src/pages/AuditLogs.tsx",
     "src/pages/admin/shared-filters-admin/audit.ts",
     "supabase/functions/gerar-pacote-evidencias/index.ts"
    ],
@@ -154215,16 +154204,6 @@
     "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
    },
    {
-    "name": "audit_logs_insert_self_attributed",
-    "table": "audit_logs",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "((user_id = ( SELECT (SELECT auth.uid()) AS uid)) AND ((user_email IS NULL) OR (user_email = ( SELECT (auth.jwt() ->> 'email'::text)))))",
-    "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
-   },
-   {
     "name": "admin_only_audit_logs_default",
     "table": "audit_logs_default",
     "cmd": "ALL",
@@ -172351,9 +172330,7 @@
     "SELECT": [
      "authenticated: has_role((SELECT auth.uid()), 'admin'::app_role)"
     ],
-    "INSERT": [
-     "authenticated: ((user_id = ( SELECT (SELECT auth.uid()) AS uid)) AND ((user_email IS NULL) OR (user_email = ( SELECT (auth.jwt() ->> 'email' …"
-    ],
+    "INSERT": [],
     "UPDATE": [],
     "DELETE": []
    },
@@ -176586,6 +176563,7 @@
    "supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql",
    "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql",
    "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql",
+   "supabase/migrations/20261201153000_fechar_insert_audit_logs.sql",
    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
    "supabase/tests/sql/lint_function_repairs.test.sql",
    "supabase/tests/sql/rls_multi_empresa.sql",
@@ -207424,16 +207402,13 @@
   },
   "src/components/empresa/EmpresaActionPicker.tsx": {
    "path": "src/components/empresa/EmpresaActionPicker.tsx",
-   "lines": 177,
+   "lines": 171,
    "exports": [
     "interface EmpresaActionPickerProps",
     "function EmpresaActionPicker"
    ],
-   "tables": [
-    {
-     "table": "audit_logs",
-     "op": "ref"
-    }
+   "rpc": [
+    "log_audit"
    ],
    "doc": "EmpresaActionPicker — selecionar o CNPJ no momento de uma ação (faturar/comprar/emitir boleto). Sempre manual; recomendação da IA tributária destacada e auditada."
   },
@@ -244676,7 +244651,7 @@
   },
   "src/pages/AuditLogs.tsx": {
    "path": "src/pages/AuditLogs.tsx",
-   "lines": 368,
+   "lines": 364,
    "exports": [
     "function AuditLogs"
    ],
@@ -244687,12 +244662,11 @@
     },
     {
      "table": "audit_logs",
-     "op": "insert"
-    },
-    {
-     "table": "audit_logs",
      "op": "select"
     }
+   ],
+   "rpc": [
+    "log_audit"
    ],
    "errors": [
     "Falha ao exportar: ${(e as Error).message}",
@@ -271072,6 +271046,11 @@
    "path": "supabase/migrations/20261201152000_clientes_aposenta_owner_e_trava_empresa.sql",
    "lines": 55
   },
+  "supabase/migrations/20261201153000_fechar_insert_audit_logs.sql": {
+   "path": "supabase/migrations/20261201153000_fechar_insert_audit_logs.sql",
+   "lines": 38,
+   "uses_service_role": true
+  },
   "supabase/tests/test_harness.js": {
    "path": "supabase/tests/test_harness.js",
    "lines": 454,
@@ -271203,10 +271182,22 @@
   }
  },
  "git": {
-  "sha": "a9e0b50df1806d33e41f5d0561efa6ba2c0f3eff",
+  "sha": "f6085907e39bf9707f5e3c3f90c2c4657e5bb6b9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "f608590",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix(audit): fecha escrita direta em audit_logs e migra front para a RPC log_audit (#704)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/components/empresa/EmpresaActionPicker.tsx",
+     "src/pages/AuditLogs.tsx",
+     "supabase/migrations/20261201153000_fechar_insert_audit_logs.sql"
+    ]
+   },
    {
     "sha": "a9e0b50",
     "date": "2026-12-03",
@@ -271508,24 +271499,12 @@
      "src/pages/configuracoes/FiltrosSalvos.tsx",
      "src/pages/configuracoes/MinhasPreferencias.tsx"
     ]
-   },
-   {
-    "sha": "a72a566",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "feat: wizard do SPED ECD guarda rascunho do passo, como o ECF já fazia (#682)",
-    "files": [
-     "src/components/contabilidade/SpedEcdWizard.tsx",
-     "src/components/contabilidade/SpedEcdWizardBits.tsx",
-     "src/components/contabilidade/__tests__/useSpedEcdRascunho.test.ts",
-     "src/components/contabilidade/useSpedEcdRascunho.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    5
+    6
    ],
    [
     ".github/workflows/contexto.yml",
@@ -271546,6 +271525,18 @@
    [
     "eslint.config.js",
     2
+   ],
+   [
+    "src/components/empresa/EmpresaActionPicker.tsx",
+    1
+   ],
+   [
+    "src/pages/AuditLogs.tsx",
+    1
+   ],
+   [
+    "supabase/migrations/20261201153000_fechar_insert_audit_logs.sql",
+    1
    ],
    [
     ".github/workflows/deno-tests.yml",
@@ -271589,18 +271580,6 @@
    ],
    [
     ".github/workflows/inventario-estado.yml",
-    1
-   ],
-   [
-    ".github/workflows/settings-guard.yml",
-    1
-   ],
-   [
-    "src/pages/tributario/OnboardingTributario.retomada.test.tsx",
-    1
-   ],
-   [
-    "src/pages/tributario/OnboardingTributario.tsx",
     1
    ]
   ]
