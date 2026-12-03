@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "76f3dff25b64ff131d1fb531896012953818d21b",
+  "sha": "5b782ecc1b191359ed0b1d3fc1785801eea869a8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-03 20:38 UTC",
+  "generated_at": "2026-12-03 21:26 UTC",
   "files_total": 4501,
   "code_files": 4020,
   "code_lines": 575904
@@ -271203,10 +271203,19 @@
   }
  },
  "git": {
-  "sha": "76f3dff25b64ff131d1fb531896012953818d21b",
+  "sha": "5b782ecc1b191359ed0b1d3fc1785801eea869a8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "5b782ec",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix(ci): bump do codeql-action 4.39.5 nos três steps (init, autobuild, analyze) (#711)",
+    "files": [
+     ".github/workflows/codeql.yml"
+    ]
+   },
    {
     "sha": "76f3dff",
     "date": "2026-12-03",
@@ -271516,21 +271525,12 @@
     "files": [
      "docs/FUNCIONALIDADES_SEM_UI.md"
     ]
-   },
-   {
-    "sha": "9630e12",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "docs: etapas 003, 004, 005, 028 e 029 concluídas, com hash na main (#673)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    7
+    6
    ],
    [
     "bun.lock",
@@ -271547,6 +271547,10 @@
    [
     "eslint.config.js",
     2
+   ],
+   [
+    ".github/workflows/codeql.yml",
+    1
    ],
    [
     "vitest.config.ts",
@@ -271602,10 +271606,6 @@
    ],
    [
     "src/hooks/useVirtualListScrollRestoration.ts",
-    1
-   ],
-   [
-    "src/pages/ConciliacaoPendentesConteudo.tsx",
     1
    ]
   ]

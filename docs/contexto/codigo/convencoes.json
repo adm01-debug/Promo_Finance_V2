@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(ci): bump do codeql-action 4.39.5 nos três steps (init, autobuild, analyze) (#711)",
    "fix(deps): fixa cookie 1.1.1 no msw e destrava os E2E do react-router (#706)",
    "chore: registra etapa 006 como dispensada e fecha a 001 no ledger (#699)",
    "chore(qa): registra etapa 034 como dispensada (#700)",
-   "fix(teste): inline do zod no vitest resolve import quebrado (#703)",
-   "chore(deps): bumps pendentes do dependabot em uma única PR (#709)"
+   "fix(teste): inline do zod no vitest resolve import quebrado (#703)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

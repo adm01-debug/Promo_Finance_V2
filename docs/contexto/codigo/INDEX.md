@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `76f3dff25b64ff131d1fb531896012953818d21b` (2026-12-03T17:37:31-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5b782ecc1b191359ed0b1d3fc1785801eea869a8` (2026-12-03T18:25:27-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -652,6 +652,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-03 `5b782ec` fix(ci): bump do codeql-action 4.39.5 nos três steps (init, autobuild, analyze) (#711)
 - 2026-12-03 `76f3dff` fix(deps): fixa cookie 1.1.1 no msw e destrava os E2E do react-router (#706)
 - 2026-12-03 `53d3d58` chore: registra etapa 006 como dispensada e fecha a 001 no ledger (#699)
 - 2026-12-03 `14b4b73` chore(qa): registra etapa 034 como dispensada (#700)
@@ -666,7 +667,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-02 `4befa41` docs: registra 3 divergências entre o status no plano e o que está no código (#688)
 - 2026-12-02 `a0ab245` fix: Voltar devolve a conciliação à transação em que o usuário estava (N-020) (#694)
 - 2026-12-02 `d966552` fix: aba de Demonstrativos passa a viver na URL (N-024) (#693)
-- 2026-12-02 `f996ffc` fix: data e número deixam de seguir o idioma do navegador (E-027) (#692)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

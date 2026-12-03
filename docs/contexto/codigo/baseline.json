@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "76f3dff25b64ff131d1fb531896012953818d21b",
+  "commit": "5b782ecc1b191359ed0b1d3fc1785801eea869a8",
   "branch": "main",
-  "data_commit": "2026-12-03T17:37:31-03:00",
+  "data_commit": "2026-12-03T18:25:27-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "5b782ec",
+    "data": "2026-12-03",
+    "assunto": "fix(ci): bump do codeql-action 4.39.5 nos três steps (init, autobuild, analyze) (#711)"
+   },
    {
     "sha": "76f3dff",
     "data": "2026-12-03",
@@ -126,14 +131,9 @@
     "sha": "e12c2bc",
     "data": "2026-12-02",
     "assunto": "fix: Voltar das telas de filtros passa pelo BackButton e ganha 44px no mobile (#678)"
-   },
-   {
-    "sha": "a72a566",
-    "data": "2026-12-02",
-    "assunto": "feat: wizard do SPED ECD guarda rascunho do passo, como o ECF já fazia (#682)"
    }
   ],
-  "arquivos_mudados_7d": 1264,
+  "arquivos_mudados_7d": 1265,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
