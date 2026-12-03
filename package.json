@@ -198,5 +198,10 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
+  },
+  "overrides": {
+    "msw": {
+      "cookie": "1.1.1"
+    }
   }
 }
