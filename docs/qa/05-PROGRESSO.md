@@ -54,8 +54,8 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 | 036   | Migration declara os 4 DROP POLICY que produção já aplicou fora do…      | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 037   | Migration declara os REVOKE EXECUTE que produção já aplicou fora do…     | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 038   | Gates de integridade 07_exec_grants e 02_rls passam a rodar no CI        | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 039   | notas_fiscais_ocr: trocar a policy FOR ALL sem papel por uma policy por… | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 040   | fechamentos_tributarios: exigir papel para inserir e alterar fechamento  | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
+| 039   | notas_fiscais_ocr: trocar a policy FOR ALL sem papel por uma policy por… | 1    | sim       | em PR     | [#712](https://github.com/adm01-debug/Promo_Finance_V2/pull/712) | —         | ver bloco `039`; falta aplicar em produção (DDL)                   |
+| 040   | fechamentos_tributarios: exigir papel para inserir e alterar fechamento  | 1    | sim       | em PR     | [#712](https://github.com/adm01-debug/Promo_Finance_V2/pull/712) | —         | ver bloco `040`; falta aplicar em produção (DDL)                   |
 | 041   | clientes: exigir papel para alterar e apagar cliente                     | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 042   | Gate: policy de escrita sem papel ao lado de policy de escrita com…      | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 043   | acessos_suspeitos e analises_credito: remover o escape empresa_id IS…    | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
@@ -848,6 +848,38 @@ tabela que usa o rótulo precisa migrar antes.
 depende de decisão do dono (manager=inanceiro? operator=operacional?
 iewer=isualizador?).
 
+
+### 039 · `notas_fiscais_ocr`: policy `FOR ALL` sem papel vira policy por comando
+
+**Medido em produção** (2026-12-03, main em `dc25f9ef6`): 5 policies.
+
+| policy | cmd | predicado |
+| --- | --- | --- |
+| `Admins deletam NFs OCR` | DELETE | `has_role(admin)` + `empresa_acessivel` |
+| `Usuários atualizam suas próprias NFs OCR` | UPDATE | só `empresa_acessivel` |
+| `notas_fiscais_ocr_acesso` | **ALL** | só `empresa_acessivel` |
+| `notas_fiscais_ocr_all_admin` | ALL | dialeto `profiles` (etapa 050) |
+| `notas_fiscais_ocr_select_own` | SELECT | dialeto `profiles` (etapa 050) |
+
+Não existia policy de **INSERT**. O `FOR ALL` concedia DELETE a visualizador e, por ser permissivo, anulava em OR a `Admins deletam NFs OCR`.
+
+**O que a migration `20261203190000_rls_ocr_e_fechamentos_exige_papel.sql` faz**: cria `notas_fiscais_ocr_insert` e `notas_fiscais_ocr_select` (com `admin`/`financeiro`/`operacional` + `empresa_acessivel`) **antes** de dropar `notas_fiscais_ocr_acesso`, e aperta o UPDATE para os mesmos três papéis. A ordem importa: o `processar-nf-ocr` repassa o header `Authorization` do usuário, então o INSERT corre como `authenticated` e ficaria sem policy entre o DROP e o CREATE.
+
+**Verificado**: DDL rodado em produção dentro de `BEGIN … ROLLBACK` — aplica sem erro, `total=591 ocr=7 fech=6` contra 589/5/6 antes. Nada foi alterado em produção. `notas_fiscais_ocr_acesso` não é citado em `src`, `supabase/functions`, `scripts` nem `supabase/tests`.
+
+**Pendente (exige DDL em produção)**: as 3 provas comportamentais com `SET LOCAL ROLE authenticated` + `request.jwt.claims` — visualizador não apaga nota, visualizador não altera fechamento, financeiro altera fechamento. Só podem rodar depois do apply.
+
+### 040 · `fechamentos_tributarios`: exigir papel para inserir e alterar
+
+**Medido em produção**: 6 policies. `fechamentos_insert` e `fechamentos_update` tinham só `empresa_acessivel(empresa_id)` — qualquer membro da empresa, inclusive visualizador, criava e alterava fechamento.
+
+**O que a migration faz**: as duas passam a exigir `admin` ou `financeiro`. A escrita do módulo acontece em `executar-fechamento-tributario` com service role (fora da RLS), então o fechamento automático não é afetado; o front só lê.
+
+**Verificado**: mesmo `BEGIN … ROLLBACK` do bloco `039`, `fechamentos_tributarios` continua com 6 policies (as duas foram recriadas com o mesmo nome).
+
+**Decisão de vocabulário**: os papéis usados (`admin`, `financeiro`, `operacional`) são os mesmos de `Operacional+ can manage clientes`, não `manager`/`operator`/`viewer`. A troca de rótulos continua sendo a etapa 016, decisão do dono.
+
+**Status**: migration escrita, PR [#712](https://github.com/adm01-debug/Promo_Finance_V2/pull/712) — **não aplicada** em produção (DDL, regra 8). Os baselines (`expected-policies.json`, `schema-counts.json` de 589 → 591) mudam no apply, no mesmo passo.
 ---
 ## Desvios
 
