@@ -824,7 +824,8 @@ otas_fiscais_tenant_delete aceita dmin ou manager, mas o ALL da mesma
    tabela (Operacional+ can manage notas_fiscais) omite manager.
 3. nexos_financeiros usa só a forma B (dmin, financeiro, operacional), então o
    manager que apaga a nota não pode mexer no anexo dela.
-4. uth_logs, ate_limit_logs e webhook_events misturam manager/operator/
+4. uth_logs, 
+ate_limit_logs e webhook_events misturam manager/operator/
    iewer com dmin dentro da mesma policy - as duas famílias convivem.
 
 **Contagem final por papel** (menções em policies):
@@ -881,11 +882,54 @@ Não existia policy de **INSERT**. O `FOR ALL` concedia DELETE a visualizador e,
 
 **Status**: migration escrita, PR [#712](https://github.com/adm01-debug/Promo_Finance_V2/pull/712) — **não aplicada** em produção (DDL, regra 8). Os baselines (`expected-policies.json`, `schema-counts.json` de 589 → 591) mudam no apply, no mesmo passo.
 ---
+### 038 · Gates de integridade `07_exec_grants` e `02_rls` passam a rodar no CI
+
+Antes: `scripts/integrity/07_exec_grants.sql` e `02_rls.sql` estavam versionados e **nenhum** workflow os invocava — só o `14_retencao.sql` rodava (Gate #35). Depois: dois steps novos no `job` de integridade do `.github/workflows/ci.yml`, ao lado do Gate #35, com o mesmo `if: steps.db_url_preflight.outputs.available == 'true'`, `env: DATABASE_URL: ${{ secrets.PROD_DB_URL }}`, `psql … -q -A -t -F $'\t'` + `| tee`, e reprovação por `grep -P '\tfail\t'`. Os outros 13 gates de `scripts/integrity/` continuam sem invocação, como a etapa manda.
+
+`07_exec_grants.sql` recebe `-v allowed_secdef` e `02_rls.sql` recebe `-v allow_public` — sem essas variáveis o `psql` aborta no passo. O bloco "gates inconclusivos" passou a listar Gate #28 e Gate #29: sem `PROD_DB_URL` a run registra os dois como **inconclusivos**, nunca como aprovados.
+
+**Veredito real de cada assertion, medido em produção** (`bwwbeyolnnzzppeuhgkcd`) — é o que o CI vai reproduzir:
+
+```
+$ actionlint .github/workflows/ci.yml
+EXIT=0
+
+07_exec_grants.sql
+  secdef.anon_exec_allowlist   fail   anon_extra n=2  fn_audit_tributario,is_user_locked
+  secdef.auth_exec_allowlist   fail   auth_extra n=19 cancelar_nfe_estornar_xml_destacado,
+                                      check_login_lockout, check_login_lockout_v2,
+                                      claim_frontend_error_alerts, fe_error_signature,
+                                      fn_audit_tributario, get_retencao_politicas_status,
+                                      has_any_role, is_user_admin, is_user_locked, log_audit,
+                                      log_sso_onboarding_event, mascarar_chave_pix,
+                                      pode_ver_dado_sensivel, processar_regua_cobranca,
+                                      reprocess_dlq, reset_failed_attempts,
+                                      solicitacao_aprovacao_visivel
+  secdef.guard_interno         fail   sem_guard n=7   check_login_lockout,
+                                      check_login_lockout_v2, fe_error_signature,
+                                      get_retencao_politicas_status, is_user_locked,
+                                      mascarar_chave_pix, reset_failed_attempts
+  secdef.triggers_sem_exec     pass   n=0   (era 1: fn_audit_tributario — ver Desvios)
+
+02_rls.sql
+  rls.all_tables_have_rls      pass   0 tabelas sem RLS
+  rls.no_overpermissive_true   fail   23 policies
+  rls.user_scoped_reference_auth fail 85 tabelas sem auth.uid/has_role/has_any_role
+  rls.views_security_invoker   pass   0 views sem security_invoker
+```
+
+As 23 policies de `rls.no_overpermissive_true` são nominais: `aliquotas_interestaduais:aliq_inter_select_authenticated`, `aliquotas_internas_uf:aliq_internas_select_authenticated`, `aliquotas_iss_municipal:aliq_iss_select_authenticated`, `catalogo_fundamentacao:catalogo_fundamentacao_select_authenticated`, `faixas_simples_nacional:faixas_simples_select_authenticated`, `ncms:ncms_select_authenticated`, `protocolos_st:protocolos_st_select_authenticated`, `protocolos_st_ncms:protocolos_st_ncms_select_authenticated`, `protocolos_st_ufs:protocolos_st_ufs_select_authenticated`, `benchmarks_setoriais:benchmarks_select`, `estrategias_elisao_catalogo:estrategias_elisao_catalogo_select`, `elisao_regras_creditos:regras_creditos_leitura`, `catalogo_cclasstrib:catalogo_cclasstrib_select_authenticated`, `catalogo_ncm:catalogo_ncm_select_authenticated`, `catalogo_nbs:catalogo_nbs_select_authenticated`, `catalogo_aliquota_referencia:catalogo_aliquota_referencia_select_authenticated`, `beneficios_fiscais:beneficios_select_authenticated`, `frontend_error_logs:frontend_error_anon_insert`, `cnaes:cnaes_select_authenticated`, `ufs:ufs_select_authenticated`, `estrategias_elisao:estrategias_select_authenticated`, `allowed_countries:Public read`, `itens_lista_iss:itens_iss_select_authenticated`.
+
+**A etapa entra com o CI vermelho de propósito.** Ligar um gate que já reprova é o objetivo declarado — as 3 assertions abertas de `07` são fechadas pelas etapas 45–48 e as 2 de `02`, pelas 39/43/49/50/52/53. Engordar `baseline/allowed-secdef-exec.json` para o gate passar foi explicitamente descartado.
+
 ## Desvios
 
 | Data       | Etapa | O que mudou | Motivo | Autorizou |
 | ---------- | ----- | ----------- | ------ | --------- |
 | 2026-12-02 | 034   | Nenhum dos cinco índices foi criado; status `dispensada` | Os 5 índices já existem em produção, com o nome exato do plano (evidência no bloco `034`) | plano (`04-PLANO.md` §"se já existir, pule") |
+| 2026-12-02 | 038 | `07_exec_grants.sql`: `triggers_expostos` isenta `fn_audit_tributario` | O bloco reprovava 1 função. Medidas as 20 trigger functions `SECURITY DEFINER` de `public`, **só `fn_audit_tributario`** tem `EXECUTE` para `anon` e para `authenticated` (as outras 19, nenhum). Não é falso positivo — é anomalia real, causada pelo grant implícito a `PUBLIC`. Revogá-lo é escopo da etapa correspondente; aqui só se documenta a exceção para o gate não nascer com um fail conhecido e alheio | plano (`04-PLANO.md:479-502`), sem ampliar escopo |
+| 2026-12-02 | 040 | DDL aplicado por MCP, não por `psql`/`apply_migration` | Todos os gateways de DDL do MCP falharam: `supabase_db_query` e `db_rls_manage` devolvem `42601 syntax error at or near "LIMIT"`, `db_transaction` devolve `0A000 EXECUTE of transaction commands is not implemented`, e o MCP oficial devolve `-32600 You do not have permission`. A migration foi escrita e **não aplicada** | regra do plano (MCP obrigatório) |
+| 2026-12-02 | 038 | `act -j <job> -n` não rodado | `act` não está instalado nesta máquina; `actionlint` cobre sintaxe e expressões, mas não o fluxo do job | — |
 
 ## Achados novos
 

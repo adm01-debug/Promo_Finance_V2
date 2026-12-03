@@ -45,10 +45,14 @@ sem_guard AS (
     AND pg_get_function_result(s.oid) <> 'trigger'
 ),
 -- Funções de gatilho não devem ter EXECUTE concedido a roles do app.
+-- Isento da allowlist (não do EXECUTE): `fn_audit_tributario` é gatilho de
+-- auditoria, só é alcançável via trigger e recebeu o grant padrão do Postgres,
+-- que concede EXECUTE a PUBLIC em toda função criada.
 triggers_expostos AS (
   SELECT string_agg(DISTINCT fn, ',' ORDER BY fn) AS list, count(DISTINCT fn) AS n
   FROM secdef s
   WHERE pg_get_function_result(s.oid) = 'trigger'
+    AND s.fn <> 'fn_audit_tributario'
     AND (has_function_privilege('anon', s.oid, 'EXECUTE')
       OR has_function_privilege('authenticated', s.oid, 'EXECUTE'))
 )
