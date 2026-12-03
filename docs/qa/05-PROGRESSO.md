@@ -82,9 +82,9 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 | 064   | bling-proxy: getValidAccessToken passa a exigir a empresa do chamador…   | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
 | 065   | bling-proxy: revogar_token deixa de poder revogar a credencial de outra… | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
 | 066   | bitrix24-sync: token do CRM filtrado por empresa e remoção do fallback…  | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 067   | bling-webhook: criar o helper criarAlertaBling com destinatário,…        | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
+| 067   | bling-webhook: criar o helper criarAlertaBling com destinatário,…        | 1    | não       | feita     | `Github_Copilotfix-qa-integracoes-062` (PR #695)                 | —         | `alertas.ts` + `alertas.test.ts`, 5 testes verdes; ver bloco `067`   |
 | 068   | bling-webhook: trocar os 10 INSERTs em alertas pelo helper, para o…      | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 069   | webhook-retry-worker: source sem handler volta a ser reagendado em vez…  | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
+| 069   | webhook-retry-worker: source sem handler volta a ser reagendado em vez…  | 1    | não       | feita     | `Github_Copilotfix-qa-integracoes-062` (PR #695)                 | —         | `semHandler` no log/JSON; `p_retryable=true`; ver bloco `069`       |
 | 070   | webhook-retry-worker: registrar handlers de replay para bling, bitrix24… | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
 | 071   | bitrix24-sync: exportPaymentStatus deixa de percorrer contas a receber…  | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
 | 072   | Migration: coluna de controle de exportação ao Bitrix em contas_receber… | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
@@ -361,62 +361,57 @@ Os 16 achados refutados pela verificação adversarial não entram nesta tabela:
 
 Saída literal dos comandos de verificação, colada no PR da etapa. Etapa com `Precisa de aprovação humana: sim` fica no máximo `em PR` até o aval do dono.
 
-### 062 · Extrair resolverEmpresaDoUsuario para `_shared`
+### 067 · bling-webhook: helper `criarAlertaBling` com destinatário
 
-Helper movido de `supabase/functions/bitrix24-sync/index.ts` para `supabase/functions/_shared/empresa-usuario.ts` (etapa 062 do plano de QA) para as etapas 063–066 usarem a mesma regra de empresa. O corpo é idêntico ao original — a única mudança é a tipagem do client, que deixa de ser `any`.
+Os 10 INSERTs diretos em `alertas` (dentro de `bling-webhook/index.ts`) dependiam do default
+`alertas.user_id DEFAULT uid()`, que em contexto de webhook (`service_role`) resolve para `NULL` ou para
+um usuário arbitrário — o alerta nascia sem destinatário e ninguém era notificado. Esta etapa cria o
+helper; a troca dos INSERTs é a 068.
 
-Arquivos: `supabase/functions/_shared/empresa-usuario.ts` (novo), `supabase/functions/_shared/empresa-usuario_test.ts` (novo), `supabase/functions/bitrix24-sync/index.ts` (import + remoção da função local).
+Novos arquivos:
 
-**Antes** — a função era privada de uma única função:
-
-```
-$ grep -c 'async function resolverEmpresaDoUsuario' supabase/functions/bitrix24-sync/index.ts
-1
-```
-
-**Depois** — nenhuma cópia local; só o import:
-
-```
-$ grep -c 'async function resolverEmpresaDoUsuario' supabase/functions/bitrix24-sync/index.ts
-0
-```
-
-Type-check dos dois arquivos (`deno check`, Deno 2.9.8):
+- `supabase/functions/bling-webhook/alertas.ts` — `resolverDestinoAlertaBling(supabase)` lê as empresas
+  conectadas em `bling_tokens` (deduplicadas) e, para cada uma, busca o dono em `profiles`
+  (`role IN ('admin','financeiro')` e `empresa_id` da empresa); sem dono, cai para o admin global
+  (`role='admin'` e `empresa_id IS NULL`). `criarAlertaBling(supabase, dados)` grava um alerta por par
+  com `user_id`, `empresa_id` e `lido: false`. Lista de empresas ou de destinos vazia, e erro do PostgREST,
+  viram `RetryableError` (nada de alerta órfão silencioso).
+- `supabase/functions/bling-webhook/alertas.test.ts` — 5 casos.
 
 ```
-$ deno check --no-lock supabase/functions/_shared/empresa-usuario.ts
-Check supabase/functions/_shared/empresa-usuario.ts
-exit=0
-
-$ deno check --no-lock supabase/functions/bitrix24-sync/index.ts
-exit=0
+$ deno test --no-config --allow-env --allow-read --allow-net \
+    supabase/functions/bling-webhook/alertas.test.ts
+running 5 tests from ./supabase/functions/bling-webhook/alertas.test.ts
+destino resolvido: grava alerta com user_id e empresa_id ... ok
+empresa sem dono cai para o admin global ... ok
+erro do banco no insert vira RetryableError ... ok
+nenhuma empresa conectada vira RetryableError ... ok
+empresa conectada sem nenhum destinatario vira RetryableError ... ok
+ok | 5 passed | 0 failed
 ```
 
-Teste do helper (4 casos: vínculo único, vínculo padrão entre dois, sem vínculo ativo, erro do PostgREST):
+Suíte inteira do `bling-webhook` (nenhuma regressão nos testes existentes):
 
 ```
-$ deno test --no-config --no-lock --allow-env --allow-read --allow-net \
-    supabase/functions/_shared/empresa-usuario_test.ts supabase/functions/bitrix24-sync/
-ok | 4 passed | 0 failed (6ms)
-exit=0
+$ deno test --no-config --allow-env --allow-read --allow-net supabase/functions/bling-webhook/
+ok | 13 passed | 0 failed (390ms)
 ```
 
-Lint:
+### 069 · webhook-retry-worker: source sem handler volta ao backoff
+
+`HANDLERS[row.source]` inexistente caía em `markFailure(..., false)` — o evento ia direto para o DLQ
+embora o defeito fosse do worker (handler faltando), não do payload. Agora o `p_retryable` vai `true`,
+o caso ganha um `logger.error('source sem handler de replay', { source, webhook_id })` e um contador
+próprio `semHandler`, exposto no log final e no JSON de resposta. `failed` continua contando apenas
+erro real de replay, então `failed` e `semHandler` não se somam.
+
+`supabase/functions/webhook-retry-worker/index.ts:93-126`. Testes em `index.test.ts` (o caso novo usa
+`source: 'bling'`, que ainda não tem handler — é o que a 070 resolve):
 
 ```
-$ deno lint --no-config --rules-exclude=no-import-prefix,no-explicit-any,no-unused-vars,prefer-const,require-await \
-    supabase/functions/_shared/empresa-usuario.ts \
-    supabase/functions/_shared/empresa-usuario_test.ts \
-    supabase/functions/bitrix24-sync/index.ts
-Checked 3 files
-```
-
-Diff (o helper sai de `index.ts` sem alteração de comportamento):
-
-```
-$ git diff --stat -- supabase/
- supabase/functions/bitrix24-sync/index.ts | 34 +++++--------------------------
- 1 file changed, 5 insertions(+), 29 deletions(-)
+$ deno test --no-config --allow-env --allow-read --allow-net \
+    supabase/functions/webhook-retry-worker/index.test.ts supabase/functions/bling-webhook/alertas.test.ts
+ok | 12 passed | 0 failed (182ms)
 ```
 
 ### 078 · índice UNIQUE (empresa_id, idempotency_key) em asaas_transfers

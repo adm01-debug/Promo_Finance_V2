@@ -77,7 +77,7 @@ Deno.test('webhook-retry-worker: reenvia o Asaas com o token e marca sucesso', (
     const { handler, banco, chamadas } = cenario();
     const r = await invoke(handler, { body: { limit: 10 }, headers: interno });
     assertEquals(r.status, 200);
-    assertEquals(r.corpo, { picked: 2, ok: 1, failed: 1 });
+    assertEquals(r.corpo, { picked: 2, ok: 1, failed: 0, semHandler: 1 });
     assertEquals(chamadas.length, 1);
     assertEquals(chamadas[0].url, 'http://localhost:54321/functions/v1/asaas-webhook');
     assertEquals(
@@ -85,11 +85,11 @@ Deno.test('webhook-retry-worker: reenvia o Asaas com o token e marca sucesso', (
       'token-asaas'
     );
     assertEquals(banco.de('webhook_mark_success').length, 1);
-    // source sem handler vai direto ao DLQ (não-retryable).
+    // source sem handler é lacuna do worker: volta ao backoff em vez de morrer no DLQ.
     assertEquals(banco.de('webhook_mark_failure')[0].args, {
       p_id: 'w-2',
       p_error: 'sem handler de replay para source=desconhecido',
-      p_retryable: false,
+      p_retryable: true,
     });
   })
 );
@@ -98,7 +98,7 @@ Deno.test('webhook-retry-worker: sem ASAAS_WEBHOOK_TOKEN não reenvia (fail-clos
   comServiceKey(async () => {
     const { handler, banco, chamadas } = cenario({ token: undefined });
     const r = await invoke(handler, { body: {}, headers: interno });
-    assertEquals(r.corpo, { picked: 2, ok: 0, failed: 2 });
+    assertEquals(r.corpo, { picked: 2, ok: 0, failed: 1, semHandler: 1 });
     assertEquals(chamadas.length, 0);
     assertEquals(banco.de('webhook_mark_success').length, 0);
   })
@@ -108,10 +108,42 @@ Deno.test('webhook-retry-worker: replay com erro HTTP volta para retry', () =>
   comServiceKey(async () => {
     const { handler, banco } = cenario({ respostaReplay: 500 });
     const r = await invoke(handler, { body: {}, headers: interno });
-    assertEquals(r.corpo, { picked: 2, ok: 0, failed: 2 });
+    assertEquals(r.corpo, { picked: 2, ok: 0, failed: 1, semHandler: 1 });
     assertEquals(
       banco.de('webhook_mark_failure').map((c) => (c.args as { p_retryable: boolean }).p_retryable),
-      [true, false]
+      [true, true]
     );
+  })
+);
+
+Deno.test('webhook-retry-worker: source sem handler não vai ao DLQ e é contado à parte', () =>
+  comServiceKey(async () => {
+    const banco = fakeSupabase({
+      rpc: {
+        webhook_dequeue_retries: () => [
+          { id: 'w-9', source: 'bling', event_type: 'x', payload: {} },
+        ],
+        webhook_mark_success: () => null,
+        webhook_mark_failure: () => [{ status: 'retrying', will_retry: true }],
+      },
+    });
+    const handler = createHandler({
+      supabase: () => banco.client,
+      env: fakeEnv({ SUPABASE_URL: 'http://localhost:54321', ASAAS_WEBHOOK_TOKEN: 'token' }).get,
+      exigirChamadaInterna,
+      fetch: async () => new Response('{}', { status: 200 }),
+    });
+
+    const r = await invoke(handler, { body: {}, headers: interno });
+
+    assertEquals(r.status, 200);
+    assertEquals(r.corpo, { picked: 1, ok: 0, failed: 0, semHandler: 1 });
+    assertEquals(banco.de('webhook_mark_failure').length, 1);
+    assertEquals(banco.de('webhook_mark_failure')[0].args, {
+      p_id: 'w-9',
+      p_error: 'sem handler de replay para source=bling',
+      p_retryable: true,
+    });
+    assertEquals(banco.de('webhook_mark_success').length, 0);
   })
 );
