@@ -31,6 +31,7 @@ import { BoletoPreviewPanel } from '@/components/boletos/BoletoPreviewPanel';
 import { BoletoGlobalHistory } from '@/components/boletos/BoletoGlobalHistory';
 import { containerVariants, itemVariants, statusConfig } from './Boletos.helpers';
 import { BoletosHeader } from './BoletosHeader';
+import { QueryErrorState } from '@/components/ui/query-boundary';
 
 export default function Boletos() {
   const [searchTerm, setSearchTerm] = useState('');
@@ -44,6 +45,8 @@ export default function Boletos() {
   const {
     boletos,
     isLoading,
+    error,
+    refetch,
     stats,
     empresas,
     contasBancarias,
@@ -104,6 +107,13 @@ export default function Boletos() {
     },
   ];
 
+  // E-118: erro na consulta não vira "0 boletos encontrados" nem KPIs zerados.
+  if (error) {
+    return (
+      <QueryErrorState queries={{ error, refetch }} title="Não foi possível carregar os boletos" />
+    );
+  }
+
   return (
     <motion.div
       variants={containerVariants}
@@ -138,7 +148,7 @@ export default function Boletos() {
             >
               <Card
                 className={cn(
-                  'stat-card group hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 h-full border-white/5 bg-card/[0.02]',
+                  'stat-card group hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 h-full border-line bg-card/[0.02]',
                   statusFilter === kpi.filter && 'ring-2 ring-primary/50 bg-primary/5'
                 )}
               >
@@ -257,6 +267,7 @@ export default function Boletos() {
                               <Dialog>
                                 <DialogTrigger asChild>
                                   <Button
+                                    aria-label="Ver boleto"
                                     variant="ghost"
                                     size="icon"
                                     onClick={() => setSelectedBoleto(boleto)}
@@ -278,6 +289,7 @@ export default function Boletos() {
                                 </DialogContent>
                               </Dialog>
                               <Button
+                                aria-label="Copiar linha digitável"
                                 variant="ghost"
                                 size="icon"
                                 onClick={() => {
@@ -289,6 +301,7 @@ export default function Boletos() {
                               </Button>
                               {boleto.status !== 'cancelado' && boleto.status !== 'pago' && (
                                 <Button
+                                  aria-label="Cancelar boleto"
                                   variant="ghost"
                                   size="icon"
                                   className="text-destructive hover:text-destructive"

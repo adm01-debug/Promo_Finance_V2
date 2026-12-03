@@ -60,14 +60,14 @@ export function AcoesCell({
                 <Button
                   variant="outline"
                   size="icon"
-                  className="h-9 w-9 rounded-xl border-white/5 bg-card/5 hover:bg-primary hover:text-primary-foreground transition-all duration-300 opacity-0 group-hover:opacity-100"
+                  className="h-9 w-9 rounded-xl border-line bg-card/5 hover:bg-primary hover:text-primary-foreground transition-all duration-300 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100"
                   onClick={() => onView(conta)}
                   aria-label="Visualizar"
                 >
                   <Eye className="h-4 w-4" />
                 </Button>
               </TooltipTrigger>
-              <TooltipContent className="bg-background/95 backdrop-blur-xl border-white/10 rounded-xl font-bold">
+              <TooltipContent className="bg-background/95 backdrop-blur-xl border-line-2 rounded-xl font-bold">
                 Visualizar
               </TooltipContent>
             </Tooltip>
@@ -78,14 +78,14 @@ export function AcoesCell({
                 <Button
                   variant="outline"
                   size="icon"
-                  className="h-9 w-9 rounded-xl border-white/5 bg-card/5 hover:bg-blue-500 hover:text-white transition-all duration-300 opacity-0 group-hover:opacity-100"
+                  className="h-9 w-9 rounded-xl border-line bg-card/5 hover:bg-blue-500 hover:text-white transition-all duration-300 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100"
                   onClick={() => onEnviarCobranca(conta)}
                   aria-label="Enviar cobrança"
                 >
                   <Send className="h-4 w-4" />
                 </Button>
               </TooltipTrigger>
-              <TooltipContent className="bg-background/95 backdrop-blur-xl border-white/10 rounded-xl font-bold">
+              <TooltipContent className="bg-background/95 backdrop-blur-xl border-line-2 rounded-xl font-bold">
                 Enviar cobrança
               </TooltipContent>
             </Tooltip>
@@ -96,14 +96,14 @@ export function AcoesCell({
                 <Button
                   variant="outline"
                   size="icon"
-                  className="h-9 w-9 rounded-xl border-white/5 bg-card/5 hover:bg-success hover:text-primary-foreground transition-all duration-300 opacity-0 group-hover:opacity-100"
+                  className="h-9 w-9 rounded-xl border-line bg-card/5 hover:bg-success hover:text-primary-foreground transition-all duration-300 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100"
                   onClick={() => onRegistrarRecebimento(conta)}
                   aria-label="Registrar recebimento"
                 >
                   <DollarSign className="h-4 w-4" />
                 </Button>
               </TooltipTrigger>
-              <TooltipContent className="bg-background/95 backdrop-blur-xl border-white/10 rounded-xl font-bold">
+              <TooltipContent className="bg-background/95 backdrop-blur-xl border-line-2 rounded-xl font-bold">
                 Registrar recebimento
               </TooltipContent>
             </Tooltip>
@@ -113,16 +113,17 @@ export function AcoesCell({
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button
+              aria-label="Mais ações"
               variant="ghost"
               size="icon"
-              className="h-9 w-9 rounded-xl hover:bg-card/10 transition-all opacity-0 group-hover:opacity-100"
+              className="h-9 w-9 rounded-xl hover:bg-card/10 transition-all opacity-0 group-hover:opacity-100 group-focus-within:opacity-100"
             >
               <MoreHorizontal className="h-5 w-5" />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent
             align="end"
-            className="bg-background/95 backdrop-blur-2xl border-white/10 p-2 rounded-2xl shadow-2xl min-w-[200px]"
+            className="bg-background/95 backdrop-blur-2xl border-line-2 p-2 rounded-2xl shadow-2xl min-w-[200px]"
           >
             <DropdownMenuLabel className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/60 px-3 py-2">
               Operações

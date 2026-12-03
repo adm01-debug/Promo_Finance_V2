@@ -7,19 +7,16 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
 import { useBulkActions } from '../useBulkActions';
 
-const { mockFrom, mockToast } = vi.hoisted(() => ({
+const { mockFrom, mockNotify } = vi.hoisted(() => ({
   mockFrom: vi.fn(),
-  mockToast: vi.fn(),
+  mockNotify: { ok: vi.fn(), err: vi.fn(), warn: vi.fn(), info: vi.fn() },
 }));
 
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: { from: mockFrom },
 }));
 
-vi.mock('@/hooks/use-toast', () => ({
-  toast: mockToast,
-  useToast: () => ({ toast: mockToast }),
-}));
+vi.mock('@/lib/notify', () => ({ notify: mockNotify }));
 
 interface Item {
   id: string;
@@ -113,9 +110,9 @@ describe('useBulkActions', () => {
     expect(handler).toHaveBeenCalledWith([{ id: 'a' }, { id: 'c' }]);
     expect(result.current.selectionCount).toBe(0);
     expect(onSuccess).toHaveBeenCalledTimes(1);
-    expect(mockToast).toHaveBeenCalledWith(
-      expect.objectContaining({ title: 'OK', description: '2 item(s) processado(s)' })
-    );
+    expect(mockNotify.ok).toHaveBeenCalledWith('OK', {
+      description: '2 item(s) processado(s)',
+    });
     expect(result.current.isExecuting).toBe(false);
   });
 
@@ -146,9 +143,7 @@ describe('useBulkActions', () => {
 
     expect(onError).toHaveBeenCalledTimes(1);
     expect(onError).toHaveBeenCalledWith(expect.any(Error));
-    expect(mockToast).toHaveBeenCalledWith(
-      expect.objectContaining({ title: 'ERRO', variant: 'destructive' })
-    );
+    expect(mockNotify.err).toHaveBeenCalledWith('ERRO', expect.anything());
     expect(result.current.isExecuting).toBe(false);
   });
 
@@ -215,9 +210,9 @@ describe('useBulkActions', () => {
     expect(action).toHaveBeenNthCalledWith(2, 'b');
     expect(result.current.selectionCount).toBe(0);
     expect(result.current.progress).toBe(100);
-    expect(mockToast).toHaveBeenCalledWith(
-      expect.objectContaining({ title: 'LOTE', description: '2 item(s) processado(s)' })
-    );
+    expect(mockNotify.ok).toHaveBeenCalledWith('LOTE', {
+      description: '2 item(s) processado(s)',
+    });
   });
 
   it('executeBulkAction com ids processa só o subconjunto selecionado e anexa resumoExtra ao toast', async () => {
@@ -237,11 +232,9 @@ describe('useBulkActions', () => {
 
     expect(action).toHaveBeenCalledTimes(1);
     expect(action).toHaveBeenCalledWith('b');
-    expect(mockToast).toHaveBeenCalledWith(
-      expect.objectContaining({
-        description: '1 item(s) processado(s) — 1 pulado(s) por precisar de aprovação.',
-      })
-    );
+    expect(mockNotify.ok).toHaveBeenCalledWith(expect.anything(), {
+      description: '1 item(s) processado(s) — 1 pulado(s) por precisar de aprovação.',
+    });
   });
 
   it('executeBulkAction sem seleção não executa nada', async () => {
@@ -253,6 +246,7 @@ describe('useBulkActions', () => {
     });
 
     expect(action).not.toHaveBeenCalled();
-    expect(mockToast).not.toHaveBeenCalled();
+    expect(mockNotify.ok).not.toHaveBeenCalled();
+    expect(mockNotify.err).not.toHaveBeenCalled();
   });
 });

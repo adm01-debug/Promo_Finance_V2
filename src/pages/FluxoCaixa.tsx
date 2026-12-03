@@ -15,6 +15,7 @@ import { FluxoCaixaKPIs } from '@/components/fluxo-caixa/FluxoCaixaKPIs';
 import { FluxoCaixaBarChart } from '@/components/fluxo-caixa/FluxoCaixaBarChart';
 import { ProjecaoDiariaGrid } from '@/components/fluxo-caixa/ProjecaoDiariaGrid';
 import { useFluxoCaixaPage } from '@/hooks/useFluxoCaixaPage';
+import { QueryErrorState } from '@/components/ui/query-boundary';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -54,10 +55,20 @@ export default function FluxoCaixa() {
     isLoading,
     loadingKpis,
     loadingFluxo,
+    error,
     handleDismissAlerta,
     handleVerDetalhesAlerta,
     handleRefresh,
   } = useFluxoCaixaPage();
+
+  if (error) {
+    return (
+      <QueryErrorState
+        queries={{ error, refetch: handleRefresh }}
+        title="Não foi possível carregar o fluxo de caixa"
+      />
+    );
+  }
 
   return (
     <motion.div

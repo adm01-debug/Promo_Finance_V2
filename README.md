@@ -21,10 +21,12 @@ cd promo-finance-v2
 cp .env.example .env   # preencha VITE_SUPABASE_URL e VITE_SUPABASE_PUBLISHABLE_KEY
 
 # 3. Instale as dependências
-npm install            # ou: bun install
+bun install
+# O registry fica fixado em bunfig.toml (npm público) — não gere o lock
+# de dentro de ambiente com cache privado de pacotes.
 
 # 4. Suba o dev server (porta 8080)
-npm run dev
+bun run dev
 ```
 
 O app fica disponível em `http://localhost:8080`.
@@ -33,18 +35,18 @@ O app fica disponível em `http://localhost:8080`.
 
 | Script                      | Descrição                                          |
 | --------------------------- | -------------------------------------------------- |
-| `npm run dev`               | Dev server com HMR (porta 8080)                    |
-| `npm run build`             | Build de produção (`dist/`)                        |
-| `npm run lint` / `lint:fix` | ESLint (flat config)                               |
-| `npm run type-check`        | `tsc --noEmit`                                     |
-| `npm run test` / `test:run` | Suite Vitest (watch / single run)                  |
-| `npm run test:coverage`     | Cobertura (v8)                                     |
-| `npm run test:e2e`          | Playwright E2E (sobe o dev server automaticamente) |
-| `npm run format`            | Prettier em `src/`                                 |
+| `bun run dev`               | Dev server com HMR (porta 8080)                    |
+| `bun run build`             | Build de produção (`dist/`)                        |
+| `bun run lint` / `lint:fix` | ESLint (flat config)                               |
+| `bun run type-check`        | `tsc --noEmit`                                     |
+| `bun run test` / `test:run` | Suite Vitest (watch / single run)                  |
+| `bun run test:coverage`     | Cobertura (v8)                                     |
+| `bun run test:e2e`          | Playwright E2E (sobe o dev server automaticamente) |
+| `bun run format`            | Prettier em `src/`                                 |
 
 ## Banco de dados
 
-As migrations vivem em `supabase/migrations/` (fonte da verdade do schema) e as edge functions em `supabase/functions/`. Use `npm run db:migrate` (Supabase CLI) para aplicá-las.
+As migrations vivem em `supabase/migrations/` (fonte da verdade do schema) e as edge functions em `supabase/functions/`. Use `bun run db:migrate` (Supabase CLI) para aplicá-las.
 
 > **Nota**: `src/integrations/supabase/types.ts` é gerado a partir do banco. Vários hooks usam `@ts-nocheck` enquanto os types estiverem desatualizados — regenere os types e remova os pragmas.
 

@@ -23,6 +23,7 @@ import {
 } from '@/hooks/useVendedores';
 import { formatCurrency } from '@/lib/formatters';
 import { VendedorDashboard } from '@/components/vendedores/VendedorDashboard';
+import { QueryErrorState } from '@/components/ui/query-boundary';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -31,7 +32,8 @@ const containerVariants = {
 const itemVariants = { hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0 } };
 
 export default function Vendedores() {
-  const { data: vendedores, isLoading } = useVendedores();
+  const consultaVendedores = useVendedores();
+  const { data: vendedores, isLoading } = consultaVendedores;
   const createVendedor = useCreateVendedor();
   const updateVendedor = useUpdateVendedor();
   const deleteVendedor = useDeleteVendedor();
@@ -207,7 +209,10 @@ export default function Vendedores() {
                 <CardDescription>{ativos.length} vendedores ativos</CardDescription>
               </CardHeader>
               <CardContent>
-                {isLoading ? (
+                {/* E-118: erro na consulta mostrava "Nenhum vendedor cadastrado". */}
+                {consultaVendedores.isError ? (
+                  <QueryErrorState queries={consultaVendedores} />
+                ) : isLoading ? (
                   <div className="space-y-3">
                     {Array.from({ length: 4 }).map((_, i) => (
                       <Skeleton key={i} className="h-16" />
@@ -254,10 +259,16 @@ export default function Vendedores() {
                               {formatCurrency(v.meta_mensal)}/mês
                             </Badge>
                           )}
-                          <Button size="icon" variant="ghost" onClick={() => startEdit(v)}>
+                          <Button
+                            aria-label="Editar vendedor"
+                            size="icon"
+                            variant="ghost"
+                            onClick={() => startEdit(v)}
+                          >
                             <Edit2 className="h-4 w-4" />
                           </Button>
                           <Button
+                            aria-label="Excluir vendedor"
                             size="icon"
                             variant="ghost"
                             onClick={() => deleteVendedor.mutate(v.id)}

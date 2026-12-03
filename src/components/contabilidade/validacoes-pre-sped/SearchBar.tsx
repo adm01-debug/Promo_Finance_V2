@@ -20,7 +20,7 @@ export function SearchBar({ busca, onBusca, bloqueado, isAiCorrecting, onAiCorre
           value={busca}
           onChange={(e) => onBusca(e.target.value)}
           placeholder="Buscar nas validações (ex: código de conta, descrição)..."
-          className="h-14 pl-12 pr-12 text-sm font-bold bg-card/[0.03] border-white/5 focus-visible:ring-1 focus-visible:ring-primary/40 transition-all rounded-2xl shadow-inner placeholder:text-foreground/20 text-foreground"
+          className="h-14 pl-12 pr-12 text-sm font-bold bg-card/[0.03] border-line focus-visible:ring-1 focus-visible:ring-primary/40 transition-all rounded-2xl shadow-inner placeholder:text-foreground/20 text-foreground"
         />
         {busca && (
           <button

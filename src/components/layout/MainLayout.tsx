@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import { usePersistedState } from '@/lib/persisted-ui-state';
 import { motion } from 'framer-motion';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import { useLocation } from 'react-router-dom';
@@ -23,19 +24,24 @@ import { useKeyboardNavigation } from '@/hooks/useKeyboardNavigation';
 import { CopilotGlobalFloat } from '@/components/copilot/CopilotGlobalFloat';
 import { OnboardingTour } from '@/components/onboarding/OnboardingTour';
 import { useFinancialAlerts } from '@/hooks/useFinancialAlerts';
+import { useMainHeadingLabel } from '@/hooks/useMainHeadingLabel';
 
 interface MainLayoutProps {
   children: React.ReactNode;
 }
 
 export const MainLayout = ({ children }: MainLayoutProps) => {
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  // Persistido: o colapso sobrevive a reload e à reabertura do PWA (N-007).
+  const [sidebarCollapsed, setSidebarCollapsed] = usePersistedState('ui:sidebar_collapsed', false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const isMobile = useIsMobile();
   // MotionConfig reducedMotion="user" só suprime transform/layout; marginLeft
   // continuaria animando 500ms a cada colapso da sidebar.
   const prefersReduced = usePrefersReducedMotion();
   const location = useLocation();
+  const mainRef = useRef<HTMLElement>(null);
+  // <main> nomeado pelo h1 da página atual (N-094).
+  useMainHeadingLabel(mainRef);
 
   // Navigation enhancements
   useSwipeBack({ enabled: isMobile });
@@ -52,42 +58,26 @@ export const MainLayout = ({ children }: MainLayoutProps) => {
           alvo é a bottom nav sempre montada (#mobile-bottom-nav). */}
       <SkipLinks navTarget={isMobile ? '#mobile-bottom-nav' : '#main-nav'} />
 
-      {/* Banner de instalação PWA (só aparece se beforeinstallprompt disparou) */}
-      <PWAInstallBanner />
+      {/* Ordem do DOM = ordem de Tab (N-097): SkipLinks → header → nav →
+          main → overlays. Banners, tours e indicadores são fixed, então
+          ficar depois do <main> não muda nada na tela. */}
 
-      {/* Guided Tour for new users */}
-      <GuidedTour />
-
-      {/* Onboarding Tour P14 (react-joyride) */}
-      <OnboardingTour />
-
-      {/* Offline Banner */}
-      <OfflineBanner position="top" />
+      {/* Header - only show on desktop; MobileHeader com Voltar visível no mobile */}
+      {!isMobile && <Header sidebarCollapsed={sidebarCollapsed} />}
+      {isMobile && <MobileHeader />}
 
       {/* Responsive Sidebar - Desktop */}
-      {!isMobile && <ResponsiveSidebar onCollapseChange={setSidebarCollapsed} />}
+      {!isMobile && (
+        <ResponsiveSidebar collapsed={sidebarCollapsed} onCollapseChange={setSidebarCollapsed} />
+      )}
 
       {/* Mobile Sidebar Drawer */}
       {isMobile && (
         <MobileSidebarDrawer isOpen={mobileMenuOpen} onClose={() => setMobileMenuOpen(false)} />
       )}
 
-      {/* Header - only show on desktop; MobileHeader com Voltar visível no mobile */}
-      {!isMobile && <Header sidebarCollapsed={sidebarCollapsed} />}
-      {isMobile && <MobileHeader />}
-
-      {/* Network status indicator - fixed position */}
-      <div
-        className={cn(
-          'fixed z-40 flex items-center gap-2',
-          isMobile ? 'bottom-20 right-4' : 'bottom-4 right-4'
-        )}
-      >
-        <InstallPWA />
-        <NetworkStatusIndicator showDetails />
-      </div>
-
       <motion.main
+        ref={mainRef}
         id="main-content"
         initial={false}
         animate={{
@@ -96,7 +86,9 @@ export const MainLayout = ({ children }: MainLayoutProps) => {
         transition={{ duration: prefersReduced ? 0 : 0.5, ease: [0.25, 0.1, 0.25, 1] }}
         className={cn(
           'min-h-screen w-full transition-all duration-500 motion-reduce:transition-none',
-          isMobile ? 'pt-[calc(4rem+env(safe-area-inset-top))] pb-24' : 'pt-20'
+          // Folga inferior >= área do botão flutuante do Copilot (bottom + h-14),
+          // para a última linha/ação da página poder rolar para fora dele.
+          isMobile ? 'pt-[calc(4rem+env(safe-area-inset-top))] pb-40' : 'pt-20 pb-36'
         )}
         style={{
           width: isMobile ? '100%' : `calc(100% - ${sidebarCollapsed ? 80 : 280}px)`,
@@ -126,6 +118,30 @@ export const MainLayout = ({ children }: MainLayoutProps) => {
 
       {/* Mobile Bottom Navigation */}
       {isMobile && <MobileBottomNav onMenuClick={() => setMobileMenuOpen(true)} />}
+
+      {/* Overlays (fixed) */}
+      {/* Banner de instalação PWA (só aparece se beforeinstallprompt disparou) */}
+      <PWAInstallBanner />
+
+      {/* Guided Tour for new users */}
+      <GuidedTour />
+
+      {/* Onboarding Tour P14 (react-joyride) */}
+      <OnboardingTour />
+
+      {/* Offline Banner */}
+      <OfflineBanner position="top" />
+
+      {/* Network status indicator - fixed position */}
+      <div
+        className={cn(
+          'fixed z-40 flex items-center gap-2',
+          isMobile ? 'bottom-20 right-4' : 'bottom-4 right-4'
+        )}
+      >
+        <InstallPWA />
+        <NetworkStatusIndicator showDetails />
+      </div>
 
       {/* Copilot Global IA P14 */}
       <CopilotGlobalFloat />

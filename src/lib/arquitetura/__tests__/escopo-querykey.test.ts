@@ -52,6 +52,25 @@ describe('detector de escopo de empresa', () => {
     expect(blocos[0].queryKey).toBe("['a', empresaId]");
   });
 
+  it('chave da fábrica queryKeys (mesmo em várias linhas) é lida pelos argumentos (E-049)', () => {
+    const bom = `useQuery({
+      queryKey: queryKeys.contasPagar.paginated({
+        page,
+        empresaId,
+      }),
+      queryFn: async () => {
+        const [a, b] = await Promise.all([q1, q2]);
+        return supabase.from('x').select('*').eq('empresa_id', empresaId);
+      },
+    });`;
+    expect(analisarEscopoEmpresa(bom, 'bom.ts')).toHaveLength(0);
+    const ruim = `useQuery({
+      queryKey: queryKeys.categorias.all(),
+      queryFn: async () => supabase.from('x').select('*').eq('empresa_id', empresaId),
+    });`;
+    expect(analisarEscopoEmpresa(ruim, 'ruim.ts')).toHaveLength(1);
+  });
+
   it('acusa filtro por empresa_id sem empresa na chave', () => {
     const ruim = `useQuery({
       queryKey: ['categorias'],

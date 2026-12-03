@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FileText, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
@@ -19,6 +19,26 @@ import { toast } from 'sonner';
 import { validarMagicBytes } from '@/lib/magic-bytes';
 import type { ImportarExtratoDialogProps, Step } from './ImportarExtratoDialog.types';
 import { ImportarExtratoDialogArquivoLocal } from './ImportarExtratoDialogArquivoLocal';
+import { format } from 'date-fns';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
+import { useUnsavedChangesGuard } from '@/components/navigation/unsaved-guard-context';
+import {
+  clearImportCheckpoint,
+  createImportCheckpoint,
+  peekImportCheckpoint,
+  quickHash,
+} from '@/lib/import-checkpoint';
+import { toISOLocal } from '@/lib/formatters';
+import type { TransacaoOFX } from '@/lib/ofx-parser';
+import { getCurrentEmpresaId } from '@/hooks/useUserEmpresas';
+
+/**
+ * Identidade estável da transação para o checkpoint (N-131): o id do
+ * parser muda a cada leitura; data + valor + descrição é o mesmo critério
+ * do hash de deduplicação do extrato no banco.
+ */
+const refTransacao = (t: TransacaoOFX) =>
+  `${t.numeroReferencia ?? ''}|${toISOLocal(t.data)}|${t.valor}|${t.descricao.slice(0, 30)}`;
 
 export function ImportarExtratoDialog({
   open,
@@ -32,16 +52,63 @@ export function ImportarExtratoDialog({
   const [resultado, setResultado] = useState<ResultadoImportacao | null>(null);
   const [selectedTransacoes, setSelectedTransacoes] = useState<Set<string>>(new Set());
   const [activeTab, setActiveTab] = useState('arquivo');
+  const [confirmarDescarte, setConfirmarDescarte] = useState(false);
+  // Checkpoint do arquivo e envio anterior detectado (N-131).
+  const [checkpointKey, setCheckpointKey] = useState<string | null>(null);
+  const [retomada, setRetomada] = useState<{ ja: number; updatedAt: number } | null>(null);
+  // Último arquivo lido: "Tentar novamente" reprocessa sem pedir de novo (N-134).
+  const lastFileRef = useRef<File | null>(null);
+
+  // Transações já lidas e selecionadas: Voltar, link e fechar a aba pedem
+  // confirmação (N-124).
+  useUnsavedChangesGuard(open && step === 'preview');
 
   const resetState = () => {
     setStep('upload');
     setProgress(0);
     setResultado(null);
     setSelectedTransacoes(new Set());
+    setCheckpointKey(null);
+    setRetomada(null);
+    lastFileRef.current = null;
   };
   const handleClose = () => {
     resetState();
     onOpenChange(false);
+  };
+  // Overlay, Escape ou X no preview: confirma antes de descartar a seleção (N-129).
+  const handleOpenChange = (aberto: boolean) => {
+    if (aberto) return;
+    if (step === 'preview') {
+      setConfirmarDescarte(true);
+      return;
+    }
+    handleClose();
+  };
+
+  /** Marca as transações já enviadas deste arquivo e as tira da seleção. */
+  const aplicarCheckpoint = async (file: File, transacoes: TransacaoOFX[]) => {
+    // Sem conta não há onde o extrato ser gravado: nada a retomar.
+    if (!contaBancariaId) {
+      setCheckpointKey(null);
+      setRetomada(null);
+      setSelectedTransacoes(new Set(transacoes.map((t) => t.id)));
+      return;
+    }
+    const head = await file
+      .slice(0, 64 * 1024)
+      .text()
+      .catch(() => '');
+    const empresa = getCurrentEmpresaId() ?? 'sem-empresa';
+    const key = `${empresa}:${contaBancariaId}:${file.name}:${file.size}:${quickHash(head)}`;
+    setCheckpointKey(key);
+    const prev = peekImportCheckpoint(key);
+    const enviadas = new Set(prev?.refs ?? []);
+    const ja = transacoes.filter((t) => enviadas.has(refTransacao(t)));
+    setRetomada(prev && ja.length > 0 ? { ja: ja.length, updatedAt: prev.updatedAt } : null);
+    setSelectedTransacoes(
+      new Set(transacoes.filter((t) => !enviadas.has(refTransacao(t))).map((t) => t.id))
+    );
   };
 
   const handleOpenFinanceConnect = async () => {
@@ -62,6 +129,7 @@ export function ImportarExtratoDialog({
 
   const processFile = useCallback(
     async (file: File) => {
+      lastFileRef.current = file;
       setStep('processing');
       setProgress(0);
       try {
@@ -78,11 +146,11 @@ export function ImportarExtratoDialog({
         if (ext === 'xlsx' || ext === 'xls') {
           const buffer = await file.arrayBuffer();
           const { parseExcel } = await import('@/lib/ofx-parser');
-          const result = parseExcel(buffer, file.name);
+          const result = await parseExcel(buffer, file.name);
           setProgress(100);
           setResultado(result);
           if (result.sucesso && result.extrato) {
-            setSelectedTransacoes(new Set(result.extrato.transacoes.map((t) => t.id)));
+            await aplicarCheckpoint(file, result.extrato.transacoes);
             setStep('preview');
           } else {
             setStep('error');
@@ -98,11 +166,12 @@ export function ImportarExtratoDialog({
 
         let mapeamento: Record<string, string> | undefined = undefined;
         if (contaBancariaId) {
-          const { data: conta } = await supabase
+          const { data: conta, error: erroConta } = await supabase
             .from('contas_bancarias')
             .select('configuracoes_conciliacao')
             .eq('id', contaBancariaId)
             .maybeSingle();
+          if (erroConta) throw erroConta;
           const cfg = conta?.configuracoes_conciliacao as {
             mapeamento_extrato?: Record<string, string>;
           } | null;
@@ -116,7 +185,7 @@ export function ImportarExtratoDialog({
         await new Promise((resolve) => setTimeout(resolve, 300));
         setResultado(result);
         if (result.sucesso && result.extrato) {
-          setSelectedTransacoes(new Set(result.extrato.transacoes.map((t) => t.id)));
+          await aplicarCheckpoint(file, result.extrato.transacoes);
           setStep('preview');
         } else {
           setStep('error');
@@ -130,6 +199,7 @@ export function ImportarExtratoDialog({
         setStep('error');
       }
     },
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- aplicarCheckpoint só lê contaBancariaId
     [contaBancariaId]
   );
 
@@ -174,15 +244,39 @@ export function ImportarExtratoDialog({
 
   const handleConfirmImport = () => {
     if (!resultado?.extrato) return;
-    onImportSuccess({
-      ...resultado.extrato,
-      transacoes: resultado.extrato.transacoes.filter((t) => selectedTransacoes.has(t.id)),
-    });
+    const enviadas = resultado.extrato.transacoes.filter((t) => selectedTransacoes.has(t.id));
+    const key = checkpointKey;
+    const total = resultado.extrato.transacoes.length;
+    // O checkpoint só registra o que o importador confirmou no banco: a
+    // gravação é tudo-ou-nada, então gravadas + duplicadas cobrindo o lote
+    // significa que todas estão lá. Falha, lote sem conta ou importador que
+    // não persiste devolvem menos (ou nada) e o arquivo segue inteiro.
+    Promise.resolve(
+      onImportSuccess({
+        ...resultado.extrato,
+        transacoes: enviadas,
+      })
+    )
+      .then((persistido) => {
+        if (!key || !persistido || persistido.saved === 0) return;
+        if (persistido.saved + persistido.duplicates < enviadas.length) return;
+        const checkpoint = createImportCheckpoint(key, total);
+        enviadas.forEach((t) => checkpoint.confirm(refTransacao(t)));
+      })
+      .catch(() => {
+        /* importador já avisou a falha; nada entra no checkpoint */
+      });
     handleClose();
   };
 
+  /** Reprocessa o último arquivo sem voltar ao upload (N-134). */
+  const tentarNovamente = () => {
+    if (lastFileRef.current) void processFile(lastFileRef.current);
+    else resetState();
+  };
+
   return (
-    <Dialog open={open} onOpenChange={handleClose}>
+    <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent
         className={cn(
           'transition-all duration-300',
@@ -250,6 +344,33 @@ export function ImportarExtratoDialog({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
             >
+              {retomada && (
+                <div
+                  className="mb-3 rounded-lg border border-warning/40 bg-warning/10 p-3 text-xs space-y-2"
+                  role="status"
+                >
+                  <p className="font-medium text-warning">Importação anterior detectada</p>
+                  <p className="text-muted-foreground">
+                    {retomada.ja} transação(ões) deste arquivo já foram enviadas em{' '}
+                    {format(new Date(retomada.updatedAt), "dd/MM/yyyy 'às' HH:mm")} e ficaram
+                    desmarcadas para não duplicar.
+                  </p>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    className="h-7 text-xs"
+                    onClick={() => {
+                      if (checkpointKey) clearImportCheckpoint(checkpointKey);
+                      setRetomada(null);
+                      setSelectedTransacoes(
+                        new Set(resultado.extrato?.transacoes.map((t) => t.id) ?? [])
+                      );
+                    }}
+                  >
+                    Começar do zero (descartar checkpoint)
+                  </Button>
+                </div>
+              )}
               <ExtratoPreviewStep
                 extrato={resultado.extrato}
                 avisos={resultado.avisos}
@@ -285,9 +406,12 @@ export function ImportarExtratoDialog({
                     ))}
                   </div>
                 )}
-                <Button variant="outline" onClick={resetState} className="mt-2">
-                  Tentar novamente
-                </Button>
+                <div className="flex gap-2 mt-2">
+                  <Button variant="outline" onClick={resetState}>
+                    Começar do zero
+                  </Button>
+                  <Button onClick={tentarNovamente}>Tentar novamente</Button>
+                </div>
               </div>
             </motion.div>
           )}
@@ -308,6 +432,20 @@ export function ImportarExtratoDialog({
             </Button>
           </DialogFooter>
         )}
+
+        <ConfirmDialog
+          open={confirmarDescarte}
+          onOpenChange={setConfirmarDescarte}
+          variant="warning"
+          title="Descartar a importação em andamento?"
+          description={`${selectedTransacoes.size} transação(ões) selecionada(s) do arquivo ${resultado?.extrato?.nomeArquivo ?? ''} serão descartadas. Para importar depois será preciso enviar o arquivo de novo.`}
+          confirmText="Descartar"
+          cancelText="Continuar importação"
+          onConfirm={() => {
+            setConfirmarDescarte(false);
+            handleClose();
+          }}
+        />
       </DialogContent>
     </Dialog>
   );

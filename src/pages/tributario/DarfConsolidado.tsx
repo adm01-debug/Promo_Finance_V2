@@ -28,6 +28,7 @@ import { CODIGOS_RECEITA, consolidarDarf, exportarDarfCsv } from '@/lib/tributar
 import type { DebitoApurado } from '@/lib/tributario/darf';
 import type { LinhaDebito } from './DarfConsolidado.types';
 import { novaLinha, num, brl, dataBR, pct } from './DarfConsolidado.helpers';
+import { todayISOLocal } from '@/lib/formatters';
 
 export default function DarfConsolidado() {
   const [linhas, setLinhas] = useState<LinhaDebito[]>([novaLinha()]);
@@ -67,7 +68,7 @@ export default function DarfConsolidado() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `darf-consolidado-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.download = `darf-consolidado-${todayISOLocal()}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   };

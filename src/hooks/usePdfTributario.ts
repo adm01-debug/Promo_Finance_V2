@@ -1,6 +1,7 @@
 import { useMutation } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
+import { openExternal } from '@/lib/open-external';
 
 interface GerarPdfParams {
   empresaId: string;
@@ -75,7 +76,7 @@ export function useEnviarBitrix24Tributario() {
         description: `Deal #${data.dealId}`,
         action: {
           label: 'Abrir no CRM',
-          onClick: () => window.open(data.dealUrl, '_blank'),
+          onClick: () => openExternal(data.dealUrl),
         },
       });
     },

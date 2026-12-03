@@ -22,6 +22,8 @@ import { sounds } from '@/lib/sound-feedback';
 import { logger } from '@/lib/logger';
 import { ConflitoVersaoError, updateComLockOtimista } from '@/lib/optimistic-lock';
 import { useUnsavedChangesGuard } from '@/components/navigation/unsaved-guard-context';
+import { useRascunhoFormulario } from '@/hooks/useRascunhoFormulario';
+import { RascunhoBanner } from '@/components/shared/RascunhoBanner';
 import { navigateWithUnsavedGuard } from '@/lib/unsaved-guard';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Form } from '@/components/ui/form';
@@ -120,6 +122,12 @@ export function ContaReceberForm({ open, onOpenChange, conta }: ContaReceberForm
 
   // Navegar fora com o form sujo pede confirmação ("Descartar alterações?")
   useUnsavedChangesGuard(open && form.formState.isDirty);
+  // Rascunho automático da criação (N-127).
+  const rascunho = useRascunhoFormulario({
+    tipo: 'conta-receber',
+    form,
+    ativo: open && !isEditing,
+  });
 
   // Fechar o Dialog (Escape, overlay, X, Cancelar) com o form sujo pede
   // confirmação — sem isto o descarte era silencioso. Usa o AlertDialog
@@ -213,6 +221,7 @@ export function ContaReceberForm({ open, onOpenChange, conta }: ContaReceberForm
       queryClient.invalidateQueries({ queryKey: ['contas-receber'] });
       sounds.success();
       confetti.celebrateReceipt();
+      rascunho.limpar();
       form.reset();
       onOpenChange(false);
     },
@@ -366,6 +375,11 @@ export function ContaReceberForm({ open, onOpenChange, conta }: ContaReceberForm
               {isEditing ? 'Editar Conta a Receber' : 'Nova Conta a Receber'}
             </DialogTitle>
           </DialogHeader>
+          <RascunhoBanner
+            em={rascunho.rascunhoEm}
+            onRecuperar={rascunho.recuperar}
+            onDescartar={rascunho.descartar}
+          />
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
               <div className="space-y-6 max-h-[50vh] overflow-y-auto pr-2 custom-scrollbar">
@@ -384,7 +398,7 @@ export function ContaReceberForm({ open, onOpenChange, conta }: ContaReceberForm
                 />
 
                 {isEditing && conta?.id && (
-                  <div className="pt-6 border-t border-white/5">
+                  <div className="pt-6 border-t border-line">
                     <AnexoList entidadeId={conta.id} entidadeTipo="contas_receber" />
                   </div>
                 )}

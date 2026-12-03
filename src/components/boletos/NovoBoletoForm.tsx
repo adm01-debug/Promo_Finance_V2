@@ -53,19 +53,21 @@ export function NovoBoletoForm({
     queryKey: ['boleto-prefill', prefillReceberId, prefillPagarId],
     queryFn: async () => {
       if (prefillReceberId) {
-        const { data } = await supabase
+        const { data, error: erroLeitura } = await supabase
           .from('contas_receber')
           .select('*')
           .eq('id', prefillReceberId)
           .single();
+        if (erroLeitura) throw erroLeitura;
         return { ...data, type: 'receber' };
       }
       if (prefillPagarId) {
-        const { data } = await supabase
+        const { data, error: erroLeitura } = await supabase
           .from('contas_pagar')
           .select('*')
           .eq('id', prefillPagarId)
           .single();
+        if (erroLeitura) throw erroLeitura;
         return { ...data, type: 'pagar' };
       }
       return null;

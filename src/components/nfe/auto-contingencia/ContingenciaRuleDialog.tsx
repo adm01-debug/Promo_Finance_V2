@@ -95,8 +95,9 @@ export function ContingenciaRuleDialog({
         </DialogHeader>
         <div className="space-y-4">
           <div className="space-y-2">
-            <Label>Nome da regra</Label>
+            <Label htmlFor="contingencia-nome-da-regra">Nome da regra</Label>
             <Input
+              id="contingencia-nome-da-regra"
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
               placeholder="Ex: Falhas consecutivas (5x)"
@@ -104,12 +105,12 @@ export function ContingenciaRuleDialog({
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label>Tipo de regra</Label>
+              <Label htmlFor="contingencia-tipo-de-regra">Tipo de regra</Label>
               <Select
                 value={formData.type}
                 onValueChange={(v) => onTypeChange(v as ContingencyRule['type'])}
               >
-                <SelectTrigger>
+                <SelectTrigger id="contingencia-tipo-de-regra">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -125,12 +126,12 @@ export function ContingenciaRuleDialog({
               </Select>
             </div>
             <div className="space-y-2">
-              <Label>Modo de contingência</Label>
+              <Label htmlFor="contingencia-modo-de-contingencia">Modo de contingência</Label>
               <Select
                 value={formData.mode}
                 onValueChange={(v) => setFormData({ ...formData, mode: v as ContingencyMode })}
               >
-                <SelectTrigger>
+                <SelectTrigger id="contingencia-modo-de-contingencia">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -147,8 +148,9 @@ export function ContingenciaRuleDialog({
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label>Prioridade</Label>
+              <Label htmlFor="contingencia-prioridade">Prioridade</Label>
               <Input
+                id="contingencia-prioridade"
                 type="number"
                 min="1"
                 max="10"
@@ -159,8 +161,9 @@ export function ContingenciaRuleDialog({
               />
             </div>
             <div className="space-y-2">
-              <Label>Motivo da ativação</Label>
+              <Label htmlFor="contingencia-motivo-da-ativacao">Motivo da ativação</Label>
               <Input
+                id="contingencia-motivo-da-ativacao"
                 value={formData.reason}
                 onChange={(e) => setFormData({ ...formData, reason: e.target.value })}
                 placeholder="Motivo..."
@@ -171,8 +174,11 @@ export function ContingenciaRuleDialog({
           {/* Config by type */}
           {formData.type === 'failure_count' && (
             <div className="space-y-2">
-              <Label>Máximo de falhas consecutivas</Label>
+              <Label htmlFor="contingencia-maximo-de-falhas-consecutivas">
+                Máximo de falhas consecutivas
+              </Label>
               <Input
+                id="contingencia-maximo-de-falhas-consecutivas"
                 type="number"
                 min="1"
                 max="20"
@@ -188,8 +194,9 @@ export function ContingenciaRuleDialog({
           )}
           {formData.type === 'latency' && (
             <div className="space-y-2">
-              <Label>Latência máxima (ms)</Label>
+              <Label htmlFor="contingencia-latencia-maxima-ms">Latência máxima (ms)</Label>
               <Input
+                id="contingencia-latencia-maxima-ms"
                 type="number"
                 min="1000"
                 max="30000"
@@ -208,8 +215,9 @@ export function ContingenciaRuleDialog({
             <div className="space-y-4">
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label>Início</Label>
+                  <Label htmlFor="contingencia-inicio">Início</Label>
                   <Input
+                    id="contingencia-inicio"
                     type="time"
                     value={formData.config.scheduleStart || '00:00'}
                     onChange={(e) =>
@@ -221,8 +229,9 @@ export function ContingenciaRuleDialog({
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label>Fim</Label>
+                  <Label htmlFor="contingencia-fim">Fim</Label>
                   <Input
+                    id="contingencia-fim"
                     type="time"
                     value={formData.config.scheduleEnd || '06:00'}
                     onChange={(e) =>
@@ -235,11 +244,18 @@ export function ContingenciaRuleDialog({
                 </div>
               </div>
               <div className="space-y-2">
-                <Label>Dias da semana</Label>
-                <div className="flex flex-wrap gap-2">
+                <p id="contingencia-dias-da-semana" className="text-sm font-medium leading-none">
+                  Dias da semana
+                </p>
+                <div
+                  role="group"
+                  aria-labelledby="contingencia-dias-da-semana"
+                  className="flex flex-wrap gap-2"
+                >
                   {DAYS_OF_WEEK.map((day) => (
                     <div key={day.value} className="flex items-center gap-1.5">
                       <Checkbox
+                        id={`contingencia-dia-${day.value}`}
                         checked={(formData.config.scheduleDays || []).includes(day.value)}
                         onChange={() => {
                           const checked = !(formData.config.scheduleDays || []).includes(day.value);
@@ -255,7 +271,12 @@ export function ContingenciaRuleDialog({
                           });
                         }}
                       />
-                      <span className="text-sm">{day.label}</span>
+                      <Label
+                        htmlFor={`contingencia-dia-${day.value}`}
+                        className="text-sm font-normal"
+                      >
+                        {day.label}
+                      </Label>
                     </div>
                   ))}
                 </div>
@@ -264,8 +285,11 @@ export function ContingenciaRuleDialog({
           )}
           {formData.type === 'time_window' && (
             <div className="space-y-2">
-              <Label>Tempo de indisponibilidade (minutos)</Label>
+              <Label htmlFor="contingencia-tempo-de-indisponibilidade-minutos">
+                Tempo de indisponibilidade (minutos)
+              </Label>
               <Input
+                id="contingencia-tempo-de-indisponibilidade-minutos"
                 type="number"
                 min="1"
                 max="60"

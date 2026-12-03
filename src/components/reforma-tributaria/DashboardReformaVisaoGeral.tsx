@@ -17,6 +17,7 @@ import {
 import { formatCurrency } from '@/lib/formatters';
 import { GlossarioTooltip } from './GlossarioTooltip';
 import { itemVariants, COLORS } from './DashboardReformaTributaria.helpers';
+import { clickable } from '@/lib/clickable';
 
 interface DashboardReformaVisaoGeralProps {
   dadosComparativoMensal: { mes: string; cbsIbs: number; antigosResidual: number }[];
@@ -113,7 +114,7 @@ export function DashboardReformaVisaoGeral({
       <div className="grid gap-3 sm:gap-4 grid-cols-3">
         <Card
           className="border-primary/20 bg-primary/5 hover:scale-[1.02] transition-transform cursor-pointer"
-          onClick={() => handleKPIClick('apuracao')}
+          {...clickable(() => handleKPIClick('apuracao'))}
         >
           <CardHeader className="pb-1 sm:pb-2 p-3 sm:p-6">
             <CardTitle className="text-[10px] sm:text-sm flex items-center gap-1 sm:gap-2">
@@ -136,7 +137,7 @@ export function DashboardReformaVisaoGeral({
 
         <Card
           className="border-success/20 bg-success/5 hover:scale-[1.02] transition-transform cursor-pointer"
-          onClick={() => handleKPIClick('apuracao')}
+          {...clickable(() => handleKPIClick('apuracao'))}
         >
           <CardHeader className="pb-1 sm:pb-2 p-3 sm:p-6">
             <CardTitle className="text-[10px] sm:text-sm flex items-center gap-1 sm:gap-2">
@@ -159,7 +160,7 @@ export function DashboardReformaVisaoGeral({
 
         <Card
           className="border-warning/20 bg-warning/5 hover:scale-[1.02] transition-transform cursor-pointer"
-          onClick={() => handleKPIClick('simulador')}
+          {...clickable(() => handleKPIClick('simulador'))}
         >
           <CardHeader className="pb-1 sm:pb-2 p-3 sm:p-6">
             <CardTitle className="text-[10px] sm:text-sm flex items-center gap-1 sm:gap-2">
@@ -205,7 +206,7 @@ export function DashboardReformaVisaoGeral({
           <Card
             key={i}
             className="hover:shadow-md transition-all cursor-pointer"
-            onClick={() => handleKPIClick(item.tab)}
+            {...clickable(() => handleKPIClick(item.tab))}
           >
             <CardContent className="pt-6">
               <div className="flex items-start gap-3">

@@ -2,36 +2,59 @@
 @import 'tailwindcss/components';
 @import 'tailwindcss/utilities';
 
-/* ============ Vela Design Tokens (Ported from Vela Template) ============ */
+/* ============ Vela Design Tokens (Ported from Vela Template) ============
+   Cores sólidas guardam o canal em --x-rgb ("R G B") e --x = rgb(var(--x-rgb)):
+   o Tailwind mapeia rgb(var(--x-rgb) / <alpha-value>) para que bg-acc/20,
+   border-bad/40 etc. gerem CSS (E-139). */
 :root {
   color-scheme: dark;
 
   /* Superfícies - Backgrounds */
-  --bg-0: #090a0f;
-  --bg-1: #0c0e15;
-  --bg-2: #12141d;
-  --bg-3: #1a1d28;
-  --bg-inset: #0c0e15;
+  --bg-0-rgb: 9 10 15;
+  --bg-0: rgb(var(--bg-0-rgb));
+  --bg-1-rgb: 12 14 21;
+  --bg-1: rgb(var(--bg-1-rgb));
+  --bg-2-rgb: 18 20 29;
+  --bg-2: rgb(var(--bg-2-rgb));
+  --bg-3-rgb: 26 29 40;
+  --bg-3: rgb(var(--bg-3-rgb));
+  --bg-inset-rgb: 12 14 21;
+  --bg-inset: rgb(var(--bg-inset-rgb));
 
   /* Bordas */
   --line: rgba(255, 255, 255, 0.07);
   --line-2: rgba(255, 255, 255, 0.13);
 
   /* Tipografia */
-  --t0: #f3f4f9;
-  --t1: #9aa1b2;
-  --t2: #5f6678;
+  --t0-rgb: 243 244 249;
+  --t0: rgb(var(--t0-rgb));
+  --t1-rgb: 154 161 178;
+  --t1: rgb(var(--t1-rgb));
+  --t2-rgb: 95 102 120;
+  --t2: rgb(var(--t2-rgb));
 
   /* Acentos */
-  --acc: #7c5cff;
-  --acc-2: #9d86ff;
+  --acc-rgb: 124 92 255;
+  --acc: rgb(var(--acc-rgb));
+  --acc-2-rgb: 157 134 255;
+  --acc-2: rgb(var(--acc-2-rgb));
   --acc-soft: rgba(124, 92, 255, 0.15);
+  /* Botões de cor sólida (E-101): acc-strong com texto branco (6,1:1) e
+     texto escuro sobre ok/warn/bad (>= 5,4:1). Iguais nos dois temas,
+     herdados por .light/.dark. Conferido por scripts/a11y/contrast.mjs. */
+  --acc-strong-rgb: 91 61 245;
+  --on-acc-rgb: 255 255 255;
+  --on-status-rgb: 12 14 21;
 
   /* Status */
-  --ok: #33d493;
-  --warn: #f7b84e;
-  --bad: #f76d7d;
-  --info: #56a8ff;
+  --ok-rgb: 51 212 147;
+  --ok: rgb(var(--ok-rgb));
+  --warn-rgb: 247 184 78;
+  --warn: rgb(var(--warn-rgb));
+  --bad-rgb: 247 109 125;
+  --bad: rgb(var(--bad-rgb));
+  --info-rgb: 86 168 255;
+  --info: rgb(var(--info-rgb));
   --ok-soft: rgba(51, 212, 147, 0.14);
   --bad-soft: rgba(247, 109, 125, 0.14);
   --warn-soft: rgba(247, 184, 78, 0.16);
@@ -39,6 +62,9 @@
 
   /* Sombras */
   --shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.7);
+  /* Brilho de destaque (shadow-glow-*; também lido via style inline) - E-140 */
+  --shadow-glow-primary: 0 0 24px -6px hsl(var(--primary) / 0.55);
+  --shadow-glow-coins: 0 0 24px -6px rgb(234 179 8 / 0.55);
 
   /* Bordas - Radius */
   --radius-vela-sm: 9px;
@@ -52,31 +78,45 @@
   color-scheme: light;
 
   /* Superfícies - Backgrounds */
-  --bg-0: #eef0f5;
-  --bg-1: #ffffff;
-  --bg-2: #ffffff;
-  --bg-3: #f3f4f9;
-  --bg-inset: #f5f6fb;
+  --bg-0-rgb: 238 240 245;
+  --bg-0: rgb(var(--bg-0-rgb));
+  --bg-1-rgb: 255 255 255;
+  --bg-1: rgb(var(--bg-1-rgb));
+  --bg-2-rgb: 255 255 255;
+  --bg-2: rgb(var(--bg-2-rgb));
+  --bg-3-rgb: 243 244 249;
+  --bg-3: rgb(var(--bg-3-rgb));
+  --bg-inset-rgb: 245 246 251;
+  --bg-inset: rgb(var(--bg-inset-rgb));
 
   /* Bordas */
   --line: rgba(17, 20, 32, 0.08);
   --line-2: rgba(17, 20, 32, 0.14);
 
   /* Tipografia */
-  --t0: #171a23;
-  --t1: #5a6173;
-  --t2: #9097a8;
+  --t0-rgb: 23 26 35;
+  --t0: rgb(var(--t0-rgb));
+  --t1-rgb: 90 97 115;
+  --t1: rgb(var(--t1-rgb));
+  --t2-rgb: 144 151 168;
+  --t2: rgb(var(--t2-rgb));
 
   /* Acentos */
-  --acc: #6a4cff;
-  --acc-2: #8b6dff;
+  --acc-rgb: 106 76 255;
+  --acc: rgb(var(--acc-rgb));
+  --acc-2-rgb: 139 109 255;
+  --acc-2: rgb(var(--acc-2-rgb));
   --acc-soft: rgba(106, 76, 255, 0.11);
 
   /* Status */
-  --ok: #16b67e;
-  --warn: #df9626;
-  --bad: #e8556a;
-  --info: #3b8ef0;
+  --ok-rgb: 22 182 126;
+  --ok: rgb(var(--ok-rgb));
+  --warn-rgb: 223 150 38;
+  --warn: rgb(var(--warn-rgb));
+  --bad-rgb: 232 85 106;
+  --bad: rgb(var(--bad-rgb));
+  --info-rgb: 59 142 240;
+  --info: rgb(var(--info-rgb));
   --ok-soft: rgba(22, 182, 126, 0.12);
   --bad-soft: rgba(232, 85, 106, 0.12);
   --warn-soft: rgba(223, 150, 38, 0.14);
@@ -94,31 +134,45 @@
 
 .dark {
   /* Superfícies - Backgrounds */
-  --bg-0: #090a0f;
-  --bg-1: #0c0e15;
-  --bg-2: #12141d;
-  --bg-3: #1a1d28;
-  --bg-inset: #0c0e15;
+  --bg-0-rgb: 9 10 15;
+  --bg-0: rgb(var(--bg-0-rgb));
+  --bg-1-rgb: 12 14 21;
+  --bg-1: rgb(var(--bg-1-rgb));
+  --bg-2-rgb: 18 20 29;
+  --bg-2: rgb(var(--bg-2-rgb));
+  --bg-3-rgb: 26 29 40;
+  --bg-3: rgb(var(--bg-3-rgb));
+  --bg-inset-rgb: 12 14 21;
+  --bg-inset: rgb(var(--bg-inset-rgb));
 
   /* Bordas */
   --line: rgba(255, 255, 255, 0.07);
   --line-2: rgba(255, 255, 255, 0.13);
 
   /* Tipografia */
-  --t0: #f3f4f9;
-  --t1: #9aa1b2;
-  --t2: #5f6678;
+  --t0-rgb: 243 244 249;
+  --t0: rgb(var(--t0-rgb));
+  --t1-rgb: 154 161 178;
+  --t1: rgb(var(--t1-rgb));
+  --t2-rgb: 95 102 120;
+  --t2: rgb(var(--t2-rgb));
 
   /* Acentos */
-  --acc: #7c5cff;
-  --acc-2: #9d86ff;
+  --acc-rgb: 124 92 255;
+  --acc: rgb(var(--acc-rgb));
+  --acc-2-rgb: 157 134 255;
+  --acc-2: rgb(var(--acc-2-rgb));
   --acc-soft: rgba(124, 92, 255, 0.15);
 
   /* Status */
-  --ok: #33d493;
-  --warn: #f7b84e;
-  --bad: #f76d7d;
-  --info: #56a8ff;
+  --ok-rgb: 51 212 147;
+  --ok: rgb(var(--ok-rgb));
+  --warn-rgb: 247 184 78;
+  --warn: rgb(var(--warn-rgb));
+  --bad-rgb: 247 109 125;
+  --bad: rgb(var(--bad-rgb));
+  --info-rgb: 86 168 255;
+  --info: rgb(var(--info-rgb));
   --ok-soft: rgba(51, 212, 147, 0.14);
   --bad-soft: rgba(247, 109, 125, 0.14);
   --warn-soft: rgba(247, 184, 78, 0.16);
@@ -159,13 +213,13 @@
   --accent: 227 21% 13%;
   --accent-foreground: 230 33% 96%;
   --destructive: 353 90% 70%;
-  --destructive-foreground: 0 0% 100%;
+  --destructive-foreground: 230 25% 8%;
   --success: 156 65% 52%;
-  --success-foreground: 0 0% 100%;
+  --success-foreground: 230 25% 8%;
   --warning: 38 91% 64%;
   --warning-foreground: 230 25% 8%;
   --info: 211 100% 67%;
-  --info-foreground: 0 0% 100%;
+  --info-foreground: 230 25% 8%;
   --border: 225 12% 13%;
   --input: 228 10% 19%;
   --ring: 252 100% 68%;
@@ -200,13 +254,13 @@
   --accent: 230 30% 96%;
   --accent-foreground: 225 21% 11%;
   --destructive: 351 76% 62%;
-  --destructive-foreground: 0 0% 100%;
+  --destructive-foreground: 225 21% 11%;
   --success: 159 78% 40%;
-  --success-foreground: 0 0% 100%;
+  --success-foreground: 225 21% 11%;
   --warning: 36 74% 51%;
   --warning-foreground: 225 21% 11%;
   --info: 213 86% 59%;
-  --info-foreground: 0 0% 100%;
+  --info-foreground: 225 21% 11%;
   --border: 225 10% 93%;
   --input: 225 10% 93%;
   --ring: 250 99% 65%;

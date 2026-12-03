@@ -52,8 +52,8 @@ function TendenciaCard({
 }) {
   return (
     <motion.div variants={itemVariants}>
-      <Card className="border-white/5 bg-black/20 backdrop-blur-xl overflow-hidden group">
-        <CardHeader className="pb-3 border-b border-white/5">
+      <Card className="border-line bg-black/20 backdrop-blur-xl overflow-hidden group">
+        <CardHeader className="pb-3 border-b border-line">
           <CardTitle className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/60">
             {icon}
             {title}
@@ -83,7 +83,7 @@ function TendenciaCard({
               {data?.previsao_proximo_mes}
             </span>
           </div>
-          <div className="pt-4 border-t border-white/5">
+          <div className="pt-4 border-t border-line">
             <p className="text-[10px] font-medium text-muted-foreground/70 leading-relaxed italic">
               {data?.observacao}
             </p>
@@ -99,8 +99,8 @@ export function PrevisaoIATendencias({ tendencias, getTendenciaIcon, getTendenci
     <div className="space-y-6">
       {tendencias.dados_grafico?.length > 0 && (
         <motion.div variants={itemVariants}>
-          <Card className="border-white/5 bg-black/20 backdrop-blur-xl overflow-hidden">
-            <CardHeader className="pb-4 border-b border-white/5">
+          <Card className="border-line bg-black/20 backdrop-blur-xl overflow-hidden">
+            <CardHeader className="pb-4 border-b border-line">
               <CardTitle className="flex items-center gap-2 text-sm font-black uppercase tracking-[0.2em] text-muted-foreground/60">
                 <BarChart3 className="h-4 w-4 text-primary" />
                 Evolution Matrix: Historical Projection
@@ -225,8 +225,8 @@ export function PrevisaoIATendencias({ tendencias, getTendenciaIcon, getTendenci
           inverted
         />
         <motion.div variants={itemVariants}>
-          <Card className="border-white/5 bg-black/20 backdrop-blur-xl overflow-hidden group">
-            <CardHeader className="pb-3 border-b border-white/5">
+          <Card className="border-line bg-black/20 backdrop-blur-xl overflow-hidden group">
+            <CardHeader className="pb-3 border-b border-line">
               <CardTitle className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/60">
                 <PieChart className="h-4 w-4 text-blue-500" />
                 Net Margin: Profit Matrix
@@ -254,7 +254,7 @@ export function PrevisaoIATendencias({ tendencias, getTendenciaIcon, getTendenci
                   </span>
                 </div>
               </div>
-              <div className="pt-4 border-t border-white/5">
+              <div className="pt-4 border-t border-line">
                 <p className="text-[10px] font-medium text-muted-foreground/70 leading-relaxed italic">
                   {tendencias.margem_liquida?.previsao}
                 </p>

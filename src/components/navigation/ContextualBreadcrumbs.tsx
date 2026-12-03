@@ -1,4 +1,4 @@
-import React, { useMemo, forwardRef } from 'react';
+import React, { useContext, useMemo, forwardRef } from 'react';
 import { useLocation, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
@@ -9,67 +9,80 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb';
+import { Home, ChevronRight, ChevronDown, Building2 } from 'lucide-react';
 import {
-  Home,
-  BarChart3,
-  FileText,
-  Users,
-  Building2,
-  ArrowDownCircle,
-  ArrowUpCircle,
-  PiggyBank,
-  Receipt,
-  Settings,
-  Shield,
-  Bell,
-  CheckCircle,
-  Brain,
-  Calculator,
-  TrendingUp,
-  CreditCard,
-  Repeat,
-  Landmark,
-  ChevronRight,
-} from 'lucide-react';
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import { EmpresaScopeContext } from '@/contexts/useEmpresaScope';
 import { getRouteLabel, getRouteMeta, resolveParentRoute } from '@/lib/navigation';
 import { cn } from '@/lib/utils';
 import { BackButton } from './BackButton';
-
-// Ícones por rota quando conhecidos; rotas sem mapeamento usam ChevronRight.
-const iconByRoute: Record<string, React.ElementType> = {
-  '/': Home,
-  '/dashboard': Home,
-  '/bi': BarChart3,
-  '/fluxo-caixa': TrendingUp,
-  '/contas-pagar': ArrowDownCircle,
-  '/contas-receber': ArrowUpCircle,
-  '/cobrancas': CreditCard,
-  '/boletos': Receipt,
-  '/conciliacao': CheckCircle,
-  '/notas-fiscais': FileText,
-  '/relatorios': BarChart3,
-  '/demonstrativos': FileText,
-  '/clientes': Users,
-  '/fornecedores': Building2,
-  '/empresas': Building2,
-  '/centro-custos': PiggyBank,
-  '/contas-bancarias': Landmark,
-  '/pagamentos-recorrentes': Repeat,
-  '/reforma-tributaria': Calculator,
-  '/tributario': Calculator,
-  '/expert': Brain,
-  '/configuracoes': Settings,
-  '/seguranca': Shield,
-  '/alertas': Bell,
-  '/aprovacoes': CheckCircle,
-  '/usuarios': Users,
-};
+import { iconByRoute } from './routeIcons';
 
 interface BreadcrumbItemData {
   path: string;
   label: string;
   icon: React.ElementType;
   isLast: boolean;
+}
+
+/**
+ * N-200: primeiro nível da trilha é a empresa cujos números estão na tela
+ * (WCAG 2.4.8 Location), com menu para trocar — via focusEmpresa, que passa
+ * pela guarda de não salvos. Visível também no mobile: é o nível que
+ * desambigua "Contas a Pagar" em sistema multi-empresa.
+ */
+function EmpresaCrumb() {
+  // Opcional: fora do EmpresaScopeProvider (rotas sem empresa) não há item.
+  const scope = useContext(EmpresaScopeContext);
+  if (!scope?.currentEmpresaId) return null;
+  const { currentEmpresaId, availableEmpresas, focusEmpresa } = scope;
+  const nomeDe = (id: string) => {
+    const e = availableEmpresas.find((v) => v.empresa_id === id)?.empresa;
+    return e?.nome_fantasia || e?.razao_social || null;
+  };
+  const atual = nomeDe(currentEmpresaId);
+  if (!atual) return null;
+
+  return (
+    <>
+      <BreadcrumbItem>
+        {availableEmpresas.length > 1 ? (
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              className="flex max-w-[10rem] sm:max-w-[14rem] items-center gap-1.5 rounded-sm hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              aria-label={`Empresa: ${atual}. Trocar empresa`}
+            >
+              <Building2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span className="truncate">{atual}</span>
+              <ChevronDown className="h-3 w-3 shrink-0" aria-hidden="true" />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="start">
+              <DropdownMenuLabel className="text-xs">Trocar empresa</DropdownMenuLabel>
+              <DropdownMenuRadioGroup value={currentEmpresaId} onValueChange={focusEmpresa}>
+                {availableEmpresas.map((v) => (
+                  <DropdownMenuRadioItem key={v.empresa_id} value={v.empresa_id}>
+                    {nomeDe(v.empresa_id) ?? v.empresa_id}
+                  </DropdownMenuRadioItem>
+                ))}
+              </DropdownMenuRadioGroup>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        ) : (
+          <span className="flex max-w-[10rem] sm:max-w-[14rem] items-center gap-1.5">
+            <Building2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span className="truncate">{atual}</span>
+          </span>
+        )}
+      </BreadcrumbItem>
+      <BreadcrumbSeparator />
+    </>
+  );
 }
 
 export const ContextualBreadcrumbs = forwardRef<HTMLDivElement, { className?: string }>(
@@ -140,17 +153,15 @@ export const ContextualBreadcrumbs = forwardRef<HTMLDivElement, { className?: st
       <motion.div
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
-        className={cn(
-          'mb-6 flex items-center gap-4 px-4 py-2 rounded-lg bg-card border border-border shadow-sm',
-          className
-        )}
+        className={cn('mb-4 flex items-center gap-3 text-sm text-muted-foreground', className)}
         ref={ref}
       >
         {/* Back Button integrated with breadcrumbs */}
-        <BackButton size="sm" variant="ghost" className="shrink-0" />
+        <BackButton placement="breadcrumb" />
 
         <Breadcrumb>
           <BreadcrumbList>
+            <EmpresaCrumb />
             {breadcrumbs.map((item, index) => {
               const Icon = item.icon;
 

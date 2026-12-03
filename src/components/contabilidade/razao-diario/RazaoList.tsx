@@ -21,7 +21,7 @@ interface Props {
 export function RazaoList({ razao }: Props) {
   if (razao.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center py-20 text-muted-foreground border border-dashed border-white/10 rounded-[2.5rem] bg-card/[0.02]">
+      <div className="flex flex-col items-center justify-center py-20 text-muted-foreground border border-dashed border-line-2 rounded-[2.5rem] bg-card/[0.02]">
         <Activity className="h-10 w-10 opacity-20 mb-4" />
         <p className="text-sm font-bold uppercase tracking-widest">Nenhuma conta com movimento</p>
       </div>
@@ -59,9 +59,9 @@ export function RazaoList({ razao }: Props) {
         initial={{ opacity: 0, x: -10 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ delay: (idx % 10) * 0.05 }}
-        className="border-none bg-card/[0.02] shadow-2xl rounded-[2rem] overflow-hidden ring-1 ring-white/5 group/card"
+        className="border-none bg-card/[0.02] shadow-2xl rounded-[2rem] overflow-hidden ring-1 ring-line group/card"
       >
-        <div className="bg-card/5 p-6 flex flex-wrap items-center justify-between gap-4 border-b border-white/5">
+        <div className="bg-card/5 p-6 flex flex-wrap items-center justify-between gap-4 border-b border-line">
           <div className="flex items-center gap-4">
             <div className="p-3 bg-primary/20 rounded-2xl group-hover/card:scale-110 transition-transform">
               <BookOpen className="h-5 w-5 text-primary" />
@@ -83,7 +83,7 @@ export function RazaoList({ razao }: Props) {
         <div className="overflow-hidden">
           <Table>
             <TableHeader className="bg-card/[0.01]">
-              <TableRow className="border-white/5 hover:bg-transparent">
+              <TableRow className="border-line hover:bg-transparent">
                 <TableHead className="text-[9px] font-black uppercase tracking-widest p-4 pl-6">
                   Data
                 </TableHead>

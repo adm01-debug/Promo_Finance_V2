@@ -20,6 +20,7 @@ import { CatalogosTributariosHistoryPanel } from '@/components/admin/telemetry/C
 import { CoberturaFiscalUFPanel } from '@/components/admin/telemetry/CoberturaFiscalUFPanel';
 
 import { toast } from 'sonner';
+import { useConfirm } from '@/hooks/useConfirm';
 import { format } from 'date-fns';
 
 interface TelemetryRow {
@@ -46,6 +47,7 @@ export default function AdminTelemetriaPage() {
   const [timeFilter, setTimeFilter] = useState<TimeFilter>('24h');
   const [customDateFrom, setCustomDateFrom] = useState<Date | undefined>(undefined);
   const [customDateTo, setCustomDateTo] = useState<Date | undefined>(undefined);
+  const { confirmar, confirmDialog } = useConfirm();
 
   const getTimeThreshold = (): { from: string; to: string } => {
     const now = new Date();
@@ -299,7 +301,21 @@ export default function AdminTelemetriaPage() {
             <FileText className="h-3.5 w-3.5 mr-1.5" />
             PDF
           </Button>
-          <Button variant="outline" size="sm" onClick={handleCleanup}>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() =>
+              confirmar(
+                {
+                  title: 'Apagar a telemetria com mais de 7 dias?',
+                  description:
+                    'Os registros antigos de consultas somem da base e dos gráficos. Esta ação não pode ser desfeita.',
+                  confirmText: 'Apagar',
+                },
+                handleCleanup
+              )
+            }
+          >
             <Trash2 className="h-3.5 w-3.5 mr-1.5" />
             Limpar +7d
           </Button>
@@ -369,6 +385,7 @@ export default function AdminTelemetriaPage() {
       />
 
       <TelemetriaTable rows={rows} isLoading={isLoading} />
+      {confirmDialog}
     </div>
   );
 }

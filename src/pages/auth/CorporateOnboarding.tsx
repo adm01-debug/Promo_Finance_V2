@@ -1,4 +1,3 @@
-import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   Building2,
@@ -12,6 +11,7 @@ import {
   LogIn,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { BackButton } from '@/components/navigation/BackButton';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -39,7 +39,6 @@ export default function CorporateOnboarding() {
     handleSubmit,
     handleUsePassword,
   } = useCorporateOnboarding();
-  const navigate = useNavigate();
 
   // Estado: erro no SSO — fallback com retry, providers alternativos e senha
   if (ssoError) {
@@ -215,6 +214,7 @@ export default function CorporateOnboarding() {
                     type="email"
                     inputMode="email"
                     autoComplete="username"
+                    // eslint-disable-next-line jsx-a11y/no-autofocus -- tela de passo único: o e-mail é o único campo do formulário
                     autoFocus
                     placeholder="voce@empresa.com"
                     value={email}
@@ -302,13 +302,12 @@ export default function CorporateOnboarding() {
             )}
 
             <div className="text-center pt-2 border-t">
-              <button
-                type="button"
-                onClick={() => navigate('/auth')}
-                className="text-sm text-muted-foreground hover:text-foreground hover:underline"
-              >
-                Voltar ao login padrão
-              </button>
+              <BackButton
+                placement="page"
+                showLabel
+                fallbackPath="/auth"
+                label="Voltar ao login padrão"
+              />
             </div>
           </CardContent>
         </Card>

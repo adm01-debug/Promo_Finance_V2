@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Button } from '@/components/ui/button';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { ArrowLeft, AlertTriangle, Clock, RefreshCw, WifiOff } from 'lucide-react';
+import { AlertTriangle, Clock, RefreshCw, WifiOff } from 'lucide-react';
+import { BackButton } from '@/components/navigation/BackButton';
 import { useAnomaliaDetalhe } from '@/hooks/useAnomaliaDetalhe';
 import { useRefetchAnomaliasOnFocus } from '@/hooks/useRefetchAnomaliasOnFocus';
 import { AnomaliaHeader } from '@/components/insights-ia/anomalia/AnomaliaHeader';
@@ -28,7 +29,6 @@ function buildVoltarUrl(): string {
 
 export default function AnomaliaDetalhe() {
   const { id } = useParams<{ id: string }>();
-  const navigate = useNavigate();
   const { data, isLoading, isFetching, error, refetch } = useAnomaliaDetalhe(id);
   useRefetchAnomaliasOnFocus(id);
   const [slow, setSlow] = useState(false);
@@ -56,11 +56,9 @@ export default function AnomaliaDetalhe() {
     <div className="container max-w-6xl mx-auto py-6 space-y-4">
       <div className="flex items-center justify-between gap-3 flex-wrap">
         <div className="flex items-center gap-3">
-          <Button asChild variant="ghost" size="sm">
-            <Link to={voltarUrl}>
-              <ArrowLeft className="h-4 w-4 mr-1" /> Voltar
-            </Link>
-          </Button>
+          {/* Único Voltar da tela, em todos os estados (carregando, erro,
+              vazio, carregado): volta ao painel com os filtros que tinha. */}
+          <BackButton placement="page" showLabel fallbackPath={voltarUrl} />
           <div className="flex items-center gap-2">
             <AlertTriangle className="h-5 w-5 text-warning" />
             <h1 className="text-2xl font-semibold tracking-tight font-display">
@@ -77,9 +75,6 @@ export default function AnomaliaDetalhe() {
               relacionadas={data.relacionadas}
             />
           )}
-          <Button variant="outline" size="sm" onClick={() => navigate(voltarUrl)}>
-            <ArrowLeft className="h-4 w-4 mr-1" /> Voltar para a lista
-          </Button>
         </div>
       </div>
 
@@ -106,11 +101,6 @@ export default function AnomaliaDetalhe() {
                 <div className="flex gap-2 pt-1">
                   <Button size="sm" variant="outline" onClick={() => refetch()}>
                     <RefreshCw className="h-3 w-3 mr-1" /> Tentar novamente
-                  </Button>
-                  <Button asChild size="sm" variant="ghost">
-                    <Link to={voltarUrl}>
-                      <ArrowLeft className="h-3 w-3 mr-1" /> Voltar à lista
-                    </Link>
                   </Button>
                 </div>
               </AlertDescription>
@@ -140,11 +130,6 @@ export default function AnomaliaDetalhe() {
             <div className="flex gap-2 pt-1">
               <Button size="sm" variant="outline" onClick={() => refetch()}>
                 <RefreshCw className="h-3 w-3 mr-1" /> Tentar novamente
-              </Button>
-              <Button asChild size="sm" variant="ghost">
-                <Link to={voltarUrl}>
-                  <ArrowLeft className="h-3 w-3 mr-1" /> Voltar à lista
-                </Link>
               </Button>
             </div>
           </AlertDescription>
