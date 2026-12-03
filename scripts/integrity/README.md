@@ -30,3 +30,14 @@ Status possíveis: `pass`, `fail`, `unverified`. `unverified` nunca é declarado
 Arquivos em `baseline/` são **versionados**. Qualquer PR que altere schema/RLS/GRANT deve regerar via `dump-baseline.sh` e commitar as mudanças no mesmo PR, caso contrário staging quebra.
 
 A `allowed-public-tables.json` é uma whitelist **manual** — só tabelas explicitamente públicas (catálogo, health, etc.). Nunca sobrescrita pelo dump.
+
+## Quem roda no CI
+
+| Passo                                     | Workflow                                                                                          |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `02_rls.sql`                              | `.github/workflows/ci.yml` · step **Gate #29 — Cobertura de RLS e default-deny**                    |
+| `07_exec_grants.sql`                      | `.github/workflows/ci.yml` · step **Gate #28 — Superfície de execução das SECURITY DEFINER**        |
+| `14_retencao.sql`                         | `.github/workflows/ci.yml` · step **Gate #35 — Governança de retenção de dados**                    |
+| `01`, `03`–`06`, `08`–`13`, `15` e `run.sh` | **não ligados** — ver `docs/qa/04-PLANO.md` (etapas 038 e seguintes)                              |
+
+`02_rls.sql` recebe `-v allow_public` e `07_exec_grants.sql` recebe `-v allowed_secdef`; sem essas variáveis o psql aborta no passo (ver `run.sh`). Os steps falham o build com `grep -P '\tfail\t'`, e sem o secret `PROD_DB_URL` o workflow registra os gates como **inconclusivos** — nunca como aprovados.
