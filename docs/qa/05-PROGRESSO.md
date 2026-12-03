@@ -16,12 +16,12 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 
 | Etapa | Título curto                                                             | Onda | Aprovação | Status    | Branch / PR                                                      | Commit    | Evidência                                                            |
 | ----- | ------------------------------------------------------------------------ | ---- | --------- | --------- | ---------------------------------------------------------------- | --------- | -------------------------------------------------------------------- |
-| 001   | Inventário executável de `empresa_id`                                    | 1    | não       | em PR     | `claude/feat-isolamento-empresa-inventario-261203-1900`          | —         | ver bloco `001`                                                      |
+| 001   | Inventário executável de `empresa_id`                                    | 1    | não       | concluída | [#697](https://github.com/adm01-debug/Promo_Finance_V2/pull/697) | `a09a221` | ver bloco `001`                                                      |
 | 002   | Piloto do predicado em `movimentacoes`                                   | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 003   | `clientes`: fechar insert sem empresa                                    | 1    | sim       | concluída | [#660](https://github.com/adm01-debug/Promo_Finance_V2/pull/660) | `00f1d69` | ver bloco `003`                                                      |
 | 004   | `clientes`: trocar as `tenant_*`                                         | 1    | sim       | concluída | [#659](https://github.com/adm01-debug/Promo_Finance_V2/pull/659) | `79c7ef2` | ver bloco `004`                                                      |
 | 005   | `clientes`: aposentar `owner_*`                                          | 1    | sim       | concluída | [#667](https://github.com/adm01-debug/Promo_Finance_V2/pull/667) | `b1f0b6e` | ver bloco `005`                                                      |
-| 006   | `fornecedores`: backfill de `empresa_id`                                 | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
+| 006   | `fornecedores`: backfill de `empresa_id`                                 | 1    | sim       | concluída | [#699](https://github.com/adm01-debug/Promo_Finance_V2/pull/699) | `902cf95` | ver bloco `006` (dispensada por já estar aplicada)                   |
 | 007   | `fornecedores`: predicado por empresa                                    | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 008   | `fornecedores`: caso novo no teste RLS                                   | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
 | 009   | Lote 1: `notas_fiscais`, `nfe_recebidas`                                 | 2    | sim       | aberta    | —                                                                | —         | —                                                                    |
@@ -30,7 +30,7 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 | 012   | Lote 4: anexos, auditoria, cobrança                                      | 2    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 013   | Lote 5: zerar a lista do inventário                                      | 2    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 014   | Gate de CI para `empresa_id`                                             | 8    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 015   | Matriz papel → capacidade                                                | 3    | não       | aberta    | —                                                                | —         | —                                                                    |
+| 015   | Matriz papel → capacidade                                                | 3    | não       | concluída | [06-MATRIZ_PAPEIS.md](./06-MATRIZ_PAPEIS.md)                      | ver bloco | 589 policies lidas em produção; 8 papéis, todos com uso; 4 divergências citadas |
 | 016   | Decidir o vocabulário de papéis                                          | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 017   | Policies 1: `clientes`, `notas_fiscais`                                  | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 018   | Policies 2: `query_telemetry`                                            | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
@@ -49,7 +49,7 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 | 031   | Declarar um único gerenciador de pacotes                                 | 8    | não       | em PR     | [#672](https://github.com/adm01-debug/Promo_Finance_V2/pull/672) | —         | ver bloco `031`                                                      |
 | 032   | `gerar_lancamento_contabil_automatico()`: parar o drift                  | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 033   | Medir o privilégio da view materializada                                 | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 034   | Cinco índices de chave estrangeira                                       | 6    | sim       | aberta    | —                                                                | —         | —                                                                    |
+| 034   | Cinco índices de chave estrangeira                                       | 6    | sim       | dispensada | —                                                                | —         | os 5 índices já existem em produção: ver bloco `034`               |
 | 035   | Gate: FK nova nasce com índice                                           | 8    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 036   | Migration declara os 4 DROP POLICY que produção já aplicou fora do…      | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 037   | Migration declara os REVOKE EXECUTE que produção já aplicou fora do…     | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
@@ -443,6 +443,40 @@ Corrigido em `supabase/functions/monitorar-erros-frontend/index.ts:178-185`, `su
 
 **Não executado**: nenhum e-mail de teste foi disparado em produção; a prova é a contagem de destinatários acima, não um envio.
 
+### 034 · Cinco índices de chave estrangeira — **divergente: os 5 já existem**
+
+A etapa pede criar cinco índices. Medido em produção (`bwwbeyolnnzppeuhgkcd`) antes de qualquer mudança, **os cinco já estão lá**, com o nome exato que o plano usa:
+
+```
+indice                          tabela.coluna                          existe
+idx_execucoes_cobranca_cliente_id   execucoes_cobranca.cliente_id       true
+idx_asaas_audit_trail_user_id       asaas_audit_trail.user_id           true
+idx_asaas_transfers_user_id         asaas_transfers.user_id             true
+idx_sso_login_attempts_empresa_id   sso_login_attempts.empresa_id       true
+idx_aprovacao_assinaturas_user_id   aprovacao_assinaturas.user_id       true
+```
+
+`indexdef` literal, direto de `pg_indexes`:
+
+```
+CREATE INDEX idx_aprovacao_assinaturas_user_id ON public.aprovacao_assinaturas USING btree (user_id)
+CREATE INDEX idx_asaas_audit_trail_user_id ON public.asaas_audit_trail USING btree (user_id)
+CREATE INDEX idx_asaas_transfers_user_id ON public.asaas_transfers USING btree (user_id)
+CREATE INDEX idx_execucoes_cobranca_cliente_id ON public.execucoes_cobranca USING btree (cliente_id)
+CREATE INDEX idx_sso_login_attempts_empresa_id ON public.sso_login_attempts USING btree (empresa_id)
+```
+
+Estado do banco no momento da medição:
+
+```
+total_indexes (public)  766
+total_fks     (public)  266
+```
+
+**Nenhum DDL foi aplicado**: não há o que criar. A contagem `indexes = 766` de `scripts/integrity/baseline/schema-counts.json` já reflete esses índices, então nada muda no manifesto. **A etapa 035 fica desbloqueada sem trabalho pendente** — ela dependia da existência dos índices, que já existe.
+
+Conferência de FKs **realmente** sem índice (cruzamento `pg_constraint` × `pg_index`, primeira coluna da FK), para não descartar a etapa no escuro: apareceram **duas** — `analises_credito.cliente_id` (51 linhas) e `pedidos_compra.aprovado_por` (6 linhas) — e **nenhuma das duas está no plano**. Registradas em `Achados novos`; não consertadas aqui.
+
 ### Fora do plano · trilha de entrega do alerta de performance
 
 Segunda metade do pedido "alerta crítico chega a uma pessoa". A função `notify-performance-alert` registrava o envio em `public.query_telemetry` com as colunas `source`, `message` e `metadata`, **que não existem** nessa tabela (reais: `operation, table_name, rpc_name, duration_ms, record_count, query_limit, query_offset, count_mode, severity, error_message, user_id, created_at, empresa_id`). O insert falhava sempre, dentro de um `try/catch` vazio, e o parâmetro era `Record<string, unknown>`, então o TypeScript não acusava: **nenhuma notificação deixava rastro**.
@@ -583,6 +617,35 @@ max(version)       20261201152000
 
 As três migrations de `clientes` (`20261201150000_clientes_insert_exige_empresa`, `20261201151000_clientes_tenant_predicado_unico`, `20261201152000_clientes_aposenta_owner_e_trava_empresa`) estão no ledger do Supabase. Medido em `pg_policies` para `public.clientes`: 8 policies, `empresa_id` com `is_nullable = NO`. Ou seja, o "NÃO VERIFICADO" desta nota está resolvido: 003, 004 e 005 estão de fato aplicadas em produção.
 
+### 006 · `fornecedores`: preencher `empresa_id` dos registros existentes
+
+**Dispensada por já estar aplicada em produção.** Nenhum DDL nesta etapa; só medição.
+
+O plano afirma que "os fornecedores existentes estão todos sem empresa" e manda preencher por `user_empresas`. Medido em 2026-12-03:
+
+```
+$ SELECT count(*), count(empresa_id), count(*) FILTER (WHERE empresa_id IS NULL)
+  FROM public.fornecedores;
+total=5  com_empresa=5  sem_empresa=0
+
+$ SELECT count(*) FROM public.fornecedores f
+  WHERE NOT EXISTS (SELECT 1 FROM public.empresas e WHERE e.id = f.empresa_id);
+fornecedores_com_empresa_invalida=0
+```
+
+Ou seja: os 5 registros já têm `empresa_id` e todos apontam para empresa existente. O trabalho da etapa foi feito antes desta leva pela migration `20261130033000_isola_fornecedores_por_empresa` (também existe `20261116200000_fornecedores_empresa_id_reconcilia`), ambas registradas no ledger do Supabase.
+
+**Segunda divergência** (regra 2 do executor): a etapa 006 manda "não tocar nas policies `fornecedores_owner_*`". Essas policies **não existem mais**. Medido em `pg_policies`:
+
+```
+fornecedores_tenant_select  SELECT  {authenticated}  qual = empresa_acessivel(empresa_id)
+fornecedores_tenant_manage  ALL     {authenticated}  qual = has_any_role(uid(), [admin,financeiro,operacional]) AND empresa_acessivel(empresa_id)
+```
+
+São 2 policies, ambas já no predicado canônico e com papel — o objeto da etapa 007 também já está cumprido.
+
+**Não executado**: `UPDATE` de backfill — não há linha para atualizar. Se o `empresa_id` de `fornecedores` ainda aceitasse nulo, o backfill faria falta; conferido: `information_schema.columns` traz `is_nullable = YES` (a coluna continua anulável), mas nenhuma linha usa esse escape. Fechar a nulidade é assunto da etapa 007, não desta.
+
 ### 001 · Inventário executável de `empresa_id` fora do predicado único
 
 Somente leitura — nenhuma policy e nenhuma migration nesta etapa. Novo gate `scripts/integrity/16_isolamento_empresa.sql`, no formato de saída de `15_views_pii_rpcs.sql` (`check`/`actual`/`expected`/`veredito`/`detail`).
@@ -700,11 +763,56 @@ ls: cannot access 'package-lock.json': No such file or directory
 
 `docs/agentes/mapa-repo.md` não foi tocado: já declarava o bun. A vendorização do `xlsx` ficou como está.
 
+### 015 · Matriz papel -> capacidade
+
+**O que mudou**: docs/qa/06-MATRIZ_PAPEIS.md (novo, 34 KB). Descreve as 589 policies
+de public que citam pp_role, agrupadas por papel, tabela e comando.
+
+**De onde veio**: SELECT tablename, policyname, cmd, roles, qual, with_check FROM
+pg_policies WHERE schemaname = 'public' via Management API no projeto
+`bwwbeyolnnzppeuhgkcd`, em 2026-12-03, main em `dc25f9ef6`.
+
+**As quatro divergências do ACH-DB-04, todas citadas com nome de policy**:
+
+1. query_telemetry exige manager (forma A) enquanto clientes e 
+otas_fiscais
+   aceitam dmin, financeiro, operacional (forma B) - quem é inanceiro não lê
+   telemetria e quem é manager não gerencia cliente.
+2. 
+otas_fiscais_tenant_delete aceita dmin ou manager, mas o ALL da mesma
+   tabela (Operacional+ can manage notas_fiscais) omite manager.
+3. nexos_financeiros usa só a forma B (dmin, financeiro, operacional), então o
+   manager que apaga a nota não pode mexer no anexo dela.
+4. uth_logs, ate_limit_logs e webhook_events misturam manager/operator/
+   iewer com dmin dentro da mesma policy - as duas famílias convivem.
+
+**Contagem final por papel** (menções em policies):
+
+| papel | menções | tabelas distintas |
+| ----- | ------: | ----------------: |
+| dmin | 360 | 218 |
+| manager | 41 | 20 |
+| operator | 13 | 9 |
+| iewer | 3 | 3 |
+| inanceiro | 103 | 57 |
+| operacional | 15 | 12 |
+| isualizador | 2 | 2 |
+| contador | 2 | 2 |
+
+**Nenhum dos 8 valores do pp_role está sem uso em policy** - logo a etapa 022
+("aposentar rótulos mortos") não pode ser feita só apagando valor do enum: toda
+tabela que usa o rótulo precisa migrar antes.
+
+**O que este bloco NÃO decide**: qual vocabulário vence. Isso é a etapa 016 e
+depende de decisão do dono (manager=inanceiro? operator=operacional?
+iewer=isualizador?).
+
+---
 ## Desvios
 
-| Data | Etapa | O que mudou | Motivo | Autorizou |
-| ---- | ----- | ----------- | ------ | --------- |
-| —    | —     | —           | —      | —         |
+| Data       | Etapa | O que mudou | Motivo | Autorizou |
+| ---------- | ----- | ----------- | ------ | --------- |
+| 2026-12-02 | 034   | Nenhum dos cinco índices foi criado; status `dispensada` | Os 5 índices já existem em produção, com o nome exato do plano (evidência no bloco `034`) | plano (`04-PLANO.md` §"se já existir, pule") |
 
 ## Achados novos
 
@@ -722,6 +830,7 @@ Descobertas feitas durante a execução. **Não** alteram o escopo da etapa em c
 | 2026-12-02 | `docs/PLANO_FRONTEND_190_ETAPAS_2026-11-22.md` (E-063)                              | **Etapa tratada como front-end, mas depende do banco.** O contador de aprovações pendentes (`src/hooks/useAprovacoesPendentesCount.ts:58-70`) não tem como filtrar por empresa: `solicitacoes_aprovacao` **não tem coluna `empresa_id`** (`src/integrations/supabase/types.ts:15518-15531`) e a empresa só é resolvida por `private.solicitacao_aprovacao_empresa_id()` (`supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql:72-82`), que o cliente não pode chamar. Filtrar por `contas_pagar!inner` deixaria de contar toda solicitação ligada a `contas_receber` ou a `entidade_id` — **subcontaria aprovações pendentes**, pior que misturar empresas. Precisa de coluna, view ou RPC: é migration em produção                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | Média                                                                                                                                                                                                                                                                                | não — reclassificar como dependente de banco                                        |
 | 2026-12-02 | `src/hooks/useViews.ts`                                                             | 7 dos 8 hooks do arquivo (`useSaldosContas`, `useDREMensal`, `useFluxoCaixaView`, `useFluxoCaixaDiario`, `useDSOAging`, `useGastosCentroCusto`, `useTransferenciasPainel`) **não têm nenhum consumidor** — só `useMetricasCobranca` é importado (`FilaCobrancasPanel.tsx:15`). Foram fechados fail-closed na [#679](https://github.com/adm01-debug/Promo_Finance_V2/pull/679) para o próximo consumidor não reabrir a brecha; manter ou remover é decisão da E-065 (código morto da camada de dados). Agrava: `docs/qa/03-ACHADOS.md:1199` registra que `vw_fluxo_caixa_diario` devolve **constantes** em produção (2500/1200/1300 por empresa) e é exposta por `useFluxoCaixaDiario`, comentado como "movimentações reais" — plugar esse hook numa tela exibiria número inventado                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | Média                                                                                                                                                                                                                                                                                | não — insumo para E-065; a view precisa de banco                                    |
 | 2026-12-02 | `docs/PLANO_FRONTEND_190_ETAPAS_2026-11-22.md` (E-015)                              | **"Redigir stack" contradiz uma decisão já tomada e documentada no código.** O `beforeSend` do Sentry (`src/lib/error-tracking.ts:223-252`) apaga `request.data`, redige `request.url`, headers, `transaction` e `data.url`/`from`/`to` dos breadcrumbs, com o comentário em `:224-225`: _"Nunca deixa vazar payload de request/response completo (pode conter dado financeiro) — só stack trace e mensagem"_. Ou seja: deixar passar stack e mensagem é escolha deliberada, e é o que dá valor diagnóstico. Na telemetria própria o mesmo: `telemetry.ts:126` já redige a mensagem com `redactPath` e `:128` sanitiza a URL por `urlSanitizada`/`pathSemSegredo`; só o `error_stack` (`:127`) vai cru, pela mesma razão. A outra metade da etapa ("enviar ao Sentry apenas o id do usuário, não o objeto com e-mail") **já está satisfeita de fato**: `errorTracker.setUser` não tem nenhum chamador em produção (só `src/lib/__tests__/error-tracking.test.ts:125`) e nenhum chamador de `captureException` passa `email` no contexto. Atenção ao executar: aplicar `redactPath` direto no stack o **destrói** — ele faz `.split('?')[0]` e o stack é multilinha com `?v=hash` e `:linha:coluna` no fim. Precisaria de um redator por quadro que preserve arquivo e linha, que é o risco que o próprio lote aponta | Baixa                                                                                                                                                                                                                                                                                | não — virou pergunta de decisão (manter stack no Sentry?), não lacuna de engenharia |
+| 2026-12-02 | `public.analises_credito.cliente_id`, `public.pedidos_compra.aprovado_por` | **Duas FKs sem índice, fora do escopo da 034.** Cruzamento `pg_constraint` (`contype='f'`) × `pg_index` na primeira coluna da FK devolve iguais `analises_credito_cliente_id_fkey` (tabela com 51 linhas) e `pedidos_compra_aprovado_por_fkey` (6 linhas). Nenhuma das duas está no texto da etapa 034, que listava outras cinco tabelas e já está satisfeita. `pedidos_compra.aprovado_por` é o caso mais sensível: é filtro natural de "pedidos aprovados por fulano" e sem índice varre a tabela. | Baixa | não |
 
 ## Decisões registradas
 
