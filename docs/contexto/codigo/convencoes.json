@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(deps): bumps pendentes do dependabot em uma única PR (#709)",
+   "docs(qa): matriz papel -> capacidade derivada das policies reais (etapa 015) (#708)",
+   "fix(ci): baseline de policies em 589 destrava o Quality Gate (#705)",
    "chore(deps): Bump actions/checkout from 5.1.0 to 7.0.1 (#666)",
-   "fix: rascunho do onboarding tributário é por usuário, não por navegador (#681)",
-   "chore: regera baseline de contagens com a funcao criada em producao (#701)",
-   "chore: gate executavel do isolamento por empresa_id (etapa 001) (#697)",
-   "docs: registra 3 divergências entre o status no plano e o que está no código (#688)"
+   "fix: rascunho do onboarding tributário é por usuário, não por navegador (#681)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

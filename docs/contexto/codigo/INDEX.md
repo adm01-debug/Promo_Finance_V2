@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0e517e1c37f4fb46102a3fed6f10e02cb2718044` (2026-12-03T13:59:24-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e41cbbe67bc17c9846666aeaaab4034f4fd2a3c3` (2026-12-03T16:27:20-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2700), SQL (1189), Markdown (236), JSON (96), JavaScript (86), Python (46), Shell (29), YAML (26)
+- linguagens: TypeScript (2700), SQL (1189), Markdown (237), JSON (96), JavaScript (86), Python (46), Shell (29), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4464 |
+| arquivos_total | 4465 |
 | arquivos_codigo | 2830 |
 | linhas_codigo | 499930 |
 | rotas | 131 |
@@ -51,7 +51,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | testes | 726 |
 | workflows | 20 |
 | scripts | 119 |
-| docs_md | 236 |
+| docs_md | 237 |
 
 ## Onde ficam as coisas
 - telas: src/pages (128)
@@ -477,11 +477,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. Neste repo NÃO execute `graphify update .` (proibido por AGENTS.md, seção Graphify). O fluxo autorizado é o piloto: `npm run graphify:pilot`, ou `npm run graphify:analyze -- --profile NOME` (revise antes com `npm run graphify:inventory -- --profile NOME`). Resultados privados em graphify-out/piloto-*/; consulte apenas grafo cuja evidencia.json tenha piloto validado e hashes compatíveis com os arquivos atuais.
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- scripts/integrity/baseline/schema-counts.json (19)
-- bun.lock (18)
-- package.json (17)
-- scripts/integrity/baseline/expected-policies.json (14)
-- docs/qa/05-PROGRESSO.md (13)
+- scripts/integrity/baseline/schema-counts.json (20)
+- bun.lock (19)
+- package.json (18)
+- scripts/integrity/baseline/expected-policies.json (15)
+- docs/qa/05-PROGRESSO.md (14)
 - src/integrations/supabase/types.ts (10)
 - supabase/functions/_shared/contract-coverage_test.ts (10)
 - docs/receitafederal/PLANO_100_ETAPAS_RT_RFB.md (9)
@@ -491,7 +491,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/App.tsx (8)
 - supabase/config.toml (8)
 - src/components/layout/sidebar/SidebarNavGroups.tsx (7)
-- src/hooks/useAprovacoes.ts (7)
+- src/hooks/useImportacaoXMLNFe.ts (7)
 
 ## Workflows
 - `actionlint.yml` — Workflow Linter (actionlint + zizmor) (pull_request, push, workflow_dispatch)
@@ -648,10 +648,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/contract-conformance-summary.md` — Conformidade de Contratos — Edge Functions (117 linhas)
 - `docs/prod-readiness.md` — Prontidão para produção — Promo_Finance_V2 (907 linhas)
 - `docs/testing-architecture.md` — Freight Quest Testing Architecture (38 linhas)
-- subpastas de docs/: docs/archive (16), docs/agentes (13), docs/receitafederal (11), docs/guides (9), docs/qa (6), docs/execucao-cline (5), docs/runbooks (5), docs/auditoria (4), docs/auditoria-financeira-20260910 (2), docs/ci (2), docs/contexto (2), docs/migracao (2), docs/adr (1), docs/api (1), docs/auditoria-20260912 (1), docs/evidencias (1)
+- subpastas de docs/: docs/archive (16), docs/agentes (13), docs/receitafederal (11), docs/guides (9), docs/qa (7), docs/execucao-cline (5), docs/runbooks (5), docs/auditoria (4), docs/auditoria-financeira-20260910 (2), docs/ci (2), docs/contexto (2), docs/migracao (2), docs/adr (1), docs/api (1), docs/auditoria-20260912 (1), docs/evidencias (1)
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-03 `e41cbbe` chore(deps): bumps pendentes do dependabot em uma única PR (#709)
+- 2026-12-03 `4068f50` docs(qa): matriz papel -> capacidade derivada das policies reais (etapa 015) (#708)
+- 2026-12-03 `dc25f9e` fix(ci): baseline de policies em 589 destrava o Quality Gate (#705)
 - 2026-12-03 `0e517e1` chore(deps): Bump actions/checkout from 5.1.0 to 7.0.1 (#666)
 - 2026-12-03 `a463736` fix: rascunho do onboarding tributário é por usuário, não por navegador (#681)
 - 2026-12-03 `5f2a97c` chore: regera baseline de contagens com a funcao criada em producao (#701)
@@ -664,9 +667,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-02 `8e213c1` fix: MFA e sessões deixam de falhar em silêncio (E-056) (#690)
 - 2026-12-02 `eacc409` fix: intervalo de progresso vazado no upload derrubava o Quality Gate (#689)
 - 2026-12-02 `230e0b4` fix: destino de notificação push é conferido contra as rotas reais (#687)
-- 2026-12-02 `8a86a46` feat: sair de cadastro de cliente ou fornecedor preenchido pede confirmação (#686)
-- 2026-12-02 `a540e92` fix: teste instável da guarda do extrato reprovava o Quality Gate de qualquer PR (#685)
-- 2026-12-02 `27b5f3a` fix: erro de consulta deixa de virar "nenhum registro" em mais 3 telas (#684)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

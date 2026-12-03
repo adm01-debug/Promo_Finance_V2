@@ -5,7 +5,7 @@
   "linguagens": [
    "TypeScript (2700)",
    "SQL (1189)",
-   "Markdown (236)",
+   "Markdown (237)",
    "JSON (96)",
    "JavaScript (86)",
    "Python (46)",
@@ -111,7 +111,7 @@
    "react": "^19.3.1",
    "react-day-picker": "^10.0.2",
    "react-dom": "^19.3.1",
-   "react-hook-form": "^7.91.0",
+   "react-hook-form": "^7.92.0",
    "react-i18next": "^18.0.3",
    "react-joyride": "^3.2.0",
    "react-markdown": "^10.1.0",
@@ -1268,7 +1268,7 @@
   },
   {
    "pasta": "docs/qa",
-   "arquivos_md": 6
+   "arquivos_md": 7
   },
   {
    "pasta": "docs/execucao-cline",

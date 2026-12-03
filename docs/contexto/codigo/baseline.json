@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0e517e1c37f4fb46102a3fed6f10e02cb2718044",
+  "commit": "e41cbbe67bc17c9846666aeaaab4034f4fd2a3c3",
   "branch": "main",
-  "data_commit": "2026-12-03T13:59:24-03:00",
+  "data_commit": "2026-12-03T16:27:20-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "e41cbbe",
+    "data": "2026-12-03",
+    "assunto": "chore(deps): bumps pendentes do dependabot em uma única PR (#709)"
+   },
+   {
+    "sha": "4068f50",
+    "data": "2026-12-03",
+    "assunto": "docs(qa): matriz papel -> capacidade derivada das policies reais (etapa 015) (#708)"
+   },
+   {
+    "sha": "dc25f9e",
+    "data": "2026-12-03",
+    "assunto": "fix(ci): baseline de policies em 589 destrava o Quality Gate (#705)"
+   },
    {
     "sha": "0e517e1",
     "data": "2026-12-03",
@@ -116,24 +131,9 @@
     "sha": "395dc3a",
     "data": "2026-12-02",
     "assunto": "docs: useBudget não é mais hook órfão — corrige a auditoria de abril (#676)"
-   },
-   {
-    "sha": "9630e12",
-    "data": "2026-12-02",
-    "assunto": "docs: etapas 003, 004, 005, 028 e 029 concluídas, com hash na main (#673)"
-   },
-   {
-    "sha": "2016cfc",
-    "data": "2026-12-02",
-    "assunto": "chore: declara o bun como gerenciador único de pacotes (etapa 031) (#672)"
-   },
-   {
-    "sha": "d5ecda5",
-    "data": "2026-12-02",
-    "assunto": "chore: fixa o registry do bun no npm público (etapa 029) (#671)"
    }
   ],
-  "arquivos_mudados_7d": 1286,
+  "arquivos_mudados_7d": 1278,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -199,23 +199,23 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
-    "mudancas": 19
+    "mudancas": 20
    },
    {
     "arquivo": "bun.lock",
-    "mudancas": 18
+    "mudancas": 19
    },
    {
     "arquivo": "package.json",
-    "mudancas": 17
+    "mudancas": 18
    },
    {
     "arquivo": "scripts/integrity/baseline/expected-policies.json",
-    "mudancas": 14
+    "mudancas": 15
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 13
+    "mudancas": 14
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -251,10 +251,6 @@
    },
    {
     "arquivo": "src/components/layout/sidebar/SidebarNavGroups.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/hooks/useAprovacoes.ts",
     "mudancas": 7
    },
    {
@@ -296,6 +292,10 @@
    {
     "arquivo": "src/components/reforma-tributaria/DashboardReformaTributaria.tsx",
     "mudancas": 6
+   },
+   {
+    "arquivo": "src/hooks/useAprovacoes.ts",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4464,
+  "arquivos_total": 4465,
   "arquivos_codigo": 2830,
   "linhas_codigo": 499930,
   "rotas": 131,
@@ -331,7 +331,7 @@
   "testes": 726,
   "workflows": 20,
   "scripts": 119,
-  "docs_md": 236
+  "docs_md": 237
  },
  "por_pasta": {
   "docs/auditoria-20260912": {
