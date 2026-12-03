@@ -159,9 +159,9 @@ export function SistemaTab({ preferencias, onPreferenciasChange, onSave }: Siste
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="grid gap-2">
-              <Label>Formato de Data</Label>
+              <Label htmlFor="sistema-formato-de-data">Formato de Data</Label>
               <Select value={preferencias.formatoData} onValueChange={(v) => set('formatoData', v)}>
-                <SelectTrigger>
+                <SelectTrigger id="sistema-formato-de-data">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -172,9 +172,9 @@ export function SistemaTab({ preferencias, onPreferenciasChange, onSave }: Siste
               </Select>
             </div>
             <div className="grid gap-2">
-              <Label>Fuso Horário</Label>
+              <Label htmlFor="sistema-fuso-horario">Fuso Horário</Label>
               <Select value={preferencias.fusoHorario} onValueChange={(v) => set('fusoHorario', v)}>
-                <SelectTrigger>
+                <SelectTrigger id="sistema-fuso-horario">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -205,12 +205,12 @@ export function SistemaTab({ preferencias, onPreferenciasChange, onSave }: Siste
               />
             </div>
             <div className="grid gap-2">
-              <Label>Frequência</Label>
+              <Label htmlFor="sistema-frequencia">Frequência</Label>
               <Select
                 value={preferencias.frequenciaBackup}
                 onValueChange={(v) => set('frequenciaBackup', v)}
               >
-                <SelectTrigger>
+                <SelectTrigger id="sistema-frequencia">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>

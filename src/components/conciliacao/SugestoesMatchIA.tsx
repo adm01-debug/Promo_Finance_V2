@@ -1,6 +1,6 @@
 import { useState, useMemo, useEffect, useCallback } from 'react';
 import { AnimatePresence } from 'framer-motion';
-import confetti from 'canvas-confetti';
+import { confetti, type ConfettiOptions } from '@/lib/confetti-lazy';
 import { CheckCircle2, AlertCircle, Brain, RefreshCw } from 'lucide-react';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -158,7 +158,7 @@ export function SugestoesMatchIA({
   const triggerConfetti = useCallback((isFullCompletion = false) => {
     const count = isFullCompletion ? 200 : 100;
     const defaults = { origin: { y: 0.7 }, zIndex: 9999 };
-    function fire(particleRatio: number, opts: confetti.Options) {
+    function fire(particleRatio: number, opts: ConfettiOptions) {
       confetti({ ...defaults, ...opts, particleCount: Math.floor(count * particleRatio) });
     }
     // Paleta Vela em hex (canvas-confetti não resolve var())

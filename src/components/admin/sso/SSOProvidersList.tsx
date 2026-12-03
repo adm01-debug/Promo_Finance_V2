@@ -25,6 +25,7 @@ import {
 import { IDP_PRESETS } from './IdpPresets';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
+import { QueryErrorState } from '@/components/ui/query-boundary';
 
 interface Props {
   onEdit: (p: SSOProvider) => void;
@@ -32,9 +33,17 @@ interface Props {
 }
 
 export function SSOProvidersList({ onEdit, onCreate }: Props) {
-  const { data: providers, isLoading } = useSSOProviders();
+  const consulta = useSSOProviders();
+  const { data: providers, isLoading } = consulta;
   const del = useDeleteSSOProvider();
   const toggle = useToggleSSOProvider();
+
+  // E-118: erro não vira "Nenhum provedor SSO configurado".
+  if (consulta.isError) {
+    return (
+      <QueryErrorState queries={consulta} title="Não foi possível carregar os provedores SSO" />
+    );
+  }
 
   if (isLoading) {
     return (

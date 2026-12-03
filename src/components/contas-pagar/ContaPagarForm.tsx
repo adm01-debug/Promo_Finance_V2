@@ -2,6 +2,7 @@ import { todayISOLocal, toISOLocal } from '@/lib/formatters';
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
+import type { z } from 'zod';
 import { Building2, DollarSign, Edit, Scan, Loader2 } from 'lucide-react';
 import { LeitorCodigoBarras } from './LeitorCodigoBarras';
 import { DadosBoleto } from '@/lib/barcode-parser';
@@ -30,6 +31,8 @@ import { ContaPagarFormFields } from './ContaPagarFormFields';
 import type { ContaPagarFormProps, ContaPagarFormData } from './ContaPagarForm.types';
 import { contaPagarSchema } from './ContaPagarForm.helpers';
 import { ContaPagarFormFormulario } from './ContaPagarFormFormulario';
+import { useRascunhoFormulario } from '@/hooks/useRascunhoFormulario';
+import { RascunhoBanner } from '@/components/shared/RascunhoBanner';
 
 export function ContaPagarForm({ open, onOpenChange, conta }: ContaPagarFormProps) {
   const { celebrateSuccess } = useCelebrations();
@@ -51,7 +54,7 @@ export function ContaPagarForm({ open, onOpenChange, conta }: ContaPagarFormProp
   const createMutation = useCreateContaPagar();
   const updateMutation = useUpdateContaPagar();
 
-  const form = useForm<ContaPagarFormData>({
+  const form = useForm<z.input<typeof contaPagarSchema>, unknown, ContaPagarFormData>({
     resolver: zodResolver(contaPagarSchema),
     defaultValues: {
       fornecedor_nome: '',
@@ -67,6 +70,8 @@ export function ContaPagarForm({ open, onOpenChange, conta }: ContaPagarFormProp
 
   // Navegar fora com o form sujo pede confirmação ("Descartar alterações?")
   useUnsavedChangesGuard(open && form.formState.isDirty);
+  // Rascunho automático da criação (N-127).
+  const rascunho = useRascunhoFormulario({ tipo: 'conta-pagar', form, ativo: open && !isEditing });
 
   // Fechar o Dialog (Escape, overlay, X, Cancelar) com o form sujo pede
   // confirmação — sem isto o descarte era silencioso. Usa o AlertDialog
@@ -195,6 +200,7 @@ export function ContaPagarForm({ open, onOpenChange, conta }: ContaPagarFormProp
       createMutation.mutate(data, {
         onSuccess: () => {
           celebrateSuccess('Conta criada com sucesso!');
+          rascunho.limpar();
           form.reset();
           onOpenChange(false);
         },
@@ -353,6 +359,12 @@ export function ContaPagarForm({ open, onOpenChange, conta }: ContaPagarFormProp
               </div>
             )}
           </DialogHeader>
+
+          <RascunhoBanner
+            em={rascunho.rascunhoEm}
+            onRecuperar={rascunho.recuperar}
+            onDescartar={rascunho.descartar}
+          />
 
           <ContaPagarFormFormulario
             form={form}

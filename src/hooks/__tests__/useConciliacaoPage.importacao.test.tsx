@@ -212,8 +212,13 @@ describe('useConciliacaoPage — importação de extrato', () => {
     );
     const { result } = renderHook(() => useConciliacaoPage(), { wrapper });
     act(() => result.current.setSelectedBanco('bank-1'));
-    await act(async () => result.current.handleImportSuccess(makeExtrato()));
+    let persistido: { saved: number; duplicates: number } | undefined;
+    await act(async () => {
+      persistido = await result.current.handleImportSuccess(makeExtrato());
+    });
     expect(mocks.mutations.salvarExtratoBanco.mutateAsync).toHaveBeenCalledOnce();
+    // O diálogo usa este retorno para não marcar como enviado o que falhou (N-131).
+    expect(persistido).toEqual({ saved: 0, duplicates: 0 });
     expect(result.current.importReport).not.toBeNull();
     expect(result.current.showReportDialog).toBe(true);
   });

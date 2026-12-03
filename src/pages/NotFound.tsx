@@ -1,14 +1,16 @@
 import { useLocation, Link } from 'react-router-dom';
 import { useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Home, ArrowLeft, Search } from 'lucide-react';
+import { Home, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { BackButton } from '@/components/navigation/BackButton';
 import { logger } from '@/lib/logger';
-import { useSmartBack } from '@/hooks/useSmartBack';
+import { useKeyboardNavigation } from '@/hooks/useKeyboardNavigation';
 
 const NotFound = () => {
   const location = useLocation();
-  const { goBack } = useSmartBack('button');
+  // O 404 fica fora do MainLayout: liga aqui o Alt+← que o tooltip do Voltar anuncia.
+  useKeyboardNavigation();
 
   useEffect(() => {
     logger.warn('404: rota não encontrada:', location.pathname);
@@ -56,14 +58,11 @@ const NotFound = () => {
           transition={{ delay: 0.4 }}
           className="flex flex-col sm:flex-row gap-3 justify-center"
         >
-          <Button variant="outline" onClick={goBack}>
-            <ArrowLeft className="h-4 w-4 mr-2" />
-            Voltar
-          </Button>
+          <BackButton placement="page" showLabel />
           <Button asChild>
             <Link to="/">
               <Home className="h-4 w-4 mr-2" />
-              Ir para Início
+              Ir para o Dashboard
             </Link>
           </Button>
         </motion.div>

@@ -12,6 +12,7 @@ import {
   registerMarkerResync,
   registerModalMarkerPopper,
   registerTopDialogChecker,
+  tryStepBack,
   UNSAVED_GUARD_SENTINEL as SENTINEL,
 } from '@/lib/unsaved-guard';
 
@@ -151,7 +152,20 @@ export function ModalHistoryManager() {
         // Pop planejado da guarda de não-salvos: ela remove marcadores e
         // fecha o que precisa — um Escape aqui reabriria a confirmação de
         // descarte no form que ela mesma está fechando.
-        if (!isPlannedGuardPop() && openDialogCount() > 0) closeTopDialog();
+        if (!isPlannedGuardPop() && openDialogCount() > 0) {
+          // Wizard no topo recuou um passo (N-125): o dialog fica aberto e
+          // ganha o marcador de volta — depois deste popstate, para a
+          // guarda de não-salvos (listener seguinte) ainda ver a entrada
+          // em que o Voltar pousou, não o marcador reempilhado.
+          if (tryStepBack()) {
+            window.setTimeout(() => {
+              const effective = openDialogCount() - pendingCloseRef.current;
+              while (markers.length < effective) {
+                if (!pushMarker()) break;
+              }
+            }, 0);
+          } else closeTopDialog();
+        }
         return;
       }
       // Qualquer entrada com marcador que não é o topo ativo é

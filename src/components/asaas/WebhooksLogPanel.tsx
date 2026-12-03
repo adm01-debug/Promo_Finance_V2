@@ -92,6 +92,9 @@ function WebhookRow({ wh }: { wh: WebhookLogRow }) {
     <div className="rounded-lg border bg-card text-card-foreground shadow-sm">
       <div
         className="flex items-center justify-between p-3 cursor-pointer hover:bg-accent/50 transition-colors"
+        // Atalho de mouse na linha toda; pelo teclado o caminho é o botão de expandir
+        // abaixo, cujo clique sobe até aqui (sem role=button aninhando outro botão).
+        role="presentation"
         onClick={() => setExpanded(!expanded)}
       >
         <div className="flex items-center gap-3">
@@ -126,7 +129,13 @@ function WebhookRow({ wh }: { wh: WebhookLogRow }) {
             </Badge>
             <span className="text-[10px] text-muted-foreground">{formatDate(wh.created_at)}</span>
           </div>
-          <Button variant="ghost" size="icon" className="h-8 w-8">
+          <Button
+            aria-label={expanded ? 'Recolher detalhes' : 'Expandir detalhes'}
+            aria-expanded={expanded}
+            variant="ghost"
+            size="icon"
+            className="h-8 w-8"
+          >
             {expanded ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
           </Button>
         </div>

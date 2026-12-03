@@ -91,13 +91,14 @@ export function useMembrosOrganizacao(organizacaoId: string | null) {
       if (membros.length === 0) return membros;
 
       // Enriquecimento best-effort: perfis podem estar fora do alcance do RLS.
-      const { data: perfis } = await supabase
+      const { data: perfis, error: erroPerfis } = await supabase
         .from('profiles')
         .select('id, full_name, email')
         .in(
           'id',
           membros.map((m) => m.usuario_id)
         );
+      if (erroPerfis) throw erroPerfis;
 
       const indice = new Map(
         (perfis ?? []).map((p) => [
@@ -136,6 +137,7 @@ export function useCriarOrganizacao() {
   const { user } = useAuth();
 
   return useMutation({
+    meta: { silenciarErroGlobal: true }, // a tela trata o erro (E-054)
     mutationFn: async (input: { nome: string; cnpj?: string | null; tipo?: string }) => {
       if (!user?.id) throw new Error('Sessão expirada. Entre novamente.');
       const nome = input.nome.trim();
@@ -175,6 +177,7 @@ export function useAtualizarOrganizacao() {
   const queryClient = useQueryClient();
 
   return useMutation({
+    meta: { silenciarErroGlobal: true }, // a tela trata o erro (E-054)
     mutationFn: async (input: { id: string; nome?: string; cnpj?: string | null }) => {
       const patch: { nome?: string; cnpj?: string | null } = {};
       if (input.nome !== undefined) {
@@ -199,6 +202,7 @@ export function useExcluirOrganizacao() {
   const queryClient = useQueryClient();
 
   return useMutation({
+    meta: { silenciarErroGlobal: true }, // a tela trata o erro (E-054)
     mutationFn: async (organizacaoId: string) => {
       const { error } = await supabase.from('organizacoes').delete().eq('id', organizacaoId);
       if (error) throw error;
@@ -214,6 +218,7 @@ export function useCriarConvite(organizacaoId: string | null) {
   const { user } = useAuth();
 
   return useMutation({
+    meta: { silenciarErroGlobal: true }, // a tela trata o erro (E-054)
     mutationFn: async (input: { email: string; papel: OrgPapel }) => {
       if (!organizacaoId) throw new Error('Selecione uma organização.');
       if (!user?.id) throw new Error('Sessão expirada. Entre novamente.');
@@ -266,6 +271,7 @@ export function useRevogarConvite(organizacaoId: string | null) {
   const queryClient = useQueryClient();
 
   return useMutation({
+    meta: { silenciarErroGlobal: true }, // a tela trata o erro (E-054)
     mutationFn: async (conviteId: string) => {
       const { error } = await supabase.from('convites').delete().eq('id', conviteId);
       if (error) throw error;
@@ -282,6 +288,7 @@ export function useAtualizarMembro(organizacaoId: string | null) {
   const queryClient = useQueryClient();
 
   return useMutation({
+    meta: { silenciarErroGlobal: true }, // a tela trata o erro (E-054)
     mutationFn: async (input: {
       membro: MembroOrganizacao;
       membros: readonly MembroResumo[];
@@ -324,6 +331,7 @@ export function useAceitarConvite() {
   const queryClient = useQueryClient();
 
   return useMutation({
+    meta: { silenciarErroGlobal: true }, // a tela trata o erro (E-054)
     mutationFn: async (token: string): Promise<RespostaAceite> => {
       const { data, error } = await supabase.functions.invoke('aceitar-convite', {
         body: { token },

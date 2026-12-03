@@ -2,6 +2,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { exigirEmpresa } from '@/lib/escopoEmpresa';
+import { valorPostgrest } from '@/lib/postgrest-filtros';
 
 // NOTE: movimentacoes are primarily created by triggers (transferências, pagamentos).
 // Direct inserts should only be used for manual adjustments by admins.
@@ -256,7 +257,7 @@ export function useFormasPagamento(tipo?: 'entrada' | 'saida' | 'ambos') {
         .order('nome');
 
       if (tipo && tipo !== 'ambos') {
-        query = query.or(`tipo.eq.${tipo},tipo.eq.ambos`);
+        query = query.or(`tipo.eq.${valorPostgrest(tipo)},tipo.eq.ambos`);
       }
 
       const { data, error } = await query;

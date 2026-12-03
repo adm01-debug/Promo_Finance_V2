@@ -9,8 +9,12 @@
  * (focusedEmpresaId quando focused, primeiro selecionado quando consolidated)
  * e mantém o mesmo localStorage key usado pelo `getCurrentEmpresaId()` legado,
  * de modo que hooks ainda não migrados continuam funcionando.
+ *
+ * N-188: o escopo ativo é por aba (sessionStorage). O localStorage só semeia
+ * a primeira carga de uma aba nova e só é gravado pela aba em que o usuário
+ * trocou — comparar Matriz e Filial em duas abas não mistura os números.
  */
-import { useEffect, useMemo, useState, useCallback, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, useCallback, type ReactNode } from 'react';
 import { useUserEmpresas } from '@/hooks/useUserEmpresas';
 import { navigateWithUnsavedGuard, textoTrocaEmpresa } from '@/lib/unsaved-guard';
 import {
@@ -30,7 +34,8 @@ interface PersistedScope {
 
 function loadPersisted(): PersistedScope | null {
   try {
-    const raw = localStorage.getItem(SCOPE_KEY);
+    // Escopo desta aba primeiro; aba nova herda o último escolhido.
+    const raw = sessionStorage.getItem(SCOPE_KEY) ?? localStorage.getItem(SCOPE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as Partial<PersistedScope>;
     if (!parsed || typeof parsed !== 'object') return null;
@@ -46,18 +51,26 @@ function loadPersisted(): PersistedScope | null {
   }
 }
 
-function persist(state: PersistedScope) {
+function persist(state: PersistedScope, trocaDoUsuario: boolean) {
   try {
-    localStorage.setItem(SCOPE_KEY, JSON.stringify(state));
+    const raw = JSON.stringify(state);
+    sessionStorage.setItem(SCOPE_KEY, raw);
+    if (trocaDoUsuario) localStorage.setItem(SCOPE_KEY, raw);
   } catch {
     /* storage indisponível – ignorar */
   }
 }
 
-function syncLegacyKey(currentId: string | null) {
+function syncLegacyKey(currentId: string | null, trocaDoUsuario: boolean) {
   try {
-    if (currentId) localStorage.setItem(LEGACY_KEY, currentId);
-    else localStorage.removeItem(LEGACY_KEY);
+    // getCurrentEmpresaId() lê a chave da aba antes da global.
+    if (currentId) sessionStorage.setItem(LEGACY_KEY, currentId);
+    else sessionStorage.removeItem(LEGACY_KEY);
+    // Global só na aba que trocou: semente para abas novas.
+    if (trocaDoUsuario) {
+      if (currentId) localStorage.setItem(LEGACY_KEY, currentId);
+      else localStorage.removeItem(LEGACY_KEY);
+    }
   } catch {
     /* ignore */
   }
@@ -96,7 +109,7 @@ export function EmpresaScopeProvider({ children }: { children: ReactNode }) {
     if (persisted?.focusedId) return persisted.focusedId;
     // fallback: ID legado salvo pelo EmpresaSwitcher antigo
     try {
-      return localStorage.getItem(LEGACY_KEY);
+      return sessionStorage.getItem(LEGACY_KEY) ?? localStorage.getItem(LEGACY_KEY);
     } catch {
       return null;
     }
@@ -122,9 +135,13 @@ export function EmpresaScopeProvider({ children }: { children: ReactNode }) {
     });
   }, [vinculos, isLoading]);
 
+  // Marca o commit causado por ação do usuário nesta aba (não reconciliação
+  // nem carga inicial): só ele grava as chaves globais do localStorage.
+  const trocaDoUsuarioRef = useRef(false);
+
   // Persistência
   useEffect(() => {
-    persist({ mode, selectedIds, focusedId });
+    persist({ mode, selectedIds, focusedId }, trocaDoUsuarioRef.current);
   }, [mode, selectedIds, focusedId]);
 
   // Valor derivado: IDs em escopo de fato
@@ -140,8 +157,13 @@ export function EmpresaScopeProvider({ children }: { children: ReactNode }) {
 
   // Sincroniza chave legada para hooks ainda não migrados
   useEffect(() => {
-    syncLegacyKey(currentEmpresaId);
+    syncLegacyKey(currentEmpresaId, trocaDoUsuarioRef.current);
   }, [currentEmpresaId]);
+
+  // Declarado depois dos efeitos de persistência: zera a marca ao fim do commit.
+  useEffect(() => {
+    trocaDoUsuarioRef.current = false;
+  });
 
   const scopedEmpresas = useMemo(
     () => vinculos.filter((v) => ids.includes(v.empresa_id)),
@@ -155,8 +177,12 @@ export function EmpresaScopeProvider({ children }: { children: ReactNode }) {
   const trocarComGuarda = useCallback(
     (
       next: { mode: ScopeMode; focusedId: string | null; selectedIds: string[] },
-      aplicar: () => void
+      aplicarEstado: () => void
     ) => {
+      const aplicar = () => {
+        trocaDoUsuarioRef.current = true;
+        aplicarEstado();
+      };
       const proxima = next.mode === 'focused' ? next.focusedId : (next.selectedIds[0] ?? null);
       if (proxima === currentEmpresaId) return aplicar();
       const atual = vinculos.find((v) => v.empresa_id === currentEmpresaId)?.empresa;

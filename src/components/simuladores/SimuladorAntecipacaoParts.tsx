@@ -4,7 +4,7 @@ import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
-import { formatCurrency } from '@/lib/formatters';
+import { formatCurrency, parseDateOnly } from '@/lib/formatters';
 import type { RecebiveisDisponiveis, SimulacaoResultado } from './simulador-antecipacao.config';
 
 export function RecebivelItem({
@@ -24,7 +24,7 @@ export function RecebivelItem({
         'p-5 rounded-2xl cursor-pointer transition-all border group',
         selecionado
           ? 'bg-primary/10 border-primary shadow-[0_0_20px_rgba(var(--primary),0.1)]'
-          : 'bg-card/5 border-white/5 hover:bg-card/10 hover:border-white/10'
+          : 'bg-card/5 border-line hover:bg-card/10 hover:border-line-2'
       )}
       onClick={onClick}
     >
@@ -44,7 +44,7 @@ export function RecebivelItem({
             <p className="font-black text-sm tracking-tight">{rec.cliente_nome}</p>
             <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/50 flex items-center gap-2">
               <Calendar className="h-3 w-3" />
-              {format(new Date(rec.data_vencimento), 'dd MMM yyyy', { locale: ptBR })}
+              {format(parseDateOnly(rec.data_vencimento), 'dd MMM yyyy', { locale: ptBR })}
               <span className="w-1 h-1 rounded-full bg-card/20" />
               Horizonte: {rec.diasParaVencimento}d
             </p>

@@ -139,11 +139,12 @@ export function useDeviceDetection() {
 
       setIsNewDevice(true);
 
-      const { data: profile } = await supabase
+      const { data: profile, error: erroProfile } = await supabase
         .from('profiles')
         .select('email')
         .eq('id', userId)
         .maybeSingle();
+      if (erroProfile) logger.warn('[useDeviceDetection.ts] leitura falhou', erroProfile);
 
       if (profile?.email) {
         sendDeviceAlertEmail(userId, profile.email, deviceInfo);

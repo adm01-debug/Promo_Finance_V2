@@ -1,4 +1,5 @@
-import { QueryClient } from '@tanstack/react-query';
+import { MutationCache, QueryClient, type Mutation } from '@tanstack/react-query';
+import { toast } from 'sonner';
 
 /**
  * Códigos de erro do Postgres/PostgREST que não se resolvem repetindo a consulta.
@@ -35,7 +36,61 @@ export function shouldRetryQuery(error: unknown, failureCount: number): boolean 
   return failureCount < 3;
 }
 
+/** Mensagem legível de um erro qualquer (Error, PostgrestError `{ message }`, string). */
+function mensagemDoErro(error: unknown): string {
+  if (error instanceof Error && error.message) return error.message;
+  if (error && typeof error === 'object' && 'message' in error) {
+    const msg = (error as { message?: unknown }).message;
+    if (typeof msg === 'string' && msg) return msg;
+  }
+  if (typeof error === 'string' && error) return error;
+  return 'Erro desconhecido';
+}
+
+/** Toast padrão de mutação rejeitada (E-054). */
+export function toastErroPadrao(error: unknown): void {
+  toast.error('Não foi possível concluir a operação', { description: mensagemDoErro(error) });
+}
+
+/**
+ * `onError` global das mutações (E-054). Antes, mutação sem `onError` próprio
+ * falhava em silêncio: o botão voltava ao normal e nada avisava o usuário.
+ * Agora toda falha vira toast — exceto quando a mutação já trata o erro
+ * (`onError` nas opções) ou declara `meta: { silenciarErroGlobal: true }`
+ * (quem chama `mutateAsync` e mostra a própria mensagem no `catch`).
+ *
+ * Este handler NÃO enxerga o `onError` passado em `mutate(vars, { onError })`
+ * nem o `try/catch` em volta de `mutateAsync`: o hook cujas telas tratam o
+ * erro precisa declarar `meta: { silenciarErroGlobal: true }`, senão sai toast
+ * duplicado.
+ */
+export function tratarErroGlobalDeMutacao(
+  error: unknown,
+  _variables: unknown,
+  _context: unknown,
+  mutation: Pick<Mutation<unknown, unknown, unknown, unknown>, 'options' | 'meta'>
+): void {
+  if (mutation.options.onError) return;
+  if (mutation.meta?.silenciarErroGlobal) return;
+  toastErroPadrao(error);
+}
+
+/**
+ * `placeholderData` das listas paginadas (E-044): mantém a página anterior na
+ * tela enquanto a próxima carrega (`isPlaceholderData` = "atualizando"), mas
+ * só dentro do mesmo escopo (a empresa, ou a tabela consultada). A query
+ * declara `meta: { escopo }` com o mesmo valor; trocar de empresa nunca
+ * exibe, nem por um instante, a lista da empresa anterior.
+ */
+export function manterPaginaAnterior(escopo: unknown) {
+  return <T>(
+    previousData: T | undefined,
+    previousQuery?: { meta?: Record<string, unknown> } | undefined
+  ): T | undefined => (previousQuery?.meta?.escopo === escopo ? previousData : undefined);
+}
+
 export const queryClient = new QueryClient({
+  mutationCache: new MutationCache({ onError: tratarErroGlobalDeMutacao }),
   defaultOptions: {
     queries: {
       // Dados são considerados frescos por 2 minutos
@@ -55,7 +110,12 @@ export const queryClient = new QueryClient({
       refetchOnReconnect: true,
       // structuralSharing está ativo por padrão — preserva referências e evita
       // re-renderizações desnecessárias em consumidores que usam selectors.
-      placeholderData: (previousData: unknown) => previousData,
+      //
+      // Sem `placeholderData` global (E-044): o default anterior
+      // `(prev) => prev` fazia toda troca de filtro exibir os dados do filtro
+      // ANTERIOR com `isLoading=false`, sem nenhum sinal de carregamento.
+      // Só as listas paginadas usam `keepPreviousData` (mantém a página atual
+      // na tela ao paginar) e exibem `isPlaceholderData` como "atualizando".
       networkMode: 'online',
     },
     mutations: {

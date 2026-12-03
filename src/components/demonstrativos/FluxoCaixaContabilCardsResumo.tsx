@@ -28,7 +28,7 @@ export function FluxoCaixaContabilCardsResumo({ fluxo }: FluxoCaixaContabilCards
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.1 }}
       >
-        <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-xl rounded-[2rem] overflow-hidden ring-1 ring-white/10 group hover:ring-primary/30 transition-all duration-500">
+        <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-xl rounded-[2rem] overflow-hidden ring-1 ring-line-2 group hover:ring-primary/30 transition-all duration-500">
           <CardContent className="p-8">
             <div className="flex items-center justify-between mb-4">
               <div className="p-2.5 rounded-xl bg-card/5 text-muted-foreground group-hover:text-primary transition-colors">
@@ -55,7 +55,7 @@ export function FluxoCaixaContabilCardsResumo({ fluxo }: FluxoCaixaContabilCards
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.2 }}
       >
-        <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-xl rounded-[2rem] overflow-hidden ring-1 ring-white/10 group hover:ring-success/30 transition-all duration-500">
+        <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-xl rounded-[2rem] overflow-hidden ring-1 ring-line-2 group hover:ring-success/30 transition-all duration-500">
           <CardContent className="p-8">
             <div className="flex items-center justify-between mb-4">
               <div className="p-2.5 rounded-xl bg-success/10 text-success">
@@ -87,7 +87,7 @@ export function FluxoCaixaContabilCardsResumo({ fluxo }: FluxoCaixaContabilCards
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.3 }}
       >
-        <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-xl rounded-[2rem] overflow-hidden ring-1 ring-white/10 group hover:ring-blue-500/30 transition-all duration-500">
+        <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-xl rounded-[2rem] overflow-hidden ring-1 ring-line-2 group hover:ring-blue-500/30 transition-all duration-500">
           <CardContent className="p-8">
             <div className="flex items-center justify-between mb-4">
               <div className="p-2.5 rounded-xl bg-blue-500/10 text-blue-400">

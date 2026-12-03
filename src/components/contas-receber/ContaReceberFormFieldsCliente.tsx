@@ -63,7 +63,7 @@ export function ContaReceberFormFieldsCliente({
                 placeholder="Buscar por nome, fantasia ou CNPJ..."
                 value={clienteSearch}
                 onChange={(e) => setClienteSearch(e.target.value)}
-                className="pl-12 h-12 rounded-xl bg-card/5 border-white/10"
+                className="pl-12 h-12 rounded-xl bg-card/5 border-line-2"
               />
             </div>
             <Select onValueChange={onClienteSelect} value={form.watch('cliente_id')}>
@@ -116,7 +116,7 @@ export function ContaReceberFormFieldsCliente({
                       <Input
                         {...field}
                         placeholder="Nome do cliente"
-                        className="pl-12 h-12 rounded-xl bg-card/5 border-white/10"
+                        className="pl-12 h-12 rounded-xl bg-card/5 border-line-2"
                       />
                     </div>
                   </FormControl>

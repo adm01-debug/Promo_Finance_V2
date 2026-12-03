@@ -32,6 +32,7 @@ import {
 } from '@/hooks/useAlertas';
 import { cn } from '@/lib/utils';
 import { useNavigate } from 'react-router-dom';
+import { QueryErrorState } from '@/components/ui/query-boundary';
 import { AlertaKPICard, AlertaRow, AlertaEmptyState } from '@/components/alertas/AlertaComponents';
 import { prioridadeConfig, tipoConfig } from '@/components/alertas/alerta-components.config';
 
@@ -51,7 +52,7 @@ const fadeUp = {
 
 export default function Alertas() {
   const navigate = useNavigate();
-  const { data: alertas = [], isLoading, refetch } = useAlertas();
+  const { data: alertas = [], isLoading, isError, error, refetch } = useAlertas();
   const marcarComoLido = useMarcarAlertaComoLido();
   const marcarTodosComoLidos = useMarcarTodosAlertasComoLidos();
   const [activeTab, setActiveTab] = useState('todos');
@@ -117,6 +118,16 @@ export default function Alertas() {
       if (route) navigate(route);
     }
   };
+
+  // E-118: falha na consulta não pode virar "nenhum alerta".
+  if (isError) {
+    return (
+      <QueryErrorState
+        queries={{ isError, error, refetch }}
+        title="Não foi possível carregar os alertas"
+      />
+    );
+  }
 
   if (isLoading) {
     return (
@@ -276,7 +287,7 @@ export default function Alertas() {
                         </div>
                         <Button
                           size="sm"
-                          className="gap-1 opacity-70 group-hover:opacity-100 transition-opacity"
+                          className="gap-1 opacity-70 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity"
                           onClick={() => handleNavigate(alerta)}
                         >
                           Resolver<span className="h-3 w-3">→</span>

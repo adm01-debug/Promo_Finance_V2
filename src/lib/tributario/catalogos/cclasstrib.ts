@@ -12,6 +12,7 @@ import {
   fundamentosVazios,
   type FundamentosLegais,
 } from './fundamentacao-legal';
+import { valorPostgrest } from '@/lib/postgrest-filtros';
 
 /** Linha vigente de `catalogo_cclasstrib`. */
 export interface CclasstribCatalogo {
@@ -94,7 +95,7 @@ const temCobertura = async (
     .from(tabela)
     .select(tabela === 'catalogo_cclasstrib' ? 'cclasstrib' : 'ncm')
     .lte('inicio_vigencia', referencia)
-    .or(`fim_vigencia.is.null,fim_vigencia.gte.${referencia}`)
+    .or(`fim_vigencia.is.null,fim_vigencia.gte.${valorPostgrest(referencia)}`)
     .limit(1);
   return !error && (data ?? []).length > 0;
 };

@@ -60,9 +60,9 @@ export default function RecomendacaoExecutiva() {
 
   const empresaSelecionada = empresas.find((e) => e.id === empresaId);
 
-  const handleExportPDF = () => {
+  const handleExportPDF = async () => {
     try {
-      baixarRelatorioPdf({
+      await baixarRelatorioPdf({
         empresaNome: empresaSelecionada?.razao_social ?? 'Empresa',
         cnpj: empresaSelecionada?.cnpj ?? undefined,
         parametros,

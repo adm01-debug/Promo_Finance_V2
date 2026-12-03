@@ -1,6 +1,7 @@
 import { useState, useMemo, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
+import type { z } from 'zod';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import {
@@ -60,7 +61,7 @@ export function AcordoParcelamentoDialog({
   const { customCelebration } = useConfetti();
   const [numeroParcelas, setNumeroParcelas] = useState(3);
 
-  const form = useForm<FormValues>({
+  const form = useForm<z.input<typeof formSchema>, unknown, FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       cliente_nome: clienteNome,
@@ -239,7 +240,7 @@ export function AcordoParcelamentoDialog({
                     Desconto: {descontoPercentual}%
                   </Label>
                   <Slider
-                    value={[descontoPercentual]}
+                    value={[descontoPercentual ?? 0]}
                     onValueChange={([v]) => form.setValue('desconto_percentual', v)}
                     max={50}
                     step={1}
@@ -253,7 +254,7 @@ export function AcordoParcelamentoDialog({
                     Juros: {jurosPercentual}%
                   </Label>
                   <Slider
-                    value={[jurosPercentual]}
+                    value={[jurosPercentual ?? 0]}
                     onValueChange={([v]) => form.setValue('juros_percentual', v)}
                     max={30}
                     step={0.5}

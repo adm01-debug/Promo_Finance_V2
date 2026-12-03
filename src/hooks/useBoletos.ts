@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { registrarEventoFinanceiro } from '@/lib/financeiro/registrarEvento';
-import { useToast } from '@/hooks/use-toast';
+import { notify } from '@/lib/notify';
 import type {
   Boleto,
   NovoBoletoData,
@@ -18,7 +18,6 @@ import {
 } from './useBoletos.helpers';
 
 export function useBoletos() {
-  const { toast } = useToast();
   const queryClient = useQueryClient();
   const [isCreating, setIsCreating] = useState(false);
 
@@ -201,10 +200,8 @@ export function useBoletos() {
           metadata: { boleto_id: data.id, numero: data.numero },
         });
         if (!evento.ok) {
-          toast({
-            title: 'Boleto gerado, mas sem registro na trilha',
+          notify.err('Boleto gerado, mas sem registro na trilha', {
             description: evento.error ?? 'Não foi possível registrar o evento de auditoria.',
-            variant: 'destructive',
           });
         }
       }
@@ -217,26 +214,17 @@ export function useBoletos() {
           metadata: { boleto_id: data.id, numero: data.numero },
         });
         if (!evento.ok) {
-          toast({
-            title: 'Boleto gerado, mas sem registro na trilha',
+          notify.err('Boleto gerado, mas sem registro na trilha', {
             description: evento.error ?? 'Não foi possível registrar o evento de auditoria.',
-            variant: 'destructive',
           });
         }
       }
 
       queryClient.invalidateQueries({ queryKey: ['boletos'] });
-      toast({
-        title: 'Boleto gerado',
-        description: 'O boleto foi criado com sucesso.',
-      });
+      notify.ok('Boleto gerado', { description: 'O boleto foi criado com sucesso.' });
     },
     onError: (error: Error) => {
-      toast({
-        title: 'Erro ao gerar boleto',
-        description: error.message,
-        variant: 'destructive',
-      });
+      notify.err('Erro ao gerar boleto', { description: error.message });
     },
     onSettled: () => {
       setIsCreating(false);
@@ -256,11 +244,12 @@ export function useBoletos() {
       bitrix_status?: string;
       eventos_pagamento?: EventoPagamento[];
     }) => {
-      const { data: currentBoleto } = await supabase
+      const { data: currentBoleto, error: erroCurrentBoleto } = await supabase
         .from('boletos')
         .select('rastreio_status, eventos_pagamento')
         .eq('id', id)
         .single();
+      if (erroCurrentBoleto) throw erroCurrentBoleto;
       const currentRastreio = Array.isArray(currentBoleto?.rastreio_status)
         ? currentBoleto.rastreio_status
         : [];
@@ -297,17 +286,12 @@ export function useBoletos() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['boletos'] });
-      toast({
-        title: 'Status atualizado',
+      notify.ok('Status atualizado', {
         description: 'O status e rastreio do boleto foram atualizados.',
       });
     },
     onError: (error: Error) => {
-      toast({
-        title: 'Erro ao atualizar status',
-        description: error.message,
-        variant: 'destructive',
-      });
+      notify.err('Erro ao atualizar status', { description: error.message });
     },
   });
 
@@ -335,8 +319,7 @@ export function useBoletos() {
     },
     onSuccess: (data) => {
       queryClient.invalidateQueries({ queryKey: ['boletos'] });
-      toast({
-        title: 'Sincronizado com Bitrix24',
+      notify.ok('Sincronizado com Bitrix24', {
         description: `Boleto vinculado ao Bitrix24 (ID: ${data.bitrix_id})`,
       });
     },
@@ -351,17 +334,10 @@ export function useBoletos() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['boletos'] });
-      toast({
-        title: 'Boleto cancelado',
-        description: 'O boleto foi cancelado com sucesso.',
-      });
+      notify.ok('Boleto cancelado', { description: 'O boleto foi cancelado com sucesso.' });
     },
     onError: (error: Error) => {
-      toast({
-        title: 'Erro ao cancelar boleto',
-        description: error.message,
-        variant: 'destructive',
-      });
+      notify.err('Erro ao cancelar boleto', { description: error.message });
     },
   });
 

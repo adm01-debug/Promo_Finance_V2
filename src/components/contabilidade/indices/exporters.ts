@@ -1,5 +1,4 @@
-import jsPDF from 'jspdf';
-import autoTable from 'jspdf-autotable';
+import { carregarJsPDF } from '@/lib/jspdf-lazy';
 import { CATEGORIA_LABEL, formatarIndice, variacao } from '@/lib/contabil/indices.helpers';
 import { type Indicador } from '@/lib/contabil/indices.types';
 import type { PeriodoCtx } from '@/lib/export-contabil';
@@ -48,11 +47,12 @@ export function exportIndicesCSV(
   downloadCSV(out.join('\n'), buildFilename('indices-contabeis', ctx));
 }
 
-export function exportIndicesPDF(
+export async function exportIndicesPDF(
   indices: Indicador[],
   anteriores: Indicador[] | null,
   ctx: PeriodoCtx
 ) {
+  const { jsPDF, autoTable } = await carregarJsPDF();
   const doc = new jsPDF({ orientation: 'landscape', unit: 'pt', format: 'a4' });
   drawHeader(doc, TITULO, ctx);
 
