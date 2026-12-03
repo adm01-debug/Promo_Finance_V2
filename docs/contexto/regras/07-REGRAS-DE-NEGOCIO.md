@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4befa4106e` · branch `main` · 2026-12-02 19:21 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a463736000` · branch `main` · 2026-12-03 16:58 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5434,7 +5434,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261101120500_rls_elisao_catalogo.sql` |
 | `admin_global` | `supabase/migrations/20261101120500_rls_elisao_catalogo.sql` |
 
-## K. Testes como especificação (5638 testes em 539 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5642 testes em 539 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5625,6 +5625,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/tributario/__tests__/sanitizacao-parametros.test.ts` | 10 | sanitizarParametros — domínio legal dos parâmetros · limita percentuais ao intervalo [0, 100] · renormaliza o mix quando serviços + indústria + revenda excede 100% · neutraliza NaN, Infinity e valores negativos … |
 | `src/lib/tributario/calculadora/__tests__/atividade-cnae.test.ts` | 10 | normalizarCnae · normaliza %s para %s · rejeita entrada inválida %s · derivarAtividadePresumido … |
 | `src/pages/__tests__/erro-de-consulta.test.tsx` | 10 | erro de consulta não vira lista vazia (E-118) · Alertas · Financeiro (uma das três consultas falhando já bloqueia os KPIs) · Empresas … |
+| `src/pages/tributario/OnboardingTributario.retomada.test.tsx` | 10 | passoComApoio · recua para o passo que tem dado de apoio · OnboardingTributario - retomada do rascunho (N-121) · rascunho no passo 2 com cnpjData salvo retoma direto no passo 2 … |
 | `supabase/functions/convidar-usuario/index.test.ts` | 10 | convite de usuário: preflight não exige autenticação · convite de usuário: anônimo não alcança Auth nem banco · convite de usuário: payload inválido devolve 422 com os campos e não cria convite · convite de usuário: rate limit bloqueia antes de consultar ou convidar … |
 | `supabase/functions/sso-callback/build-profile-sync-delta.test.ts` | 10 | idempotência: incoming idêntico ao current → changes/updates vazios · idempotência: espaços extras nas pontas (incoming) são ignorados · idempotência: espaços extras no current também são ignorados · idempotência: incoming vazio/whitespace-only nunca sobrescreve … |
 | `src/components/admin/telemetry/__tests__/TelemetryCharts.test.tsx` | 9 | TelemetryCharts · renders nothing when rows is empty · renders three chart cards when rows have data · renders without error for timeFilter=%s … |
@@ -5737,7 +5738,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/hooks/__tests__/AuthProvider.papel.test.tsx` | 6 | AuthProvider — papel efetivo por empresa (E-032) · admin em A sem vínculo em B: em B hasRole([ · na empresa A (com vínculo admin) hasRole([ · troca A→B: papel de A não vale em B enquanto a resposta de B não chega … |
 | `src/hooks/__tests__/escopoEmpresa.failClosed.test.tsx` | 6 | E-051 — escopo de empresa fail-closed · sem empresa ativa → supabase.from não é chamado · com empresa ativa → toda consulta filtra pela empresa · sem empresa (%s) → supabase.from não é chamado … |
 | `src/hooks/__tests__/queryKeys.factory.test.tsx` | 6 | E-049 prefetch do boot acerta a chave dos consumidores · contas bancárias e centros de custo: consumidor lê do cache, sem nova busca · E-046 prefetch de empresas não contamina useEmpresas() · prefetch grava a projeção mínima em outra chave; useEmpresas busca select( … |
-| `src/hooks/__tests__/useAlertas.escopo.test.tsx` | 6 | useAlertas (E-003) · lista só a empresa ativa e limita a 50 · Header pede no máximo 20 alertas (E-045) · contador de não lidos é leve: head sem linhas e count estimado (E-045) … |
 | … +239 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)

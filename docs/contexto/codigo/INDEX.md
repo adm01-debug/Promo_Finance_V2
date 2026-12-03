@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4befa4106eb39fa7832bb82b721e65bd8c865ea3` (2026-12-02T15:31:27-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a463736000a9cde425c8ed7694c871f0c13a97e9` (2026-12-03T13:56:08-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2700), SQL (1188), Markdown (236), JSON (96), JavaScript (86), Python (46), Shell (29), YAML (26)
+- linguagens: TypeScript (2700), SQL (1189), Markdown (236), JSON (96), JavaScript (86), Python (46), Shell (29), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4463 |
+| arquivos_total | 4464 |
 | arquivos_codigo | 2830 |
-| linhas_codigo | 499855 |
+| linhas_codigo | 499930 |
 | rotas | 131 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -50,7 +50,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | cron_jobs | 30 |
 | testes | 726 |
 | workflows | 20 |
-| scripts | 118 |
+| scripts | 119 |
 | docs_md | 236 |
 
 ## Onde ficam as coisas
@@ -61,7 +61,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - testes: co-localizado (__tests__) (472), outro (132), co-localizado (*.test) (78)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
-- scripts: scripts/integrity (17), scripts/security (16), scripts/ci (15)
+- scripts: scripts/integrity (18), scripts/security (16), scripts/ci (15)
 - docs: docs (58), (raiz) (19), .github (2)
 - nomenclatura: {"componentes":"PascalCase (91%)","hooks":"use + PascalCase","servicos":"kebab-case (48%)","edge_functions":"kebab-case (99%)","tabelas":"snake_case (79%)"}
 - instruções para agentes no repo: .claude/CLAUDE.md, .github/copilot-instructions.md, AGENTS.md, CLAUDE.md
@@ -477,11 +477,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. Neste repo NÃO execute `graphify update .` (proibido por AGENTS.md, seção Graphify). O fluxo autorizado é o piloto: `npm run graphify:pilot`, ou `npm run graphify:analyze -- --profile NOME` (revise antes com `npm run graphify:inventory -- --profile NOME`). Resultados privados em graphify-out/piloto-*/; consulte apenas grafo cuja evidencia.json tenha piloto validado e hashes compatíveis com os arquivos atuais.
 
 ## Hotspots (arquivos mais alterados, 90 dias)
+- scripts/integrity/baseline/schema-counts.json (19)
 - bun.lock (18)
-- scripts/integrity/baseline/schema-counts.json (18)
 - package.json (17)
 - scripts/integrity/baseline/expected-policies.json (14)
-- docs/qa/05-PROGRESSO.md (12)
+- docs/qa/05-PROGRESSO.md (13)
 - src/integrations/supabase/types.ts (10)
 - supabase/functions/_shared/contract-coverage_test.ts (10)
 - docs/receitafederal/PLANO_100_ETAPAS_RT_RFB.md (9)
@@ -652,6 +652,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-03 `a463736` fix: rascunho do onboarding tributário é por usuário, não por navegador (#681)
+- 2026-12-03 `5f2a97c` chore: regera baseline de contagens com a funcao criada em producao (#701)
+- 2026-12-03 `a09a221` chore: gate executavel do isolamento por empresa_id (etapa 001) (#697)
 - 2026-12-02 `4befa41` docs: registra 3 divergências entre o status no plano e o que está no código (#688)
 - 2026-12-02 `a0ab245` fix: Voltar devolve a conciliação à transação em que o usuário estava (N-020) (#694)
 - 2026-12-02 `d966552` fix: aba de Demonstrativos passa a viver na URL (N-024) (#693)
@@ -664,9 +667,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-02 `a540e92` fix: teste instável da guarda do extrato reprovava o Quality Gate de qualquer PR (#685)
 - 2026-12-02 `27b5f3a` fix: erro de consulta deixa de virar "nenhum registro" em mais 3 telas (#684)
 - 2026-12-02 `ccd04a8` fix: chunk de build anterior recarrega a aba em vez de deixar tela branca (#683)
-- 2026-12-02 `e12c2bc` fix: Voltar das telas de filtros passa pelo BackButton e ganha 44px no mobile (#678)
-- 2026-12-02 `a72a566` feat: wizard do SPED ECD guarda rascunho do passo, como o ECF já fazia (#682)
-- 2026-12-02 `e352cd1` fix: escopo de empresa fail-closed em 10 consultas que ainda saíam sem filtro (#679)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

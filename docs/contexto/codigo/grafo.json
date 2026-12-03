@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 2112,
- "arestas": 9110,
+ "arestas": 9111,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -54,7 +54,7 @@
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
-   "importado_por": 126
+   "importado_por": 127
   },
   {
    "arquivo": "supabase/functions/_shared/edge-observability.ts",

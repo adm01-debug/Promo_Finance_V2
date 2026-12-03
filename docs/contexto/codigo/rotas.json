@@ -10254,8 +10254,10 @@
    "hooks": [
     "useAllEmpresas",
     "useAtualizarEmpresa",
+    "useAuth",
     "useCnaes",
     "useCnpjaLookup",
+    "useContext",
     "useCriarEmpresa",
     "useEffect",
     "useExcluirEmpresa",
@@ -10273,6 +10275,7 @@
    "hooks_locais": [
     "useAllEmpresas",
     "useAtualizarEmpresa",
+    "useAuth",
     "useCnaes",
     "useCnpjaLookup",
     "useCriarEmpresa",
@@ -10306,7 +10309,7 @@
     "list",
     "progressbar"
    ],
-   "arquivos_puxados": 42
+   "arquivos_puxados": 43
   },
   {
    "protegida": true,

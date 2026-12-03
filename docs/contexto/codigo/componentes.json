@@ -15461,10 +15461,11 @@
     "OnboardingTributario"
    ],
    "export_default": "OnboardingTributario",
-   "linhas": 375,
+   "linhas": 398,
    "dominio": "pages/tributario",
    "hooks_locais": [
     "useAllEmpresas",
+    "useAuth",
     "useCnpjaLookup",
     "useCriarEmpresa",
     "useResolucaoCnae"

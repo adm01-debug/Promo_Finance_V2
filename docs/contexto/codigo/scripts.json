@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 118,
+ "total": 119,
  "scripts": [
   {
    "arquivo": "scripts/a11y/contrast.mjs",
@@ -818,6 +818,15 @@
    "arquivo": "scripts/integrity/15_views_pii_rpcs.sql",
    "descricao": null,
    "linhas": 127,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/integrity/16_isolamento_empresa.sql",
+   "descricao": null,
+   "linhas": 55,
    "env": [],
    "npm_scripts": [],
    "workflows": [],

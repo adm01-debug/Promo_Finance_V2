@@ -5405,13 +5405,13 @@
   {
    "arquivo": "src/pages/tributario/OnboardingTributario.retomada.test.tsx",
    "tipo": "unit",
-   "linhas": 140,
+   "linhas": 192,
    "testa": [
     "src/hooks/useCnpjaLookup.ts",
     "src/pages/tributario/OnboardingTributario.helpers.ts",
     "src/pages/tributario/OnboardingTributario.tsx"
    ],
-   "casos": 4
+   "casos": 7
   },
   {
    "arquivo": "src/pages/tributario/oportunidades-elisao/__tests__/AnaliseTab.catalogo.test.tsx",

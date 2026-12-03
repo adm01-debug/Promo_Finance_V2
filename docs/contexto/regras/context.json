@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4befa4106eb39fa7832bb82b721e65bd8c865ea3",
+  "sha": "a463736000a9cde425c8ed7694c871f0c13a97e9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-02 19:21 UTC",
-  "files_total": 4499,
-  "code_files": 4019,
-  "code_lines": 575761
+  "generated_at": "2026-12-03 16:58 UTC",
+  "files_total": 4500,
+  "code_files": 4020,
+  "code_lines": 575892
  },
  "version": "1.3.2",
- "facts_hash": "848c9d265dd122c5",
+ "facts_hash": "b97e7c9ebdc3a30f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -342,7 +342,7 @@
   "languages": {
    ".ts": 1474,
    ".tsx": 1226,
-   ".sql": 1188,
+   ".sql": 1189,
    ".mjs": 69,
    ".py": 46,
    ".js": 16,
@@ -71666,8 +71666,8 @@
   },
   {
    "module": "scripts",
-   "files": 155,
-   "lines": 51000,
+   "files": 156,
+   "lines": 51056,
    "tables": [
     "9comeca_com_digito",
     "a",
@@ -72818,7 +72818,7 @@
   {
    "module": "src/pages",
    "files": 285,
-   "lines": 48784,
+   "lines": 48859,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -147810,6 +147810,22 @@
     "name": "passo 4 sem empresa no rascunho não renderiza o passo do contador vazio"
    },
    {
+    "file": "src/pages/tributario/OnboardingTributario.retomada.test.tsx",
+    "name": "chave por usuário (N-137)"
+   },
+   {
+    "file": "src/pages/tributario/OnboardingTributario.retomada.test.tsx",
+    "name": "rascunho de um usuário não é oferecido a outro no mesmo navegador"
+   },
+   {
+    "file": "src/pages/tributario/OnboardingTributario.retomada.test.tsx",
+    "name": "rascunho da chave antiga é migrado para o usuário atual e a chave sem dono sai"
+   },
+   {
+    "file": "src/pages/tributario/OnboardingTributario.retomada.test.tsx",
+    "name": "chave antiga migrada uma vez não reaparece para o proximo usuario"
+   },
+   {
     "file": "src/pages/tributario/__tests__/StepIndicator.a11y.test.tsx",
     "name": "indicadores de passo (N-128)"
    },
@@ -194326,6 +194342,10 @@
   "scripts/integrity/15_views_pii_rpcs.sql": {
    "path": "scripts/integrity/15_views_pii_rpcs.sql",
    "lines": 128
+  },
+  "scripts/integrity/16_isolamento_empresa.sql": {
+   "path": "scripts/integrity/16_isolamento_empresa.sql",
+   "lines": 56
   },
   "scripts/integrity/test_dump_baseline_scenarios.py": {
    "path": "scripts/integrity/test_dump_baseline_scenarios.py",
@@ -248897,8 +248917,18 @@
   },
   "src/pages/tributario/OnboardingTributario.retomada.test.tsx": {
    "path": "src/pages/tributario/OnboardingTributario.retomada.test.tsx",
-   "lines": 141,
+   "lines": 193,
    "is_test": true,
+   "params": [
+    {
+     "name": "USER_A",
+     "value": "'user-a'"
+    },
+    {
+     "name": "USER_B",
+     "value": "'user-b'"
+    }
+   ],
    "doc": "N-121 - retomar o onboarding tributário nunca cai em tela vazia: o resultado do CNPJá vai no rascunho e, se faltar (rascunho antigo), a tela volta ao passo 1 com o CNPJ preenchido e refaz a consulta.",
    "tests": [
     "passoComApoio",
@@ -248906,12 +248936,16 @@
     "OnboardingTributario - retomada do rascunho (N-121)",
     "rascunho no passo 2 com cnpjData salvo retoma direto no passo 2",
     "rascunho antigo (sem cnpjData) volta ao passo 1 com CNPJ e refaz a busca",
-    "passo 4 sem empresa no rascunho não renderiza o passo do contador vazio"
+    "passo 4 sem empresa no rascunho não renderiza o passo do contador vazio",
+    "chave por usuário (N-137)",
+    "rascunho de um usuário não é oferecido a outro no mesmo navegador",
+    "rascunho da chave antiga é migrado para o usuário atual e a chave sem dono sai",
+    "chave antiga migrada uma vez não reaparece para o proximo usuario"
    ]
   },
   "src/pages/tributario/OnboardingTributario.tsx": {
    "path": "src/pages/tributario/OnboardingTributario.tsx",
-   "lines": 376,
+   "lines": 399,
    "exports": [
     "function OnboardingTributario"
    ],
@@ -271168,10 +271202,40 @@
   }
  },
  "git": {
-  "sha": "4befa4106eb39fa7832bb82b721e65bd8c865ea3",
+  "sha": "a463736000a9cde425c8ed7694c871f0c13a97e9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "a463736",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix: rascunho do onboarding tributário é por usuário, não por navegador (#681)",
+    "files": [
+     "src/pages/tributario/OnboardingTributario.retomada.test.tsx",
+     "src/pages/tributario/OnboardingTributario.tsx"
+    ]
+   },
+   {
+    "sha": "5f2a97c",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "chore: regera baseline de contagens com a funcao criada em producao (#701)",
+    "files": [
+     "scripts/integrity/baseline/schema-counts.json"
+    ]
+   },
+   {
+    "sha": "a09a221",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "chore: gate executavel do isolamento por empresa_id (etapa 001) (#697)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "scripts/integrity/16_isolamento_empresa.sql",
+     "scripts/integrity/README.md"
+    ]
+   },
    {
     "sha": "4befa41",
     "date": "2026-12-02",
@@ -272181,47 +272245,12 @@
      "docs/qa/05-PROGRESSO.md",
      "supabase/migrations/20261201150000_clientes_insert_exige_empresa.sql"
     ]
-   },
-   {
-    "sha": "27e9dfb",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "fix: notificação de alerta passa a deixar rastro — hoje nenhuma deixava (DDL em produção) (#658)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/functions/notify-performance-alert/index.test.ts",
-     "supabase/functions/notify-performance-alert/index.ts",
-     "supabase/migrations/20261201144000_performance_alerts_trilha_de_entrega.sql"
-    ]
-   },
-   {
-    "sha": "b91297f",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "fix: alerta administrativo volta a ter destinatário (0 → 2) — filtro de perfil era a coluna errada (#657)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/functions/digest-silenciamentos-erro/index.ts",
-     "supabase/functions/enviar-digest-conformidade/index.ts",
-     "supabase/functions/monitorar-erros-frontend/index.ts"
-    ]
-   },
-   {
-    "sha": "4f05aae",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "fix: asaas-proxy reserva a chave de idempotência antes de mandar o PIX ao provedor (#656)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/functions/asaas-proxy/index.test.ts",
-     "supabase/functions/asaas-proxy/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    9
+    7
    ],
    [
     "eslint.config.js",
@@ -272230,6 +272259,10 @@
    [
     "bun.lock",
     3
+   ],
+   [
+    "src/pages/tributario/OnboardingTributario.tsx",
+    2
    ],
    [
     "src/hooks/useVirtualListScrollRestoration.ts",
@@ -272293,10 +272326,6 @@
    ],
    [
     "src/components/navigation/BackButton.tsx",
-    2
-   ],
-   [
-    "src/components/navigation/__tests__/BackButton.test.tsx",
     2
    ]
   ]

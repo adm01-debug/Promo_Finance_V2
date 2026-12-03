@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4befa4106eb39fa7832bb82b721e65bd8c865ea3",
+  "commit": "a463736000a9cde425c8ed7694c871f0c13a97e9",
   "branch": "main",
-  "data_commit": "2026-12-02T15:31:27-03:00",
+  "data_commit": "2026-12-03T13:56:08-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "a463736",
+    "data": "2026-12-03",
+    "assunto": "fix: rascunho do onboarding tributário é por usuário, não por navegador (#681)"
+   },
+   {
+    "sha": "5f2a97c",
+    "data": "2026-12-03",
+    "assunto": "chore: regera baseline de contagens com a funcao criada em producao (#701)"
+   },
+   {
+    "sha": "a09a221",
+    "data": "2026-12-03",
+    "assunto": "chore: gate executavel do isolamento por empresa_id (etapa 001) (#697)"
+   },
    {
     "sha": "4befa41",
     "data": "2026-12-02",
@@ -116,24 +131,9 @@
     "sha": "0cd529d",
     "data": "2026-12-02",
     "assunto": "feat: lote P1 de front-end com a cobertura recuperada (resgate da #653) (#670)"
-   },
-   {
-    "sha": "b1f0b6e",
-    "data": "2026-12-02",
-    "assunto": "fix: clientes sem empresa deixam de ser possíveis e as owner_* saem (etapa 005) (#667)"
-   },
-   {
-    "sha": "1d8784f",
-    "data": "2026-12-02",
-    "assunto": "chore: bun.lock volta a apontar para o registry público do npm (etapa 028) (#668)"
-   },
-   {
-    "sha": "fdd094d",
-    "data": "2026-12-02",
-    "assunto": "fix: ws 8.23.1 e advisory do minimatch documentado — desbloqueia o CI (#669)"
    }
   ],
-  "arquivos_mudados_7d": 1341,
+  "arquivos_mudados_7d": 1280,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/contabilidade",
-    "mudancas": 189
+    "mudancas": 182
    },
    {
     "pasta": "src/components/ui",
@@ -153,11 +153,11 @@
    },
    {
     "pasta": "src/pages/tributario",
-    "mudancas": 149
+    "mudancas": 151
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 132
+    "mudancas": 129
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/components/reforma-tributaria",
-    "mudancas": 123
+    "mudancas": 122
    },
    {
     "pasta": "src/lib/__tests__",
@@ -173,36 +173,36 @@
    },
    {
     "pasta": "src/components/tributario",
-    "mudancas": 82
+    "mudancas": 81
    },
    {
     "pasta": "src/components/contas-receber",
-    "mudancas": 77
+    "mudancas": 76
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 71
+    "mudancas": 70
    },
    {
     "pasta": "src/components/nfe",
-    "mudancas": 59
-   },
-   {
-    "pasta": "src/components/conciliacao",
-    "mudancas": 52
+    "mudancas": 57
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 50
+    "mudancas": 49
+   },
+   {
+    "pasta": "src/components/conciliacao",
+    "mudancas": 48
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
-    "arquivo": "bun.lock",
-    "mudancas": 18
+    "arquivo": "scripts/integrity/baseline/schema-counts.json",
+    "mudancas": 19
    },
    {
-    "arquivo": "scripts/integrity/baseline/schema-counts.json",
+    "arquivo": "bun.lock",
     "mudancas": 18
    },
    {
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 12
+    "mudancas": 13
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4463,
+  "arquivos_total": 4464,
   "arquivos_codigo": 2830,
-  "linhas_codigo": 499855,
+  "linhas_codigo": 499930,
   "rotas": 131,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -330,7 +330,7 @@
   "cron_jobs": 30,
   "testes": 726,
   "workflows": 20,
-  "scripts": 118,
+  "scripts": 119,
   "docs_md": 236
  },
  "por_pasta": {
@@ -716,7 +716,7 @@
   },
   "src/pages": {
    "arquivos": 285,
-   "linhas": 48499
+   "linhas": 48574
   },
   "src/routes": {
    "arquivos": 19,
