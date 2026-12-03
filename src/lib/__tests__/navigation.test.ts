@@ -13,7 +13,7 @@ import {
 describe('getRouteMeta', () => {
   it('resolve rotas exatas', () => {
     expect(getRouteMeta('/contas-pagar')?.label).toBe('Contas a Pagar');
-    expect(getRouteMeta('/tributario/sped')?.label).toBe('SPED');
+    expect(getRouteMeta('/tributario/sped')?.label).toBe('Exportação SPED');
   });
 
   it('resolve rotas com parâmetro', () => {
@@ -28,7 +28,7 @@ describe('getRouteMeta', () => {
 
 describe('getRouteLabel', () => {
   it('usa o label do metadado', () => {
-    expect(getRouteLabel('/clientes')).toBe('Clientes');
+    expect(getRouteLabel('/clientes')).toBe('Gestão de Clientes');
   });
 
   it('deriva label legível de rota desconhecida', () => {

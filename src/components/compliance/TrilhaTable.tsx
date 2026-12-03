@@ -87,7 +87,10 @@ export function TrilhaTable({ tipo, colunas, acoes, filename }: Props) {
     usuario: filtros.usuario || undefined,
   };
 
-  const { data, isLoading } = useTrilhaAuditoria(tipo, { ...filtrosNorm, pagina });
+  const { data, isLoading, isPlaceholderData } = useTrilhaAuditoria(tipo, {
+    ...filtrosNorm,
+    pagina,
+  });
 
   const { data: usuarios } = useQuery({
     queryKey: ['trilha-usuarios', tipo],
@@ -200,8 +203,12 @@ export function TrilhaTable({ tipo, colunas, acoes, filename }: Props) {
       <Card>
         <CardContent className="p-0">
           <div className="flex items-center justify-between p-3 border-b">
-            <span className="text-sm text-muted-foreground">
-              {isLoading ? 'Carregando...' : `${total.toLocaleString('pt-BR')} eventos`}
+            <span className="text-sm text-muted-foreground" role="status" aria-live="polite">
+              {isLoading
+                ? 'Carregando...'
+                : isPlaceholderData
+                  ? 'Atualizando…'
+                  : `${total.toLocaleString('pt-BR')} eventos`}
             </span>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
@@ -250,7 +257,12 @@ export function TrilhaTable({ tipo, colunas, acoes, filename }: Props) {
                       </TableCell>
                     ))}
                     <TableCell>
-                      <Button size="icon" variant="ghost" onClick={() => setDetalhe(row)}>
+                      <Button
+                        aria-label="Ver detalhes"
+                        size="icon"
+                        variant="ghost"
+                        onClick={() => setDetalhe(row)}
+                      >
                         <Eye className="h-4 w-4" />
                       </Button>
                     </TableCell>

@@ -86,11 +86,12 @@ export const useIncrementTemplateUso = () => {
       const { error } = await rpc('increment_pix_template_uso', { p_template_id: templateId });
       // Fallback if RPC doesn't exist - direct update
       if (error) {
-        const { data: current } = await supabase
+        const { data: current, error: erroCurrent } = await supabase
           .from('pix_templates')
           .select('uso_count')
           .eq('id', templateId)
           .maybeSingle();
+        if (erroCurrent) throw erroCurrent;
         const currentCount = (current?.uso_count as number) ?? 0;
         const { error: updateError } = await supabase
           .from('pix_templates')

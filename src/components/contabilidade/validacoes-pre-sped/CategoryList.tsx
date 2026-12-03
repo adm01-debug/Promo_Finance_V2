@@ -33,7 +33,7 @@ export function CategoryList({ agrupados, expandedCats, onToggle, busca }: Props
                   'border rounded-[2.5rem] overflow-hidden transition-all duration-500 shadow-2xl',
                   isOpen
                     ? 'bg-card/[0.03] border-primary/30 ring-1 ring-primary/20'
-                    : 'bg-card/[0.01] border-white/5 hover:border-primary/20'
+                    : 'bg-card/[0.01] border-line hover:border-primary/20'
                 )}
               >
                 <button

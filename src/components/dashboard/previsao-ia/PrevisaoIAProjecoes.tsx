@@ -58,14 +58,14 @@ export function PrevisaoIAProjecoes({ projecao, recomendacoes, parseValor }: Pro
               return (
                 <Card
                   key={periodo}
-                  className="border-white/5 bg-black/20 backdrop-blur-xl overflow-hidden group hover:scale-[1.02] transition-transform relative"
+                  className="border-line bg-black/20 backdrop-blur-xl overflow-hidden group hover:scale-[1.02] transition-transform relative"
                 >
                   {isCritical && (
                     <div className="absolute top-0 right-0 p-2">
                       <span className="flex h-2 w-2 rounded-full bg-destructive animate-ping" />
                     </div>
                   )}
-                  <CardHeader className="bg-card/5 py-3 border-b border-white/5">
+                  <CardHeader className="bg-card/5 py-3 border-b border-line">
                     <CardTitle className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/80">
                       {periodo === 'proximos_7_dias'
                         ? 'Short Term (7d)'
@@ -91,7 +91,7 @@ export function PrevisaoIAProjecoes({ projecao, recomendacoes, parseValor }: Pro
                         {dados.saidas_previstas}
                       </span>
                     </div>
-                    <div className="pt-4 border-t border-white/5 space-y-3">
+                    <div className="pt-4 border-t border-line space-y-3">
                       <div className="flex items-center justify-between">
                         <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">
                           Balance
@@ -125,8 +125,8 @@ export function PrevisaoIAProjecoes({ projecao, recomendacoes, parseValor }: Pro
       </motion.div>
 
       <motion.div variants={itemVariants}>
-        <Card className="border-white/5 bg-black/20 backdrop-blur-xl overflow-hidden shadow-2xl">
-          <CardHeader className="pb-4 border-b border-white/5">
+        <Card className="border-line bg-black/20 backdrop-blur-xl overflow-hidden shadow-2xl">
+          <CardHeader className="pb-4 border-b border-line">
             <CardTitle className="flex items-center gap-2 text-sm font-black uppercase tracking-[0.2em] text-muted-foreground/60">
               <Lightbulb className="h-4 w-4 text-primary" />
               Strategic Neural Directives
@@ -140,7 +140,7 @@ export function PrevisaoIAProjecoes({ projecao, recomendacoes, parseValor }: Pro
                   initial={{ opacity: 0, x: -10 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: i * 0.05 }}
-                  className="group flex items-start gap-4 p-4 rounded-2xl bg-card/5 border border-white/5 hover:bg-card/10 hover:border-white/10 transition-all cursor-default"
+                  className="group flex items-start gap-4 p-4 rounded-2xl bg-card/5 border border-line hover:bg-card/10 hover:border-line-2 transition-all cursor-default"
                 >
                   <div className="mt-1 h-6 w-6 rounded-lg bg-success/20 flex items-center justify-center shrink-0">
                     <CheckCircle2 className="h-4 w-4 text-success" />

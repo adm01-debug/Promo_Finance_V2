@@ -7,8 +7,9 @@
  * aprovacao.
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
+import userEvent from '@testing-library/user-event';
 import type { ReactNode } from 'react';
-import { render } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 const { mockUseConfig, mockFrom } = vi.hoisted(() => ({
@@ -90,5 +91,65 @@ describe('RegistrarPagamentoDialog — empresa da alcada', () => {
     );
 
     expect(mockUseConfig).toHaveBeenCalledWith('empresa-B');
+  });
+
+  describe('alcada nao lida bloqueia o pagamento', () => {
+    const abrir = () => {
+      const Wrapper = wrapper();
+      return render(
+        <Wrapper>
+          <RegistrarPagamentoDialog
+            conta={conta}
+            open
+            onOpenChange={() => {}}
+            empresaId="empresa-A"
+          />
+        </Wrapper>
+      );
+    };
+
+    it('carregando: nao oferece Confirmar nem Solicitar, e avisa que esta verificando', () => {
+      mockUseConfig.mockReturnValue({ data: undefined, isPending: true, isError: false });
+      abrir();
+
+      const btn = screen.getByRole('button', { name: /Verificando alçada/ });
+      expect(btn).toBeDisabled();
+      expect(screen.queryByRole('button', { name: 'Confirmar Pagamento' })).not.toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: /Solicitar Aprovação/ })).not.toBeInTheDocument();
+    });
+
+    it('erro: oferece nova tentativa e refaz a consulta da alcada', async () => {
+      const refetch = vi.fn();
+      mockUseConfig.mockReturnValue({
+        data: undefined,
+        isPending: false,
+        isError: true,
+        refetch,
+      });
+      abrir();
+
+      const btn = screen.getByRole('button', { name: 'Tentar novamente' });
+      expect(screen.queryByRole('button', { name: 'Confirmar Pagamento' })).not.toBeInTheDocument();
+      await userEvent.click(btn);
+      expect(refetch).toHaveBeenCalledTimes(1);
+    });
+
+    it('alcada lida e titulo acima da faixa: pede aprovacao', async () => {
+      mockUseConfig.mockReturnValue({
+        data: { ativo: true, valor_minimo_aprovacao: 5000 },
+        isPending: false,
+        isError: false,
+      });
+      abrir();
+
+      expect(await screen.findByRole('button', { name: /Solicitar Aprovação/ })).toBeEnabled();
+    });
+
+    it('alcada lida e sem workflow ativo: Confirmar liberado', async () => {
+      mockUseConfig.mockReturnValue({ data: null, isPending: false, isError: false });
+      abrir();
+
+      expect(await screen.findByRole('button', { name: 'Confirmar Pagamento' })).toBeEnabled();
+    });
   });
 });

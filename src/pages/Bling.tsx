@@ -27,6 +27,7 @@ import { BlingFinanceiroPanel } from '@/components/bling/BlingFinanceiroPanel';
 import { BlingNFeTab } from '@/components/bling/BlingNFeTab';
 import { BlingLogisticaPanel } from '@/components/bling/BlingLogisticaPanel';
 import { BlingWebhooksPanel } from '@/components/bling/BlingWebhooksPanel';
+import { openExternal } from '@/lib/open-external';
 
 export default function Bling() {
   const [searchParams] = useSearchParams();
@@ -69,11 +70,19 @@ export default function Bling() {
             </Badge>
           )}
           {!isConnected && (
-            <Button onClick={() => window.open(getAuthUrl(), '_self')} className="gap-2">
+            <Button
+              onClick={() => openExternal(getAuthUrl(), { mesmaAba: true })}
+              className="gap-2"
+            >
               <Link2 className="h-4 w-4" /> Conectar ao Bling
             </Button>
           )}
-          <Button variant="outline" size="icon" onClick={() => refetchStatus()}>
+          <Button
+            aria-label="Atualizar status"
+            variant="outline"
+            size="icon"
+            onClick={() => refetchStatus()}
+          >
             <RefreshCw className="h-4 w-4" />
           </Button>
         </div>
@@ -101,7 +110,11 @@ export default function Bling() {
             <p className="text-muted-foreground mb-6 max-w-md mx-auto">
               Clique em "Conectar ao Bling" para autorizar o acesso via OAuth 2.0.
             </p>
-            <Button onClick={() => window.open(getAuthUrl(), '_self')} size="lg" className="gap-2">
+            <Button
+              onClick={() => openExternal(getAuthUrl(), { mesmaAba: true })}
+              size="lg"
+              className="gap-2"
+            >
               <Link2 className="h-5 w-5" /> Iniciar Conexão OAuth
             </Button>
           </CardContent>

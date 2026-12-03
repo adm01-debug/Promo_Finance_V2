@@ -30,7 +30,7 @@ export function ConformidadeFiscalCard({ empresaId }: Props) {
   const { data, verificar } = useConformidadeFiscal(empresaId);
 
   return (
-    <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-xl ring-1 ring-white/10 rounded-[2.5rem] overflow-hidden h-full">
+    <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-xl ring-1 ring-line-2 rounded-[2.5rem] overflow-hidden h-full">
       <CardHeader className="flex flex-row items-center justify-between pb-3">
         <CardTitle className="text-base flex items-center gap-2">
           <Shield className="h-4 w-4 text-primary" />

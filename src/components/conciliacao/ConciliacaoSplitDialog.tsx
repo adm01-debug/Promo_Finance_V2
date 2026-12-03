@@ -223,7 +223,12 @@ export function ConciliacaoSplitDialog({
                       onChange={(e) => updateValor(i, parseFloat(e.target.value) || 0)}
                       className="w-32 text-right"
                     />
-                    <Button size="icon" variant="ghost" onClick={() => removeSplit(i)}>
+                    <Button
+                      aria-label="Remover divisão"
+                      size="icon"
+                      variant="ghost"
+                      onClick={() => removeSplit(i)}
+                    >
                       <Trash2 className="h-4 w-4 text-destructive" />
                     </Button>
                   </div>

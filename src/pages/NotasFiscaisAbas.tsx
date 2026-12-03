@@ -228,7 +228,7 @@ export function NotasFiscaisAbas({
                         <div className="flex gap-2 shrink-0">
                           <Dialog>
                             <DialogTrigger asChild>
-                              <Button variant="ghost" size="icon">
+                              <Button aria-label="Ver detalhes" variant="ghost" size="icon">
                                 <Eye className="h-4 w-4" />
                               </Button>
                             </DialogTrigger>
@@ -245,6 +245,7 @@ export function NotasFiscaisAbas({
                             </DialogContent>
                           </Dialog>
                           <Button
+                            aria-label="Copiar chave de acesso"
                             variant="ghost"
                             size="icon"
                             onClick={() => {

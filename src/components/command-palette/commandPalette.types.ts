@@ -1,11 +1,13 @@
-import type { LucideIcon } from 'lucide-react';
+import type { ElementType } from 'react';
 
 export interface PaletteCommandItem {
   id: string;
   title: string;
   subtitle?: string;
-  icon: LucideIcon;
+  icon: ElementType;
   action: () => void;
+  /** Destino do comando de navegação (filtro por papel e deduplicação). */
+  href?: string;
   keywords?: string[];
   shortcut?: string[];
   badge?: string;

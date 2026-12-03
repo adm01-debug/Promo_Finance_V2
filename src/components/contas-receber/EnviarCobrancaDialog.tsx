@@ -12,6 +12,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { formatCurrency, formatDate } from '@/lib/formatters';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
+import { openExternal } from '@/lib/open-external';
 
 interface ContaReceber {
   id: string;
@@ -63,12 +64,12 @@ export function EnviarCobrancaDialog({ conta, open, onOpenChange }: EnviarCobran
 
     if (canal === 'whatsapp') {
       const encoded = encodeURIComponent(textoFinal);
-      window.open(`https://wa.me/?text=${encoded}`, '_blank');
+      openExternal(`https://wa.me/?text=${encoded}`);
       toast.success('Redirecionando para o WhatsApp...');
     } else if (canal === 'email') {
       const subject = encodeURIComponent(`Cobrança - ${conta.descricao}`);
       const body = encodeURIComponent(textoFinal);
-      window.open(`mailto:?subject=${subject}&body=${body}`, '_blank');
+      openExternal(`mailto:?subject=${subject}&body=${body}`);
       toast.success('Abrindo cliente de e-mail...');
     } else {
       toast.info('SMS: funcionalidade em desenvolvimento');

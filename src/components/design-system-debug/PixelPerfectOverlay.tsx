@@ -109,6 +109,7 @@ export const PixelPerfectOverlay = ({ referenceImageUrl }: PixelPerfectOverlayPr
             </Label>
             <div className="flex justify-between gap-1">
               <Button
+                aria-label="Visualização desktop"
                 variant={viewport === 'desktop' ? 'default' : 'outline'}
                 size="icon"
                 className="flex-1 h-8"
@@ -117,6 +118,7 @@ export const PixelPerfectOverlay = ({ referenceImageUrl }: PixelPerfectOverlayPr
                 <Monitor className="w-3 h-3" />
               </Button>
               <Button
+                aria-label="Visualização tablet"
                 variant={viewport === 'tablet' ? 'default' : 'outline'}
                 size="icon"
                 className="flex-1 h-8"
@@ -125,6 +127,7 @@ export const PixelPerfectOverlay = ({ referenceImageUrl }: PixelPerfectOverlayPr
                 <Tablet className="w-3 h-3" />
               </Button>
               <Button
+                aria-label="Visualização celular"
                 variant={viewport === 'mobile' ? 'default' : 'outline'}
                 size="icon"
                 className="flex-1 h-8"

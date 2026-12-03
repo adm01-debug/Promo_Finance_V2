@@ -230,11 +230,14 @@ self.addEventListener('notificationclick', (event) => {
   event.waitUntil(
     clients.matchAll({ type: 'window', includeUncontrolled: true })
       .then((windowClients) => {
-        // Check if there's already a window open
+        // Aba já aberta: foca e pede a navegação ao app (NavigationTracker),
+        // que passa pela guarda de não salvos. client.navigate() recarregaria
+        // o documento e descartaria formulário em edição e escopo em memória.
         for (const client of windowClients) {
           if (client.url.includes(self.location.origin) && 'focus' in client) {
-            client.navigate(urlToOpen);
-            return client.focus();
+            return client.focus().catch(() => client).then((focused) => {
+              (focused || client).postMessage({ type: 'nav', url: urlToOpen });
+            });
           }
         }
         // If no window is open, open a new one

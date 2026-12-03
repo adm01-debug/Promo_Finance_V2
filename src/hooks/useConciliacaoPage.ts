@@ -1,6 +1,5 @@
 import { useState, useCallback, useMemo, useEffect } from 'react';
 import { useDebounce } from '@/hooks/useOptimizedQueries';
-import { useContasBancarias, useContasPagar, useContasReceber } from '@/hooks/useFinancialData';
 import { useGlobalFinancialFilter } from '@/hooks/useGlobalFinancialFilter';
 import { useConciliacao } from '@/hooks/useConciliacao';
 import { supabase } from '@/integrations/supabase/client';
@@ -20,13 +19,15 @@ import {
 import type { TransacaoExtrato } from './conciliacaoPage.types';
 import {
   useContaBancariaSelecionada,
+  useDadosConciliacaoDaEmpresa,
   useFiltrosConciliacaoPersistidos,
   useTransacoesBancariasSelecionadas,
 } from './useConciliacaoPageState';
 import { useConciliacaoIgnorarActions } from './useConciliacaoIgnorarActions';
 
 export function useConciliacaoPage() {
-  const { currentBankAccountId } = useGlobalFinancialFilter();
+  // N-022: filtros da URL/localStorage escopados pela empresa do filtro global.
+  const { currentBankAccountId, currentEmpresaId: empresaDoFiltro } = useGlobalFinancialFilter();
   const [mainTab, setMainTab] = useState('conciliacao');
   const [statusTab, setStatusTab] = useState('pendentes');
   const [selectedBanco, setSelectedBanco] = useContaBancariaSelecionada(currentBankAccountId);
@@ -46,17 +47,15 @@ export function useConciliacaoPage() {
   const { transacoes, setTransacoes, ...query } = useTransacoesBancariasSelecionadas(selectedBanco);
   const [extratoImportado, setExtratoImportado] = useState<ExtratoOFX | null>(null);
   const [transacoesImportadas, setTransacoesImportadas] = useState<TransacaoOFX[]>([]);
-  const [filters, setFilters] = useFiltrosConciliacaoPersistidos();
+  const [filters, setFilters] = useFiltrosConciliacaoPersistidos(empresaDoFiltro);
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [showReportDialog, setShowReportDialog] = useState(false);
   const [importReport, setImportReport] = useState<ImportReport | null>(null);
   const [isProcessingImport, setIsProcessingImport] = useState(false);
 
-  const { data: contasBancarias } = useContasBancarias();
-  const { data: contasPagarAgregado } = useContasPagar();
-  const contasPagar = contasPagarAgregado?.rows ?? [];
-  const { data: contasReceberAgregado } = useContasReceber();
-  const contasReceber = contasReceberAgregado?.rows ?? [];
+  // Só a empresa ativa (E-052) — ver useDadosConciliacaoDaEmpresa.
+  const { currentEmpresaId, contasBancarias, contasPagar, contasReceber } =
+    useDadosConciliacaoDaEmpresa();
   const { confirmarConciliacao, salvarExtratoBanco, desfazerConciliacao } = useConciliacao();
 
   const lancamentosSistema = useMemo(
@@ -175,7 +174,7 @@ export function useConciliacaoPage() {
       const estatisticas = calcularEstatisticasMatch(extrato.transacoes, matches);
 
       // Buscar configurações da conta
-      const config = await buscarConfigConciliacao(selectedBanco);
+      const config = await buscarConfigConciliacao(selectedBanco, currentEmpresaId);
 
       const { autoConciliadas, valorAutoConciliado, matchesAlta, idsPersistidos } =
         await aplicarConciliacoesAutomaticas({
@@ -227,9 +226,12 @@ export function useConciliacaoPage() {
       });
       setShowReportDialog(true);
       setIsProcessingImport(false);
+      // O diálogo de importação só marca como enviado o que entrou (N-131).
+      return { saved: savedCount, duplicates: duplicateCount };
     },
     [
       selectedBanco,
+      currentEmpresaId,
       lancamentosSistema,
       salvarExtratoBanco,
       confirmarConciliacao,

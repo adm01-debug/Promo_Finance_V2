@@ -62,16 +62,16 @@ export function FiltersBar({
           placeholder="Buscar por histórico ou conta..."
           value={busca}
           onChange={(e) => setBusca(e.target.value)}
-          className="h-14 pl-12 bg-card/5 border-white/5 rounded-2xl font-bold text-lg transition-all focus:ring-primary/20 placeholder:text-muted-foreground/40"
+          className="h-14 pl-12 bg-card/5 border-line rounded-2xl font-bold text-lg transition-all focus:ring-primary/20 placeholder:text-muted-foreground/40"
         />
       </div>
 
       <div className="flex items-center gap-3">
         <Select value={preset} onValueChange={(v) => handlePreset(v as DatePreset)}>
-          <SelectTrigger className="h-12 w-[180px] rounded-2xl border-white/5 bg-card/5 font-bold">
+          <SelectTrigger className="h-12 w-[180px] rounded-2xl border-line bg-card/5 font-bold">
             <SelectValue />
           </SelectTrigger>
-          <SelectContent className="rounded-2xl border-white/10 bg-background/95 backdrop-blur-xl">
+          <SelectContent className="rounded-2xl border-line-2 bg-background/95 backdrop-blur-xl">
             <SelectItem value="ano">Ano de {ano}</SelectItem>
             <SelectItem value="all">Todo o período</SelectItem>
             <SelectItem value="today">Hoje</SelectItem>
@@ -88,7 +88,7 @@ export function FiltersBar({
               variant="outline"
               size="sm"
               className={cn(
-                'h-12 rounded-2xl border-white/5 bg-card/5 gap-2 px-5 font-bold',
+                'h-12 rounded-2xl border-line bg-card/5 gap-2 px-5 font-bold',
                 !dataInicio && 'text-muted-foreground'
               )}
             >
@@ -123,7 +123,7 @@ export function FiltersBar({
               variant="outline"
               size="sm"
               className={cn(
-                'h-12 rounded-2xl border-white/5 bg-card/5 gap-2 px-5 font-bold',
+                'h-12 rounded-2xl border-line bg-card/5 gap-2 px-5 font-bold',
                 !dataFim && 'text-muted-foreground'
               )}
             >
@@ -154,10 +154,10 @@ export function FiltersBar({
       </div>
 
       <Select value={contaId} onValueChange={setContaId}>
-        <SelectTrigger className="h-12 w-[220px] rounded-2xl border-white/5 bg-card/5 font-bold">
+        <SelectTrigger className="h-12 w-[220px] rounded-2xl border-line bg-card/5 font-bold">
           <SelectValue placeholder="Todas as contas" />
         </SelectTrigger>
-        <SelectContent className="rounded-2xl border-white/10 bg-background/95 backdrop-blur-xl">
+        <SelectContent className="rounded-2xl border-line-2 bg-background/95 backdrop-blur-xl">
           <SelectItem value="todas">Todas as contas</SelectItem>
           {plano
             .filter((c) => c.tipo === 'analitica')
@@ -179,7 +179,7 @@ export function FiltersBar({
         ]}
       />
 
-      <div className="text-[10px] font-black uppercase tracking-[0.2em] opacity-40 bg-card/5 px-5 py-4 rounded-2xl border border-white/5 ml-auto">
+      <div className="text-[10px] font-black uppercase tracking-[0.2em] opacity-40 bg-card/5 px-5 py-4 rounded-2xl border border-line ml-auto">
         {countLabel}
       </div>
     </div>

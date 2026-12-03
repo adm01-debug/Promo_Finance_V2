@@ -166,6 +166,7 @@ export function SSOWizardDialogDominiosEmailPermitidos({
                 </SelectContent>
               </Select>
               <Button
+                aria-label="Remover mapeamento"
                 size="icon"
                 variant="ghost"
                 onClick={() => setRoleMappings((arr) => arr.filter((_, j) => j !== i))}

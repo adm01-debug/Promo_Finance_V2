@@ -292,6 +292,7 @@ export function CronJobsPanel() {
                         >
                           <AlertDialogTrigger asChild>
                             <Button
+                              aria-label="Excluir job"
                               variant="ghost"
                               size="icon"
                               onClick={() => setDeletingId(job.jobid)}

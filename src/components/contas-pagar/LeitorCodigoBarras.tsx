@@ -206,7 +206,13 @@ export function LeitorCodigoBarras({
 
           <TabsContent value="camera" className="space-y-4">
             <div className="relative aspect-video bg-black rounded-lg overflow-hidden">
-              <video ref={videoRef} autoPlay playsInline className="w-full h-full object-cover" />
+              <video
+                ref={videoRef}
+                autoPlay
+                playsInline
+                muted
+                className="w-full h-full object-cover"
+              />
               {!cameraStream && (
                 <div className="absolute inset-0 flex items-center justify-center">
                   <Loader2 className="h-8 w-8 animate-spin text-white" />
@@ -309,6 +315,7 @@ export function LeitorCodigoBarras({
                         </p>
                       </div>
                       <Button
+                        aria-label="Copiar linha digitável"
                         variant="ghost"
                         size="icon"
                         onClick={() => copyToClipboard(dadosBoleto.linhaDigitavel)}
