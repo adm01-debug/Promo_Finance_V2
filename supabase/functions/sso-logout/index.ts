@@ -80,12 +80,22 @@ async function processar(req: Request, deps: DepsSsoLogout): Promise<Response> {
 
     const postLogoutRedirect = `${returnOrigin}/auth?slo=ok`;
 
+    // E-010: host do IdP cadastrado (slo_url ou discovery_url). O front só segue
+    // logout_url https desse host; aqui a mesma regra já descarta o resto.
+    const idpHost = hostDe(provider.slo_url) ?? hostDe(provider.discovery_url);
+
     let logoutUrl: string | null = null;
-    if (endSessionEndpoint) {
-      const url = new URL(endSessionEndpoint);
-      url.searchParams.set('post_logout_redirect_uri', postLogoutRedirect);
-      if (provider.client_id) url.searchParams.set('client_id', provider.client_id);
-      logoutUrl = url.toString();
+    if (endSessionEndpoint && idpHost) {
+      try {
+        const url = new URL(endSessionEndpoint);
+        if (url.protocol === 'https:' && url.host === idpHost) {
+          url.searchParams.set('post_logout_redirect_uri', postLogoutRedirect);
+          if (provider.client_id) url.searchParams.set('client_id', provider.client_id);
+          logoutUrl = url.toString();
+        }
+      } catch {
+        /* end_session_endpoint inválido: só logout local */
+      }
     }
 
     // Audit
@@ -106,7 +116,7 @@ async function processar(req: Request, deps: DepsSsoLogout): Promise<Response> {
       details: `SSO Single Logout via ${provider.nome}${logoutUrl ? '' : ' (sem end_session_endpoint — apenas local)'}`,
     });
 
-    return res({ logout_url: logoutUrl, provider_nome: provider.nome });
+    return res({ logout_url: logoutUrl, idp_host: idpHost, provider_nome: provider.nome });
   } catch (e) {
     return res({ error: e instanceof Error ? e.message : 'unexpected' }, 500);
   }
@@ -128,6 +138,14 @@ function json(body: unknown, status = 200, headers: Record<string, string> = cor
     status,
     headers: { ...headers, 'Content-Type': 'application/json' },
   });
+}
+function hostDe(valor: string | null | undefined): string | null {
+  if (!valor) return null;
+  try {
+    return new URL(valor).host;
+  } catch {
+    return null;
+  }
 }
 async function safeJson(req: Request) {
   try {

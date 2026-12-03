@@ -87,7 +87,7 @@ export function PredicaoTab({ previsoes, taxaGeralRamo }: Props) {
                         </div>
                       </div>
                     </div>
-                    <ArrowRight className="h-5 w-5 text-muted-foreground opacity-0 group-hover:opacity-100 transition-all transform group-hover:translate-x-1" />
+                    <ArrowRight className="h-5 w-5 text-muted-foreground opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-all transform group-hover:translate-x-1" />
                   </motion.div>
                 ))
               ) : (

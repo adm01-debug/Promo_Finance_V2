@@ -231,7 +231,7 @@ export function ConciliacaoPendentes({
         {!transacoesQuery.isLoading &&
           !transacoesQuery.isError &&
           sortedTransacoes.length === 0 && (
-            <div className="flex flex-col items-center justify-center py-20 text-muted-foreground bg-background/40 rounded-3xl border border-dashed border-white/10">
+            <div className="flex flex-col items-center justify-center py-20 text-muted-foreground bg-background/40 rounded-3xl border border-dashed border-line-2">
               <Search className="h-12 w-12 mb-4 opacity-20" />
               <p className="text-lg font-medium">Nenhuma transação encontrada</p>
               <p className="text-sm">Ajuste os filtros ou importe um novo extrato</p>

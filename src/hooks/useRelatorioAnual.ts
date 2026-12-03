@@ -30,7 +30,7 @@ export function useRelatorioAnual(empresaId?: string, ano?: number) {
         toast.error('Dados do relatório ainda não disponíveis');
         return;
       }
-      const doc = gerarRelatorioAnualPDF(data);
+      const doc = await gerarRelatorioAnualPDF(data);
       const filename = `relatorio-anual-tributario-${ano}-${data.empresa.razao_social.replace(/\s+/g, '_')}.pdf`;
       doc.save(filename);
       toast.success('Relatório anual gerado com sucesso! 🎉');

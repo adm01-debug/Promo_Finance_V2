@@ -77,13 +77,14 @@ export function FiscalHealthBadge({ className }: { className?: string }) {
     queryKey: ['ibscbs-cobertura-badge', currentEmpresaId],
     queryFn: async () => {
       if (!currentEmpresaId) return null;
-      const { data: ult } = await supabase
+      const { data: ult, error: erroUlt } = await supabase
         .from('verificacoes_conformidade')
         .select('itens')
         .eq('empresa_id', currentEmpresaId)
         .order('created_at', { ascending: false })
         .limit(1)
         .maybeSingle();
+      if (erroUlt) throw erroUlt;
       if (!ult?.itens) return null;
       const checks = ult.itens as Array<{ id: string; status: string; detalhes?: string }>;
       const check = checks.find((c) => c.id === 'nfe_ibscbs_cobertura');

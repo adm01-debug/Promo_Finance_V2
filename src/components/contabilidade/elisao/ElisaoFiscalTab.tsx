@@ -36,6 +36,7 @@ import type {
   AuditoriaLogElisao,
 } from './ElisaoFiscalTab.types';
 import { ElisaoStatCards } from './ElisaoStatCards';
+import { formatDate } from '@/lib/formatters';
 
 export function ElisaoFiscalTab({ empresaId }: ElisaoTabProps) {
   const [activeTab, setActiveTab] = useState('simulador');
@@ -181,7 +182,7 @@ export function ElisaoFiscalTab({ empresaId }: ElisaoTabProps) {
                                   NF #{log.nota_fiscal_id.slice(0, 8)}
                                 </span>
                                 <span className="text-[10px] text-muted-foreground">
-                                  {new Date(log.created_at).toLocaleDateString()}
+                                  {formatDate(log.created_at)}
                                 </span>
                               </div>
                             </TableCell>
@@ -293,7 +294,7 @@ export function ElisaoFiscalTab({ empresaId }: ElisaoTabProps) {
                       </Badge>
                       <div className="flex items-center gap-1 text-[10px] text-muted-foreground">
                         <Clock className="h-3 w-3" />
-                        {new Date(task.prazo).toLocaleDateString()}
+                        {formatDate(task.prazo)}
                       </div>
                     </div>
                     <CardTitle className="text-sm mt-2">{task.titulo}</CardTitle>

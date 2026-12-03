@@ -7,6 +7,7 @@ import { exigirEmpresa } from '@/lib/escopoEmpresa';
 import { toast } from 'sonner';
 import { format, endOfMonth } from 'date-fns';
 import { mustSucceed } from '@/lib/supabase-write';
+import { parseDateOnly } from '@/lib/formatters';
 
 export type TipoRetencao = 'irrf' | 'csrf' | 'pis_cofins_csll' | 'inss' | 'iss' | 'cbs' | 'ibs';
 export type StatusRetencao = 'pendente' | 'recolhido' | 'compensado' | 'cancelado';
@@ -305,7 +306,7 @@ export function useRetencoesFonte(empresaId?: string, competencia?: string) {
   const retencoesCriticas = retencoes.filter((r) => {
     if (r.status !== 'pendente') return false;
     const diasParaVencer = Math.ceil(
-      (new Date(r.data_vencimento).getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24)
+      (parseDateOnly(r.data_vencimento).getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24)
     );
     return diasParaVencer <= 5;
   });

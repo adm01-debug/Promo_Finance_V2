@@ -10,8 +10,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { toast } from 'sonner';
-import jsPDF from 'jspdf';
-import autoTable from 'jspdf-autotable';
+import { carregarJsPDF } from '@/lib/jspdf-lazy';
 import { formatCurrency } from '@/lib/formatters';
 import { applyPdfLayout, getAutoTableMargins, getContentStartY, PDF_BRAND } from '@/lib/pdf-layout';
 
@@ -150,9 +149,10 @@ export function ExportDemonstrativoPDF(props: ExportDemonstrativoPDFProps) {
     }
   };
 
-  const exportPDF = () => {
+  const exportPDF = async () => {
     setExporting(true);
     try {
+      const { jsPDF, autoTable } = await carregarJsPDF();
       const doc = new jsPDF();
       const margins = getAutoTableMargins();
       let cursorY = getContentStartY();

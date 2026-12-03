@@ -195,6 +195,7 @@ export function useGenerateSSOMetadata() {
 
 export function useTestSSOLogin() {
   return useMutation({
+    meta: { silenciarErroGlobal: true }, // a tela trata o erro (E-054)
     mutationFn: async (payload: Record<string, unknown>) => {
       const { data, error } = await supabase.functions.invoke('sso-test-login', { body: payload });
       if (error) throw error;

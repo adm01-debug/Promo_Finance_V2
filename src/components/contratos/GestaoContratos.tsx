@@ -246,7 +246,12 @@ export function GestaoContratos() {
                 </div>
                 <div className="flex gap-1">
                   {c.status === 'ativo' && (
-                    <Button size="icon" variant="ghost" onClick={() => deleteContrato.mutate(c.id)}>
+                    <Button
+                      aria-label="Excluir contrato"
+                      size="icon"
+                      variant="ghost"
+                      onClick={() => deleteContrato.mutate(c.id)}
+                    >
                       <Trash2 className="h-4 w-4 text-destructive" />
                     </Button>
                   )}

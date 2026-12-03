@@ -12,7 +12,7 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { supabase } from '@/integrations/supabase/client';
-import { formatCurrency, formatDate } from '@/lib/formatters';
+import { formatCurrency, formatDate, parseDateOnly } from '@/lib/formatters';
 import { padraoIlikeContem } from '@/lib/postgrest-filtros';
 import type { TransacaoBancaria } from './BaixaAutomaticaDialog.types';
 
@@ -115,7 +115,9 @@ export function VincularManualmenteDialog({
           const diferenca = Math.abs(a.valor - valorTransacao) - Math.abs(b.valor - valorTransacao);
           if (Math.abs(diferenca) > 0.005) return diferenca;
         }
-        return new Date(a.data_vencimento).getTime() - new Date(b.data_vencimento).getTime();
+        return (
+          parseDateOnly(a.data_vencimento).getTime() - parseDateOnly(b.data_vencimento).getTime()
+        );
       });
   }, [contas, busca, buscaAtiva, idsJaVinculados, transacao]);
 

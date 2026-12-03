@@ -57,7 +57,7 @@ export function RelatoriosAgendadosCard({ empresaId }: Props) {
   };
 
   return (
-    <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-xl ring-1 ring-white/10 rounded-[2.5rem] overflow-hidden">
+    <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-xl ring-1 ring-line-2 rounded-[2.5rem] overflow-hidden">
       <CardHeader className="flex flex-row items-center justify-between pb-3">
         <CardTitle className="flex items-center gap-2 text-base">
           <CalendarClock className="h-4 w-4 text-primary" />
@@ -169,6 +169,7 @@ export function RelatoriosAgendadosCard({ empresaId }: Props) {
               <div className="flex items-center gap-2">
                 <Switch checked={a.ativo} onCheckedChange={(v) => toggle({ id: a.id, ativo: v })} />
                 <Button
+                  aria-label="Excluir agendamento"
                   size="icon"
                   variant="ghost"
                   className="h-7 w-7 text-destructive"

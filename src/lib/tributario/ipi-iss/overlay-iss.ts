@@ -16,6 +16,7 @@
  */
 
 import { ISS_ALIQUOTA_MAXIMA, ISS_ALIQUOTA_MINIMA } from './tabelas.helpers';
+import { todayISOLocal } from '@/lib/formatters';
 
 /** Registro cru vindo do catálogo `aliquotas_iss_municipal`. */
 export interface RegistroIssMunicipalBanco {
@@ -74,7 +75,7 @@ export interface ResultadoOverlayIss {
 const ISO_DATA = /^\d{4}-\d{2}-\d{2}$/;
 
 function hojeIso(): string {
-  return new Date().toISOString().slice(0, 10);
+  return todayISOLocal();
 }
 
 /** Normaliza nome de município para busca (sem acentos, caixa baixa, sem UF). */

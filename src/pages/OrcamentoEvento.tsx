@@ -9,6 +9,8 @@ import {
   ArrowUpDown,
 } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
+import { useEmpresaScope } from '@/contexts/useEmpresaScope';
+import { exigirEmpresa } from '@/lib/escopoEmpresa';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import {
   Select,
@@ -25,21 +27,41 @@ import {
 } from '@/components/orcamento/OrcamentoCardsView';
 import { OrcamentoChartsView } from '@/components/orcamento/OrcamentoChartsView';
 import { valorRecebidoEfetivo } from '@/lib/financeiro/valor-recebido-efetivo';
+import { QueryErrorState } from '@/components/ui/query-boundary';
 
 export default function OrcamentoEvento() {
   const [filtroStatus, setFiltroStatus] = useState<string>('todos');
   const [ordenacao, setOrdenacao] = useState<string>('nome');
 
-  const { data: centrosComGastos, isLoading } = useQuery({
-    queryKey: ['orcamento-vs-realizado'],
+  const { currentEmpresaId } = useEmpresaScope();
+
+  // Escopo de empresa (E-052): antes lia centros e contas de todas as empresas
+  // e descartava `.error` (falha virava orçamento zerado). Agora filtra pela
+  // empresa ativa, não consulta sem empresa e propaga erro.
+  const consulta = useQuery({
+    queryKey: ['orcamento-vs-realizado', currentEmpresaId],
+    enabled: !!currentEmpresaId,
     queryFn: async () => {
+      const empresaId = exigirEmpresa(currentEmpresaId);
       const [centrosRes, pagarRes, receberRes] = await Promise.all([
-        supabase.from('centros_custo').select('*').eq('ativo', true).order('nome'),
-        supabase.from('contas_pagar').select('centro_custo_id, valor, valor_pago, status'),
+        supabase
+          .from('centros_custo')
+          .select('*')
+          .eq('empresa_id', empresaId)
+          .eq('ativo', true)
+          .order('nome'),
+        supabase
+          .from('contas_pagar')
+          .select('centro_custo_id, valor, valor_pago, status')
+          .eq('empresa_id', empresaId),
         supabase
           .from('contas_receber')
-          .select('centro_custo_id, valor, valor_recebido, status, metadata'),
+          .select('centro_custo_id, valor, valor_recebido, status, metadata')
+          .eq('empresa_id', empresaId),
       ]);
+      // E-118: o cliente não lança; sem isto a falha virava "nenhum centro".
+      const falha = centrosRes.error ?? pagarRes.error ?? receberRes.error;
+      if (falha) throw falha;
 
       const centros = centrosRes.data || [];
       const pagar = pagarRes.data || [];
@@ -77,6 +99,7 @@ export default function OrcamentoEvento() {
       });
     },
   });
+  const { data: centrosComGastos, isLoading } = consulta;
 
   const kpis = useMemo(() => {
     if (!centrosComGastos) return null;
@@ -126,6 +149,13 @@ export default function OrcamentoEvento() {
       disponivel: Math.max(0, c.orcamento_previsto - c.gasto_real_pagar),
     }));
   }, [centrosFiltrados]);
+
+  // E-118: erro não vira "orçamento sem gastos".
+  if (consulta.isError) {
+    return (
+      <QueryErrorState queries={consulta} title="Não foi possível carregar o orçamento do evento" />
+    );
+  }
 
   if (isLoading) {
     return (

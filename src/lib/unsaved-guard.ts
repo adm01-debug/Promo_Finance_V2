@@ -62,6 +62,38 @@ export function navigateWithUnsavedGuard(proceed: () => void, texto?: UnsavedGua
 }
 
 /**
+ * Roda `fn` quando o topo do histórico voltar a ser uma entrada real — sem
+ * sentinela da guarda nem marcador de modal. Para quem fecha um dialog e
+ * navega em seguida: navegar com a sentinela/marcador ainda no topo os
+ * deixa órfãos abaixo da rota nova, e o Voltar no destino pousa neles em
+ * vez de voltar à origem (N-124). `limiteMs` evita travar a navegação se
+ * nenhum pop vier.
+ */
+export function quandoHistoricoAssentar(fn: () => void, limiteMs = 1000): void {
+  const artificial = () => {
+    const s = window.history.state as Record<string, unknown> | null;
+    return Boolean(s?.[UNSAVED_GUARD_SENTINEL] || s?.[MODAL_HISTORY_MARKER]);
+  };
+  let feito = false;
+  const rodar = () => {
+    if (feito) return;
+    feito = true;
+    window.removeEventListener('popstate', onPop);
+    window.clearTimeout(limite);
+    fn();
+  };
+  const conferir = () => {
+    if (!artificial()) rodar();
+  };
+  // Confere depois dos outros listeners do mesmo popstate (guarda e
+  // marcadores), que podem emitir mais um back().
+  const onPop = () => window.setTimeout(conferir, 0);
+  window.addEventListener('popstate', onPop);
+  const limite = window.setTimeout(rodar, limiteMs);
+  window.setTimeout(conferir, 0);
+}
+
+/**
  * Texto da guarda para troca de empresa: a tela continua montada, então o
  * risco não é só perder o que foi digitado — é gravar na empresa errada.
  */
@@ -214,4 +246,32 @@ export function isTopOpenDialog(el: HTMLElement): boolean {
   if (topDialogChecker) return topDialogChecker(el);
   const dialogs = document.querySelectorAll(OPEN_DIALOG_SELECTOR);
   return dialogs[dialogs.length - 1] === el;
+}
+
+/**
+ * Recuo de passo dos wizards em dialog (N-125). O dialog registra, para o
+ * próprio elemento, um handler que recua um passo e devolve true — ou
+ * false quando já está no primeiro passo. No Voltar do browser/swipe, o
+ * ModalHistoryManager (dialog limpo) e a guarda de não-salvos (dialog
+ * sujo, sentinela acima do marcador) consultam o handler do dialog do
+ * topo antes de fechá-lo ou pedir confirmação de saída; se ele recuou,
+ * a entrada artificial é reempilhada e o dialog continua aberto.
+ */
+type StepBackHandler = () => boolean;
+
+const stepBackHandlers = new WeakMap<HTMLElement, StepBackHandler>();
+
+export function registerStepBackHandler(el: HTMLElement, handler: StepBackHandler): () => void {
+  stepBackHandlers.set(el, handler);
+  return () => {
+    if (stepBackHandlers.get(el) === handler) stepBackHandlers.delete(el);
+  };
+}
+
+/** Recua um passo no wizard do dialog do topo; true se recuou. */
+export function tryStepBack(): boolean {
+  const dialogs = Array.from(document.querySelectorAll<HTMLElement>(OPEN_DIALOG_SELECTOR));
+  const top = dialogs.find((el) => isTopOpenDialog(el));
+  if (!top) return false;
+  return stepBackHandlers.get(top)?.() ?? false;
 }

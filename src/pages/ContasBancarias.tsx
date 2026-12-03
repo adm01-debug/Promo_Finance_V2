@@ -124,7 +124,7 @@ export default function ContasBancarias() {
       <div className="space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h1 className="text-3xl font-bold tracking-tight">Contas Bancárias</h1>
+            <h1 className="text-3xl font-bold tracking-tight">Gestão de Contas Bancárias</h1>
             <p className="text-muted-foreground">
               Gerencie suas contas e acompanhe saldos em tempo real
             </p>
@@ -150,7 +150,7 @@ export default function ContasBancarias() {
             variant="outline"
             size="sm"
             onClick={() => setImportarOpen(true)}
-            className="gap-2 h-10 rounded-xl border-white/10 hover:bg-card/5 transition-all"
+            className="gap-2 h-10 rounded-xl border-line-2 hover:bg-card/5 transition-all"
           >
             <Upload className="h-4 w-4 text-primary" />
             Importar Extrato
@@ -159,7 +159,7 @@ export default function ContasBancarias() {
             variant="outline"
             size="sm"
             onClick={() => setRegrasOpen(true)}
-            className="gap-2 h-10 rounded-xl border-white/10 hover:bg-card/5 transition-all"
+            className="gap-2 h-10 rounded-xl border-line-2 hover:bg-card/5 transition-all"
           >
             <Settings className="h-4 w-4 text-warning" />
             Regras Conciliação
@@ -169,7 +169,7 @@ export default function ContasBancarias() {
             variant="outline"
             size="sm"
             onClick={() => setTransferenciaOpen(true)}
-            className="gap-2 h-10 rounded-xl border-white/10 hover:bg-card/5 transition-all"
+            className="gap-2 h-10 rounded-xl border-line-2 hover:bg-card/5 transition-all"
           >
             <ArrowLeftRight className="h-4 w-4 text-streak" />
             Transferência
@@ -178,7 +178,7 @@ export default function ContasBancarias() {
             variant="outline"
             size="sm"
             onClick={() => setShowSaldos(!showSaldos)}
-            className="gap-2 h-10 rounded-xl border-white/10 hover:bg-card/5 transition-all"
+            className="gap-2 h-10 rounded-xl border-line-2 hover:bg-card/5 transition-all"
           >
             {showSaldos ? (
               <EyeOff className="h-4 w-4 text-muted-foreground" />

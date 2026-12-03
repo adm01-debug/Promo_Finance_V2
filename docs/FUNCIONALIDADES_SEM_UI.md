@@ -2,6 +2,12 @@
 
 > Auditoria minuciosa do codebase: o que existe em código (hooks, edges, componentes) mas **não está exposto adequadamente** ao usuário final via interface visual.
 
+> ⚠️ **Esta análise é de 2026-04-21 e já envelheceu em parte.** Reconferido em
+> 2026-12-02: o item "hook órfão crítico `useBudget`" **não vale mais** (ver
+> correção na própria seção 1). Os demais gaps (11 painéis do módulo tributário
+> em sub-tabs e 4 Edge Functions cron-only) **não foram reverificados** nesta
+> sessão — trate-os como hipótese a confirmar no código, não como fato.
+
 **Data da análise:** 2026-04-21
 **Escopo:** 130+ hooks, 54 páginas, 51 edge functions, 100+ componentes-painel
 **Baseline:** P1 → P15 (1.012/1.012 testes passando)
@@ -12,7 +18,7 @@
 
 | Categoria                                      |    Total | Com UI exposta |                     Sem UI completa |  Cobertura |
 | ---------------------------------------------- | -------: | -------------: | ----------------------------------: | ---------: |
-| 🔴 Hooks de domínio                            |      ~95 |            ~94 |                 **1** (`useBudget`) |  **98.9%** |
+| 🟢 Hooks de domínio                            |      ~95 |            ~95 |  **0** (`useBudget` integrado em dez/2026) |   **100%** |
 | 🟡 Componentes-painel ocultos em sub-tabs      |     ~110 |            ~99 |          **11** (módulo tributário) |  **90.0%** |
 | 🟢 Edge Functions sem painel para usuário      |       51 |             47 | **4** (cron-only restritas a admin) |  **92.2%** |
 | 🔵 Hooks utilitários (intencionalmente sem UI) |       24 |            N/A |                                 N/A |   **100%** |
@@ -22,13 +28,28 @@
 
 ---
 
-## 🔴 1. Hook órfão CRÍTICO — `useBudget`
+## ✅ 1. `useBudget` — RESOLVIDO (era "hook órfão crítico")
 
-| Atributo             | Valor                                                |
+> **Corrigido em 2026-12-02.** Quando esta auditoria foi escrita, o hook não
+> tinha nenhum consumidor. Hoje está integrado ponta a ponta — conferido no
+> código da `main`:
+>
+> - hook consumido em `src/pages/Orcamentos.tsx:32` e em
+>   `src/components/dashboard/AlertasOrcamento.tsx:4` (`useBudgetsWithSpent`);
+> - tipo reexportado em `src/pages/orcamentos.types.ts:2`;
+> - **rota registrada**: `src/routes/geralRoutes.tsx:151` (`path="/orcamentos"`,
+>   renderizando `<Orcamentos />` na linha 154);
+> - **entrada na navegação**: `src/components/layout/sidebar/sidebarNavGroupsData.ts`.
+>
+> Pela definição de pronto do repositório (`docs/agentes/definicao-de-pronto.md`),
+> isso é funcionalidade integrada: hook chamado, rota registrada, entrada na UI.
+> A tabela abaixo fica como registro do estado de abril.
+
+| Atributo             | Valor (abril/2026)                                   |
 | -------------------- | ---------------------------------------------------- |
 | **Arquivo**          | `src/hooks/useBudget.ts`                             |
 | **Linhas de código** | 298                                                  |
-| **Status**           | ✅ 100% implementado · ❌ **0 componentes consomem** |
+| **Status**           | ✅ 100% implementado · ❌ 0 componentes consumiam     |
 | **Persistência**     | `localStorage` via `useLocalStorage('budgets', ...)` |
 
 ### Capacidades já prontas no hook

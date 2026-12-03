@@ -1,8 +1,6 @@
 import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
 import {
-  ArrowLeft,
   ArrowLeftRight,
   CloudOff,
   Database,
@@ -15,6 +13,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { BackButton } from '@/components/navigation/BackButton';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { useAuth } from '@/hooks/useAuth';
 import { computeDivergence } from './filtros-salvos/helpers';
@@ -86,11 +85,7 @@ export default function FiltrosSalvos() {
         {/* Header */}
         <div className="flex items-center justify-between flex-wrap gap-3">
           <div className="flex items-center gap-3">
-            <Button variant="ghost" size="icon" asChild>
-              <Link to="/configuracoes" aria-label="Voltar para Configurações">
-                <ArrowLeft className="h-4 w-4" />
-              </Link>
-            </Button>
+            <BackButton placement="page" />
             <div>
               <h1 className="text-2xl font-bold tracking-tight font-display">Filtros salvos</h1>
               <p className="text-sm text-muted-foreground">
