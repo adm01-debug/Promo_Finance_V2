@@ -19,6 +19,7 @@ import {
 import { applyCnpjMask } from '@/lib/masks';
 import { useCnpjaLookup, type CnpjaData } from '@/hooks/useCnpjaLookup';
 import { useAllEmpresas, useCriarEmpresa } from '@/hooks/useEmpresas';
+import { useAuth } from '@/hooks/useAuth';
 import { toast } from 'sonner';
 import { StepConvidarContador } from '@/components/tributario/onboarding/StepConvidarContador';
 import { useResolucaoCnae } from '@/hooks/useCnaes';
@@ -33,7 +34,17 @@ import {
 } from './OnboardingTributario.parts';
 import { passoComApoio, regimeLabel } from './OnboardingTributario.helpers';
 
-const DRAFT_KEY = 'tributario:onboarding:draft';
+/**
+ * N-137: o rascunho era uma chave única por navegador, sem usuário. Em máquina
+ * compartilhada, quem abrisse a tela retomava o onboarding de outra pessoa —
+ * CNPJ consultado e empresa selecionada incluídos. Agora é uma chave por
+ * usuário.
+ */
+const draftKey = (userId: string) => `tributario:onboarding:draft:${userId}`;
+
+/** Chave antiga, sem usuário. Migrada uma vez e removida (o plano pede migrar,
+ *  não descartar: havia rascunho em andamento nos navegadores). */
+const DRAFT_KEY_LEGADO = 'tributario:onboarding:draft';
 
 interface Draft {
   step: Step;
@@ -43,10 +54,17 @@ interface Draft {
   cnpjData?: CnpjaData | null;
 }
 
-function loadDraft(): Draft | null {
+function loadDraft(userId: string): Draft | null {
   try {
-    const raw = localStorage.getItem(DRAFT_KEY);
-    return raw ? (JSON.parse(raw) as Draft) : null;
+    const raw = localStorage.getItem(draftKey(userId));
+    if (raw) return JSON.parse(raw) as Draft;
+    // Rascunho da chave antiga: adota para este usuário e apaga a chave sem
+    // dono, para não ser oferecido ao próximo que abrir a tela.
+    const legado = localStorage.getItem(DRAFT_KEY_LEGADO);
+    if (!legado) return null;
+    localStorage.setItem(draftKey(userId), legado);
+    localStorage.removeItem(DRAFT_KEY_LEGADO);
+    return JSON.parse(legado) as Draft;
   } catch {
     return null;
   }
@@ -54,7 +72,12 @@ function loadDraft(): Draft | null {
 
 export default function OnboardingTributario() {
   const navigate = useNavigate();
-  const draft = loadDraft();
+  // `ProtectedRoute` só monta esta tela com sessão resolvida (retorna loader
+  // enquanto `isRoleLoading` e redireciona sem `user`), então o id já está
+  // disponível na primeira renderização — é o que o rascunho inicial precisa.
+  const { user } = useAuth();
+  const chaveRascunho = draftKey(user?.id ?? 'anonimo');
+  const [draft] = useState(() => loadDraft(user?.id ?? 'anonimo'));
   const [step, setStep] = useState<Step>(draft?.step ?? 1);
   const [cnpjInput, setCnpjInput] = useState(draft?.cnpjInput ?? '');
   const [cnpjData, setCnpjData] = useState<CnpjaData | null>(draft?.cnpjData ?? null);
@@ -82,7 +105,7 @@ export default function OnboardingTributario() {
   useEffect(() => {
     try {
       localStorage.setItem(
-        DRAFT_KEY,
+        chaveRascunho,
         JSON.stringify({
           step: passo,
           cnpjInput,
@@ -94,7 +117,7 @@ export default function OnboardingTributario() {
     } catch {
       /* ignore */
     }
-  }, [passo, cnpjInput, empresaSelecionadaId, cnpjData]);
+  }, [chaveRascunho, passo, cnpjInput, empresaSelecionadaId, cnpjData]);
 
   const handleBuscar = async () => {
     const result = await lookup.mutateAsync(cnpjInput);
@@ -163,7 +186,7 @@ export default function OnboardingTributario() {
       colors: ['#33d493', '#7c5cff', '#9d86ff', '#f7b84e'],
     });
     try {
-      localStorage.removeItem(DRAFT_KEY);
+      localStorage.removeItem(chaveRascunho);
     } catch {
       /* ignore */
     }
