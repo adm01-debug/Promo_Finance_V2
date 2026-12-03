@@ -110,7 +110,7 @@ export function ConformidadeTendenciaWidget({
   );
 
   return (
-    <Card className={cn('backdrop-blur-xl bg-background/40 border-white/10 shadow-xl', className)}>
+    <Card className={cn('backdrop-blur-xl bg-background/40 border-line-2 shadow-xl', className)}>
       <CardHeader className="pb-2">
         <div className="flex items-start justify-between gap-3">
           <div className="space-y-1">

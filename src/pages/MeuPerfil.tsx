@@ -13,6 +13,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { WebAuthnManager } from '@/components/auth/WebAuthnManager';
 import { SsoProfileSyncBanner } from '@/components/profile/SsoProfileSyncBanner';
+import { logger } from '@/lib/logger';
 
 export default function MeuPerfil() {
   const { user, role } = useAuth();
@@ -24,7 +25,12 @@ export default function MeuPerfil() {
 
   const loadProfile = useCallback(async () => {
     if (!user) return;
-    const { data } = await supabase.from('profiles').select('full_name').eq('id', user.id).single();
+    const { data, error: erroLeitura } = await supabase
+      .from('profiles')
+      .select('full_name')
+      .eq('id', user.id)
+      .single();
+    if (erroLeitura) logger.warn('[MeuPerfil.tsx] leitura falhou', erroLeitura);
     if (data) setFullName(data.full_name || '');
   }, [user]);
 

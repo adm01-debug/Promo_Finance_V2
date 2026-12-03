@@ -3,6 +3,7 @@ import { supabase } from '@/integrations/supabase/client';
 import type { Json } from '@/integrations/supabase/types';
 import { useAuth } from '@/hooks/useAuth';
 import { toast } from 'sonner';
+import { valorPostgrest } from '@/lib/postgrest-filtros';
 
 export interface FilterPreset {
   id: string;
@@ -31,7 +32,7 @@ export function useFilterPresets(entityType: string, empresaId?: string) {
         .order('created_at', { ascending: false });
 
       if (empresaId && empresaId !== 'todas' && empresaId !== 'all' && empresaId !== 'default') {
-        query = query.or(`empresa_id.eq.${empresaId},empresa_id.is.null`);
+        query = query.or(`empresa_id.eq.${valorPostgrest(empresaId)},empresa_id.is.null`);
       }
 
       const { data, error } = await query;

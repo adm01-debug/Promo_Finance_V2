@@ -5,18 +5,19 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: 'bg-acc text-t0 hover:bg-acc-2 hover:shadow-xl hover:shadow-acc/30',
-        destructive: 'bg-bad text-t0 hover:bg-bad/90 hover:shadow-lg hover:shadow-bad/20',
+        default:
+          'bg-acc-strong text-on-acc hover:bg-acc-strong/90 hover:shadow-xl hover:shadow-acc/30',
+        destructive: 'bg-bad text-on-status hover:bg-bad/90 hover:shadow-lg hover:shadow-bad/20',
         outline:
           'border border-line bg-bg-3/50 backdrop-blur-sm hover:bg-acc-soft hover:text-0 hover:border-acc/30 hover:shadow-lg',
         secondary: 'bg-bg-3/50 backdrop-blur-sm text-t0 hover:bg-bg-2 hover:shadow-md',
         ghost: 'hover:bg-acc-soft hover:text-acc active:bg-acc/20',
         link: 'text-acc underline-offset-4 hover:underline',
-        success: 'bg-ok text-t0 hover:bg-ok/90 hover:shadow-lg hover:shadow-ok/20',
-        warning: 'bg-warn text-t0 hover:bg-warn/90 hover:shadow-lg hover:shadow-warn/20',
+        success: 'bg-ok text-on-status hover:bg-ok/90 hover:shadow-lg hover:shadow-ok/20',
+        warning: 'bg-warn text-on-status hover:bg-warn/90 hover:shadow-lg hover:shadow-warn/20',
         premium:
-          'bg-acc text-t0 hover:bg-acc-2 hover:shadow-2xl hover:shadow-acc/40 hover:-translate-y-0.5 border border-acc/20',
-        glow: 'bg-acc text-t0 shadow-[0_0_20px_rgba(124,92,255,0.4)] hover:shadow-[0_0_30px_rgba(124,92,255,0.6)] hover:-translate-y-0.5',
+          'bg-acc-strong text-on-acc hover:bg-acc-strong/90 hover:shadow-2xl hover:shadow-acc/40 hover:-translate-y-0.5 border border-acc/20',
+        glow: 'bg-acc-strong text-on-acc shadow-[0_0_20px_rgba(124,92,255,0.4)] hover:shadow-[0_0_30px_rgba(124,92,255,0.6)] hover:-translate-y-0.5',
       },
       size: {
         default: 'h-10 px-4 py-2',

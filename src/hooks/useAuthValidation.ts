@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useRef, useCallback } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { logger } from '@/lib/logger';
 
@@ -17,51 +17,10 @@ export function useAuthValidation() {
   const [ipBlocked, setIpBlocked] = useState(false);
   const [geoBlocked, setGeoBlocked] = useState(false);
 
-  // Fetch user IP and country on mount
-  useEffect(() => {
-    const fetchIpAndGeo = async () => {
-      try {
-        // Try primary geo API
-        const controller = new AbortController();
-        const timeout = setTimeout(() => controller.abort(), 3000);
-
-        // Use HTTPS API since ip-api free tier only supports HTTP
-        // which is blocked by mixed content policies on HTTPS sites
-        const response = await fetch('https://ipapi.co/json/', {
-          signal: controller.signal,
-        });
-        clearTimeout(timeout);
-
-        if (response.ok) {
-          const data = await response.json();
-          // ipapi.co returns 'ip' and 'country_code' fields
-          setGeoData({ ip: data.ip, country: data.country_code });
-          return;
-        }
-      } catch {
-        // Silently fail and try fallback
-      }
-
-      // Fallback to IP-only service
-      try {
-        const controller = new AbortController();
-        const timeout = setTimeout(() => controller.abort(), 3000);
-
-        const fallback = await fetch('https://api.ipify.org?format=json', {
-          signal: controller.signal,
-        });
-        clearTimeout(timeout);
-
-        if (fallback.ok) {
-          const fallbackData = await fallback.json();
-          setGeoData((prev) => ({ ...prev, ip: fallbackData.ip }));
-        }
-      } catch {
-        // Silently fail - IP/geo validation will be skipped
-      }
-    };
-    fetchIpAndGeo();
-  }, []);
+  // E-012: IP/país vêm só da edge `validate-ip-geo` (headers do proxy), nunca
+  // de serviço de terceiros chamado pelo navegador (ipapi.co / api.ipify.org).
+  // Ref para quem roda no mesmo fluxo de login logo após validateIp().
+  const ipServidor = useRef<string | null>(null);
 
   const validateIp = useCallback(async (): Promise<ValidationResult> => {
     // Validação IP/Geo agora é feita 100% no servidor pela edge function
@@ -73,6 +32,13 @@ export function useAuthValidation() {
         body: {},
       });
       if (error) throw error;
+      if (data) {
+        ipServidor.current = typeof data.ip === 'string' ? data.ip : null;
+        setGeoData({
+          ip: ipServidor.current,
+          country: typeof data.country === 'string' ? data.country : null,
+        });
+      }
       if (data && data.allowed === false) {
         if (data.reason === 'blocked_ip' || data.reason === 'ip_not_allowlisted') {
           setIpBlocked(true);
@@ -106,15 +72,17 @@ export function useAuthValidation() {
   }, []);
 
   const checkBlockedIp = useCallback(async (): Promise<boolean> => {
-    if (!geoData.ip) return false;
+    const ip = ipServidor.current;
+    if (!ip) return false;
 
     try {
-      const { data: blockedIp } = await supabase
+      const { data: blockedIp, error: erroBlockedIp } = await supabase
         .from('blocked_ips')
         .select('id')
-        .eq('ip_address', geoData.ip)
+        .eq('ip_address', ip)
         .is('unblocked_at', null)
         .maybeSingle();
+      if (erroBlockedIp) throw erroBlockedIp;
 
       if (blockedIp) {
         setIpBlocked(true);
@@ -125,7 +93,7 @@ export function useAuthValidation() {
       logger.error('Erro ao verificar IP bloqueado:', error);
       return false;
     }
-  }, [geoData.ip]);
+  }, []);
 
   const logLoginAttempt = useCallback(
     async (email: string, success: boolean, blockedReason?: string) => {
@@ -133,7 +101,7 @@ export function useAuthValidation() {
         // eslint-disable-next-line local/no-floating-supabase-write -- débito de integridade de escrita, herdado do inventário da Etapa 15
         await supabase.from('login_attempts').insert({
           email: email,
-          ip_address: geoData.ip,
+          ip_address: ipServidor.current,
           user_agent: navigator.userAgent,
           success,
           blocked_reason: blockedReason || null,
@@ -142,7 +110,7 @@ export function useAuthValidation() {
         logger.error('Erro ao registrar tentativa de login:', error);
       }
     },
-    [geoData.ip]
+    []
   );
 
   const resetBlocks = useCallback(() => {

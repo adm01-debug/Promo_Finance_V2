@@ -117,8 +117,22 @@ export function extrairBlocosUseQuery(codigo: string): BlocoQuery[] {
       chavePorReferencia = true;
     }
     if (posChave !== -1) {
-      const inicioArray = texto.indexOf('[', posChave);
-      if (inicioArray !== -1) queryKey = fatiarBalanceado(texto, inicioArray, '[', ']');
+      // Só é literal se o valor começar com `[`: buscar o primeiro `[` depois
+      // de `queryKey:` capturava um array qualquer do queryFn quando a chave
+      // vem da fábrica (`queryKeys.x.y(empresaId)`, E-049).
+      const inicioValor =
+        posChave + (/^queryKey\s*:\s*/.exec(texto.slice(posChave))?.[0].length ?? 0);
+      if (texto[inicioValor] === '[') {
+        queryKey = fatiarBalanceado(texto, inicioValor, '[', ']');
+      } else {
+        // Chamada da fábrica, possivelmente em várias linhas: pega os
+        // argumentos balanceados (`queryKeys.x.paginated({ ..., empresaId })`).
+        const abre = /^[\w$.]+\s*\(/.exec(texto.slice(inicioValor));
+        if (abre) {
+          const args = fatiarBalanceado(texto, inicioValor + abre[0].length - 1, '(', ')');
+          if (args) queryKey = abre[0] + args.slice(1);
+        }
+      }
       if (queryKey === null) {
         // Chave montada por helper: `queryKey: queryKeys.x.y(empresaId)`.
         const fim = texto.indexOf('\n', posChave);

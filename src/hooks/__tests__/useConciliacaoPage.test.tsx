@@ -128,6 +128,23 @@ describe('useConciliacaoPage — seleção, lote, filtros e KPIs', () => {
   });
 });
 
+describe('useConciliacaoPage — escopo de empresa (E-052)', () => {
+  it('contas bancárias e lançamentos candidatos vêm só da empresa ativa', () => {
+    renderHook(() => useConciliacaoPage(), { wrapper });
+    for (const nome of ['useContasBancarias', 'useContasPagar', 'useContasReceber']) {
+      expect(mocks.financialArgs).toContainEqual([nome, 'emp-1', { enabled: true }]);
+    }
+  });
+
+  it('sem empresa ativa, nenhuma dessas listas é buscada', () => {
+    mocks.empresaScope.currentEmpresaId = null;
+    renderHook(() => useConciliacaoPage(), { wrapper });
+    for (const nome of ['useContasBancarias', 'useContasPagar', 'useContasReceber']) {
+      expect(mocks.financialArgs).toContainEqual([nome, undefined, { enabled: false }]);
+    }
+  });
+});
+
 describe('useConciliacaoPage — persistência de filtros', () => {
   it('hidrata estado válido e persiste alterações no localStorage', async () => {
     const stored = {
@@ -146,7 +163,7 @@ describe('useConciliacaoPage — persistência de filtros', () => {
     act(() => result.current.setFilters({ ...stored, valorMin: '42' }));
     await waitFor(() =>
       expect(window.localStorage.setItem).toHaveBeenCalledWith(
-        'conciliacao_filters',
+        'conciliacao_filters:todas',
         expect.stringContaining('"valorMin":"42"')
       )
     );

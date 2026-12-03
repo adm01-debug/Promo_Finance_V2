@@ -37,6 +37,7 @@ import { formatCurrency, formatDate } from '@/lib/formatters';
 import { useBlingNFe, BlingNFe } from '@/hooks/useBlingNFe';
 import { toast } from 'sonner';
 import { situacaoConfig, defaultSituacao } from './BlingNFePanel.helpers';
+import { openExternal } from '@/lib/open-external';
 
 export function BlingNFePanel() {
   const queryClient = useQueryClient();
@@ -122,7 +123,7 @@ export function BlingNFePanel() {
       toast.error(`Link ${label} não disponível para esta nota.`);
       return;
     }
-    window.open(url, '_blank');
+    openExternal(url);
   };
 
   return (

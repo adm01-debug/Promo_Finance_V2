@@ -89,16 +89,16 @@ export function LancamentosTabConteudo({
             placeholder="Buscar por histórico ou nº do lançamento..."
             value={busca}
             onChange={(e) => setBusca(e.target.value)}
-            className="h-14 pl-12 bg-card/5 border-white/5 rounded-2xl font-bold text-lg transition-all focus:ring-primary/20 placeholder:text-muted-foreground/40"
+            className="h-14 pl-12 bg-card/5 border-line rounded-2xl font-bold text-lg transition-all focus:ring-primary/20 placeholder:text-muted-foreground/40"
           />
         </div>
 
         <div className="flex items-center gap-3">
           <Select value={preset} onValueChange={(v) => handlePreset(v as DatePreset)}>
-            <SelectTrigger className="h-12 w-[180px] rounded-2xl border-white/5 bg-card/5 font-bold">
+            <SelectTrigger className="h-12 w-[180px] rounded-2xl border-line bg-card/5 font-bold">
               <SelectValue />
             </SelectTrigger>
-            <SelectContent className="rounded-2xl border-white/10 bg-background/95 backdrop-blur-xl">
+            <SelectContent className="rounded-2xl border-line-2 bg-background/95 backdrop-blur-xl">
               <SelectItem value="all">Todo o período</SelectItem>
               <SelectItem value="today">Hoje</SelectItem>
               <SelectItem value="last7">Últimos 7 dias</SelectItem>
@@ -115,7 +115,7 @@ export function LancamentosTabConteudo({
                 variant="outline"
                 size="sm"
                 className={cn(
-                  'h-12 rounded-2xl border-white/5 bg-card/5 gap-2 px-5 font-bold',
+                  'h-12 rounded-2xl border-line bg-card/5 gap-2 px-5 font-bold',
                   !dataInicio && 'text-muted-foreground'
                 )}
               >
@@ -146,7 +146,7 @@ export function LancamentosTabConteudo({
                 variant="outline"
                 size="sm"
                 className={cn(
-                  'h-12 rounded-2xl border-white/5 bg-card/5 gap-2 px-5 font-bold',
+                  'h-12 rounded-2xl border-line bg-card/5 gap-2 px-5 font-bold',
                   !dataFim && 'text-muted-foreground'
                 )}
               >
@@ -183,7 +183,7 @@ export function LancamentosTabConteudo({
           ]}
         />
 
-        <div className="text-[10px] font-black uppercase tracking-[0.2em] opacity-40 bg-card/5 px-5 py-4 rounded-2xl border border-white/5 ml-auto">
+        <div className="text-[10px] font-black uppercase tracking-[0.2em] opacity-40 bg-card/5 px-5 py-4 rounded-2xl border border-line ml-auto">
           {lancsFiltrados.length} / {lancs.length} registros
         </div>
       </div>
@@ -196,7 +196,7 @@ export function LancamentosTabConteudo({
           </span>
         </div>
       ) : lancsFiltrados.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-20 text-muted-foreground border border-dashed border-white/10 rounded-[2.5rem] bg-card/[0.02]">
+        <div className="flex flex-col items-center justify-center py-20 text-muted-foreground border border-dashed border-line-2 rounded-[2.5rem] bg-card/[0.02]">
           <Search className="h-10 w-10 opacity-20 mb-4" />
           <p className="text-sm font-bold uppercase tracking-widest">
             Nenhum lançamento encontrado
@@ -206,10 +206,10 @@ export function LancamentosTabConteudo({
           </p>
         </div>
       ) : (
-        <div className="rounded-[2rem] border border-white/5 overflow-hidden bg-card/[0.01] shadow-inner">
+        <div className="rounded-[2rem] border border-line overflow-hidden bg-card/[0.01] shadow-inner">
           <Table>
             <TableHeader className="bg-card/5">
-              <TableRow className="border-white/5 hover:bg-transparent">
+              <TableRow className="border-line hover:bg-transparent">
                 <TableHead className="w-24 text-[10px] font-black uppercase tracking-widest p-6">
                   Nº Lanc.
                 </TableHead>
@@ -238,7 +238,7 @@ export function LancamentosTabConteudo({
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: idx * 0.005 }}
-                    className="border-white/5 hover:bg-card/5 transition-colors group/row"
+                    className="border-line hover:bg-card/5 transition-colors group/row"
                   >
                     <TableCell className="p-6">
                       <Badge
@@ -293,14 +293,15 @@ export function LancamentosTabConteudo({
                           <Tooltip>
                             <TooltipTrigger asChild>
                               <Button
+                                aria-label="Ver detalhes das partidas"
                                 variant="ghost"
                                 size="icon"
-                                className="h-8 w-8 rounded-lg opacity-0 group-hover/row:opacity-100 transition-opacity"
+                                className="h-8 w-8 rounded-lg opacity-0 group-hover/row:opacity-100 focus-visible:opacity-100 transition-opacity"
                               >
                                 <Eye className="h-4 w-4 opacity-40 hover:opacity-100" />
                               </Button>
                             </TooltipTrigger>
-                            <TooltipContent className="rounded-xl border-white/10 bg-background/95 backdrop-blur-xl">
+                            <TooltipContent className="rounded-xl border-line-2 bg-background/95 backdrop-blur-xl">
                               <p className="text-[10px] font-black uppercase tracking-widest">
                                 Ver Detalhes das Partidas
                               </p>

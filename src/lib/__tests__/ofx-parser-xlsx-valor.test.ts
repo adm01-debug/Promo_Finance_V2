@@ -27,28 +27,28 @@ function planilha(valores: string[]): ArrayBuffer {
 }
 
 describe('parseExcel — valor monetario BRL', () => {
-  it('nao perde a grandeza de 1.234,56 (antes virava 1.234)', () => {
-    const r = parseExcel(planilha(['1.234,56']), 'extrato.xlsx');
+  it('nao perde a grandeza de 1.234,56 (antes virava 1.234)', async () => {
+    const r = await parseExcel(planilha(['1.234,56']), 'extrato.xlsx');
     expect(r.sucesso).toBe(true);
     expect(r.extrato?.transacoes[0].valor).toBe(1234.56);
   });
 
-  it('preserva a grandeza do negativo e o classifica como debito', () => {
-    const r = parseExcel(planilha(['-1.234,56']), 'extrato.xlsx');
+  it('preserva a grandeza do negativo e o classifica como debito', async () => {
+    const r = await parseExcel(planilha(['-1.234,56']), 'extrato.xlsx');
     expect(r.sucesso).toBe(true);
     expect(r.extrato?.transacoes[0].valor).toBe(-1234.56);
     expect(r.extrato?.transacoes[0].tipo).toBe('debito');
   });
 
-  it('rejeita celula nao numerica em vez de criar transacao NaN', () => {
-    const r = parseExcel(planilha(['abc']), 'extrato.xlsx');
+  it('rejeita celula nao numerica em vez de criar transacao NaN', async () => {
+    const r = await parseExcel(planilha(['abc']), 'extrato.xlsx');
     expect(r.sucesso).toBe(false);
     expect(r.avisos.some((a) => a.includes('ignorada'))).toBe(true);
     expect(r.extrato).toBeUndefined();
   });
 
-  it('nao deixa NaN entrar junto com linha boa', () => {
-    const r = parseExcel(planilha(['1.000,00', 'abc', '2.500,50']), 'extrato.xlsx');
+  it('nao deixa NaN entrar junto com linha boa', async () => {
+    const r = await parseExcel(planilha(['1.000,00', 'abc', '2.500,50']), 'extrato.xlsx');
     expect(r.sucesso).toBe(true);
     const valores = r.extrato?.transacoes.map((t) => t.valor) ?? [];
     expect(valores).toEqual([1000, 2500.5]);
@@ -56,12 +56,12 @@ describe('parseExcel — valor monetario BRL', () => {
     expect(r.avisos.some((a) => a.includes('ignorada'))).toBe(true);
   });
 
-  it('aceita R$ e formato internacional, como o CSV', () => {
-    const r = parseExcel(planilha(['R$ 1.234,56', '1234.56']), 'extrato.xlsx');
+  it('aceita R$ e formato internacional, como o CSV', async () => {
+    const r = await parseExcel(planilha(['R$ 1.234,56', '1234.56']), 'extrato.xlsx');
     expect(r.extrato?.transacoes.map((t) => t.valor)).toEqual([1234.56, 1234.56]);
   });
 
-  it('celula numerica do Excel continua passando direto', () => {
+  it('celula numerica do Excel continua passando direto', async () => {
     const linhas: unknown[][] = [
       ['Data', 'Descricao', 'Valor'],
       ['01/01/2026', 'Teste', 1234.56],
@@ -69,16 +69,16 @@ describe('parseExcel — valor monetario BRL', () => {
     const ws = XLSX.utils.aoa_to_sheet(linhas);
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, 'Extrato');
-    const r = parseExcel(
+    const r = await parseExcel(
       XLSX.write(wb, { type: 'array', bookType: 'xlsx' }) as ArrayBuffer,
       'e.xlsx'
     );
     expect(r.extrato?.transacoes[0].valor).toBe(1234.56);
   });
 
-  it('CSV e XLSX dao o mesmo numero para a mesma entrada', () => {
+  it('CSV e XLSX dao o mesmo numero para a mesma entrada', async () => {
     const csv = parseCSV('Data;Descricao;Valor\n01/01/2026;Teste;1.234,56\n', 'e.csv');
-    const xls = parseExcel(planilha(['1.234,56']), 'e.xlsx');
+    const xls = await parseExcel(planilha(['1.234,56']), 'e.xlsx');
     expect(csv.extrato?.transacoes[0].valor).toBe(xls.extrato?.transacoes[0].valor);
     expect(xls.extrato?.transacoes[0].valor).toBe(1234.56);
   });
@@ -98,7 +98,7 @@ describe('parseExcel — valor monetario BRL', () => {
  * automatica corromperam caso legitimo. O que muda e o silencio.
  */
 describe('CSV com coluna a mais: avisa em vez de perder centavos calado (F01)', () => {
-  it('valor BRL sem aspas: le a parte inteira MAS avisa que pode faltar centavos', () => {
+  it('valor BRL sem aspas: le a parte inteira MAS avisa que pode faltar centavos', async () => {
     const r = parseCSV('data,descricao,valor\n01/01/2026,Teste,1.234,56\n', 'e.csv');
     expect(r.sucesso).toBe(true);
     expect(r.extrato?.transacoes[0].valor).toBe(1234);
@@ -106,32 +106,32 @@ describe('CSV com coluna a mais: avisa em vez de perder centavos calado (F01)', 
     expect(r.avisos.join(' ')).toMatch(/exporte com aspas/i);
   });
 
-  it('com aspas continua certo e sem aviso', () => {
+  it('com aspas continua certo e sem aviso', async () => {
     const r = parseCSV('data,descricao,valor\n01/01/2026,Teste,"1.234,56"\n', 'e.csv');
     expect(r.extrato?.transacoes[0].valor).toBe(1234.56);
     expect(r.avisos.join(' ')).not.toMatch(/pode ter perdido centavos|colunas para/i);
   });
 
-  it('ponto e virgula com valor BRL segue intacto e sem aviso', () => {
+  it('ponto e virgula com valor BRL segue intacto e sem aviso', async () => {
     const r = parseCSV('data;descricao;valor\n01/01/2026;Teste;1.234,56\n', 'e.csv');
     expect(r.extrato?.transacoes[0].valor).toBe(1234.56);
     expect(r.avisos.join(' ')).not.toMatch(/pode ter perdido centavos|colunas para/i);
   });
 
-  it('coluna extra declarada no cabecalho: nada muda, nenhum aviso', () => {
+  it('coluna extra declarada no cabecalho: nada muda, nenhum aviso', async () => {
     const r = parseCSV('data,descricao,valor,parcela\n01/01/2026,Teste,1.234,2\n', 'e.csv');
     expect(r.extrato?.transacoes[0].valor).toBe(1234);
     expect(r.avisos.join(' ')).not.toMatch(/colunas para/i);
   });
 
-  it('virgula final com parcela: valor e parcela preservados, com aviso', () => {
+  it('virgula final com parcela: valor e parcela preservados, com aviso', async () => {
     // Caso do Codex: antes a parcela era somada ao valor (1234,2).
     const r = parseCSV('data,descricao,valor,parcela\n01/01/2026,Teste,1.234,2,\n', 'e.csv');
     expect(r.extrato?.transacoes[0].valor).toBe(1234);
     expect(r.avisos.join(' ')).toMatch(/colunas para/i);
   });
 
-  it('virgula na DESCRICAO nao desloca o valor nem a descricao', () => {
+  it('virgula na DESCRICAO nao desloca o valor nem a descricao', async () => {
     // Caso do Codex: `01/01/2026,1234,2,Pagamento,loja` com cabecalho
     // data,valor,parcela,descricao -- a coluna extra veio da descricao.
     const r = parseCSV('data,valor,parcela,descricao\n01/01/2026,1234,2,Pagamento,loja\n', 'e.csv');
@@ -140,7 +140,7 @@ describe('CSV com coluna a mais: avisa em vez de perder centavos calado (F01)', 
     expect(r.avisos.join(' ')).toMatch(/colunas para/i);
   });
 
-  it('valor internacional valido com coluna extra: valor intacto e aviso presente', () => {
+  it('valor internacional valido com coluna extra: valor intacto e aviso presente', async () => {
     // Caso do Devin: `1234.56` seguido de `12` -- a recomposicao falhava e o
     // encadeamento comia o aviso de contagem.
     const r = parseCSV('data,valor,descricao\n01/01/2026,1234.56,12,Compra\n', 'e.csv');
@@ -148,7 +148,7 @@ describe('CSV com coluna a mais: avisa em vez de perder centavos calado (F01)', 
     expect(r.avisos.join(' ')).toMatch(/colunas para/i);
   });
 
-  it('ultima coluna declarada vazia com valor partido: le inteiro e avisa', () => {
+  it('ultima coluna declarada vazia com valor partido: le inteiro e avisa', async () => {
     const r = parseCSV('data,descricao,valor,tipo\n01/01/2026,Teste,1.234,56,\n', 'e.csv');
     expect(r.extrato?.transacoes[0].valor).toBe(1234);
     expect(r.avisos.join(' ')).toMatch(/pode ter perdido centavos/i);

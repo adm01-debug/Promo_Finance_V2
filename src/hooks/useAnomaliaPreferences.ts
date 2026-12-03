@@ -176,6 +176,7 @@ export function useAnomaliaPreferences() {
   }, [user?.id, qc, queryKey]);
 
   const update = useMutation({
+    meta: { silenciarErroGlobal: true }, // a tela trata o erro (E-054)
     mutationFn: async (patch: Partial<Omit<AnomaliaPreferences, 'id' | 'user_id'>>) => {
       if (!user?.id) throw new Error('not authenticated');
       // Validação client-side espelha o trigger Postgres + regras de UX.

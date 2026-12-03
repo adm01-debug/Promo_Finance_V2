@@ -8,6 +8,8 @@ import {
 import { usePreValidacaoSped } from '@/hooks/usePreValidacaoSped';
 import { useAuditoriaCFC } from '@/hooks/useAuditoriaCFC';
 import { baixarSpedZip } from '@/lib/sped-zip';
+import { DEFAULT_TTL_MS } from '@/lib/import-checkpoint';
+import { useUnsavedChangesGuard } from '@/components/navigation/unsaved-guard-context';
 import { WIZARD_DRAFT_KEY, type Step, type WizardResultado } from './types';
 
 /**
@@ -28,6 +30,8 @@ export function useSpedEcfWizardState(params: {
   const [recibo, setRecibo] = useState('');
   const [hashCopied, setHashCopied] = useState(false);
   const [validacoesOpen, setValidacoesOpen] = useState(false);
+  // Quando o passo 2 veio de um rascunho salvo: data dele (N-126).
+  const [rascunhoTs, setRascunhoTs] = useState<number | null>(null);
   const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const validar = useSpedEcfValidacao();
@@ -35,6 +39,17 @@ export function useSpedEcfWizardState(params: {
   const transmitir = useRegistrarTransmissaoSped();
   const preValidacao = usePreValidacaoSped(empresaId, anoCalendario);
   const auditoriaCFC = useAuditoriaCFC(empresaId);
+
+  // Revisão em andamento (passo 2) ou recibo digitado e ainda não
+  // registrado (passo 3): sair pede confirmação (N-124).
+  useUnsavedChangesGuard(open && (step === 2 || (step === 3 && recibo.trim() !== '')));
+
+  /** Recua um passo; false no primeiro (o Voltar fecha o wizard) — N-125. */
+  const voltarPasso = () => {
+    if (step === 1) return false;
+    setStep(step === 3 ? 2 : 1);
+    return true;
+  };
 
   useEffect(
     () => () => {
@@ -48,13 +63,23 @@ export function useSpedEcfWizardState(params: {
     if (open && empresaId && anoCalendario) {
       let restoredStep: Step = 1;
       let restoredRecibo = '';
+      let restoredTs: number | null = null;
       if (typeof window !== 'undefined') {
         try {
-          const raw = window.localStorage.getItem(WIZARD_DRAFT_KEY(empresaId, anoCalendario));
+          const key = WIZARD_DRAFT_KEY(empresaId, anoCalendario);
+          const raw = window.localStorage.getItem(key);
           if (raw) {
-            const parsed = JSON.parse(raw) as { step?: Step; recibo?: string };
-            if (parsed.step === 1 || parsed.step === 2) restoredStep = parsed.step;
-            if (typeof parsed.recibo === 'string') restoredRecibo = parsed.recibo;
+            const parsed = JSON.parse(raw) as { step?: Step; recibo?: string; ts?: number };
+            const ts = typeof parsed.ts === 'number' ? parsed.ts : 0;
+            // Rascunho sem data ou mais velho que 7 dias não representa mais
+            // o estado da obrigação: descarta (N-126).
+            if (Date.now() - ts > DEFAULT_TTL_MS) {
+              window.localStorage.removeItem(key);
+            } else {
+              if (parsed.step === 1 || parsed.step === 2) restoredStep = parsed.step;
+              if (typeof parsed.recibo === 'string') restoredRecibo = parsed.recibo;
+              if (restoredStep === 2) restoredTs = ts;
+            }
           }
         } catch {
           /* noop */
@@ -63,6 +88,7 @@ export function useSpedEcfWizardState(params: {
       setStep(restoredStep);
       setResultado(null);
       setRecibo(restoredRecibo);
+      setRascunhoTs(restoredTs);
       validar.mutate({ empresaId, anoCalendario });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -132,6 +158,24 @@ export function useSpedEcfWizardState(params: {
       tipo: 'ECF',
     });
     setRecibo('');
+    // Obrigação transmitida: o rascunho deixa de valer (N-126).
+    apagarRascunho();
+  };
+
+  const apagarRascunho = () => {
+    setRascunhoTs(null);
+    try {
+      window.localStorage.removeItem(WIZARD_DRAFT_KEY(empresaId, anoCalendario));
+    } catch {
+      /* noop */
+    }
+  };
+
+  /** Descarta o rascunho restaurado e volta ao passo 1 (N-126). */
+  const comecarDoZero = () => {
+    apagarRascunho();
+    setRecibo('');
+    setStep(1);
   };
 
   return {
@@ -152,6 +196,9 @@ export function useSpedEcfWizardState(params: {
     copyHash,
     baixarZip,
     handleRegistrar,
+    voltarPasso,
+    rascunhoTs,
+    comecarDoZero,
   };
 }
 

@@ -283,10 +283,11 @@ export function MetasFinanceirasPanel(_props: { defaultExpanded?: boolean }) {
                       <div className="flex items-center justify-between">
                         <span className="text-[10px] font-bold text-emerald-600">35% atingido</span>
                         <Button
+                          aria-label="Excluir meta"
                           variant="ghost"
                           size="icon"
                           onClick={() => deleteMeta.mutate(meta.id)}
-                          className="h-6 w-6 text-muted-foreground hover:text-rose-500 hover:bg-rose-50 rounded-md opacity-0 group-hover:opacity-100 transition-all"
+                          className="h-6 w-6 text-muted-foreground hover:text-rose-500 hover:bg-rose-50 rounded-md opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-all"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </Button>

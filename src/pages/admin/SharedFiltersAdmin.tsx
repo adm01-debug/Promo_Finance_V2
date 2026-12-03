@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
-import { ArrowLeft, Download, Loader2, RefreshCw, Search, Upload } from 'lucide-react';
+import { Download, Loader2, RefreshCw, Search, Upload } from 'lucide-react';
+import { BackButton } from '@/components/navigation/BackButton';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -19,7 +19,8 @@ import { SummaryCard } from './shared-filters-admin/SummaryCard';
 import { useSharedFiltersAdmin } from './shared-filters-admin/useSharedFiltersAdmin';
 
 export default function SharedFiltersAdmin() {
-  const { user, isAdmin, currentEmpresaId } = useAuth();
+  // Rota /admin/* é de escopo global: vale o papel global, como no ProtectedRoute.
+  const { user, isAdminGlobal, currentEmpresaId } = useAuth();
   const [search, setSearch] = useState('');
   const [entityFilter, setEntityFilter] = useState<string>('all');
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -81,7 +82,7 @@ export default function SharedFiltersAdmin() {
     [rows, entityTypes.length, empresaIds.length]
   );
 
-  if (!isAdmin) {
+  if (!isAdminGlobal) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
         <Card className="max-w-md">
@@ -105,11 +106,7 @@ export default function SharedFiltersAdmin() {
     >
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div className="flex items-center gap-3">
-          <Button variant="ghost" size="icon" asChild>
-            <Link to="/configuracoes" aria-label="Voltar">
-              <ArrowLeft className="h-4 w-4" />
-            </Link>
-          </Button>
+          <BackButton placement="page" />
           <div>
             <h1 className="text-2xl font-bold tracking-tight font-display">
               Permissões de filtros compartilhados

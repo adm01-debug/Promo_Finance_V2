@@ -1,10 +1,12 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Edit, Truck } from 'lucide-react';
 import { ActionButton } from '@/components/ui/action-button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
+import { useUnsavedChangesGuard } from '@/components/navigation/unsaved-guard-context';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from '@/hooks/use-toast';
 import { useConfetti } from '@/hooks/useConfetti';
@@ -93,7 +95,7 @@ export function FornecedorForm({ open, onOpenChange, fornecedor }: FornecedorFor
   const { customCelebration } = useConfetti();
   const isEditing = !!fornecedor;
 
-  const form = useForm<FornecedorFormData>({
+  const form = useForm<z.input<typeof fornecedorSchema>, unknown, FornecedorFormData>({
     resolver: zodResolver(fornecedorSchema),
     defaultValues: DEFAULT_VALUES,
   });
@@ -212,8 +214,31 @@ export function FornecedorForm({ open, onOpenChange, fornecedor }: FornecedorFor
     typeof FornecedorDadosBasicos
   >['form'];
 
+  const [confirmarSaida, setConfirmarSaida] = useState(false);
+  /**
+   * N-028: sair de um cadastro preenchido não pode ser silencioso. `isDirty`
+   * do react-hook-form é a fonte — só conta campo que a pessoa realmente
+   * mexeu, então formulário intocado não dispara alarme falso.
+   */
+  const sujo = form.formState.isDirty;
+  // Voltar, link e fechar a aba (N-124); o fechamento do próprio diálogo
+  // (Escape, overlay, X, Cancelar) passa por `pedirConfirmacao`.
+  useUnsavedChangesGuard(open && sujo);
+  const fechar = () => {
+    setConfirmarSaida(false);
+    onOpenChange(false);
+  };
+  const pedirConfirmacao = (aberto: boolean) => {
+    if (aberto) return;
+    if (sujo) {
+      setConfirmarSaida(true);
+      return;
+    }
+    fechar();
+  };
+
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog open={open} onOpenChange={pedirConfirmacao}>
       <DialogContent
         aria-describedby={undefined}
         className="max-w-2xl max-h-[90vh] overflow-y-auto"
@@ -243,7 +268,7 @@ export function FornecedorForm({ open, onOpenChange, fornecedor }: FornecedorFor
             <FornecedorObservacoes form={formForFields} />
 
             <div className="flex justify-end gap-3 pt-4 border-t">
-              <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
+              <Button type="button" variant="outline" onClick={() => pedirConfirmacao(false)}>
                 Cancelar
               </Button>
               <ActionButton
@@ -263,6 +288,17 @@ export function FornecedorForm({ open, onOpenChange, fornecedor }: FornecedorFor
             </div>
           </form>
         </Form>
+
+        <ConfirmDialog
+          open={confirmarSaida}
+          onOpenChange={setConfirmarSaida}
+          variant="warning"
+          title="Descartar o cadastro em andamento?"
+          description="Os dados preenchidos neste formulário serão perdidos."
+          confirmText="Descartar"
+          cancelText="Continuar editando"
+          onConfirm={fechar}
+        />
       </DialogContent>
     </Dialog>
   );

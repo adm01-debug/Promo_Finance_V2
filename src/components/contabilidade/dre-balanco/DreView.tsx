@@ -41,7 +41,7 @@ function LinhaRow({ linha, index, tone, tooltip, onClick }: LinhaRowProps) {
       animate={{ opacity: 1, x: 0 }}
       transition={{ delay: index * 0.05 }}
       onClick={onClick}
-      className="flex items-center justify-between py-4 px-5 rounded-2xl hover:bg-card/10 transition-all group/row cursor-pointer border border-transparent hover:border-white/5"
+      className="flex items-center justify-between py-4 px-5 rounded-2xl hover:bg-card/10 transition-all group/row cursor-pointer border border-transparent hover:border-line"
       style={{ marginLeft: `${(linha.nivel - 1) * 1.5}rem` }}
     >
       <div className="flex items-center gap-4">
@@ -79,7 +79,7 @@ function LinhaRow({ linha, index, tone, tooltip, onClick }: LinhaRowProps) {
                 {linha.percentual.toFixed(1)}%
               </span>
             </TooltipTrigger>
-            <TooltipContent className="bg-background/95 backdrop-blur-xl border-white/10 p-2 rounded-xl">
+            <TooltipContent className="bg-background/95 backdrop-blur-xl border-line-2 p-2 rounded-xl">
               <p className="text-[10px] font-bold">{tooltip}</p>
             </TooltipContent>
           </Tooltip>
@@ -106,7 +106,7 @@ export function DreView({ dre, empresaTitulo, ano, mes, onOpenDrill }: DreViewPr
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <Card className="bg-card/5 border-white/5 p-4 rounded-3xl relative overflow-hidden group/kpi">
+        <Card className="bg-card/5 border-line p-4 rounded-3xl relative overflow-hidden group/kpi">
           <div className="absolute top-0 right-0 p-3 opacity-10 group-hover/kpi:scale-110 transition-transform">
             <TrendingUp className="h-12 w-12 text-success" />
           </div>
@@ -122,7 +122,7 @@ export function DreView({ dre, empresaTitulo, ano, mes, onOpenDrill }: DreViewPr
           </div>
         </Card>
 
-        <Card className="bg-card/5 border-white/5 p-4 rounded-3xl relative overflow-hidden group/kpi">
+        <Card className="bg-card/5 border-line p-4 rounded-3xl relative overflow-hidden group/kpi">
           <div className="absolute top-0 right-0 p-3 opacity-10 group-hover/kpi:scale-110 transition-transform">
             <TrendingDown className="h-12 w-12 text-destructive" />
           </div>
@@ -164,8 +164,8 @@ export function DreView({ dre, empresaTitulo, ano, mes, onOpenDrill }: DreViewPr
       </div>
 
       <div className="space-y-4">
-        <section className="bg-card/[0.02] rounded-3xl border border-white/5 overflow-hidden">
-          <div className="bg-card/5 px-6 py-4 border-b border-white/5 flex items-center justify-between">
+        <section className="bg-card/[0.02] rounded-3xl border border-line overflow-hidden">
+          <div className="bg-card/5 px-6 py-4 border-b border-line flex items-center justify-between">
             <h3 className="text-sm font-black uppercase tracking-widest opacity-80 flex items-center gap-2">
               <TrendingUp className="h-4 w-4 text-success" /> (+) Receitas Operacionais
             </h3>
@@ -205,8 +205,8 @@ export function DreView({ dre, empresaTitulo, ano, mes, onOpenDrill }: DreViewPr
           </div>
         </section>
 
-        <section className="bg-card/[0.02] rounded-3xl border border-white/5 overflow-hidden">
-          <div className="bg-card/5 px-6 py-4 border-b border-white/5 flex items-center justify-between">
+        <section className="bg-card/[0.02] rounded-3xl border border-line overflow-hidden">
+          <div className="bg-card/5 px-6 py-4 border-b border-line flex items-center justify-between">
             <h3 className="text-sm font-black uppercase tracking-widest opacity-80 flex items-center gap-2">
               <TrendingDown className="h-4 w-4 text-destructive" /> (−) Custos e Despesas
             </h3>

@@ -8,7 +8,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { TabsContent } from '@/components/ui/tabs';
-import { formatCurrency } from '@/lib/formatters';
+import { formatCurrency, parseDateOnly } from '@/lib/formatters';
 import { STATUS_LABEL } from './constants';
 import type { Database } from '@/integrations/supabase/types';
 
@@ -34,8 +34,9 @@ export function HistoricoTab({ oportunidadesSalvas, atualizarStatus }: Historico
                 <div>
                   <CardTitle className="text-base">{o.categoria || o.estrategia}</CardTitle>
                   <CardDescription className="text-xs mt-1">
-                    Identificada em {new Date(o.data_identificacao).toLocaleDateString('pt-BR')} ·{' '}
-                    Economia: {formatCurrency(Number(o.economia_estimada || 0))}
+                    Identificada em{' '}
+                    {parseDateOnly(o.data_identificacao).toLocaleDateString('pt-BR')} · Economia:{' '}
+                    {formatCurrency(Number(o.economia_estimada || 0))}
                   </CardDescription>
                 </div>
                 <Select

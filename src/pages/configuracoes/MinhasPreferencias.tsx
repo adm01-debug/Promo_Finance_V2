@@ -2,19 +2,12 @@ import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import {
-  ArrowLeft,
-  Filter as FilterIcon,
-  Loader2,
-  RefreshCw,
-  Search,
-  Share2,
-  Star,
-} from 'lucide-react';
+import { Filter as FilterIcon, Loader2, RefreshCw, Search, Share2, Star } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { BackButton } from '@/components/navigation/BackButton';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { supabaseDyn } from '@/lib/supabase-dynamic';
 import { useAuth } from '@/hooks/useAuth';
@@ -159,11 +152,7 @@ export default function MinhasPreferencias() {
         {/* Header */}
         <div className="flex items-center justify-between flex-wrap gap-3">
           <div className="flex items-center gap-3">
-            <Button variant="ghost" size="icon" asChild>
-              <Link to="/configuracoes" aria-label="Voltar para Configurações">
-                <ArrowLeft className="h-4 w-4" />
-              </Link>
-            </Button>
+            <BackButton placement="page" />
             <div>
               <h1 className="text-2xl font-bold tracking-tight font-display">
                 Minhas preferências

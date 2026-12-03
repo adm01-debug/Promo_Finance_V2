@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
+import { queryKeys } from '@/lib/query-keys';
 import { supabase } from '@/integrations/supabase/client';
 import {
   Dialog,
@@ -60,7 +61,7 @@ export function AnomaliaPreferencesDialog({ open, onOpenChange }: Props) {
   const [tipos, setTipos] = useState<string[]>([]);
 
   const { data: centrosCusto = [] } = useQuery({
-    queryKey: ['centros-custo-min'],
+    queryKey: queryKeys.centrosCusto.min(),
     enabled: open,
     queryFn: async () => {
       const { data, error } = await supabase

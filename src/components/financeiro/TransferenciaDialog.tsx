@@ -98,7 +98,7 @@ export function TransferenciaDialog({ open, onOpenChange }: TransferenciaDialogP
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         aria-describedby={undefined}
-        className="sm:max-w-[500px] border-none bg-background/80 backdrop-blur-2xl ring-1 ring-white/10 shadow-2xl"
+        className="sm:max-w-[500px] border-none bg-background/80 backdrop-blur-2xl ring-1 ring-line-2 shadow-2xl"
       >
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">

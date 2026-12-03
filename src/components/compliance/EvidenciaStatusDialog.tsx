@@ -22,6 +22,7 @@ import { Progress } from '@/components/ui/progress';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { toast } from 'sonner';
 import type { GerarStatus, ProgressEvent, GerarResult } from '@/hooks/useGerarEvidenciasStream';
+import { openExternal } from '@/lib/open-external';
 
 interface Props {
   open: boolean;
@@ -259,7 +260,7 @@ export function EvidenciaStatusDialog({
               <Button variant="outline" onClick={() => onOpenChange(false)}>
                 Fechar
               </Button>
-              <Button onClick={() => window.open(result.signed_url, '_blank')}>
+              <Button onClick={() => openExternal(result.signed_url)}>
                 <Download className="h-4 w-4 mr-2" />
                 Baixar ZIP
               </Button>

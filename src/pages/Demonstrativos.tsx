@@ -19,6 +19,11 @@ import {
   useDemonstrativosContabeis,
   type FonteDemonstrativo,
 } from '@/hooks/useDemonstrativosContabeis';
+import { useUrlTab } from '@/hooks/useUrlTab';
+
+/** Abas em `?tab=`: link de DRE, Balanço ou Fluxo abre na aba certa e o
+ *  Voltar do navegador devolve a anterior (N-024). */
+const DEMONSTRATIVOS_TABS = ['dre', 'balanco', 'fluxo'] as const;
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -49,9 +54,7 @@ const Demonstrativos = () => {
   const [fonte, setFonte] = useState<FonteDemonstrativo>(
     () => (localStorage.getItem('demonstrativos_fonte') as FonteDemonstrativo) || 'competencia'
   );
-  const [activeTab, setActiveTab] = useState(
-    () => localStorage.getItem('demonstrativos_active_tab') || 'dre'
-  );
+  const [activeTab, setActiveTab] = useUrlTab('dre', DEMONSTRATIVOS_TABS);
 
   const handleSetPeriodo = (v: string) => {
     setPeriodo(v);
@@ -76,11 +79,6 @@ const Demonstrativos = () => {
   const handleSetFonte = (v: FonteDemonstrativo) => {
     setFonte(v);
     localStorage.setItem('demonstrativos_fonte', v);
-  };
-
-  const handleTabChange = (v: string) => {
-    setActiveTab(v);
-    localStorage.setItem('demonstrativos_active_tab', v);
   };
 
   const { data: empresas } = useEmpresas();
@@ -163,14 +161,14 @@ const Demonstrativos = () => {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-6 bg-card/[0.03] p-5 rounded-[2.5rem] border border-white/10 backdrop-blur-3xl shadow-[0_32px_64px_-16px_rgba(0,0,0,0.5)] ring-1 ring-white/10">
-            <div className="flex items-center gap-3 px-4 border-r border-white/10 pr-6">
+          <div className="flex flex-wrap items-center gap-6 bg-card/[0.03] p-5 rounded-[2.5rem] border border-line-2 backdrop-blur-3xl shadow-[0_32px_64px_-16px_rgba(0,0,0,0.5)] ring-1 ring-line-2">
+            <div className="flex items-center gap-3 px-4 border-r border-line-2 pr-6">
               <Building2 className="h-5 w-5 text-primary" />
               <Select value={empresaId} onValueChange={handleSetEmpresaId}>
                 <SelectTrigger className="w-[200px] border-none bg-transparent hover:bg-card/5 transition-all h-10 font-semibold text-sm">
                   <SelectValue placeholder="Empresa" />
                 </SelectTrigger>
-                <SelectContent className="bg-background/95 backdrop-blur-xl border-white/10 rounded-2xl">
+                <SelectContent className="bg-background/95 backdrop-blur-xl border-line-2 rounded-2xl">
                   <SelectItem value="todas">Todas as empresas</SelectItem>
                   {empresas?.map((empresa) => (
                     <SelectItem key={empresa.id} value={empresa.id}>
@@ -188,7 +186,7 @@ const Demonstrativos = () => {
                   <SelectTrigger className="w-[110px] border-none bg-transparent hover:bg-card/5 transition-all h-10 font-medium">
                     <SelectValue />
                   </SelectTrigger>
-                  <SelectContent className="bg-background/95 backdrop-blur-xl border-white/10 rounded-2xl">
+                  <SelectContent className="bg-background/95 backdrop-blur-xl border-line-2 rounded-2xl">
                     <SelectItem value="mensal">Mensal</SelectItem>
                     <SelectItem value="trimestral">Trimestral</SelectItem>
                     <SelectItem value="anual">Anual</SelectItem>
@@ -200,7 +198,7 @@ const Demonstrativos = () => {
                     <SelectTrigger className="w-[120px] border-none bg-transparent hover:bg-card/5 transition-all h-10 font-medium">
                       <SelectValue />
                     </SelectTrigger>
-                    <SelectContent className="bg-background/95 backdrop-blur-xl border-white/10 rounded-2xl">
+                    <SelectContent className="bg-background/95 backdrop-blur-xl border-line-2 rounded-2xl">
                       {meses.map((m, i) => (
                         <SelectItem key={i} value={i.toString()}>
                           {m}
@@ -214,7 +212,7 @@ const Demonstrativos = () => {
                   <SelectTrigger className="w-[85px] border-none bg-transparent hover:bg-card/5 transition-all h-10 font-medium">
                     <SelectValue />
                   </SelectTrigger>
-                  <SelectContent className="bg-background/95 backdrop-blur-xl border-white/10 rounded-2xl">
+                  <SelectContent className="bg-background/95 backdrop-blur-xl border-line-2 rounded-2xl">
                     {anos.map((a) => (
                       <SelectItem key={a} value={a}>
                         {a}
@@ -225,7 +223,7 @@ const Demonstrativos = () => {
               </div>
             </div>
 
-            <div className="ml-2 pl-4 border-l border-white/10">
+            <div className="ml-2 pl-4 border-l border-line-2">
               <ExportDemonstrativoPDF
                 tipo="dre"
                 periodo={periodo}
@@ -252,9 +250,9 @@ const Demonstrativos = () => {
 
         {/* Interactive Navigation Content */}
         <motion.div variants={itemVariants}>
-          <Tabs value={activeTab} onValueChange={handleTabChange} className="space-y-12">
+          <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-12">
             <div className="flex justify-center">
-              <TabsList className="inline-flex h-16 items-center justify-center rounded-[2rem] bg-card/[0.03] p-2 text-muted-foreground w-full max-w-[700px] border border-white/10 backdrop-blur-3xl shadow-2xl ring-1 ring-white/10">
+              <TabsList className="inline-flex h-16 items-center justify-center rounded-[2rem] bg-card/[0.03] p-2 text-muted-foreground w-full max-w-[700px] border border-line-2 backdrop-blur-3xl shadow-2xl ring-1 ring-line-2">
                 <TabsTrigger
                   value="dre"
                   className="relative inline-flex items-center justify-center whitespace-nowrap rounded-xl px-10 py-3 text-sm font-bold tracking-tight transition-all data-[state=active]:bg-card data-[state=active]:text-primary data-[state=active]:shadow-lg gap-3"

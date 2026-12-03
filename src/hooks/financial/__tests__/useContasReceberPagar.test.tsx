@@ -339,7 +339,7 @@ describe('useContasReceberPaginated', () => {
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
 
     const dataCall = calls.filter((c) => c.table === 'contas_receber')[1];
-    expect(dataCall.or).toContain('cliente_nome.ilike.%foo%');
+    expect(dataCall.or).toContain('cliente_nome.ilike."%foo%"');
     expect(dataCall.eq).toEqual(
       expect.arrayContaining([
         ['status', 'pendente'],
@@ -405,7 +405,7 @@ describe('useContasPagarPaginated', () => {
     // A query de dados usa a view tipada vw_contas_pagar_painel (consistente com useContasPagar);
     // apenas a query de count usa a tabela base contas_pagar.
     const dataCall = calls.filter((c) => c.table === 'vw_contas_pagar_painel')[0];
-    expect(dataCall.or).toContain('fornecedor_nome.ilike.%acme%');
+    expect(dataCall.or).toContain('fornecedor_nome.ilike."%acme%"');
   });
 
   it('propaga erro quando a query de count falha', async () => {

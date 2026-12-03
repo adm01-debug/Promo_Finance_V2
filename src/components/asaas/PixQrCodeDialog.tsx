@@ -96,6 +96,7 @@ export function PixQrCodeDialog({
                   {copiaCola}
                 </code>
                 <Button
+                  aria-label="Copiar código Pix"
                   variant="outline"
                   size="icon"
                   onClick={copyToClipboard}

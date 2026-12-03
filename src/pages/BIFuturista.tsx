@@ -9,6 +9,7 @@ import {
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { useUrlTab } from '@/hooks/useUrlTab';
 import { BIMainKpis, BISecondaryKpis } from '@/components/bi/BIKpis';
 import { BIEvolucaoChart, BIAgingChart, BICentrosChart } from '@/components/bi/BICharts';
 import { BIEmpresasTab } from '@/components/bi/BIEmpresasTab';
@@ -151,6 +152,8 @@ interface BIFuturistaProps {
       }[];
 }
 
+const BI_TABS = ['evolucao', 'aging', 'centros', 'empresas'] as const;
+
 export function BIFuturista({
   futuristicMode,
   empresaId,
@@ -180,6 +183,8 @@ export function BIFuturista({
   drillDownItem,
   drillDownData,
 }: BIFuturistaProps) {
+  // Aba do BI na URL (?tab=): Voltar retorna à visão anterior.
+  const [biTab, setBiTab] = useUrlTab('evolucao', BI_TABS);
   return (
     <motion.div
       className={cn(
@@ -229,7 +234,7 @@ export function BIFuturista({
           <BIMainKpis kpis={kpis} />
           <BISecondaryKpis kpis={kpis} />
 
-          <Tabs defaultValue="evolucao" className="space-y-4">
+          <Tabs value={biTab} onValueChange={setBiTab} className="space-y-4">
             <TabsList className="grid grid-cols-4 w-full max-w-lg">
               <TabsTrigger value="evolucao" className="flex items-center gap-2">
                 <LineChartIcon className="w-4 h-4" />

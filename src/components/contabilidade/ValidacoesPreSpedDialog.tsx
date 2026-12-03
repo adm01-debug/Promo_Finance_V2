@@ -16,6 +16,7 @@ import { CategoryList } from './validacoes-pre-sped/CategoryList';
 import { FooterActions } from './validacoes-pre-sped/FooterActions';
 import { exportarJson, exportarPdf } from './validacoes-pre-sped/exportUtils';
 import type { ValidacoesPreSpedArquivo } from './validacoes-pre-sped/types';
+import { todayISOLocal } from '@/lib/formatters';
 
 export type { ValidacoesPreSpedArquivo } from './validacoes-pre-sped/types';
 
@@ -112,7 +113,7 @@ export function ValidacoesPreSpedDialog({
     onDownloadZip();
   };
 
-  const baseFilename = `validacoes-sped-${arquivo.tipo.toLowerCase()}-${arquivo.ano_calendario}-${new Date().toISOString().slice(0, 10)}`;
+  const baseFilename = `validacoes-sped-${arquivo.tipo.toLowerCase()}-${arquivo.ano_calendario}-${todayISOLocal()}`;
 
   const temFiltro = termo.length > 0;
   const podeExportarFiltrado =

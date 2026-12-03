@@ -1,5 +1,5 @@
-import { todayISOLocal } from '@/lib/formatters';
-import { useState, useMemo, useCallback, useEffect } from 'react';
+import { parseDateOnly, todayISOLocal } from '@/lib/formatters';
+import { useState, useMemo, useCallback, useEffect, useRef } from 'react';
 import { toast } from 'sonner';
 import { toastDeleteWithUndo } from '@/lib/toast-with-undo';
 import {
@@ -21,6 +21,7 @@ import { useGlobalFinancialFilter } from '@/hooks/useGlobalFinancialFilter';
 import type { ContaReceberWithRelations } from '@/components/contas-receber/ContasReceberTableRow';
 import { calculateCollectionStage } from '@/lib/collection-engine';
 import { calcularKpisContasReceber } from './useContasReceberLogic.calculos';
+import { useUrlPage } from '@/hooks/useUrlPage';
 
 export function useContasReceberLogic() {
   const { currentEmpresaId } = useGlobalFinancialFilter();
@@ -36,7 +37,8 @@ export function useContasReceberLogic() {
   const [selectedConta, setSelectedConta] = useState<ContaReceberWithRelations | null>(null);
   const [editingConta, setEditingConta] = useState<ContaReceberWithRelations | null>(null);
   const [advancedFilters, setAdvancedFilters] = useState<AdvancedFilters>({});
-  const [currentPage, setCurrentPage] = useState(1);
+  // Página na URL (?page=): Voltar do detalhe e link compartilhado (N-021).
+  const [currentPage, setCurrentPage] = useUrlPage();
   const [pageSize, setPageSize] = useState(10);
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [deletingConta, setDeletingConta] = useState<ContaReceberWithRelations | null>(null);
@@ -51,6 +53,10 @@ export function useContasReceberLogic() {
   const [baixaDialogOpen, setBaixaDialogOpen] = useState(false);
   const [webhookDialogOpen, setWebhookDialogOpen] = useState(false);
 
+  // Empresa já conhecida: o EmpresaScopeProvider de cada rota redispara
+  // 'sync-financial-filters' com a mesma empresa ao montar (reload, link, Voltar)
+  // e isso não pode apagar o ?page= da URL. Só troca real volta à página 1.
+  const ultimaEmpresaRef = useRef(currentEmpresaId);
   // Sincroniza com filtros globais via eventos
   useEffect(() => {
     const handleSync = (e: Event) => {
@@ -60,7 +66,9 @@ export function useContasReceberLogic() {
       const { empresaId, bankAccountId } = detail;
       if (empresaId && empresaId !== 'all') {
         setEmpresaFilter(empresaId);
-        setCurrentPage(1);
+        const anterior = ultimaEmpresaRef.current;
+        ultimaEmpresaRef.current = empresaId;
+        if (anterior && anterior !== empresaId) setCurrentPage(1);
       }
       if (bankAccountId !== undefined) {
         setContaBancariaFilter(bankAccountId || 'all');
@@ -69,13 +77,17 @@ export function useContasReceberLogic() {
     };
     window.addEventListener('sync-financial-filters', handleSync);
     return () => window.removeEventListener('sync-financial-filters', handleSync);
-  }, []);
+  }, [setCurrentPage]);
 
   const queryClient = useQueryClient();
 
   const { filterType, handleFilterChange, filterByDate } = useQuickDateFilter();
 
-  const { data: paginatedResult, isLoading } = useContasReceberPaginated({
+  const {
+    data: paginatedResult,
+    isLoading,
+    isPlaceholderData: isUpdating,
+  } = useContasReceberPaginated({
     page: currentPage,
     pageSize,
     search: debouncedSearch,
@@ -95,35 +107,65 @@ export function useContasReceberLogic() {
   const totalCount = paginatedResult?.totalCount || 0;
   const totalPages = paginatedResult?.totalPages || 1;
 
+  // N-021: página da URL além do total (link ?page=99, ou Voltar para ?page=6
+  // com um filtro que só tem 1 página) deixaria a tabela vazia e o paginador
+  // escondido. Corrige para a última página sem empilhar no histórico.
+  useEffect(() => {
+    if (paginatedResult && currentPage > totalPages) {
+      setCurrentPage(totalPages, { replace: true });
+    }
+  }, [paginatedResult, currentPage, totalPages, setCurrentPage]);
+
   // Handlers
-  const handleSearchChange = useCallback((value: string) => {
-    setSearchTerm(value);
-    setCurrentPage(1);
-  }, []);
-  const handleStatusChange = useCallback((value: string) => {
-    setStatusFilter(value);
-    setCurrentPage(1);
-  }, []);
-  const handleCentroCustoChange = useCallback((value: string) => {
-    setCentroCustoFilter(value);
-    setCurrentPage(1);
-  }, []);
-  const handleEmpresaChange = useCallback((value: string) => {
-    setEmpresaFilter(value);
-    setCurrentPage(1);
-  }, []);
-  const handleFormaChange = useCallback((value: string) => {
-    setFormaFilter(value);
-    setCurrentPage(1);
-  }, []);
-  const handleContaBancariaChange = useCallback((value: string) => {
-    setContaBancariaFilter(value);
-    setCurrentPage(1);
-  }, []);
-  const handlePageSizeChange = useCallback((size: number) => {
-    setPageSize(size);
-    setCurrentPage(1);
-  }, []);
+  const handleSearchChange = useCallback(
+    (value: string) => {
+      setSearchTerm(value);
+      setCurrentPage(1);
+    },
+    [setCurrentPage]
+  );
+  const handleStatusChange = useCallback(
+    (value: string) => {
+      setStatusFilter(value);
+      setCurrentPage(1);
+    },
+    [setCurrentPage]
+  );
+  const handleCentroCustoChange = useCallback(
+    (value: string) => {
+      setCentroCustoFilter(value);
+      setCurrentPage(1);
+    },
+    [setCurrentPage]
+  );
+  const handleEmpresaChange = useCallback(
+    (value: string) => {
+      setEmpresaFilter(value);
+      setCurrentPage(1);
+    },
+    [setCurrentPage]
+  );
+  const handleFormaChange = useCallback(
+    (value: string) => {
+      setFormaFilter(value);
+      setCurrentPage(1);
+    },
+    [setCurrentPage]
+  );
+  const handleContaBancariaChange = useCallback(
+    (value: string) => {
+      setContaBancariaFilter(value);
+      setCurrentPage(1);
+    },
+    [setCurrentPage]
+  );
+  const handlePageSizeChange = useCallback(
+    (size: number) => {
+      setPageSize(size);
+      setCurrentPage(1);
+    },
+    [setCurrentPage]
+  );
 
   const handleOpenDeleteDialog = useCallback((conta: ContaReceberWithRelations) => {
     setDeletingConta(conta);
@@ -219,7 +261,7 @@ export function useContasReceberLogic() {
       }
       setCurrentPage(1);
     },
-    [handleFilterChange]
+    [handleFilterChange, setCurrentPage]
   );
 
   // KPIs with temporal comparison (#4, #5)
@@ -230,10 +272,10 @@ export function useContasReceberLogic() {
     return filterByDate(contas).filter((c) => {
       let match = true;
       if (advancedFilters.dataVencimentoInicio) {
-        match = new Date(c.data_vencimento) >= advancedFilters.dataVencimentoInicio;
+        match = parseDateOnly(c.data_vencimento) >= advancedFilters.dataVencimentoInicio;
       }
       if (advancedFilters.dataVencimentoFim) {
-        match = match && new Date(c.data_vencimento) <= advancedFilters.dataVencimentoFim;
+        match = match && parseDateOnly(c.data_vencimento) <= advancedFilters.dataVencimentoFim;
       }
       if (advancedFilters.valorMinimo !== undefined) {
         match = match && c.valor >= advancedFilters.valorMinimo;
@@ -325,6 +367,7 @@ export function useContasReceberLogic() {
     deletingConta,
     isDeleting,
     isLoading,
+    isUpdating,
     filterType,
     viewMode,
     detailDrawerOpen,
