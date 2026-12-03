@@ -19,6 +19,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { ExportMenu } from '@/components/ui/export-menu';
 import { formatCurrency, formatDate } from '@/lib/formatters';
 import { useAuditoriaIA, type AuditoriaIARow } from '@/hooks/useAuditoriaIA';
+import { QueryErrorState } from '@/components/ui/query-boundary';
 
 function formatCnpj(cnpj: string | null): string {
   if (!cnpj) return '—';
@@ -28,7 +29,7 @@ function formatCnpj(cnpj: string | null): string {
 }
 
 export default function AuditoriaIA() {
-  const { data: rows = [], isLoading } = useAuditoriaIA();
+  const { data: rows = [], isLoading, isError, error, refetch } = useAuditoriaIA();
   const filtersController = useManagedFilters<{
     userFilter: string;
     cnpjFilter: string;
@@ -110,6 +111,18 @@ export default function AuditoriaIA() {
   }));
 
   const hasFilters = filtersController.hasActive;
+
+  // E-118: erro não vira "0 registros" nem contadores zerados.
+  if (isError) {
+    return (
+      <ProtectedRoute requiredRoles={['admin', 'financeiro']}>
+        <QueryErrorState
+          queries={{ isError, error, refetch }}
+          title="Não foi possível carregar a auditoria da IA"
+        />
+      </ProtectedRoute>
+    );
+  }
 
   return (
     <ProtectedRoute requiredRoles={['admin', 'financeiro']}>

@@ -19,6 +19,7 @@ import { AuditFiltersBar, type FiltrosState } from './AuditFiltersBar';
 import { exportToCSV, exportToPDF, type ExportColumn } from '@/lib/export-utils';
 import { toast } from 'sonner';
 import { useAuth } from '@/hooks/useAuth';
+import { toISOLocal } from '@/lib/formatters';
 
 const ESCOPOS = [
   { value: 'financeiro', label: 'Trilha Financeira' },
@@ -28,7 +29,7 @@ const ESCOPOS = [
 ];
 
 function isoDays(dias: number) {
-  return new Date(Date.now() - dias * 24 * 3600 * 1000).toISOString().slice(0, 10);
+  return toISOLocal(new Date(Date.now() - dias * 24 * 3600 * 1000));
 }
 
 function formatBytes(b: number | null) {

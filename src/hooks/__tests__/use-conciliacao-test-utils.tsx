@@ -3,13 +3,19 @@
 // do estado hoisted (vi.hoisted/vi.mock) do arquivo de teste.
 import React from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { MemoryRouter } from 'react-router-dom';
 import type { ExtratoOFX } from '@/lib/ofx-parser';
 
 export function wrapper({ children }: { children: React.ReactNode }) {
   const qc = new QueryClient({
     defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
   });
-  return <QueryClientProvider client={qc}>{children}</QueryClientProvider>;
+  // Router: os filtros da conciliação vivem na URL (N-022).
+  return (
+    <MemoryRouter>
+      <QueryClientProvider client={qc}>{children}</QueryClientProvider>
+    </MemoryRouter>
+  );
 }
 
 export function makeExtrato(overrides: Partial<ExtratoOFX> = {}): ExtratoOFX {

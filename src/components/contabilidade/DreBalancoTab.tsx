@@ -155,7 +155,7 @@ export function DreBalancoTab({ empresaId, ano }: Props) {
 
   if (!empresaId) {
     return (
-      <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-2xl rounded-[2.5rem] overflow-hidden ring-1 ring-white/10 relative group p-12">
+      <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-2xl rounded-[2.5rem] overflow-hidden ring-1 ring-line-2 relative group p-12">
         <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent pointer-events-none" />
         <CardContent className="relative z-10 text-center space-y-4">
           <div className="p-4 bg-primary/10 rounded-3xl w-fit mx-auto animate-pulse">
@@ -210,8 +210,8 @@ export function DreBalancoTab({ empresaId, ano }: Props) {
         </DialogContent>
       </Dialog>
 
-      <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-2xl rounded-[2.5rem] overflow-hidden ring-1 ring-white/10 relative group">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+      <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-2xl rounded-[2.5rem] overflow-hidden ring-1 ring-line-2 relative group">
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent pointer-events-none opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-700" />
         <CardHeader className="p-8 pb-4 relative z-10">
           <div className="flex flex-wrap items-center justify-between gap-6">
             <div className="flex items-center gap-5">

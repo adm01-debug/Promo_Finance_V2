@@ -1,10 +1,13 @@
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
-import { STALE_TIMES } from '@/lib/queryClient';
+import { STALE_TIMES, manterPaginaAnterior } from '@/lib/queryClient';
+import { queryKeys } from '@/lib/query-keys';
+import type { OpcoesConsultaFinanceira } from './useContasPagar';
 import { logger } from '@/lib/logger';
 import type { StatusPagamento } from './types';
 import type { ContasReceberPainelRow } from './views.types';
 import { parseContasReceberRows } from './views.schemas';
+import { padraoIlikeContem } from '@/lib/postgrest-filtros';
 
 /** Tamanho de cada página lida da view. */
 const PAGINA_CONTAS_RECEBER = 1000;
@@ -22,9 +25,10 @@ export interface ContasReceberAgregado {
   truncado: boolean;
 }
 
-export function useContasReceber(empresaId?: string) {
+export function useContasReceber(empresaId?: string, opcoes: OpcoesConsultaFinanceira = {}) {
   return useQuery<ContasReceberAgregado>({
-    queryKey: ['contas-receber', empresaId],
+    queryKey: queryKeys.contasReceber.agregado(empresaId),
+    enabled: opcoes.enabled ?? true,
     queryFn: async () => {
       // Mesmo defeito corrigido em useContasPagar: este hook é consumido como
       // agregado (KPIs do painel de receber, BI, dashboards, demonstrativos,
@@ -107,9 +111,7 @@ export function useContasReceberPaginated(params: PaginatedContasReceberParams) 
   const to = from + pageSize - 1;
 
   return useQuery({
-    queryKey: [
-      'contas-receber',
-      'paginated',
+    queryKey: queryKeys.contasReceber.paginated({
       page,
       pageSize,
       search,
@@ -117,7 +119,7 @@ export function useContasReceberPaginated(params: PaginatedContasReceberParams) 
       centroCustoId,
       empresaId,
       contaBancariaId,
-    ],
+    }),
     queryFn: async () => {
       let countQuery = supabase.from('contas_receber').select('*', { count: 'exact', head: true });
 
@@ -135,7 +137,8 @@ export function useContasReceberPaginated(params: PaginatedContasReceberParams) 
         .range(from, to);
 
       if (search) {
-        const searchFilter = `cliente_nome.ilike.%${search}%,descricao.ilike.%${search}%`;
+        const termo = padraoIlikeContem(search);
+        const searchFilter = `cliente_nome.ilike.${termo},descricao.ilike.${termo}`;
         countQuery = countQuery.or(searchFilter);
         dataQuery = dataQuery.or(searchFilter);
       }
@@ -169,5 +172,7 @@ export function useContasReceberPaginated(params: PaginatedContasReceberParams) 
       };
     },
     staleTime: STALE_TIMES.financial,
+    meta: { escopo: empresaId },
+    placeholderData: manterPaginaAnterior(empresaId),
   });
 }

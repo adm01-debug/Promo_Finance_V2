@@ -40,7 +40,7 @@ interface ContaPagarFormFormularioProps {
         | 'cartao_debito'
         | 'transferencia'
         | 'dinheiro';
-      recorrente: boolean;
+      recorrente?: boolean; // entrada do schema: tem .default(false)
       fornecedor_id?: string;
       data_emissao?: string;
       centro_custo_id?: string;
@@ -209,7 +209,7 @@ export function ContaPagarFormFormulario({
           />
 
           {isEditing && conta?.id && (
-            <div className="pt-6 border-t border-white/5">
+            <div className="pt-6 border-t border-line">
               <AnexoList entidadeId={conta.id} entidadeTipo="contas_pagar" />
             </div>
           )}

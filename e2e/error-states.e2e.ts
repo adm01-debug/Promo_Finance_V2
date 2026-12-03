@@ -45,7 +45,7 @@ test.describe('Freight Quest - Error States & Validation', () => {
       await expect(page.getByText('404', { exact: true })).toBeVisible();
       await expect(page.getByRole('heading', { name: 'Página não encontrada' })).toBeVisible();
 
-      await page.getByRole('link', { name: 'Ir para Início' }).click();
+      await page.getByRole('link', { name: 'Ir para o Dashboard' }).click();
       await expect(page).toHaveURL(INICIO_URL);
       await expectFora404NoApp(page, baseURL);
     });
@@ -58,7 +58,7 @@ test.describe('Freight Quest - Error States & Validation', () => {
       await aba.goto('/rota-inexistente-n161');
       await expect(aba.getByRole('heading', { name: 'Página não encontrada' })).toBeVisible();
 
-      await aba.getByRole('button', { name: 'Voltar' }).click();
+      await aba.getByRole('button', { name: 'Voltar para Dashboard' }).click();
 
       await expect(aba).toHaveURL(INICIO_URL);
       expect(aba.url()).not.toBe('about:blank');

@@ -268,6 +268,7 @@ export function ResizeHandle({ className, disabled = false }: ResizeHandleProps)
     <div
       ref={handleRef}
       data-resize-handle
+      aria-hidden="true"
       onMouseDown={handleMouseDown}
       className={cn(
         'relative flex-shrink-0 select-none',

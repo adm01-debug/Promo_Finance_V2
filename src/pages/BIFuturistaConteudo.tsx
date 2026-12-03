@@ -129,7 +129,7 @@ export function BIFuturistaConteudo({
         <p className="text-muted-foreground">Visão executiva consolidada para gestão estratégica</p>
       </div>
       <div className="flex flex-wrap items-center gap-3">
-        <div className="flex items-center space-x-2 bg-muted/30 p-2 rounded-lg border border-white/5 mr-2">
+        <div className="flex items-center space-x-2 bg-muted/30 p-2 rounded-lg border border-line mr-2">
           <Label
             htmlFor="futuristic-mode"
             className="text-xs font-semibold flex items-center gap-1 cursor-pointer"

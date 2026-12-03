@@ -1,7 +1,7 @@
 // Gerador PDF Anual Tributário (P6)
 // jsPDF + autoTable — layout corporativo (capa + 4 seções)
-import jsPDF from 'jspdf';
-import autoTable from 'jspdf-autotable';
+import type jsPDF from 'jspdf';
+import { carregarJsPDF } from '@/lib/jspdf-lazy';
 import { analisarOportunidadesElisao } from '@/lib/tributario/elisao/orquestrador-elisao';
 import type { ContextoEmpresa } from '@/lib/tributario/elisao/types';
 
@@ -50,7 +50,8 @@ function addHeaderFooter(doc: jsPDF, p: RelatorioAnualPayload) {
   }
 }
 
-export function gerarRelatorioAnualPDF(p: RelatorioAnualPayload): jsPDF {
+export async function gerarRelatorioAnualPDF(p: RelatorioAnualPayload): Promise<jsPDF> {
+  const { jsPDF, autoTable } = await carregarJsPDF();
   const doc = new jsPDF({ unit: 'mm', format: 'a4' });
   const w = doc.internal.pageSize.getWidth();
 

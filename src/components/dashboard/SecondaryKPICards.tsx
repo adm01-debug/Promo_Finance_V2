@@ -68,7 +68,7 @@ function MiniKPICard({
         <div className="flex items-center gap-3 relative z-10">
           <div
             className={cn(
-              'p-2.5 rounded-xl border border-white/20 transition-all duration-300 group-hover:scale-110 group-hover:rotate-3 shadow-sm',
+              'p-2.5 rounded-xl border border-line-2 transition-all duration-300 group-hover:scale-110 group-hover:rotate-3 shadow-sm',
               iconBg
             )}
           >

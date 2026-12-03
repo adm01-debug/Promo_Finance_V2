@@ -1,5 +1,6 @@
 import { toast } from 'sonner';
 import type { WeeklyRow } from './types';
+import { todayISOLocal } from '@/lib/formatters';
 
 export function exportCSV(filteredData: WeeklyRow[]) {
   if (!filteredData.length) return;
@@ -29,7 +30,7 @@ export function exportCSV(filteredData: WeeklyRow[]) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `performance-alerts-weekly-${new Date().toISOString().slice(0, 10)}.csv`;
+  a.download = `performance-alerts-weekly-${todayISOLocal()}.csv`;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
@@ -156,7 +157,7 @@ export async function exportPDF(
       y += 14;
     }
 
-    doc.save(`performance-alerts-weekly-${new Date().toISOString().slice(0, 10)}.pdf`);
+    doc.save(`performance-alerts-weekly-${todayISOLocal()}.pdf`);
     toast.success('PDF exportado');
   } catch (err) {
     toast.error('Falha ao gerar PDF', {

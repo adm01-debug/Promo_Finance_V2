@@ -1,5 +1,4 @@
-import jsPDF from 'jspdf';
-import autoTable from 'jspdf-autotable';
+import { carregarJsPDF } from '@/lib/jspdf-lazy';
 import { toast } from 'sonner';
 import { formatCurrency } from '@/lib/formatters';
 import { applyPdfLayout, getAutoTableMargins, getContentStartY, PDF_BRAND } from '@/lib/pdf-layout';
@@ -26,7 +25,7 @@ function downloadJson(payload: unknown, filename: string) {
   URL.revokeObjectURL(url);
 }
 
-export function exportarDRE(format: 'pdf' | 'json', dre: DreData, ctx: ExportContext) {
+export async function exportarDRE(format: 'pdf' | 'json', dre: DreData, ctx: ExportContext) {
   if (dre.linhas.length === 0) {
     toast.warning('Sem dados para exportar.');
     return;
@@ -49,6 +48,7 @@ export function exportarDRE(format: 'pdf' | 'json', dre: DreData, ctx: ExportCon
     return;
   }
 
+  const { jsPDF, autoTable } = await carregarJsPDF();
   const doc = new jsPDF();
   const margins = getAutoTableMargins();
   const pageWidth = doc.internal.pageSize.getWidth();
@@ -124,7 +124,11 @@ export function exportarDRE(format: 'pdf' | 'json', dre: DreData, ctx: ExportCon
   toast.success('DRE exportada em PDF');
 }
 
-export function exportarBalanco(format: 'pdf' | 'json', balanco: BalancoData, ctx: ExportContext) {
+export async function exportarBalanco(
+  format: 'pdf' | 'json',
+  balanco: BalancoData,
+  ctx: ExportContext
+) {
   if (balanco.ativo.length === 0 && balanco.passivo.length === 0) {
     toast.warning('Sem dados para exportar.');
     return;
@@ -146,6 +150,7 @@ export function exportarBalanco(format: 'pdf' | 'json', balanco: BalancoData, ct
     return;
   }
 
+  const { jsPDF, autoTable } = await carregarJsPDF();
   const doc = new jsPDF();
   const margins = getAutoTableMargins();
   const pageWidth = doc.internal.pageSize.getWidth();

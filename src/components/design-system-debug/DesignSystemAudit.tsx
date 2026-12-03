@@ -215,7 +215,7 @@ export const DesignSystemAudit = () => {
 
         {/* Main Tabs */}
         <Tabs defaultValue="typography" className="w-full space-y-8">
-          <TabsList className="bg-card/5 border border-white/5 p-1 rounded-2xl w-full md:w-fit">
+          <TabsList className="bg-card/5 border border-line p-1 rounded-2xl w-full md:w-fit">
             <TabsTrigger
               value="typography"
               className="rounded-xl px-8 data-[state=active]:bg-card data-[state=active]:text-card-foreground font-bold uppercase text-[10px] tracking-widest transition-all"
@@ -251,7 +251,7 @@ export const DesignSystemAudit = () => {
                 {auditResults.typography.map((item, idx: number) => (
                   <div
                     key={idx}
-                    className="grid grid-cols-1 md:grid-cols-12 items-center p-8 border-b border-white/5 last:border-0 group hover:bg-card/[0.02] transition-colors"
+                    className="grid grid-cols-1 md:grid-cols-12 items-center p-8 border-b border-line last:border-0 group hover:bg-card/[0.02] transition-colors"
                   >
                     <div className="md:col-span-3">
                       <p className="text-xs font-black text-foreground mb-1">{item.name}</p>
@@ -341,7 +341,7 @@ export const DesignSystemAudit = () => {
                     <div className="w-24 text-[10px] font-black uppercase tracking-widest text-foreground/20 group-hover:text-primary transition-colors">
                       {s.name}
                     </div>
-                    <div className="flex-1 h-12 bg-card/5 rounded-2xl relative overflow-hidden flex items-center px-4 border border-white/5">
+                    <div className="flex-1 h-12 bg-card/5 rounded-2xl relative overflow-hidden flex items-center px-4 border border-line">
                       <div
                         className="absolute left-0 top-0 bottom-0 bg-primary/20 border-r border-primary/30"
                         style={{ width: s.value }}
@@ -359,7 +359,7 @@ export const DesignSystemAudit = () => {
         </Tabs>
 
         {/* Action Footer */}
-        <footer className="pt-12 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-8">
+        <footer className="pt-12 border-t border-line flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="flex items-center gap-4">
             <div className="h-3 w-3 rounded-full bg-success animate-pulse" />
             <p className="text-xs font-bold text-foreground/60 tracking-tight">

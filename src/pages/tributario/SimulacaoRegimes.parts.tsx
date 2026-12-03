@@ -14,7 +14,7 @@ import {
   ChevronLeft,
   ChevronRight,
 } from 'lucide-react';
-import { formatCurrency } from '@/lib/formatters';
+import { formatCurrency, parseDateOnly } from '@/lib/formatters';
 import {
   BarChart,
   Bar,
@@ -302,7 +302,7 @@ export function HistoricoSimulacoesCard({
             <div className="min-w-0">
               <p className="font-medium truncate">{h.regime_recomendado}</p>
               <p className="text-xs text-muted-foreground">
-                {new Date(h.data_simulacao).toLocaleString('pt-BR')}
+                {parseDateOnly(h.data_simulacao).toLocaleString('pt-BR')}
                 {h.versao_motor ? ` · v${h.versao_motor}` : ' · versão não registrada'}
               </p>
               {h.divergente && h.regimeRecalculado && (
@@ -352,7 +352,7 @@ export function HistoricoSimulacoesCard({
                 variant="ghost"
                 size="sm"
                 onClick={() => onRestaurar(h)}
-                aria-label={`Restaurar simulação de ${new Date(h.data_simulacao).toLocaleString('pt-BR')}`}
+                aria-label={`Restaurar simulação de ${parseDateOnly(h.data_simulacao).toLocaleString('pt-BR')}`}
               >
                 <HistoryIcon className="h-4 w-4 mr-1" aria-hidden="true" />
                 Restaurar

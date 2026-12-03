@@ -161,7 +161,7 @@ export default function ApiManagement() {
                         apiKeys.map((key) => (
                           <TableRow
                             key={key.id}
-                            className="border-white/5 hover:bg-card/5 transition-colors"
+                            className="border-line hover:bg-card/5 transition-colors"
                           >
                             <TableCell className="font-bold text-foreground">{key.name}</TableCell>
                             <TableCell>
@@ -179,6 +179,7 @@ export default function ApiManagement() {
                             </TableCell>
                             <TableCell className="text-right">
                               <Button
+                                aria-label="Revogar chave"
                                 variant="ghost"
                                 size="icon"
                                 className="text-foreground/20 hover:text-destructive"
@@ -331,6 +332,7 @@ export default function ApiManagement() {
                   {generatedKey}
                 </code>
                 <Button
+                  aria-label="Copiar chave"
                   variant="ghost"
                   size="icon"
                   className="absolute right-2 top-2 h-8 w-8 hover:bg-primary/20"
