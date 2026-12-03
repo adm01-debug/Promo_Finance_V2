@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import {
   FileText,
@@ -26,6 +26,10 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
 import { formatCurrency, formatDate } from '@/lib/formatters';
 import { cn } from '@/lib/utils';
 import { useVirtualRows } from '@/hooks/useVirtualRows';
+import {
+  useVirtualListScrollRestoration,
+  virtualizerComoLista,
+} from '@/hooks/useVirtualListScrollRestoration';
 
 import type { Dispatch, SetStateAction } from 'react';
 import type { TransacaoExtrato } from '@/hooks/conciliacaoPage.types';
@@ -73,6 +77,29 @@ export function ConciliacaoPendentesConteudo({
     const idx = sortedTransacoes.findIndex((t) => t.id === txId);
     if (idx >= 0) virtualizer.scrollToIndex(idx, { align: 'center' });
   }, [enabled, txId, sortedTransacoes, virtualizer]);
+
+  // N-020: Voltar devolve a lista à transação em que o usuário estava (o
+  // NavigationTracker só restaura o scroll da janela; aqui a rolagem é do
+  // container). Reaproveita o mesmo mecanismo de /movimentacoes — a lista lá é
+  // react-window, aqui é @tanstack/react-virtual, então o adaptador traduz
+  // `scrollToRow` em `scrollToIndex`. Deep-link `?txId=` tem precedência: o
+  // efeito acima já posiciona a lista.
+  const adaptadorLista = useMemo(() => virtualizerComoLista(virtualizer), [virtualizer]);
+  const registrarPrimeiraLinha = useVirtualListScrollRestoration(
+    'conciliacao-pendentes',
+    adaptadorLista,
+    enabled ? sortedTransacoes.length : 0,
+    enabled && !txId
+  );
+
+  // @tanstack/react-virtual não tem `onRowsRendered`: o primeiro item virtual
+  // (já incluindo o overscan, como o startIndex do react-window) faz o papel.
+  const itensVirtuais = virtualizer.getVirtualItems();
+  const primeiraLinhaVisivel = itensVirtuais.length > 0 ? itensVirtuais[0].index : undefined;
+  useEffect(() => {
+    if (primeiraLinhaVisivel === undefined) return;
+    registrarPrimeiraLinha({ startIndex: primeiraLinhaVisivel });
+  }, [primeiraLinhaVisivel, registrarPrimeiraLinha]);
 
   const renderCartao = (transacao: (typeof sortedTransacoes)[number]) => {
     const isCredito = transacao.tipo === 'credito';
@@ -255,7 +282,7 @@ export function ConciliacaoPendentesConteudo({
   return (
     <div ref={parentRef} className="max-h-[70vh] overflow-auto">
       <div className="relative w-full" style={{ height: virtualizer.getTotalSize() }}>
-        {virtualizer.getVirtualItems().map((vi) => {
+        {itensVirtuais.map((vi) => {
           const transacao = sortedTransacoes[vi.index];
           return (
             <div

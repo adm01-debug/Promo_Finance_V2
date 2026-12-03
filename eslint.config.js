@@ -12,6 +12,7 @@ import noDateOnlyConstructor from './eslint-rules/no-date-only-constructor.js';
 import iconButtonNeedsLabel from './eslint-rules/icon-button-needs-label.js';
 import queryHandlesError from './eslint-rules/query-handles-error.js';
 import noRawWhiteAlpha from './eslint-rules/no-raw-white-alpha.js';
+import noLocaleSemIdioma from './eslint-rules/no-locale-sem-idioma.js';
 
 export default tseslint.config(
   {
@@ -48,6 +49,7 @@ export default tseslint.config(
           'icon-button-needs-label': iconButtonNeedsLabel,
           'query-handles-error': queryHandlesError,
           'no-raw-white-alpha': noRawWhiteAlpha,
+          'no-locale-sem-idioma': noLocaleSemIdioma,
         },
       },
       'jsx-a11y': jsxA11y,
@@ -130,6 +132,13 @@ export default tseslint.config(
       // border-/ring-/divide-/bg-/text-white/NN somem no tema claro. Use
       // border-line / border-line-2 (tokens Vela que trocam com o tema).
       'local/no-raw-white-alpha': 'error',
+
+      // ─── Data e número no idioma do navegador (E-027) ──────────────────────
+      // toLocaleDateString()/toLocaleString() sem locale seguem o idioma do
+      // navegador: 02/12/2026 vira 12/2/2026 em en-US e 1.234 vira 1,234.
+      // Use formatDate/formatDateTime/formatNumber (src/lib/formatters).
+      // Sem allowlist: ocorrência nova reprova o lint.
+      'local/no-locale-sem-idioma': 'error',
 
       // ─── Fonte única de configuração ───────────────────────────────────────────────────────────────────────────────────────
       // Nenhum arquivo pode ler `import.meta.env.VITE_*` diretamente.
@@ -254,6 +263,9 @@ export default tseslint.config(
       'src/pages/OrcamentoEvento.tsx',
       'src/components/admin/sso/SSOProvidersList.tsx',
       'src/pages/admin/AuditoriaIA.tsx',
+      'src/pages/Orcamentos.tsx',
+      'src/pages/Vendedores.tsx',
+      'src/pages/DashboardEmpresa.tsx',
     ],
     rules: {
       'local/query-handles-error': 'error',
