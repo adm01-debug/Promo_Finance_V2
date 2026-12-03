@@ -23,7 +23,10 @@ Deno.test('resolve a unica empresa ativa vinculada ao usuario', async () => {
 Deno.test('com dois vinculos devolve a empresa padrao do usuario', async () => {
   // A consulta ordena por is_default desc e limita a 1: o fake devolve a linha
   // que o Postgres entregaria nesse caso.
-  const cliente = clienteFake({ data: { empresa_id: 'emp-padrao', is_default: true }, error: null });
+  const cliente = clienteFake({
+    data: { empresa_id: 'emp-padrao', is_default: true },
+    error: null,
+  });
   assertEquals(await resolverEmpresaDoUsuario(cliente, 'user-1'), 'emp-padrao');
 });
 
