@@ -53,9 +53,18 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 | 035   | Gate: FK nova nasce com índice                                           | 8    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 036   | Migration declara os 4 DROP POLICY que produção já aplicou fora do…      | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 037   | Migration declara os REVOKE EXECUTE que produção já aplicou fora do…     | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
+<<<<<<< HEAD
 | 038   | Gates de integridade 07_exec_grants e 02_rls passam a rodar no CI        | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 039   | notas_fiscais_ocr: trocar a policy FOR ALL sem papel por uma policy por… | 1    | sim       | em PR     | [#712](https://github.com/adm01-debug/Promo_Finance_V2/pull/712) | —         | ver bloco `039`; falta aplicar em produção (DDL)                   |
 | 040   | fechamentos_tributarios: exigir papel para inserir e alterar fechamento  | 1    | sim       | em PR     | [#712](https://github.com/adm01-debug/Promo_Finance_V2/pull/712) | —         | ver bloco `040`; falta aplicar em produção (DDL)                   |
+=======
+<<<<<<< HEAD
+=======
+| 038   | Gates de integridade 07_exec_grants e 02_rls passam a rodar no CI        | 1    | aguardando o dono | em PR     | `claude/feat-gates-28-29-integral-261203-2030` — [#710](https://github.com/adm01-debug/Promo_Finance_V2/pull/702) | `fa3d4a017` | ver bloco `038`                                     |
+>>>>>>> 9c7a0f437 (docs(qa-038): registra o número da PR no ledger)
+| 039   | notas_fiscais_ocr: trocar a policy FOR ALL sem papel por uma policy por… | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
+| 040   | fechamentos_tributarios: exigir papel para inserir e alterar fechamento  | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
+>>>>>>> 8ac107f17 (docs(qa-038): registra o número da PR no ledger)
 | 041   | clientes: exigir papel para alterar e apagar cliente                     | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 042   | Gate: policy de escrita sem papel ao lado de policy de escrita com…      | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 043   | acessos_suspeitos e analises_credito: remover o escape empresa_id IS…    | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
