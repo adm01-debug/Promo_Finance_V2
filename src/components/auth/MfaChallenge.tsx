@@ -68,6 +68,7 @@ export function MfaChallenge() {
                 value={codigo}
                 onChange={(e) => setCodigo(e.target.value.replace(/\D/g, ''))}
                 placeholder="000000"
+                // eslint-disable-next-line jsx-a11y/no-autofocus -- tela de passo único: o código MFA é a única ação possível
                 autoFocus
               />
             </div>

@@ -69,7 +69,7 @@ export function ContasReceberTableRow({
       data-highlight-id={conta.id}
       {...animationProps}
       className={cn(
-        'group transition-all duration-500 border-white/5 relative overflow-hidden',
+        'group transition-all duration-500 border-line relative overflow-hidden',
         isSelected ? 'bg-primary/10 shadow-inner' : 'hover:bg-card/[0.04]'
       )}
     >

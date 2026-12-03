@@ -87,7 +87,7 @@ function token(nome: string) {
   return getComputedStyle(document.documentElement).getPropertyValue(nome).trim();
 }
 
-describe('high-contrast.css (N-052)', () => {
+describe('high-contrast.css (N-052, N-088, E-100)', () => {
   it('usa a query da especificação (more), não o valor obsoleto high', () => {
     expect(blocoAltoContraste()).toBeDefined();
     let obsoleta = false;
@@ -110,6 +110,8 @@ describe('high-contrast.css (N-052)', () => {
         '--sidebar-border',
         '--muted-foreground',
         '--ring',
+        '--card',
+        '--primary',
       ]) {
         expect(token(nome), nome).toMatch(TRIPLET);
       }
@@ -141,10 +143,60 @@ describe('high-contrast.css (N-052)', () => {
         ['--sidebar-border', '--sidebar-background'],
         ['--ring', '--background'],
         ['--ring', '--card'],
+        ['--primary', '--background'],
       ];
       for (const [fg, bg] of naoTexto) {
         expect(contraste(token(fg), token(bg)), `${fg} x ${bg}`).toBeGreaterThanOrEqual(3);
       }
+      expect(
+        contraste(token('--primary-foreground'), token('--primary')),
+        '--primary-foreground x --primary'
+      ).toBeGreaterThanOrEqual(4.5);
+    }
+  );
+
+  // E-100: telas Vela (bg-bg-*, text-t*, border-line, acc) não passam pelos
+  // tokens shadcn; o canal --x-rgb também precisa ser sobrescrito.
+  it.each(['', 'dark', 'light'])(
+    'tema "%s": tokens Vela também ficam em alto contraste',
+    (tema) => {
+      document.documentElement.className = tema;
+      forcarMediaQuery();
+      const rgb = (nome: string) => {
+        const m = /^(\d+) (\d+) (\d+)$/.exec(token(nome));
+        if (!m) throw new Error(`${nome} não é canal RGB: "${token(nome)}"`);
+        return m.slice(1).map(Number) as [number, number, number];
+      };
+      const rgbParaHsl = ([r, g, b]: [number, number, number]) => {
+        const [rr, gg, bb] = [r / 255, g / 255, b / 255];
+        const max = Math.max(rr, gg, bb);
+        const min = Math.min(rr, gg, bb);
+        const l = (max + min) / 2;
+        if (max === min) return `0 0% ${(l * 100).toFixed(4)}%`;
+        const d = max - min;
+        const sat = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        let h = 0;
+        if (max === rr) h = (gg - bb) / d + (gg < bb ? 6 : 0);
+        else if (max === gg) h = (bb - rr) / d + 2;
+        else h = (rr - gg) / d + 4;
+        return `${(h * 60).toFixed(4)} ${(sat * 100).toFixed(4)}% ${(l * 100).toFixed(4)}%`;
+      };
+      const c = (a: string, b: string) => contraste(rgbParaHsl(rgb(a)), rgbParaHsl(rgb(b)));
+      for (const fundo of [
+        '--bg-0-rgb',
+        '--bg-1-rgb',
+        '--bg-2-rgb',
+        '--bg-3-rgb',
+        '--bg-inset-rgb',
+      ]) {
+        for (const texto of ['--t0-rgb', '--t1-rgb', '--t2-rgb']) {
+          expect(c(texto, fundo), `${texto} x ${fundo}`).toBeGreaterThanOrEqual(4.5);
+        }
+        expect(c('--acc-rgb', fundo), `--acc-rgb x ${fundo}`).toBeGreaterThanOrEqual(4.5);
+      }
+      // Bordas Vela opacas (sem alfa) - eram rgba 0.07/0.13, invisíveis.
+      expect(token('--line')).toMatch(/^rgb\((0 0 0|255 255 255)\)$/);
+      expect(token('--line-2')).toMatch(/^rgb\((0 0 0|255 255 255)\)$/);
     }
   );
 });

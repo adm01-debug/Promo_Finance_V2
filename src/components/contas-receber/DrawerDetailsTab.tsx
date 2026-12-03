@@ -123,7 +123,7 @@ export function DrawerDetailsTab({ conta, overdueDays }: Props) {
         <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/60">
           Entity Data
         </h4>
-        <div className="flex items-center gap-4 p-4 rounded-2xl bg-card/5 border border-white/5 group hover:border-primary/30 transition-all">
+        <div className="flex items-center gap-4 p-4 rounded-2xl bg-card/5 border border-line group hover:border-primary/30 transition-all">
           <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center group-hover:scale-110 transition-transform">
             <Building2 className="h-6 w-6 text-primary" />
           </div>
@@ -144,7 +144,7 @@ export function DrawerDetailsTab({ conta, overdueDays }: Props) {
           Timeline Matrix
         </h4>
         <div className="grid grid-cols-2 gap-4">
-          <div className="p-4 rounded-2xl bg-card/5 border border-white/5">
+          <div className="p-4 rounded-2xl bg-card/5 border border-line">
             <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">
               Emissão
             </span>
@@ -155,7 +155,7 @@ export function DrawerDetailsTab({ conta, overdueDays }: Props) {
               'p-4 rounded-2xl border',
               overdueDays > 0 && conta.status !== 'pago'
                 ? 'bg-destructive/5 border-destructive/20'
-                : 'bg-card/5 border-white/5'
+                : 'bg-card/5 border-line'
             )}
           >
             <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">
@@ -206,7 +206,7 @@ export function DrawerDetailsTab({ conta, overdueDays }: Props) {
           <DetailRow label="Settlement Account" value={conta.contas_bancarias?.banco} />
 
           {conta.chave_pix && (
-            <div className="flex justify-between items-center p-3 rounded-xl bg-card/5 border border-white/5">
+            <div className="flex justify-between items-center p-3 rounded-xl bg-card/5 border border-line">
               <span className="text-xs font-bold text-muted-foreground/60 uppercase tracking-widest">
                 Chave PIX
               </span>
@@ -229,7 +229,7 @@ export function DrawerDetailsTab({ conta, overdueDays }: Props) {
           <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/60">
             Audit Notes
           </h4>
-          <div className="p-4 rounded-2xl bg-card/5 border border-white/5 text-sm text-muted-foreground italic leading-relaxed">
+          <div className="p-4 rounded-2xl bg-card/5 border border-line text-sm text-muted-foreground italic leading-relaxed">
             {conta.observacoes}
           </div>
         </div>
@@ -241,7 +241,7 @@ export function DrawerDetailsTab({ conta, overdueDays }: Props) {
 function DetailRow({ label, value }: { label: string; value: string | null | undefined }) {
   if (!value) return null;
   return (
-    <div className="flex justify-between items-center p-3 px-4 rounded-xl bg-card/5 border border-white/5">
+    <div className="flex justify-between items-center p-3 px-4 rounded-xl bg-card/5 border border-line">
       <span className="text-[10px] font-black text-muted-foreground/60 uppercase tracking-[0.15em]">
         {label}
       </span>

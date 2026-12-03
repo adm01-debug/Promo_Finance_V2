@@ -24,7 +24,7 @@ export function StatCard({
         ? 'text-destructive bg-destructive/5 border-destructive/20 shadow-lg shadow-destructive/10'
         : tone === 'warning'
           ? 'text-warning bg-warning/5 border-warning/20 shadow-lg shadow-warning/10'
-          : 'text-foreground bg-card/5 border-white/10 shadow-2xl';
+          : 'text-foreground bg-card/5 border-line-2 shadow-2xl';
 
   return (
     <motion.div

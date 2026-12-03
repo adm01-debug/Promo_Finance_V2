@@ -9,6 +9,7 @@ import {
 } from 'date-fns';
 import type { AdvancedFilters } from '@/components/ui/advanced-filters';
 import type { ContaPagarType } from './useContasPagarLogic.types';
+import { parseDateOnly } from '@/lib/formatters';
 
 // conta_pagar_id e status vêm do banco podendo ser null (montarAprovacaoStatusMap devolve exatamente isso)
 export type AprovacaoStatusMap = ReadonlyMap<string | null, string | null>;
@@ -84,7 +85,7 @@ export function calcularKpisContasPagar<C extends ContaKpi>(
   const countPendentesAprovacao = contasPendentesAprovacao.length;
 
   const aprovacoesUrgentes = contasPendentesAprovacao.filter((c) => {
-    const dataVenc = new Date(c.data_vencimento);
+    const dataVenc = parseDateOnly(c.data_vencimento);
     const hoje = new Date();
     hoje.setHours(0, 0, 0, 0);
     dataVenc.setHours(0, 0, 0, 0);
@@ -135,11 +136,11 @@ export function filtrarContasPagar(
 
     let matchesAdvanced = true;
     if (advancedFilters.dataVencimentoInicio) {
-      const vencimento = new Date(c.data_vencimento);
+      const vencimento = parseDateOnly(c.data_vencimento);
       matchesAdvanced = vencimento >= advancedFilters.dataVencimentoInicio;
     }
     if (advancedFilters.dataVencimentoFim) {
-      const vencimento = new Date(c.data_vencimento);
+      const vencimento = parseDateOnly(c.data_vencimento);
       matchesAdvanced = matchesAdvanced && vencimento <= advancedFilters.dataVencimentoFim;
     }
     if (advancedFilters.valorMinimo !== undefined) {
@@ -179,7 +180,7 @@ export function ordenarContasPagar(
 
     if (!pendente) return 999;
 
-    const dataVenc = new Date(conta.data_vencimento);
+    const dataVenc = parseDateOnly(conta.data_vencimento);
     const hoje = new Date();
     hoje.setHours(0, 0, 0, 0);
     dataVenc.setHours(0, 0, 0, 0);
@@ -192,12 +193,18 @@ export function ordenarContasPagar(
         const prioA = calcularPrioridadeAprovacao(a);
         const prioB = calcularPrioridadeAprovacao(b);
         if (prioA !== prioB) return prioA - prioB;
-        return new Date(a.data_vencimento).getTime() - new Date(b.data_vencimento).getTime();
+        return (
+          parseDateOnly(a.data_vencimento).getTime() - parseDateOnly(b.data_vencimento).getTime()
+        );
       }
       case 'vencimento':
-        return new Date(a.data_vencimento).getTime() - new Date(b.data_vencimento).getTime();
+        return (
+          parseDateOnly(a.data_vencimento).getTime() - parseDateOnly(b.data_vencimento).getTime()
+        );
       case 'vencimento_desc':
-        return new Date(b.data_vencimento).getTime() - new Date(a.data_vencimento).getTime();
+        return (
+          parseDateOnly(b.data_vencimento).getTime() - parseDateOnly(a.data_vencimento).getTime()
+        );
       case 'valor':
         return b.valor - a.valor;
       case 'valor_asc':
@@ -205,7 +212,9 @@ export function ordenarContasPagar(
       case 'fornecedor':
         return (a.fornecedor_nome ?? '').localeCompare(b.fornecedor_nome ?? '');
       default:
-        return new Date(a.data_vencimento).getTime() - new Date(b.data_vencimento).getTime();
+        return (
+          parseDateOnly(a.data_vencimento).getTime() - parseDateOnly(b.data_vencimento).getTime()
+        );
     }
   });
 }

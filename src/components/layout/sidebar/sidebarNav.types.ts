@@ -1,7 +1,12 @@
 import type { ElementType } from 'react';
 
 export interface NavItem {
-  label: string;
+  /**
+   * Omitido = nome da rota em ROUTE_META (getRouteMenuLabel) — o mesmo do
+   * título da aba, do breadcrumb e dos recentes. Explícito só para itens
+   * com âncora (#seção), que apontam para um trecho e não para a tela.
+   */
+  label?: string;
   icon: ElementType;
   href: string;
   badge?: number;

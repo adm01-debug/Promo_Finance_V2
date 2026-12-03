@@ -16,7 +16,7 @@ import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
-import { Link } from 'react-router-dom';
+import { BackButton } from '@/components/navigation/BackButton';
 
 export default function StatusPage() {
   const { data: healthData } = useQuery({
@@ -159,12 +159,12 @@ export default function StatusPage() {
               <Globe className="h-5 w-5 text-primary" />
               Status por Serviço
             </h3>
-            <Badge variant="outline" className="border-white/20 text-foreground/40">
+            <Badge variant="outline" className="border-line-2 text-foreground/40">
               Atualizado agora
             </Badge>
           </div>
           <CardContent className="p-0">
-            <div className="divide-y divide-white/5">
+            <div className="divide-y divide-line">
               {dynamicServices.map((service) => (
                 <div
                   key={service.id}
@@ -221,11 +221,7 @@ export default function StatusPage() {
 
         {/* Footer */}
         <div className="pt-12 border-t border-border text-center">
-          <Link to="/">
-            <Button variant="ghost" className="text-foreground/40 hover:text-foreground">
-              Voltar para o App
-            </Button>
-          </Link>
+          <BackButton placement="page" showLabel fallbackPath="/" />
         </div>
       </div>
     </div>

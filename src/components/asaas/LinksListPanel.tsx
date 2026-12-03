@@ -20,6 +20,7 @@ import { useAsaas } from '@/hooks/useAsaas';
 import { formatCurrency } from '@/lib/currency';
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
+import { urlExternaSegura } from '@/lib/open-external';
 
 interface Props {
   empresaId?: string;
@@ -161,7 +162,11 @@ export function LinksListPanel({ empresaId }: Props) {
                                 asChild
                                 title="Abrir link"
                               >
-                                <a href={link.url} target="_blank" rel="noopener noreferrer">
+                                <a
+                                  href={urlExternaSegura(link.url) ?? undefined}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                >
                                   <ExternalLink className="h-3.5 w-3.5" />
                                 </a>
                               </Button>

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
@@ -51,6 +52,7 @@ export function CancelamentoNFe({ nota, onClose }: CancelamentoNFeProps) {
   const [isProcessing] = useState(false);
   const [currentStep] = useState('');
   const [sefazResponse] = useState<SefazResponse | null>(null);
+  const [confirmar, setConfirmar] = useState(false);
 
   const caracteresMinimos = 15;
   const caracteresRestantes = caracteresMinimos - justificativa.length;
@@ -72,6 +74,7 @@ export function CancelamentoNFe({ nota, onClose }: CancelamentoNFeProps) {
   // cancelarNFe(...)` com sefazConfirmado:false, que a RPC rejeita e cujo erro
   // ninguem consumia.
   const handleCancelar = () => {
+    setConfirmar(false);
     toast.error(
       'Cancelamento indisponível: a integração SEFAZ ainda precisa ser homologada e confirmar protocolo real.'
     );
@@ -249,7 +252,9 @@ export function CancelamentoNFe({ nota, onClose }: CancelamentoNFeProps) {
         {!sefazResponse?.success && (
           <Button
             variant="destructive"
-            onClick={handleCancelar}
+            // Cancelar é irreversível: passa por confirmação com o número
+            // digitado (N-132) — barreira pronta para a homologação SEFAZ.
+            onClick={() => setConfirmar(true)}
             disabled
             className="gap-2"
             title={
@@ -263,6 +268,22 @@ export function CancelamentoNFe({ nota, onClose }: CancelamentoNFeProps) {
           </Button>
         )}
       </div>
+
+      <ConfirmDialog
+        open={confirmar}
+        onOpenChange={setConfirmar}
+        variant="danger"
+        title="Cancelar esta NF-e?"
+        description={`Emitente ${nota.emitenteNome} · NF-e ${nota.numero} · série ${
+          nota.serie
+        } · ${nota.destinatarioNome} · ${formatCurrency(
+          nota.valorTotal
+        )}. O cancelamento é definitivo e fica registrado na SEFAZ.`}
+        confirmationText={nota.numero}
+        confirmText="Cancelar NF-e"
+        cancelText="Voltar"
+        onConfirm={handleCancelar}
+      />
     </div>
   );
 }

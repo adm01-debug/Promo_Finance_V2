@@ -17,6 +17,7 @@ import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { formatCurrency } from '@/lib/formatters';
 import { cn } from '@/lib/utils';
+import { clickable } from '@/lib/clickable';
 
 interface Props {
   cargaTributaria: number;
@@ -104,7 +105,7 @@ export function HeroKPIs({
               colorClasses.primary.bg,
               colorClasses.primary.glow
             )}
-            onClick={() => onKPIClick?.('metricas')}
+            {...clickable(onKPIClick && (() => onKPIClick('metricas')))}
           >
             <div className="absolute top-0 right-0 w-20 sm:w-32 h-20 sm:h-32 bg-gradient-to-br from-primary/10 to-transparent rounded-bl-full" />
             <CardHeader className="pb-1 sm:pb-2 p-3 sm:p-6">
@@ -159,7 +160,7 @@ export function HeroKPIs({
               colorClasses.green.bg,
               colorClasses.green.glow
             )}
-            onClick={() => onKPIClick?.('creditos')}
+            {...clickable(onKPIClick && (() => onKPIClick('creditos')))}
           >
             <div className="absolute top-0 right-0 w-20 sm:w-32 h-20 sm:h-32 bg-gradient-to-br from-success/10 to-transparent rounded-bl-full" />
             <CardHeader className="pb-1 sm:pb-2 p-3 sm:p-6">

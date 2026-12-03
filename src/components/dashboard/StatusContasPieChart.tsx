@@ -37,7 +37,7 @@ function CustomTooltip({ active, payload }: { active?: boolean; payload?: Status
     <div className="bg-popover/95 backdrop-blur-md border border-border/60 rounded-xl p-3.5 shadow-xl text-xs space-y-1.5 min-w-[160px]">
       <div className="flex items-center gap-2">
         <div
-          className="h-3 w-3 rounded-full ring-1 ring-white/10"
+          className="h-3 w-3 rounded-full ring-1 ring-line-2"
           style={{ background: data.payload.fill }}
         />
         <span className="font-semibold text-foreground">{data.name}</span>
@@ -74,7 +74,7 @@ export function StatusContasPieChart({ statusContasPagar }: StatusContasPieChart
 
   return (
     <motion.div variants={itemVariants}>
-      <Card className="h-[400px] sm:h-[450px] md:h-[500px] overflow-hidden border-none bg-background/20 backdrop-blur-3xl shadow-xl ring-1 ring-white/10 rounded-[2.5rem]">
+      <Card className="h-[400px] sm:h-[450px] md:h-[500px] overflow-hidden border-none bg-background/20 backdrop-blur-3xl shadow-xl ring-1 ring-line-2 rounded-[2.5rem]">
         <CardHeader className="pb-4 p-6 sm:p-8 md:p-10">
           <CardTitle className="text-lg sm:text-xl md:text-2xl font-black tracking-tighter flex items-center gap-4">
             <div className="h-12 w-12 rounded-[1rem] bg-warning/10 flex items-center justify-center shrink-0 shadow-2xl shadow-warning/10">

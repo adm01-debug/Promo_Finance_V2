@@ -28,7 +28,6 @@ export const Radio = forwardRef<HTMLInputElement, RadioProps>(
               error && 'border-destructive focus:ring-destructive',
               className
             )}
-            aria-invalid={error ? 'true' : 'false'}
             aria-describedby={
               error ? `${radioId}-error` : description ? `${radioId}-description` : undefined
             }

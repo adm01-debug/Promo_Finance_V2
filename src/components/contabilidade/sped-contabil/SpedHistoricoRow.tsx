@@ -203,7 +203,7 @@ export function SpedHistoricoRow({
                 size="sm"
                 variant="outline"
                 onClick={() => onOpenTransmissao(h)}
-                className="h-9 w-9 rounded-xl border-white/5 bg-card/5 hover:bg-primary/20 text-primary transition-all"
+                className="h-9 w-9 rounded-xl border-line bg-card/5 hover:bg-primary/20 text-primary transition-all"
                 title="Registrar transmissão"
               >
                 <Send className="h-4 w-4" />

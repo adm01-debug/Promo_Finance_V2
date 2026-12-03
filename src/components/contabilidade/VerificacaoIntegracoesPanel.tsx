@@ -77,7 +77,7 @@ export function VerificacaoIntegracoesPanel({ empresaId, ano }: Props) {
 
   if (!empresaId) {
     return (
-      <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-2xl rounded-[2.5rem] overflow-hidden ring-1 ring-white/10 relative group p-8">
+      <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-2xl rounded-[2.5rem] overflow-hidden ring-1 ring-line-2 relative group p-8">
         <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent pointer-events-none" />
         <CardHeader className="relative z-10">
           <CardTitle className="flex items-center gap-4 text-2xl font-black tracking-tight">
@@ -129,8 +129,8 @@ export function VerificacaoIntegracoesPanel({ empresaId, ano }: Props) {
       </div>
 
       {/* Resumo por origem */}
-      <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-2xl rounded-[2.5rem] overflow-hidden ring-1 ring-white/10 relative group">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+      <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-2xl rounded-[2.5rem] overflow-hidden ring-1 ring-line-2 relative group">
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent pointer-events-none opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-700" />
         <CardHeader className="p-8 pb-4 relative z-10">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
@@ -153,7 +153,7 @@ export function VerificacaoIntegracoesPanel({ empresaId, ano }: Props) {
                 qc.invalidateQueries({ queryKey: ['verificacao-integracoes', empresaId, ano] })
               }
               disabled={isFetching}
-              className="gap-2 rounded-xl font-bold border-white/10 bg-card/5 hover:bg-card/10 transition-all hover:translate-y-[-2px]"
+              className="gap-2 rounded-xl font-bold border-line-2 bg-card/5 hover:bg-card/10 transition-all hover:translate-y-[-2px]"
             >
               <RefreshCw className={cn('h-4 w-4', isFetching && 'animate-spin')} />
               Reanalisar
@@ -166,7 +166,7 @@ export function VerificacaoIntegracoesPanel({ empresaId, ano }: Props) {
               <RefreshCw className="h-6 w-6 animate-spin mr-3" /> Analisando integridade...
             </div>
           ) : resumos.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-12 text-muted-foreground border border-dashed border-white/10 rounded-[1.5rem] bg-card/[0.02]">
+            <div className="flex flex-col items-center justify-center py-12 text-muted-foreground border border-dashed border-line-2 rounded-[1.5rem] bg-card/[0.02]">
               <Activity className="h-10 w-10 opacity-20 mb-4" />
               <p className="text-sm font-bold uppercase tracking-widest">
                 Nenhum lançamento importado
@@ -179,8 +179,8 @@ export function VerificacaoIntegracoesPanel({ empresaId, ano }: Props) {
       </Card>
 
       {/* Lista detalhada com filtros */}
-      <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-2xl rounded-[2.5rem] overflow-hidden ring-1 ring-white/10 relative group">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+      <Card className="border-none bg-background/20 backdrop-blur-3xl shadow-2xl rounded-[2.5rem] overflow-hidden ring-1 ring-line-2 relative group">
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent pointer-events-none opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-700" />
         <CardHeader className="p-8 pb-4 relative z-10">
           <CardTitle className="text-xl font-black tracking-tight flex items-center gap-3">
             <Activity className="h-6 w-6 text-primary" />
@@ -198,15 +198,15 @@ export function VerificacaoIntegracoesPanel({ empresaId, ano }: Props) {
                 placeholder="Buscar histórico, nº ou ref..."
                 value={busca}
                 onChange={(e) => setBusca(e.target.value)}
-                className="h-12 pl-12 bg-card/5 border-white/5 rounded-2xl font-bold transition-all focus:ring-primary/20"
+                className="h-12 pl-12 bg-card/5 border-line rounded-2xl font-bold transition-all focus:ring-primary/20"
               />
             </div>
             <Select value={origemFiltro} onValueChange={setOrigemFiltro}>
-              <SelectTrigger className="w-[200px] h-12 rounded-2xl border-white/5 bg-card/5 font-bold">
+              <SelectTrigger className="w-[200px] h-12 rounded-2xl border-line bg-card/5 font-bold">
                 <Filter className="h-4 w-4 mr-2 opacity-50" />
                 <SelectValue />
               </SelectTrigger>
-              <SelectContent className="rounded-2xl border-white/10 bg-background/95 backdrop-blur-xl">
+              <SelectContent className="rounded-2xl border-line-2 bg-background/95 backdrop-blur-xl">
                 <SelectItem value="todas">Todas as origens</SelectItem>
                 {origens.map((o) => (
                   <SelectItem key={o} value={o} className="capitalize">
@@ -219,10 +219,10 @@ export function VerificacaoIntegracoesPanel({ empresaId, ano }: Props) {
               value={statusFiltro}
               onValueChange={(v) => setStatusFiltro(v as 'todos' | StatusConsistencia)}
             >
-              <SelectTrigger className="w-[220px] h-12 rounded-2xl border-white/5 bg-card/5 font-bold">
+              <SelectTrigger className="w-[220px] h-12 rounded-2xl border-line bg-card/5 font-bold">
                 <SelectValue />
               </SelectTrigger>
-              <SelectContent className="rounded-2xl border-white/10 bg-background/95 backdrop-blur-xl">
+              <SelectContent className="rounded-2xl border-line-2 bg-background/95 backdrop-blur-xl">
                 <SelectItem value="todos">Todos os status</SelectItem>
                 <SelectItem value="ok">Consistentes (D=C)</SelectItem>
                 <SelectItem value="desbalanceado">Desbalanceados</SelectItem>
@@ -230,7 +230,7 @@ export function VerificacaoIntegracoesPanel({ empresaId, ano }: Props) {
                 <SelectItem value="orfao">Órfãos</SelectItem>
               </SelectContent>
             </Select>
-            <div className="text-[10px] font-black uppercase tracking-widest opacity-40 bg-card/5 px-4 py-3 rounded-2xl border border-white/5">
+            <div className="text-[10px] font-black uppercase tracking-widest opacity-40 bg-card/5 px-4 py-3 rounded-2xl border border-line">
               {filtrados.length} / {lancs.length} registros
             </div>
           </div>
@@ -242,10 +242,10 @@ export function VerificacaoIntegracoesPanel({ empresaId, ano }: Props) {
               Nenhum lançamento encontrado com os filtros aplicados.
             </p>
           ) : (
-            <div className="rounded-[2rem] border border-white/5 overflow-hidden bg-card/[0.01] shadow-inner">
+            <div className="rounded-[2rem] border border-line overflow-hidden bg-card/[0.01] shadow-inner">
               <Table>
                 <TableHeader className="bg-card/5">
-                  <TableRow className="border-white/5 hover:bg-transparent">
+                  <TableRow className="border-line hover:bg-transparent">
                     <TableHead className="text-[10px] font-black uppercase tracking-widest p-6">
                       ID / Ref
                     </TableHead>
@@ -284,7 +284,7 @@ export function VerificacaoIntegracoesPanel({ empresaId, ano }: Props) {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: idx * 0.005 }}
                         className={cn(
-                          'border-white/5 hover:bg-card/5 transition-colors group/row',
+                          'border-line hover:bg-card/5 transition-colors group/row',
                           l.status_consistencia !== 'ok' ? 'bg-destructive/[0.03]' : undefined
                         )}
                       >
@@ -337,14 +337,15 @@ export function VerificacaoIntegracoesPanel({ empresaId, ano }: Props) {
                               <Tooltip>
                                 <TooltipTrigger asChild>
                                   <Button
+                                    aria-label="Ver lançamento completo"
                                     variant="ghost"
                                     size="icon"
-                                    className="h-8 w-8 rounded-lg opacity-0 group-hover/row:opacity-100 transition-opacity"
+                                    className="h-8 w-8 rounded-lg opacity-0 group-hover/row:opacity-100 focus-visible:opacity-100 transition-opacity"
                                   >
                                     <ExternalLink className="h-4 w-4 opacity-40 hover:opacity-100" />
                                   </Button>
                                 </TooltipTrigger>
-                                <TooltipContent className="rounded-xl border-white/10 bg-background/95 backdrop-blur-xl">
+                                <TooltipContent className="rounded-xl border-line-2 bg-background/95 backdrop-blur-xl">
                                   <p className="text-[10px] font-black uppercase tracking-widest">
                                     Ver Lançamento Completo
                                   </p>

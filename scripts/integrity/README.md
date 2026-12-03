@@ -12,6 +12,7 @@ Testes pós-deploy contra o projeto Supabase de **staging**. Executados via `run
 | `04_endpoints.sh`                         | Smoke HTTP das Edge Functions críticas (`health`, `cnpja-lookup`, `expert-agent`, `asaas-webhook`, `get-mapbox-token`)                                                 |
 | `05_crons.sql`                            | 33 jobs ativos, schedules batendo com o baseline, execução recente do job de 1 min                                                                                     |
 | `06_secdef.sql` … `15_views_pii_rpcs.sql` | Gates #27–#35 e regressões de hardening (SECURITY DEFINER, EXECUTE por allowlist `baseline/allowed-secdef-exec.json`, escopo de tenant, views, índices, PII, retenção) |
+| `16_isolamento_empresa.sql`               | Inventário do isolamento multi-empresa (ACH-DB-01): tabelas com `empresa_id` cujas policies não citam `empresa_acessivel(`. Baseline 51, medido em 2026-12-03          |
 | `run.sh`                                  | Executa todos os passos `NN_*.sql\|sh` em ordem e agrega JSONL. Exit code = número de fails (teto 255); passo que não roda vira `<passo>.execucao` em `fail`           |
 | `dump-baseline.sh`                        | Regera `baseline/*.json` a partir de `PROD_DB_URL` (somente leitura)                                                                                                   |
 

@@ -73,7 +73,7 @@ export function ContasReceberFilters({
           <SelectTrigger className="border-none bg-transparent hover:bg-card/5 h-12 rounded-xl font-bold text-xs focus:ring-0 transition-all">
             <SelectValue placeholder="Status" />
           </SelectTrigger>
-          <SelectContent className="bg-background/95 backdrop-blur-xl border-white/10 rounded-xl">
+          <SelectContent className="bg-background/95 backdrop-blur-xl border-line-2 rounded-xl">
             <SelectItem value="all">Todos status</SelectItem>
             <SelectItem value="pendente">Pendente</SelectItem>
             <SelectItem value="vencido">Vencido</SelectItem>
@@ -91,7 +91,7 @@ export function ContasReceberFilters({
             <SelectTrigger className="border-none bg-transparent hover:bg-card/5 h-10 rounded-xl font-bold text-xs focus:ring-0">
               <SelectValue placeholder="Empresa" />
             </SelectTrigger>
-            <SelectContent className="bg-background/95 backdrop-blur-xl border-white/10 rounded-xl">
+            <SelectContent className="bg-background/95 backdrop-blur-xl border-line-2 rounded-xl">
               <SelectItem value="all">Todas empresas</SelectItem>
               {empresas.map((e) => (
                 <SelectItem key={e.id} value={e.id}>
@@ -110,7 +110,7 @@ export function ContasReceberFilters({
             <SelectTrigger className="border-none bg-transparent hover:bg-card/5 h-10 rounded-xl font-bold text-xs focus:ring-0">
               <SelectValue placeholder="Forma" />
             </SelectTrigger>
-            <SelectContent className="bg-background/95 backdrop-blur-xl border-white/10 rounded-xl">
+            <SelectContent className="bg-background/95 backdrop-blur-xl border-line-2 rounded-xl">
               <SelectItem value="all">Todas formas</SelectItem>
               <SelectItem value="boleto">Boleto</SelectItem>
               <SelectItem value="pix">PIX</SelectItem>
@@ -130,7 +130,7 @@ export function ContasReceberFilters({
             <SelectTrigger className="border-none bg-transparent hover:bg-card/5 h-10 rounded-xl font-bold text-xs focus:ring-0">
               <SelectValue placeholder="Conta Bancária" />
             </SelectTrigger>
-            <SelectContent className="bg-background/95 backdrop-blur-xl border-white/10 rounded-xl">
+            <SelectContent className="bg-background/95 backdrop-blur-xl border-line-2 rounded-xl">
               <SelectItem value="all">Todas as Contas</SelectItem>
               {contasBancarias.map((cb) => (
                 <SelectItem key={cb.id} value={cb.id}>
@@ -148,7 +148,7 @@ export function ContasReceberFilters({
           <SelectTrigger className="border-none bg-transparent hover:bg-card/5 h-10 rounded-xl font-bold text-xs focus:ring-0">
             <SelectValue placeholder="Centro Custo" />
           </SelectTrigger>
-          <SelectContent className="bg-background/95 backdrop-blur-xl border-white/10 rounded-xl">
+          <SelectContent className="bg-background/95 backdrop-blur-xl border-line-2 rounded-xl">
             <SelectItem value="all">Todos centros</SelectItem>
             {centrosCusto.map((cc) => (
               <SelectItem key={cc.id} value={cc.id}>

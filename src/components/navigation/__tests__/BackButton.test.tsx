@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { BackButton } from '../BackButton';
 import { TooltipProvider } from '@/components/ui/tooltip';
@@ -70,19 +71,57 @@ describe('BackButton', () => {
     expect(screen.getByText('Retornar')).toBeInTheDocument();
   });
 
-  it('renders with different size variants', () => {
-    const { rerender } = renderWithRouter(<BackButton size="sm" />);
-    const btn = screen.getByRole('button', { name: /voltar/i });
-    expect(btn).toBeInTheDocument();
+  it('placement resolve tamanho e variante sem props avulsas', () => {
+    const { rerender } = renderWithRouter(<BackButton placement="header" />);
+    const header = screen.getByRole('button', { name: /voltar/i });
+    // N-063: 44px de alvo de toque no app-bar mobile, não os 28px de `sm`.
+    expect(header.className).toContain('h-11');
+    expect(header.className).toContain('w-11');
+    expect(header.querySelector('svg')?.getAttribute('class')).toContain('h-5');
+    expect(header.parentElement?.className).toContain('-ml-1');
 
     rerender(
       <MemoryRouter initialEntries={['/contas-receber']}>
         <TooltipProvider>
-          <BackButton size="lg" />
+          <BackButton placement="breadcrumb" />
         </TooltipProvider>
       </MemoryRouter>
     );
-    expect(screen.getByRole('button', { name: /voltar/i })).toBeInTheDocument();
+    const breadcrumb = screen.getByRole('button', { name: /voltar/i });
+    expect(breadcrumb.className).toContain('h-7');
+    expect(breadcrumb.parentElement?.className).toContain('shrink-0');
+    expect(breadcrumb.parentElement?.className).not.toContain('-ml-1');
+
+    rerender(
+      <MemoryRouter initialEntries={['/contas-receber']}>
+        <TooltipProvider>
+          <BackButton placement="page" />
+        </TooltipProvider>
+      </MemoryRouter>
+    );
+    const pagina = screen.getByRole('button', { name: /voltar/i });
+    expect(pagina.className).toContain('h-9');
+    expect(pagina.className).toContain('border'); // variant outline
+  });
+
+  it('tooltip com Alt+← também na variante com rótulo', async () => {
+    const user = userEvent.setup();
+    renderWithRouter(<BackButton showLabel />);
+    await user.hover(screen.getByRole('button', { name: /voltar/i }));
+    const tooltip = await screen.findByRole('tooltip');
+    expect(tooltip).toHaveTextContent('Voltar para Dashboard');
+    expect(tooltip).toHaveTextContent('Alt+←');
+  });
+
+  it('com destino fixo anuncia esse destino e não o atalho do Voltar semântico', async () => {
+    const user = userEvent.setup();
+    renderWithRouter(<BackButton showLabel fallbackPath="/contas-pagar?status=vencido" />);
+    const btn = screen.getByRole('button', { name: 'Voltar para Contas a Pagar' });
+    await user.hover(btn);
+    const tooltip = await screen.findByRole('tooltip');
+    expect(tooltip).not.toHaveTextContent('Alt+←');
+    await user.click(btn);
+    expect(mockNavigate).toHaveBeenCalledWith('/contas-pagar?status=vencido');
   });
 
   it('has proper aria-label for accessibility', () => {
@@ -93,10 +132,18 @@ describe('BackButton', () => {
     );
   });
 
-  it('applies custom className', () => {
+  it('applies custom className no wrapper de layout', () => {
     renderWithRouter(<BackButton className="my-custom-class" />);
     const btn = screen.getByRole('button', { name: /voltar/i });
-    expect(btn.className).toContain('my-custom-class');
+    expect(btn.parentElement?.className).toContain('my-custom-class');
+  });
+
+  it('header com rótulo usa o tamanho do Button, não a caixa só-ícone', () => {
+    renderWithRouter(<BackButton placement="header" showLabel />);
+    const btn = screen.getByRole('button', { name: /voltar/i });
+    expect(btn.className).toContain('w-full');
+    expect(btn.className).not.toContain('h-11');
+    expect(btn.querySelector('svg')?.getAttribute('class')).toContain('h-3.5');
   });
 
   it('falls back to "/" for unknown routes', () => {

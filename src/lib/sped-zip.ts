@@ -1,5 +1,3 @@
-import JSZip from 'jszip';
-
 interface ZipParams {
   txtUrl: string;
   fileName: string;
@@ -111,6 +109,8 @@ export async function baixarSpedZip(params: ZipParams) {
   if (!resp.ok) throw new Error('Falha ao baixar o arquivo TXT');
   const txt = await resp.text();
 
+  // E-072: jszip só é baixado no clique de download.
+  const { default: JSZip } = await import('jszip');
   const zip = new JSZip();
   zip.file(fileName, txt);
   zip.file('README.txt', gerarReadme(params));

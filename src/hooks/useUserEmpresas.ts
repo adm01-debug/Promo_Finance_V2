@@ -113,13 +113,19 @@ export function useUserEmpresas() {
 
 const STORAGE_KEY = 'pf:current-empresa-id';
 
+/**
+ * Empresa ativa DESTA aba (sessionStorage, gravado pelo EmpresaScopeContext),
+ * com fallback na chave global. Ler só o localStorage fazia uma aba seguir a
+ * troca de empresa feita em outra (evento 'storage' em useGlobalFinancialFilter).
+ */
 export function getCurrentEmpresaId(): string | null {
-  return localStorage.getItem(STORAGE_KEY);
+  return sessionStorage.getItem(STORAGE_KEY) ?? localStorage.getItem(STORAGE_KEY);
 }
 export async function setCurrentEmpresaId(id: string) {
-  const previousId = localStorage.getItem(STORAGE_KEY);
+  const previousId = getCurrentEmpresaId();
   if (previousId === id) return;
 
+  sessionStorage.setItem(STORAGE_KEY, id);
   localStorage.setItem(STORAGE_KEY, id);
 
   // Registrar auditoria de troca de empresa
@@ -128,11 +134,13 @@ export async function setCurrentEmpresaId(id: string) {
       data: { user },
     } = await supabase.auth.getUser();
     if (user) {
-      const { data: empresa } = await supabase
+      const { data: empresa, error: erroEmpresa } = await supabase
         .from('empresas')
         .select('nome_fantasia, razao_social')
         .eq('id', id)
         .maybeSingle();
+      // Só nomeia a empresa no toast/auditoria: falha não impede a troca.
+      if (erroEmpresa) logger.warn('[useUserEmpresas] nome da empresa indisponível', erroEmpresa);
 
       const nomeEmpresa = empresa?.nome_fantasia || empresa?.razao_social || 'Desconhecida';
 

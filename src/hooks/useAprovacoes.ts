@@ -1,6 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
-import { useToast } from '@/hooks/use-toast';
+import { notify } from '@/lib/notify';
 import { toastApprovalSuccess } from '@/lib/toast-confetti';
 import { mustSucceed } from '@/lib/supabase-write';
 import { exigirEmpresa } from '@/lib/escopoEmpresa';
@@ -36,6 +36,7 @@ export interface SolicitacaoAprovacao {
     fornecedor_nome: string;
     data_vencimento: string;
     status: string;
+    empresa_id?: string | null;
   };
   solicitante?: {
     full_name: string | null;
@@ -139,7 +140,6 @@ export const useConfiguracaoAprovacaoEditavel = (empresaId?: string) => {
 
 export const useUpdateConfiguracaoAprovacao = () => {
   const queryClient = useQueryClient();
-  const { toast } = useToast();
 
   return useMutation({
     mutationFn: async (
@@ -243,17 +243,12 @@ export const useUpdateConfiguracaoAprovacao = () => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['configuracao-aprovacao'] });
       queryClient.invalidateQueries({ queryKey: ['configuracao-aprovacao-editavel'] });
-      toast({
-        title: 'Configuração atualizada',
+      notify.ok('Configuração atualizada', {
         description: 'As configurações de aprovação foram salvas.',
       });
     },
     onError: (error) => {
-      toast({
-        title: 'Erro ao salvar',
-        description: error.message,
-        variant: 'destructive',
-      });
+      notify.err('Erro ao salvar', { description: error.message });
     },
   });
 };
@@ -280,7 +275,6 @@ export const useFluxosNiveis = (empresaId?: string) => {
 
 export const useCriarFluxoNivel = (empresaId?: string) => {
   const queryClient = useQueryClient();
-  const { toast } = useToast();
 
   return useMutation({
     mutationFn: async (
@@ -309,14 +303,13 @@ export const useCriarFluxoNivel = (empresaId?: string) => {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['fluxos-aprovacao-niveis'] });
-      toast({ title: 'Etapa adicionada' });
+      notify.ok('Etapa adicionada');
     },
   });
 };
 
 export const useExcluirFluxoNivel = () => {
   const queryClient = useQueryClient();
-  const { toast } = useToast();
 
   return useMutation({
     mutationFn: async (id: string) => {
@@ -325,14 +318,13 @@ export const useExcluirFluxoNivel = () => {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['fluxos-aprovacao-niveis'] });
-      toast({ title: 'Etapa removida' });
+      notify.ok('Etapa removida');
     },
   });
 };
 
 export const useUpdateFluxoNivel = () => {
   const queryClient = useQueryClient();
-  const { toast } = useToast();
 
   return useMutation({
     mutationFn: async (nivel: Partial<FluxoNivel> & { id: string }) => {
@@ -348,7 +340,7 @@ export const useUpdateFluxoNivel = () => {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['fluxos-aprovacao-niveis'] });
-      toast({ title: 'Fluxo atualizado' });
+      notify.ok('Fluxo atualizado');
     },
   });
 };
@@ -428,7 +420,7 @@ export const useSolicitacoesPendentes = () => {
         .select(
           `
           *,
-          conta_pagar:contas_pagar(id, descricao, valor, fornecedor_nome, data_vencimento, status)
+          conta_pagar:contas_pagar(id, descricao, valor, fornecedor_nome, data_vencimento, status, empresa_id)
         `
         )
         .eq('status', 'pendente')
@@ -442,7 +434,6 @@ export const useSolicitacoesPendentes = () => {
 
 export const useCriarSolicitacaoAprovacao = () => {
   const queryClient = useQueryClient();
-  const { toast } = useToast();
 
   return useMutation({
     mutationFn: async ({
@@ -471,24 +462,16 @@ export const useCriarSolicitacaoAprovacao = () => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['solicitacoes-aprovacao'] });
       queryClient.invalidateQueries({ queryKey: ['solicitacoes-pendentes'] });
-      toast({
-        title: 'Solicitação enviada',
-        description: 'O pagamento foi enviado para aprovação.',
-      });
+      notify.ok('Solicitação enviada', { description: 'O pagamento foi enviado para aprovação.' });
     },
     onError: (error) => {
-      toast({
-        title: 'Erro ao solicitar aprovação',
-        description: error.message,
-        variant: 'destructive',
-      });
+      notify.err('Erro ao solicitar aprovação', { description: error.message });
     },
   });
 };
 
 export const useAprovarSolicitacao = () => {
   const queryClient = useQueryClient();
-  const { toast } = useToast();
 
   return useMutation({
     mutationFn: async (solicitacaoId: string) => {
@@ -509,26 +492,30 @@ export const useAprovarSolicitacao = () => {
         'aprovar a solicitação de pagamento'
       );
     },
-    onSuccess: () => {
+    onSuccess: (_data, solicitacaoId) => {
+      // Conta aprovada, lida do cache antes de invalidar: o toast ganha
+      // "Ver conta" até a linha na lista de contas a pagar (N-077).
+      const contaPagarId = queryClient
+        .getQueryData<SolicitacaoAprovacao[]>(['solicitacoes-pendentes'])
+        ?.find((s) => s.id === solicitacaoId)?.conta_pagar_id;
       queryClient.invalidateQueries({ queryKey: ['solicitacoes-aprovacao'] });
       queryClient.invalidateQueries({ queryKey: ['solicitacoes-pendentes'] });
       queryClient.invalidateQueries({ queryKey: ['contas-pagar'] });
-      // Use confetti toast for approval success
-      toastApprovalSuccess('O pagamento foi aprovado e liberado para execução.');
+      toastApprovalSuccess(
+        'O pagamento foi aprovado e liberado para execução.',
+        contaPagarId
+          ? { label: 'Ver conta', to: `/contas-pagar?highlight=${contaPagarId}` }
+          : undefined
+      );
     },
     onError: (error) => {
-      toast({
-        title: 'Erro ao aprovar',
-        description: error.message,
-        variant: 'destructive',
-      });
+      notify.err('Erro ao aprovar', { description: error.message });
     },
   });
 };
 
 export const useRejeitarSolicitacao = () => {
   const queryClient = useQueryClient();
-  const { toast } = useToast();
 
   return useMutation({
     mutationFn: async ({ solicitacaoId, motivo }: { solicitacaoId: string; motivo: string }) => {
@@ -553,18 +540,11 @@ export const useRejeitarSolicitacao = () => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['solicitacoes-aprovacao'] });
       queryClient.invalidateQueries({ queryKey: ['solicitacoes-pendentes'] });
-      toast({
-        title: 'Pagamento rejeitado',
-        description: 'O pagamento foi rejeitado.',
-        variant: 'destructive',
-      });
+      // Ação do próprio usuário concluída: aviso temporário, não erro persistente.
+      notify.warn('Pagamento rejeitado', { description: 'O pagamento foi rejeitado.' });
     },
     onError: (error) => {
-      toast({
-        title: 'Erro ao rejeitar',
-        description: error.message,
-        variant: 'destructive',
-      });
+      notify.err('Erro ao rejeitar', { description: error.message });
     },
   });
 };

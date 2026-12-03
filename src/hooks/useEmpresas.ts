@@ -2,6 +2,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { logger } from '@/lib/logger';
+import { queryKeys } from '@/lib/query-keys';
 import type { Tables, TablesInsert, TablesUpdate } from '@/integrations/supabase/types';
 
 export type Empresa = Tables<'empresas'>;
@@ -10,7 +11,7 @@ export type EmpresaUpdate = TablesUpdate<'empresas'>;
 
 export function useAllEmpresas(options?: { includeInactive?: boolean }) {
   return useQuery({
-    queryKey: ['empresas', 'all', options?.includeInactive],
+    queryKey: queryKeys.empresas.gestao(options?.includeInactive),
     queryFn: async () => {
       let q = supabase.from('empresas').select('*').order('razao_social');
       if (!options?.includeInactive) q = q.eq('ativo', true);
@@ -32,7 +33,7 @@ export function useCriarEmpresa() {
       return data;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['empresas'] });
+      queryClient.invalidateQueries({ queryKey: queryKeys.empresas.all() });
       toast.success('Empresa cadastrada com sucesso!');
     },
     onError: (error: Error) => {
@@ -58,7 +59,7 @@ export function useAtualizarEmpresa() {
       return result;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['empresas'] });
+      queryClient.invalidateQueries({ queryKey: queryKeys.empresas.all() });
       toast.success('Empresa atualizada com sucesso!');
     },
     onError: (error: Error) => {
@@ -79,7 +80,7 @@ export function useExcluirEmpresa() {
       if (error) throw error;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['empresas'] });
+      queryClient.invalidateQueries({ queryKey: queryKeys.empresas.all() });
       toast.success('Empresa desativada com sucesso!');
     },
     onError: (error: Error) => {
@@ -99,7 +100,7 @@ export function useReativarEmpresa() {
       if (error) throw error;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['empresas'] });
+      queryClient.invalidateQueries({ queryKey: queryKeys.empresas.all() });
       toast.success('Empresa reativada com sucesso!');
     },
     onError: (error: Error) => {

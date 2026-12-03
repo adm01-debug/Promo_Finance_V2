@@ -316,9 +316,10 @@ export const ConfiguracaoAprovacaoCard = () => {
                         <p className="font-mono text-sm">{nivel.aprovadores_obrigatorios}</p>
                       </div>
                       <Button
+                        aria-label="Excluir nível"
                         variant="ghost"
                         size="icon"
-                        className="opacity-0 group-hover:opacity-100 transition-opacity text-destructive"
+                        className="opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity text-destructive"
                         disabled={excluirNivelMutation.isPending}
                         onClick={() => excluirNivelMutation.mutate(nivel.id)}
                       >

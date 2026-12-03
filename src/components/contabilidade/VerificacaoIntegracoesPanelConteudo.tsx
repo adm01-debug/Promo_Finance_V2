@@ -21,10 +21,10 @@ export function VerificacaoIntegracoesPanelConteudo({
   resumos,
 }: VerificacaoIntegracoesPanelConteudoProps) {
   return (
-    <div className="rounded-[2rem] border border-white/5 overflow-hidden bg-card/[0.01] shadow-inner">
+    <div className="rounded-[2rem] border border-line overflow-hidden bg-card/[0.01] shadow-inner">
       <Table>
         <TableHeader className="bg-card/5">
-          <TableRow className="border-white/5 hover:bg-transparent">
+          <TableRow className="border-line hover:bg-transparent">
             <TableHead className="text-[10px] font-black uppercase tracking-widest p-6">
               Origem de Dados
             </TableHead>
@@ -62,7 +62,7 @@ export function VerificacaoIntegracoesPanelConteudo({
                   initial={{ opacity: 0, x: -10 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: idx * 0.05 }}
-                  className="border-white/5 hover:bg-card/5 transition-colors group/row"
+                  className="border-line hover:bg-card/5 transition-colors group/row"
                 >
                   <TableCell className="p-6">
                     <Badge

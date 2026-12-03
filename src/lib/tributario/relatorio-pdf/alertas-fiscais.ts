@@ -4,8 +4,8 @@
 // O badge da tela mostra "N alertas" e o tooltip cabe uma nota por vez: quem
 // precisa discutir a classificacao com o contador nao tinha como levar a lista
 // e a norma junto.
-import jsPDF from 'jspdf';
-import autoTable from 'jspdf-autotable';
+import type jsPDF from 'jspdf';
+import { carregarJsPDF } from '@/lib/jspdf-lazy';
 import type { DivergenciaFiscal } from '@/lib/tributario/validador-ncm-cst';
 import type { FundamentoLegalResumo } from '@/lib/tributario/catalogos/fundamentacao-legal';
 
@@ -75,7 +75,8 @@ export function fundamentosDistintos(nfes: NotaComAlertas[]): FundamentoLegalRes
 const totalAlertas = (nfes: NotaComAlertas[]) =>
   nfes.reduce((total, nota) => total + nota.alertas.length, 0);
 
-export function gerarAlertasFiscaisPdf(nfes: NotaComAlertas[]): jsPDF {
+export async function gerarAlertasFiscaisPdf(nfes: NotaComAlertas[]): Promise<jsPDF> {
+  const { jsPDF, autoTable } = await carregarJsPDF();
   const doc = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'landscape' });
   const largura = doc.internal.pageSize.getWidth();
 
@@ -164,9 +165,9 @@ export function gerarAlertasFiscaisPdf(nfes: NotaComAlertas[]): jsPDF {
   return doc;
 }
 
-export function baixarAlertasFiscaisPdf(
+export async function baixarAlertasFiscaisPdf(
   nfes: NotaComAlertas[],
   arquivo = 'alertas-fiscais.pdf'
-): void {
-  gerarAlertasFiscaisPdf(nfes).save(arquivo);
+): Promise<void> {
+  (await gerarAlertasFiscaisPdf(nfes)).save(arquivo);
 }

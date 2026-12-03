@@ -10,7 +10,7 @@
  * nenhuma delas oferece botao habilitado que prometa ato fiscal.
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 const { mockProcessarSefaz, mockRegistrarEvento, mockToast } = vi.hoisted(() => ({
@@ -51,6 +51,7 @@ vi.mock('framer-motion', () => ({
 import { InutilizacaoNFe } from '../InutilizacaoNFe';
 import { CancelamentoNFe } from '../CancelamentoNFe';
 import { ContingenciaPendingList } from '../contingencia/ContingenciaPendingList';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 
 const NOTA = {
   id: 'n1',
@@ -119,5 +120,62 @@ describe('NF-e nao anuncia ato fiscal que nao aconteceu (F12)', () => {
   it('o mock de notas fiscais nao e mais exportado', async () => {
     const tipos = await import('../nfe-types');
     expect('mockNotasFiscais' in tipos).toBe(false);
+  });
+});
+
+describe('NF-e: ação irreversível exige confirmação por digitação (N-132)', () => {
+  beforeEach(() => vi.clearAllMocks());
+
+  it('ConfirmDialog só habilita confirmar com o texto exato digitado', async () => {
+    const onConfirm = vi.fn();
+    render(
+      <ConfirmDialog
+        open
+        onOpenChange={() => {}}
+        title="Inutilizar?"
+        variant="danger"
+        confirmText="Inutilizar"
+        confirmationText="1054-1060"
+        onConfirm={onConfirm}
+      />
+    );
+    const confirmar = screen.getByRole('button', { name: 'Inutilizar' });
+    expect(confirmar).toBeDisabled();
+    await userEvent.type(screen.getByLabelText(/Digite 1054-1060 para confirmar/), '1054-106');
+    expect(confirmar).toBeDisabled();
+    await userEvent.type(screen.getByLabelText(/Digite 1054-1060 para confirmar/), '0');
+    expect(confirmar).toBeEnabled();
+    await userEvent.click(confirmar);
+    expect(onConfirm).toHaveBeenCalledTimes(1);
+  });
+
+  it('inutilização: envio abre confirmação com empresa, série e faixa e só segue com a faixa digitada', async () => {
+    render(<InutilizacaoNFe />);
+    fireEvent.change(document.getElementById('numeroInicial') as HTMLInputElement, {
+      target: { value: '1054' },
+    });
+    fireEvent.change(document.getElementById('numeroFinal') as HTMLInputElement, {
+      target: { value: '1060' },
+    });
+    fireEvent.submit(document.querySelector('form') as HTMLFormElement);
+
+    const dialogo = await screen.findByRole('dialog', {
+      name: 'Inutilizar esta faixa de numeração?',
+    });
+    expect(dialogo).toHaveTextContent('série 1');
+    expect(dialogo).toHaveTextContent('números 1054-1060 (7 número(s))');
+    expect(dialogo).toHaveTextContent('irreversível');
+    expect(mockToast.error).not.toHaveBeenCalled();
+
+    const confirmar = screen.getByRole('button', { name: 'Inutilizar' });
+    expect(confirmar).toBeDisabled();
+    await userEvent.type(screen.getByLabelText(/Digite 1054-1060 para confirmar/), '1054-1060');
+    await userEvent.click(confirmar);
+
+    // A ação final continua atrás da guarda de homologação: recusa, sem simulador.
+    expect(mockToast.error).toHaveBeenCalledWith(
+      expect.stringContaining('Inutilização indisponível')
+    );
+    expect(mockProcessarSefaz).not.toHaveBeenCalled();
   });
 });

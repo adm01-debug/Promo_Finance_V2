@@ -101,6 +101,7 @@ export function SugestaoMatchCard({
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <Button
+                        aria-label="Ver detalhes"
                         size="icon"
                         variant="ghost"
                         className="h-8 w-8"
@@ -117,6 +118,7 @@ export function SugestaoMatchCard({
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <Button
+                        aria-label="Aprovar match"
                         size="icon"
                         variant="ghost"
                         disabled={mutationPending}
@@ -139,6 +141,7 @@ export function SugestaoMatchCard({
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <Button
+                        aria-label="Rejeitar ou sugerir outro"
                         size="icon"
                         variant="ghost"
                         disabled={mutationPending}
@@ -154,7 +157,12 @@ export function SugestaoMatchCard({
                     <TooltipContent>Rejeitar / Sugerir outro</TooltipContent>
                   </Tooltip>
                   <CollapsibleTrigger asChild>
-                    <Button size="icon" variant="ghost" className="h-8 w-8">
+                    <Button
+                      aria-label={isExpanded ? 'Recolher sugestões' : 'Expandir sugestões'}
+                      size="icon"
+                      variant="ghost"
+                      className="h-8 w-8"
+                    >
                       {isExpanded ? (
                         <ChevronUp className="h-4 w-4" />
                       ) : (
@@ -274,6 +282,7 @@ export function SugestaoMatchCard({
                             Vincular
                           </Button>
                           <Button
+                            aria-label="Rejeitar sugestão"
                             size="icon"
                             variant="ghost"
                             disabled={mutationPending}

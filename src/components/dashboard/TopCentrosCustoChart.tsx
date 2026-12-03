@@ -32,7 +32,7 @@ function CustomTooltip({ active, payload, label }: TooltipProps<number, string>)
         <div key={i} className="flex items-center gap-2 justify-between">
           <div className="flex items-center gap-2">
             <div
-              className="h-2.5 w-2.5 rounded-full ring-1 ring-white/10"
+              className="h-2.5 w-2.5 rounded-full ring-1 ring-line-2"
               style={{ background: entry.color }}
             />
             <span className="text-muted-foreground">{entry.name}</span>
@@ -53,7 +53,7 @@ export function TopCentrosCustoChart({
 }) {
   return (
     <motion.div variants={itemVariants}>
-      <Card className="h-[400px] sm:h-[450px] md:h-[500px] overflow-hidden border-none bg-background/20 backdrop-blur-3xl shadow-xl ring-1 ring-white/10 rounded-[2.5rem]">
+      <Card className="h-[400px] sm:h-[450px] md:h-[500px] overflow-hidden border-none bg-background/20 backdrop-blur-3xl shadow-xl ring-1 ring-line-2 rounded-[2.5rem]">
         <CardHeader className="pb-4 p-6 sm:p-8 md:p-10">
           <CardTitle className="text-lg sm:text-xl md:text-2xl font-black tracking-tighter flex items-center gap-4">
             <div className="h-12 w-12 rounded-[1rem] bg-primary/10 flex items-center justify-center shrink-0 shadow-2xl shadow-primary/10">

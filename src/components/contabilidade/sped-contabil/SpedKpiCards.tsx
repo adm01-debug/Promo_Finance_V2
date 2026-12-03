@@ -24,7 +24,7 @@ export function SpedKpiCards({ historicoFiltrado, ano }: Props) {
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="bg-card/5 border border-white/5 p-6 rounded-[2.5rem] relative overflow-hidden group/kpi"
+        className="bg-card/5 border border-line p-6 rounded-[2.5rem] relative overflow-hidden group/kpi"
       >
         <div className="absolute top-0 right-0 p-6 opacity-[0.03] group-hover/kpi:scale-110 transition-transform">
           <History className="h-20 w-20 text-primary" />
@@ -42,7 +42,7 @@ export function SpedKpiCards({ historicoFiltrado, ano }: Props) {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.1 }}
-        className="bg-card/5 border border-white/5 p-6 rounded-[2.5rem] relative overflow-hidden group/kpi"
+        className="bg-card/5 border border-line p-6 rounded-[2.5rem] relative overflow-hidden group/kpi"
       >
         <div className="absolute top-0 right-0 p-6 opacity-[0.03] group-hover/kpi:scale-110 transition-transform">
           <ShieldCheck className="h-20 w-20 text-success" />
@@ -62,7 +62,7 @@ export function SpedKpiCards({ historicoFiltrado, ano }: Props) {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.2 }}
-        className="bg-card/5 border border-white/5 p-6 rounded-[2.5rem] relative overflow-hidden group/kpi"
+        className="bg-card/5 border border-line p-6 rounded-[2.5rem] relative overflow-hidden group/kpi"
       >
         <div className="absolute top-0 right-0 p-6 opacity-[0.03] group-hover/kpi:scale-110 transition-transform">
           <Layers className="h-20 w-20 text-purple-400" />
@@ -82,7 +82,7 @@ export function SpedKpiCards({ historicoFiltrado, ano }: Props) {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.3 }}
-        className="bg-card/5 border border-white/5 p-6 rounded-[2.5rem] relative overflow-hidden group/kpi"
+        className="bg-card/5 border border-line p-6 rounded-[2.5rem] relative overflow-hidden group/kpi"
       >
         <div className="absolute top-0 right-0 p-6 opacity-[0.03] group-hover/kpi:scale-110 transition-transform">
           <Cpu className="h-20 w-20 text-orange-400" />

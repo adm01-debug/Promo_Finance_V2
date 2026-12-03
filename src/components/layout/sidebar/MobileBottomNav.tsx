@@ -1,15 +1,11 @@
 import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { LayoutDashboard, ArrowDownCircle, ArrowUpCircle, Bot, Menu } from 'lucide-react';
+import { Menu } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useAprovacoesPendentesCount } from '@/hooks/useAprovacoesPendentesCount';
-
-interface BottomNavItem {
-  label: string;
-  icon: React.ElementType;
-  href: string;
-  badge?: number;
-}
+import { getRouteMenuLabel } from '@/lib/navigation';
+import { bottomNavItems } from './mobileBottomNavItems';
+import { sidebarNavItemAriaCurrent } from './sidebarNavState';
 
 interface MobileBottomNavProps {
   onMenuClick: () => void;
@@ -19,31 +15,33 @@ export const MobileBottomNav = ({ onMenuClick }: MobileBottomNavProps) => {
   const location = useLocation();
   const { count: aprovacoesPendentes } = useAprovacoesPendentesCount();
 
-  const navItems: BottomNavItem[] = [
-    { label: 'Home', icon: LayoutDashboard, href: '/' },
-    { label: 'Receber', icon: ArrowDownCircle, href: '/contas-receber' },
-    { label: 'Pagar', icon: ArrowUpCircle, href: '/contas-pagar' },
-    { label: 'Expert', icon: Bot, href: '/expert' },
-  ];
-
   return (
     <nav
       id="mobile-bottom-nav"
       aria-label="Navegação inferior"
-      className="fixed bottom-0 left-0 right-0 z-50 bg-background/40 backdrop-blur-3xl border-t border-white/10 md:hidden pb-[env(safe-area-inset-bottom)] shadow-[0_-20px_50px_rgba(0,0,0,0.3)] ring-1 ring-white/5"
+      className="fixed bottom-0 left-0 right-0 z-50 bg-background/40 backdrop-blur-3xl border-t border-line-2 md:hidden pb-[env(safe-area-inset-bottom)] shadow-[0_-20px_50px_rgba(0,0,0,0.3)] ring-1 ring-line"
     >
       <div className="flex items-center justify-around h-20 px-4">
-        {navItems.map((item) => {
+        {bottomNavItems.map((item) => {
           const Icon = item.icon;
+          // N-065: antes era só match exato, então em rota filha
+          // (`/contas-pagar/bloqueios`) a barra ficava SEM item ativo e sem
+          // `aria-current`. Usa o mesmo helper da sidebar
+          // (sidebarNavState.ts:16), que devolve 'page' no exato e 'location'
+          // na filha — assim o pai segue marcado sem anunciar duas "páginas
+          // atuais" (invariante do N-064).
+          const ariaCurrent = sidebarNavItemAriaCurrent(item.href, location);
           const isActive =
-            location.pathname === item.href ||
-            (item.href === '/' && location.pathname === '/dashboard');
+            ariaCurrent !== undefined || (item.href === '/' && location.pathname === '/dashboard');
 
           return (
             <Link
               key={item.href}
               to={item.href}
-              aria-current={isActive ? 'page' : undefined}
+              aria-current={
+                ariaCurrent ??
+                (item.href === '/' && location.pathname === '/dashboard' ? 'page' : undefined)
+              }
               className="flex flex-col items-center justify-center flex-1 py-2 relative min-w-0"
             >
               <motion.div
@@ -81,7 +79,7 @@ export const MobileBottomNav = ({ onMenuClick }: MobileBottomNavProps) => {
                     isActive ? 'font-black' : 'font-bold opacity-60'
                   )}
                 >
-                  {item.label}
+                  {item.label ?? getRouteMenuLabel(item.href)}
                 </span>
               </motion.div>
             </Link>
@@ -89,8 +87,20 @@ export const MobileBottomNav = ({ onMenuClick }: MobileBottomNavProps) => {
         })}
 
         {/* Dynamic Menu Button */}
+        {/* N-066: o nome acessível vem do `aria-label`, não do conteúdo — o
+            contador dentro do botão entrava nele como "3 Menu", sem dizer de
+            que eram os 3. Como `aria-label` sobrescreve o interior, o número
+            precisa entrar AQUI (um `sr-only` dentro do botão não seria lido).
+            `aria-haspopup` diz que o toque abre um menu, não navega. */}
         <button
+          type="button"
           onClick={onMenuClick}
+          aria-label={
+            aprovacoesPendentes > 0
+              ? `Abrir menu, ${aprovacoesPendentes === 1 ? '1 aprovação pendente' : `${aprovacoesPendentes} aprovações pendentes`}`
+              : 'Abrir menu'
+          }
+          aria-haspopup="menu"
           className="flex flex-col items-center justify-center flex-1 py-2 min-w-0"
         >
           <motion.div
@@ -100,7 +110,10 @@ export const MobileBottomNav = ({ onMenuClick }: MobileBottomNavProps) => {
             <div className="relative">
               <Menu className="h-6 w-6" />
               {aprovacoesPendentes > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 h-5 w-5 bg-destructive text-primary-foreground rounded-full text-[10px] flex items-center justify-center font-black shadow-lg ring-2 ring-background">
+                <span
+                  aria-hidden="true"
+                  className="absolute -top-1.5 -right-1.5 h-5 w-5 bg-destructive text-primary-foreground rounded-full text-[10px] flex items-center justify-center font-black shadow-lg ring-2 ring-background"
+                >
                   {aprovacoesPendentes > 9 ? '9+' : aprovacoesPendentes}
                 </span>
               )}

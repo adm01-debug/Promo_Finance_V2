@@ -39,13 +39,13 @@ export function DetailsDialog({ open, onOpenChange, selectedBlock }: DetailsDial
 
         <div className="grid gap-6 py-6">
           <div className="grid grid-cols-2 gap-4">
-            <div className="p-4 rounded-2xl bg-card/[0.03] border border-white/5 space-y-1">
+            <div className="p-4 rounded-2xl bg-card/[0.03] border border-line space-y-1">
               <span className="text-[10px] uppercase font-black text-muted-foreground/60 tracking-widest">
                 ID do Evento
               </span>
               <p className="text-xs font-mono truncate">{selectedBlock?.id}</p>
             </div>
-            <div className="p-4 rounded-2xl bg-card/[0.03] border border-white/5 space-y-1">
+            <div className="p-4 rounded-2xl bg-card/[0.03] border border-line space-y-1">
               <span className="text-[10px] uppercase font-black text-muted-foreground/60 tracking-widest">
                 Tipo de Bloqueio
               </span>
@@ -75,8 +75,8 @@ export function DetailsDialog({ open, onOpenChange, selectedBlock }: DetailsDial
               )}
             </div>
 
-            <div className="p-5 rounded-2xl bg-black/40 border border-white/5 font-mono text-xs overflow-hidden relative group">
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+            <div className="p-5 rounded-2xl bg-black/40 border border-line font-mono text-xs overflow-hidden relative group">
+              <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity" />
               <p className="text-primary font-black mb-2 flex items-center gap-2">
                 <Lock className="h-3 w-3" /> KEY:{' '}
                 {selectedBlock?.dados_tentativa?.idempotency_key || 'GERADA_PELO_SISTEMA'}
@@ -104,7 +104,7 @@ export function DetailsDialog({ open, onOpenChange, selectedBlock }: DetailsDial
         <DialogFooter className="gap-3 sm:gap-0">
           <Button
             variant="ghost"
-            className="rounded-xl font-bold border-white/5 h-12 px-6"
+            className="rounded-xl font-bold border-line h-12 px-6"
             onClick={() => onOpenChange(false)}
           >
             Fechar
