@@ -47,7 +47,7 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 | 029   | Impedir a volta do registry privado ao lock                              | 8    | não       | concluída | [#671](https://github.com/adm01-debug/Promo_Finance_V2/pull/671) | `d5ecda5` | ver bloco `029`                                                      |
 | 030   | Gate: endereço privado no lockfile                                       | 8    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 031   | Declarar um único gerenciador de pacotes                                 | 8    | não       | em PR     | [#672](https://github.com/adm01-debug/Promo_Finance_V2/pull/672) | —         | ver bloco `031`                                                      |
-| 032   | `gerar_lancamento_contabil_automatico()`: parar o drift                  | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
+| 032   | `gerar_lancamento_contabil_automatico()`: parar o drift                  | 1    | sim       | [~] divergente | —                                                            | —         | —                                                                    |
 | 033   | Medir o privilégio da view materializada                                 | 1    | não       | em PR     | PR da etapa 033                                                  | —         | ver bloco `033`                                                      |
 | 034   | Cinco índices de chave estrangeira                                       | 6    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 035   | Gate: FK nova nasce com índice                                           | 8    | sim       | aberta    | —                                                                | —         | —                                                                    |
@@ -60,7 +60,7 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 | 042   | Gate: policy de escrita sem papel ao lado de policy de escrita com…      | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 043   | acessos_suspeitos e analises_credito: remover o escape empresa_id IS…    | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 044   | Gate: policy nova com empresa_id IS NULL no predicado reprova a PR       | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 045   | log_sso_onboarding_event: so aceitar o e-mail do proprio chamador        | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
+| 045   | log_sso_onboarding_event: so aceitar o e-mail do proprio chamador        | 1    | sim       | em PR     | PR da etapa 045                                                  | —         | ver bloco `045`                                                      |
 | 046   | get_retencao_politicas_status: exigir papel admin dentro da funcao       | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 047   | Gate 07_exec_grants: reconhecer auth.email() como guarda e declarar os…  | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 048   | RPCs pre-login de lockout e SSO: decidir com o dono o retorno uniforme…  | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
@@ -402,6 +402,147 @@ funcoes_que_usam  get_performance_alerts_weekly,refresh_performance_alerts_weekl
 ```
 
 **Veredito:** `actual=false` — não há `SELECT` para `anon` nem para `authenticated`; só `postgres` e `service_role` aparecem na ACL. O acesso do app passa pelas funções `get_performance_alerts_weekly`/`refresh_performance_alerts_weekly`, que é o desenho. `ACH-DB-09` fica **mitigado**, sem `REVOKE` a aplicar. A `relrowsecurity=false` é inerente a view materializada e não muda o veredito da checagem: sem privilégio de `SELECT`, não há exposição a cliente.
+
+### 032 · `gerar_lancamento_contabil_automatico()`: parar o drift entre produção e a cadeia versionada
+
+Medição em produção (`bwwbeyolnnzppeuhgkcd`) em 2026-12-03, **sem DDL**. A premissa do `ACH-DB-08` não se confirmou.
+
+Estado da função:
+
+```
+SELECT p.oid::regprocedure::text AS assinatura, p.prosecdef, p.proconfig::text AS proconfig,
+       (SELECT count(*) FROM pg_trigger t WHERE t.tgfoid = p.oid) AS qtd_triggers
+  FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
+ WHERE n.nspname = 'public' AND p.proname = 'gerar_lancamento_contabil_automatico'
+
+assinatura  gerar_lancamento_contabil_automatico()
+prosecdef   true
+proconfig   {"search_path=public, pg_catalog"}
+qtd_triggers 0
+```
+
+Gatilhos remanescentes — a busca por nome/`tgfoid` não acha nenhum apontando para ela:
+
+```
+SELECT t.tgname, t.tgrelid::regclass::text AS tabela, t.tgenabled::text AS enabled, p.proname AS funcao
+  FROM pg_trigger t JOIN pg_proc p ON p.oid = t.tgfoid
+ WHERE t.tgname ILIKE '%contab%' OR p.proname ILIKE '%contab%'
+
+tgname                          tabela                        enabled  funcao
+trg_contabilizar_movimentacao   movimentacoes                 O        contabilizar_movimentacao
+trg_audit_lancamentos_contabeis lancamentos_contabeis         O        audit_trigger_generic
+trg_lancamento_contabil_before_insert lancamentos_contabeis   O        lancamento_contabil_before_insert
+trg_lancamento_contabil_before_update lancamentos_contabeis   O        lancamento_contabil_before_update
+trg_regras_contab_updated_at    regras_contabilizacao_automatica O     handle_updated_at
+```
+
+Privilégios e dependências:
+
+```
+owner     postgres
+proacl    {postgres=X/postgres,service_role=X/postgres}
+anon_exec false
+auth_exec false
+
+extension_member       false
+usada_por_outra_funcao false
+chama_contabilizar     false
+corpo_md5              cf78a3dd8197f701909df2134a389642
+```
+
+Contagem que o plano manda verificar:
+
+```
+SELECT count(*) FILTER (WHERE p.prosecdef) AS secdef_total,
+       count(*) FILTER (WHERE p.prosecdef AND p.proconfig IS NULL) AS secdef_sem_proconfig
+  FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace WHERE n.nspname = 'public'
+
+secdef_total       176
+secdef_sem_proconfig 0
+```
+
+**Veredito: `[~] divergente`.** Duas premissas do `ACH-DB-08`/da etapa não se sustentam no estado atual de produção:
+
+1. **Não há `proconfig IS NULL`.** A função fixa `search_path=public, pg_catalog`. Isso é coerente com `supabase/migrations/20261027120000_transferencias_movimentacao_bilateral.sql:375`, que a recria via `CREATE OR REPLACE`: em PostgreSQL, `CREATE OR REPLACE FUNCTION` **preserva** os `SET` da função existente, então o `ALTER FUNCTION ... SET search_path` aplicado ao objeto original sobreviveu — mas o corpo novo veio. É por isso que o corpo vivo (`cf78a3dd…`) não casa com nenhuma migration: é a junção de duas fontes. O lint ALTA `secdef_mutable_search_path` citado nos relatórios está resolvido.
+2. **A contabilização automática já migrou.** `trg_contabilizar_movimentacao` → `contabilizar_movimentacao()` (`search_path=public, extensions, pg_temp`), como decidido em `supabase/migrations/20261112023354_contabilizacao_automatica_movimentacoes.sql:139-142`. A função antiga tem **0 gatilhos**, não é chamada por nenhuma outra função, não é membro de extensão e não tem `EXECUTE` para `anon`/`authenticated`.
+
+Ou seja: o que resta não é drift de segurança nem comportamento divergente — é **um objeto órfão** (`RETURNS trigger` sem gatilho), inalcançável pela aplicação. A verificação final do plano (`secdef_sem_proconfig` = 0) **já está satisfeita em produção sem nenhuma DDL**. Não apliquei `DROP FUNCTION`: remover objeto em produção é deleção de dado/DDL e a decisão é do dono (regra 8), e não há risco ativo que exija urgência. O corpo vivo foi capturado acima (e o `pg_get_functiondef` completo fica na PR) para permitir recriação exata, caso ele queira preservar.
+
+### 045 · `log_sso_onboarding_event`: só aceitar o e-mail do próprio chamador
+
+`public.log_sso_onboarding_event` era `SECURITY DEFINER` com `EXECUTE` para `authenticated` e gravava **qualquer** `_email` recebido. Um usuário logado podia inserir linhas de auditoria em nome de outro e-mail. DDL aplicada em produção (`bwwbeyolnnzppeuhgkcd`) em 2026-12-01 por `supabase_db_query`, com o arquivo versionado em `supabase/migrations/20261201160000_log_sso_onboarding_event_guarda_email.sql` (AGENTS §4).
+
+**Estado antes (medição):**
+
+```
+prosecdef  true
+proacl     {postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}
+corpo      sem auth.email() em nenhum ponto, sem RAISE EXCEPTION
+```
+
+**Depois (estado vivo):**
+
+```sql
+SELECT pg_get_function_arguments(p.oid) AS args, p.prosecdef, p.proconfig, p.proacl,
+       p.prosrc LIKE '%auth.email()%' AS tem_auth_email,
+       p.prosrc LIKE '%ERRCODE = ''42501''%' AS tem_errcode,
+       p.prosrc LIKE '%is_active%' AS tem_is_active
+  FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
+ WHERE n.nspname = 'public' AND p.proname = 'log_sso_onboarding_event'
+
+args            _email text, _event_type text, _provider_id text, _context jsonb, _success boolean, _error_code text, _error_message text
+prosecdef       true
+proconfig       ["search_path=public, pg_catalog"]
+proacl          {postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}
+tem_auth_email  true
+tem_errcode     true
+tem_is_active   false
+```
+
+Owner `postgres`, oid `22423`, `prosrc` idêntico ao corpo da migration. `proacl` inalterado — nenhum `GRANT`/`REVOKE` novo, a restrição é interna à função.
+
+**Prova da recusa (chamador `qa-045-a@example.com`, alvo `qa-045-b@example.com`):**
+
+```
+MCP 'SUPABASE | PROMO FINANCE V2 - MCP': ERRO: HTTP 403 /rest/v1/rpc/exec_sql:
+{"code":"42501","details":null,"hint":null,"message":"Acesso negado: so pode registrar evento do proprio e-mail"}
+```
+
+**Prova do caminho legítimo** (mesmo e-mail com espaços e maiúsculas — `btrim` + `lower` dos dois lados):
+
+```
+{"rows":[{"c1":"{\"sub\":\"00000000-0000-0000-0000-0000000000aa\",\"email\":\"qa-045-a@example.com\",\"role\":\"authenticated\"}","linhas":0,"chamada":""}],"count":1}
+```
+
+`chamada` vem `""` porque a função retorna `void`; a linha foi gravada, como confirmam as duas medições seguintes:
+
+```
+{"rows":[{"linhas":1,"detalhe":"  QA-045-A@example.com   | login_sso | google"}],"count":1}
+```
+
+**Limpeza do resíduo de QA** (`DELETE` puro não passa no gateway por causa do `;` final; usei CTE):
+
+```sql
+WITH apagado AS (DELETE FROM public.sso_login_attempts WHERE email = '  QA-045-A@example.com  ' RETURNING email)
+SELECT count(*) AS removidas FROM apagado
+```
+
+```
+{"rows":[],"count":0}
+```
+
+```
+{"rows":[{"linhas_restantes":0}],"count":1}
+```
+
+Tabela volta ao estado original (0 linhas; estava vazia antes do teste).
+
+**Notas de implementação**
+
+- A guarda é textual sobre `auth.email()` e é a única barreira: `auth.email()` devolve `NULL` para `service_role` e chamadas fora de JWT de usuário, então `v_caller IS NULL` **libera** — é o caminho do backfill/rotina de sistema e não pode ser bloqueado.
+- Impacto nos chamadores: `src/hooks/useSsoOnboardingAudit.ts:59` e `src/lib/sso-slo-audit.ts:71` passam `_email: email ?? ''`. Sem sessão válida o e-mail vira `''`, que agora é recusado com `42501` em vez de gravar uma linha vazia. Ambos já estão dentro de `try/catch` de auditoria não bloqueante.
+- `supabase/integrity/baseline/allowed-secfdef-exec.json` não muda: a assinatura e a allowlist de `EXECUTE` continuam iguais (a etapa não cria/remove policy nem função).
+- Reversão: reaplicar o `CREATE OR REPLACE` anterior (corpo sem as quatro linhas da guarda), disponível no histórico de `supabase/migrations/`.
 
 ### 078 · índice UNIQUE (empresa_id, idempotency_key) em asaas_transfers
 
