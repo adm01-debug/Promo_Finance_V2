@@ -48,7 +48,7 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 | 030   | Gate: endereço privado no lockfile                                       | 8    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 031   | Declarar um único gerenciador de pacotes                                 | 8    | não       | em PR     | [#672](https://github.com/adm01-debug/Promo_Finance_V2/pull/672) | —         | ver bloco `031`                                                      |
 | 032   | `gerar_lancamento_contabil_automatico()`: parar o drift                  | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 033   | Medir o privilégio da view materializada                                 | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
+| 033   | Medir o privilégio da view materializada                                 | 1    | não       | em PR     | PR da etapa 033                                                  | —         | ver bloco `033`                                                      |
 | 034   | Cinco índices de chave estrangeira                                       | 6    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 035   | Gate: FK nova nasce com índice                                           | 8    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 036   | Migration declara os 4 DROP POLICY que produção já aplicou fora do…      | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
@@ -360,6 +360,48 @@ Os 16 achados refutados pela verificação adversarial não entram nesta tabela:
 ## Evidências por etapa
 
 Saída literal dos comandos de verificação, colada no PR da etapa. Etapa com `Precisa de aprovação humana: sim` fica no máximo `em PR` até o aval do dono.
+
+### 033 · Medir o privilégio da view materializada
+
+Medição em produção (`bwwbeyolnnzppeuhgkcd`) em 2026-12-02, sem DDL. O item `views.matview_not_exposed_to_clients` de `scripts/integrity/15_views_pii_rpcs.sql:80-97` foi rodado isolado porque o arquivo usa metacamandos `\pset` (psql) que o gateway do MCP não aceita.
+
+```
+SELECT to_regclass('public.mv_performance_alerts_weekly')::text AS existe,
+       has_table_privilege('anon', 'public.mv_performance_alerts_weekly', 'SELECT') AS anon_select,
+       has_table_privilege('authenticated', 'public.mv_performance_alerts_weekly', 'SELECT') AS auth_select,
+       (SELECT relacl::text FROM pg_class WHERE oid = to_regclass('public.mv_performance_alerts_weekly')) AS relacl
+
+existe        mv_performance_alerts_weekly
+anon_select   false
+auth_select   false
+relacl        {postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres}
+```
+
+Checagem completa (mesma CTE do arquivo de integridade):
+
+```
+assertion                            views.matview_not_exposed_to_clients
+status                               pass
+expected                             false
+actual                               false
+detail                               materialized view sem RLS nao pode ser exposta as roles clientes
+```
+
+Quem consome a view:
+
+```
+SELECT c.relname, c.relkind, c.relrowsecurity, pg_get_userbyid(c.relowner) AS owner,
+       (SELECT string_agg(DISTINCT p.proname, ',') FROM pg_proc p
+         WHERE p.prosrc ILIKE '%mv_performance_alerts_weekly%') AS funcoes_que_usam
+
+relname   mv_performance_alerts_weekly
+relkind   m
+relrowsecurity  false
+owner     postgres
+funcoes_que_usam  get_performance_alerts_weekly,refresh_performance_alerts_weekly
+```
+
+**Veredito:** `actual=false` — não há `SELECT` para `anon` nem para `authenticated`; só `postgres` e `service_role` aparecem na ACL. O acesso do app passa pelas funções `get_performance_alerts_weekly`/`refresh_performance_alerts_weekly`, que é o desenho. `ACH-DB-09` fica **mitigado**, sem `REVOKE` a aplicar. A `relrowsecurity=false` é inerente a view materializada e não muda o veredito da checagem: sem privilégio de `SELECT`, não há exposição a cliente.
 
 ### 078 · índice UNIQUE (empresa_id, idempotency_key) em asaas_transfers
 
