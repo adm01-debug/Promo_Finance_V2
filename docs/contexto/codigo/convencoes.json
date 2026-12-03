@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix(ci): bump do codeql-action 4.39.5 nos três steps (init, autobuild, analyze) (#711)",
-   "fix(deps): fixa cookie 1.1.1 no msw e destrava os E2E do react-router (#706)",
-   "chore: registra etapa 006 como dispensada e fecha a 001 no ledger (#699)",
-   "chore(qa): registra etapa 034 como dispensada (#700)",
-   "fix(teste): inline do zod no vitest resolve import quebrado (#703)"
+   "chore(deps): Bump actions/download-artifact from 4.3.0 to 8.0.2 (#662)",
+   "chore(deps): Bump actions/cache from 5.1.0 to 6.1.0 (#664)",
+   "chore(deps): Bump actions/dependency-review-action from 4.7.0 to 5.0.1 (#665)",
+   "infra: cache de node_modules so com chave exata do bun.lock (#674)",
+   "fix(ci): bump do codeql-action 4.39.5 nos três steps (init, autobuild, analyze) (#711)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

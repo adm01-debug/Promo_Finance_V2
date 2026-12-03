@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5b782ecc1b191359ed0b1d3fc1785801eea869a8` (2026-12-03T18:25:27-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a9e0b50df1806d33e41f5d0561efa6ba2c0f3eff` (2026-12-03T18:25:52-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -486,10 +486,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - supabase/functions/_shared/contract-coverage_test.ts (10)
 - docs/receitafederal/PLANO_100_ETAPAS_RT_RFB.md (9)
 - docs/receitafederal/PLANO_CONFORMIDADE_RT_RECEITAFEDERAL_100_ETAPAS.md (9)
-- supabase/functions/asaas-webhook/index.ts (9)
 - supabase/functions/n8n-callback/index.ts (9)
 - src/App.tsx (8)
 - supabase/config.toml (8)
+- supabase/functions/asaas-webhook/index.ts (8)
 - src/components/layout/sidebar/SidebarNavGroups.tsx (7)
 - src/hooks/useImportacaoXMLNFe.ts (7)
 
@@ -652,6 +652,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-03 `a9e0b50` chore(deps): Bump actions/download-artifact from 4.3.0 to 8.0.2 (#662)
+- 2026-12-03 `2465280` chore(deps): Bump actions/cache from 5.1.0 to 6.1.0 (#664)
+- 2026-12-03 `918caad` chore(deps): Bump actions/dependency-review-action from 4.7.0 to 5.0.1 (#665)
+- 2026-12-03 `b5bffec` infra: cache de node_modules so com chave exata do bun.lock (#674)
 - 2026-12-03 `5b782ec` fix(ci): bump do codeql-action 4.39.5 nos três steps (init, autobuild, analyze) (#711)
 - 2026-12-03 `76f3dff` fix(deps): fixa cookie 1.1.1 no msw e destrava os E2E do react-router (#706)
 - 2026-12-03 `53d3d58` chore: registra etapa 006 como dispensada e fecha a 001 no ledger (#699)
@@ -663,10 +667,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-03 `0e517e1` chore(deps): Bump actions/checkout from 5.1.0 to 7.0.1 (#666)
 - 2026-12-03 `a463736` fix: rascunho do onboarding tributário é por usuário, não por navegador (#681)
 - 2026-12-03 `5f2a97c` chore: regera baseline de contagens com a funcao criada em producao (#701)
-- 2026-12-03 `a09a221` chore: gate executavel do isolamento por empresa_id (etapa 001) (#697)
-- 2026-12-02 `4befa41` docs: registra 3 divergências entre o status no plano e o que está no código (#688)
-- 2026-12-02 `a0ab245` fix: Voltar devolve a conciliação à transação em que o usuário estava (N-020) (#694)
-- 2026-12-02 `d966552` fix: aba de Demonstrativos passa a viver na URL (N-024) (#693)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

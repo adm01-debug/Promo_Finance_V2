@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5b782ecc1b191359ed0b1d3fc1785801eea869a8",
+  "commit": "a9e0b50df1806d33e41f5d0561efa6ba2c0f3eff",
   "branch": "main",
-  "data_commit": "2026-12-03T18:25:27-03:00",
+  "data_commit": "2026-12-03T18:25:52-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "a9e0b50",
+    "data": "2026-12-03",
+    "assunto": "chore(deps): Bump actions/download-artifact from 4.3.0 to 8.0.2 (#662)"
+   },
+   {
+    "sha": "2465280",
+    "data": "2026-12-03",
+    "assunto": "chore(deps): Bump actions/cache from 5.1.0 to 6.1.0 (#664)"
+   },
+   {
+    "sha": "918caad",
+    "data": "2026-12-03",
+    "assunto": "chore(deps): Bump actions/dependency-review-action from 4.7.0 to 5.0.1 (#665)"
+   },
+   {
+    "sha": "b5bffec",
+    "data": "2026-12-03",
+    "assunto": "infra: cache de node_modules so com chave exata do bun.lock (#674)"
+   },
    {
     "sha": "5b782ec",
     "data": "2026-12-03",
@@ -111,29 +131,9 @@
     "sha": "8a86a46",
     "data": "2026-12-02",
     "assunto": "feat: sair de cadastro de cliente ou fornecedor preenchido pede confirmação (#686)"
-   },
-   {
-    "sha": "a540e92",
-    "data": "2026-12-02",
-    "assunto": "fix: teste instável da guarda do extrato reprovava o Quality Gate de qualquer PR (#685)"
-   },
-   {
-    "sha": "27b5f3a",
-    "data": "2026-12-02",
-    "assunto": "fix: erro de consulta deixa de virar \"nenhum registro\" em mais 3 telas (#684)"
-   },
-   {
-    "sha": "ccd04a8",
-    "data": "2026-12-02",
-    "assunto": "fix: chunk de build anterior recarrega a aba em vez de deixar tela branca (#683)"
-   },
-   {
-    "sha": "e12c2bc",
-    "data": "2026-12-02",
-    "assunto": "fix: Voltar das telas de filtros passa pelo BackButton e ganha 44px no mobile (#678)"
    }
   ],
-  "arquivos_mudados_7d": 1265,
+  "arquivos_mudados_7d": 1268,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -234,10 +234,6 @@
     "mudancas": 9
    },
    {
-    "arquivo": "supabase/functions/asaas-webhook/index.ts",
-    "mudancas": 9
-   },
-   {
     "arquivo": "supabase/functions/n8n-callback/index.ts",
     "mudancas": 9
    },
@@ -247,6 +243,10 @@
    },
    {
     "arquivo": "supabase/config.toml",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "supabase/functions/asaas-webhook/index.ts",
     "mudancas": 8
    },
    {
@@ -263,10 +263,6 @@
    },
    {
     "arquivo": "supabase/functions/bitrix24-webhook/index.ts",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "supabase/functions/whatsapp-webhook/index.ts",
     "mudancas": 7
    },
    {
@@ -296,12 +292,16 @@
    {
     "arquivo": "supabase/functions/contabilizar-evento/index.ts",
     "mudancas": 6
+   },
+   {
+    "arquivo": "supabase/functions/notify-performance-alert/index.ts",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 223
+    "commits": 220
    },
    {
     "autor": "Claude",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 9
+    "commits": 12
    }
   ]
  },
