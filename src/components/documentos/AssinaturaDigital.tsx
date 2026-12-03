@@ -105,7 +105,12 @@ export function AssinaturaDigital({
                     {sig.status === 'assinado' && <CheckCircle className="h-3 w-3 mr-1" />}
                     {sig.status}
                   </Badge>
-                  <Button size="icon" variant="ghost" onClick={() => removerSignatario(sig.email)}>
+                  <Button
+                    aria-label="Remover signatário"
+                    size="icon"
+                    variant="ghost"
+                    onClick={() => removerSignatario(sig.email)}
+                  >
                     <X className="h-4 w-4" />
                   </Button>
                 </div>

@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react';
-import { useLocation, useNavigationType } from 'react-router-dom';
+import { useLocation, useNavigate, useNavigationType } from 'react-router-dom';
 import { useRecentItems } from '@/hooks/useRecentItems';
 import { useAuth } from '@/hooks/useAuth';
+import { useUserEmpresas } from '@/hooks/useUserEmpresas';
 import {
   getRouteLabel,
   getRouteMeta,
@@ -9,29 +10,74 @@ import {
   recordNavEntry,
   resetNavStack,
 } from '@/lib/navigation';
+import { getScrollPosition, persistScrollPositions, saveScrollPosition } from '@/lib/scrollMemory';
+import { navigateWithUnsavedGuard } from '@/lib/unsaved-guard';
+import { resolveSwNavTarget } from '@/lib/sw-nav';
 
 // Routes to exclude from tracking
 const excludedRoutes = ['/auth', '/404'];
-
-/** Scroll salvo por location.key para restaurar em navegação POP. */
-const scrollPositions = new Map<string, number>();
 
 export function NavigationTracker() {
   const location = useLocation();
   const navigationType = useNavigationType();
   const { addRecentItem } = useRecentItems();
-  const { hasRole } = useAuth();
+  const { hasRole, currentEmpresaId } = useAuth();
+  const { data: vinculos = [] } = useUserEmpresas();
+  const empresaAtual = vinculos.find((v) => v.empresa_id === currentEmpresaId)?.empresa;
+  const empresaLabel = empresaAtual?.nome_fantasia || empresaAtual?.razao_social || null;
   const prevPathRef = useRef<string | null>(null);
   const firstRenderRef = useRef(true);
+  const navigate = useNavigate();
 
-  // Persiste continuamente a posição de scroll da entrada corrente do histórico.
+  // Clique em notificação com a aba aberta: o service worker foca a aba e
+  // pede a navegação por mensagem (em vez de client.navigate, que recarrega
+  // o documento). Navega in-app, passando pela guarda de não salvos.
+  useEffect(() => {
+    const sw = typeof navigator !== 'undefined' ? navigator.serviceWorker : undefined;
+    if (!sw) return;
+    const onMessage = (event: MessageEvent) => {
+      if (event.origin && event.origin !== window.location.origin) return;
+      const target = resolveSwNavTarget(event.data, window.location.origin);
+      if (!target) return;
+      navigateWithUnsavedGuard(() => navigate(target));
+    };
+    sw.addEventListener('message', onMessage);
+    sw.startMessages?.();
+    return () => sw.removeEventListener('message', onMessage);
+  }, [navigate]);
+
+  // Título do documento reflete a rota e a empresa dos números (abas,
+  // histórico, leitores de tela) — com duas abas em empresas diferentes, o
+  // título diz qual é qual (N-200). Rotas com token no path não expõem o
+  // segmento no título.
+  useEffect(() => {
+    const { pathname } = location;
+    if (excludedRoutes.includes(pathname) || isSensitiveRoute(pathname)) {
+      // Rotas excluídas (/auth, /404) ou sensíveis recebem título genérico —
+      // não carregar o contexto da tela anterior (ex.: logout para /auth).
+      document.title = 'Promo Finance';
+      return;
+    }
+    const empresa = empresaLabel ? ` · ${empresaLabel}` : '';
+    document.title = `${getRouteLabel(pathname)}${empresa} — Promo Finance`;
+  }, [location, empresaLabel]);
+
+  // Persiste continuamente a posição de scroll da entrada corrente do histórico
+  // (memória LRU espelhada em sessionStorage — sobrevive ao reload).
   useEffect(() => {
     const key = location.key;
-    const onScroll = () => scrollPositions.set(key, window.scrollY);
+    const onScroll = () => saveScrollPosition(key, window.scrollY);
+    const onPageHide = () => {
+      onScroll();
+      persistScrollPositions();
+    };
     window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('pagehide', onPageHide);
     return () => {
       window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('pagehide', onPageHide);
       onScroll();
+      persistScrollPositions();
     };
   }, [location.key]);
 
@@ -48,16 +94,6 @@ export function NavigationTracker() {
       recordNavEntry({ key, pathname, search }, navigationType);
     }
 
-    // Título do documento reflete a rota (abas, histórico, leitores de tela).
-    // Rotas com token no path não expõem o segmento no título.
-    if (!untracked) {
-      document.title = `${getRouteLabel(pathname)} — Promo Finance`;
-    } else {
-      // Rotas excluídas (/auth, /404) ou sensíveis recebem título genérico —
-      // não carregar o contexto da tela anterior (ex.: logout para /auth).
-      document.title = 'Promo Finance';
-    }
-
     const isFirst = firstRenderRef.current;
     firstRenderRef.current = false;
     const pathnameChanged = prevPathRef.current !== null && prevPathRef.current !== pathname;
@@ -65,8 +101,8 @@ export function NavigationTracker() {
 
     if (!isFirst) {
       // Scroll: restaura posição salva em POP; sobe ao topo em navegação nova.
-      if (navigationType === 'POP' && scrollPositions.has(key)) {
-        const saved = scrollPositions.get(key) ?? 0;
+      const saved = navigationType === 'POP' ? getScrollPosition(key) : undefined;
+      if (saved !== undefined) {
         requestAnimationFrame(() => window.scrollTo(0, saved));
       } else if (pathnameChanged) {
         window.scrollTo(0, 0);

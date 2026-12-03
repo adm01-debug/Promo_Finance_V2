@@ -17,7 +17,7 @@ interface WebhookConfigDialogProps {
 export function WebhookConfigDialog({ open, onOpenChange }: WebhookConfigDialogProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md bg-background/95 backdrop-blur-2xl border-white/10 shadow-2xl rounded-[2rem]">
+      <DialogContent className="sm:max-w-md bg-background/95 backdrop-blur-2xl border-line-2 shadow-2xl rounded-[2rem]">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 text-xl font-black italic tracking-tight">
             <Settings className="h-5 w-5 text-primary" /> Configurador de Integração API

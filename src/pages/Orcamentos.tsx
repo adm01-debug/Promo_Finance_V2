@@ -38,6 +38,7 @@ import { useEmpresaScope } from '@/contexts/useEmpresaScope';
 import { OrcamentosFormDialog } from './OrcamentosFormDialog';
 import { budgetSchema, type BudgetFormData, type BudgetWithSpent } from './orcamentos.types';
 import { obterDadosOrcamentos } from './orcamentos.helpers';
+import { QueryErrorState } from '@/components/ui/query-boundary';
 
 const Orcamentos = () => {
   const [selectedPeriod, setSelectedPeriod] = useState(() => format(new Date(), 'yyyy-MM'));
@@ -47,10 +48,8 @@ const Orcamentos = () => {
   // Leitura reativa: `getCurrentEmpresaId()` lia o localStorage cru durante o
   // render, sem inscrição — na troca de empresa o refetch buscava a anterior.
   const { currentEmpresaId: companyId } = useEmpresaScope();
-  const { data: budgets = [], isLoading } = useBudgetsWithSpent(
-    selectedPeriod,
-    companyId || undefined
-  );
+  const consultaBudgets = useBudgetsWithSpent(selectedPeriod, companyId || undefined);
+  const { data: budgets = [], isLoading } = consultaBudgets;
   const { categoriasDespesa } = useCategorias('despesa');
   const createBudget = useCreateBudget();
   const updateBudget = useUpdateBudget();
@@ -99,6 +98,9 @@ const Orcamentos = () => {
 
   const { totals, chartData } = React.useMemo(() => obterDadosOrcamentos(budgets), [budgets]);
 
+  // E-118: consulta que falhou mostrava "Nenhum orçamento definido" e gráfico
+  // zerado — a pessoa decidia achando que não havia orçamento.
+  if (consultaBudgets.isError) return <QueryErrorState queries={consultaBudgets} className="p-8" />;
   if (isLoading) return <div className="p-8">Carregando orçamentos...</div>;
 
   return (
@@ -254,7 +256,7 @@ const Orcamentos = () => {
                       return (
                         <div
                           key={budget.id}
-                          className="group p-4 rounded-2xl bg-card/5 border border-white/5 hover:border-border transition-all"
+                          className="group p-4 rounded-2xl bg-card/5 border border-line hover:border-border transition-all"
                         >
                           <div className="flex justify-between items-start mb-4">
                             <div>
@@ -268,6 +270,7 @@ const Orcamentos = () => {
                             </div>
                             <div className="flex items-center gap-2">
                               <Button
+                                aria-label="Editar orçamento"
                                 variant="ghost"
                                 size="icon"
                                 onClick={() => handleEdit(budget)}
@@ -276,6 +279,7 @@ const Orcamentos = () => {
                                 <Pencil className="h-4 w-4" />
                               </Button>
                               <Button
+                                aria-label="Excluir orçamento"
                                 variant="ghost"
                                 size="icon"
                                 onClick={() => deleteBudget.mutate(budget.id)}

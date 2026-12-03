@@ -265,11 +265,12 @@ export function useAsaas(empresaId?: string) {
   const salvarConfig = useMutation({
     mutationFn: async (payload: Record<string, unknown>) => {
       if (!empresaId) return;
-      const { data: current } = await supabase
+      const { data: current, error: erroCurrent } = await supabase
         .from('asaas_config')
         .select('configuracoes')
         .eq('empresa_id', empresaId)
         .maybeSingle();
+      if (erroCurrent) throw erroCurrent;
       const mergedConfig = {
         ...((current?.configuracoes as Record<string, unknown> | null) || {}),
         ...payload,

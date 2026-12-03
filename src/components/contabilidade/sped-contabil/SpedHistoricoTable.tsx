@@ -35,7 +35,7 @@ export function SpedHistoricoTable({
   }
 
   return (
-    <div className="rounded-[2rem] border border-white/5 overflow-hidden bg-black/20 shadow-inner">
+    <div className="rounded-[2rem] border border-line overflow-hidden bg-black/20 shadow-inner">
       <div className="overflow-x-auto custom-scrollbar">
         <Table>
           <SpedHistoricoTableConteudo />

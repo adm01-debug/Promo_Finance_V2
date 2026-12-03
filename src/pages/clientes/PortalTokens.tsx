@@ -34,7 +34,7 @@ export default function PortalTokensPage() {
         />
 
         <div className="space-y-6">
-          <Card className="bg-background/40 backdrop-blur-xl border-white/10">
+          <Card className="bg-background/40 backdrop-blur-xl border-line-2">
             <CardHeader>
               <div className="flex items-center gap-2">
                 <Users className="h-5 w-5 text-primary" />

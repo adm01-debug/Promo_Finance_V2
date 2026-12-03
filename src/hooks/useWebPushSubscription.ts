@@ -2,12 +2,11 @@
 import { useCallback, useEffect, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
+import { env } from '@/config/env';
 
-// Chave pública VAPID vem do ambiente (VITE_VAPID_PUBLIC_KEY → env.ts).
-// Par gerado em 2026-09-05; privada armazenada no vault do Supabase.
-// ESLint override: useWebPushSubscription.ts tem permissão explícita
-// para ler import.meta.env.VITE_VAPID_PUBLIC_KEY diretamente (ver eslint.config.js).
-const VAPID_PUBLIC_KEY = import.meta.env.VITE_VAPID_PUBLIC_KEY ?? '';
+// Chave pública VAPID vem do ambiente (VITE_VAPID_PUBLIC_KEY → env.ts, validada
+// com Zod). Par gerado em 2026-09-05; privada armazenada no vault do Supabase.
+const VAPID_PUBLIC_KEY = env.VAPID_PUBLIC_KEY ?? '';
 
 function urlBase64ToUint8Array(base64String: string): Uint8Array {
   const padding = '='.repeat((4 - (base64String.length % 4)) % 4);

@@ -4,6 +4,7 @@
  */
 
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
+import { parseCurrencyInput } from '@/lib/formatters';
 
 /**
  * Debounce um valor - atualiza apenas após o delay
@@ -251,8 +252,8 @@ export function useNumericInput(
   const [value, setValue] = useState(initialValue.toString());
 
   const numericValue = useMemo(() => {
-    const parsed = parseFloat(value.replace(',', '.'));
-    return isNaN(parsed) ? 0 : parsed;
+    // Formato BR: "1.234,56" → 1234.56 (antes virava 1.234). Inválido → 0.
+    return parseCurrencyInput(value);
   }, [value]);
 
   const debouncedValue = useDebounce(numericValue, delay);

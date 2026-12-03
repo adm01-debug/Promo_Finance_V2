@@ -8,6 +8,7 @@ import { idsDoEscopo, type EscopoEmpresas } from '@/lib/escopoEmpresa';
 import { toast } from 'sonner';
 import { logger } from '@/lib/logger';
 import { ALIQUOTAS_TRANSICAO } from '@/types/reforma-tributaria';
+import { parseDateOnly } from '@/lib/formatters';
 
 export interface AchamentoAuditoria {
   id: string;
@@ -144,7 +145,7 @@ export function useAuditoriaCompliance(empresaId?: EscopoEmpresas) {
 
       // 3. Verificar créditos próximos a expirar
       creditos?.forEach((cr) => {
-        const dataOrigem = new Date(cr.data_origem);
+        const dataOrigem = parseDateOnly(cr.data_origem);
         const dataExpiracao = new Date(dataOrigem);
         dataExpiracao.setMonth(dataExpiracao.getMonth() + 60);
         const hoje = new Date();

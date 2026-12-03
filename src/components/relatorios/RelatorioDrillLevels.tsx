@@ -15,6 +15,7 @@ import {
 import { format } from 'date-fns';
 import { formatCurrency } from '@/lib/formatters';
 import { InsightsIA } from './InsightsIA';
+import { clickable } from '@/lib/clickable';
 
 export interface ResumoDados {
   receitas: {
@@ -100,7 +101,7 @@ export function ResumoDrillLevel({ resumoData, isLoadingResumo, onDrill, periodo
           {/* Card Receitas */}
           <Card
             className="cursor-pointer hover:border-success transition-colors group"
-            onClick={() => onDrill('receitas')}
+            {...clickable(() => onDrill('receitas'))}
           >
             <CardContent className="pt-6">
               <div className="flex items-center justify-between mb-4">
@@ -130,7 +131,7 @@ export function ResumoDrillLevel({ resumoData, isLoadingResumo, onDrill, periodo
           {/* Card Despesas */}
           <Card
             className="cursor-pointer hover:border-destructive transition-colors group"
-            onClick={() => onDrill('despesas')}
+            {...clickable(() => onDrill('despesas'))}
           >
             <CardContent className="pt-6">
               <div className="flex items-center justify-between mb-4">
@@ -197,7 +198,7 @@ export function EmpresasDrillLevel({
             >
               <Card
                 className="cursor-pointer hover:bg-accent/50 transition-colors"
-                onClick={() => onSelectEmpresa(empresa.id, empresa.nome)}
+                {...clickable(() => onSelectEmpresa(empresa.id, empresa.nome))}
               >
                 <CardContent className="py-4">
                   <div className="flex items-center justify-between">

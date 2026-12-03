@@ -32,6 +32,9 @@ export function ContabilidadeHome({
               transition={{ delay: idx * 0.05 }}
             >
               <Card
+                // Clique em qualquer ponto do card; pelo teclado o caminho é o botão
+                // "Abrir", cujo clique sobe até aqui (sem botão dentro de role=button).
+                role="presentation"
                 onClick={() => onSelect(card.id)}
                 className="group cursor-pointer border-border/50 transition-all hover:border-primary/50 hover:shadow-lg hover:-translate-y-0.5"
               >
@@ -55,6 +58,7 @@ export function ContabilidadeHome({
                 </CardHeader>
                 <CardContent className="pt-0">
                   <Button
+                    aria-label={`Abrir ${card.label}`}
                     variant="ghost"
                     size="sm"
                     className="w-full justify-between -mx-2 group-hover:bg-primary/5 group-hover:text-primary"

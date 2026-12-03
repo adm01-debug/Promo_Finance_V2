@@ -1,5 +1,6 @@
 import { supabaseDyn as supabase } from '@/lib/supabase-dynamic';
 import type { FontesContabeis } from './simulacao-regimes';
+import { toISODateUTC } from '@/lib/formatters';
 
 /** Rótulos usados na UI para dizer de onde veio o faturamento apurado. */
 export const ROTULO_FONTE: Record<FontesContabeis['fonteFaturamento'], string> = {
@@ -35,7 +36,7 @@ const arredondar = (v: number) => Math.round(v * 100) / 100;
 export function janela12Competencias(agora: Date = new Date()): { inicio: string; fim: string } {
   const inicio = new Date(Date.UTC(agora.getFullYear(), agora.getMonth() - 12, 1));
   const fim = new Date(Date.UTC(agora.getFullYear(), agora.getMonth(), 1));
-  return { inicio: inicio.toISOString().slice(0, 10), fim: fim.toISOString().slice(0, 10) };
+  return { inicio: toISODateUTC(inicio), fim: toISODateUTC(fim) };
 }
 
 type LinhaValor = { valor?: number | null; valor_total?: number | null };

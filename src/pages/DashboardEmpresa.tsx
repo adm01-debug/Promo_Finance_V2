@@ -25,6 +25,7 @@ import { EmpresaDrillDownSection } from '@/components/dashboard-empresa/EmpresaD
 import { useAuth } from '@/hooks/useAuth';
 import { toISOLocal } from '@/lib/formatters';
 import { valorRecebidoEfetivo } from '@/lib/financeiro/valor-recebido-efetivo';
+import { QueryErrorState } from '@/components/ui/query-boundary';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -51,15 +52,25 @@ export default function DashboardEmpresa() {
     }
   }, [currentEmpresaId, selectedEmpresa]);
 
-  const { data: empresas = [], isLoading: loadingEmpresas } = useEmpresas();
-  const { data: contasBancarias = [] } = useContasBancarias();
-  const { data: contasPagarAgregado } = useContasPagar();
-  const contasPagar = contasPagarAgregado?.rows ?? [];
-  const { data: contasReceberAgregado } = useContasReceber();
-  const contasReceber = contasReceberAgregado?.rows ?? [];
-  const { data: kpis } = useDashboardKPIs(
+  const consultaEmpresas = useEmpresas();
+  const { data: empresas = [], isLoading: loadingEmpresas } = consultaEmpresas;
+  const consultaBancarias = useContasBancarias();
+  const { data: contasBancarias = [] } = consultaBancarias;
+  const consultaPagar = useContasPagar();
+  const contasPagar = consultaPagar.data?.rows ?? [];
+  const consultaReceber = useContasReceber();
+  const contasReceber = consultaReceber.data?.rows ?? [];
+  const consultaKpis = useDashboardKPIs(
     selectedEmpresa || (empresas.length > 0 ? empresas[0].id : '')
   );
+  const kpis = consultaKpis.data;
+  const consultasDoPainel = [
+    consultaEmpresas,
+    consultaBancarias,
+    consultaPagar,
+    consultaReceber,
+    consultaKpis,
+  ];
 
   const empresaId = selectedEmpresa || (empresas.length > 0 ? empresas[0].id : '');
   const empresa = empresas.find((e) => e.id === empresaId);
@@ -238,6 +249,15 @@ export default function DashboardEmpresa() {
       .slice(0, 10);
   }, [contasReceberEmpresa, contasPagarEmpresa]);
 
+  // E-118: com a consulta de empresas falhando, `empresas` ficava vazio e a
+  // tela anunciava "Nenhuma empresa cadastrada" — e os KPIs saíam zerados.
+  if (consultasDoPainel.some((q) => q.isError))
+    return (
+      <QueryErrorState
+        queries={consultasDoPainel}
+        title="Não foi possível carregar o dashboard da empresa"
+      />
+    );
   if (loadingEmpresas)
     return (
       <div className="flex items-center justify-center h-96">

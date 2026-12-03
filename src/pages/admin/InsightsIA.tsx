@@ -7,6 +7,7 @@ import { ConciliacaoHistoricoTab } from '@/components/insights-ia/ConciliacaoHis
 import { AprendizadoMetricasTab } from '@/components/insights-ia/AprendizadoMetricasTab';
 import { AuditoriaDecisoesTab } from '@/components/insights-ia/AuditoriaDecisoesTab';
 import { useSavedFilterAlerts } from '@/hooks/useSavedFilterAlerts';
+import { PageHeader } from '@/components/layout/PageHeader';
 
 export default function InsightsIA() {
   const [tab, setTab] = useState('anomalias');
@@ -14,17 +15,11 @@ export default function InsightsIA() {
 
   return (
     <div className="container max-w-7xl mx-auto py-6 space-y-6">
-      <div className="flex items-center gap-3">
-        <div className="h-12 w-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
-          <Brain className="h-6 w-6" />
-        </div>
-        <div>
-          <h1 className="text-2xl font-bold font-display">Insights de IA</h1>
-          <p className="text-sm text-muted-foreground">
-            Anomalias detectadas, sugestões de conciliação, aprendizado e auditoria explicável
-          </p>
-        </div>
-      </div>
+      <PageHeader
+        title="Insights de IA"
+        subtitle="Anomalias detectadas, sugestões de conciliação, aprendizado e auditoria explicável"
+        icon={Brain}
+      />
 
       <InsightsIAKpis />
 

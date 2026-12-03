@@ -37,6 +37,10 @@ vi.mock('@/integrations/supabase/client', () => ({
   },
 }));
 
+vi.mock('@/contexts/useEmpresaScope', () => ({
+  useEmpresaScope: () => ({ currentEmpresaId: 'emp-1' }),
+}));
+
 const { useExpertContext } = await import('@/hooks/useExpertContext');
 
 function wrapper({ children }: { children: ReactNode }) {
