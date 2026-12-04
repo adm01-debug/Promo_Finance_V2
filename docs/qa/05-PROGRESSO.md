@@ -60,10 +60,10 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 | 042   | Gate: policy de escrita sem papel ao lado de policy de escrita com…      | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 043   | acessos_suspeitos e analises_credito: remover o escape empresa_id IS…    | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 044   | Gate: policy nova com empresa_id IS NULL no predicado reprova a PR       | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 045   | log_sso_onboarding_event: so aceitar o e-mail do proprio chamador        | 1    | sim       | em PR     | PR da etapa 045                                                  | —         | ver bloco `045`                                                      |
-| 046   | get_retencao_politicas_status: exigir papel admin dentro da funcao       | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 047   | Gate 07_exec_grants: reconhecer auth.email() como guarda e declarar os…  | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 048   | RPCs pre-login de lockout e SSO: decidir com o dono o retorno uniforme…  | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
+| 045   | log_sso_onboarding_event: so aceitar o e-mail do proprio chamador        | 1    | sim       | aplicada  | [#707](https://github.com/adm01-debug/Promo_Finance_V2/pull/707) e [#718](https://github.com/adm01-debug/Promo_Finance_V2/pull/718) | ?         | guarda `auth.email()` + 42501; aplicada em producao em 2026-12-04; ver bloco `045` |
+| 046   | get_retencao_politicas_status: exigir papel admin dentro da funcao       | 1    | sim       | aplicada  | [#717](https://github.com/adm01-debug/Promo_Finance_V2/pull/717) | ?         | aplicada em producao em 2026-12-04; ver bloco `046`                  |
+| 047   | Gate 07_exec_grants: reconhecer auth.email() como guarda e declarar os?  | 1    | sim       | em PR     | `claude/chore-gate-exec-grants-261204-1400`                      | ?         | 17 nomes na allowlist com justificativa; ver bloco `047`             |
+| 048   | RPCs pre-login de lockout e SSO: decidir com o dono o retorno uniforme?  | 1    | sim       | em PR     | `claude/chore-gate-exec-grants-261204-1400`                      | ?         | REVOKE das 2 lockout; decisao registrada; bloco `048`               |
 | 049   | empresa_membro_ativo passa a ser um wrapper de empresa_acessivel         | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 050   | notas_fiscais_ocr e fechamentos_tributarios: trocar o dialeto profiles…  | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 051   | Gate: policy nova com subconsulta a user_empresas ou…                    | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
@@ -1197,6 +1197,35 @@ uniforme exige `is_user_locked` retornar `false` sempre para `anon` e a mensagem
 **Verificação**: `check_login_lockout`/`_v2` com `auth_exec=false` e `anon_exec=false` (medido);
 `is_user_locked` e `resolve_sso_providers_for_domain` com ACL inalterada (medido); login por e-mail continua no
 caminho `is_user_locked`, que não foi tocado.
+
+### 045 · `log_sso_onboarding_event` só aceita o e-mail do próprio chamador
+
+`supabase/migrations/20261204150000_log_sso_onboarding_event_exige_email_do_chamador.sql` — `CREATE OR REPLACE`
+mantendo assinatura, retorno `void`, `SECURITY DEFINER` e `SET search_path`: os dois hooks
+(`src/hooks/useSsoOnboardingAudit.ts`, `src/lib/sso-slo-audit.ts`) chamam por nome de parâmetro.
+
+- `v_caller := lower(btrim(auth.email()))`; se houver sessão e `lower(btrim(_email)) <> v_caller`, levanta
+  **42501** com a mensagem `Acesso negado` (mesma forma de `reset_failed_attempts`, o modelo do projeto).
+- Sem sessão (cron/Edge Function) segue gravando e acrescenta `context.caller_scope = 'no_session'`, para a
+  linha ficar distinguível da gravada pelo próprio usuário.
+- `REVOKE ALL ... FROM PUBLIC` + `GRANT` a `authenticated`/`service_role`, como em
+  `20261117195500_restaura_cnpja_rate_limit.sql`. EXECUTE de `authenticated` **não** foi revogado: o revoke
+  apagaria a trilha de onboarding de SSO em silêncio (os hooks só fazem `logger.warn`).
+
+**Medido em produção antes**: `has_function_privilege('anon', …)` = **false** (o caminho sem sessão via `anon`
+já não funcionava); `sso_login_attempts` com **0 linhas**, então não há dado histórico a reescrever.
+
+**Verificado depois de aplicar (2026-12-04):**
+
+1. `prosrc` contém `auth.email()` e `42501`; ACL `{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}`, retorno `void` — idênticos aos de antes.
+2. **Recusa**: claims `{"sub":"6c0e6109-…","email":"usuario-a@promo.test"}` chamando com `vitima@promo.test` →
+   `ERROR 42501: Acesso negado: so pode registrar evento do proprio e-mail` (`line 10 at RAISE`).
+3. **Legítimo**: mesmo claims chamando com `usuario-a@promo.test` → passa pela guarda e só para no
+   `ROLLBACK_PROVA` que o teste levanta; o INSERT executou.
+4. **Sem sessão**: chamada sem claims → passa e só para no `ROLLBACK_PROVA`; a linha recebe `caller_scope = 'no_session'`.
+
+**Efeito colateral aceito**: cron ou Edge Function que grave evento de SSO em nome de outra pessoa passa a ter
+`caller_scope = 'no_session'` no context — sem mudança de comportamento nem perda de evento.
 
 ## Desvios
 
