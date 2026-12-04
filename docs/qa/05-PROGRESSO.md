@@ -1588,8 +1588,10 @@ contando como cobertos: o bloco saía do gate pelo título e da quarentena pelo 
   administrativas voltam a bloquear merge. O teste continua pulando sozinho se
   `E2E_NONADMIN_EMAIL/PASSWORD` não estiverem exportados (etapa 087, que precisa das credenciais).
 - **089** — o describe `Regressão visual — Telas autenticadas` foi movido inteiro para
-  `e2e/visual-theme-autenticado.e2e.ts`, com `test.use({ snapshotPathTemplate })` apontando para o
-  diretório de baseline antigo (`visual-theme.e2e.ts-snapshots/`), então os PNGs foram movidos com o bloco. O
+  `e2e/visual-theme-autenticado.e2e.ts`, e a pasta de baselines foi movida junto por `git mv`
+  (`visual-theme.e2e.ts-snapshots/` -> `visual-theme-autenticado.e2e.ts-snapshots/`), sem regravar nenhum
+  PNG. `snapshotPathTemplate` via `test.use` nao e aceito nesta versao do Playwright (erro de tipo no
+  pre-push), dai a movimentacao do diretorio. O
   arquivo entrou no `testIgnore` do gate crítico — exclusão por ARQUIVO — e o campo `grepInvert` deixou de
   existir no config.
 
