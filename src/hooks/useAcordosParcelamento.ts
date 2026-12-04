@@ -6,7 +6,6 @@ import { logger } from '@/lib/logger';
 import { mustSucceed } from '@/lib/supabase-write';
 import { addMonths, format, parseISO } from 'date-fns';
 import { valueToCents, centsToValue } from '@/lib/currency';
-import type { TablesInsert } from '@/integrations/supabase/types';
 import type {
   AcordoParcelamento,
   ParcelaAcordo,
@@ -63,35 +62,8 @@ export function useAcordosParcelamento() {
       const { data: numeroData, error: numeroError } = await supabase.rpc('gerar_numero_acordo');
       if (numeroError) throw numeroError;
 
-      // Criar acordo
-      const { data: acordo, error: acordoError } = await supabase
-        .from('acordos_parcelamento')
-        .insert({
-          numero_acordo: numeroData,
-          cliente_id: data.cliente_id || null,
-          cliente_nome: data.cliente_nome,
-          cliente_email: data.cliente_email || null,
-          cliente_telefone: data.cliente_telefone || null,
-          valor_original: data.valor_original,
-          valor_total_acordo: valorTotalAcordo,
-          desconto_aplicado: desconto,
-          juros_aplicado: juros,
-          numero_parcelas: data.numero_parcelas,
-          valor_parcela: valorParcela,
-          data_primeiro_vencimento: data.data_primeiro_vencimento,
-          dia_vencimento: data.dia_vencimento,
-          observacoes: data.observacoes || null,
-          contas_receber_ids: data.contas_receber_ids,
-          empresa_id: data.empresa_id,
-          created_by: user.id,
-        })
-        .select()
-        .single();
-
-      if (acordoError) throw acordoError;
-
       // Criar parcelas
-      const parcelas: TablesInsert<'parcelas_acordo'>[] = [];
+      const parcelas: Array<{ numero_parcela: number; valor: number; data_vencimento: string }> = [];
       // `new Date('yyyy-MM-dd')` é meia-noite UTC = 21h do dia anterior em BRT;
       // o vencimento e todas as parcelas saíam um dia antes.
       let dataVencimento = parseISO(data.data_primeiro_vencimento);
@@ -102,31 +74,41 @@ export function useAcordosParcelamento() {
         const valorParcelaAjustado = centsToValue(parcelaCents + (i <= sobraCents ? 1 : 0));
 
         parcelas.push({
-          acordo_id: acordo.id,
           numero_parcela: i,
           valor: valorParcelaAjustado,
           data_vencimento: format(dataVencimento, 'yyyy-MM-dd'),
-          status: 'pendente',
         });
 
         dataVencimento = addMonths(dataVencimento, 1);
       }
 
-      const { error: parcelasError } = await supabase.from('parcelas_acordo').insert(parcelas);
-
-      if (parcelasError) throw parcelasError;
-
-      // Atualizar contas a receber originais como "em acordo": status dedicado,
-      // não só observações — é o que executar-regua-cobranca filtra para
-      // parar de cobrar automaticamente uma conta já negociada.
-      if (data.contas_receber_ids.length > 0) {
-        const { error: updateError } = await supabase
-          .from('contas_receber')
-          .update({ status: 'em_acordo', observacoes: `Em acordo: ${numeroData}` })
-          .in('id', data.contas_receber_ids);
-
-        if (updateError) logger.error('Erro ao atualizar contas:', updateError);
-      }
+      // Acordo, parcelas e vínculo com as contas numa transação só: antes eram
+      // quatro idas ao banco e uma falha no meio deixava acordo sem parcelas.
+      const acordo = await mustSucceed(
+        supabase.rpc('criar_acordo_parcelamento', {
+          p_empresa_id: data.empresa_id,
+          p_contas_receber_ids: data.contas_receber_ids,
+          p_parcelas: parcelas,
+          p_acordo: {
+            numero_acordo: numeroData,
+            cliente_id: data.cliente_id || null,
+            cliente_nome: data.cliente_nome,
+            cliente_email: data.cliente_email || null,
+            cliente_telefone: data.cliente_telefone || null,
+            valor_original: data.valor_original,
+            valor_total_acordo: valorTotalAcordo,
+            desconto_aplicado: desconto,
+            juros_aplicado: juros,
+            numero_parcelas: data.numero_parcelas,
+            valor_parcela: valorParcela,
+            data_primeiro_vencimento: data.data_primeiro_vencimento,
+            dia_vencimento: data.dia_vencimento,
+            observacoes: data.observacoes || null,
+            created_by: user.id,
+          },
+        }),
+        'criar o acordo de parcelamento'
+      );
 
       return acordo;
     },

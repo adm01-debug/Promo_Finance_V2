@@ -168,7 +168,7 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 | 150   | Ação 'Registrar pagamento' na parcela do acordo                          | 4    | não       | aplicada  | —                                                                | —         | —                                                                    |
 | 151   | Ação 'Cancelar acordo' com confirmação                                   | 4    | não       | aplicada  | —                                                                | —         | —                                                                    |
 | 152   | RPC transacional criar_acordo_parcelamento (migration)                   | 4    | sim       | aplicada  | —                                                                | —         | —                                                                    |
-| 153   | Hook passa a criar o acordo por uma chamada só à RPC                     | 4    | não       | aberta    | —                                                                | —         | —                                                                    |
+| 153   | Hook passa a criar o acordo por uma chamada só à RPC                     | 4    | não       | aplicada  | —                                                                | —         | —                                                                    |
 | 154   | audit-env passa a rodar no CI: o reconciliador existe e nunca é…         | 4    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 155   | Apagar os 9 secrets de Actions sem nenhum consumidor, 2 deles chaves…    | 4    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 156   | .env.example alinhado ao manifest, com gate que impede a divergência…    | 4    | sim       | aberta    | —                                                                | —         | —                                                                    |
@@ -1038,6 +1038,13 @@ As 23 policies de `rls.no_overpermissive_true` são nominais: `aliquotas_interes
 
 ---
 
+**153 — hook usa a RPC**: `criarAcordoMutation` deixou de fazer quatro requests (`gerar_numero_acordo`, insert do acordo, insert das parcelas, update das contas) e agora chama `criar_acordo_parcelamento` **uma vez** via `mustSucceed`. O cálculo em centavos e o `parseISO` do vencimento continuam no cliente (a RPC recebe as parcelas prontas). O update das contas, que antes era só logado quando falhava, agora derruba a transação inteira.
+
+Assinatura da RPC acrescentada em `src/integrations/supabase/types.ts` (o repo não tem script `gen types`).
+
+**Verificação**: teste de criação reescrito para afirmar a chamada da RPC e a ausência de insert direto em `acordos_parcelamento`, `parcelas_acordo` e `contas_receber` — 5/5; suíte do hook 26/26; `contas-receber` + `cobranca` + hook 245/245; type-check e eslint limpos. **RPC exercitada em produção** com o payload completo do hook: 3 parcelas gravadas, `status=ativo`, `valor_total_acordo=100.00`; acordo e parcelas apagados no mesmo bloco, resíduo conferido = 0.
+
+---
 ---
 ## Desvios
 
