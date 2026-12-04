@@ -171,7 +171,7 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 | 153   | Hook passa a criar o acordo por uma chamada só à RPC                     | 4    | não       | aplicada  | —                                                                | —         | —                                                                    |
 | 154   | audit-env passa a rodar no CI: o reconciliador existe e nunca é…         | 4    | sim       | aplicada  | —                                                                | —         | —                                                                    |
 | 155   | Apagar os 9 secrets de Actions sem nenhum consumidor, 2 deles chaves…    | 4    | sim       | aplicada  | —                                                                | —         | —                                                                    |
-| 156   | .env.example alinhado ao manifest, com gate que impede a divergência…    | 4    | sim       | aberta    | —                                                                | —         | —                                                                    |
+| 156   | .env.example alinhado ao manifest, com gate que impede a divergência…    | 4    | sim       | aplicada | —                                                                | —         | —                                                                    |
 | 157   | Ligar o painel de webhook do Bitrix24 como aba da página de Integrações  | 4    | não       | aberta    | —                                                                | —         | —                                                                    |
 | 158   | Ligar o breakdown da carga tributária do sócio (ResultadoPf) na tela de… | 4    | não       | aberta    | —                                                                | —         | —                                                                    |
 | 159   | Apagar três módulos sem importador que já têm substituto vivo no…        | 4    | sim       | aberta    | —                                                                | —         | —                                                                    |
@@ -1057,6 +1057,32 @@ Assinatura da RPC acrescentada em `src/integrations/supabase/types.ts` (o repo n
 **Verificação**: `gh secret list` antes (23) e depois (14) — os 9 nomes ausentes. Workflows com secret não foram tocados e seguem usando os mesmos nomes.
 
 ---
+### Etapa 156 — .env.example alinhado ao manifest, com gate (`ded939cf3`)
+
+- `.env.example`: **removidas** `OPEN_FINANCE_BASE_URL` e `OPEN_FINANCE_CLIENT_SECRET`
+  (`grep -rn 'OPEN_FINANCE_'` só acha `CLIENT_ID` e `REDIRECT_URI` em
+  `supabase/functions/open-finance/index.ts:33-34`); **acrescentadas**
+  `VITE_RT_REF_CBS` e `VITE_RT_REF_IBS`, lidas em `src/config/env.ts:86-87`.
+- `scripts/generate-env-manifest.mjs --check`: além do manifest, agora compara com o
+  `.env.example` — reprova quando falta var `scope: 'frontend'` lida no código
+  (`.env.example sem variável de frontend lida no código: …`) e quando há chave lá
+  que nenhum consumidor lê (`.env.example com variável fora do manifest …`).
+- `SETTINGS_GUARD_TOKEN` (scope `ci`) passa a `required: false` via novo
+  `SECRETS_CI_OPT_IN` — `settings-guard.yml:58` passa `secrets.SETTINGS_GUARD_TOKEN || github.token`.
+  Antes a entrada estava em `opcionais`, que só governa o scope `edge`.
+- 2 testes novos em `scripts/generate-env-manifest.unit.mjs`; `arvore()` passou a
+  criar o `.env.example` mínimo nas fixtures para o gate novo não quebrar testes legítimos.
+- Conferências executadas:
+  - `node --test scripts/generate-env-manifest.unit.mjs` → **23/23 pass**.
+  - `--check` → exit 0 (`✓ … e .env.example alinhado`).
+  - Prova com `git stash push -- .env.example`: exit **1** nomeando
+    `VITE_RT_REF_CBS, VITE_RT_REF_IBS` e `OPEN_FINANCE_BASE_URL, OPEN_FINANCE_CLIENT_SECRET`;
+    após `stash pop`, exit **0**.
+  - `SETTINGS_GUARD_TOKEN` no `env.manifest.json` → `required: false`.
+  - Gate antigo do `ci.yml:626-631` (`git diff --exit-code env.manifest.json`) → exit 0 após o commit.
+- `env.manifest.json` regenerado pelo script (nunca à mão): 91 vars
+  `{frontend: 8, edge: 60, ci: 23}`.
+
 ---
 ## Desvios
 
