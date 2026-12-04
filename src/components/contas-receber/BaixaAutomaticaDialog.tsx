@@ -379,32 +379,46 @@ export function BaixaAutomaticaDialog({
           pulados++;
           continue;
         }
-        const { data: liquidadas, error } = await supabase
+        // Revalidação no ato da escrita: o título pode ter sido liquidado
+        // (pago/recebido) ou cancelado depois da leitura das candidatas, ou o
+        // valor pode ter sido editado — nos dois casos o crédito não quita mais
+        // o saldo e vira divergência para reprocesso em vez de lançar valor errado.
+        const { data: estadoAtual, error: erroEstado } = await supabase
           .from('contas_receber')
-          .update({
-            status: 'pago',
-            data_recebimento: toISOLocal(m.transacao.data),
-            // O valor liquidado é o que entrou na conta bancária, não o valor
-            // nominal do título — a baixa manual só é oferecida para títulos
-            // de valor idêntico ao crédito.
-            valor_recebido: m.transacao.valor,
-            // Mesmo padrão do RegistrarRecebimentoDialog: grava a conta
-            // escolhida também no título, para o filtro de contas a receber
-            // por banco (useContasReceberPaginated) continuar encontrando o
-            // título liquidado. Só quando há conta selecionada — sem seleção
-            // preserva o vínculo anterior (nunca grava '' em coluna uuid).
-            ...(contaBancariaId ? { conta_bancaria_id: contaBancariaId } : {}),
-          })
+          .select('valor, status')
           .eq('id', m.contaId)
           .eq('empresa_id', empresaAlvo)
-          // Revalidação no ato da escrita: o título pode ter sido liquidado
-          // (pago/recebido) ou cancelado depois da leitura das candidatas.
-          .not('status', 'in', '(pago,recebido,cancelado)')
-          // Revalidação do valor: se o título foi editado (aumentado/reduzido)
-          // depois da leitura, o crédito selecionado não quita mais o saldo e
-          // não pode ser marcado como pago — vira divergência para reprocesso.
-          .eq('valor', m.valor)
-          .select('id');
+          .maybeSingle();
+
+        const liquidado =
+          estadoAtual != null &&
+          Number(estadoAtual.valor) === Number(m.valor) &&
+          !['pago', 'recebido', 'cancelado'].includes(estadoAtual.status ?? '');
+        if (erroEstado || !liquidado) {
+          failCount++;
+          naoConfirmadas.push(m.transacao);
+          toast.error(
+            erroEstado
+              ? `Falha ao liquidar ${m.cliente}: ${erroEstado.message}`
+              : `${m.cliente} não foi liquidado: o título já estava pago, recebido ou cancelado, ou o valor foi alterado após a vinculação.`
+          );
+          continue;
+        }
+
+        // Liquida pelo caixa: a RPC lança a movimentação vinculada (valor do
+        // crédito, data no fuso local) e o banco deriva valor_recebido e status.
+        // O ref do crédito torna a baixa idempotente: reconfirmar o mesmo
+        // extrato não lança de novo. Etapa 122.
+        const refCreditoAtual = refDe(m.transacao);
+        const { data: registrou, error } = await supabase.rpc('registrar_recebimento_titulo', {
+          p_conta_receber_id: m.contaId,
+          p_valor: m.transacao.valor,
+          p_data: toISOLocal(m.transacao.data),
+          // Sem conta selecionada o lançamento vai sem banco (nunca grava '' em uuid).
+          p_conta_bancaria_id: contaBancariaId || undefined,
+          p_observacoes: `Baixa automática: ${m.transacao.descricao}`,
+          p_ref_origem: refCreditoAtual,
+        });
 
         if (error) {
           failCount++;
@@ -413,15 +427,15 @@ export function BaixaAutomaticaDialog({
           continue;
         }
 
-        if (!liquidadas || liquidadas.length === 0) {
+        // false = este crédito já tinha liquidado o título (reprocessamento).
+        if (registrou === false) {
           failCount++;
           naoConfirmadas.push(m.transacao);
           toast.error(
-            `${m.cliente} não foi liquidado: o título já estava pago, recebido ou cancelado, ou o valor foi alterado após a vinculação.`
+            `${m.cliente} não foi liquidado: este crédito do extrato já foi lançado neste título.`
           );
           continue;
         }
-
         successCount++;
         totalValue += m.transacao.valor;
         checkpoint?.confirm(refDe(m.transacao));

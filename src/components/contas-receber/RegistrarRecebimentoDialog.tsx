@@ -107,45 +107,24 @@ export function RegistrarRecebimentoDialog({
     mutationFn: async (data: RecebimentoFormData) => {
       if (!conta) throw new Error('Conta não encontrada');
 
-      const valorRecebidoAtual = conta.valor_recebido || 0;
-      const novoValorRecebido = valorRecebidoAtual + data.valor_recebido;
-      const isRecebidoTotal = novoValorRecebido >= conta.valor;
+      // Recebimento entra pelo caixa como movimentação vinculada; o banco deriva
+      // valor_recebido, data e status (etapa 121). O INSERT anterior em
+      // transacoes_bancarias não movimentava saldo e não era conciliável.
+      const { error } = await supabase.rpc('registrar_recebimento_titulo', {
+        p_conta_receber_id: conta.id,
+        p_valor: data.valor_recebido,
+        p_data: data.data_recebimento,
+        p_conta_bancaria_id: data.conta_bancaria_id || undefined,
+        p_observacoes: data.observacoes || undefined,
+      });
 
-      // 1. Update the account receivable
-      const { error: updateError } = await supabase
-        .from('contas_receber')
-        .update({
-          valor_recebido: novoValorRecebido,
-          data_recebimento: data.data_recebimento,
-          conta_bancaria_id: data.conta_bancaria_id || null,
-          status: isRecebidoTotal ? 'pago' : 'parcial',
-          observacoes: data.observacoes
-            ? `${conta.descricao ? conta.descricao + ' | ' : ''}Recebimento: ${data.observacoes}`
-            : undefined,
-        })
-        .eq('id', conta.id);
-
-      if (updateError) throw updateError;
-
-      // 2. Automated Matching: Register in bank transaction if bank account is selected
-      if (data.conta_bancaria_id) {
-        const { error: matchError } = await supabase.from('transacoes_bancarias').insert({
-          conta_bancaria_id: data.conta_bancaria_id,
-          data: data.data_recebimento,
-          descricao: `BAIXA AUT: ${conta.cliente_nome} - ${conta.descricao}`,
-          valor: data.valor_recebido,
-          tipo: 'receita',
-          conciliada: true,
-          status: 'confirmado',
-          data_confirmacao: new Date().toISOString(),
-        });
-
-        if (matchError) logger.warn('Erro ao criar evidência de conciliação:', matchError);
-      }
+      if (error) throw error;
     },
 
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['contas-receber'] });
+      queryClient.invalidateQueries({ queryKey: ['movimentacoes'] });
+      queryClient.invalidateQueries({ queryKey: ['contas-bancarias'] });
       sounds.success();
       haptic('success');
       // Use confetti toast for successful receipt
