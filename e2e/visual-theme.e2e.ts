@@ -128,31 +128,3 @@ test.describe('Regressão visual — Login (sem autenticação)', () => {
     });
   }
 });
-
-test.describe('Regressão visual — Telas autenticadas', () => {
-  test.skip(
-    !HAS_CREDS || !AUTHED_VISUAL_ENABLED,
-    !HAS_CREDS
-      ? 'Defina E2E_USER_EMAIL e E2E_USER_PASSWORD para rodar snapshots autenticados.'
-      : 'Snapshots autenticados aguardam baselines aprovados; habilite explicitamente com ENABLE_AUTHENTICATED_VISUAL_SNAPSHOTS=true.',
-  );
-
-  for (const theme of THEMES) {
-    for (const route of AUTHED_ROUTES) {
-      test(`${route.path} em tema ${theme}`, async ({ page }) => {
-        await setThemeAndGoto(page, route.path, theme);
-
-        if (route.heading) {
-          await expect(page.getByRole('heading', { name: route.heading }).first())
-            .toBeVisible({ timeout: 20_000 });
-        }
-
-        // Pequeno settle para conteúdo lazy (queries, gráficos).
-        await page.waitForLoadState('networkidle');
-        await page.waitForTimeout(500);
-
-        await assertSnapshot(page, `${route.name}-${theme}.png`);
-      });
-    }
-  }
-});

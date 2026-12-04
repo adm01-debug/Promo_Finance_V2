@@ -15,8 +15,16 @@ const chromiumLaunchOptions = chromiumExecutablePath
 export default defineConfig({
   testDir: './e2e',
   testMatch: ['**/auth/login.e2e.ts', '**/auth/admin-rbac.e2e.ts', '**/visual-theme.e2e.ts'],
-  testIgnore: ['**/auth/auth.setup.ts', '**/auth/logout-real.e2e.ts'],
-  grepInvert: /RBAC › usuário autenticado sem perfil admin|Regressão visual — Telas autenticadas/,
+  // Cobertura declarada por ARQUIVO, nunca por título: `grepInvert` recortava
+  // testes dentro de um arquivo que continuava contando como coberto, então o
+  // bloco saía do gate e da quarentena ao mesmo tempo (etapas 086-089).
+  // O RBAC negativo bloqueia merge (088); a regressão visual autenticada virou
+  // spec própria e roda na quarentena (089).
+  testIgnore: [
+    '**/auth/auth.setup.ts',
+    '**/auth/logout-real.e2e.ts',
+    '**/visual-theme-autenticado.e2e.ts',
+  ],
   fullyParallel: false,
   workers: 1,
   forbidOnly: !!process.env.CI,

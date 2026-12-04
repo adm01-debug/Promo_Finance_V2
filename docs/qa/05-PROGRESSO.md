@@ -103,8 +103,8 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 | 085   | Remover PROD_DB_URL e SUPABASE_SERVICE_ROLE_KEY do nível de repositório… | 1    | sim       | aberta         | —                                                                                                                                   | —                                                                               | —                                                                                  |
 | 086   | listar-specs-quarentena.ts passa a enxergar grep/grepInvert: bloco…      | 1    | não       | em PR     | —                                                                                                                                   | —                                                                               | `listar-specs-quarentena.ts` reprova `grep`/`grepInvert`; 15 testes                                                                                  |
 | 087   | Criar as credenciais E2E_NONADMIN_EMAIL/E2E_NONADMIN_PASSWORD e…         | 1    | sim       | aberta         | —                                                                                                                                   | —                                                                               | —                                                                                  |
-| 088   | Remover o RBAC negativo do grepInvert: o bloco das 13 telas…             | 1    | não       | aberta         | —                                                                                                                                   | —                                                                               | —                                                                                  |
-| 089   | Mover o bloco de regressão visual autenticada para spec própria e zerar… | 1    | não       | aberta         | —                                                                                                                                   | —                                                                               | —                                                                                  |
+| 088   | Remover o RBAC negativo do grepInvert: o bloco das 13 telas…             | 1    | não       | em PR     | —                                                                                                                                   | —                                                                               | RBAC negativo volta ao gate; `grepInvert` reduzido; ver bloco                                                                                  |
+| 089   | Mover o bloco de regressão visual autenticada para spec própria e zerar… | 1    | não       | em PR     | —                                                                                                                                   | —                                                                               | bloco visual autenticado em spec própria, `grepInvert` zerado; ver bloco                                                                                  |
 | 090   | Teste unitário de useAsaas cobrindo as três mutations que movem…         | 1    | não       | aberta         | —                                                                                                                                   | —                                                                               | —                                                                                  |
 | 091   | Corrigir a chave de idempotência do Pix: Date.now() muda a cada clique…  | 1    | não       | aberta         | —                                                                                                                                   | —                                                                               | —                                                                                  |
 | 092   | Teste de componente do TransferenciaPixDialog travando a idempotência…   | 1    | não       | aberta         | —                                                                                                                                   | —                                                                               | —                                                                                  |
@@ -1577,6 +1577,32 @@ $ bun run scripts/ci/listar-specs-quarentena.ts
 ::error::playwright.critical.config.ts filtra por título via grepInvert; ...
 $ node --test scripts/ci/listar-specs-quarentena.unit.mjs
 ok | 15 passed | 0 failed  (3 casos novos: grepInvert, grep, grep vazio)
+```
+
+### 088-089 · `grepInvert` zerado: RBAC volta ao gate, visual autenticado vira spec própria
+
+O `grepInvert` do `playwright.critical.config.ts` recortava testes dentro de arquivos que continuavam
+contando como cobertos: o bloco saía do gate pelo título e da quarentena pelo arquivo. Agora:
+
+- **088** — a alternativa `RBAC › usuário autenticado sem perfil admin` saiu do filtro: as 13 rotas
+  administrativas voltam a bloquear merge. O teste continua pulando sozinho se
+  `E2E_NONADMIN_EMAIL/PASSWORD` não estiverem exportados (etapa 087, que precisa das credenciais).
+- **089** — o describe `Regressão visual — Telas autenticadas` foi movido inteiro para
+  `e2e/visual-theme-autenticado.e2e.ts`, com `test.use({ snapshotPathTemplate })` apontando para o
+  diretório de baseline antigo (`visual-theme.e2e.ts-snapshots/`), então os PNGs foram movidos com o bloco. O
+  arquivo entrou no `testIgnore` do gate crítico — exclusão por ARQUIVO — e o campo `grepInvert` deixou de
+  existir no config.
+
+Consequência pretendida: o derivador da quarentena volta a exit 0 e lista o arquivo novo.
+
+```
+$ bun run scripts/ci/listar-specs-quarentena.ts
+[gate] playwright.critical.config.ts: 3 spec(s)
+[gate] playwright.destructive.config.ts: 1 spec(s)
+[gate] playwright.financeiro.config.ts: 7 spec(s)
+[quarentena] 20 de 31 spec(s) fora dos gates bloqueantes
+$ node --test scripts/ci/listar-specs-quarentena.unit.mjs
+ok | 15 passed | 0 failed
 ```
 
 ## Desvios
