@@ -65,7 +65,7 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 | 047   | Gate 07_exec_grants: reconhecer auth.email() como guarda e declarar os?  | 1    | sim       | em PR     | `claude/chore-gate-exec-grants-261204-1400`                      | ?         | 17 nomes na allowlist com justificativa; ver bloco `047`             |
 | 048   | RPCs pre-login de lockout e SSO: decidir com o dono o retorno uniforme?  | 1    | sim       | em PR     | `claude/chore-gate-exec-grants-261204-1400`                      | ?         | REVOKE das 2 lockout; decisao registrada; bloco `048`               |
 | 049   | empresa_membro_ativo passa a ser um wrapper de empresa_acessivel         | 1    | sim       | aplicada  | `claude/chore-gate-exec-grants-261204-1400`                      | ?         | apelido de empresa_acessivel; ver bloco `049`                        |
-| 050   | notas_fiscais_ocr e fechamentos_tributarios: trocar o dialeto profiles…  | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
+| 050   | notas_fiscais_ocr e fechamentos_tributarios: trocar o dialeto profiles?  | 1    | sim       | aplicada  | `claude/chore-gate-exec-grants-261204-1400`                      | ?         | 4 policies sem profiles; ver bloco `050`                             |
 | 051   | Gate: policy nova com subconsulta a user_empresas ou…                    | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 052   | Recriar has_role() e has_any_role() em produção filtrando is_active e…   | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 053   | SCIM: desligar usuário passa a marcar user_roles.is_active = false, não… | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
@@ -1254,6 +1254,32 @@ recolocaram policies pela forma canônica).
 
 **Risco de performance**: o wrapper acrescenta uma chamada `STABLE` por avaliação de policy; o predicado é o
 mesmo e o `EXPLAIN ANALYZE` de `clientes` continua em `Aggregate`/`Seq Scan` com custo 2.31.
+
+### 050 · `notas_fiscais_ocr` e `fechamentos_tributarios` sem o dialeto `profiles`
+
+`supabase/migrations/20261204170000_notas_fiscais_ocr_e_fechamentos_sem_profiles.sql`.
+
+**Medição prévia (2026-12-04)**: `profiles.role` = `visualizador` 1, `admin` 2 — **nenhum `super_admin`**, então
+trocar o ramo de papel por `has_role` não tira acesso de ninguém. 1 usuário com `profiles.empresa_id` divergente de
+`user_empresas` (mas ele já não tinha acesso por `empresa_acessivel`, e o ramo de `profiles` o escondia — a troca
+**corrige** isso).
+
+**O que mudou** (as quatro policies que citavam `profiles` naquelas duas tabelas):
+
+| Policy | Antes | Agora |
+| --- | --- | --- |
+| `notas_fiscais_ocr_select_own`, `fechamentos_tributarios_select_own` | `empresa_id IN (profiles.empresa_id) OR profiles.role IN ('admin','super_admin')` | **removidas** — `notas_fiscais_ocr_select`/`fechamentos_select` já dão a leitura por `empresa_acessivel(empresa_id)` |
+| `notas_fiscais_ocr_all_admin`, `fechamentos_tributarios_all_admin` | `EXISTS (profiles.role IN ('admin','super_admin'))`, **sem empresa** | `FOR ALL TO authenticated USING/WITH CHECK (has_role(auth.uid(),'admin') AND empresa_acessivel(empresa_id))` |
+
+**Verificado depois de aplicar:**
+
+1. `SELECT tablename, policyname … WHERE … ILIKE '%profiles%'` → **0 linhas** (antes 4).
+2. `profiles% + empresa_id%` em qualquer policy de `public` → **0** (antes 2).
+3. Total de policies `587` (era `589`); cada tabela ficou com **5** (era 6). `scripts/integrity/baseline/schema-counts.json` (`policies: 589 → 587`) e `expected-policies.json` (`notas_fiscais_ocr: 6 → 5`, `fechamentos_tributarios: 6 → 5`) atualizados no mesmo commit.
+4. Isolamento por empresa: **NÃO VERIFICADO** com dados reais — existe **uma única empresa** em produção, então é impossível provar "admin da empresa A não vê a empresa B" com JWT real. A prova estrutural é o predicado acima: o ramo que dava acesso cruzado foi o único removido e o novo exige `empresa_acessivel`.
+
+**Efeito aceito e registrado**: admin deixa de ler `notas_fiscais_ocr`/`fechamentos_tributarios` de empresa que
+não é a dele — é o isolamento pretendido pelo plano.
 
 ## Desvios
 
