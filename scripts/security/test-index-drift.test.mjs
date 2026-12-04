@@ -40,16 +40,16 @@ test("apelido reprova quando o índice real some", () => {
   assert.equal(a.atual, "ausente");
 });
 
-test("ausência conhecida passa enquanto o índice não existe e reprova quando existe", () => {
-  const a = porNome(avaliarIndices(banco), "ausencia.idx_transacoes_bancarias_status");
-  assert.equal(a.passa, true);
-  const criado = [
-    ...banco,
-    { tabela: "transacoes_bancarias", indice: "idx_transacoes_bancarias_status", definicao: "CREATE INDEX x ON public.transacoes_bancarias USING btree (status) WHERE (status <> 'conciliado')" },
-  ];
-  const depois = porNome(avaliarIndices(criado), "ausencia.idx_transacoes_bancarias_status");
-  assert.equal(depois.passa, false);
-  assert.match(depois.detalhe, /remova a entrada/);
+test("a lista de ausências ficou vazia com a etapa 144", () => {
+  assert.deepEqual(AUSENCIAS_CONHECIDAS, []);
+});
+
+test("o índice da etapa 144 existe no banco medido e não é contado como drift", () => {
+  const idx = banco.filter((l) => l.indice === "idx_transacoes_bancarias_status");
+  assert.equal(idx.length, 1, "idx_transacoes_bancarias_status ausente do snapshot medido");
+  assert.match(idx[0].definicao, /USING btree \(status\)/);
+  assert.match(idx[0].definicao, /WHERE \(status <> 'conciliado'/);
+  assert.deepEqual(avaliarDeclaracoes(lerMigrations(), banco), []);
 });
 
 test("inalcançável reprova se o índice aparecer no banco", () => {

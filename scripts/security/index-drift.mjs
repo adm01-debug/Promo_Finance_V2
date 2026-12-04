@@ -122,15 +122,11 @@ export const INALCANCAVEIS = Object.freeze([
 /**
  * Ausências reais, medidas 2026-12-05. A lista é datada e só encolhe: quando a
  * etapa cria o índice, a entrada sai e o teste começa a exigir que exista.
+ *
+ * Vazia desde a etapa 144, que criou idx_transacoes_bancarias_status
+ * (supabase/migrations/20261205160000_idx_transacoes_bancarias_status.sql).
  */
-export const AUSENCIAS_CONHECIDAS = Object.freeze([
-  {
-    declarado: "idx_transacoes_bancarias_status",
-    tabela: "transacoes_bancarias",
-    etapa: 144,
-    declarado_em: "20260711184034_1f997863-80ca-4589-bb4b-b3d64e48a77f.sql:3",
-  },
-]);
+export const AUSENCIAS_CONHECIDAS = Object.freeze([]);
 
 export const CONHECIDOS = Object.freeze([
   ...APELIDOS.map((a) => a.declarado),

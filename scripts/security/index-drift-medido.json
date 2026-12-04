@@ -307,6 +307,11 @@
       "tabela": "transacoes_bancarias",
       "indice": "transacoes_bancarias_pkey",
       "definicao": "CREATE UNIQUE INDEX transacoes_bancarias_pkey ON public.transacoes_bancarias USING btree (id)"
+    },
+    {
+      "tabela": "transacoes_bancarias",
+      "indice": "idx_transacoes_bancarias_status",
+      "definicao": "CREATE INDEX idx_transacoes_bancarias_status ON public.transacoes_bancarias USING btree (status) WHERE (status <> 'conciliado'::text)"
     }
   ]
 }

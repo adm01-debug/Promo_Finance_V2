@@ -35,7 +35,7 @@ apelidos(declarado, tabela, real, assinatura) AS (VALUES
   ('idx_movimentacoes_empresa_id_fk',    'movimentacoes',         'idx_movimentacoes_empresa_id',       'btreeempresa_id')
 ),
 ausencias(declarado, tabela, etapa) AS (VALUES
-  ('idx_transacoes_bancarias_status', 'transacoes_bancarias', 144)
+  ('_sem_ausencia_conhecida', 'transacoes_bancarias', 144)
 ),
 inalcancaveis(declarado, motivo) AS (VALUES
   ('idx_contas_pagar_frete',        'coluna contas_pagar.is_frete nao existe'),
