@@ -27,7 +27,7 @@ vi.mock('sonner', () => ({
 }));
 
 function chamadasKeydown(spy: ReturnType<typeof vi.spyOn>) {
-  return spy.mock.calls.filter(([tipo]) => tipo === 'keydown');
+  return spy.mock.calls.filter(([tipo]: unknown[]) => tipo === 'keydown');
 }
 
 describe('useKeyboardShortcuts', () => {

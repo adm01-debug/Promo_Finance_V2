@@ -5,7 +5,7 @@
  * N-030 - rotas sem shell tambem passam pelo PageTransition.
  */
 import { describe, expect, it, vi, beforeEach } from 'vitest';
-import { lazy, Suspense, useEffect, type ReactNode } from 'react';
+import { lazy, Suspense, useEffect, type ReactElement, type ReactNode } from 'react';
 import { act, render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes, useNavigate } from 'react-router-dom';
 
@@ -40,7 +40,7 @@ vi.mock('@/components/layout/PageTransition', () => ({
 import { LayoutProtegido, LayoutPublico } from '../layoutRoutes';
 
 // Pagina lazy que nunca resolve: simula o chunk da rota fria ainda em rede.
-const PaginaFria = lazy(() => new Promise<{ default: () => JSX.Element }>(() => {}));
+const PaginaFria = lazy(() => new Promise<{ default: () => ReactElement }>(() => {}));
 
 let navegar: (to: string) => void = () => {};
 function CapturaNavigate() {

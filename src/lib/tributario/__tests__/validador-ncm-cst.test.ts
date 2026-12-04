@@ -207,6 +207,8 @@ describe('fundamento legal do apontamento (etapa 82)', () => {
       carregado: true,
       porCst: new Map([['200035|000', linhaFundamento]]),
       porCclasstrib: new Map([['200035', [linhaFundamento]]]),
+      fimVigencia: null,
+      falhou: false,
     };
     const d = validarItemFiscal({ ncm: '02013000', cClassTrib: '200035', cstIbscbs: '200' }, refs);
     expect(d[0].codigo).toBe('REG-011');
@@ -225,6 +227,8 @@ describe('fundamento legal do apontamento (etapa 82)', () => {
       carregado: true,
       porCst: new Map(),
       porCclasstrib: new Map([['400001', [linhaFundamento]]]),
+      fimVigencia: null,
+      falhou: false,
     };
     const d = validarItemFiscal({ ncm: '02013000', cClassTrib: '400001', cstIbscbs: '200' }, refs);
     const reg013 = d.find((x) => x.codigo === 'REG-013');

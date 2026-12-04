@@ -61,7 +61,7 @@ describe('heatmap tributario — ano sem faturamento', () => {
     const Wrapper = wrapper();
     render(
       <Wrapper>
-        <HeatmapTributarioAnual empresaId="e1" ano={2025} />
+        <HeatmapTributarioAnual empresaId="e1" />
       </Wrapper>
     );
     expect(await screen.findByText(/Nao ha faturamento lancado/)).toBeInTheDocument();
@@ -80,7 +80,7 @@ describe('heatmap tributario — ano sem faturamento', () => {
     const Wrapper = wrapper();
     render(
       <Wrapper>
-        <HeatmapTributarioAnual empresaId="e1" ano={2025} />
+        <HeatmapTributarioAnual empresaId="e1" />
       </Wrapper>
     );
     expect(await screen.findByText(/Nao ha faturamento lancado/)).toBeInTheDocument();
@@ -111,7 +111,7 @@ describe('heatmap tributario — ano parcial', () => {
     const Wrapper = wrapper();
     render(
       <Wrapper>
-        <HeatmapTributarioAnual empresaId="e1" ano={2025} />
+        <HeatmapTributarioAnual empresaId="e1" />
       </Wrapper>
     );
 

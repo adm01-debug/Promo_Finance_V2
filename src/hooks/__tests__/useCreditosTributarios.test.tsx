@@ -71,7 +71,7 @@ describe('useCreditosTributarios ? informativo x dispon?vel (etapa 48)', () => {
     ]);
 
     await waitFor(() => expect(result.current.resumoCreditos?.cbs.disponivel).toBe(1000));
-    expect(result.current.resumoCreditos.cbs.informativo).toBe(0);
+    expect(result.current.resumoCreditos?.cbs.informativo).toBe(0);
   });
 
   it('cr?dito estimado N?O conta como dispon?vel e vai para informativo', async () => {
@@ -88,7 +88,7 @@ describe('useCreditosTributarios ? informativo x dispon?vel (etapa 48)', () => {
     ]);
 
     await waitFor(() => expect(result.current.resumoCreditos?.cbs.informativo).toBe(700));
-    expect(result.current.resumoCreditos.cbs.disponivel).toBe(0);
+    expect(result.current.resumoCreditos?.cbs.disponivel).toBe(0);
   });
 
   it('cr?dito sem efeito tribut?rio (2026) N?O conta como dispon?vel', async () => {
@@ -105,7 +105,7 @@ describe('useCreditosTributarios ? informativo x dispon?vel (etapa 48)', () => {
     ]);
 
     await waitFor(() => expect(result.current.resumoCreditos?.ibs.informativo).toBe(500));
-    expect(result.current.resumoCreditos.ibs.disponivel).toBe(0);
+    expect(result.current.resumoCreditos?.ibs.disponivel).toBe(0);
   });
 
   it('cr?dito j? utilizado ou estornado n?o infla o informativo', async () => {
@@ -131,8 +131,8 @@ describe('useCreditosTributarios ? informativo x dispon?vel (etapa 48)', () => {
     ]);
 
     await waitFor(() => expect(result.current.resumoCreditos).toBeTruthy());
-    expect(result.current.resumoCreditos.cbs.informativo).toBe(0);
-    expect(result.current.resumoCreditos.cbs.disponivel).toBe(0);
+    expect(result.current.resumoCreditos?.cbs.informativo).toBe(0);
+    expect(result.current.resumoCreditos?.cbs.disponivel).toBe(0);
   });
 
   it('separa dispon?vel de informativo no mesmo lote', async () => {
@@ -158,7 +158,7 @@ describe('useCreditosTributarios ? informativo x dispon?vel (etapa 48)', () => {
     ]);
 
     await waitFor(() => expect(result.current.resumoCreditos?.cbs.disponivel).toBe(1000));
-    expect(result.current.resumoCreditos.cbs.informativo).toBe(250);
-    expect(result.current.resumoCreditos.cbs.total).toBe(1250);
+    expect(result.current.resumoCreditos?.cbs.informativo).toBe(250);
+    expect(result.current.resumoCreditos?.cbs.total).toBe(1250);
   });
 });

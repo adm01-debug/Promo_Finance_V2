@@ -526,6 +526,13 @@ jobs:
         # produção do CI.
         run: bun run type-check:e2e
 
+      - name: Type check dos testes de `src/`
+        # O vitest transpila com esbuild, que apaga tipos sem verificá-los: um
+        # campo inexistente na fixture vira `undefined` em silêncio e a
+        # asserção passa a comparar com nada. Os testes são a evidência de que
+        # o sistema funciona — precisam ser verificados como código de produção.
+        run: bun run type-check:test
+
       - name: Unit & Integration Tests
         # Etapa 61: reporter JUnit exporta XML para download/integração com
         # ferramentas de análise (SonarCloud, Codecov, dashboards de equipe).

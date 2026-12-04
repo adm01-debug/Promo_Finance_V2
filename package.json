@@ -29,6 +29,7 @@
     "format:check": "prettier --check \"src/**/*.{ts,tsx,css,json}\" \"supabase/functions/**/*.ts\"",
     "type-check": "tsc --noEmit",
     "type-check:e2e": "tsc -p tsconfig.e2e.json",
+    "type-check:test": "tsc -p tsconfig.test.json",
     "test": "vitest",
     "test:run": "cross-env NODE_OPTIONS=--max-old-space-size=8192 vitest run",
     "test:changed": "cross-env NODE_OPTIONS=--max-old-space-size=8192 vitest run --changed origin/main --passWithNoTests",
