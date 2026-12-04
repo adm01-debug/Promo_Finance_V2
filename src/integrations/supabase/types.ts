@@ -9953,6 +9953,7 @@ export type Database = {
           id: string
           observacoes: string | null
           origem: string | null
+          ref_origem: string | null
           tipo: string | null
           transferencia_id: string | null
           valor: number
@@ -9972,6 +9973,7 @@ export type Database = {
           id?: string
           observacoes?: string | null
           origem?: string | null
+          ref_origem?: string | null
           tipo?: string | null
           transferencia_id?: string | null
           valor?: number
@@ -9991,6 +9993,7 @@ export type Database = {
           id?: string
           observacoes?: string | null
           origem?: string | null
+          ref_origem?: string | null
           tipo?: string | null
           transferencia_id?: string | null
           valor?: number
@@ -19594,6 +19597,7 @@ export type Database = {
           p_conta_bancaria_id?: string
           p_conta_pagar_id: string
           p_data?: string
+          p_expected_updated_at?: string
           p_observacoes?: string
           p_valor: number
         }
@@ -19604,10 +19608,12 @@ export type Database = {
           p_conta_bancaria_id?: string
           p_conta_receber_id: string
           p_data?: string
+          p_expected_updated_at?: string
           p_observacoes?: string
+          p_ref_origem?: string
           p_valor: number
         }
-        Returns: undefined
+        Returns: boolean
       }
       registrar_evento_pagar: {
         Args: {
