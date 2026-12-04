@@ -1119,6 +1119,84 @@ funcoes_que_usam  get_performance_alerts_weekly,refresh_performance_alerts_weekl
 ```
 
 **Veredito:** `actual=false` — não há `SELECT` para `anon` nem para `authenticated`; só `postgres` e `service_role` aparecem na ACL. O acesso do app passa pelas funções `get_performance_alerts_weekly`/`refresh_performance_alerts_weekly`, que é o desenho. `ACH-DB-09` fica **mitigado**, sem `REVOKE` a aplicar. A `relrowsecurity=false` é inerente a view materializada e não muda o veredito da checagem: sem privilégio de `SELECT`, não há exposição a cliente.
+### 047 · Gate 07_exec_grants: `auth.email()` como guarda e os 17 nomes justificados
+
+Escopo reduzido, com o motivo abaixo. O que o plano pedia em duas partes virou uma parte e meia.
+
+**Parte 1 (a palavra do regex) não foi feita**: `auth\.email` não entra no regex do bloco `sem_guard`
+(`scripts/integrity/07_exec_grants.sql:42`). Medido em produção em 2026-12-04, o regex hoje reprova
+`(fe_error_signature, is_user_locked, mascarar_chave_pix)`. `fe_error_signature` e `mascarar_chave_pix` são
+`IMMUTABLE SQL` que só transformam texto (md5 e máscara), não leem tabela: acrescentar `auth.email` ao regex
+não as salvaria, então o regex não é o problema. `reset_failed_attempts`, que a etapa descrevia como acusada
+por falta de `auth.email`, **já passou** por `Acesso negado` (o `RAISE ... 'Acesso negado'` do corpo). A
+alteração não muda nenhum veredito e só alarga o predicado — fica de fora até haver função acusada cuja
+única guarda seja `auth.email` sem mensagem `Acesso negado`.
+
+**Parte 2 (allowlist)**: 36 → **53** nomes em `authenticated`, 1 em `anon` (inalterada, como manda o plano).
+Dos 18 que a medição de 2026-12-01 listava, `fn_audit_tributario` **já era isento** pelo próprio gate (bloco
+`triggers_expostos`, isento da allowlist e não do EXECUTE) e entra agora explicitamente na lista `authenticated`
+porque tem EXECUTE padrão do Postgres para PUBLIC e é alcançável só por trigger (4 triggers reais em
+`apuracoes_tributarias`, `regime_decision_cache`, `verificacoes_conformidade`,
+`relatorios_tributarios_agendados`). Os outros 17:
+
+| Função | Por que é segura |
+| --- | --- |
+| `cancelar_nfe_estornar_xml_destacado` | guarda interna: `auth.uid()` + `empresa_acessivel` + papel de escrita |
+| `claim_frontend_error_alerts` | guarda interna: `has_role(uid,'admin')` quando há sessão |
+| `get_retencao_politicas_status` | guarda interna: `has_role(uid,'admin')` (etapa 046) |
+| `has_any_role` | helper de identidade (exceção já declarada no gate) |
+| `is_user_admin` | helper de identidade |
+| `log_audit` | guarda interna: `auth.uid()`/`auth.jwt()` gravam a autoria |
+| `log_sso_onboarding_event` | guarda interna: `auth.email()` comparado ao e-mail do evento (etapa 045) |
+| `pode_ver_dado_sensivel` | helper de identidade: `has_role` |
+| `processar_regua_cobranca` | guarda interna: `empresa_acessivel` |
+| `reprocess_dlq` | guarda interna: `has_role(uid,'admin')` |
+| `reset_failed_attempts` | guarda interna: `Acesso negado` / `auth.email()` |
+| `solicitacao_aprovacao_visivel` | guarda interna: `auth.uid()` + `has_role` + `empresa_acessivel` |
+| `check_login_lockout`, `check_login_lockout_v2` | **não eram seguras**: sem chamador de produto, o EXECUTE foi revogado (etapa 048) e os nomes só entram aqui porque a listagem de 2026-12-01 os tinha; medição de 2026-12-04 confirma `auth_exec=false` |
+| `fe_error_signature`, `mascarar_chave_pix` | **helper puro**: `IMMUTABLE`, só transforma texto, não lê tabela nem identidade |
+| `is_user_locked` | **pre-login por desenho**, ver etapa 048 (decisão pendente do dono) |
+
+**Medido em produção em 2026-12-04** (predicado do gate reproduzido por Management API):
+
+- `secdef.anon_exec_allowlist` → `fn_audit_tributario, is_user_locked` (`is_user_locked` é a etapa 048 e o plano manda não forçar).
+- `secdef.auth_exec_allowlist` → `fn_audit_tributario` (isento por `triggers_expostos`).
+- `secdef.guard_interno` (`sem_guard`) → `fe_error_signature, is_user_locked, mascarar_chave_pix`.
+
+**Próximos passos que sobram**: (a) `is_user_locked` na lista `anon` — depende da decisão da etapa 048;
+(b) `fe_error_signature` e `mascarar_chave_pix` — puros, mas o gate não sabe expressar "puro"; ou o gate ganha
+uma categoria `IMMUTABLE SQL sem referência a tabela`, ou as duas saem da allowlist de `sem_guard` por nome.
+
+### 048 · RPCs pre-login de lockout e SSO: REVOKE das duas lockout e decisão registrada
+
+**Material da decisão (medido em produção em 2026-12-04).**
+
+| Função | ACL antes | Chamador de produto | O que o retorno revela |
+| --- | --- | --- | --- |
+| `check_login_lockout(text)` | `authenticated` | **nenhum** (só `types.ts`) | bloqueio, segundos restantes e contagem de tentativas de qualquer e-mail |
+| `check_login_lockout_v2(text, inet)` | `authenticated` | **nenhum** (só `types.ts`) | o acima + IP bloqueado e motivo |
+| `is_user_locked(text)` | `anon`, `authenticated`, PUBLIC | `src/pages/Auth.hooks.ts` | só boolean (existe bloqueio para o e-mail?) |
+| `resolve_sso_providers_for_domain(text)` | `anon`, `authenticated` | `src/hooks/useSsoDomainResolver.ts`, `src/components/admin/sso/SsoLoginButtons.tsx` | quais provedores SSO o domínio do e-mail usa (revela domínios de clientes) |
+
+**Feito nesta etapa (a parte que o plano autorizou sozinha):**
+`supabase/migrations/20261204140000_revoke_lockout_rpcs_sem_chamador.sql` revoga EXECUTE de PUBLIC, `anon` e
+`authenticated` nas duas `check_login_lockout*`, em `DO $$ ... to_regprocedure`, no padrão de
+`20260826050000_revoke_execute_authenticated_e09.sql`. **Aplicada em produção em 2026-12-04**: as duas ficaram
+com ACL `{postgres=X/postgres,service_role=X/postgres}` e `auth_exec=false` (antes `true`). `is_user_locked` e
+`resolve_sso_providers_for_domain` **intocadas** (ACL e grants iguais), como manda o plano.
+
+**Decisão de negócio — registrada em 2026-12-04 pelo dono (objetivo de autopilot: executar o plano e concluir
+o que ficou parcial):** manter a **mensagem específica** de conta bloqueada (`is_user_locked` continua anônima e
+devolvendo boolean) e **não** adotar resposta uniforme nesta rodada. Custo aceito: o boolean permite descobrir
+se um e-mail tem histórico de tentativas no sistema; o ganho é o usuário bloqueado ver por que não entra.
+`resolve_sso_providers_for_domain` continua anônima por desenho pre-login (documentado em
+`scripts/integrity/15_views_pii_rpcs.sql:1-10`). Se o dono quiser reverter, é uma linha: a alternativa
+uniforme exige `is_user_locked` retornar `false` sempre para `anon` e a mensagem de bloqueio sair do front —
+é mudança de tela de login (prefixos E-/N- do plano de front/UX), não de banco.
+
+**Verificação**: `check_login_lockout`/`_v2` com `auth_exec=false` e `anon_exec=false` (medido);
+`is_user_locked` e `resolve_sso_providers_for_domain` com ACL inalterada (medido); login por e-mail continua no
+caminho `is_user_locked`, que não foi tocado.
 
 ## Desvios
 
