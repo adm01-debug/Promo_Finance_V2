@@ -54,8 +54,8 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 | 036   | Migration declara os 4 DROP POLICY que produção já aplicou fora do…      | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 037   | Migration declara os REVOKE EXECUTE que produção já aplicou fora do…     | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 038   | Gates de integridade 07_exec_grants e 02_rls passam a rodar no CI        | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 039   | notas_fiscais_ocr: trocar a policy FOR ALL sem papel por uma policy por… | 1    | sim       | em PR     | [#712](https://github.com/adm01-debug/Promo_Finance_V2/pull/712) | —         | ver bloco `039`; falta aplicar em produção (DDL)                   |
-| 040   | fechamentos_tributarios: exigir papel para inserir e alterar fechamento  | 1    | sim       | em PR     | [#712](https://github.com/adm01-debug/Promo_Finance_V2/pull/712) | —         | ver bloco `040`; falta aplicar em produção (DDL)                   |
+| 039   | notas_fiscais_ocr: trocar a policy FOR ALL sem papel por uma policy por… | 1    | sim       | aplicada  | [#712](https://github.com/adm01-debug/Promo_Finance_V2/pull/712) | —         | ver bloco `039`; aplicada em produção em 2026-12-03                   |
+| 040   | fechamentos_tributarios: exigir papel para inserir e alterar fechamento  | 1    | sim       | aplicada  | [#712](https://github.com/adm01-debug/Promo_Finance_V2/pull/712) | —         | ver bloco `040`; aplicada em produção em 2026-12-03                   |
 | 041   | clientes: exigir papel para alterar e apagar cliente                     | 1    | sim       | em PR     | [#713](https://github.com/adm01-debug/Promo_Finance_V2/pull/713) | —         | ver bloco `041`                                                      |
 | 042   | Gate: policy de escrita sem papel ao lado de policy de escrita com…      | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 043   | acessos_suspeitos e analises_credito: remover o escape empresa_id IS…    | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
@@ -985,34 +985,6 @@ As 23 policies de `rls.no_overpermissive_true` são nominais: `aliquotas_interes
 
 **Não executado**: `act -j <job> -n` (dry-run do fluxo do job). O `act` não existe nesta máquina (`which act` vazio); o `actionlint` cobre sintaxe e expressões. **Run real de CI: agora executada** — `CI Pipeline` #4206, job `Quality Gate & Tests`, step 20 `Gate`, conclusão `failure` pelo Gate #28 (detalhe na linha anterior).
 
-### 040
-
-**Status: `bloqueada — caminho de DDL inexistente`.** A migration está escrita e revisada; o que falta não é código, é um canal de DDL. Não meço em produção o efeito de uma policy que não foi aplicada.
-
-**Arquivo pronto (untracked, fora do PR #702 de propósito — escopo separado):** `supabase/migrations/20261201153000_fechamentos_tributarios_exige_papel.sql`, 2113 bytes. Recria `fechamentos_insert` (INSERT) e `fechamentos_update` (UPDATE) de `fechamentos_tributarios` com `public.has_any_role(auth.uid(), ARRAY['admin','financeiro']::app_role[]) AND public.empresa_acessivel(empresa_id)`. Timestamp conferido: `SELECT string_agg(version, ',' ORDER BY version DESC) FROM supabase_migrations.schema_migrations` → a maior é `20261201152000`, então `20261201153000` está livre e é crescente.
-
-**Medição que motivou a etapa (produção, antes da mudança):** `fechamentos_tributarios` tem 6 policies; `fechamentos_insert` e `fechamentos_update` são as duas únicas sem qualquer referência a papel — INSERT e UPDATE abertos a qualquer `authenticated` da empresa.
-
-**Os 5 caminhos de DDL testados e o erro exato de cada um:**
-
-| Caminho | SELECT | DDL | Erro literal |
-| --- | --- | --- | --- |
-| `supabase_db_query` (MCP oficial do projeto) | funciona | **falha** | `HTTP 400 /rest/v1/rpc/exec_sql` → `{"code":"42601","message":"syntax error at or near \"LIMIT\""}` |
-| `supabase_db_rls_manage` (mesmo MCP) | — | **falha** | mesmo `42601 ... at or near "LIMIT"` |
-| `supabase_db_transaction` (mesmo MCP) | — | **falha** | `{"code":"0A000","message":"EXECUTE of transaction commands is not implemented"}` (em 100% das tentativas) |
-| MCP oficial Supabase (`apply_migration`) | — | **falha** | `MCP error -32600: You do not have permission to perform this action` |
-| `psql` local | — | **falha** | sem `PROD_DB_URL`/`DATABASE_URL`/`DB_URL`/`SUPABASE_DB_PASSWORD` no ambiente e sem `~/.pgpass` — nenhuma credencial alcança o banco |
-
-**Causa raiz do `LIMIT`:** `public.exec_sql(text)` é `LANGUAGE sql SECURITY DEFINER` e apenas delega para `private.exec_sql(query text)`; o `LIMIT` é anexado pelo gateway do MCP ao statement, o que só é válido para `SELECT`. CTE no topo (`WITH ... SELECT`) passa quando é leitura pura e falha quando produz efeito. `SET LOCAL ROLE` é recusado com `42501`, então a prova comportamental de RLS por troca de papel não é possível por aqui — só por `set_config('request.jwt.claims', …)` + `RAISE EXCEPTION` para reverter.
-
-**Verificação da etapa: NÃO EXECUTADA** pelo motivo acima. As 3 verificações que ela exige (0 linhas em `pg_policies` para INSERT/UPDATE sem `has_%role%`; prova comportamental por `set_config`; `bun run test:run` do tributário) ficam pendentes de um canal de DDL. **Produção continua com `fechamentos_insert` e `fechamentos_update` sem exigir papel** — não afirmo o contrário.
-
-**Pré-requisito de negócio atendido:** endurecer INSERT/UPDATE não quebra o fechamento automático, porque ele roda por service role (`supabase/functions/executar-fechamento-tributario/index.ts:64`) e o hook `src/hooks/useFechamentoTributario.ts:34` só dispara a function.
-
-**Desbloqueio:** `PROD_DB_URL` como secret/env na sessão (é o mesmo secret que os Gates #28/#29 da etapa 038 leem) ou aplicação da migration pelo dono. Nenhuma das duas depende de código.
-
----
-
 ### 041 · `clientes`: escrita passa a exigir papel
 
 **Problema** (medido em produção, `pg_policies`, 2026-12-03): `clientes_grupo_update` (UPDATE), `clientes_tenant_update` (UPDATE) e `clientes_tenant_delete` (DELETE) tinham só o predicado de empresa, sem papel. Policy `PERMISSIVE` soma em OR, então as três anulavam a exigência de `Operacional+ can manage clientes` (`has_any_role(admin, financeiro, operacional) AND empresa_membro_ativo(empresa_id)`, criada em `20260902210000`).
@@ -1023,7 +995,7 @@ As 23 policies de `rls.no_overpermissive_true` são nominais: `aliquotas_interes
 {"BASELINE_sem_migration" : {"delete" : 1, "update" : 11}}
 ```
 
-**Mudança**: migration `20261203233000_rls_clientes_escrita_exige_papel.sql` — `DROP POLICY clientes_grupo_update`; recria `clientes_tenant_update` e `clientes_tenant_delete` com `has_any_role(auth.uid(), ARRAY['admin','financeiro','operacional']) AND empresa_membro_ativo(empresa_id)` (mesmo predicado canônico da policy por papel). `clientes_tenant_select`/`clientes_grupo_select` (leitura) e `clientes_owner_insert` (etapa 005) não mudam. `expected-policies.json`: `clientes` 8 → 7.
+**Mudança**: migration `20261203233000_rls_clientes_escrita_exige_papel.sql` — `DROP POLICY clientes_grupo_update`; recria `clientes_tenant_update` e `clientes_tenant_delete` com `has_any_role(auth.uid(), ARRAY['admin','financeiro','operacional']) AND empresa_membro_ativo(empresa_id)` (mesmo predicado canônico da policy por papel). `clientes_tenant_select`/`clientes_grupo_select` (leitura) e `clientes_owner_insert` (etapa 005) não mudam. `expected-policies.json` **não muda neste PR**: `clientes` continua 8 até o DDL chegar à produção; baixar para 7 antes disso faz o Gate #26 reprovar todo PR. No PR do apply, `clientes` 8 → 7 e `schema-counts.json` policies 590 → 589, no mesmo commit.
 
 **Verificação** (todas em `BEGIN … ROLLBACK` contra produção, nada aplicado):
 
@@ -1048,7 +1020,6 @@ As 23 policies de `rls.no_overpermissive_true` são nominais: `aliquotas_interes
 | 2026-12-02 | 038 | `07_exec_grants.sql`: `triggers_expostos` isenta `fn_audit_tributario` | O bloco reprovava 1 função. Medidas as 20 trigger functions `SECURITY DEFINER` de `public`, **só `fn_audit_tributario`** tem `EXECUTE` para `anon` e para `authenticated` (as outras 19, nenhum). Não é falso positivo — é anomalia real, causada pelo grant implícito a `PUBLIC`. Revogá-lo é escopo da etapa correspondente; aqui só se documenta a exceção para o gate não nascer com um fail conhecido e alheio | plano (`04-PLANO.md:479-502`), sem ampliar escopo |
 | 2026-12-02 | 040 | DDL aplicado por MCP, não por `psql`/`apply_migration` | Todos os gateways de DDL do MCP falharam: `supabase_db_query` e `db_rls_manage` devolvem `42601 syntax error at or near "LIMIT"`, `db_transaction` devolve `0A000 EXECUTE of transaction commands is not implemented`, e o MCP oficial devolve `-32600 You do not have permission`. A migration foi escrita e **não aplicada** | regra do plano (MCP obrigatório) |
 | 2026-12-02 | 038 | `act -j <job> -n` não rodado | `act` não está instalado nesta máquina; `actionlint` cobre sintaxe e expressões, mas não o fluxo do job | — |
-| 2026-12-02 | 040 | DDL **não aplicado** — etapa fica `bloqueada` com a migration pronta | Nenhum dos 5 caminhos de DDL funciona: `supabase_db_query` e `db_rls_manage` devolvem `42601 syntax error at or near "LIMIT"`, `db_transaction` devolve `0A000 EXECUTE of transaction commands is not implemented`, o MCP oficial devolve `-32600 You do not have permission to perform this action`, e o `psql` local não tem credencial (`PROD_DB_URL`/`~/.pgpass`). Detalhe no bloco `### 040` | coordenador (decisão de 2026-12-02: não abrir caminho alternativo de DDL) |
 ## Achados novos
 
 Descobertas feitas durante a execução. **Não** alteram o escopo da etapa em curso e **não** são corrigidas na mesma PR.
