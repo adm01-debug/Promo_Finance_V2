@@ -120,6 +120,31 @@ async function syncUserRole(admin: SupabaseClient, userId: string, role: AppRole
     onConflict: 'user_id,role',
     ignoreDuplicates: true,
   } as any);
+  // Desprovisionamento no IdP chega como reativação implícita: upsert com
+  // ignoreDuplicates não toca linha inativa, então religar o vínculo num
+  // segundo momento deixaria o papel desligado para sempre.
+  await admin
+    .from('user_roles')
+    .update({ is_active: true })
+    .eq('user_id', userId)
+    .eq('role', role);
+}
+
+/**
+ * Espelho do desprovisionamento: o IdP desliga o usuário e o papel global que as
+ * policies consultam precisa parar de valer. Só desliga quando não sobrou vínculo
+ * ativo em nenhuma empresa — o sistema é multi-empresa e desligar o usuário na
+ * empresa A não pode derrubar o acesso dele na empresa B.
+ */
+async function desativarPapeisSemVinculo(admin: SupabaseClient, userId: string) {
+  const { data: vinculos } = await admin
+    .from('user_empresas')
+    .select('id')
+    .eq('user_id', userId)
+    .eq('ativo', true)
+    .limit(1);
+  if (vinculos && vinculos.length > 0) return;
+  await admin.from('user_roles').update({ is_active: false }).eq('user_id', userId).eq('is_active', true);
 }
 
 // ============================== user lookup (escala >50) ==============================
@@ -699,6 +724,9 @@ async function patchUser(
   if (result.empresaUpdates.role) {
     await syncUserRole(admin, link.user_id as string, result.empresaUpdates.role as AppRole);
   }
+  if (result.empresaUpdates.ativo === false) {
+    await desativarPapeisSemVinculo(admin, link.user_id as string);
+  }
 
   const { data: fresh } = await admin
     .from('user_empresas')
@@ -761,7 +789,8 @@ async function putUser(
       scim_external_id: externalId,
     })
     .eq('id', id);
-  await syncUserRole(admin, link.user_id as string, role);
+  if (active) await syncUserRole(admin, link.user_id as string, role);
+  else await desativarPapeisSemVinculo(admin, link.user_id as string);
 
   const { data: fresh } = await admin
     .from('user_empresas')
@@ -782,6 +811,7 @@ async function deleteUser(admin: SupabaseClient, empresaId: string, id: string) 
   // usuário inexistente virava 500 em vez de 404.
   if (!link) return { resp: err(404, 'User not found'), userId: null, externalId: null };
   await admin.from('user_empresas').update({ ativo: false }).eq('id', id);
+  await desativarPapeisSemVinculo(admin, link.user_id as string);
   return {
     resp: new Response(null, { status: 204, headers: scimHeaders }),
     userId: link.user_id as string,

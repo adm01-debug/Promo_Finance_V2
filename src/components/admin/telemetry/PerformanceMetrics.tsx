@@ -1,36 +1,13 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { useQuery } from '@tanstack/react-query';
-import { supabase } from '@/integrations/supabase/client';
-import { Gauge, Zap, Layout, MousePointer2, Timer } from 'lucide-react';
+import { useFrontendPerformance24h } from '@/hooks/useViews';
+import { Activity, Gauge, Zap, Layout, MousePointer2, Timer } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 
 export function PerformanceMetrics() {
-  const { data: metrics, isLoading } = useQuery({
-    queryKey: ['frontend-performance-summary'],
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from('frontend_performance_logs')
-        .select('metric_name, value')
-        .gte('created_at', new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString());
-
-      if (error) throw error;
-
-      const summary: Record<string, { total: number; count: number }> = {};
-      data.forEach((m) => {
-        if (!summary[m.metric_name]) summary[m.metric_name] = { total: 0, count: 0 };
-        summary[m.metric_name].total += m.value;
-        summary[m.metric_name].count += 1;
-      });
-
-      return Object.entries(summary).map(([name, s]) => ({
-        metric_name: name,
-        avg_value: s.total / s.count,
-        count: s.count,
-      }));
-    },
-    refetchInterval: 60000,
-  });
+  // Etapa 221: media por metrica vem da view (uma linha por metrica). Somar no
+  // cliente sobre o conjunto cru truncava em 1.000 linhas sem avisar.
+  const { data: metrics, isLoading } = useFrontendPerformance24h();
 
   const getMetricIcon = (name: string) => {
     switch (name) {
@@ -106,5 +83,3 @@ export function PerformanceMetrics() {
     </Card>
   );
 }
-
-import { Activity } from 'lucide-react';
