@@ -11,6 +11,7 @@ import {
 import { createLogger } from "../_shared/observability.ts";
 import { createValidationErrorResponse } from "../_shared/contract-response.ts";
 import { corsHeaders, corsHeadersPara } from "../_shared/cors.ts";
+import { problem } from "../_shared/http-errors.ts";
 
 import { getRequestId } from "../_shared/correlation.ts";
 import { withEdgeObservability } from "../_shared/edge-observability.ts";
@@ -77,7 +78,15 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
     const { segredo: JWT_SECRET, origem } = resolverChaveAssinatura(deps.env);
     if (!JWT_SECRET) {
       log.error("contador_invite_secret_ausente");
-      return res({ error: "Configuração de convite ausente" }, 500);
+      // 500 (e não o 503 de SECRET_MISSING) é o contrato histórico do app.
+      return problem(
+        req,
+        "INTERNAL",
+        "Configuração de convite ausente",
+        undefined,
+        undefined,
+        500,
+      );
     }
     log.info("assinatura_origem", { context: { origem } });
 

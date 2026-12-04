@@ -251,6 +251,11 @@ const CONTRATOS: Readonly<Record<string, CasoContrato>> = {
           admin: banco.client,
           // E-171: rate limit coberto em n8n-callback/index.test.ts; aqui sempre libera.
           rateLimit: async () => null,
+          // E-179: a idempotência atômica é coberta em n8n-callback/index.test.ts.
+          processar: async () => ({
+            claim: { id: 'wh-contract', status: 'success', attempts: 1, alreadyProcessed: false },
+            result: { ok: true },
+          }),
         }),
         autenticar: async (corpo) => ({
           'x-n8n-signature': `sha256=${await hmacHex(SEGREDO, corpo)}`,

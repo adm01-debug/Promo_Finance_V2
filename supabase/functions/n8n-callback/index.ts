@@ -17,6 +17,12 @@ import { timingSafeEqual } from '../_shared/string-utils.ts';
 import { schema } from './schema.ts';
 import { rateLimitPorIp } from '../_shared/webhook-pipeline.ts';
 import { problem } from '../_shared/http-errors.ts';
+import {
+  processWithIdempotency,
+  serviceClient,
+  type WebhookClaim,
+  type WebhookFailureResult,
+} from '../_shared/webhook-idempotency.ts';
 const log = createLogger('n8n-callback');
 
 type Action = z.infer<typeof schema>['action'];
@@ -25,6 +31,13 @@ type InsertResult = { data: unknown; error: { message: string } | null };
 type AwaitableInsertResult = PromiseLike<InsertResult> | Promise<InsertResult>;
 
 const ALLOWED_ALERT_SEVERITY = new Set(['info', 'warning', 'critical', 'low', 'medium', 'high']);
+
+/** E-179: o que a execução idempotente devolve — claim no banco + resultado/falha. */
+export interface Processamento {
+  claim: WebhookClaim;
+  result?: unknown;
+  failure?: WebhookFailureResult;
+}
 
 export interface HandlerDeps {
   getEnv: (name: string) => string | undefined;
@@ -41,6 +54,16 @@ export interface HandlerDeps {
       };
     };
   };
+  /**
+   * E-179: claim atômico (RPC `webhook_claim`) em volta da escrita, para a
+   * reentrega do N8N não duplicar tarefa/alerta/log. Injetável no teste.
+   */
+  processar: (args: {
+    source: string;
+    externalId: string;
+    eventType: Action;
+    payload: unknown;
+  }) => Promise<Processamento>;
 }
 
 export function createHandler(deps: HandlerDeps) {
@@ -92,7 +115,21 @@ export function createHandler(deps: HandlerDeps) {
     const body: CallbackBody = parsed.data;
 
     try {
-      const result = await executeAction(deps.admin, body);
+      // E-179: o N8N reentrega em timeout/5xx. Usa `event_id` quando vem;
+      // senão o hash do corpo bruto — o mesmo corpo reentregue colide.
+      const externalId = body.event_id ?? (await sha256(rawBytes));
+      const { claim, result, failure } = await deps.processar({
+        source: 'n8n',
+        externalId,
+        eventType: body.action,
+        payload: body,
+      });
+      if (claim.alreadyProcessed) {
+        return res({ ok: true, duplicated: true, action: body.action });
+      }
+      if (failure) {
+        return res({ ok: false, will_retry: failure.willRetry, status: failure.status });
+      }
       return res({ ok: true, action: body.action, result });
     } catch (error) {
       const msg = error instanceof Error ? error.message : String(error);
@@ -231,6 +268,24 @@ function asString(value: unknown): string | null {
   return typeof value === 'string' && value.length > 0 ? value : null;
 }
 
+async function sha256(value: Uint8Array): Promise<string> {
+  const digest = await crypto.subtle.digest('SHA-256', value as unknown as BufferSource);
+  return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('');
+}
+
+function processarComIdempotencia(admin: HandlerDeps['admin']): HandlerDeps['processar'] {
+  // `serviceClient()` só é criado na chamada: os testes injetam `processar` e
+  // não dependem de SUPABASE_URL.
+  return async (args) => {
+    const worker = serviceClient();
+    const body = args.payload as CallbackBody;
+    const { claim, result, failure } = await processWithIdempotency(worker, args, () =>
+      executeAction(admin, body)
+    );
+    return { claim, result, failure };
+  };
+}
+
 function defaultDeps(): HandlerDeps {
   const admin = createClient(
     Deno.env.get('SUPABASE_URL')!,
@@ -242,6 +297,7 @@ function defaultDeps(): HandlerDeps {
     rateLimit: (req, corsHeaders) =>
       rateLimitPorIp(admin, { req, endpoint: 'n8n-callback', corsHeaders })(),
     admin,
+    processar: processarComIdempotencia(admin),
   };
 }
 

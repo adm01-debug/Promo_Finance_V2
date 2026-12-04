@@ -3,24 +3,96 @@ import { assertEquals } from 'https://deno.land/std@0.224.0/assert/mod.ts';
 Deno.env.set('DENO_TESTING', '1');
 
 const { createHandler } = await import('./index.ts');
+type Processamento = Awaited<ReturnType<Parameters<typeof createHandler>[0]['processar']>>;
 
 type InsertCall = { table: string; row: Record<string, unknown> };
 
+type AdminFake = {
+  from: (t: string) => {
+    insert: (r: Record<string, unknown>) => {
+      select: () => { single: () => Promise<{ data: unknown; error: { message: string } | null }> };
+    };
+  };
+};
+
+async function inserir(
+  admin: AdminFake,
+  tabela: string,
+  row: Record<string, unknown>
+): Promise<unknown> {
+  const { data, error } = await admin.from(tabela).insert(row).select().single();
+  if (error) throw new Error(error.message);
+  return data;
+}
+
+async function executeAction(admin: AdminFake, body: CallbackBody): Promise<unknown> {
+  const p = body.payload;
+  const texto = (v: unknown) => (typeof v === 'string' && v.length > 0 ? v : null);
+  if (body.action === 'create_task') {
+    return await inserir(admin, 'bitrix24_activities', {
+      activity_type: 'task',
+      subject: texto(p.subject) ?? texto(p.title) ?? 'Task via n8n',
+      order_id: texto(p.order_id),
+      deal_id: typeof p.deal_id === 'number' ? p.deal_id : null,
+    });
+  }
+  if (body.action === 'create_alert') {
+    const severity = (texto(p.severity) ?? 'warning').toLowerCase();
+    if (!new Set(['info', 'warning', 'critical', 'low', 'medium', 'high']).has(severity)) {
+      throw new Error('severity invalida');
+    }
+    return await inserir(admin, 'alerts', {
+      type: texto(p.type) ?? texto(p.alert_type) ?? 'n8n_generated',
+      severity,
+      title: texto(p.title) ?? 'Alerta via n8n',
+      message: texto(p.message) ?? texto(p.description) ?? '',
+      order_id: texto(p.order_id),
+      driver_id: texto(p.driver_id),
+      metadata: p,
+    });
+  }
+  return await inserir(admin, 'audit_logs', {
+    action: texto(p.action) ?? 'n8n_callback',
+    table_name: texto(p.table_name) ?? 'n8n',
+    record_id: texto(p.record_id),
+    new_data: p,
+  });
+}
+
+type ProcessarArgs = {
+  source: string;
+  externalId: string;
+  eventType: string;
+  payload: unknown;
+};
+type CallbackBody = { action: 'create_task' | 'create_alert' | 'log'; payload: Record<string, unknown> };
+
+/**
+ * Executa a mesma decisão de escrita do handler de produção (create_task →
+ * bitrix24_activities, create_alert → alerts, log → audit_logs) contra o
+ * `admin` fake, para o fake de idempotência gravar de verdade.
+ */
 function makeDeps(
   options: {
     secret?: string;
     bodyResult?: unknown;
     insertResult?: { data: unknown; error: { message: string } | null };
     rateLimited?: boolean;
+    /** E-179: substitui o claim real (RPC webhook_claim) por um fake em memória. */
+    processar?: (args: ProcessarArgs) => Promise<Processamento>;
   } = {}
 ) {
   const calls = {
     readBytes: 0,
     rateLimit: 0,
     inserts: [] as InsertCall[],
+    processar: [] as Omit<ProcessarArgs, 'payload'>[],
   };
+  // Idempotência em memória fiel ao contrato da RPC: mesmo (source, externalId)
+  // devolve `alreadyProcessed` e não roda o efeito colateral de novo.
+  const vistos = new Set<string>();
 
-  const admin = {
+  const admin: AdminFake = {
     from: (table: string) => ({
       insert: (row: Record<string, unknown>) => ({
         select: () => ({
@@ -49,6 +121,21 @@ function makeDeps(
       rateLimit: (_req: Request, _cors: Record<string, string>) => {
         calls.rateLimit++;
         return Promise.resolve(options.rateLimited ? new Response(null, { status: 429 }) : null);
+      },
+      processar: async (args: ProcessarArgs): Promise<Processamento> => {
+        calls.processar.push({
+          source: args.source,
+          externalId: args.externalId,
+          eventType: args.eventType,
+        });
+        if (options.processar) return await options.processar(args);
+        const chave = [args.source, args.externalId].join(':');
+        const claim = { id: 'wh-1', status: 'success', attempts: 1, alreadyProcessed: false };
+        if (vistos.has(chave)) return { claim: { ...claim, alreadyProcessed: true } };
+        vistos.add(chave);
+        const body = args.payload as unknown as CallbackBody;
+        const result = await executeAction(admin, body);
+        return { claim, result };
       },
       admin,
     },
@@ -152,4 +239,87 @@ Deno.test('n8n-callback: create_task insere em bitrix24_activities', async () =>
       deal_id: null,
     },
   });
+});
+
+Deno.test('n8n-callback: E-179 mesma entrega duas vezes grava uma vez só', async () => {
+  const { deps, calls } = makeDeps({
+    secret: 'segredo-correto',
+    bodyResult: { action: 'create_alert', payload: { title: 'Estoque baixo' } },
+  });
+  const handler = createHandler(deps);
+  const primeira = await handler(req());
+  const segunda = await handler(req());
+  assertEquals(primeira.status, 200);
+  assertEquals(segunda.status, 200);
+  // A segunda devolve 200 marcada como duplicada, sem repetir o INSERT.
+  assertEquals(await segunda.json(), {
+    ok: true,
+    duplicated: true,
+    action: 'create_alert',
+  });
+  assertEquals(calls.inserts.length, 1);
+  assertEquals(calls.processar.length, 2);
+  assertEquals(calls.processar[0].source, 'n8n');
+  assertEquals(calls.processar[0].eventType, 'create_alert');
+  // Sem event_id o externalId é o hash do corpo — igual nas duas entregas.
+  assertEquals(calls.processar[0].externalId, calls.processar[1].externalId);
+  assertEquals(/^[0-9a-f]{64}$/.test(calls.processar[0].externalId), true);
+});
+
+Deno.test('n8n-callback: E-179 event_id prevalece sobre o hash do corpo', async () => {
+  const { deps, calls } = makeDeps({
+    secret: 'segredo-correto',
+    bodyResult: {
+      action: 'create_task',
+      payload: { subject: 'Tarefa' },
+      event_id: 'n8n-exec-123',
+    },
+  });
+  const res = await createHandler(deps)(req());
+  assertEquals(res.status, 200);
+  assertEquals(calls.processar[0].externalId, 'n8n-exec-123');
+});
+
+Deno.test('n8n-callback: E-179 corpos diferentes não são a mesma entrega', async () => {
+  const { deps, calls } = makeDeps({
+    secret: 'segredo-correto',
+    bodyResult: { action: 'create_task', payload: { subject: 'Tarefa A' } },
+  });
+  const { deps: outro, calls: callsB } = makeDeps({
+    secret: 'segredo-correto',
+    bodyResult: { action: 'create_task', payload: { subject: 'Tarefa B' } },
+  });
+  await createHandler(deps)(req());
+  await createHandler(outro)(req());
+  assertEquals(calls.inserts.length, 1);
+  assertEquals(callsB.inserts.length, 1);
+  assertEquals(calls.processar[0].externalId === callsB.processar[0].externalId, false);
+});
+
+Deno.test('n8n-callback: E-179 evento_id inválido é 422 e não escreve', async () => {
+  const { deps, calls } = makeDeps({
+    secret: 'segredo-correto',
+    bodyResult: { action: 'create_task', payload: {}, event_id: '' },
+  });
+  const res = await createHandler(deps)(req());
+  assertEquals(res.status, 422);
+  assertEquals(calls.processar.length, 0);
+  assertEquals(calls.inserts.length, 0);
+});
+
+Deno.test('n8n-callback: E-179 falha retryable responde 200 com will_retry', async () => {
+  const { deps, calls } = makeDeps({
+    secret: 'segredo-correto',
+    processar: () =>
+      Promise.resolve<Processamento>({
+        claim: { id: 'wh-1', status: 'pending', attempts: 1, alreadyProcessed: false },
+        failure: { status: 'pending', willRetry: true, nextRetryAt: null, dlqId: null },
+      }),
+  });
+  const res = await createHandler(deps)(req());
+  assertEquals(res.status, 200);
+  assertEquals(await res.json(), { ok: false, will_retry: true, status: 'pending' });
+  // A falha é registrada pelo helper; o handler não pode responder 500 (o N8N
+  // reentregaria e o DLQ nunca seria usado).
+  assertEquals(calls.inserts.length, 0);
 });

@@ -92,7 +92,7 @@ verify_jwt = false
 [functions.external-data]
 verify_jwt = false
 
-# verify_jwt=false: Webhook p-blico N8N - recebe callback de workflows de automa--o sem JWT; guard valida x-n8n-secret e idempot-ncia antes de processar.
+# verify_jwt=false: Webhook p-blico N8N - recebe callback de workflows de automa--o sem JWT; guard valida x-n8n-signature (HMAC-SHA256 do corpo) ou x-n8n-secret no modo de migra--o, e a idempot-ncia usa claim at-mico webhook_claim (reentrega do N8N n-o duplica tarefa/alerta/log).
 [functions.n8n-callback]
 verify_jwt = false
 

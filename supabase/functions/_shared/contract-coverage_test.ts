@@ -346,6 +346,7 @@ const ORDEM_WEBHOOKS: Record<string, string[]> = {
     'deps.rateLimit(',
     'JSON.parse(',
     'validatePayload(',
+    'deps.processar(',
   ],
 };
 
@@ -389,6 +390,7 @@ Deno.test('webhooks com efeitos colaterais usam idempotência atômica', async (
     'asaas-webhook',
     'bling-webhook',
     'bitrix24-webhook',
+    'n8n-callback',
     'whatsapp-webhook',
   ]) {
     const source = await Deno.readTextFile(new URL(`../${endpoint}/index.ts`, import.meta.url));
