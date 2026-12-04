@@ -70,11 +70,11 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 | 052   | Recriar has_role() e has_any_role() em produção filtrando is_active e…   | 1    | sim       | aplicada | `claude/chore-gate-exec-grants-261204-1400` (PR #718) | `20261204090000_has_role_filtra_validade.sql` | corpo vivo + filtros de validade; ver bloco `052`      |
 | 053   | SCIM: desligar usuário passa a marcar user_roles.is_active = false, não… | 1    | não       | aplicada | `claude/chore-gate-exec-grants-261204-1400` (PR #718) | `supabase/functions/scim-server/index.ts` | helper + 4 testes; ver bloco `053`      |
 | 054   | copilot-tributario: ler a empresa com o cliente do usuário (RLS) e…      | 1    | não       | aplicada | `claude/chore-gate-exec-grants-261204-1400` (PR #718) | `supabase/functions/copilot-tributario/index.ts` | guarda + RLS; ver bloco `054`      |
-| 055   | Remover o INSERT anônimo irrestrito em frontend_error_logs (policy WITH… | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 056   | Derrubar a sobrecarga legada purge_old_rows(text,text,integer), que…     | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 057   | Justificar em comentário os 15 primeiros blocos verify_jwt = false do…   | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 058   | Justificar em comentário os 14 blocos verify_jwt = false restantes do…   | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 059   | Gate de CI que reprova verify_jwt = false sem justificativa em…          | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
+| 055   | Remover o INSERT anônimo irrestrito em frontend_error_logs (policy WITH… | 1    | sim       | aplicada | `claude/chore-gate-exec-grants-261204-1400` (PR #718) | `supabase/migrations/20261204180000_remove_anon_insert_frontend_error_logs.sql` | policy+grant removidos; ver bloco `055`  |
+| 056   | Derrubar a sobrecarga legada purge_old_rows(text,text,integer), que…     | 1    | sim       | aplicada | `claude/chore-gate-exec-grants-261204-1400` (PR #718) | `supabase/migrations/20261204180100_drop_purge_old_rows_overload.sql` | sobrecarga removida; ver bloco `056`  |
+| 057   | Justificar em comentário os 15 primeiros blocos verify_jwt = false do…   | 1    | não       | aplicada | `claude/chore-gate-exec-grants-261204-1400` (PR #718) | `supabase/config.toml` | 10 blocos justificados; ver bloco `057`  |
+| 058   | Justificar em comentário os 14 blocos verify_jwt = false restantes do…   | 1    | não       | aplicada | `claude/chore-gate-exec-grants-261204-1400` (PR #718) | `supabase/config.toml` | 14 blocos justificados; ver bloco `058`  |
+| 059   | Gate de CI que reprova verify_jwt = false sem justificativa em…          | 1    | sim       | aplicada | `claude/chore-gate-exec-grants-261204-1400` (PR #718) | `scripts/security/test-supabase-config.py` | gate + 3 cenarios; ver bloco `059`  |
 | 060   | Trilha de auditoria de anomalias: registrar no logger a falha de…        | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
 | 061   | Reabertura em lote de anomalias: recordId com ids concatenados quebra o… | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
 | 062   | Extrair resolverEmpresaDoUsuario para…                                   | 1    | não       | em PR     | `claude/fix-qa-integracoes-062-040726-1200`                      | pendente  | ver bloco `062`                                                      |
@@ -1363,6 +1363,68 @@ O `empresa_id` do corpo deixou de ser confiado: quando vem preenchido, passa por
 cliente `service_role` para o `userClient` e a RLS decide o que aparece no
 contexto. A consulta de `user_roles` ganhou `.eq('is_active', true)`, como em
 `copilot-global:200`. `deno check` limpo.
+
+### 055 - frontend_error_logs sem porta anonima
+
+`supabase/migrations/20261204180000_remove_anon_insert_frontend_error_logs.sql`.
+
+A policy `frontend_error_anon_insert` (`WITH CHECK (true)`) e o `GRANT INSERT`
+para `anon` removidos em producao. Policies permissivas somam em `OR`, entao
+enquanto a anonima existisse ela decidia sozinha: qualquer portador da chave
+publica da SPA gravava linhas ilimitadas. O caminho autenticado segue em
+`frontend_error_user_insert` (`uid() = user_id`) e o cliente nunca usou a porta
+anonima (`telemetria.ts` descarta a fila sem sessao). Conferido em producao:
+policy e grant ausentes depois do DDL.
+
+### 056 - purge_old_rows sem a sobrecarga fragil
+
+`supabase/migrations/20261204180100_drop_purge_old_rows_overload.sql`.
+
+`purge_old_rows(text, text, integer)` foi criada fora das migrations e faz
+`DELETE` sem lote e sem validar coluna temporal; com o mesmo nome da versao
+canonica, a resolucao por tipos podia cair nela. `grep` em `src/` e
+`supabase/functions/` nao encontra chamador com a assinatura de 3 argumentos.
+O tipo gerado em `src/integrations/supabase/types.ts` ficou com a variante
+canonica unica. Conferido em producao: `pg_proc` so tem a versao com
+`regclass`.
+
+### 057 e 058 - verify_jwt = false justificado nos 29 blocos
+
+`supabase/config.toml`.
+
+Cada um dos 29 blocos `verify_jwt = false` ganhou a linha
+`# verify_jwt=false: <motivo> - <guard>` imediatamente antes do header. O motivo
+sai do guard real lido no handler: `exigirInternaOuUsuario`,
+`exigirChamadaInterna` (com `x-cron-secret`), `exigirUsuario`, `exigirPapel`,
+`authorizeSharedSecret` (`x-ci-gate-secret`), `getClaims` com `sub`
+obrigatorio, HMAC de convite de contador, `timingSafeEqual` com `MCP_SECRET`,
+rate limit de pre-login (SSO e geolocalizacao de IP) e assinatura HMAC dos
+webhooks. Os blocos que ja tinham prosa justificando (`convidar-usuario`,
+`gerar-relatorio-anual`, `enviar-relatorios-tributarios-agendados`,
+`api-keys-manage`, `health`, `monitor-health`) ganharam a linha no formato para
+o gate conseguir cobrar. O total de `verify_jwt = false` continua 62.
+
+**Achado:** `get-vapid-key` nao tem guard nenhum no handler - devolve so a
+chave publica VAPID. Ficou registrado como justificativa explicita; nao foi
+ligado `verify_jwt` porque o front busca a chave antes de qualquer sessao.
+
+### 059 - gate de CI para verify_jwt sem justificativa
+
+`scripts/security/test-supabase-config.py` e `scripts/security/test_gates_shell.py`.
+
+`sem_justificativa()` le o `config.toml` linha a linha (o `tomllib` descarta
+comentarios) e reprova com exit 1 toda funcao com `verify_jwt = false` cujo
+bloco nao tenha `# verify_jwt=false:` antes da linha do `verify_jwt`. O
+comentario vale nas duas posicoes: antes do header ou dentro do bloco. Linha
+em branco separa o comentario do header seguinte, para um bloco nao herdar a
+justificativa do anterior; comentario de politica geral emendado ao header
+(`# verify_jwt=true ...`, `# false: ...`) nao conta como justificativa.
+
+Tres cenarios novos em `test_gates_shell.py`: comentario antes do header
+aprova, comentario dentro do bloco aprova, bloco sem comentario reprova com o
+nome da funcao. `python3 scripts/security/test-gates-shell.py` -> 41 testes OK.
+Prova de que morde: removida a justificativa de `bitrix24-webhook` em producao
+local, o gate reprovou apontando a funcao; restaurada, voltou a exit 0.
 
 ## Desvios
 

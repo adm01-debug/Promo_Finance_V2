@@ -19526,22 +19526,17 @@ export type Database = {
       }
       provisionar_usuario: { Args: { _user_id: string }; Returns: undefined }
       provisionar_usuario_atual: { Args: never; Returns: Json }
-      purge_old_rows:
-        | {
-            Args: {
-              p_batch?: number
-              p_column: string
-              p_days: number
-              p_max_batches?: number
-              p_table: unknown
-              p_where?: string
-            }
-            Returns: number
-          }
-        | {
-            Args: { p_column?: string; p_days?: number; p_table: string }
-            Returns: number
-          }
+      purge_old_rows: {
+        Args: {
+          p_batch?: number
+          p_column: string
+          p_days: number
+          p_max_batches?: number
+          p_table: unknown
+          p_where?: string
+        }
+        Returns: number
+      }
       rate_limit_check: {
         Args: {
           _endpoint: string
