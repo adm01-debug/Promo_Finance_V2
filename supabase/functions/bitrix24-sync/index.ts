@@ -39,42 +39,42 @@ const BITRIX_DOMAIN = Deno.env.get('BITRIX24_DOMAIN');
 const CLIENT_ID = Deno.env.get('BITRIX24_CLIENT_ID');
 const CLIENT_SECRET = Deno.env.get('BITRIX24_CLIENT_SECRET');
 
-async function getValidToken(supabase: any): Promise<string> {
-  // First try to get token from database
+async function getValidToken(supabase: any, empresaId: string): Promise<string> {
+  // Credencial da empresa do chamador: service_role ignora RLS, então o filtro
+  // tem que estar aqui — nunca cai no token de outra empresa nem no env.
   const { data: tokenData } = await supabase
     .from('bitrix_oauth_tokens')
     .select('*')
-    .order('created_at', { ascending: false })
-    .limit(1)
-    .single();
+    .eq('empresa_id', empresaId)
+    .maybeSingle();
 
-  if (tokenData) {
-    const expiresAt = new Date(tokenData.expires_at);
-    const now = new Date();
-
-    // If token is still valid (with 5 min buffer), use it
-    if (expiresAt.getTime() - now.getTime() > 5 * 60 * 1000) {
-      return tokenData.access_token;
-    }
-
-    // Token expired, try to refresh
-    log.info('[bitrix24-sync] Token expired, refreshing...');
-    const refreshed = await refreshOAuthToken(supabase, tokenData.refresh_token);
-    if (refreshed) {
-      return refreshed;
-    }
+  if (!tokenData) {
+    throw new Error('Bitrix24 não conectado para esta empresa — conecte a integração');
   }
 
-  // Fall back to environment variable token
-  const envToken = Deno.env.get('BITRIX24_ACCESS_TOKEN');
-  if (!envToken) {
-    throw new Error('No valid Bitrix24 access token available');
+  const expiresAt = new Date(tokenData.expires_at);
+  const now = new Date();
+
+  // If token is still valid (with 5 min buffer), use it
+  if (expiresAt.getTime() - now.getTime() > 5 * 60 * 1000) {
+    return tokenData.access_token;
   }
 
-  return envToken;
+  // Token expired, try to refresh
+  log.info('[bitrix24-sync] Token expired, refreshing...');
+  const refreshed = await refreshOAuthToken(supabase, tokenData.refresh_token, empresaId);
+  if (refreshed) {
+    return refreshed;
+  }
+
+  throw new Error('Bitrix24 não conectado para esta empresa — conecte a integração');
 }
 
-async function refreshOAuthToken(supabase: any, refreshToken: string): Promise<string | null> {
+async function refreshOAuthToken(
+  supabase: any,
+  refreshToken: string,
+  empresaId: string
+): Promise<string | null> {
   try {
     const response = await fetch(`https://${BITRIX_DOMAIN}/oauth/token/`, {
       method: 'POST',
@@ -104,6 +104,7 @@ async function refreshOAuthToken(supabase: any, refreshToken: string): Promise<s
       access_token: data.access_token,
       refresh_token: data.refresh_token,
       expires_at: expiresAt.toISOString(),
+      empresa_id: empresaId,
     });
 
     log.info('[bitrix24-sync] Token refreshed successfully');
@@ -888,8 +889,9 @@ serve(
         const { action, params } = validation.data;
         log.info(`[bitrix24-sync] Action: ${action}, User: ${user.id}`);
 
-        // Get valid Bitrix token
-        const accessToken = await getValidToken(supabase);
+        // Get valid Bitrix token da empresa do chamador
+        const empresaId = await resolverEmpresaDoUsuario(supabase, user.id);
+        const accessToken = await getValidToken(supabase, empresaId);
 
         let result;
         switch (action) {

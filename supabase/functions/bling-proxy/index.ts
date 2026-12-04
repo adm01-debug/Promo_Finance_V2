@@ -18,6 +18,7 @@ import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { checkRateLimit, rateLimitResponse } from '../_shared/rate-limit.ts';
+import { resolverEmpresaDoUsuario } from '../_shared/empresa-usuario.ts';
 const log = createLogger('bling-proxy');
 
 const BLING_API_BASE = 'https://api.bling.com.br/Api/v3';
@@ -114,8 +115,12 @@ Deno.serve(
         // 403 e não o 503 que vazaria a configuração do kill-switch.
         // Ações só locais passam mesmo com a integração desativada —
         // revogar_token é limpeza de linha própria, não chamada ao provedor.
+        const serviceRole = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
+        const adminClient = createClient(Deno.env.get('SUPABASE_URL')!, serviceRole);
+        const empresaId = await resolverEmpresaDoUsuario(adminClient, userId);
+
         if (action === 'revogar_token') {
-          return await handleTokenRevocation(supabase, corsHeaders);
+          return await handleTokenRevocation(adminClient, empresaId, corsHeaders);
         }
 
         const inativa = respostaIntegracaoDesativada('bling', corsHeaders);
@@ -126,11 +131,14 @@ Deno.serve(
           return await handleOAuthCallback(supabase, params, userId, corsHeaders);
         }
 
-        // --- Get valid access token ---
-        const accessToken = await getValidAccessToken(supabase);
+        // --- Get valid access token da empresa do chamador ---
+        const accessToken = await getValidAccessToken(adminClient, empresaId);
         if (!accessToken) {
           return jsonResponse(
-            { error: 'Token Bling não configurado. Faça a autenticação OAuth primeiro.' },
+            {
+              error:
+                'Token Bling não configurado para esta empresa. Faça a autenticação OAuth primeiro.',
+            },
             401,
             corsHeaders
           );
@@ -698,23 +706,24 @@ Deno.serve(
 );
 
 // --- Gap #3: Token Revocation ---
-async function handleTokenRevocation(supabase: any, cors: Record<string, string>) {
-  const serviceRole = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
-  const adminClient = createClient(Deno.env.get('SUPABASE_URL')!, serviceRole);
+async function handleTokenRevocation(
+  adminClient: any,
+  empresaId: string,
+  cors: Record<string, string>
+) {
   const clientId = Deno.env.get('BLING_CLIENT_ID');
   const clientSecret = Deno.env.get('BLING_CLIENT_SECRET');
 
-  const { data: tokens } = await adminClient
+  // Só a credencial da empresa do chamador pode ser revogada.
+  const { data: token } = await adminClient
     .from('bling_tokens')
     .select('*')
-    .order('created_at', { ascending: false })
-    .limit(1);
+    .eq('empresa_id', empresaId)
+    .maybeSingle();
 
-  if (!tokens || tokens.length === 0) {
-    return jsonResponse({ error: 'Nenhum token encontrado' }, 404, cors);
+  if (!token) {
+    return jsonResponse({ error: 'Nenhum token encontrado para esta empresa' }, 404, cors);
   }
-
-  const token = tokens[0];
 
   // A revogação remota é best-effort: só roda com credenciais configuradas
   // e a integração ainda ativa. Sem elas (ex.: integração desativada e
@@ -801,23 +810,47 @@ async function handleOAuthCallback(
 
   const tokenData = await tokenRes.json();
 
+  if (typeof tokenData.expires_in !== 'number' || !tokenData.access_token) {
+    return jsonResponse(
+      { error: 'Resposta OAuth do Bling sem access_token/expires_in' },
+      502,
+      cors
+    );
+  }
+
   const serviceRole = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
   const adminClient = createClient(Deno.env.get('SUPABASE_URL')!, serviceRole);
 
-  await adminClient.from('bling_tokens').delete().neq('id', '00000000-0000-0000-0000-000000000000');
+  // Resolve a empresa ANTES de qualquer escrita: sem vínculo, nada é apagado.
+  let empresaId: string;
+  try {
+    empresaId = await resolverEmpresaDoUsuario(adminClient, userId);
+  } catch (e) {
+    log.error('Empresa do usuário não resolvida no OAuth do Bling:', {
+      error_message: mensagemErro(e),
+      context: contextoErro(e),
+    });
+    return jsonResponse({error: mensagemErro(e)}, 403, cors);
+  }
 
+  // Upsert por empresa (UNIQUE em empresa_id): substitui o DELETE global + INSERT
+  // e garante que o token de outra empresa nunca é tocado.
   const expiresAt = new Date(Date.now() + tokenData.expires_in * 1000).toISOString();
-  const { error: insertError } = await adminClient.from('bling_tokens').insert({
-    access_token: tokenData.access_token,
-    refresh_token: tokenData.refresh_token,
-    expires_at: expiresAt,
-    created_by: userId,
-  });
+  const { error: upsertError } = await adminClient.from('bling_tokens').upsert(
+    {
+      empresa_id: empresaId,
+      access_token: tokenData.access_token,
+      refresh_token: tokenData.refresh_token,
+      expires_at: expiresAt,
+      created_by: userId,
+    },
+    { onConflict: 'empresa_id' }
+  );
 
-  if (insertError) {
+  if (upsertError) {
     log.error('Error storing Bling token:', {
-      error_message: mensagemErro(insertError),
-      context: contextoErro(insertError),
+      error_message: mensagemErro(upsertError),
+      context: contextoErro(upsertError),
     });
     return jsonResponse({ error: 'Erro ao salvar token' }, 500, cors);
   }
@@ -826,19 +859,17 @@ async function handleOAuthCallback(
 }
 
 // --- Token Management ---
-async function getValidAccessToken(supabase: any): Promise<string | null> {
-  const serviceRole = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
-  const adminClient = createClient(Deno.env.get('SUPABASE_URL')!, serviceRole);
-
-  const { data: tokens } = await adminClient
+async function getValidAccessToken(adminClient: any, empresaId: string): Promise<string | null> {
+  // A credencial é da empresa do chamador (UNIQUE em empresa_id): nunca cai no
+  // token de outra empresa.
+  const { data: token } = await adminClient
     .from('bling_tokens')
     .select('*')
-    .order('created_at', { ascending: false })
-    .limit(1);
+    .eq('empresa_id', empresaId)
+    .maybeSingle();
 
-  if (!tokens || tokens.length === 0) return null;
+  if (!token) return null;
 
-  const token = tokens[0];
   const expiresAt = new Date(token.expires_at);
   const now = new Date();
 
