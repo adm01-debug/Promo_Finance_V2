@@ -112,7 +112,7 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 | 094   | Criar acordo de parcelamento em uma única transação (RPC) em vez de…     | 2    | sim       | em PR          | `claude/chore-gate-exec-grants-261204-1400`                                                                                         | #718                                                                            | migration `20261204300000_criar_acordo_parcelamento_transacional.sql` (não aplicada — regra 8); 7 testes verdes com mutação: data UTC reprova E-017, nome da RPC errado reprova 5 de 7                           |
 | 095   | Botões "Simular 24h" e "Rodar Régua" erram sempre: a tela não passa a…   | 2    | não       | em PR          | `claude/chore-gate-exec-grants-261204-1400`                                                                                         | #718                                                                            | `useProcessarRegua` recusa empresa vazia antes da RPC; 3 casos verdes em `useProcessarRegua.empresa.test.tsx`; os dois botões do painel passam `currentEmpresaId`                                                |
 | 096   | Régua: modo produção da RPC para de reportar sucesso sem ter disparado…  | 2    | sim       | em PR          | `claude/chore-gate-exec-grants-261204-1400`                                                                                         | #718                                                                            | migration `20261204310000_regua_producao_sem_sucesso_falso.sql` (só o ramo ELSE muda para 0A000; simulação intacta — não aplicada, regra 8); toast informativo no 0A000 (prova: desligar o ramo reprova o teste) |
-| 097   | Conciliação manual: bloquear a confirmação quando o valor da transação…  | 2    | não       | aberta         | —                                                                                                                                   | —                                                                               | —                                                                                                                                                                                                                |
+| 097   | Conciliação manual: bloquear a confirmação quando o valor da transação…  | 2    | não       | em PR          | `claude/chore-gate-exec-grants-261204-1400`                                                                                         | #718                                                                            | `ConciliacaoManualDialog` usa `TOLERANCIA_CENTAVOS` como guarda (botão desabilitado + toast com os dois valores); 4 testes verdes, desligar a guarda reprova o caso 100 × 1.000                                  |
 | 098   | confirmar_conciliacao_manual valida o valor da transação contra o saldo… | 2    | sim       | aberta         | —                                                                                                                                   | —                                                                               | —                                                                                                                                                                                                                |
 | 099   | Gatilho de sincronia de movimentações para de ressuscitar título…        | 2    | sim       | aberta         | —                                                                                                                                   | —                                                                               | —                                                                                                                                                                                                                |
 | 100   | Máquina de estados de contas_pagar: gatilho que recusa transição…        | 2    | sim       | aberta         | —                                                                                                                                   | —                                                                               | —                                                                                                                                                                                                                |
@@ -1705,6 +1705,29 @@ Prova de que o teste trava o comportamento (mutação temporária, revertida):
 A migration reescreve a função com o corpo de produção **idêntico**, mudando só o `ELSE`
 para `RAISE EXCEPTION ... USING ERRCODE = '0A000'`, e guarda o corpo anterior no cabeçalho
 para rollback. Não foi aplicada em produção (regra 8): a PR fica aberta para o dono aplicar.
+
+### 097 · Conciliação manual: valor divergente deixa de quitar o título
+
+```
+$ bun run test:run src/components/conciliacao/__tests__/ConciliacaoManualDialog.test.tsx
+ ✓ depósito de 100 contra título de 1.000 não concilia e o botão fica bloqueado
+ ✓ diferença dentro da tolerância segue e leva o ajuste em centavos
+      Tests  4 passed (4)
+```
+
+Prova de que o teste trava o comportamento (mutação temporária, revertida):
+
+```
+# (097) guarda trocada por `if (false as boolean)` e `disabled` sem `!valorConfere`
+     × depósito de 100 contra título de 1.000 não concilia e o botão fica bloqueado
+      Tests  1 failed | 3 passed (4)
+```
+
+`isWithinPennyTolerance` deixou de ser seletor de ajuste (`? valorDiff : 0` zerava o ajuste
+e quitava o título pelo nominal) e passou a guardar a operação: com diferença acima de
+`TOLERANCIA_CENTAVOS` (0,5, a mesma do aceite automático, sem literal), o botão fica
+desabilitado com o motivo no `title` e o `handleConfirmar` recusa com toast mostrando os
+dois valores. Dentro da tolerância o ajuste em centavos é enviado como antes.
 
 ## Desvios
 
