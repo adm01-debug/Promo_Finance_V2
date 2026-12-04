@@ -312,21 +312,25 @@ jobs:
         run: bun run lint
 
       - name: Preflight dos gates com PROD_DB_URL
+        # Etapa 176: estes gates são de segurança/fiscal e chegavam a PULAR sem
+        # nenhum sinal vermelho quando o secret expirava (fail-open). Agora o
+        # preflight reprova (`--mode fail`); a única tolerância é o guard de
+        # contexto abaixo — dependabot e fork não recebem secrets por desenho
+        # do GitHub e continuam verdes sem executar os gates.
         id: db_url_preflight
+        if: ${{ github.actor != 'dependabot[bot]' && !github.event.pull_request.head.repo.fork }}
         env:
           DATABASE_URL: ${{ secrets.PROD_DB_URL }}
         run: |
           bash scripts/ci/require-env.sh \
             --label "Quality Gate — PROD_DB_URL" \
-            --mode summary \
-            --output available \
             DATABASE_URL
 
       - name: Observability privileges guard (psql)
         # Falha o pipeline se alguma função SECURITY DEFINER de observabilidade
         # regredir privilégios EXECUTE para anon/PUBLIC/authenticated.
         # Requer secret PROD_DB_URL apontando para o Postgres do Supabase.
-        if: ${{ steps.db_url_preflight.outputs.available == 'true' }}
+        if: ${{ github.actor != 'dependabot[bot]' && !github.event.pull_request.head.repo.fork }}
         env:
           DATABASE_URL: ${{ secrets.PROD_DB_URL }}
         run: |
@@ -341,7 +345,7 @@ jobs:
       - name: Integridade dos catálogos tributários (pgTAP)
         # Valida PK/UNIQUE, enums, formatos e ranges das tabelas fiscais
         # carregadas por seeds. Falha o build em qualquer "not ok".
-        if: ${{ steps.db_url_preflight.outputs.available == 'true' }}
+        if: ${{ github.actor != 'dependabot[bot]' && !github.event.pull_request.head.repo.fork }}
         env:
           DATABASE_URL: ${{ secrets.PROD_DB_URL }}
         run: |
@@ -360,7 +364,7 @@ jobs:
         # temporal for criada sem política em public.retencao_politicas (TTL ou
         # isenção justificada), ou se uma política existente apontar para uma
         # coluna temporal inexistente.
-        if: ${{ steps.db_url_preflight.outputs.available == 'true' }}
+        if: ${{ github.actor != 'dependabot[bot]' && !github.event.pull_request.head.repo.fork }}
         env:
           DATABASE_URL: ${{ secrets.PROD_DB_URL }}
         run: |
@@ -386,7 +390,7 @@ jobs:
         # o `continue-on-error` dos dois steps. Engordar
         # baseline/allowed-secdef-exec.json NÃO é a saída: a correção é fechar
         # as etapas 045-048.
-        if: ${{ steps.db_url_preflight.outputs.available == 'true' }}
+        if: ${{ github.actor != 'dependabot[bot]' && !github.event.pull_request.head.repo.fork }}
         env:
           DATABASE_URL: ${{ secrets.PROD_DB_URL }}
         continue-on-error: true
@@ -418,7 +422,7 @@ jobs:
         # rodava no CI — por isso as 23 policies `USING (true)` e as 85 tabelas
         # sem auth.uid/has_role seguem abertas. `-v allow_public` é obrigatório:
         # sem a variável o psql aborta (ver scripts/integrity/run.sh).
-        if: ${{ steps.db_url_preflight.outputs.available == 'true' }}
+        if: ${{ github.actor != 'dependabot[bot]' && !github.event.pull_request.head.repo.fork }}
         env:
           DATABASE_URL: ${{ secrets.PROD_DB_URL }}
         continue-on-error: true
@@ -449,24 +453,12 @@ jobs:
         # Falha o build se o banco real divergir dos baselines versionados
         # (contagens de objetos, policies por tabela, RLS, security_invoker,
         # grants de anon). Baselines regenerados por dump-baseline.sh.
-        if: ${{ steps.db_url_preflight.outputs.available == 'true' }}
+        if: ${{ github.actor != 'dependabot[bot]' && !github.event.pull_request.head.repo.fork }}
         env:
           PROD_DB_URL: ${{ secrets.PROD_DB_URL }}
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client jq
           bash scripts/ci/check-baseline-drift.sh
-
-      - name: Registrar gates de banco como inconclusivos sem PROD_DB_URL
-        if: ${{ steps.db_url_preflight.outputs.available != 'true' }}
-        run: |
-          {
-            echo "### Gates dependentes de PROD_DB_URL"
-            echo
-            echo "- Status: inconclusivo"
-            echo "- Não executados nesta run: Observability privileges guard, Integridade dos catálogos tributários (pgTAP), Gate #35 — Governança de retenção, Gate #28 — Superfície de EXECUTE das SECURITY DEFINER, Gate #29 — Cobertura de RLS, Gate #26 — Drift de schema/policies."
-            echo "- Motivo: secret \`PROD_DB_URL\` ausente. Nenhum desses gates deve ser interpretado como aprovado."
-            echo
-          } >> "$GITHUB_STEP_SUMMARY"
 
       # Runs de dependabot não recebem secrets (design do GitHub): sem o
       # guard o preflight morre no env-check e derruba o job inteiro.
@@ -503,14 +495,14 @@ jobs:
 
         # Gera um resumo por função × role para inspeção e download no CI.
         # Não falha o build — o gate acima já cobre regressões.
-        if: ${{ steps.db_url_preflight.outputs.available == 'true' }}
+        if: ${{ github.actor != 'dependabot[bot]' && !github.event.pull_request.head.repo.fork }}
         env:
           DATABASE_URL: ${{ secrets.PROD_DB_URL }}
           OUT_DIR: ./artifacts/security
         run: bash scripts/security/export-function-privileges.sh
 
       - name: Upload function privileges artifact
-        if: ${{ steps.db_url_preflight.outputs.available == 'true' && always() }}
+        if: ${{ github.actor != 'dependabot[bot]' && !github.event.pull_request.head.repo.fork }} && always() }}
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: function-privileges
