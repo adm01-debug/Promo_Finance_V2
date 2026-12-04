@@ -26,20 +26,6 @@ export interface Movimentacao {
   updated_at?: string | null;
 }
 
-export interface MovimentacaoInput {
-  empresa_id: string;
-  conta_bancaria_id: string;
-  tipo: 'entrada' | 'saida';
-  descricao: string;
-  valor: number;
-  data_movimentacao: string;
-  categoria_id?: string;
-  conta_pagar_id?: string;
-  conta_receber_id?: string;
-  origem?: string;
-  observacoes?: string;
-}
-
 // Antes: `.limit(500)` fixo — além de truncar silenciosamente resultados
 // maiores, a tela ainda renderizava as até 500 linhas inteiras no DOM de uma
 // vez (E-024). Aqui paginamos via `range()` em páginas de 1000 (o teto por
@@ -94,65 +80,6 @@ export function useMovimentacoes(
       return { items: todas, truncated };
     },
     staleTime: 2 * 60 * 1000,
-  });
-}
-
-export function useCreateMovimentacao() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: async (input: MovimentacaoInput) => {
-      const { data, error } = await supabase
-        .from('movimentacoes')
-        .insert({
-          empresa_id: input.empresa_id,
-          conta_bancaria_id: input.conta_bancaria_id,
-          tipo: input.tipo,
-          descricao: input.descricao,
-          valor: input.valor,
-          data_movimentacao: input.data_movimentacao,
-          categoria_id: input.categoria_id,
-          conta_pagar_id: input.conta_pagar_id,
-          conta_receber_id: input.conta_receber_id,
-          origem: input.origem,
-          observacoes: input.observacoes,
-        })
-        .select()
-        .single();
-      if (error) throw error;
-      return data;
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['movimentacoes'] });
-      queryClient.invalidateQueries({ queryKey: ['views'] });
-      queryClient.invalidateQueries({ queryKey: ['promo-finance', 'dashboard'] });
-      toast.success('Movimentação registrada!');
-    },
-    onError: (error: Error) => {
-      toast.error(`Erro ao registrar movimentação: ${error.message}`);
-    },
-  });
-}
-
-export function useDeleteMovimentacao() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: async (id: string) => {
-      const { error } = await supabase
-        .from('movimentacoes')
-        .update({ deleted_at: new Date().toISOString() })
-        .eq('id', id);
-      if (error) throw error;
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['movimentacoes'] });
-      queryClient.invalidateQueries({ queryKey: ['views'] });
-      toast.success('Movimentação removida!');
-    },
-    onError: (error: Error) => {
-      toast.error(`Erro: ${error.message}`);
-    },
   });
 }
 
