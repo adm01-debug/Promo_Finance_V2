@@ -139,6 +139,10 @@ jobs:
     name: Quality Gate & Tests
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    # PROD_DB_URL (string de conexao direta do Postgres de producao) vive no environment
+    # Production, nao no nivel do repositorio: secret de repositorio e injetavel por
+    # qualquer workflow, inclusive um novo vindo numa PR, sem gate nenhum (AGENTS.md secao 5).
+    environment: Production
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

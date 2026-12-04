@@ -98,7 +98,7 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 | 080   | Religar required_status_checks.strict=true no branch protection da main… | 1    | sim       | aberta         | —                                                                                                                                   | —                                                                               | —                                                                                  |
 | 081   | Criar o secret SETTINGS_GUARD_TOKEN (PAT fine-grained,…                  | 1    | sim       | aberta         | —                                                                                                                                   | —                                                                               | —                                                                                  |
 | 082   | Settings Guard deve falhar (vermelho) quando o ponto cego ocorrer com…   | 1    | sim       | em PR     | —                                                                                                                                   | —                                                                               | `scripts/ci/github-settings-guard.mjs` + `settings-guard.unit.mjs`; ponto cego com PAT dedicado vira vermelho; 68 testes                                                                                  |
-| 083   | Mover PROD_DB_URL para o environment Production e declarar environment…  | 1    | sim       | aberta         | —                                                                                                                                   | —                                                                               | —                                                                                  |
+| 083   | Mover PROD_DB_URL para o environment Production e declarar environment…  | 1    | sim       | em PR     | —                                                                                                                                   | —                                                                               | `ci.yml` job quality-gate com `environment: Production`; actionlint limpo; mover o secret e a 110                                                                                  |
 | 084   | Mover SUPABASE_SERVICE_ROLE_KEY/SUPABASE_URL para o environment…         | 1    | sim       | aberta         | —                                                                                                                                   | —                                                                               | —                                                                                  |
 | 085   | Remover PROD_DB_URL e SUPABASE_SERVICE_ROLE_KEY do nível de repositório… | 1    | sim       | aberta         | —                                                                                                                                   | —                                                                               | —                                                                                  |
 | 086   | listar-specs-quarentena.ts passa a enxergar grep/grepInvert: bloco…      | 1    | não       | aberta         | —                                                                                                                                   | —                                                                               | —                                                                                  |
@@ -1536,6 +1536,16 @@ PAT presente + 403 → exit 1 e log cita o secret; fallback + 403 → exit 0 com
 $ node --test scripts/ci/github-settings-guard.unit.mjs
 ok | 68 passed | 0 failed
 ```
+
+### 083 · quality-gate declara o environment Production
+
+O job `quality-gate` passou a declarar `environment: Production` antes de ler `secrets.PROD_DB_URL`. Sem
+isso o secret de repositório era injetável por qualquer workflow — inclusive um novo trazido numa PR. O
+secret ainda não foi movido (etapa 110): enquanto estiver no nível de repositório, o job continua
+resolvendo, e o environment já é o caminho de leitura. O environment não tem required reviewers (mesmo
+padrão do `supabase-linter.yml:50`), então PRs não ficam presas esperando aprovação.
+
+`actionlint .github/workflows/ci.yml` → sem achados.
 
 ## Desvios
 
