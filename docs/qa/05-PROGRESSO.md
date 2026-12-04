@@ -99,7 +99,7 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 | 081   | Criar o secret SETTINGS_GUARD_TOKEN (PAT fine-grained,…                  | 1    | sim       | aberta         | —                                                                                                                                   | —                                                                               | —                                                                                  |
 | 082   | Settings Guard deve falhar (vermelho) quando o ponto cego ocorrer com…   | 1    | sim       | em PR     | —                                                                                                                                   | —                                                                               | `scripts/ci/github-settings-guard.mjs` + `settings-guard.unit.mjs`; ponto cego com PAT dedicado vira vermelho; 68 testes                                                                                  |
 | 083   | Mover PROD_DB_URL para o environment Production e declarar environment…  | 1    | sim       | em PR     | —                                                                                                                                   | —                                                                               | `ci.yml` job quality-gate com `environment: Production`; actionlint limpo; mover o secret e a 110                                                                                  |
-| 084   | Mover SUPABASE_SERVICE_ROLE_KEY/SUPABASE_URL para o environment…         | 1    | sim       | aberta         | —                                                                                                                                   | —                                                                               | —                                                                                  |
+| 084   | Mover SUPABASE_SERVICE_ROLE_KEY/SUPABASE_URL para o environment…         | 1    | sim       | em PR     | —                                                                                                                                   | —                                                                               | post-merge-audit com `environment: Production-Ops`; actionlint limpo; secrets a mover na 110                                                                                  |
 | 085   | Remover PROD_DB_URL e SUPABASE_SERVICE_ROLE_KEY do nível de repositório… | 1    | sim       | aberta         | —                                                                                                                                   | —                                                                               | —                                                                                  |
 | 086   | listar-specs-quarentena.ts passa a enxergar grep/grepInvert: bloco…      | 1    | não       | aberta         | —                                                                                                                                   | —                                                                               | —                                                                                  |
 | 087   | Criar as credenciais E2E_NONADMIN_EMAIL/E2E_NONADMIN_PASSWORD e…         | 1    | sim       | aberta         | —                                                                                                                                   | —                                                                               | —                                                                                  |
@@ -1544,6 +1544,17 @@ isso o secret de repositório era injetável por qualquer workflow — inclusive
 secret ainda não foi movido (etapa 110): enquanto estiver no nível de repositório, o job continua
 resolvendo, e o environment já é o caminho de leitura. O environment não tem required reviewers (mesmo
 padrão do `supabase-linter.yml:50`), então PRs não ficam presas esperando aprovação.
+
+`actionlint .github/workflows/ci.yml` → sem achados.
+
+### 084 · post-merge-audit declara o environment Production-Ops
+
+O job que dispara stress real contra produção (a service_role ignora RLS e todo o isolamento por
+`empresa_id`) passou a declarar `environment: Production-Ops`, o mesmo gate de aprovação já usado por
+`prod-migrate.yml:86`, `functions-deploy.yml:147` e `supabase-admin-ops.yml:50`. Como o job só inicia com
+`vars.ENABLE_PRODUCTION_SIMULATION_AUDIT == 'true'` — janela autorizada — a aprovação não vira atrito.
+A condição `if:`, a variável e o payload do curl ficaram intocados; os secrets seguem no nível de
+repositório até a etapa 110, então nada quebra.
 
 `actionlint .github/workflows/ci.yml` → sem achados.
 
