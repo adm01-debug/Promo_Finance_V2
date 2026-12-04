@@ -1,5 +1,5 @@
 {
-  "descricao": "Status de entrega: a v2 só torna messageId obrigatório (a v1 já o envia).",
+  "descricao": "Status de entrega: a v2 só torna messageId obrigatório (a v1 já o envia). O efeito passou a ser em historico_cobranca, a tabela que modela o id do provedor (E-102).",
   "headers": {
     "x-webhook-token": "whatsapp-compat"
   },
@@ -15,5 +15,5 @@
     "status": "delivered",
     "from": "5511999990000"
   },
-  "efeitos": ["PATCH execucoes_cobranca"]
+  "efeitos": ["PATCH historico_cobranca"]
 }

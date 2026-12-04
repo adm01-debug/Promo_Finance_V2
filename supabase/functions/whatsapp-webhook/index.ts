@@ -91,16 +91,27 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
       { source: 'whatsapp', externalId, eventType: event, payload: body },
       async () => {
         if (messageId && status) {
-          // 1. Atualizar status na fila ou execuções
-          const { error: updateError } = await supabase
-            .from('execucoes_cobranca')
+          // 1. Atualizar status da mensagem: o id do provedor é modelado em
+          // historico_cobranca (gravado por confirmar_envio_cobranca), não em
+          // execucoes_cobranca (log de disparo, sem vínculo com o provedor).
+          const { data: atualizadas, error: updateError } = await supabase
+            .from('historico_cobranca')
             .update({
               status: status === 'read' ? 'lido' : status === 'delivered' ? 'entregue' : 'enviado',
               metadata: { ...rawPayload, updated_at: new Date().toISOString() },
             })
-            .eq('provider_message_id', messageId);
+            .eq('provider_message_id', messageId)
+            .select('id');
+          // Erro real de banco (rede, permissão) é retentável; zero linhas é
+          // terminal — nada grava provider_message_id hoje, então retry aqui só
+          // entope o backoff até o DLQ.
           if (updateError)
-            throw new RetryableError(`update execucoes_cobranca: ${updateError.message}`);
+            throw new RetryableError(`update historico_cobranca: ${updateError.message}`);
+          if (!atualizadas || atualizadas.length === 0) {
+            log.warn('status_sem_mensagem_correspondente', {
+              context: { message_id: messageId, status },
+            });
+          }
 
           // 2. Se for resposta (reply), registrar na auditoria/notificações
           if (event === 'message') {
