@@ -137,7 +137,7 @@ describe('registrarPagamento', () => {
     const escritaContasReceber = escritas.find(
       (e) => e.tabela === 'contas_receber' && e.metodo === 'update'
     );
-    expect(escritaContasReceber?.payload).toMatchObject({ status: 'recebido' });
+    expect(escritaContasReceber?.payload).toMatchObject({ status: 'pago' });
     expect(
       (escritaContasReceber?.payload as { data_recebimento?: string })?.data_recebimento
     ).toMatch(/^\d{4}-\d{2}-\d{2}$/);
