@@ -77,14 +77,14 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 | 059   | Gate de CI que reprova verify_jwt = false sem justificativa em…          | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 060   | Trilha de auditoria de anomalias: registrar no logger a falha de…        | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
 | 061   | Reabertura em lote de anomalias: recordId com ids concatenados quebra o… | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 062   | Extrair resolverEmpresaDoUsuario para…                                   | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
+| 062   | Extrair resolverEmpresaDoUsuario para…                                   | 1    | não       | em PR     | `claude/fix-qa-integracoes-062-040726-1200`                      | pendente  | ver bloco `062`                                                      |
 | 063   | bling-proxy: callback OAuth para de apagar os tokens de todas as…        | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
 | 064   | bling-proxy: getValidAccessToken passa a exigir a empresa do chamador…   | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
 | 065   | bling-proxy: revogar_token deixa de poder revogar a credencial de outra… | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
 | 066   | bitrix24-sync: token do CRM filtrado por empresa e remoção do fallback…  | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 067   | bling-webhook: criar o helper criarAlertaBling com destinatário,…        | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
+| 067   | bling-webhook: criar o helper criarAlertaBling com destinatário,…        | 1    | não       | feita     | `Github_Copilotfix-qa-integracoes-062` (PR #695)                 | —         | `alertas.ts` + `alertas.test.ts`, 5 testes verdes; ver bloco `067`   |
 | 068   | bling-webhook: trocar os 10 INSERTs em alertas pelo helper, para o…      | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 069   | webhook-retry-worker: source sem handler volta a ser reagendado em vez…  | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
+| 069   | webhook-retry-worker: source sem handler volta a ser reagendado em vez…  | 1    | não       | feita     | `Github_Copilotfix-qa-integracoes-062` (PR #695)                 | —         | `semHandler` no log/JSON; `p_retryable=true`; ver bloco `069`        |
 | 070   | webhook-retry-worker: registrar handlers de replay para bling, bitrix24… | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
 | 071   | bitrix24-sync: exportPaymentStatus deixa de percorrer contas a receber…  | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
 | 072   | Migration: coluna de controle de exportação ao Bitrix em contas_receber… | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
@@ -360,6 +360,63 @@ Os 16 achados refutados pela verificação adversarial não entram nesta tabela:
 ## Evidências por etapa
 
 Saída literal dos comandos de verificação, colada no PR da etapa. Etapa com `Precisa de aprovação humana: sim` fica no máximo `em PR` até o aval do dono.
+
+### 067 · bling-webhook: helper `criarAlertaBling` com destinatário
+
+Os 10 INSERTs diretos em `alertas` (dentro de `bling-webhook/index.ts`) dependiam do default
+`alertas.user_id DEFAULT uid()`, que em contexto de webhook (`service_role`) resolve para `NULL` ou para
+um usuário arbitrário — o alerta nascia sem destinatário e ninguém era notificado. Esta etapa cria o
+helper; a troca dos INSERTs é a 068.
+
+Novos arquivos:
+
+- `supabase/functions/bling-webhook/alertas.ts` — `resolverDestinoAlertaBling(supabase)` lê as empresas
+  conectadas em `bling_tokens` (deduplicadas) e, para cada uma, busca o dono em `profiles`
+  (`role IN ('admin','financeiro')` e `empresa_id` da empresa); sem dono, cai para o admin global
+  (`role='admin'` e `empresa_id IS NULL`). `criarAlertaBling(supabase, dados)` grava um alerta por par
+  com `user_id`, `empresa_id` e `lido: false`. Lista de empresas ou de destinos vazia, e erro do PostgREST,
+  viram `RetryableError` (nada de alerta órfão silencioso).
+- `supabase/functions/bling-webhook/alertas.test.ts` — 5 casos.
+
+```
+$ deno test --no-config --allow-env --allow-read --allow-net \
+    supabase/functions/bling-webhook/alertas.test.ts
+running 5 tests from ./supabase/functions/bling-webhook/alertas.test.ts
+destino resolvido: grava alerta com user_id e empresa_id ... ok
+empresa sem dono cai para o admin global ... ok
+erro do banco no insert vira RetryableError ... ok
+nenhuma empresa conectada vira RetryableError ... ok
+empresa conectada sem nenhum destinatario vira RetryableError ... ok
+ok | 5 passed | 0 failed
+```
+
+Suíte inteira do `bling-webhook` (nenhuma regressão nos testes existentes):
+
+```
+$ deno test --no-config --allow-env --allow-read --allow-net supabase/functions/bling-webhook/
+ok | 13 passed | 0 failed (390ms)
+```
+
+### 069 · webhook-retry-worker: source sem handler volta ao backoff
+
+`HANDLERS[row.source]` inexistente caía em `markFailure(..., false)` — o evento ia direto para o DLQ
+embora o defeito fosse do worker (handler faltando), não do payload. Agora o `p_retryable` vai `true`,
+o caso ganha um `logger.error('source sem handler de replay', { source, webhook_id })` e um contador
+próprio `semHandler`, exposto no log final e no JSON de resposta. `failed` continua contando apenas
+erro real de replay, então `failed` e `semHandler` não se somam.
+
+`supabase/functions/webhook-retry-worker/index.ts:93-126`. Testes em `index.test.ts` (o caso novo usa
+`source: 'bling'`, que ainda não tem handler — é o que a 070 resolve):
+
+```
+$ deno test --no-config --allow-env --allow-read --allow-net \
+    supabase/functions/webhook-retry-worker/index.test.ts supabase/functions/bling-webhook/alertas.test.ts
+ok | 12 passed | 0 failed (182ms)
+```
+
+CI do PR #695: `Quality Gate & Tests` vermelho no Gate #26 por
+`counts.functions drift: baseline=228 atual=229 (Δ=1)` — divergência de baseline do banco de produção,
+presente também na `main` (`a09a221e3`, run 47101545883), portanto anterior a este bloco e fora do diff.
 
 ### 078 · índice UNIQUE (empresa_id, idempotency_key) em asaas_transfers
 

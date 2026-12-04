@@ -90,16 +90,23 @@ async function processar(req: Request, deps: DepsRetryWorker): Promise<Response>
 
     let ok = 0;
     let failed = 0;
+    let semHandler = 0;
     for (const row of rows) {
       const handler = HANDLERS[row.source];
       if (!handler) {
+        // Lacuna de configuração do worker, não erro de payload: retryable=true
+        // devolve o evento ao backoff do banco em vez de matá-lo no DLQ.
+        logger.error('source sem handler de replay', {
+          source: row.source,
+          webhook_id: row.id,
+        });
         await markFailure(
           supabase,
           row.id,
           `sem handler de replay para source=${row.source}`,
-          false
+          true
         );
-        failed++;
+        semHandler++;
         continue;
       }
       try {
@@ -114,9 +121,9 @@ async function processar(req: Request, deps: DepsRetryWorker): Promise<Response>
       }
     }
 
-    logger.info('Retry worker executado', { picked: rows.length, ok, failed });
+    logger.info('Retry worker executado', { picked: rows.length, ok, failed, semHandler });
 
-    return new Response(JSON.stringify({ picked: rows.length, ok, failed }), {
+    return new Response(JSON.stringify({ picked: rows.length, ok, failed, semHandler }), {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     });
   } catch (e) {
