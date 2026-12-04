@@ -121,7 +121,7 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 | 103   | Régua: canal WhatsApp para de registrar "sucesso" para mensagem que…     | 2    | não       | aberta    | —                                                                | —         | —                                                                    |
 | 104   | historico_cobranca: CHECK de status e webhook que não rebaixa "lido"…    | 2    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 105   | Gate E2E obrigatório recebe as credenciais de usuário não-admin que o…   | 2    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 106   | Teste de RBAC negativo volta ao gate obrigatório e falha em vez de…      | 2    | sim       | aberta    | —                                                                | —         | —                                                                    |
+| 106   | Teste de RBAC negativo volta ao gate obrigatório e falha em vez de…      | 2    | sim       | em PR                                                           | [#726](https://github.com/adm01-debug/Promo_Finance_V2/pull/726) | ver bloco ### 106                                               | —                                                                    |
 | 107   | Detectores de drift voltam a conseguir abrir PR: permissão do Actions…   | 2    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 108   | Quando a PR de drift não nascer, os três workflows abrem issue com…      | 2    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 109   | empresa_id obrigatório e referencial no razão contábil…                  | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
@@ -1055,3 +1055,25 @@ No PR da etapa, junto com a migration ou o código:
 4. Etapa com `Precisa de aprovação humana: sim` só vira `concluída` se o item 3 vier acompanhado do aval registrado em "Decisões registradas" (data + quem autorizou). Sem o registro, o status fica `bloqueada` com o motivo.
 
 Uma etapa cuja evidência não pôde ser produzida (sem acesso, ambiente indisponível) fica `bloqueada` com o motivo escrito — **nunca** `concluída` por inferência.
+
+### 106 · RBAC negativo volta ao gate obrigatório e falha em vez de pular em CI
+
+**Status**: corrigido, PR aberta — CI/workflow, regra 8 (dono chamado antes do merge).
+
+- Por que o bloco estava fora do gate: o `grepInvert` nasceu junto com `playwright.critical.config.ts` no commit `80aa2880f` ("ci: separa gates e2e críticos da quarentena") — foi exclusão por configuração de separação de gate, não registros de instabilidade ou tempo (nenhum outro commit mexe nessa linha).
+- `playwright.critical.config.ts`: `grepInvert` fica só com `Regressão visual — Telas autenticadas`; o describe `RBAC › usuário autenticado sem perfil admin` volta ao gate.
+- `e2e/auth/admin-rbac.e2e.ts`: os dois `beforeEach` pulam somente fora de CI; com `process.env.CI` e variável ausente lançam erro (o job injeta `CI: true`). Rotas, `ADMIN_ONLY_ROUTES`, `E030_ROUTES` e asserções intactas.
+
+```
+$ git show HEAD:playwright.critical.config.ts | grep -n grepInvert
+19:  grepInvert: /RBAC › usuário autenticado sem perfil admin|Regressão visual — Telas autenticadas/
+$ git show HEAD:e2e/auth/admin-rbac.e2e.ts | grep -c 'process.env.CI'
+0                 # antes: nenhuma guarda de CI, só skip
+
+$ bunx tsc --noEmit  -> nenhum erro em admin-rbac.e2e.ts/playwright.critical.config.ts
+$ bun run scripts/ci/listar-specs-quarentena.ts -> exit 0 (19 specs; admin-rbac continua fora da lista)
+```
+
+**Não verificado localmente**: a lista de testes do Playwright (`--list`) não roda nesta máquina (falta `@playwright/test` no `node_modules` disponível). A prova final é o run da PR: o bloco deve aparecer como executado (ou falhar de verdade) em vez de `skipped`.
+
+**Pendente**: rodar o job `E2E Critical Gate` na PR e, se algum teste falhar, diagnosticar como regressão de permissão antes de qualquer patch.
