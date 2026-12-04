@@ -120,7 +120,7 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 | 102   | whatsapp-webhook deixa de consultar coluna inexistente e para de…        | 2    | não       | aberta    | —                                                                | —         | —                                                                    |
 | 103   | Régua: canal WhatsApp para de registrar "sucesso" para mensagem que…     | 2    | não       | aberta    | —                                                                | —         | —                                                                    |
 | 104   | historico_cobranca: CHECK de status e webhook que não rebaixa "lido"…    | 2    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 105   | Gate E2E obrigatório recebe as credenciais de usuário não-admin que o…   | 2    | sim       | aberta    | —                                                                | —         | —                                                                    |
+| 105   | Gate E2E obrigatório recebe as credenciais de usuário não-admin que o…   | 2    | sim       | em PR                                                           | [#725](https://github.com/adm01-debug/Promo_Finance_V2/pull/725) | ver bloco ### 105                                               | —                                                                    |
 | 106   | Teste de RBAC negativo volta ao gate obrigatório e falha em vez de…      | 2    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 107   | Detectores de drift voltam a conseguir abrir PR: permissão do Actions…   | 2    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 108   | Quando a PR de drift não nascer, os três workflows abrem issue com…      | 2    | sim       | aberta    | —                                                                | —         | —                                                                    |
@@ -1055,3 +1055,25 @@ No PR da etapa, junto com a migration ou o código:
 4. Etapa com `Precisa de aprovação humana: sim` só vira `concluída` se o item 3 vier acompanhado do aval registrado em "Decisões registradas" (data + quem autorizou). Sem o registro, o status fica `bloqueada` com o motivo.
 
 Uma etapa cuja evidência não pôde ser produzida (sem acesso, ambiente indisponível) fica `bloqueada` com o motivo escrito — **nunca** `concluída` por inferência.
+
+### 105 · Gate E2E obrigatório recebe as credenciais de não-admin
+
+**Status**: workflow corrigido, PR aberta — CI/workflow, regra 8 (dono chamado antes do merge).
+
+- `.github/workflows/ci.yml`, job `e2e-critical`: `E2E_NONADMIN_EMAIL`/`E2E_NONADMIN_PASSWORD` injetados no preflight e no run, e os dois nomes somados à lista do `scripts/ci/require-env.sh` — secret ausente passa a reprovar o check obrigatório em vez de apenas pular o teste.
+
+```
+$ grep -n NONADMIN .github/workflows/ci.yml
+647:          E2E_NONADMIN_EMAIL: ${{ secrets.E2E_NONADMIN_EMAIL }}
+648:          E2E_NONADMIN_PASSWORD: ${{ secrets.E2E_NONADMIN_PASSWORD }}
+655:            E2E_USER_EMAIL E2E_USER_PASSWORD E2E_NONADMIN_EMAIL E2E_NONADMIN_PASSWORD SUPABASE_URL SUPABASE_ANON_KEY VITE_SUPABASE_PROJECT_ID
+662/663: (bloco env do run)
+
+$ python3 -c "import yaml; yaml.safe_load(open('.github/workflows/ci.yml'))"  -> YAML_OK
+$ actionlint .github/workflows/ci.yml  -> exit 0
+$ env -u E2E_NONADMIN_EMAIL bash scripts/ci/require-env.sh --label teste E2E_NONADMIN_EMAIL
+::error::teste: variável obrigatória ausente (E2E_NONADMIN_EMAIL).
+exit=1
+```
+
+**Pendente**: no run da PR, conferir a contagem de `skipped` do reporter `list` (deve cair) e a conclusão do check `E2E Critical Gate`. A troca do `skip` por falha em `CI=true` é a etapa 106.
