@@ -15,7 +15,10 @@ Deno.test('066: não lê mais BITRIX24_ACCESS_TOKEN do env', () => {
 });
 
 Deno.test('066: getValidToken recebe e filtra a empresa', () => {
-  assertEquals(FONTE.includes('async function getValidToken(supabase: any, empresaId: string)'), true);
+  assertEquals(
+    FONTE.includes('async function getValidToken(supabase: any, empresaId: string)'),
+    true
+  );
   const trecho = FONTE.slice(FONTE.indexOf('async function getValidToken'));
   assertEquals(trecho.slice(0, 500).includes(".eq('empresa_id', empresaId)"), true);
   assertEquals(trecho.slice(0, 500).includes('.maybeSingle()'), true);
@@ -37,7 +40,9 @@ Deno.test('066: sem token da empresa falha com mensagem explícita', () => {
 });
 
 Deno.test('066: handler resolve a empresa antes de buscar o token', () => {
-  const posResolve = FONTE.indexOf('const empresaId = await resolverEmpresaDoUsuario(supabase, user.id)');
+  const posResolve = FONTE.indexOf(
+    'const empresaId = await resolverEmpresaDoUsuario(supabase, user.id)'
+  );
   const posToken = FONTE.indexOf('const accessToken = await getValidToken(supabase, empresaId)');
   assertEquals(posResolve > -1, true);
   assertEquals(posResolve < posToken, true);
@@ -73,7 +78,7 @@ Deno.test('073: leitura do lote só pega o pendente, ordenado e limitado', () =>
 
 Deno.test('073: marca gravada só depois do sucesso e escopada por empresa', () => {
   const corpo = corpoExport();
-  const posUpdateBitrix = corpo.indexOf("await withRetry(");
+  const posUpdateBitrix = corpo.indexOf('await withRetry(');
   const posMarca = corpo.indexOf('update({ bitrix_exportado_em: new Date().toISOString() })');
   assertEquals(posUpdateBitrix > -1, true);
   assertEquals(posMarca > posUpdateBitrix, true);
@@ -101,7 +106,7 @@ Deno.test('074: QUERY_LIMIT_EXCEEDED interrompe o lote com status parcial', () =
 Deno.test('077: refresh definitivo marca a credencial e avisa para reconectar', () => {
   const trecho = FONTE.slice(FONTE.indexOf('async function refreshOAuthToken('));
   const corpo = trecho.slice(0, trecho.indexOf('async function callBitrixAPI('));
-  assert(corpo.includes("status >= 400 && response.status < 500 && response.status !== 429"));
+  assert(corpo.includes('status >= 400 && response.status < 500 && response.status !== 429'));
   assert(corpo.includes('invalidado_em: new Date().toISOString()'));
   assert(corpo.includes("'bitrix_oauth_tokens'"));
   assert(corpo.includes('Bitrix24 desconectado'));

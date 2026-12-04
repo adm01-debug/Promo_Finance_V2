@@ -30,17 +30,20 @@ Deno.test('063: callback valida a resposta do Bling antes de escrever', () => {
   assertEquals(posValida < posUpsert, true);
 });
 
-Deno.test('063/064: empresa do chamador é resolvida antes de qualquer escrita em bling_tokens', () => {
-  const posResolve = FONTE.indexOf('await resolverEmpresaDoUsuario(adminClient, userId)');
-  const posLeitura = FONTE.indexOf(".eq('empresa_id', empresaId)");
-  const posEscrita = FONTE.indexOf('.upsert(');
-  const posRevogacao = FONTE.indexOf('handleTokenRevocation(adminClient, empresaId');
-  assertEquals(posResolve > -1, true);
-  assertEquals(posResolve < posEscrita, true);
-  assertEquals(posResolve < posRevogacao, true);
-  // a leitura pode estar antes (handleTokenRevocation) mas precisa ser sempre escopada
-  assertEquals(posLeitura > -1, true);
-});
+Deno.test(
+  '063/064: empresa do chamador é resolvida antes de qualquer escrita em bling_tokens',
+  () => {
+    const posResolve = FONTE.indexOf('await resolverEmpresaDoUsuario(adminClient, userId)');
+    const posLeitura = FONTE.indexOf(".eq('empresa_id', empresaId)");
+    const posEscrita = FONTE.indexOf('.upsert(');
+    const posRevogacao = FONTE.indexOf('handleTokenRevocation(adminClient, empresaId');
+    assertEquals(posResolve > -1, true);
+    assertEquals(posResolve < posEscrita, true);
+    assertEquals(posResolve < posRevogacao, true);
+    // a leitura pode estar antes (handleTokenRevocation) mas precisa ser sempre escopada
+    assertEquals(posLeitura > -1, true);
+  }
+);
 
 Deno.test('064: leitura de credencial não pega o token mais recente de qualquer empresa', () => {
   assertEquals(FONTE.includes(".order('created_at', { ascending: false }).limit(1)"), false);
@@ -61,7 +64,10 @@ const corpoRefresh = () => {
 Deno.test('076: refresh definitivo (4xx invalid_grant) marca a credencial e avisa', () => {
   const corpo = corpoRefresh();
   assertEquals(corpo.includes('/invalid_grant/i.test(corpo)'), true);
-  assertEquals(FONTE.includes('invalidado_em: new Date().toISOString(), invalidado_motivo: motivo'), true);
+  assertEquals(
+    FONTE.includes('invalidado_em: new Date().toISOString(), invalidado_motivo: motivo'),
+    true
+  );
   assertEquals(corpo.includes('await invalidarCredencialBling(adminClient, token, motivo);'), true);
   assertEquals(corpo.includes('ErroCredencialInvalida'), true);
 });

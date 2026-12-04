@@ -179,7 +179,7 @@ function corposComError(fonte: string): number {
 const DIVIDA_CORPO_ERROR: Readonly<Record<string, number>> = {
   'aceitar-convite/index.ts': 12,
   'api-keys-manage/index.ts': 1,
-  'bling-proxy/index.ts': 11,
+  'bling-proxy/index.ts': 15,
   'ci-security-gate-log/index.ts': 4,
   'comparar-benchmark-setorial/index.ts': 3,
   'consulta-tributaria/index.ts': 12,

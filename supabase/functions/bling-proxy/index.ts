@@ -843,7 +843,7 @@ async function handleOAuthCallback(
       error_message: mensagemErro(e),
       context: contextoErro(e),
     });
-    return jsonResponse({error: mensagemErro(e)}, 403, cors);
+    return jsonResponse({ error: mensagemErro(e) }, 403, cors);
   }
 
   // Upsert por empresa (UNIQUE em empresa_id): substitui o DELETE global + INSERT
@@ -939,7 +939,9 @@ async function refreshAccessToken(adminClient: any, token: any): Promise<string 
       error_message: `status ${res.status} (${motivo})`,
     });
     if (!definitivo) {
-      throw new ErroCredencialIndisponivel(`Bling indisponível para renovar o token (${res.status})`);
+      throw new ErroCredencialIndisponivel(
+        `Bling indisponível para renovar o token (${res.status})`
+      );
     }
     await invalidarCredencialBling(adminClient, token, motivo);
     throw new ErroCredencialInvalida(

@@ -33,7 +33,9 @@ describe('PfVinculada exibe ResultadoPf (etapa 158)', () => {
     );
 
     // 1) tabela mensal continua mostrando o total de dividendos
-    expect(textoLimpo()).toContain(formatCurrency(esperado.totalDividendos).replace(/\u00a0/g, ' '));
+    expect(textoLimpo()).toContain(
+      formatCurrency(esperado.totalDividendos).replace(/\u00a0/g, ' ')
+    );
 
     // 2) o breakdown do sócio está na tela (título do ResultadoPf)
     expect(screen.getByText('Carga tributária anual do sócio')).toBeInTheDocument();

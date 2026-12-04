@@ -2,11 +2,7 @@
 // Bug original: `status === 'read' ? 'lido' : ... ? 'entregue' : 'enviado'`
 // gravava 'enviado' para QUALQUER outro status.
 
-import {
-  assert,
-  assertEquals,
-  assertFalse,
-} from 'https://deno.land/x/std@0.208.0/assert/mod.ts';
+import { assert, assertEquals, assertFalse } from 'https://deno.land/x/std@0.208.0/assert/mod.ts';
 import { createHandler, estadosAnteriores, estadoPorEvento } from './index.ts';
 
 const originalEnvGet = Deno.env.get;
@@ -27,10 +23,16 @@ function comEnv(fn: () => Promise<void>) {
   };
 }
 
-type Update = { tabela: string; valores: Record<string, unknown>; filtros: Array<[string, unknown]> };
+type Update = {
+  tabela: string;
+  valores: Record<string, unknown>;
+  filtros: Array<[string, unknown]>;
+};
 
 /** Linhas existentes por tabela: o handler procura o messageId nas duas. */
-function fakeClient(existentes: Partial<Record<string, unknown[]>> = { historico_cobranca: [{ id: 'h1' }] }) {
+function fakeClient(
+  existentes: Partial<Record<string, unknown[]>> = { historico_cobranca: [{ id: 'h1' }] }
+) {
   const updates: Update[] = [];
   const linhas = (tabela: string) => existentes[tabela] ?? [];
   const client = {
@@ -95,18 +97,15 @@ async function enviar(client: ReturnType<typeof fakeClient>, status: string) {
   return response;
 }
 
-Deno.test(
-  'mapa de progresso: read→lido, delivered→entregue, qualquer outro→enviado',
-  () => {
-    assertEquals(estadoPorEvento('read'), 'lido');
-    assertEquals(estadoPorEvento('delivered'), 'entregue');
-    assertEquals(estadoPorEvento('sent'), 'enviado');
-    assertEquals(estadoPorEvento(undefined), null);
-    assertEquals(estadosAnteriores('entregue'), ['enviado']);
-    assertEquals(estadosAnteriores('enviado'), []);
-    assertEquals(estadosAnteriores('lido'), ['enviado', 'entregue']);
-  }
-);
+Deno.test('mapa de progresso: read→lido, delivered→entregue, qualquer outro→enviado', () => {
+  assertEquals(estadoPorEvento('read'), 'lido');
+  assertEquals(estadoPorEvento('delivered'), 'entregue');
+  assertEquals(estadoPorEvento('sent'), 'enviado');
+  assertEquals(estadoPorEvento(undefined), null);
+  assertEquals(estadosAnteriores('entregue'), ['enviado']);
+  assertEquals(estadosAnteriores('enviado'), []);
+  assertEquals(estadosAnteriores('lido'), ['enviado', 'entregue']);
+});
 
 Deno.test(
   'delivered atrasado não rebaixa lido: filtro só aceita estados anteriores',

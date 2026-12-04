@@ -139,17 +139,20 @@ Deno.test('scim-server: DELETE derruba o papel quando não sobrou vínculo ativo
   assertEquals(banco.tabelas.user_roles[0].is_active, false);
 });
 
-Deno.test('scim-server: DELETE mantém o papel quando o usuário segue ativo em outra empresa', async () => {
-  const { handler, banco } = await cenarioComVinculo({
-    user_empresas: [
-      { id: 'ue-1', user_id: 'u-1', empresa_id: 'empresa-1', ativo: true, role: 'admin' },
-      { id: 'ue-2', user_id: 'u-1', empresa_id: 'empresa-2', ativo: true, role: 'admin' },
-    ],
-  });
-  const r = await scim(handler, { method: 'DELETE', path: `${BASE}/Users/ue-1` });
-  assertEquals(r.status, 204);
-  assertEquals(banco.tabelas.user_roles[0].is_active, true);
-});
+Deno.test(
+  'scim-server: DELETE mantém o papel quando o usuário segue ativo em outra empresa',
+  async () => {
+    const { handler, banco } = await cenarioComVinculo({
+      user_empresas: [
+        { id: 'ue-1', user_id: 'u-1', empresa_id: 'empresa-1', ativo: true, role: 'admin' },
+        { id: 'ue-2', user_id: 'u-1', empresa_id: 'empresa-2', ativo: true, role: 'admin' },
+      ],
+    });
+    const r = await scim(handler, { method: 'DELETE', path: `${BASE}/Users/ue-1` });
+    assertEquals(r.status, 204);
+    assertEquals(banco.tabelas.user_roles[0].is_active, true);
+  }
+);
 
 Deno.test('scim-server: PATCH active=false derruba o papel e active=true religa', async () => {
   const { handler, banco } = await cenarioComVinculo({
@@ -188,7 +191,10 @@ Deno.test('scim-server: PATCH active=false derruba o papel e active=true religa'
   // O fake não aplica filtro em update, então o upsert aditivo de papéis não pode
   // ser conferido aqui; o que importa é que a reativação não deixa o papel caído.
   assertEquals(banco.tabelas.user_empresas[0].ativo, true);
-  assertEquals(banco.tabelas.user_roles.some((l) => l.is_active === false), true);
+  assertEquals(
+    banco.tabelas.user_roles.some((l) => l.is_active === false),
+    true
+  );
 });
 
 Deno.test('scim-server: método sem rota no recurso é 405 (E-166)', async () => {

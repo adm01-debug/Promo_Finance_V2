@@ -57,7 +57,8 @@ export async function tabelaStatusAlvo(
     .select('id')
     .eq('provider_message_id', messageId)
     .limit(1);
-  if (execucaoError) throw new RetryableError(`select execucoes_cobranca: ${execucaoError.message}`);
+  if (execucaoError)
+    throw new RetryableError(`select execucoes_cobranca: ${execucaoError.message}`);
   return execucao && execucao.length > 0 ? 'execucoes_cobranca' : null;
 }
 
@@ -141,7 +142,9 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
           const avancar = estadoPorEvento(status);
           if (!avancar) {
             // E104: evento atrasado ou status novo do provedor não é progresso.
-            log.warn('whatsapp_status_desconhecido', { context: { message_id: messageId, status } });
+            log.warn('whatsapp_status_desconhecido', {
+              context: { message_id: messageId, status },
+            });
           } else {
             // 1. Atualizar status na fila ou execuções
             const tabela = await tabelaStatusAlvo(supabase, messageId);

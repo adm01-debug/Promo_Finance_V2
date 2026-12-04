@@ -63,7 +63,12 @@ async function getValidToken(supabase: any, empresaId: string): Promise<string> 
 
   // Token expired, try to refresh
   log.info('[bitrix24-sync] Token expired, refreshing...');
-  const refreshed = await refreshOAuthToken(supabase, tokenData.refresh_token, empresaId, tokenData.id);
+  const refreshed = await refreshOAuthToken(
+    supabase,
+    tokenData.refresh_token,
+    empresaId,
+    tokenData.id
+  );
   if (refreshed) {
     return refreshed;
   }
@@ -112,14 +117,20 @@ async function refreshOAuthToken(
     // Etapa 077: credencial morta não pode ser devolvida como se funcionasse.
     const motivo = /invalid_grant/i.test(corpo) ? 'invalid_grant' : `http_${response.status}`;
     const alvo = tokenId
-      ? supabase.from('bitrix_oauth_tokens').update({
-          invalidado_em: new Date().toISOString(),
-          invalidado_motivo: motivo,
-        }).eq('id', tokenId)
-      : supabase.from('bitrix_oauth_tokens').update({
-          invalidado_em: new Date().toISOString(),
-          invalidado_motivo: motivo,
-        }).eq('empresa_id', empresaId);
+      ? supabase
+          .from('bitrix_oauth_tokens')
+          .update({
+            invalidado_em: new Date().toISOString(),
+            invalidado_motivo: motivo,
+          })
+          .eq('id', tokenId)
+      : supabase
+          .from('bitrix_oauth_tokens')
+          .update({
+            invalidado_em: new Date().toISOString(),
+            invalidado_motivo: motivo,
+          })
+          .eq('empresa_id', empresaId);
     const { error: erroMarca } = await alvo;
     if (erroMarca) {
       log.error('[bitrix24-sync] Falha ao marcar credencial como inválida:', {

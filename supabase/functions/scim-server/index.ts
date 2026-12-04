@@ -123,11 +123,7 @@ async function syncUserRole(admin: SupabaseClient, userId: string, role: AppRole
   // Desprovisionamento no IdP chega como reativação implícita: upsert com
   // ignoreDuplicates não toca linha inativa, então religar o vínculo num
   // segundo momento deixaria o papel desligado para sempre.
-  await admin
-    .from('user_roles')
-    .update({ is_active: true })
-    .eq('user_id', userId)
-    .eq('role', role);
+  await admin.from('user_roles').update({ is_active: true }).eq('user_id', userId).eq('role', role);
 }
 
 /**
@@ -144,7 +140,11 @@ async function desativarPapeisSemVinculo(admin: SupabaseClient, userId: string) 
     .eq('ativo', true)
     .limit(1);
   if (vinculos && vinculos.length > 0) return;
-  await admin.from('user_roles').update({ is_active: false }).eq('user_id', userId).eq('is_active', true);
+  await admin
+    .from('user_roles')
+    .update({ is_active: false })
+    .eq('user_id', userId)
+    .eq('is_active', true);
 }
 
 // ============================== user lookup (escala >50) ==============================

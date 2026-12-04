@@ -163,7 +163,15 @@ function cenarioSource(opts: {
       webhook_mark_failure: () => [{ status: 'retrying', will_retry: true }],
     },
     tabelas: {
-      integration_secrets: opts.segredo === null ? [] : [{ chave: `${opts.source}_webhook_secret`, valor: opts.segredo ?? 'segredo-do-provedor' }],
+      integration_secrets:
+        opts.segredo === null
+          ? []
+          : [
+              {
+                chave: `${opts.source}_webhook_secret`,
+                valor: opts.segredo ?? 'segredo-do-provedor',
+              },
+            ],
     },
   });
   const chamadas: Array<{ url: string; headers: Record<string, string>; body: string }> = [];
@@ -181,22 +189,24 @@ function cenarioSource(opts: {
 }
 
 for (const source of ['bling', 'bitrix24', 'whatsapp'] as const) {
-  Deno.test(`070: replay de ${source} chama o webhook de origem com x-webhook-token do provedor`, () =>
-    comServiceKey(async () => {
-      const { handler, banco, chamadas } = cenarioSource({ source });
+  Deno.test(
+    `070: replay de ${source} chama o webhook de origem com x-webhook-token do provedor`,
+    () =>
+      comServiceKey(async () => {
+        const { handler, banco, chamadas } = cenarioSource({ source });
 
-      const r = await invoke(handler, { body: {}, headers: interno });
+        const r = await invoke(handler, { body: {}, headers: interno });
 
-      assertEquals(r.status, 200);
-      assertEquals(r.corpo, { picked: 1, ok: 1, failed: 0, semHandler: 0 });
-      assertEquals(chamadas.length, 1);
-      assertEquals(chamadas[0].url, `http://localhost:54321/functions/v1/${source}-webhook`);
-      assertEquals(chamadas[0].headers['x-webhook-token'], 'segredo-do-provedor');
-      assertEquals(chamadas[0].headers['x-replay'], '1');
-      assertEquals(chamadas[0].headers['asaas-access-token'], undefined);
-      assertEquals(JSON.parse(chamadas[0].body), { evento: 'teste' });
-      assertEquals(banco.de('webhook_mark_success').length, 1);
-    })
+        assertEquals(r.status, 200);
+        assertEquals(r.corpo, { picked: 1, ok: 1, failed: 0, semHandler: 0 });
+        assertEquals(chamadas.length, 1);
+        assertEquals(chamadas[0].url, `http://localhost:54321/functions/v1/${source}-webhook`);
+        assertEquals(chamadas[0].headers['x-webhook-token'], 'segredo-do-provedor');
+        assertEquals(chamadas[0].headers['x-replay'], '1');
+        assertEquals(chamadas[0].headers['asaas-access-token'], undefined);
+        assertEquals(JSON.parse(chamadas[0].body), { evento: 'teste' });
+        assertEquals(banco.de('webhook_mark_success').length, 1);
+      })
   );
 }
 
