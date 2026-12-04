@@ -1,8 +1,11 @@
-import { Building2, Copy, FileSignature, Shield } from 'lucide-react';
+import { useState } from 'react';
+import { Building2, Copy, FileSignature, ListChecks, Shield } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { CalculadoraJurosMulta } from './CalculadoraJurosMulta';
+import { ParcelasAcordoDialog } from '@/components/cobranca/ParcelasAcordoDialog';
+import type { AcordoParcelamento } from '@/hooks/useAcordosParcelamento.types';
 import { formatCurrency, formatDate } from '@/lib/formatters';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
@@ -17,6 +20,8 @@ interface Props {
 }
 
 export function DrawerDetailsTab({ conta, overdueDays, acordos }: Props) {
+  const [acordoAberto, setAcordoAberto] = useState<AcordoParcelamento | null>(null);
+
   const handleCopyPix = () => {
     if (conta.chave_pix) {
       navigator.clipboard.writeText(conta.chave_pix);
@@ -269,12 +274,26 @@ export function DrawerDetailsTab({ conta, overdueDays, acordos }: Props) {
                       </strong>
                     </span>
                   </div>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="w-full gap-2 text-xs font-black"
+                    onClick={() => setAcordoAberto(acordo as unknown as AcordoParcelamento)}
+                  >
+                    <ListChecks className="h-3.5 w-3.5" /> Ver parcelas
+                  </Button>
                 </div>
               );
             })}
           </div>
         </div>
       )}
+
+      <ParcelasAcordoDialog
+        acordo={acordoAberto}
+        open={!!acordoAberto}
+        onOpenChange={(o) => !o && setAcordoAberto(null)}
+      />
 
       {/* Observações */}
       {conta.observacoes && (

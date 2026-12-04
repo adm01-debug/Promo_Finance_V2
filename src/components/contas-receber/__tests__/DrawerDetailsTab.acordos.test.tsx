@@ -1,5 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { DrawerDetailsTab } from '../DrawerDetailsTab';
 import type { ContaReceberWithRelations } from '../ContasReceberTableRow';
 import type { Tables } from '@/integrations/supabase/types';
@@ -14,6 +15,11 @@ vi.mock('@/lib/formatters', () => ({
     const dt = typeof d === 'string' ? new Date(`${d.slice(0, 10)}T00:00:00`) : d;
     return dt.toLocaleDateString('pt-BR');
   },
+}));
+
+// Este arquivo testa o bloco de acordos do drawer; o dialog tem teste próprio.
+vi.mock('@/components/cobranca/ParcelasAcordoDialog', () => ({
+  ParcelasAcordoDialog: () => null,
 }));
 
 vi.mock('../CalculadoraJurosMulta', () => ({
@@ -39,8 +45,15 @@ const acordo = {
   data_primeiro_vencimento: '2026-12-10',
 } as Tables<'acordos_parcelamento'>;
 
-const renderTab = (acordos: Tables<'acordos_parcelamento'>[]) =>
-  render(<DrawerDetailsTab conta={conta} overdueDays={0} boletos={[]} acordos={acordos} />);
+// O drawer abre o ParcelasAcordoDialog, que usa TanStack Query.
+const renderTab = (acordos: Tables<'acordos_parcelamento'>[]) => {
+  const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  return render(
+    <QueryClientProvider client={queryClient}>
+      <DrawerDetailsTab conta={conta} overdueDays={0} boletos={[]} acordos={acordos} />
+    </QueryClientProvider>
+  );
+};
 
 describe('DrawerDetailsTab — acordos de parcelamento', () => {
   it('renderiza o card do acordo com número, parcelas, total e 1º vencimento', () => {
