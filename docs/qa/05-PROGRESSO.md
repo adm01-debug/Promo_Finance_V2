@@ -101,7 +101,7 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 | 083   | Mover PROD_DB_URL para o environment Production e declarar environment…  | 1    | sim       | em PR     | —                                                                                                                                   | —                                                                               | `ci.yml` job quality-gate com `environment: Production`; actionlint limpo; mover o secret e a 110                                                                                  |
 | 084   | Mover SUPABASE_SERVICE_ROLE_KEY/SUPABASE_URL para o environment…         | 1    | sim       | em PR     | —                                                                                                                                   | —                                                                               | post-merge-audit com `environment: Production-Ops`; actionlint limpo; secrets a mover na 110                                                                                  |
 | 085   | Remover PROD_DB_URL e SUPABASE_SERVICE_ROLE_KEY do nível de repositório… | 1    | sim       | aberta         | —                                                                                                                                   | —                                                                               | —                                                                                  |
-| 086   | listar-specs-quarentena.ts passa a enxergar grep/grepInvert: bloco…      | 1    | não       | aberta         | —                                                                                                                                   | —                                                                               | —                                                                                  |
+| 086   | listar-specs-quarentena.ts passa a enxergar grep/grepInvert: bloco…      | 1    | não       | em PR     | —                                                                                                                                   | —                                                                               | `listar-specs-quarentena.ts` reprova `grep`/`grepInvert`; 15 testes                                                                                  |
 | 087   | Criar as credenciais E2E_NONADMIN_EMAIL/E2E_NONADMIN_PASSWORD e…         | 1    | sim       | aberta         | —                                                                                                                                   | —                                                                               | —                                                                                  |
 | 088   | Remover o RBAC negativo do grepInvert: o bloco das 13 telas…             | 1    | não       | aberta         | —                                                                                                                                   | —                                                                               | —                                                                                  |
 | 089   | Mover o bloco de regressão visual autenticada para spec própria e zerar… | 1    | não       | aberta         | —                                                                                                                                   | —                                                                               | —                                                                                  |
@@ -1559,6 +1559,25 @@ A condição `if:`, a variável e o payload do curl ficaram intocados; os secret
 repositório até a etapa 110, então nada quebra.
 
 `actionlint .github/workflows/ci.yml` → sem achados.
+
+### 086 · quarentena reprova config que filtra por título
+
+`listar-specs-quarentena.ts` derivava cobertura só de `testMatch`/`testIgnore`, então tudo que o
+`grepInvert` do `playwright.critical.config.ts` recorta por título era contado como coberto pelo arquivo —
+cobertura fantasma, exatamente o modo de falha que o cabeçalho do script diz impedir. Agora
+`ConfigParcial` declara `grep`/`grepInvert` e a presença de qualquer um dos dois (lista não vazia) faz
+`morrer()` com `::error::<config> filtra por título via grepInvert; cobertura por arquivo é
+indeterminável. Mova o bloco excluído para spec própria ou declare-o no testIgnore.`
+
+Estado atual: o script **reprova** (exit 1) até a 088/089 moverem o bloco para spec própria — é o
+comportamento pretendido pela etapa.
+
+```
+$ bun run scripts/ci/listar-specs-quarentena.ts
+::error::playwright.critical.config.ts filtra por título via grepInvert; ...
+$ node --test scripts/ci/listar-specs-quarentena.unit.mjs
+ok | 15 passed | 0 failed  (3 casos novos: grepInvert, grep, grep vazio)
+```
 
 ## Desvios
 
