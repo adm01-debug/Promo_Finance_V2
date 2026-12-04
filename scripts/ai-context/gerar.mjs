@@ -815,7 +815,7 @@ const convencoes = secao('convencoes', () => {
   const nameStyle = (files) => { if (!files.length) return null; const n = byCount(files.map((f) => { const b = baseOf(f); return /^[A-Z][a-zA-Z0-9]*$/.test(b) ? 'PascalCase' : /^[a-z][a-zA-Z0-9]*$/.test(b) ? 'camelCase' : /^[a-z0-9]+(-[a-z0-9]+)+$/.test(b) ? 'kebab-case' : /_/.test(b) ? 'snake_case' : 'outro'; })); return `${n[0][0]} (${Math.round((n[0][1] / files.length) * 100)}%)`; };
   const topDir = (files) => byCount(files.map((f) => f.split('/').slice(0, 2).join('/'))).slice(0, 3).map(([d, n]) => `${d} (${n})`);
   const barrels = ALL.filter((f) => /(^|\/)index\.[tj]s$/.test(f) && (FILE.get(f)?.conteudo || '').split('\n').filter((l) => /^export\s/.test(l)).length >= 3).length;
-  const tc = readJson('tsconfig.json') || readJson('tsconfig.app.json') || {}; const co = tc.compilerOptions || {};
+  const tc = readJson('tsconfig.json') || {}; const co = tc.compilerOptions || {};
   const subj = git('log', '-50', '--format=%s').split('\n').filter(Boolean);
   return {
     onde_ficam: { telas: topDir(uniq([...rotasEnriched, ...vistasEnriched].map((r) => r.arquivo).filter(Boolean))), componentes: topDir(comps), hooks: topDir(hooksOut.map((h) => h.arquivo)), servicos_logica: topDir(logica.map((l) => l.arquivo)), testes: testes.onde_ficam.slice(0, 3).map((t) => `${t.padrao} (${t.arquivos})`), edge_functions: edges.length ? EDGE_DIR : null, migrations: migDir || null, scripts: topDir(scriptsRepo.map((s) => s.arquivo)), docs: byCount(docsRaiz.map((d) => dirOf(d.arquivo))).slice(0, 3).map(([d, n]) => `${d === '.' ? '(raiz)' : d} (${n})`) },
