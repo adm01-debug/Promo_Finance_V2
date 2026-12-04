@@ -8,13 +8,16 @@ import { fileURLToPath } from "node:url";
 
 import {
   ALLOWED_ANON_WRITE_GRANTS,
+  ALLOWED_INLINE_TENANT_POLICIES,
   ALLOWED_LITERAL_TRUE_POLICIES,
   EXPECTED_FIXED_POLICIES,
   EXPECTED_FUNCTION_PRIVILEGES,
   REQUIRED_MIGRATIONS,
+  dialetosInlinePertenenca,
   evaluateAnonWriteGrants,
   evaluateFixedPolicies,
   evaluateFunctionPrivileges,
+  evaluateInlineTenantPolicies,
   evaluateLiteralTruePolicies,
   evaluatePerformanceAlertConstraint,
   evaluateRequiredMigrations,
@@ -111,6 +114,85 @@ test("evaluateLiteralTruePolicies exige allowlist exata sem extras nem ausência
   assert.throws(() => evaluateLiteralTruePolicies(actual), /extras:|ausentes:/);
 });
 
+test("evaluateInlineTenantPolicies reprova subconsulta inline a user_empresas fora da allowlist", () => {
+  const rows = [
+    {
+      tableName: "contas_pagar",
+      policyName: "contas_pagar_nova",
+      qual: "empresa_id IN (SELECT empresa_id FROM user_empresas WHERE user_id = auth.uid() AND ativo)",
+    },
+  ];
+  assert.throws(
+    () => evaluateInlineTenantPolicies(rows, []),
+    (error) =>
+      /fora da allowlist/.test(error.message) &&
+      /contas_pagar\|contas_pagar_nova/.test(error.message) &&
+      /empresa_acessivel\(empresa_id\)/.test(error.message),
+  );
+});
+
+test("evaluateInlineTenantPolicies reprova leitura de profiles.empresa_id e nomeia o dialeto", () => {
+  const rows = [{ tableName: "boletos", policyName: "boletos_legado", qual: "empresa_id IN (SELECT empresa_id FROM profiles)" }];
+  assert.throws(() => evaluateInlineTenantPolicies(rows, []), /profiles_empresa_id/);
+});
+
+test("evaluateInlineTenantPolicies aprova empresa_acessivel e empresa_membro_ativo", () => {
+  const rows = [
+    { tableName: "contas_pagar", policyName: "a", qual: "empresa_acessivel(empresa_id)" },
+    { tableName: "contas_pagar", policyName: "b", qual: "empresa_membro_ativo(empresa_id)" },
+  ];
+  assert.deepEqual(evaluateInlineTenantPolicies(rows, []), { checked: 0 });
+});
+
+test("evaluateInlineTenantPolicies aprova policy listada e reprova divida paga que ficou na allowlist", () => {
+  const allowlist = [{ tableName: "contas_pagar", policyName: "legada", dialetos: ["user_empresas"], origem: "x.sql" }];
+  const rows = [{ tableName: "contas_pagar", policyName: "legada", qual: "empresa_id IN (SELECT empresa_id FROM user_empresas)" }];
+
+  assert.deepEqual(evaluateInlineTenantPolicies(rows, allowlist), { checked: 1 });
+  assert.throws(
+    () => evaluateInlineTenantPolicies([{ tableName: "contas_pagar", policyName: "outra", qual: "empresa_id IN (SELECT empresa_id FROM user_empresas)" }], allowlist),
+    /divida ja paga, remova da allowlist: contas_pagar\|legada/,
+  );
+  assert.throws(
+    () =>
+      evaluateInlineTenantPolicies(
+        [{ ...rows[0], qual: `${rows[0].qual} OR empresa_id IN (SELECT empresa_id FROM profiles)` }],
+        allowlist,
+      ),
+    /dialeto novo na policy allowlisted contas_pagar\|legada: profiles_empresa_id/,
+  );
+});
+
+test("allowlist de pertencimento inline cobre exatamente o snapshot medido", async () => {
+  const fetchImpl = buildFetchMock({
+    ...snapshotSao(),
+    inlineTenantPolicies: ALLOWED_INLINE_TENANT_POLICIES.map((entry) => ({
+      tablename: entry.tableName,
+      policyname: entry.policyName,
+      cmd: "ALL",
+      qual: "empresa_id IN (SELECT empresa_id FROM user_empresas WHERE user_id = auth.uid() AND ativo)",
+      with_check: "",
+    })),
+  });
+  const summary = await runCanonicalDbGates({ env: ENV_OK, fetchImpl });
+  assert.equal(summary.inlineTenantPolicies.checked, ALLOWED_INLINE_TENANT_POLICIES.length);
+  assert.equal(
+    new Set(ALLOWED_INLINE_TENANT_POLICIES.map((entry) => `${entry.tableName}|${entry.policyName}`)).size,
+    ALLOWED_INLINE_TENANT_POLICIES.length,
+  );
+});
+
+test("dialetosInlinePertenenca ignora a forma canonica e enxerga os dois dialetos no with_check", () => {
+  assert.deepEqual(dialetosInlinePertenenca({ qual: "empresa_acessivel(empresa_id)", withCheck: "empresa_acessivel(empresa_id)" }), []);
+  assert.deepEqual(
+    dialetosInlinePertenenca({
+      qual: "true",
+      withCheck: "empresa_id IN (SELECT empresa_id FROM profiles) OR empresa_id IN (SELECT empresa_id FROM user_empresas)",
+    }),
+    ["user_empresas", "profiles_empresa_id"],
+  );
+});
+
 test("evaluateAnonWriteGrants permite só o grant anônimo explicitamente aprovado", () => {
   const actual = ALLOWED_ANON_WRITE_GRANTS.concat([
     { tableName: "audit_logs", grantee: "PUBLIC", privilegeType: "INSERT" },
@@ -156,6 +238,13 @@ test("runCanonicalDbGates valida snapshot offline consistente", async () => {
         definition: "CHECK (source IN ('query_telemetry', 'pg_stat_statements', 'cron'))",
       },
     ],
+    inlineTenantPolicies: ALLOWED_INLINE_TENANT_POLICIES.map((entry) => ({
+      tablename: entry.tableName,
+      policyname: entry.policyName,
+      cmd: "ALL",
+      qual: "empresa_id IN (SELECT empresa_id FROM user_empresas WHERE user_id = auth.uid() AND ativo)",
+      with_check: "",
+    })),
     anonWriteGrants: ALLOWED_ANON_WRITE_GRANTS.map((entry) => ({
       tablename: entry.tableName,
       grantee: entry.grantee,
@@ -237,6 +326,13 @@ function snapshotSao() {
       tablename: entry.tableName,
       grantee: entry.grantee,
       privilege_type: entry.privilegeType,
+    })),
+    inlineTenantPolicies: ALLOWED_INLINE_TENANT_POLICIES.map((entry) => ({
+      tablename: entry.tableName,
+      policyname: entry.policyName,
+      cmd: "ALL",
+      qual: "empresa_id IN (SELECT empresa_id FROM user_empresas WHERE user_id = auth.uid() AND ativo)",
+      with_check: "",
     })),
   };
 }
@@ -487,6 +583,9 @@ function buildFetchMock(payloads) {
     }
     if (query.includes("acl.privilege_type IN ('INSERT', 'UPDATE', 'DELETE', 'TRUNCATE')")) {
       return jsonResponse(payloads.anonWriteGrants);
+    }
+    if (query.includes("profiles.{0,40}empresa_id")) {
+      return jsonResponse(payloads.inlineTenantPolicies ?? []);
     }
     if (query.includes("pg_catalog.pg_policies")) {
       return jsonResponse(payloads.fixedPolicies);

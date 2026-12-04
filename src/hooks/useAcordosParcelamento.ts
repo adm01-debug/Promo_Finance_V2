@@ -59,38 +59,6 @@ export function useAcordosParcelamento() {
       const sobraCents = totalCents - parcelaCents * data.numero_parcelas;
       const valorParcela = centsToValue(parcelaCents + (sobraCents > 0 ? 1 : 0));
 
-      // Gerar número do acordo
-      const { data: numeroData, error: numeroError } = await supabase.rpc('gerar_numero_acordo');
-      if (numeroError) throw numeroError;
-
-      // Criar acordo
-      const { data: acordo, error: acordoError } = await supabase
-        .from('acordos_parcelamento')
-        .insert({
-          numero_acordo: numeroData,
-          cliente_id: data.cliente_id || null,
-          cliente_nome: data.cliente_nome,
-          cliente_email: data.cliente_email || null,
-          cliente_telefone: data.cliente_telefone || null,
-          valor_original: data.valor_original,
-          valor_total_acordo: valorTotalAcordo,
-          desconto_aplicado: desconto,
-          juros_aplicado: juros,
-          numero_parcelas: data.numero_parcelas,
-          valor_parcela: valorParcela,
-          data_primeiro_vencimento: data.data_primeiro_vencimento,
-          dia_vencimento: data.dia_vencimento,
-          observacoes: data.observacoes || null,
-          contas_receber_ids: data.contas_receber_ids,
-          empresa_id: data.empresa_id,
-          created_by: user.id,
-        })
-        .select()
-        .single();
-
-      if (acordoError) throw acordoError;
-
-      // Criar parcelas
       const parcelas: TablesInsert<'parcelas_acordo'>[] = [];
       // `new Date('yyyy-MM-dd')` é meia-noite UTC = 21h do dia anterior em BRT;
       // o vencimento e todas as parcelas saíam um dia antes.
@@ -102,33 +70,45 @@ export function useAcordosParcelamento() {
         const valorParcelaAjustado = centsToValue(parcelaCents + (i <= sobraCents ? 1 : 0));
 
         parcelas.push({
-          acordo_id: acordo.id,
           numero_parcela: i,
           valor: valorParcelaAjustado,
           data_vencimento: format(dataVencimento, 'yyyy-MM-dd'),
-          status: 'pendente',
         });
 
         dataVencimento = addMonths(dataVencimento, 1);
       }
 
-      const { error: parcelasError } = await supabase.from('parcelas_acordo').insert(parcelas);
+      // Acordo + parcelas + saída das contas da régua numa transação só
+      // (criar_acordo_parcelamento, etapa 094). A função confere a empresa,
+      // que nenhuma conta é de fora dela e que tudo foi gravado; antes eram
+      // três escritas soltas e o meio do caminho ficava gravado (ACH-HK-01).
+      const resultado = await mustSucceed(
+        supabase.rpc('criar_acordo_parcelamento', {
+          p_payload: {
+            cliente_id: data.cliente_id || null,
+            cliente_nome: data.cliente_nome,
+            cliente_email: data.cliente_email || null,
+            cliente_telefone: data.cliente_telefone || null,
+            valor_original: data.valor_original,
+            valor_total_acordo: valorTotalAcordo,
+            desconto_aplicado: desconto,
+            juros_aplicado: juros,
+            numero_parcelas: data.numero_parcelas,
+            valor_parcela: valorParcela,
+            data_primeiro_vencimento: data.data_primeiro_vencimento,
+            dia_vencimento: data.dia_vencimento,
+            observacoes: data.observacoes || null,
+            contas_receber_ids: data.contas_receber_ids,
+            empresa_id: data.empresa_id,
+            parcelas,
+          },
+        }),
+        'criar o acordo de parcelamento'
+      );
 
-      if (parcelasError) throw parcelasError;
-
-      // Atualizar contas a receber originais como "em acordo": status dedicado,
-      // não só observações — é o que executar-regua-cobranca filtra para
-      // parar de cobrar automaticamente uma conta já negociada.
-      if (data.contas_receber_ids.length > 0) {
-        const { error: updateError } = await supabase
-          .from('contas_receber')
-          .update({ status: 'em_acordo', observacoes: `Em acordo: ${numeroData}` })
-          .in('id', data.contas_receber_ids);
-
-        if (updateError) logger.error('Erro ao atualizar contas:', updateError);
-      }
-
-      return acordo;
+      const criado = resultado as { acordo_id?: string } | null;
+      if (!criado?.acordo_id) throw new Error('Acordo gravado sem identificador de retorno');
+      return criado;
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['acordos-parcelamento'] });

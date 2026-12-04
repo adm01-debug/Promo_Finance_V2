@@ -31,6 +31,8 @@ interface ConfigParcial {
   testDir?: string;
   testMatch?: string | RegExp | Array<string | RegExp>;
   testIgnore?: string | RegExp | Array<string | RegExp>;
+  grep?: RegExp | RegExp[] | string;
+  grepInvert?: RegExp | RegExp[] | string;
 }
 
 /**
@@ -70,7 +72,7 @@ function globParaRegExp(glob: string): RegExp {
   return new RegExp(`^${re}$`);
 }
 
-function comoLista(v: ConfigParcial['testMatch']): Array<string | RegExp> {
+function comoLista<T>(v: T | T[] | undefined): Array<T> {
   if (v === undefined) return [];
   return Array.isArray(v) ? v : [v];
 }
@@ -144,6 +146,18 @@ async function main() {
     const ignorados = comoLista(cfg.testIgnore);
     if (padroes.length === 0) {
       morrer(`${caminhoConfig} não declara testMatch — cobertura indeterminável.`);
+    }
+    // `grep`/`grepInvert` recortam por TÍTULO de teste, não por arquivo. Tratar o
+    // arquivo inteiro como coberto aqui é justamente a cobertura fantasma que este
+    // script existe para impedir: o bloco sai do gate pelo filtro e sai da
+    // quarentena por 'estar coberto'.
+    const filtrosDeTitulo = [cfg.grep, cfg.grepInvert].filter((f) => comoLista(f).length > 0);
+    if (filtrosDeTitulo.length > 0) {
+      morrer(
+        `${caminhoConfig} filtra por título via ${cfg.grepInvert ? 'grepInvert' : 'grep'}; ` +
+          `cobertura por arquivo é indeterminável. Mova o bloco excluído para spec própria ` +
+          `ou declare-o no testIgnore.`
+      );
     }
 
     const doConfig: string[] = [];
