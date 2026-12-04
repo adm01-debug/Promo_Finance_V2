@@ -170,7 +170,7 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 | 152   | RPC transacional criar_acordo_parcelamento (migration)                   | 4    | sim       | aplicada  | —                                                                | —         | —                                                                    |
 | 153   | Hook passa a criar o acordo por uma chamada só à RPC                     | 4    | não       | aplicada  | —                                                                | —         | —                                                                    |
 | 154   | audit-env passa a rodar no CI: o reconciliador existe e nunca é…         | 4    | sim       | aplicada  | —                                                                | —         | —                                                                    |
-| 155   | Apagar os 9 secrets de Actions sem nenhum consumidor, 2 deles chaves…    | 4    | sim       | aberta    | —                                                                | —         | —                                                                    |
+| 155   | Apagar os 9 secrets de Actions sem nenhum consumidor, 2 deles chaves…    | 4    | sim       | aplicada  | —                                                                | —         | —                                                                    |
 | 156   | .env.example alinhado ao manifest, com gate que impede a divergência…    | 4    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 157   | Ligar o painel de webhook do Bitrix24 como aba da página de Integrações  | 4    | não       | aberta    | —                                                                | —         | —                                                                    |
 | 158   | Ligar o breakdown da carga tributária do sócio (ResultadoPf) na tela de… | 4    | não       | aberta    | —                                                                | —         | —                                                                    |
@@ -1048,6 +1048,13 @@ Assinatura da RPC acrescentada em `src/integrations/supabase/types.ts` (o repo n
 **154 — audit-env no CI**: `scripts/ci/audit-env.ts` já existia e nunca era chamado (`git grep audit-env -- .github/` estava vazio). Entrou no job `gerar` de `.github/workflows/inventario-estado.yml` — setup do Deno 2.9.5 e `deno run --allow-read --allow-net --allow-env scripts/ci/audit-env.ts` antes do inventário — com só `SUPABASE_PAT` (`secrets.SUPABASE_ACCESS_TOKEN`). `VERCEL_TOKEN` e `GITHUB_TOKEN` ficaram de fora de propósito: sem token o script faz `SKIP` (:244-253), não falha.
 
 **Verificação**: `actionlint` verde; `deno run` local da mesma forma que o workflow termina em `✓ audit-env: todas as vars obrigatórias estão cadastradas.` com exit 0. O step em CI ainda **não rodou** — só em `workflow_dispatch`/push em `main` (o job tem `if: github.event_name != 'pull_request'`).
+
+---
+**155 — secrets órfãos apagados**: os 9 nomes foram reconferidos na main atual com `git grep -l '<NOME>' -- .` — **todos** só apareciam em `docs/`, nenhum em `.github/workflows/`, `scripts/`, `supabase/` ou `src/`, e nenhum espelhado no environment `Production` (que tem só `SUPABASE_ACCESS_TOKEN` e `SUPABASE_DB_PASSWORD`). Apagados com `gh secret delete`, começando pelos dois `*_SECRET_KEY`. `gh secret list` final: 14 secrets, todos com consumidor. Registrado em `docs/agentes/github-ci.md`.
+
+**Irreversível**: o valor não volta. Se alguma automação externa usava os mesmos valores, o remédio é reprovisionar no projeto de origem.
+
+**Verificação**: `gh secret list` antes (23) e depois (14) — os 9 nomes ausentes. Workflows com secret não foram tocados e seguem usando os mesmos nomes.
 
 ---
 ---
