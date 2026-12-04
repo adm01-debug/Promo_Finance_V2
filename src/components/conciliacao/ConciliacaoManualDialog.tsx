@@ -65,9 +65,10 @@ export function ConciliacaoManualDialog({
   const lancamentoSelecionado = lancamentos.find((l) => l.id === selectedLancamento);
   // Guarda visível antes do clique (ACH-RN-02): tolerância é TOLERANCIA_CENTAVOS,
   // a mesma do aceite automático, não um literal.
-  const diffSelecionado = lancamentoSelecionado
-    ? Math.abs(transacao.valor) - lancamentoSelecionado.valor
-    : 0;
+  const diffSelecionado =
+    transacao && lancamentoSelecionado
+      ? Math.abs(transacao.valor) - lancamentoSelecionado.valor
+      : 0;
   const valorConfere = !lancamentoSelecionado || Math.abs(diffSelecionado) <= TOLERANCIA_CENTAVOS;
 
   const lancamentosFiltrados = useMemo(() => {
