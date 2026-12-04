@@ -52,3 +52,30 @@ Deno.test('064: leitura de credencial não pega o token mais recente de qualquer
 Deno.test('064: 401 de integração não conectada é por empresa', () => {
   assertEquals(FONTE.includes('Token Bling não configurado para esta empresa'), true);
 });
+
+const corpoRefresh = () => {
+  const trecho = FONTE.slice(FONTE.indexOf('async function refreshAccessToken('));
+  return trecho.slice(0, trecho.indexOf('async function invalidarCredencialBling'));
+};
+
+Deno.test('076: refresh definitivo (4xx invalid_grant) marca a credencial e avisa', () => {
+  const corpo = corpoRefresh();
+  assertEquals(corpo.includes('/invalid_grant/i.test(corpo)'), true);
+  assertEquals(FONTE.includes('invalidado_em: new Date().toISOString(), invalidado_motivo: motivo'), true);
+  assertEquals(corpo.includes('await invalidarCredencialBling(adminClient, token, motivo);'), true);
+  assertEquals(corpo.includes('ErroCredencialInvalida'), true);
+});
+
+Deno.test('076: indisponibilidade (5xx/429/rede) nao marca nada e sobe 503', () => {
+  const corpo = corpoRefresh();
+  assertEquals(corpo.includes('res.status >= 400 && res.status < 500 && res.status !== 429'), true);
+  assertEquals(corpo.includes('ErroCredencialIndisponivel'), true);
+  // nenhum caminho devolve mais o token vencido
+  assertEquals(corpo.includes('return token.access_token'), false);
+});
+
+Deno.test('076: sucesso limpa a invalidação e o chamador separa 401 de 503', () => {
+  assertEquals(corpoRefresh().includes('invalidado_em: null'), true);
+  assertEquals(FONTE.includes('503,'), true);
+  assertEquals(FONTE.includes('Bling temporariamente indisponível'), true);
+});

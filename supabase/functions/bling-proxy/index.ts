@@ -19,6 +19,7 @@ import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { checkRateLimit, rateLimitResponse } from '../_shared/rate-limit.ts';
 import { resolverEmpresaDoUsuario } from '../_shared/empresa-usuario.ts';
+import { criarAlerta } from '../_shared/alertas-integracao.ts';
 const log = createLogger('bling-proxy');
 
 const BLING_API_BASE = 'https://api.bling.com.br/Api/v3';
@@ -132,7 +133,19 @@ Deno.serve(
         }
 
         // --- Get valid access token da empresa do chamador ---
-        const accessToken = await getValidAccessToken(adminClient, empresaId);
+        let accessToken: string | null;
+        try {
+          accessToken = await getValidAccessToken(adminClient, empresaId);
+        } catch (e) {
+          if (e instanceof ErroCredencialInvalida) {
+            return jsonResponse({ error: e.message }, 401, corsHeaders);
+          }
+          return jsonResponse(
+            { error: 'Bling temporariamente indisponível. Tente novamente em instantes.' },
+            503,
+            corsHeaders
+          );
+        }
         if (!accessToken) {
           return jsonResponse(
             {
@@ -880,15 +893,29 @@ async function getValidAccessToken(adminClient: any, empresaId: string): Promise
   return token.access_token;
 }
 
+/** Etapa 076: separa "sem credencial" (401) de "provedor fora" (503). */
+class ErroCredencialInvalida extends Error {}
+class ErroCredencialIndisponivel extends Error {}
+
+/**
+ * Etapa 076: o refresh que falha não pode devolver access_token vencido — nem
+ * silenciar o problema. Erro definitivo (4xx do Bling, normalmente
+ * `invalid_grant`) marca a credencial como inválida e avisa o admin/financeiro
+ * da empresa; indisponibilidade (5xx, 429, rede) sobe como 503 para a próxima
+ * chamada tentar de novo sem marcar nada.
+ */
 async function refreshAccessToken(adminClient: any, token: any): Promise<string | null> {
   const clientId = Deno.env.get('BLING_CLIENT_ID');
   const clientSecret = Deno.env.get('BLING_CLIENT_SECRET');
-  if (!clientId || !clientSecret) return null;
+  if (!clientId || !clientSecret) {
+    throw new ErroCredencialIndisponivel('Credenciais OAuth do Bling não configuradas no ambiente');
+  }
 
   const basicAuth = btoa(`${clientId}:${clientSecret}`);
 
+  let res: Response;
   try {
-    const res = await fetch(`${BLING_AUTH_BASE}/token`, {
+    res = await fetch(`${BLING_AUTH_BASE}/token`, {
       method: 'POST',
       headers: {
         Authorization: `Basic ${basicAuth}`,
@@ -899,28 +926,79 @@ async function refreshAccessToken(adminClient: any, token: any): Promise<string 
         refresh_token: token.refresh_token,
       }),
     });
-
-    if (!res.ok) {
-      log.error('Bling refresh failed:', { error_message: mensagemErro(await res.text()) });
-      return token.access_token;
-    }
-
-    const data = await res.json();
-    const expiresAt = new Date(Date.now() + data.expires_in * 1000).toISOString();
-
-    await adminClient
-      .from('bling_tokens')
-      .update({
-        access_token: data.access_token,
-        refresh_token: data.refresh_token,
-        expires_at: expiresAt,
-      })
-      .eq('id', token.id);
-
-    return data.access_token;
   } catch (e) {
     log.error('Bling refresh error:', { error_message: mensagemErro(e), context: contextoErro(e) });
-    return token.access_token;
+    throw new ErroCredencialIndisponivel('Falha de rede ao renovar o token do Bling');
+  }
+
+  if (!res.ok) {
+    const corpo = await res.text().catch(() => '');
+    const motivo = /invalid_grant/i.test(corpo) ? 'invalid_grant' : `http_${res.status}`;
+    const definitivo = res.status >= 400 && res.status < 500 && res.status !== 429;
+    log.error('Bling refresh failed:', {
+      error_message: `status ${res.status} (${motivo})`,
+    });
+    if (!definitivo) {
+      throw new ErroCredencialIndisponivel(`Bling indisponível para renovar o token (${res.status})`);
+    }
+    await invalidarCredencialBling(adminClient, token, motivo);
+    throw new ErroCredencialInvalida(
+      'A conexão com o Bling expirou ou foi revogada — reconecte a integração'
+    );
+  }
+
+  const data = await res.json();
+  const expiresAt = new Date(Date.now() + data.expires_in * 1000).toISOString();
+
+  await adminClient
+    .from('bling_tokens')
+    .update({
+      access_token: data.access_token,
+      refresh_token: data.refresh_token,
+      expires_at: expiresAt,
+      invalidado_em: null,
+      invalidado_motivo: null,
+    })
+    .eq('id', token.id);
+
+  return data.access_token;
+}
+
+/** Credencial morta: grava a classe do erro e avisa quem precisa reconectar. */
+async function invalidarCredencialBling(
+  adminClient: any,
+  token: any,
+  motivo: string
+): Promise<void> {
+  const { error } = await adminClient
+    .from('bling_tokens')
+    .update({ invalidado_em: new Date().toISOString(), invalidado_motivo: motivo })
+    .eq('id', token.id);
+  if (error) {
+    log.error('Falha ao marcar credencial do Bling como inválida:', {
+      error_message: error.message,
+    });
+  }
+
+  try {
+    await criarAlerta(
+      adminClient,
+      {
+        tipo: 'integracao',
+        titulo: 'Reconecte o Bling',
+        mensagem:
+          'O acesso ao Bling desta empresa expirou ou foi revogado. Reconecte a integração para ' +
+          'voltar a sincronizar notas, contatos e financeiro.',
+        prioridade: 'alta',
+        entidade_tipo: 'bling_tokens',
+        entidade_id: String(token.id),
+        acao_url: '/configuracoes/integracoes?integracao=bling',
+      },
+      'bling_tokens'
+    );
+  } catch (e) {
+    // O aviso não pode esconder a causa real (credencial inválida).
+    log.error('Falha ao criar alerta de reconexão do Bling:', { error_message: mensagemErro(e) });
   }
 }
 
