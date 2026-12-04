@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "155f673381b5265853127bdae09e9ca5ccc49c2f",
+  "sha": "1a48b2d38c1925860618c2fed2d3e28cd21b1e32",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-04 08:55 UTC",
+  "generated_at": "2026-12-04 14:03 UTC",
   "files_total": 4508,
   "code_files": 4027,
   "code_lines": 576447
@@ -271268,10 +271268,21 @@
   }
  },
  "git": {
-  "sha": "155f673381b5265853127bdae09e9ca5ccc49c2f",
+  "sha": "1a48b2d38c1925860618c2fed2d3e28cd21b1e32",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "1a48b2d",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(ci): baseline do Gate #26 volta a bater com produção (#744)",
+    "files": [
+     "scripts/integrity/baseline/allowed-anon-writes.json",
+     "scripts/integrity/baseline/expected-policies.json",
+     "scripts/integrity/baseline/schema-counts.json"
+    ]
+   },
    {
     "sha": "155f673",
     "date": "2026-12-04",
@@ -271580,16 +271591,6 @@
      "src/components/ui/__tests__/file-upload.intervalo.test.tsx",
      "src/components/ui/file-upload.tsx"
     ]
-   },
-   {
-    "sha": "230e0b4",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix: destino de notificação push é conferido contra as rotas reais (#687)",
-    "files": [
-     "src/lib/__tests__/sw-nav.test.ts",
-     "src/lib/sw-nav.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -271599,11 +271600,11 @@
    ],
    [
     "scripts/integrity/baseline/schema-counts.json",
-    4
+    5
    ],
    [
     "scripts/integrity/baseline/expected-policies.json",
-    3
+    4
    ],
    [
     "bun.lock",
@@ -271620,6 +271621,10 @@
    [
     ".github/workflows/contexto.yml",
     2
+   ],
+   [
+    "scripts/integrity/baseline/allowed-anon-writes.json",
+    1
    ],
    [
     "supabase/migrations/20261203233000_rls_clientes_escrita_exige_papel.sql",
@@ -271667,10 +271672,6 @@
    ],
    [
     "src/components/empresa/EmpresaActionPicker.tsx",
-    1
-   ],
-   [
-    "src/pages/AuditLogs.tsx",
     1
    ]
   ]

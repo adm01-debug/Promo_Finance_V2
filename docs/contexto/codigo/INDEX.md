@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `155f673381b5265853127bdae09e9ca5ccc49c2f` (2026-12-04T04:26:10-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1a48b2d38c1925860618c2fed2d3e28cd21b1e32` (2026-12-04T10:11:42-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -477,19 +477,19 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. Neste repo NÃO execute `graphify update .` (proibido por AGENTS.md, seção Graphify). O fluxo autorizado é o piloto: `npm run graphify:pilot`, ou `npm run graphify:analyze -- --profile NOME` (revise antes com `npm run graphify:inventory -- --profile NOME`). Resultados privados em graphify-out/piloto-*/; consulte apenas grafo cuja evidencia.json tenha piloto validado e hashes compatíveis com os arquivos atuais.
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- scripts/integrity/baseline/schema-counts.json (22)
+- scripts/integrity/baseline/schema-counts.json (23)
 - docs/qa/05-PROGRESSO.md (21)
 - bun.lock (20)
 - package.json (19)
-- scripts/integrity/baseline/expected-policies.json (17)
+- scripts/integrity/baseline/expected-policies.json (18)
 - src/integrations/supabase/types.ts (10)
 - supabase/functions/_shared/contract-coverage_test.ts (10)
 - docs/receitafederal/PLANO_100_ETAPAS_RT_RFB.md (9)
 - docs/receitafederal/PLANO_CONFORMIDADE_RT_RECEITAFEDERAL_100_ETAPAS.md (9)
-- supabase/functions/n8n-callback/index.ts (9)
 - src/App.tsx (8)
 - supabase/config.toml (8)
 - supabase/functions/asaas-webhook/index.ts (8)
+- supabase/functions/n8n-callback/index.ts (8)
 - src/components/layout/sidebar/SidebarNavGroups.tsx (7)
 - src/hooks/useImportacaoXMLNFe.ts (7)
 
@@ -652,6 +652,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-04 `1a48b2d` fix(ci): baseline do Gate #26 volta a bater com produção (#744)
 - 2026-12-04 `155f673` fix(db): escrita em clientes passa a exigir papel (etapa 041) (#713)
 - 2026-12-03 `d2a4b70` fix(deps): DOMPurify 3.4.18 -> 3.5.0 (GHSA-hrxw-jjj6-2g2j) (#715)
 - 2026-12-03 `714a945` fix(edge): resolverEmpresaDoUsuario em _shared, alerta do Bling com destinatário e source sem handler reagendado (etapas
@@ -666,7 +667,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-03 `76f3dff` fix(deps): fixa cookie 1.1.1 no msw e destrava os E2E do react-router (#706)
 - 2026-12-03 `53d3d58` chore: registra etapa 006 como dispensada e fecha a 001 no ledger (#699)
 - 2026-12-03 `14b4b73` chore(qa): registra etapa 034 como dispensada (#700)
-- 2026-12-03 `d246d4d` fix(teste): inline do zod no vitest resolve import quebrado (#703)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -71,6 +71,7 @@
 | idx_transacoes_bancarias_created_at | btree | created_at | não | sim |  | `CREATE INDEX idx_transacoes_bancarias_created_at ON public.transacoes_bancarias USING btree (created_at DESC)` |
 | idx_transacoes_bancarias_empresa_data | btree | conta_bancaria_id, data | não | sim |  | `CREATE INDEX idx_transacoes_bancarias_empresa_data ON public.transacoes_bancarias USING btree (conta_bancaria_id, data DESC)` |
 | idx_transacoes_bancarias_regra_id_fk | btree | regra_id | não | sim |  | `CREATE INDEX idx_transacoes_bancarias_regra_id_fk ON public.transacoes_bancarias USING btree (regra_id)` |
+| idx_transacoes_bancarias_status | btree | status | não | sim | `(status <> 'conciliado'::text)` | `CREATE INDEX idx_transacoes_bancarias_status ON public.transacoes_bancarias USING btree (status) WHERE (status <> 'conciliado'::text)` |
 | idx_transacoes_compensacao_aceita_em | btree | compensacao_aceita_em | não | sim |  | `CREATE INDEX idx_transacoes_compensacao_aceita_em ON public.transacoes_bancarias USING btree (compensacao_aceita_em)` |
 | idx_transacoes_compensacao_aceita_por | btree | compensacao_aceita_por | não | sim |  | `CREATE INDEX idx_transacoes_compensacao_aceita_por ON public.transacoes_bancarias USING btree (compensacao_aceita_por)` |
 | idx_transacoes_compensacao_classificacao | btree | compensacao_classificacao | não | sim |  | `CREATE INDEX idx_transacoes_compensacao_classificacao ON public.transacoes_bancarias USING btree (compensacao_classificacao)` |

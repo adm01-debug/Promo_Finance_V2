@@ -8,7 +8,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | sim |
-| policies | 2 |
+| policies | 1 |
 | realtime (publication) | sim |
 | replica identity | default |
 | vem de extensão | não |
@@ -60,16 +60,6 @@
 | roles | authenticated |
 | USING | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |
 | WITH CHECK |  |
-
-### `audit_logs_insert_self_attributed`
-
-| campo | valor |
-|---|---|
-| comando | INSERT |
-| tipo | PERMISSIVE |
-| roles | authenticated |
-| USING |  |
-| WITH CHECK | `((user_id = ( SELECT ( SELECT auth.uid() AS uid) AS uid)) AND ((user_email IS NULL) OR (user_email = ( SELECT (auth.jwt() ->> 'email'::text)))))` |
 
 
 ## Triggers

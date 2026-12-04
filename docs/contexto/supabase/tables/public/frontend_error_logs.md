@@ -8,7 +8,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | sim |
-| policies | 3 |
+| policies | 2 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -57,16 +57,6 @@
 | USING | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |
 | WITH CHECK |  |
 
-### `frontend_error_anon_insert`
-
-| campo | valor |
-|---|---|
-| comando | INSERT |
-| tipo | PERMISSIVE |
-| roles | anon |
-| USING |  |
-| WITH CHECK | `true` |
-
 ### `frontend_error_user_insert`
 
 | campo | valor |
@@ -89,7 +79,6 @@
 
 | role | privilégios |
 |---|---|
-| anon | INSERT |
 | authenticated | SELECT |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 

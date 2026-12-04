@@ -1118,3 +1118,6 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261201150000 | [clientes_insert_exige_empresa](migrations/20261201150000_clientes_insert_exige_empresa.sql) | 4 |
 | 20261201151000 | [clientes_tenant_predicado_unico](migrations/20261201151000_clientes_tenant_predicado_unico.sql) | 6 |
 | 20261201152000 | [clientes_aposenta_owner_e_trava_empresa](migrations/20261201152000_clientes_aposenta_owner_e_trava_empresa.sql) | 4 |
+| 20261201153000 | [fechar_insert_audit_logs](migrations/20261201153000_fechar_insert_audit_logs.sql) | 0 |
+| 20261203190000 | [rls_ocr_e_fechamentos_exige_papel](migrations/20261203190000_rls_ocr_e_fechamentos_exige_papel.sql) | 1 |
+| 20261203233000 | [rls_clientes_escrita_exige_papel](migrations/20261203233000_rls_clientes_escrita_exige_papel.sql) | 5 |

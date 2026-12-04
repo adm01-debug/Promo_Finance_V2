@@ -1713,6 +1713,7 @@
       "db_pool_max_idletime": 30,
       "db_pool_max_lifetime": 1800,
       "db_schema": "public,graphql_public",
+      "jwt_secret": "[REDACTED]",
       "max_rows": 1000
     },
     "project": {
@@ -70285,7 +70286,7 @@
         ],
         "definition": null,
         "definition_sha": "31ecbfb1cf031829",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -70320,7 +70321,7 @@
         ],
         "definition": null,
         "definition_sha": "053bfa92cdf47910",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -71716,6 +71717,10 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/integrity/16_isolamento_empresa.sql",
+              "hits": 4
+            },
+            {
               "file": "scripts/security/test-privilege-baseline.sql",
               "hits": 1
             },
@@ -71830,13 +71835,9 @@
             {
               "file": "supabase/migrations/20260902130000_fix_rls_cross_tenant_leak_financeiro.sql",
               "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20260902140000_fix_rls_cross_tenant_leak_financeiro_parte2.sql",
-              "hits": 1
             }
           ],
-          "code_total_files": 76,
+          "code_total_files": 79,
           "cron": [],
           "db": [
             "public.cancelar_nfe_estornar_xml_destacado",
@@ -71844,6 +71845,7 @@
             "public.contabilizar_movimentacao_registro",
             "public.desfazer_conciliacao",
             "public.detectar_duplicidades_financeiras",
+            "public.empresa_membro_ativo",
             "public.export_asaas_audit_csv",
             "public.fn_transferencia_movimentacao",
             "public.gerar_darf_retencoes",
@@ -71959,9 +71961,13 @@
             {
               "file": "supabase/migrations/20261201151000_clientes_tenant_predicado_unico.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261203233000_rls_clientes_escrita_exige_papel.sql",
+              "hits": 5
             }
           ],
-          "code_total_files": 18,
+          "code_total_files": 19,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -71972,7 +71978,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "0ae19cf5cf8af3d4",
+        "definition_sha": "54e39b97497c33f7",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -74458,12 +74464,12 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "cdaa438496976c5c",
+        "definition_sha": "8a770d82fad68fe4",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
-        "language": "sql",
+        "language": "plpgsql",
         "leakproof": false,
         "name": "get_retencao_politicas_status",
         "owner": "postgres",
@@ -75083,7 +75089,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 46,
+          "code_total_files": 48,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -75094,7 +75100,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "bc9daf61858f5423",
+        "definition_sha": "472fc4078211a328",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -75269,7 +75275,7 @@
               "hits": 6
             }
           ],
-          "code_total_files": 199,
+          "code_total_files": 200,
           "cron": [],
           "db": [
             "public.auditar_acessos_cross_tenant",
@@ -75298,6 +75304,7 @@
             "public.get_integrity_alerts",
             "public.get_performance_alerts",
             "public.get_performance_alerts_weekly",
+            "public.get_retencao_politicas_status",
             "public.get_retention_history",
             "public.get_silenciamentos_expirando",
             "public.get_table_bloat",
@@ -75328,7 +75335,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "fbf680eb418a7dbf",
+        "definition_sha": "4658820cccc3875b",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -76183,6 +76190,10 @@
         "callers": {
           "code": [
             {
+              "file": "src/components/empresa/EmpresaActionPicker.tsx",
+              "hits": 1
+            },
+            {
               "file": "src/hooks/useAuditLog.ts",
               "hits": 1
             },
@@ -76192,6 +76203,10 @@
             },
             {
               "file": "src/hooks/useSavedFilters.ts",
+              "hits": 1
+            },
+            {
+              "file": "src/pages/AuditLogs.tsx",
               "hits": 1
             },
             {
@@ -76213,9 +76228,13 @@
             {
               "file": "supabase/migrations/20260728172037_567a8100-2a77-43c8-87cc-b144b47dc255.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261201153000_fechar_insert_audit_logs.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 8,
+          "code_total_files": 11,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -76318,7 +76337,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "f605162deae9f5b5",
+        "definition_sha": "b7d0a8e225732041",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -77394,67 +77413,6 @@
         "returns": "bigint",
         "schema": "public",
         "security_definer": true,
-        "strict": false,
-        "volatility": "volatile"
-      },
-      {
-        "args": "p_table text, p_column text, p_days integer",
-        "callers": {
-          "code": [
-            {
-              "file": "supabase/migrations/20260728110130_b8a2d224-0794-43a0-a42c-8bcbc86d4d55.sql",
-              "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20260728114852_99ef6cf7-e4b9-4b64-a0a8-3f1293380e97.sql",
-              "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20260728130820_c525ef8a-673f-4f31-a5cb-b2f7eea6fa35.sql",
-              "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20260730125124_6afdd9ff-fa70-478c-b8a7-6eb63dc2524f.sql",
-              "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20260825130000_fixes_phd_validation.sql",
-              "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20260826050000_revoke_execute_authenticated_e09.sql",
-              "hits": 3
-            },
-            {
-              "file": "supabase/migrations/20261130140000_liga_cleanup_log_tables_no_gate_35.sql",
-              "hits": 4
-            }
-          ],
-          "code_total_files": 7,
-          "cron": [],
-          "db": [
-            "public.cleanup_log_tables"
-          ],
-          "triggers": [],
-          "views": []
-        },
-        "comment": null,
-        "config": [
-          "search_path=public, extensions, pg_temp"
-        ],
-        "definition": null,
-        "definition_sha": "92402f80849c5585",
-        "execute_api_roles": "service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "plpgsql",
-        "leakproof": false,
-        "name": "purge_old_rows",
-        "owner": "postgres",
-        "returns": "bigint",
-        "schema": "public",
-        "security_definer": false,
         "strict": false,
         "volatility": "volatile"
       },
@@ -79330,6 +79288,34 @@
         "name": "tg_touch_updated_at",
         "owner": "postgres",
         "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "x text",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": null,
+        "definition": null,
+        "definition_sha": "f34630b60ca009c9",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "tmp_probe_045",
+        "owner": "postgres",
+        "returns": "text",
         "schema": "public",
         "security_definer": false,
         "strict": false,
@@ -82110,12 +82096,6 @@
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "frontend_error_alert_state"
-        },
-        {
-          "grantee": "anon",
-          "privileges": "INSERT",
-          "schema": "public",
-          "table": "frontend_error_logs"
         },
         {
           "grantee": "authenticated",
@@ -87148,6 +87128,24 @@
         "method": "btree",
         "name": "idx_contas_pagar_fornecedor_id",
         "predicate": null,
+        "schema": "public",
+        "table": "contas_pagar"
+      },
+      {
+        "columns": [
+          "empresa_id",
+          "fornecedor_nome",
+          "valor",
+          "data_vencimento",
+          "numero_documento"
+        ],
+        "definition": "CREATE UNIQUE INDEX idx_contas_pagar_name_prevent_duplicates ON public.contas_pagar USING btree (empresa_id, fornecedor_nome, valor, data_vencimento, numero_documento) NULLS NOT DISTINCT WHERE (((status)::text <> 'cancelado'::text) AND (fornecedor_id IS NULL) AND (numero_documento IS NOT NULL))",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_contas_pagar_name_prevent_duplicates",
+        "predicate": "(((status)::text <> 'cancelado'::text) AND (fornecedor_id IS NULL) AND (numero_documento IS NOT NULL))",
         "schema": "public",
         "table": "contas_pagar"
       },
@@ -94242,6 +94240,20 @@
       },
       {
         "columns": [
+          "status"
+        ],
+        "definition": "CREATE INDEX idx_transacoes_bancarias_status ON public.transacoes_bancarias USING btree (status) WHERE (status <> 'conciliado'::text)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_transacoes_bancarias_status",
+        "predicate": "(status <> 'conciliado'::text)",
+        "schema": "public",
+        "table": "transacoes_bancarias"
+      },
+      {
+        "columns": [
           "compensacao_aceita_em"
         ],
         "definition": "CREATE INDEX idx_transacoes_compensacao_aceita_em ON public.transacoes_bancarias USING btree (compensacao_aceita_em)",
@@ -95238,6 +95250,12 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.acessos_suspeitos.acessos_suspeitos_tenant_select",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.alert_configurations.alert_configurations_tenant_delete",
         "severity": "BAIXA"
       },
@@ -95418,6 +95436,18 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.clientes.clientes_tenant_delete",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.clientes.clientes_tenant_update",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.cnpja_rate_limit.Usuário vê próprio uso CNPJá",
         "severity": "BAIXA"
       },
@@ -95514,6 +95544,24 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.fechamentos_tributarios.fechamentos_insert",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.fechamentos_tributarios.fechamentos_tributarios_all_admin",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.fechamentos_tributarios.fechamentos_update",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.health_scores_operacionais.Sistema insere health scores via service role",
         "severity": "BAIXA"
       },
@@ -95599,6 +95647,24 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.notas_fiscais_ocr.Admins deletam NFs OCR",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.notas_fiscais_ocr.Usuários atualizam suas próprias NFs OCR",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.notas_fiscais_ocr.notas_fiscais_ocr_all_admin",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.notas_fiscais_ocr.notas_fiscais_ocr_insert",
         "severity": "BAIXA"
       },
       {
@@ -102346,6 +102412,23 @@
         "statements": 4,
         "statements_sha": "bb21f83e6d335f93",
         "version": "20261201152000"
+      },
+      {
+        "name": "fechar_insert_audit_logs",
+        "statements": [],
+        "version": "20261201153000"
+      },
+      {
+        "name": "rls_ocr_e_fechamentos_exige_papel",
+        "statements": 1,
+        "statements_sha": "e8b7d9693f160362",
+        "version": "20261203190000"
+      },
+      {
+        "name": "rls_clientes_escrita_exige_papel",
+        "statements": 5,
+        "statements_sha": "e0ad95d45b8d58fe",
+        "version": "20261203233000"
       }
     ],
     "policies": [
@@ -102358,7 +102441,7 @@
         ],
         "schema": "public",
         "table": "acessos_suspeitos",
-        "using": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AND ((empresa_id IS NULL) OR empresa_acessivel(empresa_id)))",
+        "using": "(has_role(auth.uid(), 'admin'::app_role) AND empresa_acessivel(empresa_id))",
         "with_check": null
       },
       {
@@ -102742,7 +102825,7 @@
         ],
         "schema": "public",
         "table": "analises_credito",
-        "using": "(has_any_role(auth.uid(), ARRAY['admin'::app_role, 'financeiro'::app_role]) AND ((empresa_id IS NULL) OR empresa_acessivel(empresa_id)))",
+        "using": "(has_any_role(auth.uid(), ARRAY['admin'::app_role, 'financeiro'::app_role]) AND empresa_acessivel(empresa_id))",
         "with_check": null
       },
       {
@@ -103356,18 +103439,6 @@
         "table": "audit_logs",
         "using": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)",
         "with_check": null
-      },
-      {
-        "cmd": "INSERT",
-        "name": "audit_logs_insert_self_attributed",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "audit_logs",
-        "using": null,
-        "with_check": "((user_id = ( SELECT ( SELECT auth.uid() AS uid) AS uid)) AND ((user_email IS NULL) OR (user_email = ( SELECT (auth.jwt() ->> 'email'::text)))))"
       },
       {
         "cmd": "SELECT",
@@ -104102,18 +104173,6 @@
         "with_check": null
       },
       {
-        "cmd": "UPDATE",
-        "name": "clientes_grupo_update",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "clientes",
-        "using": "empresa_membro_ativo(empresa_id)",
-        "with_check": "empresa_membro_ativo(empresa_id)"
-      },
-      {
         "cmd": "INSERT",
         "name": "clientes_owner_insert",
         "permissive": "PERMISSIVE",
@@ -104134,7 +104193,7 @@
         ],
         "schema": "public",
         "table": "clientes",
-        "using": "empresa_acessivel(empresa_id)",
+        "using": "(has_any_role(auth.uid(), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AND empresa_membro_ativo(empresa_id))",
         "with_check": null
       },
       {
@@ -104170,8 +104229,8 @@
         ],
         "schema": "public",
         "table": "clientes",
-        "using": "empresa_acessivel(empresa_id)",
-        "with_check": "empresa_acessivel(empresa_id)"
+        "using": "(has_any_role(auth.uid(), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AND empresa_membro_ativo(empresa_id))",
+        "with_check": "(has_any_role(auth.uid(), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AND empresa_membro_ativo(empresa_id))"
       },
       {
         "cmd": "SELECT",
@@ -105227,7 +105286,7 @@
         "schema": "public",
         "table": "fechamentos_tributarios",
         "using": null,
-        "with_check": "empresa_acessivel(empresa_id)"
+        "with_check": "(has_any_role(auth.uid(), ARRAY['admin'::app_role, 'financeiro'::app_role]) AND empresa_acessivel(empresa_id))"
       },
       {
         "cmd": "SELECT",
@@ -105250,20 +105309,8 @@
         ],
         "schema": "public",
         "table": "fechamentos_tributarios",
-        "using": "(EXISTS ( SELECT 1\n   FROM profiles\n  WHERE ((profiles.id = ( SELECT auth.uid() AS uid)) AND (profiles.role = ANY (ARRAY['admin'::text, 'super_admin'::text])))))",
-        "with_check": "(EXISTS ( SELECT 1\n   FROM profiles\n  WHERE ((profiles.id = ( SELECT auth.uid() AS uid)) AND (profiles.role = ANY (ARRAY['admin'::text, 'super_admin'::text])))))"
-      },
-      {
-        "cmd": "SELECT",
-        "name": "fechamentos_tributarios_select_own",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "fechamentos_tributarios",
-        "using": "((empresa_id IN ( SELECT profiles.empresa_id\n   FROM profiles\n  WHERE (profiles.id = ( SELECT auth.uid() AS uid)))) OR (EXISTS ( SELECT 1\n   FROM profiles\n  WHERE ((profiles.id = ( SELECT auth.uid() AS uid)) AND (profiles.role = ANY (ARRAY['admin'::text, 'super_admin'::text]))))))",
-        "with_check": null
+        "using": "(has_role(auth.uid(), 'admin'::app_role) AND empresa_acessivel(empresa_id))",
+        "with_check": "(has_role(auth.uid(), 'admin'::app_role) AND empresa_acessivel(empresa_id))"
       },
       {
         "cmd": "UPDATE",
@@ -105274,8 +105321,8 @@
         ],
         "schema": "public",
         "table": "fechamentos_tributarios",
-        "using": "empresa_acessivel(empresa_id)",
-        "with_check": "empresa_acessivel(empresa_id)"
+        "using": "(has_any_role(auth.uid(), ARRAY['admin'::app_role, 'financeiro'::app_role]) AND empresa_acessivel(empresa_id))",
+        "with_check": "(has_any_role(auth.uid(), ARRAY['admin'::app_role, 'financeiro'::app_role]) AND empresa_acessivel(empresa_id))"
       },
       {
         "cmd": "ALL",
@@ -105408,18 +105455,6 @@
         "table": "frontend_error_logs",
         "using": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)",
         "with_check": null
-      },
-      {
-        "cmd": "INSERT",
-        "name": "frontend_error_anon_insert",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "anon"
-        ],
-        "schema": "public",
-        "table": "frontend_error_logs",
-        "using": null,
-        "with_check": "true"
       },
       {
         "cmd": "INSERT",
@@ -106451,20 +106486,8 @@
         ],
         "schema": "public",
         "table": "notas_fiscais_ocr",
-        "using": "empresa_acessivel(empresa_id)",
-        "with_check": "empresa_acessivel(empresa_id)"
-      },
-      {
-        "cmd": "ALL",
-        "name": "notas_fiscais_ocr_acesso",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "notas_fiscais_ocr",
-        "using": "empresa_acessivel(empresa_id)",
-        "with_check": "empresa_acessivel(empresa_id)"
+        "using": "(has_any_role(auth.uid(), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AND empresa_acessivel(empresa_id))",
+        "with_check": "(has_any_role(auth.uid(), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AND empresa_acessivel(empresa_id))"
       },
       {
         "cmd": "ALL",
@@ -106475,19 +106498,31 @@
         ],
         "schema": "public",
         "table": "notas_fiscais_ocr",
-        "using": "(EXISTS ( SELECT 1\n   FROM profiles\n  WHERE ((profiles.id = ( SELECT auth.uid() AS uid)) AND (profiles.role = ANY (ARRAY['admin'::text, 'super_admin'::text])))))",
-        "with_check": "(EXISTS ( SELECT 1\n   FROM profiles\n  WHERE ((profiles.id = ( SELECT auth.uid() AS uid)) AND (profiles.role = ANY (ARRAY['admin'::text, 'super_admin'::text])))))"
+        "using": "(has_role(auth.uid(), 'admin'::app_role) AND empresa_acessivel(empresa_id))",
+        "with_check": "(has_role(auth.uid(), 'admin'::app_role) AND empresa_acessivel(empresa_id))"
       },
       {
-        "cmd": "SELECT",
-        "name": "notas_fiscais_ocr_select_own",
+        "cmd": "INSERT",
+        "name": "notas_fiscais_ocr_insert",
         "permissive": "PERMISSIVE",
         "roles": [
           "authenticated"
         ],
         "schema": "public",
         "table": "notas_fiscais_ocr",
-        "using": "((empresa_id IN ( SELECT profiles.empresa_id\n   FROM profiles\n  WHERE (profiles.id = ( SELECT auth.uid() AS uid)))) OR (EXISTS ( SELECT 1\n   FROM profiles\n  WHERE ((profiles.id = ( SELECT auth.uid() AS uid)) AND (profiles.role = ANY (ARRAY['admin'::text, 'super_admin'::text]))))))",
+        "using": null,
+        "with_check": "(has_any_role(auth.uid(), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AND empresa_acessivel(empresa_id))"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "notas_fiscais_ocr_select",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "notas_fiscais_ocr",
+        "using": "empresa_acessivel(empresa_id)",
         "with_check": null
       },
       {
@@ -109651,11 +109686,11 @@
         },
         {
           "all_tables": false,
-          "delete": true,
+          "delete": false,
           "insert": true,
           "publication": "supabase_realtime_messages_publication",
-          "truncate": true,
-          "update": true
+          "truncate": false,
+          "update": false
         }
       ],
       "tables": [
@@ -109712,37 +109747,7 @@
         {
           "publication": "supabase_realtime_messages_publication",
           "schema": "realtime",
-          "table": "messages_2026_11_29"
-        },
-        {
-          "publication": "supabase_realtime_messages_publication",
-          "schema": "realtime",
-          "table": "messages_2026_11_30"
-        },
-        {
-          "publication": "supabase_realtime_messages_publication",
-          "schema": "realtime",
-          "table": "messages_2026_12_01"
-        },
-        {
-          "publication": "supabase_realtime_messages_publication",
-          "schema": "realtime",
-          "table": "messages_2026_12_02"
-        },
-        {
-          "publication": "supabase_realtime_messages_publication",
-          "schema": "realtime",
-          "table": "messages_2026_12_03"
-        },
-        {
-          "publication": "supabase_realtime_messages_publication",
-          "schema": "realtime",
-          "table": "messages_2026_12_04"
-        },
-        {
-          "publication": "supabase_realtime_messages_publication",
-          "schema": "realtime",
-          "table": "messages_2026_12_05"
+          "table": "messages"
         }
       ]
     },

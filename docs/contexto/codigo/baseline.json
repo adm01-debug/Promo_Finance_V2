@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "155f673381b5265853127bdae09e9ca5ccc49c2f",
+  "commit": "1a48b2d38c1925860618c2fed2d3e28cd21b1e32",
   "branch": "main",
-  "data_commit": "2026-12-04T04:26:10-03:00",
+  "data_commit": "2026-12-04T10:11:42-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "1a48b2d",
+    "data": "2026-12-04",
+    "assunto": "fix(ci): baseline do Gate #26 volta a bater com produção (#744)"
+   },
    {
     "sha": "155f673",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "a0ab245",
     "data": "2026-12-02",
     "assunto": "fix: Voltar devolve a conciliação à transação em que o usuário estava (N-020) (#694)"
-   },
-   {
-    "sha": "d966552",
-    "data": "2026-12-02",
-    "assunto": "fix: aba de Demonstrativos passa a viver na URL (N-024) (#693)"
    }
   ],
-  "arquivos_mudados_7d": 1250,
+  "arquivos_mudados_7d": 1251,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -188,18 +188,18 @@
     "mudancas": 57
    },
    {
-    "pasta": "src/pages/admin",
-    "mudancas": 49
+    "pasta": "scripts/integrity/baseline",
+    "mudancas": 51
    },
    {
-    "pasta": "scripts/integrity/baseline",
-    "mudancas": 48
+    "pasta": "src/pages/admin",
+    "mudancas": 49
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
-    "mudancas": 22
+    "mudancas": 23
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "scripts/integrity/baseline/expected-policies.json",
-    "mudancas": 17
+    "mudancas": 18
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -234,10 +234,6 @@
     "mudancas": 9
    },
    {
-    "arquivo": "supabase/functions/n8n-callback/index.ts",
-    "mudancas": 9
-   },
-   {
     "arquivo": "src/App.tsx",
     "mudancas": 8
    },
@@ -247,6 +243,10 @@
    },
    {
     "arquivo": "supabase/functions/asaas-webhook/index.ts",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "supabase/functions/n8n-callback/index.ts",
     "mudancas": 8
    },
    {

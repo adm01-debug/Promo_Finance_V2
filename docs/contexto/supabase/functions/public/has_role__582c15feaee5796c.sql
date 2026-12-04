@@ -10,6 +10,8 @@ AS $function$
     THEN EXISTS (
       SELECT 1 FROM public.user_roles AS target_role
       WHERE target_role.user_id = _user_id AND target_role.role = _role
+          AND COALESCE(target_role.is_active, true) = true
+          AND (target_role.expires_at IS NULL OR target_role.expires_at > now())
     )
     WHEN (SELECT auth.uid()) IS NULL THEN false
     WHEN _user_id = (SELECT auth.uid())
@@ -21,6 +23,8 @@ AS $function$
     THEN EXISTS (
       SELECT 1 FROM public.user_roles AS target_role
       WHERE target_role.user_id = _user_id AND target_role.role = _role
+          AND COALESCE(target_role.is_active, true) = true
+          AND (target_role.expires_at IS NULL OR target_role.expires_at > now())
     )
     ELSE false
   END

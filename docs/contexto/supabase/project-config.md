@@ -81,6 +81,7 @@
     "db_pool_max_idletime": 30,
     "db_pool_max_lifetime": 1800,
     "db_schema": "public,graphql_public",
+    "jwt_secret": "[REDACTED]",
     "max_rows": 1000
   },
   "project": {

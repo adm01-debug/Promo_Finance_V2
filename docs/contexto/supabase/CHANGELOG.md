@@ -2,6 +2,22 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-04 14:08 UTC
+
+- **config: postgrest_config** alterado (1): `postgrest_config`
+- **functions** adicionado (1): `public.tmp_probe_045(x text)`
+- **functions** removido (1): `public.purge_old_rows(p_table text, p_column text, p_days integer)`
+- **functions** alterado (9): `public.check_login_lockout(p_email text)`, `public.check_login_lockout_v2(p_email text, p_ip_address inet)`, `public.empresa_acessivel(_empresa_id uuid)`, `public.empresa_membro_ativo(_empresa_id uuid)`, `public.get_retencao_politicas_status()`, `public.has_any_role(_user_id uuid, _roles app_role[])`, `public.has_role(_user_id uuid, _role app_role)`, `public.log_audit(p_table_name text, p_record_id uuid, p_action text, p_details text, p_old_data jsonb, p_new_data jsonb)`, `public.log_sso_onboarding_event(_email text, _event_type text, _provider_id text, _context jsonb, _success boolean, _error_code text, _error_message text)`
+- **grants** removido (1): `public.frontend_error_logs:anon`
+- **indexes** adicionado (2): `public.idx_contas_pagar_name_prevent_duplicates`, `public.idx_transacoes_bancarias_status`
+- **lints** adicionado (9): `policy_auth_fn_not_wrapped:public.acessos_suspeitos.acessos_suspeitos_tenant_select`, `policy_auth_fn_not_wrapped:public.clientes.clientes_tenant_delete`, `policy_auth_fn_not_wrapped:public.clientes.clientes_tenant_update`, `policy_auth_fn_not_wrapped:public.fechamentos_tributarios.fechamentos_insert`, `policy_auth_fn_not_wrapped:public.fechamentos_tributarios.fechamentos_tributarios_all_admin`, `policy_auth_fn_not_wrapped:public.fechamentos_tributarios.fechamentos_update`, `policy_auth_fn_not_wrapped:public.notas_fiscais_ocr.Usuários atualizam suas próprias NFs OCR`, `policy_auth_fn_not_wrapped:public.notas_fiscais_ocr.notas_fiscais_ocr_all_admin`, `policy_auth_fn_not_wrapped:public.notas_fiscais_ocr.notas_fiscais_ocr_insert`
+- **migrations** adicionado (3): `20261201153000_fechar_insert_audit_logs`, `20261203190000_rls_ocr_e_fechamentos_exige_papel`, `20261203233000_rls_clientes_escrita_exige_papel`
+- **policies (RLS)** adicionado (2): `public.notas_fiscais_ocr.notas_fiscais_ocr_insert`, `public.notas_fiscais_ocr.notas_fiscais_ocr_select`
+- **policies (RLS)** removido (6): `public.audit_logs.audit_logs_insert_self_attributed`, `public.clientes.clientes_grupo_update`, `public.fechamentos_tributarios.fechamentos_tributarios_select_own`, `public.frontend_error_logs.frontend_error_anon_insert`, `public.notas_fiscais_ocr.notas_fiscais_ocr_acesso`, `public.notas_fiscais_ocr.notas_fiscais_ocr_select_own`
+- **policies (RLS)** alterado (9): `public.acessos_suspeitos.acessos_suspeitos_tenant_select`, `public.analises_credito.analises_credito_leitura_financeiro`, `public.clientes.clientes_tenant_delete`, `public.clientes.clientes_tenant_update`, `public.fechamentos_tributarios.fechamentos_insert`, `public.fechamentos_tributarios.fechamentos_tributarios_all_admin`, `public.fechamentos_tributarios.fechamentos_update`, `public.notas_fiscais_ocr.Usuários atualizam suas próprias NFs OCR`, `public.notas_fiscais_ocr.notas_fiscais_ocr_all_admin`
+- **realtime** adicionado (1): `supabase_realtime_messages_publication:realtime.messages`
+- **realtime** removido (7): `supabase_realtime_messages_publication:realtime.messages_2026_11_29`, `supabase_realtime_messages_publication:realtime.messages_2026_11_30`, `supabase_realtime_messages_publication:realtime.messages_2026_12_01`, `supabase_realtime_messages_publication:realtime.messages_2026_12_02`, `supabase_realtime_messages_publication:realtime.messages_2026_12_03`, `supabase_realtime_messages_publication:realtime.messages_2026_12_04`, `supabase_realtime_messages_publication:realtime.messages_2026_12_05`
+
 ## 2026-12-02 13:10 UTC
 
 - **functions** alterado (1): `public.empresa_acessivel(_empresa_id uuid)`

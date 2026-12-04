@@ -203,6 +203,7 @@ Uso e tamanho em `stats.md`.
 | public.contas_pagar | idx_contas_pagar_empresa_id | btree | empresa_id | não | sim |  |
 | public.contas_pagar | idx_contas_pagar_empresa_status_venc | btree | empresa_id, status, data_vencimento | não | sim |  |
 | public.contas_pagar | idx_contas_pagar_fornecedor_id | btree | fornecedor_id | não | sim |  |
+| public.contas_pagar | idx_contas_pagar_name_prevent_duplicates | btree | empresa_id, fornecedor_nome, valor, data_vencimento, numero_documento | sim | sim | `(((status)::text <> 'cancelado'::text) AND (fornecedor_id IS NULL) AND (numero_documento IS NOT NULL))` |
 | public.contas_pagar | idx_contas_pagar_pendentes_venc | btree | empresa_id, data_vencimento | não | sim | `((status)::text = 'pendente'::text)` |
 | public.contas_pagar | idx_contas_pagar_prevent_duplicates | btree | empresa_id, fornecedor_id, valor, data_vencimento, numero_documento | sim | sim | `(((status)::text <> 'cancelado'::text) AND (fornecedor_id IS NOT NULL) AND (numero_documento IS NOT NULL))` |
 | public.contas_pagar | idx_contas_pagar_status | btree | status | não | sim |  |
@@ -702,6 +703,7 @@ Uso e tamanho em `stats.md`.
 | public.transacoes_bancarias | idx_transacoes_bancarias_created_at | btree | created_at | não | sim |  |
 | public.transacoes_bancarias | idx_transacoes_bancarias_empresa_data | btree | conta_bancaria_id, data | não | sim |  |
 | public.transacoes_bancarias | idx_transacoes_bancarias_regra_id_fk | btree | regra_id | não | sim |  |
+| public.transacoes_bancarias | idx_transacoes_bancarias_status | btree | status | não | sim | `(status <> 'conciliado'::text)` |
 | public.transacoes_bancarias | idx_transacoes_compensacao_aceita_em | btree | compensacao_aceita_em | não | sim |  |
 | public.transacoes_bancarias | idx_transacoes_compensacao_aceita_por | btree | compensacao_aceita_por | não | sim |  |
 | public.transacoes_bancarias | idx_transacoes_compensacao_classificacao | btree | compensacao_classificacao | não | sim |  |
