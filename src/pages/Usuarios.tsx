@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
+import { normalizeRole } from '@/hooks/AuthProvider';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import {
   Table,
@@ -97,7 +98,9 @@ export default function Usuarios() {
 
       if (rolesError) throw rolesError;
 
-      const rolesMap = new Map(roles?.map((r) => [r.user_id, r.role as AppRole]));
+      // O enum app_role tem 8 rótulos; normalizeRole colapsa os legados nos 4
+      // canônicos em vez de um cast que promete o tipo e não converte nada.
+      const rolesMap = new Map(roles?.map((r) => [r.user_id, normalizeRole(r.role)]));
 
       return profiles?.map((profile) => ({
         ...profile,
@@ -294,19 +297,19 @@ export default function Usuarios() {
                           </TableCell>
                           <TableCell className="text-muted-foreground">{userItem.email}</TableCell>
                           <TableCell>
-                            {userItem.role ? (
-                              <Badge
-                                variant="outline"
-                                className={`${roleConfig[userItem.role].color} gap-1`}
-                              >
-                                {roleConfig[userItem.role].icon}
-                                {roleConfig[userItem.role].label}
-                              </Badge>
-                            ) : (
-                              <Badge variant="outline" className="text-muted-foreground">
-                                Sem perfil
-                              </Badge>
-                            )}
+                            {(() => {
+                              const cfg = userItem.role ? roleConfig[userItem.role] : undefined;
+                              return cfg ? (
+                                <Badge variant="outline" className={`${cfg.color} gap-1`}>
+                                  {cfg.icon}
+                                  {cfg.label}
+                                </Badge>
+                              ) : (
+                                <Badge variant="outline" className="text-muted-foreground">
+                                  Sem perfil
+                                </Badge>
+                              );
+                            })()}
                           </TableCell>
                           <TableCell className="text-muted-foreground">
                             {format(new Date(userItem.created_at), "dd 'de' MMM, yyyy", {
