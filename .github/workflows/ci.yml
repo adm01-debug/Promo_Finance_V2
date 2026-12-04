@@ -374,6 +374,27 @@ jobs:
           fi
           echo "✅ Gate #35 aprovado."
 
+      - name: Gate #36 — Drift de índice no caminho financeiro
+        # Compara o que as migrations declaram com o que existe em produção
+        # por DEFINIÇÃO (colunas e predicado), não por nome: índice coberto
+        # com outro nome não é ausência. Listas canônicas em
+        # scripts/security/index-drift.mjs; espelho SQL em
+        # scripts/integrity/18_drift_indices.sql.
+        if: ${{ steps.db_url_preflight.outputs.available == 'true' }}
+        env:
+          DATABASE_URL: ${{ secrets.PROD_DB_URL }}
+        run: |
+          set -euo pipefail
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 \
+            -f scripts/integrity/18_drift_indices.sql 2>&1 | tee drift_indices.tsv
+          if grep -qP '\tfail\t' drift_indices.tsv; then
+            echo "::error::Gate #36 reprovado — índice declarado e ausente, ou definição divergente."
+            grep -P '\tfail\t' drift_indices.tsv
+            exit 1
+          fi
+          echo "✅ Gate #36 aprovado."
+
+
       - name: Diagnóstico dos Gates #28/#29 (não bloqueia até as etapas 045-048)
         # Lição 038: os dois gates existiam versionados em scripts/integrity e
         # nenhum workflow os invocava. Ligar como bloqueio agora reprovaria a
@@ -463,7 +484,7 @@ jobs:
             echo "### Gates dependentes de PROD_DB_URL"
             echo
             echo "- Status: inconclusivo"
-            echo "- Não executados nesta run: Observability privileges guard, Integridade dos catálogos tributários (pgTAP), Gate #35 — Governança de retenção, Gate #28 — Superfície de EXECUTE das SECURITY DEFINER, Gate #29 — Cobertura de RLS, Gate #26 — Drift de schema/policies."
+            echo "- Não executados nesta run: Observability privileges guard, Integridade dos catálogos tributários (pgTAP), Gate #35 — Governança de retenção, Gate #36 — Drift de índice no caminho financeiro, Gate #28 — Superfície de EXECUTE das SECURITY DEFINER, Gate #29 — Cobertura de RLS, Gate #26 — Drift de schema/policies."
             echo "- Motivo: secret \`PROD_DB_URL\` ausente. Nenhum desses gates deve ser interpretado como aprovado."
             echo
           } >> "$GITHUB_STEP_SUMMARY"
