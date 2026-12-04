@@ -23,12 +23,14 @@ import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { OpenFinancePanel } from '@/components/integracoes/OpenFinancePanel';
 import { WhatsAppConfigPanel } from '@/components/integracoes/WhatsAppConfigPanel';
+import { BitrixWebhookPanel } from '@/components/integracoes/BitrixWebhookPanel';
 import { DocumentacaoAPI } from '@/components/api/DocumentacaoAPI';
 import { WebhookSimulator } from '@/components/admin/WebhookSimulator';
 import { Separator } from '@/components/ui/separator';
 
 const INTEGRACOES_TABS = [
   'open-finance',
+  'bitrix24',
   'whatsapp',
   'api-docs',
   'credentials',
@@ -173,6 +175,9 @@ export default function Integracoes() {
             <TabsTrigger value="open-finance" className="gap-2 rounded-lg">
               <Globe className="h-4 w-4" /> Open Finance
             </TabsTrigger>
+            <TabsTrigger value="bitrix24" className="gap-2 rounded-lg">
+              <RefreshCw className="h-4 w-4" /> Bitrix24
+            </TabsTrigger>
             <TabsTrigger value="whatsapp" className="gap-2 rounded-lg">
               <Phone className="h-4 w-4" /> WhatsApp Config
             </TabsTrigger>
@@ -189,6 +194,10 @@ export default function Integracoes() {
 
           <TabsContent value="open-finance" className="space-y-6">
             <OpenFinancePanel />
+          </TabsContent>
+
+          <TabsContent value="bitrix24" className="space-y-6">
+            <BitrixWebhookPanel />
           </TabsContent>
 
           <TabsContent value="whatsapp" className="space-y-6">
