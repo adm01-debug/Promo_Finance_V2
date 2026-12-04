@@ -2,6 +2,7 @@ import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tansta
 import { useMemo } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
+import { logger } from '@/lib/logger';
 import { useLogAudit } from './useAuditLog';
 
 const SEVERIDADE_ORDEM: Record<string, number> = {
@@ -219,7 +220,9 @@ export function useRevisarAnomalia() {
           recordId: input.id,
           details: obs,
         })
-        .catch(() => undefined);
+        .catch((e) =>
+          logger.error('[auditoria] falha ao registrar revisão da anomalia', input.id, e)
+        );
 
       return data;
     },
@@ -270,7 +273,7 @@ export function useReabrirAnomalia() {
           recordId: input.id,
           details: `REOPEN: ${motivo}`,
         })
-        .catch(() => undefined);
+        .catch((e) => logger.error('[auditoria] falha ao registrar reabertura', input.id, e));
 
       return data;
     },
@@ -322,14 +325,21 @@ export function useReabrirAnomaliasLote() {
       if (error) throw error;
       const reabertas = (data ?? []) as { id: string }[];
 
-      await audit
-        .mutateAsync({
-          action: 'UPDATE',
-          tableName: 'anomalias_detectadas',
-          recordId: reabertas.map((r) => r.id).join(','),
-          details: `REOPEN_BATCH (${reabertas.length}/${ids.length}): ${motivo}`,
-        })
-        .catch(() => undefined);
+      // log_audit exige p_record_id uuid: uma linha por anomalia reaberta
+      await Promise.allSettled(
+        reabertas.map((r) =>
+          audit
+            .mutateAsync({
+              action: 'UPDATE',
+              tableName: 'anomalias_detectadas',
+              recordId: r.id,
+              details: `REOPEN_BATCH (${reabertas.length}/${ids.length}): ${motivo}`,
+            })
+            .catch((e) =>
+              logger.error('[auditoria] falha ao registrar reabertura em lote', r.id, e)
+            )
+        )
+      );
 
       return {
         total: ids.length,

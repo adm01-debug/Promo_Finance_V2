@@ -196,7 +196,7 @@ async function carregarTemplate(
   return (data as TemplateCobranca | null) ?? null;
 }
 
-async function enviarCobranca(
+export async function enviarCobranca(
   supabase: SupabaseClient<any, any, any>,
   canal: CanalRegua,
   conta: {
@@ -254,11 +254,20 @@ async function enviarCobranca(
     // `whatsapp-ia-proativo` valida com schema estrito: exigia `action` e lia
     // `data.telefone`/`data.mensagem`. O envio direto (`phone`/`message`) era
     // recusado com 400 (achado do review da PR #571).
-    const { error } = await supabase.functions.invoke('whatsapp-ia-proativo', {
+    const { data, error } = await supabase.functions.invoke('whatsapp-ia-proativo', {
       headers: correlationHeaders(requestId),
       body: { action: 'enviar-mensagem', data: { telefone: cliente.telefone, mensagem } },
     });
-    return error?.message ?? null;
+    if (error) return error.message;
+    // A action não manda mensagem: formata o número e devolve um link wa.me.
+    // Sem id do provedor não há envio — registrar 'sucesso' aqui mentia.
+    const confirmacao = (data ?? {}) as { whatsapp_link?: unknown; message_id?: unknown };
+    if (!confirmacao.message_id) {
+      return confirmacao.whatsapp_link
+        ? 'Canal whatsapp sem provedor de envio: apenas link gerado'
+        : `Canal ${canal} sem provedor ou contato configurado`;
+    }
+    return null;
   }
 
   return `Canal ${canal} sem provedor ou contato configurado`;

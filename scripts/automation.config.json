@@ -1144,6 +1144,14 @@
       "reason": "Suites de teste endurecidas na PR de hardening; acionadas manualmente ou pelo runner (test-all.sh). Dispatcher nao executa."
     },
     {
+      "id": "legacy-dialetos-inline",
+      "kind": "legacy",
+      "files": ["scripts/security/listar-dialetos-inline.mjs"],
+      "manual": ["node", "scripts/security/listar-dialetos-inline.mjs"],
+      "triggers": ["manual"],
+      "reason": "Gerador da allowlist de policies com pertencimento inline; exige SUPABASE_ACCESS_TOKEN e roda sob demanda para regenerar a lista. Dispatcher nao executa."
+    },
+    {
       "id": "legacy-4be8e6c6191e84af",
       "kind": "legacy",
       "files": ["scripts/security/test_gates_sql.py"],

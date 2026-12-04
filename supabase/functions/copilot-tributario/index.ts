@@ -8,6 +8,7 @@ import { corsHeadersPara } from '../_shared/cors.ts';
 import { getRequestId } from '../_shared/correlation.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
+import { exigirVinculoEmpresa } from '../_shared/auth-guard.ts';
 const CopilotTributarioBodySchema = z.object({
   messages: z
     .array(
@@ -74,7 +75,8 @@ Deno.serve(
       const { data: roleData } = await admin
         .from('user_roles')
         .select('role')
-        .eq('user_id', user.id);
+        .eq('user_id', user.id)
+        .eq('is_active', true);
       const roles = (roleData ?? []).map((r) => r.role);
       const allowed = roles.some((r) => ['admin', 'financeiro', 'visualizador'].includes(r));
       if (!allowed) {
@@ -87,12 +89,21 @@ Deno.serve(
       const validation = await validateContract(CopilotTributarioBodySchema, rawBody, req);
       if (!validation.success) return validation.response;
       const messages = validation.data.messages;
-      const empresaId = validation.data.empresa_id;
+
+      // O empresa_id do corpo é só uma declaração: quem prova o vínculo é a guarda.
+      // Usamos sempre o valor validado por ela, nunca o cru.
+      let empresaId = validation.data.empresa_id;
+      if (empresaId) {
+        const guard = await exigirVinculoEmpresa(user.id, empresaId, req);
+        if (!guard.ok) return guard.resposta;
+        empresaId = guard.dados.empresaId;
+      }
 
       // Contexto rico opcional
       let contextoSistema = '';
       if (empresaId) {
-        const { data: empresa } = await admin
+        // Leitura com a sessão do chamador: a RLS decide o que ele pode ver.
+        const { data: empresa } = await userClient
           .from('empresas')
           .select('razao_social, regime_tributario, cnpj')
           .eq('id', empresaId)
