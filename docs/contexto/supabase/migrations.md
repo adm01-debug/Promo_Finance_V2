@@ -1121,3 +1121,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261201153000 | [fechar_insert_audit_logs](migrations/20261201153000_fechar_insert_audit_logs.sql) | 0 |
 | 20261203190000 | [rls_ocr_e_fechamentos_exige_papel](migrations/20261203190000_rls_ocr_e_fechamentos_exige_papel.sql) | 1 |
 | 20261203233000 | [rls_clientes_escrita_exige_papel](migrations/20261203233000_rls_clientes_escrita_exige_papel.sql) | 5 |
+| 20261205180000 | [rpc_criar_acordo_parcelamento](migrations/20261205180000_rpc_criar_acordo_parcelamento.sql) | 0 |

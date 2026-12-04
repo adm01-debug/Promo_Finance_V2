@@ -2,6 +2,12 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-04 22:00 UTC
+
+- **functions** adicionado (1): `public.criar_acordo_parcelamento(p_empresa_id uuid, p_acordo jsonb, p_parcelas jsonb, p_contas_receber_ids uuid[])`
+- **functions** alterado (2): `public.empresa_acessivel(_empresa_id uuid)`, `public.gerar_numero_acordo()`
+- **migrations** adicionado (1): `20261205180000_rpc_criar_acordo_parcelamento`
+
 ## 2026-12-04 14:08 UTC
 
 - **config: postgrest_config** alterado (1): `postgrest_config`

@@ -71325,6 +71325,36 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_empresa_id uuid, p_acordo jsonb, p_parcelas jsonb, p_contas_receber_ids uuid[]",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Cria o acordo, suas parcelas e marca as contas como em_acordo na mesma transação (Etapa 152). Antes eram quatro requests PostgREST independentes e um acordo podia nascer sem parcelas.",
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "5b48c39b683ff6ed",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "criar_acordo_parcelamento",
+        "owner": "postgres",
+        "returns": "acordos_parcelamento",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "_empresa_id uuid",
         "callers": {
           "code": [],
@@ -71843,6 +71873,7 @@
             "public.cancelar_nfe_estornar_xml_destacado",
             "public.certificado_get_password",
             "public.contabilizar_movimentacao_registro",
+            "public.criar_acordo_parcelamento",
             "public.desfazer_conciliacao",
             "public.detectar_duplicidades_financeiras",
             "public.empresa_membro_ativo",
@@ -73646,7 +73677,9 @@
           ],
           "code_total_files": 4,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.criar_acordo_parcelamento"
+          ],
           "triggers": [],
           "views": []
         },
@@ -102429,6 +102462,11 @@
         "statements": 5,
         "statements_sha": "e0ad95d45b8d58fe",
         "version": "20261203233000"
+      },
+      {
+        "name": "rpc_criar_acordo_parcelamento",
+        "statements": null,
+        "version": "20261205180000"
       }
     ],
     "policies": [
