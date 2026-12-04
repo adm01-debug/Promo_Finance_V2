@@ -1,0 +1,312 @@
+{
+  "_medido_em": "2026-12-05",
+  "_fonte": "pg_indexes (schema public) — snapshot versionado; remedir com scripts/integrity/18_drift_indices.sql",
+  "tabelas": [
+    "contas_pagar",
+    "contas_receber",
+    "movimentacoes",
+    "transacoes_bancarias"
+  ],
+  "indices": [
+    {
+      "tabela": "contas_pagar",
+      "indice": "contas_pagar_pkey",
+      "definicao": "CREATE UNIQUE INDEX contas_pagar_pkey ON public.contas_pagar USING btree (id)"
+    },
+    {
+      "tabela": "contas_pagar",
+      "indice": "idx_contas_pagar_aprovado_por_fk",
+      "definicao": "CREATE INDEX idx_contas_pagar_aprovado_por_fk ON public.contas_pagar USING btree (aprovado_por)"
+    },
+    {
+      "tabela": "contas_pagar",
+      "indice": "idx_contas_pagar_categoria",
+      "definicao": "CREATE INDEX idx_contas_pagar_categoria ON public.contas_pagar USING btree (categoria)"
+    },
+    {
+      "tabela": "contas_pagar",
+      "indice": "idx_contas_pagar_categoria_id_fk",
+      "definicao": "CREATE INDEX idx_contas_pagar_categoria_id_fk ON public.contas_pagar USING btree (categoria_id)"
+    },
+    {
+      "tabela": "contas_pagar",
+      "indice": "idx_contas_pagar_centro_custo_id",
+      "definicao": "CREATE INDEX idx_contas_pagar_centro_custo_id ON public.contas_pagar USING btree (centro_custo_id)"
+    },
+    {
+      "tabela": "contas_pagar",
+      "indice": "idx_contas_pagar_conta_bancaria_id",
+      "definicao": "CREATE INDEX idx_contas_pagar_conta_bancaria_id ON public.contas_pagar USING btree (conta_bancaria_id)"
+    },
+    {
+      "tabela": "contas_pagar",
+      "indice": "idx_contas_pagar_data_pagamento",
+      "definicao": "CREATE INDEX idx_contas_pagar_data_pagamento ON public.contas_pagar USING btree (data_pagamento) WHERE (data_pagamento IS NOT NULL)"
+    },
+    {
+      "tabela": "contas_pagar",
+      "indice": "idx_contas_pagar_empresa_id",
+      "definicao": "CREATE INDEX idx_contas_pagar_empresa_id ON public.contas_pagar USING btree (empresa_id)"
+    },
+    {
+      "tabela": "contas_pagar",
+      "indice": "idx_contas_pagar_empresa_status_venc",
+      "definicao": "CREATE INDEX idx_contas_pagar_empresa_status_venc ON public.contas_pagar USING btree (empresa_id, status, data_vencimento)"
+    },
+    {
+      "tabela": "contas_pagar",
+      "indice": "idx_contas_pagar_fornecedor_id",
+      "definicao": "CREATE INDEX idx_contas_pagar_fornecedor_id ON public.contas_pagar USING btree (fornecedor_id)"
+    },
+    {
+      "tabela": "contas_pagar",
+      "indice": "idx_contas_pagar_pendentes_venc",
+      "definicao": "CREATE INDEX idx_contas_pagar_pendentes_venc ON public.contas_pagar USING btree (empresa_id, data_vencimento) WHERE ((status)::text = 'pendente'::text)"
+    },
+    {
+      "tabela": "contas_pagar",
+      "indice": "idx_contas_pagar_prevent_duplicates",
+      "definicao": "CREATE UNIQUE INDEX idx_contas_pagar_prevent_duplicates ON public.contas_pagar USING btree (empresa_id, fornecedor_id, valor, data_vencimento, numero_documento) NULLS NOT DISTINCT WHERE (((status)::text <> 'cancelado'::text) AND (fornecedor_id IS NOT NULL) AND (numero_documento IS NOT NULL))"
+    },
+    {
+      "tabela": "contas_pagar",
+      "indice": "idx_contas_pagar_status",
+      "definicao": "CREATE INDEX idx_contas_pagar_status ON public.contas_pagar USING btree (status)"
+    },
+    {
+      "tabela": "contas_pagar",
+      "indice": "idx_contas_pagar_user_created",
+      "definicao": "CREATE INDEX idx_contas_pagar_user_created ON public.contas_pagar USING btree (user_id, created_at DESC)"
+    },
+    {
+      "tabela": "contas_pagar",
+      "indice": "idx_contas_pagar_user_id",
+      "definicao": "CREATE INDEX idx_contas_pagar_user_id ON public.contas_pagar USING btree (user_id)"
+    },
+    {
+      "tabela": "contas_pagar",
+      "indice": "idx_contas_pagar_vencimento",
+      "definicao": "CREATE INDEX idx_contas_pagar_vencimento ON public.contas_pagar USING btree (data_vencimento)"
+    },
+    {
+      "tabela": "contas_pagar",
+      "indice": "idx_cp_descricao_gin",
+      "definicao": "CREATE INDEX idx_cp_descricao_gin ON public.contas_pagar USING gin (to_tsvector('portuguese'::regconfig, (descricao)::text))"
+    },
+    {
+      "tabela": "contas_pagar",
+      "indice": "idx_cp_fornecedor_status",
+      "definicao": "CREATE INDEX idx_cp_fornecedor_status ON public.contas_pagar USING btree (fornecedor_id, status)"
+    },
+    {
+      "tabela": "contas_pagar",
+      "indice": "idx_cp_pendentes",
+      "definicao": "CREATE INDEX idx_cp_pendentes ON public.contas_pagar USING btree (data_vencimento) WHERE ((status)::text = ANY (ARRAY[('pendente'::character varying)::text, ('vencida'::character varying)::text]))"
+    },
+    {
+      "tabela": "contas_pagar",
+      "indice": "idx_cp_status_vencimento",
+      "definicao": "CREATE INDEX idx_cp_status_vencimento ON public.contas_pagar USING btree (status, data_vencimento)"
+    },
+    {
+      "tabela": "contas_receber",
+      "indice": "contas_receber_pkey",
+      "definicao": "CREATE UNIQUE INDEX contas_receber_pkey ON public.contas_receber USING btree (id)"
+    },
+    {
+      "tabela": "contas_receber",
+      "indice": "idx_contas_receber_categoria_id",
+      "definicao": "CREATE INDEX idx_contas_receber_categoria_id ON public.contas_receber USING btree (categoria_id)"
+    },
+    {
+      "tabela": "contas_receber",
+      "indice": "idx_contas_receber_centro_custo_id",
+      "definicao": "CREATE INDEX idx_contas_receber_centro_custo_id ON public.contas_receber USING btree (centro_custo_id)"
+    },
+    {
+      "tabela": "contas_receber",
+      "indice": "idx_contas_receber_cliente_id",
+      "definicao": "CREATE INDEX idx_contas_receber_cliente_id ON public.contas_receber USING btree (cliente_id)"
+    },
+    {
+      "tabela": "contas_receber",
+      "indice": "idx_contas_receber_conta_bancaria_id",
+      "definicao": "CREATE INDEX idx_contas_receber_conta_bancaria_id ON public.contas_receber USING btree (conta_bancaria_id)"
+    },
+    {
+      "tabela": "contas_receber",
+      "indice": "idx_contas_receber_data_recebimento",
+      "definicao": "CREATE INDEX idx_contas_receber_data_recebimento ON public.contas_receber USING btree (data_recebimento) WHERE (data_recebimento IS NOT NULL)"
+    },
+    {
+      "tabela": "contas_receber",
+      "indice": "idx_contas_receber_empresa_id",
+      "definicao": "CREATE INDEX idx_contas_receber_empresa_id ON public.contas_receber USING btree (empresa_id)"
+    },
+    {
+      "tabela": "contas_receber",
+      "indice": "idx_contas_receber_empresa_status_venc",
+      "definicao": "CREATE INDEX idx_contas_receber_empresa_status_venc ON public.contas_receber USING btree (empresa_id, status, data_vencimento)"
+    },
+    {
+      "tabela": "contas_receber",
+      "indice": "idx_contas_receber_pendentes_venc",
+      "definicao": "CREATE INDEX idx_contas_receber_pendentes_venc ON public.contas_receber USING btree (empresa_id, data_vencimento) WHERE ((status)::text = 'pendente'::text)"
+    },
+    {
+      "tabela": "contas_receber",
+      "indice": "idx_contas_receber_prevent_duplicates",
+      "definicao": "CREATE UNIQUE INDEX idx_contas_receber_prevent_duplicates ON public.contas_receber USING btree (empresa_id, cliente_id, valor, data_vencimento, numero_documento) NULLS NOT DISTINCT WHERE (((status)::text <> 'cancelado'::text) AND (cliente_id IS NOT NULL) AND (numero_documento IS NOT NULL))"
+    },
+    {
+      "tabela": "contas_receber",
+      "indice": "idx_contas_receber_status",
+      "definicao": "CREATE INDEX idx_contas_receber_status ON public.contas_receber USING btree (status)"
+    },
+    {
+      "tabela": "contas_receber",
+      "indice": "idx_contas_receber_transacao_conciliada_id_fk",
+      "definicao": "CREATE INDEX idx_contas_receber_transacao_conciliada_id_fk ON public.contas_receber USING btree (transacao_conciliada_id)"
+    },
+    {
+      "tabela": "contas_receber",
+      "indice": "idx_contas_receber_user_created",
+      "definicao": "CREATE INDEX idx_contas_receber_user_created ON public.contas_receber USING btree (user_id, created_at DESC)"
+    },
+    {
+      "tabela": "contas_receber",
+      "indice": "idx_contas_receber_user_id",
+      "definicao": "CREATE INDEX idx_contas_receber_user_id ON public.contas_receber USING btree (user_id)"
+    },
+    {
+      "tabela": "contas_receber",
+      "indice": "idx_contas_receber_vencimento",
+      "definicao": "CREATE INDEX idx_contas_receber_vencimento ON public.contas_receber USING btree (data_vencimento)"
+    },
+    {
+      "tabela": "contas_receber",
+      "indice": "idx_contas_receber_vendedor_id",
+      "definicao": "CREATE INDEX idx_contas_receber_vendedor_id ON public.contas_receber USING btree (vendedor_id)"
+    },
+    {
+      "tabela": "contas_receber",
+      "indice": "idx_cr_cliente_status",
+      "definicao": "CREATE INDEX idx_cr_cliente_status ON public.contas_receber USING btree (cliente_id, status)"
+    },
+    {
+      "tabela": "contas_receber",
+      "indice": "idx_cr_descricao_gin",
+      "definicao": "CREATE INDEX idx_cr_descricao_gin ON public.contas_receber USING gin (to_tsvector('portuguese'::regconfig, (descricao)::text))"
+    },
+    {
+      "tabela": "contas_receber",
+      "indice": "idx_cr_pendentes",
+      "definicao": "CREATE INDEX idx_cr_pendentes ON public.contas_receber USING btree (data_vencimento) WHERE ((status)::text = ANY (ARRAY[('pendente'::character varying)::text, ('vencida'::character varying)::text]))"
+    },
+    {
+      "tabela": "contas_receber",
+      "indice": "idx_cr_status_vencimento",
+      "definicao": "CREATE INDEX idx_cr_status_vencimento ON public.contas_receber USING btree (status, data_vencimento)"
+    },
+    {
+      "tabela": "movimentacoes",
+      "indice": "idx_movimentacoes_categoria_id",
+      "definicao": "CREATE INDEX idx_movimentacoes_categoria_id ON public.movimentacoes USING btree (categoria_id)"
+    },
+    {
+      "tabela": "movimentacoes",
+      "indice": "idx_movimentacoes_centro_custo_id",
+      "definicao": "CREATE INDEX idx_movimentacoes_centro_custo_id ON public.movimentacoes USING btree (centro_custo_id) WHERE (centro_custo_id IS NOT NULL)"
+    },
+    {
+      "tabela": "movimentacoes",
+      "indice": "idx_movimentacoes_centro_custo_id_fk",
+      "definicao": "CREATE INDEX idx_movimentacoes_centro_custo_id_fk ON public.movimentacoes USING btree (centro_custo_id)"
+    },
+    {
+      "tabela": "movimentacoes",
+      "indice": "idx_movimentacoes_conta_bancaria_id",
+      "definicao": "CREATE INDEX idx_movimentacoes_conta_bancaria_id ON public.movimentacoes USING btree (conta_bancaria_id)"
+    },
+    {
+      "tabela": "movimentacoes",
+      "indice": "idx_movimentacoes_conta_pagar_id_fk",
+      "definicao": "CREATE INDEX idx_movimentacoes_conta_pagar_id_fk ON public.movimentacoes USING btree (conta_pagar_id)"
+    },
+    {
+      "tabela": "movimentacoes",
+      "indice": "idx_movimentacoes_conta_receber_id_fk",
+      "definicao": "CREATE INDEX idx_movimentacoes_conta_receber_id_fk ON public.movimentacoes USING btree (conta_receber_id)"
+    },
+    {
+      "tabela": "movimentacoes",
+      "indice": "idx_movimentacoes_empresa_data",
+      "definicao": "CREATE INDEX idx_movimentacoes_empresa_data ON public.movimentacoes USING btree (empresa_id, data_movimentacao) WHERE (deleted_at IS NULL)"
+    },
+    {
+      "tabela": "movimentacoes",
+      "indice": "idx_movimentacoes_empresa_id",
+      "definicao": "CREATE INDEX idx_movimentacoes_empresa_id ON public.movimentacoes USING btree (empresa_id)"
+    },
+    {
+      "tabela": "movimentacoes",
+      "indice": "movimentacoes_pkey",
+      "definicao": "CREATE UNIQUE INDEX movimentacoes_pkey ON public.movimentacoes USING btree (id)"
+    },
+    {
+      "tabela": "transacoes_bancarias",
+      "indice": "idx_transacoes_bancarias_confirmado_por_fk",
+      "definicao": "CREATE INDEX idx_transacoes_bancarias_confirmado_por_fk ON public.transacoes_bancarias USING btree (confirmado_por)"
+    },
+    {
+      "tabela": "transacoes_bancarias",
+      "indice": "idx_transacoes_bancarias_created_at",
+      "definicao": "CREATE INDEX idx_transacoes_bancarias_created_at ON public.transacoes_bancarias USING btree (created_at DESC)"
+    },
+    {
+      "tabela": "transacoes_bancarias",
+      "indice": "idx_transacoes_bancarias_empresa_data",
+      "definicao": "CREATE INDEX idx_transacoes_bancarias_empresa_data ON public.transacoes_bancarias USING btree (conta_bancaria_id, data DESC)"
+    },
+    {
+      "tabela": "transacoes_bancarias",
+      "indice": "idx_transacoes_bancarias_regra_id_fk",
+      "definicao": "CREATE INDEX idx_transacoes_bancarias_regra_id_fk ON public.transacoes_bancarias USING btree (regra_id)"
+    },
+    {
+      "tabela": "transacoes_bancarias",
+      "indice": "idx_transacoes_compensacao_aceita_em",
+      "definicao": "CREATE INDEX idx_transacoes_compensacao_aceita_em ON public.transacoes_bancarias USING btree (compensacao_aceita_em)"
+    },
+    {
+      "tabela": "transacoes_bancarias",
+      "indice": "idx_transacoes_compensacao_aceita_por",
+      "definicao": "CREATE INDEX idx_transacoes_compensacao_aceita_por ON public.transacoes_bancarias USING btree (compensacao_aceita_por)"
+    },
+    {
+      "tabela": "transacoes_bancarias",
+      "indice": "idx_transacoes_compensacao_classificacao",
+      "definicao": "CREATE INDEX idx_transacoes_compensacao_classificacao ON public.transacoes_bancarias USING btree (compensacao_classificacao)"
+    },
+    {
+      "tabela": "transacoes_bancarias",
+      "indice": "idx_transacoes_conta",
+      "definicao": "CREATE INDEX idx_transacoes_conta ON public.transacoes_bancarias USING btree (conta_bancaria_id)"
+    },
+    {
+      "tabela": "transacoes_bancarias",
+      "indice": "idx_transacoes_data",
+      "definicao": "CREATE INDEX idx_transacoes_data ON public.transacoes_bancarias USING btree (data)"
+    },
+    {
+      "tabela": "transacoes_bancarias",
+      "indice": "idx_transacoes_pendentes",
+      "definicao": "CREATE INDEX idx_transacoes_pendentes ON public.transacoes_bancarias USING btree (conta_bancaria_id, data DESC) WHERE (status = 'pendente'::text)"
+    },
+    {
+      "tabela": "transacoes_bancarias",
+      "indice": "transacoes_bancarias_pkey",
+      "definicao": "CREATE UNIQUE INDEX transacoes_bancarias_pkey ON public.transacoes_bancarias USING btree (id)"
+    }
+  ]
+}
