@@ -139,6 +139,110 @@ export const ALLOWED_LITERAL_TRUE_POLICIES = Object.freeze([
   allowPolicy("catalogo_fundamentacao", "catalogo_fundamentacao_service_role_all", "ALL", "service_role"),
 ]);
 
+// Policies que ainda repetem a subconsulta de pertencimento inline em vez de
+// `empresa_acessivel(empresa_id)`. Esta lista e DIVIDA REGISTRADA, nao excecao
+// permanente: nasceu com as 92 policies medidas em 2026-12-04 e cada etapa do
+// lote (001, 002, 009 a 013) remove as linhas que migrou. O gate existe para
+// impedir que a lista CRESCA enquanto encolhe ? adiar o gate at? a ultima
+// migration ser reescrita so serviria para aceitar divida nova no meio do caminho.
+// O ultimo campo de cada linha e a migration onde o texto da policy vive hoje,
+// para que quem migrar a tabela saiba onde procurar o que alterar. Regenerar a
+// lista: `node scripts/security/listar-dialetos-inline.mjs`.
+export const ALLOWED_INLINE_TENANT_POLICIES = Object.freeze([
+  allowInlineTenant("acoes_recomendadas", "Empresa-based access", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("acordos_parcelamento", "Empresa-based access", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("alertas_preditivos", "alertas_preditivos_empresa_select", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("alertas_tributarios", "Empresa-based access", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("anexos_financeiros", "anexos_financeiros_atualizacao_empresa", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("anexos_financeiros", "anexos_financeiros_insercao_empresa", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("anexos_financeiros", "anexos_financeiros_leitura_empresa", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("anexos_financeiros", "anexos_financeiros_remocao_empresa", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("anomalias_detectadas", "anomalias_detectadas_empresa_select", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("apuracoes_tributarias", "apuracoes_tributarias_empresa_select", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("asaas_config", "asaas_config_delete_admin", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("asaas_config", "asaas_config_insert_admin", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("asaas_config", "asaas_config_select_financeiro", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("asaas_config", "asaas_config_update_admin", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("asaas_customers", "asaas_customers_empresa_select", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("asaas_payments", "asaas_payments_empresa_select", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("asaas_reconciliation_suggestions", "asaas_recon_empresa_select", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("asaas_transfers", "asaas_transfers_empresa_select", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("auditoria_financeira", "auditoria_financeira_empresa_select", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("bitrix_field_mappings", "bitrix_field_mappings_empresa_select", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("bitrix_sync_logs", "bitrix_sync_logs_empresa_select", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("bloqueios_duplicidade", "Empresa-based access", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("boletos", "boletos_grupo_select", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("budgets", "Budgets scoped by owner or empresa", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("categorias", "Categorias scoped by empresa", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("centros_custo", "centros_custo_empresa_select", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("clientes", "clientes_grupo_select", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("configuracoes_aprovacao", "configuracoes_aprovacao_empresa_select", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("configuracoes_duplicidade", "Empresa-based access", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("conformidade_snapshots", "conformidade_snapshots_empresa_insert", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("conformidade_snapshots", "conformidade_snapshots_empresa_select", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("conformidade_snapshots", "conformidade_snapshots_empresa_update", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("contas_bancarias", "contas_bancarias_empresa_select", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("contas_pagar", "contas_pagar_empresa_select", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("contas_receber", "contas_receber_empresa_select", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("contratos", "Empresa-based access", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("custom_field_definitions", "Custom field definitions scoped by empresa", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("custom_field_values", "Custom field values scoped by definition empresa", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("divergencias_conciliacao", "Empresa-based access", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("empresas_certificados", "cert_empresa_read", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("entregas_obrigacoes", "entregas_obrigacoes_empresa_insert", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("entregas_obrigacoes", "entregas_obrigacoes_empresa_select", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("entregas_obrigacoes", "entregas_obrigacoes_empresa_update", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("evidencias_pacotes", "Evidencias scoped by verificacao", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("execucoes_cobranca", "execucoes_cobranca_empresa_all", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("faturamento_mensal", "Empresa-based access", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("fila_cobrancas", "fila_cobrancas_empresa_select", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("fluxos_aprovacao_niveis", "Access by empresa_id", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("folha_pagamento", "Empresa-based access", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("formas_pagamento", "Empresa-based access", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("health_scores_operacionais", "health_scores_empresa_select", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("historico_analises_preditivas", "historico_analises_preditivas_empresa_select", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("historico_cobranca", "historico_cobranca_empresa_all", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("historico_cobranca_whatsapp", "Empresa-based access", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("historico_cobrancas_boletos", "historico_cobrancas_boletos_empresa_select", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("historico_score_saude", "historico_score_saude_empresa_select", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("itens_pedido_compra", "itens_pedido_compra_empresa_select", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("lancamentos_contabeis", "Lancamentos scoped by empresa", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("metas_financeiras", "Empresa-based access", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("movimentacoes", "Access by empresa_id", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("negativacoes", "negativacoes_empresa_select", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("nfe_recebidas", "nfe_rec_empresa_read", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("nfe_recebidas", "nfe_rec_empresa_update", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("notas_fiscais", "notas_fiscais_empresa_select", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("operacoes_tributaveis", "operacoes_tributaveis_empresa_select", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("parcelas_acordo", "parcelas_acordo_empresa_select", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("partidas_contabeis", "Partidas scoped by lancamento", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("pedidos_compra", "pedidos_compra_empresa_select", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("pix_templates", "pix_templates_empresa_select", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("plano_contas", "Empresa-based access", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("prejuizos_fiscais", "prejuizos_fiscais_empresa_select", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("protestos", "protestos_empresa_select", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("recomendacoes_metas_ia", "recomendacoes_metas_ia_empresa_select", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("regimes_simulados", "regimes_simulados_empresa_insert", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("regimes_simulados", "regimes_simulados_empresa_select", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("regimes_tributarios", "Empresa-based access", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("regras_conciliacao", "Empresa-based access", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("regras_duplicidade", "Empresa-based access", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("regras_roteamento_financeiro", "Empresa-based access", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("regua_cobranca", "regua_cobranca_empresa_select", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("regua_cobranca_etapas", "regua_cobranca_etapas_empresa_select", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("regua_cobranca_status", "Access by empresa_id", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("resumos_executivos_semanais", "Empresa-based access", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("split_payment_transacoes", "split_payment_empresa_insert", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("split_payment_transacoes", "split_payment_empresa_select", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("split_payment_transacoes", "split_payment_empresa_update", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("templates_cobranca", "templates_cobranca_empresa_select", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("transacoes_bancarias", "transacoes_bancarias_empresa_select", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("transferencias", "Empresa-based access", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("vendedores", "Empresa-based access", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("verificacoes_conformidade", "Access by empresa_id", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+  allowInlineTenant("whatsapp_conversas", "Empresa-based access", ["user_empresas"], "https://github.com/adm01-debug/Promo_Finance_V2/blob/main/supabase/migrations/(migration nao encontrada)"),
+]);
+
 export const ALLOWED_ANON_WRITE_GRANTS = Object.freeze([
   Object.freeze({ tableName: "frontend_error_logs", grantee: "anon", privilegeType: "INSERT" }),
 ]);
@@ -165,6 +269,10 @@ function freezeAdminClientMatrix() {
 
 function allowPolicy(tableName, policyName, cmd, rolesCsv) {
   return Object.freeze({ tableName, policyName, cmd, rolesCsv });
+}
+
+function allowInlineTenant(tableName, policyName, dialetos, origem) {
+  return Object.freeze({ tableName, policyName, dialetos: Object.freeze(dialetos), origem });
 }
 
 export function readEnv(env = process.env) {
@@ -406,6 +514,85 @@ export function evaluatePerformanceAlertConstraint(rows) {
   return { checked: 1 };
 }
 
+const INLINE_TENANT_CANONICO = "empresa_acessivel(empresa_id)";
+
+/**
+ * Dialetos de pertencimento que a policy escreve inline, sem passar pela funcao unica.
+ *
+ * `empresa_membro_ativo(` NAO e dialeto: desde a etapa 049 ela e apelido de
+ * `empresa_acessivel` e e forma aceita.
+ */
+export function dialetosInlinePertenenca(row) {
+  // `normalizeExpression` remove espacos e aspas. O dialeto de `profiles` e
+  // detectado pela leitura de `empresa_id` a partir de `profiles` (o texto
+  // normalizado vira `empresa_idfromprofiles`), que e a forma medida no catalogo.
+  const texto = normalizeExpression(`${row.qual ?? ""} ${row.withCheck ?? row.withCheck ?? row.with_check ?? ""}`);
+  const dialetos = [];
+  if (texto.includes(normalizeExpression("FROM user_empresas"))) {
+    dialetos.push("user_empresas");
+  }
+  if (texto.includes("empresa_idfromprofiles")) {
+    dialetos.push("profiles_empresa_id");
+  }
+  return dialetos;
+}
+
+/**
+ * Reprova policy que repete a regra de pertencimento inline em vez de chamar
+ * `empresa_acessivel(empresa_id)`.
+ *
+ * Mede a FORMA do predicado dentro da policy, nao a cobertura da tabela: uma
+ * tabela que ja tem policy canonica aceitava uma segunda policy com o dialeto
+ * antigo, e era assim que cada migration escolhia a sua copia da regra.
+ *
+ * Os dois lados sao checados: policy fora da allowlist reprova a PR (o gate nao
+ * cresce), e linha da allowlist que nao aparece mais no banco TAMBEM reprova ?
+ * o texto mudou de forma sem que a divida fosse baixada, que e justamente a
+ * janela em que a lista volta a descrever uma realidade que nao existe mais.
+ */
+export function evaluateInlineTenantPolicies(rows, allowlist = ALLOWED_INLINE_TENANT_POLICIES) {
+  // So entra na medicao a policy que realmente escreve um dialeto inline; a
+  // allowlist nao pode crescer por policy que ja usa a forma canonica.
+  const medidos = rows
+    .map((row) => ({
+      tableName: String(row.tableName ?? row.tablename),
+      policyName: String(row.policyName ?? row.policyname),
+      dialetos: dialetosInlinePertenenca(row),
+    }))
+    .filter((row) => row.dialetos.length > 0);
+  const expected = new Map(allowlist.map((entry) => [`${entry.tableName}|${entry.policyName}`, entry]));
+  const medido = new Map(medidos.map((row) => [`${row.tableName}|${row.policyName}`, row]));
+  const problemas = [];
+
+  for (const row of medidos) {
+    const chave = `${row.tableName}|${row.policyName}`;
+    const esperada = expected.get(chave);
+    if (!esperada) {
+      problemas.push(
+        `policy nova fora da allowlist: ${chave} (${row.dialetos.join(", ")}) ? troque por ${INLINE_TENANT_CANONICO}`,
+      );
+      continue;
+    }
+    const ausentes = row.dialetos.filter((dialeto) => !esperada.dialetos.includes(dialeto));
+    if (ausentes.length > 0) {
+      problemas.push(`dialeto novo na policy allowlisted ${chave}: ${ausentes.join(", ")}`);
+    }
+  }
+
+  for (const entry of allowlist) {
+    const chave = `${entry.tableName}|${entry.policyName}`;
+    if (!medido.has(chave)) {
+      problemas.push(`divida ja paga, remova da allowlist: ${chave} (origem: ${entry.origem})`);
+    }
+  }
+
+  if (problemas.length > 0) {
+    throw new Error(`Policies com pertencimento inline fora do baseline: ${problemas.join(" | ")}.`);
+  }
+
+  return { checked: medidos.length };
+}
+
 export function evaluateAnonWriteGrants(rows, allowlist = ALLOWED_ANON_WRITE_GRANTS) {
   const expectedKeys = new Set(allowlist.map(grantKey));
   const actualKeys = new Set(rows.map(grantKey));
@@ -535,6 +722,28 @@ export async function runCanonicalDbGates({ env = process.env, fetchImpl = globa
     `,
   });
 
+  const inlineTenantPolicyRows = await queryReadOnlyCatalog({
+    fetchImpl,
+    accessToken,
+    projectRef,
+    queryName: "inline-tenant-policies",
+    sql: `
+      SELECT
+        tablename,
+        policyname,
+        cmd,
+        COALESCE(qual, '') AS qual,
+        COALESCE(with_check, '') AS with_check
+      FROM pg_catalog.pg_policies
+      WHERE schemaname = 'public'
+        AND (
+          COALESCE(qual, '') || COALESCE(with_check, '') ILIKE '%FROM user_empresas%'
+          OR COALESCE(qual, '') || COALESCE(with_check, '') ~* 'profiles.{0,40}empresa_id'
+        )
+      ORDER BY tablename, policyname;
+    `,
+  });
+
   const constraintRows = await queryReadOnlyCatalog({
     fetchImpl,
     accessToken,
@@ -594,6 +803,14 @@ export async function runCanonicalDbGates({ env = process.env, fetchImpl = globa
       })),
     ),
     performanceAlertsConstraint: evaluatePerformanceAlertConstraint(constraintRows),
+    inlineTenantPolicies: evaluateInlineTenantPolicies(
+      inlineTenantPolicyRows.map((row) => ({
+        tableName: row.tablename,
+        policyName: row.policyname,
+        qual: row.qual,
+        withCheck: row.with_check,
+      })),
+    ),
     anonWriteGrants: evaluateAnonWriteGrants(
       anonWriteGrantRows.map((row) => ({
         tableName: row.tablename,
@@ -681,6 +898,7 @@ async function main() {
       `Funções sensíveis: ${summary.functions.checked}`,
       `Policies corrigidas: ${summary.fixedPolicies.checked}`,
       `Policies literal-true allowlisted: ${summary.literalTruePolicies.checked}`,
+      `Policies com pertencimento inline allowlisted: ${summary.inlineTenantPolicies.checked}`,
       `Grants anon allowlisted: ${summary.anonWriteGrants.checked}`,
     ].join(" "),
   );

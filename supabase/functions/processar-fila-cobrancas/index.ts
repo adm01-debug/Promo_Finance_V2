@@ -74,14 +74,25 @@ export const handler = async (req: Request) => {
             });
             erroEnvio = error?.message ?? null;
           } else if (canal === 'whatsapp' && item.destinatario) {
-            const { error } = await supabase.functions.invoke('whatsapp-ia-proativo', {
+            const { data, error } = await supabase.functions.invoke('whatsapp-ia-proativo', {
               headers: correlationHeaders(requestId),
               body: {
-                phone: item.destinatario,
-                message: item.mensagem,
+                action: 'enviar-mensagem',
+                data: { telefone: item.destinatario, mensagem: item.mensagem },
               },
             });
-            erroEnvio = error?.message ?? null;
+            if (error) {
+              erroEnvio = error.message;
+            } else {
+              // A action gera link wa.me e não envia: sem id do provedor não há
+              // entrega, então a linha não pode ir para 'enviado'.
+              const confirmacao = (data ?? {}) as { message_id?: unknown; whatsapp_link?: unknown };
+              erroEnvio = confirmacao.message_id
+                ? null
+                : confirmacao.whatsapp_link
+                  ? 'Canal whatsapp sem provedor de envio: apenas link gerado'
+                  : `Canal ${canal} sem provedor ou contato configurado`;
+            }
           }
 
           // Etapa E-009 (PLANO_100.md; A-013 em AUDITORIA.md): functions.invoke() nao

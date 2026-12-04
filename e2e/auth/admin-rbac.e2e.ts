@@ -125,6 +125,11 @@ test.describe('RBAC › usuário autenticado sem perfil admin', () => {
   // eslint-disable-next-line no-empty-pattern -- Playwright exige destructuring no 1º arg
   test.beforeEach(({}, testInfo) => {
     if (!process.env.E2E_NONADMIN_EMAIL || !process.env.E2E_NONADMIN_PASSWORD) {
+      // Etapa 106: fora de CI o teste pode se pular (rodar local sem as
+      // credenciais); em CI variável ausente é falha, nunca skip silencioso.
+      if (process.env.CI) {
+        throw new Error('E2E_NONADMIN_EMAIL/E2E_NONADMIN_PASSWORD ausentes em CI');
+      }
       testInfo.skip(true, 'E2E_NONADMIN_EMAIL/PASSWORD não definidos');
     }
   });
@@ -150,6 +155,9 @@ test.describe('RBAC - visualizador barrado nas rotas de admin e tesouraria (E-03
   // eslint-disable-next-line no-empty-pattern -- Playwright exige destructuring no 1o arg
   test.beforeEach(({}, testInfo) => {
     if (!process.env.E2E_NONADMIN_EMAIL || !process.env.E2E_NONADMIN_PASSWORD) {
+      if (process.env.CI) {
+        throw new Error('E2E_NONADMIN_EMAIL/E2E_NONADMIN_PASSWORD ausentes em CI');
+      }
       testInfo.skip(true, 'E2E_NONADMIN_EMAIL/PASSWORD nao definidos');
     }
   });

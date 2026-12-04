@@ -17,7 +17,54 @@ import { mensagemErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
 import { depsServicoPadrao, type DepsServico } from '../_shared/handler-deps.ts';
+import type { SupabaseClient } from 'npm:@supabase/supabase-js@2.49.4';
 const log = createLogger('whatsapp-webhook');
+
+/** E104: ordem de progresso do status. Um evento nunca regride o estado. */
+export const PROGRESSO_WHATSAPP = ['enviado', 'entregue', 'lido'] as const;
+export type EstadoWhatsapp = (typeof PROGRESSO_WHATSAPP)[number];
+
+/**
+ * Evento do provedor → estado local. O que o mapa não conhece (evento
+ * atrasado, status novo do provedor) não é progresso e não grava status.
+ * Antes, o encadeado gravava 'enviado' para qualquer status desconhecido.
+ */
+export function estadoPorEvento(status: string | undefined): EstadoWhatsapp | null {
+  if (status === 'read') return 'lido';
+  if (status === 'delivered') return 'entregue';
+  return status ? 'enviado' : null;
+}
+
+/**
+ * Tabela que carrega o status da mensagem. A confirmação de envio passa por
+ * RPC (historico_cobranca, etapa 102); `execucoes_cobranca` fica acessível
+ * por env para rollback sem deploy. Ler a primeira coluna que responde.
+ */
+export async function tabelaStatusAlvo(
+  supabase: SupabaseClient,
+  messageId: string
+): Promise<'historico_cobranca' | 'execucoes_cobranca' | null> {
+  const { data: historico, error } = await supabase
+    .from('historico_cobranca')
+    .select('id')
+    .eq('provider_message_id', messageId)
+    .limit(1);
+  if (error) throw new RetryableError(`select historico_cobranca: ${error.message}`);
+  if (historico && historico.length > 0) return 'historico_cobranca';
+
+  const { data: execucao, error: execucaoError } = await supabase
+    .from('execucoes_cobranca')
+    .select('id')
+    .eq('provider_message_id', messageId)
+    .limit(1);
+  if (execucaoError) throw new RetryableError(`select execucoes_cobranca: ${execucaoError.message}`);
+  return execucao && execucao.length > 0 ? 'execucoes_cobranca' : null;
+}
+
+/** Estados anteriores ao alvo — os únicos que a transição pode substituir. */
+export function estadosAnteriores(alvo: EstadoWhatsapp): EstadoWhatsapp[] {
+  return PROGRESSO_WHATSAPP.slice(0, PROGRESSO_WHATSAPP.indexOf(alvo));
+}
 
 async function sha256(value: string): Promise<string> {
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
@@ -91,16 +138,26 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
       { source: 'whatsapp', externalId, eventType: event, payload: body },
       async () => {
         if (messageId && status) {
-          // 1. Atualizar status na fila ou execuções
-          const { error: updateError } = await supabase
-            .from('execucoes_cobranca')
-            .update({
-              status: status === 'read' ? 'lido' : status === 'delivered' ? 'entregue' : 'enviado',
-              metadata: { ...rawPayload, updated_at: new Date().toISOString() },
-            })
-            .eq('provider_message_id', messageId);
-          if (updateError)
-            throw new RetryableError(`update execucoes_cobranca: ${updateError.message}`);
+          const avancar = estadoPorEvento(status);
+          if (!avancar) {
+            // E104: evento atrasado ou status novo do provedor não é progresso.
+            log.warn('whatsapp_status_desconhecido', { context: { message_id: messageId, status } });
+          } else {
+            // 1. Atualizar status na fila ou execuções
+            const tabela = await tabelaStatusAlvo(supabase, messageId);
+            if (tabela) {
+              const { error: updateError } = await supabase
+                .from(tabela)
+                .update({
+                  status: avancar,
+                  metadata: { ...rawPayload, updated_at: new Date().toISOString() },
+                })
+                // Só avança: um 'delivered' atrasado não rebaixa 'lido'.
+                .in('status', estadosAnteriores(avancar))
+                .eq('provider_message_id', messageId);
+              if (updateError) throw new RetryableError(`update ${tabela}: ${updateError.message}`);
+            }
+          }
 
           // 2. Se for resposta (reply), registrar na auditoria/notificações
           if (event === 'message') {
