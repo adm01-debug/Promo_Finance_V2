@@ -144,7 +144,10 @@ export function useContasPagarLogic() {
     isPending: carregandoSolicitacoes,
     isError: erroSolicitacoes,
   } = useQuery({
-    queryKey: ['solicitacoes-aprovacao-detalhes'],
+    // Aninhada sob a raiz ['solicitacoes-aprovacao'] que as mutations de
+    // useAprovacoes/financial-actions já invalidam por prefixo — mesmo padrão de
+    // useTotaisFinanceiros.ts:30-39. Nenhum onSuccess precisa ser tocado.
+    queryKey: ['solicitacoes-aprovacao', 'detalhes'],
     queryFn: async () => {
       const { data, error } = await supabase
         .from('solicitacoes_aprovacao')
