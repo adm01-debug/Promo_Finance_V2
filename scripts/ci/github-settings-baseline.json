@@ -63,9 +63,11 @@
     "_comentario": [
       "Campos que o GITHUB_TOKEN padrao NAO consegue ler — a API exige escopo 'administration', que o",
       "token de workflow nao possui (403 'Resource not accessible by integration', ou 200 com os campos",
-      "omitidos). Ficam declarados aqui para nao passarem a impressao de cobertura: enquanto o secret",
+      "omitidos). Ficam declarados aqui para nao passarem a impressao de cobertura. Enquanto o secret",
       "SETTINGS_GUARD_TOKEN (PAT fine-grained, administration:read, so este repo) nao existir, estes",
-      "campos sao conferidos a mao."
+      "campos sao conferidos a mao e o ponto cego sai VERDE com ::warning:: (falta de escopo nao e",
+      "regressao). Com o secret criado, ponto cego remanescente significa PAT expirado/revogado e o",
+      "guard sai VERMELHO (etapa 082)."
     ],
     "branch_protection": "exige administration: read — o guard recebe 403 com GITHUB_TOKEN",
     "merge_e_actions": "GET /repos e /actions/permissions* tambem exigem administration: read"

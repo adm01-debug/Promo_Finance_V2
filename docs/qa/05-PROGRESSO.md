@@ -97,7 +97,7 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 | 079   | asaas-proxy: reservar a chave de idempotência no banco ANTES de mandar…  | 1    | não       | concluída      | [#656](https://github.com/adm01-debug/Promo_Finance_V2/pull/656)                                                                    | `4f05aae`                                                                       | 9 testes Deno verdes (3 novos) e `deno check` limpo; ver bloco `079`               |
 | 080   | Religar required_status_checks.strict=true no branch protection da main… | 1    | sim       | aberta         | —                                                                                                                                   | —                                                                               | —                                                                                  |
 | 081   | Criar o secret SETTINGS_GUARD_TOKEN (PAT fine-grained,…                  | 1    | sim       | aberta         | —                                                                                                                                   | —                                                                               | —                                                                                  |
-| 082   | Settings Guard deve falhar (vermelho) quando o ponto cego ocorrer com…   | 1    | sim       | aberta         | —                                                                                                                                   | —                                                                               | —                                                                                  |
+| 082   | Settings Guard deve falhar (vermelho) quando o ponto cego ocorrer com…   | 1    | sim       | em PR     | —                                                                                                                                   | —                                                                               | `scripts/ci/github-settings-guard.mjs` + `settings-guard.unit.mjs`; ponto cego com PAT dedicado vira vermelho; 68 testes                                                                                  |
 | 083   | Mover PROD_DB_URL para o environment Production e declarar environment…  | 1    | sim       | aberta         | —                                                                                                                                   | —                                                                               | —                                                                                  |
 | 084   | Mover SUPABASE_SERVICE_ROLE_KEY/SUPABASE_URL para o environment…         | 1    | sim       | aberta         | —                                                                                                                                   | —                                                                               | —                                                                                  |
 | 085   | Remover PROD_DB_URL e SUPABASE_SERVICE_ROLE_KEY do nível de repositório… | 1    | sim       | aberta         | —                                                                                                                                   | —                                                                               | —                                                                                  |
@@ -1520,6 +1520,21 @@ $ deno test --no-config ... supabase/functions/bitrix24-sync/
 ok | 14 passed | 0 failed
 $ deno test --no-config ... supabase/functions/bling-proxy/
 ok | 9 passed | 0 failed
+```
+
+### 082 · Ponto cego com credencial dedicada sai vermelho
+
+O `exit 0` de "só ponto cego" era incondicional. Com `SETTINGS_GUARD_TOKEN` (081) ausente, a falta de
+escopo continua não sendo regressão — verde com `::warning::`. Com o PAT dedicado presente, ponto cego só
+pode ser PAT expirado/revogado: o guard agora imprime `::error::Ponto cego com credencial administrativa
+dedicada (...)` e sai 1, em vez de repetir o falso OK por outro motivo.
+
+`scripts/ci/github-settings-guard.mjs` (bloco final). Testes novos em `github-settings-guard.unit.mjs`:
+PAT presente + 403 → exit 1 e log cita o secret; fallback + 403 → exit 0 com aviso.
+
+```
+$ node --test scripts/ci/github-settings-guard.unit.mjs
+ok | 68 passed | 0 failed
 ```
 
 ## Desvios
