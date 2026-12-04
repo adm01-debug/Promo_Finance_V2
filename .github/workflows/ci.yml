@@ -374,6 +374,77 @@ jobs:
           fi
           echo "✅ Gate #35 aprovado."
 
+      - name: Diagnóstico dos Gates #28/#29 (não bloqueia até as etapas 045-048)
+        # Lição 038: os dois gates existiam versionados em scripts/integrity e
+        # nenhum workflow os invocava. Ligar como bloqueio agora reprovaria a
+        # main inteira: as 19 funções SECURITY DEFINER fora da allowlist, as 23
+        # policies USING (true) e as 85 tabelas sem auth.uid/has_role são dívida
+        # real (etapas 045-048). Por isso eles rodam, publicam a contagem real
+        # no resumo do job e NÃO derrubam a run enquanto a dívida não for paga —
+        # mesmo formato do Gate #26 (comparação live via Supabase Linter), que
+        # já roda como diagnóstico. Quando as etapas 045-048 fecharem, remover
+        # o `continue-on-error` dos dois steps. Engordar
+        # baseline/allowed-secdef-exec.json NÃO é a saída: a correção é fechar
+        # as etapas 045-048.
+        if: ${{ steps.db_url_preflight.outputs.available == 'true' }}
+        env:
+          DATABASE_URL: ${{ secrets.PROD_DB_URL }}
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          command -v psql >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client)
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -q -A -t -F $'\t' \
+            -v allowed_secdef="$(cat scripts/integrity/baseline/allowed-secdef-exec.json)" \
+            -f scripts/integrity/07_exec_grants.sql 2>&1 | tee exec_grants.tsv
+          falhas=$(grep -cP '\tfail\t' exec_grants.tsv || true)
+          {
+            echo "### Gate #28 — Superfície de EXECUTE das SECURITY DEFINER"
+            echo
+            echo "- Status: $([ "$falhas" -eq 0 ] && echo aprovado || echo "dívida aberta ($falhas assertion(ões) em fail)")"
+            echo "- Modo: diagnóstico (não bloqueia) até as etapas 045-048 fecharem"
+            echo
+            echo '```'
+            grep -P '\tfail\t' exec_grants.tsv || echo "(nenhuma)"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$falhas" -ne 0 ]; then
+            echo "::warning::Gate #28 reprovado — função SECURITY DEFINER exposta fora da allowlist ou sem guarda interna."
+            exit 1
+          fi
+          echo "✅ Gate #28 aprovado."
+
+      - name: Gate #29 — Cobertura de RLS e default-deny (02_rls.sql)
+        # Mesmo motivo do step anterior: 02_rls.sql estava versionado e nunca
+        # rodava no CI — por isso as 23 policies `USING (true)` e as 85 tabelas
+        # sem auth.uid/has_role seguem abertas. `-v allow_public` é obrigatório:
+        # sem a variável o psql aborta (ver scripts/integrity/run.sh).
+        if: ${{ steps.db_url_preflight.outputs.available == 'true' }}
+        env:
+          DATABASE_URL: ${{ secrets.PROD_DB_URL }}
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          command -v psql >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client)
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -q -A -t -F $'\t' \
+            -v allow_public="$(cat scripts/integrity/baseline/allowed-public-tables.json)" \
+            -f scripts/integrity/02_rls.sql 2>&1 | tee rls.tsv
+          falhas=$(grep -cP '\tfail\t' rls.tsv || true)
+          {
+            echo "### Gate #29 — Cobertura de RLS e default-deny"
+            echo
+            echo "- Status: $([ "$falhas" -eq 0 ] && echo aprovado || echo "dívida aberta ($falhas assertion(ões) em fail)")"
+            echo "- Modo: diagnóstico (não bloqueia) até as etapas 045-048 fecharem"
+            echo
+            echo '```'
+            grep -P '\tfail\t' rls.tsv || echo "(nenhuma)"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$falhas" -ne 0 ]; then
+            echo "::warning::Gate #29 reprovado — tabela sem RLS, policy permissiva, tenant sem auth.uid/has_role ou view sem security_invoker."
+            exit 1
+          fi
+          echo "✅ Gate #29 aprovado."
+
       - name: Gate #26 — Drift de schema/policies vs baseline
         # Falha o build se o banco real divergir dos baselines versionados
         # (contagens de objetos, policies por tabela, RLS, security_invoker,
@@ -392,7 +463,7 @@ jobs:
             echo "### Gates dependentes de PROD_DB_URL"
             echo
             echo "- Status: inconclusivo"
-            echo "- Não executados nesta run: Observability privileges guard, Integridade dos catálogos tributários (pgTAP), Gate #35 — Governança de retenção, Gate #26 — Drift de schema/policies."
+            echo "- Não executados nesta run: Observability privileges guard, Integridade dos catálogos tributários (pgTAP), Gate #35 — Governança de retenção, Gate #28 — Superfície de EXECUTE das SECURITY DEFINER, Gate #29 — Cobertura de RLS, Gate #26 — Drift de schema/policies."
             echo "- Motivo: secret \`PROD_DB_URL\` ausente. Nenhum desses gates deve ser interpretado como aprovado."
             echo
           } >> "$GITHUB_STEP_SUMMARY"
