@@ -196,7 +196,14 @@ export function useProcessarRegua() {
     mutationFn: async ({
       empresaId,
       simulate = false,
-    }: { empresaId?: string; simulate?: boolean } = {}) => {
+    }: {
+      empresaId: string;
+      simulate?: boolean;
+    }) => {
+      // A RPC levanta 42501 quando `p_empresa_id` chega nulo, então a empresa é
+      // obrigatória aqui: omiti-la fazia "Simular 24h" e "Rodar Régua" errarem
+      // sempre (ACH-RN-01).
+      if (!empresaId) throw new Error('Selecione uma empresa para processar a régua');
       const { data, error } = await supabase.rpc('processar_regua_cobranca', {
         p_empresa_id: empresaId,
         p_simulate: simulate,

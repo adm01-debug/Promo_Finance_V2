@@ -76,7 +76,9 @@ export function FilaCobrancasPanel() {
         <h3 className="text-lg font-semibold">Engine de Cobrança</h3>
         <div className="flex gap-2">
           <Button
-            onClick={() => processarRegua.mutate({ simulate: true })}
+            onClick={() =>
+              processarRegua.mutate({ empresaId: currentEmpresaId ?? '', simulate: true })
+            }
             disabled={processarRegua.isPending}
             variant="ghost"
             size="sm"
@@ -86,7 +88,9 @@ export function FilaCobrancasPanel() {
             Simular 24h
           </Button>
           <Button
-            onClick={() => processarRegua.mutate({ simulate: false })}
+            onClick={() =>
+              processarRegua.mutate({ empresaId: currentEmpresaId ?? '', simulate: false })
+            }
             disabled={processarRegua.isPending}
             variant="outline"
             size="sm"
