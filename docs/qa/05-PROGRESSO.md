@@ -67,7 +67,7 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 | 049   | empresa_membro_ativo passa a ser um wrapper de empresa_acessivel         | 1    | sim       | aplicada  | `claude/chore-gate-exec-grants-261204-1400`                      | ?         | apelido de empresa_acessivel; ver bloco `049`                        |
 | 050   | notas_fiscais_ocr e fechamentos_tributarios: trocar o dialeto profiles?  | 1    | sim       | aplicada  | `claude/chore-gate-exec-grants-261204-1400`                      | ?         | 4 policies sem profiles; ver bloco `050`                             |
 | 051   | Gate: policy nova com subconsulta a user_empresas ou…                    | 1    | sim       | aplicada | `claude/chore-gate-exec-grants-261204-1400` | —         | —                                                                    |
-| 052   | Recriar has_role() e has_any_role() em produção filtrando is_active e…   | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
+| 052   | Recriar has_role() e has_any_role() em produção filtrando is_active e…   | 1    | sim       | aplicada | `claude/chore-gate-exec-grants-261204-1400` (PR #718) | `20261204090000_has_role_filtra_validade.sql` | corpo vivo + filtros de validade; ver bloco `052`      |
 | 053   | SCIM: desligar usuário passa a marcar user_roles.is_active = false, não… | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
 | 054   | copilot-tributario: ler a empresa com o cliente do usuário (RLS) e…      | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
 | 055   | Remover o INSERT anônimo irrestrito em frontend_error_logs (policy WITH… | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
@@ -1314,6 +1314,29 @@ Verificacoes:
 
 A migracao das 92 policies para `empresa_acessivel(empresa_id)` fica nas etapas
 posteriores do lote; ate la a divida esta travada por nome.
+
+### 052 ? has_role e has_any_role passam a filtrar validade
+
+`supabase/migrations/20261204090000_has_role_filtra_validade.sql`.
+
+O corpo vivo das duas funcoes foi capturado por `pg_get_functiondef` (a versao em
+producao e uma terceira, com a guarda de escopo do chamador que nenhuma migration
+do repo continha) e reaplicado com as duas clausulas de
+`20260518170823:95-96` (`COALESCE(target_role.is_active, true) = true` e
+`expires_at IS NULL OR expires_at > now()`) em cada subconsulta de `target_role`.
+
+Impacto medido antes de aplicar: `user_roles` com 3 linhas, 0 com `is_active`
+falso e 0 vencidas, ou seja, nenhum acesso caiu. Depois de aplicar, a conferencia
+devolve `tem_is_active`, `tem_expires` e `tem_guarda_escopo` iguais a true nas
+duas funcoes. Reversao: reaplicar o corpo original (transcrito abaixo).
+
+```sql
+-- original de has_role (has_any_role idem, com _roles app_role[] e = ANY (_roles))
+    THEN EXISTS (
+      SELECT 1 FROM public.user_roles AS target_role
+      WHERE target_role.user_id = _user_id AND target_role.role = _role
+    )
+```
 
 ## Desvios
 
