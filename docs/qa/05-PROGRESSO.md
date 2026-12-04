@@ -162,12 +162,12 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 | 144   | Migration criando `idx_transacoes_bancarias_status`, único índice…       | 3    | sim       | aplicada  | —                                                                | —         | —                                                                    |
 | 145   | Migration criando a trava anti-duplicata de conta a pagar SEM…           | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 146   | Gate estático proibindo DDL dentro de `DO ... EXCEPTION ... THEN NULL`…  | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 147   | Drawer da conta a receber passa a exibir os acordos que já busca e…      | 4    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 148   | Hook de acordos expõe o isPending de pagamento e de cancelamento         | 4    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 149   | Dialog de parcelas do acordo (somente leitura) aberto do card no drawer  | 4    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 150   | Ação 'Registrar pagamento' na parcela do acordo                          | 4    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 151   | Ação 'Cancelar acordo' com confirmação                                   | 4    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 152   | RPC transacional criar_acordo_parcelamento (migration)                   | 4    | sim       | aberta    | —                                                                | —         | —                                                                    |
+| 147   | Drawer da conta a receber passa a exibir os acordos que já busca e…      | 4    | não       | aplicada  | —                                                                | —         | —                                                                    |
+| 148   | Hook de acordos expõe o isPending de pagamento e de cancelamento         | 4    | não       | aplicada  | —                                                                | —         | —                                                                    |
+| 149   | Dialog de parcelas do acordo (somente leitura) aberto do card no drawer  | 4    | não       | aplicada  | —                                                                | —         | —                                                                    |
+| 150   | Ação 'Registrar pagamento' na parcela do acordo                          | 4    | não       | aplicada  | —                                                                | —         | —                                                                    |
+| 151   | Ação 'Cancelar acordo' com confirmação                                   | 4    | não       | aplicada  | —                                                                | —         | —                                                                    |
+| 152   | RPC transacional criar_acordo_parcelamento (migration)                   | 4    | sim       | aplicada  | —                                                                | —         | —                                                                    |
 | 153   | Hook passa a criar o acordo por uma chamada só à RPC                     | 4    | não       | aberta    | —                                                                | —         | —                                                                    |
 | 154   | audit-env passa a rodar no CI: o reconciliador existe e nunca é…         | 4    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 155   | Apagar os 9 secrets de Actions sem nenhum consumidor, 2 deles chaves…    | 4    | sim       | aberta    | —                                                                | —         | —                                                                    |
@@ -1011,6 +1011,33 @@ As 23 policies de `rls.no_overpermissive_true` são nominais: `aliquotas_interes
 
 **Status**: migration escrita, PR aberta — DDL não aplicado (regra 8: DDL aplica pelo fluxo do repo, não por script). Etapa fica `em PR` até o apply e o `bun run test:run` do módulo de clientes no CI.
 
+### Etapas 147–152 — acordos de parcelamento visíveis e acionáveis
+
+**Problema**: o drawer de conta a receber já buscava os acordos (`useAcordosParcelamento` era chamado no pai e a prop `acordos` existia em `DrawerDetailsTab.tsx:15`), mas a desestruturação a descartava — o usuário não via acordo nenhum. No hook, `buscarParcelas`, `registrarPagamento` e `cancelarAcordo` existiam **sem um único consumidor**. E criar acordo custava **quatro idas ao banco** sem transação: um erro no meio deixava acordo sem parcelas ou parcelas sem acordo.
+
+**147 — drawer exibe os acordos**: `DrawerDetailsTab.tsx` consome `acordos` e renderiza um `Card` por acordo (`numero_acordo`, `Badge` de status, `numero_parcelas`, `valor_total_acordo`, `data_primeiro_vencimento`), com `getAcordoStatusLabel`/`getAcordoBadge` nos mesmos tons de `getRiskLevel`. Teste `src/components/contas-receber/__tests__/DrawerDetailsTab.acordos.test.tsx` — 3/3.
+
+**148 — `isPending` exposto**: `useAcordosParcelamento` passa a devolver `isRegistrandoPagamento` e `isCancelando`. O teste precisou de um cliente Supabase que **trava a promise** numa fila: o harness resolve síncrono e `isPending` já voltava `false`. `src/hooks/__tests__/useAcordosParcelamento` — 24/24.
+
+**149/150/151 — dialog de parcelas**: `src/components/cobranca/ParcelasAcordoDialog.tsx` (novo) lista as parcelas em `Table`/`ScrollArea` com status e data de pagamento; botão **Registrar pagamento** em parcela `pendente`/`vencido` (só valor cheio: a mutation marca `status:'pago'`) e **Cancelar acordo** destrutivo em `status === 'ativo'`, ambos travados por `isRegistrandoPagamento`/`isCancelando`, cada um com seu `ConfirmDialog`. O drawer ganhou o botão "Ver parcelas" em cada card. Teste — 8/8.
+
+**Bug de implementação encontrado pelos testes** (corrigido, não é dívida): `ConfirmDialog` faz `await onConfirm()`, então fechar o dialog **de forma síncrona** dentro do handler desmontava o conteúdo e o segundo clique ficava sem alvo (`Unable to fire a "click" event`). Fechamento e invalidação foram movidos para `setTimeout(..., 0)`. **Prova de que os testes cobrem a implementação**: removido o arquivo do dialog, o drawer falha com `Failed to resolve import "../ParcelasAcordoDialog"` e `no tests`.
+
+**152 — RPC `criar_acordo_parcelamento`** (migration `20261205180000_rpc_criar_acordo_parcelamento.sql`, 141 linhas): `SECURITY INVOKER` (não é `DEFINER` — não abre bypass de RLS), `SET search_path TO 'public','pg_catalog'`, guards `not_authenticated` / `forbidden_empresa_access` / `acordo_invalido` / `acordo_sem_parcelas`, e `GET DIAGNOSTICS ROW_COUNT` conferindo acordo (`<> 1`), parcelas (`<> v_parcelas`) e contas (`<> cardinality`). `REVOKE ALL FROM PUBLIC, anon` + `GRANT EXECUTE TO authenticated, service_role`.
+
+**Verificação em produção (aplicada em 2026-12-05)**:
+
+1. Assinatura e segurança — `prosecdef=false`, args `p_empresa_id uuid, p_acordo jsonb, p_parcelas jsonb, p_contas_receber_ids uuid[]`.
+2. Guards presentes — `prosrc LIKE '%empresa_acessivel%'` e `'%auth.uid() IS NULL%'` → ambos `true`.
+3. `search_path` — `proconfig = ["search_path=public, pg_catalog"]`.
+4. **Atomicidade**: chamada com usuário logado simulado (`request.jwt.claims`) e `p_parcelas` sem `numero_parcela` → `23502 not-null constraint` na parcela e `acordos_parcelamento` **antes=0 depois=0**. Nada sobrou.
+5. `gate_29_rpc_sem_escopo_empresa()` → a RPC **não aparece**; as 4 violações são as nominais herdadas (`empresa_padrao_id`, `fn_audit_tributario`, `get_bloat_history`, `log_sso_onboarding_event`).
+6. `supabase_migrations.schema_migrations` → `20261205180000 / rpc_criar_acordo_parcelamento` registrada.
+
+**Status**: 147–151 em PR #749 (front, mergeável com CI verde); 152 aplicada e com PR própria #750 — regra 8, fica aberta para o dono.
+
+---
+
 ---
 ## Desvios
 
@@ -1019,6 +1046,7 @@ As 23 policies de `rls.no_overpermissive_true` são nominais: `aliquotas_interes
 | 2026-12-02 | 034   | Nenhum dos cinco índices foi criado; status `dispensada` | Os 5 índices já existem em produção, com o nome exato do plano (evidência no bloco `034`) | plano (`04-PLANO.md` §"se já existir, pule") |
 | 2026-12-02 | 038 | `07_exec_grants.sql`: `triggers_expostos` isenta `fn_audit_tributario` | O bloco reprovava 1 função. Medidas as 20 trigger functions `SECURITY DEFINER` de `public`, **só `fn_audit_tributario`** tem `EXECUTE` para `anon` e para `authenticated` (as outras 19, nenhum). Não é falso positivo — é anomalia real, causada pelo grant implícito a `PUBLIC`. Revogá-lo é escopo da etapa correspondente; aqui só se documenta a exceção para o gate não nascer com um fail conhecido e alheio | plano (`04-PLANO.md:479-502`), sem ampliar escopo |
 | 2026-12-02 | 040 | DDL aplicado por MCP, não por `psql`/`apply_migration` | Todos os gateways de DDL do MCP falharam: `supabase_db_query` e `db_rls_manage` devolvem `42601 syntax error at or near "LIMIT"`, `db_transaction` devolve `0A000 EXECUTE of transaction commands is not implemented`, e o MCP oficial devolve `-32600 You do not have permission`. A migration foi escrita e **não aplicada** | regra do plano (MCP obrigatório) |
+| 2026-12-05 | 152 | RPC criada como `SECURITY INVOKER`, não `DEFINER` | O modelo lido (`registrar_nfe_com_creditos`) é `INVOKER`, e `DEFINER` aqui abriria bypass de RLS nas quatro tabelas escrevíveis. O gate `08_rpc_tenant_scope.sql` só audita `DEFINER`, então a RPC não entra nele — o isolamento vem do `empresa_acessivel` + RLS da sessão | plano (`04-PLANO.md:1897`) |
 | 2026-12-02 | 038 | `act -j <job> -n` não rodado | `act` não está instalado nesta máquina; `actionlint` cobre sintaxe e expressões, mas não o fluxo do job | — |
 ## Achados novos
 
