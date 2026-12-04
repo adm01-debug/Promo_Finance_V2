@@ -275,6 +275,8 @@
     "scripts/ci/listar-specs-quarentena.ts",
     "scripts/ci/require-env.sh",
     "scripts/generate-env-manifest.mjs",
+    "scripts/integrity/02_rls.sql",
+    "scripts/integrity/07_exec_grants.sql",
     "scripts/integrity/14_retencao.sql",
     "scripts/security/export-function-privileges.sh",
     "scripts/security/test-canonical-db-gates.test.mjs",

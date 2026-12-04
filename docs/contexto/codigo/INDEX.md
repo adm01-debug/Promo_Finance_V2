@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `382cb8d3f7059f0f266d3dfa903e2ad1ef71a0d8` (2026-12-03T20:08:13-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d45e2ca5fc121eed466c401156c63e574029beed` (2026-12-03T21:44:09-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -477,11 +477,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. Neste repo NÃO execute `graphify update .` (proibido por AGENTS.md, seção Graphify). O fluxo autorizado é o piloto: `npm run graphify:pilot`, ou `npm run graphify:analyze -- --profile NOME` (revise antes com `npm run graphify:inventory -- --profile NOME`). Resultados privados em graphify-out/piloto-*/; consulte apenas grafo cuja evidencia.json tenha piloto validado e hashes compatíveis com os arquivos atuais.
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- scripts/integrity/baseline/schema-counts.json (20)
+- scripts/integrity/baseline/schema-counts.json (21)
 - bun.lock (19)
-- docs/qa/05-PROGRESSO.md (18)
+- docs/qa/05-PROGRESSO.md (19)
 - package.json (18)
-- scripts/integrity/baseline/expected-policies.json (15)
+- scripts/integrity/baseline/expected-policies.json (16)
 - src/integrations/supabase/types.ts (10)
 - supabase/functions/_shared/contract-coverage_test.ts (10)
 - docs/receitafederal/PLANO_100_ETAPAS_RT_RFB.md (9)
@@ -652,6 +652,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-03 `d45e2ca` fix(ci): Gates #28/#29 de integridade rodam no CI em modo diagnóstico (#710)
 - 2026-12-03 `382cb8d` fix(db): RLS de notas_fiscais_ocr e fechamentos_tributarios passa a exigir papel (#712)
 - 2026-12-03 `f608590` fix(audit): fecha escrita direta em audit_logs e migra front para a RPC log_audit (#704)
 - 2026-12-03 `a9e0b50` chore(deps): Bump actions/download-artifact from 4.3.0 to 8.0.2 (#662)
@@ -666,7 +667,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-03 `e41cbbe` chore(deps): bumps pendentes do dependabot em uma única PR (#709)
 - 2026-12-03 `4068f50` docs(qa): matriz papel -> capacidade derivada das policies reais (etapa 015) (#708)
 - 2026-12-03 `dc25f9e` fix(ci): baseline de policies em 589 destrava o Quality Gate (#705)
-- 2026-12-03 `0e517e1` chore(deps): Bump actions/checkout from 5.1.0 to 7.0.1 (#666)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

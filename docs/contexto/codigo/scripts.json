@@ -701,7 +701,9 @@
    "linhas": 78,
    "env": [],
    "npm_scripts": [],
-   "workflows": [],
+   "workflows": [
+    "ci.yml"
+   ],
    "orfao": false
   },
   {
@@ -743,10 +745,12 @@
   {
    "arquivo": "scripts/integrity/07_exec_grants.sql",
    "descricao": null,
-   "linhas": 83,
+   "linhas": 87,
    "env": [],
    "npm_scripts": [],
-   "workflows": [],
+   "workflows": [
+    "ci.yml"
+   ],
    "orfao": false
   },
   {

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "382cb8d3f7059f0f266d3dfa903e2ad1ef71a0d8",
+  "sha": "d45e2ca5fc121eed466c401156c63e574029beed",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-03 23:12 UTC",
+  "generated_at": "2026-12-04 00:53 UTC",
   "files_total": 4503,
   "code_files": 4022,
-  "code_lines": 576049
+  "code_lines": 576053
  },
  "version": "1.3.2",
- "facts_hash": "f0477d917ebacb8e",
+ "facts_hash": "1f0120ad1bdc1429",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -71627,7 +71627,7 @@
   {
    "module": "scripts",
    "files": 156,
-   "lines": 51056,
+   "lines": 51060,
    "tables": [
     "9comeca_com_digito",
     "a",
@@ -194206,7 +194206,7 @@
   },
   "scripts/integrity/07_exec_grants.sql": {
    "path": "scripts/integrity/07_exec_grants.sql",
-   "lines": 84
+   "lines": 88
   },
   "scripts/integrity/08_rpc_tenant_scope.sql": {
    "path": "scripts/integrity/08_rpc_tenant_scope.sql",
@@ -271107,10 +271107,24 @@
   }
  },
  "git": {
-  "sha": "382cb8d3f7059f0f266d3dfa903e2ad1ef71a0d8",
+  "sha": "d45e2ca5fc121eed466c401156c63e574029beed",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "d45e2ca",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix(ci): Gates #28/#29 de integridade rodam no CI em modo diagnóstico (#710)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "docs/qa/05-PROGRESSO.md",
+     "scripts/integrity/07_exec_grants.sql",
+     "scripts/integrity/README.md",
+     "scripts/integrity/baseline/expected-policies.json",
+     "scripts/integrity/baseline/schema-counts.json"
+    ]
+   },
    {
     "sha": "382cb8d",
     "date": "2026-12-03",
@@ -271409,23 +271423,24 @@
      "src/pages/Orcamentos.tsx",
      "src/pages/Vendedores.tsx"
     ]
-   },
-   {
-    "sha": "ccd04a8",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix: chunk de build anterior recarrega a aba em vez de deixar tela branca (#683)",
-    "files": [
-     "src/lib/__tests__/preload-error-reload.test.ts",
-     "src/lib/preload-error-reload.ts",
-     "src/main.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    7
+    8
+   ],
+   [
+    "scripts/integrity/baseline/schema-counts.json",
+    3
+   ],
+   [
+    "scripts/integrity/README.md",
+    2
+   ],
+   [
+    "scripts/integrity/baseline/expected-policies.json",
+    2
    ],
    [
     ".github/workflows/contexto.yml",
@@ -271440,12 +271455,16 @@
     2
    ],
    [
-    "scripts/integrity/baseline/schema-counts.json",
+    "eslint.config.js",
     2
    ],
    [
-    "eslint.config.js",
-    2
+    ".github/workflows/ci.yml",
+    1
+   ],
+   [
+    "scripts/integrity/07_exec_grants.sql",
+    1
    ],
    [
     "supabase/migrations/20261203190000_rls_ocr_e_fechamentos_exige_papel.sql",
@@ -271485,22 +271504,6 @@
    ],
    [
     "docs/qa/06-MATRIZ_PAPEIS.md",
-    1
-   ],
-   [
-    "scripts/integrity/baseline/expected-policies.json",
-    1
-   ],
-   [
-    ".github/workflows/auto-update-pr-branch.yml",
-    1
-   ],
-   [
-    ".github/workflows/automation-local.yml",
-    1
-   ],
-   [
-    ".github/workflows/estado-real.yml",
     1
    ]
   ]

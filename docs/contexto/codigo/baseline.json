@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "382cb8d3f7059f0f266d3dfa903e2ad1ef71a0d8",
+  "commit": "d45e2ca5fc121eed466c401156c63e574029beed",
   "branch": "main",
-  "data_commit": "2026-12-03T20:08:13-03:00",
+  "data_commit": "2026-12-03T21:44:09-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "d45e2ca",
+    "data": "2026-12-03",
+    "assunto": "fix(ci): Gates #28/#29 de integridade rodam no CI em modo diagnóstico (#710)"
+   },
    {
     "sha": "382cb8d",
     "data": "2026-12-03",
@@ -126,14 +131,9 @@
     "sha": "8e213c1",
     "data": "2026-12-02",
     "assunto": "fix: MFA e sessões deixam de falhar em silêncio (E-056) (#690)"
-   },
-   {
-    "sha": "eacc409",
-    "data": "2026-12-02",
-    "assunto": "fix: intervalo de progresso vazado no upload derrubava o Quality Gate (#689)"
    }
   ],
-  "arquivos_mudados_7d": 1271,
+  "arquivos_mudados_7d": 1265,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
-    "mudancas": 20
+    "mudancas": 21
    },
    {
     "arquivo": "bun.lock",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 18
+    "mudancas": 19
    },
    {
     "arquivo": "package.json",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "scripts/integrity/baseline/expected-policies.json",
-    "mudancas": 15
+    "mudancas": 16
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -266,6 +266,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 6
+   },
+   {
     "arquivo": "env.manifest.json",
     "mudancas": 6
    },
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": "supabase/functions/contabilizar-evento/index.ts",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "supabase/functions/notify-performance-alert/index.ts",
     "mudancas": 6
    }
   ],
