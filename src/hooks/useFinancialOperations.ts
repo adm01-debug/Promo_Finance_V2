@@ -18,6 +18,7 @@ export interface Movimentacao {
   categoria_id?: string | null;
   conta_pagar_id?: string | null;
   conta_receber_id?: string | null;
+  transferencia_id?: string | null;
   origem?: string | null;
   observacoes?: string | null;
   conciliada?: boolean | null;
