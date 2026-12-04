@@ -23,6 +23,8 @@ import {
   queryReadOnlyCatalog,
   readEnv,
   runCanonicalDbGates,
+  ALLOWED_WRITE_WITHOUT_ROLE_POLICIES,
+  evaluateWriteWithoutRolePolicies,
 } from "./test-canonical-db-gates.mjs";
 
 test("evaluateRequiredMigrations falha quando uma migration obrigatória some", () => {
@@ -151,6 +153,13 @@ test("runCanonicalDbGates valida snapshot offline consistente", async () => {
       cmd: entry.cmd,
       roles_csv: entry.rolesCsv,
     })),
+    writePolicyRows: ALLOWED_WRITE_WITHOUT_ROLE_POLICIES.map((entry) => ({
+      tablename: entry.tableName,
+      policyname: entry.policyName,
+      cmd: entry.cmd,
+      roles_csv: entry.rolesCsv,
+      tem_papel: false,
+    })),
     constraintRows: [
       {
         definition: "CHECK (source IN ('query_telemetry', 'pg_stat_statements', 'cron'))",
@@ -175,6 +184,7 @@ test("runCanonicalDbGates valida snapshot offline consistente", async () => {
   assert.equal(summary.migrations.checked, 6);
   assert.equal(summary.functions.checked, EXPECTED_FUNCTION_PRIVILEGES.length);
   assert.equal(summary.literalTruePolicies.checked, ALLOWED_LITERAL_TRUE_POLICIES.length);
+  assert.equal(summary.writeWithoutRolePolicies.checked, ALLOWED_WRITE_WITHOUT_ROLE_POLICIES.length);
 });
 
 test("runCanonicalDbGates falha fechado em erro HTTP sem vazar token", async () => {
@@ -232,6 +242,13 @@ function snapshotSao() {
       cmd: entry.cmd,
       roles_csv: entry.rolesCsv,
     })),
+    writePolicyRows: ALLOWED_WRITE_WITHOUT_ROLE_POLICIES.map((entry) => ({
+      tablename: entry.tableName,
+      policyname: entry.policyName,
+      cmd: entry.cmd,
+      roles_csv: entry.rolesCsv,
+      tem_papel: false,
+    })),
     constraintRows: [{ definition: "CHECK (source IN ('query_telemetry', 'pg_stat_statements', 'cron'))" }],
     anonWriteGrants: ALLOWED_ANON_WRITE_GRANTS.map((entry) => ({
       tablename: entry.tableName,
@@ -248,6 +265,7 @@ test("snapshot são aprova em cada avaliador isolado", () => {
   assert.equal(evaluateFixedPolicies(s.fixedPolicies).checked, EXPECTED_FIXED_POLICIES.length);
   assert.equal(evaluateLiteralTruePolicies(s.literalTruePolicies).checked, ALLOWED_LITERAL_TRUE_POLICIES.length);
   assert.equal(evaluateAnonWriteGrants(s.anonWriteGrants).checked, ALLOWED_ANON_WRITE_GRANTS.length);
+  assert.equal(evaluateWriteWithoutRolePolicies(s.writePolicyRows).checked, ALLOWED_WRITE_WITHOUT_ROLE_POLICIES.length);
   assert.equal(evaluatePerformanceAlertConstraint(s.constraintRows).checked, 1);
 });
 
@@ -419,6 +437,36 @@ test("queryReadOnlyCatalog falha fechado em resposta malformada e só consulta o
   }
 });
 
+// O allowlist do gate 042 lista justamente as policies que NÃO exigem papel.
+test("evaluateWriteWithoutRolePolicies reprova policy frouxa ao lado de irmã com papel", () => {
+  const rows = [
+    { tableName: "fiscal", policyName: "fiscal_update_com_papel", cmd: "UPDATE", rolesCsv: "authenticated", temPapel: true },
+    { tableName: "fiscal", policyName: "fiscal_update_frouxa", cmd: "UPDATE", rolesCsv: "authenticated", temPapel: false },
+  ];
+  assert.throws(
+    () => evaluateWriteWithoutRolePolicies(rows, []),
+    /fiscal: fiscal_update_frouxa \(UPDATE\).*anula fiscal_update_com_papel \(UPDATE\)/,
+  );
+});
+
+test("evaluateWriteWithoutRolePolicies aprova tabela em que toda escrita é sem papel ou de leitura", () => {
+  const rows = [
+    { tableName: "tenant", policyName: "tenant_insert", cmd: "INSERT", rolesCsv: "authenticated", temPapel: false },
+    { tableName: "tenant", policyName: "leitura", cmd: "SELECT", rolesCsv: "authenticated", temPapel: false },
+    { tableName: "outra", policyName: "escrita", cmd: "UPDATE", rolesCsv: "authenticated", temPapel: true },
+  ];
+  assert.equal(evaluateWriteWithoutRolePolicies(rows, []).checked, 3);
+});
+
+test("evaluateWriteWithoutRolePolicies aprova a frouxa que está na allowlist e reprova quando ela sai dela", () => {
+  const rows = [
+    { tableName: "asaas_config", policyName: "asaas_config_update_admin", cmd: "UPDATE", rolesCsv: "authenticated", temPapel: false },
+    { tableName: "asaas_config", policyName: "asaas_config_manage", cmd: "ALL", rolesCsv: "authenticated", temPapel: true },
+  ];
+  assert.equal(evaluateWriteWithoutRolePolicies(rows).checked, 2);
+  assert.throws(() => evaluateWriteWithoutRolePolicies(rows, []), /asaas_config_update_admin/);
+});
+
 test("runCanonicalDbGates reprova cada consulta adulterada do snapshot", async () => {
   const casos = {
     migrations: [(s) => { s.migrations = s.migrations.slice(1); }, /Migrations obrigatórias ausentes/],
@@ -428,6 +476,12 @@ test("runCanonicalDbGates reprova cada consulta adulterada do snapshot", async (
     literalTruePolicies: [(s) => { s.literalTruePolicies.push({ tablename: "clientes", policyname: "aberta", cmd: "ALL", roles_csv: "authenticated" }); }, /literal-true fora do baseline/],
     constraintRows: [(s) => { s.constraintRows = []; }, /performance_alerts_source_check/],
     anonWriteGrants: [(s) => { s.anonWriteGrants.push({ tablename: "clientes", grantee: "anon", privilege_type: "DELETE" }); }, /Grants de escrita anônima fora do baseline/],
+    writePolicyRows: [(s) => {
+      s.writePolicyRows.push(
+        { tablename: "clientes", policyname: "clientes_com_papel", cmd: "UPDATE", roles_csv: "authenticated", tem_papel: true },
+        { tablename: "clientes", policyname: "frouxa_sem_papel", cmd: "UPDATE", roles_csv: "authenticated", tem_papel: false },
+      );
+    }, /clientes: frouxa_sem_papel.*anula clientes_com_papel/],
   };
   await runCanonicalDbGates({ env: ENV_OK, fetchImpl: buildFetchMock(snapshotSao()) });
   for (const [nome, [adulterar, mensagem]] of Object.entries(casos)) {
@@ -481,6 +535,9 @@ function buildFetchMock(payloads) {
     }
     if (query.includes("performance_alerts_source_check")) {
       return jsonResponse(payloads.constraintRows);
+    }
+    if (query.includes("AS tem_papel")) {
+      return jsonResponse(payloads.writePolicyRows);
     }
     if (query.includes("pg_catalog.btrim(COALESCE(qual, ''))")) {
       return jsonResponse(payloads.literalTruePolicies);

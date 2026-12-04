@@ -57,7 +57,7 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 | 039   | notas_fiscais_ocr: trocar a policy FOR ALL sem papel por uma policy por… | 1    | sim       | aplicada  | [#712](https://github.com/adm01-debug/Promo_Finance_V2/pull/712) | —         | ver bloco `039`; aplicada em produção em 2026-12-03                   |
 | 040   | fechamentos_tributarios: exigir papel para inserir e alterar fechamento  | 1    | sim       | aplicada  | [#712](https://github.com/adm01-debug/Promo_Finance_V2/pull/712) | —         | ver bloco `040`; aplicada em produção em 2026-12-03                   |
 | 041   | clientes: exigir papel para alterar e apagar cliente                     | 1    | sim       | em PR     | [#713](https://github.com/adm01-debug/Promo_Finance_V2/pull/713) | —         | ver bloco `041`                                                      |
-| 042   | Gate: policy de escrita sem papel ao lado de policy de escrita com…      | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
+| 042   | Gate: policy de escrita sem papel ao lado de policy de escrita com papel | 1    | sim       | em PR     | —                                                                                                  | —         | —                                                                    |
 | 043   | acessos_suspeitos e analises_credito: remover o escape empresa_id IS…    | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 044   | Gate: policy nova com empresa_id IS NULL no predicado reprova a PR       | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 045   | log_sso_onboarding_event: so aceitar o e-mail do proprio chamador        | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
@@ -1012,8 +1012,26 @@ As 23 policies de `rls.no_overpermissive_true` são nominais: `aliquotas_interes
 **Status**: migration escrita, PR aberta — DDL não aplicado (regra 8: DDL aplica pelo fluxo do repo, não por script). Etapa fica `em PR` até o apply e o `bun run test:run` do módulo de clientes no CI.
 
 ---
-## Desvios
 
+
+### 042 · Gate reprova policy de escrita sem papel ao lado de outra que exige papel
+
+**O que muda:** `scripts/security/test-canonical-db-gates.mjs` passa a consultar `pg_catalog.pg_policies` para toda policy de escrita (`ALL`/`INSERT`/`UPDATE`/`DELETE`) concedida a `authenticated` e a marcar cada uma com `tem_papel` (predicado `qual`/`with_check` contendo `has_role`/`has_any_role`). `evaluateWriteWithoutRolePolicies` reprova quando, na **mesma tabela**, existe policy frouxa (sem papel) ao lado de policy com papel: o Postgres avalia as policies permissivas com `OR`, então a frouxa anula a restrição da outra. As 44 frouxas medidas hoje em produção entram em `ALLOWED_WRITE_WITHOUT_ROLE_POLICIES` (estado real, sem esconder o desvio: o gate reprova qualquer frouxa nova que nasça ao lado de uma policy com papel).
+
+**Escopo:** só o script de gate e seus testes. Nenhuma policy, migration ou workflow alterado — a remoção das frouxas é de etapas próprias.
+
+**Medição em produção (2026-12-04, `bwwbeyolnnzppeuhgkcd`):** 369 policies de escrita com `authenticated`; **29 tabelas** com conflito; **44** policies frouxas (asaas_config 3, clientes 5, entregas_obrigacoes 3, user_passkeys 3, webauthn_challenges 3, conformidade_snapshots 2, split_payment_transacoes 2, user_devices 2, demais 1 cada).
+
+**Evidência:**
+- `node --test scripts/security/test-canonical-db-gates.test.mjs` → **28 pass, 0 fail** (3 testes novos: avaliador isolado, allowlist/não-allowlist, adulteração do snapshot).
+- Gate ao vivo contra produção: `✅ Gate canônico validado. Projeto: bwwbeyolnnzppeuhgkcd Migrations: 6 Funções sensíveis: 18 Policies corrigidas: 4 Policies literal-true allowlisted: 34 Grants anon allowlisted: 1 Policies de escrita sem papel allowlisted: 369`.
+
+**Regressão coberta:** o caso de adulteração do snapshot agora injeta na fixture par `clientes_com_papel` (`tem_papel: true`) + `frouxa_sem_papel` (`tem_papel: false`) e exige a rejeição `clientes: frouxa_sem_papel ... anula clientes_com_papel`. Sem a linha frouxa, o gate aceita (caminho feliz do teste).
+
+---
+
+
+## Desvios
 | Data       | Etapa | O que mudou | Motivo | Autorizou |
 | ---------- | ----- | ----------- | ------ | --------- |
 | 2026-12-02 | 034   | Nenhum dos cinco índices foi criado; status `dispensada` | Os 5 índices já existem em produção, com o nome exato do plano (evidência no bloco `034`) | plano (`04-PLANO.md` §"se já existir, pule") |
@@ -1055,3 +1073,4 @@ No PR da etapa, junto com a migration ou o código:
 4. Etapa com `Precisa de aprovação humana: sim` só vira `concluída` se o item 3 vier acompanhado do aval registrado em "Decisões registradas" (data + quem autorizou). Sem o registro, o status fica `bloqueada` com o motivo.
 
 Uma etapa cuja evidência não pôde ser produzida (sem acesso, ambiente indisponível) fica `bloqueada` com o motivo escrito — **nunca** `concluída` por inferência.
+
