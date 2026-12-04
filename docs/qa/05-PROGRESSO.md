@@ -1551,8 +1551,10 @@ padrão do `supabase-linter.yml:50`), então PRs não ficam presas esperando apr
 
 O job que dispara stress real contra produção (a service_role ignora RLS e todo o isolamento por
 `empresa_id`) passou a declarar `environment: Production-Ops`, o mesmo gate de aprovação já usado por
-`prod-migrate.yml:86`, `functions-deploy.yml:147` e `supabase-admin-ops.yml:50`. Como o job só inicia com
-`vars.ENABLE_PRODUCTION_SIMULATION_AUDIT == 'true'` — janela autorizada — a aprovação não vira atrito.
+`prod-migrate.yml:86`, `functions-deploy.yml:147` e `supabase-admin-ops.yml:50`. Esse environment TEM
+`required_reviewers` (medido em 2026-12-04), então o job fica `pending` até a aprovação — aceitável porque
+só inicia com `vars.ENABLE_PRODUCTION_SIMULATION_AUDIT == 'true'`, isto é, numa janela autorizada. O
+opt-in continua sendo a variável: fora da janela o job nem entra na fila.
 A condição `if:`, a variável e o payload do curl ficaram intocados; os secrets seguem no nível de
 repositório até a etapa 110, então nada quebra.
 

@@ -863,9 +863,11 @@ jobs:
     needs: [quality-gate, e2e-critical, e2e-destructive, e2e-financeiro]
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    # A service_role ignora RLS e todo o isolamento por empresa_id: os secrets vivem no
-    # environment Production-Ops, que tem gate de aprovação. O job só roda numa janela
-    # autorizada (vars.ENABLE_PRODUCTION_SIMULATION_AUDIT), então a aprovação é ganho.
+    # A service_role ignora RLS e TODO o isolamento por empresa_id, então ela não pode ser
+    # lida por secret de repositório (injetável por qualquer workflow, inclusive um de PR).
+    # O environment é o Production-Ops. Atenção: ele tem required_reviewers, então este job
+    # só inicia depois da aprovação — desejável aqui, porque ele roda em janela autorizada
+    # (vars.ENABLE_PRODUCTION_SIMULATION_AUDIT), mas o job fica pending até alguém aprovar.
     environment: Production-Ops
     steps:
       - name: Trigger Simulation Audit
