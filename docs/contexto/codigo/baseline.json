@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d45e2ca5fc121eed466c401156c63e574029beed",
+  "commit": "714a94569c0c0bedf7da0f757caaaeec4addfe33",
   "branch": "main",
-  "data_commit": "2026-12-03T21:44:09-03:00",
+  "data_commit": "2026-12-03T21:59:02-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "714a945",
+    "data": "2026-12-03",
+    "assunto": "fix(edge): resolverEmpresaDoUsuario em _shared, alerta do Bling com destinatário e source sem handler reagendado (etapas"
+   },
    {
     "sha": "d45e2ca",
     "data": "2026-12-03",
@@ -126,14 +131,9 @@
     "sha": "8a79942",
     "data": "2026-12-02",
     "assunto": "fix: barra inferior marca o item certo em rota filha e ganha rótulos acessíveis (#691)"
-   },
-   {
-    "sha": "8e213c1",
-    "data": "2026-12-02",
-    "assunto": "fix: MFA e sessões deixam de falhar em silêncio (E-056) (#690)"
    }
   ],
-  "arquivos_mudados_7d": 1265,
+  "arquivos_mudados_7d": 1269,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 155
+    "mudancas": 157
    },
    {
     "pasta": "src/pages/tributario",
@@ -202,11 +202,11 @@
     "mudancas": 21
    },
    {
-    "arquivo": "bun.lock",
-    "mudancas": 19
+    "arquivo": "docs/qa/05-PROGRESSO.md",
+    "mudancas": 20
    },
    {
-    "arquivo": "docs/qa/05-PROGRESSO.md",
+    "arquivo": "bun.lock",
     "mudancas": 19
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4467,
-  "arquivos_codigo": 2830,
-  "linhas_codigo": 499932,
+  "arquivos_total": 4471,
+  "arquivos_codigo": 2834,
+  "linhas_codigo": 500274,
   "rotas": 131,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 321,
   "migrations": 1116,
   "cron_jobs": 30,
-  "testes": 726,
+  "testes": 728,
   "workflows": 20,
   "scripts": 119,
   "docs_md": 237
@@ -731,8 +731,8 @@
    "linhas": 1096
   },
   "supabase/functions": {
-   "arquivos": 317,
-   "linhas": 65289
+   "arquivos": 321,
+   "linhas": 65631
   },
   "supabase/tests": {
    "arquivos": 2,
@@ -801,12 +801,12 @@
    "linhas": 989
   },
   {
-   "arquivo": "supabase/functions/bitrix24-sync/index.ts",
-   "linhas": 963
-  },
-  {
    "arquivo": "supabase/functions/_shared/tributario-logic.ts",
    "linhas": 960
+  },
+  {
+   "arquivo": "supabase/functions/bitrix24-sync/index.ts",
+   "linhas": 939
   },
   {
    "arquivo": "supabase/functions/whatsapp-ia-proativo/index.ts",
@@ -854,7 +854,7 @@
   }
  ],
  "qualidade": {
-  "any": 374,
+  "any": 375,
   "console_log": 240,
   "ts_ignore": 2,
   "eslint_disable": 1,

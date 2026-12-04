@@ -22,8 +22,8 @@
   ],
   "testes": [
    "co-localizado (__tests__) (472)",
-   "outro (132)",
-   "co-localizado (*.test) (78)"
+   "outro (133)",
+   "co-localizado (*.test) (79)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(edge): resolverEmpresaDoUsuario em _shared, alerta do Bling com destinatário e source sem handler reagendado (etapas 062/067/069) (#695)",
    "fix(ci): Gates #28/#29 de integridade rodam no CI em modo diagnóstico (#710)",
    "fix(db): RLS de notas_fiscais_ocr e fechamentos_tributarios passa a exigir papel (#712)",
    "fix(audit): fecha escrita direta em audit_logs e migra front para a RPC log_audit (#704)",
-   "chore(deps): Bump actions/download-artifact from 4.3.0 to 8.0.2 (#662)",
-   "chore(deps): Bump actions/cache from 5.1.0 to 6.1.0 (#664)"
+   "chore(deps): Bump actions/download-artifact from 4.3.0 to 8.0.2 (#662)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

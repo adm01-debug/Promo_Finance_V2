@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 726,
+ "total": 728,
  "por_tipo": {
   "contrato": 14,
   "e2e": 37,
   "pytest": 31,
-  "unit": 636
+  "unit": 638
  },
  "onde_ficam": [
   {
@@ -19,11 +19,11 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 132
+   "arquivos": 133
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 78
+   "arquivos": 79
   },
   {
    "padrao": "e2e/",
@@ -5798,6 +5798,15 @@
    "casos": 8
   },
   {
+   "arquivo": "supabase/functions/_shared/empresa-usuario_test.ts",
+   "tipo": "unit",
+   "linhas": 49,
+   "testa": [
+    "supabase/functions/_shared/empresa-usuario.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "supabase/functions/_shared/http-errors_test.ts",
    "tipo": "unit",
    "linhas": 123,
@@ -6081,6 +6090,16 @@
    "linhas": 178,
    "testa": [
     "supabase/functions/bitrix24-webhook/index.ts"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "supabase/functions/bling-webhook/alertas.test.ts",
+   "tipo": "unit",
+   "linhas": 141,
+   "testa": [
+    "supabase/functions/_shared/webhook-idempotency.ts",
+    "supabase/functions/bling-webhook/alertas.ts"
    ],
    "casos": 5
   },
@@ -6635,13 +6654,13 @@
   {
    "arquivo": "supabase/functions/webhook-retry-worker/index.test.ts",
    "tipo": "unit",
-   "linhas": 117,
+   "linhas": 149,
    "testa": [
     "supabase/functions/_shared/auth-guard.ts",
     "supabase/functions/_shared/testing/contract-harness.ts",
     "supabase/functions/webhook-retry-worker/index.ts"
    ],
-   "casos": 6
+   "casos": 7
   },
   {
    "arquivo": "supabase/functions/webhook-simulator/contract_test.ts",
@@ -7257,6 +7276,7 @@
   "supabase/functions/_shared/cors.ts": 3,
   "supabase/functions/_shared/credito/regras.ts": 1,
   "supabase/functions/_shared/edge-observability.ts": 1,
+  "supabase/functions/_shared/empresa-usuario.ts": 1,
   "supabase/functions/_shared/fuzzer.ts": 2,
   "supabase/functions/_shared/http-errors.ts": 1,
   "supabase/functions/_shared/load-tester.ts": 1,
@@ -7285,6 +7305,7 @@
   "supabase/functions/_shared/validation.ts": 5,
   "supabase/functions/_shared/versioned-contract.ts": 1,
   "supabase/functions/_shared/webhook-auth.ts": 3,
+  "supabase/functions/_shared/webhook-idempotency.ts": 1,
   "supabase/functions/_shared/webhook-pipeline.ts": 1,
   "supabase/functions/_shared/zod-json-schema.ts": 1,
   "supabase/functions/_shared/zod.ts": 7,
@@ -7296,6 +7317,7 @@
   "supabase/functions/asaas-webhook/index.ts": 3,
   "supabase/functions/benchmarking-setorial/index.ts": 1,
   "supabase/functions/bitrix24-webhook/index.ts": 2,
+  "supabase/functions/bling-webhook/alertas.ts": 1,
   "supabase/functions/bling-webhook/index.ts": 2,
   "supabase/functions/calcular-slo-metrics-diario/index.ts": 1,
   "supabase/functions/categorizar-despesa/index.ts": 1,

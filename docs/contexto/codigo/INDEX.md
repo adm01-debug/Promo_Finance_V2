@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d45e2ca5fc121eed466c401156c63e574029beed` (2026-12-03T21:44:09-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `714a94569c0c0bedf7da0f757caaaeec4addfe33` (2026-12-03T21:59:02-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2700), SQL (1191), Markdown (237), JSON (96), JavaScript (86), Python (46), Shell (29), YAML (26)
+- linguagens: TypeScript (2704), SQL (1191), Markdown (237), JSON (96), JavaScript (86), Python (46), Shell (29), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4467 |
-| arquivos_codigo | 2830 |
-| linhas_codigo | 499932 |
+| arquivos_total | 4471 |
+| arquivos_codigo | 2834 |
+| linhas_codigo | 500274 |
 | rotas | 131 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 321 |
 | migrations | 1116 |
 | cron_jobs | 30 |
-| testes | 726 |
+| testes | 728 |
 | workflows | 20 |
 | scripts | 119 |
 | docs_md | 237 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (779), src/pages (209), src/hooks (3)
 - hooks: src/hooks (250), src/components (28), src/pages (5)
 - servicos_logica: src/lib (295), scripts/graphify (7), src/integrations (3)
-- testes: co-localizado (__tests__) (472), outro (132), co-localizado (*.test) (78)
+- testes: co-localizado (__tests__) (472), outro (133), co-localizado (*.test) (79)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/integrity (18), scripts/security (16), scripts/ci (15)
@@ -305,10 +305,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `asaas-proxy` (verify_jwt=false) — tabelas: asaas_audit_trail, asaas_config, asaas_credit_risk_analysis, asaas_customers, asaas_payment_links, asaas_payments, asaas_reconciliation_suggestions, asaas_sync_queue, asaas_transfers, clientes, contas_receber, user_empresas, user_roles; chamada por 4 arquivo(s) do front
 - `asaas-webhook` (verify_jwt=false) — tabelas: asaas_audit_trail, asaas_payments, asaas_transfers, contas_receber; chamada por 0 arquivo(s) do front
 - `benchmarking-setorial` (verify_jwt=false) — tabelas: -; chamada por 1 arquivo(s) do front
-- `bitrix24-sync` — tabelas: bitrix_field_mappings, bitrix_oauth_tokens, bitrix_sync_logs, clientes, contas_receber, elisao_tarefas_acionaveis, user_empresas; chamada por 3 arquivo(s) do front
+- `bitrix24-sync` — tabelas: bitrix_field_mappings, bitrix_oauth_tokens, bitrix_sync_logs, clientes, contas_receber, elisao_tarefas_acionaveis; chamada por 3 arquivo(s) do front
 - `bitrix24-webhook` (verify_jwt=false) — tabelas: -; chamada por 1 arquivo(s) do front
 - `bling-proxy` (verify_jwt=false) — tabelas: bling_tokens, user_roles; chamada por 2 arquivo(s) do front
-- `bling-webhook` (verify_jwt=false) — tabelas: alertas; chamada por 0 arquivo(s) do front
+- `bling-webhook` (verify_jwt=false) — tabelas: alertas, bling_tokens, profiles; chamada por 0 arquivo(s) do front
 - `calcular-health-score-operacional` — tabelas: alertas, apuracoes_tributarias, contas_bancarias, contas_receber, empresas, health_scores_operacionais, solicitacoes_lgpd, transacoes_bancarias, user_empresas; chamada por 1 arquivo(s) do front
 - `calcular-slo-metrics-diario` — tabelas: slo_metrics_diarias, vw_edge_health; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `calculo-iva` — tabelas: -; chamada por 0 arquivo(s) do front — **ÓRFÃ**
@@ -478,8 +478,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - scripts/integrity/baseline/schema-counts.json (21)
+- docs/qa/05-PROGRESSO.md (20)
 - bun.lock (19)
-- docs/qa/05-PROGRESSO.md (19)
 - package.json (18)
 - scripts/integrity/baseline/expected-policies.json (16)
 - src/integrations/supabase/types.ts (10)
@@ -652,6 +652,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-03 `714a945` fix(edge): resolverEmpresaDoUsuario em _shared, alerta do Bling com destinatário e source sem handler reagendado (etapas
 - 2026-12-03 `d45e2ca` fix(ci): Gates #28/#29 de integridade rodam no CI em modo diagnóstico (#710)
 - 2026-12-03 `382cb8d` fix(db): RLS de notas_fiscais_ocr e fechamentos_tributarios passa a exigir papel (#712)
 - 2026-12-03 `f608590` fix(audit): fecha escrita direta em audit_logs e migra front para a RPC log_audit (#704)
@@ -666,7 +667,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-03 `d246d4d` fix(teste): inline do zod no vitest resolve import quebrado (#703)
 - 2026-12-03 `e41cbbe` chore(deps): bumps pendentes do dependabot em uma única PR (#709)
 - 2026-12-03 `4068f50` docs(qa): matriz papel -> capacidade derivada das policies reais (etapa 015) (#708)
-- 2026-12-03 `dc25f9e` fix(ci): baseline de policies em 589 destrava o Quality Gate (#705)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

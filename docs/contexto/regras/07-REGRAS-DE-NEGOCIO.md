@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d45e2ca5fc` · branch `main` · 2026-12-04 00:53 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `714a94569c` · branch `main` · 2026-12-04 01:34 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5023,12 +5023,14 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | 500 | `src/pages/AuditLogs.tsx` |
 | 500 | `src/pages/admin/ScimAudit.tsx` |
 | 200 | `src/pages/configuracoes/HistoricoNotificacoes.tsx` |
+| 1 | `supabase/functions/_shared/empresa-usuario.ts` |
 | 1 | `supabase/functions/_shared/validation.ts` |
 | 1 | `supabase/functions/asaas-proxy/index.ts` |
 | 10 | `supabase/functions/asaas-proxy/index.ts` |
 | 20 | `supabase/functions/asaas-proxy/index.ts` |
 | 1 | `supabase/functions/bitrix24-sync/index.ts` |
 | 1 | `supabase/functions/bling-proxy/index.ts` |
+| 1 | `supabase/functions/bling-webhook/alertas.ts` |
 | 1 | `supabase/functions/calcular-health-score-operacional/index.ts` |
 | 12 | `supabase/functions/comparar-benchmark-setorial/index.ts` |
 | 1 | `supabase/functions/consulta-tributaria/index.ts` |
@@ -5374,7 +5376,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Falha ao gerar link | `src/components/contabilidade/SpedEcfHistorico.tsx` |
 | Falha: ${e instanceof Error ? e.message :  | `src/components/contabilidade/SpedEcfHistorico.tsx` |
 | ; import {   Dialog,   DialogContent,   DialogDescription,   DialogHeader,   DialogTitle, } from  | `src/components/contabilidade/ValidacoesPreSpedDialog.tsx` |
-| … +847 linhas — lista completa em `context.json` | |
+| … +853 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5434,7 +5436,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261101120500_rls_elisao_catalogo.sql` |
 | `admin_global` | `supabase/migrations/20261101120500_rls_elisao_catalogo.sql` |
 
-## K. Testes como especificação (5642 testes em 539 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5648 testes em 540 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5727,6 +5729,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `supabase/functions/reprocessar-creditos-ibscbs/__tests__/reprocessar_test.ts` | 7 | montarCreditos — nota 2026 destacada gera credito informativo (saldo 0) · montarCreditos — nota 2027+ destacada gera credito apropriavel (saldo cheio) · montarCreditos — sem grupo nao inventa credito · montarCreditos — grupo presente com valores zerados nao gera credito … |
 | `supabase/functions/upload-anexo/index.test.ts` | 7 | upload-anexo: 405 fora de POST · upload-anexo: anônimo não chega ao Zod nem ao banco · upload-anexo: corpo que não é multipart vira 422 (antes 500) · upload-anexo: ${nome} → ${status} ${codigo} … |
 | `supabase/functions/validar-token-contador/index.test.ts` | 7 | validar-token-contador: token ausente ou curto é 422 de contrato · validar-token-contador: assinatura com outra chave é 401 (E-166) · validar-token-contador: sem nenhuma chave configurada falha fechado (401) · validar-token-contador: com a chave dedicada, a service role não valida … |
+| `supabase/functions/webhook-retry-worker/index.test.ts` | 7 | webhook-retry-worker: 405 fora de POST (E-166) · webhook-retry-worker: sem credencial interna é 401 e não desenfileira · webhook-retry-worker: limit fora do contrato é 422 · webhook-retry-worker: reenvia o Asaas com o token e marca sucesso … |
 | `src/__tests__/App.rotas-debug.test.tsx` | 6 | rotas de diagnóstico (E-009 / N-004) · em produção, %s cai no NotFound · em DEV, /theme-diagnostics continua disponível · /status segue pública em produção (página de status intencional) … |
 | `src/components/admin/__tests__/fiscal-health-ibscbs.test.tsx` | 6 | FiscalHealthBadge -- metrica IBS/CBS nao fabricada (etapa 57) · sem empresaId -> badge IBS/CBS nao aparece · com empresaId mas sem verificacao previa -> badge IBS/CBS nao aparece · 20 de 100 sem IBS/CBS -> exibe IBS/CBS 80% … |
 | `src/components/auth/__tests__/ProtectedRoute.papel.test.tsx` | 6 | ProtectedRoute + papel · mostra carregando enquanto o papel não resolveu, sem  · libera a rota quando o papel chega · usuário visualizador recebe  … |
@@ -5737,8 +5740,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/components/ui/__tests__/confirm-dialog.foco.test.tsx` | 6 | ConfirmDialog — gestão de foco · ao abrir, o foco vai para Cancelar · Tab no último controle volta para o primeiro (não escapa do diálogo) · Shift+Tab no primeiro controle vai para o último … |
 | `src/hooks/__tests__/AuthProvider.papel.test.tsx` | 6 | AuthProvider — papel efetivo por empresa (E-032) · admin em A sem vínculo em B: em B hasRole([ · na empresa A (com vínculo admin) hasRole([ · troca A→B: papel de A não vale em B enquanto a resposta de B não chega … |
 | `src/hooks/__tests__/escopoEmpresa.failClosed.test.tsx` | 6 | E-051 — escopo de empresa fail-closed · sem empresa ativa → supabase.from não é chamado · com empresa ativa → toda consulta filtra pela empresa · sem empresa (%s) → supabase.from não é chamado … |
-| `src/hooks/__tests__/queryKeys.factory.test.tsx` | 6 | E-049 prefetch do boot acerta a chave dos consumidores · contas bancárias e centros de custo: consumidor lê do cache, sem nova busca · E-046 prefetch de empresas não contamina useEmpresas() · prefetch grava a projeção mínima em outra chave; useEmpresas busca select( … |
-| … +239 linhas — lista completa em `context.json` | | |
+| … +240 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6362,4 +6364,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Campo 5: FFFFVVVVVVVVVV (14 dígitos - fator vencimento + valor) | `src/lib/barcode-parser.ts` |
 | Posição 6-9: Fator de vencimento | `src/lib/barcode-parser.ts` |
 | Fator de vencimento (posições 6-9) | `src/lib/barcode-parser.ts` |
-| … +655 linhas — lista completa em `context.json` | |
+| … +657 linhas — lista completa em `context.json` | |

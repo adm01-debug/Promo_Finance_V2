@@ -11869,7 +11869,8 @@
    },
    "usada_no_front": 0,
    "usada_em_edges": [
-    "bling-proxy"
+    "bling-proxy",
+    "bling-webhook"
    ],
    "triggers": [
     "set_bling_tokens_updated_at",
@@ -36863,6 +36864,7 @@
    },
    "usada_no_front": 13,
    "usada_em_edges": [
+    "bling-webhook",
     "convidar-usuario",
     "digest-silenciamentos-erro",
     "enviar-digest-conformidade",
@@ -47943,7 +47945,6 @@
     "_shared",
     "api-keys-manage",
     "asaas-proxy",
-    "bitrix24-sync",
     "calcular-health-score-operacional",
     "comparar-benchmark-setorial",
     "contabilizar-evento",

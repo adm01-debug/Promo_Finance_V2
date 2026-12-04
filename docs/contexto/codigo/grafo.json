@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2112,
- "arestas": 9111,
+ "nos": 2114,
+ "arestas": 9113,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -273,6 +273,7 @@
   "src/lib/tributario/natureza-operacao.ts",
   "supabase/functions/asaas-proxy/test_plan.ts",
   "supabase/functions/bitrix24-webhook/schema.ts",
+  "supabase/functions/bling-webhook/alertas.ts",
   "supabase/functions/bling-webhook/schema.ts",
   "supabase/functions/external-data/validate_contract.ts",
   "supabase/functions/sso-test-login/mocks.ts",
