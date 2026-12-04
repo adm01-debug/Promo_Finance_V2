@@ -1,6 +1,6 @@
 import { useState, useMemo, useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { List as FixedSizeList, useListRef, type RowComponentProps } from 'react-window';
 import { supabase } from '@/integrations/supabase/client';
 import { useHighlightFromUrl } from '@/hooks/useHighlightFromUrl';
@@ -61,6 +61,31 @@ const COL_WIDTHS = {
   conciliada: 'w-[110px]',
 };
 
+// Movimentação é dado derivado (etapa 136): corrigir valor errado se faz no título ou na
+// transferência de origem. Este link é o caminho de volta — sem ele, "corrigir na origem" seria
+// instrução sem destino na interface. Três colunas nulas = origem não registrada, sem link.
+function OrigemLink({ mov }: { mov: Movimentacao }) {
+  const destino = mov.conta_pagar_id
+    ? { to: `/contas-pagar?highlight=${mov.conta_pagar_id}`, label: 'Ver título a pagar' }
+    : mov.conta_receber_id
+      ? { to: `/contas-receber?highlight=${mov.conta_receber_id}`, label: 'Ver título a receber' }
+      : mov.transferencia_id
+        ? { to: '/tesouraria', label: 'Ver transferência' }
+        : null;
+
+  if (!destino) return null;
+
+  return (
+    <Link
+      to={destino.to}
+      className="mt-0.5 block text-xs font-normal text-primary hover:underline"
+      data-testid="movimentacao-origem-link"
+    >
+      {destino.label}
+    </Link>
+  );
+}
+
 function MovimentacaoRow({ mov }: { mov: Movimentacao }) {
   return (
     <TableRow data-highlight-id={mov.id}>
@@ -81,7 +106,10 @@ function MovimentacaoRow({ mov }: { mov: Movimentacao }) {
           </Badge>
         )}
       </TableCell>
-      <TableCell className="max-w-[300px] truncate">{mov.descricao}</TableCell>
+      <TableCell className="max-w-[300px] truncate">
+        {mov.descricao}
+        <OrigemLink mov={mov} />
+      </TableCell>
       <TableCell className={COL_WIDTHS.origem}>
         <Badge variant="secondary" className="text-xs capitalize">
           {mov.origem || 'manual'}
