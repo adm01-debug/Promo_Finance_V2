@@ -227,7 +227,17 @@ export function useProcessarRegua() {
         );
       }
     },
-    onError: (e: Error) => toast.error(`Erro ao processar régua: ${e.message}`),
+    onError: (e: Error & { code?: string }) => {
+      // 0A000: o ramo de produção da RPC recusa a execução manual (etapa 096).
+      // Não é erro do usuário: informa onde a régua roda de verdade.
+      if (e.code === '0A000' || e.message?.includes('agendamento diário')) {
+        toast.info(
+          'A régua roda sozinha no agendamento diário. Para enviar agora, use “Processar Fila”.'
+        );
+        return;
+      }
+      toast.error(`Erro ao processar régua: ${e.message}`);
+    },
   });
 }
 

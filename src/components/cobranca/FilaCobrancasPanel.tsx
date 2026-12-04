@@ -79,7 +79,7 @@ export function FilaCobrancasPanel() {
             onClick={() =>
               processarRegua.mutate({ empresaId: currentEmpresaId ?? '', simulate: true })
             }
-            disabled={processarRegua.isPending}
+            disabled={!currentEmpresaId || processarRegua.isPending}
             variant="ghost"
             size="sm"
             className="gap-2 text-muted-foreground"
@@ -91,7 +91,7 @@ export function FilaCobrancasPanel() {
             onClick={() =>
               processarRegua.mutate({ empresaId: currentEmpresaId ?? '', simulate: false })
             }
-            disabled={processarRegua.isPending}
+            disabled={!currentEmpresaId || processarRegua.isPending}
             variant="outline"
             size="sm"
             className="gap-2"

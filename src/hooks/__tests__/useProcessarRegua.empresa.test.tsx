@@ -5,7 +5,8 @@
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import type { ReactNode } from 'react';
-import { renderHook, act } from '@testing-library/react';
+import { renderHook, act, waitFor } from '@testing-library/react';
+import { toast } from 'sonner';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 const { mockRpc } = vi.hoisted(() => ({ mockRpc: vi.fn() }));
@@ -59,5 +60,26 @@ describe('useProcessarRegua', () => {
       await result.current.mutateAsync({ empresaId: '', simulate: true }).catch(() => undefined);
     });
     expect(mockRpc).not.toHaveBeenCalled();
+  });
+
+  it('modo produção recusado pelo banco (0A000) informa onde a régua roda, sem "Erro"', async () => {
+    mockRpc.mockResolvedValueOnce({
+      data: null,
+      error: {
+        code: '0A000',
+        message:
+          'Execução manual da régua não disponível: a régua roda pelo agendamento diário (cron executar-regua-cobranca-diaria).',
+      },
+    });
+    const { result } = renderHook(() => useProcessarRegua(), { wrapper });
+    await act(async () => {
+      await result.current
+        .mutateAsync({ empresaId: 'emp-1', simulate: false })
+        .catch(() => undefined);
+    });
+    await waitFor(() => expect(toast.info).toHaveBeenCalled());
+    expect(String(vi.mocked(toast.info).mock.calls[0][0])).toContain('agendamento diário');
+    expect(toast.error).not.toHaveBeenCalled();
+    expect(toast.success).not.toHaveBeenCalled();
   });
 });
