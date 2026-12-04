@@ -61,7 +61,7 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 | 043   | acessos_suspeitos e analises_credito: remover o escape empresa_id IS…    | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 044   | Gate: policy nova com empresa_id IS NULL no predicado reprova a PR       | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 045   | log_sso_onboarding_event: so aceitar o e-mail do proprio chamador        | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 046   | get_retencao_politicas_status: exigir papel admin dentro da funcao       | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
+| 046   | get_retencao_politicas_status: exigir papel admin dentro da funcao       | 1    | sim       | aplicada  | —                                                                | —         | ver bloco `046`; guarda no corpo, DDL em produção em 2026-12-04   |
 | 047   | Gate 07_exec_grants: reconhecer auth.email() como guarda e declarar os…  | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 048   | RPCs pre-login de lockout e SSO: decidir com o dono o retorno uniforme…  | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 049   | empresa_membro_ativo passa a ser um wrapper de empresa_acessivel         | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
@@ -1049,6 +1049,22 @@ As 23 policies de `rls.no_overpermissive_true` são nominais: `aliquotas_interes
 
 **Desbloqueio:** `PROD_DB_URL` como secret/env na sessão (é o mesmo secret que os Gates #28/#29 da etapa 038 leem) ou aplicação da migration pelo dono. Nenhuma das duas depende de código.
 
+---
+
+### 046
+
+**Status: `aplicada em produção`.** `get_retencao_politicas_status` passa a exigir papel admin dentro da função.
+
+**Medição antes (2026-12-04):** `proacl = {postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}`, SECURITY DEFINER, STABLE, corpo sem `auth.uid()`/`has_role`. Ignora RLS, então a REST API devolvia a qualquer usuário logado o TTL, o volume e os vencidos de todas as tabelas de log. O único chamador de produto é `src/components/admin/telemetry/RetentionPoliciesPanel.tsx:81` (`useQuery` com o JWT do usuário), em `/admin` — por isso **não** se revogou o EXECUTE de `authenticated`: o painel deixaria de funcionar. A RPC continua executável e decide por papel.
+
+**Arquivo:** `supabase/migrations/20261204130000_get_retencao_politicas_status_exige_admin.sql`. Corpo virou plpgsql com `RAISE EXCEPTION 'Acesso negado' USING ERRCODE = '42501'` — texto reconhecido como guarda interna por `scripts/integrity/07_exec_grants.sql:45`, então a função sai de `secdef.guard_interno` sem entrar em allowlist. Assinatura, retorno `jsonb`, SECURITY DEFINER, STABLE e `SET search_path` idênticos aos de produção. `src/integrations/supabase/types.ts` intocado; o painel só consome `jsonb`.
+
+**Verificação:**
+1. `SELECT prosrc ~* 'has_role' AS tem_guard …` → **true** (era false). ACL e tipo de retorno inalterados.
+2. Prova de recusa com usuário **sem** papel admin (`visualizador`, `f7a409e0-…`) via `set_config('request.jwt.claims', …)` → **erro 42501 `Acesso negado`** em `PL/pgSQL function get_retencao_politicas_status() line 6 at RAISE`.
+3. A mesma sequência com um admin (`63a1efc0-…`) → **66 políticas** retornadas (`jsonb_array_length`), lista completa.
+
+**Reverter:** `CREATE OR REPLACE` com o corpo original (`SELECT jsonb_agg(...) FROM public.retencao_politicas`), registrado integral no cabeçalho da migration.
 ---
 
 ## Desvios
