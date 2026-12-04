@@ -180,9 +180,28 @@ const SEGREDO = 'segredo-de-teste-contrato';
 const UUID_USUARIO = '11111111-1111-4111-8111-111111111111';
 
 /** Segredo de webhook em `integration_secrets`, como `resolveSecret` lê. */
+/** Empresa usada pelas fixtures de webhook (ver bling-webhook/__contracts__). */
+const EMPRESA_FIXTURE = 'empresa-anonimizada-0001';
+
 function bancoDeWebhook(provedor: string) {
   return fakeSupabase({
-    tabelas: { integration_secrets: [{ chave: `${provedor}_webhook_secret`, valor: SEGREDO }] },
+    tabelas: {
+      integration_secrets: [{ chave: `${provedor}_webhook_secret`, valor: SEGREDO }],
+      // O bling-webhook grava alerta roteado por empresa (criarAlertaBling):
+      // sem empresa conectada e sem destinatário o evento vira retry.
+      ...(provedor === 'bling'
+        ? {
+            bling_tokens: [{ empresa_id: EMPRESA_FIXTURE }],
+            profiles: [
+              {
+                id: '00000000-0000-4000-8000-000000000001',
+                empresa_id: EMPRESA_FIXTURE,
+                role: 'admin',
+              },
+            ],
+          }
+        : {}),
+    },
     unicos: { webhook_nonce: ['source', 'nonce'] },
     rpc: rpcsWebhook(),
   });
