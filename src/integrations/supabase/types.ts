@@ -19589,6 +19589,26 @@ export type Database = {
         }
         Returns: string
       }
+      registrar_pagamento_titulo: {
+        Args: {
+          p_conta_bancaria_id?: string
+          p_conta_pagar_id: string
+          p_data?: string
+          p_observacoes?: string
+          p_valor: number
+        }
+        Returns: undefined
+      }
+      registrar_recebimento_titulo: {
+        Args: {
+          p_conta_bancaria_id?: string
+          p_conta_receber_id: string
+          p_data?: string
+          p_observacoes?: string
+          p_valor: number
+        }
+        Returns: undefined
+      }
       registrar_evento_pagar: {
         Args: {
           p_conta_id: string
