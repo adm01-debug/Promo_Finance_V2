@@ -85,14 +85,14 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 | 067   | bling-webhook: criar o helper criarAlertaBling com destinatário,…        | 1    | não       | em PR     | `claude/chore-gate-exec-grants-261204-1400` (PR #718) | —         | helper `criarAlertaBling` + 5 testes; ver bloco `067` |
 | 068   | bling-webhook: trocar os 10 INSERTs em alertas pelo helper, para o…      | 1    | não       | em PR     | `claude/chore-gate-exec-grants-261204-1400` (PR #718) | —         | 0 `from(alertas).insert`, 10 `criarAlertaBling`; 15 testes; ver bloco `068` |
 | 069   | webhook-retry-worker: source sem handler volta a ser reagendado em vez…  | 1    | não       | em PR     | `claude/chore-gate-exec-grants-261204-1400` (PR #718) | —         | `p_retryable=true` + contador `semHandler`; 7 testes; ver bloco `069` |
-| 070   | webhook-retry-worker: registrar handlers de replay para bling, bitrix24… | 1    | não       | aberta         | —                                                                                                                                   | —                                                                               | —                                                                                  |
-| 071   | bitrix24-sync: exportPaymentStatus deixa de percorrer contas a receber…  | 1    | não       | aberta         | —                                                                                                                                   | —                                                                               | —                                                                                  |
-| 072   | Migration: coluna de controle de exportação ao Bitrix em contas_receber… | 1    | sim       | aberta         | —                                                                                                                                   | —                                                                               | —                                                                                  |
-| 073   | bitrix24-sync: exportPaymentStatus passa a enviar só o que falta, em…    | 1    | não       | aberta         | —                                                                                                                                   | —                                                                               | —                                                                                  |
-| 074   | bitrix24-sync: tratar QUERY_LIMIT_EXCEEDED do Bitrix com backoff em vez… | 1    | não       | aberta         | —                                                                                                                                   | —                                                                               | —                                                                                  |
-| 075   | Migration: estado de invalidação das credenciais em bling_tokens e…      | 1    | sim       | aberta         | —                                                                                                                                   | —                                                                               | —                                                                                  |
-| 076   | bling-proxy: refresh que falha para de devolver credencial expirada e…   | 1    | não       | aberta         | —                                                                                                                                   | —                                                                               | —                                                                                  |
-| 077   | bitrix24-sync: refresh que falha marca a integração e avisa, em vez de…  | 1    | não       | aberta         | —                                                                                                                                   | —                                                                               | —                                                                                  |
+| 070   | webhook-retry-worker: registrar handlers de replay para bling, bitrix24… | 1    | não       | em PR     | `claude/chore-gate-exec-grants-261204-1400` (PR #718) | `ae3392496` | handlers de replay `bling`/`bitrix24`/`whatsapp` com `x-webhook-token`; 12 testes 
+| 071   | bitrix24-sync: exportPaymentStatus deixa de percorrer contas a receber…  | 1    | não       | em PR     | `claude/chore-gate-exec-grants-261204-1400` (PR #718) | `ae3392496` | `exportPaymentStatus` filtra `empresa_id`; 9 testes 
+| 072   | Migration: coluna de controle de exportação ao Bitrix em contas_receber… | 1    | sim       | em PR     | `claude/chore-gate-exec-grants-261204-1400` (PR #718) | `ae3392496` | migration `20261204200000` (coluna + índice parcial); DDL pendente 
+| 073   | bitrix24-sync: exportPaymentStatus passa a enviar só o que falta, em…    | 1    | não       | em PR     | `claude/chore-gate-exec-grants-261204-1400` (PR #718) | `ae3392496` | lote de 200 com `bitrix_exportado_em` e aborto parcial; ver bloco `073` 
+| 074   | bitrix24-sync: tratar QUERY_LIMIT_EXCEEDED do Bitrix com backoff em vez… | 1    | não       | em PR     | `claude/chore-gate-exec-grants-261204-1400` (PR #718) | `ae3392496` | `withRetry` 3x/1s→8s no limite do Bitrix; ver bloco `074` 
+| 075   | Migration: estado de invalidação das credenciais em bling_tokens e…      | 1    | sim       | em PR     | `claude/chore-gate-exec-grants-261204-1400` (PR #718) | `ae3392496` | migration `20261204201000` (`invalidado_em`/`invalidado_motivo`); DDL pendente 
+| 076   | bling-proxy: refresh que falha para de devolver credencial expirada e…   | 1    | não       | em PR     | `claude/chore-gate-exec-grants-261204-1400` (PR #718) | `ae3392496` | refresh 4xx ≠ 429 marca credencial e alerta, 5xx vira 503; ver bloco `076` 
+| 077   | bitrix24-sync: refresh que falha marca a integração e avisa, em vez de…  | 1    | não       | em PR     | `claude/chore-gate-exec-grants-261204-1400` (PR #718) | `ae3392496` | Bitrix marca credencial morta, alerta e limpa a marca no sucesso; ver bloco `077` 
 | 078   | Migration: índice UNIQUE (empresa_id, idempotency_key) em…               | 1    | sim       | concluída      | [#655](https://github.com/adm01-debug/Promo_Finance_V2/pull/655)                                                                    | `6b5065d`                                                                       | ver bloco `078` em "Evidências por etapa"                                          |
 | 079   | asaas-proxy: reservar a chave de idempotência no banco ANTES de mandar…  | 1    | não       | concluída      | [#656](https://github.com/adm01-debug/Promo_Finance_V2/pull/656)                                                                    | `4f05aae`                                                                       | 9 testes Deno verdes (3 novos) e `deno check` limpo; ver bloco `079`               |
 | 080   | Religar required_status_checks.strict=true no branch protection da main… | 1    | sim       | aberta         | —                                                                                                                                   | —                                                                               | —                                                                                  |
@@ -1496,6 +1496,31 @@ e contador `semHandler` proprio no JSON de resposta.
 `bling-proxy/` (6), `bitrix24-sync/` (5), `bling-webhook/` (15) e
 `webhook-retry-worker/` (7) verdes; `bash scripts/ci/deno-check-functions.sh`
 sai 0; `deno lint` sem findings nos arquivos novos.
+
+### 070-077 · Replay dos webhooks, exportação do Bitrix em lote e credencial morta
+
+`webhook-retry-worker` passou a reenviar também `bling`, `bitrix24` e `whatsapp` (antes só `asaas`),
+autenticando com `x-webhook-token` obtido por `resolveSecret`. `exportPaymentStatus` filtra por
+`empresa_id`, lê só o que falta (`bitrix_exportado_em is null`) em lotes de 200 e grava a marca depois do
+sucesso; o limite `QUERY_LIMIT_EXCEEDED` do Bitrix virou backoff (`withRetry` 3x, 1s→8s) e, se persistir,
+`parcial` com o `restante` no retorno. Os refreshes de Bling e Bitrix24 deixaram de devolver credencial
+morta: 4xx ≠ 429 marca `invalidado_em`/`invalidado_motivo`, cria alerta para quem reconecta e responde
+401 (`bling-proxy`) ou "Bitrix24 desconectado" (`bitrix24-sync`); 5xx/429/rede virou 503 e não marca nada.
+O resolvedor de alerta subiu para `_shared/alertas-integracao.ts` e `bling-webhook/alertas.ts` virou
+reexport.
+
+Migrations `20261204200000_marca_exportacao_bitrix_contas_receber.sql` (072) e
+`20261204201000_invalidacao_credenciais_bling_bitrix.sql` (075) entram junto, mas **o DDL ainda não foi
+aplicado em produção** (exige aprovação do dono).
+
+```
+$ deno test --no-config ... supabase/functions/webhook-retry-worker/
+ok | 12 passed | 0 failed
+$ deno test --no-config ... supabase/functions/bitrix24-sync/
+ok | 14 passed | 0 failed
+$ deno test --no-config ... supabase/functions/bling-proxy/
+ok | 9 passed | 0 failed
+```
 
 ## Desvios
 
