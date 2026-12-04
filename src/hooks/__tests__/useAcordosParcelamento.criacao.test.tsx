@@ -31,7 +31,6 @@ import {
   criarQueryClient,
   criarWrapper,
   montaClienteCom,
-  type Escrita,
 } from './useAcordosParcelamento.harness';
 import type { CreateAcordoData } from '../useAcordosParcelamento.types';
 
@@ -54,14 +53,7 @@ beforeEach(() => {
 });
 
 async function criaAcordo(data: CreateAcordoData) {
-  const escritas = montaClienteCom(mockFrom, {
-    acordos_parcelamento: [
-      { data: [], error: null },
-      { data: { id: 'ac-1' }, error: null },
-      { data: [], error: null },
-      { data: [], error: null },
-    ],
-  });
+  montaClienteCom(mockFrom, { acordos_parcelamento: [{ data: [], error: null }] });
   const { result } = renderHook(() => useAcordosParcelamento(), { wrapper });
   await waitFor(() => expect(result.current.isLoading).toBe(false));
 
@@ -69,17 +61,14 @@ async function criaAcordo(data: CreateAcordoData) {
     result.current.criarAcordo(data);
   });
 
-  await waitFor(() =>
-    expect(
-      escritas.some((e: Escrita) => e.tabela === 'parcelas_acordo' && e.metodo === 'insert')
-    ).toBe(true)
-  );
+  await waitFor(() => expect(mockRpc).toHaveBeenCalledWith('criar_acordo_parcelamento', expect.anything()));
 
-  const insercao = escritas.find(
-    (e: Escrita) => e.tabela === 'parcelas_acordo' && e.metodo === 'insert'
+  const chamada = mockRpc.mock.calls.find(
+    (c: unknown[]) => c[0] === 'criar_acordo_parcelamento'
   );
-  if (!insercao) throw new Error('parcelas_acordo não recebeu insert');
-  return insercao.payload as Array<{ valor: number; data_vencimento: string }>;
+  if (!chamada) throw new Error('RPC criar_acordo_parcelamento não foi chamada');
+  const args = chamada[1] as { p_parcelas: Array<{ valor: number; data_vencimento: string }> };
+  return args.p_parcelas;
 }
 
 describe('criarAcordo — vencimentos e centavos', () => {
@@ -109,5 +98,34 @@ describe('criarAcordo — vencimentos e centavos', () => {
     });
     const soma = parcelas.reduce((acc, p) => acc + Math.round(p.valor * 100), 0);
     expect(soma).toBe(94500);
+  });
+});
+
+describe('criarAcordo — uma chamada só (etapa 153)', () => {
+  it('cria acordo, parcelas e vínculo numa RPC, sem insert direto nas tabelas', async () => {
+    await criaAcordo(ACORDO_BASE);
+    const escritas = mockFrom.mock.results
+      .map((r) => (r.value as { tabela?: string } | undefined)?.tabela)
+      .filter(Boolean);
+    expect(escritas).not.toContain('acordos_parcelamento');
+    expect(escritas).not.toContain('parcelas_acordo');
+    expect(escritas).not.toContain('contas_receber');
+  });
+
+  it('manda numero do acordo, valores e parcelas no payload', async () => {
+    await criaAcordo(ACORDO_BASE);
+    const chamada = mockRpc.mock.calls.find(
+      (c: unknown[]) => c[0] === 'criar_acordo_parcelamento'
+    );
+    const args = chamada?.[1] as {
+      p_empresa_id: string;
+      p_acordo: { numero_acordo: string; valor_total_acordo: number; numero_parcelas: number };
+      p_parcelas: unknown[];
+    };
+    expect(args.p_empresa_id).toBe('emp-1');
+    expect(args.p_acordo.numero_acordo).toBe('AC-2026-001');
+    expect(args.p_acordo.valor_total_acordo).toBe(100);
+    expect(args.p_acordo.numero_parcelas).toBe(3);
+    expect(args.p_parcelas).toHaveLength(3);
   });
 });

@@ -183,7 +183,12 @@ const VARS_OPT_IN = new Set([
   'ENABLE_PRODUCTION_SIMULATION_AUDIT',
 ]);
 const porNome = (a, b) => a.localeCompare(b);
-const ci = [...ciSet].sort(porNome).map(name => ({ name, scope: 'ci', required: true, dest: 'github_actions' }));
+// Secrets de CI com fallback no próprio workflow — ausência é estado válido.
+const SECRETS_CI_OPT_IN = new Set([
+  // settings-guard.yml passa `secrets.SETTINGS_GUARD_TOKEN || github.token`
+  'SETTINGS_GUARD_TOKEN',
+]);
+const ci = [...ciSet].sort(porNome).map(name => ({ name, scope: 'ci', required: !SECRETS_CI_OPT_IN.has(name), dest: 'github_actions' }));
 const ciVars = [...ciVarSet].sort(porNome).map(name => ({ name, scope: 'ci', required: !VARS_OPT_IN.has(name), dest: 'github_actions_vars' }));
 
 const freshVars = [...frontend, ...edge, ...ci, ...ciVars];
@@ -199,10 +204,32 @@ if (CHECK_MODE) {
   // Compara apenas `vars` (ignora `generated` que muda com a data de execução)
   const onDisk = JSON.stringify(existing.vars ?? []);
   const inMemory = JSON.stringify(freshVars);
-  if (onDisk === inMemory) {
-    console.log('✓ env.manifest.json em dia (vars sem alteração).');
+  // Gate do .env.example: toda var de frontend que o código lê precisa estar
+  // listada lá, e toda chave listada lá precisa existir no manifest (senão é
+  // var morta — o desenvolvedor configura algo que ninguém consome).
+  const exemploPath = '.env.example';
+  const exemploBruto = existsSync(exemploPath) ? readFileSync(exemploPath, 'utf8') : '';
+  const exemploChaves = [...new Set(exemploBruto.split('\n')
+    .map((l) => l.trim())
+    .filter((l) => l && !l.startsWith('#'))
+    .map((l) => l.split('=')[0].trim()))];
+  const frontendSemExemplo = freshVars.filter((v) => v.scope === 'frontend' && !exemploChaves.includes(v.name)).map((v) => v.name);
+  const nomesManifest = new Set(freshVars.map((v) => v.name));
+  const exemploOrfas = exemploChaves.filter((n) => !nomesManifest.has(n));
+  const exemploOk = frontendSemExemplo.length === 0 && exemploOrfas.length === 0;
+
+  if (onDisk === inMemory && exemploOk) {
+    console.log('✓ env.manifest.json em dia (vars sem alteração) e .env.example alinhado.');
     process.exit(0);
   } else {
+    if (frontendSemExemplo.length) {
+      console.error('✗ .env.example sem variável de frontend lida no código:', frontendSemExemplo.join(', '));
+    }
+    if (exemploOrfas.length) {
+      console.error('✗ .env.example com variável fora do manifest (ninguém consome):', exemploOrfas.join(', '));
+    }
+  }
+  if (onDisk !== inMemory) {
     console.error('✗ env.manifest.json desatualizado — execute: node scripts/generate-env-manifest.mjs');
     const diskNames = (existing.vars ?? []).map(v => v.name);
     const freshNames = freshVars.map(v => v.name);
@@ -217,8 +244,8 @@ if (CHECK_MODE) {
     const alteradas = freshVars.filter((v) => emDisco.has(chave(v)) && emDisco.get(chave(v)) !== JSON.stringify(v));
     if (alteradas.length) console.error('  Vars com atributos alterados:', alteradas.map((v) => v.name).join(', '));
     if (!added.length && !removed.length && !alteradas.length) console.error('  Mesmas vars em ordem diferente (ou duplicadas).');
-    process.exit(1);
   }
+  process.exit(1);
 }
 
 const manifest = {

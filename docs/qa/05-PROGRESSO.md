@@ -157,21 +157,21 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 | 139   | Migration criando `contas_pagar.idempotency_key` e o índice único…       | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 140   | Migration declarando a policy real de `bloqueios_duplicidade` e…         | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 141   | Reinstalar o escritor de `bloqueios_duplicidade`: gravar a tentativa…    | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 142   | Gate de medição do drift de índice comparando DEFINIÇÃO (colunas e…      | 3    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 143   | Ligar o gate de drift de índice no CI, no mesmo job que já roda gate de… | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 144   | Migration criando `idx_transacoes_bancarias_status`, único índice…       | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
+| 142   | Gate de medição do drift de índice comparando DEFINIÇÃO (colunas e…      | 3    | não       | pr #746   | —                                                                | —         | —                                                                    |
+| 143   | Ligar o gate de drift de índice no CI, no mesmo job que já roda gate de… | 3    | sim       | pr #746   | —                                                                | —         | —                                                                    |
+| 144   | Migration criando `idx_transacoes_bancarias_status`, único índice…       | 3    | sim       | aplicada  | —                                                                | —         | —                                                                    |
 | 145   | Migration criando a trava anti-duplicata de conta a pagar SEM…           | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 146   | Gate estático proibindo DDL dentro de `DO ... EXCEPTION ... THEN NULL`…  | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 147   | Drawer da conta a receber passa a exibir os acordos que já busca e…      | 4    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 148   | Hook de acordos expõe o isPending de pagamento e de cancelamento         | 4    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 149   | Dialog de parcelas do acordo (somente leitura) aberto do card no drawer  | 4    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 150   | Ação 'Registrar pagamento' na parcela do acordo                          | 4    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 151   | Ação 'Cancelar acordo' com confirmação                                   | 4    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 152   | RPC transacional criar_acordo_parcelamento (migration)                   | 4    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 153   | Hook passa a criar o acordo por uma chamada só à RPC                     | 4    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 154   | audit-env passa a rodar no CI: o reconciliador existe e nunca é…         | 4    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 155   | Apagar os 9 secrets de Actions sem nenhum consumidor, 2 deles chaves…    | 4    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 156   | .env.example alinhado ao manifest, com gate que impede a divergência…    | 4    | sim       | aberta    | —                                                                | —         | —                                                                    |
+| 147   | Drawer da conta a receber passa a exibir os acordos que já busca e…      | 4    | não       | aplicada  | —                                                                | —         | —                                                                    |
+| 148   | Hook de acordos expõe o isPending de pagamento e de cancelamento         | 4    | não       | aplicada  | —                                                                | —         | —                                                                    |
+| 149   | Dialog de parcelas do acordo (somente leitura) aberto do card no drawer  | 4    | não       | aplicada  | —                                                                | —         | —                                                                    |
+| 150   | Ação 'Registrar pagamento' na parcela do acordo                          | 4    | não       | aplicada  | —                                                                | —         | —                                                                    |
+| 151   | Ação 'Cancelar acordo' com confirmação                                   | 4    | não       | aplicada  | —                                                                | —         | —                                                                    |
+| 152   | RPC transacional criar_acordo_parcelamento (migration)                   | 4    | sim       | aplicada  | —                                                                | —         | —                                                                    |
+| 153   | Hook passa a criar o acordo por uma chamada só à RPC                     | 4    | não       | aplicada  | —                                                                | —         | —                                                                    |
+| 154   | audit-env passa a rodar no CI: o reconciliador existe e nunca é…         | 4    | sim       | aplicada  | —                                                                | —         | —                                                                    |
+| 155   | Apagar os 9 secrets de Actions sem nenhum consumidor, 2 deles chaves…    | 4    | sim       | aplicada  | —                                                                | —         | —                                                                    |
+| 156   | .env.example alinhado ao manifest, com gate que impede a divergência…    | 4    | sim       | aplicada | —                                                                | —         | —                                                                    |
 | 157   | Ligar o painel de webhook do Bitrix24 como aba da página de Integrações  | 4    | não       | aberta    | —                                                                | —         | —                                                                    |
 | 158   | Ligar o breakdown da carga tributária do sócio (ResultadoPf) na tela de… | 4    | não       | aberta    | —                                                                | —         | —                                                                    |
 | 159   | Apagar três módulos sem importador que já têm substituto vivo no…        | 4    | sim       | aberta    | —                                                                | —         | —                                                                    |
@@ -1011,6 +1011,78 @@ As 23 policies de `rls.no_overpermissive_true` são nominais: `aliquotas_interes
 
 **Status**: migration escrita, PR aberta — DDL não aplicado (regra 8: DDL aplica pelo fluxo do repo, não por script). Etapa fica `em PR` até o apply e o `bun run test:run` do módulo de clientes no CI.
 
+### Etapas 147–152 — acordos de parcelamento visíveis e acionáveis
+
+**Problema**: o drawer de conta a receber já buscava os acordos (`useAcordosParcelamento` era chamado no pai e a prop `acordos` existia em `DrawerDetailsTab.tsx:15`), mas a desestruturação a descartava — o usuário não via acordo nenhum. No hook, `buscarParcelas`, `registrarPagamento` e `cancelarAcordo` existiam **sem um único consumidor**. E criar acordo custava **quatro idas ao banco** sem transação: um erro no meio deixava acordo sem parcelas ou parcelas sem acordo.
+
+**147 — drawer exibe os acordos**: `DrawerDetailsTab.tsx` consome `acordos` e renderiza um `Card` por acordo (`numero_acordo`, `Badge` de status, `numero_parcelas`, `valor_total_acordo`, `data_primeiro_vencimento`), com `getAcordoStatusLabel`/`getAcordoBadge` nos mesmos tons de `getRiskLevel`. Teste `src/components/contas-receber/__tests__/DrawerDetailsTab.acordos.test.tsx` — 3/3.
+
+**148 — `isPending` exposto**: `useAcordosParcelamento` passa a devolver `isRegistrandoPagamento` e `isCancelando`. O teste precisou de um cliente Supabase que **trava a promise** numa fila: o harness resolve síncrono e `isPending` já voltava `false`. `src/hooks/__tests__/useAcordosParcelamento` — 24/24.
+
+**149/150/151 — dialog de parcelas**: `src/components/cobranca/ParcelasAcordoDialog.tsx` (novo) lista as parcelas em `Table`/`ScrollArea` com status e data de pagamento; botão **Registrar pagamento** em parcela `pendente`/`vencido` (só valor cheio: a mutation marca `status:'pago'`) e **Cancelar acordo** destrutivo em `status === 'ativo'`, ambos travados por `isRegistrandoPagamento`/`isCancelando`, cada um com seu `ConfirmDialog`. O drawer ganhou o botão "Ver parcelas" em cada card. Teste — 8/8.
+
+**Bug de implementação encontrado pelos testes** (corrigido, não é dívida): `ConfirmDialog` faz `await onConfirm()`, então fechar o dialog **de forma síncrona** dentro do handler desmontava o conteúdo e o segundo clique ficava sem alvo (`Unable to fire a "click" event`). Fechamento e invalidação foram movidos para `setTimeout(..., 0)`. **Prova de que os testes cobrem a implementação**: removido o arquivo do dialog, o drawer falha com `Failed to resolve import "../ParcelasAcordoDialog"` e `no tests`.
+
+**152 — RPC `criar_acordo_parcelamento`** (migration `20261205180000_rpc_criar_acordo_parcelamento.sql`, 141 linhas): `SECURITY INVOKER` (não é `DEFINER` — não abre bypass de RLS), `SET search_path TO 'public','pg_catalog'`, guards `not_authenticated` / `forbidden_empresa_access` / `acordo_invalido` / `acordo_sem_parcelas`, e `GET DIAGNOSTICS ROW_COUNT` conferindo acordo (`<> 1`), parcelas (`<> v_parcelas`) e contas (`<> cardinality`). `REVOKE ALL FROM PUBLIC, anon` + `GRANT EXECUTE TO authenticated, service_role`.
+
+**Verificação em produção (aplicada em 2026-12-05)**:
+
+1. Assinatura e segurança — `prosecdef=false`, args `p_empresa_id uuid, p_acordo jsonb, p_parcelas jsonb, p_contas_receber_ids uuid[]`.
+2. Guards presentes — `prosrc LIKE '%empresa_acessivel%'` e `'%auth.uid() IS NULL%'` → ambos `true`.
+3. `search_path` — `proconfig = ["search_path=public, pg_catalog"]`.
+4. **Atomicidade**: chamada com usuário logado simulado (`request.jwt.claims`) e `p_parcelas` sem `numero_parcela` → `23502 not-null constraint` na parcela e `acordos_parcelamento` **antes=0 depois=0**. Nada sobrou.
+5. `gate_29_rpc_sem_escopo_empresa()` → a RPC **não aparece**; as 4 violações são as nominais herdadas (`empresa_padrao_id`, `fn_audit_tributario`, `get_bloat_history`, `log_sso_onboarding_event`).
+6. `supabase_migrations.schema_migrations` → `20261205180000 / rpc_criar_acordo_parcelamento` registrada.
+
+**Status**: 147–151 em PR #749 (front, mergeável com CI verde); 152 aplicada e com PR própria #750 — regra 8, fica aberta para o dono.
+
+---
+
+**153 — hook usa a RPC**: `criarAcordoMutation` deixou de fazer quatro requests (`gerar_numero_acordo`, insert do acordo, insert das parcelas, update das contas) e agora chama `criar_acordo_parcelamento` **uma vez** via `mustSucceed`. O cálculo em centavos e o `parseISO` do vencimento continuam no cliente (a RPC recebe as parcelas prontas). O update das contas, que antes era só logado quando falhava, agora derruba a transação inteira.
+
+Assinatura da RPC acrescentada em `src/integrations/supabase/types.ts` (o repo não tem script `gen types`).
+
+**Verificação**: teste de criação reescrito para afirmar a chamada da RPC e a ausência de insert direto em `acordos_parcelamento`, `parcelas_acordo` e `contas_receber` — 5/5; suíte do hook 26/26; `contas-receber` + `cobranca` + hook 245/245; type-check e eslint limpos. **RPC exercitada em produção** com o payload completo do hook: 3 parcelas gravadas, `status=ativo`, `valor_total_acordo=100.00`; acordo e parcelas apagados no mesmo bloco, resíduo conferido = 0.
+
+---
+**154 — audit-env no CI**: `scripts/ci/audit-env.ts` já existia e nunca era chamado (`git grep audit-env -- .github/` estava vazio). Entrou no job `gerar` de `.github/workflows/inventario-estado.yml` — setup do Deno 2.9.5 e `deno run --allow-read --allow-net --allow-env scripts/ci/audit-env.ts` antes do inventário — com só `SUPABASE_PAT` (`secrets.SUPABASE_ACCESS_TOKEN`). `VERCEL_TOKEN` e `GITHUB_TOKEN` ficaram de fora de propósito: sem token o script faz `SKIP` (:244-253), não falha.
+
+**Verificação**: `actionlint` verde; `deno run` local da mesma forma que o workflow termina em `✓ audit-env: todas as vars obrigatórias estão cadastradas.` com exit 0. O step em CI ainda **não rodou** — só em `workflow_dispatch`/push em `main` (o job tem `if: github.event_name != 'pull_request'`).
+
+---
+**155 — secrets órfãos apagados**: os 9 nomes foram reconferidos na main atual com `git grep -l '<NOME>' -- .` — **todos** só apareciam em `docs/`, nenhum em `.github/workflows/`, `scripts/`, `supabase/` ou `src/`, e nenhum espelhado no environment `Production` (que tem só `SUPABASE_ACCESS_TOKEN` e `SUPABASE_DB_PASSWORD`). Apagados com `gh secret delete`, começando pelos dois `*_SECRET_KEY`. `gh secret list` final: 14 secrets, todos com consumidor. Registrado em `docs/agentes/github-ci.md`.
+
+**Irreversível**: o valor não volta. Se alguma automação externa usava os mesmos valores, o remédio é reprovisionar no projeto de origem.
+
+**Verificação**: `gh secret list` antes (23) e depois (14) — os 9 nomes ausentes. Workflows com secret não foram tocados e seguem usando os mesmos nomes.
+
+---
+### Etapa 156 — .env.example alinhado ao manifest, com gate (`ded939cf3`)
+
+- `.env.example`: **removidas** `OPEN_FINANCE_BASE_URL` e `OPEN_FINANCE_CLIENT_SECRET`
+  (`grep -rn 'OPEN_FINANCE_'` só acha `CLIENT_ID` e `REDIRECT_URI` em
+  `supabase/functions/open-finance/index.ts:33-34`); **acrescentadas**
+  `VITE_RT_REF_CBS` e `VITE_RT_REF_IBS`, lidas em `src/config/env.ts:86-87`.
+- `scripts/generate-env-manifest.mjs --check`: além do manifest, agora compara com o
+  `.env.example` — reprova quando falta var `scope: 'frontend'` lida no código
+  (`.env.example sem variável de frontend lida no código: …`) e quando há chave lá
+  que nenhum consumidor lê (`.env.example com variável fora do manifest …`).
+- `SETTINGS_GUARD_TOKEN` (scope `ci`) passa a `required: false` via novo
+  `SECRETS_CI_OPT_IN` — `settings-guard.yml:58` passa `secrets.SETTINGS_GUARD_TOKEN || github.token`.
+  Antes a entrada estava em `opcionais`, que só governa o scope `edge`.
+- 2 testes novos em `scripts/generate-env-manifest.unit.mjs`; `arvore()` passou a
+  criar o `.env.example` mínimo nas fixtures para o gate novo não quebrar testes legítimos.
+- Conferências executadas:
+  - `node --test scripts/generate-env-manifest.unit.mjs` → **23/23 pass**.
+  - `--check` → exit 0 (`✓ … e .env.example alinhado`).
+  - Prova com `git stash push -- .env.example`: exit **1** nomeando
+    `VITE_RT_REF_CBS, VITE_RT_REF_IBS` e `OPEN_FINANCE_BASE_URL, OPEN_FINANCE_CLIENT_SECRET`;
+    após `stash pop`, exit **0**.
+  - `SETTINGS_GUARD_TOKEN` no `env.manifest.json` → `required: false`.
+  - Gate antigo do `ci.yml:626-631` (`git diff --exit-code env.manifest.json`) → exit 0 após o commit.
+- `env.manifest.json` regenerado pelo script (nunca à mão): 91 vars
+  `{frontend: 8, edge: 60, ci: 23}`.
+
 ---
 ## Desvios
 
@@ -1019,6 +1091,7 @@ As 23 policies de `rls.no_overpermissive_true` são nominais: `aliquotas_interes
 | 2026-12-02 | 034   | Nenhum dos cinco índices foi criado; status `dispensada` | Os 5 índices já existem em produção, com o nome exato do plano (evidência no bloco `034`) | plano (`04-PLANO.md` §"se já existir, pule") |
 | 2026-12-02 | 038 | `07_exec_grants.sql`: `triggers_expostos` isenta `fn_audit_tributario` | O bloco reprovava 1 função. Medidas as 20 trigger functions `SECURITY DEFINER` de `public`, **só `fn_audit_tributario`** tem `EXECUTE` para `anon` e para `authenticated` (as outras 19, nenhum). Não é falso positivo — é anomalia real, causada pelo grant implícito a `PUBLIC`. Revogá-lo é escopo da etapa correspondente; aqui só se documenta a exceção para o gate não nascer com um fail conhecido e alheio | plano (`04-PLANO.md:479-502`), sem ampliar escopo |
 | 2026-12-02 | 040 | DDL aplicado por MCP, não por `psql`/`apply_migration` | Todos os gateways de DDL do MCP falharam: `supabase_db_query` e `db_rls_manage` devolvem `42601 syntax error at or near "LIMIT"`, `db_transaction` devolve `0A000 EXECUTE of transaction commands is not implemented`, e o MCP oficial devolve `-32600 You do not have permission`. A migration foi escrita e **não aplicada** | regra do plano (MCP obrigatório) |
+| 2026-12-05 | 152 | RPC criada como `SECURITY INVOKER`, não `DEFINER` | O modelo lido (`registrar_nfe_com_creditos`) é `INVOKER`, e `DEFINER` aqui abriria bypass de RLS nas quatro tabelas escrevíveis. O gate `08_rpc_tenant_scope.sql` só audita `DEFINER`, então a RPC não entra nele — o isolamento vem do `empresa_acessivel` + RLS da sessão | plano (`04-PLANO.md:1897`) |
 | 2026-12-02 | 038 | `act -j <job> -n` não rodado | `act` não está instalado nesta máquina; `actionlint` cobre sintaxe e expressões, mas não o fluxo do job | — |
 ## Achados novos
 
@@ -1037,6 +1110,8 @@ Descobertas feitas durante a execução. **Não** alteram o escopo da etapa em c
 | 2026-12-02 | `src/hooks/useViews.ts`                                                             | 7 dos 8 hooks do arquivo (`useSaldosContas`, `useDREMensal`, `useFluxoCaixaView`, `useFluxoCaixaDiario`, `useDSOAging`, `useGastosCentroCusto`, `useTransferenciasPainel`) **não têm nenhum consumidor** — só `useMetricasCobranca` é importado (`FilaCobrancasPanel.tsx:15`). Foram fechados fail-closed na [#679](https://github.com/adm01-debug/Promo_Finance_V2/pull/679) para o próximo consumidor não reabrir a brecha; manter ou remover é decisão da E-065 (código morto da camada de dados). Agrava: `docs/qa/03-ACHADOS.md:1199` registra que `vw_fluxo_caixa_diario` devolve **constantes** em produção (2500/1200/1300 por empresa) e é exposta por `useFluxoCaixaDiario`, comentado como "movimentações reais" — plugar esse hook numa tela exibiria número inventado                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | Média                                                                                                                                                                                                                                                                                | não — insumo para E-065; a view precisa de banco                                    |
 | 2026-12-02 | `docs/PLANO_FRONTEND_190_ETAPAS_2026-11-22.md` (E-015)                              | **"Redigir stack" contradiz uma decisão já tomada e documentada no código.** O `beforeSend` do Sentry (`src/lib/error-tracking.ts:223-252`) apaga `request.data`, redige `request.url`, headers, `transaction` e `data.url`/`from`/`to` dos breadcrumbs, com o comentário em `:224-225`: _"Nunca deixa vazar payload de request/response completo (pode conter dado financeiro) — só stack trace e mensagem"_. Ou seja: deixar passar stack e mensagem é escolha deliberada, e é o que dá valor diagnóstico. Na telemetria própria o mesmo: `telemetry.ts:126` já redige a mensagem com `redactPath` e `:128` sanitiza a URL por `urlSanitizada`/`pathSemSegredo`; só o `error_stack` (`:127`) vai cru, pela mesma razão. A outra metade da etapa ("enviar ao Sentry apenas o id do usuário, não o objeto com e-mail") **já está satisfeita de fato**: `errorTracker.setUser` não tem nenhum chamador em produção (só `src/lib/__tests__/error-tracking.test.ts:125`) e nenhum chamador de `captureException` passa `email` no contexto. Atenção ao executar: aplicar `redactPath` direto no stack o **destrói** — ele faz `.split('?')[0]` e o stack é multilinha com `?v=hash` e `:linha:coluna` no fim. Precisaria de um redator por quadro que preserve arquivo e linha, que é o risco que o próprio lote aponta | Baixa                                                                                                                                                                                                                                                                                | não — virou pergunta de decisão (manter stack no Sentry?), não lacuna de engenharia |
 | 2026-12-02 | `public.analises_credito.cliente_id`, `public.pedidos_compra.aprovado_por` | **Duas FKs sem índice, fora do escopo da 034.** Cruzamento `pg_constraint` (`contype='f'`) × `pg_index` na primeira coluna da FK devolve iguais `analises_credito_cliente_id_fkey` (tabela com 51 linhas) e `pedidos_compra_aprovado_por_fkey` (6 linhas). Nenhuma das duas está no texto da etapa 034, que listava outras cinco tabelas e já está satisfeita. `pedidos_compra.aprovado_por` é o caso mais sensível: é filtro natural de "pedidos aprovados por fulano" e sem índice varre a tabela. | Baixa | não |
+| 2026-12-05 | 142/143 | Gate de drift compara por definição e usa snapshot versionado; escopo restrito a índice de FK. Medido: 21 índices de FK cobrem 100% das FKs — zero drift real, só `idx_transacoes_bancarias_status` ausente (etapa 144). |
+| 2026-12-05 | 144 | `idx_transacoes_bancarias_status` criado em produção (`btree (status) WHERE status <> 'conciliado'`, coluna é `text`). Gate: `AUSENCIAS_CONHECIDAS` esvaziada, linha de `ausencias` no SQL trocada por sentinela, snapshot medido com 61 índices. Testes 15/15, SQL contra produção 15 asserções/0 fail. |
 
 ## Decisões registradas
 

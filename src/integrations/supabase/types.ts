@@ -18614,6 +18614,41 @@ export type Database = {
         Args: { p_filter_id: string; p_user_id: string }
         Returns: boolean
       }
+      criar_acordo_parcelamento: {
+        Args: {
+          p_acordo: Json
+          p_contas_receber_ids?: string[]
+          p_empresa_id: string
+          p_parcelas: Json
+        }
+        Returns: {
+          cliente_email: string
+          cliente_id: string
+          cliente_nome: string
+          cliente_telefone: string
+          conta_receber_id: string
+          contas_receber_ids: string[]
+          created_at: string
+          created_by: string
+          data_primeiro_vencimento: string
+          desconto_aplicado: number
+          dia_vencimento: number
+          empresa_id: string
+          id: string
+          juros_aplicado: number
+          numero_acordo: string
+          numero_parcelas: number
+          observacoes: string
+          status: string
+          total_parcelas: number
+          updated_at: string
+          user_id: string
+          valor_original: number
+          valor_parcela: number
+          valor_total: number
+          valor_total_acordo: number
+        }
+      }
       cancelar_nfe_estornar_xml_destacado: {
         Args: {
           p_chave_acesso?: string
