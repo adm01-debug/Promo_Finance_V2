@@ -23,6 +23,11 @@ function arvore(arquivos = {}) {
     mkdirSync(dirname(join(dir, rel)), { recursive: true });
     writeFileSync(join(dir, rel), conteudo);
   }
+  // O gate do .env.example exige que as curadas de frontend estejam listadas;
+  // as fixtures já nascem alinhadas salvo quando o teste sobrescreve o arquivo.
+  if (!('env.example' in arquivos) && !('.env.example' in arquivos)) {
+    writeFileSync(join(dir, '.env.example'), CURADAS.map((n) => `${n}=`).join('\n') + '\n');
+  }
   return dir;
 }
 
@@ -235,6 +240,7 @@ function comManifest(arquivos, mutar) {
   if (mutar) {
     const m = manifest(dir);
     mutar(m, dir);
+    mkdirSync(join(dir, 'src'), { recursive: true });
     if (existsSync(join(dir, 'env.manifest.json'))) writeFileSync(join(dir, 'env.manifest.json'), JSON.stringify(m, null, 2) + '\n');
   }
   return dir;
@@ -308,6 +314,32 @@ test('fluxo do CI: --check falha → regenera → --check passa', () => {
   assert.equal(rodar(dir).status, 0);
   assert.equal(rodar(dir, '--check').status, 0);
   assert.ok(porNome(manifest(dir), 'NOVO_SEGREDO', 'ci'));
+  rmSync(dir, { recursive: true, force: true });
+});
+
+test('--check acusa variável de frontend ausente do .env.example nomeando-a', () => {
+  const dir = comManifest(BASE);
+  mkdirSync(join(dir, 'src'), { recursive: true });
+  writeFileSync(join(dir, 'src/front.ts'), 'import.meta.env.VITE_FALTA_NO_EXEMPLO');
+  // O manifest é regenerado para incluir a var nova; sem isso o gate de vars
+  // mascararia o do .env.example.
+  assert.equal(rodar(dir).status, 0);
+  const r = rodar(dir, '--check');
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /\.env\.example sem variável de frontend lida no código: VITE_FALTA_NO_EXEMPLO/);
+  rmSync(dir, { recursive: true, force: true });
+});
+
+test('--check acusa chave do .env.example que ninguém consome', () => {
+  const dir = comManifest(BASE);
+  const exemplo = readFileSync(join(dir, '.env.example'), 'utf8');
+  writeFileSync(join(dir, '.env.example'), `${exemplo}VAR_QUE_NINGUEM_LE=\n`);
+  const r = rodar(dir, '--check');
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /fora do manifest \(ninguém consome\): VAR_QUE_NINGUEM_LE/);
+  // Corrigida a chave morta, o gate volta a passar com o mesmo exemplo.
+  writeFileSync(join(dir, '.env.example'), exemplo);
+  assert.equal(rodar(dir, '--check').status, 0);
   rmSync(dir, { recursive: true, force: true });
 });
 
