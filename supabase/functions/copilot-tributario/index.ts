@@ -9,6 +9,11 @@ import { getRequestId } from '../_shared/correlation.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
 import { exigirVinculoEmpresa } from '../_shared/auth-guard.ts';
+import { withTimeout } from '../_shared/resilience.ts';
+
+// `withTimeout` só cobre conexão/headers: o clearTimeout dispara quando o
+// fetch resolve, antes de o stream começar a fluir (não corta a resposta).
+const AI_FETCH_TIMEOUT_MS = 15000;
 const CopilotTributarioBodySchema = z.object({
   messages: z
     .array(
@@ -116,18 +121,23 @@ Deno.serve(
       const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
       if (!LOVABLE_API_KEY) throw new Error('LOVABLE_API_KEY ausente');
 
-      const aiResp = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${LOVABLE_API_KEY}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          model: 'google/gemini-2.5-flash',
-          stream: true,
-          messages: [{ role: 'system', content: SYSTEM_PROMPT + contextoSistema }, ...messages],
-        }),
-      });
+      const aiResp = await withTimeout(
+        (signal) =>
+          fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
+            method: 'POST',
+            headers: {
+              Authorization: `Bearer ${LOVABLE_API_KEY}`,
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              model: 'google/gemini-2.5-flash',
+              stream: true,
+              messages: [{ role: 'system', content: SYSTEM_PROMPT + contextoSistema }, ...messages],
+            }),
+            signal,
+          }),
+        AI_FETCH_TIMEOUT_MS
+      );
 
       if (!aiResp.ok) {
         if (aiResp.status === 429) {

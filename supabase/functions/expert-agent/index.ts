@@ -8,7 +8,12 @@ import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
+import { withTimeout } from '../_shared/resilience.ts';
 const log = createLogger('expert-agent');
+
+// `withTimeout` só cobre conexão/headers: o clearTimeout dispara quando o
+// fetch resolve, antes de o stream começar a fluir (não corta a resposta).
+const AI_FETCH_TIMEOUT_MS = 15000;
 
 const SYSTEM_PROMPT = `Você é o EXPERT, um assistente de IA especializado em finanças corporativas para a empresa Promo Finance.
 
@@ -175,18 +180,23 @@ Baseado nos dados financeiros acima, você DEVE:
       context: { args: [messages.length, 'messages'] },
     });
 
-    const response = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${LOVABLE_API_KEY}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        model: 'google/gemini-2.5-flash',
-        messages: [{ role: 'system', content: enhancedSystemPrompt }, ...messages],
-        stream: true,
-      }),
-    });
+    const response = await withTimeout(
+      (signal) =>
+        fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${LOVABLE_API_KEY}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            model: 'google/gemini-2.5-flash',
+            messages: [{ role: 'system', content: enhancedSystemPrompt }, ...messages],
+            stream: true,
+          }),
+          signal,
+        }),
+      AI_FETCH_TIMEOUT_MS
+    );
 
     if (!response.ok) {
       if (response.status === 429) {
