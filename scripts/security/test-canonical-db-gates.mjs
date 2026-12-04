@@ -139,6 +139,18 @@ export const ALLOWED_LITERAL_TRUE_POLICIES = Object.freeze([
   allowPolicy("catalogo_fundamentacao", "catalogo_fundamentacao_service_role_all", "ALL", "service_role"),
 ]);
 
+/**
+ * Policies que ainda usam o ramo `empresa_id IS NULL` no predicado.
+ *
+ * O ramo transforma toda linha sem empresa em pool global: qualquer admin (ou
+ * admin/financeiro) de qualquer tenant enxerga o registro. A etapa 043 de
+ * docs/qa/04-PLANO.md zerou as duas ocorrências que existiam
+ * (`acessos_suspeitos`, `analises_credito`), então a lista nasce vazia. Policy
+ * nova que reintroduza o padrão reprova o PR — a saída não é acrescentar aqui,
+ * é corrigir a policy.
+ */
+export const ALLOWED_NULL_EMPRESA_POLICIES = Object.freeze([]);
+
 export const ALLOWED_ANON_WRITE_GRANTS = Object.freeze([
   Object.freeze({ tableName: "frontend_error_logs", grantee: "anon", privilegeType: "INSERT" }),
 ]);
@@ -391,6 +403,28 @@ export function evaluateLiteralTruePolicies(rows, allowlist = ALLOWED_LITERAL_TR
   return { checked: allowlist.length };
 }
 
+export function evaluateNullEmpresaPolicies(rows, allowlist = ALLOWED_NULL_EMPRESA_POLICIES) {
+  const expectedKeys = new Set(allowlist.map(policyKey));
+  const actualKeys = new Set(rows.map(policyKey));
+  const unexpected = rows.filter((row) => !expectedKeys.has(policyKey(row)));
+  const missing = allowlist.filter((row) => !actualKeys.has(policyKey(row)));
+
+  if (unexpected.length > 0 || missing.length > 0) {
+    const parts = [];
+    if (unexpected.length > 0) {
+      parts.push(
+        `extras: ${unexpected.map((row) => `${row.tableName ?? row.tablename}.${row.policyName ?? row.policyname}`).join(", ")}`,
+      );
+    }
+    if (missing.length > 0) {
+      parts.push(`ausentes: ${missing.map((row) => `${row.tableName}.${row.policyName}`).join(", ")}`);
+    }
+    throw new Error(`Policies com escape empresa_id IS NULL fora do baseline: ${parts.join(" | ")}.`);
+  }
+
+  return { checked: allowlist.length };
+}
+
 export function evaluatePerformanceAlertConstraint(rows) {
   if (rows.length !== 1) {
     throw new Error(`Constraint performance_alerts_source_check esperada em 1 linha, recebidas ${rows.length}.`);
@@ -535,6 +569,35 @@ export async function runCanonicalDbGates({ env = process.env, fetchImpl = globa
     `,
   });
 
+  // `empresa_id IS NULL` casado sobre o texto com espaço normalizado dentro do
+  // próprio SQL: no banco a expressão sai como `(empresa_id IS NULL)`, mas o
+  // formato exato de pg_policies não é contrato. `user_id IS NULL` (registro de
+  // sistema) é legítimo e não casa.
+  const nullEmpresaPolicyRows = await queryReadOnlyCatalog({
+    fetchImpl,
+    accessToken,
+    projectRef,
+    queryName: "null-empresa-policies",
+    sql: `
+      SELECT
+        tablename,
+        policyname,
+        cmd,
+        pg_catalog.array_to_string(roles, ',') AS roles_csv,
+        COALESCE(qual, '') AS qual,
+        COALESCE(with_check, '') AS with_check
+      FROM pg_catalog.pg_policies
+      WHERE schemaname = 'public'
+        AND (
+          pg_catalog.regexp_replace(pg_catalog.lower(COALESCE(qual, '')), '\\s+', '', 'g')
+            LIKE '%empresa_idisnull%'
+          OR pg_catalog.regexp_replace(pg_catalog.lower(COALESCE(with_check, '')), '\\s+', '', 'g')
+            LIKE '%empresa_idisnull%'
+        )
+      ORDER BY tablename, policyname, cmd;
+    `,
+  });
+
   const constraintRows = await queryReadOnlyCatalog({
     fetchImpl,
     accessToken,
@@ -591,6 +654,16 @@ export async function runCanonicalDbGates({ env = process.env, fetchImpl = globa
         policyName: row.policyname,
         cmd: row.cmd,
         rolesCsv: row.roles_csv,
+      })),
+    ),
+    nullEmpresaPolicies: evaluateNullEmpresaPolicies(
+      nullEmpresaPolicyRows.map((row) => ({
+        tableName: row.tablename,
+        policyName: row.policyname,
+        cmd: row.cmd,
+        rolesCsv: row.roles_csv,
+        qual: row.qual,
+        withCheck: row.with_check,
       })),
     ),
     performanceAlertsConstraint: evaluatePerformanceAlertConstraint(constraintRows),
@@ -681,6 +754,7 @@ async function main() {
       `Funções sensíveis: ${summary.functions.checked}`,
       `Policies corrigidas: ${summary.fixedPolicies.checked}`,
       `Policies literal-true allowlisted: ${summary.literalTruePolicies.checked}`,
+      `Policies com empresa_id IS NULL allowlisted: ${summary.nullEmpresaPolicies.checked}`,
       `Grants anon allowlisted: ${summary.anonWriteGrants.checked}`,
     ].join(" "),
   );

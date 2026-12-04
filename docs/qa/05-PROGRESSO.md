@@ -58,8 +58,8 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 | 040   | fechamentos_tributarios: exigir papel para inserir e alterar fechamento  | 1    | sim       | aplicada   | [#712](https://github.com/adm01-debug/Promo_Finance_V2/pull/712) | —         | ver bloco `040`; aplicada em produção em 2026-12-03                             |
 | 041   | clientes: exigir papel para alterar e apagar cliente                     | 1    | sim       | em PR      | [#713](https://github.com/adm01-debug/Promo_Finance_V2/pull/713) | —         | ver bloco `041`                                                                 |
 | 042   | Gate: policy de escrita sem papel ao lado de policy de escrita com…      | 1    | sim       | aberta     | —                                                                | —         | —                                                                               |
-| 043   | acessos_suspeitos e analises_credito: remover o escape empresa_id IS…    | 1    | sim       | aberta     | —                                                                | —         | —                                                                               |
-| 044   | Gate: policy nova com empresa_id IS NULL no predicado reprova a PR       | 1    | sim       | aberta     | —                                                                | —         | —                                                                               |
+| 043   | acessos_suspeitos e analises_credito: remover o escape empresa_id IS…    | 1    | sim       | aplicada   | —                                                                | —         | ver bloco `043`; DDL em produção em 2026-12-04 (0 políticas com o ramo)         |
+| 044   | Gate: policy nova com empresa_id IS NULL no predicado reprova a PR       | 1    | sim       | em PR      | —                                                                | —         | ver bloco `044`; 26/26 testes e gate ao vivo verde (0)                          |
 | 045   | log_sso_onboarding_event: so aceitar o e-mail do proprio chamador        | 1    | sim       | aberta     | —                                                                | —         | —                                                                               |
 | 046   | get_retencao_politicas_status: exigir papel admin dentro da funcao       | 1    | sim       | aberta     | —                                                                | —         | —                                                                               |
 | 047   | Gate 07_exec_grants: reconhecer auth.email() como guarda e declarar os…  | 1    | sim       | aberta     | —                                                                | —         | —                                                                               |
@@ -1009,6 +1009,49 @@ As 23 policies de `rls.no_overpermissive_true` são nominais: `aliquotas_interes
 3. `main` voltou a 12 clientes nas duas provas (tudo rodou em transação desfeita).
 
 **Status**: migration escrita, PR aberta — DDL não aplicado (regra 8: DDL aplica pelo fluxo do repo, não por script). Etapa fica `em PR` até o apply e o `bun run test:run` do módulo de clientes no CI.
+
+### 043
+
+**Status: `aplicada em produção`.** As duas policies de leitura com o escape `empresa_id IS NULL` foram recriadas sem o ramo. Papel e comando preservados; só o ramo nulo saiu.
+
+**Medição antes do DDL (2026-12-04, projeto `bwwbeyolnnzppeuhgkcd`):**
+
+```
+acessos_suspeitos   empresa_id IS NULL -> 0 linhas
+analises_credito    empresa_id IS NULL -> 59 linhas
+  origem=promo_champions, status=pendente, callback_status=pendente,
+  created_at 2026-12-01..2026-12-04, cliente_id/cnpj/limite_aprovado/decidido_em todos nulos,
+  vendedor_email preenchido em 17
+```
+
+**Decisão (dono autorizou decidir): remover o ramo mesmo assim, sem atribuir empresa às 59.** São solicitações do credito-solicitacao que não casaram com nenhum dos 12 cadastros de `clientes` — a function grava `empresa_id: null` quando o CNPJ/e-mail não encontra cliente (`supabase/functions/credito-solicitacao/index.ts:131`). Não há dado para provar qual empresa é: atribuir seria chute com efeito fiscal (limite de crédito). Hoje, com o ramo, elas aparecem para o admin de **qualquer** empresa — 59 registros de crédito vazando entre tenants. Sem o ramo, ficam invisíveis na tela até receberem empresa; o dado continua no banco e nenhuma decisão foi tomada sobre elas (todas `pendente`). O que passa a faltar é o reenquadramento dessas 59 — registrado em Próximos passos.
+
+**Arquivo:** `supabase/migrations/20261204120000_rls_remove_escape_empresa_null.sql`. Aplicado por `POST /v1/projects/…/database/query` (Management API) → `[]`.
+
+**Verificação (as 3 pedidas pela etapa):**
+
+1. `SELECT tablename, policyname FROM pg_policies WHERE schemaname='public' AND (coalesce(qual,'') LIKE '%empresa_id IS NULL%' OR coalesce(with_check,'') LIKE '%empresa_id IS NULL%')` → **0 linhas** (era 2). Confirmação ampla: as 8 ocorrências que a etapa citava (6 em `clientes`, tratadas nas 003/004/005, mais estas 2) estão **todas** em zero.
+2. Policies das duas tabelas: `acessos_suspeitos` 1 → 1, `analises_credito` 1 → 1. Total do schema 589 → 589.
+3. Predicado final: `acessos_suspeitos_tenant_select` = `has_role(auth.uid(),'admin') AND empresa_acessivel(empresa_id)`; `analises_credito_leitura_financeiro` = `has_any_role(auth.uid(), ARRAY['admin','financeiro']) AND empresa_acessivel(empresa_id)`.
+
+**Baseline:** `expected-policies.json` não muda (nem `acessos_suspeitos` nem `analises_credito` constam do arquivo — são 1 policy cada, já fora do mapa de tabelas com contagem fixa); `schema-counts.json` continua 589.
+
+### 044
+
+**Status: `em PR`.** Gate que reprova qualquer policy cujo predicado cite `empresa_id IS NULL`, fechando a porta que a 043 acabou de fechar à mão.
+
+**Implementação** em `scripts/security/test-canonical-db-gates.mjs`:
+
+- `ALLOWED_NULL_EMPRESA_POLICIES` — nasce **vazia**: não há exceção legítima para o padrão. Quem tentar contornar terá de escrever o nome da tabela na lista e justificar no PR.
+- `evaluateNullEmpresaPolicies(rows, allowlist)` — comparação fechada nos dois sentidos (extra reprova, ausência reprova), com a chave normalizada de tabela/policy/comando/papéis que as outras allowlists do arquivo usam.
+- Consulta `null-empresa-policies` por `queryReadOnlyCatalog` (Management API, read-only), casando `empresa_idisnull` sobre `regexp_replace(lower(qual||with_check), '\s+', '')` — a normalização garante que a forma `(empresa_id IS NULL) OR …` do `pg_policies` não escape. Casar `isnull` genérico foi descartado de propósito: `user_id IS NULL` marca registro de sistema (bloco `alertas` em `20260902210000_fix_rls_cross_tenant_leak_grupo_b1.sql`) e o gate passaria a reprovar correção já aplicada.
+- Resumo do `main()` ganhou `Policies com empresa_id IS NULL allowlisted`.
+
+**Verificação:**
+
+1. `node --test scripts/security/test-canonical-db-gates.test.mjs` → **26 pass, 0 fail**. Casos novos: escape `((empresa_id IS NULL) OR empresa_acessivel(empresa_id))` reprova; forma com quebra de linha/espaços reprova; `user_idisnull` não casa; allowlist fechada nos dois sentidos; snapshot do `runCanonicalDbGates` com escape reprova (entrou no caso de adulteração, que agora cobre 8 consultas).
+2. `SELECT count(*) FROM pg_policies WHERE … '%empresa_id IS NULL%'` → **0** (em 2026-12-01 devolvia 8).
+3. Gate ao vivo: `✅ Gate canônico validado. Projeto: bwwbeyolnnzppeuhgkcd Migrations: 6 Funções sensíveis: 18 Policies corrigidas: 4 Policies literal-true allowlisted: 34 Policies com empresa_id IS NULL allowlisted: 0 Grants anon allowlisted: 1` — **exit 0**.
 
 ---
 

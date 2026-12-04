@@ -9,6 +9,7 @@ import { fileURLToPath } from "node:url";
 import {
   ALLOWED_ANON_WRITE_GRANTS,
   ALLOWED_LITERAL_TRUE_POLICIES,
+  ALLOWED_NULL_EMPRESA_POLICIES,
   EXPECTED_FIXED_POLICIES,
   EXPECTED_FUNCTION_PRIVILEGES,
   REQUIRED_MIGRATIONS,
@@ -16,6 +17,7 @@ import {
   evaluateFixedPolicies,
   evaluateFunctionPrivileges,
   evaluateLiteralTruePolicies,
+  evaluateNullEmpresaPolicies,
   evaluatePerformanceAlertConstraint,
   evaluateRequiredMigrations,
   hasTrueDisjunction,
@@ -126,6 +128,47 @@ test("evaluatePerformanceAlertConstraint falha sem cron", () => {
   );
 });
 
+test("evaluateNullEmpresaPolicies reprova o escape empresa_id IS NULL e aprova user_id IS NULL", () => {
+  assert.equal(ALLOWED_NULL_EMPRESA_POLICIES.length, 0);
+  assert.deepEqual(evaluateNullEmpresaPolicies([]), { checked: 0 });
+
+  const escape = {
+    tableName: "clientes",
+    policyName: "clientes_leitura",
+    cmd: "SELECT",
+    rolesCsv: "authenticated",
+    qual: "(has_role(auth.uid(), 'admin'::app_role) AND ((empresa_id IS NULL) OR empresa_acessivel(empresa_id)))",
+    withCheck: "",
+  };
+  assert.throws(() => evaluateNullEmpresaPolicies([escape]), /extras: clientes\.clientes_leitura/);
+
+  // Escrito de outra forma (sem espaço, com quebra de linha) continua sendo o
+  // mesmo furo: a allowlist é comparada por chave normalizada de tabela/policy.
+  const escapeComQuebra = {
+    ...escape,
+    policyName: "clientes_insert",
+    cmd: "INSERT",
+    qual: "",
+    withCheck: "empresa_id\n  IS   NULL OR empresa_acessivel(empresa_id)",
+  };
+  assert.throws(() => evaluateNullEmpresaPolicies([escapeComQuebra]), /clientes_insert/);
+
+  // `user_id IS NULL` marca registro de sistema e é legítimo (bloco `alertas`).
+  // A consulta do gate casa `empresa_idisnull`, nunca `isnull` genérico.
+  assert.doesNotMatch("user_idisnull", /empresa_idisnull/);
+
+  // Allowlist é fechada nos dois sentidos: entrada que suma do banco também reprova.
+  const allow = [{ tableName: "clientes", policyName: "legado", cmd: "SELECT", rolesCsv: "authenticated" }];
+  assert.throws(() => evaluateNullEmpresaPolicies([], allow), /ausentes: clientes\.legado/);
+  assert.equal(
+    evaluateNullEmpresaPolicies(
+      [{ tableName: "clientes", policyName: "legado", cmd: "SELECT", rolesCsv: "authenticated" }],
+      allow,
+    ).checked,
+    1,
+  );
+});
+
 test("runCanonicalDbGates valida snapshot offline consistente", async () => {
   const fetchImpl = buildFetchMock({
     migrations: REQUIRED_MIGRATIONS.map((version) => ({ version })),
@@ -151,6 +194,7 @@ test("runCanonicalDbGates valida snapshot offline consistente", async () => {
       cmd: entry.cmd,
       roles_csv: entry.rolesCsv,
     })),
+    nullEmpresaPolicies: [],
     constraintRows: [
       {
         definition: "CHECK (source IN ('query_telemetry', 'pg_stat_statements', 'cron'))",
@@ -175,6 +219,7 @@ test("runCanonicalDbGates valida snapshot offline consistente", async () => {
   assert.equal(summary.migrations.checked, 6);
   assert.equal(summary.functions.checked, EXPECTED_FUNCTION_PRIVILEGES.length);
   assert.equal(summary.literalTruePolicies.checked, ALLOWED_LITERAL_TRUE_POLICIES.length);
+  assert.equal(summary.nullEmpresaPolicies.checked, ALLOWED_NULL_EMPRESA_POLICIES.length);
 });
 
 test("runCanonicalDbGates falha fechado em erro HTTP sem vazar token", async () => {
@@ -233,6 +278,7 @@ function snapshotSao() {
       roles_csv: entry.rolesCsv,
     })),
     constraintRows: [{ definition: "CHECK (source IN ('query_telemetry', 'pg_stat_statements', 'cron'))" }],
+    nullEmpresaPolicies: [],
     anonWriteGrants: ALLOWED_ANON_WRITE_GRANTS.map((entry) => ({
       tablename: entry.tableName,
       grantee: entry.grantee,
@@ -427,6 +473,7 @@ test("runCanonicalDbGates reprova cada consulta adulterada do snapshot", async (
     fixedPolicies: [(s) => { s.fixedPolicies[0].qual = "true"; }, /Policies corrigidas divergentes/],
     literalTruePolicies: [(s) => { s.literalTruePolicies.push({ tablename: "clientes", policyname: "aberta", cmd: "ALL", roles_csv: "authenticated" }); }, /literal-true fora do baseline/],
     constraintRows: [(s) => { s.constraintRows = []; }, /performance_alerts_source_check/],
+    nullEmpresaPolicies: [(s) => { s.nullEmpresaPolicies.push({ tablename: "clientes", policyname: "escape_nulo", cmd: "SELECT", roles_csv: "authenticated", qual: "(empresa_id IS NULL) OR empresa_acessivel(empresa_id)" }); }, /empresa_id IS NULL fora do baseline/],
     anonWriteGrants: [(s) => { s.anonWriteGrants.push({ tablename: "clientes", grantee: "anon", privilege_type: "DELETE" }); }, /Grants de escrita anônima fora do baseline/],
   };
   await runCanonicalDbGates({ env: ENV_OK, fetchImpl: buildFetchMock(snapshotSao()) });
@@ -481,6 +528,9 @@ function buildFetchMock(payloads) {
     }
     if (query.includes("performance_alerts_source_check")) {
       return jsonResponse(payloads.constraintRows);
+    }
+    if (query.includes("empresa_idisnull")) {
+      return jsonResponse(payloads.nullEmpresaPolicies);
     }
     if (query.includes("pg_catalog.btrim(COALESCE(qual, ''))")) {
       return jsonResponse(payloads.literalTruePolicies);
