@@ -25,7 +25,11 @@ type Chamada = { tabela: string; metodo: string; args: unknown[] };
  */
 function fakeSupabase(
   respostas: Record<string, { error?: { message: string } | null }>,
-  linhasAfetadas = 1
+  linhasAfetadas = 1,
+  // Tabelas que já têm a linha do messageId. As demais respondem vazio, como uma
+  // busca que não achou nada — antes toda consulta dizia "achei", então o alvo
+  // do update virava historico_cobranca mesmo sem linha nenhuma.
+  tabelasComLinha: string[] = ['historico_cobranca']
 ): {
   supabase: unknown;
   chamadas: Chamada[];
@@ -33,9 +37,14 @@ function fakeSupabase(
   const chamadas: Chamada[] = [];
   const builder = (tabela: string): Record<string, unknown> => {
     const chain: Record<string, unknown> = {};
+    // A resposta do await é a mesma para qualquer encadeamento; guardar o método
+    // do primeiro elo (select/update/insert) permite simular erro só de leitura
+    // ou só de escrita — os filtros seguintes (.eq, .limit, .in) não mudam isso.
+    let primeiroMetodo: string | null = null;
     const registrar =
       (metodo: string) =>
       (...args: unknown[]) => {
+        if (!primeiroMetodo) primeiroMetodo = metodo;
         chamadas.push({ tabela, metodo, args });
         return chain;
       };
@@ -45,12 +54,19 @@ function fakeSupabase(
     chain.eq = registrar('eq');
     chain.order = registrar('order');
     chain.limit = registrar('limit');
+    chain.in = registrar('in');
     chain.maybeSingle = () => Promise.resolve({ data: null, error: null });
-    chain.then = (resolve: (v: unknown) => unknown, reject?: (e: unknown) => unknown) =>
-      Promise.resolve({
-        data: Array.from({ length: linhasAfetadas }, (_, i) => ({ id: `${tabela}-${i}` })),
-        error: respostas[`${tabela}.update`]?.error ?? null,
+    chain.then = (resolve: (v: unknown) => unknown, reject?: (e: unknown) => unknown) => {
+      const linhas = tabelasComLinha.includes(tabela) ? linhasAfetadas : 0;
+      const erro =
+        primeiroMetodo === 'select'
+          ? (respostas[`${tabela}.select`]?.error ?? null)
+          : (respostas[`${tabela}.${primeiroMetodo ?? 'update'}`]?.error ?? null);
+      return Promise.resolve({
+        data: Array.from({ length: linhas }, (_, i) => ({ id: `${tabela}-${i}` })),
+        error: erro ?? null,
       }).then(resolve, reject);
+    };
     return chain;
   };
   const supabase = {
