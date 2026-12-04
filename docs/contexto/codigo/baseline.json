@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "714a94569c0c0bedf7da0f757caaaeec4addfe33",
+  "commit": "155f673381b5265853127bdae09e9ca5ccc49c2f",
   "branch": "main",
-  "data_commit": "2026-12-03T21:59:02-03:00",
+  "data_commit": "2026-12-04T04:26:10-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "155f673",
+    "data": "2026-12-04",
+    "assunto": "fix(db): escrita em clientes passa a exigir papel (etapa 041) (#713)"
+   },
+   {
+    "sha": "d2a4b70",
+    "data": "2026-12-03",
+    "assunto": "fix(deps): DOMPurify 3.4.18 -> 3.5.0 (GHSA-hrxw-jjj6-2g2j) (#715)"
+   },
    {
     "sha": "714a945",
     "data": "2026-12-03",
@@ -121,19 +131,9 @@
     "sha": "d966552",
     "data": "2026-12-02",
     "assunto": "fix: aba de Demonstrativos passa a viver na URL (N-024) (#693)"
-   },
-   {
-    "sha": "f996ffc",
-    "data": "2026-12-02",
-    "assunto": "fix: data e número deixam de seguir o idioma do navegador (E-027) (#692)"
-   },
-   {
-    "sha": "8a79942",
-    "data": "2026-12-02",
-    "assunto": "fix: barra inferior marca o item certo em rota filha e ganha rótulos acessíveis (#691)"
    }
   ],
-  "arquivos_mudados_7d": 1269,
+  "arquivos_mudados_7d": 1250,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -192,30 +192,30 @@
     "mudancas": 49
    },
    {
-    "pasta": "src/components/conciliacao",
+    "pasta": "scripts/integrity/baseline",
     "mudancas": 48
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
-    "mudancas": 21
+    "mudancas": 22
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 20
+    "mudancas": 21
    },
    {
     "arquivo": "bun.lock",
-    "mudancas": 19
+    "mudancas": 20
    },
    {
     "arquivo": "package.json",
-    "mudancas": 18
+    "mudancas": 19
    },
    {
     "arquivo": "scripts/integrity/baseline/expected-policies.json",
-    "mudancas": 16
+    "mudancas": 17
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4471,
+  "arquivos_total": 4472,
   "arquivos_codigo": 2834,
   "linhas_codigo": 500274,
   "rotas": 131,
@@ -326,7 +326,7 @@
   "hooks": 287,
   "edge_functions": 114,
   "tabelas": 321,
-  "migrations": 1116,
+  "migrations": 1117,
   "cron_jobs": 30,
   "testes": 728,
   "workflows": 20,

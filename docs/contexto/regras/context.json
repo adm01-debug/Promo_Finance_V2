@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "714a94569c0c0bedf7da0f757caaaeec4addfe33",
+  "sha": "155f673381b5265853127bdae09e9ca5ccc49c2f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-04 01:34 UTC",
-  "files_total": 4507,
-  "code_files": 4026,
-  "code_lines": 576399
+  "generated_at": "2026-12-04 08:55 UTC",
+  "files_total": 4508,
+  "code_files": 4027,
+  "code_lines": 576447
  },
  "version": "1.3.2",
- "facts_hash": "e2ee12cfd16ef11a",
+ "facts_hash": "04d35c5d66e85a42",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -342,7 +342,7 @@
   "languages": {
    ".ts": 1478,
    ".tsx": 1226,
-   ".sql": 1191,
+   ".sql": 1192,
    ".mjs": 69,
    ".py": 46,
    ".js": 16,
@@ -32166,16 +32166,6 @@
     "src": "supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql"
    },
    {
-    "name": "clientes_grupo_update",
-    "table": "clientes",
-    "cmd": "UPDATE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.empresa_membro_ativo(empresa_id)",
-    "check": "public.empresa_membro_ativo(empresa_id)",
-    "src": "supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql"
-   },
-   {
     "name": "cnaes_select_authenticated",
     "table": "cnaes",
     "cmd": "SELECT",
@@ -37811,9 +37801,9 @@
     "cmd": "UPDATE",
     "roles": "authenticated",
     "mode": "permissive",
-    "using": "public.empresa_acessivel(empresa_id)",
-    "check": "public.empresa_acessivel(empresa_id)",
-    "src": "supabase/migrations/20261201151000_clientes_tenant_predicado_unico.sql"
+    "using": "public.has_any_role(auth.uid(), ARRAY['admin', 'financeiro', 'operacional']::app_role[]) AND public.empresa_membro_ativo(empresa_id)",
+    "check": "public.has_any_role(auth.uid(), ARRAY['admin', 'financeiro', 'operacional']::app_role[]) AND public.empresa_membro_ativo(empresa_id)",
+    "src": "supabase/migrations/20261203233000_rls_clientes_escrita_exige_papel.sql"
    },
    {
     "name": "clientes_tenant_delete",
@@ -37821,9 +37811,9 @@
     "cmd": "DELETE",
     "roles": "authenticated",
     "mode": "permissive",
-    "using": "public.empresa_acessivel(empresa_id)",
+    "using": "public.has_any_role(auth.uid(), ARRAY['admin', 'financeiro', 'operacional']::app_role[]) AND public.empresa_membro_ativo(empresa_id)",
     "check": "",
-    "src": "supabase/migrations/20261201151000_clientes_tenant_predicado_unico.sql"
+    "src": "supabase/migrations/20261203233000_rls_clientes_escrita_exige_papel.sql"
    }
   ],
   "triggers": [
@@ -52195,6 +52185,7 @@
    "supabase/migrations/20261201152000_clientes_aposenta_owner_e_trava_empresa.sql",
    "supabase/migrations/20261201153000_fechar_insert_audit_logs.sql",
    "supabase/migrations/20261203190000_rls_ocr_e_fechamentos_exige_papel.sql",
+   "supabase/migrations/20261203233000_rls_clientes_escrita_exige_papel.sql",
    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
    "supabase/tests/sql/catalogos_tributarios.test.sql",
    "supabase/tests/sql/infra.test.sql",
@@ -73429,8 +73420,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1116,
-   "lines": 86326,
+   "files": 1117,
+   "lines": 86374,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -153446,16 +153437,6 @@
     "src": "supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql"
    },
    {
-    "name": "clientes_grupo_update",
-    "table": "clientes",
-    "cmd": "UPDATE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.empresa_membro_ativo(empresa_id)",
-    "check": "public.empresa_membro_ativo(empresa_id)",
-    "src": "supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql"
-   },
-   {
     "name": "cnaes_select_authenticated",
     "table": "cnaes",
     "cmd": "SELECT",
@@ -159091,9 +159072,9 @@
     "cmd": "UPDATE",
     "roles": "authenticated",
     "mode": "permissive",
-    "using": "public.empresa_acessivel(empresa_id)",
-    "check": "public.empresa_acessivel(empresa_id)",
-    "src": "supabase/migrations/20261201151000_clientes_tenant_predicado_unico.sql"
+    "using": "public.has_any_role(auth.uid(), ARRAY['admin', 'financeiro', 'operacional']::app_role[]) AND public.empresa_membro_ativo(empresa_id)",
+    "check": "public.has_any_role(auth.uid(), ARRAY['admin', 'financeiro', 'operacional']::app_role[]) AND public.empresa_membro_ativo(empresa_id)",
+    "src": "supabase/migrations/20261203233000_rls_clientes_escrita_exige_papel.sql"
    },
    {
     "name": "clientes_tenant_delete",
@@ -159101,9 +159082,9 @@
     "cmd": "DELETE",
     "roles": "authenticated",
     "mode": "permissive",
-    "using": "public.empresa_acessivel(empresa_id)",
+    "using": "public.has_any_role(auth.uid(), ARRAY['admin', 'financeiro', 'operacional']::app_role[]) AND public.empresa_membro_ativo(empresa_id)",
     "check": "",
-    "src": "supabase/migrations/20261201151000_clientes_tenant_predicado_unico.sql"
+    "src": "supabase/migrations/20261203233000_rls_clientes_escrita_exige_papel.sql"
    }
   ],
   "db_triggers": [
@@ -172819,14 +172800,13 @@
     ],
     "UPDATE": [
      "public: auth.uid() = user_id",
-     "authenticated: public.empresa_membro_ativo(empresa_id)",
      "authenticated: public.has_any_role(auth.uid(), ARRAY['admin', 'financeiro', 'operacional']::app_role[]) AND empresa_membro_ativo(empresa_id)",
-     "authenticated: public.empresa_acessivel(empresa_id)"
+     "authenticated: public.has_any_role(auth.uid(), ARRAY['admin', 'financeiro', 'operacional']::app_role[]) AND public.empresa_membro_ativo(empr …"
     ],
     "DELETE": [
      "public: auth.uid() = user_id",
      "authenticated: public.has_any_role(auth.uid(), ARRAY['admin', 'financeiro', 'operacional']::app_role[]) AND empresa_membro_ativo(empresa_id)",
-     "authenticated: public.empresa_acessivel(empresa_id)"
+     "authenticated: public.has_any_role(auth.uid(), ARRAY['admin', 'financeiro', 'operacional']::app_role[]) AND public.empresa_membro_ativo(empr …"
     ]
    },
    "cnaes": {
@@ -271153,6 +271133,10 @@
    "path": "supabase/migrations/20261203190000_rls_ocr_e_fechamentos_exige_papel.sql",
    "lines": 117
   },
+  "supabase/migrations/20261203233000_rls_clientes_escrita_exige_papel.sql": {
+   "path": "supabase/migrations/20261203233000_rls_clientes_escrita_exige_papel.sql",
+   "lines": 48
+  },
   "supabase/tests/test_harness.js": {
    "path": "supabase/tests/test_harness.js",
    "lines": 454,
@@ -271284,10 +271268,32 @@
   }
  },
  "git": {
-  "sha": "714a94569c0c0bedf7da0f757caaaeec4addfe33",
+  "sha": "155f673381b5265853127bdae09e9ca5ccc49c2f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "155f673",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(db): escrita em clientes passa a exigir papel (etapa 041) (#713)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "scripts/integrity/baseline/expected-policies.json",
+     "scripts/integrity/baseline/schema-counts.json",
+     "supabase/migrations/20261203233000_rls_clientes_escrita_exige_papel.sql"
+    ]
+   },
+   {
+    "sha": "d2a4b70",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix(deps): DOMPurify 3.4.18 -> 3.5.0 (GHSA-hrxw-jjj6-2g2j) (#715)",
+    "files": [
+     "bun.lock",
+     "package.json"
+    ]
+   },
    {
     "sha": "714a945",
     "date": "2026-12-03",
@@ -271584,35 +271590,27 @@
      "src/lib/__tests__/sw-nav.test.ts",
      "src/lib/sw-nav.ts"
     ]
-   },
-   {
-    "sha": "8a86a46",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "feat: sair de cadastro de cliente ou fornecedor preenchido pede confirmação (#686)",
-    "files": [
-     "src/components/clientes/ClienteForm.tsx",
-     "src/components/clientes/__tests__/cadastros.guarda.test.tsx",
-     "src/components/fornecedores/FornecedorForm.tsx"
-    ]
-   },
-   {
-    "sha": "a540e92",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix: teste instável da guarda do extrato reprovava o Quality Gate de qualquer PR (#685)",
-    "files": [
-     "src/components/conciliacao/__tests__/ImportarExtratoDialog.guarda.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    9
+    10
    ],
    [
     "scripts/integrity/baseline/schema-counts.json",
+    4
+   ],
+   [
+    "scripts/integrity/baseline/expected-policies.json",
+    3
+   ],
+   [
+    "bun.lock",
+    3
+   ],
+   [
+    "package.json",
     3
    ],
    [
@@ -271620,20 +271618,12 @@
     2
    ],
    [
-    "scripts/integrity/baseline/expected-policies.json",
-    2
-   ],
-   [
     ".github/workflows/contexto.yml",
     2
    ],
    [
-    "bun.lock",
-    2
-   ],
-   [
-    "package.json",
-    2
+    "supabase/migrations/20261203233000_rls_clientes_escrita_exige_papel.sql",
+    1
    ],
    [
     "supabase/functions/_shared/empresa-usuario.ts",
@@ -271681,10 +271671,6 @@
    ],
    [
     "src/pages/AuditLogs.tsx",
-    1
-   ],
-   [
-    "supabase/migrations/20261201153000_fechar_insert_audit_logs.sql",
     1
    ]
   ]

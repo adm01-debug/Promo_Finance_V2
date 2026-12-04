@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `714a94569c` · branch `main` · 2026-12-04 01:34 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `155f673381` · branch `main` · 2026-12-04 08:55 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -275,7 +275,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `bitrix_oauth_tokens` | bitrix_oauth_tokens_service_role_only | ALL | service_role | permissive | `true` | `true` |
 | `bling_tokens` | bling_tokens_service_role_only | ALL | service_role | permissive | `true` | `true` |
 | `ci_security_gate_events` | Service role manages CI security gate events | ALL | service_role | permissive | `true` | `true` |
-| `clientes` | clientes_grupo_update | UPDATE | authenticated | permissive | `public.empresa_membro_ativo(empresa_id)` | `public.empresa_membro_ativo(empresa_id)` |
 | `cnaes` | cnaes_select_authenticated | SELECT | authenticated | permissive | `true` |  |
 | `cnpja_cache` | cnpja_cache_service_role_only | ALL | service_role | permissive | `true` | `true` |
 | `elisao_alertas` | elisao_alertas_acesso | ALL | authenticated | permissive | `public.empresa_acessivel(empresa_id)` | `public.empresa_acessivel(empresa_id)` |
@@ -311,7 +310,8 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `sped_contabil_arquivos` | sped_arquivos_insert | INSERT | authenticated | permissive |  | `public.empresa_acessivel(empresa_id)` |
 | `sped_contabil_arquivos` | sped_arquivos_select | SELECT | authenticated | permissive | `public.empresa_acessivel(empresa_id)` |  |
 | `ufs` | ufs_select_authenticated | SELECT | authenticated | permissive | `true` |  |
-| … +530 linhas — lista completa em `context.json` | | | | | | |
+| `acessos_suspeitos` | acessos_suspeitos_tenant_select | SELECT | authenticated | permissive | `(has_role((SELECT auth.uid()), 'admin'::app_role) AND ((empresa_id IS NULL) OR empresa_acessivel(empresa_id)))` |  |
+| … +529 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 

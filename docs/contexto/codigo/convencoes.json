@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(db): escrita em clientes passa a exigir papel (etapa 041) (#713)",
+   "fix(deps): DOMPurify 3.4.18 -> 3.5.0 (GHSA-hrxw-jjj6-2g2j) (#715)",
    "fix(edge): resolverEmpresaDoUsuario em _shared, alerta do Bling com destinatário e source sem handler reagendado (etapas 062/067/069) (#695)",
    "fix(ci): Gates #28/#29 de integridade rodam no CI em modo diagnóstico (#710)",
-   "fix(db): RLS de notas_fiscais_ocr e fechamentos_tributarios passa a exigir papel (#712)",
-   "fix(audit): fecha escrita direta em audit_logs e migra front para a RPC log_audit (#704)",
-   "chore(deps): Bump actions/download-artifact from 4.3.0 to 8.0.2 (#662)"
+   "fix(db): RLS de notas_fiscais_ocr e fechamentos_tributarios passa a exigir papel (#712)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

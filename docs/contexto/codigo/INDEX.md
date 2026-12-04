@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `714a94569c0c0bedf7da0f757caaaeec4addfe33` (2026-12-03T21:59:02-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `155f673381b5265853127bdae09e9ca5ccc49c2f` (2026-12-04T04:26:10-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2704), SQL (1191), Markdown (237), JSON (96), JavaScript (86), Python (46), Shell (29), YAML (26)
+- linguagens: TypeScript (2704), SQL (1192), Markdown (237), JSON (96), JavaScript (86), Python (46), Shell (29), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4471 |
+| arquivos_total | 4472 |
 | arquivos_codigo | 2834 |
 | linhas_codigo | 500274 |
 | rotas | 131 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 287 |
 | edge_functions | 114 |
 | tabelas | 321 |
-| migrations | 1116 |
+| migrations | 1117 |
 | cron_jobs | 30 |
 | testes | 728 |
 | workflows | 20 |
@@ -477,11 +477,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. Neste repo NÃO execute `graphify update .` (proibido por AGENTS.md, seção Graphify). O fluxo autorizado é o piloto: `npm run graphify:pilot`, ou `npm run graphify:analyze -- --profile NOME` (revise antes com `npm run graphify:inventory -- --profile NOME`). Resultados privados em graphify-out/piloto-*/; consulte apenas grafo cuja evidencia.json tenha piloto validado e hashes compatíveis com os arquivos atuais.
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- scripts/integrity/baseline/schema-counts.json (21)
-- docs/qa/05-PROGRESSO.md (20)
-- bun.lock (19)
-- package.json (18)
-- scripts/integrity/baseline/expected-policies.json (16)
+- scripts/integrity/baseline/schema-counts.json (22)
+- docs/qa/05-PROGRESSO.md (21)
+- bun.lock (20)
+- package.json (19)
+- scripts/integrity/baseline/expected-policies.json (17)
 - src/integrations/supabase/types.ts (10)
 - supabase/functions/_shared/contract-coverage_test.ts (10)
 - docs/receitafederal/PLANO_100_ETAPAS_RT_RFB.md (9)
@@ -652,6 +652,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-04 `155f673` fix(db): escrita em clientes passa a exigir papel (etapa 041) (#713)
+- 2026-12-03 `d2a4b70` fix(deps): DOMPurify 3.4.18 -> 3.5.0 (GHSA-hrxw-jjj6-2g2j) (#715)
 - 2026-12-03 `714a945` fix(edge): resolverEmpresaDoUsuario em _shared, alerta do Bling com destinatário e source sem handler reagendado (etapas
 - 2026-12-03 `d45e2ca` fix(ci): Gates #28/#29 de integridade rodam no CI em modo diagnóstico (#710)
 - 2026-12-03 `382cb8d` fix(db): RLS de notas_fiscais_ocr e fechamentos_tributarios passa a exigir papel (#712)
@@ -665,8 +667,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-03 `53d3d58` chore: registra etapa 006 como dispensada e fecha a 001 no ledger (#699)
 - 2026-12-03 `14b4b73` chore(qa): registra etapa 034 como dispensada (#700)
 - 2026-12-03 `d246d4d` fix(teste): inline do zod no vitest resolve import quebrado (#703)
-- 2026-12-03 `e41cbbe` chore(deps): bumps pendentes do dependabot em uma única PR (#709)
-- 2026-12-03 `4068f50` docs(qa): matriz papel -> capacidade derivada das policies reais (etapa 015) (#708)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1116,
+ "migrations": 1117,
  "seeds": [],
  "avisos": [
   "208 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -14561,12 +14561,6 @@
     {
      "nome": "clientes_grupo_select",
      "comando": "select",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "clientes_grupo_update",
-     "comando": "update",
      "para": "authenticated",
      "tipo": "permissive"
     },
