@@ -66,7 +66,7 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 | 048   | RPCs pre-login de lockout e SSO: decidir com o dono o retorno uniforme?  | 1    | sim       | em PR     | `claude/chore-gate-exec-grants-261204-1400`                      | ?         | REVOKE das 2 lockout; decisao registrada; bloco `048`               |
 | 049   | empresa_membro_ativo passa a ser um wrapper de empresa_acessivel         | 1    | sim       | aplicada  | `claude/chore-gate-exec-grants-261204-1400`                      | ?         | apelido de empresa_acessivel; ver bloco `049`                        |
 | 050   | notas_fiscais_ocr e fechamentos_tributarios: trocar o dialeto profiles?  | 1    | sim       | aplicada  | `claude/chore-gate-exec-grants-261204-1400`                      | ?         | 4 policies sem profiles; ver bloco `050`                             |
-| 051   | Gate: policy nova com subconsulta a user_empresas ou…                    | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
+| 051   | Gate: policy nova com subconsulta a user_empresas ou…                    | 1    | sim       | aplicada | `claude/chore-gate-exec-grants-261204-1400` | —         | —                                                                    |
 | 052   | Recriar has_role() e has_any_role() em produção filtrando is_active e…   | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 053   | SCIM: desligar usuário passa a marcar user_roles.is_active = false, não… | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
 | 054   | copilot-tributario: ler a empresa com o cliente do usuário (RLS) e…      | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
@@ -1280,6 +1280,40 @@ trocar o ramo de papel por `has_role` não tira acesso de ninguém. 1 usuário c
 
 **Efeito aceito e registrado**: admin deixa de ler `notas_fiscais_ocr`/`fechamentos_tributarios` de empresa que
 não é a dele — é o isolamento pretendido pelo plano.
+
+### 051 ? Gate reprova policy nova com pertencimento inline
+
+`scripts/security/test-canonical-db-gates.mjs` (consulta `inline-tenant-policies`),
+`scripts/security/test-canonical-db-gates.test.mjs` e `scripts/security/listar-dialetos-inline.mjs`.
+
+O gate mede, no catalogo canonico, toda policy de `public` cujo predicado repete a
+regra de pertencimento em vez de chamar `empresa_acessivel(empresa_id)`. Antes
+existiam duas copias da regra no banco: `empresa_id IN (SELECT empresa_id FROM
+user_empresas WHERE user_id = auth.uid() AND ativo)` e a leitura de
+`profiles.empresa_id`. Enquanto as duas estao vivas, cada migration de RLS escolhe
+a sua copia e o isolamento por empresa fica sem fonte unica.
+
+A lista `ALLOWED_INLINE_TENANT_POLICIES` e divida registrada, nao excecao: nasceu
+com as **92 policies** medidas em 2026-12-04 (82 tabelas) e cada etapa do lote
+remove as linhas que migrou. O gate reprova nos dois sentidos: policy nova fora da
+lista reprova a PR nomeando tabela, policy e dialeto, e linha da lista que sumiu do
+banco tambem reprova (a divida foi paga e a linha ficou). Dialeto novo dentro de
+policy ja listada reprova separadamente.
+
+Verificacoes:
+
+1. `node --test scripts/security/test-canonical-db-gates.test.mjs` ? 31 testes, 31 passando.
+2. Gate contra o projeto canonico `bwwbeyolnnzppeuhgkcd`: exit 0, `Policies com
+   pertencimento inline allowlisted: 92`.
+3. Teste negativo: removida uma linha da allowlist, o gate reprovou com
+   `policy nova fora da allowlist: acoes_recomendadas|Empresa-based access
+   (user_empresas)`; linha devolvida e gate verde de novo.
+4. `node scripts/security/listar-dialetos-inline.mjs` regenera a allowlist a partir
+   do catalogo e resolve a migration de origem das 92 policies (92/92 encontradas)
+   para apontar onde o texto vive hoje.
+
+A migracao das 92 policies para `empresa_acessivel(empresa_id)` fica nas etapas
+posteriores do lote; ate la a divida esta travada por nome.
 
 ## Desvios
 
