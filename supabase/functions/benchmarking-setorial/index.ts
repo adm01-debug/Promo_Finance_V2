@@ -14,6 +14,7 @@ import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
+import { fetchComTimeout } from '../_shared/resilience.ts';
 const log = createLogger('benchmarking-setorial');
 
 export const handler = async (req: Request): Promise<Response> => {
@@ -104,7 +105,7 @@ Use referências reais do mercado brasileiro de eventos. Métricas importantes:
 - Taxa de recorrência de clientes
 - Ticket médio por evento`;
 
-    const response = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
+    const { response: aiResp, text: aiText } = await fetchComTimeout('https://ai.gateway.lovable.dev/v1/chat/completions', {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${LOVABLE_API_KEY}`,
@@ -123,17 +124,17 @@ Use referências reais do mercado brasileiro de eventos. Métricas importantes:
       }),
     });
 
-    if (!response.ok) {
-      if (response.status === 429) {
+    if (!aiResp.ok) {
+      if (aiResp.status === 429) {
         return problem(req, 'RATE_LIMITED', 'Rate limit. Tente novamente em alguns segundos.');
       }
-      if (response.status === 402) {
+      if (aiResp.status === 402) {
         return problem(req, 'UPSTREAM_ERROR', 'Créditos insuficientes.', undefined, undefined, 402);
       }
-      throw new Error(`AI gateway error: ${response.status}`);
+      throw new Error(`AI gateway error: ${aiResp.status}`);
     }
 
-    const aiData = await response.json();
+    const aiData = JSON.parse(aiText);
     const content = aiData.choices?.[0]?.message?.content || '';
 
     let parsed;

@@ -11,6 +11,7 @@ import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
+import { fetchComTimeout } from '../_shared/resilience.ts';
 const log = createLogger('calcular-health-score-operacional');
 
 const PESOS = {
@@ -167,7 +168,7 @@ async function gerarInsightsIA(score: Record<string, number>): Promise<string> {
   const apiKey = Deno.env.get('LOVABLE_API_KEY');
   if (!apiKey) return '_IA indisponível._';
   try {
-    const resp = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
+    const { response: resp, text: respText } = await fetchComTimeout('https://ai.gateway.lovable.dev/v1/chat/completions', {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${apiKey}`,
@@ -189,7 +190,7 @@ async function gerarInsightsIA(score: Record<string, number>): Promise<string> {
       }),
     });
     if (!resp.ok) return '_Falha ao gerar insights._';
-    const data = await resp.json();
+    const data = JSON.parse(respText);
     return data?.choices?.[0]?.message?.content ?? '_Sem insights._';
   } catch {
     return '_Erro ao consultar IA._';

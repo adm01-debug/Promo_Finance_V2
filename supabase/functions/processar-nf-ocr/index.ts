@@ -1,5 +1,6 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
+import { fetchComTimeout } from '../_shared/resilience.ts';
 import { validatePayload } from '../_shared/validation.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { corsHeadersPara } from '../_shared/cors.ts';
@@ -107,7 +108,7 @@ serve(
           ? `data:${arquivo_tipo ?? 'image/jpeg'};base64,${arquivo_base64}`
           : arquivo_url;
 
-        const aiResp = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
+        const { response: aiResp, text: aiRespText } = await fetchComTimeout('https://ai.gateway.lovable.dev/v1/chat/completions', {
           method: 'POST',
           headers: {
             Authorization: `Bearer ${LOVABLE_API_KEY}`,
@@ -135,7 +136,7 @@ serve(
         });
 
         if (!aiResp.ok) {
-          const errTxt = await aiResp.text();
+          const errTxt = aiRespText;
           const status = aiResp.status === 429 ? 429 : aiResp.status === 402 ? 402 : 500;
           const msg =
             aiResp.status === 429
@@ -157,7 +158,7 @@ serve(
           );
         }
 
-        const aiData = await aiResp.json();
+        const aiData = JSON.parse(aiRespText);
         const toolCall = aiData.choices?.[0]?.message?.tool_calls?.[0];
         if (!toolCall) throw new Error('IA não retornou tool call');
 

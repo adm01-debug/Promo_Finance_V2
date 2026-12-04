@@ -9,6 +9,7 @@ import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { checkRateLimit, rateLimitResponse } from '../_shared/rate-limit.ts';
 import { problem } from '../_shared/http-errors.ts';
+import { fetchComTimeout } from '../_shared/resilience.ts';
 const log = createLogger('copilot-global');
 
 const CopilotGlobalBodySchema = z.object({
@@ -240,7 +241,7 @@ Deno.serve(
         // Loop tool calls (até 3 iterações)
         let workingMessages = fullMessages;
         for (let iter = 0; iter < 3; iter++) {
-          const resp = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
+          const { response: resp, text: respText } = await fetchComTimeout('https://ai.gateway.lovable.dev/v1/chat/completions', {
             method: 'POST',
             headers: {
               Authorization: `Bearer ${LOVABLE_API_KEY}`,
@@ -275,7 +276,7 @@ Deno.serve(
               corsHeaders
             );
           if (!resp.ok) {
-            const t = await resp.text();
+            const t = respText;
             log.error('AI gateway:', { context: { args: [resp.status, t] } });
             return problem(
               req,
@@ -288,7 +289,7 @@ Deno.serve(
             );
           }
 
-          const data = await resp.json();
+          const data = JSON.parse(respText);
           const choice = data.choices?.[0];
           const msg = choice?.message;
           if (!msg) break;

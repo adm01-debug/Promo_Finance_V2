@@ -14,6 +14,7 @@ import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
+import { fetchComTimeout } from '../_shared/resilience.ts';
 const log = createLogger('analyze-document');
 
 export const handler = async (req: Request): Promise<Response> => {
@@ -154,7 +155,7 @@ ${textContent}
       ];
     }
 
-    const response = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
+    const { response: aiResp, text: aiText } = await fetchComTimeout('https://ai.gateway.lovable.dev/v1/chat/completions', {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${LOVABLE_API_KEY}`,
@@ -166,13 +167,13 @@ ${textContent}
       }),
     });
 
-    if (!response.ok) {
-      const errorText = await response.text();
-      log.error('AI gateway error:', { context: { args: [response.status, errorText] } });
+    if (!aiResp.ok) {
+      const errorText = aiText;
+      log.error('AI gateway error:', { context: { args: [aiResp.status, errorText] } });
       throw new Error('Erro ao analisar documento');
     }
 
-    const data = await response.json();
+    const data = JSON.parse(aiText);
     const analysis =
       data.choices?.[0]?.message?.content || 'Não foi possível analisar o documento.';
 

@@ -13,6 +13,7 @@ import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { checkRateLimit, rateLimitResponse } from '../_shared/rate-limit.ts';
 import { problem } from '../_shared/http-errors.ts';
+import { fetchComTimeout } from '../_shared/resilience.ts';
 const log = createLogger('analise-preditiva');
 
 serve(
@@ -264,7 +265,7 @@ IMPORTANTE:
 
         log.info('Calling Lovable AI Gateway for trend analysis...');
 
-        const response = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
+        const { response: aiResp, text: aiText } = await fetchComTimeout('https://ai.gateway.lovable.dev/v1/chat/completions', {
           method: 'POST',
           headers: {
             Authorization: `Bearer ${LOVABLE_API_KEY}`,
@@ -283,15 +284,15 @@ IMPORTANTE:
           }),
         });
 
-        if (!response.ok) {
-          if (response.status === 429) {
+        if (!aiResp.ok) {
+          if (aiResp.status === 429) {
             return problem(
               req,
               'RATE_LIMITED',
               'Limite de requisições excedido. Tente novamente em alguns minutos.'
             );
           }
-          if (response.status === 402) {
+          if (aiResp.status === 402) {
             return problem(
               req,
               'UPSTREAM_ERROR',
@@ -301,12 +302,12 @@ IMPORTANTE:
               402
             );
           }
-          const errorText = await response.text();
-          log.error('AI gateway error:', { context: { args: [response.status, errorText] } });
-          throw new Error(`AI gateway error: ${response.status}`);
+          const errorText = aiText;
+          log.error('AI gateway error:', { context: { args: [aiResp.status, errorText] } });
+          throw new Error(`AI gateway error: ${aiResp.status}`);
         }
 
-        const data = await response.json();
+        const data = JSON.parse(aiText);
         const content = data.choices?.[0]?.message?.content;
 
         if (!content) {

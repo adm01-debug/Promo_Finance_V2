@@ -1,5 +1,6 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
+import { fetchComTimeout } from '../_shared/resilience.ts';
 import { z } from '../_shared/zod.ts';
 import { validateContract } from '../_shared/contract-validator.ts';
 import { checkRateLimit, rateLimitResponse } from '../_shared/rate-limit.ts';
@@ -98,7 +99,7 @@ REGRAS:
 4. Priorize alertas de risco
 5. Sugira ações concretas`;
 
-    const response = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
+    const { response: aiResp, text: aiText } = await fetchComTimeout('https://ai.gateway.lovable.dev/v1/chat/completions', {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${LOVABLE_API_KEY}`,
@@ -159,13 +160,13 @@ REGRAS:
       }),
     });
 
-    if (!response.ok) {
-      const errorText = await response.text();
-      log.error('Erro na API Lovable AI:', { context: { args: [response.status, errorText] } });
-      throw new Error(`Erro na API: ${response.status}`);
+    if (!aiResp.ok) {
+      const errorText = aiText;
+      log.error('Erro na API Lovable AI:', { context: { args: [aiResp.status, errorText] } });
+      throw new Error(`Erro na API: ${aiResp.status}`);
     }
 
-    const aiData = await response.json();
+    const aiData = JSON.parse(aiText);
     log.info('Resposta da IA:', { context: { args: [JSON.stringify(aiData, null, 2)] } });
 
     // Extrair argumentos do tool call
