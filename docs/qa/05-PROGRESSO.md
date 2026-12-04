@@ -68,7 +68,7 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 | 050   | notas_fiscais_ocr e fechamentos_tributarios: trocar o dialeto profiles?  | 1    | sim       | aplicada  | `claude/chore-gate-exec-grants-261204-1400`                      | ?         | 4 policies sem profiles; ver bloco `050`                             |
 | 051   | Gate: policy nova com subconsulta a user_empresas ou…                    | 1    | sim       | aplicada | `claude/chore-gate-exec-grants-261204-1400` | —         | —                                                                    |
 | 052   | Recriar has_role() e has_any_role() em produção filtrando is_active e…   | 1    | sim       | aplicada | `claude/chore-gate-exec-grants-261204-1400` (PR #718) | `20261204090000_has_role_filtra_validade.sql` | corpo vivo + filtros de validade; ver bloco `052`      |
-| 053   | SCIM: desligar usuário passa a marcar user_roles.is_active = false, não… | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
+| 053   | SCIM: desligar usuário passa a marcar user_roles.is_active = false, não… | 1    | não       | aplicada | `claude/chore-gate-exec-grants-261204-1400` (PR #718) | `supabase/functions/scim-server/index.ts` | helper + 4 testes; ver bloco `053`      |
 | 054   | copilot-tributario: ler a empresa com o cliente do usuário (RLS) e…      | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
 | 055   | Remover o INSERT anônimo irrestrito em frontend_error_logs (policy WITH… | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 056   | Derrubar a sobrecarga legada purge_old_rows(text,text,integer), que…     | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
@@ -1337,6 +1337,21 @@ duas funcoes. Reversao: reaplicar o corpo original (transcrito abaixo).
       WHERE target_role.user_id = _user_id AND target_role.role = _role
     )
 ```
+
+### 053 ? SCIM desliga o papel, nao so o vinculo
+
+`supabase/functions/scim-server/index.ts` e `index.test.ts`.
+
+`desativarPapeisSemVinculo` desliga `user_roles.is_active` somente quando nao
+sobrou nenhum vinculo ativo em `user_empresas` (multi-empresa: sair da empresa A
+nao derruba o acesso na B). Chamado no DELETE e no PATCH/PUT quando o alvo fica
+inativo. `syncUserRole` agora tambem religa o papel (`is_active = true`) quando o
+IdP reativa o usuario, porque o upsert aditivo nao toca linha inativa e o papel
+ficaria desligado para sempre depois de um desligamento.
+
+Testes: 14 verdes em `deno test -A --no-config supabase/functions/scim-server/index.test.ts`
+(3 novos: DELETE sem outro vinculo derruba; DELETE com vinculo em outra empresa
+preserva; PATCH active=false derruba o papel).
 
 ## Desvios
 
