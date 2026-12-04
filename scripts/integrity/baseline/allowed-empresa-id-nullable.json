@@ -1,0 +1,415 @@
+{
+  "_comentario": "Whitelist manual do gate 16_tenant_empresa_id. Cada entrada libera UMA tabela em UMA dimensao (not_null ou fk_empresas) e e valida contra o banco: entrada orfa (tabela inexistente) ou divergente (tabela ja conforme) reprova para obrigar a poda. Ratchet: toda entrada aqui e divida declarada, nao permissao.",
+  "allowed": [
+    {
+      "tabela": "acessos_suspeitos",
+      "dimensao": "not_null",
+      "motivo": "tabela já é notavelmente tenant-aware e preencher empresa_id em todas as linhas não é possível sem decisão de produto; ratchet: sair desta lista quando o backfill + NOT NULL da etapa 110 for estendido a esta tabela"
+    },
+    {
+      "tabela": "acessos_suspeitos",
+      "dimensao": "fk_empresas",
+      "motivo": "empresa_id sem FK para public.empresas — lacuna de integridade já existente, não coberta pelas etapas 109-110 do plano de QA (que tratam só de NOT NULL); ratchet: sair desta lista quando a FK for criada"
+    },
+    {
+      "tabela": "alertas_preditivos",
+      "dimensao": "not_null",
+      "motivo": "tabela já é notavelmente tenant-aware e preencher empresa_id em todas as linhas não é possível sem decisão de produto; ratchet: sair desta lista quando o backfill + NOT NULL da etapa 110 for estendido a esta tabela"
+    },
+    {
+      "tabela": "alertas_preditivos",
+      "dimensao": "fk_empresas",
+      "motivo": "empresa_id sem FK para public.empresas — lacuna de integridade já existente, não coberta pelas etapas 109-110 do plano de QA (que tratam só de NOT NULL); ratchet: sair desta lista quando a FK for criada"
+    },
+    {
+      "tabela": "anexos_financeiros",
+      "dimensao": "not_null",
+      "motivo": "tabela já é notavelmente tenant-aware e preencher empresa_id em todas as linhas não é possível sem decisão de produto; ratchet: sair desta lista quando o backfill + NOT NULL da etapa 110 for estendido a esta tabela"
+    },
+    {
+      "tabela": "anexos_financeiros",
+      "dimensao": "fk_empresas",
+      "motivo": "empresa_id sem FK para public.empresas — lacuna de integridade já existente, não coberta pelas etapas 109-110 do plano de QA (que tratam só de NOT NULL); ratchet: sair desta lista quando a FK for criada"
+    },
+    {
+      "tabela": "anomalias_detectadas",
+      "dimensao": "not_null",
+      "motivo": "tabela já é notavelmente tenant-aware e preencher empresa_id em todas as linhas não é possível sem decisão de produto; ratchet: sair desta lista quando o backfill + NOT NULL da etapa 110 for estendido a esta tabela"
+    },
+    {
+      "tabela": "anomalias_detectadas",
+      "dimensao": "fk_empresas",
+      "motivo": "empresa_id sem FK para public.empresas — lacuna de integridade já existente, não coberta pelas etapas 109-110 do plano de QA (que tratam só de NOT NULL); ratchet: sair desta lista quando a FK for criada"
+    },
+    {
+      "tabela": "asaas_config",
+      "dimensao": "not_null",
+      "motivo": "tabela já é notavelmente tenant-aware e preencher empresa_id em todas as linhas não é possível sem decisão de produto; ratchet: sair desta lista quando o backfill + NOT NULL da etapa 110 for estendido a esta tabela"
+    },
+    {
+      "tabela": "asaas_config",
+      "dimensao": "fk_empresas",
+      "motivo": "empresa_id sem FK para public.empresas — lacuna de integridade já existente, não coberta pelas etapas 109-110 do plano de QA (que tratam só de NOT NULL); ratchet: sair desta lista quando a FK for criada"
+    },
+    {
+      "tabela": "asaas_customers",
+      "dimensao": "not_null",
+      "motivo": "tabela já é notavelmente tenant-aware e preencher empresa_id em todas as linhas não é possível sem decisão de produto; ratchet: sair desta lista quando o backfill + NOT NULL da etapa 110 for estendido a esta tabela"
+    },
+    {
+      "tabela": "asaas_customers",
+      "dimensao": "fk_empresas",
+      "motivo": "empresa_id sem FK para public.empresas — lacuna de integridade já existente, não coberta pelas etapas 109-110 do plano de QA (que tratam só de NOT NULL); ratchet: sair desta lista quando a FK for criada"
+    },
+    {
+      "tabela": "asaas_payments",
+      "dimensao": "not_null",
+      "motivo": "tabela já é notavelmente tenant-aware e preencher empresa_id em todas as linhas não é possível sem decisão de produto; ratchet: sair desta lista quando o backfill + NOT NULL da etapa 110 for estendido a esta tabela"
+    },
+    {
+      "tabela": "asaas_payments",
+      "dimensao": "fk_empresas",
+      "motivo": "empresa_id sem FK para public.empresas — lacuna de integridade já existente, não coberta pelas etapas 109-110 do plano de QA (que tratam só de NOT NULL); ratchet: sair desta lista quando a FK for criada"
+    },
+    {
+      "tabela": "asaas_reconciliation_suggestions",
+      "dimensao": "not_null",
+      "motivo": "tabela já é notavelmente tenant-aware e preencher empresa_id em todas as linhas não é possível sem decisão de produto; ratchet: sair desta lista quando o backfill + NOT NULL da etapa 110 for estendido a esta tabela"
+    },
+    {
+      "tabela": "asaas_reconciliation_suggestions",
+      "dimensao": "fk_empresas",
+      "motivo": "empresa_id sem FK para public.empresas — lacuna de integridade já existente, não coberta pelas etapas 109-110 do plano de QA (que tratam só de NOT NULL); ratchet: sair desta lista quando a FK for criada"
+    },
+    {
+      "tabela": "asaas_transfers",
+      "dimensao": "not_null",
+      "motivo": "tabela já é notavelmente tenant-aware e preencher empresa_id em todas as linhas não é possível sem decisão de produto; ratchet: sair desta lista quando o backfill + NOT NULL da etapa 110 for estendido a esta tabela"
+    },
+    {
+      "tabela": "asaas_transfers",
+      "dimensao": "fk_empresas",
+      "motivo": "empresa_id sem FK para public.empresas — lacuna de integridade já existente, não coberta pelas etapas 109-110 do plano de QA (que tratam só de NOT NULL); ratchet: sair desta lista quando a FK for criada"
+    },
+    {
+      "tabela": "auditoria_financeira",
+      "dimensao": "not_null",
+      "motivo": "tabela já é notavelmente tenant-aware e preencher empresa_id em todas as linhas não é possível sem decisão de produto; ratchet: sair desta lista quando o backfill + NOT NULL da etapa 110 for estendido a esta tabela"
+    },
+    {
+      "tabela": "auditoria_financeira",
+      "dimensao": "fk_empresas",
+      "motivo": "empresa_id sem FK para public.empresas — lacuna de integridade já existente, não coberta pelas etapas 109-110 do plano de QA (que tratam só de NOT NULL); ratchet: sair desta lista quando a FK for criada"
+    },
+    {
+      "tabela": "bitrix_oauth_tokens",
+      "dimensao": "not_null",
+      "motivo": "tabela já é notavelmente tenant-aware e preencher empresa_id em todas as linhas não é possível sem decisão de produto; ratchet: sair desta lista quando o backfill + NOT NULL da etapa 110 for estendido a esta tabela"
+    },
+    {
+      "tabela": "bitrix_oauth_tokens",
+      "dimensao": "fk_empresas",
+      "motivo": "empresa_id sem FK para public.empresas — lacuna de integridade já existente, não coberta pelas etapas 109-110 do plano de QA (que tratam só de NOT NULL); ratchet: sair desta lista quando a FK for criada"
+    },
+    {
+      "tabela": "bling_sync_logs",
+      "dimensao": "not_null",
+      "motivo": "tabela já é notavelmente tenant-aware e preencher empresa_id em todas as linhas não é possível sem decisão de produto; ratchet: sair desta lista quando o backfill + NOT NULL da etapa 110 for estendido a esta tabela"
+    },
+    {
+      "tabela": "bling_sync_logs",
+      "dimensao": "fk_empresas",
+      "motivo": "empresa_id sem FK para public.empresas — lacuna de integridade já existente, não coberta pelas etapas 109-110 do plano de QA (que tratam só de NOT NULL); ratchet: sair desta lista quando a FK for criada"
+    },
+    {
+      "tabela": "bling_tokens",
+      "dimensao": "not_null",
+      "motivo": "tabela já é notavelmente tenant-aware e preencher empresa_id em todas as linhas não é possível sem decisão de produto; ratchet: sair desta lista quando o backfill + NOT NULL da etapa 110 for estendido a esta tabela"
+    },
+    {
+      "tabela": "bling_tokens",
+      "dimensao": "fk_empresas",
+      "motivo": "empresa_id sem FK para public.empresas — lacuna de integridade já existente, não coberta pelas etapas 109-110 do plano de QA (que tratam só de NOT NULL); ratchet: sair desta lista quando a FK for criada"
+    },
+    {
+      "tabela": "bling_webhook_events",
+      "dimensao": "not_null",
+      "motivo": "tabela já é notavelmente tenant-aware e preencher empresa_id em todas as linhas não é possível sem decisão de produto; ratchet: sair desta lista quando o backfill + NOT NULL da etapa 110 for estendido a esta tabela"
+    },
+    {
+      "tabela": "bling_webhook_events",
+      "dimensao": "fk_empresas",
+      "motivo": "empresa_id sem FK para public.empresas — lacuna de integridade já existente, não coberta pelas etapas 109-110 do plano de QA (que tratam só de NOT NULL); ratchet: sair desta lista quando a FK for criada"
+    },
+    {
+      "tabela": "centros_custo",
+      "dimensao": "not_null",
+      "motivo": "tabela já é notavelmente tenant-aware e preencher empresa_id em todas as linhas não é possível sem decisão de produto; ratchet: sair desta lista quando o backfill + NOT NULL da etapa 110 for estendido a esta tabela"
+    },
+    {
+      "tabela": "centros_custo",
+      "dimensao": "fk_empresas",
+      "motivo": "empresa_id sem FK para public.empresas — lacuna de integridade já existente, não coberta pelas etapas 109-110 do plano de QA (que tratam só de NOT NULL); ratchet: sair desta lista quando a FK for criada"
+    },
+    {
+      "tabela": "clientes",
+      "dimensao": "not_null",
+      "motivo": "tabela já é notavelmente tenant-aware e preencher empresa_id em todas as linhas não é possível sem decisão de produto; ratchet: sair desta lista quando o backfill + NOT NULL da etapa 110 for estendido a esta tabela"
+    },
+    {
+      "tabela": "clientes",
+      "dimensao": "fk_empresas",
+      "motivo": "empresa_id sem FK para public.empresas — lacuna de integridade já existente, não coberta pelas etapas 109-110 do plano de QA (que tratam só de NOT NULL); ratchet: sair desta lista quando a FK for criada"
+    },
+    {
+      "tabela": "conciliacoes",
+      "dimensao": "not_null",
+      "motivo": "tabela já é notavelmente tenant-aware e preencher empresa_id em todas as linhas não é possível sem decisão de produto; ratchet: sair desta lista quando o backfill + NOT NULL da etapa 110 for estendido a esta tabela"
+    },
+    {
+      "tabela": "conciliacoes",
+      "dimensao": "fk_empresas",
+      "motivo": "empresa_id sem FK para public.empresas — lacuna de integridade já existente, não coberta pelas etapas 109-110 do plano de QA (que tratam só de NOT NULL); ratchet: sair desta lista quando a FK for criada"
+    },
+    {
+      "tabela": "configuracoes_duplicidade",
+      "dimensao": "not_null",
+      "motivo": "tabela já é notavelmente tenant-aware e preencher empresa_id em todas as linhas não é possível sem decisão de produto; ratchet: sair desta lista quando o backfill + NOT NULL da etapa 110 for estendido a esta tabela"
+    },
+    {
+      "tabela": "configuracoes_duplicidade",
+      "dimensao": "fk_empresas",
+      "motivo": "empresa_id sem FK para public.empresas — lacuna de integridade já existente, não coberta pelas etapas 109-110 do plano de QA (que tratam só de NOT NULL); ratchet: sair desta lista quando a FK for criada"
+    },
+    {
+      "tabela": "divergencias_conciliacao",
+      "dimensao": "not_null",
+      "motivo": "tabela já é notavelmente tenant-aware e preencher empresa_id em todas as linhas não é possível sem decisão de produto; ratchet: sair desta lista quando o backfill + NOT NULL da etapa 110 for estendido a esta tabela"
+    },
+    {
+      "tabela": "divergencias_conciliacao",
+      "dimensao": "fk_empresas",
+      "motivo": "empresa_id sem FK para public.empresas — lacuna de integridade já existente, não coberta pelas etapas 109-110 do plano de QA (que tratam só de NOT NULL); ratchet: sair desta lista quando a FK for criada"
+    },
+    {
+      "tabela": "eventos_contabilizacao_log",
+      "dimensao": "not_null",
+      "motivo": "tabela já é notavelmente tenant-aware e preencher empresa_id em todas as linhas não é possível sem decisão de produto; ratchet: sair desta lista quando o backfill + NOT NULL da etapa 110 for estendido a esta tabela"
+    },
+    {
+      "tabela": "eventos_contabilizacao_log",
+      "dimensao": "fk_empresas",
+      "motivo": "empresa_id sem FK para public.empresas — lacuna de integridade já existente, não coberta pelas etapas 109-110 do plano de QA (que tratam só de NOT NULL); ratchet: sair desta lista quando a FK for criada"
+    },
+    {
+      "tabela": "fila_cobrancas",
+      "dimensao": "not_null",
+      "motivo": "tabela já é notavelmente tenant-aware e preencher empresa_id em todas as linhas não é possível sem decisão de produto; ratchet: sair desta lista quando o backfill + NOT NULL da etapa 110 for estendido a esta tabela"
+    },
+    {
+      "tabela": "fila_cobrancas",
+      "dimensao": "fk_empresas",
+      "motivo": "empresa_id sem FK para public.empresas — lacuna de integridade já existente, não coberta pelas etapas 109-110 do plano de QA (que tratam só de NOT NULL); ratchet: sair desta lista quando a FK for criada"
+    },
+    {
+      "tabela": "historico_analises_preditivas",
+      "dimensao": "not_null",
+      "motivo": "tabela já é notavelmente tenant-aware e preencher empresa_id em todas as linhas não é possível sem decisão de produto; ratchet: sair desta lista quando o backfill + NOT NULL da etapa 110 for estendido a esta tabela"
+    },
+    {
+      "tabela": "historico_analises_preditivas",
+      "dimensao": "fk_empresas",
+      "motivo": "empresa_id sem FK para public.empresas — lacuna de integridade já existente, não coberta pelas etapas 109-110 do plano de QA (que tratam só de NOT NULL); ratchet: sair desta lista quando a FK for criada"
+    },
+    {
+      "tabela": "integration_secrets",
+      "dimensao": "not_null",
+      "motivo": "tabela já é notavelmente tenant-aware e preencher empresa_id em todas as linhas não é possível sem decisão de produto; ratchet: sair desta lista quando o backfill + NOT NULL da etapa 110 for estendido a esta tabela"
+    },
+    {
+      "tabela": "integration_secrets",
+      "dimensao": "fk_empresas",
+      "motivo": "empresa_id sem FK para public.empresas — lacuna de integridade já existente, não coberta pelas etapas 109-110 do plano de QA (que tratam só de NOT NULL); ratchet: sair desta lista quando a FK for criada"
+    },
+    {
+      "tabela": "lancamentos_contabeis",
+      "dimensao": "not_null",
+      "motivo": "tabela já é notavelmente tenant-aware e preencher empresa_id em todas as linhas não é possível sem decisão de produto; ratchet: sair desta lista quando o backfill + NOT NULL da etapa 110 for estendido a esta tabela"
+    },
+    {
+      "tabela": "lancamentos_contabeis",
+      "dimensao": "fk_empresas",
+      "motivo": "empresa_id sem FK para public.empresas — lacuna de integridade já existente, não coberta pelas etapas 109-110 do plano de QA (que tratam só de NOT NULL); ratchet: sair desta lista quando a FK for criada"
+    },
+    {
+      "tabela": "logs_conciliacao_retroativa",
+      "dimensao": "not_null",
+      "motivo": "tabela já é notavelmente tenant-aware e preencher empresa_id em todas as linhas não é possível sem decisão de produto; ratchet: sair desta lista quando o backfill + NOT NULL da etapa 110 for estendido a esta tabela"
+    },
+    {
+      "tabela": "logs_conciliacao_retroativa",
+      "dimensao": "fk_empresas",
+      "motivo": "empresa_id sem FK para public.empresas — lacuna de integridade já existente, não coberta pelas etapas 109-110 do plano de QA (que tratam só de NOT NULL); ratchet: sair desta lista quando a FK for criada"
+    },
+    {
+      "tabela": "negativacoes",
+      "dimensao": "not_null",
+      "motivo": "tabela já é notavelmente tenant-aware e preencher empresa_id em todas as linhas não é possível sem decisão de produto; ratchet: sair desta lista quando o backfill + NOT NULL da etapa 110 for estendido a esta tabela"
+    },
+    {
+      "tabela": "negativacoes",
+      "dimensao": "fk_empresas",
+      "motivo": "empresa_id sem FK para public.empresas — lacuna de integridade já existente, não coberta pelas etapas 109-110 do plano de QA (que tratam só de NOT NULL); ratchet: sair desta lista quando a FK for criada"
+    },
+    {
+      "tabela": "overlay_rejeicoes_auditoria",
+      "dimensao": "not_null",
+      "motivo": "tabela já é notavelmente tenant-aware e preencher empresa_id em todas as linhas não é possível sem decisão de produto; ratchet: sair desta lista quando o backfill + NOT NULL da etapa 110 for estendido a esta tabela"
+    },
+    {
+      "tabela": "overlay_rejeicoes_auditoria",
+      "dimensao": "fk_empresas",
+      "motivo": "empresa_id sem FK para public.empresas — lacuna de integridade já existente, não coberta pelas etapas 109-110 do plano de QA (que tratam só de NOT NULL); ratchet: sair desta lista quando a FK for criada"
+    },
+    {
+      "tabela": "partidas_contabeis",
+      "dimensao": "not_null",
+      "motivo": "tabela já é notavelmente tenant-aware e preencher empresa_id em todas as linhas não é possível sem decisão de produto; ratchet: sair desta lista quando o backfill + NOT NULL da etapa 110 for estendido a esta tabela"
+    },
+    {
+      "tabela": "partidas_contabeis",
+      "dimensao": "fk_empresas",
+      "motivo": "empresa_id sem FK para public.empresas — lacuna de integridade já existente, não coberta pelas etapas 109-110 do plano de QA (que tratam só de NOT NULL); ratchet: sair desta lista quando a FK for criada"
+    },
+    {
+      "tabela": "pedidos_compra",
+      "dimensao": "not_null",
+      "motivo": "tabela já é notavelmente tenant-aware e preencher empresa_id em todas as linhas não é possível sem decisão de produto; ratchet: sair desta lista quando o backfill + NOT NULL da etapa 110 for estendido a esta tabela"
+    },
+    {
+      "tabela": "pedidos_compra",
+      "dimensao": "fk_empresas",
+      "motivo": "empresa_id sem FK para public.empresas — lacuna de integridade já existente, não coberta pelas etapas 109-110 do plano de QA (que tratam só de NOT NULL); ratchet: sair desta lista quando a FK for criada"
+    },
+    {
+      "tabela": "pix_templates",
+      "dimensao": "not_null",
+      "motivo": "tabela já é notavelmente tenant-aware e preencher empresa_id em todas as linhas não é possível sem decisão de produto; ratchet: sair desta lista quando o backfill + NOT NULL da etapa 110 for estendido a esta tabela"
+    },
+    {
+      "tabela": "pix_templates",
+      "dimensao": "fk_empresas",
+      "motivo": "empresa_id sem FK para public.empresas — lacuna de integridade já existente, não coberta pelas etapas 109-110 do plano de QA (que tratam só de NOT NULL); ratchet: sair desta lista quando a FK for criada"
+    },
+    {
+      "tabela": "profiles",
+      "dimensao": "not_null",
+      "motivo": "empresa_id identifica a empresa ativa do usuário (preferência de tela); pode ser NULL antes da primeira seleção e o isolamento real vem de user_empresas"
+    },
+    {
+      "tabela": "profiles",
+      "dimensao": "fk_empresas",
+      "motivo": "empresa_id é a empresa ATIVA do usuário (preferência de tela), não vínculo de tenant; isolamento vem de user_empresas, que tem empresa_id NOT NULL"
+    },
+    {
+      "tabela": "protestos",
+      "dimensao": "not_null",
+      "motivo": "tabela já é notavelmente tenant-aware e preencher empresa_id em todas as linhas não é possível sem decisão de produto; ratchet: sair desta lista quando o backfill + NOT NULL da etapa 110 for estendido a esta tabela"
+    },
+    {
+      "tabela": "protestos",
+      "dimensao": "fk_empresas",
+      "motivo": "empresa_id sem FK para public.empresas — lacuna de integridade já existente, não coberta pelas etapas 109-110 do plano de QA (que tratam só de NOT NULL); ratchet: sair desta lista quando a FK for criada"
+    },
+    {
+      "tabela": "regras_conciliacao",
+      "dimensao": "not_null",
+      "motivo": "tabela já é notavelmente tenant-aware e preencher empresa_id em todas as linhas não é possível sem decisão de produto; ratchet: sair desta lista quando o backfill + NOT NULL da etapa 110 for estendido a esta tabela"
+    },
+    {
+      "tabela": "regras_conciliacao",
+      "dimensao": "fk_empresas",
+      "motivo": "empresa_id sem FK para public.empresas — lacuna de integridade já existente, não coberta pelas etapas 109-110 do plano de QA (que tratam só de NOT NULL); ratchet: sair desta lista quando a FK for criada"
+    },
+    {
+      "tabela": "regras_contabilizacao_automatica",
+      "dimensao": "not_null",
+      "motivo": "tabela já é notavelmente tenant-aware e preencher empresa_id em todas as linhas não é possível sem decisão de produto; ratchet: sair desta lista quando o backfill + NOT NULL da etapa 110 for estendido a esta tabela"
+    },
+    {
+      "tabela": "regras_contabilizacao_automatica",
+      "dimensao": "fk_empresas",
+      "motivo": "empresa_id sem FK para public.empresas — lacuna de integridade já existente, não coberta pelas etapas 109-110 do plano de QA (que tratam só de NOT NULL); ratchet: sair desta lista quando a FK for criada"
+    },
+    {
+      "tabela": "regua_cobranca",
+      "dimensao": "not_null",
+      "motivo": "tabela já é notavelmente tenant-aware e preencher empresa_id em todas as linhas não é possível sem decisão de produto; ratchet: sair desta lista quando o backfill + NOT NULL da etapa 110 for estendido a esta tabela"
+    },
+    {
+      "tabela": "regua_cobranca",
+      "dimensao": "fk_empresas",
+      "motivo": "empresa_id sem FK para public.empresas — lacuna de integridade já existente, não coberta pelas etapas 109-110 do plano de QA (que tratam só de NOT NULL); ratchet: sair desta lista quando a FK for criada"
+    },
+    {
+      "tabela": "scim_operations_log",
+      "dimensao": "not_null",
+      "motivo": "tabela já é notavelmente tenant-aware e preencher empresa_id em todas as linhas não é possível sem decisão de produto; ratchet: sair desta lista quando o backfill + NOT NULL da etapa 110 for estendido a esta tabela"
+    },
+    {
+      "tabela": "scim_operations_log",
+      "dimensao": "fk_empresas",
+      "motivo": "empresa_id sem FK para public.empresas — lacuna de integridade já existente, não coberta pelas etapas 109-110 do plano de QA (que tratam só de NOT NULL); ratchet: sair desta lista quando a FK for criada"
+    },
+    {
+      "tabela": "security_alerts",
+      "dimensao": "not_null",
+      "motivo": "tabela já é notavelmente tenant-aware e preencher empresa_id em todas as linhas não é possível sem decisão de produto; ratchet: sair desta lista quando o backfill + NOT NULL da etapa 110 for estendido a esta tabela"
+    },
+    {
+      "tabela": "security_alerts",
+      "dimensao": "fk_empresas",
+      "motivo": "empresa_id sem FK para public.empresas — lacuna de integridade já existente, não coberta pelas etapas 109-110 do plano de QA (que tratam só de NOT NULL); ratchet: sair desta lista quando a FK for criada"
+    },
+    {
+      "tabela": "sessoes_conciliacao",
+      "dimensao": "not_null",
+      "motivo": "tabela já é notavelmente tenant-aware e preencher empresa_id em todas as linhas não é possível sem decisão de produto; ratchet: sair desta lista quando o backfill + NOT NULL da etapa 110 for estendido a esta tabela"
+    },
+    {
+      "tabela": "sessoes_conciliacao",
+      "dimensao": "fk_empresas",
+      "motivo": "empresa_id sem FK para public.empresas — lacuna de integridade já existente, não coberta pelas etapas 109-110 do plano de QA (que tratam só de NOT NULL); ratchet: sair desta lista quando a FK for criada"
+    },
+    {
+      "tabela": "simulacao_tributos_detalhados",
+      "dimensao": "not_null",
+      "motivo": "tabela já é notavelmente tenant-aware e preencher empresa_id em todas as linhas não é possível sem decisão de produto; ratchet: sair desta lista quando o backfill + NOT NULL da etapa 110 for estendido a esta tabela"
+    },
+    {
+      "tabela": "simulacao_tributos_detalhados",
+      "dimensao": "fk_empresas",
+      "motivo": "empresa_id sem FK para public.empresas — lacuna de integridade já existente, não coberta pelas etapas 109-110 do plano de QA (que tratam só de NOT NULL); ratchet: sair desta lista quando a FK for criada"
+    },
+    {
+      "tabela": "sso_role_mappings",
+      "dimensao": "not_null",
+      "motivo": "tabela já é notavelmente tenant-aware e preencher empresa_id em todas as linhas não é possível sem decisão de produto; ratchet: sair desta lista quando o backfill + NOT NULL da etapa 110 for estendido a esta tabela"
+    },
+    {
+      "tabela": "sso_role_mappings",
+      "dimensao": "fk_empresas",
+      "motivo": "empresa_id sem FK para public.empresas — lacuna de integridade já existente, não coberta pelas etapas 109-110 do plano de QA (que tratam só de NOT NULL); ratchet: sair desta lista quando a FK for criada"
+    },
+    {
+      "tabela": "templates_cobranca",
+      "dimensao": "not_null",
+      "motivo": "tabela já é notavelmente tenant-aware e preencher empresa_id em todas as linhas não é possível sem decisão de produto; ratchet: sair desta lista quando o backfill + NOT NULL da etapa 110 for estendido a esta tabela"
+    },
+    {
+      "tabela": "templates_cobranca",
+      "dimensao": "fk_empresas",
+      "motivo": "empresa_id sem FK para public.empresas — lacuna de integridade já existente, não coberta pelas etapas 109-110 do plano de QA (que tratam só de NOT NULL); ratchet: sair desta lista quando a FK for criada"
+    }
+  ]
+}
