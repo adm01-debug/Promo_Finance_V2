@@ -119,7 +119,7 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 | 101   | Máquina de estados de contas_receber: gatilho que recusa transição…      | 2    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 102   | whatsapp-webhook deixa de consultar coluna inexistente e para de…        | 2    | não       | aberta    | —                                                                | —         | —                                                                    |
 | 103   | Régua: canal WhatsApp para de registrar "sucesso" para mensagem que…     | 2    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 104   | historico_cobranca: CHECK de status e webhook que não rebaixa "lido"…    | 2    | sim       | aberta    | —                                                                | —         | —                                                                    |
+| 104   | historico_cobranca: CHECK de status e webhook que não rebaixa "lido"…    | 2    | sim       | em PR                                                           | [#724](https://github.com/adm01-debug/Promo_Finance_V2/pull/724) | ver bloco ### 104                                               | —                                                                    |
 | 105   | Gate E2E obrigatório recebe as credenciais de usuário não-admin que o…   | 2    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 106   | Teste de RBAC negativo volta ao gate obrigatório e falha em vez de…      | 2    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 107   | Detectores de drift voltam a conseguir abrir PR: permissão do Actions…   | 2    | sim       | aberta    | —                                                                | —         | —                                                                    |
@@ -1055,3 +1055,25 @@ No PR da etapa, junto com a migration ou o código:
 4. Etapa com `Precisa de aprovação humana: sim` só vira `concluída` se o item 3 vier acompanhado do aval registrado em "Decisões registradas" (data + quem autorizou). Sem o registro, o status fica `bloqueada` com o motivo.
 
 Uma etapa cuja evidência não pôde ser produzida (sem acesso, ambiente indisponível) fica `bloqueada` com o motivo escrito — **nunca** `concluída` por inferência.
+
+### 104 · `historico_cobranca`: CHECK de status e webhook que não rebaixa "lido"
+
+**Status**: migration escrita + webhook corrigido, PR aberta — DDL **não aplicada** em produção (regra 8). Etapa fica `em PR` até o apply e o deploy da função.
+
+- **CHECK**: `supabase/migrations/20261204223000_chk_historico_cobranca_status.sql` — `chk_historico_cobranca_status` com `status IS NULL OR status = ANY (ARRAY['pendente','enviado','entregue','lido','falhou'])`, `NOT VALID` (nenhum `UPDATE` em dado histórico; a validação do legado é decisão do dono).
+- **Webhook**: `estadoPorEvento` (read→lido, delivered→entregue, qualquer outro→enviado) + `.in('status', estadosAnteriores(alvo))` no UPDATE, então um evento atrasado não rebaixa `lido`/`entregue`. A tabela alvo é lida do banco (`historico_cobranca` primeiro, `execucoes_cobranca` como legado) — a versão de staging que ainda estava na `main` gravava em `execucoes_cobranca` (achado da 102).
+- **Teste**: `supabase/functions/whatsapp-webhook/status-progresso.test.ts` (5 casos) + fixture `__contracts__/v1/status-delivered.json` atualizada (`PATCH historico_cobranca` + `linhas`).
+
+```
+$ deno test ... supabase/functions/whatsapp-webhook/
+ok | 8 passed | 0 failed (427ms)
+
+# prova de mutação (remover o .in('status', ...)):
+FAILED | 6 passed | 2 failed (386ms)
+
+# migration em Postgres 16 descartável:
+insert status='status_inventado' -> ERROR: violates check constraint "chk_historico_cobranca_status"
+select conname, convalidated -> chk_historico_cobranca_status | f   (NOT VALID)
+```
+
+**Pendente**: apply da migration em produção e redeploy de `whatsapp-webhook` (merge).
