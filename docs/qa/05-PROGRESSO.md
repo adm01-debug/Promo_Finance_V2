@@ -1227,6 +1227,34 @@ já não funcionava); `sso_login_attempts` com **0 linhas**, então não há dad
 **Efeito colateral aceito**: cron ou Edge Function que grave evento de SSO em nome de outra pessoa passa a ter
 `caller_scope = 'no_session'` no context — sem mudança de comportamento nem perda de evento.
 
+### 049 · `empresa_membro_ativo` vira apelido de `empresa_acessivel`
+
+`supabase/migrations/20261204160000_empresa_membro_ativo_apelido_empresa_acessivel.sql` —
+`CREATE OR REPLACE` com corpo `SELECT public.empresa_acessivel(_empresa_id)`.
+
+**Prova de identidade antes de mexer**: os corpos das duas são o mesmo predicado; os md5 de
+`regexp_replace(prosrc,'\s+','','g')` diferem (`c8e4dae2…` × `53c2d8c0…`) só por `;` e quebra de linha — a
+diferença não é semântica, então a etapa é mecânica e não precisou parar.
+
+**Contagens medidas (2026-12-04)**: 188 policies citam `empresa_acessivel(` e **18** citam
+`empresa_membro_ativo(` (o plano dizia 184 e 23 em 2026-12-01; o número caiu porque as etapas 039/040/043
+recolocaram policies pela forma canônica).
+
+**Verificado depois de aplicar:**
+
+1. `prosrc` = `SELECT public.empresa_acessivel(_empresa_id)` — não contém mais `user_empresas`.
+2. `proacl` = `{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}`, `provolatile='s'`,
+   `prosecdef=true`, retorno `boolean` — idênticos aos de antes.
+3. 18 policies com `empresa_membro_ativo(` no predicado — nenhuma perdida.
+4. Com JWT de usuário real: empresa dele → **true**; `NULL` → **false**. A prova de "empresa de outro" não
+   pôde ser feita: **só existe 1 empresa** em produção (`SELECT id FROM empresas WHERE id <> …` → vazio), então
+   o terceiro assert fica NÃO VERIFICADO por ausência de dado, não por falha.
+5. `empresa_membro_ativo(gen_random_uuid())` e `empresa_acessivel(gen_random_uuid())` → **false/false** (mesmo
+   resultado para id inexistente).
+
+**Risco de performance**: o wrapper acrescenta uma chamada `STABLE` por avaliação de policy; o predicado é o
+mesmo e o `EXPLAIN ANALYZE` de `clientes` continua em `Aggregate`/`Seq Scan` com custo 2.31.
+
 ## Desvios
 
 | Data       | Etapa | O que mudou | Motivo | Autorizou |
