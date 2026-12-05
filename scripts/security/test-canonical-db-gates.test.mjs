@@ -21,6 +21,8 @@ import {
   evaluateInlineTenantPolicies,
   evaluateLiteralTruePolicies,
   evaluateNullEmpresaPolicies,
+  ALLOWED_WRITE_WITHOUT_ROLE_POLICIES,
+  evaluateWriteWithoutRolePolicies,
   evaluatePerformanceAlertConstraint,
   evaluateRequiredMigrations,
   hasTrueDisjunction,
@@ -296,6 +298,13 @@ test('runCanonicalDbGates valida snapshot offline consistente', async () => {
       roles_csv: entry.rolesCsv,
     })),
     nullEmpresaPolicies: [],
+    writePolicyRows: ALLOWED_WRITE_WITHOUT_ROLE_POLICIES.map((entry) => ({
+      tablename: entry.tableName,
+      policyname: entry.policyName,
+      cmd: entry.cmd,
+      roles_csv: entry.rolesCsv,
+      tem_papel: false,
+    })),
     constraintRows: [
       {
         definition: "CHECK (source IN ('query_telemetry', 'pg_stat_statements', 'cron'))",
@@ -327,6 +336,10 @@ test('runCanonicalDbGates valida snapshot offline consistente', async () => {
   assert.equal(summary.migrations.checked, 6);
   assert.equal(summary.functions.checked, EXPECTED_FUNCTION_PRIVILEGES.length);
   assert.equal(summary.literalTruePolicies.checked, ALLOWED_LITERAL_TRUE_POLICIES.length);
+  assert.equal(
+    summary.writeWithoutRolePolicies.checked,
+    ALLOWED_WRITE_WITHOUT_ROLE_POLICIES.length
+  );
   assert.equal(summary.nullEmpresaPolicies.checked, ALLOWED_NULL_EMPRESA_POLICIES.length);
 });
 
@@ -389,6 +402,13 @@ function snapshotSao() {
       policyname: entry.policyName,
       cmd: entry.cmd,
       roles_csv: entry.rolesCsv,
+    })),
+    writePolicyRows: ALLOWED_WRITE_WITHOUT_ROLE_POLICIES.map((entry) => ({
+      tablename: entry.tableName,
+      policyname: entry.policyName,
+      cmd: entry.cmd,
+      roles_csv: entry.rolesCsv,
+      tem_papel: false,
     })),
     constraintRows: [
       { definition: "CHECK (source IN ('query_telemetry', 'pg_stat_statements', 'cron'))" },
@@ -575,6 +595,53 @@ test('evaluateLiteralTruePolicies reprova extra, ausência e troca de papel/coma
     [{ tableName: 't', policyName: 'p', cmd: 'SELECT', rolesCsv: 'b, a' }],
     [{ tableName: 't', policyName: 'p', cmd: 'SELECT', rolesCsv: 'a,b' }]
   );
+});
+
+test('evaluateWriteWithoutRolePolicies reprova policy frouxa ao lado de irmã com papel', () => {
+  const rows = [
+    {
+      tableName: 'fiscal',
+      policyName: 'fiscal_update_com_papel',
+      cmd: 'UPDATE',
+      rolesCsv: 'authenticated',
+      temPapel: true,
+    },
+    {
+      tableName: 'fiscal',
+      policyName: 'fiscal_update_frouxa',
+      cmd: 'UPDATE',
+      rolesCsv: 'authenticated',
+      temPapel: false,
+    },
+  ];
+  assert.throws(
+    () => evaluateWriteWithoutRolePolicies(rows, []),
+    /fiscal: fiscal_update_frouxa \(UPDATE\).*anula fiscal_update_com_papel \(UPDATE\)/
+  );
+});
+
+test('evaluateWriteWithoutRolePolicies aprova tabela sem irmã com papel', () => {
+  const rows = [
+    { tableName: 'tenant', policyName: 'tenant_insert', cmd: 'INSERT', rolesCsv: 'authenticated', temPapel: false },
+    { tableName: 'tenant', policyName: 'leitura', cmd: 'SELECT', rolesCsv: 'authenticated', temPapel: false },
+    { tableName: 'outra', policyName: 'escrita', cmd: 'UPDATE', rolesCsv: 'authenticated', temPapel: true },
+  ];
+  assert.equal(evaluateWriteWithoutRolePolicies(rows, []).checked, 3);
+});
+
+test('evaluateWriteWithoutRolePolicies aprova a frouxa da allowlist e reprova quando ela sai dela', () => {
+  const rows = [
+    {
+      tableName: 'asaas_config',
+      policyName: 'asaas_config_update_admin',
+      cmd: 'UPDATE',
+      rolesCsv: 'authenticated',
+      temPapel: false,
+    },
+    { tableName: 'asaas_config', policyName: 'asaas_config_manage', cmd: 'ALL', rolesCsv: 'authenticated', temPapel: true },
+  ];
+  assert.equal(evaluateWriteWithoutRolePolicies(rows).checked, 2);
+  assert.throws(() => evaluateWriteWithoutRolePolicies(rows, []), /asaas_config_update_admin/);
 });
 
 test('evaluateAnonWriteGrants reprova extra e ausência isoladamente', () => {
@@ -862,6 +929,9 @@ function buildFetchMock(payloads) {
     }
     if (query.includes('pg_catalog.pg_get_function_identity_arguments')) {
       return jsonResponse(payloads.functionRows);
+    }
+    if (query.includes('AS tem_papel')) {
+      return jsonResponse(payloads.writePolicyRows);
     }
     if (query.includes('performance_alerts_source_check')) {
       return jsonResponse(payloads.constraintRows);

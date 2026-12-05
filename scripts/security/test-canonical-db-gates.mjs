@@ -802,6 +802,57 @@ export const ALLOWED_INLINE_TENANT_POLICIES = Object.freeze([
  */
 export const ALLOWED_NULL_EMPRESA_POLICIES = Object.freeze([]);
 
+// Gate da etapa 042: uma policy de escrita sem papel ao lado de outra policy de
+// escrita COM papel anula a exigência de papel (PERMISSIVE soma em OR). Cada
+// entrada abaixo é um par tabela|policy com papel frouxo que hoje convive com
+// irmã que exige papel — é o padrão que produziu o ACH-RLS-01. A lista nasce
+// com o estado real medido em produção (29 tabelas, 2026-12-04); só diminui.
+export const ALLOWED_WRITE_WITHOUT_ROLE_POLICIES = Object.freeze([
+  allowPolicy("asaas_config", "asaas_config_delete_admin", "DELETE", "authenticated"),
+  allowPolicy("asaas_config", "asaas_config_insert_admin", "INSERT", "authenticated"),
+  allowPolicy("asaas_config", "asaas_config_update_admin", "UPDATE", "authenticated"),
+  allowPolicy("boletos", "Owner manage boletos", "ALL", "authenticated"),
+  allowPolicy("clientes", "clientes_grupo_update", "UPDATE", "authenticated"),
+  allowPolicy("clientes", "clientes_owner_insert", "INSERT", "authenticated"),
+  allowPolicy("clientes", "clientes_tenant_delete", "DELETE", "authenticated"),
+  allowPolicy("clientes", "clientes_tenant_insert", "INSERT", "authenticated"),
+  allowPolicy("clientes", "clientes_tenant_update", "UPDATE", "authenticated"),
+  allowPolicy("conciliacoes", "conciliacoes_owner_all", "ALL", "authenticated"),
+  allowPolicy("configuracoes_duplicidade", "Empresa-based access", "ALL", "authenticated"),
+  allowPolicy("conformidade_snapshots", "conformidade_snapshots_empresa_insert", "INSERT", "authenticated"),
+  allowPolicy("conformidade_snapshots", "conformidade_snapshots_empresa_update", "UPDATE", "authenticated"),
+  allowPolicy("elisao_creditos_auditoria", "creditos_auditoria_insert", "INSERT", "authenticated"),
+  allowPolicy("elisao_regras_creditos", "elisao_regras_creditos_admin", "ALL", "authenticated"),
+  allowPolicy("email_verifications", "Users can insert own verifications", "INSERT", "authenticated"),
+  allowPolicy("empresas", "Owner manage empresas", "ALL", "authenticated"),
+  allowPolicy("entregas_obrigacoes", "entregas_obrigacoes_admin_all", "ALL", "authenticated"),
+  allowPolicy("entregas_obrigacoes", "entregas_obrigacoes_empresa_insert", "INSERT", "authenticated"),
+  allowPolicy("entregas_obrigacoes", "entregas_obrigacoes_empresa_update", "UPDATE", "authenticated"),
+  allowPolicy("fechamentos_tributarios", "fechamentos_tributarios_all_admin", "ALL", "authenticated"),
+  allowPolicy("historico_analises_preditivas", "hap_user_insert", "INSERT", "authenticated"),
+  allowPolicy("mfa_sessions", "Users can manage own MFA sessions", "ALL", "authenticated"),
+  allowPolicy("new_device_alerts", "Users can insert their device alerts", "INSERT", "authenticated"),
+  allowPolicy("notas_fiscais_ocr", "notas_fiscais_ocr_all_admin", "ALL", "authenticated"),
+  allowPolicy("organizacoes", "organizacoes_insert_proprio", "INSERT", "authenticated"),
+  allowPolicy("pagamentos_recorrentes", "Usuários podem criar pagamentos recorrentes", "INSERT", "authenticated"),
+  allowPolicy("password_reset_requests", "Users can request own password reset", "INSERT", "authenticated"),
+  allowPolicy("password_reset_tokens", "Authenticated can insert own reset tokens", "INSERT", "authenticated"),
+  allowPolicy("profiles", "Users can update own profile", "UPDATE", "authenticated"),
+  allowPolicy("regimes_simulados", "regimes_simulados_empresa_insert", "INSERT", "authenticated"),
+  allowPolicy("runtime_error_logs", "Authenticated can insert error logs", "INSERT", "authenticated"),
+  allowPolicy("sped_contabil_arquivos", "sped_arquivos_insert", "INSERT", "authenticated"),
+  allowPolicy("split_payment_transacoes", "split_payment_empresa_insert", "INSERT", "authenticated"),
+  allowPolicy("split_payment_transacoes", "split_payment_empresa_update", "UPDATE", "authenticated"),
+  allowPolicy("ufs", "admin_all", "ALL", "authenticated"),
+  allowPolicy("user_devices", "Users can insert their devices", "INSERT", "authenticated"),
+  allowPolicy("user_devices", "Users can manage own devices", "ALL", "authenticated"),
+  allowPolicy("user_passkeys", "Users can delete own passkeys", "DELETE", "authenticated"),
+  allowPolicy("user_passkeys", "Users can insert own passkeys", "INSERT", "authenticated"),
+  allowPolicy("user_passkeys", "Users can update own passkeys", "UPDATE", "authenticated"),
+  allowPolicy("webauthn_challenges", "Authenticated can create challenges", "INSERT", "authenticated"),
+  allowPolicy("webauthn_challenges", "Users can insert their challenges", "INSERT", "authenticated"),
+  allowPolicy("webauthn_challenges", "Users can update their challenges", "UPDATE", "authenticated"),
+]);
 export const ALLOWED_ANON_WRITE_GRANTS = Object.freeze([]);
 
 const READ_ONLY_ENDPOINT = 'https://api.supabase.com/v1/projects';
@@ -1223,6 +1274,43 @@ export function evaluateAnonWriteGrants(rows, allowlist = ALLOWED_ANON_WRITE_GRA
   return { checked: allowlist.length };
 }
 
+export function evaluateWriteWithoutRolePolicies(rows, allowlist = ALLOWED_WRITE_WITHOUT_ROLE_POLICIES) {
+  const allowedKeys = new Set(allowlist.map(policyKey));
+  const byTable = new Map();
+  for (const row of rows) {
+    const tableName = String(row.tableName ?? row.tablename);
+    if (!byTable.has(tableName)) {
+      byTable.set(tableName, []);
+    }
+    byTable.get(tableName).push(row);
+  }
+
+  const violacoes = [];
+  for (const [tableName, policies] of byTable) {
+    const comPapel = policies.filter((row) => isTruthyFlag(row.temPapel ?? row.tem_papel));
+    if (comPapel.length === 0) {
+      continue;
+    }
+    for (const frouxa of policies) {
+      if (isTruthyFlag(frouxa.temPapel ?? frouxa.tem_papel) || allowedKeys.has(policyKey(frouxa))) {
+        continue;
+      }
+      violacoes.push(
+        `${tableName}: ${policyName(frouxa)} (${frouxa.cmd}) não exige papel e anula ${policyName(comPapel[0])} (${comPapel[0].cmd})`,
+      );
+    }
+  }
+
+  if (violacoes.length > 0) {
+    throw new Error(
+      `Policy de escrita sem papel anulando policy com papel: ${violacoes.join("; ")}. ` +
+        "Remova a policy frouxa ou passe a exigir has_role/has_any_role nela.",
+    );
+  }
+
+  return { checked: rows.length };
+}
+
 export async function runCanonicalDbGates({
   env = process.env,
   fetchImpl = globalThis.fetch,
@@ -1384,6 +1472,31 @@ export async function runCanonicalDbGates({
     `,
   });
 
+  const writePolicyRows = await queryReadOnlyCatalog({
+    fetchImpl,
+    accessToken,
+    projectRef,
+    queryName: 'write-policies-sem-papel',
+    sql: `
+      SELECT
+        tablename,
+        policyname,
+        cmd,
+        pg_catalog.array_to_string(roles, ',') AS roles_csv,
+        (
+          COALESCE(qual, '') ILIKE '%has_role%'
+          OR COALESCE(qual, '') ILIKE '%has_any_role%'
+          OR COALESCE(with_check, '') ILIKE '%has_role%'
+          OR COALESCE(with_check, '') ILIKE '%has_any_role%'
+        ) AS tem_papel
+      FROM pg_catalog.pg_policies
+      WHERE schemaname = 'public'
+        AND cmd IN ('ALL', 'INSERT', 'UPDATE', 'DELETE')
+        AND 'authenticated' = ANY(roles)
+      ORDER BY tablename, policyname;
+    `,
+  });
+
   const constraintRows = await queryReadOnlyCatalog({
     fetchImpl,
     accessToken,
@@ -1444,6 +1557,15 @@ export async function runCanonicalDbGates({
         policyName: row.policyname,
         cmd: row.cmd,
         rolesCsv: row.roles_csv,
+      }))
+    ),
+    writeWithoutRolePolicies: evaluateWriteWithoutRolePolicies(
+      writePolicyRows.map((row) => ({
+        tableName: row.tablename,
+        policyName: row.policyname,
+        cmd: row.cmd,
+        rolesCsv: row.roles_csv,
+        temPapel: row.tem_papel,
       }))
     ),
     performanceAlertsConstraint: evaluatePerformanceAlertConstraint(constraintRows),
@@ -1539,6 +1661,16 @@ function fixedPolicyKey(row) {
   return `${tableName}|${policyName}`;
 }
 
+function policyName(row) {
+  return String(row.policyName ?? row.policyname);
+}
+
+function isTruthyFlag(value) {
+  if (typeof value === "boolean") return value;
+  const texto = String(value ?? "").trim().toLowerCase();
+  return texto === "true" || texto === "t" || texto === "1";
+}
+
 function sqlString(value) {
   return `'${String(value).replaceAll("'", "''")}'`;
 }
@@ -1560,6 +1692,7 @@ async function main() {
       `Policies com empresa_id IS NULL allowlisted: ${summary.nullEmpresaPolicies.checked}`,
       `Policies com pertencimento inline allowlisted: ${summary.inlineTenantPolicies.checked}`,
       `Grants anon allowlisted: ${summary.anonWriteGrants.checked}`,
+      `Policies de escrita sem papel allowlisted: ${summary.writeWithoutRolePolicies.checked}`,
     ].join(' ')
   );
 }
