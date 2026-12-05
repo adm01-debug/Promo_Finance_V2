@@ -196,7 +196,7 @@ const handler = async (req: Request): Promise<Response> => {
       error_message: mensagemErro(e),
       context: contextoErro(e),
     });
-    return problem(req, 'INTERNAL', (e as Error).message);
+    return problem(req, 'INTERNAL', 'Erro interno ao notificar o filtro salvo.');
   }
 };
 

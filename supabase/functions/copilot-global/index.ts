@@ -346,7 +346,7 @@ Deno.serve(
         return problem(
           req,
           'INTERNAL',
-          (e as Error).message,
+          'Erro interno do assistente. Tente novamente.',
           undefined,
           undefined,
           undefined,

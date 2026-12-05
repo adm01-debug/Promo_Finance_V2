@@ -223,7 +223,7 @@ Deno.serve(
         error_message: msg,
       });
       await logger.flush();
-      return problem(req, 'INTERNAL', msg);
+      return problem(req, 'INTERNAL', 'Erro interno ao enviar os relatorios tributarios.');
     }
   })
 );
