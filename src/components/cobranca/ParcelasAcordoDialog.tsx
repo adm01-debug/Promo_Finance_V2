@@ -1,6 +1,9 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { CalendarDays, CheckCircle2, Loader2, XCircle } from 'lucide-react';
+import { CalendarDays, HandCoins, Loader2, XCircle } from 'lucide-react';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import {
   Dialog,
   DialogContent,
@@ -8,14 +11,21 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
-import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Badge } from '@/components/ui/badge';
-import { ConfirmDialog } from '@/components/ui/confirm-dialog';
+import { ScrollArea } from '@/components/ui/scroll-area';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table';
 import { useAcordosParcelamento } from '@/hooks/useAcordosParcelamento';
 import type { AcordoParcelamento, ParcelaAcordo } from '@/hooks/useAcordosParcelamento.types';
 import { formatCurrency, formatDate, todayISOLocal } from '@/lib/formatters';
+import { cn } from '@/lib/utils';
 
 interface Props {
   acordo: AcordoParcelamento | null;
@@ -23,185 +33,165 @@ interface Props {
   onOpenChange: (open: boolean) => void;
 }
 
-const statusLabel: Record<ParcelaAcordo['status'], string> = {
+const STATUS_LABEL: Record<ParcelaAcordo['status'], string> = {
   pendente: 'Pendente',
   pago: 'Pago',
   vencido: 'Vencido',
   cancelado: 'Cancelado',
 };
 
-const statusVariant: Record<
-  ParcelaAcordo['status'],
-  'default' | 'secondary' | 'destructive' | 'outline'
-> = {
-  pendente: 'secondary',
-  pago: 'default',
-  vencido: 'destructive',
-  cancelado: 'outline',
+const STATUS_BADGE: Record<ParcelaAcordo['status'], string> = {
+  pendente: 'border-warning/20 bg-warning/10 text-warning',
+  pago: 'border-success/20 bg-success/10 text-success',
+  vencido: 'border-destructive/20 bg-destructive/10 text-destructive',
+  cancelado: 'border-line bg-muted/30 text-muted-foreground',
 };
 
-/**
- * Etapas 149-151: as parcelas do acordo eram lidas por `buscarParcelas`, mas
- * nenhum componente do sistema exibia o acordo depois de criado — quitar uma
- * parcela ou desfazer um acordo criado por engano não tinha caminho na tela.
- * A regra de negócio (rateio, aborto por conflito, devolução das contas à
- * régua) já vive no hook e não é duplicada aqui.
- */
 export function ParcelasAcordoDialog({ acordo, open, onOpenChange }: Props) {
   const queryClient = useQueryClient();
-  const {
-    buscarParcelas,
-    registrarPagamento,
-    cancelarAcordo,
-    isRegistrandoPagamento,
-    isCancelandoAcordo,
-  } = useAcordosParcelamento();
-
-  const [parcelaParaPagar, setParcelaParaPagar] = useState<ParcelaAcordo | null>(null);
-  const [dataPagamento, setDataPagamento] = useState<string>(() => todayISOLocal());
-  const [cancelarConfirm, setCancelarConfirm] = useState(false);
+  const { buscarParcelas, registrarPagamento, cancelarAcordo, isRegistrandoPagamento, isCancelando } =
+    useAcordosParcelamento();
+  const [parcelaAlvo, setParcelaAlvo] = useState<ParcelaAcordo | null>(null);
+  const [valorPago, setValorPago] = useState('');
+  const [cancelarAberto, setCancelarAberto] = useState(false);
 
   const { data: parcelas = [], isLoading } = useQuery({
     queryKey: ['parcelas-acordo', acordo?.id],
     queryFn: () => buscarParcelas(acordo!.id),
-    enabled: open && !!acordo?.id,
+    enabled: !!acordo?.id && open,
   });
 
-  const resumo = useMemo(() => {
-    const pagas = parcelas.filter((p) => p.status === 'pago');
-    const pendentes = parcelas.filter((p) => p.status === 'pendente' || p.status === 'vencido');
-    return {
-      pagas: pagas.length,
-      pendentes: pendentes.length,
-      valorPago: pagas.reduce((soma, p) => soma + (p.valor_pago ?? p.valor), 0),
-    };
-  }, [parcelas]);
+  const invalidarParcelas = () => {
+    void queryClient.invalidateQueries({ queryKey: ['acordos-parcelamento'] });
+    void queryClient.invalidateQueries({ queryKey: ['acordos-conta-receber'] });
+  };
 
   const abrirPagamento = (parcela: ParcelaAcordo) => {
-    setParcelaParaPagar(parcela);
-    setDataPagamento(todayISOLocal());
+    setParcelaAlvo(parcela);
+    // Pagamento parcial não é suportado pela mutation (marca 'pago' por inteiro).
+    setValorPago(parcela.valor.toFixed(2));
   };
 
   const confirmarPagamento = () => {
-    if (!parcelaParaPagar) return;
-    registrarPagamento(
-      {
-        parcelaId: parcelaParaPagar.id,
-        // Etapa 150: a mutation grava status 'pago' fixo; aceitar valor menor
-        // quitaria a parcela por inteiro e ratearia menos nas contas. O valor
-        // fica travado até existir pagamento parcial de verdade.
-        valorPago: parcelaParaPagar.valor,
-        dataPagamento,
-      },
-      {
-        onSuccess: () => {
-          queryClient.invalidateQueries({ queryKey: ['parcelas-acordo', acordo?.id] });
-          setParcelaParaPagar(null);
-        },
-      }
-    );
+    if (!parcelaAlvo) return;
+    registrarPagamento({
+      parcelaId: parcelaAlvo.id,
+      valorPago: Number(valorPago),
+      dataPagamento: todayISOLocal(),
+    });
+    // Fechar depois da mutation: o ConfirmDialog desmonta o conteúdo quando
+    // some, e o clique ficaria sem o alvo ainda na fila do React.
+    setTimeout(() => {
+      setParcelaAlvo(null);
+      invalidarParcelas();
+    }, 0);
   };
 
   const confirmarCancelamento = () => {
     if (!acordo) return;
-    cancelarAcordo(acordo.id, {
-      onSuccess: () => {
-        queryClient.invalidateQueries({ queryKey: ['parcelas-acordo', acordo.id] });
-        // O onSuccess do hook invalida só ['acordos-parcelamento']; o drawer do
-        // recebível lê a lista de acordos por conta em outra chave.
-        queryClient.invalidateQueries({ queryKey: ['acordos-conta-receber'] });
-        setCancelarConfirm(false);
-        onOpenChange(false);
-      },
-    });
+    cancelarAcordo(acordo.id);
+    setTimeout(() => {
+      setCancelarAberto(false);
+      onOpenChange(false);
+      invalidarParcelas();
+    }, 0);
   };
 
   return (
     <>
       <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent className="max-w-2xl">
+        <DialogContent className="max-w-3xl">
           <DialogHeader>
-            <DialogTitle>Parcelas do acordo {acordo?.numero_acordo}</DialogTitle>
+            <DialogTitle className="flex items-center gap-2">
+              <HandCoins className="h-5 w-5 text-primary" />
+              Parcelas do acordo {acordo?.numero_acordo ?? ''}
+            </DialogTitle>
             <DialogDescription>
-              {acordo?.cliente_nome} · {formatCurrency(acordo?.valor_total_acordo ?? 0)} em{' '}
-              {acordo?.numero_parcelas ?? 0}x
+              {acordo
+                ? `${acordo.numero_parcelas}x · ${formatCurrency(acordo.valor_total_acordo)} · 1º vencimento em ${formatDate(acordo.data_primeiro_vencimento)}`
+                : 'Selecione um acordo para ver as parcelas.'}
             </DialogDescription>
           </DialogHeader>
 
-          {isLoading ? (
-            <div className="flex items-center justify-center py-10">
-              <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
-            </div>
-          ) : parcelas.length === 0 ? (
-            <p className="py-6 text-center text-sm text-muted-foreground">
-              Este acordo não tem parcelas registradas.
-            </p>
-          ) : (
-            <>
-              <div className="flex flex-wrap gap-3 text-xs text-muted-foreground">
-                <span>{resumo.pagas} paga(s)</span>
-                <span>·</span>
-                <span>{resumo.pendentes} em aberto</span>
-                <span>·</span>
-                <span>{formatCurrency(resumo.valorPago)} recebido</span>
+          <ScrollArea className="max-h-[60vh]">
+            {isLoading ? (
+              <div className="flex items-center justify-center py-10 text-sm text-muted-foreground">
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Carregando parcelas…
               </div>
-
-              <div className="max-h-80 space-y-2 overflow-y-auto pr-1">
-                {parcelas.map((parcela) => {
-                  const podePagar = parcela.status === 'pendente' || parcela.status === 'vencido';
-                  return (
-                    <div
-                      key={parcela.id}
-                      className="flex items-center justify-between gap-3 rounded-lg border border-border/60 p-3"
-                    >
-                      <div className="min-w-0">
-                        <p className="text-sm font-medium">
-                          Parcela {parcela.numero_parcela} · {formatCurrency(parcela.valor)}
-                        </p>
-                        <p className="flex items-center gap-1 text-xs text-muted-foreground">
-                          <CalendarDays className="h-3 w-3" /> Vence em{' '}
+            ) : parcelas.length === 0 ? (
+              <p className="py-10 text-center text-sm text-muted-foreground">
+                Este acordo ainda não tem parcelas geradas.
+              </p>
+            ) : (
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead className="w-16">#</TableHead>
+                    <TableHead>Vencimento</TableHead>
+                    <TableHead>Valor</TableHead>
+                    <TableHead>Status</TableHead>
+                    <TableHead>Pago em</TableHead>
+                    <TableHead className="text-right">Ação</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {parcelas.map((parcela) => {
+                    const podePagar = parcela.status === 'pendente' || parcela.status === 'vencido';
+                    return (
+                      <TableRow key={parcela.id}>
+                        <TableCell className="font-black">{parcela.numero_parcela}</TableCell>
+                        <TableCell className="whitespace-nowrap">
                           {formatDate(parcela.data_vencimento)}
-                          {parcela.data_pagamento && (
-                            <> · pago em {formatDate(parcela.data_pagamento)}</>
-                          )}
-                        </p>
-                      </div>
-                      <div className="flex shrink-0 items-center gap-2">
-                        <Badge variant={statusVariant[parcela.status]}>
-                          {statusLabel[parcela.status]}
-                        </Badge>
-                        {podePagar && (
-                          <Button
-                            size="sm"
+                        </TableCell>
+                        <TableCell className="font-bold">{formatCurrency(parcela.valor)}</TableCell>
+                        <TableCell>
+                          <Badge
                             variant="outline"
-                            onClick={() => abrirPagamento(parcela)}
-                            disabled={isRegistrandoPagamento}
+                            className={cn('text-[10px] font-black', STATUS_BADGE[parcela.status])}
                           >
-                            <CheckCircle2 className="mr-1 h-3.5 w-3.5" /> Registrar pagamento
-                          </Button>
-                        )}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </>
-          )}
+                            {STATUS_LABEL[parcela.status]}
+                          </Badge>
+                        </TableCell>
+                        <TableCell className="whitespace-nowrap text-muted-foreground">
+                          {parcela.data_pagamento
+                            ? `${formatDate(parcela.data_pagamento)} · ${formatCurrency(parcela.valor_pago)}`
+                            : '—'}
+                        </TableCell>
+                        <TableCell className="text-right">
+                          {podePagar ? (
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              className="gap-2 text-xs font-bold"
+                              disabled={isRegistrandoPagamento}
+                              onClick={() => abrirPagamento(parcela)}
+                            >
+                              <CalendarDays className="h-3.5 w-3.5" />
+                              Registrar pagamento
+                            </Button>
+                          ) : null}
+                        </TableCell>
+                      </TableRow>
+                    );
+                  })}
+                </TableBody>
+              </Table>
+            )}
+          </ScrollArea>
 
-          <div className="flex justify-between pt-2">
-            {acordo?.status === 'ativo' ? (
+          <div className="flex justify-end gap-2 pt-2">
+            {acordo?.status === 'ativo' && (
               <Button
                 variant="destructive"
-                size="sm"
-                onClick={() => setCancelarConfirm(true)}
-                disabled={isCancelandoAcordo}
+                className="gap-2"
+                disabled={isCancelando}
+                onClick={() => setCancelarAberto(true)}
               >
-                <XCircle className="mr-1 h-4 w-4" /> Cancelar acordo
+                {isCancelando ? <Loader2 className="h-4 w-4 animate-spin" /> : <XCircle className="h-4 w-4" />}
+                Cancelar acordo
               </Button>
-            ) : (
-              <span />
             )}
-            <Button variant="outline" onClick={() => onOpenChange(false)}>
+            <Button variant="ghost" onClick={() => onOpenChange(false)}>
               Fechar
             </Button>
           </div>
@@ -209,45 +199,41 @@ export function ParcelasAcordoDialog({ acordo, open, onOpenChange }: Props) {
       </Dialog>
 
       <ConfirmDialog
-        open={!!parcelaParaPagar}
-        onOpenChange={(aberto) => !aberto && setParcelaParaPagar(null)}
-        title={`Registrar pagamento da parcela ${parcelaParaPagar?.numero_parcela ?? ''}`}
-        description="O valor é distribuído entre as contas do acordo e a parcela passa a quitada. Esta ação é registrada na auditoria."
-        confirmText="Registrar pagamento"
+        open={!!parcelaAlvo}
+        onOpenChange={(o) => !o && setParcelaAlvo(null)}
+        title={`Registrar pagamento da parcela ${parcelaAlvo?.numero_parcela ?? ''}`}
+        description="A parcela será marcada como paga e o valor será rateado entre as contas do acordo."
+        confirmText="Registrar"
         variant="warning"
         isLoading={isRegistrandoPagamento}
         onConfirm={confirmarPagamento}
       >
-        <div className="space-y-3">
-          <div className="space-y-1">
-            <Label htmlFor="valor-pagamento">Valor pago</Label>
-            <Input
-              id="valor-pagamento"
-              value={formatCurrency(parcelaParaPagar?.valor ?? 0)}
-              readOnly
-              disabled
-            />
-          </div>
-          <div className="space-y-1">
-            <Label htmlFor="data-pagamento">Data do pagamento</Label>
-            <Input
-              id="data-pagamento"
-              type="date"
-              value={dataPagamento}
-              onChange={(e) => setDataPagamento(e.target.value)}
-            />
-          </div>
+        <div className="space-y-2">
+          <Label htmlFor="valor-pago">Valor pago</Label>
+          <Input
+            id="valor-pago"
+            type="number"
+            step="0.01"
+            min="0"
+            value={valorPago}
+            readOnly
+            disabled
+            className="font-bold"
+          />
+          <p className="text-xs text-muted-foreground">
+            Pagamento parcial não é suportado: a parcela é quitada pelo valor cheio.
+          </p>
         </div>
       </ConfirmDialog>
 
       <ConfirmDialog
-        open={cancelarConfirm}
-        onOpenChange={setCancelarConfirm}
-        title="Cancelar este acordo?"
+        open={cancelarAberto}
+        onOpenChange={setCancelarAberto}
+        title="Cancelar acordo"
         description="As parcelas pendentes serão canceladas e as contas voltam a ser cobradas pela régua automática. Não há como desfazer."
         confirmText="Cancelar acordo"
         variant="danger"
-        isLoading={isCancelandoAcordo}
+        isLoading={isCancelando}
         onConfirm={confirmarCancelamento}
       />
     </>

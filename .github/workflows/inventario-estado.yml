@@ -116,6 +116,20 @@ jobs:
           fi
           node scripts/inventario/gerar-banco.mjs
 
+      - name: Setup Deno (audit-env)
+        uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2
+        with:
+          deno-version: v2.9.5
+
+      # O reconciliador existe desde sempre e nunca rodou: sem execucao, var
+      # obrigatoria ausente e secret orfao ficam invisiveis. Destino sem token
+      # e SKIP (nao falha), entao VERCEL_TOKEN e GITHUB_TOKEN ficam de fora
+      # nesta etapa de proposito.
+      - name: auditar env.manifest.json contra o estado real
+        env:
+          SUPABASE_PAT: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: deno run --allow-read --allow-net --allow-env scripts/ci/audit-env.ts
+
       - name: Inventário do repositório (rotas e edge functions)
         run: |
           node scripts/inventario/gerar-rotas.mjs

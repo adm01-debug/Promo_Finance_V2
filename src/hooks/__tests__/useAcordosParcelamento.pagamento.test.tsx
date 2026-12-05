@@ -37,6 +37,8 @@ import {
   criarWrapper,
   filaParcelas,
   montaClienteCom,
+  criarChain,
+  type Escrita,
   type Resultado,
 } from './useAcordosParcelamento.harness';
 
@@ -232,6 +234,47 @@ describe('registrarPagamento', () => {
 });
 
 describe('cancelarAcordo', () => {
+  it('expõe isRegistrandoPagamento e isCancelando enquanto as mutations correm (etapa 148)', async () => {
+    const liberar: (() => void)[] = [];
+    const escritas: Escrita[] = [];
+    mockFrom.mockImplementation((tabela: string) => {
+      if (tabela !== 'parcelas_acordo') {
+        return criarChain({ data: [{ id: 'ac-1' }], error: null }, escritas, tabela);
+      }
+      const chain: Record<string, unknown> = {};
+      for (const metodo of ['select', 'update', 'eq', 'in', 'order', 'single']) {
+        chain[metodo] = vi.fn(() => chain);
+      }
+      // Trava a resolução da promise para observar o isPending ligado.
+      chain.then = (resolver: (v: Resultado) => unknown) =>
+        new Promise<void>((pronto) => liberar.push(pronto)).then(() =>
+          resolver({ data: [{ status: 'pendente' }], error: null })
+        );
+      return chain;
+    });
+
+    const { result } = renderHook(() => useAcordosParcelamento(), { wrapper });
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+    expect(result.current.isRegistrandoPagamento).toBe(false);
+    expect(result.current.isCancelando).toBe(false);
+
+    act(() => result.current.registrarPagamento(PAGAMENTO));
+    await waitFor(() => expect(result.current.isRegistrandoPagamento).toBe(true));
+    await act(async () => {
+      while (liberar.length) liberar.shift()!();
+      await Promise.resolve();
+    });
+    await waitFor(() => expect(result.current.isRegistrandoPagamento).toBe(false));
+
+    act(() => result.current.cancelarAcordo('ac-1'));
+    await waitFor(() => expect(result.current.isCancelando).toBe(true));
+    await act(async () => {
+      while (liberar.length) liberar.shift()!();
+      await Promise.resolve();
+    });
+    await waitFor(() => expect(result.current.isCancelando).toBe(false));
+  });
+
   it('cancela parcelas pendentes e o acordo', async () => {
     const { result, escritas } = await montaHook({
       acordos_parcelamento: [

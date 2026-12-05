@@ -1,7 +1,11 @@
-import { Building2, Copy, Shield } from 'lucide-react';
+import { useState } from 'react';
+import { Building2, Copy, FileSignature, ListChecks, Shield } from 'lucide-react';
+import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { CalculadoraJurosMulta } from './CalculadoraJurosMulta';
+import { ParcelasAcordoDialog } from '@/components/cobranca/ParcelasAcordoDialog';
+import type { AcordoParcelamento } from '@/hooks/useAcordosParcelamento.types';
 import { formatCurrency, formatDate } from '@/lib/formatters';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
@@ -16,6 +20,8 @@ interface Props {
 }
 
 export function DrawerDetailsTab({ conta, overdueDays, acordos }: Props) {
+  const [acordoAberto, setAcordoAberto] = useState<AcordoParcelamento | null>(null);
+
   const handleCopyPix = () => {
     if (conta.chave_pix) {
       navigator.clipboard.writeText(conta.chave_pix);
@@ -223,35 +229,71 @@ export function DrawerDetailsTab({ conta, overdueDays, acordos }: Props) {
         </div>
       </div>
 
-      {/* Etapa 147: o drawer já buscava os acordos vinculados à conta e
-          descartava o resultado; sem isso o operador não via que a cobrança
-          está suspensa por um parcelamento em vigor. */}
+      {/* Acordos de parcelamento */}
       {acordos.length > 0 && (
         <div className="space-y-2 px-1">
           <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/60">
-            Acordos de parcelamento
+            Acordos de Parcelamento
           </h4>
-          <div className="grid gap-2">
-            {acordos.map((acordo) => (
-              <div
-                key={acordo.id}
-                className="flex items-center justify-between gap-3 p-3 px-4 rounded-xl bg-card/5 border border-line"
-              >
-                <div className="min-w-0">
-                  <p className="text-sm font-semibold">{acordo.numero_acordo}</p>
-                  <p className="text-xs text-muted-foreground">
-                    {acordo.numero_parcelas}x de {formatCurrency(Number(acordo.valor_parcela ?? 0))}{' '}
-                    · 1º venc. {formatDate(acordo.data_primeiro_vencimento)}
-                  </p>
+          <div className="space-y-3">
+            {acordos.map((acordo) => {
+              const tom = getAcordoBadge(acordo.status);
+              return (
+                <div
+                  key={acordo.id}
+                  className="p-4 rounded-2xl bg-card/5 border border-line space-y-2"
+                >
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="flex items-center gap-2 text-sm font-black tracking-tight">
+                      <FileSignature className="h-4 w-4 text-primary" />
+                      {acordo.numero_acordo || 'Acordo sem número'}
+                    </span>
+                    <Badge variant="outline" className={cn('text-[10px] font-black', tom)}>
+                      {getAcordoStatusLabel(acordo.status)}
+                    </Badge>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2 text-xs">
+                    <span className="text-muted-foreground">
+                      Parcelas:{' '}
+                      <strong className="text-foreground font-bold">
+                        {acordo.numero_parcelas ?? '—'}
+                      </strong>
+                    </span>
+                    <span className="text-muted-foreground text-right">
+                      Total:{' '}
+                      <strong className="text-foreground font-bold">
+                        {formatCurrency(acordo.valor_total_acordo)}
+                      </strong>
+                    </span>
+                    <span className="text-muted-foreground col-span-2">
+                      1º vencimento:{' '}
+                      <strong className="text-foreground font-bold">
+                        {acordo.data_primeiro_vencimento
+                          ? formatDate(acordo.data_primeiro_vencimento)
+                          : '—'}
+                      </strong>
+                    </span>
+                  </div>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="w-full gap-2 text-xs font-black"
+                    onClick={() => setAcordoAberto(acordo as unknown as AcordoParcelamento)}
+                  >
+                    <ListChecks className="h-3.5 w-3.5" /> Ver parcelas
+                  </Button>
                 </div>
-                <span className="shrink-0 rounded-full border border-line px-3 py-1 text-[10px] font-black uppercase tracking-widest text-muted-foreground">
-                  {acordo.status}
-                </span>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       )}
+
+      <ParcelasAcordoDialog
+        acordo={acordoAberto}
+        open={!!acordoAberto}
+        onOpenChange={(o) => !o && setAcordoAberto(null)}
+      />
 
       {/* Observações */}
       {conta.observacoes && (
@@ -266,6 +308,32 @@ export function DrawerDetailsTab({ conta, overdueDays, acordos }: Props) {
       )}
     </div>
   );
+}
+
+function getAcordoStatusLabel(status: string | null): string {
+  switch (status) {
+    case 'ativo':
+      return 'Ativo';
+    case 'quitado':
+      return 'Quitado';
+    case 'cancelado':
+      return 'Cancelado';
+    default:
+      return status ?? '—';
+  }
+}
+
+function getAcordoBadge(status: string | null): string {
+  switch (status) {
+    case 'ativo':
+      return 'border-success/20 bg-success/10 text-success';
+    case 'quitado':
+      return 'border-primary/20 bg-primary/10 text-primary';
+    case 'cancelado':
+      return 'border-destructive/20 bg-destructive/10 text-destructive';
+    default:
+      return 'border-warning/20 bg-warning/10 text-warning';
+  }
 }
 
 function DetailRow({ label, value }: { label: string; value: string | null | undefined }) {

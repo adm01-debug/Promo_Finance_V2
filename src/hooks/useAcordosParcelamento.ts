@@ -6,14 +6,12 @@ import { logger } from '@/lib/logger';
 import { mustSucceed } from '@/lib/supabase-write';
 import { addMonths, format, parseISO } from 'date-fns';
 import { valueToCents, centsToValue } from '@/lib/currency';
-import type { TablesInsert } from '@/integrations/supabase/types';
 import type {
   AcordoParcelamento,
   ParcelaAcordo,
   CreateAcordoData,
 } from './useAcordosParcelamento.types';
 import { todayISOLocal } from '@/lib/formatters';
-import { invalidarContaReceber } from '@/components/contas-receber/invalidarContaReceber';
 
 export function useAcordosParcelamento() {
   const { user } = useAuth();
@@ -60,7 +58,12 @@ export function useAcordosParcelamento() {
       const sobraCents = totalCents - parcelaCents * data.numero_parcelas;
       const valorParcela = centsToValue(parcelaCents + (sobraCents > 0 ? 1 : 0));
 
-      const parcelas: TablesInsert<'parcelas_acordo'>[] = [];
+      // Gerar número do acordo
+      const { data: numeroData, error: numeroError } = await supabase.rpc('gerar_numero_acordo');
+      if (numeroError) throw numeroError;
+
+      // Criar parcelas
+      const parcelas: Array<{ numero_parcela: number; valor: number; data_vencimento: string }> = [];
       // `new Date('yyyy-MM-dd')` é meia-noite UTC = 21h do dia anterior em BRT;
       // o vencimento e todas as parcelas saíam um dia antes.
       let dataVencimento = parseISO(data.data_primeiro_vencimento);
@@ -79,13 +82,15 @@ export function useAcordosParcelamento() {
         dataVencimento = addMonths(dataVencimento, 1);
       }
 
-      // Acordo + parcelas + saída das contas da régua numa transação só
-      // (criar_acordo_parcelamento, etapa 094). A função confere a empresa,
-      // que nenhuma conta é de fora dela e que tudo foi gravado; antes eram
-      // três escritas soltas e o meio do caminho ficava gravado (ACH-HK-01).
-      const resultado = await mustSucceed(
+      // Acordo, parcelas e vínculo com as contas numa transação só: antes eram
+      // quatro idas ao banco e uma falha no meio deixava acordo sem parcelas.
+      const acordo = await mustSucceed(
         supabase.rpc('criar_acordo_parcelamento', {
-          p_payload: {
+          p_empresa_id: data.empresa_id,
+          p_contas_receber_ids: data.contas_receber_ids,
+          p_parcelas: parcelas,
+          p_acordo: {
+            numero_acordo: numeroData,
             cliente_id: data.cliente_id || null,
             cliente_nome: data.cliente_nome,
             cliente_email: data.cliente_email || null,
@@ -99,21 +104,17 @@ export function useAcordosParcelamento() {
             data_primeiro_vencimento: data.data_primeiro_vencimento,
             dia_vencimento: data.dia_vencimento,
             observacoes: data.observacoes || null,
-            contas_receber_ids: data.contas_receber_ids,
-            empresa_id: data.empresa_id,
-            parcelas,
+            created_by: user.id,
           },
         }),
         'criar o acordo de parcelamento'
       );
 
-      const criado = resultado as { acordo_id?: string } | null;
-      if (!criado?.acordo_id) throw new Error('Acordo gravado sem identificador de retorno');
-      return criado;
+      return acordo;
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['acordos-parcelamento'] });
-      invalidarContaReceber(queryClient);
+      queryClient.invalidateQueries({ queryKey: ['contas-receber'] });
       toast.success('Acordo de parcelamento criado com sucesso!');
     },
     onError: (error: unknown) => {
@@ -176,7 +177,7 @@ export function useAcordosParcelamento() {
 
         // Acordo quitado: as contas originais saem de "em_acordo" e passam a
         // refletir o pagamento — senão ficam em_acordo pra sempre e telas/
-        // relatórios que filtram por status = 'pago' nunca veem o valor.
+        // relatórios que filtram por status = 'recebido' nunca veem o valor.
         const contasParaQuitar = acordoParaQuitar.contas_receber_ids ?? [];
         if (contasParaQuitar.length > 0) {
           const hoje = todayISOLocal();
@@ -310,7 +311,7 @@ export function useAcordosParcelamento() {
                 supabase
                   .from('contas_receber')
                   .update({
-                    status: 'pago',
+                    status: 'recebido',
                     data_recebimento: hoje,
                     // Soma em centavos: 0,1 + 0,2 em float grava 0,30000000000000004.
                     valor_recebido: centsToValue(
@@ -371,7 +372,7 @@ export function useAcordosParcelamento() {
       queryClient.invalidateQueries({ queryKey: ['acordos-parcelamento'] });
       // Quitação regrava contas_receber (status/valor_recebido) — sem
       // invalidar, KPIs e listas exibem saldo anterior à quitação.
-      invalidarContaReceber(queryClient);
+      queryClient.invalidateQueries({ queryKey: ['contas-receber'] });
       toast.success('Pagamento registrado!');
     },
     onError: (error: unknown) => {
@@ -449,9 +450,7 @@ export function useAcordosParcelamento() {
     registrarPagamento: registrarPagamentoMutation.mutate,
     cancelarAcordo: cancelarAcordoMutation.mutate,
     isCriando: criarAcordoMutation.isPending,
-    // Etapa 148: quem tem o mutate precisa saber que a ação está em curso —
-    // sem esses flags a parcela podia ser quitada duas vezes por duplo clique.
     isRegistrandoPagamento: registrarPagamentoMutation.isPending,
-    isCancelandoAcordo: cancelarAcordoMutation.isPending,
+    isCancelando: cancelarAcordoMutation.isPending,
   };
 }
