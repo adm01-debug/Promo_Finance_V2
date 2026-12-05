@@ -292,6 +292,14 @@ jobs:
           BASE="$(git merge-base FETCH_HEAD HEAD)" node scripts/ci/check-papel-vocabulario.mjs
           node --test scripts/ci/check-papel-vocabulario.unit.mjs
 
+      - name: Nenhum endereco privado no lockfile
+        # Etapa 030 (ACH-INF-01): o bun.lock esteve publicado com URLs do cache
+        # privado do Lovable (europe-west4-npm.pkg.dev). Quem clonasse fora
+        # daquele sandbox recebia 403 no CONNECT e o `bun install` morria. A
+        # etapa 028 regerou o lock contra o npm publico; este passo impede a
+        # volta. Olha so o lockfile: README e docs citam o host de proposito.
+        run: node scripts/ci/check-lockfile-privado.mjs
+
       - name: Gate offline de drift de índice (etapas 142 e 143)
         # Espelho offline do Gate #36: compara as declarações das migrations com
         # o snapshot versionado de pg_indexes, sem depender de PROD_DB_URL.
@@ -418,6 +426,25 @@ jobs:
             exit 1
           fi
           echo "✅ Gate #35 aprovado."
+
+      - name: Gate — FK nova nasce com índice
+        # Etapa 035 (ACH-DB-10): o Postgres não cria índice do lado filho de
+        # uma FK. Sem ele, todo DELETE/UPDATE no pai varre a tabela filha para
+        # checar a constraint. O gate exige que a primeira coluna da FK seja a
+        # primeira coluna de algum índice válido da filha.
+        if: ${{ steps.db_url_preflight.outputs.available == 'true' }}
+        env:
+          DATABASE_URL: ${{ secrets.PROD_DB_URL }}
+        run: |
+          set -euo pipefail
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 \
+            -f scripts/integrity/17_fk_sem_indice.sql 2>&1 | tee fk_sem_indice.tsv
+          if grep -qP '\tfail\t' fk_sem_indice.tsv; then
+            echo "::error::Gate de FK reprovado — foreign key sem índice na coluna."
+            grep -P '\tfail\t' fk_sem_indice.tsv
+            exit 1
+          fi
+          echo "✅ Gate de FK aprovado."
 
       - name: Gate #36 — Drift de índice no caminho financeiro
         # Compara o que as migrations declaram com o que existe em produção

@@ -13,6 +13,7 @@ Testes pós-deploy contra o projeto Supabase de **staging**. Executados via `run
 | `05_crons.sql`                            | 33 jobs ativos, schedules batendo com o baseline, execução recente do job de 1 min                                                                                     |
 | `06_secdef.sql` … `15_views_pii_rpcs.sql` | Gates #27–#35 e regressões de hardening (SECURITY DEFINER, EXECUTE por allowlist `baseline/allowed-secdef-exec.json`, escopo de tenant, views, índices, PII, retenção) |
 | `16_isolamento_empresa.sql`               | Inventário do isolamento multi-empresa (ACH-DB-01): tabelas com `empresa_id` cujas policies não citam `empresa_acessivel(`. Baseline 51, medido em 2026-12-03          |
+| `17_fk_sem_indice.sql`                    | FK de `public` sem índice na primeira coluna de `conkey` (ACH-DB-10). Expected 0; qualquer linha é `fail` e nomeia `tabela.coluna` |
 | `run.sh`                                  | Executa todos os passos `NN_*.sql\|sh` em ordem e agrega JSONL. Exit code = número de fails (teto 255); passo que não roda vira `<passo>.execucao` em `fail`           |
 | `dump-baseline.sh`                        | Regera `baseline/*.json` a partir de `PROD_DB_URL` (somente leitura)                                                                                                   |
 
@@ -40,6 +41,7 @@ A `allowed-public-tables.json` é uma whitelist **manual** — só tabelas expli
 | `07_exec_grants.sql`                      | `.github/workflows/ci.yml` · step **Gate #28 — Superfície de execução das SECURITY DEFINER**        |
 | `14_retencao.sql`                         | `.github/workflows/ci.yml` · step **Gate #35 — Governança de retenção de dados**                    |
 | `18_drift_indices.sql`                    | `.github/workflows/ci.yml` · step **Gate #36 — Drift de índice no caminho financeiro**              |
+| `17_fk_sem_indice.sql`                    | `.github/workflows/ci.yml` · step **Gate — FK nova nasce com índice** (etapa 035)                   |
 | `01`, `03`–`06`, `08`–`13`, `15` e `run.sh` | **não ligados** — ver `docs/qa/04-PLANO.md` (etapas 038 e seguintes)                              |
 
 `18_drift_indices.sql` é o espelho SQL das listas de `scripts/security/index-drift.mjs`: compara por **definição** (colunas e predicado), não por nome, porque o mesmo índice com outro nome não é ausência. O gate estático das migrations (`node --test scripts/security/test-index-drift.test.mjs`) usa o snapshot versionado `scripts/security/index-drift-medido.json`. Ao criar um índice da lista de ausências, remova a entrada dos dois arquivos no mesmo PR.
