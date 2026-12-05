@@ -40,15 +40,22 @@ test("apelido reprova quando o índice real some", () => {
   assert.equal(a.atual, "ausente");
 });
 
-test("a lista de ausências só tem as FKs da migration ainda não aplicada", () => {
+test("a lista de ausências só tem as FKs das migrations ainda não aplicadas", () => {
   assert.deepEqual(
     AUSENCIAS_CONHECIDAS.map((a) => a.declarado).sort(),
     [
       "idx_contas_pagar_transacao_conciliada_id_fk",
+      "idx_movimentacoes_conta_pagar_id",
+      "idx_movimentacoes_conta_receber_id",
       "idx_movimentacoes_transferencia_id_fk",
       "idx_transacoes_bancarias_categoria_id_fk",
     ],
   );
+  // Cada ausência aponta a etapa dona: quando a migration dona for aplicada,
+  // a entrada sai da lista e o drift volta a reprovar.
+  for (const ausencia of AUSENCIAS_CONHECIDAS) {
+    assert.match(ausencia.etapa, /^\d+-\d+$/, `${ausencia.declarado} sem etapa dona`);
+  }
 });
 
 test("o índice da etapa 144 existe no banco medido e não é contado como drift", () => {

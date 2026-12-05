@@ -144,6 +144,19 @@ export const AUSENCIAS_CONHECIDAS = Object.freeze([
     declarado: "idx_transacoes_bancarias_categoria_id_fk",
     etapa: "127-135",
   },
+  // 20261205080000_conta_manual_lanca_movimentacao (etapas 116-120), resgatada
+  // da branch claude/fix-gatilho-valor-pago-sinal-data-estado-261205-0900:
+  // ainda nao aplicada em producao. Saem desta lista quando ela for aplicada.
+  {
+    tabela: "movimentacoes",
+    declarado: "idx_movimentacoes_conta_pagar_id",
+    etapa: "116-120",
+  },
+  {
+    tabela: "movimentacoes",
+    declarado: "idx_movimentacoes_conta_receber_id",
+    etapa: "116-120",
+  },
 ]);
 
 export const CONHECIDOS = Object.freeze([
