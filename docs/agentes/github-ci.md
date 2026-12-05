@@ -73,3 +73,20 @@ evidência, não confirmação de configuração errada — mesma ressalva do Za
 `scripts/ci/check-claude-md-integrity.mjs` (rodando em `ci.yml`, job `quality-gate`) barra sessão
 paralela apagando ou esvaziando `AGENTS.md`/`docs/agentes/*.md`. Réplica do GA02 do Zapp, adaptada
 às 8 seções numeradas do `AGENTS.md` deste repo. PR: `adm01-debug/Promo_Finance_V2#263`.
+
+## Secrets de Actions — saneamento de 2026-12-05 (etapa 155)
+
+Nove secrets do escopo Actions estavam sem **nenhum** consumidor: `git grep -l '<NOME>' -- .` só
+devolvia caminhos em `docs/`. Apagados: `PROMO_GIFTS_SUPABASE_{URL,PUBLISHABLE_KEY,SECRET_KEY,JWKS_URL}`,
+`SINGU_SUPABASE_{URL,PUBLISHABLE_KEY,SECRET_KEY,JWKS_URL}` e `PF_CANONICAL_DST`. Dois deles
+(`*_SECRET_KEY`) eram chaves privilegiadas de **outros** projetos, legíveis por qualquer workflow
+deste repositório. Nenhum estava espelhado no environment `Production` (que mantém apenas
+`SUPABASE_ACCESS_TOKEN` e `SUPABASE_DB_PASSWORD`).
+
+**Regra que fica**: secret novo só entra junto do consumidor no mesmo PR. A reconciliação
+`scripts/ci/audit-env.ts` roda no job `gerar` de `inventario-estado.yml` (etapa 154) e reporta
+`[ORPHAN-GITHUB]` — mas a perna do GitHub só enxerga com um PAT, que não é passado hoje; sem ele,
+a checagem é `SKIP`. Órfão no escopo Actions continua visível pelo `gh secret list` × `git grep`.
+
+Deleção de secret é irreversível; para repetir, confirmar nome por nome que o `git grep` só
+devolve `docs/`.

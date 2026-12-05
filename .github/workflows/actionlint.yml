@@ -16,9 +16,9 @@ on:
       - '.github/actionlint.yaml'
   pull_request:
     types: [opened, synchronize, reopened]
-    paths:
-      - '.github/workflows/**'
-      - '.github/actionlint.yaml'
+    # Sem filtro paths: — precisa sempre disparar para satisfazer gate obrigatório.
+    # O job detecta internamente se algum workflow mudou e pula o lint quando
+    # não há mudanças relevantes (mesma solução de supabase-linter.yml).
   workflow_dispatch: {}
 
 concurrency:
@@ -39,7 +39,49 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Detect workflow changes
+        id: filter
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          GITHUB_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            changed=""
+            page=1
+            while :; do
+              resp=$(curl -sSf \
+                --proto '=https' \
+                --tlsv1.2 \
+                -H "Authorization: Bearer ${GITHUB_TOKEN}" \
+                -H "Accept: application/vnd.github+json" \
+                -H "X-GitHub-Api-Version: 2022-11-28" \
+                "https://api.github.com/repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}/files?per_page=100&page=${page}")
+              n=$(printf '%s' "$resp" | jq 'length')
+              files=$(printf '%s' "$resp" | jq -r '.[].filename')
+              if [ -n "$files" ]; then
+                changed="${changed}${changed:+$'\n'}${files}"
+              fi
+              [ "$n" -lt 100 ] && break
+              page=$((page + 1))
+            done
+            if echo "$changed" | grep -qE '^\.github/(workflows/|actionlint\.yaml)'; then
+              relevant=true
+            else
+              relevant=false
+            fi
+          else
+            relevant=true
+          fi
+          echo "relevant=$relevant" >> "$GITHUB_OUTPUT"
+          if [ "$relevant" = "true" ]; then
+            echo "::notice::Mudanças em workflows detectadas — lint será executado."
+          else
+            echo "::notice::Sem mudanças em workflows — lint pulado. Job completa com sucesso."
+          fi
+
       - name: Instalar actionlint
+        if: steps.filter.outputs.relevant == 'true'
         env:
           ACTIONLINT_VERSION: "1.7.7"
           ACTIONLINT_SHA256: "023070a287cd8cccd71515fedc843f1985bf96c436b7effaecce67290e7e0757"
@@ -53,6 +95,7 @@ jobs:
           actionlint --version
 
       - name: Instalar zizmor
+        if: steps.filter.outputs.relevant == 'true'
         env:
           ZIZMOR_VERSION: "1.30.1"
           ZIZMOR_SHA256: "e65324f4430c2717591937edcec90ccbefaf14c174f8ec9415e03ca875b46e1a"
@@ -66,10 +109,12 @@ jobs:
           zizmor --version
 
       - name: actionlint
+        if: steps.filter.outputs.relevant == 'true'
         # shellcheck integrado: valida os blocos `run:` como shell scripts
         run: actionlint -shellcheck shellcheck .github/workflows/*.yml
 
       - name: zizmor
+        if: steps.filter.outputs.relevant == 'true'
         # Pedantic expõe todos os níveis; --min-severity high falha só no crítico
         run: |
           zizmor --min-severity high .github/workflows/*.yml || {

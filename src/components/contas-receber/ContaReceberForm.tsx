@@ -31,6 +31,7 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { ContaReceberFormFields } from './ContaReceberFormFields';
 import { AnexoList } from '@/components/financeiro/AnexoList';
+import { invalidarContaReceber } from '@/components/contas-receber/invalidarContaReceber';
 
 const contaReceberSchema = z.object({
   cliente_id: z.string().optional(),
@@ -218,7 +219,7 @@ export function ContaReceberForm({ open, onOpenChange, conta }: ContaReceberForm
       if (error) throw error;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['contas-receber'] });
+      invalidarContaReceber(queryClient);
       sounds.success();
       confetti.celebrateReceipt();
       rascunho.limpar();
@@ -270,7 +271,7 @@ export function ContaReceberForm({ open, onOpenChange, conta }: ContaReceberForm
       // Aguarda a recarga antes de fechar: reabrir o mesmo recebível com a
       // lista velha forneceria o updated_at pré-save e o próximo envio
       // cairia em falso conflito.
-      await queryClient.invalidateQueries({ queryKey: ['contas-receber'] });
+      await invalidarContaReceber(queryClient);
       toast({ title: 'Conta atualizada', description: 'Alterações salvas.' });
       onOpenChange(false);
     },
@@ -278,7 +279,7 @@ export function ContaReceberForm({ open, onOpenChange, conta }: ContaReceberForm
       logger.error('Error updating conta receber:', error);
       if (error instanceof ConflitoVersaoError) {
         if (!conta) return;
-        queryClient.invalidateQueries({ queryKey: ['contas-receber'] });
+        invalidarContaReceber(queryClient);
         const contaId = conta.id;
         supabase
           .from('contas_receber')

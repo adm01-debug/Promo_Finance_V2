@@ -196,3 +196,46 @@ describe('E-052 — OrcamentoEvento', () => {
     );
   });
 });
+
+describe('useUserEmpresas — vínculo visível com a empresa escondida pela RLS', () => {
+  it('mantém o vínculo quando o join com `empresas` volta nulo', async () => {
+    // A policy de `empresas` esconde a empresa de visualizador: o embed vem
+    // vazio. Antes o vínculo era descartado e a tela caía em "nenhuma empresa
+    // vinculada" mesmo com vínculo ativo (E2E auth-admin-rbac, 20 casos).
+    from.mockImplementation((tabela: string) => {
+      const q: Record<string, unknown> = {};
+      const passa = () => q;
+      for (const m of ['select', 'eq', 'order', 'limit']) q[m] = passa;
+      q.then = (r: (v: unknown) => unknown) =>
+        r({
+          data:
+            tabela === 'user_empresas'
+              ? [
+                  {
+                    id: 'v1',
+                    empresa_id: 'emp-1',
+                    role: 'visualizador',
+                    is_default: true,
+                    provisioned_via: 'manual',
+                    ativo: true,
+                    empresa: null,
+                  },
+                ]
+              : [],
+          error: null,
+        });
+      return q;
+    });
+
+    const { useUserEmpresas } = await import('@/hooks/useUserEmpresas');
+    const { result } = renderHook(() => useUserEmpresas(), { wrapper });
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+
+    expect(result.current.data).toHaveLength(1);
+    expect(result.current.data?.[0]).toMatchObject({
+      id: 'v1',
+      empresa_id: 'emp-1',
+      role: 'visualizador',
+    });
+  });
+});

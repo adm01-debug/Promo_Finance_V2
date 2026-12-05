@@ -91,9 +91,9 @@ const parametros: ParametrosSimulacao = {
 describe('gerarGraficoComparativoBase64', () => {
   it('desenha uma barra por regime elegível e devolve o PNG em base64', () => {
     const d = decisao([
-      cenario({ regime: 'simples', totalTributos: 200_000, cargaEfetiva: 6.7 }),
-      cenario({ regime: 'presumido', totalTributos: 300_000, cargaEfetiva: 10 }),
-      cenario({ regime: 'real', totalTributos: 400_000, cargaEfetiva: 13.3 }),
+      cenario({ regime: 'simples_nacional', totalTributos: 200_000, cargaEfetiva: 6.7 }),
+      cenario({ regime: 'lucro_presumido', totalTributos: 300_000, cargaEfetiva: 10 }),
+      cenario({ regime: 'lucro_real', totalTributos: 400_000, cargaEfetiva: 13.3 }),
     ]);
 
     const png = gerarGraficoComparativoBase64(d);
@@ -102,15 +102,15 @@ describe('gerarGraficoComparativoBase64', () => {
     const escritos = textos.map((t) => t.texto);
     expect(escritos).toContain('Comparativo de Carga Tributária Anual');
     // um rótulo de regime por cenário
-    expect(escritos.filter((t) => /Simples|Presumido|Real/i.test(t)).length).toBeGreaterThanOrEqual(
-      3
-    );
+    expect(
+      escritos.filter((t) => /Simples Nacional|Lucro Presumido|Lucro Real/i.test(t)).length
+    ).toBeGreaterThanOrEqual(3);
   });
 
   it('ignora os regimes inelegíveis', () => {
     const d = decisao([
-      cenario({ regime: 'simples', totalTributos: 100_000 }),
-      cenario({ regime: 'presumido', elegivel: false, totalTributos: 999_999 }),
+      cenario({ regime: 'simples_nacional', totalTributos: 100_000 }),
+      cenario({ regime: 'lucro_presumido', elegivel: false, totalTributos: 999_999 }),
     ]);
     gerarGraficoComparativoBase64(d);
     const escritos = textos.map((t) => t.texto).join(' | ');
@@ -118,25 +118,25 @@ describe('gerarGraficoComparativoBase64', () => {
   });
 
   it('devolve null quando nenhum regime é elegível', () => {
-    const d = decisao([cenario({ regime: 'simples', elegivel: false })]);
+    const d = decisao([cenario({ regime: 'simples_nacional', elegivel: false })]);
     expect(gerarGraficoComparativoBase64(d)).toBeNull();
   });
 
   it('devolve null quando o canvas não dá contexto 2d', () => {
     ctxNulo = true;
-    const d = decisao([cenario({ regime: 'simples' })]);
+    const d = decisao([cenario({ regime: 'simples_nacional' })]);
     expect(gerarGraficoComparativoBase64(d)).toBeNull();
   });
 
   it('não explode com um único cenário (divisor de barras = 1)', () => {
-    const d = decisao([cenario({ regime: 'simples', totalTributos: 50_000 })]);
+    const d = decisao([cenario({ regime: 'simples_nacional', totalTributos: 50_000 })]);
     expect(gerarGraficoComparativoBase64(d)).toBe('data:image/png;base64,FAKE');
   });
 
   it('marca o regime recomendado de forma diferente do resto', () => {
     const cenarios = [
-      cenario({ regime: 'simples', totalTributos: 100_000 }),
-      cenario({ regime: 'presumido', totalTributos: 200_000 }),
+      cenario({ regime: 'simples_nacional', totalTributos: 100_000 }),
+      cenario({ regime: 'lucro_presumido', totalTributos: 200_000 }),
     ];
     gerarGraficoComparativoBase64(decisao(cenarios, 1));
     const comRecomendado = textos.map((t) => t.texto).join(' ');

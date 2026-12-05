@@ -74,6 +74,19 @@ describe('MATRIZ_PAPEIS.md × requiredRoles das rotas (E-030)', () => {
     }
   });
 
+  it('ROUTE_META espelha os requiredRoles de toda rota protegida (etapa 191)', async () => {
+    const { ROUTE_META } = await import('@/lib/navigation');
+    const divergentes: string[] = [];
+    for (const [path, { papeis }] of codigo) {
+      if (path.includes(':')) continue;
+      const meta = ROUTE_META[path]?.requiredRoles;
+      if (!meta || normalizarPapeis(meta) !== papeis) {
+        divergentes.push(`${path} (rota: ${papeis}; menu: ${meta?.join(',') ?? 'ausente'})`);
+      }
+    }
+    expect(divergentes).toEqual([]);
+  });
+
   it('o documento só omite o aviso "não roda no CI" quando o CI passa E2E_NONADMIN_*', () => {
     const ci = readFileSync(join(RAIZ, '.github', 'workflows', 'ci.yml'), 'utf8');
     const doc = readFileSync(DOC, 'utf8');

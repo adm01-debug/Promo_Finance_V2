@@ -6,7 +6,9 @@ import { corsHeaders, corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability, segundoPlano } from '../_shared/edge-observability.ts';
-import { respostaIntegracaoDesativada } from '../_shared/resilience.ts';
+import { respostaIntegracaoDesativada, withTimeout } from '../_shared/resilience.ts';
+// Troca de token pequena: 10 s bastam e nao vale retry (o refresh_token e rotacionado).
+const OAUTH_TOKEN_TIMEOUT_MS = 10000;
 const log = createLogger('sync-profile-to-bitrix');
 
 const _SyncProfileSchema = z
@@ -62,16 +64,21 @@ async function getBitrixToken(admin: ReturnType<typeof createClient>): Promise<s
 
     if (tokenRow.refresh_token && BITRIX_DOMAIN && BITRIX_CLIENT_ID && BITRIX_CLIENT_SECRET) {
       try {
-        const r = await fetch(`https://${BITRIX_DOMAIN}/oauth/token/`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: new URLSearchParams({
-            grant_type: 'refresh_token',
-            client_id: BITRIX_CLIENT_ID,
-            client_secret: BITRIX_CLIENT_SECRET,
-            refresh_token: tokenRow.refresh_token,
-          }),
-        });
+        const r = await withTimeout(
+          (signal) =>
+            fetch(`https://${BITRIX_DOMAIN}/oauth/token/`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+              body: new URLSearchParams({
+                grant_type: 'refresh_token',
+                client_id: BITRIX_CLIENT_ID,
+                client_secret: BITRIX_CLIENT_SECRET,
+                refresh_token: tokenRow.refresh_token,
+              }),
+              signal,
+            }),
+          OAUTH_TOKEN_TIMEOUT_MS
+        );
         if (r.ok) {
           const d = await r.json();
           const newExp = new Date(Date.now() + (d.expires_in || 3600) * 1000).toISOString();

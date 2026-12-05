@@ -48,7 +48,8 @@ interface ConsultaFake {
   gte: (coluna: string, valor: string) => ConsultaFake;
   lt: (coluna: string, valor: string) => ConsultaFake;
   order: () => ConsultaFake;
-  range: (de: number, ate: number) => Promise<{ data: unknown[]; error: unknown }>;
+  // `data` é `null` quando a consulta falha (mesmo formato do PostgREST).
+  range: (de: number, ate: number) => Promise<{ data: unknown[] | null; error: unknown }>;
 }
 
 function linhasDa(tabela: string): unknown[] {

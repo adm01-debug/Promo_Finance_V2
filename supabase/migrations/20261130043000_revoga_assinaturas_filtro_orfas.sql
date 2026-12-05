@@ -13,7 +13,13 @@
 -- Espelha exatamente a policy saved_filters_select (RLS) — mesma definição
 -- de "quem pode ver este filtro", parametrizada por usuário em vez de
 -- auth.uid() (dentro do trigger não há sessão).
-CREATE OR REPLACE FUNCTION public.can_access_saved_filter(p_user_id uuid, p_filter_id uuid)
+-- Assinatura mantida igual à de 20260422120756 (_filter_id, _user_id).
+-- Renomear a ordem dos parâmetros exigiria DROP ... CASCADE, derrubando
+-- as 2 policies de saved_filter_subscriptions e o trigger de dedup que a
+-- chamam — e, se a ordem invertesse sem DROP, esses call sites
+-- (can_access_saved_filter(saved_filter_id, auth.uid())) passariam a
+-- comparar user_id com filter_id, liberando acesso indevido.
+CREATE OR REPLACE FUNCTION public.can_access_saved_filter(_filter_id uuid, _user_id uuid)
  RETURNS boolean
  LANGUAGE sql
  STABLE
@@ -21,18 +27,18 @@ CREATE OR REPLACE FUNCTION public.can_access_saved_filter(p_user_id uuid, p_filt
 AS $function$
   SELECT EXISTS (
     SELECT 1 FROM public.saved_filters sf
-    WHERE sf.id = p_filter_id
+    WHERE sf.id = _filter_id
       AND (
-        sf.user_id = p_user_id
+        sf.user_id = _user_id
         OR (
           sf.is_shared AND sf.empresa_id IS NOT NULL
           AND EXISTS (
             SELECT 1 FROM public.user_empresas ue
-            WHERE ue.empresa_id = sf.empresa_id AND ue.user_id = p_user_id AND ue.ativo = true
+            WHERE ue.empresa_id = sf.empresa_id AND ue.user_id = _user_id AND ue.ativo = true
           )
           AND EXISTS (
             SELECT 1 FROM public.user_roles ur
-            WHERE ur.user_id = p_user_id AND ur.role::text = ANY (sf.shared_with_roles)
+            WHERE ur.user_id = _user_id AND ur.role = ANY (sf.shared_with_roles)
           )
         )
       )
@@ -52,7 +58,7 @@ BEGIN
       SELECT s.id, s.user_id FROM public.saved_filter_subscriptions s
       WHERE s.saved_filter_id = COALESCE(NEW.id, OLD.id)
     LOOP
-      IF NOT public.can_access_saved_filter(v_row.user_id, COALESCE(NEW.id, OLD.id)) THEN
+      IF NOT public.can_access_saved_filter(COALESCE(NEW.id, OLD.id), v_row.user_id) THEN
         DELETE FROM public.saved_filter_subscriptions WHERE id = v_row.id;
       END IF;
     END LOOP;
@@ -62,7 +68,7 @@ BEGIN
       JOIN public.saved_filters sf ON sf.id = s.saved_filter_id
       WHERE s.user_id = COALESCE(NEW.user_id, OLD.user_id) AND sf.is_shared
     LOOP
-      IF NOT public.can_access_saved_filter(COALESCE(NEW.user_id, OLD.user_id), v_row.saved_filter_id) THEN
+      IF NOT public.can_access_saved_filter(v_row.saved_filter_id, COALESCE(NEW.user_id, OLD.user_id)) THEN
         DELETE FROM public.saved_filter_subscriptions WHERE id = v_row.id;
       END IF;
     END LOOP;

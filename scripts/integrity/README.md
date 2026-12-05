@@ -39,6 +39,9 @@ A `allowed-public-tables.json` é uma whitelist **manual** — só tabelas expli
 | `02_rls.sql`                              | `.github/workflows/ci.yml` · step **Gate #29 — Cobertura de RLS e default-deny**                    |
 | `07_exec_grants.sql`                      | `.github/workflows/ci.yml` · step **Gate #28 — Superfície de execução das SECURITY DEFINER**        |
 | `14_retencao.sql`                         | `.github/workflows/ci.yml` · step **Gate #35 — Governança de retenção de dados**                    |
+| `18_drift_indices.sql`                    | `.github/workflows/ci.yml` · step **Gate #36 — Drift de índice no caminho financeiro**              |
 | `01`, `03`–`06`, `08`–`13`, `15` e `run.sh` | **não ligados** — ver `docs/qa/04-PLANO.md` (etapas 038 e seguintes)                              |
+
+`18_drift_indices.sql` é o espelho SQL das listas de `scripts/security/index-drift.mjs`: compara por **definição** (colunas e predicado), não por nome, porque o mesmo índice com outro nome não é ausência. O gate estático das migrations (`node --test scripts/security/test-index-drift.test.mjs`) usa o snapshot versionado `scripts/security/index-drift-medido.json`. Ao criar um índice da lista de ausências, remova a entrada dos dois arquivos no mesmo PR.
 
 `02_rls.sql` recebe `-v allow_public` e `07_exec_grants.sql` recebe `-v allowed_secdef`; sem essas variáveis o psql aborta no passo (ver `run.sh`). Os steps falham o build com `grep -P '\tfail\t'`, e sem o secret `PROD_DB_URL` o workflow registra os gates como **inconclusivos** — nunca como aprovados.

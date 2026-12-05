@@ -139,6 +139,10 @@ jobs:
     name: Quality Gate & Tests
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    # PROD_DB_URL (string de conexao direta do Postgres de producao) vive no environment
+    # Production, nao no nivel do repositorio: secret de repositorio e injetavel por
+    # qualquer workflow, inclusive um novo vindo numa PR, sem gate nenhum (AGENTS.md secao 5).
+    environment: Production
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -266,9 +270,37 @@ jobs:
           node --test scripts/ci/check-colunas-select.unit.mjs
           node scripts/ci/check-colunas-select.mjs
 
+      - name: Chaves de query invalidadas sem leitor
+        # Etapa 169: quando uma mutation invalida uma chave que nenhum useQuery
+        # declara, o usuario salva e a tela continua com o dado anterior. O
+        # verificador cruza as duas pontas por AST (chave em variavel, em
+        # constante e por atalho `{ queryKey }`).
+        run: |
+          node --test scripts/ci/check-chave-invalidada.unit.mjs
+          node scripts/ci/check-chave-invalidada.mjs
+
+      - name: Gate offline de drift de índice (etapas 142 e 143)
+        # Espelho offline do Gate #36: compara as declarações das migrations com
+        # o snapshot versionado de pg_indexes, sem depender de PROD_DB_URL.
+        run: |
+          node --test scripts/security/test-index-drift.test.mjs
+          node scripts/security/test-index-drift.mjs
+
       - name: Zod coverage gate (edge functions)
         # Falha se novas funções chegarem sem validatePayload (Zod).
         run: bash scripts/security/zod-coverage.sh
+
+      - name: DDL silenciado em migration nova
+        # Etapa 146 (ACH-INT-03): CREATE INDEX dentro de DO/IF EXISTS ou de
+        # EXCEPTION ... THEN NULL faz a migration registrar sucesso sem criar o
+        # objeto — foi assim que se perderam a 20260508200043, 6 índices da
+        # 20261117204500 e os índices das etapas 144/145. A regra vale só para
+        # arquivo ADICIONADO pelo PR: as 63 migrations antigas com o padrão são
+        # história aplicada e não podem ser reescritas.
+        run: |
+          git fetch --no-tags origin main
+          node --test scripts/security/test-migration-ddl-silenciado.test.mjs
+          MIGRATIONS_BASE=FETCH_HEAD node scripts/security/migration-ddl-silenciado.mjs
 
       - name: Gate offline do banco canônico
         # Exercita os avaliadores com snapshots controlados. Não substitui a
@@ -374,6 +406,27 @@ jobs:
           fi
           echo "✅ Gate #35 aprovado."
 
+      - name: Gate #36 — Drift de índice no caminho financeiro
+        # Compara o que as migrations declaram com o que existe em produção
+        # por DEFINIÇÃO (colunas e predicado), não por nome: índice coberto
+        # com outro nome não é ausência. Listas canônicas em
+        # scripts/security/index-drift.mjs; espelho SQL em
+        # scripts/integrity/18_drift_indices.sql.
+        if: ${{ steps.db_url_preflight.outputs.available == 'true' }}
+        env:
+          DATABASE_URL: ${{ secrets.PROD_DB_URL }}
+        run: |
+          set -euo pipefail
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 \
+            -f scripts/integrity/18_drift_indices.sql 2>&1 | tee drift_indices.tsv
+          if grep -qP '\tfail\t' drift_indices.tsv; then
+            echo "::error::Gate #36 reprovado — índice declarado e ausente, ou definição divergente."
+            grep -P '\tfail\t' drift_indices.tsv
+            exit 1
+          fi
+          echo "✅ Gate #36 aprovado."
+
+
       - name: Diagnóstico dos Gates #28/#29 (não bloqueia até as etapas 045-048)
         # Lição 038: os dois gates existiam versionados em scripts/integrity e
         # nenhum workflow os invocava. Ligar como bloqueio agora reprovaria a
@@ -463,7 +516,7 @@ jobs:
             echo "### Gates dependentes de PROD_DB_URL"
             echo
             echo "- Status: inconclusivo"
-            echo "- Não executados nesta run: Observability privileges guard, Integridade dos catálogos tributários (pgTAP), Gate #35 — Governança de retenção, Gate #28 — Superfície de EXECUTE das SECURITY DEFINER, Gate #29 — Cobertura de RLS, Gate #26 — Drift de schema/policies."
+            echo "- Não executados nesta run: Observability privileges guard, Integridade dos catálogos tributários (pgTAP), Gate #35 — Governança de retenção, Gate #36 — Drift de índice no caminho financeiro, Gate #28 — Superfície de EXECUTE das SECURITY DEFINER, Gate #29 — Cobertura de RLS, Gate #26 — Drift de schema/policies."
             echo "- Motivo: secret \`PROD_DB_URL\` ausente. Nenhum desses gates deve ser interpretado como aprovado."
             echo
           } >> "$GITHUB_STEP_SUMMARY"
@@ -642,6 +695,8 @@ jobs:
 
       - name: Preflight E2E crítico
         env:
+          E2E_NONADMIN_EMAIL: ${{ secrets.E2E_NONADMIN_EMAIL }}
+          E2E_NONADMIN_PASSWORD: ${{ secrets.E2E_NONADMIN_PASSWORD }}
           E2E_USER_EMAIL: ${{ secrets.E2E_USER_EMAIL }}
           E2E_USER_PASSWORD: ${{ secrets.E2E_USER_PASSWORD }}
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
@@ -649,14 +704,16 @@ jobs:
           VITE_SUPABASE_PROJECT_ID: ${{ secrets.VITE_SUPABASE_PROJECT_ID }}
         run: |
           bash scripts/ci/require-env.sh \
-            --label "E2E crítico" \
-            E2E_USER_EMAIL E2E_USER_PASSWORD SUPABASE_URL SUPABASE_ANON_KEY VITE_SUPABASE_PROJECT_ID
+            --label "CI — E2E crítico" \
+            E2E_USER_EMAIL E2E_USER_PASSWORD E2E_NONADMIN_EMAIL E2E_NONADMIN_PASSWORD SUPABASE_URL SUPABASE_ANON_KEY VITE_SUPABASE_PROJECT_ID
 
       - name: E2E crítico obrigatório
         run: bunx playwright test -c playwright.critical.config.ts --project=chromium --reporter=list
         env:
           E2E_USER_EMAIL: ${{ secrets.E2E_USER_EMAIL }}
           E2E_USER_PASSWORD: ${{ secrets.E2E_USER_PASSWORD }}
+          E2E_NONADMIN_EMAIL: ${{ secrets.E2E_NONADMIN_EMAIL }}
+          E2E_NONADMIN_PASSWORD: ${{ secrets.E2E_NONADMIN_PASSWORD }}
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
           VITE_SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
@@ -849,6 +906,52 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
   # ---------------------------------------------------------------------------
+  # Replay das migrations do zero (issue #90). O harness existe desde a PR #433
+  # mas nenhum workflow o chamava, então uma migration nova que quebrasse o
+  # replay só era descoberta em produção/Supabase Preview.
+  # ---------------------------------------------------------------------------
+  migrations-replay:
+    name: Replay das migrations do zero
+    # 1163 arquivos, cada um numa transação (como `supabase db push`). Medido
+    # localmente: ~3 min. 20 de folga cobre um runner mais lento sem mascarar
+    # travamento (o script tem timeout próprio por arquivo).
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # O replay precisa das BIBLIOTECAS das extensões que as migrations instalam
+      # sem tratamento de erro (pg_cron, uuid-ossp, pgcrypto,
+      # pg_stat_statements). `postgresql-16` sozinho não as traz — o script
+      # aborta nomeando o que falta em vez de reportar falha enganosa.
+      - name: Instalar Postgres 16 e as extensões do replay
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq \
+            postgresql-16 postgresql-16-cron postgresql-contrib
+          # pg_net nao tem pacote em Debian/Ubuntu; o script instala o stub
+          # versionado em scripts/db/extension-fixtures/ (cluster efemero).
+
+      - name: Rodar o replay
+        run: bash scripts/db/replay-migrations.sh
+
+      - name: Resumo
+        if: always()
+        run: |
+          {
+            echo '### Replay das migrations'
+            echo
+            if [ "${{ job.status }}" = "success" ]; then
+              echo 'Todas as migrations aplicam do zero num Postgres limpo.'
+            else
+              echo 'FALHOU: alguma migration nova nao aplica num banco vazio.'
+              echo 'Rode `bash scripts/db/replay-migrations.sh` localmente e veja a lista de FALHA.'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  # ---------------------------------------------------------------------------
   # Auditoria pós-merge — só roda em main após os gates reais passarem.
   # ---------------------------------------------------------------------------
   post-merge-audit:
@@ -859,6 +962,12 @@ jobs:
     needs: [quality-gate, e2e-critical, e2e-destructive, e2e-financeiro]
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # A service_role ignora RLS e TODO o isolamento por empresa_id, então ela não pode ser
+    # lida por secret de repositório (injetável por qualquer workflow, inclusive um de PR).
+    # O environment é o Production-Ops. Atenção: ele tem required_reviewers, então este job
+    # só inicia depois da aprovação — desejável aqui, porque ele roda em janela autorizada
+    # (vars.ENABLE_PRODUCTION_SIMULATION_AUDIT), mas o job fica pending até alguém aprovar.
+    environment: Production-Ops
     steps:
       - name: Trigger Simulation Audit
         run: |
