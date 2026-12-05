@@ -266,6 +266,15 @@ jobs:
           node --test scripts/ci/check-colunas-select.unit.mjs
           node scripts/ci/check-colunas-select.mjs
 
+      - name: Cabecalhos de seguranca do vercel.json
+        # CSP, HSTS e X-Frame-Options vivem em vercel.json e nao quebram build
+        # nem teste: afrouxar passa em silencio. O gate congela a politica
+        # atual em scripts/ci/baselines/vercel-headers.json; qualquer
+        # divergencia exige atualizar o baseline no mesmo PR.
+        run: |
+          node --test scripts/ci/check-vercel-headers.unit.mjs
+          node scripts/ci/check-vercel-headers.mjs
+
       - name: Zod coverage gate (edge functions)
         # Falha se novas funções chegarem sem validatePayload (Zod).
         run: bash scripts/security/zod-coverage.sh

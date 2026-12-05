@@ -952,6 +952,22 @@
       "reason": "Suite do gate de colunas select/order; referencias literais: .github/workflows/ci.yml. Dispatcher nao executa."
     },
     {
+      "id": "legacy-vercel-headers-ci",
+      "kind": "legacy",
+      "files": ["scripts/ci/check-vercel-headers.mjs", "scripts/ci/baselines/vercel-headers.json"],
+      "manual": ["node", "scripts/ci/check-vercel-headers.mjs"],
+      "triggers": ["manual"],
+      "reason": "Gate de cabecalhos de seguranca do vercel.json contra baseline; referencias literais: .github/workflows/ci.yml. Dispatcher nao executa."
+    },
+    {
+      "id": "legacy-vercel-headers-unit-ci",
+      "kind": "legacy",
+      "files": ["scripts/ci/check-vercel-headers.unit.mjs"],
+      "manual": ["node", "--test", "scripts/ci/check-vercel-headers.unit.mjs"],
+      "triggers": ["manual"],
+      "reason": "Suite do gate de cabecalhos do vercel.json; referencias literais: .github/workflows/ci.yml. Dispatcher nao executa."
+    },
+    {
       "id": "legacy-a4b5c6d7e8f90123",
       "kind": "legacy",
       "files": ["scripts/ci/github-settings-guard.mjs"],
