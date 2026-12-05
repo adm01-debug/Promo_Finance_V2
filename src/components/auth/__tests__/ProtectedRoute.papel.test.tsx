@@ -22,8 +22,12 @@ vi.mock('@/hooks/useNivelGarantia', () => ({
   }),
 }));
 
+const empresaGuard = vi.hoisted(() => vi.fn());
 vi.mock('../EmpresaGuard', () => ({
-  EmpresaGuard: ({ children }: { children: unknown }) => children,
+  EmpresaGuard: (props: { children: unknown }) => {
+    empresaGuard(props);
+    return props.children;
+  },
 }));
 
 import { ProtectedRoute } from '../ProtectedRoute';
@@ -91,6 +95,22 @@ describe('ProtectedRoute + papel', () => {
     expect(screen.getByText('Acesso restrito')).toBeInTheDocument();
     expect(screen.getByText('Não definido')).toBeInTheDocument();
   });
+
+  it.each(['/usuarios', '/contas-pagar'])(
+    'E-106: bloqueio de perfil em %s não é mascarado pelo gate de empresa',
+    (rota) => {
+      auth({
+        isRoleLoading: false,
+        role: 'visualizador',
+        roleAtual: null,
+        hasRole: (roles: string[]) => roles.includes('visualizador'),
+      });
+      renderRota(['admin', 'financeiro'], rota);
+
+      expect(screen.getByText('Acesso restrito')).toBeInTheDocument();
+      expect(empresaGuard).not.toHaveBeenCalled();
+    }
+  );
 
   it('E-032: rotas de escopo global (/usuarios, /admin/*) avaliam o papel global', () => {
     auth({ role: 'admin', roleAtual: null, currentEmpresaId: 'empresa-b' });

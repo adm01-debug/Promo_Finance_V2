@@ -111,6 +111,37 @@ export function useUserEmpresas() {
   });
 }
 
+/**
+ * Existe vínculo ativo em `user_empresas`, mesmo quando o join com `empresas`
+ * volta vazio (a policy de `empresas` exige perfil operacional, financeiro ou
+ * admin — visualizador não a enxerga). Sem esta consulta, `useUserEmpresas`
+ * devolve [] para quem tem vínculo e a tela cai em "nenhuma empresa vinculada".
+ */
+export function useTemVinculoAtivo() {
+  const { user } = useAuth();
+  return useQuery({
+    queryKey: ['user-empresas-existe-vinculo', user?.id],
+    queryFn: async () => {
+      if (!user) return false;
+      const { count, error } = await supabase
+        .from('user_empresas')
+        .select('id', { count: 'exact', head: true })
+        .eq('user_id', user.id)
+        .eq('ativo', true)
+        .limit(1);
+
+      if (error) {
+        logger.warn('[useUserEmpresas] Falha ao checar vínculo ativo', error);
+        throw error;
+      }
+      return (count ?? 0) > 0;
+    },
+    enabled: !!user,
+    retry: 1,
+    staleTime: 60_000,
+  });
+}
+
 const STORAGE_KEY = 'pf:current-empresa-id';
 
 /**
