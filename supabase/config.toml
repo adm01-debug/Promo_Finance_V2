@@ -52,6 +52,11 @@ verify_jwt = false
 [functions.enviar-alerta-email]
 verify_jwt = false
 
+# verify_jwt=false: guard exigirInternaOuUsuario aceita o app autenticado (botao de
+# cobranca) ou o cron; sem isso o JWT do usuario bastaria e a empresa nao seria checada.
+[functions.enviar-sms-cobranca]
+verify_jwt = false
+
 # verify_jwt=false: Guard interno autentica via Authorization Bearer + valida--o de userId; tokens de sess-o de an-lise de fluxo t-m ciclo de vida pr-prio.
 [functions.analise-fluxo-ia]
 verify_jwt = false
