@@ -26,6 +26,7 @@ import { WhatsAppConfigPanel } from '@/components/integracoes/WhatsAppConfigPane
 import { DocumentacaoAPI } from '@/components/api/DocumentacaoAPI';
 import { WebhookSimulator } from '@/components/admin/WebhookSimulator';
 import { Separator } from '@/components/ui/separator';
+import { Link } from 'react-router-dom';
 
 const INTEGRACOES_TABS = [
   'open-finance',
@@ -57,6 +58,7 @@ export default function Integracoes() {
   const integrations = [
     {
       name: 'Bling ERP v3',
+      href: '/bling',
       desc: 'Sincronização de notas, produtos e pedidos',
       status: 'ativo',
       icon: Package,
@@ -64,6 +66,7 @@ export default function Integracoes() {
     },
     {
       name: 'Asaas Pagamentos',
+      href: '/asaas',
       desc: 'Emissão de boletos, pix e cobranças',
       status: 'ativo',
       icon: CreditCard,
@@ -71,6 +74,7 @@ export default function Integracoes() {
     },
     {
       name: 'Bitrix24 CRM',
+      href: '/bitrix24',
       desc: 'Sincronização de contatos e negócios',
       status: 'configurando',
       icon: Link2,
@@ -130,10 +134,15 @@ export default function Integracoes() {
         variants={itemVariants}
         className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"
       >
-        {integrations.map((int) => (
+        {integrations.map((int) => {
+          // Etapa 195 / ACH-UI-07, ACH-UI-05: o card prometia clique (ponteiro
+          // em forma de mão + ícone de abrir no hover) sem nenhum comportamento.
+          // Quem tem tela de destino vira <Link> de verdade (teclado e nova
+          // aba); quem não tem deixa de prometer.
+          const card = (
           <Card
             key={int.name}
-            className="group hover:border-primary/50 transition-all cursor-pointer"
+            className={`group hover:border-primary/50 transition-all ${int.href ? 'cursor-pointer' : ''}`}
           >
             <CardContent className="p-4 space-y-3">
               <div className="flex items-start justify-between">
@@ -157,11 +166,21 @@ export default function Integracoes() {
                 <span className="text-[10px] font-bold text-muted-foreground uppercase">
                   {int.category}
                 </span>
-                <ExternalLink className="h-3 w-3 text-muted-foreground opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity" />
+                {int.href ? (
+                  <ExternalLink className="h-3 w-3 text-muted-foreground opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity" />
+                ) : null}
               </div>
             </CardContent>
           </Card>
-        ))}
+          );
+          return int.href ? (
+            <Link key={int.name} to={int.href} className="contents">
+              {card}
+            </Link>
+          ) : (
+            card
+          );
+        })}
       </motion.div>
 
       <Separator className="opacity-50" />
