@@ -19096,10 +19096,6 @@ export type Database = {
         }
       }
       gerar_numero_acordo: { Args: never; Returns: string }
-      criar_acordo_parcelamento: {
-        Args: { p_payload: Json }
-        Returns: Json
-      }
       gerar_sigla_empresa: { Args: { _nome: string }; Returns: string }
       get_acessos_suspeitos: {
         Args: { _horas?: number; _somente_abertos?: boolean }
