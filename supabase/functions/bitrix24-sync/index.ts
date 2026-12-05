@@ -10,7 +10,12 @@ import { corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability, segundoPlano } from '../_shared/edge-observability.ts';
-import { respostaIntegracaoDesativada, withRetry } from '../_shared/resilience.ts';
+import {
+  respostaIntegracaoDesativada,
+  withRetry,
+  createCircuitBreaker,
+  withTimeout,
+} from '../_shared/resilience.ts';
 import { resolverEmpresaDoUsuario } from '../_shared/empresa-usuario.ts';
 import { criarAlerta } from '../_shared/alertas-integracao.ts';
 const log = createLogger('bitrix24-sync');
@@ -181,6 +186,34 @@ async function refreshOAuthToken(
   return data.access_token;
 }
 
+const bitrix24CB = createCircuitBreaker('bitrix24');
+const BITRIX_FETCH_TIMEOUT_MS = 15000;
+
+/**
+ * Timeout + checagem de `response.ok` antes de qualquer `.json()`.
+ * O retry NÃO fica aqui: já existe um em uma camada acima (o `withRetry` de
+ * `exportarPagamentosBitrix`, :730) e empilhar outro multiplicaria as chamadas
+ * ao Bitrix, que limita a 2 req/s.
+ */
+async function callBitrixComGuarda(url: string, init: RequestInit): Promise<Response> {
+  return await bitrix24CB.run(async () => {
+    const response = await withTimeout(
+      (signal) => fetch(url, { ...init, signal }),
+      BITRIX_FETCH_TIMEOUT_MS
+    );
+    // 4xx do Bitrix (token inválido, parâmetro errado) não se repete: devolve.
+    // 429/5xx viram throw para o chamador decidir (retry ou lote abortado).
+    if (!response.ok && response.status !== 429 && response.status < 500) return response;
+    if (!response.ok) {
+      const text = await response.text().catch(() => '');
+      throw new Error(
+        `Bitrix API status ${response.status}: ${text.substring(0, 500) || 'sem corpo'}`
+      );
+    }
+    return response;
+  });
+}
+
 async function callBitrixAPI(
   method: string,
   accessToken: string,
@@ -201,11 +234,20 @@ async function callBitrixAPI(
     }
   }
 
-  const response = await fetch(url.toString(), {
+  const response = await callBitrixComGuarda(url.toString(), {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: body,
   });
+
+  const contentType = response.headers.get('content-type') || '';
+  if (!contentType.includes('application/json')) {
+    const text = await response.text();
+    log.error(`[bitrix24-sync] Bitrix retornou resposta não-JSON (${response.status}):`, {
+      error_message: mensagemErro(text.substring(0, 500)),
+    });
+    return { error: 'HTTP_ERROR', error_description: `Bitrix retornou HTTP ${response.status}` };
+  }
 
   const data = await response.json();
 

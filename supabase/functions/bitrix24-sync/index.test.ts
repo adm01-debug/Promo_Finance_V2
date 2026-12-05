@@ -125,3 +125,57 @@ Deno.test('077: sucesso do refresh limpa a marca de invalidação', () => {
   const corpo = trecho.slice(0, trecho.indexOf('async function callBitrixAPI('));
   assert(corpo.includes('invalidado_em: null'));
 });
+
+Deno.test('185: chamada ao Bitrix tem timeout, circuit breaker e checa response.ok', () => {
+  const trecho = FONTE.slice(FONTE.indexOf('async function callBitrixComGuarda('));
+  const corpo = trecho.slice(0, trecho.indexOf('async function callBitrixAPI('));
+  assertEquals(corpo.includes('bitrix24CB.run('), true);
+  assertEquals(corpo.includes('withTimeout('), true);
+  assertEquals(corpo.includes('!response.ok'), true);
+  assertEquals(corpo.includes('response.status !== 429'), true);
+  assertEquals(corpo.includes('response.status < 500'), true, '4xx devolvido sem retry');
+  // Retry fica em UMA camada: a funcao de guarda nao empilha withRetry.
+  assertEquals(corpo.includes('withRetry('), false);
+  const api = FONTE.slice(FONTE.indexOf('async function callBitrixAPI('));
+  // Content-type e checado antes de qualquer parse do corpo.
+  assertEquals(api.includes("headers.get('content-type')"), true);
+  assertEquals(api.indexOf("headers.get('content-type')") < api.indexOf('await response.json()'), true);
+});
+
+Deno.test('185: 502 com corpo HTML vira erro estruturado, nao excecao de JSON', async () => {
+  const original = globalThis.fetch;
+  globalThis.fetch = (() =>
+    Promise.resolve(
+      new Response('<html>502</html>', {
+        status: 502,
+        headers: { 'content-type': 'text/html' },
+      })
+    )) as typeof fetch;
+  try {
+    const { withTimeout, createCircuitBreaker } = await import('../_shared/resilience.ts');
+    const guarda = (url: string, init: RequestInit) =>
+      createCircuitBreaker('bitrix24-teste').run(async () => {
+        const response = await withTimeout((signal) => fetch(url, { ...init, signal }), 15000);
+        if (!response.ok && response.status !== 429 && response.status < 500) return response;
+        if (!response.ok) {
+          const text = await response.text().catch(() => '');
+          throw new Error(
+            `Bitrix API status ${response.status}: ${text.substring(0, 500) || 'sem corpo'}`
+          );
+        }
+        return response;
+      });
+    let erro: Error | null = null;
+    try {
+      await guarda('https://exemplo.bitrix24.com.br/rest/profile', { method: 'POST' });
+    } catch (e) {
+      erro = e as Error;
+    }
+    assert(erro instanceof Error);
+    assertEquals(erro!.message.includes('Bitrix API status 502'), true);
+    assertEquals(erro!.message.includes('<html>502</html>'), true);
+    assertEquals(erro!.message.includes('JSON'), false);
+  } finally {
+    globalThis.fetch = original;
+  }
+});
