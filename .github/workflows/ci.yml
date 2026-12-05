@@ -511,7 +511,7 @@ jobs:
         run: bash scripts/security/export-function-privileges.sh
 
       - name: Upload function privileges artifact
-        if: ${{ github.actor != 'dependabot[bot]' && !github.event.pull_request.head.repo.fork }} && always() }}
+        if: ${{ always() && github.actor != 'dependabot[bot]' && !github.event.pull_request.head.repo.fork }}
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: function-privileges

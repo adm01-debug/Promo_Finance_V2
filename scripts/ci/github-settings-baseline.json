@@ -21,7 +21,11 @@
       "E2E Financeiro (offline)",
       "E2E Destructive Logout",
       "Varredura de segredos (gitleaks)",
-      "Unit tests (offline, deterministic)"
+      "Unit tests (offline, deterministic)",
+      "Dependency Review",
+      "Contratos da automação local",
+      "Analyze TypeScript",
+      "Lint GitHub Actions workflows"
     ]
   },
   "merge": {

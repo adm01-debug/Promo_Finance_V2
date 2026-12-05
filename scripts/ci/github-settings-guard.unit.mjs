@@ -17,7 +17,7 @@ const SCRIPT = join(dirname(fileURLToPath(import.meta.url)), 'github-settings-gu
 const TITULO = '[settings-guard] perimeter regression detected';
 
 const CONTEXTS_OK =
-  "['Supabase DB Linter','Quality Gate & Tests','E2E Critical Gate','Integration tests (edge functions live)','E2E Financeiro (offline)','E2E Destructive Logout','Varredura de segredos (gitleaks)','Unit tests (offline, deterministic)']";
+  "['Supabase DB Linter','Quality Gate & Tests','E2E Critical Gate','Integration tests (edge functions live)','E2E Financeiro (offline)','E2E Destructive Logout','Varredura de segredos (gitleaks)','Unit tests (offline, deterministic)','Dependency Review','Contratos da automação local','Analyze TypeScript','Lint GitHub Actions workflows']";
 const PROT_OK = `send({ required_status_checks: { strict: true, contexts: ${CONTEXTS_OK} }, enforce_admins: { enabled: true }, required_linear_history: { enabled: false }, allow_force_pushes: { enabled: false } })`;
 const PROT_REGRESSAO = `send({ required_status_checks: { strict: false, contexts: ${CONTEXTS_OK} }, enforce_admins: { enabled: true }, required_linear_history: { enabled: false }, allow_force_pushes: { enabled: false } })`;
 const REPO_OK =
