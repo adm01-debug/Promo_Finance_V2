@@ -107,7 +107,11 @@ export default function Integracoes() {
             <p className="text-muted-foreground">Central de comando do ecossistema conectado</p>
           </div>
         </div>
-        <Button className="gap-2">
+        <Button
+          className="gap-2"
+          disabled
+          title="O catálogo de conectores ainda não foi implantado: as quatro integrações disponíveis já estão listadas abaixo."
+        >
           <Plus className="h-4 w-4" /> Nova Integração
         </Button>
       </motion.div>
@@ -235,7 +239,12 @@ export default function Integracoes() {
                   <p className="text-sm text-muted-foreground">
                     As credenciais são protegidas por criptografia de nível militar AES-256-GCM.
                   </p>
-                  <Button variant="outline" className="mt-4 gap-2">
+                  <Button
+                    variant="outline"
+                    className="mt-4 gap-2"
+                    disabled
+                    title="A rotação de chaves master ainda não foi implantada; nenhuma chave é rotacionada por este botão."
+                  >
                     <RefreshCw className="h-4 w-4" /> Rotacionar Chaves Master
                   </Button>
                 </div>
