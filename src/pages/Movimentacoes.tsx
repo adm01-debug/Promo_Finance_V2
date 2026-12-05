@@ -7,7 +7,6 @@ import { useHighlightFromUrl } from '@/hooks/useHighlightFromUrl';
 import { useVirtualListScrollRestoration } from '@/hooks/useVirtualListScrollRestoration';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
 import {
@@ -62,12 +61,29 @@ const COL_WIDTHS = {
   conciliada: 'w-[110px]',
 };
 
-export function origemHref(
-  mov: Pick<Movimentacao, 'conta_pagar_id' | 'conta_receber_id'>
-): string | null {
-  if (mov.conta_pagar_id) return `/contas-pagar?highlight=${mov.conta_pagar_id}`;
-  if (mov.conta_receber_id) return `/contas-receber?highlight=${mov.conta_receber_id}`;
-  return null;
+// Movimentação é dado derivado (etapa 136): corrigir valor errado se faz no título ou na
+// transferência de origem. Este link é o caminho de volta — sem ele, "corrigir na origem" seria
+// instrução sem destino na interface. Três colunas nulas = origem não registrada, sem link.
+function OrigemLink({ mov }: { mov: Movimentacao }) {
+  const destino = mov.conta_pagar_id
+    ? { to: `/contas-pagar?highlight=${mov.conta_pagar_id}`, label: 'Ver título a pagar' }
+    : mov.conta_receber_id
+      ? { to: `/contas-receber?highlight=${mov.conta_receber_id}`, label: 'Ver título a receber' }
+      : mov.transferencia_id
+        ? { to: '/tesouraria', label: 'Ver transferência' }
+        : null;
+
+  if (!destino) return null;
+
+  return (
+    <Link
+      to={destino.to}
+      className="mt-0.5 block text-xs font-normal text-primary hover:underline"
+      data-testid="movimentacao-origem-link"
+    >
+      {destino.label}
+    </Link>
+  );
 }
 
 function MovimentacaoRow({ mov }: { mov: Movimentacao }) {
@@ -90,7 +106,10 @@ function MovimentacaoRow({ mov }: { mov: Movimentacao }) {
           </Badge>
         )}
       </TableCell>
-      <TableCell className="max-w-[300px] truncate">{mov.descricao}</TableCell>
+      <TableCell className="max-w-[300px] truncate">
+        {mov.descricao}
+        <OrigemLink mov={mov} />
+      </TableCell>
       <TableCell className={COL_WIDTHS.origem}>
         <Badge variant="secondary" className="text-xs capitalize">
           {mov.origem || 'manual'}
@@ -101,18 +120,6 @@ function MovimentacaoRow({ mov }: { mov: Movimentacao }) {
       >
         {mov.tipo === 'entrada' ? '+' : '-'}
         {formatCurrency(mov.valor)}
-      </TableCell>
-      {/* Etapa 137: a movimentação é dado derivado; aqui fica o caminho de
-          correção na origem. Sem título ou transferência vinculada não há
-          link — inventar destino enganaria quem audita o caixa. */}
-      <TableCell className={COL_WIDTHS.origem}>
-        {origemHref(mov) ? (
-          <Button asChild variant="link" className="h-auto p-0 text-xs">
-            <Link to={origemHref(mov)!}>Ver origem</Link>
-          </Button>
-        ) : (
-          <span className="text-xs text-muted-foreground">—</span>
-        )}
       </TableCell>
       <TableCell className={COL_WIDTHS.conciliada}>
         {mov.conciliada ? (
