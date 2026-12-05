@@ -49,8 +49,13 @@ const STATUS_BADGE: Record<ParcelaAcordo['status'], string> = {
 
 export function ParcelasAcordoDialog({ acordo, open, onOpenChange }: Props) {
   const queryClient = useQueryClient();
-  const { buscarParcelas, registrarPagamento, cancelarAcordo, isRegistrandoPagamento, isCancelando } =
-    useAcordosParcelamento();
+  const {
+    buscarParcelas,
+    registrarPagamento,
+    cancelarAcordo,
+    isRegistrandoPagamento,
+    isCancelando,
+  } = useAcordosParcelamento();
   const [parcelaAlvo, setParcelaAlvo] = useState<ParcelaAcordo | null>(null);
   const [valorPago, setValorPago] = useState('');
   const [cancelarAberto, setCancelarAberto] = useState(false);
@@ -187,7 +192,11 @@ export function ParcelasAcordoDialog({ acordo, open, onOpenChange }: Props) {
                 disabled={isCancelando}
                 onClick={() => setCancelarAberto(true)}
               >
-                {isCancelando ? <Loader2 className="h-4 w-4 animate-spin" /> : <XCircle className="h-4 w-4" />}
+                {isCancelando ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <XCircle className="h-4 w-4" />
+                )}
                 Cancelar acordo
               </Button>
             )}

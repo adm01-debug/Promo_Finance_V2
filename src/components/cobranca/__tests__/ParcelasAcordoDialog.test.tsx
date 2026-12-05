@@ -63,9 +63,9 @@ const renderDialog = (acordo: AcordoParcelamento | null = ACORDO) => {
 async function confirmar(ancora: () => HTMLElement | null): Promise<void> {
   await waitFor(() => expect(ancora()).not.toBeNull());
   // Rodapé do ConfirmDialog: o container `.bg-muted\/50` com botões.
-  const rodapes = Array.from(document.querySelectorAll<HTMLElement>('[class*="bg-muted/50"]')).filter(
-    (el) => el.querySelectorAll('button').length > 0
-  );
+  const rodapes = Array.from(
+    document.querySelectorAll<HTMLElement>('[class*="bg-muted/50"]')
+  ).filter((el) => el.querySelectorAll('button').length > 0);
   const rodape = rodapes[rodapes.length - 1];
   const botoes = rodape.querySelectorAll<HTMLButtonElement>('button');
   fireEvent.click(botoes[botoes.length - 1]);
@@ -140,10 +140,11 @@ describe('etapa 151 — cancelar acordo', () => {
     expect(
       await screen.findByText(/voltam a ser cobradas pela régua automática/i)
     ).toBeInTheDocument();
-    await confirmar(() =>
-      Array.from(document.querySelectorAll<HTMLElement>('[role="dialog"] p')).find((p) =>
-        /régua automática/i.test(p.textContent ?? '')
-      ) as HTMLElement | null
+    await confirmar(
+      () =>
+        Array.from(document.querySelectorAll<HTMLElement>('[role="dialog"] p')).find((p) =>
+          /régua automática/i.test(p.textContent ?? '')
+        ) as HTMLElement | null
     );
 
     expect(cancelarAcordo).toHaveBeenCalledWith('ac-1');

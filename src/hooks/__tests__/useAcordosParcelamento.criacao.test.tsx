@@ -27,11 +27,7 @@ vi.mock('@/lib/logger', () => ({
 }));
 
 import { useAcordosParcelamento } from '../useAcordosParcelamento';
-import {
-  criarQueryClient,
-  criarWrapper,
-  montaClienteCom,
-} from './useAcordosParcelamento.harness';
+import { criarQueryClient, criarWrapper, montaClienteCom } from './useAcordosParcelamento.harness';
 import type { CreateAcordoData } from '../useAcordosParcelamento.types';
 
 let queryClient: QueryClient;
@@ -61,11 +57,11 @@ async function criaAcordo(data: CreateAcordoData) {
     result.current.criarAcordo(data);
   });
 
-  await waitFor(() => expect(mockRpc).toHaveBeenCalledWith('criar_acordo_parcelamento', expect.anything()));
-
-  const chamada = mockRpc.mock.calls.find(
-    (c: unknown[]) => c[0] === 'criar_acordo_parcelamento'
+  await waitFor(() =>
+    expect(mockRpc).toHaveBeenCalledWith('criar_acordo_parcelamento', expect.anything())
   );
+
+  const chamada = mockRpc.mock.calls.find((c: unknown[]) => c[0] === 'criar_acordo_parcelamento');
   if (!chamada) throw new Error('RPC criar_acordo_parcelamento não foi chamada');
   const args = chamada[1] as { p_parcelas: Array<{ valor: number; data_vencimento: string }> };
   return args.p_parcelas;
@@ -114,9 +110,7 @@ describe('criarAcordo — uma chamada só (etapa 153)', () => {
 
   it('manda numero do acordo, valores e parcelas no payload', async () => {
     await criaAcordo(ACORDO_BASE);
-    const chamada = mockRpc.mock.calls.find(
-      (c: unknown[]) => c[0] === 'criar_acordo_parcelamento'
-    );
+    const chamada = mockRpc.mock.calls.find((c: unknown[]) => c[0] === 'criar_acordo_parcelamento');
     const args = chamada?.[1] as {
       p_empresa_id: string;
       p_acordo: { numero_acordo: string; valor_total_acordo: number; numero_parcelas: number };

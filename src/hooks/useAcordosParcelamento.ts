@@ -63,7 +63,8 @@ export function useAcordosParcelamento() {
       if (numeroError) throw numeroError;
 
       // Criar parcelas
-      const parcelas: Array<{ numero_parcela: number; valor: number; data_vencimento: string }> = [];
+      const parcelas: Array<{ numero_parcela: number; valor: number; data_vencimento: string }> =
+        [];
       // `new Date('yyyy-MM-dd')` é meia-noite UTC = 21h do dia anterior em BRT;
       // o vencimento e todas as parcelas saíam um dia antes.
       let dataVencimento = parseISO(data.data_primeiro_vencimento);
