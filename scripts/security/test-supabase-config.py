@@ -13,6 +13,7 @@ import tomllib
 
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG = ROOT / "supabase" / "config.toml"
+BASELINE = ROOT / "scripts" / "security" / "verify-jwt-justificativa.baseline"
 INTERNAL_AUTH_FUNCTIONS = (
     "ci-security-gate-log",
     "n8n-callback",
@@ -86,6 +87,15 @@ def _justificado(trecho: list[str]) -> bool:
     return any(linha.startswith("#") and _JUSTIFICA in linha.lower() for linha in trecho[:indice])
 
 
+def _baseline() -> set[str] | None:
+    """Nomes registrados como pendentes de justificativa (um por linha)."""
+    try:
+        texto = BASELINE.read_text(encoding="utf-8")
+    except OSError:
+        return None
+    return {linha.strip() for linha in texto.splitlines() if linha.strip() and not linha.startswith("#")}
+
+
 def _linhas() -> list[str] | None:
     try:
         return CONFIG.read_text(encoding="utf-8").splitlines()
@@ -124,11 +134,26 @@ def main() -> int:
                 f"functions.{name}.verify_jwt deve ser false; encontrado {value!r}"
             )
 
-    for name in sem_justificativa():
+    pendentes = set(sem_justificativa())
+    baseline = _baseline()
+    if baseline is None:
         failures.append(
-            f"functions.{name}.verify_jwt = false sem justificativa em comentario "
-            f"(formato: # verify_jwt=false: <motivo> - <guard>)"
+            f"baseline ausente ou ilegivel: {BASELINE.relative_to(ROOT)} "
+            f"(uma funcao por linha, ordenada)"
         )
+    else:
+        # Baseline que so encolhe: uma funcao justificada sai da lista, e a lista
+        # nunca pode crescer — senao o gate vira depósito e deixa de cobrar.
+        for nome in sorted(pendentes - baseline):
+            failures.append(
+                f"functions.{nome}.verify_jwt = false sem justificativa em comentario "
+                f"(formato: # verify_jwt=false: <motivo> - <guard>)"
+            )
+        if pendentes < baseline:
+            failures.append(
+                "baseline de verify_jwt desatualizado: remova do baseline as funcoes ja "
+                f"justificadas: {', '.join(sorted(baseline - pendentes))}"
+            )
 
     if failures:
         print("Falha: contratos de autenticação interna inválidos:", file=sys.stderr)
