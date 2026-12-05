@@ -169,7 +169,12 @@ export default function StatusPage() {
               mensal. Em caso de descumprimento, créditos de serviço são aplicados automaticamente
               conforme nossa política de SLA.
             </p>
-            <Button variant="link" className="text-primary p-0 h-auto gap-2">
+            <Button
+              variant="link"
+              className="text-primary p-0 h-auto gap-2"
+              disabled
+              title="Os Termos de Serviço ainda não foram publicados em uma página deste sistema."
+            >
               Ler Termos de Serviço <ArrowRight className="h-4 w-4" />
             </Button>
           </div>
