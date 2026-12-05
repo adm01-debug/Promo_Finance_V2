@@ -198,6 +198,14 @@ const opcionais = new Set([
   'SENTRY_ENVIRONMENT',
   // credito-analise usa DEFAULT_CALLBACK_URL quando ausente (Champions de produção)
   'CHAMPIONS_CREDITO_CALLBACK_URL',
+  // enviar-sms-cobranca: sem provedor responde 503 `sms_sem_provedor` e o canal
+  // simplesmente não envia -- nenhuma outra função depende destas.
+  'SMS_PROVIDER',
+  'TWILIO_ACCOUNT_SID',
+  'TWILIO_AUTH_TOKEN',
+  'TWILIO_FROM',
+  'ZENVIA_TOKEN',
+  'ZENVIA_FROM',
 ]);
 const edge = [...edgeSet].sort().map((name) => ({
   name,
