@@ -317,8 +317,7 @@ Deno.serve(
                 <p>Total apurado: <strong>R$ ${totalApurado.toFixed(2)}</strong></p>
                 <p>Status: <strong>${allOk ? 'Concluído com sucesso' : 'Concluído com ressalvas'}</strong></p>`,
               }),
-              RESEND_TIMEOUT_MS
-            );
+            }, RESEND_TIMEOUT_MS);
           }
         }
       } catch (e) {

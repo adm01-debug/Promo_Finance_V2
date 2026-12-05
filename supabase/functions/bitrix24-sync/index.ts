@@ -19,6 +19,7 @@ import {
 import { resolverEmpresaDoUsuario } from '../_shared/empresa-usuario.ts';
 import { criarAlerta } from '../_shared/alertas-integracao.ts';
 const log = createLogger('bitrix24-sync');
+const OAUTH_TOKEN_TIMEOUT_MS = 10000;
 
 interface BitrixResponse {
   result?: any;
@@ -105,7 +106,6 @@ async function refreshOAuthToken(
         }),
       OAUTH_TOKEN_TIMEOUT_MS
     );
-    });
   } catch (error) {
     // Indisponibilidade: nada é marcado, a próxima execução tenta de novo.
     log.error('[bitrix24-sync] Error refreshing token:', {
