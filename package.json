@@ -150,8 +150,8 @@
     "@types/react-dom": "^19.3.0",
     "@sentry/vite-plugin": "~11.12.0",
     "@vitejs/plugin-react-swc": "^4.3.3",
-    "@vitest/coverage-v8": "^4.1.11",
-    "@vitest/ui": "^4.1.11",
+    "@vitest/coverage-v8": "^4.1.12",
+    "@vitest/ui": "^4.1.12",
     "autoprefixer": "^10.4.16",
     "cross-env": "^10.1.0",
     "esbuild": "^0.28.2",
@@ -174,7 +174,7 @@
     "typescript": "^5.3.3",
     "typescript-eslint": "^8.72.2",
     "vite": "^8.3.8",
-    "vitest": "^4.1.11"
+    "vitest": "^4.1.12"
   },
   "lint-staged": {
     "*.{ts,tsx}": [
@@ -205,6 +205,14 @@
       "cookie": "1.1.1"
     },
     "glob": "14.0.6",
-    "minimatch": "11.0.10"
+    "vitest": "^4.1.12",
+    "vite-node": "4.1.12",
+    "@vitest/runner": "4.1.12",
+    "@vitest/mocker": "4.1.12",
+    "@vitest/spy": "4.1.12",
+    "@vitest/expect": "4.1.12",
+    "@vitest/snapshot": "4.1.12",
+    "@vitest/utils": "4.1.12",
+    "postcss-selector-parser": "7.2.1"
   }
 }
