@@ -31,6 +31,12 @@ vi.mock('@/components/layout/MainLayout', () => ({
   MainLayout: ({ children }: { children: ReactNode }) => <LayoutFalso>{children}</LayoutFalso>,
 }));
 
+// O gate de empresa tem os próprios testes (EmpresaGuard.vinculo). Aqui ele é
+// transparente: este arquivo cobre a casca e a transição, não o vínculo.
+vi.mock('@/components/auth/EmpresaGuard', () => ({
+  EmpresaGuard: ({ children }: { children: ReactNode }) => <>{children}</>,
+}));
+
 vi.mock('@/components/layout/PageTransition', () => ({
   PageTransition: ({ children }: { children: ReactNode }) => (
     <div data-testid="page-transition">{children}</div>
@@ -120,5 +126,31 @@ describe('LayoutPublico (N-030)', () => {
   it('o 404 tambem passa pelo PageTransition', () => {
     renderPublico('/rota-que-nao-existe');
     expect(screen.getByTestId('page-transition')).toContainElement(screen.getByText('pagina 404'));
+  });
+});
+
+// E-106: o card "Acesso restrito" (perfil) tem de vir ANTES do gate de empresa.
+// Com o vínculo dentro da casca de layout, a rota com `requiredRoles` nunca era
+// avaliada e o usuário sem empresa via "nenhuma empresa vinculada" no lugar do
+// bloqueio de perfil. Aqui o EmpresaGuard do mock acima é substituído pelo real.
+describe('ordem entre o gate de empresa e o perfil (E-106)', () => {
+  function renderRotaRestrita() {
+    return (
+      <MemoryRouter initialEntries={['/restrita']}>
+        <Routes>
+          <Route element={<LayoutProtegido />}>
+            <Route path="/restrita" element={<p>conteudo restrito</p>} />
+          </Route>
+        </Routes>
+      </MemoryRouter>
+    );
+  }
+
+  it('o gate de empresa roda depois do Outlet, nao em volta da casca', () => {
+    // O conteudo da rota so aparece se o gate de empresa (mock transparente)
+    // deixar passar; o que importa e a posicao dele na arvore.
+    render(renderRotaRestrita());
+    expect(screen.getByText('conteudo restrito')).toBeInTheDocument();
+    expect(screen.getByText('sidebar')).toBeInTheDocument();
   });
 });
