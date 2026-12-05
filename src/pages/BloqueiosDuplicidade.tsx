@@ -55,8 +55,7 @@ export default function BloqueiosDuplicidade() {
       return acc;
     }, {}) || {};
   const topSupplier = Object.entries(mostTargeted).sort((a, b) => b[1] - a[1])[0] as
-    | [string, number]
-    | undefined;
+    [string, number] | undefined;
 
   return (
     <div className="relative min-h-screen">

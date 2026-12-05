@@ -144,38 +144,40 @@ export default function Integracoes() {
           // Quem tem tela de destino vira <Link> de verdade (teclado e nova
           // aba); quem não tem deixa de prometer.
           const card = (
-          <Card
-            key={int.name}
-            className={`group hover:border-primary/50 transition-all ${int.href ? 'cursor-pointer' : ''}`}
-          >
-            <CardContent className="p-4 space-y-3">
-              <div className="flex items-start justify-between">
-                <div
-                  className={`p-2 rounded-lg ${int.status === 'ativo' ? 'bg-success/10 text-success' : 'bg-warning/10 text-warning'}`}
-                >
-                  <int.icon className="h-5 w-5" />
+            <Card
+              key={int.name}
+              className={`group hover:border-primary/50 transition-all ${int.href ? 'cursor-pointer' : ''}`}
+            >
+              <CardContent className="p-4 space-y-3">
+                <div className="flex items-start justify-between">
+                  <div
+                    className={`p-2 rounded-lg ${int.status === 'ativo' ? 'bg-success/10 text-success' : 'bg-warning/10 text-warning'}`}
+                  >
+                    <int.icon className="h-5 w-5" />
+                  </div>
+                  <Badge
+                    variant={int.status === 'ativo' ? 'success' : 'warning'}
+                    className="text-[10px]"
+                  >
+                    {int.status.toUpperCase()}
+                  </Badge>
                 </div>
-                <Badge
-                  variant={int.status === 'ativo' ? 'success' : 'warning'}
-                  className="text-[10px]"
-                >
-                  {int.status.toUpperCase()}
-                </Badge>
-              </div>
-              <div>
-                <h4 className="font-bold group-hover:text-primary transition-colors">{int.name}</h4>
-                <p className="text-xs text-muted-foreground line-clamp-1">{int.desc}</p>
-              </div>
-              <div className="pt-2 border-t flex items-center justify-between">
-                <span className="text-[10px] font-bold text-muted-foreground uppercase">
-                  {int.category}
-                </span>
-                {int.href ? (
-                  <ExternalLink className="h-3 w-3 text-muted-foreground opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity" />
-                ) : null}
-              </div>
-            </CardContent>
-          </Card>
+                <div>
+                  <h4 className="font-bold group-hover:text-primary transition-colors">
+                    {int.name}
+                  </h4>
+                  <p className="text-xs text-muted-foreground line-clamp-1">{int.desc}</p>
+                </div>
+                <div className="pt-2 border-t flex items-center justify-between">
+                  <span className="text-[10px] font-bold text-muted-foreground uppercase">
+                    {int.category}
+                  </span>
+                  {int.href ? (
+                    <ExternalLink className="h-3 w-3 text-muted-foreground opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity" />
+                  ) : null}
+                </div>
+              </CardContent>
+            </Card>
           );
           return int.href ? (
             <Link key={int.name} to={int.href} className="contents">

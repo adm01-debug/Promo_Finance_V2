@@ -141,7 +141,7 @@ describe('ROUTE_META × título da página (N-082)', () => {
     // Remove tags até estabilizar (tags aninhadas/quebradas não sobram no texto).
     const semTags = (texto: string) => {
       let atual = texto;
-      for (let antes = ''; antes !== atual; ) {
+      for (let antes = ''; antes !== atual;) {
         antes = atual;
         atual = atual.replace(/<[^>]*>/g, '');
       }

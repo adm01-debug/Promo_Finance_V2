@@ -10,7 +10,9 @@ import { MemoryRouter } from 'react-router-dom';
 
 vi.mock('@/hooks/useUrlTab', () => ({ useUrlTab: () => ['open-finance', vi.fn()] }));
 vi.mock('@/components/integracoes/OpenFinancePanel', () => ({ OpenFinancePanel: () => null }));
-vi.mock('@/components/integracoes/WhatsAppConfigPanel', () => ({ WhatsAppConfigPanel: () => null }));
+vi.mock('@/components/integracoes/WhatsAppConfigPanel', () => ({
+  WhatsAppConfigPanel: () => null,
+}));
 vi.mock('@/components/api/DocumentacaoAPI', () => ({ DocumentacaoAPI: () => null }));
 vi.mock('@/components/admin/WebhookSimulator', () => ({ WebhookSimulator: () => null }));
 vi.mock('@/hooks/useAuth', () => ({
@@ -42,7 +44,9 @@ describe('Integracoes - cards levam às telas de destino (etapa 195)', () => {
       h.textContent?.includes('WhatsApp IA')
     );
     expect(titulo).toBeDefined();
-    const card = titulo!.closest('[data-slot="card"], .rounded-xl, .rounded-lg') as HTMLElement | null;
+    const card = titulo!.closest(
+      '[data-slot="card"], .rounded-xl, .rounded-lg'
+    ) as HTMLElement | null;
     const alvo = card ?? titulo!.parentElement!;
     expect(alvo.closest('a')).toBeNull();
     expect(alvo.className).not.toContain('cursor-pointer');

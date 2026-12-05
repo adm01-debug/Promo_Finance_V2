@@ -20,10 +20,7 @@ vi.mock('@/hooks/useFinancialData', () => ({
 }));
 
 vi.mock('@/hooks/useManagedFilters', () => ({
-  useManagedFilters: (opts: {
-    defaults: Record<string, unknown>;
-    localStorageKey?: string;
-  }) => ({
+  useManagedFilters: (opts: { defaults: Record<string, unknown>; localStorageKey?: string }) => ({
     values: opts.defaults,
     setValues: vi.fn(),
     setField: vi.fn(),

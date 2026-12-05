@@ -11,12 +11,16 @@ import { MemoryRouter } from 'react-router-dom';
 import { TooltipProvider } from '@/components/ui/tooltip';
 
 vi.mock('@/components/integracoes/OpenFinancePanel', () => ({ OpenFinancePanel: () => null }));
-vi.mock('@/components/integracoes/WhatsAppConfigPanel', () => ({ WhatsAppConfigPanel: () => null }));
+vi.mock('@/components/integracoes/WhatsAppConfigPanel', () => ({
+  WhatsAppConfigPanel: () => null,
+}));
 vi.mock('@/components/api/DocumentacaoAPI', () => ({ DocumentacaoAPI: () => null }));
 vi.mock('@/components/admin/WebhookSimulator', () => ({ WebhookSimulator: () => null }));
 vi.mock('@/components/pix-hub/PixDashboardRealtime', () => ({ PixDashboardRealtime: () => null }));
 vi.mock('@/components/pix-hub/PixTemplates', () => ({ PixTemplates: () => null }));
-vi.mock('@/components/pix-hub/AprovacaoRapidaMobile', () => ({ AprovacaoRapidaMobile: () => null }));
+vi.mock('@/components/pix-hub/AprovacaoRapidaMobile', () => ({
+  AprovacaoRapidaMobile: () => null,
+}));
 vi.mock('@/components/pix-hub/PixRecebimento', () => ({ PixRecebimento: () => null }));
 vi.mock('@/components/asaas/NovaCobrancaDialog', () => ({ NovaCobrancaDialog: () => null }));
 vi.mock('@/hooks/useFinancialData', () => ({ useEmpresas: () => ({ data: [] }) }));
@@ -54,7 +58,10 @@ describe('Botões de ação sem handler (etapa 198)', () => {
     expect(nova).toBeDisabled();
     expect(rotacionar).toBeDisabled();
     expect(nova).toHaveAttribute('title', expect.stringContaining('ainda não'));
-    expect(rotacionar).toHaveAttribute('title', expect.stringContaining('nenhuma chave é rotacionada'));
+    expect(rotacionar).toHaveAttribute(
+      'title',
+      expect.stringContaining('nenhuma chave é rotacionada')
+    );
   });
 
   it('Conciliação do PixHub leva para a tela de conciliação', () => {

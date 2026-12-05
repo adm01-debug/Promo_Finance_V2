@@ -59,5 +59,4 @@ describe('EmpresaGuard — vínculo ativo', () => {
 
     expect(screen.getByText('selecao de empresa')).toBeInTheDocument();
   });
-
 });
