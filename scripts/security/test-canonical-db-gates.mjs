@@ -790,6 +790,18 @@ export const ALLOWED_INLINE_TENANT_POLICIES = Object.freeze([
 
 // Vazio desde 20261204180000_remove_anon_insert_frontend_error_logs: a última
 // porta anônima de escrita (frontend_error_logs) foi revogada junto com a policy.
+/**
+ * Policies que ainda usam o ramo `empresa_id IS NULL` no predicado.
+ *
+ * O ramo transforma toda linha sem empresa em pool global: qualquer admin (ou
+ * admin/financeiro) de qualquer tenant enxerga o registro. A etapa 043 de
+ * docs/qa/04-PLANO.md zerou as duas ocorrências que existiam
+ * (`acessos_suspeitos`, `analises_credito`), então a lista nasce vazia. Policy
+ * nova que reintroduza o padrão reprova o PR — a saída não é acrescentar aqui,
+ * é corrigir a policy.
+ */
+export const ALLOWED_NULL_EMPRESA_POLICIES = Object.freeze([]);
+
 export const ALLOWED_ANON_WRITE_GRANTS = Object.freeze([]);
 
 const READ_ONLY_ENDPOINT = 'https://api.supabase.com/v1/projects';
@@ -1035,6 +1047,28 @@ export function evaluateFixedPolicies(rows, expected = EXPECTED_FIXED_POLICIES) 
 export function hasTrueDisjunction(value) {
   const texto = String(value ?? '').toLowerCase();
   return /\bor\s*\(*\s*true\b/.test(texto) || /\btrue\s*\)*\s*or\b/.test(texto);
+}
+
+export function evaluateNullEmpresaPolicies(rows, allowlist = ALLOWED_NULL_EMPRESA_POLICIES) {
+  const expectedKeys = new Set(allowlist.map(policyKey));
+  const actualKeys = new Set(rows.map(policyKey));
+  const unexpected = rows.filter((row) => !expectedKeys.has(policyKey(row)));
+  const missing = allowlist.filter((row) => !actualKeys.has(policyKey(row)));
+
+  if (unexpected.length > 0 || missing.length > 0) {
+    const parts = [];
+    if (unexpected.length > 0) {
+      parts.push(
+        `extras: ${unexpected.map((row) => `${row.tableName ?? row.tablename}.${row.policyName ?? row.policyname}`).join(", ")}`,
+      );
+    }
+    if (missing.length > 0) {
+      parts.push(`ausentes: ${missing.map((row) => `${row.tableName}.${row.policyName}`).join(", ")}`);
+    }
+    throw new Error(`Policies com escape empresa_id IS NULL fora do baseline: ${parts.join(" | ")}.`);
+  }
+
+  return { checked: allowlist.length };
 }
 
 export function evaluateLiteralTruePolicies(rows, allowlist = ALLOWED_LITERAL_TRUE_POLICIES) {
@@ -1321,6 +1355,35 @@ export async function runCanonicalDbGates({
     `,
   });
 
+  // `empresa_id IS NULL` casado sobre o texto com espaço normalizado dentro do
+  // próprio SQL: no banco a expressão sai como `(empresa_id IS NULL)`, mas o
+  // formato exato de pg_policies não é contrato. `user_id IS NULL` (registro de
+  // sistema) é legítimo e não casa.
+  const nullEmpresaPolicyRows = await queryReadOnlyCatalog({
+    fetchImpl,
+    accessToken,
+    projectRef,
+    queryName: "null-empresa-policies",
+    sql: `
+      SELECT
+        tablename,
+        policyname,
+        cmd,
+        pg_catalog.array_to_string(roles, ',') AS roles_csv,
+        COALESCE(qual, '') AS qual,
+        COALESCE(with_check, '') AS with_check
+      FROM pg_catalog.pg_policies
+      WHERE schemaname = 'public'
+        AND (
+          pg_catalog.regexp_replace(pg_catalog.lower(COALESCE(qual, '')), '\\s+', '', 'g')
+            LIKE '%empresa_idisnull%'
+          OR pg_catalog.regexp_replace(pg_catalog.lower(COALESCE(with_check, '')), '\\s+', '', 'g')
+            LIKE '%empresa_idisnull%'
+        )
+      ORDER BY tablename, policyname, cmd;
+    `,
+  });
+
   const constraintRows = await queryReadOnlyCatalog({
     fetchImpl,
     accessToken,
@@ -1384,6 +1447,14 @@ export async function runCanonicalDbGates({
       }))
     ),
     performanceAlertsConstraint: evaluatePerformanceAlertConstraint(constraintRows),
+    nullEmpresaPolicies: evaluateNullEmpresaPolicies(
+      nullEmpresaPolicyRows.map((row) => ({
+        tableName: row.tablename,
+        policyName: row.policyname,
+        cmd: row.cmd,
+        rolesCsv: row.roles_csv,
+      }))
+    ),
     inlineTenantPolicies: evaluateInlineTenantPolicies(
       inlineTenantPolicyRows.map((row) => ({
         tableName: row.tablename,
@@ -1486,6 +1557,7 @@ async function main() {
       `Funções sensíveis: ${summary.functions.checked}`,
       `Policies corrigidas: ${summary.fixedPolicies.checked}`,
       `Policies literal-true allowlisted: ${summary.literalTruePolicies.checked}`,
+      `Policies com empresa_id IS NULL allowlisted: ${summary.nullEmpresaPolicies.checked}`,
       `Policies com pertencimento inline allowlisted: ${summary.inlineTenantPolicies.checked}`,
       `Grants anon allowlisted: ${summary.anonWriteGrants.checked}`,
     ].join(' ')

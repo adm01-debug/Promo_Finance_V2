@@ -10,6 +10,7 @@ import {
   ALLOWED_ANON_WRITE_GRANTS,
   ALLOWED_INLINE_TENANT_POLICIES,
   ALLOWED_LITERAL_TRUE_POLICIES,
+  ALLOWED_NULL_EMPRESA_POLICIES,
   EXPECTED_FIXED_POLICIES,
   EXPECTED_FUNCTION_PRIVILEGES,
   REQUIRED_MIGRATIONS,
@@ -19,6 +20,7 @@ import {
   evaluateFunctionPrivileges,
   evaluateInlineTenantPolicies,
   evaluateLiteralTruePolicies,
+  evaluateNullEmpresaPolicies,
   evaluatePerformanceAlertConstraint,
   evaluateRequiredMigrations,
   hasTrueDisjunction,
@@ -293,6 +295,7 @@ test('runCanonicalDbGates valida snapshot offline consistente', async () => {
       cmd: entry.cmd,
       roles_csv: entry.rolesCsv,
     })),
+    nullEmpresaPolicies: [],
     constraintRows: [
       {
         definition: "CHECK (source IN ('query_telemetry', 'pg_stat_statements', 'cron'))",
@@ -324,6 +327,7 @@ test('runCanonicalDbGates valida snapshot offline consistente', async () => {
   assert.equal(summary.migrations.checked, 6);
   assert.equal(summary.functions.checked, EXPECTED_FUNCTION_PRIVILEGES.length);
   assert.equal(summary.literalTruePolicies.checked, ALLOWED_LITERAL_TRUE_POLICIES.length);
+  assert.equal(summary.nullEmpresaPolicies.checked, ALLOWED_NULL_EMPRESA_POLICIES.length);
 });
 
 test('runCanonicalDbGates falha fechado em erro HTTP sem vazar token', async () => {
@@ -401,6 +405,7 @@ function snapshotSao() {
       qual: 'empresa_id IN (SELECT empresa_id FROM user_empresas WHERE user_id = auth.uid() AND ativo)',
       with_check: '',
     })),
+    nullEmpresaPolicies: [],
   };
 }
 
@@ -775,6 +780,18 @@ test('runCanonicalDbGates reprova cada consulta adulterada do snapshot', async (
       },
       /performance_alerts_source_check/,
     ],
+    nullEmpresaPolicies: [
+      (s) => {
+        s.nullEmpresaPolicies.push({
+          tablename: 'clientes',
+          policyname: 'escape_nulo',
+          cmd: 'SELECT',
+          roles_csv: 'authenticated',
+          qual: '(empresa_id IS NULL) OR empresa_acessivel(empresa_id)',
+        });
+      },
+      /empresa_id IS NULL fora do baseline/,
+    ],
     anonWriteGrants: [
       (s) => {
         s.anonWriteGrants.push({
@@ -848,6 +865,9 @@ function buildFetchMock(payloads) {
     }
     if (query.includes('performance_alerts_source_check')) {
       return jsonResponse(payloads.constraintRows);
+    }
+    if (query.includes("empresa_idisnull")) {
+      return jsonResponse(payloads.nullEmpresaPolicies);
     }
     if (query.includes("pg_catalog.btrim(COALESCE(qual, ''))")) {
       return jsonResponse(payloads.literalTruePolicies);
