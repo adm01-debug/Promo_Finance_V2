@@ -12,14 +12,11 @@
  * "(11) 98765-4321", "11987654321", "5511987654321", "+55 11 98765-4321".
  */
 export function normalizarTelefoneE164(bruto: string): string | null {
-  const digitos = (bruto ?? "").replace(/\D/g, "");
+  const digitos = (bruto ?? '').replace(/\D/g, '');
   if (!digitos) return null;
 
   let nacional = digitos;
-  if (
-    nacional.startsWith("55") &&
-    (nacional.length === 12 || nacional.length === 13)
-  ) {
+  if (nacional.startsWith('55') && (nacional.length === 12 || nacional.length === 13)) {
     nacional = nacional.slice(2);
   }
 
@@ -27,7 +24,7 @@ export function normalizarTelefoneE164(bruto: string): string | null {
   if (nacional.length !== 11) return null;
   const ddd = nacional.slice(0, 2);
   if (!/^[1-9]\d$/.test(ddd)) return null;
-  if (nacional[2] !== "9") return null;
+  if (nacional[2] !== '9') return null;
 
   return `+55${nacional}`;
 }
@@ -43,15 +40,15 @@ export interface ContaParaMensagem {
 }
 
 function formatarMoeda(valor: number | null): string {
-  if (valor === null || Number.isNaN(valor)) return "";
-  return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  if (valor === null || Number.isNaN(valor)) return '';
+  return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 }
 
 function formatarData(iso: string | null): string {
-  if (!iso) return "";
+  if (!iso) return '';
   const d = new Date(`${iso.slice(0, 10)}T12:00:00`);
-  if (Number.isNaN(d.getTime())) return "";
-  return d.toLocaleDateString("pt-BR");
+  if (Number.isNaN(d.getTime())) return '';
+  return d.toLocaleDateString('pt-BR');
 }
 
 /**
@@ -60,17 +57,18 @@ function formatarData(iso: string | null): string {
  * (o dado menos essencial para quem recebe).
  */
 export function montarMensagem(conta: ContaParaMensagem): string {
-  const nome = (conta.cliente_nome ?? "").split(" ")[0] || "Cliente";
+  const nome = (conta.cliente_nome ?? '').split(' ')[0] || 'Cliente';
   const valor = formatarMoeda(conta.valor);
   const vencimento = formatarData(conta.data_vencimento);
 
   const partes = [`Ola ${nome}!`];
   if (valor) partes.push(`Titulo de ${valor}`);
   if (vencimento) partes.push(`vence em ${vencimento}`);
-  let base = `${partes.join(" ")}. Por favor, regularize o pagamento.`;
+  let base = `${partes.join(' ')}. Por favor, regularize o pagamento.`;
 
   if (base.length > LIMITE_SMS && conta.descricao) {
-    base = `Ola ${nome}! ${conta.descricao}`.slice(0, 60).trim() +
+    base =
+      `Ola ${nome}! ${conta.descricao}`.slice(0, 60).trim() +
       ` - ${valor}. Regularize o pagamento.`;
   }
 
