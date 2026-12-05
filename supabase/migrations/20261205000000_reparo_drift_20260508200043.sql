@@ -23,13 +23,11 @@ ON public.bloqueios_duplicidade FOR SELECT
 USING (empresa_id IN (SELECT id FROM public.empresas WHERE ativo = true));
 
 -- Adicionar coluna de idempotência
-DO $$ 
-BEGIN 
-    IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='contas_pagar' AND column_name='idempotency_key') THEN
-        ALTER TABLE public.contas_pagar ADD COLUMN idempotency_key TEXT;
-        CREATE UNIQUE INDEX idx_contas_pagar_idempotency ON public.contas_pagar (idempotency_key) WHERE idempotency_key IS NOT NULL;
-    END IF;
-END $$;
+ALTER TABLE public.contas_pagar ADD COLUMN IF NOT EXISTS idempotency_key TEXT;
+
+CREATE UNIQUE INDEX IF NOT EXISTS idx_contas_pagar_idempotency
+  ON public.contas_pagar (idempotency_key)
+  WHERE idempotency_key IS NOT NULL;
 
 -- Função principal de validação
 CREATE OR REPLACE FUNCTION public.validar_duplicidade_financeira()
@@ -111,16 +109,9 @@ FOR EACH ROW EXECUTE FUNCTION public.validar_duplicidade_financeira();
 
 ALTER TABLE public.bloqueios_duplicidade
   ADD COLUMN IF NOT EXISTS transacao_id uuid;
-DO $fk$
-BEGIN
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname='bloqueios_duplicidade_transacao_id_fkey'
-                   AND conrelid='public.bloqueios_duplicidade'::regclass)
-     AND EXISTS (SELECT 1 FROM pg_class cl JOIN pg_namespace ns ON ns.oid=cl.relnamespace
-                  WHERE ns.nspname='public' AND cl.relname='transacoes_bancarias'
-                    AND cl.relkind='r') THEN
-    ALTER TABLE public.bloqueios_duplicidade ADD CONSTRAINT bloqueios_duplicidade_transacao_id_fkey
-      FOREIGN KEY (transacao_id) REFERENCES public.transacoes_bancarias(id)
-      ON DELETE SET NULL;
-  END IF;
-END
-$fk$;
+ALTER TABLE public.bloqueios_duplicidade
+  DROP CONSTRAINT IF EXISTS bloqueios_duplicidade_transacao_id_fkey;
+ALTER TABLE public.bloqueios_duplicidade
+  ADD CONSTRAINT bloqueios_duplicidade_transacao_id_fkey
+  FOREIGN KEY (transacao_id) REFERENCES public.transacoes_bancarias(id)
+  ON DELETE SET NULL;

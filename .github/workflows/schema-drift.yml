@@ -118,6 +118,7 @@ jobs:
             local numero
             numero=$(gh issue list --label "$label" --state open --limit 100 --json number --jq ".[0].number // empty" 2>/dev/null || true)
             local corpo
+            # shellcheck disable=SC2016 # crases e %s do texto sao literais
             corpo=$(printf 'O workflow **%s** detectou drift (%s) e publicou a branch `%s`, mas o `gh pr create` falhou — nenhuma PR foi aberta.\n\n**Run:** %s\n\n**Ação:** abra a PR da branch manualmente (`gh pr create --head %s`) ou corrija a permissão do Actions (etapa 107 do plano). Esta issue é reusada enquanto estiver aberta; ela fecha sozinha quando o próximo run consegue abrir a PR.\n' "${GITHUB_WORKFLOW:-schema-drift}" "$motivo" "$BRANCH" "$RUN_URL" "$BRANCH")
             if [ -n "$numero" ]; then
               gh issue comment "$numero" --body "$corpo" >/dev/null && echo "Issue #$numero atualizada."

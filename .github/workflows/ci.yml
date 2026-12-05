@@ -270,6 +270,22 @@ jobs:
           node --test scripts/ci/check-colunas-select.unit.mjs
           node scripts/ci/check-colunas-select.mjs
 
+      - name: Chaves de query invalidadas sem leitor
+        # Etapa 169: quando uma mutation invalida uma chave que nenhum useQuery
+        # declara, o usuario salva e a tela continua com o dado anterior. O
+        # verificador cruza as duas pontas por AST (chave em variavel, em
+        # constante e por atalho `{ queryKey }`).
+        run: |
+          node --test scripts/ci/check-chave-invalidada.unit.mjs
+          node scripts/ci/check-chave-invalidada.mjs
+
+      - name: Gate offline de drift de índice (etapas 142 e 143)
+        # Espelho offline do Gate #36: compara as declarações das migrations com
+        # o snapshot versionado de pg_indexes, sem depender de PROD_DB_URL.
+        run: |
+          node --test scripts/security/test-index-drift.test.mjs
+          node scripts/security/test-index-drift.mjs
+
       - name: Zod coverage gate (edge functions)
         # Falha se novas funções chegarem sem validatePayload (Zod).
         run: bash scripts/security/zod-coverage.sh
@@ -688,6 +704,7 @@ jobs:
           VITE_SUPABASE_PROJECT_ID: ${{ secrets.VITE_SUPABASE_PROJECT_ID }}
         run: |
           bash scripts/ci/require-env.sh \
+            --label "CI — E2E crítico" \
             E2E_USER_EMAIL E2E_USER_PASSWORD E2E_NONADMIN_EMAIL E2E_NONADMIN_PASSWORD SUPABASE_URL SUPABASE_ANON_KEY VITE_SUPABASE_PROJECT_ID
 
       - name: E2E crítico obrigatório
