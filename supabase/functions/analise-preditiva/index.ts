@@ -265,24 +265,27 @@ IMPORTANTE:
 
         log.info('Calling Lovable AI Gateway for trend analysis...');
 
-        const { response: aiResp, text: aiText } = await fetchComTimeout('https://ai.gateway.lovable.dev/v1/chat/completions', {
-          method: 'POST',
-          headers: {
-            Authorization: `Bearer ${LOVABLE_API_KEY}`,
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            model: 'google/gemini-2.5-flash',
-            messages: [
-              {
-                role: 'system',
-                content:
-                  'Você é um analista financeiro expert em análise de tendências e previsões. Sempre responda em JSON válido. Seja preciso com números e identifique padrões históricos. Use os dados reais fornecidos para calcular métricas.',
-              },
-              { role: 'user', content: prompt },
-            ],
-          }),
-        });
+        const { response: aiResp, text: aiText } = await fetchComTimeout(
+          'https://ai.gateway.lovable.dev/v1/chat/completions',
+          {
+            method: 'POST',
+            headers: {
+              Authorization: `Bearer ${LOVABLE_API_KEY}`,
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              model: 'google/gemini-2.5-flash',
+              messages: [
+                {
+                  role: 'system',
+                  content:
+                    'Você é um analista financeiro expert em análise de tendências e previsões. Sempre responda em JSON válido. Seja preciso com números e identifique padrões históricos. Use os dados reais fornecidos para calcular métricas.',
+                },
+                { role: 'user', content: prompt },
+              ],
+            }),
+          }
+        );
 
         if (!aiResp.ok) {
           if (aiResp.status === 429) {

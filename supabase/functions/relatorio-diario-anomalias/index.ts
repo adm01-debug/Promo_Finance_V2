@@ -242,19 +242,21 @@ serve(
           envioStatus = 'simulado';
           log.info('RESEND_API_KEY ausente — relatório simulado');
         } else {
-          const { response: resp, text: respText } = await fetchComTimeout('https://api.resend.com/emails', {
-            method: 'POST',
-            headers: {
-              Authorization: `Bearer ${resendKey}`,
-              'Content-Type': 'application/json',
+          const { response: resp, text: respText } = await fetchComTimeout(
+            'https://api.resend.com/emails',
+            {
+              method: 'POST',
+              headers: {
+                Authorization: `Bearer ${resendKey}`,
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify({
+                from: Deno.env.get('RESEND_FROM') ?? 'Anomalias <onboarding@resend.dev>',
+                to: destinatarios,
+                subject,
+                html,
+              }),
             },
-            body: JSON.stringify({
-              from: Deno.env.get('RESEND_FROM') ?? 'Anomalias <onboarding@resend.dev>',
-              to: destinatarios,
-              subject,
-              html,
-            }),
-          },
             RESEND_TIMEOUT_MS
           );
           if (!resp.ok) {

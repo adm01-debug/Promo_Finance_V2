@@ -224,19 +224,21 @@ Deno.serve(
         const resendKey = Deno.env.get('RESEND_API_KEY');
         if (resendKey && destinatarios.length > 0) {
           try {
-            const { response: resp, text: respText } = await fetchComTimeout('https://api.resend.com/emails', {
-              method: 'POST',
-              headers: {
-                Authorization: `Bearer ${resendKey}`,
-                'Content-Type': 'application/json',
+            const { response: resp, text: respText } = await fetchComTimeout(
+              'https://api.resend.com/emails',
+              {
+                method: 'POST',
+                headers: {
+                  Authorization: `Bearer ${resendKey}`,
+                  'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                  from: Deno.env.get('RESEND_FROM') ?? 'Monitoramento <onboarding@resend.dev>',
+                  to: destinatarios,
+                  subject: `🚨 ${alertas.length} pico(s) de erro no frontend`,
+                  html: montarHtml(alertas, cfg),
+                }),
               },
-              body: JSON.stringify({
-                from: Deno.env.get('RESEND_FROM') ?? 'Monitoramento <onboarding@resend.dev>',
-                to: destinatarios,
-                subject: `🚨 ${alertas.length} pico(s) de erro no frontend`,
-                html: montarHtml(alertas, cfg),
-              }),
-            },
               RESEND_TIMEOUT_MS
             );
             canais.email = resp.ok ? 'enviado' : `falha_${resp.status}`;

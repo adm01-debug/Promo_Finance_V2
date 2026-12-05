@@ -24,7 +24,10 @@ export const schema = z
         message: 'Obrigatório em create_task e deve ser um inteiro.',
       });
     }
-    if (valor.action === 'create_alert' && !ESQUEMA_EMPRESA_ID.safeParse(valor.payload.empresa_id).success) {
+    if (
+      valor.action === 'create_alert' &&
+      !ESQUEMA_EMPRESA_ID.safeParse(valor.payload.empresa_id).success
+    ) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         path: ['payload', 'empresa_id'],

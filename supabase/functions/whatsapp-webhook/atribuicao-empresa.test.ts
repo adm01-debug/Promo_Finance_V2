@@ -70,8 +70,7 @@ function fakeClient(opcoes: {
             error: null,
           });
           return Object.assign(resultado, {
-            maybeSingle: () =>
-              Promise.resolve({ data: opcoes.historico[0] ?? null, error: null }),
+            maybeSingle: () => Promise.resolve({ data: opcoes.historico[0] ?? null, error: null }),
           });
         },
         maybeSingle: () =>
@@ -144,10 +143,7 @@ Deno.test(
     });
     const response = await respostaDoCliente(client);
     assertEquals(response.status, 200);
-    assertEquals(
-      client.inserts.filter((i) => i.tabela === 'asaas_audit_trail').length,
-      0
-    );
+    assertEquals(client.inserts.filter((i) => i.tabela === 'asaas_audit_trail').length, 0);
   })
 );
 

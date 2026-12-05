@@ -13,8 +13,14 @@ type AdminFake = {
       select: () => { single: () => Promise<{ data: unknown; error: { message: string } | null }> };
     };
     select: (columns: string) => {
-      eq: (column: string, value: string | null) => {
-        maybeSingle: () => Promise<{ data: { id: string } | null; error: { message: string } | null }>;
+      eq: (
+        column: string,
+        value: string | null
+      ) => {
+        maybeSingle: () => Promise<{
+          data: { id: string } | null;
+          error: { message: string } | null;
+        }>;
       };
     };
   };
@@ -53,7 +59,10 @@ async function executeAction(admin: AdminFake, body: CallbackBody): Promise<unkn
     }
     // Etapa 211: sem empresa_id válida o handler responde 422 antes de chegar aqui.
     const empresaId = texto(p.empresa_id);
-    const { data: empresa } = await admin.from('empresas').select('id').eq('id', empresaId)
+    const { data: empresa } = await admin
+      .from('empresas')
+      .select('id')
+      .eq('id', empresaId)
       .maybeSingle();
     if (!empresa) throw new ErroContratoFake('empresa_id inexistente');
     return await inserir(admin, 'alerts', {
@@ -81,7 +90,10 @@ type ProcessarArgs = {
   eventType: string;
   payload: unknown;
 };
-type CallbackBody = { action: 'create_task' | 'create_alert' | 'log'; payload: Record<string, unknown> };
+type CallbackBody = {
+  action: 'create_task' | 'create_alert' | 'log';
+  payload: Record<string, unknown>;
+};
 
 /**
  * Executa a mesma decisão de escrita do handler de produção (create_task →
@@ -395,7 +407,9 @@ Deno.test('n8n-callback: E-211 create_alert grava na empresa informada', async (
   assertEquals(calls.inserts[0].table, 'alerts');
   assertEquals(calls.inserts[0].row.empresa_id, '11111111-1111-4111-8111-111111111111');
   // O tenant vem do payload validado, não do trigger.
-  assertEquals(calls.consultas, [{ table: 'empresas', column: 'id', value: '11111111-1111-4111-8111-111111111111' }]);
+  assertEquals(calls.consultas, [
+    { table: 'empresas', column: 'id', value: '11111111-1111-4111-8111-111111111111' },
+  ]);
 });
 
 Deno.test('n8n-callback: E-211 create_alert sem empresa_id é 422', async () => {

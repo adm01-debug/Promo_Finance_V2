@@ -184,21 +184,24 @@ ${JSON.stringify(historicoFeedback, null, 2)}`
 
 Encontre os melhores matches e retorne o JSON conforme especificado.`;
 
-        const { response: aiResp, text: aiText } = await fetchComTimeout('https://ai.gateway.lovable.dev/v1/chat/completions', {
-          method: 'POST',
-          headers: {
-            Authorization: `Bearer ${LOVABLE_API_KEY}`,
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            model: 'google/gemini-2.5-flash',
-            messages: [
-              { role: 'system', content: SYSTEM_PROMPT },
-              { role: 'user', content: userPrompt },
-            ],
-            temperature: 0.2,
-          }),
-        });
+        const { response: aiResp, text: aiText } = await fetchComTimeout(
+          'https://ai.gateway.lovable.dev/v1/chat/completions',
+          {
+            method: 'POST',
+            headers: {
+              Authorization: `Bearer ${LOVABLE_API_KEY}`,
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              model: 'google/gemini-2.5-flash',
+              messages: [
+                { role: 'system', content: SYSTEM_PROMPT },
+                { role: 'user', content: userPrompt },
+              ],
+              temperature: 0.2,
+            }),
+          }
+        );
 
         if (!aiResp.ok) {
           if (aiResp.status === 429) {

@@ -2,24 +2,18 @@
 // Edge Function: convidar-contador
 // Gera token assinado para acesso read-only e envia e-mail via Resend
 // ============================================
-import { createClient } from "npm:@supabase/supabase-js@2.49.4";
-import { z } from "npm:zod@3.23.8";
-import {
-  create as createJwt,
-  getNumericDate,
-} from "https://deno.land/x/djwt@v3.0.2/mod.ts";
-import { createLogger } from "../_shared/observability.ts";
-import { createValidationErrorResponse } from "../_shared/contract-response.ts";
-import { corsHeaders, corsHeadersPara } from "../_shared/cors.ts";
-import { problem } from "../_shared/http-errors.ts";
+import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
+import { z } from 'npm:zod@3.23.8';
+import { create as createJwt, getNumericDate } from 'https://deno.land/x/djwt@v3.0.2/mod.ts';
+import { createLogger } from '../_shared/observability.ts';
+import { createValidationErrorResponse } from '../_shared/contract-response.ts';
+import { corsHeaders, corsHeadersPara } from '../_shared/cors.ts';
+import { problem } from '../_shared/http-errors.ts';
 
-import { getRequestId } from "../_shared/correlation.ts";
-import { withEdgeObservability } from "../_shared/edge-observability.ts";
-import {
-  type DepsServico,
-  depsServicoPadrao,
-} from "../_shared/handler-deps.ts";
-import { resolverChaveAssinatura } from "../_shared/contador/assinatura.ts";
+import { getRequestId } from '../_shared/correlation.ts';
+import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { type DepsServico, depsServicoPadrao } from '../_shared/handler-deps.ts';
+import { resolverChaveAssinatura } from '../_shared/contador/assinatura.ts';
 const BodySchema = z.object({
   empresa_id: z.string().uuid(),
   email: z.string().trim().email().max(255),
@@ -28,22 +22,19 @@ const BodySchema = z.object({
 });
 
 async function sha256Hex(input: string): Promise<string> {
-  const buf = await crypto.subtle.digest(
-    "SHA-256",
-    new TextEncoder().encode(input),
-  );
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(input));
   return Array.from(new Uint8Array(buf))
-    .map((b) => b.toString(16).padStart(2, "0"))
-    .join("");
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('');
 }
 
 async function importHmacKey(secret: string): Promise<CryptoKey> {
   return await crypto.subtle.importKey(
-    "raw",
+    'raw',
     new TextEncoder().encode(secret),
-    { name: "HMAC", hash: "SHA-256" },
+    { name: 'HMAC', hash: 'SHA-256' },
     false,
-    ["sign", "verify"],
+    ['sign', 'verify']
   );
 }
 
@@ -51,24 +42,24 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
   const _t0 = Date.now();
   const corsHeaders = corsHeadersPara(req);
   const res = (a: unknown, b = 200) => json(a, b, corsHeaders);
-  if (req.method === "OPTIONS") {
-    return new Response("ok", { headers: corsHeaders });
+  if (req.method === 'OPTIONS') {
+    return new Response('ok', { headers: corsHeaders });
   }
 
-  const log = createLogger("convidar-contador", getRequestId(req));
+  const log = createLogger('convidar-contador', getRequestId(req));
   const startedAt = Date.now();
-  log.info("fn_start");
+  log.info('fn_start');
 
   try {
-    const authHeader = req.headers.get("Authorization");
-    if (!authHeader?.startsWith("Bearer ")) {
-      log.warn("unauthorized_no_token");
-      return res({ error: "Unauthorized" }, 401);
+    const authHeader = req.headers.get('Authorization');
+    if (!authHeader?.startsWith('Bearer ')) {
+      log.warn('unauthorized_no_token');
+      return res({ error: 'Unauthorized' }, 401);
     }
 
-    const SUPABASE_URL = deps.env("SUPABASE_URL")!;
-    const ANON = deps.env("SUPABASE_ANON_KEY")!;
-    const SERVICE = deps.env("SUPABASE_SERVICE_ROLE_KEY")!;
+    const SUPABASE_URL = deps.env('SUPABASE_URL')!;
+    const ANON = deps.env('SUPABASE_ANON_KEY')!;
+    const SERVICE = deps.env('SUPABASE_SERVICE_ROLE_KEY')!;
     // SUPABASE_* não pode ser cadastrado como secret custom em edge fns —
     // CONTADOR_INVITE_SECRET é a chave dedicada (rotacionável) e é
     // obrigatória (env.manifest.json). SUPABASE_JWT_SECRET só é aceito como
@@ -77,29 +68,20 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
     // credencial administrativa — se nenhuma chave existir, falha explícita.
     const { segredo: JWT_SECRET, origem } = resolverChaveAssinatura(deps.env);
     if (!JWT_SECRET) {
-      log.error("contador_invite_secret_ausente");
+      log.error('contador_invite_secret_ausente');
       // 500 (e não o 503 de SECRET_MISSING) é o contrato histórico do app.
-      return problem(
-        req,
-        "INTERNAL",
-        "Configuração de convite ausente",
-        undefined,
-        undefined,
-        500,
-      );
+      return problem(req, 'INTERNAL', 'Configuração de convite ausente', undefined, undefined, 500);
     }
-    log.info("assinatura_origem", { context: { origem } });
+    log.info('assinatura_origem', { context: { origem } });
 
     const supaUser = createClient(SUPABASE_URL, ANON, {
       global: { headers: { Authorization: authHeader } },
     });
-    const token = authHeader.replace("Bearer ", "");
-    const { data: claims, error: claimsErr } = await supaUser.auth.getClaims(
-      token,
-    );
+    const token = authHeader.replace('Bearer ', '');
+    const { data: claims, error: claimsErr } = await supaUser.auth.getClaims(token);
     if (claimsErr || !claims?.claims?.sub) {
-      log.warn("unauthorized_invalid_jwt");
-      return res({ error: "Unauthorized" }, 401);
+      log.warn('unauthorized_invalid_jwt');
+      return res({ error: 'Unauthorized' }, 401);
     }
     const userId = claims.claims.sub as string;
 
@@ -110,17 +92,17 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
       return createValidationErrorResponse(
         [
           {
-            path: "$",
-            message: "JSON malformado",
-            code: "invalid_json",
+            path: '$',
+            message: 'JSON malformado',
+            code: 'invalid_json',
           },
         ],
-        corsHeaders,
+        corsHeaders
       );
     }
     const parsed = BodySchema.safeParse(rawBody);
     if (!parsed.success) {
-      log.warn("invalid_body", {
+      log.warn('invalid_body', {
         context: { errors: parsed.error.flatten().fieldErrors },
       });
       return createValidationErrorResponse(parsed.error, corsHeaders);
@@ -133,45 +115,48 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
     // outra empresa) podia convidar um "contador" com acesso read-only de
     // 30 dias para QUALQUER empresa, bastando informar o empresa_id (IDOR).
     const { data: vinculo } = await admin
-      .from("user_empresas")
-      .select("role")
-      .eq("user_id", userId)
-      .eq("empresa_id", empresa_id)
-      .eq("ativo", true)
+      .from('user_empresas')
+      .select('role')
+      .eq('user_id', userId)
+      .eq('empresa_id', empresa_id)
+      .eq('ativo', true)
       .maybeSingle();
-    if (!vinculo || !["admin", "financeiro"].includes(vinculo.role)) {
-      log.warn("forbidden_empresa_access", { context: { empresa_id } });
-      return res({
-        error: "Sem permissão para convidar contador nesta empresa",
-      }, 403);
+    if (!vinculo || !['admin', 'financeiro'].includes(vinculo.role)) {
+      log.warn('forbidden_empresa_access', { context: { empresa_id } });
+      return res(
+        {
+          error: 'Sem permissão para convidar contador nesta empresa',
+        },
+        403
+      );
     }
 
     // Gera token aleatório de 32 bytes (URL-safe)
     const rawBytes = new Uint8Array(32);
     crypto.getRandomValues(rawBytes);
     const rawToken = btoa(String.fromCharCode(...rawBytes))
-      .replace(/\+/g, "-")
-      .replace(/\//g, "_")
-      .replace(/=+$/, "");
+      .replace(/\+/g, '-')
+      .replace(/\//g, '_')
+      .replace(/=+$/, '');
 
     // JWT assinado contém payload, mas o que vai por e-mail é o rawToken
     const expiresAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);
     const key = await importHmacKey(JWT_SECRET);
     const signedJwt = await createJwt(
-      { alg: "HS256", typ: "JWT" },
+      { alg: 'HS256', typ: 'JWT' },
       {
         sub: rawToken,
         empresa_id,
-        role: "contador_readonly",
+        role: 'contador_readonly',
         exp: getNumericDate(60 * 60 * 24 * 30),
       },
-      key,
+      key
     );
 
     const tokenHash = await sha256Hex(rawToken);
 
     const { data: convite, error: insertErr } = await admin
-      .from("convites_contador")
+      .from('convites_contador')
       .insert({
         empresa_id,
         email,
@@ -180,18 +165,18 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
         expires_at: expiresAt.toISOString(),
         created_by: userId,
       })
-      .select("id")
+      .select('id')
       .single();
 
     if (insertErr) {
-      log.error("insert_failed", { error_message: insertErr.message });
-      return res({ error: "Falha ao registrar convite" }, 500);
+      log.error('insert_failed', { error_message: insertErr.message });
+      return res({ error: 'Falha ao registrar convite' }, 500);
     }
 
     // Envia e-mail via Resend (gateway connector)
-    const RESEND_API_KEY = deps.env("RESEND_API_KEY");
-    const LOVABLE_API_KEY = deps.env("LOVABLE_API_KEY");
-    const link = `${origin ?? "https://app.lovable.app"}/contador/${signedJwt}`;
+    const RESEND_API_KEY = deps.env('RESEND_API_KEY');
+    const LOVABLE_API_KEY = deps.env('LOVABLE_API_KEY');
+    const link = `${origin ?? 'https://app.lovable.app'}/contador/${signedJwt}`;
 
     let emailSent = false;
     if (RESEND_API_KEY && LOVABLE_API_KEY) {
@@ -199,7 +184,7 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
         const html = `
         <div style="font-family:Arial,sans-serif;max-width:560px;margin:0 auto;padding:24px;color:#0f172a">
           <h2 style="margin:0 0 12px">Acesso de contador concedido</h2>
-          <p>Olá${nome ? `, ${nome}` : ""}.</p>
+          <p>Olá${nome ? `, ${nome}` : ''}.</p>
           <p>Você recebeu acesso de leitura ao painel tributário desta empresa. O link abaixo é válido por 30 dias.</p>
           <p style="margin:24px 0">
             <a href="${link}" style="background:#2563eb;color:#fff;padding:12px 18px;border-radius:8px;text-decoration:none;font-weight:600">Acessar painel</a>
@@ -207,46 +192,40 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
           <p style="color:#64748b;font-size:12px">Se você não esperava este e-mail, ignore-o.</p>
         </div>`;
 
-        const resp = await fetch(
-          "https://connector-gateway.lovable.dev/resend/emails",
-          {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              Authorization: `Bearer ${LOVABLE_API_KEY}`,
-              "X-Connection-Api-Key": RESEND_API_KEY,
-            },
-            body: JSON.stringify({
-              from: deps.env("RESEND_FROM") ??
-                "PromoFinance <onboarding@resend.dev>",
-              to: [email],
-              subject: "Seu acesso ao painel tributário",
-              html,
-            }),
+        const resp = await fetch('https://connector-gateway.lovable.dev/resend/emails', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${LOVABLE_API_KEY}`,
+            'X-Connection-Api-Key': RESEND_API_KEY,
           },
-        );
+          body: JSON.stringify({
+            from: deps.env('RESEND_FROM') ?? 'PromoFinance <onboarding@resend.dev>',
+            to: [email],
+            subject: 'Seu acesso ao painel tributário',
+            html,
+          }),
+        });
         emailSent = resp.ok;
         if (!resp.ok) {
           const txt = await resp.text();
-          log.warn("email_send_failed", {
+          log.warn('email_send_failed', {
             status_code: resp.status,
             error_message: txt.slice(0, 200),
           });
         } else {
-          log.info("email_sent", { context: { email } });
+          log.info('email_sent', { context: { email } });
         }
       } catch (mailErr) {
-        log.warn("email_exception", {
-          error_message: mailErr instanceof Error
-            ? mailErr.message
-            : String(mailErr),
+        log.warn('email_exception', {
+          error_message: mailErr instanceof Error ? mailErr.message : String(mailErr),
         });
       }
     } else {
-      log.warn("email_skipped_missing_keys");
+      log.warn('email_skipped_missing_keys');
     }
 
-    log.info("fn_success", {
+    log.info('fn_success', {
       duration_ms: Date.now() - startedAt,
       context: { convite_id: convite.id, email_sent: emailSent },
     });
@@ -259,16 +238,16 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
         email_sent: emailSent,
         expires_at: expiresAt.toISOString(),
       },
-      200,
+      200
     );
   } catch (err) {
-    log.error("fn_failure", {
+    log.error('fn_failure', {
       error_message: err instanceof Error ? err.message : String(err),
       duration_ms: Date.now() - startedAt,
     });
-    return res({ error: "Erro interno" }, 500);
+    return res({ error: 'Erro interno' }, 500);
   } finally {
-    log.info("request", { duration_ms: Date.now() - _t0 });
+    log.info('request', { duration_ms: Date.now() - _t0 });
     await log.flush();
   }
 }
@@ -281,16 +260,12 @@ export function createHandler(deps: DepsServico = depsServicoPadrao) {
 export const handler = createHandler();
 
 if (import.meta.main) {
-  Deno.serve(withEdgeObservability("convidar-contador", handler));
+  Deno.serve(withEdgeObservability('convidar-contador', handler));
 }
 
-function json(
-  body: unknown,
-  status = 200,
-  headers: Record<string, string> = corsHeaders,
-) {
+function json(body: unknown, status = 200, headers: Record<string, string> = corsHeaders) {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { ...headers, "Content-Type": "application/json" },
+    headers: { ...headers, 'Content-Type': 'application/json' },
   });
 }

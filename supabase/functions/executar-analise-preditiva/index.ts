@@ -188,23 +188,26 @@ IMPORTANTE: Use valores numéricos reais. Responda APENAS com JSON válido.`;
 
   log.info('[executar-analise-preditiva] Chamando IA...');
 
-  const { response: aiResp, text: aiText } = await fetchComTimeout('https://ai.gateway.lovable.dev/v1/chat/completions', {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${LOVABLE_API_KEY}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      model: 'google/gemini-2.5-flash',
-      messages: [
-        {
-          role: 'system',
-          content: 'Você é um analista financeiro expert. Responda em JSON válido.',
-        },
-        { role: 'user', content: prompt },
-      ],
-    }),
-  });
+  const { response: aiResp, text: aiText } = await fetchComTimeout(
+    'https://ai.gateway.lovable.dev/v1/chat/completions',
+    {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${LOVABLE_API_KEY}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        model: 'google/gemini-2.5-flash',
+        messages: [
+          {
+            role: 'system',
+            content: 'Você é um analista financeiro expert. Responda em JSON válido.',
+          },
+          { role: 'user', content: prompt },
+        ],
+      }),
+    }
+  );
 
   if (!aiResp.ok) {
     const errorText = aiText;

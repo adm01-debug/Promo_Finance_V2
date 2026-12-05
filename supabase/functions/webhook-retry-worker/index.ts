@@ -121,7 +121,12 @@ async function processar(req: Request, deps: DepsRetryWorker): Promise<Response>
     if (error) {
       // etapa 200: detalhe do Postgres só no log; a resposta é pública.
       logger.error('falha no dequeue', { error: (error as Error).message });
-      return createErrorResponse('Falha ao enfileirar retentativas de webhook.', 500, undefined, req);
+      return createErrorResponse(
+        'Falha ao enfileirar retentativas de webhook.',
+        500,
+        undefined,
+        req
+      );
     }
 
     const rows = (data ?? []) as Array<{

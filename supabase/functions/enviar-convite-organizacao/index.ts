@@ -185,19 +185,21 @@ Deno.serve(
         <p style="font-size:13px;color:#555">Este convite expira em ${expiraEm}. Se você não reconhece este convite, ignore este e-mail.</p>
       </div>`;
 
-        const { response: resp, text: respText } = await fetchComTimeout('https://api.resend.com/emails', {
-          method: 'POST',
-          headers: {
-            Authorization: `Bearer ${resendKey}`,
-            'Content-Type': 'application/json',
+        const { response: resp, text: respText } = await fetchComTimeout(
+          'https://api.resend.com/emails',
+          {
+            method: 'POST',
+            headers: {
+              Authorization: `Bearer ${resendKey}`,
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              from: Deno.env.get('RESEND_FROM') ?? 'Convites <onboarding@resend.dev>',
+              to: [convite.email_convidado],
+              subject: `Convite para ${org?.nome ?? 'organização'}`,
+              html,
+            }),
           },
-          body: JSON.stringify({
-            from: Deno.env.get('RESEND_FROM') ?? 'Convites <onboarding@resend.dev>',
-            to: [convite.email_convidado],
-            subject: `Convite para ${org?.nome ?? 'organização'}`,
-            html,
-          }),
-        },
           RESEND_TIMEOUT_MS
         );
 

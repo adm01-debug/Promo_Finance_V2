@@ -134,19 +134,21 @@ const handler = async (req: Request): Promise<Response> => {
       </html>
     `;
 
-    const { response: res, text: resText } = await fetchComTimeout('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${RESEND_API_KEY}`,
+    const { response: res, text: resText } = await fetchComTimeout(
+      'https://api.resend.com/emails',
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${RESEND_API_KEY}`,
+        },
+        body: JSON.stringify({
+          from: Deno.env.get('RESEND_FROM') ?? 'Segurança <onboarding@resend.dev>',
+          to: [email],
+          subject: '⚠️ Novo dispositivo detectado em sua conta',
+          html: emailHtml,
+        }),
       },
-      body: JSON.stringify({
-        from: Deno.env.get('RESEND_FROM') ?? 'Segurança <onboarding@resend.dev>',
-        to: [email],
-        subject: '⚠️ Novo dispositivo detectado em sua conta',
-        html: emailHtml,
-      }),
-    },
       RESEND_TIMEOUT_MS
     );
 

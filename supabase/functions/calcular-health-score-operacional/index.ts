@@ -168,27 +168,30 @@ async function gerarInsightsIA(score: Record<string, number>): Promise<string> {
   const apiKey = Deno.env.get('LOVABLE_API_KEY');
   if (!apiKey) return '_IA indisponível._';
   try {
-    const { response: resp, text: respText } = await fetchComTimeout('https://ai.gateway.lovable.dev/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        model: 'google/gemini-2.5-flash',
-        messages: [
-          {
-            role: 'system',
-            content:
-              'Você é consultor financeiro/tributário sênior. Gere 3 insights priorizados em markdown (use ✅/⚠️/🚨), curtos e acionáveis em português.',
-          },
-          {
-            role: 'user',
-            content: `Health score 360°:\n${JSON.stringify(score, null, 2)}\n\nGere 3 insights priorizados.`,
-          },
-        ],
-      }),
-    });
+    const { response: resp, text: respText } = await fetchComTimeout(
+      'https://ai.gateway.lovable.dev/v1/chat/completions',
+      {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          model: 'google/gemini-2.5-flash',
+          messages: [
+            {
+              role: 'system',
+              content:
+                'Você é consultor financeiro/tributário sênior. Gere 3 insights priorizados em markdown (use ✅/⚠️/🚨), curtos e acionáveis em português.',
+            },
+            {
+              role: 'user',
+              content: `Health score 360°:\n${JSON.stringify(score, null, 2)}\n\nGere 3 insights priorizados.`,
+            },
+          ],
+        }),
+      }
+    );
     if (!resp.ok) return '_Falha ao gerar insights._';
     const data = JSON.parse(respText);
     return data?.choices?.[0]?.message?.content ?? '_Sem insights._';

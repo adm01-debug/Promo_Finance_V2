@@ -108,32 +108,35 @@ serve(
           ? `data:${arquivo_tipo ?? 'image/jpeg'};base64,${arquivo_base64}`
           : arquivo_url;
 
-        const { response: aiResp, text: aiRespText } = await fetchComTimeout('https://ai.gateway.lovable.dev/v1/chat/completions', {
-          method: 'POST',
-          headers: {
-            Authorization: `Bearer ${LOVABLE_API_KEY}`,
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            model: 'google/gemini-2.5-flash',
-            messages: [
-              {
-                role: 'system',
-                content:
-                  'Você é um especialista em OCR de notas fiscais brasileiras. Extraia os dados solicitados via tool calling. Use apenas dígitos para CNPJs. Datas em ISO YYYY-MM-DD.',
-              },
-              {
-                role: 'user',
-                content: [
-                  { type: 'text', text: 'Extraia os dados desta nota fiscal.' },
-                  { type: 'image_url', image_url: { url: imageUrl } },
-                ],
-              },
-            ],
-            tools: [TOOL_DEF],
-            tool_choice: { type: 'function', function: { name: 'extract_nf_data' } },
-          }),
-        });
+        const { response: aiResp, text: aiRespText } = await fetchComTimeout(
+          'https://ai.gateway.lovable.dev/v1/chat/completions',
+          {
+            method: 'POST',
+            headers: {
+              Authorization: `Bearer ${LOVABLE_API_KEY}`,
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              model: 'google/gemini-2.5-flash',
+              messages: [
+                {
+                  role: 'system',
+                  content:
+                    'Você é um especialista em OCR de notas fiscais brasileiras. Extraia os dados solicitados via tool calling. Use apenas dígitos para CNPJs. Datas em ISO YYYY-MM-DD.',
+                },
+                {
+                  role: 'user',
+                  content: [
+                    { type: 'text', text: 'Extraia os dados desta nota fiscal.' },
+                    { type: 'image_url', image_url: { url: imageUrl } },
+                  ],
+                },
+              ],
+              tools: [TOOL_DEF],
+              tool_choice: { type: 'function', function: { name: 'extract_nf_data' } },
+            }),
+          }
+        );
 
         if (!aiResp.ok) {
           const errTxt = aiRespText;

@@ -389,20 +389,22 @@ Deno.serve(
         });
 
         if (!simulado) {
-          const { response: resposta, text: respostaText } = await fetchComTimeout('https://api.resend.com/emails', {
-            method: 'POST',
-            headers: {
-              Authorization: `Bearer ${resendKey}`,
-              'Content-Type': 'application/json',
+          const { response: resposta, text: respostaText } = await fetchComTimeout(
+            'https://api.resend.com/emails',
+            {
+              method: 'POST',
+              headers: {
+                Authorization: `Bearer ${resendKey}`,
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify({
+                from: Deno.env.get('RESEND_FROM') ?? 'Hub Tributário <onboarding@resend.dev>',
+                to: [envio.email],
+                subject: digest.assunto,
+                html: digest.html,
+                text: digest.texto,
+              }),
             },
-            body: JSON.stringify({
-              from: Deno.env.get('RESEND_FROM') ?? 'Hub Tributário <onboarding@resend.dev>',
-              to: [envio.email],
-              subject: digest.assunto,
-              html: digest.html,
-              text: digest.texto,
-            }),
-          },
             RESEND_TIMEOUT_MS
           );
           if (!resposta.ok) {

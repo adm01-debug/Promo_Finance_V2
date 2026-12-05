@@ -237,18 +237,20 @@ export const handler = async (req: Request): Promise<Response> => {
     const template = templates[tipo] || templates.vencimento;
 
     // Enviar email via Resend
-    const { response, text: responseText } = await fetchComTimeout('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${resendApiKey}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        from: Deno.env.get('RESEND_FROM') ?? 'Sistema Financeiro <alertas@resend.dev>',
-        to: [destinatario],
-        subject: template.subject,
-        html: template.html,
-      }),
+    const { response, text: responseText } = await fetchComTimeout(
+      'https://api.resend.com/emails',
+      {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${resendApiKey}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          from: Deno.env.get('RESEND_FROM') ?? 'Sistema Financeiro <alertas@resend.dev>',
+          to: [destinatario],
+          subject: template.subject,
+          html: template.html,
+        }),
       },
       RESEND_TIMEOUT_MS
     );

@@ -73,7 +73,6 @@ function exigirContrato(condicao: boolean, mensagem: string): void {
   throw Object.assign(new ErroContrato(mensagem), { naoRetentavel: true });
 }
 
-
 /** Assinatura do processador idempotente, nomeada pelo mesmo motivo acima. */
 export type ProcessadorCallback = HandlerDeps['processar'];
 
@@ -292,7 +291,10 @@ async function executeAction(admin: AdminCallback, body: CallbackBody): Promise<
       // aparece para o tenant errado.
       const empresaId = asString(payload.empresa_id);
       const consultaEmpresa = admin.from('empresas').select('id') as {
-        eq: (column: string, value: string | null) => {
+        eq: (
+          column: string,
+          value: string | null
+        ) => {
           maybeSingle: () => Promise<{ data: { id: string } | null; error: Error | null }>;
         };
       };

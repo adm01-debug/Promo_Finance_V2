@@ -241,19 +241,22 @@ Deno.serve(
         // Loop tool calls (até 3 iterações)
         let workingMessages = fullMessages;
         for (let iter = 0; iter < 3; iter++) {
-          const { response: resp, text: respText } = await fetchComTimeout('https://ai.gateway.lovable.dev/v1/chat/completions', {
-            method: 'POST',
-            headers: {
-              Authorization: `Bearer ${LOVABLE_API_KEY}`,
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({
-              model: 'google/gemini-2.5-flash',
-              messages: workingMessages,
-              tools: TOOLS,
-              stream: false,
-            }),
-          });
+          const { response: resp, text: respText } = await fetchComTimeout(
+            'https://ai.gateway.lovable.dev/v1/chat/completions',
+            {
+              method: 'POST',
+              headers: {
+                Authorization: `Bearer ${LOVABLE_API_KEY}`,
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify({
+                model: 'google/gemini-2.5-flash',
+                messages: workingMessages,
+                tools: TOOLS,
+                stream: false,
+              }),
+            }
+          );
 
           if (resp.status === 429)
             return problem(

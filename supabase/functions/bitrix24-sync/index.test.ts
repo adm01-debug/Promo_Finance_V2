@@ -139,7 +139,10 @@ Deno.test('185: chamada ao Bitrix tem timeout, circuit breaker e checa response.
   const api = FONTE.slice(FONTE.indexOf('async function callBitrixAPI('));
   // Content-type e checado antes de qualquer parse do corpo.
   assertEquals(api.includes("headers.get('content-type')"), true);
-  assertEquals(api.indexOf("headers.get('content-type')") < api.indexOf('await response.json()'), true);
+  assertEquals(
+    api.indexOf("headers.get('content-type')") < api.indexOf('await response.json()'),
+    true
+  );
 });
 
 Deno.test('185: 502 com corpo HTML vira erro estruturado, nao excecao de JSON', async () => {

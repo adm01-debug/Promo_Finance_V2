@@ -298,20 +298,23 @@ Deno.serve(
         Regime Recomendado: ${resultado.recomendado.nome}
         Economia Estimada: R$ ${resultado.economiaAnualVsAtual || 0}`;
 
-          const { response: aiResponse, text: aiResponseText } = await fetchComTimeout('https://ai.gateway.lovable.dev/v1/chat/completions', {
-            method: 'POST',
-            headers: {
-              Authorization: `Bearer ${LOVABLE_API_KEY}`,
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({
-              model: 'google/gemini-2.0-flash-exp',
-              messages: [
-                { role: 'system', content: 'Você é um consultor tributário sênior.' },
-                { role: 'user', content: prompt },
-              ],
-            }),
-          });
+          const { response: aiResponse, text: aiResponseText } = await fetchComTimeout(
+            'https://ai.gateway.lovable.dev/v1/chat/completions',
+            {
+              method: 'POST',
+              headers: {
+                Authorization: `Bearer ${LOVABLE_API_KEY}`,
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify({
+                model: 'google/gemini-2.0-flash-exp',
+                messages: [
+                  { role: 'system', content: 'Você é um consultor tributário sênior.' },
+                  { role: 'user', content: prompt },
+                ],
+              }),
+            }
+          );
 
           if (aiResponse.ok) {
             const aiData = JSON.parse(aiResponseText);

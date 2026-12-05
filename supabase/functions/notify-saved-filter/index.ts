@@ -139,19 +139,21 @@ const handler = async (req: Request): Promise<Response> => {
             filterName: payload.filterName,
             url: payload.url,
           });
-          const { response: resp, text: respText } = await fetchComTimeout('https://api.resend.com/emails', {
-            method: 'POST',
-            headers: {
-              Authorization: `Bearer ${resendApiKey}`,
-              'Content-Type': 'application/json',
+          const { response: resp, text: respText } = await fetchComTimeout(
+            'https://api.resend.com/emails',
+            {
+              method: 'POST',
+              headers: {
+                Authorization: `Bearer ${resendApiKey}`,
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify({
+                from: Deno.env.get('RESEND_FROM') ?? 'Alertas <onboarding@resend.dev>',
+                to: [userEmail],
+                subject: `[${payload.filterName}] ${payload.title}`,
+                html,
+              }),
             },
-            body: JSON.stringify({
-              from: Deno.env.get('RESEND_FROM') ?? 'Alertas <onboarding@resend.dev>',
-              to: [userEmail],
-              subject: `[${payload.filterName}] ${payload.title}`,
-              html,
-            }),
-          },
             RESEND_TIMEOUT_MS
           );
           if (!resp.ok) {

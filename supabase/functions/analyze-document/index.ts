@@ -155,17 +155,20 @@ ${textContent}
       ];
     }
 
-    const { response: aiResp, text: aiText } = await fetchComTimeout('https://ai.gateway.lovable.dev/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${LOVABLE_API_KEY}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        model: isImage ? 'google/gemini-2.5-flash' : 'google/gemini-2.5-flash',
-        messages,
-      }),
-    });
+    const { response: aiResp, text: aiText } = await fetchComTimeout(
+      'https://ai.gateway.lovable.dev/v1/chat/completions',
+      {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${LOVABLE_API_KEY}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          model: isImage ? 'google/gemini-2.5-flash' : 'google/gemini-2.5-flash',
+          messages,
+        }),
+      }
+    );
 
     if (!aiResp.ok) {
       const errorText = aiText;

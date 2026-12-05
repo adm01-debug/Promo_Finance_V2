@@ -300,24 +300,28 @@ Deno.serve(
             .maybeSingle();
           const dest = empresa?.email;
           if (dest) {
-            await fetchComTimeout('https://api.resend.com/emails', {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                Authorization: `Bearer ${resendKey}`,
-              },
-              body: JSON.stringify({
-                from:
-                  Deno.env.get('RESEND_FROM') ?? 'Fechamento Tributário <onboarding@resend.dev>',
-                to: [dest],
-                subject: `Fechamento ${periodo} concluído — ${empresa?.razao_social ?? ''}`,
-                html: `<h2>Fechamento tributário concluído</h2>
+            await fetchComTimeout(
+              'https://api.resend.com/emails',
+              {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  Authorization: `Bearer ${resendKey}`,
+                },
+                body: JSON.stringify({
+                  from:
+                    Deno.env.get('RESEND_FROM') ?? 'Fechamento Tributário <onboarding@resend.dev>',
+                  to: [dest],
+                  subject: `Fechamento ${periodo} concluído — ${empresa?.razao_social ?? ''}`,
+                  html: `<h2>Fechamento tributário concluído</h2>
                 <p>Período: <strong>${periodo}</strong></p>
                 <p>Score conformidade: <strong>${score.toFixed(0)}/100</strong></p>
                 <p>Total apurado: <strong>R$ ${totalApurado.toFixed(2)}</strong></p>
                 <p>Status: <strong>${allOk ? 'Concluído com sucesso' : 'Concluído com ressalvas'}</strong></p>`,
-              }),
-            }, RESEND_TIMEOUT_MS);
+                }),
+              },
+              RESEND_TIMEOUT_MS
+            );
           }
         }
       } catch (e) {

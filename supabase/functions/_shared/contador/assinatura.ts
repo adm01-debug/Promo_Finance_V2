@@ -7,7 +7,7 @@
  * `SUPABASE_SERVICE_ROLE_KEY` nunca assina: é credencial de acesso ao banco e
  * um token forjado com ela daria acesso administrativo total.
  */
-export type OrigemChave = "dedicada" | "jwt_legado" | "ausente";
+export type OrigemChave = 'dedicada' | 'jwt_legado' | 'ausente';
 
 export interface ChaveAssinatura {
   segredo: string | null;
@@ -17,17 +17,17 @@ export interface ChaveAssinatura {
 }
 
 export function resolverChaveAssinatura(
-  env: (nome: string) => string | undefined,
+  env: (nome: string) => string | undefined
 ): ChaveAssinatura {
-  const dedicada = env("CONTADOR_INVITE_SECRET") || undefined;
+  const dedicada = env('CONTADOR_INVITE_SECRET') || undefined;
   if (dedicada) {
-    return { segredo: dedicada, origem: "dedicada", candidatas: [dedicada] };
+    return { segredo: dedicada, origem: 'dedicada', candidatas: [dedicada] };
   }
 
-  const legado = env("SUPABASE_JWT_SECRET") || undefined;
+  const legado = env('SUPABASE_JWT_SECRET') || undefined;
   if (legado) {
-    return { segredo: legado, origem: "jwt_legado", candidatas: [legado] };
+    return { segredo: legado, origem: 'jwt_legado', candidatas: [legado] };
   }
 
-  return { segredo: null, origem: "ausente", candidatas: [] };
+  return { segredo: null, origem: 'ausente', candidatas: [] };
 }

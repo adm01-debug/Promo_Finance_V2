@@ -76,24 +76,27 @@ Responda EXCLUSIVAMENTE com um JSON válido no seguinte formato (sem markdown, s
 
 Forneça entre 3 e 5 insights ordenados por impacto. Seja específico com números e percentuais.`;
 
-    const { response: aiResp, text: aiText } = await fetchComTimeout('https://ai.gateway.lovable.dev/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${LOVABLE_API_KEY}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        model: 'google/gemini-3-flash-preview',
-        messages: [
-          {
-            role: 'system',
-            content:
-              'Você é um analista financeiro sênior. Responda sempre com JSON válido, sem markdown.',
-          },
-          { role: 'user', content: prompt },
-        ],
-      }),
-    });
+    const { response: aiResp, text: aiText } = await fetchComTimeout(
+      'https://ai.gateway.lovable.dev/v1/chat/completions',
+      {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${LOVABLE_API_KEY}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          model: 'google/gemini-3-flash-preview',
+          messages: [
+            {
+              role: 'system',
+              content:
+                'Você é um analista financeiro sênior. Responda sempre com JSON válido, sem markdown.',
+            },
+            { role: 'user', content: prompt },
+          ],
+        }),
+      }
+    );
 
     if (!aiResp.ok) {
       if (aiResp.status === 429) {

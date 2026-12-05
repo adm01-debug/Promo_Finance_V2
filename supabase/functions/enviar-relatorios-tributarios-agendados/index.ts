@@ -92,16 +92,18 @@ async function enviarEmail(
 ): Promise<boolean> {
   const apiKey = Deno.env.get('RESEND_API_KEY');
   if (!apiKey) return false;
-  const { response: res, text: resText } = await fetchComTimeout('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
-    body: JSON.stringify({
-      from: Deno.env.get('RESEND_FROM') ?? 'Tributário <onboarding@resend.dev>',
-      to: destinatarios,
-      subject: assunto,
-      html: `${corpoHtml}<p><a href="${anexoUrl}">Baixar relatório PDF</a> (link válido por 7 dias)</p>`,
-    }),
-  },
+  const { response: res, text: resText } = await fetchComTimeout(
+    'https://api.resend.com/emails',
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
+      body: JSON.stringify({
+        from: Deno.env.get('RESEND_FROM') ?? 'Tributário <onboarding@resend.dev>',
+        to: destinatarios,
+        subject: assunto,
+        html: `${corpoHtml}<p><a href="${anexoUrl}">Baixar relatório PDF</a> (link válido por 7 dias)</p>`,
+      }),
+    },
     RESEND_TIMEOUT_MS
   );
   return res.ok;

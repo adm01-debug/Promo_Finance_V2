@@ -3,37 +3,31 @@
 // Valida JWT do contador e retorna dashboard mínimo (read-only)
 // PÚBLICA — não exige Authorization header
 // ============================================
-import { verify as verifyJwt } from "https://deno.land/x/djwt@v3.0.2/mod.ts";
-import { createLogger } from "../_shared/observability.ts";
-import { validateContract } from "../_shared/contract-validator.ts";
-import { corsHeaders, corsHeadersPara } from "../_shared/cors.ts";
+import { verify as verifyJwt } from 'https://deno.land/x/djwt@v3.0.2/mod.ts';
+import { createLogger } from '../_shared/observability.ts';
+import { validateContract } from '../_shared/contract-validator.ts';
+import { corsHeaders, corsHeadersPara } from '../_shared/cors.ts';
 
-import { getRequestId } from "../_shared/correlation.ts";
-import { withEdgeObservability } from "../_shared/edge-observability.ts";
-import {
-  type DepsServico,
-  depsServicoPadrao,
-} from "../_shared/handler-deps.ts";
-import { resolverChaveAssinatura } from "../_shared/contador/assinatura.ts";
-import { _TokenSchema } from "./schema.ts";
+import { getRequestId } from '../_shared/correlation.ts';
+import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { type DepsServico, depsServicoPadrao } from '../_shared/handler-deps.ts';
+import { resolverChaveAssinatura } from '../_shared/contador/assinatura.ts';
+import { _TokenSchema } from './schema.ts';
 
 async function sha256Hex(input: string): Promise<string> {
-  const buf = await crypto.subtle.digest(
-    "SHA-256",
-    new TextEncoder().encode(input),
-  );
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(input));
   return Array.from(new Uint8Array(buf))
-    .map((b) => b.toString(16).padStart(2, "0"))
-    .join("");
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('');
 }
 
 async function importHmacKey(secret: string): Promise<CryptoKey> {
   return await crypto.subtle.importKey(
-    "raw",
+    'raw',
     new TextEncoder().encode(secret),
-    { name: "HMAC", hash: "SHA-256" },
+    { name: 'HMAC', hash: 'SHA-256' },
     false,
-    ["sign", "verify"],
+    ['sign', 'verify']
   );
 }
 
@@ -42,11 +36,11 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
   const corsHeaders = corsHeadersPara(req);
   const res = (a: unknown, b = 200) => json(a, b, corsHeaders);
 
-  if (req.method === "OPTIONS") {
-    return new Response("ok", { headers: corsHeaders });
+  if (req.method === 'OPTIONS') {
+    return new Response('ok', { headers: corsHeaders });
   }
 
-  const log = createLogger("validar-token-contador", getRequestId(req));
+  const log = createLogger('validar-token-contador', getRequestId(req));
   const startedAt = Date.now();
 
   try {
@@ -54,8 +48,8 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
     const _v = await validateContract(_TokenSchema, _raw, req);
     if (!_v.success) return _v.response;
     const { token } = _v.data;
-    if (!token || typeof token !== "string") {
-      return res({ error: "Token ausente" }, 400);
+    if (!token || typeof token !== 'string') {
+      return res({ error: 'Token ausente' }, 400);
     }
 
     // Com a chave dedicada provisionada, SÓ ela valida — manter as
@@ -74,51 +68,51 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
       }
     }
     if (!payload) {
-      log.warn("jwt_invalid");
-      return res({ error: "Token inválido ou expirado" }, 401);
+      log.warn('jwt_invalid');
+      return res({ error: 'Token inválido ou expirado' }, 401);
     }
 
-    if (payload.role !== "contador_readonly") {
-      return res({ error: "Token sem permissão" }, 403);
+    if (payload.role !== 'contador_readonly') {
+      return res({ error: 'Token sem permissão' }, 403);
     }
 
-    const rawToken = String(payload.sub ?? "");
-    const empresaId = String(payload.empresa_id ?? "");
-    if (!rawToken || !empresaId) return res({ error: "Token malformado" }, 400);
+    const rawToken = String(payload.sub ?? '');
+    const empresaId = String(payload.empresa_id ?? '');
+    if (!rawToken || !empresaId) return res({ error: 'Token malformado' }, 400);
 
     const tokenHash = await sha256Hex(rawToken);
     const admin = deps.supabase();
 
     const { data: convite } = await admin
-      .from("convites_contador")
-      .select("id, empresa_id, email, expires_at, accepted_at, revoked_at")
-      .eq("token_hash", tokenHash)
+      .from('convites_contador')
+      .select('id, empresa_id, email, expires_at, accepted_at, revoked_at')
+      .eq('token_hash', tokenHash)
       .maybeSingle();
 
-    if (!convite) return res({ error: "Convite não encontrado" }, 404);
-    if (convite.revoked_at) return res({ error: "Convite revogado" }, 403);
+    if (!convite) return res({ error: 'Convite não encontrado' }, 404);
+    if (convite.revoked_at) return res({ error: 'Convite revogado' }, 403);
     if (new Date(convite.expires_at) < new Date()) {
-      return res({ error: "Convite expirado" }, 403);
+      return res({ error: 'Convite expirado' }, 403);
     }
 
     // Marca aceite na primeira visita
     if (!convite.accepted_at) {
       await admin
-        .from("convites_contador")
+        .from('convites_contador')
         .update({ accepted_at: new Date().toISOString() })
-        .eq("id", convite.id);
+        .eq('id', convite.id);
     }
 
     // Busca dados read-only da empresa
     const { data: empresa } = await admin
-      .from("empresas")
-      .select("id, razao_social, nome_fantasia, cnpj, regime_tributario")
-      .eq("id", empresaId)
+      .from('empresas')
+      .select('id, razao_social, nome_fantasia, cnpj, regime_tributario')
+      .eq('id', empresaId)
       .maybeSingle();
 
-    if (!empresa) return res({ error: "Empresa não encontrada" }, 404);
+    if (!empresa) return res({ error: 'Empresa não encontrada' }, 404);
 
-    log.info("fn_success", {
+    log.info('fn_success', {
       duration_ms: Date.now() - startedAt,
       context: { empresa_id: empresaId },
     });
@@ -129,16 +123,16 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
         empresa,
         convite: { email: convite.email, expires_at: convite.expires_at },
       },
-      200,
+      200
     );
   } catch (err) {
-    log.error("fn_failure", {
+    log.error('fn_failure', {
       error_message: err instanceof Error ? err.message : String(err),
       duration_ms: Date.now() - startedAt,
     });
-    return res({ error: "Erro interno" }, 500);
+    return res({ error: 'Erro interno' }, 500);
   } finally {
-    log.info("request", { duration_ms: Date.now() - _t0 });
+    log.info('request', { duration_ms: Date.now() - _t0 });
     await log.flush();
   }
 }
@@ -151,16 +145,12 @@ export function createHandler(deps: DepsServico = depsServicoPadrao) {
 export const handler = createHandler();
 
 if (import.meta.main) {
-  Deno.serve(withEdgeObservability("validar-token-contador", handler));
+  Deno.serve(withEdgeObservability('validar-token-contador', handler));
 }
 
-function json(
-  body: unknown,
-  status = 200,
-  headers: Record<string, string> = corsHeaders,
-) {
+function json(body: unknown, status = 200, headers: Record<string, string> = corsHeaders) {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { ...headers, "Content-Type": "application/json" },
+    headers: { ...headers, 'Content-Type': 'application/json' },
   });
 }
