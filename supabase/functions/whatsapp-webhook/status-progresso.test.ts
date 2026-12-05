@@ -141,13 +141,14 @@ Deno.test(
 );
 
 Deno.test(
-  'legado em execucoes_cobranca continua recebendo o status',
+  'etapa 202: execucoes_cobranca nao e mais consultada por provider_message_id',
   comEnv(async () => {
+    // A coluna nao existe nessa tabela: o select antigo errava sempre e
+    // derrubava o evento em RetryableError antes de chegar na atribuicao.
     const client = fakeClient({ execucoes_cobranca: [{ id: 'e1' }] });
     const response = await enviar(client, 'delivered');
     assertEquals(response.status, 200);
-    assertEquals(client.updates[0].tabela, 'execucoes_cobranca');
-    assertEquals(client.updates[0].valores.status, 'entregue');
+    assertEquals(client.updates.length, 0);
   })
 );
 

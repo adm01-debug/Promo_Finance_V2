@@ -52,19 +52,65 @@ export async function tabelaStatusAlvo(
   if (error) throw new RetryableError(`select historico_cobranca: ${error.message}`);
   if (historico && historico.length > 0) return 'historico_cobranca';
 
-  const { data: execucao, error: execucaoError } = await supabase
-    .from('execucoes_cobranca')
-    .select('id')
-    .eq('provider_message_id', messageId)
-    .limit(1);
-  if (execucaoError)
-    throw new RetryableError(`select execucoes_cobranca: ${execucaoError.message}`);
-  return execucao && execucao.length > 0 ? 'execucoes_cobranca' : null;
+  // etapa 202: `execucoes_cobranca` não tem `provider_message_id` (a coluna só
+  // existe em historico_cobranca, gravada por confirmar_envio_cobranca); o
+  // select antigo errava sempre e caía em RetryableError antes de tudo.
+  return null;
 }
 
 /** Estados anteriores ao alvo — os únicos que a transição pode substituir. */
 export function estadosAnteriores(alvo: EstadoWhatsapp): EstadoWhatsapp[] {
   return PROGRESSO_WHATSAPP.slice(0, PROGRESSO_WHATSAPP.indexOf(alvo));
+}
+
+/** Empresa (tenant) dona do envio que gerou esta resposta do cliente. */
+export interface VinculoEnvio {
+  empresa_id: string;
+  conta_receber_id: string | null;
+}
+
+/**
+ * Etapa 202: resolve o tenant pelo `provider_message_id` do envio
+ * (historico_cobranca, gravado por confirmar_envio_cobranca). Quando não há
+ * elo, tenta o telefone apenas para contar empresas distintas: só devolve
+ * vínculo se exatamente UMA empresa casar. Caso contrário devolve `null` — é
+ * preferível perder uma linha de auditoria a gravá-la no tenant errado.
+ */
+export async function empresaDoEnvio(
+  supabase: SupabaseClient,
+  { messageId, telefone }: { messageId?: string | null; telefone?: string | null }
+): Promise<VinculoEnvio | null> {
+  if (messageId) {
+    const { data, error } = await supabase
+      .from('historico_cobranca')
+      .select('empresa_id, conta_receber_id')
+      .eq('provider_message_id', messageId)
+      .limit(1)
+      .maybeSingle();
+    if (error) throw new RetryableError(`select historico_cobranca: ${error.message}`);
+    const linha = data as VinculoEnvio | null;
+    if (linha?.empresa_id) return linha;
+  }
+
+  if (!telefone) return null;
+  const { data: porTelefone, error: telefoneError } = await supabase
+    .from('execucoes_cobranca')
+    .select('empresa_id, conta_receber_id')
+    .eq('destinatario', telefone)
+    .limit(5);
+  if (telefoneError)
+    throw new RetryableError(`select execucoes_cobranca: ${telefoneError.message}`);
+  const empresas = new Set(
+    ((porTelefone ?? []) as VinculoEnvio[]).map((r) => r.empresa_id).filter(Boolean)
+  );
+  if (empresas.size !== 1) {
+    log.warn('whatsapp_reply_sem_vinculo_unico', {
+      context: { message_id: messageId ?? null, empresas_distintas: empresas.size },
+    });
+    return null;
+  }
+  const unico = ((porTelefone ?? []) as VinculoEnvio[])[0];
+  return { empresa_id: unico.empresa_id, conta_receber_id: unico.conta_receber_id ?? null };
 }
 
 async function sha256(value: string): Promise<string> {
@@ -161,27 +207,34 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
               if (updateError) throw new RetryableError(`update ${tabela}: ${updateError.message}`);
             }
           }
+        }
 
-          // 2. Se for resposta (reply), registrar na auditoria/notificações
-          if (event === 'message') {
-            const { data: exec } = await supabase
-              .from('execucoes_cobranca')
-              .select('empresa_id, conta_receber_id')
-              .eq('destinatario', from)
-
-              .order('created_at', { ascending: false })
-              .limit(1)
-              .maybeSingle();
-
-            if (exec) {
-              // conta_receber_id não é id de asaas_payments, então não cabe em
-              // asaas_payment_id (FK -> asaas_payments.id): vai em details.
-              const { error: auditError } = await supabase.from('asaas_audit_trail').insert({
-                action: 'WHATSAPP_REPLY',
-                details: { message: body.text, from, conta_receber_id: exec.conta_receber_id },
-              });
-              if (auditError)
-                throw new RetryableError(`insert asaas_audit_trail: ${auditError.message}`);
+        // 2. Resposta (reply) do cliente. O evento `message` do provedor traz
+        // texto e remetente mas NÃO status — por isso o bloco é irmão do status,
+        // não filho (antes ele nunca rodava para uma resposta de verdade).
+        if (event === 'message') {
+          // etapa 202: a empresa vem do elo real (historico_cobranca.provider_message_id),
+          // nunca do telefone. Sem elo, o telefone serve só para CONTAR empresas:
+          // gravar na empresa errada vaza a conversa de um cliente para outro tenant.
+          const vinculo = await empresaDoEnvio(supabase, {
+            messageId: messageId ?? null,
+            telefone: from,
+          });
+          if (vinculo) {
+            // conta_receber_id não é id de asaas_payments, então não cabe em
+            // asaas_payment_id (FK -> asaas_payments.id): vai em details.
+            // asaas_audit_trail não tem coluna empresa_id, logo o tenant vai no JSON.
+            const { error: auditError } = await supabase.from('asaas_audit_trail').insert({
+              action: 'WHATSAPP_REPLY',
+              details: {
+                message: body.text,
+                from,
+                empresa_id: vinculo.empresa_id,
+                conta_receber_id: vinculo.conta_receber_id,
+              },
+            });
+            if (auditError) {
+              throw new RetryableError(`insert asaas_audit_trail: ${auditError.message}`);
             }
           }
         }
