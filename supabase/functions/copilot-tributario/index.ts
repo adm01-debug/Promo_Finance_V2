@@ -10,6 +10,7 @@ import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
 import { exigirVinculoEmpresa } from '../_shared/auth-guard.ts';
 import { withTimeout } from '../_shared/resilience.ts';
+import { checkRateLimit, rateLimitResponse } from '../_shared/rate-limit.ts';
 
 // `withTimeout` só cobre conexão/headers: o clearTimeout dispara quando o
 // fetch resolve, antes de o stream começar a fluir (não corta a resposta).
@@ -89,6 +90,19 @@ Deno.serve(
         await log.flush();
         return problem(req, 'FORBIDDEN', 'Sem permissão');
       }
+
+      // E-220: a chamada ao Lovable AI Gateway tem custo por requisição. O teto
+      // fica depois da auth/RBAC e antes do parse, igual em copilot-global.
+      const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'unknown';
+      const rl = await checkRateLimit(admin, {
+        endpoint: 'copilot-tributario',
+        ip,
+        limit: 60,
+        windowSeconds: 60,
+        userAgent: req.headers.get('user-agent'),
+        failureMode: 'closed',
+      });
+      if (!rl.allowed) return rateLimitResponse(rl, corsHeaders);
 
       const rawBody = await req.json().catch(() => ({}));
       const validation = await validateContract(CopilotTributarioBodySchema, rawBody, req);
