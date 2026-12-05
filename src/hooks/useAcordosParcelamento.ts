@@ -177,7 +177,7 @@ export function useAcordosParcelamento() {
 
         // Acordo quitado: as contas originais saem de "em_acordo" e passam a
         // refletir o pagamento — senão ficam em_acordo pra sempre e telas/
-        // relatórios que filtram por status = 'recebido' nunca veem o valor.
+        // relatórios que filtram por status = 'pago' nunca veem o valor.
         const contasParaQuitar = acordoParaQuitar.contas_receber_ids ?? [];
         if (contasParaQuitar.length > 0) {
           const hoje = todayISOLocal();
@@ -311,7 +311,7 @@ export function useAcordosParcelamento() {
                 supabase
                   .from('contas_receber')
                   .update({
-                    status: 'recebido',
+                    status: 'pago',
                     data_recebimento: hoje,
                     // Soma em centavos: 0,1 + 0,2 em float grava 0,30000000000000004.
                     valor_recebido: centsToValue(

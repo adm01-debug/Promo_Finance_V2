@@ -123,10 +123,28 @@ export const INALCANCAVEIS = Object.freeze([
  * Ausências reais, medidas 2026-12-05. A lista é datada e só encolhe: quando a
  * etapa cria o índice, a entrada sai e o teste começa a exigir que exista.
  *
- * Vazia desde a etapa 144, que criou idx_transacoes_bancarias_status
- * (supabase/migrations/20261205160000_idx_transacoes_bancarias_status.sql).
+ * A etapa 144 criou idx_transacoes_bancarias_status e esvaziou a lista; os
+ * três índices de FK abaixo voltaram porque a 20261206120000 declara as FKs
+ * dos vínculos financeiros e ainda não foi aplicada em produção (o dono
+ * aplica as migrations da PR #750). Saem quando ela entrar.
  */
-export const AUSENCIAS_CONHECIDAS = Object.freeze([]);
+export const AUSENCIAS_CONHECIDAS = Object.freeze([
+  {
+    tabela: "contas_pagar",
+    declarado: "idx_contas_pagar_transacao_conciliada_id_fk",
+    etapa: "127-135",
+  },
+  {
+    tabela: "movimentacoes",
+    declarado: "idx_movimentacoes_transferencia_id_fk",
+    etapa: "127-135",
+  },
+  {
+    tabela: "transacoes_bancarias",
+    declarado: "idx_transacoes_bancarias_categoria_id_fk",
+    etapa: "127-135",
+  },
+]);
 
 export const CONHECIDOS = Object.freeze([
   ...APELIDOS.map((a) => a.declarado),
