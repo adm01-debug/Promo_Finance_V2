@@ -39,13 +39,13 @@ ALTER POLICY "Empresa-based access" ON public."acordos_parcelamento"
 
 -- alert_configurations (4 policy(ies))
 ALTER POLICY "alert_configurations_tenant_delete" ON public."alert_configurations"
-  USING ((public.empresa_acessivel(empresa_id) AND (has_role(( SELECT auth.uid()), 'admin'::app_role) OR has_role(( SELECT auth.uid()), 'manager'::app_role))));
+  USING ((public.empresa_acessivel(empresa_id) AND (has_role(( SELECT auth.uid()), 'admin'::app_role) OR has_role(( SELECT auth.uid()), 'financeiro'::app_role))));
 ALTER POLICY "alert_configurations_tenant_insert" ON public."alert_configurations"
-  WITH CHECK ((public.empresa_acessivel(empresa_id) AND (has_role(( SELECT auth.uid()), 'admin'::app_role) OR has_role(( SELECT auth.uid()), 'manager'::app_role) OR has_role(( SELECT auth.uid()), 'operator'::app_role))));
+  WITH CHECK ((public.empresa_acessivel(empresa_id) AND (has_role(( SELECT auth.uid()), 'admin'::app_role) OR has_role(( SELECT auth.uid()), 'financeiro'::app_role) OR has_role(( SELECT auth.uid()), 'operacional'::app_role))));
 ALTER POLICY "alert_configurations_tenant_select" ON public."alert_configurations"
   USING (public.empresa_acessivel(empresa_id));
 ALTER POLICY "alert_configurations_tenant_update" ON public."alert_configurations"
-  USING ((public.empresa_acessivel(empresa_id) AND (has_role(( SELECT auth.uid()), 'admin'::app_role) OR has_role(( SELECT auth.uid()), 'manager'::app_role) OR has_role(( SELECT auth.uid()), 'operator'::app_role))))
+  USING ((public.empresa_acessivel(empresa_id) AND (has_role(( SELECT auth.uid()), 'admin'::app_role) OR has_role(( SELECT auth.uid()), 'financeiro'::app_role) OR has_role(( SELECT auth.uid()), 'operacional'::app_role))))
   WITH CHECK (public.empresa_acessivel(empresa_id));
 
 -- alertas_preditivos (1 policy(ies))
@@ -58,13 +58,13 @@ ALTER POLICY "Empresa-based access" ON public."alertas_tributarios"
 
 -- alerts (4 policy(ies))
 ALTER POLICY "alerts_tenant_delete" ON public."alerts"
-  USING ((public.empresa_acessivel(empresa_id) AND (has_role(( SELECT auth.uid()), 'admin'::app_role) OR has_role(( SELECT auth.uid()), 'manager'::app_role))));
+  USING ((public.empresa_acessivel(empresa_id) AND (has_role(( SELECT auth.uid()), 'admin'::app_role) OR has_role(( SELECT auth.uid()), 'financeiro'::app_role))));
 ALTER POLICY "alerts_tenant_insert" ON public."alerts"
-  WITH CHECK ((public.empresa_acessivel(empresa_id) AND (has_role(( SELECT auth.uid()), 'admin'::app_role) OR has_role(( SELECT auth.uid()), 'manager'::app_role) OR has_role(( SELECT auth.uid()), 'operator'::app_role))));
+  WITH CHECK ((public.empresa_acessivel(empresa_id) AND (has_role(( SELECT auth.uid()), 'admin'::app_role) OR has_role(( SELECT auth.uid()), 'financeiro'::app_role) OR has_role(( SELECT auth.uid()), 'operacional'::app_role))));
 ALTER POLICY "alerts_tenant_select" ON public."alerts"
   USING (public.empresa_acessivel(empresa_id));
 ALTER POLICY "alerts_tenant_update" ON public."alerts"
-  USING ((public.empresa_acessivel(empresa_id) AND (has_role(( SELECT auth.uid()), 'admin'::app_role) OR has_role(( SELECT auth.uid()), 'manager'::app_role) OR has_role(( SELECT auth.uid()), 'operator'::app_role))))
+  USING ((public.empresa_acessivel(empresa_id) AND (has_role(( SELECT auth.uid()), 'admin'::app_role) OR has_role(( SELECT auth.uid()), 'financeiro'::app_role) OR has_role(( SELECT auth.uid()), 'operacional'::app_role))))
   WITH CHECK (public.empresa_acessivel(empresa_id));
 
 -- anomalias_detectadas (1 policy(ies))
@@ -224,7 +224,7 @@ ALTER POLICY "Operacional+ can manage notas_fiscais" ON public."notas_fiscais"
 ALTER POLICY "notas_fiscais_empresa_select" ON public."notas_fiscais"
   USING (public.empresa_acessivel(empresa_id));
 ALTER POLICY "notas_fiscais_tenant_delete" ON public."notas_fiscais"
-  USING ((public.empresa_acessivel(empresa_id) AND (has_role(( SELECT auth.uid()), 'admin'::app_role) OR has_role(( SELECT auth.uid()), 'manager'::app_role))));
+  USING ((public.empresa_acessivel(empresa_id) AND (has_role(( SELECT auth.uid()), 'admin'::app_role) OR has_role(( SELECT auth.uid()), 'financeiro'::app_role))));
 
 -- notas_fiscais_itens (1 policy(ies))
 ALTER POLICY "notas_fiscais_itens_mutate" ON public."notas_fiscais_itens"
@@ -303,13 +303,13 @@ ALTER POLICY "Empresa-based access" ON public."resumos_executivos_semanais"
 
 -- risk_rules (4 policy(ies))
 ALTER POLICY "risk_rules_tenant_delete" ON public."risk_rules"
-  USING ((public.empresa_acessivel(empresa_id) AND (has_role(( SELECT auth.uid()), 'admin'::app_role) OR has_role(( SELECT auth.uid()), 'manager'::app_role))));
+  USING ((public.empresa_acessivel(empresa_id) AND (has_role(( SELECT auth.uid()), 'admin'::app_role) OR has_role(( SELECT auth.uid()), 'financeiro'::app_role))));
 ALTER POLICY "risk_rules_tenant_insert" ON public."risk_rules"
-  WITH CHECK ((public.empresa_acessivel(empresa_id) AND (has_role(( SELECT auth.uid()), 'admin'::app_role) OR has_role(( SELECT auth.uid()), 'manager'::app_role) OR has_role(( SELECT auth.uid()), 'operator'::app_role))));
+  WITH CHECK ((public.empresa_acessivel(empresa_id) AND (has_role(( SELECT auth.uid()), 'admin'::app_role) OR has_role(( SELECT auth.uid()), 'financeiro'::app_role) OR has_role(( SELECT auth.uid()), 'operacional'::app_role))));
 ALTER POLICY "risk_rules_tenant_select" ON public."risk_rules"
   USING (public.empresa_acessivel(empresa_id));
 ALTER POLICY "risk_rules_tenant_update" ON public."risk_rules"
-  USING ((public.empresa_acessivel(empresa_id) AND (has_role(( SELECT auth.uid()), 'admin'::app_role) OR has_role(( SELECT auth.uid()), 'manager'::app_role) OR has_role(( SELECT auth.uid()), 'operator'::app_role))))
+  USING ((public.empresa_acessivel(empresa_id) AND (has_role(( SELECT auth.uid()), 'admin'::app_role) OR has_role(( SELECT auth.uid()), 'financeiro'::app_role) OR has_role(( SELECT auth.uid()), 'operacional'::app_role))))
   WITH CHECK (public.empresa_acessivel(empresa_id));
 
 -- split_payment_transacoes (3 policy(ies))
