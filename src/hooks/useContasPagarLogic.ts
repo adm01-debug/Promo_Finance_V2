@@ -399,13 +399,18 @@ export function useContasPagarLogic() {
     bulkActionsHook.executeBulkAction(
       async (id) => {
         const conta = selecionadas.get(id);
-        await updateMutation.mutateAsync({
-          id,
-          expected_updated_at: conta?.updated_at ?? null,
-          status: 'pago',
-          data_pagamento: todayISOLocal(),
-          valor_pago: conta?.valor || 0,
+        // O pagamento entra pelo caixa e o banco deriva valor_pago e status
+        // (etapa 121/122). O lock otimista continua: a versão vista na seleção
+        // vai como p_expected_updated_at, e o banco recusa com conflito_versao
+        // se alguém mexeu no título nesse meio-tempo.
+        const { error } = await supabase.rpc('registrar_pagamento_titulo', {
+          p_conta_pagar_id: id,
+          p_valor: conta?.valor || 0,
+          p_data: todayISOLocal(),
+          p_observacoes: 'Baixa em massa',
+          p_expected_updated_at: conta?.updated_at ?? undefined,
         });
+        if (error) throw error;
       },
       {
         showProgress: true,

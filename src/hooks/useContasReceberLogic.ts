@@ -321,14 +321,15 @@ export function useContasReceberLogic() {
     void bulkActionsHook.executeBulkAction(
       async (id) => {
         const conta = sortedContas.find((c) => c.id === id);
-        const { error } = await supabase
-          .from('contas_receber')
-          .update({
-            status: 'pago',
-            data_recebimento: todayISOLocal(),
-            valor_recebido: conta?.valor || 0,
-          })
-          .eq('id', id);
+        // Mesmo caminho de escrita da baixa individual (etapa 121): o valor
+        // nominal entra como recebimento no caixa e o banco deriva valor e
+        // status. Gravar valor_recebido à mão seria apagado pelo gatilho.
+        const { error } = await supabase.rpc('registrar_recebimento_titulo', {
+          p_conta_receber_id: id,
+          p_valor: conta?.valor || 0,
+          p_data: todayISOLocal(),
+          p_observacoes: 'Baixa em massa',
+        });
         if (error) throw error;
       },
       { showProgress: true }
