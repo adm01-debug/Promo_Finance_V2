@@ -40,7 +40,6 @@ ausencias(declarado, tabela, etapa) AS (VALUES
 inalcancaveis(declarado, motivo) AS (VALUES
   ('idx_contas_pagar_frete',        'coluna contas_pagar.is_frete nao existe'),
   ('idx_contas_pagar_idempotency',  'coluna contas_pagar.idempotency_key nao existe (etapa 139)'),
-  ('idx_contas_pagar_name_prevent_duplicates', 'coluna contas_pagar.fornecedor_nome nao existe'),
   ('idx_contas_receber_categoria',  'coluna contas_receber.categoria nao existe'),
   ('idx_conciliacao_data',          'tabela public.conciliacao_bancaria nao existe')
 ),

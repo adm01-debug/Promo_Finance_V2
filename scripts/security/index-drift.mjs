@@ -106,10 +106,6 @@ export const INALCANCAVEIS = Object.freeze([
     motivo: "coluna contas_pagar.idempotency_key não existe (chega na etapa 139)",
   },
   {
-    declarado: "idx_contas_pagar_name_prevent_duplicates",
-    motivo: "coluna contas_pagar.fornecedor_nome não existe (20260508195923:12-20)",
-  },
-  {
     declarado: "idx_contas_receber_categoria",
     motivo: "coluna contas_receber.categoria não existe",
   },
