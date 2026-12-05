@@ -12,8 +12,18 @@ type AdminFake = {
     insert: (r: Record<string, unknown>) => {
       select: () => { single: () => Promise<{ data: unknown; error: { message: string } | null }> };
     };
+    select: (columns: string) => {
+      eq: (column: string, value: string | null) => {
+        maybeSingle: () => Promise<{ data: { id: string } | null; error: { message: string } | null }>;
+      };
+    };
   };
 };
+
+/** Espelho de `exigirContrato` de index.ts: falha não retentável → 422 no handler. */
+class ErroContratoFake extends Error {
+  naoRetentavel = true;
+}
 
 async function inserir(
   admin: AdminFake,
@@ -41,7 +51,13 @@ async function executeAction(admin: AdminFake, body: CallbackBody): Promise<unkn
     if (!new Set(['info', 'warning', 'critical', 'low', 'medium', 'high']).has(severity)) {
       throw new Error('severity invalida');
     }
+    // Etapa 211: sem empresa_id válida o handler responde 422 antes de chegar aqui.
+    const empresaId = texto(p.empresa_id);
+    const { data: empresa } = await admin.from('empresas').select('id').eq('id', empresaId)
+      .maybeSingle();
+    if (!empresa) throw new ErroContratoFake('empresa_id inexistente');
     return await inserir(admin, 'alerts', {
+      empresa_id: empresaId,
       type: texto(p.type) ?? texto(p.alert_type) ?? 'n8n_generated',
       severity,
       title: texto(p.title) ?? 'Alerta via n8n',
@@ -80,6 +96,8 @@ function makeDeps(
     rateLimited?: boolean;
     /** E-179: substitui o claim real (RPC webhook_claim) por um fake em memória. */
     processar?: (args: ProcessarArgs) => Promise<Processamento>;
+    /** Etapa 211: ids que o fake de `empresas` reconhece como existentes. */
+    empresasExistentes?: string[];
   } = {}
 ) {
   const calls = {
@@ -87,6 +105,7 @@ function makeDeps(
     rateLimit: 0,
     inserts: [] as InsertCall[],
     processar: [] as Omit<ProcessarArgs, 'payload'>[],
+    consultas: [] as { table: string; column: string; value: string | null }[],
   };
   // Idempotência em memória fiel ao contrato da RPC: mesmo (source, externalId)
   // devolve `alreadyProcessed` e não roda o efeito colateral de novo.
@@ -102,12 +121,23 @@ function makeDeps(
           },
         }),
       }),
+      // Etapa 211: o fake responde como a tabela `empresas` real — só as
+      // empresas listadas em `empresasExistentes` são encontradas.
+      select: (_columns: string) => ({
+        eq: (column: string, value: string | null) => ({
+          maybeSingle: () => {
+            calls.consultas.push({ table, column, value });
+            const existe = value !== null && (options.empresasExistentes ?? []).includes(value);
+            return Promise.resolve({ data: existe ? { id: value } : null, error: null });
+          },
+        }),
+      }),
     }),
   };
 
   const defaultBody = options.bodyResult ?? {
     action: 'create_task',
-    payload: { subject: 'Follow-up' },
+    payload: { subject: 'Follow-up', deal_id: 1234 },
   };
 
   return {
@@ -217,7 +247,7 @@ Deno.test('n8n-callback: create_task insere em bitrix24_activities', async () =>
     secret: 'segredo-correto',
     bodyResult: {
       action: 'create_task',
-      payload: { subject: 'Task via fluxo' },
+      payload: { subject: 'Task via fluxo', deal_id: 4321 },
     },
     insertResult: { data: { id: 'task-1' }, error: null },
   });
@@ -236,7 +266,7 @@ Deno.test('n8n-callback: create_task insere em bitrix24_activities', async () =>
       activity_type: 'task',
       subject: 'Task via fluxo',
       order_id: null,
-      deal_id: null,
+      deal_id: 4321,
     },
   });
 });
@@ -244,7 +274,11 @@ Deno.test('n8n-callback: create_task insere em bitrix24_activities', async () =>
 Deno.test('n8n-callback: E-179 mesma entrega duas vezes grava uma vez só', async () => {
   const { deps, calls } = makeDeps({
     secret: 'segredo-correto',
-    bodyResult: { action: 'create_alert', payload: { title: 'Estoque baixo' } },
+    bodyResult: {
+      action: 'create_alert',
+      payload: { title: 'Estoque baixo', empresa_id: '11111111-1111-4111-8111-111111111111' },
+    },
+    empresasExistentes: ['11111111-1111-4111-8111-111111111111'],
   });
   const handler = createHandler(deps);
   const primeira = await handler(req());
@@ -271,7 +305,7 @@ Deno.test('n8n-callback: E-179 event_id prevalece sobre o hash do corpo', async 
     secret: 'segredo-correto',
     bodyResult: {
       action: 'create_task',
-      payload: { subject: 'Tarefa' },
+      payload: { subject: 'Tarefa', deal_id: 1 },
       event_id: 'n8n-exec-123',
     },
   });
@@ -283,11 +317,11 @@ Deno.test('n8n-callback: E-179 event_id prevalece sobre o hash do corpo', async 
 Deno.test('n8n-callback: E-179 corpos diferentes não são a mesma entrega', async () => {
   const { deps, calls } = makeDeps({
     secret: 'segredo-correto',
-    bodyResult: { action: 'create_task', payload: { subject: 'Tarefa A' } },
+    bodyResult: { action: 'create_task', payload: { subject: 'Tarefa A', deal_id: 1 } },
   });
   const { deps: outro, calls: callsB } = makeDeps({
     secret: 'segredo-correto',
-    bodyResult: { action: 'create_task', payload: { subject: 'Tarefa B' } },
+    bodyResult: { action: 'create_task', payload: { subject: 'Tarefa B', deal_id: 2 } },
   });
   await createHandler(deps)(req());
   await createHandler(outro)(req());
@@ -321,5 +355,72 @@ Deno.test('n8n-callback: E-179 falha retryable responde 200 com will_retry', asy
   assertEquals(await res.json(), { ok: false, will_retry: true, status: 'pending' });
   // A falha é registrada pelo helper; o handler não pode responder 500 (o N8N
   // reentregaria e o DLQ nunca seria usado).
+  assertEquals(calls.inserts.length, 0);
+});
+
+Deno.test('n8n-callback: E-210 create_task sem deal_id é 422 e não escreve', async () => {
+  const { deps, calls } = makeDeps({
+    secret: 'segredo-correto',
+    bodyResult: { action: 'create_task', payload: { subject: 'Sem vinculo' } },
+  });
+  const res = await createHandler(deps)(req());
+  assertEquals(res.status, 422);
+  assertEquals(calls.inserts.length, 0);
+  const corpo = await res.json();
+  assertEquals(corpo.fields[0].path, 'payload.deal_id');
+});
+
+Deno.test('n8n-callback: E-210 create_task com deal_id não inteiro é 422', async () => {
+  const { deps, calls } = makeDeps({
+    secret: 'segredo-correto',
+    bodyResult: { action: 'create_task', payload: { subject: 'x', deal_id: 'abc' } },
+  });
+  const res = await createHandler(deps)(req());
+  assertEquals(res.status, 422);
+  assertEquals(calls.inserts.length, 0);
+});
+
+Deno.test('n8n-callback: E-211 create_alert grava na empresa informada', async () => {
+  const { deps, calls } = makeDeps({
+    secret: 'segredo-correto',
+    bodyResult: {
+      action: 'create_alert',
+      payload: { title: 'Estoque baixo', empresa_id: '11111111-1111-4111-8111-111111111111' },
+    },
+    empresasExistentes: ['11111111-1111-4111-8111-111111111111'],
+  });
+  const res = await createHandler(deps)(req());
+  assertEquals(res.status, 200);
+  assertEquals(calls.inserts.length, 1);
+  assertEquals(calls.inserts[0].table, 'alerts');
+  assertEquals(calls.inserts[0].row.empresa_id, '11111111-1111-4111-8111-111111111111');
+  // O tenant vem do payload validado, não do trigger.
+  assertEquals(calls.consultas, [{ table: 'empresas', column: 'id', value: '11111111-1111-4111-8111-111111111111' }]);
+});
+
+Deno.test('n8n-callback: E-211 create_alert sem empresa_id é 422', async () => {
+  const { deps, calls } = makeDeps({
+    secret: 'segredo-correto',
+    bodyResult: { action: 'create_alert', payload: { title: 'Sem tenant' } },
+  });
+  const res = await createHandler(deps)(req());
+  assertEquals(res.status, 422);
+  assertEquals(calls.inserts.length, 0);
+  const corpo = await res.json();
+  assertEquals(corpo.fields[0].path, 'payload.empresa_id');
+});
+
+Deno.test('n8n-callback: E-211 empresa inexistente é 422 e não grava alerta', async () => {
+  const { deps, calls } = makeDeps({
+    secret: 'segredo-correto',
+    bodyResult: {
+      action: 'create_alert',
+      payload: { title: 'Fantasma', empresa_id: '11111111-1111-4111-8111-111111111111' },
+    },
+    // O fake só conhece esta empresa; o uuid acima não existe na tabela.
+    empresasExistentes: ['22222222-2222-4222-8222-222222222222'],
+  });
+  const res = await createHandler(deps)(req());
+  assertEquals(res.status, 422);
   assertEquals(calls.inserts.length, 0);
 });
