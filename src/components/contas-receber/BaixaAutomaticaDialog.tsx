@@ -52,6 +52,7 @@ import {
   type DivergenciaPendente,
 } from '@/lib/financeiro/divergencias-pendentes';
 import { clickable } from '@/lib/clickable';
+import { invalidarContaReceber } from '@/components/contas-receber/invalidarContaReceber';
 
 // Radix Select não aceita valor vazio: o item "sem conta" é o sentinela de ''.
 const SEM_CONTA = 'sem-conta';
@@ -535,7 +536,7 @@ export function BaixaAutomaticaDialog({
       if (pulados > 0) {
         toast.info(`${pulados} crédito(s) já baixado(s) na execução anterior foram pulados.`);
       }
-      queryClient.invalidateQueries({ queryKey: ['contas-receber'] });
+      invalidarContaReceber(queryClient);
       setStep('success');
     } catch (err: unknown) {
       toast.error('Erro ao processar baixa: ' + (err instanceof Error ? err.message : String(err)));

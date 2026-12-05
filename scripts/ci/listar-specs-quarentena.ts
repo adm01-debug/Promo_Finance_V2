@@ -3,7 +3,7 @@
  * bloqueante — isto é, a quarentena.
  *
  * Por que derivar em vez de listar: até a Etapa 31 o workflow trazia a lista de
- * exclusões cravada no YAML (`login|admin-rbac|visual-theme|logout-real`). Duas
+ * exclusões cravada no YAML (`login|admin-rbac|auth-visual|logout-real`). Duas
  * listas descrevendo o mesmo fato divergem, e a direção perigosa da divergência
  * é silenciosa: basta remover uma spec do `testMatch` de um config bloqueante e
  * esquecer o YAML para que ela deixe de rodar em QUALQUER job — some do gate e

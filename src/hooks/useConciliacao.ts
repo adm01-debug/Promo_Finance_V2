@@ -9,6 +9,7 @@ import type { TablesInsert, Tables, Json } from '@/integrations/supabase/types';
 import { registrarEventoFinanceiroOrThrow } from '@/lib/financeiro/registrarEvento';
 import { toISOLocal } from '@/lib/formatters';
 import { mustSucceed } from '@/lib/supabase-write';
+import { invalidarContaReceber } from '@/components/contas-receber/invalidarContaReceber';
 
 interface ConfirmarConciliacaoParams {
   transacaoId: string;
@@ -127,7 +128,7 @@ export function useConciliacao() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['conciliacao'] });
       queryClient.invalidateQueries({ queryKey: ['contas-pagar'] });
-      queryClient.invalidateQueries({ queryKey: ['contas-receber'] });
+      invalidarContaReceber(queryClient);
       toastReconciliationSuccess(1);
     },
     onError: (error) => {
@@ -259,7 +260,7 @@ export function useConciliacao() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['conciliacao'] });
       queryClient.invalidateQueries({ queryKey: ['contas-pagar'] });
-      queryClient.invalidateQueries({ queryKey: ['contas-receber'] });
+      invalidarContaReceber(queryClient);
       toast.success('Conciliação desfeita com sucesso');
     },
     onError: (error) => {

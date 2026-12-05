@@ -13,6 +13,7 @@ import type {
   CreateAcordoData,
 } from './useAcordosParcelamento.types';
 import { todayISOLocal } from '@/lib/formatters';
+import { invalidarContaReceber } from '@/components/contas-receber/invalidarContaReceber';
 
 export function useAcordosParcelamento() {
   const { user } = useAuth();
@@ -112,7 +113,7 @@ export function useAcordosParcelamento() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['acordos-parcelamento'] });
-      queryClient.invalidateQueries({ queryKey: ['contas-receber'] });
+      invalidarContaReceber(queryClient);
       toast.success('Acordo de parcelamento criado com sucesso!');
     },
     onError: (error: unknown) => {
@@ -370,7 +371,7 @@ export function useAcordosParcelamento() {
       queryClient.invalidateQueries({ queryKey: ['acordos-parcelamento'] });
       // Quitação regrava contas_receber (status/valor_recebido) — sem
       // invalidar, KPIs e listas exibem saldo anterior à quitação.
-      queryClient.invalidateQueries({ queryKey: ['contas-receber'] });
+      invalidarContaReceber(queryClient);
       toast.success('Pagamento registrado!');
     },
     onError: (error: unknown) => {
@@ -448,5 +449,9 @@ export function useAcordosParcelamento() {
     registrarPagamento: registrarPagamentoMutation.mutate,
     cancelarAcordo: cancelarAcordoMutation.mutate,
     isCriando: criarAcordoMutation.isPending,
+    // Etapa 148: quem tem o mutate precisa saber que a ação está em curso —
+    // sem esses flags a parcela podia ser quitada duas vezes por duplo clique.
+    isRegistrandoPagamento: registrarPagamentoMutation.isPending,
+    isCancelandoAcordo: cancelarAcordoMutation.isPending,
   };
 }

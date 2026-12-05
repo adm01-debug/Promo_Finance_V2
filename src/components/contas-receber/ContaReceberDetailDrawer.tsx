@@ -29,6 +29,7 @@ import { DrawerTimelineTab } from './DrawerTimelineTab';
 import { DrawerCobrancasTab } from './DrawerCobrancasTab';
 import { DrawerAnexosTab } from './DrawerAnexosTab';
 import { supabase } from '@/integrations/supabase/client';
+import { chavesContaReceber } from './invalidarContaReceber';
 import { formatCurrency, calculateOverdueDays, formatDate } from '@/lib/formatters';
 import { cn } from '@/lib/utils';
 import { rotuloTipoCobranca } from '@/types/tipo-cobranca-rotulo';
@@ -136,7 +137,7 @@ export function ContaReceberDetailDrawer({
 
   // Fetch collection history
   const { data: cobrancas = [] } = useQuery({
-    queryKey: ['cobrancas-conta-receber', conta?.id],
+    queryKey: chavesContaReceber.cobrancas(conta?.id),
     queryFn: async () => {
       if (!conta?.id) return [];
       const { data, error: erroLeitura } = await supabase
@@ -153,7 +154,7 @@ export function ContaReceberDetailDrawer({
 
   // Fetch linked acordos
   const { data: acordos = [] } = useQuery({
-    queryKey: ['acordos-conta-receber', conta?.id],
+    queryKey: chavesContaReceber.acordos(conta?.id),
     queryFn: async () => {
       if (!conta?.id) return [];
       const { data, error: erroLeitura } = await supabase
@@ -169,7 +170,7 @@ export function ContaReceberDetailDrawer({
 
   // Fetch linked boleto
   const { data: boletos = [] } = useQuery({
-    queryKey: ['boletos-conta-receber', conta?.id],
+    queryKey: chavesContaReceber.boletos(conta?.id),
     queryFn: async () => {
       if (!conta?.id) return [];
       const { data, error: erroLeitura } = await supabase

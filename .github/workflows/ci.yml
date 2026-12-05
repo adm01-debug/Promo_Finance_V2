@@ -275,6 +275,15 @@ jobs:
           node --test scripts/ci/check-vercel-headers.unit.mjs
           node scripts/ci/check-vercel-headers.mjs
 
+      - name: Chaves de query invalidadas sem leitor
+        # Etapa 169: quando uma mutation invalida uma chave que nenhum useQuery
+        # declara, o usuario salva e a tela continua com o dado anterior. O
+        # verificador cruza as duas pontas por AST (chave em variavel, em
+        # constante e por atalho `{ queryKey }`).
+        run: |
+          node --test scripts/ci/check-chave-invalidada.unit.mjs
+          node scripts/ci/check-chave-invalidada.mjs
+
       - name: Zod coverage gate (edge functions)
         # Falha se novas funções chegarem sem validatePayload (Zod).
         run: bash scripts/security/zod-coverage.sh

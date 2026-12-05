@@ -40,6 +40,7 @@ import {
 } from '@/components/ui/select';
 import { Progress } from '@/components/ui/progress';
 import { cn } from '@/lib/utils';
+import { invalidarContaReceber } from '@/components/contas-receber/invalidarContaReceber';
 
 interface ContaReceber {
   id: string;
@@ -145,7 +146,7 @@ export function RegistrarRecebimentoDialog({
     },
 
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['contas-receber'] });
+      invalidarContaReceber(queryClient);
       sounds.success();
       haptic('success');
       // Use confetti toast for successful receipt

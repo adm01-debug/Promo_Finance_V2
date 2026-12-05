@@ -15,9 +15,9 @@ import { test, expect, type Page } from '@playwright/test';
  *   3. Mascara regiões voláteis (spinners, toasts, timestamps) para não
  *      poluir o diff visual.
  *
- * Baselines ficam em `e2e/visual-theme.e2e.ts-snapshots/`. Para gerar/atualizar
+ * Baselines ficam em `e2e/auth-visual.e2e.ts-snapshots/`. Para gerar/atualizar
  * localmente após uma mudança intencional de UI, rode:
- *     npx playwright test e2e/visual-theme.e2e.ts --update-snapshots
+ *     npx playwright test e2e/auth-visual.e2e.ts --update-snapshots
  *
  * Testes de rotas autenticadas são pulados se `E2E_USER_EMAIL/PASSWORD` não
  * estiverem definidos — o setup emite `storageState` vazio nesse caso.
@@ -51,7 +51,9 @@ async function setThemeAndGoto(page: Page, path: string, theme: Theme) {
       const root = document.documentElement;
       root.classList.remove('light', 'dark');
       root.classList.add(t);
-    } catch { /* storage indisponível — segue */ }
+    } catch {
+      /* storage indisponível — segue */
+    }
   }, theme);
 
   await page.goto(path, { waitUntil: 'networkidle' });
@@ -74,7 +76,7 @@ const SNAPSHOT_OPTIONS = {
 
 /**
  * Comparação visual em CI: NENHUM baseline foi jamais commitado
- * (e2e/visual-theme.e2e.ts-snapshots/ — histórico do git verificado) e as
+ * (e2e/auth-visual.e2e.ts-snapshots/ — histórico do git verificado) e as
  * telas autenticadas renderizam dados reais mutáveis. Nesta versão do
  * Playwright, snapshot ausente reprova o teste SEMPRE (comportamento
  * confirmado empiricamente; `use.ignoreSnapshots` e

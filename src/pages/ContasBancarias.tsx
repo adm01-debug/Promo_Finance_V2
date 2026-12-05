@@ -305,7 +305,7 @@ export default function ContasBancarias() {
             `${extrato.transacoes.length} transações importadas com sucesso para processamento.`
           );
           setImportarOpen(false);
-          queryClient.invalidateQueries({ queryKey: ['extratos-bancarios'] });
+          queryClient.invalidateQueries({ queryKey: ['contas-bancarias'] });
         }}
       />
     </div>
