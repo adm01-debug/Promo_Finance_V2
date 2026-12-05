@@ -2,6 +2,13 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-05 13:20 UTC
+
+- **cron jobs** adicionado (3): `61:p13-detectar-anomalias`, `62:p13-resumo-executivo-semanal`, `63:p13-gerar-acoes-recomendadas`
+- **cron jobs** removido (1): `43:enviar-digest-conformidade-diario`
+- **functions** alterado (1): `public.watch_cron_failures(p_lookback_minutes integer, p_stale_hours integer)`
+- **migrations** adicionado (3): `20261208092000_agenda_p13_restantes`, `20261208093000_remove_cron_fantasma_digest`, `20261208094000_fix_criterio_encerramento_watch_cron_failures`
+
 ## 2026-12-05 03:37 UTC
 
 - **cron jobs** adicionado (1): `60:p13-health-score-diario`

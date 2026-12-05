@@ -133,7 +133,7 @@
     "assunto": "fix: Voltar devolve a conciliação à transação em que o usuário estava (N-020) (#694)"
    }
   ],
-  "arquivos_mudados_7d": 1251,
+  "arquivos_mudados_7d": 1233,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",

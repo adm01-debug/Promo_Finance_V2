@@ -110,11 +110,23 @@ BEGIN
   -- 3) Encerramento automático: o alerta só existe enquanto o sintoma existir.
   --    Um job que voltou a rodar com sucesso depois do alerta deixa de ser incidente.
   WITH ultimo_ok AS (
-    SELECT j.jobname, max(d.end_time) AS ok_em
-    FROM cron.job_run_details d
-    JOIN cron.job j ON j.jobid = d.jobid
-    WHERE d.status = 'succeeded'
-    GROUP BY j.jobname
+    -- E-215: o sucesso precisa vir DEPOIS da última falha do job. Sem isso um
+    -- sucesso antigo fecha o alerta de uma falha nova (o INSERT do passo 1 grava
+    -- a hora atual em alert_hour; a falha real fica no passado).
+    -- Agregado de uma varredura só (a subconsulta por linha varria
+    -- cron.job_run_details inteira e estourava statement_timeout em produção).
+    SELECT jobname, max(end_time) AS ok_em
+    FROM (
+      SELECT j.jobname, d.end_time, d.status,
+             max(d.end_time) FILTER (WHERE d.status = 'failed')
+               OVER (PARTITION BY j.jobid) AS ultima_falha
+      FROM cron.job_run_details d
+      JOIN cron.job j ON j.jobid = d.jobid
+      WHERE d.status IN ('succeeded', 'failed')
+    ) x
+    WHERE status = 'succeeded'
+      AND (ultima_falha IS NULL OR end_time >= ultima_falha)
+    GROUP BY jobname
   ), fechados AS (
     UPDATE public.performance_alerts a
     SET resolved_at = now(),
@@ -127,6 +139,20 @@ BEGIN
                           'job_stale:' || u.jobname,
                           'job_never_ran:' || u.jobname)
       AND u.ok_em > a.created_at
+      -- E-215: o alerta não pode nascer resolvido. Dentro da transação, now() é
+      -- o mesmo valor que preencheu created_at, então esta condição é falsa para
+      -- a linha recém-inserida: o alerta sobrevive pelo menos uma rodada.
+      AND a.created_at < now() - interval '1 minute'
+      -- E-215: e não fecha se houve falha nova DEPOIS de ele ter sido levantado —
+      -- é o que mantém visível a falha intermitente de job de alta frequência.
+      AND NOT EXISTS (
+        SELECT 1
+        FROM cron.job_run_details d2
+        JOIN cron.job j2 ON j2.jobid = d2.jobid
+        WHERE j2.jobname = u.jobname
+          AND d2.status = 'failed'
+          AND d2.end_time > a.created_at
+      )
     RETURNING 1
   )
   SELECT count(*)::int INTO v_resolv FROM fechados;

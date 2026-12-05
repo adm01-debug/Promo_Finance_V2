@@ -69096,15 +69096,6 @@
         },
         {
           "active": true,
-          "command": "SELECT 1",
-          "database": "postgres",
-          "jobid": 43,
-          "jobname": "enviar-digest-conformidade-diario",
-          "schedule": "0 8 * * *",
-          "username": "postgres"
-        },
-        {
-          "active": true,
           "command": "\r\n    SELECT net.http_post(\r\n      url     := 'https://bwwbeyolnnzppeuhgkcd.supabase.co/functions/v1/monitor-health',\r\n      headers := jsonb_build_object(\r\n        'Content-Type',  'application/json',\r\n        'x-cron-secret', (\r\n          SELECT valor\r\n          FROM integration_secrets\r\n          WHERE chave = 'monitor_health_cron'\r\n          LIMIT 1\r\n        )\r\n      ),\r\n      body    := '{\"source\":\"pg_cron\"}'::jsonb\r\n    );\r\n  ",
           "database": "postgres",
           "jobid": 44,
@@ -69200,6 +69191,33 @@
           "jobid": 60,
           "jobname": "p13-health-score-diario",
           "schedule": "0 7 * * *",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "\n  SELECT net.http_post(\n    url     := 'https://bwwbeyolnnzppeuhgkcd.supabase.co/functions/v1/detectar-anomalias-financeiras',\n    headers := jsonb_build_object(\n      'Content-Type',  'application/json',\n      'Authorization', 'Bearer ' || (SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = 'anon_key' LIMIT 1),\n      'x-cron-secret', (\n        SELECT valor FROM public.integration_secrets WHERE chave = 'anomalias_financeiras_cron' LIMIT 1\n      )\n    ),\n    body    := '{}'::jsonb,\n    timeout_milliseconds := 60000\n  );\n  ",
+          "database": "postgres",
+          "jobid": 61,
+          "jobname": "p13-detectar-anomalias",
+          "schedule": "*/30 * * * *",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "\n  SELECT net.http_post(\n    url     := 'https://bwwbeyolnnzppeuhgkcd.supabase.co/functions/v1/gerar-resumo-executivo-semanal',\n    headers := jsonb_build_object(\n      'Content-Type',  'application/json',\n      'Authorization', 'Bearer ' || (SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = 'anon_key' LIMIT 1),\n      'x-cron-secret', (\n        SELECT valor FROM public.integration_secrets WHERE chave = 'p13_resumo_executivo_semanal' LIMIT 1\n      )\n    ),\n    body    := '{}'::jsonb,\n    timeout_milliseconds := 120000\n  );\n  ",
+          "database": "postgres",
+          "jobid": 62,
+          "jobname": "p13-resumo-executivo-semanal",
+          "schedule": "0 18 * * 0",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "\n  SELECT net.http_post(\n    url     := 'https://bwwbeyolnnzppeuhgkcd.supabase.co/functions/v1/gerar-acoes-recomendadas',\n    headers := jsonb_build_object(\n      'Content-Type',  'application/json',\n      'Authorization', 'Bearer ' || (SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = 'anon_key' LIMIT 1),\n      'x-cron-secret', (\n        SELECT valor FROM public.integration_secrets WHERE chave = 'p13_gerar_acoes_recomendadas' LIMIT 1\n      )\n    ),\n    body    := '{}'::jsonb,\n    timeout_milliseconds := 120000\n  );\n  ",
+          "database": "postgres",
+          "jobid": 63,
+          "jobname": "p13-gerar-acoes-recomendadas",
+          "schedule": "0 6 * * *",
           "username": "postgres"
         }
       ]
@@ -80186,7 +80204,7 @@
           "search_path=public, cron, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "e2faf2b32c178441",
+        "definition_sha": "e91450f32ab286b1",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -102486,6 +102504,21 @@
         "name": "agenda_p13_health_score",
         "statements": null,
         "version": "20261208091000"
+      },
+      {
+        "name": "agenda_p13_restantes",
+        "statements": null,
+        "version": "20261208092000"
+      },
+      {
+        "name": "remove_cron_fantasma_digest",
+        "statements": null,
+        "version": "20261208093000"
+      },
+      {
+        "name": "fix_criterio_encerramento_watch_cron_failures",
+        "statements": null,
+        "version": "20261208094000"
       }
     ],
     "policies": [
