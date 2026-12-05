@@ -19716,6 +19716,15 @@ export type Database = {
         Args: { p_chave_acesso: string; p_creditos: Json }
         Returns: Json
       }
+      r2top5_limpa_tentativas: { Args: { p_email: string }; Returns: undefined }
+      r2top5_registra_tentativa_falha: {
+        Args: { p_email: string; p_ip_address?: string; p_user_agent?: string }
+        Returns: {
+          bloqueado: boolean
+          motivo: string
+          tentativas: number
+        }[]
+      }
       reset_failed_attempts: { Args: { _email: string }; Returns: undefined }
       resolve_integrity_alert:
         | { Args: { p_alert_id: string }; Returns: boolean }
