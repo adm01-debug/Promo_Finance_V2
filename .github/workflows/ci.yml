@@ -139,6 +139,10 @@ jobs:
     name: Quality Gate & Tests
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    # PROD_DB_URL (string de conexao direta do Postgres de producao) vive no environment
+    # Production, nao no nivel do repositorio: secret de repositorio e injetavel por
+    # qualquer workflow, inclusive um novo vindo numa PR, sem gate nenhum (AGENTS.md secao 5).
+    environment: Production
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -895,6 +899,12 @@ jobs:
     needs: [quality-gate, e2e-critical, e2e-destructive, e2e-financeiro]
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # A service_role ignora RLS e TODO o isolamento por empresa_id, então ela não pode ser
+    # lida por secret de repositório (injetável por qualquer workflow, inclusive um de PR).
+    # O environment é o Production-Ops. Atenção: ele tem required_reviewers, então este job
+    # só inicia depois da aprovação — desejável aqui, porque ele roda em janela autorizada
+    # (vars.ENABLE_PRODUCTION_SIMULATION_AUDIT), mas o job fica pending até alguém aprovar.
+    environment: Production-Ops
     steps:
       - name: Trigger Simulation Audit
         run: |

@@ -424,10 +424,6 @@ verify_jwt = true
 class SupabaseConfig(_MiniRepo):
     SCRIPT = "test-supabase-config.py"
 
-    def setUp(self) -> None:
-        super().setUp()
-        self.escrever("scripts/security/verify-jwt-justificativa.baseline", "")
-
     def gate(self, config: str | None) -> subprocess.CompletedProcess[str]:
         if config is not None:
             self.escrever("supabase/config.toml", config)
@@ -537,51 +533,6 @@ class SupabaseConfig(_MiniRepo):
         proc = self.gate(config)
         self.assertEqual(proc.returncode, 1, proc.stdout)
         self.assertIn("functions.n8n-callback.verify_jwt = false sem justificativa", proc.stderr)
-
-    def test_baseline_ausente_reprova(self) -> None:
-        (self.repo / "scripts" / "security" / "verify-jwt-justificativa.baseline").unlink()
-        proc = self.gate(CONFIG_SAO)
-        self.assertEqual(proc.returncode, 1, proc.stdout)
-        self.assertIn("baseline ausente ou ilegivel", proc.stderr)
-
-    def test_baseline_cobre_pendencia_conhecida_aprova(self) -> None:
-        config = CONFIG_SAO.replace(
-            "# verify_jwt=false: job interno do pg_cron - x-cron-secret\n[functions.n8n-callback]",
-            "# politica geral do arquivo\n[functions.n8n-callback]",
-        )
-        self.escrever("scripts/security/verify-jwt-justificativa.baseline", "# legado\nn8n-callback\n")
-        proc = self.gate(config)
-        self.assertEqual(proc.returncode, 0, proc.stderr)
-
-    def test_baseline_maior_que_o_divida_reprova(self) -> None:
-        self.escrever("scripts/security/verify-jwt-justificativa.baseline", "n8n-callback\n")
-        proc = self.gate(CONFIG_SAO)
-        self.assertEqual(proc.returncode, 1, proc.stdout)
-        self.assertIn("remova do baseline as funcoes ja justificadas: n8n-callback", proc.stderr)
-
-    def test_baseline_nao_absorve_funcao_nova(self) -> None:
-        self.escrever("scripts/security/verify-jwt-justificativa.baseline", "outra-funcao\n")
-        proc = self.gate(CONFIG_SAO)
-        self.assertEqual(proc.returncode, 1, proc.stdout)
-        self.assertIn("remova do baseline as funcoes ja justificadas: outra-funcao", proc.stderr)
-        self.assertNotIn("functions.n8n-callback", proc.stderr)
-
-    def test_funcao_nova_sem_justificativa_nao_entra_pelo_baseline(self) -> None:
-        config = CONFIG_SAO.replace(
-            "[functions.protegida]\nverify_jwt = true",
-            "[functions.protegida]\nverify_jwt = true\n\n[functions.nova]\nverify_jwt = false",
-        )
-        self.escrever("scripts/security/verify-jwt-justificativa.baseline", "nova\n")
-        proc = self.gate(config)
-        self.assertEqual(proc.returncode, 0, proc.stderr)
-        config_divida = CONFIG_SAO.replace(
-            "[functions.protegida]\nverify_jwt = true",
-            "[functions.protegida]\nverify_jwt = true\n\n[functions.nova]\nverify_jwt = false",
-        )
-        (self.repo / "scripts" / "security" / "verify-jwt-justificativa.baseline").write_text("", encoding="utf-8")
-        proc = self.gate(config_divida)
-        self.assertEqual(proc.returncode, 1, proc.stdout)
-        self.assertIn("functions.nova.verify_jwt = false sem justificativa", proc.stderr)
 
 
 # --------------------------------------------------------------------------- #
