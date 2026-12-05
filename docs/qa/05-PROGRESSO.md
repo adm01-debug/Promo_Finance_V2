@@ -224,19 +224,19 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 | 206   | Replicar o agendamento provado para detectar-anomalias-financeiras,…     | 8    | sim       | aberta     | —                                                                | —                                                                               | —                                                                                                                                                                                                                                                                                                                                                      |
 | 207   | Remover do painel Admin os dois nomes de automação P13 que não têm…      | 8    | não       | aberta     | —                                                                | —                                                                               | —                                                                                                                                                                                                                                                                                                                                                      |
 | 208   | Comparar o segredo de cron com segredosIguais() nos 3 entrypoints que…   | 8    | não       | aberta     | —                                                                | —                                                                               | —                                                                                                                                                                                                                                                                                                                                                      |
-| 209   | exportar-sped-contribuicoes: usar o dado validado pelo Zod em vez do…    | 8    | não       | aberta     | —                                                                | —                                                                               | —                                                                                                                                                                                                                                                                                                                                                      |
-| 210   | n8n-callback: exigir deal_id numérico no schema do create_task, em vez…  | 8    | não       | aberta     | —                                                                | —                                                                               | —                                                                                                                                                                                                                                                                                                                                                      |
-| 211   | n8n-callback: exigir empresa_id no create_alert, para o alerta não cair… | 8    | não       | aberta     | —                                                                | —                                                                               | —                                                                                                                                                                                                                                                                                                                                                      |
-| 212   | Gate de CI que exige justificativa em comentário para verify_jwt=false,… | 8    | sim       | aberta     | —                                                                | —                                                                               | —                                                                                                                                                                                                                                                                                                                                                      |
-| 213   | Preencher a justificativa de verify_jwt=false nas 10 funções mais…       | 8    | sim       | aberta     | —                                                                | —                                                                               | —                                                                                                                                                                                                                                                                                                                                                      |
-| 214   | Gate de CI que congela os cabeçalhos de segurança do vercel.json contra… | 8    | sim       | aberta     | —                                                                | —                                                                               | —                                                                                                                                                                                                                                                                                                                                                      |
-| 215   | watch_cron_failures: parar de encerrar o alerta crítico na mesma…        | 8    | sim       | aberta     | —                                                                | —                                                                               | —                                                                                                                                                                                                                                                                                                                                                      |
-| 216   | Tornar obrigatórios os dois checks que já rodam em toda PR sem filtro…   | 8    | sim       | aberta     | —                                                                | —                                                                               | —                                                                                                                                                                                                                                                                                                                                                      |
-| 217   | Tirar o filtro paths de CodeQL e actionlint (detecção dentro do job) e…  | 8    | sim       | aberta     | —                                                                | —                                                                               | —                                                                                                                                                                                                                                                                                                                                                      |
-| 218   | Remover o cron fantasma enviar-digest-conformidade-diario, que roda…     | 8    | sim       | aberta     | —                                                                | —                                                                               | —                                                                                                                                                                                                                                                                                                                                                      |
-| 219   | Fechar a classe: 05_crons.sql passa a acusar job ativo fora do baseline… | 8    | sim       | aberta     | —                                                                | —                                                                               | —                                                                                                                                                                                                                                                                                                                                                      |
-| 220   | copilot-tributario: aplicar o rate limit compartilhado antes da chamada… | 8    | não       | aberta     | —                                                                | —                                                                               | —                                                                                                                                                                                                                                                                                                                                                      |
-| 221   | Tirar do AGENTS.md a meta cravada de 2689 testes, que não corresponde…   | 8    | sim       | aberta     | —                                                                | —                                                                               | —                                                                                                                                                                                                                                                                                                                                                      |
+| 209   | exportar-sped-contribuicoes: usar o dado validado pelo Zod em vez do…    | 8    | não       | em PR | [#750](https://github.com/adm01-debug/Promo_Finance_V2/pull/750) | —                                                                               | ver bloco `209` |
+| 210   | n8n-callback: exigir deal_id numérico no schema do create_task, em vez…  | 8    | não       | em PR | [#750](https://github.com/adm01-debug/Promo_Finance_V2/pull/750) | —                                                                               | ver bloco `210` |
+| 211   | n8n-callback: exigir empresa_id no create_alert, para o alerta não cair… | 8    | não       | em PR | [#750](https://github.com/adm01-debug/Promo_Finance_V2/pull/750) | —                                                                               | ver bloco `211` |
+| 212   | Gate de CI que exige justificativa em comentário para verify_jwt=false,… | 8    | sim       | em PR | [#750](https://github.com/adm01-debug/Promo_Finance_V2/pull/750) | —                                                                               | ver bloco `212` |
+| 213   | Preencher a justificativa de verify_jwt=false nas 10 funções mais…       | 8    | sim       | em PR | [#750](https://github.com/adm01-debug/Promo_Finance_V2/pull/750) | —                                                                               | ver bloco `213` |
+| 214   | Gate de CI que congela os cabeçalhos de segurança do vercel.json contra… | 8    | sim       | em PR | [#750](https://github.com/adm01-debug/Promo_Finance_V2/pull/750) | —                                                                               | ver bloco `214` |
+| 215   | watch_cron_failures: parar de encerrar o alerta crítico na mesma…        | 8    | sim       | em PR | [#750](https://github.com/adm01-debug/Promo_Finance_V2/pull/750) | —                                                                               | ver bloco `215` |
+| 216   | Tornar obrigatórios os dois checks que já rodam em toda PR sem filtro…   | 8    | sim       | em PR | [#750](https://github.com/adm01-debug/Promo_Finance_V2/pull/750) | —                                                                               | ver bloco `216` |
+| 217   | Tirar o filtro paths de CodeQL e actionlint (detecção dentro do job) e…  | 8    | sim       | em PR | [#750](https://github.com/adm01-debug/Promo_Finance_V2/pull/750) | —                                                                               | ver bloco `217` |
+| 218   | Remover o cron fantasma enviar-digest-conformidade-diario, que roda…     | 8    | sim       | em PR | [#750](https://github.com/adm01-debug/Promo_Finance_V2/pull/750) | —                                                                               | ver bloco `218` |
+| 219   | Fechar a classe: 05_crons.sql passa a acusar job ativo fora do baseline… | 8    | sim       | em PR | [#750](https://github.com/adm01-debug/Promo_Finance_V2/pull/750) | —                                                                               | ver bloco `219` |
+| 220   | copilot-tributario: aplicar o rate limit compartilhado antes da chamada… | 8    | não       | em PR | [#750](https://github.com/adm01-debug/Promo_Finance_V2/pull/750) | —                                                                               | ver bloco `220` |
+| 221   | Tirar do AGENTS.md a meta cravada de 2689 testes, que não corresponde…   | 8    | sim       | em PR | [#750](https://github.com/adm01-debug/Promo_Finance_V2/pull/750) | —                                                                               | ver bloco `221` |
 
 **Total**: 221 etapas · 127 com aprovação humana obrigatória (DDL, segredo, workflow ou decisão de negócio) · 94 sem. As etapas `001`–`035` vieram do primeiro lote de achados; as `036`–`221`, da varredura das dez camadas.
 
@@ -1029,6 +1029,110 @@ As 23 policies de `rls.no_overpermissive_true` são nominais: `aliquotas_interes
 **Verificação**: `grep -rn '<Nome>' src/ e2e/ scripts/ supabase/` → zero hits para os três, antes e depois; `tsc --noEmit` limpo; `eslint` sem erros; `vitest run` → 495 arquivos / 5185 testes verdes; `bun run build` verde.
 
 ---
+
+## Blocos de evidência — onda 8 (192–221)
+
+Saídas literais dos comandos de verificação de `04-PLANO.md`, na ordem em que foram executadas. Branch de todas: `claude/infra-resgate-fila-261207-1200`, PR [#750](https://github.com/adm01-debug/Promo_Finance_V2/pull/750).
+
+### Bloco 209–211 — n8n-callback
+
+```
+$ bun test supabase/functions/n8n-callback
+ 17 pass, 0 fail
+$ deno check supabase/functions/n8n-callback/index.ts
+ Check file:///.../n8n-callback/index.ts
+$ bash scripts/security/zod-coverage.sh
+ ✅ Sem regressão (baseline 0)
+```
+
+`create_task` sem `deal_id` numérico e `create_alert` sem `empresa_id` UUID válido são recusados no schema (`superRefine` por ação). O handler `create_alert` passou a consultar `public.empresas` (`select→eq→maybeSingle`) e gravar `empresa_id`; o erro de contrato é marcado `naoRetentavel: true` e `ehFalhaDeContrato()` percorre a `cause`, senão o helper de idempotência embrulhava a exceção e o N8N reentregaria para sempre.
+
+### Bloco 212 — gate de justificativa do `verify_jwt=false`
+
+```
+$ python3 scripts/security/test-supabase-config.py; echo "exit=$?"
+OK: config.toml válido e contratos de autenticação interna preservados.
+exit=0
+$ python3 -m unittest scripts.security.test_gates_shell
+Ran 46 tests in 10.914s
+OK (skipped=1)
+```
+
+Parse independente do `supabase/config.toml`: **114 blocos com `verify_jwt = false`, 0 sem justificativa** — o número do plano (31 pendentes) estava desatualizado. Por isso o `scripts/security/verify-jwt-justificativa.baseline` nasce **vazio** e o gate novo cobra as duas direções: função sem comentário que não está no baseline reprova, e nome já justificado que continua no baseline também reprova ("baseline desatualizado"), então a lista só encolhe.
+
+### Bloco 213 — justificativas das 10 funções sensíveis
+
+```
+$ for f in api-keys-manage mcp-query validar-token-contador external-data sso-initiate \
+      sso-logout webhook-replay webhook-retry-worker executar-relatorios send-push-notification; do
+    grep -B2 "\[functions.$f\]" supabase/config.toml | grep "verify_jwt=false"; done
+# verify_jwt=false: guard exigirPapel em codigo (usuario + papel admin + vinculo ativo a empresa)
+# verify_jwt=false: superficie MCP - guard compara x-mcp-secret com MCP_SECRET em tempo constante (timingSafeEqual) e bloqueia DDL, multi-statement e privilegio
+# verify_jwt=false: fluxo pre-login do contador - o token de convite e um JWT assinado por CONTADOR_INVITE_SECRET e verificado com HMAC em importHmacKey
+# verify_jwt=false: app autenticado - guard le Authorization Bearer, valida via supabase.auth.getUser() e exige vinculo ativo em user_empresas
+# verify_jwt=false: fluxo pre-login de SSO - o usuario ainda nao tem JWT; a funcao so devolve provider ativo
+# verify_jwt=false: encerramento de SSO - guard valida Authorization Bearer via getClaims e usa o sub do token
+# verify_jwt=false: operacao administrativa - guard valida Authorization Bearer via getUser e depois exige has_role(admin)
+# verify_jwt=false: worker interno - guard exigirChamadaInterna exige service_role ou x-cron-secret
+# verify_jwt=false: automacao interna ou app autenticado - guard exigirInternaOuUsuario
+# verify_jwt=false: automacao interna ou app autenticado - guard exigirInternaOuUsuario + exigirPapel
+```
+
+Nenhuma `index.ts` foi alterada (a etapa é só de registro) e nenhum `verify_jwt` mudou de valor.
+
+### Bloco 214 — cabeçalhos do `vercel.json`
+
+```
+$ node --test scripts/ci/check-vercel-headers.unit.mjs
+ℹ tests 15  ℹ pass 15  ℹ fail 0
+$ node scripts/ci/check-vercel-headers.mjs; echo "exit=$?"
+OK: cabecalhos de vercel.json batem com scripts/ci/baselines/vercel-headers.json.
+exit=0
+# prova de que não é decorativo — removendo "; object-src 'none'" do vercel.json
+Falha: cabecalhos de vercel.json divergem de scripts/ci/baselines/vercel-headers.json:
+- Content-Security-Policy [source=/(.*)]: diretiva 'object-src' foi removida (esperado: 'none')
+exit sem object-src=1
+# prova — somando host em connect-src
+- Content-Security-Policy [source=/(.*)]: diretiva 'connect-src' ganhou https://tracker.example (afrouxamento)
+exit connect-src=1
+```
+
+A CSP fica congelada **por diretiva** no baseline (as outras diretivas, inclusive `Cache-Control`, são congeladas como par `key`/`value`), para o diff nomear exatamente o token que afrouxou. `vercel.json` não mudou nesta PR (`git diff --stat vercel.json` vazio).
+
+### Bloco 215 — `watch_cron_failures`
+
+```
+$ psql "$PGURL" -c "select nasceram_encerrados, duracao_ms from ..."
+ nasceram_encerrados | duracao_ms
+---------------------+------------
+                   0 |        633
+$ # prova transacional antes do ajuste de performance
+BEGIN; SELECT watch_cron_failures(); ROLLBACK;
+ERROR:  canceling statement due to statement timeout   (2 min)
+```
+
+O plano dizia que a versão original encerrava o alerta na mesma transação. Reproduzido em Postgres 16 local, ela **não** encerrava na transação: deixava o alerta aberto e, na rodada seguinte, fechava com um sucesso *anterior* à falha — e num incidente real o alerta ficaria aberto para sempre. A migration corrige com (1) `created_at < now() - interval '1 minute'`, (2) `NOT EXISTS` de falha nova depois de `created_at` e (3) `ultimo_ok` restrito ao sucesso **depois da última falha** (`max(...) FILTER (WHERE status='failed') OVER (PARTITION BY jobid)`). A primeira versão aplicada varria `cron.job_run_details` (273.357 linhas) **uma vez por linha** e estourou o `statement_timeout`; o `ROLLBACK` garantiu zero efeito, a função original foi restaurada (`pg_get_functiondef`) e a CTE reescrita como varredura única com window function: **428 ms a 633 ms**. Histograma `resolved_at = created_at` permaneceu em 4 linhas (histórico intacto).
+
+### Bloco 216–217 — branch protection e detecção dentro do job
+
+```
+$ gh api repos/adm01-debug/Promo_Finance_V2/branches/main/protection --jq '.required_status_checks'
+{"contexts":["Supabase DB Linter","Quality Gate & Tests","E2E Critical Gate",
+ "Integration tests (edge functions live)","E2E Financeiro (offline)","E2E Destructive Logout",
+ "Varredura de segredos (gitleaks)","Unit tests (offline, deterministic)",
+ "Dependency Review","Contratos da automação local","Analyze TypeScript",
+ "Lint GitHub Actions workflows"],"strict":false}
+$ node -e "…required_status_checks.length"
+12
+$ node --test scripts/ci/github-settings-guard.unit.mjs
+ℹ pass 68  ℹ fail 0
+$ actionlint .github/workflows/codeql.yml .github/workflows/actionlint.yml; echo $?
+0
+$ zizmor --min-severity high .github/workflows/*.yml
+No findings to report. Good job! (10 ignored, 98 suppressed)
+```
+
+Filtro interno (extraído do YAML e executado contra uma API de arquivos da PR *stubbed*) — cenário `docs`: `relevant=false` nos dois; `src/`: CodeQL `relevant=true` e actionlint `false`; `.github/workflows/`: os dois `true`; `supabase/functions/`: CodeQL `true`, actionlint `false`. `strict` ficou `false`, como estava, e nenhum dos 8 contextos originais saiu da lista.
 
 ## Desvios
 
