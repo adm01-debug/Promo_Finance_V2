@@ -800,17 +800,22 @@ async function handleOAuthCallback(
 
   const basicAuth = btoa(`${clientId}:${clientSecret}`);
 
-  const tokenRes = await fetch(`${BLING_AUTH_BASE}/token`, {
-    method: 'POST',
-    headers: {
-      Authorization: `Basic ${basicAuth}`,
-      'Content-Type': 'application/x-www-form-urlencoded',
-    },
-    body: new URLSearchParams({
-      grant_type: 'authorization_code',
-      code: params.code,
-    }),
-  });
+  const tokenRes = await withTimeout(
+    (signal) =>
+      fetch(`${BLING_AUTH_BASE}/token`, {
+        method: 'POST',
+        headers: {
+          Authorization: `Basic ${basicAuth}`,
+          'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: new URLSearchParams({
+          grant_type: 'authorization_code',
+          code: params.code,
+        }),
+        signal,
+      }),
+    BLING_FETCH_TIMEOUT_MS
+  );
 
   if (!tokenRes.ok) {
     const errText = await tokenRes.text();

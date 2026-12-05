@@ -89,15 +89,22 @@ async function refreshOAuthToken(
 ): Promise<string | null> {
   let response: Response;
   try {
-    response = await fetch(`https://${BITRIX_DOMAIN}/oauth/token/`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: new URLSearchParams({
-        grant_type: 'refresh_token',
-        client_id: CLIENT_ID || '',
-        client_secret: CLIENT_SECRET || '',
-        refresh_token: refreshToken,
-      }),
+    // Troca de token pequena: 10 s bastam e nao vale retry (o refresh_token e rotacionado).
+    response = await withTimeout(
+      (signal) =>
+        fetch(`https://${BITRIX_DOMAIN}/oauth/token/`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams({
+            grant_type: 'refresh_token',
+            client_id: CLIENT_ID || '',
+            client_secret: CLIENT_SECRET || '',
+            refresh_token: refreshToken,
+          }),
+          signal,
+        }),
+      OAUTH_TOKEN_TIMEOUT_MS
+    );
     });
   } catch (error) {
     // Indisponibilidade: nada é marcado, a próxima execução tenta de novo.
