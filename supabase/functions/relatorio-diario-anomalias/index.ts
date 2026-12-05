@@ -8,6 +8,11 @@ import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
+import { fetchComTimeout } from '../_shared/resilience.ts';
+
+// Timeout do envio: mesmo fornecedor (Resend) e mesma ordem de grandeza do
+// `TIMEOUT_CANAL_MS` de monitor-health; evita um lote inteiro travar num envio.
+const RESEND_TIMEOUT_MS = 10000;
 const log = createLogger('relatorio-diario-anomalias');
 
 const _RelAnomSchema = z
@@ -237,7 +242,7 @@ serve(
           envioStatus = 'simulado';
           log.info('RESEND_API_KEY ausente — relatório simulado');
         } else {
-          const resp = await fetch('https://api.resend.com/emails', {
+          const { response: resp, text: respText } = await fetchComTimeout('https://api.resend.com/emails', {
             method: 'POST',
             headers: {
               Authorization: `Bearer ${resendKey}`,
@@ -249,7 +254,9 @@ serve(
               subject,
               html,
             }),
-          });
+          },
+            RESEND_TIMEOUT_MS
+          );
           if (!resp.ok) {
             const txt = await resp.text();
             log.error('Resend erro:', { context: { args: [resp.status, txt] } });

@@ -14,6 +14,11 @@ import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { assuntoSeguro, escaparHtml, textoParaHtml } from './html.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
+import { fetchComTimeout } from '../_shared/resilience.ts';
+
+// Timeout do envio: mesmo fornecedor (Resend) e mesma ordem de grandeza do
+// `TIMEOUT_CANAL_MS` de monitor-health; evita um lote inteiro travar num envio.
+const RESEND_TIMEOUT_MS = 10000;
 const log = createLogger('enviar-alerta-email');
 
 const corsHeaders = {
@@ -232,7 +237,7 @@ export const handler = async (req: Request): Promise<Response> => {
     const template = templates[tipo] || templates.vencimento;
 
     // Enviar email via Resend
-    const response = await fetch('https://api.resend.com/emails', {
+    const { response, text: responseText } = await fetchComTimeout('https://api.resend.com/emails', {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${resendApiKey}`,
@@ -244,9 +249,11 @@ export const handler = async (req: Request): Promise<Response> => {
         subject: template.subject,
         html: template.html,
       }),
-    });
+      },
+      RESEND_TIMEOUT_MS
+    );
 
-    const result = await response.json();
+    const result = JSON.parse(responseText);
     log.info('Resultado do envio:', { context: { args: [result] } });
 
     if (!response.ok) {

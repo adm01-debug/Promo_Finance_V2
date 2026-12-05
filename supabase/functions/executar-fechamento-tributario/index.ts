@@ -12,6 +12,11 @@ import { corsHeadersPara } from '../_shared/cors.ts';
 import { getRequestId } from '../_shared/correlation.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
+import { fetchComTimeout } from '../_shared/resilience.ts';
+
+// Timeout do envio: mesmo fornecedor (Resend) e mesma ordem de grandeza do
+// `TIMEOUT_CANAL_MS` de monitor-health; evita um lote inteiro travar num envio.
+const RESEND_TIMEOUT_MS = 10000;
 const _FechamentoSchema = z.object({
   empresa_id: z.string().uuid(),
   ano: z.number().int().min(2000).max(2100),
@@ -295,7 +300,7 @@ Deno.serve(
             .maybeSingle();
           const dest = empresa?.email;
           if (dest) {
-            await fetch('https://api.resend.com/emails', {
+            await fetchComTimeout('https://api.resend.com/emails', {
               method: 'POST',
               headers: {
                 'Content-Type': 'application/json',
@@ -312,7 +317,8 @@ Deno.serve(
                 <p>Total apurado: <strong>R$ ${totalApurado.toFixed(2)}</strong></p>
                 <p>Status: <strong>${allOk ? 'Concluído com sucesso' : 'Concluído com ressalvas'}</strong></p>`,
               }),
-            });
+              RESEND_TIMEOUT_MS
+            );
           }
         }
       } catch (e) {

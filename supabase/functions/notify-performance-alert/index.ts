@@ -8,7 +8,11 @@ import { VALIDATION_ERROR_CODE } from '../_shared/contract-response.ts';
 import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
 import { corsHeaders, corsHeadersPara } from '../_shared/cors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { withTimeout } from '../_shared/resilience.ts';
 import { alertShape, schema } from './schema.ts';
+
+// Mesmo fornecedor (Resend) de monitor-health: guarda de tempo na mesma ordem.
+const RESEND_TIMEOUT_MS = 10000;
 
 type AlertBody = { alert: AlertPayload } | AlertPayload;
 
@@ -116,22 +120,28 @@ export function createHandler(deps: HandlerDeps) {
         <p style="font-family:system-ui;font-size:12px;color:#666;margin-top:16px">Acesse o painel em <em>/admin/telemetria</em> para investigar.</p>
       `;
 
-      const resendRes = await deps.fetch('https://api.resend.com/emails', {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${resendKey}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          from: emailFrom,
-          to: emailTo
-            .split(',')
-            .map((item) => item.trim())
-            .filter(Boolean),
-          subject: `${title}: ${summary.slice(0, 80)}`,
-          html,
-        }),
-      });
+      // `deps.fetch` continua preservando a injeção; a guarda de tempo usa withTimeout.
+      const resendRes = await withTimeout(
+        (signal) =>
+          deps.fetch('https://api.resend.com/emails', {
+            method: 'POST',
+            headers: {
+              Authorization: `Bearer ${resendKey}`,
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              from: emailFrom,
+              to: emailTo
+                .split(',')
+                .map((item) => item.trim())
+                .filter(Boolean),
+              subject: `${title}: ${summary.slice(0, 80)}`,
+              html,
+            }),
+            signal,
+          }),
+        RESEND_TIMEOUT_MS
+      );
       results.email = { status: resendRes.status, ok: resendRes.ok };
     }
 

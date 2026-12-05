@@ -10,6 +10,11 @@ import { getRequestId, correlationHeaders } from '../_shared/correlation.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
+import { fetchComTimeout } from '../_shared/resilience.ts';
+
+// Timeout do envio: mesmo fornecedor (Resend) e mesma ordem de grandeza do
+// `TIMEOUT_CANAL_MS` de monitor-health; evita um lote inteiro travar num envio.
+const RESEND_TIMEOUT_MS = 10000;
 
 interface Agendamento {
   id: string;
@@ -87,7 +92,7 @@ async function enviarEmail(
 ): Promise<boolean> {
   const apiKey = Deno.env.get('RESEND_API_KEY');
   if (!apiKey) return false;
-  const res = await fetch('https://api.resend.com/emails', {
+  const { response: res, text: resText } = await fetchComTimeout('https://api.resend.com/emails', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
     body: JSON.stringify({
@@ -96,7 +101,9 @@ async function enviarEmail(
       subject: assunto,
       html: `${corpoHtml}<p><a href="${anexoUrl}">Baixar relatório PDF</a> (link válido por 7 dias)</p>`,
     }),
-  });
+  },
+    RESEND_TIMEOUT_MS
+  );
   return res.ok;
 }
 
