@@ -165,3 +165,55 @@ describe('ROUTE_META × título da página (N-082)', () => {
     expect(getRouteMenuLabel('/contas-pagar/bloqueios')).toBe('Cofre de Integridade');
   });
 });
+
+/**
+ * Etapa 193 / ACH-UI-07 - os nove painéis de operação existiam só por URL
+ * digitada. O item de menu é o que torna a tela alcançável, e o filtro de
+ * ROUTE_META.requiredRoles precisa esconder todos eles de quem não é admin.
+ */
+const PAINEIS_OPERACAO = [
+  '/admin/bloat-monitor',
+  '/admin/compliance',
+  '/admin/filtros-compartilhados',
+  '/admin/scim-audit',
+  '/admin/sre',
+  '/admin/sso',
+  '/admin/sso-events',
+  '/admin/system-health',
+  '/audit-sso-profile-sync',
+] as const;
+
+describe('SidebarNavGroups - painéis de operação no menu (etapa 193)', () => {
+  it('administrador vê um link para cada um dos nove painéis', () => {
+    renderEm('/admin/sre');
+    for (const href of PAINEIS_OPERACAO) {
+      expect(document.querySelector(`a[href="${href}"]`), href).not.toBeNull();
+    }
+  });
+
+  it('quem não é admin não vê nenhum dos nove painéis', async () => {
+    vi.resetModules();
+    vi.doMock('@/hooks/useAuth', () => ({
+      useAuth: () => ({ user: { id: 'u2' }, hasRole: () => false }),
+    }));
+    const { SidebarNavGroups: SemAdmin } = await import('./SidebarNavGroups');
+    render(
+      <MemoryRouter initialEntries={['/admin/sre']}>
+        <SemAdmin collapsed={false} />
+      </MemoryRouter>
+    );
+    for (const href of PAINEIS_OPERACAO) {
+      expect(document.querySelector(`a[href="${href}"]`), href).toBeNull();
+    }
+    vi.doUnmock('@/hooks/useAuth');
+  });
+
+  it('os nove itens ficam dentro do grupo Administração, na ordem do metadado', () => {
+    const admin = navGroups.find((g) => g.id === 'admin');
+    expect(admin).toBeDefined();
+    const hrefs = admin!.items.map((i) => i.href);
+    const posicoes = PAINEIS_OPERACAO.map((href) => hrefs.indexOf(href));
+    expect(posicoes.every((p) => p >= 0)).toBe(true);
+    expect(posicoes).toEqual([...posicoes].sort((a, b) => a - b));
+  });
+});

@@ -36,6 +36,9 @@ import {
   Tag,
   Code2,
   ClipboardCheck,
+  Gauge,
+  Filter,
+  Activity,
 } from 'lucide-react';
 import { fiscalNavGroup } from './sidebarFiscalNavGroup';
 import type { NavGroup } from './sidebarNav.types';
@@ -162,6 +165,18 @@ export const navGroups: NavGroup[] = [
         highlight: true,
       },
       { icon: Code2, href: '/tributario/arquitetura' },
+      // Etapa 193 / ACH-UI-07: painéis de operação que existiam só por URL
+      // digitada. O rótulo sai de ROUTE_META (getRouteMenuLabel) e o filtro de
+      // papel já esconde tudo de quem não é admin. Ordem = ordem do metadado.
+      { icon: Gauge, href: '/admin/bloat-monitor' },
+      { icon: ClipboardCheck, href: '/admin/compliance' },
+      { icon: Filter, href: '/admin/filtros-compartilhados' },
+      { icon: Users, href: '/admin/scim-audit' },
+      { icon: Activity, href: '/admin/sre' },
+      { icon: Key, href: '/admin/sso' },
+      { icon: Key, href: '/admin/sso-events' },
+      { icon: Activity, href: '/admin/system-health' },
+      { icon: ScrollText, href: '/audit-sso-profile-sync' },
     ],
   },
 ];
