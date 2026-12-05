@@ -255,8 +255,8 @@ verify_jwt = true
 verify_jwt = true
 
 # verify_jwt=false: guard exigirPapel em codigo (usuario + papel admin + vinculo ativo a empresa)
+# verify_jwt=false: guard exigirPapel em codigo (usuario + papel admin + vinculo ativo a empresa)
 [functions.api-keys-manage]
-# O guard em código valida usuário, papel admin e vínculo ativo à empresa.
 verify_jwt = false
 
 # verify_jwt=false: monitor externo de uptime sem JWT - resposta publica so com status dos servicos
