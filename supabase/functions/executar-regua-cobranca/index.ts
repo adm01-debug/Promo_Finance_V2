@@ -15,6 +15,7 @@ import { createLogger } from '../_shared/observability.ts';
 import { contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
+import { segredosIguais } from '../_shared/auth-guard.ts';
 
 const log = createLogger('executar-regua-cobranca');
 
@@ -63,7 +64,7 @@ export const handler = withEdgeObservability('executar-regua-cobranca', async (r
     if (!supabaseUrl || !serviceRoleKey || !cronSecret)
       return res({ error: 'Configuração interna ausente' }, 500);
 
-    if (req.headers.get('x-cron-secret') !== cronSecret)
+    if (!segredosIguais(req.headers.get('x-cron-secret'), cronSecret))
       return res({ error: 'Não autorizado' }, 401);
 
     try {
