@@ -14,7 +14,7 @@ verify_jwt = false
 [functions.bitrix24-sync]
 verify_jwt = true
 
-# verify_jwt=false: Webhook p-blico Bitrix24 - recebe POST sem JWT de usu-rio; guard valida x-bitrix-secret antes de processar o payload.
+# verify_jwt=false: Webhook publico Bitrix24 - recebe POST do provedor sem JWT de usuario; authenticateWebhook (_shared/webhook-auth.ts) valida HMAC-SHA256 do corpo bruto em x-bitrix-signature ou token em x-webhook-token, falhando fechado em 503.
 [functions.bitrix24-webhook]
 verify_jwt = false
 
@@ -76,7 +76,7 @@ verify_jwt = false
 [functions.asaas-proxy]
 verify_jwt = false
 
-# verify_jwt=false: Webhook p-blico Asaas - recebe notifica--es de pagamento do provedor sem JWT; guard valida HMAC da assinatura Asaas antes de processar.
+# verify_jwt=false: Webhook publico Asaas - recebe notificacoes de pagamento do provedor sem JWT; guard compara token estatico no header asaas-access-token com segredosIguais e responde 503 se ASAAS_WEBHOOK_TOKEN estiver ausente (nao ha HMAC).
 [functions.asaas-webhook]
 verify_jwt = false
 
@@ -84,7 +84,7 @@ verify_jwt = false
 [functions.bling-proxy]
 verify_jwt = false
 
-# verify_jwt=false: Webhook p-blico Bling - recebe notifica--es de eventos ERP sem JWT; guard valida x-bling-secret antes de processar.
+# verify_jwt=false: Webhook publico Bling - recebe notificacoes de eventos ERP sem JWT; authenticateWebhook (_shared/webhook-auth.ts) valida HMAC-SHA256 do corpo bruto em x-bling-signature-256 ou token em x-webhook-token, falhando fechado em 503.
 [functions.bling-webhook]
 verify_jwt = false
 
@@ -108,7 +108,7 @@ verify_jwt = false
 [functions.benchmarking-setorial]
 verify_jwt = false
 
-# verify_jwt=false: Guard via x-service-secret - chamada machine-to-machine pelo scheduler de alertas tribut-rios; sem JWT de usu-rio neste fluxo.
+# verify_jwt=false: Guard em codigo via exigirChamadaInterna (_shared/auth-guard.ts) - chamada machine-to-machine do scheduler de alertas tributarios, com x-cron-secret ou x-internal-secret vindo de integration_secrets; sem JWT de usuario neste fluxo.
 [functions.gerar-alertas-tributarios]
 verify_jwt = false
 
@@ -152,15 +152,15 @@ verify_jwt = false
 [functions.validate-ip-geo]
 verify_jwt = false
 
-# verify_jwt=false: Guard via x-service-secret - dispatcher SEFAZ chamado machine-to-machine pelo agendador de DFe; sem JWT de usu-rio neste fluxo.
+# verify_jwt=false: Guard em codigo comparando o header x-cron-secret - dispatcher SEFAZ chamado machine-to-machine pelo agendador de DFe; sem JWT de usuario neste fluxo.
 [functions.sefaz-dfe-dispatcher]
 verify_jwt = false
 
-# verify_jwt=false: Guard via x-mcp-secret ou service key - monitor de performance interno; sem JWT de usu-rio neste fluxo de observabilidade.
+# verify_jwt=false: Guard em codigo via exigirChamadaInterna (_shared/auth-guard.ts) - monitor de performance interno, autenticado por x-cron-secret ou x-internal-secret de integration_secrets; sem JWT de usuario neste fluxo de observabilidade.
 [functions.notify-performance-alert]
 verify_jwt = false
 
-# verify_jwt=false: Guard via x-service-secret - puxada de DFe chamada machine-to-machine pelo agendador SEFAZ; sem JWT de usu-rio neste fluxo.
+# verify_jwt=false: Guard em codigo comparando o header x-cron-secret - puxada de DFe chamada machine-to-machine pelo agendador SEFAZ; sem JWT de usuario neste fluxo.
 [functions.sefaz-dfe-puxar]
 verify_jwt = false
 
@@ -358,7 +358,7 @@ verify_jwt = true
 [functions.whatsapp-ai-analyzer]
 verify_jwt = true
 
-# verify_jwt=false: Webhook p-blico WhatsApp Evolution - recebe mensagens do provedor sem JWT de usu-rio; guard valida x-evolution-secret antes de processar.
+# verify_jwt=false: Webhook publico WhatsApp Evolution - recebe mensagens do provedor sem JWT de usuario; authenticateWebhook (_shared/webhook-auth.ts) valida HMAC-SHA256 do corpo bruto em x-signature ou token em x-webhook-token, falhando fechado em 503.
 [functions.whatsapp-webhook]
 verify_jwt = false
 
