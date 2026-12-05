@@ -17,7 +17,9 @@ import { readFileSync, writeFileSync, readdirSync, existsSync } from 'fs';
 
 const ARGS = process.argv.slice(2);
 if (ARGS.includes('--help') || ARGS.includes('-h')) {
-  console.log('Uso: node scripts/generate-env-manifest.mjs [--check]\n  (sem flag) regenera env.manifest.json\n  --check    compara com o arquivo em disco; exit 1 se desatualizado');
+  console.log(
+    'Uso: node scripts/generate-env-manifest.mjs [--check]\n  (sem flag) regenera env.manifest.json\n  --check    compara com o arquivo em disco; exit 1 se desatualizado'
+  );
   process.exit(0);
 }
 // Flag desconhecida aborta: um `--chek` digitado errado regenerava o arquivo
@@ -57,12 +59,48 @@ function fontes(raiz) {
 
 // Frontend vars — lidos de src/config/env.ts (fonte de verdade)
 const frontend = [
-  { name: 'VITE_SUPABASE_URL',            scope: 'frontend', required: true,  dest: 'vercel',   consumers: ['src/config/env.ts'] },
-  { name: 'VITE_SUPABASE_PUBLISHABLE_KEY',scope: 'frontend', required: true,  dest: 'vercel',   consumers: ['src/config/env.ts'] },
-  { name: 'VITE_SUPABASE_PROJECT_ID',     scope: 'frontend', required: true,  dest: 'vercel',   consumers: ['src/config/env.ts'] },
-  { name: 'VITE_BLING_CLIENT_ID',         scope: 'frontend', required: false, dest: 'vercel',   consumers: ['src/hooks/bling/useOAuth.ts'] },
-  { name: 'VITE_VAPID_PUBLIC_KEY',        scope: 'frontend', required: false, dest: 'vercel',   consumers: ['src/hooks/useWebPushSubscription.ts'] },
-  { name: 'VITE_SENTRY_DSN',              scope: 'frontend', required: false, dest: 'vercel',   consumers: ['src/config/env.ts', 'src/lib/error-tracking.ts'] },
+  {
+    name: 'VITE_SUPABASE_URL',
+    scope: 'frontend',
+    required: true,
+    dest: 'vercel',
+    consumers: ['src/config/env.ts'],
+  },
+  {
+    name: 'VITE_SUPABASE_PUBLISHABLE_KEY',
+    scope: 'frontend',
+    required: true,
+    dest: 'vercel',
+    consumers: ['src/config/env.ts'],
+  },
+  {
+    name: 'VITE_SUPABASE_PROJECT_ID',
+    scope: 'frontend',
+    required: true,
+    dest: 'vercel',
+    consumers: ['src/config/env.ts'],
+  },
+  {
+    name: 'VITE_BLING_CLIENT_ID',
+    scope: 'frontend',
+    required: false,
+    dest: 'vercel',
+    consumers: ['src/hooks/bling/useOAuth.ts'],
+  },
+  {
+    name: 'VITE_VAPID_PUBLIC_KEY',
+    scope: 'frontend',
+    required: false,
+    dest: 'vercel',
+    consumers: ['src/hooks/useWebPushSubscription.ts'],
+  },
+  {
+    name: 'VITE_SENTRY_DSN',
+    scope: 'frontend',
+    required: false,
+    dest: 'vercel',
+    consumers: ['src/config/env.ts', 'src/lib/error-tracking.ts'],
+  },
 ];
 // A lista acima é curada (required/consumers). Uma VITE_* lida em src/ e ainda
 // não catalogada entra como opcional — sem isso o gate `--check` não acusava
@@ -80,7 +118,13 @@ if (existsSync('src')) {
     }
   }
   for (const name of [...novas.keys()].sort()) {
-    frontend.push({ name, scope: 'frontend', required: false, dest: 'vercel', consumers: [...novas.get(name)].sort() });
+    frontend.push({
+      name,
+      scope: 'frontend',
+      required: false,
+      dest: 'vercel',
+      consumers: [...novas.get(name)].sort(),
+    });
   }
 }
 
@@ -100,6 +144,10 @@ const LEITURAS_DE_ENV = [
   // runtimeValue(deps.x, 'X') — indireção do mcp-query (valor injetado em
   // teste ou lido do env pelo nome do 2º argumento).
   /runtimeValue\([^,()]*,\s*['"`]([A-Z0-9_]+)['"`]\s*\)/g,
+  // env('X') — helper que recebe o leitor de env por parâmetro, como
+  // _shared/contador/assinatura.ts:19 (usado por convidar-contador e
+  // validar-token-contador, etapa 175).
+  /\benv\(\s*['"`]([A-Z0-9_]+)['"`]\s*\)/g,
 ];
 for (const e of readdirSync(funcsDir, { withFileTypes: true })) {
   if (!e.isDirectory() || DIR_DE_TESTE.test(e.name)) continue;
@@ -114,11 +162,16 @@ for (const e of readdirSync(funcsDir, { withFileTypes: true })) {
 // (resolveSecret tem fallback em integration_secrets — ausência é válida,
 // então entram como opcionais). ASAAS_WEBHOOK_SECRET não existe: o webhook
 // Asaas consome ASAAS_WEBHOOK_TOKEN, enxergado pelo scan de env.
-for (const prov of ['BLING','BITRIX24','WHATSAPP']) edgeSet.add(`${prov}_WEBHOOK_SECRET`);
+for (const prov of ['BLING', 'BITRIX24', 'WHATSAPP']) edgeSet.add(`${prov}_WEBHOOK_SECRET`);
 
 const autoProvided = new Set([
-  'SUPABASE_URL','SUPABASE_ANON_KEY','SUPABASE_SERVICE_ROLE_KEY',
-  'SUPABASE_DB_URL','SUPABASE_JWKS','SUPABASE_PUBLISHABLE_KEYS','SUPABASE_SECRET_KEYS',
+  'SUPABASE_URL',
+  'SUPABASE_ANON_KEY',
+  'SUPABASE_SERVICE_ROLE_KEY',
+  'SUPABASE_DB_URL',
+  'SUPABASE_JWKS',
+  'SUPABASE_PUBLISHABLE_KEYS',
+  'SUPABASE_SECRET_KEYS',
 ]);
 // Vars com fallback no código — ausência é estado válido, não config incompleta.
 const opcionais = new Set([
@@ -133,8 +186,7 @@ const opcionais = new Set([
   'MFA_ADMIN_ENFORCED',
   'NFE_CERT_MASTER_KEY_PREV',
   'SUPABASE_FUNCTION_NAME',
-  'CONTADOR_INVITE_SECRET',
-  // fallback de CONTADOR_INVITE_SECRET → service role (convidar/validar-token-contador)
+  // legado datado: só é usado quando CONTADOR_INVITE_SECRET está ausente
   'SUPABASE_JWT_SECRET',
   // compare-schemas (ferramenta dev sem chamador) responde 503 quando ausentes
   'SCHEMA_COMPARE_EXTERNAL_URL',
@@ -147,8 +199,10 @@ const opcionais = new Set([
   // credito-analise usa DEFAULT_CALLBACK_URL quando ausente (Champions de produção)
   'CHAMPIONS_CREDITO_CALLBACK_URL',
 ]);
-const edge = [...edgeSet].sort().map(name => ({
-  name, scope: 'edge', required: !autoProvided.has(name) && !opcionais.has(name),
+const edge = [...edgeSet].sort().map((name) => ({
+  name,
+  scope: 'edge',
+  required: !autoProvided.has(name) && !opcionais.has(name),
   dest: autoProvided.has(name) ? 'supabase_auto' : 'supabase_vault',
 }));
 
@@ -174,7 +228,9 @@ for (const wf of ciWorkflows) {
     for (const m of src.matchAll(/vars\.([A-Z0-9_]+)/g)) {
       ciVarSet.add(m[1]);
     }
-  } catch { /* workflow ausente — ignorar */ }
+  } catch {
+    /* workflow ausente — ignorar */
+  }
 }
 // Variáveis que só ativam features opt-in — funcionam ausentes (CI roda sem
 // snapshots autenticados e sem simulação em prod), logo não são obrigatórias.
@@ -188,8 +244,22 @@ const SECRETS_CI_OPT_IN = new Set([
   // settings-guard.yml passa `secrets.SETTINGS_GUARD_TOKEN || github.token`
   'SETTINGS_GUARD_TOKEN',
 ]);
-const ci = [...ciSet].sort(porNome).map(name => ({ name, scope: 'ci', required: !SECRETS_CI_OPT_IN.has(name), dest: 'github_actions' }));
-const ciVars = [...ciVarSet].sort(porNome).map(name => ({ name, scope: 'ci', required: !VARS_OPT_IN.has(name), dest: 'github_actions_vars' }));
+const ci = [...ciSet]
+  .sort(porNome)
+  .map((name) => ({
+    name,
+    scope: 'ci',
+    required: !SECRETS_CI_OPT_IN.has(name),
+    dest: 'github_actions',
+  }));
+const ciVars = [...ciVarSet]
+  .sort(porNome)
+  .map((name) => ({
+    name,
+    scope: 'ci',
+    required: !VARS_OPT_IN.has(name),
+    dest: 'github_actions_vars',
+  }));
 
 const freshVars = [...frontend, ...edge, ...ci, ...ciVars];
 
@@ -209,11 +279,18 @@ if (CHECK_MODE) {
   // var morta — o desenvolvedor configura algo que ninguém consome).
   const exemploPath = '.env.example';
   const exemploBruto = existsSync(exemploPath) ? readFileSync(exemploPath, 'utf8') : '';
-  const exemploChaves = [...new Set(exemploBruto.split('\n')
-    .map((l) => l.trim())
-    .filter((l) => l && !l.startsWith('#'))
-    .map((l) => l.split('=')[0].trim()))];
-  const frontendSemExemplo = freshVars.filter((v) => v.scope === 'frontend' && !exemploChaves.includes(v.name)).map((v) => v.name);
+  const exemploChaves = [
+    ...new Set(
+      exemploBruto
+        .split('\n')
+        .map((l) => l.trim())
+        .filter((l) => l && !l.startsWith('#'))
+        .map((l) => l.split('=')[0].trim())
+    ),
+  ];
+  const frontendSemExemplo = freshVars
+    .filter((v) => v.scope === 'frontend' && !exemploChaves.includes(v.name))
+    .map((v) => v.name);
   const nomesManifest = new Set(freshVars.map((v) => v.name));
   const exemploOrfas = exemploChaves.filter((n) => !nomesManifest.has(n));
   const exemploOk = frontendSemExemplo.length === 0 && exemploOrfas.length === 0;
@@ -223,27 +300,39 @@ if (CHECK_MODE) {
     process.exit(0);
   } else {
     if (frontendSemExemplo.length) {
-      console.error('✗ .env.example sem variável de frontend lida no código:', frontendSemExemplo.join(', '));
+      console.error(
+        '✗ .env.example sem variável de frontend lida no código:',
+        frontendSemExemplo.join(', ')
+      );
     }
     if (exemploOrfas.length) {
-      console.error('✗ .env.example com variável fora do manifest (ninguém consome):', exemploOrfas.join(', '));
+      console.error(
+        '✗ .env.example com variável fora do manifest (ninguém consome):',
+        exemploOrfas.join(', ')
+      );
     }
   }
   if (onDisk !== inMemory) {
-    console.error('✗ env.manifest.json desatualizado — execute: node scripts/generate-env-manifest.mjs');
-    const diskNames = (existing.vars ?? []).map(v => v.name);
-    const freshNames = freshVars.map(v => v.name);
-    const added = freshNames.filter(n => !diskNames.includes(n));
-    const removed = diskNames.filter(n => !freshNames.includes(n));
+    console.error(
+      '✗ env.manifest.json desatualizado — execute: node scripts/generate-env-manifest.mjs'
+    );
+    const diskNames = (existing.vars ?? []).map((v) => v.name);
+    const freshNames = freshVars.map((v) => v.name);
+    const added = freshNames.filter((n) => !diskNames.includes(n));
+    const removed = diskNames.filter((n) => !freshNames.includes(n));
     if (added.length) console.error('  Novas vars não registradas:', added.join(', '));
     if (removed.length) console.error('  Vars removidas do código:', removed.join(', '));
     // Mesmo conjunto de nomes e ainda assim diferente: atributo ou ordem.
     // dest na chave: o mesmo nome pode existir como secret E como variável do Actions.
     const chave = (v) => `${v.scope}:${v.dest}:${v.name}`;
     const emDisco = new Map((existing.vars ?? []).map((v) => [chave(v), JSON.stringify(v)]));
-    const alteradas = freshVars.filter((v) => emDisco.has(chave(v)) && emDisco.get(chave(v)) !== JSON.stringify(v));
-    if (alteradas.length) console.error('  Vars com atributos alterados:', alteradas.map((v) => v.name).join(', '));
-    if (!added.length && !removed.length && !alteradas.length) console.error('  Mesmas vars em ordem diferente (ou duplicadas).');
+    const alteradas = freshVars.filter(
+      (v) => emDisco.has(chave(v)) && emDisco.get(chave(v)) !== JSON.stringify(v)
+    );
+    if (alteradas.length)
+      console.error('  Vars com atributos alterados:', alteradas.map((v) => v.name).join(', '));
+    if (!added.length && !removed.length && !alteradas.length)
+      console.error('  Mesmas vars em ordem diferente (ou duplicadas).');
   }
   process.exit(1);
 }
@@ -251,10 +340,13 @@ if (CHECK_MODE) {
 const manifest = {
   generated: new Date().toISOString().split('T')[0],
   version: '1.1.0',
-  description: 'Inventário autoritativo de variáveis de ambiente. NÃO editar manualmente — execute: node scripts/generate-env-manifest.mjs',
+  description:
+    'Inventário autoritativo de variáveis de ambiente. NÃO editar manualmente — execute: node scripts/generate-env-manifest.mjs',
   vars: freshVars,
 };
 
 writeFileSync('env.manifest.json', JSON.stringify(manifest, null, 2) + '\n');
-const byScope = Object.fromEntries(['frontend','edge','ci'].map(s => [s, manifest.vars.filter(v => v.scope === s).length]));
+const byScope = Object.fromEntries(
+  ['frontend', 'edge', 'ci'].map((s) => [s, manifest.vars.filter((v) => v.scope === s).length])
+);
 console.log(`✓ env.manifest.json gerado: ${manifest.vars.length} vars ${JSON.stringify(byScope)}`);
