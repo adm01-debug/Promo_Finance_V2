@@ -65,8 +65,18 @@ function normalizeRole(value: RawAppRole): AppRole | null {
 function normalizeUserEmpresa(row: UserEmpresaQueryRow): UserEmpresaLink | null {
   const role = normalizeRole(row.role);
   if (!role || !APP_ROLES.includes(role)) return null;
-  const empresa = Array.isArray(row.empresa) ? row.empresa[0] : row.empresa;
-  if (!empresa) return null;
+  const bruto = Array.isArray(row.empresa) ? row.empresa[0] : row.empresa;
+  // A policy de `empresas` esconde a empresa de quem não é operacional,
+  // financeiro ou admin (visualizador vê o vínculo, não o join). Descartar o
+  // vínculo aqui fazia `vinculos.length === 0` e a tela caía em "nenhuma
+  // empresa vinculada" mesmo com vínculo ativo. Mantém o vínculo com o
+  // empresa_id e um resumo mínimo; nome/CNPJ aparecem quando a RLS permitir.
+  const empresa: EmpresaSummary = bruto ?? {
+    id: row.empresa_id,
+    razao_social: '',
+    nome_fantasia: null,
+    cnpj: '',
+  };
 
   return {
     id: row.id,
