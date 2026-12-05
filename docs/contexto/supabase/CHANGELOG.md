@@ -2,6 +2,12 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-05 03:37 UTC
+
+- **cron jobs** adicionado (1): `60:p13-health-score-diario`
+- **functions** alterado (1): `public.gerar_contas_recorrentes()`
+- **migrations** adicionado (2): `20261208090000_fix_total_gerado_por_recorrente`, `20261208091000_agenda_p13_health_score`
+
 ## 2026-12-04 22:00 UTC
 
 - **functions** adicionado (1): `public.criar_acordo_parcelamento(p_empresa_id uuid, p_acordo jsonb, p_parcelas jsonb, p_contas_receber_ids uuid[])`

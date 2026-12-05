@@ -8,6 +8,7 @@ DECLARE
   v_data      DATE;
   v_limite    DATE := CURRENT_DATE + INTERVAL '30 days';
   v_criadas   INTEGER := 0;
+  v_criadas_rec INTEGER;
   v_ref       DATE;
   v_dia       INTEGER;
   v_intervalo INTERVAL;
@@ -18,6 +19,8 @@ BEGIN
       AND data_inicio <= v_limite
       AND (data_fim IS NULL OR data_fim >= CURRENT_DATE)
   LOOP
+    v_criadas_rec := 0;
+
     v_intervalo := CASE v_rec.frequencia
       WHEN 'semanal'    THEN INTERVAL '7 days'
       WHEN 'quinzenal'  THEN INTERVAL '15 days'
@@ -59,6 +62,7 @@ BEGIN
           jsonb_build_object('pagamento_recorrente_id', v_rec.id, 'gerado_em', now())
         );
         v_criadas := v_criadas + 1;
+        v_criadas_rec := v_criadas_rec + 1;
       END IF;
 
       v_ref := (v_ref + v_intervalo)::DATE;
@@ -67,7 +71,7 @@ BEGIN
     UPDATE public.pagamentos_recorrentes
        SET ultima_geracao = CURRENT_DATE,
            proxima_geracao = v_ref,
-           total_gerado    = total_gerado + v_criadas
+           total_gerado    = total_gerado + v_criadas_rec
      WHERE id = v_rec.id;
   END LOOP;
 

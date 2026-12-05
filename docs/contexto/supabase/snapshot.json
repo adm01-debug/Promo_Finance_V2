@@ -69192,6 +69192,15 @@
           "jobname": "enviar-relatorios-tributarios",
           "schedule": "5 * * * *",
           "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "\n  SELECT net.http_post(\n    url     := 'https://bwwbeyolnnzppeuhgkcd.supabase.co/functions/v1/calcular-health-score-operacional',\n    headers := jsonb_build_object(\n      'Content-Type',  'application/json',\n      'Authorization', 'Bearer ' || (SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = 'anon_key' LIMIT 1),\n      'x-cron-secret', (\n        SELECT valor FROM public.integration_secrets WHERE chave = 'p13_health_score_diario' LIMIT 1\n      )\n    ),\n    body    := '{}'::jsonb,\n    timeout_milliseconds := 60000\n  );\n  ",
+          "database": "postgres",
+          "jobid": 60,
+          "jobname": "p13-health-score-diario",
+          "schedule": "0 7 * * *",
+          "username": "postgres"
         }
       ]
     },
@@ -73565,7 +73574,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "72bf6098bee9ed1d",
+        "definition_sha": "51d03f065dec57e5",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -102467,6 +102476,16 @@
         "name": "rpc_criar_acordo_parcelamento",
         "statements": null,
         "version": "20261205180000"
+      },
+      {
+        "name": "fix_total_gerado_por_recorrente",
+        "statements": null,
+        "version": "20261208090000"
+      },
+      {
+        "name": "agenda_p13_health_score",
+        "statements": null,
+        "version": "20261208091000"
       }
     ],
     "policies": [

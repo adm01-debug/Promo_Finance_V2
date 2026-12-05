@@ -1122,3 +1122,5 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261203190000 | [rls_ocr_e_fechamentos_exige_papel](migrations/20261203190000_rls_ocr_e_fechamentos_exige_papel.sql) | 1 |
 | 20261203233000 | [rls_clientes_escrita_exige_papel](migrations/20261203233000_rls_clientes_escrita_exige_papel.sql) | 5 |
 | 20261205180000 | [rpc_criar_acordo_parcelamento](migrations/20261205180000_rpc_criar_acordo_parcelamento.sql) | 0 |
+| 20261208090000 | [fix_total_gerado_por_recorrente](migrations/20261208090000_fix_total_gerado_por_recorrente.sql) | 0 |
+| 20261208091000 | [agenda_p13_health_score](migrations/20261208091000_agenda_p13_health_score.sql) | 0 |
