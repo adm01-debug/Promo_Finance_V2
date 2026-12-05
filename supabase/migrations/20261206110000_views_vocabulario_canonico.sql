@@ -29,7 +29,15 @@ BEGIN;
 
 -- "Recebido" passa a ser status = 'pago' (o OR com o legado 'recebido' fica inerte
 -- depois do backfill da etapa 124).
-CREATE OR REPLACE VIEW public.vw_metricas_cobranca
+--
+-- DROP antes do CREATE: a premissa "mesma lista e ordem de colunas" não vale no
+-- replay do zero — a definição reproduzida pelas migrations é
+-- (empresa_id, taxa_inadimplencia, ticket_medio, total_cobrancas_mes), e
+-- CREATE OR REPLACE VIEW não renomeia coluna (42P16). Não há DROP/CREATE em
+-- produção porque lá a view já está neste formato; num banco novo, é o único
+-- caminho. Sem CASCADE: se algo depender da view, é melhor falhar alto.
+DROP VIEW IF EXISTS public.vw_metricas_cobranca;
+CREATE VIEW public.vw_metricas_cobranca
 WITH (security_invoker = true) AS
 SELECT empresa_id,
        date_trunc('month'::text, data_vencimento) AS mes,

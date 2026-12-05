@@ -35,7 +35,14 @@
 --   ALTER TABLE public.partidas_contabeis    DROP CONSTRAINT IF EXISTS fk_partidas_contabeis_empresa;
 --   ALTER TABLE public.boletos           DROP CONSTRAINT IF EXISTS fk_boletos_conta_receber;
 --   ALTER TABLE public.contas_receber    DROP CONSTRAINT IF EXISTS fk_contas_receber_vendedor;
---   ALTER TABLE public.transacoes_bancarias DROP CONSTRAINT IF EXISTS fk_transacoes_bancarias_categoria;
+--   -- Drift de replay: transacoes_bancarias.categoria_id existe em produção (drift
+-- estrutural documentado na issue #90) mas nenhuma migration a cria, então a FK
+-- quebrava num banco novo. ADD COLUMN IF NOT EXISTS alinha o replay a produção
+-- sem efeito no banco real.
+ALTER TABLE public.transacoes_bancarias
+  ADD COLUMN IF NOT EXISTS categoria_id uuid;
+
+ALTER TABLE public.transacoes_bancarias DROP CONSTRAINT IF EXISTS fk_transacoes_bancarias_categoria;
 --   DROP INDEX IF EXISTS public.idx_contas_pagar_transacao_conciliada_id_fk;
 --   DROP INDEX IF EXISTS public.idx_movimentacoes_transferencia_id_fk;
 --   DROP INDEX IF EXISTS public.idx_transferencias_movimentacao_id_fk;

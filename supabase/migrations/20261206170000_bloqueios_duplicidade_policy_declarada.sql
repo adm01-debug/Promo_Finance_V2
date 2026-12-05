@@ -49,6 +49,12 @@ DROP POLICY IF EXISTS "Empresas podem ver seus bloqueios" ON public.bloqueios_du
 
 DROP POLICY IF EXISTS "Empresa-based access" ON public.bloqueios_duplicidade;
 
+-- uid() sem schema resolve via search_path da SESSÃO. No replay do zero o
+-- search_path não inclui auth, e a policy quebrava em "function uid() does
+-- not exist". auth.uid() é a mesma função (é para lá que o search_path de
+-- produção resolve) e não depende do search_path de quem cria a policy.
+SET LOCAL search_path = public, auth, extensions, pg_catalog;
+
 CREATE POLICY "Empresa-based access" ON public.bloqueios_duplicidade
   AS PERMISSIVE
   FOR ALL

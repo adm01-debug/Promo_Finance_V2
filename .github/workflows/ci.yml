@@ -906,6 +906,52 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
   # ---------------------------------------------------------------------------
+  # Replay das migrations do zero (issue #90). O harness existe desde a PR #433
+  # mas nenhum workflow o chamava, então uma migration nova que quebrasse o
+  # replay só era descoberta em produção/Supabase Preview.
+  # ---------------------------------------------------------------------------
+  migrations-replay:
+    name: Replay das migrations do zero
+    # 1163 arquivos, cada um numa transação (como `supabase db push`). Medido
+    # localmente: ~3 min. 20 de folga cobre um runner mais lento sem mascarar
+    # travamento (o script tem timeout próprio por arquivo).
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # O replay precisa das BIBLIOTECAS das extensões que as migrations instalam
+      # sem tratamento de erro (pg_cron, uuid-ossp, pgcrypto,
+      # pg_stat_statements). `postgresql-16` sozinho não as traz — o script
+      # aborta nomeando o que falta em vez de reportar falha enganosa.
+      - name: Instalar Postgres 16 e as extensões do replay
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq \
+            postgresql-16 postgresql-16-cron postgresql-contrib
+          # pg_net nao tem pacote em Debian/Ubuntu; o script instala o stub
+          # versionado em scripts/db/extension-fixtures/ (cluster efemero).
+
+      - name: Rodar o replay
+        run: bash scripts/db/replay-migrations.sh
+
+      - name: Resumo
+        if: always()
+        run: |
+          {
+            echo '### Replay das migrations'
+            echo
+            if [ "${{ job.status }}" = "success" ]; then
+              echo 'Todas as migrations aplicam do zero num Postgres limpo.'
+            else
+              echo 'FALHOU: alguma migration nova nao aplica num banco vazio.'
+              echo 'Rode `bash scripts/db/replay-migrations.sh` localmente e veja a lista de FALHA.'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  # ---------------------------------------------------------------------------
   # Auditoria pós-merge — só roda em main após os gates reais passarem.
   # ---------------------------------------------------------------------------
   post-merge-audit:

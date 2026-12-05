@@ -18,6 +18,9 @@ CREATE TABLE IF NOT EXISTS public.bloqueios_duplicidade (
 
 ALTER TABLE public.bloqueios_duplicidade ENABLE ROW LEVEL SECURITY;
 
+-- IF NOT EXISTS: a policy já é criada por 20260508200043 quando a tabela nasce
+-- lá; este reparo roda também num banco onde ela já existe (replay do zero).
+DROP POLICY IF EXISTS "Empresas podem ver seus bloqueios" ON public.bloqueios_duplicidade;
 CREATE POLICY "Empresas podem ver seus bloqueios"
 ON public.bloqueios_duplicidade FOR SELECT
 USING (empresa_id IN (SELECT id FROM public.empresas WHERE ativo = true));

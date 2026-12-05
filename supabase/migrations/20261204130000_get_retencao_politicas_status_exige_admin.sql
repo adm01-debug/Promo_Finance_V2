@@ -26,7 +26,14 @@
 
 -- A guarda precisa RECUSAR, não devolver vazio: o painel trata null como lista
 -- vazia e o erro ficaria invisível. Por isso o corpo é plpgsql com RAISE 42501.
-CREATE OR REPLACE FUNCTION public.get_retencao_politicas_status()
+--
+-- DROP antes do CREATE: em produção a função está com RETURNS jsonb, mas a
+-- definição reproduzida pelo replay (20260730125918 / 20260825100000) é
+-- RETURNS TABLE(tabela text, ...). CREATE OR REPLACE não troca o tipo de
+-- retorno (42P13), então o replay do zero parava aqui. O DROP preserva os
+-- GRANTs abaixo, reaplicados explicitamente.
+DROP FUNCTION IF EXISTS public.get_retencao_politicas_status();
+CREATE FUNCTION public.get_retencao_politicas_status()
  RETURNS jsonb
  LANGUAGE plpgsql
  STABLE SECURITY DEFINER
@@ -52,3 +59,7 @@ BEGIN
   RETURN v_retorno;
 END
 $function$;
+
+-- O DROP acima leva os privilégios junto; repor exatamente os de produção.
+REVOKE ALL ON FUNCTION public.get_retencao_politicas_status() FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.get_retencao_politicas_status() TO authenticated, service_role;
