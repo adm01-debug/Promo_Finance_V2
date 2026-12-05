@@ -6,14 +6,12 @@ import {
   XCircle,
   Clock,
   ShieldCheck,
-  Zap,
   Globe,
   ArrowRight,
 } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Progress } from '@/components/ui/progress';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { BackButton } from '@/components/navigation/BackButton';
@@ -27,18 +25,6 @@ export default function StatusPage() {
       return data;
     },
     refetchInterval: 60000, // Refresh every minute
-  });
-
-  const { data: metrics } = useQuery({
-    queryKey: ['public-status-metrics'],
-    queryFn: async () => {
-      return {
-        uptime90d: 99.98,
-        latencyMs: healthData?.services?.database?.status === 'operational' ? 120 : 500,
-        incidents24h: 0,
-      };
-    },
-    enabled: !!healthData,
   });
 
   const dynamicServices = [
@@ -115,41 +101,6 @@ export default function StatusPage() {
           <p className="text-foreground/40 text-lg">
             Monitoramento neural de infraestrutura em tempo real.
           </p>
-        </div>
-
-        {/* Uptime Overview */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-          <Card className="bg-card/5 border-border backdrop-blur-xl">
-            <CardContent className="pt-6">
-              <p className="text-foreground/40 text-xs font-bold uppercase tracking-wider mb-1">
-                Uptime (90 dias)
-              </p>
-              <div className="text-3xl font-black text-primary">{metrics?.uptime90d}%</div>
-              <Progress value={99.98} className="h-1 mt-4 bg-card/10" />
-            </CardContent>
-          </Card>
-          <Card className="bg-card/5 border-border backdrop-blur-xl">
-            <CardContent className="pt-6">
-              <p className="text-foreground/40 text-xs font-bold uppercase tracking-wider mb-1">
-                Latência Média
-              </p>
-              <div className="text-3xl font-black text-foreground">{metrics?.latencyMs}ms</div>
-              <p className="text-[10px] text-success font-bold mt-2 flex items-center gap-1">
-                <Zap className="h-3 w-3" /> Excelente
-              </p>
-            </CardContent>
-          </Card>
-          <Card className="bg-card/5 border-border backdrop-blur-xl">
-            <CardContent className="pt-6">
-              <p className="text-foreground/40 text-xs font-bold uppercase tracking-wider mb-1">
-                Incidentes (24h)
-              </p>
-              <div className="text-3xl font-black text-foreground">{metrics?.incidents24h}</div>
-              <p className="text-[10px] text-foreground/40 mt-2 italic">
-                Nenhum problema detectado
-              </p>
-            </CardContent>
-          </Card>
         </div>
 
         {/* Services Status */}
