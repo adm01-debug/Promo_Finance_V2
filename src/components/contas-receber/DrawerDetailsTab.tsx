@@ -2,7 +2,7 @@ import { Building2, Copy, Shield } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { CalculadoraJurosMulta } from './CalculadoraJurosMulta';
-import { formatDate } from '@/lib/formatters';
+import { formatCurrency, formatDate } from '@/lib/formatters';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import type { ContaReceberWithRelations } from './ContasReceberTableRow';
@@ -15,7 +15,7 @@ interface Props {
   acordos: Tables<'acordos_parcelamento'>[];
 }
 
-export function DrawerDetailsTab({ conta, overdueDays }: Props) {
+export function DrawerDetailsTab({ conta, overdueDays, acordos }: Props) {
   const handleCopyPix = () => {
     if (conta.chave_pix) {
       navigator.clipboard.writeText(conta.chave_pix);
@@ -222,6 +222,36 @@ export function DrawerDetailsTab({ conta, overdueDays }: Props) {
           )}
         </div>
       </div>
+
+      {/* Etapa 147: o drawer já buscava os acordos vinculados à conta e
+          descartava o resultado; sem isso o operador não via que a cobrança
+          está suspensa por um parcelamento em vigor. */}
+      {acordos.length > 0 && (
+        <div className="space-y-2 px-1">
+          <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/60">
+            Acordos de parcelamento
+          </h4>
+          <div className="grid gap-2">
+            {acordos.map((acordo) => (
+              <div
+                key={acordo.id}
+                className="flex items-center justify-between gap-3 p-3 px-4 rounded-xl bg-card/5 border border-line"
+              >
+                <div className="min-w-0">
+                  <p className="text-sm font-semibold">{acordo.numero_acordo}</p>
+                  <p className="text-xs text-muted-foreground">
+                    {acordo.numero_parcelas}x de {formatCurrency(Number(acordo.valor_parcela ?? 0))}{' '}
+                    · 1º venc. {formatDate(acordo.data_primeiro_vencimento)}
+                  </p>
+                </div>
+                <span className="shrink-0 rounded-full border border-line px-3 py-1 text-[10px] font-black uppercase tracking-widest text-muted-foreground">
+                  {acordo.status}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Observações */}
       {conta.observacoes && (

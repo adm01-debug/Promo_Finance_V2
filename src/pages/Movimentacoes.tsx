@@ -1,12 +1,13 @@
 import { useState, useMemo, useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { List as FixedSizeList, useListRef, type RowComponentProps } from 'react-window';
 import { supabase } from '@/integrations/supabase/client';
 import { useHighlightFromUrl } from '@/hooks/useHighlightFromUrl';
 import { useVirtualListScrollRestoration } from '@/hooks/useVirtualListScrollRestoration';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
 import {
@@ -61,6 +62,14 @@ const COL_WIDTHS = {
   conciliada: 'w-[110px]',
 };
 
+export function origemHref(
+  mov: Pick<Movimentacao, 'conta_pagar_id' | 'conta_receber_id'>
+): string | null {
+  if (mov.conta_pagar_id) return `/contas-pagar?highlight=${mov.conta_pagar_id}`;
+  if (mov.conta_receber_id) return `/contas-receber?highlight=${mov.conta_receber_id}`;
+  return null;
+}
+
 function MovimentacaoRow({ mov }: { mov: Movimentacao }) {
   return (
     <TableRow data-highlight-id={mov.id}>
@@ -92,6 +101,18 @@ function MovimentacaoRow({ mov }: { mov: Movimentacao }) {
       >
         {mov.tipo === 'entrada' ? '+' : '-'}
         {formatCurrency(mov.valor)}
+      </TableCell>
+      {/* Etapa 137: a movimentação é dado derivado; aqui fica o caminho de
+          correção na origem. Sem título ou transferência vinculada não há
+          link — inventar destino enganaria quem audita o caixa. */}
+      <TableCell className={COL_WIDTHS.origem}>
+        {origemHref(mov) ? (
+          <Button asChild variant="link" className="h-auto p-0 text-xs">
+            <Link to={origemHref(mov)!}>Ver origem</Link>
+          </Button>
+        ) : (
+          <span className="text-xs text-muted-foreground">—</span>
+        )}
       </TableCell>
       <TableCell className={COL_WIDTHS.conciliada}>
         {mov.conciliada ? (
