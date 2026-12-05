@@ -427,12 +427,17 @@ jobs:
           fi
           echo "✅ Gate #35 aprovado."
 
-      - name: Gate — FK nova nasce com índice
+      - name: Gate — FK nova nasce com índice (produção, informativo)
         # Etapa 035 (ACH-DB-10): o Postgres não cria índice do lado filho de
         # uma FK. Sem ele, todo DELETE/UPDATE no pai varre a tabela filha para
-        # checar a constraint. O gate exige que a primeira coluna da FK seja a
-        # primeira coluna de algum índice válido da filha.
+        # checar a constraint.
+        #
+        # Este passo olha PRODUÇÃO e por isso NÃO é bloqueante: as migrations do
+        # PR só entram em produção pelo dono, então um índice novo do PR aparece
+        # aqui como pendência até lá. O gate bloqueante roda contra o replay, no
+        # job "Replay das migrations do zero", onde o estado é o do PR.
         if: ${{ steps.db_url_preflight.outputs.available == 'true' }}
+        continue-on-error: true
         env:
           DATABASE_URL: ${{ secrets.PROD_DB_URL }}
         run: |
@@ -440,11 +445,11 @@ jobs:
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 \
             -f scripts/integrity/17_fk_sem_indice.sql 2>&1 | tee fk_sem_indice.tsv
           if grep -qP '\tfail\t' fk_sem_indice.tsv; then
-            echo "::error::Gate de FK reprovado — foreign key sem índice na coluna."
+            echo "::warning::FK sem índice em produção (esperado enquanto a migration do PR não for aplicada)."
             grep -P '\tfail\t' fk_sem_indice.tsv
-            exit 1
+          else
+            echo "✅ Nenhuma FK sem índice em produção."
           fi
-          echo "✅ Gate de FK aprovado."
 
       - name: Gate #36 — Drift de índice no caminho financeiro
         # Compara o que as migrations declaram com o que existe em produção
@@ -976,6 +981,20 @@ jobs:
 
       - name: Rodar o replay
         run: bash scripts/db/replay-migrations.sh
+
+      - name: Gate — FK nova nasce com índice (replay)
+        # Mede o banco do replay, que é o estado que o PR entrega. Aqui sim é
+        # bloqueante: FK nova sem índice reprova antes do merge.
+        run: |
+          set -euo pipefail
+          psql -h /var/tmp/pgs -p 5433 -U postgres -d postgres -v ON_ERROR_STOP=1 \
+            -f scripts/integrity/17_fk_sem_indice.sql 2>&1 | tee fk_sem_indice_replay.tsv
+          if grep -qP '\tfail\t' fk_sem_indice_replay.tsv; then
+            echo "::error::Gate de FK reprovado no replay — foreign key sem índice na coluna."
+            grep -P '\tfail\t' fk_sem_indice_replay.tsv
+            exit 1
+          fi
+          echo "✅ Gate de FK aprovado no replay."
 
       - name: Resumo
         if: always()
