@@ -270,6 +270,18 @@ jobs:
         # Falha se novas funções chegarem sem validatePayload (Zod).
         run: bash scripts/security/zod-coverage.sh
 
+      - name: DDL silenciado em migration nova
+        # Etapa 146 (ACH-INT-03): CREATE INDEX dentro de DO/IF EXISTS ou de
+        # EXCEPTION ... THEN NULL faz a migration registrar sucesso sem criar o
+        # objeto — foi assim que se perderam a 20260508200043, 6 índices da
+        # 20261117204500 e os índices das etapas 144/145. A regra vale só para
+        # arquivo ADICIONADO pelo PR: as 63 migrations antigas com o padrão são
+        # história aplicada e não podem ser reescritas.
+        run: |
+          git fetch --no-tags origin main
+          node --test scripts/security/test-migration-ddl-silenciado.test.mjs
+          MIGRATIONS_BASE=FETCH_HEAD node scripts/security/migration-ddl-silenciado.mjs
+
       - name: Gate offline do banco canônico
         # Exercita os avaliadores com snapshots controlados. Não substitui a
         # verificação live executada pelo workflow Supabase Linter.
