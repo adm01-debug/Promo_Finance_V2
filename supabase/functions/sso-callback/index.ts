@@ -215,6 +215,11 @@ import { buildProfileSyncDelta } from './profile-sync-delta.ts';
 import { corsHeadersPara, origemCorsPermitida } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { fetchComTimeout } from '../_shared/resilience.ts';
+
+// Discovery OIDC roda no caminho critico do login: 5 s (metade dos 10 s da
+// validacao administrativa em sso-validate-config, que faz a MESMA chamada).
+const OIDC_DISCOVERY_TIMEOUT_MS = 5000;
 const log = createLogger('sso-callback');
 
 async function applyPipeline(opts: {
@@ -986,7 +991,12 @@ Deno.serve(
         let tokenEndpoint = provider.token_endpoint;
         let userinfoEndpoint = provider.userinfo_endpoint;
         if ((!tokenEndpoint || !userinfoEndpoint) && provider.discovery_url) {
-          const meta = await (await fetch(provider.discovery_url)).json();
+          const { text: metaText } = await fetchComTimeout(
+            provider.discovery_url,
+            {},
+            OIDC_DISCOVERY_TIMEOUT_MS
+          );
+          const meta = JSON.parse(metaText);
           tokenEndpoint ??= meta.token_endpoint;
           userinfoEndpoint ??= meta.userinfo_endpoint;
         }
