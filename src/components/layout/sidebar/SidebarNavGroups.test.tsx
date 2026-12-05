@@ -217,3 +217,54 @@ describe('SidebarNavGroups - painéis de operação no menu (etapa 193)', () => 
     expect(posicoes).toEqual([...posicoes].sort((a, b) => a - b));
   });
 });
+
+/**
+ * Etapa 194 / ACH-UI-07 - Hub PIX e Pagamentos Recorrentes existiam só por URL.
+ * O papel de cada item sai de ROUTE_META (etapa 191): /pagamentos-recorrentes
+ * exige admin|financeiro, /pix-hub não exige papel.
+ */
+describe('SidebarNavGroups - Hub PIX e Pagamentos Recorrentes (etapa 194)', () => {
+  it('admin vê as duas entradas no grupo Financeiro', () => {
+    renderEm('/financeiro');
+    expect(document.querySelector('a[href="/pix-hub"]')).not.toBeNull();
+    expect(document.querySelector('a[href="/pagamentos-recorrentes"]')).not.toBeNull();
+  });
+
+  it('financeiro vê as duas entradas', async () => {
+    vi.resetModules();
+    vi.doMock('@/hooks/useAuth', () => ({
+      useAuth: () => ({
+        user: { id: 'u3' },
+        hasRole: (r: string[]) => r.includes('financeiro'),
+      }),
+    }));
+    const { SidebarNavGroups: ComoFinanceiro } = await import('./SidebarNavGroups');
+    render(
+      <MemoryRouter initialEntries={['/financeiro']}>
+        <ComoFinanceiro collapsed={false} />
+      </MemoryRouter>
+    );
+    expect(document.querySelector('a[href="/pix-hub"]')).not.toBeNull();
+    expect(document.querySelector('a[href="/pagamentos-recorrentes"]')).not.toBeNull();
+    vi.doUnmock('@/hooks/useAuth');
+  });
+
+  it('visualizador vê /pix-hub, mas não /pagamentos-recorrentes', async () => {
+    vi.resetModules();
+    vi.doMock('@/hooks/useAuth', () => ({
+      useAuth: () => ({
+        user: { id: 'u4' },
+        hasRole: (r: string[]) => r.includes('visualizador'),
+      }),
+    }));
+    const { SidebarNavGroups: ComoVisualizador } = await import('./SidebarNavGroups');
+    render(
+      <MemoryRouter initialEntries={['/financeiro']}>
+        <ComoVisualizador collapsed={false} />
+      </MemoryRouter>
+    );
+    expect(document.querySelector('a[href="/pix-hub"]')).not.toBeNull();
+    expect(document.querySelector('a[href="/pagamentos-recorrentes"]')).toBeNull();
+    vi.doUnmock('@/hooks/useAuth');
+  });
+});

@@ -39,6 +39,8 @@ import {
   Gauge,
   Filter,
   Activity,
+  QrCode,
+  Repeat,
 } from 'lucide-react';
 import { fiscalNavGroup } from './sidebarFiscalNavGroup';
 import type { NavGroup } from './sidebarNav.types';
@@ -85,6 +87,10 @@ export const navGroups: NavGroup[] = [
       { icon: ArrowLeftRight, href: '/movimentacoes' },
       { icon: RefreshCcw, href: '/conciliacao' },
       { icon: Receipt, href: '/cobrancas' },
+      // Etapa 194 / ACH-UI-07: Hub PIX e Pagamentos Recorrentes estavam no ar
+      // sem porta de entrada no menu. Papéis vêm de ROUTE_META (etapa 191).
+      { icon: QrCode, href: '/pix-hub' },
+      { icon: Repeat, href: '/pagamentos-recorrentes' },
       { icon: BarChart3, href: '/fluxo-caixa' },
       { icon: Landmark, href: '/tesouraria' },
       { icon: Calculator, href: '/simulador-antecipacao' },
