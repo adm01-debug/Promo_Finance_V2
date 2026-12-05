@@ -947,7 +947,7 @@ jobs:
               echo 'Todas as migrations aplicam do zero num Postgres limpo.'
             else
               echo 'FALHOU: alguma migration nova nao aplica num banco vazio.'
-              echo 'Rode `bash scripts/db/replay-migrations.sh` localmente e veja a lista de FALHA.'
+              echo "Rode \`bash scripts/db/replay-migrations.sh\` localmente e veja a lista de FALHA."
             fi
           } >> "$GITHUB_STEP_SUMMARY"
 

@@ -94,6 +94,7 @@ const FUNCOES: ReadonlyArray<readonly [string, Kind, Auth, boolean]> = [
   ['detectar-anomalias-financeiras', 'json', 'jwt', true],
   ['digest-silenciamentos-erro', 'json', 'secret', false],
   ['enviar-alerta-email', 'json', 'secret', false],
+  ['enviar-sms-cobranca', 'json', 'jwt', false],
   ['enviar-bitrix24-tributario', 'json', 'jwt', false],
   ['enviar-convite-organizacao', 'json', 'jwt', true],
   ['enviar-digest-conformidade', 'json', 'jwt', true],

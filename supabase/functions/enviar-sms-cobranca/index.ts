@@ -1,7 +1,9 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.49.4";
-import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
-import { exigirInternaOuUsuario } from "../_shared/auth-guard.ts";
+import {
+  exigirInternaOuUsuario,
+  exigirVinculoEmpresa,
+} from "../_shared/auth-guard.ts";
 import { corsHeadersPara } from "../_shared/cors.ts";
 import { createLogger } from "../_shared/observability.ts";
 import { contextoErro, mensagemErro } from "../_shared/erros.ts";
@@ -9,6 +11,7 @@ import { problem } from "../_shared/http-errors.ts";
 import { fetchComTimeout } from "../_shared/resilience.ts";
 import { validatePayload } from "../_shared/validation.ts";
 import { montarMensagem, normalizarTelefoneE164 } from "./mensagem.ts";
+import { RequestSchema } from "./schema.ts";
 
 const log = createLogger("enviar-sms-cobranca");
 
@@ -27,20 +30,6 @@ const log = createLogger("enviar-sms-cobranca");
  * ("link gerado" não é envio): o chamador precisa distinguir enviado de
  * não-enviado para não marcar a cobrança como entregue.
  */
-const RemetenteSchema = z
-  .object({
-    conta_receber_id: z.string().uuid(),
-    mensagem: z.string().trim().min(1).max(480).optional(),
-  })
-  .strict();
-
-const LoteSchema = z
-  .object({
-    empresa_id: z.string().uuid(),
-    contas: z.array(RemetenteSchema).min(1).max(50),
-  })
-  .strict();
-
 const SMS_TIMEOUT_MS = 10000;
 
 type Provedor =
@@ -151,12 +140,23 @@ export const handler = async (req: Request): Promise<Response> => {
   try {
     const json = await req.json().catch(() => null);
     const payload = validatePayload(
-      LoteSchema,
+      RequestSchema,
       json,
       "enviar-sms-cobranca",
       req,
     );
     if (!payload.success) return payload.response;
+
+    // Chamador usuario (botao de cobranca) so opera na empresa a que pertence;
+    // a automacao interna (cron) ja e confiavel por construcao.
+    if (auth.dados.origem === "usuario" && auth.dados.userId) {
+      const vinculo = await exigirVinculoEmpresa(
+        auth.dados.userId,
+        payload.data.empresa_id,
+        req,
+      );
+      if (!vinculo.ok) return vinculo.resposta;
+    }
 
     const supabase = createClient(
       Deno.env.get("SUPABASE_URL")!,
@@ -262,4 +262,4 @@ export const handler = async (req: Request): Promise<Response> => {
   }
 };
 
-serve(handler);
+if (import.meta.main) serve(handler);
