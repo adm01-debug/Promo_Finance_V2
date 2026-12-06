@@ -1201,6 +1201,7 @@
     "useMemo",
     "useMotionValue",
     "useMutation",
+    "useN8nWorkflowConfigs",
     "useNavigate",
     "usePendingAnomaliasQueue",
     "usePendingAnomaliasQueueInfinite",
@@ -1244,6 +1245,7 @@
     "useConfirm",
     "useConflitoNotifier",
     "useLogAudit",
+    "useN8nWorkflowConfigs",
     "usePendingAnomaliasQueue",
     "usePendingAnomaliasQueueInfinite",
     "useProfilesByIds",
@@ -1341,7 +1343,7 @@
     "region",
     "status"
    ],
-   "arquivos_puxados": 176
+   "arquivos_puxados": 178
   },
   {
    "protegida": true,
@@ -1661,6 +1663,7 @@
     "useMemo",
     "useMotionValue",
     "useMutation",
+    "useN8nWorkflowConfigs",
     "useNavigate",
     "usePendingAnomaliasQueue",
     "usePendingAnomaliasQueueInfinite",
@@ -1700,6 +1703,7 @@
     "useAuth",
     "useConflitoNotifier",
     "useLogAudit",
+    "useN8nWorkflowConfigs",
     "usePendingAnomaliasQueue",
     "usePendingAnomaliasQueueInfinite",
     "useProfilesByIds",
@@ -1772,7 +1776,7 @@
     "region",
     "status"
    ],
-   "arquivos_puxados": 121
+   "arquivos_puxados": 123
   },
   {
    "protegida": true,
@@ -3543,7 +3547,7 @@
    ],
    "rpcs": [
     "confirmar_envio_cobranca",
-    "gerar_numero_acordo",
+    "criar_acordo_parcelamento",
     "processar_regua_cobranca",
     "registrar_auditoria_config"
    ],
@@ -3563,7 +3567,7 @@
     "system",
     "user"
    ],
-   "arquivos_puxados": 87
+   "arquivos_puxados": 88
   },
   {
    "protegida": true,
@@ -6503,8 +6507,11 @@
    "definida_em": "src/routes/adminRoutes.tsx",
    "redireciona": null,
    "hooks": [
+    "useAuth",
     "useCallback",
+    "useContext",
     "useEffect",
+    "useMemo",
     "useMotionValue",
     "useMutation",
     "useOpenFinance",
@@ -6517,6 +6524,7 @@
     "useUrlTab"
    ],
    "hooks_locais": [
+    "useAuth",
     "useOpenFinance",
     "useUrlTab"
    ],
@@ -6526,21 +6534,25 @@
     "frontend_performance_logs",
     "open_finance_consents",
     "webhook_simulation_results",
-    "webhook_simulation_runs"
+    "webhook_simulation_runs",
+    "webhooks_log"
    ],
    "rpcs": [],
    "edges": [
     "open-finance",
+    "webhook-replay",
     "webhook-simulator",
     "whatsapp-ia-proativo"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "admin",
+    "alert",
     "button",
     "progressbar"
    ],
-   "arquivos_puxados": 34
+   "arquivos_puxados": 39
   },
   {
    "protegida": true,
@@ -6745,7 +6757,9 @@
     "webauthn_credentials"
    ],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "sync-profile-to-bitrix"
+   ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
@@ -6753,7 +6767,7 @@
     "button",
     "dialog"
    ],
-   "arquivos_puxados": 30
+   "arquivos_puxados": 31
   },
   {
    "protegida": true,

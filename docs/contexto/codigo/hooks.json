@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 288,
+ "total": 289,
  "hooks": [
   {
    "arquivo": "src/components/admin/anomalia-preferences/useSaveAnomaliaPreferences.ts",
@@ -1169,16 +1169,17 @@
   {
    "arquivo": "src/hooks/useAcordosParcelamento.helpers.ts",
    "hooks_exportados": [],
-   "linhas": 22,
+   "linhas": 44,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_arquivos": [
-    "src/components/cobranca/AcordoParcelamentoDialog.tsx"
+    "src/components/cobranca/AcordoParcelamentoDialog.tsx",
+    "src/hooks/useAcordosParcelamento.ts"
    ],
    "coberto_por_testes": 0
   },
@@ -1187,7 +1188,7 @@
    "hooks_exportados": [
     "useAcordosParcelamento"
    ],
-   "linhas": 472,
+   "linhas": 468,
    "dominio": "hooks",
    "tabelas": [
     "acordos_parcelamento",
@@ -1195,7 +1196,7 @@
     "parcelas_acordo"
    ],
    "rpcs": [
-    "gerar_numero_acordo"
+    "criar_acordo_parcelamento"
    ],
    "edges": [],
    "hooks_internos": [
@@ -1955,7 +1956,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 122,
+   "usado_por": 123,
    "usado_por_arquivos": [
     "src/components/admin/AnomaliaToastHistorico.tsx",
     "src/components/admin/CronJobsStatus.tsx",
@@ -4903,6 +4904,28 @@
     "src/components/auth/MfaChallenge.tsx"
    ],
    "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useN8nWorkflowConfigs.ts",
+   "hooks_exportados": [
+    "useN8nWorkflowConfigs"
+   ],
+   "linhas": 130,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/admin/N8nWorkflowConfigsPanel.tsx"
+   ],
+   "coberto_por_testes": 0
   },
   {
    "arquivo": "src/hooks/useNegativacoes.ts",

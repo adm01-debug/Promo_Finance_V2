@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "772653ad1b884440e1fba1213306d3032d2c45bd",
+  "sha": "068ff6501afe791d1e47c7ce1fbc80dcee48c86d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-06 22:08 UTC",
-  "files_total": 4512,
-  "code_files": 4031,
-  "code_lines": 576850
+  "generated_at": "2026-12-06 22:28 UTC",
+  "files_total": 4519,
+  "code_files": 4037,
+  "code_lines": 578449
  },
  "version": "1.3.2",
- "facts_hash": "78d78c65563444b3",
+ "facts_hash": "a28e8cb8f791ccff",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -340,8 +340,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1479,
-   ".tsx": 1229,
+   ".ts": 1480,
+   ".tsx": 1234,
    ".sql": 1192,
    ".mjs": 69,
    ".py": 46,
@@ -62430,7 +62430,7 @@
      "get_cron_run_history",
      "log_audit"
     ],
-    "deps_count": 111
+    "deps_count": 114
    },
    {
     "path": "/admin/telemetria",
@@ -62758,11 +62758,10 @@
     ],
     "rpc_transitive": [
      "confirmar_envio_cobranca",
-     "gerar_numero_acordo",
      "processar_regua_cobranca",
      "registrar_auditoria_config"
     ],
-    "deps_count": 85
+    "deps_count": 86
    },
    {
     "path": "/compras",
@@ -63317,7 +63316,8 @@
      "frontend_performance_logs",
      "open_finance_consents",
      "webhook_simulation_results",
-     "webhook_simulation_runs"
+     "webhook_simulation_runs",
+     "webhooks_log"
     ],
     "invokes_transitive": [
      "open-finance",
@@ -63325,7 +63325,7 @@
      "whatsapp-ia-proativo"
     ],
     "rpc_transitive": [],
-    "deps_count": 33
+    "deps_count": 38
    },
    {
     "path": "/meu-perfil",
@@ -63339,7 +63339,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 29
+    "deps_count": 30
    },
    {
     "path": "/movimentacoes",
@@ -68755,7 +68755,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1070,
+  "components_count": 1074,
   "hooks": [
    {
     "name": "useContacts",
@@ -70080,6 +70080,10 @@
    {
     "name": "useMetricasAprendizadoIA",
     "file": "src/hooks/useMetricasAprendizadoIA.ts"
+   },
+   {
+    "name": "useN8nWorkflowConfigs",
+    "file": "src/hooks/useN8nWorkflowConfigs.ts"
    },
    {
     "name": "useNegativacoes",
@@ -71940,8 +71944,8 @@
   },
   {
    "module": "src/components",
-   "files": 1067,
-   "lines": 176679,
+   "files": 1071,
+   "lines": 177896,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -72025,6 +72029,7 @@
     "FiscalHealthBadge.tsx: FiscalHealthBadge",
     "GerenciadorPermissoes.tsx: GerenciadorPermissoes",
     "IpMaskToggle.tsx: IpMaskToggle",
+    "N8nWorkflowConfigsPanel.tsx: N8nWorkflowConfigsPanel",
     "PreviewAnomaliaToastDrawer.tsx: PreviewAnomaliaToastDrawer",
     "ResumosExecutivosTab.tsx: ResumosExecutivosTab",
     "SLOPanel.tsx: SLOPanel",
@@ -72042,8 +72047,7 @@
     "AnomaliaDetailCard.tsx: AnomaliaDetailCard",
     "ConflitoBannerCard.tsx: ConflitoBannerCard",
     "QueueProgressHeader.tsx: QueueProgressHeader",
-    "QueueStates.tsx: LoadingState, EmptyState, SummaryState, TransitionState",
-    "ReviewActionsBar.tsx: ReviewActionsBar"
+    "QueueStates.tsx: LoadingState, EmptyState, SummaryState, TransitionState"
    ],
    "docs": [
     "confirmacao-exclusao.supabase.test.tsx: E-117 - excluir só depois de confirmar, nos componentes que apagam direto pelo cliente Supabase: a lixeira abre o ConfirmDialog e o DELETE só sai no botão de confirmação; \"Cancelar\" não dispara DELETE.",
@@ -72051,7 +72055,7 @@
     "AnomaliasDetectadasPanel.helpers.ts: Helpers, constants e serialização de estado para AnomaliasDetectadasPanel. Extraído para reduzir o tamanho do componente principal (modularização #4).",
     "AutomacoesTab.tsx: COMPONENT: AutomacoesTab (P13) Status dos cron jobs ativos",
     "CronJobsStatus.tsx: COMPONENT: CronJobsStatus Observabilidade do cron tributário (admin-only)",
-    "useAnomaliasPanelDerivations.ts: Hook de derivações para AnomaliasDetectadasPanel — extrai memos pesados para reduzir o tamanho do componente principal (modularização #4)."
+    "N8nWorkflowConfigsPanel.tsx: COMPONENT: N8nWorkflowConfigsPanel Tela das configurações que a edge function `n8n-dispatch` lê para rotear eventos aos workflows do n8n. A tabela existia com RLS e zero linhas: sem cadastro, o dispatcher nunca envia nada."
    ],
    "deps": [
     "@hookform/resolvers",
@@ -72115,6 +72119,7 @@
     "src/components/admin/FiscalHealthBadge.tsx",
     "src/components/admin/GerenciadorPermissoes.tsx",
     "src/components/admin/IpMaskToggle.tsx",
+    "src/components/admin/N8nWorkflowConfigsPanel.tsx",
     "src/components/admin/PreviewAnomaliaToastDrawer.tsx",
     "src/components/admin/ResumosExecutivosTab.tsx",
     "src/components/admin/SLOPanel.tsx",
@@ -72122,6 +72127,7 @@
     "src/components/admin/WebhookSimulator.tsx",
     "src/components/admin/anomaliaPreferencePresets.ts",
     "src/components/admin/useAnomaliasPanelDerivations.ts",
+    "src/components/admin/__tests__/N8nWorkflowConfigsPanel.test.tsx",
     "src/components/admin/__tests__/fiscal-health-ibscbs.test.tsx",
     "src/components/admin/anomalia-preferences/AcoesSection.tsx",
     "src/components/admin/anomalia-preferences/DuracaoSection.tsx",
@@ -72167,9 +72173,7 @@
     "src/components/admin/sso/sandbox/RulesAppliedCard.tsx",
     "src/components/admin/sso/sandbox/SandboxBulkPanel.tsx",
     "src/components/admin/sso/sandbox/SandboxBulkPanel.types.ts",
-    "src/components/admin/sso/sandbox/SandboxBulkPanelProvedorSSO.tsx",
-    "src/components/admin/sso/sandbox/SandboxBulkSummary.tsx",
-    "src/components/admin/sso/sandbox/SandboxBulkTable.tsx"
+    "src/components/admin/sso/sandbox/SandboxBulkPanelProvedorSSO.tsx"
    ]
   },
   {
@@ -72232,8 +72236,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 382,
-   "lines": 57689,
+   "files": 383,
+   "lines": 57881,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -72400,7 +72404,7 @@
     "savedFiltersValidation.ts: AppRole, ALL_APP_ROLES, SharingValidationInput, NormalizedSharing, SavedFilterSharingError, isAppRole",
     "use-mobile.tsx: useIsMobile",
     "useAcoesRecomendadas.ts: AcaoRecomendada, useAcoesRecomendadas",
-    "useAcordosParcelamento.helpers.ts: simularParcelamento",
+    "useAcordosParcelamento.helpers.ts: simularParcelamento, mensagemDeFalha",
     "useAcordosParcelamento.ts: useAcordosParcelamento",
     "useAcordosParcelamento.types.ts: AcordoParcelamento, ParcelaAcordo, CreateAcordoData",
     "useAlertas.ts: LIMITE_ALERTAS_HEADER, PrioridadeAlerta, Alerta, buscarAlertas, useAlertas, useAlertasNaoLidos",
@@ -72781,8 +72785,8 @@
   },
   {
    "module": "src/pages",
-   "files": 286,
-   "lines": 48881,
+   "files": 287,
+   "lines": 49071,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -73572,9 +73576,6 @@
    "acordos_parcelamento": {
     "select": [
      "src/components/contas-receber/ContaReceberDetailDrawer.tsx",
-     "src/hooks/useAcordosParcelamento.ts"
-    ],
-    "insert": [
      "src/hooks/useAcordosParcelamento.ts"
     ],
     "update": [
@@ -75166,9 +75167,6 @@
     "select": [
      "src/hooks/useAcordosParcelamento.ts"
     ],
-    "insert": [
-     "src/hooks/useAcordosParcelamento.ts"
-    ],
     "ref": [
      "src/hooks/useAcordosParcelamento.ts"
     ],
@@ -76150,6 +76148,7 @@
    "webhooks_log": {
     "select": [
      "src/components/contas-receber/WebhookConfigPanel.tsx",
+     "src/components/integracoes/WebhookReplayPanel.tsx",
      "src/hooks/useExtratoWebhooks.ts",
      "supabase/functions/monitor-health/index.ts",
      "supabase/functions/webhook-replay/index.ts"
@@ -77470,7 +77469,16 @@
     "id"
    ],
    "webhooks_log": [
+    "attempts",
+    "created_at",
+    "error_message",
+    "event_type",
+    "external_id",
     "id",
+    "last_error_at",
+    "max_attempts",
+    "next_retry_at",
+    "source",
     "status"
    ]
   },
@@ -78072,9 +78080,6 @@
    "gerar_darf_retencoes": [
     "src/hooks/useRetencoesFonte.ts"
    ],
-   "gerar_numero_acordo": [
-    "src/hooks/useAcordosParcelamento.ts"
-   ],
    "get_bloat_history": [
     "src/pages/admin/AdminBloatMonitor.tsx"
    ],
@@ -78594,6 +78599,10 @@
    {
     "file": "src/hooks/useBulkActions.ts",
     "count": 1
+   },
+   {
+    "file": "src/hooks/useN8nWorkflowConfigs.ts",
+    "count": 5
    },
    {
     "file": "src/lib/optimistic-lock.ts",
@@ -80166,6 +80175,26 @@
    }
   ],
   "html_constraints": [
+   {
+    "file": "src/components/admin/N8nWorkflowConfigsPanel.tsx",
+    "field": "n8n-min",
+    "rules": "min, type=number, min=0, max=100, min"
+   },
+   {
+    "file": "src/components/admin/N8nWorkflowConfigsPanel.tsx",
+    "field": "n8n-max",
+    "rules": "max, type=number, min=0, max=100, max"
+   },
+   {
+    "file": "src/components/admin/N8nWorkflowConfigsPanel.tsx",
+    "field": "n8n-retry",
+    "rules": "type=number, min=0, max=10"
+   },
+   {
+    "file": "src/components/admin/N8nWorkflowConfigsPanel.tsx",
+    "field": "n8n-timeout",
+    "rules": "type=number, min=1000, max=60000, step=500"
+   },
    {
     "file": "src/components/aprovacoes/ConfiguracaoAprovacaoCard.tsx",
     "field": "valorMinimo",
@@ -82529,6 +82558,10 @@
     "msg": "Erro ao salvar permissões"
    },
    {
+    "file": "src/components/admin/N8nWorkflowConfigsPanel.tsx",
+    "msg": ";\nimport {\n  Dialog,\n  DialogContent,\n  DialogDescription,\n  DialogFooter,\n  DialogHeader,\n  DialogTitle,\n} from "
+   },
+   {
     "file": "src/components/admin/SilenciamentosExpirando.tsx",
     "msg": ";\nimport { Button } from "
    },
@@ -83585,6 +83618,10 @@
     "msg": "Selecione uma conta bancária"
    },
    {
+    "file": "src/components/integracoes/WebhookReplayPanel.tsx",
+    "msg": "${reenfileirados} reenfileirado(s); ${falhas.length} recusado(s): ${falhas[0].error ?? "
+   },
+   {
     "file": "src/components/integracoes/WhatsAppConfigPanel.tsx",
     "msg": "Informe um número para teste"
    },
@@ -83922,11 +83959,11 @@
    },
    {
     "file": "src/hooks/useAcordosParcelamento.ts",
-    "msg": "Erro ao cancelar acordo"
+    "msg": "Acordo não retornado pelo banco."
    },
    {
     "file": "src/hooks/useAcordosParcelamento.ts",
-    "msg": "Erro ao criar acordo de parcelamento"
+    "msg": "Erro ao cancelar acordo"
    },
    {
     "file": "src/hooks/useAcordosParcelamento.ts",
@@ -86567,6 +86604,10 @@
     "value": "user"
    },
    {
+    "file": "src/components/integracoes/WebhookReplayPanel.tsx",
+    "value": "admin"
+   },
+   {
     "file": "src/components/shared/saved-filters-bar/RoleCheckboxGroup.tsx",
     "value": "r"
    },
@@ -87185,6 +87226,18 @@
     "text": "*Regra:** ${d.regra}`);"
    },
    {
+    "file": "src/components/integracoes/WebhookReplayPanel.tsx",
+    "text": "* Teto do próprio contrato da função (`limit: z.number().max(500)`). */"
+   },
+   {
+    "file": "src/components/integracoes/WebhookReplayPanel.tsx",
+    "text": "Checar só `instanceof Error` esconderia o motivo real (ex.: \"permission"
+   },
+   {
+    "file": "src/components/integracoes/WebhookReplayPanel.tsx",
+    "text": "e invalidaria os dois `useMemo` abaixo (regra react-hooks/exhaustive-deps)."
+   },
+   {
     "file": "src/components/layout/VisualCorrectionOverlay.tsx",
     "text": "Renderiza somente quando explicitamente solicitado para evitar contaminar a UI do app."
    },
@@ -87349,8 +87402,16 @@
     "text": "1. Garantir que apenas papéis pertencentes ao enum global da aplicação"
    },
    {
+    "file": "src/hooks/useAcordosParcelamento.helpers.ts",
+    "text": "tinha como saber se o problema era permissão, dado faltando ou concorrência."
+   },
+   {
     "file": "src/hooks/useAcordosParcelamento.ts",
     "text": "o vencimento e todas as parcelas saíam um dia antes."
+   },
+   {
+    "file": "src/hooks/useAcordosParcelamento.ts",
+    "text": "era apenas logado, de modo que a régua seguia cobrando o cliente."
    },
    {
     "file": "src/hooks/useAcordosParcelamento.ts",
@@ -103945,6 +104006,16 @@
     "value": "20"
    },
    {
+    "file": "src/components/integracoes/WebhookReplayPanel.tsx",
+    "name": "LIMITE_LISTA",
+    "value": "50"
+   },
+   {
+    "file": "src/components/integracoes/WebhookReplayPanel.tsx",
+    "name": "LIMITE_LOTE",
+    "value": "500"
+   },
+   {
     "file": "src/components/layout/transitions/presets.ts",
     "name": "DEFAULT_DURATION",
     "value": "350"
@@ -104128,6 +104199,11 @@
     "file": "src/hooks/useManagedFilters.ts",
     "name": "DEBOUNCE_MS",
     "value": "500"
+   },
+   {
+    "file": "src/hooks/useN8nWorkflowConfigs.ts",
+    "name": "TABELA",
+    "value": "'n8n_workflow_configs'"
    },
    {
     "file": "src/hooks/usePreValidacaoSped.ts",
@@ -110760,6 +110836,60 @@
     "kind": "compara"
    },
    {
+    "file": "src/components/integracoes/WebhookReplayPanel.tsx",
+    "field": "tipo",
+    "value": "selecao",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/integracoes/WebhookReplayPanel.tsx",
+    "field": "tipo",
+    "value": "selecao",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/integracoes/WebhookReplayPanel.tsx",
+    "field": "tipo",
+    "value": "selecao",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/integracoes/WebhookReplayPanel.tsx",
+    "field": "tipo",
+    "value": "lote",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/integracoes/WebhookReplayPanel.tsx",
+    "field": "role",
+    "value": "admin",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/integracoes/WebhookReplayPanel.tsx",
+    "field": "status",
+    "value": "todos",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/integracoes/WebhookReplayPanel.tsx",
+    "field": "tipo",
+    "value": "selecao",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/integracoes/WebhookReplayPanel.tsx",
+    "field": "status",
+    "value": "todos",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/integracoes/WebhookReplayPanel.tsx",
+    "field": "status",
+    "value": "retrying",
+    "kind": "compara"
+   },
+   {
     "file": "src/components/integracoes/open-finance/OpenFinanceConnectDialog.tsx",
     "field": "status",
     "value": "active",
@@ -112503,12 +112633,6 @@
     "file": "src/hooks/useAcordosParcelamento.ts",
     "field": "status",
     "value": "pendente",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useAcordosParcelamento.ts",
-    "field": "status",
-    "value": "em_acordo",
     "kind": "escreve"
    },
    {
@@ -121742,6 +121866,12 @@
     "body": "if (!expr || expr.type === 'JSXEmptyExpression') return false; if (expr.type === 'JSXElement' || expr.type === 'JSXFragment') return temNome(expr); if (expr.type === 'ConditionalExpression') { return expressaoPodeSerTexto(expr.consequent) || expressaoPodeSerTexto(expr.alternate); } if (expr.type === 'LogicalExpression') return expressaoPodeSerTexto(expr.right); if (expr.type === 'Literal') return typeof expr.value === 'string' && expr.value.trim() !== ''; // Identificador, chamada, template etc. …"
    },
    {
+    "file": "src/components/admin/N8nWorkflowConfigsPanel.tsx",
+    "name": "urlValida",
+    "params": "valor: string",
+    "body": "try { const u = new URL(valor); return u.protocol === 'https:' || u.protocol === 'http:'; } catch { return false; }"
+   },
+   {
     "file": "src/components/admin/sso/SSOSandboxPanel.tsx",
     "name": "applyClaimsFromBulk",
     "params": "claims: Record<string, unknown>, base: { provider_id?: string; claim_mapping?: { email?: string; full_name?: string; gro",
@@ -122157,6 +122287,12 @@
    },
    {
     "file": "src/hooks/useAcordosParcelamento.ts",
+    "name": "parcela",
+    "params": "s",
+    "body": "numero_parcela: number; valor: number; data_vencimento: string; status: string;"
+   },
+   {
+    "file": "src/hooks/useAcordosParcelamento.ts",
     "name": "elegivel",
     "params": "i: number",
     "body": "marcadores[i] === null && lista[i].status === 'em_acordo';"
@@ -122262,6 +122398,12 @@
     "name": "calcularEconomia",
     "params": "baseCalculo: number",
     "body": "if (!incentivos) return 0; const incentivosAtivos = incentivos.filter((i) => i.ativo); let economiaTotal = 0; incentivosAtivos.forEach((incentivo) => { let economia = baseCalculo * (incentivo.limite_percentual / 100); if (incentivo.limite_valor && economia > incentivo.limite_valor) { economia = incentivo.limite_valor; } economiaTotal += economia; }); return economiaTotal;"
+   },
+   {
+    "file": "src/hooks/useN8nWorkflowConfigs.ts",
+    "name": "invalidar",
+    "params": "",
+    "body": "queryClient.invalidateQueries({ queryKey: CHAVE });"
    },
    {
     "file": "src/hooks/usePerDcomp.ts",
@@ -127298,6 +127440,26 @@
     "name": "não expõe token de rota sensível"
    },
    {
+    "file": "src/components/admin/__tests__/N8nWorkflowConfigsPanel.test.tsx",
+    "name": "N8nWorkflowConfigsPanel"
+   },
+   {
+    "file": "src/components/admin/__tests__/N8nWorkflowConfigsPanel.test.tsx",
+    "name": "avisa que o roteamento está parado quando não há automação cadastrada"
+   },
+   {
+    "file": "src/components/admin/__tests__/N8nWorkflowConfigsPanel.test.tsx",
+    "name": "cria a automação com os campos do formulário"
+   },
+   {
+    "file": "src/components/admin/__tests__/N8nWorkflowConfigsPanel.test.tsx",
+    "name": "pausa a automação pelo switch da linha"
+   },
+   {
+    "file": "src/components/admin/__tests__/N8nWorkflowConfigsPanel.test.tsx",
+    "name": "traduz o erro de RLS em vez de mostrar a mensagem do Postgres"
+   },
+   {
     "file": "src/components/admin/__tests__/fiscal-health-ibscbs.test.tsx",
     "name": "FiscalHealthBadge -- metrica IBS/CBS nao fabricada (etapa 57)"
    },
@@ -129154,6 +129316,46 @@
     "name": "continua enviando user_id no insert"
    },
    {
+    "file": "src/components/integracoes/__tests__/WebhookReplayPanel.test.tsx",
+    "name": "WebhookReplayPanel"
+   },
+   {
+    "file": "src/components/integracoes/__tests__/WebhookReplayPanel.test.tsx",
+    "name": "lê webhooks_log só nos status que a função aceita reenfileirar"
+   },
+   {
+    "file": "src/components/integracoes/__tests__/WebhookReplayPanel.test.tsx",
+    "name": "mostra o motivo da restrição a quem não é admin global, em vez de fila vazia"
+   },
+   {
+    "file": "src/components/integracoes/__tests__/WebhookReplayPanel.test.tsx",
+    "name": "reprocessa a seleção enviando os ids para webhook-replay"
+   },
+   {
+    "file": "src/components/integracoes/__tests__/WebhookReplayPanel.test.tsx",
+    "name": "reprocessa em lote deixando a função resolver os ids pelo filtro"
+   },
+   {
+    "file": "src/components/integracoes/__tests__/WebhookReplayPanel.test.tsx",
+    "name": "não dispara nada sem confirmação"
+   },
+   {
+    "file": "src/components/integracoes/__tests__/WebhookReplayPanel.test.tsx",
+    "name": "mostra o motivo real quando a função recusa"
+   },
+   {
+    "file": "src/components/integracoes/__tests__/WebhookReplayPanel.test.tsx",
+    "name": "avisa quando o lote não encontra nada elegível"
+   },
+   {
+    "file": "src/components/integracoes/__tests__/WebhookReplayPanel.test.tsx",
+    "name": "expõe o erro de leitura da fila em vez de mostrar fila vazia"
+   },
+   {
+    "file": "src/components/integracoes/__tests__/WebhookReplayPanel.test.tsx",
+    "name": "mostra estado vazio quando não há falha na fila"
+   },
+   {
     "file": "src/components/integracoes/__tests__/open-finance-sem-extrato-fabricado.test.tsx",
     "name": "painel do Open Finance não promete integração que não existe"
    },
@@ -129320,6 +129522,18 @@
    {
     "file": "src/components/layout/sidebar/SidebarNavGroups.test.tsx",
     "name": "o menu mostra para /contas-pagar/bloqueios o mesmo nome do título"
+   },
+   {
+    "file": "src/components/layout/sidebar/SidebarNavGroups.test.tsx",
+    "name": "cobertura do menu"
+   },
+   {
+    "file": "src/components/layout/sidebar/SidebarNavGroups.test.tsx",
+    "name": "toda rota com metadado aparece no menu (salvo o backlog declarado)"
+   },
+   {
+    "file": "src/components/layout/sidebar/SidebarNavGroups.test.tsx",
+    "name": "o backlog não guarda rota que já está no menu"
    },
    {
     "file": "src/components/layout/sidebar/ariaCurrentUnico.test.tsx",
@@ -132068,6 +132282,18 @@
    {
     "file": "src/hooks/__tests__/useAcordosParcelamento.criacao.test.tsx",
     "name": "aplica desconto e juros em centavos e fecha o total exato"
+   },
+   {
+    "file": "src/hooks/__tests__/useAcordosParcelamento.criacao.test.tsx",
+    "name": "criarAcordo — escrita transacional"
+   },
+   {
+    "file": "src/hooks/__tests__/useAcordosParcelamento.criacao.test.tsx",
+    "name": "cria tudo numa só chamada à RPC, sem insert/update diretos"
+   },
+   {
+    "file": "src/hooks/__tests__/useAcordosParcelamento.criacao.test.tsx",
+    "name": "mostra o motivo real quando a RPC recusa, em vez de erro genérico"
    },
    {
     "file": "src/hooks/__tests__/useAcordosParcelamento.pagamento-rateio.test.tsx",
@@ -147276,6 +147502,22 @@
    {
     "file": "src/pages/__tests__/Expert.confirmacao-exclusao.test.tsx",
     "name": "pede confirmação com o título; cancelar mantém, confirmar exclui"
+   },
+   {
+    "file": "src/pages/__tests__/MeuPerfil.telefone-bitrix.test.tsx",
+    "name": "MeuPerfil — telefone e espelho no CRM"
+   },
+   {
+    "file": "src/pages/__tests__/MeuPerfil.telefone-bitrix.test.tsx",
+    "name": "salva telefone e foto e manda os dois para o espelho no CRM"
+   },
+   {
+    "file": "src/pages/__tests__/MeuPerfil.telefone-bitrix.test.tsx",
+    "name": "grava null quando os campos ficam em branco"
+   },
+   {
+    "file": "src/pages/__tests__/MeuPerfil.telefone-bitrix.test.tsx",
+    "name": "mantém o perfil salvo quando a integração com o CRM falha"
    },
    {
     "file": "src/pages/__tests__/NotFound.voltar.test.tsx",
@@ -170143,6 +170385,16 @@
       "escreve:src/components/financeiro/TransferenciaDialog.tsx",
       "escreve:src/hooks/useFinancialOperations.ts"
      ],
+     "todos": [
+      "compara:src/components/integracoes/WebhookReplayPanel.tsx",
+      "compara:src/hooks/useNfeRecebidas.ts",
+      "compara:supabase/functions/credito-analise/index.ts",
+      "escreve:src/pages/tributario/NfeRecebidas.tsx"
+     ],
+     "retrying": [
+      "compara:src/components/integracoes/WebhookReplayPanel.tsx",
+      "compara:supabase/functions/monitor-health/index.ts"
+     ],
      "active": [
       "compara:src/components/integracoes/open-finance/OpenFinanceConnectDialog.tsx",
       "escreve:supabase/functions/open-finance/index.ts"
@@ -170290,14 +170542,13 @@
       "compara:src/components/ui/status-badge.tsx",
       "compara:src/pages/configuracoes/filtros-salvos/Badges.tsx"
      ],
-     "em_acordo": [
-      "compara:src/hooks/useAcordosParcelamento.ts",
-      "escreve:src/hooks/useAcordosParcelamento.ts",
-      "filtra:src/hooks/useAcordosParcelamento.ts"
-     ],
      "quitado": [
       "compara:src/hooks/useAcordosParcelamento.ts",
       "escreve:src/hooks/useAcordosParcelamento.ts"
+     ],
+     "em_acordo": [
+      "compara:src/hooks/useAcordosParcelamento.ts",
+      "filtra:src/hooks/useAcordosParcelamento.ts"
      ],
      "queued": [
       "escreve:src/hooks/useAnomaliaDetectionRun.ts",
@@ -170328,11 +170579,6 @@
      ],
      "falha": [
       "compara:src/hooks/useFinancialAlerts.tsx"
-     ],
-     "todos": [
-      "compara:src/hooks/useNfeRecebidas.ts",
-      "compara:supabase/functions/credito-analise/index.ts",
-      "escreve:src/pages/tributario/NfeRecebidas.tsx"
      ],
      "identificada": [
       "escreve:src/hooks/useOportunidadesElisao.ts",
@@ -170497,9 +170743,6 @@
      "unknown": [
       "escreve:supabase/functions/health/index.ts"
      ],
-     "retrying": [
-      "compara:supabase/functions/monitor-health/index.ts"
-     ],
      "dead": [
       "compara:supabase/functions/monitor-health/index.ts"
      ],
@@ -170560,6 +170803,7 @@
      "admin": [
       "compara:src/components/admin/GerenciadorPermissoes.tsx",
       "compara:src/components/contas-receber/WebhookDlqPanel.tsx",
+      "compara:src/components/integracoes/WebhookReplayPanel.tsx",
       "compara:src/hooks/AuthProvider.tsx",
       "compara:src/pages/Usuarios.tsx",
       "compara:supabase/functions/asaas-proxy/index.ts",
@@ -171008,6 +171252,13 @@
       "compara:src/components/fluxo-caixa/InsightsFluxoIA.tsx",
       "escreve:supabase/functions/analise-fluxo-ia/index.ts",
       "escreve:supabase/functions/insights-relatorio/index.ts"
+     ],
+     "selecao": [
+      "compara:src/components/integracoes/WebhookReplayPanel.tsx",
+      "escreve:src/components/integracoes/WebhookReplayPanel.tsx"
+     ],
+     "lote": [
+      "escreve:src/components/integracoes/WebhookReplayPanel.tsx"
      ],
      "critico": [
       "compara:src/components/nfe/AlertasRejeicao.tsx"
@@ -189724,6 +189975,13 @@
    },
    {
     "kind": "dinâmico",
+    "msg": "5 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
+    "where": [
+     "src/hooks/useN8nWorkflowConfigs.ts"
+    ]
+   },
+   {
+    "kind": "dinâmico",
     "msg": "2 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
     "where": [
      "src/lib/optimistic-lock.ts"
@@ -196581,6 +196839,42 @@
     "function IpMaskToggle"
    ]
   },
+  "src/components/admin/N8nWorkflowConfigsPanel.tsx": {
+   "path": "src/components/admin/N8nWorkflowConfigsPanel.tsx",
+   "lines": 345,
+   "exports": [
+    "function N8nWorkflowConfigsPanel"
+   ],
+   "errors": [
+    ";\nimport {\n  Dialog,\n  DialogContent,\n  DialogDescription,\n  DialogFooter,\n  DialogHeader,\n  DialogTitle,\n} from "
+   ],
+   "html_constraints": [
+    {
+     "field": "n8n-min",
+     "rules": "min, type=number, min=0, max=100, min"
+    },
+    {
+     "field": "n8n-max",
+     "rules": "max, type=number, min=0, max=100, max"
+    },
+    {
+     "field": "n8n-retry",
+     "rules": "type=number, min=0, max=10"
+    },
+    {
+     "field": "n8n-timeout",
+     "rules": "type=number, min=1000, max=60000, step=500"
+    }
+   ],
+   "doc": "COMPONENT: N8nWorkflowConfigsPanel Tela das configurações que a edge function `n8n-dispatch` lê para rotear eventos aos workflows do n8n. A tabela existia com RLS e zero linhas: sem cadastro, o dispatcher nunca envia nada.",
+   "calc_fns": [
+    {
+     "name": "urlValida",
+     "params": "valor: string",
+     "body": "try { const u = new URL(valor); return u.protocol === 'https:' || u.protocol === 'http:'; } catch { return false; }"
+    }
+   ]
+  },
   "src/components/admin/PreviewAnomaliaToastDrawer.tsx": {
    "path": "src/components/admin/PreviewAnomaliaToastDrawer.tsx",
    "lines": 329,
@@ -196700,6 +196994,19 @@
    "doc": "Hook de derivações para AnomaliasDetectadasPanel — extrai memos pesados para reduzir o tamanho do componente principal (modularização #4).",
    "hooks": [
     "useAnomaliasPanelDerivations"
+   ]
+  },
+  "src/components/admin/__tests__/N8nWorkflowConfigsPanel.test.tsx": {
+   "path": "src/components/admin/__tests__/N8nWorkflowConfigsPanel.test.tsx",
+   "lines": 140,
+   "is_test": true,
+   "doc": "Testes — N8nWorkflowConfigsPanel `n8n_workflow_configs` existia em produção com RLS, policy para admin/manager e zero linhas, e a edge function `n8n-dispatch` só envia evento para linha ativa dessa tabela. Sem tela, ninguém podia cadastrar: o roteamento ficava parado. Estes testes cobrem listar vazi …",
+   "tests": [
+    "N8nWorkflowConfigsPanel",
+    "avisa que o roteamento está parado quando não há automação cadastrada",
+    "cria a automação com os campos do formulário",
+    "pausa a automação pelo switch da linha",
+    "traduz o erro de RLS em vez de mostrar a mensagem do Postgres"
    ]
   },
   "src/components/admin/__tests__/fiscal-health-ibscbs.test.tsx": {
@@ -208821,6 +209128,102 @@
     "Selecione uma conta bancária"
    ]
   },
+  "src/components/integracoes/WebhookReplayPanel.tsx": {
+   "path": "src/components/integracoes/WebhookReplayPanel.tsx",
+   "lines": 447,
+   "exports": [
+    "function WebhookReplayPanel"
+   ],
+   "tables": [
+    {
+     "table": "webhooks_log",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "webhooks_log": [
+     "attempts",
+     "created_at",
+     "error_message",
+     "event_type",
+     "external_id",
+     "id",
+     "last_error_at",
+     "max_attempts",
+     "next_retry_at",
+     "source",
+     "status"
+    ]
+   },
+   "errors": [
+    "${reenfileirados} reenfileirado(s); ${falhas.length} recusado(s): ${falhas[0].error ?? "
+   ],
+   "params": [
+    {
+     "name": "LIMITE_LISTA",
+     "value": "50"
+    },
+    {
+     "name": "LIMITE_LOTE",
+     "value": "500"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "selecao",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "selecao",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "selecao",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "lote",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "admin",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "todos",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "selecao",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "todos",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "retrying",
+     "kind": "compara"
+    }
+   ],
+   "role_checks": [
+    "admin"
+   ],
+   "rule_comments": [
+    "* Teto do próprio contrato da função (`limit: z.number().max(500)`). */",
+    "Checar só `instanceof Error` esconderia o motivo real (ex.: \"permission",
+    "e invalidaria os dois `useMemo` abaixo (regra react-hooks/exhaustive-deps)."
+   ]
+  },
   "src/components/integracoes/WhatsAppConfigPanel.tsx": {
    "path": "src/components/integracoes/WhatsAppConfigPanel.tsx",
    "lines": 150,
@@ -208835,6 +209238,30 @@
    ],
    "side_effects": [
     "invoke("
+   ]
+  },
+  "src/components/integracoes/__tests__/WebhookReplayPanel.test.tsx": {
+   "path": "src/components/integracoes/__tests__/WebhookReplayPanel.test.tsx",
+   "lines": 210,
+   "is_test": true,
+   "rule_comments": [
+    "isAdmin daria true; o painel não deve usar isso"
+   ],
+   "doc": "A edge function `webhook-replay` existia em produção (admin-only, replay por ID ou em lote por origem/status) e NENHUM arquivo de src/ a invocava: webhook de cobrança em `failed`/`retrying` só saía da fila pelo cron, e não havia como forçar a reentrega depois de corrigir a causa.",
+   "tests": [
+    "WebhookReplayPanel",
+    "lê webhooks_log só nos status que a função aceita reenfileirar",
+    "mostra o motivo da restrição a quem não é admin global, em vez de fila vazia",
+    "reprocessa a seleção enviando os ids para webhook-replay",
+    "reprocessa em lote deixando a função resolver os ids pelo filtro",
+    "não dispara nada sem confirmação",
+    "mostra o motivo real quando a função recusa",
+    "avisa quando o lote não encontra nada elegível",
+    "expõe o erro de leitura da fila em vez de mostrar fila vazia",
+    "mostra estado vazio quando não há falha na fila"
+   ],
+   "side_effects": [
+    "asaas"
    ]
   },
   "src/components/integracoes/__tests__/open-finance-sem-extrato-fabricado.test.tsx": {
@@ -209134,7 +209561,7 @@
   },
   "src/components/layout/sidebar/SidebarNavGroups.test.tsx": {
    "path": "src/components/layout/sidebar/SidebarNavGroups.test.tsx",
-   "lines": 168,
+   "lines": 213,
    "is_test": true,
    "doc": "N-051 - o item da rota ativa recebe destaque visível (fundo + barra à esquerda), não só a cor do ícone; os demais itens ficam sem destaque.",
    "tests": [
@@ -209147,7 +209574,10 @@
     "bottom nav: rótulo explícito é abreviação contida no nome canônico",
     "o link renderizado mostra o mesmo nome do título da rota",
     "ROUTE_META × título da página (N-082)",
-    "o menu mostra para /contas-pagar/bloqueios o mesmo nome do título"
+    "o menu mostra para /contas-pagar/bloqueios o mesmo nome do título",
+    "cobertura do menu",
+    "toda rota com metadado aparece no menu (salvo o backlog declarado)",
+    "o backlog não guarda rota que já está no menu"
    ],
    "side_effects": [
     "asaas"
@@ -209199,7 +209629,7 @@
   },
   "src/components/layout/sidebar/sidebarNavGroupsData.ts": {
    "path": "src/components/layout/sidebar/sidebarNavGroupsData.ts",
-   "lines": 168,
+   "lines": 198,
    "exports": [
     "const navGroups"
    ],
@@ -215832,9 +216262,13 @@
   },
   "src/hooks/useAcordosParcelamento.helpers.ts": {
    "path": "src/hooks/useAcordosParcelamento.helpers.ts",
-   "lines": 23,
+   "lines": 45,
    "exports": [
-    "function simularParcelamento"
+    "function simularParcelamento",
+    "function mensagemDeFalha"
+   ],
+   "rule_comments": [
+    "tinha como saber se o problema era permissão, dado faltando ou concorrência."
    ],
    "doc": "Função utilitária para simular parcelamento",
    "calc_fns": [
@@ -215847,7 +216281,7 @@
   },
   "src/hooks/useAcordosParcelamento.ts": {
    "path": "src/hooks/useAcordosParcelamento.ts",
-   "lines": 473,
+   "lines": 469,
    "exports": [
     "function useAcordosParcelamento"
    ],
@@ -215859,18 +216293,6 @@
     {
      "table": "parcelas_acordo",
      "op": "select"
-    },
-    {
-     "table": "acordos_parcelamento",
-     "op": "insert,select"
-    },
-    {
-     "table": "parcelas_acordo",
-     "op": "insert"
-    },
-    {
-     "table": "contas_receber",
-     "op": "update"
     },
     {
      "table": "parcelas_acordo",
@@ -215914,25 +216336,22 @@
      "acordo_id",
      "status"
     ],
+    "acordos_parcelamento": [
+     "contas_receber_ids",
+     "id",
+     "valor_total_acordo"
+    ],
     "contas_receber": [
      "id",
      "metadata",
      "status",
      "valor",
      "valor_recebido"
-    ],
-    "acordos_parcelamento": [
-     "contas_receber_ids",
-     "id",
-     "valor_total_acordo"
     ]
    },
-   "rpc": [
-    "gerar_numero_acordo"
-   ],
    "errors": [
+    "Acordo não retornado pelo banco.",
     "Erro ao cancelar acordo",
-    "Erro ao criar acordo de parcelamento",
     "Erro ao registrar pagamento",
     "Parcela sem acordo vinculado",
     "Sem conta elegível para registrar o excedente da quitação do acordo",
@@ -215943,11 +216362,6 @@
     {
      "field": "status",
      "value": "pendente",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "em_acordo",
      "kind": "escreve"
     },
     {
@@ -216048,6 +216462,7 @@
    ],
    "rule_comments": [
     "o vencimento e todas as parcelas saíam um dia antes.",
+    "era apenas logado, de modo que a régua seguia cobrando o cliente.",
     "já líquido de desconto e com juros). Conta que já recebeu cota",
     "sobrar ALÉM de toda capacidade (acordo com juros acima do",
     "maior que valor é receita real (juros) e a convenção",
@@ -216061,6 +216476,11 @@
      "name": "buscarParcelas",
      "params": "acordoId: string",
      "body": "const { data, error } = await supabase .from('parcelas_acordo') .select('*') .eq('acordo_id', acordoId) .order('numero_parcela'); if (error) throw error; return data as ParcelaAcordo[];"
+    },
+    {
+     "name": "parcela",
+     "params": "s",
+     "body": "numero_parcela: number; valor: number; data_vencimento: string; status: string;"
     },
     {
      "name": "elegivel",
@@ -222993,6 +223413,32 @@
     "10"
    ]
   },
+  "src/hooks/useN8nWorkflowConfigs.ts": {
+   "path": "src/hooks/useN8nWorkflowConfigs.ts",
+   "lines": 131,
+   "exports": [
+    "interface N8nWorkflowConfig",
+    "interface N8nWorkflowConfigInput",
+    "function useN8nWorkflowConfigs"
+   ],
+   "dyn_from": 5,
+   "params": [
+    {
+     "name": "TABELA",
+     "value": "'n8n_workflow_configs'"
+    }
+   ],
+   "hooks": [
+    "useN8nWorkflowConfigs"
+   ],
+   "calc_fns": [
+    {
+     "name": "invalidar",
+     "params": "",
+     "body": "queryClient.invalidateQueries({ queryKey: CHAVE });"
+    }
+   ]
+  },
   "src/hooks/useNegativacoes.ts": {
    "path": "src/hooks/useNegativacoes.ts",
    "lines": 94,
@@ -227656,20 +228102,22 @@
   },
   "src/hooks/__tests__/useAcordosParcelamento.criacao.test.tsx": {
    "path": "src/hooks/__tests__/useAcordosParcelamento.criacao.test.tsx",
-   "lines": 114,
+   "lines": 157,
    "is_test": true,
    "errors": [
-    "parcelas_acordo não recebeu insert"
+    "criar_acordo_parcelamento não foi chamada"
    ],
    "rule_comments": [
     "*  - E-017: `new Date('yyyy-MM-dd')` é meia-noite UTC; em BRT o vencimento e"
    ],
-   "doc": "Testes — criação do acordo de parcelamento (E-017 e E-018 do plano de front). - E-017: `new Date('yyyy-MM-dd')` é meia-noite UTC; em BRT o vencimento e todas as parcelas eram gravados um dia antes ('2026-12-10' → '2026-12-09'). - E-018: divisão em float dava 33,34/33,34/33,32… e sobra na última parc …",
    "tests": [
     "criarAcordo — vencimentos e centavos",
     "grava a primeira parcela no dia informado, não no dia anterior",
     "divide 100,00 em 3 parcelas inteiras com a sobra nas primeiras",
-    "aplica desconto e juros em centavos e fecha o total exato"
+    "aplica desconto e juros em centavos e fecha o total exato",
+    "criarAcordo — escrita transacional",
+    "cria tudo numa só chamada à RPC, sem insert/update diretos",
+    "mostra o motivo real quando a RPC recusa, em vez de erro genérico"
    ]
   },
   "src/hooks/__tests__/useAcordosParcelamento.harness.tsx": {
@@ -244558,7 +245006,7 @@
   },
   "src/pages/AdminSystemHealth.tsx": {
    "path": "src/pages/AdminSystemHealth.tsx",
-   "lines": 294,
+   "lines": 296,
    "exports": [
     "function AdminSystemHealth"
    ],
@@ -246172,7 +246620,7 @@
   },
   "src/pages/Integracoes.tsx": {
    "path": "src/pages/Integracoes.tsx",
-   "lines": 254,
+   "lines": 268,
    "exports": [
     "function Integracoes"
    ],
@@ -246225,7 +246673,7 @@
   },
   "src/pages/MeuPerfil.tsx": {
    "path": "src/pages/MeuPerfil.tsx",
-   "lines": 173,
+   "lines": 219,
    "exports": [
     "function MeuPerfil"
    ],
@@ -246241,8 +246689,10 @@
    ],
    "table_cols": {
     "profiles": [
+     "avatar_url",
      "full_name",
-     "id"
+     "id",
+     "telefone"
     ]
    },
    "errors": [
@@ -246907,6 +247357,18 @@
    "tests": [
     "Expert - excluir conversa (E-117)",
     "pede confirmação com o título; cancelar mantém, confirmar exclui"
+   ]
+  },
+  "src/pages/__tests__/MeuPerfil.telefone-bitrix.test.tsx": {
+   "path": "src/pages/__tests__/MeuPerfil.telefone-bitrix.test.tsx",
+   "lines": 128,
+   "is_test": true,
+   "doc": "Testes — MeuPerfil: telefone, foto e espelho no CRM `profiles.telefone` e `profiles.avatar_url` existem em produção e estavam sempre nulos (0 de 3 perfis com telefone) porque a tela só editava o nome. A edge function `sync-profile-to-bitrix` espelha exatamente esses dois campos e devolvia `nothing_t …",
+   "tests": [
+    "MeuPerfil — telefone e espelho no CRM",
+    "salva telefone e foto e manda os dois para o espelho no CRM",
+    "grava null quando os campos ficam em branco",
+    "mantém o perfil salvo quando a integração com o CRM falha"
    ]
   },
   "src/pages/__tests__/NotFound.voltar.test.tsx": {
@@ -271435,10 +271897,73 @@
   }
  },
  "git": {
-  "sha": "772653ad1b884440e1fba1213306d3032d2c45bd",
+  "sha": "068ff6501afe791d1e47c7ce1fbc80dcee48c86d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "068ff65",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "docs: auditoria de UX e navegabilidade (160 melhorias priorizadas) (#769)",
+    "files": [
+     "docs/AUDITORIA_UX_NAVEGACAO.md"
+    ]
+   },
+   {
+    "sha": "763a0d3",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat: telas prontas de admin e financeiro passam a aparecer no menu (#765)",
+    "files": [
+     "src/components/layout/sidebar/SidebarNavGroups.test.tsx",
+     "src/components/layout/sidebar/sidebarNavGroupsData.ts"
+    ]
+   },
+   {
+    "sha": "9bcbf0a",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat: tela para reprocessar webhooks que falharam (webhook-replay) (#764)",
+    "files": [
+     "src/components/integracoes/WebhookReplayPanel.tsx",
+     "src/components/integracoes/__tests__/WebhookReplayPanel.test.tsx",
+     "src/pages/Integracoes.tsx"
+    ]
+   },
+   {
+    "sha": "e053a8f",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "fix: acordo de parcelamento passa a ser gravado em uma transação (#763)",
+    "files": [
+     "src/hooks/__tests__/useAcordosParcelamento.criacao.test.tsx",
+     "src/hooks/useAcordosParcelamento.helpers.ts",
+     "src/hooks/useAcordosParcelamento.ts"
+    ]
+   },
+   {
+    "sha": "89b37cb",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat: perfil aceita telefone e foto e espelha no CRM (#762)",
+    "files": [
+     "src/pages/MeuPerfil.tsx",
+     "src/pages/__tests__/MeuPerfil.telefone-bitrix.test.tsx"
+    ]
+   },
+   {
+    "sha": "d49205f",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat: tela de automações n8n ligada à edge function n8n-dispatch (#761)",
+    "files": [
+     "src/components/admin/N8nWorkflowConfigsPanel.tsx",
+     "src/components/admin/__tests__/N8nWorkflowConfigsPanel.test.tsx",
+     "src/hooks/useN8nWorkflowConfigs.ts",
+     "src/pages/AdminSystemHealth.tsx"
+    ]
+   },
    {
     "sha": "772653a",
     "date": "2026-12-06",
@@ -271694,80 +272219,12 @@
     "files": [
      "scripts/integrity/baseline/schema-counts.json"
     ]
-   },
-   {
-    "sha": "a09a221",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "chore: gate executavel do isolamento por empresa_id (etapa 001) (#697)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "scripts/integrity/16_isolamento_empresa.sql",
-     "scripts/integrity/README.md"
-    ]
-   },
-   {
-    "sha": "4befa41",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "docs: registra 3 divergências entre o status no plano e o que está no código (#688)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md"
-    ]
-   },
-   {
-    "sha": "a0ab245",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix: Voltar devolve a conciliação à transação em que o usuário estava (N-020) (#694)",
-    "files": [
-     "src/hooks/useVirtualListScrollRestoration.ts",
-     "src/pages/ConciliacaoPendentesConteudo.tsx",
-     "src/pages/__tests__/scroll-conciliacao-ao-voltar.test.ts"
-    ]
-   },
-   {
-    "sha": "d966552",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix: aba de Demonstrativos passa a viver na URL (N-024) (#693)",
-    "files": [
-     "src/pages/Demonstrativos.tsx",
-     "src/pages/__tests__/aba-demonstrativos-url.test.ts"
-    ]
-   },
-   {
-    "sha": "f996ffc",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix: data e número deixam de seguir o idioma do navegador (E-027) (#692)",
-    "files": [
-     "eslint-rules/no-locale-sem-idioma.js",
-     "eslint.config.js",
-     "src/components/contabilidade/elisao/ElisaoFiscalTab.tsx",
-     "src/components/demonstrativos/FonteDadosToggle.tsx",
-     "src/components/security/RateLimitDashboard.tsx",
-     "src/components/ui/chart.tsx",
-     "src/lib/__tests__/eslint-no-locale-sem-idioma.test.ts",
-     "src/pages/tributario/oportunidades-elisao/AlertasTab.tsx",
-     "src/pages/tributario/oportunidades-elisao/AuditoriaTab.tsx"
-    ]
-   },
-   {
-    "sha": "8a79942",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix: barra inferior marca o item certo em rota filha e ganha rótulos acessíveis (#691)",
-    "files": [
-     "src/components/layout/sidebar/MobileBottomNav.tsx",
-     "src/components/layout/sidebar/__tests__/MobileBottomNav.ativo.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    10
+    8
    ],
    [
     "scripts/integrity/baseline/schema-counts.json",
@@ -271786,63 +272243,63 @@
     3
    ],
    [
-    "scripts/integrity/README.md",
-    2
-   ],
-   [
     ".github/workflows/contexto.yml",
     2
    ],
    [
-    "src/components/layout/sidebar/sidebarFiscalNavGroup.ts",
+    "docs/AUDITORIA_UX_NAVEGACAO.md",
     1
    ],
    [
-    "src/components/reforma-tributaria/CalculoIvaPanel.tsx",
+    "src/components/layout/sidebar/SidebarNavGroups.test.tsx",
     1
    ],
    [
-    "src/components/reforma-tributaria/__tests__/CalculoIvaPanel.test.tsx",
+    "src/components/layout/sidebar/sidebarNavGroupsData.ts",
     1
    ],
    [
-    "src/hooks/useCalculoIva.ts",
+    "src/components/integracoes/WebhookReplayPanel.tsx",
     1
    ],
    [
-    "src/lib/navigation.ts",
+    "src/components/integracoes/__tests__/WebhookReplayPanel.test.tsx",
     1
    ],
    [
-    "src/pages/tributario/CalculoIva.tsx",
+    "src/pages/Integracoes.tsx",
     1
    ],
    [
-    "src/routes/reformaTributariaPages.ts",
+    "src/hooks/__tests__/useAcordosParcelamento.criacao.test.tsx",
     1
    ],
    [
-    "src/routes/reformaTributariaRoutes.tsx",
+    "src/hooks/useAcordosParcelamento.helpers.ts",
     1
    ],
    [
-    "scripts/integrity/baseline/expected-crons.json",
+    "src/hooks/useAcordosParcelamento.ts",
     1
    ],
    [
-    "scripts/integrity/baseline/allowed-anon-writes.json",
+    "src/pages/MeuPerfil.tsx",
     1
    ],
    [
-    "supabase/migrations/20261203233000_rls_clientes_escrita_exige_papel.sql",
+    "src/pages/__tests__/MeuPerfil.telefone-bitrix.test.tsx",
     1
    ],
    [
-    "supabase/functions/_shared/empresa-usuario.ts",
+    "src/components/admin/N8nWorkflowConfigsPanel.tsx",
     1
    ],
    [
-    "supabase/functions/_shared/empresa-usuario_test.ts",
+    "src/components/admin/__tests__/N8nWorkflowConfigsPanel.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/useN8nWorkflowConfigs.ts",
     1
    ]
   ]

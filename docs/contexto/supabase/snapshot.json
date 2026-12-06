@@ -302,7 +302,7 @@
         "is_default": true,
         "name": "main",
         "persistent": false,
-        "status": "FUNCTIONS_FAILED"
+        "status": "MIGRATIONS_FAILED"
       }
     ],
     "custom_hostname": null,
@@ -73690,10 +73690,6 @@
               "hits": 3
             },
             {
-              "file": "src/hooks/useAcordosParcelamento.ts",
-              "hits": 1
-            },
-            {
               "file": "supabase/migrations/20260825090000_hardening_seguranca_destino.sql",
               "hits": 1
             },
@@ -73702,7 +73698,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.criar_acordo_parcelamento"

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 997,
+ "total": 999,
  "orfaos": 29,
  "nomes_duplicados": {
   "Accordion": [
@@ -648,6 +648,22 @@
    "tabelas": [],
    "edges": [],
    "usado_por": 4,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/N8nWorkflowConfigsPanel.tsx",
+   "exports": [
+    "N8nWorkflowConfigsPanel"
+   ],
+   "export_default": null,
+   "linhas": 344,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useN8nWorkflowConfigs"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
    "orfao": false
   },
   {
@@ -7751,6 +7767,26 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/integracoes/WebhookReplayPanel.tsx",
+   "exports": [
+    "WebhookReplayPanel"
+   ],
+   "export_default": null,
+   "linhas": 446,
+   "dominio": "components/integracoes",
+   "hooks_locais": [
+    "useAuth"
+   ],
+   "tabelas": [
+    "webhooks_log"
+   ],
+   "edges": [
+    "webhook-replay"
+   ],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/integracoes/WhatsAppConfigPanel.tsx",
    "exports": [
     "WhatsAppConfigPanel"
@@ -11161,7 +11197,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 16,
+   "usado_por": 18,
    "orfao": false
   },
   {
@@ -11177,7 +11213,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 82,
+   "usado_por": 83,
    "orfao": false
   },
   {
@@ -11215,7 +11251,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 454,
+   "usado_por": 456,
    "orfao": false
   },
   {
@@ -11264,7 +11300,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 531,
+   "usado_por": 533,
    "orfao": false
   },
   {
@@ -11305,7 +11341,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 482,
+   "usado_por": 484,
    "orfao": false
   },
   {
@@ -11340,7 +11376,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 30,
+   "usado_por": 31,
    "orfao": false
   },
   {
@@ -11501,7 +11537,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 142,
+   "usado_por": 143,
    "orfao": false
   },
   {
@@ -11698,7 +11734,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 219,
+   "usado_por": 220,
    "orfao": false
   },
   {
@@ -11712,7 +11748,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 168,
+   "usado_por": 169,
    "orfao": false
   },
   {
@@ -12044,7 +12080,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 173,
+   "usado_por": 174,
    "orfao": false
   },
   {
@@ -12143,7 +12179,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 128,
+   "usado_por": 130,
    "orfao": false
   },
   {
@@ -12201,7 +12237,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 70,
+   "usado_por": 71,
    "orfao": false
   },
   {
@@ -12933,7 +12969,7 @@
     "AdminSystemHealth"
    ],
    "export_default": "AdminSystemHealth",
-   "linhas": 293,
+   "linhas": 295,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth"
@@ -14400,7 +14436,7 @@
     "Integracoes"
    ],
    "export_default": "Integracoes",
-   "linhas": 253,
+   "linhas": 267,
    "dominio": "pages",
    "hooks_locais": [
     "useUrlTab"
@@ -14446,7 +14482,7 @@
     "MeuPerfil"
    ],
    "export_default": "MeuPerfil",
-   "linhas": 172,
+   "linhas": 218,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth"
@@ -14454,7 +14490,9 @@
    "tabelas": [
     "profiles"
    ],
-   "edges": [],
+   "edges": [
+    "sync-profile-to-bitrix"
+   ],
    "usado_por": 1,
    "orfao": false
   },

@@ -2,11 +2,41 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "772653ad1b884440e1fba1213306d3032d2c45bd",
+  "commit": "068ff6501afe791d1e47c7ce1fbc80dcee48c86d",
   "branch": "main",
-  "data_commit": "2026-12-06T18:27:46-03:00",
+  "data_commit": "2026-12-06T18:28:13-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "068ff65",
+    "data": "2026-12-06",
+    "assunto": "docs: auditoria de UX e navegabilidade (160 melhorias priorizadas) (#769)"
+   },
+   {
+    "sha": "763a0d3",
+    "data": "2026-12-06",
+    "assunto": "feat: telas prontas de admin e financeiro passam a aparecer no menu (#765)"
+   },
+   {
+    "sha": "9bcbf0a",
+    "data": "2026-12-06",
+    "assunto": "feat: tela para reprocessar webhooks que falharam (webhook-replay) (#764)"
+   },
+   {
+    "sha": "e053a8f",
+    "data": "2026-12-06",
+    "assunto": "fix: acordo de parcelamento passa a ser gravado em uma transação (#763)"
+   },
+   {
+    "sha": "89b37cb",
+    "data": "2026-12-06",
+    "assunto": "feat: perfil aceita telefone e foto e espelha no CRM (#762)"
+   },
+   {
+    "sha": "d49205f",
+    "data": "2026-12-06",
+    "assunto": "feat: tela de automações n8n ligada à edge function n8n-dispatch (#761)"
+   },
    {
     "sha": "772653a",
     "data": "2026-12-06",
@@ -101,39 +131,9 @@
     "sha": "e41cbbe",
     "data": "2026-12-03",
     "assunto": "chore(deps): bumps pendentes do dependabot em uma única PR (#709)"
-   },
-   {
-    "sha": "4068f50",
-    "data": "2026-12-03",
-    "assunto": "docs(qa): matriz papel -> capacidade derivada das policies reais (etapa 015) (#708)"
-   },
-   {
-    "sha": "dc25f9e",
-    "data": "2026-12-03",
-    "assunto": "fix(ci): baseline de policies em 589 destrava o Quality Gate (#705)"
-   },
-   {
-    "sha": "0e517e1",
-    "data": "2026-12-03",
-    "assunto": "chore(deps): Bump actions/checkout from 5.1.0 to 7.0.1 (#666)"
-   },
-   {
-    "sha": "a463736",
-    "data": "2026-12-03",
-    "assunto": "fix: rascunho do onboarding tributário é por usuário, não por navegador (#681)"
-   },
-   {
-    "sha": "5f2a97c",
-    "data": "2026-12-03",
-    "assunto": "chore: regera baseline de contagens com a funcao criada em producao (#701)"
-   },
-   {
-    "sha": "a09a221",
-    "data": "2026-12-03",
-    "assunto": "chore: gate executavel do isolamento por empresa_id (etapa 001) (#697)"
    }
   ],
-  "arquivos_mudados_7d": 1131,
+  "arquivos_mudados_7d": 1140,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -157,11 +157,11 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 129
+    "mudancas": 131
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 129
+    "mudancas": 130
    },
    {
     "pasta": "src/components/reforma-tributaria",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/components/tributario",
-    "mudancas": 81
+    "mudancas": 80
    },
    {
     "pasta": "src/components/contas-receber",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 71
+    "mudancas": 73
    },
    {
     "pasta": "src/components/nfe",
@@ -207,11 +207,11 @@
    },
    {
     "arquivo": "bun.lock",
-    "mudancas": 20
+    "mudancas": 19
    },
    {
     "arquivo": "package.json",
-    "mudancas": 19
+    "mudancas": 18
    },
    {
     "arquivo": "scripts/integrity/baseline/expected-policies.json",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 220
+    "commits": 221
    },
    {
     "autor": "Claude",
@@ -309,29 +309,29 @@
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 12
+    "commits": 11
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 4476,
-  "arquivos_codigo": 2838,
-  "linhas_codigo": 500673,
+  "arquivos_total": 4483,
+  "arquivos_codigo": 2844,
+  "linhas_codigo": 502266,
   "rotas": 132,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
   "modulos": 131,
-  "componentes": 997,
-  "hooks": 288,
+  "componentes": 999,
+  "hooks": 289,
   "edge_functions": 114,
   "tabelas": 321,
   "migrations": 1117,
   "cron_jobs": 30,
-  "testes": 729,
+  "testes": 732,
   "workflows": 20,
   "scripts": 119,
-  "docs_md": 237
+  "docs_md": 238
  },
  "por_pasta": {
   "docs/auditoria-20260912": {
@@ -683,8 +683,8 @@
    "linhas": 190
   },
   "src/components": {
-   "arquivos": 1067,
-   "linhas": 175612
+   "arquivos": 1071,
+   "linhas": 176825
   },
   "src/config": {
    "arquivos": 3,
@@ -695,8 +695,8 @@
    "linhas": 712
   },
   "src/hooks": {
-   "arquivos": 382,
-   "linhas": 57307
+   "arquivos": 383,
+   "linhas": 57498
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -715,8 +715,8 @@
    "linhas": 68
   },
   "src/pages": {
-   "arquivos": 286,
-   "linhas": 48595
+   "arquivos": 287,
+   "linhas": 48784
   },
   "src/routes": {
    "arquivos": 19,
@@ -976,8 +976,7 @@
    "relatorio-diario-anomalias",
    "simular-presumido",
    "simular-real",
-   "simular-simples",
-   "sync-profile-to-bitrix"
+   "simular-simples"
   ],
   "edges_chamadas_sem_pasta": [
    "receive-credit-decision"
@@ -1146,6 +1145,7 @@
    "whatsapp_conversas"
   ],
   "rpcs_sem_definicao": [
+   "criar_acordo_parcelamento",
    "exec_sql",
    "get_cron_run_history",
    "pg_try_advisory_lock"

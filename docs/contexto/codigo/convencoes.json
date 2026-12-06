@@ -6,12 +6,12 @@
    "src/pages (129)"
   ],
   "componentes": [
-   "src/components (780)",
+   "src/components (782)",
    "src/pages (210)",
    "src/hooks (3)"
   ],
   "hooks": [
-   "src/hooks (251)",
+   "src/hooks (252)",
    "src/components (28)",
    "src/pages (5)"
   ],
@@ -21,7 +21,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (473)",
+   "co-localizado (__tests__) (476)",
    "outro (133)",
    "co-localizado (*.test) (79)"
   ],
@@ -33,7 +33,7 @@
    "scripts/ci (15)"
   ],
   "docs": [
-   "docs (58)",
+   "docs (59)",
    "(raiz) (19)",
    ".github (2)"
   ]
@@ -47,7 +47,7 @@
  },
  "barrels_index": 40,
  "extensao_componentes": [
-  ".tsx (997)"
+  ".tsx (999)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "feat: tela da calculadora de IVA (CBS+IBS) ligada à edge function calculo-iva (#760)",
-   "fix: baselines de integridade voltam a bater com produção (Gate #26) (#767)",
-   "fix(ci): baseline do Gate #26 volta a bater com produção (#744)",
-   "fix(db): escrita em clientes passa a exigir papel (etapa 041) (#713)",
-   "fix(deps): DOMPurify 3.4.18 -> 3.5.0 (GHSA-hrxw-jjj6-2g2j) (#715)"
+   "docs: auditoria de UX e navegabilidade (160 melhorias priorizadas) (#769)",
+   "feat: telas prontas de admin e financeiro passam a aparecer no menu (#765)",
+   "feat: tela para reprocessar webhooks que falharam (webhook-replay) (#764)",
+   "fix: acordo de parcelamento passa a ser gravado em uma transação (#763)",
+   "feat: perfil aceita telefone e foto e espelha no CRM (#762)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

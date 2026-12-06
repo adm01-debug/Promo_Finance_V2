@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2708)",
+   "TypeScript (2714)",
    "SQL (1192)",
-   "Markdown (237)",
+   "Markdown (238)",
    "JSON (96)",
    "JavaScript (86)",
    "Python (46)",
@@ -1011,6 +1011,11 @@
    "linhas": 323
   },
   {
+   "arquivo": "docs/AUDITORIA_UX_NAVEGACAO.md",
+   "titulo": "Auditoria de UX e Navegabilidade — Promo_Finance_V2",
+   "linhas": 794
+  },
+  {
    "arquivo": "docs/AUTOMACAO_LOCAL.md",
    "titulo": "Automação local — Promo_Finance_V2",
    "linhas": 177
@@ -1673,6 +1678,10 @@
     "arquivos": 2
    },
    {
+    "host": "n8n.exemplo.com",
+    "arquivos": 2
+   },
+   {
     "host": "phishing.example",
     "arquivos": 2
    },
@@ -1758,6 +1767,10 @@
    },
    {
     "host": "bwwbeyolnnzpckehlagr.supabase.co",
+    "arquivos": 1
+   },
+   {
+    "host": "cdn.exemplo.com",
     "arquivos": 1
    },
    {
@@ -2150,7 +2163,7 @@
   "papeis_no_codigo": [
    {
     "papel": "admin",
-    "ocorrencias": 24
+    "ocorrencias": 25
    },
    {
     "papel": "user",
@@ -2178,7 +2191,7 @@
    },
    {
     "papel": "financeiro",
-    "ocorrencias": 6
+    "ocorrencias": 7
    },
    {
     "papel": "visualizador",

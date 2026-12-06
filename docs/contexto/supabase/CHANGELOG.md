@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-06 22:30 UTC
+
+- **functions** alterado (1): `public.gerar_numero_acordo()`
+
 ## 2026-12-06 13:19 UTC
 
 - **functions** removido (1): `public.tmp_probe_045(x text)`

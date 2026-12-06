@@ -786,7 +786,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 321,
+   "usado_por": 323,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
@@ -865,7 +865,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 38,
+   "usado_por": 37,
    "usado_por_modulos": [
     "components/centros-custo",
     "components/cobranca",
@@ -2080,10 +2080,12 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 9,
+   "usado_por": 11,
    "usado_por_modulos": [
+    "components/integracoes",
     "components/usuarios",
-    "hooks"
+    "hooks",
+    "pages"
    ],
    "coberto_por_testes": 2,
    "orfao": false
@@ -5401,7 +5403,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 35,
+   "usado_por": 36,
    "usado_por_modulos": [
     "components/admin",
     "components/compliance",
@@ -9412,7 +9414,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 305,
+   "usado_por": 306,
    "usado_por_modulos": [
     "components/admin",
     "components/alertas",
@@ -9444,6 +9446,7 @@
     "components/fluxo-caixa",
     "components/fornecedores",
     "components/insights-ia",
+    "components/integracoes",
     "components/layout",
     "components/motion",
     "components/navigation",

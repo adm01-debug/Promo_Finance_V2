@@ -50256,7 +50256,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 3,
+   "usada_no_front": 4,
    "usada_em_edges": [
     "monitor-health",
     "webhook-replay"
@@ -50472,6 +50472,11 @@
    "usada_em": 1
   },
   {
+   "nome": "criar_acordo_parcelamento",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
    "nome": "delete_cron_job",
    "definida": true,
    "usada_em": 1
@@ -50518,11 +50523,6 @@
   },
   {
    "nome": "gerar_darf_retencoes",
-   "definida": true,
-   "usada_em": 1
-  },
-  {
-   "nome": "gerar_numero_acordo",
    "definida": true,
    "usada_em": 1
   },

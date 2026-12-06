@@ -16,9 +16,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-06 13:00:00 | succeeded | 0.43 | 1 row |
-| 2026-12-06 12:00:00 | succeeded | 0.21 | 1 row |
-| 2026-12-06 11:00:00 | succeeded | 0.33 | 1 row |
+| 2026-12-06 22:00:00 | succeeded | 0.52 | 1 row |
+| 2026-12-06 21:00:00 | succeeded | 0.18 | 1 row |
+| 2026-12-06 20:00:00 | succeeded | 0.20 | 1 row |
 
 
 ## 4 · cleanup-cron-logs
@@ -68,18 +68,18 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-06 13:00:00 | succeeded | 0.33 | 1 row |
-| 2026-12-06 12:30:00 | succeeded | 0.13 | 1 row |
-| 2026-12-06 12:00:00 | succeeded | 0.32 | 1 row |
+| 2026-12-06 22:30:00 | succeeded | 0.86 | 1 row |
+| 2026-12-06 22:00:00 | succeeded | 0.99 | 1 row |
+| 2026-12-06 21:30:00 | succeeded | 0.94 | 1 row |
 
 
 ## 12 · integrity-invariants-hourly
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-06 12:45:00 | succeeded | 0.20 | 1 row |
-| 2026-12-06 11:45:00 | succeeded | 0.16 | 1 row |
-| 2026-12-06 10:45:00 | succeeded | 0.69 | 1 row |
+| 2026-12-06 21:45:00 | succeeded | 0.60 | 1 row |
+| 2026-12-06 20:45:00 | succeeded | 0.76 | 1 row |
+| 2026-12-06 19:45:00 | succeeded | 0.63 | 1 row |
 
 
 ## 13 · maintain-monthly-partitions
@@ -125,9 +125,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-06 13:15:00 | succeeded | 0.07 | 1 row |
-| 2026-12-06 12:15:00 | succeeded | 0.09 | 1 row |
-| 2026-12-06 11:15:00 | succeeded | 0.04 | 1 row |
+| 2026-12-06 22:15:00 | succeeded | 0.10 | 1 row |
+| 2026-12-06 21:15:00 | succeeded | 0.08 | 1 row |
+| 2026-12-06 20:15:00 | succeeded | 0.08 | 1 row |
 
 
 ## 20 · snapshot-table-bloat-daily
@@ -168,9 +168,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-06 13:10:00 | succeeded | 1.15 | 1 row |
-| 2026-12-06 12:10:00 | succeeded | 1.01 | 1 row |
-| 2026-12-06 11:10:00 | succeeded | 1.06 | 1 row |
+| 2026-12-06 22:10:00 | succeeded | 16.09 | 1 row |
+| 2026-12-06 21:10:00 | succeeded | 2.35 | 1 row |
+| 2026-12-06 20:10:00 | succeeded | 2.49 | 1 row |
 
 
 ## 31 · daily-log-retention
@@ -186,27 +186,27 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-06 13:15:00 | succeeded | 0.02 | 1 row |
-| 2026-12-06 13:00:00 | succeeded | 0.12 | 1 row |
-| 2026-12-06 12:45:00 | succeeded | 0.06 | 1 row |
+| 2026-12-06 22:30:00 | succeeded | 0.04 | 1 row |
+| 2026-12-06 22:15:00 | succeeded | 0.06 | 1 row |
+| 2026-12-06 22:00:00 | succeeded | 0.15 | 1 row |
 
 
 ## 33 · webhook-retry-worker-1min
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-06 13:18:00 | succeeded | 0.01 | 1 row |
-| 2026-12-06 13:17:00 | succeeded | 0.01 | 1 row |
-| 2026-12-06 13:16:00 | succeeded | 0.01 | 1 row |
+| 2026-12-06 22:30:00 | succeeded | 0.04 | 1 row |
+| 2026-12-06 22:29:00 | succeeded | 0.01 | 1 row |
+| 2026-12-06 22:28:00 | succeeded | 0.02 | 1 row |
 
 
 ## 34 · auditar-acessos-cross-tenant
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-06 13:10:00 | succeeded | 0.04 | 1 row |
-| 2026-12-06 12:10:00 | succeeded | 0.08 | 1 row |
-| 2026-12-06 11:10:00 | succeeded | 0.08 | 1 row |
+| 2026-12-06 22:10:00 | succeeded | 0.13 | 1 row |
+| 2026-12-06 21:10:00 | succeeded | 0.10 | 1 row |
+| 2026-12-06 20:10:00 | succeeded | 0.04 | 1 row |
 
 
 ## 35 · capture-index-usage-daily
@@ -222,9 +222,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-06 13:00:00 | succeeded | 0.10 | 1 row |
-| 2026-12-06 12:30:00 | succeeded | 0.07 | 1 row |
-| 2026-12-06 12:00:00 | succeeded | 0.00 | 1 row |
+| 2026-12-06 22:30:00 | succeeded | 0.05 | 1 row |
+| 2026-12-06 22:00:00 | succeeded | 0.21 | 1 row |
+| 2026-12-06 21:30:00 | succeeded | 0.03 | 1 row |
 
 
 ## 40 · gerar-snapshots-conformidade-mensal
@@ -245,18 +245,18 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-06 12:30:00 | succeeded | 0.04 | 1 row |
-| 2026-12-06 11:30:00 | succeeded | 0.04 | 1 row |
-| 2026-12-06 10:30:00 | succeeded | 0.08 | 1 row |
+| 2026-12-06 22:30:00 | succeeded | 0.04 | 1 row |
+| 2026-12-06 21:30:00 | succeeded | 0.02 | 1 row |
+| 2026-12-06 20:30:00 | succeeded | 0.04 | 1 row |
 
 
 ## 44 · monitor-health-check
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-06 13:00:00 | succeeded | 0.05 | 1 row |
-| 2026-12-06 12:30:00 | succeeded | 0.05 | 1 row |
-| 2026-12-06 12:00:00 | succeeded | 0.07 | 1 row |
+| 2026-12-06 22:30:00 | succeeded | 0.03 | 1 row |
+| 2026-12-06 22:00:00 | succeeded | 0.05 | 1 row |
+| 2026-12-06 21:30:00 | succeeded | 0.12 | 1 row |
 
 
 ## 49 · marcar-contas-vencidas
@@ -272,9 +272,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-06 12:20:00 | succeeded | 0.01 | 1 row |
-| 2026-12-06 11:20:00 | succeeded | 0.01 | 1 row |
-| 2026-12-06 10:20:00 | succeeded | 0.01 | 1 row |
+| 2026-12-06 22:20:00 | succeeded | 0.04 | 1 row |
+| 2026-12-06 21:20:00 | succeeded | 0.02 | 1 row |
+| 2026-12-06 20:20:00 | succeeded | 0.01 | 1 row |
 
 
 ## 52 · sync-catalogo-ncm-nbs
@@ -333,9 +333,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-06 13:05:00 | succeeded | 0.01 | 1 row |
-| 2026-12-06 12:05:00 | succeeded | 0.03 | 1 row |
-| 2026-12-06 11:05:00 | succeeded | 0.01 | 1 row |
+| 2026-12-06 22:05:00 | succeeded | 0.03 | 1 row |
+| 2026-12-06 21:05:00 | succeeded | 0.04 | 1 row |
+| 2026-12-06 20:05:00 | succeeded | 0.04 | 1 row |
 
 
 ## 60 · p13-health-score-diario
@@ -350,14 +350,16 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-06 13:00:00 | succeeded | 0.09 | 1 row |
-| 2026-12-06 12:30:00 | succeeded | 0.04 | 1 row |
-| 2026-12-06 12:00:00 | succeeded | 0.02 | 1 row |
+| 2026-12-06 22:30:00 | succeeded | 0.07 | 1 row |
+| 2026-12-06 22:00:00 | succeeded | 0.29 | 1 row |
+| 2026-12-06 21:30:00 | succeeded | 0.05 | 1 row |
 
 
 ## 62 · p13-resumo-executivo-semanal
 
-_nenhum_
+| início (UTC) | status | duração (s) | mensagem |
+|---|---|---|---|
+| 2026-12-06 18:00:00 | succeeded | 0.09 | 1 row |
 
 
 ## 63 · p13-gerar-acoes-recomendadas
