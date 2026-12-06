@@ -1,4 +1,8 @@
 import {
+  Activity,
+  Database,
+  Gauge,
+  QrCode,
   LayoutDashboard,
   ArrowDownCircle,
   ArrowUpCircle,
@@ -95,6 +99,9 @@ export const navGroups: NavGroup[] = [
         highlight: true,
       },
       { icon: ShoppingCart, href: '/compras', highlight: true },
+      { icon: ArrowDownCircle, href: '/dashboard-receber' },
+      { icon: RefreshCcw, href: '/pagamentos-recorrentes' },
+      { icon: QrCode, href: '/pix-hub' },
     ],
   },
   fiscalNavGroup,
@@ -162,6 +169,29 @@ export const navGroups: NavGroup[] = [
         highlight: true,
       },
       { icon: Code2, href: '/tributario/arquitetura' },
+
+      { sectionHeader: 'Integrações', icon: Building2, href: '/bitrix24' },
+      { icon: ShoppingCart, href: '/bling' },
+
+      { sectionHeader: 'Observabilidade', icon: BarChart3, href: '/admin/telemetria' },
+      { icon: Activity, href: '/admin/system-health' },
+      { icon: Zap, href: '/admin/edge-health' },
+      { icon: Gauge, href: '/admin/sre' },
+      { icon: Database, href: '/admin/bloat-monitor' },
+
+      { sectionHeader: 'Identidade & SSO', icon: Key, href: '/admin/sso' },
+      { icon: ScrollText, href: '/admin/sso-events' },
+      { icon: ClipboardCheck, href: '/admin/scim-audit' },
+      { icon: RefreshCcw, href: '/audit-sso-profile-sync' },
+
+      { sectionHeader: 'Compliance & IA', icon: ShieldCheck, href: '/admin/compliance' },
+      { icon: Bot, href: '/admin/auditoria-ia' },
+      { icon: Brain, href: '/admin/insights-ia' },
+
+      { sectionHeader: 'Filtros & Notificações', icon: Tag, href: '/admin/filtros-compartilhados' },
+      { icon: Tag, href: '/configuracoes/filtros-salvos' },
+      { icon: Bell, href: '/configuracoes/notificacoes/sino' },
+      { icon: Bell, href: '/configuracoes/notificacoes/historico' },
     ],
   },
 ];
