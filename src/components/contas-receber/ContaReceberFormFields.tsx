@@ -52,7 +52,7 @@ export function ContaReceberFormFields({
   const isParcelado = form.watch('parcelado');
   const valorTotal = form.watch('valor');
   const numParcelas = form.watch('numero_parcelas') || 2;
-  const valorParcela = valorTotal && numParcelas ? valorTotal / numParcelas : 0;
+  const valorParcela =\n    valorTotal && numParcelas ? Math.round((valorTotal / numParcelas) * 100) / 100 : 0;
 
   return (
     <>
