@@ -147,7 +147,19 @@ export function ConciliacaoManualDialog({
       setSelectedLancamento(null);
       setSearch('');
     } catch (error: unknown) {
-      showError('Erro ao conciliar transação');
+      // 098: o banco recusa quando o valor da transação não fecha com o saldo
+      // em aberto do título. Sem mostrar o motivo, o usuário só via "erro".
+      const mensagem = error instanceof Error ? error.message : '';
+      if (mensagem.startsWith('conciliacao_')) {
+        const [codigo, detalhe] = mensagem.split(': ');
+        const dica =
+          codigo === 'conciliacao_titulo_sem_saldo'
+            ? 'Este título já está totalmente pago ou recebido.'
+            : detalhe || 'A transação não fecha com o saldo em aberto do título.';
+        showError(`Não foi possível conciliar. ${dica}`);
+      } else {
+        showError('Erro ao conciliar transação');
+      }
       logger.error('[ConciliacaoManualDialog] Erro ao conciliar:', error);
     } finally {
       setIsLoading(false);
