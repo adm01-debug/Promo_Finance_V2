@@ -226,6 +226,24 @@ jobs:
         # escritos em código; ReDoS exige padrão controlado por atacante. Prod é
         # build estático na Vercel: o servidor de dev e o runner de testes não
         # são implantados. Revisitar quando sair picomatch >4.0.7.
+        # GHSA-c6wh-w8c3-cv3g (glob <=14.0.5): padrão absoluto em `ignore` é
+        # silenciosamente ignorado quando `root`/`cwd` tem chaves no caminho.
+        # A versão afetada instalada é a 10.5.0, última da linha 10.x
+        # (dist-tag legacy-v10) — não há release corrigida dentro da faixa; o
+        # fix só existe em >=14.0.6. Entra por @sentry/vite-plugin >
+        # @sentry/bundler-plugins > glob e tailwindcss > sucrase > glob, ambas
+        # devDependency; `glob` não está em `dependencies`. A glob@14.0.6
+        # também instalada já não é afetada. Revisitar quando sucrase e
+        # @sentry/bundler-plugins subirem para glob >=14.0.6.
+        # GHSA-3924-r96c-gp9w (minimatch >=11.0.6 <=11.0.9): chave de
+        # prototype contorna a ponderação do cache compartilhado do matcher.
+        # Mesmos caminhos devDependency do GHSA-c859-jr93-m5j4 acima (eslint,
+        # eslint-plugin-import/-jsx-a11y/-react, typescript-eslint,
+        # @sentry/vite-plugin, tailwindcss > sucrase). O fix saiu na 11.0.10,
+        # fora da faixa que os consumidores pedem: forçar exigiria `overrides`
+        # sobre dependência transitiva, com os outros majors instalados
+        # (3.1.x, 9.0.9, 10.2.5) no mesmo override. Revisitar quando essas
+        # ferramentas pedirem minimatch >=11.0.10.
         run: >
           bun audit
           --ignore=GHSA-vfj7-8cjw-p6xm
@@ -244,6 +262,8 @@ jobs:
           --ignore=GHSA-c859-jr93-m5j4
           --ignore=GHSA-3g3m-2fjr-6pw4
           --ignore=GHSA-fc5q-39xc-vjpf
+          --ignore=GHSA-c6wh-w8c3-cv3g
+          --ignore=GHSA-3924-r96c-gp9w
 
       - name: External secret isolation guard
         # Impede que EXTERNAL_SUPABASE_SERVICE_ROLE_KEY seja lido fora da
