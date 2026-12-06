@@ -21,7 +21,7 @@ const corpoValido = (extra: Record<string, unknown> = {}) =>
       pedido_numero: "ORC-1",
       valor_total: 1500.5,
       vencimento: "2027-03-01",
-      cliente: { nome: "ACME", cnpj: "12.345.678/0001-90" },
+      cliente: { nome: "ACME", cnpj: "11.222.333/0001-81" },
       ...extra,
     },
   });
