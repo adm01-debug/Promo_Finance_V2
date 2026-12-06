@@ -1,5 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { supabaseDyn } from '@/lib/supabase-dynamic';
 import { useAuth } from '@/hooks/useAuth';
 import { toast } from 'sonner';
 import { logger } from '@/lib/logger';
@@ -12,6 +13,26 @@ import type {
   CreateAcordoData,
 } from './useAcordosParcelamento.types';
 import { todayISOLocal } from '@/lib/formatters';
+
+interface ParcelaNovoAcordo {
+  numero_parcela: number;
+  valor: number;
+  data_vencimento: string;
+  status: string;
+}
+
+/** Erros nomeados por `criar_acordo_parcelamento` viram texto para o usuário. */
+export function mensagemDeErroAcordo(bruto: string): string {
+  if (bruto.includes('forbidden_empresa_access')) return 'Sem acesso a esta empresa.';
+  if (bruto.includes('not_authenticated')) return 'Sessão expirada. Entre novamente.';
+  if (bruto.includes('acordo_sem_parcelas')) return 'O acordo precisa de ao menos uma parcela.';
+  if (bruto.includes('acordo_invalido')) return 'Dados do acordo incompletos.';
+  if (bruto.includes('contas_nao_marcadas'))
+    return 'Alguma conta selecionada não pôde ser marcada como em acordo. Nada foi gravado.';
+  if (bruto.includes('parcelas_nao_gravadas'))
+    return 'As parcelas não foram gravadas. Nada foi gravado.';
+  return bruto || 'Erro ao criar acordo de parcelamento.';
+}
 
 export function useAcordosParcelamento() {
   const { user } = useAuth();
@@ -58,40 +79,35 @@ export function useAcordosParcelamento() {
       const sobraCents = totalCents - parcelaCents * data.numero_parcelas;
       const valorParcela = centsToValue(parcelaCents + (sobraCents > 0 ? 1 : 0));
 
-      // Gerar número do acordo
-      const { data: numeroData, error: numeroError } = await supabase.rpc('gerar_numero_acordo');
-      if (numeroError) throw numeroError;
-
-      // Criar parcelas
-      const parcelas: Array<{ numero_parcela: number; valor: number; data_vencimento: string }> =
-        [];
+      // Parcelas com a sobra dos centavos nas PRIMEIRAS parcelas: 100,00 em 3
+      // fica 33,34/33,33/33,33 e não 33,34/33,34/33,32.
       // `new Date('yyyy-MM-dd')` é meia-noite UTC = 21h do dia anterior em BRT;
-      // o vencimento e todas as parcelas saíam um dia antes.
+      // o vencimento e todas as parcelas saíam um dia antes — daí o parseISO.
+      const parcelas: ParcelaNovoAcordo[] = [];
       let dataVencimento = parseISO(data.data_primeiro_vencimento);
 
       for (let i = 1; i <= data.numero_parcelas; i++) {
-        // A sobra dos centavos vai para as PRIMEIRAS parcelas: 100,00 em 3
-        // fica 33,34/33,33/33,33 e não 33,34/33,34/33,32.
-        const valorParcelaAjustado = centsToValue(parcelaCents + (i <= sobraCents ? 1 : 0));
-
         parcelas.push({
           numero_parcela: i,
-          valor: valorParcelaAjustado,
+          valor: centsToValue(parcelaCents + (i <= sobraCents ? 1 : 0)),
           data_vencimento: format(dataVencimento, 'yyyy-MM-dd'),
+          status: 'pendente',
         });
-
         dataVencimento = addMonths(dataVencimento, 1);
       }
 
-      // Acordo, parcelas e vínculo com as contas numa transação só: antes eram
-      // quatro idas ao banco e uma falha no meio deixava acordo sem parcelas.
-      const acordo = await mustSucceed(
-        supabase.rpc('criar_acordo_parcelamento', {
+      // Uma única transação no Postgres (`criar_acordo_parcelamento`): grava o
+      // acordo, as parcelas e marca as contas de origem como `em_acordo`, e
+      // aborta tudo se qualquer etapa não gravar o número exato de linhas.
+      // A sequência anterior fazia os três passos soltos daqui: uma falha no
+      // meio deixava acordo sem parcela, ou — por o update das contas só ser
+      // logado — conta negociada que a régua de cobrança continuava cobrando.
+      // A numeração oficial e o `created_by` saem da própria função.
+      const { data: acordo, error } = await supabaseDyn.rpc<AcordoParcelamento>(
+        'criar_acordo_parcelamento',
+        {
           p_empresa_id: data.empresa_id,
-          p_contas_receber_ids: data.contas_receber_ids,
-          p_parcelas: parcelas,
           p_acordo: {
-            numero_acordo: numeroData,
             cliente_id: data.cliente_id || null,
             cliente_nome: data.cliente_nome,
             cliente_email: data.cliente_email || null,
@@ -105,11 +121,14 @@ export function useAcordosParcelamento() {
             data_primeiro_vencimento: data.data_primeiro_vencimento,
             dia_vencimento: data.dia_vencimento,
             observacoes: data.observacoes || null,
-            created_by: user.id,
           },
-        }),
-        'criar o acordo de parcelamento'
+          p_parcelas: parcelas,
+          p_contas_receber_ids: data.contas_receber_ids,
+        }
       );
+
+      if (error) throw new Error(mensagemDeErroAcordo(error.message));
+      if (!acordo) throw new Error('O acordo não foi gravado.');
 
       return acordo;
     },
@@ -120,7 +139,9 @@ export function useAcordosParcelamento() {
     },
     onError: (error: unknown) => {
       logger.error('Erro ao criar acordo:', error);
-      toast.error('Erro ao criar acordo de parcelamento');
+      // A função nomeia o motivo (sem acesso à empresa, conta não marcada…);
+      // engolir isso num texto genérico esconde do usuário o que falhou.
+      toast.error(error instanceof Error ? error.message : 'Erro ao criar acordo de parcelamento');
     },
   });
 
@@ -178,7 +199,7 @@ export function useAcordosParcelamento() {
 
         // Acordo quitado: as contas originais saem de "em_acordo" e passam a
         // refletir o pagamento — senão ficam em_acordo pra sempre e telas/
-        // relatórios que filtram por status = 'pago' nunca veem o valor.
+        // relatórios que filtram por status = 'recebido' nunca veem o valor.
         const contasParaQuitar = acordoParaQuitar.contas_receber_ids ?? [];
         if (contasParaQuitar.length > 0) {
           const hoje = todayISOLocal();
