@@ -104,9 +104,10 @@ O fluxo está implementado em partes desiguais. Medido em 2026-12-11:
   Design → Supply, Design → Fast_Gravacoes.
 - **Completo no papel, sem segredo publicado:** Champions → Finance
   (`credit-dispatch`) — `DEFAULT_FINANCE_URL` já aponta para este projeto.
-- **Aberto:** o caminho **venda aprovada → título a receber**. O Financeiro tem
-  `credito-solicitacao` (crédito), mas **não tem** receptor de pedido aprovado.
-  É a lacuna que fecha a esteira.
+- **Implementado em 2026-12-11:** venda aprovada → título a receber. Ver
+  `receber-venda-aprovada` (receptor de `pedido.criado`) e a migration
+  `20261211150000_venda_aprovada_contas_receber.sql`. Falta só a variável
+  `CHAMPIONS_VENDA_WEBHOOK_SECRET` nos dois projetos para o fluxo ligar.
 
 ## Consequências
 
@@ -114,9 +115,9 @@ O fluxo está implementado em partes desiguais. Medido em 2026-12-11:
    pedido, o Supply não cria título, o Design não cria venda.
 2. Todo salto tem segredo próprio por origem; ligar um sistema novo não exige
    mexer no código de quem já está no ar.
-3. A lacuna "venda aprovada → título a receber" é dívida declarada, não
-   comportamento aceitável: enquanto existir, o Financeiro depende de
-   lançamento manual para toda venda.
+3. O título da venda nasce pelo receptor, nunca à mão: `referencia_externa`
+   guarda `venda:<os_id>:<event>` e o índice único parcial impede que um
+   reenvio do dispatcher abra segundo título.
 4. Este ADR não revoga o ADR-0004: a **fronteira de dado** continua sendo a
    dele; aqui é o **fluxo de trabalho**.
 
