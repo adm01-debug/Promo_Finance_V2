@@ -31,6 +31,7 @@ import {
   ordenarContasPagar,
   calcularStatusAprovacao,
   separarBaixaEmMassa,
+  STATUS_EM_ABERTO,
 } from './useContasPagarLogic.calculos';
 
 export function useContasPagarLogic() {
@@ -430,6 +431,21 @@ export function useContasPagarLogic() {
   const handleBulkCancel = () => {
     const selecionadas = snapshotOuToast();
     if (!selecionadas) return;
+    // Etapa 100: o gatilho trg_contas_pagar_transicao_status recusa sair de
+    // 'pago'/'cancelado'. Sem pular as não elegíveis o lote vira uma pilha de
+    // erros por item. Mesmo padrão do handleBulkMarkAsPaid (separarBaixaEmMassa).
+    const elegiveis: string[] = [];
+    const puladasStatus: string[] = [];
+    for (const [id, conta] of selecionadas) {
+      if (conta.status && STATUS_EM_ABERTO.has(conta.status)) elegiveis.push(id);
+      else puladasStatus.push(id);
+    }
+    if (elegiveis.length === 0) {
+      toast.error('Nenhum título pode ser cancelado', {
+        description: 'Só títulos em aberto (pendente, vencido ou parcial) podem ser cancelados.',
+      });
+      return;
+    }
     bulkActionsHook.executeBulkAction(
       async (id) => {
         await updateMutation.mutateAsync({
@@ -438,7 +454,14 @@ export function useContasPagarLogic() {
           status: 'cancelado',
         });
       },
-      { showProgress: true, continueOnError: true }
+      {
+        showProgress: true,
+        continueOnError: true,
+        ids: elegiveis,
+        resumoExtra: puladasStatus.length
+          ? `${puladasStatus.length} pulado(s): já pago ou cancelado`
+          : undefined,
+      }
     );
   };
 
