@@ -124,6 +124,8 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
   const numeroPedido = payload.os_number ?? payload.pedido_numero ?? null;
   const referencia = chaveIdempotencia(idPedido, validation.data.event);
   const admin = deps.supabase();
+  const valor = valorDoTitulo(payload);
+  const vencimento = dataVencimento(payload);
 
   // Reenvio do dispatcher: devolve o título que já existe, não cria outro.
   const { data: existente, error: erroConsulta } = await admin
@@ -137,6 +139,33 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
     return responder(req, 500, { ok: false, error: "query_failed" });
   }
   if (existente) {
+    // Reenvio legítimo: o pedido mudou de valor ou de vencimento antes do
+    // pagamento. Título ainda pendente acompanha; título já recebido (ou em
+    // qualquer outro status) não é tocado — depois do recebimento o Finance é
+    // a verdade, não o Champions.
+    if (existente.status === "pendente") {
+      const mudou = Number(existente.valor) !== valor ||
+        existente.data_vencimento !== vencimento;
+      if (mudou) {
+        const { error: erroUpdate } = await admin
+          .from("contas_receber")
+          .update({ valor, data_vencimento: vencimento })
+          .eq("id", existente.id);
+        if (erroUpdate) {
+          logger.error("update_falhou", { error_message: erroUpdate.message });
+          await logger.flush();
+          return responder(req, 500, { ok: false, error: "update_failed" });
+        }
+        logger.info("titulo_pendente_atualizado", { status_code: 200 });
+        await logger.flush();
+        return responder(req, 200, {
+          ok: true,
+          status: "updated",
+          conta_receber_id: existente.id,
+          correlation_key,
+        });
+      }
+    }
     logger.info("idempotent_replay", { status_code: 200 });
     await logger.flush();
     return responder(req, 200, {
@@ -159,9 +188,6 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
       .maybeSingle();
     clienteId = data?.id ?? null;
   }
-
-  const valor = valorDoTitulo(payload);
-  const vencimento = dataVencimento(payload);
 
   const { data: criada, error: insertError } = await admin
     .from("contas_receber")
