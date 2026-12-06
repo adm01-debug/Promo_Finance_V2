@@ -14,6 +14,7 @@ import { AuditoriaTributariaTab } from '@/components/admin/AuditoriaTributariaTa
 import { ResumosExecutivosTab } from '@/components/admin/ResumosExecutivosTab';
 import { AnomaliasDetectadasPanel } from '@/components/admin/AnomaliasDetectadasPanel';
 import { AutomacoesTab } from '@/components/admin/AutomacoesTab';
+import { N8nWorkflowConfigsPanel } from '@/components/admin/N8nWorkflowConfigsPanel';
 import { SLOPanel } from '@/components/admin/SLOPanel';
 import { logger } from '@/lib/logger';
 
@@ -253,8 +254,9 @@ export default function AdminSystemHealth() {
           <AnomaliasDetectadasPanel />
         </TabsContent>
 
-        <TabsContent value="automacoes">
+        <TabsContent value="automacoes" className="space-y-4">
           <AutomacoesTab />
+          <N8nWorkflowConfigsPanel />
         </TabsContent>
 
         <TabsContent value="slo">
