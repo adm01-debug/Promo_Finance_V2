@@ -34,6 +34,17 @@ export const APOSENTADOS = {
 const IGNORAR = new Set(['src/integrations/supabase/types.ts']);
 
 /**
+ * Migrations que citam o rotulo aposentado de proposito, para APOSENTA-LO: o
+ * literal antigo entra como argumento de busca do replace. Um gate nao tem como
+ * distinguir "escrevi 'manager' porque quero o rotulo" de "escrevi 'manager'
+ * porque estou trocando o rotulo" sem interpretar SQL. Esta lista e fechada e
+ * cresce so por PR: a migration nova que nao estiver aqui continua reprovando.
+ */
+const MIGRATIONS_DE_MIGRACAO = new Set([
+  'supabase/migrations/20261210130000_policies_vocabulario_unico.sql',
+]);
+
+/**
  * Teste nao e codigo de produto: ele PRECISA escrever o rotulo aposentado para
  * simular o dado legado que ja esta no banco (`Usuarios.papelLegado.test.tsx`
  * faz exatamente isso). O gate protege o que roda em producao.
@@ -110,7 +121,10 @@ export function relatorio(achados) {
 
 function main() {
   const base = process.env.BASE || 'origin/main';
-  const arquivos = [...listarSrc(), ...migrationsAdicionadas(base)];
+  const arquivos = [
+    ...listarSrc(),
+    ...migrationsAdicionadas(base).filter((f) => !MIGRATIONS_DE_MIGRACAO.has(f.replaceAll('\\', '/'))),
+  ];
   const achados = varrer(arquivos, (f) => readFileSync(f, 'utf8'));
 
   if (achados.length === 0) {
