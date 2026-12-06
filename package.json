@@ -205,6 +205,7 @@
       "cookie": "1.1.1"
     },
     "glob": "14.0.6",
+    "sucrase": "3.35.1",
     "vitest": "^4.1.12",
     "vite-node": "4.1.12",
     "@vitest/runner": "4.1.12",
