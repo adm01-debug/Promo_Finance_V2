@@ -32,7 +32,7 @@ export function useCertificadosDigitais(empresaId?: EscopoEmpresas) {
       if (ids.length === 0) throw new Error('Empresa não selecionada');
       const { data, error } = await supabase
         .from('empresas_certificados')
-        .select('*')
+        .select('id, empresa_id, cnpj, razao_social, pfx_storage_path, valido_de, valido_ate, ambiente, uf, ativo, created_at, updated_at')
         .in('empresa_id', ids)
         .order('valido_ate', { ascending: true });
       if (error) throw error;
