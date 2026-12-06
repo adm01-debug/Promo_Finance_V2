@@ -10742,87 +10742,45 @@ export type Database = {
       notas_fiscais_ocr: {
         Row: {
           arquivo_nome: string | null
+          arquivo_tipo: string | null
           arquivo_url: string | null
-          chave_acesso: string | null
-          cnpj_destinatario: string | null
-          cnpj_emitente: string | null
+          conta_pagar_id: string | null
           created_at: string
+          criado_por: string | null
           dados_extraidos: Json
-          data_emissao: string | null
-          emitente_cnpj: string | null
-          emitente_nome: string | null
           empresa_id: string
-          erro_mensagem: string | null
           id: string
-          itens: Json | null
-          nome_destinatario: string | null
-          nome_emitente: string | null
-          numero: string | null
-          serie: string | null
-          status: string | null
+          mensagem_erro: string | null
+          status: string
           updated_at: string
-          valor_cofins: number | null
-          valor_icms: number | null
-          valor_ipi: number | null
-          valor_pis: number | null
-          valor_total: number | null
-          xml_raw: string | null
         }
         Insert: {
           arquivo_nome?: string | null
+          arquivo_tipo?: string | null
           arquivo_url?: string | null
-          chave_acesso?: string | null
-          cnpj_destinatario?: string | null
-          cnpj_emitente?: string | null
+          conta_pagar_id?: string | null
           created_at?: string
+          criado_por?: string | null
           dados_extraidos?: Json
-          data_emissao?: string | null
-          emitente_cnpj?: string | null
-          emitente_nome?: string | null
           empresa_id: string
-          erro_mensagem?: string | null
           id?: string
-          itens?: Json | null
-          nome_destinatario?: string | null
-          nome_emitente?: string | null
-          numero?: string | null
-          serie?: string | null
-          status?: string | null
+          mensagem_erro?: string | null
+          status?: string
           updated_at?: string
-          valor_cofins?: number | null
-          valor_icms?: number | null
-          valor_ipi?: number | null
-          valor_pis?: number | null
-          valor_total?: number | null
-          xml_raw?: string | null
         }
         Update: {
           arquivo_nome?: string | null
+          arquivo_tipo?: string | null
           arquivo_url?: string | null
-          chave_acesso?: string | null
-          cnpj_destinatario?: string | null
-          cnpj_emitente?: string | null
+          conta_pagar_id?: string | null
           created_at?: string
+          criado_por?: string | null
           dados_extraidos?: Json
-          data_emissao?: string | null
-          emitente_cnpj?: string | null
-          emitente_nome?: string | null
           empresa_id?: string
-          erro_mensagem?: string | null
           id?: string
-          itens?: Json | null
-          nome_destinatario?: string | null
-          nome_emitente?: string | null
-          numero?: string | null
-          serie?: string | null
-          status?: string | null
+          mensagem_erro?: string | null
+          status?: string
           updated_at?: string
-          valor_cofins?: number | null
-          valor_icms?: number | null
-          valor_ipi?: number | null
-          valor_pis?: number | null
-          valor_total?: number | null
-          xml_raw?: string | null
         }
         Relationships: [
           {

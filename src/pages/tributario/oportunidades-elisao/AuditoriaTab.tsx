@@ -26,7 +26,10 @@ interface CreditoAuditoriaComRelacoes extends CreditoAuditoriaRow {
   nota?: {
     arquivo_nome?: string | null;
     arquivo_url?: string | null;
+    /** A edge de OCR grava em `dados_extraidos`; o XML importado, no esquema antigo. */
     dados_extraidos?: unknown;
+    valor_total?: number | null;
+    nome_emitente?: string | null;
   } | null;
   regra?: { descricao?: string | null } | null;
 }
@@ -61,7 +64,12 @@ export function AuditoriaTab({
                     <Badge variant="outline">{c.ncm}</Badge>
                     <Badge variant="secondary">{c.cst_csosn}</Badge>
                     <span className="text-sm font-medium">
-                      Nota: {c.nota?.arquivo_nome || 'Identificada'}
+                      Nota:{' '}
+                      {c.nota?.arquivo_nome ||
+                        c.nota?.nome_emitente ||
+                        (c.nota?.valor_total != null
+                          ? `R$ ${c.nota.valor_total.toFixed(2)}`
+                          : 'Identificada')}
                     </span>
                   </div>
                   <CardTitle className="text-lg">

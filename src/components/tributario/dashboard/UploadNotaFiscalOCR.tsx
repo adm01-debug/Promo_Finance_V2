@@ -19,9 +19,11 @@ interface Props {
 
 interface NfProcessada {
   id: string;
-  arquivo_nome?: string | null;
-  arquivo_url?: string | null;
-  status?: string;
+  arquivo_nome: string | null;
+  arquivo_url: string | null;
+  status: string;
+  mensagem_erro: string | null;
+  created_at: string;
 }
 
 export function UploadNotaFiscalOCR({ empresaId }: Props) {
@@ -72,10 +74,10 @@ export function UploadNotaFiscalOCR({ empresaId }: Props) {
           }`}
         >
           <Upload className="h-8 w-8 mx-auto mb-2 text-muted-foreground" />
-          <p className="text-sm mb-2">Arraste uma NF (PDF/JPG/PNG) ou clique para enviar</p>
+          <p className="text-sm mb-2">Arraste uma NF (JPG/PNG) ou clique para enviar</p>
           <input
             type="file"
-            accept="image/*,application/pdf"
+            accept="image/*"
             id="nf-upload"
             className="hidden"
             onChange={(e) => e.target.files?.[0] && handleFile(e.target.files[0])}
@@ -140,12 +142,14 @@ export function UploadNotaFiscalOCR({ empresaId }: Props) {
             <p className="text-xs text-muted-foreground">Nenhuma NF processada ainda.</p>
           ) : (
             <ul className="space-y-1 max-h-48 overflow-y-auto">
-              {((lista.data ?? []) as unknown as NfProcessada[]).map((nf) => (
+              {((lista.data ?? []) as NfProcessada[]).map((nf) => (
                 <li
                   key={nf.id}
-                  className="flex items-center justify-between text-xs p-2 rounded bg-muted/20"
+                  className="flex items-center justify-between gap-2 text-xs p-2 rounded bg-muted/20"
                 >
-                  <span className="truncate flex-1">{nf.arquivo_nome ?? nf.arquivo_url}</span>
+                  <span className="truncate flex-1" title={nf.mensagem_erro ?? undefined}>
+                    {nf.arquivo_nome ?? nf.arquivo_url ?? 'Nota sem arquivo'}
+                  </span>
                   <Badge
                     variant={
                       nf.status === 'sucesso'

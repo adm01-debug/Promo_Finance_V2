@@ -267,7 +267,9 @@ describe('BaixaAutomaticaDialog — vínculo manual e confirmação do lote', ()
     expect(logs?.args[0]).toEqual([
       expect.objectContaining({
         resultado: 'Arquivo retorno.ofx: 1/1 sucesso',
-        detalhes: expect.objectContaining({ sucesso_count: 1, falha_count: 0 }),
+        empresa_id: 'emp-1',
+        sucesso_count: 1,
+        falha_count: 0,
       }),
     ]);
 
@@ -311,7 +313,9 @@ describe('BaixaAutomaticaDialog — vínculo manual e confirmação do lote', ()
     const logs = chamadas.find((c) => c.tabela === 'logs_baixa_automatica');
     expect(logs?.args[0]).toEqual([
       expect.objectContaining({
-        detalhes: expect.objectContaining({ sucesso_count: 0, falha_count: 1 }),
+        empresa_id: 'emp-1',
+        sucesso_count: 0,
+        falha_count: 1,
       }),
     ]);
 
@@ -353,7 +357,8 @@ describe('BaixaAutomaticaDialog — vínculo manual e confirmação do lote', ()
     const logs = chamadas.find((c) => c.tabela === 'logs_baixa_automatica');
     expect(logs?.args[0]).toEqual([
       expect.objectContaining({
-        detalhes: expect.objectContaining({ sucesso_count: 1, falha_count: 0 }),
+        sucesso_count: 1,
+        falha_count: 0,
       }),
     ]);
     const alertas = chamadas.filter((c) => c.tabela === 'alertas' && c.metodo === 'insert');
@@ -969,7 +974,8 @@ describe('BaixaAutomaticaDialog — erro, retomada e trabalho não salvo', () =>
     const logs = chamadas.find((c) => c.tabela === 'logs_baixa_automatica');
     expect(logs?.args[0]).toEqual([
       expect.objectContaining({
-        detalhes: expect.objectContaining({ sucesso_count: 2, falha_count: 0 }),
+        sucesso_count: 2,
+        falha_count: 0,
       }),
     ]);
   });

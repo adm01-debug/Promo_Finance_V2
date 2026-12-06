@@ -259,6 +259,8 @@ LEDGER 169
 | 226   | empresas_certificados: senha do .pfx deixa de ser legível pelo cliente | 3    | não       | em PR     | claude/infra-resgate-fila-261207-1200 (PR #750) | 20261209130000 | Replay 1177/0; membro le colunas liberadas e recebe "permission denied" em password_encrypted; anon negado; intruso de outra empresa ve 0 |
 | 227   | processar_fila_cobrancas volta a existir (botão "Processar fila")    | 3    | não       | em PR     | claude/infra-resgate-fila-261207-1200 (PR #750) | 20261209140000 | Replay 1178/0; RPC reivindica 2 itens pendentes e devolve as linhas |
 | 228   | authenticated perde TRUNCATE/REFERENCES/TRIGGER em public          | 3    | não       | em PR     | claude/infra-resgate-fila-261207-1200 (PR #750) | 20261209150000 | Replay 1179/0; grants residuais = 0; TRUNCATE de authenticated negado e SELECT segue |
+| 229   | A7: colunas que a aplicação usa e o banco não tem (5 tabelas)      | 3    | não       | em PR     | claude/infra-resgate-fila-261207-1200 (PR #750) | 20261209160000 | Replay 1181/0; health score faz upsert (81), analise preditiva, whatsapp ia_sentimento, provider_message_id, OCR grava 'sucesso', contas_receber cria titulo (antes o trigger abortava todo INSERT) |
+| 230   | fn_audit_tributario: TG_OP (text) gravado em enum acao_auditoria   | 3    | não       | em PR     | claude/infra-resgate-fila-261207-1200 (PR #750) | 20261209170000 | Replay 1181/0; INSERT em notas_fiscais_ocr passa a gerar linha na trilha de auditoria (antes abortava com "expression is of type text") |
 
 **Total**: 221 etapas · 127 com aprovação humana obrigatória (DDL, segredo, workflow ou decisão de negócio) · 94 sem. As etapas `001`–`035` vieram do primeiro lote de achados; as `036`–`221`, da varredura das dez camadas.
 

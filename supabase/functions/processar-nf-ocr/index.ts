@@ -80,7 +80,8 @@ serve(
             arquivo_base64: z.string().optional(),
             arquivo_tipo: z.string().optional(),
             arquivo_nome: z.string().optional(),
-            empresa_id: z.string().uuid().optional(),
+            // A tabela exige empresa_id: sem ele o INSERT falha e o OCR nunca roda.
+            empresa_id: z.string().uuid(),
           })
           .refine((d) => !!(d.arquivo_base64 || d.arquivo_url), {
             message: 'arquivo_base64 ou arquivo_url é obrigatório',
@@ -93,7 +94,7 @@ serve(
         const { data: registro, error: errReg } = await supabase
           .from('notas_fiscais_ocr')
           .insert({
-            empresa_id: empresa_id ?? null,
+            empresa_id,
             arquivo_url: arquivo_url ?? `inline:${arquivo_nome ?? 'nf'}`,
             arquivo_nome,
             arquivo_tipo,
