@@ -105,6 +105,11 @@ export const fiscalNavGroup: NavGroup = {
       highlight: true,
     },
     {
+      icon: Calculator,
+      href: '/tributario/calculo-iva',
+      highlight: true,
+    },
+    {
       icon: FileSpreadsheet,
       href: '/tributario/historico-financeiro',
     },

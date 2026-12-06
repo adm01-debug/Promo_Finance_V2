@@ -105,6 +105,7 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     label: 'Digest de Observabilidade',
     parent: '/tributario',
   },
+  '/tributario/calculo-iva': { label: 'Calculadora de IVA', parent: '/tributario' },
   '/tributario/onboarding': { label: 'Onboarding Tributário', parent: '/tributario' },
   '/tributario/oportunidades-elisao': { label: 'Oportunidades de Economia', parent: '/tributario' },
   '/tributario/per-dcomp': { label: 'PER/DCOMP', parent: '/tributario' },
