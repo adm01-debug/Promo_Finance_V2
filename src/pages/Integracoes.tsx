@@ -15,6 +15,7 @@ import {
   Database,
   Key,
   Beaker,
+  RotateCcw,
 } from 'lucide-react';
 import { useUrlTab } from '@/hooks/useUrlTab';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -25,6 +26,7 @@ import { OpenFinancePanel } from '@/components/integracoes/OpenFinancePanel';
 import { WhatsAppConfigPanel } from '@/components/integracoes/WhatsAppConfigPanel';
 import { DocumentacaoAPI } from '@/components/api/DocumentacaoAPI';
 import { WebhookSimulator } from '@/components/admin/WebhookSimulator';
+import { WebhookReplayPanel } from '@/components/integracoes/WebhookReplayPanel';
 import { Separator } from '@/components/ui/separator';
 
 const INTEGRACOES_TABS = [
@@ -33,6 +35,7 @@ const INTEGRACOES_TABS = [
   'api-docs',
   'credentials',
   'simulation',
+  'reprocessar',
 ] as const;
 
 const containerVariants = {
@@ -185,6 +188,9 @@ export default function Integracoes() {
             <TabsTrigger value="simulation" className="gap-2 rounded-lg">
               <Beaker className="h-4 w-4" /> Simulação em Massa
             </TabsTrigger>
+            <TabsTrigger value="reprocessar" className="gap-2 rounded-lg">
+              <RotateCcw className="h-4 w-4" /> Reprocessar
+            </TabsTrigger>
           </TabsList>
 
           <TabsContent value="open-finance" className="space-y-6">
@@ -225,6 +231,14 @@ export default function Integracoes() {
           </TabsContent>
           <TabsContent value="simulation" className="space-y-6">
             <WebhookSimulator />
+          </TabsContent>
+          {/*
+            A aba acima SIMULA um webhook de entrada. Esta reentrega os que já
+            chegaram e falharam: a edge function `webhook-replay` existia em
+            produção sem nenhum consumidor no front.
+          */}
+          <TabsContent value="reprocessar" className="space-y-6">
+            <WebhookReplayPanel />
           </TabsContent>
         </Tabs>
       </motion.div>
