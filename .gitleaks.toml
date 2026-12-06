@@ -18,6 +18,17 @@ regexes = [
 ]
 
 [[allowlists]]
+description = ".promo-tarefas.lock — sha256 de cada arquivo da cópia versionada do promo-tarefas (gerado pelo vendor-sync, DEC-01); a chave 'api.ts' acende generic-api-key, mas o valor é hash de conteúdo, não credencial"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = [
+  '''^\.promo-tarefas\.lock$''',
+]
+regexes = [
+  '''^[0-9a-f]{64}$''',
+]
+
+[[allowlists]]
 description = "public/sw.js — promo-brindes-api-v2 eh identificador de cache de Service Worker, nao credencial (generic-api-key false positive confirmado)"
 targetRules = ["generic-api-key"]
 condition = "AND"
