@@ -1519,6 +1519,24 @@ snapshot[`E-165 n8n-callback: matriz de contrato no handler real 6`] = `
 
 snapshot[`E-165 n8n-callback: matriz de contrato no handler real 7`] = `
 {
+  caso: "payload.empresa_id ausente",
+  corpo: {
+    code: "VALIDATION_ERROR",
+    fields: [
+      {
+        code: "custom",
+        message: "Obrigatório em create_alert e deve ser um uuid.",
+        path: "payload.empresa_id",
+      },
+    ],
+    message: "Payload inv?lido",
+  },
+  status: 422,
+}
+`;
+
+snapshot[`E-165 n8n-callback: matriz de contrato no handler real 8`] = `
+{
   caso: "JSON truncado",
   corpo: {
     code: "VALIDATION_ERROR",
@@ -1535,7 +1553,7 @@ snapshot[`E-165 n8n-callback: matriz de contrato no handler real 7`] = `
 }
 `;
 
-snapshot[`E-165 n8n-callback: matriz de contrato no handler real 8`] = `
+snapshot[`E-165 n8n-callback: matriz de contrato no handler real 9`] = `
 {
   caso: "corpo vazio",
   corpo: {
@@ -1553,7 +1571,7 @@ snapshot[`E-165 n8n-callback: matriz de contrato no handler real 8`] = `
 }
 `;
 
-snapshot[`E-165 n8n-callback: matriz de contrato no handler real 9`] = `
+snapshot[`E-165 n8n-callback: matriz de contrato no handler real 10`] = `
 {
   caso: "Content-Type form-urlencoded",
   corpo: {

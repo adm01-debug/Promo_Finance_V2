@@ -1,17 +1,12 @@
 {
   "version": 1,
   "manager": "npm",
-  "tsconfigs": ["tsconfig.app.json", "tsconfig.node.json"],
+  "tsconfigs": ["tsconfig.json"],
   "gates": [
     { "name": "lint", "command": ["node", "node_modules/eslint/bin/eslint.js", "src"] },
     {
       "name": "types",
-      "command": [
-        "node",
-        "scripts/maintenance/typecheck.mjs",
-        "tsconfig.app.json",
-        "tsconfig.node.json"
-      ]
+      "command": ["node", "scripts/maintenance/typecheck.mjs", "tsconfig.json"]
     },
     { "name": "test", "command": ["node", "node_modules/vitest/vitest.mjs", "run"] },
     {

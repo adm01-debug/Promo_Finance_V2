@@ -94,6 +94,7 @@ const FUNCOES: ReadonlyArray<readonly [string, Kind, Auth, boolean]> = [
   ['detectar-anomalias-financeiras', 'json', 'jwt', true],
   ['digest-silenciamentos-erro', 'json', 'secret', false],
   ['enviar-alerta-email', 'json', 'secret', false],
+  ['enviar-sms-cobranca', 'json', 'jwt', false],
   ['enviar-bitrix24-tributario', 'json', 'jwt', false],
   ['enviar-convite-organizacao', 'json', 'jwt', true],
   ['enviar-digest-conformidade', 'json', 'jwt', true],
@@ -180,9 +181,28 @@ const SEGREDO = 'segredo-de-teste-contrato';
 const UUID_USUARIO = '11111111-1111-4111-8111-111111111111';
 
 /** Segredo de webhook em `integration_secrets`, como `resolveSecret` lê. */
+/** Empresa usada pelas fixtures de webhook (ver bling-webhook/__contracts__). */
+const EMPRESA_FIXTURE = 'empresa-anonimizada-0001';
+
 function bancoDeWebhook(provedor: string) {
   return fakeSupabase({
-    tabelas: { integration_secrets: [{ chave: `${provedor}_webhook_secret`, valor: SEGREDO }] },
+    tabelas: {
+      integration_secrets: [{ chave: `${provedor}_webhook_secret`, valor: SEGREDO }],
+      // O bling-webhook grava alerta roteado por empresa (criarAlertaBling):
+      // sem empresa conectada e sem destinatário o evento vira retry.
+      ...(provedor === 'bling'
+        ? {
+            bling_tokens: [{ empresa_id: EMPRESA_FIXTURE }],
+            profiles: [
+              {
+                id: '00000000-0000-4000-8000-000000000001',
+                empresa_id: EMPRESA_FIXTURE,
+                role: 'admin',
+              },
+            ],
+          }
+        : {}),
+    },
     unicos: { webhook_nonce: ['source', 'nonce'] },
     rpc: rpcsWebhook(),
   });
@@ -232,6 +252,11 @@ const CONTRATOS: Readonly<Record<string, CasoContrato>> = {
           admin: banco.client,
           // E-171: rate limit coberto em n8n-callback/index.test.ts; aqui sempre libera.
           rateLimit: async () => null,
+          // E-179: a idempotência atômica é coberta em n8n-callback/index.test.ts.
+          processar: async () => ({
+            claim: { id: 'wh-contract', status: 'success', attempts: 1, alreadyProcessed: false },
+            result: { ok: true },
+          }),
         }),
         autenticar: async (corpo) => ({
           'x-n8n-signature': `sha256=${await hmacHex(SEGREDO, corpo)}`,
@@ -318,6 +343,10 @@ const CONTRATOS: Readonly<Record<string, CasoContrato>> = {
     montar: async () => {
       const { createHandler } = await import('../../sso-logout/index.ts');
       const banco = fakeSupabase({
+        // Contador de rate limit liberado: a matriz E-165 dispara dezenas de
+        // casos seguidos pelo mesmo IP de teste e estourava o limite de 30
+        // antes de chegar na validação de payload que o caso afirma.
+        rpc: { rate_limit_check: () => [{ permitido: true, contagem: 1 }] },
         tabelas: {
           sso_providers: [
             {

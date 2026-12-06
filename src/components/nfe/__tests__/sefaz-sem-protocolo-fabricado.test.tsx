@@ -37,8 +37,8 @@ vi.mock('framer-motion', () => ({
         }: Record<string, unknown> & { children?: React.ReactNode }) => {
           const { initial, animate, exit, transition, variants, whileHover, whileTap, ...dom } =
             rest;
-          const Tag = tag as keyof JSX.IntrinsicElements;
-          return <Tag {...(dom as object)}>{children}</Tag>;
+          const Tag = tag as React.ElementType;
+          return <Tag {...(dom as Record<string, unknown>)}>{children}</Tag>;
         };
         return C;
       },
@@ -58,6 +58,10 @@ const NOTA = {
   numero: '000001234',
   serie: '1',
   chaveAcesso: '35240112345678000190550010000012341234567890',
+  naturezaOperacao: 'Venda de mercadoria',
+  cnpjEmitente: '12345678000190',
+  emitenteNome: 'Promo Brindes Ltda',
+  cnpjDestinatario: '98765432000110',
   destinatarioNome: 'Tech Solutions Ltda',
   valorTotal: 1000,
   dataEmissao: '2026-11-01T10:00:00',

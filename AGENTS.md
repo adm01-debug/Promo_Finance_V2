@@ -20,7 +20,7 @@ Regras do dono para todo agente de IA; em conflito com `docs/`/README/relatório
 - O dono não é dev: decide negócio, o agente executa. Princípio: qualidade + velocidade — máximo de tarefas com êxito total pelo caminho mais rápido e barato em tokens (decide ferramenta, leitura, diff e resposta).
 - Vite 8, React 19, TypeScript, Tailwind, shadcn/ui, TanStack Query; Supabase Cloud (Postgres, RLS, Auth, Edge Functions Deno); Vercel (time `juca1`): merge em `main` = produção.
 - Supabase OFICIAL `bwwbeyolnnzppeuhgkcd` (MCP `SUPABASE - PROMO FINANCE V2 - MCP`); fora do projeto: VPS AtomicaBR e `pgxfvjmuubtbowutlide` (só leitura).
-- `bun run test:run` · `type-check` · `lint:strict` · `test:e2e`; meta 2689/2689 testes, 0 erros TS.
+- `bun run test:run` · `type-check` · `lint:strict` · `test:e2e`; critério: suíte verde (`bun run test:run`), 0 erros TS.
 
 ## 2. Como trabalhar
 

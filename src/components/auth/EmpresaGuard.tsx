@@ -1,6 +1,6 @@
 import { ReactNode } from 'react';
 import { Loader2, AlertTriangle } from 'lucide-react';
-import { useUserEmpresas } from '@/hooks/useUserEmpresas';
+import { useUserEmpresas, useTemVinculoAtivo } from '@/hooks/useUserEmpresas';
 import { EmpresaSelectionGate } from './EmpresaSelectionGate';
 import { EmpresaScopeProvider } from '@/contexts/EmpresaScopeContext';
 import { Button } from '@/components/ui/button';
@@ -23,6 +23,12 @@ interface EmpresaGuardProps {
  */
 export function EmpresaGuard({ children }: EmpresaGuardProps) {
   const { data: vinculos = [], isLoading, isError, refetch } = useUserEmpresas();
+
+  // Lista chegou vazia porque a policy de `empresas` esconde a empresa do
+  // vínculo (RLS por papel): o vínculo existe, só a empresa não vem no join.
+  // "Sem vínculo" precisa comparar com a tabela de vínculos, não com a lista
+  // enriquecida, senão o usuário ativo vê a tela de "nenhuma empresa vinculada".
+  const { data: temVinculoAtivo = false } = useTemVinculoAtivo();
 
   if (isLoading) {
     return (
@@ -58,7 +64,7 @@ export function EmpresaGuard({ children }: EmpresaGuardProps) {
   }
 
   // 0 vínculos → bloquear (única razão válida)
-  if (vinculos.length === 0) {
+  if (vinculos.length === 0 && !temVinculoAtivo) {
     return (
       <EmpresaSelectionGate
         onSelected={() => {

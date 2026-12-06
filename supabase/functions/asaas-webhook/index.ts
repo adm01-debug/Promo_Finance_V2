@@ -251,7 +251,9 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
       error: (error as Error).message,
       duration_ms: Date.now() - startTime,
     });
-    return problem(req, 'INTERNAL', (error as Error).message);
+    // etapa 200: o detalhe do Postgres fica no log acima; a resposta carrega
+    // só uma frase estável (a função é pública, verify_jwt=false).
+    return problem(req, 'INTERNAL', 'Erro interno ao processar o webhook Asaas.');
   }
 }
 

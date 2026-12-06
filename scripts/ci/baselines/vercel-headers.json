@@ -1,0 +1,44 @@
+{
+  "_comentario": [
+    "Baseline dos cabecalhos HTTP de vercel.json. O check-vercel-headers.mjs confere o arquivo",
+    "contra este baseline; divergencia = regressao (ou mudanca de politica de seguranca).",
+    "Toda mudanca nestes cabecalhos atualiza ESTE arquivo no mesmo PR, com o motivo no corpo da PR.",
+    "Congelado em 2026-12-05 a partir do vercel.json em producao (nenhuma linha de header mudou aqui)."
+  ],
+  "congelado_em": "2026-12-05",
+  "_formato_csp": "Content-Security-Policy e congelada por diretiva em `csp`, para o diff nomear exatamente a diretiva que afrouxou.",
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-XSS-Protection", "value": "1; mode=block" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(self), payment=()" },
+        { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains; preload" }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    }
+  ],
+  "csp": {
+    "source": "/(.*)",
+    "diretivas": {
+      "default-src": ["'self'"],
+      "script-src": ["'self'", "'unsafe-inline'", "'unsafe-eval'", "https://*.supabase.co", "https://*.lovable.app", "https://*.lovable.dev"],
+      "style-src": ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
+      "font-src": ["'self'", "data:", "https://fonts.gstatic.com"],
+      "img-src": ["'self'", "data:", "blob:", "https:"],
+      "connect-src": ["'self'", "https://*.supabase.co", "wss://*.supabase.co", "https://*.lovable.app", "https://api.mapbox.com", "https://api.bitrix24.com", "https://asaas.com", "https://sandbox.asaas.com", "https://api.pwnedpasswords.com", "https://*.ingest.sentry.io", "https://*.ingest.us.sentry.io", "https://*.ingest.de.sentry.io"],
+      "frame-ancestors": ["'self'"],
+      "base-uri": ["'self'"],
+      "form-action": ["'self'", "https://*.supabase.co"],
+      "object-src": ["'none'"]
+    }
+  }
+}

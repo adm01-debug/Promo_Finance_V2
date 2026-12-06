@@ -1,6 +1,7 @@
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { type ClaimMapping, evaluateClaims, type RoleMapping } from './pipeline.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
+import { excedeuRateLimitAuth } from '../_shared/rate-limit-auth.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
@@ -11,6 +12,14 @@ Deno.serve(
   withEdgeObservability('sso-test-login', async (req) => {
     const corsHeaders = corsHeadersPara(req);
     if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
+
+    const excedido = await excedeuRateLimitAuth(
+      createClient(SUPABASE_URL, SERVICE_ROLE),
+      req,
+      corsHeaders,
+      { endpoint: 'sso-test-login', limit: 20 }
+    );
+    if (excedido) return excedido;
 
     try {
       const raw = await req.json().catch(() => ({}));

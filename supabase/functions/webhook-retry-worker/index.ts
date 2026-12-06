@@ -3,13 +3,14 @@
 // e sob demanda pelo webhook-replay.
 import { createErrorResponse } from '../_shared/validation.ts';
 import { createLogger } from '../_shared/logger.ts';
-import { markSuccess, markFailure } from '../_shared/webhook-idempotency.ts';
+import { markSuccess, markFailure, RetryableError } from '../_shared/webhook-idempotency.ts';
 import { createValidationErrorResponse } from '../_shared/contract-response.ts';
 import { exigirChamadaInterna } from '../_shared/auth-guard.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { problem } from '../_shared/http-errors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { depsServicoPadrao, type DepsServico } from '../_shared/handler-deps.ts';
+import { resolveSecret } from '../_shared/webhook-auth.ts';
 import { RetryBodySchema } from './schema.ts';
 
 /** E-160: dependências injetáveis do worker (auth interna e HTTP de replay). */
@@ -25,6 +26,11 @@ const depsPadrao: DepsRetryWorker = {
 };
 
 const logger = createLogger('webhook-retry-worker');
+
+/** Header de credencial usado no replay de `source`, espelhando o webhook de destino. */
+function credencialDeReplay(source: string): string {
+  return source === 'asaas' ? 'asaas-access-token' : 'x-webhook-token';
+}
 
 // Mapa source → função de reprocessamento. Cada handler recebe o payload salvo
 // e deve reexecutar a lógica de negócio de forma idempotente.
@@ -52,9 +58,42 @@ const HANDLERS: Record<
     });
     if (!resp.ok) {
       const txt = await resp.text().catch(() => '');
-      throw new Error(`asaas replay HTTP ${resp.status}: ${txt.slice(0, 300)}`);
+      throw new RetryableError(`asaas replay HTTP ${resp.status}: ${txt.slice(0, 300)}`);
     }
   },
+
+  // Bling/Bitrix24/WhatsApp: o corpo salvo é reenviado ao webhook de origem com
+  // a credencial compartilhada do provedor (integration_secrets, env como
+  // bootstrap). Ninguém é chamado quando o segredo não está configurado.
+  ...Object.fromEntries(
+    (['bling', 'bitrix24', 'whatsapp'] as const).map((source) => [
+      source,
+      async (
+        payload: unknown,
+        supabase: ReturnType<DepsServico['supabase']>,
+        deps: DepsRetryWorker
+      ) => {
+        const url = deps.env('SUPABASE_URL')!;
+        const secret = await resolveSecret(supabase as never, source);
+        if (!secret) {
+          throw new RetryableError(`segredo de webhook ausente para replay de ${source}`);
+        }
+        const resp = await deps.fetch(`${url}/functions/v1/${source}-webhook`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            [credencialDeReplay(source)]: secret,
+            'x-replay': '1',
+          },
+          body: JSON.stringify(payload),
+        });
+        if (!resp.ok) {
+          const txt = await resp.text().catch(() => '');
+          throw new RetryableError(`${source} replay HTTP ${resp.status}: ${txt.slice(0, 300)}`);
+        }
+      },
+    ])
+  ),
 };
 
 async function processar(req: Request, deps: DepsRetryWorker): Promise<Response> {
@@ -79,7 +118,16 @@ async function processar(req: Request, deps: DepsRetryWorker): Promise<Response>
     const limit = Math.min(Number(body.limit ?? 25), 200);
 
     const { data, error } = await supabase.rpc('webhook_dequeue_retries', { p_limit: limit });
-    if (error) return createErrorResponse(`dequeue: ${error.message}`, 500, undefined, req);
+    if (error) {
+      // etapa 200: detalhe do Postgres só no log; a resposta é pública.
+      logger.error('falha no dequeue', { error: (error as Error).message });
+      return createErrorResponse(
+        'Falha ao enfileirar retentativas de webhook.',
+        500,
+        undefined,
+        req
+      );
+    }
 
     const rows = (data ?? []) as Array<{
       id: string;
@@ -128,7 +176,7 @@ async function processar(req: Request, deps: DepsRetryWorker): Promise<Response>
     });
   } catch (e) {
     logger.error('Falha no retry worker', { error: (e as Error).message });
-    return createErrorResponse((e as Error).message, 500, undefined, req);
+    return createErrorResponse('Erro interno no worker de retentativas.', 500, undefined, req);
   }
 }
 

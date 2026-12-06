@@ -11,6 +11,12 @@ vi.mock('sonner', () => ({
   toast: { success: vi.fn(), info: vi.fn(), error: vi.fn() },
 }));
 
+// Etapa 202: o canal SMS chama a edge `enviar-sms-cobranca`.
+const mockInvoke = vi.fn();
+vi.mock('@/integrations/supabase/client', () => ({
+  supabase: { functions: { invoke: (...args: unknown[]) => mockInvoke(...args) } },
+}));
+
 describe('EnviarCobrancaDialog', () => {
   const conta = {
     id: 'test-1',
@@ -19,10 +25,12 @@ describe('EnviarCobrancaDialog', () => {
     valor: 1500,
     data_vencimento: '2025-03-15',
     status: 'pendente',
+    empresa_id: 'empresa-1',
   };
 
   beforeEach(() => {
     mockOpen.mockClear();
+    mockInvoke.mockReset();
   });
 
   // ===== #2: Enviar Cobrança funcional =====
@@ -119,12 +127,69 @@ describe('EnviarCobrancaDialog', () => {
       expect(screen.getByText(/Enviar via E-mail/)).toBeInTheDocument();
     });
 
-    it('canal SMS vem desabilitado (funcionalidade ainda não existe)', () => {
-      render(<EnviarCobrancaDialog conta={conta} open={true} onOpenChange={vi.fn()} />);
-      const smsBtn = screen.getByText(/SMS/).closest('button');
-      expect(smsBtn).toBeDisabled();
+    // Etapa 202 (ACH-UI-05): o canal SMS era um placeholder desabilitado; agora
+    // é enviado pela edge e o desfecho real é mostrado ao usuário.
+    it('canal SMS fica habilitado e chama a edge de envio', async () => {
+      mockInvoke.mockResolvedValue({
+        data: { resultados: [{ status: 'enviado', provider_message_id: 'SM1' }] },
+        error: null,
+      });
+      const onOpenChange = vi.fn();
+      render(<EnviarCobrancaDialog conta={conta} open={true} onOpenChange={onOpenChange} />);
+
+      const smsBtn = screen.getByText('SMS').closest('button');
+      expect(smsBtn).not.toBeDisabled();
       fireEvent.click(smsBtn as HTMLButtonElement);
-      expect(screen.queryByText(/Enviar via SMS/)).not.toBeInTheDocument();
+      expect(screen.getByText(/Enviar via SMS/)).toBeInTheDocument();
+
+      fireEvent.click(screen.getByText(/Enviar via SMS/));
+
+      await vi.waitFor(() => expect(onOpenChange).toHaveBeenCalledWith(false));
+      expect(mockInvoke).toHaveBeenCalledWith(
+        'enviar-sms-cobranca',
+        expect.objectContaining({
+          body: expect.objectContaining({
+            empresa_id: 'empresa-1',
+            contas: [expect.objectContaining({ conta_receber_id: 'test-1' })],
+          }),
+        })
+      );
+      // SMS nunca abre o link do WhatsApp.
+      expect(mockOpen).not.toHaveBeenCalled();
+    });
+
+    it('SMS sem celular válido avisa e mantém o diálogo aberto', async () => {
+      mockInvoke.mockResolvedValue({
+        data: { resultados: [{ status: 'sem_telefone', erro: 'Cliente sem telefone' }] },
+        error: null,
+      });
+      const onOpenChange = vi.fn();
+      render(<EnviarCobrancaDialog conta={conta} open={true} onOpenChange={onOpenChange} />);
+
+      fireEvent.click(screen.getByText('SMS'));
+      fireEvent.click(screen.getByText(/Enviar via SMS/));
+
+      const { toast } = await import('sonner');
+      await vi.waitFor(() => expect(toast.error).toHaveBeenCalled());
+      expect(onOpenChange).not.toHaveBeenCalledWith(false);
+    });
+
+    it('SMS não é enviado quando o título não tem empresa', async () => {
+      const onOpenChange = vi.fn();
+      render(
+        <EnviarCobrancaDialog
+          conta={{ ...conta, empresa_id: null }}
+          open={true}
+          onOpenChange={onOpenChange}
+        />
+      );
+
+      fireEvent.click(screen.getByText('SMS'));
+      fireEvent.click(screen.getByText(/Enviar via SMS/));
+
+      const { toast } = await import('sonner');
+      expect(toast.error).toHaveBeenCalled();
+      expect(mockInvoke).not.toHaveBeenCalled();
     });
   });
 });

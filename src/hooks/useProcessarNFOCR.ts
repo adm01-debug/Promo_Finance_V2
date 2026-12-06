@@ -66,15 +66,23 @@ export function useProcessarNFOCR(empresaId?: string) {
 }
 
 /**
- * Lista as últimas NFs processadas. Disabled until a real table/view is wired
- * up — the original `notas_fiscais_ocr` table no longer exists, so the OCR
- * results are returned inline from the mutation only.
+ * Lista as últimas NFs enviadas ao OCR da empresa ativa (a edge grava em
+ * `notas_fiscais_ocr`). Sem empresa não há consulta: a RLS devolveria erro.
  */
-export function useListaNotasFiscaisOCR(_empresaId?: string) {
+export function useListaNotasFiscaisOCR(empresaId?: string) {
   return useQuery({
-    queryKey: ['notas-fiscais-ocr', _empresaId],
-    queryFn: async () => [] as Array<Record<string, unknown>>,
-    enabled: false,
+    queryKey: ['notas-fiscais-ocr', empresaId],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from('notas_fiscais_ocr')
+        .select('id, arquivo_nome, arquivo_url, status, mensagem_erro, created_at')
+        .eq('empresa_id', empresaId!)
+        .order('created_at', { ascending: false })
+        .limit(20);
+      if (error) throw error;
+      return data ?? [];
+    },
+    enabled: !!empresaId,
     staleTime: 30_000,
   });
 }

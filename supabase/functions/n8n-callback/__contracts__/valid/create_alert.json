@@ -3,6 +3,7 @@
   "payload": {
     "severity": "warning",
     "title": "Pedido parado",
-    "message": "Pedido PED-1001 sem movimentação há 3 dias"
+    "message": "Pedido PED-1001 sem movimentação há 3 dias",
+    "empresa_id": "11111111-1111-4111-8111-111111111111"
   }
 }

@@ -10,6 +10,10 @@ import {
 import { exigirUsuario } from '../_shared/auth-guard.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { createLogger } from '../_shared/observability.ts';
+import { mensagemErro } from '../_shared/erros.ts';
+
+const log = createLogger('simular-presumido');
 
 serve(
   withEdgeObservability('simular-presumido', async (req) => {
@@ -30,7 +34,14 @@ serve(
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
     } catch (e) {
-      return createErrorResponse((e as Error).message, 500, undefined, req);
+      // etapa 201: o detalhe cru fica no log; a tela recebe frase estavel em PT-BR.
+      log.error('falha na simulacao', { error_message: mensagemErro(e) });
+      return createErrorResponse(
+        'Nao foi possivel concluir a simulacao do presumido. Tente novamente.',
+        500,
+        undefined,
+        req
+      );
     }
   })
 );

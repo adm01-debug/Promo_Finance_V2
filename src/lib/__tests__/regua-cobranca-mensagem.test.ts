@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { aplicarVariaveis } from '../../../supabase/functions/executar-regua-cobranca/domain.ts';
+import {
+  aplicarVariaveis,
+  CANAIS_REGUA,
+  dataAlvoUtc,
+  normalizarCanais,
+  normalizarDiasGatilho,
+} from '../../../supabase/functions/executar-regua-cobranca/domain.ts';
 import {
   assuntoSeguro,
   textoParaHtml,
@@ -19,6 +25,28 @@ describe('executar-regua-cobranca — texto da cobrança', () => {
 
   it('mantém o texto quando o assunto não tem variável', () => {
     expect(aplicarVariaveis('Lembrete de Pagamento', dados)).toBe('Lembrete de Pagamento');
+  });
+
+  it('normaliza os dias de gatilho (inteiros, faixa, sem repetição, ordenado)', () => {
+    expect(normalizarDiasGatilho([5, -3, 5, 1.5, '2', 400, -400, -3])).toEqual([-3, 5]);
+    expect(normalizarDiasGatilho(null)).toEqual([]);
+    expect(normalizarDiasGatilho('3')).toEqual([]);
+  });
+
+  it('normaliza os canais aceitos pelo provedor', () => {
+    expect(normalizarCanais([' Email ', 'WHATSAPP', 'email', 'fax', 7])).toEqual([
+      'email',
+      'whatsapp',
+    ]);
+    expect(normalizarCanais(undefined)).toEqual([]);
+    expect(normalizarCanais(CANAIS_REGUA)).toEqual([...CANAIS_REGUA]);
+  });
+
+  it('calcula a data alvo em UTC a partir dos dias desde o vencimento', () => {
+    const agora = new Date('2026-12-10T23:30:00.000Z');
+    expect(dataAlvoUtc(agora, 0)).toBe('2026-12-10');
+    expect(dataAlvoUtc(agora, 3)).toBe('2026-12-07');
+    expect(dataAlvoUtc(agora, -2)).toBe('2026-12-12');
   });
 
   it('o provedor de e-mail neutraliza marcação vinda do template', () => {
