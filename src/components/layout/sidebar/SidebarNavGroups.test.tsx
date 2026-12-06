@@ -28,7 +28,7 @@ vi.mock('react-i18next', () => ({
 import { SidebarNavGroups } from './SidebarNavGroups';
 import { navGroups } from './sidebarNavGroupsData';
 import { bottomNavItems } from './mobileBottomNavItems';
-import { getRouteMeta, getRouteMenuLabel } from '@/lib/navigation';
+import { ROUTE_META, getRouteMeta, getRouteMenuLabel } from '@/lib/navigation';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -141,7 +141,7 @@ describe('ROUTE_META × título da página (N-082)', () => {
     // Remove tags até estabilizar (tags aninhadas/quebradas não sobram no texto).
     const semTags = (texto: string) => {
       let atual = texto;
-      for (let antes = ''; antes !== atual; ) {
+      for (let antes = ''; antes !== atual;) {
         antes = atual;
         atual = atual.replace(/<[^>]*>/g, '');
       }
@@ -163,5 +163,50 @@ describe('ROUTE_META × título da página (N-082)', () => {
 
   it('o menu mostra para /contas-pagar/bloqueios o mesmo nome do título', () => {
     expect(getRouteMenuLabel('/contas-pagar/bloqueios')).toBe('Cofre de Integridade');
+  });
+});
+
+/**
+ * Trava de descoberta: tela com metadado de rota tem de estar alcançável pelo
+ * menu. Sem isso, painel pronto só é acessado digitando a URL.
+ */
+describe('cobertura do menu', () => {
+  // Backlog, não decisão de produto: `/tributario/*` e `/reforma-tributaria`
+  // ficam em sidebarFiscalNavGroup.ts (arquivo com PR aberta); `/dashboard` é
+  // apelido de `/` e `/status` é a página pública de status.
+  const SEM_MENU_PENDENTE = [
+    '/dashboard',
+    '/status',
+    '/reforma-tributaria',
+    '/tributario',
+    '/tributario/auditoria-overlay',
+    '/tributario/calculadora',
+    '/tributario/catalogos-fiscais',
+    '/tributario/glossario',
+    '/tributario/onboarding',
+    '/tributario/pf-vinculada',
+    '/tributario/recomendacao',
+  ];
+
+  function hrefsDoMenu(): Set<string> {
+    const hrefs = new Set<string>();
+    for (const grupo of navGroups)
+      for (const item of grupo.items) hrefs.add(item.href.split('#')[0]);
+    for (const item of bottomNavItems) hrefs.add(item.href.split('#')[0]);
+    return hrefs;
+  }
+
+  it('toda rota com metadado aparece no menu (salvo o backlog declarado)', () => {
+    const hrefs = hrefsDoMenu();
+    const invisiveis = Object.keys(ROUTE_META)
+      .filter((rota) => !rota.includes(':'))
+      .filter((rota) => !hrefs.has(rota))
+      .filter((rota) => !SEM_MENU_PENDENTE.includes(rota));
+    expect(invisiveis).toEqual([]);
+  });
+
+  it('o backlog não guarda rota que já está no menu', () => {
+    const hrefs = hrefsDoMenu();
+    expect(SEM_MENU_PENDENTE.filter((rota) => hrefs.has(rota))).toEqual([]);
   });
 });
