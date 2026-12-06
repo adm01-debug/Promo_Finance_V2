@@ -331,6 +331,9 @@ verify_jwt = true
 [functions.sincronizar-anomalia-bitrix24]
 verify_jwt = true
 
+[functions.sincronizar-espelho-fontes]
+verify_jwt = false
+
 [functions.sso-generate-metadata]
 verify_jwt = true
 

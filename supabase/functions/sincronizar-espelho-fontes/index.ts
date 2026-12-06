@@ -7,12 +7,12 @@
 // Idempotente: reexecutar atualiza pelo par (source, source_id) e nao duplica.
 // Registro que sumiu da fonte vira inativo aqui; nunca e apagado, porque pode
 // ter movimento financeiro.
-import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
-import {
-  createClient,
-  type SupabaseClient,
-} from "npm:@supabase/supabase-js@2.49.4";
+import type { SupabaseClient } from "npm:@supabase/supabase-js@2.49.4";
 import { exigirChamadaInterna } from "../_shared/auth-guard.ts";
+import {
+  type DepsServico,
+  depsServicoPadrao,
+} from "../_shared/handler-deps.ts";
 import { corsHeadersPara } from "../_shared/cors.ts";
 import { createLogger } from "../_shared/observability.ts";
 import { withEdgeObservability } from "../_shared/edge-observability.ts";
@@ -30,6 +30,9 @@ type Fonte =
   | "promo_gifts.products"
   | "dp.colaboradores"
   | "dp.cargos";
+
+/** Fonte sem credencial no ambiente: o cron roda, mas a integração não está ligada. */
+const CREDENCIAL_AUSENTE = "credencial da fonte ausente no ambiente";
 
 interface ResultadoFonte {
   fonte: Fonte;
@@ -113,17 +116,14 @@ function arrayJson(v: unknown): unknown[] {
   return Array.isArray(v) ? v : [];
 }
 
-const handler = async (req: Request): Promise<Response> => {
+async function processar(req: Request, deps: DepsServico): Promise<Response> {
   const cors = corsHeadersPara(req);
   if (req.method === "OPTIONS") return new Response(null, { headers: cors });
 
-  const auth = await exigirChamadaInterna(req, "sincronizar_espelho");
+  const auth = await exigirChamadaInterna(req, "sincronizar_espelho", deps);
   if (!auth.ok) return auth.resposta;
 
-  const admin = createClient(
-    Deno.env.get("SUPABASE_URL")!,
-    Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
-  );
+  const admin = deps.supabase();
   const resultados: ResultadoFonte[] = [];
 
   // Fontes com credencial configurada. Fonte sem credencial vira erro
@@ -147,7 +147,7 @@ const handler = async (req: Request): Promise<Response> => {
     };
 
     if (!cred || !cred.empresaId) {
-      resultado.erro = "credencial da fonte ausente no ambiente";
+      resultado.erro = CREDENCIAL_AUSENTE;
       resultados.push(resultado);
       await registrarFonte(admin, fonte, inicio, resultado);
       continue;
@@ -231,7 +231,12 @@ const handler = async (req: Request): Promise<Response> => {
     await registrarFonte(admin, fonte, inicio, resultado);
   }
 
-  const comErro = resultados.filter((r) => r.erro);
+  // `ok` mede a execução do cron, não a saúde de cada fonte: fonte sem
+  // credencial configurada é estado esperado (feature ainda não ligada) e
+  // não deve marcar o job como falho — o detalhe fica em `fontes[].erro`.
+  const comErro = resultados.filter(
+    (r) => r.erro && r.erro !== CREDENCIAL_AUSENTE,
+  );
   return new Response(
     JSON.stringify({
       ok: comErro.length === 0,
@@ -244,7 +249,7 @@ const handler = async (req: Request): Promise<Response> => {
       headers: { ...cors, "Content-Type": "application/json" },
     },
   );
-};
+}
 
 type Admin = SupabaseClient;
 
@@ -433,5 +438,13 @@ async function gravarCargos(
   return count ?? registros.length;
 }
 
-serve(withEdgeObservability("sincronizar-espelho-fontes", handler));
-export { handler };
+/** E-160: handler testável em memória (deps injetáveis). */
+export function createHandler(deps: DepsServico = depsServicoPadrao) {
+  return (req: Request) => processar(req, deps);
+}
+
+export const handler = createHandler();
+
+if (import.meta.main) {
+  Deno.serve(withEdgeObservability("sincronizar-espelho-fontes", handler));
+}

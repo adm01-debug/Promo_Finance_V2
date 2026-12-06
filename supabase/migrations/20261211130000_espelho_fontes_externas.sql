@@ -94,13 +94,16 @@ ALTER TABLE public.espelho_empresas ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "espelho_empresas leitura autenticada" ON public.espelho_empresas;
 CREATE POLICY "espelho_empresas leitura autenticada" ON public.espelho_empresas
   FOR SELECT TO authenticated
-  USING (public.has_any_role(auth.uid(), ARRAY['admin', 'financeiro', 'operacional', 'visualizador']::app_role[]));
+  USING (
+    public.has_any_role(auth.uid(), ARRAY['admin', 'financeiro', 'operacional', 'visualizador']::app_role[])
+    AND public.empresa_acessivel(empresa_id)
+  );
 
 DROP POLICY IF EXISTS "espelho_empresas escrita admin" ON public.espelho_empresas;
 CREATE POLICY "espelho_empresas escrita admin" ON public.espelho_empresas
   FOR ALL TO authenticated
-  USING (public.has_role(auth.uid(), 'admin'))
-  WITH CHECK (public.has_role(auth.uid(), 'admin'));
+  USING (public.has_role(auth.uid(), 'admin') AND public.empresa_acessivel(empresa_id))
+  WITH CHECK (public.has_role(auth.uid(), 'admin') AND public.empresa_acessivel(empresa_id));
 
 -- ---------------------------------------------------------------------------
 -- Espelho de contatos
