@@ -6,6 +6,7 @@ import {
   ProjecaoReformaPage,
   SplitPaymentPage,
   CashbackSimuladorPage,
+  CalculoIvaPage,
 } from './reformaTributariaPages';
 
 export function reformaTributariaRoutes() {
@@ -40,6 +41,14 @@ export function reformaTributariaRoutes() {
         element={
           <ProtectedRoute>
             <SplitPaymentPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/tributario/calculo-iva"
+        element={
+          <ProtectedRoute>
+            <CalculoIvaPage />
           </ProtectedRoute>
         }
       />
