@@ -339,7 +339,17 @@ test("evaluateAnonWriteGrants reprova extra e ausência isoladamente", () => {
       new RegExp(`extras: ${extra.tablename}:${extra.privilege_type}:${extra.grantee}\\.`),
     );
   }
-  assert.throws(() => evaluateAnonWriteGrants([]), /ausentes: frontend_error_logs:INSERT:anon/);
+  // `anon` nao escreve em nenhuma tabela hoje (ALLOWED_ANON_WRITE_GRANTS vazio
+  // desde a revogacao de frontend_error_logs:INSERT em producao), entao o ramo
+  // "ausentes" passa a ser exercitado com allowlist explicita -- e ele que pega
+  // um REVOKE acidental de um grant que o produto ainda precise.
+  assert.throws(
+    () =>
+      evaluateAnonWriteGrants([], [
+        { tableName: "frontend_error_logs", grantee: "anon", privilegeType: "INSERT" },
+      ]),
+    /ausentes: frontend_error_logs:INSERT:anon/,
+  );
 });
 
 test("evaluatePerformanceAlertConstraint exige exatamente uma linha com os três valores", () => {

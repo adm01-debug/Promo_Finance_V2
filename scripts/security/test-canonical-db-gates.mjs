@@ -117,7 +117,6 @@ export const ALLOWED_LITERAL_TRUE_POLICIES = Object.freeze([
   allowPolicy("estrategias_elisao", "estrategias_select_authenticated", "SELECT", "authenticated"),
   allowPolicy("estrategias_elisao_catalogo", "estrategias_elisao_catalogo_select", "SELECT", "authenticated"),
   allowPolicy("faixas_simples_nacional", "faixas_simples_select_authenticated", "SELECT", "authenticated"),
-  allowPolicy("frontend_error_logs", "frontend_error_anon_insert", "INSERT", "anon"),
   allowPolicy("integrity_alerts", "integrity_alerts_service_all", "ALL", "service_role"),
   allowPolicy("itens_lista_iss", "itens_iss_select_authenticated", "SELECT", "authenticated"),
   allowPolicy("ncms", "ncms_select_authenticated", "SELECT", "authenticated"),
@@ -139,9 +138,13 @@ export const ALLOWED_LITERAL_TRUE_POLICIES = Object.freeze([
   allowPolicy("catalogo_fundamentacao", "catalogo_fundamentacao_service_role_all", "ALL", "service_role"),
 ]);
 
-export const ALLOWED_ANON_WRITE_GRANTS = Object.freeze([
-  Object.freeze({ tableName: "frontend_error_logs", grantee: "anon", privilegeType: "INSERT" }),
-]);
+// Vazio de propósito: `anon` não escreve em nenhuma tabela de `public`.
+// A última exceção era `frontend_error_logs:INSERT`, revogada em produção pela
+// PR #744 (o src/lib/telemetry.ts descarta a fila quando não há sessão, então a
+// porta anônima não tinha consumidor). Medido em produção em 2026-12-06:
+//   SELECT table_name, privilege_type FROM information_schema.role_table_grants
+//    WHERE table_schema='public' AND grantee='anon';  -> 0 linhas
+export const ALLOWED_ANON_WRITE_GRANTS = Object.freeze([]);
 
 const READ_ONLY_ENDPOINT = "https://api.supabase.com/v1/projects";
 
