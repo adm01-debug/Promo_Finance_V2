@@ -754,7 +754,9 @@ async function exportPaymentStatus(
   let errors = 0;
 
   try {
-    // Get contas_receber with bitrix_deal_id that are paid
+    // Get contas_receber with bitrix_deal_id that are paid. O filtro e pelo
+    // valor pago e nao pelo status: 'pago', 'recebido' (grafia legada, ainda em
+    // linhas antigas) e 'parcial' todas avisam o Bitrix do pagamento recebido.
     // service_role ignora RLS: sem o eq('empresa_id') a varredura levaria ao
     // Bitrix o recebimento pago das outras empresas. Só o que ainda não foi
     // exportado entra no lote: sem bitrix_exportado_em o título pago seria
@@ -763,7 +765,7 @@ async function exportPaymentStatus(
       .from('contas_receber')
       .select('*')
       .not('bitrix_deal_id', 'is', null)
-      .eq('status', 'pago')
+      .gt('valor_pago', 0)
       .eq('empresa_id', empresaId)
       .is('bitrix_exportado_em', null)
       .order('data_recebimento', { ascending: true })
