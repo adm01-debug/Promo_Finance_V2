@@ -137,6 +137,8 @@ export const handler = async (req: Request) => {
           // lanca excecao em erro HTTP -- so marcamos sucesso quando nao houver erro.
           const success = erroEnvio === null;
 
+          // A RPC apenas reserva (FOR UPDATE SKIP LOCKED); sem mudança de status,
+          // a linha continua 'pendente' e precisa ir para enviado/falhou aqui.
           // 2. Mover para execuções (log)
           await supabase.from('execucoes_cobranca').insert({
             empresa_id: detalheItem?.empresa_id ?? null,
