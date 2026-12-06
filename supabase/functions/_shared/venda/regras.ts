@@ -68,14 +68,22 @@ export function dataVencimento(
 }
 
 /** Descrição do título como o Financeiro lê no extrato. */
-export function descricaoDoTitulo(
-  payload: { os_number: string; produto?: unknown },
-): string {
+/** Aceita `os_number|pedido_numero` e `empresa|cliente.nome` (PR #770). */
+export function descricaoDoTitulo(payload: {
+  os_number?: string | null;
+  pedido_numero?: string | null;
+  produto?: unknown;
+  empresa?: string | null;
+  cliente?: { nome?: string | null } | null;
+}): string {
   const produto = typeof payload.produto === "string"
     ? payload.produto.trim()
     : "";
-  const base = `Pedido ${payload.os_number}`;
-  return produto ? `${base} — ${produto}`.slice(0, 255) : base;
+  const numero = payload.os_number ?? payload.pedido_numero ?? "";
+  const empresa = (payload.empresa ?? payload.cliente?.nome ?? "").trim();
+  const base = numero ? `Pedido ${numero}` : "Venda aprovada";
+  const corpo = [base, produto || empresa].filter(Boolean).join(" — ");
+  return corpo.slice(0, 255);
 }
 
 /** Chave de idempotência: o mesmo item de pedido nunca vira dois títulos. */

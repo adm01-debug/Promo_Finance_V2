@@ -119,7 +119,10 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
   }
 
   const { correlation_key, payload } = validation.data;
-  const referencia = chaveIdempotencia(payload.os_id, validation.data.event);
+  // Aceita as duas grafias do envelope (`os_id` e `pedido_id`).
+  const idPedido: string = payload.os_id ?? payload.pedido_id ?? "";
+  const numeroPedido = payload.os_number ?? payload.pedido_numero ?? null;
+  const referencia = chaveIdempotencia(idPedido, validation.data.event);
   const admin = deps.supabase();
 
   // Reenvio do dispatcher: devolve o título que já existe, não cria outro.
@@ -146,7 +149,7 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
 
   // Vincula ao cadastro do Finance quando o CNPJ já existe lá.
   let clienteId: string | null = null;
-  const cnpj = (payload.cnpj ?? "").replace(/\D/g, "");
+  const cnpj = (payload.cnpj ?? payload.cliente?.cnpj ?? "").replace(/\D/g, "");
   if (cnpj) {
     const { data } = await admin
       .from("clientes")
@@ -171,7 +174,7 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
       referencia_externa: referencia,
       origem: "promo_champions",
       correlation_key,
-      pedido_numero: payload.os_number,
+      pedido_numero: numeroPedido,
     })
     .select("id")
     .single();
@@ -198,6 +201,19 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
       error: "insert_failed",
       detail: insertError.message,
     });
+  }
+
+  // Traço do recebimento (PR #770): qual pedido do Champions virou qual título.
+  // Falha aqui não desfaz o título — fica no log.
+  const { error: tracoErro } = await admin.from("vendas_recebidas").insert({
+    correlation_key,
+    pedido_id: idPedido,
+    pedido_numero: numeroPedido,
+    conta_receber_id: criada.id,
+    payload: payload as unknown as Record<string, unknown>,
+  });
+  if (tracoErro && tracoErro.code !== "23505") {
+    logger.warn("traco_falhou", { error_message: tracoErro.message });
   }
 
   logger.info("venda_aprovada_recebida", {

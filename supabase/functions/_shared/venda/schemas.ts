@@ -21,14 +21,31 @@ const dataIso = z
 
 export const VendaAprovadaSchema = z
   .object({
-    event: z.literal("pedido.criado"),
+    // Duas grafias chegaram dos agentes que tocaram este fluxo: `pedido.criado`
+    // (dispatch de produto do Champions) e `venda.aprovada` (PR #770). As duas
+    // descrevem o mesmo fato de negócio e são aceitas.
+    event: z.union([z.literal("pedido.criado"), z.literal("venda.aprovada")]),
     correlation_key: z.string().min(1).max(128),
     payload: z
       .object({
         /** Id do item do pedido no Champions; é a chave de idempotência. */
-        os_id: z.string().min(1).max(64),
+        os_id: z.string().min(1).max(64).optional().nullable(),
         /** Número do pedido no Champions (ordem legível). */
-        os_number: z.string().min(1).max(64),
+        os_number: z.string().min(1).max(64).optional().nullable(),
+        // Aliases do envelope `venda.aprovada` (PR #770).
+        pedido_id: z.string().min(1).max(64).optional().nullable(),
+        pedido_numero: z.string().max(64).optional().nullable(),
+        /** Cliente aninhado, como o `venda.aprovada` entrega. */
+        cliente: z
+          .object({
+            nome: z.string().max(200).optional().nullable(),
+            cnpj: z.string().max(20).optional().nullable(),
+            email: z.string().max(200).optional().nullable(),
+          })
+          .passthrough()
+          .optional()
+          .nullable(),
+        vendedor_email: z.string().max(200).optional().nullable(),
         produto: z.string().max(200).optional().nullable(),
         quantidade: z.number().int().positive().optional().nullable(),
         /** Razão social do cliente como o vendedor digitou. */
@@ -47,7 +64,23 @@ export const VendaAprovadaSchema = z
         source: z.string().max(40).optional().nullable(),
         solicitante_email: z.string().max(200).optional().nullable(),
       })
-      .passthrough(),
+      .passthrough()
+      // Identificador obrigatório em uma das duas grafias. O erro sai com
+      // `path: payload.os_id` (e não `payload`) porque é esse o campo que o
+      // chamador precisa mandar.
+      .superRefine((p, ctx) => {
+        if (p.os_id ?? p.pedido_id) return;
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["os_id"],
+          message: "informe os_id ou pedido_id",
+        });
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["pedido_id"],
+          message: "informe os_id ou pedido_id",
+        });
+      }),
   })
   .strict();
 

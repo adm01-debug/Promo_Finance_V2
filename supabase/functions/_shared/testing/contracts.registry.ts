@@ -335,7 +335,9 @@ const CONTRATOS: Readonly<Record<string, CasoContrato>> = {
       const { createHandler } = await import(
         "../../receber-venda-aprovada/index.ts"
       );
-      const banco = fakeSupabase();
+      const banco = fakeSupabase({
+        tabelas: { vendas_recebidas: [] },
+      });
       return {
         handler: createHandler({
           supabase: () => banco.client,

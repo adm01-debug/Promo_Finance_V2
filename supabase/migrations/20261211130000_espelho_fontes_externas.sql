@@ -136,13 +136,14 @@ ALTER TABLE public.espelho_contatos ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "espelho_contatos leitura autenticada" ON public.espelho_contatos;
 CREATE POLICY "espelho_contatos leitura autenticada" ON public.espelho_contatos
   FOR SELECT TO authenticated
-  USING (public.has_any_role(auth.uid(), ARRAY['admin', 'financeiro', 'operacional', 'visualizador']::app_role[]));
+  USING (public.has_any_role(auth.uid(), ARRAY['admin', 'financeiro', 'operacional', 'visualizador']::app_role[])
+    AND public.empresa_acessivel(empresa_id));
 
 DROP POLICY IF EXISTS "espelho_contatos escrita admin" ON public.espelho_contatos;
 CREATE POLICY "espelho_contatos escrita admin" ON public.espelho_contatos
   FOR ALL TO authenticated
-  USING (public.has_role(auth.uid(), 'admin'))
-  WITH CHECK (public.has_role(auth.uid(), 'admin'));
+  USING (public.has_role(auth.uid(), 'admin') AND public.empresa_acessivel(empresa_id))
+  WITH CHECK (public.has_role(auth.uid(), 'admin') AND public.empresa_acessivel(empresa_id));
 
 -- ---------------------------------------------------------------------------
 -- Espelho de produtos e formas de personalizacao
@@ -183,13 +184,14 @@ ALTER TABLE public.espelho_produtos ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "espelho_produtos leitura autenticada" ON public.espelho_produtos;
 CREATE POLICY "espelho_produtos leitura autenticada" ON public.espelho_produtos
   FOR SELECT TO authenticated
-  USING (public.has_any_role(auth.uid(), ARRAY['admin', 'financeiro', 'operacional', 'visualizador']::app_role[]));
+  USING (public.has_any_role(auth.uid(), ARRAY['admin', 'financeiro', 'operacional', 'visualizador']::app_role[])
+    AND public.empresa_acessivel(empresa_id));
 
 DROP POLICY IF EXISTS "espelho_produtos escrita admin" ON public.espelho_produtos;
 CREATE POLICY "espelho_produtos escrita admin" ON public.espelho_produtos
   FOR ALL TO authenticated
-  USING (public.has_role(auth.uid(), 'admin'))
-  WITH CHECK (public.has_role(auth.uid(), 'admin'));
+  USING (public.has_role(auth.uid(), 'admin') AND public.empresa_acessivel(empresa_id))
+  WITH CHECK (public.has_role(auth.uid(), 'admin') AND public.empresa_acessivel(empresa_id));
 
 -- ---------------------------------------------------------------------------
 -- Espelho de colaboradores e cargos (Departamento Pessoal)
@@ -226,13 +228,14 @@ ALTER TABLE public.espelho_colaboradores ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "espelho_colaboradores leitura autenticada" ON public.espelho_colaboradores;
 CREATE POLICY "espelho_colaboradores leitura autenticada" ON public.espelho_colaboradores
   FOR SELECT TO authenticated
-  USING (public.has_any_role(auth.uid(), ARRAY['admin', 'financeiro', 'operacional']::app_role[]));
+  USING (public.has_any_role(auth.uid(), ARRAY['admin', 'financeiro', 'operacional']::app_role[])
+    AND public.empresa_acessivel(empresa_id));
 
 DROP POLICY IF EXISTS "espelho_colaboradores escrita admin" ON public.espelho_colaboradores;
 CREATE POLICY "espelho_colaboradores escrita admin" ON public.espelho_colaboradores
   FOR ALL TO authenticated
-  USING (public.has_role(auth.uid(), 'admin'))
-  WITH CHECK (public.has_role(auth.uid(), 'admin'));
+  USING (public.has_role(auth.uid(), 'admin') AND public.empresa_acessivel(empresa_id))
+  WITH CHECK (public.has_role(auth.uid(), 'admin') AND public.empresa_acessivel(empresa_id));
 
 CREATE TABLE IF NOT EXISTS public.espelho_cargos (
   id           UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -258,13 +261,14 @@ ALTER TABLE public.espelho_cargos ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "espelho_cargos leitura autenticada" ON public.espelho_cargos;
 CREATE POLICY "espelho_cargos leitura autenticada" ON public.espelho_cargos
   FOR SELECT TO authenticated
-  USING (public.has_any_role(auth.uid(), ARRAY['admin', 'financeiro', 'operacional']::app_role[]));
+  USING (public.has_any_role(auth.uid(), ARRAY['admin', 'financeiro', 'operacional']::app_role[])
+    AND public.empresa_acessivel(empresa_id));
 
 DROP POLICY IF EXISTS "espelho_cargos escrita admin" ON public.espelho_cargos;
 CREATE POLICY "espelho_cargos escrita admin" ON public.espelho_cargos
   FOR ALL TO authenticated
-  USING (public.has_role(auth.uid(), 'admin'))
-  WITH CHECK (public.has_role(auth.uid(), 'admin'));
+  USING (public.has_role(auth.uid(), 'admin') AND public.empresa_acessivel(empresa_id))
+  WITH CHECK (public.has_role(auth.uid(), 'admin') AND public.empresa_acessivel(empresa_id));
 
 -- ---------------------------------------------------------------------------
 -- Gatilho de updated_at nas tabelas do espelho
