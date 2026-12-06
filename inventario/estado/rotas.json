@@ -4,9 +4,9 @@
   "resumo": {
     "urls": 9,
     "urls_protegidas": 0,
-    "itens_de_menu": 41,
+    "itens_de_menu": 42,
     "hooks_distintos": 12,
-    "problemas": 41
+    "problemas": 42
   },
   "urls": [
     {
@@ -398,6 +398,11 @@
       "tipo": "menu_sem_rota",
       "id": "/tributario/auditoria",
       "detalhe": "item \"Fiscal & Documentos\" aponta para /tributario/auditoria, sem <Route path> correspondente em src/App.tsx"
+    },
+    {
+      "tipo": "menu_sem_rota",
+      "id": "/tributario/calculo-iva",
+      "detalhe": "item \"Fiscal & Documentos\" aponta para /tributario/calculo-iva, sem <Route path> correspondente em src/App.tsx"
     },
     {
       "tipo": "menu_sem_rota",

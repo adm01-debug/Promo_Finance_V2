@@ -8,7 +8,7 @@
     },
     {
       "detalhe": [
-        "255627 linhas com mais de 7 dias"
+        "263373 linhas com mais de 7 dias"
       ],
       "tipo": "historico_cron_sem_limpeza"
     }
@@ -20,10 +20,10 @@
       "max_worker_processes": "6"
     },
     "historico": {
-      "bytes": 153755648,
-      "linhas": 268791,
+      "bytes": 158973952,
+      "linhas": 276706,
       "mais_antigo": "2026-08-23T12:00:00Z",
-      "mais_de_7_dias": 255627
+      "mais_de_7_dias": 263373
     },
     "horas_paradas_7d": [],
     "jobs": [
@@ -82,7 +82,7 @@
           "public.cleanup_old_cron_logs"
         ],
         "duracao_max_s_7d": 0,
-        "execucoes_24h": 0,
+        "execucoes_24h": 1,
         "execucoes_7d": 1,
         "falhas_24h": 0,
         "falhas_7d": 0,
@@ -220,20 +220,6 @@
         "ultima_falha": null
       },
       {
-        "agenda": "0 8 * * *",
-        "ativo": true,
-        "chama": [],
-        "duracao_max_s_7d": 0,
-        "execucoes_24h": 1,
-        "execucoes_7d": 7,
-        "falhas_24h": 0,
-        "falhas_7d": 0,
-        "nome": "enviar-digest-conformidade-diario",
-        "startup_timeout_7d": 0,
-        "taxa_falha_7d_pct": 0,
-        "ultima_falha": null
-      },
-      {
         "agenda": "30 * * * *",
         "ativo": true,
         "chama": [
@@ -257,7 +243,7 @@
         ],
         "duracao_max_s_7d": 1,
         "execucoes_24h": 24,
-        "execucoes_7d": 87,
+        "execucoes_7d": 168,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "enviar-relatorios-tributarios",
@@ -289,7 +275,7 @@
         ],
         "duracao_max_s_7d": 0,
         "execucoes_24h": 1,
-        "execucoes_7d": 4,
+        "execucoes_7d": 7,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "gerar-alertas-tributarios-diario",
@@ -335,9 +321,9 @@
         "chama": [
           "net.http_post"
         ],
-        "duracao_max_s_7d": null,
+        "duracao_max_s_7d": 0,
         "execucoes_24h": 0,
-        "execucoes_7d": 0,
+        "execucoes_7d": 1,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "gerar-snapshots-conformidade-mensal",
@@ -442,6 +428,70 @@
         "ultima_falha": null
       },
       {
+        "agenda": "*/30 * * * *",
+        "ativo": true,
+        "chama": [
+          "net.http_post"
+        ],
+        "duracao_max_s_7d": 0,
+        "execucoes_24h": 48,
+        "execucoes_7d": 85,
+        "falhas_24h": 0,
+        "falhas_7d": 0,
+        "nome": "p13-detectar-anomalias",
+        "startup_timeout_7d": 0,
+        "taxa_falha_7d_pct": 0,
+        "ultima_falha": null
+      },
+      {
+        "agenda": "0 6 * * *",
+        "ativo": true,
+        "chama": [
+          "net.http_post"
+        ],
+        "duracao_max_s_7d": 0,
+        "execucoes_24h": 1,
+        "execucoes_7d": 2,
+        "falhas_24h": 0,
+        "falhas_7d": 0,
+        "nome": "p13-gerar-acoes-recomendadas",
+        "startup_timeout_7d": 0,
+        "taxa_falha_7d_pct": 0,
+        "ultima_falha": null
+      },
+      {
+        "agenda": "0 7 * * *",
+        "ativo": true,
+        "chama": [
+          "net.http_post"
+        ],
+        "duracao_max_s_7d": 0,
+        "execucoes_24h": 1,
+        "execucoes_7d": 2,
+        "falhas_24h": 0,
+        "falhas_7d": 0,
+        "nome": "p13-health-score-diario",
+        "startup_timeout_7d": 0,
+        "taxa_falha_7d_pct": 0,
+        "ultima_falha": null
+      },
+      {
+        "agenda": "0 18 * * 0",
+        "ativo": true,
+        "chama": [
+          "net.http_post"
+        ],
+        "duracao_max_s_7d": 0,
+        "execucoes_24h": 1,
+        "execucoes_7d": 1,
+        "falhas_24h": 0,
+        "falhas_7d": 0,
+        "nome": "p13-resumo-executivo-semanal",
+        "startup_timeout_7d": 0,
+        "taxa_falha_7d_pct": 0,
+        "ultima_falha": null
+      },
+      {
         "agenda": "0 23 * * 0",
         "ativo": true,
         "chama": [
@@ -464,7 +514,7 @@
           "public.compare_pg_stat_baseline"
         ],
         "duracao_max_s_7d": 0,
-        "execucoes_24h": 0,
+        "execucoes_24h": 1,
         "execucoes_7d": 1,
         "falhas_24h": 0,
         "falhas_7d": 0,
@@ -496,7 +546,7 @@
           "public.refresh_performance_alerts_weekly"
         ],
         "duracao_max_s_7d": 0,
-        "execucoes_24h": 0,
+        "execucoes_24h": 1,
         "execucoes_7d": 1,
         "falhas_24h": 0,
         "falhas_7d": 0,
@@ -531,11 +581,11 @@
         "execucoes_24h": 96,
         "execucoes_7d": 672,
         "falhas_24h": 0,
-        "falhas_7d": 0,
+        "falhas_7d": 1,
         "nome": "sefaz-dfe-dispatcher-15min",
-        "startup_timeout_7d": 0,
-        "taxa_falha_7d_pct": 0,
-        "ultima_falha": null
+        "startup_timeout_7d": 1,
+        "taxa_falha_7d_pct": 0.1,
+        "ultima_falha": "2026-12-02T19:15:00Z"
       },
       {
         "agenda": "15 * * * *",
@@ -547,11 +597,11 @@
         "execucoes_24h": 24,
         "execucoes_7d": 168,
         "falhas_24h": 0,
-        "falhas_7d": 0,
+        "falhas_7d": 1,
         "nome": "sefaz-observability-hourly",
-        "startup_timeout_7d": 0,
-        "taxa_falha_7d_pct": 0,
-        "ultima_falha": null
+        "startup_timeout_7d": 1,
+        "taxa_falha_7d_pct": 0.6,
+        "ultima_falha": "2026-12-02T19:15:00Z"
       },
       {
         "agenda": "30 2 * * *",
@@ -576,7 +626,7 @@
           "net.http_post"
         ],
         "duracao_max_s_7d": 0,
-        "execucoes_24h": 0,
+        "execucoes_24h": 1,
         "execucoes_7d": 1,
         "falhas_24h": 0,
         "falhas_7d": 0,
@@ -658,12 +708,12 @@
         "duracao_max_s_7d": 2,
         "execucoes_24h": 1440,
         "execucoes_7d": 10080,
-        "falhas_24h": 1,
-        "falhas_7d": 2,
+        "falhas_24h": 0,
+        "falhas_7d": 3,
         "nome": "webhook-retry-worker-1min",
-        "startup_timeout_7d": 2,
+        "startup_timeout_7d": 3,
         "taxa_falha_7d_pct": 0,
-        "ultima_falha": "2026-12-01T19:04:00Z"
+        "ultima_falha": "2026-12-03T22:03:00Z"
       }
     ]
   },
@@ -1516,23 +1566,23 @@
   ],
   "fonte": "scripts/inventario/banco.sql + GET /functions + .from() em src/ e supabase/functions/ (scripts/inventario/gerar-banco.mjs)",
   "format_version": 1,
-  "medido_em": "2026-12-02T18:44:47Z",
+  "medido_em": "2026-12-06T22:01:35Z",
   "origem": {
     "tabelas_em_comum_com_types_ts": 273,
     "tabelas_em_types_ts": 273
   },
   "resumo": {
-    "cron_ativos": 40,
-    "cron_jobs": 40,
+    "cron_ativos": 43,
+    "cron_jobs": 43,
     "funcoes_public": 228,
-    "ledger_registros": 1114,
-    "ledger_versao_max": "20261201152000",
+    "ledger_registros": 1124,
+    "ledger_versao_max": "20261208100000",
     "max_connections": 60,
-    "policies": 590,
+    "policies": 586,
     "postgres": "17.6",
     "tabelas_public": 273,
     "tabelas_sem_rls": 0,
-    "tamanho_bytes": 475483283,
+    "tamanho_bytes": 512838803,
     "triggers_public": 192,
     "views_public": 18
   },
@@ -1568,7 +1618,7 @@
       }
     },
     {
-      "bytes": 40960,
+      "bytes": 81920,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
@@ -1579,7 +1629,7 @@
       "triggers": 1,
       "uso_no_codigo": {
         "edges": 0,
-        "src": 6
+        "src": 5
       }
     },
     {
@@ -1598,9 +1648,9 @@
       }
     },
     {
-      "bytes": 655360,
+      "bytes": 671744,
       "citada_no_banco": true,
-      "linhas": 2109,
+      "linhas": 2172,
       "linhas_exatas": true,
       "nome": "alertas",
       "policies": 2,
@@ -1608,7 +1658,7 @@
       "rls_forcado": false,
       "triggers": 2,
       "uso_no_codigo": {
-        "edges": 23,
+        "edges": 24,
         "src": 10
       }
     },
@@ -1748,9 +1798,9 @@
       }
     },
     {
-      "bytes": 131072,
+      "bytes": 204800,
       "citada_no_banco": false,
-      "linhas": 51,
+      "linhas": 161,
       "linhas_exatas": true,
       "nome": "analises_credito",
       "policies": 1,
@@ -1778,9 +1828,9 @@
       }
     },
     {
-      "bytes": 24576,
+      "bytes": 81920,
       "citada_no_banco": false,
-      "linhas": 0,
+      "linhas": 86,
       "linhas_exatas": true,
       "nome": "anomalia_detection_runs",
       "policies": 1,
@@ -2035,16 +2085,16 @@
     {
       "bytes": 647168,
       "citada_no_banco": true,
-      "linhas": 430,
+      "linhas": 434,
       "linhas_exatas": true,
       "nome": "audit_logs",
-      "policies": 2,
+      "policies": 1,
       "rls": true,
       "rls_forcado": true,
       "triggers": 0,
       "uso_no_codigo": {
         "edges": 13,
-        "src": 13
+        "src": 11
       }
     },
     {
@@ -2078,9 +2128,9 @@
       }
     },
     {
-      "bytes": 999424,
+      "bytes": 1777664,
       "citada_no_banco": false,
-      "linhas": 4259,
+      "linhas": 7986,
       "linhas_exatas": true,
       "nome": "auth_logs",
       "policies": 3,
@@ -2253,7 +2303,7 @@
       "rls_forcado": false,
       "triggers": 1,
       "uso_no_codigo": {
-        "edges": 6,
+        "edges": 7,
         "src": 0
       }
     },
@@ -2273,9 +2323,9 @@
       }
     },
     {
-      "bytes": 7004160,
+      "bytes": 7061504,
       "citada_no_banco": true,
-      "linhas": 24565,
+      "linhas": 24573,
       "linhas_exatas": true,
       "nome": "bloat_snapshots",
       "policies": 1,
@@ -2348,9 +2398,9 @@
       }
     },
     {
-      "bytes": 73728,
+      "bytes": 114688,
       "citada_no_banco": false,
-      "linhas": 29,
+      "linhas": 57,
       "linhas_exatas": true,
       "nome": "catalogo_aliquota_referencia",
       "policies": 2,
@@ -2440,7 +2490,7 @@
     {
       "bytes": 81920,
       "citada_no_banco": true,
-      "linhas": 4,
+      "linhas": 8,
       "linhas_exatas": true,
       "nome": "catalogos_tributarios_health_history",
       "policies": 1,
@@ -2498,12 +2548,12 @@
       }
     },
     {
-      "bytes": 163840,
+      "bytes": 180224,
       "citada_no_banco": true,
       "linhas": 12,
       "linhas_exatas": true,
       "nome": "clientes",
-      "policies": 8,
+      "policies": 7,
       "rls": true,
       "rls_forcado": false,
       "triggers": 1,
@@ -2648,7 +2698,7 @@
       }
     },
     {
-      "bytes": 425984,
+      "bytes": 442368,
       "citada_no_banco": true,
       "linhas": 20,
       "linhas_exatas": true,
@@ -2674,7 +2724,7 @@
       "triggers": 3,
       "uso_no_codigo": {
         "edges": 26,
-        "src": 64
+        "src": 63
       }
     },
     {
@@ -2738,9 +2788,9 @@
       }
     },
     {
-      "bytes": 1105920,
+      "bytes": 1343488,
       "citada_no_banco": true,
-      "linhas": 2068,
+      "linhas": 2465,
       "linhas_exatas": true,
       "nome": "cron_job_logs",
       "policies": 1,
@@ -2815,7 +2865,7 @@
     {
       "bytes": 49152,
       "citada_no_banco": false,
-      "linhas": 13,
+      "linhas": 14,
       "linhas_exatas": true,
       "nome": "dispositivos_conhecidos",
       "policies": 1,
@@ -2843,9 +2893,9 @@
       }
     },
     {
-      "bytes": 101507072,
+      "bytes": 114311168,
       "citada_no_banco": true,
-      "linhas": 338712,
+      "linhas": 372630,
       "linhas_exatas": false,
       "nome": "edge_function_logs",
       "policies": 1,
@@ -2948,7 +2998,7 @@
       }
     },
     {
-      "bytes": 49152,
+      "bytes": 81920,
       "citada_no_banco": true,
       "linhas": 1,
       "linhas_exatas": true,
@@ -3163,7 +3213,7 @@
       "linhas": 2,
       "linhas_exatas": true,
       "nome": "fechamentos_tributarios",
-      "policies": 6,
+      "policies": 5,
       "rls": true,
       "rls_forcado": false,
       "triggers": 1,
@@ -3263,9 +3313,9 @@
       }
     },
     {
-      "bytes": 32768,
+      "bytes": 65536,
       "citada_no_banco": true,
-      "linhas": 0,
+      "linhas": 1,
       "linhas_exatas": true,
       "nome": "frontend_error_alert_state",
       "policies": 1,
@@ -3278,12 +3328,12 @@
       }
     },
     {
-      "bytes": 32768,
+      "bytes": 3293184,
       "citada_no_banco": true,
-      "linhas": 1,
+      "linhas": 1612,
       "linhas_exatas": true,
       "nome": "frontend_error_logs",
-      "policies": 3,
+      "policies": 2,
       "rls": true,
       "rls_forcado": true,
       "triggers": 1,
@@ -3473,9 +3523,9 @@
       }
     },
     {
-      "bytes": 39182336,
+      "bytes": 32710656,
       "citada_no_banco": false,
-      "linhas": 26290,
+      "linhas": 38081,
       "linhas_exatas": true,
       "nome": "frontend_performance_logs",
       "policies": 2,
@@ -3653,9 +3703,9 @@
       }
     },
     {
-      "bytes": 18898944,
+      "bytes": 19718144,
       "citada_no_banco": true,
-      "linhas": 66616,
+      "linhas": 69684,
       "linhas_exatas": true,
       "nome": "index_usage_snapshots",
       "policies": 1,
@@ -3685,7 +3735,7 @@
     {
       "bytes": 65536,
       "citada_no_banco": true,
-      "linhas": 6,
+      "linhas": 10,
       "linhas_exatas": true,
       "nome": "integration_secrets",
       "policies": 1,
@@ -3698,9 +3748,9 @@
       }
     },
     {
-      "bytes": 2318336,
+      "bytes": 2547712,
       "citada_no_banco": true,
-      "linhas": 2486,
+      "linhas": 2785,
       "linhas_exatas": true,
       "nome": "integrity_alerts",
       "policies": 2,
@@ -3790,7 +3840,7 @@
     {
       "bytes": 4636672,
       "citada_no_banco": true,
-      "linhas": 3597,
+      "linhas": 3811,
       "linhas_exatas": true,
       "nome": "login_attempts",
       "policies": 4,
@@ -3938,7 +3988,7 @@
       }
     },
     {
-      "bytes": 40960,
+      "bytes": 49152,
       "citada_no_banco": false,
       "linhas": 0,
       "linhas_exatas": true,
@@ -4163,7 +4213,7 @@
       }
     },
     {
-      "bytes": 24576,
+      "bytes": 49152,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
@@ -4174,7 +4224,7 @@
       "triggers": 0,
       "uso_no_codigo": {
         "edges": 0,
-        "src": 5
+        "src": 4
       }
     },
     {
@@ -4253,9 +4303,9 @@
       }
     },
     {
-      "bytes": 5013504,
+      "bytes": 5545984,
       "citada_no_banco": true,
-      "linhas": 5406,
+      "linhas": 5910,
       "linhas_exatas": true,
       "nome": "performance_alerts",
       "policies": 1,
@@ -4413,7 +4463,7 @@
       "rls_forcado": true,
       "triggers": 2,
       "uso_no_codigo": {
-        "edges": 21,
+        "edges": 23,
         "src": 14
       }
     },
@@ -4510,7 +4560,7 @@
     {
       "bytes": 13230080,
       "citada_no_banco": true,
-      "linhas": 7231,
+      "linhas": 7852,
       "linhas_exatas": true,
       "nome": "query_telemetry",
       "policies": 3,
@@ -4523,9 +4573,9 @@
       }
     },
     {
-      "bytes": 1433600,
+      "bytes": 3047424,
       "citada_no_banco": true,
-      "linhas": 4261,
+      "linhas": 7988,
       "linhas_exatas": true,
       "nome": "rate_limit_logs",
       "policies": 2,
@@ -5050,7 +5100,7 @@
     {
       "bytes": 15818752,
       "citada_no_banco": true,
-      "linhas": 8124,
+      "linhas": 8915,
       "linhas_exatas": true,
       "nome": "slow_query_alerts",
       "policies": 1,
@@ -5123,7 +5173,7 @@
       }
     },
     {
-      "bytes": 32768,
+      "bytes": 57344,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
@@ -5228,7 +5278,7 @@
       }
     },
     {
-      "bytes": 196608,
+      "bytes": 212992,
       "citada_no_banco": true,
       "linhas": 16,
       "linhas_exatas": true,
@@ -5305,7 +5355,7 @@
     {
       "bytes": 49152,
       "citada_no_banco": false,
-      "linhas": 2,
+      "linhas": 3,
       "linhas_exatas": true,
       "nome": "user_anomalia_preferences",
       "policies": 1,
@@ -5363,7 +5413,7 @@
       }
     },
     {
-      "bytes": 81920,
+      "bytes": 114688,
       "citada_no_banco": true,
       "linhas": 3,
       "linhas_exatas": true,
@@ -5395,7 +5445,7 @@
     {
       "bytes": 49152,
       "citada_no_banco": false,
-      "linhas": 2,
+      "linhas": 3,
       "linhas_exatas": true,
       "nome": "user_onboarding_progress",
       "policies": 3,
@@ -5614,7 +5664,7 @@
       "triggers": 0,
       "uso_no_codigo": {
         "edges": 2,
-        "src": 3
+        "src": 4
       }
     },
     {
