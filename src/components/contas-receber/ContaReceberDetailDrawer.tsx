@@ -21,6 +21,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sh
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { CustomFieldsPanel } from '@/components/custom-fields/CustomFieldsPanel';
 import { Progress } from '@/components/ui/progress';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Card } from '@/components/ui/card';
@@ -308,13 +309,14 @@ export function ContaReceberDetailDrawer({
           </TabsList>
 
           <ScrollArea className="flex-1 px-6 py-4">
-            <TabsContent value="detalhes" className="mt-0">
+            <TabsContent value="detalhes" className="mt-0 space-y-4">
               <DrawerDetailsTab
                 conta={conta}
                 overdueDays={overdueDays}
                 boletos={boletos}
                 acordos={acordos}
               />
+              <CustomFieldsPanel entityType="contas_receber" entityId={conta.id} />
             </TabsContent>
 
             <TabsContent value="timeline" className="mt-0 space-y-4">

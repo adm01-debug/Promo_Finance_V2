@@ -27,6 +27,7 @@ import { useResolucaoCnae } from '@/hooks/useCnaes';
 import { CnaeCatalogoInfo } from './CnaeCatalogoInfo';
 import type { EmpresaFormProps } from './EmpresaForm.types';
 import { EmpresaFormCidade } from './EmpresaFormCidade';
+import { CustomFieldsPanel } from '@/components/custom-fields/CustomFieldsPanel';
 
 export function EmpresaForm({ empresa, onSuccess, onCancel }: EmpresaFormProps) {
   const isEditing = !!empresa;
@@ -413,6 +414,8 @@ export function EmpresaForm({ empresa, onSuccess, onCancel }: EmpresaFormProps) 
           </Button>
         </div>
       </div>
+
+      <CustomFieldsPanel entityType="empresas" entityId={empresa?.id} />
     </form>
   );
 }
