@@ -16,6 +16,7 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { TrendingUp, AlertTriangle, ScrollText } from 'lucide-react';
 import { formatCurrency } from '@/lib/formatters';
 import { projetarReforma, type ParametrosProjecao } from '@/lib/tributario/projecao-reforma';
+import { ProjecaoReformaPersistencia } from '@/components/reforma-tributaria/ProjecaoReformaPersistencia';
 import {
   ResponsiveContainer,
   LineChart,
@@ -353,6 +354,14 @@ export default function ProjecaoReforma() {
           </table>
         </CardContent>
       </Card>
+
+      <ProjecaoReformaPersistencia
+        parametros={params}
+        cargaAtual={projecao.cargaAtual}
+        projecoes={projecao.projecoes}
+        economiaAcumulada={projecao.economiaAcumulada}
+        onCarregarParametros={setParams}
+      />
 
       <Alert>
         <ScrollText className="h-4 w-4" />
