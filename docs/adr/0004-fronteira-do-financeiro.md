@@ -24,13 +24,17 @@ Estado medido no repositório em 2026-12-06:
 
 ## Decisão
 
-| Domínio | Fonte da verdade | Banco | O Financeiro faz |
-| --- | --- | --- | --- |
-| Clientes — empresas e contatos | `Singu_V2` | `pgxfvjmuubtbowutlide` | referencia |
-| Transportadoras — empresas e contatos | `Singu_V2` | `pgxfvjmuubtbowutlide` | referencia |
-| Produtos e personalização | `Promo_Gifts_V4` | catálogo próprio | referencia |
-| Colaboradores e cargos | `Departamento_Pessoal_V3` | projeto DP | referencia |
-| Financeiro (títulos, lançamentos, fiscal) | `Promo_Finance_V2` | `bwwbeyolnnzppeuhgkcd` | **é dono** |
+| Domínio                                   | Fonte da verdade          | Banco                  | O Financeiro faz   |
+| ----------------------------------------- | ------------------------- | ---------------------- | ------------------ |
+| Clientes — empresas e contatos            | `Singu_V2`                | `pgxfvjmuubtbowutlide` | **espelha** (sync) |
+| Transportadoras — empresas e contatos     | `Singu_V2`                | `pgxfvjmuubtbowutlide` | **espelha** (sync) |
+| Produtos e personalização                 | `Promo_Gifts_V4`          | catálogo próprio       | **espelha** (sync) |
+| Colaboradores e cargos                    | `Departamento_Pessoal_V3` | projeto DP             | **espelha** (sync) |
+| Financeiro (títulos, lançamentos, fiscal) | `Promo_Finance_V2`        | `bwwbeyolnnzppeuhgkcd` | **é dono**         |
+
+Como o dado chega aqui: **sincronização — espelho por rotina**. A fonte
+publica; o Financeiro mantém cópia local atualizada por rotina agendada e
+congela o retrato no fechamento fiscal.
 
 Consequências que valem como regra para qualquer agente:
 
@@ -47,20 +51,50 @@ Consequências que valem como regra para qualquer agente:
 4. Cadastro duplicado dentro do Financeiro é **divergência a corrigir**, não
    fonte de verdade.
 
-## Não decidido
+## Decisão de integração: sincronização (espelho por rotina)
 
-Como trazer o dado do Singu para cá. As três opções estão abertas e a escolha
-depende do dono, porque muda o comportamento do sistema:
+Escolhida pelo dono em 2026-12-06. O motivo é que **duas verdades sobre o
+mesmo fornecedor é o pior cenário**: se o Financeiro ler o CRM em tempo real,
+uma mudança no Singu muda um documento financeiro já fechado. Com espelho, o
+Financeiro tem uma cópia sua, atualizada por rotina, e o fechamento fiscal
+congela o retrato daquele momento.
 
-- **Espelho com snapshot** — sync periódica; o Financeiro guarda cópia e
-  congela o retrato no fechamento fiscal. Não depende do Singu estar no ar.
-  É o único que preserva o item 3 acima por construção.
-- **Leitura direta** — o Financeiro consulta o Singu em tempo real. Nunca fica
-  defasado, mas uma indisponibilidade do CRM para o financeiro.
-- **Referência por ID** — guarda só `singu_company_id` e busca o resto
-  sob demanda. Meio-termo; não protege contra alteração retroativa.
+Descartadas, e por quê:
 
-Nada de código de integração é escrito antes desta decisão.
+- **Leitura direta** — nunca fica defasada, mas uma indisponibilidade do CRM
+  vira uma indisponibilidade do financeiro, e impede o congelamento fiscal
+  exigido pela consequência 3.
+- **Referência por ID** — guarda só o identificador e busca o resto sob
+  demanda. Não protege contra alteração retroativa: muda o nome no Singu,
+  muda o nome no documento histórico.
+
+### Contrato de sincronização
+
+| Item           | Cliente e transportadora                 | Produto            | Colaborador e cargo                                   |
+| -------------- | ---------------------------------------- | ------------------ | ----------------------------------------------------- |
+| Fonte          | `Singu_V2` (`companies`, `contacts`)     | `Promo_Gifts_V4`   | `Departamento_Pessoal_V3` (`colaboradores`, `cargos`) |
+| Chave estável  | id da fonte, guardado como `*_source_id` | id do SKU          | id do colaborador/cargo                               |
+| Direção        | fonte → Financeiro, **mão única**        | idem               | idem                                                  |
+| Rotina         | agendada, incremental por `updated_at`   | idem               | idem                                                  |
+| Conflito       | fonte vence sempre                       | fonte vence sempre | fonte vence sempre                                    |
+| Retrato fiscal | cópia congelada na emissão, **imutável** | idem               | idem                                                  |
+
+Regras que a implementação tem que respeitar:
+
+1. O Financeiro **nunca escreve** na fonte. O fluxo é mão única: fonte →
+   Financeiro.
+2. A rotina é **idempotente**: rodar duas vezes não duplica nem corrompe.
+3. Registro apagado na fonte **não é apagado** aqui se já tiver movimento
+   financeiro — vira inativo. Apagar quebraria histórico.
+4. Toda linha espelhada carrega `source`, `source_id` e `synced_at`, para
+   auditoria e para detectar defasagem.
+5. Divergência entre espelho e fonte é **alarme**, não silêncio.
+
+### Não decidido ainda
+
+A cadência da rotina (minutos ou horas), se a primeira carga é total ou por
+janela, e se a sincronização roda como cron do Supabase ou como workflow.
+Essas três dependem de medição de volume, que ainda não foi feita.
 
 ## Referências
 
