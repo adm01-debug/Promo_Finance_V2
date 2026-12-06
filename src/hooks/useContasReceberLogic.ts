@@ -20,7 +20,11 @@ import { AdvancedFilters } from '@/components/ui/advanced-filters';
 import { useGlobalFinancialFilter } from '@/hooks/useGlobalFinancialFilter';
 import type { ContaReceberWithRelations } from '@/components/contas-receber/ContasReceberTableRow';
 import { calculateCollectionStage } from '@/lib/collection-engine';
-import { calcularKpisContasReceber, statusAceitaBaixa, statusAceitaCancelamento } from './useContasReceberLogic.calculos';
+import {
+  calcularKpisContasReceber,
+  statusAceitaBaixa,
+  statusAceitaCancelamento,
+} from './useContasReceberLogic.calculos';
 import { useUrlPage } from '@/hooks/useUrlPage';
 
 export function useContasReceberLogic() {
@@ -333,7 +337,7 @@ export function useContasReceberLogic() {
   const selectedIdsParaBulk = useCallback(
     (aceita: (status: string | null | undefined) => boolean) =>
       Array.from(bulkActionsHook.selectedIds)
-        .filter((id): id is string => typeof id === "string")
+        .filter((id): id is string => typeof id === 'string')
         .filter((id) => {
           const c = allContas.find((x) => x.id === id);
           return !!c && aceita(c.status);
@@ -347,7 +351,8 @@ export function useContasReceberLogic() {
     const elegiveis = selectedIdsParaBulk(statusAceitaBaixa);
     if (elegiveis.length === 0) {
       toast.error('Nenhum título pode ser recebido', {
-        description: 'Só títulos em aberto (pendente, vencido, atrasado ou parcial) podem ser baixados.',
+        description:
+          'Só títulos em aberto (pendente, vencido, atrasado ou parcial) podem ser baixados.',
       });
       return;
     }

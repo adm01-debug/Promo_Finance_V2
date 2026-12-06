@@ -38,9 +38,7 @@ export async function importarExtratoParaBanco(
   if (erroExisting) throw erroExisting;
 
   const jaGravados = new Set(
-    (existing ?? [])
-      .map((r) => r.hash_transacao)
-      .filter((h): h is string => typeof h === 'string')
+    (existing ?? []).map((r) => r.hash_transacao).filter((h): h is string => typeof h === 'string')
   );
   const novos = rows.filter((r) => !r.hash_transacao || !jaGravados.has(r.hash_transacao));
   if (novos.length > 0) {
