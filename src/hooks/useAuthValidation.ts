@@ -107,12 +107,18 @@ export function useAuthValidation() {
   const logLoginAttempt = useCallback(
     async (email: string, success: boolean, blockedReason?: string) => {
       if (success) {
+        // Só `authenticated` executa a limpeza; se o RPC faltar (banco ainda sem
+        // a migration), o login não pode falhar por causa disso.
+        const limpar = (supabase as { rpc?: typeof supabase.rpc }).rpc;
+        if (typeof limpar !== 'function') return;
         const { error: erroLimpeza } = await supabase.rpc('r2top5_limpa_tentativas', {
           p_email: email,
         });
         if (erroLimpeza) logger.error('Erro ao limpar tentativas de login:', erroLimpeza);
         return;
       }
+
+      if (typeof supabase.rpc !== 'function') return;
 
       const { data, error } = await supabase.rpc('r2top5_registra_tentativa_falha', {
         p_email: email,
