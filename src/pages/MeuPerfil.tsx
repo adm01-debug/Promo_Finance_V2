@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { motion } from 'framer-motion';
-import { User, Mail, Save, Loader2, Shield, Key } from 'lucide-react';
+import { User, Mail, Save, Loader2, Shield, Key, Phone, Image } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -14,11 +14,14 @@ import { toast } from 'sonner';
 import { WebAuthnManager } from '@/components/auth/WebAuthnManager';
 import { SsoProfileSyncBanner } from '@/components/profile/SsoProfileSyncBanner';
 import { logger } from '@/lib/logger';
+import { invokeEdge } from '@/lib/edge-function-error';
 
 export default function MeuPerfil() {
   const { user, role } = useAuth();
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
+  const [telefone, setTelefone] = useState('');
+  const [avatarUrl, setAvatarUrl] = useState('');
   const [saving, setSaving] = useState(false);
   const [newPassword, setNewPassword] = useState('');
   const [changingPassword, setChangingPassword] = useState(false);
@@ -27,11 +30,15 @@ export default function MeuPerfil() {
     if (!user) return;
     const { data, error: erroLeitura } = await supabase
       .from('profiles')
-      .select('full_name')
+      .select('full_name, telefone, avatar_url')
       .eq('id', user.id)
       .single();
     if (erroLeitura) logger.warn('[MeuPerfil.tsx] leitura falhou', erroLeitura);
-    if (data) setFullName(data.full_name || '');
+    if (data) {
+      setFullName(data.full_name || '');
+      setTelefone(data.telefone || '');
+      setAvatarUrl(data.avatar_url || '');
+    }
   }, [user]);
 
   useEffect(() => {
@@ -47,10 +54,25 @@ export default function MeuPerfil() {
     try {
       const { error } = await supabase
         .from('profiles')
-        .update({ full_name: fullName })
+        .update({
+          full_name: fullName,
+          telefone: telefone.trim() || null,
+          avatar_url: avatarUrl.trim() || null,
+        })
         .eq('id', user.id);
       if (error) throw error;
       toast.success('Perfil atualizado!');
+      // Telefone e avatar são os campos que o CRM espelha. A integração tem
+      // kill-switch e pode estar desligada: a falha dela não invalida o save.
+      try {
+        await invokeEdge(
+          'sync-profile-to-bitrix',
+          { telefone: telefone.trim() || null, avatar_url: avatarUrl.trim() || null },
+          { silent: true, signOutOn401: false }
+        );
+      } catch (erroSync) {
+        logger.warn('[MeuPerfil.tsx] sync com o CRM não concluiu', erroSync);
+      }
     } catch {
       toast.error('Erro ao salvar perfil');
     } finally {
@@ -115,6 +137,30 @@ export default function MeuPerfil() {
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="Seu nome"
               />
+            </div>
+            <div>
+              <Label htmlFor="perfil-telefone">Telefone</Label>
+              <div className="flex items-center gap-2">
+                <Input
+                  id="perfil-telefone"
+                  value={telefone}
+                  onChange={(e) => setTelefone(e.target.value)}
+                  placeholder="+55 11 99999-0000"
+                />
+                <Phone className="h-4 w-4 text-muted-foreground" />
+              </div>
+            </div>
+            <div>
+              <Label htmlFor="perfil-avatar">URL da foto</Label>
+              <div className="flex items-center gap-2">
+                <Input
+                  id="perfil-avatar"
+                  value={avatarUrl}
+                  onChange={(e) => setAvatarUrl(e.target.value)}
+                  placeholder="https://..."
+                />
+                <Image className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
+              </div>
             </div>
             <div>
               <Label>Email</Label>
