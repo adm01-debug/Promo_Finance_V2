@@ -29,12 +29,15 @@ Estado medido no repositório em 2026-12-06:
 | Clientes — empresas e contatos | `Singu_V2` | `pgxfvjmuubtbowutlide` | referencia |
 | Transportadoras — empresas e contatos | `Singu_V2` | `pgxfvjmuubtbowutlide` | referencia |
 | Produtos e personalização | `Promo_Gifts_V4` | catálogo próprio | referencia |
+| Colaboradores e cargos | `Departamento_Pessoal_V3` | projeto DP | referencia |
 | Financeiro (títulos, lançamentos, fiscal) | `Promo_Finance_V2` | `bwwbeyolnnzppeuhgkcd` | **é dono** |
 
 Consequências que valem como regra para qualquer agente:
 
-1. **Não criar** tabela de cliente, transportadora ou produto novo no
-   `Promo_Finance_V2`. A entidade já tem dono.
+1. **Não criar** tabela de cliente, transportadora, produto, colaborador ou cargo nova no
+   `Promo_Finance_V2`. A entidade já tem dono: Singu_V2 (cliente e
+   transportadora), Promo_Gifts_V4 (produto) e Departamento_Pessoal_V3
+   (colaborador e cargo).
 2. `public.clientes` e `public.fornecedores` existentes são **dívida
    declarada**, não autorização para novas cópias. Sair delas é trabalho
    futuro (ver "Não decidido").
@@ -64,3 +67,5 @@ Nada de código de integração é escrito antes desta decisão.
 - `docs/adr/0001-fonte-da-verdade-migracao.md` — critério geral de fonte da verdade.
 - `Promo_Finance_V2/supabase/migrations/20251214170739_b7e0e8b0-39a4-42c5-844e-0a57a5e3916d.sql`
 - `Singu_V2/supabase/migrations/20260109144945_baseline_tabelas_fundadoras.sql`
+- `Departamento_Pessoal_V3/supabase/migrations/20250102000000_dp_production.sql:4` — `public.colaboradores`
+- `Departamento_Pessoal_V3/supabase/migrations/20260306004534_e06d975c-bcbb-4658-9bbe-0a16c707ac52.sql:38` — `public.cargos`
