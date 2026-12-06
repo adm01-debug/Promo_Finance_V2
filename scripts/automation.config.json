@@ -120,6 +120,14 @@
       "reason": "E-101: contraste WCAG dos pares de token; coberto no CI por src/test/a11y/contrast-tokens.test.ts (vitest). O dispatcher não executa esta operação."
     },
     {
+      "id": "promo-tarefas-vendor-hash",
+      "kind": "legacy",
+      "files": ["scripts/check-promo-tarefas.mjs"],
+      "manual": ["node", "scripts/check-promo-tarefas.mjs"],
+      "triggers": ["manual"],
+      "reason": "DEC-01/RB-009: cópia do promo-tarefas (vendor-sync); confere o hash do .promo-tarefas.lock. Coberto no CI por src/test/vendor/promo-tarefas-lock.test.ts (vitest). O dispatcher não executa esta operação."
+    },
+    {
       "id": "legacy-ac9e14a43aebfb27",
       "kind": "legacy",
       "files": ["scripts/ai-context/gerar.unit.mjs"],
