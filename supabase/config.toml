@@ -419,6 +419,12 @@ verify_jwt = false
 [functions.credito-solicitacao]
 verify_jwt = false
 
+# verify_jwt=false: chamada máquina-a-máquina do Promo Champions (venda
+# aprovada -> título a receber, ADR-0005); a guarda é a assinatura HMAC
+# (CHAMPIONS_VENDA_WEBHOOK_SECRET), fail-closed com 503.
+[functions.receber-venda-aprovada]
+verify_jwt = false
+
 # verify_jwt=false: a guarda - exigirPapel (JWT validado no Auth + user_roles,
 # papéis admin/financeiro), como nas demais funções da fila de crédito.
 [functions.credito-analise]

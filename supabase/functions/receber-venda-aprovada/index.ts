@@ -1,0 +1,214 @@
+// Edge Function: receber-venda-aprovada
+// Recebe do Promo Champions a venda aprovada (evento `pedido.criado`) e abre o
+// título em `contas_receber`. É o salto que fecha a esteira do ADR-0005:
+// Gifts (orçamento) -> Champions (aprovação) -> Financeiro (dinheiro).
+//
+// Envelope (idêntico ao `supply-dispatch` do Champions, que também entrega no
+// Supply; um único formato de webhook no ecossistema):
+//   headers: x-webhook-signature: sha256=<hex HMAC do corpo cru>
+//   body:    { event, correlation_key, payload }
+//   secret:  CHAMPIONS_VENDA_WEBHOOK_SECRET
+//
+// verify_jwt=false (chamada máquina-a-máquina): o guard é a assinatura HMAC.
+//
+// Idempotência: `contas_receber.referencia_externa` guarda `venda:<os_id>:<event>`.
+// Reenvio do dispatcher devolve 200 com `idempotent_replay: true` e o mesmo id,
+// nunca um segundo título.
+
+import { createLogger } from "../_shared/observability.ts";
+import { getRequestId } from "../_shared/correlation.ts";
+import { corsHeadersPara } from "../_shared/cors.ts";
+import { withEdgeObservability } from "../_shared/edge-observability.ts";
+import { clientDeServico, segredosIguais } from "../_shared/auth-guard.ts";
+import { validatePayload } from "../_shared/validation.ts";
+import { VendaAprovadaSchema } from "../_shared/venda/schemas.ts";
+import {
+  chaveIdempotencia,
+  dataVencimento,
+  descricaoDoTitulo,
+  valorDoTitulo,
+} from "../_shared/venda/regras.ts";
+
+const MAX_BODY_BYTES = 64 * 1024;
+
+async function hmacHex(secret: string, body: string): Promise<string> {
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey(
+    "raw",
+    enc.encode(secret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"],
+  );
+  const sig = await crypto.subtle.sign("HMAC", key, enc.encode(body));
+  return Array.from(new Uint8Array(sig))
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+}
+
+function responder(req: Request, status: number, body: unknown): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { ...corsHeadersPara(req), "Content-Type": "application/json" },
+  });
+}
+
+Deno.serve(
+  withEdgeObservability("receber-venda-aprovada", async (req: Request) => {
+    if (req.method === "OPTIONS") {
+      return new Response(null, { headers: corsHeadersPara(req) });
+    }
+    if (req.method !== "POST") {
+      return responder(req, 405, { ok: false, error: "method_not_allowed" });
+    }
+
+    const logger = createLogger("receber-venda-aprovada", getRequestId(req));
+    const t0 = Date.now();
+
+    const secret = Deno.env.get("CHAMPIONS_VENDA_WEBHOOK_SECRET");
+    if (!secret) {
+      logger.error("secret_missing", {
+        error_message: "CHAMPIONS_VENDA_WEBHOOK_SECRET ausente",
+      });
+      await logger.flush();
+      // Fail-closed: sem segredo configurado não aceita nada.
+      return responder(req, 503, { ok: false, error: "secret_not_configured" });
+    }
+
+    const rawBody = await req.text();
+    if (rawBody.length > MAX_BODY_BYTES) {
+      return responder(req, 413, { ok: false, error: "payload_too_large" });
+    }
+
+    const header = req.headers.get("x-webhook-signature") ?? "";
+    if (!header) {
+      return responder(req, 401, { ok: false, error: "hmac_missing" });
+    }
+    const esperado = await hmacHex(secret, rawBody);
+    const recebido = (header.startsWith("sha256=") ? header.slice(7) : header)
+      .toLowerCase();
+    if (!segredosIguais(esperado, recebido)) {
+      logger.warn("hmac_mismatch", { status_code: 401 });
+      await logger.flush();
+      return responder(req, 401, { ok: false, error: "hmac_mismatch" });
+    }
+
+    let parsed: unknown;
+    try {
+      parsed = JSON.parse(rawBody);
+    } catch {
+      return responder(req, 400, { ok: false, error: "invalid_json" });
+    }
+
+    const validation = validatePayload(
+      VendaAprovadaSchema,
+      parsed,
+      "receber-venda-aprovada",
+    );
+    if (!validation.success) {
+      return responder(req, 422, {
+        ok: false,
+        error: "invalid_payload",
+        details: validation.details,
+      });
+    }
+
+    const { correlation_key, payload } = validation.data;
+    const referencia = chaveIdempotencia(payload.os_id, validation.data.event);
+    const admin = clientDeServico();
+
+    // Reenvio do dispatcher: devolve o título que já existe, não cria outro.
+    const { data: existente, error: erroConsulta } = await admin
+      .from("contas_receber")
+      .select("id, valor, data_vencimento, conciliado")
+      .eq("referencia_externa", referencia)
+      .maybeSingle();
+    if (erroConsulta) {
+      logger.error("consulta_falhou", { error_message: erroConsulta.message });
+      await logger.flush();
+      return responder(req, 500, { ok: false, error: "query_failed" });
+    }
+    if (existente) {
+      logger.info("idempotent_replay", { status_code: 200 });
+      await logger.flush();
+      return responder(req, 200, {
+        ok: true,
+        status: "idempotent_replay",
+        conta_receber_id: existente.id,
+        correlation_key,
+      });
+    }
+
+    // Vincula ao cadastro do Finance quando o CNPJ já existe lá.
+    let clienteId: string | null = null;
+    const cnpj = (payload.cnpj ?? "").replace(/\D/g, "");
+    if (cnpj) {
+      const { data } = await admin
+        .from("clientes")
+        .select("id")
+        .or(`cnpj.eq.${cnpj},cnpj_cpf.eq.${cnpj}`)
+        .limit(1)
+        .maybeSingle();
+      clienteId = data?.id ?? null;
+    }
+
+    const valor = valorDoTitulo(payload);
+    const vencimento = dataVencimento(payload);
+
+    const { data: criada, error: insertError } = await admin
+      .from("contas_receber")
+      .insert({
+        descricao: descricaoDoTitulo(payload),
+        valor,
+        data_vencimento: vencimento,
+        status: "pendente",
+        cliente_id: clienteId,
+        referencia_externa: referencia,
+        origem: "promo_champions",
+        correlation_key,
+        pedido_numero: payload.os_number,
+      })
+      .select("id")
+      .single();
+
+    if (insertError) {
+      // Corrida de dois dispatchers: o índice único resolve; devolve replay.
+      if (insertError.code === "23505") {
+        const { data: concorrente } = await admin
+          .from("contas_receber")
+          .select("id")
+          .eq("referencia_externa", referencia)
+          .maybeSingle();
+        return responder(req, 200, {
+          ok: true,
+          status: "idempotent_replay",
+          conta_receber_id: concorrente?.id ?? null,
+          correlation_key,
+        });
+      }
+      logger.error("insert_falhou", { error_message: insertError.message });
+      await logger.flush();
+      return responder(req, 500, {
+        ok: false,
+        error: "insert_failed",
+        detail: insertError.message,
+      });
+    }
+
+    logger.info("venda_aprovada_recebida", {
+      status_code: 201,
+      duration_ms: Date.now() - t0,
+    });
+    await logger.flush();
+
+    return responder(req, 201, {
+      ok: true,
+      status: "created",
+      conta_receber_id: criada.id,
+      valor,
+      data_vencimento: vencimento,
+      cliente_vinculado: clienteId !== null,
+      correlation_key,
+    });
+  }),
+);

@@ -1,1 +1,7 @@
-{ "tables": 279, "views": 17, "indexes": 790, "functions": 228, "policies": 598 }
+{
+  "tables": 279,
+  "views": 17,
+  "indexes": 792,
+  "functions": 228,
+  "policies": 598
+}
