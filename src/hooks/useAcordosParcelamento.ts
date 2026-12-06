@@ -1,18 +1,19 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { supabaseDyn } from '@/lib/supabase-dynamic';
 import { useAuth } from '@/hooks/useAuth';
 import { toast } from 'sonner';
 import { logger } from '@/lib/logger';
 import { mustSucceed } from '@/lib/supabase-write';
 import { addMonths, format, parseISO } from 'date-fns';
 import { valueToCents, centsToValue } from '@/lib/currency';
-import type { TablesInsert } from '@/integrations/supabase/types';
 import type {
   AcordoParcelamento,
   ParcelaAcordo,
   CreateAcordoData,
 } from './useAcordosParcelamento.types';
 import { todayISOLocal } from '@/lib/formatters';
+import { mensagemDeFalha } from './useAcordosParcelamento.helpers';
 
 export function useAcordosParcelamento() {
   const { user } = useAuth();
@@ -59,39 +60,14 @@ export function useAcordosParcelamento() {
       const sobraCents = totalCents - parcelaCents * data.numero_parcelas;
       const valorParcela = centsToValue(parcelaCents + (sobraCents > 0 ? 1 : 0));
 
-      // Gerar número do acordo
-      const { data: numeroData, error: numeroError } = await supabase.rpc('gerar_numero_acordo');
-      if (numeroError) throw numeroError;
-
-      // Criar acordo
-      const { data: acordo, error: acordoError } = await supabase
-        .from('acordos_parcelamento')
-        .insert({
-          numero_acordo: numeroData,
-          cliente_id: data.cliente_id || null,
-          cliente_nome: data.cliente_nome,
-          cliente_email: data.cliente_email || null,
-          cliente_telefone: data.cliente_telefone || null,
-          valor_original: data.valor_original,
-          valor_total_acordo: valorTotalAcordo,
-          desconto_aplicado: desconto,
-          juros_aplicado: juros,
-          numero_parcelas: data.numero_parcelas,
-          valor_parcela: valorParcela,
-          data_primeiro_vencimento: data.data_primeiro_vencimento,
-          dia_vencimento: data.dia_vencimento,
-          observacoes: data.observacoes || null,
-          contas_receber_ids: data.contas_receber_ids,
-          empresa_id: data.empresa_id,
-          created_by: user.id,
-        })
-        .select()
-        .single();
-
-      if (acordoError) throw acordoError;
-
-      // Criar parcelas
-      const parcelas: TablesInsert<'parcelas_acordo'>[] = [];
+      // Monta as parcelas antes de escrever: a RPC grava acordo, parcelas e a
+      // baixa das contas numa só transação, então o cálculo chega pronto.
+      const parcelas: Array<{
+        numero_parcela: number;
+        valor: number;
+        data_vencimento: string;
+        status: string;
+      }> = [];
       // `new Date('yyyy-MM-dd')` é meia-noite UTC = 21h do dia anterior em BRT;
       // o vencimento e todas as parcelas saíam um dia antes.
       let dataVencimento = parseISO(data.data_primeiro_vencimento);
@@ -102,7 +78,6 @@ export function useAcordosParcelamento() {
         const valorParcelaAjustado = centsToValue(parcelaCents + (i <= sobraCents ? 1 : 0));
 
         parcelas.push({
-          acordo_id: acordo.id,
           numero_parcela: i,
           valor: valorParcelaAjustado,
           data_vencimento: format(dataVencimento, 'yyyy-MM-dd'),
@@ -112,21 +87,40 @@ export function useAcordosParcelamento() {
         dataVencimento = addMonths(dataVencimento, 1);
       }
 
-      const { error: parcelasError } = await supabase.from('parcelas_acordo').insert(parcelas);
+      // Escrita única e transacional (public.criar_acordo_parcelamento): numera
+      // o acordo, grava as parcelas e marca as contas de origem como
+      // 'em_acordo' — status que executar-regua-cobranca filtra para parar de
+      // cobrar quem já negociou. Antes eram 4 escritas soltas sem transação:
+      // falha no meio deixava acordo sem parcelas, e o erro da baixa das contas
+      // era apenas logado, de modo que a régua seguia cobrando o cliente.
+      const { data: acordo, error: acordoError } = await supabaseDyn.rpc<AcordoParcelamento>(
+        'criar_acordo_parcelamento',
+        {
+          p_empresa_id: data.empresa_id,
+          p_acordo: {
+            cliente_id: data.cliente_id || null,
+            cliente_nome: data.cliente_nome,
+            cliente_email: data.cliente_email || null,
+            cliente_telefone: data.cliente_telefone || null,
+            valor_original: data.valor_original,
+            valor_total_acordo: valorTotalAcordo,
+            desconto_aplicado: desconto,
+            juros_aplicado: juros,
+            numero_parcelas: data.numero_parcelas,
+            valor_parcela: valorParcela,
+            data_primeiro_vencimento: data.data_primeiro_vencimento,
+            dia_vencimento: data.dia_vencimento,
+            observacoes: data.observacoes || null,
+          },
+          p_parcelas: parcelas,
+          p_contas_receber_ids: data.contas_receber_ids,
+        }
+      );
 
-      if (parcelasError) throw parcelasError;
-
-      // Atualizar contas a receber originais como "em acordo": status dedicado,
-      // não só observações — é o que executar-regua-cobranca filtra para
-      // parar de cobrar automaticamente uma conta já negociada.
-      if (data.contas_receber_ids.length > 0) {
-        const { error: updateError } = await supabase
-          .from('contas_receber')
-          .update({ status: 'em_acordo', observacoes: `Em acordo: ${numeroData}` })
-          .in('id', data.contas_receber_ids);
-
-        if (updateError) logger.error('Erro ao atualizar contas:', updateError);
-      }
+      // `supabaseDyn.rpc` resolve com `{ data, error }` e nunca lança: sem este
+      // throw o `onSuccess` dispararia sobre um acordo que não existe.
+      if (acordoError) throw new Error(mensagemDeFalha(acordoError.message));
+      if (!acordo) throw new Error('Acordo não retornado pelo banco.');
 
       return acordo;
     },
@@ -137,7 +131,9 @@ export function useAcordosParcelamento() {
     },
     onError: (error: unknown) => {
       logger.error('Erro ao criar acordo:', error);
-      toast.error('Erro ao criar acordo de parcelamento');
+      // A RPC é transacional: quando falha, nada foi gravado. Mostrar o motivo
+      // real evita o operador tentar de novo sem corrigir a causa.
+      toast.error(error instanceof Error ? error.message : 'Erro ao criar acordo de parcelamento');
     },
   });
 
