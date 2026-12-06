@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 995,
+ "total": 997,
  "orfaos": 29,
  "nomes_duplicados": {
   "Accordion": [
@@ -7864,7 +7864,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 46,
+   "usado_por": 47,
    "orfao": false
   },
   {
@@ -8846,6 +8846,22 @@
    "dominio": "components/reforma-tributaria",
    "hooks_locais": [
     "useReformaTributaria"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/reforma-tributaria/CalculoIvaPanel.tsx",
+   "exports": [
+    "CalculoIvaPanel"
+   ],
+   "export_default": null,
+   "linhas": 202,
+   "dominio": "components/reforma-tributaria",
+   "hooks_locais": [
+    "useCalculoIva"
    ],
    "tabelas": [],
    "edges": [],
@@ -11161,7 +11177,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 81,
+   "usado_por": 82,
    "orfao": false
   },
   {
@@ -11248,7 +11264,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 530,
+   "usado_por": 531,
    "orfao": false
   },
   {
@@ -11289,7 +11305,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 481,
+   "usado_por": 482,
    "orfao": false
   },
   {
@@ -11682,7 +11698,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 218,
+   "usado_por": 219,
    "orfao": false
   },
   {
@@ -11696,7 +11712,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 167,
+   "usado_por": 168,
    "orfao": false
   },
   {
@@ -12028,7 +12044,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 172,
+   "usado_por": 173,
    "orfao": false
   },
   {
@@ -14885,6 +14901,20 @@
    "tabelas": [
     "regimes_simulados"
    ],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/tributario/CalculoIva.tsx",
+   "exports": [
+    "CalculoIvaPage"
+   ],
+   "export_default": "CalculoIvaPage",
+   "linhas": 25,
+   "dominio": "pages/tributario",
+   "hooks_locais": [],
+   "tabelas": [],
    "edges": [],
    "usado_por": 1,
    "orfao": false

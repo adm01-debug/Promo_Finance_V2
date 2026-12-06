@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2704)",
+   "TypeScript (2708)",
    "SQL (1192)",
    "Markdown (237)",
    "JSON (96)",
@@ -2350,7 +2350,7 @@
    "src/components/auth/ProtectedRoute.tsx",
    "src/components/navigation/UnsavedGuardProvider.tsx"
   ],
-  "rotas_protegidas": 121,
+  "rotas_protegidas": 122,
   "rotas_publicas": [
    "/__especimes",
    "/*",

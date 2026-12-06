@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 728,
+ "total": 729,
  "por_tipo": {
   "contrato": 14,
   "e2e": 37,
   "pytest": 31,
-  "unit": 638
+  "unit": 639
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 472
+   "arquivos": 473
   },
   {
    "padrao": "outro",
@@ -1679,6 +1679,15 @@
     "src/components/reforma-tributaria/AnimatedCounter.tsx"
    ],
    "casos": 8
+  },
+  {
+   "arquivo": "src/components/reforma-tributaria/__tests__/CalculoIvaPanel.test.tsx",
+   "tipo": "unit",
+   "linhas": 87,
+   "testa": [
+    "src/components/reforma-tributaria/CalculoIvaPanel.tsx"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/components/reforma-tributaria/__tests__/EmptyStateTributario.test.tsx",
@@ -6878,6 +6887,7 @@
   "src/components/quick-create/QuickCreateModal.tsx": 1,
   "src/components/reforma-tributaria/AlertasTributarios.tsx": 1,
   "src/components/reforma-tributaria/AnimatedCounter.tsx": 1,
+  "src/components/reforma-tributaria/CalculoIvaPanel.tsx": 1,
   "src/components/reforma-tributaria/EmptyStateTributario.tsx": 1,
   "src/components/reforma-tributaria/GestorCreditosTributarios.tsx": 1,
   "src/components/reforma-tributaria/GlossarioTooltip.tsx": 1,
@@ -7447,6 +7457,7 @@
    "src/pages/tributario/AuditoriaCompliance.tsx",
    "src/pages/tributario/AuditoriaOverlay.tsx",
    "src/pages/tributario/CalculadoraTributaria.tsx",
+   "src/pages/tributario/CalculoIva.tsx",
    "src/pages/tributario/CashbackSimulador.tsx",
    "src/pages/tributario/CatalogosFiscais.tsx",
    "src/pages/tributario/CertificadosDigitais.tsx",
@@ -7540,6 +7551,7 @@
    "src/hooks/useBoletos.ts",
    "src/hooks/useBoletos.types.ts",
    "src/hooks/useBudget.ts",
+   "src/hooks/useCalculoIva.ts",
    "src/hooks/useCatalogoIssMunicipal.ts",
    "src/hooks/useCatalogosFiscais.ts",
    "src/hooks/useCategorizacaoIA.ts",

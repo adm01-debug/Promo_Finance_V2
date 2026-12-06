@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1a48b2d38c` · branch `main` · 2026-12-06 13:18 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `772653ad1b` · branch `main` · 2026-12-06 22:08 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1629,6 +1629,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | AsaasPaymentStatus | PENDING \| RECEIVED \| CONFIRMED \| OVERDUE \| REFUNDED \| CANCELLED \| CHARGEBACK | `src/hooks/useAsaas.types.ts` |
 | AsaasBillingType | boleto \| pix \| credit_card \| debit_card | `src/hooks/useAsaas.types.ts` |
 | AppRole | admin \| financeiro \| operacional \| visualizador | `src/hooks/useAuth.tsx` |
+| ANOS_IVA | 2026, 2027, 2028, 2029, 2030, 2031, 2032, 2033 | `src/hooks/useCalculoIva.ts` |
+| SETORES_IVA | { valor: 'geral', rotulo: 'Geral (sem redutor)' }, { valor: 'saude', rotulo: 'Saúde (redutor 60%)' }, { valor: 'educacao', rotulo: 'Educação (redutor 60%)' }, { valor: 'servicos_limpeza', rotulo: 'Serviços de limpeza (redutor 60%)' }, { valor: 'agro', rotulo: 'Agropecuária (alíquota zero)' }, | `src/hooks/useCalculoIva.ts` |
 | CategoriaCashback | cesta_basica \| energia_eletrica \| gas_cozinha \| agua_saneamento \| telecomunicacoes \| medicamentos \| transporte_publico \| demais | `src/hooks/useCashbackSimulador.ts` |
 | EntityType | contas_pagar \| contas_receber \| clientes \| fornecedores \| empresas | `src/hooks/useCustomFields.ts` |
 | FieldType | text \| number \| date \| select \| boolean | `src/hooks/useCustomFields.ts` |
@@ -2518,6 +2520,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `value` | type=number | `src/components/quick-create/QuickCreateModal.tsx` |
 | `valor` | type=number | `src/components/reforma-tributaria/CalculadoraTributos.tsx` |
 | `aliquota-is` | type=number, min=0, step=0.01 | `src/components/reforma-tributaria/CalculadoraTributos.tsx` |
+| `iva-faturamento` | type=number, min=0, step=0.01 | `src/components/reforma-tributaria/CalculoIvaPanel.tsx` |
 | `xml-input` | accept=.xml, multiple | `src/components/reforma-tributaria/ImportacaoXMLPanel.tsx` |
 | `sub-rate-max` | max, type=number, min=1, max=100 | `src/components/shared/SubscriptionPopover.tsx` |
 | `sub-rate-window` | type=number, min=1, max=1440 | `src/components/shared/SubscriptionPopover.tsx` |
@@ -2812,6 +2815,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 - **CalculadoraTributos()** — `src/components/reforma-tributaria/CalculadoraTributos.tsx`
   ```
   const { anoReferencia, calcularTributos, regimesEspeciais, impostosSeletivos, faseAtual } = useReformaTributaria(); // Estado do formulário const [valorOperacao, setValorOperacao] = useState<number>(10000); const [tipoOperacao, setTipoOperacao] = useState<TipoOperacao>('venda'); const [ufOrigem, setUfOrigem] = useState('SP'); const [ufDestino, setUfDestino] = useState('RJ'); const [cfop, setCfop] = useState('5102'); const [ncm, setNcm] = useState(''); const [regimeEspecial, setRegimeEspecial] = …
+  ```
+- **CalculoIvaPanel()** — `src/components/reforma-tributaria/CalculoIvaPanel.tsx`
+  ```
+  const [faturamento, setFaturamento] = useState(''); const [ano, setAno] = useState<AnoIva>(2026); const [setor, setSetor] = useState<string>('geral'); const { calcular, resultado, carregando, erro, jaCalculou } = useCalculoIva(); const valor = Number(faturamento); const faturamentoValido = faturamento.trim() !== '' && Number.isFinite(valor) && valor > 0; function onSubmit(e: React.FormEvent) { e.preventDefault(); if (!faturamentoValido || carregando) return; calcular({ faturamentoAnual: valor, a …
   ```
 - **calcularMetricas({ apuracoesPeriodo, apuracoes, creditos, operacoes, periodoInicio, periodoMeses, }: MetricasInput)** — `src/components/reforma-tributaria/DashboardMetricasTributarias.helpers.ts`
   ```
@@ -3801,6 +3808,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
   const [form, setForm] = useState<CampoInput>(DEFAULT_INPUT); const [regimeSelecionado, setRegimeSelecionado] = useState<string>('lucro_real'); const [salvando, setSalvando] = useState(false); const [usarDadosReais, setUsarDadosReais] = useState(false); const { data: empresas = [] } = useAllEmpresas(); const [empresaId, setEmpresaId] = useState<string | undefined>(); const empresaSelecionada = empresas.find((e) => e.id === empresaId); const { data: dadosReais, isFetching: fetchingReais } = useCal …
   ```
+- **CalculoIvaPage()** — `src/pages/tributario/CalculoIva.tsx`
+  ```
+  return ( <div className="relative min-h-screen"> <PageBackground /> <div className="container mx-auto p-6 relative z-10"> <PageHeader title="Calculadora de IVA" subtitle="CBS e IBS sobre o faturamento anual, ano a ano do cronograma da LC 214/2025." badge="Reforma Tributária" icon={Calculator} gradientFrom="from-blue-600" gradientVia="via-primary" gradientTo="to-emerald-500" /> <CalculoIvaPanel /> </div> </div> );
+  ```
 - **emailValido(valor: string)** — `src/pages/tributario/PreferenciasDigest.tsx`
   ```
   valor === '' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valor);
@@ -4411,6 +4422,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `TOAST_DURACAO_MAX` | `30` | `src/hooks/useAnomaliaPreferences.ts` |
 | `TOAST_DURACAO_DEFAULT` | `12` | `src/hooks/useAnomaliaPreferences.ts` |
 | `PAGINA` | `1000` | `src/hooks/useApuracoesTributarias.ts` |
+| `FUNCAO` | `'calculo-iva'` | `src/hooks/useCalculoIva.ts` |
 | `TTL_CATALOGO_MS` | `30` | `src/hooks/useCatalogoCclasstrib.ts` |
 | `MAX_AGENDAMENTO_MS` | `2` | `src/hooks/useCatalogoCclasstrib.ts` |
 | `MOVIMENTACOES_PAGE_SIZE` | `1000` | `src/hooks/useFinancialOperations.ts` |
@@ -4665,8 +4677,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `MAX_BODY_BYTES` | `64` | `supabase/functions/credito-solicitacao/index.ts` |
 | `STATUS_NOTIFICADO` | `'notificado'` | `supabase/functions/enviar-digest-conformidade/index.ts` |
 | `FUSO` | `'America/Sao_Paulo'` | `supabase/functions/enviar-digest-conformidade/index.ts` |
-| `SIMPLES_SUBLIMITE` | `3` | `supabase/functions/gerar-alertas-tributarios/index.ts` |
-| … +70 linhas — lista completa em `context.json` | | |
+| … +71 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5376,7 +5387,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Falha ao gerar link | `src/components/contabilidade/SpedEcfHistorico.tsx` |
 | Falha: ${e instanceof Error ? e.message :  | `src/components/contabilidade/SpedEcfHistorico.tsx` |
 | ; import {   Dialog,   DialogContent,   DialogDescription,   DialogHeader,   DialogTitle, } from  | `src/components/contabilidade/ValidacoesPreSpedDialog.tsx` |
-| … +853 linhas — lista completa em `context.json` | |
+| … +854 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5436,7 +5447,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261101120500_rls_elisao_catalogo.sql` |
 | `admin_global` | `supabase/migrations/20261101120500_rls_elisao_catalogo.sql` |
 
-## K. Testes como especificação (5648 testes em 540 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5652 testes em 541 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5740,7 +5751,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/components/ui/__tests__/confirm-dialog.foco.test.tsx` | 6 | ConfirmDialog — gestão de foco · ao abrir, o foco vai para Cancelar · Tab no último controle volta para o primeiro (não escapa do diálogo) · Shift+Tab no primeiro controle vai para o último … |
 | `src/hooks/__tests__/AuthProvider.papel.test.tsx` | 6 | AuthProvider — papel efetivo por empresa (E-032) · admin em A sem vínculo em B: em B hasRole([ · na empresa A (com vínculo admin) hasRole([ · troca A→B: papel de A não vale em B enquanto a resposta de B não chega … |
 | `src/hooks/__tests__/escopoEmpresa.failClosed.test.tsx` | 6 | E-051 — escopo de empresa fail-closed · sem empresa ativa → supabase.from não é chamado · com empresa ativa → toda consulta filtra pela empresa · sem empresa (%s) → supabase.from não é chamado … |
-| … +240 linhas — lista completa em `context.json` | | |
+| … +241 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

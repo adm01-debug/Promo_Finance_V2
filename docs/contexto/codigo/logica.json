@@ -2080,7 +2080,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 8,
+   "usado_por": 9,
    "usado_por_modulos": [
     "components/usuarios",
     "hooks"
@@ -2683,7 +2683,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 352,
+   "usado_por": 353,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
@@ -3066,7 +3066,7 @@
     "subscribeNavStack"
    ],
    "export_default": null,
-   "linhas": 453,
+   "linhas": 454,
    "tabelas": [],
    "rpcs": [],
    "edges": [],

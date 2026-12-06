@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1a48b2d38c1925860618c2fed2d3e28cd21b1e32",
+  "commit": "772653ad1b884440e1fba1213306d3032d2c45bd",
   "branch": "main",
-  "data_commit": "2026-12-04T10:11:42-03:00",
+  "data_commit": "2026-12-06T18:27:46-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "772653a",
+    "data": "2026-12-06",
+    "assunto": "feat: tela da calculadora de IVA (CBS+IBS) ligada à edge function calculo-iva (#760)"
+   },
+   {
+    "sha": "08c3375",
+    "data": "2026-12-06",
+    "assunto": "fix: baselines de integridade voltam a bater com produção (Gate #26) (#767)"
+   },
    {
     "sha": "1a48b2d",
     "data": "2026-12-04",
@@ -121,19 +131,9 @@
     "sha": "a09a221",
     "data": "2026-12-03",
     "assunto": "chore: gate executavel do isolamento por empresa_id (etapa 001) (#697)"
-   },
-   {
-    "sha": "4befa41",
-    "data": "2026-12-02",
-    "assunto": "docs: registra 3 divergências entre o status no plano e o que está no código (#688)"
-   },
-   {
-    "sha": "a0ab245",
-    "data": "2026-12-02",
-    "assunto": "fix: Voltar devolve a conciliação à transação em que o usuário estava (N-020) (#694)"
    }
   ],
-  "arquivos_mudados_7d": 1130,
+  "arquivos_mudados_7d": 1131,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/pages/tributario",
-    "mudancas": 151
+    "mudancas": 152
    },
    {
     "pasta": "src/components/admin",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/components/reforma-tributaria",
-    "mudancas": 122
+    "mudancas": 124
    },
    {
     "pasta": "src/lib/__tests__",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 70
+    "mudancas": 71
    },
    {
     "pasta": "src/components/nfe",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "scripts/integrity/baseline",
-    "mudancas": 51
+    "mudancas": 53
    },
    {
     "pasta": "src/pages/admin",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
-    "mudancas": 23
+    "mudancas": 24
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
@@ -250,6 +250,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": "scripts/integrity/baseline/expected-crons.json",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/components/layout/sidebar/SidebarNavGroups.tsx",
     "mudancas": 7
    },
@@ -271,10 +275,6 @@
    },
    {
     "arquivo": "env.manifest.json",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "scripts/integrity/baseline/expected-crons.json",
     "mudancas": 6
    },
    {
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4472,
-  "arquivos_codigo": 2834,
-  "linhas_codigo": 500274,
-  "rotas": 131,
+  "arquivos_total": 4476,
+  "arquivos_codigo": 2838,
+  "linhas_codigo": 500673,
+  "rotas": 132,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
   "modulos": 131,
-  "componentes": 995,
-  "hooks": 287,
+  "componentes": 997,
+  "hooks": 288,
   "edge_functions": 114,
   "tabelas": 321,
   "migrations": 1117,
   "cron_jobs": 30,
-  "testes": 728,
+  "testes": 729,
   "workflows": 20,
   "scripts": 119,
   "docs_md": 237
@@ -683,8 +683,8 @@
    "linhas": 190
   },
   "src/components": {
-   "arquivos": 1065,
-   "linhas": 175318
+   "arquivos": 1067,
+   "linhas": 175612
   },
   "src/config": {
    "arquivos": 3,
@@ -695,8 +695,8 @@
    "linhas": 712
   },
   "src/hooks": {
-   "arquivos": 381,
-   "linhas": 57238
+   "arquivos": 382,
+   "linhas": 57307
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -708,19 +708,19 @@
   },
   "src/lib": {
    "arquivos": 513,
-   "linhas": 71408
+   "linhas": 71409
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 68
   },
   "src/pages": {
-   "arquivos": 285,
-   "linhas": 48570
+   "arquivos": 286,
+   "linhas": 48595
   },
   "src/routes": {
    "arquivos": 19,
-   "linhas": 1594
+   "linhas": 1604
   },
   "src/test": {
    "arquivos": 28,

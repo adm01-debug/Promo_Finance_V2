@@ -5145,6 +5145,16 @@
    "src/lib/reforma-tributaria-calculator.ts",
    "src/types/reforma-tributaria.ts"
   ],
+  "src/components/reforma-tributaria/CalculoIvaPanel.tsx": [
+   "src/components/ui/alert.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/select.tsx",
+   "src/hooks/useCalculoIva.ts",
+   "src/lib/formatters.ts"
+  ],
   "src/components/reforma-tributaria/CashbackSimuladorPanel.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
@@ -7071,6 +7081,9 @@
    "src/integrations/supabase/client.ts",
    "src/lib/financeiro/valor-recebido-efetivo.ts",
    "src/lib/formatters.ts"
+  ],
+  "src/hooks/useCalculoIva.ts": [
+   "src/lib/edge-function-error.ts"
   ],
   "src/hooks/useCancelamentoNFe.ts": [
    "src/integrations/supabase/client.ts",
@@ -10530,6 +10543,10 @@
    "src/pages/tributario/CalculadoraTributaria.helpers.ts",
    "src/pages/tributario/CalculadoraTributaria.parts.tsx"
   ],
+  "src/pages/tributario/CalculoIva.tsx": [
+   "src/components/layout/PageHeader.tsx",
+   "src/components/reforma-tributaria/CalculoIvaPanel.tsx"
+  ],
   "src/pages/tributario/CashbackSimulador.tsx": [
    "src/components/layout/PageHeader.tsx",
    "src/components/reforma-tributaria/CashbackSimuladorPanel.tsx"
@@ -11330,6 +11347,7 @@
   ],
   "src/routes/reformaTributariaPages.ts": [
    "src/pages/ReformaTributaria.tsx",
+   "src/pages/tributario/CalculoIva.tsx",
    "src/pages/tributario/CashbackSimulador.tsx",
    "src/pages/tributario/ProjecaoReforma.tsx",
    "src/pages/tributario/SplitPayment.tsx"

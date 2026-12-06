@@ -2,11 +2,11 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "resumo": {
-  "urls": 131,
+  "urls": 132,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
-  "lazy": 130
+  "lazy": 131
  },
  "urls": [
   {
@@ -8661,6 +8661,69 @@
    "indice": false,
    "lazy": true,
    "tipo": "tela",
+   "caminho": "/tributario/calculo-iva",
+   "componente": "CalculoIvaPage",
+   "arquivo": "src/pages/tributario/CalculoIva.tsx",
+   "definida_em": "src/routes/reformaTributariaRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAuth",
+    "useCalculoIva",
+    "useCallback",
+    "useContext",
+    "useDefinirEmpresaPadrao",
+    "useEffect",
+    "useEmpresaScope",
+    "useLocation",
+    "useMemo",
+    "useMotionValue",
+    "useMutation",
+    "useNavigate",
+    "useQuery",
+    "useQueryClient",
+    "useSmartBack",
+    "useSpring",
+    "useState",
+    "useSyncExternalStore",
+    "useTransform",
+    "useUserEmpresas"
+   ],
+   "hooks_locais": [
+    "useAuth",
+    "useCalculoIva",
+    "useDefinirEmpresaPadrao",
+    "useEmpresaScope",
+    "useSmartBack",
+    "useUserEmpresas"
+   ],
+   "tabelas": [
+    "empresas",
+    "frontend_error_logs",
+    "frontend_performance_logs",
+    "user_empresas"
+   ],
+   "rpcs": [
+    "registrar_auditoria_config"
+   ],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "alert",
+    "button",
+    "dialog"
+   ],
+   "arquivos_puxados": 47
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ProtectedRoute"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
    "caminho": "/tributario/cashback",
    "componente": "CashbackSimuladorPage",
    "arquivo": "src/pages/tributario/CashbackSimulador.tsx",
@@ -12121,6 +12184,7 @@
   "BloqueiosDuplicidade": "src/pages/BloqueiosDuplicidade.tsx",
   "Boletos": "src/pages/Boletos.tsx",
   "CalculadoraTributaria": "src/pages/tributario/CalculadoraTributaria.tsx",
+  "CalculoIvaPage": "src/pages/tributario/CalculoIva.tsx",
   "CashbackSimuladorPage": "src/pages/tributario/CashbackSimulador.tsx",
   "CatalogosFiscaisPage": "src/pages/tributario/CatalogosFiscais.tsx",
   "Categorias": "src/pages/Categorias.tsx",
