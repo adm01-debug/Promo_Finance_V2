@@ -258,6 +258,7 @@ LEDGER 169
 | 225   | RLS-GAP: policies "owner" passam a exigir a empresa                     | 3    | não       | em PR     | claude/infra-resgate-fila-261207-1200 (PR #750) | 20261209120000 | 20261209120000_rls_owner_policies_com_empresa.sql: replay 1176/0; intruso de outra empresa negado em boletos e conciliacoes; dono insere e le |
 | 226   | empresas_certificados: senha do .pfx deixa de ser legível pelo cliente | 3    | não       | em PR     | claude/infra-resgate-fila-261207-1200 (PR #750) | 20261209130000 | Replay 1177/0; membro le colunas liberadas e recebe "permission denied" em password_encrypted; anon negado; intruso de outra empresa ve 0 |
 | 227   | processar_fila_cobrancas volta a existir (botão "Processar fila")    | 3    | não       | em PR     | claude/infra-resgate-fila-261207-1200 (PR #750) | 20261209140000 | Replay 1178/0; RPC reivindica 2 itens pendentes e devolve as linhas |
+| 228   | authenticated perde TRUNCATE/REFERENCES/TRIGGER em public          | 3    | não       | em PR     | claude/infra-resgate-fila-261207-1200 (PR #750) | 20261209150000 | Replay 1179/0; grants residuais = 0; TRUNCATE de authenticated negado e SELECT segue |
 
 **Total**: 221 etapas · 127 com aprovação humana obrigatória (DDL, segredo, workflow ou decisão de negócio) · 94 sem. As etapas `001`–`035` vieram do primeiro lote de achados; as `036`–`221`, da varredura das dez camadas.
 
