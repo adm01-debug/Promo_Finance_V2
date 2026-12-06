@@ -21,6 +21,29 @@ type ValidTableName =
   | 'empresas'
   | 'centros_custo';
 
+/**
+ * Status que significa "concluído" em cada tabela com coluna `status`.
+ *
+ * Os vocabulários divergem e são validados por CHECK no banco, então usar
+ * 'pago' para todas corromperia dados: `contas_receber` grava 'recebido' e
+ * `notas_fiscais` não tem estado de quitação.
+ */
+const STATUS_CONCLUIDO_TABELAS = {
+  contas_pagar: 'pago',
+  contas_receber: 'recebido',
+  boletos: 'pago',
+} as const satisfies Record<string, string>;
+
+type TabelaComStatus = keyof typeof STATUS_CONCLUIDO_TABELAS;
+
+/** `alertas` não usa `status` para conclusão: marca a coluna booleana `lido`. */
+const PATCH_CONCLUIDO_TABELAS: Partial<Record<ValidTableName, Record<string, unknown>>> = {
+  ...Object.fromEntries(
+    Object.entries(STATUS_CONCLUIDO_TABELAS).map(([t, status]) => [t, { status }]),
+  ),
+  alertas: { lido: true, status: 'lido' },
+} as Partial<Record<ValidTableName, Record<string, unknown>>>;
+
 export interface BulkAction<T> {
   id: string;
   label: string;
@@ -258,15 +281,16 @@ export function useBulkActions<T extends { id: string }>({
       },
       {
         id: 'mark-done',
-        label: 'Marcar como Concluído',
+        label: tableName === 'alertas' ? 'Marcar como Lido' : 'Marcar como Concluído',
         icon: CheckCircle,
         variant: 'default' as const,
         handler: async (selectedItems: T[]) => {
+          const patch = PATCH_CONCLUIDO_TABELAS[tableName!];
+          if (!patch) throw new Error(`Tabela ${tableName} não tem status de conclusão`);
           const ids = selectedItems.map(getItemId);
           const { error } = await supabase
-            // TODO(2026-08-14): cast do tableName para tabelas com coluna status (mark-done só faz sentido nelas)
-            .from(tableName as 'contas_pagar' | 'contas_receber' | 'boletos' | 'notas_fiscais')
-            .update({ status: 'pago' })
+            .from(tableName as TabelaComStatus)
+            .update(patch as never)
             .in('id', ids);
           if (error) throw error;
         },
