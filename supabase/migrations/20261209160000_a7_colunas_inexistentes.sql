@@ -72,6 +72,8 @@ BEGIN
     RETURN;
   END IF;
 
+  -- Guarda pelo esquema ANTIGO (xml_raw), nao pelo nome do arquivo: o
+  -- esquema canonico das migrations tambem tem arquivo_url NOT NULL.
   IF EXISTS (
     SELECT 1 FROM information_schema.columns
     WHERE table_schema = 'public' AND table_name = 'notas_fiscais_ocr'
@@ -102,7 +104,6 @@ BEGIN
 
     -- Colunas do esquema antigo (20260418143540) sem nenhum leitor em
     -- producao: dados_extraidos fica, as demais saem.
-    ALTER TABLE public.notas_fiscais_ocr ALTER COLUMN arquivo_url DROP NOT NULL;
     ALTER TABLE public.notas_fiscais_ocr DROP COLUMN IF EXISTS chave_acesso;
     ALTER TABLE public.notas_fiscais_ocr DROP COLUMN IF EXISTS numero;
     ALTER TABLE public.notas_fiscais_ocr DROP COLUMN IF EXISTS serie;
@@ -121,6 +122,10 @@ BEGIN
     ALTER TABLE public.notas_fiscais_ocr DROP COLUMN IF EXISTS emitente_nome;
     ALTER TABLE public.notas_fiscais_ocr DROP COLUMN IF EXISTS xml_raw;
   END IF;
+
+  -- A edge processar-nf-ocr grava a linha antes de subir o arquivo; os dois
+  -- esquemas exigem arquivo_url.
+  ALTER TABLE public.notas_fiscais_ocr ALTER COLUMN arquivo_url DROP NOT NULL;
 
   -- Esquema antigo: o status sai do enum public.status_nf_ocr.
   IF EXISTS (SELECT 1 FROM pg_type WHERE typname = 'status_nf_ocr')
