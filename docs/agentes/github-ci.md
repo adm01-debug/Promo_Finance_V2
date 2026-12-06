@@ -15,7 +15,7 @@
 | Campo | Estado | Observação |
 |---|---|---|
 | Branch protection — required checks | **8**: `Supabase DB Linter` · `Quality Gate & Tests` · `E2E Critical Gate` · `Integration tests (edge functions live)` · `E2E Financeiro (offline)` · `E2E Destructive Logout` · `Varredura de segredos (gitleaks)` · `Unit tests (offline, deterministic)` | sem job agregador único ("CI Gate"); os 8 contexts são de 3 workflows diferentes (ver tabela abaixo) |
-| Branch protection — `strict` | `true` | PR atrás da `main` → `BEHIND`; atualize a branch, não mexa no `strict` |
+| Branch protection — `strict` | `true` | PR atrás da `main` → `BEHIND`; atualize a branch, não mexa no `strict`. Regrediu para `false` entre 2026-11-08 e 2026-12-06 fora do versionamento e foi restaurado em 2026-12-06 (etapa 080), com os 12 contexts preservados |
 | Branch protection — `enforce_admins` | `true` | |
 | Branch protection — histórico linear | `false` | (`required_linear_history`) |
 | Branch protection — conversas resolvidas | `true` | (`required_conversation_resolution`) — comentário de review não resolvido bloqueia merge mesmo com CI verde |
