@@ -30,6 +30,10 @@ vi.mock('@/hooks/useCnaes', () => ({
 
 vi.mock('../CnaeCatalogoInfo', () => ({ CnaeCatalogoInfo: () => null }));
 
+vi.mock('@/components/custom-fields/CustomFieldsPanel', () => ({
+  CustomFieldsPanel: () => null,
+}));
+
 const empresaBase = {
   id: 'emp-1',
   cnpj: '11.222.333/0001-81',
