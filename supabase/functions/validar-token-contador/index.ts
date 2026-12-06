@@ -7,6 +7,7 @@ import { verify as verifyJwt } from 'https://deno.land/x/djwt@v3.0.2/mod.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { validateContract } from '../_shared/contract-validator.ts';
 import { corsHeaders, corsHeadersPara } from '../_shared/cors.ts';
+import { excedeuRateLimitAuth } from '../_shared/rate-limit-auth.ts';
 
 import { getRequestId } from '../_shared/correlation.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
@@ -41,6 +42,12 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
   }
 
   const log = createLogger('validar-token-contador', getRequestId(req));
+  // Rota pública que valida assinatura de JWT: limite antes de criptografia.
+  const excedido = await excedeuRateLimitAuth(deps.supabase(), req, corsHeaders, {
+    endpoint: 'validar-token-contador',
+    limit: 30,
+  });
+  if (excedido) return excedido;
   const startedAt = Date.now();
 
   try {

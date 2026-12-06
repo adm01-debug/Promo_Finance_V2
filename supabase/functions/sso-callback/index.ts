@@ -213,6 +213,7 @@ function normalizePhone(v: unknown): {
 // buildProfileSyncDelta foi extraída para ./profile-sync-delta.ts
 import { buildProfileSyncDelta } from './profile-sync-delta.ts';
 import { corsHeadersPara, origemCorsPermitida } from '../_shared/cors.ts';
+import { excedeuRateLimitAuth } from '../_shared/rate-limit-auth.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { fetchComTimeout } from '../_shared/resilience.ts';
@@ -834,6 +835,15 @@ Deno.serve(
     try {
       const corsHeaders = corsHeadersPara(req);
       if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
+
+      // callback de SSO: limite por IP antes de consultar state/IdP.
+      const excedido = await excedeuRateLimitAuth(
+        createClient(SUPABASE_URL, SERVICE_ROLE),
+        req,
+        corsHeaders,
+        { endpoint: 'sso-callback', limit: 60 }
+      );
+      if (excedido) return excedido;
 
       // Roteia POST com body { kind: 'saml-finalize' } para o branch SAML
       if (req.method === 'POST') {

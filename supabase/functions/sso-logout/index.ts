@@ -5,6 +5,7 @@ import type { SupabaseClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { validatePayload } from '../_shared/validation.ts';
 import { RequestSchema } from './schema.ts';
 import { withTimeout } from '../_shared/resilience.ts';
+import { excedeuRateLimitAuth } from '../_shared/rate-limit-auth.ts';
 
 // Discovery OIDC roda no caminho critico do login: 5 s (metade dos 10 s da
 // validacao administrativa em sso-validate-config, que faz a MESMA chamada).
@@ -43,6 +44,12 @@ async function processar(req: Request, deps: DepsSsoLogout): Promise<Response> {
   const res = (a: unknown, b = 200) => json(a, b, corsHeaders);
 
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
+
+  const excedido = await excedeuRateLimitAuth(deps.supabase(), req, corsHeaders, {
+    endpoint: 'sso-logout',
+    limit: 30,
+  });
+  if (excedido) return excedido;
 
   try {
     const authHeader = req.headers.get('Authorization');

@@ -1,3 +1,4 @@
+Deno.env.set('RATE_LIMIT_DESLIGADO', '1'); // contador injetado como fake nos testes de contrato
 import { assertEquals } from 'https://deno.land/std@0.224.0/assert/mod.ts';
 import { create } from 'https://deno.land/x/djwt@v3.0.2/mod.ts';
 import {

@@ -3,6 +3,7 @@
 import { corsHeaders } from '../_shared/cors.ts';
 import type { SupabaseClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { corsHeadersPara } from '../_shared/cors.ts';
+import { excedeuRateLimitAuth } from '../_shared/rate-limit-auth.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { depsServicoPadrao, type DepsServico } from '../_shared/handler-deps.ts';
 import { schemaDoCorpo } from './schema.ts';
@@ -1046,6 +1047,17 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
 
   const t0 = Date.now();
   const admin = deps.supabase();
+
+  // O provisionamento usa token de portador: limite por IP antes de qualquer
+  // leitura, para que um token vazado não varra o diretório em volume.
+  if (req.method !== 'GET' && req.method !== 'OPTIONS') {
+    const excedido = await excedeuRateLimitAuth(admin, req, corsHeaders, {
+      endpoint: 'scim-server',
+      limit: 120,
+    });
+    if (excedido) return excedido;
+  }
+
   const url = new URL(req.url);
   const path = url.pathname.replace(/^\/functions\/v1\/scim-server/, '') || '/';
   const seg = path.split('/').filter(Boolean); // ["scim","v2",resource,id?]
