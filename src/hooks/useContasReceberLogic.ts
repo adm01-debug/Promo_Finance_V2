@@ -181,11 +181,22 @@ export function useContasReceberLogic() {
       item: contaBackup,
       itemName: `Conta "${contaBackup.descricao}"`,
       onDelete: async () => {
-        const { error } = await supabase.from('contas_receber').delete().eq('id', contaBackup.id);
+        // D1-CR-14: exclusão FÍSICA apagava o histórico de recebimento.
+        // Soft delete: o título sai da tela (as views de painel filtram
+        // deleted_at) mas continua auditável e restaurável.
+        const { error } = await supabase
+          .from('contas_receber')
+          .update({ deleted_at: new Date().toISOString() })
+          .eq('id', contaBackup.id);
         if (error) throw error;
         queryClient.invalidateQueries({ queryKey: ['contas-receber'] });
       },
-      onRestore: async () => {
+      onRestore: async (item) => {
+        const { error } = await supabase
+          .from('contas_receber')
+          .update({ deleted_at: null })
+          .eq('id', item.id);
+        if (error) throw error;
         queryClient.invalidateQueries({ queryKey: ['contas-receber'] });
       },
     });

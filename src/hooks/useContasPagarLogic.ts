@@ -261,8 +261,14 @@ export function useContasPagarLogic() {
       onDelete: async () => {
         await deleteMutation.mutateAsync(contaBackup.id);
       },
-      onRestore: async () => {
-        // No specific restore logic needed as undo is handled by the component
+      onRestore: async (item) => {
+        // O DELETE é diferido (onConfirm do toast). Desfazer antes disso só
+        // precisa garantir que a linha está ativa.
+        const { error } = await supabase
+          .from('contas_pagar')
+          .update({ deleted_at: null })
+          .eq('id', item.id);
+        if (error) throw error;
         queryClient.invalidateQueries({ queryKey: ['contas-pagar'] });
       },
     });
