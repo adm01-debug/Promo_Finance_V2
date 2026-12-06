@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-06 13:19 UTC
+
+- **functions** removido (1): `public.tmp_probe_045(x text)`
+- **migrations** adicionado (1): `20261208100000_gate26_remover_tmp_probe_045`
+
 ## 2026-12-05 13:20 UTC
 
 - **cron jobs** adicionado (3): `61:p13-detectar-anomalias`, `62:p13-resumo-executivo-semanal`, `63:p13-gerar-acoes-recomendadas`

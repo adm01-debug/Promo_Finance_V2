@@ -79354,34 +79354,6 @@
         "volatility": "volatile"
       },
       {
-        "args": "x text",
-        "callers": {
-          "code": [],
-          "code_total_files": 0,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": null,
-        "config": null,
-        "definition": null,
-        "definition_sha": "f34630b60ca009c9",
-        "execute_api_roles": "anon, authenticated, service_role",
-        "execute_public": true,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "sql",
-        "leakproof": false,
-        "name": "tmp_probe_045",
-        "owner": "postgres",
-        "returns": "text",
-        "schema": "public",
-        "security_definer": false,
-        "strict": false,
-        "volatility": "volatile"
-      },
-      {
         "args": "job_id bigint, is_active boolean",
         "callers": {
           "code": [
@@ -102519,6 +102491,11 @@
         "name": "fix_criterio_encerramento_watch_cron_failures",
         "statements": null,
         "version": "20261208094000"
+      },
+      {
+        "name": "gate26_remover_tmp_probe_045",
+        "statements": null,
+        "version": "20261208100000"
       }
     ],
     "policies": [

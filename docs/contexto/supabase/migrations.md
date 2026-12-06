@@ -1127,3 +1127,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261208092000 | [agenda_p13_restantes](migrations/20261208092000_agenda_p13_restantes.sql) | 0 |
 | 20261208093000 | [remove_cron_fantasma_digest](migrations/20261208093000_remove_cron_fantasma_digest.sql) | 0 |
 | 20261208094000 | [fix_criterio_encerramento_watch_cron_failures](migrations/20261208094000_fix_criterio_encerramento_watch_cron_failures.sql) | 0 |
+| 20261208100000 | [gate26_remover_tmp_probe_045](migrations/20261208100000_gate26_remover_tmp_probe_045.sql) | 0 |
