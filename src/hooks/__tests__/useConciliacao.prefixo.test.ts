@@ -12,6 +12,7 @@ import { QueryClient } from '@tanstack/react-query';
 const arquivos = [
   resolve(__dirname, '../useConciliacao.ts'),
   resolve(__dirname, '../../components/conciliacao/ConciliacaoSplitDialog.tsx'),
+  resolve(__dirname, '../../pages/ContasBancarias.tsx'),
 ];
 
 describe('conciliação — invalidação por prefixo (etapa 162)', () => {

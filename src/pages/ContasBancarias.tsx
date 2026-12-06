@@ -343,7 +343,7 @@ export default function ContasBancarias() {
                 : 'Nenhuma transação nova: todas já estavam importadas.'
             );
             queryClient.invalidateQueries({ queryKey: ['extrato-bancario'] });
-            queryClient.invalidateQueries({ queryKey: ['transacoes-bancarias'] });
+            queryClient.invalidateQueries({ queryKey: ['conciliacao'] });
             queryClient.invalidateQueries({ queryKey: ['contas-bancarias'] });
             return resultado;
           } catch (erro) {

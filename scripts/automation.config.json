@@ -2456,6 +2456,43 @@
       ]
     },
     {
+      "id": "gate-papel-vocabulario",
+      "kind": "helper",
+      "files": [
+        "scripts/ci/check-papel-vocabulario.mjs",
+        "scripts/ci/check-papel-vocabulario.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/ci/check-papel-vocabulario.mjs"
+      ],
+      "triggers": [
+        "manual",
+        "PR"
+      ],
+      "callers": [
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "id": "gate-lockfile-privado",
+      "kind": "helper",
+      "files": [
+        "scripts/ci/check-lockfile-privado.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/ci/check-lockfile-privado.mjs"
+      ],
+      "triggers": [
+        "manual",
+        "PR"
+      ],
+      "callers": [
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
       "id": "workflow-ci",
       "kind": "legacy",
       "files": [

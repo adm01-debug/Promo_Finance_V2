@@ -343,6 +343,10 @@ const CONTRATOS: Readonly<Record<string, CasoContrato>> = {
     montar: async () => {
       const { createHandler } = await import('../../sso-logout/index.ts');
       const banco = fakeSupabase({
+        // Contador de rate limit liberado: a matriz E-165 dispara dezenas de
+        // casos seguidos pelo mesmo IP de teste e estourava o limite de 30
+        // antes de chegar na validação de payload que o caso afirma.
+        rpc: { rate_limit_check: () => [{ permitido: true, contagem: 1 }] },
         tabelas: {
           sso_providers: [
             {
