@@ -996,6 +996,39 @@ jobs:
           fi
           echo "✅ Gate de FK aprovado no replay."
 
+      - name: Gate — isolamento multi-empresa (replay)
+        # Etapa 014 (ACH-DB-01): tabela com empresa_id cuja RLS nao cita
+        # empresa_acessivel() reprova a PR. Mede o REPLAY, nao producao: o
+        # numero vivo em producao so cai depois que o dono aplica a fila de
+        # migrations, e um gate que nasce vermelho por definicao e desligado.
+        run: |
+          set -euo pipefail
+          psql -h /var/tmp/pgs -p 5433 -U postgres -d postgres -v ON_ERROR_STOP=1 \
+            -f scripts/integrity/16_isolamento_empresa.sql 2>&1 | tee isolamento_empresa_replay.tsv
+          if grep -qP '\tfail\t' isolamento_empresa_replay.tsv; then
+            echo "::error::Gate de isolamento multi-empresa reprovado no replay."
+            grep -P '\tfail\t' isolamento_empresa_replay.tsv
+            exit 1
+          fi
+          echo "✅ Gate de isolamento multi-empresa aprovado no replay."
+
+      - name: Gate — empresa_id NOT NULL com FK (replay)
+        # Etapa 014: coluna de tenant nullable ou sem FK nunca e alcancada por
+        # policy nenhuma. O ratchet fica em
+        # scripts/integrity/baseline/allowed-empresa-id-nullable.json, medido
+        # contra o replay; isencao orfa ou ja paga reprova.
+        run: |
+          set -euo pipefail
+          psql -h /var/tmp/pgs -p 5433 -U postgres -d postgres -v ON_ERROR_STOP=1 \
+            -v allow_empresa_nullable="$(cat scripts/integrity/baseline/allowed-empresa-id-nullable.json)" \
+            -f scripts/integrity/17_tenant_empresa_id.sql 2>&1 | tee tenant_empresa_id_replay.tsv
+          if grep -qP '\tfail\t' tenant_empresa_id_replay.tsv; then
+            echo "::error::Gate de tenant (empresa_id NOT NULL + FK) reprovado no replay."
+            grep -P '\tfail\t' tenant_empresa_id_replay.tsv
+            exit 1
+          fi
+          echo "✅ Gate de tenant (empresa_id NOT NULL + FK) aprovado no replay."
+
       - name: Resumo
         if: always()
         run: |

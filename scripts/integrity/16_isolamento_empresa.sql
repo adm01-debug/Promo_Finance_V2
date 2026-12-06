@@ -26,7 +26,14 @@
 --     has_role(...,'admin'|'manager'), catalogo operacional global, nao
 --     guardam dado de cliente.
 -- Fechar essas 8 exigiria mudar o desenho da tabela, nao a policy: a lista fica
--- fixa em 8 e e este o numero que a etapa 014 (gate bloqueante) usa.
+-- fixa nesse numero e e este o valor que a etapa 014 (gate bloqueante) usa.
+--
+-- 2026-12-06 (etapa 014): caiu de 8 para 7 porque
+-- 20261209120000_rls_owner_policies_com_empresa.sql criou a policy
+-- "Owner manage sessoes" com empresa_acessivel(empresa_id) em
+-- sessoes_conciliacao. O numero e lido do REPLAY (esquema candidato), nunca de
+-- producao: medir producao daria 51 tabelas ate o dono aplicar a fila de
+-- migrations, e um gate que nasce vermelho por definicao acaba desligado.
 \pset format unaligned
 \pset tuples_only on
 \pset fieldsep '\t'
@@ -59,8 +66,8 @@ fora_do_predicado AS (
 SELECT
   'rls.empresa_id_fora_do_predicado_unico'::text AS check,
   count(*)::text AS actual,
-  '8'::text AS expected,
-  CASE WHEN count(*) = 8 THEN 'pass' ELSE 'fail' END AS veredito,
+  '7'::text AS expected,
+  CASE WHEN count(*) = 7 THEN 'pass' ELSE 'fail' END AS veredito,
   COALESCE(
     string_agg(table_name, ', ' ORDER BY table_name),
     'nenhuma tabela fora do predicado'
