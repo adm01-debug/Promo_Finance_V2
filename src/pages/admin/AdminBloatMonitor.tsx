@@ -25,6 +25,7 @@ import {
   Legend,
 } from 'recharts';
 import { toISOLocal } from '@/lib/formatters';
+import { IndexUsagePanel } from '@/components/admin/IndexUsagePanel';
 
 interface BloatRow {
   schemaname: string;
@@ -400,6 +401,8 @@ export default function AdminBloatMonitor() {
           )}
         </CardContent>
       </Card>
+
+      <IndexUsagePanel />
     </div>
   );
 }
