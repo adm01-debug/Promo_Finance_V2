@@ -144,7 +144,7 @@ export function formParaPayload(v: EstrategiaFormSaida): EstrategiaInsert {
     economia_estimada_percentual: v.economiaPercentual,
     risco: v.risco,
     base_legal: v.baseLegal,
-    requisitos: v.requisitos as Json,
+    requisitos: v.requisitos as NonNullable<Json>,
     ativo: v.ativo,
   };
 }

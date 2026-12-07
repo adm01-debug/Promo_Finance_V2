@@ -5,7 +5,7 @@ import { z } from 'zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Loader2, DollarSign, Calendar, Wallet } from 'lucide-react';
 import { CalculadoraJurosMulta } from '@/components/contas-receber/CalculadoraJurosMulta';
-import { supabase } from '@/integrations/supabase/client';
+import { supabaseDyn } from '@/lib/supabase-dynamic';
 import { useContasBancarias } from '@/hooks/useFinancialData';
 import { toast } from '@/hooks/use-toast';
 import { toastReceiptSuccess } from '@/lib/toast-confetti';
@@ -111,7 +111,7 @@ export function RegistrarRecebimentoDialog({
       // Recebimento entra pelo caixa como movimentação vinculada; o banco deriva
       // valor_recebido, data e status (etapa 121). O INSERT anterior em
       // transacoes_bancarias não movimentava saldo e não era conciliável.
-      const { error } = await supabase.rpc('registrar_recebimento_titulo', {
+      const { error } = await supabaseDyn.rpc('registrar_recebimento_titulo', {
         p_conta_receber_id: conta.id,
         p_valor: data.valor_recebido,
         p_data: data.data_recebimento,

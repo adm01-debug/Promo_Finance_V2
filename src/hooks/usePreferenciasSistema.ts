@@ -156,7 +156,7 @@ export function usePreferenciasSistema() {
         {
           user_id: user.id,
           key: KEY,
-          payload: novas as unknown as Json,
+          payload: novas as unknown as NonNullable<Json>,
         },
         { onConflict: 'user_id,key' }
       );

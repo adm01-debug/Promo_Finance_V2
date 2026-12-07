@@ -1,6 +1,7 @@
 import { useState, useRef, useCallback } from 'react';
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
+import { supabaseDyn } from '@/lib/supabase-dynamic';
 import { logger } from '@/lib/logger';
 
 interface GeoData {
@@ -109,9 +110,9 @@ export function useAuthValidation() {
       if (success) {
         // Só `authenticated` executa a limpeza; se o RPC faltar (banco ainda sem
         // a migration), o login não pode falhar por causa disso.
-        const limpar = (supabase as { rpc?: typeof supabase.rpc }).rpc;
-        if (typeof limpar !== 'function') return;
-        const { error: erroLimpeza } = await supabase.rpc('r2top5_limpa_tentativas', {
+        // `as unknown`: a migration da etapa R2 pode não estar aplicada no banco,
+        // então o RPC não aparece nos tipos gerados.
+        const { error: erroLimpeza } = await supabaseDyn.rpc('r2top5_limpa_tentativas', {
           p_email: email,
         });
         if (erroLimpeza) logger.error('Erro ao limpar tentativas de login:', erroLimpeza);
@@ -120,7 +121,10 @@ export function useAuthValidation() {
 
       if (typeof supabase.rpc !== 'function') return;
 
-      const { data, error } = await supabase.rpc('r2top5_registra_tentativa_falha', {
+      // Idem: função fora dos tipos gerados enquanto a migration não sobe.
+      const { data, error } = await supabaseDyn.rpc<
+        Array<{ bloqueado?: boolean; motivo?: string; tentativas?: number }>
+      >('r2top5_registra_tentativa_falha', {
         p_email: email,
         p_ip_address: ipServidor.current ?? undefined,
         p_user_agent: typeof navigator === 'undefined' ? undefined : navigator.userAgent,

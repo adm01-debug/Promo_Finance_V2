@@ -4,6 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQueryClient, useQuery } from '@tanstack/react-query';
 import { Loader2, DollarSign, Calendar, ShieldCheck } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
+import { supabaseDyn } from '@/lib/supabase-dynamic';
 import { useContasBancarias } from '@/hooks/useFinancialData';
 import { useConfiguracaoAprovacao, useCriarSolicitacaoAprovacao } from '@/hooks/useAprovacoes';
 import { toast } from '@/hooks/use-toast';
@@ -161,7 +162,7 @@ export function RegistrarPagamentoDialog({
       // valor_pago, data e status (mesma fonte da conciliação manual). Gravar
       // valor_pago direto no título era apagado pelo gatilho na primeira
       // movimentação. Etapa 121.
-      const { error } = await supabase.rpc('registrar_pagamento_titulo', {
+      const { error } = await supabaseDyn.rpc('registrar_pagamento_titulo', {
         p_conta_pagar_id: conta.id,
         p_valor: data.valor_pago,
         p_data: data.data_pagamento,

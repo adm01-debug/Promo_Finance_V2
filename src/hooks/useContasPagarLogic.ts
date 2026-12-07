@@ -19,6 +19,7 @@ import { useTableOptimization } from '@/hooks/useTableOptimization';
 import { useBulkActions } from '@/hooks/useBulkActions';
 import { useQuickDateFilter } from '@/components/ui/quick-date-filters.hooks';
 import { supabase } from '@/integrations/supabase/client';
+import { supabaseDyn } from '@/lib/supabase-dynamic';
 import { AdvancedFilters } from '@/components/ui/advanced-filters';
 import { useGlobalFinancialFilter } from '@/hooks/useGlobalFinancialFilter';
 import { useUrlPage } from '@/hooks/useUrlPage';
@@ -410,7 +411,7 @@ export function useContasPagarLogic() {
         // (etapa 121/122). O lock otimista continua: a versão vista na seleção
         // vai como p_expected_updated_at, e o banco recusa com conflito_versao
         // se alguém mexeu no título nesse meio-tempo.
-        const { error } = await supabase.rpc('registrar_pagamento_titulo', {
+        const { error } = await supabaseDyn.rpc('registrar_pagamento_titulo', {
           p_conta_pagar_id: id,
           p_valor: conta?.valor || 0,
           p_data: todayISOLocal(),

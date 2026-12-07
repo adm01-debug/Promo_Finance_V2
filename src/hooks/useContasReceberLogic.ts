@@ -15,6 +15,7 @@ import { useTableOptimization } from '@/hooks/useTableOptimization';
 import { useBulkActions } from '@/hooks/useBulkActions';
 import { useQuickDateFilter } from '@/components/ui/quick-date-filters.hooks';
 import { supabase } from '@/integrations/supabase/client';
+import { supabaseDyn } from '@/lib/supabase-dynamic';
 import { useQueryClient } from '@tanstack/react-query';
 import { AdvancedFilters } from '@/components/ui/advanced-filters';
 import { useGlobalFinancialFilter } from '@/hooks/useGlobalFinancialFilter';
@@ -362,7 +363,7 @@ export function useContasReceberLogic() {
         // Mesmo caminho de escrita da baixa individual (etapa 121): o valor
         // nominal entra como recebimento no caixa e o banco deriva valor e
         // status. Gravar valor_recebido à mão seria apagado pelo gatilho.
-        const { error } = await supabase.rpc('registrar_recebimento_titulo', {
+        const { error } = await supabaseDyn.rpc('registrar_recebimento_titulo', {
           p_conta_receber_id: id,
           p_valor: conta?.valor || 0,
           p_data: todayISOLocal(),

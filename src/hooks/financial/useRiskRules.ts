@@ -31,7 +31,7 @@ export interface RiskRule {
 export interface RiskRuleInput {
   name: string;
   description: string | null;
-  condition: Json;
+  condition: NonNullable<Json>;
   score_impact: number;
   is_active: boolean;
 }
@@ -46,7 +46,7 @@ const COLUNAS =
  */
 export function validarCondicao(
   texto: string
-): { ok: true; valor: Json } | { ok: false; erro: string } {
+): { ok: true; valor: NonNullable<Json> } | { ok: false; erro: string } {
   if (!texto.trim()) return { ok: false, erro: 'Informe a condição em JSON.' };
   let valor: unknown;
   try {
@@ -63,7 +63,7 @@ export function validarCondicao(
   if (Object.keys(valor as Record<string, unknown>).length === 0) {
     return { ok: false, erro: 'A condição não pode ser um objeto vazio.' };
   }
-  return { ok: true, valor: valor as Json };
+  return { ok: true, valor: valor as NonNullable<Json> };
 }
 
 function exigirLinhaAfetada(data: Array<{ id: string }> | null, acao: string): void {

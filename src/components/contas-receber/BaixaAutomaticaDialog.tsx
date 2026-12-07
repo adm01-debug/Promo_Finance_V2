@@ -30,6 +30,7 @@ import { useUnsavedChangesGuard } from '@/components/navigation/unsaved-guard-co
 import { createImportCheckpoint, peekImportCheckpoint, quickHash } from '@/lib/import-checkpoint';
 import { useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { supabaseDyn } from '@/lib/supabase-dynamic';
 import { registrarEventoFinanceiroOrThrow } from '@/lib/financeiro/registrarEvento';
 import { conciliarCreditos, ehMesmoPagador } from '@/lib/financeiro/conciliacao-extrato';
 import type { Json } from '@/integrations/supabase/types';
@@ -388,7 +389,7 @@ export function BaixaAutomaticaDialog({
         // O ref do crédito torna a baixa idempotente: reconfirmar o mesmo
         // extrato não lança de novo. Etapa 122.
         const refCreditoAtual = refDe(m.transacao);
-        const { data: registrou, error } = await supabase.rpc('registrar_recebimento_titulo', {
+        const { data: registrou, error } = await supabaseDyn.rpc('registrar_recebimento_titulo', {
           p_conta_receber_id: m.contaId,
           p_valor: m.transacao.valor,
           p_data: toISOLocal(m.transacao.data),
