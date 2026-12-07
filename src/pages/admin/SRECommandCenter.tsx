@@ -9,6 +9,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { logger } from '@/lib/logger';
 import { SLOPanel } from '@/components/admin/SLOPanel';
 import { IsolamentoTenantPanel } from '@/components/admin/IsolamentoTenantPanel';
+import { VigiaSaudePanel } from '@/components/admin/VigiaSaudePanel';
 
 // Consolida em uma única visão SRE (SLO, Edge, Telemetria) — item #17 do plano.
 const AdminSystemHealth = lazy(() => import('@/pages/AdminSystemHealth'));
@@ -122,6 +123,8 @@ export default function SRECommandCenter() {
         </TabsList>
 
         <TabsContent value="slo" className="space-y-4">
+          <VigiaSaudePanel />
+
           <Card>
             <CardHeader>
               <CardTitle className="text-lg">SLO & Error Budget</CardTitle>
