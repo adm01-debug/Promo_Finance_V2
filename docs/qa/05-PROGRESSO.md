@@ -29,7 +29,7 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 | 011   | Lote 3: `faturamento_mensal`, `folha_pagamento`, `acordos_parcelamento`  | 2    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 012   | Lote 4: anexos, auditoria, cobrança                                      | 2    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 013   | Lote 5: zerar a lista do inventário                                      | 2    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 014   | Gate de CI para `empresa_id`                                             | 8    | sim       | aberta    | —                                                                | —         | —                                                                    |
+| 014   | Gate de CI para `empresa_id`                                             | 8    | sim       | concluída | [#807](https://github.com/adm01-debug/Promo_Finance_V2/pull/807) | `074009b` | ver bloco `014` (expected 7->6, replay run 47876785023)              |
 | 015   | Matriz papel → capacidade                                                | 3    | não       | concluída | [06-MATRIZ_PAPEIS.md](./06-MATRIZ_PAPEIS.md)                      | ver bloco | 589 policies lidas em produção; 8 papéis, todos com uso; 4 divergências citadas |
 | 016   | Decidir o vocabulário de papéis                                          | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 017   | Policies 1: `clientes`, `notas_fiscais`                                  | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
@@ -39,7 +39,7 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 | 021   | Policies 5: restante com papel                                           | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 022   | Aposentar rótulos do enum `app_role`                                     | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 023 | Front-end e helpers no vocabulário único | 3 | não | concluída | #807 | commit `feat(ci): gate de vocabulario de papel...` | `rg "'(manager|operator|viewer)'" src` sem resultado em código de produção (só resta o **gerado** `src/integrations/supabase/types.ts`, que espelha o enum real, e testes que simulam dado legado). Único literal de produto era `useStartupDiagnostic.ts:135` (`_role: 'viewer'` no probe de RPC) → `visualizador`. Verificado 2026-12-08: código presente na #807 (diff por tokens 807≡750). |
-| 024   | Gate de CI para papel fora do vocabulário                                | 8    | sim       | aberta    | —                                                                | —         | —                                                                    |
+| 024   | Gate de CI para papel fora do vocabulário                                | 8    | sim       | concluída | [#807](https://github.com/adm01-debug/Promo_Finance_V2/pull/807) | `074009b` | ver bloco `024` (0 ocorrencias em 2014 arquivos)                     |
 | 025   | `audit_logs`: fechar o `INSERT` de `authenticated`                       | 1    | sim       | concluída | [#704](https://github.com/adm01-debug/Promo_Finance_V2/pull/704) | `f608590` | ver bloco 025                                                        |
 | 026 | `auditoria_financeira`: validar `empresa_id` no `INSERT` | 1 | sim | em PR | #807 | `c07a16efa` | insert escopado por empresa_acessivel(empresa_id); replay ok |
 | 027 | `frontend_error_logs`: limitar o `INSERT` de `anon` | 1 | sim | em PR | #807 | `c07a16efa` | insert de `anon` com teto de tamanho; replay 1199/1199 |
@@ -101,7 +101,7 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 | 083   | Mover PROD_DB_URL para o environment Production e declarar environment…  | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 084   | Mover SUPABASE_SERVICE_ROLE_KEY/SUPABASE_URL para o environment…         | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 085   | Remover PROD_DB_URL e SUPABASE_SERVICE_ROLE_KEY do nível de repositório… | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 086   | listar-specs-quarentena.ts passa a enxergar grep/grepInvert: bloco…      | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
+| 086   | listar-specs-quarentena.ts passa a enxergar grep/grepInvert: bloco…      | 1    | não       | concluída | [#807](https://github.com/adm01-debug/Promo_Finance_V2/pull/807) | —         | ver bloco `086` (grepInvert em listar-specs-quarentena.ts)           |
 | 087   | Criar as credenciais E2E_NONADMIN_EMAIL/E2E_NONADMIN_PASSWORD e…         | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 088   | Remover o RBAC negativo do grepInvert: o bloco das 13 telas…             | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
 | 089   | Mover o bloco de regressão visual autenticada para spec própria e zerar… | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
@@ -136,7 +136,7 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 | 118   | Gatilho para de apagar os status 'vencido' e 'cancelado' do título       | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 119   | Gatilho passa a reagir a correção de valor e de data da movimentação     | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 120   | Conciliação manual deixa de gravar valor_pago direto e passa a lançar a… | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 121   | Diálogos de registrar pagamento e recebimento param de gravar…           | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
+| 121   | Diálogos de registrar pagamento e recebimento param de gravar…           | 3    | sim       | concluída | [#807](https://github.com/adm01-debug/Promo_Finance_V2/pull/807) | —         | ver bloco `121` (rpc registrar_pagamento_titulo em src/)             |
 | 122   | Baixas em massa e baixa automática pelo mesmo caminho de escrita         | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 123   | Vocabulário canônico de status de título em src/lib/financeiro/ e uso…   | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 124   | Eliminar os sinônimos de status em contas_receber: dado normalizado e…   | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
@@ -1020,6 +1020,64 @@ As 23 policies de `rls.no_overpermissive_true` são nominais: `aliquotas_interes
 **Status**: migration escrita, PR aberta — DDL não aplicado (regra 8: DDL aplica pelo fluxo do repo, não por script). Etapa fica `em PR` até o apply e o `bun run test:run` do módulo de clientes no CI.
 
 ---
+### 014 · Gate de CI para `empresa_id` — fechado no Replay
+
+`scripts/integrity/16_isolamento_empresa.sql` rodava no Replay das migrations do
+zero e reprovava: esperava 7 tabelas fora do predicado e o schema candidato dava
+6. O valor estava defasado por uma migration da propria fila:
+`20261213110000_rls_admin_escopo_empresa_gate25.sql:56-64` reescreveu as tres
+policies de `query_telemetry` com `empresa_acessivel(empresa_id)`.
+
+- Antes (run 47876785023, gate "isolamento multi-empresa (replay)"):
+  `rls.empresa_id_fora_do_predicado_unico 6 7 fail bitrix24_stage_mappings,
+  integration_secrets, kpis_operacionais, logs_baixa_automatica, scim_tokens,
+  user_filter_presets`
+- Depois (commit `074009b`): `expected` = 6 e `CASE WHEN count(*) = 6`; as 6
+  restantes sao exatamente as ja triadas no proprio arquivo como corretas por
+  desenho (user_id, has_role admin ou USING(false)).
+- Contra producao o mesmo gate devolve 46 tabelas, porque a fila de migrations
+  nao esta aplicada — ver `docs/qa/07-DRIFT-PRODUCAO.md`.
+
+### 024 · Gate de CI para papel fora do vocabulario — 0 ocorrencias
+
+`src/hooks/useRegrasAlerta.ts` (herdado da #817) filtrava papel com os rotulos
+aposentados `manager`/`operator`:
+
+- antes: `podeLer/podeEscrever: ['admin','manager','operator']`,
+  `podeExcluir: ['admin','manager']`
+- depois (commit `074009b`): `['admin','financeiro','operacional']` e
+  `['admin','financeiro']`, o mesmo vocabulario de
+  `src/components/auth/ProtectedRoute.tsx:14` e
+  `src/components/usuarios/ConviteUsuarioDialog.tsx:25`.
+- `node scripts/ci/check-papel-vocabulario.mjs` =>
+  `Papel fora do vocabulario: 0 ocorrencias em 2014 arquivo(s).`
+
+### 086 · `listar-specs-quarentena.ts` enxerga `grepInvert`
+
+`scripts/ci/listar-specs-quarentena.ts` declara `grepInvert` no tipo do spec
+(`:35`) e trata os dois filtros em `:150-157`: quando a config recorta por
+titulo, o script falha nomeando o arquivo de config em vez de reportar cobertura
+fantasma. Regressao coberta por `scripts/ci/listar-specs-quarentena.unit.mjs:161`
+(`test('086: config que filtra por titulo (grepInvert) falha em vez de dar
+cobertura fantasma')`).
+
+### 121 · Diálogos param de gravar `valor_pago` direto no título
+
+`src/components/contas-pagar/RegistrarPagamentoDialog.tsx:161-171` chama
+`rpc('registrar_pagamento_titulo', { p_conta_pagar_id, p_valor, p_data,
+p_conta_bancaria_id, p_observacoes })`, com o comentario "Gravar valor_pago
+direto no titulo era apagado pelo gatilho na primeira movimentacao. Etapa 121".
+`src/hooks/useContasPagarLogic.ts:414` usa a mesma RPC na baixa em massa.
+
+O `valor_pago` que aparece em `:75` e `:135` é leitura/saldo do formulario, nao
+escrita no titulo.
+
+**Pendencia de producao**: `registrar_pagamento_titulo` nao existe no projeto
+`bwwbeyolnnzppeuhgkcd` (0 funcoes com esse nome em `pg_proc`, medido em
+2026-12-07) — o DDL esta em `20261206090000_pagamento_avulso_lanca_movimentacao.sql:11`.
+Ate a fila ser aplicada, a baixa pelo dialogo falha. Ver
+`docs/qa/07-DRIFT-PRODUCAO.md` secao 2.
+
 ## Desvios
 
 | Data       | Etapa | O que mudou | Motivo | Autorizou |
