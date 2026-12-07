@@ -8,6 +8,7 @@ import {
   Settings as SettingsIcon,
   ShieldCheck,
   FlaskConical,
+  Users,
 } from 'lucide-react';
 import { SSOProvidersList } from '@/components/admin/sso/SSOProvidersList';
 import { SSOWizardDialog } from '@/components/admin/sso/SSOWizardDialog';
@@ -15,6 +16,7 @@ import { SSOMetricsPanel } from '@/components/admin/sso/SSOMetricsPanel';
 import { SSODocumentacao } from '@/components/admin/sso/SSODocumentacao';
 import { ScimTokensTab } from '@/components/admin/sso/ScimTokensTab';
 import { SSOSandboxPanel } from '@/components/admin/sso/SSOSandboxPanel';
+import { SSOUserGroupsTab } from '@/components/admin/sso/SSOUserGroupsTab';
 import type { SSOProvider } from '@/hooks/useSSO';
 import { useAuth } from '@/hooks/useAuth';
 import { Navigate } from 'react-router-dom';
@@ -60,6 +62,10 @@ export default function SSOAdmin() {
             <ShieldCheck className="h-4 w-4" />
             SCIM
           </TabsTrigger>
+          <TabsTrigger value="grupos" className="gap-2">
+            <Users className="h-4 w-4" />
+            Grupos e papéis
+          </TabsTrigger>
           <TabsTrigger value="sandbox" className="gap-2">
             <FlaskConical className="h-4 w-4" />
             Sandbox
@@ -79,6 +85,9 @@ export default function SSOAdmin() {
         </TabsContent>
         <TabsContent value="scim" className="mt-6">
           <ScimTokensTab />
+        </TabsContent>
+        <TabsContent value="grupos" className="mt-6">
+          <SSOUserGroupsTab />
         </TabsContent>
         <TabsContent value="sandbox" className="mt-6">
           <SSOSandboxPanel />
