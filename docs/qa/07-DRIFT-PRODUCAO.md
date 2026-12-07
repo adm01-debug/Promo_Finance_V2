@@ -67,3 +67,33 @@ Origem na fila: `20261206090000_pagamento_avulso_lanca_movimentacao.sql`
 4. Reexecutar o gate `scripts/integrity/16_isolamento_empresa.sql` contra
    producao: hoje devolve 46 tabelas fora do predicado (esperado 6), porque os
    lotes 002-013 de RLS tambem estao na fila.
+## 5. Remedicao de 2026-12-14
+
+Medido de novo pela Management API e pelo catalogo do PostgREST:
+
+- `schema_migrations`: 1124 linhas, `max(version) = 20261208100000` (sem mudanca
+  desde 2026-12-07).
+- A fila (`supabase/migrations/`) tem 1203 arquivos: **79 pendentes** de registro.
+- Das 79, **6 ja estao em `main`** (`20261205080000`, `20261208120000`,
+  `20261208130000`, `20261213100000`, `20261213110000`, `20261213120000`) e as
+  outras **73 so existem na branch da PR #807**, que ainda nao foi mergeada.
+- As quatro funcoes da secao 2 continuam ausentes do catalogo PostgREST (176
+  rotas `/rpc/`, nenhuma com esses nomes). `criar_acordo_parcelamento` segue
+  presente, confirmando que o `reparar_versoes` da secao 1 e necessario.
+- Colunas da secao 3 remedidas: `contas_receber.bitrix_exportado_em` 0,
+  `bling_tokens.invalidado_em` 0, `contas_pagar.idempotency_key` 0,
+  `vw_frontend_performance_24h` 0 — nada disso chegou a producao.
+- `gate_25_policies_sem_tenant()` em producao: 0 linhas (nenhuma policy sem
+  predicado de empresa). Os lotes 016-021 do ledger estao resolvidos no banco,
+  independentemente do que o ledger diz.
+- `gate_31_tenant_sem_indice()` em producao: 9 tabelas com RLS por `empresa_id` e
+  sem indice liderado pela coluna — `acessos_suspeitos`, `alertas_preditivos`,
+  `asaas_customers`, `asaas_payments`, `asaas_reconciliation_suggestions`,
+  `auditoria_financeira`, `centros_custo`, `configuracoes_duplicidade`,
+  `divergencias_conciliacao`. Corrigido por
+  `20261214000000_indices_tenant_ausentes_gate31.sql`, desta mesma fila.
+
+Consequencia para a sequencia da secao 4: **o passo 1 so pode rodar depois do
+merge da PR #807**. O `prod-migrate.yml` exige `github.ref == 'refs/heads/main'`
+e as 73 migrations restantes nao estao na `main` — rodar hoje lista 6 pendentes e
+deixa as 73 de fora.
