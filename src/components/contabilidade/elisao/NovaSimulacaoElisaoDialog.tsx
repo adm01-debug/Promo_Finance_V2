@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Loader2, RefreshCcw } from 'lucide-react';
 import { supabaseDyn as supabase } from '@/lib/supabase-dynamic';
+import { supabase as supabaseTipado } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -37,6 +38,7 @@ import {
   type PremissasCenario,
 } from '@/lib/contabilidade/simulacao-regimes';
 import { ROTULO_FONTE, buscarFontesContabeis } from '@/lib/contabilidade/fontes-contabeis';
+import { montarLinhasTributos } from '@/lib/contabilidade/tributos-detalhados';
 import type { AnexoSimples } from '@/lib/tributario/calculadora/types';
 import { cn } from '@/lib/utils';
 
@@ -88,45 +90,75 @@ export function NovaSimulacaoElisaoDialog({ open, onOpenChange, empresaId }: Pro
   const salvar = useMutation({
     mutationFn: async () => {
       if (!cenario || !fontes) throw new Error('Sem faturamento apurado no período');
-      const { error } = await supabase.from('elisao_simulacoes_regime').insert({
-        empresa_id: empresaId,
-        ano_referencia: premissas.anoReferencia,
-        regime_atual: premissas.regimeAtual,
-        regime_simulado: `Reforma Tributária (CBS/IBS) — ${premissas.anoReferencia}`,
-        carga_atual: cenario.cargaAtual,
-        carga_simulada: cenario.cargaSimulada,
-        economia_estimada: cenario.economiaEstimada,
-        premissas: {
-          nome: premissas.nome.trim(),
+      const { data: criado, error } = await supabase
+        .from<{ id: string } & Record<string, unknown>>('elisao_simulacoes_regime')
+        .insert({
+          empresa_id: empresaId,
           ano_referencia: premissas.anoReferencia,
           regime_atual: premissas.regimeAtual,
-          anexo_simples: premissas.anexoSimples,
-          sujeito_fator_r: premissas.sujeitoFatorR,
-          percentual_vendas: premissas.percentualVendas,
-          cenario_cbs: premissas.cenarioCbs,
-          aliquota_cbs_override: premissas.aliquotaCbsOverride,
-          regime_especial: premissas.regimeEspecial,
-          dados_simulacao: cenario.dados,
-        },
-        detalhes: {
-          fontes,
-          resultado: cenario.resultado,
-          residuais_transicao: cenario.residuais,
-          carga_simulada_base: cenario.cargaSimuladaBase,
-          ano_teste: cenario.anoTeste,
-          avisos: cenario.avisos,
-          aliquotas: {
-            atual_percentual: cenario.aliquotaAtualPercentual,
-            simulada_percentual: cenario.aliquotaSimuladaPercentual,
+          regime_simulado: `Reforma Tributária (CBS/IBS) — ${premissas.anoReferencia}`,
+          carga_atual: cenario.cargaAtual,
+          carga_simulada: cenario.cargaSimulada,
+          economia_estimada: cenario.economiaEstimada,
+          premissas: {
+            nome: premissas.nome.trim(),
+            ano_referencia: premissas.anoReferencia,
+            regime_atual: premissas.regimeAtual,
+            anexo_simples: premissas.anexoSimples,
+            sujeito_fator_r: premissas.sujeitoFatorR,
+            percentual_vendas: premissas.percentualVendas,
+            cenario_cbs: premissas.cenarioCbs,
+            aliquota_cbs_override: premissas.aliquotaCbsOverride,
+            regime_especial: premissas.regimeEspecial,
+            dados_simulacao: cenario.dados,
           },
-        },
-        created_by: user?.id ?? null,
-      });
+          detalhes: {
+            fontes,
+            resultado: cenario.resultado,
+            residuais_transicao: cenario.residuais,
+            carga_simulada_base: cenario.cargaSimuladaBase,
+            ano_teste: cenario.anoTeste,
+            avisos: cenario.avisos,
+            aliquotas: {
+              atual_percentual: cenario.aliquotaAtualPercentual,
+              simulada_percentual: cenario.aliquotaSimuladaPercentual,
+            },
+          },
+          created_by: user?.id ?? null,
+        })
+        .select('id')
+        .single();
       if (error) throw error;
+      if (!criado?.id) throw new Error('O cenário foi gravado sem devolver o identificador');
+
+      // Detalhe por tributo: gravação separada (sem transação entre as duas tabelas). Se falhar,
+      // o cenário principal é MANTIDO — apagá-lo perderia o cálculo já confirmado e a falha
+      // do detalhe é recuperável — e o usuário é avisado por toast (ver onSuccess).
+      try {
+        const linhas = montarLinhasTributos({
+          empresaId,
+          simulacaoId: criado.id,
+          fontes,
+          premissas,
+          cenario,
+        });
+        const { error: erroDetalhe } = await supabaseTipado
+          .from('simulacao_tributos_detalhados')
+          .insert(linhas);
+        return { erroDetalhe: erroDetalhe ? mensagemErro(erroDetalhe) : null };
+      } catch (e) {
+        return { erroDetalhe: mensagemErro(e) };
+      }
     },
-    onSuccess: () => {
+    onSuccess: ({ erroDetalhe }) => {
       queryClient.invalidateQueries({ queryKey: ['elisao_simulacoes', empresaId] });
-      toast.success('Cenário criado com os dados reais do período.');
+      if (erroDetalhe) {
+        toast.warning(
+          `Cenário criado, mas o detalhamento por tributo não foi gravado: ${erroDetalhe}. O cenário principal foi mantido.`
+        );
+      } else {
+        toast.success('Cenário criado com os dados reais do período.');
+      }
       onOpenChange(false);
     },
     onError: (erro: unknown) =>
