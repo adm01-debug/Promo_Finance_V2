@@ -18,7 +18,7 @@ export function useRegimesTributariosEmpresa(empresaId?: string | null) {
   const chaveEmpresa = ['empresa-regime-tributario', empresaId] as const;
 
   const lista = useQuery({
-    queryKey: chaveLista,
+    queryKey: ['regimes-tributarios', empresaId],
     enabled: !!empresaId,
     queryFn: async (): Promise<RegimeTributarioRow[]> => {
       const { data, error } = await supabase
