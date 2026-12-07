@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8c1640c5e6` · branch `main` · 2026-12-07 07:10 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `670c5aedfe` · branch `main` · 2026-12-07 07:36 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2646,6 +2646,14 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
   const p = result.preview; if (!p.email) return 'sem_email'; const blocked = !p.domain_allowed || !!p.provision_blocked_reason || (result.errors?.length ?? 0) > 0; if (blocked) return 'bloqueado'; if (p.user_exists) return 'usuario_existente'; if (p.would_jit_provision) return 'seria_jit'; return 'bloqueado';
   ```
+- **ValidacoesIpGeoPanel()** — `src/components/admin/telemetry/ValidacoesIpGeoPanel.tsx`
+  ```
+  const { eventos, total24h, totalBloqueios, isLoading, error, refetch } = useValidacoesIpGeo(); const porPais = useMemo(() => topPor(eventos, (e) => e.pais ?? 'sem país', 6), [eventos]); const porIp = useMemo(() => topPor(eventos, (e) => e.ip, 6), [eventos]); const negados = useMemo(() => eventos.filter((e) => e.success === false).slice(0, 10), [eventos]); return ( <Card> <CardHeader className="flex flex-row items-start justify-between gap-3"> <div> <CardTitle className="flex items-center gap-2 t …
+  ```
+- **Ranking({ titulo, linhas, total, mono, }: { titulo: string; linhas: [string, number][]; total: number; mono?: boolean; })** — `src/components/admin/telemetry/ValidacoesIpGeoPanel.tsx`
+  ```
+  return ( <section className="space-y-2"> <h3 className="text-sm font-medium">{titulo}</h3> <ul className="divide-y rounded-md border text-sm"> {linhas.map(([nome, n]) => ( <li key={nome} className="flex justify-between gap-2 px-3 py-2"> <span className={mono ? 'font-mono text-xs' : 'text-xs'}>{nome}</span> <span className="text-xs text-muted-foreground"> {n} ({Math.round((n / total) * 100)}%) </span> </li> ))} </ul> </section> );
+  ```
 - **formatarValor(valor: number, unidade: IndicadorBenchmark['unidade'])** — `src/components/analytics/BenchmarkingSetorial.tsx`
   ```
   switch (unidade) { case 'percent': return `${valor.toFixed(1)}%`; case 'currency': return formatCurrency(valor); case 'days': return `${Math.round(valor)} dias`; case 'ratio': return valor.toFixed(2); }
@@ -4478,6 +4486,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `LIMITE_LINHAS` | `200` | `src/hooks/useSlowQueryAlerts.ts` |
 | `EXPORT_CAP` | `5000` | `src/hooks/useTrilhaAuditoria.ts` |
 | `DEFAULT_PAGE` | `1` | `src/hooks/useUrlPage.ts` |
+| `AMOSTRA` | `500` | `src/hooks/useValidacoesIpGeo.ts` |
 | `PAGINA_CONTAS_PAGAR` | `1000` | `src/hooks/financial/useContasPagar.ts` |
 | `MAX_PAGINAS_CONTAS_PAGAR` | `10` | `src/hooks/financial/useContasPagar.ts` |
 | `PAGINA_CONTAS_RECEBER` | `1000` | `src/hooks/financial/useContasReceber.ts` |
@@ -4698,8 +4707,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `ASAAS_FETCH_TIMEOUT_MS` | `10000` | `supabase/functions/asaas-proxy/index.ts` |
 | `BLING_API_BASE` | `'https://api.bling.com.br/Api/v3'` | `supabase/functions/bling-proxy/index.ts` |
 | `BLING_AUTH_BASE` | `'https://www.bling.com.br/Api/v3/oauth'` | `supabase/functions/bling-proxy/index.ts` |
-| `BLING_FETCH_TIMEOUT_MS` | `10000` | `supabase/functions/bling-proxy/index.ts` |
-| … +78 linhas — lista completa em `context.json` | | |
+| … +79 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -4832,6 +4840,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `const tresMesesAtras = subMonths(new Date(), 3);` | `src/hooks/useScoringClientes.ts` |
 | `staleTime: 5 * 60 * 1000, // Cache por 5 minutos` | `src/hooks/useScoringClientes.ts` |
 | `return new Date(Date.now() - dias * 24 * 60 * 60 * 1000).toISOString();` | `src/hooks/useSlowQueryAlerts.ts` |
+| `return new Date(Date.now() - horas * 60 * 60 * 1000).toISOString();` | `src/hooks/useValidacoesIpGeo.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useVendedores.ts` |
 | `timeout: 60000,` | `src/hooks/useWebAuthn.ts` |
 | `refetchInterval: 5 * 60 * 1000,` | `src/hooks/bling/useOAuth.ts` |
@@ -5473,7 +5482,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261101120500_rls_elisao_catalogo.sql` |
 | `admin_global` | `supabase/migrations/20261101120500_rls_elisao_catalogo.sql` |
 
-## K. Testes como especificação (5710 testes em 549 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5715 testes em 550 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5777,7 +5786,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/components/admin/telemetry/__tests__/SlowQueryAlertsPanel.test.tsx` | 6 | SlowQueryAlertsPanel · lê a captura mais recente e conta só as críticas da janela · mostra severidade, duração formatada e texto da consulta · filtra por severidade e por texto … |
 | `src/components/auth/__tests__/ProtectedRoute.papel.test.tsx` | 6 | ProtectedRoute + papel · mostra carregando enquanto o papel não resolveu, sem  · libera a rota quando o papel chega · usuário visualizador recebe  … |
 | `src/components/contabilidade/contabilizacao-automatica/buildDryRunPayload.test.ts` | 6 | buildDryRunPayload · passa no schema strict (sem lote_quantidade, evento_id uuid) · com ignoreRules envia ignore_rules e continua válido · categoria  … |
-| … +249 linhas — lista completa em `context.json` | | |
+| … +250 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

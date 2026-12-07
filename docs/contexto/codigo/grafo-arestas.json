@@ -825,6 +825,13 @@
   "src/components/admin/telemetry/TelemetryCharts.tsx": [
    "src/components/ui/card.tsx"
   ],
+  "src/components/admin/telemetry/ValidacoesIpGeoPanel.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/useValidacoesIpGeo.ts"
+  ],
   "src/components/admin/telemetry/weekly-trend/SparklineCards.tsx": [
    "src/components/admin/telemetry/weekly-trend/types.ts"
   ],
@@ -7985,6 +7992,9 @@
    "src/integrations/supabase/types.ts",
    "src/lib/logger.ts"
   ],
+  "src/hooks/useValidacoesIpGeo.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
   "src/hooks/useVendedores.ts": [
    "src/integrations/supabase/client.ts"
   ],
@@ -8973,6 +8983,7 @@
    "src/components/admin/telemetry/TelemetriaStatsCards.tsx",
    "src/components/admin/telemetry/TelemetriaTopOffenders.tsx",
    "src/components/admin/telemetry/TelemetryCharts.tsx",
+   "src/components/admin/telemetry/ValidacoesIpGeoPanel.tsx",
    "src/components/ui/button.tsx",
    "src/hooks/useConfirm.tsx",
    "src/integrations/supabase/client.ts",

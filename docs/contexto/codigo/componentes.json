@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1003,
+ "total": 1004,
  "orfaos": 29,
  "nomes_duplicados": {
   "Accordion": [
@@ -1385,6 +1385,22 @@
    "linhas": 241,
    "dominio": "components/admin",
    "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/telemetry/ValidacoesIpGeoPanel.tsx",
+   "exports": [
+    "ValidacoesIpGeoPanel"
+   ],
+   "export_default": null,
+   "linhas": 156,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useValidacoesIpGeo"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -11319,7 +11335,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 459,
+   "usado_por": 460,
    "orfao": false
   },
   {
@@ -11368,7 +11384,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 537,
+   "usado_por": 538,
    "orfao": false
   },
   {
@@ -11409,7 +11425,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 487,
+   "usado_por": 488,
    "orfao": false
   },
   {
@@ -12247,7 +12263,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 132,
+   "usado_por": 133,
    "orfao": false
   },
   {
@@ -13058,7 +13074,7 @@
     "AdminTelemetriaPage"
    ],
    "export_default": "AdminTelemetriaPage",
-   "linhas": 395,
+   "linhas": 399,
    "dominio": "pages",
    "hooks_locais": [
     "useConfirm"

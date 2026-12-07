@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 737,
+ "total": 738,
  "por_tipo": {
   "contrato": 14,
   "e2e": 37,
   "pytest": 31,
-  "unit": 647
+  "unit": 648
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 481
+   "arquivos": 482
   },
   {
    "padrao": "outro",
@@ -951,6 +951,15 @@
     "src/components/admin/telemetry/TelemetryCharts.tsx"
    ],
    "casos": 8
+  },
+  {
+   "arquivo": "src/components/admin/telemetry/__tests__/ValidacoesIpGeoPanel.test.tsx",
+   "tipo": "unit",
+   "linhas": 98,
+   "testa": [
+    "src/components/admin/telemetry/ValidacoesIpGeoPanel.tsx"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/components/aprovacoes/__tests__/AprovacoesPendentes.confirmacao.test.tsx",
@@ -6859,6 +6868,7 @@
   "src/components/admin/telemetry/RetentionPoliciesPanel.tsx": 1,
   "src/components/admin/telemetry/SlowQueryAlertsPanel.tsx": 1,
   "src/components/admin/telemetry/TelemetryCharts.tsx": 1,
+  "src/components/admin/telemetry/ValidacoesIpGeoPanel.tsx": 1,
   "src/components/admin/telemetry/performance-alerts-deeplink.ts": 1,
   "src/components/aprovacoes/AprovacoesPendentes.tsx": 1,
   "src/components/asaas/tabs/ConfigTab.tsx": 1,
@@ -7737,6 +7747,7 @@
    "src/hooks/useSwipeBack.ts",
    "src/hooks/useTableOptimization.ts",
    "src/hooks/useUserDemonstrativoPreferences.ts",
+   "src/hooks/useValidacoesIpGeo.ts",
    "src/hooks/useVendedores.ts",
    "src/hooks/useVerificacaoIntegracoes.ts",
    "src/hooks/useWebPushSubscription.ts",

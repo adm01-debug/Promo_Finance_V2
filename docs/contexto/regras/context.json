@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "8c1640c5e6b538d8647da678254e4d382ec4650a",
+  "sha": "670c5aedfe3cc56e64adc8e181161b83b674e481",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-07 07:10 UTC",
-  "files_total": 4533,
-  "code_files": 4051,
-  "code_lines": 580427
+  "generated_at": "2026-12-07 07:36 UTC",
+  "files_total": 4536,
+  "code_files": 4054,
+  "code_lines": 580775
  },
  "version": "1.3.2",
- "facts_hash": "1559e950a6f691f1",
+ "facts_hash": "24cbbcbd2aa9342b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -340,8 +340,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1485,
-   ".tsx": 1243,
+   ".ts": 1486,
+   ".tsx": 1245,
    ".sql": 1192,
    ".mjs": 69,
    ".py": 46,
@@ -62438,6 +62438,7 @@
     "file": "src/pages/AdminTelemetria.tsx",
     "component": "AdminTelemetria",
     "tables_transitive": [
+     "auth_logs",
      "catalogo_aliquota_referencia",
      "catalogo_cclasstrib",
      "catalogo_fundamentacao",
@@ -62453,7 +62454,7 @@
      "get_catalogos_tributarios_history",
      "resolve_integrity_alert"
     ],
-    "deps_count": 65
+    "deps_count": 67
    },
    {
     "path": "/alertas",
@@ -68759,7 +68760,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1083,
+  "components_count": 1085,
   "hooks": [
    {
     "name": "useContacts",
@@ -70738,6 +70739,10 @@
     "file": "src/hooks/useUserEmpresas.ts"
    },
    {
+    "name": "useValidacoesIpGeo",
+    "file": "src/hooks/useValidacoesIpGeo.ts"
+   },
+   {
     "name": "useVendedores",
     "file": "src/hooks/useVendedores.ts"
    },
@@ -71976,8 +71981,8 @@
   },
   {
    "module": "src/components",
-   "files": 1080,
-   "lines": 179258,
+   "files": 1082,
+   "lines": 179514,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -72268,8 +72273,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 388,
-   "lines": 58478,
+   "files": 389,
+   "lines": 58566,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -72290,6 +72295,7 @@
     "asaas_transfers",
     "audit_logs",
     "auditoria_financeira",
+    "auth_logs",
     "bitrix_field_mappings",
     "bitrix_sync_logs",
     "bling_sync_logs",
@@ -72822,7 +72828,7 @@
   {
    "module": "src/pages",
    "files": 287,
-   "lines": 49084,
+   "lines": 49088,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -73973,6 +73979,9 @@
     ]
    },
    "auth_logs": {
+    "select": [
+     "src/hooks/useValidacoesIpGeo.ts"
+    ],
     "insert": [
      "supabase/functions/validate-ip-geo/index.ts"
     ]
@@ -76445,6 +76454,15 @@
     "registro_id",
     "tabela",
     "user_id"
+   ],
+   "auth_logs": [
+    "created_at",
+    "event_type",
+    "failure_reason",
+    "id",
+    "ip_address",
+    "metadata",
+    "success"
    ],
    "benchmarks_setoriais": [
     "carga_media_pct",
@@ -104383,6 +104401,11 @@
     "value": "1"
    },
    {
+    "file": "src/hooks/useValidacoesIpGeo.ts",
+    "name": "AMOSTRA",
+    "value": "500"
+   },
+   {
     "file": "src/hooks/financial/useContasPagar.ts",
     "name": "PAGINA_CONTAS_PAGAR",
     "value": "1000"
@@ -122023,6 +122046,18 @@
     "body": "const p = result.preview; if (!p.email) return 'sem_email'; const blocked = !p.domain_allowed || !!p.provision_blocked_reason || (result.errors?.length ?? 0) > 0; if (blocked) return 'bloqueado'; if (p.user_exists) return 'usuario_existente'; if (p.would_jit_provision) return 'seria_jit'; return 'bloqueado';"
    },
    {
+    "file": "src/components/admin/telemetry/ValidacoesIpGeoPanel.tsx",
+    "name": "ValidacoesIpGeoPanel",
+    "params": "",
+    "body": "const { eventos, total24h, totalBloqueios, isLoading, error, refetch } = useValidacoesIpGeo(); const porPais = useMemo(() => topPor(eventos, (e) => e.pais ?? 'sem país', 6), [eventos]); const porIp = useMemo(() => topPor(eventos, (e) => e.ip, 6), [eventos]); const negados = useMemo(() => eventos.filter((e) => e.success === false).slice(0, 10), [eventos]); return ( <Card> <CardHeader className=\"flex flex-row items-start justify-between gap-3\"> <div> <CardTitle className=\"flex items-center gap-2 t …"
+   },
+   {
+    "file": "src/components/admin/telemetry/ValidacoesIpGeoPanel.tsx",
+    "name": "Ranking",
+    "params": "{ titulo, linhas, total, mono, }: { titulo: string; linhas: [string, number][]; total: number; mono?: boolean; }",
+    "body": "return ( <section className=\"space-y-2\"> <h3 className=\"text-sm font-medium\">{titulo}</h3> <ul className=\"divide-y rounded-md border text-sm\"> {linhas.map(([nome, n]) => ( <li key={nome} className=\"flex justify-between gap-2 px-3 py-2\"> <span className={mono ? 'font-mono text-xs' : 'text-xs'}>{nome}</span> <span className=\"text-xs text-muted-foreground\"> {n} ({Math.round((n / total) * 100)}%) </span> </li> ))} </ul> </section> );"
+   },
+   {
     "file": "src/components/analytics/BenchmarkingSetorial.tsx",
     "name": "formatarValor",
     "params": "valor: number, unidade: IndicadorBenchmark['unidade']",
@@ -124691,6 +124726,10 @@
    {
     "file": "src/hooks/useSlowQueryAlerts.ts",
     "line": "return new Date(Date.now() - dias * 24 * 60 * 60 * 1000).toISOString();"
+   },
+   {
+    "file": "src/hooks/useValidacoesIpGeo.ts",
+    "line": "return new Date(Date.now() - horas * 60 * 60 * 1000).toISOString();"
    },
    {
     "file": "src/hooks/useVendedores.ts",
@@ -127799,6 +127838,26 @@
    {
     "file": "src/components/admin/telemetry/__tests__/TelemetryCharts.test.tsx",
     "name": "prefers rpc_name over table_name in bar chart"
+   },
+   {
+    "file": "src/components/admin/telemetry/__tests__/ValidacoesIpGeoPanel.test.tsx",
+    "name": "ValidacoesIpGeoPanel"
+   },
+   {
+    "file": "src/components/admin/telemetry/__tests__/ValidacoesIpGeoPanel.test.tsx",
+    "name": "mostra KPIs, ranking de países/IPs e bloqueios"
+   },
+   {
+    "file": "src/components/admin/telemetry/__tests__/ValidacoesIpGeoPanel.test.tsx",
+    "name": "avisa quando não há bloqueio na amostra"
+   },
+   {
+    "file": "src/components/admin/telemetry/__tests__/ValidacoesIpGeoPanel.test.tsx",
+    "name": "mostra estado vazio"
+   },
+   {
+    "file": "src/components/admin/telemetry/__tests__/ValidacoesIpGeoPanel.test.tsx",
+    "name": "mostra o erro de acesso"
    },
    {
     "file": "src/components/admin/telemetry/__tests__/performance-alerts-deeplink.test.ts",
@@ -198439,6 +198498,25 @@
     "return 60 * 60 * 1000; // 1 hora"
    ]
   },
+  "src/components/admin/telemetry/ValidacoesIpGeoPanel.tsx": {
+   "path": "src/components/admin/telemetry/ValidacoesIpGeoPanel.tsx",
+   "lines": 157,
+   "exports": [
+    "function ValidacoesIpGeoPanel"
+   ],
+   "calc_fns": [
+    {
+     "name": "ValidacoesIpGeoPanel",
+     "params": "",
+     "body": "const { eventos, total24h, totalBloqueios, isLoading, error, refetch } = useValidacoesIpGeo(); const porPais = useMemo(() => topPor(eventos, (e) => e.pais ?? 'sem país', 6), [eventos]); const porIp = useMemo(() => topPor(eventos, (e) => e.ip, 6), [eventos]); const negados = useMemo(() => eventos.filter((e) => e.success === false).slice(0, 10), [eventos]); return ( <Card> <CardHeader className=\"flex flex-row items-start justify-between gap-3\"> <div> <CardTitle className=\"flex items-center gap-2 t …"
+    },
+    {
+     "name": "Ranking",
+     "params": "{ titulo, linhas, total, mono, }: { titulo: string; linhas: [string, number][]; total: number; mono?: boolean; }",
+     "body": "return ( <section className=\"space-y-2\"> <h3 className=\"text-sm font-medium\">{titulo}</h3> <ul className=\"divide-y rounded-md border text-sm\"> {linhas.map(([nome, n]) => ( <li key={nome} className=\"flex justify-between gap-2 px-3 py-2\"> <span className={mono ? 'font-mono text-xs' : 'text-xs'}>{nome}</span> <span className=\"text-xs text-muted-foreground\"> {n} ({Math.round((n / total) * 100)}%) </span> </li> ))} </ul> </section> );"
+    }
+   ]
+  },
   "src/components/admin/telemetry/performance-alerts-deeplink.ts": {
    "path": "src/components/admin/telemetry/performance-alerts-deeplink.ts",
    "lines": 59,
@@ -198526,6 +198604,19 @@
     "groups data by severity correctly",
     "groups data by table name for bar chart",
     "prefers rpc_name over table_name in bar chart"
+   ]
+  },
+  "src/components/admin/telemetry/__tests__/ValidacoesIpGeoPanel.test.tsx": {
+   "path": "src/components/admin/telemetry/__tests__/ValidacoesIpGeoPanel.test.tsx",
+   "lines": 99,
+   "is_test": true,
+   "doc": "`auth_logs` recebe ~600 validações de IP/país por dia (edge function validate-ip-geo) e nenhuma tela lia a tabela. Cobre KPIs, rankings, bloqueios, estado vazio e erro de RLS.",
+   "tests": [
+    "ValidacoesIpGeoPanel",
+    "mostra KPIs, ranking de países/IPs e bloqueios",
+    "avisa quando não há bloqueio na amostra",
+    "mostra estado vazio",
+    "mostra o erro de acesso"
    ]
   },
   "src/components/admin/telemetry/__tests__/performance-alerts-deeplink.test.ts": {
@@ -227899,6 +227990,52 @@
     "useDefinirEmpresaPadrao"
    ]
   },
+  "src/hooks/useValidacoesIpGeo.ts": {
+   "path": "src/hooks/useValidacoesIpGeo.ts",
+   "lines": 88,
+   "exports": [
+    "interface ValidacaoIpGeo",
+    "const AMOSTRA",
+    "function useValidacoesIpGeo"
+   ],
+   "tables": [
+    {
+     "table": "auth_logs",
+     "op": "select"
+    },
+    {
+     "table": "auth_logs",
+     "op": "select"
+    },
+    {
+     "table": "auth_logs",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "auth_logs": [
+     "created_at",
+     "event_type",
+     "failure_reason",
+     "id",
+     "ip_address",
+     "metadata",
+     "success"
+    ]
+   },
+   "params": [
+    {
+     "name": "AMOSTRA",
+     "value": "500"
+    }
+   ],
+   "hooks": [
+    "useValidacoesIpGeo"
+   ],
+   "temporal": [
+    "return new Date(Date.now() - horas * 60 * 60 * 1000).toISOString();"
+   ]
+  },
   "src/hooks/useVendedores.ts": {
    "path": "src/hooks/useVendedores.ts",
    "lines": 93,
@@ -245627,7 +245764,7 @@
   },
   "src/pages/AdminTelemetria.tsx": {
    "path": "src/pages/AdminTelemetria.tsx",
-   "lines": 396,
+   "lines": 400,
    "exports": [
     "function AdminTelemetriaPage"
    ],
@@ -272485,10 +272622,22 @@
   }
  },
  "git": {
-  "sha": "8c1640c5e6b538d8647da678254e4d382ec4650a",
+  "sha": "670c5aedfe3cc56e64adc8e181161b83b674e481",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "670c5ae",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat: painel de validações de IP/país do login em Telemetria (auth_logs com tela) (#789)",
+    "files": [
+     "src/components/admin/telemetry/ValidacoesIpGeoPanel.tsx",
+     "src/components/admin/telemetry/__tests__/ValidacoesIpGeoPanel.test.tsx",
+     "src/hooks/useValidacoesIpGeo.ts",
+     "src/pages/AdminTelemetria.tsx"
+    ]
+   },
    {
     "sha": "8c1640c",
     "date": "2026-12-07",
@@ -272811,21 +272960,12 @@
     "files": [
      "docs/qa/05-PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "14b4b73",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "chore(qa): registra etapa 034 como dispensada (#700)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    7
+    6
    ],
    [
     "scripts/integrity/baseline/schema-counts.json",
@@ -272838,6 +272978,10 @@
    [
     ".github/workflows/codeql.yml",
     3
+   ],
+   [
+    "src/pages/AdminTelemetria.tsx",
+    2
    ],
    [
     "src/pages/AdminSystemHealth.tsx",
@@ -272856,6 +273000,18 @@
     2
    ],
    [
+    "src/components/admin/telemetry/ValidacoesIpGeoPanel.tsx",
+    1
+   ],
+   [
+    "src/components/admin/telemetry/__tests__/ValidacoesIpGeoPanel.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/useValidacoesIpGeo.ts",
+    1
+   ],
+   [
     "src/components/admin/telemetry/SlowQueryAlertsPanel.tsx",
     1
    ],
@@ -272865,10 +273021,6 @@
    ],
    [
     "src/hooks/useSlowQueryAlerts.ts",
-    1
-   ],
-   [
-    "src/pages/AdminTelemetria.tsx",
     1
    ],
    [
@@ -272889,18 +273041,6 @@
    ],
    [
     "src/components/admin/__tests__/IndexUsagePanel.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useIndexUsage.ts",
-    1
-   ],
-   [
-    "src/pages/admin/AdminBloatMonitor.tsx",
-    1
-   ],
-   [
-    "src/components/configuracoes/RegraRoteamentoDialog.tsx",
     1
    ]
   ]

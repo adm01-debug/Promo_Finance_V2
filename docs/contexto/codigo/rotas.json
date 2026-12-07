@@ -1232,6 +1232,7 @@
     "useState",
     "useToast",
     "useTransform",
+    "useValidacoesIpGeo",
     "useVirtualRows",
     "useVirtualizer",
     "useWebPushSubscription",
@@ -1269,6 +1270,7 @@
     "useSincronizarAnomaliaBitrix",
     "useSlowQueryAlerts",
     "useToast",
+    "useValidacoesIpGeo",
     "useVirtualRows",
     "useWebPushSubscription",
     "useWeeklyTrendData"
@@ -1278,6 +1280,7 @@
     "anomalia_toast_eventos",
     "anomalias_detectadas",
     "audit_logs",
+    "auth_logs",
     "catalogo_aliquota_referencia",
     "catalogo_cclasstrib",
     "catalogo_fundamentacao",
@@ -1353,7 +1356,7 @@
     "region",
     "status"
    ],
-   "arquivos_puxados": 182
+   "arquivos_puxados": 184
   },
   {
    "protegida": true,
@@ -1820,6 +1823,7 @@
     "useSpring",
     "useState",
     "useTransform",
+    "useValidacoesIpGeo",
     "useVirtualRows",
     "useVirtualizer",
     "useWeeklyTrendData"
@@ -1827,10 +1831,12 @@
    "hooks_locais": [
     "useConfirm",
     "useSlowQueryAlerts",
+    "useValidacoesIpGeo",
     "useVirtualRows",
     "useWeeklyTrendData"
    ],
    "tabelas": [
+    "auth_logs",
     "catalogo_aliquota_referencia",
     "catalogo_cclasstrib",
     "catalogo_fundamentacao",
@@ -1868,7 +1874,7 @@
     "button",
     "dialog"
    ],
-   "arquivos_puxados": 77
+   "arquivos_puxados": 79
   },
   {
    "protegida": true,
