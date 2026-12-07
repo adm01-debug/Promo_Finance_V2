@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `670c5aedfe3cc56e64adc8e181161b83b674e481` (2026-12-07T07:22:32Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `669ac7832155ec1da9e781ca7199e5fc5338d2a3` (2026-12-07T07:48:04Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2731), SQL (1192), Markdown (238), JSON (96), JavaScript (86), Python (46), Shell (29), YAML (26)
+- linguagens: TypeScript (2733), SQL (1192), Markdown (238), JSON (96), JavaScript (86), Python (46), Shell (29), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,31 +34,31 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4500 |
-| arquivos_codigo | 2861 |
-| linhas_codigo | 504575 |
+| arquivos_total | 4502 |
+| arquivos_codigo | 2863 |
+| linhas_codigo | 504768 |
 | rotas | 132 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
 | itens_menu | 31 |
 | modulos | 131 |
-| componentes | 1004 |
+| componentes | 1005 |
 | hooks | 294 |
 | edge_functions | 114 |
 | tabelas | 321 |
 | migrations | 1117 |
 | cron_jobs | 30 |
-| testes | 738 |
+| testes | 739 |
 | workflows | 20 |
 | scripts | 119 |
 | docs_md | 238 |
 
 ## Onde ficam as coisas
 - telas: src/pages (129)
-- componentes: src/components (787), src/pages (210), src/hooks (3)
+- componentes: src/components (788), src/pages (210), src/hooks (3)
 - hooks: src/hooks (257), src/components (28), src/pages (5)
 - servicos_logica: src/lib (295), scripts/graphify (7), src/integrations (3)
-- testes: co-localizado (__tests__) (482), outro (133), co-localizado (*.test) (79)
+- testes: co-localizado (__tests__) (483), outro (133), co-localizado (*.test) (79)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/integrity (18), scripts/security (16), scripts/ci (15)
@@ -105,7 +105,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/security | 0 | 0 | 6 | 6 | 2 | 10 |
 | components/shared | 0 | 0 | 16 | 4 | 0 | 6 |
 | components/tesouraria | 0 | 0 | 5 | 20 | 1 | 15 |
-| components/tributario | 0 | 0 | 55 | 36 | 13 | 33 |
+| components/tributario | 0 | 0 | 56 | 44 | 13 | 41 |
 | components/ui | 0 | 0 | 93 | 17 | 0 | 3 |
 | hooks | 0 | 0 | 246 | 471 | 59 | 191 |
 | hooks/bling | 0 | 0 | 11 | 39 | 2 | 9 |
@@ -129,7 +129,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | pages/configuracoes | 0 | 4 | 14 | 6 | 0 | 7 |
 | pages/dev | 0 | 1 | 1 | 2 | 0 | 0 |
 | pages/organizacoes | 0 | 2 | 3 | 15 | 2 | 8 |
-| pages/tributario | 0 | 42 | 86 | 82 | 21 | 51 |
+| pages/tributario | 0 | 42 | 86 | 90 | 21 | 59 |
 | routes | 0 | 0 | 17 | 490 | 68 | 211 |
 | types/reforma-tributaria | 0 | 0 | 13 | 0 | 0 | 0 |
 
@@ -654,6 +654,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-07 `669ac78` feat: aba DRE Mensal no Histórico Financeiro Tributário (vw_dre_mensal com tela) (#790)
 - 2026-12-07 `670c5ae` feat: painel de validações de IP/país do login em Telemetria (auth_logs com tela) (#789)
 - 2026-12-07 `8c1640c` feat(admin): painel de consultas lentas na telemetria do banco (#787)
 - 2026-12-07 `102f884` feat: painel do gate de privilégios de RPC do CI em System Health (ci_security_gate_events com tela) (#791)
@@ -668,7 +669,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-06 `e053a8f` fix: acordo de parcelamento passa a ser gravado em uma transação (#763)
 - 2026-12-06 `89b37cb` feat: perfil aceita telefone e foto e espelha no CRM (#762)
 - 2026-12-06 `d49205f` feat: tela de automações n8n ligada à edge function n8n-dispatch (#761)
-- 2026-12-06 `772653a` feat: tela da calculadora de IVA (CBS+IBS) ligada à edge function calculo-iva (#760)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

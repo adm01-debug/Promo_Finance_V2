@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `670c5aedfe` · branch `main` · 2026-12-07 07:36 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `669ac78321` · branch `main` · 2026-12-07 07:51 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5482,7 +5482,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261101120500_rls_elisao_catalogo.sql` |
 | `admin_global` | `supabase/migrations/20261101120500_rls_elisao_catalogo.sql` |
 
-## K. Testes como especificação (5715 testes em 550 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5719 testes em 551 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5786,7 +5786,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/components/admin/telemetry/__tests__/SlowQueryAlertsPanel.test.tsx` | 6 | SlowQueryAlertsPanel · lê a captura mais recente e conta só as críticas da janela · mostra severidade, duração formatada e texto da consulta · filtra por severidade e por texto … |
 | `src/components/auth/__tests__/ProtectedRoute.papel.test.tsx` | 6 | ProtectedRoute + papel · mostra carregando enquanto o papel não resolveu, sem  · libera a rota quando o papel chega · usuário visualizador recebe  … |
 | `src/components/contabilidade/contabilizacao-automatica/buildDryRunPayload.test.ts` | 6 | buildDryRunPayload · passa no schema strict (sem lote_quantidade, evento_id uuid) · com ignoreRules envia ignore_rules e continua válido · categoria  … |
-| … +250 linhas — lista completa em `context.json` | | |
+| … +251 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

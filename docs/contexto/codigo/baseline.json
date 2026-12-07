@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "670c5aedfe3cc56e64adc8e181161b83b674e481",
+  "commit": "669ac7832155ec1da9e781ca7199e5fc5338d2a3",
   "branch": "main",
-  "data_commit": "2026-12-07T07:22:32Z",
+  "data_commit": "2026-12-07T07:48:04Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "669ac78",
+    "data": "2026-12-07",
+    "assunto": "feat: aba DRE Mensal no Histórico Financeiro Tributário (vw_dre_mensal com tela) (#790)"
+   },
    {
     "sha": "670c5ae",
     "data": "2026-12-07",
@@ -126,14 +131,9 @@
     "sha": "a9e0b50",
     "data": "2026-12-03",
     "assunto": "chore(deps): Bump actions/download-artifact from 4.3.0 to 8.0.2 (#662)"
-   },
-   {
-    "sha": "2465280",
-    "data": "2026-12-03",
-    "assunto": "chore(deps): Bump actions/cache from 5.1.0 to 6.1.0 (#664)"
    }
   ],
-  "arquivos_mudados_7d": 1121,
+  "arquivos_mudados_7d": 1124,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -149,11 +149,11 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 157
+    "mudancas": 155
    },
    {
     "pasta": "src/pages/tributario",
-    "mudancas": 152
+    "mudancas": 153
    },
    {
     "pasta": "src/components/admin",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/components/tributario",
-    "mudancas": 80
+    "mudancas": 82
    },
    {
     "pasta": "src/components/contas-receber",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4500,
-  "arquivos_codigo": 2861,
-  "linhas_codigo": 504575,
+  "arquivos_total": 4502,
+  "arquivos_codigo": 2863,
+  "linhas_codigo": 504768,
   "rotas": 132,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
   "modulos": 131,
-  "componentes": 1004,
+  "componentes": 1005,
   "hooks": 294,
   "edge_functions": 114,
   "tabelas": 321,
   "migrations": 1117,
   "cron_jobs": 30,
-  "testes": 738,
+  "testes": 739,
   "workflows": 20,
   "scripts": 119,
   "docs_md": 238
@@ -683,8 +683,8 @@
    "linhas": 190
   },
   "src/components": {
-   "arquivos": 1082,
-   "linhas": 178432
+   "arquivos": 1084,
+   "linhas": 178620
   },
   "src/config": {
    "arquivos": 3,
@@ -716,7 +716,7 @@
   },
   "src/pages": {
    "arquivos": 287,
-   "linhas": 48801
+   "linhas": 48806
   },
   "src/routes": {
    "arquivos": 19,

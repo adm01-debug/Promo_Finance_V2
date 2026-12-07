@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1004,
+ "total": 1005,
  "orfaos": 29,
  "nomes_duplicados": {
   "Accordion": [
@@ -10955,6 +10955,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/tributario/historico/DreMensalTab.tsx",
+   "exports": [
+    "DreMensalTab"
+   ],
+   "export_default": null,
+   "linhas": 133,
+   "dominio": "components/tributario",
+   "hooks_locais": [
+    "useDREMensal"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/tributario/historico/EvolucaoChart.tsx",
    "exports": [
     "EvolucaoChart",
@@ -11425,7 +11441,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 488,
+   "usado_por": 489,
    "orfao": false
   },
   {
@@ -12263,7 +12279,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 133,
+   "usado_por": 134,
    "orfao": false
   },
   {
@@ -12356,7 +12372,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 130,
+   "usado_por": 131,
    "orfao": false
   },
   {
@@ -15322,7 +15338,7 @@
     "HistoricoFinanceiro"
    ],
    "export_default": "HistoricoFinanceiro",
-   "linhas": 71,
+   "linhas": 76,
    "dominio": "pages/tributario",
    "hooks_locais": [
     "useAllEmpresas"

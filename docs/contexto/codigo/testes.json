@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 738,
+ "total": 739,
  "por_tipo": {
   "contrato": 14,
   "e2e": 37,
   "pytest": 31,
-  "unit": 648
+  "unit": 649
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 482
+   "arquivos": 483
   },
   {
    "padrao": "outro",
@@ -1886,6 +1886,15 @@
     "src/components/tributario/dashboard/HeatmapTributarioAnual.tsx"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "src/components/tributario/historico/__tests__/DreMensalTab.test.tsx",
+   "tipo": "unit",
+   "linhas": 55,
+   "testa": [
+    "src/components/tributario/historico/DreMensalTab.tsx"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/components/tributario/historico/__tests__/faturamento-grava-impostos.test.tsx",
@@ -6997,6 +7006,7 @@
   "src/components/tributario/consulta-rapida/offlineMeta.ts": 1,
   "src/components/tributario/dashboard/BenchmarkSetorialCard.tsx": 1,
   "src/components/tributario/dashboard/HeatmapTributarioAnual.tsx": 1,
+  "src/components/tributario/historico/DreMensalTab.tsx": 1,
   "src/components/tributario/historico/FaturamentoTab.tsx": 1,
   "src/components/ui/advanced-filters.tsx": 1,
   "src/components/ui/alert.tsx": 1,

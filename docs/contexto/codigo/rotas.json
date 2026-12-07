@@ -9716,16 +9716,24 @@
     "useAuth",
     "useContext",
     "useCriarEmpresa",
+    "useDREMensal",
+    "useDSOAging",
     "useExcluirEmpresa",
+    "useFluxoCaixaDiario",
+    "useFluxoCaixaView",
+    "useGastosCentroCusto",
     "useHistoricoFinanceiro",
     "useMemo",
+    "useMetricasCobranca",
     "useMotionValue",
     "useMutation",
     "useQuery",
     "useQueryClient",
     "useReativarEmpresa",
+    "useSaldosContas",
     "useSpring",
     "useState",
+    "useTransferenciasPainel",
     "useTransform"
    ],
    "hooks_locais": [
@@ -9733,16 +9741,32 @@
     "useAtualizarEmpresa",
     "useAuth",
     "useCriarEmpresa",
+    "useDREMensal",
+    "useDSOAging",
     "useExcluirEmpresa",
+    "useFluxoCaixaDiario",
+    "useFluxoCaixaView",
+    "useGastosCentroCusto",
     "useHistoricoFinanceiro",
-    "useReativarEmpresa"
+    "useMetricasCobranca",
+    "useReativarEmpresa",
+    "useSaldosContas",
+    "useTransferenciasPainel"
    ],
    "tabelas": [
     "empresas",
     "faturamento_mensal",
     "folha_pagamento",
     "frontend_error_logs",
-    "frontend_performance_logs"
+    "frontend_performance_logs",
+    "vw_dre_mensal",
+    "vw_dso_aging",
+    "vw_fluxo_caixa",
+    "vw_fluxo_caixa_diario",
+    "vw_gastos_centro_custo",
+    "vw_metricas_cobranca",
+    "vw_saldos_contas",
+    "vw_transferencias_painel"
    ],
    "rpcs": [],
    "edges": [],
@@ -9755,7 +9779,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 33
+   "arquivos_puxados": 37
   },
   {
    "protegida": true,

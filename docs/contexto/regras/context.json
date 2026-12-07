@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "670c5aedfe3cc56e64adc8e181161b83b674e481",
+  "sha": "669ac7832155ec1da9e781ca7199e5fc5338d2a3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-07 07:36 UTC",
-  "files_total": 4536,
-  "code_files": 4054,
-  "code_lines": 580775
+  "generated_at": "2026-12-07 07:51 UTC",
+  "files_total": 4538,
+  "code_files": 4056,
+  "code_lines": 580970
  },
  "version": "1.3.2",
- "facts_hash": "24cbbcbd2aa9342b",
+ "facts_hash": "9f95ec05a1a59d43",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -341,7 +341,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 1486,
-   ".tsx": 1245,
+   ".tsx": 1247,
    ".sql": 1192,
    ".mjs": 69,
    ".py": 46,
@@ -68760,7 +68760,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1085,
+  "components_count": 1087,
   "hooks": [
    {
     "name": "useContacts",
@@ -71981,8 +71981,8 @@
   },
   {
    "module": "src/components",
-   "files": 1082,
-   "lines": 179514,
+   "files": 1084,
+   "lines": 179704,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -72828,7 +72828,7 @@
   {
    "module": "src/pages",
    "files": 287,
-   "lines": 49088,
+   "lines": 49093,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -131122,6 +131122,22 @@
    {
     "file": "src/components/tributario/dashboard/__tests__/fiscal-sem-dado.test.tsx",
     "name": "percentil nulo (P25 = P75) esconde a régua em vez de mostrar zero"
+   },
+   {
+    "file": "src/components/tributario/historico/__tests__/DreMensalTab.test.tsx",
+    "name": "DreMensalTab"
+   },
+   {
+    "file": "src/components/tributario/historico/__tests__/DreMensalTab.test.tsx",
+    "name": "ordena por ano e mês e soma os totais"
+   },
+   {
+    "file": "src/components/tributario/historico/__tests__/DreMensalTab.test.tsx",
+    "name": "mostra estado vazio"
+   },
+   {
+    "file": "src/components/tributario/historico/__tests__/DreMensalTab.test.tsx",
+    "name": "mostra o erro"
    },
    {
     "file": "src/components/tributario/historico/__tests__/faturamento-grava-impostos.test.tsx",
@@ -214436,6 +214452,14 @@
     "percentil nulo (P25 = P75) esconde a régua em vez de mostrar zero"
    ]
   },
+  "src/components/tributario/historico/DreMensalTab.tsx": {
+   "path": "src/components/tributario/historico/DreMensalTab.tsx",
+   "lines": 134,
+   "exports": [
+    "function DreMensalTab"
+   ],
+   "doc": "TAB: DRE Mensal — Histórico Tributário Lê public.vw_dre_mensal (receita por tipo, tributos federais/municipais e carga tributária por mês), derivada de `faturamento_mensal`."
+  },
   "src/components/tributario/historico/EvolucaoChart.tsx": {
    "path": "src/components/tributario/historico/EvolucaoChart.tsx",
    "lines": 113,
@@ -214466,6 +214490,18 @@
     "Informe valores da folha"
    ],
    "doc": "TAB: Folha de Pagamento — Histórico Tributário Extraído de HistoricoFinanceiro.tsx (modularização)"
+  },
+  "src/components/tributario/historico/__tests__/DreMensalTab.test.tsx": {
+   "path": "src/components/tributario/historico/__tests__/DreMensalTab.test.tsx",
+   "lines": 56,
+   "is_test": true,
+   "doc": "`vw_dre_mensal` (19 meses em produção) só tinha hook órfão. Cobre a aba: ordenação ano+mês, totais, estado vazio e erro.",
+   "tests": [
+    "DreMensalTab",
+    "ordena por ano e mês e soma os totais",
+    "mostra estado vazio",
+    "mostra o erro"
+   ]
   },
   "src/components/tributario/historico/__tests__/faturamento-grava-impostos.test.tsx": {
    "path": "src/components/tributario/historico/__tests__/faturamento-grava-impostos.test.tsx",
@@ -249899,7 +249935,7 @@
   },
   "src/pages/tributario/HistoricoFinanceiro.tsx": {
    "path": "src/pages/tributario/HistoricoFinanceiro.tsx",
-   "lines": 72,
+   "lines": 77,
    "exports": [
     "function HistoricoFinanceiro"
    ],
@@ -272622,10 +272658,21 @@
   }
  },
  "git": {
-  "sha": "670c5aedfe3cc56e64adc8e181161b83b674e481",
+  "sha": "669ac7832155ec1da9e781ca7199e5fc5338d2a3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "669ac78",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat: aba DRE Mensal no Histórico Financeiro Tributário (vw_dre_mensal com tela) (#790)",
+    "files": [
+     "src/components/tributario/historico/DreMensalTab.tsx",
+     "src/components/tributario/historico/__tests__/DreMensalTab.test.tsx",
+     "src/pages/tributario/HistoricoFinanceiro.tsx"
+    ]
+   },
    {
     "sha": "670c5ae",
     "date": "2026-12-07",
@@ -272951,24 +272998,15 @@
      "bun.lock",
      "package.json"
     ]
-   },
-   {
-    "sha": "53d3d58",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "chore: registra etapa 006 como dispensada e fecha a 001 no ledger (#699)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
    [
-    "docs/qa/05-PROGRESSO.md",
-    6
+    "scripts/integrity/baseline/schema-counts.json",
+    5
    ],
    [
-    "scripts/integrity/baseline/schema-counts.json",
+    "docs/qa/05-PROGRESSO.md",
     5
    ],
    [
@@ -273000,6 +273038,18 @@
     2
    ],
    [
+    "src/components/tributario/historico/DreMensalTab.tsx",
+    1
+   ],
+   [
+    "src/components/tributario/historico/__tests__/DreMensalTab.test.tsx",
+    1
+   ],
+   [
+    "src/pages/tributario/HistoricoFinanceiro.tsx",
+    1
+   ],
+   [
     "src/components/admin/telemetry/ValidacoesIpGeoPanel.tsx",
     1
    ],
@@ -273029,18 +273079,6 @@
    ],
    [
     "src/components/admin/__tests__/GateSegurancaCiPanel.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useGateSegurancaCi.ts",
-    1
-   ],
-   [
-    "src/components/admin/IndexUsagePanel.tsx",
-    1
-   ],
-   [
-    "src/components/admin/__tests__/IndexUsagePanel.test.tsx",
     1
    ]
   ]

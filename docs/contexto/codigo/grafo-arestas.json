@@ -6311,6 +6311,13 @@
    "src/hooks/useProcessarNFOCR.ts",
    "src/lib/formatters.ts"
   ],
+  "src/components/tributario/historico/DreMensalTab.tsx": [
+   "src/components/ui/card.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/components/ui/table.tsx",
+   "src/hooks/useViews.ts",
+   "src/lib/formatters.ts"
+  ],
   "src/components/tributario/historico/EvolucaoChart.tsx": [
    "src/components/ui/card.tsx",
    "src/lib/formatters.ts"
@@ -10793,6 +10800,7 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/pages/tributario/HistoricoFinanceiro.tsx": [
+   "src/components/tributario/historico/DreMensalTab.tsx",
    "src/components/tributario/historico/FaturamentoTab.tsx",
    "src/components/tributario/historico/FolhaTab.tsx",
    "src/components/ui/card.tsx",

@@ -6,7 +6,7 @@
    "src/pages (129)"
   ],
   "componentes": [
-   "src/components (787)",
+   "src/components (788)",
    "src/pages (210)",
    "src/hooks (3)"
   ],
@@ -21,7 +21,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (482)",
+   "co-localizado (__tests__) (483)",
    "outro (133)",
    "co-localizado (*.test) (79)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 40,
  "extensao_componentes": [
-  ".tsx (1004)"
+  ".tsx (1005)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: aba DRE Mensal no Histórico Financeiro Tributário (vw_dre_mensal com tela) (#790)",
    "feat: painel de validações de IP/país do login em Telemetria (auth_logs com tela) (#789)",
    "feat(admin): painel de consultas lentas na telemetria do banco (#787)",
    "feat: painel do gate de privilégios de RPC do CI em System Health (ci_security_gate_events com tela) (#791)",
-   "feat(admin): painel de uso dos índices no monitor de banco (#782)",
-   "fix(configuracoes): roteamento multi-CNPJ passa a ler e gravar o banco (#781)"
+   "feat(admin): painel de uso dos índices no monitor de banco (#782)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
