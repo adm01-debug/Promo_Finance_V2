@@ -425,6 +425,9 @@ jobs:
               URL="$RAW_DB_URL"
             elif grep -qiE 'network is unreachable|no route to host|connection refused|timed out|could not translate host' "$ERRO_LOG"; then
               URL="$(bash scripts/ci/url-postgres.sh "$RAW_DB_URL")"
+              # O Supavisor so aceita TLS; via env o sslmode nao precisa ser
+              # costurado na URL (senha com `?` quebrava a query string).
+              echo "PGSSLMODE=require" >> "$GITHUB_ENV"
               echo "Endpoint direto sem rota a partir deste runner: gates de banco usam o pooler IPv4."
             else
               # Falha que nao e de rede (ex.: credencial) precisa aparecer como esta,

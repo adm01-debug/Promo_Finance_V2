@@ -31,16 +31,6 @@ if printf '%s' "$url" | grep -Eq "$RE_HOST"; then
   novo=$(printf '%s' "$url" | sed -E "s#@db\.${ref}\.supabase\.co(:[0-9]+)?/#@${POOLER}:5432/#")
   # usuario `postgres` puro -> `postgres.<ref>` (o pooler exige o tenant no nome)
   novo=$(printf '%s' "$novo" | sed -E "s#://postgres:#://postgres.${ref}:#")
-  # O Supavisor so aceita conexao TLS. Se a URL do endpoint direto vinha com
-  # sslmode=disable/prefer, o handshake morre antes da autenticacao.
-  if printf '%s' "$novo" | grep -q 'sslmode='; then
-    novo=$(printf '%s' "$novo" | sed -E 's#([?&])sslmode=[a-z]+#\1sslmode=require#')
-  else
-    case "$novo" in
-      *"?"*) novo="${novo}&sslmode=require" ;;
-      *) novo="${novo}?sslmode=require" ;;
-    esac
-  fi
   printf '%s\n' "$novo"
   exit 0
 fi
