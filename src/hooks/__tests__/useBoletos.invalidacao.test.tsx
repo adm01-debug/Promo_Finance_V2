@@ -1,10 +1,6 @@
 import { describe, it, expect, vi, type Mock } from 'vitest';
 import { renderHook, act, waitFor } from '@testing-library/react';
-import {
-  criarQueryClient,
-  criarWrapper,
-  montaClienteCom,
-} from './useAcordosParcelamento.harness';
+import { criarQueryClient, criarWrapper, montaClienteCom } from './useAcordosParcelamento.harness';
 
 const mockFrom = vi.fn();
 vi.mock('@/integrations/supabase/client', () => ({
@@ -32,9 +28,7 @@ describe('useBoletos — invalidação após escrever em boletos (etapa 167)', (
     act(() => result.current.cancelBoleto('b-1'));
 
     // A listagem está montada: o assert fica na chamada (o refetch limpa `isInvalidated`).
-    await waitFor(() =>
-      expect(invalidar).toHaveBeenCalledWith({ queryKey: ['boletos'] })
-    );
+    await waitFor(() => expect(invalidar).toHaveBeenCalledWith({ queryKey: ['boletos'] }));
     expect(invalidar).toHaveBeenCalledWith({ queryKey: ['dashboard-kpis'] });
     // Caches sem observador continuam marcados como invalidados.
     expect(qc.getQueryState(['dashboard-kpis', 'e1'])?.isInvalidated).toBe(true);
