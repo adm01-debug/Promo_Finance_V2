@@ -58,9 +58,9 @@ export function usePapeisAlerta() {
   const papeis = query.data ?? [];
   return {
     carregando: query.isLoading,
-    podeLer: papeis.some((p) => ['admin', 'manager', 'operator'].includes(p)),
-    podeEscrever: papeis.some((p) => ['admin', 'manager', 'operator'].includes(p)),
-    podeExcluir: papeis.some((p) => ['admin', 'manager'].includes(p)),
+    podeLer: papeis.some((p) => ['admin', 'financeiro', 'operacional'].includes(p)),
+    podeEscrever: papeis.some((p) => ['admin', 'financeiro', 'operacional'].includes(p)),
+    podeExcluir: papeis.some((p) => ['admin', 'financeiro'].includes(p)),
   };
 }
 

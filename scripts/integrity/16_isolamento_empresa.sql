@@ -34,6 +34,15 @@
 -- sessoes_conciliacao. O numero e lido do REPLAY (esquema candidato), nunca de
 -- producao: medir producao daria 51 tabelas ate o dono aplicar a fila de
 -- migrations, e um gate que nasce vermelho por definicao acaba desligado.
+--
+-- 2026-12-07: caiu de 7 para 6 porque 20261213110000_rls_admin_escopo_empresa_gate25.sql
+-- (linhas 56-64) reescreveu as tres policies de query_telemetry com
+-- empresa_acessivel(empresa_id). Medido no Replay das migrations do zero (run
+-- 47876785023, gate "isolamento multi-empresa (replay)"), que listou exatamente
+-- bitrix24_stage_mappings, integration_secrets, kpis_operacionais,
+-- logs_baixa_automatica, scim_tokens e user_filter_presets.
+-- logs_baixa_automatica, scim_tokens e user_filter_presets — todas ja triadas
+-- acima como corretas por desenho.
 \pset format unaligned
 \pset tuples_only on
 \pset fieldsep '\t'
@@ -66,8 +75,8 @@ fora_do_predicado AS (
 SELECT
   'rls.empresa_id_fora_do_predicado_unico'::text AS check,
   count(*)::text AS actual,
-  '7'::text AS expected,
-  CASE WHEN count(*) = 7 THEN 'pass' ELSE 'fail' END AS veredito,
+  '6'::text AS expected,
+  CASE WHEN count(*) = 6 THEN 'pass' ELSE 'fail' END AS veredito,
   COALESCE(
     string_agg(table_name, ', ' ORDER BY table_name),
     'nenhuma tabela fora do predicado'
