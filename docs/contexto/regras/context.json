@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "321d5015a837c243f591d413506b41a514659b5b",
+  "sha": "710dd84045d017e30456c4f67e599e615e7f4197",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-07 03:40 UTC",
+  "generated_at": "2026-12-07 04:30 UTC",
   "files_total": 4519,
   "code_files": 4037,
   "code_lines": 578449
@@ -271897,10 +271897,20 @@
   }
  },
  "git": {
-  "sha": "321d5015a837c243f591d413506b41a514659b5b",
+  "sha": "710dd84045d017e30456c4f67e599e615e7f4197",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "710dd84",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(ci): check obrigatorio nao pode ter filtro de paths (#793)",
+    "files": [
+     ".github/workflows/actionlint.yml",
+     ".github/workflows/codeql.yml"
+    ]
+   },
    {
     "sha": "321d501",
     "date": "2026-12-06",
@@ -272210,20 +272220,6 @@
      "scripts/integrity/baseline/expected-policies.json",
      "scripts/integrity/baseline/schema-counts.json"
     ]
-   },
-   {
-    "sha": "0e517e1",
-    "date": "2026-12-03",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): Bump actions/checkout from 5.1.0 to 7.0.1 (#666)",
-    "files": [
-     ".github/workflows/auto-update-pr-branch.yml",
-     ".github/workflows/automation-local.yml",
-     ".github/workflows/contexto.yml",
-     ".github/workflows/estado-real.yml",
-     ".github/workflows/inventario-estado.yml",
-     ".github/workflows/settings-guard.yml"
-    ]
    }
   ],
   "hot_files": [
@@ -272240,6 +272236,10 @@
     5
    ],
    [
+    ".github/workflows/codeql.yml",
+    3
+   ],
+   [
     "bun.lock",
     3
    ],
@@ -272252,12 +272252,8 @@
     2
    ],
    [
-    ".github/workflows/codeql.yml",
-    2
-   ],
-   [
-    ".github/workflows/contexto.yml",
-    2
+    ".github/workflows/actionlint.yml",
+    1
    ],
    [
     "docs/ci/MATRIZ_EDGE_TABELA.md",

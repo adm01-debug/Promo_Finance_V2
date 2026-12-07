@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `321d5015a837c243f591d413506b41a514659b5b` (2026-12-06T23:19:24-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `710dd84045d017e30456c4f67e599e615e7f4197` (2026-12-07T01:15:25-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -654,6 +654,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-07 `710dd84` fix(ci): check obrigatorio nao pode ter filtro de paths (#793)
 - 2026-12-06 `321d501` fix(ci): destrava o merge das PRs (CodeQL em mudança de workflow + 2 advisories do bun audit) (#778)
 - 2026-12-06 `7c57321` chore(docs): incorpora o estado real do CI que ficou órfão na branch automation/estado-real (#771)
 - 2026-12-06 `068ff65` docs: auditoria de UX e navegabilidade (160 melhorias priorizadas) (#769)
@@ -668,7 +669,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-04 `155f673` fix(db): escrita em clientes passa a exigir papel (etapa 041) (#713)
 - 2026-12-03 `d2a4b70` fix(deps): DOMPurify 3.4.18 -> 3.5.0 (GHSA-hrxw-jjj6-2g2j) (#715)
 - 2026-12-03 `714a945` fix(edge): resolverEmpresaDoUsuario em _shared, alerta do Bling com destinatário e source sem handler reagendado (etapas
-- 2026-12-03 `d45e2ca` fix(ci): Gates #28/#29 de integridade rodam no CI em modo diagnóstico (#710)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

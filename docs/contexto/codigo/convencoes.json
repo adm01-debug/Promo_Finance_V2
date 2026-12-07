@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(ci): check obrigatorio nao pode ter filtro de paths (#793)",
    "fix(ci): destrava o merge das PRs (CodeQL em mudança de workflow + 2 advisories do bun audit) (#778)",
    "chore(docs): incorpora o estado real do CI que ficou órfão na branch automation/estado-real (#771)",
    "docs: auditoria de UX e navegabilidade (160 melhorias priorizadas) (#769)",
-   "feat: telas prontas de admin e financeiro passam a aparecer no menu (#765)",
-   "feat: tela para reprocessar webhooks que falharam (webhook-replay) (#764)"
+   "feat: telas prontas de admin e financeiro passam a aparecer no menu (#765)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

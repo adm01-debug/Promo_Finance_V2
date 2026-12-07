@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "321d5015a837c243f591d413506b41a514659b5b",
+  "commit": "710dd84045d017e30456c4f67e599e615e7f4197",
   "branch": "main",
-  "data_commit": "2026-12-06T23:19:24-03:00",
+  "data_commit": "2026-12-07T01:15:25-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "710dd84",
+    "data": "2026-12-07",
+    "assunto": "fix(ci): check obrigatorio nao pode ter filtro de paths (#793)"
+   },
    {
     "sha": "321d501",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "53d3d58",
     "data": "2026-12-03",
     "assunto": "chore: registra etapa 006 como dispensada e fecha a 001 no ledger (#699)"
-   },
-   {
-    "sha": "14b4b73",
-    "data": "2026-12-03",
-    "assunto": "chore(qa): registra etapa 034 como dispensada (#700)"
    }
   ],
-  "arquivos_mudados_7d": 1112,
+  "arquivos_mudados_7d": 1106,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
