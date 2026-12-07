@@ -661,6 +661,14 @@ jobs:
         # produção do CI.
         run: bun run type-check:e2e
 
+      - name: Type check dos testes de src/ (tsconfig.test.json)
+        # Etapa 177: `tsconfig.json` exclui `__tests__/` e `*.test.*` (:29-40) e o
+        # vitest transpila com esbuild, que apaga tipos sem verificá-los — um
+        # campo inexistente vira `undefined` em silêncio e a asserção passa a
+        # comparar com nada. Mesmo motivo do passo acima (e2e), aplicado à
+        # suíte de 583 arquivos de teste de `src/`.
+        run: bun run type-check:test
+
       - name: Unit & Integration Tests
         # Etapa 61: reporter JUnit exporta XML para download/integração com
         # ferramentas de análise (SonarCloud, Codecov, dashboards de equipe).

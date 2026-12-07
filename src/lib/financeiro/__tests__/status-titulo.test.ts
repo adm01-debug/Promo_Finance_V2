@@ -50,8 +50,9 @@ describe('status-titulo — vocabulário canônico', () => {
   });
 
   it('trata pago e recebido como quitado, e vencido e atrasado como atraso', () => {
-    expect(statusQuitados('contas_receber').sort()).toEqual(['pago', 'recebido']);
-    expect(statusEmAtraso('contas_receber').sort()).toEqual(['atrasado', 'vencido']);
+    // Etapa 177: os helpers devolvem `readonly string[]`; copiar antes de ordenar.
+    expect([...statusQuitados('contas_receber')].sort()).toEqual(['pago', 'recebido']);
+    expect([...statusEmAtraso('contas_receber')].sort()).toEqual(['atrasado', 'vencido']);
     expect(estaQuitado({ status: 'recebido' })).toBe(true);
     expect(estaQuitado({ status: 'pago' })).toBe(true);
     expect(estaQuitado({ status: 'pago' }, 'contas_pagar')).toBe(true);
@@ -59,7 +60,7 @@ describe('status-titulo — vocabulário canônico', () => {
   });
 
   it('mantém vencido, atrasado, parcial e em_acordo no saldo em aberto', () => {
-    expect(statusEmAberto('contas_receber').sort()).toEqual([
+    expect([...statusEmAberto('contas_receber')].sort()).toEqual([
       'atrasado',
       'em_acordo',
       'parcial',
@@ -69,7 +70,7 @@ describe('status-titulo — vocabulário canônico', () => {
     for (const status of ['vencido', 'atrasado', 'parcial', 'em_acordo', 'pendente']) {
       expect(estaEmAberto({ status })).toBe(true);
     }
-    expect(statusEmAberto('contas_pagar').sort()).toEqual(['parcial', 'pendente', 'vencido']);
+    expect([...statusEmAberto('contas_pagar')].sort()).toEqual(['parcial', 'pendente', 'vencido']);
   });
 
   it('encerrado cobre quitação e cancelamento, sem misturar com em aberto', () => {

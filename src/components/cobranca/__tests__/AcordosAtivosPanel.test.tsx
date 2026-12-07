@@ -2,8 +2,11 @@ import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import type { AcordoParcelamento } from '@/hooks/useAcordosParcelamento.types';
 
+// Etapa 177: `AcordoParcelamento[]` (e não `Record<string, unknown>[]`) para o
+// mock refletir o contrato real do hook — o type-check dos testes apontava o
+// descompasso com TS2322 em cada fixture.
 const { estado } = vi.hoisted(() => ({
-  estado: { acordos: [] as Record<string, unknown>[], isLoading: false },
+  estado: { acordos: [] as AcordoParcelamento[], isLoading: false },
 }));
 
 vi.mock('@/hooks/useAcordosParcelamento', () => ({
