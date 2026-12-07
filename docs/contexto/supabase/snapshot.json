@@ -70011,6 +70011,10 @@
               "hits": 1
             },
             {
+              "file": "src/hooks/useSlowQueryAlerts.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20260711153310_67e3959b-15ec-494d-869f-285ec3a9e765.sql",
               "hits": 1
             },
@@ -70027,7 +70031,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 8,
+          "code_total_files": 9,
           "cron": [
             "3:capture-slow-queries"
           ],
@@ -70448,7 +70452,7 @@
         ],
         "definition": null,
         "definition_sha": "d9fc50212df004db",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -71894,7 +71898,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 79,
+          "code_total_files": 83,
           "cron": [],
           "db": [
             "public.cancelar_nfe_estornar_xml_destacado",
@@ -72504,7 +72508,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "89a149b9295353f6",
+        "definition_sha": "14fc88fd6c8eeb6c",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -72515,7 +72519,7 @@
         "owner": "postgres",
         "returns": "text",
         "schema": "public",
-        "security_definer": true,
+        "security_definer": false,
         "strict": false,
         "volatility": "immutable"
       },
@@ -72557,8 +72561,8 @@
         ],
         "definition": null,
         "definition_sha": "225cd0b8814eefd5",
-        "execute_api_roles": "anon, authenticated, service_role",
-        "execute_public": true,
+        "execute_api_roles": "service_role",
+        "execute_public": false,
         "is_trigger_fn": true,
         "kind": "function",
         "language": "plpgsql",
@@ -73151,9 +73155,17 @@
             {
               "file": "scripts/security/test-tenant-policy-scope.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261208120000_rpc_admin_isolamento_tenant.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261213110000_rls_admin_escopo_empresa_gate25.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.get_isolamento_tenant_findings"
@@ -73218,9 +73230,13 @@
             {
               "file": "scripts/integrity/08_rpc_tenant_scope.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261208120000_rpc_admin_isolamento_tenant.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.get_isolamento_tenant_findings"
@@ -73290,9 +73306,13 @@
             {
               "file": "scripts/integrity/10_tenant_indexes.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261208120000_rpc_admin_isolamento_tenant.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.get_isolamento_tenant_findings"
@@ -74339,8 +74359,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "scripts/security/test-privilege-baseline.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -75181,7 +75206,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 48,
+          "code_total_files": 49,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -75367,7 +75392,7 @@
               "hits": 6
             }
           ],
-          "code_total_files": 200,
+          "code_total_files": 204,
           "cron": [],
           "db": [
             "public.auditar_acessos_cross_tenant",
@@ -76620,7 +76645,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "a0f91e1ba3d30e4e",
+        "definition_sha": "178cca70ff2be9f9",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -76631,7 +76656,7 @@
         "owner": "postgres",
         "returns": "text",
         "schema": "public",
-        "security_definer": true,
+        "security_definer": false,
         "strict": false,
         "volatility": "immutable"
       },
@@ -102637,7 +102662,7 @@
         ],
         "schema": "public",
         "table": "alertas",
-        "using": "((tipo = 'monitor_health'::text) AND has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))",
+        "using": "((tipo = 'monitor_health'::text) AND has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AND ((empresa_id IS NULL) OR empresa_acessivel(empresa_id)))",
         "with_check": null
       },
       {
@@ -102781,7 +102806,7 @@
         ],
         "schema": "public",
         "table": "alerts_sent",
-        "using": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)",
+        "using": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AND (EXISTS ( SELECT 1\n   FROM alerts a\n  WHERE ((a.id = alerts_sent.alert_id) AND ((a.empresa_id IS NULL) OR empresa_acessivel(a.empresa_id))))))",
         "with_check": null
       },
       {
@@ -102793,7 +102818,7 @@
         ],
         "schema": "public",
         "table": "alerts_sent",
-        "using": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'operator'::app_role))",
+        "using": "((has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'operator'::app_role)) AND (EXISTS ( SELECT 1\n   FROM alerts a\n  WHERE ((a.id = alerts_sent.alert_id) AND ((a.empresa_id IS NULL) OR empresa_acessivel(a.empresa_id))))))",
         "with_check": null
       },
       {
@@ -102805,7 +102830,7 @@
         ],
         "schema": "public",
         "table": "alerts_sent",
-        "using": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role))",
+        "using": "((has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role)) AND (EXISTS ( SELECT 1\n   FROM alerts a\n  WHERE ((a.id = alerts_sent.alert_id) AND ((a.empresa_id IS NULL) OR empresa_acessivel(a.empresa_id))))))",
         "with_check": null
       },
       {
@@ -102818,7 +102843,7 @@
         "schema": "public",
         "table": "alerts_sent",
         "using": null,
-        "with_check": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'operator'::app_role))"
+        "with_check": "((has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'operator'::app_role)) AND (EXISTS ( SELECT 1\n   FROM alerts a\n  WHERE ((a.id = alerts_sent.alert_id) AND ((a.empresa_id IS NULL) OR empresa_acessivel(a.empresa_id))))))"
       },
       {
         "cmd": "SELECT",
@@ -103477,8 +103502,8 @@
         ],
         "schema": "public",
         "table": "asaas_sync_queue",
-        "using": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)",
-        "with_check": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)"
+        "using": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AND (EXISTS ( SELECT 1\n   FROM asaas_payments p\n  WHERE ((p.id = asaas_sync_queue.asaas_payment_id) AND empresa_acessivel(p.empresa_id)))))",
+        "with_check": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AND (EXISTS ( SELECT 1\n   FROM asaas_payments p\n  WHERE ((p.id = asaas_sync_queue.asaas_payment_id) AND empresa_acessivel(p.empresa_id)))))"
       },
       {
         "cmd": "ALL",
@@ -103933,7 +103958,7 @@
         ],
         "schema": "public",
         "table": "bling_webhook_events",
-        "using": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)",
+        "using": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AND ((empresa_id IS NULL) OR empresa_acessivel(empresa_id)))",
         "with_check": null
       },
       {
@@ -107618,8 +107643,8 @@
         ],
         "schema": "public",
         "table": "query_telemetry",
-        "using": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)",
-        "with_check": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)"
+        "using": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AND ((empresa_id IS NULL) OR empresa_acessivel(empresa_id)))",
+        "with_check": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AND ((empresa_id IS NULL) OR empresa_acessivel(empresa_id)))"
       },
       {
         "cmd": "SELECT",
@@ -107630,7 +107655,7 @@
         ],
         "schema": "public",
         "table": "query_telemetry",
-        "using": "has_role(( SELECT auth.uid() AS uid), 'manager'::app_role)",
+        "using": "(has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) AND ((empresa_id IS NULL) OR empresa_acessivel(empresa_id)))",
         "with_check": null
       },
       {
@@ -107643,7 +107668,7 @@
         "schema": "public",
         "table": "query_telemetry",
         "using": null,
-        "with_check": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'operator'::app_role))"
+        "with_check": "((has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'operator'::app_role)) AND ((empresa_id IS NULL) OR empresa_acessivel(empresa_id)))"
       },
       {
         "cmd": "SELECT",
@@ -107906,7 +107931,7 @@
         ],
         "schema": "public",
         "table": "regua_cobranca_etapas",
-        "using": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)",
+        "using": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AND (EXISTS ( SELECT 1\n   FROM regua_cobranca r\n  WHERE ((r.id = regua_cobranca_etapas.regua_id) AND ((r.empresa_id IS NULL) OR empresa_acessivel(r.empresa_id))))))",
         "with_check": null
       },
       {
@@ -108386,8 +108411,8 @@
         ],
         "schema": "public",
         "table": "security_alerts",
-        "using": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)",
-        "with_check": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)"
+        "using": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AND ((empresa_id IS NULL) OR empresa_acessivel(empresa_id)))",
+        "with_check": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AND ((empresa_id IS NULL) OR empresa_acessivel(empresa_id)))"
       },
       {
         "cmd": "INSERT",
@@ -108460,6 +108485,18 @@
         "table": "simulacao_tributos_detalhados",
         "using": "(EXISTS ( SELECT 1\n   FROM simulacoes s\n  WHERE ((s.id = simulacao_tributos_detalhados.simulacao_id) AND empresa_acessivel(s.empresa_id))))",
         "with_check": "(EXISTS ( SELECT 1\n   FROM simulacoes s\n  WHERE ((s.id = simulacao_tributos_detalhados.simulacao_id) AND empresa_acessivel(s.empresa_id))))"
+      },
+      {
+        "cmd": "ALL",
+        "name": "sim_trib_empresa",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "simulacao_tributos_detalhados",
+        "using": "empresa_acessivel(empresa_id)",
+        "with_check": "empresa_acessivel(empresa_id)"
       },
       {
         "cmd": "ALL",

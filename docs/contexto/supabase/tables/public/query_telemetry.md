@@ -62,8 +62,8 @@
 | comando | ALL |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |
-| WITH CHECK | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |
+| USING | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AND ((empresa_id IS NULL) OR empresa_acessivel(empresa_id)))` |
+| WITH CHECK | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AND ((empresa_id IS NULL) OR empresa_acessivel(empresa_id)))` |
 
 ### `Managers can view telemetry`
 
@@ -72,7 +72,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `has_role(( SELECT auth.uid() AS uid), 'manager'::app_role)` |
+| USING | `(has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) AND ((empresa_id IS NULL) OR empresa_acessivel(empresa_id)))` |
 | WITH CHECK |  |
 
 ### `System can insert telemetry`
@@ -83,7 +83,7 @@
 | tipo | PERMISSIVE |
 | roles | authenticated |
 | USING |  |
-| WITH CHECK | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'operator'::app_role))` |
+| WITH CHECK | `((has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'operator'::app_role)) AND ((empresa_id IS NULL) OR empresa_acessivel(empresa_id)))` |
 
 
 ## Triggers

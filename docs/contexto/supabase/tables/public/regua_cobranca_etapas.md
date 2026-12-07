@@ -61,7 +61,7 @@
 | comando | ALL |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |
+| USING | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AND (EXISTS ( SELECT 1    FROM regua_cobranca r   WHERE ((r.id = regua_cobranca_etapas.regua_id) AND ((r.empresa_id IS NULL) OR empresa_acessivel(r.empresa_id))))))` |
 | WITH CHECK |  |
 
 ### `regua_cobranca_etapas_empresa_select`

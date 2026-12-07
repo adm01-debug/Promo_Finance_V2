@@ -24,7 +24,7 @@ Gerado automaticamente a cada 10 min pelo workflow `contexto` (job `banco`). **N
 | views | 18 |
 | functions | 236 |
 | triggers | 203 |
-| policies (RLS) | 604 |
+| policies (RLS) | 605 |
 | índices | 768 |
 | tipos/enums | 27 |
 | extensões | 8 |

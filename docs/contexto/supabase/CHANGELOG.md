@@ -2,6 +2,12 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-07 15:19 UTC
+
+- **functions** alterado (12): `public.capture_slow_queries(threshold_ms numeric)`, `public.claim_frontend_error_alerts(p_window_minutes integer, p_threshold integer, p_cooldown_minutes integer, p_limit integer)`, `public.empresa_acessivel(_empresa_id uuid)`, `public.fe_error_signature(p_message text, p_component text)`, `public.fn_audit_tributario()`, `public.gate_25_policies_sem_tenant()`, `public.gate_29_rpc_sem_escopo_empresa()`, `public.gate_31_tenant_sem_indice()`, `public.get_isolamento_tenant_findings()`, `public.has_any_role(_user_id uuid, _roles app_role[])`, `public.has_role(_user_id uuid, _role app_role)`, `public.mascarar_chave_pix(p_chave text)`
+- **policies (RLS)** adicionado (1): `public.simulacao_tributos_detalhados.sim_trib_empresa`
+- **policies (RLS)** alterado (12): `public.alertas.Admins podem ver alertas do vigia de saude`, `public.alerts_sent.Admins can delete alerts sent`, `public.alerts_sent.Authorized roles can view alerts sent`, `public.alerts_sent.Managers can update alerts sent`, `public.alerts_sent.System can insert alerts sent`, `public.asaas_sync_queue.asaas_sync_admin_all`, `public.bling_webhook_events.bling_webhook_events_admin_select`, `public.query_telemetry.Admins can manage telemetry`, `public.query_telemetry.Managers can view telemetry`, `public.query_telemetry.System can insert telemetry`, `public.regua_cobranca_etapas.Admins can manage stages`, `public.security_alerts.security_alerts_admin_all`
+
 ## 2026-12-07 03:59 UTC
 
 - **functions** adicionado (1): `public.get_isolamento_tenant_findings()`

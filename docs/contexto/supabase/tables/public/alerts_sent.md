@@ -56,7 +56,7 @@
 | comando | DELETE |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |
+| USING | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AND (EXISTS ( SELECT 1    FROM alerts a   WHERE ((a.id = alerts_sent.alert_id) AND ((a.empresa_id IS NULL) OR empresa_acessivel(a.empresa_id))))))` |
 | WITH CHECK |  |
 
 ### `Authorized roles can view alerts sent`
@@ -66,7 +66,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'operator'::app_role))` |
+| USING | `((has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'operator'::app_role)) AND (EXISTS ( SELECT 1    FROM alerts a   WHERE ((a.id = alerts_sent.alert_id) AND ((a.empresa_id IS NULL) OR empresa_acessivel(a.empresa_id))))))` |
 | WITH CHECK |  |
 
 ### `Managers can update alerts sent`
@@ -76,7 +76,7 @@
 | comando | UPDATE |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role))` |
+| USING | `((has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role)) AND (EXISTS ( SELECT 1    FROM alerts a   WHERE ((a.id = alerts_sent.alert_id) AND ((a.empresa_id IS NULL) OR empresa_acessivel(a.empresa_id))))))` |
 | WITH CHECK |  |
 
 ### `System can insert alerts sent`
@@ -87,7 +87,7 @@
 | tipo | PERMISSIVE |
 | roles | authenticated |
 | USING |  |
-| WITH CHECK | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'operator'::app_role))` |
+| WITH CHECK | `((has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'operator'::app_role)) AND (EXISTS ( SELECT 1    FROM alerts a   WHERE ((a.id = alerts_sent.alert_id) AND ((a.empresa_id IS NULL) OR empresa_acessivel(a.empresa_id))))))` |
 
 
 ## Triggers
