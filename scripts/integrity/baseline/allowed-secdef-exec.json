@@ -19,6 +19,7 @@
         "get_frontend_error_groups",
         "get_frontend_error_occurrences",
         "get_integrity_alerts",
+        "get_isolamento_tenant_findings",
         "get_performance_alerts",
         "get_performance_alerts_weekly",
         "get_retencoes_pendentes_count",
