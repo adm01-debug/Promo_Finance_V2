@@ -36,6 +36,7 @@ const INTEGRACOES_TABS = [
   'open-finance',
   'whatsapp',
   'api-docs',
+  'bitrix',
   'credentials',
   'simulation',
   'reprocessar',
