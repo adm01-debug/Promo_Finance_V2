@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b30e09e7a3` · branch `main` · 2026-12-07 17:13 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7abb6f4fc1` · branch `main` · 2026-12-07 17:21 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1661,6 +1661,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | FieldType | text \| number \| date \| select \| boolean | `src/hooks/useCustomFields.ts` |
 | StatusEntrega | pendente \| entregue \| dispensada \| retificada | `src/hooks/useEntregasObrigacoes.ts` |
 | ESTRATEGIAS_ELISAO_KEY | 'estrategias_elisao', 'lista' | `src/hooks/useEstrategiasElisaoCatalogoAdmin.ts` |
+| SEVERIDADES_CONHECIDAS | 'info', 'warning', 'error', 'critical' | `src/hooks/useEventosSeguranca.ts` |
 | ErrorWindow | 24h \| 7d \| 30d | `src/hooks/useFrontendErrorLogs.ts` |
 | GeoBlockTipo | full \| login_only | `src/hooks/useGeoBlocks.ts` |
 | GEO_BLOCKS_KEY | 'geo-blocks' | `src/hooks/useGeoBlocks.ts` |
@@ -1851,8 +1852,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | RegimeAplicavel | simples \| presumido \| real \| todos | `supabase/functions/_shared/obrigacoes/types.ts` |
 | Periodicidade | mensal \| trimestral \| anual \| marco | `supabase/functions/_shared/obrigacoes/types.ts` |
 | Orgao | RFB \| SEFAZ \| CAIXA \| MTE | `supabase/functions/_shared/obrigacoes/types.ts` |
-| AjusteDiaNaoUtil | antecipa \| posterga | `supabase/functions/_shared/obrigacoes/types.ts` |
-| … +11 linhas — lista completa em `context.json` | | |
+| … +12 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -2982,6 +2982,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 - **convertToCSV(tipo: string, data: Record<string, unknown>)** — `src/components/relatorios/VisualizarRelatorioDialog.tsx`
   ```
   switch (tipo) { case 'fluxo_caixa': { const r = data.receitas as | { previsto: number; realizado: number; pendente: number } | undefined; const d = data.despesas as | { previsto: number; realizado: number; pendente: number } | undefined; const s = data.saldo as { previsto: number; realizado: number } | undefined; return `Categoria,Previsto,Realizado,Pendente\nReceitas,${r?.previsto || 0},${r?.realizado || 0},${r?.pendente || 0}\nDespesas,${d?.previsto || 0},${d?.realizado || 0},${d?.pendente || …
+  ```
+- **formatarValor(valor: unknown)** — `src/components/security/EventoSegurancaDetalhe.tsx`
+  ```
+  if (valor === null || valor === undefined) return '—'; if (typeof valor === 'string') return valor; return JSON.stringify(valor, null, 2);
   ```
 - **calcularSimulacaoAntecipacao(params: { taxa: number; recebiveis: RecebiveisDisponiveis[]; recebivelSelecionados: string[]; dataAntecipacao: string; })** — `src/components/simuladores/simulador-antecipacao.utils.ts`
   ```
@@ -4649,6 +4653,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `TTL_CATALOGO_MS` | `30` | `src/hooks/useCatalogoCclasstrib.ts` |
 | `MAX_AGENDAMENTO_MS` | `2` | `src/hooks/useCatalogoCclasstrib.ts` |
 | `LIMITE_LINHAS` | `600` | `src/hooks/useCronJobLogs.ts` |
+| `FILTRO_TODOS` | `'all'` | `src/hooks/useEventosSeguranca.ts` |
+| `LIMITE_TIPOS` | `1000` | `src/hooks/useEventosSeguranca.ts` |
 | `MOVIMENTACOES_PAGE_SIZE` | `1000` | `src/hooks/useFinancialOperations.ts` |
 | `MOVIMENTACOES_SAFETY_CAP` | `5000` | `src/hooks/useFinancialOperations.ts` |
 | `LIMITE_LINHAS` | `100` | `src/hooks/useGateSegurancaCi.ts` |
@@ -4890,9 +4896,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `TTL_SEGREDO_MS` | `60` | `supabase/functions/_shared/auth-guard.ts` |
 | `LIMITE_BUFFER` | `200` | `supabase/functions/_shared/console-persist.ts` |
 | `MAX_REENVIOS` | `3` | `supabase/functions/_shared/console-persist.ts` |
-| `VALIDATION_ERROR_CODE` | `'VALIDATION_ERROR'` | `supabase/functions/_shared/contract-response.ts` |
-| `ORIGEM` | `'https://app.promofinance.test'` | `supabase/functions/_shared/contract_matrix_test.ts` |
-| … +106 linhas — lista completa em `context.json` | | |
+| … +108 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5684,7 +5688,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin_global` | `supabase/migrations/20261101120500_rls_elisao_catalogo.sql` |
 | `admin` | `supabase/migrations/20261213110000_rls_admin_escopo_empresa_gate25.sql` |
 
-## K. Testes como especificação (6150 testes em 603 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6166 testes em 605 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5856,6 +5860,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `supabase/functions/consulta-tributaria/index.test.ts` | 12 | somenteDigitos normaliza NCM e CNAE formatados · vigenteEm trata vigência aberta como válida · vigentes filtra registros fora da janela · prefixosHierarquicos gera do mais específico ao mais genérico … |
 | `src/components/__tests__/GeoBlocksSection.test.tsx` | 11 | GeoBlocksSection · nomePais resolve código ISO e rejeita inválido · lista bloqueios com tipo, motivo e expiração · estado vazio … |
 | `src/components/contabilidade/elisao/__tests__/nova-simulacao-elisao.test.tsx` | 11 | NovaSimulacaoElisaoDialog · preenche faturamento e compras com os dados reais do periodo · nao conta folha nem impostos como compras (nao geram credito de CBS/IBS) · nao soma notas de compra (sem cliente) ao faturamento … |
+| `src/components/security/__tests__/EventosSegurancaTab.test.tsx` | 11 | EventosSegurancaTab · lista eventos com tipo, severidade, e-mail e IP, e consulta a tabela certa paginada · estado vazio explica que a tabela está vazia e que ninguém grava nela · mostra o erro da consulta e permite tentar de novo … |
 | `src/components/tributario/beneficios/__tests__/BeneficiosFiscaisTab.test.tsx` | 11 | BeneficiosFiscaisTab · lista UF, nome/código, tipo, percentual, base legal, vigência e situação · marca como inativo o benefício encerrado e não oferece encerrar de novo · mostra carregando, erro e vazio … |
 | `src/hooks/__tests__/useImportacaoXMLNFe.ibscbs.test.tsx` | 11 | useImportacaoXMLNFe — grupo IBS/CBS/IS (etapa 41) · lê o grupo IBSCBS e IS destacado no item da nota 2026 · lê os totais IBSCBSTot e ISTot da nota 2026 · não quebra nota antiga sem grupo IBSCBS/IS … |
 | `src/hooks/__tests__/useImportacaoXMLNFe.validacao.test.tsx` | 11 | importarNFes ? valida??o contra cat?logo (etapa 46) · consulta cclasstrib e catalogo_ncm uma vez por lote · anexa REG-011 ? nota e ainda assim a importa · catálogo vazio não gera alerta (carga da RFB ainda não rodou) … |
@@ -5987,8 +5992,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/__tests__/adaptive-chunk.test.ts` | 7 | adaptive-chunk (AIMD) · respeita clamp inicial entre min e max · cresce aditivamente quando latência ≤ alvo · reduz multiplicativamente quando latência acima da tolerância … |
 | `src/lib/__tests__/edge-functions.security.test.ts` | 7 | Edge Functions — superfície com service_role · encontra as edge functions do projeto · as funções privilegiadas auditadas provam a origem antes da ação · webhooks públicos autenticam a origem e falham fechados … |
 | `src/lib/__tests__/optimistic-lock.test.ts` | 7 | updateComLockOtimista · atualiza quando a versão vista ainda é a atual e devolve a nova versão · rejeita com ConflitoVersaoError quando a linha mudou desde a leitura · rejeita quando a linha não existe mais (erro genérico, não conflito) … |
-| `src/lib/__tests__/postgrest-filtros.test.ts` | 7 | valorPostgrest · envolve o valor em aspas duplas · escapa aspas duplas e barras invertidas · padraoIlikeContem … |
-| … +303 linhas — lista completa em `context.json` | | |
+| … +305 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6549,6 +6553,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | calculado no cliente porque o filtro é apenas de exibição — a RLS já garante | `src/hooks/useDigestEnviosLog.ts` |
 | e grava apenas a própria. O hook faz upsert por `user_id`, o que torna a | `src/hooks/useDigestPreferences.ts` |
 | Soft delete - apenas desativa | `src/hooks/useEmpresas.ts` |
+| * Trilha `public.security_audit_logs` (somente leitura). SELECT é restrito a | `src/hooks/useEventosSeguranca.ts` |
+| * yyyy-MM-dd (input type="date"); vazio = sem limite */ | `src/hooks/useEventosSeguranca.ts` |
 | ${projectId}.supabase.co/functions/v1/external-data?tabela=clientes&limit=20`; | `src/hooks/useExpertContext.ts` |
 | 'pendente' apenas. | `src/hooks/useExpertContext.ts` |
 | Real-time subscription for billing rule failures | `src/hooks/useFinancialAlerts.tsx` |
@@ -6610,6 +6616,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Não bloqueia a UX — apenas avisa | `src/hooks/useSincronizarAnomaliaBitrix.ts` |
 | * "Voltar" semântico: usa navigate(-1) apenas quando a entrada anterior | `src/hooks/useSmartBack.ts` |
 | Falhas nunca quebram o login — apenas logam warning local. | `src/hooks/useSsoOnboardingAudit.ts` |
-| * Grupos do IdP e papel concedido por usuário/provedor (somente leitura). | `src/hooks/useSsoUserGroups.ts` |
-| apenas validamos conectividade pública e marcamos os demais como ok. | `src/hooks/useStartupDiagnostic.ts` |
-| … +680 linhas — lista completa em `context.json` | |
+| … +682 linhas — lista completa em `context.json` | |

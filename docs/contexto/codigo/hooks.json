@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 318,
+ "total": 319,
  "hooks": [
   {
    "arquivo": "src/components/admin/anomalia-preferences/useSaveAnomaliaPreferences.ts",
@@ -2044,7 +2044,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 141,
+   "usado_por": 142,
    "usado_por_arquivos": [
     "src/components/admin/AnomaliaToastHistorico.tsx",
     "src/components/admin/CronJobsStatus.tsx",
@@ -3678,8 +3678,9 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_arquivos": [
+    "src/components/security/EventosSegurancaTab.tsx",
     "src/components/ui/search-input.tsx",
     "src/hooks/useOptimizedQueries.ts"
    ],
@@ -3963,6 +3964,30 @@
     "src/pages/tributario/oportunidades-elisao/catalogo/CatalogoEstrategiasTab.tsx"
    ],
    "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useEventosSeguranca.ts",
+   "hooks_exportados": [
+    "useEventosSeguranca",
+    "useTiposEventoSeguranca"
+   ],
+   "linhas": 96,
+   "dominio": "hooks",
+   "tabelas": [
+    "security_audit_logs"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/security/EventoSegurancaDetalhe.tsx",
+    "src/components/security/EventosSegurancaTab.tsx"
+   ],
+   "coberto_por_testes": 0
   },
   {
    "arquivo": "src/hooks/useEvidenciasPack.ts",
@@ -4886,12 +4911,13 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 7,
+   "usado_por": 8,
    "usado_por_arquivos": [
     "src/components/admin/IpMaskToggle.tsx",
     "src/components/audit/AuditLogTable.tsx",
     "src/components/audit/jit/SSOJitEventsTable.tsx",
     "src/components/auth/MFASettings.tsx",
+    "src/components/security/EventosSegurancaTab.tsx",
     "src/components/security/RateLimitDashboard.tsx",
     "src/components/security/rate-limit/BlockedIPsTab.tsx",
     "src/pages/AuditLogs.tsx"

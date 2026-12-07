@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b30e09e7a3` · branch `main` · 2026-12-07 17:13 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7abb6f4fc1` · branch `main` · 2026-12-07 17:21 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `sso_tipo` (enum) | oidc, saml |  | banco |
 | `subscription_frequencia` (enum) | imediata, horaria, diaria |  | banco |
 | `tipo_alerta_tributario` (enum) | vencimento_apuracao, vencimento_darf, vencimento_obrigacao, prazo_credito, limite_compensacao, pendencia_conciliacao, inconsistencia_fiscal, atualizacao_legislacao, split_payment, retencao_pendente, nfe_rejeitada, saldo_negativo |  | banco |
-| … +291 linhas — lista completa em `context.json` | | | |
+| … +292 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 

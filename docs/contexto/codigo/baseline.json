@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b30e09e7a3e4eac10f95c7e97be5afaf81480feb",
+  "commit": "7abb6f4fc1626b6250acfcbde2aff03a60e5cc39",
   "branch": "main",
-  "data_commit": "2026-12-07T17:01:01Z",
+  "data_commit": "2026-12-07T17:14:45Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "7abb6f4",
+    "data": "2026-12-07",
+    "assunto": "feat: aba \"Eventos\" na Central de Segurança lendo security_audit_logs (somente admin) (#822)"
+   },
    {
     "sha": "b30e09e",
     "data": "2026-12-07",
@@ -126,14 +131,9 @@
     "sha": "3a582f7",
     "data": "2026-12-07",
     "assunto": "fix(bling): tipa contas do painel financeiro como BlingContaFinanceira[] (#773)"
-   },
-   {
-    "sha": "c9cb2f0",
-    "data": "2026-12-07",
-    "assunto": "feat: painel de execuções dos jobs agendados na telemetria (#779)"
    }
   ],
-  "arquivos_mudados_7d": 1288,
+  "arquivos_mudados_7d": 1293,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4644,
-  "arquivos_codigo": 2996,
-  "linhas_codigo": 524065,
+  "arquivos_total": 4649,
+  "arquivos_codigo": 3001,
+  "linhas_codigo": 524846,
   "rotas": 132,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
   "modulos": 132,
-  "componentes": 1047,
-  "hooks": 318,
+  "componentes": 1049,
+  "hooks": 319,
   "edge_functions": 114,
   "tabelas": 323,
   "migrations": 1123,
   "cron_jobs": 30,
-  "testes": 792,
+  "testes": 794,
   "workflows": 20,
   "scripts": 119,
   "docs_md": 240
@@ -683,8 +683,8 @@
    "linhas": 190
   },
   "src/components": {
-   "arquivos": 1152,
-   "linhas": 189756
+   "arquivos": 1155,
+   "linhas": 190341
   },
   "src/config": {
    "arquivos": 3,
@@ -695,8 +695,8 @@
    "linhas": 712
   },
   "src/hooks": {
-   "arquivos": 425,
-   "linhas": 62059
+   "arquivos": 426,
+   "linhas": 62155
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -715,8 +715,8 @@
    "linhas": 68
   },
   "src/pages": {
-   "arquivos": 300,
-   "linhas": 50814
+   "arquivos": 301,
+   "linhas": 50914
   },
   "src/routes": {
    "arquivos": 19,

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b30e09e7a3e4eac10f95c7e97be5afaf81480feb",
+  "sha": "7abb6f4fc1626b6250acfcbde2aff03a60e5cc39",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-07 17:13 UTC",
-  "files_total": 4680,
-  "code_files": 4196,
-  "code_lines": 601841
+  "generated_at": "2026-12-07 17:21 UTC",
+  "files_total": 4685,
+  "code_files": 4201,
+  "code_lines": 602627
  },
  "version": "1.3.2",
- "facts_hash": "8ec4194c9663d0d3",
+ "facts_hash": "cd448d881f4bc70f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -340,8 +340,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1536,
-   ".tsx": 1330,
+   ".ts": 1537,
+   ".tsx": 1334,
    ".sql": 1199,
    ".mjs": 69,
    ".py": 46,
@@ -64402,6 +64402,7 @@
      "rate_limit_logs",
      "role_permissions",
      "security_alerts",
+     "security_audit_logs",
      "security_settings",
      "user_sessions"
     ],
@@ -64411,7 +64412,7 @@
      "validate-ip-geo"
     ],
     "rpc_transitive": [],
-    "deps_count": 61
+    "deps_count": 66
    },
    {
     "path": "/status",
@@ -69566,7 +69567,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1155,
+  "components_count": 1158,
   "hooks": [
    {
     "name": "useContacts",
@@ -70667,6 +70668,14 @@
    {
     "name": "useEstrategiasElisaoCatalogoAdmin",
     "file": "src/hooks/useEstrategiasElisaoCatalogoAdmin.ts"
+   },
+   {
+    "name": "useEventosSeguranca",
+    "file": "src/hooks/useEventosSeguranca.ts"
+   },
+   {
+    "name": "useTiposEventoSeguranca",
+    "file": "src/hooks/useEventosSeguranca.ts"
    },
    {
     "name": "useEvidenciasPacotes",
@@ -72963,8 +72972,8 @@
   },
   {
    "module": "src/components",
-   "files": 1152,
-   "lines": 190908,
+   "files": 1155,
+   "lines": 191496,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -73256,8 +73265,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 425,
-   "lines": 62484,
+   "files": 426,
+   "lines": 62581,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -73405,6 +73414,7 @@
     "scim_setup_checklist",
     "scim_tokens",
     "security_alerts",
+    "security_audit_logs",
     "simulacao_tributos_detalhados",
     "slow_query_alerts",
     "solicitacoes_aprovacao",
@@ -73837,8 +73847,8 @@
   },
   {
    "module": "src/pages",
-   "files": 300,
-   "lines": 51114,
+   "files": 301,
+   "lines": 51215,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -76867,6 +76877,11 @@
      "src/hooks/useSecurityAlerts.ts"
     ]
    },
+   "security_audit_logs": {
+    "select": [
+     "src/hooks/useEventosSeguranca.ts"
+    ]
+   },
    "security_settings": {
     "select": [
      "src/components/configuracoes/SecuritySettings.tsx",
@@ -78660,6 +78675,9 @@
    "security_alerts": [
     "id"
    ],
+   "security_audit_logs": [
+    "event_type"
+   ],
    "security_settings": [
     "id"
    ],
@@ -80277,7 +80295,6 @@
    "regua_cobranca_etapas",
    "retencao_politicas",
    "rpc_observability_metrics",
-   "security_audit_logs",
    "sessoes_conciliacao",
    "simulacoes",
    "slo_metrics_diarias",
@@ -82665,6 +82682,11 @@
     "file": "src/hooks/useEstrategiasElisaoCatalogoAdmin.ts",
     "name": "ESTRATEGIAS_ELISAO_KEY",
     "values": "'estrategias_elisao', 'lista'"
+   },
+   {
+    "file": "src/hooks/useEventosSeguranca.ts",
+    "name": "SEVERIDADES_CONHECIDAS",
+    "values": "'info', 'warning', 'error', 'critical'"
    },
    {
     "file": "src/hooks/useFrontendErrorLogs.ts",
@@ -89689,6 +89711,14 @@
    {
     "file": "src/hooks/useEmpresas.ts",
     "text": "Soft delete - apenas desativa"
+   },
+   {
+    "file": "src/hooks/useEventosSeguranca.ts",
+    "text": "* Trilha `public.security_audit_logs` (somente leitura). SELECT é restrito a"
+   },
+   {
+    "file": "src/hooks/useEventosSeguranca.ts",
+    "text": "* yyyy-MM-dd (input type=\"date\"); vazio = sem limite */"
    },
    {
     "file": "src/hooks/useExpertContext.ts",
@@ -106315,6 +106345,16 @@
     "file": "src/hooks/useCronJobLogs.ts",
     "name": "LIMITE_LINHAS",
     "value": "600"
+   },
+   {
+    "file": "src/hooks/useEventosSeguranca.ts",
+    "name": "FILTRO_TODOS",
+    "value": "'all'"
+   },
+   {
+    "file": "src/hooks/useEventosSeguranca.ts",
+    "name": "LIMITE_TIPOS",
+    "value": "1000"
    },
    {
     "file": "src/hooks/useFinancialOperations.ts",
@@ -124759,6 +124799,12 @@
     "body": "switch (tipo) { case 'fluxo_caixa': { const r = data.receitas as | { previsto: number; realizado: number; pendente: number } | undefined; const d = data.despesas as | { previsto: number; realizado: number; pendente: number } | undefined; const s = data.saldo as { previsto: number; realizado: number } | undefined; return `Categoria,Previsto,Realizado,Pendente\\nReceitas,${r?.previsto || 0},${r?.realizado || 0},${r?.pendente || 0}\\nDespesas,${d?.previsto || 0},${d?.realizado || 0},${d?.pendente || …"
    },
    {
+    "file": "src/components/security/EventoSegurancaDetalhe.tsx",
+    "name": "formatarValor",
+    "params": "valor: unknown",
+    "body": "if (valor === null || valor === undefined) return '—'; if (typeof valor === 'string') return valor; return JSON.stringify(valor, null, 2);"
+   },
+   {
     "file": "src/components/simuladores/simulador-antecipacao.utils.ts",
     "name": "calcularSimulacaoAntecipacao",
     "params": "params: { taxa: number; recebiveis: RecebiveisDisponiveis[]; recebivelSelecionados: string[]; dataAntecipacao: string; }",
@@ -133983,6 +134029,50 @@
    {
     "file": "src/components/reforma-tributaria/__tests__/formCalculoIRPJCSLL.test.ts",
     "name": "descarta a apuracao enquanto a lista do periodo ainda nao carregou"
+   },
+   {
+    "file": "src/components/security/__tests__/EventosSegurancaTab.test.tsx",
+    "name": "EventosSegurancaTab"
+   },
+   {
+    "file": "src/components/security/__tests__/EventosSegurancaTab.test.tsx",
+    "name": "lista eventos com tipo, severidade, e-mail e IP, e consulta a tabela certa paginada"
+   },
+   {
+    "file": "src/components/security/__tests__/EventosSegurancaTab.test.tsx",
+    "name": "estado vazio explica que a tabela está vazia e que ninguém grava nela"
+   },
+   {
+    "file": "src/components/security/__tests__/EventosSegurancaTab.test.tsx",
+    "name": "mostra o erro da consulta e permite tentar de novo"
+   },
+   {
+    "file": "src/components/security/__tests__/EventosSegurancaTab.test.tsx",
+    "name": "envia e-mail (com curingas escapados), severidade e período como filtros"
+   },
+   {
+    "file": "src/components/security/__tests__/EventosSegurancaTab.test.tsx",
+    "name": "filtro sem resultado mostra mensagem própria e "
+   },
+   {
+    "file": "src/components/security/__tests__/EventosSegurancaTab.test.tsx",
+    "name": "pagina no servidor usando o total retornado"
+   },
+   {
+    "file": "src/components/security/__tests__/EventosSegurancaTab.test.tsx",
+    "name": "abre o detalhe com metadata legível e fecha"
+   },
+   {
+    "file": "src/components/security/__tests__/EventosSegurancaTab.test.tsx",
+    "name": "metadata vazio informa que não há metadata"
+   },
+   {
+    "file": "src/components/security/__tests__/EventosSegurancaTab.test.tsx",
+    "name": "mascara o IP quando a preferência está ativa"
+   },
+   {
+    "file": "src/components/security/__tests__/EventosSegurancaTab.test.tsx",
+    "name": "não admin global: não renderiza nada e não consulta a tabela"
    },
    {
     "file": "src/components/security/__tests__/IpWhitelistPanel.test.tsx",
@@ -151963,6 +152053,26 @@
    {
     "file": "src/pages/__tests__/ResetPassword.test.tsx",
     "name": "desmontar antes dos 3 s cancela o signOut agendado"
+   },
+   {
+    "file": "src/pages/__tests__/Seguranca.eventos.test.tsx",
+    "name": "Seguranca: aba Eventos"
+   },
+   {
+    "file": "src/pages/__tests__/Seguranca.eventos.test.tsx",
+    "name": "admin global vê a aba e abre o painel ao clicar"
+   },
+   {
+    "file": "src/pages/__tests__/Seguranca.eventos.test.tsx",
+    "name": "deep-link ?tab=eventos abre o painel para admin global"
+   },
+   {
+    "file": "src/pages/__tests__/Seguranca.eventos.test.tsx",
+    "name": "admin só de empresa (não global) não vê a aba nem o painel, mesmo por deep-link"
+   },
+   {
+    "file": "src/pages/__tests__/Seguranca.eventos.test.tsx",
+    "name": "usuário comum não vê a aba"
    },
    {
     "file": "src/pages/__tests__/aba-demonstrativos-url.test.ts",
@@ -219016,6 +219126,27 @@
     "function FluxoCaixaView"
    ]
   },
+  "src/components/security/EventoSegurancaDetalhe.tsx": {
+   "path": "src/components/security/EventoSegurancaDetalhe.tsx",
+   "lines": 102,
+   "exports": [
+    "function EventoSegurancaDetalhe"
+   ],
+   "calc_fns": [
+    {
+     "name": "formatarValor",
+     "params": "valor: unknown",
+     "body": "if (valor === null || valor === undefined) return '—'; if (typeof valor === 'string') return valor; return JSON.stringify(valor, null, 2);"
+    }
+   ]
+  },
+  "src/components/security/EventosSegurancaTab.tsx": {
+   "path": "src/components/security/EventosSegurancaTab.tsx",
+   "lines": 272,
+   "exports": [
+    "function EventosSegurancaTab"
+   ]
+  },
   "src/components/security/GeoBlocksSection.tsx": {
    "path": "src/components/security/GeoBlocksSection.tsx",
    "lines": 361,
@@ -219132,6 +219263,25 @@
     "Erro ao desbloquear IP",
     "Erro ao limpar logs",
     "Informe o endereço IP"
+   ]
+  },
+  "src/components/security/__tests__/EventosSegurancaTab.test.tsx": {
+   "path": "src/components/security/__tests__/EventosSegurancaTab.test.tsx",
+   "lines": 214,
+   "is_test": true,
+   "doc": "Aba \"Eventos de segurança\" (security_audit_logs, SELECT só admin global): lista, vazio explicativo, erro, filtros enviados à query, paginação, detalhe do metadata e gate de papel.",
+   "tests": [
+    "EventosSegurancaTab",
+    "lista eventos com tipo, severidade, e-mail e IP, e consulta a tabela certa paginada",
+    "estado vazio explica que a tabela está vazia e que ninguém grava nela",
+    "mostra o erro da consulta e permite tentar de novo",
+    "envia e-mail (com curingas escapados), severidade e período como filtros",
+    "filtro sem resultado mostra mensagem própria e ",
+    "pagina no servidor usando o total retornado",
+    "abre o detalhe com metadata legível e fecha",
+    "metadata vazio informa que não há metadata",
+    "mascara o IP quando a preferência está ativa",
+    "não admin global: não renderiza nada e não consulta a tabela"
    ]
   },
   "src/components/security/__tests__/IpWhitelistPanel.test.tsx": {
@@ -228424,6 +228574,58 @@
    ],
    "hooks": [
     "useEstrategiasElisaoCatalogoAdmin"
+   ]
+  },
+  "src/hooks/useEventosSeguranca.ts": {
+   "path": "src/hooks/useEventosSeguranca.ts",
+   "lines": 97,
+   "exports": [
+    "interface EventoSeguranca",
+    "interface FiltrosEventosSeguranca",
+    "const FILTRO_TODOS",
+    "const SEVERIDADES_CONHECIDAS",
+    "function escaparLike",
+    "function useEventosSeguranca",
+    "function useTiposEventoSeguranca"
+   ],
+   "tables": [
+    {
+     "table": "security_audit_logs",
+     "op": "select"
+    },
+    {
+     "table": "security_audit_logs",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "security_audit_logs": [
+     "event_type"
+    ]
+   },
+   "enums": [
+    {
+     "name": "SEVERIDADES_CONHECIDAS",
+     "values": "'info', 'warning', 'error', 'critical'"
+    }
+   ],
+   "params": [
+    {
+     "name": "FILTRO_TODOS",
+     "value": "'all'"
+    },
+    {
+     "name": "LIMITE_TIPOS",
+     "value": "1000"
+    }
+   ],
+   "rule_comments": [
+    "* Trilha `public.security_audit_logs` (somente leitura). SELECT é restrito a",
+    "* yyyy-MM-dd (input type=\"date\"); vazio = sem limite */"
+   ],
+   "hooks": [
+    "useEventosSeguranca",
+    "useTiposEventoSeguranca"
    ]
   },
   "src/hooks/useEvidenciasPack.ts": {
@@ -255804,7 +256006,7 @@
   },
   "src/pages/Seguranca.tsx": {
    "path": "src/pages/Seguranca.tsx",
-   "lines": 128,
+   "lines": 160,
    "exports": [
     "function Seguranca"
    ]
@@ -256241,6 +256443,19 @@
     "same_password é detectado por error.code",
     "aceita _ - + como caractere especial (mesma regra do indicador)",
     "desmontar antes dos 3 s cancela o signOut agendado"
+   ]
+  },
+  "src/pages/__tests__/Seguranca.eventos.test.tsx": {
+   "path": "src/pages/__tests__/Seguranca.eventos.test.tsx",
+   "lines": 69,
+   "is_test": true,
+   "doc": "A aba \"Eventos\" da Central de Segurança só existe para admin global (mesmo critério da policy de SELECT de security_audit_logs) e é alcançável por ?tab=eventos.",
+   "tests": [
+    "Seguranca: aba Eventos",
+    "admin global vê a aba e abre o painel ao clicar",
+    "deep-link ?tab=eventos abre o painel para admin global",
+    "admin só de empresa (não global) não vê a aba nem o painel, mesmo por deep-link",
+    "usuário comum não vê a aba"
    ]
   },
   "src/pages/__tests__/aba-demonstrativos-url.test.ts": {
@@ -281006,10 +281221,24 @@
   }
  },
  "git": {
-  "sha": "b30e09e7a3e4eac10f95c7e97be5afaf81480feb",
+  "sha": "7abb6f4fc1626b6250acfcbde2aff03a60e5cc39",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "7abb6f4",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat: aba \"Eventos\" na Central de Segurança lendo security_audit_logs (somente admin) (#822)",
+    "files": [
+     "src/components/security/EventoSegurancaDetalhe.tsx",
+     "src/components/security/EventosSegurancaTab.tsx",
+     "src/components/security/__tests__/EventosSegurancaTab.test.tsx",
+     "src/hooks/useEventosSeguranca.ts",
+     "src/pages/Seguranca.tsx",
+     "src/pages/__tests__/Seguranca.eventos.test.tsx"
+    ]
+   },
    {
     "sha": "b30e09e",
     "date": "2026-12-07",
@@ -281469,18 +281698,6 @@
      "src/hooks/useGateSegurancaCi.ts",
      "src/pages/AdminSystemHealth.tsx"
     ]
-   },
-   {
-    "sha": "395c91a",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat(admin): painel de uso dos índices no monitor de banco (#782)",
-    "files": [
-     "src/components/admin/IndexUsagePanel.tsx",
-     "src/components/admin/__tests__/IndexUsagePanel.test.tsx",
-     "src/hooks/useIndexUsage.ts",
-     "src/pages/admin/AdminBloatMonitor.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -281491,6 +281708,10 @@
    [
     "src/lib/query-keys.ts",
     3
+   ],
+   [
+    "src/pages/Seguranca.tsx",
+    2
    ],
    [
     "src/components/tributario/benchmarks/AbasCatalogosFiscais.tsx",
@@ -281505,8 +281726,24 @@
     2
    ],
    [
-    "src/pages/admin/AdminBloatMonitor.tsx",
-    2
+    "src/components/security/EventoSegurancaDetalhe.tsx",
+    1
+   ],
+   [
+    "src/components/security/EventosSegurancaTab.tsx",
+    1
+   ],
+   [
+    "src/components/security/__tests__/EventosSegurancaTab.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/useEventosSeguranca.ts",
+    1
+   ],
+   [
+    "src/pages/__tests__/Seguranca.eventos.test.tsx",
+    1
    ],
    [
     "src/components/tributario/regime-tributario/RegimeTributarioFormDialog.tsx",
@@ -281542,26 +281779,6 @@
    ],
    [
     "src/components/admin/sso/__tests__/SSOUserGroupsTab.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useSsoUserGroups.ts",
-    1
-   ],
-   [
-    "src/pages/admin/SSOAdmin.tsx",
-    1
-   ],
-   [
-    "src/pages/admin/__tests__/SSOAdmin.escopo.test.tsx",
-    1
-   ],
-   [
-    "src/components/clientes/ClienteForm.tsx",
-    1
-   ],
-   [
-    "src/components/contas-pagar/ContaPagarFormFormulario.tsx",
     1
    ]
   ]

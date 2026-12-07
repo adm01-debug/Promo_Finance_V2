@@ -6021,6 +6021,29 @@
    "src/components/ui/card.tsx",
    "src/lib/formatters.ts"
   ],
+  "src/components/security/EventoSegurancaDetalhe.tsx": [
+   "src/components/ui/dialog.tsx",
+   "src/hooks/useEventosSeguranca.ts",
+   "src/lib/formatters.ts",
+   "src/lib/ip-mask.ts"
+  ],
+  "src/components/security/EventosSegurancaTab.tsx": [
+   "src/components/security/EventoSegurancaDetalhe.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/select.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/components/ui/table-pagination.tsx",
+   "src/components/ui/table.tsx",
+   "src/hooks/useAuth.tsx",
+   "src/hooks/useDebounce.ts",
+   "src/hooks/useEventosSeguranca.ts",
+   "src/hooks/useIpMaskPreference.ts",
+   "src/lib/formatters.ts",
+   "src/lib/ip-mask.ts"
+  ],
   "src/components/security/GeoBlocksSection.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -7857,6 +7880,9 @@
   "src/hooks/useEstrategiasElisaoCatalogoAdmin.ts": [
    "src/integrations/supabase/client.ts",
    "src/pages/tributario/oportunidades-elisao/catalogo/catalogo-schema.ts"
+  ],
+  "src/hooks/useEventosSeguranca.ts": [
+   "src/integrations/supabase/client.ts"
   ],
   "src/hooks/useEvidenciasPack.ts": [
    "src/integrations/supabase/client.ts",
@@ -10507,6 +10533,7 @@
    "src/components/auth/MFASettings.tsx",
    "src/components/auth/PermissionGate.tsx",
    "src/components/configuracoes/SecuritySettings.tsx",
+   "src/components/security/EventosSegurancaTab.tsx",
    "src/components/security/GeoRestrictionPanel.tsx",
    "src/components/security/IpWhitelistPanel.tsx",
    "src/components/security/KnownDevicesPanel.tsx",

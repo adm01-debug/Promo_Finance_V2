@@ -6,12 +6,12 @@
    "src/pages (129)"
   ],
   "componentes": [
-   "src/components (825)",
+   "src/components (827)",
    "src/pages (215)",
    "src/hooks (3)"
   ],
   "hooks": [
-   "src/hooks (281)",
+   "src/hooks (282)",
    "src/components (28)",
    "src/pages (5)"
   ],
@@ -21,7 +21,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (531)",
+   "co-localizado (__tests__) (533)",
    "outro (133)",
    "co-localizado (*.test) (83)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 40,
  "extensao_componentes": [
-  ".tsx (1047)"
+  ".tsx (1049)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: aba \"Eventos\" na Central de Segurança lendo security_audit_logs (somente admin) (#822)",
    "feat: regime tributário e reduções CBS/IBS por empresa em Incentivos Fiscais (#821)",
    "feat: aba Grupos SSO dos usuários (leitura) em Admin SSO (#823)",
    "feat: campos personalizados (valores) nos formulários de edição de clientes, fornecedores, contas a pagar/receber e empresas (#825)",
-   "feat: salvar, listar, abrir, excluir e comparar projeções da Reforma Tributária (#820)",
-   "feat: painel IPs permitidos na Central de Segurança (ip_whitelist) (#819)"
+   "feat: salvar, listar, abrir, excluir e comparar projeções da Reforma Tributária (#820)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

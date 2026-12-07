@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1047,
+ "total": 1049,
  "orfaos": 29,
  "nomes_duplicados": {
   "Accordion": [
@@ -10339,6 +10339,40 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/security/EventoSegurancaDetalhe.tsx",
+   "exports": [
+    "EventoSegurancaDetalhe"
+   ],
+   "export_default": null,
+   "linhas": 101,
+   "dominio": "components/security",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/security/EventosSegurancaTab.tsx",
+   "exports": [
+    "EventosSegurancaTab"
+   ],
+   "export_default": null,
+   "linhas": 271,
+   "dominio": "components/security",
+   "hooks_locais": [
+    "useAuth",
+    "useDebounce",
+    "useEventosSeguranca",
+    "useIpMaskPreference",
+    "useTiposEventoSeguranca"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/security/GeoBlocksSection.tsx",
    "exports": [
     "GeoBlocksSection"
@@ -11957,7 +11991,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 482,
+   "usado_por": 483,
    "orfao": false
   },
   {
@@ -12006,7 +12040,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 569,
+   "usado_por": 570,
    "orfao": false
   },
   {
@@ -12047,7 +12081,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 508,
+   "usado_por": 509,
    "orfao": false
   },
   {
@@ -12243,7 +12277,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 155,
+   "usado_por": 156,
    "orfao": false
   },
   {
@@ -12440,7 +12474,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 239,
+   "usado_por": 240,
    "orfao": false
   },
   {
@@ -12786,7 +12820,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 191,
+   "usado_por": 192,
    "orfao": false
   },
   {
@@ -12885,7 +12919,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 149,
+   "usado_por": 150,
    "orfao": false
   },
   {
@@ -12957,7 +12991,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "orfao": false
   },
   {
@@ -12978,7 +13012,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 144,
+   "usado_por": 145,
    "orfao": false
   },
   {
@@ -15470,7 +15504,7 @@
     "Seguranca"
    ],
    "export_default": "Seguranca",
-   "linhas": 127,
+   "linhas": 159,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
