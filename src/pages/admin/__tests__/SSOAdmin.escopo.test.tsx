@@ -61,6 +61,7 @@ vi.mock('@/components/admin/sso/SSOMetricsPanel', () => ({ SSOMetricsPanel: () =
 vi.mock('@/components/admin/sso/SSODocumentacao', () => ({ SSODocumentacao: () => null }));
 vi.mock('@/components/admin/sso/ScimTokensTab', () => ({ ScimTokensTab: () => null }));
 vi.mock('@/components/admin/sso/SSOSandboxPanel', () => ({ SSOSandboxPanel: () => null }));
+vi.mock('@/components/admin/sso/SSOUserGroupsTab', () => ({ SSOUserGroupsTab: () => null }));
 
 import { AuthProvider } from '@/hooks/AuthProvider';
 import { useAuth } from '@/hooks/useAuth';
