@@ -5,12 +5,23 @@ import { MFASettings } from '@/components/auth/MFASettings';
 import { RateLimitDashboard } from '@/components/security/RateLimitDashboard';
 import { SecuritySettings } from '@/components/configuracoes/SecuritySettings';
 import { KnownDevicesPanel } from '@/components/security/KnownDevicesPanel';
+import { EventosSegurancaTab } from '@/components/security/EventosSegurancaTab';
 import { GeoRestrictionPanel } from '@/components/security/GeoRestrictionPanel';
 import { IpWhitelistPanel } from '@/components/security/IpWhitelistPanel';
 import { PermissionGate } from '@/components/auth/PermissionGate';
 import { useAuth } from '@/hooks/useAuth';
 import { useUrlTab } from '@/hooks/useUrlTab';
-import { Shield, Key, Activity, Settings, UserCog, Monitor, Globe, Network } from 'lucide-react';
+import {
+  Shield,
+  Key,
+  Activity,
+  Settings,
+  UserCog,
+  Monitor,
+  Globe,
+  Network,
+  ShieldAlert,
+} from 'lucide-react';
 
 const SEGURANCA_TABS = ['mfa', 'devices'] as const;
 const SEGURANCA_TABS_ADMIN = [
@@ -22,9 +33,16 @@ const SEGURANCA_TABS_ADMIN = [
   'audit',
 ] as const;
 
+const SEGURANCA_TABS_ADMIN_GLOBAL = [...SEGURANCA_TABS_ADMIN, 'eventos'] as const;
+
 export default function Seguranca() {
-  const { isAdmin } = useAuth();
-  const [tab, setTab] = useUrlTab('mfa', isAdmin ? SEGURANCA_TABS_ADMIN : SEGURANCA_TABS);
+  const { isAdmin, isAdminGlobal } = useAuth();
+  const abasValidas = isAdminGlobal
+    ? SEGURANCA_TABS_ADMIN_GLOBAL
+    : isAdmin
+      ? SEGURANCA_TABS_ADMIN
+      : SEGURANCA_TABS;
+  const [tab, setTab] = useUrlTab('mfa', abasValidas);
 
   return (
     <motion.div
@@ -45,7 +63,9 @@ export default function Seguranca() {
       </div>
 
       <Tabs value={tab} onValueChange={setTab} className="w-full">
-        <TabsList className="grid w-full grid-cols-3 lg:grid-cols-7">
+        <TabsList
+          className={`grid w-full grid-cols-3 ${isAdminGlobal ? 'lg:grid-cols-8' : 'lg:grid-cols-7'}`}
+        >
           <TabsTrigger value="mfa" className="gap-2">
             <Key className="h-4 w-4" />
             <span className="hidden sm:inline">Minha Conta</span>
@@ -77,6 +97,12 @@ export default function Seguranca() {
                 <span className="hidden sm:inline">Auditoria</span>
               </TabsTrigger>
             </>
+          )}
+          {isAdminGlobal && (
+            <TabsTrigger value="eventos" className="gap-2" title="Eventos de segurança">
+              <ShieldAlert className="h-4 w-4" />
+              <span className="hidden sm:inline">Eventos</span>
+            </TabsTrigger>
           )}
         </TabsList>
 
@@ -121,6 +147,12 @@ export default function Seguranca() {
             </Card>
           </TabsContent>
         </PermissionGate>
+
+        {isAdminGlobal && (
+          <TabsContent value="eventos" className="mt-6">
+            <EventosSegurancaTab />
+          </TabsContent>
+        )}
       </Tabs>
     </motion.div>
   );
