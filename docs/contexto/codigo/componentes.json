@@ -5686,7 +5686,7 @@
     "ContaPagarForm"
    ],
    "export_default": null,
-   "linhas": 390,
+   "linhas": 401,
    "dominio": "components/contas-pagar",
    "hooks_locais": [
     "useCategorias",

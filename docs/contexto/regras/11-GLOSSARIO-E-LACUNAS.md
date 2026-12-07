@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a713bf3773` · branch `main` · 2026-12-07 14:36 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `051414ac6b` · branch `main` · 2026-12-07 16:34 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -82,8 +82,8 @@
 | `configuracoes_duplicidade` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `conformidade_snapshots` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `contas_bancarias` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | migration |
-| `contas_pagar` | _(sem COMMENT ON TABLE — significado não documentado)_ | 36 colunas | migration |
-| `contas_receber` | _(sem COMMENT ON TABLE — significado não documentado)_ | 43 colunas | migration |
+| `contas_pagar` | _(sem COMMENT ON TABLE — significado não documentado)_ | 37 colunas | migration |
+| `contas_receber` | _(sem COMMENT ON TABLE — significado não documentado)_ | 44 colunas | migration |
 | `contratos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | migration |
 | `convites` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `convites_contador` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |

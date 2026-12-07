@@ -21,7 +21,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (515)",
+   "co-localizado (__tests__) (516)",
    "outro (133)",
    "co-localizado (*.test) (83)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: processar-nf-ocr grava só colunas reais e envia empresa_id do Contas a Pagar (#816)",
+   "fix(conciliacao): lanca a movimentacao do dinheiro conciliado e corrige 5 bugs do valor pago (#784)",
    "feat: lista e revogação de convites de contador no onboarding tributário (#813)",
    "feat: aba \"Benchmarks setoriais\" em Catálogos Fiscais com CRUD para admin (#814)",
-   "feat: aba \"Catálogo de estratégias\" em Oportunidades de Elisão (estrategias_elisao) (#811)",
-   "feat: listagem e gestão das notas fiscais OCR no dashboard tributário (#812)",
-   "feat: detalhe por tributo na simulação de elisão fiscal (#809)"
+   "feat: aba \"Catálogo de estratégias\" em Oportunidades de Elisão (estrategias_elisao) (#811)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

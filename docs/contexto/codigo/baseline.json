@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a713bf37730af12b6c76cca185451467b9e20e9c",
+  "commit": "051414ac6b74682f2bed8c40a2f1e31122ea3de3",
   "branch": "main",
-  "data_commit": "2026-12-07T14:26:52Z",
+  "data_commit": "2026-12-07T15:46:35Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "051414a",
+    "data": "2026-12-07",
+    "assunto": "fix: processar-nf-ocr grava só colunas reais e envia empresa_id do Contas a Pagar (#816)"
+   },
+   {
+    "sha": "bace51d",
+    "data": "2026-12-07",
+    "assunto": "fix(conciliacao): lanca a movimentacao do dinheiro conciliado e corrige 5 bugs do valor pago (#784)"
+   },
    {
     "sha": "a713bf3",
     "data": "2026-12-07",
@@ -121,19 +131,9 @@
     "sha": "710dd84",
     "data": "2026-12-07",
     "assunto": "fix(ci): check obrigatorio nao pode ter filtro de paths (#793)"
-   },
-   {
-    "sha": "321d501",
-    "data": "2026-12-06",
-    "assunto": "fix(ci): destrava o merge das PRs (CodeQL em mudança de workflow + 2 advisories do bun audit) (#778)"
-   },
-   {
-    "sha": "7c57321",
-    "data": "2026-12-06",
-    "assunto": "chore(docs): incorpora o estado real do CI que ficou órfão na branch automation/estado-real (#771)"
    }
   ],
-  "arquivos_mudados_7d": 1235,
+  "arquivos_mudados_7d": 1238,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 116
+    "mudancas": 117
    },
    {
     "pasta": "src/components/tributario",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4598,
-  "arquivos_codigo": 2951,
-  "linhas_codigo": 516861,
+  "arquivos_total": 4601,
+  "arquivos_codigo": 2953,
+  "linhas_codigo": 516948,
   "rotas": 132,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -326,9 +326,9 @@
   "hooks": 312,
   "edge_functions": 114,
   "tabelas": 323,
-  "migrations": 1122,
+  "migrations": 1123,
   "cron_jobs": 30,
-  "testes": 776,
+  "testes": 777,
   "workflows": 20,
   "scripts": 119,
   "docs_md": 240
@@ -684,7 +684,7 @@
   },
   "src/components": {
    "arquivos": 1125,
-   "linhas": 184809
+   "linhas": 184820
   },
   "src/config": {
    "arquivos": 3,
@@ -707,8 +707,8 @@
    "linhas": 20447
   },
   "src/lib": {
-   "arquivos": 519,
-   "linhas": 72517
+   "arquivos": 520,
+   "linhas": 72569
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -731,8 +731,8 @@
    "linhas": 1096
   },
   "supabase/functions": {
-   "arquivos": 321,
-   "linhas": 65743
+   "arquivos": 322,
+   "linhas": 65767
   },
   "supabase/tests": {
    "arquivos": 2,

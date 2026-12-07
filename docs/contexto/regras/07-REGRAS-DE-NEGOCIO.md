@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a713bf3773` · branch `main` · 2026-12-07 14:36 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `051414ac6b` · branch `main` · 2026-12-07 16:34 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -903,7 +903,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_anexos_atribui_empresa | BEFORE INSERT OR UPDATE OF ENTIDADE_TIPO, ENTIDADE_ID | `anexos_financeiros` | `atribui_empresa_do_anexo` |  |
 | trg_saldo_movimentacao | AFTER INSERT OR UPDATE OR DELETE | `movimentacoes` | `fn_saldo_movimentacao` |  |
 | trg_transferencia_movimentacao | AFTER INSERT OR UPDATE | `transferencias` | `fn_transferencia_movimentacao` |  |
-| trg_sync_valor_pago | AFTER INSERT OR DELETE OR UPDATE OF DELETED_AT, CONTA_PAGAR_ID, CONTA_RECEBER_ID | `movimentacoes` | `fn_sync_valor_pago_movimentacao` |  |
 | trg_movimentacao_origem_guard | BEFORE INSERT OR UPDATE OF ORIGEM, TRANSFERENCIA_ID | `movimentacoes` | `fn_movimentacao_origem_guard` |  |
 | trg_lancamento_estorno_marker | BEFORE UPDATE OF STATUS | `lancamentos_contabeis` | `fn_lancamento_estorno_marker` |  |
 | trg_validar_partidas_dobradas | AFTER INSERT OR UPDATE OR DELETE | `partidas_contabeis` | `validar_partidas_dobradas` |  |
@@ -923,6 +922,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_contas_pagar_alcada_aprovacao | BEFORE UPDATE OF STATUS, VALOR_PAGO, APROVADO_POR | `contas_pagar` | `contas_pagar_alcada_aprovacao` | `OLD.status IS DISTINCT FROM NEW.status OR OLD.valor_pago IS DISTINCT FROM NEW.valor_pago OR OLD.aprovado_por IS DISTINCT FROM NEW.aprovado_por` |
 | trg_validate_user_anomalia_preferences | BEFORE INSERT OR UPDATE | `user_anomalia_preferences` | `validate_user_anomalia_preferences` |  |
 | trg_validate_saved_filter_subscription_rules | BEFORE INSERT OR UPDATE | `saved_filter_subscriptions` | `validate_saved_filter_subscription_rules` |  |
+| trg_revoke_orphan_subs_saved_filters | AFTER UPDATE OR DELETE | `saved_filters` | `fn_revoke_orphan_saved_filter_subscriptions` |  |
 | … +7 linhas — lista completa em `context.json` | | | | |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
@@ -1033,7 +1033,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `reset_failed_attempts` | permission denied: can only reset own login attempts | `supabase/migrations/20260904000500_fix_reset_failed_attempts_authcheck.sql` |
 | `segredo_cron` | Segredo interno "%" ausente ou fraco em integration_secrets | `supabase/migrations/20260913120000_corrige_credenciais_automacoes_internas.sql` |
 | `chave_anon_vault` | Secret "anon_key" ausente no Vault. Crie-o em Project Settings > Vault com a anon key de bwwbeyolnnzppeuhgkcd. | `supabase/migrations/20260913120000_corrige_credenciais_automacoes_internas.sql` |
-| `confirmar_conciliacao_manual` | transacao_nao_atualizada | `supabase/migrations/20260913140000_rpcs_atomicas_fluxos_multi_passo.sql` |
 | `gerar_darf_retencoes` | not_authenticated | `supabase/migrations/20260913140000_rpcs_atomicas_fluxos_multi_passo.sql` |
 | `gerar_darf_retencoes` | forbidden_empresa_access | `supabase/migrations/20260913140000_rpcs_atomicas_fluxos_multi_passo.sql` |
 | `gerar_darf_retencoes` | nenhuma_retencao_selecionada | `supabase/migrations/20260913140000_rpcs_atomicas_fluxos_multi_passo.sql` |
@@ -1046,8 +1045,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `fn_transferencia_movimentacao` | conta de origem deve pertencer à mesma empresa da transferência | `supabase/migrations/20261027120000_transferencias_movimentacao_bilateral.sql` |
 | `fn_transferencia_movimentacao` | conta de destino deve pertencer à mesma empresa da transferência | `supabase/migrations/20261027120000_transferencias_movimentacao_bilateral.sql` |
 | `fn_transferencia_movimentacao` | empresa_id deve pertencer a uma empresa acessível ao usuário | `supabase/migrations/20261027120000_transferencias_movimentacao_bilateral.sql` |
-| `fn_sync_valor_pago_movimentacao` | movimentacao vinculada a conta_pagar de outra empresa (%) | `supabase/migrations/20261027120000_transferencias_movimentacao_bilateral.sql` |
-| `fn_sync_valor_pago_movimentacao` | movimentacao vinculada a conta_receber de outra empresa (%) | `supabase/migrations/20261027120000_transferencias_movimentacao_bilateral.sql` |
 | `validar_partidas_dobradas` | Partidas não balanceadas no lançamento %: Débitos=% Créditos=% | `supabase/migrations/20261112003647_validar_partidas_dobradas_ativa.sql` |
 | `drop_old_partitions` | retention_months deve ser >= 1 | `supabase/migrations/20261113114643_drop_old_partitions_alinha_repo.sql` |
 | `processar_regua_cobranca` | Sem permissão para esta empresa | `supabase/migrations/20261117010000_marcar_contas_vencidas.sql` |
@@ -1095,6 +1092,13 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `validate_saved_filter_subscription_rules` | rate_limit_window_min deve estar entre 1 e 1440 (recebido: %) | `supabase/migrations/20261130041500_valida_saved_filter_subscription_rules.sql` |
 | `validate_saved_filter_subscription_rules` | severidades_criticas contém valor inválido: % | `supabase/migrations/20261130041500_valida_saved_filter_subscription_rules.sql` |
 | `fn_valida_aprovacao_pedido_compra` | Quem solicitou o pedido não pode aprovar o próprio pedido (segregação de funções). | `supabase/migrations/20261130160000_segregacao_aprovacao_pedidos_compra.sql` |
+| `confirmar_conciliacao_manual` | not_authenticated | `supabase/migrations/20261205080000_conta_manual_lanca_movimentacao.sql` |
+| `confirmar_conciliacao_manual` | transacao_not_found | `supabase/migrations/20261205080000_conta_manual_lanca_movimentacao.sql` |
+| `confirmar_conciliacao_manual` | forbidden_empresa_access | `supabase/migrations/20261205080000_conta_manual_lanca_movimentacao.sql` |
+| `confirmar_conciliacao_manual` | forbidden_conta_pagar | `supabase/migrations/20261205080000_conta_manual_lanca_movimentacao.sql` |
+| `confirmar_conciliacao_manual` | forbidden_conta_receber | `supabase/migrations/20261205080000_conta_manual_lanca_movimentacao.sql` |
+| `fn_sync_valor_pago_movimentacao` | movimentacao vinculada a conta_pagar de outra empresa (%) | `supabase/migrations/20261205080000_conta_manual_lanca_movimentacao.sql` |
+| `fn_sync_valor_pago_movimentacao` | movimentacao vinculada a conta_receber de outra empresa (%) | `supabase/migrations/20261205080000_conta_manual_lanca_movimentacao.sql` |
 | `get_isolamento_tenant_findings` | Acesso restrito a administradores | `supabase/migrations/20261208120000_rpc_admin_isolamento_tenant.sql` |
 | `cadastrar_chave_pix_fornecedor` | not_authenticated | `supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql` |
 | `cadastrar_chave_pix_fornecedor` | fornecedor_inacessivel | `supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql` |
@@ -1506,9 +1510,9 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `pendente_aprovacao` | compara, escreve | `src/components/compras/PedidoCompraDetailDialog.tsx`<br>`src/components/compras/PedidoCompraForm.tsx`<br>`src/lib/compras/pedidos.ts`<br>`src/pages/Compras.tsx` |
 | `status` | `pending` | compara, escreve | `src/components/admin/WebhookSimulator.tsx`<br>`src/components/ui/file-upload.tsx`<br>`src/components/ui/ux-validator.tsx`<br>`src/components/ui/ux-validator/ReportModal.tsx`<br>`src/components/ui/ux-validator/helpers.tsx`<br>… +2 |
 | `status` | `pior` | compara | `src/components/analytics/BenchmarkingSetorial.tsx` |
-| `status` | `processada` | compara | `src/components/tributario/dashboard/nf-ocr/nfOcr.utils.ts` |
+| `status` | `processada` | compara, escreve | `src/components/tributario/dashboard/nf-ocr/nfOcr.utils.ts`<br>`supabase/functions/processar-nf-ocr/payload.ts` |
 | `status` | `processado` | compara, escreve, filtra | `src/components/reforma-tributaria/OperacoesLista.tsx`<br>`src/hooks/useOperacoesTributaveis.ts`<br>`src/hooks/useSplitPayment.ts` |
-| `status` | `processando` | compara, escreve | `src/components/cobranca/FilaCobrancasPanel.tsx`<br>`src/components/conciliacao/ConciliacaoRetroativaPanel.tsx`<br>`src/hooks/useConciliacaoRetroativa.ts`<br>`supabase/functions/executar-regua-cobranca/index.ts`<br>`supabase/functions/processar-nf-ocr/index.ts` |
+| `status` | `processando` | compara, escreve | `src/components/cobranca/FilaCobrancasPanel.tsx`<br>`src/components/conciliacao/ConciliacaoRetroativaPanel.tsx`<br>`src/hooks/useConciliacaoRetroativa.ts`<br>`supabase/functions/executar-regua-cobranca/index.ts`<br>`supabase/functions/processar-nf-ocr/payload.ts` |
 | `status` | `processed` | escreve | `supabase/functions/credito-solicitacao/index.ts` |
 | `status` | `processing` | escreve | `supabase/functions/_shared/compat-harness.ts`<br>`supabase/functions/_shared/testing/contract-harness.ts` |
 | `status` | `protocolado` | escreve | `src/components/cobranca/NegativacoesProtestosPanel.tsx` |
@@ -2377,7 +2381,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
 - **OcrSchema** (`supabase/functions/processar-nf-ocr/index.ts`, z.object):
   ```ts
-  { arquivo_url: z.string().optional(), arquivo_base64: z.string().optional(), arquivo_tipo: z.string().optional(), arquivo_nome: z.string().optional(), empresa_id: z.string().uuid().optional(), }
+  { arquivo_url: z.string().optional(), arquivo_base64: z.string().optional(), arquivo_tipo: z.string().optional(), arquivo_nome: z.string().optional(), empresa_id: z.string().uuid(), }
   ```
 - **Schema** (`supabase/functions/projecao-reforma/index.ts`, z.object):
   ```ts
@@ -5506,7 +5510,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | ; import { cn } from  | `src/components/contabilidade/SpedEcdWizardBits.tsx` |
 | ; import { Badge } from  | `src/components/contabilidade/SpedEcdWizardStep3.tsx` |
 | Falha ao gerar ZIP: ${e instanceof Error ? e.message :  | `src/components/contabilidade/SpedEcdWizardStep3.tsx` |
-| … +879 linhas — lista completa em `context.json` | |
+| … +880 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5574,7 +5578,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin_global` | `supabase/migrations/20261101120500_rls_elisao_catalogo.sql` |
 | `admin` | `supabase/migrations/20261213110000_rls_admin_escopo_empresa_gate25.sql` |
 
-## K. Testes como especificação (6000 testes em 587 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6005 testes em 588 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5878,7 +5882,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/tributario/convites-contador.test.ts` | 7 | derivarStatusConvite · pendente: dentro da validade, sem aceite nem revogação · aceito: aceito e ainda válido · expirado: validade vencida, mesmo que tenha sido aceito … |
 | `src/lib/tributario/__tests__/coerencia-tabelas-simples.test.ts` | 7 | Coerência das tabelas do Simples Nacional · o limite do Simples é o mesmo nas duas fontes · anexo %s: motor e tabela canônica têm faixas idênticas · anexo %s: faixas são contínuas, ordenadas e sem lacunas … |
 | `src/lib/tributario/__tests__/irpfm.test.ts` | 7 | IRPFM — Lei 15.270/2025 · isenta valores até R$ 50k/mês · aplica 5% sobre excedente entre R$ 50k e R$ 100k · aplica 7,5% para excedente até R$ 200k … |
-| … +287 linhas — lista completa em `context.json` | | |
+| … +288 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1122,
+ "migrations": 1123,
  "seeds": [],
  "avisos": [
   "208 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -16474,6 +16474,13 @@
      "default": null,
      "ref": null
     },
+    "valor_ajuste_conciliacao": {
+     "tipo": "numeric",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "valor_desconto": {
      "tipo": "numeric",
      "nn": false,
@@ -16778,7 +16785,8 @@
      "asaas_status",
      "is_frete",
      "idempotency_key",
-     "custom_fields"
+     "custom_fields",
+     "valor_ajuste_conciliacao"
     ],
     "so_no_types": []
    },
@@ -17215,6 +17223,13 @@
      "default": null,
      "ref": null
     },
+    "valor_ajuste_conciliacao": {
+     "tipo": "numeric",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "valor_desconto": {
      "tipo": "numeric(15,2)",
      "nn": false,
@@ -17528,7 +17543,8 @@
      "data_credito",
      "valor_liquido",
      "taxa_gateway",
-     "custom_fields"
+     "custom_fields",
+     "valor_ajuste_conciliacao"
     ],
     "so_no_types": []
    },
@@ -29753,8 +29769,18 @@
      "unico": false
     },
     {
+     "nome": "idx_movimentacoes_conta_pagar_id",
+     "colunas": "conta_pagar_id",
+     "unico": false
+    },
+    {
      "nome": "idx_movimentacoes_conta_pagar_id_fk",
      "colunas": "conta_pagar_id",
+     "unico": false
+    },
+    {
+     "nome": "idx_movimentacoes_conta_receber_id",
+     "colunas": "conta_receber_id",
      "unico": false
     },
     {

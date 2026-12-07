@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a713bf37730af12b6c76cca185451467b9e20e9c",
+  "sha": "051414ac6b74682f2bed8c40a2f1e31122ea3de3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-07 14:36 UTC",
-  "files_total": 4634,
-  "code_files": 4150,
-  "code_lines": 594280
+  "generated_at": "2026-12-07 16:34 UTC",
+  "files_total": 4637,
+  "code_files": 4153,
+  "code_lines": 594681
  },
  "version": "1.3.2",
- "facts_hash": "06a36ea1ee28fd81",
+ "facts_hash": "6c0af49b52c23b6d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -340,9 +340,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1517,
+   ".ts": 1519,
    ".tsx": 1304,
-   ".sql": 1198,
+   ".sql": 1199,
    ".mjs": 69,
    ".py": 46,
    ".js": 16,
@@ -1011,6 +1011,13 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20261113163037_colunas_campos_formulario.sql"
+     },
+     {
+      "name": "valor_ajuste_conciliacao",
+      "type": "numeric",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261205080000_conta_manual_lanca_movimentacao.sql"
      }
     ],
     "constraints": [
@@ -1326,6 +1333,13 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20261113163037_colunas_campos_formulario.sql"
+     },
+     {
+      "name": "valor_ajuste_conciliacao",
+      "type": "numeric",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261205080000_conta_manual_lanca_movimentacao.sql"
      }
     ],
     "constraints": [
@@ -40595,15 +40609,6 @@
     "src": "supabase/migrations/20261027120000_transferencias_movimentacao_bilateral.sql"
    },
    {
-    "name": "trg_sync_valor_pago",
-    "when": "AFTER INSERT OR DELETE OR UPDATE OF DELETED_AT, CONTA_PAGAR_ID, CONTA_RECEBER_ID",
-    "table": "movimentacoes",
-    "function": "fn_sync_valor_pago_movimentacao",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20261027120000_transferencias_movimentacao_bilateral.sql"
-   },
-   {
     "name": "trg_movimentacao_origem_guard",
     "when": "BEFORE INSERT OR UPDATE OF ORIGEM, TRANSFERENCIA_ID",
     "table": "movimentacoes",
@@ -40836,6 +40841,15 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261130160000_segregacao_aprovacao_pedidos_compra.sql"
+   },
+   {
+    "name": "trg_sync_valor_pago",
+    "when": "AFTER INSERT OR DELETE OR UPDATE OF DELETED_AT, CONTA_PAGAR_ID, CONTA_RECEBER_ID, VALOR, DATA_MOVIMENTACAO, TIPO",
+    "table": "movimentacoes",
+    "function": "fn_sync_valor_pago_movimentacao",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261205080000_conta_manual_lanca_movimentacao.sql"
    }
   ],
   "functions": {
@@ -40895,10 +40909,10 @@
     "args": "",
     "returns": "TRIGGER",
     "lang": "plpgsql",
-    "src": "supabase/migrations/001_create_tables.sql",
+    "src": "supabase/migrations/20261205080000_conta_manual_lanca_movimentacao.sql",
     "security_definer": false,
-    "search_path": false,
-    "body": "BEGIN IF NEW.status = 'pendente' AND NEW.data_vencimento < CURRENT_DATE THEN NEW.status = 'atrasado'; END IF; RETURN NEW; END;",
+    "search_path": true,
+    "body": "BEGIN IF NEW.status = 'pendente' AND NEW.data_vencimento < CURRENT_DATE THEN NEW.status := 'vencido'; END IF; RETURN NEW; END;",
     "raises": [],
     "tables": []
    },
@@ -41130,9 +41144,9 @@
    },
    "fn_sync_valor_pago_movimentacao": {
     "args": "",
-    "returns": "TRIGGER",
+    "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261027120000_transferencias_movimentacao_bilateral.sql",
+    "src": "supabase/migrations/20261205080000_conta_manual_lanca_movimentacao.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_total NUMERIC; v_valor_conta NUMERIC; v_cp_pairs UUID[][]; v_cr_pairs UUID[][]; v_pair UUID[]; v_id UUID; v_emp UUID; BEGIN IF TG_OP = 'DELETE' THEN v_cp_pairs := ARRAY[[OLD.conta_pagar_id, OLD.empresa_id]]; v_cr_pairs := ARRAY[[OLD.conta_receber_id, OLD.empresa_id]]; ELSIF TG_OP = 'UPDATE' THEN v_cp_pairs := ARRAY[[OLD.conta_pagar_id, OLD.empresa_id], [NEW.conta_pagar_id, NEW.empresa_id]]; v_cr_pairs := ARRAY[[OLD.conta_receber_id, OLD.empresa_id], [NEW.conta_receber_id, NEW.empresa_id]]; ELSE v_cp_pairs := ARRAY[[NEW.conta_pagar_id, NEW.empresa_id]]; v_cr_pairs := ARRAY[[NEW.conta_receber_id, NEW.empresa_id]]; END IF; FOREACH v_pair SLICE 1 IN ARRAY v_cp_pairs LOOP v_id := v_pair …",
@@ -41865,18 +41879,29 @@
     ]
    },
    "confirmar_conciliacao_manual": {
-    "args": "p_transacao_id uuid, p_user_id uuid, p_conta_pagar_id uuid, p_conta_receber_id uuid, p_ajuste_centavos numeric, p_metadados jsonb",
+    "args": "p_transacao_id uuid, p_user_id uuid, p_conta_pagar_id uuid DEFAULT NULL::uuid, p_conta_receber_id uuid DEFAULT NULL::uuid, p_ajuste_centavos numeric DEFAULT 0",
     "returns": "void",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260913140000_rpcs_atomicas_fluxos_multi_passo.sql",
+    "src": "supabase/migrations/20261205080000_conta_manual_lanca_movimentacao.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_linhas integer; BEGIN PERFORM public.confirmar_conciliacao_manual( p_transacao_id, p_user_id, p_conta_pagar_id, p_conta_receber_id, COALESCE(p_ajuste_centavos, 0) ); IF p_metadados IS NULL OR p_metadados = '{}'::jsonb THEN RETURN; END IF; UPDATE public.transacoes_bancarias SET regra_id = COALESCE((p_metadados ->> 'regra_id')::uuid, regra_id), compensacao_valor = COALESCE( (p_metadados ->> 'compensacao_valor')::numeric, compensacao_valor ), compensacao_motivo = COALESCE( p_metadados ->> 'compensacao_motivo', compensacao_motivo ), compensacao_classificacao = COALESCE( p_metadados ->> 'compensacao_classificacao', compensacao_classificacao ), compensacao_regra = COALESCE( p_metadados - …",
+    "body": "DECLARE v_uid uuid := coalesce(p_user_id, auth.uid()); v_empresa uuid; v_conta_bancaria uuid; v_data date; v_valor_titulo numeric; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'not_authenticated' USING ERRCODE = '42501'; END IF; SELECT cb.empresa_id, tb.conta_bancaria_id, tb.data INTO v_empresa, v_conta_bancaria, v_data FROM public.transacoes_bancarias tb JOIN public.contas_bancarias cb ON cb.id = tb.conta_bancaria_id WHERE tb.id = p_transacao_id; IF v_empresa IS NULL THEN RAISE EXCEPTION 'transacao_not_found' USING ERRCODE = 'P0002'; END IF; IF NOT EXISTS ( SELECT 1 FROM public.user_empresas ue WHERE ue.user_id = v_uid AND ue.empresa_id = v_empresa AND ue.ativo IS TRUE ) THEN RAISE EXCEPTION …",
     "raises": [
-     "transacao_nao_atualizada"
+     "not_authenticated",
+     "transacao_not_found",
+     "forbidden_empresa_access",
+     "forbidden_conta_pagar",
+     "forbidden_conta_receber"
     ],
     "tables": [
-     "transacoes_bancarias"
+     "contas_bancarias",
+     "contas_pagar",
+     "contas_receber",
+     "movimentacoes",
+     "transacoes_bancarias",
+     "user_empresas",
+     "v_empresa",
+     "v_valor_titulo"
     ]
    },
    "desfazer_conciliacao_manual": {
@@ -51217,6 +51242,22 @@
     "src": "supabase/migrations/20261201131000_unique_idempotency_asaas_transfers.sql"
    },
    {
+    "name": "idx_movimentacoes_conta_pagar_id",
+    "table": "movimentacoes",
+    "columns": "conta_pagar_id",
+    "unique": false,
+    "where": "WHERE deleted_at IS NULL",
+    "src": "supabase/migrations/20261205080000_conta_manual_lanca_movimentacao.sql"
+   },
+   {
+    "name": "idx_movimentacoes_conta_receber_id",
+    "table": "movimentacoes",
+    "columns": "conta_receber_id",
+    "unique": false,
+    "where": "WHERE deleted_at IS NULL",
+    "src": "supabase/migrations/20261205080000_conta_manual_lanca_movimentacao.sql"
+   },
+   {
     "name": "fornecedor_chaves_pix_uma_ativa",
     "table": "fornecedor_chaves_pix",
     "columns": "fornecedor_id",
@@ -52643,6 +52684,7 @@
    "supabase/migrations/20261201153000_fechar_insert_audit_logs.sql",
    "supabase/migrations/20261203190000_rls_ocr_e_fechamentos_exige_papel.sql",
    "supabase/migrations/20261203233000_rls_clientes_escrita_exige_papel.sql",
+   "supabase/migrations/20261205080000_conta_manual_lanca_movimentacao.sql",
    "supabase/migrations/20261208120000_rpc_admin_isolamento_tenant.sql",
    "supabase/migrations/20261208130000_rls_escopo_empresa_bling_logs_overlay_auditoria.sql",
    "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql",
@@ -61841,11 +61883,6 @@
     "src": "supabase/migrations/20260913120000_corrige_credenciais_automacoes_internas.sql"
    },
    {
-    "function": "confirmar_conciliacao_manual",
-    "msg": "transacao_nao_atualizada",
-    "src": "supabase/migrations/20260913140000_rpcs_atomicas_fluxos_multi_passo.sql"
-   },
-   {
     "function": "gerar_darf_retencoes",
     "msg": "not_authenticated",
     "src": "supabase/migrations/20260913140000_rpcs_atomicas_fluxos_multi_passo.sql"
@@ -61903,16 +61940,6 @@
    {
     "function": "fn_transferencia_movimentacao",
     "msg": "empresa_id deve pertencer a uma empresa acessível ao usuário",
-    "src": "supabase/migrations/20261027120000_transferencias_movimentacao_bilateral.sql"
-   },
-   {
-    "function": "fn_sync_valor_pago_movimentacao",
-    "msg": "movimentacao vinculada a conta_pagar de outra empresa (%)",
-    "src": "supabase/migrations/20261027120000_transferencias_movimentacao_bilateral.sql"
-   },
-   {
-    "function": "fn_sync_valor_pago_movimentacao",
-    "msg": "movimentacao vinculada a conta_receber de outra empresa (%)",
     "src": "supabase/migrations/20261027120000_transferencias_movimentacao_bilateral.sql"
    },
    {
@@ -62151,6 +62178,41 @@
     "src": "supabase/migrations/20261130160000_segregacao_aprovacao_pedidos_compra.sql"
    },
    {
+    "function": "confirmar_conciliacao_manual",
+    "msg": "not_authenticated",
+    "src": "supabase/migrations/20261205080000_conta_manual_lanca_movimentacao.sql"
+   },
+   {
+    "function": "confirmar_conciliacao_manual",
+    "msg": "transacao_not_found",
+    "src": "supabase/migrations/20261205080000_conta_manual_lanca_movimentacao.sql"
+   },
+   {
+    "function": "confirmar_conciliacao_manual",
+    "msg": "forbidden_empresa_access",
+    "src": "supabase/migrations/20261205080000_conta_manual_lanca_movimentacao.sql"
+   },
+   {
+    "function": "confirmar_conciliacao_manual",
+    "msg": "forbidden_conta_pagar",
+    "src": "supabase/migrations/20261205080000_conta_manual_lanca_movimentacao.sql"
+   },
+   {
+    "function": "confirmar_conciliacao_manual",
+    "msg": "forbidden_conta_receber",
+    "src": "supabase/migrations/20261205080000_conta_manual_lanca_movimentacao.sql"
+   },
+   {
+    "function": "fn_sync_valor_pago_movimentacao",
+    "msg": "movimentacao vinculada a conta_pagar de outra empresa (%)",
+    "src": "supabase/migrations/20261205080000_conta_manual_lanca_movimentacao.sql"
+   },
+   {
+    "function": "fn_sync_valor_pago_movimentacao",
+    "msg": "movimentacao vinculada a conta_receber de outra empresa (%)",
+    "src": "supabase/migrations/20261205080000_conta_manual_lanca_movimentacao.sql"
+   },
+   {
     "function": "get_isolamento_tenant_findings",
     "msg": "Acesso restrito a administradores",
     "src": "supabase/migrations/20261208120000_rpc_admin_isolamento_tenant.sql"
@@ -62334,6 +62396,8 @@
    "table:webhook_nonce": "E-168: nonces de webhook para anti-replay. Retencao sugerida: 24h.",
    "column:performance_alerts.notified_at": "Quando a notificacao saiu com sucesso em pelo menos um canal. NULL = ninguem foi avisado (canal ausente, provedor recusou ou a funcao nao rodou).",
    "column:performance_alerts.notified_channels": "Resultado por canal da ultima tentativa de notificacao: {\"slack\":{\"status\":200,\"ok\":true},\"email\":{...}}. {} significa que nenhum canal estava configurado.",
+   "column:contas_pagar.valor_ajuste_conciliacao": "Diferença de centavos da conciliação manual (transação - título); somada por fn_sync_valor_pago_movimentacao. Escrita só por confirmar_conciliacao_manual.",
+   "column:contas_receber.valor_ajuste_conciliacao": "Diferença de centavos da conciliação manual (transação - título); somada por fn_sync_valor_pago_movimentacao. Escrita só por confirmar_conciliacao_manual.",
    "table:papeis_alcada_pagamento": "Quem aprova pagamento a fornecedor: analista_financeiro (até o limite de ",
    "table:fornecedor_chaves_pix": "Chave PIX do fornecedor. O PIX só sai para a chave validada (videochamada ",
    "column:fornecedor_chaves_pix.video_validacao_ref": "Link ou caminho do arquivo da videochamada gravada com o fornecedor."
@@ -72817,7 +72881,7 @@
   {
    "module": "src/components",
    "files": 1125,
-   "lines": 185934,
+   "lines": 185945,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -73475,8 +73539,8 @@
   },
   {
    "module": "src/lib",
-   "files": 519,
-   "lines": 73036,
+   "files": 520,
+   "lines": 73089,
    "tables": [
     "a",
     "aliquotas_interestaduais",
@@ -74067,8 +74131,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 321,
-   "lines": 66064,
+   "files": 322,
+   "lines": 66089,
    "tables": [
     "acoes_recomendadas",
     "alertas",
@@ -74336,8 +74400,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1122,
-   "lines": 87263,
+   "files": 1123,
+   "lines": 87575,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -81114,7 +81178,7 @@
     "file": "supabase/functions/processar-nf-ocr/index.ts",
     "name": "OcrSchema",
     "kind": "object",
-    "body": "{ arquivo_url: z.string().optional(), arquivo_base64: z.string().optional(), arquivo_tipo: z.string().optional(), arquivo_nome: z.string().optional(), empresa_id: z.string().uuid().optional(), }",
+    "body": "{ arquivo_url: z.string().optional(), arquivo_base64: z.string().optional(), arquivo_tipo: z.string().optional(), arquivo_nome: z.string().optional(), empresa_id: z.string().uuid(), }",
     "refines": [],
     "chain": []
    },
@@ -84636,6 +84700,10 @@
    {
     "file": "src/components/contas-pagar/ContaPagarForm.tsx",
     "msg": "Conta alterada por outra pessoa"
+   },
+   {
+    "file": "src/components/contas-pagar/ContaPagarForm.tsx",
+    "msg": "Selecione a empresa"
    },
    {
     "file": "src/components/contas-pagar/ContasPagarTableRow.tsx",
@@ -122882,12 +122950,6 @@
    },
    {
     "file": "supabase/functions/processar-nf-ocr/index.ts",
-    "field": "status",
-    "value": "processando",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/processar-nf-ocr/index.ts",
     "field": "role",
     "value": "system",
     "kind": "escreve"
@@ -122917,15 +122979,21 @@
     "kind": "escreve"
    },
    {
-    "file": "supabase/functions/processar-nf-ocr/index.ts",
+    "file": "supabase/functions/processar-nf-ocr/payload.ts",
+    "field": "status",
+    "value": "processando",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/processar-nf-ocr/payload.ts",
     "field": "status",
     "value": "erro",
     "kind": "escreve"
    },
    {
-    "file": "supabase/functions/processar-nf-ocr/index.ts",
+    "file": "supabase/functions/processar-nf-ocr/payload.ts",
     "field": "status",
-    "value": "sucesso",
+    "value": "processada",
     "kind": "escreve"
    },
    {
@@ -141401,6 +141469,26 @@
    {
     "file": "src/lib/__tests__/privacy-redact.test.ts",
     "name": "redige chave de URL dentro de objeto aninhado em chave comum"
+   },
+   {
+    "file": "src/lib/__tests__/processar-nf-ocr-payload.test.ts",
+    "name": "payload gravado por processar-nf-ocr"
+   },
+   {
+    "file": "src/lib/__tests__/processar-nf-ocr-payload.test.ts",
+    "name": "registro inicial usa só colunas reais e status processando"
+   },
+   {
+    "file": "src/lib/__tests__/processar-nf-ocr-payload.test.ts",
+    "name": "mantém arquivo_url informado"
+   },
+   {
+    "file": "src/lib/__tests__/processar-nf-ocr-payload.test.ts",
+    "name": "erro grava erro_mensagem (não mensagem_erro) com status válido"
+   },
+   {
+    "file": "src/lib/__tests__/processar-nf-ocr-payload.test.ts",
+    "name": "sucesso grava status processada (não sucesso) e dados_extraidos"
    },
    {
     "file": "src/lib/__tests__/queryClient.keys.test.ts",
@@ -165177,15 +165265,6 @@
     "src": "supabase/migrations/20261027120000_transferencias_movimentacao_bilateral.sql"
    },
    {
-    "name": "trg_sync_valor_pago",
-    "when": "AFTER INSERT OR DELETE OR UPDATE OF DELETED_AT, CONTA_PAGAR_ID, CONTA_RECEBER_ID",
-    "table": "movimentacoes",
-    "function": "fn_sync_valor_pago_movimentacao",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20261027120000_transferencias_movimentacao_bilateral.sql"
-   },
-   {
     "name": "trg_movimentacao_origem_guard",
     "when": "BEFORE INSERT OR UPDATE OF ORIGEM, TRANSFERENCIA_ID",
     "table": "movimentacoes",
@@ -165418,6 +165497,15 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261130160000_segregacao_aprovacao_pedidos_compra.sql"
+   },
+   {
+    "name": "trg_sync_valor_pago",
+    "when": "AFTER INSERT OR DELETE OR UPDATE OF DELETED_AT, CONTA_PAGAR_ID, CONTA_RECEBER_ID, VALOR, DATA_MOVIMENTACAO, TIPO",
+    "table": "movimentacoes",
+    "function": "fn_sync_valor_pago_movimentacao",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261205080000_conta_manual_lanca_movimentacao.sql"
    }
   ],
   "db_functions": {
@@ -165477,10 +165565,10 @@
     "args": "",
     "returns": "TRIGGER",
     "lang": "plpgsql",
-    "src": "supabase/migrations/001_create_tables.sql",
+    "src": "supabase/migrations/20261205080000_conta_manual_lanca_movimentacao.sql",
     "security_definer": false,
-    "search_path": false,
-    "body": "BEGIN IF NEW.status = 'pendente' AND NEW.data_vencimento < CURRENT_DATE THEN NEW.status = 'atrasado'; END IF; RETURN NEW; END;",
+    "search_path": true,
+    "body": "BEGIN IF NEW.status = 'pendente' AND NEW.data_vencimento < CURRENT_DATE THEN NEW.status := 'vencido'; END IF; RETURN NEW; END;",
     "raises": [],
     "tables": []
    },
@@ -165712,9 +165800,9 @@
    },
    "fn_sync_valor_pago_movimentacao": {
     "args": "",
-    "returns": "TRIGGER",
+    "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261027120000_transferencias_movimentacao_bilateral.sql",
+    "src": "supabase/migrations/20261205080000_conta_manual_lanca_movimentacao.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_total NUMERIC; v_valor_conta NUMERIC; v_cp_pairs UUID[][]; v_cr_pairs UUID[][]; v_pair UUID[]; v_id UUID; v_emp UUID; BEGIN IF TG_OP = 'DELETE' THEN v_cp_pairs := ARRAY[[OLD.conta_pagar_id, OLD.empresa_id]]; v_cr_pairs := ARRAY[[OLD.conta_receber_id, OLD.empresa_id]]; ELSIF TG_OP = 'UPDATE' THEN v_cp_pairs := ARRAY[[OLD.conta_pagar_id, OLD.empresa_id], [NEW.conta_pagar_id, NEW.empresa_id]]; v_cr_pairs := ARRAY[[OLD.conta_receber_id, OLD.empresa_id], [NEW.conta_receber_id, NEW.empresa_id]]; ELSE v_cp_pairs := ARRAY[[NEW.conta_pagar_id, NEW.empresa_id]]; v_cr_pairs := ARRAY[[NEW.conta_receber_id, NEW.empresa_id]]; END IF; FOREACH v_pair SLICE 1 IN ARRAY v_cp_pairs LOOP v_id := v_pair …",
@@ -166447,18 +166535,29 @@
     ]
    },
    "confirmar_conciliacao_manual": {
-    "args": "p_transacao_id uuid, p_user_id uuid, p_conta_pagar_id uuid, p_conta_receber_id uuid, p_ajuste_centavos numeric, p_metadados jsonb",
+    "args": "p_transacao_id uuid, p_user_id uuid, p_conta_pagar_id uuid DEFAULT NULL::uuid, p_conta_receber_id uuid DEFAULT NULL::uuid, p_ajuste_centavos numeric DEFAULT 0",
     "returns": "void",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260913140000_rpcs_atomicas_fluxos_multi_passo.sql",
+    "src": "supabase/migrations/20261205080000_conta_manual_lanca_movimentacao.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_linhas integer; BEGIN PERFORM public.confirmar_conciliacao_manual( p_transacao_id, p_user_id, p_conta_pagar_id, p_conta_receber_id, COALESCE(p_ajuste_centavos, 0) ); IF p_metadados IS NULL OR p_metadados = '{}'::jsonb THEN RETURN; END IF; UPDATE public.transacoes_bancarias SET regra_id = COALESCE((p_metadados ->> 'regra_id')::uuid, regra_id), compensacao_valor = COALESCE( (p_metadados ->> 'compensacao_valor')::numeric, compensacao_valor ), compensacao_motivo = COALESCE( p_metadados ->> 'compensacao_motivo', compensacao_motivo ), compensacao_classificacao = COALESCE( p_metadados ->> 'compensacao_classificacao', compensacao_classificacao ), compensacao_regra = COALESCE( p_metadados - …",
+    "body": "DECLARE v_uid uuid := coalesce(p_user_id, auth.uid()); v_empresa uuid; v_conta_bancaria uuid; v_data date; v_valor_titulo numeric; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'not_authenticated' USING ERRCODE = '42501'; END IF; SELECT cb.empresa_id, tb.conta_bancaria_id, tb.data INTO v_empresa, v_conta_bancaria, v_data FROM public.transacoes_bancarias tb JOIN public.contas_bancarias cb ON cb.id = tb.conta_bancaria_id WHERE tb.id = p_transacao_id; IF v_empresa IS NULL THEN RAISE EXCEPTION 'transacao_not_found' USING ERRCODE = 'P0002'; END IF; IF NOT EXISTS ( SELECT 1 FROM public.user_empresas ue WHERE ue.user_id = v_uid AND ue.empresa_id = v_empresa AND ue.ativo IS TRUE ) THEN RAISE EXCEPTION …",
     "raises": [
-     "transacao_nao_atualizada"
+     "not_authenticated",
+     "transacao_not_found",
+     "forbidden_empresa_access",
+     "forbidden_conta_pagar",
+     "forbidden_conta_receber"
     ],
     "tables": [
-     "transacoes_bancarias"
+     "contas_bancarias",
+     "contas_pagar",
+     "contas_receber",
+     "movimentacoes",
+     "transacoes_bancarias",
+     "user_empresas",
+     "v_empresa",
+     "v_valor_titulo"
     ]
    },
    "desfazer_conciliacao_manual": {
@@ -170471,11 +170570,6 @@
     "src": "supabase/migrations/20260913120000_corrige_credenciais_automacoes_internas.sql"
    },
    {
-    "function": "confirmar_conciliacao_manual",
-    "msg": "transacao_nao_atualizada",
-    "src": "supabase/migrations/20260913140000_rpcs_atomicas_fluxos_multi_passo.sql"
-   },
-   {
     "function": "gerar_darf_retencoes",
     "msg": "not_authenticated",
     "src": "supabase/migrations/20260913140000_rpcs_atomicas_fluxos_multi_passo.sql"
@@ -170533,16 +170627,6 @@
    {
     "function": "fn_transferencia_movimentacao",
     "msg": "empresa_id deve pertencer a uma empresa acessível ao usuário",
-    "src": "supabase/migrations/20261027120000_transferencias_movimentacao_bilateral.sql"
-   },
-   {
-    "function": "fn_sync_valor_pago_movimentacao",
-    "msg": "movimentacao vinculada a conta_pagar de outra empresa (%)",
-    "src": "supabase/migrations/20261027120000_transferencias_movimentacao_bilateral.sql"
-   },
-   {
-    "function": "fn_sync_valor_pago_movimentacao",
-    "msg": "movimentacao vinculada a conta_receber de outra empresa (%)",
     "src": "supabase/migrations/20261027120000_transferencias_movimentacao_bilateral.sql"
    },
    {
@@ -170779,6 +170863,41 @@
     "function": "fn_valida_aprovacao_pedido_compra",
     "msg": "Quem solicitou o pedido não pode aprovar o próprio pedido (segregação de funções).",
     "src": "supabase/migrations/20261130160000_segregacao_aprovacao_pedidos_compra.sql"
+   },
+   {
+    "function": "confirmar_conciliacao_manual",
+    "msg": "not_authenticated",
+    "src": "supabase/migrations/20261205080000_conta_manual_lanca_movimentacao.sql"
+   },
+   {
+    "function": "confirmar_conciliacao_manual",
+    "msg": "transacao_not_found",
+    "src": "supabase/migrations/20261205080000_conta_manual_lanca_movimentacao.sql"
+   },
+   {
+    "function": "confirmar_conciliacao_manual",
+    "msg": "forbidden_empresa_access",
+    "src": "supabase/migrations/20261205080000_conta_manual_lanca_movimentacao.sql"
+   },
+   {
+    "function": "confirmar_conciliacao_manual",
+    "msg": "forbidden_conta_pagar",
+    "src": "supabase/migrations/20261205080000_conta_manual_lanca_movimentacao.sql"
+   },
+   {
+    "function": "confirmar_conciliacao_manual",
+    "msg": "forbidden_conta_receber",
+    "src": "supabase/migrations/20261205080000_conta_manual_lanca_movimentacao.sql"
+   },
+   {
+    "function": "fn_sync_valor_pago_movimentacao",
+    "msg": "movimentacao vinculada a conta_pagar de outra empresa (%)",
+    "src": "supabase/migrations/20261205080000_conta_manual_lanca_movimentacao.sql"
+   },
+   {
+    "function": "fn_sync_valor_pago_movimentacao",
+    "msg": "movimentacao vinculada a conta_receber de outra empresa (%)",
+    "src": "supabase/migrations/20261205080000_conta_manual_lanca_movimentacao.sql"
    },
    {
     "function": "get_isolamento_tenant_findings",
@@ -173625,7 +173744,7 @@
       "escreve:supabase/functions/bitrix24-sync/index.ts",
       "escreve:supabase/functions/contabilizar-evento/index.ts",
       "escreve:supabase/functions/executar-relatorios/index.ts",
-      "escreve:supabase/functions/processar-nf-ocr/index.ts",
+      "escreve:supabase/functions/processar-nf-ocr/payload.ts",
       "escreve:supabase/functions/reprocessar-creditos-ibscbs/index.ts"
      ],
      "enviado": [
@@ -173691,7 +173810,7 @@
       "compara:src/components/conciliacao/ConciliacaoRetroativaPanel.tsx",
       "escreve:src/hooks/useConciliacaoRetroativa.ts",
       "escreve:supabase/functions/executar-regua-cobranca/index.ts",
-      "escreve:supabase/functions/processar-nf-ocr/index.ts"
+      "escreve:supabase/functions/processar-nf-ocr/payload.ts"
      ],
      "incluido": [
       "compara:src/components/cobranca/NegativacoesProtestosPanel.tsx",
@@ -173851,7 +173970,6 @@
       "compara:src/components/tributario/dashboard/nf-ocr/nfOcr.utils.ts",
       "escreve:supabase/functions/contabilizar-evento/index.ts",
       "escreve:supabase/functions/executar-relatorios/index.ts",
-      "escreve:supabase/functions/processar-nf-ocr/index.ts",
       "filtra:supabase/functions/contabilizar-evento/index.ts"
      ],
      "sem_regra": [
@@ -174064,7 +174182,8 @@
       "escreve:supabase/functions/executar-fechamento-tributario/index.ts"
      ],
      "processada": [
-      "compara:src/components/tributario/dashboard/nf-ocr/nfOcr.utils.ts"
+      "compara:src/components/tributario/dashboard/nf-ocr/nfOcr.utils.ts",
+      "escreve:supabase/functions/processar-nf-ocr/payload.ts"
      ],
      "online": [
       "escreve:src/components/ui/badge.tsx"
@@ -192190,6 +192309,11 @@
     "integer"
    ],
    [
+    "contas_pagar",
+    "valor_ajuste_conciliacao",
+    "numeric"
+   ],
+   [
     "contas_receber",
     "valor",
     "DECIMAL(15,"
@@ -192228,6 +192352,11 @@
     "contas_receber",
     "valor_final",
     "numeric(15,2)"
+   ],
+   [
+    "contas_receber",
+    "valor_ajuste_conciliacao",
+    "numeric"
    ],
    [
     "contas_bancarias",
@@ -209375,7 +209504,7 @@
   },
   "src/components/contas-pagar/ContaPagarForm.tsx": {
    "path": "src/components/contas-pagar/ContaPagarForm.tsx",
-   "lines": 391,
+   "lines": 402,
    "exports": [
     "function ContaPagarForm"
    ],
@@ -209391,7 +209520,8 @@
     ]
    },
    "errors": [
-    "Conta alterada por outra pessoa"
+    "Conta alterada por outra pessoa",
+    "Selecione a empresa"
    ],
    "html_constraints": [
     {
@@ -240347,6 +240477,24 @@
     "redige chave de URL dentro de objeto aninhado em chave comum"
    ]
   },
+  "src/lib/__tests__/processar-nf-ocr-payload.test.ts": {
+   "path": "src/lib/__tests__/processar-nf-ocr-payload.test.ts",
+   "lines": 53,
+   "is_test": true,
+   "params": [
+    {
+     "name": "EMPRESA",
+     "value": "'11111111-2222-3333-4444-555555555555'"
+    }
+   ],
+   "tests": [
+    "payload gravado por processar-nf-ocr",
+    "registro inicial usa só colunas reais e status processando",
+    "mantém arquivo_url informado",
+    "erro grava erro_mensagem (não mensagem_erro) com status válido",
+    "sucesso grava status processada (não sucesso) e dados_extraidos"
+   ]
+  },
   "src/lib/__tests__/queryClient.keys.test.ts": {
    "path": "src/lib/__tests__/queryClient.keys.test.ts",
    "lines": 373,
@@ -268949,7 +269097,7 @@
   },
   "supabase/functions/processar-nf-ocr/index.ts": {
    "path": "supabase/functions/processar-nf-ocr/index.ts",
-   "lines": 192,
+   "lines": 187,
    "tables": [
     {
      "table": "notas_fiscais_ocr",
@@ -268985,7 +269133,7 @@
     {
      "name": "OcrSchema",
      "kind": "object",
-     "body": "{ arquivo_url: z.string().optional(), arquivo_base64: z.string().optional(), arquivo_tipo: z.string().optional(), arquivo_nome: z.string().optional(), empresa_id: z.string().uuid().optional(), }",
+     "body": "{ arquivo_url: z.string().optional(), arquivo_base64: z.string().optional(), arquivo_tipo: z.string().optional(), arquivo_nome: z.string().optional(), empresa_id: z.string().uuid(), }",
      "refines": [],
      "chain": []
     }
@@ -269087,11 +269235,6 @@
      "kind": "escreve"
     },
     {
-     "field": "status",
-     "value": "processando",
-     "kind": "escreve"
-    },
-    {
      "field": "role",
      "value": "system",
      "kind": "escreve"
@@ -269115,6 +269258,24 @@
      "field": "type",
      "value": "function",
      "kind": "escreve"
+    }
+   ],
+   "uses_service_role": true
+  },
+  "supabase/functions/processar-nf-ocr/payload.ts": {
+   "path": "supabase/functions/processar-nf-ocr/payload.ts",
+   "lines": 30,
+   "exports": [
+    "interface RegistroInicialEntrada",
+    "function montarRegistroInicial",
+    "function montarAtualizacaoErro",
+    "function montarAtualizacaoSucesso"
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "processando",
+     "kind": "escreve"
     },
     {
      "field": "status",
@@ -269123,11 +269284,11 @@
     },
     {
      "field": "status",
-     "value": "sucesso",
+     "value": "processada",
      "kind": "escreve"
     }
    ],
-   "uses_service_role": true
+   "doc": "Payloads gravados em `public.notas_fiscais_ocr` pela função `processar-nf-ocr`. Só colunas reais da tabela; status limitado ao CHECK (pendente | processando | processada | erro). A tabela não tem coluna de \"criado por\" nem de tipo do arquivo, então esses dados não são gravados."
   },
   "supabase/functions/processar-solicitacao-lgpd/escrita.test.ts": {
    "path": "supabase/functions/processar-solicitacao-lgpd/escrita.test.ts",
@@ -277954,6 +278115,10 @@
    "path": "supabase/migrations/20261203233000_rls_clientes_escrita_exige_papel.sql",
    "lines": 48
   },
+  "supabase/migrations/20261205080000_conta_manual_lanca_movimentacao.sql": {
+   "path": "supabase/migrations/20261205080000_conta_manual_lanca_movimentacao.sql",
+   "lines": 312
+  },
   "supabase/migrations/20261208120000_rpc_admin_isolamento_tenant.sql": {
    "path": "supabase/migrations/20261208120000_rpc_admin_isolamento_tenant.sql",
    "lines": 37,
@@ -278136,10 +278301,31 @@
   }
  },
  "git": {
-  "sha": "a713bf37730af12b6c76cca185451467b9e20e9c",
+  "sha": "051414ac6b74682f2bed8c40a2f1e31122ea3de3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "051414a",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix: processar-nf-ocr grava só colunas reais e envia empresa_id do Contas a Pagar (#816)",
+    "files": [
+     "src/components/contas-pagar/ContaPagarForm.tsx",
+     "src/lib/__tests__/processar-nf-ocr-payload.test.ts",
+     "supabase/functions/processar-nf-ocr/index.ts",
+     "supabase/functions/processar-nf-ocr/payload.ts"
+    ]
+   },
+   {
+    "sha": "bace51d",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(conciliacao): lanca a movimentacao do dinheiro conciliado e corrige 5 bugs do valor pago (#784)",
+    "files": [
+     "supabase/migrations/20261205080000_conta_manual_lanca_movimentacao.sql"
+    ]
+   },
    {
     "sha": "a713bf3",
     "date": "2026-12-07",
@@ -278551,27 +278737,6 @@
      "src/components/integracoes/__tests__/WebhookReplayPanel.test.tsx",
      "src/pages/Integracoes.tsx"
     ]
-   },
-   {
-    "sha": "e053a8f",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "fix: acordo de parcelamento passa a ser gravado em uma transação (#763)",
-    "files": [
-     "src/hooks/__tests__/useAcordosParcelamento.criacao.test.tsx",
-     "src/hooks/useAcordosParcelamento.helpers.ts",
-     "src/hooks/useAcordosParcelamento.ts"
-    ]
-   },
-   {
-    "sha": "89b37cb",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "feat: perfil aceita telefone e foto e espelha no CRM (#762)",
-    "files": [
-     "src/pages/MeuPerfil.tsx",
-     "src/pages/__tests__/MeuPerfil.telefone-bitrix.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -278598,6 +278763,26 @@
    [
     ".github/workflows/codeql.yml",
     2
+   ],
+   [
+    "src/components/contas-pagar/ContaPagarForm.tsx",
+    1
+   ],
+   [
+    "src/lib/__tests__/processar-nf-ocr-payload.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/processar-nf-ocr/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/processar-nf-ocr/payload.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261205080000_conta_manual_lanca_movimentacao.sql",
+    1
    ],
    [
     "src/components/tributario/onboarding/ConvitesContadorLista.test.tsx",
@@ -278633,26 +278818,6 @@
    ],
    [
     "src/components/tributario/benchmarks/AbasCatalogosFiscais.tsx",
-    1
-   ],
-   [
-    "src/components/tributario/benchmarks/BenchmarkSetorialDialog.tsx",
-    1
-   ],
-   [
-    "src/components/tributario/benchmarks/BenchmarksSetoriaisTab.tsx",
-    1
-   ],
-   [
-    "src/components/tributario/benchmarks/__tests__/BenchmarksSetoriaisTab.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useBenchmarksSetoriais.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useBenchmarksSetoriais.ts",
     1
    ]
   ]

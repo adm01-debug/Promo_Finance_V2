@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a713bf37730af12b6c76cca185451467b9e20e9c` (2026-12-07T14:26:52Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `051414ac6b74682f2bed8c40a2f1e31122ea3de3` (2026-12-07T15:46:35Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2821), SQL (1198), Markdown (240), JSON (96), JavaScript (86), Python (46), Shell (29), YAML (26)
+- linguagens: TypeScript (2823), SQL (1199), Markdown (240), JSON (96), JavaScript (86), Python (46), Shell (29), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4598 |
-| arquivos_codigo | 2951 |
-| linhas_codigo | 516861 |
+| arquivos_total | 4601 |
+| arquivos_codigo | 2953 |
+| linhas_codigo | 516948 |
 | rotas | 132 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -46,9 +46,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 312 |
 | edge_functions | 114 |
 | tabelas | 323 |
-| migrations | 1122 |
+| migrations | 1123 |
 | cron_jobs | 30 |
-| testes | 776 |
+| testes | 777 |
 | workflows | 20 |
 | scripts | 119 |
 | docs_md | 240 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (809), src/pages (215), src/hooks (3)
 - hooks: src/hooks (275), src/components (28), src/pages (5)
 - servicos_logica: src/lib (298), scripts/graphify (7), src/integrations (3)
-- testes: co-localizado (__tests__) (515), outro (133), co-localizado (*.test) (83)
+- testes: co-localizado (__tests__) (516), outro (133), co-localizado (*.test) (83)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/integrity (18), scripts/security (16), scripts/ci (15)
@@ -654,6 +654,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-07 `051414a` fix: processar-nf-ocr grava só colunas reais e envia empresa_id do Contas a Pagar (#816)
+- 2026-12-07 `bace51d` fix(conciliacao): lanca a movimentacao do dinheiro conciliado e corrige 5 bugs do valor pago (#784)
 - 2026-12-07 `a713bf3` feat: lista e revogação de convites de contador no onboarding tributário (#813)
 - 2026-12-07 `2d05ed6` feat: aba "Benchmarks setoriais" em Catálogos Fiscais com CRUD para admin (#814)
 - 2026-12-07 `9d5aad0` feat: aba "Catálogo de estratégias" em Oportunidades de Elisão (estrategias_elisao) (#811)
@@ -667,8 +669,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-07 `8e2c548` fix: escopo por empresa nas policies de bling_sync_logs e overlay_rejeicoes_auditoria (#792)
 - 2026-12-07 `9db3c82` fix(security): remove do baseline as 2 entradas obsoletas de frontend_error_logs (#780)
 - 2026-12-07 `c83d352` docs(auditoria): registro exaustivo das 42 branches e das 9 workflows fantasma (#785)
-- 2026-12-07 `f3ef1ab` fix(tributario): avisa na tela quando falta certificado digital ativo (#783)
-- 2026-12-07 `3a582f7` fix(bling): tipa contas do painel financeiro como BlingContaFinanceira[] (#773)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

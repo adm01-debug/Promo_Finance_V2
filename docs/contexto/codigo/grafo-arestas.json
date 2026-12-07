@@ -12759,7 +12759,8 @@
    "supabase/functions/_shared/erros.ts",
    "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts",
-   "supabase/functions/_shared/validation.ts"
+   "supabase/functions/_shared/validation.ts",
+   "supabase/functions/processar-nf-ocr/payload.ts"
   ],
   "supabase/functions/processar-solicitacao-lgpd/index.ts": [
    "supabase/functions/_shared/auth-guard.ts",

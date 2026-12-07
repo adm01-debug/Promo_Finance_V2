@@ -3447,8 +3447,8 @@
   {
    "nome": "processar-nf-ocr",
    "entrada": "supabase/functions/processar-nf-ocr/index.ts",
-   "arquivos": 1,
-   "linhas": 191,
+   "arquivos": 2,
+   "linhas": 215,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"

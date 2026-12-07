@@ -2589,7 +2589,7 @@
    "modulo": "components/contas-pagar",
    "arquivos": 19,
    "testes": 2,
-   "linhas": 3346,
+   "linhas": 3357,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -9705,7 +9705,7 @@
   {
    "modulo": "lib/__tests__",
    "arquivos": 0,
-   "testes": 94,
+   "testes": 95,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

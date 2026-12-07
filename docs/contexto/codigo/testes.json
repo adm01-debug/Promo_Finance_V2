@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 776,
+ "total": 777,
  "por_tipo": {
   "contrato": 14,
   "e2e": 37,
   "pytest": 31,
-  "unit": 685
+  "unit": 686
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 515
+   "arquivos": 516
   },
   {
    "padrao": "outro",
@@ -3987,6 +3987,15 @@
    "casos": 6
   },
   {
+   "arquivo": "src/lib/__tests__/processar-nf-ocr-payload.test.ts",
+   "tipo": "unit",
+   "linhas": 52,
+   "testa": [
+    "supabase/functions/processar-nf-ocr/payload.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/lib/__tests__/queryClient.keys.test.ts",
    "tipo": "unit",
    "linhas": 372,
@@ -7841,6 +7850,7 @@
   "supabase/functions/nfe-vinculo-proxy/index.ts": 1,
   "supabase/functions/notify-performance-alert/index.ts": 1,
   "supabase/functions/open-finance/index.ts": 1,
+  "supabase/functions/processar-nf-ocr/payload.ts": 1,
   "supabase/functions/processar-solicitacao-lgpd/escrita.ts": 1,
   "supabase/functions/reprocessar-creditos-ibscbs/index.ts": 1,
   "supabase/functions/scim-server/index.ts": 1,

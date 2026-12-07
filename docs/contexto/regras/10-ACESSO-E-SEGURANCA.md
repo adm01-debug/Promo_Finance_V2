@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a713bf3773` · branch `main` · 2026-12-07 14:36 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `051414ac6b` · branch `main` · 2026-12-07 16:34 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -1341,6 +1341,7 @@ Middleware matcher (Next.js): nenhum
 | `contas_pagar` | `multa` | `numeric` |
 | `contas_pagar` | `desconto` | `numeric` |
 | `contas_pagar` | `total_parcelas` | `integer` |
+| `contas_pagar` | `valor_ajuste_conciliacao` | `numeric` |
 | `contas_receber` | `valor` | `DECIMAL(15,` |
 | `contas_receber` | `valor_recebido` | `numeric` |
 | `contas_receber` | `juros` | `numeric` |
@@ -1349,6 +1350,7 @@ Middleware matcher (Next.js): nenhum
 | `contas_receber` | `total_parcelas` | `integer` |
 | `contas_receber` | `valor_desconto` | `NUMERIC(15,2)` |
 | `contas_receber` | `valor_final` | `numeric(15,2)` |
+| `contas_receber` | `valor_ajuste_conciliacao` | `numeric` |
 | `contas_bancarias` | `saldo_inicial` | `NUMERIC` |
 | `contas_bancarias` | `saldo_atual` | `numeric` |
 | `contas_bancarias` | `saldo_disponivel` | `numeric` |
