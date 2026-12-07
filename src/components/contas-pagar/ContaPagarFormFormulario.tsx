@@ -21,6 +21,7 @@ import {
 import { cn } from '@/lib/utils';
 import { ContaPagarFormFields } from './ContaPagarFormFields';
 import { AnexoList } from '@/components/financeiro/AnexoList';
+import { CamposPersonalizados } from '@/components/custom-fields/CamposPersonalizados';
 import type { ContaPagarFormData } from './ContaPagarForm.types';
 
 import type { ContaPagar } from '@/components/contas-pagar/ContaPagarForm.types';
@@ -34,12 +35,7 @@ interface ContaPagarFormFormularioProps {
       data_vencimento: string;
       empresa_id: string;
       tipo_cobranca:
-        | 'boleto'
-        | 'pix'
-        | 'cartao_credito'
-        | 'cartao_debito'
-        | 'transferencia'
-        | 'dinheiro';
+        'boleto' | 'pix' | 'cartao_credito' | 'cartao_debito' | 'transferencia' | 'dinheiro';
       recorrente?: boolean; // entrada do schema: tem .default(false)
       fornecedor_id?: string;
       data_emissao?: string;
@@ -58,12 +54,7 @@ interface ContaPagarFormFormularioProps {
       data_vencimento: string;
       empresa_id: string;
       tipo_cobranca:
-        | 'boleto'
-        | 'pix'
-        | 'cartao_credito'
-        | 'cartao_debito'
-        | 'transferencia'
-        | 'dinheiro';
+        'boleto' | 'pix' | 'cartao_credito' | 'cartao_debito' | 'transferencia' | 'dinheiro';
       recorrente: boolean;
       fornecedor_id?: string;
       data_emissao?: string;
@@ -213,6 +204,8 @@ export function ContaPagarFormFormulario({
               <AnexoList entidadeId={conta.id} entidadeTipo="contas_pagar" />
             </div>
           )}
+
+          <CamposPersonalizados entityType="contas_pagar" registro={conta} />
         </div>
 
         <div className="flex justify-end gap-3 pt-4 border-t">

@@ -8,6 +8,7 @@ import { ActionButton } from '@/components/ui/action-button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { useUnsavedChangesGuard } from '@/components/navigation/unsaved-guard-context';
 import { ClienteFormFields } from './ClienteFormFields';
+import { CamposPersonalizados } from '@/components/custom-fields/CamposPersonalizados';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { toast } from '@/hooks/use-toast';
@@ -309,6 +310,12 @@ export function ClienteForm({ open, onOpenChange, cliente }: ClienteFormProps) {
             </div>
           </form>
         </Form>
+
+        <CamposPersonalizados
+          entityType="clientes"
+          registro={cliente}
+          empresaId={currentEmpresaId}
+        />
 
         <ConfirmDialog
           open={confirmarSaida}
