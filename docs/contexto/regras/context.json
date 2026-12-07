@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f3ef1ab9a8cb5eec0322f210a2eeaf43e626f29d",
+  "sha": "8e2c548167e640ff31058fc53e89ec6f94eca02d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-07 09:35 UTC",
-  "files_total": 4545,
-  "code_files": 4063,
-  "code_lines": 581685
+  "generated_at": "2026-12-07 11:19 UTC",
+  "files_total": 4547,
+  "code_files": 4064,
+  "code_lines": 581745
  },
  "version": "1.3.2",
- "facts_hash": "0666c59d9e3ca84b",
+ "facts_hash": "ca3a902084f63de0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -342,7 +342,7 @@
   "languages": {
    ".ts": 1488,
    ".tsx": 1252,
-   ".sql": 1192,
+   ".sql": 1193,
    ".mjs": 69,
    ".py": 46,
    ".js": 16,
@@ -33162,8 +33162,8 @@
     "roles": "authenticated",
     "mode": "permissive",
     "using": "",
-    "check": "(has_role((SELECT auth.uid()), 'admin'::app_role) OR has_role((SELECT auth.uid()), 'financeiro'::app_role))",
-    "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
+    "check": "has_role((SELECT auth.uid()), 'admin'::app_role) OR (has_role((SELECT auth.uid()), 'financeiro'::app_role) AND empresa_acessivel(empresa_id))",
+    "src": "supabase/migrations/20261208130000_rls_escopo_empresa_bling_logs_overlay_auditoria.sql"
    },
    {
     "name": "bling_sync_logs_select",
@@ -33171,9 +33171,9 @@
     "cmd": "SELECT",
     "roles": "authenticated",
     "mode": "permissive",
-    "using": "(has_role((SELECT auth.uid()), 'admin'::app_role) OR has_role((SELECT auth.uid()), 'financeiro'::app_role) OR has_role((SELECT auth.uid()), 'operacional'::app_role))",
+    "using": "has_role((SELECT auth.uid()), 'admin'::app_role) OR ((has_role((SELECT auth.uid()), 'financeiro'::app_role) OR has_role((SELECT auth.uid()), 'operacional'::app_role)) AND empresa_acessivel(empresa_id))",
     "check": "",
-    "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
+    "src": "supabase/migrations/20261208130000_rls_escopo_empresa_bling_logs_overlay_auditoria.sql"
    },
    {
     "name": "bling_webhook_events_admin_select",
@@ -34711,9 +34711,9 @@
     "cmd": "UPDATE",
     "roles": "authenticated",
     "mode": "permissive",
-    "using": "(has_role(( SELECT (SELECT auth.uid()) AS uid), 'admin'::app_role) OR has_role(( SELECT (SELECT auth.uid()) AS uid), 'manager'::app_role))",
-    "check": "(has_role(( SELECT (SELECT auth.uid()) AS uid), 'admin'::app_role) OR has_role(( SELECT (SELECT auth.uid()) AS uid), 'manager'::app_role))",
-    "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
+    "using": "has_role((SELECT auth.uid()), 'admin'::app_role) OR (has_role((SELECT auth.uid()), 'manager'::app_role) AND empresa_acessivel(empresa_id))",
+    "check": "has_role((SELECT auth.uid()), 'admin'::app_role) OR (has_role((SELECT auth.uid()), 'manager'::app_role) AND empresa_acessivel(empresa_id))",
+    "src": "supabase/migrations/20261208130000_rls_escopo_empresa_bling_logs_overlay_auditoria.sql"
    },
    {
     "name": "Gestores inserem auditoria de overlay",
@@ -34722,8 +34722,8 @@
     "roles": "authenticated",
     "mode": "permissive",
     "using": "",
-    "check": "(has_role(( SELECT (SELECT auth.uid()) AS uid), 'admin'::app_role) OR has_role(( SELECT (SELECT auth.uid()) AS uid), 'manager'::app_role))",
-    "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
+    "check": "has_role((SELECT auth.uid()), 'admin'::app_role) OR (has_role((SELECT auth.uid()), 'manager'::app_role) AND empresa_acessivel(empresa_id))",
+    "src": "supabase/migrations/20261208130000_rls_escopo_empresa_bling_logs_overlay_auditoria.sql"
    },
    {
     "name": "Gestores leem auditoria de overlay",
@@ -34731,9 +34731,9 @@
     "cmd": "SELECT",
     "roles": "authenticated",
     "mode": "permissive",
-    "using": "(has_role(( SELECT (SELECT auth.uid()) AS uid), 'admin'::app_role) OR has_role(( SELECT (SELECT auth.uid()) AS uid), 'manager'::app_role))",
+    "using": "has_role((SELECT auth.uid()), 'admin'::app_role) OR (has_role((SELECT auth.uid()), 'manager'::app_role) AND empresa_acessivel(empresa_id))",
     "check": "",
-    "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
+    "src": "supabase/migrations/20261208130000_rls_escopo_empresa_bling_logs_overlay_auditoria.sql"
    },
    {
     "name": "Gestores removem auditoria de overlay",
@@ -34741,9 +34741,9 @@
     "cmd": "DELETE",
     "roles": "authenticated",
     "mode": "permissive",
-    "using": "(has_role(( SELECT (SELECT auth.uid()) AS uid), 'admin'::app_role) OR has_role(( SELECT (SELECT auth.uid()) AS uid), 'manager'::app_role))",
+    "using": "has_role((SELECT auth.uid()), 'admin'::app_role) OR (has_role((SELECT auth.uid()), 'manager'::app_role) AND empresa_acessivel(empresa_id))",
     "check": "",
-    "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
+    "src": "supabase/migrations/20261208130000_rls_escopo_empresa_bling_logs_overlay_auditoria.sql"
    },
    {
     "name": "parcelas_acordo_empresa_select",
@@ -52186,6 +52186,7 @@
    "supabase/migrations/20261201153000_fechar_insert_audit_logs.sql",
    "supabase/migrations/20261203190000_rls_ocr_e_fechamentos_exige_papel.sql",
    "supabase/migrations/20261203233000_rls_clientes_escrita_exige_papel.sql",
+   "supabase/migrations/20261208130000_rls_escopo_empresa_bling_logs_overlay_auditoria.sql",
    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
    "supabase/tests/sql/catalogos_tributarios.test.sql",
    "supabase/tests/sql/infra.test.sql",
@@ -71681,7 +71682,7 @@
   {
    "module": "scripts",
    "files": 156,
-   "lines": 51060,
+   "lines": 51074,
    "tables": [
     "9comeca_com_digito",
     "a",
@@ -73491,8 +73492,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1117,
-   "lines": 86374,
+   "files": 1118,
+   "lines": 86420,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -155173,8 +155174,8 @@
     "roles": "authenticated",
     "mode": "permissive",
     "using": "",
-    "check": "(has_role((SELECT auth.uid()), 'admin'::app_role) OR has_role((SELECT auth.uid()), 'financeiro'::app_role))",
-    "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
+    "check": "has_role((SELECT auth.uid()), 'admin'::app_role) OR (has_role((SELECT auth.uid()), 'financeiro'::app_role) AND empresa_acessivel(empresa_id))",
+    "src": "supabase/migrations/20261208130000_rls_escopo_empresa_bling_logs_overlay_auditoria.sql"
    },
    {
     "name": "bling_sync_logs_select",
@@ -155182,9 +155183,9 @@
     "cmd": "SELECT",
     "roles": "authenticated",
     "mode": "permissive",
-    "using": "(has_role((SELECT auth.uid()), 'admin'::app_role) OR has_role((SELECT auth.uid()), 'financeiro'::app_role) OR has_role((SELECT auth.uid()), 'operacional'::app_role))",
+    "using": "has_role((SELECT auth.uid()), 'admin'::app_role) OR ((has_role((SELECT auth.uid()), 'financeiro'::app_role) OR has_role((SELECT auth.uid()), 'operacional'::app_role)) AND empresa_acessivel(empresa_id))",
     "check": "",
-    "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
+    "src": "supabase/migrations/20261208130000_rls_escopo_empresa_bling_logs_overlay_auditoria.sql"
    },
    {
     "name": "bling_webhook_events_admin_select",
@@ -156722,9 +156723,9 @@
     "cmd": "UPDATE",
     "roles": "authenticated",
     "mode": "permissive",
-    "using": "(has_role(( SELECT (SELECT auth.uid()) AS uid), 'admin'::app_role) OR has_role(( SELECT (SELECT auth.uid()) AS uid), 'manager'::app_role))",
-    "check": "(has_role(( SELECT (SELECT auth.uid()) AS uid), 'admin'::app_role) OR has_role(( SELECT (SELECT auth.uid()) AS uid), 'manager'::app_role))",
-    "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
+    "using": "has_role((SELECT auth.uid()), 'admin'::app_role) OR (has_role((SELECT auth.uid()), 'manager'::app_role) AND empresa_acessivel(empresa_id))",
+    "check": "has_role((SELECT auth.uid()), 'admin'::app_role) OR (has_role((SELECT auth.uid()), 'manager'::app_role) AND empresa_acessivel(empresa_id))",
+    "src": "supabase/migrations/20261208130000_rls_escopo_empresa_bling_logs_overlay_auditoria.sql"
    },
    {
     "name": "Gestores inserem auditoria de overlay",
@@ -156733,8 +156734,8 @@
     "roles": "authenticated",
     "mode": "permissive",
     "using": "",
-    "check": "(has_role(( SELECT (SELECT auth.uid()) AS uid), 'admin'::app_role) OR has_role(( SELECT (SELECT auth.uid()) AS uid), 'manager'::app_role))",
-    "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
+    "check": "has_role((SELECT auth.uid()), 'admin'::app_role) OR (has_role((SELECT auth.uid()), 'manager'::app_role) AND empresa_acessivel(empresa_id))",
+    "src": "supabase/migrations/20261208130000_rls_escopo_empresa_bling_logs_overlay_auditoria.sql"
    },
    {
     "name": "Gestores leem auditoria de overlay",
@@ -156742,9 +156743,9 @@
     "cmd": "SELECT",
     "roles": "authenticated",
     "mode": "permissive",
-    "using": "(has_role(( SELECT (SELECT auth.uid()) AS uid), 'admin'::app_role) OR has_role(( SELECT (SELECT auth.uid()) AS uid), 'manager'::app_role))",
+    "using": "has_role((SELECT auth.uid()), 'admin'::app_role) OR (has_role((SELECT auth.uid()), 'manager'::app_role) AND empresa_acessivel(empresa_id))",
     "check": "",
-    "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
+    "src": "supabase/migrations/20261208130000_rls_escopo_empresa_bling_logs_overlay_auditoria.sql"
    },
    {
     "name": "Gestores removem auditoria de overlay",
@@ -156752,9 +156753,9 @@
     "cmd": "DELETE",
     "roles": "authenticated",
     "mode": "permissive",
-    "using": "(has_role(( SELECT (SELECT auth.uid()) AS uid), 'admin'::app_role) OR has_role(( SELECT (SELECT auth.uid()) AS uid), 'manager'::app_role))",
+    "using": "has_role((SELECT auth.uid()), 'admin'::app_role) OR (has_role((SELECT auth.uid()), 'manager'::app_role) AND empresa_acessivel(empresa_id))",
     "check": "",
-    "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
+    "src": "supabase/migrations/20261208130000_rls_escopo_empresa_bling_logs_overlay_auditoria.sql"
    },
    {
     "name": "parcelas_acordo_empresa_select",
@@ -173266,11 +173267,11 @@
     "rls": "enabled",
     "SELECT": [
      "authenticated: public.has_any_role(auth.uid(), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role])",
-     "authenticated: (has_role((SELECT auth.uid()), 'admin'::app_role) OR has_role((SELECT auth.uid()), 'financeiro'::app_role) OR has_role((SELEC …"
+     "authenticated: has_role((SELECT auth.uid()), 'admin'::app_role) OR ((has_role((SELECT auth.uid()), 'financeiro'::app_role) OR has_role((SELE …"
     ],
     "INSERT": [
      "authenticated: public.has_any_role(auth.uid(), ARRAY['admin'::app_role, 'financeiro'::app_role])",
-     "authenticated: (has_role((SELECT auth.uid()), 'admin'::app_role) OR has_role((SELECT auth.uid()), 'financeiro'::app_role))"
+     "authenticated: has_role((SELECT auth.uid()), 'admin'::app_role) OR (has_role((SELECT auth.uid()), 'financeiro'::app_role) AND empresa_acessi …"
     ],
     "UPDATE": [],
     "DELETE": []
@@ -175238,16 +175239,16 @@
    "overlay_rejeicoes_auditoria": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: (has_role(( SELECT (SELECT auth.uid()) AS uid), 'admin'::app_role) OR has_role(( SELECT (SELECT auth.uid()) AS uid), 'manager …"
+     "authenticated: has_role((SELECT auth.uid()), 'admin'::app_role) OR (has_role((SELECT auth.uid()), 'manager'::app_role) AND empresa_acessivel …"
     ],
     "INSERT": [
-     "authenticated: (has_role(( SELECT (SELECT auth.uid()) AS uid), 'admin'::app_role) OR has_role(( SELECT (SELECT auth.uid()) AS uid), 'manager …"
+     "authenticated: has_role((SELECT auth.uid()), 'admin'::app_role) OR (has_role((SELECT auth.uid()), 'manager'::app_role) AND empresa_acessivel …"
     ],
     "UPDATE": [
-     "authenticated: (has_role(( SELECT (SELECT auth.uid()) AS uid), 'admin'::app_role) OR has_role(( SELECT (SELECT auth.uid()) AS uid), 'manager …"
+     "authenticated: has_role((SELECT auth.uid()), 'admin'::app_role) OR (has_role((SELECT auth.uid()), 'manager'::app_role) AND empresa_acessivel …"
     ],
     "DELETE": [
-     "authenticated: (has_role(( SELECT (SELECT auth.uid()) AS uid), 'admin'::app_role) OR has_role(( SELECT (SELECT auth.uid()) AS uid), 'manager …"
+     "authenticated: has_role((SELECT auth.uid()), 'admin'::app_role) OR (has_role((SELECT auth.uid()), 'manager'::app_role) AND empresa_acessivel …"
     ]
    },
    "pagamentos_recorrentes": {
@@ -177297,6 +177298,7 @@
    "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql",
    "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql",
    "supabase/migrations/20261201153000_fechar_insert_audit_logs.sql",
+   "supabase/migrations/20261208130000_rls_escopo_empresa_bling_logs_overlay_auditoria.sql",
    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
    "supabase/tests/sql/lint_function_repairs.test.sql",
    "supabase/tests/sql/rls_multi_empresa.sql",
@@ -196109,7 +196111,7 @@
   },
   "scripts/security/test-canonical-db-gates.mjs": {
    "path": "scripts/security/test-canonical-db-gates.mjs",
-   "lines": 707,
+   "lines": 711,
    "exports": [
     "const EXPECTED_PROJECT_REF",
     "const REQUIRED_MIGRATIONS",
@@ -196165,7 +196167,7 @@
   },
   "scripts/security/test-canonical-db-gates.test.mjs": {
    "path": "scripts/security/test-canonical-db-gates.test.mjs",
-   "lines": 529,
+   "lines": 539,
    "is_test": true,
    "env": [
     "PATH"
@@ -272718,6 +272720,11 @@
    "path": "supabase/migrations/20261203233000_rls_clientes_escrita_exige_papel.sql",
    "lines": 48
   },
+  "supabase/migrations/20261208130000_rls_escopo_empresa_bling_logs_overlay_auditoria.sql": {
+   "path": "supabase/migrations/20261208130000_rls_escopo_empresa_bling_logs_overlay_auditoria.sql",
+   "lines": 46,
+   "uses_service_role": true
+  },
   "supabase/tests/test_harness.js": {
    "path": "supabase/tests/test_harness.js",
    "lines": 454,
@@ -272849,10 +272856,38 @@
   }
  },
  "git": {
-  "sha": "f3ef1ab9a8cb5eec0322f210a2eeaf43e626f29d",
+  "sha": "8e2c548167e640ff31058fc53e89ec6f94eca02d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "8e2c548",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix: escopo por empresa nas policies de bling_sync_logs e overlay_rejeicoes_auditoria (#792)",
+    "files": [
+     "supabase/migrations/20261208130000_rls_escopo_empresa_bling_logs_overlay_auditoria.sql"
+    ]
+   },
+   {
+    "sha": "9db3c82",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(security): remove do baseline as 2 entradas obsoletas de frontend_error_logs (#780)",
+    "files": [
+     "scripts/security/test-canonical-db-gates.mjs",
+     "scripts/security/test-canonical-db-gates.test.mjs"
+    ]
+   },
+   {
+    "sha": "c83d352",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): registro exaustivo das 42 branches e das 9 workflows fantasma (#785)",
+    "files": [
+     "docs/auditoria/BRANCHES_AUDITADAS_2026-12-07.md"
+    ]
+   },
    {
     "sha": "f3ef1ab",
     "date": "2026-12-07",
@@ -273171,33 +273206,6 @@
      "src/pages/AuditLogs.tsx",
      "supabase/migrations/20261201153000_fechar_insert_audit_logs.sql"
     ]
-   },
-   {
-    "sha": "a9e0b50",
-    "date": "2026-12-03",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): Bump actions/download-artifact from 4.3.0 to 8.0.2 (#662)",
-    "files": [
-     ".github/workflows/contexto.yml"
-    ]
-   },
-   {
-    "sha": "2465280",
-    "date": "2026-12-03",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): Bump actions/cache from 5.1.0 to 6.1.0 (#664)",
-    "files": [
-     ".github/workflows/deno-tests.yml"
-    ]
-   },
-   {
-    "sha": "918caad",
-    "date": "2026-12-03",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): Bump actions/dependency-review-action from 4.7.0 to 5.0.1 (#665)",
-    "files": [
-     ".github/workflows/dependency-review.yml"
-    ]
    }
   ],
   "hot_files": [
@@ -273228,6 +273236,22 @@
    [
     ".github/workflows/ci.yml",
     2
+   ],
+   [
+    "supabase/migrations/20261208130000_rls_escopo_empresa_bling_logs_overlay_auditoria.sql",
+    1
+   ],
+   [
+    "scripts/security/test-canonical-db-gates.mjs",
+    1
+   ],
+   [
+    "scripts/security/test-canonical-db-gates.test.mjs",
+    1
+   ],
+   [
+    "docs/auditoria/BRANCHES_AUDITADAS_2026-12-07.md",
+    1
    ],
    [
     "e2e/nfe-fluxo-falhas.e2e.ts",
@@ -273263,22 +273287,6 @@
    ],
    [
     "src/components/bling/BlingFinanceiroPanelFinanceiro.tsx",
-    1
-   ],
-   [
-    "src/components/admin/telemetry/CronJobLogsPanel.tsx",
-    1
-   ],
-   [
-    "src/components/admin/telemetry/__tests__/CronJobLogsPanel.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useCronJobLogs.ts",
-    1
-   ],
-   [
-    "src/components/tributario/historico/DreMensalTab.tsx",
     1
    ]
   ]

@@ -715,7 +715,7 @@
   {
    "arquivo": "scripts/security/test-canonical-db-gates.test.mjs",
    "tipo": "unit",
-   "linhas": 528,
+   "linhas": 538,
    "testa": [
     "scripts/security/test-canonical-db-gates.mjs"
    ],

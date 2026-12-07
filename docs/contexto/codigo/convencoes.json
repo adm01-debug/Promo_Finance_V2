@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: escopo por empresa nas policies de bling_sync_logs e overlay_rejeicoes_auditoria (#792)",
+   "fix(security): remove do baseline as 2 entradas obsoletas de frontend_error_logs (#780)",
+   "docs(auditoria): registro exaustivo das 42 branches e das 9 workflows fantasma (#785)",
    "fix(tributario): avisa na tela quando falta certificado digital ativo (#783)",
-   "fix(bling): tipa contas do painel financeiro como BlingContaFinanceira[] (#773)",
-   "feat: painel de execuções dos jobs agendados na telemetria (#779)",
-   "feat: aba DRE Mensal no Histórico Financeiro Tributário (vw_dre_mensal com tela) (#790)",
-   "feat: painel de validações de IP/país do login em Telemetria (auth_logs com tela) (#789)"
+   "fix(bling): tipa contas do painel financeiro como BlingContaFinanceira[] (#773)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

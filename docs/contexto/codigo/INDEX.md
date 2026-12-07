@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f3ef1ab9a8cb5eec0322f210a2eeaf43e626f29d` (2026-12-07T09:19:56Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8e2c548167e640ff31058fc53e89ec6f94eca02d` (2026-12-07T10:57:23Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2740), SQL (1192), Markdown (238), JSON (96), JavaScript (86), Python (46), Shell (29), YAML (26)
+- linguagens: TypeScript (2740), SQL (1193), Markdown (239), JSON (96), JavaScript (86), Python (46), Shell (29), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4509 |
+| arquivos_total | 4511 |
 | arquivos_codigo | 2870 |
-| linhas_codigo | 505476 |
+| linhas_codigo | 505490 |
 | rotas | 132 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -46,12 +46,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 296 |
 | edge_functions | 114 |
 | tabelas | 321 |
-| migrations | 1117 |
+| migrations | 1118 |
 | cron_jobs | 30 |
 | testes | 742 |
 | workflows | 20 |
 | scripts | 119 |
-| docs_md | 238 |
+| docs_md | 239 |
 
 ## Onde ficam as coisas
 - telas: src/pages (129)
@@ -483,16 +483,16 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - scripts/integrity/baseline/expected-policies.json (19)
 - bun.lock (18)
 - package.json (17)
-- supabase/functions/_shared/contract-coverage_test.ts (10)
 - docs/receitafederal/PLANO_100_ETAPAS_RT_RFB.md (9)
 - docs/receitafederal/PLANO_CONFORMIDADE_RT_RECEITAFEDERAL_100_ETAPAS.md (9)
 - src/integrations/supabase/types.ts (9)
+- supabase/functions/_shared/contract-coverage_test.ts (9)
 - src/App.tsx (8)
 - supabase/config.toml (8)
 - supabase/functions/asaas-webhook/index.ts (8)
-- supabase/functions/n8n-callback/index.ts (8)
 - scripts/integrity/baseline/expected-crons.json (7)
 - src/components/layout/sidebar/SidebarNavGroups.tsx (7)
+- src/hooks/useImportacaoXMLNFe.ts (7)
 
 ## Workflows
 - `actionlint.yml` — Workflow Linter (actionlint + zizmor) (pull_request, push, workflow_dispatch)
@@ -650,10 +650,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/contract-conformance-summary.md` — Conformidade de Contratos — Edge Functions (117 linhas)
 - `docs/prod-readiness.md` — Prontidão para produção — Promo_Finance_V2 (907 linhas)
 - `docs/testing-architecture.md` — Freight Quest Testing Architecture (38 linhas)
-- subpastas de docs/: docs/archive (16), docs/agentes (13), docs/receitafederal (11), docs/guides (9), docs/qa (7), docs/execucao-cline (5), docs/runbooks (5), docs/auditoria (4), docs/auditoria-financeira-20260910 (2), docs/ci (2), docs/contexto (2), docs/migracao (2), docs/adr (1), docs/api (1), docs/auditoria-20260912 (1), docs/evidencias (1)
+- subpastas de docs/: docs/archive (16), docs/agentes (13), docs/receitafederal (11), docs/guides (9), docs/qa (7), docs/auditoria (5), docs/execucao-cline (5), docs/runbooks (5), docs/auditoria-financeira-20260910 (2), docs/ci (2), docs/contexto (2), docs/migracao (2), docs/adr (1), docs/api (1), docs/auditoria-20260912 (1), docs/evidencias (1)
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-07 `8e2c548` fix: escopo por empresa nas policies de bling_sync_logs e overlay_rejeicoes_auditoria (#792)
+- 2026-12-07 `9db3c82` fix(security): remove do baseline as 2 entradas obsoletas de frontend_error_logs (#780)
+- 2026-12-07 `c83d352` docs(auditoria): registro exaustivo das 42 branches e das 9 workflows fantasma (#785)
 - 2026-12-07 `f3ef1ab` fix(tributario): avisa na tela quando falta certificado digital ativo (#783)
 - 2026-12-07 `3a582f7` fix(bling): tipa contas do painel financeiro como BlingContaFinanceira[] (#773)
 - 2026-12-07 `c9cb2f0` feat: painel de execuções dos jobs agendados na telemetria (#779)
@@ -666,9 +669,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-07 `710dd84` fix(ci): check obrigatorio nao pode ter filtro de paths (#793)
 - 2026-12-06 `321d501` fix(ci): destrava o merge das PRs (CodeQL em mudança de workflow + 2 advisories do bun audit) (#778)
 - 2026-12-06 `7c57321` chore(docs): incorpora o estado real do CI que ficou órfão na branch automation/estado-real (#771)
-- 2026-12-06 `068ff65` docs: auditoria de UX e navegabilidade (160 melhorias priorizadas) (#769)
-- 2026-12-06 `763a0d3` feat: telas prontas de admin e financeiro passam a aparecer no menu (#765)
-- 2026-12-06 `9bcbf0a` feat: tela para reprocessar webhooks que falharam (webhook-replay) (#764)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

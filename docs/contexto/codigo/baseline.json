@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f3ef1ab9a8cb5eec0322f210a2eeaf43e626f29d",
+  "commit": "8e2c548167e640ff31058fc53e89ec6f94eca02d",
   "branch": "main",
-  "data_commit": "2026-12-07T09:19:56Z",
+  "data_commit": "2026-12-07T10:57:23Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "8e2c548",
+    "data": "2026-12-07",
+    "assunto": "fix: escopo por empresa nas policies de bling_sync_logs e overlay_rejeicoes_auditoria (#792)"
+   },
+   {
+    "sha": "9db3c82",
+    "data": "2026-12-07",
+    "assunto": "fix(security): remove do baseline as 2 entradas obsoletas de frontend_error_logs (#780)"
+   },
+   {
+    "sha": "c83d352",
+    "data": "2026-12-07",
+    "assunto": "docs(auditoria): registro exaustivo das 42 branches e das 9 workflows fantasma (#785)"
+   },
    {
     "sha": "f3ef1ab",
     "data": "2026-12-07",
@@ -116,24 +131,9 @@
     "sha": "155f673",
     "data": "2026-12-04",
     "assunto": "fix(db): escrita em clientes passa a exigir papel (etapa 041) (#713)"
-   },
-   {
-    "sha": "d2a4b70",
-    "data": "2026-12-03",
-    "assunto": "fix(deps): DOMPurify 3.4.18 -> 3.5.0 (GHSA-hrxw-jjj6-2g2j) (#715)"
-   },
-   {
-    "sha": "714a945",
-    "data": "2026-12-03",
-    "assunto": "fix(edge): resolverEmpresaDoUsuario em _shared, alerta do Bling com destinatário e source sem handler reagendado (etapas"
-   },
-   {
-    "sha": "d45e2ca",
-    "data": "2026-12-03",
-    "assunto": "fix(ci): Gates #28/#29 de integridade rodam no CI em modo diagnóstico (#710)"
    }
   ],
-  "arquivos_mudados_7d": 1134,
+  "arquivos_mudados_7d": 1133,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -148,11 +148,11 @@
     "mudancas": 166
    },
    {
-    "pasta": "supabase/functions/_shared",
-    "mudancas": 155
+    "pasta": "src/pages/tributario",
+    "mudancas": 154
    },
    {
-    "pasta": "src/pages/tributario",
+    "pasta": "supabase/functions/_shared",
     "mudancas": 154
    },
    {
@@ -218,10 +218,6 @@
     "mudancas": 17
    },
    {
-    "arquivo": "supabase/functions/_shared/contract-coverage_test.ts",
-    "mudancas": 10
-   },
-   {
     "arquivo": "docs/receitafederal/PLANO_100_ETAPAS_RT_RFB.md",
     "mudancas": 9
    },
@@ -234,6 +230,10 @@
     "mudancas": 9
    },
    {
+    "arquivo": "supabase/functions/_shared/contract-coverage_test.ts",
+    "mudancas": 9
+   },
+   {
     "arquivo": "src/App.tsx",
     "mudancas": 8
    },
@@ -243,10 +243,6 @@
    },
    {
     "arquivo": "supabase/functions/asaas-webhook/index.ts",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "supabase/functions/n8n-callback/index.ts",
     "mudancas": 8
    },
    {
@@ -267,6 +263,10 @@
    },
    {
     "arquivo": "supabase/functions/bitrix24-webhook/index.ts",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "supabase/functions/n8n-callback/index.ts",
     "mudancas": 7
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4509,
+  "arquivos_total": 4511,
   "arquivos_codigo": 2870,
-  "linhas_codigo": 505476,
+  "linhas_codigo": 505490,
   "rotas": 132,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -326,12 +326,12 @@
   "hooks": 296,
   "edge_functions": 114,
   "tabelas": 321,
-  "migrations": 1117,
+  "migrations": 1118,
   "cron_jobs": 30,
   "testes": 742,
   "workflows": 20,
   "scripts": 119,
-  "docs_md": 238
+  "docs_md": 239
  },
  "por_pasta": {
   "docs/auditoria-20260912": {
@@ -632,7 +632,7 @@
   },
   "scripts/security": {
    "arquivos": 13,
-   "linhas": 4515
+   "linhas": 4529
   },
   "scripts/simular-observabilidade-digest.ts": {
    "arquivos": 1,
@@ -834,7 +834,7 @@
   },
   {
    "arquivo": "scripts/security/test-canonical-db-gates.mjs",
-   "linhas": 706
+   "linhas": 710
   },
   {
    "arquivo": "src/hooks/useImportacaoXMLNFe.ts",

@@ -4,8 +4,8 @@
  "stack": {
   "linguagens": [
    "TypeScript (2740)",
-   "SQL (1192)",
-   "Markdown (238)",
+   "SQL (1193)",
+   "Markdown (239)",
    "JSON (96)",
    "JavaScript (86)",
    "Python (46)",
@@ -1278,16 +1278,16 @@
    "arquivos_md": 7
   },
   {
+   "pasta": "docs/auditoria",
+   "arquivos_md": 5
+  },
+  {
    "pasta": "docs/execucao-cline",
    "arquivos_md": 5
   },
   {
    "pasta": "docs/runbooks",
    "arquivos_md": 5
-  },
-  {
-   "pasta": "docs/auditoria",
-   "arquivos_md": 4
   },
   {
    "pasta": "docs/auditoria-financeira-20260910",
