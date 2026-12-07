@@ -11,10 +11,19 @@ on:
   workflow_dispatch: {}
 
 # Cancela runs anteriores do mesmo branch/PR para economizar minutos de runner.
-# Em pushes para main usamos o SHA para nunca cancelar duas merges distintas.
+# Em main o grupo e a ref, nao o SHA: 1 push por merge significa que um dia de
+# 74 merges abria 74 runs, cada um com os 8 jobs obrigatorios, e os runners do
+# repositorio (concorrencia limitada) ficavam todos ocupados por commits que ja
+# estavam superados — o PR em revisao esperava na fila atras deles. Com
+# `cancel-in-progress` em main, cada push cancela o run anterior e o commit que
+# sobrevive e sempre a ponta da main: o codigo testado e o que esta de fato
+# publicado. Verificacao de qualquer commit intermediario continua possivel por
+# `workflow_dispatch` na ref desejada.
+#
+# O grupo continua incluindo a ref, entao main e branch de PR nunca se cancelam.
 concurrency:
-  group: ci-${{ github.ref }}-${{ github.event_name == 'push' && github.sha || 'pr' }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: ci-${{ github.ref }}-${{ github.event_name == 'push' && 'main' || 'pr' }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
