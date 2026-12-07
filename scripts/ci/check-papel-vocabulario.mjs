@@ -42,6 +42,8 @@ const IGNORAR = new Set(['src/integrations/supabase/types.ts']);
  */
 const MIGRATIONS_DE_MIGRACAO = new Set([
   'supabase/migrations/20261210130000_policies_vocabulario_unico.sql',
+  // Etapa 022: varre o rotulo para provar que sobrou zero antes do DROP.
+  'supabase/migrations/20261214001000_aposenta_rotulos_app_role.sql',
 ]);
 
 /**
