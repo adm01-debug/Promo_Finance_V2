@@ -30,6 +30,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
+import { N8nDispatchLogsPanel } from '@/components/admin/N8nDispatchLogsPanel';
 import {
   useN8nWorkflowConfigs,
   type N8nWorkflowConfig,
@@ -192,6 +193,8 @@ export function N8nWorkflowConfigsPanel() {
             </div>
           ))}
       </CardContent>
+
+      <N8nDispatchLogsPanel configs={configs} />
 
       <Dialog open={formAberto} onOpenChange={setFormAberto}>
         <DialogContent className="max-w-lg">
