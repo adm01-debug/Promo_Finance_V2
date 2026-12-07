@@ -39,12 +39,14 @@ export function useSsoUserGroups() {
       const provMap = new Map((provs.data ?? []).map((p) => [p.id, p]));
 
       const grupos = await supabaseDyn
-        .from<SsoUserGroupsRow>('sso_user_groups')
+        .from('sso_user_groups')
         .select('user_id, provider_id, groups, matched_group, matched_role, last_synced_at')
         .order('last_synced_at', { ascending: false })
         .limit(SSO_USER_GROUPS_LIMIT);
       if (grupos.error) throw new Error(grupos.error.message);
-      const linhas = (grupos.data ?? []).filter((g) => provMap.has(g.provider_id));
+      const linhas = ((grupos.data ?? []) as unknown as SsoUserGroupsRow[]).filter((g) =>
+        provMap.has(g.provider_id)
+      );
 
       const ids = [...new Set(linhas.map((g) => g.user_id))];
       const perfis = new Map<string, { email: string | null; nome: string | null }>();
