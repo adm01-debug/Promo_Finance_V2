@@ -798,12 +798,15 @@ async function main() {
   });
 
   if (soCegos) {
-    // "nao consegui olhar" precisa de gente (a issue existe para isso), mas NAO e
-    // regressao — um run vermelho a cada 6 h por falta de escopo ensina a ignorar o
-    // vermelho. O job sai verde com aviso; a credencial de leitura administrativa
-    // dedicada e o que fecha o ponto cego de verdade.
+    // "nao consegui olhar" precisa de gente (a issue existe para isso). Sem credencial
+    // dedicada NAO e regressao — um run vermelho a cada 6 h por falta de escopo ensina a
+    // ignorar o vermelho, entao o job sai verde com aviso. COM a credencial dedicada o
+    // ponto cego so pode significar PAT expirado/revogado (etapa 082): aí um verde seria
+    // falso OK do mesmo jeito que a divergencia nao lida.
     console.log(`::warning::Perimetro com ${naoVerificaveis.length} ponto(s) cego(s) e nenhuma divergencia lida. Ver issue [settings-guard].`);
-    return;
+    if (!TEM_ADMIN_DEDICADO) return;
+    console.log(`::error::Ponto cego com credencial administrativa dedicada (${fonteDaLeituraAdmin()}). Renove o secret SETTINGS_GUARD_TOKEN.`);
+    process.exit(1);
   }
   process.exit(1);
 }

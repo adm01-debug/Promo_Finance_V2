@@ -147,10 +147,18 @@ export const handler = async (req: Request) => {
       error_message: mensagemErro(e),
       context: contextoErro(e),
     });
-    return problem(req, 'INTERNAL', (e as Error).message, undefined, undefined, undefined, {
-      ...corsHeadersComSegredoPara(req),
-      'Content-Type': 'application/json',
-    });
+    return problem(
+      req,
+      'INTERNAL',
+      'Erro interno ao calcular as metricas de SLO.',
+      undefined,
+      undefined,
+      undefined,
+      {
+        ...corsHeadersComSegredoPara(req),
+        'Content-Type': 'application/json',
+      }
+    );
   }
 };
 

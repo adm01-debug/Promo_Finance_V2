@@ -14,9 +14,12 @@ const chromiumLaunchOptions = chromiumExecutablePath
 
 export default defineConfig({
   testDir: './e2e',
-  testMatch: ['**/auth/login.e2e.ts', '**/auth/admin-rbac.e2e.ts', '**/visual-theme.e2e.ts'],
+  testMatch: ['**/auth/login.e2e.ts', '**/auth/admin-rbac.e2e.ts', '**/auth-visual.e2e.ts'],
   testIgnore: ['**/auth/auth.setup.ts', '**/auth/logout-real.e2e.ts'],
-  grepInvert: /RBAC › usuário autenticado sem perfil admin|Regressão visual — Telas autenticadas/,
+  // Etapa 89: a regressão visual autenticada virou spec própria
+  // (visual-theme-autenticado.e2e.ts) e o login visual saiu do arquivo
+  // compartilhado para auth-visual.e2e.ts. Sem exclusão por título: o gate
+  // crítico deixa de esconder caso por configuração.
   fullyParallel: false,
   workers: 1,
   forbidOnly: !!process.env.CI,

@@ -142,7 +142,7 @@ export function AdvancedSearchPopover({
           )}
         </Button>
       </PopoverTrigger>
-      <PopoverContent align="start" className="w-[380px] p-0">
+      <PopoverContent align="start" className="w-[min(380px,calc(100vw-2rem))] p-0">
         <div className="p-3 border-b space-y-2">
           <div className="relative">
             <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />

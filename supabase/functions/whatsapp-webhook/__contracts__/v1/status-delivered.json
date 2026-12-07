@@ -15,5 +15,14 @@
     "status": "delivered",
     "from": "5511999990000"
   },
-  "efeitos": ["PATCH execucoes_cobranca"]
+  "efeitos": [
+    "PATCH historico_cobranca"
+  ],
+  "linhas": {
+    "historico_cobranca": [
+      {
+        "id": "h1"
+      }
+    ]
+  }
 }

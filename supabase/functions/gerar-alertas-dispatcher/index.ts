@@ -87,7 +87,7 @@ Deno.serve(
       return problem(
         req,
         'INTERNAL',
-        (err as Error).message,
+        'Erro interno ao despachar os alertas.',
         undefined,
         { request_id: requestId },
         undefined,

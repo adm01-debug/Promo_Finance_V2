@@ -26,6 +26,22 @@ mismatched AS (
   JOIN active a ON a.jobname = e.jobname
   WHERE a.schedule <> e.schedule
 ),
+unexpected AS (
+  -- E-219: o baseline é inventário fechado. Job ativo que ninguém declarou é
+  -- shim de replay, teste esquecido ou criação manual — todos já produziram
+  -- incidente (ver 'enviar-digest-conformidade-diario').
+  SELECT string_agg(a.jobname, ',') AS list
+  FROM active a
+  WHERE NOT EXISTS (SELECT 1 FROM expected e WHERE e.jobname = a.jobname)
+),
+placeholder AS (
+  -- Comando que não faz nada (`SELECT 1;` e afins) reporta sucesso todo dia e
+  -- mascara a falha do job real que ele deveria substituir.
+  SELECT string_agg(a.jobname, ',') AS list
+  FROM active a
+  JOIN cron.job j ON j.jobname = a.jobname
+  WHERE regexp_replace(lower(j.command), '[\s;]', '', 'g') IN ('select1')
+),
 counts AS (
   SELECT
     (SELECT count(*) FROM active)                   AS n_active,
@@ -48,6 +64,16 @@ SELECT * FROM (
          CASE WHEN list IS NULL THEN 'pass' ELSE 'fail' END,
          'exact', COALESCE(list,'-'), 'schedules divergentes: ' || COALESCE(list,'')
     FROM mismatched
+  UNION ALL
+  SELECT 'crons.sem_job_inesperado',
+         CASE WHEN list IS NULL THEN 'pass' ELSE 'fail' END,
+         'nenhum', COALESCE(list,'-'), 'ativos fora do baseline: ' || COALESCE(list,'')
+    FROM unexpected
+  UNION ALL
+  SELECT 'crons.sem_comando_placeholder',
+         CASE WHEN list IS NULL THEN 'pass' ELSE 'fail' END,
+         'nenhum', COALESCE(list,'-'), 'jobs que só fazem SELECT 1: ' || COALESCE(list,'')
+    FROM placeholder
   UNION ALL
   SELECT 'crons.recent_activity',
          CASE WHEN recent_runs > 0 THEN 'pass' ELSE 'unverified' END,

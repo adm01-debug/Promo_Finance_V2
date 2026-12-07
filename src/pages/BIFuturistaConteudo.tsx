@@ -262,6 +262,8 @@ export function BIFuturistaConteudo({
           variant="outline"
           size="sm"
           className="bg-background/50 backdrop-blur-sm border-border gap-2"
+          disabled
+          title="A exportação das visões de BI ainda não foi implantada."
         >
           <Download className="w-4 h-4" /> Exportar BI
         </Button>

@@ -24,6 +24,7 @@ import { ConflitoVersaoError } from '@/lib/optimistic-lock';
 import { useUnsavedChangesGuard } from '@/components/navigation/unsaved-guard-context';
 import { navigateWithUnsavedGuard } from '@/lib/unsaved-guard';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { CustomFieldsPanel } from '@/components/custom-fields/CustomFieldsPanel';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -383,6 +384,8 @@ export function ContaPagarForm({ open, onOpenChange, conta }: ContaPagarFormProp
             requestClose={requestClose}
             isPending={isPending}
           />
+
+          <CustomFieldsPanel entityType="contas_pagar" entityId={conta?.id} />
         </DialogContent>
       </Dialog>
     </>

@@ -211,6 +211,8 @@ export default function Compras() {
           <Button
             variant="outline"
             className="h-12 px-4 rounded-xl border-line-2 bg-background/40 gap-2 font-bold"
+            disabled
+            title="Os filtros avançados de compras ainda não foram implantados; use a busca por fornecedor ou ID."
           >
             <Filter className="h-4 w-4" /> Filtros Avançados
           </Button>

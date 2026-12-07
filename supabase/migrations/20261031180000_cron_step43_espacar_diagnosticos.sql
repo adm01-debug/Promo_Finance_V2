@@ -3,19 +3,16 @@
 -- Esta migration registra as alterações para rastreabilidade.
 
 -- detect-query-regressions: */5 → */30 min (~8.650 chamadas/semana → ~1.440)
-SELECT cron.alter_job(
-  (SELECT jobid FROM cron.job WHERE jobname = 'detect-query-regressions-5min'),
+SELECT cron.alter_job(j.jobid,
   schedule := '*/30 * * * *'
-);
+) FROM cron.job j WHERE j.jobname = 'detect-query-regressions-5min';
 
 -- capture-slow-queries: */15 → horário (~2.884 → ~168 chamadas/semana)
-SELECT cron.alter_job(
-  (SELECT jobid FROM cron.job WHERE jobname = 'capture-slow-queries'),
+SELECT cron.alter_job(j.jobid,
   schedule := '0 * * * *'
-);
+) FROM cron.job j WHERE j.jobname = 'capture-slow-queries';
 
 -- monitorar-erros-frontend: */15 → */30 min (~2.920 → ~1.440 chamadas/semana)
-SELECT cron.alter_job(
-  (SELECT jobid FROM cron.job WHERE jobname = 'monitorar-erros-frontend'),
+SELECT cron.alter_job(j.jobid,
   schedule := '*/30 * * * *'
-);
+) FROM cron.job j WHERE j.jobname = 'monitorar-erros-frontend';

@@ -177,3 +177,28 @@ export async function withTimeout<T>(
     throw err;
   }
 }
+
+/**
+ * `fetch` + leitura do corpo sob o MESMO AbortController.
+ *
+ * Lê o corpo dentro do mesmo try/finally do fetch — limpar o timer logo
+ * após fetch() resolver (que só espera os headers) deixava a leitura do
+ * corpo sem proteção do AbortController caso a resposta travasse a meio
+ * do stream. Complementa `withTimeout`, que serve a quem só precisa dos
+ * headers (streaming); `withTimeout` continua com a semântica original.
+ */
+export async function fetchComTimeout(
+  url: string,
+  init: RequestInit,
+  timeoutMs = 20000
+): Promise<{ response: Response; text: string }> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const response = await fetch(url, { ...init, signal: controller.signal });
+    const text = await response.text();
+    return { response, text };
+  } finally {
+    clearTimeout(timer);
+  }
+}

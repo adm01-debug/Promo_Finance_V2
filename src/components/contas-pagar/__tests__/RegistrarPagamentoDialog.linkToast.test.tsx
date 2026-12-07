@@ -9,7 +9,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 const mocks = vi.hoisted(() => ({
   toastPaymentSuccess: vi.fn(),
-  update: vi.fn(),
+  rpc: vi.fn(),
 }));
 
 vi.mock('@/hooks/useAprovacoes', () => ({
@@ -19,12 +19,10 @@ vi.mock('@/hooks/useAprovacoes', () => ({
 vi.mock('@/hooks/useFinancialData', () => ({ useContasBancarias: () => ({ data: [] }) }));
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
-    from: () => ({
-      update: (...args: unknown[]) => {
-        mocks.update(...args);
-        return { eq: () => Promise.resolve({ error: null }) };
-      },
-    }),
+    rpc: (...args: unknown[]) => {
+      mocks.rpc(...args);
+      return Promise.resolve({ error: null });
+    },
   },
 }));
 vi.mock('@/lib/toast-confetti', () => ({ toastPaymentSuccess: mocks.toastPaymentSuccess }));
@@ -59,7 +57,7 @@ describe('RegistrarPagamentoDialog — toast com link (N-077)', () => {
     fireEvent.submit(document.querySelector('form') as HTMLFormElement);
 
     await waitFor(() => expect(mocks.toastPaymentSuccess).toHaveBeenCalled());
-    expect(mocks.update).toHaveBeenCalled();
+    expect(mocks.rpc).toHaveBeenCalledWith('registrar_pagamento_titulo', expect.any(Object));
     expect(mocks.toastPaymentSuccess).toHaveBeenCalledWith(expect.any(String), {
       label: 'Ver conta',
       to: '/contas-pagar?highlight=cp-42',

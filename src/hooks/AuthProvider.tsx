@@ -36,7 +36,7 @@ const ROLE_ALIASES: Partial<Record<RawAppRole, AppRole>> = {
   visualizador: 'visualizador',
 };
 
-function normalizeRole(role: RawAppRole | string | null): AppRole | null {
+export function normalizeRole(role: RawAppRole | string | null): AppRole | null {
   if (!role) return null;
   return ROLE_ALIASES[role as RawAppRole] ?? null;
 }

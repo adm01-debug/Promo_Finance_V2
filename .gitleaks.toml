@@ -44,3 +44,15 @@ regexes = [
 '''eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9''',
 '''AbCdEfGhIjKlMnOpQrStUv_12345678''',
 ]
+
+[[allowlists]]
+description = "Nomes de chave do vault lidos em cron migrations (SELECT valor FROM integration_secrets WHERE chave = '...') casam generic-api-key por entropia, mas sao identificadores publicos, nao o segredo"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = [
+  '''supabase/migrations/''',
+]
+regexes = [
+  '''p13_resumo_executivo_semanal''',
+  '''p13_gerar_acoes_recomendadas''',
+]

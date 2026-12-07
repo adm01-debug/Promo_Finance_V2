@@ -131,6 +131,9 @@ export default function Fornecedores() {
   }, [fornecedores, searchTerm, statusFilter, estadoFilter]);
 
   const hasActiveFilters = statusFilter !== 'all' || estadoFilter !== 'all';
+  // A filtragem é no servidor: `fornecedores` já vem filtrado, então o estado vazio
+  // distingue "base vazia" de "busca sem correspondência" por filtro ativo.
+  const filtroAtivo = hasActiveFilters || debouncedSearch.trim().length > 0;
 
   const clearFilters = () => {
     setSearchTerm('');
@@ -291,12 +294,12 @@ export default function Fornecedores() {
                     <EmptyState
                       icon={<Package className="h-8 w-8 text-muted-foreground" />}
                       title={
-                        fornecedores.length === 0
+                        !filtroAtivo
                           ? 'Nenhum fornecedor cadastrado'
                           : 'Nenhum fornecedor encontrado'
                       }
                       description={
-                        fornecedores.length === 0
+                        !filtroAtivo
                           ? 'Comece adicionando seu primeiro fornecedor'
                           : 'Tente ajustar os filtros de busca'
                       }

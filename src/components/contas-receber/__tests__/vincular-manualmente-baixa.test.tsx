@@ -35,8 +35,9 @@ let termoServidor: string | null = null;
 
 const consultar = () => {
   if (erroLeitura) return { data: null, error: erroLeitura };
-  const dados = termoServidor
-    ? linhas.filter((l) => `${l.cliente_nome} ${l.descricao}`.toLowerCase().includes(termoServidor))
+  const termo = termoServidor;
+  const dados = termo
+    ? linhas.filter((l) => `${l.cliente_nome} ${l.descricao}`.toLowerCase().includes(termo))
     : linhas;
   return { data: dados, error: null };
 };

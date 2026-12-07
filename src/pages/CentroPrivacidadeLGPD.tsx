@@ -13,6 +13,7 @@ import {
 } from '@/components/ui/select';
 import { Shield, FileDown, Eye, Trash2, Edit3, UserX, Loader2, Download } from 'lucide-react';
 import { useSolicitacoesLGPD, type TipoSolicitacaoLGPD } from '@/hooks/useSolicitacoesLGPD';
+import { RetencaoDadosPanel } from '@/components/configuracoes/RetencaoDadosPanel';
 
 const TIPOS: Array<{
   value: TipoSolicitacaoLGPD;
@@ -199,6 +200,8 @@ export function CentroPrivacidadeLGPD() {
           )}
         </CardContent>
       </Card>
+
+      <RetencaoDadosPanel />
     </div>
   );
 }

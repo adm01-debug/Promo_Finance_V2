@@ -35,6 +35,7 @@
   { "jobname": "reprocessar-creditos-ibscbs", "schedule": "20 * * * *" },
   { "jobname": "sefaz-dfe-dispatcher-15min", "schedule": "*/15 * * * *" },
   { "jobname": "sefaz-observability-hourly", "schedule": "15 * * * *" },
+  { "jobname": "sincronizar-espelho-fontes", "schedule": "0 */4 * * *" },
   { "jobname": "snapshot-table-bloat-daily", "schedule": "30 2 * * *" },
   { "jobname": "sync-aliquota-referencia-municipio", "schedule": "50 8 * * 0" },
   { "jobname": "sync-aliquota-referencia-uf", "schedule": "20 8 * * *" },

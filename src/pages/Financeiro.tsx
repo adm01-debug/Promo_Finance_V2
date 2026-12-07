@@ -26,6 +26,7 @@ import { useContasReceber } from '@/hooks/financial/useContasReceber';
 import { useBoletos } from '@/hooks/useBoletos';
 import { QueryErrorState } from '@/components/ui/query-boundary';
 import { valorRecebidoEfetivo } from '@/lib/financeiro/valor-recebido-efetivo';
+import { estaEmAberto, estaEmAtraso, estaQuitado } from '@/lib/financeiro/status-titulo';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -77,7 +78,7 @@ export default function Financeiro() {
 
   const kpis = useMemo(() => {
     const toPay = (contasPagar ?? [])
-      .filter((c) => c.status === 'pendente' || c.status === 'atrasado' || c.status === 'vencido')
+      .filter((c) => estaEmAberto(c, 'contas_pagar'))
       .reduce((acc, c) => acc + (c.valor ?? 0), 0);
 
     const paidThisMonth = (contasPagar ?? [])
@@ -88,14 +89,13 @@ export default function Financeiro() {
       .reduce((acc, c) => acc + (c.valor_pago ?? c.valor ?? 0), 0);
 
     const toReceive = (contasReceber ?? [])
-      .filter((c) => c.status === 'pendente' || c.status === 'atrasado' || c.status === 'vencido')
+      .filter((c) => estaEmAberto(c, 'contas_receber'))
       .reduce((acc, c) => acc + (c.valor ?? 0), 0);
 
     const receivedThisMonth = (contasReceber ?? [])
       .filter(
         (c) =>
-          c.status === 'recebido' &&
-          c.data_recebimento?.startsWith(new Date().toISOString().slice(0, 7))
+          estaQuitado(c) && c.data_recebimento?.startsWith(new Date().toISOString().slice(0, 7))
       )
       .reduce((acc, c) => acc + valorRecebidoEfetivo(c), 0);
 
@@ -110,14 +110,14 @@ export default function Financeiro() {
 
   const topVencidosPagar = useMemo(() => {
     return (contasPagar ?? [])
-      .filter((c) => (c.status === 'atrasado' || c.status === 'vencido') && c.data_vencimento)
+      .filter((c) => estaEmAtraso(c, 'contas_pagar') && c.data_vencimento)
       .sort((a, b) => (a.data_vencimento ?? '').localeCompare(b.data_vencimento ?? ''))
       .slice(0, 5);
   }, [contasPagar]);
 
   const topVencidosReceber = useMemo(() => {
     return (contasReceber ?? [])
-      .filter((c) => (c.status === 'atrasado' || c.status === 'vencido') && c.data_vencimento)
+      .filter((c) => estaEmAtraso(c, 'contas_receber') && c.data_vencimento)
       .sort((a, b) => (a.data_vencimento ?? '').localeCompare(b.data_vencimento ?? ''))
       .slice(0, 5);
   }, [contasReceber]);

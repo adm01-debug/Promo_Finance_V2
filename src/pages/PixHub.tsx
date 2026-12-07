@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { QrCode, LayoutDashboard, FileStack, ShieldCheck, Download, Plus } from 'lucide-react';
 import { PixDashboardRealtime } from '@/components/pix-hub/PixDashboardRealtime';
@@ -29,10 +30,13 @@ export default function PixHub() {
         </div>
         <div className="flex items-center gap-2">
           <Button
+            asChild
             variant="outline"
             className="gap-2 border-primary/20 bg-primary/5 text-primary hover:bg-primary/10"
           >
-            <Download className="h-4 w-4" /> Conciliação
+            <Link to="/conciliacao">
+              <Download className="h-4 w-4" /> Conciliação
+            </Link>
           </Button>
           <Button
             onClick={() => setReceiveDialogOpen(true)}

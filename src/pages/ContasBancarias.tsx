@@ -30,6 +30,7 @@ import { EmptyState } from '@/components/ui/micro-interactions';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { LoadingSkeleton } from '@/components/ui/loading-skeleton';
 import { supabase } from '@/integrations/supabase/client';
+import { importarExtratoParaBanco } from '@/lib/conciliacao/importar-extrato-banco';
 import { useQueryClient } from '@tanstack/react-query';
 import { toastDeleteWithUndo } from '@/lib/toast-with-undo';
 import { toast } from 'sonner';
@@ -73,6 +74,8 @@ export default function ContasBancarias() {
   const [transferenciaOpen, setTransferenciaOpen] = useState(false);
   const [regrasOpen, setRegrasOpen] = useState(false);
   const [importarOpen, setImportarOpen] = useState(false);
+  // Conta de destino do extrato: a importacao precisa dela para gravar.
+  const [contaImportacao, setContaImportacao] = useState<string>('');
 
   const queryClient = useQueryClient();
 
@@ -149,7 +152,13 @@ export default function ContasBancarias() {
           <Button
             variant="outline"
             size="sm"
-            onClick={() => setImportarOpen(true)}
+            onClick={() => {
+              if (!contaImportacao) {
+                const primeira = contasFiltradas.find((c) => c.ativo) ?? contasFiltradas[0];
+                if (primeira) setContaImportacao(primeira.id);
+              }
+              setImportarOpen(true);
+            }}
             className="gap-2 h-10 rounded-xl border-line-2 hover:bg-card/5 transition-all"
           >
             <Upload className="h-4 w-4 text-primary" />
@@ -208,6 +217,26 @@ export default function ContasBancarias() {
             {empresas.map((e) => (
               <SelectItem key={e.id} value={e.id}>
                 {e.nome_fantasia || e.razao_social}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+
+        <Label id="conta-importacao-label" htmlFor="conta-importacao">
+          Conta para importar extrato:
+        </Label>
+        <Select value={contaImportacao} onValueChange={setContaImportacao}>
+          <SelectTrigger
+            id="conta-importacao"
+            aria-labelledby="conta-importacao-label"
+            className="w-[250px]"
+          >
+            <SelectValue placeholder="Selecione a conta" />
+          </SelectTrigger>
+          <SelectContent>
+            {contasFiltradas.map((c) => (
+              <SelectItem key={c.id} value={c.id}>
+                {c.banco} - {c.conta}
               </SelectItem>
             ))}
           </SelectContent>
@@ -300,12 +329,29 @@ export default function ContasBancarias() {
       <ImportarExtratoDialog
         open={importarOpen}
         onOpenChange={setImportarOpen}
-        onImportSuccess={(extrato) => {
-          toast.success(
-            `${extrato.transacoes.length} transações importadas com sucesso para processamento.`
-          );
-          setImportarOpen(false);
-          queryClient.invalidateQueries({ queryKey: ['extratos-bancarios'] });
+        contaBancariaId={contaImportacao}
+        onImportSuccess={async (extrato) => {
+          if (!contaImportacao) {
+            toast.error('Selecione a conta bancária de destino do extrato antes de importar.');
+            return { saved: 0, duplicates: 0 };
+          }
+          try {
+            const resultado = await importarExtratoParaBanco(extrato, contaImportacao);
+            toast.success(
+              resultado.saved > 0
+                ? `${resultado.saved} transações importadas${resultado.duplicates > 0 ? ` (${resultado.duplicates} duplicadas ignoradas)` : ''}.`
+                : 'Nenhuma transação nova: todas já estavam importadas.'
+            );
+            queryClient.invalidateQueries({ queryKey: ['extrato-bancario'] });
+            queryClient.invalidateQueries({ queryKey: ['conciliacao'] });
+            queryClient.invalidateQueries({ queryKey: ['contas-bancarias'] });
+            return resultado;
+          } catch (erro) {
+            toast.error('Falha ao gravar o extrato', {
+              description: erro instanceof Error ? erro.message : undefined,
+            });
+            return { saved: 0, duplicates: 0 };
+          }
         }}
       />
     </div>

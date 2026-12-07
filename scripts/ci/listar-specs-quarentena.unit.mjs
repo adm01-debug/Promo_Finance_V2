@@ -158,6 +158,34 @@ test('disco e git divergentes reprovam — inclusive com a MESMA contagem', opco
   });
 });
 
+test('086: config que filtra por título (grepInvert) falha em vez de dar cobertura fantasma', opcoes, () => comRepo({
+  configs: {
+    'playwright.critical.config.ts': "export default { testMatch: ['**/auth/login.e2e.ts'], grepInvert: /RBAC › usuário sem perfil admin/ };\n",
+  },
+}, (r) => {
+  const s = r.rodar();
+  assert.equal(s.status, 1, 'bloco filtrado por título não pode contar como coberto');
+  assert.equal(s.stdout, '', 'sem lista: a quarentena derivada estaria errada');
+  assert.match(s.stderr, /playwright\.critical\.config\.ts filtra por título via grepInvert/);
+  assert.match(s.stderr, /::error::/);
+}));
+
+test('086: grep por título também é indeterminável', opcoes, () => comRepo({
+  configs: { 'playwright.destructive.config.ts': "export default { testMatch: '**/auth/logout-real.e2e.ts', grep: /@smoke/ };\n" },
+}, (r) => {
+  const s = r.rodar();
+  assert.equal(s.status, 1);
+  assert.match(s.stderr, /playwright\.destructive\.config\.ts filtra por título via grep;/);
+}));
+
+test('086: grep vazio não conta como filtro', opcoes, () => comRepo({
+  configs: { 'playwright.destructive.config.ts': "export default { testMatch: '**/auth/logout-real.e2e.ts', grep: [] };\n" },
+}, (r) => {
+  const s = r.rodar();
+  assert.equal(s.status, 0, s.stderr);
+  assert.match(s.stderr, /\[quarentena\] 2 de 6 spec/);
+}));
+
 test('nome de spec com espaço e acento sai cru, um por linha (antes: vinha entre aspas e escapado)', opcoes, () => comRepo({
   specs: [...SPECS, 'e2e/relatório de março.e2e.ts'],
 }, (r) => {

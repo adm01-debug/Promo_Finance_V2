@@ -12,9 +12,14 @@ import { describe, expect, it } from 'vitest';
 import config from '../../../tailwind.config';
 
 async function compilar(classes: string[]) {
-  const resultado = await postcss([
-    tailwindcss({ ...config, content: [{ raw: classes.join(' '), extension: 'html' }] }),
-  ]).process('@tailwind utilities;', { from: undefined });
+  // O Tailwind 3 traz o seu próprio `postcss` (versão aninhada); o plugins
+  // tipado por esse postcss não é o mesmo que o de topo. O valor em runtime é
+  // o plugin certo — o cast só atravessa os dois tipos de `Plugin`.
+  const plugin = tailwindcss({
+    ...config,
+    content: [{ raw: classes.join(' '), extension: 'html' }],
+  }) as unknown as postcss.AcceptedPlugin;
+  const resultado = await postcss([plugin]).process('@tailwind utilities;', { from: undefined });
   return resultado.css;
 }
 

@@ -34,9 +34,7 @@ const P13_JOB_NAMES = [
   'p13-health-score-diario',
   'p13-detectar-anomalias',
   'p13-resumo-executivo-semanal',
-  'p13-refresh-benchmark',
   'p13-gerar-acoes-recomendadas',
-  'p13-cleanup-acoes-expiradas',
 ];
 
 const JOB_LABELS: Record<string, { label: string; description: string }> = {
@@ -52,14 +50,9 @@ const JOB_LABELS: Record<string, { label: string; description: string }> = {
     label: 'Resumo executivo semanal',
     description: 'Domingos 18:00',
   },
-  'p13-refresh-benchmark': { label: 'Refresh benchmark setorial', description: 'Segundas 03:00' },
   'p13-gerar-acoes-recomendadas': {
     label: 'Gerar ações recomendadas',
     description: 'Top 5 ações por IA (06:00)',
-  },
-  'p13-cleanup-acoes-expiradas': {
-    label: 'Limpeza ações expiradas',
-    description: 'Remove ações >24h (05:55)',
   },
 };
 

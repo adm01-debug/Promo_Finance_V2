@@ -6,6 +6,7 @@
  *  - troca real de empresa volta à página 1;
  *  - página além do total é corrigida para a última, sem nova entrada no histórico.
  */
+import type { ReactElement } from 'react';
 import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, render, screen } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -104,7 +105,7 @@ const telas = [
   ['contas a receber', '/contas-receber', ReceberProbe],
 ] as const;
 
-function montar(Probe: () => JSX.Element, entries: string[]) {
+function montar(Probe: () => ReactElement, entries: string[]) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   render(
     <MemoryRouter initialEntries={entries} initialIndex={entries.length - 1}>

@@ -1,0 +1,30 @@
+-- ============================================================================
+-- Gate #26 — remove a sonda temporária `tmp_probe_045` de produção
+-- ----------------------------------------------------------------------------
+-- Problema: o check obrigatório "Quality Gate & Tests" está vermelho na main
+-- (run 47341379589) por drift de baseline. Ao medir produção em 2026-12-06:
+--
+--   SELECT count(*) FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace
+--     WHERE n.nspname='public';                       -> 229 (baseline: 228)
+--
+-- A função a mais era uma sonda de teste deixada viva no banco, sem nenhuma
+-- migration que a declarasse:
+--
+--   CREATE OR REPLACE FUNCTION public.tmp_probe_045(x text)
+--     RETURNS text LANGUAGE sql AS $$ SELECT x AS y $$;
+--
+--   grants medidos: PUBLIC:EXECUTE, postgres:EXECUTE, authenticated:EXECUTE,
+--                   service_role:EXECUTE
+--   dependências  : 0 (pg_depend, deptype <> 'p')
+--
+-- Além do drift, `EXECUTE` para PUBLIC deixa a função exposta como RPC do
+-- PostgREST sem razão de existir.
+--
+-- Mudança: DROP da função. Nada depende dela (0 dependências) e nenhum
+-- callsite no repositório a menciona (grep em src/, supabase/, scripts/).
+--
+-- Efeito: public.functions volta a 228, igual ao baseline versionado.
+-- Idempotente: IF EXISTS.
+-- ============================================================================
+
+DROP FUNCTION IF EXISTS public.tmp_probe_045(text);

@@ -1,4 +1,5 @@
 import { useState, useRef, useCallback } from 'react';
+import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import { logger } from '@/lib/logger';
 
@@ -95,20 +96,49 @@ export function useAuthValidation() {
     }
   }, []);
 
+  /**
+   * Registra a tentativa de login. O insert direto em `login_attempts` era
+   * recusado por RLS antes do login (`permission denied`): as policies só
+   * liberam INSERT para admin/manager, então nada era gravado e o bloqueio por
+   * tentativas nunca disparava. As rotinas abaixo rodam no banco, sem expor o
+   * contador: expor `record_failed_login` a `anon` faria qualquer terceiro
+   * trancar a conta de um funcionário só chutando o e-mail dele.
+   */
   const logLoginAttempt = useCallback(
     async (email: string, success: boolean, blockedReason?: string) => {
-      try {
-        // eslint-disable-next-line local/no-floating-supabase-write -- débito de integridade de escrita, herdado do inventário da Etapa 15
-        await supabase.from('login_attempts').insert({
-          email: email,
-          ip_address: ipServidor.current,
-          user_agent: navigator.userAgent,
-          success,
-          blocked_reason: blockedReason || null,
+      if (success) {
+        // Só `authenticated` executa a limpeza; se o RPC faltar (banco ainda sem
+        // a migration), o login não pode falhar por causa disso.
+        const limpar = (supabase as { rpc?: typeof supabase.rpc }).rpc;
+        if (typeof limpar !== 'function') return;
+        const { error: erroLimpeza } = await supabase.rpc('r2top5_limpa_tentativas', {
+          p_email: email,
         });
-      } catch (error: unknown) {
-        logger.error('Erro ao registrar tentativa de login:', error);
+        if (erroLimpeza) logger.error('Erro ao limpar tentativas de login:', erroLimpeza);
+        return;
       }
+
+      if (typeof supabase.rpc !== 'function') return;
+
+      const { data, error } = await supabase.rpc('r2top5_registra_tentativa_falha', {
+        p_email: email,
+        p_ip_address: ipServidor.current ?? undefined,
+        p_user_agent: typeof navigator === 'undefined' ? undefined : navigator.userAgent,
+      });
+
+      if (error) {
+        logger.error('Erro ao registrar tentativa de login:', error);
+        return;
+      }
+
+      const registro = Array.isArray(data) ? data[0] : data;
+      if (!registro?.bloqueado) return;
+
+      logger.warn('Conta bloqueada por tentativas de login', {
+        motivo: registro.motivo ?? blockedReason,
+        tentativas: registro.tentativas,
+      });
+      toast.warning(registro.motivo ?? 'Conta temporariamente bloqueada por tentativas de login.');
     },
     []
   );

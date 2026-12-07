@@ -226,6 +226,16 @@ async function gerarDadosRelatorio(supabase: any, relatorio: any) {
   const empresaFilter = relatorio.empresa_id;
   const centroCustoFilter = relatorio.centro_custo_id;
 
+  // relatorios_agendados.empresa_id é nullable e as consultas abaixo só aplicam o
+  // filtro quando ele existe (`if (empresaId) query = query.eq(...)`). Um relatório
+  // gravado sem empresa_id somava todas as empresas do banco no mesmo PDF. Falhar
+  // alto é melhor que entregar número de outra empresa ao cliente.
+  if (!empresaFilter) {
+    throw new Error(
+      `Relatório ${relatorio.id ?? relatorio.nome} sem empresa_id: execução bloqueada para não agregar empresas`
+    );
+  }
+
   switch (relatorio.tipo_relatorio) {
     case 'fluxo_caixa':
       return await gerarFluxoCaixa(supabase, empresaFilter);

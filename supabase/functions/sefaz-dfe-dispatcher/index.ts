@@ -19,6 +19,7 @@ import {
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
+import { segredosIguais } from '../_shared/auth-guard.ts';
 
 const CONCURRENCY = 5;
 const IDEMPOTENCY_WINDOW_MS = 5 * 60 * 1000; // pula CNPJ consultado nos últimos 5min
@@ -62,7 +63,7 @@ Deno.serve(
         headers
       );
     }
-    if (req.headers.get('x-cron-secret') !== cronSecret) {
+    if (!segredosIguais(req.headers.get('x-cron-secret'), cronSecret)) {
       logger.warn('unauthorized dispatch attempt');
       return problem(req, 'UNAUTHORIZED', 'unauthorized', undefined, undefined, undefined, headers);
     }

@@ -67,6 +67,15 @@ DROP POLICY IF EXISTS "Owner manage aprovacoes" ON public.solicitacoes_aprovacao
 DROP POLICY IF EXISTS solicitacoes_aprovacao_select ON public.solicitacoes_aprovacao;
 DROP POLICY IF EXISTS solicitacoes_aprovacao_update ON public.solicitacoes_aprovacao;
 
+-- Drift de replay: a tabela nasceu em 20251214183409 sem entidade_id/entidade_tipo
+-- e o CREATE TABLE IF NOT EXISTS de 20260518180000 nunca as acrescentou. Em
+-- produção as colunas existem; num replay do zero esta migration quebrava em
+-- "column entidade_id does not exist". Garantir aqui, antes de qualquer uso.
+ALTER TABLE public.solicitacoes_aprovacao
+  ADD COLUMN IF NOT EXISTS entidade_tipo text,
+  ADD COLUMN IF NOT EXISTS entidade_id uuid,
+  ADD COLUMN IF NOT EXISTS user_id uuid DEFAULT auth.uid();
+
 DROP FUNCTION IF EXISTS public.solicitacao_aprovacao_empresa_id(uuid, text, uuid);
 
 CREATE OR REPLACE FUNCTION private.solicitacao_aprovacao_empresa_id(

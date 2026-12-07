@@ -3,9 +3,10 @@
 // Antes cada pagina renderizava <MainLayout> na propria raiz; trocar de rota
 // desmontava e remontava Sidebar, Header, tours e os canais realtime. Aqui o
 // layout monta uma vez e o <Outlet> troca so o conteudo.
-import { Suspense } from 'react';
+import { Suspense, createContext, useContext } from 'react';
 import { Outlet, useOutlet } from 'react-router-dom';
 import { ProtectedRoute } from '@/components/auth/ProtectedRoute';
+import { EmpresaGuard } from '@/components/auth/EmpresaGuard';
 import { MainLayout } from '@/components/layout/MainLayout';
 import { PageTransition } from '@/components/layout/PageTransition';
 import { LoadingSkeleton } from '@/components/ui/loading-skeleton';
@@ -22,15 +23,40 @@ function PageSkeleton() {
   );
 }
 
+// A casca so autentica e monta o shell: o gate de empresa fica em
+// EmpresaGuardDasRotasFilhas, FORA do <Outlet>. Se ele envolvesse a casca
+// inteira, um usuário sem empresa nunca chegava ao ProtectedRoute de dentro da
+// rota (que roda antes do Outlet) e via "nenhuma empresa vinculada" no lugar do
+// "Acesso restrito" que pede o perfil certo.
 export function LayoutProtegido() {
   return (
     <ProtectedRoute>
       <MainLayout>
         <Suspense fallback={<PageSkeleton />}>
-          <Outlet />
+          <EmpresaGuardDasRotasFilhas />
         </Suspense>
       </MainLayout>
     </ProtectedRoute>
+  );
+}
+
+// Avisa que o gate de empresa já foi aplicado acima deste ponto da árvore.
+const GateDeEmpresaAtivo = createContext(false);
+
+/**
+ * Aplica o gate de empresa antes de renderizar uma rota autenticada, quando ela
+ * está fora da casca (sem `LayoutProtegido`). Dentro da casca vira no-op, então
+ * o mesmo elemento de rota pode ser montado nos dois lugares.
+ */
+export function EmpresaGuardDasRotasFilhas() {
+  const jaProtegidoAcima = useContext(GateDeEmpresaAtivo);
+  if (jaProtegidoAcima) return <Outlet />;
+  return (
+    <EmpresaGuard>
+      <GateDeEmpresaAtivo.Provider value={true}>
+        <Outlet />
+      </GateDeEmpresaAtivo.Provider>
+    </EmpresaGuard>
   );
 }
 

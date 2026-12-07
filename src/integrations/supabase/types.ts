@@ -9953,6 +9953,7 @@ export type Database = {
           id: string
           observacoes: string | null
           origem: string | null
+          ref_origem: string | null
           tipo: string | null
           transferencia_id: string | null
           valor: number
@@ -9972,6 +9973,7 @@ export type Database = {
           id?: string
           observacoes?: string | null
           origem?: string | null
+          ref_origem?: string | null
           tipo?: string | null
           transferencia_id?: string | null
           valor?: number
@@ -9991,6 +9993,7 @@ export type Database = {
           id?: string
           observacoes?: string | null
           origem?: string | null
+          ref_origem?: string | null
           tipo?: string | null
           transferencia_id?: string | null
           valor?: number
@@ -10739,87 +10742,45 @@ export type Database = {
       notas_fiscais_ocr: {
         Row: {
           arquivo_nome: string | null
+          arquivo_tipo: string | null
           arquivo_url: string | null
-          chave_acesso: string | null
-          cnpj_destinatario: string | null
-          cnpj_emitente: string | null
+          conta_pagar_id: string | null
           created_at: string
+          criado_por: string | null
           dados_extraidos: Json
-          data_emissao: string | null
-          emitente_cnpj: string | null
-          emitente_nome: string | null
           empresa_id: string
-          erro_mensagem: string | null
           id: string
-          itens: Json | null
-          nome_destinatario: string | null
-          nome_emitente: string | null
-          numero: string | null
-          serie: string | null
-          status: string | null
+          mensagem_erro: string | null
+          status: string
           updated_at: string
-          valor_cofins: number | null
-          valor_icms: number | null
-          valor_ipi: number | null
-          valor_pis: number | null
-          valor_total: number | null
-          xml_raw: string | null
         }
         Insert: {
           arquivo_nome?: string | null
+          arquivo_tipo?: string | null
           arquivo_url?: string | null
-          chave_acesso?: string | null
-          cnpj_destinatario?: string | null
-          cnpj_emitente?: string | null
+          conta_pagar_id?: string | null
           created_at?: string
+          criado_por?: string | null
           dados_extraidos?: Json
-          data_emissao?: string | null
-          emitente_cnpj?: string | null
-          emitente_nome?: string | null
           empresa_id: string
-          erro_mensagem?: string | null
           id?: string
-          itens?: Json | null
-          nome_destinatario?: string | null
-          nome_emitente?: string | null
-          numero?: string | null
-          serie?: string | null
-          status?: string | null
+          mensagem_erro?: string | null
+          status?: string
           updated_at?: string
-          valor_cofins?: number | null
-          valor_icms?: number | null
-          valor_ipi?: number | null
-          valor_pis?: number | null
-          valor_total?: number | null
-          xml_raw?: string | null
         }
         Update: {
           arquivo_nome?: string | null
+          arquivo_tipo?: string | null
           arquivo_url?: string | null
-          chave_acesso?: string | null
-          cnpj_destinatario?: string | null
-          cnpj_emitente?: string | null
+          conta_pagar_id?: string | null
           created_at?: string
+          criado_por?: string | null
           dados_extraidos?: Json
-          data_emissao?: string | null
-          emitente_cnpj?: string | null
-          emitente_nome?: string | null
           empresa_id?: string
-          erro_mensagem?: string | null
           id?: string
-          itens?: Json | null
-          nome_destinatario?: string | null
-          nome_emitente?: string | null
-          numero?: string | null
-          serie?: string | null
-          status?: string | null
+          mensagem_erro?: string | null
+          status?: string
           updated_at?: string
-          valor_cofins?: number | null
-          valor_icms?: number | null
-          valor_ipi?: number | null
-          valor_pis?: number | null
-          valor_total?: number | null
-          xml_raw?: string | null
         }
         Relationships: [
           {
@@ -18614,6 +18575,41 @@ export type Database = {
         Args: { p_filter_id: string; p_user_id: string }
         Returns: boolean
       }
+      criar_acordo_parcelamento: {
+        Args: {
+          p_acordo: Json
+          p_contas_receber_ids?: string[]
+          p_empresa_id: string
+          p_parcelas: Json
+        }
+        Returns: {
+          cliente_email: string
+          cliente_id: string
+          cliente_nome: string
+          cliente_telefone: string
+          conta_receber_id: string
+          contas_receber_ids: string[]
+          created_at: string
+          created_by: string
+          data_primeiro_vencimento: string
+          desconto_aplicado: number
+          dia_vencimento: number
+          empresa_id: string
+          id: string
+          juros_aplicado: number
+          numero_acordo: string
+          numero_parcelas: number
+          observacoes: string
+          status: string
+          total_parcelas: number
+          updated_at: string
+          user_id: string
+          valor_original: number
+          valor_parcela: number
+          valor_total: number
+          valor_total_acordo: number
+        }
+      }
       cancelar_nfe_estornar_xml_destacado: {
         Args: {
           p_chave_acesso?: string
@@ -19526,22 +19522,17 @@ export type Database = {
       }
       provisionar_usuario: { Args: { _user_id: string }; Returns: undefined }
       provisionar_usuario_atual: { Args: never; Returns: Json }
-      purge_old_rows:
-        | {
-            Args: {
-              p_batch?: number
-              p_column: string
-              p_days: number
-              p_max_batches?: number
-              p_table: unknown
-              p_where?: string
-            }
-            Returns: number
-          }
-        | {
-            Args: { p_column?: string; p_days?: number; p_table: string }
-            Returns: number
-          }
+      purge_old_rows: {
+        Args: {
+          p_batch?: number
+          p_column: string
+          p_days: number
+          p_max_batches?: number
+          p_table: unknown
+          p_where?: string
+        }
+        Returns: number
+      }
       rate_limit_check: {
         Args: {
           _endpoint: string
@@ -19588,6 +19579,29 @@ export type Database = {
           p_metadata?: Json
         }
         Returns: string
+      }
+      registrar_pagamento_titulo: {
+        Args: {
+          p_conta_bancaria_id?: string
+          p_conta_pagar_id: string
+          p_data?: string
+          p_expected_updated_at?: string
+          p_observacoes?: string
+          p_valor: number
+        }
+        Returns: undefined
+      }
+      registrar_recebimento_titulo: {
+        Args: {
+          p_conta_bancaria_id?: string
+          p_conta_receber_id: string
+          p_data?: string
+          p_expected_updated_at?: string
+          p_observacoes?: string
+          p_ref_origem?: string
+          p_valor: number
+        }
+        Returns: boolean
       }
       registrar_evento_pagar: {
         Args: {
@@ -19659,6 +19673,15 @@ export type Database = {
       reprocessar_creditos_nfe: {
         Args: { p_chave_acesso: string; p_creditos: Json }
         Returns: Json
+      }
+      r2top5_limpa_tentativas: { Args: { p_email: string }; Returns: undefined }
+      r2top5_registra_tentativa_falha: {
+        Args: { p_email: string; p_ip_address?: string; p_user_agent?: string }
+        Returns: {
+          bloqueado: boolean
+          motivo: string
+          tentativas: number
+        }[]
       }
       reset_failed_attempts: { Args: { _email: string }; Returns: undefined }
       resolve_integrity_alert:

@@ -1,0 +1,17 @@
+{
+  "event": "venda.aprovada",
+  "correlation_key": "venda-1",
+  "payload": {
+    "pedido_id": "ped-2026-0001",
+    "pedido_numero": "PV-2026-0001",
+    "valor_total": 3450.9,
+    "vencimento": "2027-02-10",
+    "cliente": {
+      "nome": "Cliente Exemplo SA",
+      "cnpj": "00000000000000",
+      "email": "compras@exemplo.com"
+    },
+    "vendedor_email": "vendedor@promobrindes.com.br",
+    "origem": "promo_champions"
+  }
+}

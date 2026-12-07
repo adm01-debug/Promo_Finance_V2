@@ -69,8 +69,11 @@ Deno.serve(
         if (source) q.eq('source', source);
         q.in('status', status ? [status] : ['failed', 'dead', 'retrying']);
         const { data, error } = await q;
-        if (error)
-          return createErrorResponse(`Falha ao listar: ${error.message}`, 500, undefined, req);
+        if (error) {
+          // etapa 200: nome de tabela/coluna fica fora da resposta pública.
+          logger.error('falha ao listar webhooks', { error: (error as Error).message });
+          return createErrorResponse('Falha ao listar webhooks pendentes.', 500, undefined, req);
+        }
         targetIds = (data ?? []).map((r) => r.id as string);
       }
 
@@ -106,7 +109,8 @@ Deno.serve(
         }
       );
     } catch (e) {
-      return createErrorResponse((e as Error).message, 500, undefined, req);
+      logger.error('falha no replay', { error: (e as Error).message });
+      return createErrorResponse('Erro interno no replay de webhooks.', 500, undefined, req);
     }
   })
 );

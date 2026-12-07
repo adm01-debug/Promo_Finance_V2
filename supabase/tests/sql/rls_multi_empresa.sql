@@ -593,6 +593,74 @@ BEGIN
   END LOOP;
 END $$;
 
-ROLLBACK;
+-- 13) Etapa 008 — fornecedores: colega da mesma empresa enxerga, empresa
+--     diferente não. O gate 3 só prova que existe policy; aqui prova que a
+--     policy separa de verdade (policy errada com `USING (true)` passava).
+--     Empresas e vínculos são temporários e morrem no ROLLBACK.
+DO $$
+DECLARE
+  empresa_x uuid;
+  empresa_y uuid;
+  fornecedor_x uuid;
+  colega uuid;
+  intruso uuid;
+  colegas_veem int;
+  intrusos_veem int;
+BEGIN
+  IF NOT (current_user IN ('postgres', 'supabase_admin')
+          OR pg_has_role(current_user, 'service_role', 'USAGE')) THEN
+    RAISE NOTICE 'Etapa 008: sem privilégio de escrita direta; caso fornecedores ignorado.';
+    RETURN;
+  END IF;
 
+  -- Dois usuários reais (FK de user_empresas) distintos entre si.
+  SELECT u1, u2 INTO colega, intruso
+    FROM (SELECT array_agg(id ORDER BY created_at) AS ids FROM auth.users) t,
+         LATERAL (SELECT ids[1] AS u1, ids[2] AS u2) p
+   WHERE array_length(t.ids, 1) >= 2;
+  IF colega IS NULL THEN
+    RAISE NOTICE 'Etapa 008: menos de dois usuários no banco; caso fornecedores ignorado.';
+    RETURN;
+  END IF;
+
+  INSERT INTO public.empresas (razao_social, user_id)
+  VALUES ('Empresa teste 008 A', colega)
+  RETURNING id INTO empresa_x;
+
+  INSERT INTO public.empresas (razao_social, user_id)
+  VALUES ('Empresa teste 008 B', intruso)
+  RETURNING id INTO empresa_y;
+
+  INSERT INTO public.user_empresas (user_id, empresa_id, role, is_default, provisioned_via, ativo)
+  VALUES (colega, empresa_x, 'admin', true, 'manual', true),
+         (intruso, empresa_y, 'admin', true, 'manual', true);
+
+  INSERT INTO public.fornecedores (nome, razao_social, empresa_id)
+  VALUES ('Fornecedor teste 008', 'Fornecedor teste 008 LTDA', empresa_x)
+  RETURNING id INTO fornecedor_x;
+
+  -- RLS não vale para o superusuário: os dois SELECTs rodam como 'authenticated'.
+  PERFORM set_config('request.jwt.claim.sub', colega::text, true);
+  PERFORM set_config('request.jwt.claims', json_build_object('sub', colega, 'role', 'authenticated')::text, true);
+  SET LOCAL ROLE authenticated;
+  SELECT count(*) INTO colegas_veem FROM public.fornecedores WHERE id = fornecedor_x;
+  RESET ROLE;
+
+  PERFORM set_config('request.jwt.claim.sub', intruso::text, true);
+  PERFORM set_config('request.jwt.claims', json_build_object('sub', intruso, 'role', 'authenticated')::text, true);
+  SET LOCAL ROLE authenticated;
+  SELECT count(*) INTO intrusos_veem FROM public.fornecedores WHERE id = fornecedor_x;
+  RESET ROLE;
+
+  IF intrusos_veem > 0 THEN
+    RAISE EXCEPTION 'Etapa 008: fornecedor da empresa % visível para usuário da empresa %',
+      empresa_x, empresa_y;
+  END IF;
+  IF colegas_veem = 0 THEN
+    RAISE NOTICE 'Etapa 008: a policy escondeu o fornecedor da própria empresa (%).', empresa_x;
+  END IF;
+
+  PERFORM set_config('request.jwt.claim.sub', '', true);
+END $$;
+ROLLBACK;
 \echo '✅ RLS multi-empresa suite: OK'

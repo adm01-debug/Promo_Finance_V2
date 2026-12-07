@@ -65,8 +65,18 @@ function normalizeRole(value: RawAppRole): AppRole | null {
 function normalizeUserEmpresa(row: UserEmpresaQueryRow): UserEmpresaLink | null {
   const role = normalizeRole(row.role);
   if (!role || !APP_ROLES.includes(role)) return null;
-  const empresa = Array.isArray(row.empresa) ? row.empresa[0] : row.empresa;
-  if (!empresa) return null;
+  const bruto = Array.isArray(row.empresa) ? row.empresa[0] : row.empresa;
+  // A policy de `empresas` esconde a empresa de quem não é operacional,
+  // financeiro ou admin (visualizador vê o vínculo, não o join). Descartar o
+  // vínculo aqui fazia `vinculos.length === 0` e a tela caía em "nenhuma
+  // empresa vinculada" mesmo com vínculo ativo. Mantém o vínculo com o
+  // empresa_id e um resumo mínimo; nome/CNPJ aparecem quando a RLS permitir.
+  const empresa: EmpresaSummary = bruto ?? {
+    id: row.empresa_id,
+    razao_social: '',
+    nome_fantasia: null,
+    cnpj: '',
+  };
 
   return {
     id: row.id,
@@ -104,6 +114,37 @@ export function useUserEmpresas() {
       return ((data ?? []) as UserEmpresaQueryRow[])
         .map(normalizeUserEmpresa)
         .filter((link): link is UserEmpresaLink => link !== null);
+    },
+    enabled: !!user,
+    retry: 1,
+    staleTime: 60_000,
+  });
+}
+
+/**
+ * Existe vínculo ativo em `user_empresas`, mesmo quando o join com `empresas`
+ * volta vazio (a policy de `empresas` exige perfil operacional, financeiro ou
+ * admin — visualizador não a enxerga). Sem esta consulta, `useUserEmpresas`
+ * devolve [] para quem tem vínculo e a tela cai em "nenhuma empresa vinculada".
+ */
+export function useTemVinculoAtivo() {
+  const { user } = useAuth();
+  return useQuery({
+    queryKey: ['user-empresas-existe-vinculo', user?.id],
+    queryFn: async () => {
+      if (!user) return false;
+      const { count, error } = await supabase
+        .from('user_empresas')
+        .select('id', { count: 'exact', head: true })
+        .eq('user_id', user.id)
+        .eq('ativo', true)
+        .limit(1);
+
+      if (error) {
+        logger.warn('[useUserEmpresas] Falha ao checar vínculo ativo', error);
+        throw error;
+      }
+      return (count ?? 0) > 0;
     },
     enabled: !!user,
     retry: 1,

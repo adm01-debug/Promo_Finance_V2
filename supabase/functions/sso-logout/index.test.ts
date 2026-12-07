@@ -1,3 +1,4 @@
+Deno.env.set('RATE_LIMIT_DESLIGADO', '1'); // contador injetado como fake nos testes de contrato
 import { assertEquals } from 'https://deno.land/std@0.224.0/assert/mod.ts';
 import { expectProblem, fakeSupabase, invoke } from '../_shared/testing/contract-harness.ts';
 import { createHandler } from './index.ts';

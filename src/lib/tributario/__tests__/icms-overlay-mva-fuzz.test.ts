@@ -229,7 +229,7 @@ describe('fuzzing do overlay de MVA/ST — 750 cenários', () => {
         falhas.push(`#${i} MVA resolvida em operação ${c.situacao}`);
       }
       if (resolucao.encontrado) {
-        const entradas = resolucao.protocoloId
+        const entradas = resolucao.protocolo
           ? (resultado.indice[c.ncmConsulta.replace(/\D/g, '')] ?? [])
           : [];
         const casa = entradas.some(

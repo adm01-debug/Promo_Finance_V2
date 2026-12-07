@@ -1,5 +1,6 @@
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Badge } from '@/components/ui/badge';
+import { CustomFieldsPanel } from '@/components/custom-fields/CustomFieldsPanel';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
   Table,
@@ -209,6 +210,8 @@ export function FornecedorDetailDialog({
               </ScrollArea>
             </CardContent>
           </Card>
+
+          <CustomFieldsPanel entityType="fornecedores" entityId={fornecedor.id} />
         </div>
       </DialogContent>
     </Dialog>

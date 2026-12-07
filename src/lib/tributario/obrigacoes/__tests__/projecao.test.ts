@@ -25,6 +25,7 @@ function ponto(competencia: string, score: number): PontoHistorico {
     vencidasPendentes: 0,
     entreguesComAtraso: 0,
     pontualidade: 100,
+    multaRegistrada: 0,
   };
 }
 

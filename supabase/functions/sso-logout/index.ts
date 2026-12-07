@@ -4,6 +4,12 @@ import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import type { SupabaseClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { validatePayload } from '../_shared/validation.ts';
 import { RequestSchema } from './schema.ts';
+import { withTimeout } from '../_shared/resilience.ts';
+import { excedeuRateLimitAuth } from '../_shared/rate-limit-auth.ts';
+
+// Discovery OIDC roda no caminho critico do login: 5 s (metade dos 10 s da
+// validacao administrativa em sso-validate-config, que faz a MESMA chamada).
+const OIDC_DISCOVERY_TIMEOUT_MS = 5000;
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
 const SUPABASE_ANON_KEY = Deno.env.get('SUPABASE_ANON_KEY')!;
@@ -39,6 +45,12 @@ async function processar(req: Request, deps: DepsSsoLogout): Promise<Response> {
 
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
 
+  const excedido = await excedeuRateLimitAuth(deps.supabase(), req, corsHeaders, {
+    endpoint: 'sso-logout',
+    limit: 30,
+  });
+  if (excedido) return excedido;
+
   try {
     const authHeader = req.headers.get('Authorization');
     if (!authHeader?.startsWith('Bearer ')) {
@@ -71,7 +83,11 @@ async function processar(req: Request, deps: DepsSsoLogout): Promise<Response> {
     let endSessionEndpoint: string | null = provider.slo_url;
     if (!endSessionEndpoint && provider.tipo === 'oidc' && provider.discovery_url) {
       try {
-        const meta = await (await deps.fetch(provider.discovery_url)).json();
+        const r = await withTimeout(
+          (signal) => deps.fetch(provider.discovery_url!, { signal }),
+          OIDC_DISCOVERY_TIMEOUT_MS
+        );
+        const meta = await r.json();
         endSessionEndpoint = meta.end_session_endpoint ?? null;
       } catch {
         /* ignore */

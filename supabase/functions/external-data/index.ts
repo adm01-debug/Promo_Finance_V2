@@ -281,7 +281,9 @@ async function processar(req: Request, deps: DepsExternalData): Promise<Response
           empresa_id: empresaId,
         });
 
-        return problem(req, 'INTERNAL', error.message, undefined, { details: error });
+        // etapa 200: a telemetria acima já guarda o error_message; a resposta
+        // não devolve detalhe de Postgres (o `details: error` serializava a mensagem).
+        return problem(req, 'INTERNAL', 'Erro interno ao consultar os dados externos.');
       }
 
       // Emit telemetry for successful queries
@@ -379,7 +381,8 @@ async function processar(req: Request, deps: DepsExternalData): Promise<Response
         user_id: userId,
       });
 
-      return problem(req, 'INTERNAL', (error as Error).message);
+      // etapa 200: mensagem interna só no log/telemetria; a resposta é pública.
+      return problem(req, 'INTERNAL', 'Erro interno ao consultar os dados externos.');
     }
   } finally {
     log.info('request', { duration_ms: Date.now() - _t0 });

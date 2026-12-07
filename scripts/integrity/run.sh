@@ -48,6 +48,7 @@ run_sql() {
   local schema_counts allowed policies crons secdef saida rc=0 raw_line lixo=""
   schema_counts="$(cat "$BASELINE/schema-counts.json" 2>/dev/null || echo '{}')"
   allowed="$(cat "$BASELINE/allowed-public-tables.json" 2>/dev/null || echo '[]')"
+  allow_empresa_nullable="$(cat "$BASELINE/allowed-empresa-id-nullable.json" 2>/dev/null || echo '{"allowed":[]}')"
   policies="$(cat "$BASELINE/expected-policies.json" 2>/dev/null || echo '{}')"
   crons="$(cat "$BASELINE/expected-crons.json" 2>/dev/null || echo '[]')"
   # 07_exec_grants.sql lê :'allowed_secdef'; sem esta variável o psql abortava
@@ -62,6 +63,7 @@ run_sql() {
     -v expected_policies="$policies" \
     -v expected_crons="$crons" \
     -v allowed_secdef="$secdef" \
+    -v allow_empresa_nullable="$allow_empresa_nullable" \
     -f "$file" 2>&1)" || rc=$?
 
   while IFS='' read -r raw_line; do

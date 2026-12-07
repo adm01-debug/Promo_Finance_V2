@@ -78,7 +78,7 @@ const digitarSku = (valor: string) => fireEvent.change(sku(), { target: { value:
 
 describe('NovaNFeForm ao trocar de SKU', () => {
   it('troca o NCM herdado do SKU anterior pelo NCM do SKU novo', () => {
-    render(<NovaNFeForm onClose={() => {}} />);
+    render(<NovaNFeForm onClose={() => {}} onSuccess={() => {}} />);
 
     digitarSku('KIT-1');
     expect(ncm().value).toBe('12345678');
@@ -88,7 +88,7 @@ describe('NovaNFeForm ao trocar de SKU', () => {
   });
 
   it('limpa o NCM herdado quando o SKU novo nao tem padrao', () => {
-    render(<NovaNFeForm onClose={() => {}} />);
+    render(<NovaNFeForm onClose={() => {}} onSuccess={() => {}} />);
 
     digitarSku('KIT-1');
     expect(ncm().value).toBe('12345678');
@@ -98,7 +98,7 @@ describe('NovaNFeForm ao trocar de SKU', () => {
   });
 
   it('marca o total de IBS/CBS como parcial quando o padrao do SKU nao esta no catalogo', () => {
-    render(<NovaNFeForm onClose={() => {}} />);
+    render(<NovaNFeForm onClose={() => {}} onSuccess={() => {}} />);
 
     expect(screen.queryByText(/^Parcial:/)).toBeNull();
 
@@ -113,7 +113,7 @@ describe('NovaNFeForm ao trocar de SKU', () => {
     catalogo.opcoes = [
       { cst: '200', cclasstrib: '200032', descricao: 'tributado', vigencia_inicio: '2026-01-01' },
     ];
-    render(<NovaNFeForm onClose={() => {}} />);
+    render(<NovaNFeForm onClose={() => {}} onSuccess={() => {}} />);
 
     digitarSku('KIT-1');
     // Nao basta o aviso sumir: o item tem que ficar com o codigo do padrao.
@@ -122,7 +122,7 @@ describe('NovaNFeForm ao trocar de SKU', () => {
   });
 
   it('preserva o NCM digitado a mao', () => {
-    render(<NovaNFeForm onClose={() => {}} />);
+    render(<NovaNFeForm onClose={() => {}} onSuccess={() => {}} />);
 
     digitarSku('KIT-1');
     fireEvent.change(ncm(), { target: { value: '84713012' } });
@@ -139,7 +139,7 @@ describe('NovaNFeForm: pre-validacao do grupo IBS/CBS', () => {
     catalogo.opcoes = [
       { cst: '000', cclasstrib: '000001', descricao: 'padrao', vigencia_inicio: '2026-01-01' },
     ];
-    render(<NovaNFeForm onClose={() => {}} />);
+    render(<NovaNFeForm onClose={() => {}} onSuccess={() => {}} />);
 
     expect(screen.queryByText(/Pré-validação do grupo IBS\/CBS/)).toBeNull();
 
@@ -196,7 +196,7 @@ describe('NovaNFeForm: totais do grupo e CRT do emitente', () => {
     catalogo.opcoes = [
       { cst: '200', cclasstrib: '200032', descricao: 'tributado', vigencia_inicio: '2026-01-01' },
     ];
-    render(<NovaNFeForm onClose={() => {}} />);
+    render(<NovaNFeForm onClose={() => {}} onSuccess={() => {}} />);
 
     digitarSku('KIT-1');
     // Sem valor unitario a base do item fica zerada e as duas guardas de total
@@ -239,7 +239,7 @@ describe('NovaNFeForm dentro do dialog (E-131)', () => {
           <DialogHeader>
             <DialogTitle>Emitir Nova NF-e</DialogTitle>
           </DialogHeader>
-          <NovaNFeForm onClose={() => {}} />
+          <NovaNFeForm onClose={() => {}} onSuccess={() => {}} />
         </DialogContent>
       </Dialog>
     );

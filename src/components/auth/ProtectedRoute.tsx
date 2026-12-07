@@ -145,5 +145,12 @@ export function ProtectedRoute({ children, requiredRoles }: ProtectedRouteProps)
     );
   }
 
-  return <EmpresaGuard>{children}</EmpresaGuard>;
+  // O papel já autoriza a rota. EmpresaGuard depois do card: com zero vínculo
+  // ou RLS escondendo `empresas`, ele mostrava "escolha a empresa" no lugar
+  // do "Acesso restrito" e escondia do profissional que o problema é o perfil.
+  if (!requiredRoles || requiredRoles.length === 0) {
+    return <EmpresaGuard>{children}</EmpresaGuard>;
+  }
+
+  return children;
 }

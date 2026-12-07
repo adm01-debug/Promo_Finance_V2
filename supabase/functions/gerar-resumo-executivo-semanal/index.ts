@@ -8,6 +8,7 @@ import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
+import { fetchComTimeout } from '../_shared/resilience.ts';
 const log = createLogger('gerar-resumo-executivo-semanal');
 
 const ResumoSemanalBodySchema = z.object({
@@ -21,26 +22,6 @@ function escapeHtml(s: string): string {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
-}
-
-// Lê o corpo dentro do mesmo try/finally do fetch — limpar o timer logo
-// após fetch() resolver (que só espera os headers) deixava a leitura do
-// corpo sem proteção do AbortController caso a resposta travasse a meio
-// do stream (achado do coderabbitai).
-async function fetchComTimeout(
-  url: string,
-  init: RequestInit,
-  timeoutMs = 20000
-): Promise<{ response: Response; text: string }> {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    const response = await fetch(url, { ...init, signal: controller.signal });
-    const text = await response.text();
-    return { response, text };
-  } finally {
-    clearTimeout(timer);
-  }
 }
 
 interface KPIs {

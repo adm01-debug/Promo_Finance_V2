@@ -17,7 +17,10 @@ import { PREFERENCIAS_DEFAULT, usePreferenciasSistema } from '../usePreferencias
 
 const mocks = vi.hoisted(() => ({
   fromTable: '',
-  maybeSingleResp: { data: null, error: null },
+  maybeSingleResp: { data: null, error: null } as {
+    data: { payload: Record<string, unknown> } | null;
+    error: { message: string } | null;
+  },
   upsertResp: { error: null } as { error: { message: string } | null },
   upsertPayloads: [] as unknown[],
   maybeSingleDeferred: null as null | {

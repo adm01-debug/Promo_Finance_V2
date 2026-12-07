@@ -6,14 +6,12 @@ import {
   XCircle,
   Clock,
   ShieldCheck,
-  Zap,
   Globe,
   ArrowRight,
 } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Progress } from '@/components/ui/progress';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { BackButton } from '@/components/navigation/BackButton';
@@ -29,42 +27,37 @@ export default function StatusPage() {
     refetchInterval: 60000, // Refresh every minute
   });
 
-  const { data: metrics } = useQuery({
-    queryKey: ['public-status-metrics'],
-    queryFn: async () => {
-      return {
-        uptime90d: 99.98,
-        latencyMs: healthData?.services?.database?.status === 'operational' ? 120 : 500,
-        incidents24h: 0,
-      };
-    },
-    enabled: !!healthData,
-  });
-
+  // Etapa 197 / ACH-UI-04: "não sei" não é "está bom". Sem resposta do health
+  // (que é justamente o cenário de indisponibilidade) o serviço aparece como
+  // desconhecido, não como operacional. Autenticação e storage ficam sempre
+  // 'unknown': a edge `health` não os apura.
   const dynamicServices = [
     {
       id: 'api',
       name: 'API Core & Edge',
-      status: healthData?.services?.edge_runtime?.status || 'operational',
+      status: healthData?.services?.edge_runtime?.status ?? 'unknown',
     },
     {
       id: 'db',
       name: 'Database (Supabase)',
-      status: healthData?.services?.database?.status || 'operational',
+      status: healthData?.services?.database?.status ?? 'unknown',
     },
     {
       id: 'asaas',
       name: 'Integração ASAAS',
-      status: healthData?.services?.external_apis?.asaas?.status || 'operational',
+      status: healthData?.services?.external_apis?.asaas?.status ?? 'unknown',
     },
     {
       id: 'bling',
       name: 'Integração Bling',
-      status: healthData?.services?.external_apis?.bling?.status || 'operational',
+      status: healthData?.services?.external_apis?.bling?.status ?? 'unknown',
     },
-    { id: 'auth', name: 'Autenticação & SSO', status: 'operational' },
-    { id: 'storage', name: 'File Storage', status: 'operational' },
+    { id: 'auth', name: 'Autenticação & SSO', status: 'unknown' },
+    { id: 'storage', name: 'File Storage', status: 'unknown' },
   ];
+
+  const todosOperacionais =
+    dynamicServices.length > 0 && dynamicServices.every((s) => s.status === 'operational');
 
   const getStatusIcon = (status: string) => {
     switch (status) {
@@ -74,6 +67,7 @@ export default function StatusPage() {
         return <AlertTriangle className="h-5 w-5 text-warning" />;
       case 'outage':
         return <XCircle className="h-5 w-5 text-destructive" />;
+      case 'unknown':
       default:
         return <Clock className="h-5 w-5 text-muted-foreground" />;
     }
@@ -87,6 +81,7 @@ export default function StatusPage() {
         return 'bg-warning/10 text-warning border-warning/20';
       case 'outage':
         return 'bg-destructive/10 text-destructive border-destructive/20';
+      case 'unknown':
       default:
         return 'bg-muted text-muted-foreground';
     }
@@ -106,50 +101,23 @@ export default function StatusPage() {
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-success/10 border border-success/20 text-success text-sm font-bold"
+            className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-bold ${
+              todosOperacionais
+                ? 'bg-success/10 border border-success/20 text-success'
+                : 'bg-muted border border-border text-muted-foreground'
+            }`}
           >
-            <CheckCircle2 className="h-4 w-4" />
-            Todos os sistemas operacionais
+            {todosOperacionais ? (
+              <CheckCircle2 className="h-4 w-4" />
+            ) : (
+              <Clock className="h-4 w-4" />
+            )}
+            {todosOperacionais ? 'Todos os sistemas operacionais' : 'Status não confirmado'}
           </motion.div>
           <h1 className="text-5xl font-black tracking-tight">Status do Sistema</h1>
           <p className="text-foreground/40 text-lg">
             Monitoramento neural de infraestrutura em tempo real.
           </p>
-        </div>
-
-        {/* Uptime Overview */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-          <Card className="bg-card/5 border-border backdrop-blur-xl">
-            <CardContent className="pt-6">
-              <p className="text-foreground/40 text-xs font-bold uppercase tracking-wider mb-1">
-                Uptime (90 dias)
-              </p>
-              <div className="text-3xl font-black text-primary">{metrics?.uptime90d}%</div>
-              <Progress value={99.98} className="h-1 mt-4 bg-card/10" />
-            </CardContent>
-          </Card>
-          <Card className="bg-card/5 border-border backdrop-blur-xl">
-            <CardContent className="pt-6">
-              <p className="text-foreground/40 text-xs font-bold uppercase tracking-wider mb-1">
-                Latência Média
-              </p>
-              <div className="text-3xl font-black text-foreground">{metrics?.latencyMs}ms</div>
-              <p className="text-[10px] text-success font-bold mt-2 flex items-center gap-1">
-                <Zap className="h-3 w-3" /> Excelente
-              </p>
-            </CardContent>
-          </Card>
-          <Card className="bg-card/5 border-border backdrop-blur-xl">
-            <CardContent className="pt-6">
-              <p className="text-foreground/40 text-xs font-bold uppercase tracking-wider mb-1">
-                Incidentes (24h)
-              </p>
-              <div className="text-3xl font-black text-foreground">{metrics?.incidents24h}</div>
-              <p className="text-[10px] text-foreground/40 mt-2 italic">
-                Nenhum problema detectado
-              </p>
-            </CardContent>
-          </Card>
         </div>
 
         {/* Services Status */}
@@ -201,7 +169,12 @@ export default function StatusPage() {
               mensal. Em caso de descumprimento, créditos de serviço são aplicados automaticamente
               conforme nossa política de SLA.
             </p>
-            <Button variant="link" className="text-primary p-0 h-auto gap-2">
+            <Button
+              variant="link"
+              className="text-primary p-0 h-auto gap-2"
+              disabled
+              title="Os Termos de Serviço ainda não foram publicados em uma página deste sistema."
+            >
               Ler Termos de Serviço <ArrowRight className="h-4 w-4" />
             </Button>
           </div>

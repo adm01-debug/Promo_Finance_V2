@@ -42,6 +42,7 @@ import { MetricasPorCanal } from '@/components/cobranca/MetricasPorCanal';
 import { InadimplenciaSegmentada } from '@/components/analytics/InadimplenciaSegmentada';
 import { CustomerDeepScore } from '@/components/cobranca/CustomerDeepScore';
 import { AcordoParcelamentoDialog } from '@/components/cobranca/AcordoParcelamentoDialog';
+import { AcordosAtivosPanel } from '@/components/cobranca/AcordosAtivosPanel';
 import { QueryBoundary } from '@/components/ui/query-boundary';
 
 const containerVariants = {
@@ -393,6 +394,7 @@ export default function Cobrancas() {
                   )}
                 </CardContent>
               </Card>
+              <AcordosAtivosPanel />
             </motion.div>
           </QueryBoundary>
         </TabsContent>

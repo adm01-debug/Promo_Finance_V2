@@ -219,7 +219,7 @@ describe('downloadLancamentosCsvTemplate', () => {
   });
 
   it('gera o CSV modelo com cabeçalho, BOM e dois lançamentos balanceados', () => {
-    const createObjectURL = vi.fn(() => 'blob:modelo');
+    const createObjectURL = vi.fn((_blob: Blob) => 'blob:modelo');
     const revokeObjectURL = vi.fn();
     vi.stubGlobal('URL', { ...URL, createObjectURL, revokeObjectURL });
     const click = vi.fn();

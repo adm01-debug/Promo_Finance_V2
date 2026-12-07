@@ -1,6 +1,7 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { checkRateLimit, rateLimitResponse } from '../_shared/rate-limit.ts';
+import { fetchComTimeout } from '../_shared/resilience.ts';
 import { z } from '../_shared/zod.ts';
 import { validateContract } from '../_shared/contract-validator.ts';
 import { exigirUsuario } from '../_shared/auth-guard.ts';
@@ -75,34 +76,37 @@ Responda EXCLUSIVAMENTE com um JSON válido no seguinte formato (sem markdown, s
 
 Forneça entre 3 e 5 insights ordenados por impacto. Seja específico com números e percentuais.`;
 
-    const response = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${LOVABLE_API_KEY}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        model: 'google/gemini-3-flash-preview',
-        messages: [
-          {
-            role: 'system',
-            content:
-              'Você é um analista financeiro sênior. Responda sempre com JSON válido, sem markdown.',
-          },
-          { role: 'user', content: prompt },
-        ],
-      }),
-    });
+    const { response: aiResp, text: aiText } = await fetchComTimeout(
+      'https://ai.gateway.lovable.dev/v1/chat/completions',
+      {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${LOVABLE_API_KEY}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          model: 'google/gemini-3-flash-preview',
+          messages: [
+            {
+              role: 'system',
+              content:
+                'Você é um analista financeiro sênior. Responda sempre com JSON válido, sem markdown.',
+            },
+            { role: 'user', content: prompt },
+          ],
+        }),
+      }
+    );
 
-    if (!response.ok) {
-      if (response.status === 429) {
+    if (!aiResp.ok) {
+      if (aiResp.status === 429) {
         return problem(
           req,
           'RATE_LIMITED',
           'Rate limit exceeded. Tente novamente em alguns segundos.'
         );
       }
-      if (response.status === 402) {
+      if (aiResp.status === 402) {
         return problem(
           req,
           'UPSTREAM_ERROR',
@@ -112,12 +116,12 @@ Forneça entre 3 e 5 insights ordenados por impacto. Seja específico com númer
           402
         );
       }
-      const errorText = await response.text();
-      log.error('AI gateway error:', { context: { args: [response.status, errorText] } });
-      throw new Error(`AI gateway error: ${response.status}`);
+      const errorText = aiText;
+      log.error('AI gateway error:', { context: { args: [aiResp.status, errorText] } });
+      throw new Error(`AI gateway error: ${aiResp.status}`);
     }
 
-    const aiData = await response.json();
+    const aiData = JSON.parse(aiText);
     const content = aiData.choices?.[0]?.message?.content || '';
 
     // Parse JSON from response (handle potential markdown wrapping)

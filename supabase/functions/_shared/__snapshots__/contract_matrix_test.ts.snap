@@ -1519,17 +1519,17 @@ snapshot[`E-165 n8n-callback: matriz de contrato no handler real 6`] = `
 
 snapshot[`E-165 n8n-callback: matriz de contrato no handler real 7`] = `
 {
-  caso: "JSON truncado",
+  caso: "payload.empresa_id ausente",
   corpo: {
     code: "VALIDATION_ERROR",
     fields: [
       {
-        code: "invalid_json",
-        message: "JSON malformado",
-        path: "\$",
+        code: "custom",
+        message: "Obrigatório em create_alert e deve ser um uuid.",
+        path: "payload.empresa_id",
       },
     ],
-    message: "JSON malformado",
+    message: "Payload inv?lido",
   },
   status: 422,
 }
@@ -1537,7 +1537,7 @@ snapshot[`E-165 n8n-callback: matriz de contrato no handler real 7`] = `
 
 snapshot[`E-165 n8n-callback: matriz de contrato no handler real 8`] = `
 {
-  caso: "corpo vazio",
+  caso: "JSON truncado",
   corpo: {
     code: "VALIDATION_ERROR",
     fields: [
@@ -1555,6 +1555,24 @@ snapshot[`E-165 n8n-callback: matriz de contrato no handler real 8`] = `
 
 snapshot[`E-165 n8n-callback: matriz de contrato no handler real 9`] = `
 {
+  caso: "corpo vazio",
+  corpo: {
+    code: "VALIDATION_ERROR",
+    fields: [
+      {
+        code: "invalid_json",
+        message: "JSON malformado",
+        path: "\$",
+      },
+    ],
+    message: "JSON malformado",
+  },
+  status: 422,
+}
+`;
+
+snapshot[`E-165 n8n-callback: matriz de contrato no handler real 10`] = `
+{
   caso: "Content-Type form-urlencoded",
   corpo: {
     code: "VALIDATION_ERROR",
@@ -1566,6 +1584,263 @@ snapshot[`E-165 n8n-callback: matriz de contrato no handler real 9`] = `
       },
     ],
     message: "JSON malformado",
+  },
+  status: 422,
+}
+`;
+
+snapshot[`E-165 receber-venda-aprovada: matriz de contrato no handler real 1`] = `
+{
+  caso: "event ausente",
+  corpo: {
+    code: "VALIDATION_ERROR",
+    fields: [
+      {
+        code: "invalid_union",
+        message: "Invalid input",
+        path: "event",
+      },
+    ],
+    message: "Payload invalido",
+  },
+  status: 422,
+}
+`;
+
+snapshot[`E-165 receber-venda-aprovada: matriz de contrato no handler real 2`] = `
+{
+  caso: "event com tipo number",
+  corpo: {
+    code: "VALIDATION_ERROR",
+    fields: [
+      {
+        code: "invalid_union",
+        message: "Invalid input",
+        path: "event",
+      },
+    ],
+    message: "Payload invalido",
+  },
+  status: 422,
+}
+`;
+
+snapshot[`E-165 receber-venda-aprovada: matriz de contrato no handler real 3`] = `
+{
+  caso: 'event = ""',
+  corpo: {
+    code: "VALIDATION_ERROR",
+    fields: [
+      {
+        code: "invalid_union",
+        message: "Invalid input",
+        path: "event",
+      },
+    ],
+    message: "Payload invalido",
+  },
+  status: 422,
+}
+`;
+
+snapshot[`E-165 receber-venda-aprovada: matriz de contrato no handler real 4`] = `
+{
+  caso: 'event = "   "',
+  corpo: {
+    code: "VALIDATION_ERROR",
+    fields: [
+      {
+        code: "invalid_union",
+        message: "Invalid input",
+        path: "event",
+      },
+    ],
+    message: "Payload invalido",
+  },
+  status: 422,
+}
+`;
+
+snapshot[`E-165 receber-venda-aprovada: matriz de contrato no handler real 5`] = `
+{
+  caso: "correlation_key ausente",
+  corpo: {
+    code: "VALIDATION_ERROR",
+    fields: [
+      {
+        code: "invalid_type",
+        message: "Required",
+        path: "correlation_key",
+      },
+    ],
+    message: "Payload invalido",
+  },
+  status: 422,
+}
+`;
+
+snapshot[`E-165 receber-venda-aprovada: matriz de contrato no handler real 6`] = `
+{
+  caso: "correlation_key com tipo number",
+  corpo: {
+    code: "VALIDATION_ERROR",
+    fields: [
+      {
+        code: "invalid_type",
+        message: "Expected string, received number",
+        path: "correlation_key",
+      },
+    ],
+    message: "Payload invalido",
+  },
+  status: 422,
+}
+`;
+
+snapshot[`E-165 receber-venda-aprovada: matriz de contrato no handler real 7`] = `
+{
+  caso: 'correlation_key = ""',
+  corpo: {
+    code: "VALIDATION_ERROR",
+    fields: [
+      {
+        code: "too_small",
+        message: "String must contain at least 1 character(s)",
+        path: "correlation_key",
+      },
+    ],
+    message: "Payload invalido",
+  },
+  status: 422,
+}
+`;
+
+snapshot[`E-165 receber-venda-aprovada: matriz de contrato no handler real 8`] = `
+{
+  caso: "payload ausente",
+  corpo: {
+    code: "VALIDATION_ERROR",
+    fields: [
+      {
+        code: "invalid_type",
+        message: "Required",
+        path: "payload",
+      },
+    ],
+    message: "Payload invalido",
+  },
+  status: 422,
+}
+`;
+
+snapshot[`E-165 receber-venda-aprovada: matriz de contrato no handler real 9`] = `
+{
+  caso: "payload com tipo number",
+  corpo: {
+    code: "VALIDATION_ERROR",
+    fields: [
+      {
+        code: "invalid_type",
+        message: "Expected object, received number",
+        path: "payload",
+      },
+    ],
+    message: "Payload invalido",
+  },
+  status: 422,
+}
+`;
+
+snapshot[`E-165 receber-venda-aprovada: matriz de contrato no handler real 10`] = `
+{
+  caso: "payload.os_id ausente",
+  corpo: {
+    code: "VALIDATION_ERROR",
+    fields: [
+      {
+        code: "custom",
+        message: "informe os_id ou pedido_id",
+        path: "payload.os_id",
+      },
+      {
+        code: "custom",
+        message: "informe os_id ou pedido_id",
+        path: "payload.pedido_id",
+      },
+    ],
+    message: "Payload invalido",
+  },
+  status: 422,
+}
+`;
+
+snapshot[`E-165 receber-venda-aprovada: matriz de contrato no handler real 11`] = `
+{
+  caso: "chave extra (.strict)",
+  corpo: {
+    code: "VALIDATION_ERROR",
+    fields: [
+      {
+        code: "unrecognized_keys",
+        message: "Unrecognized key(s) in object: 'campo_extra_e165'",
+        path: "\$",
+      },
+    ],
+    message: "Payload invalido",
+  },
+  status: 422,
+}
+`;
+
+snapshot[`E-165 receber-venda-aprovada: matriz de contrato no handler real 12`] = `
+{
+  caso: "JSON truncado",
+  corpo: {
+    code: "VALIDATION_ERROR",
+    fields: [
+      {
+        code: "invalid_json",
+        message: "JSON inválido",
+        path: "\$",
+      },
+    ],
+    message: "Payload inválido",
+  },
+  status: 422,
+}
+`;
+
+snapshot[`E-165 receber-venda-aprovada: matriz de contrato no handler real 13`] = `
+{
+  caso: "corpo vazio",
+  corpo: {
+    code: "VALIDATION_ERROR",
+    fields: [
+      {
+        code: "invalid_json",
+        message: "JSON inválido",
+        path: "\$",
+      },
+    ],
+    message: "Payload inválido",
+  },
+  status: 422,
+}
+`;
+
+snapshot[`E-165 receber-venda-aprovada: matriz de contrato no handler real 14`] = `
+{
+  caso: "Content-Type form-urlencoded",
+  corpo: {
+    code: "VALIDATION_ERROR",
+    fields: [
+      {
+        code: "invalid_json",
+        message: "JSON inválido",
+        path: "\$",
+      },
+    ],
+    message: "Payload inválido",
   },
   status: 422,
 }

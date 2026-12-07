@@ -139,3 +139,19 @@ export function useTransferenciasPainel(empresaId?: string) {
     staleTime: STALE_TIMES.financial,
   });
 }
+
+// Hook para vw_frontend_performance_24h (Core Web Vitals agregados no banco)
+export function useFrontendPerformance24h() {
+  return useQuery({
+    queryKey: ['views', 'frontend-performance-24h'],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from('vw_frontend_performance_24h' as never)
+        .select('*');
+      if (error) throw error;
+      return (data ?? []) as { metric_name: string; avg_value: number; count: number }[];
+    },
+    staleTime: STALE_TIMES.dashboard,
+    refetchInterval: 60000,
+  });
+}

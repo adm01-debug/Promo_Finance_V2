@@ -10,6 +10,11 @@ const mocks = vi.hoisted(() => ({
   showError: vi.fn(),
   haptic: vi.fn(),
   aprenderRegra: vi.fn(),
+  toastError: vi.fn(),
+}));
+
+vi.mock('sonner', () => ({
+  toast: { error: mocks.toastError, success: vi.fn(), info: vi.fn(), warning: vi.fn() },
 }));
 
 vi.mock('@/hooks/useConciliacao', () => ({
@@ -104,5 +109,46 @@ describe('ConciliacaoManualDialog — fluxo de confirmação', () => {
 
     expect(mocks.mutateAsync).toHaveBeenCalled();
     expect(onSuccess).not.toHaveBeenCalled();
+  });
+});
+
+describe('ConciliacaoManualDialog — valor tem que conferir (ACH-RN-02, etapa 097)', () => {
+  function renderCom(valorTitulo: number) {
+    const onSuccess = vi.fn();
+    render(
+      <ConciliacaoManualDialog
+        open={true}
+        onOpenChange={vi.fn()}
+        transacao={transacao}
+        lancamentos={[{ ...lancamento, valor: valorTitulo }]}
+        onSuccess={onSuccess}
+      />
+    );
+    return onSuccess;
+  }
+
+  it('depósito de 100 contra título de 1.000 não concilia e o botão fica bloqueado', async () => {
+    mocks.mutateAsync.mockResolvedValue(undefined);
+    const onSuccess = renderCom(1000);
+
+    await userEvent.click(screen.getByRole('radio'));
+    expect(screen.getByRole('button', { name: 'Confirmar Conciliação' })).toBeDisabled();
+    expect(mocks.mutateAsync).not.toHaveBeenCalled();
+    expect(onSuccess).not.toHaveBeenCalled();
+  });
+
+  it('diferença dentro da tolerância segue e leva o ajuste em centavos', async () => {
+    mocks.mutateAsync.mockResolvedValue(undefined);
+    const onSuccess = renderCom(100.3);
+
+    await userEvent.click(screen.getByRole('radio'));
+    await userEvent.click(screen.getByRole('button', { name: 'Confirmar Conciliação' }));
+
+    await waitFor(() => expect(mocks.mutateAsync).toHaveBeenCalled());
+    const payload = mocks.mutateAsync.mock.calls[0][0];
+    expect(payload.contaReceberId).toBe('lanc-1');
+    expect(payload.ajusteCentavos).toBeCloseTo(-0.3, 5);
+    await waitFor(() => expect(onSuccess).toHaveBeenCalled());
+    expect(mocks.toastError).not.toHaveBeenCalled();
   });
 });

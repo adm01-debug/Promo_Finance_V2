@@ -13,6 +13,7 @@ import { formatCurrency, formatDate } from '@/lib/formatters';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import { openExternal } from '@/lib/open-external';
+import { supabase } from '@/integrations/supabase/client';
 
 interface ContaReceber {
   id: string;
@@ -21,6 +22,12 @@ interface ContaReceber {
   valor: number;
   data_vencimento: string;
   status: string;
+  /**
+   * Necessário para o envio do SMS: a edge resolve o título por empresa.
+   * Nulo apenas se a linha vier sem empresa (RLS nunca deixa passar), e nesse
+   * caso o envio por SMS fica desabilitado em vez de falhar em silêncio.
+   */
+  empresa_id: string | null;
 }
 
 interface EnviarCobrancaDialogProps {
@@ -44,22 +51,22 @@ const canais = [
   },
   {
     id: 'sms',
-    label: 'SMS (em breve)',
+    label: 'SMS',
     icon: Phone,
     color: 'bg-warning/10 text-warning hover:bg-warning/20',
-    disabled: true,
   },
 ];
 
 export function EnviarCobrancaDialog({ conta, open, onOpenChange }: EnviarCobrancaDialogProps) {
   const [canal, setCanal] = useState('whatsapp');
   const [mensagem, setMensagem] = useState('');
+  const [enviando, setEnviando] = useState(false);
 
   if (!conta) return null;
 
   const mensagemPadrao = `Olá ${conta.cliente_nome}! Informamos que o título "${conta.descricao}" no valor de ${formatCurrency(conta.valor)}, com vencimento em ${formatDate(conta.data_vencimento)}, encontra-se pendente. Por favor, regularize o pagamento. Agradecemos!`;
 
-  const handleEnviar = () => {
+  const handleEnviar = async () => {
     const textoFinal = mensagem || mensagemPadrao;
 
     if (canal === 'whatsapp') {
@@ -71,8 +78,42 @@ export function EnviarCobrancaDialog({ conta, open, onOpenChange }: EnviarCobran
       const body = encodeURIComponent(textoFinal);
       openExternal(`mailto:?subject=${subject}&body=${body}`);
       toast.success('Abrindo cliente de e-mail...');
-    } else {
-      toast.info('SMS: funcionalidade em desenvolvimento');
+    } else if (canal === 'sms') {
+      // Etapa 202 (ACH-UI-05): o SMS é enviado pelo servidor. Até aqui o botão
+      // era um placeholder desabilitado e o ramo caía em "em desenvolvimento".
+      if (!conta.empresa_id) {
+        toast.error('Título sem empresa vinculada — não é possível enviar SMS.');
+        return;
+      }
+      setEnviando(true);
+      try {
+        const { data, error } = await supabase.functions.invoke('enviar-sms-cobranca', {
+          body: {
+            empresa_id: conta.empresa_id,
+            contas: [{ conta_receber_id: conta.id, mensagem: mensagem || undefined }],
+          },
+        });
+
+        if (error) throw error;
+
+        const resultado = data?.resultados?.[0];
+        if (resultado?.status === 'enviado') {
+          toast.success('SMS enviado ao cliente.');
+        } else if (resultado?.status === 'sem_telefone') {
+          toast.error('Cliente sem celular válido cadastrado — nada foi enviado.');
+          return;
+        } else {
+          toast.error(`Não foi possível enviar o SMS: ${resultado?.erro ?? 'erro desconhecido'}`);
+          return;
+        }
+      } catch (e) {
+        toast.error(
+          `Falha ao enviar o SMS: ${e instanceof Error ? e.message : 'serviço indisponível'}`
+        );
+        return;
+      } finally {
+        setEnviando(false);
+      }
     }
 
     onOpenChange(false);
@@ -111,7 +152,6 @@ export function EnviarCobrancaDialog({ conta, open, onOpenChange }: EnviarCobran
                   key={c.id}
                   type="button"
                   variant="outline"
-                  disabled={c.disabled}
                   className={cn('flex-1 gap-2 transition-all', canal === c.id && c.color)}
                   onClick={() => setCanal(c.id)}
                 >
@@ -140,8 +180,11 @@ export function EnviarCobrancaDialog({ conta, open, onOpenChange }: EnviarCobran
           <Button variant="outline" onClick={() => onOpenChange(false)}>
             Cancelar
           </Button>
-          <Button className="gap-2" onClick={handleEnviar}>
-            <Send className="h-4 w-4" /> Enviar via {canais.find((c) => c.id === canal)?.label}
+          <Button className="gap-2" onClick={handleEnviar} disabled={enviando}>
+            <Send className="h-4 w-4" />
+            {enviando
+              ? 'Enviando SMS...'
+              : `Enviar via ${canais.find((c) => c.id === canal)?.label}`}
           </Button>
         </div>
       </DialogContent>

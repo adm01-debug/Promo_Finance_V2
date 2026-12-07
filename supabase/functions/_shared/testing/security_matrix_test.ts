@@ -46,6 +46,18 @@ interface Alvo {
   credencialErrada: (corpo: string) => Promise<Record<string, string>>;
 }
 
+/** Empresa conectada + destinatário admin, exigidos por `criarAlertaBling`. */
+const EMPRESA_BLING_CONECTADA = {
+  bling_tokens: [{ empresa_id: 'empresa-anonimizada-0001' }],
+  profiles: [
+    {
+      id: '00000000-0000-4000-8000-000000000001',
+      empresa_id: 'empresa-anonimizada-0001',
+      role: 'admin',
+    },
+  ],
+};
+
 function alvoHmac(provedor: 'bling' | 'bitrix24' | 'whatsapp', fixture: string): Alvo {
   const nome = `${provedor}-webhook`;
   return {
@@ -60,6 +72,9 @@ function alvoHmac(provedor: 'bling' | 'bitrix24' | 'whatsapp', fixture: string):
           integration_secrets: o.semSegredo
             ? []
             : [{ chave: `${provedor}_webhook_secret`, valor: SEGREDO }],
+          // O bling-webhook grava alerta roteado por empresa (criarAlertaBling):
+          // sem empresa conectada e sem destinatário o evento vira retry.
+          ...(provedor === 'bling' ? EMPRESA_BLING_CONECTADA : {}),
         },
         unicos: { webhook_nonce: ['source', 'nonce'] },
         rpc: rpcsWebhook({ rateLimitPermitido: o.rateLimitPermitido }),

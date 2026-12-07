@@ -43,10 +43,11 @@ import { HEALTH_KEY } from '../sefaz-contingency/constants';
 function regraDeTresFalhas() {
   saveAutoContingencyConfig({
     enabled: true,
-    checkInterval: 1,
+    checkIntervalSeconds: 1,
     autoDeactivateWhenOnline: true,
     autoDeactivateDelayMinutes: 0,
     notifyOnActivation: false,
+    notifyOnDeactivation: false,
     rules: [
       {
         id: 'r1',

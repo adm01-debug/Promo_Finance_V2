@@ -122,7 +122,10 @@ beforeEach(() => {
   mockRpc.mockResolvedValue({ data: { id: 'nf-1' }, error: null });
 });
 
-async function importar(catalogos: Record<string, Resposta>, xml: string = XML_COM_GRUPO) {
+async function importar(
+  catalogos: Record<string, Resposta | Resposta[]>,
+  xml: string = XML_COM_GRUPO
+) {
   const chamadas = montaCliente(catalogos);
   const { result } = renderHook(() => useImportacaoXMLNFe('emp-1'), { wrapper });
   await act(async () => {

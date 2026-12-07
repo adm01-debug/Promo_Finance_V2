@@ -27,6 +27,7 @@ const URL_OUTRO_PROJETO =
 
 const notaBase: NotaFiscalLocal = {
   id: 'n1',
+  empresa_id: null,
   numero: '1234',
   serie: '1',
   chave_acesso: '35240112345678000190550010000012341234567890',

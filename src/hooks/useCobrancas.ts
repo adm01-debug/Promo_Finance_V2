@@ -4,6 +4,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { differenceInDays, parseISO, subDays } from 'date-fns';
 import { useAuth } from '@/hooks/useAuth';
 import { valorRecebidoEfetivo } from '@/lib/financeiro/valor-recebido-efetivo';
+import { statusQuitados } from '@/lib/financeiro/status-titulo';
 import { exigirEmpresa } from '@/lib/escopoEmpresa';
 import { valorPostgrest } from '@/lib/postgrest-filtros';
 
@@ -124,7 +125,7 @@ export function useCobrancaKPIs() {
       let recuperadasQuery = supabase
         .from('contas_receber')
         .select('id, valor, valor_recebido, data_recebimento, data_vencimento, metadata')
-        .eq('status', 'pago')
+        .in('status', statusQuitados('contas_receber'))
         .gte('data_recebimento', trintaDiasAtras);
 
       recuperadasQuery = recuperadasQuery.eq('empresa_id', empresaId);

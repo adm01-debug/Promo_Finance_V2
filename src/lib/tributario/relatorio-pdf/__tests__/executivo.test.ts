@@ -95,8 +95,8 @@ const parametros: ParametrosSimulacao = {
 
 function decisao(over: Partial<ResultadoDecisao> = {}): ResultadoDecisao {
   const cenarios = [
-    cenario({ regime: 'simples', totalTributos: 200_000, cargaEfetiva: 6.67 }),
-    cenario({ regime: 'presumido', totalTributos: 300_000, cargaEfetiva: 10 }),
+    cenario({ regime: 'simples_nacional', totalTributos: 200_000, cargaEfetiva: 6.67 }),
+    cenario({ regime: 'lucro_presumido', totalTributos: 300_000, cargaEfetiva: 10 }),
   ];
   return {
     cenarios,
@@ -161,7 +161,12 @@ describe('gerarRelatorioPdfExecutivo — capa', () => {
   });
 
   it('cai no código do regime quando ele não tem nome mapeado', async () => {
-    const exotico = cenario({ regime: 'regime-novo', totalTributos: 1 });
+    // O motor de simulação só produz os três regimes da união, mas o gerador
+    // do PDF aceita qualquer código e cai nele quando não há nome mapeado.
+    const exotico = cenario({
+      regime: 'regime-novo' as ResultadoCenario['regime'],
+      totalTributos: 1,
+    });
     await gerarRelatorioPdfExecutivo({
       ...base,
       decisao: decisao({ cenarios: [exotico], recomendado: exotico }),

@@ -404,12 +404,15 @@ class MigrationReplaySafety(_MiniRepo):
 
 CONFIG_SAO = """project_id = "x"
 
+# verify_jwt=false: log do gate de CI - authorizeSharedSecret compara x-ci-gate-secret
 [functions.ci-security-gate-log]
 verify_jwt = false
 
+# verify_jwt=false: job interno do pg_cron - x-cron-secret
 [functions.n8n-callback]
 verify_jwt = false
 
+# verify_jwt=false: job interno do pg_cron - x-cron-secret
 [functions.notify-performance-alert]
 verify_jwt = false
 
@@ -504,6 +507,32 @@ class SupabaseConfig(_MiniRepo):
     def test_repositorio_real_aprova(self) -> None:
         proc = _rodar([sys.executable, str(AQUI / "test-supabase-config.py")], cwd=Path("/"))
         self.assertEqual(proc.returncode, 0, proc.stderr)
+
+    def test_justificativa_antes_do_header_aprova(self) -> None:
+        config = CONFIG_SAO.replace(
+            "[functions.n8n-callback]\nverify_jwt = false",
+            "# verify_jwt=false: job interno do pg_cron - x-cron-secret\n[functions.n8n-callback]\nverify_jwt = false",
+        )
+        proc = self.gate(config)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+
+    def test_justificativa_dentro_do_bloco_aprova(self) -> None:
+        config = CONFIG_SAO.replace(
+            "[functions.n8n-callback]\nverify_jwt = false",
+            "[functions.n8n-callback]\n# verify_jwt=false: job interno do pg_cron - x-cron-secret\nverify_jwt = false",
+        )
+        proc = self.gate(config)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+
+    def test_bloco_sem_justificativa_reprova(self) -> None:
+        config = CONFIG_SAO.replace(
+            "# verify_jwt=false: job interno do pg_cron - x-cron-secret\n[functions.n8n-callback]",
+            "# politica geral do arquivo\n[functions.n8n-callback]",
+        )
+        self.assertNotIn("job interno do pg_cron - x-cron-secret\n[functions.n8n-callback]", config)
+        proc = self.gate(config)
+        self.assertEqual(proc.returncode, 1, proc.stdout)
+        self.assertIn("functions.n8n-callback.verify_jwt = false sem justificativa", proc.stderr)
 
 
 # --------------------------------------------------------------------------- #

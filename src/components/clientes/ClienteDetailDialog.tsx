@@ -26,6 +26,7 @@ import {
 } from 'lucide-react';
 import type { ExternalCliente } from '@/hooks/useFinancialData';
 import { RiscoCreditoCard } from './RiscoCreditoCard';
+import { CustomFieldsPanel } from '@/components/custom-fields/CustomFieldsPanel';
 
 interface ClienteDetailDialogProps {
   cliente: ExternalCliente | null;
@@ -218,6 +219,8 @@ export function ClienteDetailDialog({ cliente, open, onOpenChange }: ClienteDeta
               </ScrollArea>
             </CardContent>
           </Card>
+
+          <CustomFieldsPanel entityType="clientes" entityId={cliente.id} />
         </div>
       </DialogContent>
     </Dialog>

@@ -9,6 +9,8 @@
  * we pass `claim_mapping`, `role_mappings`, `default_role` and `allowed_domains`
  * inline, which exercises the same evaluation pipeline.
  */
+Deno.env.set('RATE_LIMIT_DESLIGADO', '1'); // contador injetado como fake nos testes de contrato
+
 import { load } from 'https://deno.land/std@0.224.0/dotenv/mod.ts';
 import { assert, assertEquals, assertExists } from 'https://deno.land/std@0.224.0/assert/mod.ts';
 

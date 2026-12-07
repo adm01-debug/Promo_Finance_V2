@@ -1,6 +1,7 @@
 // PANEL: Gerenciar Assinaturas ASAAS
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import {
@@ -54,39 +55,43 @@ interface AssinaturaAsaas {
 
 export function AssinaturasListPanel({ empresaId }: Props) {
   const { cancelarAssinatura, customers } = useAsaas(empresaId);
-  const [subscriptions, setSubscriptions] = useState<AssinaturaAsaas[]>([]);
-  const [loading, setLoading] = useState(false);
   const [cancelConfirm, setCancelConfirm] = useState<string | null>(null);
+  // Cancelamento sai da lista na hora, sem esperar o refetch.
+  const [canceladas, setCanceladas] = useState<string[]>([]);
 
   // Map ASAAS customer IDs to names
   const customerNameMap = new Map(customers.map((c) => [c.asaas_id, c.nome]));
 
-  const fetchSubscriptions = async () => {
-    setLoading(true);
-    try {
+  // Etapa 166: a leitura vivia em useState + useEffect, então as duas
+  // invalidations de ['asaas-subscriptions'] do useAsaas não tinham query para
+  // atingir e a lista só mudava com refresh manual. Agora a chave é real.
+  const {
+    data: assinaturas = [],
+    isLoading: loading,
+    refetch,
+  } = useQuery({
+    queryKey: ['asaas-subscriptions', empresaId],
+    queryFn: async (): Promise<AssinaturaAsaas[]> => {
       const { data, error } = await supabase.functions.invoke('asaas-proxy', {
         body: { action: 'listar_assinaturas', data: { limit: '50' } },
       });
       if (error) throw error;
-      setSubscriptions(data?.data || []);
-    } catch (e: unknown) {
-      toast.error(
-        'Erro ao buscar assinaturas: ' + (e instanceof Error ? e.message : 'Erro desconhecido')
-      );
-    } finally {
-      setLoading(false);
-    }
-  };
+      return (data?.data || []) as AssinaturaAsaas[];
+    },
+    enabled: !!empresaId,
+  });
 
-  useEffect(() => {
-    if (empresaId) fetchSubscriptions();
-  }, [empresaId]);
+  const subscriptions = assinaturas.filter((s) => !canceladas.includes(s.id));
+
+  const fetchSubscriptions = () => {
+    void refetch();
+  };
 
   const handleCancelar = async () => {
     if (!cancelConfirm) return;
     try {
       await cancelarAssinatura.mutateAsync(cancelConfirm);
-      setSubscriptions((prev) => prev.filter((s) => s.id !== cancelConfirm));
+      setCanceladas((prev) => [...prev, cancelConfirm]);
     } catch {
       /* hook handles */
     }

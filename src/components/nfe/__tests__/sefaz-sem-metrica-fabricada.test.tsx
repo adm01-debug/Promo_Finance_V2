@@ -20,8 +20,8 @@ vi.mock('framer-motion', () => ({
         const C = ({ children, ...rest }: Record<string, unknown> & { children?: ReactNode }) => {
           const { initial, animate, exit, transition, variants, whileHover, whileTap, ...dom } =
             rest;
-          const Tag = tag as keyof JSX.IntrinsicElements;
-          return <Tag {...(dom as object)}>{children}</Tag>;
+          const Tag = tag as React.ElementType;
+          return <Tag {...(dom as Record<string, unknown>)}>{children}</Tag>;
         };
         return C;
       },
@@ -72,12 +72,12 @@ const HEALTH_DESCONHECIDO = {
 const ESTADO_NORMAL = {
   mode: 'normal' as const,
   activatedAt: null,
-  activatedBy: null,
-  reason: null,
+  activatedBy: '',
+  reason: '',
   estimatedReturn: null,
   pendingNFes: [],
   lastFailure: null,
-  consecutiveFailures: 0,
+  failureCount: 0,
   autoActivated: false,
 };
 

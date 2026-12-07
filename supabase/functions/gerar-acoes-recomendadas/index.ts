@@ -8,6 +8,7 @@ import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
+import { fetchComTimeout } from '../_shared/resilience.ts';
 const log = createLogger('gerar-acoes-recomendadas');
 
 const AcoesRecomendadasBodySchema = z.object({
@@ -149,29 +150,35 @@ Retorne JSON puro (sem markdown):
 
 Máximo 5 ações, ordenadas por urgência. Se nenhum sinal relevante, retorne array vazio.`;
 
-            const aiResp = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
-              method: 'POST',
-              headers: {
-                Authorization: `Bearer ${LOVABLE_API_KEY}`,
-                'Content-Type': 'application/json',
-              },
-              body: JSON.stringify({
-                model: 'google/gemini-2.5-flash',
-                messages: [
-                  { role: 'system', content: 'Você gera planos de ação executivos em JSON puro.' },
-                  { role: 'user', content: prompt },
-                ],
-                response_format: { type: 'json_object' },
-              }),
-            });
+            const { response: aiResp, text: aiRespText } = await fetchComTimeout(
+              'https://ai.gateway.lovable.dev/v1/chat/completions',
+              {
+                method: 'POST',
+                headers: {
+                  Authorization: `Bearer ${LOVABLE_API_KEY}`,
+                  'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                  model: 'google/gemini-2.5-flash',
+                  messages: [
+                    {
+                      role: 'system',
+                      content: 'Você gera planos de ação executivos em JSON puro.',
+                    },
+                    { role: 'user', content: prompt },
+                  ],
+                  response_format: { type: 'json_object' },
+                }),
+              }
+            );
 
             if (!aiResp.ok) {
               if (aiResp.status === 429) throw new Error('Rate limit');
               if (aiResp.status === 402) throw new Error('Créditos esgotados');
-              throw new Error(`AI: ${await aiResp.text()}`);
+              throw new Error(`AI: ${aiRespText}`);
             }
 
-            const aiData = await aiResp.json();
+            const aiData = JSON.parse(aiRespText);
             const content = aiData.choices?.[0]?.message?.content ?? '{}';
             const parsed = JSON.parse(content);
             const acoes: AcaoIA[] = Array.isArray(parsed.acoes) ? parsed.acoes.slice(0, 5) : [];

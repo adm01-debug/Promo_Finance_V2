@@ -49,6 +49,7 @@ import { extrairIbscbs } from '../_shared/nfe/ibscbs.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { corsHeaders, corsHeadersPara } from '../_shared/cors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { segredosIguais } from '../_shared/auth-guard.ts';
 
 const MAX_BATCHES_PER_CNPJ = 10;
 
@@ -547,7 +548,7 @@ Deno.serve(
 
     const cronSecret = Deno.env.get('SEFAZ_CRON_SECRET');
     const provided = req.headers.get('x-cron-secret');
-    if (!cronSecret || provided !== cronSecret) {
+    if (!cronSecret || !segredosIguais(provided, cronSecret)) {
       puxadorLog.warn('unauthorized_dispatch_attempt');
       await puxadorLog.flush();
       return res(401, { error: 'unauthorized' });

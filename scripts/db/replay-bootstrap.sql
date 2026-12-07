@@ -69,9 +69,22 @@ CREATE SCHEMA IF NOT EXISTS supabase_migrations;
 CREATE TABLE IF NOT EXISTS supabase_migrations.schema_migrations (
   version text PRIMARY KEY, statements text[], name text
 );
--- pg_cron / pg_net / http: extensões da plataforma
--- pg_cron não tem biblioteca .so aqui: simulação fiel do que as migrations usam
-CREATE SCHEMA IF NOT EXISTS cron;
+-- pg_cron / pg_net / http: extensões da plataforma.
+-- Com o pg_cron pré-carregado (shared_preload_libraries) a extensão REAL instala,
+-- e é ela quem cria o schema `cron` e as funções — simular aqui faz as migrations
+-- quebrarem em "schema cron already exists". O stub só entra quando a extensão
+-- não está disponível, mantendo o harness rodável em container comum.
+DO $boot$
+BEGIN
+  BEGIN
+    CREATE EXTENSION IF NOT EXISTS pg_cron WITH SCHEMA pg_catalog;
+  EXCEPTION WHEN OTHERS THEN
+    NULL;
+  END;
+  IF EXISTS (SELECT 1 FROM pg_extension WHERE extname = 'pg_cron') THEN
+    RETURN;
+  END IF;
+  CREATE SCHEMA IF NOT EXISTS cron;
 CREATE TABLE IF NOT EXISTS cron.job (
   jobid bigserial PRIMARY KEY, schedule text, command text, nodename text DEFAULT 'localhost',
   nodeport int DEFAULT 5432, database text, username text, active boolean DEFAULT true,
@@ -96,6 +109,8 @@ CREATE OR REPLACE FUNCTION cron.alter_job(job_id bigint, schedule text DEFAULT N
   LANGUAGE sql AS $f$ UPDATE cron.job SET schedule = coalesce(alter_job.schedule, job.schedule),
     command = coalesce(alter_job.command, job.command), active = coalesce(alter_job.active, job.active)
     WHERE jobid = job_id $f$;
+END
+$boot$;
 DO $$ BEGIN CREATE EXTENSION IF NOT EXISTS pg_net WITH SCHEMA extensions; EXCEPTION WHEN OTHERS THEN NULL; END $$;
 DO $$ BEGIN CREATE EXTENSION IF NOT EXISTS http WITH SCHEMA extensions; EXCEPTION WHEN OTHERS THEN NULL; END $$;
 CREATE EXTENSION IF NOT EXISTS pg_stat_statements WITH SCHEMA extensions;

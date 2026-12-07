@@ -17,6 +17,8 @@ import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
 import { depsServicoPadrao, type DepsServico } from '../_shared/handler-deps.ts';
+import { criarAlertaBling } from './alertas.ts';
+
 const log = createLogger('bling-webhook');
 
 async function processar(req: Request, deps: DepsServico): Promise<Response> {
@@ -213,7 +215,7 @@ async function processPedidoEvent(supabase: any, event: string, data: any) {
     const nome = situacaoNames[situacao] || `Situação ${situacao}`;
     const prioridade = situacao === 12 ? 'alta' : 'media';
 
-    await supabase.from('alertas').insert({
+    await criarAlertaBling(supabase, {
       tipo: 'bling_pedido',
       titulo: `Pedido Bling #${pedidoId} → ${nome}`,
       mensagem: `O pedido #${pedidoId} no Bling teve sua situação alterada para "${nome}".`,
@@ -229,7 +231,7 @@ async function processNFeEvent(supabase: any, event: string, data: any) {
   const nfeId = data?.id;
 
   if (event === 'autorizacao_sefaz' || event === 'emissao') {
-    await supabase.from('alertas').insert({
+    await criarAlertaBling(supabase, {
       tipo: 'bling_nfe',
       titulo: `NF-e Bling #${nfeId} ${event === 'autorizacao_sefaz' ? 'autorizada' : 'emitida'}`,
       mensagem: `A NF-e #${nfeId} foi ${event === 'autorizacao_sefaz' ? 'autorizada pelo SEFAZ' : 'emitida'} no Bling.`,
@@ -241,7 +243,7 @@ async function processNFeEvent(supabase: any, event: string, data: any) {
   }
 
   if (event === 'cancelamento') {
-    await supabase.from('alertas').insert({
+    await criarAlertaBling(supabase, {
       tipo: 'bling_nfe',
       titulo: `NF-e Bling #${nfeId} cancelada`,
       mensagem: `A NF-e #${nfeId} foi cancelada no Bling.`,
@@ -255,7 +257,7 @@ async function processNFeEvent(supabase: any, event: string, data: any) {
 
 async function processContaReceberEvent(supabase: any, event: string, data: any) {
   if (event === 'baixa') {
-    await supabase.from('alertas').insert({
+    await criarAlertaBling(supabase, {
       tipo: 'bling_financeiro',
       titulo: `Recebimento registrado no Bling`,
       mensagem: `Uma conta a receber (ID: ${data?.id}) teve baixa registrada no Bling.`,
@@ -269,7 +271,7 @@ async function processContaReceberEvent(supabase: any, event: string, data: any)
 
 async function processContaPagarEvent(supabase: any, event: string, data: any) {
   if (event === 'baixa') {
-    await supabase.from('alertas').insert({
+    await criarAlertaBling(supabase, {
       tipo: 'bling_financeiro',
       titulo: `Pagamento registrado no Bling`,
       mensagem: `Uma conta a pagar (ID: ${data?.id}) teve baixa registrada no Bling.`,
@@ -295,7 +297,7 @@ async function processContatoEvent(supabase: any, event: string, data: any) {
       // A sincronização multiempresa precisa de vínculo explícito por empresa.
 
       // Always create an alert
-      await supabase.from('alertas').insert({
+      await criarAlertaBling(supabase, {
         tipo: 'bling_contato',
         titulo: `Contato ${event === 'incluir' ? 'criado' : 'atualizado'} no Bling`,
         mensagem: `O contato "${nome}" (ID: ${contatoId}) foi ${event === 'incluir' ? 'incluído' : 'alterado'} no Bling.`,
@@ -308,7 +310,7 @@ async function processContatoEvent(supabase: any, event: string, data: any) {
   }
 
   if (event === 'excluir') {
-    await supabase.from('alertas').insert({
+    await criarAlertaBling(supabase, {
       tipo: 'bling_contato',
       titulo: `Contato excluído no Bling`,
       mensagem: `O contato (ID: ${contatoId}) foi excluído no Bling.`,
@@ -329,7 +331,7 @@ async function processProdutoEvent(supabase: any, event: string, data: any) {
   const sku = data?.codigo || '';
 
   if (event === 'incluir' || event === 'alterar') {
-    await supabase.from('alertas').insert({
+    await criarAlertaBling(supabase, {
       tipo: 'bling_produto',
       titulo: `Produto ${event === 'incluir' ? 'criado' : 'atualizado'} no Bling`,
       mensagem: `O produto "${nome || 'sem nome'}" (SKU: ${sku || 'N/A'}, ID: ${produtoId}) foi ${event === 'incluir' ? 'incluído' : 'alterado'} no Bling.`,
@@ -341,7 +343,7 @@ async function processProdutoEvent(supabase: any, event: string, data: any) {
   }
 
   if (event === 'excluir') {
-    await supabase.from('alertas').insert({
+    await criarAlertaBling(supabase, {
       tipo: 'bling_produto',
       titulo: `Produto excluído no Bling`,
       mensagem: `O produto (ID: ${produtoId}) foi excluído no Bling.`,
@@ -355,7 +357,7 @@ async function processProdutoEvent(supabase: any, event: string, data: any) {
 
 async function processEstoqueEvent(supabase: any, event: string, data: any) {
   if (event === 'saldo_abaixo_minimo') {
-    await supabase.from('alertas').insert({
+    await criarAlertaBling(supabase, {
       tipo: 'bling_estoque',
       titulo: `Estoque mínimo atingido no Bling`,
       mensagem: `O produto (ID: ${data?.id}) atingiu o estoque mínimo no Bling. Verificar necessidade de reposição.`,

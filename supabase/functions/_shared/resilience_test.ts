@@ -3,6 +3,7 @@ import {
   integracaoDesativada,
   respostaIntegracaoDesativada,
   createCircuitBreaker,
+  fetchComTimeout,
 } from './resilience.ts';
 
 function withEnv(nome: string, valor: string | undefined, fn: () => void) {
@@ -70,4 +71,36 @@ Deno.test('circuit breaker mantém fechado em sucesso após falhas isoladas', as
   await cb.run(() => Promise.reject(new Error('x'))).catch(() => {});
   const ok = await cb.run(() => Promise.resolve(42));
   assertEquals(ok, 42);
+});
+
+Deno.test('fetchComTimeout devolve a resposta e o corpo já lido', async () => {
+  const original = globalThis.fetch;
+  globalThis.fetch = ((_url: string, init: RequestInit) => {
+    assertEquals(init.signal instanceof AbortSignal, true);
+    return Promise.resolve(new Response(JSON.stringify({ ok: 1 }), { status: 201 }));
+  }) as typeof fetch;
+  try {
+    const { response, text } = await fetchComTimeout('https://exemplo.test/x', { method: 'GET' });
+    assertEquals(response.status, 201);
+    assertEquals(JSON.parse(text), { ok: 1 });
+  } finally {
+    globalThis.fetch = original;
+  }
+});
+
+Deno.test('fetchComTimeout aborta corpo que trava e não deixa timer pendurado', async () => {
+  const original = globalThis.fetch;
+  globalThis.fetch = ((_url: string, init: RequestInit) =>
+    new Promise<Response>((_resolve, reject) => {
+      init.signal!.addEventListener('abort', () => reject(init.signal!.reason));
+    })) as typeof fetch;
+  const iniciou = Date.now();
+  try {
+    let erro: unknown;
+    await fetchComTimeout('https://exemplo.test/lento', {}, 50).catch((e) => (erro = e));
+    assert(erro !== undefined, 'não abortou');
+    assert(Date.now() - iniciou < 2000, 'demorou demais para abortar');
+  } finally {
+    globalThis.fetch = original;
+  }
 });

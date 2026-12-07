@@ -13,6 +13,7 @@ import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
+import { fetchComTimeout } from '../_shared/resilience.ts';
 const log = createLogger('categorizar-despesa');
 
 // E-157: lista vazia é falha de schema (422 com `fields`), não checagem manual
@@ -118,32 +119,35 @@ ${despesasTexto}
 
 Responda APENAS com o array JSON, sem texto adicional.`;
 
-    const response = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${LOVABLE_API_KEY}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        model: 'google/gemini-2.5-flash',
-        messages: [
-          { role: 'system', content: systemPrompt },
-          { role: 'user', content: userPrompt },
-        ],
-        temperature: 0.3,
-      }),
-    });
+    const { response: aiResp, text: aiText } = await fetchComTimeout(
+      'https://ai.gateway.lovable.dev/v1/chat/completions',
+      {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${LOVABLE_API_KEY}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          model: 'google/gemini-2.5-flash',
+          messages: [
+            { role: 'system', content: systemPrompt },
+            { role: 'user', content: userPrompt },
+          ],
+          temperature: 0.3,
+        }),
+      }
+    );
 
-    if (!response.ok) {
-      const errorText = await response.text();
+    if (!aiResp.ok) {
+      const errorText = aiText;
       log.error('Erro na API de IA:', {
         error_message: mensagemErro(errorText),
         context: contextoErro(errorText),
       });
-      throw new Error(`Erro na API de IA: ${response.status}`);
+      throw new Error(`Erro na API de IA: ${aiResp.status}`);
     }
 
-    const aiResponse = await response.json();
+    const aiResponse = JSON.parse(aiText);
     const content = aiResponse.choices?.[0]?.message?.content || '';
 
     log.info('Resposta da IA:', { context: { args: [content] } });
