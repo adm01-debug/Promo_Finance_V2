@@ -16,6 +16,7 @@ import { IntegrityAlertsPanel } from '@/components/admin/telemetry/IntegrityAler
 import { RetentionHistoryPanel } from '@/components/admin/telemetry/RetentionHistoryPanel';
 import { RetentionPoliciesPanel } from '@/components/admin/telemetry/RetentionPoliciesPanel';
 import { AcessosSuspeitosPanel } from '@/components/admin/telemetry/AcessosSuspeitosPanel';
+import { ValidacoesIpGeoPanel } from '@/components/admin/telemetry/ValidacoesIpGeoPanel';
 import { CatalogosTributariosHealthPanel } from '@/components/admin/telemetry/CatalogosTributariosHealthPanel';
 import { CatalogosTributariosHistoryPanel } from '@/components/admin/telemetry/CatalogosTributariosHistoryPanel';
 import { CoberturaFiscalUFPanel } from '@/components/admin/telemetry/CoberturaFiscalUFPanel';
@@ -350,6 +351,9 @@ export default function AdminTelemetriaPage() {
 
       {/* Auditoria de acessos entre empresas (public.get_acessos_suspeitos) */}
       <AcessosSuspeitosPanel />
+
+      {/* Validacoes de IP/pais do login (public.auth_logs) */}
+      <ValidacoesIpGeoPanel />
 
       {/* Saude dos catalogos tributarios (public.get_catalogos_tributarios_health) */}
       <CatalogosTributariosHealthPanel />
