@@ -55,6 +55,8 @@ import { MANIFESTACAO_LABEL, useManifestarNfe } from '@/hooks/useManifestarNfe';
 import type { ManifestacaoTipo } from '@/hooks/useManifestarNfe';
 import { useDesvincularNfe } from '@/hooks/useNfeVinculo';
 import { NfeVinculoDialog } from '@/components/tributario/NfeVinculoDialog';
+import { CertificadoAusenteAlert } from '@/components/tributario/CertificadoAusenteAlert';
+import { useCertificadoAtivo } from '@/hooks/useCertificadoAtivo';
 import { KpiCard } from './KpiCard';
 import { currency, STATUS_LABELS } from './NfeRecebidas.helpers';
 import { openExternal } from '@/lib/open-external';
@@ -67,6 +69,8 @@ export default function NfeRecebidasPage() {
   });
   const { data = [], isLoading, refetch, isFetching } = useNfeRecebidas(filtros);
   const manifestar = useManifestarNfe();
+  const { temCertificadoAtivo, verificado } = useCertificadoAtivo();
+  const semCertificado = verificado && !temCertificadoAtivo;
   const desvincular = useDesvincularNfe();
 
   const [justDialog, setJustDialog] = useState<{ nfe: NfeRecebida; tipo: ManifestacaoTipo } | null>(
@@ -135,6 +139,8 @@ export default function NfeRecebidasPage() {
             Atualizar
           </Button>
         </header>
+
+        <CertificadoAusenteAlert />
 
         <div className="grid gap-4 md:grid-cols-4">
           <KpiCard
@@ -314,7 +320,11 @@ export default function NfeRecebidasPage() {
                           </Button>
                           <DropdownMenu>
                             <DropdownMenuTrigger asChild>
-                              <Button variant="outline" size="sm" disabled={manifestar.isPending}>
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                disabled={manifestar.isPending || semCertificado}
+                              >
                                 {manifestar.isPending &&
                                 manifestar.variables?.chave_acesso === n.chave_acesso ? (
                                   <Loader2 className="mr-1 h-4 w-4 animate-spin" />
