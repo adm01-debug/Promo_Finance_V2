@@ -21,6 +21,7 @@ import { CatalogosTributariosHealthPanel } from '@/components/admin/telemetry/Ca
 import { CatalogosTributariosHistoryPanel } from '@/components/admin/telemetry/CatalogosTributariosHistoryPanel';
 import { CoberturaFiscalUFPanel } from '@/components/admin/telemetry/CoberturaFiscalUFPanel';
 import { CronJobLogsPanel } from '@/components/admin/telemetry/CronJobLogsPanel';
+import { RuntimeErrorsPanel } from '@/components/admin/telemetry/RuntimeErrorsPanel';
 
 import { toast } from 'sonner';
 import { useConfirm } from '@/hooks/useConfirm';
@@ -373,6 +374,9 @@ export default function AdminTelemetriaPage() {
 
       {/* Execuções dos jobs agendados (public.cron_job_logs) */}
       <CronJobLogsPanel />
+
+      {/* Erros de runtime agrupados por fingerprint (public.runtime_error_logs) */}
+      <RuntimeErrorsPanel />
 
       {/* Tendência Semanal */}
       <PerformanceAlertsWeeklyTrend />
