@@ -8,6 +8,9 @@
 -- JÁ APLICADA em produção (aprovada pelo dono); este arquivo só versiona o estado do banco.
 -- Idempotente: DROP IF EXISTS antes do CREATE.
 
+-- A coluna também foi criada direto em produção; o replay do zero precisa dela antes da policy.
+ALTER TABLE public.simulacao_tributos_detalhados ADD COLUMN IF NOT EXISTS empresa_id uuid;
+
 DROP POLICY IF EXISTS sim_trib_empresa ON public.simulacao_tributos_detalhados;
 CREATE POLICY sim_trib_empresa ON public.simulacao_tributos_detalhados
   FOR ALL TO authenticated
