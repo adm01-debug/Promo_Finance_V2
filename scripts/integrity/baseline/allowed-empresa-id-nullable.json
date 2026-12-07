@@ -117,6 +117,26 @@
       "motivo": "tabela já é notavelmente tenant-aware e preencher empresa_id em todas as linhas não é possível sem decisão de produto; ratchet: sair desta lista quando o backfill + NOT NULL da etapa 110 for estendido a esta tabela"
     },
     {
+      "tabela": "bling_sync_logs",
+      "dimensao": "fk_empresas",
+      "motivo": "empresa_id criada no lote de RLS de 2026-12 sem FK para public.empresas; ratchet: sair desta lista quando a FK for criada"
+    },
+    {
+      "tabela": "bling_sync_logs",
+      "dimensao": "not_null",
+      "motivo": "coluna empresa_id criada por ADD COLUMN IF NOT EXISTS no lote de RLS de 2026-12 sem backfill (drift herdado de produção); a coluna nasceu nullable e não há mapeamento histórico para preencher; ratchet: sair desta lista quando o backfill + NOT NULL/FK for feito"
+    },
+    {
+      "tabela": "bling_webhook_events",
+      "dimensao": "fk_empresas",
+      "motivo": "empresa_id criada no lote de RLS de 2026-12 sem FK para public.empresas; ratchet: sair desta lista quando a FK for criada"
+    },
+    {
+      "tabela": "bling_webhook_events",
+      "dimensao": "not_null",
+      "motivo": "coluna empresa_id criada por ADD COLUMN IF NOT EXISTS no lote de RLS de 2026-12 sem backfill (drift herdado de produção); a coluna nasceu nullable e não há mapeamento histórico para preencher; ratchet: sair desta lista quando o backfill + NOT NULL/FK for feito"
+    },
+    {
       "tabela": "bloqueios_duplicidade",
       "dimensao": "not_null",
       "motivo": "tabela já é notavelmente tenant-aware e preencher empresa_id em todas as linhas não é possível sem decisão de produto; ratchet: sair desta lista quando o backfill + NOT NULL da etapa 110 for estendido a esta tabela"
@@ -312,6 +332,16 @@
       "motivo": "tabela já é notavelmente tenant-aware e preencher empresa_id em todas as linhas não é possível sem decisão de produto; ratchet: sair desta lista quando o backfill + NOT NULL da etapa 110 for estendido a esta tabela"
     },
     {
+      "tabela": "overlay_rejeicoes_auditoria",
+      "dimensao": "fk_empresas",
+      "motivo": "empresa_id criada no lote de RLS de 2026-12 sem FK para public.empresas; ratchet: sair desta lista quando a FK for criada"
+    },
+    {
+      "tabela": "overlay_rejeicoes_auditoria",
+      "dimensao": "not_null",
+      "motivo": "coluna empresa_id criada por ADD COLUMN IF NOT EXISTS no lote de RLS de 2026-12 sem backfill (drift herdado de produção); a coluna nasceu nullable e não há mapeamento histórico para preencher; ratchet: sair desta lista quando o backfill + NOT NULL/FK for feito"
+    },
+    {
       "tabela": "pedidos_compra",
       "dimensao": "not_null",
       "motivo": "tabela já é notavelmente tenant-aware e preencher empresa_id em todas as linhas não é possível sem decisão de produto; ratchet: sair desta lista quando o backfill + NOT NULL da etapa 110 for estendido a esta tabela"
@@ -427,6 +457,16 @@
       "motivo": "tabela já é notavelmente tenant-aware e preencher empresa_id em todas as linhas não é possível sem decisão de produto; ratchet: sair desta lista quando o backfill + NOT NULL da etapa 110 for estendido a esta tabela"
     },
     {
+      "tabela": "security_alerts",
+      "dimensao": "fk_empresas",
+      "motivo": "empresa_id criada no lote de RLS de 2026-12 sem FK para public.empresas; ratchet: sair desta lista quando a FK for criada"
+    },
+    {
+      "tabela": "security_alerts",
+      "dimensao": "not_null",
+      "motivo": "coluna empresa_id criada por ADD COLUMN IF NOT EXISTS no lote de RLS de 2026-12 sem backfill (drift herdado de produção); a coluna nasceu nullable e não há mapeamento histórico para preencher; ratchet: sair desta lista quando o backfill + NOT NULL/FK for feito"
+    },
+    {
       "tabela": "sessoes_conciliacao",
       "dimensao": "fk_empresas",
       "motivo": "empresa_id sem FK para public.empresas — lacuna de integridade já existente, não coberta pelas etapas 109-110 do plano de QA (que tratam só de NOT NULL); ratchet: sair desta lista quando a FK for criada"
@@ -435,6 +475,16 @@
       "tabela": "sessoes_conciliacao",
       "dimensao": "not_null",
       "motivo": "tabela já é notavelmente tenant-aware e preencher empresa_id em todas as linhas não é possível sem decisão de produto; ratchet: sair desta lista quando o backfill + NOT NULL da etapa 110 for estendido a esta tabela"
+    },
+    {
+      "tabela": "simulacao_tributos_detalhados",
+      "dimensao": "fk_empresas",
+      "motivo": "empresa_id criada no lote de RLS de 2026-12 sem FK para public.empresas; ratchet: sair desta lista quando a FK for criada"
+    },
+    {
+      "tabela": "simulacao_tributos_detalhados",
+      "dimensao": "not_null",
+      "motivo": "coluna empresa_id criada por ADD COLUMN IF NOT EXISTS no lote de RLS de 2026-12 sem backfill (drift herdado de produção); a coluna nasceu nullable e não há mapeamento histórico para preencher; ratchet: sair desta lista quando o backfill + NOT NULL/FK for feito"
     },
     {
       "tabela": "solicitacoes_lgpd",
