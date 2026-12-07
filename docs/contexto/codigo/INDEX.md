@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c9cb2f09cdc91064429f1042c452ae95fdca9f23` (2026-12-07T08:02:49Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3a582f7b6c34c322eea1fa081595ab84eafd2032` (2026-12-07T08:48:50Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -483,10 +483,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - scripts/integrity/baseline/expected-policies.json (19)
 - bun.lock (18)
 - package.json (17)
-- src/integrations/supabase/types.ts (10)
 - supabase/functions/_shared/contract-coverage_test.ts (10)
 - docs/receitafederal/PLANO_100_ETAPAS_RT_RFB.md (9)
 - docs/receitafederal/PLANO_CONFORMIDADE_RT_RECEITAFEDERAL_100_ETAPAS.md (9)
+- src/integrations/supabase/types.ts (9)
 - src/App.tsx (8)
 - supabase/config.toml (8)
 - supabase/functions/asaas-webhook/index.ts (8)
@@ -654,6 +654,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-07 `3a582f7` fix(bling): tipa contas do painel financeiro como BlingContaFinanceira[] (#773)
 - 2026-12-07 `c9cb2f0` feat: painel de execuções dos jobs agendados na telemetria (#779)
 - 2026-12-07 `669ac78` feat: aba DRE Mensal no Histórico Financeiro Tributário (vw_dre_mensal com tela) (#790)
 - 2026-12-07 `670c5ae` feat: painel de validações de IP/país do login em Telemetria (auth_logs com tela) (#789)
@@ -668,7 +669,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-06 `763a0d3` feat: telas prontas de admin e financeiro passam a aparecer no menu (#765)
 - 2026-12-06 `9bcbf0a` feat: tela para reprocessar webhooks que falharam (webhook-replay) (#764)
 - 2026-12-06 `e053a8f` fix: acordo de parcelamento passa a ser gravado em uma transação (#763)
-- 2026-12-06 `89b37cb` feat: perfil aceita telefone e foto e espelha no CRM (#762)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

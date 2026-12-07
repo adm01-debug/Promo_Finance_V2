@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "c9cb2f09cdc91064429f1042c452ae95fdca9f23",
+  "sha": "3a582f7b6c34c322eea1fa081595ab84eafd2032",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-07 08:11 UTC",
+  "generated_at": "2026-12-07 08:55 UTC",
   "files_total": 4541,
   "code_files": 4059,
   "code_lines": 581433
@@ -272763,10 +272763,19 @@
   }
  },
  "git": {
-  "sha": "c9cb2f09cdc91064429f1042c452ae95fdca9f23",
+  "sha": "3a582f7b6c34c322eea1fa081595ab84eafd2032",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "3a582f7",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(bling): tipa contas do painel financeiro como BlingContaFinanceira[] (#773)",
+    "files": [
+     "src/components/bling/BlingFinanceiroPanelFinanceiro.tsx"
+    ]
+   },
    {
     "sha": "c9cb2f0",
     "date": "2026-12-07",
@@ -273096,15 +273105,6 @@
     "files": [
      ".github/actions/setup-bun/action.yml"
     ]
-   },
-   {
-    "sha": "5b782ec",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix(ci): bump do codeql-action 4.39.5 nos três steps (init, autobuild, analyze) (#711)",
-    "files": [
-     ".github/workflows/codeql.yml"
-    ]
    }
   ],
   "hot_files": [
@@ -273125,16 +273125,20 @@
     3
    ],
    [
-    ".github/workflows/codeql.yml",
-    3
+    "src/pages/AdminSystemHealth.tsx",
+    2
    ],
    [
-    "src/pages/AdminSystemHealth.tsx",
+    ".github/workflows/codeql.yml",
     2
    ],
    [
     ".github/workflows/ci.yml",
     2
+   ],
+   [
+    "src/components/bling/BlingFinanceiroPanelFinanceiro.tsx",
+    1
    ],
    [
     "src/components/admin/telemetry/CronJobLogsPanel.tsx",
@@ -273182,10 +273186,6 @@
    ],
    [
     "src/hooks/useSlowQueryAlerts.ts",
-    1
-   ],
-   [
-    "src/components/admin/GateSegurancaCiPanel.tsx",
     1
    ]
   ]
