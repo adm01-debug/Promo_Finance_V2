@@ -22,6 +22,13 @@ export function useBoletos() {
   const queryClient = useQueryClient();
   const [isCreating, setIsCreating] = useState(false);
 
+  // Etapa 167: escrita em `boletos` precisa derrubar a propria listagem; o
+  // `invalidarContaReceber` cobre apenas as leituras por conta.
+  const invalidarBoletos = () => {
+    invalidarContaReceber(queryClient);
+    queryClient.invalidateQueries({ queryKey: ['boletos'] });
+  };
+
   // Fetch boletos
   const {
     data: boletos,
@@ -221,7 +228,7 @@ export function useBoletos() {
         }
       }
 
-      invalidarContaReceber(queryClient);
+      invalidarBoletos();
       notify.ok('Boleto gerado', { description: 'O boleto foi criado com sucesso.' });
     },
     onError: (error: Error) => {
@@ -286,7 +293,7 @@ export function useBoletos() {
       });
     },
     onSuccess: () => {
-      invalidarContaReceber(queryClient);
+      invalidarBoletos();
       notify.ok('Status atualizado', {
         description: 'O status e rastreio do boleto foram atualizados.',
       });
@@ -319,7 +326,7 @@ export function useBoletos() {
       return result;
     },
     onSuccess: (data) => {
-      invalidarContaReceber(queryClient);
+      invalidarBoletos();
       notify.ok('Sincronizado com Bitrix24', {
         description: `Boleto vinculado ao Bitrix24 (ID: ${data.bitrix_id})`,
       });
@@ -334,7 +341,7 @@ export function useBoletos() {
       if (error) throw error;
     },
     onSuccess: () => {
-      invalidarContaReceber(queryClient);
+      invalidarBoletos();
       notify.ok('Boleto cancelado', { description: 'O boleto foi cancelado com sucesso.' });
     },
     onError: (error: Error) => {

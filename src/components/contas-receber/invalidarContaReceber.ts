@@ -8,6 +8,8 @@ import type { QueryClient } from '@tanstack/react-query';
 export const COBRANCAS_CONTA_RECEBER = ['cobrancas-conta-receber'];
 export const ACORDOS_CONTA_RECEBER = ['acordos-conta-receber'];
 export const BOLETOS_CONTA_RECEBER = ['boletos-conta-receber'];
+/** Etapa 167: os KPIs do dashboard contam boletos pendentes; mudar boleto muda o KPI. */
+export const DASHBOARD_KPIS = ['dashboard-kpis'];
 
 /**
  * Escrever em boletos, execucoes_cobranca ou acordos_parcelamento precisa
@@ -20,6 +22,7 @@ export function invalidarContaReceber(queryClient: QueryClient): void {
   queryClient.invalidateQueries({ queryKey: [...COBRANCAS_CONTA_RECEBER] });
   queryClient.invalidateQueries({ queryKey: [...ACORDOS_CONTA_RECEBER] });
   queryClient.invalidateQueries({ queryKey: [...BOLETOS_CONTA_RECEBER] });
+  queryClient.invalidateQueries({ queryKey: [...DASHBOARD_KPIS] });
 }
 
 export const chavesContaReceber = {
