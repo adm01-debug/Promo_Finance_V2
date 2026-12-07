@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Upload, CheckCircle2, Loader2, AlertTriangle, Info, Landmark } from 'lucide-react';
+import { CheckCircle2, Loader2, AlertTriangle, Info, Landmark } from 'lucide-react';
 import {
   Dialog,
   DialogContent,
@@ -10,7 +10,6 @@ import {
   DialogFooter,
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
-import { Progress } from '@/components/ui/progress';
 import {
   Select,
   SelectContent,
@@ -51,37 +50,14 @@ import {
   origemDoExtrato,
   type DivergenciaPendente,
 } from '@/lib/financeiro/divergencias-pendentes';
-import { clickable } from '@/lib/clickable';
+import { refCredito, refsDoArquivo } from './BaixaAutomaticaDialog.refs';
+import {
+  BaixaAutomaticaDialogUpload,
+  BaixaAutomaticaDialogProcessing,
+} from './BaixaAutomaticaDialogUpload';
 
 // Radix Select não aceita valor vazio: o item "sem conta" é o sentinela de ''.
 const SEM_CONTA = 'sem-conta';
-
-/**
- * Identidade estável do crédito para o checkpoint (N-131): o id do parser
- * muda a cada leitura. Crédito já liquidado numa execução anterior do mesmo
- * arquivo não pode voltar ao lote — o título dele já saiu das candidatas e
- * o crédito viraria divergência ou quitaria outro título.
- */
-const refCredito = (t: TransacaoOFX) =>
-  `${t.numeroReferencia ?? ''}|${toISOLocal(t.data)}|${t.valor}|${t.descricao.slice(0, 30)}`;
-
-/**
- * Refs únicas dentro do arquivo: sem FITID (CSV), dois créditos do mesmo
- * dia, valor e descrição teriam a mesma ref e o segundo seria pulado como
- * "já baixado". A n-ésima ocorrência no arquivo desempata — reler o mesmo
- * arquivo dá a mesma ordem.
- */
-const refsDoArquivo = (transacoes: TransacaoOFX[]) => {
-  const vistas = new Map<string, number>();
-  const refs = new Map<TransacaoOFX, string>();
-  for (const t of transacoes) {
-    const base = refCredito(t);
-    const n = (vistas.get(base) ?? 0) + 1;
-    vistas.set(base, n);
-    refs.set(t, `${base}#${n}`);
-  }
-  return refs;
-};
 
 export function BaixaAutomaticaDialog({
   open,
@@ -651,59 +627,15 @@ export function BaixaAutomaticaDialog({
 
         <AnimatePresence mode="wait">
           {step === 'upload' && (
-            <motion.div
-              key="upload"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="py-4"
-            >
-              <div
-                className={cn(
-                  'border-2 border-dashed rounded-2xl p-10 text-center transition-all cursor-pointer',
-                  dragActive
-                    ? 'border-primary bg-primary/5 scale-[1.02]'
-                    : 'border-line-2 hover:border-primary/50 hover:bg-card/5'
-                )}
-                onDragEnter={handleDrag}
-                onDragLeave={handleDrag}
-                onDragOver={handleDrag}
-                onDrop={handleDrop}
-                {...clickable(() => document.getElementById('retorno-upload')?.click())}
-              >
-                <input
-                  id="retorno-upload"
-                  type="file"
-                  accept=".ofx,.csv"
-                  className="hidden"
-                  onChange={(e) => e.target.files?.[0] && processFile(e.target.files[0])}
-                />
-                <div
-                  className={cn(
-                    'h-16 w-16 rounded-full flex items-center justify-center mx-auto mb-4 bg-primary/10 text-primary'
-                  )}
-                >
-                  <Upload className="h-8 w-8" />
-                </div>
-                <p className="font-bold">Arraste o arquivo de retorno aqui</p>
-                <p className="text-xs text-muted-foreground mt-1">
-                  Suporta OFX (padrão bancário) e CSV
-                </p>
-              </div>
-            </motion.div>
+            <BaixaAutomaticaDialogUpload
+              dragActive={dragActive}
+              onDrag={handleDrag}
+              onDrop={handleDrop}
+              onFile={processFile}
+            />
           )}
 
-          {step === 'processing' && (
-            <motion.div key="processing" className="py-12 flex flex-col items-center gap-6">
-              <Loader2 className="h-12 w-12 text-primary animate-spin" />
-              <div className="text-center">
-                <p className="font-bold">Analisando Arquivo...</p>
-                <p className="text-xs text-muted-foreground mt-1">
-                  Cruzando dados com títulos em aberto
-                </p>
-              </div>
-              <Progress value={progress} className="h-1.5 w-full max-w-[200px]" />
-            </motion.div>
-          )}
+          {step === 'processing' && <BaixaAutomaticaDialogProcessing progress={progress} />}
 
           {step === 'preview' && (
             <motion.div key="preview" className="py-4 space-y-4">
