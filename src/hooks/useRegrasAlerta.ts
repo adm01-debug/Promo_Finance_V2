@@ -48,14 +48,16 @@ export function usePapeisAlerta() {
         .eq('user_id', userId ?? '');
       if (error) throw new Error(error.message);
       const agora = Date.now();
-      return (data ?? [])
-        .filter(
-          (r) =>
-            r.is_active !== false && (!r.expires_at || new Date(r.expires_at).getTime() > agora)
-        )
-        // Obrigatorio normalizar: user_roles ainda guarda rotulos legados
-        // (manager/operator) que a etapa 022 so aposenta depois.
-        .map((r) => normalizeRole(String(r.role)));
+      return (
+        (data ?? [])
+          .filter(
+            (r) =>
+              r.is_active !== false && (!r.expires_at || new Date(r.expires_at).getTime() > agora)
+          )
+          // Obrigatorio normalizar: user_roles ainda guarda rotulos legados
+          // (manager/operator) que a etapa 022 so aposenta depois.
+          .map((r) => normalizeRole(String(r.role)))
+      );
     },
   });
   const papeis = (query.data ?? []).filter((p): p is NonNullable<typeof p> => p !== null);
