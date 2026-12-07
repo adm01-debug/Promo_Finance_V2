@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `068ff6501afe791d1e47c7ce1fbc80dcee48c86d` (2026-12-06T18:28:13-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `321d5015a837c243f591d413506b41a514659b5b` (2026-12-06T23:19:24-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -478,11 +478,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. Neste repo NÃO execute `graphify update .` (proibido por AGENTS.md, seção Graphify). O fluxo autorizado é o piloto: `npm run graphify:pilot`, ou `npm run graphify:analyze -- --profile NOME` (revise antes com `npm run graphify:inventory -- --profile NOME`). Resultados privados em graphify-out/piloto-*/; consulte apenas grafo cuja evidencia.json tenha piloto validado e hashes compatíveis com os arquivos atuais.
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- scripts/integrity/baseline/schema-counts.json (24)
+- scripts/integrity/baseline/schema-counts.json (25)
 - docs/qa/05-PROGRESSO.md (21)
 - bun.lock (19)
+- scripts/integrity/baseline/expected-policies.json (19)
 - package.json (18)
-- scripts/integrity/baseline/expected-policies.json (18)
 - src/integrations/supabase/types.ts (10)
 - supabase/functions/_shared/contract-coverage_test.ts (10)
 - docs/receitafederal/PLANO_100_ETAPAS_RT_RFB.md (9)
@@ -491,8 +491,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - supabase/config.toml (8)
 - supabase/functions/asaas-webhook/index.ts (8)
 - supabase/functions/n8n-callback/index.ts (8)
+- .github/workflows/ci.yml (7)
 - scripts/integrity/baseline/expected-crons.json (7)
-- src/components/layout/sidebar/SidebarNavGroups.tsx (7)
 
 ## Workflows
 - `actionlint.yml` — Workflow Linter (actionlint + zizmor) (pull_request, push, workflow_dispatch)
@@ -654,6 +654,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-06 `321d501` fix(ci): destrava o merge das PRs (CodeQL em mudança de workflow + 2 advisories do bun audit) (#778)
+- 2026-12-06 `7c57321` chore(docs): incorpora o estado real do CI que ficou órfão na branch automation/estado-real (#771)
 - 2026-12-06 `068ff65` docs: auditoria de UX e navegabilidade (160 melhorias priorizadas) (#769)
 - 2026-12-06 `763a0d3` feat: telas prontas de admin e financeiro passam a aparecer no menu (#765)
 - 2026-12-06 `9bcbf0a` feat: tela para reprocessar webhooks que falharam (webhook-replay) (#764)
@@ -667,8 +669,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-03 `d2a4b70` fix(deps): DOMPurify 3.4.18 -> 3.5.0 (GHSA-hrxw-jjj6-2g2j) (#715)
 - 2026-12-03 `714a945` fix(edge): resolverEmpresaDoUsuario em _shared, alerta do Bling com destinatário e source sem handler reagendado (etapas
 - 2026-12-03 `d45e2ca` fix(ci): Gates #28/#29 de integridade rodam no CI em modo diagnóstico (#710)
-- 2026-12-03 `382cb8d` fix(db): RLS de notas_fiscais_ocr e fechamentos_tributarios passa a exigir papel (#712)
-- 2026-12-03 `f608590` fix(audit): fecha escrita direta em audit_logs e migra front para a RPC log_audit (#704)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

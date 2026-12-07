@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "068ff6501afe791d1e47c7ce1fbc80dcee48c86d",
+  "commit": "321d5015a837c243f591d413506b41a514659b5b",
   "branch": "main",
-  "data_commit": "2026-12-06T18:28:13-03:00",
+  "data_commit": "2026-12-06T23:19:24-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "321d501",
+    "data": "2026-12-06",
+    "assunto": "fix(ci): destrava o merge das PRs (CodeQL em mudança de workflow + 2 advisories do bun audit) (#778)"
+   },
+   {
+    "sha": "7c57321",
+    "data": "2026-12-06",
+    "assunto": "chore(docs): incorpora o estado real do CI que ficou órfão na branch automation/estado-real (#771)"
+   },
    {
     "sha": "068ff65",
     "data": "2026-12-06",
@@ -121,19 +131,9 @@
     "sha": "14b4b73",
     "data": "2026-12-03",
     "assunto": "chore(qa): registra etapa 034 como dispensada (#700)"
-   },
-   {
-    "sha": "d246d4d",
-    "data": "2026-12-03",
-    "assunto": "fix(teste): inline do zod no vitest resolve import quebrado (#703)"
-   },
-   {
-    "sha": "e41cbbe",
-    "data": "2026-12-03",
-    "assunto": "chore(deps): bumps pendentes do dependabot em uma única PR (#709)"
    }
   ],
-  "arquivos_mudados_7d": 1140,
+  "arquivos_mudados_7d": 1112,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "scripts/integrity/baseline",
-    "mudancas": 53
+    "mudancas": 55
    },
    {
     "pasta": "src/pages/admin",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
-    "mudancas": 24
+    "mudancas": 25
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
@@ -210,11 +210,11 @@
     "mudancas": 19
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 18
+    "arquivo": "scripts/integrity/baseline/expected-policies.json",
+    "mudancas": 19
    },
    {
-    "arquivo": "scripts/integrity/baseline/expected-policies.json",
+    "arquivo": "package.json",
     "mudancas": 18
    },
    {
@@ -250,6 +250,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 7
+   },
+   {
     "arquivo": "scripts/integrity/baseline/expected-crons.json",
     "mudancas": 7
    },
@@ -268,10 +272,6 @@
    {
     "arquivo": "supabase/functions/bitrix24-webhook/index.ts",
     "mudancas": 7
-   },
-   {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 6
    },
    {
     "arquivo": "env.manifest.json",

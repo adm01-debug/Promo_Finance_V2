@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "068ff6501afe791d1e47c7ce1fbc80dcee48c86d",
+  "sha": "321d5015a837c243f591d413506b41a514659b5b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-06 22:28 UTC",
+  "generated_at": "2026-12-07 03:40 UTC",
   "files_total": 4519,
   "code_files": 4037,
   "code_lines": 578449
@@ -271897,10 +271897,34 @@
   }
  },
  "git": {
-  "sha": "068ff6501afe791d1e47c7ce1fbc80dcee48c86d",
+  "sha": "321d5015a837c243f591d413506b41a514659b5b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "321d501",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "fix(ci): destrava o merge das PRs (CodeQL em mudança de workflow + 2 advisories do bun audit) (#778)",
+    "files": [
+     ".github/workflows/ci.yml",
+     ".github/workflows/codeql.yml",
+     "scripts/integrity/baseline/expected-policies.json",
+     "scripts/integrity/baseline/schema-counts.json"
+    ]
+   },
+   {
+    "sha": "7c57321",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "chore(docs): incorpora o estado real do CI que ficou órfão na branch automation/estado-real (#771)",
+    "files": [
+     "docs/ci/MATRIZ_EDGE_TABELA.md",
+     "docs/ci/README.md",
+     "docs/ci/kpi.json",
+     "docs/receitafederal/VERSOES_RFB.md"
+    ]
+   },
    {
     "sha": "068ff65",
     "date": "2026-12-06",
@@ -272200,25 +272224,6 @@
      ".github/workflows/inventario-estado.yml",
      ".github/workflows/settings-guard.yml"
     ]
-   },
-   {
-    "sha": "a463736",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix: rascunho do onboarding tributário é por usuário, não por navegador (#681)",
-    "files": [
-     "src/pages/tributario/OnboardingTributario.retomada.test.tsx",
-     "src/pages/tributario/OnboardingTributario.tsx"
-    ]
-   },
-   {
-    "sha": "5f2a97c",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "chore: regera baseline de contagens com a funcao criada em producao (#701)",
-    "files": [
-     "scripts/integrity/baseline/schema-counts.json"
-    ]
    }
   ],
   "hot_files": [
@@ -272232,7 +272237,7 @@
    ],
    [
     "scripts/integrity/baseline/expected-policies.json",
-    4
+    5
    ],
    [
     "bun.lock",
@@ -272243,8 +272248,32 @@
     3
    ],
    [
+    ".github/workflows/ci.yml",
+    2
+   ],
+   [
+    ".github/workflows/codeql.yml",
+    2
+   ],
+   [
     ".github/workflows/contexto.yml",
     2
+   ],
+   [
+    "docs/ci/MATRIZ_EDGE_TABELA.md",
+    1
+   ],
+   [
+    "docs/ci/README.md",
+    1
+   ],
+   [
+    "docs/ci/kpi.json",
+    1
+   ],
+   [
+    "docs/receitafederal/VERSOES_RFB.md",
+    1
    ],
    [
     "docs/AUDITORIA_UX_NAVEGACAO.md",
@@ -272276,30 +272305,6 @@
    ],
    [
     "src/hooks/useAcordosParcelamento.helpers.ts",
-    1
-   ],
-   [
-    "src/hooks/useAcordosParcelamento.ts",
-    1
-   ],
-   [
-    "src/pages/MeuPerfil.tsx",
-    1
-   ],
-   [
-    "src/pages/__tests__/MeuPerfil.telefone-bitrix.test.tsx",
-    1
-   ],
-   [
-    "src/components/admin/N8nWorkflowConfigsPanel.tsx",
-    1
-   ],
-   [
-    "src/components/admin/__tests__/N8nWorkflowConfigsPanel.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useN8nWorkflowConfigs.ts",
     1
    ]
   ]
