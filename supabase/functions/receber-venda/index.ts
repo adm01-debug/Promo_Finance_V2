@@ -208,4 +208,4 @@ export const handler = withEdgeObservability('receber-venda', async (req: Reques
   });
 });
 
-Deno.serve(handler);
+if (import.meta.main) Deno.serve(handler);

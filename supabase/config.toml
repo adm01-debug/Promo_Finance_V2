@@ -379,6 +379,11 @@ verify_jwt = false
 [functions.credito-solicitacao]
 verify_jwt = false
 
+# verify_jwt=false: webhook `venda.aprovada` do Promo Champions; guarda é a
+# assinatura HMAC (CHAMPIONS_VENDA_WEBHOOK_SECRET), fail-closed com 503.
+[functions.receber-venda]
+verify_jwt = false
+
 # verify_jwt=false: a guarda é exigirPapel (JWT validado no Auth + user_roles,
 # papéis admin/financeiro), como nas demais funções da fila de crédito.
 [functions.credito-analise]
