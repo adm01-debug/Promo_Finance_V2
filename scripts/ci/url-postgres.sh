@@ -27,12 +27,6 @@ POOLER=${PG_POOLER_HOST:-aws-1-us-east-1.pooler.supabase.com}
 RE_HOST='@db\.([a-z0-9]+)\.supabase\.co(:[0-9]+)?/'
 
 if printf '%s' "$url" | grep -Eq "$RE_HOST"; then
-  # Se o runner alcanca o endpoint direto (rota IPv6 viva), nao ha o que mudar:
-  # a URL original e a que o resto do pipeline ja usa ha meses.
-  if timeout 5 bash -c "exec 3<>/dev/tcp/db.$(printf '%s' "$url" | sed -nE 's#.*@db\.([a-z0-9]+)\.supabase\.co.*#\1#p').supabase.co/5432" 2>/dev/null; then
-    printf '%s\n' "$url"
-    exit 0
-  fi
   ref=$(printf '%s' "$url" | sed -nE 's#.*@db\.([a-z0-9]+)\.supabase\.co.*#\1#p')
   novo=$(printf '%s' "$url" | sed -E "s#@db\.${ref}\.supabase\.co(:[0-9]+)?/#@${POOLER}:5432/#")
   # usuario `postgres` puro -> `postgres.<ref>` (o pooler exige o tenant no nome)

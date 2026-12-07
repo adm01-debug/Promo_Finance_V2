@@ -407,9 +407,21 @@ jobs:
           if [ -z "${RAW_DB_URL:-}" ]; then
             echo "PROD_DB_URL ausente — gates de banco ficam com a URL vazia e o preflight reprova."
           else
-            URL="$(bash scripts/ci/url-postgres.sh "$RAW_DB_URL")"
-            if [ "$URL" != "$RAW_DB_URL" ]; then
-              echo "Endpoint direto e IPv6-only: gates de banco usam o pooler IPv4 da regiao."
+            # Prova real, nao suposicao: tenta conectar no endpoint que o secret
+            # ja aponta. Se o runner tem rota IPv6, a URL historica segue valendo.
+            sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client
+            ERRO_LOG="$(mktemp)"
+            if psql "$RAW_DB_URL" -q -t -A -c 'select 1' >/dev/null 2>"$ERRO_LOG"; then
+              URL="$RAW_DB_URL"
+            elif grep -qiE 'network is unreachable|no route to host|connection refused|timed out|could not translate host' "$ERRO_LOG"; then
+              URL="$(bash scripts/ci/url-postgres.sh "$RAW_DB_URL")"
+              echo "Endpoint direto sem rota a partir deste runner: gates de banco usam o pooler IPv4."
+            else
+              # Falha que nao e de rede (ex.: credencial) precisa aparecer como esta,
+              # senao o pooler mascara a causa trocando host e usuario.
+              echo "Endpoint direto respondeu, mas recusou a conexao:"
+              cat "$ERRO_LOG"
+              URL="$RAW_DB_URL"
             fi
             {
               echo "PROD_DB_URL_EFFECTIVE=$URL"
