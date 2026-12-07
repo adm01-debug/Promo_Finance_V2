@@ -173,6 +173,9 @@ jobs:
   migration-parity:
     name: Paridade migrations locais ↔ aplicadas em prod
     runs-on: ubuntu-latest
+    # Etapa 083: PROD_DB_URL vive no environment Production, não no escopo do
+    # repositório — sem declarar o environment o job lê vazio e o gate vira aviso.
+    environment: Production
     timeout-minutes: 15
     permissions:
       contents: read
@@ -198,7 +201,7 @@ jobs:
             {
               echo "## ⚠️ Paridade de migrations não verificada — secret PROD_DB_URL ausente"
               echo
-              echo "Configure \`PROD_DB_URL\` em **Settings → Secrets → Actions → New repository secret**"
+              echo "Configure \`PROD_DB_URL\` em **Settings → Environments → Production → Environment secrets**"
               echo "para habilitar esta verificação automática."
             } >> "$GITHUB_STEP_SUMMARY"
             exit 0
