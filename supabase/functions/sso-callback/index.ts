@@ -479,6 +479,8 @@ async function applyPipeline(opts: {
           user_id: userId,
           provider_id: providerId,
           groups: normalizedGroups,
+          // group_name é NOT NULL sem default; sem ele o upsert falhava em silêncio.
+          group_name: matchedGroup ?? normalizedGroups[0] ?? '',
           matched_group: matchedGroup,
           matched_role: role,
           last_synced_at: new Date().toISOString(),
