@@ -78,6 +78,12 @@ export const queryKeys = {
     list: () => ['benchmarks-setoriais', 'list'] as const,
   },
 
+  beneficiosFiscais: {
+    all: () => ['beneficios-fiscais'] as const,
+    /** Catálogo global `beneficios_fiscais` (aba em Catálogos Fiscais). */
+    list: () => ['beneficios-fiscais', 'list'] as const,
+  },
+
   contasPagar: {
     all: () => ['contas-pagar'] as const,
     agregado: (empresaId?: EscopoChave) => ['contas-pagar', escopo(empresaId)] as const,

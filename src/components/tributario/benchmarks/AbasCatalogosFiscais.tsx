@@ -1,6 +1,6 @@
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
-export type AbaCatalogos = 'coerencia' | 'benchmarks';
+export type AbaCatalogos = 'coerencia' | 'benchmarks' | 'beneficios';
 
 interface Props {
   aba: AbaCatalogos;
@@ -14,6 +14,7 @@ export function AbasCatalogosFiscais({ aba, onChange }: Props) {
       <TabsList>
         <TabsTrigger value="coerencia">Coerência</TabsTrigger>
         <TabsTrigger value="benchmarks">Benchmarks setoriais</TabsTrigger>
+        <TabsTrigger value="beneficios">Benefícios fiscais</TabsTrigger>
       </TabsList>
     </Tabs>
   );
