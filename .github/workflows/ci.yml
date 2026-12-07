@@ -594,7 +594,8 @@ jobs:
         # Etapa 176: este passo só roda no contexto em que os secrets não
         # existem por desenho do GitHub. Secret ausente em PR normal reprova no
         # preflight acima, não cai aqui.
-        if: ${{ github.actor == 'dependabot[bot]' || github.event.pull_request.head.repo.fork }}
+        # zizmor: github.actor é forjável; a condição decisória é o repo de origem.
+        if: ${{ github.event.pull_request.user.login == 'dependabot[bot]' || github.event.pull_request.head.repo.fork }}
         run: |
           {
             echo "### Gates dependentes de PROD_DB_URL"
