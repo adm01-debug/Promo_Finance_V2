@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a5d41d96509a42698918c75379f864e37906833c",
+  "commit": "f60512e66c433ac52185bf8091da010ec497f386",
   "branch": "main",
-  "data_commit": "2026-12-07T17:42:16Z",
+  "data_commit": "2026-12-07T19:42:30-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "f60512e",
+    "data": "2026-12-07",
+    "assunto": "chore(deps): sobe cinco dependencias minor/patch e regenera o bun.lock no formato que o CI le (#835)"
+   },
    {
     "sha": "a5d41d9",
     "data": "2026-12-07",
@@ -126,18 +131,13 @@
     "sha": "c83d352",
     "data": "2026-12-07",
     "assunto": "docs(auditoria): registro exaustivo das 42 branches e das 9 workflows fantasma (#785)"
-   },
-   {
-    "sha": "f3ef1ab",
-    "data": "2026-12-07",
-    "assunto": "fix(tributario): avisa na tela quando falta certificado digital ativo (#783)"
    }
   ],
-  "arquivos_mudados_7d": 1293,
+  "arquivos_mudados_7d": 1288,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
-    "mudancas": 269
+    "mudancas": 265
    },
    {
     "pasta": "src/components/contabilidade",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 139
+    "mudancas": 138
    },
    {
     "pasta": "src/components/reforma-tributaria",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 119
+    "mudancas": 118
    },
    {
     "pasta": "src/components/tributario",
@@ -206,16 +206,16 @@
     "mudancas": 22
    },
    {
+    "arquivo": "bun.lock",
+    "mudancas": 18
+   },
+   {
     "arquivo": "scripts/integrity/baseline/expected-policies.json",
     "mudancas": 18
    },
    {
-    "arquivo": "bun.lock",
-    "mudancas": 17
-   },
-   {
     "arquivo": "package.json",
-    "mudancas": 16
+    "mudancas": 17
    },
    {
     "arquivo": "docs/receitafederal/PLANO_100_ETAPAS_RT_RFB.md",

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a5d41d96509a42698918c75379f864e37906833c` (2026-12-07T17:42:16Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f60512e66c433ac52185bf8091da010ec497f386` (2026-12-07T19:42:30-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -480,9 +480,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Hotspots (arquivos mais alterados, 90 dias)
 - scripts/integrity/baseline/schema-counts.json (23)
 - docs/qa/05-PROGRESSO.md (22)
+- bun.lock (18)
 - scripts/integrity/baseline/expected-policies.json (18)
-- bun.lock (17)
-- package.json (16)
+- package.json (17)
 - docs/receitafederal/PLANO_100_ETAPAS_RT_RFB.md (9)
 - docs/receitafederal/PLANO_CONFORMIDADE_RT_RECEITAFEDERAL_100_ETAPAS.md (9)
 - src/integrations/supabase/types.ts (9)
@@ -654,6 +654,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-07 `f60512e` chore(deps): sobe cinco dependencias minor/patch e regenera o bun.lock no formato que o CI le (#835)
 - 2026-12-07 `a5d41d9` fix: sso-callback grava group_name em sso_user_groups (#833)
 - 2026-12-07 `7abb6f4` feat: aba "Eventos" na Central de Segurança lendo security_audit_logs (somente admin) (#822)
 - 2026-12-07 `b30e09e` feat: regime tributário e reduções CBS/IBS por empresa em Incentivos Fiscais (#821)
@@ -668,7 +669,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-07 `a713bf3` feat: lista e revogação de convites de contador no onboarding tributário (#813)
 - 2026-12-07 `2d05ed6` feat: aba "Benchmarks setoriais" em Catálogos Fiscais com CRUD para admin (#814)
 - 2026-12-07 `9d5aad0` feat: aba "Catálogo de estratégias" em Oportunidades de Elisão (estrategias_elisao) (#811)
-- 2026-12-07 `e45f71c` feat: listagem e gestão das notas fiscais OCR no dashboard tributário (#812)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
