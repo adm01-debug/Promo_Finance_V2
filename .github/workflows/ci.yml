@@ -393,6 +393,29 @@ jobs:
         # Etapa 46: bloqueia erros de lint.
         run: bun run lint
 
+      - name: Resolver endpoint Postgres alcancavel (IPv4)
+        # O endpoint direto do Supabase (`db.<ref>.supabase.co`) publica apenas
+        # registro AAAA. Runner sem rota IPv6 morre em
+        # `psql: Network is unreachable` e derruba todos os gates de banco.
+        # O pooler da mesma regiao tem registro A. O script e fail-open: se a
+        # URL nao for o endpoint direto, ou se ele tiver IPv4, volta intacta.
+        if: ${{ github.actor != 'dependabot[bot]' && !github.event.pull_request.head.repo.fork }}
+        env:
+          RAW_DB_URL: ${{ secrets.PROD_DB_URL }}
+        run: |
+          set -euo pipefail
+          if [ -z "${RAW_DB_URL:-}" ]; then
+            echo "PROD_DB_URL ausente — gates de banco ficam com a URL vazia e o preflight reprova."
+          else
+            URL="$(bash scripts/ci/url-postgres.sh "$RAW_DB_URL")"
+            if [ "$URL" != "$RAW_DB_URL" ]; then
+              echo "Endpoint direto e IPv6-only: gates de banco usam o pooler IPv4 da regiao."
+            fi
+            {
+              echo "PROD_DB_URL_EFFECTIVE=$URL"
+            } >> "$GITHUB_ENV"
+          fi
+
       - name: Preflight dos gates com PROD_DB_URL
         # Etapa 176 (ACH-CI-05): este preflight protege gates de segurança e
         # integridade fiscal. ``--mode` `summary` (que sai 0 sem o secret) fazia o
@@ -405,7 +428,7 @@ jobs:
         # secret ausente.
         if: ${{ github.actor != 'dependabot[bot]' && !github.event.pull_request.head.repo.fork }}
         env:
-          DATABASE_URL: ${{ secrets.PROD_DB_URL }}
+          DATABASE_URL: ${{ env.PROD_DB_URL_EFFECTIVE }}
         run: |
           bash scripts/ci/require-env.sh \
             --label "Quality Gate — PROD_DB_URL" \
@@ -417,7 +440,7 @@ jobs:
         # Requer secret PROD_DB_URL apontando para o Postgres do Supabase.
         if: ${{ github.actor != 'dependabot[bot]' && !github.event.pull_request.head.repo.fork }}
         env:
-          DATABASE_URL: ${{ secrets.PROD_DB_URL }}
+          DATABASE_URL: ${{ env.PROD_DB_URL_EFFECTIVE }}
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 \
@@ -432,7 +455,7 @@ jobs:
         # carregadas por seeds. Falha o build em qualquer "not ok".
         if: ${{ github.actor != 'dependabot[bot]' && !github.event.pull_request.head.repo.fork }}
         env:
-          DATABASE_URL: ${{ secrets.PROD_DB_URL }}
+          DATABASE_URL: ${{ env.PROD_DB_URL_EFFECTIVE }}
         run: |
           set -euo pipefail
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 \
@@ -451,7 +474,7 @@ jobs:
         # coluna temporal inexistente.
         if: ${{ github.actor != 'dependabot[bot]' && !github.event.pull_request.head.repo.fork }}
         env:
-          DATABASE_URL: ${{ secrets.PROD_DB_URL }}
+          DATABASE_URL: ${{ env.PROD_DB_URL_EFFECTIVE }}
         run: |
           set -euo pipefail
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 \
@@ -475,7 +498,7 @@ jobs:
         if: ${{ github.actor != 'dependabot[bot]' && !github.event.pull_request.head.repo.fork }}
         continue-on-error: true
         env:
-          DATABASE_URL: ${{ secrets.PROD_DB_URL }}
+          DATABASE_URL: ${{ env.PROD_DB_URL_EFFECTIVE }}
         run: |
           set -euo pipefail
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 \
@@ -495,7 +518,7 @@ jobs:
         # scripts/integrity/18_drift_indices.sql.
         if: ${{ github.actor != 'dependabot[bot]' && !github.event.pull_request.head.repo.fork }}
         env:
-          DATABASE_URL: ${{ secrets.PROD_DB_URL }}
+          DATABASE_URL: ${{ env.PROD_DB_URL_EFFECTIVE }}
         run: |
           set -euo pipefail
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 \
@@ -522,7 +545,7 @@ jobs:
         # as etapas 045-048.
         if: ${{ github.actor != 'dependabot[bot]' && !github.event.pull_request.head.repo.fork }}
         env:
-          DATABASE_URL: ${{ secrets.PROD_DB_URL }}
+          DATABASE_URL: ${{ env.PROD_DB_URL_EFFECTIVE }}
         continue-on-error: true
         run: |
           set -euo pipefail
@@ -554,7 +577,7 @@ jobs:
         # sem a variável o psql aborta (ver scripts/integrity/run.sh).
         if: ${{ github.actor != 'dependabot[bot]' && !github.event.pull_request.head.repo.fork }}
         env:
-          DATABASE_URL: ${{ secrets.PROD_DB_URL }}
+          DATABASE_URL: ${{ env.PROD_DB_URL_EFFECTIVE }}
         continue-on-error: true
         run: |
           set -euo pipefail
@@ -585,7 +608,7 @@ jobs:
         # grants de anon). Baselines regenerados por dump-baseline.sh.
         if: ${{ github.actor != 'dependabot[bot]' && !github.event.pull_request.head.repo.fork }}
         env:
-          PROD_DB_URL: ${{ secrets.PROD_DB_URL }}
+          PROD_DB_URL: ${{ env.PROD_DB_URL_EFFECTIVE }}
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client jq
           bash scripts/ci/check-baseline-drift.sh
@@ -643,7 +666,7 @@ jobs:
         # Não falha o build — o gate acima já cobre regressões.
         if: ${{ github.actor != 'dependabot[bot]' && !github.event.pull_request.head.repo.fork }}
         env:
-          DATABASE_URL: ${{ secrets.PROD_DB_URL }}
+          DATABASE_URL: ${{ env.PROD_DB_URL_EFFECTIVE }}
           OUT_DIR: ./artifacts/security
         run: bash scripts/security/export-function-privileges.sh
 
