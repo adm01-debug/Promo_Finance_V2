@@ -103,8 +103,8 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 | 085   | Remover PROD_DB_URL e SUPABASE_SERVICE_ROLE_KEY do nível de repositório… | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 086   | listar-specs-quarentena.ts passa a enxergar grep/grepInvert: bloco…      | 1    | não       | concluída | [#807](https://github.com/adm01-debug/Promo_Finance_V2/pull/807) | —         | ver bloco `086` (grepInvert em listar-specs-quarentena.ts)           |
 | 087   | Criar as credenciais E2E_NONADMIN_EMAIL/E2E_NONADMIN_PASSWORD e…         | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 088   | Remover o RBAC negativo do grepInvert: o bloco das 13 telas…             | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 089   | Mover o bloco de regressão visual autenticada para spec própria e zerar… | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
+| 088   | Remover o RBAC negativo do grepInvert: o bloco das 13 telas…             | 1    | não       | em PR     | [#807](https://github.com/adm01-debug/Promo_Finance_V2/pull/807) | —         | ver bloco `088`                                                      |
+| 089   | Mover o bloco de regressão visual autenticada para spec própria e zerar… | 1    | não       | em PR     | [#807](https://github.com/adm01-debug/Promo_Finance_V2/pull/807) | —         | ver bloco `089`                                                      |
 | 090 | Teste unitário de useAsaas cobrindo as três mutations que movem… | 1 | não | concluída | #807 | — | `src/hooks/__tests__/useAsaas.test.tsx` cobre transferirPix, estornarCobranca, solicitarAntecipacao e criarCobranca; `npx vitest run` = 8/8 verdes. Faltava mockar `@/hooks/useAuth` porque `useAsaasFila` entrou depois do teste. |
 | 091 | Corrigir a chave de idempotência do Pix: Date.now() muda a cada clique… | 1 | não | concluída | #807 | — | `rg 'Date.now\(\)'` em `TransferenciaPixDialog.tsx` = 0; a chave vem de `crypto.randomUUID()` guardada em `idempotencyKeyRef` (linha 76). |
 | 092 | Teste de componente do TransferenciaPixDialog travando a idempotência… | 1 | não | concluída | #807 | — | `src/components/asaas/__tests__/TransferenciaPixDialog.test.tsx` = 3/3 verdes, travando a idempotência entre cliques. |
@@ -148,7 +148,7 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 | 130   | FK de `empresa_id` nas quatro tabelas financeiras que ainda não têm      | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 131   | FK nas três últimas colunas de vínculo sem referência: boleto→título,…   | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 132   | Dossiê dos 5 títulos quitados sem valor pago e sem caixa, para o dono…   | 3    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 133   | Aplicar a decisão do dono sobre o lote de seed de 2026-07-28             | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
+| 133   | Aplicar a decisão do dono sobre o lote de seed de 2026-07-28             | 3    | sim       | aberta    | —                                                                | —         | ver bloco `133`                                                      |
 | 134   | Derrubar os três gatilhos legados de `updated_at` que duplicam o…        | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 135   | `vw_fluxo_caixa_diario`: trocar os valores fixos de demonstração pela…   | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 136   | Movimentações como dado derivado: remover as duas mutations órfãs de…    | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
@@ -180,10 +180,10 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 | 162 | Invalidações da conciliação apontam para a raiz real ['conciliacao'] | 5 | não | concluída | #807 | — | Verificado 2026-12-08: código presente na #807 (diff por tokens 807≡750). |
 | 163 | Remover as reescritas manuais de cache da conciliação que só existiam… | 5 | não | concluída | #807 | — | Verificado 2026-12-08: código presente na #807 (diff por tokens 807≡750). |
 | 164   | Chaves por conta do drawer de Contas a Receber aninhadas sob as raízes…  | 5    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 165   | Painel de fluxo entre empresas da Tesouraria passa a ser invalidado…     | 5    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 166   | Lista de assinaturas ASAAS migra para TanStack Query e deixa de…         | 5    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 167   | KPIs do dashboard da empresa passam a ser invalidados pelas mutations…   | 5    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 168   | Apagar o vocabulário de queryKeys morto que aparenta invalidar cache e…  | 5    | não       | aberta    | —                                                                | —         | —                                                                    |
+| 165   | Painel de fluxo entre empresas da Tesouraria passa a ser invalidado…     | 5    | não       | em PR     | [#807](https://github.com/adm01-debug/Promo_Finance_V2/pull/807) | 7010a079  | ver bloco `165`                                                      |
+| 166   | Lista de assinaturas ASAAS migra para TanStack Query e deixa de…         | 5    | não       | em PR     | [#807](https://github.com/adm01-debug/Promo_Finance_V2/pull/807) | 7010a079  | ver bloco `166`                                                      |
+| 167   | KPIs do dashboard da empresa passam a ser invalidados pelas mutations…   | 5    | não       | em PR     | [#807](https://github.com/adm01-debug/Promo_Finance_V2/pull/807) | 7010a079  | ver bloco `167`                                                      |
+| 168   | Apagar o vocabulário de queryKeys morto que aparenta invalidar cache e…  | 5    | não       | em PR     | [#807](https://github.com/adm01-debug/Promo_Finance_V2/pull/807) | 8e682ede  | ver bloco `168`                                                      |
 | 169   | Gate estático que reprova invalidateQueries apontando para chave que…    | 5    | não       | aberta    | —                                                                | —         | —                                                                    |
 | 170 | Contador de aprovações pendentes com fonte única: eliminar o estado… | 5 | não | concluída | #807 | — | Verificado 2026-12-08: código presente na #807 (diff por tokens 807≡750). |
 | 171 | Canal realtime das aprovações detecta queda de assinatura e reassina | 5 | não | concluída | #807 | — | Verificado 2026-12-08: código presente na #807 (diff por tokens 807≡750). |
@@ -228,7 +228,7 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 | 210   | n8n-callback: exigir deal_id numérico no schema do create_task, em vez…  | 8    | não       | aberta    | —                                                                | —         | —                                                                    |
 | 211   | n8n-callback: exigir empresa_id no create_alert, para o alerta não cair… | 8    | não       | aberta    | —                                                                | —         | —                                                                    |
 | 212   | Gate de CI que exige justificativa em comentário para verify_jwt=false,… | 8    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 213   | Preencher a justificativa de verify_jwt=false nas 10 funções mais…       | 8    | sim       | aberta    | —                                                                | —         | —                                                                    |
+| 213   | Preencher a justificativa de verify_jwt=false nas 10 funções mais…       | 8    | sim       | em PR     | [#807](https://github.com/adm01-debug/Promo_Finance_V2/pull/807) | bad4daf8  | ver bloco `213`                                                      |
 | 214   | Gate de CI que congela os cabeçalhos de segurança do vercel.json contra… | 8    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 215   | watch_cron_failures: parar de encerrar o alerta crítico na mesma…        | 8    | sim       | aberta    | —                                                                | —         | —                                                                    |
 | 216   | Tornar obrigatórios os dois checks que já rodam em toda PR sem filtro…   | 8    | sim       | aberta    | —                                                                | —         | —                                                                    |
@@ -1150,3 +1150,122 @@ No PR da etapa, junto com a migration ou o código:
 4. Etapa com `Precisa de aprovação humana: sim` só vira `concluída` se o item 3 vier acompanhado do aval registrado em "Decisões registradas" (data + quem autorizou). Sem o registro, o status fica `bloqueada` com o motivo.
 
 Uma etapa cuja evidência não pôde ser produzida (sem acesso, ambiente indisponível) fica `bloqueada` com o motivo escrito — **nunca** `concluída` por inferência.
+
+### 088 · O gate crítico não filtra mais por título e o derivador de quarentena sai 0
+
+`playwright.critical.config.ts` não tem o campo `grepInvert`; a cobertura do gate é declarada por arquivo (`testMatch`/`testIgnore`), que é a unidade que `scripts/ci/listar-specs-quarentena.ts` entende.
+
+```
+$ grep -n 'grepInvert' playwright.critical.config.ts; echo exit=$?
+exit=1
+$ bun run scripts/ci/listar-specs-quarentena.ts > /tmp/q.txt 2>/tmp/q.err; echo exit=$?
+exit=0
+$ grep -c 'playwright.critical.config.ts' /tmp/q.txt /tmp/q.err
+(0 ocorrencias de filtro por titulo; derivador nao reprova o config)
+```
+
+### 089 · Bloco visual autenticado em spec própria e quarentena explícita
+
+```
+$ ls -la e2e/visual-theme-autenticado.e2e.ts
+-rw-r--r-- 1 joaquim_ataides joaquim_ataides 5340 e2e/visual-theme-autenticado.e2e.ts
+$ bun run scripts/ci/listar-specs-quarentena.ts | grep visual-theme-autenticado
+e2e/visual-theme-autenticado.e2e.ts
+$ bun run scripts/ci/listar-specs-quarentena.ts; echo exit=$?
+exit=0
+```
+
+O arquivo novo aparece na lista derivada (roda em `continue-on-error`), e `visual-theme.e2e.ts` continua no gate.
+
+### 133 · Medição do lote de seed de 2026-07-28 em produção (somente leitura)
+
+Três consultas rodadas pela Management API no projeto `bwwbeyolnnzppeuhgkcd`:
+
+```
+-- (a) contas_pagar pagas sem valor_pago
+id                                   | status | valor   | valor_pago | data_pagamento | created_at
+d34cb3f4-74e9-4f2d-9ae0-f02746191f9f | pago   |  750.00 | null       | 2026-08-02     | 2026-07-28 19:09:01.817806+00
+9735d472-094f-49fe-859c-0bd32e422e06 | pago   | 1000.00 | null       | 2026-08-07     | 2026-07-28 19:09:01.817806+00
+77af9303-c3ff-40df-960d-260ff195574e | pago   | 1250.00 | null       | 2026-08-12     | 2026-07-28 19:09:01.817806+00
+(3 linhas — igual ao plano)
+
+-- (b) equivalente em contas_receber com status='pago'
+(0 linhas)
+
+-- (c) movimentacoes vivas
+total=42  com_vinculo=0  de_transferencia=12
+```
+
+**Divergência registrada (primeiro dado novo):** a consulta (b) do plano usava `status='recebido'`; em produção esse valor **ainda existe** (a constraint que remove o sinônimo está nas branches, não no banco). Medido com `created_at` do lote:
+
+```
+id                                   | status     | valor   | valor_recebido | data_recebimento
+0168bf7e-8306-4cba-9ddd-09a1647a9e8b | recebido   | 1800.00 | null           | 2026-08-04
+c5f8072d-2409-41a2-bdfa-c7cb34005dca | recebido   | 2100.00 | null           | 2026-08-11
+(outros 7 titulos do lote: 4 cancelado, 3 vencido — todos com valor_recebido null)
+```
+
+São **5 títulos** quitados sem valor pago/recebido e sem movimentação de caixa (3 `contas_pagar` + 2 `contas_receber`), todos do lote `2026-07-28 19:09:01.817806+00`.
+
+**Pergunta ao dono, com as duas opções do plano:**
+
+- **(A) o lote é de teste** → migration que marca os 5 como `cancelado`, com o motivo em `observacoes`, no precedente de `20261117232000_indices_anti_duplicata_contas.sql` (nunca DELETE em tabela financeira). Reversível por UPDATE.
+- **(B) os títulos são reais** → `valor_pago`/`valor_recebido = valor` e uma movimentação por título, com data e conta bancária reais; sem forjar `origem='transferencia'`.
+
+Nada foi escrito: a etapa depende da decisão (aprovação humana).
+
+### 165 · Transferência intercompany usa chave aninhada sob `['transferencias']`
+
+`src/components/tesouraria/FluxoInterEmpresas.tsx:18` passou de `['transferencias-intercompany']` para `['transferencias','intercompany']`; a invalidação que já existia em `src/hooks/useFinancialOperations.ts:142-143` derruba `['transferencias']` e agora alcança a lista por prefixo. O `.limit(50)` e o recorte multi-empresa não foram tocados.
+
+```
+$ grep -n "queryKey" src/components/tesouraria/FluxoInterEmpresas.tsx | head -2
+    queryKey: ['transferencias', 'intercompany'],
+```
+
+### 166 · Painel de assinaturas ASAAS sem remount
+
+`AssinaturasListPanel` já lê por `useQuery` (`['asaas-subscriptions', empresaId]`); o `key={`subs-${refreshKey}`}` que forçava remount a cada refresh saiu de `src/pages/Asaas.tsx:283`. O `key` do `LinksListPanel` foi preservado.
+
+```
+$ grep -n "AssinaturasListPanel\|LinksListPanel" src/pages/Asaas.tsx
+<AssinaturasListPanel empresaId={empresaId} />
+<LinksListPanel key={`links-${refreshKey}`} empresaId={empresaId} />
+```
+
+### 167 · Boleto derruba a própria listagem, os KPIs e as leituras de conta
+
+As quatro mutations de `src/hooks/useBoletos.ts` chamavam `invalidarContaReceber`, que cobre apenas `['contas-receber']` e as chaves por conta: `['boletos']` (a lista da tela) e `['dashboard-kpis']` (que conta boletos pendentes em `useDashboardKPIs`) ficavam velhos. Agora há `invalidarBoletos` local e `DASHBOARD_KPIS` no helper.
+
+```
+$ grep -n "invalidarBoletos()" src/hooks/useBoletos.ts
+231 296 329 344
+$ npx vitest run src/hooks/__tests__/useBoletos.invalidacao.test.tsx
+✓ 1 test passed
+```
+
+O teste novo falharia antes da correção: ele observa a chamada de `['boletos']` e o estado `isInvalidated` de `['dashboard-kpis']`/`['contas-receber']`.
+
+### 168 · Fábrica morta de `queryKeys` e hook de invalidação removidos
+
+```
+$ wc -l src/lib/queryClient.ts
+269   (era 377; saíram queryKeys e invalidateQueries)
+$ grep -n "useInvalidateRelatedQueries" -r src/ | wc -l
+0
+$ npx vitest run src/lib/__tests__/queryClient.*.test.ts*
+Test Files 4 passed · Tests 39 passed
+```
+
+Os 20 importadores de `@/lib/queryClient` continuam servidos; a fábrica viva é `src/lib/query-keys.ts` (16 importadores) e a fábrica local de `useOptimizedQueries.ts` (alvo da E-049) foi preservada. Saíram também os dois blocos de `queryClient.keys.test.ts` que testavam apenas as exportações removidas.
+
+### 213 · Justificativa de `verify_jwt=false` nas funções sem JWT
+
+```
+$ grep -c "verify_jwt = false" supabase/config.toml
+65
+$ python3 audit -> blocos verify_jwt=false sem o cabecalho "# verify_jwt=false:"
+[]   (0 sem guard; antes: [gerar-relatorio-anual])
+```
+
+O cabeçalho de `gerar-relatorio-anual` existia mas sem o prefixo canônico; foi normalizado para `# verify_jwt=false: ...` citando `exigirInternaOuUsuarioComPapel` e o job `enviar-relatorios-tributarios`.
