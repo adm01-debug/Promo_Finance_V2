@@ -89,6 +89,9 @@ const PROVAS_ESPECIFICAS: Record<string, RegExp> = {
   // index.ts:59 e :34 — comparação inline do segredo de cron.
   'sefaz-dfe-dispatcher': /headers\.get\('x-cron-secret'\) !== cronSecret/,
   'executar-regua-cobranca': /headers\.get\('x-cron-secret'\) !== cronSecret/,
+  // index.ts:4-14 — recebedor da malha construído com os segredos de rotação;
+  // a comparação HMAC (x-timestamp + corpo cru) fica em promo-tarefas/assinatura.ts.
+  'eventos-inbox': /criarHandlerRecebedor\s*\(\s*\{[\s\S]{0,200}lerSegredos\s*\(/,
 };
 
 /**
