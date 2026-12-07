@@ -67,7 +67,9 @@ interface BaixaAutomaticaDialogProcessingProps {
   progress: number;
 }
 
-export function BaixaAutomaticaDialogProcessing({ progress }: BaixaAutomaticaDialogProcessingProps) {
+export function BaixaAutomaticaDialogProcessing({
+  progress,
+}: BaixaAutomaticaDialogProcessingProps) {
   return (
     <motion.div key="processing" className="py-12 flex flex-col items-center gap-6">
       <Loader2 className="h-12 w-12 text-primary animate-spin" />
