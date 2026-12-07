@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: escopo por empresa nas 12 policies de papel global (gate_25) (#808)",
    "fix(financeiro): trava o PIX a fornecedor na chave validada e na alçada (#772)",
    "docs(qa): marca as etapas 025, 031, 041, 062, 067 e 069 como concluida (#806)",
    "chore: integra os 12 paineis administrativos de uma vez (validacao unica de CI) (#805)",
-   "feat: painel de isolamento entre empresas no SRE (gates 25/29/31 com tela) (#788)",
-   "fix: escopo por empresa nas policies de bling_sync_logs e overlay_rejeicoes_auditoria (#792)"
+   "feat: painel de isolamento entre empresas no SRE (gates 25/29/31 com tela) (#788)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

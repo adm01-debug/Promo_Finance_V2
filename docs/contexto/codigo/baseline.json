@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9c34f7331895de8905776f7e34d95b15253cfb26",
+  "commit": "c407dbea60eded50c1747f91e7b6590958b2fb6f",
   "branch": "main",
-  "data_commit": "2026-12-07T12:58:56Z",
+  "data_commit": "2026-12-07T13:20:55Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "c407dbe",
+    "data": "2026-12-07",
+    "assunto": "fix: escopo por empresa nas 12 policies de papel global (gate_25) (#808)"
+   },
    {
     "sha": "9c34f73",
     "data": "2026-12-07",
@@ -126,14 +131,9 @@
     "sha": "89b37cb",
     "data": "2026-12-06",
     "assunto": "feat: perfil aceita telefone e foto e espelha no CRM (#762)"
-   },
-   {
-    "sha": "d49205f",
-    "data": "2026-12-06",
-    "assunto": "feat: tela de automações n8n ligada à edge function n8n-dispatch (#761)"
    }
   ],
-  "arquivos_mudados_7d": 1184,
+  "arquivos_mudados_7d": 1185,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -274,10 +274,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 6
-   },
-   {
     "arquivo": "env.manifest.json",
     "mudancas": 6
    },
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "src/lib/arquitetura/grafo-observado.json",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/styles/high-contrast.css",
     "mudancas": 6
    }
   ],
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4554,
+  "arquivos_total": 4555,
   "arquivos_codigo": 2909,
   "linhas_codigo": 511208,
   "rotas": 132,
@@ -326,7 +326,7 @@
   "hooks": 307,
   "edge_functions": 114,
   "tabelas": 323,
-  "migrations": 1120,
+  "migrations": 1121,
   "cron_jobs": 30,
   "testes": 758,
   "workflows": 20,

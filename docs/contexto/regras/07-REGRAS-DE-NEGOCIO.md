@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9c34f73318` · branch `main` · 2026-12-07 13:06 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c407dbea60` · branch `main` · 2026-12-07 13:21 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5522,6 +5522,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20260903000900_fix_export_asaas_audit_csv_idor.sql` |
 | `admin` | `supabase/migrations/20261101120500_rls_elisao_catalogo.sql` |
 | `admin_global` | `supabase/migrations/20261101120500_rls_elisao_catalogo.sql` |
+| `admin` | `supabase/migrations/20261213110000_rls_admin_escopo_empresa_gate25.sql` |
 
 ## K. Testes como especificação (5844 testes em 569 arquivos — nomes completos em `context.json`)
 
@@ -6145,7 +6146,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `asaas` | `supabase/migrations/20261117190000_drop_tabelas_residuo_lovable.sql` |
 | `asaas` | `supabase/migrations/20261117193000_colunas_nunca_aplicadas.sql` |
 | `notify_email` | `supabase/migrations/20261117223000_converge_saved_filter_subscriptions.sql` |
-| … +7 linhas — lista completa em `context.json` | |
+| … +8 linhas — lista completa em `context.json` | |
 
 ## N. Regras citadas em comentários do código
 

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9c34f7331895de8905776f7e34d95b15253cfb26` (2026-12-07T12:58:56Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c407dbea60eded50c1747f91e7b6590958b2fb6f` (2026-12-07T13:20:55Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2779), SQL (1196), Markdown (240), JSON (96), JavaScript (86), Python (46), Shell (29), YAML (26)
+- linguagens: TypeScript (2779), SQL (1197), Markdown (240), JSON (96), JavaScript (86), Python (46), Shell (29), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4554 |
+| arquivos_total | 4555 |
 | arquivos_codigo | 2909 |
 | linhas_codigo | 511208 |
 | rotas | 132 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 307 |
 | edge_functions | 114 |
 | tabelas | 323 |
-| migrations | 1120 |
+| migrations | 1121 |
 | cron_jobs | 30 |
 | testes | 758 |
 | workflows | 20 |
@@ -654,6 +654,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-07 `c407dbe` fix: escopo por empresa nas 12 policies de papel global (gate_25) (#808)
 - 2026-12-07 `9c34f73` fix(financeiro): trava o PIX a fornecedor na chave validada e na alçada (#772)
 - 2026-12-07 `7801d1e` docs(qa): marca as etapas 025, 031, 041, 062, 067 e 069 como concluida (#806)
 - 2026-12-07 `571f8ce` chore: integra os 12 paineis administrativos de uma vez (validacao unica de CI) (#805)
@@ -668,7 +669,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-07 `670c5ae` feat: painel de validações de IP/país do login em Telemetria (auth_logs com tela) (#789)
 - 2026-12-07 `8c1640c` feat(admin): painel de consultas lentas na telemetria do banco (#787)
 - 2026-12-07 `102f884` feat: painel do gate de privilégios de RPC do CI em System Health (ci_security_gate_events com tela) (#791)
-- 2026-12-07 `395c91a` feat(admin): painel de uso dos índices no monitor de banco (#782)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9c34f7331895de8905776f7e34d95b15253cfb26",
+  "sha": "c407dbea60eded50c1747f91e7b6590958b2fb6f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-07 13:06 UTC",
-  "files_total": 4590,
-  "code_files": 4106,
-  "code_lines": 588508
+  "generated_at": "2026-12-07 13:21 UTC",
+  "files_total": 4591,
+  "code_files": 4107,
+  "code_lines": 588569
  },
  "version": "1.3.2",
- "facts_hash": "0bc7610154c2f4d7",
+ "facts_hash": "236e485c46cd4b06",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -342,7 +342,7 @@
   "languages": {
    ".ts": 1500,
    ".tsx": 1279,
-   ".sql": 1196,
+   ".sql": 1197,
    ".mjs": 69,
    ".py": 46,
    ".js": 16,
@@ -32808,9 +32808,9 @@
     "cmd": "DELETE",
     "roles": "authenticated",
     "mode": "permissive",
-    "using": "has_role((SELECT auth.uid()), 'admin'::app_role)",
+    "using": "has_role((SELECT auth.uid()), 'admin'::app_role) AND EXISTS (SELECT 1 FROM public.alerts a WHERE a.id = alerts_sent.alert_id AND (a.empresa_id IS NULL OR empresa_acessivel(a.empresa_id)))",
     "check": "",
-    "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
+    "src": "supabase/migrations/20261213110000_rls_admin_escopo_empresa_gate25.sql"
    },
    {
     "name": "Authorized roles can view alerts sent",
@@ -32818,9 +32818,9 @@
     "cmd": "SELECT",
     "roles": "authenticated",
     "mode": "permissive",
-    "using": "(has_role((SELECT auth.uid()), 'admin'::app_role) OR has_role((SELECT auth.uid()), 'manager'::app_role) OR has_role((SELECT auth.uid()), 'operator'::app_role))",
+    "using": "(has_role((SELECT auth.uid()), 'admin'::app_role) OR has_role((SELECT auth.uid()), 'manager'::app_role) OR has_role((SELECT auth.uid()), 'operator'::app_role)) AND EXISTS (SELECT 1 FROM public.alerts a WHERE a.id = alerts_sent.alert_id AND (a.empresa_id IS NULL OR empresa_acessivel(a.empresa_id)))",
     "check": "",
-    "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
+    "src": "supabase/migrations/20261213110000_rls_admin_escopo_empresa_gate25.sql"
    },
    {
     "name": "Managers can update alerts sent",
@@ -32828,9 +32828,9 @@
     "cmd": "UPDATE",
     "roles": "authenticated",
     "mode": "permissive",
-    "using": "(has_role((SELECT auth.uid()), 'admin'::app_role) OR has_role((SELECT auth.uid()), 'manager'::app_role))",
+    "using": "(has_role((SELECT auth.uid()), 'admin'::app_role) OR has_role((SELECT auth.uid()), 'manager'::app_role)) AND EXISTS (SELECT 1 FROM public.alerts a WHERE a.id = alerts_sent.alert_id AND (a.empresa_id IS NULL OR empresa_acessivel(a.empresa_id)))",
     "check": "",
-    "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
+    "src": "supabase/migrations/20261213110000_rls_admin_escopo_empresa_gate25.sql"
    },
    {
     "name": "System can insert alerts sent",
@@ -32839,8 +32839,8 @@
     "roles": "authenticated",
     "mode": "permissive",
     "using": "",
-    "check": "(has_role((SELECT auth.uid()), 'admin'::app_role) OR has_role((SELECT auth.uid()), 'manager'::app_role) OR has_role((SELECT auth.uid()), 'operator'::app_role))",
-    "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
+    "check": "(has_role((SELECT auth.uid()), 'admin'::app_role) OR has_role((SELECT auth.uid()), 'manager'::app_role) OR has_role((SELECT auth.uid()), 'operator'::app_role)) AND EXISTS (SELECT 1 FROM public.alerts a WHERE a.id = alerts_sent.alert_id AND (a.empresa_id IS NULL OR empresa_acessivel(a.empresa_id)))",
+    "src": "supabase/migrations/20261213110000_rls_admin_escopo_empresa_gate25.sql"
    },
    {
     "name": "aliq_inter_write_admin",
@@ -33068,9 +33068,9 @@
     "cmd": "ALL",
     "roles": "authenticated",
     "mode": "permissive",
-    "using": "has_role((SELECT auth.uid()), 'admin'::app_role)",
-    "check": "has_role((SELECT auth.uid()), 'admin'::app_role)",
-    "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
+    "using": "has_role((SELECT auth.uid()), 'admin'::app_role) AND EXISTS (SELECT 1 FROM public.asaas_payments p WHERE p.id = asaas_sync_queue.asaas_payment_id AND empresa_acessivel(p.empresa_id))",
+    "check": "has_role((SELECT auth.uid()), 'admin'::app_role) AND EXISTS (SELECT 1 FROM public.asaas_payments p WHERE p.id = asaas_sync_queue.asaas_payment_id AND empresa_acessivel(p.empresa_id))",
+    "src": "supabase/migrations/20261213110000_rls_admin_escopo_empresa_gate25.sql"
    },
    {
     "name": "asaas_sync_tenant_all",
@@ -33378,9 +33378,9 @@
     "cmd": "SELECT",
     "roles": "authenticated",
     "mode": "permissive",
-    "using": "has_role((SELECT auth.uid()), 'admin'::app_role)",
+    "using": "has_role((SELECT auth.uid()), 'admin'::app_role) AND (empresa_id IS NULL OR empresa_acessivel(empresa_id))",
     "check": "",
-    "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
+    "src": "supabase/migrations/20261213110000_rls_admin_escopo_empresa_gate25.sql"
    },
    {
     "name": "Admins podem consultar snapshots de bloat",
@@ -35248,9 +35248,9 @@
     "cmd": "ALL",
     "roles": "authenticated",
     "mode": "permissive",
-    "using": "has_role((SELECT auth.uid()), 'admin'::app_role)",
-    "check": "has_role((SELECT auth.uid()), 'admin'::app_role)",
-    "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
+    "using": "has_role((SELECT auth.uid()), 'admin'::app_role) AND (empresa_id IS NULL OR empresa_acessivel(empresa_id))",
+    "check": "has_role((SELECT auth.uid()), 'admin'::app_role) AND (empresa_id IS NULL OR empresa_acessivel(empresa_id))",
+    "src": "supabase/migrations/20261213110000_rls_admin_escopo_empresa_gate25.sql"
    },
    {
     "name": "Managers can view telemetry",
@@ -35258,9 +35258,9 @@
     "cmd": "SELECT",
     "roles": "authenticated",
     "mode": "permissive",
-    "using": "has_role((SELECT auth.uid()), 'manager'::app_role)",
+    "using": "has_role((SELECT auth.uid()), 'manager'::app_role) AND (empresa_id IS NULL OR empresa_acessivel(empresa_id))",
     "check": "",
-    "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
+    "src": "supabase/migrations/20261213110000_rls_admin_escopo_empresa_gate25.sql"
    },
    {
     "name": "System can insert telemetry",
@@ -35269,8 +35269,8 @@
     "roles": "authenticated",
     "mode": "permissive",
     "using": "",
-    "check": "(has_role((SELECT auth.uid()), 'admin'::app_role) OR has_role((SELECT auth.uid()), 'manager'::app_role) OR has_role((SELECT auth.uid()), 'operator'::app_role))",
-    "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
+    "check": "(has_role((SELECT auth.uid()), 'admin'::app_role) OR has_role((SELECT auth.uid()), 'manager'::app_role) OR has_role((SELECT auth.uid()), 'operator'::app_role)) AND (empresa_id IS NULL OR empresa_acessivel(empresa_id))",
+    "src": "supabase/migrations/20261213110000_rls_admin_escopo_empresa_gate25.sql"
    },
    {
     "name": "Admins can view rate limit logs",
@@ -35408,9 +35408,9 @@
     "cmd": "ALL",
     "roles": "authenticated",
     "mode": "permissive",
-    "using": "has_role((SELECT auth.uid()), 'admin'::app_role)",
+    "using": "has_role((SELECT auth.uid()), 'admin'::app_role) AND EXISTS (SELECT 1 FROM public.regua_cobranca r WHERE r.id = regua_cobranca_etapas.regua_id AND (r.empresa_id IS NULL OR empresa_acessivel(r.empresa_id)))",
     "check": "",
-    "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
+    "src": "supabase/migrations/20261213110000_rls_admin_escopo_empresa_gate25.sql"
    },
    {
     "name": "regua_cobranca_etapas_empresa_select",
@@ -35638,9 +35638,9 @@
     "cmd": "ALL",
     "roles": "authenticated",
     "mode": "permissive",
-    "using": "has_role((SELECT auth.uid()), 'admin'::app_role)",
-    "check": "has_role((SELECT auth.uid()), 'admin'::app_role)",
-    "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
+    "using": "has_role((SELECT auth.uid()), 'admin'::app_role) AND (empresa_id IS NULL OR empresa_acessivel(empresa_id))",
+    "check": "has_role((SELECT auth.uid()), 'admin'::app_role) AND (empresa_id IS NULL OR empresa_acessivel(empresa_id))",
+    "src": "supabase/migrations/20261213110000_rls_admin_escopo_empresa_gate25.sql"
    },
    {
     "name": "Authenticated users can insert security logs",
@@ -52636,6 +52636,7 @@
    "supabase/migrations/20261208120000_rpc_admin_isolamento_tenant.sql",
    "supabase/migrations/20261208130000_rls_escopo_empresa_bling_logs_overlay_auditoria.sql",
    "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql",
+   "supabase/migrations/20261213110000_rls_admin_escopo_empresa_gate25.sql",
    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
    "supabase/tests/sql/catalogos_tributarios.test.sql",
    "supabase/tests/sql/infra.test.sql",
@@ -74275,8 +74276,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1120,
-   "lines": 87186,
+   "files": 1121,
+   "lines": 87247,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -87923,6 +87924,10 @@
    {
     "file": "supabase/migrations/20261101120500_rls_elisao_catalogo.sql",
     "value": "admin_global"
+   },
+   {
+    "file": "supabase/migrations/20261213110000_rls_admin_escopo_empresa_gate25.sql",
+    "value": "admin"
    }
   ],
   "comments": [
@@ -153220,6 +153225,10 @@
    {
     "file": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql",
     "call": "asaas"
+   },
+   {
+    "file": "supabase/migrations/20261213110000_rls_admin_escopo_empresa_gate25.sql",
+    "call": "asaas"
    }
   ],
   "db_policies": [
@@ -156309,9 +156318,9 @@
     "cmd": "DELETE",
     "roles": "authenticated",
     "mode": "permissive",
-    "using": "has_role((SELECT auth.uid()), 'admin'::app_role)",
+    "using": "has_role((SELECT auth.uid()), 'admin'::app_role) AND EXISTS (SELECT 1 FROM public.alerts a WHERE a.id = alerts_sent.alert_id AND (a.empresa_id IS NULL OR empresa_acessivel(a.empresa_id)))",
     "check": "",
-    "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
+    "src": "supabase/migrations/20261213110000_rls_admin_escopo_empresa_gate25.sql"
    },
    {
     "name": "Authorized roles can view alerts sent",
@@ -156319,9 +156328,9 @@
     "cmd": "SELECT",
     "roles": "authenticated",
     "mode": "permissive",
-    "using": "(has_role((SELECT auth.uid()), 'admin'::app_role) OR has_role((SELECT auth.uid()), 'manager'::app_role) OR has_role((SELECT auth.uid()), 'operator'::app_role))",
+    "using": "(has_role((SELECT auth.uid()), 'admin'::app_role) OR has_role((SELECT auth.uid()), 'manager'::app_role) OR has_role((SELECT auth.uid()), 'operator'::app_role)) AND EXISTS (SELECT 1 FROM public.alerts a WHERE a.id = alerts_sent.alert_id AND (a.empresa_id IS NULL OR empresa_acessivel(a.empresa_id)))",
     "check": "",
-    "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
+    "src": "supabase/migrations/20261213110000_rls_admin_escopo_empresa_gate25.sql"
    },
    {
     "name": "Managers can update alerts sent",
@@ -156329,9 +156338,9 @@
     "cmd": "UPDATE",
     "roles": "authenticated",
     "mode": "permissive",
-    "using": "(has_role((SELECT auth.uid()), 'admin'::app_role) OR has_role((SELECT auth.uid()), 'manager'::app_role))",
+    "using": "(has_role((SELECT auth.uid()), 'admin'::app_role) OR has_role((SELECT auth.uid()), 'manager'::app_role)) AND EXISTS (SELECT 1 FROM public.alerts a WHERE a.id = alerts_sent.alert_id AND (a.empresa_id IS NULL OR empresa_acessivel(a.empresa_id)))",
     "check": "",
-    "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
+    "src": "supabase/migrations/20261213110000_rls_admin_escopo_empresa_gate25.sql"
    },
    {
     "name": "System can insert alerts sent",
@@ -156340,8 +156349,8 @@
     "roles": "authenticated",
     "mode": "permissive",
     "using": "",
-    "check": "(has_role((SELECT auth.uid()), 'admin'::app_role) OR has_role((SELECT auth.uid()), 'manager'::app_role) OR has_role((SELECT auth.uid()), 'operator'::app_role))",
-    "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
+    "check": "(has_role((SELECT auth.uid()), 'admin'::app_role) OR has_role((SELECT auth.uid()), 'manager'::app_role) OR has_role((SELECT auth.uid()), 'operator'::app_role)) AND EXISTS (SELECT 1 FROM public.alerts a WHERE a.id = alerts_sent.alert_id AND (a.empresa_id IS NULL OR empresa_acessivel(a.empresa_id)))",
+    "src": "supabase/migrations/20261213110000_rls_admin_escopo_empresa_gate25.sql"
    },
    {
     "name": "aliq_inter_write_admin",
@@ -156569,9 +156578,9 @@
     "cmd": "ALL",
     "roles": "authenticated",
     "mode": "permissive",
-    "using": "has_role((SELECT auth.uid()), 'admin'::app_role)",
-    "check": "has_role((SELECT auth.uid()), 'admin'::app_role)",
-    "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
+    "using": "has_role((SELECT auth.uid()), 'admin'::app_role) AND EXISTS (SELECT 1 FROM public.asaas_payments p WHERE p.id = asaas_sync_queue.asaas_payment_id AND empresa_acessivel(p.empresa_id))",
+    "check": "has_role((SELECT auth.uid()), 'admin'::app_role) AND EXISTS (SELECT 1 FROM public.asaas_payments p WHERE p.id = asaas_sync_queue.asaas_payment_id AND empresa_acessivel(p.empresa_id))",
+    "src": "supabase/migrations/20261213110000_rls_admin_escopo_empresa_gate25.sql"
    },
    {
     "name": "asaas_sync_tenant_all",
@@ -156879,9 +156888,9 @@
     "cmd": "SELECT",
     "roles": "authenticated",
     "mode": "permissive",
-    "using": "has_role((SELECT auth.uid()), 'admin'::app_role)",
+    "using": "has_role((SELECT auth.uid()), 'admin'::app_role) AND (empresa_id IS NULL OR empresa_acessivel(empresa_id))",
     "check": "",
-    "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
+    "src": "supabase/migrations/20261213110000_rls_admin_escopo_empresa_gate25.sql"
    },
    {
     "name": "Admins podem consultar snapshots de bloat",
@@ -158749,9 +158758,9 @@
     "cmd": "ALL",
     "roles": "authenticated",
     "mode": "permissive",
-    "using": "has_role((SELECT auth.uid()), 'admin'::app_role)",
-    "check": "has_role((SELECT auth.uid()), 'admin'::app_role)",
-    "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
+    "using": "has_role((SELECT auth.uid()), 'admin'::app_role) AND (empresa_id IS NULL OR empresa_acessivel(empresa_id))",
+    "check": "has_role((SELECT auth.uid()), 'admin'::app_role) AND (empresa_id IS NULL OR empresa_acessivel(empresa_id))",
+    "src": "supabase/migrations/20261213110000_rls_admin_escopo_empresa_gate25.sql"
    },
    {
     "name": "Managers can view telemetry",
@@ -158759,9 +158768,9 @@
     "cmd": "SELECT",
     "roles": "authenticated",
     "mode": "permissive",
-    "using": "has_role((SELECT auth.uid()), 'manager'::app_role)",
+    "using": "has_role((SELECT auth.uid()), 'manager'::app_role) AND (empresa_id IS NULL OR empresa_acessivel(empresa_id))",
     "check": "",
-    "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
+    "src": "supabase/migrations/20261213110000_rls_admin_escopo_empresa_gate25.sql"
    },
    {
     "name": "System can insert telemetry",
@@ -158770,8 +158779,8 @@
     "roles": "authenticated",
     "mode": "permissive",
     "using": "",
-    "check": "(has_role((SELECT auth.uid()), 'admin'::app_role) OR has_role((SELECT auth.uid()), 'manager'::app_role) OR has_role((SELECT auth.uid()), 'operator'::app_role))",
-    "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
+    "check": "(has_role((SELECT auth.uid()), 'admin'::app_role) OR has_role((SELECT auth.uid()), 'manager'::app_role) OR has_role((SELECT auth.uid()), 'operator'::app_role)) AND (empresa_id IS NULL OR empresa_acessivel(empresa_id))",
+    "src": "supabase/migrations/20261213110000_rls_admin_escopo_empresa_gate25.sql"
    },
    {
     "name": "Admins can view rate limit logs",
@@ -158909,9 +158918,9 @@
     "cmd": "ALL",
     "roles": "authenticated",
     "mode": "permissive",
-    "using": "has_role((SELECT auth.uid()), 'admin'::app_role)",
+    "using": "has_role((SELECT auth.uid()), 'admin'::app_role) AND EXISTS (SELECT 1 FROM public.regua_cobranca r WHERE r.id = regua_cobranca_etapas.regua_id AND (r.empresa_id IS NULL OR empresa_acessivel(r.empresa_id)))",
     "check": "",
-    "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
+    "src": "supabase/migrations/20261213110000_rls_admin_escopo_empresa_gate25.sql"
    },
    {
     "name": "regua_cobranca_etapas_empresa_select",
@@ -159139,9 +159148,9 @@
     "cmd": "ALL",
     "roles": "authenticated",
     "mode": "permissive",
-    "using": "has_role((SELECT auth.uid()), 'admin'::app_role)",
-    "check": "has_role((SELECT auth.uid()), 'admin'::app_role)",
-    "src": "supabase/migrations/20260825230000_initplan_rls_e67.sql"
+    "using": "has_role((SELECT auth.uid()), 'admin'::app_role) AND (empresa_id IS NULL OR empresa_acessivel(empresa_id))",
+    "check": "has_role((SELECT auth.uid()), 'admin'::app_role) AND (empresa_id IS NULL OR empresa_acessivel(empresa_id))",
+    "src": "supabase/migrations/20261213110000_rls_admin_escopo_empresa_gate25.sql"
    },
    {
     "name": "Authenticated users can insert security logs",
@@ -174666,11 +174675,11 @@
     ],
     "UPDATE": [
      "authenticated: (EXISTS ( SELECT 1 FROM public.alerts a WHERE ((a.id = alerts_sent.alert_id) AND public.empresa_membro_ativo(a.empresa_id))))",
-     "authenticated: (has_role((SELECT auth.uid()), 'admin'::app_role) OR has_role((SELECT auth.uid()), 'manager'::app_role))"
+     "authenticated: (has_role((SELECT auth.uid()), 'admin'::app_role) OR has_role((SELECT auth.uid()), 'manager'::app_role)) AND EXISTS (SELECT 1 …"
     ],
     "DELETE": [
      "authenticated: ((EXISTS ( SELECT 1 FROM public.alerts a WHERE ((a.id = alerts_sent.alert_id) AND public.empresa_membro_ativo(a.empresa_id))) …",
-     "authenticated: has_role((SELECT auth.uid()), 'admin'::app_role)"
+     "authenticated: has_role((SELECT auth.uid()), 'admin'::app_role) AND EXISTS (SELECT 1 FROM public.alerts a WHERE a.id = alerts_sent.alert_id …"
     ]
    },
    "aliquotas_interestaduais": {
@@ -175030,19 +175039,19 @@
     "rls": "enabled",
     "SELECT": [
      "authenticated: true",
-     "authenticated: has_role((SELECT auth.uid()), 'admin'::app_role)",
+     "authenticated: has_role((SELECT auth.uid()), 'admin'::app_role) AND EXISTS (SELECT 1 FROM public.asaas_payments p WHERE p.id = asaas_sync_qu …",
      "authenticated: (has_role(( SELECT (SELECT auth.uid()) AS uid), 'admin'::app_role) AND (EXISTS ( SELECT 1 FROM asaas_payments p WHERE ((p.id …"
     ],
     "INSERT": [
-     "authenticated: has_role((SELECT auth.uid()), 'admin'::app_role)",
+     "authenticated: has_role((SELECT auth.uid()), 'admin'::app_role) AND EXISTS (SELECT 1 FROM public.asaas_payments p WHERE p.id = asaas_sync_qu …",
      "authenticated: (has_role(( SELECT (SELECT auth.uid()) AS uid), 'admin'::app_role) AND (EXISTS ( SELECT 1 FROM asaas_payments p WHERE ((p.id …"
     ],
     "UPDATE": [
-     "authenticated: has_role((SELECT auth.uid()), 'admin'::app_role)",
+     "authenticated: has_role((SELECT auth.uid()), 'admin'::app_role) AND EXISTS (SELECT 1 FROM public.asaas_payments p WHERE p.id = asaas_sync_qu …",
      "authenticated: (has_role(( SELECT (SELECT auth.uid()) AS uid), 'admin'::app_role) AND (EXISTS ( SELECT 1 FROM asaas_payments p WHERE ((p.id …"
     ],
     "DELETE": [
-     "authenticated: has_role((SELECT auth.uid()), 'admin'::app_role)",
+     "authenticated: has_role((SELECT auth.uid()), 'admin'::app_role) AND EXISTS (SELECT 1 FROM public.asaas_payments p WHERE p.id = asaas_sync_qu …",
      "authenticated: (has_role(( SELECT (SELECT auth.uid()) AS uid), 'admin'::app_role) AND (EXISTS ( SELECT 1 FROM asaas_payments p WHERE ((p.id …"
     ]
    },
@@ -175298,7 +175307,7 @@
     "rls": "enabled",
     "SELECT": [
      "authenticated: public.has_any_role(auth.uid(), ARRAY['admin'::app_role, 'financeiro'::app_role])",
-     "authenticated: has_role((SELECT auth.uid()), 'admin'::app_role)"
+     "authenticated: has_role((SELECT auth.uid()), 'admin'::app_role) AND (empresa_id IS NULL OR empresa_acessivel(empresa_id))"
     ],
     "INSERT": [],
     "UPDATE": [],
@@ -177677,18 +177686,18 @@
    "query_telemetry": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: has_role((SELECT auth.uid()), 'admin'::app_role)",
-     "authenticated: has_role((SELECT auth.uid()), 'manager'::app_role)"
+     "authenticated: has_role((SELECT auth.uid()), 'admin'::app_role) AND (empresa_id IS NULL OR empresa_acessivel(empresa_id))",
+     "authenticated: has_role((SELECT auth.uid()), 'manager'::app_role) AND (empresa_id IS NULL OR empresa_acessivel(empresa_id))"
     ],
     "INSERT": [
-     "authenticated: has_role((SELECT auth.uid()), 'admin'::app_role)",
+     "authenticated: has_role((SELECT auth.uid()), 'admin'::app_role) AND (empresa_id IS NULL OR empresa_acessivel(empresa_id))",
      "authenticated: (has_role((SELECT auth.uid()), 'admin'::app_role) OR has_role((SELECT auth.uid()), 'manager'::app_role) OR has_role((SELECT a …"
     ],
     "UPDATE": [
-     "authenticated: has_role((SELECT auth.uid()), 'admin'::app_role)"
+     "authenticated: has_role((SELECT auth.uid()), 'admin'::app_role) AND (empresa_id IS NULL OR empresa_acessivel(empresa_id))"
     ],
     "DELETE": [
-     "authenticated: has_role((SELECT auth.uid()), 'admin'::app_role)"
+     "authenticated: has_role((SELECT auth.uid()), 'admin'::app_role) AND (empresa_id IS NULL OR empresa_acessivel(empresa_id))"
     ]
    },
    "rate_limit_logs": {
@@ -177884,20 +177893,20 @@
    "regua_cobranca_etapas": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: has_role((SELECT auth.uid()), 'admin'::app_role)",
+     "authenticated: has_role((SELECT auth.uid()), 'admin'::app_role) AND EXISTS (SELECT 1 FROM public.regua_cobranca r WHERE r.id = regua_cobranc …",
      "authenticated: (regua_id IN ( SELECT regua_cobranca.id FROM regua_cobranca WHERE (regua_cobranca.empresa_id IN ( SELECT user_empresas.empres …",
      "authenticated: (has_role(( SELECT (SELECT auth.uid()) AS uid), 'admin'::app_role) AND (EXISTS ( SELECT 1 FROM regua_cobranca r WHERE ((r.id …"
     ],
     "INSERT": [
-     "authenticated: has_role((SELECT auth.uid()), 'admin'::app_role)",
+     "authenticated: has_role((SELECT auth.uid()), 'admin'::app_role) AND EXISTS (SELECT 1 FROM public.regua_cobranca r WHERE r.id = regua_cobranc …",
      "authenticated: (has_role(( SELECT (SELECT auth.uid()) AS uid), 'admin'::app_role) AND (EXISTS ( SELECT 1 FROM regua_cobranca r WHERE ((r.id …"
     ],
     "UPDATE": [
-     "authenticated: has_role((SELECT auth.uid()), 'admin'::app_role)",
+     "authenticated: has_role((SELECT auth.uid()), 'admin'::app_role) AND EXISTS (SELECT 1 FROM public.regua_cobranca r WHERE r.id = regua_cobranc …",
      "authenticated: (has_role(( SELECT (SELECT auth.uid()) AS uid), 'admin'::app_role) AND (EXISTS ( SELECT 1 FROM regua_cobranca r WHERE ((r.id …"
     ],
     "DELETE": [
-     "authenticated: has_role((SELECT auth.uid()), 'admin'::app_role)",
+     "authenticated: has_role((SELECT auth.uid()), 'admin'::app_role) AND EXISTS (SELECT 1 FROM public.regua_cobranca r WHERE r.id = regua_cobranc …",
      "authenticated: (has_role(( SELECT (SELECT auth.uid()) AS uid), 'admin'::app_role) AND (EXISTS ( SELECT 1 FROM regua_cobranca r WHERE ((r.id …"
     ]
    },
@@ -178158,18 +178167,18 @@
     "rls": "enabled",
     "SELECT": [
      "public: has_role(auth.uid(), 'admin')",
-     "authenticated: has_role((SELECT auth.uid()), 'admin'::app_role)"
+     "authenticated: has_role((SELECT auth.uid()), 'admin'::app_role) AND (empresa_id IS NULL OR empresa_acessivel(empresa_id))"
     ],
     "INSERT": [
      "authenticated: public.has_role(auth.uid(), 'admin'::public.app_role)",
-     "authenticated: has_role((SELECT auth.uid()), 'admin'::app_role)"
+     "authenticated: has_role((SELECT auth.uid()), 'admin'::app_role) AND (empresa_id IS NULL OR empresa_acessivel(empresa_id))"
     ],
     "UPDATE": [
      "public: has_role(auth.uid(), 'admin')",
-     "authenticated: has_role((SELECT auth.uid()), 'admin'::app_role)"
+     "authenticated: has_role((SELECT auth.uid()), 'admin'::app_role) AND (empresa_id IS NULL OR empresa_acessivel(empresa_id))"
     ],
     "DELETE": [
-     "authenticated: has_role((SELECT auth.uid()), 'admin'::app_role)"
+     "authenticated: has_role((SELECT auth.uid()), 'admin'::app_role) AND (empresa_id IS NULL OR empresa_acessivel(empresa_id))"
     ]
    },
    "security_audit_logs": {
@@ -275853,6 +275862,16 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20261213110000_rls_admin_escopo_empresa_gate25.sql": {
+   "path": "supabase/migrations/20261213110000_rls_admin_escopo_empresa_gate25.sql",
+   "lines": 61,
+   "role_checks": [
+    "admin"
+   ],
+   "side_effects": [
+    "asaas"
+   ]
+  },
   "supabase/tests/test_harness.js": {
    "path": "supabase/tests/test_harness.js",
    "lines": 454,
@@ -275996,10 +276015,21 @@
   }
  },
  "git": {
-  "sha": "9c34f7331895de8905776f7e34d95b15253cfb26",
+  "sha": "c407dbea60eded50c1747f91e7b6590958b2fb6f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "c407dbe",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix: escopo por empresa nas 12 policies de papel global (gate_25) (#808)",
+    "files": [
+     "scripts/integrity/baseline/expected-policies.json",
+     "scripts/integrity/baseline/schema-counts.json",
+     "supabase/migrations/20261213110000_rls_admin_escopo_empresa_gate25.sql"
+    ]
+   },
    {
     "sha": "9c34f73",
     "date": "2026-12-07",
@@ -276388,30 +276418,20 @@
      "scripts/integrity/baseline/schema-counts.json",
      "supabase/migrations/20261203233000_rls_clientes_escrita_exige_papel.sql"
     ]
-   },
-   {
-    "sha": "d2a4b70",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix(deps): DOMPurify 3.4.18 -> 3.5.0 (GHSA-hrxw-jjj6-2g2j) (#715)",
-    "files": [
-     "bun.lock",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
    [
-    "src/pages/AdminTelemetria.tsx",
-    4
-   ],
-   [
     "scripts/integrity/baseline/schema-counts.json",
-    4
+    5
    ],
    [
     "scripts/integrity/baseline/expected-policies.json",
-    3
+    4
+   ],
+   [
+    "src/pages/AdminTelemetria.tsx",
+    4
    ],
    [
     "docs/qa/05-PROGRESSO.md",
@@ -276440,6 +276460,10 @@
    [
     ".github/workflows/codeql.yml",
     2
+   ],
+   [
+    "supabase/migrations/20261213110000_rls_admin_escopo_empresa_gate25.sql",
+    1
    ],
    [
     "supabase/functions/asaas-proxy/index.test.ts",
@@ -276475,10 +276499,6 @@
    ],
    [
     "src/components/admin/BloatTrendCard.tsx",
-    1
-   ],
-   [
-    "src/components/admin/N8nDispatchLogsPanel.tsx",
     1
    ]
   ]
