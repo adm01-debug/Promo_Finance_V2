@@ -2,11 +2,46 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "051414ac6b74682f2bed8c40a2f1e31122ea3de3",
+  "commit": "b30e09e7a3e4eac10f95c7e97be5afaf81480feb",
   "branch": "main",
-  "data_commit": "2026-12-07T15:46:35Z",
+  "data_commit": "2026-12-07T17:01:01Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "b30e09e",
+    "data": "2026-12-07",
+    "assunto": "feat: regime tributário e reduções CBS/IBS por empresa em Incentivos Fiscais (#821)"
+   },
+   {
+    "sha": "69a7340",
+    "data": "2026-12-07",
+    "assunto": "feat: aba Grupos SSO dos usuários (leitura) em Admin SSO (#823)"
+   },
+   {
+    "sha": "4e89bb0",
+    "data": "2026-12-07",
+    "assunto": "feat: campos personalizados (valores) nos formulários de edição de clientes, fornecedores, contas a pagar/receber e empr"
+   },
+   {
+    "sha": "5031011",
+    "data": "2026-12-07",
+    "assunto": "feat: salvar, listar, abrir, excluir e comparar projeções da Reforma Tributária (#820)"
+   },
+   {
+    "sha": "1111c75",
+    "data": "2026-12-07",
+    "assunto": "feat: painel IPs permitidos na Central de Segurança (ip_whitelist) (#819)"
+   },
+   {
+    "sha": "66058b2",
+    "data": "2026-12-07",
+    "assunto": "feat: painel Regras de alertas e histórico de envios em /admin/telemetria (#817)"
+   },
+   {
+    "sha": "2ea0ae3",
+    "data": "2026-12-07",
+    "assunto": "feat: aba Benefícios fiscais (CRUD admin) e lista de benefícios na Consulta Rápida por UF (#818)"
+   },
    {
     "sha": "051414a",
     "data": "2026-12-07",
@@ -96,48 +131,13 @@
     "sha": "c9cb2f0",
     "data": "2026-12-07",
     "assunto": "feat: painel de execuções dos jobs agendados na telemetria (#779)"
-   },
-   {
-    "sha": "669ac78",
-    "data": "2026-12-07",
-    "assunto": "feat: aba DRE Mensal no Histórico Financeiro Tributário (vw_dre_mensal com tela) (#790)"
-   },
-   {
-    "sha": "670c5ae",
-    "data": "2026-12-07",
-    "assunto": "feat: painel de validações de IP/país do login em Telemetria (auth_logs com tela) (#789)"
-   },
-   {
-    "sha": "8c1640c",
-    "data": "2026-12-07",
-    "assunto": "feat(admin): painel de consultas lentas na telemetria do banco (#787)"
-   },
-   {
-    "sha": "102f884",
-    "data": "2026-12-07",
-    "assunto": "feat: painel do gate de privilégios de RPC do CI em System Health (ci_security_gate_events com tela) (#791)"
-   },
-   {
-    "sha": "395c91a",
-    "data": "2026-12-07",
-    "assunto": "feat(admin): painel de uso dos índices no monitor de banco (#782)"
-   },
-   {
-    "sha": "383bfe9",
-    "data": "2026-12-07",
-    "assunto": "fix(configuracoes): roteamento multi-CNPJ passa a ler e gravar o banco (#781)"
-   },
-   {
-    "sha": "710dd84",
-    "data": "2026-12-07",
-    "assunto": "fix(ci): check obrigatorio nao pode ter filtro de paths (#793)"
    }
   ],
-  "arquivos_mudados_7d": 1238,
+  "arquivos_mudados_7d": 1288,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
-    "mudancas": 265
+    "mudancas": 269
    },
    {
     "pasta": "src/components/contabilidade",
@@ -145,23 +145,23 @@
    },
    {
     "pasta": "src/pages/tributario",
-    "mudancas": 169
+    "mudancas": 175
    },
    {
     "pasta": "src/components/ui",
     "mudancas": 166
    },
    {
+    "pasta": "src/components/admin",
+    "mudancas": 158
+   },
+   {
     "pasta": "supabase/functions/_shared",
     "mudancas": 154
    },
    {
-    "pasta": "src/components/admin",
-    "mudancas": 150
-   },
-   {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 138
+    "mudancas": 139
    },
    {
     "pasta": "src/components/reforma-tributaria",
@@ -169,15 +169,15 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 117
+    "mudancas": 119
    },
    {
     "pasta": "src/components/tributario",
-    "mudancas": 100
+    "mudancas": 114
    },
    {
     "pasta": "src/components/contas-receber",
-    "mudancas": 78
+    "mudancas": 79
    },
    {
     "pasta": "src/components/layout",
@@ -188,18 +188,18 @@
     "mudancas": 59
    },
    {
-    "pasta": "scripts/integrity/baseline",
-    "mudancas": 56
+    "pasta": "src/pages/admin",
+    "mudancas": 53
    },
    {
-    "pasta": "src/pages/admin",
-    "mudancas": 51
+    "pasta": "scripts/integrity/baseline",
+    "mudancas": 52
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
-    "mudancas": 25
+    "mudancas": 23
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "scripts/integrity/baseline/expected-policies.json",
-    "mudancas": 19
+    "mudancas": 18
    },
    {
     "arquivo": "bun.lock",
@@ -238,16 +238,16 @@
     "mudancas": 8
    },
    {
+    "arquivo": "src/pages/AdminTelemetria.tsx",
+    "mudancas": 8
+   },
+   {
     "arquivo": "supabase/config.toml",
     "mudancas": 8
    },
    {
     "arquivo": "supabase/functions/asaas-webhook/index.ts",
     "mudancas": 8
-   },
-   {
-    "arquivo": "scripts/integrity/baseline/expected-crons.json",
-    "mudancas": 7
    },
    {
     "arquivo": "src/components/layout/sidebar/SidebarNavGroups.tsx",
@@ -262,10 +262,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/pages/AdminTelemetria.tsx",
-    "mudancas": 7
-   },
-   {
     "arquivo": "supabase/functions/bitrix24-webhook/index.ts",
     "mudancas": 7
    },
@@ -274,7 +270,7 @@
     "mudancas": 7
    },
    {
-    "arquivo": "env.manifest.json",
+    "arquivo": "scripts/integrity/baseline/expected-crons.json",
     "mudancas": 6
    },
    {
@@ -294,7 +290,11 @@
     "mudancas": 6
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
+    "arquivo": "docs/ci/README.md",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "e2e/error-states.e2e.ts",
     "mudancas": 5
    }
   ],
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4601,
-  "arquivos_codigo": 2953,
-  "linhas_codigo": 516948,
+  "arquivos_total": 4644,
+  "arquivos_codigo": 2996,
+  "linhas_codigo": 524065,
   "rotas": 132,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
-  "modulos": 131,
-  "componentes": 1031,
-  "hooks": 312,
+  "modulos": 132,
+  "componentes": 1047,
+  "hooks": 318,
   "edge_functions": 114,
   "tabelas": 323,
   "migrations": 1123,
   "cron_jobs": 30,
-  "testes": 777,
+  "testes": 792,
   "workflows": 20,
   "scripts": 119,
   "docs_md": 240
@@ -683,8 +683,8 @@
    "linhas": 190
   },
   "src/components": {
-   "arquivos": 1125,
-   "linhas": 184820
+   "arquivos": 1152,
+   "linhas": 189756
   },
   "src/config": {
    "arquivos": 3,
@@ -695,8 +695,8 @@
    "linhas": 712
   },
   "src/hooks": {
-   "arquivos": 418,
-   "linhas": 61174
+   "arquivos": 425,
+   "linhas": 62059
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -707,16 +707,16 @@
    "linhas": 20447
   },
   "src/lib": {
-   "arquivos": 520,
-   "linhas": 72569
+   "arquivos": 528,
+   "linhas": 73529
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 68
   },
   "src/pages": {
-   "arquivos": 299,
-   "linhas": 50478
+   "arquivos": 300,
+   "linhas": 50814
   },
   "src/routes": {
    "arquivos": 19,

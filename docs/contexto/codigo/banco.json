@@ -4292,7 +4292,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [
     "trg_alert_configurations_set_empresa",
@@ -4300,7 +4300,7 @@
     "update_alert_config_updated_at"
    ],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "alertas": {
    "colunas": {
@@ -5289,11 +5289,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "aliquotas_interestaduais": {
    "colunas": {
@@ -10820,7 +10820,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [
     "consulta-tributaria"
    ],
@@ -18781,13 +18781,13 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [
     "set_updated_at_fb9bfe686d34f4bee9a0"
    ],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "darfs": {
    "colunas": {
@@ -21025,7 +21025,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 14,
+   "usada_no_front": 15,
    "usada_em_edges": [
     "calcular-health-score-operacional",
     "comparar-benchmark-setorial",
@@ -28125,14 +28125,14 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [
     "trg_audit_ip_whitelist",
     "update_ip_whitelist_updated_at"
    ],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "itens_lista_iss": {
    "colunas": {
@@ -37158,7 +37158,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 13,
+   "usada_no_front": 14,
    "usada_em_edges": [
     "bling-webhook",
     "convidar-usuario",
@@ -37337,13 +37337,13 @@
      "regime_atual"
     ]
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [
     "trg_proj_reforma_updated_at"
    ],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "protestos": {
    "colunas": {
@@ -39167,13 +39167,13 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [
     "trg_sync_regime_empresa"
    ],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "regras_conciliacao": {
    "colunas": {
@@ -45298,7 +45298,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 1,
+   "usada_no_front": 2,
    "usada_em_edges": [
     "scim-server",
     "sso-callback",
@@ -45764,7 +45764,7 @@
      "synced_at"
     ]
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [
     "sso-callback"
    ],
@@ -48916,7 +48916,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 2,
+   "usada_no_front": 3,
    "usada_em_edges": [
     "_shared",
     "asaas-proxy",

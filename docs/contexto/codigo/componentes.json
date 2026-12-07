@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1031,
+ "total": 1047,
  "orfaos": 29,
  "nomes_duplicados": {
   "Accordion": [
@@ -1179,6 +1179,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/admin/sso/SSOUserGroupsTab.tsx",
+   "exports": [
+    "SSOUserGroupsTab"
+   ],
+   "export_default": null,
+   "linhas": 182,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useSsoUserGroups"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/admin/sso/SSOWizardDialog.tsx",
    "exports": [
     "SSOWizardDialog"
@@ -1349,6 +1365,73 @@
    "tabelas": [
     "frontend_performance_logs"
    ],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/telemetry/regras-alerta/HistoricoEnviosTab.tsx",
+   "exports": [
+    "HistoricoEnviosTab"
+   ],
+   "export_default": null,
+   "linhas": 141,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useHistoricoEnvios"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/telemetry/regras-alerta/RegraAlertaFormDialog.tsx",
+   "exports": [
+    "RegraAlertaFormDialog"
+   ],
+   "export_default": null,
+   "linhas": 298,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useSalvarRegraAlerta"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/telemetry/regras-alerta/RegrasAlertaLista.tsx",
+   "exports": [
+    "RegrasAlertaLista"
+   ],
+   "export_default": null,
+   "linhas": 124,
+   "dominio": "components/admin",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/telemetry/RegrasAlertaPanel.tsx",
+   "exports": [
+    "RegrasAlertaPanel"
+   ],
+   "export_default": null,
+   "linhas": 138,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useAlternarRegraAlerta",
+    "useConfirm",
+    "useEmpresaScope",
+    "useExcluirRegraAlerta",
+    "usePapeisAlerta",
+    "useRegrasAlerta"
+   ],
+   "tabelas": [],
    "edges": [],
    "usado_por": 1,
    "orfao": false
@@ -3108,7 +3191,7 @@
     "ClienteForm"
    ],
    "export_default": null,
-   "linhas": 326,
+   "linhas": 333,
    "dominio": "components/clientes",
    "hooks_locais": [
     "useAuth",
@@ -5728,7 +5811,7 @@
     "ContaPagarFormFormulario"
    ],
    "export_default": null,
-   "linhas": 240,
+   "linhas": 233,
    "dominio": "components/contas-pagar",
    "hooks_locais": [],
    "tabelas": [],
@@ -5994,7 +6077,7 @@
     "ContaReceberForm"
    ],
    "export_default": null,
-   "linhas": 436,
+   "linhas": 439,
    "dominio": "components/contas-receber",
    "hooks_locais": [
     "useAuth",
@@ -6430,6 +6513,24 @@
     "copilot-global"
    ],
    "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/custom-fields/CamposPersonalizados.tsx",
+   "exports": [
+    "CamposPersonalizados"
+   ],
+   "export_default": null,
+   "linhas": 218,
+   "dominio": "components/custom-fields",
+   "hooks_locais": [
+    "useCustomFieldDefinitions",
+    "useCustomFieldValues",
+    "useSaveCustomFieldValue"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 5,
    "orfao": false
   },
   {
@@ -7209,7 +7310,7 @@
     "EmpresaForm"
    ],
    "export_default": null,
-   "linhas": 411,
+   "linhas": 413,
    "dominio": "components/empresas",
    "hooks_locais": [
     "useAtualizarEmpresa",
@@ -7705,7 +7806,7 @@
     "FornecedorForm"
    ],
    "export_default": null,
-   "linhas": 305,
+   "linhas": 312,
    "dominio": "components/fornecedores",
    "hooks_locais": [
     "useAuth",
@@ -10276,6 +10377,38 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/security/IpWhitelistDialog.tsx",
+   "exports": [
+    "IpWhitelistDialog"
+   ],
+   "export_default": null,
+   "linhas": 117,
+   "dominio": "components/security",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/security/IpWhitelistPanel.tsx",
+   "exports": [
+    "IpWhitelistPanel"
+   ],
+   "export_default": null,
+   "linhas": 169,
+   "dominio": "components/security",
+   "hooks_locais": [
+    "useAuth",
+    "useConfirm",
+    "useIpWhitelist"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/security/KnownDevicesPanel.tsx",
    "exports": [
     "KnownDevicesPanel"
@@ -10716,7 +10849,7 @@
     "AbasCatalogosFiscais"
    ],
    "export_default": null,
-   "linhas": 20,
+   "linhas": 21,
    "dominio": "components/tributario",
    "hooks_locais": [],
    "tabelas": [],
@@ -10753,6 +10886,41 @@
     "useConfirm",
     "useCriarBenchmarkSetorial",
     "useExcluirBenchmarkSetorial"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/tributario/beneficios/BeneficioFiscalDialog.tsx",
+   "exports": [
+    "BeneficioFiscalDialog"
+   ],
+   "export_default": null,
+   "linhas": 222,
+   "dominio": "components/tributario",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/tributario/beneficios/BeneficiosFiscaisTab.tsx",
+   "exports": [
+    "BeneficiosFiscaisTab"
+   ],
+   "export_default": null,
+   "linhas": 317,
+   "dominio": "components/tributario",
+   "hooks_locais": [
+    "useAtualizarBeneficioFiscal",
+    "useAuth",
+    "useBeneficiosFiscais",
+    "useConfirm",
+    "useCriarBeneficioFiscal",
+    "useExcluirBeneficioFiscal"
    ],
    "tabelas": [],
    "edges": [],
@@ -10904,6 +11072,20 @@
    ],
    "export_default": null,
    "linhas": 212,
+   "dominio": "components/tributario",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/tributario/consulta-rapida/BeneficiosUFLista.tsx",
+   "exports": [
+    "BeneficiosUFLista"
+   ],
+   "export_default": null,
+   "linhas": 50,
    "dominio": "components/tributario",
    "hooks_locais": [],
    "tabelas": [],
@@ -11456,6 +11638,52 @@
    "orfao": true
   },
   {
+   "arquivo": "src/components/tributario/projecao-reforma/ComparativoProjecoes.tsx",
+   "exports": [
+    "ComparativoProjecoes"
+   ],
+   "export_default": null,
+   "linhas": 73,
+   "dominio": "components/tributario",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/tributario/projecao-reforma/ProjecoesSalvasCard.tsx",
+   "exports": [
+    "ProjecoesSalvasCard"
+   ],
+   "export_default": null,
+   "linhas": 151,
+   "dominio": "components/tributario",
+   "hooks_locais": [
+    "useProjecoesReformaSalvas"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/tributario/projecao-reforma/SalvarProjecaoButton.tsx",
+   "exports": [
+    "SalvarProjecaoButton"
+   ],
+   "export_default": null,
+   "linhas": 115,
+   "dominio": "components/tributario",
+   "hooks_locais": [
+    "useProjecoesReformaSalvas"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/tributario/ProjecaoConformidadeCard.tsx",
    "exports": [
     "ProjecaoConformidadeCard",
@@ -11465,6 +11693,37 @@
    "linhas": 227,
    "dominio": "components/tributario",
    "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/tributario/regime-tributario/RegimeTributarioFormDialog.tsx",
+   "exports": [
+    "RegimeTributarioFormDialog"
+   ],
+   "export_default": null,
+   "linhas": 170,
+   "dominio": "components/tributario",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/tributario/regime-tributario/RegimeTributarioSection.tsx",
+   "exports": [
+    "RegimeTributarioSection"
+   ],
+   "export_default": null,
+   "linhas": 223,
+   "dominio": "components/tributario",
+   "hooks_locais": [
+    "useAuth",
+    "useRegimesTributariosEmpresa"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -11660,7 +11919,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 86,
+   "usado_por": 88,
    "orfao": false
   },
   {
@@ -11698,7 +11957,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 474,
+   "usado_por": 482,
    "orfao": false
   },
   {
@@ -11747,7 +12006,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 557,
+   "usado_por": 569,
    "orfao": false
   },
   {
@@ -11788,7 +12047,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 501,
+   "usado_por": 508,
    "orfao": false
   },
   {
@@ -11823,7 +12082,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 32,
+   "usado_por": 33,
    "orfao": false
   },
   {
@@ -11883,7 +12142,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 25,
+   "usado_por": 27,
    "orfao": false
   },
   {
@@ -11984,7 +12243,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 150,
+   "usado_por": 155,
    "orfao": false
   },
   {
@@ -12181,7 +12440,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 232,
+   "usado_por": 239,
    "orfao": false
   },
   {
@@ -12195,7 +12454,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 177,
+   "usado_por": 184,
    "orfao": false
   },
   {
@@ -12372,7 +12631,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 13,
+   "usado_por": 14,
    "orfao": false
   },
   {
@@ -12527,7 +12786,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 184,
+   "usado_por": 191,
    "orfao": false
   },
   {
@@ -12626,7 +12885,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 142,
+   "usado_por": 149,
    "orfao": false
   },
   {
@@ -12684,7 +12943,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 77,
+   "usado_por": 82,
    "orfao": false
   },
   {
@@ -12719,7 +12978,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 138,
+   "usado_por": 144,
    "orfao": false
   },
   {
@@ -12739,7 +12998,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 93,
+   "usado_por": 94,
    "orfao": false
   },
   {
@@ -12754,7 +13013,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 51,
+   "usado_por": 53,
    "orfao": false
   },
   {
@@ -13048,7 +13307,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 15,
+   "usado_por": 18,
    "orfao": false
   },
   {
@@ -13350,7 +13609,7 @@
     "SSOAdmin"
    ],
    "export_default": "SSOAdmin",
-   "linhas": 97,
+   "linhas": 106,
    "dominio": "pages/admin",
    "hooks_locais": [
     "useAuth"
@@ -13437,7 +13696,7 @@
     "AdminTelemetriaPage"
    ],
    "export_default": "AdminTelemetriaPage",
-   "linhas": 407,
+   "linhas": 411,
    "dominio": "pages",
    "hooks_locais": [
     "useConfirm"
@@ -15211,7 +15470,7 @@
     "Seguranca"
    ],
    "export_default": "Seguranca",
-   "linhas": 111,
+   "linhas": 127,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -15440,7 +15699,7 @@
     "CatalogosFiscais"
    ],
    "export_default": "CatalogosFiscais",
-   "linhas": 437,
+   "linhas": 440,
    "dominio": "pages/tributario",
    "hooks_locais": [
     "useCatalogosFiscais"
@@ -15549,7 +15808,7 @@
     "ConsultaUFTab"
    ],
    "export_default": null,
-   "linhas": 171,
+   "linhas": 172,
    "dominio": "pages/tributario",
    "hooks_locais": [
     "useConsultaUF"
@@ -15733,7 +15992,7 @@
     "IncentivosFiscaisPage"
    ],
    "export_default": "IncentivosFiscaisPage",
-   "linhas": 28,
+   "linhas": 31,
    "dominio": "pages/tributario",
    "hooks_locais": [
     "useAuth"
@@ -16277,9 +16536,11 @@
     "ProjecaoReforma"
    ],
    "export_default": "ProjecaoReforma",
-   "linhas": 368,
+   "linhas": 384,
    "dominio": "pages/tributario",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useAuth"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,

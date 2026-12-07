@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `051414ac6b` · branch `main` · 2026-12-07 16:34 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b30e09e7a3` · branch `main` · 2026-12-07 17:13 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `sso_tipo` (enum) | oidc, saml |  | banco |
 | `subscription_frequencia` (enum) | imediata, horaria, diaria |  | banco |
 | `tipo_alerta_tributario` (enum) | vencimento_apuracao, vencimento_darf, vencimento_obrigacao, prazo_credito, limite_compensacao, pendencia_conciliacao, inconsistencia_fiscal, atualizacao_legislacao, split_payment, retencao_pendente, nfe_rejeitada, saldo_negativo |  | banco |
-| … +286 linhas — lista completa em `context.json` | | | |
+| … +291 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -328,6 +328,7 @@
 | status | valor `succeeded` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/admin/AutomacoesTab.tsx`<br>`compara:src/components/admin/CronJobsStatus.tsx`<br>`compara:supabase/functions/calcular-slo-metrics-diario/index.ts` |
 | status | valor `completed` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/admin/WebhookSimulator.tsx`<br>`compara:src/hooks/useAnomaliaDetectionRun.ts`<br>`escreve:supabase/functions/asaas-proxy/index.ts`<br>`escreve:supabase/functions/detectar-anomalias-financeiras/index.ts` |
 | status | valor `SUBSCRIBED` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/admin/telemetry/PerformanceAlertsPanel.tsx` |
+| status | valor `delivered` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/admin/telemetry/regras-alerta/HistoricoEnviosTab.tsx`<br>`compara:supabase/functions/whatsapp-webhook/index.ts` |
 | status | valor `melhor` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/analytics/BenchmarkingSetorial.tsx`<br>`escreve:src/components/analytics/BenchmarkingSetorial.tsx` |
 | status | valor `igual` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/analytics/BenchmarkingSetorial.tsx` |
 | status | valor `pior` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/analytics/BenchmarkingSetorial.tsx` |
@@ -391,11 +392,12 @@
 | status | valor `contact_not_found` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/sync-profile-to-bitrix/index.ts` |
 | status | valor `fechada` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/verificar-conformidade-fiscal/index.ts` |
 | status | valor `read` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/whatsapp-webhook/index.ts` |
-| status | valor `delivered` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/whatsapp-webhook/index.ts` |
 | status | valor `intro` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/auth/TwoFactorSetup.tsx` |
 | status | valor `qr` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/auth/TwoFactorSetup.tsx` |
 | status | valor `verify` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/auth/TwoFactorSetup.tsx` |
 | status | valor `result` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/contabilidade/ImportLancamentosCSVDialog.tsx` |
+| status | valor `confirmar` para `etapa` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/tributario/regime-tributario/RegimeTributarioSection.tsx`<br>`escreve:src/components/tributario/regime-tributario/RegimeTributarioSection.tsx` |
+| status | valor `excluir` para `etapa` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/tributario/regime-tributario/RegimeTributarioSection.tsx`<br>`escreve:src/components/tributario/regime-tributario/RegimeTributarioSection.tsx` |
 | status | valor `expanded` para `state` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/ui/sidebar.tsx` |
 | status | valor `collapsed` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/sidebar.tsx` |
 | status | valor `suspended` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/sound-feedback.ts` |

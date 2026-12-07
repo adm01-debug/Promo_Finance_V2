@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "051414ac6b74682f2bed8c40a2f1e31122ea3de3",
+  "sha": "b30e09e7a3e4eac10f95c7e97be5afaf81480feb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-07 16:34 UTC",
-  "files_total": 4637,
-  "code_files": 4153,
-  "code_lines": 594681
+  "generated_at": "2026-12-07 17:13 UTC",
+  "files_total": 4680,
+  "code_files": 4196,
+  "code_lines": 601841
  },
  "version": "1.3.2",
- "facts_hash": "6c0af49b52c23b6d",
+ "facts_hash": "8ec4194c9663d0d3",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -340,8 +340,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1519,
-   ".tsx": 1304,
+   ".ts": 1536,
+   ".tsx": 1330,
    ".sql": 1199,
    ".mjs": 69,
    ".py": 46,
@@ -62885,6 +62885,8 @@
      "clientes",
      "contas_pagar",
      "contas_receber",
+     "custom_field_definitions",
+     "custom_field_values",
      "divergencias_conciliacao",
      "empresas",
      "execucoes_cobranca",
@@ -62908,7 +62910,7 @@
     "rpc_transitive": [
      "registrar_auditoria_config"
     ],
-    "deps_count": 158
+    "deps_count": 161
    },
    {
     "path": "",
@@ -63213,6 +63215,8 @@
     "file": "src/pages/AdminTelemetria.tsx",
     "component": "AdminTelemetria",
     "tables_transitive": [
+     "alert_configurations",
+     "alerts_sent",
      "auth_logs",
      "catalogo_aliquota_referencia",
      "catalogo_cclasstrib",
@@ -63221,17 +63225,21 @@
      "catalogo_ncm",
      "cron_job_logs",
      "edge_function_logs",
+     "empresas",
      "frontend_error_logs",
      "frontend_performance_logs",
      "runtime_error_logs",
-     "slow_query_alerts"
+     "slow_query_alerts",
+     "user_empresas",
+     "user_roles"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
      "get_catalogos_tributarios_history",
+     "registrar_auditoria_config",
      "resolve_integrity_alert"
     ],
-    "deps_count": 72
+    "deps_count": 85
    },
    {
     "path": "/alertas",
@@ -63485,6 +63493,8 @@
      "contas_bancarias",
      "contas_pagar",
      "contas_receber",
+     "custom_field_definitions",
+     "custom_field_values",
      "divergencias_conciliacao",
      "empresas",
      "fornecedores",
@@ -63499,7 +63509,7 @@
     "rpc_transitive": [
      "registrar_auditoria_config"
     ],
-    "deps_count": 101
+    "deps_count": 104
    },
    {
     "path": "/cobrancas",
@@ -63787,6 +63797,8 @@
      "contas_bancarias",
      "contas_pagar",
      "contas_receber",
+     "custom_field_definitions",
+     "custom_field_values",
      "divergencias_conciliacao",
      "empresas",
      "fluxos_aprovacao_niveis",
@@ -63810,7 +63822,7 @@
      "aprovar_solicitacao_pagamento",
      "registrar_auditoria_config"
     ],
-    "deps_count": 148
+    "deps_count": 151
    },
    {
     "path": "/contas-pagar/bloqueios",
@@ -63846,6 +63858,8 @@
      "contas_bancarias",
      "contas_pagar",
      "contas_receber",
+     "custom_field_definitions",
+     "custom_field_values",
      "divergencias_conciliacao",
      "empresas",
      "execucoes_cobranca",
@@ -63868,7 +63882,7 @@
     "rpc_transitive": [
      "registrar_auditoria_config"
     ],
-    "deps_count": 175
+    "deps_count": 179
    },
    {
     "path": "/contratos",
@@ -63976,6 +63990,8 @@
      "cnaes",
      "contas_pagar",
      "contas_receber",
+     "custom_field_definitions",
+     "custom_field_values",
      "divergencias_conciliacao",
      "empresas",
      "faixas_simples_nacional",
@@ -63995,7 +64011,7 @@
     "rpc_transitive": [
      "registrar_auditoria_config"
     ],
-    "deps_count": 78
+    "deps_count": 81
    },
    {
     "path": "/expert",
@@ -64079,6 +64095,8 @@
      "contas_bancarias",
      "contas_pagar",
      "contas_receber",
+     "custom_field_definitions",
+     "custom_field_values",
      "divergencias_conciliacao",
      "empresas",
      "frontend_error_logs",
@@ -64092,7 +64110,7 @@
     "rpc_transitive": [
      "registrar_auditoria_config"
     ],
-    "deps_count": 92
+    "deps_count": 95
    },
    {
     "path": "/integracoes",
@@ -64376,6 +64394,7 @@
      "frontend_error_logs",
      "frontend_performance_logs",
      "geo_blocks",
+     "ip_whitelist",
      "login_attempts",
      "new_device_alerts",
      "permissions",
@@ -64392,7 +64411,7 @@
      "validate-ip-geo"
     ],
     "rpc_transitive": [],
-    "deps_count": 57
+    "deps_count": 61
    },
    {
     "path": "/status",
@@ -69547,7 +69566,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1128,
+  "components_count": 1155,
   "hooks": [
    {
     "name": "useContacts",
@@ -70182,6 +70201,22 @@
     "file": "src/hooks/useBenchmarksSetoriais.ts"
    },
    {
+    "name": "useBeneficiosFiscais",
+    "file": "src/hooks/useBeneficiosFiscais.ts"
+   },
+   {
+    "name": "useCriarBeneficioFiscal",
+    "file": "src/hooks/useBeneficiosFiscais.ts"
+   },
+   {
+    "name": "useAtualizarBeneficioFiscal",
+    "file": "src/hooks/useBeneficiosFiscais.ts"
+   },
+   {
+    "name": "useExcluirBeneficioFiscal",
+    "file": "src/hooks/useBeneficiosFiscais.ts"
+   },
+   {
     "name": "useBitrix24",
     "file": "src/hooks/useBitrix24.ts"
    },
@@ -70519,6 +70554,14 @@
    },
    {
     "name": "useDeleteCustomFieldDefinition",
+    "file": "src/hooks/useCustomFields.ts"
+   },
+   {
+    "name": "useCustomFieldValues",
+    "file": "src/hooks/useCustomFields.ts"
+   },
+   {
+    "name": "useSaveCustomFieldValue",
     "file": "src/hooks/useCustomFields.ts"
    },
    {
@@ -70886,6 +70929,10 @@
     "file": "src/hooks/useIpMaskPreference.ts"
    },
    {
+    "name": "useIpWhitelist",
+    "file": "src/hooks/useIpWhitelist.ts"
+   },
+   {
     "name": "useIsolamentoTenant",
     "file": "src/hooks/useIsolamentoTenant.ts"
    },
@@ -71238,6 +71285,10 @@
     "file": "src/hooks/useProfilesByIds.ts"
    },
    {
+    "name": "useProjecoesReformaSalvas",
+    "file": "src/hooks/useProjecoesReformaSalvas.ts"
+   },
+   {
     "name": "useProtestos",
     "file": "src/hooks/useProtestos.ts"
    },
@@ -71296,6 +71347,34 @@
    {
     "name": "useUpdateRegimeEspecial",
     "file": "src/hooks/useRegimesEspeciais.ts"
+   },
+   {
+    "name": "useRegimesTributariosEmpresa",
+    "file": "src/hooks/useRegimesTributariosEmpresa.ts"
+   },
+   {
+    "name": "usePapeisAlerta",
+    "file": "src/hooks/useRegrasAlerta.ts"
+   },
+   {
+    "name": "useRegrasAlerta",
+    "file": "src/hooks/useRegrasAlerta.ts"
+   },
+   {
+    "name": "useSalvarRegraAlerta",
+    "file": "src/hooks/useRegrasAlerta.ts"
+   },
+   {
+    "name": "useAlternarRegraAlerta",
+    "file": "src/hooks/useRegrasAlerta.ts"
+   },
+   {
+    "name": "useExcluirRegraAlerta",
+    "file": "src/hooks/useRegrasAlerta.ts"
+   },
+   {
+    "name": "useHistoricoEnvios",
+    "file": "src/hooks/useRegrasAlerta.ts"
    },
    {
     "name": "useReguaCobranca",
@@ -71592,6 +71671,10 @@
    {
     "name": "useSsoProfileSyncEvents",
     "file": "src/hooks/useSsoProfileSyncEvents.ts"
+   },
+   {
+    "name": "useSsoUserGroups",
+    "file": "src/hooks/useSsoUserGroups.ts"
    },
    {
     "name": "useStartupDiagnostic",
@@ -72880,8 +72963,8 @@
   },
   {
    "module": "src/components",
-   "files": 1125,
-   "lines": 185945,
+   "files": 1152,
+   "lines": 190908,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -73106,11 +73189,11 @@
     "src/components/admin/sso/SSOSandboxPanelSandboxSimulacaoSSO.tsx",
     "src/components/admin/sso/SSOStepConexao.tsx",
     "src/components/admin/sso/SSOStepValidacao.tsx",
+    "src/components/admin/sso/SSOUserGroupsTab.tsx",
     "src/components/admin/sso/SSOWizardDialog.helpers.ts",
     "src/components/admin/sso/SSOWizardDialog.tsx",
     "src/components/admin/sso/SSOWizardDialog.types.ts",
-    "src/components/admin/sso/SSOWizardDialogDominiosEmailPermitidos.tsx",
-    "src/components/admin/sso/ScimSetupGuide.helpers.ts"
+    "src/components/admin/sso/SSOWizardDialogDominiosEmailPermitidos.tsx"
    ]
   },
   {
@@ -73173,14 +73256,16 @@
   },
   {
    "module": "src/hooks",
-   "files": 418,
-   "lines": 61592,
+   "files": 425,
+   "lines": 62484,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
+    "alert_configurations",
     "alertas",
     "alertas_preditivos",
     "alertas_tributarios",
+    "alerts_sent",
     "anomalia_detection_runs",
     "anomalia_toast_eventos",
     "anomalias_detectadas",
@@ -73200,6 +73285,7 @@
     "auditoria_financeira",
     "auth_logs",
     "benchmarks_setoriais",
+    "beneficios_fiscais",
     "bitrix_field_mappings",
     "bitrix_sync_logs",
     "bling_sync_logs",
@@ -73224,6 +73310,7 @@
     "creditos_tributarios",
     "cron_job_logs",
     "custom_field_definitions",
+    "custom_field_values",
     "darfs",
     "digest_envios_log",
     "dispositivos_conhecidos",
@@ -73260,6 +73347,7 @@
     "incentivos_fiscais",
     "index_usage_snapshots",
     "integrity_alerts",
+    "ip_whitelist",
     "kpis_operacionais",
     "lancamentos_contabeis",
     "login_attempts",
@@ -73294,12 +73382,14 @@
     "prejuizos_fiscais",
     "produto_cclasstrib_padrao",
     "profiles",
+    "projecoes_reforma",
     "protestos",
     "push_subscriptions",
     "rate_limit_logs",
     "recomendacoes_metas_ia",
     "regimes_especiais_empresa",
     "regimes_simulados",
+    "regimes_tributarios",
     "regras_conciliacao",
     "regras_roteamento_financeiro",
     "regua_cobranca",
@@ -73325,6 +73415,7 @@
     "sso_providers",
     "sso_role_mappings",
     "sso_sandbox_runs",
+    "sso_user_groups",
     "tax_audit_trail",
     "templates_cobranca",
     "transacoes_bancarias",
@@ -73475,6 +73566,7 @@
     "src/hooks/useBankAccounts.ts",
     "src/hooks/useBenchmarkSetorial.ts",
     "src/hooks/useBenchmarksSetoriais.ts",
+    "src/hooks/useBeneficiosFiscais.ts",
     "src/hooks/useBitrix24.ts",
     "src/hooks/useBling.ts",
     "src/hooks/useBlingNFe.ts",
@@ -73508,8 +73600,7 @@
     "src/hooks/useConciliacaoAudit.ts",
     "src/hooks/useConciliacaoIA.ts",
     "src/hooks/useConciliacaoIgnorarActions.ts",
-    "src/hooks/useConciliacaoPage.ts",
-    "src/hooks/useConciliacaoPageState.ts"
+    "src/hooks/useConciliacaoPage.ts"
    ]
   },
   {
@@ -73539,8 +73630,8 @@
   },
   {
    "module": "src/lib",
-   "files": 520,
-   "lines": 73089,
+   "files": 528,
+   "lines": 74057,
    "tables": [
     "a",
     "aliquotas_interestaduais",
@@ -73593,6 +73684,7 @@
     "correlation-id.ts: newCorrelationId, getCorrelationId, withCorrelationHeader, CORRELATION_HEADER",
     "csv-importer.ts: CsvKind, FaturamentoRow, FolhaRow, CsvParseResult, parseCsv, downloadCsvTemplate",
     "currency.ts: CurrencyCode, CurrencyInfo, formatCurrency, parseCurrency, centsToValue, valueToCents",
+    "custom-field-values.ts: CUSTOM_FIELD_TEXT_MAX, CustomFieldResult, opcoesDoCampo, validarValorCampo, validarValoresCampos",
     "edge-function-error.ts: EdgeFieldError, EdgeErrorBody, EdgeFunctionError, normalizeEdgeError, CONTRACT_VERSION_HEADER, invokeEdge",
     "error-tracking.ts: errorTracker, withErrorTracking, reportErrorToTracker, redactPath, initSentry",
     "escopoEmpresa.ts: exigirEmpresa, EscopoEmpresas, idsDoEscopo",
@@ -73604,6 +73696,7 @@
     "haptic-feedback.ts: haptic, stopHaptic, isHapticAvailable, withHaptic, useHaptic",
     "import-checkpoint.ts: DEFAULT_TTL_MS, ImportCheckpoint, createImportCheckpoint, peekImportCheckpoint, clearImportCheckpoint, quickHash",
     "ip-mask.ts: maskIp, matchesIpFilter",
+    "ip-whitelist-schema.ts: ipWhitelistFormSchema, IpWhitelistFormInput, IpWhitelistFormData",
     "jspdf-lazy.ts: carregarJsPDF",
     "lancamentos-csv-importer.ts: ParsedPartida, ParsedLancamento, CsvLancParseResult, parseLancamentosCsv, downloadLancamentosCsvTemplate",
     "logger.ts: logger",
@@ -73612,9 +73705,7 @@
     "navigation-intent.ts: NovoRegistroNavigationState, navegarParaNovoRegistro, deveAbrirNovoRegistro",
     "navigation.ts: RouteMeta, ROUTE_META, getRouteMeta, getRouteLabel, getRouteMenuLabel, resolveParentRoute",
     "notify.ts: NOTIFY_DURATION, NotifyAction, NotifyOptions, registerNotifyNavigate, navigateFromNotify, notify",
-    "open-external.ts: urlExternaSegura, openExternal, abrirAbaVazia, navegarAba",
-    "optimistic-lock.ts: ConflitoVersaoError, updateComLockOtimista",
-    "paginar-postgrest.ts: PAGINA, MAX_LINHAS, paginarTudo"
+    "open-external.ts: urlExternaSegura, openExternal, abrirAbaVazia, navegarAba"
    ],
    "docs": [
     "anomalia-routes.ts: Resolve a deep link to the underlying entity related to an anomaly. Used by the realtime drawer and inline drill-downs.",
@@ -73682,6 +73773,7 @@
     "src/lib/correlation-id.ts",
     "src/lib/csv-importer.ts",
     "src/lib/currency.ts",
+    "src/lib/custom-field-values.ts",
     "src/lib/edge-function-error.ts",
     "src/lib/error-tracking.ts",
     "src/lib/escopoEmpresa.ts",
@@ -73694,6 +73786,7 @@
     "src/lib/haptic-feedback.ts",
     "src/lib/import-checkpoint.ts",
     "src/lib/ip-mask.ts",
+    "src/lib/ip-whitelist-schema.ts",
     "src/lib/jspdf-lazy.ts",
     "src/lib/lancamentos-csv-importer.ts",
     "src/lib/logger.ts",
@@ -73739,15 +73832,13 @@
     "src/lib/sso-sync.ts",
     "src/lib/storage-path.ts",
     "src/lib/supabase-dynamic.ts",
-    "src/lib/supabase-write.ts",
-    "src/lib/sw-nav.ts",
-    "src/lib/telemetry.ts"
+    "src/lib/supabase-write.ts"
    ]
   },
   {
    "module": "src/pages",
-   "files": 299,
-   "lines": 50777,
+   "files": 300,
+   "lines": 51114,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -74544,6 +74635,20 @@
      "src/hooks/useAcordosParcelamento.ts"
     ]
    },
+   "alert_configurations": {
+    "select": [
+     "src/hooks/useRegrasAlerta.ts"
+    ],
+    "update": [
+     "src/hooks/useRegrasAlerta.ts"
+    ],
+    "insert": [
+     "src/hooks/useRegrasAlerta.ts"
+    ],
+    "delete": [
+     "src/hooks/useRegrasAlerta.ts"
+    ]
+   },
    "alertas": {
     "insert": [
      "src/components/contas-receber/BaixaAutomaticaDialog.tsx",
@@ -74605,6 +74710,11 @@
      "supabase/functions/gerar-alertas-tributarios/index.ts",
      "supabase/functions/gerar-snapshots-conformidade/index.ts",
      "supabase/functions/verificar-conformidade-fiscal/index.ts"
+    ]
+   },
+   "alerts_sent": {
+    "select": [
+     "src/hooks/useRegrasAlerta.ts"
     ]
    },
    "aliquotas_interestaduais": {
@@ -74928,7 +75038,17 @@
    },
    "beneficios_fiscais": {
     "select": [
+     "src/hooks/useBeneficiosFiscais.ts",
      "supabase/functions/consulta-tributaria/index.ts"
+    ],
+    "insert": [
+     "src/hooks/useBeneficiosFiscais.ts"
+    ],
+    "update": [
+     "src/hooks/useBeneficiosFiscais.ts"
+    ],
+    "delete": [
+     "src/hooks/useBeneficiosFiscais.ts"
     ]
    },
    "bitrix_field_mappings": {
@@ -75428,6 +75548,14 @@
      "src/hooks/useCustomFields.ts"
     ]
    },
+   "custom_field_values": {
+    "select": [
+     "src/hooks/useCustomFields.ts"
+    ],
+    "upsert": [
+     "src/hooks/useCustomFields.ts"
+    ]
+   },
    "darfs": {
     "select": [
      "src/hooks/useAlertasTributarios.ts",
@@ -75523,6 +75651,7 @@
      "src/hooks/useBoletos.ts",
      "src/hooks/useEmpresas.ts",
      "src/hooks/useOptimizedQueries.ts",
+     "src/hooks/useRegimesTributariosEmpresa.ts",
      "src/hooks/useSpedContabil.ts",
      "src/hooks/useSpedEcfHistorico.ts",
      "src/hooks/useUserEmpresas.ts",
@@ -75920,6 +76049,20 @@
    "integrity_alerts": {
     "select": [
      "src/hooks/useSefazObservability.ts"
+    ]
+   },
+   "ip_whitelist": {
+    "select": [
+     "src/hooks/useIpWhitelist.ts"
+    ],
+    "insert": [
+     "src/hooks/useIpWhitelist.ts"
+    ],
+    "update": [
+     "src/hooks/useIpWhitelist.ts"
+    ],
+    "delete": [
+     "src/hooks/useIpWhitelist.ts"
     ]
    },
    "itens_lista_iss": {
@@ -76354,6 +76497,7 @@
      "src/hooks/useDeviceDetection.ts",
      "src/hooks/useOrganizacoes.ts",
      "src/hooks/useProfilesByIds.ts",
+     "src/hooks/useSsoUserGroups.ts",
      "src/hooks/useStartupDiagnostic.ts",
      "src/pages/MeuPerfil.tsx",
      "src/pages/Usuarios.tsx",
@@ -76378,6 +76522,17 @@
     ],
     "upsert": [
      "supabase/functions/scim-server/index.ts"
+    ]
+   },
+   "projecoes_reforma": {
+    "select": [
+     "src/hooks/useProjecoesReformaSalvas.ts"
+    ],
+    "insert": [
+     "src/hooks/useProjecoesReformaSalvas.ts"
+    ],
+    "delete": [
+     "src/hooks/useProjecoesReformaSalvas.ts"
     ]
    },
    "protestos": {
@@ -76475,6 +76630,20 @@
     "insert": [
      "src/hooks/useSimulacaoRegimes.ts",
      "src/pages/tributario/CalculadoraTributaria.tsx"
+    ]
+   },
+   "regimes_tributarios": {
+    "select": [
+     "src/hooks/useRegimesTributariosEmpresa.ts"
+    ],
+    "update": [
+     "src/hooks/useRegimesTributariosEmpresa.ts"
+    ],
+    "insert": [
+     "src/hooks/useRegimesTributariosEmpresa.ts"
+    ],
+    "delete": [
+     "src/hooks/useRegimesTributariosEmpresa.ts"
     ]
    },
    "regras_conciliacao": {
@@ -76811,6 +76980,7 @@
    "sso_providers": {
     "select": [
      "src/hooks/useSSO.ts",
+     "src/hooks/useSsoUserGroups.ts",
      "supabase/functions/scim-server/index.ts",
      "supabase/functions/sso-callback/index.ts",
      "supabase/functions/sso-initiate/index.ts",
@@ -76861,6 +77031,7 @@
    },
    "sso_user_groups": {
     "select": [
+     "src/hooks/useSsoUserGroups.ts",
      "supabase/functions/sso-callback/index.ts"
     ],
     "upsert": [
@@ -77060,6 +77231,7 @@
    "user_roles": {
     "select": [
      "src/hooks/AuthProvider.tsx",
+     "src/hooks/useRegrasAlerta.ts",
      "src/pages/Usuarios.tsx",
      "supabase/functions/_shared/auth-guard.ts",
      "supabase/functions/asaas-proxy/index.ts",
@@ -77269,6 +77441,10 @@
     "contas_receber_ids",
     "id",
     "valor_total_acordo"
+   ],
+   "alert_configurations": [
+    "empresa_id",
+    "id"
    ],
    "alertas": [
     "created_at",
@@ -77505,6 +77681,7 @@
     "vigencia_inicio"
    ],
    "beneficios_fiscais": [
+    "id",
     "uf"
    ],
    "bitrix_field_mappings": [
@@ -77788,6 +77965,12 @@
     "empresa_id",
     "id"
    ],
+   "custom_field_values": [
+    "definition_id",
+    "entity_id",
+    "field_value",
+    "id"
+   ],
    "darfs": [
     "codigo_receita",
     "data_vencimento",
@@ -78034,6 +78217,9 @@
     "reason",
     "resolved_at",
     "severity"
+   ],
+   "ip_whitelist": [
+    "id"
    ],
    "itens_lista_iss": [
     "aliquota_maxima",
@@ -78315,6 +78501,10 @@
     "telefone",
     "user_id"
    ],
+   "projecoes_reforma": [
+    "empresa_id",
+    "id"
+   ],
    "protocolos_st_ncms": [
     "cest",
     "mva_original",
@@ -78363,6 +78553,10 @@
     "parametros",
     "regime_atual",
     "regime_recomendado"
+   ],
+   "regimes_tributarios": [
+    "empresa_id",
+    "id"
    ],
    "regras_conciliacao": [
     "ativo",
@@ -78551,6 +78745,7 @@
    ],
    "sso_user_groups": [
     "groups",
+    "last_synced_at",
     "matched_group",
     "matched_role",
     "provider_id",
@@ -80044,9 +80239,7 @@
   "tables_only_in_schema": [
    "_rep",
    "acessos_suspeitos",
-   "alert_configurations",
    "alerts",
-   "alerts_sent",
    "aprovacao_assinaturas",
    "bitrix24_activities",
    "bitrix24_stage_mappings",
@@ -80054,7 +80247,6 @@
    "catalogos_fiscais_cargas",
    "catalogos_tributarios_health_history",
    "cnpja_rate_limit",
-   "custom_field_values",
    "drivers",
    "elisao_regras_creditos",
    "email_verifications",
@@ -80074,16 +80266,13 @@
    "frontend_error_logs_default",
    "frontend_error_silence_digest_log",
    "indices_uso_excecoes",
-   "ip_whitelist",
    "job",
    "job_run_details",
    "mfa_sessions",
    "papeis_alcada_pagamento",
    "password_reset_tokens",
    "pg_stat_statements_baseline",
-   "projecoes_reforma",
    "protocolos_st",
-   "regimes_tributarios",
    "regras_duplicidade",
    "regua_cobranca_etapas",
    "retencao_politicas",
@@ -80111,6 +80300,32 @@
  },
  "rules": {
   "validation_schemas": [
+   {
+    "file": "src/components/admin/telemetry/regras-alerta/regraAlertaModel.ts",
+    "name": "telefone",
+    "kind": "string",
+    "body": "",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "src/components/admin/telemetry/regras-alerta/regraAlertaModel.ts",
+    "name": "email",
+    "kind": "string",
+    "body": "",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "src/components/admin/telemetry/regras-alerta/regraAlertaModel.ts",
+    "name": "esquema",
+    "kind": "object",
+    "body": "{ name: z.string().trim().min(1, 'Informe o nome da regra').max(120, 'Máximo de 120 caracteres'), alert_type: z.enum(TIPOS_ALERTA), channel: z.enum(CANAIS), min_interval_seconds: z .number({ error: 'Informe um número' }) .int('Use um número inteiro') .min(0, 'Não pode ser negativo') .max(604800, 'Máximo de 7 dias (604800 s)'), message_template: z.string().max(2000, 'Máximo de 2000 caracteres'), recipients: z.array(z.string().max(200)), whatsapp_numbers: z.array(telefone), email_addresses: z.array(email), slack_channels: z.array(z.string().max(80)), sms_numbers: z.array(telefone), bitrix24_user_ids: z.array(z.number().int().positive('ID do Bitrix24 inválido')), n8n_webhook_url: z .string() .trim() .refine((v) => v === '' || /^https:\\/\\/\\S+$/.test(v), 'Use uma URL https://'), }",
+    "refines": [
+     "Use uma URL https://"
+    ],
+    "chain": []
+   },
    {
     "file": "src/components/categorias/CategoriaForm.tsx",
     "name": "categoriaSchema",
@@ -80329,6 +80544,26 @@
     "chain": []
    },
    {
+    "file": "src/components/tributario/regime-tributario/regimeTributario.helpers.ts",
+    "name": "percentual",
+    "kind": "string",
+    "body": "",
+    "refines": [],
+    "chain": [
+     "transform"
+    ]
+   },
+   {
+    "file": "src/components/tributario/regime-tributario/regimeTributario.helpers.ts",
+    "name": "regimeFormSchema",
+    "kind": "object",
+    "body": "{ regime: z.enum(VALORES, { error: 'Selecione o regime tributário.' }), reducao_cbs: percentual, reducao_ibs: percentual, data_inicio: z .string() .regex(/^\\d{4}-\\d{2}-\\d{2}$/, 'Informe a data de início da vigência.') .refine((v) => !Number.isNaN(Date.parse(`${v}T00:00:00Z`)), 'Data de início inválida.'), ativo: z.boolean(), }",
+    "refines": [
+     "Data de início inválida."
+    ],
+    "chain": []
+   },
+   {
     "file": "src/config/env.ts",
     "name": "envSchema",
     "kind": "object",
@@ -80404,6 +80639,59 @@
     "chain": []
    },
    {
+    "file": "src/lib/ip-whitelist-schema.ts",
+    "name": "ipSchema",
+    "kind": "string",
+    "body": "",
+    "refines": [],
+    "chain": [
+     "refine"
+    ]
+   },
+   {
+    "file": "src/lib/ip-whitelist-schema.ts",
+    "name": "cidrSchema",
+    "kind": "string",
+    "body": "",
+    "refines": [],
+    "chain": [
+     "refine",
+     "transform"
+    ]
+   },
+   {
+    "file": "src/lib/ip-whitelist-schema.ts",
+    "name": "ipWhitelistFormSchema",
+    "kind": "object",
+    "body": "{ ip_address: ipSchema, cidr_range: cidrSchema, description: z .string() .trim() .min(1, 'Informe uma descrição') .max(200, 'Descrição muito longa (máx. 200)'), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "src/lib/tributario/projecao-reforma-salva.ts",
+    "name": "percentual",
+    "kind": "number",
+    "body": "",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "src/lib/tributario/projecao-reforma-salva.ts",
+    "name": "parametrosProjecaoSchema",
+    "kind": "object",
+    "body": "{ faturamentoAnual: z.number().finite().positive('Informe um faturamento maior que zero.'), percentualServicos: percentual, percentualComercio: percentual.optional(), pisCofinsAtual: percentual.optional(), icmsAtual: percentual.optional(), issAtual: percentual.optional(), setor: z .enum(['geral', 'servicos', 'comercio', 'industria', 'saude', 'educacao', 'agro']) .optional(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "src/lib/tributario/projecao-reforma-salva.ts",
+    "name": "rotuloProjecaoSchema",
+    "kind": "string",
+    "body": "",
+    "refines": [],
+    "chain": []
+   },
+   {
     "file": "src/lib/tributario/benchmarks/benchmark-setorial.ts",
     "name": "benchmarkFormSchema",
     "kind": "object",
@@ -80411,6 +80699,39 @@
     "refines": [
      "Informe a carga média (%).",
      "O P75 deve ser maior ou igual ao P25."
+    ],
+    "chain": [
+     "superRefine"
+    ]
+   },
+   {
+    "file": "src/lib/tributario/beneficios/beneficio-fiscal.ts",
+    "name": "percentualOpcional",
+    "kind": "string",
+    "body": "",
+    "refines": [],
+    "chain": [
+     "transform"
+    ]
+   },
+   {
+    "file": "src/lib/tributario/beneficios/beneficio-fiscal.ts",
+    "name": "criteriosJson",
+    "kind": "string",
+    "body": "",
+    "refines": [],
+    "chain": [
+     "transform"
+    ]
+   },
+   {
+    "file": "src/lib/tributario/beneficios/beneficio-fiscal.ts",
+    "name": "beneficioFormSchema",
+    "kind": "object",
+    "body": "{ codigo: z .string() .transform((s) => s.trim()) .pipe(z.string().min(2, 'Informe o código (mínimo 2 caracteres).').max(60, 'Máximo de 60.')), nome: z .string() .transform((s) => s.trim()) .pipe(z.string().min(2, 'Informe o nome (mínimo 2 caracteres).').max(200, 'Máximo de 200.')), uf: z.string().refine((v) => v === '' || (UFS_BENEFICIO as readonly string[]).includes(v), { message: 'UF inválida.', }), tipo: z.enum(TIPOS_BENEFICIO, { error: 'Selecione o tipo.' }), descricao: textoOpcional(2000), percentual: percentualOpcional, criterios: criteriosJson, base_legal: textoOpcional(500), vigente_de: z.string().regex(REGEX_DATA, 'Informe o início da vigência.'), vigente_ate: z.string().transform((s) => (s.trim() === '' ? null : s.trim())), }",
+    "refines": [
+     "UF inválida.",
+     "Data inválida."
     ],
     "chain": [
      "superRefine"
@@ -81459,6 +81780,11 @@
     "rules": "type=number, min=1000, max=60000, step=500"
    },
    {
+    "file": "src/components/admin/telemetry/regras-alerta/RegraAlertaFormDialog.tsx",
+    "field": "regra-intervalo",
+    "rules": "min"
+   },
+   {
     "file": "src/components/aprovacoes/ConfiguracaoAprovacaoCard.tsx",
     "field": "valorMinimo",
     "rules": "type=number"
@@ -81764,6 +82090,16 @@
     "rules": "type=email"
    },
    {
+    "file": "src/components/tributario/projecao-reforma/SalvarProjecaoButton.tsx",
+    "field": "rotulo-projecao",
+    "rules": "max"
+   },
+   {
+    "file": "src/components/tributario/regime-tributario/RegimeTributarioFormDialog.tsx",
+    "field": "regime-data-inicio",
+    "rules": "type=date"
+   },
+   {
     "file": "src/components/tributario/simulacao/ParametrosForm.tsx",
     "field": "faturamento-anual",
     "rules": "type=number"
@@ -82031,6 +82367,16 @@
     "values": "all | critical | warning | info"
    },
    {
+    "file": "src/components/admin/telemetry/regras-alerta/regraAlertaModel.ts",
+    "name": "TIPOS_ALERTA",
+    "values": "'DRIVER_BLOCKED', 'ROUTE_DEVIATION', 'DRIVER_STOPPED', 'LATE_DELIVERY', 'APPROVAL_REQUIRED', 'ORDER_CANCELLED',"
+   },
+   {
+    "file": "src/components/admin/telemetry/regras-alerta/regraAlertaModel.ts",
+    "name": "CANAIS",
+    "values": "'whatsapp', 'email', 'slack', 'sms', 'bitrix24', 'n8n'"
+   },
+   {
     "file": "src/components/conciliacao/ImportarExtratoDialog.types.ts",
     "name": "Step",
     "values": "upload | processing | preview | error | open-finance-loading"
@@ -82138,7 +82484,7 @@
    {
     "file": "src/components/tributario/benchmarks/AbasCatalogosFiscais.tsx",
     "name": "AbaCatalogos",
-    "values": "coerencia | benchmarks"
+    "values": "coerencia | benchmarks | beneficios"
    },
    {
     "file": "src/components/tributario/dashboard/nf-ocr/nfOcr.utils.ts",
@@ -82154,6 +82500,11 @@
     "file": "src/components/tributario/dashboard/nf-ocr/nfOcr.utils.ts",
     "name": "CAMPOS_VALOR",
     "values": "'valor_total', 'valor_icms', 'valor_pis', 'valor_cofins', 'valor_ipi',"
+   },
+   {
+    "file": "src/components/tributario/regime-tributario/regimeTributario.helpers.ts",
+    "name": "REGIMES_TRIBUTARIOS",
+    "values": "{ value: 'mei', nome: 'MEI' }, { value: 'simples_nacional', nome: 'Simples Nacional' }, { value: 'lucro_presumido', nome: 'Lucro Presumido' }, { value: 'lucro_real', nome: 'Lucro Real' }, { value: 'arbitrado', nome: 'Arbitrado' },"
    },
    {
     "file": "src/components/ui/action-button.tsx",
@@ -82764,6 +83115,16 @@
     "file": "src/lib/tributario/benchmarks/benchmark-setorial.ts",
     "name": "REGIMES_BENCHMARK",
     "values": "'simples_nacional', 'lucro_presumido', 'lucro_real', 'mei', 'arbitrado',"
+   },
+   {
+    "file": "src/lib/tributario/beneficios/beneficio-fiscal.ts",
+    "name": "FiltroSituacao",
+    "values": "todos | vigentes | encerrados"
+   },
+   {
+    "file": "src/lib/tributario/beneficios/beneficio-fiscal.ts",
+    "name": "TIPOS_BENEFICIO",
+    "values": "'CREDITO_PRESUMIDO', 'CREDITO_OUTORGADO', 'REDUCAO_BASE', 'ISENCAO', 'DIFERIMENTO', 'ALIQUOTA_ZERO', 'SUSPENSAO', 'FINANCIAMENTO', 'INCENTIVO_MUNICIPAL', 'OUTRO',"
    },
    {
     "file": "src/lib/tributario/calculadora/types.ts",
@@ -84118,8 +84479,20 @@
     "msg": "🚨 Regressão crítica em tempo real"
    },
    {
+    "file": "src/components/admin/telemetry/RegrasAlertaPanel.tsx",
+    "msg": " className="
+   },
+   {
     "file": "src/components/admin/telemetry/RuntimeErrorsPanel.tsx",
     "msg": "Falha ao atualizar o erro: ${e.message}"
+   },
+   {
+    "file": "src/components/admin/telemetry/regras-alerta/HistoricoEnviosTab.tsx",
+    "msg": " className="
+   },
+   {
+    "file": "src/components/admin/telemetry/regras-alerta/RegraAlertaFormDialog.tsx",
+    "msg": " className="
    },
    {
     "file": "src/components/admin/telemetry/weekly-trend/exportUtils.ts",
@@ -84898,6 +85271,10 @@
     "msg": "Sessão expirada — refaça login."
    },
    {
+    "file": "src/components/custom-fields/CamposPersonalizados.tsx",
+    "msg": " className="
+   },
+   {
     "file": "src/components/dashboard/PrevisaoIA.tsx",
     "msg": "Erro na análise"
    },
@@ -85178,6 +85555,10 @@
     "msg": "País não encontrado"
    },
    {
+    "file": "src/components/security/IpWhitelistPanel.tsx",
+    "msg": " className="
+   },
+   {
     "file": "src/components/security/RateLimitDashboard.tsx",
     "msg": "Erro ao bloquear IP"
    },
@@ -85283,6 +85664,30 @@
    },
    {
     "file": "src/components/tributario/pf/ResultadoPf.tsx",
+    "msg": ";\nimport { Badge } from "
+   },
+   {
+    "file": "src/components/tributario/projecao-reforma/ProjecoesSalvasCard.tsx",
+    "msg": ";\nimport { Button } from "
+   },
+   {
+    "file": "src/components/tributario/projecao-reforma/ProjecoesSalvasCard.tsx",
+    "msg": "Não foi possível excluir: ${err.message}"
+   },
+   {
+    "file": "src/components/tributario/projecao-reforma/SalvarProjecaoButton.tsx",
+    "msg": " className="
+   },
+   {
+    "file": "src/components/tributario/projecao-reforma/SalvarProjecaoButton.tsx",
+    "msg": "Não foi possível salvar a projeção: ${err.message}"
+   },
+   {
+    "file": "src/components/tributario/regime-tributario/RegimeTributarioFormDialog.tsx",
+    "msg": " className="
+   },
+   {
+    "file": "src/components/tributario/regime-tributario/RegimeTributarioSection.tsx",
     "msg": ";\nimport { Badge } from "
    },
    {
@@ -85598,6 +86003,10 @@
     "msg": "Sem permissão para ${acao}: nenhum registro foi alterado."
    },
    {
+    "file": "src/hooks/useBeneficiosFiscais.ts",
+    "msg": "Sem permissão para ${acao}: nenhum registro foi alterado."
+   },
+   {
     "file": "src/hooks/useBitrix24.ts",
     "msg": "Erro na exportação"
    },
@@ -85892,6 +86301,14 @@
    {
     "file": "src/hooks/useCreditosTributarios.ts",
     "msg": "Valor a utilizar maior que saldo disponível"
+   },
+   {
+    "file": "src/hooks/useCustomFields.ts",
+    "msg": "Não foi possível salvar os campos personalizados"
+   },
+   {
+    "file": "src/hooks/useCustomFields.ts",
+    "msg": "Sem permissão para gravar os campos personalizados"
    },
    {
     "file": "src/hooks/useDecidirRegimeServer.ts",
@@ -86294,6 +86711,14 @@
     "msg": "Nao foi possivel salvar: ${err.message}"
    },
    {
+    "file": "src/hooks/useProjecoesReformaSalvas.ts",
+    "msg": "A projeção não foi gravada por completo (permissão negada pela empresa)."
+   },
+   {
+    "file": "src/hooks/useProjecoesReformaSalvas.ts",
+    "msg": "Nada foi excluído: sem permissão ou a projeção já foi removida."
+   },
+   {
     "file": "src/hooks/useProtestos.ts",
     "msg": "Erro: ${e.message}"
    },
@@ -86364,6 +86789,22 @@
    {
     "file": "src/hooks/useRegimesEspeciais.ts",
     "msg": "Erro: ${e.message}"
+   },
+   {
+    "file": "src/hooks/useRegimesTributariosEmpresa.ts",
+    "msg": "Erro ao excluir regime tributário: "
+   },
+   {
+    "file": "src/hooks/useRegimesTributariosEmpresa.ts",
+    "msg": "Erro ao salvar regime tributário: "
+   },
+   {
+    "file": "src/hooks/useRegimesTributariosEmpresa.ts",
+    "msg": "Selecione uma empresa."
+   },
+   {
+    "file": "src/hooks/useRegrasAlerta.ts",
+    "msg": "A regra não foi criada."
    },
    {
     "file": "src/hooks/useReguaCobranca.ts",
@@ -87271,7 +87712,7 @@
    },
    {
     "file": "src/pages/tributario/ProjecaoReforma.tsx",
-    "msg": ";\nimport { TrendingUp, AlertTriangle, ScrollText } from "
+    "msg": ";\nimport { toast } from "
    },
    {
     "file": "src/pages/tributario/RecomendacaoExecutiva.tsx",
@@ -88056,6 +88497,10 @@
     "value": "role"
    },
    {
+    "file": "src/components/admin/sso/SSOUserGroupsTab.tsx",
+    "value": "papel"
+   },
+   {
     "file": "src/components/admin/sso/SSOWizardDialog.tsx",
     "value": "undefined"
    },
@@ -88100,6 +88545,10 @@
     "value": "r"
    },
    {
+    "file": "src/components/tributario/beneficios/BeneficiosFiscaisTab.tsx",
+    "value": "admin"
+   },
+   {
     "file": "src/components/tributario/dashboard/CopilotTributarioFloat.tsx",
     "value": "assistant"
    },
@@ -88120,6 +88569,10 @@
     "value": "financeiro"
    },
    {
+    "file": "src/components/tributario/regime-tributario/RegimeTributarioSection.tsx",
+    "value": "financeiro"
+   },
+   {
     "file": "src/hooks/AuthProvider.tsx",
     "value": "admin"
    },
@@ -88129,6 +88582,10 @@
    },
    {
     "file": "src/hooks/useBenchmarksSetoriais.ts",
+    "value": "admin"
+   },
+   {
+    "file": "src/hooks/useBeneficiosFiscais.ts",
     "value": "admin"
    },
    {
@@ -88446,6 +88903,10 @@
     "text": "de validação (ex.: comentário curto) nem conflito de concorrência."
    },
    {
+    "file": "src/components/admin/sso/SSOUserGroupsTab.tsx",
+    "text": "* Aba somente leitura: quem recebeu qual papel via SSO e por quê (auditoria de acesso). */"
+   },
+   {
     "file": "src/components/admin/sso/SSOWizardDialog.tsx",
     "text": "Step 3: Validação */}"
    },
@@ -88474,12 +88935,20 @@
     "text": "Os contadores refletem apenas incidentes abertos — encerrados não pesam no topo."
    },
    {
+    "file": "src/components/admin/telemetry/RegrasAlertaPanel.tsx",
+    "text": "entregas (public.alerts_sent, somente leitura). As ações exibidas seguem as"
+   },
+   {
     "file": "src/components/admin/telemetry/RetentionHistoryPanel.tsx",
     "text": "* { \"<tabela>\": <linhas removidas> } — apenas chaves numéricas do resultado. */"
    },
    {
     "file": "src/components/admin/telemetry/RetentionHistoryPanel.tsx",
     "text": "o que foi purgado por tabela — antes essa informação existia apenas dentro de"
+   },
+   {
+    "file": "src/components/admin/telemetry/regras-alerta/regraAlertaModel.ts",
+    "text": "* Estado do formulário: listas e JSON ficam como texto até a validação. */"
    },
    {
     "file": "src/components/analytics/BenchmarkingSetorial.tsx",
@@ -88714,6 +89183,10 @@
     "text": "* Falha de leitura NAO pode virar \"nenhuma falha\": era justamente esse"
    },
    {
+    "file": "src/components/custom-fields/CamposPersonalizados.tsx",
+    "text": "* Enter dentro do campo não pode submeter o formulário da entidade que hospeda o bloco. */"
+   },
+   {
     "file": "src/components/dashboard-receber/ReceberKpis.tsx",
     "text": "Delta do recebido: último mês vs anterior (apenas com base real > 0)"
    },
@@ -88836,6 +89309,10 @@
    {
     "file": "src/components/tributario/dashboard/SaudeCatalogosBadge.tsx",
     "text": "Falha de leitura não deve alarmar como se fosse divergência fiscal:"
+   },
+   {
+    "file": "src/components/tributario/regime-tributario/regimeTributario.helpers.ts",
+    "text": "(mesma regra de `sync_regime_tributario_empresa`), senão o trigger não propaga o regime."
    },
    {
     "file": "src/components/tributario/simulacao/ConfirmarSalvamentoAjustesDialog.tsx",
@@ -89019,6 +89496,10 @@
    },
    {
     "file": "src/hooks/useBenchmarksSetoriais.ts",
+    "text": "* Traduz violações de constraint do Postgres em mensagem de negócio. */"
+   },
+   {
+    "file": "src/hooks/useBeneficiosFiscais.ts",
     "text": "* Traduz violações de constraint do Postgres em mensagem de negócio. */"
    },
    {
@@ -89370,6 +89851,14 @@
     "text": "limite do cache de ids"
    },
    {
+    "file": "src/hooks/useRegrasAlerta.ts",
+    "text": "* Erro de negócio com mensagem pronta para a UI (PT-BR). */"
+   },
+   {
+    "file": "src/hooks/useRegrasAlerta.ts",
+    "text": "* Histórico de entregas (somente leitura). `alerts_sent` não tem `empresa_id`:"
+   },
+   {
     "file": "src/hooks/useRegrasConciliacao.ts",
     "text": "* Aprende uma regra de conciliação a partir de um match manual confirmado."
    },
@@ -89444,6 +89933,10 @@
    {
     "file": "src/hooks/useSsoOnboardingAudit.ts",
     "text": "Falhas nunca quebram o login — apenas logam warning local."
+   },
+   {
+    "file": "src/hooks/useSsoUserGroups.ts",
+    "text": "* Grupos do IdP e papel concedido por usuário/provedor (somente leitura)."
    },
    {
     "file": "src/hooks/useStartupDiagnostic.ts",
@@ -89580,6 +90073,10 @@
    {
     "file": "src/lib/confetti-lazy.ts",
     "text": "Efeito decorativo: falha de rede no chunk não pode quebrar o fluxo."
+   },
+   {
+    "file": "src/lib/custom-field-values.ts",
+    "text": "* Limite de texto livre de um campo personalizado. */"
    },
    {
     "file": "src/lib/error-tracking.ts",
@@ -105570,6 +106067,11 @@
     "value": "15"
    },
    {
+    "file": "src/components/admin/sso/SSOUserGroupsTab.tsx",
+    "name": "TODOS",
+    "value": "'todos'"
+   },
+   {
     "file": "src/components/admin/sso/ScimSetupGuide.helpers.ts",
     "name": "SCIM_SP_CONFIG_SCHEMA",
     "value": "'urn:ietf:params:scim:schemas:core:2.0:ServiceProviderConfig'"
@@ -105720,6 +106222,16 @@
     "value": "30"
    },
    {
+    "file": "src/components/tributario/beneficios/BeneficioFiscalDialog.tsx",
+    "name": "SEM_UF",
+    "value": "'__sem_uf'"
+   },
+   {
+    "file": "src/components/tributario/beneficios/BeneficiosFiscaisTab.tsx",
+    "name": "TODOS",
+    "value": "'__todos'"
+   },
+   {
     "file": "src/components/tributario/monofasico/exporters.ts",
     "name": "TITULO",
     "value": "'REGIME MONOFÁSICO DE PIS/COFINS'"
@@ -105860,6 +106372,11 @@
     "value": "1000"
    },
    {
+    "file": "src/hooks/useIpWhitelist.ts",
+    "name": "SEM_LINHAS",
+    "value": "'Sem permissão ou registro inexistente: nada foi alterado.'"
+   },
+   {
     "file": "src/hooks/useLancamentosContabeis.ts",
     "name": "DEFAULT_CONCURRENCY",
     "value": "6"
@@ -105915,6 +106432,11 @@
     "value": "0.01"
    },
    {
+    "file": "src/hooks/useProjecoesReformaSalvas.ts",
+    "name": "CHAVE",
+    "value": "'projecoes-reforma'"
+   },
+   {
     "file": "src/hooks/useRascunhoFormulario.ts",
     "name": "DEBOUNCE_MS",
     "value": "800"
@@ -105945,6 +106467,11 @@
     "value": "'all'"
    },
    {
+    "file": "src/hooks/useRegrasAlerta.ts",
+    "name": "LIMITE_HISTORICO",
+    "value": "200"
+   },
+   {
     "file": "src/hooks/useRiscoCreditoCliente.ts",
     "name": "LIMITE_HISTORICO",
     "value": "10"
@@ -105968,6 +106495,11 @@
     "file": "src/hooks/useSlowQueryAlerts.ts",
     "name": "LIMITE_LINHAS",
     "value": "200"
+   },
+   {
+    "file": "src/hooks/useSsoUserGroups.ts",
+    "name": "SSO_USER_GROUPS_LIMIT",
+    "value": "1000"
    },
    {
     "file": "src/hooks/useTrilhaAuditoria.ts",
@@ -106013,6 +106545,11 @@
     "file": "src/lib/barcode-parser.ts",
     "name": "CICLO_DIAS",
     "value": "9000"
+   },
+   {
+    "file": "src/lib/custom-field-values.ts",
+    "name": "CUSTOM_FIELD_TEXT_MAX",
+    "value": "500"
    },
    {
     "file": "src/lib/edge-function-error.ts",
@@ -106403,6 +106940,11 @@
     "file": "src/lib/tributario/pf-vinculada.ts",
     "name": "PF_ALIQUOTA_OUTRAS_RENDAS",
     "value": "0.15"
+   },
+   {
+    "file": "src/lib/tributario/projecao-reforma-salva.ts",
+    "name": "ANO_BASE_CARGA_ATUAL",
+    "value": "2025"
    },
    {
     "file": "src/lib/tributario/recomendar-empresa.ts",
@@ -108690,6 +109232,24 @@
     "file": "src/components/admin/telemetry/PerformanceAlertsPanel.tsx",
     "field": "status",
     "value": "SUBSCRIBED",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/admin/telemetry/regras-alerta/HistoricoEnviosTab.tsx",
+    "field": "status",
+    "value": "failed",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/admin/telemetry/regras-alerta/HistoricoEnviosTab.tsx",
+    "field": "status",
+    "value": "delivered",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/admin/telemetry/regras-alerta/HistoricoEnviosTab.tsx",
+    "field": "status",
+    "value": "sent",
     "kind": "compara"
    },
    {
@@ -113997,6 +114557,84 @@
     "kind": "compara"
    },
    {
+    "file": "src/components/tributario/regime-tributario/RegimeTributarioSection.tsx",
+    "field": "etapa",
+    "value": "form",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/tributario/regime-tributario/RegimeTributarioSection.tsx",
+    "field": "etapa",
+    "value": "confirmar",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/tributario/regime-tributario/RegimeTributarioSection.tsx",
+    "field": "etapa",
+    "value": "excluir",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/tributario/regime-tributario/RegimeTributarioSection.tsx",
+    "field": "etapa",
+    "value": "form",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/tributario/regime-tributario/RegimeTributarioSection.tsx",
+    "field": "etapa",
+    "value": "form",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/tributario/regime-tributario/RegimeTributarioSection.tsx",
+    "field": "etapa",
+    "value": "excluir",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/tributario/regime-tributario/RegimeTributarioSection.tsx",
+    "field": "etapa",
+    "value": "confirmar",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/tributario/regime-tributario/RegimeTributarioSection.tsx",
+    "field": "etapa",
+    "value": "form",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/tributario/regime-tributario/RegimeTributarioSection.tsx",
+    "field": "etapa",
+    "value": "confirmar",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/tributario/regime-tributario/RegimeTributarioSection.tsx",
+    "field": "etapa",
+    "value": "excluir",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/tributario/regime-tributario/RegimeTributarioSection.tsx",
+    "field": "etapa",
+    "value": "form",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/tributario/regime-tributario/RegimeTributarioSection.tsx",
+    "field": "etapa",
+    "value": "confirmar",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/tributario/regime-tributario/RegimeTributarioSection.tsx",
+    "field": "etapa",
+    "value": "excluir",
+    "kind": "compara"
+   },
+   {
     "file": "src/components/ui/action-button.tsx",
     "field": "state",
     "value": "loading",
@@ -116607,6 +117245,12 @@
     "kind": "filtra"
    },
    {
+    "file": "src/hooks/useRegrasAlerta.ts",
+    "field": "status",
+    "value": "todos",
+    "kind": "compara"
+   },
+   {
     "file": "src/hooks/useRelatoriosData.ts",
     "field": "tipo",
     "value": "Receita",
@@ -118290,6 +118934,24 @@
     "file": "src/lib/tributario/recomendar-empresa.ts",
     "field": "tipo",
     "value": "compra_servico",
+    "kind": "compara"
+   },
+   {
+    "file": "src/lib/tributario/beneficios/beneficio-fiscal.ts",
+    "field": "situacao",
+    "value": "todos",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/tributario/beneficios/beneficio-fiscal.ts",
+    "field": "situacao",
+    "value": "vigentes",
+    "kind": "compara"
+   },
+   {
+    "file": "src/lib/tributario/beneficios/beneficio-fiscal.ts",
+    "field": "situacao",
+    "value": "encerrados",
     "kind": "compara"
    },
    {
@@ -123773,6 +124435,12 @@
     "body": "return ( <section className=\"space-y-2\"> <h3 className=\"text-sm font-medium\">{titulo}</h3> <ul className=\"divide-y rounded-md border text-sm\"> {linhas.map(([nome, n]) => ( <li key={nome} className=\"flex justify-between gap-2 px-3 py-2\"> <span className={mono ? 'font-mono text-xs' : 'text-xs'}>{nome}</span> <span className=\"text-xs text-muted-foreground\"> {n} ({Math.round((n / total) * 100)}%) </span> </li> ))} </ul> </section> );"
    },
    {
+    "file": "src/components/admin/telemetry/regras-alerta/regraAlertaModel.ts",
+    "name": "validarRegra",
+    "params": "f: RegraAlertaForm",
+    "body": "const r = esquema.safeParse({ name: f.name, alert_type: f.alert_type, channel: f.channel, min_interval_seconds: f.min_interval_seconds.trim() === '' ? Number.NaN : Number(f.min_interval_seconds), message_template: f.message_template, recipients: listaDeTexto(f.recipients), whatsapp_numbers: listaDeTexto(f.whatsapp_numbers).map(soDigitos), email_addresses: listaDeTexto(f.email_addresses), slack_channels: listaDeTexto(f.slack_channels), sms_numbers: listaDeTexto(f.sms_numbers).map(soDigitos), bitr …"
+   },
+   {
     "file": "src/components/analytics/BenchmarkingSetorial.tsx",
     "name": "formatarValor",
     "params": "valor: number, unidade: IndicadorBenchmark['unidade']",
@@ -123977,6 +124645,12 @@
     "body": "const saldo = conta.valor - (conta.valor_recebido || 0); const percentualRecebido = conta.valor_recebido ? (conta.valor_recebido / conta.valor) * 100 : 0; return ( <TableCell className=\"p-6\"> <div className=\"space-y-1\"> <p className=\"text-xl font-black tabular-nums tracking-tighter text-foreground group-hover:scale-105 transition-transform origin-left\"> {formatCurrency(conta.valor)} </p> {conta.valor_desconto && conta.valor_desconto > 0 && ( <p className=\"text-[10px] font-black text-warning uppe …"
    },
    {
+    "file": "src/components/custom-fields/CamposPersonalizados.tsx",
+    "name": "valorDe",
+    "params": "def: CustomFieldDefinition",
+    "body": ""
+   },
+   {
     "file": "src/components/dashboard/AlertasCatalogosFiscaisCard.tsx",
     "name": "formatarValor",
     "params": "valor: AlertaCatalogo['valorMotor']",
@@ -124113,6 +124787,24 @@
     "name": "validarForm",
     "params": "form: FormNF",
     "body": "const r = notaFiscalOCRSchema.safeParse(form); if (r.success) return { ok: true, dados: r.data }; const erros: Partial<Record<CampoNF, string>> = {}; for (const issue of r.error.issues) { const campo = issue.path[0] as CampoNF | undefined; if (campo && !erros[campo]) erros[campo] = issue.message; } return { ok: false, erros };"
+   },
+   {
+    "file": "src/components/tributario/regime-tributario/regimeTributario.helpers.ts",
+    "name": "validarFormulario",
+    "params": "values: RegimeFormValues",
+    "body": "const r = regimeFormSchema.safeParse(values); if (!r.success) { const erros: ErrosFormulario = {}; for (const issue of r.error.issues) { const campo = issue.path[0] as keyof RegimeFormValues | undefined; if (campo && !erros[campo]) erros[campo] = issue.message; } return { erros }; } const d = r.data; return { payload: { regime_nome: nomeDoRegime(d.regime), reducao_cbs: d.reducao_cbs, reducao_ibs: d.reducao_ibs, data_inicio: d.data_inicio, ativo: d.ativo, }, };"
+   },
+   {
+    "file": "src/components/tributario/regime-tributario/regimeTributario.helpers.ts",
+    "name": "valoresIniciais",
+    "params": "row?: RegimeTributarioRow | null",
+    "body": "return { regime: regimeCanonico(row?.regime_nome) ?? '', reducao_cbs: row?.reducao_cbs != null ? String(row.reducao_cbs) : '', reducao_ibs: row?.reducao_ibs != null ? String(row.reducao_ibs) : '', data_inicio: row?.data_inicio ?? '', ativo: row?.ativo ?? true, };"
+   },
+   {
+    "file": "src/components/tributario/regime-tributario/regimeTributario.helpers.ts",
+    "name": "valoresDoPayload",
+    "params": "p: RegimePayload",
+    "body": "return { regime: regimeCanonico(p.regime_nome) ?? '', reducao_cbs: p.reducao_cbs != null ? String(p.reducao_cbs) : '', reducao_ibs: p.reducao_ibs != null ? String(p.reducao_ibs) : '', data_inicio: p.data_inicio, ativo: p.ativo, };"
    },
    {
     "file": "src/components/tributario/relatorios/RelatorioAnualTributarioPDF.ts",
@@ -124305,6 +124997,12 @@
     "name": "calcularEconomia",
     "params": "baseCalculo: number",
     "body": "if (!incentivos) return 0; const incentivosAtivos = incentivos.filter((i) => i.ativo); let economiaTotal = 0; incentivosAtivos.forEach((incentivo) => { let economia = baseCalculo * (incentivo.limite_percentual / 100); if (incentivo.limite_valor && economia > incentivo.limite_valor) { economia = incentivo.limite_valor; } economiaTotal += economia; }); return economiaTotal;"
+   },
+   {
+    "file": "src/hooks/useIpWhitelist.ts",
+    "name": "invalidar",
+    "params": "",
+    "body": "queryClient.invalidateQueries({ queryKey: QUERY_KEY });"
    },
    {
     "file": "src/hooks/useN8nWorkflowConfigs.ts",
@@ -124545,6 +125243,24 @@
     "name": "formatCurrencyRange",
     "params": "min: number, max: number, currency: CurrencyCode = 'BRL'",
     "body": "const info = currencies[currency]; const formattedMin = formatCurrency(min, currency, { showSymbol: false }); const formattedMax = formatCurrency(max, currency, { showSymbol: false }); return `${info.symbol} ${formattedMin} - ${formattedMax}`;"
+   },
+   {
+    "file": "src/lib/custom-field-values.ts",
+    "name": "dataValida",
+    "params": "valor: string",
+    "body": "const m = DATA_ISO.exec(valor); if (!m) return false; const [, ano, mes, dia] = m; const d = new Date(Date.UTC(Number(ano), Number(mes) - 1, Number(dia))); return ( d.getUTCFullYear() === Number(ano) && d.getUTCMonth() === Number(mes) - 1 && d.getUTCDate() === Number(dia) );"
+   },
+   {
+    "file": "src/lib/custom-field-values.ts",
+    "name": "validarValorCampo",
+    "params": "def: CustomFieldDefinition, bruto: string",
+    "body": "const valor = (bruto ?? '').trim(); if (valor === '') { if (def.required) return { ok: false, message: 'Campo obrigatório' }; return { ok: true, value: null }; } const r = schemaDoTipo(def).safeParse(valor); if (!r.success) return { ok: false, message: r.error.issues[0]?.message ?? 'Valor inválido' }; return { ok: true, value: r.data };"
+   },
+   {
+    "file": "src/lib/custom-field-values.ts",
+    "name": "validarValoresCampos",
+    "params": "defs: CustomFieldDefinition[], rascunho: Record<string, string>",
+    "body": "erros: Record<string, string>; valores: Record<string, string | null>"
    },
    {
     "file": "src/lib/formatters.ts",
@@ -125157,6 +125873,12 @@
     "name": "validarBenchmarkForm",
     "params": "form: BenchmarkFormValues",
     "body": "const r = benchmarkFormSchema.safeParse(form); if (r.success) { const d = r.data; return { ok: true, valor: { setor: d.setor, cnae_prefix: d.cnae_prefix, regime: d.regime, carga_media_pct: d.carga_media_pct as number, carga_p25_pct: d.carga_p25_pct, mediana: d.mediana, carga_p75_pct: d.carga_p75_pct, vigencia_inicio: d.vigencia_inicio, vigencia_fim: d.vigencia_fim, fonte: d.fonte, }, }; } const erros: ErrosBenchmarkForm = {}; for (const issue of r.error.issues) { const campo = issue.path[0] as k …"
+   },
+   {
+    "file": "src/lib/tributario/beneficios/beneficio-fiscal.ts",
+    "name": "validarBeneficioForm",
+    "params": "form: BeneficioFormValues",
+    "body": "const r = beneficioFormSchema.safeParse(form); if (r.success) { const d = r.data; return { ok: true, valor: { codigo: d.codigo, nome: d.nome, uf: d.uf === '' ? null : (d.uf as UfBeneficio), tipo: d.tipo, descricao: d.descricao, percentual: d.percentual, criterios: d.criterios, base_legal: d.base_legal, vigente_de: d.vigente_de, vigente_ate: d.vigente_ate, }, }; } const erros: ErrosBeneficioForm = {}; for (const issue of r.error.issues) { const campo = issue.path[0] as keyof BeneficioFormValues | …"
    },
    {
     "file": "src/lib/tributario/calculadora/index.ts",
@@ -129623,6 +130345,30 @@
     "name": "#7 [guard comentário curto] não invoca mutation nem trava inFlight"
    },
    {
+    "file": "src/components/admin/sso/__tests__/SSOUserGroupsTab.test.tsx",
+    "name": "SSOUserGroupsTab"
+   },
+   {
+    "file": "src/components/admin/sso/__tests__/SSOUserGroupsTab.test.tsx",
+    "name": "lista usuário, provedor, grupos, grupo casado e papel; omite provedor sem acesso"
+   },
+   {
+    "file": "src/components/admin/sso/__tests__/SSOUserGroupsTab.test.tsx",
+    "name": "filtra por papel"
+   },
+   {
+    "file": "src/components/admin/sso/__tests__/SSOUserGroupsTab.test.tsx",
+    "name": "filtra por provedor e mostra aviso quando nada casa"
+   },
+   {
+    "file": "src/components/admin/sso/__tests__/SSOUserGroupsTab.test.tsx",
+    "name": "estado vazio explica que o SSO ainda não está ativo"
+   },
+   {
+    "file": "src/components/admin/sso/__tests__/SSOUserGroupsTab.test.tsx",
+    "name": "erro de consulta não vira estado vazio"
+   },
+   {
     "file": "src/components/admin/telemetry/__tests__/AcessosSuspeitosPanel.test.tsx",
     "name": "AcessosSuspeitosPanel"
    },
@@ -129669,6 +130415,86 @@
    {
     "file": "src/components/admin/telemetry/__tests__/IntegrityAlertsPanel.test.tsx",
     "name": "resolve alerta com p_alert_id"
+   },
+   {
+    "file": "src/components/admin/telemetry/__tests__/RegrasAlertaPanel.test.tsx",
+    "name": "RegrasAlertaPanel"
+   },
+   {
+    "file": "src/components/admin/telemetry/__tests__/RegrasAlertaPanel.test.tsx",
+    "name": "lista as regras da empresa ativa filtrando por empresa_id"
+   },
+   {
+    "file": "src/components/admin/telemetry/__tests__/RegrasAlertaPanel.test.tsx",
+    "name": "mostra estado vazio"
+   },
+   {
+    "file": "src/components/admin/telemetry/__tests__/RegrasAlertaPanel.test.tsx",
+    "name": "mostra erro de carga com botão de nova tentativa"
+   },
+   {
+    "file": "src/components/admin/telemetry/__tests__/RegrasAlertaPanel.test.tsx",
+    "name": "cria regra com payload validado e empresa_id da empresa ativa"
+   },
+   {
+    "file": "src/components/admin/telemetry/__tests__/RegrasAlertaPanel.test.tsx",
+    "name": "bloqueia o envio com dados inválidos e não escreve no banco"
+   },
+   {
+    "file": "src/components/admin/telemetry/__tests__/RegrasAlertaPanel.test.tsx",
+    "name": "traduz violação da unicidade (tipo + canal) em mensagem clara"
+   },
+   {
+    "file": "src/components/admin/telemetry/__tests__/RegrasAlertaPanel.test.tsx",
+    "name": "edita a regra enviando update filtrado por id e empresa"
+   },
+   {
+    "file": "src/components/admin/telemetry/__tests__/RegrasAlertaPanel.test.tsx",
+    "name": "desativa a regra pelo interruptor"
+   },
+   {
+    "file": "src/components/admin/telemetry/__tests__/RegrasAlertaPanel.test.tsx",
+    "name": "trata UPDATE barrado pela RLS (0 linhas) como erro"
+   },
+   {
+    "file": "src/components/admin/telemetry/__tests__/RegrasAlertaPanel.test.tsx",
+    "name": "exclui só depois da confirmação"
+   },
+   {
+    "file": "src/components/admin/telemetry/__tests__/RegrasAlertaPanel.test.tsx",
+    "name": "trata DELETE barrado pela RLS (0 linhas) como erro, sem toast de sucesso"
+   },
+   {
+    "file": "src/components/admin/telemetry/__tests__/RegrasAlertaPanel.test.tsx",
+    "name": "operator cria e edita, mas não vê o botão de excluir (RLS: DELETE só admin/manager)"
+   },
+   {
+    "file": "src/components/admin/telemetry/__tests__/RegrasAlertaPanel.test.tsx",
+    "name": "manager exclui; papel normalizado (financeiro) sem manager não escreve"
+   },
+   {
+    "file": "src/components/admin/telemetry/__tests__/RegrasAlertaPanel.test.tsx",
+    "name": "ignora papéis inativos ou expirados no gate"
+   },
+   {
+    "file": "src/components/admin/telemetry/__tests__/RegrasAlertaPanel.test.tsx",
+    "name": "RegrasAlertaPanel — histórico de envios"
+   },
+   {
+    "file": "src/components/admin/telemetry/__tests__/RegrasAlertaPanel.test.tsx",
+    "name": "lista envios do alerta pai da empresa ativa, somente leitura"
+   },
+   {
+    "file": "src/components/admin/telemetry/__tests__/RegrasAlertaPanel.test.tsx",
+    "name": "mostra vazio e erro"
+   },
+   {
+    "file": "src/components/admin/telemetry/__tests__/RegrasAlertaPanel.test.tsx",
+    "name": "aplica filtro de status na consulta"
+   },
+   {
+    "file": "src/components/admin/telemetry/__tests__/RegrasAlertaPanel.test.tsx",
+    "name": "papel sem leitura não consulta alerts_sent"
    },
    {
     "file": "src/components/admin/telemetry/__tests__/RetentionPoliciesPanel.test.tsx",
@@ -131595,6 +132421,70 @@
     "name": "abre o seletor de título ao clicar em Vincular Manualmente"
    },
    {
+    "file": "src/components/custom-fields/__tests__/CamposPersonalizados.test.tsx",
+    "name": "CamposPersonalizados"
+   },
+   {
+    "file": "src/components/custom-fields/__tests__/CamposPersonalizados.test.tsx",
+    "name": "não renderiza nem consulta no cadastro novo (sem entityId)"
+   },
+   {
+    "file": "src/components/custom-fields/__tests__/CamposPersonalizados.test.tsx",
+    "name": "não renderiza nada quando a entidade não tem campos definidos (vazio)"
+   },
+   {
+    "file": "src/components/custom-fields/__tests__/CamposPersonalizados.test.tsx",
+    "name": "mostra erro quando as definições não carregam"
+   },
+   {
+    "file": "src/components/custom-fields/__tests__/CamposPersonalizados.test.tsx",
+    "name": "lista os campos com os valores já gravados e o botão começa desabilitado"
+   },
+   {
+    "file": "src/components/custom-fields/__tests__/CamposPersonalizados.test.tsx",
+    "name": "bloqueia o salvamento com campo obrigatório vazio e valor inválido por tipo"
+   },
+   {
+    "file": "src/components/custom-fields/__tests__/CamposPersonalizados.test.tsx",
+    "name": "grava só os campos alterados, normalizados, e confirma por toast"
+   },
+   {
+    "file": "src/components/custom-fields/__tests__/CamposPersonalizados.test.tsx",
+    "name": "Enter num campo não submete o formulário que hospeda o bloco"
+   },
+   {
+    "file": "src/components/custom-fields/__tests__/CamposPersonalizados.test.tsx",
+    "name": "trata como erro quando a RLS barra a escrita sem erro (0 linhas devolvidas)"
+   },
+   {
+    "file": "src/components/custom-fields/__tests__/CamposPersonalizados.test.tsx",
+    "name": "trata erro do banco no salvamento"
+   },
+   {
+    "file": "src/components/custom-fields/__tests__/CamposPersonalizados.test.tsx",
+    "name": "campo de seleção lista só opções válidas e grava a escolhida"
+   },
+   {
+    "file": "src/components/custom-fields/__tests__/CamposPersonalizados.test.tsx",
+    "name": "limpar valor opcional grava null"
+   },
+   {
+    "file": "src/components/custom-fields/__tests__/integracao-formularios.test.tsx",
+    "name": "Campos personalizados nos formulários de edição"
+   },
+   {
+    "file": "src/components/custom-fields/__tests__/integracao-formularios.test.tsx",
+    "name": "ClienteForm (edição) mostra os campos e grava com entity_id do cliente"
+   },
+   {
+    "file": "src/components/custom-fields/__tests__/integracao-formularios.test.tsx",
+    "name": "FornecedorForm (edição) mostra os campos e grava com entity_id do fornecedor"
+   },
+   {
+    "file": "src/components/custom-fields/__tests__/integracao-formularios.test.tsx",
+    "name": "cadastro novo não mostra o bloco nem consulta definições"
+   },
+   {
     "file": "src/components/dashboard/__tests__/DashboardExecutivo.duplicidades.test.tsx",
     "name": "DashboardExecutivo — escopo por empresa do card de duplicidades"
    },
@@ -133095,6 +133985,46 @@
     "name": "descarta a apuracao enquanto a lista do periodo ainda nao carregou"
    },
    {
+    "file": "src/components/security/__tests__/IpWhitelistPanel.test.tsx",
+    "name": "IpWhitelistPanel"
+   },
+   {
+    "file": "src/components/security/__tests__/IpWhitelistPanel.test.tsx",
+    "name": "lista IP, CIDR, descrição e avisa que a lista é só cadastro"
+   },
+   {
+    "file": "src/components/security/__tests__/IpWhitelistPanel.test.tsx",
+    "name": "mostra estado vazio"
+   },
+   {
+    "file": "src/components/security/__tests__/IpWhitelistPanel.test.tsx",
+    "name": "mostra erro de carregamento"
+   },
+   {
+    "file": "src/components/security/__tests__/IpWhitelistPanel.test.tsx",
+    "name": "valida o formulário e não envia IP inválido"
+   },
+   {
+    "file": "src/components/security/__tests__/IpWhitelistPanel.test.tsx",
+    "name": "cria com payload normalizado e quem adicionou"
+   },
+   {
+    "file": "src/components/security/__tests__/IpWhitelistPanel.test.tsx",
+    "name": "alterna is_active com update filtrado por id"
+   },
+   {
+    "file": "src/components/security/__tests__/IpWhitelistPanel.test.tsx",
+    "name": "exclui só depois de confirmar"
+   },
+   {
+    "file": "src/components/security/__tests__/IpWhitelistPanel.test.tsx",
+    "name": "trata 0 linhas afetadas (RLS) como erro, sem anunciar sucesso"
+   },
+   {
+    "file": "src/components/security/__tests__/IpWhitelistPanel.test.tsx",
+    "name": "não-admin só lê: sem adicionar, toggle nem excluir"
+   },
+   {
     "file": "src/components/shared/saved-filters-bar/__tests__/SavePresetDialog.test.tsx",
     "name": "SavePresetDialog"
    },
@@ -133161,6 +134091,62 @@
    {
     "file": "src/components/tributario/benchmarks/__tests__/BenchmarksSetoriaisTab.test.tsx",
     "name": "admin exclui só após confirmar"
+   },
+   {
+    "file": "src/components/tributario/beneficios/__tests__/BeneficiosFiscaisTab.test.tsx",
+    "name": "BeneficiosFiscaisTab"
+   },
+   {
+    "file": "src/components/tributario/beneficios/__tests__/BeneficiosFiscaisTab.test.tsx",
+    "name": "lista UF, nome/código, tipo, percentual, base legal, vigência e situação"
+   },
+   {
+    "file": "src/components/tributario/beneficios/__tests__/BeneficiosFiscaisTab.test.tsx",
+    "name": "marca como inativo o benefício encerrado e não oferece encerrar de novo"
+   },
+   {
+    "file": "src/components/tributario/beneficios/__tests__/BeneficiosFiscaisTab.test.tsx",
+    "name": "mostra carregando, erro e vazio"
+   },
+   {
+    "file": "src/components/tributario/beneficios/__tests__/BeneficiosFiscaisTab.test.tsx",
+    "name": "filtra por busca e por situação, e limpa os filtros quando nada corresponde"
+   },
+   {
+    "file": "src/components/tributario/beneficios/__tests__/BeneficiosFiscaisTab.test.tsx",
+    "name": "filtra por UF"
+   },
+   {
+    "file": "src/components/tributario/beneficios/__tests__/BeneficiosFiscaisTab.test.tsx",
+    "name": "não-admin só lê: sem criar, editar, encerrar nem excluir"
+   },
+   {
+    "file": "src/components/tributario/beneficios/__tests__/BeneficiosFiscaisTab.test.tsx",
+    "name": "admin cria: bloqueia inválido, mostra erros e envia o payload válido"
+   },
+   {
+    "file": "src/components/tributario/beneficios/__tests__/BeneficiosFiscaisTab.test.tsx",
+    "name": "admin edita e envia o update com o id"
+   },
+   {
+    "file": "src/components/tributario/beneficios/__tests__/BeneficiosFiscaisTab.test.tsx",
+    "name": "admin encerra vigência só após confirmar, gravando vigente_ate"
+   },
+   {
+    "file": "src/components/tributario/beneficios/__tests__/BeneficiosFiscaisTab.test.tsx",
+    "name": "admin exclui só após confirmar"
+   },
+   {
+    "file": "src/components/tributario/consulta-rapida/__tests__/BeneficiosUFLista.test.tsx",
+    "name": "BeneficiosUFLista"
+   },
+   {
+    "file": "src/components/tributario/consulta-rapida/__tests__/BeneficiosUFLista.test.tsx",
+    "name": "lista cada benefício retornado pela consulta com tipo, percentual, base legal e vigência"
+   },
+   {
+    "file": "src/components/tributario/consulta-rapida/__tests__/BeneficiosUFLista.test.tsx",
+    "name": "ignora entradas que não são registros"
    },
    {
     "file": "src/components/tributario/consulta-rapida/__tests__/OfflineBadge.test.ts",
@@ -133477,6 +134463,78 @@
    {
     "file": "src/components/tributario/onboarding/StepConvidarContador.test.tsx",
     "name": "não invalida quando o convite falha"
+   },
+   {
+    "file": "src/components/tributario/regime-tributario/__tests__/RegimeTributarioSection.test.tsx",
+    "name": "RegimeTributarioSection"
+   },
+   {
+    "file": "src/components/tributario/regime-tributario/__tests__/RegimeTributarioSection.test.tsx",
+    "name": "lista o histórico filtrado pela empresa e mostra o regime atual do cadastro"
+   },
+   {
+    "file": "src/components/tributario/regime-tributario/__tests__/RegimeTributarioSection.test.tsx",
+    "name": "mostra estado vazio"
+   },
+   {
+    "file": "src/components/tributario/regime-tributario/__tests__/RegimeTributarioSection.test.tsx",
+    "name": "mostra erro de carga com botão de nova tentativa"
+   },
+   {
+    "file": "src/components/tributario/regime-tributario/__tests__/RegimeTributarioSection.test.tsx",
+    "name": "esconde ações de escrita para papel sem permissão"
+   },
+   {
+    "file": "src/components/tributario/regime-tributario/__tests__/RegimeTributarioSection.test.tsx",
+    "name": "cria regime só depois de validar e confirmar o efeito sobre o cadastro da empresa"
+   },
+   {
+    "file": "src/components/tributario/regime-tributario/__tests__/RegimeTributarioSection.test.tsx",
+    "name": "voltar na confirmação reabre o formulário com os dados digitados"
+   },
+   {
+    "file": "src/components/tributario/regime-tributario/__tests__/RegimeTributarioSection.test.tsx",
+    "name": "edita enviando UPDATE filtrado por id e empresa"
+   },
+   {
+    "file": "src/components/tributario/regime-tributario/__tests__/RegimeTributarioSection.test.tsx",
+    "name": "registro inativo avisa que não altera o cadastro da empresa"
+   },
+   {
+    "file": "src/components/tributario/regime-tributario/__tests__/RegimeTributarioSection.test.tsx",
+    "name": "UPDATE barrado pela RLS (0 linhas, sem erro) vira erro na UI"
+   },
+   {
+    "file": "src/components/tributario/regime-tributario/__tests__/RegimeTributarioSection.test.tsx",
+    "name": "exclui somente após confirmação"
+   },
+   {
+    "file": "src/components/tributario/regime-tributario/__tests__/RegimeTributarioSection.test.tsx",
+    "name": "DELETE barrado pela RLS (0 linhas) vira erro na UI"
+   },
+   {
+    "file": "src/components/tributario/regime-tributario/__tests__/regimeTributario.helpers.test.ts",
+    "name": "regimeTributario.helpers"
+   },
+   {
+    "file": "src/components/tributario/regime-tributario/__tests__/regimeTributario.helpers.test.ts",
+    "name": "normaliza o nome como o trigger sync_regime_tributario_empresa"
+   },
+   {
+    "file": "src/components/tributario/regime-tributario/__tests__/regimeTributario.helpers.test.ts",
+    "name": "só registro ativo com regime padrão altera o cadastro da empresa"
+   },
+   {
+    "file": "src/components/tributario/regime-tributario/__tests__/regimeTributario.helpers.test.ts",
+    "name": "valida e converte o formulário em payload (percentuais vazios viram null)"
+   },
+   {
+    "file": "src/components/tributario/regime-tributario/__tests__/regimeTributario.helpers.test.ts",
+    "name": "rejeita regime vazio, percentual fora de 0-100 e data ausente"
+   },
+   {
+    "file": "src/components/tributario/regime-tributario/__tests__/regimeTributario.helpers.test.ts",
+    "name": "formata data e percentual"
    },
    {
     "file": "src/components/ui/visual-validator-lazy.test.tsx",
@@ -135305,6 +136363,46 @@
    {
     "file": "src/hooks/__tests__/useBenchmarksSetoriais.test.tsx",
     "name": "mensagemErroBenchmark traduz 23514 e preserva as demais"
+   },
+   {
+    "file": "src/hooks/__tests__/useBeneficiosFiscais.test.tsx",
+    "name": "useBeneficiosFiscais"
+   },
+   {
+    "file": "src/hooks/__tests__/useBeneficiosFiscais.test.tsx",
+    "name": "lista da tabela, ordenada por UF e código, normalizando numeric em string"
+   },
+   {
+    "file": "src/hooks/__tests__/useBeneficiosFiscais.test.tsx",
+    "name": "expõe o erro da consulta"
+   },
+   {
+    "file": "src/hooks/__tests__/useBeneficiosFiscais.test.tsx",
+    "name": "criar grava o payload e invalida o catálogo e a consulta rápida"
+   },
+   {
+    "file": "src/hooks/__tests__/useBeneficiosFiscais.test.tsx",
+    "name": "criar com código duplicado (23505) mostra mensagem de negócio"
+   },
+   {
+    "file": "src/hooks/__tests__/useBeneficiosFiscais.test.tsx",
+    "name": "criar barrado por RLS (zero linhas) falha em vez de reportar sucesso"
+   },
+   {
+    "file": "src/hooks/__tests__/useBeneficiosFiscais.test.tsx",
+    "name": "atualizar filtra por id e falha quando a RLS barra (zero linhas)"
+   },
+   {
+    "file": "src/hooks/__tests__/useBeneficiosFiscais.test.tsx",
+    "name": "excluir remove por id e invalida o catálogo"
+   },
+   {
+    "file": "src/hooks/__tests__/useBeneficiosFiscais.test.tsx",
+    "name": "excluir barrado por RLS (zero linhas) falha"
+   },
+   {
+    "file": "src/hooks/__tests__/useBeneficiosFiscais.test.tsx",
+    "name": "mensagemErroBeneficio traduz 23514 e preserva as demais"
    },
    {
     "file": "src/hooks/__tests__/useBulkActions.test.ts",
@@ -139319,6 +140417,42 @@
     "name": "deve comparar valores monetários ignorando imprecisões mínimas"
    },
    {
+    "file": "src/lib/__tests__/custom-field-values.test.ts",
+    "name": "validarValorCampo"
+   },
+   {
+    "file": "src/lib/__tests__/custom-field-values.test.ts",
+    "name": "vazio opcional vira null; vazio obrigatório é erro"
+   },
+   {
+    "file": "src/lib/__tests__/custom-field-values.test.ts",
+    "name": "texto aceita até 500 caracteres e apara espaços"
+   },
+   {
+    "file": "src/lib/__tests__/custom-field-values.test.ts",
+    "name": "número aceita vírgula decimal e rejeita lixo"
+   },
+   {
+    "file": "src/lib/__tests__/custom-field-values.test.ts",
+    "name": "data exige ISO real"
+   },
+   {
+    "file": "src/lib/__tests__/custom-field-values.test.ts",
+    "name": "select só aceita opção definida (ignora opções vazias da definição)"
+   },
+   {
+    "file": "src/lib/__tests__/custom-field-values.test.ts",
+    "name": "boolean só aceita true/false"
+   },
+   {
+    "file": "src/lib/__tests__/custom-field-values.test.ts",
+    "name": "validarValoresCampos"
+   },
+   {
+    "file": "src/lib/__tests__/custom-field-values.test.ts",
+    "name": "devolve erros por id e valores normalizados dos válidos"
+   },
+   {
     "file": "src/lib/__tests__/edge-function-error.fields.test.tsx",
     "name": "applyEdgeFieldErrors"
    },
@@ -140541,6 +141675,30 @@
    {
     "file": "src/lib/__tests__/ip-mask.test.ts",
     "name": "matchesIpFilter respeita o IP original mesmo com máscara"
+   },
+   {
+    "file": "src/lib/__tests__/ip-whitelist-schema.test.ts",
+    "name": "ipWhitelistFormSchema"
+   },
+   {
+    "file": "src/lib/__tests__/ip-whitelist-schema.test.ts",
+    "name": "aceita IPv4 e normaliza CIDR vazio para null"
+   },
+   {
+    "file": "src/lib/__tests__/ip-whitelist-schema.test.ts",
+    "name": "aceita IPv6 e CIDR v4/v6, aparando espaços"
+   },
+   {
+    "file": "src/lib/__tests__/ip-whitelist-schema.test.ts",
+    "name": "recusa IP inválido %s"
+   },
+   {
+    "file": "src/lib/__tests__/ip-whitelist-schema.test.ts",
+    "name": "recusa CIDR inválido ou /0 %s"
+   },
+   {
+    "file": "src/lib/__tests__/ip-whitelist-schema.test.ts",
+    "name": "exige descrição e limita o tamanho"
    },
    {
     "file": "src/lib/__tests__/lancamentos-csv-importer.template.test.ts",
@@ -148003,6 +149161,46 @@
     "name": "ignora valores não numéricos sem propagar NaN"
    },
    {
+    "file": "src/lib/tributario/__tests__/projecao-reforma-salva.test.ts",
+    "name": "montarLinhasProjecao"
+   },
+   {
+    "file": "src/lib/tributario/__tests__/projecao-reforma-salva.test.ts",
+    "name": "gera uma linha por ano 2026-2033 dentro das constraints da tabela"
+   },
+   {
+    "file": "src/lib/tributario/__tests__/projecao-reforma-salva.test.ts",
+    "name": "mapeia o resultado do cálculo sem alterá-lo"
+   },
+   {
+    "file": "src/lib/tributario/__tests__/projecao-reforma-salva.test.ts",
+    "name": "guarda lote, rótulo e parâmetros em detalhes"
+   },
+   {
+    "file": "src/lib/tributario/__tests__/projecao-reforma-salva.test.ts",
+    "name": "agruparProjecoes"
+   },
+   {
+    "file": "src/lib/tributario/__tests__/projecao-reforma-salva.test.ts",
+    "name": "agrupa por lote, ordena anos e põe a mais recente primeiro"
+   },
+   {
+    "file": "src/lib/tributario/__tests__/projecao-reforma-salva.test.ts",
+    "name": "linha sem lote vira grupo próprio sem parâmetros"
+   },
+   {
+    "file": "src/lib/tributario/__tests__/projecao-reforma-salva.test.ts",
+    "name": "schemas"
+   },
+   {
+    "file": "src/lib/tributario/__tests__/projecao-reforma-salva.test.ts",
+    "name": "rejeita nome vazio e longo demais"
+   },
+   {
+    "file": "src/lib/tributario/__tests__/projecao-reforma-salva.test.ts",
+    "name": "rejeita faturamento zero e percentuais fora de 0-100"
+   },
+   {
     "file": "src/lib/tributario/__tests__/projecao-reforma-transicao.test.ts",
     "name": "Cronograma transição CBS/IBS"
    },
@@ -148737,6 +149935,62 @@
    {
     "file": "src/lib/tributario/benchmarks/__tests__/benchmark-setorial.test.ts",
     "name": "formatarPct usa PT-BR e travessão para ausente"
+   },
+   {
+    "file": "src/lib/tributario/beneficios/__tests__/beneficio-fiscal.test.ts",
+    "name": "validarBeneficioForm"
+   },
+   {
+    "file": "src/lib/tributario/beneficios/__tests__/beneficio-fiscal.test.ts",
+    "name": "aceita, normaliza e converte percentual (0 a 100) para fração"
+   },
+   {
+    "file": "src/lib/tributario/beneficios/__tests__/beneficio-fiscal.test.ts",
+    "name": "percentual vazio vira null e UF vazia vira null"
+   },
+   {
+    "file": "src/lib/tributario/beneficios/__tests__/beneficio-fiscal.test.ts",
+    "name": "rejeita percentual fora de 0 a 100 e não numérico"
+   },
+   {
+    "file": "src/lib/tributario/beneficios/__tests__/beneficio-fiscal.test.ts",
+    "name": "exige código, nome e tipo do enum, e UF válida"
+   },
+   {
+    "file": "src/lib/tributario/beneficios/__tests__/beneficio-fiscal.test.ts",
+    "name": "valida a vigência (fim >= início, início obrigatório)"
+   },
+   {
+    "file": "src/lib/tributario/beneficios/__tests__/beneficio-fiscal.test.ts",
+    "name": "critérios: aceita objeto JSON, rejeita inválido, array e primitivo"
+   },
+   {
+    "file": "src/lib/tributario/beneficios/__tests__/beneficio-fiscal.test.ts",
+    "name": "vigência"
+   },
+   {
+    "file": "src/lib/tributario/beneficios/__tests__/beneficio-fiscal.test.ts",
+    "name": "beneficioVigente / podeEncerrar / dataEncerramento"
+   },
+   {
+    "file": "src/lib/tributario/beneficios/__tests__/beneficio-fiscal.test.ts",
+    "name": "formulário e formatação"
+   },
+   {
+    "file": "src/lib/tributario/beneficios/__tests__/beneficio-fiscal.test.ts",
+    "name": "formularioVazio usa hoje como início; formularioDe reconverte fração em %"
+   },
+   {
+    "file": "src/lib/tributario/beneficios/__tests__/beneficio-fiscal.test.ts",
+    "name": "formatarPercentualBeneficio"
+   },
+   {
+    "file": "src/lib/tributario/beneficios/__tests__/beneficio-fiscal.test.ts",
+    "name": "filtrarBeneficios"
+   },
+   {
+    "file": "src/lib/tributario/beneficios/__tests__/beneficio-fiscal.test.ts",
+    "name": "filtra por UF, sem UF, tipo, situação e busca sem acento"
    },
    {
     "file": "src/lib/tributario/calculadora/__tests__/atividade-cnae.test.ts",
@@ -151275,6 +152529,10 @@
     "name": "abre em Coerência e alcança a aba Benchmarks setoriais pela navegação da página"
    },
    {
+    "file": "src/pages/tributario/__tests__/CatalogosFiscais.abas.test.tsx",
+    "name": "alcança a aba Benefícios fiscais e volta sem manter o conteúdo montado"
+   },
+   {
     "file": "src/pages/tributario/__tests__/OperacoesIcmsHistorico.test.tsx",
     "name": "OperacoesIcmsHistorico"
    },
@@ -151297,6 +152555,50 @@
    {
     "file": "src/pages/tributario/__tests__/OperacoesIcmsHistorico.test.tsx",
     "name": "lista operações com data e moeda em PT-BR"
+   },
+   {
+    "file": "src/pages/tributario/__tests__/ProjecaoReforma.salvas.test.tsx",
+    "name": "ProjecaoReforma — projeções salvas"
+   },
+   {
+    "file": "src/pages/tributario/__tests__/ProjecaoReforma.salvas.test.tsx",
+    "name": "mostra estado vazio e consulta só a empresa ativa"
+   },
+   {
+    "file": "src/pages/tributario/__tests__/ProjecaoReforma.salvas.test.tsx",
+    "name": "mostra erro de carregamento"
+   },
+   {
+    "file": "src/pages/tributario/__tests__/ProjecaoReforma.salvas.test.tsx",
+    "name": "sem empresa não consulta e pede seleção"
+   },
+   {
+    "file": "src/pages/tributario/__tests__/ProjecaoReforma.salvas.test.tsx",
+    "name": "valida o nome e grava 8 linhas com o cálculo atual"
+   },
+   {
+    "file": "src/pages/tributario/__tests__/ProjecaoReforma.salvas.test.tsx",
+    "name": "trata gravação parcial/negada como erro"
+   },
+   {
+    "file": "src/pages/tributario/__tests__/ProjecaoReforma.salvas.test.tsx",
+    "name": "não deixa salvar com faturamento zero"
+   },
+   {
+    "file": "src/pages/tributario/__tests__/ProjecaoReforma.salvas.test.tsx",
+    "name": "lista e "
+   },
+   {
+    "file": "src/pages/tributario/__tests__/ProjecaoReforma.salvas.test.tsx",
+    "name": "exclui só após confirmar, enviando os ids do lote, e invalida a lista"
+   },
+   {
+    "file": "src/pages/tributario/__tests__/ProjecaoReforma.salvas.test.tsx",
+    "name": "exclusão barrada pela RLS (0 linhas) vira erro, não sucesso"
+   },
+   {
+    "file": "src/pages/tributario/__tests__/ProjecaoReforma.salvas.test.tsx",
+    "name": "compara duas projeções lado a lado"
    },
    {
     "file": "src/pages/tributario/__tests__/StepIndicator.a11y.test.tsx",
@@ -153173,6 +154475,82 @@
    {
     "file": "src/components/admin/sso/SsoLoginButtons.tsx",
     "call": "invoke("
+   },
+   {
+    "file": "src/components/admin/telemetry/regras-alerta/RegraAlertaFormDialog.tsx",
+    "call": "notify_bitrix24_task"
+   },
+   {
+    "file": "src/components/admin/telemetry/regras-alerta/RegraAlertaFormDialog.tsx",
+    "call": "notify_email"
+   },
+   {
+    "file": "src/components/admin/telemetry/regras-alerta/RegraAlertaFormDialog.tsx",
+    "call": "notify_n8n_webhook"
+   },
+   {
+    "file": "src/components/admin/telemetry/regras-alerta/RegraAlertaFormDialog.tsx",
+    "call": "notify_slack"
+   },
+   {
+    "file": "src/components/admin/telemetry/regras-alerta/RegraAlertaFormDialog.tsx",
+    "call": "notify_sms"
+   },
+   {
+    "file": "src/components/admin/telemetry/regras-alerta/RegraAlertaFormDialog.tsx",
+    "call": "notify_whatsapp"
+   },
+   {
+    "file": "src/components/admin/telemetry/regras-alerta/RegrasAlertaLista.tsx",
+    "call": "notify_bitrix24_task"
+   },
+   {
+    "file": "src/components/admin/telemetry/regras-alerta/RegrasAlertaLista.tsx",
+    "call": "notify_email"
+   },
+   {
+    "file": "src/components/admin/telemetry/regras-alerta/RegrasAlertaLista.tsx",
+    "call": "notify_n8n_webhook"
+   },
+   {
+    "file": "src/components/admin/telemetry/regras-alerta/RegrasAlertaLista.tsx",
+    "call": "notify_slack"
+   },
+   {
+    "file": "src/components/admin/telemetry/regras-alerta/RegrasAlertaLista.tsx",
+    "call": "notify_sms"
+   },
+   {
+    "file": "src/components/admin/telemetry/regras-alerta/RegrasAlertaLista.tsx",
+    "call": "notify_whatsapp"
+   },
+   {
+    "file": "src/components/admin/telemetry/regras-alerta/regraAlertaModel.ts",
+    "call": "notify_"
+   },
+   {
+    "file": "src/components/admin/telemetry/regras-alerta/regraAlertaModel.ts",
+    "call": "notify_bitrix24_task"
+   },
+   {
+    "file": "src/components/admin/telemetry/regras-alerta/regraAlertaModel.ts",
+    "call": "notify_email"
+   },
+   {
+    "file": "src/components/admin/telemetry/regras-alerta/regraAlertaModel.ts",
+    "call": "notify_n8n_webhook"
+   },
+   {
+    "file": "src/components/admin/telemetry/regras-alerta/regraAlertaModel.ts",
+    "call": "notify_slack"
+   },
+   {
+    "file": "src/components/admin/telemetry/regras-alerta/regraAlertaModel.ts",
+    "call": "notify_sms"
+   },
+   {
+    "file": "src/components/admin/telemetry/regras-alerta/regraAlertaModel.ts",
+    "call": "notify_whatsapp"
    },
    {
     "file": "src/components/asaas/AssinaturaDialog.tsx",
@@ -173395,6 +174773,7 @@
      "failed": [
       "compara:src/components/admin/CronJobsStatus.tsx",
       "compara:src/components/admin/WebhookSimulator.tsx",
+      "compara:src/components/admin/telemetry/regras-alerta/HistoricoEnviosTab.tsx",
       "compara:src/hooks/useAnomaliaDetectionRun.ts",
       "compara:src/pages/configuracoes/HistoricoNotificacoes.tsx",
       "compara:supabase/functions/calcular-slo-metrics-diario/index.ts",
@@ -173444,6 +174823,15 @@
      ],
      "SUBSCRIBED": [
       "compara:src/components/admin/telemetry/PerformanceAlertsPanel.tsx"
+     ],
+     "delivered": [
+      "compara:src/components/admin/telemetry/regras-alerta/HistoricoEnviosTab.tsx",
+      "compara:supabase/functions/whatsapp-webhook/index.ts"
+     ],
+     "sent": [
+      "compara:src/components/admin/telemetry/regras-alerta/HistoricoEnviosTab.tsx",
+      "escreve:src/pages/configuracoes/HistoricoNotificacoes.tsx",
+      "escreve:supabase/functions/notify-saved-filter/index.ts"
      ],
      "melhor": [
       "compara:src/components/analytics/BenchmarkingSetorial.tsx",
@@ -174033,6 +175421,7 @@
      "todos": [
       "compara:src/components/integracoes/WebhookReplayPanel.tsx",
       "compara:src/hooks/useNfeRecebidas.ts",
+      "compara:src/hooks/useRegrasAlerta.ts",
       "compara:supabase/functions/credito-analise/index.ts",
       "escreve:src/pages/tributario/NfeRecebidas.tsx",
       "escreve:src/pages/tributario/oportunidades-elisao/catalogo/catalogo-filtros.ts"
@@ -174345,10 +175734,6 @@
       "compara:src/pages/benchmarking/BenchmarkingConcorrentes.tsx",
       "escreve:src/pages/benchmarking/BenchmarkingConcorrentes.tsx"
      ],
-     "sent": [
-      "escreve:src/pages/configuracoes/HistoricoNotificacoes.tsx",
-      "escreve:supabase/functions/notify-saved-filter/index.ts"
-     ],
      "empty": [
       "compara:src/pages/configuracoes/filtros-salvos/Badges.tsx",
       "escreve:src/pages/configuracoes/filtros-salvos/helpers.ts"
@@ -174435,9 +175820,6 @@
       "compara:supabase/functions/verificar-conformidade-fiscal/index.ts"
      ],
      "read": [
-      "compara:supabase/functions/whatsapp-webhook/index.ts"
-     ],
-     "delivered": [
       "compara:supabase/functions/whatsapp-webhook/index.ts"
      ]
     },
@@ -175522,6 +176904,18 @@
     "etapa": {
      "preventiva": [
       "escreve:src/components/cobranca/ReguaCobrancaConfig.tsx"
+     ],
+     "form": [
+      "compara:src/components/tributario/regime-tributario/RegimeTributarioSection.tsx",
+      "escreve:src/components/tributario/regime-tributario/RegimeTributarioSection.tsx"
+     ],
+     "confirmar": [
+      "compara:src/components/tributario/regime-tributario/RegimeTributarioSection.tsx",
+      "escreve:src/components/tributario/regime-tributario/RegimeTributarioSection.tsx"
+     ],
+     "excluir": [
+      "compara:src/components/tributario/regime-tributario/RegimeTributarioSection.tsx",
+      "escreve:src/components/tributario/regime-tributario/RegimeTributarioSection.tsx"
      ]
     },
     "state": {
@@ -175569,6 +176963,15 @@
      ],
      "resolvidas": [
       "compara:src/hooks/useOverlayRejeicoesAuditoria.ts"
+     ],
+     "todos": [
+      "escreve:src/lib/tributario/beneficios/beneficio-fiscal.ts"
+     ],
+     "vigentes": [
+      "compara:src/lib/tributario/beneficios/beneficio-fiscal.ts"
+     ],
+     "encerrados": [
+      "compara:src/lib/tributario/beneficios/beneficio-fiscal.ts"
      ],
      "ok": [
       "escreve:src/lib/tributario/catalogos/resumo-mva.ts"
@@ -175685,6 +177088,7 @@
    "manager",
    "operacional",
    "operator",
+   "papel",
    "r",
    "role",
    "user",
@@ -193143,6 +194547,14 @@
    },
    {
     "kind": "status",
+    "msg": "valor `delivered` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/components/admin/telemetry/regras-alerta/HistoricoEnviosTab.tsx",
+     "compara:supabase/functions/whatsapp-webhook/index.ts"
+    ]
+   },
+   {
+    "kind": "status",
     "msg": "valor `melhor` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/components/analytics/BenchmarkingSetorial.tsx",
@@ -193628,13 +195040,6 @@
    },
    {
     "kind": "status",
-    "msg": "valor `delivered` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:supabase/functions/whatsapp-webhook/index.ts"
-    ]
-   },
-   {
-    "kind": "status",
     "msg": "valor `intro` para `step` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/components/auth/TwoFactorSetup.tsx"
@@ -193659,6 +195064,22 @@
     "msg": "valor `result` para `step` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/components/contabilidade/ImportLancamentosCSVDialog.tsx"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `confirmar` para `etapa` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/components/tributario/regime-tributario/RegimeTributarioSection.tsx",
+     "escreve:src/components/tributario/regime-tributario/RegimeTributarioSection.tsx"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `excluir` para `etapa` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/components/tributario/regime-tributario/RegimeTributarioSection.tsx",
+     "escreve:src/components/tributario/regime-tributario/RegimeTributarioSection.tsx"
     ]
    },
    {
@@ -200224,7 +201645,7 @@
   },
   "src/components/__tests__/confirmacao-exclusao.supabase.test.tsx": {
    "path": "src/components/__tests__/confirmacao-exclusao.supabase.test.tsx",
-   "lines": 212,
+   "lines": 213,
    "is_test": true,
    "doc": "E-117 - excluir só depois de confirmar, nos componentes que apagam direto pelo cliente Supabase: a lixeira abre o ConfirmDialog e o DELETE só sai no botão de confirmação; \"Cancelar\" não dispara DELETE.",
    "tests": [
@@ -201571,6 +202992,25 @@
     ";\nimport { Switch } from "
    ]
   },
+  "src/components/admin/sso/SSOUserGroupsTab.tsx": {
+   "path": "src/components/admin/sso/SSOUserGroupsTab.tsx",
+   "lines": 183,
+   "exports": [
+    "function SSOUserGroupsTab"
+   ],
+   "params": [
+    {
+     "name": "TODOS",
+     "value": "'todos'"
+    }
+   ],
+   "role_checks": [
+    "papel"
+   ],
+   "rule_comments": [
+    "* Aba somente leitura: quem recebeu qual papel via SSO e por quê (auditoria de acesso). */"
+   ]
+  },
   "src/components/admin/sso/SSOWizardDialog.helpers.ts": {
    "path": "src/components/admin/sso/SSOWizardDialog.helpers.ts",
    "lines": 6,
@@ -201717,6 +203157,19 @@
    ],
    "side_effects": [
     "invoke("
+   ]
+  },
+  "src/components/admin/sso/__tests__/SSOUserGroupsTab.test.tsx": {
+   "path": "src/components/admin/sso/__tests__/SSOUserGroupsTab.test.tsx",
+   "lines": 171,
+   "is_test": true,
+   "tests": [
+    "SSOUserGroupsTab",
+    "lista usuário, provedor, grupos, grupo casado e papel; omite provedor sem acesso",
+    "filtra por papel",
+    "filtra por provedor e mostra aviso quando nada casa",
+    "estado vazio explica que o SSO ainda não está ativo",
+    "erro de consulta não vira estado vazio"
    ]
   },
   "src/components/admin/sso/sandbox/ClaimFocusCard.tsx": {
@@ -202119,6 +203572,19 @@
     ".gte('created_at', new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString());"
    ]
   },
+  "src/components/admin/telemetry/RegrasAlertaPanel.tsx": {
+   "path": "src/components/admin/telemetry/RegrasAlertaPanel.tsx",
+   "lines": 139,
+   "exports": [
+    "function RegrasAlertaPanel"
+   ],
+   "errors": [
+    " className="
+   ],
+   "rule_comments": [
+    "entregas (public.alerts_sent, somente leitura). As ações exibidas seguem as"
+   ]
+  },
   "src/components/admin/telemetry/RetentionHistoryPanel.tsx": {
    "path": "src/components/admin/telemetry/RetentionHistoryPanel.tsx",
    "lines": 234,
@@ -202267,6 +203733,39 @@
     "resolve alerta com p_alert_id"
    ]
   },
+  "src/components/admin/telemetry/__tests__/RegrasAlertaPanel.test.tsx": {
+   "path": "src/components/admin/telemetry/__tests__/RegrasAlertaPanel.test.tsx",
+   "lines": 393,
+   "is_test": true,
+   "errors": [
+    ")).toHaveTextContent("
+   ],
+   "tests": [
+    "RegrasAlertaPanel",
+    "lista as regras da empresa ativa filtrando por empresa_id",
+    "mostra estado vazio",
+    "mostra erro de carga com botão de nova tentativa",
+    "cria regra com payload validado e empresa_id da empresa ativa",
+    "bloqueia o envio com dados inválidos e não escreve no banco",
+    "traduz violação da unicidade (tipo + canal) em mensagem clara",
+    "edita a regra enviando update filtrado por id e empresa",
+    "desativa a regra pelo interruptor",
+    "trata UPDATE barrado pela RLS (0 linhas) como erro",
+    "exclui só depois da confirmação",
+    "trata DELETE barrado pela RLS (0 linhas) como erro, sem toast de sucesso",
+    "operator cria e edita, mas não vê o botão de excluir (RLS: DELETE só admin/manager)",
+    "manager exclui; papel normalizado (financeiro) sem manager não escreve",
+    "ignora papéis inativos ou expirados no gate",
+    "RegrasAlertaPanel — histórico de envios",
+    "lista envios do alerta pai da empresa ativa, somente leitura",
+    "mostra vazio e erro",
+    "aplica filtro de status na consulta",
+    "papel sem leitura não consulta alerts_sent"
+   ],
+   "side_effects": [
+    "notify_email"
+   ]
+  },
   "src/components/admin/telemetry/__tests__/RetentionPoliciesPanel.test.tsx": {
    "path": "src/components/admin/telemetry/__tests__/RetentionPoliciesPanel.test.tsx",
    "lines": 113,
@@ -202363,6 +203862,145 @@
     "adiciona week válida e remove quando null",
     "ignora week inválida silenciosamente",
     "preserva params não relacionados"
+   ]
+  },
+  "src/components/admin/telemetry/regras-alerta/HistoricoEnviosTab.tsx": {
+   "path": "src/components/admin/telemetry/regras-alerta/HistoricoEnviosTab.tsx",
+   "lines": 142,
+   "exports": [
+    "function HistoricoEnviosTab"
+   ],
+   "errors": [
+    " className="
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "failed",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "delivered",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "sent",
+     "kind": "compara"
+    }
+   ]
+  },
+  "src/components/admin/telemetry/regras-alerta/RegraAlertaFormDialog.tsx": {
+   "path": "src/components/admin/telemetry/regras-alerta/RegraAlertaFormDialog.tsx",
+   "lines": 299,
+   "exports": [
+    "function RegraAlertaFormDialog"
+   ],
+   "errors": [
+    " className="
+   ],
+   "html_constraints": [
+    {
+     "field": "regra-intervalo",
+     "rules": "min"
+    }
+   ],
+   "side_effects": [
+    "notify_bitrix24_task",
+    "notify_email",
+    "notify_n8n_webhook",
+    "notify_slack",
+    "notify_sms",
+    "notify_whatsapp"
+   ]
+  },
+  "src/components/admin/telemetry/regras-alerta/RegrasAlertaLista.tsx": {
+   "path": "src/components/admin/telemetry/regras-alerta/RegrasAlertaLista.tsx",
+   "lines": 125,
+   "exports": [
+    "function RegrasAlertaLista"
+   ],
+   "side_effects": [
+    "notify_bitrix24_task",
+    "notify_email",
+    "notify_n8n_webhook",
+    "notify_slack",
+    "notify_sms",
+    "notify_whatsapp"
+   ]
+  },
+  "src/components/admin/telemetry/regras-alerta/regraAlertaModel.ts": {
+   "path": "src/components/admin/telemetry/regras-alerta/regraAlertaModel.ts",
+   "lines": 243,
+   "exports": [
+    "type RegraAlerta",
+    "type RegraAlertaPayload",
+    "const TIPOS_ALERTA",
+    "const ROTULO_TIPO",
+    "const CANAIS",
+    "const ROTULO_CANAL",
+    "interface RegraAlertaForm",
+    "const FORM_VAZIO",
+    "function formDaRegra",
+    "function listaDeTexto",
+    "type ErrosRegra",
+    "type ResultadoValidacao",
+    "function validarRegra"
+   ],
+   "zod": [
+    {
+     "name": "telefone",
+     "kind": "string",
+     "body": "",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "email",
+     "kind": "string",
+     "body": "",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "esquema",
+     "kind": "object",
+     "body": "{ name: z.string().trim().min(1, 'Informe o nome da regra').max(120, 'Máximo de 120 caracteres'), alert_type: z.enum(TIPOS_ALERTA), channel: z.enum(CANAIS), min_interval_seconds: z .number({ error: 'Informe um número' }) .int('Use um número inteiro') .min(0, 'Não pode ser negativo') .max(604800, 'Máximo de 7 dias (604800 s)'), message_template: z.string().max(2000, 'Máximo de 2000 caracteres'), recipients: z.array(z.string().max(200)), whatsapp_numbers: z.array(telefone), email_addresses: z.array(email), slack_channels: z.array(z.string().max(80)), sms_numbers: z.array(telefone), bitrix24_user_ids: z.array(z.number().int().positive('ID do Bitrix24 inválido')), n8n_webhook_url: z .string() .trim() .refine((v) => v === '' || /^https:\\/\\/\\S+$/.test(v), 'Use uma URL https://'), }",
+     "refines": [
+      "Use uma URL https://"
+     ],
+     "chain": []
+    }
+   ],
+   "enums": [
+    {
+     "name": "TIPOS_ALERTA",
+     "values": "'DRIVER_BLOCKED', 'ROUTE_DEVIATION', 'DRIVER_STOPPED', 'LATE_DELIVERY', 'APPROVAL_REQUIRED', 'ORDER_CANCELLED',"
+    },
+    {
+     "name": "CANAIS",
+     "values": "'whatsapp', 'email', 'slack', 'sms', 'bitrix24', 'n8n'"
+    }
+   ],
+   "rule_comments": [
+    "* Estado do formulário: listas e JSON ficam como texto até a validação. */"
+   ],
+   "calc_fns": [
+    {
+     "name": "validarRegra",
+     "params": "f: RegraAlertaForm",
+     "body": "const r = esquema.safeParse({ name: f.name, alert_type: f.alert_type, channel: f.channel, min_interval_seconds: f.min_interval_seconds.trim() === '' ? Number.NaN : Number(f.min_interval_seconds), message_template: f.message_template, recipients: listaDeTexto(f.recipients), whatsapp_numbers: listaDeTexto(f.whatsapp_numbers).map(soDigitos), email_addresses: listaDeTexto(f.email_addresses), slack_channels: listaDeTexto(f.slack_channels), sms_numbers: listaDeTexto(f.sms_numbers).map(soDigitos), bitr …"
+    }
+   ],
+   "side_effects": [
+    "notify_",
+    "notify_bitrix24_task",
+    "notify_email",
+    "notify_n8n_webhook",
+    "notify_slack",
+    "notify_sms",
+    "notify_whatsapp"
    ]
   },
   "src/components/admin/telemetry/weekly-trend/SparklineCards.tsx": {
@@ -204579,7 +206217,7 @@
   },
   "src/components/clientes/ClienteForm.tsx": {
    "path": "src/components/clientes/ClienteForm.tsx",
-   "lines": 327,
+   "lines": 334,
    "exports": [
     "function ClienteForm"
    ],
@@ -209559,7 +211197,7 @@
   },
   "src/components/contas-pagar/ContaPagarFormFormulario.tsx": {
    "path": "src/components/contas-pagar/ContaPagarFormFormulario.tsx",
-   "lines": 241,
+   "lines": 234,
    "exports": [
     "function ContaPagarFormFormulario"
    ]
@@ -210253,7 +211891,7 @@
   },
   "src/components/contas-receber/ContaReceberForm.tsx": {
    "path": "src/components/contas-receber/ContaReceberForm.tsx",
-   "lines": 437,
+   "lines": 440,
    "exports": [
     "function ContaReceberForm"
    ],
@@ -211251,6 +212889,61 @@
     "user"
    ]
   },
+  "src/components/custom-fields/CamposPersonalizados.tsx": {
+   "path": "src/components/custom-fields/CamposPersonalizados.tsx",
+   "lines": 219,
+   "exports": [
+    "function CamposPersonalizados"
+   ],
+   "errors": [
+    " className="
+   ],
+   "rule_comments": [
+    "* Enter dentro do campo não pode submeter o formulário da entidade que hospeda o bloco. */"
+   ],
+   "calc_fns": [
+    {
+     "name": "valorDe",
+     "params": "def: CustomFieldDefinition",
+     "body": ""
+    }
+   ]
+  },
+  "src/components/custom-fields/__tests__/CamposPersonalizados.test.tsx": {
+   "path": "src/components/custom-fields/__tests__/CamposPersonalizados.test.tsx",
+   "lines": 279,
+   "is_test": true,
+   "errors": [
+    ")).toHaveTextContent(\n      ",
+    "tabela inesperada ${tabela}"
+   ],
+   "tests": [
+    "CamposPersonalizados",
+    "não renderiza nem consulta no cadastro novo (sem entityId)",
+    "não renderiza nada quando a entidade não tem campos definidos (vazio)",
+    "mostra erro quando as definições não carregam",
+    "lista os campos com os valores já gravados e o botão começa desabilitado",
+    "bloqueia o salvamento com campo obrigatório vazio e valor inválido por tipo",
+    "grava só os campos alterados, normalizados, e confirma por toast",
+    "Enter num campo não submete o formulário que hospeda o bloco",
+    "trata como erro quando a RLS barra a escrita sem erro (0 linhas devolvidas)",
+    "trata erro do banco no salvamento",
+    "campo de seleção lista só opções válidas e grava a escolhida",
+    "limpar valor opcional grava null"
+   ]
+  },
+  "src/components/custom-fields/__tests__/integracao-formularios.test.tsx": {
+   "path": "src/components/custom-fields/__tests__/integracao-formularios.test.tsx",
+   "lines": 146,
+   "is_test": true,
+   "doc": "Integração: os formulários de EDIÇÃO de cliente e fornecedor hospedam o bloco \"Campos personalizados\" (e o cadastro novo não).",
+   "tests": [
+    "Campos personalizados nos formulários de edição",
+    "ClienteForm (edição) mostra os campos e grava com entity_id do cliente",
+    "FornecedorForm (edição) mostra os campos e grava com entity_id do fornecedor",
+    "cadastro novo não mostra o bloco nem consulta definições"
+   ]
+  },
   "src/components/dashboard/AlertasCatalogosFiscaisCard.tsx": {
    "path": "src/components/dashboard/AlertasCatalogosFiscaisCard.tsx",
    "lines": 132,
@@ -212200,7 +213893,7 @@
   },
   "src/components/empresas/EmpresaForm.tsx": {
    "path": "src/components/empresas/EmpresaForm.tsx",
-   "lines": 412,
+   "lines": 414,
    "exports": [
     "function EmpresaForm"
    ],
@@ -213171,7 +214864,7 @@
   },
   "src/components/fornecedores/FornecedorForm.tsx": {
    "path": "src/components/fornecedores/FornecedorForm.tsx",
-   "lines": 306,
+   "lines": 313,
    "exports": [
     "function FornecedorForm"
    ],
@@ -217398,6 +219091,23 @@
     "1"
    ]
   },
+  "src/components/security/IpWhitelistDialog.tsx": {
+   "path": "src/components/security/IpWhitelistDialog.tsx",
+   "lines": 118,
+   "exports": [
+    "function IpWhitelistDialog"
+   ]
+  },
+  "src/components/security/IpWhitelistPanel.tsx": {
+   "path": "src/components/security/IpWhitelistPanel.tsx",
+   "lines": 170,
+   "exports": [
+    "function IpWhitelistPanel"
+   ],
+   "errors": [
+    " className="
+   ]
+  },
   "src/components/security/KnownDevicesPanel.tsx": {
    "path": "src/components/security/KnownDevicesPanel.tsx",
    "lines": 171,
@@ -217422,6 +219132,27 @@
     "Erro ao desbloquear IP",
     "Erro ao limpar logs",
     "Informe o endereço IP"
+   ]
+  },
+  "src/components/security/__tests__/IpWhitelistPanel.test.tsx": {
+   "path": "src/components/security/__tests__/IpWhitelistPanel.test.tsx",
+   "lines": 184,
+   "is_test": true,
+   "errors": [
+    ")).toBeTruthy();\n  });\n\n  it("
+   ],
+   "doc": "`ip_whitelist` não tinha tela. Cobre lista, vazio, erro, criação com payload validado, toggle, exclusão com confirmação, 0 linhas por RLS tratado como erro e o gate de papel (só admin edita; os demais só leem).",
+   "tests": [
+    "IpWhitelistPanel",
+    "lista IP, CIDR, descrição e avisa que a lista é só cadastro",
+    "mostra estado vazio",
+    "mostra erro de carregamento",
+    "valida o formulário e não envia IP inválido",
+    "cria com payload normalizado e quem adicionou",
+    "alterna is_active com update filtrado por id",
+    "exclui só depois de confirmar",
+    "trata 0 linhas afetadas (RLS) como erro, sem anunciar sucesso",
+    "não-admin só lê: sem adicionar, toggle nem excluir"
    ]
   },
   "src/components/security/rate-limit/BlockIpDialog.tsx": {
@@ -217916,7 +219647,7 @@
   },
   "src/components/tributario/benchmarks/AbasCatalogosFiscais.tsx": {
    "path": "src/components/tributario/benchmarks/AbasCatalogosFiscais.tsx",
-   "lines": 21,
+   "lines": 22,
    "exports": [
     "type AbaCatalogos",
     "function AbasCatalogosFiscais"
@@ -217924,7 +219655,7 @@
    "enums": [
     {
      "name": "AbaCatalogos",
-     "values": "coerencia | benchmarks"
+     "values": "coerencia | benchmarks | beneficios"
     }
    ]
   },
@@ -217955,6 +219686,53 @@
     "admin cria: bloqueia inválido, mostra erros e envia o payload válido",
     "admin edita preenchendo p25/p75 e envia o update com o id",
     "admin encerra vigência só após confirmar, gravando vigencia_fim",
+    "admin exclui só após confirmar"
+   ]
+  },
+  "src/components/tributario/beneficios/BeneficioFiscalDialog.tsx": {
+   "path": "src/components/tributario/beneficios/BeneficioFiscalDialog.tsx",
+   "lines": 223,
+   "exports": [
+    "function BeneficioFiscalDialog"
+   ],
+   "params": [
+    {
+     "name": "SEM_UF",
+     "value": "'__sem_uf'"
+    }
+   ]
+  },
+  "src/components/tributario/beneficios/BeneficiosFiscaisTab.tsx": {
+   "path": "src/components/tributario/beneficios/BeneficiosFiscaisTab.tsx",
+   "lines": 318,
+   "exports": [
+    "function BeneficiosFiscaisTab"
+   ],
+   "params": [
+    {
+     "name": "TODOS",
+     "value": "'__todos'"
+    }
+   ],
+   "role_checks": [
+    "admin"
+   ]
+  },
+  "src/components/tributario/beneficios/__tests__/BeneficiosFiscaisTab.test.tsx": {
+   "path": "src/components/tributario/beneficios/__tests__/BeneficiosFiscaisTab.test.tsx",
+   "lines": 245,
+   "is_test": true,
+   "tests": [
+    "BeneficiosFiscaisTab",
+    "lista UF, nome/código, tipo, percentual, base legal, vigência e situação",
+    "marca como inativo o benefício encerrado e não oferece encerrar de novo",
+    "mostra carregando, erro e vazio",
+    "filtra por busca e por situação, e limpa os filtros quando nada corresponde",
+    "filtra por UF",
+    "não-admin só lê: sem criar, editar, encerrar nem excluir",
+    "admin cria: bloqueia inválido, mostra erros e envia o payload válido",
+    "admin edita e envia o update com o id",
+    "admin encerra vigência só após confirmar, gravando vigente_ate",
     "admin exclui só após confirmar"
    ]
   },
@@ -218077,6 +219855,13 @@
     }
    ]
   },
+  "src/components/tributario/consulta-rapida/BeneficiosUFLista.tsx": {
+   "path": "src/components/tributario/consulta-rapida/BeneficiosUFLista.tsx",
+   "lines": 51,
+   "exports": [
+    "function BeneficiosUFLista"
+   ]
+  },
   "src/components/tributario/consulta-rapida/OfflineBadge.tsx": {
    "path": "src/components/tributario/consulta-rapida/OfflineBadge.tsx",
    "lines": 39,
@@ -218116,6 +219901,16 @@
    "exports": [
     "interface ResultBlockProps",
     "function ResultBlock"
+   ]
+  },
+  "src/components/tributario/consulta-rapida/__tests__/BeneficiosUFLista.test.tsx": {
+   "path": "src/components/tributario/consulta-rapida/__tests__/BeneficiosUFLista.test.tsx",
+   "lines": 56,
+   "is_test": true,
+   "tests": [
+    "BeneficiosUFLista",
+    "lista cada benefício retornado pela consulta com tipo, percentual, base legal e vigência",
+    "ignora entradas que não são registros"
    ]
   },
   "src/components/tributario/consulta-rapida/__tests__/OfflineBadge.test.ts": {
@@ -218826,6 +220621,250 @@
     ";\nimport { Badge } from "
    ],
    "doc": "RESULTADO DA SIMULAÇÃO PF — Lei 15.270/2025"
+  },
+  "src/components/tributario/projecao-reforma/ComparativoProjecoes.tsx": {
+   "path": "src/components/tributario/projecao-reforma/ComparativoProjecoes.tsx",
+   "lines": 74,
+   "exports": [
+    "function ComparativoProjecoes"
+   ],
+   "doc": "Comparação simples, lado a lado, entre duas projeções salvas (por ano)."
+  },
+  "src/components/tributario/projecao-reforma/ProjecoesSalvasCard.tsx": {
+   "path": "src/components/tributario/projecao-reforma/ProjecoesSalvasCard.tsx",
+   "lines": 152,
+   "exports": [
+    "function ProjecoesSalvasCard"
+   ],
+   "errors": [
+    ";\nimport { Button } from ",
+    "Não foi possível excluir: ${err.message}"
+   ],
+   "doc": "Seção \"Projeções salvas\": listar, abrir (recarregar parâmetros), excluir e comparar duas."
+  },
+  "src/components/tributario/projecao-reforma/SalvarProjecaoButton.tsx": {
+   "path": "src/components/tributario/projecao-reforma/SalvarProjecaoButton.tsx",
+   "lines": 116,
+   "exports": [
+    "function SalvarProjecaoButton"
+   ],
+   "errors": [
+    " className=",
+    "Não foi possível salvar a projeção: ${err.message}"
+   ],
+   "html_constraints": [
+    {
+     "field": "rotulo-projecao",
+     "rules": "max"
+    }
+   ],
+   "doc": "Botão \"Salvar projeção\": grava o resultado do cálculo atual para a empresa ativa."
+  },
+  "src/components/tributario/regime-tributario/RegimeTributarioFormDialog.tsx": {
+   "path": "src/components/tributario/regime-tributario/RegimeTributarioFormDialog.tsx",
+   "lines": 171,
+   "exports": [
+    "function RegimeTributarioFormDialog"
+   ],
+   "errors": [
+    " className="
+   ],
+   "html_constraints": [
+    {
+     "field": "regime-data-inicio",
+     "rules": "type=date"
+    }
+   ]
+  },
+  "src/components/tributario/regime-tributario/RegimeTributarioSection.tsx": {
+   "path": "src/components/tributario/regime-tributario/RegimeTributarioSection.tsx",
+   "lines": 224,
+   "exports": [
+    "function RegimeTributarioSection"
+   ],
+   "errors": [
+    ";\nimport { Badge } from "
+   ],
+   "status_values": [
+    {
+     "field": "etapa",
+     "value": "form",
+     "kind": "escreve"
+    },
+    {
+     "field": "etapa",
+     "value": "confirmar",
+     "kind": "escreve"
+    },
+    {
+     "field": "etapa",
+     "value": "excluir",
+     "kind": "escreve"
+    },
+    {
+     "field": "etapa",
+     "value": "form",
+     "kind": "escreve"
+    },
+    {
+     "field": "etapa",
+     "value": "form",
+     "kind": "escreve"
+    },
+    {
+     "field": "etapa",
+     "value": "excluir",
+     "kind": "escreve"
+    },
+    {
+     "field": "etapa",
+     "value": "confirmar",
+     "kind": "escreve"
+    },
+    {
+     "field": "etapa",
+     "value": "form",
+     "kind": "escreve"
+    },
+    {
+     "field": "etapa",
+     "value": "confirmar",
+     "kind": "compara"
+    },
+    {
+     "field": "etapa",
+     "value": "excluir",
+     "kind": "compara"
+    },
+    {
+     "field": "etapa",
+     "value": "form",
+     "kind": "compara"
+    },
+    {
+     "field": "etapa",
+     "value": "confirmar",
+     "kind": "compara"
+    },
+    {
+     "field": "etapa",
+     "value": "excluir",
+     "kind": "compara"
+    }
+   ],
+   "role_checks": [
+    "financeiro"
+   ]
+  },
+  "src/components/tributario/regime-tributario/regimeTributario.helpers.ts": {
+   "path": "src/components/tributario/regime-tributario/regimeTributario.helpers.ts",
+   "lines": 143,
+   "exports": [
+    "type RegimeTributarioRow",
+    "const REGIMES_TRIBUTARIOS",
+    "type RegimeValue",
+    "function normalizarRegime",
+    "function regimeCanonico",
+    "function nomeDoRegime",
+    "function alteraCadastroDaEmpresa",
+    "const regimeFormSchema",
+    "type RegimeFormValues",
+    "type RegimePayload",
+    "type ErrosFormulario",
+    "interface ResultadoValidacao",
+    "function validarFormulario",
+    "function valoresIniciais",
+    "function valoresDoPayload",
+    "function formatarData",
+    "function formatarPercentual"
+   ],
+   "zod": [
+    {
+     "name": "percentual",
+     "kind": "string",
+     "body": "",
+     "refines": [],
+     "chain": [
+      "transform"
+     ]
+    },
+    {
+     "name": "regimeFormSchema",
+     "kind": "object",
+     "body": "{ regime: z.enum(VALORES, { error: 'Selecione o regime tributário.' }), reducao_cbs: percentual, reducao_ibs: percentual, data_inicio: z .string() .regex(/^\\d{4}-\\d{2}-\\d{2}$/, 'Informe a data de início da vigência.') .refine((v) => !Number.isNaN(Date.parse(`${v}T00:00:00Z`)), 'Data de início inválida.'), ativo: z.boolean(), }",
+     "refines": [
+      "Data de início inválida."
+     ],
+     "chain": []
+    }
+   ],
+   "enums": [
+    {
+     "name": "REGIMES_TRIBUTARIOS",
+     "values": "{ value: 'mei', nome: 'MEI' }, { value: 'simples_nacional', nome: 'Simples Nacional' }, { value: 'lucro_presumido', nome: 'Lucro Presumido' }, { value: 'lucro_real', nome: 'Lucro Real' }, { value: 'arbitrado', nome: 'Arbitrado' },"
+    }
+   ],
+   "rule_comments": [
+    "(mesma regra de `sync_regime_tributario_empresa`), senão o trigger não propaga o regime."
+   ],
+   "calc_fns": [
+    {
+     "name": "validarFormulario",
+     "params": "values: RegimeFormValues",
+     "body": "const r = regimeFormSchema.safeParse(values); if (!r.success) { const erros: ErrosFormulario = {}; for (const issue of r.error.issues) { const campo = issue.path[0] as keyof RegimeFormValues | undefined; if (campo && !erros[campo]) erros[campo] = issue.message; } return { erros }; } const d = r.data; return { payload: { regime_nome: nomeDoRegime(d.regime), reducao_cbs: d.reducao_cbs, reducao_ibs: d.reducao_ibs, data_inicio: d.data_inicio, ativo: d.ativo, }, };"
+    },
+    {
+     "name": "valoresIniciais",
+     "params": "row?: RegimeTributarioRow | null",
+     "body": "return { regime: regimeCanonico(row?.regime_nome) ?? '', reducao_cbs: row?.reducao_cbs != null ? String(row.reducao_cbs) : '', reducao_ibs: row?.reducao_ibs != null ? String(row.reducao_ibs) : '', data_inicio: row?.data_inicio ?? '', ativo: row?.ativo ?? true, };"
+    },
+    {
+     "name": "valoresDoPayload",
+     "params": "p: RegimePayload",
+     "body": "return { regime: regimeCanonico(p.regime_nome) ?? '', reducao_cbs: p.reducao_cbs != null ? String(p.reducao_cbs) : '', reducao_ibs: p.reducao_ibs != null ? String(p.reducao_ibs) : '', data_inicio: p.data_inicio, ativo: p.ativo, };"
+    }
+   ]
+  },
+  "src/components/tributario/regime-tributario/__tests__/RegimeTributarioSection.test.tsx": {
+   "path": "src/components/tributario/regime-tributario/__tests__/RegimeTributarioSection.test.tsx",
+   "lines": 296,
+   "is_test": true,
+   "params": [
+    {
+     "name": "EMP",
+     "value": "'emp-1'"
+    }
+   ],
+   "rule_comments": [
+    "validação: submit vazio não grava nem confirma"
+   ],
+   "tests": [
+    "RegimeTributarioSection",
+    "lista o histórico filtrado pela empresa e mostra o regime atual do cadastro",
+    "mostra estado vazio",
+    "mostra erro de carga com botão de nova tentativa",
+    "esconde ações de escrita para papel sem permissão",
+    "cria regime só depois de validar e confirmar o efeito sobre o cadastro da empresa",
+    "voltar na confirmação reabre o formulário com os dados digitados",
+    "edita enviando UPDATE filtrado por id e empresa",
+    "registro inativo avisa que não altera o cadastro da empresa",
+    "UPDATE barrado pela RLS (0 linhas, sem erro) vira erro na UI",
+    "exclui somente após confirmação",
+    "DELETE barrado pela RLS (0 linhas) vira erro na UI"
+   ]
+  },
+  "src/components/tributario/regime-tributario/__tests__/regimeTributario.helpers.test.ts": {
+   "path": "src/components/tributario/regime-tributario/__tests__/regimeTributario.helpers.test.ts",
+   "lines": 69,
+   "is_test": true,
+   "tests": [
+    "regimeTributario.helpers",
+    "normaliza o nome como o trigger sync_regime_tributario_empresa",
+    "só registro ativo com regime padrão altera o cadastro da empresa",
+    "valida e converte o formulário em payload (percentuais vazios viram null)",
+    "rejeita regime vazio, percentual fora de 0-100 e data ausente",
+    "formata data e percentual"
+   ]
   },
   "src/components/tributario/relatorios/RelatorioAnualTributarioPDF.ts": {
    "path": "src/components/tributario/relatorios/RelatorioAnualTributarioPDF.ts",
@@ -223118,6 +225157,55 @@
     "useExcluirBenchmarkSetorial"
    ]
   },
+  "src/hooks/useBeneficiosFiscais.ts": {
+   "path": "src/hooks/useBeneficiosFiscais.ts",
+   "lines": 128,
+   "exports": [
+    "function mensagemErroBeneficio",
+    "function useBeneficiosFiscais",
+    "function useCriarBeneficioFiscal",
+    "function useAtualizarBeneficioFiscal",
+    "function useExcluirBeneficioFiscal"
+   ],
+   "tables": [
+    {
+     "table": "beneficios_fiscais",
+     "op": "select"
+    },
+    {
+     "table": "beneficios_fiscais",
+     "op": "insert,select"
+    },
+    {
+     "table": "beneficios_fiscais",
+     "op": "select,update"
+    },
+    {
+     "table": "beneficios_fiscais",
+     "op": "delete,select"
+    }
+   ],
+   "table_cols": {
+    "beneficios_fiscais": [
+     "id"
+    ]
+   },
+   "errors": [
+    "Sem permissão para ${acao}: nenhum registro foi alterado."
+   ],
+   "role_checks": [
+    "admin"
+   ],
+   "rule_comments": [
+    "* Traduz violações de constraint do Postgres em mensagem de negócio. */"
+   ],
+   "hooks": [
+    "useBeneficiosFiscais",
+    "useCriarBeneficioFiscal",
+    "useAtualizarBeneficioFiscal",
+    "useExcluirBeneficioFiscal"
+   ]
+  },
   "src/hooks/useBitrix24.ts": {
    "path": "src/hooks/useBitrix24.ts",
    "lines": 308,
@@ -225543,14 +227631,18 @@
   },
   "src/hooks/useCustomFields.ts": {
    "path": "src/hooks/useCustomFields.ts",
-   "lines": 115,
+   "lines": 177,
    "exports": [
     "type EntityType",
     "type FieldType",
     "interface CustomFieldDefinition",
     "function useCustomFieldDefinitions",
     "function useSaveCustomFieldDefinition",
-    "function useDeleteCustomFieldDefinition"
+    "function useDeleteCustomFieldDefinition",
+    "interface CustomFieldValue",
+    "function useCustomFieldValues",
+    "interface SaveCustomFieldValueInput",
+    "function useSaveCustomFieldValue"
    ],
    "tables": [
     {
@@ -225568,6 +227660,14 @@
     {
      "table": "custom_field_definitions",
      "op": "update"
+    },
+    {
+     "table": "custom_field_values",
+     "op": "select"
+    },
+    {
+     "table": "custom_field_values",
+     "op": "select,upsert"
     }
    ],
    "table_cols": {
@@ -225575,8 +227675,18 @@
      "active",
      "empresa_id",
      "id"
+    ],
+    "custom_field_values": [
+     "definition_id",
+     "entity_id",
+     "field_value",
+     "id"
     ]
    },
+   "errors": [
+    "Não foi possível salvar os campos personalizados",
+    "Sem permissão para gravar os campos personalizados"
+   ],
    "enums": [
     {
      "name": "EntityType",
@@ -225590,7 +227700,9 @@
    "hooks": [
     "useCustomFieldDefinitions",
     "useSaveCustomFieldDefinition",
-    "useDeleteCustomFieldDefinition"
+    "useDeleteCustomFieldDefinition",
+    "useCustomFieldValues",
+    "useSaveCustomFieldValue"
    ]
   },
   "src/hooks/useDRETributaria.ts": {
@@ -228136,6 +230248,53 @@
     "useIpMaskPreference"
    ]
   },
+  "src/hooks/useIpWhitelist.ts": {
+   "path": "src/hooks/useIpWhitelist.ts",
+   "lines": 78,
+   "exports": [
+    "interface IpWhitelistRow",
+    "function useIpWhitelist"
+   ],
+   "tables": [
+    {
+     "table": "ip_whitelist",
+     "op": "select"
+    },
+    {
+     "table": "ip_whitelist",
+     "op": "insert,select"
+    },
+    {
+     "table": "ip_whitelist",
+     "op": "select,update"
+    },
+    {
+     "table": "ip_whitelist",
+     "op": "delete,select"
+    }
+   ],
+   "table_cols": {
+    "ip_whitelist": [
+     "id"
+    ]
+   },
+   "params": [
+    {
+     "name": "SEM_LINHAS",
+     "value": "'Sem permissão ou registro inexistente: nada foi alterado.'"
+    }
+   ],
+   "hooks": [
+    "useIpWhitelist"
+   ],
+   "calc_fns": [
+    {
+     "name": "invalidar",
+     "params": "",
+     "body": "queryClient.invalidateQueries({ queryKey: QUERY_KEY });"
+    }
+   ]
+  },
   "src/hooks/useIsolamentoTenant.ts": {
    "path": "src/hooks/useIsolamentoTenant.ts",
    "lines": 35,
@@ -230297,6 +232456,47 @@
     "useProfilesByIds"
    ]
   },
+  "src/hooks/useProjecoesReformaSalvas.ts": {
+   "path": "src/hooks/useProjecoesReformaSalvas.ts",
+   "lines": 81,
+   "exports": [
+    "function useProjecoesReformaSalvas"
+   ],
+   "tables": [
+    {
+     "table": "projecoes_reforma",
+     "op": "select"
+    },
+    {
+     "table": "projecoes_reforma",
+     "op": "insert,select"
+    },
+    {
+     "table": "projecoes_reforma",
+     "op": "delete"
+    }
+   ],
+   "table_cols": {
+    "projecoes_reforma": [
+     "empresa_id",
+     "id"
+    ]
+   },
+   "errors": [
+    "A projeção não foi gravada por completo (permissão negada pela empresa).",
+    "Nada foi excluído: sem permissão ou a projeção já foi removida."
+   ],
+   "params": [
+    {
+     "name": "CHAVE",
+     "value": "'projecoes-reforma'"
+    }
+   ],
+   "doc": "HOOK: PROJEÇÕES DA REFORMA TRIBUTÁRIA SALVAS CRUD de projecoes_reforma por empresa (RLS: empresa_acessivel, policy ALL).",
+   "hooks": [
+    "useProjecoesReformaSalvas"
+   ]
+  },
   "src/hooks/useProtestos.ts": {
    "path": "src/hooks/useProtestos.ts",
    "lines": 95,
@@ -230688,6 +232888,137 @@
    "hooks": [
     "useRegimesEspeciaisEmpresa",
     "useUpdateRegimeEspecial"
+   ]
+  },
+  "src/hooks/useRegimesTributariosEmpresa.ts": {
+   "path": "src/hooks/useRegimesTributariosEmpresa.ts",
+   "lines": 109,
+   "exports": [
+    "function useRegimesTributariosEmpresa"
+   ],
+   "tables": [
+    {
+     "table": "regimes_tributarios",
+     "op": "select"
+    },
+    {
+     "table": "empresas",
+     "op": "select"
+    },
+    {
+     "table": "regimes_tributarios",
+     "op": "select,update"
+    },
+    {
+     "table": "regimes_tributarios",
+     "op": "insert,select"
+    },
+    {
+     "table": "regimes_tributarios",
+     "op": "delete,select"
+    }
+   ],
+   "table_cols": {
+    "regimes_tributarios": [
+     "empresa_id",
+     "id"
+    ],
+    "empresas": [
+     "id",
+     "regime_tributario"
+    ]
+   },
+   "errors": [
+    "Erro ao excluir regime tributário: ",
+    "Erro ao salvar regime tributário: ",
+    "Selecione uma empresa."
+   ],
+   "doc": "HOOK: histórico de regimes tributários e reduções CBS/IBS por empresa (tabela regimes_tributarios). Atenção: o trigger trg_sync_regime_empresa propaga INSERT/UPDATE (ativo) para empresas.regime_tributario.",
+   "hooks": [
+    "useRegimesTributariosEmpresa"
+   ]
+  },
+  "src/hooks/useRegrasAlerta.ts": {
+   "path": "src/hooks/useRegrasAlerta.ts",
+   "lines": 178,
+   "exports": [
+    "function usePapeisAlerta",
+    "function useRegrasAlerta",
+    "function useSalvarRegraAlerta",
+    "function useAlternarRegraAlerta",
+    "function useExcluirRegraAlerta",
+    "interface FiltrosHistorico",
+    "function useHistoricoEnvios"
+   ],
+   "tables": [
+    {
+     "table": "user_roles",
+     "op": "select"
+    },
+    {
+     "table": "alert_configurations",
+     "op": "select"
+    },
+    {
+     "table": "alert_configurations",
+     "op": "select,update"
+    },
+    {
+     "table": "alert_configurations",
+     "op": "insert,select"
+    },
+    {
+     "table": "alert_configurations",
+     "op": "select,update"
+    },
+    {
+     "table": "alert_configurations",
+     "op": "delete,select"
+    },
+    {
+     "table": "alerts_sent",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "user_roles": [
+     "expires_at",
+     "is_active",
+     "role",
+     "user_id"
+    ],
+    "alert_configurations": [
+     "empresa_id",
+     "id"
+    ]
+   },
+   "errors": [
+    "A regra não foi criada."
+   ],
+   "params": [
+    {
+     "name": "LIMITE_HISTORICO",
+     "value": "200"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "todos",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "* Erro de negócio com mensagem pronta para a UI (PT-BR). */",
+    "* Histórico de entregas (somente leitura). `alerts_sent` não tem `empresa_id`:"
+   ],
+   "hooks": [
+    "usePapeisAlerta",
+    "useRegrasAlerta",
+    "useSalvarRegraAlerta",
+    "useAlternarRegraAlerta",
+    "useExcluirRegraAlerta",
+    "useHistoricoEnvios"
    ]
   },
   "src/hooks/useRegrasConciliacao.ts": {
@@ -232629,6 +234960,61 @@
     "useSsoProfileSyncEvents"
    ]
   },
+  "src/hooks/useSsoUserGroups.ts": {
+   "path": "src/hooks/useSsoUserGroups.ts",
+   "lines": 79,
+   "exports": [
+    "interface SsoUserGroup",
+    "const SSO_USER_GROUPS_LIMIT",
+    "function useSsoUserGroups"
+   ],
+   "tables": [
+    {
+     "table": "sso_providers",
+     "op": "select"
+    },
+    {
+     "table": "sso_user_groups",
+     "op": "select"
+    },
+    {
+     "table": "profiles",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "sso_providers": [
+     "id",
+     "nome",
+     "tipo"
+    ],
+    "sso_user_groups": [
+     "groups",
+     "last_synced_at",
+     "matched_group",
+     "matched_role",
+     "provider_id",
+     "user_id"
+    ],
+    "profiles": [
+     "email",
+     "full_name",
+     "user_id"
+    ]
+   },
+   "params": [
+    {
+     "name": "SSO_USER_GROUPS_LIMIT",
+     "value": "1000"
+    }
+   ],
+   "rule_comments": [
+    "* Grupos do IdP e papel concedido por usuário/provedor (somente leitura)."
+   ],
+   "hooks": [
+    "useSsoUserGroups"
+   ]
+  },
   "src/hooks/useStartupDiagnostic.ts": {
    "path": "src/hooks/useStartupDiagnostic.ts",
    "lines": 184,
@@ -233996,6 +236382,23 @@
     "atualizar filtra por id e falha quando a RLS barra (zero linhas)",
     "excluir remove por id e invalida a lista",
     "mensagemErroBenchmark traduz 23514 e preserva as demais"
+   ]
+  },
+  "src/hooks/__tests__/useBeneficiosFiscais.test.tsx": {
+   "path": "src/hooks/__tests__/useBeneficiosFiscais.test.tsx",
+   "lines": 177,
+   "is_test": true,
+   "tests": [
+    "useBeneficiosFiscais",
+    "lista da tabela, ordenada por UF e código, normalizando numeric em string",
+    "expõe o erro da consulta",
+    "criar grava o payload e invalida o catálogo e a consulta rápida",
+    "criar com código duplicado (23505) mostra mensagem de negócio",
+    "criar barrado por RLS (zero linhas) falha em vez de reportar sucesso",
+    "atualizar filtra por id e falha quando a RLS barra (zero linhas)",
+    "excluir remove por id e invalida o catálogo",
+    "excluir barrado por RLS (zero linhas) falha",
+    "mensagemErroBeneficio traduz 23514 e preserva as demais"
    ]
   },
   "src/hooks/__tests__/useBulkActions.test.ts": {
@@ -237207,6 +239610,43 @@
     }
    ]
   },
+  "src/lib/custom-field-values.ts": {
+   "path": "src/lib/custom-field-values.ts",
+   "lines": 80,
+   "exports": [
+    "const CUSTOM_FIELD_TEXT_MAX",
+    "type CustomFieldResult",
+    "function opcoesDoCampo",
+    "function validarValorCampo",
+    "function validarValoresCampos"
+   ],
+   "params": [
+    {
+     "name": "CUSTOM_FIELD_TEXT_MAX",
+     "value": "500"
+    }
+   ],
+   "rule_comments": [
+    "* Limite de texto livre de um campo personalizado. */"
+   ],
+   "calc_fns": [
+    {
+     "name": "dataValida",
+     "params": "valor: string",
+     "body": "const m = DATA_ISO.exec(valor); if (!m) return false; const [, ano, mes, dia] = m; const d = new Date(Date.UTC(Number(ano), Number(mes) - 1, Number(dia))); return ( d.getUTCFullYear() === Number(ano) && d.getUTCMonth() === Number(mes) - 1 && d.getUTCDate() === Number(dia) );"
+    },
+    {
+     "name": "validarValorCampo",
+     "params": "def: CustomFieldDefinition, bruto: string",
+     "body": "const valor = (bruto ?? '').trim(); if (valor === '') { if (def.required) return { ok: false, message: 'Campo obrigatório' }; return { ok: true, value: null }; } const r = schemaDoTipo(def).safeParse(valor); if (!r.success) return { ok: false, message: r.error.issues[0]?.message ?? 'Valor inválido' }; return { ok: true, value: r.data };"
+    },
+    {
+     "name": "validarValoresCampos",
+     "params": "defs: CustomFieldDefinition[], rascunho: Record<string, string>",
+     "body": "erros: Record<string, string>; valores: Record<string, string | null>"
+    }
+   ]
+  },
   "src/lib/edge-function-error.ts": {
    "path": "src/lib/edge-function-error.ts",
    "lines": 326,
@@ -237501,6 +239941,43 @@
     "O mascaramento é puramente de exibição — a string original deve ser usada"
    ],
    "doc": "Utilitários para mascarar endereços IP em listas e telas de detalhe. O mascaramento é puramente de exibição — a string original deve ser usada para qualquer filtro/busca para garantir que o usuário ainda encontre IPs conhecidos mesmo com a opção ativa."
+  },
+  "src/lib/ip-whitelist-schema.ts": {
+   "path": "src/lib/ip-whitelist-schema.ts",
+   "lines": 44,
+   "exports": [
+    "const ipWhitelistFormSchema",
+    "type IpWhitelistFormInput",
+    "type IpWhitelistFormData"
+   ],
+   "zod": [
+    {
+     "name": "ipSchema",
+     "kind": "string",
+     "body": "",
+     "refines": [],
+     "chain": [
+      "refine"
+     ]
+    },
+    {
+     "name": "cidrSchema",
+     "kind": "string",
+     "body": "",
+     "refines": [],
+     "chain": [
+      "refine",
+      "transform"
+     ]
+    },
+    {
+     "name": "ipWhitelistFormSchema",
+     "kind": "object",
+     "body": "{ ip_address: ipSchema, cidr_range: cidrSchema, description: z .string() .trim() .min(1, 'Informe uma descrição') .max(200, 'Descrição muito longa (máx. 200)'), }",
+     "refines": [],
+     "chain": []
+    }
+   ]
   },
   "src/lib/jspdf-lazy.ts": {
    "path": "src/lib/jspdf-lazy.ts",
@@ -238022,7 +240499,7 @@
   },
   "src/lib/query-keys.ts": {
    "path": "src/lib/query-keys.ts",
-   "lines": 166,
+   "lines": 172,
    "exports": [
     "type EscopoChave",
     "const queryKeys"
@@ -239282,6 +241759,22 @@
     "deve comparar valores monetários ignorando imprecisões mínimas"
    ]
   },
+  "src/lib/__tests__/custom-field-values.test.ts": {
+   "path": "src/lib/__tests__/custom-field-values.test.ts",
+   "lines": 74,
+   "is_test": true,
+   "tests": [
+    "validarValorCampo",
+    "vazio opcional vira null; vazio obrigatório é erro",
+    "texto aceita até 500 caracteres e apara espaços",
+    "número aceita vírgula decimal e rejeita lixo",
+    "data exige ISO real",
+    "select só aceita opção definida (ignora opções vazias da definição)",
+    "boolean só aceita true/false",
+    "validarValoresCampos",
+    "devolve erros por id e valores normalizados dos válidos"
+   ]
+  },
   "src/lib/__tests__/edge-function-error.fields.test.tsx": {
    "path": "src/lib/__tests__/edge-function-error.fields.test.tsx",
    "lines": 142,
@@ -240092,6 +242585,19 @@
     "IPv6 exótico curto passa incolume",
     "hostname não é modificado",
     "matchesIpFilter respeita o IP original mesmo com máscara"
+   ]
+  },
+  "src/lib/__tests__/ip-whitelist-schema.test.ts": {
+   "path": "src/lib/__tests__/ip-whitelist-schema.test.ts",
+   "lines": 46,
+   "is_test": true,
+   "tests": [
+    "ipWhitelistFormSchema",
+    "aceita IPv4 e normaliza CIDR vazio para null",
+    "aceita IPv6 e CIDR v4/v6, aparando espaços",
+    "recusa IP inválido %s",
+    "recusa CIDR inválido ou /0 %s",
+    "exige descrição e limita o tamanho"
    ]
   },
   "src/lib/__tests__/lancamentos-csv-importer.template.test.ts": {
@@ -244934,6 +247440,49 @@
     "return ((renda - PF_IRPFM_PISO_ANUAL) / 60_000) * 0.01;"
    ]
   },
+  "src/lib/tributario/projecao-reforma-salva.ts": {
+   "path": "src/lib/tributario/projecao-reforma-salva.ts",
+   "lines": 111,
+   "exports": [
+    "type ProjecaoReformaRow",
+    "const ANO_BASE_CARGA_ATUAL",
+    "const parametrosProjecaoSchema",
+    "const rotuloProjecaoSchema",
+    "interface ProjecaoSalva",
+    "function montarLinhasProjecao",
+    "function agruparProjecoes"
+   ],
+   "zod": [
+    {
+     "name": "percentual",
+     "kind": "number",
+     "body": "",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "parametrosProjecaoSchema",
+     "kind": "object",
+     "body": "{ faturamentoAnual: z.number().finite().positive('Informe um faturamento maior que zero.'), percentualServicos: percentual, percentualComercio: percentual.optional(), pisCofinsAtual: percentual.optional(), icmsAtual: percentual.optional(), issAtual: percentual.optional(), setor: z .enum(['geral', 'servicos', 'comercio', 'industria', 'saude', 'educacao', 'agro']) .optional(), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "rotuloProjecaoSchema",
+     "kind": "string",
+     "body": "",
+     "refines": [],
+     "chain": []
+    }
+   ],
+   "params": [
+    {
+     "name": "ANO_BASE_CARGA_ATUAL",
+     "value": "2025"
+    }
+   ],
+   "doc": "PROJEÇÃO REFORMA TRIBUTÁRIA — persistência (tabela projecoes_reforma) Cada projeção salva = 1 linha por ano (2026-2033), agrupadas por `detalhes.lote_id`."
+  },
   "src/lib/tributario/projecao-reforma.ts": {
    "path": "src/lib/tributario/projecao-reforma.ts",
    "lines": 175,
@@ -246515,6 +249064,23 @@
     "ignora valores não numéricos sem propagar NaN"
    ]
   },
+  "src/lib/tributario/__tests__/projecao-reforma-salva.test.ts": {
+   "path": "src/lib/tributario/__tests__/projecao-reforma-salva.test.ts",
+   "lines": 123,
+   "is_test": true,
+   "tests": [
+    "montarLinhasProjecao",
+    "gera uma linha por ano 2026-2033 dentro das constraints da tabela",
+    "mapeia o resultado do cálculo sem alterá-lo",
+    "guarda lote, rótulo e parâmetros em detalhes",
+    "agruparProjecoes",
+    "agrupa por lote, ordena anos e põe a mais recente primeiro",
+    "linha sem lote vira grupo próprio sem parâmetros",
+    "schemas",
+    "rejeita nome vazio e longo demais",
+    "rejeita faturamento zero e percentuais fora de 0-100"
+   ]
+  },
   "src/lib/tributario/__tests__/projecao-reforma-transicao.test.ts": {
    "path": "src/lib/tributario/__tests__/projecao-reforma-transicao.test.ts",
    "lines": 110,
@@ -246909,6 +249475,125 @@
     "formularioVazio inicia a vigência na data informada",
     "normalizarBenchmark converte numeric em string para number e preserva nulos",
     "formatarPct usa PT-BR e travessão para ausente"
+   ]
+  },
+  "src/lib/tributario/beneficios/beneficio-fiscal.ts": {
+   "path": "src/lib/tributario/beneficios/beneficio-fiscal.ts",
+   "lines": 318,
+   "exports": [
+    "const UFS_BENEFICIO",
+    "type UfBeneficio",
+    "const TIPOS_BENEFICIO",
+    "type TipoBeneficio",
+    "const TIPO_BENEFICIO_LABEL",
+    "const rotuloTipoBeneficio",
+    "interface BeneficioFiscal",
+    "const COLUNAS_BENEFICIO",
+    "interface BeneficioFormValues",
+    "interface BeneficioInput",
+    "function hojeIso",
+    "function beneficioVigente",
+    "function dataEncerramento",
+    "function podeEncerrar",
+    "const beneficioFormSchema",
+    "type ErrosBeneficioForm",
+    "type ResultadoBeneficioForm",
+    "function validarBeneficioForm",
+    "function formularioVazio",
+    "function formularioDe",
+    "function formatarPercentualBeneficio",
+    "function normalizarBeneficio",
+    "type FiltroSituacao",
+    "interface FiltrosBeneficio",
+    "const FILTROS_PADRAO",
+    "function filtrarBeneficios"
+   ],
+   "zod": [
+    {
+     "name": "percentualOpcional",
+     "kind": "string",
+     "body": "",
+     "refines": [],
+     "chain": [
+      "transform"
+     ]
+    },
+    {
+     "name": "criteriosJson",
+     "kind": "string",
+     "body": "",
+     "refines": [],
+     "chain": [
+      "transform"
+     ]
+    },
+    {
+     "name": "beneficioFormSchema",
+     "kind": "object",
+     "body": "{ codigo: z .string() .transform((s) => s.trim()) .pipe(z.string().min(2, 'Informe o código (mínimo 2 caracteres).').max(60, 'Máximo de 60.')), nome: z .string() .transform((s) => s.trim()) .pipe(z.string().min(2, 'Informe o nome (mínimo 2 caracteres).').max(200, 'Máximo de 200.')), uf: z.string().refine((v) => v === '' || (UFS_BENEFICIO as readonly string[]).includes(v), { message: 'UF inválida.', }), tipo: z.enum(TIPOS_BENEFICIO, { error: 'Selecione o tipo.' }), descricao: textoOpcional(2000), percentual: percentualOpcional, criterios: criteriosJson, base_legal: textoOpcional(500), vigente_de: z.string().regex(REGEX_DATA, 'Informe o início da vigência.'), vigente_ate: z.string().transform((s) => (s.trim() === '' ? null : s.trim())), }",
+     "refines": [
+      "UF inválida.",
+      "Data inválida."
+     ],
+     "chain": [
+      "superRefine"
+     ]
+    }
+   ],
+   "enums": [
+    {
+     "name": "FiltroSituacao",
+     "values": "todos | vigentes | encerrados"
+    },
+    {
+     "name": "TIPOS_BENEFICIO",
+     "values": "'CREDITO_PRESUMIDO', 'CREDITO_OUTORGADO', 'REDUCAO_BASE', 'ISENCAO', 'DIFERIMENTO', 'ALIQUOTA_ZERO', 'SUSPENSAO', 'FINANCIAMENTO', 'INCENTIVO_MUNICIPAL', 'OUTRO',"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "situacao",
+     "value": "todos",
+     "kind": "escreve"
+    },
+    {
+     "field": "situacao",
+     "value": "vigentes",
+     "kind": "compara"
+    },
+    {
+     "field": "situacao",
+     "value": "encerrados",
+     "kind": "compara"
+    }
+   ],
+   "calc_fns": [
+    {
+     "name": "validarBeneficioForm",
+     "params": "form: BeneficioFormValues",
+     "body": "const r = beneficioFormSchema.safeParse(form); if (r.success) { const d = r.data; return { ok: true, valor: { codigo: d.codigo, nome: d.nome, uf: d.uf === '' ? null : (d.uf as UfBeneficio), tipo: d.tipo, descricao: d.descricao, percentual: d.percentual, criterios: d.criterios, base_legal: d.base_legal, vigente_de: d.vigente_de, vigente_ate: d.vigente_ate, }, }; } const erros: ErrosBeneficioForm = {}; for (const issue of r.error.issues) { const campo = issue.path[0] as keyof BeneficioFormValues | …"
+    }
+   ]
+  },
+  "src/lib/tributario/beneficios/__tests__/beneficio-fiscal.test.ts": {
+   "path": "src/lib/tributario/beneficios/__tests__/beneficio-fiscal.test.ts",
+   "lines": 166,
+   "is_test": true,
+   "tests": [
+    "validarBeneficioForm",
+    "aceita, normaliza e converte percentual (0 a 100) para fração",
+    "percentual vazio vira null e UF vazia vira null",
+    "rejeita percentual fora de 0 a 100 e não numérico",
+    "exige código, nome e tipo do enum, e UF válida",
+    "valida a vigência (fim >= início, início obrigatório)",
+    "critérios: aceita objeto JSON, rejeita inválido, array e primitivo",
+    "vigência",
+    "beneficioVigente / podeEncerrar / dataEncerramento",
+    "formulário e formatação",
+    "formularioVazio usa hoje como início; formularioDe reconverte fração em %",
+    "formatarPercentualBeneficio",
+    "filtrarBeneficios",
+    "filtra por UF, sem UF, tipo, situação e busca sem acento"
    ]
   },
   "src/lib/tributario/calculadora/atividade-cnae.ts": {
@@ -251181,7 +253866,7 @@
   },
   "src/pages/AdminTelemetria.tsx": {
    "path": "src/pages/AdminTelemetria.tsx",
-   "lines": 408,
+   "lines": 412,
    "exports": [
     "function AdminTelemetriaPage"
    ],
@@ -253119,7 +255804,7 @@
   },
   "src/pages/Seguranca.tsx": {
    "path": "src/pages/Seguranca.tsx",
-   "lines": 112,
+   "lines": 128,
    "exports": [
     "function Seguranca"
    ]
@@ -253648,7 +256333,7 @@
   },
   "src/pages/__tests__/admin-telemetria-paineis-ligados.test.ts": {
    "path": "src/pages/__tests__/admin-telemetria-paineis-ligados.test.ts",
-   "lines": 43,
+   "lines": 44,
    "is_test": true,
    "doc": "Guarda contra orfao: 4 paineis de telemetria estavam prontos no disco (AcessosSuspeitos, CatalogosTributariosHealth, CatalogosTributariosHistory, CoberturaFiscalUF — 36 KB, 5 RPCs ja em producao) e NENHUM arquivo da aplicacao os importava. Nao havia rota, aba ou link: trabalho terminado e inalcancav …",
    "tests": [
@@ -253926,7 +256611,7 @@
   },
   "src/pages/admin/SSOAdmin.tsx": {
    "path": "src/pages/admin/SSOAdmin.tsx",
-   "lines": 98,
+   "lines": 107,
    "exports": [
     "function SSOAdmin"
    ]
@@ -254049,7 +256734,7 @@
   },
   "src/pages/admin/__tests__/SSOAdmin.escopo.test.tsx": {
    "path": "src/pages/admin/__tests__/SSOAdmin.escopo.test.tsx",
-   "lines": 128,
+   "lines": 129,
    "is_test": true,
    "routes": [
     {
@@ -255156,7 +257841,7 @@
   },
   "src/pages/tributario/CatalogosFiscais.tsx": {
    "path": "src/pages/tributario/CatalogosFiscais.tsx",
-   "lines": 438,
+   "lines": 441,
    "exports": [
     "function CatalogosFiscais"
    ],
@@ -255351,7 +258036,7 @@
   },
   "src/pages/tributario/IncentivosFiscais.tsx": {
    "path": "src/pages/tributario/IncentivosFiscais.tsx",
-   "lines": 29,
+   "lines": 32,
    "exports": [
     "function IncentivosFiscaisPage"
    ]
@@ -255807,12 +258492,12 @@
   },
   "src/pages/tributario/ProjecaoReforma.tsx": {
    "path": "src/pages/tributario/ProjecaoReforma.tsx",
-   "lines": 369,
+   "lines": 385,
    "exports": [
     "function ProjecaoReforma"
    ],
    "errors": [
-    ";\nimport { TrendingUp, AlertTriangle, ScrollText } from "
+    ";\nimport { toast } from "
    ],
    "doc": "PÁGINA: Projeção Reforma Tributária 2026-2033",
    "percents": [
@@ -256009,11 +258694,12 @@
   },
   "src/pages/tributario/__tests__/CatalogosFiscais.abas.test.tsx": {
    "path": "src/pages/tributario/__tests__/CatalogosFiscais.abas.test.tsx",
-   "lines": 38,
+   "lines": 54,
    "is_test": true,
    "tests": [
     "CatalogosFiscais: abas",
-    "abre em Coerência e alcança a aba Benchmarks setoriais pela navegação da página"
+    "abre em Coerência e alcança a aba Benchmarks setoriais pela navegação da página",
+    "alcança a aba Benefícios fiscais e volta sem manter o conteúdo montado"
    ]
   },
   "src/pages/tributario/__tests__/OperacoesIcmsHistorico.test.tsx": {
@@ -256028,6 +258714,25 @@
     "mostra erro",
     "mostra estado vazio",
     "lista operações com data e moeda em PT-BR"
+   ]
+  },
+  "src/pages/tributario/__tests__/ProjecaoReforma.salvas.test.tsx": {
+   "path": "src/pages/tributario/__tests__/ProjecaoReforma.salvas.test.tsx",
+   "lines": 267,
+   "is_test": true,
+   "doc": "Testes: salvar / listar / abrir / excluir / comparar projeções salvas na página ProjecaoReforma (tabela projecoes_reforma).",
+   "tests": [
+    "ProjecaoReforma — projeções salvas",
+    "mostra estado vazio e consulta só a empresa ativa",
+    "mostra erro de carregamento",
+    "sem empresa não consulta e pede seleção",
+    "valida o nome e grava 8 linhas com o cálculo atual",
+    "trata gravação parcial/negada como erro",
+    "não deixa salvar com faturamento zero",
+    "lista e ",
+    "exclui só após confirmar, enviando os ids do lote, e invalida a lista",
+    "exclusão barrada pela RLS (0 linhas) vira erro, não sucesso",
+    "compara duas projeções lado a lado"
    ]
   },
   "src/pages/tributario/__tests__/StepIndicator.a11y.test.tsx": {
@@ -256057,7 +258762,7 @@
   },
   "src/pages/tributario/consulta-rapida/ConsultaUFTab.tsx": {
    "path": "src/pages/tributario/consulta-rapida/ConsultaUFTab.tsx",
-   "lines": 172,
+   "lines": 173,
    "exports": [
     "function ConsultaUFTab"
    ]
@@ -278301,10 +281006,128 @@
   }
  },
  "git": {
-  "sha": "051414ac6b74682f2bed8c40a2f1e31122ea3de3",
+  "sha": "b30e09e7a3e4eac10f95c7e97be5afaf81480feb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "b30e09e",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat: regime tributário e reduções CBS/IBS por empresa em Incentivos Fiscais (#821)",
+    "files": [
+     "src/components/tributario/regime-tributario/RegimeTributarioFormDialog.tsx",
+     "src/components/tributario/regime-tributario/RegimeTributarioSection.tsx",
+     "src/components/tributario/regime-tributario/__tests__/RegimeTributarioSection.test.tsx",
+     "src/components/tributario/regime-tributario/__tests__/regimeTributario.helpers.test.ts",
+     "src/components/tributario/regime-tributario/regimeTributario.helpers.ts",
+     "src/hooks/useRegimesTributariosEmpresa.ts",
+     "src/pages/tributario/IncentivosFiscais.tsx"
+    ]
+   },
+   {
+    "sha": "69a7340",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat: aba Grupos SSO dos usuários (leitura) em Admin SSO (#823)",
+    "files": [
+     "src/components/admin/sso/SSOUserGroupsTab.tsx",
+     "src/components/admin/sso/__tests__/SSOUserGroupsTab.test.tsx",
+     "src/hooks/useSsoUserGroups.ts",
+     "src/pages/admin/SSOAdmin.tsx",
+     "src/pages/admin/__tests__/SSOAdmin.escopo.test.tsx"
+    ]
+   },
+   {
+    "sha": "4e89bb0",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat: campos personalizados (valores) nos formulários de edição de clientes, fornecedores, contas a pagar/receber e empresas (#825)",
+    "files": [
+     "src/components/clientes/ClienteForm.tsx",
+     "src/components/contas-pagar/ContaPagarFormFormulario.tsx",
+     "src/components/contas-receber/ContaReceberForm.tsx",
+     "src/components/custom-fields/CamposPersonalizados.tsx",
+     "src/components/custom-fields/__tests__/CamposPersonalizados.test.tsx",
+     "src/components/custom-fields/__tests__/integracao-formularios.test.tsx",
+     "src/components/empresas/EmpresaForm.tsx",
+     "src/components/fornecedores/FornecedorForm.tsx",
+     "src/hooks/useCustomFields.ts",
+     "src/lib/__tests__/custom-field-values.test.ts",
+     "src/lib/custom-field-values.ts"
+    ]
+   },
+   {
+    "sha": "5031011",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat: salvar, listar, abrir, excluir e comparar projeções da Reforma Tributária (#820)",
+    "files": [
+     "src/components/tributario/projecao-reforma/ComparativoProjecoes.tsx",
+     "src/components/tributario/projecao-reforma/ProjecoesSalvasCard.tsx",
+     "src/components/tributario/projecao-reforma/SalvarProjecaoButton.tsx",
+     "src/hooks/useProjecoesReformaSalvas.ts",
+     "src/lib/tributario/__tests__/projecao-reforma-salva.test.ts",
+     "src/lib/tributario/projecao-reforma-salva.ts",
+     "src/pages/tributario/ProjecaoReforma.tsx",
+     "src/pages/tributario/__tests__/ProjecaoReforma.salvas.test.tsx"
+    ]
+   },
+   {
+    "sha": "1111c75",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat: painel IPs permitidos na Central de Segurança (ip_whitelist) (#819)",
+    "files": [
+     "src/components/security/IpWhitelistDialog.tsx",
+     "src/components/security/IpWhitelistPanel.tsx",
+     "src/components/security/__tests__/IpWhitelistPanel.test.tsx",
+     "src/hooks/useIpWhitelist.ts",
+     "src/lib/__tests__/ip-whitelist-schema.test.ts",
+     "src/lib/ip-whitelist-schema.ts",
+     "src/pages/Seguranca.tsx"
+    ]
+   },
+   {
+    "sha": "66058b2",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat: painel Regras de alertas e histórico de envios em /admin/telemetria (#817)",
+    "files": [
+     "src/components/__tests__/confirmacao-exclusao.supabase.test.tsx",
+     "src/components/admin/telemetry/RegrasAlertaPanel.tsx",
+     "src/components/admin/telemetry/__tests__/RegrasAlertaPanel.test.tsx",
+     "src/components/admin/telemetry/regras-alerta/HistoricoEnviosTab.tsx",
+     "src/components/admin/telemetry/regras-alerta/RegraAlertaFormDialog.tsx",
+     "src/components/admin/telemetry/regras-alerta/RegrasAlertaLista.tsx",
+     "src/components/admin/telemetry/regras-alerta/regraAlertaModel.ts",
+     "src/hooks/useRegrasAlerta.ts",
+     "src/pages/AdminTelemetria.tsx",
+     "src/pages/__tests__/admin-telemetria-paineis-ligados.test.ts"
+    ]
+   },
+   {
+    "sha": "2ea0ae3",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat: aba Benefícios fiscais (CRUD admin) e lista de benefícios na Consulta Rápida por UF (#818)",
+    "files": [
+     "src/components/tributario/benchmarks/AbasCatalogosFiscais.tsx",
+     "src/components/tributario/beneficios/BeneficioFiscalDialog.tsx",
+     "src/components/tributario/beneficios/BeneficiosFiscaisTab.tsx",
+     "src/components/tributario/beneficios/__tests__/BeneficiosFiscaisTab.test.tsx",
+     "src/components/tributario/consulta-rapida/BeneficiosUFLista.tsx",
+     "src/components/tributario/consulta-rapida/__tests__/BeneficiosUFLista.test.tsx",
+     "src/hooks/__tests__/useBeneficiosFiscais.test.tsx",
+     "src/hooks/useBeneficiosFiscais.ts",
+     "src/lib/query-keys.ts",
+     "src/lib/tributario/beneficios/__tests__/beneficio-fiscal.test.ts",
+     "src/lib/tributario/beneficios/beneficio-fiscal.ts",
+     "src/pages/tributario/CatalogosFiscais.tsx",
+     "src/pages/tributario/__tests__/CatalogosFiscais.abas.test.tsx",
+     "src/pages/tributario/consulta-rapida/ConsultaUFTab.tsx"
+    ]
+   },
    {
     "sha": "051414a",
     "date": "2026-12-07",
@@ -278658,102 +281481,27 @@
      "src/hooks/useIndexUsage.ts",
      "src/pages/admin/AdminBloatMonitor.tsx"
     ]
-   },
-   {
-    "sha": "383bfe9",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(configuracoes): roteamento multi-CNPJ passa a ler e gravar o banco (#781)",
-    "files": [
-     "src/components/configuracoes/RegraRoteamentoDialog.tsx",
-     "src/components/configuracoes/RegrasRoteamentoTab.tsx",
-     "src/components/configuracoes/__tests__/RegrasRoteamentoTab.test.tsx",
-     "src/components/configuracoes/regra-roteamento.rotulos.ts",
-     "src/hooks/financial/__tests__/useRegrasRoteamento.test.tsx",
-     "src/hooks/financial/useRegrasRoteamento.ts",
-     "src/lib/query-keys.ts"
-    ]
-   },
-   {
-    "sha": "710dd84",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(ci): check obrigatorio nao pode ter filtro de paths (#793)",
-    "files": [
-     ".github/workflows/actionlint.yml",
-     ".github/workflows/codeql.yml"
-    ]
-   },
-   {
-    "sha": "321d501",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "fix(ci): destrava o merge das PRs (CodeQL em mudança de workflow + 2 advisories do bun audit) (#778)",
-    "files": [
-     ".github/workflows/ci.yml",
-     ".github/workflows/codeql.yml",
-     "scripts/integrity/baseline/expected-policies.json",
-     "scripts/integrity/baseline/schema-counts.json"
-    ]
-   },
-   {
-    "sha": "7c57321",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "chore(docs): incorpora o estado real do CI que ficou órfão na branch automation/estado-real (#771)",
-    "files": [
-     "docs/ci/MATRIZ_EDGE_TABELA.md",
-     "docs/ci/README.md",
-     "docs/ci/kpi.json",
-     "docs/receitafederal/VERSOES_RFB.md"
-    ]
-   },
-   {
-    "sha": "068ff65",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "docs: auditoria de UX e navegabilidade (160 melhorias priorizadas) (#769)",
-    "files": [
-     "docs/AUDITORIA_UX_NAVEGACAO.md"
-    ]
-   },
-   {
-    "sha": "763a0d3",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "feat: telas prontas de admin e financeiro passam a aparecer no menu (#765)",
-    "files": [
-     "src/components/layout/sidebar/SidebarNavGroups.test.tsx",
-     "src/components/layout/sidebar/sidebarNavGroupsData.ts"
-    ]
-   },
-   {
-    "sha": "9bcbf0a",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "feat: tela para reprocessar webhooks que falharam (webhook-replay) (#764)",
-    "files": [
-     "src/components/integracoes/WebhookReplayPanel.tsx",
-     "src/components/integracoes/__tests__/WebhookReplayPanel.test.tsx",
-     "src/pages/Integracoes.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "src/pages/AdminTelemetria.tsx",
-    4
+    5
    ],
    [
     "src/lib/query-keys.ts",
     3
    ],
    [
-    "scripts/integrity/baseline/expected-policies.json",
+    "src/components/tributario/benchmarks/AbasCatalogosFiscais.tsx",
     2
    ],
    [
-    "scripts/integrity/baseline/schema-counts.json",
+    "src/pages/tributario/CatalogosFiscais.tsx",
+    2
+   ],
+   [
+    "src/pages/tributario/__tests__/CatalogosFiscais.abas.test.tsx",
     2
    ],
    [
@@ -278761,63 +281509,59 @@
     2
    ],
    [
-    ".github/workflows/codeql.yml",
-    2
-   ],
-   [
-    "src/components/contas-pagar/ContaPagarForm.tsx",
+    "src/components/tributario/regime-tributario/RegimeTributarioFormDialog.tsx",
     1
    ],
    [
-    "src/lib/__tests__/processar-nf-ocr-payload.test.ts",
+    "src/components/tributario/regime-tributario/RegimeTributarioSection.tsx",
     1
    ],
    [
-    "supabase/functions/processar-nf-ocr/index.ts",
+    "src/components/tributario/regime-tributario/__tests__/RegimeTributarioSection.test.tsx",
     1
    ],
    [
-    "supabase/functions/processar-nf-ocr/payload.ts",
+    "src/components/tributario/regime-tributario/__tests__/regimeTributario.helpers.test.ts",
     1
    ],
    [
-    "supabase/migrations/20261205080000_conta_manual_lanca_movimentacao.sql",
+    "src/components/tributario/regime-tributario/regimeTributario.helpers.ts",
     1
    ],
    [
-    "src/components/tributario/onboarding/ConvitesContadorLista.test.tsx",
+    "src/hooks/useRegimesTributariosEmpresa.ts",
     1
    ],
    [
-    "src/components/tributario/onboarding/ConvitesContadorLista.tsx",
+    "src/pages/tributario/IncentivosFiscais.tsx",
     1
    ],
    [
-    "src/components/tributario/onboarding/StepConvidarContador.test.tsx",
+    "src/components/admin/sso/SSOUserGroupsTab.tsx",
     1
    ],
    [
-    "src/components/tributario/onboarding/StepConvidarContador.tsx",
+    "src/components/admin/sso/__tests__/SSOUserGroupsTab.test.tsx",
     1
    ],
    [
-    "src/hooks/useConvitesContador.test.tsx",
+    "src/hooks/useSsoUserGroups.ts",
     1
    ],
    [
-    "src/hooks/useConvitesContador.ts",
+    "src/pages/admin/SSOAdmin.tsx",
     1
    ],
    [
-    "src/lib/tributario/convites-contador.test.ts",
+    "src/pages/admin/__tests__/SSOAdmin.escopo.test.tsx",
     1
    ],
    [
-    "src/lib/tributario/convites-contador.ts",
+    "src/components/clientes/ClienteForm.tsx",
     1
    ],
    [
-    "src/components/tributario/benchmarks/AbasCatalogosFiscais.tsx",
+    "src/components/contas-pagar/ContaPagarFormFormulario.tsx",
     1
    ]
   ]

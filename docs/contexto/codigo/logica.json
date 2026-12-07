@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 319,
+ "total": 323,
  "por_camada": {
   "config": 2,
   "contexts": 1,
   "integrations": 3,
-  "lib": 298,
+  "lib": 302,
   "python": 15
  },
  "arquivos": [
@@ -726,8 +726,9 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 24,
+   "usado_por": 26,
    "usado_por_modulos": [
+    "components/admin",
     "components/cobranca",
     "components/dashboard",
     "components/empresa",
@@ -786,7 +787,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 344,
+   "usado_por": 350,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
@@ -865,8 +866,9 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 46,
+   "usado_por": 50,
    "usado_por_modulos": [
+    "components/admin",
     "components/centros-custo",
     "components/cobranca",
     "components/compras",
@@ -881,6 +883,7 @@
     "lib",
     "lib/contabilidade",
     "lib/financeiro",
+    "lib/tributario",
     "pages",
     "pages/ContasPagar",
     "pages/tributario"
@@ -2089,6 +2092,35 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/custom-field-values.ts",
+   "camada": "lib",
+   "exports": [
+    "CUSTOM_FIELD_TEXT_MAX",
+    "CustomFieldResult",
+    "opcoesDoCampo",
+    "validarValorCampo",
+    "validarValoresCampos"
+   ],
+   "export_default": null,
+   "linhas": 79,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "zod"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/custom-fields"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/edge-function-error.ts",
    "camada": "lib",
    "exports": [
@@ -2176,7 +2208,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 33,
+   "usado_por": 35,
    "usado_por_modulos": [
     "components/dashboard",
     "components/reforma-tributaria",
@@ -2721,7 +2753,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 366,
+   "usado_por": 370,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
@@ -2877,6 +2909,34 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/ip-whitelist-schema.ts",
+   "camada": "lib",
+   "exports": [
+    "IpWhitelistFormData",
+    "IpWhitelistFormInput",
+    "ipWhitelistFormSchema"
+   ],
+   "export_default": null,
+   "linhas": 43,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "zod"
+   ],
+   "zod_schemas": 1,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "components/security",
+    "hooks"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/jspdf-lazy.ts",
    "camada": "lib",
    "exports": [
@@ -2957,7 +3017,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 105,
+   "usado_por": 106,
    "usado_por_modulos": [
     "components/admin",
     "components/aprovacoes",
@@ -3962,7 +4022,7 @@
     "queryKeys"
    ],
    "export_default": null,
-   "linhas": 165,
+   "linhas": 171,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -3971,7 +4031,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 14,
+   "usado_por": 15,
    "usado_por_modulos": [
     "components/admin",
     "components/compras",
@@ -4014,7 +4074,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 17,
+   "usado_por": 18,
    "usado_por_modulos": [
     "components/contabilidade",
     "hooks",
@@ -5440,7 +5500,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 37,
+   "usado_por": 38,
    "usado_por_modulos": [
     "components/admin",
     "components/compliance",
@@ -5873,6 +5933,57 @@
    "flags": [],
    "papeis": [],
    "usado_por": 3,
+   "usado_por_modulos": [
+    "components/tributario",
+    "hooks"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/tributario/beneficios/beneficio-fiscal.ts",
+   "camada": "lib",
+   "exports": [
+    "BeneficioFiscal",
+    "BeneficioFormValues",
+    "BeneficioInput",
+    "COLUNAS_BENEFICIO",
+    "ErrosBeneficioForm",
+    "FILTROS_PADRAO",
+    "FiltroSituacao",
+    "FiltrosBeneficio",
+    "ResultadoBeneficioForm",
+    "TIPOS_BENEFICIO",
+    "TIPO_BENEFICIO_LABEL",
+    "TipoBeneficio",
+    "UFS_BENEFICIO",
+    "UfBeneficio",
+    "beneficioFormSchema",
+    "beneficioVigente",
+    "dataEncerramento",
+    "filtrarBeneficios",
+    "formatarPercentualBeneficio",
+    "formularioDe",
+    "formularioVazio",
+    "hojeIso",
+    "normalizarBeneficio",
+    "podeEncerrar",
+    "rotuloTipoBeneficio",
+    "validarBeneficioForm"
+   ],
+   "export_default": null,
+   "linhas": 317,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "zod"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 4,
    "usado_por_modulos": [
     "components/tributario",
     "hooks"
@@ -8984,6 +9095,38 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/tributario/projecao-reforma-salva.ts",
+   "camada": "lib",
+   "exports": [
+    "ANO_BASE_CARGA_ATUAL",
+    "ProjecaoReformaRow",
+    "ProjecaoSalva",
+    "agruparProjecoes",
+    "montarLinhasProjecao",
+    "parametrosProjecaoSchema",
+    "rotuloProjecaoSchema"
+   ],
+   "export_default": null,
+   "linhas": 110,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "zod"
+   ],
+   "zod_schemas": 1,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 4,
+   "usado_por_modulos": [
+    "components/tributario",
+    "hooks"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/tributario/projecao-reforma.ts",
    "camada": "lib",
    "exports": [
@@ -9003,12 +9146,14 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 3,
+   "usado_por": 7,
    "usado_por_modulos": [
+    "components/tributario",
+    "hooks",
     "lib/tributario",
     "pages/tributario"
    ],
-   "coberto_por_testes": 3,
+   "coberto_por_testes": 5,
    "orfao": false
   },
   {
