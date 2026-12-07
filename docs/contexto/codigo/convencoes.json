@@ -6,12 +6,12 @@
    "src/pages (129)"
   ],
   "componentes": [
-   "src/components (791)",
-   "src/pages (210)",
+   "src/components (801)",
+   "src/pages (211)",
    "src/hooks (3)"
   ],
   "hooks": [
-   "src/hooks (260)",
+   "src/hooks (270)",
    "src/components (28)",
    "src/pages (5)"
   ],
@@ -21,7 +21,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (487)",
+   "co-localizado (__tests__) (501)",
    "outro (133)",
    "co-localizado (*.test) (79)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 40,
  "extensao_componentes": [
-  ".tsx (1008)"
+  ".tsx (1019)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore: integra os 12 paineis administrativos de uma vez (validacao unica de CI) (#805)",
    "feat: painel de isolamento entre empresas no SRE (gates 25/29/31 com tela) (#788)",
    "fix: escopo por empresa nas policies de bling_sync_logs e overlay_rejeicoes_auditoria (#792)",
    "fix(security): remove do baseline as 2 entradas obsoletas de frontend_error_logs (#780)",
-   "docs(auditoria): registro exaustivo das 42 branches e das 9 workflows fantasma (#785)",
-   "fix(tributario): avisa na tela quando falta certificado digital ativo (#783)"
+   "docs(auditoria): registro exaustivo das 42 branches e das 9 workflows fantasma (#785)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

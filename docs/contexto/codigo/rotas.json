@@ -532,6 +532,7 @@
    "definida_em": "src/routes/adminRoutes.tsx",
    "redireciona": null,
    "hooks": [
+    "useBloatSnapshots",
     "useIndexUsage",
     "useMemo",
     "useMotionValue",
@@ -541,9 +542,11 @@
     "useTransform"
    ],
    "hooks_locais": [
+    "useBloatSnapshots",
     "useIndexUsage"
    ],
    "tabelas": [
+    "bloat_snapshots",
     "frontend_error_logs",
     "frontend_performance_logs",
     "index_usage_snapshots"
@@ -558,7 +561,7 @@
    "papeis": [
     "button"
    ],
-   "arquivos_puxados": 21
+   "arquivos_puxados": 23
   },
   {
    "protegida": true,
@@ -669,6 +672,7 @@
     "useSyncExternalStore",
     "useTransform",
     "useTrilhaAuditoria",
+    "useTrilhaDecisoesRegime",
     "useUserEmpresas"
    ],
    "hooks_locais": [
@@ -682,6 +686,7 @@
     "useRealtimeAuditToasts",
     "useSmartBack",
     "useTrilhaAuditoria",
+    "useTrilhaDecisoesRegime",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -690,6 +695,7 @@
     "evidencias_pacotes",
     "frontend_error_logs",
     "frontend_performance_logs",
+    "tax_audit_trail",
     "user_empresas",
     "verificacoes_conformidade"
    ],
@@ -711,7 +717,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 87
+   "arquivos_puxados": 89
   },
   {
    "protegida": true,
@@ -1184,6 +1190,7 @@
    "definida_em": "src/routes/adminRoutes.tsx",
    "redireciona": null,
    "hooks": [
+    "useAlterarResolucaoErro",
     "useAnomaliaAuditHistory",
     "useAnomaliaDetalhe",
     "useAnomaliaDetectionRun",
@@ -1208,6 +1215,7 @@
     "useMemo",
     "useMotionValue",
     "useMutation",
+    "useN8nDispatchLogs",
     "useN8nWorkflowConfigs",
     "useNavigate",
     "usePendingAnomaliasQueue",
@@ -1224,6 +1232,7 @@
     "useRetry",
     "useReviewQueue",
     "useRevisarAnomalia",
+    "useRuntimeErrorLogs",
     "useSLOMetrics",
     "useSaveAnomaliaPreferences",
     "useSavedFilterSubscriptions",
@@ -1241,6 +1250,7 @@
     "useWeeklyTrendData"
    ],
    "hooks_locais": [
+    "useAlterarResolucaoErro",
     "useAnomaliaAuditHistory",
     "useAnomaliaDetalhe",
     "useAnomaliaDetectionRun",
@@ -1257,6 +1267,7 @@
     "useGateSegurancaCi",
     "useIsolamentoTenant",
     "useLogAudit",
+    "useN8nDispatchLogs",
     "useN8nWorkflowConfigs",
     "usePendingAnomaliasQueue",
     "usePendingAnomaliasQueueInfinite",
@@ -1268,6 +1279,7 @@
     "useRetry",
     "useReviewQueue",
     "useRevisarAnomalia",
+    "useRuntimeErrorLogs",
     "useSLOMetrics",
     "useSaveAnomaliaPreferences",
     "useSavedFilterSubscriptions",
@@ -1299,12 +1311,14 @@
     "frontend_error_logs",
     "frontend_performance_logs",
     "movimentacoes",
+    "n8n_dispatch_logs",
     "profiles",
     "push_subscriptions",
     "query_telemetry",
     "regime_decision_cache",
     "relatorios_tributarios_agendados",
     "resumos_executivos_semanais",
+    "runtime_error_logs",
     "saved_filter_subscriptions",
     "saved_filters",
     "slo_metrics_diarias",
@@ -1362,7 +1376,7 @@
     "region",
     "status"
    ],
-   "arquivos_puxados": 188
+   "arquivos_puxados": 192
   },
   {
    "protegida": true,
@@ -1683,6 +1697,7 @@
     "useMemo",
     "useMotionValue",
     "useMutation",
+    "useN8nDispatchLogs",
     "useN8nWorkflowConfigs",
     "useNavigate",
     "usePendingAnomaliasQueue",
@@ -1724,6 +1739,7 @@
     "useConflitoNotifier",
     "useGateSegurancaCi",
     "useLogAudit",
+    "useN8nDispatchLogs",
     "useN8nWorkflowConfigs",
     "usePendingAnomaliasQueue",
     "usePendingAnomaliasQueueInfinite",
@@ -1754,6 +1770,7 @@
     "frontend_error_logs",
     "frontend_performance_logs",
     "movimentacoes",
+    "n8n_dispatch_logs",
     "profiles",
     "push_subscriptions",
     "regime_decision_cache",
@@ -1798,7 +1815,7 @@
     "region",
     "status"
    ],
-   "arquivos_puxados": 125
+   "arquivos_puxados": 127
   },
   {
    "protegida": true,
@@ -1815,6 +1832,8 @@
    "definida_em": "src/routes/adminRoutes.tsx",
    "redireciona": null,
    "hooks": [
+    "useAlterarResolucaoErro",
+    "useAuth",
     "useCallback",
     "useConfirm",
     "useContext",
@@ -1826,6 +1845,7 @@
     "useMutation",
     "useQuery",
     "useQueryClient",
+    "useRuntimeErrorLogs",
     "useSlowQueryAlerts",
     "useSpring",
     "useState",
@@ -1836,8 +1856,11 @@
     "useWeeklyTrendData"
    ],
    "hooks_locais": [
+    "useAlterarResolucaoErro",
+    "useAuth",
     "useConfirm",
     "useCronJobLogs",
+    "useRuntimeErrorLogs",
     "useSlowQueryAlerts",
     "useValidacoesIpGeo",
     "useVirtualRows",
@@ -1855,6 +1878,7 @@
     "frontend_error_logs",
     "frontend_performance_logs",
     "query_telemetry",
+    "runtime_error_logs",
     "slow_query_alerts"
    ],
    "rpcs": [
@@ -1883,7 +1907,7 @@
     "button",
     "dialog"
    ],
-   "arquivos_puxados": 81
+   "arquivos_puxados": 84
   },
   {
    "protegida": true,
@@ -2069,9 +2093,13 @@
    "hooks": [
     "useAllEmpresas",
     "useAsaas",
+    "useAsaasAuditTrail",
+    "useAsaasFila",
     "useAtualizarEmpresa",
+    "useAuth",
     "useCallback",
     "useConciliacoes",
+    "useContext",
     "useCriarEmpresa",
     "useEffect",
     "useExcluirEmpresa",
@@ -2093,7 +2121,10 @@
    "hooks_locais": [
     "useAllEmpresas",
     "useAsaas",
+    "useAsaasAuditTrail",
+    "useAsaasFila",
     "useAtualizarEmpresa",
+    "useAuth",
     "useConciliacoes",
     "useCriarEmpresa",
     "useExcluirEmpresa",
@@ -2105,10 +2136,12 @@
     "useWebhooksRecentes"
    ],
    "tabelas": [
+    "asaas_audit_trail",
     "asaas_config",
     "asaas_customers",
     "asaas_payments",
     "asaas_reconciliation_suggestions",
+    "asaas_sync_queue",
     "asaas_transfers",
     "boletos",
     "conciliacoes",
@@ -2136,7 +2169,7 @@
     "presentation",
     "progressbar"
    ],
-   "arquivos_puxados": 98
+   "arquivos_puxados": 100
   },
   {
    "protegida": true,
@@ -3087,6 +3120,7 @@
     "useQuery",
     "useQueryClient",
     "useRef",
+    "useRiscoCreditoCliente",
     "useScoringClientes",
     "useScrollPosition",
     "useSearchInput",
@@ -3131,6 +3165,7 @@
     "useManagedFilters",
     "useNumericInput",
     "usePrefetchCriticalData",
+    "useRiscoCreditoCliente",
     "useScoringClientes",
     "useScrollPosition",
     "useSearchInput",
@@ -3146,6 +3181,7 @@
     "useWindowSize"
    ],
    "tabelas": [
+    "asaas_credit_risk_analysis",
     "boletos",
     "centros_custo",
     "clientes",
@@ -3167,17 +3203,19 @@
     "registrar_auditoria_config"
    ],
    "edges": [
+    "asaas-proxy",
     "external-data"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "admin",
     "button",
     "dialog",
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 106
+   "arquivos_puxados": 110
   },
   {
    "protegida": true,
@@ -4009,11 +4047,13 @@
     "useContratos",
     "useCreateContrato",
     "useCreateRegraRoteamento",
+    "useCreateRiskRule",
     "useCriarTemplate",
     "useDebounce",
     "useDefinirEmpresaPadrao",
     "useDeleteContrato",
     "useDeleteRegraRoteamento",
+    "useDeleteRiskRule",
     "useEffect",
     "useEmpresaScope",
     "useEmpresas",
@@ -4038,6 +4078,7 @@
     "useRef",
     "useRegrasRoteamento",
     "useReguaCobranca",
+    "useRiskRules",
     "useScrollPosition",
     "useSearchInput",
     "useSearchParams",
@@ -4053,6 +4094,7 @@
     "useUpdateContrato",
     "useUpdateRegraRoteamento",
     "useUpdateReguaCobranca",
+    "useUpdateRiskRule",
     "useUpdateTemplate",
     "useUrlTab",
     "useUserEmpresas",
@@ -4071,11 +4113,13 @@
     "useContratos",
     "useCreateContrato",
     "useCreateRegraRoteamento",
+    "useCreateRiskRule",
     "useCriarTemplate",
     "useDebounce",
     "useDefinirEmpresaPadrao",
     "useDeleteContrato",
     "useDeleteRegraRoteamento",
+    "useDeleteRiskRule",
     "useEmpresaScope",
     "useEmpresas",
     "useExcluirTemplate",
@@ -4092,6 +4136,7 @@
     "usePushNotifications",
     "useRegrasRoteamento",
     "useReguaCobranca",
+    "useRiskRules",
     "useScrollPosition",
     "useSearchInput",
     "useSoundFeedback",
@@ -4103,6 +4148,7 @@
     "useUpdateContrato",
     "useUpdateRegraRoteamento",
     "useUpdateReguaCobranca",
+    "useUpdateRiskRule",
     "useUpdateTemplate",
     "useUrlTab",
     "useUserEmpresas",
@@ -4128,6 +4174,7 @@
     "regras_conciliacao",
     "regras_roteamento_financeiro",
     "regua_cobranca",
+    "risk_rules",
     "security_settings",
     "templates_cobranca",
     "transacoes_bancarias",
@@ -4162,7 +4209,7 @@
     "list",
     "progressbar"
    ],
-   "arquivos_puxados": 87
+   "arquivos_puxados": 90
   },
   {
    "protegida": true,
@@ -5279,7 +5326,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 188
+   "arquivos_puxados": 190
   },
   {
    "protegida": true,
@@ -6952,9 +6999,11 @@
     "useFornecedores",
     "useFornecedoresPaginated",
     "useId",
+    "useManifestarNfe",
     "useMemo",
     "useMotionValue",
     "useMutation",
+    "useNfeEventos",
     "useNfeRecebidas",
     "useNotasFiscaisLocais",
     "useProdutoCclasstribPadrao",
@@ -6991,6 +7040,8 @@
     "useEmpresas",
     "useFornecedores",
     "useFornecedoresPaginated",
+    "useManifestarNfe",
+    "useNfeEventos",
     "useNfeRecebidas",
     "useNotasFiscaisLocais",
     "useProdutoCclasstribPadrao",
@@ -7019,6 +7070,7 @@
     "frontend_performance_logs",
     "itens_lista_iss",
     "ncms",
+    "nfe_eventos",
     "nfe_recebidas",
     "notas_fiscais",
     "notas_fiscais_itens",
@@ -7038,7 +7090,8 @@
    "edges": [
     "bling-proxy",
     "external-data",
-    "guardar-xml-nfe-autorizada"
+    "guardar-xml-nfe-autorizada",
+    "sefaz-manifestar"
    ],
    "canais_realtime": [],
    "flags": [],
@@ -7047,9 +7100,10 @@
     "button",
     "dialog",
     "group",
-    "progressbar"
+    "progressbar",
+    "status"
    ],
-   "arquivos_puxados": 144
+   "arquivos_puxados": 149
   },
   {
    "protegida": true,
@@ -7380,6 +7434,8 @@
    "hooks": [
     "useAprovarSolicitacao",
     "useAsaas",
+    "useAsaasAuditTrail",
+    "useAsaasFila",
     "useAuth",
     "useBaseSoundFeedback",
     "useCallback",
@@ -7428,6 +7484,8 @@
    "hooks_locais": [
     "useAprovarSolicitacao",
     "useAsaas",
+    "useAsaasAuditTrail",
+    "useAsaasFila",
     "useAuth",
     "useCelebrations",
     "useCentrosCusto",
@@ -7462,10 +7520,12 @@
    ],
    "tabelas": [
     "aprovacao_comentarios",
+    "asaas_audit_trail",
     "asaas_config",
     "asaas_customers",
     "asaas_payments",
     "asaas_reconciliation_suggestions",
+    "asaas_sync_queue",
     "asaas_transfers",
     "boletos",
     "centros_custo",
@@ -7501,7 +7561,7 @@
     "button",
     "dialog"
    ],
-   "arquivos_puxados": 74
+   "arquivos_puxados": 76
   },
   {
    "protegida": true,
@@ -8008,9 +8068,11 @@
     "useContext",
     "useDeviceDetection",
     "useEffect",
+    "useGeoBlocks",
     "useId",
     "useIpMaskPreference",
     "useMFA",
+    "useMemo",
     "useMotionValue",
     "useMutation",
     "usePermissions",
@@ -8032,6 +8094,7 @@
     "useAuth",
     "useConfirm",
     "useDeviceDetection",
+    "useGeoBlocks",
     "useIpMaskPreference",
     "useMFA",
     "usePermissions",
@@ -8049,6 +8112,7 @@
     "dispositivos_conhecidos",
     "frontend_error_logs",
     "frontend_performance_logs",
+    "geo_blocks",
     "login_attempts",
     "new_device_alerts",
     "permissions",
@@ -8074,7 +8138,7 @@
     "button",
     "dialog"
    ],
-   "arquivos_puxados": 55
+   "arquivos_puxados": 58
   },
   {
    "protegida": true,
@@ -9817,6 +9881,7 @@
     "useMotionValue",
     "useMutation",
     "useNavigate",
+    "useOperacoesIcms",
     "useQuery",
     "useQueryClient",
     "useSmartBack",
@@ -9831,6 +9896,7 @@
     "useCatalogosFiscais",
     "useDefinirEmpresaPadrao",
     "useEmpresaScope",
+    "useOperacoesIcms",
     "useSmartBack",
     "useUserEmpresas"
    ],
@@ -9844,6 +9910,7 @@
     "frontend_performance_logs",
     "itens_lista_iss",
     "ncms",
+    "operacoes_icms",
     "protocolos_st_ncms",
     "protocolos_st_ufs",
     "ufs",
@@ -9863,7 +9930,7 @@
     "button",
     "dialog"
    ],
-   "arquivos_puxados": 80
+   "arquivos_puxados": 84
   },
   {
    "protegida": true,

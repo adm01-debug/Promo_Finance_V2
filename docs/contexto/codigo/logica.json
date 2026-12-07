@@ -726,7 +726,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 23,
+   "usado_por": 24,
    "usado_por_modulos": [
     "components/cobranca",
     "components/dashboard",
@@ -786,7 +786,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 328,
+   "usado_por": 338,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
@@ -865,7 +865,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 38,
+   "usado_por": 42,
    "usado_por_modulos": [
     "components/centros-custo",
     "components/cobranca",
@@ -2080,7 +2080,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 12,
+   "usado_por": 14,
    "usado_por_modulos": [
     "components/integracoes",
     "components/usuarios",
@@ -2140,7 +2140,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 32,
+   "usado_por": 33,
    "usado_por_modulos": [
     "components/dashboard",
     "components/reforma-tributaria",
@@ -2685,7 +2685,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 354,
+   "usado_por": 361,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
@@ -2704,6 +2704,7 @@
     "components/compras",
     "components/comprovantes",
     "components/conciliacao",
+    "components/configuracoes",
     "components/contabilidade",
     "components/contas-bancarias",
     "components/contas-pagar",
@@ -2920,7 +2921,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 103,
+   "usado_por": 104,
    "usado_por_modulos": [
     "components/admin",
     "components/aprovacoes",
@@ -3280,7 +3281,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 18,
+   "usado_por": 19,
    "usado_por_modulos": [
     "components/conciliacao",
     "components/contas-receber",
@@ -3925,7 +3926,7 @@
     "queryKeys"
    ],
    "export_default": null,
-   "linhas": 153,
+   "linhas": 159,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -3934,7 +3935,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 12,
+   "usado_por": 13,
    "usado_por_modulos": [
     "components/admin",
     "components/compras",
@@ -3977,7 +3978,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 14,
+   "usado_por": 16,
    "usado_por_modulos": [
     "components/contabilidade",
     "hooks",
@@ -7366,7 +7367,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 5,
+   "usado_por": 6,
    "usado_por_modulos": [
     "pages/tributario"
    ],
@@ -9414,7 +9415,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 306,
+   "usado_por": 307,
    "usado_por_modulos": [
     "components/admin",
     "components/alertas",

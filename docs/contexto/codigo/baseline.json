@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "189cb8ed5b4db7afbebb2a62e385360e3b6cb8a5",
+  "commit": "571f8ce3f8946c1ab3e222a7937d8f4a3eddef7c",
   "branch": "main",
-  "data_commit": "2026-12-07T11:36:46Z",
+  "data_commit": "2026-12-07T09:16:09-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "571f8ce",
+    "data": "2026-12-07",
+    "assunto": "chore: integra os 12 paineis administrativos de uma vez (validacao unica de CI) (#805)"
+   },
    {
     "sha": "189cb8e",
     "data": "2026-12-07",
@@ -126,14 +131,9 @@
     "sha": "08c3375",
     "data": "2026-12-06",
     "assunto": "fix: baselines de integridade voltam a bater com produção (Gate #26) (#767)"
-   },
-   {
-    "sha": "1a48b2d",
-    "data": "2026-12-04",
-    "assunto": "fix(ci): baseline do Gate #26 volta a bater com produção (#744)"
    }
   ],
-  "arquivos_mudados_7d": 1139,
+  "arquivos_mudados_7d": 1182,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/contabilidade",
-    "mudancas": 182
+    "mudancas": 181
    },
    {
     "pasta": "src/components/ui",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/pages/tributario",
-    "mudancas": 154
+    "mudancas": 157
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -157,15 +157,15 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 143
+    "mudancas": 150
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 131
+    "mudancas": 136
    },
    {
     "pasta": "src/components/reforma-tributaria",
-    "mudancas": 124
+    "mudancas": 122
    },
    {
     "pasta": "src/lib/__tests__",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/components/contas-receber",
-    "mudancas": 76
+    "mudancas": 79
    },
    {
     "pasta": "src/components/layout",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/components/nfe",
-    "mudancas": 57
+    "mudancas": 59
    },
    {
     "pasta": "scripts/integrity/baseline",
@@ -211,11 +211,11 @@
    },
    {
     "arquivo": "bun.lock",
-    "mudancas": 18
+    "mudancas": 17
    },
    {
     "arquivo": "package.json",
-    "mudancas": 17
+    "mudancas": 16
    },
    {
     "arquivo": "docs/receitafederal/PLANO_100_ETAPAS_RT_RFB.md",
@@ -262,6 +262,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "src/pages/AdminTelemetria.tsx",
+    "mudancas": 7
+   },
+   {
     "arquivo": "supabase/functions/bitrix24-webhook/index.ts",
     "mudancas": 7
    },
@@ -290,11 +294,7 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/pages/AdminTelemetria.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/styles/high-contrast.css",
+    "arquivo": "src/lib/arquitetura/grafo-observado.json",
     "mudancas": 6
    }
   ],
@@ -314,24 +314,24 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4515,
-  "arquivos_codigo": 2873,
-  "linhas_codigo": 505772,
+  "arquivos_total": 4552,
+  "arquivos_codigo": 2909,
+  "linhas_codigo": 511096,
   "rotas": 132,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
   "modulos": 131,
-  "componentes": 1008,
-  "hooks": 297,
+  "componentes": 1019,
+  "hooks": 307,
   "edge_functions": 114,
   "tabelas": 321,
   "migrations": 1119,
   "cron_jobs": 30,
-  "testes": 743,
+  "testes": 757,
   "workflows": 20,
   "scripts": 119,
-  "docs_md": 239
+  "docs_md": 240
  },
  "por_pasta": {
   "docs/auditoria-20260912": {
@@ -683,8 +683,8 @@
    "linhas": 190
   },
   "src/components": {
-   "arquivos": 1090,
-   "linhas": 179274
+   "arquivos": 1109,
+   "linhas": 182462
   },
   "src/config": {
    "arquivos": 3,
@@ -695,8 +695,8 @@
    "linhas": 712
   },
   "src/hooks": {
-   "arquivos": 393,
-   "linhas": 58482
+   "arquivos": 408,
+   "linhas": 60258
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -708,15 +708,15 @@
   },
   "src/lib": {
    "arquivos": 513,
-   "linhas": 71415
+   "linhas": 71421
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 68
   },
   "src/pages": {
-   "arquivos": 287,
-   "linhas": 48830
+   "arquivos": 289,
+   "linhas": 49184
   },
   "src/routes": {
    "arquivos": 19,
@@ -813,12 +813,12 @@
    "linhas": 901
   },
   {
-   "arquivo": "src/components/contas-receber/BaixaAutomaticaDialog.tsx",
-   "linhas": 893
-  },
-  {
    "arquivo": "scripts/ci/github-settings-guard.mjs",
    "linhas": 826
+  },
+  {
+   "arquivo": "src/components/contas-receber/BaixaAutomaticaDialog.tsx",
+   "linhas": 825
   },
   {
    "arquivo": "scripts/maintenance/lib.mjs",
@@ -858,7 +858,7 @@
   "console_log": 240,
   "ts_ignore": 2,
   "eslint_disable": 1,
-  "todos": 13,
+  "todos": 11,
   "arquivos_acima_500_linhas": 36
  },
  "todos": [
@@ -893,22 +893,10 @@
    "texto": "\"coluna não"
   },
   {
-   "arquivo": "src/hooks/useBulkActions.ts",
-   "linha": 267,
-   "tipo": "TODO",
-   "texto": "(2026-08-14): cast do tableName para tabelas com coluna status (mark-done só faz sentido nelas)"
-  },
-  {
    "arquivo": "src/hooks/useFluxoCaixa.ts",
    "linha": 33,
    "tipo": "TODO",
    "texto": "o"
-  },
-  {
-   "arquivo": "src/hooks/useOrganizacoes.ts",
-   "linha": 304,
-   "tipo": "TODO",
-   "texto": "(2026-08-14): patch tipado com colunas canônicas de organizacao_membros (types.ts)"
   },
   {
    "arquivo": "supabase/functions/_shared/contract_matrix_test.ts",

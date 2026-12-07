@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "189cb8ed5b4db7afbebb2a62e385360e3b6cb8a5",
+  "sha": "571f8ce3f8946c1ab3e222a7937d8f4a3eddef7c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-07 11:50 UTC",
-  "files_total": 4551,
-  "code_files": 4068,
-  "code_lines": 582068
+  "generated_at": "2026-12-07 12:30 UTC",
+  "files_total": 4588,
+  "code_files": 4104,
+  "code_lines": 587428
  },
  "version": "1.3.2",
- "facts_hash": "08e4ac11ebbd4505",
+ "facts_hash": "6ba9a84c7a263844",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -340,8 +340,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1489,
-   ".tsx": 1254,
+   ".ts": 1500,
+   ".tsx": 1279,
    ".sql": 1194,
    ".mjs": 69,
    ".py": 46,
@@ -62175,7 +62175,7 @@
     "rpc_transitive": [
      "registrar_auditoria_config"
     ],
-    "deps_count": 156
+    "deps_count": 158
    },
    {
     "path": "",
@@ -62305,6 +62305,7 @@
      "fornecedores",
      "frontend_error_logs",
      "frontend_performance_logs",
+     "nfe_eventos",
      "nfe_recebidas",
      "notas_fiscais",
      "notas_fiscais_itens",
@@ -62320,7 +62321,7 @@
      "cancelar_nfe_estornar_xml_destacado",
      "registrar_auditoria_config"
     ],
-    "deps_count": 95
+    "deps_count": 100
    },
    {
     "path": "",
@@ -62452,6 +62453,7 @@
      "frontend_error_logs",
      "frontend_performance_logs",
      "movimentacoes",
+     "n8n_dispatch_logs",
      "profiles",
      "push_subscriptions",
      "resumos_executivos_semanais",
@@ -62471,7 +62473,7 @@
      "get_cron_run_history",
      "log_audit"
     ],
-    "deps_count": 116
+    "deps_count": 118
    },
    {
     "path": "/admin/telemetria",
@@ -62488,6 +62490,7 @@
      "edge_function_logs",
      "frontend_error_logs",
      "frontend_performance_logs",
+     "runtime_error_logs",
      "slow_query_alerts"
     ],
     "invokes_transitive": [],
@@ -62495,7 +62498,7 @@
      "get_catalogos_tributarios_history",
      "resolve_integrity_alert"
     ],
-    "deps_count": 69
+    "deps_count": 72
    },
    {
     "path": "/alertas",
@@ -62544,10 +62547,12 @@
     "file": "src/pages/Asaas.tsx",
     "component": "Asaas",
     "tables_transitive": [
+     "asaas_audit_trail",
      "asaas_config",
      "asaas_customers",
      "asaas_payments",
      "asaas_reconciliation_suggestions",
+     "asaas_sync_queue",
      "asaas_transfers",
      "boletos",
      "conciliacoes",
@@ -62566,7 +62571,7 @@
      "gerar-resumo-financeiro-diario"
     ],
     "rpc_transitive": [],
-    "deps_count": 83
+    "deps_count": 85
    },
    {
     "path": "/audit-logs",
@@ -62741,6 +62746,7 @@
     "file": "src/pages/Clientes.tsx",
     "component": "Clientes",
     "tables_transitive": [
+     "asaas_credit_risk_analysis",
      "boletos",
      "centros_custo",
      "contas_bancarias",
@@ -62760,7 +62766,7 @@
     "rpc_transitive": [
      "registrar_auditoria_config"
     ],
-    "deps_count": 97
+    "deps_count": 101
    },
    {
     "path": "/cobrancas",
@@ -62900,6 +62906,7 @@
      "regras_conciliacao",
      "regras_roteamento_financeiro",
      "regua_cobranca",
+     "risk_rules",
      "security_settings",
      "templates_cobranca",
      "transacoes_bancarias",
@@ -62923,7 +62930,7 @@
      "registrar_auditoria_config",
      "toggle_cron_job"
     ],
-    "deps_count": 86
+    "deps_count": 89
    },
    {
     "path": "/configuracoes/privacidade",
@@ -63126,7 +63133,7 @@
     "rpc_transitive": [
      "registrar_auditoria_config"
     ],
-    "deps_count": 173
+    "deps_count": 175
    },
    {
     "path": "/contratos",
@@ -63426,6 +63433,7 @@
      "frontend_performance_logs",
      "itens_lista_iss",
      "ncms",
+     "nfe_eventos",
      "nfe_recebidas",
      "notas_fiscais",
      "notas_fiscais_itens",
@@ -63445,7 +63453,7 @@
      "cancelar_nfe_estornar_xml_destacado",
      "registrar_auditoria_config"
     ],
-    "deps_count": 120
+    "deps_count": 125
    },
    {
     "path": "/orcamento-evento",
@@ -63507,10 +63515,12 @@
     "component": "PixHub",
     "tables_transitive": [
      "aprovacao_comentarios",
+     "asaas_audit_trail",
      "asaas_config",
      "asaas_customers",
      "asaas_payments",
      "asaas_reconciliation_suggestions",
+     "asaas_sync_queue",
      "asaas_transfers",
      "boletos",
      "centros_custo",
@@ -63536,7 +63546,7 @@
      "aprovar_solicitacao_pagamento",
      "registrar_auditoria_config"
     ],
-    "deps_count": 73
+    "deps_count": 75
    },
    {
     "path": "/reforma-tributaria, /reforma-tributaria/:tab",
@@ -63630,6 +63640,7 @@
      "dispositivos_conhecidos",
      "frontend_error_logs",
      "frontend_performance_logs",
+     "geo_blocks",
      "login_attempts",
      "new_device_alerts",
      "permissions",
@@ -63646,7 +63657,7 @@
      "validate-ip-geo"
     ],
     "rpc_transitive": [],
-    "deps_count": 54
+    "deps_count": 57
    },
    {
     "path": "/status",
@@ -68801,7 +68812,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1093,
+  "components_count": 1112,
   "hooks": [
    {
     "name": "useContacts",
@@ -69148,6 +69159,22 @@
     "file": "src/hooks/financial/useRegrasRoteamento.ts"
    },
    {
+    "name": "useRiskRules",
+    "file": "src/hooks/financial/useRiskRules.ts"
+   },
+   {
+    "name": "useCreateRiskRule",
+    "file": "src/hooks/financial/useRiskRules.ts"
+   },
+   {
+    "name": "useUpdateRiskRule",
+    "file": "src/hooks/financial/useRiskRules.ts"
+   },
+   {
+    "name": "useDeleteRiskRule",
+    "file": "src/hooks/financial/useRiskRules.ts"
+   },
+   {
     "name": "useTotaisContasPagar",
     "file": "src/hooks/financial/useTotaisFinanceiros.ts"
    },
@@ -69340,6 +69367,14 @@
     "file": "src/hooks/useAsaas.ts"
    },
    {
+    "name": "useAsaasFila",
+    "file": "src/hooks/useAsaasFilaAuditoria.ts"
+   },
+   {
+    "name": "useAsaasAuditTrail",
+    "file": "src/hooks/useAsaasFilaAuditoria.ts"
+   },
+   {
     "name": "useLogAudit",
     "file": "src/hooks/useAuditLog.ts"
    },
@@ -69402,6 +69437,10 @@
    {
     "name": "useBlingNFe",
     "file": "src/hooks/useBlingNFe.ts"
+   },
+   {
+    "name": "useBloatSnapshots",
+    "file": "src/hooks/useBloatSnapshots.ts"
    },
    {
     "name": "useBoletos",
@@ -69972,6 +70011,10 @@
     "file": "src/hooks/useGateSegurancaCi.ts"
    },
    {
+    "name": "useGeoBlocks",
+    "file": "src/hooks/useGeoBlocks.ts"
+   },
+   {
     "name": "useGerarEvidenciasStream",
     "file": "src/hooks/useGerarEvidenciasStream.ts"
    },
@@ -70164,6 +70207,10 @@
     "file": "src/hooks/useMetricasAprendizadoIA.ts"
    },
    {
+    "name": "useN8nDispatchLogs",
+    "file": "src/hooks/useN8nDispatchLogs.ts"
+   },
+   {
     "name": "useN8nWorkflowConfigs",
     "file": "src/hooks/useN8nWorkflowConfigs.ts"
    },
@@ -70182,6 +70229,10 @@
    {
     "name": "useNetworkStatus",
     "file": "src/hooks/useNetworkStatus.ts"
+   },
+   {
+    "name": "useNfeEventos",
+    "file": "src/hooks/useNfeEventos.ts"
    },
    {
     "name": "useNfeRecebidas",
@@ -70218,6 +70269,10 @@
    {
     "name": "useOpenFinance",
     "file": "src/hooks/useOpenFinance.ts"
+   },
+   {
+    "name": "useOperacoesIcms",
+    "file": "src/hooks/useOperacoesIcms.ts"
    },
    {
     "name": "useOperacoesTributaveis",
@@ -70568,6 +70623,18 @@
     "file": "src/hooks/useRetencoesFonte.ts"
    },
    {
+    "name": "useRiscoCreditoCliente",
+    "file": "src/hooks/useRiscoCreditoCliente.ts"
+   },
+   {
+    "name": "useRuntimeErrorLogs",
+    "file": "src/hooks/useRuntimeErrorLogs.ts"
+   },
+   {
+    "name": "useAlterarResolucaoErro",
+    "file": "src/hooks/useRuntimeErrorLogs.ts"
+   },
+   {
     "name": "useSLOMetrics",
     "file": "src/hooks/useSLOMetrics.ts"
    },
@@ -70770,6 +70837,10 @@
    {
     "name": "useTrilhaAuditoria",
     "file": "src/hooks/useTrilhaAuditoria.ts"
+   },
+   {
+    "name": "useTrilhaDecisoesRegime",
+    "file": "src/hooks/useTrilhaDecisoesRegime.ts"
    },
    {
     "name": "useUrlPage",
@@ -72034,8 +72105,8 @@
   },
   {
    "module": "src/components",
-   "files": 1090,
-   "lines": 180364,
+   "files": 1109,
+   "lines": 183571,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -72114,6 +72185,7 @@
     "AnomaliasReviewQueue.tsx: AnomaliasReviewQueue",
     "AuditoriaTributariaTab.tsx: AuditoriaTributariaTab",
     "AutomacoesTab.tsx: AutomacoesTab",
+    "BloatTrendCard.tsx: BloatTrendCard",
     "CronJobsStatus.tsx: CronJobsStatus",
     "DetectionRunProgress.tsx: DetectionRunProgress",
     "FiscalHealthBadge.tsx: FiscalHealthBadge",
@@ -72122,6 +72194,7 @@
     "IndexUsagePanel.tsx: IndexUsagePanel",
     "IpMaskToggle.tsx: IpMaskToggle",
     "IsolamentoTenantPanel.tsx: IsolamentoTenantPanel",
+    "N8nDispatchLogsPanel.tsx: N8nDispatchLogsPanel",
     "N8nWorkflowConfigsPanel.tsx: N8nWorkflowConfigsPanel",
     "PreviewAnomaliaToastDrawer.tsx: PreviewAnomaliaToastDrawer",
     "ResumosExecutivosTab.tsx: ResumosExecutivosTab",
@@ -72135,17 +72208,15 @@
     "SeveridadesSection.tsx: SeveridadesSection",
     "SilenciamentoSection.tsx: SilenciamentoSection",
     "SonecaSection.tsx: SonecaSection",
-    "constants.ts: TIPOS, SEVERIDADES, TOAST_ACOES_OPTIONS, DRAWER_ACOES_OPTIONS",
-    "useSaveAnomaliaPreferences.ts: useSaveAnomaliaPreferences",
-    "AnomaliaDetailCard.tsx: AnomaliaDetailCard"
+    "constants.ts: TIPOS, SEVERIDADES, TOAST_ACOES_OPTIONS, DRAWER_ACOES_OPTIONS"
    ],
    "docs": [
+    "GeoBlocksSection.test.tsx: Países bloqueados (geo_blocks): lista, criação, edição e remoção com confirmação para admin; somente leitura para os demais papéis.",
     "confirmacao-exclusao.supabase.test.tsx: E-117 - excluir só depois de confirmar, nos componentes que apagam direto pelo cliente Supabase: a lixeira abre o ConfirmDialog e o DELETE só sai no botão de confirmação; \"Cancelar\" não dispara DELETE.",
     "confirmacao-exclusao.test.tsx: E-117 - excluir só depois de confirmar: a lixeira abre o ConfirmDialog e a mutação/exclusão só roda no \"Excluir\"/\"Desativar\"; \"Cancelar\" não apaga nada. Componentes cujos dados vêm de hooks/lib (mockados aqui).",
     "AnomaliasDetectadasPanel.helpers.ts: Helpers, constants e serialização de estado para AnomaliasDetectadasPanel. Extraído para reduzir o tamanho do componente principal (modularização #4).",
     "AutomacoesTab.tsx: COMPONENT: AutomacoesTab (P13) Status dos cron jobs ativos",
-    "CronJobsStatus.tsx: COMPONENT: CronJobsStatus Observabilidade do cron tributário (admin-only)",
-    "N8nWorkflowConfigsPanel.tsx: COMPONENT: N8nWorkflowConfigsPanel Tela das configurações que a edge function `n8n-dispatch` lê para rotear eventos aos workflows do n8n. A tabela existia com RLS e zero linhas: sem cadastro, o dispatcher nunca envia nada."
+    "CronJobsStatus.tsx: COMPONENT: CronJobsStatus Observabilidade do cron tributário (admin-only)"
    ],
    "deps": [
     "@hookform/resolvers",
@@ -72184,6 +72255,7 @@
     "src/types"
    ],
    "file_list": [
+    "src/components/__tests__/GeoBlocksSection.test.tsx",
     "src/components/__tests__/confirmacao-exclusao.supabase.test.tsx",
     "src/components/__tests__/confirmacao-exclusao.test.tsx",
     "src/components/__tests__/regression-fixes.test.tsx",
@@ -72204,6 +72276,7 @@
     "src/components/admin/AnomaliasReviewQueue.tsx",
     "src/components/admin/AuditoriaTributariaTab.tsx",
     "src/components/admin/AutomacoesTab.tsx",
+    "src/components/admin/BloatTrendCard.tsx",
     "src/components/admin/CronJobsStatus.tsx",
     "src/components/admin/DetectionRunProgress.tsx",
     "src/components/admin/FiscalHealthBadge.tsx",
@@ -72212,6 +72285,7 @@
     "src/components/admin/IndexUsagePanel.tsx",
     "src/components/admin/IpMaskToggle.tsx",
     "src/components/admin/IsolamentoTenantPanel.tsx",
+    "src/components/admin/N8nDispatchLogsPanel.tsx",
     "src/components/admin/N8nWorkflowConfigsPanel.tsx",
     "src/components/admin/PreviewAnomaliaToastDrawer.tsx",
     "src/components/admin/ResumosExecutivosTab.tsx",
@@ -72220,9 +72294,11 @@
     "src/components/admin/WebhookSimulator.tsx",
     "src/components/admin/anomaliaPreferencePresets.ts",
     "src/components/admin/useAnomaliasPanelDerivations.ts",
+    "src/components/admin/__tests__/BloatTrendCard.test.tsx",
     "src/components/admin/__tests__/GateSegurancaCiPanel.test.tsx",
     "src/components/admin/__tests__/IndexUsagePanel.test.tsx",
     "src/components/admin/__tests__/IsolamentoTenantPanel.test.tsx",
+    "src/components/admin/__tests__/N8nDispatchLogsPanel.test.tsx",
     "src/components/admin/__tests__/N8nWorkflowConfigsPanel.test.tsx",
     "src/components/admin/__tests__/fiscal-health-ibscbs.test.tsx",
     "src/components/admin/anomalia-preferences/AcoesSection.tsx",
@@ -72258,12 +72334,7 @@
     "src/components/admin/sso/SSOWizardDialog.tsx",
     "src/components/admin/sso/SSOWizardDialog.types.ts",
     "src/components/admin/sso/SSOWizardDialogDominiosEmailPermitidos.tsx",
-    "src/components/admin/sso/ScimSetupGuide.helpers.ts",
-    "src/components/admin/sso/ScimSetupGuide.tsx",
-    "src/components/admin/sso/ScimSetupGuide.types.ts",
-    "src/components/admin/sso/ScimSetupGuideChecklistConfiguracao.tsx",
-    "src/components/admin/sso/ScimTokensTab.tsx",
-    "src/components/admin/sso/ScimUserJsonGenerator.tsx"
+    "src/components/admin/sso/ScimSetupGuide.helpers.ts"
    ]
   },
   {
@@ -72326,8 +72397,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 393,
-   "lines": 58875,
+   "files": 408,
+   "lines": 60666,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -72341,10 +72412,13 @@
     "aprovacao_comentarios",
     "apuracoes_irpj_csll",
     "apuracoes_tributarias",
+    "asaas_audit_trail",
     "asaas_config",
+    "asaas_credit_risk_analysis",
     "asaas_customers",
     "asaas_payments",
     "asaas_reconciliation_suggestions",
+    "asaas_sync_queue",
     "asaas_transfers",
     "audit_logs",
     "auditoria_financeira",
@@ -72353,6 +72427,7 @@
     "bitrix_sync_logs",
     "bling_sync_logs",
     "bling_webhook_events",
+    "bloat_snapshots",
     "blocked_ips",
     "boletos",
     "budgets",
@@ -72394,6 +72469,7 @@
     "folha_pagamento",
     "fornecedores",
     "frontend_error_alert_state",
+    "geo_blocks",
     "health_scores_operacionais",
     "historico_analises_preditivas",
     "historico_cobranca",
@@ -72411,12 +72487,15 @@
     "logs_conciliacao_retroativa",
     "metas_financeiras",
     "movimentacoes",
+    "n8n_dispatch_logs",
     "negativacoes",
     "new_device_alerts",
+    "nfe_eventos",
     "nfe_recebidas",
     "notas_fiscais",
     "notas_fiscais_itens",
     "open_finance_consents",
+    "operacoes_icms",
     "operacoes_tributaveis",
     "oportunidades_elisao",
     "organizacao_membros",
@@ -72448,7 +72527,9 @@
     "relatorios_agendados",
     "resumos_executivos_semanais",
     "retencoes_fonte",
+    "risk_rules",
     "role_permissions",
+    "runtime_error_logs",
     "saved_filter_subscriptions",
     "saved_filters",
     "scim_setup_checklist",
@@ -72463,6 +72544,7 @@
     "sso_providers",
     "sso_role_mappings",
     "sso_sandbox_runs",
+    "tax_audit_trail",
     "templates_cobranca",
     "transacoes_bancarias",
     "transferencias",
@@ -72522,6 +72604,7 @@
     "useAsaas.helpers.ts: invokeAsaas",
     "useAsaas.ts: useAsaas",
     "useAsaas.types.ts: AsaasPaymentStatus, AsaasBillingType, AsaasCustomer, AsaasPayment, AsaasSyncQueueItem",
+    "useAsaasFilaAuditoria.ts: useAsaasFila, useAsaasAuditTrail",
     "useAuditLog.ts: useLogAudit",
     "useAuditoriaCFC.ts: PrefixoIncorreto, AuditoriaCFCResult, useAuditoriaCFC",
     "useAuditoriaCompliance.ts: AchamentoAuditoria, ResumoAuditoria, useAuditoriaCompliance",
@@ -72530,8 +72613,7 @@
     "useAuth.tsx: AppRole, RawAppRole, Profile, AuthContextType, AuthContext, useAuth",
     "useAuthValidation.ts: useAuthValidation",
     "useBalancete.ts: UseBalanceteParams, useBalancete",
-    "useBankAccounts.ts: BankAccount, BankAccountInput, BankTransaction, useBankAccounts, useBankAccount, useBankAccountMutations",
-    "useBenchmarkSetorial.ts: BenchmarkResult, useBenchmarkSetorial"
+    "useBankAccounts.ts: BankAccount, BankAccountInput, BankTransaction, useBankAccounts, useBankAccount, useBankAccountMutations"
    ],
    "docs": [
     "anomaliaPreferencesValidation.ts: Validações puras para preferências de alerta de anomalias. Espelha as restrições do trigger Postgres `validate_user_anomalia_preferences` e adiciona regras de UX que evitam \"configurações zumbi\" (ex.: ativar toasts sem nenhuma severidade ou sem nenhuma ação clicável). Mantido sem dependência de Reac …",
@@ -72563,6 +72645,7 @@
     "src/contexts",
     "src/integrations",
     "src/lib",
+    "src/pages",
     "src/types"
    ],
    "file_list": [
@@ -72599,6 +72682,7 @@
     "src/hooks/useAsaas.helpers.ts",
     "src/hooks/useAsaas.ts",
     "src/hooks/useAsaas.types.ts",
+    "src/hooks/useAsaasFilaAuditoria.ts",
     "src/hooks/useAuditLog.ts",
     "src/hooks/useAuditoriaCFC.ts",
     "src/hooks/useAuditoriaCompliance.ts",
@@ -72612,6 +72696,7 @@
     "src/hooks/useBitrix24.ts",
     "src/hooks/useBling.ts",
     "src/hooks/useBlingNFe.ts",
+    "src/hooks/useBloatSnapshots.ts",
     "src/hooks/useBoletos.helpers.ts",
     "src/hooks/useBoletos.ts",
     "src/hooks/useBoletos.types.ts",
@@ -72643,9 +72728,7 @@
     "src/hooks/useConciliacaoIgnorarActions.ts",
     "src/hooks/useConciliacaoPage.ts",
     "src/hooks/useConciliacaoPageState.ts",
-    "src/hooks/useConciliacaoRetroativa.ts",
-    "src/hooks/useConciliacaoTributaria.ts",
-    "src/hooks/useConfetti.ts"
+    "src/hooks/useConciliacaoRetroativa.ts"
    ]
   },
   {
@@ -72676,7 +72759,7 @@
   {
    "module": "src/lib",
    "files": 513,
-   "lines": 71928,
+   "lines": 71934,
    "tables": [
     "a",
     "aliquotas_interestaduais",
@@ -72881,8 +72964,8 @@
   },
   {
    "module": "src/pages",
-   "files": 287,
-   "lines": 49117,
+   "files": 289,
+   "lines": 49473,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -73906,6 +73989,9 @@
     ]
    },
    "asaas_audit_trail": {
+    "select": [
+     "src/hooks/useAsaasFilaAuditoria.ts"
+    ],
     "insert": [
      "supabase/functions/asaas-proxy/index.ts",
      "supabase/functions/asaas-webhook/index.ts",
@@ -73924,6 +74010,9 @@
     ]
    },
    "asaas_credit_risk_analysis": {
+    "select": [
+     "src/hooks/useRiscoCreditoCliente.ts"
+    ],
     "insert": [
      "supabase/functions/asaas-proxy/index.ts"
     ]
@@ -73977,12 +74066,13 @@
     ]
    },
    "asaas_sync_queue": {
-    "update": [
-     "supabase/functions/asaas-proxy/index.ts"
-    ],
     "select": [
+     "src/hooks/useAsaasFilaAuditoria.ts",
      "supabase/functions/asaas-proxy/index.ts",
      "supabase/functions/gerar-resumo-financeiro-diario/index.ts"
+    ],
+    "update": [
+     "supabase/functions/asaas-proxy/index.ts"
     ]
    },
    "asaas_transfers": {
@@ -74110,6 +74200,11 @@
    "bling_webhook_events": {
     "select": [
      "src/hooks/bling/useSyncLogs.ts"
+    ]
+   },
+   "bloat_snapshots": {
+    "select": [
+     "src/hooks/useBloatSnapshots.ts"
     ]
    },
    "blocked_ips": {
@@ -74895,6 +74990,20 @@
      "src/lib/telemetry.ts"
     ]
    },
+   "geo_blocks": {
+    "select": [
+     "src/hooks/useGeoBlocks.ts"
+    ],
+    "insert": [
+     "src/hooks/useGeoBlocks.ts"
+    ],
+    "update": [
+     "src/hooks/useGeoBlocks.ts"
+    ],
+    "delete": [
+     "src/hooks/useGeoBlocks.ts"
+    ]
+   },
    "glossario_tributario": {
     "select": [
      "src/pages/tributario/GlossarioTributario.tsx"
@@ -75098,6 +75207,9 @@
     ]
    },
    "n8n_dispatch_logs": {
+    "select": [
+     "src/hooks/useN8nDispatchLogs.ts"
+    ],
     "insert": [
      "supabase/functions/n8n-dispatch/index.ts"
     ]
@@ -75128,12 +75240,14 @@
    },
    "nfe_eventos": {
     "select": [
+     "src/hooks/useNfeEventos.ts",
      "supabase/functions/sefaz-manifestar/index.ts"
     ]
    },
    "nfe_recebidas": {
     "select": [
      "src/hooks/useCalculadoraDadosReais.ts",
+     "src/hooks/useNfeEventos.ts",
      "src/hooks/useNfeRecebidas.ts",
      "supabase/functions/reprocessar-creditos-ibscbs/index.ts",
      "supabase/functions/sefaz-manifestar/index.ts"
@@ -75187,6 +75301,11 @@
     ],
     "update": [
      "supabase/functions/open-finance/index.ts"
+    ]
+   },
+   "operacoes_icms": {
+    "select": [
+     "src/hooks/useOperacoesIcms.ts"
     ]
    },
    "operacoes_tributaveis": {
@@ -75660,6 +75779,20 @@
      "src/hooks/useRetencoesFonte.ts"
     ]
    },
+   "risk_rules": {
+    "select": [
+     "src/hooks/financial/useRiskRules.ts"
+    ],
+    "insert": [
+     "src/hooks/financial/useRiskRules.ts"
+    ],
+    "update": [
+     "src/hooks/financial/useRiskRules.ts"
+    ],
+    "delete": [
+     "src/hooks/financial/useRiskRules.ts"
+    ]
+   },
    "role_permissions": {
     "select": [
      "src/components/admin/GerenciadorPermissoes.tsx",
@@ -75670,6 +75803,14 @@
     ],
     "insert": [
      "src/components/admin/GerenciadorPermissoes.tsx"
+    ]
+   },
+   "runtime_error_logs": {
+    "select": [
+     "src/hooks/useRuntimeErrorLogs.ts"
+    ],
+    "update": [
+     "src/hooks/useRuntimeErrorLogs.ts"
     ]
    },
    "saved_filter_subscriptions": {
@@ -75915,6 +76056,9 @@
     ]
    },
    "tax_audit_trail": {
+    "select": [
+     "src/hooks/useTrilhaDecisoesRegime.ts"
+    ],
     "insert": [
      "supabase/functions/decidir-regime/index.ts"
     ]
@@ -76439,10 +76583,21 @@
     "status",
     "total_geral"
    ],
+   "asaas_audit_trail": [
+    "asaas_payment_id"
+   ],
    "asaas_config": [
     "configuracoes",
     "count",
     "empresa_id"
+   ],
+   "asaas_credit_risk_analysis": [
+    "cliente_id",
+    "created_at",
+    "faixa_risco",
+    "id",
+    "recomendacao",
+    "score_risco"
    ],
    "asaas_customers": [
     "asaas_id",
@@ -76551,6 +76706,19 @@
    "bling_tokens": [
     "empresa_id",
     "id"
+   ],
+   "bloat_snapshots": [
+    "autovacuum_count",
+    "dead_ratio_pct",
+    "dead_rows",
+    "id",
+    "last_autovacuum",
+    "last_vacuum",
+    "live_rows",
+    "snapshot_date",
+    "table_name",
+    "total_size_bytes",
+    "total_size_pretty"
    ],
    "blocked_ips": [
     "id",
@@ -76993,6 +77161,9 @@
     "metric_name",
     "value"
    ],
+   "geo_blocks": [
+    "id"
+   ],
    "health_scores_operacionais": [
     "empresa_id",
     "score_total"
@@ -77083,6 +77254,18 @@
     "id",
     "valor"
    ],
+   "n8n_dispatch_logs": [
+    "attempt",
+    "config_id",
+    "created_at",
+    "duration_ms",
+    "error",
+    "event_type",
+    "id",
+    "response_status",
+    "risk_score",
+    "success"
+   ],
    "n8n_workflow_configs": [
     "enabled",
     "event_type",
@@ -77155,6 +77338,9 @@
     "id",
     "status",
     "user_id"
+   ],
+   "operacoes_icms": [
+    "empresa_id"
    ],
    "operacoes_tributaveis": [
     "base_calculo",
@@ -77381,10 +77567,27 @@
    "retencoes_fonte": [
     "id"
    ],
+   "risk_rules": [
+    "empresa_id",
+    "id"
+   ],
    "role_permissions": [
     "id",
     "permission_id",
     "role"
+   ],
+   "runtime_error_logs": [
+    "error_message",
+    "error_name",
+    "fingerprint",
+    "first_seen_at",
+    "id",
+    "last_seen_at",
+    "occurrence_count",
+    "resolved",
+    "severity",
+    "source",
+    "url"
    ],
    "saved_filter_subscriptions": [
     "id"
@@ -78996,7 +79199,6 @@
    "bitrix24_activities",
    "bitrix24_stage_mappings",
    "bitrix24_tokens",
-   "bloat_snapshots",
    "catalogos_fiscais_cargas",
    "catalogos_tributarios_health_history",
    "cnpja_rate_limit",
@@ -79019,13 +79221,11 @@
    "frontend_error_logs_2026_11",
    "frontend_error_logs_default",
    "frontend_error_silence_digest_log",
-   "geo_blocks",
    "indices_uso_excecoes",
    "ip_whitelist",
    "job",
    "job_run_details",
    "mfa_sessions",
-   "operacoes_icms",
    "password_reset_tokens",
    "pg_stat_statements_baseline",
    "projecoes_reforma",
@@ -79034,9 +79234,7 @@
    "regras_duplicidade",
    "regua_cobranca_etapas",
    "retencao_politicas",
-   "risk_rules",
    "rpc_observability_metrics",
-   "runtime_error_logs",
    "security_audit_logs",
    "sessoes_conciliacao",
    "simulacao_tributos_detalhados",
@@ -80458,6 +80656,16 @@
     "rules": "type=date"
    },
    {
+    "file": "src/components/compliance/DecisoesRegimeTrilha.tsx",
+    "field": "dr-inicio",
+    "rules": "type=date"
+   },
+   {
+    "file": "src/components/compliance/DecisoesRegimeTrilha.tsx",
+    "field": "dr-fim",
+    "rules": "type=date"
+   },
+   {
     "file": "src/components/conciliacao/ImportarExtratoDialogArquivoLocal.tsx",
     "field": "ofx-file-upload",
     "rules": "accept=.ofx,.ofc,.csv,.txt,.xlsx,.xls"
@@ -80513,7 +80721,7 @@
     "rules": "accept=application/pdf,image/*, disabled=isOcrProcessing"
    },
    {
-    "file": "src/components/contas-receber/BaixaAutomaticaDialog.tsx",
+    "file": "src/components/contas-receber/BaixaAutomaticaDialogUpload.tsx",
     "field": "retorno-upload",
     "rules": "accept=.ofx,.csv"
    },
@@ -80636,6 +80844,16 @@
     "file": "src/components/reforma-tributaria/ImportacaoXMLPanel.tsx",
     "field": "xml-input",
     "rules": "accept=.xml, multiple"
+   },
+   {
+    "file": "src/components/security/GeoBlocksSection.tsx",
+    "field": "geo-block-codigo",
+    "rules": "max, disabled=form.id !== null"
+   },
+   {
+    "file": "src/components/security/GeoBlocksSection.tsx",
+    "field": "geo-block-expira",
+    "rules": "type=date, min=form.id === null ? hoje : undefined"
    },
    {
     "file": "src/components/shared/SubscriptionPopover.tsx",
@@ -80800,6 +81018,16 @@
    {
     "file": "src/pages/tributario/ObrigacoesAcessorias.tsx",
     "field": "hoje",
+    "rules": "type=date"
+   },
+   {
+    "file": "src/pages/tributario/OperacoesIcmsHistorico.tsx",
+    "field": "icms-hist-de",
+    "rules": "type=date"
+   },
+   {
+    "file": "src/pages/tributario/OperacoesIcmsHistorico.tsx",
+    "field": "icms-hist-ate",
     "rules": "type=date"
    },
    {
@@ -81180,6 +81408,16 @@
     "values": "24h | 7d | 30d"
    },
    {
+    "file": "src/hooks/useGeoBlocks.ts",
+    "name": "GeoBlockTipo",
+    "values": "full | login_only"
+   },
+   {
+    "file": "src/hooks/useGeoBlocks.ts",
+    "name": "GEO_BLOCKS_KEY",
+    "values": "'geo-blocks'"
+   },
+   {
     "file": "src/hooks/useGerarEvidenciasStream.ts",
     "name": "GerarStatus",
     "values": "idle | running | success | error"
@@ -81338,6 +81576,21 @@
     "file": "src/hooks/useTrilhaAuditoria.ts",
     "name": "TrilhaTipo",
     "values": "financeira | tributaria | sistema | conformidade"
+   },
+   {
+    "file": "src/hooks/useTrilhaDecisoesRegime.ts",
+    "name": "AcaoDecisaoRegime",
+    "values": "simulated | cache_hit | decided | exported"
+   },
+   {
+    "file": "src/hooks/useTrilhaDecisoesRegime.ts",
+    "name": "FiltroIA",
+    "values": "todos | sim | nao"
+   },
+   {
+    "file": "src/hooks/useTrilhaDecisoesRegime.ts",
+    "name": "OrdemTrilha",
+    "values": "desc | asc"
    },
    {
     "file": "src/hooks/useVerificacaoIntegracoes.ts",
@@ -82750,6 +83003,10 @@
     "msg": "Erro ao salvar permissões"
    },
    {
+    "file": "src/components/admin/N8nDispatchLogsPanel.tsx",
+    "msg": ";\nimport {\n  Select,\n  SelectContent,\n  SelectItem,\n  SelectTrigger,\n  SelectValue,\n} from "
+   },
+   {
     "file": "src/components/admin/N8nWorkflowConfigsPanel.tsx",
     "msg": ";\nimport {\n  Dialog,\n  DialogContent,\n  DialogDescription,\n  DialogFooter,\n  DialogHeader,\n  DialogTitle,\n} from "
    },
@@ -82916,6 +83173,10 @@
    {
     "file": "src/components/admin/telemetry/PerformanceAlertsPanel.tsx",
     "msg": "🚨 Regressão crítica em tempo real"
+   },
+   {
+    "file": "src/components/admin/telemetry/RuntimeErrorsPanel.tsx",
+    "msg": "Falha ao atualizar o erro: ${e.message}"
    },
    {
     "file": "src/components/admin/telemetry/weekly-trend/exportUtils.ts",
@@ -83114,6 +83375,10 @@
     "msg": "Erro ao enviar mensagem"
    },
    {
+    "file": "src/components/compliance/DecisoesRegimeTrilha.tsx",
+    "msg": ">\n              <p className="
+   },
+   {
     "file": "src/components/compliance/EvidenciaStatusDialog.tsx",
     "msg": ";\nimport { toast } from "
    },
@@ -83228,6 +83493,10 @@
    {
     "file": "src/components/configuracoes/CronJobsPanel.tsx",
     "msg": "Erro ao remover job"
+   },
+   {
+    "file": "src/components/configuracoes/RegraRiscoDialog.tsx",
+    "msg": " className="
    },
    {
     "file": "src/components/configuracoes/RegrasDuplicidadeTab.tsx",
@@ -83862,6 +84131,10 @@
     "msg": "Inutilização indisponível: a integração SEFAZ ainda precisa ser homologada e confirmar protocolo real."
    },
    {
+    "file": "src/components/nfe/ManifestacoesHistorico.tsx",
+    "msg": " className="
+   },
+   {
     "file": "src/components/nfe/NFePreview.tsx",
     "msg": "O navegador bloqueou a nova aba. Libere pop-ups para este site e tente de novo."
    },
@@ -84454,6 +84727,10 @@
     "msg": "Erro ao criar orçamento: ${error.message}"
    },
    {
+    "file": "src/hooks/useBulkActions.ts",
+    "msg": "Tabela ${tableName} não tem status de conclusão"
+   },
+   {
     "file": "src/hooks/useCategorias.ts",
     "msg": "Empresa não selecionada"
    },
@@ -84736,6 +85013,10 @@
    {
     "file": "src/hooks/useFinancialOperations.ts",
     "msg": "Erro: ${error.message}"
+   },
+   {
+    "file": "src/hooks/useGeoBlocks.ts",
+    "msg": "Erro ao remover bloqueio"
    },
    {
     "file": "src/hooks/useGerarEvidenciasStream.ts",
@@ -85446,6 +85727,14 @@
     "msg": "Não autenticado"
    },
    {
+    "file": "src/hooks/financial/useRiskRules.ts",
+    "msg": "Selecione uma empresa para criar a regra."
+   },
+   {
+    "file": "src/hooks/financial/useRiskRules.ts",
+    "msg": "Sem permissão para ${acao}: nenhum registro foi alterado."
+   },
+   {
     "file": "src/hooks/financial/views.schemas.ts",
     "msg": "[views.schemas] Contrato divergente em "
    },
@@ -85968,6 +86257,10 @@
    {
     "file": "src/pages/tributario/OnboardingTributario.tsx",
     "msg": "Selecione ou crie uma empresa antes de concluir"
+   },
+   {
+    "file": "src/pages/tributario/OperacoesIcmsHistorico.tsx",
+    "msg": ";\nimport { Input } from "
    },
    {
     "file": "src/pages/tributario/OportunidadesElisao.tsx",
@@ -86768,6 +87061,10 @@
     "value": "undefined"
    },
    {
+    "file": "src/components/clientes/RiscoCreditoCard.tsx",
+    "value": "financeiro"
+   },
+   {
     "file": "src/components/cobranca/NegociacaoIA.tsx",
     "value": "user"
    },
@@ -86818,6 +87115,10 @@
    {
     "file": "src/hooks/AuthProvider.tsx",
     "value": "effectiveRole"
+   },
+   {
+    "file": "src/hooks/useBloatSnapshots.ts",
+    "value": "admin"
    },
    {
     "file": "src/hooks/usePushNotifications.ts",
@@ -87314,7 +87615,7 @@
     "text": "Show \"Request Approval\" button if approval is required but not granted */}"
    },
    {
-    "file": "src/components/contas-receber/BaixaAutomaticaDialog.tsx",
+    "file": "src/components/contas-receber/BaixaAutomaticaDialog.refs.ts",
     "text": "arquivo não pode voltar ao lote — o título dele já saiu das candidatas e"
    },
    {
@@ -88128,6 +88429,10 @@
    {
     "file": "src/hooks/useSwipeBack.ts",
     "text": "Must be a horizontal swipe (not vertical scroll)"
+   },
+   {
+    "file": "src/hooks/useTrilhaDecisoesRegime.ts",
+    "text": "`decidir-regime`. Somente leitura; RLS `tax_audit_select` (admin ou empresa acessível)."
    },
    {
     "file": "src/hooks/useUrlTab.ts",
@@ -104101,6 +104406,11 @@
     "value": "'gerar-alertas-tributarios-diario'"
    },
    {
+    "file": "src/components/admin/N8nDispatchLogsPanel.tsx",
+    "name": "TODAS",
+    "value": "'todas'"
+   },
+   {
     "file": "src/components/admin/anomalias-review-queue/types.ts",
     "name": "MIN_CONFIRMAR",
     "value": "10"
@@ -104149,6 +104459,11 @@
     "file": "src/components/command-palette/commandPaletteNavigation.ts",
     "name": "GRUPO_AVULSO",
     "value": "'Navegação'"
+   },
+   {
+    "file": "src/components/compliance/DecisoesRegimeTrilha.tsx",
+    "name": "POR_PAGINA",
+    "value": "25"
    },
    {
     "file": "src/components/contabilidade/ImportLancamentosCSVDialog.tsx",
@@ -104316,6 +104631,11 @@
     "value": "1000"
    },
    {
+    "file": "src/hooks/useBloatSnapshots.ts",
+    "name": "LIMITE_LINHAS",
+    "value": "400"
+   },
+   {
     "file": "src/hooks/useCalculoIva.ts",
     "name": "FUNCAO",
     "value": "'calculo-iva'"
@@ -104416,9 +104736,24 @@
     "value": "500"
    },
    {
+    "file": "src/hooks/useN8nDispatchLogs.ts",
+    "name": "LIMITE_LOGS_N8N",
+    "value": "100"
+   },
+   {
     "file": "src/hooks/useN8nWorkflowConfigs.ts",
     "name": "TABELA",
     "value": "'n8n_workflow_configs'"
+   },
+   {
+    "file": "src/hooks/useNfeEventos.ts",
+    "name": "LIMITE_EVENTOS",
+    "value": "500"
+   },
+   {
+    "file": "src/hooks/useNfeEventos.ts",
+    "name": "LOTE_CHAVES",
+    "value": "50"
    },
    {
     "file": "src/hooks/usePreValidacaoSped.ts",
@@ -104454,6 +104789,16 @@
     "file": "src/hooks/useReformaTributaria.ts",
     "name": "EMPRESA_TODAS",
     "value": "'all'"
+   },
+   {
+    "file": "src/hooks/useRiscoCreditoCliente.ts",
+    "name": "LIMITE_HISTORICO",
+    "value": "10"
+   },
+   {
+    "file": "src/hooks/useRuntimeErrorLogs.ts",
+    "name": "LIMITE_LINHAS_ERROS",
+    "value": "500"
    },
    {
     "file": "src/hooks/useSincronizarAnomaliaBitrix.ts",
@@ -105419,6 +105764,11 @@
     "file": "src/pages/bloqueios-duplicidade/filtroValor.ts",
     "name": "TOLERANCIA",
     "value": "0.005"
+   },
+   {
+    "file": "src/pages/tributario/OperacoesIcmsHistorico.tsx",
+    "name": "TODAS",
+    "value": "'todas'"
    },
    {
     "file": "src/pages/tributario/SimulacaoRegimes.tsx",
@@ -107492,7 +107842,7 @@
    {
     "file": "src/components/asaas/tabs/FilaTab.tsx",
     "field": "status",
-    "value": "failed",
+    "value": "FAILED",
     "kind": "compara"
    },
    {
@@ -112338,6 +112688,12 @@
     "kind": "compara"
    },
    {
+    "file": "src/components/security/GeoBlocksSection.tsx",
+    "field": "tipo",
+    "value": "full",
+    "kind": "escreve"
+   },
+   {
     "file": "src/components/simuladores/SimuladorAntecipacao.tsx",
     "field": "status",
     "value": "pendente",
@@ -113268,6 +113624,24 @@
     "kind": "filtra"
    },
    {
+    "file": "src/hooks/useAsaasFilaAuditoria.ts",
+    "field": "status",
+    "value": "PENDING",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/useAsaasFilaAuditoria.ts",
+    "field": "status",
+    "value": "FAILED",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/useAsaasFilaAuditoria.ts",
+    "field": "status",
+    "value": "COMPLETED",
+    "kind": "compara"
+   },
+   {
     "file": "src/hooks/useAuditoriaCFC.ts",
     "field": "tipo",
     "value": "analitica",
@@ -113468,7 +113842,7 @@
    {
     "file": "src/hooks/useBulkActions.ts",
     "field": "status",
-    "value": "pago",
+    "value": "lido",
     "kind": "escreve"
    },
    {
@@ -114474,6 +114848,12 @@
     "kind": "filtra"
    },
    {
+    "file": "src/hooks/useGeoBlocks.ts",
+    "field": "type",
+    "value": "region",
+    "kind": "escreve"
+   },
+   {
     "file": "src/hooks/useGerarEvidenciasStream.ts",
     "field": "status",
     "value": "success",
@@ -114766,6 +115146,12 @@
     "field": "type",
     "value": "change",
     "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useNfeEventos.ts",
+    "field": "tipo",
+    "value": "todos",
+    "kind": "compara"
    },
    {
     "file": "src/hooks/useNfeRecebidas.ts",
@@ -122636,6 +123022,12 @@
     "body": ""
    },
    {
+    "file": "src/hooks/useGeoBlocks.ts",
+    "name": "invalidar",
+    "params": "",
+    "body": "queryClient.invalidateQueries({ queryKey: GEO_BLOCKS_KEY });"
+   },
+   {
     "file": "src/hooks/useIRPJCSLL.ts",
     "name": "calcularPeriodoApuracao",
     "params": "tipo: 'trimestral' | 'anual' | 'estimativa', ano: number, trimestre?: number, mes?: number",
@@ -122748,6 +123140,12 @@
     "name": "gerarRelatorio",
     "params": "tipo: string",
     "body": "switch (tipo) { case 'fluxo_caixa': { const { data: contasPagar, error: erroContasPagar } = await supabase .from('contas_pagar') .select('data_vencimento, valor, status') // 'vencido' incluido, igual ao lado de contas_receber logo abaixo. .in('status', ['pendente', 'vencido']) .order('data_vencimento'); if (erroContasPagar) throw erroContasPagar; const { data: contasReceber, error: erroContasReceber } = await supabase .from('contas_receber') .select('data_vencimento, valor, status') .in('status' …"
+   },
+   {
+    "file": "src/hooks/financial/useRiskRules.ts",
+    "name": "validarCondicao",
+    "params": "texto: string",
+    "body": "ok: true; valor: Json"
    },
    {
     "file": "src/lib/audit-diff.ts",
@@ -127620,6 +128018,50 @@
     "name": "should validate phone numbers correctly"
    },
    {
+    "file": "src/components/__tests__/GeoBlocksSection.test.tsx",
+    "name": "GeoBlocksSection"
+   },
+   {
+    "file": "src/components/__tests__/GeoBlocksSection.test.tsx",
+    "name": "nomePais resolve código ISO e rejeita inválido"
+   },
+   {
+    "file": "src/components/__tests__/GeoBlocksSection.test.tsx",
+    "name": "lista bloqueios com tipo, motivo e expiração"
+   },
+   {
+    "file": "src/components/__tests__/GeoBlocksSection.test.tsx",
+    "name": "estado vazio"
+   },
+   {
+    "file": "src/components/__tests__/GeoBlocksSection.test.tsx",
+    "name": "busca filtra a lista"
+   },
+   {
+    "file": "src/components/__tests__/GeoBlocksSection.test.tsx",
+    "name": "não-admin só lê: sem botões de escrita"
+   },
+   {
+    "file": "src/components/__tests__/GeoBlocksSection.test.tsx",
+    "name": "admin cria bloqueio com nome resolvido, motivo e blocked_by"
+   },
+   {
+    "file": "src/components/__tests__/GeoBlocksSection.test.tsx",
+    "name": "código de país inválido não habilita salvar"
+   },
+   {
+    "file": "src/components/__tests__/GeoBlocksSection.test.tsx",
+    "name": "país duplicado mostra erro claro"
+   },
+   {
+    "file": "src/components/__tests__/GeoBlocksSection.test.tsx",
+    "name": "admin edita: código travado e update por id"
+   },
+   {
+    "file": "src/components/__tests__/GeoBlocksSection.test.tsx",
+    "name": "remover só dispara o DELETE após confirmar"
+   },
+   {
     "file": "src/components/__tests__/confirmacao-exclusao.supabase.test.tsx",
     "name": "confirmação antes de excluir via Supabase (E-117)"
    },
@@ -127700,6 +128142,26 @@
     "name": "não expõe token de rota sensível"
    },
    {
+    "file": "src/components/admin/__tests__/BloatTrendCard.test.tsx",
+    "name": "BloatTrendCard"
+   },
+   {
+    "file": "src/components/admin/__tests__/BloatTrendCard.test.tsx",
+    "name": "abre pela maior tabela e lê bloat_snapshots direto da tabela por ela, mostrando a série"
+   },
+   {
+    "file": "src/components/admin/__tests__/BloatTrendCard.test.tsx",
+    "name": "mostra estado vazio quando não há retrato no período"
+   },
+   {
+    "file": "src/components/admin/__tests__/BloatTrendCard.test.tsx",
+    "name": "mostra erro com botão de nova tentativa quando a leitura falha"
+   },
+   {
+    "file": "src/components/admin/__tests__/BloatTrendCard.test.tsx",
+    "name": "sem tabelas no estado atual não consulta o banco e orienta o usuário"
+   },
+   {
     "file": "src/components/admin/__tests__/GateSegurancaCiPanel.test.tsx",
     "name": "GateSegurancaCiPanel"
    },
@@ -127758,6 +128220,34 @@
    {
     "file": "src/components/admin/__tests__/IsolamentoTenantPanel.test.tsx",
     "name": "mostra o erro de acesso negado (não-admin)"
+   },
+   {
+    "file": "src/components/admin/__tests__/N8nDispatchLogsPanel.test.tsx",
+    "name": "N8nDispatchLogsPanel"
+   },
+   {
+    "file": "src/components/admin/__tests__/N8nDispatchLogsPanel.test.tsx",
+    "name": "lista os disparos com status, tentativa, duração e erro"
+   },
+   {
+    "file": "src/components/admin/__tests__/N8nDispatchLogsPanel.test.tsx",
+    "name": "mostra estado vazio quando não há disparo"
+   },
+   {
+    "file": "src/components/admin/__tests__/N8nDispatchLogsPanel.test.tsx",
+    "name": "filtra só falhas ao ligar o switch"
+   },
+   {
+    "file": "src/components/admin/__tests__/N8nDispatchLogsPanel.test.tsx",
+    "name": "traduz o erro de RLS em vez de mostrar a mensagem do Postgres"
+   },
+   {
+    "file": "src/components/admin/__tests__/N8nDispatchLogsPanel.test.tsx",
+    "name": "useN8nDispatchLogs"
+   },
+   {
+    "file": "src/components/admin/__tests__/N8nDispatchLogsPanel.test.tsx",
+    "name": "filtra por config_id quando informado"
    },
    {
     "file": "src/components/admin/__tests__/N8nWorkflowConfigsPanel.test.tsx",
@@ -127902,6 +128392,38 @@
    {
     "file": "src/components/admin/telemetry/__tests__/RetentionPoliciesPanel.test.tsx",
     "name": "exibe erro amigável quando a RPC falha"
+   },
+   {
+    "file": "src/components/admin/telemetry/__tests__/RuntimeErrorsPanel.test.tsx",
+    "name": "agruparPorFingerprint"
+   },
+   {
+    "file": "src/components/admin/telemetry/__tests__/RuntimeErrorsPanel.test.tsx",
+    "name": "soma ocorrências, mantém a maior severidade e o último registro"
+   },
+   {
+    "file": "src/components/admin/telemetry/__tests__/RuntimeErrorsPanel.test.tsx",
+    "name": "usa nome + mensagem quando não há fingerprint"
+   },
+   {
+    "file": "src/components/admin/telemetry/__tests__/RuntimeErrorsPanel.test.tsx",
+    "name": "RuntimeErrorsPanel"
+   },
+   {
+    "file": "src/components/admin/telemetry/__tests__/RuntimeErrorsPanel.test.tsx",
+    "name": "lista erros em aberto agrupados e filtra resolvidos na consulta"
+   },
+   {
+    "file": "src/components/admin/telemetry/__tests__/RuntimeErrorsPanel.test.tsx",
+    "name": "mostra estado vazio"
+   },
+   {
+    "file": "src/components/admin/telemetry/__tests__/RuntimeErrorsPanel.test.tsx",
+    "name": "mostra estado de erro"
+   },
+   {
+    "file": "src/components/admin/telemetry/__tests__/RuntimeErrorsPanel.test.tsx",
+    "name": "marca o grupo como resolvido gravando resolved_by"
    },
    {
     "file": "src/components/admin/telemetry/__tests__/SlowQueryAlertsPanel.test.tsx",
@@ -128186,6 +128708,34 @@
    {
     "file": "src/components/categorias/__tests__/categoria-icones.test.ts",
     "name": "não resolve chaves herdadas do protótipo do objeto"
+   },
+   {
+    "file": "src/components/clientes/__tests__/RiscoCreditoCard.test.tsx",
+    "name": "RiscoCreditoCard"
+   },
+   {
+    "file": "src/components/clientes/__tests__/RiscoCreditoCard.test.tsx",
+    "name": "lê asaas_credit_risk_analysis do cliente, mais recente primeiro"
+   },
+   {
+    "file": "src/components/clientes/__tests__/RiscoCreditoCard.test.tsx",
+    "name": "mostra estado vazio quando não há análise"
+   },
+   {
+    "file": "src/components/clientes/__tests__/RiscoCreditoCard.test.tsx",
+    "name": "mostra erro quando a leitura falha"
+   },
+   {
+    "file": "src/components/clientes/__tests__/RiscoCreditoCard.test.tsx",
+    "name": "lista análises anteriores com score e faixa"
+   },
+   {
+    "file": "src/components/clientes/__tests__/RiscoCreditoCard.test.tsx",
+    "name": "Analisar chama asaas-proxy analisar_risco_cliente e recarrega"
+   },
+   {
+    "file": "src/components/clientes/__tests__/RiscoCreditoCard.test.tsx",
+    "name": "sem papel admin/financeiro não mostra o botão Analisar, só a leitura"
    },
    {
     "file": "src/components/clientes/__tests__/cadastros.guarda.test.tsx",
@@ -128508,6 +129058,30 @@
     "name": "mantém a tela da aplicação disponível durante a verificação"
    },
    {
+    "file": "src/components/compliance/__tests__/DecisoesRegimeTrilha.test.tsx",
+    "name": "DecisoesRegimeTrilha"
+   },
+   {
+    "file": "src/components/compliance/__tests__/DecisoesRegimeTrilha.test.tsx",
+    "name": "mostra carregando"
+   },
+   {
+    "file": "src/components/compliance/__tests__/DecisoesRegimeTrilha.test.tsx",
+    "name": "mostra erro com opção de tentar novamente"
+   },
+   {
+    "file": "src/components/compliance/__tests__/DecisoesRegimeTrilha.test.tsx",
+    "name": "mostra estado vazio"
+   },
+   {
+    "file": "src/components/compliance/__tests__/DecisoesRegimeTrilha.test.tsx",
+    "name": "lista linha com competência, ação e IA; expande parâmetros/prompt/resposta"
+   },
+   {
+    "file": "src/components/compliance/__tests__/DecisoesRegimeTrilha.test.tsx",
+    "name": "alterna a ordenação por data"
+   },
+   {
     "file": "src/components/conciliacao/__tests__/ConciliacaoManualDialog.test.tsx",
     "name": "ConciliacaoManualDialog — fluxo de confirmação"
    },
@@ -128550,6 +129124,54 @@
    {
     "file": "src/components/conciliacao/__tests__/importar-extrato-sem-open-finance-fabricado.test.tsx",
     "name": "o texto não promete sincronização em tempo real nem gateway inexistente"
+   },
+   {
+    "file": "src/components/configuracoes/__tests__/RegrasRiscoTab.test.tsx",
+    "name": "RegrasRiscoTab"
+   },
+   {
+    "file": "src/components/configuracoes/__tests__/RegrasRiscoTab.test.tsx",
+    "name": "mostra a regra real com impacto, condição e data em PT-BR"
+   },
+   {
+    "file": "src/components/configuracoes/__tests__/RegrasRiscoTab.test.tsx",
+    "name": "persiste o liga/desliga da regra"
+   },
+   {
+    "file": "src/components/configuracoes/__tests__/RegrasRiscoTab.test.tsx",
+    "name": "pede confirmação antes de excluir"
+   },
+   {
+    "file": "src/components/configuracoes/__tests__/RegrasRiscoTab.test.tsx",
+    "name": "cria regra validando a condição JSON"
+   },
+   {
+    "file": "src/components/configuracoes/__tests__/RegrasRiscoTab.test.tsx",
+    "name": "recusa JSON inválido sem chamar o banco"
+   },
+   {
+    "file": "src/components/configuracoes/__tests__/RegrasRiscoTab.test.tsx",
+    "name": "filtra por situação e por texto"
+   },
+   {
+    "file": "src/components/configuracoes/__tests__/RegrasRiscoTab.test.tsx",
+    "name": "esconde escrita para quem não é admin"
+   },
+   {
+    "file": "src/components/configuracoes/__tests__/RegrasRiscoTab.test.tsx",
+    "name": "mostra erro de carregamento em vez de lista vazia"
+   },
+   {
+    "file": "src/components/configuracoes/__tests__/RegrasRiscoTab.test.tsx",
+    "name": "mostra estado de carregamento"
+   },
+   {
+    "file": "src/components/configuracoes/__tests__/RegrasRiscoTab.test.tsx",
+    "name": "mostra estado vazio quando a empresa não tem regra"
+   },
+   {
+    "file": "src/components/configuracoes/__tests__/RegrasRiscoTab.test.tsx",
+    "name": "pede para selecionar empresa quando não há empresa ativa"
    },
    {
     "file": "src/components/configuracoes/__tests__/RegrasRoteamentoTab.test.tsx",
@@ -130266,6 +130888,34 @@
    {
     "file": "src/components/navigation/__tests__/wizards.guarda.test.tsx",
     "name": "2FA: fator criado e não verificado marca trabalho não salvo"
+   },
+   {
+    "file": "src/components/nfe/__tests__/ManifestacoesHistorico.test.tsx",
+    "name": "ManifestacoesHistorico"
+   },
+   {
+    "file": "src/components/nfe/__tests__/ManifestacoesHistorico.test.tsx",
+    "name": "estado de carregamento"
+   },
+   {
+    "file": "src/components/nfe/__tests__/ManifestacoesHistorico.test.tsx",
+    "name": "estado de erro com nova tentativa"
+   },
+   {
+    "file": "src/components/nfe/__tests__/ManifestacoesHistorico.test.tsx",
+    "name": "estado vazio"
+   },
+   {
+    "file": "src/components/nfe/__tests__/ManifestacoesHistorico.test.tsx",
+    "name": "lista evento com rótulo, protocolo, motivo, justificativa e data PT-BR"
+   },
+   {
+    "file": "src/components/nfe/__tests__/ManifestacoesHistorico.test.tsx",
+    "name": "busca por texto filtra a lista"
+   },
+   {
+    "file": "src/components/nfe/__tests__/ManifestacoesHistorico.test.tsx",
+    "name": "retorno fora de 135/136/155 não aparece como aceito"
    },
    {
     "file": "src/components/nfe/__tests__/nova-nfe-form-troca-de-sku.test.tsx",
@@ -133024,6 +133674,42 @@
     "name": "aponta "
    },
    {
+    "file": "src/hooks/__tests__/useAsaasFilaAuditoria.test.tsx",
+    "name": "useAsaasFila"
+   },
+   {
+    "file": "src/hooks/__tests__/useAsaasFilaAuditoria.test.tsx",
+    "name": "consulta a fila pela empresa do pagamento e deriva as estatísticas"
+   },
+   {
+    "file": "src/hooks/__tests__/useAsaasFilaAuditoria.test.tsx",
+    "name": "não consulta a fila para quem não é admin (RLS só libera admin)"
+   },
+   {
+    "file": "src/hooks/__tests__/useAsaasFilaAuditoria.test.tsx",
+    "name": "reprocessar chama sincronizar_pagamento com payment_id e motivo"
+   },
+   {
+    "file": "src/hooks/__tests__/useAsaasFilaAuditoria.test.tsx",
+    "name": "simular chama simular_backoff com a empresa"
+   },
+   {
+    "file": "src/hooks/__tests__/useAsaasFilaAuditoria.test.tsx",
+    "name": "useAsaasAuditTrail"
+   },
+   {
+    "file": "src/hooks/__tests__/useAsaasFilaAuditoria.test.tsx",
+    "name": "traz a trilha da cobrança mapeando asaas_payment_id para payment_id"
+   },
+   {
+    "file": "src/hooks/__tests__/useAsaasFilaAuditoria.test.tsx",
+    "name": "sem cobrança selecionada não consulta"
+   },
+   {
+    "file": "src/hooks/__tests__/useAsaasFilaAuditoria.test.tsx",
+    "name": "propaga erro de consulta"
+   },
+   {
     "file": "src/hooks/__tests__/useBulkActions.test.ts",
     "name": "useBulkActions"
    },
@@ -133058,6 +133744,10 @@
    {
     "file": "src/hooks/__tests__/useBulkActions.test.ts",
     "name": "ação default mark-done chama update({status:pago}).in(id, ids)"
+   },
+   {
+    "file": "src/hooks/__tests__/useBulkActions.test.ts",
+    "name": "mark-done em %s grava o vocabulário da própria tabela"
    },
    {
     "file": "src/hooks/__tests__/useBulkActions.test.ts",
@@ -134608,6 +135298,34 @@
     "name": "envia só os campos do contrato para a função"
    },
    {
+    "file": "src/hooks/__tests__/useNfeEventos.test.tsx",
+    "name": "useNfeEventos"
+   },
+   {
+    "file": "src/hooks/__tests__/useNfeEventos.test.tsx",
+    "name": "lê nfe_eventos por data_evento desc e só devolve eventos de NF-e da empresa"
+   },
+   {
+    "file": "src/hooks/__tests__/useNfeEventos.test.tsx",
+    "name": "filtra por tipo no servidor, exceto "
+   },
+   {
+    "file": "src/hooks/__tests__/useNfeEventos.test.tsx",
+    "name": "sem eventos não consulta nfe_recebidas"
+   },
+   {
+    "file": "src/hooks/__tests__/useNfeEventos.test.tsx",
+    "name": "consulta nfe_recebidas em lotes de 50 chaves"
+   },
+   {
+    "file": "src/hooks/__tests__/useNfeEventos.test.tsx",
+    "name": "sem empresa selecionada nenhuma requisição sai"
+   },
+   {
+    "file": "src/hooks/__tests__/useNfeEventos.test.tsx",
+    "name": "propaga erro do banco"
+   },
+   {
     "file": "src/hooks/__tests__/useNfeVinculo.sugestoes.test.tsx",
     "name": "useSugestoesContaPagar — formato do payload"
    },
@@ -134702,6 +135420,26 @@
    {
     "file": "src/hooks/__tests__/useNumericInput.valorBR.test.ts",
     "name": "mantém ponto decimal e entrada inválida como 0"
+   },
+   {
+    "file": "src/hooks/__tests__/useOperacoesIcms.test.tsx",
+    "name": "useOperacoesIcms"
+   },
+   {
+    "file": "src/hooks/__tests__/useOperacoesIcms.test.tsx",
+    "name": "filtra por empresa, ordena por data desc e pagina por range"
+   },
+   {
+    "file": "src/hooks/__tests__/useOperacoesIcms.test.tsx",
+    "name": "aplica filtros de UF e período e ordenação ascendente"
+   },
+   {
+    "file": "src/hooks/__tests__/useOperacoesIcms.test.tsx",
+    "name": "propaga o erro do banco"
+   },
+   {
+    "file": "src/hooks/__tests__/useOperacoesIcms.test.tsx",
+    "name": "não consulta sem empresa selecionada"
    },
    {
     "file": "src/hooks/__tests__/useOportunidadesElisao.persistencia.test.tsx",
@@ -135054,6 +135792,26 @@
    {
     "file": "src/hooks/__tests__/useSsoDomainResolver.test.tsx",
     "name": "encerra loading e limpa providers quando a RPC falha"
+   },
+   {
+    "file": "src/hooks/__tests__/useTrilhaDecisoesRegime.test.tsx",
+    "name": "useTrilhaDecisoesRegime"
+   },
+   {
+    "file": "src/hooks/__tests__/useTrilhaDecisoesRegime.test.tsx",
+    "name": "lê tax_audit_trail ordenado por data desc e paginado"
+   },
+   {
+    "file": "src/hooks/__tests__/useTrilhaDecisoesRegime.test.tsx",
+    "name": "aplica filtros de período, ação, IA e ordem asc"
+   },
+   {
+    "file": "src/hooks/__tests__/useTrilhaDecisoesRegime.test.tsx",
+    "name": "não filtra ação quando "
+   },
+   {
+    "file": "src/hooks/__tests__/useTrilhaDecisoesRegime.test.tsx",
+    "name": "propaga erro do PostgREST"
    },
    {
     "file": "src/hooks/__tests__/useUrlPage.test.tsx",
@@ -135462,6 +136220,50 @@
    {
     "file": "src/hooks/financial/__tests__/useRegrasRoteamento.test.tsx",
     "name": "normaliza as condições gravadas em produção"
+   },
+   {
+    "file": "src/hooks/financial/__tests__/useRiskRules.test.tsx",
+    "name": "useRiskRules"
+   },
+   {
+    "file": "src/hooks/financial/__tests__/useRiskRules.test.tsx",
+    "name": "lê risk_rules filtrando pela empresa"
+   },
+   {
+    "file": "src/hooks/financial/__tests__/useRiskRules.test.tsx",
+    "name": "não consulta sem empresa ativa"
+   },
+   {
+    "file": "src/hooks/financial/__tests__/useRiskRules.test.tsx",
+    "name": "propaga o erro do banco em vez de devolver lista vazia"
+   },
+   {
+    "file": "src/hooks/financial/__tests__/useRiskRules.test.tsx",
+    "name": "cria com empresa_id da empresa ativa"
+   },
+   {
+    "file": "src/hooks/financial/__tests__/useRiskRules.test.tsx",
+    "name": "falha ao criar quando a RLS barra (zero linhas, sem erro)"
+   },
+   {
+    "file": "src/hooks/financial/__tests__/useRiskRules.test.tsx",
+    "name": "atualiza pelo id e falha se nada foi alterado"
+   },
+   {
+    "file": "src/hooks/financial/__tests__/useRiskRules.test.tsx",
+    "name": "exclui pelo id"
+   },
+   {
+    "file": "src/hooks/financial/__tests__/useRiskRules.test.tsx",
+    "name": "validarCondicao"
+   },
+   {
+    "file": "src/hooks/financial/__tests__/useRiskRules.test.tsx",
+    "name": "aceita objeto JSON não vazio"
+   },
+   {
+    "file": "src/hooks/financial/__tests__/useRiskRules.test.tsx",
+    "name": "recusa %j"
    },
    {
     "file": "src/hooks/financial/__tests__/views.schemas.test.ts",
@@ -148624,6 +149426,30 @@
     "name": "chave antiga migrada uma vez não reaparece para o proximo usuario"
    },
    {
+    "file": "src/pages/tributario/__tests__/OperacoesIcmsHistorico.test.tsx",
+    "name": "OperacoesIcmsHistorico"
+   },
+   {
+    "file": "src/pages/tributario/__tests__/OperacoesIcmsHistorico.test.tsx",
+    "name": "pede para selecionar empresa quando não há empresa"
+   },
+   {
+    "file": "src/pages/tributario/__tests__/OperacoesIcmsHistorico.test.tsx",
+    "name": "mostra carregamento"
+   },
+   {
+    "file": "src/pages/tributario/__tests__/OperacoesIcmsHistorico.test.tsx",
+    "name": "mostra erro"
+   },
+   {
+    "file": "src/pages/tributario/__tests__/OperacoesIcmsHistorico.test.tsx",
+    "name": "mostra estado vazio"
+   },
+   {
+    "file": "src/pages/tributario/__tests__/OperacoesIcmsHistorico.test.tsx",
+    "name": "lista operações com data e moeda em PT-BR"
+   },
+   {
     "file": "src/pages/tributario/__tests__/StepIndicator.a11y.test.tsx",
     "name": "indicadores de passo (N-128)"
    },
@@ -150496,6 +151322,10 @@
     "call": "asaas"
    },
    {
+    "file": "src/components/clientes/RiscoCreditoCard.tsx",
+    "call": "asaas"
+   },
+   {
     "file": "src/components/cobranca/NegociacaoIA.tsx",
     "call": "invoke("
    },
@@ -150640,6 +151470,10 @@
     "call": "asaas"
    },
    {
+    "file": "src/hooks/useAsaasFilaAuditoria.ts",
+    "call": "asaas"
+   },
+   {
     "file": "src/hooks/useAuthValidation.ts",
     "call": "invoke("
    },
@@ -150774,6 +151608,10 @@
    {
     "file": "src/hooks/useResumosExecutivos.ts",
     "call": "invoke("
+   },
+   {
+    "file": "src/hooks/useRiscoCreditoCliente.ts",
+    "call": "asaas"
    },
    {
     "file": "src/hooks/useSSO.ts",
@@ -168135,6 +168973,14 @@
     "limit": "1"
    },
    {
+    "file": "src/hooks/useAsaasFilaAuditoria.ts",
+    "limit": "200"
+   },
+   {
+    "file": "src/hooks/useAsaasFilaAuditoria.ts",
+    "limit": "500"
+   },
+   {
     "file": "src/hooks/useAuditoriaIA.ts",
     "limit": "500"
    },
@@ -170069,6 +170915,9 @@
      "atualizar_score_cliente": [
       "compara:src/hooks/useExpertActions.ts"
      ],
+     "region": [
+      "escreve:src/hooks/useGeoBlocks.ts"
+     ],
      "change": [
       "escreve:src/hooks/useNetworkStatus.ts"
      ],
@@ -170282,7 +171131,6 @@
      "failed": [
       "compara:src/components/admin/CronJobsStatus.tsx",
       "compara:src/components/admin/WebhookSimulator.tsx",
-      "compara:src/components/asaas/tabs/FilaTab.tsx",
       "compara:src/hooks/useAnomaliaDetectionRun.ts",
       "compara:src/pages/configuracoes/HistoricoNotificacoes.tsx",
       "compara:supabase/functions/calcular-slo-metrics-diario/index.ts",
@@ -170416,7 +171264,6 @@
       "escreve:src/components/boletos/BoletoPreviewPanel.tsx",
       "escreve:src/components/contas-receber/BaixaAutomaticaDialog.tsx",
       "escreve:src/hooks/useAcordosParcelamento.ts",
-      "escreve:src/hooks/useBulkActions.ts",
       "escreve:src/hooks/useCobrancas.ts",
       "escreve:src/hooks/useContasPagarLogic.ts",
       "escreve:src/hooks/useContasReceberLogic.ts",
@@ -170577,6 +171424,8 @@
      ],
      "FAILED": [
       "compara:src/components/asaas/TransferenciaPixHistoryPanel.tsx",
+      "compara:src/components/asaas/tabs/FilaTab.tsx",
+      "compara:src/hooks/useAsaasFilaAuditoria.ts",
       "escreve:supabase/functions/asaas-proxy/index.ts",
       "filtra:supabase/functions/asaas-proxy/index.ts",
       "filtra:supabase/functions/gerar-resumo-financeiro-diario/index.ts"
@@ -170585,6 +171434,7 @@
       "compara:src/components/asaas/TransferenciaPixHistoryPanel.tsx",
       "compara:src/components/asaas/tabs/CobrancasTabConteudo.tsx",
       "compara:src/hooks/useAsaas.ts",
+      "compara:src/hooks/useAsaasFilaAuditoria.ts",
       "compara:src/pages/Asaas.parts.tsx",
       "escreve:supabase/functions/_shared/testing/security_matrix_test.ts",
       "escreve:supabase/functions/asaas-proxy/index.ts",
@@ -171084,12 +171934,19 @@
       "escreve:src/hooks/useAnomaliaDetectionRun.ts",
       "filtra:supabase/functions/detectar-anomalias-financeiras/index.ts"
      ],
+     "COMPLETED": [
+      "compara:src/hooks/useAsaasFilaAuditoria.ts",
+      "escreve:supabase/functions/asaas-proxy/index.ts"
+     ],
      "resolvido": [
       "compara:src/hooks/useAuditoriaCompliance.ts",
       "escreve:src/hooks/useAuditoriaCompliance.ts"
      ],
      "ignorado": [
       "escreve:src/hooks/useAuditoriaCompliance.ts"
+     ],
+     "lido": [
+      "escreve:src/hooks/useBulkActions.ts"
      ],
      "fulfilled": [
       "compara:src/hooks/useConciliacaoIgnorarActions.ts"
@@ -171247,9 +172104,6 @@
       "escreve:supabase/functions/asaas-proxy/index.ts"
      ],
      "REFUNDED": [
-      "escreve:supabase/functions/asaas-proxy/index.ts"
-     ],
-     "COMPLETED": [
       "escreve:supabase/functions/asaas-proxy/index.ts"
      ],
      "ACCEPTED": [
@@ -171591,6 +172445,7 @@
      ],
      "todos": [
       "compara:src/hooks/saved-filter-alerts/matchers.ts",
+      "compara:src/hooks/useNfeEventos.ts",
       "compara:src/lib/conciliacao-page-helpers.ts",
       "compara:src/pages/Alertas.tsx",
       "escreve:src/components/conciliacao/conciliacaoFiltersState.ts"
@@ -171887,6 +172742,9 @@
      "contas_receber": [
       "compara:src/components/relatorios/VisualizarRelatorioDialog.tsx",
       "compara:src/hooks/expert-actions/report-actions.ts"
+     ],
+     "full": [
+      "escreve:src/components/security/GeoBlocksSection.tsx"
      ],
      "concentracao_risco": [
       "escreve:src/hooks/useAlertasPreditivos.ts"
@@ -190090,6 +190948,13 @@
    },
    {
     "kind": "status",
+    "msg": "valor `lido` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "escreve:src/hooks/useBulkActions.ts"
+    ]
+   },
+   {
+    "kind": "status",
     "msg": "valor `fulfilled` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/hooks/useConciliacaoIgnorarActions.ts"
@@ -196837,6 +197702,28 @@
     "should validate phone numbers correctly"
    ]
   },
+  "src/components/__tests__/GeoBlocksSection.test.tsx": {
+   "path": "src/components/__tests__/GeoBlocksSection.test.tsx",
+   "lines": 232,
+   "is_test": true,
+   "rule_comments": [
+    "confirmação para admin; somente leitura para os demais papéis."
+   ],
+   "doc": "Países bloqueados (geo_blocks): lista, criação, edição e remoção com confirmação para admin; somente leitura para os demais papéis.",
+   "tests": [
+    "GeoBlocksSection",
+    "nomePais resolve código ISO e rejeita inválido",
+    "lista bloqueios com tipo, motivo e expiração",
+    "estado vazio",
+    "busca filtra a lista",
+    "não-admin só lê: sem botões de escrita",
+    "admin cria bloqueio com nome resolvido, motivo e blocked_by",
+    "código de país inválido não habilita salvar",
+    "país duplicado mostra erro claro",
+    "admin edita: código travado e update por id",
+    "remover só dispara o DELETE após confirmar"
+   ]
+  },
   "src/components/__tests__/confirmacao-exclusao.supabase.test.tsx": {
    "path": "src/components/__tests__/confirmacao-exclusao.supabase.test.tsx",
    "lines": 212,
@@ -197222,6 +198109,13 @@
     "invoke("
    ]
   },
+  "src/components/admin/BloatTrendCard.tsx": {
+   "path": "src/components/admin/BloatTrendCard.tsx",
+   "lines": 222,
+   "exports": [
+    "function BloatTrendCard"
+   ]
+  },
   "src/components/admin/CronJobsStatus.tsx": {
    "path": "src/components/admin/CronJobsStatus.tsx",
    "lines": 183,
@@ -197410,9 +198304,26 @@
     "function IsolamentoTenantPanel"
    ]
   },
+  "src/components/admin/N8nDispatchLogsPanel.tsx": {
+   "path": "src/components/admin/N8nDispatchLogsPanel.tsx",
+   "lines": 173,
+   "exports": [
+    "function N8nDispatchLogsPanel"
+   ],
+   "errors": [
+    ";\nimport {\n  Select,\n  SelectContent,\n  SelectItem,\n  SelectTrigger,\n  SelectValue,\n} from "
+   ],
+   "params": [
+    {
+     "name": "TODAS",
+     "value": "'todas'"
+    }
+   ],
+   "doc": "COMPONENT: N8nDispatchLogsPanel Histórico de envios da edge function `n8n-dispatch` (tabela n8n_dispatch_logs, só leitura). Mostra se o webhook chegou ao n8n, status HTTP, tentativa e erro."
+  },
   "src/components/admin/N8nWorkflowConfigsPanel.tsx": {
    "path": "src/components/admin/N8nWorkflowConfigsPanel.tsx",
-   "lines": 345,
+   "lines": 348,
    "exports": [
     "function N8nWorkflowConfigsPanel"
    ],
@@ -197567,6 +198478,18 @@
     "useAnomaliasPanelDerivations"
    ]
   },
+  "src/components/admin/__tests__/BloatTrendCard.test.tsx": {
+   "path": "src/components/admin/__tests__/BloatTrendCard.test.tsx",
+   "lines": 134,
+   "is_test": true,
+   "tests": [
+    "BloatTrendCard",
+    "abre pela maior tabela e lê bloat_snapshots direto da tabela por ela, mostrando a série",
+    "mostra estado vazio quando não há retrato no período",
+    "mostra erro com botão de nova tentativa quando a leitura falha",
+    "sem tabelas no estado atual não consulta o banco e orienta o usuário"
+   ]
+  },
   "src/components/admin/__tests__/GateSegurancaCiPanel.test.tsx": {
    "path": "src/components/admin/__tests__/GateSegurancaCiPanel.test.tsx",
    "lines": 79,
@@ -197612,9 +198535,24 @@
    ],
    "uses_service_role": true
   },
+  "src/components/admin/__tests__/N8nDispatchLogsPanel.test.tsx": {
+   "path": "src/components/admin/__tests__/N8nDispatchLogsPanel.test.tsx",
+   "lines": 138,
+   "is_test": true,
+   "doc": "Testes — N8nDispatchLogsPanel / useN8nDispatchLogs `n8n_dispatch_logs` tinha RLS para admin/manager e nenhuma tela: ninguém via se o webhook chegou ao n8n. Cobre listagem, vazio, filtro de falhas, filtro por automação (hook) e a tradução do erro de RLS.",
+   "tests": [
+    "N8nDispatchLogsPanel",
+    "lista os disparos com status, tentativa, duração e erro",
+    "mostra estado vazio quando não há disparo",
+    "filtra só falhas ao ligar o switch",
+    "traduz o erro de RLS em vez de mostrar a mensagem do Postgres",
+    "useN8nDispatchLogs",
+    "filtra por config_id quando informado"
+   ]
+  },
   "src/components/admin/__tests__/N8nWorkflowConfigsPanel.test.tsx": {
    "path": "src/components/admin/__tests__/N8nWorkflowConfigsPanel.test.tsx",
-   "lines": 140,
+   "lines": 143,
    "is_test": true,
    "doc": "Testes — N8nWorkflowConfigsPanel `n8n_workflow_configs` existia em produção com RLS, policy para admin/manager e zero linhas, e a edge function `n8n-dispatch` só envia evento para linha ativa dessa tabela. Sem tela, ninguém podia cadastrar: o roteamento ficava parado. Estes testes cobrem listar vazi …",
    "tests": [
@@ -198702,6 +199640,16 @@
     "function RetentionPoliciesPanel"
    ]
   },
+  "src/components/admin/telemetry/RuntimeErrorsPanel.tsx": {
+   "path": "src/components/admin/telemetry/RuntimeErrorsPanel.tsx",
+   "lines": 198,
+   "exports": [
+    "function RuntimeErrorsPanel"
+   ],
+   "errors": [
+    "Falha ao atualizar o erro: ${e.message}"
+   ]
+  },
   "src/components/admin/telemetry/SlowQueryAlertsPanel.tsx": {
    "path": "src/components/admin/telemetry/SlowQueryAlertsPanel.tsx",
    "lines": 202,
@@ -198831,6 +199779,21 @@
     "destaca tabelas sem política de retenção",
     "filtra apenas as tabelas com registros vencidos",
     "exibe erro amigável quando a RPC falha"
+   ]
+  },
+  "src/components/admin/telemetry/__tests__/RuntimeErrorsPanel.test.tsx": {
+   "path": "src/components/admin/telemetry/__tests__/RuntimeErrorsPanel.test.tsx",
+   "lines": 155,
+   "is_test": true,
+   "tests": [
+    "agruparPorFingerprint",
+    "soma ocorrências, mantém a maior severidade e o último registro",
+    "usa nome + mensagem quando não há fingerprint",
+    "RuntimeErrorsPanel",
+    "lista erros em aberto agrupados e filtra resolvidos na consulta",
+    "mostra estado vazio",
+    "mostra estado de erro",
+    "marca o grupo como resolvido gravando resolved_by"
    ]
   },
   "src/components/admin/telemetry/__tests__/SlowQueryAlertsPanel.test.tsx": {
@@ -199825,7 +200788,7 @@
   },
   "src/components/asaas/tabs/FilaTab.tsx": {
    "path": "src/components/asaas/tabs/FilaTab.tsx",
-   "lines": 257,
+   "lines": 242,
    "exports": [
     "interface FilaTabProps",
     "function FilaTab"
@@ -199833,7 +200796,7 @@
    "status_values": [
     {
      "field": "status",
-     "value": "failed",
+     "value": "FAILED",
      "kind": "compara"
     }
    ],
@@ -201073,7 +202036,7 @@
   },
   "src/components/clientes/ClienteDetailDialog.tsx": {
    "path": "src/components/clientes/ClienteDetailDialog.tsx",
-   "lines": 223,
+   "lines": 226,
    "exports": [
     "function ClienteDetailDialog"
    ],
@@ -201179,6 +202142,19 @@
     "setTimeout(() => setCopiedId(null), 2000);"
    ]
   },
+  "src/components/clientes/RiscoCreditoCard.tsx": {
+   "path": "src/components/clientes/RiscoCreditoCard.tsx",
+   "lines": 99,
+   "exports": [
+    "function RiscoCreditoCard"
+   ],
+   "role_checks": [
+    "financeiro"
+   ],
+   "side_effects": [
+    "asaas"
+   ]
+  },
   "src/components/clientes/ScoringClientesPanel.tsx": {
    "path": "src/components/clientes/ScoringClientesPanel.tsx",
    "lines": 332,
@@ -201187,6 +202163,23 @@
    ],
    "percents": [
     "transition={{ delay: idx * 0.02 }}"
+   ]
+  },
+  "src/components/clientes/__tests__/RiscoCreditoCard.test.tsx": {
+   "path": "src/components/clientes/__tests__/RiscoCreditoCard.test.tsx",
+   "lines": 116,
+   "is_test": true,
+   "tests": [
+    "RiscoCreditoCard",
+    "lê asaas_credit_risk_analysis do cliente, mais recente primeiro",
+    "mostra estado vazio quando não há análise",
+    "mostra erro quando a leitura falha",
+    "lista análises anteriores com score e faixa",
+    "Analisar chama asaas-proxy analisar_risco_cliente e recarrega",
+    "sem papel admin/financeiro não mostra o botão Analisar, só a leitura"
+   ],
+   "side_effects": [
+    "asaas"
    ]
   },
   "src/components/clientes/__tests__/cadastros.guarda.test.tsx": {
@@ -201973,6 +202966,32 @@
     "function ConformidadeFiscalTab"
    ]
   },
+  "src/components/compliance/DecisoesRegimeTrilha.tsx": {
+   "path": "src/components/compliance/DecisoesRegimeTrilha.tsx",
+   "lines": 305,
+   "exports": [
+    "function DecisoesRegimeTrilha"
+   ],
+   "errors": [
+    ">\n              <p className="
+   ],
+   "html_constraints": [
+    {
+     "field": "dr-inicio",
+     "rules": "type=date"
+    },
+    {
+     "field": "dr-fim",
+     "rules": "type=date"
+    }
+   ],
+   "params": [
+    {
+     "name": "POR_PAGINA",
+     "value": "25"
+    }
+   ]
+  },
   "src/components/compliance/EvidenciaStatusDialog.tsx": {
    "path": "src/components/compliance/EvidenciaStatusDialog.tsx",
    "lines": 274,
@@ -202115,7 +203134,7 @@
   },
   "src/components/compliance/TrilhaTributariaTab.tsx": {
    "path": "src/components/compliance/TrilhaTributariaTab.tsx",
-   "lines": 40,
+   "lines": 53,
    "exports": [
     "function TrilhaTributariaTab"
    ]
@@ -202128,6 +203147,22 @@
    ],
    "errors": [
     ";\nimport { Progress } from "
+   ]
+  },
+  "src/components/compliance/__tests__/DecisoesRegimeTrilha.test.tsx": {
+   "path": "src/components/compliance/__tests__/DecisoesRegimeTrilha.test.tsx",
+   "lines": 83,
+   "is_test": true,
+   "errors": [
+    ").textContent).toContain("
+   ],
+   "tests": [
+    "DecisoesRegimeTrilha",
+    "mostra carregando",
+    "mostra erro com opção de tentar novamente",
+    "mostra estado vazio",
+    "lista linha com competência, ação e IA; expande parâmetros/prompt/resposta",
+    "alterna a ordenação por data"
    ]
   },
   "src/components/compliance/verificar-integridade/KpiBox.tsx": {
@@ -203527,6 +204562,16 @@
     "function NotificacoesPreferencias"
    ]
   },
+  "src/components/configuracoes/RegraRiscoDialog.tsx": {
+   "path": "src/components/configuracoes/RegraRiscoDialog.tsx",
+   "lines": 142,
+   "exports": [
+    "function RegraRiscoDialog"
+   ],
+   "errors": [
+    " className="
+   ]
+  },
   "src/components/configuracoes/RegraRoteamentoDialog.tsx": {
    "path": "src/components/configuracoes/RegraRoteamentoDialog.tsx",
    "lines": 322,
@@ -203586,6 +204631,13 @@
    ],
    "pagination": [
     "1"
+   ]
+  },
+  "src/components/configuracoes/RegrasRiscoTab.tsx": {
+   "path": "src/components/configuracoes/RegrasRiscoTab.tsx",
+   "lines": 263,
+   "exports": [
+    "function RegrasRiscoTab"
    ]
   },
   "src/components/configuracoes/RegrasRoteamentoTab.tsx": {
@@ -203687,6 +204739,29 @@
     "* Rótulos compartilhados entre a aba de roteamento e o diálogo da regra. */"
    ],
    "doc": "Rótulos compartilhados entre a aba de roteamento e o diálogo da regra."
+  },
+  "src/components/configuracoes/__tests__/RegrasRiscoTab.test.tsx": {
+   "path": "src/components/configuracoes/__tests__/RegrasRiscoTab.test.tsx",
+   "lines": 203,
+   "is_test": true,
+   "errors": [
+    ")).toHaveTextContent(",
+    ")).toHaveTextContent(/não pode ser um objeto vazio/);\n    expect(mutateCriar).not.toHaveBeenCalled();\n\n    const campo = screen.getByLabelText("
+   ],
+   "tests": [
+    "RegrasRiscoTab",
+    "mostra a regra real com impacto, condição e data em PT-BR",
+    "persiste o liga/desliga da regra",
+    "pede confirmação antes de excluir",
+    "cria regra validando a condição JSON",
+    "recusa JSON inválido sem chamar o banco",
+    "filtra por situação e por texto",
+    "esconde escrita para quem não é admin",
+    "mostra erro de carregamento em vez de lista vazia",
+    "mostra estado de carregamento",
+    "mostra estado vazio quando a empresa não tem regra",
+    "pede para selecionar empresa quando não há empresa ativa"
+   ]
   },
   "src/components/configuracoes/__tests__/RegrasRoteamentoTab.test.tsx": {
    "path": "src/components/configuracoes/__tests__/RegrasRoteamentoTab.test.tsx",
@@ -206303,9 +207378,21 @@
     }
    ]
   },
+  "src/components/contas-receber/BaixaAutomaticaDialog.refs.ts": {
+   "path": "src/components/contas-receber/BaixaAutomaticaDialog.refs.ts",
+   "lines": 37,
+   "exports": [
+    "const refCredito",
+    "const refsDoArquivo"
+   ],
+   "rule_comments": [
+    "arquivo não pode voltar ao lote — o título dele já saiu das candidatas e"
+   ],
+   "doc": "Identidade de um crédito do extrato para o checkpoint de importação (N-131). O parser não garante referência estável entre leituras, então a ref é derivada dos campos que o banco publica. Extraído do dialog para poder ser testado e reusado sem arrastar o componente inteiro."
+  },
   "src/components/contas-receber/BaixaAutomaticaDialog.tsx": {
    "path": "src/components/contas-receber/BaixaAutomaticaDialog.tsx",
-   "lines": 894,
+   "lines": 826,
    "exports": [
     "function BaixaAutomaticaDialog"
    ],
@@ -206357,12 +207444,6 @@
     "Os créditos vinculados vieram de contas diferentes. Escolha ",
     "Selecione uma empresa antes de executar a baixa automática.",
     "Sessão expirada — entre novamente para registrar as divergências."
-   ],
-   "html_constraints": [
-    {
-     "field": "retorno-upload",
-     "rules": "accept=.ofx,.csv"
-    }
    ],
    "params": [
     {
@@ -206488,7 +207569,6 @@
     }
    ],
    "rule_comments": [
-    "arquivo não pode voltar ao lote — o título dele já saiu das candidatas e",
     "Valor e vencimento sozinhos não dizem quem pagou: os títulos são",
     "vencimento — a confiança exibida precisa dizer isso.",
     "Um lote com créditos de contas diferentes não pode lançar todos no mesmo",
@@ -206520,6 +207600,21 @@
    "exports": [
     "function BaixaAutomaticaDialogCorrespondenciasAutomaticas"
    ]
+  },
+  "src/components/contas-receber/BaixaAutomaticaDialogUpload.tsx": {
+   "path": "src/components/contas-receber/BaixaAutomaticaDialogUpload.tsx",
+   "lines": 84,
+   "exports": [
+    "function BaixaAutomaticaDialogUpload",
+    "function BaixaAutomaticaDialogProcessing"
+   ],
+   "html_constraints": [
+    {
+     "field": "retorno-upload",
+     "rules": "accept=.ofx,.csv"
+    }
+   ],
+   "doc": "Passo de upload do BaixaAutomaticaDialog: dropzone de arquivo de retorno (OFX/CSV) e painel de progresso da análise. Extraído do dialog para manter o componente principal sob controle de tamanho."
   },
   "src/components/contas-receber/CalculadoraJurosMulta.tsx": {
    "path": "src/components/contas-receber/CalculadoraJurosMulta.tsx",
@@ -211081,6 +212176,16 @@
     "(mínimo 15 caracteres)</Label>"
    ]
   },
+  "src/components/nfe/ManifestacoesHistorico.tsx": {
+   "path": "src/components/nfe/ManifestacoesHistorico.tsx",
+   "lines": 216,
+   "exports": [
+    "function ManifestacoesHistorico"
+   ],
+   "errors": [
+    " className="
+   ]
+  },
   "src/components/nfe/NFePreview.tsx": {
    "path": "src/components/nfe/NFePreview.tsx",
    "lines": 266,
@@ -211275,6 +212380,23 @@
      "value": "autorizada",
      "kind": "escreve"
     }
+   ]
+  },
+  "src/components/nfe/__tests__/ManifestacoesHistorico.test.tsx": {
+   "path": "src/components/nfe/__tests__/ManifestacoesHistorico.test.tsx",
+   "lines": 104,
+   "is_test": true,
+   "errors": [
+    ")).toHaveTextContent("
+   ],
+   "tests": [
+    "ManifestacoesHistorico",
+    "estado de carregamento",
+    "estado de erro com nova tentativa",
+    "estado vazio",
+    "lista evento com rótulo, protocolo, motivo, justificativa e data PT-BR",
+    "busca por texto filtra a lista",
+    "retorno fora de 135/136/155 não aparece como aceito"
    ]
   },
   "src/components/nfe/__tests__/nova-nfe-form-troca-de-sku.test.tsx": {
@@ -213669,9 +214791,33 @@
     "function FluxoCaixaView"
    ]
   },
+  "src/components/security/GeoBlocksSection.tsx": {
+   "path": "src/components/security/GeoBlocksSection.tsx",
+   "lines": 361,
+   "exports": [
+    "function GeoBlocksSection"
+   ],
+   "html_constraints": [
+    {
+     "field": "geo-block-codigo",
+     "rules": "max, disabled=form.id !== null"
+    },
+    {
+     "field": "geo-block-expira",
+     "rules": "type=date, min=form.id === null ? hoje : undefined"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "full",
+     "kind": "escreve"
+    }
+   ]
+  },
   "src/components/security/GeoRestrictionPanel.tsx": {
    "path": "src/components/security/GeoRestrictionPanel.tsx",
-   "lines": 346,
+   "lines": 349,
    "exports": [
     "function GeoRestrictionPanel"
    ],
@@ -218529,7 +219675,7 @@
   },
   "src/hooks/useAsaas.ts": {
    "path": "src/hooks/useAsaas.ts",
-   "lines": 408,
+   "lines": 399,
    "exports": [
     "function useAsaas"
    ],
@@ -218637,6 +219783,57 @@
    ],
    "side_effects": [
     "asaas"
+   ]
+  },
+  "src/hooks/useAsaasFilaAuditoria.ts": {
+   "path": "src/hooks/useAsaasFilaAuditoria.ts",
+   "lines": 127,
+   "exports": [
+    "function useAsaasFila",
+    "function useAsaasAuditTrail"
+   ],
+   "tables": [
+    {
+     "table": "asaas_sync_queue",
+     "op": "select"
+    },
+    {
+     "table": "asaas_audit_trail",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "asaas_audit_trail": [
+     "asaas_payment_id"
+    ]
+   },
+   "status_values": [
+    {
+     "field": "status",
+     "value": "PENDING",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "FAILED",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "COMPLETED",
+     "kind": "compara"
+    }
+   ],
+   "hooks": [
+    "useAsaasFila",
+    "useAsaasAuditTrail"
+   ],
+   "side_effects": [
+    "asaas"
+   ],
+   "pagination": [
+    "200",
+    "500"
    ]
   },
   "src/hooks/useAuditLog.ts": {
@@ -219186,6 +220383,47 @@
     "invoke("
    ]
   },
+  "src/hooks/useBloatSnapshots.ts": {
+   "path": "src/hooks/useBloatSnapshots.ts",
+   "lines": 81,
+   "exports": [
+    "interface BloatSnapshotRow",
+    "function useBloatSnapshots"
+   ],
+   "tables": [
+    {
+     "table": "bloat_snapshots",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "bloat_snapshots": [
+     "autovacuum_count",
+     "dead_ratio_pct",
+     "dead_rows",
+     "id",
+     "last_autovacuum",
+     "last_vacuum",
+     "live_rows",
+     "snapshot_date",
+     "table_name",
+     "total_size_bytes",
+     "total_size_pretty"
+    ]
+   },
+   "params": [
+    {
+     "name": "LIMITE_LINHAS",
+     "value": "400"
+    }
+   ],
+   "role_checks": [
+    "admin"
+   ],
+   "hooks": [
+    "useBloatSnapshots"
+   ]
+  },
   "src/hooks/useBoletos.helpers.ts": {
    "path": "src/hooks/useBoletos.helpers.ts",
    "lines": 91,
@@ -219503,7 +220741,7 @@
   },
   "src/hooks/useBulkActions.ts": {
    "path": "src/hooks/useBulkActions.ts",
-   "lines": 310,
+   "lines": 334,
    "exports": [
     "interface BulkAction",
     "interface ExecuteBulkActionOptions",
@@ -219511,10 +220749,13 @@
     "function useBulkActions"
    ],
    "dyn_from": 1,
+   "errors": [
+    "Tabela ${tableName} não tem status de conclusão"
+   ],
    "status_values": [
     {
      "field": "status",
-     "value": "pago",
+     "value": "lido",
      "kind": "escreve"
     }
    ],
@@ -222943,6 +224184,72 @@
     "useGateSegurancaCi"
    ]
   },
+  "src/hooks/useGeoBlocks.ts": {
+   "path": "src/hooks/useGeoBlocks.ts",
+   "lines": 120,
+   "exports": [
+    "type GeoBlock",
+    "type GeoBlockTipo",
+    "const GEO_BLOCK_TIPOS",
+    "interface GeoBlockInput",
+    "function nomePais",
+    "const GEO_BLOCKS_KEY",
+    "function useGeoBlocks"
+   ],
+   "tables": [
+    {
+     "table": "geo_blocks",
+     "op": "select"
+    },
+    {
+     "table": "geo_blocks",
+     "op": "insert"
+    },
+    {
+     "table": "geo_blocks",
+     "op": "update"
+    },
+    {
+     "table": "geo_blocks",
+     "op": "delete"
+    }
+   ],
+   "table_cols": {
+    "geo_blocks": [
+     "id"
+    ]
+   },
+   "errors": [
+    "Erro ao remover bloqueio"
+   ],
+   "enums": [
+    {
+     "name": "GeoBlockTipo",
+     "values": "full | login_only"
+    },
+    {
+     "name": "GEO_BLOCKS_KEY",
+     "values": "'geo-blocks'"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "region",
+     "kind": "escreve"
+    }
+   ],
+   "hooks": [
+    "useGeoBlocks"
+   ],
+   "calc_fns": [
+    {
+     "name": "invalidar",
+     "params": "",
+     "body": "queryClient.invalidateQueries({ queryKey: GEO_BLOCKS_KEY });"
+    }
+   ]
+  },
   "src/hooks/useGerarEvidenciasStream.ts": {
    "path": "src/hooks/useGerarEvidenciasStream.ts",
    "lines": 263,
@@ -224345,6 +225652,45 @@
     "10"
    ]
   },
+  "src/hooks/useN8nDispatchLogs.ts": {
+   "path": "src/hooks/useN8nDispatchLogs.ts",
+   "lines": 66,
+   "exports": [
+    "const LIMITE_LOGS_N8N",
+    "interface N8nDispatchLog",
+    "interface N8nDispatchLogsFiltros",
+    "function useN8nDispatchLogs"
+   ],
+   "tables": [
+    {
+     "table": "n8n_dispatch_logs",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "n8n_dispatch_logs": [
+     "attempt",
+     "config_id",
+     "created_at",
+     "duration_ms",
+     "error",
+     "event_type",
+     "id",
+     "response_status",
+     "risk_score",
+     "success"
+    ]
+   },
+   "params": [
+    {
+     "name": "LIMITE_LOGS_N8N",
+     "value": "100"
+    }
+   ],
+   "hooks": [
+    "useN8nDispatchLogs"
+   ]
+  },
   "src/hooks/useN8nWorkflowConfigs.ts": {
    "path": "src/hooks/useN8nWorkflowConfigs.ts",
    "lines": 131,
@@ -224432,6 +225778,56 @@
    ],
    "hooks": [
     "useNetworkStatus"
+   ]
+  },
+  "src/hooks/useNfeEventos.ts": {
+   "path": "src/hooks/useNfeEventos.ts",
+   "lines": 93,
+   "exports": [
+    "interface NfeEvento",
+    "interface NfeEventosFiltros",
+    "const STATUS_RETORNO_ACEITO",
+    "function useNfeEventos"
+   ],
+   "tables": [
+    {
+     "table": "nfe_eventos",
+     "op": "select"
+    },
+    {
+     "table": "nfe_recebidas",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "nfe_recebidas": [
+     "chave_acesso",
+     "empresa_id",
+     "numero",
+     "razao_emitente",
+     "serie"
+    ]
+   },
+   "params": [
+    {
+     "name": "LIMITE_EVENTOS",
+     "value": "500"
+    },
+    {
+     "name": "LOTE_CHAVES",
+     "value": "50"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "todos",
+     "kind": "compara"
+    }
+   ],
+   "doc": "Hook: histórico persistido dos eventos de manifestação do destinatário (tabela `nfe_eventos`). A tabela não tem `empresa_id`: a RLS (`nfe_ev_read_via_nfe`) libera pelas empresas do usuário via `nfe_recebidas.chave_acesso`. Para respeitar a empresa selecionada, as chaves dos eventos são confrontadas …",
+   "hooks": [
+    "useNfeEventos"
    ]
   },
   "src/hooks/useNfeRecebidas.ts": {
@@ -224689,6 +226085,31 @@
    ],
    "side_effects": [
     "invoke("
+   ]
+  },
+  "src/hooks/useOperacoesIcms.ts": {
+   "path": "src/hooks/useOperacoesIcms.ts",
+   "lines": 72,
+   "exports": [
+    "interface FiltrosOperacoesIcms",
+    "interface OperacaoIcms",
+    "interface PaginaOperacoesIcms",
+    "function useOperacoesIcms"
+   ],
+   "tables": [
+    {
+     "table": "operacoes_icms",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "operacoes_icms": [
+     "empresa_id"
+    ]
+   },
+   "doc": "HOOK: HISTÓRICO DE OPERAÇÕES ICMS / ST / DIFAL Leitura paginada de operacoes_icms por empresa (RLS: empresa_acessivel).",
+   "hooks": [
+    "useOperacoesIcms"
    ]
   },
   "src/hooks/useOperacoesTributaveis.ts": {
@@ -226788,6 +228209,91 @@
     "iss: 0.05, // 5% (varia por município)"
    ]
   },
+  "src/hooks/useRiscoCreditoCliente.ts": {
+   "path": "src/hooks/useRiscoCreditoCliente.ts",
+   "lines": 58,
+   "exports": [
+    "interface AnaliseRiscoCliente",
+    "const riscoCreditoKey",
+    "function useRiscoCreditoCliente"
+   ],
+   "tables": [
+    {
+     "table": "asaas_credit_risk_analysis",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "asaas_credit_risk_analysis": [
+     "cliente_id",
+     "created_at",
+     "faixa_risco",
+     "id",
+     "recomendacao",
+     "score_risco"
+    ]
+   },
+   "params": [
+    {
+     "name": "LIMITE_HISTORICO",
+     "value": "10"
+    }
+   ],
+   "hooks": [
+    "useRiscoCreditoCliente"
+   ],
+   "side_effects": [
+    "asaas"
+   ]
+  },
+  "src/hooks/useRuntimeErrorLogs.ts": {
+   "path": "src/hooks/useRuntimeErrorLogs.ts",
+   "lines": 159,
+   "exports": [
+    "interface RuntimeErrorRow",
+    "interface RuntimeErrorGrupo",
+    "const LIMITE_LINHAS_ERROS",
+    "function pesoSeveridade",
+    "function agruparPorFingerprint",
+    "function useRuntimeErrorLogs",
+    "function useAlterarResolucaoErro"
+   ],
+   "tables": [
+    {
+     "table": "runtime_error_logs",
+     "op": "select"
+    },
+    {
+     "table": "runtime_error_logs",
+     "op": "update"
+    }
+   ],
+   "table_cols": {
+    "runtime_error_logs": [
+     "error_message",
+     "error_name",
+     "fingerprint",
+     "first_seen_at",
+     "id",
+     "last_seen_at",
+     "occurrence_count",
+     "resolved",
+     "severity",
+     "source",
+     "url"
+    ]
+   },
+   "params": [
+    {
+     "name": "LIMITE_LINHAS_ERROS",
+     "value": "500"
+    }
+   ],
+   "hooks": [
+    "useRuntimeErrorLogs",
+    "useAlterarResolucaoErro"
+   ]
+  },
   "src/hooks/useSLOMetrics.ts": {
    "path": "src/hooks/useSLOMetrics.ts",
    "lines": 36,
@@ -228229,6 +229735,44 @@
     "1000"
    ]
   },
+  "src/hooks/useTrilhaDecisoesRegime.ts": {
+   "path": "src/hooks/useTrilhaDecisoesRegime.ts",
+   "lines": 74,
+   "exports": [
+    "type AcaoDecisaoRegime",
+    "type FiltroIA",
+    "type OrdemTrilha",
+    "interface DecisaoRegimeFiltros",
+    "interface DecisaoRegimeRow",
+    "function useTrilhaDecisoesRegime"
+   ],
+   "tables": [
+    {
+     "table": "tax_audit_trail",
+     "op": "select"
+    }
+   ],
+   "enums": [
+    {
+     "name": "AcaoDecisaoRegime",
+     "values": "simulated | cache_hit | decided | exported"
+    },
+    {
+     "name": "FiltroIA",
+     "values": "todos | sim | nao"
+    },
+    {
+     "name": "OrdemTrilha",
+     "values": "desc | asc"
+    }
+   ],
+   "rule_comments": [
+    "`decidir-regime`. Somente leitura; RLS `tax_audit_select` (admin ou empresa acessível)."
+   ],
+   "hooks": [
+    "useTrilhaDecisoesRegime"
+   ]
+  },
   "src/hooks/useUrlPage.ts": {
    "path": "src/hooks/useUrlPage.ts",
    "lines": 60,
@@ -229347,9 +230891,29 @@
     "aponta "
    ]
   },
+  "src/hooks/__tests__/useAsaasFilaAuditoria.test.tsx": {
+   "path": "src/hooks/__tests__/useAsaasFilaAuditoria.test.tsx",
+   "lines": 185,
+   "is_test": true,
+   "doc": "Fila de retentativas e trilha de auditoria do Asaas: saíram de stubs vazios para consultas reais, isoladas pela empresa do pagamento.",
+   "tests": [
+    "useAsaasFila",
+    "consulta a fila pela empresa do pagamento e deriva as estatísticas",
+    "não consulta a fila para quem não é admin (RLS só libera admin)",
+    "reprocessar chama sincronizar_pagamento com payment_id e motivo",
+    "simular chama simular_backoff com a empresa",
+    "useAsaasAuditTrail",
+    "traz a trilha da cobrança mapeando asaas_payment_id para payment_id",
+    "sem cobrança selecionada não consulta",
+    "propaga erro de consulta"
+   ],
+   "side_effects": [
+    "asaas"
+   ]
+  },
   "src/hooks/__tests__/useBulkActions.test.ts": {
    "path": "src/hooks/__tests__/useBulkActions.test.ts",
-   "lines": 253,
+   "lines": 274,
    "is_test": true,
    "dyn_from": 1,
    "doc": "Testes — useBulkActions Cobre seleção (toggle/selectAll/limpar), execução de ações bulk e as ações default (delete / mark-done) com mock de supabase.",
@@ -229363,6 +230927,7 @@
     "execute propaga erro para onError e toast destructive",
     "ação default delete chama supabase.from(table).delete().in(id, ids)",
     "ação default mark-done chama update({status:pago}).in(id, ids)",
+    "mark-done em %s grava o vocabulário da própria tabela",
     "sem tableName, defaultActions fica vazio",
     "executeBulkAction itera por id, limpa seleção, atualiza progresso e dispara toast",
     "executeBulkAction com ids processa só o subconjunto selecionado e anexa resumoExtra ao toast",
@@ -230146,6 +231711,20 @@
     "envia só os campos do contrato para a função"
    ]
   },
+  "src/hooks/__tests__/useNfeEventos.test.tsx": {
+   "path": "src/hooks/__tests__/useNfeEventos.test.tsx",
+   "lines": 145,
+   "is_test": true,
+   "tests": [
+    "useNfeEventos",
+    "lê nfe_eventos por data_evento desc e só devolve eventos de NF-e da empresa",
+    "filtra por tipo no servidor, exceto ",
+    "sem eventos não consulta nfe_recebidas",
+    "consulta nfe_recebidas em lotes de 50 chaves",
+    "sem empresa selecionada nenhuma requisição sai",
+    "propaga erro do banco"
+   ]
+  },
   "src/hooks/__tests__/useNfeVinculo.sugestoes.test.tsx": {
    "path": "src/hooks/__tests__/useNfeVinculo.sugestoes.test.tsx",
    "lines": 74,
@@ -230206,6 +231785,19 @@
    "tests": [
     "useNumericInput — valor em formato BR (E-024)",
     "mantém ponto decimal e entrada inválida como 0"
+   ]
+  },
+  "src/hooks/__tests__/useOperacoesIcms.test.tsx": {
+   "path": "src/hooks/__tests__/useOperacoesIcms.test.tsx",
+   "lines": 127,
+   "is_test": true,
+   "doc": "Testes: useOperacoesIcms (histórico de operações ICMS/ST/DIFAL). Garante filtro por empresa, filtros opcionais, ordenação, paginação por range e que sem empresa nenhuma consulta é feita.",
+   "tests": [
+    "useOperacoesIcms",
+    "filtra por empresa, ordena por data desc e pagina por range",
+    "aplica filtros de UF e período e ordenação ascendente",
+    "propaga o erro do banco",
+    "não consulta sem empresa selecionada"
    ]
   },
   "src/hooks/__tests__/useOportunidadesElisao.persistencia.test.tsx": {
@@ -230416,6 +232008,18 @@
     "normaliza o domínio e aceita o retorno canônico sem allowed_domains",
     "falha fechando o loading quando a RPC retorna erro",
     "encerra loading e limpa providers quando a RPC falha"
+   ]
+  },
+  "src/hooks/__tests__/useTrilhaDecisoesRegime.test.tsx": {
+   "path": "src/hooks/__tests__/useTrilhaDecisoesRegime.test.tsx",
+   "lines": 95,
+   "is_test": true,
+   "tests": [
+    "useTrilhaDecisoesRegime",
+    "lê tax_audit_trail ordenado por data desc e paginado",
+    "aplica filtros de período, ação, IA e ordem asc",
+    "não filtra ação quando ",
+    "propaga erro do PostgREST"
    ]
   },
   "src/hooks/__tests__/useUrlPage.test.tsx": {
@@ -231494,6 +233098,60 @@
     "useDeleteRegraRoteamento"
    ]
   },
+  "src/hooks/financial/useRiskRules.ts": {
+   "path": "src/hooks/financial/useRiskRules.ts",
+   "lines": 159,
+   "exports": [
+    "interface RiskRule",
+    "interface RiskRuleInput",
+    "function validarCondicao",
+    "function useRiskRules",
+    "function useCreateRiskRule",
+    "function useUpdateRiskRule",
+    "function useDeleteRiskRule"
+   ],
+   "tables": [
+    {
+     "table": "risk_rules",
+     "op": "select"
+    },
+    {
+     "table": "risk_rules",
+     "op": "insert,select"
+    },
+    {
+     "table": "risk_rules",
+     "op": "select,update"
+    },
+    {
+     "table": "risk_rules",
+     "op": "delete,select"
+    }
+   ],
+   "table_cols": {
+    "risk_rules": [
+     "empresa_id",
+     "id"
+    ]
+   },
+   "errors": [
+    "Selecione uma empresa para criar a regra.",
+    "Sem permissão para ${acao}: nenhum registro foi alterado."
+   ],
+   "hooks": [
+    "useRiskRules",
+    "useCreateRiskRule",
+    "useUpdateRiskRule",
+    "useDeleteRiskRule"
+   ],
+   "calc_fns": [
+    {
+     "name": "validarCondicao",
+     "params": "texto: string",
+     "body": "ok: true; valor: Json"
+    }
+   ]
+  },
   "src/hooks/financial/useTotaisFinanceiros.ts": {
    "path": "src/hooks/financial/useTotaisFinanceiros.ts",
    "lines": 78,
@@ -231645,6 +233303,24 @@
     "lerCondicoes",
     "ignora formato inesperado no JSONB",
     "normaliza as condições gravadas em produção"
+   ]
+  },
+  "src/hooks/financial/__tests__/useRiskRules.test.tsx": {
+   "path": "src/hooks/financial/__tests__/useRiskRules.test.tsx",
+   "lines": 194,
+   "is_test": true,
+   "tests": [
+    "useRiskRules",
+    "lê risk_rules filtrando pela empresa",
+    "não consulta sem empresa ativa",
+    "propaga o erro do banco em vez de devolver lista vazia",
+    "cria com empresa_id da empresa ativa",
+    "falha ao criar quando a RLS barra (zero linhas, sem erro)",
+    "atualiza pelo id e falha se nada foi alterado",
+    "exclui pelo id",
+    "validarCondicao",
+    "aceita objeto JSON não vazio",
+    "recusa %j"
    ]
   },
   "src/hooks/financial/__tests__/views.schemas.test.ts": {
@@ -233221,7 +234897,7 @@
   },
   "src/lib/query-keys.ts": {
    "path": "src/lib/query-keys.ts",
-   "lines": 154,
+   "lines": 160,
    "exports": [
     "type EscopoChave",
     "const queryKeys"
@@ -246145,7 +247821,7 @@
   },
   "src/pages/AdminTelemetria.tsx": {
    "path": "src/pages/AdminTelemetria.tsx",
-   "lines": 404,
+   "lines": 408,
    "exports": [
     "function AdminTelemetriaPage"
    ],
@@ -246224,7 +247900,7 @@
   },
   "src/pages/Asaas.parts.tsx": {
    "path": "src/pages/Asaas.parts.tsx",
-   "lines": 406,
+   "lines": 408,
    "exports": [
     "function AsaasHeader",
     "function AsaasKpis",
@@ -246263,7 +247939,7 @@
   },
   "src/pages/Asaas.tsx": {
    "path": "src/pages/Asaas.tsx",
-   "lines": 393,
+   "lines": 404,
    "exports": [
     "function Asaas"
    ],
@@ -247112,7 +248788,7 @@
   },
   "src/pages/Configuracoes.tsx": {
    "path": "src/pages/Configuracoes.tsx",
-   "lines": 394,
+   "lines": 405,
    "exports": [
     "function Configuracoes"
    ],
@@ -247889,7 +249565,7 @@
   },
   "src/pages/NotasFiscaisAbas.tsx": {
    "path": "src/pages/NotasFiscaisAbas.tsx",
-   "lines": 397,
+   "lines": 399,
    "exports": [
     "function NotasFiscaisAbas"
    ],
@@ -248675,7 +250351,7 @@
   },
   "src/pages/__tests__/notas-fiscais-arquivos-reais.test.tsx": {
    "path": "src/pages/__tests__/notas-fiscais-arquivos-reais.test.tsx",
-   "lines": 203,
+   "lines": 204,
    "is_test": true,
    "doc": "A aba Notas listava um estado fixo vazio e os botões de XML/DANFE só disparavam \"XML baixado!\"/\"DANFE gerado!\" sem baixar nada. Estes testes fixam o contrato novo: a lista vem do banco e os arquivos só são oferecidos quando a nota realmente tem URL importada.",
    "tests": [
@@ -248746,7 +250422,7 @@
   },
   "src/pages/admin/AdminBloatMonitor.tsx": {
    "path": "src/pages/admin/AdminBloatMonitor.tsx",
-   "lines": 409,
+   "lines": 412,
    "exports": [
     "function AdminBloatMonitor"
    ],
@@ -250298,7 +251974,7 @@
   },
   "src/pages/tributario/IcmsStDifal.tsx": {
    "path": "src/pages/tributario/IcmsStDifal.tsx",
-   "lines": 100,
+   "lines": 105,
    "exports": [
     "function IcmsStDifalPage"
    ],
@@ -250634,6 +252310,32 @@
     "Selecione ou crie uma empresa antes de concluir"
    ]
   },
+  "src/pages/tributario/OperacoesIcmsHistorico.tsx": {
+   "path": "src/pages/tributario/OperacoesIcmsHistorico.tsx",
+   "lines": 227,
+   "exports": [
+    "function OperacoesIcmsHistorico"
+   ],
+   "errors": [
+    ";\nimport { Input } from "
+   ],
+   "html_constraints": [
+    {
+     "field": "icms-hist-de",
+     "rules": "type=date"
+    },
+    {
+     "field": "icms-hist-ate",
+     "rules": "type=date"
+    }
+   ],
+   "params": [
+    {
+     "name": "TODAS",
+     "value": "'todas'"
+    }
+   ]
+  },
   "src/pages/tributario/OportunidadesElisao.tsx": {
    "path": "src/pages/tributario/OportunidadesElisao.tsx",
    "lines": 154,
@@ -250943,6 +252645,20 @@
     "const num",
     "const SITUACAO_LABEL",
     "const SITUACAO_VARIANT"
+   ]
+  },
+  "src/pages/tributario/__tests__/OperacoesIcmsHistorico.test.tsx": {
+   "path": "src/pages/tributario/__tests__/OperacoesIcmsHistorico.test.tsx",
+   "lines": 90,
+   "is_test": true,
+   "doc": "Testes: aba \"Histórico de operações\" da página ICMS-ST/DIFAL.",
+   "tests": [
+    "OperacoesIcmsHistorico",
+    "pede para selecionar empresa quando não há empresa",
+    "mostra carregamento",
+    "mostra erro",
+    "mostra estado vazio",
+    "lista operações com data e moeda em PT-BR"
    ]
   },
   "src/pages/tributario/__tests__/StepIndicator.a11y.test.tsx": {
@@ -273013,10 +274729,78 @@
   }
  },
  "git": {
-  "sha": "189cb8ed5b4db7afbebb2a62e385360e3b6cb8a5",
+  "sha": "571f8ce3f8946c1ab3e222a7937d8f4a3eddef7c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "571f8ce",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "chore: integra os 12 paineis administrativos de uma vez (validacao unica de CI) (#805)",
+    "files": [
+     "docs/GRAPHIFY_PLANO_50_ETAPAS.md",
+     "docs/PLANO_EXCELENCIA_10_10.md",
+     "docs/auditoria/INVENTARIO_CATALOGO_CANONICO_2026-12-07.md",
+     "src/components/__tests__/GeoBlocksSection.test.tsx",
+     "src/components/admin/BloatTrendCard.tsx",
+     "src/components/admin/N8nDispatchLogsPanel.tsx",
+     "src/components/admin/N8nWorkflowConfigsPanel.tsx",
+     "src/components/admin/__tests__/BloatTrendCard.test.tsx",
+     "src/components/admin/__tests__/N8nDispatchLogsPanel.test.tsx",
+     "src/components/admin/__tests__/N8nWorkflowConfigsPanel.test.tsx",
+     "src/components/admin/telemetry/RuntimeErrorsPanel.tsx",
+     "src/components/admin/telemetry/__tests__/RuntimeErrorsPanel.test.tsx",
+     "src/components/asaas/tabs/FilaTab.tsx",
+     "src/components/clientes/ClienteDetailDialog.tsx",
+     "src/components/clientes/RiscoCreditoCard.tsx",
+     "src/components/clientes/__tests__/RiscoCreditoCard.test.tsx",
+     "src/components/compliance/DecisoesRegimeTrilha.tsx",
+     "src/components/compliance/TrilhaTributariaTab.tsx",
+     "src/components/compliance/__tests__/DecisoesRegimeTrilha.test.tsx",
+     "src/components/configuracoes/RegraRiscoDialog.tsx",
+     "src/components/configuracoes/RegrasRiscoTab.tsx",
+     "src/components/configuracoes/__tests__/RegrasRiscoTab.test.tsx",
+     "src/components/contas-receber/BaixaAutomaticaDialog.refs.ts",
+     "src/components/contas-receber/BaixaAutomaticaDialog.tsx",
+     "src/components/contas-receber/BaixaAutomaticaDialogUpload.tsx",
+     "src/components/nfe/ManifestacoesHistorico.tsx",
+     "src/components/nfe/__tests__/ManifestacoesHistorico.test.tsx",
+     "src/components/security/GeoBlocksSection.tsx",
+     "src/components/security/GeoRestrictionPanel.tsx",
+     "src/hooks/__tests__/useAsaasFilaAuditoria.test.tsx",
+     "src/hooks/__tests__/useBulkActions.test.ts",
+     "src/hooks/__tests__/useNfeEventos.test.tsx",
+     "src/hooks/__tests__/useOperacoesIcms.test.tsx",
+     "src/hooks/__tests__/useTrilhaDecisoesRegime.test.tsx",
+     "src/hooks/financial/__tests__/useRiskRules.test.tsx",
+     "src/hooks/financial/useRiskRules.ts",
+     "src/hooks/useAsaas.ts",
+     "src/hooks/useAsaasFilaAuditoria.ts",
+     "src/hooks/useBloatSnapshots.ts",
+     "src/hooks/useBulkActions.ts",
+     "src/hooks/useGeoBlocks.ts",
+     "src/hooks/useN8nDispatchLogs.ts",
+     "src/hooks/useNfeEventos.ts",
+     "src/hooks/useOperacoesIcms.ts",
+     "src/hooks/useOrganizacoes.ts",
+     "src/hooks/useRiscoCreditoCliente.ts",
+     "src/hooks/useRuntimeErrorLogs.ts",
+     "src/hooks/useTrilhaDecisoesRegime.ts",
+     "src/lib/arquitetura/grafo-observado.json",
+     "src/lib/query-keys.ts",
+     "src/pages/AdminTelemetria.tsx",
+     "src/pages/Asaas.parts.tsx",
+     "src/pages/Asaas.tsx",
+     "src/pages/Configuracoes.tsx",
+     "src/pages/NotasFiscaisAbas.tsx",
+     "src/pages/__tests__/notas-fiscais-arquivos-reais.test.tsx",
+     "src/pages/admin/AdminBloatMonitor.tsx",
+     "src/pages/tributario/IcmsStDifal.tsx",
+     "src/pages/tributario/OperacoesIcmsHistorico.tsx",
+     "src/pages/tributario/__tests__/OperacoesIcmsHistorico.test.tsx"
+    ]
+   },
    {
     "sha": "189cb8e",
     "date": "2026-12-07",
@@ -273356,16 +275140,6 @@
      "scripts/integrity/baseline/expected-policies.json",
      "scripts/integrity/baseline/schema-counts.json"
     ]
-   },
-   {
-    "sha": "382cb8d",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix(db): RLS de notas_fiscais_ocr e fechamentos_tributarios passa a exigir papel (#712)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/migrations/20261203190000_rls_ocr_e_fechamentos_exige_papel.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -273374,16 +275148,32 @@
     5
    ],
    [
+    "src/pages/AdminTelemetria.tsx",
+    4
+   ],
+   [
     "scripts/integrity/baseline/expected-policies.json",
     4
    ],
    [
     "docs/qa/05-PROGRESSO.md",
-    4
+    3
    ],
    [
-    "src/pages/AdminTelemetria.tsx",
-    3
+    "src/components/admin/N8nWorkflowConfigsPanel.tsx",
+    2
+   ],
+   [
+    "src/components/admin/__tests__/N8nWorkflowConfigsPanel.test.tsx",
+    2
+   ],
+   [
+    "src/lib/query-keys.ts",
+    2
+   ],
+   [
+    "src/pages/admin/AdminBloatMonitor.tsx",
+    2
    ],
    [
     "src/pages/AdminSystemHealth.tsx",
@@ -273398,55 +275188,39 @@
     2
    ],
    [
-    "scripts/integrity/baseline/allowed-secdef-exec.json",
+    "docs/GRAPHIFY_PLANO_50_ETAPAS.md",
     1
    ],
    [
-    "scripts/security/test-privilege-baseline.sql",
+    "docs/PLANO_EXCELENCIA_10_10.md",
     1
    ],
    [
-    "src/components/admin/IsolamentoTenantPanel.tsx",
+    "docs/auditoria/INVENTARIO_CATALOGO_CANONICO_2026-12-07.md",
     1
    ],
    [
-    "src/components/admin/__tests__/IsolamentoTenantPanel.test.tsx",
+    "src/components/__tests__/GeoBlocksSection.test.tsx",
     1
    ],
    [
-    "src/hooks/useIsolamentoTenant.ts",
+    "src/components/admin/BloatTrendCard.tsx",
     1
    ],
    [
-    "src/pages/admin/SRECommandCenter.tsx",
+    "src/components/admin/N8nDispatchLogsPanel.tsx",
     1
    ],
    [
-    "supabase/migrations/20261208120000_rpc_admin_isolamento_tenant.sql",
+    "src/components/admin/__tests__/BloatTrendCard.test.tsx",
     1
    ],
    [
-    "supabase/migrations/20261208130000_rls_escopo_empresa_bling_logs_overlay_auditoria.sql",
+    "src/components/admin/__tests__/N8nDispatchLogsPanel.test.tsx",
     1
    ],
    [
-    "scripts/security/test-canonical-db-gates.mjs",
-    1
-   ],
-   [
-    "scripts/security/test-canonical-db-gates.test.mjs",
-    1
-   ],
-   [
-    "docs/auditoria/BRANCHES_AUDITADAS_2026-12-07.md",
-    1
-   ],
-   [
-    "e2e/nfe-fluxo-falhas.e2e.ts",
-    1
-   ],
-   [
-    "e2e/nfe-fluxo.e2e.ts",
+    "src/components/admin/telemetry/RuntimeErrorsPanel.tsx",
     1
    ]
   ]

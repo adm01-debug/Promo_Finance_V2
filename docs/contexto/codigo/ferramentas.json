@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2743)",
+   "TypeScript (2779)",
    "SQL (1194)",
-   "Markdown (239)",
+   "Markdown (240)",
    "JSON (96)",
    "JavaScript (86)",
    "Python (46)",
@@ -1078,7 +1078,7 @@
   {
    "arquivo": "docs/GRAPHIFY_PLANO_50_ETAPAS.md",
    "titulo": "Graphify no Promo Finance V2 — implementação em 50 etapas",
-   "linhas": 402
+   "linhas": 403
   },
   {
    "arquivo": "docs/GRAPHIFY_VALIDACAO_2026-09-11.md",
@@ -1279,7 +1279,7 @@
   },
   {
    "pasta": "docs/auditoria",
-   "arquivos_md": 5
+   "arquivos_md": 6
   },
   {
    "pasta": "docs/execucao-cline",
@@ -2163,19 +2163,19 @@
   "papeis_no_codigo": [
    {
     "papel": "admin",
-    "ocorrencias": 25
+    "ocorrencias": 26
    },
    {
     "papel": "user",
     "ocorrencias": 24
    },
    {
-    "papel": "status",
-    "ocorrencias": 21
+    "papel": "alert",
+    "ocorrencias": 23
    },
    {
-    "papel": "alert",
-    "ocorrencias": 20
+    "papel": "status",
+    "ocorrencias": 23
    },
    {
     "papel": "system",
