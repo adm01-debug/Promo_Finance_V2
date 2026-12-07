@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9d5aad0f7c9d4925b2f335cc3e84423e6a4e832f",
+  "sha": "a713bf37730af12b6c76cca185451467b9e20e9c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-07 14:26 UTC",
-  "files_total": 4618,
-  "code_files": 4134,
-  "code_lines": 592185
+  "generated_at": "2026-12-07 14:36 UTC",
+  "files_total": 4634,
+  "code_files": 4150,
+  "code_lines": 594280
  },
  "version": "1.3.2",
- "facts_hash": "0e09a7d56c46ff7a",
+ "facts_hash": "06a36ea1ee28fd81",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -340,8 +340,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1511,
-   ".tsx": 1294,
+   ".ts": 1517,
+   ".tsx": 1304,
    ".sql": 1198,
    ".mjs": 69,
    ".py": 46,
@@ -69483,7 +69483,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1121,
+  "components_count": 1128,
   "hooks": [
    {
     "name": "useContacts",
@@ -70102,6 +70102,22 @@
     "file": "src/hooks/useBenchmarkSetorial.ts"
    },
    {
+    "name": "useBenchmarksSetoriais",
+    "file": "src/hooks/useBenchmarksSetoriais.ts"
+   },
+   {
+    "name": "useCriarBenchmarkSetorial",
+    "file": "src/hooks/useBenchmarksSetoriais.ts"
+   },
+   {
+    "name": "useAtualizarBenchmarkSetorial",
+    "file": "src/hooks/useBenchmarksSetoriais.ts"
+   },
+   {
+    "name": "useExcluirBenchmarkSetorial",
+    "file": "src/hooks/useBenchmarksSetoriais.ts"
+   },
+   {
     "name": "useBitrix24",
     "file": "src/hooks/useBitrix24.ts"
    },
@@ -70404,6 +70420,14 @@
    {
     "name": "useDeleteContrato",
     "file": "src/hooks/useContratos.ts"
+   },
+   {
+    "name": "useConvitesContador",
+    "file": "src/hooks/useConvitesContador.ts"
+   },
+   {
+    "name": "useRevogarConviteContador",
+    "file": "src/hooks/useConvitesContador.ts"
    },
    {
     "name": "useCountUp",
@@ -72792,8 +72816,8 @@
   },
   {
    "module": "src/components",
-   "files": 1118,
-   "lines": 184886,
+   "files": 1125,
+   "lines": 185934,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -73085,8 +73109,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 414,
-   "lines": 61136,
+   "files": 418,
+   "lines": 61592,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -73111,6 +73135,7 @@
     "audit_logs",
     "auditoria_financeira",
     "auth_logs",
+    "benchmarks_setoriais",
     "bitrix_field_mappings",
     "bitrix_sync_logs",
     "bling_sync_logs",
@@ -73131,6 +73156,7 @@
     "contas_receber",
     "contratos",
     "convites",
+    "convites_contador",
     "creditos_tributarios",
     "cron_job_logs",
     "custom_field_definitions",
@@ -73384,6 +73410,7 @@
     "src/hooks/useBalancete.ts",
     "src/hooks/useBankAccounts.ts",
     "src/hooks/useBenchmarkSetorial.ts",
+    "src/hooks/useBenchmarksSetoriais.ts",
     "src/hooks/useBitrix24.ts",
     "src/hooks/useBling.ts",
     "src/hooks/useBlingNFe.ts",
@@ -73418,8 +73445,7 @@
     "src/hooks/useConciliacaoIA.ts",
     "src/hooks/useConciliacaoIgnorarActions.ts",
     "src/hooks/useConciliacaoPage.ts",
-    "src/hooks/useConciliacaoPageState.ts",
-    "src/hooks/useConciliacaoRetroativa.ts"
+    "src/hooks/useConciliacaoPageState.ts"
    ]
   },
   {
@@ -73449,8 +73475,8 @@
   },
   {
    "module": "src/lib",
-   "files": 515,
-   "lines": 72490,
+   "files": 519,
+   "lines": 73036,
    "tables": [
     "a",
     "aliquotas_interestaduais",
@@ -73556,7 +73582,8 @@
     "tailwind-merge",
     "vitest",
     "web-vitals",
-    "xlsx"
+    "xlsx",
+    "zod"
    ],
    "imports_modules": [
     "eslint-rules",
@@ -73655,8 +73682,8 @@
   },
   {
    "module": "src/pages",
-   "files": 298,
-   "lines": 50732,
+   "files": 299,
+   "lines": 50777,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -74821,8 +74848,18 @@
    },
    "benchmarks_setoriais": {
     "select": [
+     "src/hooks/useBenchmarksSetoriais.ts",
      "supabase/functions/comparar-benchmark-setorial/index.ts",
      "supabase/functions/gerar-alertas-tributarios/index.ts"
+    ],
+    "insert": [
+     "src/hooks/useBenchmarksSetoriais.ts"
+    ],
+    "update": [
+     "src/hooks/useBenchmarksSetoriais.ts"
+    ],
+    "delete": [
+     "src/hooks/useBenchmarksSetoriais.ts"
     ]
    },
    "beneficios_fiscais": {
@@ -75280,15 +75317,17 @@
     ]
    },
    "convites_contador": {
-    "insert": [
-     "supabase/functions/convidar-contador/index.ts"
-    ],
     "select": [
+     "src/hooks/useConvitesContador.ts",
      "supabase/functions/convidar-contador/index.ts",
      "supabase/functions/validar-token-contador/index.ts"
     ],
     "update": [
+     "src/hooks/useConvitesContador.ts",
      "supabase/functions/validar-token-contador/index.ts"
+    ],
+    "insert": [
+     "supabase/functions/convidar-contador/index.ts"
     ]
    },
    "creditos_tributarios": {
@@ -77395,6 +77434,7 @@
     "carga_p75_pct",
     "cnae_prefix",
     "fonte",
+    "id",
     "mediana",
     "regime",
     "setor",
@@ -80300,6 +80340,19 @@
     "chain": []
    },
    {
+    "file": "src/lib/tributario/benchmarks/benchmark-setorial.ts",
+    "name": "benchmarkFormSchema",
+    "kind": "object",
+    "body": "{ setor: z .string() .transform((s) => s.trim()) .pipe(z.string().min(2, 'Informe o setor (mínimo 2 caracteres).').max(160, 'Máximo de 160.')), cnae_prefix: z .string() .transform((s) => s.trim()) .pipe(z.string().regex(/^[0-9]{2,7}$/, 'O CNAE deve ter de 2 a 7 dígitos numéricos.')), regime: z.enum(REGIMES_BENCHMARK, { error: 'Selecione o regime.' }), carga_media_pct: percentualOpcional('A carga média').refine((n) => n !== null, { message: 'Informe a carga média (%).', }), carga_p25_pct: percentualOpcional('O P25'), mediana: percentualOpcional('A mediana'), carga_p75_pct: percentualOpcional('O P75'), vigencia_inicio: z.string().regex(REGEX_DATA, 'Informe o início da vigência.'), vigencia_fim: z.string().transform((s) => (s.trim() === '' ? null : s.trim())), fonte: z.string().transform((s) …",
+    "refines": [
+     "Informe a carga média (%).",
+     "O P75 deve ser maior ou igual ao P25."
+    ],
+    "chain": [
+     "superRefine"
+    ]
+   },
+   {
     "file": "src/pages/Auth.hooks.ts",
     "name": "emailSchema",
     "kind": "string",
@@ -82019,6 +82072,11 @@
     "values": "light | dark | system"
    },
    {
+    "file": "src/components/tributario/benchmarks/AbasCatalogosFiscais.tsx",
+    "name": "AbaCatalogos",
+    "values": "coerencia | benchmarks"
+   },
+   {
     "file": "src/components/tributario/dashboard/nf-ocr/nfOcr.utils.ts",
     "name": "StatusNFOCR",
     "values": "pendente | processando | processada | erro"
@@ -82599,6 +82657,11 @@
     "values": "ok | divergencia | nao_encontrada"
    },
    {
+    "file": "src/lib/tributario/convites-contador.ts",
+    "name": "StatusConvite",
+    "values": "pendente | aceito | expirado | revogado"
+   },
+   {
     "file": "src/lib/tributario/diagnostico-parametros.ts",
     "name": "SeveridadeAjuste",
     "values": "aviso | critico"
@@ -82632,6 +82695,11 @@
     "file": "src/lib/tributario/types.ts",
     "name": "PeriodicidadeApuracao",
     "values": "trimestral | anual"
+   },
+   {
+    "file": "src/lib/tributario/benchmarks/benchmark-setorial.ts",
+    "name": "REGIMES_BENCHMARK",
+    "values": "'simples_nacional', 'lucro_presumido', 'lucro_real', 'mei', 'arbitrado',"
    },
    {
     "file": "src/lib/tributario/calculadora/types.ts",
@@ -85458,6 +85526,10 @@
     "msg": "empresa_id obrigatório"
    },
    {
+    "file": "src/hooks/useBenchmarksSetoriais.ts",
+    "msg": "Sem permissão para ${acao}: nenhum registro foi alterado."
+   },
+   {
     "file": "src/hooks/useBitrix24.ts",
     "msg": "Erro na exportação"
    },
@@ -85728,6 +85800,10 @@
    {
     "file": "src/hooks/useContratos.ts",
     "msg": "Erro: ${e.message}"
+   },
+   {
+    "file": "src/hooks/useConvitesContador.ts",
+    "msg": "Convite não encontrado ou sem permissão"
    },
    {
     "file": "src/hooks/useCreditosTributarios.ts",
@@ -87968,12 +88044,24 @@
     "value": "financeiro"
    },
    {
+    "file": "src/components/tributario/onboarding/ConvitesContadorLista.tsx",
+    "value": "admin"
+   },
+   {
+    "file": "src/components/tributario/onboarding/ConvitesContadorLista.tsx",
+    "value": "financeiro"
+   },
+   {
     "file": "src/hooks/AuthProvider.tsx",
     "value": "admin"
    },
    {
     "file": "src/hooks/AuthProvider.tsx",
     "value": "effectiveRole"
+   },
+   {
+    "file": "src/hooks/useBenchmarksSetoriais.ts",
+    "value": "admin"
    },
    {
     "file": "src/hooks/useBloatSnapshots.ts",
@@ -88860,6 +88948,10 @@
    {
     "file": "src/hooks/useBankAccounts.ts",
     "text": "Channel name must be unique per (mount, accountId) so we don't"
+   },
+   {
+    "file": "src/hooks/useBenchmarksSetoriais.ts",
+    "text": "* Traduz violações de constraint do Postgres em mensagem de negócio. */"
    },
    {
     "file": "src/hooks/useBlingNFe.ts",
@@ -106260,6 +106352,11 @@
     "value": "'3.8.0'"
    },
    {
+    "file": "src/lib/tributario/benchmarks/benchmark-setorial.ts",
+    "name": "INDICADOR_PADRAO",
+    "value": "'carga_tributaria_total'"
+   },
+   {
     "file": "src/lib/tributario/calculadora/lucro-presumido.ts",
     "name": "LIMITE_ANUAL",
     "value": "78"
@@ -113820,6 +113917,18 @@
     "kind": "compara"
    },
    {
+    "file": "src/components/tributario/onboarding/ConvitesContadorLista.tsx",
+    "field": "role",
+    "value": "admin",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/tributario/onboarding/ConvitesContadorLista.tsx",
+    "field": "role",
+    "value": "financeiro",
+    "kind": "compara"
+   },
+   {
     "file": "src/components/ui/action-button.tsx",
     "field": "state",
     "value": "loading",
@@ -115329,6 +115438,12 @@
     "file": "src/hooks/useContratos.ts",
     "field": "status",
     "value": "cancelado",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useConvitesContador.ts",
+    "field": "status",
+    "value": "revogado",
     "kind": "escreve"
    },
    {
@@ -118054,6 +118169,18 @@
     "field": "tipo",
     "value": "pagar",
     "kind": "escreve"
+   },
+   {
+    "file": "src/lib/tributario/convites-contador.ts",
+    "field": "status",
+    "value": "pendente",
+    "kind": "compara"
+   },
+   {
+    "file": "src/lib/tributario/convites-contador.ts",
+    "field": "status",
+    "value": "aceito",
+    "kind": "compara"
    },
    {
     "file": "src/lib/tributario/pf-vinculada.ts",
@@ -124880,6 +125007,12 @@
     "body": "let confiancaAlta = 0; let confiancaMedia = 0; let confiancaBaixa = 0; let valorTotalMatcheado = 0; for (const transacao of transacoes) { const sugestoes = matches.get(transacao.id); if (sugestoes && sugestoes.length > 0) { const melhor = sugestoes[0]; if (melhor.confianca === 'alta') { confiancaAlta++; valorTotalMatcheado += Math.abs(transacao.valor); } else if (melhor.confianca === 'media') { confiancaMedia++; valorTotalMatcheado += Math.abs(transacao.valor); } else { confiancaBaixa++; } } } r …"
    },
    {
+    "file": "src/lib/tributario/convites-contador.ts",
+    "name": "podeRevogarConvite",
+    "params": "status: StatusConvite",
+    "body": "return status === 'pendente' || status === 'aceito';"
+   },
+   {
     "file": "src/lib/tributario/fator-r.ts",
     "name": "calcularFatorR",
     "params": "folha12m: number, rbt12: number",
@@ -124950,6 +125083,12 @@
     "name": "validarConsistenciaNcmCst",
     "params": "ncm: string, cst: string",
     "body": "const ncmLimpo = soDigitos(ncm); const divergencias: DivergenciaFiscal[] = []; if (ncmLimpo.length !== 8) { divergencias.push({ codigo: 'REG-010', campo: 'NCM', mensagem: 'NCM com tamanho inv?lido (esperado 8 d?gitos).', }); } // `cst` ? aceito por compatibilidade de assinatura e n?o pontua: sem o // cat?logo n?o existe CST de refer?ncia para comparar. void cst; return { score: divergencias.length > 0 ? 90 : 100, divergencias };"
+   },
+   {
+    "file": "src/lib/tributario/benchmarks/benchmark-setorial.ts",
+    "name": "validarBenchmarkForm",
+    "params": "form: BenchmarkFormValues",
+    "body": "const r = benchmarkFormSchema.safeParse(form); if (r.success) { const d = r.data; return { ok: true, valor: { setor: d.setor, cnae_prefix: d.cnae_prefix, regime: d.regime, carga_media_pct: d.carga_media_pct as number, carga_p25_pct: d.carga_p25_pct, mediana: d.mediana, carga_p75_pct: d.carga_p75_pct, vigencia_inicio: d.vigencia_inicio, vigencia_fim: d.vigencia_fim, fonte: d.fonte, }, }; } const erros: ErrosBenchmarkForm = {}; for (const issue of r.error.issues) { const campo = issue.path[0] as k …"
    },
    {
     "file": "src/lib/tributario/calculadora/index.ts",
@@ -132920,6 +133059,42 @@
     "name": "avisa e aponta a tela de certificados quando não há nenhum ativo"
    },
    {
+    "file": "src/components/tributario/benchmarks/__tests__/BenchmarksSetoriaisTab.test.tsx",
+    "name": "BenchmarksSetoriaisTab"
+   },
+   {
+    "file": "src/components/tributario/benchmarks/__tests__/BenchmarksSetoriaisTab.test.tsx",
+    "name": "lista cnae/setor, regime, média, ausentes como travessão, vigência, fonte e situação"
+   },
+   {
+    "file": "src/components/tributario/benchmarks/__tests__/BenchmarksSetoriaisTab.test.tsx",
+    "name": "marca como inativo o benchmark com vigência encerrada e não oferece encerrar de novo"
+   },
+   {
+    "file": "src/components/tributario/benchmarks/__tests__/BenchmarksSetoriaisTab.test.tsx",
+    "name": "mostra carregando, erro e vazio"
+   },
+   {
+    "file": "src/components/tributario/benchmarks/__tests__/BenchmarksSetoriaisTab.test.tsx",
+    "name": "não-admin só lê: sem criar, editar, encerrar nem excluir"
+   },
+   {
+    "file": "src/components/tributario/benchmarks/__tests__/BenchmarksSetoriaisTab.test.tsx",
+    "name": "admin cria: bloqueia inválido, mostra erros e envia o payload válido"
+   },
+   {
+    "file": "src/components/tributario/benchmarks/__tests__/BenchmarksSetoriaisTab.test.tsx",
+    "name": "admin edita preenchendo p25/p75 e envia o update com o id"
+   },
+   {
+    "file": "src/components/tributario/benchmarks/__tests__/BenchmarksSetoriaisTab.test.tsx",
+    "name": "admin encerra vigência só após confirmar, gravando vigencia_fim"
+   },
+   {
+    "file": "src/components/tributario/benchmarks/__tests__/BenchmarksSetoriaisTab.test.tsx",
+    "name": "admin exclui só após confirmar"
+   },
+   {
     "file": "src/components/tributario/consulta-rapida/__tests__/OfflineBadge.test.ts",
     "name": "extrairOffline"
    },
@@ -133182,6 +133357,58 @@
    {
     "file": "src/components/tributario/historico/__tests__/faturamento-grava-impostos.test.tsx",
     "name": "não bloqueia o salvamento quando o imposto fica zero"
+   },
+   {
+    "file": "src/components/tributario/onboarding/ConvitesContadorLista.test.tsx",
+    "name": "ConvitesContadorLista"
+   },
+   {
+    "file": "src/components/tributario/onboarding/ConvitesContadorLista.test.tsx",
+    "name": "lista convites com status derivado e Revogar só para pendente/aceito"
+   },
+   {
+    "file": "src/components/tributario/onboarding/ConvitesContadorLista.test.tsx",
+    "name": "estado vazio"
+   },
+   {
+    "file": "src/components/tributario/onboarding/ConvitesContadorLista.test.tsx",
+    "name": "estado de erro não vira lista vazia"
+   },
+   {
+    "file": "src/components/tributario/onboarding/ConvitesContadorLista.test.tsx",
+    "name": "revogar pede confirmação e só então chama a mutação"
+   },
+   {
+    "file": "src/components/tributario/onboarding/ConvitesContadorLista.test.tsx",
+    "name": "cancelar não revoga"
+   },
+   {
+    "file": "src/components/tributario/onboarding/ConvitesContadorLista.test.tsx",
+    "name": "papel %s: não renderiza nem consulta"
+   },
+   {
+    "file": "src/components/tributario/onboarding/ConvitesContadorLista.test.tsx",
+    "name": "financeiro enxerga a lista"
+   },
+   {
+    "file": "src/components/tributario/onboarding/ConvitesContadorLista.test.tsx",
+    "name": "não exibe token em nenhum lugar"
+   },
+   {
+    "file": "src/components/tributario/onboarding/StepConvidarContador.test.tsx",
+    "name": "StepConvidarContador"
+   },
+   {
+    "file": "src/components/tributario/onboarding/StepConvidarContador.test.tsx",
+    "name": "renderiza a lista de convites ao lado do formulário"
+   },
+   {
+    "file": "src/components/tributario/onboarding/StepConvidarContador.test.tsx",
+    "name": "invalida a lista de convites depois de convidar"
+   },
+   {
+    "file": "src/components/tributario/onboarding/StepConvidarContador.test.tsx",
+    "name": "não invalida quando o convite falha"
    },
    {
     "file": "src/components/ui/visual-validator-lazy.test.tsx",
@@ -133938,6 +134165,38 @@
    {
     "file": "src/hooks/useCancelamentoNFe.test.ts",
     "name": "evento de cancelamento sempre inclui chaveAcesso quando sefazConfirmado=true"
+   },
+   {
+    "file": "src/hooks/useConvitesContador.test.tsx",
+    "name": "useConvitesContador"
+   },
+   {
+    "file": "src/hooks/useConvitesContador.test.tsx",
+    "name": "lista por empresa sem pedir token"
+   },
+   {
+    "file": "src/hooks/useConvitesContador.test.tsx",
+    "name": "não consulta sem empresa ou quando desabilitado"
+   },
+   {
+    "file": "src/hooks/useConvitesContador.test.tsx",
+    "name": "propaga erro da consulta"
+   },
+   {
+    "file": "src/hooks/useConvitesContador.test.tsx",
+    "name": "useRevogarConviteContador"
+   },
+   {
+    "file": "src/hooks/useConvitesContador.test.tsx",
+    "name": "atualiza revoked_at e invalida a lista"
+   },
+   {
+    "file": "src/hooks/useConvitesContador.test.tsx",
+    "name": "falha quando a RLS nega (0 linhas)"
+   },
+   {
+    "file": "src/hooks/useConvitesContador.test.tsx",
+    "name": "propaga erro do banco"
    },
    {
     "file": "src/hooks/useMainHeadingLabel.test.tsx",
@@ -134946,6 +135205,38 @@
    {
     "file": "src/hooks/__tests__/useAsaasFilaAuditoria.test.tsx",
     "name": "propaga erro de consulta"
+   },
+   {
+    "file": "src/hooks/__tests__/useBenchmarksSetoriais.test.tsx",
+    "name": "useBenchmarksSetoriais"
+   },
+   {
+    "file": "src/hooks/__tests__/useBenchmarksSetoriais.test.tsx",
+    "name": "lista da tabela, ordenada, normalizando numeric em string"
+   },
+   {
+    "file": "src/hooks/__tests__/useBenchmarksSetoriais.test.tsx",
+    "name": "expõe o erro da consulta"
+   },
+   {
+    "file": "src/hooks/__tests__/useBenchmarksSetoriais.test.tsx",
+    "name": "criar grava com indicador padrão e invalida a lista"
+   },
+   {
+    "file": "src/hooks/__tests__/useBenchmarksSetoriais.test.tsx",
+    "name": "criar duplicado (23505) mostra mensagem de negócio"
+   },
+   {
+    "file": "src/hooks/__tests__/useBenchmarksSetoriais.test.tsx",
+    "name": "atualizar filtra por id e falha quando a RLS barra (zero linhas)"
+   },
+   {
+    "file": "src/hooks/__tests__/useBenchmarksSetoriais.test.tsx",
+    "name": "excluir remove por id e invalida a lista"
+   },
+   {
+    "file": "src/hooks/__tests__/useBenchmarksSetoriais.test.tsx",
+    "name": "mensagemErroBenchmark traduz 23514 e preserva as demais"
    },
    {
     "file": "src/hooks/__tests__/useBulkActions.test.ts",
@@ -144256,6 +144547,34 @@
     "name": "não cria saldo negativo quando a fonte está inconsistente"
    },
    {
+    "file": "src/lib/tributario/convites-contador.test.ts",
+    "name": "derivarStatusConvite"
+   },
+   {
+    "file": "src/lib/tributario/convites-contador.test.ts",
+    "name": "pendente: dentro da validade, sem aceite nem revogação"
+   },
+   {
+    "file": "src/lib/tributario/convites-contador.test.ts",
+    "name": "aceito: aceito e ainda válido"
+   },
+   {
+    "file": "src/lib/tributario/convites-contador.test.ts",
+    "name": "expirado: validade vencida, mesmo que tenha sido aceito"
+   },
+   {
+    "file": "src/lib/tributario/convites-contador.test.ts",
+    "name": "revogado tem prioridade sobre todos os outros"
+   },
+   {
+    "file": "src/lib/tributario/convites-contador.test.ts",
+    "name": "podeRevogarConvite"
+   },
+   {
+    "file": "src/lib/tributario/convites-contador.test.ts",
+    "name": "só pendente e aceito podem ser revogados"
+   },
+   {
     "file": "src/lib/tributario/__tests__/alertas-conformidade.test.ts",
     "name": "avaliarAlertasConformidade — regras isoladas"
    },
@@ -148268,6 +148587,70 @@
     "name": "mantém ordenação total em centenas de combinações"
    },
    {
+    "file": "src/lib/tributario/benchmarks/__tests__/benchmark-setorial.test.ts",
+    "name": "validarBenchmarkForm"
+   },
+   {
+    "file": "src/lib/tributario/benchmarks/__tests__/benchmark-setorial.test.ts",
+    "name": "aceita o mínimo (p25/mediana/p75 vazios) e normaliza vírgula, espaços e vazios"
+   },
+   {
+    "file": "src/lib/tributario/benchmarks/__tests__/benchmark-setorial.test.ts",
+    "name": "aceita faixa coerente p25 <= média <= p75"
+   },
+   {
+    "file": "src/lib/tributario/benchmarks/__tests__/benchmark-setorial.test.ts",
+    "name": "rejeita percentuais fora de 0–100 e não numéricos"
+   },
+   {
+    "file": "src/lib/tributario/benchmarks/__tests__/benchmark-setorial.test.ts",
+    "name": "aceita os extremos 0 e 100"
+   },
+   {
+    "file": "src/lib/tributario/benchmarks/__tests__/benchmark-setorial.test.ts",
+    "name": "rejeita p25 > p75, média fora da faixa e mediana fora da faixa"
+   },
+   {
+    "file": "src/lib/tributario/benchmarks/__tests__/benchmark-setorial.test.ts",
+    "name": "rejeita fim de vigência anterior ao início e aceita igual"
+   },
+   {
+    "file": "src/lib/tributario/benchmarks/__tests__/benchmark-setorial.test.ts",
+    "name": "rejeita CNAE inválido, regime ausente/desconhecido, setor curto e início vazio"
+   },
+   {
+    "file": "src/lib/tributario/benchmarks/__tests__/benchmark-setorial.test.ts",
+    "name": "vigência"
+   },
+   {
+    "file": "src/lib/tributario/benchmarks/__tests__/benchmark-setorial.test.ts",
+    "name": "hojeIso usa a data local"
+   },
+   {
+    "file": "src/lib/tributario/benchmarks/__tests__/benchmark-setorial.test.ts",
+    "name": "estaVigente: começou e não terminou"
+   },
+   {
+    "file": "src/lib/tributario/benchmarks/__tests__/benchmark-setorial.test.ts",
+    "name": "dataEncerramento nunca fica antes do início; podeEncerrar só se ainda em aberto"
+   },
+   {
+    "file": "src/lib/tributario/benchmarks/__tests__/benchmark-setorial.test.ts",
+    "name": "mapeamento"
+   },
+   {
+    "file": "src/lib/tributario/benchmarks/__tests__/benchmark-setorial.test.ts",
+    "name": "formularioVazio inicia a vigência na data informada"
+   },
+   {
+    "file": "src/lib/tributario/benchmarks/__tests__/benchmark-setorial.test.ts",
+    "name": "normalizarBenchmark converte numeric em string para number e preserva nulos"
+   },
+   {
+    "file": "src/lib/tributario/benchmarks/__tests__/benchmark-setorial.test.ts",
+    "name": "formatarPct usa PT-BR e travessão para ausente"
+   },
+   {
     "file": "src/lib/tributario/calculadora/__tests__/atividade-cnae.test.ts",
     "name": "normalizarCnae"
    },
@@ -150794,6 +151177,14 @@
    {
     "file": "src/pages/tributario/OnboardingTributario.retomada.test.tsx",
     "name": "chave antiga migrada uma vez não reaparece para o proximo usuario"
+   },
+   {
+    "file": "src/pages/tributario/__tests__/CatalogosFiscais.abas.test.tsx",
+    "name": "CatalogosFiscais: abas"
+   },
+   {
+    "file": "src/pages/tributario/__tests__/CatalogosFiscais.abas.test.tsx",
+    "name": "abre em Coerência e alcança a aba Benchmarks setoriais pela navegação da página"
    },
    {
     "file": "src/pages/tributario/__tests__/OperacoesIcmsHistorico.test.tsx",
@@ -173081,6 +173472,7 @@
       "compara:src/hooks/useSplitPayment.ts",
       "compara:src/lib/sefaz-contingency/rules.ts",
       "compara:src/lib/sefaz-contingency/state.ts",
+      "compara:src/lib/tributario/convites-contador.ts",
       "compara:src/pages/Empresas.helpers.ts",
       "compara:src/pages/Financeiro.tsx",
       "compara:src/pages/NotasFiscais.tsx",
@@ -173415,6 +173807,7 @@
      ],
      "aceito": [
       "compara:src/components/conciliacao/DivergenciasConciliacaoPanel.tsx",
+      "compara:src/lib/tributario/convites-contador.ts",
       "escreve:src/components/conciliacao/DivergenciasConciliacaoPanel.tsx",
       "escreve:src/hooks/useDivergenciasConciliacao.ts",
       "filtra:src/components/conciliacao/ConciliacaoAuditPanel.tsx"
@@ -173712,6 +174105,9 @@
      "justificado": [
       "escreve:src/hooks/useConciliacaoTributaria.ts"
      ],
+     "revogado": [
+      "escreve:src/hooks/useConvitesContador.ts"
+     ],
      "entregue": [
       "compara:src/hooks/useEntregasObrigacoes.ts",
       "compara:src/lib/tributario/obrigacoes/conformidade.ts",
@@ -173952,6 +174348,7 @@
       "compara:src/components/admin/GerenciadorPermissoes.tsx",
       "compara:src/components/contas-receber/WebhookDlqPanel.tsx",
       "compara:src/components/integracoes/WebhookReplayPanel.tsx",
+      "compara:src/components/tributario/onboarding/ConvitesContadorLista.tsx",
       "compara:src/hooks/AuthProvider.tsx",
       "compara:src/pages/Usuarios.tsx",
       "compara:supabase/functions/asaas-proxy/index.ts",
@@ -174029,13 +174426,14 @@
       "escreve:src/components/tributario/dashboard/CopilotTributarioFloat.tsx",
       "escreve:src/pages/Expert.tsx"
      ],
-     "button": [
-      "escreve:src/lib/clickable.ts"
-     ],
      "financeiro": [
+      "compara:src/components/tributario/onboarding/ConvitesContadorLista.tsx",
       "compara:src/pages/Usuarios.tsx",
       "compara:supabase/functions/executar-fechamento-tributario/index.ts",
       "filtra:supabase/functions/contabilizar-evento/index.ts"
+     ],
+     "button": [
+      "escreve:src/lib/clickable.ts"
      ],
      "operacional": [
       "compara:src/pages/Usuarios.tsx"
@@ -192744,16 +193142,6 @@
      "compara:src/components/expert/DocumentAnalyzer.tsx",
      "escreve:src/components/comprovantes/ComprovanteOCR.tsx",
      "escreve:src/components/expert/DocumentAnalyzer.tsx"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `aceito` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/components/conciliacao/DivergenciasConciliacaoPanel.tsx",
-     "escreve:src/components/conciliacao/DivergenciasConciliacaoPanel.tsx",
-     "escreve:src/hooks/useDivergenciasConciliacao.ts",
-     "filtra:src/components/conciliacao/ConciliacaoAuditPanel.tsx"
     ]
    },
    {
@@ -217396,6 +217784,50 @@
     "avisa e aponta a tela de certificados quando não há nenhum ativo"
    ]
   },
+  "src/components/tributario/benchmarks/AbasCatalogosFiscais.tsx": {
+   "path": "src/components/tributario/benchmarks/AbasCatalogosFiscais.tsx",
+   "lines": 21,
+   "exports": [
+    "type AbaCatalogos",
+    "function AbasCatalogosFiscais"
+   ],
+   "enums": [
+    {
+     "name": "AbaCatalogos",
+     "values": "coerencia | benchmarks"
+    }
+   ]
+  },
+  "src/components/tributario/benchmarks/BenchmarkSetorialDialog.tsx": {
+   "path": "src/components/tributario/benchmarks/BenchmarkSetorialDialog.tsx",
+   "lines": 211,
+   "exports": [
+    "function BenchmarkSetorialDialog"
+   ]
+  },
+  "src/components/tributario/benchmarks/BenchmarksSetoriaisTab.tsx": {
+   "path": "src/components/tributario/benchmarks/BenchmarksSetoriaisTab.tsx",
+   "lines": 243,
+   "exports": [
+    "function BenchmarksSetoriaisTab"
+   ]
+  },
+  "src/components/tributario/benchmarks/__tests__/BenchmarksSetoriaisTab.test.tsx": {
+   "path": "src/components/tributario/benchmarks/__tests__/BenchmarksSetoriaisTab.test.tsx",
+   "lines": 192,
+   "is_test": true,
+   "tests": [
+    "BenchmarksSetoriaisTab",
+    "lista cnae/setor, regime, média, ausentes como travessão, vigência, fonte e situação",
+    "marca como inativo o benchmark com vigência encerrada e não oferece encerrar de novo",
+    "mostra carregando, erro e vazio",
+    "não-admin só lê: sem criar, editar, encerrar nem excluir",
+    "admin cria: bloqueia inválido, mostra erros e envia o payload válido",
+    "admin edita preenchendo p25/p75 e envia o update com o id",
+    "admin encerra vigência só após confirmar, gravando vigencia_fim",
+    "admin exclui só após confirmar"
+   ]
+  },
   "src/components/tributario/calculadora/ComparativoRegimes.tsx": {
    "path": "src/components/tributario/calculadora/ComparativoRegimes.tsx",
    "lines": 62,
@@ -218175,9 +218607,59 @@
     "const POSICOES"
    ]
   },
+  "src/components/tributario/onboarding/ConvitesContadorLista.test.tsx": {
+   "path": "src/components/tributario/onboarding/ConvitesContadorLista.test.tsx",
+   "lines": 163,
+   "is_test": true,
+   "tests": [
+    "ConvitesContadorLista",
+    "lista convites com status derivado e Revogar só para pendente/aceito",
+    "estado vazio",
+    "estado de erro não vira lista vazia",
+    "revogar pede confirmação e só então chama a mutação",
+    "cancelar não revoga",
+    "papel %s: não renderiza nem consulta",
+    "financeiro enxerga a lista",
+    "não exibe token em nenhum lugar"
+   ]
+  },
+  "src/components/tributario/onboarding/ConvitesContadorLista.tsx": {
+   "path": "src/components/tributario/onboarding/ConvitesContadorLista.tsx",
+   "lines": 152,
+   "exports": [
+    "function ConvitesContadorLista"
+   ],
+   "status_values": [
+    {
+     "field": "role",
+     "value": "admin",
+     "kind": "compara"
+    },
+    {
+     "field": "role",
+     "value": "financeiro",
+     "kind": "compara"
+    }
+   ],
+   "role_checks": [
+    "admin",
+    "financeiro"
+   ]
+  },
+  "src/components/tributario/onboarding/StepConvidarContador.test.tsx": {
+   "path": "src/components/tributario/onboarding/StepConvidarContador.test.tsx",
+   "lines": 58,
+   "is_test": true,
+   "tests": [
+    "StepConvidarContador",
+    "renderiza a lista de convites ao lado do formulário",
+    "invalida a lista de convites depois de convidar",
+    "não invalida quando o convite falha"
+   ]
+  },
   "src/components/tributario/onboarding/StepConvidarContador.tsx": {
    "path": "src/components/tributario/onboarding/StepConvidarContador.tsx",
-   "lines": 132,
+   "lines": 140,
    "exports": [
     "function StepConvidarContador"
    ],
@@ -222457,6 +222939,55 @@
     "invoke("
    ]
   },
+  "src/hooks/useBenchmarksSetoriais.ts": {
+   "path": "src/hooks/useBenchmarksSetoriais.ts",
+   "lines": 127,
+   "exports": [
+    "function mensagemErroBenchmark",
+    "function useBenchmarksSetoriais",
+    "function useCriarBenchmarkSetorial",
+    "function useAtualizarBenchmarkSetorial",
+    "function useExcluirBenchmarkSetorial"
+   ],
+   "tables": [
+    {
+     "table": "benchmarks_setoriais",
+     "op": "select"
+    },
+    {
+     "table": "benchmarks_setoriais",
+     "op": "insert,select"
+    },
+    {
+     "table": "benchmarks_setoriais",
+     "op": "select,update"
+    },
+    {
+     "table": "benchmarks_setoriais",
+     "op": "delete,select"
+    }
+   ],
+   "table_cols": {
+    "benchmarks_setoriais": [
+     "id"
+    ]
+   },
+   "errors": [
+    "Sem permissão para ${acao}: nenhum registro foi alterado."
+   ],
+   "role_checks": [
+    "admin"
+   ],
+   "rule_comments": [
+    "* Traduz violações de constraint do Postgres em mensagem de negócio. */"
+   ],
+   "hooks": [
+    "useBenchmarksSetoriais",
+    "useCriarBenchmarkSetorial",
+    "useAtualizarBenchmarkSetorial",
+    "useExcluirBenchmarkSetorial"
+   ]
+  },
   "src/hooks/useBitrix24.ts": {
    "path": "src/hooks/useBitrix24.ts",
    "lines": 308,
@@ -224657,6 +225188,61 @@
     "useCreateContrato",
     "useUpdateContrato",
     "useDeleteContrato"
+   ]
+  },
+  "src/hooks/useConvitesContador.test.tsx": {
+   "path": "src/hooks/useConvitesContador.test.tsx",
+   "lines": 125,
+   "is_test": true,
+   "tests": [
+    "useConvitesContador",
+    "lista por empresa sem pedir token",
+    "não consulta sem empresa ou quando desabilitado",
+    "propaga erro da consulta",
+    "useRevogarConviteContador",
+    "atualiza revoked_at e invalida a lista",
+    "falha quando a RLS nega (0 linhas)",
+    "propaga erro do banco"
+   ]
+  },
+  "src/hooks/useConvitesContador.ts": {
+   "path": "src/hooks/useConvitesContador.ts",
+   "lines": 42,
+   "exports": [
+    "const CONVITES_CONTADOR_KEY",
+    "function useConvitesContador",
+    "function useRevogarConviteContador"
+   ],
+   "tables": [
+    {
+     "table": "convites_contador",
+     "op": "select"
+    },
+    {
+     "table": "convites_contador",
+     "op": "select,update"
+    }
+   ],
+   "table_cols": {
+    "convites_contador": [
+     "empresa_id",
+     "id",
+     "revoked_at"
+    ]
+   },
+   "errors": [
+    "Convite não encontrado ou sem permissão"
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "revogado",
+     "kind": "escreve"
+    }
+   ],
+   "hooks": [
+    "useConvitesContador",
+    "useRevogarConviteContador"
    ]
   },
   "src/hooks/useCountUp.ts": {
@@ -233267,6 +233853,21 @@
     "asaas"
    ]
   },
+  "src/hooks/__tests__/useBenchmarksSetoriais.test.tsx": {
+   "path": "src/hooks/__tests__/useBenchmarksSetoriais.test.tsx",
+   "lines": 162,
+   "is_test": true,
+   "tests": [
+    "useBenchmarksSetoriais",
+    "lista da tabela, ordenada, normalizando numeric em string",
+    "expõe o erro da consulta",
+    "criar grava com indicador padrão e invalida a lista",
+    "criar duplicado (23505) mostra mensagem de negócio",
+    "atualizar filtra por id e falha quando a RLS barra (zero linhas)",
+    "excluir remove por id e invalida a lista",
+    "mensagemErroBenchmark traduz 23514 e preserva as demais"
+   ]
+  },
   "src/hooks/__tests__/useBulkActions.test.ts": {
    "path": "src/hooks/__tests__/useBulkActions.test.ts",
    "lines": 274,
@@ -237291,7 +237892,7 @@
   },
   "src/lib/query-keys.ts": {
    "path": "src/lib/query-keys.ts",
-   "lines": 160,
+   "lines": 166,
    "exports": [
     "type EscopoChave",
     "const queryKeys"
@@ -243764,6 +244365,67 @@
    ],
    "doc": "Etapa 89 — Lógica de conciliação contra extrato de apuração assistida. Parser de CSV (cabeçalho: chave_acesso,cbs_credito,ibs_credito) e diff por chave de acesso contra os créditos do sistema (origem=xml_destacado)."
   },
+  "src/lib/tributario/convites-contador.test.ts": {
+   "path": "src/lib/tributario/convites-contador.test.ts",
+   "lines": 51,
+   "is_test": true,
+   "params": [
+    {
+     "name": "FUTURO",
+     "value": "'2026-12-20T12:00:00Z'"
+    },
+    {
+     "name": "PASSADO",
+     "value": "'2026-12-01T12:00:00Z'"
+    }
+   ],
+   "tests": [
+    "derivarStatusConvite",
+    "pendente: dentro da validade, sem aceite nem revogação",
+    "aceito: aceito e ainda válido",
+    "expirado: validade vencida, mesmo que tenha sido aceito",
+    "revogado tem prioridade sobre todos os outros",
+    "podeRevogarConvite",
+    "só pendente e aceito podem ser revogados"
+   ]
+  },
+  "src/lib/tributario/convites-contador.ts": {
+   "path": "src/lib/tributario/convites-contador.ts",
+   "lines": 38,
+   "exports": [
+    "interface ConviteContador",
+    "type StatusConvite",
+    "const COLUNAS_CONVITE_LISTA",
+    "function derivarStatusConvite",
+    "function podeRevogarConvite"
+   ],
+   "enums": [
+    {
+     "name": "StatusConvite",
+     "values": "pendente | aceito | expirado | revogado"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "pendente",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "aceito",
+     "kind": "compara"
+    }
+   ],
+   "doc": "Linha de `convites_contador` sem `token`/`token_hash` (nunca expostos na UI).",
+   "calc_fns": [
+    {
+     "name": "podeRevogarConvite",
+     "params": "status: StatusConvite",
+     "body": "return status === 'pendente' || status === 'aceito';"
+    }
+   ]
+  },
   "src/lib/tributario/decidir-regime.ts": {
    "path": "src/lib/tributario/decidir-regime.ts",
    "lines": 114,
@@ -246017,6 +246679,88 @@
     "detecta snapshots desatualizados",
     "não marca versões futuras como desatualizadas",
     "mantém ordenação total em centenas de combinações"
+   ]
+  },
+  "src/lib/tributario/benchmarks/benchmark-setorial.ts": {
+   "path": "src/lib/tributario/benchmarks/benchmark-setorial.ts",
+   "lines": 257,
+   "exports": [
+    "const REGIMES_BENCHMARK",
+    "type RegimeBenchmark",
+    "const REGIME_BENCHMARK_LABEL",
+    "const INDICADOR_PADRAO",
+    "interface BenchmarkSetorial",
+    "const COLUNAS_BENCHMARK",
+    "interface BenchmarkFormValues",
+    "interface BenchmarkInput",
+    "function hojeIso",
+    "function estaVigente",
+    "function dataEncerramento",
+    "function podeEncerrar",
+    "const benchmarkFormSchema",
+    "type ErrosBenchmarkForm",
+    "type ResultadoForm",
+    "function validarBenchmarkForm",
+    "function formularioVazio",
+    "function formularioDe",
+    "function formatarPct",
+    "function normalizarBenchmark"
+   ],
+   "zod": [
+    {
+     "name": "benchmarkFormSchema",
+     "kind": "object",
+     "body": "{ setor: z .string() .transform((s) => s.trim()) .pipe(z.string().min(2, 'Informe o setor (mínimo 2 caracteres).').max(160, 'Máximo de 160.')), cnae_prefix: z .string() .transform((s) => s.trim()) .pipe(z.string().regex(/^[0-9]{2,7}$/, 'O CNAE deve ter de 2 a 7 dígitos numéricos.')), regime: z.enum(REGIMES_BENCHMARK, { error: 'Selecione o regime.' }), carga_media_pct: percentualOpcional('A carga média').refine((n) => n !== null, { message: 'Informe a carga média (%).', }), carga_p25_pct: percentualOpcional('O P25'), mediana: percentualOpcional('A mediana'), carga_p75_pct: percentualOpcional('O P75'), vigencia_inicio: z.string().regex(REGEX_DATA, 'Informe o início da vigência.'), vigencia_fim: z.string().transform((s) => (s.trim() === '' ? null : s.trim())), fonte: z.string().transform((s) …",
+     "refines": [
+      "Informe a carga média (%).",
+      "O P75 deve ser maior ou igual ao P25."
+     ],
+     "chain": [
+      "superRefine"
+     ]
+    }
+   ],
+   "enums": [
+    {
+     "name": "REGIMES_BENCHMARK",
+     "values": "'simples_nacional', 'lucro_presumido', 'lucro_real', 'mei', 'arbitrado',"
+    }
+   ],
+   "params": [
+    {
+     "name": "INDICADOR_PADRAO",
+     "value": "'carga_tributaria_total'"
+    }
+   ],
+   "calc_fns": [
+    {
+     "name": "validarBenchmarkForm",
+     "params": "form: BenchmarkFormValues",
+     "body": "const r = benchmarkFormSchema.safeParse(form); if (r.success) { const d = r.data; return { ok: true, valor: { setor: d.setor, cnae_prefix: d.cnae_prefix, regime: d.regime, carga_media_pct: d.carga_media_pct as number, carga_p25_pct: d.carga_p25_pct, mediana: d.mediana, carga_p75_pct: d.carga_p75_pct, vigencia_inicio: d.vigencia_inicio, vigencia_fim: d.vigencia_fim, fonte: d.fonte, }, }; } const erros: ErrosBenchmarkForm = {}; for (const issue of r.error.issues) { const campo = issue.path[0] as k …"
+    }
+   ]
+  },
+  "src/lib/tributario/benchmarks/__tests__/benchmark-setorial.test.ts": {
+   "path": "src/lib/tributario/benchmarks/__tests__/benchmark-setorial.test.ts",
+   "lines": 194,
+   "is_test": true,
+   "tests": [
+    "validarBenchmarkForm",
+    "aceita o mínimo (p25/mediana/p75 vazios) e normaliza vírgula, espaços e vazios",
+    "aceita faixa coerente p25 <= média <= p75",
+    "rejeita percentuais fora de 0–100 e não numéricos",
+    "aceita os extremos 0 e 100",
+    "rejeita p25 > p75, média fora da faixa e mediana fora da faixa",
+    "rejeita fim de vigência anterior ao início e aceita igual",
+    "rejeita CNAE inválido, regime ausente/desconhecido, setor curto e início vazio",
+    "vigência",
+    "hojeIso usa a data local",
+    "estaVigente: começou e não terminou",
+    "dataEncerramento nunca fica antes do início; podeEncerrar só se ainda em aberto",
+    "mapeamento",
+    "formularioVazio inicia a vigência na data informada",
+    "normalizarBenchmark converte numeric em string para number e preserva nulos",
+    "formatarPct usa PT-BR e travessão para ausente"
    ]
   },
   "src/lib/tributario/calculadora/atividade-cnae.ts": {
@@ -254264,7 +255008,7 @@
   },
   "src/pages/tributario/CatalogosFiscais.tsx": {
    "path": "src/pages/tributario/CatalogosFiscais.tsx",
-   "lines": 431,
+   "lines": 438,
    "exports": [
     "function CatalogosFiscais"
    ],
@@ -255113,6 +255857,15 @@
     "const num",
     "const SITUACAO_LABEL",
     "const SITUACAO_VARIANT"
+   ]
+  },
+  "src/pages/tributario/__tests__/CatalogosFiscais.abas.test.tsx": {
+   "path": "src/pages/tributario/__tests__/CatalogosFiscais.abas.test.tsx",
+   "lines": 38,
+   "is_test": true,
+   "tests": [
+    "CatalogosFiscais: abas",
+    "abre em Coerência e alcança a aba Benchmarks setoriais pela navegação da página"
    ]
   },
   "src/pages/tributario/__tests__/OperacoesIcmsHistorico.test.tsx": {
@@ -277383,10 +278136,45 @@
   }
  },
  "git": {
-  "sha": "9d5aad0f7c9d4925b2f335cc3e84423e6a4e832f",
+  "sha": "a713bf37730af12b6c76cca185451467b9e20e9c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "a713bf3",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat: lista e revogação de convites de contador no onboarding tributário (#813)",
+    "files": [
+     "src/components/tributario/onboarding/ConvitesContadorLista.test.tsx",
+     "src/components/tributario/onboarding/ConvitesContadorLista.tsx",
+     "src/components/tributario/onboarding/StepConvidarContador.test.tsx",
+     "src/components/tributario/onboarding/StepConvidarContador.tsx",
+     "src/hooks/useConvitesContador.test.tsx",
+     "src/hooks/useConvitesContador.ts",
+     "src/lib/tributario/convites-contador.test.ts",
+     "src/lib/tributario/convites-contador.ts"
+    ]
+   },
+   {
+    "sha": "2d05ed6",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat: aba \"Benchmarks setoriais\" em Catálogos Fiscais com CRUD para admin (#814)",
+    "files": [
+     "src/components/tributario/benchmarks/AbasCatalogosFiscais.tsx",
+     "src/components/tributario/benchmarks/BenchmarkSetorialDialog.tsx",
+     "src/components/tributario/benchmarks/BenchmarksSetoriaisTab.tsx",
+     "src/components/tributario/benchmarks/__tests__/BenchmarksSetoriaisTab.test.tsx",
+     "src/hooks/__tests__/useBenchmarksSetoriais.test.tsx",
+     "src/hooks/useBenchmarksSetoriais.ts",
+     "src/lib/query-keys.ts",
+     "src/lib/tributario/benchmarks/__tests__/benchmark-setorial.test.ts",
+     "src/lib/tributario/benchmarks/benchmark-setorial.ts",
+     "src/pages/tributario/CatalogosFiscais.tsx",
+     "src/pages/tributario/__tests__/CatalogosFiscais.abas.test.tsx"
+    ]
+   },
    {
     "sha": "9d5aad0",
     "date": "2026-12-07",
@@ -277784,40 +278572,16 @@
      "src/pages/MeuPerfil.tsx",
      "src/pages/__tests__/MeuPerfil.telefone-bitrix.test.tsx"
     ]
-   },
-   {
-    "sha": "d49205f",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "feat: tela de automações n8n ligada à edge function n8n-dispatch (#761)",
-    "files": [
-     "src/components/admin/N8nWorkflowConfigsPanel.tsx",
-     "src/components/admin/__tests__/N8nWorkflowConfigsPanel.test.tsx",
-     "src/hooks/useN8nWorkflowConfigs.ts",
-     "src/pages/AdminSystemHealth.tsx"
-    ]
-   },
-   {
-    "sha": "772653a",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "feat: tela da calculadora de IVA (CBS+IBS) ligada à edge function calculo-iva (#760)",
-    "files": [
-     "src/components/layout/sidebar/sidebarFiscalNavGroup.ts",
-     "src/components/reforma-tributaria/CalculoIvaPanel.tsx",
-     "src/components/reforma-tributaria/__tests__/CalculoIvaPanel.test.tsx",
-     "src/hooks/useCalculoIva.ts",
-     "src/lib/navigation.ts",
-     "src/pages/tributario/CalculoIva.tsx",
-     "src/routes/reformaTributariaPages.ts",
-     "src/routes/reformaTributariaRoutes.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "src/pages/AdminTelemetria.tsx",
     4
+   ],
+   [
+    "src/lib/query-keys.ts",
+    3
    ],
    [
     "scripts/integrity/baseline/expected-policies.json",
@@ -277828,23 +278592,7 @@
     2
    ],
    [
-    "src/components/admin/N8nWorkflowConfigsPanel.tsx",
-    2
-   ],
-   [
-    "src/components/admin/__tests__/N8nWorkflowConfigsPanel.test.tsx",
-    2
-   ],
-   [
-    "src/lib/query-keys.ts",
-    2
-   ],
-   [
     "src/pages/admin/AdminBloatMonitor.tsx",
-    2
-   ],
-   [
-    "src/pages/AdminSystemHealth.tsx",
     2
    ],
    [
@@ -277852,47 +278600,59 @@
     2
    ],
    [
-    "src/hooks/__tests__/useEstrategiasElisaoCatalogoAdmin.test.tsx",
+    "src/components/tributario/onboarding/ConvitesContadorLista.test.tsx",
     1
    ],
    [
-    "src/hooks/useEstrategiasElisaoCatalogoAdmin.ts",
+    "src/components/tributario/onboarding/ConvitesContadorLista.tsx",
     1
    ],
    [
-    "src/pages/tributario/OportunidadesElisao.tsx",
+    "src/components/tributario/onboarding/StepConvidarContador.test.tsx",
     1
    ],
    [
-    "src/pages/tributario/oportunidades-elisao/__tests__/CatalogoEstrategiasTab.test.tsx",
+    "src/components/tributario/onboarding/StepConvidarContador.tsx",
     1
    ],
    [
-    "src/pages/tributario/oportunidades-elisao/__tests__/catalogo-schema.test.ts",
+    "src/hooks/useConvitesContador.test.tsx",
     1
    ],
    [
-    "src/pages/tributario/oportunidades-elisao/catalogo/CatalogoEstrategiasTab.tsx",
+    "src/hooks/useConvitesContador.ts",
     1
    ],
    [
-    "src/pages/tributario/oportunidades-elisao/catalogo/CatalogoFiltros.tsx",
+    "src/lib/tributario/convites-contador.test.ts",
     1
    ],
    [
-    "src/pages/tributario/oportunidades-elisao/catalogo/EstrategiaDetalheDialog.tsx",
+    "src/lib/tributario/convites-contador.ts",
     1
    ],
    [
-    "src/pages/tributario/oportunidades-elisao/catalogo/EstrategiaFormDialog.tsx",
+    "src/components/tributario/benchmarks/AbasCatalogosFiscais.tsx",
     1
    ],
    [
-    "src/pages/tributario/oportunidades-elisao/catalogo/catalogo-filtros.ts",
+    "src/components/tributario/benchmarks/BenchmarkSetorialDialog.tsx",
     1
    ],
    [
-    "src/pages/tributario/oportunidades-elisao/catalogo/catalogo-schema.ts",
+    "src/components/tributario/benchmarks/BenchmarksSetoriaisTab.tsx",
+    1
+   ],
+   [
+    "src/components/tributario/benchmarks/__tests__/BenchmarksSetoriaisTab.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/__tests__/useBenchmarksSetoriais.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/useBenchmarksSetoriais.ts",
     1
    ]
   ]

@@ -6,24 +6,24 @@
    "src/pages (129)"
   ],
   "componentes": [
-   "src/components (805)",
+   "src/components (809)",
    "src/pages (215)",
    "src/hooks (3)"
   ],
   "hooks": [
-   "src/hooks (273)",
+   "src/hooks (275)",
    "src/components (28)",
    "src/pages (5)"
   ],
   "servicos_logica": [
-   "src/lib (296)",
+   "src/lib (298)",
    "scripts/graphify (7)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (511)",
+   "co-localizado (__tests__) (515)",
    "outro (133)",
-   "co-localizado (*.test) (79)"
+   "co-localizado (*.test) (83)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -47,7 +47,7 @@
  },
  "barrels_index": 40,
  "extensao_componentes": [
-  ".tsx (1027)"
+  ".tsx (1031)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: lista e revogação de convites de contador no onboarding tributário (#813)",
+   "feat: aba \"Benchmarks setoriais\" em Catálogos Fiscais com CRUD para admin (#814)",
    "feat: aba \"Catálogo de estratégias\" em Oportunidades de Elisão (estrategias_elisao) (#811)",
    "feat: listagem e gestão das notas fiscais OCR no dashboard tributário (#812)",
-   "feat: detalhe por tributo na simulação de elisão fiscal (#809)",
-   "fix: escopo por empresa nas 12 policies de papel global (gate_25) (#808)",
-   "fix(financeiro): trava o PIX a fornecedor na chave validada e na alçada (#772)"
+   "feat: detalhe por tributo na simulação de elisão fiscal (#809)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

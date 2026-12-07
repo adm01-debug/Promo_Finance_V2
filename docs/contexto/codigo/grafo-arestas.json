@@ -6271,6 +6271,30 @@
    "src/lib/tributario/obrigacoes/index.ts",
    "src/lib/utils.ts"
   ],
+  "src/components/tributario/benchmarks/AbasCatalogosFiscais.tsx": [
+   "src/components/ui/tabs.tsx"
+  ],
+  "src/components/tributario/benchmarks/BenchmarkSetorialDialog.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/select.tsx",
+   "src/lib/tributario/benchmarks/benchmark-setorial.ts"
+  ],
+  "src/components/tributario/benchmarks/BenchmarksSetoriaisTab.tsx": [
+   "src/components/tributario/benchmarks/BenchmarkSetorialDialog.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/components/ui/table.tsx",
+   "src/hooks/useAuth.tsx",
+   "src/hooks/useBenchmarksSetoriais.ts",
+   "src/hooks/useConfirm.tsx",
+   "src/lib/formatters.ts",
+   "src/lib/tributario/benchmarks/benchmark-setorial.ts"
+  ],
   "src/components/tributario/calculadora/ComparativoRegimes.tsx": [
    "src/components/tributario/calculadora/number-field.formatters.ts",
    "src/components/ui/badge.tsx",
@@ -6543,11 +6567,25 @@
   "src/components/tributario/monofasico/posicoes.ts": [
    "src/lib/tributario/monofasico/index.ts"
   ],
+  "src/components/tributario/onboarding/ConvitesContadorLista.tsx": [
+   "src/components/ui/alert-dialog.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/query-boundary.tsx",
+   "src/components/ui/table.tsx",
+   "src/hooks/useAuth.tsx",
+   "src/hooks/useConvitesContador.ts",
+   "src/lib/formatters.ts",
+   "src/lib/tributario/convites-contador.ts"
+  ],
   "src/components/tributario/onboarding/StepConvidarContador.tsx": [
+   "src/components/tributario/onboarding/ConvitesContadorLista.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
+   "src/hooks/useConvitesContador.ts",
    "src/integrations/supabase/client.ts"
   ],
   "src/components/tributario/pf/ResultadoPf.tsx": [
@@ -7308,6 +7346,13 @@
   "src/hooks/useBenchmarkSetorial.ts": [
    "src/integrations/supabase/client.ts"
   ],
+  "src/hooks/useBenchmarksSetoriais.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts",
+   "src/lib/query-keys.ts",
+   "src/lib/queryClient.ts",
+   "src/lib/tributario/benchmarks/benchmark-setorial.ts"
+  ],
   "src/hooks/useBitrix24.ts": [
    "src/config/env.ts",
    "src/hooks/use-toast.ts",
@@ -7557,6 +7602,10 @@
   "src/hooks/useContratos.ts": [
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts"
+  ],
+  "src/hooks/useConvitesContador.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/tributario/convites-contador.ts"
   ],
   "src/hooks/useCreditosTributarios.ts": [
    "src/integrations/supabase/client.ts",
@@ -10916,6 +10965,8 @@
   ],
   "src/pages/tributario/CatalogosFiscais.tsx": [
    "src/components/layout/PageHeader.tsx",
+   "src/components/tributario/benchmarks/AbasCatalogosFiscais.tsx",
+   "src/components/tributario/benchmarks/BenchmarksSetoriaisTab.tsx",
    "src/components/ui/alert.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",

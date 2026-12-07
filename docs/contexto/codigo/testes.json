@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 768,
+ "total": 776,
  "por_tipo": {
   "contrato": 14,
   "e2e": 37,
   "pytest": 31,
-  "unit": 677
+  "unit": 685
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 511
+   "arquivos": 515
   },
   {
    "padrao": "outro",
@@ -23,7 +23,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 79
+   "arquivos": 83
   },
   {
    "padrao": "e2e/",
@@ -1964,6 +1964,15 @@
    "casos": 3
   },
   {
+   "arquivo": "src/components/tributario/benchmarks/__tests__/BenchmarksSetoriaisTab.test.tsx",
+   "tipo": "unit",
+   "linhas": 191,
+   "testa": [
+    "src/components/tributario/benchmarks/BenchmarksSetoriaisTab.tsx"
+   ],
+   "casos": 8
+  },
+  {
    "arquivo": "src/components/tributario/consulta-rapida/__tests__/OfflineBadge.test.ts",
    "tipo": "unit",
    "linhas": 35,
@@ -2047,6 +2056,24 @@
    "linhas": 90,
    "testa": [
     "src/components/tributario/historico/FaturamentoTab.tsx"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/components/tributario/onboarding/ConvitesContadorLista.test.tsx",
+   "tipo": "unit",
+   "linhas": 162,
+   "testa": [
+    "src/components/tributario/onboarding/ConvitesContadorLista.tsx"
+   ],
+   "casos": 8
+  },
+  {
+   "arquivo": "src/components/tributario/onboarding/StepConvidarContador.test.tsx",
+   "tipo": "unit",
+   "linhas": 57,
+   "testa": [
+    "src/components/tributario/onboarding/StepConvidarContador.tsx"
    ],
    "casos": 3
   },
@@ -2541,6 +2568,15 @@
    "linhas": 184,
    "testa": [
     "src/hooks/useAsaasFilaAuditoria.ts"
+   ],
+   "casos": 7
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useBenchmarksSetoriais.test.tsx",
+   "tipo": "unit",
+   "linhas": 161,
+   "testa": [
+    "src/hooks/useBenchmarksSetoriais.ts"
    ],
    "casos": 7
   },
@@ -3332,6 +3368,15 @@
     "src/hooks/useCancelamentoNFe.ts"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "src/hooks/useConvitesContador.test.tsx",
+   "tipo": "unit",
+   "linhas": 124,
+   "testa": [
+    "src/hooks/useConvitesContador.ts"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "src/hooks/useMainHeadingLabel.test.tsx",
@@ -5304,6 +5349,15 @@
    "casos": 6
   },
   {
+   "arquivo": "src/lib/tributario/benchmarks/__tests__/benchmark-setorial.test.ts",
+   "tipo": "unit",
+   "linhas": 193,
+   "testa": [
+    "src/lib/tributario/benchmarks/benchmark-setorial.ts"
+   ],
+   "casos": 13
+  },
+  {
    "arquivo": "src/lib/tributario/calculadora/__tests__/atividade-cnae.test.ts",
    "tipo": "unit",
    "linhas": 96,
@@ -5395,6 +5449,15 @@
     "src/lib/tributario/catalogos/repositorio.ts"
    ],
    "casos": 25
+  },
+  {
+   "arquivo": "src/lib/tributario/convites-contador.test.ts",
+   "tipo": "unit",
+   "linhas": 50,
+   "testa": [
+    "src/lib/tributario/convites-contador.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "src/lib/tributario/elisao/__tests__/detectar-jcp.test.ts",
@@ -5728,6 +5791,15 @@
     "src/pages/ContasPagar/components/List.tsx"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "src/pages/tributario/__tests__/CatalogosFiscais.abas.test.tsx",
+   "tipo": "unit",
+   "linhas": 37,
+   "testa": [
+    "src/pages/tributario/CatalogosFiscais.tsx"
+   ],
+   "casos": 1
   },
   {
    "arquivo": "src/pages/tributario/__tests__/OperacoesIcmsHistorico.test.tsx",
@@ -7281,6 +7353,7 @@
   "src/components/shared/saved-filters-bar/SavePresetDialog.tsx": 1,
   "src/components/tesouraria/ProjectedCashFlowChart.tsx": 1,
   "src/components/tributario/CertificadoAusenteAlert.tsx": 1,
+  "src/components/tributario/benchmarks/BenchmarksSetoriaisTab.tsx": 1,
   "src/components/tributario/consulta-rapida/SecaoClassificacaoTributaria.tsx": 1,
   "src/components/tributario/consulta-rapida/format.ts": 1,
   "src/components/tributario/consulta-rapida/offlineMeta.ts": 1,
@@ -7291,6 +7364,8 @@
   "src/components/tributario/dashboard/nf-ocr/nfOcr.utils.ts": 1,
   "src/components/tributario/historico/DreMensalTab.tsx": 1,
   "src/components/tributario/historico/FaturamentoTab.tsx": 1,
+  "src/components/tributario/onboarding/ConvitesContadorLista.tsx": 1,
+  "src/components/tributario/onboarding/StepConvidarContador.tsx": 1,
   "src/components/ui/advanced-filters.tsx": 1,
   "src/components/ui/alert.tsx": 1,
   "src/components/ui/badge.tsx": 1,
@@ -7353,6 +7428,7 @@
   "src/hooks/useAuditoriaLancamentos.ts": 1,
   "src/hooks/useAuth.tsx": 5,
   "src/hooks/useAuthValidation.ts": 1,
+  "src/hooks/useBenchmarksSetoriais.ts": 1,
   "src/hooks/useBloatSnapshots.ts": 1,
   "src/hooks/useBoletos.helpers.ts": 1,
   "src/hooks/useBulkActions.ts": 1,
@@ -7378,6 +7454,7 @@
   "src/hooks/useContasReceberLogic.calculos.ts": 1,
   "src/hooks/useContasReceberLogic.ts": 1,
   "src/hooks/useContratos.ts": 1,
+  "src/hooks/useConvitesContador.ts": 1,
   "src/hooks/useCreditosTributarios.ts": 3,
   "src/hooks/useCronJobLogs.ts": 1,
   "src/hooks/useDashboardConfig.ts": 1,
@@ -7552,6 +7629,7 @@
   "src/lib/transaction-matcher.ts": 6,
   "src/lib/transaction-matcher/converters.ts": 1,
   "src/lib/tributario/aliquotas-simples.ts": 8,
+  "src/lib/tributario/benchmarks/benchmark-setorial.ts": 1,
   "src/lib/tributario/calculadora/atividade-cnae.ts": 1,
   "src/lib/tributario/calculadora/index.ts": 1,
   "src/lib/tributario/calculadora/lucro-presumido.ts": 5,
@@ -7576,6 +7654,7 @@
   "src/lib/tributario/catalogos/saude.ts": 2,
   "src/lib/tributario/catalogos/types.ts": 4,
   "src/lib/tributario/conciliacao-extrato.ts": 1,
+  "src/lib/tributario/convites-contador.ts": 1,
   "src/lib/tributario/darf/index.ts": 1,
   "src/lib/tributario/darf/tabelas.ts": 2,
   "src/lib/tributario/decidir-regime.ts": 4,
@@ -7669,6 +7748,7 @@
   "src/pages/auth/CorporateOnboarding.tsx": 4,
   "src/pages/bloqueios-duplicidade/filtroValor.ts": 1,
   "src/pages/bloqueios-duplicidade/useBloqueiosData.ts": 1,
+  "src/pages/tributario/CatalogosFiscais.tsx": 1,
   "src/pages/tributario/OnboardingTributario.helpers.ts": 1,
   "src/pages/tributario/OnboardingTributario.parts.tsx": 1,
   "src/pages/tributario/OnboardingTributario.tsx": 1,
@@ -7863,7 +7943,6 @@
    "src/pages/tributario/CalculadoraTributaria.tsx",
    "src/pages/tributario/CalculoIva.tsx",
    "src/pages/tributario/CashbackSimulador.tsx",
-   "src/pages/tributario/CatalogosFiscais.tsx",
    "src/pages/tributario/CertificadosDigitais.tsx",
    "src/pages/tributario/ComparativoConformidade.tsx",
    "src/pages/tributario/ComparativoRegimes.tsx",

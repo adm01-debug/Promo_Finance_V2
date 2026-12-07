@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9d5aad0f7c9d4925b2f335cc3e84423e6a4e832f",
+  "commit": "a713bf37730af12b6c76cca185451467b9e20e9c",
   "branch": "main",
-  "data_commit": "2026-12-07T14:18:21Z",
+  "data_commit": "2026-12-07T14:26:52Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "a713bf3",
+    "data": "2026-12-07",
+    "assunto": "feat: lista e revogação de convites de contador no onboarding tributário (#813)"
+   },
+   {
+    "sha": "2d05ed6",
+    "data": "2026-12-07",
+    "assunto": "feat: aba \"Benchmarks setoriais\" em Catálogos Fiscais com CRUD para admin (#814)"
+   },
    {
     "sha": "9d5aad0",
     "data": "2026-12-07",
@@ -121,23 +131,13 @@
     "sha": "7c57321",
     "data": "2026-12-06",
     "assunto": "chore(docs): incorpora o estado real do CI que ficou órfão na branch automation/estado-real (#771)"
-   },
-   {
-    "sha": "068ff65",
-    "data": "2026-12-06",
-    "assunto": "docs: auditoria de UX e navegabilidade (160 melhorias priorizadas) (#769)"
-   },
-   {
-    "sha": "763a0d3",
-    "data": "2026-12-06",
-    "assunto": "feat: telas prontas de admin e financeiro passam a aparecer no menu (#765)"
    }
   ],
-  "arquivos_mudados_7d": 1217,
+  "arquivos_mudados_7d": 1235,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
-    "mudancas": 261
+    "mudancas": 265
    },
    {
     "pasta": "src/components/contabilidade",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/pages/tributario",
-    "mudancas": 167
+    "mudancas": 169
    },
    {
     "pasta": "src/components/ui",
@@ -161,11 +161,11 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 139
+    "mudancas": 138
    },
    {
     "pasta": "src/components/reforma-tributaria",
-    "mudancas": 122
+    "mudancas": 121
    },
    {
     "pasta": "src/lib/__tests__",
@@ -173,11 +173,11 @@
    },
    {
     "pasta": "src/components/tributario",
-    "mudancas": 92
+    "mudancas": 100
    },
    {
     "pasta": "src/components/contas-receber",
-    "mudancas": 79
+    "mudancas": 78
    },
    {
     "pasta": "src/components/layout",
@@ -282,20 +282,20 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/reforma-tributaria/DashboardReformaTributaria.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/hooks/useAprovacoes.ts",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/lib/arquitetura/grafo-observado.json",
     "mudancas": 6
    },
    {
     "arquivo": "src/styles/high-contrast.css",
     "mudancas": 6
+   },
+   {
+    "arquivo": "supabase/functions/whatsapp-webhook/index.ts",
+    "mudancas": 6
+   },
+   {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 5
    }
   ],
   "autores_30d": [
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4582,
-  "arquivos_codigo": 2935,
-  "linhas_codigo": 514782,
+  "arquivos_total": 4598,
+  "arquivos_codigo": 2951,
+  "linhas_codigo": 516861,
   "rotas": 132,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
   "modulos": 131,
-  "componentes": 1027,
-  "hooks": 310,
+  "componentes": 1031,
+  "hooks": 312,
   "edge_functions": 114,
   "tabelas": 323,
   "migrations": 1122,
   "cron_jobs": 30,
-  "testes": 768,
+  "testes": 776,
   "workflows": 20,
   "scripts": 119,
   "docs_md": 240
@@ -683,8 +683,8 @@
    "linhas": 190
   },
   "src/components": {
-   "arquivos": 1118,
-   "linhas": 183768
+   "arquivos": 1125,
+   "linhas": 184809
   },
   "src/config": {
    "arquivos": 3,
@@ -695,8 +695,8 @@
    "linhas": 712
   },
   "src/hooks": {
-   "arquivos": 414,
-   "linhas": 60722
+   "arquivos": 418,
+   "linhas": 61174
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -707,16 +707,16 @@
    "linhas": 20447
   },
   "src/lib": {
-   "arquivos": 515,
-   "linhas": 71975
+   "arquivos": 519,
+   "linhas": 72517
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 68
   },
   "src/pages": {
-   "arquivos": 298,
-   "linhas": 50434
+   "arquivos": 299,
+   "linhas": 50478
   },
   "src/routes": {
    "arquivos": 19,

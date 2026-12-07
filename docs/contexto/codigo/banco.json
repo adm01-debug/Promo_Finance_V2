@@ -10677,7 +10677,7 @@
      "valor"
     ]
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [
     "comparar-benchmark-setorial",
     "gerar-alertas-tributarios"
@@ -17980,7 +17980,7 @@
      "token"
     ]
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [
     "convidar-contador",
     "validar-token-contador"

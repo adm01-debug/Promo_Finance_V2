@@ -8954,13 +8954,20 @@
    "definida_em": "src/routes/tributarioRoutes.tsx",
    "redireciona": null,
    "hooks": [
+    "useAtualizarBenchmarkSetorial",
     "useAuth",
+    "useBenchmarksSetoriais",
     "useCallback",
     "useCatalogosFiscais",
+    "useConfirm",
     "useContext",
+    "useCriarBenchmarkSetorial",
     "useDefinirEmpresaPadrao",
     "useEffect",
     "useEmpresaScope",
+    "useExcluirBenchmarkSetorial",
+    "useId",
+    "useInvalidar",
     "useLocation",
     "useMemo",
     "useMotionValue",
@@ -8976,16 +8983,22 @@
     "useUserEmpresas"
    ],
    "hooks_locais": [
+    "useAtualizarBenchmarkSetorial",
     "useAuth",
+    "useBenchmarksSetoriais",
     "useCatalogosFiscais",
+    "useConfirm",
+    "useCriarBenchmarkSetorial",
     "useDefinirEmpresaPadrao",
     "useEmpresaScope",
+    "useExcluirBenchmarkSetorial",
     "useSmartBack",
     "useUserEmpresas"
    ],
    "tabelas": [
     "aliquotas_interestaduais",
     "aliquotas_iss_municipal",
+    "benchmarks_setoriais",
     "cnaes",
     "empresas",
     "faixas_simples_nacional",
@@ -9012,7 +9025,7 @@
     "button",
     "dialog"
    ],
-   "arquivos_puxados": 68
+   "arquivos_puxados": 83
   },
   {
    "protegida": true,
@@ -10530,6 +10543,7 @@
     "useCnaes",
     "useCnpjaLookup",
     "useContext",
+    "useConvitesContador",
     "useCriarEmpresa",
     "useEffect",
     "useExcluirEmpresa",
@@ -10540,6 +10554,7 @@
     "useQueryClient",
     "useReativarEmpresa",
     "useResolucaoCnae",
+    "useRevogarConviteContador",
     "useSpring",
     "useState",
     "useTransform"
@@ -10550,15 +10565,18 @@
     "useAuth",
     "useCnaes",
     "useCnpjaLookup",
+    "useConvitesContador",
     "useCriarEmpresa",
     "useExcluirEmpresa",
     "useReativarEmpresa",
-    "useResolucaoCnae"
+    "useResolucaoCnae",
+    "useRevogarConviteContador"
    ],
    "tabelas": [
     "aliquotas_interestaduais",
     "aliquotas_iss_municipal",
     "cnaes",
+    "convites_contador",
     "empresas",
     "faixas_simples_nacional",
     "frontend_error_logs",
@@ -10577,11 +10595,13 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "admin",
     "button",
+    "financeiro",
     "list",
     "progressbar"
    ],
-   "arquivos_puxados": 43
+   "arquivos_puxados": 51
   },
   {
    "protegida": true,

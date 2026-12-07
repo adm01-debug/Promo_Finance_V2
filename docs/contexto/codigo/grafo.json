@@ -1,28 +1,28 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2176,
- "arestas": 9435,
+ "nos": 2184,
+ "arestas": 9474,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 556
+   "importado_por": 559
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 500
+   "importado_por": 502
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 473
+   "importado_por": 475
   },
   {
    "arquivo": "src/lib/formatters.ts",
-   "importado_por": 371
+   "importado_por": 373
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 345
+   "importado_por": 347
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -30,31 +30,31 @@
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 235
+   "importado_por": 236
   },
   {
    "arquivo": "src/components/ui/select.tsx",
-   "importado_por": 183
+   "importado_por": 184
   },
   {
    "arquivo": "src/components/ui/label.tsx",
-   "importado_por": 177
+   "importado_por": 178
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 152
+   "importado_por": 153
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 141
+   "importado_por": 142
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
-   "importado_por": 138
+   "importado_por": 140
   },
   {
    "arquivo": "src/components/ui/table.tsx",
-   "importado_por": 137
+   "importado_por": 139
   },
   {
    "arquivo": "supabase/functions/_shared/edge-observability.ts",
@@ -66,11 +66,11 @@
   },
   {
    "arquivo": "src/lib/logger.ts",
-   "importado_por": 104
+   "importado_por": 105
   },
   {
    "arquivo": "src/components/ui/tabs.tsx",
-   "importado_por": 96
+   "importado_por": 97
   },
   {
    "arquivo": "src/components/ui/alert.tsx",

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1027,
+ "total": 1031,
  "orfaos": 29,
  "nomes_duplicados": {
   "Accordion": [
@@ -10710,6 +10710,56 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/tributario/benchmarks/AbasCatalogosFiscais.tsx",
+   "exports": [
+    "AbaCatalogos",
+    "AbasCatalogosFiscais"
+   ],
+   "export_default": null,
+   "linhas": 20,
+   "dominio": "components/tributario",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/tributario/benchmarks/BenchmarkSetorialDialog.tsx",
+   "exports": [
+    "BenchmarkSetorialDialog"
+   ],
+   "export_default": null,
+   "linhas": 210,
+   "dominio": "components/tributario",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/tributario/benchmarks/BenchmarksSetoriaisTab.tsx",
+   "exports": [
+    "BenchmarksSetoriaisTab"
+   ],
+   "export_default": null,
+   "linhas": 242,
+   "dominio": "components/tributario",
+   "hooks_locais": [
+    "useAtualizarBenchmarkSetorial",
+    "useAuth",
+    "useBenchmarksSetoriais",
+    "useConfirm",
+    "useCriarBenchmarkSetorial",
+    "useExcluirBenchmarkSetorial"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/tributario/calculadora/ComparativoRegimes.tsx",
    "exports": [
     "ComparativoRegimes"
@@ -11357,12 +11407,30 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/tributario/onboarding/ConvitesContadorLista.tsx",
+   "exports": [
+    "ConvitesContadorLista"
+   ],
+   "export_default": null,
+   "linhas": 151,
+   "dominio": "components/tributario",
+   "hooks_locais": [
+    "useAuth",
+    "useConvitesContador",
+    "useRevogarConviteContador"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/tributario/onboarding/StepConvidarContador.tsx",
    "exports": [
     "StepConvidarContador"
    ],
    "export_default": null,
-   "linhas": 131,
+   "linhas": 139,
    "dominio": "components/tributario",
    "hooks_locais": [],
    "tabelas": [],
@@ -11576,7 +11644,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 19,
+   "usado_por": 20,
    "orfao": false
   },
   {
@@ -11630,7 +11698,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 472,
+   "usado_por": 474,
    "orfao": false
   },
   {
@@ -11679,7 +11747,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 554,
+   "usado_por": 557,
    "orfao": false
   },
   {
@@ -11720,7 +11788,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 499,
+   "usado_por": 501,
    "orfao": false
   },
   {
@@ -11916,7 +11984,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 149,
+   "usado_por": 150,
    "orfao": false
   },
   {
@@ -12113,7 +12181,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 231,
+   "usado_por": 232,
    "orfao": false
   },
   {
@@ -12127,7 +12195,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 176,
+   "usado_por": 177,
    "orfao": false
   },
   {
@@ -12304,7 +12372,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 12,
+   "usado_por": 13,
    "orfao": false
   },
   {
@@ -12459,7 +12527,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 183,
+   "usado_por": 184,
    "orfao": false
   },
   {
@@ -12558,7 +12626,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 141,
+   "usado_por": 142,
    "orfao": false
   },
   {
@@ -12651,7 +12719,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 136,
+   "usado_por": 138,
    "orfao": false
   },
   {
@@ -12671,7 +12739,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 92,
+   "usado_por": 93,
    "orfao": false
   },
   {
@@ -12980,7 +13048,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 14,
+   "usado_por": 15,
    "orfao": false
   },
   {
@@ -15372,7 +15440,7 @@
     "CatalogosFiscais"
    ],
    "export_default": "CatalogosFiscais",
-   "linhas": 430,
+   "linhas": 437,
    "dominio": "pages/tributario",
    "hooks_locais": [
     "useCatalogosFiscais"

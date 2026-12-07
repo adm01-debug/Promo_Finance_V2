@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9d5aad0f7c` · branch `main` · 2026-12-07 14:26 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a713bf3773` · branch `main` · 2026-12-07 14:36 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `sso_tipo` (enum) | oidc, saml |  | banco |
 | `subscription_frequencia` (enum) | imediata, horaria, diaria |  | banco |
 | `tipo_alerta_tributario` (enum) | vencimento_apuracao, vencimento_darf, vencimento_obrigacao, prazo_credito, limite_compensacao, pendencia_conciliacao, inconsistencia_fiscal, atualizacao_legislacao, split_payment, retencao_pendente, nfe_rejeitada, saldo_negativo |  | banco |
-| … +283 linhas — lista completa em `context.json` | | | |
+| … +286 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -344,7 +344,6 @@
 | status | valor `uploading` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/comprovantes/ComprovanteOCR.tsx`<br>`compara:src/components/expert/DocumentAnalyzer.tsx`<br>`compara:src/components/ui/file-upload.tsx`<br>`escreve:src/components/comprovantes/ComprovanteOCR.tsx` |
 | status | valor `analyzing` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/comprovantes/ComprovanteOCR.tsx`<br>`compara:src/components/expert/DocumentAnalyzer.tsx`<br>`escreve:src/components/comprovantes/ComprovanteOCR.tsx`<br>`escreve:src/components/expert/DocumentAnalyzer.tsx` |
 | status | valor `complete` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/comprovantes/ComprovanteOCR.tsx`<br>`compara:src/components/expert/DocumentAnalyzer.tsx`<br>`escreve:src/components/comprovantes/ComprovanteOCR.tsx`<br>`escreve:src/components/expert/DocumentAnalyzer.tsx` |
-| status | valor `aceito` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/conciliacao/DivergenciasConciliacaoPanel.tsx`<br>`escreve:src/components/conciliacao/DivergenciasConciliacaoPanel.tsx`<br>`escreve:src/hooks/useDivergenciasConciliacao.ts`<br>`filtra:src/components/conciliacao/ConciliacaoAuditPanel.tsx` |
 | status | valor `conciliada` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/conciliacao/ConciliacaoExport.tsx` |
 | status | valor `corrigido` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/conciliacao/DivergenciasConciliacaoPanel.tsx` |
 | status | valor `confirmado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/contabilidade/LancamentosTabConteudo.tsx`<br>`escreve:src/components/contas-receber/BaixaAutomaticaDialog.tsx`<br>`escreve:src/components/contas-receber/RegistrarRecebimentoDialog.tsx`<br>`escreve:supabase/functions/contabilizar-evento/index.ts` |

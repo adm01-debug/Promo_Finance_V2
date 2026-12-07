@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 317,
+ "total": 319,
  "por_camada": {
   "config": 2,
   "contexts": 1,
   "integrations": 3,
-  "lib": 296,
+  "lib": 298,
   "python": 15
  },
  "arquivos": [
@@ -786,7 +786,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 342,
+   "usado_por": 344,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
@@ -2721,7 +2721,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 364,
+   "usado_por": 366,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
@@ -2957,7 +2957,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 104,
+   "usado_por": 105,
    "usado_por_modulos": [
     "components/admin",
     "components/aprovacoes",
@@ -3962,7 +3962,7 @@
     "queryKeys"
    ],
    "export_default": null,
-   "linhas": 159,
+   "linhas": 165,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -3971,7 +3971,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 13,
+   "usado_por": 14,
    "usado_por_modulos": [
     "components/admin",
     "components/compras",
@@ -4014,7 +4014,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 16,
+   "usado_por": 17,
    "usado_por_modulos": [
     "components/contabilidade",
     "hooks",
@@ -5836,6 +5836,51 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/tributario/benchmarks/benchmark-setorial.ts",
+   "camada": "lib",
+   "exports": [
+    "BenchmarkFormValues",
+    "BenchmarkInput",
+    "BenchmarkSetorial",
+    "COLUNAS_BENCHMARK",
+    "ErrosBenchmarkForm",
+    "INDICADOR_PADRAO",
+    "REGIMES_BENCHMARK",
+    "REGIME_BENCHMARK_LABEL",
+    "RegimeBenchmark",
+    "ResultadoForm",
+    "benchmarkFormSchema",
+    "dataEncerramento",
+    "estaVigente",
+    "formatarPct",
+    "formularioDe",
+    "formularioVazio",
+    "hojeIso",
+    "normalizarBenchmark",
+    "podeEncerrar",
+    "validarBenchmarkForm"
+   ],
+   "export_default": null,
+   "linhas": 256,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "zod"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "components/tributario",
+    "hooks"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/tributario/calculadora/atividade-cnae.ts",
    "camada": "lib",
    "exports": [
@@ -6551,6 +6596,34 @@
    "usado_por": 1,
    "usado_por_modulos": [
     "components/reforma-tributaria"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/tributario/convites-contador.ts",
+   "camada": "lib",
+   "exports": [
+    "COLUNAS_CONVITE_LISTA",
+    "ConviteContador",
+    "StatusConvite",
+    "derivarStatusConvite",
+    "podeRevogarConvite"
+   ],
+   "export_default": null,
+   "linhas": 37,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/tributario",
+    "hooks"
    ],
    "coberto_por_testes": 1,
    "orfao": false

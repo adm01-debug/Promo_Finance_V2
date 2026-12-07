@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 310,
+ "total": 312,
  "hooks": [
   {
    "arquivo": "src/components/admin/anomalia-preferences/useSaveAnomaliaPreferences.ts",
@@ -2042,7 +2042,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 133,
+   "usado_por": 135,
    "usado_por_arquivos": [
     "src/components/admin/AnomaliaToastHistorico.tsx",
     "src/components/admin/CronJobsStatus.tsx",
@@ -2173,6 +2173,33 @@
     "src/components/tributario/dashboard/BenchmarkSetorialCard.tsx"
    ],
    "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useBenchmarksSetoriais.ts",
+   "hooks_exportados": [
+    "useAtualizarBenchmarkSetorial",
+    "useBenchmarksSetoriais",
+    "useCriarBenchmarkSetorial",
+    "useExcluirBenchmarkSetorial"
+   ],
+   "linhas": 126,
+   "dominio": "hooks",
+   "tabelas": [
+    "benchmarks_setoriais"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useInvalidar",
+    "useMutation",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/tributario/benchmarks/BenchmarksSetoriaisTab.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useBitrix24.ts",
@@ -3113,7 +3140,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 14,
+   "usado_por": 15,
    "usado_por_arquivos": [
     "src/components/admin/GerenciadorPermissoes.tsx",
     "src/components/auth/WebAuthnManager.tsx",
@@ -3127,6 +3154,7 @@
     "src/components/pix-hub/PixTemplates.tsx",
     "src/components/security/GeoBlocksSection.tsx",
     "src/components/security/GeoRestrictionPanel.tsx",
+    "src/components/tributario/benchmarks/BenchmarksSetoriaisTab.tsx",
     "src/pages/AdminTelemetria.tsx",
     "src/pages/Expert.tsx"
    ],
@@ -3371,6 +3399,32 @@
    "usado_por": 1,
    "usado_por_arquivos": [
     "src/components/contratos/GestaoContratos.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useConvitesContador.ts",
+   "hooks_exportados": [
+    "useConvitesContador",
+    "useRevogarConviteContador"
+   ],
+   "linhas": 41,
+   "dominio": "hooks",
+   "tabelas": [
+    "convites_contador"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/tributario/onboarding/ConvitesContadorLista.tsx",
+    "src/components/tributario/onboarding/StepConvidarContador.tsx"
    ],
    "coberto_por_testes": 1
   },
