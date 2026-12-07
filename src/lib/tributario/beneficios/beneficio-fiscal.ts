@@ -89,7 +89,7 @@ export interface BeneficioInput {
   tipo: TipoBeneficio;
   descricao: string | null;
   percentual: number | null;
-  criterios: Json;
+  criterios: NonNullable<Json>;
   base_legal: string | null;
   vigente_de: string;
   vigente_ate: string | null;
@@ -143,12 +143,13 @@ const percentualOpcional = z.string().transform((texto, ctx): number | null => {
   return Number((n / 100).toFixed(6));
 });
 
-const criteriosJson = z.string().transform((texto, ctx): Json => {
+const criteriosJson = z.string().transform((texto, ctx): NonNullable<Json> => {
   const t = texto.trim();
   if (t === '') return {};
   try {
     const valor: unknown = JSON.parse(t);
-    if (valor !== null && typeof valor === 'object' && !Array.isArray(valor)) return valor as Json;
+    if (valor !== null && typeof valor === 'object' && !Array.isArray(valor))
+      return valor as NonNullable<Json>;
   } catch {
     /* cai na mensagem abaixo */
   }
