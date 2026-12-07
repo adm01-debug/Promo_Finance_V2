@@ -789,6 +789,65 @@ export const ALLOWED_INLINE_TENANT_POLICIES = Object.freeze([
   ),
 ]);
 
+// Gate da etapa 043: policy que abre o registro quando `empresa_id IS NULL`
+// transforma toda linha sem empresa em pool global (qualquer admin de qualquer
+// tenant enxerga). O baseline nasce vazio: a etapa 043 zerou as duas ocorrencias
+// que existiam (`acessos_suspeitos`, `analises_credito`). Policy nova que
+// reintroduza o padrao reprova o PR — a saida e corrigir a policy, nao listar aqui.
+export const ALLOWED_NULL_EMPRESA_POLICIES = Object.freeze([]);
+
+// Gate da etapa 042: uma policy de escrita SEM papel ao lado de outra COM papel
+// anula a exigencia de papel (PERMISSIVE soma em OR) — padrao que produziu o
+// ACH-RLS-01. Cada entrada e um par tabela|policy com papel frouxo que hoje
+// convive com irma que exige papel. Lista medida em producao (29 tabelas,
+// 2026-12-04): so diminui. Policy frouxa nova reprova o PR.
+export const ALLOWED_WRITE_WITHOUT_ROLE_POLICIES = Object.freeze([
+  allowPolicy('asaas_config', 'asaas_config_delete_admin', 'DELETE', 'authenticated'),
+  allowPolicy('asaas_config', 'asaas_config_insert_admin', 'INSERT', 'authenticated'),
+  allowPolicy('asaas_config', 'asaas_config_update_admin', 'UPDATE', 'authenticated'),
+  allowPolicy('boletos', 'Owner manage boletos', 'ALL', 'authenticated'),
+  allowPolicy('clientes', 'clientes_grupo_update', 'UPDATE', 'authenticated'),
+  allowPolicy('clientes', 'clientes_owner_insert', 'INSERT', 'authenticated'),
+  allowPolicy('clientes', 'clientes_tenant_delete', 'DELETE', 'authenticated'),
+  allowPolicy('clientes', 'clientes_tenant_insert', 'INSERT', 'authenticated'),
+  allowPolicy('clientes', 'clientes_tenant_update', 'UPDATE', 'authenticated'),
+  allowPolicy('conciliacoes', 'conciliacoes_owner_all', 'ALL', 'authenticated'),
+  allowPolicy('configuracoes_duplicidade', 'Empresa-based access', 'ALL', 'authenticated'),
+  allowPolicy('conformidade_snapshots', 'conformidade_snapshots_empresa_insert', 'INSERT', 'authenticated'),
+  allowPolicy('conformidade_snapshots', 'conformidade_snapshots_empresa_update', 'UPDATE', 'authenticated'),
+  allowPolicy('elisao_creditos_auditoria', 'creditos_auditoria_insert', 'INSERT', 'authenticated'),
+  allowPolicy('elisao_regras_creditos', 'elisao_regras_creditos_admin', 'ALL', 'authenticated'),
+  allowPolicy('email_verifications', 'Users can insert own verifications', 'INSERT', 'authenticated'),
+  allowPolicy('empresas', 'Owner manage empresas', 'ALL', 'authenticated'),
+  allowPolicy('entregas_obrigacoes', 'entregas_obrigacoes_admin_all', 'ALL', 'authenticated'),
+  allowPolicy('entregas_obrigacoes', 'entregas_obrigacoes_empresa_insert', 'INSERT', 'authenticated'),
+  allowPolicy('entregas_obrigacoes', 'entregas_obrigacoes_empresa_update', 'UPDATE', 'authenticated'),
+  allowPolicy('fechamentos_tributarios', 'fechamentos_tributarios_all_admin', 'ALL', 'authenticated'),
+  allowPolicy('historico_analises_preditivas', 'hap_user_insert', 'INSERT', 'authenticated'),
+  allowPolicy('mfa_sessions', 'Users can manage own MFA sessions', 'ALL', 'authenticated'),
+  allowPolicy('new_device_alerts', 'Users can insert their device alerts', 'INSERT', 'authenticated'),
+  allowPolicy('notas_fiscais_ocr', 'notas_fiscais_ocr_all_admin', 'ALL', 'authenticated'),
+  allowPolicy('organizacoes', 'organizacoes_insert_proprio', 'INSERT', 'authenticated'),
+  allowPolicy('pagamentos_recorrentes', 'Usuários podem criar pagamentos recorrentes', 'INSERT', 'authenticated'),
+  allowPolicy('password_reset_requests', 'Users can request own password reset', 'INSERT', 'authenticated'),
+  allowPolicy('password_reset_tokens', 'Authenticated can insert own reset tokens', 'INSERT', 'authenticated'),
+  allowPolicy('profiles', 'Users can update own profile', 'UPDATE', 'authenticated'),
+  allowPolicy('regimes_simulados', 'regimes_simulados_empresa_insert', 'INSERT', 'authenticated'),
+  allowPolicy('runtime_error_logs', 'Authenticated can insert error logs', 'INSERT', 'authenticated'),
+  allowPolicy('sped_contabil_arquivos', 'sped_arquivos_insert', 'INSERT', 'authenticated'),
+  allowPolicy('split_payment_transacoes', 'split_payment_empresa_insert', 'INSERT', 'authenticated'),
+  allowPolicy('split_payment_transacoes', 'split_payment_empresa_update', 'UPDATE', 'authenticated'),
+  allowPolicy('ufs', 'admin_all', 'ALL', 'authenticated'),
+  allowPolicy('user_devices', 'Users can insert their devices', 'INSERT', 'authenticated'),
+  allowPolicy('user_devices', 'Users can manage own devices', 'ALL', 'authenticated'),
+  allowPolicy('user_passkeys', 'Users can delete own passkeys', 'DELETE', 'authenticated'),
+  allowPolicy('user_passkeys', 'Users can insert own passkeys', 'INSERT', 'authenticated'),
+  allowPolicy('user_passkeys', 'Users can update own passkeys', 'UPDATE', 'authenticated'),
+  allowPolicy('webauthn_challenges', 'Authenticated can create challenges', 'INSERT', 'authenticated'),
+  allowPolicy('webauthn_challenges', 'Users can insert their challenges', 'INSERT', 'authenticated'),
+  allowPolicy('webauthn_challenges', 'Users can update their challenges', 'UPDATE', 'authenticated'),
+]);
+
 // Vazio de proposito: o ultimo grant anonimo de escrita era frontend_error_logs:INSERT,
 // revogado em producao (o grantee anon nao consta mais em role_table_grants). Manter a
 // entrada fazia o gate acusar "ausentes" e derrubar o CI inteiro.
@@ -1079,6 +1138,75 @@ export function evaluateLiteralTruePolicies(rows, allowlist = ALLOWED_LITERAL_TR
   return { checked: allowlist.length };
 }
 
+export function evaluateNullEmpresaPolicies(rows, allowlist = ALLOWED_NULL_EMPRESA_POLICIES) {
+  const expectedKeys = new Set(allowlist.map(policyKey));
+  const actualKeys = new Set(rows.map(policyKey));
+  const unexpected = rows.filter((row) => !expectedKeys.has(policyKey(row)));
+  const missing = allowlist.filter((row) => !actualKeys.has(policyKey(row)));
+
+  if (unexpected.length > 0 || missing.length > 0) {
+    const parts = [];
+    if (unexpected.length > 0) {
+      parts.push(
+        `extras: ${unexpected.map((row) => `${row.tableName ?? row.tablename}.${row.policyName ?? row.policyname}`).join(', ')}`
+      );
+    }
+    if (missing.length > 0) {
+      parts.push(`ausentes: ${missing.map((row) => `${row.tableName}.${row.policyName}`).join(', ')}`);
+    }
+    throw new Error(`Policies com escape empresa_id IS NULL fora do baseline: ${parts.join(' | ')}.`);
+  }
+
+  return { checked: allowlist.length };
+}
+
+export function evaluateWriteWithoutRolePolicies(
+  rows,
+  allowlist = ALLOWED_WRITE_WITHOUT_ROLE_POLICIES
+) {
+  const allowedKeys = new Set(allowlist.map(policyKey));
+  const byTable = new Map();
+  for (const row of rows) {
+    const tableName = String(row.tableName ?? row.tablename);
+    if (!byTable.has(tableName)) byTable.set(tableName, []);
+    byTable.get(tableName).push(row);
+  }
+
+  const violacoes = [];
+  for (const [tableName, policies] of byTable) {
+    const comPapel = policies.filter((row) => isTruthyFlag(row.temPapel ?? row.tem_papel));
+    if (comPapel.length === 0) continue;
+    for (const frouxa of policies) {
+      if (isTruthyFlag(frouxa.temPapel ?? frouxa.tem_papel) || allowedKeys.has(policyKey(frouxa))) {
+        continue;
+      }
+      violacoes.push(
+        `${tableName}: ${nomePolicy(frouxa)} (${frouxa.cmd}) não exige papel e anula ${nomePolicy(comPapel[0])} (${comPapel[0].cmd})`
+      );
+    }
+  }
+
+  if (violacoes.length > 0) {
+    throw new Error(
+      `Policy de escrita sem papel anulando policy com papel: ${violacoes.join('; ')}. Remova a policy frouxa ou passe a exigir has_role/has_any_role nela.`
+    );
+  }
+
+  return { checked: rows.length };
+}
+
+function nomePolicy(row) {
+  return String(row.policyName ?? row.policyname);
+}
+
+function isTruthyFlag(value) {
+  if (typeof value === 'boolean') return value;
+  const texto = String(value ?? '')
+    .trim()
+    .toLowerCase();
+  return texto === 'true' || texto === 't' || texto === '1';
+}
+
 export function evaluatePerformanceAlertConstraint(rows) {
   if (rows.length !== 1) {
     throw new Error(
@@ -1332,6 +1460,60 @@ export async function runCanonicalDbGates({
       ORDER BY tablename, policyname;
     `,
   });
+  // `empresa_id IS NULL` casado sobre o texto com espaco normalizado dentro do
+  // proprio SQL: no banco a expressao sai como `(empresa_id IS NULL)`, mas o
+  // formato exato de pg_policies nao e contrato. `user_id IS NULL` (registro de
+  // sistema) e legitimo e nao casa.
+  const nullEmpresaPolicyRows = await queryReadOnlyCatalog({
+    fetchImpl,
+    accessToken,
+    projectRef,
+    queryName: 'null-empresa-policies',
+    sql: `
+      SELECT
+        tablename,
+        policyname,
+        cmd,
+        pg_catalog.array_to_string(roles, ',') AS roles_csv,
+        COALESCE(qual, '') AS qual,
+        COALESCE(with_check, '') AS with_check
+      FROM pg_catalog.pg_policies
+      WHERE schemaname = 'public'
+        AND (
+          pg_catalog.regexp_replace(pg_catalog.lower(COALESCE(qual, '')), '\s+', '', 'g')
+            LIKE '%empresa_idisnull%'
+          OR pg_catalog.regexp_replace(pg_catalog.lower(COALESCE(with_check, '')), '\s+', '', 'g')
+            LIKE '%empresa_idisnull%'
+        )
+      ORDER BY tablename, policyname, cmd;
+    `,
+  });
+
+  const writePolicyRows = await queryReadOnlyCatalog({
+    fetchImpl,
+    accessToken,
+    projectRef,
+    queryName: 'write-policies-sem-papel',
+    sql: `
+      SELECT
+        tablename,
+        policyname,
+        cmd,
+        pg_catalog.array_to_string(roles, ',') AS roles_csv,
+        (
+          COALESCE(qual, '') ILIKE '%has_role%'
+          OR COALESCE(qual, '') ILIKE '%has_any_role%'
+          OR COALESCE(with_check, '') ILIKE '%has_role%'
+          OR COALESCE(with_check, '') ILIKE '%has_any_role%'
+        ) AS tem_papel
+      FROM pg_catalog.pg_policies
+      WHERE schemaname = 'public'
+        AND cmd IN ('ALL', 'INSERT', 'UPDATE', 'DELETE')
+        AND 'authenticated' = ANY(roles)
+      ORDER BY tablename, policyname;
+    `,
+  });
+
   const anonWriteGrantRows = await queryReadOnlyCatalog({
     fetchImpl,
     accessToken,
@@ -1374,6 +1556,23 @@ export async function runCanonicalDbGates({
         policyName: row.policyname,
         cmd: row.cmd,
         rolesCsv: row.roles_csv,
+      }))
+    ),
+    nullEmpresaPolicies: evaluateNullEmpresaPolicies(
+      nullEmpresaPolicyRows.map((row) => ({
+        tableName: row.tablename,
+        policyName: row.policyname,
+        cmd: row.cmd,
+        rolesCsv: row.roles_csv,
+      }))
+    ),
+    writeWithoutRolePolicies: evaluateWriteWithoutRolePolicies(
+      writePolicyRows.map((row) => ({
+        tableName: row.tablename,
+        policyName: row.policyname,
+        cmd: row.cmd,
+        rolesCsv: row.roles_csv,
+        temPapel: row.tem_papel,
       }))
     ),
     performanceAlertsConstraint: evaluatePerformanceAlertConstraint(constraintRows),
@@ -1479,8 +1678,10 @@ async function main() {
       `Funções sensíveis: ${summary.functions.checked}`,
       `Policies corrigidas: ${summary.fixedPolicies.checked}`,
       `Policies literal-true allowlisted: ${summary.literalTruePolicies.checked}`,
+      `Policies com empresa_id IS NULL allowlisted: ${summary.nullEmpresaPolicies.checked}`,
       `Policies com pertencimento inline allowlisted: ${summary.inlineTenantPolicies.checked}`,
       `Grants anon allowlisted: ${summary.anonWriteGrants.checked}`,
+      `Policies de escrita sem papel allowlisted: ${summary.writeWithoutRolePolicies.checked}`,
     ].join(' ')
   );
 }
