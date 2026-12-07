@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 294,
+ "total": 295,
  "hooks": [
   {
    "arquivo": "src/components/admin/anomalia-preferences/useSaveAnomaliaPreferences.ts",
@@ -3322,6 +3322,28 @@
     "src/components/reforma-tributaria/RelatoriosContabeisTributariosTabs.tsx"
    ],
    "coberto_por_testes": 3
+  },
+  {
+   "arquivo": "src/hooks/useCronJobLogs.ts",
+   "hooks_exportados": [
+    "useCronJobLogs"
+   ],
+   "linhas": 108,
+   "dominio": "hooks",
+   "tabelas": [
+    "cron_job_logs"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useMemo"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/admin/telemetry/CronJobLogsPanel.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useCustomFields.ts",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "669ac7832155ec1da9e781ca7199e5fc5338d2a3",
+  "sha": "c9cb2f09cdc91064429f1042c452ae95fdca9f23",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-07 07:51 UTC",
-  "files_total": 4538,
-  "code_files": 4056,
-  "code_lines": 580970
+  "generated_at": "2026-12-07 08:11 UTC",
+  "files_total": 4541,
+  "code_files": 4059,
+  "code_lines": 581433
  },
  "version": "1.3.2",
- "facts_hash": "9f95ec05a1a59d43",
+ "facts_hash": "7cf57789a512256e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -340,8 +340,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1486,
-   ".tsx": 1247,
+   ".ts": 1487,
+   ".tsx": 1249,
    ".sql": 1192,
    ".mjs": 69,
    ".py": 46,
@@ -62444,6 +62444,7 @@
      "catalogo_fundamentacao",
      "catalogo_nbs",
      "catalogo_ncm",
+     "cron_job_logs",
      "edge_function_logs",
      "frontend_error_logs",
      "frontend_performance_logs",
@@ -62454,7 +62455,7 @@
      "get_catalogos_tributarios_history",
      "resolve_integrity_alert"
     ],
-    "deps_count": 67
+    "deps_count": 69
    },
    {
     "path": "/alertas",
@@ -68760,7 +68761,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1087,
+  "components_count": 1089,
   "hooks": [
    {
     "name": "useContacts",
@@ -69661,6 +69662,10 @@
    {
     "name": "useCreditosPorChaves",
     "file": "src/hooks/useCreditosTributarios.ts"
+   },
+   {
+    "name": "useCronJobLogs",
+    "file": "src/hooks/useCronJobLogs.ts"
    },
    {
     "name": "useCustomFieldDefinitions",
@@ -71981,8 +71986,8 @@
   },
   {
    "module": "src/components",
-   "files": 1084,
-   "lines": 179704,
+   "files": 1086,
+   "lines": 180054,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -72273,8 +72278,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 389,
-   "lines": 58566,
+   "files": 390,
+   "lines": 58675,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -72316,6 +72321,7 @@
     "contratos",
     "convites",
     "creditos_tributarios",
+    "cron_job_logs",
     "custom_field_definitions",
     "darfs",
     "digest_envios_log",
@@ -72828,7 +72834,7 @@
   {
    "module": "src/pages",
    "files": 287,
-   "lines": 49093,
+   "lines": 49097,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -74469,6 +74475,9 @@
     ]
    },
    "cron_job_logs": {
+    "select": [
+     "src/hooks/useCronJobLogs.ts"
+    ],
     "insert": [
      "supabase/functions/sefaz-dfe-dispatcher/index.ts"
     ]
@@ -76731,6 +76740,15 @@
     "tipo_tributo",
     "valor_credito",
     "valor_utilizado"
+   ],
+   "cron_job_logs": [
+    "completed_at",
+    "duration_ms",
+    "error_message",
+    "executed_at",
+    "id",
+    "job_name",
+    "success"
    ],
    "custom_field_definitions": [
     "active",
@@ -104256,6 +104274,11 @@
     "value": "2"
    },
    {
+    "file": "src/hooks/useCronJobLogs.ts",
+    "name": "LIMITE_LINHAS",
+    "value": "600"
+   },
+   {
     "file": "src/hooks/useFinancialOperations.ts",
     "name": "MOVIMENTACOES_PAGE_SIZE",
     "value": "1000"
@@ -124604,6 +124627,10 @@
     "line": "const startOfPrevMonth = startOfMonth(subMonths(today, 1));"
    },
    {
+    "file": "src/hooks/useCronJobLogs.ts",
+    "line": "return new Date(Date.now() - dias * 24 * 60 * 60 * 1000).toISOString();"
+   },
+   {
     "file": "src/hooks/useDRETributaria.ts",
     "line": "staleTime: 30 * 60 * 1000,"
    },
@@ -127746,6 +127773,26 @@
    {
     "file": "src/components/admin/telemetry/__tests__/AcessosSuspeitosPanel.test.tsx",
     "name": "achado critico aparece na tabela"
+   },
+   {
+    "file": "src/components/admin/telemetry/__tests__/CronJobLogsPanel.test.tsx",
+    "name": "CronJobLogsPanel"
+   },
+   {
+    "file": "src/components/admin/telemetry/__tests__/CronJobLogsPanel.test.tsx",
+    "name": "agrupa execuções por job e exibe a média de duração"
+   },
+   {
+    "file": "src/components/admin/telemetry/__tests__/CronJobLogsPanel.test.tsx",
+    "name": "mostra a mensagem de erro da falha, que o pg_cron esconde"
+   },
+   {
+    "file": "src/components/admin/telemetry/__tests__/CronJobLogsPanel.test.tsx",
+    "name": "filtra somente as execuções que falharam"
+   },
+   {
+    "file": "src/components/admin/telemetry/__tests__/CronJobLogsPanel.test.tsx",
+    "name": "exibe estado de erro amigável quando a consulta falha"
    },
    {
     "file": "src/components/admin/telemetry/__tests__/IntegrityAlertsPanel.test.tsx",
@@ -198383,6 +198430,13 @@
     }
    ]
   },
+  "src/components/admin/telemetry/CronJobLogsPanel.tsx": {
+   "path": "src/components/admin/telemetry/CronJobLogsPanel.tsx",
+   "lines": 218,
+   "exports": [
+    "function CronJobLogsPanel"
+   ]
+  },
   "src/components/admin/telemetry/IntegrityAlertsPanel.tsx": {
    "path": "src/components/admin/telemetry/IntegrityAlertsPanel.tsx",
    "lines": 259,
@@ -198565,6 +198619,18 @@
     "consulta get_acessos_suspeitos com os parametros canonicos",
     "falha na consulta NAO vira auditoria limpa",
     "achado critico aparece na tabela"
+   ]
+  },
+  "src/components/admin/telemetry/__tests__/CronJobLogsPanel.test.tsx": {
+   "path": "src/components/admin/telemetry/__tests__/CronJobLogsPanel.test.tsx",
+   "lines": 132,
+   "is_test": true,
+   "tests": [
+    "CronJobLogsPanel",
+    "agrupa execuções por job e exibe a média de duração",
+    "mostra a mensagem de erro da falha, que o pg_cron esconde",
+    "filtra somente as execuções que falharam",
+    "exibe estado de erro amigável quando a consulta falha"
    ]
   },
   "src/components/admin/telemetry/__tests__/IntegrityAlertsPanel.test.tsx": {
@@ -221065,6 +221131,45 @@
    "hooks": [
     "useCreditosTributarios",
     "useCreditosPorChaves"
+   ]
+  },
+  "src/hooks/useCronJobLogs.ts": {
+   "path": "src/hooks/useCronJobLogs.ts",
+   "lines": 109,
+   "exports": [
+    "interface CronJobLogRow",
+    "interface CronJobResumo",
+    "function agruparPorJob",
+    "function useCronJobLogs"
+   ],
+   "tables": [
+    {
+     "table": "cron_job_logs",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "cron_job_logs": [
+     "completed_at",
+     "duration_ms",
+     "error_message",
+     "executed_at",
+     "id",
+     "job_name",
+     "success"
+    ]
+   },
+   "params": [
+    {
+     "name": "LIMITE_LINHAS",
+     "value": "600"
+    }
+   ],
+   "hooks": [
+    "useCronJobLogs"
+   ],
+   "temporal": [
+    "return new Date(Date.now() - dias * 24 * 60 * 60 * 1000).toISOString();"
    ]
   },
   "src/hooks/useCustomFields.ts": {
@@ -245800,7 +245905,7 @@
   },
   "src/pages/AdminTelemetria.tsx": {
    "path": "src/pages/AdminTelemetria.tsx",
-   "lines": 400,
+   "lines": 404,
    "exports": [
     "function AdminTelemetriaPage"
    ],
@@ -272658,10 +272763,22 @@
   }
  },
  "git": {
-  "sha": "669ac7832155ec1da9e781ca7199e5fc5338d2a3",
+  "sha": "c9cb2f09cdc91064429f1042c452ae95fdca9f23",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "c9cb2f0",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat: painel de execuções dos jobs agendados na telemetria (#779)",
+    "files": [
+     "src/components/admin/telemetry/CronJobLogsPanel.tsx",
+     "src/components/admin/telemetry/__tests__/CronJobLogsPanel.test.tsx",
+     "src/hooks/useCronJobLogs.ts",
+     "src/pages/AdminTelemetria.tsx"
+    ]
+   },
    {
     "sha": "669ac78",
     "date": "2026-12-07",
@@ -272988,16 +273105,6 @@
     "files": [
      ".github/workflows/codeql.yml"
     ]
-   },
-   {
-    "sha": "76f3dff",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix(deps): fixa cookie 1.1.1 no msw e destrava os E2E do react-router (#706)",
-    "files": [
-     "bun.lock",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
@@ -273014,12 +273121,12 @@
     4
    ],
    [
-    ".github/workflows/codeql.yml",
+    "src/pages/AdminTelemetria.tsx",
     3
    ],
    [
-    "src/pages/AdminTelemetria.tsx",
-    2
+    ".github/workflows/codeql.yml",
+    3
    ],
    [
     "src/pages/AdminSystemHealth.tsx",
@@ -273030,12 +273137,16 @@
     2
    ],
    [
-    "bun.lock",
-    2
+    "src/components/admin/telemetry/CronJobLogsPanel.tsx",
+    1
    ],
    [
-    "package.json",
-    2
+    "src/components/admin/telemetry/__tests__/CronJobLogsPanel.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/useCronJobLogs.ts",
+    1
    ],
    [
     "src/components/tributario/historico/DreMensalTab.tsx",
@@ -273075,10 +273186,6 @@
    ],
    [
     "src/components/admin/GateSegurancaCiPanel.tsx",
-    1
-   ],
-   [
-    "src/components/admin/__tests__/GateSegurancaCiPanel.test.tsx",
     1
    ]
   ]

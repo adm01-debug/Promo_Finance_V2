@@ -755,6 +755,12 @@
    "src/components/ui/table.tsx",
    "src/lib/supabase-dynamic.ts"
   ],
+  "src/components/admin/telemetry/CronJobLogsPanel.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/hooks/useCronJobLogs.ts"
+  ],
   "src/components/admin/telemetry/IntegrityAlertsPanel.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -7372,6 +7378,9 @@
    "src/lib/escopoEmpresa.ts",
    "src/lib/formatters.ts"
   ],
+  "src/hooks/useCronJobLogs.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
   "src/hooks/useCustomFields.ts": [
    "src/integrations/supabase/client.ts"
   ],
@@ -8979,6 +8988,7 @@
    "src/components/admin/telemetry/CatalogosTributariosHealthPanel.tsx",
    "src/components/admin/telemetry/CatalogosTributariosHistoryPanel.tsx",
    "src/components/admin/telemetry/CoberturaFiscalUFPanel.tsx",
+   "src/components/admin/telemetry/CronJobLogsPanel.tsx",
    "src/components/admin/telemetry/IntegrityAlertsPanel.tsx",
    "src/components/admin/telemetry/PerformanceAlertsPanel.tsx",
    "src/components/admin/telemetry/PerformanceAlertsWeeklyTrend.tsx",

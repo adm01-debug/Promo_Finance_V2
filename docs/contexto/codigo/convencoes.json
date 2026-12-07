@@ -6,12 +6,12 @@
    "src/pages (129)"
   ],
   "componentes": [
-   "src/components (788)",
+   "src/components (789)",
    "src/pages (210)",
    "src/hooks (3)"
   ],
   "hooks": [
-   "src/hooks (257)",
+   "src/hooks (258)",
    "src/components (28)",
    "src/pages (5)"
   ],
@@ -21,7 +21,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (483)",
+   "co-localizado (__tests__) (484)",
    "outro (133)",
    "co-localizado (*.test) (79)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 40,
  "extensao_componentes": [
-  ".tsx (1005)"
+  ".tsx (1006)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: painel de execuções dos jobs agendados na telemetria (#779)",
    "feat: aba DRE Mensal no Histórico Financeiro Tributário (vw_dre_mensal com tela) (#790)",
    "feat: painel de validações de IP/país do login em Telemetria (auth_logs com tela) (#789)",
    "feat(admin): painel de consultas lentas na telemetria do banco (#787)",
-   "feat: painel do gate de privilégios de RPC do CI em System Health (ci_security_gate_events com tela) (#791)",
-   "feat(admin): painel de uso dos índices no monitor de banco (#782)"
+   "feat: painel do gate de privilégios de RPC do CI em System Health (ci_security_gate_events com tela) (#791)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

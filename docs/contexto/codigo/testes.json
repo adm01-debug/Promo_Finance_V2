@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 739,
+ "total": 740,
  "por_tipo": {
   "contrato": 14,
   "e2e": 37,
   "pytest": 31,
-  "unit": 649
+  "unit": 650
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 483
+   "arquivos": 484
   },
   {
    "padrao": "outro",
@@ -906,6 +906,16 @@
     "src/components/admin/telemetry/AcessosSuspeitosPanel.tsx"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/components/admin/telemetry/__tests__/CronJobLogsPanel.test.tsx",
+   "tipo": "unit",
+   "linhas": 131,
+   "testa": [
+    "src/components/admin/telemetry/CronJobLogsPanel.tsx",
+    "src/hooks/useCronJobLogs.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/components/admin/telemetry/__tests__/IntegrityAlertsPanel.test.tsx",
@@ -6873,6 +6883,7 @@
   "src/components/admin/sso/SSOProvidersList.tsx": 1,
   "src/components/admin/sso/SSOWizardDialog.tsx": 1,
   "src/components/admin/telemetry/AcessosSuspeitosPanel.tsx": 1,
+  "src/components/admin/telemetry/CronJobLogsPanel.tsx": 1,
   "src/components/admin/telemetry/IntegrityAlertsPanel.tsx": 1,
   "src/components/admin/telemetry/RetentionPoliciesPanel.tsx": 1,
   "src/components/admin/telemetry/SlowQueryAlertsPanel.tsx": 1,
@@ -7093,6 +7104,7 @@
   "src/hooks/useContasReceberLogic.ts": 1,
   "src/hooks/useContratos.ts": 1,
   "src/hooks/useCreditosTributarios.ts": 3,
+  "src/hooks/useCronJobLogs.ts": 1,
   "src/hooks/useDashboardConfig.ts": 1,
   "src/hooks/useDashboardMetrics.ts": 2,
   "src/hooks/useDebounce.ts": 2,

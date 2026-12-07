@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1005,
+ "total": 1006,
  "orfaos": 29,
  "nomes_duplicados": {
   "Accordion": [
@@ -1224,6 +1224,22 @@
    "linhas": 290,
    "dominio": "components/admin",
    "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/telemetry/CronJobLogsPanel.tsx",
+   "exports": [
+    "CronJobLogsPanel"
+   ],
+   "export_default": null,
+   "linhas": 217,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useCronJobLogs"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -11351,7 +11367,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 460,
+   "usado_por": 461,
    "orfao": false
   },
   {
@@ -11400,7 +11416,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 538,
+   "usado_por": 539,
    "orfao": false
   },
   {
@@ -11441,7 +11457,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 489,
+   "usado_por": 490,
    "orfao": false
   },
   {
@@ -13090,7 +13106,7 @@
     "AdminTelemetriaPage"
    ],
    "export_default": "AdminTelemetriaPage",
-   "linhas": 399,
+   "linhas": 403,
    "dominio": "pages",
    "hooks_locais": [
     "useConfirm"

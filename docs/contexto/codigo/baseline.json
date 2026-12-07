@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "669ac7832155ec1da9e781ca7199e5fc5338d2a3",
+  "commit": "c9cb2f09cdc91064429f1042c452ae95fdca9f23",
   "branch": "main",
-  "data_commit": "2026-12-07T07:48:04Z",
+  "data_commit": "2026-12-07T08:02:49Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "c9cb2f0",
+    "data": "2026-12-07",
+    "assunto": "feat: painel de execuções dos jobs agendados na telemetria (#779)"
+   },
    {
     "sha": "669ac78",
     "data": "2026-12-07",
@@ -126,14 +131,9 @@
     "sha": "f608590",
     "data": "2026-12-03",
     "assunto": "fix(audit): fecha escrita direta em audit_logs e migra front para a RPC log_audit (#704)"
-   },
-   {
-    "sha": "a9e0b50",
-    "data": "2026-12-03",
-    "assunto": "chore(deps): Bump actions/download-artifact from 4.3.0 to 8.0.2 (#662)"
    }
   ],
-  "arquivos_mudados_7d": 1124,
+  "arquivos_mudados_7d": 1127,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 139
+    "mudancas": 141
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -290,11 +290,11 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/styles/high-contrast.css",
+    "arquivo": "src/pages/AdminTelemetria.tsx",
     "mudancas": 6
    },
    {
-    "arquivo": "supabase/functions/contabilizar-evento/index.ts",
+    "arquivo": "src/styles/high-contrast.css",
     "mudancas": 6
    }
   ],
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4502,
-  "arquivos_codigo": 2863,
-  "linhas_codigo": 504768,
+  "arquivos_total": 4505,
+  "arquivos_codigo": 2866,
+  "linhas_codigo": 505228,
   "rotas": 132,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
   "modulos": 131,
-  "componentes": 1005,
-  "hooks": 294,
+  "componentes": 1006,
+  "hooks": 295,
   "edge_functions": 114,
   "tabelas": 321,
   "migrations": 1117,
   "cron_jobs": 30,
-  "testes": 739,
+  "testes": 740,
   "workflows": 20,
   "scripts": 119,
   "docs_md": 238
@@ -683,8 +683,8 @@
    "linhas": 190
   },
   "src/components": {
-   "arquivos": 1084,
-   "linhas": 178620
+   "arquivos": 1086,
+   "linhas": 178968
   },
   "src/config": {
    "arquivos": 3,
@@ -695,8 +695,8 @@
    "linhas": 712
   },
   "src/hooks": {
-   "arquivos": 389,
-   "linhas": 58177
+   "arquivos": 390,
+   "linhas": 58285
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -716,7 +716,7 @@
   },
   "src/pages": {
    "arquivos": 287,
-   "linhas": 48806
+   "linhas": 48810
   },
   "src/routes": {
    "arquivos": 19,

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `669ac78321` · branch `main` · 2026-12-07 07:51 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c9cb2f09cd` · branch `main` · 2026-12-07 08:11 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4457,6 +4457,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `FUNCAO` | `'calculo-iva'` | `src/hooks/useCalculoIva.ts` |
 | `TTL_CATALOGO_MS` | `30` | `src/hooks/useCatalogoCclasstrib.ts` |
 | `MAX_AGENDAMENTO_MS` | `2` | `src/hooks/useCatalogoCclasstrib.ts` |
+| `LIMITE_LINHAS` | `600` | `src/hooks/useCronJobLogs.ts` |
 | `MOVIMENTACOES_PAGE_SIZE` | `1000` | `src/hooks/useFinancialOperations.ts` |
 | `MOVIMENTACOES_SAFETY_CAP` | `5000` | `src/hooks/useFinancialOperations.ts` |
 | `LIMITE_LINHAS` | `100` | `src/hooks/useGateSegurancaCi.ts` |
@@ -4706,8 +4707,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `SEGREDO` | `'segredo-matriz-seguranca'` | `supabase/functions/_shared/testing/security_matrix_test.ts` |
 | `ASAAS_FETCH_TIMEOUT_MS` | `10000` | `supabase/functions/asaas-proxy/index.ts` |
 | `BLING_API_BASE` | `'https://api.bling.com.br/Api/v3'` | `supabase/functions/bling-proxy/index.ts` |
-| `BLING_AUTH_BASE` | `'https://www.bling.com.br/Api/v3/oauth'` | `supabase/functions/bling-proxy/index.ts` |
-| … +79 linhas — lista completa em `context.json` | | |
+| … +80 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -4809,6 +4809,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `const endOfPrevMonth = endOfMonth(subMonths(today, 1));` | `src/hooks/useContasReceberLogic.calculos.ts` |
 | `const endOfWeek = addDays(today, 7);` | `src/hooks/useContasReceberLogic.calculos.ts` |
 | `const startOfPrevMonth = startOfMonth(subMonths(today, 1));` | `src/hooks/useContasReceberLogic.calculos.ts` |
+| `return new Date(Date.now() - dias * 24 * 60 * 60 * 1000).toISOString();` | `src/hooks/useCronJobLogs.ts` |
 | `staleTime: 30 * 60 * 1000,` | `src/hooks/useDRETributaria.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useDashboardTributario.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useDemonstrativosContabeis.ts` |
@@ -5482,7 +5483,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261101120500_rls_elisao_catalogo.sql` |
 | `admin_global` | `supabase/migrations/20261101120500_rls_elisao_catalogo.sql` |
 
-## K. Testes como especificação (5719 testes em 551 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5724 testes em 552 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5786,7 +5787,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/components/admin/telemetry/__tests__/SlowQueryAlertsPanel.test.tsx` | 6 | SlowQueryAlertsPanel · lê a captura mais recente e conta só as críticas da janela · mostra severidade, duração formatada e texto da consulta · filtra por severidade e por texto … |
 | `src/components/auth/__tests__/ProtectedRoute.papel.test.tsx` | 6 | ProtectedRoute + papel · mostra carregando enquanto o papel não resolveu, sem  · libera a rota quando o papel chega · usuário visualizador recebe  … |
 | `src/components/contabilidade/contabilizacao-automatica/buildDryRunPayload.test.ts` | 6 | buildDryRunPayload · passa no schema strict (sem lote_quantidade, evento_id uuid) · com ignoreRules envia ignore_rules e continua válido · categoria  … |
-| … +251 linhas — lista completa em `context.json` | | |
+| … +252 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

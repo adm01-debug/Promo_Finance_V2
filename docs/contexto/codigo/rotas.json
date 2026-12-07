@@ -1198,6 +1198,7 @@
     "useConfirm",
     "useConflitoNotifier",
     "useContext",
+    "useCronJobLogs",
     "useEffect",
     "useGateSegurancaCi",
     "useId",
@@ -1251,6 +1252,7 @@
     "useAuth",
     "useConfirm",
     "useConflitoNotifier",
+    "useCronJobLogs",
     "useGateSegurancaCi",
     "useLogAudit",
     "useN8nWorkflowConfigs",
@@ -1290,6 +1292,7 @@
     "ci_security_gate_events",
     "cnpja_cache",
     "contas_pagar",
+    "cron_job_logs",
     "edge_function_logs",
     "frontend_error_logs",
     "frontend_performance_logs",
@@ -1356,7 +1359,7 @@
     "region",
     "status"
    ],
-   "arquivos_puxados": 184
+   "arquivos_puxados": 186
   },
   {
    "protegida": true,
@@ -1812,6 +1815,7 @@
     "useCallback",
     "useConfirm",
     "useContext",
+    "useCronJobLogs",
     "useEffect",
     "useId",
     "useMemo",
@@ -1830,6 +1834,7 @@
    ],
    "hooks_locais": [
     "useConfirm",
+    "useCronJobLogs",
     "useSlowQueryAlerts",
     "useValidacoesIpGeo",
     "useVirtualRows",
@@ -1842,6 +1847,7 @@
     "catalogo_fundamentacao",
     "catalogo_nbs",
     "catalogo_ncm",
+    "cron_job_logs",
     "edge_function_logs",
     "frontend_error_logs",
     "frontend_performance_logs",
@@ -1874,7 +1880,7 @@
     "button",
     "dialog"
    ],
-   "arquivos_puxados": 79
+   "arquivos_puxados": 81
   },
   {
    "protegida": true,
