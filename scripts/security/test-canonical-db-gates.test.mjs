@@ -10,6 +10,8 @@ import {
   ALLOWED_ANON_WRITE_GRANTS,
   ALLOWED_INLINE_TENANT_POLICIES,
   ALLOWED_LITERAL_TRUE_POLICIES,
+  ALLOWED_NULL_EMPRESA_POLICIES,
+  ALLOWED_WRITE_WITHOUT_ROLE_POLICIES,
   EXPECTED_FIXED_POLICIES,
   EXPECTED_FUNCTION_PRIVILEGES,
   REQUIRED_MIGRATIONS,
@@ -19,6 +21,8 @@ import {
   evaluateFunctionPrivileges,
   evaluateInlineTenantPolicies,
   evaluateLiteralTruePolicies,
+  evaluateNullEmpresaPolicies,
+  evaluateWriteWithoutRolePolicies,
   evaluatePerformanceAlertConstraint,
   evaluateRequiredMigrations,
   hasTrueDisjunction,
@@ -173,6 +177,14 @@ test("allowlist de pertencimento inline cobre exatamente o snapshot medido", asy
       qual: "empresa_id IN (SELECT empresa_id FROM user_empresas WHERE user_id = auth.uid() AND ativo)",
       with_check: "",
     })),
+    nullEmpresaPolicies: [],
+    writePolicyRows: ALLOWED_WRITE_WITHOUT_ROLE_POLICIES.map((entry) => ({
+      tablename: entry.tableName,
+      policyname: entry.policyName,
+      cmd: entry.cmd,
+      roles_csv: entry.rolesCsv,
+      tem_papel: false,
+    })),
   });
   const summary = await runCanonicalDbGates({ env: ENV_OK, fetchImpl });
   assert.equal(summary.inlineTenantPolicies.checked, ALLOWED_INLINE_TENANT_POLICIES.length);
@@ -245,6 +257,14 @@ test("runCanonicalDbGates valida snapshot offline consistente", async () => {
       qual: "empresa_id IN (SELECT empresa_id FROM user_empresas WHERE user_id = auth.uid() AND ativo)",
       with_check: "",
     })),
+    nullEmpresaPolicies: [],
+    writePolicyRows: ALLOWED_WRITE_WITHOUT_ROLE_POLICIES.map((entry) => ({
+      tablename: entry.tableName,
+      policyname: entry.policyName,
+      cmd: entry.cmd,
+      roles_csv: entry.rolesCsv,
+      tem_papel: false,
+    })),
     anonWriteGrants: ALLOWED_ANON_WRITE_GRANTS.map((entry) => ({
       tablename: entry.tableName,
       grantee: entry.grantee,
@@ -264,6 +284,8 @@ test("runCanonicalDbGates valida snapshot offline consistente", async () => {
   assert.equal(summary.migrations.checked, 6);
   assert.equal(summary.functions.checked, EXPECTED_FUNCTION_PRIVILEGES.length);
   assert.equal(summary.literalTruePolicies.checked, ALLOWED_LITERAL_TRUE_POLICIES.length);
+  assert.equal(summary.writeWithoutRolePolicies.checked, ALLOWED_WRITE_WITHOUT_ROLE_POLICIES.length);
+  assert.equal(summary.nullEmpresaPolicies.checked, ALLOWED_NULL_EMPRESA_POLICIES.length);
 });
 
 test("runCanonicalDbGates falha fechado em erro HTTP sem vazar token", async () => {
@@ -328,6 +350,14 @@ function snapshotSao() {
       cmd: "ALL",
       qual: "empresa_id IN (SELECT empresa_id FROM user_empresas WHERE user_id = auth.uid() AND ativo)",
       with_check: "",
+    })),
+    nullEmpresaPolicies: [],
+    writePolicyRows: ALLOWED_WRITE_WITHOUT_ROLE_POLICIES.map((entry) => ({
+      tablename: entry.tableName,
+      policyname: entry.policyName,
+      cmd: entry.cmd,
+      roles_csv: entry.rolesCsv,
+      tem_papel: false,
     })),
     anonWriteGrants: ALLOWED_ANON_WRITE_GRANTS.map((entry) => ({
       tablename: entry.tableName,
@@ -419,6 +449,54 @@ test("evaluateLiteralTruePolicies reprova extra, ausência e troca de papel/coma
   evaluateLiteralTruePolicies(
     [{ tableName: "t", policyName: "p", cmd: "SELECT", rolesCsv: "b, a" }],
     [{ tableName: "t", policyName: "p", cmd: "SELECT", rolesCsv: "a,b" }],
+  );
+});
+
+test("evaluateWriteWithoutRolePolicies reprova policy frouxa ao lado de irmã com papel", () => {
+  const rows = [
+    { tableName: "fiscal", policyName: "fiscal_update_com_papel", cmd: "UPDATE", rolesCsv: "authenticated", temPapel: true },
+    { tableName: "fiscal", policyName: "fiscal_update_frouxa", cmd: "UPDATE", rolesCsv: "authenticated", temPapel: false },
+  ];
+  assert.throws(
+    () => evaluateWriteWithoutRolePolicies(rows, []),
+    /fiscal: fiscal_update_frouxa \(UPDATE\).*anula fiscal_update_com_papel \(UPDATE\)/,
+  );
+});
+
+test("evaluateWriteWithoutRolePolicies aprova tabela sem irmã com papel", () => {
+  const rows = [
+    { tableName: "tenant", policyName: "tenant_insert", cmd: "INSERT", rolesCsv: "authenticated", temPapel: false },
+    { tableName: "tenant", policyName: "leitura", cmd: "SELECT", rolesCsv: "authenticated", temPapel: false },
+    { tableName: "outra", policyName: "escrita", cmd: "UPDATE", rolesCsv: "authenticated", temPapel: true },
+  ];
+  assert.equal(evaluateWriteWithoutRolePolicies(rows, []).checked, 3);
+});
+
+test("evaluateWriteWithoutRolePolicies aceita a frouxa da allowlist e reprova quando ela sai dela", () => {
+  const rows = [
+    { tableName: "asaas_config", policyName: "asaas_config_update_admin", cmd: "UPDATE", rolesCsv: "authenticated", temPapel: false },
+    { tableName: "asaas_config", policyName: "asaas_config_manage", cmd: "ALL", rolesCsv: "authenticated", temPapel: true },
+  ];
+  assert.equal(evaluateWriteWithoutRolePolicies(rows).checked, 2);
+  assert.throws(() => evaluateWriteWithoutRolePolicies(rows, []), /asaas_config_update_admin/);
+});
+
+test("evaluateNullEmpresaPolicies exige baseline exato", () => {
+  assert.equal(evaluateNullEmpresaPolicies([]).checked, 0);
+  assert.throws(
+    () =>
+      evaluateNullEmpresaPolicies(
+        [
+          {
+            tableName: "acessos_suspeitos",
+            policyName: "acessos_suspeitos_select",
+            cmd: "SELECT",
+            rolesCsv: "authenticated",
+          },
+        ],
+        [],
+      ),
+    /empresa_id IS NULL fora do baseline/,
   );
 });
 
@@ -533,6 +611,8 @@ test("runCanonicalDbGates reprova cada consulta adulterada do snapshot", async (
     fixedPolicies: [(s) => { s.fixedPolicies[0].qual = "true"; }, /Policies corrigidas divergentes/],
     literalTruePolicies: [(s) => { s.literalTruePolicies.push({ tablename: "clientes", policyname: "aberta", cmd: "ALL", roles_csv: "authenticated" }); }, /literal-true fora do baseline/],
     constraintRows: [(s) => { s.constraintRows = []; }, /performance_alerts_source_check/],
+    nullEmpresaPolicies: [(s) => { s.nullEmpresaPolicies.push({ tablename: "clientes", policyname: "escape_nulo", cmd: "SELECT", roles_csv: "authenticated", qual: "(empresa_id IS NULL) OR empresa_acessivel(empresa_id)" }); }, /empresa_id IS NULL fora do baseline/],
+    writePolicyRows: [(s) => { s.writePolicyRows.push({ tablename: "contas_pagar", policyname: "contas_pagar_aberta", cmd: "UPDATE", roles_csv: "authenticated", tem_papel: false }); s.writePolicyRows.push({ tablename: "contas_pagar", policyname: "contas_pagar_com_papel", cmd: "UPDATE", roles_csv: "authenticated", tem_papel: true }); }, /Policy de escrita sem papel anulando policy com papel/],
     anonWriteGrants: [(s) => { s.anonWriteGrants.push({ tablename: "clientes", grantee: "anon", privilege_type: "DELETE" }); }, /Grants de escrita anônima fora do baseline/],
   };
   await runCanonicalDbGates({ env: ENV_OK, fetchImpl: buildFetchMock(snapshotSao()) });
@@ -587,6 +667,12 @@ function buildFetchMock(payloads) {
     }
     if (query.includes("performance_alerts_source_check")) {
       return jsonResponse(payloads.constraintRows);
+    }
+    if (query.includes("AS tem_papel")) {
+      return jsonResponse(payloads.writePolicyRows);
+    }
+    if (query.includes("empresa_idisnull")) {
+      return jsonResponse(payloads.nullEmpresaPolicies);
     }
     if (query.includes("pg_catalog.btrim(COALESCE(qual, ''))")) {
       return jsonResponse(payloads.literalTruePolicies);
