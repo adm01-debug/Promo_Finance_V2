@@ -193,9 +193,7 @@ describe('useBulkActions', () => {
     ['contas_receber', { status: 'recebido' }, 'Marcar como Concluído'],
     ['alertas', { lido: true, status: 'lido' }, 'Marcar como Lido'],
   ])('mark-done em %s grava o vocabulário da própria tabela', async (tabela, patch, label) => {
-    const { result } = renderHook(() =>
-      useBulkActions({ ...props, tableName: tabela as never }),
-    );
+    const { result } = renderHook(() => useBulkActions({ ...props, tableName: tabela as never }));
 
     act(() => result.current.select('a'));
 
