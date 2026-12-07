@@ -15,85 +15,81 @@
 // Reenvio do dispatcher devolve 200 com `idempotent_replay: true` e o mesmo id,
 // nunca um segundo título.
 
-import { createLogger } from "../_shared/observability.ts";
-import { getRequestId } from "../_shared/correlation.ts";
-import { corsHeadersPara } from "../_shared/cors.ts";
-import { withEdgeObservability } from "../_shared/edge-observability.ts";
-import { segredosIguais } from "../_shared/auth-guard.ts";
-import {
-  type DepsServico,
-  depsServicoPadrao,
-} from "../_shared/handler-deps.ts";
-import { createValidationErrorResponse } from "../_shared/contract-response.ts";
-import { VendaAprovadaSchema } from "../_shared/venda/schemas.ts";
+import { createLogger } from '../_shared/observability.ts';
+import { getRequestId } from '../_shared/correlation.ts';
+import { corsHeadersPara } from '../_shared/cors.ts';
+import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { segredosIguais } from '../_shared/auth-guard.ts';
+import { type DepsServico, depsServicoPadrao } from '../_shared/handler-deps.ts';
+import { createValidationErrorResponse } from '../_shared/contract-response.ts';
+import { VendaAprovadaSchema } from '../_shared/venda/schemas.ts';
 import {
   chaveIdempotencia,
   dataVencimento,
   descricaoDoTitulo,
   valorDoTitulo,
-} from "../_shared/venda/regras.ts";
+} from '../_shared/venda/regras.ts';
 
 const MAX_BODY_BYTES = 64 * 1024;
 
 async function hmacHex(secret: string, body: string): Promise<string> {
   const enc = new TextEncoder();
   const key = await crypto.subtle.importKey(
-    "raw",
+    'raw',
     enc.encode(secret),
-    { name: "HMAC", hash: "SHA-256" },
+    { name: 'HMAC', hash: 'SHA-256' },
     false,
-    ["sign"],
+    ['sign']
   );
-  const sig = await crypto.subtle.sign("HMAC", key, enc.encode(body));
+  const sig = await crypto.subtle.sign('HMAC', key, enc.encode(body));
   return Array.from(new Uint8Array(sig))
-    .map((b) => b.toString(16).padStart(2, "0"))
-    .join("");
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('');
 }
 
 function responder(req: Request, status: number, body: unknown): Response {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { ...corsHeadersPara(req), "Content-Type": "application/json" },
+    headers: { ...corsHeadersPara(req), 'Content-Type': 'application/json' },
   });
 }
 
 async function processar(req: Request, deps: DepsServico): Promise<Response> {
-  if (req.method === "OPTIONS") {
+  if (req.method === 'OPTIONS') {
     return new Response(null, { headers: corsHeadersPara(req) });
   }
-  if (req.method !== "POST") {
-    return responder(req, 405, { ok: false, error: "method_not_allowed" });
+  if (req.method !== 'POST') {
+    return responder(req, 405, { ok: false, error: 'method_not_allowed' });
   }
 
-  const logger = createLogger("receber-venda-aprovada", getRequestId(req));
+  const logger = createLogger('receber-venda-aprovada', getRequestId(req));
   const t0 = Date.now();
 
-  const secret = deps.env("CHAMPIONS_VENDA_WEBHOOK_SECRET");
+  const secret = deps.env('CHAMPIONS_VENDA_WEBHOOK_SECRET');
   if (!secret) {
-    logger.error("secret_missing", {
-      error_message: "CHAMPIONS_VENDA_WEBHOOK_SECRET ausente",
+    logger.error('secret_missing', {
+      error_message: 'CHAMPIONS_VENDA_WEBHOOK_SECRET ausente',
     });
     await logger.flush();
     // Fail-closed: sem segredo configurado não aceita nada.
-    return responder(req, 503, { ok: false, error: "secret_not_configured" });
+    return responder(req, 503, { ok: false, error: 'secret_not_configured' });
   }
 
   const rawBody = await req.text();
   if (rawBody.length > MAX_BODY_BYTES) {
-    return responder(req, 413, { ok: false, error: "payload_too_large" });
+    return responder(req, 413, { ok: false, error: 'payload_too_large' });
   }
 
-  const header = req.headers.get("x-webhook-signature") ?? "";
+  const header = req.headers.get('x-webhook-signature') ?? '';
   if (!header) {
-    return responder(req, 401, { ok: false, error: "hmac_missing" });
+    return responder(req, 401, { ok: false, error: 'hmac_missing' });
   }
   const esperado = await hmacHex(secret, rawBody);
-  const recebido = (header.startsWith("sha256=") ? header.slice(7) : header)
-    .toLowerCase();
+  const recebido = (header.startsWith('sha256=') ? header.slice(7) : header).toLowerCase();
   if (!segredosIguais(esperado, recebido)) {
-    logger.warn("hmac_mismatch", { status_code: 401 });
+    logger.warn('hmac_mismatch', { status_code: 401 });
     await logger.flush();
-    return responder(req, 401, { ok: false, error: "hmac_mismatch" });
+    return responder(req, 401, { ok: false, error: 'hmac_mismatch' });
   }
 
   let parsed: unknown;
@@ -102,9 +98,9 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
   } catch {
     // E-165: corpo ilegível cai no mesmo envelope de validação (422).
     return createValidationErrorResponse(
-      [{ path: "$", message: "JSON inválido", code: "invalid_json" }],
+      [{ path: '$', message: 'JSON inválido', code: 'invalid_json' }],
       corsHeadersPara(req),
-      "Payload inválido",
+      'Payload inválido'
     );
   }
 
@@ -114,13 +110,13 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
     return createValidationErrorResponse(
       validation.error,
       corsHeadersPara(req),
-      "Payload invalido",
+      'Payload invalido'
     );
   }
 
   const { correlation_key, payload } = validation.data;
   // Aceita as duas grafias do envelope (`os_id` e `pedido_id`).
-  const idPedido: string = payload.os_id ?? payload.pedido_id ?? "";
+  const idPedido: string = payload.os_id ?? payload.pedido_id ?? '';
   const numeroPedido = payload.os_number ?? payload.pedido_numero ?? null;
   const referencia = chaveIdempotencia(idPedido, validation.data.event);
   const admin = deps.supabase();
@@ -129,48 +125,47 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
 
   // Reenvio do dispatcher: devolve o título que já existe, não cria outro.
   const { data: existente, error: erroConsulta } = await admin
-    .from("contas_receber")
-    .select("id, valor, data_vencimento, status")
-    .eq("referencia_externa", referencia)
+    .from('contas_receber')
+    .select('id, valor, data_vencimento, status')
+    .eq('referencia_externa', referencia)
     .maybeSingle();
   if (erroConsulta) {
-    logger.error("consulta_falhou", { error_message: erroConsulta.message });
+    logger.error('consulta_falhou', { error_message: erroConsulta.message });
     await logger.flush();
-    return responder(req, 500, { ok: false, error: "query_failed" });
+    return responder(req, 500, { ok: false, error: 'query_failed' });
   }
   if (existente) {
     // Reenvio legítimo: o pedido mudou de valor ou de vencimento antes do
     // pagamento. Título ainda pendente acompanha; título já recebido (ou em
     // qualquer outro status) não é tocado — depois do recebimento o Finance é
     // a verdade, não o Champions.
-    if (existente.status === "pendente") {
-      const mudou = Number(existente.valor) !== valor ||
-        existente.data_vencimento !== vencimento;
+    if (existente.status === 'pendente') {
+      const mudou = Number(existente.valor) !== valor || existente.data_vencimento !== vencimento;
       if (mudou) {
         const { error: erroUpdate } = await admin
-          .from("contas_receber")
+          .from('contas_receber')
           .update({ valor, data_vencimento: vencimento })
-          .eq("id", existente.id);
+          .eq('id', existente.id);
         if (erroUpdate) {
-          logger.error("update_falhou", { error_message: erroUpdate.message });
+          logger.error('update_falhou', { error_message: erroUpdate.message });
           await logger.flush();
-          return responder(req, 500, { ok: false, error: "update_failed" });
+          return responder(req, 500, { ok: false, error: 'update_failed' });
         }
-        logger.info("titulo_pendente_atualizado", { status_code: 200 });
+        logger.info('titulo_pendente_atualizado', { status_code: 200 });
         await logger.flush();
         return responder(req, 200, {
           ok: true,
-          status: "updated",
+          status: 'updated',
           conta_receber_id: existente.id,
           correlation_key,
         });
       }
     }
-    logger.info("idempotent_replay", { status_code: 200 });
+    logger.info('idempotent_replay', { status_code: 200 });
     await logger.flush();
     return responder(req, 200, {
       ok: true,
-      status: "idempotent_replay",
+      status: 'idempotent_replay',
       conta_receber_id: existente.id,
       correlation_key,
     });
@@ -178,11 +173,11 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
 
   // Vincula ao cadastro do Finance quando o CNPJ já existe lá.
   let clienteId: string | null = null;
-  const cnpj = (payload.cnpj ?? payload.cliente?.cnpj ?? "").replace(/\D/g, "");
+  const cnpj = (payload.cnpj ?? payload.cliente?.cnpj ?? '').replace(/\D/g, '');
   if (cnpj) {
     const { data } = await admin
-      .from("clientes")
-      .select("id")
+      .from('clientes')
+      .select('id')
       .or(`cnpj.eq.${cnpj},cnpj_cpf.eq.${cnpj}`)
       .limit(1)
       .maybeSingle();
@@ -190,59 +185,59 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
   }
 
   const { data: criada, error: insertError } = await admin
-    .from("contas_receber")
+    .from('contas_receber')
     .insert({
       descricao: descricaoDoTitulo(payload),
       valor,
       data_vencimento: vencimento,
-      status: "pendente",
+      status: 'pendente',
       cliente_id: clienteId,
       referencia_externa: referencia,
-      origem: "promo_champions",
+      origem: 'promo_champions',
       correlation_key,
       pedido_numero: numeroPedido,
     })
-    .select("id")
+    .select('id')
     .single();
 
   if (insertError) {
     // Corrida de dois dispatchers: o índice único resolve; devolve replay.
-    if (insertError.code === "23505") {
+    if (insertError.code === '23505') {
       const { data: concorrente } = await admin
-        .from("contas_receber")
-        .select("id")
-        .eq("referencia_externa", referencia)
+        .from('contas_receber')
+        .select('id')
+        .eq('referencia_externa', referencia)
         .maybeSingle();
       return responder(req, 200, {
         ok: true,
-        status: "idempotent_replay",
+        status: 'idempotent_replay',
         conta_receber_id: concorrente?.id ?? null,
         correlation_key,
       });
     }
-    logger.error("insert_falhou", { error_message: insertError.message });
+    logger.error('insert_falhou', { error_message: insertError.message });
     await logger.flush();
     return responder(req, 500, {
       ok: false,
-      error: "insert_failed",
+      error: 'insert_failed',
       detail: insertError.message,
     });
   }
 
   // Traço do recebimento (PR #770): qual pedido do Champions virou qual título.
   // Falha aqui não desfaz o título — fica no log.
-  const { error: tracoErro } = await admin.from("vendas_recebidas").insert({
+  const { error: tracoErro } = await admin.from('vendas_recebidas').insert({
     correlation_key,
     pedido_id: idPedido,
     pedido_numero: numeroPedido,
     conta_receber_id: criada.id,
     payload: payload as unknown as Record<string, unknown>,
   });
-  if (tracoErro && tracoErro.code !== "23505") {
-    logger.warn("traco_falhou", { error_message: tracoErro.message });
+  if (tracoErro && tracoErro.code !== '23505') {
+    logger.warn('traco_falhou', { error_message: tracoErro.message });
   }
 
-  logger.info("venda_aprovada_recebida", {
+  logger.info('venda_aprovada_recebida', {
     status_code: 201,
     duration_ms: Date.now() - t0,
   });
@@ -250,7 +245,7 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
 
   return responder(req, 201, {
     ok: true,
-    status: "created",
+    status: 'created',
     conta_receber_id: criada.id,
     valor,
     data_vencimento: vencimento,
@@ -267,5 +262,5 @@ export function createHandler(deps: DepsServico = depsServicoPadrao) {
 export const handler = createHandler();
 
 if (import.meta.main) {
-  Deno.serve(withEdgeObservability("receber-venda-aprovada", handler));
+  Deno.serve(withEdgeObservability('receber-venda-aprovada', handler));
 }

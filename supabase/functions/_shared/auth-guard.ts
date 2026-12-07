@@ -23,16 +23,11 @@
  * equivalente a não autenticar nada.
  */
 
-import {
-  createClient,
-  type SupabaseClient,
-} from "npm:@supabase/supabase-js@2.49.4";
-import { corsHeadersPara } from "./cors.ts";
+import { createClient, type SupabaseClient } from 'npm:@supabase/supabase-js@2.49.4';
+import { corsHeadersPara } from './cors.ts';
 
 /** Headers CORS por requisição — ecoa o Origin permitido (allowlist em cors.ts). */
-export function corsHeadersComSegredoPara(
-  req: Request,
-): Record<string, string> {
+export function corsHeadersComSegredoPara(req: Request): Record<string, string> {
   return corsHeadersPara(req);
 }
 
@@ -41,29 +36,28 @@ export function corsHeadersComSegredoPara(
  * que ecoa o Origin permitido da requisição.
  */
 export const corsHeadersComSegredo: Record<string, string> = corsHeadersPara(
-  new Request("https://edge.internal/"),
+  new Request('https://edge.internal/')
 );
 
 function respostaErro(
   req: Request | null | undefined,
   status: number,
   code: string,
-  message: string,
+  message: string
 ): Response {
   const headers = req ? corsHeadersComSegredoPara(req) : corsHeadersComSegredo;
   return new Response(JSON.stringify({ error: code, message }), {
     status,
-    headers: { ...headers, "Content-Type": "application/json" },
+    headers: { ...headers, 'Content-Type': 'application/json' },
   });
 }
 
 function extrairBearer(req: Request): string | null {
-  const raw = req.headers.get("Authorization") ??
-    req.headers.get("authorization");
+  const raw = req.headers.get('Authorization') ?? req.headers.get('authorization');
   if (!raw) return null;
   const [scheme, ...resto] = raw.trim().split(/\s+/);
-  if (scheme.toLowerCase() !== "bearer") return null;
-  const token = resto.join("");
+  if (scheme.toLowerCase() !== 'bearer') return null;
+  const token = resto.join('');
   return token.length > 0 ? token : null;
 }
 
@@ -77,7 +71,7 @@ function extrairBearer(req: Request): string | null {
  */
 export function segredosIguais(
   a: string | null | undefined,
-  b: string | null | undefined,
+  b: string | null | undefined
 ): boolean {
   if (!a || !b || a.length !== b.length) return false;
   let diff = 0;
@@ -94,10 +88,12 @@ export interface UsuarioAutenticado {
   clientDoUsuario: SupabaseClient;
 }
 
-export type ResultadoGuard<T> = { ok: true; dados: T } | {
-  ok: false;
-  resposta: Response;
-};
+export type ResultadoGuard<T> =
+  | { ok: true; dados: T }
+  | {
+      ok: false;
+      resposta: Response;
+    };
 
 /**
  * Exige um usuário autenticado do app.
@@ -106,24 +102,17 @@ export type ResultadoGuard<T> = { ok: true; dados: T } | {
  * decodificar o JWT. Decodificar sem verificar assinatura aceitaria qualquer
  * token forjado — um erro comum e fatal nesse tipo de função.
  */
-export async function exigirUsuario(
-  req: Request,
-): Promise<ResultadoGuard<UsuarioAutenticado>> {
+export async function exigirUsuario(req: Request): Promise<ResultadoGuard<UsuarioAutenticado>> {
   const token = extrairBearer(req);
-  const anonKey = Deno.env.get("SUPABASE_ANON_KEY") ?? "";
-  const url = Deno.env.get("SUPABASE_URL") ?? "";
+  const anonKey = Deno.env.get('SUPABASE_ANON_KEY') ?? '';
+  const url = Deno.env.get('SUPABASE_URL') ?? '';
 
   // O anon key também chega como Bearer quando o usuário está deslogado.
   // Tratamos isso como "sem sessão" e não como tentativa de fraude.
   if (!token || segredosIguais(token, anonKey)) {
     return {
       ok: false,
-      resposta: respostaErro(
-        req,
-        401,
-        "nao_autenticado",
-        "Sessão ausente ou inválida.",
-      ),
+      resposta: respostaErro(req, 401, 'nao_autenticado', 'Sessão ausente ou inválida.'),
     };
   }
 
@@ -136,12 +125,7 @@ export async function exigirUsuario(
   if (error || !data?.user) {
     return {
       ok: false,
-      resposta: respostaErro(
-        req,
-        401,
-        "nao_autenticado",
-        "Sessão ausente ou inválida.",
-      ),
+      resposta: respostaErro(req, 401, 'nao_autenticado', 'Sessão ausente ou inválida.'),
     };
   }
 
@@ -162,11 +146,9 @@ export async function exigirUsuario(
  */
 function payloadJwt(token: string): Record<string, unknown> | null {
   try {
-    const parte = token.split(".")[1];
+    const parte = token.split('.')[1];
     if (!parte) return null;
-    return JSON.parse(
-      atob(parte.replace(/-/g, "+").replace(/_/g, "/")),
-    ) as Record<string, unknown>;
+    return JSON.parse(atob(parte.replace(/-/g, '+').replace(/_/g, '/'))) as Record<string, unknown>;
   } catch {
     return null;
   }
@@ -179,14 +161,11 @@ function payloadJwt(token: string): Record<string, unknown> | null {
  * comportamento atual se mantém — ligar antes de todos os admins terem TOTP
  * cadastrado trancaria o acesso.
  */
-export function mfaAdminInsuficiente(
-  papeis: readonly string[],
-  token: string,
-): boolean {
-  if (Deno.env.get("MFA_ADMIN_ENFORCED") !== "true") return false;
-  if (!papeis.includes("admin")) return false;
-  const aal = payloadJwt(token)?.["aal"];
-  return aal !== "aal2";
+export function mfaAdminInsuficiente(papeis: readonly string[], token: string): boolean {
+  if (Deno.env.get('MFA_ADMIN_ENFORCED') !== 'true') return false;
+  if (!papeis.includes('admin')) return false;
+  const aal = payloadJwt(token)?.['aal'];
+  return aal !== 'aal2';
 }
 
 /**
@@ -196,7 +175,7 @@ export function mfaAdminInsuficiente(
  */
 export async function exigirPapel(
   req: Request,
-  papeis: readonly string[],
+  papeis: readonly string[]
 ): Promise<ResultadoGuard<UsuarioAutenticado>> {
   const auth = await exigirUsuario(req);
   if (!auth.ok) return auth;
@@ -207,48 +186,41 @@ export async function exigirPapel(
       resposta: respostaErro(
         req,
         403,
-        "mfa_requerido",
-        "Esta operação exige segundo fator (TOTP) ativo na sessão.",
+        'mfa_requerido',
+        'Esta operação exige segundo fator (TOTP) ativo na sessão.'
       ),
     };
   }
 
   const admin = clientDeServico();
   const { data, error } = await admin
-    .from("user_roles")
-    .select("role, expires_at")
-    .eq("user_id", auth.dados.userId)
-    .eq("is_active", true);
+    .from('user_roles')
+    .select('role, expires_at')
+    .eq('user_id', auth.dados.userId)
+    .eq('is_active', true);
 
   if (error) {
     return {
       ok: false,
-      resposta: respostaErro(
-        req,
-        500,
-        "erro_autorizacao",
-        "Falha ao validar permissões.",
-      ),
+      resposta: respostaErro(req, 500, 'erro_autorizacao', 'Falha ao validar permissões.'),
     };
   }
 
   const agora = Date.now();
-  const possui = (data ?? []).some(
-    (linha: { role: string; expires_at?: string | null }) => {
-      if (!papeis.includes(linha.role)) return false;
-      if (!linha.expires_at) return true;
-      const expiraEm = Date.parse(linha.expires_at);
-      return Number.isFinite(expiraEm) && expiraEm > agora;
-    },
-  );
+  const possui = (data ?? []).some((linha: { role: string; expires_at?: string | null }) => {
+    if (!papeis.includes(linha.role)) return false;
+    if (!linha.expires_at) return true;
+    const expiraEm = Date.parse(linha.expires_at);
+    return Number.isFinite(expiraEm) && expiraEm > agora;
+  });
   if (!possui) {
     return {
       ok: false,
       resposta: respostaErro(
         req,
         403,
-        "sem_permissao",
-        "Permissão insuficiente para esta operação.",
+        'sem_permissao',
+        'Permissão insuficiente para esta operação.'
       ),
     };
   }
@@ -259,9 +231,9 @@ export async function exigirPapel(
 /** Client com service role — só deve ser criado DEPOIS de um guard aprovar a chamada. */
 export function clientDeServico(): SupabaseClient {
   return createClient(
-    Deno.env.get("SUPABASE_URL") ?? "",
-    Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "",
-    { auth: { persistSession: false, autoRefreshToken: false } },
+    Deno.env.get('SUPABASE_URL') ?? '',
+    Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '',
+    { auth: { persistSession: false, autoRefreshToken: false } }
   );
 }
 
@@ -274,7 +246,7 @@ async function segredoInterno(
   deps?: {
     supabase: () => SupabaseClient;
     env: (nome: string) => string | undefined;
-  },
+  }
 ): Promise<string | null> {
   const agora = Date.now();
   const emCache = cacheSegredos.get(chave);
@@ -291,12 +263,11 @@ async function segredoInterno(
     return doAmbiente;
   }
 
-  const { data, error } =
-    await (deps?.supabase ? deps.supabase() : clientDeServico())
-      .from("integration_secrets")
-      .select("valor")
-      .eq("chave", chave)
-      .maybeSingle();
+  const { data, error } = await (deps?.supabase ? deps.supabase() : clientDeServico())
+    .from('integration_secrets')
+    .select('valor')
+    .eq('chave', chave)
+    .maybeSingle();
 
   if (error || !data?.valor) return null;
   cacheSegredos.set(chave, {
@@ -308,7 +279,7 @@ async function segredoInterno(
 
 export interface ChamadaInterna {
   /** Como o chamador provou ser interno. Útil para auditoria. */
-  origem: "service_role" | "segredo_cron";
+  origem: 'service_role' | 'segredo_cron';
 }
 
 /**
@@ -320,30 +291,26 @@ export interface ChamadaInterna {
  */
 export async function exigirChamadaInterna(
   req: Request,
-  chaveSegredo = "internal_jobs",
+  chaveSegredo = 'internal_jobs',
   deps?: {
     supabase: () => SupabaseClient;
     env: (nome: string) => string | undefined;
-  },
+  }
 ): Promise<ResultadoGuard<ChamadaInterna>> {
   const getEnv = deps?.env ?? ((nome: string) => Deno.env.get(nome));
-  const serviceKey = getEnv("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+  const serviceKey = getEnv('SUPABASE_SERVICE_ROLE_KEY') ?? '';
   const bearer = extrairBearer(req);
-  const apikey = req.headers.get("apikey");
+  const apikey = req.headers.get('apikey');
 
-  if (
-    serviceKey &&
-    (segredosIguais(bearer, serviceKey) || segredosIguais(apikey, serviceKey))
-  ) {
-    return { ok: true, dados: { origem: "service_role" } };
+  if (serviceKey && (segredosIguais(bearer, serviceKey) || segredosIguais(apikey, serviceKey))) {
+    return { ok: true, dados: { origem: 'service_role' } };
   }
 
-  const enviado = req.headers.get("x-cron-secret") ??
-    req.headers.get("x-internal-secret");
+  const enviado = req.headers.get('x-cron-secret') ?? req.headers.get('x-internal-secret');
   if (enviado) {
     const esperado = await segredoInterno(chaveSegredo, getEnv, deps);
     if (esperado && segredosIguais(enviado, esperado)) {
-      return { ok: true, dados: { origem: "segredo_cron" } };
+      return { ok: true, dados: { origem: 'segredo_cron' } };
     }
   }
 
@@ -352,8 +319,8 @@ export async function exigirChamadaInterna(
     resposta: respostaErro(
       req,
       401,
-      "chamada_nao_autorizada",
-      "Endpoint restrito a automações internas.",
+      'chamada_nao_autorizada',
+      'Endpoint restrito a automações internas.'
     ),
   };
 }
@@ -364,20 +331,18 @@ export async function exigirChamadaInterna(
  */
 export async function exigirInternaOuUsuario(
   req: Request,
-  chaveSegredo = "internal_jobs",
-): Promise<
-  ResultadoGuard<{ origem: "interna" | "usuario"; userId: string | null }>
-> {
+  chaveSegredo = 'internal_jobs'
+): Promise<ResultadoGuard<{ origem: 'interna' | 'usuario'; userId: string | null }>> {
   const interna = await exigirChamadaInterna(req, chaveSegredo);
   if (interna.ok) {
-    return { ok: true, dados: { origem: "interna", userId: null } };
+    return { ok: true, dados: { origem: 'interna', userId: null } };
   }
 
   const usuario = await exigirUsuario(req);
   if (usuario.ok) {
     return {
       ok: true,
-      dados: { origem: "usuario", userId: usuario.dados.userId },
+      dados: { origem: 'usuario', userId: usuario.dados.userId },
     };
   }
 
@@ -392,32 +357,24 @@ export async function exigirInternaOuUsuario(
 export async function exigirInternaOuUsuarioComPapel(
   req: Request,
   papeis: readonly string[],
-  mensagemPapel: string,
+  mensagemPapel: string
 ): Promise<
-  ResultadoGuard<
-    {
-      supabase: SupabaseClient;
-      origem: "interna" | "usuario";
-      userId: string | null;
-    }
-  >
+  ResultadoGuard<{
+    supabase: SupabaseClient;
+    origem: 'interna' | 'usuario';
+    userId: string | null;
+  }>
 > {
   const guard = await exigirInternaOuUsuario(req);
   if (!guard.ok) return { ok: false, resposta: guard.resposta };
 
   const supabase = createClient(
-    Deno.env.get("SUPABASE_URL")!,
-    Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+    Deno.env.get('SUPABASE_URL')!,
+    Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
   );
 
-  if (guard.dados.origem === "usuario" && guard.dados.userId) {
-    const acesso = await exigirAlgumPapel(
-      supabase,
-      req,
-      guard.dados.userId,
-      papeis,
-      mensagemPapel,
-    );
+  if (guard.dados.origem === 'usuario' && guard.dados.userId) {
+    const acesso = await exigirAlgumPapel(supabase, req, guard.dados.userId, papeis, mensagemPapel);
     if (acesso) return { ok: false, resposta: acesso };
   }
 
@@ -443,15 +400,13 @@ export async function exigirInternaOuUsuarioComPapel(
 // `empresa_id` vindo do cliente precisa passar por aqui antes de tocar em dados.
 
 /** Empresas às quais o usuário está ativamente vinculado. */
-export async function empresasDoUsuario(
-  userId: string,
-): Promise<string[] | null> {
+export async function empresasDoUsuario(userId: string): Promise<string[] | null> {
   const admin = clientDeServico();
   const { data, error } = await admin
-    .from("user_empresas")
-    .select("empresa_id")
-    .eq("user_id", userId)
-    .eq("ativo", true);
+    .from('user_empresas')
+    .select('empresa_id')
+    .eq('user_id', userId)
+    .eq('ativo', true);
 
   if (error) return null;
   return (data ?? [])
@@ -472,19 +427,14 @@ export async function empresasDoUsuario(
 export async function exigirVinculoEmpresa(
   userId: string,
   empresaId: string | null | undefined,
-  req?: Request,
+  req?: Request
 ): Promise<ResultadoGuard<{ empresaId: string; empresaIds: string[] }>> {
   const vinculadas = await empresasDoUsuario(userId);
 
   if (vinculadas === null) {
     return {
       ok: false,
-      resposta: respostaErro(
-        req,
-        500,
-        "erro_autorizacao",
-        "Falha ao validar vínculo de empresa.",
-      ),
+      resposta: respostaErro(req, 500, 'erro_autorizacao', 'Falha ao validar vínculo de empresa.'),
     };
   }
 
@@ -494,8 +444,8 @@ export async function exigirVinculoEmpresa(
       resposta: respostaErro(
         req,
         403,
-        "sem_empresa",
-        "Usuário não está vinculado a nenhuma empresa.",
+        'sem_empresa',
+        'Usuário não está vinculado a nenhuma empresa.'
       ),
     };
   }
@@ -512,8 +462,8 @@ export async function exigirVinculoEmpresa(
       resposta: respostaErro(
         req,
         400,
-        "empresa_obrigatoria",
-        "Informe empresa_id: o usuário está vinculado a mais de uma empresa.",
+        'empresa_obrigatoria',
+        'Informe empresa_id: o usuário está vinculado a mais de uma empresa.'
       ),
     };
   }
@@ -523,12 +473,7 @@ export async function exigirVinculoEmpresa(
     // de terceiro: não confirmamos a existência de tenants alheios.
     return {
       ok: false,
-      resposta: respostaErro(
-        req,
-        403,
-        "sem_permissao_empresa",
-        "Sem permissão para esta empresa.",
-      ),
+      resposta: respostaErro(req, 403, 'sem_permissao_empresa', 'Sem permissão para esta empresa.'),
     };
   }
 
@@ -544,37 +489,35 @@ export async function exigirAdminOuVinculo(
   supabase: SupabaseClient,
   req: Request,
   userId: string,
-  empresaId: string | null | undefined,
+  empresaId: string | null | undefined
 ): Promise<Response | null> {
   const cors = corsHeadersPara(req);
   // Consulta direta em vez de has_role: a RPC vigente só filtra is_active e
   // manteria como admin uma atribuição com expires_at já vencido.
   const { data: adminRows, error: adminErr } = await supabase
-    .from("user_roles")
-    .select("expires_at")
-    .eq("user_id", userId)
-    .eq("role", "admin")
-    .eq("is_active", true);
+    .from('user_roles')
+    .select('expires_at')
+    .eq('user_id', userId)
+    .eq('role', 'admin')
+    .eq('is_active', true);
   if (adminErr) throw adminErr;
-  const isAdmin = (adminRows ?? []).some(
-    (linha: { expires_at?: string | null }) => {
-      if (!linha.expires_at) return true;
-      const expiraEm = Date.parse(linha.expires_at);
-      return Number.isFinite(expiraEm) && expiraEm > Date.now();
-    },
-  );
+  const isAdmin = (adminRows ?? []).some((linha: { expires_at?: string | null }) => {
+    if (!linha.expires_at) return true;
+    const expiraEm = Date.parse(linha.expires_at);
+    return Number.isFinite(expiraEm) && expiraEm > Date.now();
+  });
   if (isAdmin) {
     const token = extrairBearer(req);
-    if (token && mfaAdminInsuficiente(["admin"], token)) {
+    if (token && mfaAdminInsuficiente(['admin'], token)) {
       return new Response(
         JSON.stringify({
-          error: "mfa_requerido",
-          message: "Esta operação exige segundo fator (TOTP) ativo na sessão.",
+          error: 'mfa_requerido',
+          message: 'Esta operação exige segundo fator (TOTP) ativo na sessão.',
         }),
         {
           status: 403,
-          headers: { ...cors, "Content-Type": "application/json" },
-        },
+          headers: { ...cors, 'Content-Type': 'application/json' },
+        }
       );
     }
     return null;
@@ -582,26 +525,23 @@ export async function exigirAdminOuVinculo(
   if (!empresaId) {
     return new Response(
       JSON.stringify({
-        error: "Apenas admin pode rodar para todas as empresas",
+        error: 'Apenas admin pode rodar para todas as empresas',
       }),
-      { status: 403, headers: { ...cors, "Content-Type": "application/json" } },
+      { status: 403, headers: { ...cors, 'Content-Type': 'application/json' } }
     );
   }
   const { data: vinculo } = await supabase
-    .from("user_empresas")
-    .select("id")
-    .eq("user_id", userId)
-    .eq("empresa_id", empresaId)
-    .eq("ativo", true)
+    .from('user_empresas')
+    .select('id')
+    .eq('user_id', userId)
+    .eq('empresa_id', empresaId)
+    .eq('ativo', true)
     .maybeSingle();
   if (!vinculo) {
-    return new Response(
-      JSON.stringify({ error: "Sem permissão para esta empresa" }),
-      {
-        status: 403,
-        headers: { ...cors, "Content-Type": "application/json" },
-      },
-    );
+    return new Response(JSON.stringify({ error: 'Sem permissão para esta empresa' }), {
+      status: 403,
+      headers: { ...cors, 'Content-Type': 'application/json' },
+    });
   }
   return null;
 }
@@ -616,13 +556,13 @@ export async function exigirAlgumPapel(
   req: Request,
   userId: string,
   papeis: readonly string[],
-  mensagem = "Permissão insuficiente para esta operação",
+  mensagem = 'Permissão insuficiente para esta operação'
 ): Promise<Response | null> {
   const { data: roles, error } = await supabase
-    .from("user_roles")
-    .select("role, expires_at")
-    .eq("user_id", userId)
-    .eq("is_active", true);
+    .from('user_roles')
+    .select('role, expires_at')
+    .eq('user_id', userId)
+    .eq('is_active', true);
   if (error) throw error;
   const agora = Date.now();
   const efetivos = (roles ?? [])
@@ -641,23 +581,23 @@ export async function exigirAlgumPapel(
     if (token && mfaAdminInsuficiente(efetivos, token)) {
       return new Response(
         JSON.stringify({
-          error: "mfa_requerido",
-          message: "Esta operação exige segundo fator (TOTP) ativo na sessão.",
+          error: 'mfa_requerido',
+          message: 'Esta operação exige segundo fator (TOTP) ativo na sessão.',
         }),
         {
           status: 403,
           headers: {
             ...corsHeadersPara(req),
-            "Content-Type": "application/json",
+            'Content-Type': 'application/json',
           },
-        },
+        }
       );
     }
     return null;
   }
   return new Response(JSON.stringify({ error: mensagem }), {
     status: 403,
-    headers: { ...corsHeadersPara(req), "Content-Type": "application/json" },
+    headers: { ...corsHeadersPara(req), 'Content-Type': 'application/json' },
   });
 }
 
@@ -667,12 +607,8 @@ export async function exigirAlgumPapel(
  */
 export async function exigirUsuarioComEmpresa(
   req: Request,
-  empresaId: string | null | undefined,
-): Promise<
-  ResultadoGuard<
-    UsuarioAutenticado & { empresaId: string; empresaIds: string[] }
-  >
-> {
+  empresaId: string | null | undefined
+): Promise<ResultadoGuard<UsuarioAutenticado & { empresaId: string; empresaIds: string[] }>> {
   const auth = await exigirUsuario(req);
   if (!auth.ok) return auth;
 

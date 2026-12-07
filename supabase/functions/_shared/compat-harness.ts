@@ -7,10 +7,7 @@
  * equivalente e exige o MESMO efeito no banco — v1 que deixa de produzir o
  * efeito da v2 quebra cliente antigo sem nenhum 4xx para avisar.
  */
-import {
-  assert,
-  assertEquals,
-} from "https://deno.land/std@0.224.0/assert/mod.ts";
+import { assert, assertEquals } from 'https://deno.land/std@0.224.0/assert/mod.ts';
 
 export interface ChamadaDb {
   metodo: string;
@@ -34,7 +31,7 @@ export interface FixtureCompat {
 }
 
 function urlDe(input: string | URL | Request): URL {
-  if (typeof input === "string") return new URL(input);
+  if (typeof input === 'string') return new URL(input);
   return input instanceof URL ? input : new URL(input.url);
 }
 
@@ -50,7 +47,7 @@ function corpoJson(texto: string | null): unknown {
 function json(corpo: unknown, status = 200): Response {
   return new Response(JSON.stringify(corpo), {
     status,
-    headers: { "Content-Type": "application/json" },
+    headers: { 'Content-Type': 'application/json' },
   });
 }
 
@@ -58,43 +55,43 @@ function json(corpo: unknown, status = 200): Response {
 export async function executarComBancoFalso(
   handler: (req: Request) => Promise<Response>,
   req: Request,
-  linhas: Record<string, unknown> = {},
+  linhas: Record<string, unknown> = {}
 ): Promise<{ status: number; corpo: unknown; chamadas: ChamadaDb[] }> {
   const chamadas: ChamadaDb[] = [];
   const original = globalThis.fetch;
-  globalThis.fetch = async (
-    input: string | URL | Request,
-    init?: RequestInit,
-  ) => {
+  globalThis.fetch = async (input: string | URL | Request, init?: RequestInit) => {
     const url = urlDe(input);
     const metodo = (
-      init?.method ?? (input instanceof Request ? input.method : "GET")
+      init?.method ?? (input instanceof Request ? input.method : 'GET')
     ).toUpperCase();
-    const bruto = typeof init?.body === "string"
-      ? init.body
-      : input instanceof Request
-      ? await input.clone().text()
-      : null;
-    const recurso = url.pathname.replace(/^\/rest\/v1\//, "");
+    const bruto =
+      typeof init?.body === 'string'
+        ? init.body
+        : input instanceof Request
+          ? await input.clone().text()
+          : null;
+    const recurso = url.pathname.replace(/^\/rest\/v1\//, '');
     const filtros = [...url.searchParams.entries()]
       .map(([k, v]) => `${k}=${v}`)
       .sort()
-      .join("&");
+      .join('&');
     chamadas.push({ metodo, recurso, filtros, corpo: corpoJson(bruto) });
 
-    if (recurso === "rpc/rate_limit_check") {
+    if (recurso === 'rpc/rate_limit_check') {
       return json({ permitido: true, contagem: 1 });
     }
-    if (recurso === "rpc/webhook_claim") {
-      return json([{
-        id: "claim-1",
-        status: "processing",
-        attempts: 1,
-        already_processed: false,
-      }]);
+    if (recurso === 'rpc/webhook_claim') {
+      return json([
+        {
+          id: 'claim-1',
+          status: 'processing',
+          attempts: 1,
+          already_processed: false,
+        },
+      ]);
     }
-    if (recurso.startsWith("rpc/")) return json(null);
-    if (metodo === "GET") return json(linhas[recurso] ?? null);
+    if (recurso.startsWith('rpc/')) return json(null);
+    if (metodo === 'GET') return json(linhas[recurso] ?? null);
     return json(null, 201);
   };
   try {
@@ -110,21 +107,16 @@ export async function executarComBancoFalso(
 }
 
 /** Lê as fixtures `__contracts__/v1/*.json` de uma função. */
-export async function lerFixtures(
-  base: URL,
-): Promise<Array<[string, FixtureCompat]>> {
-  const dir = new URL("./__contracts__/v1/", base);
+export async function lerFixtures(base: URL): Promise<Array<[string, FixtureCompat]>> {
+  const dir = new URL('./__contracts__/v1/', base);
   const nomes: string[] = [];
   for await (const e of Deno.readDir(dir)) {
-    if (e.isFile && e.name.endsWith(".json")) nomes.push(e.name);
+    if (e.isFile && e.name.endsWith('.json')) nomes.push(e.name);
   }
   nomes.sort();
   const fixtures: Array<[string, FixtureCompat]> = [];
   for (const nome of nomes) {
-    fixtures.push([
-      nome,
-      JSON.parse(await Deno.readTextFile(new URL(nome, dir))),
-    ]);
+    fixtures.push([nome, JSON.parse(await Deno.readTextFile(new URL(nome, dir)))]);
   }
   return fixtures;
 }
@@ -136,10 +128,10 @@ export async function lerFixtures(
 export function normalizar(chamadas: ChamadaDb[]): ChamadaDb[] {
   const limpar = (v: unknown): unknown => {
     if (Array.isArray(v)) return v.map(limpar);
-    if (v && typeof v === "object") {
+    if (v && typeof v === 'object') {
       const saida: Record<string, unknown> = {};
       for (const [k, val] of Object.entries(v)) {
-        if (k === "p_payload" || k === "updated_at" || k === "created_at") {
+        if (k === 'p_payload' || k === 'updated_at' || k === 'created_at') {
           continue;
         }
         saida[k] = limpar(val);
@@ -159,8 +151,7 @@ export function registrarTesteCompat(opcoes: {
   env: Record<string, string>;
 }): void {
   Deno.test({
-    name:
-      `${opcoes.funcao}: fixture v1 congelada tem o mesmo efeito da v2 (E-174)`,
+    name: `${opcoes.funcao}: fixture v1 congelada tem o mesmo efeito da v2 (E-174)`,
     sanitizeOps: false,
     sanitizeResources: false,
     async fn() {
@@ -174,55 +165,44 @@ export function registrarTesteCompat(opcoes: {
       }
       try {
         const fixtures = await lerFixtures(opcoes.base);
-        assert(
-          fixtures.length > 0,
-          `${opcoes.funcao}: nenhuma fixture em __contracts__/v1`,
-        );
+        assert(fixtures.length > 0, `${opcoes.funcao}: nenhuma fixture em __contracts__/v1`);
         for (const [nome, fx] of fixtures) {
           const monta = (corpo: unknown, extra: Record<string, string>) =>
             new Request(`http://localhost/${opcoes.funcao}`, {
-              method: "POST",
+              method: 'POST',
               headers: {
-                "Content-Type": "application/json",
+                'Content-Type': 'application/json',
                 ...fx.headers,
                 ...extra,
               },
               body: JSON.stringify(corpo),
             });
-          const v1 = await executarComBancoFalso(
-            opcoes.handler,
-            monta(fx.v1, {}),
-            fx.linhas,
-          );
+          const v1 = await executarComBancoFalso(opcoes.handler, monta(fx.v1, {}), fx.linhas);
           const v2 = await executarComBancoFalso(
             opcoes.handler,
-            monta(fx.v2, { "x-contract-version": "v2" }),
-            fx.linhas,
+            monta(fx.v2, { 'x-contract-version': 'v2' }),
+            fx.linhas
           );
           assertEquals(
             v1.status,
             200,
-            `${nome}: v1 deixou de ser aceita (${JSON.stringify(v1.corpo)})`,
+            `${nome}: v1 deixou de ser aceita (${JSON.stringify(v1.corpo)})`
           );
-          assertEquals(
-            v2.status,
-            200,
-            `${nome}: v2 recusada (${JSON.stringify(v2.corpo)})`,
-          );
+          assertEquals(v2.status, 200, `${nome}: v2 recusada (${JSON.stringify(v2.corpo)})`);
           assert(
-            v1.chamadas.some((c) => c.recurso === "rpc/webhook_claim"),
-            `${nome}: v1 não passou pela idempotência`,
+            v1.chamadas.some((c) => c.recurso === 'rpc/webhook_claim'),
+            `${nome}: v1 não passou pela idempotência`
           );
           for (const efeito of fx.efeitos ?? []) {
             assert(
               v1.chamadas.some((c) => `${c.metodo} ${c.recurso}` === efeito),
-              `${nome}: v1 não produziu "${efeito}"`,
+              `${nome}: v1 não produziu "${efeito}"`
             );
           }
           assertEquals(
             normalizar(v1.chamadas),
             normalizar(v2.chamadas),
-            `${nome}: v1 e v2 produziram efeitos diferentes no banco`,
+            `${nome}: v1 e v2 produziram efeitos diferentes no banco`
           );
         }
       } finally {
