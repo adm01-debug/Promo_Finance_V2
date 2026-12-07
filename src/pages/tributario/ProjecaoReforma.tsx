@@ -13,6 +13,10 @@ import {
 } from '@/components/ui/select';
 import { Badge } from '@/components/ui/badge';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { toast } from 'sonner';
+import { useAuth } from '@/hooks/useAuth';
+import { SalvarProjecaoButton } from '@/components/tributario/projecao-reforma/SalvarProjecaoButton';
+import { ProjecoesSalvasCard } from '@/components/tributario/projecao-reforma/ProjecoesSalvasCard';
 import { TrendingUp, AlertTriangle, ScrollText } from 'lucide-react';
 import { formatCurrency } from '@/lib/formatters';
 import { projetarReforma, type ParametrosProjecao } from '@/lib/tributario/projecao-reforma';
@@ -40,6 +44,7 @@ const SETORES: Array<{ value: NonNullable<ParametrosProjecao['setor']>; label: s
 ];
 
 export default function ProjecaoReforma() {
+  const { currentEmpresaId } = useAuth();
   const [params, setParams] = useState<ParametrosProjecao>({
     faturamentoAnual: 1_200_000,
     percentualServicos: 60,
@@ -72,15 +77,18 @@ export default function ProjecaoReforma() {
 
   return (
     <div className="container mx-auto p-6 space-y-6">
-      <div>
-        <h1 className="text-3xl font-bold flex items-center gap-3">
-          <TrendingUp className="h-8 w-8 text-primary" />
-          Projeção Reforma Tributária 2026-2033
-        </h1>
-        <p className="text-muted-foreground mt-1">
-          Simule o impacto da transição CBS/IBS na sua carga tributária ano a ano (EC 132/2023 + LC
-          214/2025).
-        </p>
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <h1 className="text-3xl font-bold flex items-center gap-3">
+            <TrendingUp className="h-8 w-8 text-primary" />
+            Projeção Reforma Tributária 2026-2033
+          </h1>
+          <p className="text-muted-foreground mt-1">
+            Simule o impacto da transição CBS/IBS na sua carga tributária ano a ano (EC 132/2023 +
+            LC 214/2025).
+          </p>
+        </div>
+        <SalvarProjecaoButton empresaId={currentEmpresaId} params={params} />
       </div>
 
       {/* Parâmetros */}
@@ -353,6 +361,14 @@ export default function ProjecaoReforma() {
           </table>
         </CardContent>
       </Card>
+
+      <ProjecoesSalvasCard
+        empresaId={currentEmpresaId}
+        onAbrir={(salvos, rotulo) => {
+          setParams(salvos);
+          toast.success(`Parâmetros de "${rotulo}" carregados no formulário.`);
+        }}
+      />
 
       <Alert>
         <ScrollText className="h-4 w-4" />
