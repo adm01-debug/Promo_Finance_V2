@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1002,
+ "total": 1003,
  "orfaos": 29,
  "nomes_duplicados": {
   "Accordion": [
@@ -1313,6 +1313,22 @@
    "linhas": 273,
    "dominio": "components/admin",
    "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/telemetry/SlowQueryAlertsPanel.tsx",
+   "exports": [
+    "SlowQueryAlertsPanel"
+   ],
+   "export_default": null,
+   "linhas": 201,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useSlowQueryAlerts"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -11303,7 +11319,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 458,
+   "usado_por": 459,
    "orfao": false
   },
   {
@@ -11352,7 +11368,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 536,
+   "usado_por": 537,
    "orfao": false
   },
   {
@@ -11393,7 +11409,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 486,
+   "usado_por": 487,
    "orfao": false
   },
   {
@@ -11786,7 +11802,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 221,
+   "usado_por": 222,
    "orfao": false
   },
   {
@@ -12231,7 +12247,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 131,
+   "usado_por": 132,
    "orfao": false
   },
   {
@@ -13042,7 +13058,7 @@
     "AdminTelemetriaPage"
    ],
    "export_default": "AdminTelemetriaPage",
-   "linhas": 391,
+   "linhas": 395,
    "dominio": "pages",
    "hooks_locais": [
     "useConfirm"

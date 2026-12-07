@@ -6,12 +6,12 @@
    "src/pages (129)"
   ],
   "componentes": [
-   "src/components (785)",
+   "src/components (786)",
    "src/pages (210)",
    "src/hooks (3)"
   ],
   "hooks": [
-   "src/hooks (255)",
+   "src/hooks (256)",
    "src/components (28)",
    "src/pages (5)"
   ],
@@ -21,7 +21,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (480)",
+   "co-localizado (__tests__) (481)",
    "outro (133)",
    "co-localizado (*.test) (79)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 40,
  "extensao_componentes": [
-  ".tsx (1002)"
+  ".tsx (1003)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(admin): painel de consultas lentas na telemetria do banco (#787)",
    "feat: painel do gate de privilégios de RPC do CI em System Health (ci_security_gate_events com tela) (#791)",
    "feat(admin): painel de uso dos índices no monitor de banco (#782)",
    "fix(configuracoes): roteamento multi-CNPJ passa a ler e gravar o banco (#781)",
-   "fix(ci): check obrigatorio nao pode ter filtro de paths (#793)",
-   "fix(ci): destrava o merge das PRs (CodeQL em mudança de workflow + 2 advisories do bun audit) (#778)"
+   "fix(ci): check obrigatorio nao pode ter filtro de paths (#793)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

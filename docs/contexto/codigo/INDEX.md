@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `102f884ac865513683059cea0e99989912c07723` (2026-12-07T06:09:14Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8c1640c5e6b538d8647da678254e4d382ec4650a` (2026-12-07T06:52:24Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2725), SQL (1192), Markdown (238), JSON (96), JavaScript (86), Python (46), Shell (29), YAML (26)
+- linguagens: TypeScript (2728), SQL (1192), Markdown (238), JSON (96), JavaScript (86), Python (46), Shell (29), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,31 +34,31 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4494 |
-| arquivos_codigo | 2855 |
-| linhas_codigo | 503760 |
+| arquivos_total | 4497 |
+| arquivos_codigo | 2858 |
+| linhas_codigo | 504230 |
 | rotas | 132 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
 | itens_menu | 31 |
 | modulos | 131 |
-| componentes | 1002 |
-| hooks | 292 |
+| componentes | 1003 |
+| hooks | 293 |
 | edge_functions | 114 |
 | tabelas | 321 |
 | migrations | 1117 |
 | cron_jobs | 30 |
-| testes | 736 |
+| testes | 737 |
 | workflows | 20 |
 | scripts | 119 |
 | docs_md | 238 |
 
 ## Onde ficam as coisas
 - telas: src/pages (129)
-- componentes: src/components (785), src/pages (210), src/hooks (3)
-- hooks: src/hooks (255), src/components (28), src/pages (5)
+- componentes: src/components (786), src/pages (210), src/hooks (3)
+- hooks: src/hooks (256), src/components (28), src/pages (5)
 - servicos_logica: src/lib (295), scripts/graphify (7), src/integrations (3)
-- testes: co-localizado (__tests__) (480), outro (133), co-localizado (*.test) (79)
+- testes: co-localizado (__tests__) (481), outro (133), co-localizado (*.test) (79)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/integrity (18), scripts/security (16), scripts/ci (15)
@@ -69,7 +69,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Módulos (menu → domínio)
 | módulo | itens de menu | telas/rotas | arquivos | hooks locais | edges | tabelas |
 |---|---|---|---|---|---|---|
-| components/admin | 0 | 0 | 104 | 78 | 10 | 48 |
+| components/admin | 0 | 0 | 105 | 79 | 10 | 49 |
 | components/analytics | 0 | 0 | 6 | 13 | 0 | 14 |
 | components/aprovacoes | 0 | 0 | 6 | 19 | 0 | 9 |
 | components/asaas | 0 | 0 | 26 | 6 | 2 | 14 |
@@ -107,7 +107,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/tesouraria | 0 | 0 | 5 | 20 | 1 | 15 |
 | components/tributario | 0 | 0 | 55 | 36 | 13 | 33 |
 | components/ui | 0 | 0 | 93 | 17 | 0 | 3 |
-| hooks | 0 | 0 | 244 | 469 | 59 | 189 |
+| hooks | 0 | 0 | 245 | 470 | 59 | 190 |
 | hooks/bling | 0 | 0 | 11 | 39 | 2 | 9 |
 | hooks/financial | 0 | 0 | 11 | 26 | 1 | 14 |
 | lib | 0 | 0 | 84 | 10 | 3 | 9 |
@@ -121,8 +121,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | lib/sefaz-simulator | 0 | 0 | 6 | 0 | 0 | 0 |
 | lib/transaction-matcher | 0 | 0 | 6 | 0 | 0 | 0 |
 | lib/tributario | 0 | 0 | 126 | 0 | 0 | 14 |
-| pages | 11 | 64 | 109 | 373 | 46 | 175 |
-| pages/admin | 0 | 15 | 24 | 105 | 13 | 58 |
+| pages | 11 | 64 | 109 | 374 | 46 | 176 |
+| pages/admin | 0 | 15 | 24 | 106 | 13 | 59 |
 | pages/auth | 0 | 1 | 2 | 5 | 1 | 2 |
 | pages/bloqueios-duplicidade | 0 | 0 | 8 | 1 | 0 | 4 |
 | pages/clientes | 0 | 3 | 6 | 27 | 1 | 16 |
@@ -130,7 +130,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | pages/dev | 0 | 1 | 1 | 2 | 0 | 0 |
 | pages/organizacoes | 0 | 2 | 3 | 15 | 2 | 8 |
 | pages/tributario | 0 | 42 | 86 | 82 | 21 | 51 |
-| routes | 0 | 0 | 17 | 488 | 68 | 209 |
+| routes | 0 | 0 | 17 | 489 | 68 | 210 |
 | types/reforma-tributaria | 0 | 0 | 13 | 0 | 0 | 0 |
 
 ## Rotas (url → arquivo)
@@ -654,6 +654,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-07 `8c1640c` feat(admin): painel de consultas lentas na telemetria do banco (#787)
 - 2026-12-07 `102f884` feat: painel do gate de privilégios de RPC do CI em System Health (ci_security_gate_events com tela) (#791)
 - 2026-12-07 `395c91a` feat(admin): painel de uso dos índices no monitor de banco (#782)
 - 2026-12-07 `383bfe9` fix(configuracoes): roteamento multi-CNPJ passa a ler e gravar o banco (#781)
@@ -668,7 +669,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-06 `d49205f` feat: tela de automações n8n ligada à edge function n8n-dispatch (#761)
 - 2026-12-06 `772653a` feat: tela da calculadora de IVA (CBS+IBS) ligada à edge function calculo-iva (#760)
 - 2026-12-06 `08c3375` fix: baselines de integridade voltam a bater com produção (Gate #26) (#767)
-- 2026-12-04 `1a48b2d` fix(ci): baseline do Gate #26 volta a bater com produção (#744)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -1227,6 +1227,7 @@
     "useSavedFilterSubscriptions",
     "useSearchParams",
     "useSincronizarAnomaliaBitrix",
+    "useSlowQueryAlerts",
     "useSpring",
     "useState",
     "useToast",
@@ -1266,6 +1267,7 @@
     "useSaveAnomaliaPreferences",
     "useSavedFilterSubscriptions",
     "useSincronizarAnomaliaBitrix",
+    "useSlowQueryAlerts",
     "useToast",
     "useVirtualRows",
     "useWebPushSubscription",
@@ -1298,6 +1300,7 @@
     "saved_filter_subscriptions",
     "saved_filters",
     "slo_metrics_diarias",
+    "slow_query_alerts",
     "transacoes_bancarias",
     "user_anomalia_preferences",
     "user_empresas",
@@ -1350,7 +1353,7 @@
     "region",
     "status"
    ],
-   "arquivos_puxados": 180
+   "arquivos_puxados": 182
   },
   {
    "protegida": true,
@@ -1813,6 +1816,7 @@
     "useMutation",
     "useQuery",
     "useQueryClient",
+    "useSlowQueryAlerts",
     "useSpring",
     "useState",
     "useTransform",
@@ -1822,6 +1826,7 @@
    ],
    "hooks_locais": [
     "useConfirm",
+    "useSlowQueryAlerts",
     "useVirtualRows",
     "useWeeklyTrendData"
    ],
@@ -1834,7 +1839,8 @@
     "edge_function_logs",
     "frontend_error_logs",
     "frontend_performance_logs",
-    "query_telemetry"
+    "query_telemetry",
+    "slow_query_alerts"
    ],
    "rpcs": [
     "get_acessos_suspeitos",
@@ -1862,7 +1868,7 @@
     "button",
     "dialog"
    ],
-   "arquivos_puxados": 75
+   "arquivos_puxados": 77
   },
   {
    "protegida": true,

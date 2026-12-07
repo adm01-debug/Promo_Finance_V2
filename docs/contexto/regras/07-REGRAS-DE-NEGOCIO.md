@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `102f884ac8` · branch `main` · 2026-12-07 06:32 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8c1640c5e6` · branch `main` · 2026-12-07 07:10 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1660,6 +1660,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | AppRole | admin \| financeiro \| operacional \| visualizador | `src/hooks/useSavedFilters.ts` |
 | ScimDefaultRole | admin \| financeiro \| operacional \| visualizador | `src/hooks/useScimTokens.ts` |
 | EventoBitrix | confirmada \| falso_positivo \| parecer \| reaberta | `src/hooks/useSincronizarAnomaliaBitrix.ts` |
+| SeveridadeConsulta | critical \| warning \| info | `src/hooks/useSlowQueryAlerts.ts` |
 | BackMethod | button \| swipe \| keyboard \| programmatic | `src/hooks/useSmartBack.ts` |
 | TipoSolicitacaoLGPD | acesso \| portabilidade \| exclusao \| retificacao \| anonimizacao | `src/hooks/useSolicitacoesLGPD.ts` |
 | SoundType | success \| error \| notification \| click \| warning | `src/hooks/useSoundFeedback.ts` |
@@ -4473,6 +4474,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `MAX_RECENT` | `5` | `src/hooks/useRecentItems.ts` |
 | `EMPRESA_TODAS` | `'all'` | `src/hooks/useReformaTributaria.ts` |
 | `SKIPPED_FLAG` | `'bitrix24-anomalia-skipped-warned'` | `src/hooks/useSincronizarAnomaliaBitrix.ts` |
+| `JANELA_DIAS` | `7` | `src/hooks/useSlowQueryAlerts.ts` |
+| `LIMITE_LINHAS` | `200` | `src/hooks/useSlowQueryAlerts.ts` |
 | `EXPORT_CAP` | `5000` | `src/hooks/useTrilhaAuditoria.ts` |
 | `DEFAULT_PAGE` | `1` | `src/hooks/useUrlPage.ts` |
 | `PAGINA_CONTAS_PAGAR` | `1000` | `src/hooks/financial/useContasPagar.ts` |
@@ -4696,9 +4699,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `BLING_API_BASE` | `'https://api.bling.com.br/Api/v3'` | `supabase/functions/bling-proxy/index.ts` |
 | `BLING_AUTH_BASE` | `'https://www.bling.com.br/Api/v3/oauth'` | `supabase/functions/bling-proxy/index.ts` |
 | `BLING_FETCH_TIMEOUT_MS` | `10000` | `supabase/functions/bling-proxy/index.ts` |
-| `CACHE_TTL_DAYS` | `30` | `supabase/functions/cnpja-lookup/index.ts` |
-| `RATE_LIMIT_MAX` | `10` | `supabase/functions/cnpja-lookup/index.ts` |
-| … +76 linhas — lista completa em `context.json` | | |
+| … +78 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -4830,6 +4831,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `const since = new Date(Date.now() - diasJanela * 24 * 60 * 60 * 1000)` | `src/hooks/useSLOMetrics.ts` |
 | `const tresMesesAtras = subMonths(new Date(), 3);` | `src/hooks/useScoringClientes.ts` |
 | `staleTime: 5 * 60 * 1000, // Cache por 5 minutos` | `src/hooks/useScoringClientes.ts` |
+| `return new Date(Date.now() - dias * 24 * 60 * 60 * 1000).toISOString();` | `src/hooks/useSlowQueryAlerts.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useVendedores.ts` |
 | `timeout: 60000,` | `src/hooks/useWebAuthn.ts` |
 | `refetchInterval: 5 * 60 * 1000,` | `src/hooks/bling/useOAuth.ts` |
@@ -5035,6 +5037,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | 100 | `src/hooks/useSefazObservability.ts` |
 | 10 | `src/hooks/useSimulacaoRegimes.ts` |
 | 24 | `src/hooks/useSimulacaoRegimes.ts` |
+| 1 | `src/hooks/useSlowQueryAlerts.ts` |
 | 50 | `src/hooks/useSpedContabil.ts` |
 | 50 | `src/hooks/useSpedEcfHistorico.ts` |
 | 0 | `src/hooks/useStartupDiagnostic.ts` |
@@ -5470,7 +5473,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261101120500_rls_elisao_catalogo.sql` |
 | `admin_global` | `supabase/migrations/20261101120500_rls_elisao_catalogo.sql` |
 
-## K. Testes como especificação (5704 testes em 548 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5710 testes em 549 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5771,10 +5774,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/__tests__/App.rotas-debug.test.tsx` | 6 | rotas de diagnóstico (E-009 / N-004) · em produção, %s cai no NotFound · em DEV, /theme-diagnostics continua disponível · /status segue pública em produção (página de status intencional) … |
 | `src/components/admin/__tests__/IndexUsagePanel.test.tsx` | 6 | IndexUsagePanel · conta os índices nunca usados e o disco que eles ocupam · não trata chave primária nem índice único como candidato a remoção · filtra a lista de candidatos por índice ou tabela … |
 | `src/components/admin/__tests__/fiscal-health-ibscbs.test.tsx` | 6 | FiscalHealthBadge -- metrica IBS/CBS nao fabricada (etapa 57) · sem empresaId -> badge IBS/CBS nao aparece · com empresaId mas sem verificacao previa -> badge IBS/CBS nao aparece · 20 de 100 sem IBS/CBS -> exibe IBS/CBS 80% … |
+| `src/components/admin/telemetry/__tests__/SlowQueryAlertsPanel.test.tsx` | 6 | SlowQueryAlertsPanel · lê a captura mais recente e conta só as críticas da janela · mostra severidade, duração formatada e texto da consulta · filtra por severidade e por texto … |
 | `src/components/auth/__tests__/ProtectedRoute.papel.test.tsx` | 6 | ProtectedRoute + papel · mostra carregando enquanto o papel não resolveu, sem  · libera a rota quando o papel chega · usuário visualizador recebe  … |
 | `src/components/contabilidade/contabilizacao-automatica/buildDryRunPayload.test.ts` | 6 | buildDryRunPayload · passa no schema strict (sem lote_quantidade, evento_id uuid) · com ignoreRules envia ignore_rules e continua válido · categoria  … |
-| `src/components/layout/sidebar/MobileSidebarDrawer.test.tsx` | 6 | MobileSidebarDrawer como diálogo (E-092, N-010, N-089, N-182) · abre como dialog modal nomeado, com foco dentro · Escape fecha e devolve o foco ao botão que abriu · Tab não sai do menu (foco preso) … |
-| … +248 linhas — lista completa em `context.json` | | |
+| … +249 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

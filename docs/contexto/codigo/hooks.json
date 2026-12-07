@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 292,
+ "total": 293,
  "hooks": [
   {
    "arquivo": "src/components/admin/anomalia-preferences/useSaveAnomaliaPreferences.ts",
@@ -6707,6 +6707,26 @@
    "usado_por": 1,
    "usado_por_arquivos": [
     "src/components/admin/SLOPanel.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useSlowQueryAlerts.ts",
+   "hooks_exportados": [
+    "useSlowQueryAlerts"
+   ],
+   "linhas": 101,
+   "dominio": "hooks",
+   "tabelas": [
+    "slow_query_alerts"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/admin/telemetry/SlowQueryAlertsPanel.tsx"
    ],
    "coberto_por_testes": 0
   },

@@ -802,6 +802,14 @@
    "src/components/ui/tooltip.tsx",
    "src/lib/supabase-dynamic.ts"
   ],
+  "src/components/admin/telemetry/SlowQueryAlertsPanel.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/useSlowQueryAlerts.ts"
+  ],
   "src/components/admin/telemetry/TelemetriaFilters.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/calendar.tsx",
@@ -7916,6 +7924,9 @@
    "src/hooks/useAuditLog.ts",
    "src/integrations/supabase/client.ts"
   ],
+  "src/hooks/useSlowQueryAlerts.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
   "src/hooks/useSmartBack.ts": [
    "src/lib/navigation.ts",
    "src/lib/telemetry.ts",
@@ -8957,6 +8968,7 @@
    "src/components/admin/telemetry/PerformanceMetrics.tsx",
    "src/components/admin/telemetry/RetentionHistoryPanel.tsx",
    "src/components/admin/telemetry/RetentionPoliciesPanel.tsx",
+   "src/components/admin/telemetry/SlowQueryAlertsPanel.tsx",
    "src/components/admin/telemetry/TelemetriaFilters.tsx",
    "src/components/admin/telemetry/TelemetriaStatsCards.tsx",
    "src/components/admin/telemetry/TelemetriaTopOffenders.tsx",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "102f884ac865513683059cea0e99989912c07723",
+  "sha": "8c1640c5e6b538d8647da678254e4d382ec4650a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-07 06:32 UTC",
-  "files_total": 4530,
-  "code_files": 4048,
-  "code_lines": 579954
+  "generated_at": "2026-12-07 07:10 UTC",
+  "files_total": 4533,
+  "code_files": 4051,
+  "code_lines": 580427
  },
  "version": "1.3.2",
- "facts_hash": "8ae09c6ba8e41f82",
+ "facts_hash": "1559e950a6f691f1",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -340,8 +340,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1484,
-   ".tsx": 1241,
+   ".ts": 1485,
+   ".tsx": 1243,
    ".sql": 1192,
    ".mjs": 69,
    ".py": 46,
@@ -62445,14 +62445,15 @@
      "catalogo_ncm",
      "edge_function_logs",
      "frontend_error_logs",
-     "frontend_performance_logs"
+     "frontend_performance_logs",
+     "slow_query_alerts"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
      "get_catalogos_tributarios_history",
      "resolve_integrity_alert"
     ],
-    "deps_count": 63
+    "deps_count": 65
    },
    {
     "path": "/alertas",
@@ -68758,7 +68759,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1081,
+  "components_count": 1083,
   "hooks": [
    {
     "name": "useContacts",
@@ -70645,6 +70646,10 @@
     "file": "src/hooks/useSincronizarAnomaliaBitrix.ts"
    },
    {
+    "name": "useSlowQueryAlerts",
+    "file": "src/hooks/useSlowQueryAlerts.ts"
+   },
+   {
     "name": "useSmartBack",
     "file": "src/hooks/useSmartBack.ts"
    },
@@ -71971,8 +71976,8 @@
   },
   {
    "module": "src/components",
-   "files": 1078,
-   "lines": 178891,
+   "files": 1080,
+   "lines": 179258,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -72263,8 +72268,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 387,
-   "lines": 58376,
+   "files": 388,
+   "lines": 58478,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -72389,6 +72394,7 @@
     "scim_setup_checklist",
     "scim_tokens",
     "security_alerts",
+    "slow_query_alerts",
     "solicitacoes_aprovacao",
     "solicitacoes_lgpd",
     "sped_contabil_arquivos",
@@ -72816,7 +72822,7 @@
   {
    "module": "src/pages",
    "files": 287,
-   "lines": 49080,
+   "lines": 49084,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -75702,6 +75708,11 @@
      "supabase/functions/sefaz-dfe-dispatcher/index.ts"
     ]
    },
+   "slow_query_alerts": {
+    "select": [
+     "src/hooks/useSlowQueryAlerts.ts"
+    ]
+   },
    "solicitacoes_aprovacao": {
     "select": [
      "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
@@ -77338,6 +77349,11 @@
     "ultima_consulta",
     "ultimo_nsu"
    ],
+   "slow_query_alerts": [
+    "captured_at",
+    "id",
+    "severity"
+   ],
    "solicitacoes_aprovacao": [
     "aprovado_em",
     "aprovado_por",
@@ -78942,7 +78958,6 @@
    "simulacao_tributos_detalhados",
    "simulacoes",
    "slo_metrics_diarias",
-   "slow_query_alerts",
    "user_devices",
    "user_onboarding_progress",
    "user_passkeys",
@@ -81199,6 +81214,11 @@
     "file": "src/hooks/useSincronizarAnomaliaBitrix.ts",
     "name": "EventoBitrix",
     "values": "confirmada | falso_positivo | parecer | reaberta"
+   },
+   {
+    "file": "src/hooks/useSlowQueryAlerts.ts",
+    "name": "SeveridadeConsulta",
+    "values": "critical | warning | info"
    },
    {
     "file": "src/hooks/useSmartBack.ts",
@@ -104343,6 +104363,16 @@
     "value": "'bitrix24-anomalia-skipped-warned'"
    },
    {
+    "file": "src/hooks/useSlowQueryAlerts.ts",
+    "name": "JANELA_DIAS",
+    "value": "7"
+   },
+   {
+    "file": "src/hooks/useSlowQueryAlerts.ts",
+    "name": "LIMITE_LINHAS",
+    "value": "200"
+   },
+   {
     "file": "src/hooks/useTrilhaAuditoria.ts",
     "name": "EXPORT_CAP",
     "value": "5000"
@@ -124659,6 +124689,10 @@
     "line": "staleTime: 5 * 60 * 1000, // Cache por 5 minutos"
    },
    {
+    "file": "src/hooks/useSlowQueryAlerts.ts",
+    "line": "return new Date(Date.now() - dias * 24 * 60 * 60 * 1000).toISOString();"
+   },
+   {
     "file": "src/hooks/useVendedores.ts",
     "line": "staleTime: 5 * 60 * 1000,"
    },
@@ -127705,6 +127739,30 @@
    {
     "file": "src/components/admin/telemetry/__tests__/RetentionPoliciesPanel.test.tsx",
     "name": "exibe erro amigável quando a RPC falha"
+   },
+   {
+    "file": "src/components/admin/telemetry/__tests__/SlowQueryAlertsPanel.test.tsx",
+    "name": "SlowQueryAlertsPanel"
+   },
+   {
+    "file": "src/components/admin/telemetry/__tests__/SlowQueryAlertsPanel.test.tsx",
+    "name": "lê a captura mais recente e conta só as críticas da janela"
+   },
+   {
+    "file": "src/components/admin/telemetry/__tests__/SlowQueryAlertsPanel.test.tsx",
+    "name": "mostra severidade, duração formatada e texto da consulta"
+   },
+   {
+    "file": "src/components/admin/telemetry/__tests__/SlowQueryAlertsPanel.test.tsx",
+    "name": "filtra por severidade e por texto"
+   },
+   {
+    "file": "src/components/admin/telemetry/__tests__/SlowQueryAlertsPanel.test.tsx",
+    "name": "avisa quando ainda não existe nenhuma captura"
+   },
+   {
+    "file": "src/components/admin/telemetry/__tests__/SlowQueryAlertsPanel.test.tsx",
+    "name": "expõe o erro de leitura em vez de fingir tela vazia"
    },
    {
     "file": "src/components/admin/telemetry/__tests__/TelemetryCharts.test.tsx",
@@ -167972,6 +168030,10 @@
     "limit": "24"
    },
    {
+    "file": "src/hooks/useSlowQueryAlerts.ts",
+    "limit": "1"
+   },
+   {
     "file": "src/hooks/useSpedContabil.ts",
     "limit": "50"
    },
@@ -198336,6 +198398,13 @@
     "function RetentionPoliciesPanel"
    ]
   },
+  "src/components/admin/telemetry/SlowQueryAlertsPanel.tsx": {
+   "path": "src/components/admin/telemetry/SlowQueryAlertsPanel.tsx",
+   "lines": 202,
+   "exports": [
+    "function SlowQueryAlertsPanel"
+   ]
+  },
   "src/components/admin/telemetry/TelemetriaFilters.tsx": {
    "path": "src/components/admin/telemetry/TelemetriaFilters.tsx",
    "lines": 100,
@@ -198427,6 +198496,20 @@
     "destaca tabelas sem política de retenção",
     "filtra apenas as tabelas com registros vencidos",
     "exibe erro amigável quando a RPC falha"
+   ]
+  },
+  "src/components/admin/telemetry/__tests__/SlowQueryAlertsPanel.test.tsx": {
+   "path": "src/components/admin/telemetry/__tests__/SlowQueryAlertsPanel.test.tsx",
+   "lines": 165,
+   "is_test": true,
+   "doc": "`public.slow_query_alerts` recebia captura de hora em hora (8.948 linhas) e nenhuma tela lia. O painel mostra a captura mais recente e conta as críticas.",
+   "tests": [
+    "SlowQueryAlertsPanel",
+    "lê a captura mais recente e conta só as críticas da janela",
+    "mostra severidade, duração formatada e texto da consulta",
+    "filtra por severidade e por texto",
+    "avisa quando ainda não existe nenhuma captura",
+    "expõe o erro de leitura em vez de fingir tela vazia"
    ]
   },
   "src/components/admin/telemetry/__tests__/TelemetryCharts.test.tsx": {
@@ -227089,6 +227172,63 @@
     "useSincronizarAnomaliaBitrix"
    ]
   },
+  "src/hooks/useSlowQueryAlerts.ts": {
+   "path": "src/hooks/useSlowQueryAlerts.ts",
+   "lines": 102,
+   "exports": [
+    "type SeveridadeConsulta",
+    "interface ConsultaLenta",
+    "const JANELA_DIAS",
+    "function formatarDuracao",
+    "function useSlowQueryAlerts"
+   ],
+   "tables": [
+    {
+     "table": "slow_query_alerts",
+     "op": "select"
+    },
+    {
+     "table": "slow_query_alerts",
+     "op": "select"
+    },
+    {
+     "table": "slow_query_alerts",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "slow_query_alerts": [
+     "captured_at",
+     "id",
+     "severity"
+    ]
+   },
+   "enums": [
+    {
+     "name": "SeveridadeConsulta",
+     "values": "critical | warning | info"
+    }
+   ],
+   "params": [
+    {
+     "name": "JANELA_DIAS",
+     "value": "7"
+    },
+    {
+     "name": "LIMITE_LINHAS",
+     "value": "200"
+    }
+   ],
+   "hooks": [
+    "useSlowQueryAlerts"
+   ],
+   "temporal": [
+    "return new Date(Date.now() - dias * 24 * 60 * 60 * 1000).toISOString();"
+   ],
+   "pagination": [
+    "1"
+   ]
+  },
   "src/hooks/useSmartBack.ts": {
    "path": "src/hooks/useSmartBack.ts",
    "lines": 72,
@@ -245487,7 +245627,7 @@
   },
   "src/pages/AdminTelemetria.tsx": {
    "path": "src/pages/AdminTelemetria.tsx",
-   "lines": 392,
+   "lines": 396,
    "exports": [
     "function AdminTelemetriaPage"
    ],
@@ -272345,10 +272485,22 @@
   }
  },
  "git": {
-  "sha": "102f884ac865513683059cea0e99989912c07723",
+  "sha": "8c1640c5e6b538d8647da678254e4d382ec4650a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "8c1640c",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat(admin): painel de consultas lentas na telemetria do banco (#787)",
+    "files": [
+     "src/components/admin/telemetry/SlowQueryAlertsPanel.tsx",
+     "src/components/admin/telemetry/__tests__/SlowQueryAlertsPanel.test.tsx",
+     "src/hooks/useSlowQueryAlerts.ts",
+     "src/pages/AdminTelemetria.tsx"
+    ]
+   },
    {
     "sha": "102f884",
     "date": "2026-12-07",
@@ -272668,15 +272820,6 @@
     "files": [
      "docs/qa/05-PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "d246d4d",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix(teste): inline do zod no vitest resolve import quebrado (#703)",
-    "files": [
-     "vitest.config.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -272713,6 +272856,22 @@
     2
    ],
    [
+    "src/components/admin/telemetry/SlowQueryAlertsPanel.tsx",
+    1
+   ],
+   [
+    "src/components/admin/telemetry/__tests__/SlowQueryAlertsPanel.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/useSlowQueryAlerts.ts",
+    1
+   ],
+   [
+    "src/pages/AdminTelemetria.tsx",
+    1
+   ],
+   [
     "src/components/admin/GateSegurancaCiPanel.tsx",
     1
    ],
@@ -272742,22 +272901,6 @@
    ],
    [
     "src/components/configuracoes/RegraRoteamentoDialog.tsx",
-    1
-   ],
-   [
-    "src/components/configuracoes/RegrasRoteamentoTab.tsx",
-    1
-   ],
-   [
-    "src/components/configuracoes/__tests__/RegrasRoteamentoTab.test.tsx",
-    1
-   ],
-   [
-    "src/components/configuracoes/regra-roteamento.rotulos.ts",
-    1
-   ],
-   [
-    "src/hooks/financial/__tests__/useRegrasRoteamento.test.tsx",
     1
    ]
   ]
