@@ -7,6 +7,11 @@ import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
+import {
+  montarAtualizacaoErro,
+  montarAtualizacaoSucesso,
+  montarRegistroInicial,
+} from './payload.ts';
 const log = createLogger('processar-nf-ocr');
 
 const TOOL_DEF = {
@@ -79,7 +84,7 @@ serve(
             arquivo_base64: z.string().optional(),
             arquivo_tipo: z.string().optional(),
             arquivo_nome: z.string().optional(),
-            empresa_id: z.string().uuid().optional(),
+            empresa_id: z.string().uuid(),
           })
           .refine((d) => !!(d.arquivo_base64 || d.arquivo_url), {
             message: 'arquivo_base64 ou arquivo_url é obrigatório',
@@ -91,14 +96,7 @@ serve(
         // Cria registro inicial em status processando
         const { data: registro, error: errReg } = await supabase
           .from('notas_fiscais_ocr')
-          .insert({
-            empresa_id: empresa_id ?? null,
-            arquivo_url: arquivo_url ?? `inline:${arquivo_nome ?? 'nf'}`,
-            arquivo_nome,
-            arquivo_tipo,
-            status: 'processando',
-            criado_por: user.id,
-          })
+          .insert(montarRegistroInicial({ empresa_id, arquivo_url, arquivo_nome }))
           .select('id')
           .single();
         if (errReg) throw errReg;
@@ -145,7 +143,7 @@ serve(
                 : 'Erro AI';
           await supabase
             .from('notas_fiscais_ocr')
-            .update({ status: 'erro', mensagem_erro: `${msg}: ${errTxt}` })
+            .update(montarAtualizacaoErro(`${msg}: ${errTxt}`))
             .eq('id', registro.id);
           return problem(
             req,
@@ -165,10 +163,7 @@ serve(
 
         await supabase
           .from('notas_fiscais_ocr')
-          .update({
-            status: 'sucesso',
-            dados_extraidos: dadosExtraidos,
-          })
+          .update(montarAtualizacaoSucesso(dadosExtraidos))
           .eq('id', registro.id);
 
         return new Response(
