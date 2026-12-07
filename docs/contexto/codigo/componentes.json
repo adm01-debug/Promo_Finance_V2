@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1019,
+ "total": 1020,
  "orfaos": 29,
  "nomes_duplicados": {
   "Accordion": [
@@ -4656,7 +4656,7 @@
     "ElisaoFiscalTab"
    ],
    "export_default": null,
-   "linhas": 377,
+   "linhas": 381,
    "dominio": "components/contabilidade",
    "hooks_locais": [],
    "tabelas": [
@@ -4688,13 +4688,14 @@
     "NovaSimulacaoElisaoDialog"
    ],
    "export_default": null,
-   "linhas": 478,
+   "linhas": 510,
    "dominio": "components/contabilidade",
    "hooks_locais": [
     "useAuth"
    ],
    "tabelas": [
-    "elisao_simulacoes_regime"
+    "elisao_simulacoes_regime",
+    "simulacao_tributos_detalhados"
    ],
    "edges": [],
    "usado_por": 1,
@@ -4706,9 +4707,25 @@
     "SimuladorTab"
    ],
    "export_default": null,
-   "linhas": 217,
+   "linhas": 231,
    "dominio": "components/contabilidade",
    "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/contabilidade/elisao/TributosDetalhadosCenario.tsx",
+   "exports": [
+    "TributosDetalhadosCenario"
+   ],
+   "export_default": null,
+   "linhas": 90,
+   "dominio": "components/contabilidade",
+   "hooks_locais": [
+    "useTributosDetalhadosSimulacao"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -12587,7 +12604,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 134,
+   "usado_por": 135,
    "orfao": false
   },
   {

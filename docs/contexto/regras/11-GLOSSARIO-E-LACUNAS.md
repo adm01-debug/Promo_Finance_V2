@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c407dbea60` · branch `main` · 2026-12-07 13:21 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `eb7540b7ef` · branch `main` · 2026-12-07 13:31 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `sso_tipo` (enum) | oidc, saml |  | banco |
 | `subscription_frequencia` (enum) | imediata, horaria, diaria |  | banco |
 | `tipo_alerta_tributario` (enum) | vencimento_apuracao, vencimento_darf, vencimento_obrigacao, prazo_credito, limite_compensacao, pendencia_conciliacao, inconsistencia_fiscal, atualizacao_legislacao, split_payment, retencao_pendente, nfe_rejeitada, saldo_negativo |  | banco |
-| … +275 linhas — lista completa em `context.json` | | | |
+| … +276 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -332,7 +332,6 @@
 | status | valor `igual` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/analytics/BenchmarkingSetorial.tsx` |
 | status | valor `pior` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/analytics/BenchmarkingSetorial.tsx` |
 | status | valor `completo` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/aprovacoes/WorkflowVisualizer.tsx`<br>`escreve:src/components/aprovacoes/AprovacoesPendentesConteudo.tsx`<br>`escreve:src/components/aprovacoes/WorkflowVisualizer.tsx` |
-| status | valor `atual` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/aprovacoes/WorkflowVisualizer.tsx`<br>`escreve:src/components/aprovacoes/AprovacoesPendentesConteudo.tsx` |
 | status | valor `ACTIVE` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/asaas/AssinaturasListPanel.tsx` |
 | status | valor `DONE` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/asaas/TransferenciaPixHistoryPanel.tsx` |
 | status | valor `PROCESSING` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/asaas/TransferenciaPixHistoryPanel.tsx` |

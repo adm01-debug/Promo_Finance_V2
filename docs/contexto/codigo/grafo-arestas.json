@@ -3049,8 +3049,10 @@
    "src/components/ui/select.tsx",
    "src/components/ui/switch.tsx",
    "src/hooks/useAuth.tsx",
+   "src/integrations/supabase/client.ts",
    "src/lib/contabilidade/fontes-contabeis.ts",
    "src/lib/contabilidade/simulacao-regimes.ts",
+   "src/lib/contabilidade/tributos-detalhados.ts",
    "src/lib/reforma-tributaria/cronograma-oficial.ts",
    "src/lib/supabase-dynamic.ts",
    "src/lib/tributario/calculadora/types.ts",
@@ -3059,14 +3061,22 @@
   ],
   "src/components/contabilidade/elisao/SimuladorTab.tsx": [
    "src/components/contabilidade/elisao/ElisaoFiscalTab.types.ts",
+   "src/components/contabilidade/elisao/TributosDetalhadosCenario.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/collapsible.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/tabs.tsx",
    "src/lib/contabilidade/fontes-contabeis.ts",
    "src/lib/contabilidade/simulacao-regimes.ts",
    "src/lib/utils.ts"
+  ],
+  "src/components/contabilidade/elisao/TributosDetalhadosCenario.tsx": [
+   "src/components/ui/table.tsx",
+   "src/hooks/useTributosDetalhadosSimulacao.ts",
+   "src/lib/contabilidade/simulacao-regimes.ts",
+   "src/lib/contabilidade/tributos-detalhados.ts"
   ],
   "src/components/contabilidade/import-lancamentos-csv/PreviewStep.tsx": [
    "src/components/ui/accordion.tsx",
@@ -8164,6 +8174,10 @@
    "src/hooks/useSmartBack.ts",
    "src/lib/unsaved-guard.ts"
   ],
+  "src/hooks/useTributosDetalhadosSimulacao.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/contabilidade/tributos-detalhados.ts"
+  ],
   "src/hooks/useTrilhaAuditoria.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/postgrest-filtros.ts",
@@ -8295,6 +8309,10 @@
    "src/lib/tributario/motor/base.ts",
    "src/lib/tributario/motor/simples.ts",
    "src/types/reforma-tributaria.ts"
+  ],
+  "src/lib/contabilidade/tributos-detalhados.ts": [
+   "src/integrations/supabase/types.ts",
+   "src/lib/contabilidade/simulacao-regimes.ts"
   ],
   "src/lib/edge-function-error.ts": [
    "src/integrations/supabase/client.ts",

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 307,
+ "total": 308,
  "hooks": [
   {
    "arquivo": "src/components/admin/anomalia-preferences/useSaveAnomaliaPreferences.ts",
@@ -7458,6 +7458,28 @@
     "src/hooks/useContasReceberLogic.ts"
    ],
    "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useTributosDetalhadosSimulacao.ts",
+   "hooks_exportados": [
+    "useTributosDetalhadosSimulacao"
+   ],
+   "linhas": 35,
+   "dominio": "hooks",
+   "tabelas": [
+    "simulacao_tributos_detalhados"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/contabilidade/elisao/TributosDetalhadosCenario.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useTrilhaAuditoria.ts",

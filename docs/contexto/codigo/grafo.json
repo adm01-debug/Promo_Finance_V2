@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2160,
- "arestas": 9358,
+ "nos": 2163,
+ "arestas": 9370,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -22,7 +22,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 341
+   "importado_por": 343
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -49,12 +49,12 @@
    "importado_por": 141
   },
   {
-   "arquivo": "src/hooks/useAuth.tsx",
+   "arquivo": "src/components/ui/table.tsx",
    "importado_por": 136
   },
   {
-   "arquivo": "src/components/ui/table.tsx",
-   "importado_por": 135
+   "arquivo": "src/hooks/useAuth.tsx",
+   "importado_por": 136
   },
   {
    "arquivo": "supabase/functions/_shared/edge-observability.ts",
@@ -70,7 +70,7 @@
   },
   {
    "arquivo": "src/components/ui/tabs.tsx",
-   "importado_por": 93
+   "importado_por": 94
   },
   {
    "arquivo": "src/components/ui/alert.tsx",
@@ -133,11 +133,11 @@
    "importado_por": 48
   },
   {
-   "arquivo": "src/components/ui/dropdown-menu.tsx",
-   "importado_por": 44
+   "arquivo": "src/integrations/supabase/types.ts",
+   "importado_por": 45
   },
   {
-   "arquivo": "src/integrations/supabase/types.ts",
+   "arquivo": "src/components/ui/dropdown-menu.tsx",
    "importado_por": 44
   },
   {
@@ -303,7 +303,7 @@
   {
    "modulo": "integrations/supabase",
    "depende_de": 2,
-   "importado_por": 52
+   "importado_por": 53
   },
   {
    "modulo": "components/layout",

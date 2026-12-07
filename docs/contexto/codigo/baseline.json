@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c407dbea60eded50c1747f91e7b6590958b2fb6f",
+  "commit": "eb7540b7ef6dd91d2ab70bb445e22e941c71be53",
   "branch": "main",
-  "data_commit": "2026-12-07T13:20:55Z",
+  "data_commit": "2026-12-07T13:24:15Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "eb7540b",
+    "data": "2026-12-07",
+    "assunto": "feat: detalhe por tributo na simulação de elisão fiscal (#809)"
+   },
    {
     "sha": "c407dbe",
     "data": "2026-12-07",
@@ -126,14 +131,9 @@
     "sha": "e053a8f",
     "data": "2026-12-06",
     "assunto": "fix: acordo de parcelamento passa a ser gravado em uma transação (#763)"
-   },
-   {
-    "sha": "89b37cb",
-    "data": "2026-12-06",
-    "assunto": "feat: perfil aceita telefone e foto e espelha no CRM (#762)"
    }
   ],
-  "arquivos_mudados_7d": 1185,
+  "arquivos_mudados_7d": 1196,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/contabilidade",
-    "mudancas": 181
+    "mudancas": 188
    },
    {
     "pasta": "src/components/ui",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 136
+    "mudancas": 137
    },
    {
     "pasta": "src/components/reforma-tributaria",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4555,
-  "arquivos_codigo": 2909,
-  "linhas_codigo": 511208,
+  "arquivos_total": 4562,
+  "arquivos_codigo": 2915,
+  "linhas_codigo": 512219,
   "rotas": 132,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
   "modulos": 131,
-  "componentes": 1019,
-  "hooks": 307,
+  "componentes": 1020,
+  "hooks": 308,
   "edge_functions": 114,
   "tabelas": 323,
-  "migrations": 1121,
+  "migrations": 1122,
   "cron_jobs": 30,
-  "testes": 758,
+  "testes": 761,
   "workflows": 20,
   "scripts": 119,
   "docs_md": 240
@@ -683,8 +683,8 @@
    "linhas": 190
   },
   "src/components": {
-   "arquivos": 1109,
-   "linhas": 182462
+   "arquivos": 1111,
+   "linhas": 182792
   },
   "src/config": {
    "arquivos": 3,
@@ -695,8 +695,8 @@
    "linhas": 712
   },
   "src/hooks": {
-   "arquivos": 408,
-   "linhas": 60258
+   "arquivos": 410,
+   "linhas": 60385
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -707,8 +707,8 @@
    "linhas": 20447
   },
   "src/lib": {
-   "arquivos": 513,
-   "linhas": 71421
+   "arquivos": 515,
+   "linhas": 71975
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -859,7 +859,7 @@
   "ts_ignore": 2,
   "eslint_disable": 1,
   "todos": 11,
-  "arquivos_acima_500_linhas": 36
+  "arquivos_acima_500_linhas": 37
  },
  "todos": [
   {

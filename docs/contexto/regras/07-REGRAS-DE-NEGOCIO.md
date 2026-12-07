@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c407dbea60` · branch `main` · 2026-12-07 13:21 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `eb7540b7ef` · branch `main` · 2026-12-07 13:31 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `sped_contabil_arquivos` | sped_arquivos_select | SELECT | authenticated | permissive | `public.empresa_acessivel(empresa_id)` |  |
 | `ufs` | ufs_select_authenticated | SELECT | authenticated | permissive | `true` |  |
 | `acessos_suspeitos` | acessos_suspeitos_tenant_select | SELECT | authenticated | permissive | `(has_role((SELECT auth.uid()), 'admin'::app_role) AND ((empresa_id IS NULL) OR empresa_acessivel(empresa_id)))` |  |
-| … +534 linhas — lista completa em `context.json` | | | | | | |
+| … +535 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -1716,6 +1716,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | FonteDemonstrativo | competencia \| caixa | `src/lib/contabilidade/demonstrativos-competencia.ts` |
 | CenarioCbs | cronograma \| tcu \| livre | `src/lib/contabilidade/simulacao-regimes.ts` |
 | REGIMES_ATUAIS | 'Simples Nacional', 'Lucro Presumido', 'Lucro Real' | `src/lib/contabilidade/simulacao-regimes.ts` |
+| SistemaTributo | atual \| reforma | `src/lib/contabilidade/tributos-detalhados.ts` |
 | EventoContaTipo | receber \| pagar | `src/lib/financeiro/registrarEvento.ts` |
 | Severidade | erro \| aviso | `src/lib/nfe/pre-validar-ibscbs.ts` |
 | OrgPapel | RESPONSAVEL \| ADMIN \| MEMBRO \| LEITOR | `src/lib/organizacoes/convites.ts` |
@@ -4347,6 +4348,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `// 2026 é ano-teste (LC 214/2025 art. 348): CBS 0,9% e IBS 0,1% são compensados/` | `src/lib/contabilidade/simulacao-regimes.ts` |
 | `// Anexo III com Fator R de 28% ou mais e para o Anexo V abaixo disso — a escolha` | `src/lib/contabilidade/simulacao-regimes.ts` |
 | `// então seguem com 0,9% + 0,1% como no cronograma puro.` | `src/lib/contabilidade/simulacao-regimes.ts` |
+| `const ALIQ_CPP_PATRONAL = 0.22; // 20% + RAT padrão de 2% do motor do Simples` | `src/lib/contabilidade/tributos-detalhados.ts` |
 | `// de fato" (cota zero do rateio de acordo com 100% de desconto ou` | `src/lib/financeiro/valor-recebido-efetivo.ts` |
 | `* Reducao do catalogo nunca extrapola 0-100%: valor ausente ou corrompido vira` | `src/lib/nfe/grupo-ibscbs-item.ts` |
 | `ibsMun: (REF_IBS * 0.1) / 2,` | `src/lib/reforma-tributaria/cronograma-oficial.ts` |
@@ -4432,8 +4434,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `csrfSofrido?: number; // PIS+COFINS+CSLL 4,65% na fonte` | `src/lib/tributario/calculadora/types.ts` |
 | `regimeEspecialReducao?: number; // 0..1 (ex 0.6 para 60% redução — saúde/educ)` | `src/lib/tributario/calculadora/types.ts` |
 | `* 5. piso/teto fora da faixa legal de 2% a 5%.` | `src/lib/tributario/catalogos/coerencia-iss.ts` |
-| `// Nenhum I/O, nenhuma dependência de React ou Supabase — 100% testável.` | `src/lib/tributario/catalogos/coerencia-iss.ts` |
-| … +213 linhas — lista completa em `context.json` | |
+| … +214 linhas — lista completa em `context.json` | |
 
 ## H. Parâmetros de negócio (constantes, prazos, limites)
 
@@ -4570,6 +4571,11 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `RAT_PADRAO` | `0.02` | `src/lib/contabilidade/simulacao-regimes.ts` |
 | `ALIQ_ICMS_FORA_DAS` | `0.18` | `src/lib/contabilidade/simulacao-regimes.ts` |
 | `ALIQ_ISS_FORA_DAS` | `0.05` | `src/lib/contabilidade/simulacao-regimes.ts` |
+| `ALIQ_ICMS` | `0.18` | `src/lib/contabilidade/tributos-detalhados.ts` |
+| `ALIQ_ISS` | `0.05` | `src/lib/contabilidade/tributos-detalhados.ts` |
+| `ALIQ_PIS` | `0.0165` | `src/lib/contabilidade/tributos-detalhados.ts` |
+| `ALIQ_COFINS` | `0.076` | `src/lib/contabilidade/tributos-detalhados.ts` |
+| `ALIQ_CPP_PATRONAL` | `0.22` | `src/lib/contabilidade/tributos-detalhados.ts` |
 | `MARGIN` | `40` | `src/lib/export-contabil/livro-oficial.ts` |
 | `BOM` | `'\uFEFF'` | `src/lib/export-contabil/utils.ts` |
 | `TOLERANCIA_VALOR` | `0.05` | `src/lib/financeiro/conciliacao-extrato.ts` |
@@ -4736,12 +4742,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `SUNSET_V1` | `'2027-01-31T00:00:00Z'` | `supabase/functions/_shared/versioned-contract_test.ts` |
 | `JANELA_TIMESTAMP_MS` | `5` | `supabase/functions/_shared/webhook-auth.ts` |
 | `NONCE_HEADER` | `'x-webhook-nonce'` | `supabase/functions/_shared/webhook-auth.ts` |
-| `MESES_MINIMOS_ATIVIDADE` | `12` | `supabase/functions/_shared/credito/regras.ts` |
-| `NFE_XML_BUCKET` | `'nfe-xml'` | `supabase/functions/_shared/nfe/xml-storage.ts` |
-| `EMP` | `'11111111-2222-3333-4444-555555555555'` | `supabase/functions/_shared/nfe/xml-storage_test.ts` |
-| `CHAVE` | `'35260600000000000000550010000000011000000001'` | `supabase/functions/_shared/nfe/xml-storage_test.ts` |
-| `MS_DIA` | `86` | `supabase/functions/_shared/obrigacoes/calendario.ts` |
-| … +89 linhas — lista completa em `context.json` | | |
+| … +94 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5460,7 +5461,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | ; import { cn } from  | `src/components/contabilidade/SpedEcdWizardBits.tsx` |
 | ; import { Badge } from  | `src/components/contabilidade/SpedEcdWizardStep3.tsx` |
 | Falha ao gerar ZIP: ${e instanceof Error ? e.message :  | `src/components/contabilidade/SpedEcdWizardStep3.tsx` |
-| … +866 linhas — lista completa em `context.json` | |
+| … +869 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5524,7 +5525,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin_global` | `supabase/migrations/20261101120500_rls_elisao_catalogo.sql` |
 | `admin` | `supabase/migrations/20261213110000_rls_admin_escopo_empresa_gate25.sql` |
 
-## K. Testes como especificação (5844 testes em 569 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5874 testes em 572 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5619,6 +5620,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/components/nfe/__tests__/nova-nfe-form-troca-de-sku.test.tsx` | 16 | NovaNFeForm ao trocar de SKU · troca o NCM herdado do SKU anterior pelo NCM do SKU novo · limpa o NCM herdado quando o SKU novo nao tem padrao · marca o total de IBS/CBS como parcial quando o padrao do SKU nao esta no catalogo … |
 | `src/components/ui/__tests__/alert.test.tsx` | 16 | Alert · renders with children · has role= · renders default variant with bg-muted … |
 | `src/lib/__tests__/regua-cobranca-template.contract.test.ts` | 16 | executar-regua-cobranca — usa o template real · consulta templates_cobranca · carrega o template em cada envio (chamada real, não código morto) · seleciona assunto e corpo do template … |
+| `src/lib/contabilidade/__tests__/tributos-detalhados.test.ts` | 16 | regimeParaEnum · mapeia os rotulos do dialogo para o enum do banco · recusa regime desconhecido em vez de gravar valor invalido · montarLinhasTributos … |
 | `src/lib/tributario/__tests__/catalogos-coerencia-iss.test.ts` | 16 | normalizarItemIss · padroniza zeros à esquerda e espaços · devolve o valor original quando o formato é inesperado · compararItensIssComCatalogo … |
 | `src/lib/tributario/__tests__/icms-overlay-mva.test.ts` | 16 | overlay de MVA/ST — validação defensiva · normaliza MVA em percentual e indexa por NCM · rejeita NCM fora do formato, MVA acima do teto e duplicidade · rejeita vínculo sem UF signatária válida … |
 | `src/components/contas-receber/__tests__/AplicarDescontoDialog.test.tsx` | 15 | AplicarDescontoDialog · Gap #12 - Aplicar desconto · renderiza dialog quando open=true · não renderiza quando conta é null … |
@@ -5686,6 +5688,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/tributario/__tests__/simular-real.test.ts` | 12 | simularReal · sempre é elegível · IRPJ 15% sobre lucro + adicional 10% sobre excedente de R$ 240k · CSLL 9% sobre lucro … |
 | `supabase/functions/consulta-tributaria/index.test.ts` | 12 | somenteDigitos normaliza NCM e CNAE formatados · vigenteEm trata vigência aberta como válida · vigentes filtra registros fora da janela · prefixosHierarquicos gera do mais específico ao mais genérico … |
 | `src/components/__tests__/GeoBlocksSection.test.tsx` | 11 | GeoBlocksSection · nomePais resolve código ISO e rejeita inválido · lista bloqueios com tipo, motivo e expiração · estado vazio … |
+| `src/components/contabilidade/elisao/__tests__/nova-simulacao-elisao.test.tsx` | 11 | NovaSimulacaoElisaoDialog · preenche faturamento e compras com os dados reais do periodo · nao conta folha nem impostos como compras (nao geram credito de CBS/IBS) · nao soma notas de compra (sem cliente) ao faturamento … |
 | `src/hooks/__tests__/useImportacaoXMLNFe.ibscbs.test.tsx` | 11 | useImportacaoXMLNFe — grupo IBS/CBS/IS (etapa 41) · lê o grupo IBSCBS e IS destacado no item da nota 2026 · lê os totais IBSCBSTot e ISTot da nota 2026 · não quebra nota antiga sem grupo IBSCBS/IS … |
 | `src/hooks/__tests__/useImportacaoXMLNFe.validacao.test.tsx` | 11 | importarNFes ? valida??o contra cat?logo (etapa 46) · consulta cclasstrib e catalogo_ncm uma vez por lote · anexa REG-011 ? nota e ainda assim a importa · catálogo vazio não gera alerta (carga da RFB ainda não rodou) … |
 | `src/hooks/financial/__tests__/useRiskRules.test.tsx` | 11 | useRiskRules · lê risk_rules filtrando pela empresa · não consulta sem empresa ativa · propaga o erro do banco em vez de devolver lista vazia … |
@@ -5724,7 +5727,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `supabase/functions/convidar-usuario/index.test.ts` | 10 | convite de usuário: preflight não exige autenticação · convite de usuário: anônimo não alcança Auth nem banco · convite de usuário: payload inválido devolve 422 com os campos e não cria convite · convite de usuário: rate limit bloqueia antes de consultar ou convidar … |
 | `supabase/functions/sso-callback/build-profile-sync-delta.test.ts` | 10 | idempotência: incoming idêntico ao current → changes/updates vazios · idempotência: espaços extras nas pontas (incoming) são ignorados · idempotência: espaços extras no current também são ignorados · idempotência: incoming vazio/whitespace-only nunca sobrescreve … |
 | `src/components/admin/telemetry/__tests__/TelemetryCharts.test.tsx` | 9 | TelemetryCharts · renders nothing when rows is empty · renders three chart cards when rows have data · renders without error for timeFilter=%s … |
-| `src/components/contabilidade/elisao/__tests__/nova-simulacao-elisao.test.tsx` | 9 | NovaSimulacaoElisaoDialog · preenche faturamento e compras com os dados reais do periodo · nao conta folha nem impostos como compras (nao geram credito de CBS/IBS) · nao soma notas de compra (sem cliente) ao faturamento … |
 | `src/components/layout/Header.test.tsx` | 9 | Header - nomes acessíveis (E-091) · idioma, tema e notificações têm aria-label e title · contagem de não lidas entra no nome do sino e numa região viva · axe: nenhum botão sem nome no Header … |
 | `src/components/layout/sidebar/sidebarNavState.test.ts` | 9 | isSidebarNavItemActive · exige hash correspondente quando o link aponta para uma âncora · mantém rotas sem hash ativas no mesmo pathname · mantém o item-pai ativo em rotas filhas (detalhe/edição) … |
 | `src/components/navigation/__tests__/UnsavedGuardProvider.test.tsx` | 9 | UnsavedGuardProvider (N-164) · estado sujo empilha a sentinela de histórico · clique em link interno é interceptado até confirmar · Voltar do browser estoura a sentinela e pede confirmação … |
@@ -5791,6 +5793,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/components/configuracoes/__tests__/RegrasRoteamentoTab.test.tsx` | 7 | RegrasRoteamentoTab · mostra a regra real com empresa, conta de destino e condição do banco · acusa regra sem conta de destino · persiste o liga/desliga da regra … |
 | `src/components/contabilidade/__tests__/ImportLancamentosCSVDialog.guarda.test.tsx` | 7 | ImportLancamentosCSVDialog — trabalho não salvo · upload é limpo; preview marca trabalho não salvo (N-124) · Escape no preview pede confirmação e só descarta ao confirmar (N-129) · Voltar do browser no preview pede confirmação antes de descartar (N-125, N-129) … |
 | `src/components/contabilidade/__tests__/useSpedEcdRascunho.test.ts` | 7 | useSpedEcdRascunho (N-136) · a chave separa empresa e ano · restaura rascunho recente no passo 2 e expõe a data dele · descarta rascunho com mais de 7 dias … |
+| `src/components/contabilidade/elisao/__tests__/tributos-detalhados-cenario.test.tsx` | 7 | TributosDetalhadosCenario · mostra carregando enquanto a consulta nao responde · mostra o aviso de cenario sem detalhamento quando nao ha linhas · mostra o erro da consulta … |
 | `src/components/layout/transitions/__tests__/presets.test.ts` | 7 | resolvePreset · retorna variants completas para %s · marca needsPerspective em flip-x/flip-y · aplica duração customizada (ms → s) … |
 | `src/components/nfe/__tests__/ManifestacoesHistorico.test.tsx` | 7 | ManifestacoesHistorico · estado de carregamento · estado de erro com nova tentativa · estado vazio … |
 | `src/components/reforma-tributaria/__tests__/ImportacaoXMLPanel.test.tsx` | 7 | ImportacaoXMLPanel — etapa 47 · mostra CST, cClassTrib, vIBS e vCBS do XML · classifica 2026 como informativo · classifica 2027 como apropriavel … |
@@ -5826,9 +5829,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/pages/__tests__/scroll-conciliacao-ao-voltar.test.ts` | 7 | adaptador do @tanstack/react-virtual (N-020) · traduz scrollToRow em scrollToIndex · sem align explícito alinha no começo, como o react-window · scroll da conciliação ao voltar (N-020) … |
 | `src/pages/auth/__tests__/CorporateOnboarding.test.tsx` | 7 | /auth/corporate — CorporateOnboarding · renderiza o formulário inicial sem providers nem chamadas SSO · domínio SEM match em allowed_domains: mostra fallback e navega para /auth com o e-mail · domínio COM match sem force_sso: lista providers e dispara invoke ao escolher manualmente … |
 | `src/test/a11y/critical-pages.test.tsx` | 7 | A11y — componentes críticos WCAG 2.1 AA · SkipLinks não possui violações · Formulário básico (Label + Input + Button) não possui violações · Botão com aria-label não possui violações … |
-| `supabase/functions/n8n-callback/index.test.ts` | 7 | n8n-callback: OPTIONS responde 200 sem tocar body ou DB · n8n-callback: 405 para método inválido · n8n-callback: 503 quando o segredo não está configurado · n8n-callback: 401 com segredo incorreto … |
-| `supabase/functions/reprocessar-creditos-ibscbs/__tests__/reprocessar_test.ts` | 7 | montarCreditos — nota 2026 destacada gera credito informativo (saldo 0) · montarCreditos — nota 2027+ destacada gera credito apropriavel (saldo cheio) · montarCreditos — sem grupo nao inventa credito · montarCreditos — grupo presente com valores zerados nao gera credito … |
-| … +269 linhas — lista completa em `context.json` | | |
+| … +272 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6234,6 +6235,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Painel visual de pré-validação cruzada Razão × DRE para SPED ECD/ECF. | `src/components/contabilidade/PreValidacaoSpedPanel.tsx` |
 | empresa e ano, mesmo prazo de 7 dias (N-126): rascunho de obrigação antiga | `src/components/contabilidade/useSpedEcdRascunho.ts` |
 | O schema `ContabilizarEventoSchema` (supabase/functions/_shared/validation.ts) | `src/components/contabilidade/contabilizacao-automatica/useContabilizacaoMutations.ts` |
+| * Detalhe por tributo de um cenário: lê `simulacao_tributos_detalhados`, somente leitura. */ | `src/components/contabilidade/elisao/TributosDetalhadosCenario.tsx` |
 | localStorage. Também expõe os handlers de negócio (gerar, copiar hash, baixar | `src/components/contabilidade/sped-ecf-wizard/useSpedEcfWizardState.ts` |
 | mexer no form — resposta tardia da conta A não pode pisar na conta B. | `src/components/contas-pagar/ContaPagarForm.tsx` |
 | As listas sao normalizadas para o shape minimo nao-nulo que ele consome. | `src/components/contas-pagar/ContaPagarForm.tsx` |
@@ -6443,6 +6445,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Anônimo não tem (nem deve ter) GRANT em tabelas do schema public. | `src/hooks/useStartupDiagnostic.ts` |
 | PGRST116 = empty result; 401/PGRST301/42501 = falta de permissão | `src/hooks/useStartupDiagnostic.ts` |
 | Must be a horizontal swipe (not vertical scroll) | `src/hooks/useSwipeBack.ts` |
+| HOOK: detalhe por tributo de um cenário de elisão fiscal (somente leitura) | `src/hooks/useTributosDetalhadosSimulacao.ts` |
 | `decidir-regime`. Somente leitura; RLS `tax_audit_select` (admin ou empresa acessível). | `src/hooks/useTrilhaDecisoesRegime.ts` |
 | antigo, digitado errado ou aba sem permissão) caem em `defaultTab`. | `src/hooks/useUrlTab.ts` |
 | *Contas a Pagar:** Nenhum vencimento no período ✅\n\n`; | `src/hooks/expert-actions/query-actions.ts` |
@@ -6450,6 +6453,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | * Trava de segurança contra laço infinito — não é mais limite de dados. */ | `src/hooks/financial/useContasPagar.ts` |
 | useContasPagarPaginated. Com `.limit(1000)` fixo, uma empresa com mais | `src/hooks/financial/useContasPagar.ts` |
 | * Trava de segurança contra laço infinito — não é mais limite de dados. */ | `src/hooks/financial/useContasReceber.ts` |
-| useContasReceberPaginated. Com `.limit(1000)` fixo, acima de mil | `src/hooks/financial/useContasReceber.ts` |
-| * Zod schemas para validação runtime das views financeiras. | `src/hooks/financial/views.schemas.ts` |
-| … +666 linhas — lista completa em `context.json` | |
+| … +668 linhas — lista completa em `context.json` | |

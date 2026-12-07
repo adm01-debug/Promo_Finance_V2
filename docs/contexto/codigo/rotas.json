@@ -4532,6 +4532,7 @@
     "useState",
     "useStepBackHandler",
     "useTransform",
+    "useTributosDetalhadosSimulacao",
     "useUnsavedChangesGuard",
     "useUpdateContaPagar",
     "useUpsertPlanoConta",
@@ -4587,6 +4588,7 @@
     "useSpedEcfValidacao",
     "useSpedEcfWizardState",
     "useStepBackHandler",
+    "useTributosDetalhadosSimulacao",
     "useUnsavedChangesGuard",
     "useUpdateContaPagar",
     "useUpsertPlanoConta",
@@ -4620,6 +4622,7 @@
     "plano_contas",
     "regras_contabilizacao_automatica",
     "regras_roteamento_financeiro",
+    "simulacao_tributos_detalhados",
     "sped_contabil_arquivos",
     "user_action_audit",
     "user_active_filters",
@@ -4656,7 +4659,7 @@
     "region",
     "status"
    ],
-   "arquivos_puxados": 272
+   "arquivos_puxados": 275
   },
   {
    "protegida": false,

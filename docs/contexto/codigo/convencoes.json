@@ -6,22 +6,22 @@
    "src/pages (129)"
   ],
   "componentes": [
-   "src/components (801)",
+   "src/components (802)",
    "src/pages (211)",
    "src/hooks (3)"
   ],
   "hooks": [
-   "src/hooks (270)",
+   "src/hooks (271)",
    "src/components (28)",
    "src/pages (5)"
   ],
   "servicos_logica": [
-   "src/lib (295)",
+   "src/lib (296)",
    "scripts/graphify (7)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (501)",
+   "co-localizado (__tests__) (504)",
    "outro (133)",
    "co-localizado (*.test) (79)"
   ],
@@ -41,13 +41,13 @@
  "nomenclatura": {
   "componentes": "PascalCase (91%)",
   "hooks": "use + PascalCase",
-  "servicos": "kebab-case (48%)",
+  "servicos": "kebab-case (49%)",
   "edge_functions": "kebab-case (99%)",
   "tabelas": "snake_case (80%)"
  },
  "barrels_index": 40,
  "extensao_componentes": [
-  ".tsx (1019)"
+  ".tsx (1020)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: detalhe por tributo na simulação de elisão fiscal (#809)",
    "fix: escopo por empresa nas 12 policies de papel global (gate_25) (#808)",
    "fix(financeiro): trava o PIX a fornecedor na chave validada e na alçada (#772)",
    "docs(qa): marca as etapas 025, 031, 041, 062, 067 e 069 como concluida (#806)",
-   "chore: integra os 12 paineis administrativos de uma vez (validacao unica de CI) (#805)",
-   "feat: painel de isolamento entre empresas no SRE (gates 25/29/31 com tela) (#788)"
+   "chore: integra os 12 paineis administrativos de uma vez (validacao unica de CI) (#805)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

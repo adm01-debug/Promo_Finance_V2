@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c407dbea60eded50c1747f91e7b6590958b2fb6f",
+  "sha": "eb7540b7ef6dd91d2ab70bb445e22e941c71be53",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-07 13:21 UTC",
-  "files_total": 4591,
-  "code_files": 4107,
-  "code_lines": 588569
+  "generated_at": "2026-12-07 13:31 UTC",
+  "files_total": 4598,
+  "code_files": 4114,
+  "code_lines": 589602
  },
  "version": "1.3.2",
- "facts_hash": "236e485c46cd4b06",
+ "facts_hash": "39f7ad1972d60eb1",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -340,9 +340,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1500,
-   ".tsx": 1279,
-   ".sql": 1197,
+   ".ts": 1503,
+   ".tsx": 1282,
+   ".sql": 1198,
    ".mjs": 69,
    ".py": 46,
    ".js": 16,
@@ -38061,6 +38061,16 @@
     "using": "public.empresa_acessivel(empresa_id) AND public.has_any_role((SELECT auth.uid()), ARRAY['admin', 'financeiro']::public.app_role[])",
     "check": "",
     "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "name": "sim_trib_empresa",
+    "table": "simulacao_tributos_detalhados",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "empresa_acessivel(empresa_id)",
+    "check": "empresa_acessivel(empresa_id)",
+    "src": "supabase/migrations/20261213120000_simulacao_tributos_detalhados_policy_empresa.sql"
    }
   ],
   "triggers": [
@@ -52637,6 +52647,7 @@
    "supabase/migrations/20261208130000_rls_escopo_empresa_bling_logs_overlay_auditoria.sql",
    "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql",
    "supabase/migrations/20261213110000_rls_admin_escopo_empresa_gate25.sql",
+   "supabase/migrations/20261213120000_simulacao_tributos_detalhados_policy_empresa.sql",
    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
    "supabase/tests/sql/catalogos_tributarios.test.sql",
    "supabase/tests/sql/infra.test.sql",
@@ -63631,6 +63642,7 @@
      "partidas_contabeis",
      "plano_contas",
      "regras_contabilizacao_automatica",
+     "simulacao_tributos_detalhados",
      "sped_contabil_arquivos",
      "user_action_audit",
      "user_active_filters",
@@ -63651,7 +63663,7 @@
      "log_audit",
      "registrar_auditoria_config"
     ],
-    "deps_count": 251
+    "deps_count": 254
    },
    {
     "path": "/contador/:token",
@@ -69470,7 +69482,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1112,
+  "components_count": 1114,
   "hooks": [
    {
     "name": "useContacts",
@@ -71493,6 +71505,10 @@
     "file": "src/hooks/useTableOptimization.ts"
    },
    {
+    "name": "useTributosDetalhadosSimulacao",
+    "file": "src/hooks/useTributosDetalhadosSimulacao.ts"
+   },
+   {
     "name": "useTrilhaAuditoria",
     "file": "src/hooks/useTrilhaAuditoria.ts"
    },
@@ -72763,8 +72779,8 @@
   },
   {
    "module": "src/components",
-   "files": 1109,
-   "lines": 183571,
+   "files": 1111,
+   "lines": 183903,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -72816,6 +72832,7 @@
     "regras_contabilizacao_automatica",
     "role_permissions",
     "security_settings",
+    "simulacao_tributos_detalhados",
     "solicitacoes_aprovacao",
     "transacoes_bancarias",
     "transferencias",
@@ -73055,8 +73072,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 408,
-   "lines": 60666,
+   "files": 410,
+   "lines": 60795,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -73193,6 +73210,7 @@
     "scim_setup_checklist",
     "scim_tokens",
     "security_alerts",
+    "simulacao_tributos_detalhados",
     "slow_query_alerts",
     "solicitacoes_aprovacao",
     "solicitacoes_lgpd",
@@ -73416,8 +73434,8 @@
   },
   {
    "module": "src/lib",
-   "files": 513,
-   "lines": 71934,
+   "files": 515,
+   "lines": 72490,
    "tables": [
     "a",
     "aliquotas_interestaduais",
@@ -74276,8 +74294,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1121,
-   "lines": 87247,
+   "files": 1122,
+   "lines": 87263,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -75362,9 +75380,6 @@
    "elisao_simulacoes_regime": {
     "select": [
      "src/components/contabilidade/elisao/ElisaoFiscalTab.tsx"
-    ],
-    "insert": [
-     "src/components/contabilidade/elisao/NovaSimulacaoElisaoDialog.tsx"
     ]
    },
    "elisao_tarefas_acionaveis": {
@@ -76569,6 +76584,14 @@
     ],
     "update": [
      "supabase/functions/sefaz-dfe-dispatcher/index.ts"
+    ]
+   },
+   "simulacao_tributos_detalhados": {
+    "insert": [
+     "src/components/contabilidade/elisao/NovaSimulacaoElisaoDialog.tsx"
+    ],
+    "select": [
+     "src/hooks/useTributosDetalhadosSimulacao.ts"
     ]
    },
    "slow_query_alerts": {
@@ -78291,6 +78314,10 @@
     "ultima_consulta",
     "ultimo_nsu"
    ],
+   "simulacao_tributos_detalhados": [
+    "empresa_id",
+    "simulacao_id"
+   ],
    "slow_query_alerts": [
     "captured_at",
     "id",
@@ -79898,7 +79925,6 @@
    "rpc_observability_metrics",
    "security_audit_logs",
    "sessoes_conciliacao",
-   "simulacao_tributos_detalhados",
    "simulacoes",
    "slo_metrics_diarias",
    "user_devices",
@@ -82399,6 +82425,11 @@
     "values": "'Simples Nacional', 'Lucro Presumido', 'Lucro Real'"
    },
    {
+    "file": "src/lib/contabilidade/tributos-detalhados.ts",
+    "name": "SistemaTributo",
+    "values": "atual | reforma"
+   },
+   {
     "file": "src/lib/financeiro/registrarEvento.ts",
     "name": "EventoContaTipo",
     "values": "receber | pagar"
@@ -84305,7 +84336,15 @@
    },
    {
     "file": "src/components/contabilidade/elisao/NovaSimulacaoElisaoDialog.tsx",
+    "msg": "O cenário foi gravado sem devolver o identificador"
+   },
+   {
+    "file": "src/components/contabilidade/elisao/NovaSimulacaoElisaoDialog.tsx",
     "msg": "Sem faturamento apurado no período"
+   },
+   {
+    "file": "src/components/contabilidade/elisao/TributosDetalhadosCenario.tsx",
+    "msg": " className="
    },
    {
     "file": "src/components/contabilidade/import-lancamentos-csv/PreviewStep.tsx",
@@ -86540,6 +86579,10 @@
     "msg": "Módulo desconhecido: ${id}"
    },
    {
+    "file": "src/lib/contabilidade/tributos-detalhados.ts",
+    "msg": "Regime sem equivalente em regime_tributario_enum: ${rotulo}"
+   },
+   {
     "file": "src/lib/ofx-parser/utils.ts",
     "msg": "Data OFX inválida: ${dateStr}"
    },
@@ -88260,6 +88303,10 @@
     "text": "O schema `ContabilizarEventoSchema` (supabase/functions/_shared/validation.ts)"
    },
    {
+    "file": "src/components/contabilidade/elisao/TributosDetalhadosCenario.tsx",
+    "text": "* Detalhe por tributo de um cenário: lê `simulacao_tributos_detalhados`, somente leitura. */"
+   },
+   {
     "file": "src/components/contabilidade/sped-ecf-wizard/useSpedEcfWizardState.ts",
     "text": "localStorage. Também expõe os handlers de negócio (gerar, copiar hash, baixar"
    },
@@ -89094,6 +89141,10 @@
    {
     "file": "src/hooks/useSwipeBack.ts",
     "text": "Must be a horizontal swipe (not vertical scroll)"
+   },
+   {
+    "file": "src/hooks/useTributosDetalhadosSimulacao.ts",
+    "text": "HOOK: detalhe por tributo de um cenário de elisão fiscal (somente leitura)"
    },
    {
     "file": "src/hooks/useTrilhaDecisoesRegime.ts",
@@ -105808,6 +105859,31 @@
     "file": "src/lib/contabilidade/simulacao-regimes.ts",
     "name": "ALIQ_ISS_FORA_DAS",
     "value": "0.05"
+   },
+   {
+    "file": "src/lib/contabilidade/tributos-detalhados.ts",
+    "name": "ALIQ_ICMS",
+    "value": "0.18"
+   },
+   {
+    "file": "src/lib/contabilidade/tributos-detalhados.ts",
+    "name": "ALIQ_ISS",
+    "value": "0.05"
+   },
+   {
+    "file": "src/lib/contabilidade/tributos-detalhados.ts",
+    "name": "ALIQ_PIS",
+    "value": "0.0165"
+   },
+   {
+    "file": "src/lib/contabilidade/tributos-detalhados.ts",
+    "name": "ALIQ_COFINS",
+    "value": "0.076"
+   },
+   {
+    "file": "src/lib/contabilidade/tributos-detalhados.ts",
+    "name": "ALIQ_CPP_PATRONAL",
+    "value": "0.22"
    },
    {
     "file": "src/lib/export-contabil/livro-oficial.ts",
@@ -127393,6 +127469,10 @@
     "line": "// então seguem com 0,9% + 0,1% como no cronograma puro."
    },
    {
+    "file": "src/lib/contabilidade/tributos-detalhados.ts",
+    "line": "const ALIQ_CPP_PATRONAL = 0.22; // 20% + RAT padrão de 2% do motor do Simples"
+   },
+   {
     "file": "src/lib/financeiro/valor-recebido-efetivo.ts",
     "line": "// de fato\" (cota zero do rateio de acordo com 100% de desconto ou"
    },
@@ -130119,6 +130199,14 @@
     "name": "mostra o erro do banco quando o insert falha"
    },
    {
+    "file": "src/components/contabilidade/elisao/__tests__/nova-simulacao-elisao.test.tsx",
+    "name": "grava as linhas por tributo ligadas ao cenario criado"
+   },
+   {
+    "file": "src/components/contabilidade/elisao/__tests__/nova-simulacao-elisao.test.tsx",
+    "name": "mantem o cenario e avisa quando a gravacao do detalhe falha"
+   },
+   {
     "file": "src/components/contabilidade/elisao/__tests__/simulador-tab.test.tsx",
     "name": "SimuladorTab"
    },
@@ -130133,6 +130221,34 @@
    {
     "file": "src/components/contabilidade/elisao/__tests__/simulador-tab.test.tsx",
     "name": "abre a memória de cálculo no "
+   },
+   {
+    "file": "src/components/contabilidade/elisao/__tests__/tributos-detalhados-cenario.test.tsx",
+    "name": "TributosDetalhadosCenario"
+   },
+   {
+    "file": "src/components/contabilidade/elisao/__tests__/tributos-detalhados-cenario.test.tsx",
+    "name": "mostra carregando enquanto a consulta nao responde"
+   },
+   {
+    "file": "src/components/contabilidade/elisao/__tests__/tributos-detalhados-cenario.test.tsx",
+    "name": "mostra o aviso de cenario sem detalhamento quando nao ha linhas"
+   },
+   {
+    "file": "src/components/contabilidade/elisao/__tests__/tributos-detalhados-cenario.test.tsx",
+    "name": "mostra o erro da consulta"
+   },
+   {
+    "file": "src/components/contabilidade/elisao/__tests__/tributos-detalhados-cenario.test.tsx",
+    "name": "lista os tributos por lado com moeda e percentual em pt-BR"
+   },
+   {
+    "file": "src/components/contabilidade/elisao/__tests__/tributos-detalhados-cenario.test.tsx",
+    "name": "SimuladorTab: detalhe por tributo"
+   },
+   {
+    "file": "src/components/contabilidade/elisao/__tests__/tributos-detalhados-cenario.test.tsx",
+    "name": "so consulta quando o usuario expande o cenario"
    },
    {
     "file": "src/components/contabilidade/razao-diario/DiarioTable.test.tsx",
@@ -136575,6 +136691,26 @@
     "name": "encerra loading e limpa providers quando a RPC falha"
    },
    {
+    "file": "src/hooks/__tests__/useTributosDetalhadosSimulacao.test.tsx",
+    "name": "useTributosDetalhadosSimulacao"
+   },
+   {
+    "file": "src/hooks/__tests__/useTributosDetalhadosSimulacao.test.tsx",
+    "name": "filtra por simulacao_id e empresa_id e devolve as linhas agrupadas por lado"
+   },
+   {
+    "file": "src/hooks/__tests__/useTributosDetalhadosSimulacao.test.tsx",
+    "name": "cenario antigo sem linhas devolve lista vazia (nao erro)"
+   },
+   {
+    "file": "src/hooks/__tests__/useTributosDetalhadosSimulacao.test.tsx",
+    "name": "propaga o erro do banco"
+   },
+   {
+    "file": "src/hooks/__tests__/useTributosDetalhadosSimulacao.test.tsx",
+    "name": "nao consulta sem simulacao, sem empresa ou desabilitado"
+   },
+   {
     "file": "src/hooks/__tests__/useTrilhaDecisoesRegime.test.tsx",
     "name": "useTrilhaDecisoesRegime"
    },
@@ -142757,6 +142893,70 @@
    {
     "file": "src/lib/contabilidade/__tests__/simulacao-regimes.test.ts",
     "name": "formata em BRL e trata nulo"
+   },
+   {
+    "file": "src/lib/contabilidade/__tests__/tributos-detalhados.test.ts",
+    "name": "regimeParaEnum"
+   },
+   {
+    "file": "src/lib/contabilidade/__tests__/tributos-detalhados.test.ts",
+    "name": "mapeia os rotulos do dialogo para o enum do banco"
+   },
+   {
+    "file": "src/lib/contabilidade/__tests__/tributos-detalhados.test.ts",
+    "name": "recusa regime desconhecido em vez de gravar valor invalido"
+   },
+   {
+    "file": "src/lib/contabilidade/__tests__/tributos-detalhados.test.ts",
+    "name": "montarLinhasTributos"
+   },
+   {
+    "file": "src/lib/contabilidade/__tests__/tributos-detalhados.test.ts",
+    "name": "Simples elegivel: DAS fecha com a carga atual e CBS/IBS entram no lado da reforma"
+   },
+   {
+    "file": "src/lib/contabilidade/__tests__/tributos-detalhados.test.ts",
+    "name": "Lucro Presumido: ICMS/ISS/PIS/COFINS do motor fecham com a carga atual"
+   },
+   {
+    "file": "src/lib/contabilidade/__tests__/tributos-detalhados.test.ts",
+    "name": "transicao: residuais de ICMS/ISS/PIS/COFINS entram como linhas do lado da reforma"
+   },
+   {
+    "file": "src/lib/contabilidade/__tests__/tributos-detalhados.test.ts",
+    "name": "ano-teste: CBS/IBS ficam como referencia e nao somam na carga simulada"
+   },
+   {
+    "file": "src/lib/contabilidade/__tests__/tributos-detalhados.test.ts",
+    "name": "Simples acima do sublimite: ICMS/ISS fora do DAS e total fecham com a carga atual"
+   },
+   {
+    "file": "src/lib/contabilidade/__tests__/tributos-detalhados.test.ts",
+    "name": "respeita o CHECK do banco: aliquota entre 0 e 1 e numericos finitos"
+   },
+   {
+    "file": "src/lib/contabilidade/__tests__/tributos-detalhados.test.ts",
+    "name": "deriva a aliquota implicita de CBS/IBS do motor (cenario TCU 11,2%)"
+   },
+   {
+    "file": "src/lib/contabilidade/__tests__/tributos-detalhados.test.ts",
+    "name": "agruparTributos"
+   },
+   {
+    "file": "src/lib/contabilidade/__tests__/tributos-detalhados.test.ts",
+    "name": "separa por lado, ordena pela ordem gravada e ignora referencia no total"
+   },
+   {
+    "file": "src/lib/contabilidade/__tests__/tributos-detalhados.test.ts",
+    "name": "linhas sem memoria de calculo caem em "
+   },
+   {
+    "file": "src/lib/contabilidade/__tests__/tributos-detalhados.test.ts",
+    "name": "formatarPercentual"
+   },
+   {
+    "file": "src/lib/contabilidade/__tests__/tributos-detalhados.test.ts",
+    "name": "formata fracao em pt-BR"
    },
    {
     "file": "src/lib/financeiro/__tests__/conciliacao-extrato.test.ts",
@@ -161571,6 +161771,16 @@
     "using": "public.empresa_acessivel(empresa_id) AND public.has_any_role((SELECT auth.uid()), ARRAY['admin', 'financeiro']::public.app_role[])",
     "check": "",
     "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "name": "sim_trib_empresa",
+    "table": "simulacao_tributos_detalhados",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "empresa_acessivel(empresa_id)",
+    "check": "empresa_acessivel(empresa_id)",
+    "src": "supabase/migrations/20261213120000_simulacao_tributos_detalhados_policy_empresa.sql"
    }
   ],
   "db_triggers": [
@@ -178242,16 +178452,20 @@
    "simulacao_tributos_detalhados": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: (EXISTS ( SELECT 1 FROM simulacoes s WHERE ((s.id = simulacao_tributos_detalhados.simulacao_id) AND empresa_acessivel(s.empre …"
+     "authenticated: (EXISTS ( SELECT 1 FROM simulacoes s WHERE ((s.id = simulacao_tributos_detalhados.simulacao_id) AND empresa_acessivel(s.empre …",
+     "authenticated: empresa_acessivel(empresa_id)"
     ],
     "INSERT": [
-     "authenticated: (EXISTS ( SELECT 1 FROM simulacoes s WHERE ((s.id = simulacao_tributos_detalhados.simulacao_id) AND empresa_acessivel(s.empre …"
+     "authenticated: (EXISTS ( SELECT 1 FROM simulacoes s WHERE ((s.id = simulacao_tributos_detalhados.simulacao_id) AND empresa_acessivel(s.empre …",
+     "authenticated: empresa_acessivel(empresa_id)"
     ],
     "UPDATE": [
-     "authenticated: (EXISTS ( SELECT 1 FROM simulacoes s WHERE ((s.id = simulacao_tributos_detalhados.simulacao_id) AND empresa_acessivel(s.empre …"
+     "authenticated: (EXISTS ( SELECT 1 FROM simulacoes s WHERE ((s.id = simulacao_tributos_detalhados.simulacao_id) AND empresa_acessivel(s.empre …",
+     "authenticated: empresa_acessivel(empresa_id)"
     ],
     "DELETE": [
-     "authenticated: (EXISTS ( SELECT 1 FROM simulacoes s WHERE ((s.id = simulacao_tributos_detalhados.simulacao_id) AND empresa_acessivel(s.empre …"
+     "authenticated: (EXISTS ( SELECT 1 FROM simulacoes s WHERE ((s.id = simulacao_tributos_detalhados.simulacao_id) AND empresa_acessivel(s.empre …",
+     "authenticated: empresa_acessivel(empresa_id)"
     ]
    },
    "simulacoes": {
@@ -191930,14 +192144,6 @@
      "compara:src/components/aprovacoes/WorkflowVisualizer.tsx",
      "escreve:src/components/aprovacoes/AprovacoesPendentesConteudo.tsx",
      "escreve:src/components/aprovacoes/WorkflowVisualizer.tsx"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `atual` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/components/aprovacoes/WorkflowVisualizer.tsx",
-     "escreve:src/components/aprovacoes/AprovacoesPendentesConteudo.tsx"
     ]
    },
    {
@@ -207234,7 +207440,7 @@
   },
   "src/components/contabilidade/elisao/ElisaoFiscalTab.tsx": {
    "path": "src/components/contabilidade/elisao/ElisaoFiscalTab.tsx",
-   "lines": 378,
+   "lines": 382,
    "exports": [
     "function ElisaoFiscalTab"
    ],
@@ -207291,13 +207497,13 @@
   },
   "src/components/contabilidade/elisao/NovaSimulacaoElisaoDialog.tsx": {
    "path": "src/components/contabilidade/elisao/NovaSimulacaoElisaoDialog.tsx",
-   "lines": 479,
+   "lines": 511,
    "exports": [
     "function NovaSimulacaoElisaoDialog"
    ],
    "tables": [
     {
-     "table": "elisao_simulacoes_regime",
+     "table": "simulacao_tributos_detalhados",
      "op": "insert"
     }
    ],
@@ -207305,6 +207511,7 @@
     "Falha ao sincronizar: ${mensagemErro(atualizado.error)}",
     "Nenhuma receita lançada nos últimos 12 meses. Lance notas fiscais ou títulos a receber para simular.",
     "Não foi possível salvar o cenário: ${mensagemErro(erro)}",
+    "O cenário foi gravado sem devolver o identificador",
     "Sem faturamento apurado no período"
    ],
    "html_constraints": [
@@ -207332,14 +207539,27 @@
   },
   "src/components/contabilidade/elisao/SimuladorTab.tsx": {
    "path": "src/components/contabilidade/elisao/SimuladorTab.tsx",
-   "lines": 218,
+   "lines": 232,
    "exports": [
     "function SimuladorTab"
    ]
   },
+  "src/components/contabilidade/elisao/TributosDetalhadosCenario.tsx": {
+   "path": "src/components/contabilidade/elisao/TributosDetalhadosCenario.tsx",
+   "lines": 91,
+   "exports": [
+    "function TributosDetalhadosCenario"
+   ],
+   "errors": [
+    " className="
+   ],
+   "rule_comments": [
+    "* Detalhe por tributo de um cenário: lê `simulacao_tributos_detalhados`, somente leitura. */"
+   ]
+  },
   "src/components/contabilidade/elisao/__tests__/nova-simulacao-elisao.test.tsx": {
    "path": "src/components/contabilidade/elisao/__tests__/nova-simulacao-elisao.test.tsx",
-   "lines": 273,
+   "lines": 327,
    "is_test": true,
    "rule_comments": [
     "Regra do ano-teste derivada do ANO gravado (2026), não do flag que se quer provar:",
@@ -207354,7 +207574,9 @@
     "so habilita a criacao quando ha nome e base apurada, e grava a memoria de calculo",
     "cai para titulos a receber quando nao ha nota fiscal no periodo",
     "bloqueia a criacao quando nao ha receita apurada",
-    "mostra o erro do banco quando o insert falha"
+    "mostra o erro do banco quando o insert falha",
+    "grava as linhas por tributo ligadas ao cenario criado",
+    "mantem o cenario e avisa quando a gravacao do detalhe falha"
    ]
   },
   "src/components/contabilidade/elisao/__tests__/simulador-tab.test.tsx": {
@@ -207366,6 +207588,23 @@
     "mostra estado vazio quando não há cenários",
     "renderiza os números reais gravados no cenário",
     "abre a memória de cálculo no "
+   ]
+  },
+  "src/components/contabilidade/elisao/__tests__/tributos-detalhados-cenario.test.tsx": {
+   "path": "src/components/contabilidade/elisao/__tests__/tributos-detalhados-cenario.test.tsx",
+   "lines": 137,
+   "is_test": true,
+   "errors": [
+    ");\n    expect(alerta).toHaveTextContent(/permission denied/);\n  });\n\n  it("
+   ],
+   "tests": [
+    "TributosDetalhadosCenario",
+    "mostra carregando enquanto a consulta nao responde",
+    "mostra o aviso de cenario sem detalhamento quando nao ha linhas",
+    "mostra o erro da consulta",
+    "lista os tributos por lado com moeda e percentual em pt-BR",
+    "SimuladorTab: detalhe por tributo",
+    "so consulta quando o usuario expande o cenario"
    ]
   },
   "src/components/contabilidade/import-lancamentos-csv/PreviewStep.tsx": {
@@ -230929,6 +231168,32 @@
     "useTableOptimization"
    ]
   },
+  "src/hooks/useTributosDetalhadosSimulacao.ts": {
+   "path": "src/hooks/useTributosDetalhadosSimulacao.ts",
+   "lines": 36,
+   "exports": [
+    "function useTributosDetalhadosSimulacao"
+   ],
+   "tables": [
+    {
+     "table": "simulacao_tributos_detalhados",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "simulacao_tributos_detalhados": [
+     "empresa_id",
+     "simulacao_id"
+    ]
+   },
+   "rule_comments": [
+    "HOOK: detalhe por tributo de um cenário de elisão fiscal (somente leitura)"
+   ],
+   "doc": "HOOK: detalhe por tributo de um cenário de elisão fiscal (somente leitura)",
+   "hooks": [
+    "useTributosDetalhadosSimulacao"
+   ]
+  },
   "src/hooks/useTrilhaAuditoria.ts": {
    "path": "src/hooks/useTrilhaAuditoria.ts",
    "lines": 155,
@@ -233270,6 +233535,18 @@
     "normaliza o domínio e aceita o retorno canônico sem allowed_domains",
     "falha fechando o loading quando a RPC retorna erro",
     "encerra loading e limpa providers quando a RPC falha"
+   ]
+  },
+  "src/hooks/__tests__/useTributosDetalhadosSimulacao.test.tsx": {
+   "path": "src/hooks/__tests__/useTributosDetalhadosSimulacao.test.tsx",
+   "lines": 93,
+   "is_test": true,
+   "tests": [
+    "useTributosDetalhadosSimulacao",
+    "filtra por simulacao_id e empresa_id e devolve as linhas agrupadas por lado",
+    "cenario antigo sem linhas devolve lista vazia (nao erro)",
+    "propaga o erro do banco",
+    "nao consulta sem simulacao, sem empresa ou desabilitado"
    ]
   },
   "src/hooks/__tests__/useTrilhaDecisoesRegime.test.tsx": {
@@ -240317,6 +240594,57 @@
     "// então seguem com 0,9% + 0,1% como no cronograma puro."
    ]
   },
+  "src/lib/contabilidade/tributos-detalhados.ts": {
+   "path": "src/lib/contabilidade/tributos-detalhados.ts",
+   "lines": 338,
+   "exports": [
+    "type LinhaTributoInsert",
+    "type SistemaTributo",
+    "const ROTULO_SISTEMA",
+    "function regimeParaEnum",
+    "interface EntradaTributosDetalhados",
+    "function montarLinhasTributos",
+    "interface LinhaTributoLida",
+    "interface GrupoTributos",
+    "function compoeCarga",
+    "function agruparTributos",
+    "function formatarPercentual"
+   ],
+   "errors": [
+    "Regime sem equivalente em regime_tributario_enum: ${rotulo}"
+   ],
+   "enums": [
+    {
+     "name": "SistemaTributo",
+     "values": "atual | reforma"
+    }
+   ],
+   "params": [
+    {
+     "name": "ALIQ_ICMS",
+     "value": "0.18"
+    },
+    {
+     "name": "ALIQ_ISS",
+     "value": "0.05"
+    },
+    {
+     "name": "ALIQ_PIS",
+     "value": "0.0165"
+    },
+    {
+     "name": "ALIQ_COFINS",
+     "value": "0.076"
+    },
+    {
+     "name": "ALIQ_CPP_PATRONAL",
+     "value": "0.22"
+    }
+   ],
+   "percents": [
+    "const ALIQ_CPP_PATRONAL = 0.22; // 20% + RAT padrão de 2% do motor do Simples"
+   ]
+  },
   "src/lib/contabilidade/__tests__/fontes-contabeis.test.ts": {
    "path": "src/lib/contabilidade/__tests__/fontes-contabeis.test.ts",
    "lines": 474,
@@ -240391,6 +240719,29 @@
     "lê premissas.nome e cai em rótulo padrão quando ausente",
     "formatarMoeda",
     "formata em BRL e trata nulo"
+   ]
+  },
+  "src/lib/contabilidade/__tests__/tributos-detalhados.test.ts": {
+   "path": "src/lib/contabilidade/__tests__/tributos-detalhados.test.ts",
+   "lines": 218,
+   "is_test": true,
+   "tests": [
+    "regimeParaEnum",
+    "mapeia os rotulos do dialogo para o enum do banco",
+    "recusa regime desconhecido em vez de gravar valor invalido",
+    "montarLinhasTributos",
+    "Simples elegivel: DAS fecha com a carga atual e CBS/IBS entram no lado da reforma",
+    "Lucro Presumido: ICMS/ISS/PIS/COFINS do motor fecham com a carga atual",
+    "transicao: residuais de ICMS/ISS/PIS/COFINS entram como linhas do lado da reforma",
+    "ano-teste: CBS/IBS ficam como referencia e nao somam na carga simulada",
+    "Simples acima do sublimite: ICMS/ISS fora do DAS e total fecham com a carga atual",
+    "respeita o CHECK do banco: aliquota entre 0 e 1 e numericos finitos",
+    "deriva a aliquota implicita de CBS/IBS do motor (cenario TCU 11,2%)",
+    "agruparTributos",
+    "separa por lado, ordena pela ordem gravada e ignora referencia no total",
+    "linhas sem memoria de calculo caem em ",
+    "formatarPercentual",
+    "formata fracao em pt-BR"
    ]
   },
   "src/lib/export-contabil/auditoria-cfc.ts": {
@@ -275872,6 +276223,10 @@
     "asaas"
    ]
   },
+  "supabase/migrations/20261213120000_simulacao_tributos_detalhados_policy_empresa.sql": {
+   "path": "supabase/migrations/20261213120000_simulacao_tributos_detalhados_policy_empresa.sql",
+   "lines": 16
+  },
   "supabase/tests/test_harness.js": {
    "path": "supabase/tests/test_harness.js",
    "lines": 454,
@@ -276015,10 +276370,30 @@
   }
  },
  "git": {
-  "sha": "c407dbea60eded50c1747f91e7b6590958b2fb6f",
+  "sha": "eb7540b7ef6dd91d2ab70bb445e22e941c71be53",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "eb7540b",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat: detalhe por tributo na simulação de elisão fiscal (#809)",
+    "files": [
+     "src/components/contabilidade/elisao/ElisaoFiscalTab.tsx",
+     "src/components/contabilidade/elisao/NovaSimulacaoElisaoDialog.tsx",
+     "src/components/contabilidade/elisao/SimuladorTab.tsx",
+     "src/components/contabilidade/elisao/TributosDetalhadosCenario.tsx",
+     "src/components/contabilidade/elisao/__tests__/nova-simulacao-elisao.test.tsx",
+     "src/components/contabilidade/elisao/__tests__/simulador-tab.test.tsx",
+     "src/components/contabilidade/elisao/__tests__/tributos-detalhados-cenario.test.tsx",
+     "src/hooks/__tests__/useTributosDetalhadosSimulacao.test.tsx",
+     "src/hooks/useTributosDetalhadosSimulacao.ts",
+     "src/lib/contabilidade/__tests__/tributos-detalhados.test.ts",
+     "src/lib/contabilidade/tributos-detalhados.ts",
+     "supabase/migrations/20261213120000_simulacao_tributos_detalhados_policy_empresa.sql"
+    ]
+   },
    {
     "sha": "c407dbe",
     "date": "2026-12-07",
@@ -276406,27 +276781,11 @@
      "scripts/integrity/baseline/expected-policies.json",
      "scripts/integrity/baseline/schema-counts.json"
     ]
-   },
-   {
-    "sha": "155f673",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(db): escrita em clientes passa a exigir papel (etapa 041) (#713)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "scripts/integrity/baseline/expected-policies.json",
-     "scripts/integrity/baseline/schema-counts.json",
-     "supabase/migrations/20261203233000_rls_clientes_escrita_exige_papel.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/integrity/baseline/schema-counts.json",
-    5
-   ],
-   [
-    "scripts/integrity/baseline/expected-policies.json",
     4
    ],
    [
@@ -276434,8 +276793,8 @@
     4
    ],
    [
-    "docs/qa/05-PROGRESSO.md",
-    2
+    "scripts/integrity/baseline/expected-policies.json",
+    3
    ],
    [
     "src/components/admin/N8nWorkflowConfigsPanel.tsx",
@@ -276462,43 +276821,47 @@
     2
    ],
    [
-    "supabase/migrations/20261213110000_rls_admin_escopo_empresa_gate25.sql",
+    "src/components/contabilidade/elisao/ElisaoFiscalTab.tsx",
     1
    ],
    [
-    "supabase/functions/asaas-proxy/index.test.ts",
+    "src/components/contabilidade/elisao/NovaSimulacaoElisaoDialog.tsx",
     1
    ],
    [
-    "supabase/functions/asaas-proxy/index.ts",
+    "src/components/contabilidade/elisao/SimuladorTab.tsx",
     1
    ],
    [
-    "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql",
+    "src/components/contabilidade/elisao/TributosDetalhadosCenario.tsx",
     1
    ],
    [
-    "supabase/tests/sql/trava_pix_fornecedor.test.sql",
+    "src/components/contabilidade/elisao/__tests__/nova-simulacao-elisao.test.tsx",
     1
    ],
    [
-    "docs/GRAPHIFY_PLANO_50_ETAPAS.md",
+    "src/components/contabilidade/elisao/__tests__/simulador-tab.test.tsx",
     1
    ],
    [
-    "docs/PLANO_EXCELENCIA_10_10.md",
+    "src/components/contabilidade/elisao/__tests__/tributos-detalhados-cenario.test.tsx",
     1
    ],
    [
-    "docs/auditoria/INVENTARIO_CATALOGO_CANONICO_2026-12-07.md",
+    "src/hooks/__tests__/useTributosDetalhadosSimulacao.test.tsx",
     1
    ],
    [
-    "src/components/__tests__/GeoBlocksSection.test.tsx",
+    "src/hooks/useTributosDetalhadosSimulacao.ts",
     1
    ],
    [
-    "src/components/admin/BloatTrendCard.tsx",
+    "src/lib/contabilidade/__tests__/tributos-detalhados.test.ts",
+    1
+   ],
+   [
+    "src/lib/contabilidade/tributos-detalhados.ts",
     1
    ]
   ]
