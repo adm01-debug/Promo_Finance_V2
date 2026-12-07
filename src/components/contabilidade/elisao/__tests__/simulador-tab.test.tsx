@@ -34,7 +34,7 @@ const simulacao: SimulacaoElisao = {
 const renderTab = (simulacoes: SimulacaoElisao[]) =>
   render(
     <Tabs value="simulador">
-      <SimuladorTab simulacoes={simulacoes} onNovaSimulacao={vi.fn()} />
+      <SimuladorTab simulacoes={simulacoes} empresaId="emp-1" onNovaSimulacao={vi.fn()} />
     </Tabs>
   );
 
