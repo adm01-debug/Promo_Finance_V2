@@ -464,5 +464,7 @@ export function useAcordosParcelamento() {
     registrarPagamento: registrarPagamentoMutation.mutate,
     cancelarAcordo: cancelarAcordoMutation.mutate,
     isCriando: criarAcordoMutation.isPending,
+    isRegistrandoPagamento: registrarPagamentoMutation.isPending,
+    isCancelando: cancelarAcordoMutation.isPending,
   };
 }
