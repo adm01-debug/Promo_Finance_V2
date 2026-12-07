@@ -72,6 +72,12 @@ export const queryKeys = {
     list: (empresaId?: EscopoChave) => ['risk-rules', 'list', escopo(empresaId)] as const,
   },
 
+  benchmarksSetoriais: {
+    all: () => ['benchmarks-setoriais'] as const,
+    /** Catálogo global `benchmarks_setoriais` (aba em Catálogos Fiscais). */
+    list: () => ['benchmarks-setoriais', 'list'] as const,
+  },
+
   contasPagar: {
     all: () => ['contas-pagar'] as const,
     agregado: (empresaId?: EscopoChave) => ['contas-pagar', escopo(empresaId)] as const,
