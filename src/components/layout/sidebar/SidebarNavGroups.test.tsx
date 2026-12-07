@@ -210,3 +210,112 @@ describe('cobertura do menu', () => {
     expect(SEM_MENU_PENDENTE.filter((rota) => hrefs.has(rota))).toEqual([]);
   });
 });
+
+/**
+ * Etapa 193 - os nove painéis de operação precisam estar no menu para o admin;
+ * quem não é admin não vê nenhum (o gate é ROUTE_META[href].requiredRoles, o
+ * mesmo do ProtectedRoute).
+ */
+const PAINEIS_OPERACAO = [
+  '/admin/bloat-monitor',
+  '/admin/compliance',
+  '/admin/filtros-compartilhados',
+  '/admin/scim-audit',
+  '/admin/sre',
+  '/admin/sso',
+  '/admin/sso-events',
+  '/admin/system-health',
+  '/audit-sso-profile-sync',
+] as const;
+
+describe('SidebarNavGroups - painéis de operação no menu (etapa 193)', () => {
+  it('administrador vê um link para cada um dos nove painéis', () => {
+    renderEm('/admin/sre');
+    for (const href of PAINEIS_OPERACAO) {
+      expect(document.querySelector(`a[href="${href}"]`), href).not.toBeNull();
+    }
+  });
+
+  it('quem não é admin não vê nenhum dos nove painéis', async () => {
+    vi.resetModules();
+    vi.doMock('@/hooks/useAuth', () => ({
+      useAuth: () => ({ user: { id: 'u2' }, hasRole: () => false }),
+    }));
+    const { SidebarNavGroups: SemAdmin } = await import('./SidebarNavGroups');
+    render(
+      <MemoryRouter initialEntries={['/admin/sre']}>
+        <SemAdmin collapsed={false} />
+      </MemoryRouter>
+    );
+    for (const href of PAINEIS_OPERACAO) {
+      expect(document.querySelector(`a[href="${href}"]`), href).toBeNull();
+    }
+    vi.doUnmock('@/hooks/useAuth');
+  });
+
+  it('os nove itens ficam dentro do grupo Administração, sob cabeçalho de seção', () => {
+    const admin = navGroups.find((g) => g.id === 'admin');
+    expect(admin).toBeDefined();
+    const hrefs = admin!.items.map((i) => i.href);
+    for (const href of PAINEIS_OPERACAO) expect(hrefs, href).toContain(href);
+
+    let secaoAtual = '';
+    const secaoDoItem = new Map<string, string>();
+    for (const item of admin!.items) {
+      if (item.sectionHeader) secaoAtual = item.sectionHeader;
+      secaoDoItem.set(item.href, secaoAtual);
+    }
+    for (const href of PAINEIS_OPERACAO) expect(secaoDoItem.get(href), href).toBeTruthy();
+  });
+});
+
+/**
+ * Etapa 194 / ACH-UI-07 - Hub PIX e Pagamentos Recorrentes existiam só por URL.
+ * O papel de cada item sai de ROUTE_META: /pagamentos-recorrentes exige
+ * admin|financeiro, /pix-hub não exige papel.
+ */
+describe('SidebarNavGroups - Hub PIX e Pagamentos Recorrentes (etapa 194)', () => {
+  it('admin vê as duas entradas no grupo Financeiro', () => {
+    renderEm('/financeiro');
+    expect(document.querySelector('a[href="/pix-hub"]')).not.toBeNull();
+    expect(document.querySelector('a[href="/pagamentos-recorrentes"]')).not.toBeNull();
+  });
+
+  it('financeiro vê as duas entradas', async () => {
+    vi.resetModules();
+    vi.doMock('@/hooks/useAuth', () => ({
+      useAuth: () => ({
+        user: { id: 'u3' },
+        hasRole: (r: string[]) => r.includes('financeiro'),
+      }),
+    }));
+    const { SidebarNavGroups: ComoFinanceiro } = await import('./SidebarNavGroups');
+    render(
+      <MemoryRouter initialEntries={['/financeiro']}>
+        <ComoFinanceiro collapsed={false} />
+      </MemoryRouter>
+    );
+    expect(document.querySelector('a[href="/pix-hub"]')).not.toBeNull();
+    expect(document.querySelector('a[href="/pagamentos-recorrentes"]')).not.toBeNull();
+    vi.doUnmock('@/hooks/useAuth');
+  });
+
+  it('visualizador vê /pix-hub, mas não /pagamentos-recorrentes', async () => {
+    vi.resetModules();
+    vi.doMock('@/hooks/useAuth', () => ({
+      useAuth: () => ({
+        user: { id: 'u4' },
+        hasRole: (r: string[]) => r.includes('visualizador'),
+      }),
+    }));
+    const { SidebarNavGroups: ComoVisualizador } = await import('./SidebarNavGroups');
+    render(
+      <MemoryRouter initialEntries={['/financeiro']}>
+        <ComoVisualizador collapsed={false} />
+      </MemoryRouter>
+    );
+    expect(document.querySelector('a[href="/pix-hub"]')).not.toBeNull();
+    expect(document.querySelector('a[href="/pagamentos-recorrentes"]')).toBeNull();
+    vi.doUnmock('@/hooks/useAuth');
+  });
+});
