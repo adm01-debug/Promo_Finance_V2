@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 295,
+ "total": 296,
  "hooks": [
   {
    "arquivo": "src/components/admin/anomalia-preferences/useSaveAnomaliaPreferences.ts",
@@ -2572,6 +2572,28 @@
    "coberto_por_testes": 2
   },
   {
+   "arquivo": "src/hooks/useCertificadoAtivo.ts",
+   "hooks_exportados": [
+    "useCertificadoAtivo"
+   ],
+   "linhas": 28,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCertificadosDigitais",
+    "useUserEmpresas"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/tributario/CertificadoAusenteAlert.tsx",
+    "src/pages/tributario/NfeRecebidas.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
    "arquivo": "src/hooks/useCertificadosDigitais.ts",
    "hooks_exportados": [
     "useCertificadosDigitais",
@@ -2593,9 +2615,10 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_arquivos": [
-    "src/components/tributario/CertificadosDigitaisTab.tsx"
+    "src/components/tributario/CertificadosDigitaisTab.tsx",
+    "src/hooks/useCertificadoAtivo.ts"
    ],
    "coberto_por_testes": 2
   },
@@ -4898,7 +4921,7 @@
    "hooks_exportados": [
     "useManifestarNfe"
    ],
-   "linhas": 62,
+   "linhas": 84,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -4913,7 +4936,7 @@
    "usado_por_arquivos": [
     "src/pages/tributario/NfeRecebidas.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useMetasFinanceiras.ts",
@@ -7308,7 +7331,7 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 16,
+   "usado_por": 17,
    "usado_por_arquivos": [
     "src/components/aprovacoes/AprovacoesPendentes.tsx",
     "src/components/auth/EmpresaGuard.tsx",
@@ -7323,6 +7346,7 @@
     "src/contexts/useEmpresaScope.ts",
     "src/hooks/AuthProvider.tsx",
     "src/hooks/useBlingNFe.ts",
+    "src/hooks/useCertificadoAtivo.ts",
     "src/hooks/useGlobalFinancialFilter.ts",
     "src/hooks/useNotasFiscaisLocais.ts",
     "src/pages/tributario/ComparativoConformidade.tsx"

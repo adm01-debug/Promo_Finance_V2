@@ -786,7 +786,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 329,
+   "usado_por": 328,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
@@ -2080,14 +2080,14 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 11,
+   "usado_por": 12,
    "usado_por_modulos": [
     "components/integracoes",
     "components/usuarios",
     "hooks",
     "pages"
    ],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {

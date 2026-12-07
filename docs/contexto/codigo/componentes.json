@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1006,
+ "total": 1007,
  "orfaos": 29,
  "nomes_duplicados": {
   "Accordion": [
@@ -10582,6 +10582,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/tributario/CertificadoAusenteAlert.tsx",
+   "exports": [
+    "CertificadoAusenteAlert"
+   ],
+   "export_default": null,
+   "linhas": 21,
+   "dominio": "components/tributario",
+   "hooks_locais": [
+    "useCertificadoAtivo"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/tributario/CertificadosDigitaisTab.tsx",
    "exports": [
     "CertificadosDigitaisTab"
@@ -11329,7 +11345,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 83,
+   "usado_por": 84,
    "orfao": false
   },
   {
@@ -15558,9 +15574,10 @@
     "NfeRecebidasPage"
    ],
    "export_default": "NfeRecebidasPage",
-   "linhas": 399,
+   "linhas": 409,
    "dominio": "pages/tributario",
    "hooks_locais": [
+    "useCertificadoAtivo",
     "useDesvincularNfe",
     "useManifestarNfe",
     "useNfeRecebidas"

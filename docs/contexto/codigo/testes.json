@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 740,
+ "total": 742,
  "por_tipo": {
   "contrato": 14,
   "e2e": 37,
   "pytest": 31,
-  "unit": 650
+  "unit": 652
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 484
+   "arquivos": 486
   },
   {
    "padrao": "outro",
@@ -188,14 +188,14 @@
   {
    "arquivo": "e2e/nfe-fluxo-falhas.e2e.ts",
    "tipo": "e2e",
-   "linhas": 143,
+   "linhas": 146,
    "testa": [],
    "casos": 3
   },
   {
    "arquivo": "e2e/nfe-fluxo.e2e.ts",
    "tipo": "e2e",
-   "linhas": 151,
+   "linhas": 155,
    "testa": [],
    "casos": 2
   },
@@ -1857,6 +1857,15 @@
    "casos": 1
   },
   {
+   "arquivo": "src/components/tributario/__tests__/CertificadoAusenteAlert.test.tsx",
+   "tipo": "unit",
+   "linhas": 47,
+   "testa": [
+    "src/components/tributario/CertificadoAusenteAlert.tsx"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/components/tributario/consulta-rapida/__tests__/OfflineBadge.test.ts",
    "tipo": "unit",
    "linhas": 35,
@@ -2800,6 +2809,16 @@
     "src/lib/lancamentos-csv-importer.ts"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useManifestarNfe.motivo.test.tsx",
+   "tipo": "unit",
+   "linhas": 113,
+   "testa": [
+    "src/hooks/useManifestarNfe.ts",
+    "src/lib/edge-function-error.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/hooks/__tests__/useNfeVinculo.sugestoes.test.tsx",
@@ -7012,6 +7031,7 @@
   "src/components/shared/StandardTableCard.tsx": 1,
   "src/components/shared/saved-filters-bar/SavePresetDialog.tsx": 1,
   "src/components/tesouraria/ProjectedCashFlowChart.tsx": 1,
+  "src/components/tributario/CertificadoAusenteAlert.tsx": 1,
   "src/components/tributario/consulta-rapida/SecaoClassificacaoTributaria.tsx": 1,
   "src/components/tributario/consulta-rapida/format.ts": 1,
   "src/components/tributario/consulta-rapida/offlineMeta.ts": 1,
@@ -7126,6 +7146,7 @@
   "src/hooks/useLancamentosContabeis.ts": 1,
   "src/hooks/useMFA.ts": 1,
   "src/hooks/useMainHeadingLabel.ts": 1,
+  "src/hooks/useManifestarNfe.ts": 1,
   "src/hooks/useMetricasAprendizadoIA.ts": 1,
   "src/hooks/useNfeRecebidas.ts": 3,
   "src/hooks/useNfeVinculo.ts": 1,
@@ -7198,7 +7219,7 @@
   "src/lib/correlation-id.ts": 1,
   "src/lib/csv-importer.ts": 1,
   "src/lib/currency.ts": 2,
-  "src/lib/edge-function-error.ts": 2,
+  "src/lib/edge-function-error.ts": 3,
   "src/lib/error-tracking.ts": 2,
   "src/lib/export-utils.ts": 1,
   "src/lib/filterHydrationTelemetry.ts": 1,
@@ -7669,6 +7690,7 @@
    "src/hooks/useCatalogoIssMunicipal.ts",
    "src/hooks/useCatalogosFiscais.ts",
    "src/hooks/useCategorizacaoIA.ts",
+   "src/hooks/useCertificadoAtivo.ts",
    "src/hooks/useCnaes.ts",
    "src/hooks/useComparativoConformidade.ts",
    "src/hooks/useComparativoRegimes.ts",
@@ -7717,7 +7739,6 @@
    "src/hooks/useLocalStorage.ts",
    "src/hooks/useLocalStorageState.ts",
    "src/hooks/useManagedFilters.ts",
-   "src/hooks/useManifestarNfe.ts",
    "src/hooks/useMetasFinanceiras.ts",
    "src/hooks/useN8nWorkflowConfigs.ts",
    "src/hooks/useNegativacoes.ts",

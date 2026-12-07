@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3a582f7b6c` · branch `main` · 2026-12-07 08:55 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f3ef1ab9a8` · branch `main` · 2026-12-07 09:35 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5422,7 +5422,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Falha ao gerar link | `src/components/contabilidade/SpedEcfHistorico.tsx` |
 | Falha: ${e instanceof Error ? e.message :  | `src/components/contabilidade/SpedEcfHistorico.tsx` |
 | ; import {   Dialog,   DialogContent,   DialogDescription,   DialogHeader,   DialogTitle, } from  | `src/components/contabilidade/ValidacoesPreSpedDialog.tsx` |
-| … +855 linhas — lista completa em `context.json` | |
+| … +856 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5483,7 +5483,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261101120500_rls_elisao_catalogo.sql` |
 | `admin_global` | `supabase/migrations/20261101120500_rls_elisao_catalogo.sql` |
 
-## K. Testes como especificação (5724 testes em 552 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5732 testes em 554 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5787,7 +5787,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/components/admin/telemetry/__tests__/SlowQueryAlertsPanel.test.tsx` | 6 | SlowQueryAlertsPanel · lê a captura mais recente e conta só as críticas da janela · mostra severidade, duração formatada e texto da consulta · filtra por severidade e por texto … |
 | `src/components/auth/__tests__/ProtectedRoute.papel.test.tsx` | 6 | ProtectedRoute + papel · mostra carregando enquanto o papel não resolveu, sem  · libera a rota quando o papel chega · usuário visualizador recebe  … |
 | `src/components/contabilidade/contabilizacao-automatica/buildDryRunPayload.test.ts` | 6 | buildDryRunPayload · passa no schema strict (sem lote_quantidade, evento_id uuid) · com ignoreRules envia ignore_rules e continua válido · categoria  … |
-| … +252 linhas — lista completa em `context.json` | | |
+| … +254 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

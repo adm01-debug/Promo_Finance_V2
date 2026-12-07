@@ -6,12 +6,12 @@
    "src/pages (129)"
   ],
   "componentes": [
-   "src/components (789)",
+   "src/components (790)",
    "src/pages (210)",
    "src/hooks (3)"
   ],
   "hooks": [
-   "src/hooks (258)",
+   "src/hooks (259)",
    "src/components (28)",
    "src/pages (5)"
   ],
@@ -21,7 +21,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (484)",
+   "co-localizado (__tests__) (486)",
    "outro (133)",
    "co-localizado (*.test) (79)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 40,
  "extensao_componentes": [
-  ".tsx (1006)"
+  ".tsx (1007)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(tributario): avisa na tela quando falta certificado digital ativo (#783)",
    "fix(bling): tipa contas do painel financeiro como BlingContaFinanceira[] (#773)",
    "feat: painel de execuções dos jobs agendados na telemetria (#779)",
    "feat: aba DRE Mensal no Histórico Financeiro Tributário (vw_dre_mensal com tela) (#790)",
-   "feat: painel de validações de IP/país do login em Telemetria (auth_logs com tela) (#789)",
-   "feat(admin): painel de consultas lentas na telemetria do banco (#787)"
+   "feat: painel de validações de IP/país do login em Telemetria (auth_logs com tela) (#789)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3a582f7b6c34c322eea1fa081595ab84eafd2032",
+  "commit": "f3ef1ab9a8cb5eec0322f210a2eeaf43e626f29d",
   "branch": "main",
-  "data_commit": "2026-12-07T08:48:50Z",
+  "data_commit": "2026-12-07T09:19:56Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "f3ef1ab",
+    "data": "2026-12-07",
+    "assunto": "fix(tributario): avisa na tela quando falta certificado digital ativo (#783)"
+   },
    {
     "sha": "3a582f7",
     "data": "2026-12-07",
@@ -126,14 +131,9 @@
     "sha": "d45e2ca",
     "data": "2026-12-03",
     "assunto": "fix(ci): Gates #28/#29 de integridade rodam no CI em modo diagnóstico (#710)"
-   },
-   {
-    "sha": "382cb8d",
-    "data": "2026-12-03",
-    "assunto": "fix(db): RLS de notas_fiscais_ocr e fechamentos_tributarios passa a exigir papel (#712)"
    }
   ],
-  "arquivos_mudados_7d": 1127,
+  "arquivos_mudados_7d": 1134,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/pages/tributario",
-    "mudancas": 153
+    "mudancas": 154
    },
    {
     "pasta": "src/components/admin",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 130
+    "mudancas": 131
    },
    {
     "pasta": "src/components/reforma-tributaria",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/components/tributario",
-    "mudancas": 82
+    "mudancas": 84
    },
    {
     "pasta": "src/components/contas-receber",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4505,
-  "arquivos_codigo": 2866,
-  "linhas_codigo": 505228,
+  "arquivos_total": 4509,
+  "arquivos_codigo": 2870,
+  "linhas_codigo": 505476,
   "rotas": 132,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
   "modulos": 131,
-  "componentes": 1006,
-  "hooks": 295,
+  "componentes": 1007,
+  "hooks": 296,
   "edge_functions": 114,
   "tabelas": 321,
   "migrations": 1117,
   "cron_jobs": 30,
-  "testes": 740,
+  "testes": 742,
   "workflows": 20,
   "scripts": 119,
   "docs_md": 238
@@ -396,11 +396,11 @@
   },
   "e2e/nfe-fluxo-falhas.e2e.ts": {
    "arquivos": 1,
-   "linhas": 143
+   "linhas": 146
   },
   "e2e/nfe-fluxo.e2e.ts": {
    "arquivos": 1,
-   "linhas": 151
+   "linhas": 155
   },
   "e2e/onboarding-tributario.e2e.ts": {
    "arquivos": 1,
@@ -683,8 +683,8 @@
    "linhas": 190
   },
   "src/components": {
-   "arquivos": 1086,
-   "linhas": 178968
+   "arquivos": 1088,
+   "linhas": 179036
   },
   "src/config": {
    "arquivos": 3,
@@ -695,8 +695,8 @@
    "linhas": 712
   },
   "src/hooks": {
-   "arquivos": 390,
-   "linhas": 58285
+   "arquivos": 392,
+   "linhas": 58448
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -716,7 +716,7 @@
   },
   "src/pages": {
    "arquivos": 287,
-   "linhas": 48810
+   "linhas": 48820
   },
   "src/routes": {
    "arquivos": 19,

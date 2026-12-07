@@ -6080,6 +6080,10 @@
   "src/components/theme/ThemeProvider.tsx": [
    "src/components/theme/ThemeContext.ts"
   ],
+  "src/components/tributario/CertificadoAusenteAlert.tsx": [
+   "src/components/ui/alert.tsx",
+   "src/hooks/useCertificadoAtivo.ts"
+  ],
   "src/components/tributario/CertificadosDigitaisTab.tsx": [
    "src/components/ui/alert.tsx",
    "src/components/ui/badge.tsx",
@@ -7223,6 +7227,10 @@
    "src/lib/logger.ts",
    "src/lib/query-keys.ts"
   ],
+  "src/hooks/useCertificadoAtivo.ts": [
+   "src/hooks/useCertificadosDigitais.ts",
+   "src/hooks/useUserEmpresas.ts"
+  ],
   "src/hooks/useCertificadosDigitais.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/edge-function-error.ts",
@@ -7629,7 +7637,7 @@
    "src/lib/logger.ts"
   ],
   "src/hooks/useManifestarNfe.ts": [
-   "src/integrations/supabase/client.ts"
+   "src/lib/edge-function-error.ts"
   ],
   "src/hooks/useMetasFinanceiras.ts": [
    "src/hooks/useAuth.tsx",
@@ -10947,6 +10955,7 @@
    "src/hooks/useNfeRecebidas.ts"
   ],
   "src/pages/tributario/NfeRecebidas.tsx": [
+   "src/components/tributario/CertificadoAusenteAlert.tsx",
    "src/components/tributario/NfeVinculoDialog.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -10957,6 +10966,7 @@
    "src/components/ui/select.tsx",
    "src/components/ui/table.tsx",
    "src/components/ui/textarea.tsx",
+   "src/hooks/useCertificadoAtivo.ts",
    "src/hooks/useManifestarNfe.ts",
    "src/hooks/useNfeRecebidas.ts",
    "src/hooks/useNfeVinculo.ts",

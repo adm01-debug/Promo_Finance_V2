@@ -10219,6 +10219,8 @@
    "redireciona": null,
    "hooks": [
     "useAuth",
+    "useCertificadoAtivo",
+    "useCertificadosDigitais",
     "useContext",
     "useCriarContaDaNfe",
     "useDefinirEmpresaPadrao",
@@ -10234,12 +10236,16 @@
     "useSpring",
     "useState",
     "useSugestoesContaPagar",
+    "useToggleCertificado",
     "useTransform",
+    "useUploadCertificado",
     "useUserEmpresas",
     "useVincularNfe"
    ],
    "hooks_locais": [
     "useAuth",
+    "useCertificadoAtivo",
+    "useCertificadosDigitais",
     "useCriarContaDaNfe",
     "useDefinirEmpresaPadrao",
     "useDesvincularNfe",
@@ -10247,11 +10253,14 @@
     "useManifestarNfe",
     "useNfeRecebidas",
     "useSugestoesContaPagar",
+    "useToggleCertificado",
+    "useUploadCertificado",
     "useUserEmpresas",
     "useVincularNfe"
    ],
    "tabelas": [
     "empresas",
+    "empresas_certificados",
     "frontend_error_logs",
     "frontend_performance_logs",
     "nfe_recebidas",
@@ -10261,15 +10270,17 @@
     "registrar_auditoria_config"
    ],
    "edges": [
+    "nfe-upload-certificado",
     "nfe-vinculo-proxy",
     "sefaz-manifestar"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alert",
     "button"
    ],
-   "arquivos_puxados": 35
+   "arquivos_puxados": 39
   },
   {
    "protegida": true,
