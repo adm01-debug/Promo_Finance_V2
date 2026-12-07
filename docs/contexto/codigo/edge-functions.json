@@ -4028,7 +4028,7 @@
    "nome": "sso-callback",
    "entrada": "supabase/functions/sso-callback/index.ts",
    "arquivos": 4,
-   "linhas": 1418,
+   "linhas": 1420,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",

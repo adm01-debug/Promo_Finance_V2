@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7abb6f4fc1626b6250acfcbde2aff03a60e5cc39",
+  "commit": "a5d41d96509a42698918c75379f864e37906833c",
   "branch": "main",
-  "data_commit": "2026-12-07T17:14:45Z",
+  "data_commit": "2026-12-07T17:42:16Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "a5d41d9",
+    "data": "2026-12-07",
+    "assunto": "fix: sso-callback grava group_name em sso_user_groups (#833)"
+   },
    {
     "sha": "7abb6f4",
     "data": "2026-12-07",
@@ -126,11 +131,6 @@
     "sha": "f3ef1ab",
     "data": "2026-12-07",
     "assunto": "fix(tributario): avisa na tela quando falta certificado digital ativo (#783)"
-   },
-   {
-    "sha": "3a582f7",
-    "data": "2026-12-07",
-    "assunto": "fix(bling): tipa contas do painel financeiro como BlingContaFinanceira[] (#773)"
    }
   ],
   "arquivos_mudados_7d": 1293,
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 4649,
   "arquivos_codigo": 3001,
-  "linhas_codigo": 524846,
+  "linhas_codigo": 524848,
   "rotas": 132,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -732,7 +732,7 @@
   },
   "supabase/functions": {
    "arquivos": 322,
-   "linhas": 65767
+   "linhas": 65769
   },
   "supabase/tests": {
    "arquivos": 2,
@@ -774,7 +774,7 @@
   },
   {
    "arquivo": "supabase/functions/sso-callback/index.ts",
-   "linhas": 1229
+   "linhas": 1231
   },
   {
    "arquivo": "scripts/automation.mjs",

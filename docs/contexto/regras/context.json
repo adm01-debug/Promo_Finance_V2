@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7abb6f4fc1626b6250acfcbde2aff03a60e5cc39",
+  "sha": "a5d41d96509a42698918c75379f864e37906833c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-07 17:21 UTC",
+  "generated_at": "2026-12-07 17:53 UTC",
   "files_total": 4685,
   "code_files": 4201,
-  "code_lines": 602627
+  "code_lines": 602629
  },
  "version": "1.3.2",
- "facts_hash": "cd448d881f4bc70f",
+ "facts_hash": "378e1b18fff55c56",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -74233,7 +74233,7 @@
   {
    "module": "supabase/functions",
    "files": 322,
-   "lines": 66089,
+   "lines": 66091,
    "tables": [
     "acoes_recomendadas",
     "alertas",
@@ -273706,7 +273706,7 @@
   },
   "supabase/functions/sso-callback/index.ts": {
    "path": "supabase/functions/sso-callback/index.ts",
-   "lines": 1230,
+   "lines": 1232,
    "tables": [
     {
      "table": "profiles",
@@ -281221,10 +281221,19 @@
   }
  },
  "git": {
-  "sha": "7abb6f4fc1626b6250acfcbde2aff03a60e5cc39",
+  "sha": "a5d41d96509a42698918c75379f864e37906833c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "a5d41d9",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix: sso-callback grava group_name em sso_user_groups (#833)",
+    "files": [
+     "supabase/functions/sso-callback/index.ts"
+    ]
+   },
    {
     "sha": "7abb6f4",
     "date": "2026-12-07",
@@ -281686,18 +281695,6 @@
      "src/hooks/useSlowQueryAlerts.ts",
      "src/pages/AdminTelemetria.tsx"
     ]
-   },
-   {
-    "sha": "102f884",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat: painel do gate de privilégios de RPC do CI em System Health (ci_security_gate_events com tela) (#791)",
-    "files": [
-     "src/components/admin/GateSegurancaCiPanel.tsx",
-     "src/components/admin/__tests__/GateSegurancaCiPanel.test.tsx",
-     "src/hooks/useGateSegurancaCi.ts",
-     "src/pages/AdminSystemHealth.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -281724,6 +281721,10 @@
    [
     "src/pages/tributario/__tests__/CatalogosFiscais.abas.test.tsx",
     2
+   ],
+   [
+    "supabase/functions/sso-callback/index.ts",
+    1
    ],
    [
     "src/components/security/EventoSegurancaDetalhe.tsx",
@@ -281775,10 +281776,6 @@
    ],
    [
     "src/components/admin/sso/SSOUserGroupsTab.tsx",
-    1
-   ],
-   [
-    "src/components/admin/sso/__tests__/SSOUserGroupsTab.test.tsx",
     1
    ]
   ]

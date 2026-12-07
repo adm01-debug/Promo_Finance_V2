@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: sso-callback grava group_name em sso_user_groups (#833)",
    "feat: aba \"Eventos\" na Central de Segurança lendo security_audit_logs (somente admin) (#822)",
    "feat: regime tributário e reduções CBS/IBS por empresa em Incentivos Fiscais (#821)",
    "feat: aba Grupos SSO dos usuários (leitura) em Admin SSO (#823)",
-   "feat: campos personalizados (valores) nos formulários de edição de clientes, fornecedores, contas a pagar/receber e empresas (#825)",
-   "feat: salvar, listar, abrir, excluir e comparar projeções da Reforma Tributária (#820)"
+   "feat: campos personalizados (valores) nos formulários de edição de clientes, fornecedores, contas a pagar/receber e empresas (#825)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
