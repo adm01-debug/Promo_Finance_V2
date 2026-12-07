@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1000,
+ "total": 1001,
  "orfaos": 29,
  "nomes_duplicados": {
   "Accordion": [
@@ -630,6 +630,22 @@
     "permissions",
     "role_permissions"
    ],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/IndexUsagePanel.tsx",
+   "exports": [
+    "IndexUsagePanel"
+   ],
+   "export_default": null,
+   "linhas": 178,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useIndexUsage"
+   ],
+   "tabelas": [],
    "edges": [],
    "usado_por": 1,
    "orfao": false
@@ -11271,7 +11287,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 456,
+   "usado_por": 457,
    "orfao": false
   },
   {
@@ -11320,7 +11336,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 534,
+   "usado_por": 535,
    "orfao": false
   },
   {
@@ -11361,7 +11377,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 484,
+   "usado_por": 485,
    "orfao": false
   },
   {
@@ -11754,7 +11770,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 220,
+   "usado_por": 221,
    "orfao": false
   },
   {
@@ -12676,7 +12692,7 @@
     "AdminBloatMonitor"
    ],
    "export_default": "AdminBloatMonitor",
-   "linhas": 405,
+   "linhas": 408,
    "dominio": "pages/admin",
    "hooks_locais": [],
    "tabelas": [],

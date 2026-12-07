@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 734,
+ "total": 735,
  "por_tipo": {
   "contrato": 14,
   "e2e": 37,
   "pytest": 31,
-  "unit": 644
+  "unit": 645
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 478
+   "arquivos": 479
   },
   {
    "padrao": "outro",
@@ -858,6 +858,16 @@
    "testa": [
     "src/components/admin/FiscalHealthBadge.tsx",
     "src/hooks/useAuth.tsx"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "src/components/admin/__tests__/IndexUsagePanel.test.tsx",
+   "tipo": "unit",
+   "linhas": 146,
+   "testa": [
+    "src/components/admin/IndexUsagePanel.tsx",
+    "src/hooks/useIndexUsage.ts"
    ],
    "casos": 5
   },
@@ -6820,6 +6830,7 @@
   "src/components/accessibility/SkipLinks.tsx": 1,
   "src/components/admin/FiscalHealthBadge.tsx": 1,
   "src/components/admin/GerenciadorPermissoes.tsx": 1,
+  "src/components/admin/IndexUsagePanel.tsx": 1,
   "src/components/admin/N8nWorkflowConfigsPanel.tsx": 1,
   "src/components/admin/anomalias-review-queue/useReviewQueue.ts": 1,
   "src/components/admin/sso/SSOProvidersList.tsx": 1,
@@ -7055,6 +7066,7 @@
   "src/hooks/useIRPJCSLL.ts": 1,
   "src/hooks/useImportacaoXMLNFe.ts": 5,
   "src/hooks/useInadimplenciaSegmentada.ts": 1,
+  "src/hooks/useIndexUsage.ts": 1,
   "src/hooks/useIndicesContabeis.ts": 2,
   "src/hooks/useInsightsIA.ts": 1,
   "src/hooks/useKeyboardNavigation.ts": 1,

@@ -532,6 +532,7 @@
    "definida_em": "src/routes/adminRoutes.tsx",
    "redireciona": null,
    "hooks": [
+    "useIndexUsage",
     "useMemo",
     "useMotionValue",
     "useQuery",
@@ -539,10 +540,13 @@
     "useState",
     "useTransform"
    ],
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useIndexUsage"
+   ],
    "tabelas": [
     "frontend_error_logs",
-    "frontend_performance_logs"
+    "frontend_performance_logs",
+    "index_usage_snapshots"
    ],
    "rpcs": [
     "get_bloat_history",
@@ -554,7 +558,7 @@
    "papeis": [
     "button"
    ],
-   "arquivos_puxados": 19
+   "arquivos_puxados": 21
   },
   {
    "protegida": true,

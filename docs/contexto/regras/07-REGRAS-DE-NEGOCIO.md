@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `383bfe9be2` · branch `main` · 2026-12-07 05:10 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `395c91a915` · branch `main` · 2026-12-07 05:44 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4456,6 +4456,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `ALIQUOTA_CSLL` | `0.09` | `src/hooks/useIRPJCSLL.ts` |
 | `FUSO_PADRAO_BR` | `'America/Sao_Paulo'` | `src/hooks/useImportacaoXMLNFe.ts` |
 | `ANO_INICIO_APROPRIACAO` | `2027` | `src/hooks/useImportacaoXMLNFe.ts` |
+| `LIMITE_LINHAS` | `2000` | `src/hooks/useIndexUsage.ts` |
 | `DISMISS_TTL_MS` | `1000` | `src/hooks/useInstallPrompt.ts` |
 | `DEFAULT_CONCURRENCY` | `6` | `src/hooks/useLancamentosContabeis.ts` |
 | `CONCURRENCY_MIN` | `1` | `src/hooks/useLancamentosContabeis.ts` |
@@ -4697,8 +4698,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `CACHE_TTL_DAYS` | `30` | `supabase/functions/cnpja-lookup/index.ts` |
 | `RATE_LIMIT_MAX` | `10` | `supabase/functions/cnpja-lookup/index.ts` |
 | `RATE_LIMIT_WINDOW_MIN` | `60` | `supabase/functions/cnpja-lookup/index.ts` |
-| `CALLBACK_EM_CURSO_MS` | `2` | `supabase/functions/credito-analise/index.ts` |
-| … +74 linhas — lista completa em `context.json` | | |
+| … +75 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5016,6 +5016,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | 50 | `src/hooks/useFrontendErrorLogs.ts` |
 | 1 | `src/hooks/useHealthScoreOperacional.ts` |
 | 100 | `src/hooks/useHistoricoConciliacaoIA.ts` |
+| 1 | `src/hooks/useIndexUsage.ts` |
 | 1 | `src/hooks/useLastSsoProfileSync.ts` |
 | 20 | `src/hooks/useMetasFinanceiras.ts` |
 | 30 | `src/hooks/useMetasFinanceiras.ts` |
@@ -5469,7 +5470,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261101120500_rls_elisao_catalogo.sql` |
 | `admin_global` | `supabase/migrations/20261101120500_rls_elisao_catalogo.sql` |
 
-## K. Testes como especificação (5694 testes em 546 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5700 testes em 547 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5768,12 +5769,12 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `supabase/functions/validar-token-contador/index.test.ts` | 7 | validar-token-contador: token ausente ou curto é 422 de contrato · validar-token-contador: assinatura com outra chave é 401 (E-166) · validar-token-contador: sem nenhuma chave configurada falha fechado (401) · validar-token-contador: com a chave dedicada, a service role não valida … |
 | `supabase/functions/webhook-retry-worker/index.test.ts` | 7 | webhook-retry-worker: 405 fora de POST (E-166) · webhook-retry-worker: sem credencial interna é 401 e não desenfileira · webhook-retry-worker: limit fora do contrato é 422 · webhook-retry-worker: reenvia o Asaas com o token e marca sucesso … |
 | `src/__tests__/App.rotas-debug.test.tsx` | 6 | rotas de diagnóstico (E-009 / N-004) · em produção, %s cai no NotFound · em DEV, /theme-diagnostics continua disponível · /status segue pública em produção (página de status intencional) … |
+| `src/components/admin/__tests__/IndexUsagePanel.test.tsx` | 6 | IndexUsagePanel · conta os índices nunca usados e o disco que eles ocupam · não trata chave primária nem índice único como candidato a remoção · filtra a lista de candidatos por índice ou tabela … |
 | `src/components/admin/__tests__/fiscal-health-ibscbs.test.tsx` | 6 | FiscalHealthBadge -- metrica IBS/CBS nao fabricada (etapa 57) · sem empresaId -> badge IBS/CBS nao aparece · com empresaId mas sem verificacao previa -> badge IBS/CBS nao aparece · 20 de 100 sem IBS/CBS -> exibe IBS/CBS 80% … |
 | `src/components/auth/__tests__/ProtectedRoute.papel.test.tsx` | 6 | ProtectedRoute + papel · mostra carregando enquanto o papel não resolveu, sem  · libera a rota quando o papel chega · usuário visualizador recebe  … |
 | `src/components/contabilidade/contabilizacao-automatica/buildDryRunPayload.test.ts` | 6 | buildDryRunPayload · passa no schema strict (sem lote_quantidade, evento_id uuid) · com ignoreRules envia ignore_rules e continua válido · categoria  … |
 | `src/components/layout/sidebar/MobileSidebarDrawer.test.tsx` | 6 | MobileSidebarDrawer como diálogo (E-092, N-010, N-089, N-182) · abre como dialog modal nomeado, com foco dentro · Escape fecha e devolve o foco ao botão que abriu · Tab não sai do menu (foco preso) … |
-| `src/components/navigation/__tests__/ModalHistoryManager.test.tsx` | 6 | ModalHistoryManager (N-163) · empilha um marcador ao abrir e o Voltar fecha o dialog sem trocar de rota · dialogs aninhados fecham de dentro para fora · com Avançar real pendente não empilha marcador (não destrói o histórico) … |
-| … +246 linhas — lista completa em `context.json` | | |
+| … +247 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6343,6 +6344,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | é apenas informativo (`efeito_tributario=false`). Só a partir de | `src/hooks/useImportacaoXMLNFe.ts` |
 | A lista consultada pela tela é `[...CHAVE_QUERY_NOTAS, empresaId, limite]` | `src/hooks/useImportacaoXMLNFe.ts` |
 | antes pelo mesmo usuário não deve ser recarregada. | `src/hooks/useImportacaoXMLNFe.ts` |
+| "Somente admins leem snapshots de índices". | `src/hooks/useIndexUsage.ts` |
 | Postgres; o cliente apenas divide os agregados (`calcularIndices`). | `src/hooks/useIndicesContabeis.ts` |
 | * Limite máximo de requests realmente executando em paralelo. | `src/hooks/useLancamentosContabeis.ts` |
 | evitando saturar o connection pool / rate-limit do PostgREST. | `src/hooks/useLancamentosContabeis.ts` |
@@ -6396,5 +6398,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | useContasReceberPaginated. Com `.limit(1000)` fixo, acima de mil | `src/hooks/financial/useContasReceber.ts` |
 | * Zod schemas para validação runtime das views financeiras. | `src/hooks/financial/views.schemas.ts` |
 | * Tamanho mínimo (nunca reduz abaixo disso). Default: 2. */ | `src/lib/adaptive-chunk.ts` |
-| * Tamanho máximo (nunca cresce acima disso). Default: 50. */ | `src/lib/adaptive-chunk.ts` |
-| … +663 linhas — lista completa em `context.json` | |
+| … +664 linhas — lista completa em `context.json` | |

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "383bfe9be2281b8f862bf9d11f8a2de3d0656689",
+  "sha": "395c91a9150452184c61ad315d2893504b86b40d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-07 05:10 UTC",
-  "files_total": 4524,
-  "code_files": 4042,
-  "code_lines": 579263
+  "generated_at": "2026-12-07 05:44 UTC",
+  "files_total": 4527,
+  "code_files": 4045,
+  "code_lines": 579695
  },
  "version": "1.3.2",
- "facts_hash": "2d43162bad3e6c62",
+ "facts_hash": "a07c8d208f0116d0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -340,8 +340,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1482,
-   ".tsx": 1237,
+   ".ts": 1483,
+   ".tsx": 1239,
    ".sql": 1192,
    ".mjs": 69,
    ".py": 46,
@@ -68757,7 +68757,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1077,
+  "components_count": 1079,
   "hooks": [
    {
     "name": "useContacts",
@@ -69982,6 +69982,10 @@
    {
     "name": "useIncentivosFiscais",
     "file": "src/hooks/useIncentivosFiscais.ts"
+   },
+   {
+    "name": "useIndexUsage",
+    "file": "src/hooks/useIndexUsage.ts"
    },
    {
     "name": "useIndicesContabeis",
@@ -71962,8 +71966,8 @@
   },
   {
    "module": "src/components",
-   "files": 1074,
-   "lines": 178364,
+   "files": 1076,
+   "lines": 178690,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -72046,6 +72050,7 @@
     "DetectionRunProgress.tsx: DetectionRunProgress",
     "FiscalHealthBadge.tsx: FiscalHealthBadge",
     "GerenciadorPermissoes.tsx: GerenciadorPermissoes",
+    "IndexUsagePanel.tsx: IndexUsagePanel",
     "IpMaskToggle.tsx: IpMaskToggle",
     "N8nWorkflowConfigsPanel.tsx: N8nWorkflowConfigsPanel",
     "PreviewAnomaliaToastDrawer.tsx: PreviewAnomaliaToastDrawer",
@@ -72064,8 +72069,7 @@
     "useSaveAnomaliaPreferences.ts: useSaveAnomaliaPreferences",
     "AnomaliaDetailCard.tsx: AnomaliaDetailCard",
     "ConflitoBannerCard.tsx: ConflitoBannerCard",
-    "QueueProgressHeader.tsx: QueueProgressHeader",
-    "QueueStates.tsx: LoadingState, EmptyState, SummaryState, TransitionState"
+    "QueueProgressHeader.tsx: QueueProgressHeader"
    ],
    "docs": [
     "confirmacao-exclusao.supabase.test.tsx: E-117 - excluir só depois de confirmar, nos componentes que apagam direto pelo cliente Supabase: a lixeira abre o ConfirmDialog e o DELETE só sai no botão de confirmação; \"Cancelar\" não dispara DELETE.",
@@ -72136,6 +72140,7 @@
     "src/components/admin/DetectionRunProgress.tsx",
     "src/components/admin/FiscalHealthBadge.tsx",
     "src/components/admin/GerenciadorPermissoes.tsx",
+    "src/components/admin/IndexUsagePanel.tsx",
     "src/components/admin/IpMaskToggle.tsx",
     "src/components/admin/N8nWorkflowConfigsPanel.tsx",
     "src/components/admin/PreviewAnomaliaToastDrawer.tsx",
@@ -72145,6 +72150,7 @@
     "src/components/admin/WebhookSimulator.tsx",
     "src/components/admin/anomaliaPreferencePresets.ts",
     "src/components/admin/useAnomaliasPanelDerivations.ts",
+    "src/components/admin/__tests__/IndexUsagePanel.test.tsx",
     "src/components/admin/__tests__/N8nWorkflowConfigsPanel.test.tsx",
     "src/components/admin/__tests__/fiscal-health-ibscbs.test.tsx",
     "src/components/admin/anomalia-preferences/AcoesSection.tsx",
@@ -72189,9 +72195,7 @@
     "src/components/admin/sso/SsoLoginButtons.tsx",
     "src/components/admin/sso/sandbox/ClaimFocusCard.tsx",
     "src/components/admin/sso/sandbox/RulesAppliedCard.tsx",
-    "src/components/admin/sso/sandbox/SandboxBulkPanel.tsx",
-    "src/components/admin/sso/sandbox/SandboxBulkPanel.types.ts",
-    "src/components/admin/sso/sandbox/SandboxBulkPanelProvedorSSO.tsx"
+    "src/components/admin/sso/sandbox/SandboxBulkPanel.tsx"
    ]
   },
   {
@@ -72254,8 +72258,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 385,
-   "lines": 58221,
+   "files": 386,
+   "lines": 58324,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -72328,6 +72332,7 @@
     "historico_relatorios",
     "historico_score_saude",
     "incentivos_fiscais",
+    "index_usage_snapshots",
     "integrity_alerts",
     "kpis_operacionais",
     "lancamentos_contabeis",
@@ -72805,7 +72810,7 @@
   {
    "module": "src/pages",
    "files": 287,
-   "lines": 49071,
+   "lines": 49074,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -74906,6 +74911,11 @@
      "src/hooks/useIncentivosFiscais.ts"
     ]
    },
+   "index_usage_snapshots": {
+    "select": [
+     "src/hooks/useIndexUsage.ts"
+    ]
+   },
    "integration_secrets": {
     "select": [
      "supabase/functions/_shared/auth-guard.ts",
@@ -76888,6 +76898,18 @@
    ],
    "incentivos_fiscais": [
     "id"
+   ],
+   "index_usage_snapshots": [
+    "captured_at",
+    "id",
+    "idx_scan",
+    "index_name",
+    "index_size_bytes",
+    "is_primary",
+    "is_unique",
+    "schema_name",
+    "size_bytes",
+    "table_name"
    ],
    "integration_secrets": [
     "chave",
@@ -78876,7 +78898,6 @@
    "frontend_error_logs_default",
    "frontend_error_silence_digest_log",
    "geo_blocks",
-   "index_usage_snapshots",
    "indices_uso_excecoes",
    "ip_whitelist",
    "job",
@@ -87792,6 +87813,10 @@
    {
     "file": "src/hooks/useImportacaoXMLNFe.ts",
     "text": "antes pelo mesmo usuário não deve ser recarregada."
+   },
+   {
+    "file": "src/hooks/useIndexUsage.ts",
+    "text": "\"Somente admins leem snapshots de índices\"."
    },
    {
     "file": "src/hooks/useIndicesContabeis.ts",
@@ -104209,6 +104234,11 @@
     "file": "src/hooks/useImportacaoXMLNFe.ts",
     "name": "ANO_INICIO_APROPRIACAO",
     "value": "2027"
+   },
+   {
+    "file": "src/hooks/useIndexUsage.ts",
+    "name": "LIMITE_LINHAS",
+    "value": "2000"
    },
    {
     "file": "src/hooks/useInstallPrompt.ts",
@@ -127484,6 +127514,30 @@
    {
     "file": "src/components/accessibility/__tests__/RouteAnnouncer.test.tsx",
     "name": "não expõe token de rota sensível"
+   },
+   {
+    "file": "src/components/admin/__tests__/IndexUsagePanel.test.tsx",
+    "name": "IndexUsagePanel"
+   },
+   {
+    "file": "src/components/admin/__tests__/IndexUsagePanel.test.tsx",
+    "name": "conta os índices nunca usados e o disco que eles ocupam"
+   },
+   {
+    "file": "src/components/admin/__tests__/IndexUsagePanel.test.tsx",
+    "name": "não trata chave primária nem índice único como candidato a remoção"
+   },
+   {
+    "file": "src/components/admin/__tests__/IndexUsagePanel.test.tsx",
+    "name": "filtra a lista de candidatos por índice ou tabela"
+   },
+   {
+    "file": "src/components/admin/__tests__/IndexUsagePanel.test.tsx",
+    "name": "mostra erro amigável quando a leitura falha"
+   },
+   {
+    "file": "src/components/admin/__tests__/IndexUsagePanel.test.tsx",
+    "name": "avisa quando ainda não existe retrato capturado"
    },
    {
     "file": "src/components/admin/__tests__/N8nWorkflowConfigsPanel.test.tsx",
@@ -167799,6 +167853,10 @@
     "limit": "100"
    },
    {
+    "file": "src/hooks/useIndexUsage.ts",
+    "limit": "1"
+   },
+   {
     "file": "src/hooks/useLastSsoProfileSync.ts",
     "limit": "1"
    },
@@ -196946,6 +197004,13 @@
     "Revogar permissão tira acesso de todos os usuários do papel: pede"
    ]
   },
+  "src/components/admin/IndexUsagePanel.tsx": {
+   "path": "src/components/admin/IndexUsagePanel.tsx",
+   "lines": 179,
+   "exports": [
+    "function IndexUsagePanel"
+   ]
+  },
   "src/components/admin/IpMaskToggle.tsx": {
    "path": "src/components/admin/IpMaskToggle.tsx",
    "lines": 39,
@@ -197108,6 +197173,19 @@
    "doc": "Hook de derivações para AnomaliasDetectadasPanel — extrai memos pesados para reduzir o tamanho do componente principal (modularização #4).",
    "hooks": [
     "useAnomaliasPanelDerivations"
+   ]
+  },
+  "src/components/admin/__tests__/IndexUsagePanel.test.tsx": {
+   "path": "src/components/admin/__tests__/IndexUsagePanel.test.tsx",
+   "lines": 147,
+   "is_test": true,
+   "tests": [
+    "IndexUsagePanel",
+    "conta os índices nunca usados e o disco que eles ocupam",
+    "não trata chave primária nem índice único como candidato a remoção",
+    "filtra a lista de candidatos por índice ou tabela",
+    "mostra erro amigável quando a leitura falha",
+    "avisa quando ainda não existe retrato capturado"
    ]
   },
   "src/components/admin/__tests__/N8nWorkflowConfigsPanel.test.tsx": {
@@ -222944,6 +223022,55 @@
     }
    ]
   },
+  "src/hooks/useIndexUsage.ts": {
+   "path": "src/hooks/useIndexUsage.ts",
+   "lines": 103,
+   "exports": [
+    "interface IndexUsageRow",
+    "function tamanhoIndice",
+    "function formatarBytes",
+    "function useIndexUsage"
+   ],
+   "tables": [
+    {
+     "table": "index_usage_snapshots",
+     "op": "select"
+    },
+    {
+     "table": "index_usage_snapshots",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "index_usage_snapshots": [
+     "captured_at",
+     "id",
+     "idx_scan",
+     "index_name",
+     "index_size_bytes",
+     "is_primary",
+     "is_unique",
+     "schema_name",
+     "size_bytes",
+     "table_name"
+    ]
+   },
+   "params": [
+    {
+     "name": "LIMITE_LINHAS",
+     "value": "2000"
+    }
+   ],
+   "rule_comments": [
+    "\"Somente admins leem snapshots de índices\"."
+   ],
+   "hooks": [
+    "useIndexUsage"
+   ],
+   "pagination": [
+    "1"
+   ]
+  },
   "src/hooks/useIndicesContabeis.ts": {
    "path": "src/hooks/useIndicesContabeis.ts",
    "lines": 184,
@@ -247858,7 +247985,7 @@
   },
   "src/pages/admin/AdminBloatMonitor.tsx": {
    "path": "src/pages/admin/AdminBloatMonitor.tsx",
-   "lines": 406,
+   "lines": 409,
    "exports": [
     "function AdminBloatMonitor"
    ],
@@ -272115,10 +272242,22 @@
   }
  },
  "git": {
-  "sha": "383bfe9be2281b8f862bf9d11f8a2de3d0656689",
+  "sha": "395c91a9150452184c61ad315d2893504b86b40d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "395c91a",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat(admin): painel de uso dos índices no monitor de banco (#782)",
+    "files": [
+     "src/components/admin/IndexUsagePanel.tsx",
+     "src/components/admin/__tests__/IndexUsagePanel.test.tsx",
+     "src/hooks/useIndexUsage.ts",
+     "src/pages/admin/AdminBloatMonitor.tsx"
+    ]
+   },
    {
     "sha": "383bfe9",
     "date": "2026-12-07",
@@ -272433,22 +272572,12 @@
      "bun.lock",
      "package.json"
     ]
-   },
-   {
-    "sha": "4068f50",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "docs(qa): matriz papel -> capacidade derivada das policies reais (etapa 015) (#708)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "docs/qa/06-MATRIZ_PAPEIS.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    8
+    7
    ],
    [
     "scripts/integrity/baseline/schema-counts.json",
@@ -272473,6 +272602,22 @@
    [
     ".github/workflows/ci.yml",
     2
+   ],
+   [
+    "src/components/admin/IndexUsagePanel.tsx",
+    1
+   ],
+   [
+    "src/components/admin/__tests__/IndexUsagePanel.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/useIndexUsage.ts",
+    1
+   ],
+   [
+    "src/pages/admin/AdminBloatMonitor.tsx",
+    1
    ],
    [
     "src/components/configuracoes/RegraRoteamentoDialog.tsx",
@@ -272508,22 +272653,6 @@
    ],
    [
     "docs/ci/MATRIZ_EDGE_TABELA.md",
-    1
-   ],
-   [
-    "docs/ci/README.md",
-    1
-   ],
-   [
-    "docs/ci/kpi.json",
-    1
-   ],
-   [
-    "docs/receitafederal/VERSOES_RFB.md",
-    1
-   ],
-   [
-    "docs/AUDITORIA_UX_NAVEGACAO.md",
     1
    ]
   ]
