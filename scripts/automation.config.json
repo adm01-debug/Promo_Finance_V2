@@ -2493,24 +2493,6 @@
       ]
     },
     {
-      "id": "gate-url-postgres-pooler",
-      "kind": "helper",
-      "files": [
-        "scripts/ci/url-postgres.sh"
-      ],
-      "manual": [
-        "bash",
-        "scripts/ci/url-postgres.sh"
-      ],
-      "triggers": [
-        "manual",
-        "PR"
-      ],
-      "callers": [
-        ".github/workflows/ci.yml"
-      ]
-    },
-    {
       "id": "workflow-ci",
       "kind": "legacy",
       "files": [
