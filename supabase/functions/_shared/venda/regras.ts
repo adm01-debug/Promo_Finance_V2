@@ -7,10 +7,8 @@
 
 /** Dinheiro entra como número ou string; sai em reais com 2 casas. */
 export function converterValor(bruto: unknown): number | null {
-  if (bruto === null || bruto === undefined || bruto === "") return null;
-  const n = typeof bruto === "number"
-    ? bruto
-    : Number(String(bruto).replace(",", "."));
+  if (bruto === null || bruto === undefined || bruto === '') return null;
+  const n = typeof bruto === 'number' ? bruto : Number(String(bruto).replace(',', '.'));
   if (!Number.isFinite(n) || n < 0) return null;
   return Math.round(n * 100) / 100;
 }
@@ -48,21 +46,15 @@ export function valorDoTitulo(payload: {
  */
 export function dataVencimento(
   payload: { vencimento?: unknown; prazo_dias?: unknown },
-  hoje: Date = new Date(),
+  hoje: Date = new Date()
 ): string {
-  const declarado = typeof payload.vencimento === "string"
-    ? payload.vencimento.trim()
-    : "";
+  const declarado = typeof payload.vencimento === 'string' ? payload.vencimento.trim() : '';
   if (/^\d{4}-\d{2}-\d{2}/.test(declarado)) return declarado.slice(0, 10);
 
   const prazo = Number(payload.prazo_dias);
-  const dias = Number.isInteger(prazo) && prazo >= 0 && prazo <= 3650
-    ? prazo
-    : 30;
+  const dias = Number.isInteger(prazo) && prazo >= 0 && prazo <= 3650 ? prazo : 30;
 
-  const base = new Date(
-    Date.UTC(hoje.getUTCFullYear(), hoje.getUTCMonth(), hoje.getUTCDate()),
-  );
+  const base = new Date(Date.UTC(hoje.getUTCFullYear(), hoje.getUTCMonth(), hoje.getUTCDate()));
   base.setUTCDate(base.getUTCDate() + dias);
   return base.toISOString().slice(0, 10);
 }
@@ -76,13 +68,11 @@ export function descricaoDoTitulo(payload: {
   empresa?: string | null;
   cliente?: { nome?: string | null } | null;
 }): string {
-  const produto = typeof payload.produto === "string"
-    ? payload.produto.trim()
-    : "";
-  const numero = payload.os_number ?? payload.pedido_numero ?? "";
-  const empresa = (payload.empresa ?? payload.cliente?.nome ?? "").trim();
-  const base = numero ? `Pedido ${numero}` : "Venda aprovada";
-  const corpo = [base, produto || empresa].filter(Boolean).join(" — ");
+  const produto = typeof payload.produto === 'string' ? payload.produto.trim() : '';
+  const numero = payload.os_number ?? payload.pedido_numero ?? '';
+  const empresa = (payload.empresa ?? payload.cliente?.nome ?? '').trim();
+  const base = numero ? `Pedido ${numero}` : 'Venda aprovada';
+  const corpo = [base, produto || empresa].filter(Boolean).join(' — ');
   return corpo.slice(0, 255);
 }
 

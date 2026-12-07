@@ -9,22 +9,19 @@
  * sem quebrar o Financeiro. `.strict()` no envelope porque envelope errado é
  * bug de integração, não evolução de contrato.
  */
-import { z } from "../zod.ts";
+import { z } from '../zod.ts';
 
 /** ISO-8601 (`YYYY-MM-DD`) ou data-hora completa. */
 const dataIso = z
   .string()
-  .regex(
-    /^\d{4}-\d{2}-\d{2}(T[\d:.]+(Z|[+-]\d{2}:?\d{2})?)?$/,
-    "data ISO inválida",
-  );
+  .regex(/^\d{4}-\d{2}-\d{2}(T[\d:.]+(Z|[+-]\d{2}:?\d{2})?)?$/, 'data ISO inválida');
 
 export const VendaAprovadaSchema = z
   .object({
     // Duas grafias chegaram dos agentes que tocaram este fluxo: `pedido.criado`
     // (dispatch de produto do Champions) e `venda.aprovada` (PR #770). As duas
     // descrevem o mesmo fato de negócio e são aceitas.
-    event: z.union([z.literal("pedido.criado"), z.literal("venda.aprovada")]),
+    event: z.union([z.literal('pedido.criado'), z.literal('venda.aprovada')]),
     correlation_key: z.string().min(1).max(128),
     payload: z
       .object({
@@ -72,13 +69,13 @@ export const VendaAprovadaSchema = z
         if (p.os_id ?? p.pedido_id) return;
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
-          path: ["os_id"],
-          message: "informe os_id ou pedido_id",
+          path: ['os_id'],
+          message: 'informe os_id ou pedido_id',
         });
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
-          path: ["pedido_id"],
-          message: "informe os_id ou pedido_id",
+          path: ['pedido_id'],
+          message: 'informe os_id ou pedido_id',
         });
       }),
   })
