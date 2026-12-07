@@ -1,4 +1,5 @@
 import { IncentivosFiscaisPanel } from '@/components/reforma-tributaria/IncentivosFiscaisPanel';
+import { RegimeTributarioSection } from '@/components/tributario/regime-tributario/RegimeTributarioSection';
 import { PageHeader, PageBackground } from '@/components/layout/PageHeader';
 import { Zap } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
@@ -22,6 +23,8 @@ export default function IncentivosFiscaisPage() {
         />
 
         <IncentivosFiscaisPanel empresaId={currentEmpresaId || ''} />
+
+        <RegimeTributarioSection empresaId={currentEmpresaId} />
       </div>
     </div>
   );
