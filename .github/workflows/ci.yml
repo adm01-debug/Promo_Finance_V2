@@ -411,7 +411,17 @@ jobs:
             # ja aponta. Se o runner tem rota IPv6, a URL historica segue valendo.
             sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client
             ERRO_LOG="$(mktemp)"
-            if psql "$RAW_DB_URL" -q -t -A -c 'select 1' >/dev/null 2>"$ERRO_LOG"; then
+            OK=0
+            # A rota IPv6 do runner oscila entre execucoes (o mesmo commit passa e
+            # falha horas depois), entao vale insistir antes de trocar de endpoint.
+            for _ in 1 2 3; do
+              if psql "$RAW_DB_URL" -q -t -A -c 'select 1' >/dev/null 2>"$ERRO_LOG"; then
+                OK=1
+                break
+              fi
+              sleep 10
+            done
+            if [ "$OK" = "1" ]; then
               URL="$RAW_DB_URL"
             elif grep -qiE 'network is unreachable|no route to host|connection refused|timed out|could not translate host' "$ERRO_LOG"; then
               URL="$(bash scripts/ci/url-postgres.sh "$RAW_DB_URL")"
