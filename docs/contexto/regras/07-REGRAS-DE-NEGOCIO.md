@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `710dd84045` · branch `main` · 2026-12-07 04:30 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `383bfe9be2` · branch `main` · 2026-12-07 05:10 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2492,6 +2492,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `valor` | type=number, step=0.01 | `src/components/boletos/NovoBoletoForm.tsx` |
 | `vencimento` | type=date | `src/components/boletos/NovoBoletoForm.tsx` |
 | `ofx-file-upload` | accept=.ofx,.ofc,.csv,.txt,.xlsx,.xls | `src/components/conciliacao/ImportarExtratoDialogArquivoLocal.tsx` |
+| `regra-prioridade` | type=number, min=0 | `src/components/configuracoes/RegraRoteamentoDialog.tsx` |
 | `bal-inicio` | type=date | `src/components/contabilidade/balancete/BalanceteToolbar.tsx` |
 | `bal-fim` | type=date | `src/components/contabilidade/balancete/BalanceteToolbar.tsx` |
 | `cenario-faturamento` | type=number | `src/components/contabilidade/elisao/NovaSimulacaoElisaoDialog.tsx` |
@@ -2707,6 +2708,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 - **ScoreBadgeIA({ score, confianca, size = 'default', }: { score: number; confianca: 'alta' | 'media' | 'baixa'; size?: 'default' | 'sm')** — `src/components/conciliacao/ia/ScoreBadgeIA.tsx`
   ```
   const isSmall = size === 'sm'; return ( <div className={cn( 'flex items-center gap-1 rounded-full font-mono font-bold', isSmall ? 'text-xs px-2 py-0.5' : 'text-sm px-3 py-1', confianca === 'alta' && 'bg-success/20 text-success border border-success/30', confianca === 'media' && 'bg-warning/20 text-warning border border-warning/30', confianca === 'baixa' && 'bg-muted text-muted-foreground border border-border' )} > <Brain className={cn(isSmall ? 'h-3 w-3' : 'h-4 w-4')} /> {score}% </div> );
+  ```
+- **valorParaTexto(valor: unknown)** — `src/components/configuracoes/RegraRoteamentoDialog.tsx`
+  ```
+  if (Array.isArray(valor)) return valor.join(', '); if (valor == null) return ''; return String(valor);
   ```
 - **scoreColor(score: number)** — `src/components/contabilidade/AuditoriaCFCPanel.helpers.ts`
   ```
@@ -4113,7 +4118,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `transition={{ delay: idx * 0.05 }}` | `src/components/cobranca/WhatsAppProativoPanel.tsx` |
 | `const isCloseMatch = valorDiff < transacao.valor * 0.05;` | `src/components/conciliacao/ConciliacaoManualDialog.tsx` |
 | `≥80%. Esta ação conciliará automaticamente as transações selecionadas.` | `src/components/conciliacao/ia/AprovarTodosDialog.tsx` |
-| `transition={{ delay: index * 0.1 }}` | `src/components/configuracoes/RegrasRoteamentoTab.tsx` |
+| `transition={{ delay: index * 0.05 }}` | `src/components/configuracoes/RegrasRoteamentoTab.tsx` |
 | `<AlertTitle>Plano de contas 100% conforme!</AlertTitle>` | `src/components/contabilidade/AuditoriaCFCPanel.tsx` |
 | `transition={{ delay: idx * 0.005 }}` | `src/components/contabilidade/LancamentosTabConteudo.tsx` |
 | `transition={{ delay: idx * 0.005 }}` | `src/components/contabilidade/PlanoContasTabConteudo.tsx` |
@@ -5382,7 +5387,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Erro ao remover job | `src/components/configuracoes/CronJobsPanel.tsx` |
 | Empresa não encontrada | `src/components/configuracoes/RegrasDuplicidadeTab.tsx` |
 | Erro ao salvar regras:  | `src/components/configuracoes/RegrasDuplicidadeTab.tsx` |
-| Regra removida | `src/components/configuracoes/RegrasRoteamentoTab.tsx` |
 | Erro ao adicionar IP | `src/components/configuracoes/SecuritySettings.tsx` |
 | Erro ao atualizar configurações | `src/components/configuracoes/SecuritySettings.tsx` |
 | ; import { Separator } from  | `src/components/contabilidade/AuditoriaCFCPanel.tsx` |
@@ -5403,7 +5407,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Não foi possível copiar o hash | `src/components/contabilidade/SpedEcdWizardStep3.tsx` |
 | Falha ao gerar link | `src/components/contabilidade/SpedEcfHistorico.tsx` |
 | Falha: ${e instanceof Error ? e.message :  | `src/components/contabilidade/SpedEcfHistorico.tsx` |
-| … +856 linhas — lista completa em `context.json` | |
+| ; import {   Dialog,   DialogContent,   DialogDescription,   DialogHeader,   DialogTitle, } from  | `src/components/contabilidade/ValidacoesPreSpedDialog.tsx` |
+| … +855 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5464,7 +5469,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261101120500_rls_elisao_catalogo.sql` |
 | `admin_global` | `supabase/migrations/20261101120500_rls_elisao_catalogo.sql` |
 
-## K. Testes como especificação (5677 testes em 544 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5694 testes em 546 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5648,6 +5653,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/hooks/__tests__/useContratos.test.tsx` | 10 | useContratos (listagem) · nao consulta sem empresa e lista com join quando ha empresa · aplica filtro eq(empresa_id) quando empresaId é informado · propaga erro da listagem … |
 | `src/hooks/__tests__/useRegrasConciliacao.test.ts` | 10 | aprenderRegra · ignora padrão curto após normalização · incrementa contador quando regra já existe · insere nova regra quando não encontra padrão … |
 | `src/hooks/__tests__/useRetencoesFonte.darf.test.tsx` | 10 | gerarDARF · emite a guia e marca as retenções numa única transação · não soma valores no cliente: o valor da guia não viaja no payload · id repetido não vira lote parcial … |
+| `src/hooks/financial/__tests__/useRegrasRoteamento.test.tsx` | 10 | useRegrasRoteamento · lê a tabela real ordenada por prioridade · filtra por empresa quando o escopo não é  · propaga o erro do banco em vez de devolver lista vazia … |
 | `src/lib/__tests__/anomalia-routes.test.ts` | 10 | anomalia-routes · getEntidadeUrl · fallback para drill-down quando faltam dados · roteia %s → %s … |
 | `src/lib/__tests__/format-filter-value.test.ts` | 10 | formatFilterValue · valores vazios viram travessão · booleans · números pt-BR … |
 | `src/lib/__tests__/sso-slo-state.test.ts` | 10 | sso-slo-state · persiste e recupera snapshot com timestamp · readSloFailure retorna null quando vazio · readSloFailure retorna null para JSON inválido … |
@@ -5720,6 +5726,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `supabase/functions/notify-performance-alert/index.test.ts` | 8 | notify-performance-alert: OPTIONS responde 200 sem guard nem I/O · notify-performance-alert: 405 em método inválido · notify-performance-alert: preserva falha de misconfig do guard e não toca body/fetch/DB · notify-performance-alert: 401 do guard bloqueia efeitos antes do body … |
 | `src/components/__tests__/confirmacao-exclusao.supabase.test.tsx` | 7 | confirmação antes de excluir via Supabase (E-117) · WebAuthnManager: remover passkey · RegrasConciliacaoPanel: excluir regra · GeoRestrictionPanel: remover país da whitelist … |
 | `src/components/command-palette/commandPaletteNavigation.test.ts` | 7 | paleta gerada do ROUTE_META (N-178) · admin alcança todas as rotas com metadado (exceto o alias /dashboard) · comando de rota usa o nome do ROUTE_META e navega para ela · agrupa pela rota raiz: subtelas de /tributario e /admin ficam juntas … |
+| `src/components/configuracoes/__tests__/RegrasRoteamentoTab.test.tsx` | 7 | RegrasRoteamentoTab · mostra a regra real com empresa, conta de destino e condição do banco · acusa regra sem conta de destino · persiste o liga/desliga da regra … |
 | `src/components/contabilidade/__tests__/ImportLancamentosCSVDialog.guarda.test.tsx` | 7 | ImportLancamentosCSVDialog — trabalho não salvo · upload é limpo; preview marca trabalho não salvo (N-124) · Escape no preview pede confirmação e só descarta ao confirmar (N-129) · Voltar do browser no preview pede confirmação antes de descartar (N-125, N-129) … |
 | `src/components/contabilidade/__tests__/useSpedEcdRascunho.test.ts` | 7 | useSpedEcdRascunho (N-136) · a chave separa empresa e ano · restaura rascunho recente no passo 2 e expõe a data dele · descarta rascunho com mais de 7 dias … |
 | `src/components/layout/transitions/__tests__/presets.test.ts` | 7 | resolvePreset · retorna variants completas para %s · marca needsPerspective em flip-x/flip-y · aplica duração customizada (ms → s) … |
@@ -5766,9 +5773,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/components/contabilidade/contabilizacao-automatica/buildDryRunPayload.test.ts` | 6 | buildDryRunPayload · passa no schema strict (sem lote_quantidade, evento_id uuid) · com ignoreRules envia ignore_rules e continua válido · categoria  … |
 | `src/components/layout/sidebar/MobileSidebarDrawer.test.tsx` | 6 | MobileSidebarDrawer como diálogo (E-092, N-010, N-089, N-182) · abre como dialog modal nomeado, com foco dentro · Escape fecha e devolve o foco ao botão que abriu · Tab não sai do menu (foco preso) … |
 | `src/components/navigation/__tests__/ModalHistoryManager.test.tsx` | 6 | ModalHistoryManager (N-163) · empilha um marcador ao abrir e o Voltar fecha o dialog sem trocar de rota · dialogs aninhados fecham de dentro para fora · com Avançar real pendente não empilha marcador (não destrói o histórico) … |
-| `src/components/reforma-tributaria/__tests__/AlertasTributarios.test.tsx` | 6 | AlertasTributarios — escopo de empresa (E-051) · sem empresa escolhida, consulta as empresas do seletor em lista explícita · usa a empresa do filtro do dashboard · sem nenhuma empresa, pede seleção em vez de afirmar que está tudo em dia … |
-| `src/components/ui/__tests__/confirm-dialog.foco.test.tsx` | 6 | ConfirmDialog — gestão de foco · ao abrir, o foco vai para Cancelar · Tab no último controle volta para o primeiro (não escapa do diálogo) · Shift+Tab no primeiro controle vai para o último … |
-| … +244 linhas — lista completa em `context.json` | | |
+| … +246 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6170,6 +6175,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Sem credito autorizado, qualquer pendencia excede o limite. | `src/components/cobranca/previsao/risco.ts` |
 | não pode ser apresentada como falha caso esse enriquecimento falhe. | `src/components/conciliacao/ConciliacaoManualDialog.tsx` |
 | Permission Status */} | `src/components/configuracoes/NotificacoesConfig.tsx` |
+| * Rótulos compartilhados entre a aba de roteamento e o diálogo da regra. */ | `src/components/configuracoes/regra-roteamento.rotulos.ts` |
 | Painel visual de pré-validação cruzada Razão × DRE para SPED ECD/ECF. | `src/components/contabilidade/PreValidacaoSpedPanel.tsx` |
 | empresa e ano, mesmo prazo de 7 dias (N-126): rascunho de obrigação antiga | `src/components/contabilidade/useSpedEcdRascunho.ts` |
 | O schema `ContabilizarEventoSchema` (supabase/functions/_shared/validation.ts) | `src/components/contabilidade/contabilizacao-automatica/useContabilizacaoMutations.ts` |
@@ -6391,5 +6397,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | * Zod schemas para validação runtime das views financeiras. | `src/hooks/financial/views.schemas.ts` |
 | * Tamanho mínimo (nunca reduz abaixo disso). Default: 2. */ | `src/lib/adaptive-chunk.ts` |
 | * Tamanho máximo (nunca cresce acima disso). Default: 50. */ | `src/lib/adaptive-chunk.ts` |
-| Compara apenas o 1º nível das chaves; objetos/arrays aninhados são | `src/lib/audit-diff.ts` |
-| … +662 linhas — lista completa em `context.json` | |
+| … +663 linhas — lista completa em `context.json` | |

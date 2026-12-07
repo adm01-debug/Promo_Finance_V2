@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "710dd84045d017e30456c4f67e599e615e7f4197",
+  "commit": "383bfe9be2281b8f862bf9d11f8a2de3d0656689",
   "branch": "main",
-  "data_commit": "2026-12-07T01:15:25-03:00",
+  "data_commit": "2026-12-07T01:45:58-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "383bfe9",
+    "data": "2026-12-07",
+    "assunto": "fix(configuracoes): roteamento multi-CNPJ passa a ler e gravar o banco (#781)"
+   },
    {
     "sha": "710dd84",
     "data": "2026-12-07",
@@ -126,14 +131,9 @@
     "sha": "76f3dff",
     "data": "2026-12-03",
     "assunto": "fix(deps): fixa cookie 1.1.1 no msw e destrava os E2E do react-router (#706)"
-   },
-   {
-    "sha": "53d3d58",
-    "data": "2026-12-03",
-    "assunto": "chore: registra etapa 006 como dispensada e fecha a 001 no ledger (#699)"
    }
   ],
-  "arquivos_mudados_7d": 1106,
+  "arquivos_mudados_7d": 1109,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -206,16 +206,16 @@
     "mudancas": 21
    },
    {
-    "arquivo": "bun.lock",
-    "mudancas": 19
-   },
-   {
     "arquivo": "scripts/integrity/baseline/expected-policies.json",
     "mudancas": 19
    },
    {
-    "arquivo": "package.json",
+    "arquivo": "bun.lock",
     "mudancas": 18
+   },
+   {
+    "arquivo": "package.json",
+    "mudancas": 17
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4483,
-  "arquivos_codigo": 2844,
-  "linhas_codigo": 502266,
+  "arquivos_total": 4488,
+  "arquivos_codigo": 2849,
+  "linhas_codigo": 503075,
   "rotas": 132,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
   "modulos": 131,
-  "componentes": 999,
-  "hooks": 289,
+  "componentes": 1000,
+  "hooks": 290,
   "edge_functions": 114,
   "tabelas": 321,
   "migrations": 1117,
   "cron_jobs": 30,
-  "testes": 732,
+  "testes": 734,
   "workflows": 20,
   "scripts": 119,
   "docs_md": 238
@@ -683,8 +683,8 @@
    "linhas": 190
   },
   "src/components": {
-   "arquivos": 1071,
-   "linhas": 176825
+   "arquivos": 1074,
+   "linhas": 177290
   },
   "src/config": {
    "arquivos": 3,
@@ -695,8 +695,8 @@
    "linhas": 712
   },
   "src/hooks": {
-   "arquivos": 383,
-   "linhas": 57498
+   "arquivos": 385,
+   "linhas": 57836
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -708,7 +708,7 @@
   },
   "src/lib": {
    "arquivos": 513,
-   "linhas": 71409
+   "linhas": 71415
   },
   "src/main.tsx": {
    "arquivos": 1,

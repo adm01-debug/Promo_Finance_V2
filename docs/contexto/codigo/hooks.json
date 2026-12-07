@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 289,
+ "total": 290,
  "hooks": [
   {
    "arquivo": "src/components/admin/anomalia-preferences/useSaveAnomaliaPreferences.ts",
@@ -1029,6 +1029,33 @@
    "coberto_por_testes": 1
   },
   {
+   "arquivo": "src/hooks/financial/useRegrasRoteamento.ts",
+   "hooks_exportados": [
+    "useCreateRegraRoteamento",
+    "useDeleteRegraRoteamento",
+    "useRegrasRoteamento",
+    "useUpdateRegraRoteamento"
+   ],
+   "linhas": 165,
+   "dominio": "hooks/financial",
+   "tabelas": [
+    "regras_roteamento_financeiro"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useMutation",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/configuracoes/RegraRoteamentoDialog.tsx",
+    "src/components/configuracoes/RegrasRoteamentoTab.tsx"
+   ],
+   "coberto_por_testes": 2
+  },
+  {
    "arquivo": "src/hooks/financial/useTotaisFinanceiros.ts",
    "hooks_exportados": [
     "useTotaisContasPagar",
@@ -1116,10 +1143,9 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 19,
+   "usado_por": 18,
    "usado_por_arquivos": [
     "src/components/clientes/ClienteForm.tsx",
-    "src/components/configuracoes/RegrasRoteamentoTab.tsx",
     "src/components/contas-pagar/ContaPagarForm.tsx",
     "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
     "src/components/contas-receber/ContaReceberForm.tsx",
@@ -2982,12 +3008,13 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 11,
+   "usado_por": 12,
    "usado_por_arquivos": [
     "src/components/admin/GerenciadorPermissoes.tsx",
     "src/components/auth/WebAuthnManager.tsx",
     "src/components/categorias/CategoriaTable.tsx",
     "src/components/conciliacao/RegrasConciliacaoPanel.tsx",
+    "src/components/configuracoes/RegrasRoteamentoTab.tsx",
     "src/components/configuracoes/SecuritySettings.tsx",
     "src/components/financeiro/AnexoList.tsx",
     "src/components/nfe/AutoContingenciaConfig.tsx",
@@ -5221,8 +5248,9 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 6,
+   "usado_por": 7,
    "usado_por_arquivos": [
+    "src/components/configuracoes/RegrasRoteamentoTab.tsx",
     "src/components/providers/DataPrefetcher.tsx",
     "src/hooks/useConciliacaoPage.ts",
     "src/hooks/useContasPagarLogic.ts",
@@ -7564,7 +7592,7 @@
     "useEffect"
    ],
    "canais_realtime": [],
-   "usado_por": 13,
+   "usado_por": 14,
    "usado_por_arquivos": [
     "src/components/clientes/ClienteForm.tsx",
     "src/components/cobranca/AcordoParcelamentoDialog.tsx",
@@ -7578,6 +7606,7 @@
     "src/components/ui/micro-interactions.helpers.ts",
     "src/components/ui/micro-interactions.tsx",
     "src/hooks/financial/useContasPagar.ts",
+    "src/hooks/financial/useRegrasRoteamento.ts",
     "src/hooks/useSoundFeedback.ts"
    ],
    "coberto_por_testes": 0

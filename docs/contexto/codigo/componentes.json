@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 999,
+ "total": 1000,
  "orfaos": 29,
  "nomes_duplicados": {
   "Accordion": [
@@ -4066,6 +4066,20 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/configuracoes/RegraRoteamentoDialog.tsx",
+   "exports": [
+    "RegraRoteamentoDialog"
+   ],
+   "export_default": null,
+   "linhas": 321,
+   "dominio": "components/configuracoes",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/configuracoes/RegrasDuplicidadeTab.tsx",
    "exports": [
     "RegrasDuplicidadeTab"
@@ -4088,10 +4102,16 @@
     "RegrasRoteamentoTab"
    ],
    "export_default": null,
-   "linhas": 289,
+   "linhas": 267,
    "dominio": "components/configuracoes",
    "hooks_locais": [
-    "useToast"
+    "useConfirm",
+    "useContasBancariasSelect",
+    "useCreateRegraRoteamento",
+    "useDeleteRegraRoteamento",
+    "useEmpresas",
+    "useRegrasRoteamento",
+    "useUpdateRegraRoteamento"
    ],
    "tabelas": [],
    "edges": [],
@@ -11300,7 +11320,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 533,
+   "usado_por": 534,
    "orfao": false
   },
   {
@@ -11537,7 +11557,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 143,
+   "usado_por": 144,
    "orfao": false
   },
   {
@@ -11748,7 +11768,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 169,
+   "usado_por": 170,
    "orfao": false
   },
   {
@@ -12237,7 +12257,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 71,
+   "usado_por": 72,
    "orfao": false
   },
   {
@@ -12601,7 +12621,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 11,
+   "usado_por": 12,
    "orfao": false
   },
   {

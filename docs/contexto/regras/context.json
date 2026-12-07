@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "710dd84045d017e30456c4f67e599e615e7f4197",
+  "sha": "383bfe9be2281b8f862bf9d11f8a2de3d0656689",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-07 04:30 UTC",
-  "files_total": 4519,
-  "code_files": 4037,
-  "code_lines": 578449
+  "generated_at": "2026-12-07 05:10 UTC",
+  "files_total": 4524,
+  "code_files": 4042,
+  "code_lines": 579263
  },
  "version": "1.3.2",
- "facts_hash": "a28e8cb8f791ccff",
+ "facts_hash": "2d43162bad3e6c62",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -340,8 +340,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1480,
-   ".tsx": 1234,
+   ".ts": 1482,
+   ".tsx": 1237,
    ".sql": 1192,
    ".mjs": 69,
    ".py": 46,
@@ -62840,6 +62840,7 @@
     "component": "Configuracoes",
     "tables_transitive": [
      "allowed_ips",
+     "centros_custo",
      "configuracoes_duplicidade",
      "contas_bancarias",
      "contratos",
@@ -62853,6 +62854,7 @@
      "profiles",
      "push_subscriptions",
      "regras_conciliacao",
+     "regras_roteamento_financeiro",
      "regua_cobranca",
      "security_settings",
      "templates_cobranca",
@@ -62877,7 +62879,7 @@
      "registrar_auditoria_config",
      "toggle_cron_job"
     ],
-    "deps_count": 76
+    "deps_count": 86
    },
    {
     "path": "/configuracoes/privacidade",
@@ -68755,7 +68757,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1074,
+  "components_count": 1077,
   "hooks": [
    {
     "name": "useContacts",
@@ -69084,6 +69086,22 @@
    {
     "name": "useContasBancarias",
     "file": "src/hooks/financial/useEmpresasConfig.ts"
+   },
+   {
+    "name": "useRegrasRoteamento",
+    "file": "src/hooks/financial/useRegrasRoteamento.ts"
+   },
+   {
+    "name": "useCreateRegraRoteamento",
+    "file": "src/hooks/financial/useRegrasRoteamento.ts"
+   },
+   {
+    "name": "useUpdateRegraRoteamento",
+    "file": "src/hooks/financial/useRegrasRoteamento.ts"
+   },
+   {
+    "name": "useDeleteRegraRoteamento",
+    "file": "src/hooks/financial/useRegrasRoteamento.ts"
    },
    {
     "name": "useTotaisContasPagar",
@@ -71944,8 +71962,8 @@
   },
   {
    "module": "src/components",
-   "files": 1071,
-   "lines": 177896,
+   "files": 1074,
+   "lines": 178364,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -72236,8 +72254,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 383,
-   "lines": 57881,
+   "files": 385,
+   "lines": 58221,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -72348,6 +72366,7 @@
     "regimes_especiais_empresa",
     "regimes_simulados",
     "regras_conciliacao",
+    "regras_roteamento_financeiro",
     "regua_cobranca",
     "regua_cobranca_status",
     "relatorios_agendados",
@@ -72580,7 +72599,7 @@
   {
    "module": "src/lib",
    "files": 513,
-   "lines": 71922,
+   "lines": 71928,
    "tables": [
     "a",
     "aliquotas_interestaduais",
@@ -75474,6 +75493,20 @@
      "supabase/functions/contabilizar-evento/index.ts"
     ]
    },
+   "regras_roteamento_financeiro": {
+    "select": [
+     "src/hooks/financial/useRegrasRoteamento.ts"
+    ],
+    "insert": [
+     "src/hooks/financial/useRegrasRoteamento.ts"
+    ],
+    "update": [
+     "src/hooks/financial/useRegrasRoteamento.ts"
+    ],
+    "delete": [
+     "src/hooks/financial/useRegrasRoteamento.ts"
+    ]
+   },
    "regua_cobranca": {
     "select": [
      "src/hooks/useReguaCobranca.ts",
@@ -77178,6 +77211,9 @@
     "id",
     "tipo_evento"
    ],
+   "regras_roteamento_financeiro": [
+    "id"
+   ],
    "regua_cobranca": [
     "ativo",
     "auto_executar",
@@ -78853,7 +78889,6 @@
    "protocolos_st",
    "regimes_tributarios",
    "regras_duplicidade",
-   "regras_roteamento_financeiro",
    "regua_cobranca_etapas",
    "retencao_politicas",
    "risk_rules",
@@ -80284,6 +80319,11 @@
     "file": "src/components/conciliacao/ImportarExtratoDialogArquivoLocal.tsx",
     "field": "ofx-file-upload",
     "rules": "accept=.ofx,.ofc,.csv,.txt,.xlsx,.xls"
+   },
+   {
+    "file": "src/components/configuracoes/RegraRoteamentoDialog.tsx",
+    "field": "regra-prioridade",
+    "rules": "type=number, min=0"
    },
    {
     "file": "src/components/contabilidade/balancete/BalanceteToolbar.tsx",
@@ -83044,10 +83084,6 @@
    {
     "file": "src/components/configuracoes/RegrasDuplicidadeTab.tsx",
     "msg": "Erro ao salvar regras: "
-   },
-   {
-    "file": "src/components/configuracoes/RegrasRoteamentoTab.tsx",
-    "msg": "Regra removida"
    },
    {
     "file": "src/components/configuracoes/SecuritySettings.tsx",
@@ -87084,6 +87120,10 @@
    {
     "file": "src/components/configuracoes/NotificacoesConfig.tsx",
     "text": "Permission Status */}"
+   },
+   {
+    "file": "src/components/configuracoes/regra-roteamento.rotulos.ts",
+    "text": "* Rótulos compartilhados entre a aba de roteamento e o diálogo da regra. */"
    },
    {
     "file": "src/components/contabilidade/PreValidacaoSpedPanel.tsx",
@@ -121992,6 +122032,12 @@
     "body": "const isSmall = size === 'sm'; return ( <div className={cn( 'flex items-center gap-1 rounded-full font-mono font-bold', isSmall ? 'text-xs px-2 py-0.5' : 'text-sm px-3 py-1', confianca === 'alta' && 'bg-success/20 text-success border border-success/30', confianca === 'media' && 'bg-warning/20 text-warning border border-warning/30', confianca === 'baixa' && 'bg-muted text-muted-foreground border border-border' )} > <Brain className={cn(isSmall ? 'h-3 w-3' : 'h-4 w-4')} /> {score}% </div> );"
    },
    {
+    "file": "src/components/configuracoes/RegraRoteamentoDialog.tsx",
+    "name": "valorParaTexto",
+    "params": "valor: unknown",
+    "body": "if (Array.isArray(valor)) return valor.join(', '); if (valor == null) return ''; return String(valor);"
+   },
+   {
     "file": "src/components/contabilidade/AuditoriaCFCPanel.helpers.ts",
     "name": "scoreColor",
     "params": "score: number",
@@ -125211,7 +125257,7 @@
    },
    {
     "file": "src/components/configuracoes/RegrasRoteamentoTab.tsx",
-    "line": "transition={{ delay: index * 0.1 }}"
+    "line": "transition={{ delay: index * 0.05 }}"
    },
    {
     "file": "src/components/contabilidade/AuditoriaCFCPanel.tsx",
@@ -128166,6 +128212,34 @@
    {
     "file": "src/components/conciliacao/__tests__/importar-extrato-sem-open-finance-fabricado.test.tsx",
     "name": "o texto não promete sincronização em tempo real nem gateway inexistente"
+   },
+   {
+    "file": "src/components/configuracoes/__tests__/RegrasRoteamentoTab.test.tsx",
+    "name": "RegrasRoteamentoTab"
+   },
+   {
+    "file": "src/components/configuracoes/__tests__/RegrasRoteamentoTab.test.tsx",
+    "name": "mostra a regra real com empresa, conta de destino e condição do banco"
+   },
+   {
+    "file": "src/components/configuracoes/__tests__/RegrasRoteamentoTab.test.tsx",
+    "name": "acusa regra sem conta de destino"
+   },
+   {
+    "file": "src/components/configuracoes/__tests__/RegrasRoteamentoTab.test.tsx",
+    "name": "persiste o liga/desliga da regra"
+   },
+   {
+    "file": "src/components/configuracoes/__tests__/RegrasRoteamentoTab.test.tsx",
+    "name": "pede confirmação antes de excluir"
+   },
+   {
+    "file": "src/components/configuracoes/__tests__/RegrasRoteamentoTab.test.tsx",
+    "name": "mostra erro de carregamento em vez de lista vazia"
+   },
+   {
+    "file": "src/components/configuracoes/__tests__/RegrasRoteamentoTab.test.tsx",
+    "name": "mostra estado vazio quando a empresa não tem regra"
    },
    {
     "file": "src/components/contabilidade/__tests__/ImportLancamentosCSVDialog.guarda.test.tsx",
@@ -134962,6 +135036,46 @@
    {
     "file": "src/hooks/financial/__tests__/useContasReceberPagar.test.tsx",
     "name": "propaga erro quando a query de count falha"
+   },
+   {
+    "file": "src/hooks/financial/__tests__/useRegrasRoteamento.test.tsx",
+    "name": "useRegrasRoteamento"
+   },
+   {
+    "file": "src/hooks/financial/__tests__/useRegrasRoteamento.test.tsx",
+    "name": "lê a tabela real ordenada por prioridade"
+   },
+   {
+    "file": "src/hooks/financial/__tests__/useRegrasRoteamento.test.tsx",
+    "name": "filtra por empresa quando o escopo não é "
+   },
+   {
+    "file": "src/hooks/financial/__tests__/useRegrasRoteamento.test.tsx",
+    "name": "propaga o erro do banco em vez de devolver lista vazia"
+   },
+   {
+    "file": "src/hooks/financial/__tests__/useRegrasRoteamento.test.tsx",
+    "name": "grava ativo e ativa com o mesmo valor ao criar"
+   },
+   {
+    "file": "src/hooks/financial/__tests__/useRegrasRoteamento.test.tsx",
+    "name": "espelha ativo em ativa ao atualizar e filtra pelo id"
+   },
+   {
+    "file": "src/hooks/financial/__tests__/useRegrasRoteamento.test.tsx",
+    "name": "exclui pelo id"
+   },
+   {
+    "file": "src/hooks/financial/__tests__/useRegrasRoteamento.test.tsx",
+    "name": "lerCondicoes"
+   },
+   {
+    "file": "src/hooks/financial/__tests__/useRegrasRoteamento.test.tsx",
+    "name": "ignora formato inesperado no JSONB"
+   },
+   {
+    "file": "src/hooks/financial/__tests__/useRegrasRoteamento.test.tsx",
+    "name": "normaliza as condições gravadas em produção"
    },
    {
     "file": "src/hooks/financial/__tests__/views.schemas.test.ts",
@@ -202839,6 +202953,26 @@
     "function NotificacoesPreferencias"
    ]
   },
+  "src/components/configuracoes/RegraRoteamentoDialog.tsx": {
+   "path": "src/components/configuracoes/RegraRoteamentoDialog.tsx",
+   "lines": 322,
+   "exports": [
+    "function RegraRoteamentoDialog"
+   ],
+   "html_constraints": [
+    {
+     "field": "regra-prioridade",
+     "rules": "type=number, min=0"
+    }
+   ],
+   "calc_fns": [
+    {
+     "name": "valorParaTexto",
+     "params": "valor: unknown",
+     "body": "if (Array.isArray(valor)) return valor.join(', '); if (valor == null) return ''; return String(valor);"
+    }
+   ]
+  },
   "src/components/configuracoes/RegrasDuplicidadeTab.tsx": {
    "path": "src/components/configuracoes/RegrasDuplicidadeTab.tsx",
    "lines": 306,
@@ -202882,15 +203016,12 @@
   },
   "src/components/configuracoes/RegrasRoteamentoTab.tsx": {
    "path": "src/components/configuracoes/RegrasRoteamentoTab.tsx",
-   "lines": 290,
+   "lines": 268,
    "exports": [
     "function RegrasRoteamentoTab"
    ],
-   "errors": [
-    "Regra removida"
-   ],
    "percents": [
-    "transition={{ delay: index * 0.1 }}"
+    "transition={{ delay: index * 0.05 }}"
    ]
   },
   "src/components/configuracoes/SecuritySettings.tsx": {
@@ -202967,6 +203098,34 @@
    "lines": 298,
    "exports": [
     "function SistemaTab"
+   ]
+  },
+  "src/components/configuracoes/regra-roteamento.rotulos.ts": {
+   "path": "src/components/configuracoes/regra-roteamento.rotulos.ts",
+   "lines": 27,
+   "exports": [
+    "interface EmpresaOpcao",
+    "interface ContaOpcao",
+    "function rotuloConta",
+    "function rotuloEmpresa"
+   ],
+   "rule_comments": [
+    "* Rótulos compartilhados entre a aba de roteamento e o diálogo da regra. */"
+   ],
+   "doc": "Rótulos compartilhados entre a aba de roteamento e o diálogo da regra."
+  },
+  "src/components/configuracoes/__tests__/RegrasRoteamentoTab.test.tsx": {
+   "path": "src/components/configuracoes/__tests__/RegrasRoteamentoTab.test.tsx",
+   "lines": 141,
+   "is_test": true,
+   "tests": [
+    "RegrasRoteamentoTab",
+    "mostra a regra real com empresa, conta de destino e condição do banco",
+    "acusa regra sem conta de destino",
+    "persiste o liga/desliga da regra",
+    "pede confirmação antes de excluir",
+    "mostra erro de carregamento em vez de lista vazia",
+    "mostra estado vazio quando a empresa não tem regra"
    ]
   },
   "src/components/contabilidade/AuditoriaCFCKpis.tsx": {
@@ -230405,6 +230564,48 @@
     "useContasBancarias"
    ]
   },
+  "src/hooks/financial/useRegrasRoteamento.ts": {
+   "path": "src/hooks/financial/useRegrasRoteamento.ts",
+   "lines": 166,
+   "exports": [
+    "interface CondicaoRegra",
+    "function lerCondicoes",
+    "function useRegrasRoteamento",
+    "interface RegraRoteamentoInput",
+    "function useCreateRegraRoteamento",
+    "function useUpdateRegraRoteamento",
+    "function useDeleteRegraRoteamento"
+   ],
+   "tables": [
+    {
+     "table": "regras_roteamento_financeiro",
+     "op": "select"
+    },
+    {
+     "table": "regras_roteamento_financeiro",
+     "op": "insert"
+    },
+    {
+     "table": "regras_roteamento_financeiro",
+     "op": "update"
+    },
+    {
+     "table": "regras_roteamento_financeiro",
+     "op": "delete"
+    }
+   ],
+   "table_cols": {
+    "regras_roteamento_financeiro": [
+     "id"
+    ]
+   },
+   "hooks": [
+    "useRegrasRoteamento",
+    "useCreateRegraRoteamento",
+    "useUpdateRegraRoteamento",
+    "useDeleteRegraRoteamento"
+   ]
+  },
   "src/hooks/financial/useTotaisFinanceiros.ts": {
    "path": "src/hooks/financial/useTotaisFinanceiros.ts",
    "lines": 78,
@@ -230539,6 +230740,23 @@
     "calcula range e totalPages para páginas subsequentes",
     "usa fornecedor_nome no filtro de busca",
     "propaga erro quando a query de count falha"
+   ]
+  },
+  "src/hooks/financial/__tests__/useRegrasRoteamento.test.tsx": {
+   "path": "src/hooks/financial/__tests__/useRegrasRoteamento.test.tsx",
+   "lines": 174,
+   "is_test": true,
+   "tests": [
+    "useRegrasRoteamento",
+    "lê a tabela real ordenada por prioridade",
+    "filtra por empresa quando o escopo não é ",
+    "propaga o erro do banco em vez de devolver lista vazia",
+    "grava ativo e ativa com o mesmo valor ao criar",
+    "espelha ativo em ativa ao atualizar e filtra pelo id",
+    "exclui pelo id",
+    "lerCondicoes",
+    "ignora formato inesperado no JSONB",
+    "normaliza as condições gravadas em produção"
    ]
   },
   "src/hooks/financial/__tests__/views.schemas.test.ts": {
@@ -232115,7 +232333,7 @@
   },
   "src/lib/query-keys.ts": {
    "path": "src/lib/query-keys.ts",
-   "lines": 148,
+   "lines": 154,
    "exports": [
     "type EscopoChave",
     "const queryKeys"
@@ -271897,10 +272115,25 @@
   }
  },
  "git": {
-  "sha": "710dd84045d017e30456c4f67e599e615e7f4197",
+  "sha": "383bfe9be2281b8f862bf9d11f8a2de3d0656689",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "383bfe9",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(configuracoes): roteamento multi-CNPJ passa a ler e gravar o banco (#781)",
+    "files": [
+     "src/components/configuracoes/RegraRoteamentoDialog.tsx",
+     "src/components/configuracoes/RegrasRoteamentoTab.tsx",
+     "src/components/configuracoes/__tests__/RegrasRoteamentoTab.test.tsx",
+     "src/components/configuracoes/regra-roteamento.rotulos.ts",
+     "src/hooks/financial/__tests__/useRegrasRoteamento.test.tsx",
+     "src/hooks/financial/useRegrasRoteamento.ts",
+     "src/lib/query-keys.ts"
+    ]
+   },
    {
     "sha": "710dd84",
     "date": "2026-12-07",
@@ -272210,16 +272443,6 @@
      "docs/qa/05-PROGRESSO.md",
      "docs/qa/06-MATRIZ_PAPEIS.md"
     ]
-   },
-   {
-    "sha": "dc25f9e",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix(ci): baseline de policies em 589 destrava o Quality Gate (#705)",
-    "files": [
-     "scripts/integrity/baseline/expected-policies.json",
-     "scripts/integrity/baseline/schema-counts.json"
-    ]
    }
   ],
   "hot_files": [
@@ -272229,11 +272452,11 @@
    ],
    [
     "scripts/integrity/baseline/schema-counts.json",
-    6
+    5
    ],
    [
     "scripts/integrity/baseline/expected-policies.json",
-    5
+    4
    ],
    [
     ".github/workflows/codeql.yml",
@@ -272250,6 +272473,34 @@
    [
     ".github/workflows/ci.yml",
     2
+   ],
+   [
+    "src/components/configuracoes/RegraRoteamentoDialog.tsx",
+    1
+   ],
+   [
+    "src/components/configuracoes/RegrasRoteamentoTab.tsx",
+    1
+   ],
+   [
+    "src/components/configuracoes/__tests__/RegrasRoteamentoTab.test.tsx",
+    1
+   ],
+   [
+    "src/components/configuracoes/regra-roteamento.rotulos.ts",
+    1
+   ],
+   [
+    "src/hooks/financial/__tests__/useRegrasRoteamento.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/financial/useRegrasRoteamento.ts",
+    1
+   ],
+   [
+    "src/lib/query-keys.ts",
+    1
    ],
    [
     ".github/workflows/actionlint.yml",
@@ -272273,34 +272524,6 @@
    ],
    [
     "docs/AUDITORIA_UX_NAVEGACAO.md",
-    1
-   ],
-   [
-    "src/components/layout/sidebar/SidebarNavGroups.test.tsx",
-    1
-   ],
-   [
-    "src/components/layout/sidebar/sidebarNavGroupsData.ts",
-    1
-   ],
-   [
-    "src/components/integracoes/WebhookReplayPanel.tsx",
-    1
-   ],
-   [
-    "src/components/integracoes/__tests__/WebhookReplayPanel.test.tsx",
-    1
-   ],
-   [
-    "src/pages/Integracoes.tsx",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useAcordosParcelamento.criacao.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useAcordosParcelamento.helpers.ts",
     1
    ]
   ]

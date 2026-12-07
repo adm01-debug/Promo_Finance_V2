@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 732,
+ "total": 734,
  "por_tipo": {
   "contrato": 14,
   "e2e": 37,
   "pytest": 31,
-  "unit": 642
+  "unit": 644
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 476
+   "arquivos": 478
   },
   {
    "padrao": "outro",
@@ -1125,6 +1125,16 @@
     "src/lib/import-checkpoint.ts",
     "src/lib/ofx-parser.ts",
     "src/lib/unsaved-guard.ts"
+   ],
+   "casos": 6
+  },
+  {
+   "arquivo": "src/components/configuracoes/__tests__/RegrasRoteamentoTab.test.tsx",
+   "tipo": "unit",
+   "linhas": 140,
+   "testa": [
+    "src/components/configuracoes/RegrasRoteamentoTab.tsx",
+    "src/hooks/financial/useRegrasRoteamento.ts"
    ],
    "casos": 6
   },
@@ -2995,6 +3005,15 @@
     "src/hooks/financial/views.types.ts"
    ],
    "casos": 15
+  },
+  {
+   "arquivo": "src/hooks/financial/__tests__/useRegrasRoteamento.test.tsx",
+   "tipo": "unit",
+   "linhas": 173,
+   "testa": [
+    "src/hooks/financial/useRegrasRoteamento.ts"
+   ],
+   "casos": 8
   },
   {
    "arquivo": "src/hooks/financial/__tests__/views.schemas.test.ts",
@@ -6834,6 +6853,7 @@
   "src/components/conciliacao/ImportarExtratoDialogArquivoLocal.tsx": 1,
   "src/components/conciliacao/RegrasConciliacaoPanel.tsx": 1,
   "src/components/conciliacao/conciliacaoFiltersState.ts": 1,
+  "src/components/configuracoes/RegrasRoteamentoTab.tsx": 1,
   "src/components/configuracoes/SecuritySettings.tsx": 1,
   "src/components/contabilidade/ImportLancamentosCSVDialog.tsx": 1,
   "src/components/contabilidade/SpedEcdWizardBits.tsx": 1,
@@ -6973,6 +6993,7 @@
   "src/hooks/financial/useContasReceber.ts": 1,
   "src/hooks/financial/useDashboardKPIs.ts": 1,
   "src/hooks/financial/useEmpresasConfig.ts": 1,
+  "src/hooks/financial/useRegrasRoteamento.ts": 2,
   "src/hooks/financial/views.schemas.ts": 1,
   "src/hooks/financial/views.types.ts": 2,
   "src/hooks/savedFilterDedup.ts": 1,

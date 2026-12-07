@@ -6,12 +6,12 @@
    "src/pages (129)"
   ],
   "componentes": [
-   "src/components (782)",
+   "src/components (783)",
    "src/pages (210)",
    "src/hooks (3)"
   ],
   "hooks": [
-   "src/hooks (252)",
+   "src/hooks (253)",
    "src/components (28)",
    "src/pages (5)"
   ],
@@ -21,7 +21,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (476)",
+   "co-localizado (__tests__) (478)",
    "outro (133)",
    "co-localizado (*.test) (79)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 40,
  "extensao_componentes": [
-  ".tsx (999)"
+  ".tsx (1000)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(configuracoes): roteamento multi-CNPJ passa a ler e gravar o banco (#781)",
    "fix(ci): check obrigatorio nao pode ter filtro de paths (#793)",
    "fix(ci): destrava o merge das PRs (CodeQL em mudança de workflow + 2 advisories do bun audit) (#778)",
    "chore(docs): incorpora o estado real do CI que ficou órfão na branch automation/estado-real (#771)",
-   "docs: auditoria de UX e navegabilidade (160 melhorias priorizadas) (#769)",
-   "feat: telas prontas de admin e financeiro passam a aparecer no menu (#765)"
+   "docs: auditoria de UX e navegabilidade (160 melhorias priorizadas) (#769)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

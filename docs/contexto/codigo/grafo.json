@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2120,
- "arestas": 9152,
+ "nos": 2123,
+ "arestas": 9169,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 535
+   "importado_por": 536
   },
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -22,7 +22,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 326
+   "importado_por": 327
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -38,11 +38,11 @@
   },
   {
    "arquivo": "src/components/ui/label.tsx",
-   "importado_por": 170
+   "importado_por": 171
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 146
+   "importado_por": 147
   },
   {
    "arquivo": "src/components/ui/table.tsx",
@@ -66,7 +66,7 @@
   },
   {
    "arquivo": "src/lib/logger.ts",
-   "importado_por": 102
+   "importado_por": 103
   },
   {
    "arquivo": "src/components/ui/tabs.tsx",
@@ -94,7 +94,7 @@
   },
   {
    "arquivo": "src/components/ui/switch.tsx",
-   "importado_por": 71
+   "importado_por": 72
   },
   {
    "arquivo": "src/components/ui/tooltip.tsx",
@@ -138,7 +138,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "importado_por": 39
+   "importado_por": 40
   },
   {
    "arquivo": "src/lib/supabase-dynamic.ts",
