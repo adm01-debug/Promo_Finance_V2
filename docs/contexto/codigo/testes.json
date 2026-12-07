@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 761,
+ "total": 765,
  "por_tipo": {
   "contrato": 14,
   "e2e": 37,
   "pytest": 31,
-  "unit": 670
+  "unit": 674
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 504
+   "arquivos": 508
   },
   {
    "padrao": "outro",
@@ -2005,6 +2005,34 @@
    "casos": 6
   },
   {
+   "arquivo": "src/components/tributario/dashboard/nf-ocr/__tests__/nfOcr.utils.test.ts",
+   "tipo": "unit",
+   "linhas": 144,
+   "testa": [
+    "src/components/tributario/dashboard/nf-ocr/nfOcr.utils.ts",
+    "src/hooks/useProcessarNFOCR.ts"
+   ],
+   "casos": 9
+  },
+  {
+   "arquivo": "src/components/tributario/dashboard/nf-ocr/__tests__/NotasFiscaisOCRLista.test.tsx",
+   "tipo": "unit",
+   "linhas": 217,
+   "testa": [
+    "src/components/tributario/dashboard/nf-ocr/NotasFiscaisOCRLista.tsx"
+   ],
+   "casos": 12
+  },
+  {
+   "arquivo": "src/components/tributario/dashboard/nf-ocr/__tests__/UploadNotaFiscalOCR.integracao.test.tsx",
+   "tipo": "unit",
+   "linhas": 47,
+   "testa": [
+    "src/components/tributario/dashboard/UploadNotaFiscalOCR.tsx"
+   ],
+   "casos": 1
+  },
+  {
    "arquivo": "src/components/tributario/historico/__tests__/DreMensalTab.test.tsx",
    "tipo": "unit",
    "linhas": 55,
@@ -3009,6 +3037,15 @@
     "src/hooks/usePrefersReducedMotion.ts"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useProcessarNFOCR.test.tsx",
+   "tipo": "unit",
+   "linhas": 72,
+   "testa": [
+    "src/hooks/useProcessarNFOCR.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/hooks/__tests__/useProdutoCclasstribPadrao.mutations.test.tsx",
@@ -7219,6 +7256,9 @@
   "src/components/tributario/consulta-rapida/offlineMeta.ts": 1,
   "src/components/tributario/dashboard/BenchmarkSetorialCard.tsx": 1,
   "src/components/tributario/dashboard/HeatmapTributarioAnual.tsx": 1,
+  "src/components/tributario/dashboard/UploadNotaFiscalOCR.tsx": 1,
+  "src/components/tributario/dashboard/nf-ocr/NotasFiscaisOCRLista.tsx": 1,
+  "src/components/tributario/dashboard/nf-ocr/nfOcr.utils.ts": 1,
   "src/components/tributario/historico/DreMensalTab.tsx": 1,
   "src/components/tributario/historico/FaturamentoTab.tsx": 1,
   "src/components/ui/advanced-filters.tsx": 1,
@@ -7351,6 +7391,7 @@
   "src/hooks/usePlanoContas.ts": 4,
   "src/hooks/usePreferenciasSistema.ts": 1,
   "src/hooks/usePrefersReducedMotion.ts": 1,
+  "src/hooks/useProcessarNFOCR.ts": 2,
   "src/hooks/useProdutoCclasstribPadrao.ts": 1,
   "src/hooks/useQueuedMessage.ts": 1,
   "src/hooks/useRascunhoFormulario.ts": 1,
@@ -7939,6 +7980,7 @@
    "src/hooks/useNegativacoes.ts",
    "src/hooks/useNetworkStatus.ts",
    "src/hooks/useNivelGarantia.ts",
+   "src/hooks/useNotasFiscaisOCRGestao.ts",
    "src/hooks/useOpenFinance.ts",
    "src/hooks/usePagamentosRecorrentes.ts",
    "src/hooks/usePdfTributario.ts",
@@ -7949,7 +7991,6 @@
    "src/hooks/usePrefetchRoutes.tsx",
    "src/hooks/usePreValidacaoSped.ts",
    "src/hooks/usePrevisaoTributaria.ts",
-   "src/hooks/useProcessarNFOCR.ts",
    "src/hooks/useProfilesByIds.ts",
    "src/hooks/useProtestos.ts",
    "src/hooks/usePushNotifications.ts",

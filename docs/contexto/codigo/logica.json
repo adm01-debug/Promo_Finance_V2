@@ -786,7 +786,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 340,
+   "usado_por": 341,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
@@ -865,7 +865,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 43,
+   "usado_por": 45,
    "usado_por_modulos": [
     "components/centros-custo",
     "components/cobranca",
@@ -873,6 +873,7 @@
     "components/conciliacao",
     "components/contas-receber",
     "components/pagamentos-recorrentes",
+    "components/tributario",
     "hooks",
     "hooks/expert-actions",
     "hooks/financial",
@@ -2720,7 +2721,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 361,
+   "usado_por": 363,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",

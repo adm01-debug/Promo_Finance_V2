@@ -6439,11 +6439,43 @@
    "src/lib/utils.ts"
   ],
   "src/components/tributario/dashboard/UploadNotaFiscalOCR.tsx": [
-   "src/components/ui/badge.tsx",
+   "src/components/tributario/dashboard/nf-ocr/NotasFiscaisOCRLista.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
-   "src/components/ui/skeleton.tsx",
    "src/hooks/useProcessarNFOCR.ts",
+   "src/lib/formatters.ts"
+  ],
+  "src/components/tributario/dashboard/nf-ocr/NotaFiscalOCRDetalhe.tsx": [
+   "src/components/tributario/dashboard/nf-ocr/NotaFiscalOCRForm.tsx",
+   "src/components/tributario/dashboard/nf-ocr/nfOcr.utils.ts",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/hooks/useProcessarNFOCR.ts",
+   "src/lib/formatters.ts"
+  ],
+  "src/components/tributario/dashboard/nf-ocr/NotaFiscalOCRForm.tsx": [
+   "src/components/tributario/dashboard/nf-ocr/nfOcr.utils.ts",
+   "src/components/ui/button.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/hooks/useNotasFiscaisOCRGestao.ts",
+   "src/hooks/useProcessarNFOCR.ts"
+  ],
+  "src/components/tributario/dashboard/nf-ocr/NotasFiscaisOCRLista.tsx": [
+   "src/components/tributario/dashboard/nf-ocr/NotaFiscalOCRDetalhe.tsx",
+   "src/components/tributario/dashboard/nf-ocr/nfOcr.utils.ts",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/confirm-dialog.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/useAuth.tsx",
+   "src/hooks/useNotasFiscaisOCRGestao.ts",
+   "src/hooks/useProcessarNFOCR.ts"
+  ],
+  "src/components/tributario/dashboard/nf-ocr/nfOcr.utils.ts": [
+   "src/hooks/useProcessarNFOCR.ts",
+   "src/integrations/supabase/types.ts",
    "src/lib/formatters.ts"
   ],
   "src/components/tributario/historico/DreMensalTab.tsx": [
@@ -7836,6 +7868,10 @@
    "src/integrations/supabase/client.ts",
    "src/lib/open-external.ts"
   ],
+  "src/hooks/useNotasFiscaisOCRGestao.ts": [
+   "src/components/tributario/dashboard/nf-ocr/nfOcr.utils.ts",
+   "src/integrations/supabase/client.ts"
+  ],
   "src/hooks/useOnboardingProgress.ts": [
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts",
@@ -7948,7 +7984,8 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/useProcessarNFOCR.ts": [
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/integrations/supabase/types.ts"
   ],
   "src/hooks/useProdutoCclasstribPadrao.ts": [
    "src/integrations/supabase/client.ts",

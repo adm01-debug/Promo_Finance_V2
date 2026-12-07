@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 308,
+ "total": 309,
  "hooks": [
   {
    "arquivo": "src/components/admin/anomalia-preferences/useSaveAnomaliaPreferences.ts",
@@ -2042,7 +2042,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 131,
+   "usado_por": 132,
    "usado_por_arquivos": [
     "src/components/admin/AnomaliaToastHistorico.tsx",
     "src/components/admin/CronJobsStatus.tsx",
@@ -5371,6 +5371,31 @@
    "coberto_por_testes": 2
   },
   {
+   "arquivo": "src/hooks/useNotasFiscaisOCRGestao.ts",
+   "hooks_exportados": [
+    "useAtualizarNotaFiscalOCR",
+    "useExcluirNotaFiscalOCR"
+   ],
+   "linhas": 59,
+   "dominio": "hooks",
+   "tabelas": [
+    "notas_fiscais_ocr"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useMutation",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/tributario/dashboard/nf-ocr/NotaFiscalOCRForm.tsx",
+    "src/components/tributario/dashboard/nf-ocr/NotasFiscaisOCRLista.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
    "arquivo": "src/hooks/useOnboardingProgress.ts",
    "hooks_exportados": [
     "useOnboardingProgress"
@@ -5980,9 +6005,11 @@
     "useProcessarNFMutation",
     "useProcessarNFOCR"
    ],
-   "linhas": 80,
+   "linhas": 98,
    "dominio": "hooks",
-   "tabelas": [],
+   "tabelas": [
+    "notas_fiscais_ocr"
+   ],
    "rpcs": [],
    "edges": [
     "processar-nf-ocr"
@@ -5993,12 +6020,16 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 6,
    "usado_por_arquivos": [
     "src/components/contas-pagar/ContaPagarForm.tsx",
-    "src/components/tributario/dashboard/UploadNotaFiscalOCR.tsx"
+    "src/components/tributario/dashboard/UploadNotaFiscalOCR.tsx",
+    "src/components/tributario/dashboard/nf-ocr/NotaFiscalOCRDetalhe.tsx",
+    "src/components/tributario/dashboard/nf-ocr/NotaFiscalOCRForm.tsx",
+    "src/components/tributario/dashboard/nf-ocr/NotasFiscaisOCRLista.tsx",
+    "src/components/tributario/dashboard/nf-ocr/nfOcr.utils.ts"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useProdutoCclasstribPadrao.ts",

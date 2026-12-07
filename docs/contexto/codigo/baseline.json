@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "eb7540b7ef6dd91d2ab70bb445e22e941c71be53",
+  "commit": "e45f71c3091013d85e2bdad8a4fdf9b54934052b",
   "branch": "main",
-  "data_commit": "2026-12-07T13:24:15Z",
+  "data_commit": "2026-12-07T14:16:56Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "e45f71c",
+    "data": "2026-12-07",
+    "assunto": "feat: listagem e gestão das notas fiscais OCR no dashboard tributário (#812)"
+   },
    {
     "sha": "eb7540b",
     "data": "2026-12-07",
@@ -126,14 +131,9 @@
     "sha": "9bcbf0a",
     "data": "2026-12-06",
     "assunto": "feat: tela para reprocessar webhooks que falharam (webhook-replay) (#764)"
-   },
-   {
-    "sha": "e053a8f",
-    "data": "2026-12-06",
-    "assunto": "fix: acordo de parcelamento passa a ser gravado em uma transação (#763)"
    }
   ],
-  "arquivos_mudados_7d": 1196,
+  "arquivos_mudados_7d": 1205,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 137
+    "mudancas": 138
    },
    {
     "pasta": "src/components/reforma-tributaria",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/components/tributario",
-    "mudancas": 84
+    "mudancas": 92
    },
    {
     "pasta": "src/components/contas-receber",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4562,
-  "arquivos_codigo": 2915,
-  "linhas_codigo": 512219,
+  "arquivos_total": 4571,
+  "arquivos_codigo": 2924,
+  "linhas_codigo": 513344,
   "rotas": 132,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
   "modulos": 131,
-  "componentes": 1020,
-  "hooks": 308,
+  "componentes": 1023,
+  "hooks": 309,
   "edge_functions": 114,
   "tabelas": 323,
   "migrations": 1122,
   "cron_jobs": 30,
-  "testes": 761,
+  "testes": 765,
   "workflows": 20,
   "scripts": 119,
   "docs_md": 240
@@ -683,8 +683,8 @@
    "linhas": 190
   },
   "src/components": {
-   "arquivos": 1111,
-   "linhas": 182792
+   "arquivos": 1118,
+   "linhas": 183768
   },
   "src/config": {
    "arquivos": 3,
@@ -695,8 +695,8 @@
    "linhas": 712
   },
   "src/hooks": {
-   "arquivos": 410,
-   "linhas": 60385
+   "arquivos": 412,
+   "linhas": 60534
   },
   "src/i18n.ts": {
    "arquivos": 1,

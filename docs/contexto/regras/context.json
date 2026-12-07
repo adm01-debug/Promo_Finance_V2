@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "eb7540b7ef6dd91d2ab70bb445e22e941c71be53",
+  "sha": "e45f71c3091013d85e2bdad8a4fdf9b54934052b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-07 13:31 UTC",
-  "files_total": 4598,
-  "code_files": 4114,
-  "code_lines": 589602
+  "generated_at": "2026-12-07 14:18 UTC",
+  "files_total": 4607,
+  "code_files": 4123,
+  "code_lines": 590736
  },
  "version": "1.3.2",
- "facts_hash": "39f7ad1972d60eb1",
+ "facts_hash": "bf0571310110506d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -340,8 +340,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1503,
-   ".tsx": 1282,
+   ".ts": 1506,
+   ".tsx": 1288,
    ".sql": 1198,
    ".mjs": 69,
    ".py": 46,
@@ -63729,6 +63729,7 @@
      "fornecedores",
      "frontend_error_logs",
      "frontend_performance_logs",
+     "notas_fiscais_ocr",
      "profiles",
      "solicitacoes_aprovacao",
      "user_active_filters",
@@ -69482,7 +69483,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1114,
+  "components_count": 1121,
   "hooks": [
    {
     "name": "useContacts",
@@ -70931,6 +70932,14 @@
    {
     "name": "useNotasFiscaisLocais",
     "file": "src/hooks/useNotasFiscaisLocais.ts"
+   },
+   {
+    "name": "useAtualizarNotaFiscalOCR",
+    "file": "src/hooks/useNotasFiscaisOCRGestao.ts"
+   },
+   {
+    "name": "useExcluirNotaFiscalOCR",
+    "file": "src/hooks/useNotasFiscaisOCRGestao.ts"
    },
    {
     "name": "useOnboardingProgress",
@@ -72779,8 +72788,8 @@
   },
   {
    "module": "src/components",
-   "files": 1111,
-   "lines": 183903,
+   "files": 1118,
+   "lines": 184886,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -73072,8 +73081,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 410,
-   "lines": 60795,
+   "files": 412,
+   "lines": 60946,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -73169,6 +73178,7 @@
     "nfe_recebidas",
     "notas_fiscais",
     "notas_fiscais_itens",
+    "notas_fiscais_ocr",
     "open_finance_consents",
     "operacoes_icms",
     "operacoes_tributaveis",
@@ -75947,13 +75957,19 @@
     ]
    },
    "notas_fiscais_ocr": {
-    "insert": [
-     "supabase/functions/processar-nf-ocr/index.ts"
-    ],
     "select": [
+     "src/hooks/useNotasFiscaisOCRGestao.ts",
+     "src/hooks/useProcessarNFOCR.ts",
      "supabase/functions/processar-nf-ocr/index.ts"
     ],
     "update": [
+     "src/hooks/useNotasFiscaisOCRGestao.ts",
+     "supabase/functions/processar-nf-ocr/index.ts"
+    ],
+    "delete": [
+     "src/hooks/useNotasFiscaisOCRGestao.ts"
+    ],
+    "insert": [
      "supabase/functions/processar-nf-ocr/index.ts"
     ]
    },
@@ -78005,7 +78021,31 @@
     "valor_total"
    ],
    "notas_fiscais_ocr": [
-    "id"
+    "arquivo_nome",
+    "arquivo_url",
+    "chave_acesso",
+    "cnpj_destinatario",
+    "cnpj_emitente",
+    "created_at",
+    "dados_extraidos",
+    "data_emissao",
+    "emitente_cnpj",
+    "emitente_nome",
+    "empresa_id",
+    "erro_mensagem",
+    "id",
+    "itens",
+    "nome_destinatario",
+    "nome_emitente",
+    "numero",
+    "serie",
+    "status",
+    "updated_at",
+    "valor_cofins",
+    "valor_icms",
+    "valor_ipi",
+    "valor_pis",
+    "valor_total"
    ],
    "notification_history": [
     "id",
@@ -80133,6 +80173,29 @@
     "chain": []
    },
    {
+    "file": "src/components/tributario/dashboard/nf-ocr/nfOcr.utils.ts",
+    "name": "valor",
+    "kind": "string",
+    "body": "",
+    "refines": [
+     "Valor inválido"
+    ],
+    "chain": [
+     "refine",
+     "transform"
+    ]
+   },
+   {
+    "file": "src/components/tributario/dashboard/nf-ocr/nfOcr.utils.ts",
+    "name": "notaFiscalOCRSchema",
+    "kind": "object",
+    "body": "{ numero: z.string().transform(opcional), serie: z.string().transform(opcional), chave_acesso: digitos(44, 'Chave de acesso deve ter 44 dígitos'), nome_emitente: z.string().transform(opcional), cnpj_emitente: digitos(14, 'CNPJ deve ter 14 dígitos'), nome_destinatario: z.string().transform(opcional), cnpj_destinatario: digitos(14, 'CNPJ deve ter 14 dígitos'), data_emissao: z .string() .refine((s) => s === '' || /^\\d{4}-\\d{2}-\\d{2}$/.test(s), 'Data inválida') .transform(opcional), valor_total: valor, valor_icms: valor, valor_pis: valor, valor_cofins: valor, valor_ipi: valor, }",
+    "refines": [
+     "Data inválida"
+    ],
+    "chain": []
+   },
+   {
     "file": "src/components/tributario/onboarding/StepConvidarContador.tsx",
     "name": "Schema",
     "kind": "object",
@@ -81933,6 +81996,21 @@
     "file": "src/components/theme/ThemeContext.ts",
     "name": "Theme",
     "values": "light | dark | system"
+   },
+   {
+    "file": "src/components/tributario/dashboard/nf-ocr/nfOcr.utils.ts",
+    "name": "StatusNFOCR",
+    "values": "pendente | processando | processada | erro"
+   },
+   {
+    "file": "src/components/tributario/dashboard/nf-ocr/nfOcr.utils.ts",
+    "name": "CAMPOS_TEXTO",
+    "values": "'numero', 'serie', 'chave_acesso', 'nome_emitente', 'cnpj_emitente', 'nome_destinatario', 'cnpj_destinatario', 'data_emissao',"
+   },
+   {
+    "file": "src/components/tributario/dashboard/nf-ocr/nfOcr.utils.ts",
+    "name": "CAMPOS_VALOR",
+    "values": "'valor_total', 'valor_icms', 'valor_pis', 'valor_cofins', 'valor_ipi',"
    },
    {
     "file": "src/components/ui/action-button.tsx",
@@ -85007,6 +85085,18 @@
     "msg": "Arquivo muito grande (máx 10MB)"
    },
    {
+    "file": "src/components/tributario/dashboard/nf-ocr/NotaFiscalOCRDetalhe.tsx",
+    "msg": "\n          className="
+   },
+   {
+    "file": "src/components/tributario/dashboard/nf-ocr/NotaFiscalOCRForm.tsx",
+    "msg": " className="
+   },
+   {
+    "file": "src/components/tributario/dashboard/nf-ocr/NotasFiscaisOCRLista.tsx",
+    "msg": " className="
+   },
+   {
     "file": "src/components/tributario/historico/FaturamentoTab.tsx",
     "msg": "Informe a receita bruta"
    },
@@ -85865,6 +85955,14 @@
    {
     "file": "src/hooks/useNetworkStatus.ts",
     "msg": "Sem conexão"
+   },
+   {
+    "file": "src/hooks/useNotasFiscaisOCRGestao.ts",
+    "msg": "Erro ao atualizar NF: ${e.message}"
+   },
+   {
+    "file": "src/hooks/useNotasFiscaisOCRGestao.ts",
+    "msg": "Erro ao excluir NF: ${e.message}"
    },
    {
     "file": "src/hooks/useOpenFinance.ts",
@@ -87813,6 +87911,10 @@
     "value": "user"
    },
    {
+    "file": "src/components/tributario/dashboard/nf-ocr/NotasFiscaisOCRLista.tsx",
+    "value": "financeiro"
+   },
+   {
     "file": "src/hooks/AuthProvider.tsx",
     "value": "admin"
    },
@@ -89005,6 +89107,10 @@
    {
     "file": "src/hooks/useNotasFiscaisLocais.ts",
     "text": "O XML autorizado pelo Bling é gravado apenas no bucket — `xml_url` fica nulo —,"
+   },
+   {
+    "file": "src/hooks/useNotasFiscaisOCRGestao.ts",
+    "text": "* Exclui uma NF processada por OCR (RLS: somente admin). */"
    },
    {
     "file": "src/hooks/useOportunidadesElisao.ts",
@@ -105586,6 +105692,11 @@
     "value": "50"
    },
    {
+    "file": "src/hooks/useNotasFiscaisOCRGestao.ts",
+    "name": "SEM_PERMISSAO",
+    "value": "'Sem permissão para esta operação ou nota não encontrada'"
+   },
+   {
     "file": "src/hooks/usePreValidacaoSped.ts",
     "name": "TOLERANCIA",
     "value": "0.01"
@@ -113615,19 +113726,37 @@
     "kind": "compara"
    },
    {
-    "file": "src/components/tributario/dashboard/UploadNotaFiscalOCR.tsx",
-    "field": "status",
-    "value": "sucesso",
-    "kind": "compara"
+    "file": "src/components/tributario/dashboard/nf-ocr/NotaFiscalOCRForm.tsx",
+    "field": "type",
+    "value": "date",
+    "kind": "escreve"
    },
    {
-    "file": "src/components/tributario/dashboard/UploadNotaFiscalOCR.tsx",
+    "file": "src/components/tributario/dashboard/nf-ocr/NotasFiscaisOCRLista.tsx",
     "field": "status",
     "value": "erro",
     "kind": "compara"
    },
    {
-    "file": "src/components/tributario/dashboard/UploadNotaFiscalOCR.tsx",
+    "file": "src/components/tributario/dashboard/nf-ocr/NotasFiscaisOCRLista.tsx",
+    "field": "status",
+    "value": "erro",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/tributario/dashboard/nf-ocr/nfOcr.utils.ts",
+    "field": "status",
+    "value": "processada",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/tributario/dashboard/nf-ocr/nfOcr.utils.ts",
+    "field": "status",
+    "value": "sucesso",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/tributario/dashboard/nf-ocr/nfOcr.utils.ts",
     "field": "status",
     "value": "erro",
     "kind": "compara"
@@ -123697,6 +123826,24 @@
     "body": "const { data } = useQuery({ queryKey: ['calculadora-ultimo-cenario'], queryFn: async () => { const { data: rows, error: erroRows } = await supabase .from('regimes_simulados') .select( 'regime_atual, regime_recomendado, cenarios, economia_anual_estimada, parametros, data_simulacao' ) .contains('parametros', { tipo_calculo: 'calculadora' }) .order('data_simulacao', { ascending: false }) .limit(1); if (erroRows) throw erroRows; return rows?.[0] ?? null; }, staleTime: 5 * 60 * 1000, }); const stats …"
    },
    {
+    "file": "src/components/tributario/dashboard/nf-ocr/nfOcr.utils.ts",
+    "name": "impostosNota",
+    "params": "nf: NotaFiscalOCR",
+    "body": "const base: Array<[string, number | null]> = [ ['ICMS', nf.valor_icms], ['PIS', nf.valor_pis], ['COFINS', nf.valor_cofins], ['IPI', nf.valor_ipi], ]; const lista: ImpostoNF[] = base.flatMap(([nome, valor]) => valor != null ? [{ nome, valor }] : [] ); const extra = asRecord(asRecord(nf.dados_extraidos).impostos); for (const [k, v] of Object.entries(extra)) { const nome = k.toUpperCase(); if (typeof v === 'number' && !lista.some((i) => i.nome === nome)) { lista.push({ nome, valor: v }); } } return …"
+   },
+   {
+    "file": "src/components/tributario/dashboard/nf-ocr/nfOcr.utils.ts",
+    "name": "fmtValor",
+    "params": "v: number | null",
+    "body": "(v == null ? '' : String(v).replace('.', ','));"
+   },
+   {
+    "file": "src/components/tributario/dashboard/nf-ocr/nfOcr.utils.ts",
+    "name": "validarForm",
+    "params": "form: FormNF",
+    "body": "const r = notaFiscalOCRSchema.safeParse(form); if (r.success) return { ok: true, dados: r.data }; const erros: Partial<Record<CampoNF, string>> = {}; for (const issue of r.error.issues) { const campo = issue.path[0] as CampoNF | undefined; if (campo && !erros[campo]) erros[campo] = issue.message; } return { ok: false, erros };"
+   },
+   {
     "file": "src/components/tributario/relatorios/RelatorioAnualTributarioPDF.ts",
     "name": "gerarRelatorioAnualPDF",
     "params": "p: RelatorioAnualPayload",
@@ -132811,6 +132958,118 @@
     "name": "percentil nulo (P25 = P75) esconde a régua em vez de mostrar zero"
    },
    {
+    "file": "src/components/tributario/dashboard/nf-ocr/__tests__/NotasFiscaisOCRLista.test.tsx",
+    "name": "NotasFiscaisOCRLista"
+   },
+   {
+    "file": "src/components/tributario/dashboard/nf-ocr/__tests__/NotasFiscaisOCRLista.test.tsx",
+    "name": "lista as notas da empresa filtrando por empresa_id"
+   },
+   {
+    "file": "src/components/tributario/dashboard/nf-ocr/__tests__/NotasFiscaisOCRLista.test.tsx",
+    "name": "não consulta sem empresa ativa"
+   },
+   {
+    "file": "src/components/tributario/dashboard/nf-ocr/__tests__/NotasFiscaisOCRLista.test.tsx",
+    "name": "mostra estado vazio"
+   },
+   {
+    "file": "src/components/tributario/dashboard/nf-ocr/__tests__/NotasFiscaisOCRLista.test.tsx",
+    "name": "mostra erro de carga com tentar novamente"
+   },
+   {
+    "file": "src/components/tributario/dashboard/nf-ocr/__tests__/NotasFiscaisOCRLista.test.tsx",
+    "name": "mostra status de erro e a mensagem de erro na linha"
+   },
+   {
+    "file": "src/components/tributario/dashboard/nf-ocr/__tests__/NotasFiscaisOCRLista.test.tsx",
+    "name": "abre o detalhe com itens, impostos e link do arquivo"
+   },
+   {
+    "file": "src/components/tributario/dashboard/nf-ocr/__tests__/NotasFiscaisOCRLista.test.tsx",
+    "name": "corrige campos e envia UPDATE filtrado por id e empresa"
+   },
+   {
+    "file": "src/components/tributario/dashboard/nf-ocr/__tests__/NotasFiscaisOCRLista.test.tsx",
+    "name": "bloqueia o envio com CNPJ inválido e não chama o banco"
+   },
+   {
+    "file": "src/components/tributario/dashboard/nf-ocr/__tests__/NotasFiscaisOCRLista.test.tsx",
+    "name": "trata UPDATE sem linha afetada (RLS) como erro"
+   },
+   {
+    "file": "src/components/tributario/dashboard/nf-ocr/__tests__/NotasFiscaisOCRLista.test.tsx",
+    "name": "admin exclui após confirmação"
+   },
+   {
+    "file": "src/components/tributario/dashboard/nf-ocr/__tests__/NotasFiscaisOCRLista.test.tsx",
+    "name": "financeiro edita mas não vê Excluir"
+   },
+   {
+    "file": "src/components/tributario/dashboard/nf-ocr/__tests__/NotasFiscaisOCRLista.test.tsx",
+    "name": "visualizador não vê ações de edição nem exclusão"
+   },
+   {
+    "file": "src/components/tributario/dashboard/nf-ocr/__tests__/UploadNotaFiscalOCR.integracao.test.tsx",
+    "name": "UploadNotaFiscalOCR"
+   },
+   {
+    "file": "src/components/tributario/dashboard/nf-ocr/__tests__/UploadNotaFiscalOCR.integracao.test.tsx",
+    "name": "renderiza a lista real de notas da empresa dentro do card de upload"
+   },
+   {
+    "file": "src/components/tributario/dashboard/nf-ocr/__tests__/nfOcr.utils.test.ts",
+    "name": "resumoNota"
+   },
+   {
+    "file": "src/components/tributario/dashboard/nf-ocr/__tests__/nfOcr.utils.test.ts",
+    "name": "usa as colunas e cai para o JSON extraído pela IA"
+   },
+   {
+    "file": "src/components/tributario/dashboard/nf-ocr/__tests__/nfOcr.utils.test.ts",
+    "name": "ignora data fora do formato ISO"
+   },
+   {
+    "file": "src/components/tributario/dashboard/nf-ocr/__tests__/nfOcr.utils.test.ts",
+    "name": "statusLabel"
+   },
+   {
+    "file": "src/components/tributario/dashboard/nf-ocr/__tests__/nfOcr.utils.test.ts",
+    "name": "traduz status e aceita o legado "
+   },
+   {
+    "file": "src/components/tributario/dashboard/nf-ocr/__tests__/nfOcr.utils.test.ts",
+    "name": "normalizarItens / impostosNota / arquivoLink"
+   },
+   {
+    "file": "src/components/tributario/dashboard/nf-ocr/__tests__/nfOcr.utils.test.ts",
+    "name": "normaliza itens heterogêneos e tolera jsonb inválido"
+   },
+   {
+    "file": "src/components/tributario/dashboard/nf-ocr/__tests__/nfOcr.utils.test.ts",
+    "name": "une colunas de imposto com o JSON extraído sem duplicar"
+   },
+   {
+    "file": "src/components/tributario/dashboard/nf-ocr/__tests__/nfOcr.utils.test.ts",
+    "name": "só expõe link http(s)"
+   },
+   {
+    "file": "src/components/tributario/dashboard/nf-ocr/__tests__/nfOcr.utils.test.ts",
+    "name": "validarForm"
+   },
+   {
+    "file": "src/components/tributario/dashboard/nf-ocr/__tests__/nfOcr.utils.test.ts",
+    "name": "normaliza vazio para null, vírgula decimal e dígitos"
+   },
+   {
+    "file": "src/components/tributario/dashboard/nf-ocr/__tests__/nfOcr.utils.test.ts",
+    "name": "rejeita CNPJ, chave, data e valor inválidos"
+   },
+   {
+    "file": "src/components/tributario/dashboard/nf-ocr/__tests__/nfOcr.utils.test.ts",
+    "name": "rejeita valor negativo"
+   },
+   {
     "file": "src/components/tributario/historico/__tests__/DreMensalTab.test.tsx",
     "name": "DreMensalTab"
    },
@@ -136441,6 +136700,30 @@
    {
     "file": "src/hooks/__tests__/usePrefersReducedMotion.test.ts",
     "name": "reage à troca da preferência com o componente já montado"
+   },
+   {
+    "file": "src/hooks/__tests__/useProcessarNFOCR.test.tsx",
+    "name": "useListaNotasFiscaisOCR"
+   },
+   {
+    "file": "src/hooks/__tests__/useProcessarNFOCR.test.tsx",
+    "name": "fica desligado sem empresa e não toca no banco"
+   },
+   {
+    "file": "src/hooks/__tests__/useProcessarNFOCR.test.tsx",
+    "name": "lê notas_fiscais_ocr filtrando por empresa_id, mais recentes primeiro"
+   },
+   {
+    "file": "src/hooks/__tests__/useProcessarNFOCR.test.tsx",
+    "name": "propaga erro do Supabase"
+   },
+   {
+    "file": "src/hooks/__tests__/useProcessarNFOCR.test.tsx",
+    "name": "useProcessarNFMutation (usado também pelo ContaPagarForm)"
+   },
+   {
+    "file": "src/hooks/__tests__/useProcessarNFOCR.test.tsx",
+    "name": "continua só disparando a Edge Function, sem consultar a lista"
    },
    {
     "file": "src/hooks/__tests__/useProdutoCclasstribPadrao.mutations.test.tsx",
@@ -170345,6 +170628,10 @@
     "limit": "100"
    },
    {
+    "file": "src/hooks/useProcessarNFOCR.ts",
+    "limit": "100"
+   },
+   {
     "file": "src/hooks/useRateLimitLogs.ts",
     "limit": "500"
    },
@@ -172100,6 +172387,9 @@
      "info": [
       "compara:src/components/nfe/sefaz-monitor/SefazAlertsPanel.tsx"
      ],
+     "date": [
+      "escreve:src/components/tributario/dashboard/nf-ocr/NotaFiscalOCRForm.tsx"
+     ],
      "light": [
       "escreve:src/components/ui/micro-interactions.helpers.ts"
      ],
@@ -172734,7 +173024,8 @@
       "compara:src/components/contabilidade/contabilizacao-automatica/StatsCards.tsx",
       "compara:src/components/reforma-tributaria/ImportacaoXMLPanel.tsx",
       "compara:src/components/relatorios/RelatoriosAgendados.tsx",
-      "compara:src/components/tributario/dashboard/UploadNotaFiscalOCR.tsx",
+      "compara:src/components/tributario/dashboard/nf-ocr/NotasFiscaisOCRLista.tsx",
+      "compara:src/components/tributario/dashboard/nf-ocr/nfOcr.utils.ts",
       "compara:src/hooks/useBitrix24.ts",
       "compara:src/hooks/useFinancialAlerts.tsx",
       "compara:src/hooks/useImportacaoXMLNFe.ts",
@@ -172966,7 +173257,7 @@
      "sucesso": [
       "compara:src/components/contabilidade/contabilizacao-automatica/LogsTable.tsx",
       "compara:src/components/contabilidade/contabilizacao-automatica/StatsCards.tsx",
-      "compara:src/components/tributario/dashboard/UploadNotaFiscalOCR.tsx",
+      "compara:src/components/tributario/dashboard/nf-ocr/nfOcr.utils.ts",
       "escreve:supabase/functions/contabilizar-evento/index.ts",
       "escreve:supabase/functions/executar-relatorios/index.ts",
       "escreve:supabase/functions/processar-nf-ocr/index.ts",
@@ -173179,6 +173470,9 @@
       "compara:src/components/tributario/dashboard/AssistenteFechamentoMensal.tsx",
       "compara:src/hooks/useFechamentoTributario.ts",
       "escreve:supabase/functions/executar-fechamento-tributario/index.ts"
+     ],
+     "processada": [
+      "compara:src/components/tributario/dashboard/nf-ocr/nfOcr.utils.ts"
      ],
      "online": [
       "escreve:src/components/ui/badge.tsx"
@@ -217309,7 +217603,7 @@
   },
   "src/components/tributario/dashboard/UploadNotaFiscalOCR.tsx": {
    "path": "src/components/tributario/dashboard/UploadNotaFiscalOCR.tsx",
-   "lines": 171,
+   "lines": 127,
    "exports": [
     "function UploadNotaFiscalOCR"
    ],
@@ -217320,23 +217614,6 @@
     {
      "field": "nf-upload",
      "rules": "accept=image/*,application/pdf"
-    }
-   ],
-   "status_values": [
-    {
-     "field": "status",
-     "value": "sucesso",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "erro",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "erro",
-     "kind": "compara"
     }
    ]
   },
@@ -217360,6 +217637,212 @@
     "empresa sem faturamento 12m nao aparece ",
     "empresa sem regime registrado nao recebe faixa de Simples",
     "percentil nulo (P25 = P75) esconde a régua em vez de mostrar zero"
+   ]
+  },
+  "src/components/tributario/dashboard/nf-ocr/NotaFiscalOCRDetalhe.tsx": {
+   "path": "src/components/tributario/dashboard/nf-ocr/NotaFiscalOCRDetalhe.tsx",
+   "lines": 190,
+   "exports": [
+    "function NotaFiscalOCRDetalhe"
+   ],
+   "errors": [
+    "\n          className="
+   ]
+  },
+  "src/components/tributario/dashboard/nf-ocr/NotaFiscalOCRForm.tsx": {
+   "path": "src/components/tributario/dashboard/nf-ocr/NotaFiscalOCRForm.tsx",
+   "lines": 94,
+   "exports": [
+    "function NotaFiscalOCRForm"
+   ],
+   "errors": [
+    " className="
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "date",
+     "kind": "escreve"
+    }
+   ]
+  },
+  "src/components/tributario/dashboard/nf-ocr/NotasFiscaisOCRLista.tsx": {
+   "path": "src/components/tributario/dashboard/nf-ocr/NotasFiscaisOCRLista.tsx",
+   "lines": 117,
+   "exports": [
+    "function NotasFiscaisOCRLista"
+   ],
+   "errors": [
+    " className="
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "erro",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "erro",
+     "kind": "compara"
+    }
+   ],
+   "role_checks": [
+    "financeiro"
+   ]
+  },
+  "src/components/tributario/dashboard/nf-ocr/nfOcr.utils.ts": {
+   "path": "src/components/tributario/dashboard/nf-ocr/nfOcr.utils.ts",
+   "lines": 215,
+   "exports": [
+    "type StatusNFOCR",
+    "const STATUS_LABEL",
+    "function statusLabel",
+    "function statusVariant",
+    "interface ResumoNF",
+    "function resumoNota",
+    "interface ItemNF",
+    "function normalizarItens",
+    "interface ImpostoNF",
+    "function impostosNota",
+    "function arquivoLink",
+    "const CAMPOS_TEXTO",
+    "const CAMPOS_VALOR",
+    "type CampoNF",
+    "type FormNF",
+    "const notaFiscalOCRSchema",
+    "type AtualizacaoNF",
+    "function formDaNota",
+    "type ResultadoForm",
+    "function validarForm",
+    "const fmtBRL",
+    "const fmtData"
+   ],
+   "zod": [
+    {
+     "name": "valor",
+     "kind": "string",
+     "body": "",
+     "refines": [
+      "Valor inválido"
+     ],
+     "chain": [
+      "refine",
+      "transform"
+     ]
+    },
+    {
+     "name": "notaFiscalOCRSchema",
+     "kind": "object",
+     "body": "{ numero: z.string().transform(opcional), serie: z.string().transform(opcional), chave_acesso: digitos(44, 'Chave de acesso deve ter 44 dígitos'), nome_emitente: z.string().transform(opcional), cnpj_emitente: digitos(14, 'CNPJ deve ter 14 dígitos'), nome_destinatario: z.string().transform(opcional), cnpj_destinatario: digitos(14, 'CNPJ deve ter 14 dígitos'), data_emissao: z .string() .refine((s) => s === '' || /^\\d{4}-\\d{2}-\\d{2}$/.test(s), 'Data inválida') .transform(opcional), valor_total: valor, valor_icms: valor, valor_pis: valor, valor_cofins: valor, valor_ipi: valor, }",
+     "refines": [
+      "Data inválida"
+     ],
+     "chain": []
+    }
+   ],
+   "enums": [
+    {
+     "name": "StatusNFOCR",
+     "values": "pendente | processando | processada | erro"
+    },
+    {
+     "name": "CAMPOS_TEXTO",
+     "values": "'numero', 'serie', 'chave_acesso', 'nome_emitente', 'cnpj_emitente', 'nome_destinatario', 'cnpj_destinatario', 'data_emissao',"
+    },
+    {
+     "name": "CAMPOS_VALOR",
+     "values": "'valor_total', 'valor_icms', 'valor_pis', 'valor_cofins', 'valor_ipi',"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "processada",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "sucesso",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "erro",
+     "kind": "compara"
+    }
+   ],
+   "calc_fns": [
+    {
+     "name": "impostosNota",
+     "params": "nf: NotaFiscalOCR",
+     "body": "const base: Array<[string, number | null]> = [ ['ICMS', nf.valor_icms], ['PIS', nf.valor_pis], ['COFINS', nf.valor_cofins], ['IPI', nf.valor_ipi], ]; const lista: ImpostoNF[] = base.flatMap(([nome, valor]) => valor != null ? [{ nome, valor }] : [] ); const extra = asRecord(asRecord(nf.dados_extraidos).impostos); for (const [k, v] of Object.entries(extra)) { const nome = k.toUpperCase(); if (typeof v === 'number' && !lista.some((i) => i.nome === nome)) { lista.push({ nome, valor: v }); } } return …"
+    },
+    {
+     "name": "fmtValor",
+     "params": "v: number | null",
+     "body": "(v == null ? '' : String(v).replace('.', ','));"
+    },
+    {
+     "name": "validarForm",
+     "params": "form: FormNF",
+     "body": "const r = notaFiscalOCRSchema.safeParse(form); if (r.success) return { ok: true, dados: r.data }; const erros: Partial<Record<CampoNF, string>> = {}; for (const issue of r.error.issues) { const campo = issue.path[0] as CampoNF | undefined; if (campo && !erros[campo]) erros[campo] = issue.message; } return { ok: false, erros };"
+    }
+   ]
+  },
+  "src/components/tributario/dashboard/nf-ocr/__tests__/NotasFiscaisOCRLista.test.tsx": {
+   "path": "src/components/tributario/dashboard/nf-ocr/__tests__/NotasFiscaisOCRLista.test.tsx",
+   "lines": 218,
+   "is_test": true,
+   "errors": [
+    ")).toHaveTextContent("
+   ],
+   "role_checks": [
+    "x"
+   ],
+   "tests": [
+    "NotasFiscaisOCRLista",
+    "lista as notas da empresa filtrando por empresa_id",
+    "não consulta sem empresa ativa",
+    "mostra estado vazio",
+    "mostra erro de carga com tentar novamente",
+    "mostra status de erro e a mensagem de erro na linha",
+    "abre o detalhe com itens, impostos e link do arquivo",
+    "corrige campos e envia UPDATE filtrado por id e empresa",
+    "bloqueia o envio com CNPJ inválido e não chama o banco",
+    "trata UPDATE sem linha afetada (RLS) como erro",
+    "admin exclui após confirmação",
+    "financeiro edita mas não vê Excluir",
+    "visualizador não vê ações de edição nem exclusão"
+   ]
+  },
+  "src/components/tributario/dashboard/nf-ocr/__tests__/UploadNotaFiscalOCR.integracao.test.tsx": {
+   "path": "src/components/tributario/dashboard/nf-ocr/__tests__/UploadNotaFiscalOCR.integracao.test.tsx",
+   "lines": 48,
+   "is_test": true,
+   "tests": [
+    "UploadNotaFiscalOCR",
+    "renderiza a lista real de notas da empresa dentro do card de upload"
+   ]
+  },
+  "src/components/tributario/dashboard/nf-ocr/__tests__/nfOcr.utils.test.ts": {
+   "path": "src/components/tributario/dashboard/nf-ocr/__tests__/nfOcr.utils.test.ts",
+   "lines": 145,
+   "is_test": true,
+   "tests": [
+    "resumoNota",
+    "usa as colunas e cai para o JSON extraído pela IA",
+    "ignora data fora do formato ISO",
+    "statusLabel",
+    "traduz status e aceita o legado ",
+    "normalizarItens / impostosNota / arquivoLink",
+    "normaliza itens heterogêneos e tolera jsonb inválido",
+    "une colunas de imposto com o JSON extraído sem duplicar",
+    "só expõe link http(s)",
+    "validarForm",
+    "normaliza vazio para null, vírgula decimal e dígitos",
+    "rejeita CNPJ, chave, data e valor inválidos",
+    "rejeita valor negativo"
    ]
   },
   "src/components/tributario/historico/DreMensalTab.tsx": {
@@ -227537,6 +228020,47 @@
     "asaas"
    ]
   },
+  "src/hooks/useNotasFiscaisOCRGestao.ts": {
+   "path": "src/hooks/useNotasFiscaisOCRGestao.ts",
+   "lines": 60,
+   "exports": [
+    "function useAtualizarNotaFiscalOCR",
+    "function useExcluirNotaFiscalOCR"
+   ],
+   "tables": [
+    {
+     "table": "notas_fiscais_ocr",
+     "op": "select,update"
+    },
+    {
+     "table": "notas_fiscais_ocr",
+     "op": "delete,select"
+    }
+   ],
+   "table_cols": {
+    "notas_fiscais_ocr": [
+     "empresa_id",
+     "id"
+    ]
+   },
+   "errors": [
+    "Erro ao atualizar NF: ${e.message}",
+    "Erro ao excluir NF: ${e.message}"
+   ],
+   "params": [
+    {
+     "name": "SEM_PERMISSAO",
+     "value": "'Sem permissão para esta operação ou nota não encontrada'"
+    }
+   ],
+   "rule_comments": [
+    "* Exclui uma NF processada por OCR (RLS: somente admin). */"
+   ],
+   "hooks": [
+    "useAtualizarNotaFiscalOCR",
+    "useExcluirNotaFiscalOCR"
+   ]
+  },
   "src/hooks/useOnboardingProgress.ts": {
    "path": "src/hooks/useOnboardingProgress.ts",
    "lines": 128,
@@ -228641,13 +229165,49 @@
   },
   "src/hooks/useProcessarNFOCR.ts": {
    "path": "src/hooks/useProcessarNFOCR.ts",
-   "lines": 81,
+   "lines": 99,
    "exports": [
+    "type NotaFiscalOCR",
     "interface DadosExtraidosNF",
     "function useProcessarNFMutation",
     "function useProcessarNFOCR",
     "function useListaNotasFiscaisOCR"
    ],
+   "tables": [
+    {
+     "table": "notas_fiscais_ocr",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "notas_fiscais_ocr": [
+     "arquivo_nome",
+     "arquivo_url",
+     "chave_acesso",
+     "cnpj_destinatario",
+     "cnpj_emitente",
+     "created_at",
+     "dados_extraidos",
+     "data_emissao",
+     "emitente_cnpj",
+     "emitente_nome",
+     "empresa_id",
+     "erro_mensagem",
+     "id",
+     "itens",
+     "nome_destinatario",
+     "nome_emitente",
+     "numero",
+     "serie",
+     "status",
+     "updated_at",
+     "valor_cofins",
+     "valor_icms",
+     "valor_ipi",
+     "valor_pis",
+     "valor_total"
+    ]
+   },
    "invokes": [
     "processar-nf-ocr"
    ],
@@ -228661,6 +229221,9 @@
    ],
    "side_effects": [
     "invoke("
+   ],
+   "pagination": [
+    "100"
    ]
   },
   "src/hooks/useProdutoCclasstribPadrao.ts": {
@@ -233388,6 +233951,19 @@
     "usePrefersReducedMotion",
     "lê a preferência atual",
     "reage à troca da preferência com o componente já montado"
+   ]
+  },
+  "src/hooks/__tests__/useProcessarNFOCR.test.tsx": {
+   "path": "src/hooks/__tests__/useProcessarNFOCR.test.tsx",
+   "lines": 73,
+   "is_test": true,
+   "tests": [
+    "useListaNotasFiscaisOCR",
+    "fica desligado sem empresa e não toca no banco",
+    "lê notas_fiscais_ocr filtrando por empresa_id, mais recentes primeiro",
+    "propaga erro do Supabase",
+    "useProcessarNFMutation (usado também pelo ContaPagarForm)",
+    "continua só disparando a Edge Function, sem consultar a lista"
    ]
   },
   "src/hooks/__tests__/useProdutoCclasstribPadrao.mutations.test.tsx": {
@@ -276370,10 +276946,29 @@
   }
  },
  "git": {
-  "sha": "eb7540b7ef6dd91d2ab70bb445e22e941c71be53",
+  "sha": "e45f71c3091013d85e2bdad8a4fdf9b54934052b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "e45f71c",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat: listagem e gestão das notas fiscais OCR no dashboard tributário (#812)",
+    "files": [
+     "src/components/tributario/dashboard/UploadNotaFiscalOCR.tsx",
+     "src/components/tributario/dashboard/nf-ocr/NotaFiscalOCRDetalhe.tsx",
+     "src/components/tributario/dashboard/nf-ocr/NotaFiscalOCRForm.tsx",
+     "src/components/tributario/dashboard/nf-ocr/NotasFiscaisOCRLista.tsx",
+     "src/components/tributario/dashboard/nf-ocr/__tests__/NotasFiscaisOCRLista.test.tsx",
+     "src/components/tributario/dashboard/nf-ocr/__tests__/UploadNotaFiscalOCR.integracao.test.tsx",
+     "src/components/tributario/dashboard/nf-ocr/__tests__/nfOcr.utils.test.ts",
+     "src/components/tributario/dashboard/nf-ocr/nfOcr.utils.ts",
+     "src/hooks/__tests__/useProcessarNFOCR.test.tsx",
+     "src/hooks/useNotasFiscaisOCRGestao.ts",
+     "src/hooks/useProcessarNFOCR.ts"
+    ]
+   },
    {
     "sha": "eb7540b",
     "date": "2026-12-07",
@@ -276770,31 +277365,20 @@
      "scripts/integrity/baseline/expected-crons.json",
      "scripts/integrity/baseline/schema-counts.json"
     ]
-   },
-   {
-    "sha": "1a48b2d",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(ci): baseline do Gate #26 volta a bater com produção (#744)",
-    "files": [
-     "scripts/integrity/baseline/allowed-anon-writes.json",
-     "scripts/integrity/baseline/expected-policies.json",
-     "scripts/integrity/baseline/schema-counts.json"
-    ]
    }
   ],
   "hot_files": [
-   [
-    "scripts/integrity/baseline/schema-counts.json",
-    4
-   ],
    [
     "src/pages/AdminTelemetria.tsx",
     4
    ],
    [
-    "scripts/integrity/baseline/expected-policies.json",
+    "scripts/integrity/baseline/schema-counts.json",
     3
+   ],
+   [
+    "scripts/integrity/baseline/expected-policies.json",
+    2
    ],
    [
     "src/components/admin/N8nWorkflowConfigsPanel.tsx",
@@ -276821,47 +277405,47 @@
     2
    ],
    [
-    "src/components/contabilidade/elisao/ElisaoFiscalTab.tsx",
+    "src/components/tributario/dashboard/UploadNotaFiscalOCR.tsx",
     1
    ],
    [
-    "src/components/contabilidade/elisao/NovaSimulacaoElisaoDialog.tsx",
+    "src/components/tributario/dashboard/nf-ocr/NotaFiscalOCRDetalhe.tsx",
     1
    ],
    [
-    "src/components/contabilidade/elisao/SimuladorTab.tsx",
+    "src/components/tributario/dashboard/nf-ocr/NotaFiscalOCRForm.tsx",
     1
    ],
    [
-    "src/components/contabilidade/elisao/TributosDetalhadosCenario.tsx",
+    "src/components/tributario/dashboard/nf-ocr/NotasFiscaisOCRLista.tsx",
     1
    ],
    [
-    "src/components/contabilidade/elisao/__tests__/nova-simulacao-elisao.test.tsx",
+    "src/components/tributario/dashboard/nf-ocr/__tests__/NotasFiscaisOCRLista.test.tsx",
     1
    ],
    [
-    "src/components/contabilidade/elisao/__tests__/simulador-tab.test.tsx",
+    "src/components/tributario/dashboard/nf-ocr/__tests__/UploadNotaFiscalOCR.integracao.test.tsx",
     1
    ],
    [
-    "src/components/contabilidade/elisao/__tests__/tributos-detalhados-cenario.test.tsx",
+    "src/components/tributario/dashboard/nf-ocr/__tests__/nfOcr.utils.test.ts",
     1
    ],
    [
-    "src/hooks/__tests__/useTributosDetalhadosSimulacao.test.tsx",
+    "src/components/tributario/dashboard/nf-ocr/nfOcr.utils.ts",
     1
    ],
    [
-    "src/hooks/useTributosDetalhadosSimulacao.ts",
+    "src/hooks/__tests__/useProcessarNFOCR.test.tsx",
     1
    ],
    [
-    "src/lib/contabilidade/__tests__/tributos-detalhados.test.ts",
+    "src/hooks/useNotasFiscaisOCRGestao.ts",
     1
    ],
    [
-    "src/lib/contabilidade/tributos-detalhados.ts",
+    "src/hooks/useProcessarNFOCR.ts",
     1
    ]
   ]

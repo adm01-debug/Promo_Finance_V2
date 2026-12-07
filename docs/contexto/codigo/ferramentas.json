@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2785)",
+   "TypeScript (2794)",
    "SQL (1198)",
    "Markdown (240)",
    "JSON (96)",
@@ -1702,6 +1702,10 @@
     "arquivos": 2
    },
    {
+    "host": "x.com",
+    "arquivos": 2
+   },
+   {
     "host": "x.test",
     "arquivos": 2
    },
@@ -2036,10 +2040,6 @@
    {
     "host": "www.santander.com.br",
     "arquivos": 1
-   },
-   {
-    "host": "x.com",
-    "arquivos": 1
    }
   ],
   "env_de_integracao": [
@@ -2163,11 +2163,11 @@
   "papeis_no_codigo": [
    {
     "papel": "admin",
-    "ocorrencias": 26
+    "ocorrencias": 28
    },
    {
     "papel": "alert",
-    "ocorrencias": 24
+    "ocorrencias": 27
    },
    {
     "papel": "user",
@@ -2182,6 +2182,10 @@
     "ocorrencias": 19
    },
    {
+    "papel": "financeiro",
+    "ocorrencias": 8
+   },
+   {
     "papel": "list",
     "ocorrencias": 8
    },
@@ -2190,12 +2194,8 @@
     "ocorrencias": 8
    },
    {
-    "papel": "financeiro",
-    "ocorrencias": 7
-   },
-   {
     "papel": "visualizador",
-    "ocorrencias": 6
+    "ocorrencias": 7
    },
    {
     "papel": "AMBOS",

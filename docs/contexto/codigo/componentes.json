@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1020,
+ "total": 1023,
  "orfaos": 29,
  "nomes_duplicados": {
   "Accordion": [
@@ -11093,6 +11093,54 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/tributario/dashboard/nf-ocr/NotaFiscalOCRDetalhe.tsx",
+   "exports": [
+    "NotaFiscalOCRDetalhe"
+   ],
+   "export_default": null,
+   "linhas": 189,
+   "dominio": "components/tributario",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/tributario/dashboard/nf-ocr/NotaFiscalOCRForm.tsx",
+   "exports": [
+    "NotaFiscalOCRForm"
+   ],
+   "export_default": null,
+   "linhas": 93,
+   "dominio": "components/tributario",
+   "hooks_locais": [
+    "useAtualizarNotaFiscalOCR"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/tributario/dashboard/nf-ocr/NotasFiscaisOCRLista.tsx",
+   "exports": [
+    "NotasFiscaisOCRLista"
+   ],
+   "export_default": null,
+   "linhas": 116,
+   "dominio": "components/tributario",
+   "hooks_locais": [
+    "useAuth",
+    "useExcluirNotaFiscalOCR",
+    "useListaNotasFiscaisOCR"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/tributario/dashboard/OportunidadesElisaoWidget.tsx",
    "exports": [
     "OportunidadesElisaoWidget"
@@ -11175,10 +11223,9 @@
     "UploadNotaFiscalOCR"
    ],
    "export_default": null,
-   "linhas": 170,
+   "linhas": 126,
    "dominio": "components/tributario",
    "hooks_locais": [
-    "useListaNotasFiscaisOCR",
     "useProcessarNFMutation"
    ],
    "tabelas": [],
@@ -11583,7 +11630,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 469,
+   "usado_por": 470,
    "orfao": false
   },
   {
@@ -11632,7 +11679,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 549,
+   "usado_por": 552,
    "orfao": false
   },
   {
@@ -11768,7 +11815,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 24,
+   "usado_por": 25,
    "orfao": false
   },
   {
@@ -11869,7 +11916,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 146,
+   "usado_por": 147,
    "orfao": false
   },
   {
@@ -12066,7 +12113,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 228,
+   "usado_por": 229,
    "orfao": false
   },
   {
@@ -12080,7 +12127,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 174,
+   "usado_por": 175,
    "orfao": false
   },
   {
