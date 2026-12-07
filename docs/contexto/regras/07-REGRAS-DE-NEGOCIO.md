@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `571f8ce3f8` · branch `main` · 2026-12-07 12:30 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9c34f73318` · branch `main` · 2026-12-07 13:06 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `sped_contabil_arquivos` | sped_arquivos_select | SELECT | authenticated | permissive | `public.empresa_acessivel(empresa_id)` |  |
 | `ufs` | ufs_select_authenticated | SELECT | authenticated | permissive | `true` |  |
 | `acessos_suspeitos` | acessos_suspeitos_tenant_select | SELECT | authenticated | permissive | `(has_role((SELECT auth.uid()), 'admin'::app_role) AND ((empresa_id IS NULL) OR empresa_acessivel(empresa_id)))` |  |
-| … +529 linhas — lista completa em `context.json` | | | | | | |
+| … +534 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -502,6 +502,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `solicitacoes_aprovacao` | `conta_pagar_id` | FK → contas_pagar.id |
 | `solicitacoes_aprovacao` | `solicitado_por` | FK → users.id |
 | `solicitacoes_aprovacao` | `solicitado_em` | default now() |
+| `solicitacoes_aprovacao` | `(tabela)` | constraint solicitacoes_aprovacao_recusa_com_motivo CHECK (status <> 'rejeitado' OR length(btrim(coalesce(motivo_rejeicao, ''))) > 0) NOT VALID |
 | `relatorios_agendados` | `id` | PK; default gen_random_uuid() |
 | `relatorios_agendados` | `nome` | obrigatório |
 | `relatorios_agendados` | `tipo_relatorio` | obrigatório |
@@ -616,8 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `historico_analises_preditivas` | `recomendacoes` | default '[]'::jsonb |
 | `historico_analises_preditivas` | `created_at` | default now() |
 | `historico_score_saude` | `id` | PK; default gen_random_uuid() |
-| `historico_score_saude` | `empresa_id` | FK → empresas.id |
-| … +2351 linhas — lista completa em `context.json` | | |
+| … +2373 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -1089,21 +1089,33 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `registrar_nfe_com_creditos` | creditos_nao_gravados: % de % linhas | `supabase/migrations/20261124095500_rpc_registrar_nfe_grava_itens.sql` |
 | `registrar_nfe_com_creditos` | itens_nao_gravados: % de % linhas | `supabase/migrations/20261124095500_rpc_registrar_nfe_grava_itens.sql` |
 | `resolve_integrity_alert` | access denied: admin role required | `supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql` |
-| `contas_pagar_alcada_aprovacao` | aprovado_por só pode ser gravado pela aprovação formal do pagamento | `supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql` |
-| `contas_pagar_alcada_aprovacao` | Pagamento acima da alçada exige aprovação | `supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql` |
 | `validate_user_anomalia_preferences` | toast_duracao_segundos deve estar entre 3 e 30 segundos (recebido: %) | `supabase/migrations/20261130040000_valida_preferencias_anomalia.sql` |
 | `validate_user_anomalia_preferences` | toast_severidades_ativas contém valor inválido: % | `supabase/migrations/20261130040000_valida_preferencias_anomalia.sql` |
 | `validate_saved_filter_subscription_rules` | rate_limit_max deve estar entre 1 e 100 (recebido: %) | `supabase/migrations/20261130041500_valida_saved_filter_subscription_rules.sql` |
 | `validate_saved_filter_subscription_rules` | rate_limit_window_min deve estar entre 1 e 1440 (recebido: %) | `supabase/migrations/20261130041500_valida_saved_filter_subscription_rules.sql` |
 | `validate_saved_filter_subscription_rules` | severidades_criticas contém valor inválido: % | `supabase/migrations/20261130041500_valida_saved_filter_subscription_rules.sql` |
-| `aprovar_solicitacao_pagamento` | not_authenticated | `supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql` |
-| `aprovar_solicitacao_pagamento` | solicitacao_nao_pendente | `supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql` |
-| `aprovar_solicitacao_pagamento` | solicitacao_sem_conta_pagar | `supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql` |
-| `aprovar_solicitacao_pagamento` | autoaprovacao_nao_permitida | `supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql` |
-| `aprovar_solicitacao_pagamento` | conta_pagar_inacessivel | `supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql` |
-| `aprovar_solicitacao_pagamento` | solicitacao_inacessivel | `supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql` |
 | `fn_valida_aprovacao_pedido_compra` | Quem solicitou o pedido não pode aprovar o próprio pedido (segregação de funções). | `supabase/migrations/20261130160000_segregacao_aprovacao_pedidos_compra.sql` |
 | `get_isolamento_tenant_findings` | Acesso restrito a administradores | `supabase/migrations/20261208120000_rpc_admin_isolamento_tenant.sql` |
+| `cadastrar_chave_pix_fornecedor` | not_authenticated | `supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql` |
+| `cadastrar_chave_pix_fornecedor` | fornecedor_inacessivel | `supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql` |
+| `cadastrar_chave_pix_fornecedor` | fornecedor_sem_cnpj | `supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql` |
+| `cadastrar_chave_pix_fornecedor` | titular_diferente_do_fornecedor | `supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql` |
+| `cadastrar_chave_pix_fornecedor` | chave_pix_invalida | `supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql` |
+| `validar_chave_pix_fornecedor` | not_authenticated | `supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql` |
+| `validar_chave_pix_fornecedor` | chave_inacessivel | `supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql` |
+| `validar_chave_pix_fornecedor` | sem_papel_para_validar | `supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql` |
+| `validar_chave_pix_fornecedor` | chave_nao_pendente | `supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql` |
+| `validar_chave_pix_fornecedor` | video_validacao_obrigatorio | `supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql` |
+| `aprovar_solicitacao_pagamento` | not_authenticated | `supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql` |
+| `aprovar_solicitacao_pagamento` | solicitacao_nao_pendente | `supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql` |
+| `aprovar_solicitacao_pagamento` | solicitacao_sem_conta_pagar | `supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql` |
+| `aprovar_solicitacao_pagamento` | autoaprovacao_nao_permitida | `supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql` |
+| `aprovar_solicitacao_pagamento` | alcada_insuficiente | `supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql` |
+| `aprovar_solicitacao_pagamento` | conta_pagar_inacessivel | `supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql` |
+| `aprovar_solicitacao_pagamento` | solicitacao_inacessivel | `supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql` |
+| `contas_pagar_alcada_aprovacao` | aprovado_por só pode ser gravado pela aprovação formal do pagamento | `supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql` |
+| `contas_pagar_alcada_aprovacao` | Pagamento a fornecedor exige aprovação na alçada | `supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql` |
+| `contas_pagar_alcada_aprovacao` | Pagamento acima da alçada exige aprovação | `supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -1120,7 +1132,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `transacoes_bancarias` | `status` | **livre (sem enum/CHECK)** | `pendente` |
 | `notas_fiscais` | `status` | **livre (sem enum/CHECK)** | `emitida` |
 | `alertas` | `status` | **livre (sem enum/CHECK)** | `pendente` |
-| `solicitacoes_aprovacao` | `status` | **livre (sem enum/CHECK)** | `pendente` |
+| `solicitacoes_aprovacao` | `status` | `rejeitado` | `pendente` |
 | `historico_relatorios` | `status` | `erro`, `parcial`, `sucesso` | `sucesso` |
 | `bitrix_sync_logs` | `status` | **livre (sem enum/CHECK)** |  |
 | `boletos` | `status` | `cancelado`, `enviado`, `pago`, `pendente`, `vencido` | `emitido` |
@@ -1220,6 +1232,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `cron_job_logs` | `status` | **livre (sem enum/CHECK)** |  |
 | `analises_credito` | `status` | `aprovado`, `em_analise`, `pendente`, `reprovado` | `pendente` |
 | `analises_credito` | `callback_status` | `enviado`, `falhou`, `nao_aplicavel`, `pendente` | `pendente` |
+| `fornecedor_chaves_pix` | `status` | `pendente`, `revogada`, `validada` | `pendente` |
 
 ### E.2 Mapas de transição declarados no código
 
@@ -4998,6 +5011,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `v_end := (v_start + interval '1 month')::date;` | `supabase/migrations/20261113114335_ensure_monthly_partitions_ignora_pai_nao_particionado.sql` |
 | `date_trunc('hour', now()), ARRAY['nfe_sefaz'], interval '3 hours'` | `supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql` |
 | `v_esc := public.escalate_stale_integrity_alerts(interval '24 hours');` | `supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql` |
+| `'liberada_em', v_chave.cadastrada_em + interval '24 hours');` | `supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql` |
+| `IF v_chave.cadastrada_em > now() - interval '24 hours' THEN` | `supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql` |
 
 ### H.3 Limites de paginação
 
@@ -6130,7 +6145,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `asaas` | `supabase/migrations/20261117190000_drop_tabelas_residuo_lovable.sql` |
 | `asaas` | `supabase/migrations/20261117193000_colunas_nunca_aplicadas.sql` |
 | `notify_email` | `supabase/migrations/20261117223000_converge_saved_filter_subscriptions.sql` |
-| … +6 linhas — lista completa em `context.json` | |
+| … +7 linhas — lista completa em `context.json` | |
 
 ## N. Regras citadas em comentários do código
 
@@ -6436,4 +6451,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | * Trava de segurança contra laço infinito — não é mais limite de dados. */ | `src/hooks/financial/useContasReceber.ts` |
 | useContasReceberPaginated. Com `.limit(1000)` fixo, acima de mil | `src/hooks/financial/useContasReceber.ts` |
 | * Zod schemas para validação runtime das views financeiras. | `src/hooks/financial/views.schemas.ts` |
-| … +665 linhas — lista completa em `context.json` | |
+| … +666 linhas — lista completa em `context.json` | |

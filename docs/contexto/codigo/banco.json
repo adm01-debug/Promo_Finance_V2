@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1119,
+ "migrations": 1120,
  "seeds": [],
  "avisos": [
   "208 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -316,6 +316,7 @@
   "auditar_acessos_cross_tenant",
   "auto_vincular_empresa_padrao",
   "backfill_empresa_id",
+  "cadastrar_chave_pix_fornecedor",
   "calcular_potencial_elisao",
   "calcular_proxima_geracao",
   "can_access_saved_filter",
@@ -510,6 +511,7 @@
   "registrar_tentativa_sso",
   "reprocess_dlq",
   "reprocessar_creditos_nfe",
+  "reservar_pix_fornecedor",
   "reset_failed_attempts",
   "resolve_integrity_alert",
   "resolve_sso_providers_for_domain",
@@ -549,6 +551,7 @@
   "use_reset_token",
   "user_role_in_empresa",
   "validar_catalogos_tributarios",
+  "validar_chave_pix_fornecedor",
   "validar_duplicidade_avancada",
   "validar_duplicidade_financeira",
   "validar_duplicidade_pagamento",
@@ -9650,6 +9653,13 @@
      "default": null,
      "ref": null
     },
+    "conta_pagar_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "contas_pagar"
+    },
     "created_at": {
      "tipo": "timestamptz",
      "nn": true,
@@ -9670,6 +9680,20 @@
      "pk": false,
      "default": null,
      "ref": null
+    },
+    "fornecedor_chave_pix_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "fornecedor_chaves_pix"
+    },
+    "fornecedor_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "fornecedores"
     },
     "id": {
      "tipo": "uuid",
@@ -9771,6 +9795,11 @@
    ],
    "indices": [
     {
+     "nome": "idx_asaas_transfers_conta_pagar_id",
+     "colunas": "conta_pagar_id",
+     "unico": false
+    },
+    {
      "nome": "idx_asaas_transfers_empresa_date",
      "colunas": "empresa_id, created_at",
      "unico": false
@@ -9781,13 +9810,26 @@
      "unico": false
     },
     {
+     "nome": "idx_asaas_transfers_fornecedor_chave_pix_id",
+     "colunas": "fornecedor_chave_pix_id",
+     "unico": false
+    },
+    {
+     "nome": "idx_asaas_transfers_fornecedor_dia",
+     "colunas": "fornecedor_id, created_at",
+     "unico": false
+    },
+    {
      "nome": "idx_asaas_transfers_idempotency",
      "colunas": "empresa_id, idempotency_key",
      "unico": true
     }
    ],
    "fks": [
+    "conta_pagar_id->contas_pagar",
     "empresa_id->empresas",
+    "fornecedor_chave_pix_id->fornecedor_chaves_pix",
+    "fornecedor_id->fornecedores",
     "user_id->auth"
    ],
    "criada_em": "20260508181512_4b79f7b1-c790-4c0e-b93a-106129f2702d.sql",
@@ -9810,7 +9852,10 @@
    "drift": {
     "so_na_migration": [
      "comprovante_url",
-     "last_error"
+     "last_error",
+     "conta_pagar_id",
+     "fornecedor_id",
+     "fornecedor_chave_pix_id"
     ],
     "so_no_types": []
    },
@@ -24363,6 +24408,146 @@
    "sem_rls": false,
    "nao_usada": false
   },
+  "fornecedor_chaves_pix": {
+   "colunas": {
+    "cadastrada_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "cadastrada_por": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "chave_pix": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "empresa_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "empresas"
+    },
+    "fornecedor_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "fornecedores"
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "motivo_revogacao": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "revogada_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "revogada_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "status": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'pendente'",
+     "ref": null
+    },
+    "tipo_chave": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "titular_documento": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "validada_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "validada_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "video_validacao_ref": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "fornecedor_chaves_pix_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "fornecedor_chaves_pix_empresa_id",
+     "colunas": "empresa_id",
+     "unico": false
+    },
+    {
+     "nome": "fornecedor_chaves_pix_uma_ativa",
+     "colunas": "fornecedor_id",
+     "unico": true
+    }
+   ],
+   "fks": [
+    "empresa_id->empresas",
+    "fornecedor_id->fornecedores"
+   ],
+   "criada_em": "20261213100000_trava_pix_fornecedor_alcada.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
   "fornecedores": {
    "colunas": {
     "agencia": {
@@ -33998,6 +34183,96 @@
    ],
    "sem_rls": false,
    "nao_usada": false
+  },
+  "papeis_alcada_pagamento": {
+   "colunas": {
+    "ativo": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "true",
+     "ref": null
+    },
+    "atribuido_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": "auth.uid()",
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "papel": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "user_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "auth"
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "papeis_alcada_pagamento_admin_delete",
+     "comando": "delete",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "papeis_alcada_pagamento_admin_insert",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "papeis_alcada_pagamento_admin_update",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "papeis_alcada_pagamento_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [],
+   "fks": [
+    "user_id->auth"
+   ],
+   "criada_em": "20261213100000_trava_pix_fornecedor_alcada.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
   },
   "parcelas_acordo": {
    "colunas": {
@@ -50704,6 +50979,11 @@
   },
   {
    "nome": "reprocessar_creditos_nfe",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "reservar_pix_fornecedor",
    "definida": true,
    "usada_em": 1
   },

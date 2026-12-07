@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "571f8ce3f8946c1ab3e222a7937d8f4a3eddef7c",
+  "sha": "9c34f7331895de8905776f7e34d95b15253cfb26",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-07 12:30 UTC",
-  "files_total": 4588,
-  "code_files": 4104,
-  "code_lines": 587428
+  "generated_at": "2026-12-07 13:06 UTC",
+  "files_total": 4590,
+  "code_files": 4106,
+  "code_lines": 588508
  },
  "version": "1.3.2",
- "facts_hash": "6ba9a84c7a263844",
+ "facts_hash": "0bc7610154c2f4d7",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -342,7 +342,7 @@
   "languages": {
    ".ts": 1500,
    ".tsx": 1279,
-   ".sql": 1194,
+   ".sql": 1196,
    ".mjs": 69,
    ".py": 46,
    ".js": 16,
@@ -2718,7 +2718,9 @@
       "src": "supabase/migrations/20260519124601_6286295e-0486-4465-8c4f-06eb445527c3.sql"
      }
     ],
-    "constraints": [],
+    "constraints": [
+     "constraint solicitacoes_aprovacao_recusa_com_motivo CHECK (status <> 'rejeitado' OR length(btrim(coalesce(motivo_rejeicao, ''))) > 0) NOT VALID"
+    ],
     "src": "supabase/migrations/20260518180000_73eeb2d6-0d42-4b13-99c6-272287342949.sql",
     "comment": "",
     "origin": "migration"
@@ -17738,6 +17740,27 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20261117193000_colunas_nunca_aplicadas.sql"
+     },
+     {
+      "name": "conta_pagar_id",
+      "type": "uuid REFERENCES public.contas_pagar (id)",
+      "fk": "contas_pagar.id",
+      "generated": "",
+      "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+     },
+     {
+      "name": "fornecedor_id",
+      "type": "uuid REFERENCES public.fornecedores (id)",
+      "fk": "fornecedores.id",
+      "generated": "",
+      "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+     },
+     {
+      "name": "fornecedor_chave_pix_id",
+      "type": "uuid REFERENCES public.fornecedor_chaves_pix (id)",
+      "fk": "fornecedor_chaves_pix.id",
+      "generated": "",
+      "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
      }
     ],
     "constraints": [],
@@ -29267,6 +29290,180 @@
     "comment": "E-168: nonces de webhook para anti-replay. Retencao sugerida: 24h.",
     "origin": "migration"
    },
+   "papeis_alcada_pagamento": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+     },
+     {
+      "name": "user_id",
+      "type": "uuid NOT NULL REFERENCES auth.users (id) ON DELETE CASCADE",
+      "fk": "users.id ON DELETE CASCADE",
+      "generated": "",
+      "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+     },
+     {
+      "name": "papel",
+      "type": "text NOT NULL CONSTRAINT papeis_alcada_pagamento_papel_check CHECK (papel IN ('analista_financeiro', 'coordenador_financeiro'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+     },
+     {
+      "name": "ativo",
+      "type": "boolean NOT NULL DEFAULT true",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+     },
+     {
+      "name": "atribuido_por",
+      "type": "uuid DEFAULT auth.uid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+     },
+     {
+      "name": "updated_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+     }
+    ],
+    "constraints": [
+     "CONSTRAINT papeis_alcada_pagamento_unico UNIQUE (user_id, papel)"
+    ],
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql",
+    "comment": "Quem aprova pagamento a fornecedor: analista_financeiro (até o limite de ",
+    "origin": "migration"
+   },
+   "fornecedor_chaves_pix": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+     },
+     {
+      "name": "empresa_id",
+      "type": "uuid NOT NULL REFERENCES public.empresas (id)",
+      "fk": "empresas.id",
+      "generated": "",
+      "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+     },
+     {
+      "name": "fornecedor_id",
+      "type": "uuid NOT NULL REFERENCES public.fornecedores (id) ON DELETE RESTRICT",
+      "fk": "fornecedores.id ON DELETE RESTRICT",
+      "generated": "",
+      "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+     },
+     {
+      "name": "chave_pix",
+      "type": "text NOT NULL CHECK (length(btrim(chave_pix)) > 0)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+     },
+     {
+      "name": "tipo_chave",
+      "type": "text NOT NULL CHECK (tipo_chave IN ('CPF', 'CNPJ', 'EMAIL', 'PHONE', 'EVP'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+     },
+     {
+      "name": "titular_documento",
+      "type": "text NOT NULL CHECK (titular_documento ~ '^[0-9]{11}$|^[0-9]{14}$')",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+     },
+     {
+      "name": "status",
+      "type": "text NOT NULL DEFAULT 'pendente' CHECK (status IN ('pendente', 'validada', 'revogada'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+     },
+     {
+      "name": "cadastrada_por",
+      "type": "uuid NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+     },
+     {
+      "name": "cadastrada_em",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+     },
+     {
+      "name": "video_validacao_ref",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+     },
+     {
+      "name": "validada_por",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+     },
+     {
+      "name": "validada_em",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+     },
+     {
+      "name": "revogada_por",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+     },
+     {
+      "name": "revogada_em",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+     },
+     {
+      "name": "motivo_revogacao",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+     }
+    ],
+    "constraints": [
+     "CONSTRAINT fornecedor_chaves_pix_validacao_completa CHECK ( status <> 'validada' OR (length(btrim(coalesce(video_validacao_ref, ''))) > 0 AND validada_por IS NOT NULL AND validada_em IS NOT NULL) )"
+    ],
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql",
+    "comment": "Chave PIX do fornecedor. O PIX só sai para a chave validada (videochamada ",
+    "origin": "migration"
+   },
    "frontend_error_logs_2026_01": {
     "columns": [
      {
@@ -37814,6 +38011,56 @@
     "using": "public.has_any_role(auth.uid(), ARRAY['admin', 'financeiro', 'operacional']::app_role[]) AND public.empresa_membro_ativo(empresa_id)",
     "check": "",
     "src": "supabase/migrations/20261203233000_rls_clientes_escrita_exige_papel.sql"
+   },
+   {
+    "name": "papeis_alcada_pagamento_select",
+    "table": "papeis_alcada_pagamento",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "user_id = (SELECT auth.uid()) OR public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "name": "papeis_alcada_pagamento_admin_insert",
+    "table": "papeis_alcada_pagamento",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "name": "papeis_alcada_pagamento_admin_update",
+    "table": "papeis_alcada_pagamento",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+    "check": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "name": "papeis_alcada_pagamento_admin_delete",
+    "table": "papeis_alcada_pagamento",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "name": "fornecedor_chaves_pix_select",
+    "table": "fornecedor_chaves_pix",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.empresa_acessivel(empresa_id) AND public.has_any_role((SELECT auth.uid()), ARRAY['admin', 'financeiro']::public.app_role[])",
+    "check": "",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
    }
   ],
   "triggers": [
@@ -44030,15 +44277,16 @@
     "args": "p_solicitacao_id uuid",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "DECLARE v_uid uuid := auth.uid(); v_conta_pagar_id uuid; v_empresa_id uuid; v_solicitante_id uuid; v_fornecedor text; v_linhas integer; v_assinaturas integer; v_quorum integer; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'not_authenticated' USING ERRCODE = '42501'; END IF; SELECT s.conta_pagar_id, cp.empresa_id, s.user_id INTO v_conta_pagar_id, v_empresa_id, v_solicitante_id FROM public.solicitacoes_aprovacao s LEFT JOIN public.contas_pagar cp ON cp.id = s.conta_pagar_id WHERE s.id = p_solicitacao_id AND s.status = 'pendente' FOR UPDATE OF s; IF NOT FOUND THEN RAISE EXCEPTION 'solicitacao_nao_pendente' USING ERRCODE = 'P0002'; END IF; IF v_conta_pagar_id IS NULL THEN RAISE EXCEPTION 'solicit …",
+    "body": "DECLARE v_uid uuid := auth.uid(); v_conta_pagar_id uuid; v_empresa_id uuid; v_solicitante_id uuid; v_fornecedor_id uuid; v_valor numeric; v_fornecedor text; v_linhas integer; v_assinaturas integer; v_quorum integer; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'not_authenticated' USING ERRCODE = '42501'; END IF; SELECT s.conta_pagar_id, cp.empresa_id, s.user_id, cp.fornecedor_id, cp.valor INTO v_conta_pagar_id, v_empresa_id, v_solicitante_id, v_fornecedor_id, v_valor FROM public.solicitacoes_aprovacao s LEFT JOIN public.contas_pagar cp ON cp.id = s.conta_pagar_id WHERE s.id = p_solicitacao_id AND s.status = 'pendente' FOR UPDATE OF s; IF NOT FOUND THEN RAISE EXCEPTION 'solicitacao_nao_pendent …",
     "raises": [
      "not_authenticated",
      "solicitacao_nao_pendente",
      "solicitacao_sem_conta_pagar",
      "autoaprovacao_nao_permitida",
+     "alcada_insuficiente",
      "conta_pagar_inacessivel",
      "solicitacao_inacessivel"
     ],
@@ -44524,12 +44772,13 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_uid uuid := auth.uid(); v_pagamento boolean; v_limite numeric; v_quorum integer; v_solicitacao_id uuid; v_solicitacao_status text; v_assinaturas integer; BEGIN IF v_uid IS NULL THEN RETURN NEW; END IF; IF NEW.aprovado_por IS DISTINCT FROM OLD.aprovado_por AND NOT ( current_setting('app.aprovacao_rpc', true) IS NOT DISTINCT FROM 'on' AND NEW.aprovado_por IS NOT DISTINCT FROM v_uid ) THEN RAISE EXCEPTION 'aprovado_por só pode ser gravado pela aprovação formal do pagamento' USING ERRCODE = '42501', HINT = 'Use a solicitação de aprovação (aprovar_solicitacao_pagamento).'; END IF; v_pagamento := (NEW.status = 'pago' AND OLD.status IS DISTINCT FROM 'pago') OR (NEW.status = 'parcial' AND …",
     "raises": [
      "aprovado_por só pode ser gravado pela aprovação formal do pagamento",
+     "Pagamento a fornecedor exige aprovação na alçada",
      "Pagamento acima da alçada exige aprovação"
     ],
     "tables": [
@@ -44598,6 +44847,123 @@
      "gate_31_tenant_sem_indice"
     ]
    },
+   "alcada_limite_analista": {
+    "args": "",
+    "returns": "numeric",
+    "lang": "sql",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "SELECT 5000::numeric",
+    "raises": [],
+    "tables": []
+   },
+   "aprovador_na_alcada": {
+    "args": "p_user_id uuid, p_valor numeric",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT p_user_id IS NOT NULL AND p_valor IS NOT NULL AND EXISTS ( SELECT 1 FROM public.papeis_alcada_pagamento p WHERE p.user_id = p_user_id AND p.ativo AND ( p.papel = 'coordenador_financeiro' OR (p.papel = 'analista_financeiro' AND p_valor <= private.alcada_limite_analista()) ) )",
+    "raises": [],
+    "tables": [
+     "papeis_alcada_pagamento"
+    ]
+   },
+   "pagamento_fornecedor_aprovado": {
+    "args": "p_conta_pagar_id uuid, p_valor numeric",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT EXISTS ( SELECT 1 FROM ( SELECT s.id, s.status, s.user_id, s.solicitado_por FROM public.solicitacoes_aprovacao s WHERE s.conta_pagar_id = p_conta_pagar_id ORDER BY s.solicitado_em DESC, s.created_at DESC, s.id DESC LIMIT 1 ) ult JOIN public.aprovacao_assinaturas a ON a.solicitacao_id = ult.id WHERE ult.status = 'aprovado' AND a.user_id IS DISTINCT FROM ult.user_id AND a.user_id IS DISTINCT FROM ult.solicitado_por AND private.aprovador_na_alcada(a.user_id, p_valor) )",
+    "raises": [],
+    "tables": [
+     "aprovacao_assinaturas",
+     "solicitacoes_aprovacao",
+     "ult"
+    ]
+   },
+   "normalizar_chave_pix": {
+    "args": "p_chave text, p_tipo text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "SELECT CASE WHEN p_chave IS NULL THEN NULL WHEN upper(p_tipo) IN ('CPF', 'CNPJ', 'PHONE') THEN regexp_replace(p_chave, '[^0-9]', '', 'g') ELSE lower(btrim(p_chave)) END",
+    "raises": [],
+    "tables": []
+   },
+   "cadastrar_chave_pix_fornecedor": {
+    "args": "p_fornecedor_id uuid, p_chave_pix text, p_tipo_chave text, p_titular_documento text",
+    "returns": "uuid",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_empresa_id uuid; v_cnpj text; v_titular text := regexp_replace(coalesce(p_titular_documento, ''), '[^0-9]', '', 'g'); v_tipo text := upper(btrim(coalesce(p_tipo_chave, ''))); v_id uuid; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'not_authenticated' USING ERRCODE = '42501'; END IF; SELECT f.empresa_id, regexp_replace(coalesce(f.cnpj, f.cnpj_cpf, ''), '[^0-9]', '', 'g') INTO v_empresa_id, v_cnpj FROM public.fornecedores f WHERE f.id = p_fornecedor_id FOR UPDATE; IF NOT FOUND OR NOT public.empresa_acessivel(v_empresa_id) OR NOT public.has_any_role(v_uid, ARRAY['admin', 'financeiro']::public.app_role[]) THEN RAISE EXCEPTION 'fornecedor_inacessivel' USING ERRC …",
+    "raises": [
+     "not_authenticated",
+     "fornecedor_inacessivel",
+     "fornecedor_sem_cnpj",
+     "titular_diferente_do_fornecedor",
+     "chave_pix_invalida"
+    ],
+    "tables": [
+     "fornecedor_chaves_pix",
+     "fornecedores",
+     "v_empresa_id",
+     "v_id"
+    ]
+   },
+   "validar_chave_pix_fornecedor": {
+    "args": "p_chave_id uuid, p_video_validacao_ref text",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_empresa_id uuid; v_status text; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'not_authenticated' USING ERRCODE = '42501'; END IF; SELECT c.empresa_id, c.status INTO v_empresa_id, v_status FROM public.fornecedor_chaves_pix c WHERE c.id = p_chave_id FOR UPDATE; IF NOT FOUND OR NOT public.empresa_acessivel(v_empresa_id) THEN RAISE EXCEPTION 'chave_inacessivel' USING ERRCODE = '42501'; END IF; IF NOT EXISTS ( SELECT 1 FROM public.papeis_alcada_pagamento p WHERE p.user_id = v_uid AND p.ativo ) THEN RAISE EXCEPTION 'sem_papel_para_validar' USING ERRCODE = '42501'; END IF; IF v_status <> 'pendente' THEN RAISE EXCEPTION 'chave_nao_pendente' USING ERRCODE = '22023'; …",
+    "raises": [
+     "not_authenticated",
+     "chave_inacessivel",
+     "sem_papel_para_validar",
+     "chave_nao_pendente",
+     "video_validacao_obrigatorio"
+    ],
+    "tables": [
+     "fornecedor_chaves_pix",
+     "papeis_alcada_pagamento",
+     "v_empresa_id"
+    ]
+   },
+   "reservar_pix_fornecedor": {
+    "args": "p_user_id uuid, p_empresa_id uuid, p_conta_pagar_id uuid, p_valor numeric, p_idempotency_key text, p_chave_informada text DEFAULT NULL, p_descricao text DEFAULT NULL, p_confirmar_duplicado boolean DEF …",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_existente public.asaas_transfers%ROWTYPE; v_reserva public.asaas_transfers%ROWTYPE; v_conta record; v_chave public.fornecedor_chaves_pix%ROWTYPE; v_cnpj text; v_hoje date := (now() AT TIME ZONE 'America/Sao_Paulo')::date; v_duplicado boolean; BEGIN IF p_user_id IS NULL OR p_empresa_id IS NULL OR p_conta_pagar_id IS NULL OR btrim(coalesce(p_idempotency_key, '')) = '' THEN RETURN jsonb_build_object('liberado', false, 'codigo', 'dados_incompletos', 'mensagem', 'Informe a conta a pagar, a empresa e a chave de idempotência.'); END IF; SELECT * INTO v_existente FROM public.asaas_transfers t WHERE t.empresa_id = p_empresa_id AND t.idempotency_key = p_idempotency_key; IF FOUND THEN RETURN …",
+    "raises": [],
+    "tables": [
+     "asaas_transfers",
+     "contas_pagar",
+     "fornecedor_chaves_pix",
+     "fornecedores",
+     "p_empresa_id",
+     "private",
+     "v_chave",
+     "v_cnpj",
+     "v_conta",
+     "v_duplicado",
+     "v_existente",
+     "v_reserva"
+    ]
+   },
    "como_usuario": {
     "args": "",
     "returns": "void",
@@ -44633,6 +44999,30 @@
     "raises": [],
     "tables": [
      "supabase_migrations"
+    ]
+   },
+   "como": {
+    "args": "p_user uuid",
+    "returns": "void",
+    "lang": "sql",
+    "src": "supabase/tests/sql/trava_pix_fornecedor.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT set_config('request.jwt.claim.sub', p_user::text, true), set_config('request.jwt.claims', json_build_object('sub', p_user, 'role', 'authenticated')::text, true);",
+    "raises": [],
+    "tables": []
+   },
+   "reservar": {
+    "args": "p_conta uuid, p_valor numeric, p_idem text, p_chave text DEFAULT NULL, p_confirmar boolean DEFAULT false",
+    "returns": "jsonb",
+    "lang": "sql",
+    "src": "supabase/tests/sql/trava_pix_fornecedor.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT public.reservar_pix_fornecedor( (SELECT solicitante FROM _fx), (SELECT empresa FROM _fx), p_conta, p_valor, p_idem, p_chave, 'teste', p_confirmar);",
+    "raises": [],
+    "tables": [
+     "_fx"
     ]
    },
    "exec_sql": {
@@ -50815,6 +51205,46 @@
     "unique": true,
     "where": "",
     "src": "supabase/migrations/20261201131000_unique_idempotency_asaas_transfers.sql"
+   },
+   {
+    "name": "fornecedor_chaves_pix_uma_ativa",
+    "table": "fornecedor_chaves_pix",
+    "columns": "fornecedor_id",
+    "unique": true,
+    "where": "WHERE status <> 'revogada'",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "name": "fornecedor_chaves_pix_empresa_id",
+    "table": "fornecedor_chaves_pix",
+    "columns": "empresa_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "name": "idx_asaas_transfers_fornecedor_dia",
+    "table": "asaas_transfers",
+    "columns": "fornecedor_id, created_at",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "name": "idx_asaas_transfers_conta_pagar_id",
+    "table": "asaas_transfers",
+    "columns": "conta_pagar_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "name": "idx_asaas_transfers_fornecedor_chave_pix_id",
+    "table": "asaas_transfers",
+    "columns": "fornecedor_chave_pix_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
    }
   ],
   "cron_jobs": [
@@ -52205,6 +52635,7 @@
    "supabase/migrations/20261203233000_rls_clientes_escrita_exige_papel.sql",
    "supabase/migrations/20261208120000_rpc_admin_isolamento_tenant.sql",
    "supabase/migrations/20261208130000_rls_escopo_empresa_bling_logs_overlay_auditoria.sql",
+   "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql",
    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
    "supabase/tests/sql/catalogos_tributarios.test.sql",
    "supabase/tests/sql/infra.test.sql",
@@ -52213,6 +52644,7 @@
    "supabase/tests/sql/notas_fiscais_totais_ibscbs.test.sql",
    "supabase/tests/sql/overloads.test.sql",
    "supabase/tests/sql/rls_multi_empresa.sql",
+   "supabase/tests/sql/trava_pix_fornecedor.test.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -52477,7 +52909,9 @@
    "catalogo_fundamentacao": "enabled",
    "produto_cclasstrib_padrao": "enabled",
    "analises_credito": "enabled",
-   "webhook_nonce": "enabled"
+   "webhook_nonce": "enabled",
+   "papeis_alcada_pagamento": "enabled",
+   "fornecedor_chaves_pix": "enabled"
   },
   "grants": [
    {
@@ -60711,6 +61145,166 @@
     "objkind": "function",
     "roles": "authenticated",
     "src": "supabase/migrations/20261208120000_rpc_admin_isolamento_tenant.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "papeis_alcada_pagamento",
+    "objkind": "table",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "papeis_alcada_pagamento",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "papeis_alcada_pagamento",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.alcada_limite_analista",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.aprovador_na_alcada",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "private.alcada_limite_analista",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "private.aprovador_na_alcada",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.pagamento_fornecedor_aprovado",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "private.pagamento_fornecedor_aprovado",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fornecedor_chaves_pix",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "fornecedor_chaves_pix",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "fornecedor_chaves_pix",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.normalizar_chave_pix",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "private.normalizar_chave_pix",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "cadastrar_chave_pix_fornecedor",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "validar_chave_pix_fornecedor",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "cadastrar_chave_pix_fornecedor",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "validar_chave_pix_fornecedor",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "reservar_pix_fornecedor",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "reservar_pix_fornecedor",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
    }
   ],
   "raises": [
@@ -61515,16 +62109,6 @@
     "src": "supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql"
    },
    {
-    "function": "contas_pagar_alcada_aprovacao",
-    "msg": "aprovado_por só pode ser gravado pela aprovação formal do pagamento",
-    "src": "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql"
-   },
-   {
-    "function": "contas_pagar_alcada_aprovacao",
-    "msg": "Pagamento acima da alçada exige aprovação",
-    "src": "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql"
-   },
-   {
     "function": "validate_user_anomalia_preferences",
     "msg": "toast_duracao_segundos deve estar entre 3 e 30 segundos (recebido: %)",
     "src": "supabase/migrations/20261130040000_valida_preferencias_anomalia.sql"
@@ -61550,36 +62134,6 @@
     "src": "supabase/migrations/20261130041500_valida_saved_filter_subscription_rules.sql"
    },
    {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "not_authenticated",
-    "src": "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "solicitacao_nao_pendente",
-    "src": "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "solicitacao_sem_conta_pagar",
-    "src": "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "autoaprovacao_nao_permitida",
-    "src": "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "conta_pagar_inacessivel",
-    "src": "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "solicitacao_inacessivel",
-    "src": "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql"
-   },
-   {
     "function": "fn_valida_aprovacao_pedido_compra",
     "msg": "Quem solicitou o pedido não pode aprovar o próprio pedido (segregação de funções).",
     "src": "supabase/migrations/20261130160000_segregacao_aprovacao_pedidos_compra.sql"
@@ -61588,6 +62142,106 @@
     "function": "get_isolamento_tenant_findings",
     "msg": "Acesso restrito a administradores",
     "src": "supabase/migrations/20261208120000_rpc_admin_isolamento_tenant.sql"
+   },
+   {
+    "function": "cadastrar_chave_pix_fornecedor",
+    "msg": "not_authenticated",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "function": "cadastrar_chave_pix_fornecedor",
+    "msg": "fornecedor_inacessivel",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "function": "cadastrar_chave_pix_fornecedor",
+    "msg": "fornecedor_sem_cnpj",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "function": "cadastrar_chave_pix_fornecedor",
+    "msg": "titular_diferente_do_fornecedor",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "function": "cadastrar_chave_pix_fornecedor",
+    "msg": "chave_pix_invalida",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "function": "validar_chave_pix_fornecedor",
+    "msg": "not_authenticated",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "function": "validar_chave_pix_fornecedor",
+    "msg": "chave_inacessivel",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "function": "validar_chave_pix_fornecedor",
+    "msg": "sem_papel_para_validar",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "function": "validar_chave_pix_fornecedor",
+    "msg": "chave_nao_pendente",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "function": "validar_chave_pix_fornecedor",
+    "msg": "video_validacao_obrigatorio",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "not_authenticated",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "solicitacao_nao_pendente",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "solicitacao_sem_conta_pagar",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "autoaprovacao_nao_permitida",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "alcada_insuficiente",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "conta_pagar_inacessivel",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "solicitacao_inacessivel",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "function": "contas_pagar_alcada_aprovacao",
+    "msg": "aprovado_por só pode ser gravado pela aprovação formal do pagamento",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "function": "contas_pagar_alcada_aprovacao",
+    "msg": "Pagamento a fornecedor exige aprovação na alçada",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "function": "contas_pagar_alcada_aprovacao",
+    "msg": "Pagamento acima da alçada exige aprovação",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
    }
   ],
   "seed": [
@@ -61667,7 +62321,10 @@
    "column:analises_credito.limite_aplicado_em": "Quando o limite aprovado foi gravado no cadastro do cliente; reenvio ao Champions não reescreve limite já aplicado.",
    "table:webhook_nonce": "E-168: nonces de webhook para anti-replay. Retencao sugerida: 24h.",
    "column:performance_alerts.notified_at": "Quando a notificacao saiu com sucesso em pelo menos um canal. NULL = ninguem foi avisado (canal ausente, provedor recusou ou a funcao nao rodou).",
-   "column:performance_alerts.notified_channels": "Resultado por canal da ultima tentativa de notificacao: {\"slack\":{\"status\":200,\"ok\":true},\"email\":{...}}. {} significa que nenhum canal estava configurado."
+   "column:performance_alerts.notified_channels": "Resultado por canal da ultima tentativa de notificacao: {\"slack\":{\"status\":200,\"ok\":true},\"email\":{...}}. {} significa que nenhum canal estava configurado.",
+   "table:papeis_alcada_pagamento": "Quem aprova pagamento a fornecedor: analista_financeiro (até o limite de ",
+   "table:fornecedor_chaves_pix": "Chave PIX do fornecedor. O PIX só sai para a chave validada (videochamada ",
+   "column:fornecedor_chaves_pix.video_validacao_ref": "Link ou caminho do arquivo da videochamada gravada com o fornecedor."
   },
   "types_file": "src/integrations/supabase/types.ts",
   "policies_dinamicas": [
@@ -73350,7 +74007,7 @@
   {
    "module": "supabase/functions",
    "files": 321,
-   "lines": 65952,
+   "lines": 66064,
    "tables": [
     "acoes_recomendadas",
     "alertas",
@@ -73618,8 +74275,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1119,
-   "lines": 86457,
+   "files": 1120,
+   "lines": 87186,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -73712,8 +74369,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 10,
-   "lines": 3768,
+   "files": 11,
+   "lines": 4007,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -73734,7 +74391,8 @@
     "supabase/tests/sql/lint_function_repairs.test.sql",
     "supabase/tests/sql/notas_fiscais_totais_ibscbs.test.sql",
     "supabase/tests/sql/overloads.test.sql",
-    "supabase/tests/sql/rls_multi_empresa.sql"
+    "supabase/tests/sql/rls_multi_empresa.sql",
+    "supabase/tests/sql/trava_pix_fornecedor.test.sql"
    ]
   }
  ],
@@ -74080,9 +74738,6 @@
      "src/hooks/useAsaas.ts",
      "supabase/functions/asaas-proxy/index.ts",
      "supabase/functions/asaas-webhook/index.ts"
-    ],
-    "upsert": [
-     "supabase/functions/asaas-proxy/index.ts"
     ],
     "update": [
      "supabase/functions/asaas-proxy/index.ts",
@@ -76640,7 +77295,6 @@
     "asaas_id",
     "empresa_id",
     "id",
-    "idempotency_key",
     "status"
    ],
    "audit_logs": [
@@ -78567,6 +79221,9 @@
    "reprocessar_creditos_nfe": [
     "supabase/functions/reprocessar-creditos-ibscbs/index.ts"
    ],
+   "reservar_pix_fornecedor": [
+    "supabase/functions/asaas-proxy/index.ts"
+   ],
    "reset_failed_attempts": [
     "src/pages/Auth.hooks.ts"
    ],
@@ -79050,7 +79707,8 @@
     "user_demonstrativo_preferences",
     "user_digest_preferences",
     "aprovacao_assinaturas",
-    "user_preferences"
+    "user_preferences",
+    "papeis_alcada_pagamento"
    ],
    "empresas": [
     "contas_pagar",
@@ -79208,6 +79866,7 @@
    "email_verifications",
    "estrategias_elisao",
    "formas_pagamento",
+   "fornecedor_chaves_pix",
    "frontend_error_logs_2026_01",
    "frontend_error_logs_2026_02",
    "frontend_error_logs_2026_03",
@@ -79226,6 +79885,7 @@
    "job",
    "job_run_details",
    "mfa_sessions",
+   "papeis_alcada_pagamento",
    "password_reset_tokens",
    "pg_stat_statements_baseline",
    "projecoes_reforma",
@@ -91125,6 +91785,10 @@
    {
     "file": "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql",
     "text": "precisa de aprovação quando valor >= limite (usa o maior entre o valor"
+   },
+   {
+    "file": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql",
+    "text": "chave nova ou trocada fica bloqueada até a validação, com 24 h de"
    }
   ],
   "db_constraints": [
@@ -92052,6 +92716,11 @@
     "table": "solicitacoes_aprovacao",
     "column": "solicitado_em",
     "rule": "default now()"
+   },
+   {
+    "table": "solicitacoes_aprovacao",
+    "column": "(tabela)",
+    "rule": "constraint solicitacoes_aprovacao_recusa_com_motivo CHECK (status <> 'rejeitado' OR length(btrim(coalesce(motivo_rejeicao, ''))) > 0) NOT VALID"
    },
    {
     "table": "relatorios_agendados",
@@ -98664,6 +99333,21 @@
     "rule": "default now()"
    },
    {
+    "table": "asaas_transfers",
+    "column": "conta_pagar_id",
+    "rule": "FK → contas_pagar.id"
+   },
+   {
+    "table": "asaas_transfers",
+    "column": "fornecedor_id",
+    "rule": "FK → fornecedores.id"
+   },
+   {
+    "table": "asaas_transfers",
+    "column": "fornecedor_chave_pix_id",
+    "rule": "FK → fornecedor_chaves_pix.id"
+   },
+   {
     "table": "asaas_reconciliation_suggestions",
     "column": "id",
     "rule": "PK; default gen_random_uuid()"
@@ -104342,6 +105026,96 @@
     "table": "webhook_nonce",
     "column": "(tabela)",
     "rule": "CONSTRAINT webhook_nonce_pkey PRIMARY KEY (source, nonce)"
+   },
+   {
+    "table": "papeis_alcada_pagamento",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "papeis_alcada_pagamento",
+    "column": "user_id",
+    "rule": "obrigatório; FK → users.id ON DELETE CASCADE"
+   },
+   {
+    "table": "papeis_alcada_pagamento",
+    "column": "papel",
+    "rule": "obrigatório; CHECK papel IN ('analista_financeiro', 'coordenador_financeiro')"
+   },
+   {
+    "table": "papeis_alcada_pagamento",
+    "column": "ativo",
+    "rule": "default true"
+   },
+   {
+    "table": "papeis_alcada_pagamento",
+    "column": "atribuido_por",
+    "rule": "default auth.uid()"
+   },
+   {
+    "table": "papeis_alcada_pagamento",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "papeis_alcada_pagamento",
+    "column": "updated_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "papeis_alcada_pagamento",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT papeis_alcada_pagamento_unico UNIQUE (user_id, papel)"
+   },
+   {
+    "table": "fornecedor_chaves_pix",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "fornecedor_chaves_pix",
+    "column": "empresa_id",
+    "rule": "obrigatório; FK → empresas.id"
+   },
+   {
+    "table": "fornecedor_chaves_pix",
+    "column": "fornecedor_id",
+    "rule": "obrigatório; FK → fornecedores.id ON DELETE RESTRICT"
+   },
+   {
+    "table": "fornecedor_chaves_pix",
+    "column": "chave_pix",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "fornecedor_chaves_pix",
+    "column": "tipo_chave",
+    "rule": "obrigatório; CHECK tipo_chave IN ('CPF', 'CNPJ', 'EMAIL', 'PHONE', 'EVP')"
+   },
+   {
+    "table": "fornecedor_chaves_pix",
+    "column": "titular_documento",
+    "rule": "obrigatório; CHECK titular_documento ~ '^[0-9]{11}$|^[0-9]{14}$'"
+   },
+   {
+    "table": "fornecedor_chaves_pix",
+    "column": "status",
+    "rule": "default 'pendente'; CHECK status IN ('pendente', 'validada', 'revogada')"
+   },
+   {
+    "table": "fornecedor_chaves_pix",
+    "column": "cadastrada_por",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "fornecedor_chaves_pix",
+    "column": "cadastrada_em",
+    "rule": "default now()"
+   },
+   {
+    "table": "fornecedor_chaves_pix",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT fornecedor_chaves_pix_validacao_completa CHECK ( status <> 'validada' OR (length(btrim(coalesce(video_validacao_ref, ''))) > 0 AND validada_por IS NOT NULL AND validada_em IS NOT NULL) )"
    },
    {
     "table": "frontend_error_logs_2026_01",
@@ -119902,12 +120676,6 @@
    {
     "file": "supabase/functions/asaas-proxy/index.ts",
     "field": "status",
-    "value": "PENDING",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/asaas-proxy/index.ts",
-    "field": "status",
     "value": "FAILED",
     "kind": "escreve"
    },
@@ -125752,6 +126520,14 @@
    {
     "file": "supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql",
     "line": "v_esc := public.escalate_stale_integrity_alerts(interval '24 hours');"
+   },
+   {
+    "file": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql",
+    "line": "'liberada_em', v_chave.cadastrada_em + interval '24 hours');"
+   },
+   {
+    "file": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql",
+    "line": "IF v_chave.cadastrada_em > now() - interval '24 hours' THEN"
    }
   ],
   "percents": [
@@ -152440,6 +153216,10 @@
    {
     "file": "supabase/migrations/20261201144000_performance_alerts_trilha_de_entrega.sql",
     "call": "notify"
+   },
+   {
+    "file": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql",
+    "call": "asaas"
    }
   ],
   "db_policies": [
@@ -160732,6 +161512,56 @@
     "using": "public.has_any_role(auth.uid(), ARRAY['admin', 'financeiro', 'operacional']::app_role[]) AND public.empresa_membro_ativo(empresa_id)",
     "check": "",
     "src": "supabase/migrations/20261203233000_rls_clientes_escrita_exige_papel.sql"
+   },
+   {
+    "name": "papeis_alcada_pagamento_select",
+    "table": "papeis_alcada_pagamento",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "user_id = (SELECT auth.uid()) OR public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "name": "papeis_alcada_pagamento_admin_insert",
+    "table": "papeis_alcada_pagamento",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "name": "papeis_alcada_pagamento_admin_update",
+    "table": "papeis_alcada_pagamento",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+    "check": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "name": "papeis_alcada_pagamento_admin_delete",
+    "table": "papeis_alcada_pagamento",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role((SELECT auth.uid()), 'admin'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "name": "fornecedor_chaves_pix_select",
+    "table": "fornecedor_chaves_pix",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.empresa_acessivel(empresa_id) AND public.has_any_role((SELECT auth.uid()), ARRAY['admin', 'financeiro']::public.app_role[])",
+    "check": "",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
    }
   ],
   "db_triggers": [
@@ -166948,15 +167778,16 @@
     "args": "p_solicitacao_id uuid",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "DECLARE v_uid uuid := auth.uid(); v_conta_pagar_id uuid; v_empresa_id uuid; v_solicitante_id uuid; v_fornecedor text; v_linhas integer; v_assinaturas integer; v_quorum integer; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'not_authenticated' USING ERRCODE = '42501'; END IF; SELECT s.conta_pagar_id, cp.empresa_id, s.user_id INTO v_conta_pagar_id, v_empresa_id, v_solicitante_id FROM public.solicitacoes_aprovacao s LEFT JOIN public.contas_pagar cp ON cp.id = s.conta_pagar_id WHERE s.id = p_solicitacao_id AND s.status = 'pendente' FOR UPDATE OF s; IF NOT FOUND THEN RAISE EXCEPTION 'solicitacao_nao_pendente' USING ERRCODE = 'P0002'; END IF; IF v_conta_pagar_id IS NULL THEN RAISE EXCEPTION 'solicit …",
+    "body": "DECLARE v_uid uuid := auth.uid(); v_conta_pagar_id uuid; v_empresa_id uuid; v_solicitante_id uuid; v_fornecedor_id uuid; v_valor numeric; v_fornecedor text; v_linhas integer; v_assinaturas integer; v_quorum integer; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'not_authenticated' USING ERRCODE = '42501'; END IF; SELECT s.conta_pagar_id, cp.empresa_id, s.user_id, cp.fornecedor_id, cp.valor INTO v_conta_pagar_id, v_empresa_id, v_solicitante_id, v_fornecedor_id, v_valor FROM public.solicitacoes_aprovacao s LEFT JOIN public.contas_pagar cp ON cp.id = s.conta_pagar_id WHERE s.id = p_solicitacao_id AND s.status = 'pendente' FOR UPDATE OF s; IF NOT FOUND THEN RAISE EXCEPTION 'solicitacao_nao_pendent …",
     "raises": [
      "not_authenticated",
      "solicitacao_nao_pendente",
      "solicitacao_sem_conta_pagar",
      "autoaprovacao_nao_permitida",
+     "alcada_insuficiente",
      "conta_pagar_inacessivel",
      "solicitacao_inacessivel"
     ],
@@ -167442,12 +168273,13 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_uid uuid := auth.uid(); v_pagamento boolean; v_limite numeric; v_quorum integer; v_solicitacao_id uuid; v_solicitacao_status text; v_assinaturas integer; BEGIN IF v_uid IS NULL THEN RETURN NEW; END IF; IF NEW.aprovado_por IS DISTINCT FROM OLD.aprovado_por AND NOT ( current_setting('app.aprovacao_rpc', true) IS NOT DISTINCT FROM 'on' AND NEW.aprovado_por IS NOT DISTINCT FROM v_uid ) THEN RAISE EXCEPTION 'aprovado_por só pode ser gravado pela aprovação formal do pagamento' USING ERRCODE = '42501', HINT = 'Use a solicitação de aprovação (aprovar_solicitacao_pagamento).'; END IF; v_pagamento := (NEW.status = 'pago' AND OLD.status IS DISTINCT FROM 'pago') OR (NEW.status = 'parcial' AND …",
     "raises": [
      "aprovado_por só pode ser gravado pela aprovação formal do pagamento",
+     "Pagamento a fornecedor exige aprovação na alçada",
      "Pagamento acima da alçada exige aprovação"
     ],
     "tables": [
@@ -167516,6 +168348,123 @@
      "gate_31_tenant_sem_indice"
     ]
    },
+   "alcada_limite_analista": {
+    "args": "",
+    "returns": "numeric",
+    "lang": "sql",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "SELECT 5000::numeric",
+    "raises": [],
+    "tables": []
+   },
+   "aprovador_na_alcada": {
+    "args": "p_user_id uuid, p_valor numeric",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT p_user_id IS NOT NULL AND p_valor IS NOT NULL AND EXISTS ( SELECT 1 FROM public.papeis_alcada_pagamento p WHERE p.user_id = p_user_id AND p.ativo AND ( p.papel = 'coordenador_financeiro' OR (p.papel = 'analista_financeiro' AND p_valor <= private.alcada_limite_analista()) ) )",
+    "raises": [],
+    "tables": [
+     "papeis_alcada_pagamento"
+    ]
+   },
+   "pagamento_fornecedor_aprovado": {
+    "args": "p_conta_pagar_id uuid, p_valor numeric",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT EXISTS ( SELECT 1 FROM ( SELECT s.id, s.status, s.user_id, s.solicitado_por FROM public.solicitacoes_aprovacao s WHERE s.conta_pagar_id = p_conta_pagar_id ORDER BY s.solicitado_em DESC, s.created_at DESC, s.id DESC LIMIT 1 ) ult JOIN public.aprovacao_assinaturas a ON a.solicitacao_id = ult.id WHERE ult.status = 'aprovado' AND a.user_id IS DISTINCT FROM ult.user_id AND a.user_id IS DISTINCT FROM ult.solicitado_por AND private.aprovador_na_alcada(a.user_id, p_valor) )",
+    "raises": [],
+    "tables": [
+     "aprovacao_assinaturas",
+     "solicitacoes_aprovacao",
+     "ult"
+    ]
+   },
+   "normalizar_chave_pix": {
+    "args": "p_chave text, p_tipo text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "SELECT CASE WHEN p_chave IS NULL THEN NULL WHEN upper(p_tipo) IN ('CPF', 'CNPJ', 'PHONE') THEN regexp_replace(p_chave, '[^0-9]', '', 'g') ELSE lower(btrim(p_chave)) END",
+    "raises": [],
+    "tables": []
+   },
+   "cadastrar_chave_pix_fornecedor": {
+    "args": "p_fornecedor_id uuid, p_chave_pix text, p_tipo_chave text, p_titular_documento text",
+    "returns": "uuid",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_empresa_id uuid; v_cnpj text; v_titular text := regexp_replace(coalesce(p_titular_documento, ''), '[^0-9]', '', 'g'); v_tipo text := upper(btrim(coalesce(p_tipo_chave, ''))); v_id uuid; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'not_authenticated' USING ERRCODE = '42501'; END IF; SELECT f.empresa_id, regexp_replace(coalesce(f.cnpj, f.cnpj_cpf, ''), '[^0-9]', '', 'g') INTO v_empresa_id, v_cnpj FROM public.fornecedores f WHERE f.id = p_fornecedor_id FOR UPDATE; IF NOT FOUND OR NOT public.empresa_acessivel(v_empresa_id) OR NOT public.has_any_role(v_uid, ARRAY['admin', 'financeiro']::public.app_role[]) THEN RAISE EXCEPTION 'fornecedor_inacessivel' USING ERRC …",
+    "raises": [
+     "not_authenticated",
+     "fornecedor_inacessivel",
+     "fornecedor_sem_cnpj",
+     "titular_diferente_do_fornecedor",
+     "chave_pix_invalida"
+    ],
+    "tables": [
+     "fornecedor_chaves_pix",
+     "fornecedores",
+     "v_empresa_id",
+     "v_id"
+    ]
+   },
+   "validar_chave_pix_fornecedor": {
+    "args": "p_chave_id uuid, p_video_validacao_ref text",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_empresa_id uuid; v_status text; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'not_authenticated' USING ERRCODE = '42501'; END IF; SELECT c.empresa_id, c.status INTO v_empresa_id, v_status FROM public.fornecedor_chaves_pix c WHERE c.id = p_chave_id FOR UPDATE; IF NOT FOUND OR NOT public.empresa_acessivel(v_empresa_id) THEN RAISE EXCEPTION 'chave_inacessivel' USING ERRCODE = '42501'; END IF; IF NOT EXISTS ( SELECT 1 FROM public.papeis_alcada_pagamento p WHERE p.user_id = v_uid AND p.ativo ) THEN RAISE EXCEPTION 'sem_papel_para_validar' USING ERRCODE = '42501'; END IF; IF v_status <> 'pendente' THEN RAISE EXCEPTION 'chave_nao_pendente' USING ERRCODE = '22023'; …",
+    "raises": [
+     "not_authenticated",
+     "chave_inacessivel",
+     "sem_papel_para_validar",
+     "chave_nao_pendente",
+     "video_validacao_obrigatorio"
+    ],
+    "tables": [
+     "fornecedor_chaves_pix",
+     "papeis_alcada_pagamento",
+     "v_empresa_id"
+    ]
+   },
+   "reservar_pix_fornecedor": {
+    "args": "p_user_id uuid, p_empresa_id uuid, p_conta_pagar_id uuid, p_valor numeric, p_idempotency_key text, p_chave_informada text DEFAULT NULL, p_descricao text DEFAULT NULL, p_confirmar_duplicado boolean DEF …",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_existente public.asaas_transfers%ROWTYPE; v_reserva public.asaas_transfers%ROWTYPE; v_conta record; v_chave public.fornecedor_chaves_pix%ROWTYPE; v_cnpj text; v_hoje date := (now() AT TIME ZONE 'America/Sao_Paulo')::date; v_duplicado boolean; BEGIN IF p_user_id IS NULL OR p_empresa_id IS NULL OR p_conta_pagar_id IS NULL OR btrim(coalesce(p_idempotency_key, '')) = '' THEN RETURN jsonb_build_object('liberado', false, 'codigo', 'dados_incompletos', 'mensagem', 'Informe a conta a pagar, a empresa e a chave de idempotência.'); END IF; SELECT * INTO v_existente FROM public.asaas_transfers t WHERE t.empresa_id = p_empresa_id AND t.idempotency_key = p_idempotency_key; IF FOUND THEN RETURN …",
+    "raises": [],
+    "tables": [
+     "asaas_transfers",
+     "contas_pagar",
+     "fornecedor_chaves_pix",
+     "fornecedores",
+     "p_empresa_id",
+     "private",
+     "v_chave",
+     "v_cnpj",
+     "v_conta",
+     "v_duplicado",
+     "v_existente",
+     "v_reserva"
+    ]
+   },
    "como_usuario": {
     "args": "",
     "returns": "void",
@@ -167551,6 +168500,30 @@
     "raises": [],
     "tables": [
      "supabase_migrations"
+    ]
+   },
+   "como": {
+    "args": "p_user uuid",
+    "returns": "void",
+    "lang": "sql",
+    "src": "supabase/tests/sql/trava_pix_fornecedor.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT set_config('request.jwt.claim.sub', p_user::text, true), set_config('request.jwt.claims', json_build_object('sub', p_user, 'role', 'authenticated')::text, true);",
+    "raises": [],
+    "tables": []
+   },
+   "reservar": {
+    "args": "p_conta uuid, p_valor numeric, p_idem text, p_chave text DEFAULT NULL, p_confirmar boolean DEFAULT false",
+    "returns": "jsonb",
+    "lang": "sql",
+    "src": "supabase/tests/sql/trava_pix_fornecedor.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT public.reservar_pix_fornecedor( (SELECT solicitante FROM _fx), (SELECT empresa FROM _fx), p_conta, p_valor, p_idem, p_chave, 'teste', p_confirmar);",
+    "raises": [],
+    "tables": [
+     "_fx"
     ]
    },
    "exec_sql": {
@@ -168687,16 +169660,6 @@
     "src": "supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql"
    },
    {
-    "function": "contas_pagar_alcada_aprovacao",
-    "msg": "aprovado_por só pode ser gravado pela aprovação formal do pagamento",
-    "src": "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql"
-   },
-   {
-    "function": "contas_pagar_alcada_aprovacao",
-    "msg": "Pagamento acima da alçada exige aprovação",
-    "src": "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql"
-   },
-   {
     "function": "validate_user_anomalia_preferences",
     "msg": "toast_duracao_segundos deve estar entre 3 e 30 segundos (recebido: %)",
     "src": "supabase/migrations/20261130040000_valida_preferencias_anomalia.sql"
@@ -168722,36 +169685,6 @@
     "src": "supabase/migrations/20261130041500_valida_saved_filter_subscription_rules.sql"
    },
    {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "not_authenticated",
-    "src": "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "solicitacao_nao_pendente",
-    "src": "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "solicitacao_sem_conta_pagar",
-    "src": "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "autoaprovacao_nao_permitida",
-    "src": "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "conta_pagar_inacessivel",
-    "src": "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "solicitacao_inacessivel",
-    "src": "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql"
-   },
-   {
     "function": "fn_valida_aprovacao_pedido_compra",
     "msg": "Quem solicitou o pedido não pode aprovar o próprio pedido (segregação de funções).",
     "src": "supabase/migrations/20261130160000_segregacao_aprovacao_pedidos_compra.sql"
@@ -168760,6 +169693,106 @@
     "function": "get_isolamento_tenant_findings",
     "msg": "Acesso restrito a administradores",
     "src": "supabase/migrations/20261208120000_rpc_admin_isolamento_tenant.sql"
+   },
+   {
+    "function": "cadastrar_chave_pix_fornecedor",
+    "msg": "not_authenticated",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "function": "cadastrar_chave_pix_fornecedor",
+    "msg": "fornecedor_inacessivel",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "function": "cadastrar_chave_pix_fornecedor",
+    "msg": "fornecedor_sem_cnpj",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "function": "cadastrar_chave_pix_fornecedor",
+    "msg": "titular_diferente_do_fornecedor",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "function": "cadastrar_chave_pix_fornecedor",
+    "msg": "chave_pix_invalida",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "function": "validar_chave_pix_fornecedor",
+    "msg": "not_authenticated",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "function": "validar_chave_pix_fornecedor",
+    "msg": "chave_inacessivel",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "function": "validar_chave_pix_fornecedor",
+    "msg": "sem_papel_para_validar",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "function": "validar_chave_pix_fornecedor",
+    "msg": "chave_nao_pendente",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "function": "validar_chave_pix_fornecedor",
+    "msg": "video_validacao_obrigatorio",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "not_authenticated",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "solicitacao_nao_pendente",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "solicitacao_sem_conta_pagar",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "autoaprovacao_nao_permitida",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "alcada_insuficiente",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "conta_pagar_inacessivel",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "solicitacao_inacessivel",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "function": "contas_pagar_alcada_aprovacao",
+    "msg": "aprovado_por só pode ser gravado pela aprovação formal do pagamento",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "function": "contas_pagar_alcada_aprovacao",
+    "msg": "Pagamento a fornecedor exige aprovação na alçada",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "function": "contas_pagar_alcada_aprovacao",
+    "msg": "Pagamento acima da alçada exige aprovação",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
    }
   ],
   "db_generated": [
@@ -169502,7 +170535,9 @@
      "table": "solicitacoes_aprovacao",
      "column": "status",
      "enum": "",
-     "allowed": [],
+     "allowed": [
+      "rejeitado"
+     ],
      "default": "pendente",
      "type": "text NOT NULL DEFAULT 'pendente'"
     },
@@ -170439,6 +171474,18 @@
      ],
      "default": "pendente",
      "type": "text NOT NULL DEFAULT 'pendente'"
+    },
+    {
+     "table": "fornecedor_chaves_pix",
+     "column": "status",
+     "enum": "",
+     "allowed": [
+      "pendente",
+      "revogada",
+      "validada"
+     ],
+     "default": "pendente",
+     "type": "text NOT NULL DEFAULT 'pendente' CHECK (status IN ('pendente', 'validada', 'revogada'))"
     }
    ],
    "usage": {
@@ -171437,7 +172484,6 @@
       "compara:src/hooks/useAsaasFilaAuditoria.ts",
       "compara:src/pages/Asaas.parts.tsx",
       "escreve:supabase/functions/_shared/testing/security_matrix_test.ts",
-      "escreve:supabase/functions/asaas-proxy/index.ts",
       "escreve:supabase/functions/webhook-simulator/index.ts",
       "filtra:src/hooks/financial/useDashboardKPIs.ts",
       "filtra:src/hooks/useAsaas.ts",
@@ -173446,6 +174492,11 @@
     "protocolos_st_ufs",
     "papel",
     "text NOT NULL DEFAULT 'AMBOS'"
+   ],
+   [
+    "papeis_alcada_pagamento",
+    "papel",
+    "text NOT NULL CONSTRAINT papeis_alcada_pagamento_papel_check CHECK (papel IN ('analista_financeiro', 'coordenador_financeiro'))"
    ]
   ],
   "jwt_claims": [
@@ -175375,6 +176426,15 @@
      "authenticated: ((empresa_id IN ( SELECT user_empresas.empresa_id FROM user_empresas WHERE ((user_empresas.user_id = (SELECT auth.uid())) AND …"
     ]
    },
+   "fornecedor_chaves_pix": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: public.empresa_acessivel(empresa_id) AND public.has_any_role((SELECT auth.uid()), ARRAY['admin', 'financeiro']::public.app_ro …"
+    ],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "fornecedores": {
     "rls": "enabled",
     "SELECT": [
@@ -176212,6 +177272,21 @@
     ],
     "DELETE": [
      "authenticated: public.has_role(auth.uid(), 'admin') AND empresa_acessivel(empresa_id)"
+    ]
+   },
+   "papeis_alcada_pagamento": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: user_id = (SELECT auth.uid()) OR public.has_role((SELECT auth.uid()), 'admin'::public.app_role)"
+    ],
+    "INSERT": [
+     "authenticated: public.has_role((SELECT auth.uid()), 'admin'::public.app_role)"
+    ],
+    "UPDATE": [
+     "authenticated: public.has_role((SELECT auth.uid()), 'admin'::public.app_role)"
+    ],
+    "DELETE": [
+     "authenticated: public.has_role((SELECT auth.uid()), 'admin'::public.app_role)"
     ]
    },
    "parcelas_acordo": {
@@ -178249,19 +179324,23 @@
    "supabase/migrations/20261201153000_fechar_insert_audit_logs.sql",
    "supabase/migrations/20261208120000_rpc_admin_isolamento_tenant.sql",
    "supabase/migrations/20261208130000_rls_escopo_empresa_bling_logs_overlay_auditoria.sql",
+   "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql",
    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
    "supabase/tests/sql/lint_function_repairs.test.sql",
    "supabase/tests/sql/rls_multi_empresa.sql",
+   "supabase/tests/sql/trava_pix_fornecedor.test.sql",
    "supabase/tests/test_harness.js",
    "supabase/tests/test_harness_v2.js"
   ],
   "security_definer_fns": [
+   "aprovador_na_alcada",
    "atribui_empresa_do_anexo",
    "audit_trigger_function",
    "audit_trigger_generic",
    "auditar_acessos_cross_tenant",
    "auto_vincular_empresa_padrao",
    "backfill_empresa_id",
+   "cadastrar_chave_pix_fornecedor",
    "cancelar_nfe_estornar_xml_destacado",
    "capture_index_usage_snapshot",
    "capture_pg_stat_statements_baseline",
@@ -178397,6 +179476,7 @@
    "nfe_unlink_conta_pagar",
    "notificar_bloqueio_duplicidade",
    "notify_performance_alert_trigger",
+   "pagamento_fornecedor_aprovado",
    "pode_ver_dado_sensivel",
    "processar_fila_cobrancas",
    "processar_regua_cobranca",
@@ -178416,6 +179496,7 @@
    "registrar_tentativa_sso",
    "reprocess_dlq",
    "reprocessar_creditos_nfe",
+   "reservar_pix_fornecedor",
    "reset_failed_attempts",
    "resolve_integrity_alert",
    "resolve_sso_providers_for_domain",
@@ -178440,6 +179521,7 @@
    "trigger_whatsapp_ai_analysis",
    "use_reset_token",
    "user_role_in_empresa",
+   "validar_chave_pix_fornecedor",
    "validar_duplicidade_avancada",
    "validar_duplicidade_financeira",
    "webhook_claim",
@@ -186749,6 +187831,166 @@
     "objkind": "function",
     "roles": "authenticated",
     "src": "supabase/migrations/20261208120000_rpc_admin_isolamento_tenant.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "papeis_alcada_pagamento",
+    "objkind": "table",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "papeis_alcada_pagamento",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "papeis_alcada_pagamento",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.alcada_limite_analista",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.aprovador_na_alcada",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "private.alcada_limite_analista",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "private.aprovador_na_alcada",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.pagamento_fornecedor_aprovado",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "private.pagamento_fornecedor_aprovado",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fornecedor_chaves_pix",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "fornecedor_chaves_pix",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "fornecedor_chaves_pix",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.normalizar_chave_pix",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "private.normalizar_chave_pix",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "cadastrar_chave_pix_fornecedor",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "validar_chave_pix_fornecedor",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "cadastrar_chave_pix_fornecedor",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "validar_chave_pix_fornecedor",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "reservar_pix_fornecedor",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "reservar_pix_fornecedor",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
    }
   ],
   "guards": [
@@ -188384,7 +189626,8 @@
    "acessos_suspeitos",
    "bitrix24_stage_mappings",
    "asaas_payment_links",
-   "analises_credito"
+   "analises_credito",
+   "fornecedor_chaves_pix"
   ],
   "tenant_missing": [],
   "tenant_cov": 0.47,
@@ -188603,6 +189846,10 @@
    ],
    [
     "estrategias_elisao_catalogo",
+    "ativo"
+   ],
+   [
+    "papeis_alcada_pagamento",
     "ativo"
    ]
   ],
@@ -189572,6 +190819,11 @@
    "webhook_nonce": [
     "created_at"
    ],
+   "papeis_alcada_pagamento": [
+    "created_at",
+    "updated_at"
+   ],
+   "fornecedor_chaves_pix": [],
    "frontend_error_logs_2026_01": [
     "created_at"
    ],
@@ -191568,7 +192820,7 @@
    "`transacoes_bancarias.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`notas_fiscais.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`alertas.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "`solicitacoes_aprovacao.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
+   "`solicitacoes_aprovacao.status` tem valores ['rejeitado'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`historico_relatorios.status` tem valores ['erro', 'parcial', 'sucesso'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`bitrix_sync_logs.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`boletos.status` tem valores ['cancelado', 'enviado', 'pago', 'pendente', 'vencido'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
@@ -191657,7 +192909,8 @@
    "`cron_job_logs.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`analises_credito.status` tem valores ['aprovado', 'em_analise', 'pendente', 'reprovado'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`analises_credito.callback_status` tem valores ['enviado', 'falhou', 'nao_aplicavel', 'pendente'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
-   "271/278 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `profiles`, `user_roles`, `empresas`, `contas_bancarias`, `centros_custo`, `transacoes_bancarias`, `notas_fiscais` …",
+   "`fornecedor_chaves_pix.status` tem valores ['pendente', 'revogada', 'validada'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
+   "271/280 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `profiles`, `user_roles`, `empresas`, `contas_bancarias`, `centros_custo`, `transacoes_bancarias`, `notas_fiscais` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -258313,7 +259566,7 @@
   },
   "supabase/functions/asaas-proxy/index.test.ts": {
    "path": "supabase/functions/asaas-proxy/index.test.ts",
-   "lines": 299,
+   "lines": 404,
    "is_test": true,
    "errors": [
     "Not found"
@@ -258328,7 +259581,7 @@
   },
   "supabase/functions/asaas-proxy/index.ts": {
    "path": "supabase/functions/asaas-proxy/index.ts",
-   "lines": 1494,
+   "lines": 1501,
    "exports": [
     "const handler"
    ],
@@ -258395,14 +259648,6 @@
     },
     {
      "table": "asaas_customers",
-     "op": "select"
-    },
-    {
-     "table": "asaas_transfers",
-     "op": "select,upsert"
-    },
-    {
-     "table": "asaas_transfers",
      "op": "select"
     },
     {
@@ -258547,8 +259792,7 @@
     "asaas_transfers": [
      "asaas_id",
      "empresa_id",
-     "id",
-     "idempotency_key"
+     "id"
     ],
     "asaas_payment_links": [
      "asaas_link_id",
@@ -258585,7 +259829,8 @@
     ]
    },
    "rpc": [
-    "generate_reconciliation_suggestions"
+    "generate_reconciliation_suggestions",
+    "reservar_pix_fornecedor"
    ],
    "invokes": [
     "copilot-global",
@@ -258619,11 +259864,6 @@
     {
      "field": "status",
      "value": "REFUNDED",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "PENDING",
      "kind": "escreve"
     },
     {
@@ -274598,6 +275838,21 @@
    "lines": 46,
    "uses_service_role": true
   },
+  "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql": {
+   "path": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql",
+   "lines": 729,
+   "rule_comments": [
+    "chave nova ou trocada fica bloqueada até a validação, com 24 h de"
+   ],
+   "temporal": [
+    "'liberada_em', v_chave.cadastrada_em + interval '24 hours');",
+    "IF v_chave.cadastrada_em > now() - interval '24 hours' THEN"
+   ],
+   "side_effects": [
+    "asaas"
+   ],
+   "uses_service_role": true
+  },
   "supabase/tests/test_harness.js": {
    "path": "supabase/tests/test_harness.js",
    "lines": 454,
@@ -274726,13 +275981,46 @@
     "OR linha.data_aprovacao < now() - interval '5 minutes' THEN"
    ],
    "uses_service_role": true
+  },
+  "supabase/tests/sql/trava_pix_fornecedor.test.sql": {
+   "path": "supabase/tests/sql/trava_pix_fornecedor.test.sql",
+   "lines": 239,
+   "is_test": true,
+   "temporal": [
+    "UPDATE public.fornecedor_chaves_pix SET cadastrada_em = now() - interval '25 hours'"
+   ],
+   "side_effects": [
+    "asaas"
+   ],
+   "uses_service_role": true
   }
  },
  "git": {
-  "sha": "571f8ce3f8946c1ab3e222a7937d8f4a3eddef7c",
+  "sha": "9c34f7331895de8905776f7e34d95b15253cfb26",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "9c34f73",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(financeiro): trava o PIX a fornecedor na chave validada e na alçada (#772)",
+    "files": [
+     "supabase/functions/asaas-proxy/index.test.ts",
+     "supabase/functions/asaas-proxy/index.ts",
+     "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql",
+     "supabase/tests/sql/trava_pix_fornecedor.test.sql"
+    ]
+   },
+   {
+    "sha": "7801d1e",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "docs(qa): marca as etapas 025, 031, 041, 062, 067 e 069 como concluida (#806)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "571f8ce",
     "date": "2026-12-07",
@@ -275110,54 +276398,24 @@
      "bun.lock",
      "package.json"
     ]
-   },
-   {
-    "sha": "714a945",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix(edge): resolverEmpresaDoUsuario em _shared, alerta do Bling com destinatário e source sem handler reagendado (etapas 062/067/069) (#695)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/functions/_shared/empresa-usuario.ts",
-     "supabase/functions/_shared/empresa-usuario_test.ts",
-     "supabase/functions/bitrix24-sync/index.ts",
-     "supabase/functions/bling-webhook/alertas.test.ts",
-     "supabase/functions/bling-webhook/alertas.ts",
-     "supabase/functions/webhook-retry-worker/index.test.ts",
-     "supabase/functions/webhook-retry-worker/index.ts"
-    ]
-   },
-   {
-    "sha": "d45e2ca",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix(ci): Gates #28/#29 de integridade rodam no CI em modo diagnóstico (#710)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "docs/qa/05-PROGRESSO.md",
-     "scripts/integrity/07_exec_grants.sql",
-     "scripts/integrity/README.md",
-     "scripts/integrity/baseline/expected-policies.json",
-     "scripts/integrity/baseline/schema-counts.json"
-    ]
    }
   ],
   "hot_files": [
-   [
-    "scripts/integrity/baseline/schema-counts.json",
-    5
-   ],
    [
     "src/pages/AdminTelemetria.tsx",
     4
    ],
    [
-    "scripts/integrity/baseline/expected-policies.json",
+    "scripts/integrity/baseline/schema-counts.json",
     4
    ],
    [
-    "docs/qa/05-PROGRESSO.md",
+    "scripts/integrity/baseline/expected-policies.json",
     3
+   ],
+   [
+    "docs/qa/05-PROGRESSO.md",
+    2
    ],
    [
     "src/components/admin/N8nWorkflowConfigsPanel.tsx",
@@ -275184,8 +276442,20 @@
     2
    ],
    [
-    ".github/workflows/ci.yml",
-    2
+    "supabase/functions/asaas-proxy/index.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/asaas-proxy/index.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql",
+    1
+   ],
+   [
+    "supabase/tests/sql/trava_pix_fornecedor.test.sql",
+    1
    ],
    [
     "docs/GRAPHIFY_PLANO_50_ETAPAS.md",
@@ -275209,18 +276479,6 @@
    ],
    [
     "src/components/admin/N8nDispatchLogsPanel.tsx",
-    1
-   ],
-   [
-    "src/components/admin/__tests__/BloatTrendCard.test.tsx",
-    1
-   ],
-   [
-    "src/components/admin/__tests__/N8nDispatchLogsPanel.test.tsx",
-    1
-   ],
-   [
-    "src/components/admin/telemetry/RuntimeErrorsPanel.tsx",
     1
    ]
   ]

@@ -5,7 +5,7 @@
   "vitest",
   "playwright"
  ],
- "total": 757,
+ "total": 758,
  "por_tipo": {
   "contrato": 14,
   "e2e": 37,
@@ -6318,11 +6318,11 @@
   {
    "arquivo": "supabase/functions/asaas-proxy/index.test.ts",
    "tipo": "unit",
-   "linhas": 298,
+   "linhas": 403,
    "testa": [
     "supabase/functions/asaas-proxy/index.ts"
    ],
-   "casos": 6
+   "casos": 9
   },
   {
    "arquivo": "supabase/functions/asaas-webhook/compat_test.ts",
@@ -6992,7 +6992,8 @@
   "supabase/tests/sql/lint_function_repairs.test.sql",
   "supabase/tests/sql/notas_fiscais_totais_ibscbs.test.sql",
   "supabase/tests/sql/overloads.test.sql",
-  "supabase/tests/sql/rls_multi_empresa.sql"
+  "supabase/tests/sql/rls_multi_empresa.sql",
+  "supabase/tests/sql/trava_pix_fornecedor.test.sql"
  ],
  "cobertura_por_arquivo": {
   "eslint-rules/icon-button-needs-label.js": 1,

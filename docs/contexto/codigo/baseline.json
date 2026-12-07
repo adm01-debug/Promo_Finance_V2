@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "571f8ce3f8946c1ab3e222a7937d8f4a3eddef7c",
+  "commit": "9c34f7331895de8905776f7e34d95b15253cfb26",
   "branch": "main",
-  "data_commit": "2026-12-07T09:16:09-03:00",
+  "data_commit": "2026-12-07T12:58:56Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "9c34f73",
+    "data": "2026-12-07",
+    "assunto": "fix(financeiro): trava o PIX a fornecedor na chave validada e na alçada (#772)"
+   },
+   {
+    "sha": "7801d1e",
+    "data": "2026-12-07",
+    "assunto": "docs(qa): marca as etapas 025, 031, 041, 062, 067 e 069 como concluida (#806)"
+   },
    {
     "sha": "571f8ce",
     "data": "2026-12-07",
@@ -121,19 +131,9 @@
     "sha": "d49205f",
     "data": "2026-12-06",
     "assunto": "feat: tela de automações n8n ligada à edge function n8n-dispatch (#761)"
-   },
-   {
-    "sha": "772653a",
-    "data": "2026-12-06",
-    "assunto": "feat: tela da calculadora de IVA (CBS+IBS) ligada à edge function calculo-iva (#760)"
-   },
-   {
-    "sha": "08c3375",
-    "data": "2026-12-06",
-    "assunto": "fix: baselines de integridade voltam a bater com produção (Gate #26) (#767)"
    }
   ],
-  "arquivos_mudados_7d": 1182,
+  "arquivos_mudados_7d": 1184,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 21
+    "mudancas": 22
    },
    {
     "arquivo": "scripts/integrity/baseline/expected-policies.json",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4552,
+  "arquivos_total": 4554,
   "arquivos_codigo": 2909,
-  "linhas_codigo": 511096,
+  "linhas_codigo": 511208,
   "rotas": 132,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -325,10 +325,10 @@
   "componentes": 1019,
   "hooks": 307,
   "edge_functions": 114,
-  "tabelas": 321,
-  "migrations": 1119,
+  "tabelas": 323,
+  "migrations": 1120,
   "cron_jobs": 30,
-  "testes": 757,
+  "testes": 758,
   "workflows": 20,
   "scripts": 119,
   "docs_md": 240
@@ -732,7 +732,7 @@
   },
   "supabase/functions": {
    "arquivos": 321,
-   "linhas": 65631
+   "linhas": 65743
   },
   "supabase/tests": {
    "arquivos": 2,
@@ -766,7 +766,7 @@
   },
   {
    "arquivo": "supabase/functions/asaas-proxy/index.ts",
-   "linhas": 1493
+   "linhas": 1500
   },
   {
    "arquivo": "scripts/graphify-local.mjs",

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `571f8ce3f8946c1ab3e222a7937d8f4a3eddef7c` (2026-12-07T09:16:09-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9c34f7331895de8905776f7e34d95b15253cfb26` (2026-12-07T12:58:56Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2779), SQL (1194), Markdown (240), JSON (96), JavaScript (86), Python (46), Shell (29), YAML (26)
+- linguagens: TypeScript (2779), SQL (1196), Markdown (240), JSON (96), JavaScript (86), Python (46), Shell (29), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4552 |
+| arquivos_total | 4554 |
 | arquivos_codigo | 2909 |
-| linhas_codigo | 511096 |
+| linhas_codigo | 511208 |
 | rotas | 132 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -45,10 +45,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | componentes | 1019 |
 | hooks | 307 |
 | edge_functions | 114 |
-| tabelas | 321 |
-| migrations | 1119 |
+| tabelas | 323 |
+| migrations | 1120 |
 | cron_jobs | 30 |
-| testes | 757 |
+| testes | 758 |
 | workflows | 20 |
 | scripts | 119 |
 | docs_md | 240 |
@@ -63,7 +63,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - migrations: supabase/migrations
 - scripts: scripts/integrity (18), scripts/security (16), scripts/ci (15)
 - docs: docs (59), (raiz) (19), .github (2)
-- nomenclatura: {"componentes":"PascalCase (91%)","hooks":"use + PascalCase","servicos":"kebab-case (48%)","edge_functions":"kebab-case (99%)","tabelas":"snake_case (79%)"}
+- nomenclatura: {"componentes":"PascalCase (91%)","hooks":"use + PascalCase","servicos":"kebab-case (48%)","edge_functions":"kebab-case (99%)","tabelas":"snake_case (80%)"}
 - instruções para agentes no repo: .claude/CLAUDE.md, .github/copilot-instructions.md, AGENTS.md, CLAUDE.md
 
 ## Módulos (menu → domínio)
@@ -479,7 +479,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - scripts/integrity/baseline/schema-counts.json (25)
-- docs/qa/05-PROGRESSO.md (21)
+- docs/qa/05-PROGRESSO.md (22)
 - scripts/integrity/baseline/expected-policies.json (19)
 - bun.lock (17)
 - package.json (16)
@@ -654,6 +654,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-07 `9c34f73` fix(financeiro): trava o PIX a fornecedor na chave validada e na alçada (#772)
+- 2026-12-07 `7801d1e` docs(qa): marca as etapas 025, 031, 041, 062, 067 e 069 como concluida (#806)
 - 2026-12-07 `571f8ce` chore: integra os 12 paineis administrativos de uma vez (validacao unica de CI) (#805)
 - 2026-12-07 `189cb8e` feat: painel de isolamento entre empresas no SRE (gates 25/29/31 com tela) (#788)
 - 2026-12-07 `8e2c548` fix: escopo por empresa nas policies de bling_sync_logs e overlay_rejeicoes_auditoria (#792)
@@ -667,8 +669,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-07 `8c1640c` feat(admin): painel de consultas lentas na telemetria do banco (#787)
 - 2026-12-07 `102f884` feat: painel do gate de privilégios de RPC do CI em System Health (ci_security_gate_events com tela) (#791)
 - 2026-12-07 `395c91a` feat(admin): painel de uso dos índices no monitor de banco (#782)
-- 2026-12-07 `383bfe9` fix(configuracoes): roteamento multi-CNPJ passa a ler e gravar o banco (#781)
-- 2026-12-07 `710dd84` fix(ci): check obrigatorio nao pode ter filtro de paths (#793)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

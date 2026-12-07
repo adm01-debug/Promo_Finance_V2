@@ -43,7 +43,7 @@
   "hooks": "use + PascalCase",
   "servicos": "kebab-case (48%)",
   "edge_functions": "kebab-case (99%)",
-  "tabelas": "snake_case (79%)"
+  "tabelas": "snake_case (80%)"
  },
  "barrels_index": 40,
  "extensao_componentes": [
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(financeiro): trava o PIX a fornecedor na chave validada e na alçada (#772)",
+   "docs(qa): marca as etapas 025, 031, 041, 062, 067 e 069 como concluida (#806)",
    "chore: integra os 12 paineis administrativos de uma vez (validacao unica de CI) (#805)",
    "feat: painel de isolamento entre empresas no SRE (gates 25/29/31 com tela) (#788)",
-   "fix: escopo por empresa nas policies de bling_sync_logs e overlay_rejeicoes_auditoria (#792)",
-   "fix(security): remove do baseline as 2 entradas obsoletas de frontend_error_logs (#780)",
-   "docs(auditoria): registro exaustivo das 42 branches e das 9 workflows fantasma (#785)"
+   "fix: escopo por empresa nas policies de bling_sync_logs e overlay_rejeicoes_auditoria (#792)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
