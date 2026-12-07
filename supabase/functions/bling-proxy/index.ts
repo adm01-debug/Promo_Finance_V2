@@ -930,6 +930,9 @@ async function refreshAccessToken(adminClient: any, token: any): Promise<string 
         grant_type: 'refresh_token',
         refresh_token: token.refresh_token,
       }),
+      // Etapa 186: o refresh sem timeout prendia a requisicao ate o limite da
+      // edge quando o provedor nao respondia; o revoke acima ja usa 15 s.
+      signal: AbortSignal.timeout(15_000),
     });
   } catch (e) {
     log.error('Bling refresh error:', { error_message: mensagemErro(e), context: contextoErro(e) });

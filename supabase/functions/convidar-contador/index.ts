@@ -194,6 +194,8 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
 
         const resp = await fetch('https://connector-gateway.lovable.dev/resend/emails', {
           method: 'POST',
+          // Etapa 183: gateway do Resend mudo prendia a edge ate o limite.
+          signal: AbortSignal.timeout(15_000),
           headers: {
             'Content-Type': 'application/json',
             Authorization: `Bearer ${LOVABLE_API_KEY}`,

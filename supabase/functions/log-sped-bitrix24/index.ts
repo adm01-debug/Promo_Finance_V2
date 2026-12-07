@@ -44,6 +44,8 @@ async function bitrixCall(
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(params),
+    // Etapa 180: sem timeout o Bitrix pendurado segurava a edge ate o limite.
+    signal: AbortSignal.timeout(15_000),
   });
 
   if ((res.status === 429 || res.status >= 500) && attempt < 3) {
