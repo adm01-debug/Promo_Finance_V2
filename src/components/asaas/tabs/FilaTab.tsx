@@ -21,31 +21,28 @@ import {
   Cell,
 } from 'recharts';
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
-import {
   Clock,
   AlertTriangle,
   CheckCircle2,
   LayoutDashboard,
   History,
-  FileSpreadsheet,
   PlayCircle,
 } from 'lucide-react';
 import { format, parseISO } from 'date-fns';
 
 type AsaasHook = ReturnType<typeof useAsaas>;
 
+const STATUS_LABEL: Record<string, string> = {
+  PENDING: 'Pendente',
+  FAILED: 'Falha',
+  COMPLETED: 'Sucesso',
+};
+
 export interface FilaTabProps {
   syncQueue: AsaasHook['syncQueue'];
   loadingQueue: AsaasHook['loadingQueue'];
   queueStats: AsaasHook['queueStats'];
   simularBackoff: AsaasHook['simularBackoff'];
-  exportarAuditoria: AsaasHook['exportarAuditoria'];
-  exportarAuditoriaPDF: AsaasHook['exportarAuditoriaPDF'];
   reprocessarManualPending: boolean;
   onReprocess: (payload: { paymentId: string; asaasId: string }) => void;
   onViewHistory: (history: Record<string, unknown>[]) => void;
@@ -56,8 +53,6 @@ export function FilaTab({
   loadingQueue,
   queueStats,
   simularBackoff,
-  exportarAuditoria,
-  exportarAuditoriaPDF,
   reprocessarManualPending,
   onReprocess,
   onViewHistory,
@@ -159,19 +154,6 @@ export function FilaTab({
               >
                 <PlayCircle className="h-4 w-4 mr-2" /> Simular
               </Button>
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <Button variant="outline" size="sm">
-                    <FileSpreadsheet className="h-4 w-4 mr-2" /> Exportar
-                  </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end">
-                  <DropdownMenuItem onClick={() => exportarAuditoria.mutate()}>
-                    CSV
-                  </DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => exportarAuditoriaPDF()}>PDF</DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
             </div>
           </CardHeader>
           <CardContent>
@@ -199,7 +181,7 @@ export function FilaTab({
                     </TableCell>
                   </TableRow>
                 ) : (
-                  syncQueue.slice(0, 5).map((item) => (
+                  syncQueue.slice(0, 20).map((item) => (
                     <TableRow key={item.id}>
                       <TableCell className="font-mono text-xs truncate max-w-[80px]">
                         {String(item.payment_id).substring(0, 8)}
@@ -208,14 +190,17 @@ export function FilaTab({
                         {item.attempts}/{item.max_attempts}
                       </TableCell>
                       <TableCell className="text-xs">
-                        {item.next_retry_at ? format(parseISO(item.next_retry_at), 'HH:mm') : '-'}
+                        {item.next_retry_at
+                          ? format(parseISO(item.next_retry_at), 'dd/MM HH:mm')
+                          : '-'}
                       </TableCell>
                       <TableCell>
                         <Badge
-                          variant={item.status === 'failed' ? 'destructive' : 'secondary'}
+                          variant={item.status === 'FAILED' ? 'destructive' : 'secondary'}
                           className="text-[10px]"
+                          title={item.last_error ?? undefined}
                         >
-                          {item.status}
+                          {STATUS_LABEL[item.status] ?? item.status}
                         </Badge>
                       </TableCell>
                       <TableCell className="text-right">
