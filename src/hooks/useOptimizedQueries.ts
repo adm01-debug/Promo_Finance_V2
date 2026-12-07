@@ -1,5 +1,5 @@
 import { useQueryClient, useQuery } from '@tanstack/react-query';
-import { useCallback, useEffect } from 'react';
+import { useEffect } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { STALE_TIMES, GC_TIMES } from '@/lib/queryClient';
 import { queryKeys } from '@/lib/query-keys';
@@ -111,49 +111,6 @@ export function useCentrosCustoSelect() {
     staleTime: STALE_TIMES.static,
     gcTime: GC_TIMES.static,
   });
-}
-
-// Hook for invalidating related queries efficiently
-export function useInvalidateRelatedQueries() {
-  const queryClient = useQueryClient();
-
-  const invalidateFinancialData = useCallback(() => {
-    queryClient.invalidateQueries({ queryKey: queryKeys.raizes.dashboardKpis() });
-    queryClient.invalidateQueries({ queryKey: queryKeys.raizes.fluxoCaixa() });
-    queryClient.invalidateQueries({ queryKey: queryKeys.raizes.saldosPorBanco() });
-    queryClient.invalidateQueries({ queryKey: queryKeys.raizes.evolucaoMensal() });
-    queryClient.invalidateQueries({ queryKey: queryKeys.raizes.statusContas() });
-  }, [queryClient]);
-
-  const invalidateContasReceber = useCallback(() => {
-    queryClient.invalidateQueries({ queryKey: queryKeys.contasReceber.all() });
-    invalidateFinancialData();
-  }, [queryClient, invalidateFinancialData]);
-
-  const invalidateContasPagar = useCallback(() => {
-    queryClient.invalidateQueries({ queryKey: queryKeys.contasPagar.all() });
-    invalidateFinancialData();
-  }, [queryClient, invalidateFinancialData]);
-
-  const invalidateContasBancarias = useCallback(() => {
-    queryClient.invalidateQueries({ queryKey: queryKeys.contasBancarias.all() });
-    queryClient.invalidateQueries({ queryKey: queryKeys.raizes.saldosPorBanco() });
-    invalidateFinancialData();
-  }, [queryClient, invalidateFinancialData]);
-
-  const invalidateTransacoes = useCallback(() => {
-    queryClient.invalidateQueries({ queryKey: queryKeys.raizes.transacoesBancarias() });
-    queryClient.invalidateQueries({ queryKey: queryKeys.raizes.conciliacao() });
-    invalidateFinancialData();
-  }, [queryClient, invalidateFinancialData]);
-
-  return {
-    invalidateFinancialData,
-    invalidateContasReceber,
-    invalidateContasPagar,
-    invalidateContasBancarias,
-    invalidateTransacoes,
-  };
 }
 
 // Optimized select fields for common queries
