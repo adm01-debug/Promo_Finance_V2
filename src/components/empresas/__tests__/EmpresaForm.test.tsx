@@ -30,8 +30,8 @@ vi.mock('@/hooks/useCnaes', () => ({
 
 vi.mock('../CnaeCatalogoInfo', () => ({ CnaeCatalogoInfo: () => null }));
 
-vi.mock('@/components/custom-fields/CustomFieldsPanel', () => ({
-  CustomFieldsPanel: () => null,
+vi.mock('@/components/custom-fields/CamposPersonalizados', () => ({
+  CamposPersonalizados: () => null,
 }));
 
 const empresaBase = {
