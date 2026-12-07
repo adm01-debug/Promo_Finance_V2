@@ -196,7 +196,14 @@ export function useProcessarRegua() {
     mutationFn: async ({
       empresaId,
       simulate = false,
-    }: { empresaId?: string; simulate?: boolean } = {}) => {
+    }: {
+      empresaId: string;
+      simulate?: boolean;
+    }) => {
+      // A RPC levanta 42501 quando `p_empresa_id` chega nulo, então a empresa é
+      // obrigatória aqui: omiti-la fazia "Simular 24h" e "Rodar Régua" errarem
+      // sempre (ACH-RN-01).
+      if (!empresaId) throw new Error('Selecione uma empresa para processar a régua');
       const { data, error } = await supabase.rpc('processar_regua_cobranca', {
         p_empresa_id: empresaId,
         p_simulate: simulate,
@@ -220,7 +227,17 @@ export function useProcessarRegua() {
         );
       }
     },
-    onError: (e: Error) => toast.error(`Erro ao processar régua: ${e.message}`),
+    onError: (e: Error & { code?: string }) => {
+      // 0A000: o ramo de produção da RPC recusa a execução manual (etapa 096).
+      // Não é erro do usuário: informa onde a régua roda de verdade.
+      if (e.code === '0A000' || e.message?.includes('agendamento diário')) {
+        toast.info(
+          'A régua roda sozinha no agendamento diário. Para enviar agora, use “Processar Fila”.'
+        );
+        return;
+      }
+      toast.error(`Erro ao processar régua: ${e.message}`);
+    },
   });
 }
 

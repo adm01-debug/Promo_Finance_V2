@@ -92,7 +92,12 @@ function SondaCrua() {
 }
 
 function renderProvider(sonda = <Sonda />) {
-  const qc = new QueryClient();
+  // `retry: false` e sem cache entre testes: uma re-tentativa em voo do teste
+  // anterior reaproveita os mocks e responde com o vínculo errado, o que faz a
+  // asserção síncrona logo após a troca de empresa ver `carregando=false`.
+  const qc = new QueryClient({
+    defaultOptions: { queries: { retry: false, gcTime: 0, staleTime: 0 } },
+  });
   return render(
     <QueryClientProvider client={qc}>
       <AuthProvider>{sonda}</AuthProvider>
@@ -141,8 +146,13 @@ describe('AuthProvider — papel efetivo por empresa (E-032)', () => {
     const b = portao();
     mocks.portoes['empresa-b'] = b.p;
     trocarEmpresa('empresa-b');
-    // Logo após a troca: sem papel herdado e com o gate em "carregando".
-    expect(screen.getByText('carregando=true admin=false isAdmin=false')).toBeInTheDocument();
+    // Logo após a troca: sem papel herdado e com o gate em "carregando". O
+    // portão de B continua fechado, então `findByText` não pode resolver por
+    // acaso — e esperar não deixa a asserção refém do instante em que o efeito
+    // de montagem devolve o controle ao event loop.
+    expect(
+      await screen.findByText('carregando=true admin=false isAdmin=false')
+    ).toBeInTheDocument();
 
     await act(async () => b.abrir());
     expect(

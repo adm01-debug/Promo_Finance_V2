@@ -262,7 +262,7 @@ export function calcularStatusAprovacao(
 
 // Status em aberto do CHECK chk_contas_pagar_status — os mesmos em que a linha
 // oferece "Registrar pagamento" (ContasPagarTableRow). pago/cancelado ficam fora.
-const STATUS_EM_ABERTO = new Set(['pendente', 'vencido', 'parcial']);
+export const STATUS_EM_ABERTO = new Set(['pendente', 'vencido', 'parcial']);
 
 /**
  * Separa a seleção do "Marcar como pago" em massa. O lote gravava 'pago' em

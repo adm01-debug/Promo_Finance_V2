@@ -62,6 +62,35 @@ function makeBuilder(table: string): any {
       call.or = expr;
       return chain;
     },
+    // O builder precisa cobrir toda a cadeia do PostgrestFilterBuilder usada
+    // no código (`is`, `neq`, `in`, ...); um método ausente quebra a consulta
+    // com TypeError em vez de devolver o valor mockado.
+    is(col: string, val: unknown) {
+      call.eq.push([col, val]);
+      return chain;
+    },
+    neq(col: string, val: unknown) {
+      call.eq.push([col, val]);
+      return chain;
+    },
+    in(col: string, vals: unknown[]) {
+      call.eq.push([col, vals]);
+      return chain;
+    },
+    gte(col: string, val: unknown) {
+      call.eq.push([col, val]);
+      return chain;
+    },
+    lte(col: string, val: unknown) {
+      call.eq.push([col, val]);
+      return chain;
+    },
+    single() {
+      return chain;
+    },
+    maybeSingle() {
+      return chain;
+    },
     then(resolve: (v: NextResp) => unknown, reject?: (e: unknown) => unknown) {
       const resp = nextResponses.shift() ?? { data: [], error: null, count: 0 };
       return Promise.resolve(resp).then(resolve, reject);

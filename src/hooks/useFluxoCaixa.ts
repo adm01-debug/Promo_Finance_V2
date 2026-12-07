@@ -3,6 +3,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { addDays, format } from 'date-fns';
 import { useAuth } from '@/hooks/useAuth';
 import { exigirEmpresa } from '@/lib/escopoEmpresa';
+import { statusEmAberto } from '@/lib/financeiro/status-titulo';
 import {
   ProjecaoDiaria,
   ProjecaoCenario,
@@ -55,7 +56,7 @@ export function useFluxoCaixaKPIs() {
       let qReceber = supabase
         .from('contas_receber')
         .select('valor, valor_recebido, data_vencimento')
-        .in('status', ['pendente', 'vencido', 'parcial']);
+        .in('status', statusEmAberto('contas_receber'));
       qReceber = qReceber.eq('empresa_id', empresaId);
       const { data: receber, error: errorReceber } = await qReceber;
 
@@ -72,7 +73,7 @@ export function useFluxoCaixaKPIs() {
       let qPagar = supabase
         .from('contas_pagar')
         .select('valor, valor_pago, data_vencimento')
-        .in('status', ['pendente', 'vencido', 'parcial']);
+        .in('status', statusEmAberto('contas_pagar'));
       qPagar = qPagar.eq('empresa_id', empresaId);
       const { data: pagar, error: errorPagar } = await qPagar;
 
@@ -128,7 +129,7 @@ export function useFluxoCaixaProjetado(dias: number = 30) {
         .select('id, valor, valor_recebido, data_vencimento')
         .gte('data_vencimento', hojeStr)
         .lte('data_vencimento', dataFimStr)
-        .in('status', ['pendente', 'vencido', 'parcial']);
+        .in('status', statusEmAberto('contas_receber'));
       qReceber = qReceber.eq('empresa_id', empresaId);
       const { data: receber, error: errorReceber } = await qReceber;
 
@@ -140,7 +141,7 @@ export function useFluxoCaixaProjetado(dias: number = 30) {
         .select('id, valor, valor_pago, data_vencimento')
         .gte('data_vencimento', hojeStr)
         .lte('data_vencimento', dataFimStr)
-        .in('status', ['pendente', 'vencido', 'parcial']);
+        .in('status', statusEmAberto('contas_pagar'));
       qPagar = qPagar.eq('empresa_id', empresaId);
       const { data: pagar, error: errorPagar } = await qPagar;
 

@@ -120,7 +120,7 @@ export function calcularAliquotaIrpfm(rendaTotalAnual: number): number {
   return 0;
 }
 
-function gerarAlertasPF(
+export function gerarAlertasPF(
   proLaboreMensal: number,
   dividendosMensais: number,
   rendaTotalAnual: number

@@ -8,13 +8,15 @@ import { Button } from '@/components/ui/button';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
-import { ArrowDown, AlertTriangle, TrendingDown, Info } from 'lucide-react';
+import { ArrowDown, TrendingDown, Info } from 'lucide-react';
 import {
   calcularIRPFMMensal,
   calcularIRPFMAnual,
   IRPFM_LIMITE_ISENCAO_MENSAL,
 } from '@/lib/tributario';
 import { formatCurrency } from '@/lib/formatters';
+import { ResultadoPf } from '@/components/tributario/pf/ResultadoPf';
+import { gerarAlertasPF, type ResultadoSimulacaoPF } from '@/lib/tributario/pf-vinculada';
 import {
   Dialog,
   DialogContent,
@@ -45,6 +47,40 @@ export default function PfVinculada() {
     );
   }, [linhas]);
 
+  // ResultadoSimulacaoPF para o breakdown do ResultadoPf. IRRF e INSS saem do
+  // detalhe mês a mês (que já recebe o IRRF digitado); proLaboreMensal só é
+  // preenchido na simulação do card comparativo, então não entra no total.
+  const simulacaoPf = useMemo<ResultadoSimulacaoPF>(() => {
+    const irrfDividendos = linhas.reduce((a, l) => a + l.irrf, 0);
+    const dividendosAnuais = resultado.totalDividendos;
+    // O imposto líquido do mês já desconta o IRRF retido; somar as duas parcelas
+    // contaria o mesmo valor duas vezes.
+    const totalTributadoAnual = resultado.totalLiquido + irrfDividendos;
+    return {
+      rendaTotalAnual: dividendosAnuais,
+      proLaboreAnual: 0,
+      dividendosAnuais,
+      outrasRendasAnuais: 0,
+      irpfProLabore: 0,
+      irrfDividendos,
+      outrasRendasTributadas: 0,
+      inss: 0,
+      irpfm: {
+        aplicavel: resultado.totalImposto > 0,
+        aliquotaMinima: dividendosAnuais > 0 ? resultado.totalImposto / dividendosAnuais : 0,
+        baseCalculo: dividendosAnuais,
+        impostoMinimo: resultado.totalImposto,
+        irJaPago: irrfDividendos,
+        complementarDaa: Math.max(0, resultado.totalImposto - irrfDividendos),
+      },
+      totalTributadoAnual,
+      percentualDaRenda: dividendosAnuais > 0 ? (totalTributadoAnual / dividendosAnuais) * 100 : 0,
+      rendaLiquidaAnual: dividendosAnuais - totalTributadoAnual,
+      alertas: gerarAlertasPF(0, dividendosAnuais / 12, dividendosAnuais),
+      baseLegal: 'Lei 15.270/2025',
+    };
+  }, [linhas, resultado]);
+
   const detalheMes = (idx: number) => {
     const l = linhas[idx];
     return calcularIRPFMMensal({ dividendosMensais: l.dividendos, irrfRetido: l.irrf });
@@ -69,6 +105,16 @@ export default function PfVinculada() {
       cargaProLabore,
     };
   }, [linhas, proLaboreMensal, resultado]);
+
+  const otimizacao = useMemo(
+    () => ({
+      melhorProLaboreMensal: proLaboreMensal,
+      melhorCarga: comparativo.totalCenarioBImposto,
+      cargaAtual: comparativo.totalAtualImposto,
+      economia: comparativo.diferenca,
+    }),
+    [proLaboreMensal, comparativo]
+  );
 
   const setLinha = (idx: number, campo: keyof LinhaMes, valor: number) => {
     setLinhas((prev) => prev.map((l, i) => (i === idx ? { ...l, [campo]: valor } : l)));
@@ -206,19 +252,10 @@ export default function PfVinculada() {
                 </tfoot>
               </table>
             </div>
-
-            {resultado.alertas.length > 0 && (
-              <div className="space-y-2 pt-2">
-                {resultado.alertas.map((a, i) => (
-                  <Alert key={i} variant="default">
-                    <AlertTriangle className="h-4 w-4" aria-hidden />
-                    <AlertDescription>{a}</AlertDescription>
-                  </Alert>
-                ))}
-              </div>
-            )}
           </CardContent>
         </Card>
+
+        <ResultadoPf data={simulacaoPf} otimizacao={otimizacao} />
 
         <Card>
           <CardHeader>

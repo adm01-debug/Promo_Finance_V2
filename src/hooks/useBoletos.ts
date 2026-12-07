@@ -3,6 +3,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { registrarEventoFinanceiro } from '@/lib/financeiro/registrarEvento';
 import { notify } from '@/lib/notify';
+import { invalidarContaReceber } from '@/components/contas-receber/invalidarContaReceber';
 import type {
   Boleto,
   NovoBoletoData,
@@ -220,7 +221,7 @@ export function useBoletos() {
         }
       }
 
-      queryClient.invalidateQueries({ queryKey: ['boletos'] });
+      invalidarContaReceber(queryClient);
       notify.ok('Boleto gerado', { description: 'O boleto foi criado com sucesso.' });
     },
     onError: (error: Error) => {
@@ -285,7 +286,7 @@ export function useBoletos() {
       });
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['boletos'] });
+      invalidarContaReceber(queryClient);
       notify.ok('Status atualizado', {
         description: 'O status e rastreio do boleto foram atualizados.',
       });
@@ -318,7 +319,7 @@ export function useBoletos() {
       return result;
     },
     onSuccess: (data) => {
-      queryClient.invalidateQueries({ queryKey: ['boletos'] });
+      invalidarContaReceber(queryClient);
       notify.ok('Sincronizado com Bitrix24', {
         description: `Boleto vinculado ao Bitrix24 (ID: ${data.bitrix_id})`,
       });
@@ -333,7 +334,7 @@ export function useBoletos() {
       if (error) throw error;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['boletos'] });
+      invalidarContaReceber(queryClient);
       notify.ok('Boleto cancelado', { description: 'O boleto foi cancelado com sucesso.' });
     },
     onError: (error: Error) => {

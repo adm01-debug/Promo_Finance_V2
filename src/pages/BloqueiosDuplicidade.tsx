@@ -55,8 +55,7 @@ export default function BloqueiosDuplicidade() {
       return acc;
     }, {}) || {};
   const topSupplier = Object.entries(mostTargeted).sort((a, b) => b[1] - a[1])[0] as
-    | [string, number]
-    | undefined;
+    [string, number] | undefined;
 
   return (
     <div className="relative min-h-screen">
@@ -139,10 +138,13 @@ export default function BloqueiosDuplicidade() {
                 Alertas automáticos em tempo real para cada tentativa de duplicidade bloqueada.
               </p>
               <Button
+                asChild
                 variant="link"
                 className="p-0 h-auto text-primary font-bold gap-1 text-sm hover:gap-2 transition-all"
               >
-                Configurar Canais <ArrowRight className="h-4 w-4" />
+                <Link to="/configuracoes/notificacoes/sino">
+                  Configurar Canais <ArrowRight className="h-4 w-4" />
+                </Link>
               </Button>
             </div>
           </Card>
@@ -157,10 +159,13 @@ export default function BloqueiosDuplicidade() {
                 Motor de integridade que assegura que nenhum pagamento duplicado chegue ao extrato.
               </p>
               <Button
+                asChild
                 variant="link"
                 className="p-0 h-auto text-blue-400 font-bold gap-1 text-sm hover:gap-2 transition-all"
               >
-                Ver Status do Motor <ArrowRight className="h-4 w-4" />
+                <Link to="/conciliacao">
+                  Ver Status do Motor <ArrowRight className="h-4 w-4" />
+                </Link>
               </Button>
             </div>
           </Card>

@@ -16,6 +16,7 @@ import {
   Key,
   Beaker,
   RotateCcw,
+  Workflow,
 } from 'lucide-react';
 import { useUrlTab } from '@/hooks/useUrlTab';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -24,10 +25,12 @@ import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { OpenFinancePanel } from '@/components/integracoes/OpenFinancePanel';
 import { WhatsAppConfigPanel } from '@/components/integracoes/WhatsAppConfigPanel';
+import { BitrixWebhookPanel } from '@/components/integracoes/BitrixWebhookPanel';
 import { DocumentacaoAPI } from '@/components/api/DocumentacaoAPI';
 import { WebhookSimulator } from '@/components/admin/WebhookSimulator';
 import { WebhookReplayPanel } from '@/components/integracoes/WebhookReplayPanel';
 import { Separator } from '@/components/ui/separator';
+import { Link } from 'react-router-dom';
 
 const INTEGRACOES_TABS = [
   'open-finance',
@@ -60,6 +63,7 @@ export default function Integracoes() {
   const integrations = [
     {
       name: 'Bling ERP v3',
+      href: '/bling',
       desc: 'Sincronização de notas, produtos e pedidos',
       status: 'ativo',
       icon: Package,
@@ -67,6 +71,7 @@ export default function Integracoes() {
     },
     {
       name: 'Asaas Pagamentos',
+      href: '/asaas',
       desc: 'Emissão de boletos, pix e cobranças',
       status: 'ativo',
       icon: CreditCard,
@@ -74,6 +79,7 @@ export default function Integracoes() {
     },
     {
       name: 'Bitrix24 CRM',
+      href: '/bitrix24',
       desc: 'Sincronização de contatos e negócios',
       status: 'configurando',
       icon: Link2,
@@ -106,7 +112,11 @@ export default function Integracoes() {
             <p className="text-muted-foreground">Central de comando do ecossistema conectado</p>
           </div>
         </div>
-        <Button className="gap-2">
+        <Button
+          className="gap-2"
+          disabled
+          title="O catálogo de conectores ainda não foi implantado: as quatro integrações disponíveis já estão listadas abaixo."
+        >
           <Plus className="h-4 w-4" /> Nova Integração
         </Button>
       </motion.div>
@@ -133,38 +143,55 @@ export default function Integracoes() {
         variants={itemVariants}
         className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"
       >
-        {integrations.map((int) => (
-          <Card
-            key={int.name}
-            className="group hover:border-primary/50 transition-all cursor-pointer"
-          >
-            <CardContent className="p-4 space-y-3">
-              <div className="flex items-start justify-between">
-                <div
-                  className={`p-2 rounded-lg ${int.status === 'ativo' ? 'bg-success/10 text-success' : 'bg-warning/10 text-warning'}`}
-                >
-                  <int.icon className="h-5 w-5" />
+        {integrations.map((int) => {
+          // Etapa 195 / ACH-UI-07, ACH-UI-05: o card prometia clique (ponteiro
+          // em forma de mão + ícone de abrir no hover) sem nenhum comportamento.
+          // Quem tem tela de destino vira <Link> de verdade (teclado e nova
+          // aba); quem não tem deixa de prometer.
+          const card = (
+            <Card
+              key={int.name}
+              className={`group hover:border-primary/50 transition-all ${int.href ? 'cursor-pointer' : ''}`}
+            >
+              <CardContent className="p-4 space-y-3">
+                <div className="flex items-start justify-between">
+                  <div
+                    className={`p-2 rounded-lg ${int.status === 'ativo' ? 'bg-success/10 text-success' : 'bg-warning/10 text-warning'}`}
+                  >
+                    <int.icon className="h-5 w-5" />
+                  </div>
+                  <Badge
+                    variant={int.status === 'ativo' ? 'success' : 'warning'}
+                    className="text-[10px]"
+                  >
+                    {int.status.toUpperCase()}
+                  </Badge>
                 </div>
-                <Badge
-                  variant={int.status === 'ativo' ? 'success' : 'warning'}
-                  className="text-[10px]"
-                >
-                  {int.status.toUpperCase()}
-                </Badge>
-              </div>
-              <div>
-                <h4 className="font-bold group-hover:text-primary transition-colors">{int.name}</h4>
-                <p className="text-xs text-muted-foreground line-clamp-1">{int.desc}</p>
-              </div>
-              <div className="pt-2 border-t flex items-center justify-between">
-                <span className="text-[10px] font-bold text-muted-foreground uppercase">
-                  {int.category}
-                </span>
-                <ExternalLink className="h-3 w-3 text-muted-foreground opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity" />
-              </div>
-            </CardContent>
-          </Card>
-        ))}
+                <div>
+                  <h4 className="font-bold group-hover:text-primary transition-colors">
+                    {int.name}
+                  </h4>
+                  <p className="text-xs text-muted-foreground line-clamp-1">{int.desc}</p>
+                </div>
+                <div className="pt-2 border-t flex items-center justify-between">
+                  <span className="text-[10px] font-bold text-muted-foreground uppercase">
+                    {int.category}
+                  </span>
+                  {int.href ? (
+                    <ExternalLink className="h-3 w-3 text-muted-foreground opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity" />
+                  ) : null}
+                </div>
+              </CardContent>
+            </Card>
+          );
+          return int.href ? (
+            <Link key={int.name} to={int.href} className="contents">
+              {card}
+            </Link>
+          ) : (
+            card
+          );
+        })}
       </motion.div>
 
       <Separator className="opacity-50" />
@@ -181,6 +208,9 @@ export default function Integracoes() {
             </TabsTrigger>
             <TabsTrigger value="api-docs" className="gap-2 rounded-lg">
               <Code2 className="h-4 w-4" /> API & Webhooks
+            </TabsTrigger>
+            <TabsTrigger value="bitrix" className="gap-2 rounded-lg">
+              <Workflow className="h-4 w-4" /> Bitrix24
             </TabsTrigger>
             <TabsTrigger value="credentials" className="gap-2 rounded-lg">
               <Key className="h-4 w-4" /> Credenciais
@@ -205,6 +235,10 @@ export default function Integracoes() {
             <DocumentacaoAPI />
           </TabsContent>
 
+          <TabsContent value="bitrix" className="space-y-6">
+            <BitrixWebhookPanel />
+          </TabsContent>
+
           <TabsContent value="credentials">
             <Card className="border-border/50">
               <CardHeader>
@@ -222,7 +256,12 @@ export default function Integracoes() {
                   <p className="text-sm text-muted-foreground">
                     As credenciais são protegidas por criptografia de nível militar AES-256-GCM.
                   </p>
-                  <Button variant="outline" className="mt-4 gap-2">
+                  <Button
+                    variant="outline"
+                    className="mt-4 gap-2"
+                    disabled
+                    title="A rotação de chaves master ainda não foi implantada; nenhuma chave é rotacionada por este botão."
+                  >
                     <RefreshCw className="h-4 w-4" /> Rotacionar Chaves Master
                   </Button>
                 </div>

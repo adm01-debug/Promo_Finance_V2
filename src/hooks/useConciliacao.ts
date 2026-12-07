@@ -9,6 +9,7 @@ import type { TablesInsert, Tables, Json } from '@/integrations/supabase/types';
 import { registrarEventoFinanceiroOrThrow } from '@/lib/financeiro/registrarEvento';
 import { toISOLocal } from '@/lib/formatters';
 import { mustSucceed } from '@/lib/supabase-write';
+import { invalidarContaReceber } from '@/components/contas-receber/invalidarContaReceber';
 
 interface ConfirmarConciliacaoParams {
   transacaoId: string;
@@ -125,9 +126,9 @@ export function useConciliacao() {
       }
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['transacoes-bancarias'] });
+      queryClient.invalidateQueries({ queryKey: ['conciliacao'] });
       queryClient.invalidateQueries({ queryKey: ['contas-pagar'] });
-      queryClient.invalidateQueries({ queryKey: ['contas-receber'] });
+      invalidarContaReceber(queryClient);
       toastReconciliationSuccess(1);
     },
     onError: (error) => {
@@ -155,7 +156,7 @@ export function useConciliacao() {
       return data;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['transacoes-bancarias'] });
+      queryClient.invalidateQueries({ queryKey: ['conciliacao'] });
     },
     onError: (error) => {
       logger.error('[useConciliacao] Erro ao inserir transação:', error);
@@ -183,7 +184,7 @@ export function useConciliacao() {
       return data;
     },
     onSuccess: (data) => {
-      queryClient.invalidateQueries({ queryKey: ['transacoes-bancarias'] });
+      queryClient.invalidateQueries({ queryKey: ['conciliacao'] });
       toastImportSuccess(data?.length || 0, 'transações');
     },
     onError: (error) => {
@@ -257,9 +258,9 @@ export function useConciliacao() {
       await invokeEdge('conciliacao-proxy', { action: 'desfazer', transacaoId });
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['transacoes-bancarias'] });
+      queryClient.invalidateQueries({ queryKey: ['conciliacao'] });
       queryClient.invalidateQueries({ queryKey: ['contas-pagar'] });
-      queryClient.invalidateQueries({ queryKey: ['contas-receber'] });
+      invalidarContaReceber(queryClient);
       toast.success('Conciliação desfeita com sucesso');
     },
     onError: (error) => {
@@ -295,7 +296,7 @@ export function useTransacoesBancarias(contaBancariaId?: string) {
 
   return {
     fetchTransacoes,
-    invalidate: () => queryClient.invalidateQueries({ queryKey: ['transacoes-bancarias'] }),
+    invalidate: () => queryClient.invalidateQueries({ queryKey: ['conciliacao'] }),
   };
 }
 

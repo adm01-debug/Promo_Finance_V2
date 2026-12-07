@@ -31,6 +31,7 @@ import {
   ordenarContasPagar,
   calcularStatusAprovacao,
   separarBaixaEmMassa,
+  STATUS_EM_ABERTO,
 } from './useContasPagarLogic.calculos';
 
 export function useContasPagarLogic() {
@@ -144,7 +145,10 @@ export function useContasPagarLogic() {
     isPending: carregandoSolicitacoes,
     isError: erroSolicitacoes,
   } = useQuery({
-    queryKey: ['solicitacoes-aprovacao-detalhes'],
+    // Aninhada sob a raiz ['solicitacoes-aprovacao'] que as mutations de
+    // useAprovacoes/financial-actions já invalidam por prefixo — mesmo padrão de
+    // useTotaisFinanceiros.ts:30-39. Nenhum onSuccess precisa ser tocado.
+    queryKey: ['solicitacoes-aprovacao', 'detalhes'],
     queryFn: async () => {
       const { data, error } = await supabase
         .from('solicitacoes_aprovacao')
@@ -258,8 +262,14 @@ export function useContasPagarLogic() {
       onDelete: async () => {
         await deleteMutation.mutateAsync(contaBackup.id);
       },
-      onRestore: async () => {
-        // No specific restore logic needed as undo is handled by the component
+      onRestore: async (item) => {
+        // O DELETE é diferido (onConfirm do toast). Desfazer antes disso só
+        // precisa garantir que a linha está ativa.
+        const { error } = await supabase
+          .from('contas_pagar')
+          .update({ deleted_at: null })
+          .eq('id', item.id);
+        if (error) throw error;
         queryClient.invalidateQueries({ queryKey: ['contas-pagar'] });
       },
     });
@@ -396,13 +406,18 @@ export function useContasPagarLogic() {
     bulkActionsHook.executeBulkAction(
       async (id) => {
         const conta = selecionadas.get(id);
-        await updateMutation.mutateAsync({
-          id,
-          expected_updated_at: conta?.updated_at ?? null,
-          status: 'pago',
-          data_pagamento: todayISOLocal(),
-          valor_pago: conta?.valor || 0,
+        // O pagamento entra pelo caixa e o banco deriva valor_pago e status
+        // (etapa 121/122). O lock otimista continua: a versão vista na seleção
+        // vai como p_expected_updated_at, e o banco recusa com conflito_versao
+        // se alguém mexeu no título nesse meio-tempo.
+        const { error } = await supabase.rpc('registrar_pagamento_titulo', {
+          p_conta_pagar_id: id,
+          p_valor: conta?.valor || 0,
+          p_data: todayISOLocal(),
+          p_observacoes: 'Baixa em massa',
+          p_expected_updated_at: conta?.updated_at ?? undefined,
         });
+        if (error) throw error;
       },
       {
         showProgress: true,
@@ -416,6 +431,21 @@ export function useContasPagarLogic() {
   const handleBulkCancel = () => {
     const selecionadas = snapshotOuToast();
     if (!selecionadas) return;
+    // Etapa 100: o gatilho trg_contas_pagar_transicao_status recusa sair de
+    // 'pago'/'cancelado'. Sem pular as não elegíveis o lote vira uma pilha de
+    // erros por item. Mesmo padrão do handleBulkMarkAsPaid (separarBaixaEmMassa).
+    const elegiveis: string[] = [];
+    const puladasStatus: string[] = [];
+    for (const [id, conta] of selecionadas) {
+      if (conta.status && STATUS_EM_ABERTO.has(conta.status)) elegiveis.push(id);
+      else puladasStatus.push(id);
+    }
+    if (elegiveis.length === 0) {
+      toast.error('Nenhum título pode ser cancelado', {
+        description: 'Só títulos em aberto (pendente, vencido ou parcial) podem ser cancelados.',
+      });
+      return;
+    }
     bulkActionsHook.executeBulkAction(
       async (id) => {
         await updateMutation.mutateAsync({
@@ -424,7 +454,14 @@ export function useContasPagarLogic() {
           status: 'cancelado',
         });
       },
-      { showProgress: true, continueOnError: true }
+      {
+        showProgress: true,
+        continueOnError: true,
+        ids: elegiveis,
+        resumoExtra: puladasStatus.length
+          ? `${puladasStatus.length} pulado(s): já pago ou cancelado`
+          : undefined,
+      }
     );
   };
 

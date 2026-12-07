@@ -98,3 +98,17 @@ export function calcularKpisContasReceber(allContas: ContaReceberKpi[]) {
     totalVencidoAnterior: undefined as number | undefined,
   };
 }
+
+/**
+ * Etapa 101 — matriz de transição de status de contas_receber
+ * (private.contas_receber_transicao_status). A UI usa isto para não mandar
+ * para o banco um UPDATE que o gatilho vai recusar.
+ */
+const STATUS_PARA_RECEBER = new Set(['pendente', 'vencido', 'atrasado', 'parcial', 'em_acordo']);
+const STATUS_PARA_CANCELAR = new Set(['pendente', 'vencido', 'atrasado', 'parcial', 'em_acordo']);
+
+export const statusAceitaBaixa = (status: string | null | undefined): boolean =>
+  !!status && STATUS_PARA_RECEBER.has(status);
+
+export const statusAceitaCancelamento = (status: string | null | undefined): boolean =>
+  !!status && STATUS_PARA_CANCELAR.has(status);
