@@ -14,10 +14,13 @@ on:
   pull_request:
     types: [opened, synchronize, reopened]
     branches: [main]
+    # 'Analyze TypeScript' é required check no branch protection. Se o filtro
+    # de paths excluir a PR, o check nunca é criado e o merge fica travado
+    # (deadlock em toda PR que não toca src/). Por isso workflows entram aqui.
     paths:
       - 'src/**'
       - 'supabase/functions/**'
-      - '.github/workflows/codeql.yml'
+      - '.github/workflows/**'
   schedule:
     # Toda segunda-feira às 03:17 UTC — fora dos horários de pico do runner.
     - cron: '17 3 * * 1'
