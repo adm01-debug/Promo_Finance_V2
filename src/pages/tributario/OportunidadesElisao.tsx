@@ -15,6 +15,7 @@ import { HistoricoTab } from './oportunidades-elisao/HistoricoTab';
 import { AuditoriaTab } from './oportunidades-elisao/AuditoriaTab';
 import { AlertasTab } from './oportunidades-elisao/AlertasTab';
 import { AcoesTab } from './oportunidades-elisao/AcoesTab';
+import { CatalogoEstrategiasTab } from './oportunidades-elisao/catalogo/CatalogoEstrategiasTab';
 
 export default function OportunidadesElisao() {
   const { data: empresas = [] } = useAllEmpresas();
@@ -130,12 +131,13 @@ export default function OportunidadesElisao() {
       />
 
       <Tabs defaultValue="analise">
-        <TabsList className="grid w-full grid-cols-2 lg:grid-cols-5">
+        <TabsList className="grid w-full grid-cols-2 lg:grid-cols-6">
           <TabsTrigger value="analise">Análise atual</TabsTrigger>
           <TabsTrigger value="historico">Estratégias ({oportunidadesSalvas.length})</TabsTrigger>
           <TabsTrigger value="auditoria">Auditoria ({creditosAuditoria.length})</TabsTrigger>
           <TabsTrigger value="alertas">Alertas ({alertas.length})</TabsTrigger>
           <TabsTrigger value="acoes">Ações Bitrix ({tarefasAcionaveis.length})</TabsTrigger>
+          <TabsTrigger value="catalogo">Catálogo de estratégias</TabsTrigger>
         </TabsList>
 
         <AnaliseTab relatorio={relatorio} catalogo={catalogo} />
@@ -147,6 +149,7 @@ export default function OportunidadesElisao() {
         />
         <AlertasTab alertas={alertas} />
         <AcoesTab tarefasAcionaveis={tarefasAcionaveis} sincronizarBitrix={sincronizarBitrix} />
+        <CatalogoEstrategiasTab />
       </Tabs>
     </div>
   );
