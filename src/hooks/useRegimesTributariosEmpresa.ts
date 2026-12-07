@@ -14,7 +14,6 @@ const SEM_LINHAS =
 
 export function useRegimesTributariosEmpresa(empresaId?: string | null) {
   const queryClient = useQueryClient();
-  const chaveLista = ['regimes-tributarios', empresaId] as const;
   const chaveEmpresa = ['empresa-regime-tributario', empresaId] as const;
 
   const lista = useQuery({
