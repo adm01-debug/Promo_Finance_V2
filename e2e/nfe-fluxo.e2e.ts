@@ -1,7 +1,6 @@
 import { test, expect } from '@playwright/test';
 import {
   CHAVES_ACESSO,
-  makeCertificado,
   makeNfe,
   makeSugestaoContaPagar,
   makeSugestoesResponse,
@@ -33,9 +32,6 @@ test.describe('Fluxo NF-e (upload → manifestar → vincular financeiro)', () =
           data_emissao: new Date().toISOString(),
         }),
       ],
-      // Manifestar exige certificado A1 ativo (a tela desabilita o botão sem
-      // ele); este cenário é sobre o fluxo com certificado presente.
-      certificados: [makeCertificado()],
     });
     await mockEdgeFunctions(page);
     await autenticarOffline(page);

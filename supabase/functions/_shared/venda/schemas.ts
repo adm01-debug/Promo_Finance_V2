@@ -10,11 +10,7 @@ export const VendaAprovadaSchema = z
         pedido_id: z.string().min(1).max(64),
         pedido_numero: z.string().max(64).optional().nullable(),
         valor_total: z.union([z.number().nonnegative(), z.string()]),
-        vencimento: z
-          .string()
-          .regex(/^\d{4}-\d{2}-\d{2}$/)
-          .optional()
-          .nullable(),
+        vencimento: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional().nullable(),
         cliente: z
           .object({
             nome: z.string().max(200).optional().nullable(),

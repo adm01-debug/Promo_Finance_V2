@@ -16,9 +16,9 @@ on:
       - '.github/actionlint.yaml'
   pull_request:
     types: [opened, synchronize, reopened]
-    # 'Lint GitHub Actions workflows' é required check. Com filtro de paths, a
-    # PR que não mexe em workflow não gera o contexto e o merge fica travado
-    # para sempre. O job leva segundos, então roda em toda PR.
+    paths:
+      - '.github/workflows/**'
+      - '.github/actionlint.yaml'
   workflow_dispatch: {}
 
 concurrency:

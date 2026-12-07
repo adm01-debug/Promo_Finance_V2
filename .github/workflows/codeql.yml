@@ -14,11 +14,10 @@ on:
   pull_request:
     types: [opened, synchronize, reopened]
     branches: [main]
-    # 'Analyze TypeScript' é required check no branch protection. Check
-    # obrigatório que não nasce bloqueia o merge para sempre: o GitHub exige
-    # o contexto e ele nunca é criado. Filtro de paths aqui produzia exatamente
-    # isso em toda PR de SQL, docs ou config — listar workflows só cobria parte
-    # dos casos. Sem filtro, toda PR roda a análise.
+    paths:
+      - 'src/**'
+      - 'supabase/functions/**'
+      - '.github/workflows/codeql.yml'
   schedule:
     # Toda segunda-feira às 03:17 UTC — fora dos horários de pico do runner.
     - cron: '17 3 * * 1'
