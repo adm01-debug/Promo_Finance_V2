@@ -11,6 +11,7 @@ import {
 } from '@/components/ui/select';
 import { useConsultaUF } from '@/hooks/useConsultaTributaria';
 import { MatchBadge } from './MatchBadge';
+import { BeneficiosUFLista } from '@/components/tributario/consulta-rapida/BeneficiosUFLista';
 import { OfflineBadge } from '@/components/tributario/consulta-rapida/OfflineBadge';
 import { ResultBlock } from '@/components/tributario/consulta-rapida/shared';
 import { UFS } from './ufs';
@@ -151,9 +152,9 @@ export function ConsultaUFTab() {
           isLoading={query.isLoading}
           error={query.error}
           isEmpty={!d?.beneficios_fiscais?.length}
+          emptyLabel="Nenhum benefício fiscal vigente cadastrado para a UF."
         >
-          <p className="text-2xl font-semibold">{d?.beneficios_fiscais?.length ?? 0}</p>
-          <p className="text-xs text-muted-foreground">incentivos mapeados</p>
+          <BeneficiosUFLista itens={d?.beneficios_fiscais ?? []} />
         </ResultBlock>
         <ResultBlock
           title="ISS municipal"
