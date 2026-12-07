@@ -5,6 +5,20 @@
 -- quando houver mais de uma. Tabelas sem empresa_id herdam o escopo do pai pela FK. Só ALTER POLICY (sem DROP).
 
 -- alertas (vigia de saúde)
+-- A policy foi criada direto em produção (fora do histórico versionado), por isso o replay do zero
+-- precisa criá-la antes do ALTER. Em produção o IF NOT EXISTS é no-op.
+DO $$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_policies
+                 WHERE schemaname = 'public' AND tablename = 'alertas'
+                   AND policyname = 'Admins podem ver alertas do vigia de saude') THEN
+    CREATE POLICY "Admins podem ver alertas do vigia de saude" ON public.alertas
+      FOR SELECT TO authenticated
+      USING (tipo = 'monitor_health' AND has_role((SELECT auth.uid()), 'admin'::app_role)
+             AND (empresa_id IS NULL OR empresa_acessivel(empresa_id)));
+  END IF;
+END $$;
+
 ALTER POLICY "Admins podem ver alertas do vigia de saude" ON public.alertas
   USING (tipo = 'monitor_health' AND has_role((SELECT auth.uid()), 'admin'::app_role)
          AND (empresa_id IS NULL OR empresa_acessivel(empresa_id)));
@@ -34,7 +48,8 @@ ALTER POLICY "asaas_sync_admin_all" ON public.asaas_sync_queue
   WITH CHECK (has_role((SELECT auth.uid()), 'admin'::app_role)
          AND EXISTS (SELECT 1 FROM public.asaas_payments p WHERE p.id = asaas_sync_queue.asaas_payment_id AND empresa_acessivel(p.empresa_id)));
 
--- bling_webhook_events
+-- bling_webhook_events (coluna criada fora do histórico versionado; no-op em produção)
+ALTER TABLE public.bling_webhook_events ADD COLUMN IF NOT EXISTS empresa_id uuid;
 ALTER POLICY "bling_webhook_events_admin_select" ON public.bling_webhook_events
   USING (has_role((SELECT auth.uid()), 'admin'::app_role) AND (empresa_id IS NULL OR empresa_acessivel(empresa_id)));
 
@@ -54,7 +69,8 @@ ALTER POLICY "Admins can manage stages" ON public.regua_cobranca_etapas
          AND EXISTS (SELECT 1 FROM public.regua_cobranca r WHERE r.id = regua_cobranca_etapas.regua_id
                      AND (r.empresa_id IS NULL OR empresa_acessivel(r.empresa_id))));
 
--- security_alerts
+-- security_alerts (coluna criada fora do histórico versionado; no-op em produção)
+ALTER TABLE public.security_alerts ADD COLUMN IF NOT EXISTS empresa_id uuid;
 ALTER POLICY "security_alerts_admin_all" ON public.security_alerts
   USING (has_role((SELECT auth.uid()), 'admin'::app_role) AND (empresa_id IS NULL OR empresa_acessivel(empresa_id)))
   WITH CHECK (has_role((SELECT auth.uid()), 'admin'::app_role) AND (empresa_id IS NULL OR empresa_acessivel(empresa_id)));
