@@ -26,6 +26,12 @@ vi.mock('sonner', () => ({
   toast: { success: vi.fn(), error: vi.fn(), info: vi.fn(), warning: vi.fn() },
 }));
 
+// useAsaasFila (dentro de useAsaas) lê o papel para decidir se consulta
+// `asaas_sync_queue`, que só tem policy para admin.
+vi.mock('@/hooks/useAuth', () => ({
+  useAuth: () => ({ isAdmin: false, user: null, empresaId: null }),
+}));
+
 vi.mock('@/lib/edge-function-error', () => ({
   // A fronteira real: invokeAsaas -> invokeEdge('asaas-proxy', { action, data }).
   invokeEdge: vi.fn(),

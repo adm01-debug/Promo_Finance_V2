@@ -1,5 +1,6 @@
 {
     "anon": [
+        "is_user_locked",
         "resolve_sso_providers_for_domain"
     ],
     "authenticated": [
