@@ -31,6 +31,7 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { ContaReceberFormFields } from './ContaReceberFormFields';
 import { AnexoList } from '@/components/financeiro/AnexoList';
+import { CamposPersonalizados } from '@/components/custom-fields/CamposPersonalizados';
 
 const contaReceberSchema = z.object({
   cliente_id: z.string().optional(),
@@ -402,6 +403,8 @@ export function ContaReceberForm({ open, onOpenChange, conta }: ContaReceberForm
                     <AnexoList entidadeId={conta.id} entidadeTipo="contas_receber" />
                   </div>
                 )}
+
+                <CamposPersonalizados entityType="contas_receber" registro={conta} />
               </div>
 
               <div className="flex justify-end gap-3 pt-4 border-t">
