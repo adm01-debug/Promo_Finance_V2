@@ -265,11 +265,13 @@ export function AuditTrailDialog({
   onClose,
   paymentId,
   logs,
+  isLoading = false,
 }: {
   isOpen: boolean;
   onClose: () => void;
   paymentId: string | null;
   logs: AuditTrailLog[];
+  isLoading?: boolean;
 }) {
   const filtered = logs.filter((a) => a.payment_id === paymentId);
   return (
@@ -299,7 +301,7 @@ export function AuditTrailDialog({
           ))}
           {filtered.length === 0 && (
             <p className="text-sm text-center text-muted-foreground py-4">
-              Nenhum evento registrado ainda.
+              {isLoading ? 'Carregando...' : 'Nenhum evento registrado ainda.'}
             </p>
           )}
         </div>

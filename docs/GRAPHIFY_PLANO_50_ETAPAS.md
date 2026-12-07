@@ -246,11 +246,12 @@ Uma etapa só muda para concluída com artefato e comando/evidência verificáve
 - [x] **021 — Mapear migrations sem executá-las.** P1 · responsável: DBA · depende: 019.
   Ler DDL de forma segura; separar criação, alteração, remoção e estado histórico, sem aplicar SQL.
   **Aceite:** parser testado com comentários, dollar quoting, overloads e migrations repetidas; falhas visíveis.
-- [ ] **022 — Inventariar o catálogo canônico somente leitura.** P0 · responsável: DBA/segurança · depende: 021.
+- [x] **022 — Inventariar o catálogo canônico somente leitura.** P0 · responsável: DBA/segurança · depende: 021.
   Exigir acesso de leitura verificado ao projeto `bwwbeyolnnzppeuhgkcd`; inventariar schemas, tabelas,
   colunas, constraints, índices, RLS/policies, funções, triggers, views, enums, extensões, privilégios,
   jobs e migrations. Não copiar registros financeiros nem comandos de cron com segredos sem redação.
   **Aceite:** cobertura por categoria e permissões insuficientes explícitas; nenhum write ou DDL.
+  **Feito em 2026-12-07** — `docs/auditoria/INVENTARIO_CATALOGO_CANONICO_2026-12-07.md`. 273 tabelas com RLS em 100%, 586 policies, 228 funções (todas com `search_path` fixo), 192 triggers, 43 crons. Zero escrita para `anon`, zero policy permissiva. Achado para a regra 8: `fn_audit_tributario()` é trigger function com `EXECUTE` para `anon`.
 - [ ] **023 — Comparar origem e destino sem confundir intenção com perda.** P0 · responsável: DBA/arquitetura · depende: 022.
   Se houver acesso aprovado à origem, comparar assinaturas qualificadas, definições e decisões ADR.
   **Aceite:** diferenças classificadas como intencionais, divergentes ou indeterminadas, com evidência de ambos os lados.
