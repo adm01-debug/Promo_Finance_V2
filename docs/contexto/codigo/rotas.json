@@ -10603,6 +10603,7 @@
     "useAuth",
     "useContext",
     "useCriarEmpresa",
+    "useEstrategiasElisaoCatalogoAdmin",
     "useExcluirEmpresa",
     "useMemo",
     "useMotionValue",
@@ -10621,6 +10622,7 @@
     "useAtualizarEmpresa",
     "useAuth",
     "useCriarEmpresa",
+    "useEstrategiasElisaoCatalogoAdmin",
     "useExcluirEmpresa",
     "useOportunidadesElisao",
     "useReativarEmpresa"
@@ -10636,6 +10638,7 @@
     "elisao_creditos_auditoria",
     "elisao_tarefas_acionaveis",
     "empresas",
+    "estrategias_elisao",
     "estrategias_elisao_catalogo",
     "faixas_simples_nacional",
     "faturamento_mensal",
@@ -10658,9 +10661,10 @@
    "papeis": [
     "alert",
     "button",
-    "progressbar"
+    "progressbar",
+    "status"
    ],
-   "arquivos_puxados": 93
+   "arquivos_puxados": 107
   },
   {
    "protegida": true,

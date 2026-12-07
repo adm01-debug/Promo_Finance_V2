@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e45f71c3091013d85e2bdad8a4fdf9b54934052b",
+  "commit": "9d5aad0f7c9d4925b2f335cc3e84423e6a4e832f",
   "branch": "main",
-  "data_commit": "2026-12-07T14:16:56Z",
+  "data_commit": "2026-12-07T14:18:21Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "9d5aad0",
+    "data": "2026-12-07",
+    "assunto": "feat: aba \"Catálogo de estratégias\" em Oportunidades de Elisão (estrategias_elisao) (#811)"
+   },
    {
     "sha": "e45f71c",
     "data": "2026-12-07",
@@ -126,14 +131,9 @@
     "sha": "763a0d3",
     "data": "2026-12-06",
     "assunto": "feat: telas prontas de admin e financeiro passam a aparecer no menu (#765)"
-   },
-   {
-    "sha": "9bcbf0a",
-    "data": "2026-12-06",
-    "assunto": "feat: tela para reprocessar webhooks que falharam (webhook-replay) (#764)"
    }
   ],
-  "arquivos_mudados_7d": 1205,
+  "arquivos_mudados_7d": 1217,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -144,12 +144,12 @@
     "mudancas": 188
    },
    {
-    "pasta": "src/components/ui",
-    "mudancas": 166
+    "pasta": "src/pages/tributario",
+    "mudancas": 167
    },
    {
-    "pasta": "src/pages/tributario",
-    "mudancas": 157
+    "pasta": "src/components/ui",
+    "mudancas": 166
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 138
+    "mudancas": 139
    },
    {
     "pasta": "src/components/reforma-tributaria",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4571,
-  "arquivos_codigo": 2924,
-  "linhas_codigo": 513344,
+  "arquivos_total": 4582,
+  "arquivos_codigo": 2935,
+  "linhas_codigo": 514782,
   "rotas": 132,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
   "modulos": 131,
-  "componentes": 1023,
-  "hooks": 309,
+  "componentes": 1027,
+  "hooks": 310,
   "edge_functions": 114,
   "tabelas": 323,
   "migrations": 1122,
   "cron_jobs": 30,
-  "testes": 765,
+  "testes": 768,
   "workflows": 20,
   "scripts": 119,
   "docs_md": 240
@@ -695,8 +695,8 @@
    "linhas": 712
   },
   "src/hooks": {
-   "arquivos": 412,
-   "linhas": 60534
+   "arquivos": 414,
+   "linhas": 60722
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -715,8 +715,8 @@
    "linhas": 68
   },
   "src/pages": {
-   "arquivos": 289,
-   "linhas": 49184
+   "arquivos": 298,
+   "linhas": 50434
   },
   "src/routes": {
    "arquivos": 19,

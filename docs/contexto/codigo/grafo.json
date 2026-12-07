@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2168,
- "arestas": 9397,
+ "nos": 2176,
+ "arestas": 9435,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 554
+   "importado_por": 556
   },
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -14,15 +14,15 @@
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 471
+   "importado_por": 473
   },
   {
    "arquivo": "src/lib/formatters.ts",
-   "importado_por": 370
+   "importado_por": 371
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 344
+   "importado_por": 345
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -30,19 +30,19 @@
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 233
+   "importado_por": 235
   },
   {
    "arquivo": "src/components/ui/select.tsx",
-   "importado_por": 181
+   "importado_por": 183
   },
   {
    "arquivo": "src/components/ui/label.tsx",
-   "importado_por": 176
+   "importado_por": 177
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 150
+   "importado_por": 152
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
@@ -50,11 +50,11 @@
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
-   "importado_por": 137
+   "importado_por": 138
   },
   {
    "arquivo": "src/components/ui/table.tsx",
-   "importado_por": 136
+   "importado_por": 137
   },
   {
    "arquivo": "supabase/functions/_shared/edge-observability.ts",
@@ -70,7 +70,7 @@
   },
   {
    "arquivo": "src/components/ui/tabs.tsx",
-   "importado_por": 94
+   "importado_por": 96
   },
   {
    "arquivo": "src/components/ui/alert.tsx",
@@ -90,7 +90,7 @@
   },
   {
    "arquivo": "src/components/ui/switch.tsx",
-   "importado_por": 76
+   "importado_por": 77
   },
   {
    "arquivo": "src/components/ui/scroll-area.tsx",
@@ -121,12 +121,12 @@
    "importado_por": 51
   },
   {
-   "arquivo": "supabase/functions/_shared/zod.ts",
+   "arquivo": "src/components/ui/textarea.tsx",
    "importado_por": 51
   },
   {
-   "arquivo": "src/components/ui/textarea.tsx",
-   "importado_por": 50
+   "arquivo": "supabase/functions/_shared/zod.ts",
+   "importado_por": 51
   },
   {
    "arquivo": "src/components/ui/separator.tsx",
@@ -134,7 +134,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "importado_por": 47
+   "importado_por": 48
   },
   {
    "arquivo": "src/components/ui/dropdown-menu.tsx",
@@ -150,7 +150,7 @@
   },
   {
    "arquivo": "src/components/ui/checkbox.tsx",
-   "importado_por": 31
+   "importado_por": 32
   },
   {
    "arquivo": "src/lib/tributario/types.ts",
@@ -287,7 +287,7 @@
   },
   {
    "modulo": "hooks",
-   "depende_de": 25,
+   "depende_de": 26,
    "importado_por": 70
   },
   {
@@ -346,6 +346,11 @@
    "importado_por": 2
   },
   {
+   "modulo": "pages/tributario",
+   "depende_de": 11,
+   "importado_por": 2
+  },
+  {
    "modulo": "components/conciliacao",
    "depende_de": 8,
    "importado_por": 4
@@ -374,11 +379,6 @@
    "modulo": "contexts",
    "depende_de": 2,
    "importado_por": 10
-  },
-  {
-   "modulo": "pages/tributario",
-   "depende_de": 11,
-   "importado_por": 1
   }
  ],
  "arestas_em": "docs/contexto/codigo/grafo-arestas.json"

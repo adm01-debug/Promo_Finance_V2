@@ -786,7 +786,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 341,
+   "usado_por": 342,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
@@ -865,7 +865,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 45,
+   "usado_por": 46,
    "usado_por_modulos": [
     "components/centros-custo",
     "components/cobranca",
@@ -2721,7 +2721,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 363,
+   "usado_por": 364,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",

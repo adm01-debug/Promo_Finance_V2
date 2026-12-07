@@ -7166,9 +7166,9 @@
   },
   {
    "modulo": "hooks",
-   "arquivos": 260,
+   "arquivos": 261,
    "testes": 11,
-   "linhas": 40058,
+   "linhas": 40139,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -7382,6 +7382,7 @@
     "useEmpresas",
     "useEntregasObrigacoes",
     "useEnviarBitrix24Tributario",
+    "useEstrategiasElisaoCatalogoAdmin",
     "useEtapasCobranca",
     "useEvidenciasPacotes",
     "useExcluirCentroCusto",
@@ -7838,6 +7839,7 @@
     "useReativarEmpresa",
     "useEntregasObrigacoes",
     "useRegistrarEntregaObrigacao",
+    "useEstrategiasElisaoCatalogoAdmin",
     "useEvidenciasPacotes",
     "useExpertActions",
     "useExpertContext",
@@ -8263,6 +8265,7 @@
     "empresas",
     "empresas_certificados",
     "entregas_obrigacoes",
+    "estrategias_elisao",
     "estrategias_elisao_catalogo",
     "evidencias_pacotes",
     "execucoes_cobranca",
@@ -8594,6 +8597,7 @@
      "empresas",
      "empresas_certificados",
      "entregas_obrigacoes",
+     "estrategias_elisao",
      "estrategias_elisao_catalogo",
      "evidencias_pacotes",
      "execucoes_cobranca",
@@ -8839,6 +8843,7 @@
     "lib/sso",
     "lib/tributario",
     "pages",
+    "pages/tributario",
     "types"
    ],
    "pacotes_externos": [
@@ -8856,7 +8861,7 @@
   {
    "modulo": "hooks/__tests__",
    "arquivos": 0,
-   "testes": 99,
+   "testes": 100,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -12566,9 +12571,9 @@
   },
   {
    "modulo": "pages/tributario",
-   "arquivos": 87,
-   "testes": 4,
-   "linhas": 12817,
+   "arquivos": 94,
+   "testes": 6,
+   "linhas": 13726,
    "itens_menu": [],
    "telas": [
     "/tributario",
@@ -12615,7 +12620,7 @@
     "/tributario/split-payment"
    ],
    "rotas_http": [],
-   "componentes": 73,
+   "componentes": 77,
    "hooks_locais": [
     "useAlertasTributarios",
     "useAllEmpresas",
@@ -12661,6 +12666,7 @@
     "useEmpresaScope",
     "useEntregasObrigacoes",
     "useEnviarBitrix24Tributario",
+    "useEstrategiasElisaoCatalogoAdmin",
     "useExcluirEmpresa",
     "useExcluirNotaFiscalOCR",
     "useExportarSped",
@@ -12756,6 +12762,7 @@
     "empresas",
     "empresas_certificados",
     "entregas_obrigacoes",
+    "estrategias_elisao",
     "estrategias_elisao_catalogo",
     "faixas_simples_nacional",
     "faturamento_mensal",
@@ -12850,6 +12857,7 @@
     "rpcs": []
    },
    "importado_por_outros_modulos": [
+    "hooks",
     "routes"
    ],
    "depende_de_modulos": [
@@ -12872,7 +12880,8 @@
     "lucide-react",
     "react-router-dom",
     "recharts",
-    "sonner"
+    "sonner",
+    "zod"
    ]
   },
   {
@@ -13102,6 +13111,7 @@
     "useEmpresas",
     "useEntregasObrigacoes",
     "useEnviarBitrix24Tributario",
+    "useEstrategiasElisaoCatalogoAdmin",
     "useEtapasCobranca",
     "useEvidenciasPacotes",
     "useExcluirCentroCusto",
@@ -13542,6 +13552,7 @@
     "empresas",
     "empresas_certificados",
     "entregas_obrigacoes",
+    "estrategias_elisao",
     "estrategias_elisao_catalogo",
     "eventos_contabilizacao_log",
     "evidencias_pacotes",

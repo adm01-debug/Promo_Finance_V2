@@ -7,11 +7,11 @@
   ],
   "componentes": [
    "src/components (805)",
-   "src/pages (211)",
+   "src/pages (215)",
    "src/hooks (3)"
   ],
   "hooks": [
-   "src/hooks (272)",
+   "src/hooks (273)",
    "src/components (28)",
    "src/pages (5)"
   ],
@@ -21,7 +21,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (508)",
+   "co-localizado (__tests__) (511)",
    "outro (133)",
    "co-localizado (*.test) (79)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 40,
  "extensao_componentes": [
-  ".tsx (1023)"
+  ".tsx (1027)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: aba \"Catálogo de estratégias\" em Oportunidades de Elisão (estrategias_elisao) (#811)",
    "feat: listagem e gestão das notas fiscais OCR no dashboard tributário (#812)",
    "feat: detalhe por tributo na simulação de elisão fiscal (#809)",
    "fix: escopo por empresa nas 12 policies de papel global (gate_25) (#808)",
-   "fix(financeiro): trava o PIX a fornecedor na chave validada e na alçada (#772)",
-   "docs(qa): marca as etapas 025, 031, 041, 062, 067 e 069 como concluida (#806)"
+   "fix(financeiro): trava o PIX a fornecedor na chave validada e na alçada (#772)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

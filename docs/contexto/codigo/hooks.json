@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 309,
+ "total": 310,
  "hooks": [
   {
    "arquivo": "src/components/admin/anomalia-preferences/useSaveAnomaliaPreferences.ts",
@@ -2042,7 +2042,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 132,
+   "usado_por": 133,
    "usado_por_arquivos": [
     "src/components/admin/AnomaliaToastHistorico.tsx",
     "src/components/admin/CronJobsStatus.tsx",
@@ -3848,6 +3848,30 @@
     "src/pages/tributario/ObrigacoesAcessorias.tsx"
    ],
    "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useEstrategiasElisaoCatalogoAdmin.ts",
+   "hooks_exportados": [
+    "useEstrategiasElisaoCatalogoAdmin"
+   ],
+   "linhas": 81,
+   "dominio": "hooks",
+   "tabelas": [
+    "estrategias_elisao"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/pages/tributario/oportunidades-elisao/catalogo/CatalogoEstrategiasTab.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useEvidenciasPack.ts",

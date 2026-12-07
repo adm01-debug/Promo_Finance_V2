@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e45f71c3091013d85e2bdad8a4fdf9b54934052b",
+  "sha": "9d5aad0f7c9d4925b2f335cc3e84423e6a4e832f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-07 14:18 UTC",
-  "files_total": 4607,
-  "code_files": 4123,
-  "code_lines": 590736
+  "generated_at": "2026-12-07 14:26 UTC",
+  "files_total": 4618,
+  "code_files": 4134,
+  "code_lines": 592185
  },
  "version": "1.3.2",
- "facts_hash": "bf0571310110506d",
+ "facts_hash": "0e09a7d56c46ff7a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -340,8 +340,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1506,
-   ".tsx": 1288,
+   ".ts": 1511,
+   ".tsx": 1294,
    ".sql": 1198,
    ".mjs": 69,
    ".py": 46,
@@ -70534,6 +70534,10 @@
     "file": "src/hooks/useEntregasObrigacoes.ts"
    },
    {
+    "name": "useEstrategiasElisaoCatalogoAdmin",
+    "file": "src/hooks/useEstrategiasElisaoCatalogoAdmin.ts"
+   },
+   {
     "name": "useEvidenciasPacotes",
     "file": "src/hooks/useEvidenciasPack.ts"
    },
@@ -73081,8 +73085,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 412,
-   "lines": 60946,
+   "files": 414,
+   "lines": 61136,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -73140,6 +73144,7 @@
     "empresas",
     "empresas_certificados",
     "entregas_obrigacoes",
+    "estrategias_elisao",
     "estrategias_elisao_catalogo",
     "evidencias_pacotes",
     "execucoes_cobranca",
@@ -73650,8 +73655,8 @@
   },
   {
    "module": "src/pages",
-   "files": 289,
-   "lines": 49473,
+   "files": 298,
+   "lines": 50732,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -75470,6 +75475,20 @@
     ],
     "upsert": [
      "src/hooks/useEntregasObrigacoes.ts"
+    ]
+   },
+   "estrategias_elisao": {
+    "select": [
+     "src/hooks/useEstrategiasElisaoCatalogoAdmin.ts"
+    ],
+    "insert": [
+     "src/hooks/useEstrategiasElisaoCatalogoAdmin.ts"
+    ],
+    "update": [
+     "src/hooks/useEstrategiasElisaoCatalogoAdmin.ts"
+    ],
+    "delete": [
+     "src/hooks/useEstrategiasElisaoCatalogoAdmin.ts"
     ]
    },
    "estrategias_elisao_catalogo": {
@@ -77754,6 +77773,9 @@
     "status",
     "valor_multa"
    ],
+   "estrategias_elisao": [
+    "id"
+   ],
    "estrategias_elisao_catalogo": [
     "ativo"
    ],
@@ -79932,7 +79954,6 @@
    "drivers",
    "elisao_regras_creditos",
    "email_verifications",
-   "estrategias_elisao",
    "formas_pagamento",
    "fornecedor_chaves_pix",
    "frontend_error_logs_2026_01",
@@ -82168,6 +82189,11 @@
     "values": "pendente | entregue | dispensada | retificada"
    },
    {
+    "file": "src/hooks/useEstrategiasElisaoCatalogoAdmin.ts",
+    "name": "ESTRATEGIAS_ELISAO_KEY",
+    "values": "'estrategias_elisao', 'lista'"
+   },
+   {
     "file": "src/hooks/useFrontendErrorLogs.ts",
     "name": "ErrorWindow",
     "values": "24h | 7d | 30d"
@@ -82926,6 +82952,21 @@
     "file": "src/pages/tributario/consulta-rapida/ufs.ts",
     "name": "UFS",
     "values": "'AC', 'AL', 'AP', 'AM', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MT', 'MS', 'MG', 'PA', 'PB', 'PR', 'PE', 'PI', 'RJ', 'RN', 'RS', 'RO', 'RR', 'SC', 'SP', 'SE', 'TO',"
+   },
+   {
+    "file": "src/pages/tributario/oportunidades-elisao/catalogo/catalogo-schema.ts",
+    "name": "RISCOS",
+    "values": "'BAIXO', 'MEDIO', 'ALTO'"
+   },
+   {
+    "file": "src/pages/tributario/oportunidades-elisao/catalogo/catalogo-schema.ts",
+    "name": "CATEGORIAS",
+    "values": "'EXPORTACAO', 'INCENTIVO', 'JUDICIAL', 'OPERACIONAL', 'SOCIETARIO',"
+   },
+   {
+    "file": "src/pages/tributario/oportunidades-elisao/catalogo/catalogo-schema.ts",
+    "name": "REGIMES",
+    "values": "'MEI', 'SIMPLES', 'PRESUMIDO', 'REAL', 'ARBITRADO'"
    },
    {
     "file": "src/types/financial.ts",
@@ -85749,6 +85790,10 @@
     "msg": "Selecione uma empresa para registrar a entrega."
    },
    {
+    "file": "src/hooks/useEstrategiasElisaoCatalogoAdmin.ts",
+    "msg": "${prefixo}: ${mensagemErro(error)}"
+   },
+   {
     "file": "src/hooks/useEvidenciasPack.ts",
     "msg": "Falha ao gerar: ${e.message}"
    },
@@ -87135,6 +87180,14 @@
    {
     "file": "src/pages/tributario/oportunidades-elisao/HistoricoTab.tsx",
     "msg": ";\nimport { Card, CardContent, CardDescription, CardHeader, CardTitle } from "
+   },
+   {
+    "file": "src/pages/tributario/oportunidades-elisao/catalogo/CatalogoEstrategiasTab.tsx",
+    "msg": " className="
+   },
+   {
+    "file": "src/pages/tributario/oportunidades-elisao/catalogo/EstrategiaFormDialog.tsx",
+    "msg": " className="
    },
    {
     "file": "supabase/functions/fuzz_test.ts",
@@ -106742,6 +106795,11 @@
     "value": "5"
    },
    {
+    "file": "src/pages/tributario/oportunidades-elisao/catalogo/EstrategiaFormDialog.tsx",
+    "name": "SEM_CATEGORIA",
+    "value": "'__nenhuma__'"
+   },
+   {
     "file": "supabase/functions/_shared/auth-guard.ts",
     "name": "TTL_SEGREDO_MS",
     "value": "60"
@@ -119954,6 +120012,24 @@
     "kind": "escreve"
    },
    {
+    "file": "src/pages/tributario/oportunidades-elisao/catalogo/catalogo-filtros.ts",
+    "field": "status",
+    "value": "todos",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/pages/tributario/oportunidades-elisao/catalogo/catalogo-filtros.ts",
+    "field": "status",
+    "value": "ativas",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/tributario/oportunidades-elisao/catalogo/catalogo-filtros.ts",
+    "field": "status",
+    "value": "inativas",
+    "kind": "compara"
+   },
+   {
     "file": "src/types/financial.ts",
     "field": "status",
     "value": "enviado",
@@ -125318,6 +125394,12 @@
     "name": "emailValido",
     "params": "valor: string",
     "body": "valor === '' || /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(valor);"
+   },
+   {
+    "file": "src/pages/tributario/oportunidades-elisao/catalogo/catalogo-schema.ts",
+    "name": "formatarValor",
+    "params": "chave: string, valor: Json",
+    "body": "if (typeof valor === 'boolean') return valor ? 'Sim' : 'Não'; if (typeof valor === 'number') { return chave === 'custo_estimado' || chave.includes('minim') ? valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) : valor.toLocaleString('pt-BR'); } if (Array.isArray(valor)) return valor.map((i) => String(i)).join(', '); return String(valor);"
    },
    {
     "file": "src/types/reforma-tributaria/regimes.ts",
@@ -135980,6 +136062,30 @@
    {
     "file": "src/hooks/__tests__/useDebounce.test.tsx",
     "name": "o valor debounced acompanha depois do delay"
+   },
+   {
+    "file": "src/hooks/__tests__/useEstrategiasElisaoCatalogoAdmin.test.tsx",
+    "name": "useEstrategiasElisaoCatalogoAdmin"
+   },
+   {
+    "file": "src/hooks/__tests__/useEstrategiasElisaoCatalogoAdmin.test.tsx",
+    "name": "lista de estrategias_elisao (não do catálogo do motor), ordenada por código"
+   },
+   {
+    "file": "src/hooks/__tests__/useEstrategiasElisaoCatalogoAdmin.test.tsx",
+    "name": "expõe erro de consulta"
+   },
+   {
+    "file": "src/hooks/__tests__/useEstrategiasElisaoCatalogoAdmin.test.tsx",
+    "name": "criar insere, invalida o cache e avisa"
+   },
+   {
+    "file": "src/hooks/__tests__/useEstrategiasElisaoCatalogoAdmin.test.tsx",
+    "name": "atualizar, alternarAtivo e excluir filtram pelo id"
+   },
+   {
+    "file": "src/hooks/__tests__/useEstrategiasElisaoCatalogoAdmin.test.tsx",
+    "name": "traduz código duplicado (23505) e falta de permissão (42501)"
    },
    {
     "file": "src/hooks/__tests__/useExpertContext.inadimplencia.test.tsx",
@@ -150748,6 +150854,98 @@
    {
     "file": "src/pages/tributario/oportunidades-elisao/__tests__/AnaliseTab.catalogo.test.tsx",
     "name": "sem catálogo não renderiza a seção"
+   },
+   {
+    "file": "src/pages/tributario/oportunidades-elisao/__tests__/CatalogoEstrategiasTab.test.tsx",
+    "name": "CatalogoEstrategiasTab"
+   },
+   {
+    "file": "src/pages/tributario/oportunidades-elisao/__tests__/CatalogoEstrategiasTab.test.tsx",
+    "name": "lista as estratégias com risco, economia e status"
+   },
+   {
+    "file": "src/pages/tributario/oportunidades-elisao/__tests__/CatalogoEstrategiasTab.test.tsx",
+    "name": "mostra carregando, erro com nova tentativa e vazio"
+   },
+   {
+    "file": "src/pages/tributario/oportunidades-elisao/__tests__/CatalogoEstrategiasTab.test.tsx",
+    "name": "filtra pela busca e informa quando nada combina"
+   },
+   {
+    "file": "src/pages/tributario/oportunidades-elisao/__tests__/CatalogoEstrategiasTab.test.tsx",
+    "name": "abre o detalhe com base legal, regimes e requisitos legíveis"
+   },
+   {
+    "file": "src/pages/tributario/oportunidades-elisao/__tests__/CatalogoEstrategiasTab.test.tsx",
+    "name": "admin ativa/desativa pela linha"
+   },
+   {
+    "file": "src/pages/tributario/oportunidades-elisao/__tests__/CatalogoEstrategiasTab.test.tsx",
+    "name": "admin exclui só depois de confirmar"
+   },
+   {
+    "file": "src/pages/tributario/oportunidades-elisao/__tests__/CatalogoEstrategiasTab.test.tsx",
+    "name": "admin cria: valida (código duplicado) e envia o payload válido"
+   },
+   {
+    "file": "src/pages/tributario/oportunidades-elisao/__tests__/CatalogoEstrategiasTab.test.tsx",
+    "name": "admin edita: formulário vem preenchido e atualiza pelo id"
+   },
+   {
+    "file": "src/pages/tributario/oportunidades-elisao/__tests__/CatalogoEstrategiasTab.test.tsx",
+    "name": "não-admin só vê a lista e o detalhe: sem criar, editar, ativar ou excluir"
+   },
+   {
+    "file": "src/pages/tributario/oportunidades-elisao/__tests__/catalogo-schema.test.ts",
+    "name": "criarEstrategiaSchema"
+   },
+   {
+    "file": "src/pages/tributario/oportunidades-elisao/__tests__/catalogo-schema.test.ts",
+    "name": "aceita um formulário válido e converte economia % para fração"
+   },
+   {
+    "file": "src/pages/tributario/oportunidades-elisao/__tests__/catalogo-schema.test.ts",
+    "name": "rejeita código já existente (sem diferenciar caixa)"
+   },
+   {
+    "file": "src/pages/tributario/oportunidades-elisao/__tests__/catalogo-schema.test.ts",
+    "name": "rejeita risco fora do enum, economia negativa/não numérica/acima de 100"
+   },
+   {
+    "file": "src/pages/tributario/oportunidades-elisao/__tests__/catalogo-schema.test.ts",
+    "name": "exige regime, código no formato e requisitos como objeto JSON"
+   },
+   {
+    "file": "src/pages/tributario/oportunidades-elisao/__tests__/catalogo-schema.test.ts",
+    "name": "mapeamento banco <-> formulário"
+   },
+   {
+    "file": "src/pages/tributario/oportunidades-elisao/__tests__/catalogo-schema.test.ts",
+    "name": "estrategiaParaForm converte fração em % e requisitos em JSON"
+   },
+   {
+    "file": "src/pages/tributario/oportunidades-elisao/__tests__/catalogo-schema.test.ts",
+    "name": "ida e volta preserva os dados"
+   },
+   {
+    "file": "src/pages/tributario/oportunidades-elisao/__tests__/catalogo-schema.test.ts",
+    "name": "formatarRequisitos"
+   },
+   {
+    "file": "src/pages/tributario/oportunidades-elisao/__tests__/catalogo-schema.test.ts",
+    "name": "rotula chaves conhecidas, achata objetos e formata números"
+   },
+   {
+    "file": "src/pages/tributario/oportunidades-elisao/__tests__/catalogo-schema.test.ts",
+    "name": "devolve vazio para objeto vazio ou valor não-objeto"
+   },
+   {
+    "file": "src/pages/tributario/oportunidades-elisao/__tests__/catalogo-schema.test.ts",
+    "name": "filtrarEstrategias"
+   },
+   {
+    "file": "src/pages/tributario/oportunidades-elisao/__tests__/catalogo-schema.test.ts",
+    "name": "filtra por busca sem acento, categoria, risco e status"
    },
    {
     "file": "src/routes/__tests__/layoutRoutes.test.tsx",
@@ -173325,7 +173523,8 @@
       "compara:src/components/integracoes/WebhookReplayPanel.tsx",
       "compara:src/hooks/useNfeRecebidas.ts",
       "compara:supabase/functions/credito-analise/index.ts",
-      "escreve:src/pages/tributario/NfeRecebidas.tsx"
+      "escreve:src/pages/tributario/NfeRecebidas.tsx",
+      "escreve:src/pages/tributario/oportunidades-elisao/catalogo/catalogo-filtros.ts"
      ],
      "retrying": [
       "compara:src/components/integracoes/WebhookReplayPanel.tsx",
@@ -173641,6 +173840,12 @@
      ],
      "PENDENTE": [
       "compara:src/pages/organizacoes/Organizacoes.parts.tsx"
+     ],
+     "ativas": [
+      "compara:src/pages/tributario/oportunidades-elisao/catalogo/catalogo-filtros.ts"
+     ],
+     "inativas": [
+      "compara:src/pages/tributario/oportunidades-elisao/catalogo/catalogo-filtros.ts"
      ],
      "idle": [
       "escreve:src/types/financial.ts"
@@ -192774,6 +192979,20 @@
     "where": [
      "compara:src/pages/benchmarking/BenchmarkingConcorrentes.tsx",
      "escreve:src/pages/benchmarking/BenchmarkingConcorrentes.tsx"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `ativas` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/pages/tributario/oportunidades-elisao/catalogo/catalogo-filtros.ts"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `inativas` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/pages/tributario/oportunidades-elisao/catalogo/catalogo-filtros.ts"
     ]
    },
    {
@@ -225332,6 +225551,53 @@
     "useRegistrarEntregaObrigacao"
    ]
   },
+  "src/hooks/useEstrategiasElisaoCatalogoAdmin.ts": {
+   "path": "src/hooks/useEstrategiasElisaoCatalogoAdmin.ts",
+   "lines": 82,
+   "exports": [
+    "const ESTRATEGIAS_ELISAO_KEY",
+    "function useEstrategiasElisaoCatalogoAdmin"
+   ],
+   "tables": [
+    {
+     "table": "estrategias_elisao",
+     "op": "select"
+    },
+    {
+     "table": "estrategias_elisao",
+     "op": "insert"
+    },
+    {
+     "table": "estrategias_elisao",
+     "op": "update"
+    },
+    {
+     "table": "estrategias_elisao",
+     "op": "update"
+    },
+    {
+     "table": "estrategias_elisao",
+     "op": "delete"
+    }
+   ],
+   "table_cols": {
+    "estrategias_elisao": [
+     "id"
+    ]
+   },
+   "errors": [
+    "${prefixo}: ${mensagemErro(error)}"
+   ],
+   "enums": [
+    {
+     "name": "ESTRATEGIAS_ELISAO_KEY",
+     "values": "'estrategias_elisao', 'lista'"
+    }
+   ],
+   "hooks": [
+    "useEstrategiasElisaoCatalogoAdmin"
+   ]
+  },
   "src/hooks/useEvidenciasPack.ts": {
    "path": "src/hooks/useEvidenciasPack.ts",
    "lines": 77,
@@ -233516,6 +233782,19 @@
     "valida contra min e max",
     "sem min/max qualquer número é válido",
     "o valor debounced acompanha depois do delay"
+   ]
+  },
+  "src/hooks/__tests__/useEstrategiasElisaoCatalogoAdmin.test.tsx": {
+   "path": "src/hooks/__tests__/useEstrategiasElisaoCatalogoAdmin.test.tsx",
+   "lines": 108,
+   "is_test": true,
+   "tests": [
+    "useEstrategiasElisaoCatalogoAdmin",
+    "lista de estrategias_elisao (não do catálogo do motor), ordenada por código",
+    "expõe erro de consulta",
+    "criar insere, invalida o cache e avisa",
+    "atualizar, alternarAtivo e excluir filtram pelo id",
+    "traduz código duplicado (23505) e falta de permissão (42501)"
    ]
   },
   "src/hooks/__tests__/useExpertContext.inadimplencia.test.tsx": {
@@ -254527,7 +254806,7 @@
   },
   "src/pages/tributario/OportunidadesElisao.tsx": {
    "path": "src/pages/tributario/OportunidadesElisao.tsx",
-   "lines": 154,
+   "lines": 157,
    "exports": [
     "function OportunidadesElisao"
    ],
@@ -255024,6 +255303,164 @@
     "soma só o que não é avaliado",
     "NÃO lista CRED_PIS_COFINS: o detector Tema 779 já avalia o mesmo crédito",
     "sem catálogo não renderiza a seção"
+   ]
+  },
+  "src/pages/tributario/oportunidades-elisao/__tests__/CatalogoEstrategiasTab.test.tsx": {
+   "path": "src/pages/tributario/oportunidades-elisao/__tests__/CatalogoEstrategiasTab.test.tsx",
+   "lines": 190,
+   "is_test": true,
+   "tests": [
+    "CatalogoEstrategiasTab",
+    "lista as estratégias com risco, economia e status",
+    "mostra carregando, erro com nova tentativa e vazio",
+    "filtra pela busca e informa quando nada combina",
+    "abre o detalhe com base legal, regimes e requisitos legíveis",
+    "admin ativa/desativa pela linha",
+    "admin exclui só depois de confirmar",
+    "admin cria: valida (código duplicado) e envia o payload válido",
+    "admin edita: formulário vem preenchido e atualiza pelo id",
+    "não-admin só vê a lista e o detalhe: sem criar, editar, ativar ou excluir"
+   ]
+  },
+  "src/pages/tributario/oportunidades-elisao/__tests__/catalogo-schema.test.ts": {
+   "path": "src/pages/tributario/oportunidades-elisao/__tests__/catalogo-schema.test.ts",
+   "lines": 153,
+   "is_test": true,
+   "tests": [
+    "criarEstrategiaSchema",
+    "aceita um formulário válido e converte economia % para fração",
+    "rejeita código já existente (sem diferenciar caixa)",
+    "rejeita risco fora do enum, economia negativa/não numérica/acima de 100",
+    "exige regime, código no formato e requisitos como objeto JSON",
+    "mapeamento banco <-> formulário",
+    "estrategiaParaForm converte fração em % e requisitos em JSON",
+    "ida e volta preserva os dados",
+    "formatarRequisitos",
+    "rotula chaves conhecidas, achata objetos e formata números",
+    "devolve vazio para objeto vazio ou valor não-objeto",
+    "filtrarEstrategias",
+    "filtra por busca sem acento, categoria, risco e status"
+   ]
+  },
+  "src/pages/tributario/oportunidades-elisao/catalogo/CatalogoEstrategiasTab.tsx": {
+   "path": "src/pages/tributario/oportunidades-elisao/catalogo/CatalogoEstrategiasTab.tsx",
+   "lines": 209,
+   "exports": [
+    "function CatalogoEstrategiasTab"
+   ],
+   "errors": [
+    " className="
+   ]
+  },
+  "src/pages/tributario/oportunidades-elisao/catalogo/CatalogoFiltros.tsx": {
+   "path": "src/pages/tributario/oportunidades-elisao/catalogo/CatalogoFiltros.tsx",
+   "lines": 72,
+   "exports": [
+    "function CatalogoFiltros"
+   ]
+  },
+  "src/pages/tributario/oportunidades-elisao/catalogo/EstrategiaDetalheDialog.tsx": {
+   "path": "src/pages/tributario/oportunidades-elisao/catalogo/EstrategiaDetalheDialog.tsx",
+   "lines": 105,
+   "exports": [
+    "function EstrategiaDetalheDialog"
+   ]
+  },
+  "src/pages/tributario/oportunidades-elisao/catalogo/EstrategiaFormDialog.tsx": {
+   "path": "src/pages/tributario/oportunidades-elisao/catalogo/EstrategiaFormDialog.tsx",
+   "lines": 253,
+   "exports": [
+    "function EstrategiaFormDialog"
+   ],
+   "errors": [
+    " className="
+   ],
+   "params": [
+    {
+     "name": "SEM_CATEGORIA",
+     "value": "'__nenhuma__'"
+    }
+   ]
+  },
+  "src/pages/tributario/oportunidades-elisao/catalogo/catalogo-filtros.ts": {
+   "path": "src/pages/tributario/oportunidades-elisao/catalogo/catalogo-filtros.ts",
+   "lines": 45,
+   "exports": [
+    "interface FiltrosCatalogo",
+    "const FILTROS_INICIAIS",
+    "function filtrarEstrategias"
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "todos",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "ativas",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "inativas",
+     "kind": "compara"
+    }
+   ]
+  },
+  "src/pages/tributario/oportunidades-elisao/catalogo/catalogo-schema.ts": {
+   "path": "src/pages/tributario/oportunidades-elisao/catalogo/catalogo-schema.ts",
+   "lines": 216,
+   "exports": [
+    "type EstrategiaRow",
+    "type EstrategiaInsert",
+    "type NivelRisco",
+    "const RISCOS",
+    "const CATEGORIAS",
+    "const REGIMES",
+    "const RISCO_LABEL",
+    "const CATEGORIA_LABEL",
+    "const REGIME_LABEL",
+    "const rotuloCategoria",
+    "const rotuloRegime",
+    "interface EstrategiaFormValues",
+    "const FORM_VAZIO",
+    "function criarEstrategiaSchema",
+    "type EstrategiaFormSaida",
+    "function formParaPayload",
+    "function estrategiaParaForm",
+    "interface LinhaRequisito",
+    "function formatarRequisitos"
+   ],
+   "enums": [
+    {
+     "name": "RISCOS",
+     "values": "'BAIXO', 'MEDIO', 'ALTO'"
+    },
+    {
+     "name": "CATEGORIAS",
+     "values": "'EXPORTACAO', 'INCENTIVO', 'JUDICIAL', 'OPERACIONAL', 'SOCIETARIO',"
+    },
+    {
+     "name": "REGIMES",
+     "values": "'MEI', 'SIMPLES', 'PRESUMIDO', 'REAL', 'ARBITRADO'"
+    }
+   ],
+   "doc": "Catálogo administrável de estratégias de elisão (public.estrategias_elisao). NÃO se cruza com estrategias_elisao_catalogo (motor): ver ../constants.ts.",
+   "calc_fns": [
+    {
+     "name": "formatarValor",
+     "params": "chave: string, valor: Json",
+     "body": "if (typeof valor === 'boolean') return valor ? 'Sim' : 'Não'; if (typeof valor === 'number') { return chave === 'custo_estimado' || chave.includes('minim') ? valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) : valor.toLocaleString('pt-BR'); } if (Array.isArray(valor)) return valor.map((i) => String(i)).join(', '); return String(valor);"
+    }
+   ]
+  },
+  "src/pages/tributario/oportunidades-elisao/catalogo/catalogo-visual.ts": {
+   "path": "src/pages/tributario/oportunidades-elisao/catalogo/catalogo-visual.ts",
+   "lines": 13,
+   "exports": [
+    "const riscoBadgeClasse",
+    "function formatarEconomia"
    ]
   },
   "src/routes/adminPages.ts": {
@@ -276946,10 +277383,30 @@
   }
  },
  "git": {
-  "sha": "e45f71c3091013d85e2bdad8a4fdf9b54934052b",
+  "sha": "9d5aad0f7c9d4925b2f335cc3e84423e6a4e832f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "9d5aad0",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat: aba \"Catálogo de estratégias\" em Oportunidades de Elisão (estrategias_elisao) (#811)",
+    "files": [
+     "src/hooks/__tests__/useEstrategiasElisaoCatalogoAdmin.test.tsx",
+     "src/hooks/useEstrategiasElisaoCatalogoAdmin.ts",
+     "src/pages/tributario/OportunidadesElisao.tsx",
+     "src/pages/tributario/oportunidades-elisao/__tests__/CatalogoEstrategiasTab.test.tsx",
+     "src/pages/tributario/oportunidades-elisao/__tests__/catalogo-schema.test.ts",
+     "src/pages/tributario/oportunidades-elisao/catalogo/CatalogoEstrategiasTab.tsx",
+     "src/pages/tributario/oportunidades-elisao/catalogo/CatalogoFiltros.tsx",
+     "src/pages/tributario/oportunidades-elisao/catalogo/EstrategiaDetalheDialog.tsx",
+     "src/pages/tributario/oportunidades-elisao/catalogo/EstrategiaFormDialog.tsx",
+     "src/pages/tributario/oportunidades-elisao/catalogo/catalogo-filtros.ts",
+     "src/pages/tributario/oportunidades-elisao/catalogo/catalogo-schema.ts",
+     "src/pages/tributario/oportunidades-elisao/catalogo/catalogo-visual.ts"
+    ]
+   },
    {
     "sha": "e45f71c",
     "date": "2026-12-07",
@@ -277355,16 +277812,6 @@
      "src/routes/reformaTributariaPages.ts",
      "src/routes/reformaTributariaRoutes.tsx"
     ]
-   },
-   {
-    "sha": "08c3375",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "fix: baselines de integridade voltam a bater com produção (Gate #26) (#767)",
-    "files": [
-     "scripts/integrity/baseline/expected-crons.json",
-     "scripts/integrity/baseline/schema-counts.json"
-    ]
    }
   ],
   "hot_files": [
@@ -277373,11 +277820,11 @@
     4
    ],
    [
-    "scripts/integrity/baseline/schema-counts.json",
-    3
+    "scripts/integrity/baseline/expected-policies.json",
+    2
    ],
    [
-    "scripts/integrity/baseline/expected-policies.json",
+    "scripts/integrity/baseline/schema-counts.json",
     2
    ],
    [
@@ -277405,47 +277852,47 @@
     2
    ],
    [
-    "src/components/tributario/dashboard/UploadNotaFiscalOCR.tsx",
+    "src/hooks/__tests__/useEstrategiasElisaoCatalogoAdmin.test.tsx",
     1
    ],
    [
-    "src/components/tributario/dashboard/nf-ocr/NotaFiscalOCRDetalhe.tsx",
+    "src/hooks/useEstrategiasElisaoCatalogoAdmin.ts",
     1
    ],
    [
-    "src/components/tributario/dashboard/nf-ocr/NotaFiscalOCRForm.tsx",
+    "src/pages/tributario/OportunidadesElisao.tsx",
     1
    ],
    [
-    "src/components/tributario/dashboard/nf-ocr/NotasFiscaisOCRLista.tsx",
+    "src/pages/tributario/oportunidades-elisao/__tests__/CatalogoEstrategiasTab.test.tsx",
     1
    ],
    [
-    "src/components/tributario/dashboard/nf-ocr/__tests__/NotasFiscaisOCRLista.test.tsx",
+    "src/pages/tributario/oportunidades-elisao/__tests__/catalogo-schema.test.ts",
     1
    ],
    [
-    "src/components/tributario/dashboard/nf-ocr/__tests__/UploadNotaFiscalOCR.integracao.test.tsx",
+    "src/pages/tributario/oportunidades-elisao/catalogo/CatalogoEstrategiasTab.tsx",
     1
    ],
    [
-    "src/components/tributario/dashboard/nf-ocr/__tests__/nfOcr.utils.test.ts",
+    "src/pages/tributario/oportunidades-elisao/catalogo/CatalogoFiltros.tsx",
     1
    ],
    [
-    "src/components/tributario/dashboard/nf-ocr/nfOcr.utils.ts",
+    "src/pages/tributario/oportunidades-elisao/catalogo/EstrategiaDetalheDialog.tsx",
     1
    ],
    [
-    "src/hooks/__tests__/useProcessarNFOCR.test.tsx",
+    "src/pages/tributario/oportunidades-elisao/catalogo/EstrategiaFormDialog.tsx",
     1
    ],
    [
-    "src/hooks/useNotasFiscaisOCRGestao.ts",
+    "src/pages/tributario/oportunidades-elisao/catalogo/catalogo-filtros.ts",
     1
    ],
    [
-    "src/hooks/useProcessarNFOCR.ts",
+    "src/pages/tributario/oportunidades-elisao/catalogo/catalogo-schema.ts",
     1
    ]
   ]

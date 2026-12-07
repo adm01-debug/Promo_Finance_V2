@@ -7630,6 +7630,10 @@
    "src/contexts/useEmpresaScope.ts",
    "src/integrations/supabase/client.ts"
   ],
+  "src/hooks/useEstrategiasElisaoCatalogoAdmin.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/pages/tributario/oportunidades-elisao/catalogo/catalogo-schema.ts"
+  ],
   "src/hooks/useEvidenciasPack.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/open-external.ts"
@@ -11306,7 +11310,8 @@
    "src/pages/tributario/oportunidades-elisao/AuditoriaTab.tsx",
    "src/pages/tributario/oportunidades-elisao/ContextoForm.tsx",
    "src/pages/tributario/oportunidades-elisao/HistoricoTab.tsx",
-   "src/pages/tributario/oportunidades-elisao/KpisCards.tsx"
+   "src/pages/tributario/oportunidades-elisao/KpisCards.tsx",
+   "src/pages/tributario/oportunidades-elisao/catalogo/CatalogoEstrategiasTab.tsx"
   ],
   "src/pages/tributario/PerDcomp.tsx": [
    "src/components/layout/PageHeader.tsx",
@@ -11593,6 +11598,55 @@
   "src/pages/tributario/oportunidades-elisao/KpisCards.tsx": [
    "src/components/ui/card.tsx",
    "src/lib/formatters.ts"
+  ],
+  "src/pages/tributario/oportunidades-elisao/catalogo/CatalogoEstrategiasTab.tsx": [
+   "src/components/ui/alert-dialog.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/table.tsx",
+   "src/components/ui/tabs.tsx",
+   "src/hooks/useAuth.tsx",
+   "src/hooks/useEstrategiasElisaoCatalogoAdmin.ts",
+   "src/pages/tributario/oportunidades-elisao/catalogo/CatalogoFiltros.tsx",
+   "src/pages/tributario/oportunidades-elisao/catalogo/EstrategiaDetalheDialog.tsx",
+   "src/pages/tributario/oportunidades-elisao/catalogo/EstrategiaFormDialog.tsx",
+   "src/pages/tributario/oportunidades-elisao/catalogo/catalogo-filtros.ts",
+   "src/pages/tributario/oportunidades-elisao/catalogo/catalogo-schema.ts",
+   "src/pages/tributario/oportunidades-elisao/catalogo/catalogo-visual.ts"
+  ],
+  "src/pages/tributario/oportunidades-elisao/catalogo/CatalogoFiltros.tsx": [
+   "src/components/ui/input.tsx",
+   "src/components/ui/select.tsx",
+   "src/pages/tributario/oportunidades-elisao/catalogo/catalogo-filtros.ts",
+   "src/pages/tributario/oportunidades-elisao/catalogo/catalogo-schema.ts"
+  ],
+  "src/pages/tributario/oportunidades-elisao/catalogo/EstrategiaDetalheDialog.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/lib/formatters.ts",
+   "src/pages/tributario/oportunidades-elisao/catalogo/catalogo-schema.ts",
+   "src/pages/tributario/oportunidades-elisao/catalogo/catalogo-visual.ts"
+  ],
+  "src/pages/tributario/oportunidades-elisao/catalogo/EstrategiaFormDialog.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/checkbox.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/select.tsx",
+   "src/components/ui/switch.tsx",
+   "src/components/ui/textarea.tsx",
+   "src/pages/tributario/oportunidades-elisao/catalogo/catalogo-schema.ts"
+  ],
+  "src/pages/tributario/oportunidades-elisao/catalogo/catalogo-filtros.ts": [
+   "src/pages/tributario/oportunidades-elisao/catalogo/catalogo-schema.ts"
+  ],
+  "src/pages/tributario/oportunidades-elisao/catalogo/catalogo-schema.ts": [
+   "src/integrations/supabase/types.ts"
+  ],
+  "src/pages/tributario/oportunidades-elisao/catalogo/catalogo-visual.ts": [
+   "src/pages/tributario/oportunidades-elisao/catalogo/catalogo-schema.ts",
+   "src/pages/tributario/oportunidades-elisao/constants.ts"
   ],
   "src/pages/tributario/oportunidades-elisao/constants.ts": [
    "src/lib/tributario/elisao/index.ts"
