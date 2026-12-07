@@ -51,6 +51,7 @@ INSERT INTO _allow VALUES
   ('public.get_performance_alerts_weekly(p_weeks integer)',                                                 'authenticated', 'weekly-trend; exige admin'),
   ('public.get_catalogos_tributarios_health()',                                                             'authenticated', 'FiscalHealthBadge; exige admin'),
   ('public.get_catalogos_tributarios_history(_dias integer)',                                               'authenticated', 'CatalogosTributariosHistoryPanel; exige admin'),
+  ('public.get_isolamento_tenant_findings()',                                                              'authenticated', 'IsolamentoTenantPanel (SRE); exige admin'),
   ('public.get_cobertura_fiscal_uf()',                                                                      'authenticated', 'CoberturaFiscalUFPanel; exige admin'),
   ('public.get_ultima_carga_fiscal()',                                                                      'authenticated', 'CoberturaFiscalUFPanel; exige admin'),
   ('public.get_cron_jobs()',                                                                                'authenticated', 'AutomacoesTab; exige admin'),
