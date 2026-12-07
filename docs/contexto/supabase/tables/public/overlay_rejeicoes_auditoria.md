@@ -70,8 +70,8 @@
 | comando | UPDATE |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(has_role(( SELECT ( SELECT auth.uid() AS uid) AS uid), 'admin'::app_role) OR has_role(( SELECT ( SELECT auth.uid() AS uid) AS uid), 'manager'::app_role))` |
-| WITH CHECK | `(has_role(( SELECT ( SELECT auth.uid() AS uid) AS uid), 'admin'::app_role) OR has_role(( SELECT ( SELECT auth.uid() AS uid) AS uid), 'manager'::app_role))` |
+| USING | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR (has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) AND empresa_acessivel(empresa_id)))` |
+| WITH CHECK | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR (has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) AND empresa_acessivel(empresa_id)))` |
 
 ### `Gestores inserem auditoria de overlay`
 
@@ -81,7 +81,7 @@
 | tipo | PERMISSIVE |
 | roles | authenticated |
 | USING |  |
-| WITH CHECK | `(has_role(( SELECT ( SELECT auth.uid() AS uid) AS uid), 'admin'::app_role) OR has_role(( SELECT ( SELECT auth.uid() AS uid) AS uid), 'manager'::app_role))` |
+| WITH CHECK | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR (has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) AND empresa_acessivel(empresa_id)))` |
 
 ### `Gestores leem auditoria de overlay`
 
@@ -90,7 +90,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(has_role(( SELECT ( SELECT auth.uid() AS uid) AS uid), 'admin'::app_role) OR has_role(( SELECT ( SELECT auth.uid() AS uid) AS uid), 'manager'::app_role))` |
+| USING | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR (has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) AND empresa_acessivel(empresa_id)))` |
 | WITH CHECK |  |
 
 ### `Gestores removem auditoria de overlay`
@@ -100,7 +100,7 @@
 | comando | DELETE |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(has_role(( SELECT ( SELECT auth.uid() AS uid) AS uid), 'admin'::app_role) OR has_role(( SELECT ( SELECT auth.uid() AS uid) AS uid), 'manager'::app_role))` |
+| USING | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR (has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) AND empresa_acessivel(empresa_id)))` |
 | WITH CHECK |  |
 
 

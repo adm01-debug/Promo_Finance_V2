@@ -2,6 +2,13 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-07 03:59 UTC
+
+- **functions** adicionado (1): `public.get_isolamento_tenant_findings()`
+- **functions** alterado (4): `public.gate_25_policies_sem_tenant()`, `public.gate_29_rpc_sem_escopo_empresa()`, `public.gate_31_tenant_sem_indice()`, `public.has_role(_user_id uuid, _role app_role)`
+- **policies (RLS)** adicionado (1): `public.alertas.Admins podem ver alertas do vigia de saude`
+- **policies (RLS)** alterado (6): `public.bling_sync_logs.bling_sync_logs_insert`, `public.bling_sync_logs.bling_sync_logs_select`, `public.overlay_rejeicoes_auditoria.Gestores atualizam auditoria de overlay`, `public.overlay_rejeicoes_auditoria.Gestores inserem auditoria de overlay`, `public.overlay_rejeicoes_auditoria.Gestores leem auditoria de overlay`, `public.overlay_rejeicoes_auditoria.Gestores removem auditoria de overlay`
+
 ## 2026-12-06 22:30 UTC
 
 - **functions** alterado (1): `public.gerar_numero_acordo()`

@@ -73155,7 +73155,9 @@
           ],
           "code_total_files": 1,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.get_isolamento_tenant_findings"
+          ],
           "triggers": [],
           "views": []
         },
@@ -73220,7 +73222,9 @@
           ],
           "code_total_files": 1,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.get_isolamento_tenant_findings"
+          ],
           "triggers": [],
           "views": []
         },
@@ -73290,7 +73294,9 @@
           ],
           "code_total_files": 1,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.get_isolamento_tenant_findings"
+          ],
           "triggers": [],
           "views": []
         },
@@ -74331,6 +74337,36 @@
         "volatility": "stable"
       },
       {
+        "args": "",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "4bf8459207597c4a",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "get_isolamento_tenant_findings",
+        "owner": "postgres",
+        "returns": "TABLE(gate text, objeto text, detalhe text, extra text)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "_email text",
         "callers": {
           "code": [
@@ -75358,6 +75394,7 @@
             "public.get_frontend_error_groups",
             "public.get_frontend_error_occurrences",
             "public.get_integrity_alerts",
+            "public.get_isolamento_tenant_findings",
             "public.get_performance_alerts",
             "public.get_performance_alerts_weekly",
             "public.get_retencao_politicas_status",
@@ -102592,6 +102629,18 @@
         "with_check": "empresa_membro_ativo(empresa_id)"
       },
       {
+        "cmd": "SELECT",
+        "name": "Admins podem ver alertas do vigia de saude",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "alertas",
+        "using": "((tipo = 'monitor_health'::text) AND has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))",
+        "with_check": null
+      },
+      {
         "cmd": "ALL",
         "name": "Owner manage alertas",
         "permissive": "PERMISSIVE",
@@ -103849,7 +103898,7 @@
         "schema": "public",
         "table": "bling_sync_logs",
         "using": null,
-        "with_check": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'financeiro'::app_role))"
+        "with_check": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR (has_role(( SELECT auth.uid() AS uid), 'financeiro'::app_role) AND empresa_acessivel(empresa_id)))"
       },
       {
         "cmd": "SELECT",
@@ -103860,7 +103909,7 @@
         ],
         "schema": "public",
         "table": "bling_sync_logs",
-        "using": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'financeiro'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'operacional'::app_role))",
+        "using": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR ((has_role(( SELECT auth.uid() AS uid), 'financeiro'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'operacional'::app_role)) AND empresa_acessivel(empresa_id)))",
         "with_check": null
       },
       {
@@ -106813,8 +106862,8 @@
         ],
         "schema": "public",
         "table": "overlay_rejeicoes_auditoria",
-        "using": "(has_role(( SELECT ( SELECT auth.uid() AS uid) AS uid), 'admin'::app_role) OR has_role(( SELECT ( SELECT auth.uid() AS uid) AS uid), 'manager'::app_role))",
-        "with_check": "(has_role(( SELECT ( SELECT auth.uid() AS uid) AS uid), 'admin'::app_role) OR has_role(( SELECT ( SELECT auth.uid() AS uid) AS uid), 'manager'::app_role))"
+        "using": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR (has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) AND empresa_acessivel(empresa_id)))",
+        "with_check": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR (has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) AND empresa_acessivel(empresa_id)))"
       },
       {
         "cmd": "INSERT",
@@ -106826,7 +106875,7 @@
         "schema": "public",
         "table": "overlay_rejeicoes_auditoria",
         "using": null,
-        "with_check": "(has_role(( SELECT ( SELECT auth.uid() AS uid) AS uid), 'admin'::app_role) OR has_role(( SELECT ( SELECT auth.uid() AS uid) AS uid), 'manager'::app_role))"
+        "with_check": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR (has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) AND empresa_acessivel(empresa_id)))"
       },
       {
         "cmd": "SELECT",
@@ -106837,7 +106886,7 @@
         ],
         "schema": "public",
         "table": "overlay_rejeicoes_auditoria",
-        "using": "(has_role(( SELECT ( SELECT auth.uid() AS uid) AS uid), 'admin'::app_role) OR has_role(( SELECT ( SELECT auth.uid() AS uid) AS uid), 'manager'::app_role))",
+        "using": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR (has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) AND empresa_acessivel(empresa_id)))",
         "with_check": null
       },
       {
@@ -106849,7 +106898,7 @@
         ],
         "schema": "public",
         "table": "overlay_rejeicoes_auditoria",
-        "using": "(has_role(( SELECT ( SELECT auth.uid() AS uid) AS uid), 'admin'::app_role) OR has_role(( SELECT ( SELECT auth.uid() AS uid) AS uid), 'manager'::app_role))",
+        "using": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR (has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) AND empresa_acessivel(empresa_id)))",
         "with_check": null
       },
       {

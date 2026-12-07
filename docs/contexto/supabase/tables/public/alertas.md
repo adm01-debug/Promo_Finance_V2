@@ -8,7 +8,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 2 |
+| policies | 3 |
 | realtime (publication) | sim |
 | replica identity | default |
 | vem de extensão | não |
@@ -51,6 +51,16 @@
 
 
 ## Policies (RLS)
+
+### `Admins podem ver alertas do vigia de saude`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `((tipo = 'monitor_health'::text) AND has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))` |
+| WITH CHECK |  |
 
 ### `Owner manage alertas`
 
