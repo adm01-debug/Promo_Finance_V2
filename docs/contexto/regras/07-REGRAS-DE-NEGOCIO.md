@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8e2c548167` · branch `main` · 2026-12-07 11:19 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `189cb8ed5b` · branch `main` · 2026-12-07 11:50 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1103,6 +1103,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `aprovar_solicitacao_pagamento` | conta_pagar_inacessivel | `supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql` |
 | `aprovar_solicitacao_pagamento` | solicitacao_inacessivel | `supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql` |
 | `fn_valida_aprovacao_pedido_compra` | Quem solicitou o pedido não pode aprovar o próprio pedido (segregação de funções). | `supabase/migrations/20261130160000_segregacao_aprovacao_pedidos_compra.sql` |
+| `get_isolamento_tenant_findings` | Acesso restrito a administradores | `supabase/migrations/20261208120000_rpc_admin_isolamento_tenant.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -1637,6 +1638,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | StatusEntrega | pendente \| entregue \| dispensada \| retificada | `src/hooks/useEntregasObrigacoes.ts` |
 | ErrorWindow | 24h \| 7d \| 30d | `src/hooks/useFrontendErrorLogs.ts` |
 | GerarStatus | idle \| running \| success \| error | `src/hooks/useGerarEvidenciasStream.ts` |
+| GateIsolamento | policy_sem_empresa \| rpc_sem_escopo \| tabela_sem_indice | `src/hooks/useIsolamentoTenant.ts` |
 | SsoSyncFieldKey | full_name \| avatar_url \| telefone | `src/hooks/useLastSsoProfileSync.ts` |
 | ManifestacaoTipo | 210200 \| 210210 \| 210220 \| 210240 | `src/hooks/useManifestarNfe.ts` |
 | ManifestacaoStatus | pendente \| ciencia \| confirmada \| desconhecida \| nao_realizada | `src/hooks/useNfeRecebidas.ts` |
@@ -5483,7 +5485,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261101120500_rls_elisao_catalogo.sql` |
 | `admin_global` | `supabase/migrations/20261101120500_rls_elisao_catalogo.sql` |
 
-## K. Testes como especificação (5732 testes em 554 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5737 testes em 555 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5787,7 +5789,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/components/admin/telemetry/__tests__/SlowQueryAlertsPanel.test.tsx` | 6 | SlowQueryAlertsPanel · lê a captura mais recente e conta só as críticas da janela · mostra severidade, duração formatada e texto da consulta · filtra por severidade e por texto … |
 | `src/components/auth/__tests__/ProtectedRoute.papel.test.tsx` | 6 | ProtectedRoute + papel · mostra carregando enquanto o papel não resolveu, sem  · libera a rota quando o papel chega · usuário visualizador recebe  … |
 | `src/components/contabilidade/contabilizacao-automatica/buildDryRunPayload.test.ts` | 6 | buildDryRunPayload · passa no schema strict (sem lote_quantidade, evento_id uuid) · com ignoreRules envia ignore_rules e continua válido · categoria  … |
-| … +254 linhas — lista completa em `context.json` | | |
+| … +255 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

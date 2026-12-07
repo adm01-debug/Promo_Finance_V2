@@ -6,12 +6,12 @@
    "src/pages (129)"
   ],
   "componentes": [
-   "src/components (790)",
+   "src/components (791)",
    "src/pages (210)",
    "src/hooks (3)"
   ],
   "hooks": [
-   "src/hooks (259)",
+   "src/hooks (260)",
    "src/components (28)",
    "src/pages (5)"
   ],
@@ -21,7 +21,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (486)",
+   "co-localizado (__tests__) (487)",
    "outro (133)",
    "co-localizado (*.test) (79)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 40,
  "extensao_componentes": [
-  ".tsx (1007)"
+  ".tsx (1008)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: painel de isolamento entre empresas no SRE (gates 25/29/31 com tela) (#788)",
    "fix: escopo por empresa nas policies de bling_sync_logs e overlay_rejeicoes_auditoria (#792)",
    "fix(security): remove do baseline as 2 entradas obsoletas de frontend_error_logs (#780)",
    "docs(auditoria): registro exaustivo das 42 branches e das 9 workflows fantasma (#785)",
-   "fix(tributario): avisa na tela quando falta certificado digital ativo (#783)",
-   "fix(bling): tipa contas do painel financeiro como BlingContaFinanceira[] (#773)"
+   "fix(tributario): avisa na tela quando falta certificado digital ativo (#783)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

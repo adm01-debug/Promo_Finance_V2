@@ -1203,6 +1203,7 @@
     "useGateSegurancaCi",
     "useId",
     "useInfiniteQuery",
+    "useIsolamentoTenant",
     "useLogAudit",
     "useMemo",
     "useMotionValue",
@@ -1254,6 +1255,7 @@
     "useConflitoNotifier",
     "useCronJobLogs",
     "useGateSegurancaCi",
+    "useIsolamentoTenant",
     "useLogAudit",
     "useN8nWorkflowConfigs",
     "usePendingAnomaliasQueue",
@@ -1322,6 +1324,7 @@
     "get_cron_jobs",
     "get_cron_run_history",
     "get_integrity_alerts",
+    "get_isolamento_tenant_findings",
     "get_performance_alerts",
     "get_performance_alerts_weekly",
     "get_retencao_politicas_status",
@@ -1359,7 +1362,7 @@
     "region",
     "status"
    ],
-   "arquivos_puxados": 186
+   "arquivos_puxados": 188
   },
   {
    "protegida": true,

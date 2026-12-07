@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 742,
+ "total": 743,
  "por_tipo": {
   "contrato": 14,
   "e2e": 37,
   "pytest": 31,
-  "unit": 652
+  "unit": 653
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 486
+   "arquivos": 487
   },
   {
    "padrao": "outro",
@@ -879,6 +879,15 @@
     "src/hooks/useIndexUsage.ts"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "src/components/admin/__tests__/IsolamentoTenantPanel.test.tsx",
+   "tipo": "unit",
+   "linhas": 97,
+   "testa": [
+    "src/components/admin/IsolamentoTenantPanel.tsx"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/components/admin/__tests__/N8nWorkflowConfigsPanel.test.tsx",
@@ -6897,6 +6906,7 @@
   "src/components/admin/GateSegurancaCiPanel.tsx": 1,
   "src/components/admin/GerenciadorPermissoes.tsx": 1,
   "src/components/admin/IndexUsagePanel.tsx": 1,
+  "src/components/admin/IsolamentoTenantPanel.tsx": 1,
   "src/components/admin/N8nWorkflowConfigsPanel.tsx": 1,
   "src/components/admin/anomalias-review-queue/useReviewQueue.ts": 1,
   "src/components/admin/sso/SSOProvidersList.tsx": 1,
@@ -7735,6 +7745,7 @@
    "src/hooks/useInstallPrompt.ts",
    "src/hooks/useInteligenciaOperacional.ts",
    "src/hooks/useIpMaskPreference.ts",
+   "src/hooks/useIsolamentoTenant.ts",
    "src/hooks/useLastSsoProfileSync.ts",
    "src/hooks/useLocalStorage.ts",
    "src/hooks/useLocalStorageState.ts",

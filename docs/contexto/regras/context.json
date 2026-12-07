@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "8e2c548167e640ff31058fc53e89ec6f94eca02d",
+  "sha": "189cb8ed5b4db7afbebb2a62e385360e3b6cb8a5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-07 11:19 UTC",
-  "files_total": 4547,
-  "code_files": 4064,
-  "code_lines": 581745
+  "generated_at": "2026-12-07 11:50 UTC",
+  "files_total": 4551,
+  "code_files": 4068,
+  "code_lines": 582068
  },
  "version": "1.3.2",
- "facts_hash": "ca3a902084f63de0",
+ "facts_hash": "08e4ac11ebbd4505",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -340,9 +340,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1488,
-   ".tsx": 1252,
-   ".sql": 1193,
+   ".ts": 1489,
+   ".tsx": 1254,
+   ".sql": 1194,
    ".mjs": 69,
    ".py": 46,
    ".js": 16,
@@ -44581,6 +44581,23 @@
     ],
     "tables": []
    },
+   "get_isolamento_tenant_findings": {
+    "args": "",
+    "returns": "TABLE(gate text, objeto text, detalhe text, extra text)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261208120000_rpc_admin_isolamento_tenant.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF NOT has_role((SELECT auth.uid()), 'admin'::app_role) THEN RAISE EXCEPTION 'Acesso restrito a administradores' USING ERRCODE = '42501'; END IF; RETURN QUERY SELECT 'policy_sem_empresa'::text, g.tabela, g.policy_name, (g.cmd || ' · ' || g.vinculo)::text FROM public.gate_25_policies_sem_tenant() g UNION ALL SELECT 'rpc_sem_escopo'::text, g.funcao, g.tabelas, NULL::text FROM public.gate_29_rpc_sem_escopo_empresa() g UNION ALL SELECT 'tabela_sem_indice'::text, g.tabela, g.motivo, NULL::text FROM public.gate_31_tenant_sem_indice() g; END;",
+    "raises": [
+     "Acesso restrito a administradores"
+    ],
+    "tables": [
+     "gate_25_policies_sem_tenant",
+     "gate_29_rpc_sem_escopo_empresa",
+     "gate_31_tenant_sem_indice"
+    ]
+   },
    "como_usuario": {
     "args": "",
     "returns": "void",
@@ -52186,6 +52203,7 @@
    "supabase/migrations/20261201153000_fechar_insert_audit_logs.sql",
    "supabase/migrations/20261203190000_rls_ocr_e_fechamentos_exige_papel.sql",
    "supabase/migrations/20261203233000_rls_clientes_escrita_exige_papel.sql",
+   "supabase/migrations/20261208120000_rpc_admin_isolamento_tenant.sql",
    "supabase/migrations/20261208130000_rls_escopo_empresa_bling_logs_overlay_auditoria.sql",
    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
    "supabase/tests/sql/catalogos_tributarios.test.sql",
@@ -60677,6 +60695,22 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_isolamento_tenant_findings",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261208120000_rpc_admin_isolamento_tenant.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_isolamento_tenant_findings",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261208120000_rpc_admin_isolamento_tenant.sql"
    }
   ],
   "raises": [
@@ -61549,6 +61583,11 @@
     "function": "fn_valida_aprovacao_pedido_compra",
     "msg": "Quem solicitou o pedido não pode aprovar o próprio pedido (segregação de funções).",
     "src": "supabase/migrations/20261130160000_segregacao_aprovacao_pedidos_compra.sql"
+   },
+   {
+    "function": "get_isolamento_tenant_findings",
+    "msg": "Acesso restrito a administradores",
+    "src": "supabase/migrations/20261208120000_rpc_admin_isolamento_tenant.sql"
    }
   ],
   "seed": [
@@ -68762,7 +68801,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1091,
+  "components_count": 1093,
   "hooks": [
    {
     "name": "useContacts",
@@ -70039,6 +70078,10 @@
    {
     "name": "useIpMaskPreference",
     "file": "src/hooks/useIpMaskPreference.ts"
+   },
+   {
+    "name": "useIsolamentoTenant",
+    "file": "src/hooks/useIsolamentoTenant.ts"
    },
    {
     "name": "useKeyboardNavigation",
@@ -71682,7 +71725,7 @@
   {
    "module": "scripts",
    "files": 156,
-   "lines": 51074,
+   "lines": 51075,
    "tables": [
     "9comeca_com_digito",
     "a",
@@ -71991,8 +72034,8 @@
   },
   {
    "module": "src/components",
-   "files": 1088,
-   "lines": 180124,
+   "files": 1090,
+   "lines": 180364,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -72078,6 +72121,7 @@
     "GerenciadorPermissoes.tsx: GerenciadorPermissoes",
     "IndexUsagePanel.tsx: IndexUsagePanel",
     "IpMaskToggle.tsx: IpMaskToggle",
+    "IsolamentoTenantPanel.tsx: IsolamentoTenantPanel",
     "N8nWorkflowConfigsPanel.tsx: N8nWorkflowConfigsPanel",
     "PreviewAnomaliaToastDrawer.tsx: PreviewAnomaliaToastDrawer",
     "ResumosExecutivosTab.tsx: ResumosExecutivosTab",
@@ -72093,8 +72137,7 @@
     "SonecaSection.tsx: SonecaSection",
     "constants.ts: TIPOS, SEVERIDADES, TOAST_ACOES_OPTIONS, DRAWER_ACOES_OPTIONS",
     "useSaveAnomaliaPreferences.ts: useSaveAnomaliaPreferences",
-    "AnomaliaDetailCard.tsx: AnomaliaDetailCard",
-    "ConflitoBannerCard.tsx: ConflitoBannerCard"
+    "AnomaliaDetailCard.tsx: AnomaliaDetailCard"
    ],
    "docs": [
     "confirmacao-exclusao.supabase.test.tsx: E-117 - excluir só depois de confirmar, nos componentes que apagam direto pelo cliente Supabase: a lixeira abre o ConfirmDialog e o DELETE só sai no botão de confirmação; \"Cancelar\" não dispara DELETE.",
@@ -72168,6 +72211,7 @@
     "src/components/admin/GerenciadorPermissoes.tsx",
     "src/components/admin/IndexUsagePanel.tsx",
     "src/components/admin/IpMaskToggle.tsx",
+    "src/components/admin/IsolamentoTenantPanel.tsx",
     "src/components/admin/N8nWorkflowConfigsPanel.tsx",
     "src/components/admin/PreviewAnomaliaToastDrawer.tsx",
     "src/components/admin/ResumosExecutivosTab.tsx",
@@ -72178,6 +72222,7 @@
     "src/components/admin/useAnomaliasPanelDerivations.ts",
     "src/components/admin/__tests__/GateSegurancaCiPanel.test.tsx",
     "src/components/admin/__tests__/IndexUsagePanel.test.tsx",
+    "src/components/admin/__tests__/IsolamentoTenantPanel.test.tsx",
     "src/components/admin/__tests__/N8nWorkflowConfigsPanel.test.tsx",
     "src/components/admin/__tests__/fiscal-health-ibscbs.test.tsx",
     "src/components/admin/anomalia-preferences/AcoesSection.tsx",
@@ -72218,9 +72263,7 @@
     "src/components/admin/sso/ScimSetupGuide.types.ts",
     "src/components/admin/sso/ScimSetupGuideChecklistConfiguracao.tsx",
     "src/components/admin/sso/ScimTokensTab.tsx",
-    "src/components/admin/sso/ScimUserJsonGenerator.tsx",
-    "src/components/admin/sso/SsoLoginButtons.tsx",
-    "src/components/admin/sso/sandbox/ClaimFocusCard.tsx"
+    "src/components/admin/sso/ScimUserJsonGenerator.tsx"
    ]
   },
   {
@@ -72283,8 +72326,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 392,
-   "lines": 58840,
+   "files": 393,
+   "lines": 58875,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -72839,7 +72882,7 @@
   {
    "module": "src/pages",
    "files": 287,
-   "lines": 49107,
+   "lines": 49117,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -73492,8 +73535,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1118,
-   "lines": 86420,
+   "files": 1119,
+   "lines": 86457,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -81140,6 +81183,11 @@
     "file": "src/hooks/useGerarEvidenciasStream.ts",
     "name": "GerarStatus",
     "values": "idle | running | success | error"
+   },
+   {
+    "file": "src/hooks/useIsolamentoTenant.ts",
+    "name": "GateIsolamento",
+    "values": "policy_sem_empresa | rpc_sem_escopo | tabela_sem_indice"
    },
    {
     "file": "src/hooks/useLastSsoProfileSync.ts",
@@ -127692,6 +127740,26 @@
     "name": "avisa quando ainda não existe retrato capturado"
    },
    {
+    "file": "src/components/admin/__tests__/IsolamentoTenantPanel.test.tsx",
+    "name": "IsolamentoTenantPanel"
+   },
+   {
+    "file": "src/components/admin/__tests__/IsolamentoTenantPanel.test.tsx",
+    "name": "agrupa os achados por gate e chama a RPC admin"
+   },
+   {
+    "file": "src/components/admin/__tests__/IsolamentoTenantPanel.test.tsx",
+    "name": "filtra por gate"
+   },
+   {
+    "file": "src/components/admin/__tests__/IsolamentoTenantPanel.test.tsx",
+    "name": "mostra estado vazio quando não há furos"
+   },
+   {
+    "file": "src/components/admin/__tests__/IsolamentoTenantPanel.test.tsx",
+    "name": "mostra o erro de acesso negado (não-admin)"
+   },
+   {
     "file": "src/components/admin/__tests__/N8nWorkflowConfigsPanel.test.tsx",
     "name": "N8nWorkflowConfigsPanel"
    },
@@ -166593,6 +166661,23 @@
     ],
     "tables": []
    },
+   "get_isolamento_tenant_findings": {
+    "args": "",
+    "returns": "TABLE(gate text, objeto text, detalhe text, extra text)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261208120000_rpc_admin_isolamento_tenant.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF NOT has_role((SELECT auth.uid()), 'admin'::app_role) THEN RAISE EXCEPTION 'Acesso restrito a administradores' USING ERRCODE = '42501'; END IF; RETURN QUERY SELECT 'policy_sem_empresa'::text, g.tabela, g.policy_name, (g.cmd || ' · ' || g.vinculo)::text FROM public.gate_25_policies_sem_tenant() g UNION ALL SELECT 'rpc_sem_escopo'::text, g.funcao, g.tabelas, NULL::text FROM public.gate_29_rpc_sem_escopo_empresa() g UNION ALL SELECT 'tabela_sem_indice'::text, g.tabela, g.motivo, NULL::text FROM public.gate_31_tenant_sem_indice() g; END;",
+    "raises": [
+     "Acesso restrito a administradores"
+    ],
+    "tables": [
+     "gate_25_policies_sem_tenant",
+     "gate_29_rpc_sem_escopo_empresa",
+     "gate_31_tenant_sem_indice"
+    ]
+   },
    "como_usuario": {
     "args": "",
     "returns": "void",
@@ -167832,6 +167917,11 @@
     "function": "fn_valida_aprovacao_pedido_compra",
     "msg": "Quem solicitou o pedido não pode aprovar o próprio pedido (segregação de funções).",
     "src": "supabase/migrations/20261130160000_segregacao_aprovacao_pedidos_compra.sql"
+   },
+   {
+    "function": "get_isolamento_tenant_findings",
+    "msg": "Acesso restrito a administradores",
+    "src": "supabase/migrations/20261208120000_rpc_admin_isolamento_tenant.sql"
    }
   ],
   "db_generated": [
@@ -176961,6 +177051,7 @@
    "scripts/supabase_snapshot/snapshot.py",
    "scripts/supabase_snapshot/test_snapshot.py",
    "scripts/test_check_external_secret_isolation.py",
+   "src/components/admin/__tests__/IsolamentoTenantPanel.test.tsx",
    "src/components/financeiro/AnexoList.tsx",
    "src/hooks/useAsaas.ts",
    "src/hooks/useConciliacao.ts",
@@ -177298,6 +177389,7 @@
    "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql",
    "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql",
    "supabase/migrations/20261201153000_fechar_insert_audit_logs.sql",
+   "supabase/migrations/20261208120000_rpc_admin_isolamento_tenant.sql",
    "supabase/migrations/20261208130000_rls_escopo_empresa_bling_logs_overlay_auditoria.sql",
    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
    "supabase/tests/sql/lint_function_repairs.test.sql",
@@ -177397,6 +177489,7 @@
    "get_frontend_error_groups",
    "get_frontend_error_occurrences",
    "get_integrity_alerts",
+   "get_isolamento_tenant_findings",
    "get_lockout_details",
    "get_performance_alerts",
    "get_performance_alerts_weekly",
@@ -185782,6 +185875,22 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_isolamento_tenant_findings",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261208120000_rpc_admin_isolamento_tenant.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_isolamento_tenant_findings",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261208120000_rpc_admin_isolamento_tenant.sql"
    }
   ],
   "guards": [
@@ -196230,7 +196339,7 @@
   },
   "scripts/security/test-privilege-baseline.sql": {
    "path": "scripts/security/test-privilege-baseline.sql",
-   "lines": 876,
+   "lines": 877,
    "rule_comments": [
     "28); exige has_role admin, somente leitura, clamp de 720h'),"
    ],
@@ -197294,6 +197403,13 @@
     "function IpMaskToggle"
    ]
   },
+  "src/components/admin/IsolamentoTenantPanel.tsx": {
+   "path": "src/components/admin/IsolamentoTenantPanel.tsx",
+   "lines": 142,
+   "exports": [
+    "function IsolamentoTenantPanel"
+   ]
+  },
   "src/components/admin/N8nWorkflowConfigsPanel.tsx": {
    "path": "src/components/admin/N8nWorkflowConfigsPanel.tsx",
    "lines": 345,
@@ -197478,6 +197594,23 @@
     "mostra erro amigável quando a leitura falha",
     "avisa quando ainda não existe retrato capturado"
    ]
+  },
+  "src/components/admin/__tests__/IsolamentoTenantPanel.test.tsx": {
+   "path": "src/components/admin/__tests__/IsolamentoTenantPanel.test.tsx",
+   "lines": 98,
+   "is_test": true,
+   "doc": "Os gates 25/29/31 apontam furos de isolamento entre empresas, mas só o service_role os executava e nenhuma tela mostrava. Este teste cobre o painel: agrupamento por gate, filtro, estado vazio e erro (não-admin).",
+   "tests": [
+    "IsolamentoTenantPanel",
+    "agrupa os achados por gate e chama a RPC admin",
+    "filtra por gate",
+    "mostra estado vazio quando não há furos",
+    "mostra o erro de acesso negado (não-admin)"
+   ],
+   "side_effects": [
+    "asaas"
+   ],
+   "uses_service_role": true
   },
   "src/components/admin/__tests__/N8nWorkflowConfigsPanel.test.tsx": {
    "path": "src/components/admin/__tests__/N8nWorkflowConfigsPanel.test.tsx",
@@ -223730,6 +223863,25 @@
     "useIpMaskPreference"
    ]
   },
+  "src/hooks/useIsolamentoTenant.ts": {
+   "path": "src/hooks/useIsolamentoTenant.ts",
+   "lines": 35,
+   "exports": [
+    "type GateIsolamento",
+    "interface AchadoIsolamento",
+    "function useIsolamentoTenant"
+   ],
+   "enums": [
+    {
+     "name": "GateIsolamento",
+     "values": "policy_sem_empresa | rpc_sem_escopo | tabela_sem_indice"
+    }
+   ],
+   "doc": "Achados dos gates de isolamento entre empresas (gate_25/29/31), expostos pela RPC admin-only `get_isolamento_tenant_findings`.",
+   "hooks": [
+    "useIsolamentoTenant"
+   ]
+  },
   "src/hooks/useKeyboardNavigation.ts": {
    "path": "src/hooks/useKeyboardNavigation.ts",
    "lines": 65,
@@ -248722,7 +248874,7 @@
   },
   "src/pages/admin/SRECommandCenter.tsx": {
    "path": "src/pages/admin/SRECommandCenter.tsx",
-   "lines": 150,
+   "lines": 160,
    "exports": [
     "function SRECommandCenter"
    ],
@@ -272720,6 +272872,11 @@
    "path": "supabase/migrations/20261203233000_rls_clientes_escrita_exige_papel.sql",
    "lines": 48
   },
+  "supabase/migrations/20261208120000_rpc_admin_isolamento_tenant.sql": {
+   "path": "supabase/migrations/20261208120000_rpc_admin_isolamento_tenant.sql",
+   "lines": 37,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261208130000_rls_escopo_empresa_bling_logs_overlay_auditoria.sql": {
    "path": "supabase/migrations/20261208130000_rls_escopo_empresa_bling_logs_overlay_auditoria.sql",
    "lines": 46,
@@ -272856,10 +273013,25 @@
   }
  },
  "git": {
-  "sha": "8e2c548167e640ff31058fc53e89ec6f94eca02d",
+  "sha": "189cb8ed5b4db7afbebb2a62e385360e3b6cb8a5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "189cb8e",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat: painel de isolamento entre empresas no SRE (gates 25/29/31 com tela) (#788)",
+    "files": [
+     "scripts/integrity/baseline/allowed-secdef-exec.json",
+     "scripts/security/test-privilege-baseline.sql",
+     "src/components/admin/IsolamentoTenantPanel.tsx",
+     "src/components/admin/__tests__/IsolamentoTenantPanel.test.tsx",
+     "src/hooks/useIsolamentoTenant.ts",
+     "src/pages/admin/SRECommandCenter.tsx",
+     "supabase/migrations/20261208120000_rpc_admin_isolamento_tenant.sql"
+    ]
+   },
    {
     "sha": "8e2c548",
     "date": "2026-12-07",
@@ -273194,18 +273366,6 @@
      "docs/qa/05-PROGRESSO.md",
      "supabase/migrations/20261203190000_rls_ocr_e_fechamentos_exige_papel.sql"
     ]
-   },
-   {
-    "sha": "f608590",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix(audit): fecha escrita direta em audit_logs e migra front para a RPC log_audit (#704)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/components/empresa/EmpresaActionPicker.tsx",
-     "src/pages/AuditLogs.tsx",
-     "supabase/migrations/20261201153000_fechar_insert_audit_logs.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -273214,11 +273374,11 @@
     5
    ],
    [
-    "docs/qa/05-PROGRESSO.md",
-    5
+    "scripts/integrity/baseline/expected-policies.json",
+    4
    ],
    [
-    "scripts/integrity/baseline/expected-policies.json",
+    "docs/qa/05-PROGRESSO.md",
     4
    ],
    [
@@ -273236,6 +273396,34 @@
    [
     ".github/workflows/ci.yml",
     2
+   ],
+   [
+    "scripts/integrity/baseline/allowed-secdef-exec.json",
+    1
+   ],
+   [
+    "scripts/security/test-privilege-baseline.sql",
+    1
+   ],
+   [
+    "src/components/admin/IsolamentoTenantPanel.tsx",
+    1
+   ],
+   [
+    "src/components/admin/__tests__/IsolamentoTenantPanel.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/useIsolamentoTenant.ts",
+    1
+   ],
+   [
+    "src/pages/admin/SRECommandCenter.tsx",
+    1
+   ],
+   [
+    "supabase/migrations/20261208120000_rpc_admin_isolamento_tenant.sql",
+    1
    ],
    [
     "supabase/migrations/20261208130000_rls_escopo_empresa_bling_logs_overlay_auditoria.sql",
@@ -273259,34 +273447,6 @@
    ],
    [
     "e2e/nfe-fluxo.e2e.ts",
-    1
-   ],
-   [
-    "src/components/tributario/CertificadoAusenteAlert.tsx",
-    1
-   ],
-   [
-    "src/components/tributario/__tests__/CertificadoAusenteAlert.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useManifestarNfe.motivo.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useCertificadoAtivo.ts",
-    1
-   ],
-   [
-    "src/hooks/useManifestarNfe.ts",
-    1
-   ],
-   [
-    "src/pages/tributario/NfeRecebidas.tsx",
-    1
-   ],
-   [
-    "src/components/bling/BlingFinanceiroPanelFinanceiro.tsx",
     1
    ]
   ]

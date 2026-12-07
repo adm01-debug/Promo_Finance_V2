@@ -316,6 +316,13 @@
    "src/hooks/useIpMaskPreference.ts",
    "src/lib/utils.ts"
   ],
+  "src/components/admin/IsolamentoTenantPanel.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/useIsolamentoTenant.ts"
+  ],
   "src/components/admin/N8nWorkflowConfigsPanel.tsx": [
    "src/components/ui/alert-dialog.tsx",
    "src/components/ui/alert.tsx",
@@ -7606,6 +7613,9 @@
   "src/hooks/useIpMaskPreference.ts": [
    "src/hooks/useLocalStorage.ts"
   ],
+  "src/hooks/useIsolamentoTenant.ts": [
+   "src/lib/supabase-dynamic.ts"
+  ],
   "src/hooks/useKeyboardNavigation.ts": [
    "src/hooks/useSmartBack.ts",
    "src/lib/unsaved-guard.ts"
@@ -10222,6 +10232,7 @@
    "src/hooks/useSavedFilterAlerts.ts"
   ],
   "src/pages/admin/SRECommandCenter.tsx": [
+   "src/components/admin/IsolamentoTenantPanel.tsx",
    "src/components/admin/SLOPanel.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/skeleton.tsx",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8e2c548167e640ff31058fc53e89ec6f94eca02d",
+  "commit": "189cb8ed5b4db7afbebb2a62e385360e3b6cb8a5",
   "branch": "main",
-  "data_commit": "2026-12-07T10:57:23Z",
+  "data_commit": "2026-12-07T11:36:46Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "189cb8e",
+    "data": "2026-12-07",
+    "assunto": "feat: painel de isolamento entre empresas no SRE (gates 25/29/31 com tela) (#788)"
+   },
    {
     "sha": "8e2c548",
     "data": "2026-12-07",
@@ -126,14 +131,9 @@
     "sha": "1a48b2d",
     "data": "2026-12-04",
     "assunto": "fix(ci): baseline do Gate #26 volta a bater com produção (#744)"
-   },
-   {
-    "sha": "155f673",
-    "data": "2026-12-04",
-    "assunto": "fix(db): escrita em clientes passa a exigir papel (etapa 041) (#713)"
    }
   ],
-  "arquivos_mudados_7d": 1133,
+  "arquivos_mudados_7d": 1139,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 141
+    "mudancas": 143
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -189,11 +189,11 @@
    },
    {
     "pasta": "scripts/integrity/baseline",
-    "mudancas": 55
+    "mudancas": 56
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 50
+    "mudancas": 51
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4511,
-  "arquivos_codigo": 2870,
-  "linhas_codigo": 505490,
+  "arquivos_total": 4515,
+  "arquivos_codigo": 2873,
+  "linhas_codigo": 505772,
   "rotas": 132,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
   "modulos": 131,
-  "componentes": 1007,
-  "hooks": 296,
+  "componentes": 1008,
+  "hooks": 297,
   "edge_functions": 114,
   "tabelas": 321,
-  "migrations": 1118,
+  "migrations": 1119,
   "cron_jobs": 30,
-  "testes": 742,
+  "testes": 743,
   "workflows": 20,
   "scripts": 119,
   "docs_md": 239
@@ -683,8 +683,8 @@
    "linhas": 190
   },
   "src/components": {
-   "arquivos": 1088,
-   "linhas": 179036
+   "arquivos": 1090,
+   "linhas": 179274
   },
   "src/config": {
    "arquivos": 3,
@@ -695,8 +695,8 @@
    "linhas": 712
   },
   "src/hooks": {
-   "arquivos": 392,
-   "linhas": 58448
+   "arquivos": 393,
+   "linhas": 58482
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -716,7 +716,7 @@
   },
   "src/pages": {
    "arquivos": 287,
-   "linhas": 48820
+   "linhas": 48830
   },
   "src/routes": {
    "arquivos": 19,

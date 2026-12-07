@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1007,
+ "total": 1008,
  "orfaos": 29,
  "nomes_duplicados": {
   "Accordion": [
@@ -680,6 +680,22 @@
    "tabelas": [],
    "edges": [],
    "usado_por": 4,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/IsolamentoTenantPanel.tsx",
+   "exports": [
+    "IsolamentoTenantPanel"
+   ],
+   "export_default": null,
+   "linhas": 141,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useIsolamentoTenant"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
    "orfao": false
   },
   {
@@ -11383,7 +11399,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 461,
+   "usado_por": 462,
    "orfao": false
   },
   {
@@ -11432,7 +11448,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 539,
+   "usado_por": 540,
    "orfao": false
   },
   {
@@ -11473,7 +11489,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 490,
+   "usado_por": 491,
    "orfao": false
   },
   {
@@ -12311,7 +12327,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 134,
+   "usado_por": 135,
    "orfao": false
   },
   {
@@ -13019,7 +13035,7 @@
     "SRECommandCenter"
    ],
    "export_default": "SRECommandCenter",
-   "linhas": 149,
+   "linhas": 159,
    "dominio": "pages/admin",
    "hooks_locais": [
     "useAuth"
