@@ -10,6 +10,7 @@ import { TelemetriaFilters } from '@/components/admin/telemetry/TelemetriaFilter
 import { TelemetriaTopOffenders } from '@/components/admin/telemetry/TelemetriaTopOffenders';
 import { PerformanceMetrics } from '@/components/admin/telemetry/PerformanceMetrics';
 import { PerformanceAlertsPanel } from '@/components/admin/telemetry/PerformanceAlertsPanel';
+import { SlowQueryAlertsPanel } from '@/components/admin/telemetry/SlowQueryAlertsPanel';
 import { PerformanceAlertsWeeklyTrend } from '@/components/admin/telemetry/PerformanceAlertsWeeklyTrend';
 import { IntegrityAlertsPanel } from '@/components/admin/telemetry/IntegrityAlertsPanel';
 import { RetentionHistoryPanel } from '@/components/admin/telemetry/RetentionHistoryPanel';
@@ -341,6 +342,9 @@ export default function AdminTelemetriaPage() {
 
       {/* Alertas de Regressão */}
       <PerformanceAlertsPanel />
+
+      {/* Consultas lentas do banco (public.slow_query_alerts) */}
+      <SlowQueryAlertsPanel />
 
       {/* Invariantes de Integridade de Dados */}
       <IntegrityAlertsPanel />
