@@ -1,6 +1,0 @@
-{
-  "event": "messages.upsert",
-  "messageId": "HC_PLACEHOLDER",
-  "from": "5511999999999",
-  "text": "healthcheck ping"
-}
