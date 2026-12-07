@@ -16,6 +16,7 @@ import { AnomaliasDetectadasPanel } from '@/components/admin/AnomaliasDetectadas
 import { AutomacoesTab } from '@/components/admin/AutomacoesTab';
 import { N8nWorkflowConfigsPanel } from '@/components/admin/N8nWorkflowConfigsPanel';
 import { SLOPanel } from '@/components/admin/SLOPanel';
+import { GateSegurancaCiPanel } from '@/components/admin/GateSegurancaCiPanel';
 import { logger } from '@/lib/logger';
 
 interface HealthRow {
@@ -158,6 +159,7 @@ export default function AdminSystemHealth() {
           <TabsTrigger value="anomalias">Anomalias</TabsTrigger>
           <TabsTrigger value="automacoes">Automações</TabsTrigger>
           <TabsTrigger value="slo">SLO/SLA</TabsTrigger>
+          <TabsTrigger value="gate-ci">Gate do CI</TabsTrigger>
         </TabsList>
 
         <TabsContent value="overview" className="space-y-6">
@@ -261,6 +263,10 @@ export default function AdminSystemHealth() {
 
         <TabsContent value="slo">
           <SLOPanel />
+        </TabsContent>
+
+        <TabsContent value="gate-ci">
+          <GateSegurancaCiPanel />
         </TabsContent>
       </Tabs>
     </div>
