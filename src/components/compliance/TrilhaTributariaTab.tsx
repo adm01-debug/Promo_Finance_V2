@@ -1,5 +1,7 @@
 import { Badge } from '@/components/ui/badge';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { TrilhaTable, type ColunaDef } from './TrilhaTable';
+import { DecisoesRegimeTrilha } from './DecisoesRegimeTrilha';
 
 const colunas: ColunaDef[] = [
   {
@@ -25,15 +27,26 @@ const colunas: ColunaDef[] = [
 
 export function TrilhaTributariaTab() {
   return (
-    <TrilhaTable
-      tipo="tributaria"
-      colunas={colunas}
-      acoes={[
-        { value: 'insert', label: 'Inserção' },
-        { value: 'update', label: 'Atualização' },
-        { value: 'delete', label: 'Exclusão' },
-      ]}
-      filename="trilha-tributaria"
-    />
+    <Tabs defaultValue="alteracoes" className="space-y-3">
+      <TabsList>
+        <TabsTrigger value="alteracoes">Alterações</TabsTrigger>
+        <TabsTrigger value="decisoes">Decisões de regime (IA)</TabsTrigger>
+      </TabsList>
+      <TabsContent value="alteracoes">
+        <TrilhaTable
+          tipo="tributaria"
+          colunas={colunas}
+          acoes={[
+            { value: 'insert', label: 'Inserção' },
+            { value: 'update', label: 'Atualização' },
+            { value: 'delete', label: 'Exclusão' },
+          ]}
+          filename="trilha-tributaria"
+        />
+      </TabsContent>
+      <TabsContent value="decisoes">
+        <DecisoesRegimeTrilha />
+      </TabsContent>
+    </Tabs>
   );
 }
