@@ -20,6 +20,7 @@ import { ValidacoesIpGeoPanel } from '@/components/admin/telemetry/ValidacoesIpG
 import { CatalogosTributariosHealthPanel } from '@/components/admin/telemetry/CatalogosTributariosHealthPanel';
 import { CatalogosTributariosHistoryPanel } from '@/components/admin/telemetry/CatalogosTributariosHistoryPanel';
 import { CoberturaFiscalUFPanel } from '@/components/admin/telemetry/CoberturaFiscalUFPanel';
+import { CronJobLogsPanel } from '@/components/admin/telemetry/CronJobLogsPanel';
 
 import { toast } from 'sonner';
 import { useConfirm } from '@/hooks/useConfirm';
@@ -369,6 +370,9 @@ export default function AdminTelemetriaPage() {
 
       {/* Histórico da retenção diária */}
       <RetentionHistoryPanel />
+
+      {/* Execuções dos jobs agendados (public.cron_job_logs) */}
+      <CronJobLogsPanel />
 
       {/* Tendência Semanal */}
       <PerformanceAlertsWeeklyTrend />
