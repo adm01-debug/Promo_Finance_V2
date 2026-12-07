@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "395c91a9150452184c61ad315d2893504b86b40d",
+  "sha": "102f884ac865513683059cea0e99989912c07723",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-07 05:44 UTC",
-  "files_total": 4527,
-  "code_files": 4045,
-  "code_lines": 579695
+  "generated_at": "2026-12-07 06:32 UTC",
+  "files_total": 4530,
+  "code_files": 4048,
+  "code_lines": 579954
  },
  "version": "1.3.2",
- "facts_hash": "a07c8d208f0116d0",
+ "facts_hash": "8ae09c6ba8e41f82",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -340,8 +340,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1483,
-   ".tsx": 1239,
+   ".ts": 1484,
+   ".tsx": 1241,
    ".sql": 1192,
    ".mjs": 69,
    ".py": 46,
@@ -62407,6 +62407,7 @@
      "anomalias_detectadas",
      "audit_logs",
      "centros_custo",
+     "ci_security_gate_events",
      "contas_pagar",
      "frontend_error_logs",
      "frontend_performance_logs",
@@ -62430,7 +62431,7 @@
      "get_cron_run_history",
      "log_audit"
     ],
-    "deps_count": 114
+    "deps_count": 116
    },
    {
     "path": "/admin/telemetria",
@@ -68757,7 +68758,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1079,
+  "components_count": 1081,
   "hooks": [
    {
     "name": "useContacts",
@@ -69914,6 +69915,10 @@
    {
     "name": "useSilenciamentosExpirando",
     "file": "src/hooks/useFrontendErrorLogs.ts"
+   },
+   {
+    "name": "useGateSegurancaCi",
+    "file": "src/hooks/useGateSegurancaCi.ts"
    },
    {
     "name": "useGerarEvidenciasStream",
@@ -71966,8 +71971,8 @@
   },
   {
    "module": "src/components",
-   "files": 1076,
-   "lines": 178690,
+   "files": 1078,
+   "lines": 178891,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -72049,6 +72054,7 @@
     "CronJobsStatus.tsx: CronJobsStatus",
     "DetectionRunProgress.tsx: DetectionRunProgress",
     "FiscalHealthBadge.tsx: FiscalHealthBadge",
+    "GateSegurancaCiPanel.tsx: GateSegurancaCiPanel",
     "GerenciadorPermissoes.tsx: GerenciadorPermissoes",
     "IndexUsagePanel.tsx: IndexUsagePanel",
     "IpMaskToggle.tsx: IpMaskToggle",
@@ -72068,8 +72074,7 @@
     "constants.ts: TIPOS, SEVERIDADES, TOAST_ACOES_OPTIONS, DRAWER_ACOES_OPTIONS",
     "useSaveAnomaliaPreferences.ts: useSaveAnomaliaPreferences",
     "AnomaliaDetailCard.tsx: AnomaliaDetailCard",
-    "ConflitoBannerCard.tsx: ConflitoBannerCard",
-    "QueueProgressHeader.tsx: QueueProgressHeader"
+    "ConflitoBannerCard.tsx: ConflitoBannerCard"
    ],
    "docs": [
     "confirmacao-exclusao.supabase.test.tsx: E-117 - excluir só depois de confirmar, nos componentes que apagam direto pelo cliente Supabase: a lixeira abre o ConfirmDialog e o DELETE só sai no botão de confirmação; \"Cancelar\" não dispara DELETE.",
@@ -72139,6 +72144,7 @@
     "src/components/admin/CronJobsStatus.tsx",
     "src/components/admin/DetectionRunProgress.tsx",
     "src/components/admin/FiscalHealthBadge.tsx",
+    "src/components/admin/GateSegurancaCiPanel.tsx",
     "src/components/admin/GerenciadorPermissoes.tsx",
     "src/components/admin/IndexUsagePanel.tsx",
     "src/components/admin/IpMaskToggle.tsx",
@@ -72150,6 +72156,7 @@
     "src/components/admin/WebhookSimulator.tsx",
     "src/components/admin/anomaliaPreferencePresets.ts",
     "src/components/admin/useAnomaliasPanelDerivations.ts",
+    "src/components/admin/__tests__/GateSegurancaCiPanel.test.tsx",
     "src/components/admin/__tests__/IndexUsagePanel.test.tsx",
     "src/components/admin/__tests__/N8nWorkflowConfigsPanel.test.tsx",
     "src/components/admin/__tests__/fiscal-health-ibscbs.test.tsx",
@@ -72193,9 +72200,7 @@
     "src/components/admin/sso/ScimTokensTab.tsx",
     "src/components/admin/sso/ScimUserJsonGenerator.tsx",
     "src/components/admin/sso/SsoLoginButtons.tsx",
-    "src/components/admin/sso/sandbox/ClaimFocusCard.tsx",
-    "src/components/admin/sso/sandbox/RulesAppliedCard.tsx",
-    "src/components/admin/sso/sandbox/SandboxBulkPanel.tsx"
+    "src/components/admin/sso/sandbox/ClaimFocusCard.tsx"
    ]
   },
   {
@@ -72258,8 +72263,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 386,
-   "lines": 58324,
+   "files": 387,
+   "lines": 58376,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -72289,6 +72294,7 @@
     "budgets",
     "categorias",
     "centros_custo",
+    "ci_security_gate_events",
     "clientes",
     "conciliacoes",
     "configuracoes_aprovacao",
@@ -72810,7 +72816,7 @@
   {
    "module": "src/pages",
    "files": 287,
-   "lines": 49074,
+   "lines": 49080,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -74140,6 +74146,9 @@
     ]
    },
    "ci_security_gate_events": {
+    "select": [
+     "src/hooks/useGateSegurancaCi.ts"
+    ],
     "insert": [
      "supabase/functions/ci-security-gate-log/index.ts"
     ]
@@ -76530,6 +76539,19 @@
     "empresa_id",
     "id",
     "nome"
+   ],
+   "ci_security_gate_events": [
+    "created_at",
+    "exception_notes",
+    "expected_state",
+    "function_name",
+    "git_sha",
+    "id",
+    "observed_code",
+    "observed_status",
+    "role_tested",
+    "severity",
+    "workflow_run_url"
    ],
    "clientes": [
     "ativo",
@@ -104206,6 +104228,11 @@
     "value": "5000"
    },
    {
+    "file": "src/hooks/useGateSegurancaCi.ts",
+    "name": "LIMITE_LINHAS",
+    "value": "100"
+   },
+   {
     "file": "src/hooks/useIRPJCSLL.ts",
     "name": "LIMITE_ADICIONAL_MES",
     "value": "20000"
@@ -127514,6 +127541,22 @@
    {
     "file": "src/components/accessibility/__tests__/RouteAnnouncer.test.tsx",
     "name": "não expõe token de rota sensível"
+   },
+   {
+    "file": "src/components/admin/__tests__/GateSegurancaCiPanel.test.tsx",
+    "name": "GateSegurancaCiPanel"
+   },
+   {
+    "file": "src/components/admin/__tests__/GateSegurancaCiPanel.test.tsx",
+    "name": "agrupa por execução e marca 5xx como inconclusivo"
+   },
+   {
+    "file": "src/components/admin/__tests__/GateSegurancaCiPanel.test.tsx",
+    "name": "diz que o gate está limpo quando não há divergência"
+   },
+   {
+    "file": "src/components/admin/__tests__/GateSegurancaCiPanel.test.tsx",
+    "name": "mostra o erro de acesso"
    },
    {
     "file": "src/components/admin/__tests__/IndexUsagePanel.test.tsx",
@@ -196950,6 +196993,13 @@
     "1"
    ]
   },
+  "src/components/admin/GateSegurancaCiPanel.tsx": {
+   "path": "src/components/admin/GateSegurancaCiPanel.tsx",
+   "lines": 122,
+   "exports": [
+    "function GateSegurancaCiPanel"
+   ]
+  },
   "src/components/admin/GerenciadorPermissoes.tsx": {
    "path": "src/components/admin/GerenciadorPermissoes.tsx",
    "lines": 403,
@@ -197173,6 +197223,21 @@
    "doc": "Hook de derivações para AnomaliasDetectadasPanel — extrai memos pesados para reduzir o tamanho do componente principal (modularização #4).",
    "hooks": [
     "useAnomaliasPanelDerivations"
+   ]
+  },
+  "src/components/admin/__tests__/GateSegurancaCiPanel.test.tsx": {
+   "path": "src/components/admin/__tests__/GateSegurancaCiPanel.test.tsx",
+   "lines": 79,
+   "is_test": true,
+   "role_checks": [
+    "anon"
+   ],
+   "doc": "`ci_security_gate_events` recebe as divergências do gate de privilégios de RPC do CI, mas nenhuma tela lia a tabela. Cobre agrupamento por execução, marcação de inconclusivo (5xx), vazio (gate limpo) e erro de RLS.",
+   "tests": [
+    "GateSegurancaCiPanel",
+    "agrupa por execução e marca 5xx como inconclusivo",
+    "diz que o gate está limpo quando não há divergência",
+    "mostra o erro de acesso"
    ]
   },
   "src/components/admin/__tests__/IndexUsagePanel.test.tsx": {
@@ -222316,6 +222381,44 @@
     "50"
    ]
   },
+  "src/hooks/useGateSegurancaCi.ts": {
+   "path": "src/hooks/useGateSegurancaCi.ts",
+   "lines": 52,
+   "exports": [
+    "interface EventoGateCi",
+    "function useGateSegurancaCi"
+   ],
+   "tables": [
+    {
+     "table": "ci_security_gate_events",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "ci_security_gate_events": [
+     "created_at",
+     "exception_notes",
+     "expected_state",
+     "function_name",
+     "git_sha",
+     "id",
+     "observed_code",
+     "observed_status",
+     "role_tested",
+     "severity",
+     "workflow_run_url"
+    ]
+   },
+   "params": [
+    {
+     "name": "LIMITE_LINHAS",
+     "value": "100"
+    }
+   ],
+   "hooks": [
+    "useGateSegurancaCi"
+   ]
+  },
   "src/hooks/useGerarEvidenciasStream.ts": {
    "path": "src/hooks/useGerarEvidenciasStream.ts",
    "lines": 263,
@@ -245351,7 +245454,7 @@
   },
   "src/pages/AdminSystemHealth.tsx": {
    "path": "src/pages/AdminSystemHealth.tsx",
-   "lines": 296,
+   "lines": 302,
    "exports": [
     "function AdminSystemHealth"
    ],
@@ -272242,10 +272345,22 @@
   }
  },
  "git": {
-  "sha": "395c91a9150452184c61ad315d2893504b86b40d",
+  "sha": "102f884ac865513683059cea0e99989912c07723",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "102f884",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat: painel do gate de privilégios de RPC do CI em System Health (ci_security_gate_events com tela) (#791)",
+    "files": [
+     "src/components/admin/GateSegurancaCiPanel.tsx",
+     "src/components/admin/__tests__/GateSegurancaCiPanel.test.tsx",
+     "src/hooks/useGateSegurancaCi.ts",
+     "src/pages/AdminSystemHealth.tsx"
+    ]
+   },
    {
     "sha": "395c91a",
     "date": "2026-12-07",
@@ -272562,16 +272677,6 @@
     "files": [
      "vitest.config.ts"
     ]
-   },
-   {
-    "sha": "e41cbbe",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "chore(deps): bumps pendentes do dependabot em uma única PR (#709)",
-    "files": [
-     "bun.lock",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
@@ -272592,16 +272697,32 @@
     3
    ],
    [
-    "bun.lock",
-    3
-   ],
-   [
-    "package.json",
-    3
+    "src/pages/AdminSystemHealth.tsx",
+    2
    ],
    [
     ".github/workflows/ci.yml",
     2
+   ],
+   [
+    "bun.lock",
+    2
+   ],
+   [
+    "package.json",
+    2
+   ],
+   [
+    "src/components/admin/GateSegurancaCiPanel.tsx",
+    1
+   ],
+   [
+    "src/components/admin/__tests__/GateSegurancaCiPanel.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/useGateSegurancaCi.ts",
+    1
    ],
    [
     "src/components/admin/IndexUsagePanel.tsx",
@@ -272637,22 +272758,6 @@
    ],
    [
     "src/hooks/financial/__tests__/useRegrasRoteamento.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/financial/useRegrasRoteamento.ts",
-    1
-   ],
-   [
-    "src/lib/query-keys.ts",
-    1
-   ],
-   [
-    ".github/workflows/actionlint.yml",
-    1
-   ],
-   [
-    "docs/ci/MATRIZ_EDGE_TABELA.md",
     1
    ]
   ]

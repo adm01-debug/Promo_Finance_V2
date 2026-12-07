@@ -1199,6 +1199,7 @@
     "useConflitoNotifier",
     "useContext",
     "useEffect",
+    "useGateSegurancaCi",
     "useId",
     "useInfiniteQuery",
     "useLogAudit",
@@ -1248,6 +1249,7 @@
     "useAuth",
     "useConfirm",
     "useConflitoNotifier",
+    "useGateSegurancaCi",
     "useLogAudit",
     "useN8nWorkflowConfigs",
     "usePendingAnomaliasQueue",
@@ -1280,6 +1282,7 @@
     "catalogo_nbs",
     "catalogo_ncm",
     "centros_custo",
+    "ci_security_gate_events",
     "cnpja_cache",
     "contas_pagar",
     "edge_function_logs",
@@ -1347,7 +1350,7 @@
     "region",
     "status"
    ],
-   "arquivos_puxados": 178
+   "arquivos_puxados": 180
   },
   {
    "protegida": true,
@@ -1662,6 +1665,7 @@
     "useConflitoNotifier",
     "useContext",
     "useEffect",
+    "useGateSegurancaCi",
     "useInfiniteQuery",
     "useLogAudit",
     "useMemo",
@@ -1706,6 +1710,7 @@
     "useAtalhosTeclado",
     "useAuth",
     "useConflitoNotifier",
+    "useGateSegurancaCi",
     "useLogAudit",
     "useN8nWorkflowConfigs",
     "usePendingAnomaliasQueue",
@@ -1731,6 +1736,7 @@
     "anomalias_detectadas",
     "audit_logs",
     "centros_custo",
+    "ci_security_gate_events",
     "cnpja_cache",
     "contas_pagar",
     "frontend_error_logs",
@@ -1780,7 +1786,7 @@
     "region",
     "status"
    ],
-   "arquivos_puxados": 123
+   "arquivos_puxados": 125
   },
   {
    "protegida": true,

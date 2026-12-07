@@ -283,6 +283,13 @@
    "src/lib/supabase-dynamic.ts",
    "src/lib/utils.ts"
   ],
+  "src/components/admin/GateSegurancaCiPanel.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/useGateSegurancaCi.ts"
+  ],
   "src/components/admin/GerenciadorPermissoes.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -7483,6 +7490,9 @@
   "src/hooks/useFrontendErrorLogs.ts": [
    "src/integrations/supabase/client.ts"
   ],
+  "src/hooks/useGateSegurancaCi.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
   "src/hooks/useGerarEvidenciasStream.ts": [
    "src/config/env.ts",
    "src/hooks/useEvidenciasPack.ts",
@@ -8923,6 +8933,7 @@
    "src/components/admin/AnomaliasDetectadasPanel.tsx",
    "src/components/admin/AuditoriaTributariaTab.tsx",
    "src/components/admin/AutomacoesTab.tsx",
+   "src/components/admin/GateSegurancaCiPanel.tsx",
    "src/components/admin/N8nWorkflowConfigsPanel.tsx",
    "src/components/admin/ResumosExecutivosTab.tsx",
    "src/components/admin/SLOPanel.tsx",

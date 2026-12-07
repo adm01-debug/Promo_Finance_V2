@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 735,
+ "total": 736,
  "por_tipo": {
   "contrato": 14,
   "e2e": 37,
   "pytest": 31,
-  "unit": 645
+  "unit": 646
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 479
+   "arquivos": 480
   },
   {
    "padrao": "outro",
@@ -860,6 +860,15 @@
     "src/hooks/useAuth.tsx"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "src/components/admin/__tests__/GateSegurancaCiPanel.test.tsx",
+   "tipo": "unit",
+   "linhas": 78,
+   "testa": [
+    "src/components/admin/GateSegurancaCiPanel.tsx"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/components/admin/__tests__/IndexUsagePanel.test.tsx",
@@ -6829,6 +6838,7 @@
   "src/components/accessibility/RouteAnnouncer.tsx": 1,
   "src/components/accessibility/SkipLinks.tsx": 1,
   "src/components/admin/FiscalHealthBadge.tsx": 1,
+  "src/components/admin/GateSegurancaCiPanel.tsx": 1,
   "src/components/admin/GerenciadorPermissoes.tsx": 1,
   "src/components/admin/IndexUsagePanel.tsx": 1,
   "src/components/admin/N8nWorkflowConfigsPanel.tsx": 1,
@@ -7648,6 +7658,7 @@
    "src/hooks/useFinancialAlerts.tsx",
    "src/hooks/useFinancialData.ts",
    "src/hooks/useFrontendErrorLogs.ts",
+   "src/hooks/useGateSegurancaCi.ts",
    "src/hooks/useGerarEvidenciasStream.ts",
    "src/hooks/useGlobalFinancialFilter.ts",
    "src/hooks/useHeatmapTributario.ts",

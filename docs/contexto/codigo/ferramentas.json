@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2722)",
+   "TypeScript (2725)",
    "SQL (1192)",
    "Markdown (238)",
    "JSON (96)",
@@ -2230,6 +2230,10 @@
     "ocorrencias": 3
    },
    {
+    "papel": "anon",
+    "ocorrencias": 3
+   },
+   {
     "papel": "button",
     "ocorrencias": 3
    },
@@ -2243,10 +2247,6 @@
    },
    {
     "papel": "RESPONSAVEL",
-    "ocorrencias": 2
-   },
-   {
-    "papel": "anon",
     "ocorrencias": 2
    },
    {

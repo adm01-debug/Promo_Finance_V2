@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1001,
+ "total": 1002,
  "orfaos": 29,
  "nomes_duplicados": {
   "Accordion": [
@@ -611,6 +611,22 @@
    "tabelas": [
     "verificacoes_conformidade"
    ],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/GateSegurancaCiPanel.tsx",
+   "exports": [
+    "GateSegurancaCiPanel"
+   ],
+   "export_default": null,
+   "linhas": 121,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useGateSegurancaCi"
+   ],
+   "tabelas": [],
    "edges": [],
    "usado_por": 1,
    "orfao": false
@@ -11287,7 +11303,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 457,
+   "usado_por": 458,
    "orfao": false
   },
   {
@@ -11336,7 +11352,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 535,
+   "usado_por": 536,
    "orfao": false
   },
   {
@@ -11377,7 +11393,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 485,
+   "usado_por": 486,
    "orfao": false
   },
   {
@@ -12215,7 +12231,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 130,
+   "usado_por": 131,
    "orfao": false
   },
   {
@@ -13005,7 +13021,7 @@
     "AdminSystemHealth"
    ],
    "export_default": "AdminSystemHealth",
-   "linhas": 295,
+   "linhas": 301,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth"

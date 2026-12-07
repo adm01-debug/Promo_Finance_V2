@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "395c91a9150452184c61ad315d2893504b86b40d",
+  "commit": "102f884ac865513683059cea0e99989912c07723",
   "branch": "main",
-  "data_commit": "2026-12-07T05:20:18Z",
+  "data_commit": "2026-12-07T06:09:14Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "102f884",
+    "data": "2026-12-07",
+    "assunto": "feat: painel do gate de privilégios de RPC do CI em System Health (ci_security_gate_events com tela) (#791)"
+   },
    {
     "sha": "395c91a",
     "data": "2026-12-07",
@@ -126,14 +131,9 @@
     "sha": "b5bffec",
     "data": "2026-12-03",
     "assunto": "infra: cache de node_modules so com chave exata do bun.lock (#674)"
-   },
-   {
-    "sha": "5b782ec",
-    "data": "2026-12-03",
-    "assunto": "fix(ci): bump do codeql-action 4.39.5 nos três steps (init, autobuild, analyze) (#711)"
    }
   ],
-  "arquivos_mudados_7d": 1112,
+  "arquivos_mudados_7d": 1115,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 133
+    "mudancas": 135
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4491,
-  "arquivos_codigo": 2852,
-  "linhas_codigo": 503504,
+  "arquivos_total": 4494,
+  "arquivos_codigo": 2855,
+  "linhas_codigo": 503760,
   "rotas": 132,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
   "modulos": 131,
-  "componentes": 1001,
-  "hooks": 291,
+  "componentes": 1002,
+  "hooks": 292,
   "edge_functions": 114,
   "tabelas": 321,
   "migrations": 1117,
   "cron_jobs": 30,
-  "testes": 735,
+  "testes": 736,
   "workflows": 20,
   "scripts": 119,
   "docs_md": 238
@@ -683,8 +683,8 @@
    "linhas": 190
   },
   "src/components": {
-   "arquivos": 1076,
-   "linhas": 177614
+   "arquivos": 1078,
+   "linhas": 177813
   },
   "src/config": {
    "arquivos": 3,
@@ -695,8 +695,8 @@
    "linhas": 712
   },
   "src/hooks": {
-   "arquivos": 386,
-   "linhas": 57938
+   "arquivos": 387,
+   "linhas": 57989
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -716,7 +716,7 @@
   },
   "src/pages": {
    "arquivos": 287,
-   "linhas": 48787
+   "linhas": 48793
   },
   "src/routes": {
    "arquivos": 19,

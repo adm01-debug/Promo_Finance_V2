@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 291,
+ "total": 292,
  "hooks": [
   {
    "arquivo": "src/components/admin/anomalia-preferences/useSaveAnomaliaPreferences.ts",
@@ -4145,6 +4145,26 @@
     "src/components/admin/AlertasProativosErros.tsx",
     "src/components/admin/SilenciamentosExpirando.tsx",
     "src/pages/admin/AdminErrosFrontend.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useGateSegurancaCi.ts",
+   "hooks_exportados": [
+    "useGateSegurancaCi"
+   ],
+   "linhas": 51,
+   "dominio": "hooks",
+   "tabelas": [
+    "ci_security_gate_events"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/admin/GateSegurancaCiPanel.tsx"
    ],
    "coberto_por_testes": 0
   },
