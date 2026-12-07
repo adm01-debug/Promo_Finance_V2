@@ -32,6 +32,7 @@ vi.mock('@/lib/logger', () => ({
 
 import { toast } from 'sonner';
 import { useAcordosParcelamento } from '../useAcordosParcelamento';
+import { mensagemDeFalha } from '../useAcordosParcelamento.helpers';
 import {
   criarQueryClient,
   criarWrapper,
@@ -131,6 +132,10 @@ describe('criarAcordo — escrita transacional', () => {
     expect(args.p_empresa_id).toBe('emp-1');
     expect(args.p_contas_receber_ids).toEqual(['cr-1', 'cr-2']);
     expect(args.p_acordo.numero_parcelas).toBe(3);
+    // Numeração e autoria saem da função: se o front mandasse, a numeração
+    // duplicaria sob concorrência e o autor poderia ser forjado.
+    expect(args.p_acordo).not.toHaveProperty('numero_acordo');
+    expect(args.p_acordo).not.toHaveProperty('created_by');
     // Numeração é responsabilidade da RPC: o front não chama mais gerar_numero_acordo.
     expect(mockRpc.mock.calls.map(([fn]) => fn)).not.toContain('gerar_numero_acordo');
     // Nenhuma escrita fora da transação (era aqui que o acordo ficava pela metade).
@@ -152,5 +157,34 @@ describe('criarAcordo — escrita transacional', () => {
 
     await waitFor(() => expect(toast.error).toHaveBeenCalled());
     expect(vi.mocked(toast.error).mock.calls[0][0]).toContain('mudou durante a operação');
+  });
+});
+
+/**
+ * O toast do operador precisa dizer o que fazer. A RPC levanta códigos curtos
+ * (`parcelas_nao_gravadas: 2 de 3`); sem tradução ele via só "Erro ao criar
+ * acordo de parcelamento" e não sabia se era permissão, dado ou concorrência.
+ */
+describe('mensagemDeFalha — tradução dos códigos da RPC', () => {
+  it('traduz permissão, dado faltando e concorrência', () => {
+    expect(mensagemDeFalha('not_authenticated')).toContain('Sessão expirada');
+    expect(mensagemDeFalha('forbidden_empresa_access')).toContain('não tem acesso');
+    expect(mensagemDeFalha('acordo_sem_parcelas')).toContain('ao menos uma parcela');
+    expect(mensagemDeFalha('acordo_nao_gravado')).toContain('nenhuma alteração foi feita');
+    expect(mensagemDeFalha('parcelas_nao_gravadas: 0 de 3 linhas')).toContain(
+      'o acordo foi desfeito'
+    );
+    expect(mensagemDeFalha('contas_nao_marcadas: 2 de 3')).toContain('mudou durante a operação');
+  });
+
+  it('ignora o detalhe depois dos dois-pontos ao escolher a mensagem', () => {
+    expect(mensagemDeFalha('acordo_invalido: campo cliente_nome')).toBe(
+      'Dados do acordo incompletos.'
+    );
+  });
+
+  it('repassa o desconhecido em vez de engolir com texto genérico', () => {
+    expect(mensagemDeFalha('deadlock detected')).toBe('deadlock detected');
+    expect(mensagemDeFalha('')).toBe('');
   });
 });
