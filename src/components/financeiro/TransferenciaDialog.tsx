@@ -83,7 +83,6 @@ export function TransferenciaDialog({ open, onOpenChange }: TransferenciaDialogP
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['transferencias'] });
-      qc.invalidateQueries({ queryKey: ['transferencias-intercompany'] });
       qc.invalidateQueries({ queryKey: ['contas-bancarias'] });
       qc.invalidateQueries({ queryKey: ['movimentacoes'] });
       toast.success('Transferência realizada com sucesso');

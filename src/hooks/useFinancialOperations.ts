@@ -140,7 +140,6 @@ export function useCreateTransferencia() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['transferencias'] });
-      queryClient.invalidateQueries({ queryKey: ['transferencias-intercompany'] });
       queryClient.invalidateQueries({ queryKey: ['movimentacoes'] });
       queryClient.invalidateQueries({ queryKey: ['views'] });
       queryClient.invalidateQueries({ queryKey: ['promo-finance', 'dashboard'] });
@@ -165,7 +164,6 @@ export function useCancelTransferencia() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['transferencias'] });
-      queryClient.invalidateQueries({ queryKey: ['transferencias-intercompany'] });
       queryClient.invalidateQueries({ queryKey: ['movimentacoes'] });
       queryClient.invalidateQueries({ queryKey: ['views'] });
       toast.success('Transferência cancelada!');
