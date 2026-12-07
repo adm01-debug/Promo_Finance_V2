@@ -1,0 +1,356 @@
+﻿2026-10-31T19:19:46.5211733Z Current runner version: '2.338.2'
+2026-10-31T19:19:46.5231964Z ##[group]Runner Image Provisioner
+2026-10-31T19:19:46.5233091Z Hosted Compute Agent
+2026-10-31T19:19:46.5233663Z Version: 20261021.618
+2026-10-31T19:19:46.5234368Z Commit: 21505ad2541d5be6135ed84fc33697146cf75b8e
+2026-10-31T19:19:46.5235057Z Build Date: 2026-10-21T00:45:21Z
+2026-10-31T19:19:46.5235769Z Worker ID: {7e504601-8140-4593-9dee-d0951b94edde}
+2026-10-31T19:19:46.5236506Z Region: westus3
+2026-10-31T19:19:46.5237067Z Cloud: Azure
+2026-10-31T19:19:46.5237626Z ##[endgroup]
+2026-10-31T19:19:46.5239153Z ##[group]Operating System
+2026-10-31T19:19:46.5239814Z Ubuntu
+2026-10-31T19:19:46.5240384Z 24.04.5
+2026-10-31T19:19:46.5240889Z LTS
+2026-10-31T19:19:46.5241427Z ##[endgroup]
+2026-10-31T19:19:46.5242200Z ##[group]Runner Image
+2026-10-31T19:19:46.5242885Z Image: ubuntu-24.04
+2026-10-31T19:19:46.5243483Z Version: 20261025.353.1
+2026-10-31T19:19:46.5244659Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261025.353/images/ubuntu/Ubuntu2404-Readme.md
+2026-10-31T19:19:46.5246011Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261025.353
+2026-10-31T19:19:46.5246934Z ##[endgroup]
+2026-10-31T19:19:46.5247961Z ##[group]GITHUB_TOKEN Permissions
+2026-10-31T19:19:46.5249711Z Contents: read
+2026-10-31T19:19:46.5250316Z Metadata: read
+2026-10-31T19:19:46.5250866Z ##[endgroup]
+2026-10-31T19:19:46.5253141Z Secret source: Actions
+2026-10-31T19:19:46.5254135Z Cache mode: write
+2026-10-31T19:19:46.5254815Z Prepare workflow directory
+2026-10-31T19:19:46.5535292Z Prepare all required actions
+2026-10-31T19:19:46.5589009Z Getting action download info
+2026-10-31T19:19:46.8882716Z Download action repository 'actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09' (SHA:fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09)
+2026-10-31T19:19:46.9852328Z Download action repository 'actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f' (SHA:b7c566a772e6b6bfb58ed0dc250532a479d7789f)
+2026-10-31T19:19:47.1935987Z Complete job name: Quality Gate & Tests
+2026-10-31T19:19:47.2783004Z ##[group]Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+2026-10-31T19:19:47.2783855Z with:
+2026-10-31T19:19:47.2784236Z   fetch-depth: 0
+2026-10-31T19:19:47.2784654Z   persist-credentials: false
+2026-10-31T19:19:47.2785139Z   repository: adm01-debug/Promo_Finance_V2
+2026-10-31T19:19:47.2788361Z   token: ***
+2026-10-31T19:19:47.2788761Z   ssh-strict: true
+2026-10-31T19:19:47.2789167Z   ssh-user: git
+2026-10-31T19:19:47.2789550Z   clean: true
+2026-10-31T19:19:47.2789959Z   sparse-checkout-cone-mode: true
+2026-10-31T19:19:47.2790426Z   fetch-tags: false
+2026-10-31T19:19:47.2790838Z   show-progress: true
+2026-10-31T19:19:47.2791232Z   lfs: false
+2026-10-31T19:19:47.2791603Z   submodules: false
+2026-10-31T19:19:47.2792116Z   set-safe-directory: true
+2026-10-31T19:19:47.2792574Z   allow-unsafe-pr-checkout: false
+2026-10-31T19:19:47.2793198Z ##[endgroup]
+2026-10-31T19:19:47.4858050Z Syncing repository: adm01-debug/Promo_Finance_V2
+2026-10-31T19:19:47.4859610Z ##[group]Getting Git version info
+2026-10-31T19:19:47.4860289Z Working directory is '/home/runner/work/Promo_Finance_V2/Promo_Finance_V2'
+2026-10-31T19:19:47.4861224Z [command]/usr/bin/git version
+2026-10-31T19:19:47.4954690Z git version 2.56.0
+2026-10-31T19:19:47.4970369Z ##[endgroup]
+2026-10-31T19:19:47.4983056Z Temporarily overriding HOME='/home/runner/work/_temp/4f1801dc-087b-4b86-b917-8913e7a6da55' before making global git config changes
+2026-10-31T19:19:47.4984870Z Adding repository directory to the temporary git global config as a safe directory
+2026-10-31T19:19:47.4987691Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Promo_Finance_V2/Promo_Finance_V2
+2026-10-31T19:19:47.5025744Z Deleting the contents of '/home/runner/work/Promo_Finance_V2/Promo_Finance_V2'
+2026-10-31T19:19:47.5029214Z ##[group]Initializing the repository
+2026-10-31T19:19:47.5032995Z [command]/usr/bin/git init /home/runner/work/Promo_Finance_V2/Promo_Finance_V2
+2026-10-31T19:19:47.5097612Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-10-31T19:19:47.5098507Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-10-31T19:19:47.5099302Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-10-31T19:19:47.5099930Z hint: call:
+2026-10-31T19:19:47.5100376Z hint:
+2026-10-31T19:19:47.5100818Z hint: 	git config --global init.defaultBranch <name>
+2026-10-31T19:19:47.5101359Z hint:
+2026-10-31T19:19:47.5101866Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-10-31T19:19:47.5102834Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-10-31T19:19:47.5103688Z hint:
+2026-10-31T19:19:47.5104153Z hint: 	git branch -m <name>
+2026-10-31T19:19:47.5104590Z hint:
+2026-10-31T19:19:47.5105308Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-10-31T19:19:47.5106796Z Initialized empty Git repository in /home/runner/work/Promo_Finance_V2/Promo_Finance_V2/.git/
+2026-10-31T19:19:47.5113185Z [command]/usr/bin/git remote add origin https://github.com/adm01-debug/Promo_Finance_V2
+2026-10-31T19:19:47.5149646Z ##[endgroup]
+2026-10-31T19:19:47.5150685Z ##[group]Disabling automatic garbage collection
+2026-10-31T19:19:47.5153767Z [command]/usr/bin/git config --local gc.auto 0
+2026-10-31T19:19:47.5180447Z ##[endgroup]
+2026-10-31T19:19:47.5181428Z ##[group]Setting up auth
+2026-10-31T19:19:47.5186304Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-10-31T19:19:47.5215433Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-10-31T19:19:47.5482716Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-10-31T19:19:47.5509306Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-10-31T19:19:47.5698864Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-10-31T19:19:47.5727520Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-10-31T19:19:47.5933272Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-10-31T19:19:47.5970795Z ##[endgroup]
+2026-10-31T19:19:47.5983646Z ##[group]Fetching the repository
+2026-10-31T19:19:47.5984935Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/* +55695e2e7bdb911d79335f3e90055b956ec84620:refs/remotes/pull/131/merge
+2026-10-31T19:19:50.1923228Z From https://github.com/adm01-debug/Promo_Finance_V2
+2026-10-31T19:19:50.1924438Z  * [new branch]        Github_Copilotauditoria-fase2-261031     -> origin/Github_Copilotauditoria-fase2-261031
+2026-10-31T19:19:50.1925694Z  * [new branch]        Github_Copilotfix-boletos-types-security-rules-261031 -> origin/Github_Copilotfix-boletos-types-security-rules-261031
+2026-10-31T19:19:50.1926961Z  * [new branch]        backup/codex-h0831-gates-blinda-replay   -> origin/backup/codex-h0831-gates-blinda-replay
+2026-10-31T19:19:50.1927896Z  * [new branch]        base44/setup-328ba9d4                    -> origin/base44/setup-328ba9d4
+2026-10-31T19:19:50.1928802Z  * [new branch]        chore/db-types-drift-20261005            -> origin/chore/db-types-drift-20261005
+2026-10-31T19:19:50.1929653Z  * [new branch]        chore/db-types-drift-20261012            -> origin/chore/db-types-drift-20261012
+2026-10-31T19:19:50.1930578Z  * [new branch]        chore/db-types-drift-20261019            -> origin/chore/db-types-drift-20261019
+2026-10-31T19:19:50.1931530Z  * [new branch]        chore/db-types-drift-20261022            -> origin/chore/db-types-drift-20261022
+2026-10-31T19:19:50.1933036Z  * [new branch]        chore/db-types-drift-20261026            -> origin/chore/db-types-drift-20261026
+2026-10-31T19:19:50.1934097Z  * [new branch]        chore/hermes-dividas-tecnicas            -> origin/chore/hermes-dividas-tecnicas
+2026-10-31T19:19:50.1935306Z  * [new branch]        claude/auditoria-tecnica-sistema-6909vm  -> origin/claude/auditoria-tecnica-sistema-6909vm
+2026-10-31T19:19:50.1936694Z  * [new branch]        claude/auditoria-tecnica-sistema-9c0mnw  -> origin/claude/auditoria-tecnica-sistema-9c0mnw
+2026-10-31T19:19:50.1938243Z  * [new branch]        claude/chore-shared-helpers-consolidation-311031-1548 -> origin/claude/chore-shared-helpers-consolidation-311031-1548
+2026-10-31T19:19:50.1939731Z  * [new branch]        claude/feat-asaas-links-empresa-260924-2128 -> origin/claude/feat-asaas-links-empresa-260924-2128
+2026-10-31T19:19:50.1940966Z  * [new branch]        claude/festive-maxwell-d32vus            -> origin/claude/festive-maxwell-d32vus
+2026-10-31T19:19:50.1942633Z  * [new branch]        claude/fix-acordo-parcelamento-contas-receber-311031-1548 -> origin/claude/fix-acordo-parcelamento-contas-receber-311031-1548
+2026-10-31T19:19:50.1944162Z  * [new branch]        claude/fix-ci-database-url-gate-311031-1548 -> origin/claude/fix-ci-database-url-gate-311031-1548
+2026-10-31T19:19:50.1945396Z  * [new branch]        claude/fix-ci-hardening-260927-2000      -> origin/claude/fix-ci-hardening-260927-2000
+2026-10-31T19:19:50.1946726Z  * [new branch]        claude/fix-n8n-callback-hmac-311031-1548 -> origin/claude/fix-n8n-callback-hmac-311031-1548
+2026-10-31T19:19:50.1948130Z  * [new branch]        claude/fix-rate-limit-functions-311031-1548 -> origin/claude/fix-rate-limit-functions-311031-1548
+2026-10-31T19:19:50.1949782Z  * [new branch]        claude/fix-supabase-preview-cron-260928-1235 -> origin/claude/fix-supabase-preview-cron-260928-1235
+2026-10-31T19:19:50.1951019Z  * [new branch]        claude/fix-totais-movimentacoes-rpc-311031-1548 -> origin/claude/fix-totais-movimentacoes-rpc-311031-1548
+2026-10-31T19:19:50.1952232Z  * [new branch]        claude/resolve-conflicting-prs-rborrh    -> origin/claude/resolve-conflicting-prs-rborrh
+2026-10-31T19:19:50.1953125Z  * [new branch]        claude/system-status-roadmap-f36r0o      -> origin/claude/system-status-roadmap-f36r0o
+2026-10-31T19:19:50.1953959Z  * [new branch]        claude/vibrant-ride-v14duy               -> origin/claude/vibrant-ride-v14duy
+2026-10-31T19:19:50.1954781Z  * [new branch]        dependabot/bun/dnd-kit/sortable-10.0.0   -> origin/dependabot/bun/dnd-kit/sortable-10.0.0
+2026-10-31T19:19:50.1955842Z  * [new branch]        dependabot/bun/eslint-config-prettier-10.1.8 -> origin/dependabot/bun/eslint-config-prettier-10.1.8
+2026-10-31T19:19:50.1957365Z  * [new branch]        dependabot/bun/eslint-plugin-react-refresh-0.5.7 -> origin/dependabot/bun/eslint-plugin-react-refresh-0.5.7
+2026-10-31T19:19:50.1958507Z  * [new branch]        dependabot/bun/framer-motion-14.6.0      -> origin/dependabot/bun/framer-motion-14.6.0
+2026-10-31T19:19:50.1959517Z  * [new branch]        dependabot/bun/multi-75c0a8599d          -> origin/dependabot/bun/multi-75c0a8599d
+2026-10-31T19:19:50.1960327Z  * [new branch]        dependabot/bun/nanoid-6.0.2              -> origin/dependabot/bun/nanoid-6.0.2
+2026-10-31T19:19:50.1961129Z  * [new branch]        dependabot/bun/radix-ui-f20758892e       -> origin/dependabot/bun/radix-ui-f20758892e
+2026-10-31T19:19:50.1962194Z  * [new branch]        dependabot/bun/radix-ui/react-hover-card-1.2.1 -> origin/dependabot/bun/radix-ui/react-hover-card-1.2.1
+2026-10-31T19:19:50.1963072Z  * [new branch]        dependabot/bun/recharts-3.10.1           -> origin/dependabot/bun/recharts-3.10.1
+2026-10-31T19:19:50.1963870Z  * [new branch]        dependabot/bun/sentry/react-11.9.0       -> origin/dependabot/bun/sentry/react-11.9.0
+2026-10-31T19:19:50.1964656Z  * [new branch]        dependabot/bun/vitest-5.0.5              -> origin/dependabot/bun/vitest-5.0.5
+2026-10-31T19:19:50.1965557Z  * [new branch]        dependabot/bun/zod-4.6.7                 -> origin/dependabot/bun/zod-4.6.7
+2026-10-31T19:19:50.1966366Z  * [new branch]        dependabot/github_actions/actions/checkout-7.0.1 -> origin/dependabot/github_actions/actions/checkout-7.0.1
+2026-10-31T19:19:50.1967326Z  * [new branch]        dependabot/github_actions/actions/setup-python-7.1.0 -> origin/dependabot/github_actions/actions/setup-python-7.1.0
+2026-10-31T19:19:50.1968346Z  * [new branch]        dependabot/github_actions/github/codeql-action/analyze-4.39.1 -> origin/dependabot/github_actions/github/codeql-action/analyze-4.39.1
+2026-10-31T19:19:50.1969412Z  * [new branch]        dependabot/github_actions/github/codeql-action/autobuild-4.39.1 -> origin/dependabot/github_actions/github/codeql-action/autobuild-4.39.1
+2026-10-31T19:19:50.1970481Z  * [new branch]        dependabot/github_actions/github/codeql-action/init-4.39.1 -> origin/dependabot/github_actions/github/codeql-action/init-4.39.1
+2026-10-31T19:19:50.1971483Z  * [new branch]        dependabot/pip/scripts/graphify/graphifyy-0.9.96 -> origin/dependabot/pip/scripts/graphify/graphifyy-0.9.96
+2026-10-31T19:19:50.1972738Z  * [new branch]        docs/ci-functions-deploy-pendencia       -> origin/docs/ci-functions-deploy-pendencia
+2026-10-31T19:19:50.1973586Z  * [new branch]        ecc-tools/Promo_Finance_V2-1787413670150 -> origin/ecc-tools/Promo_Finance_V2-1787413670150
+2026-10-31T19:19:50.1974477Z  * [new branch]        fix/codex-055358-integracoes-financeiras-clean -> origin/fix/codex-055358-integracoes-financeiras-clean
+2026-10-31T19:19:50.1975382Z  * [new branch]        fix/codex-auditoria-financeira-20260910  -> origin/fix/codex-auditoria-financeira-20260910
+2026-10-31T19:19:50.1976225Z  * [new branch]        fix/codex-c696391-contratos-auth-e2e     -> origin/fix/codex-c696391-contratos-auth-e2e
+2026-10-31T19:19:50.1977037Z  * [new branch]        fix/codex-h0831-reconciliacao-online     -> origin/fix/codex-h0831-reconciliacao-online
+2026-10-31T19:19:50.1977975Z  * [new branch]        fix/codex-h111911-preserva-c696391       -> origin/fix/codex-h111911-preserva-c696391
+2026-10-31T19:19:50.1978752Z  * [new branch]        fix/conciliacao-audit-final              -> origin/fix/conciliacao-audit-final
+2026-10-31T19:19:50.1979564Z  * [new branch]        fix/conciliacao-manual-dupla-confirmacao -> origin/fix/conciliacao-manual-dupla-confirmacao
+2026-10-31T19:19:50.1980569Z  * [new branch]        fix/convergencia-destino                 -> origin/fix/convergencia-destino
+2026-10-31T19:19:50.1981790Z  * [new branch]        fix/exhaustive-deps-20260814             -> origin/fix/exhaustive-deps-20260814
+2026-10-31T19:19:50.1983256Z  * [new branch]        fix/hermes-404933-excelencia-sistema     -> origin/fix/hermes-404933-excelencia-sistema
+2026-10-31T19:19:50.1984573Z  * [new branch]        fix/hermes-405001-regua-cobranca         -> origin/fix/hermes-405001-regua-cobranca
+2026-10-31T19:19:50.1985807Z  * [new branch]        fix/hermes-405003-contrato-regua         -> origin/fix/hermes-405003-contrato-regua
+2026-10-31T19:19:50.1987141Z  * [new branch]        fix/hermes-405004-cron-regua             -> origin/fix/hermes-405004-cron-regua
+2026-10-31T19:19:50.1988406Z  * [new branch]        fix/hermes-405005-risco-credito          -> origin/fix/hermes-405005-risco-credito
+2026-10-31T19:19:50.1989634Z  * [new branch]        fix/hermes-405006-auditoria-regime       -> origin/fix/hermes-405006-auditoria-regime
+2026-10-31T19:19:50.1990890Z  * [new branch]        fix/hermes-416070-zod-edge-functions     -> origin/fix/hermes-416070-zod-edge-functions
+2026-10-31T19:19:50.1992307Z  * [new branch]        fix/hermes-417950-ci-supabase-env        -> origin/fix/hermes-417950-ci-supabase-env
+2026-10-31T19:19:50.1993702Z  * [new branch]        fix/hermes-419311-e2e-auth-rotas         -> origin/fix/hermes-419311-e2e-auth-rotas
+2026-10-31T19:19:50.1994617Z  * [new branch]        fix/hermes-p0-vela-remap                 -> origin/fix/hermes-p0-vela-remap
+2026-10-31T19:19:50.1995372Z  * [new branch]        fix/hermes-p1-auth-aurora                -> origin/fix/hermes-p1-auth-aurora
+2026-10-31T19:19:50.1996307Z  * [new branch]        fix/hermes-p2-appshell-stagger           -> origin/fix/hermes-p2-appshell-stagger
+2026-10-31T19:19:50.1997072Z  * [new branch]        fix/hermes-p3-dashboard-cr               -> origin/fix/hermes-p3-dashboard-cr
+2026-10-31T19:19:50.1997801Z  * [new branch]        fix/hermes-p3-ext-statcards              -> origin/fix/hermes-p3-ext-statcards
+2026-10-31T19:19:50.1998527Z  * [new branch]        fix/hermes-p4-hex-bespoke                -> origin/fix/hermes-p4-hex-bespoke
+2026-10-31T19:19:50.1999654Z  * [new branch]        fix/hermes-p5-vela-cmdk                  -> origin/fix/hermes-p5-vela-cmdk
+2026-10-31T19:19:50.2000736Z  * [new branch]        fix/hermes-p6-vela-light                 -> origin/fix/hermes-p6-vela-light
+2026-10-31T19:19:50.2001475Z  * [new branch]        fix/hermes-p7-gates-vela                 -> origin/fix/hermes-p7-gates-vela
+2026-10-31T19:19:50.2002466Z  * [new branch]        fix/hermes-pie-distribuicao              -> origin/fix/hermes-pie-distribuicao
+2026-10-31T19:19:50.2003205Z  * [new branch]        fix/hermes-strict-burndown-p1            -> origin/fix/hermes-strict-burndown-p1
+2026-10-31T19:19:50.2003946Z  * [new branch]        fix/hermes-strict-burndown-p10           -> origin/fix/hermes-strict-burndown-p10
+2026-10-31T19:19:50.2004680Z  * [new branch]        fix/hermes-strict-burndown-p11           -> origin/fix/hermes-strict-burndown-p11
+2026-10-31T19:19:50.2005411Z  * [new branch]        fix/hermes-strict-burndown-p2            -> origin/fix/hermes-strict-burndown-p2
+2026-10-31T19:19:50.2006124Z  * [new branch]        fix/hermes-strict-burndown-p3            -> origin/fix/hermes-strict-burndown-p3
+2026-10-31T19:19:50.2006846Z  * [new branch]        fix/hermes-strict-burndown-p4            -> origin/fix/hermes-strict-burndown-p4
+2026-10-31T19:19:50.2007559Z  * [new branch]        fix/hermes-strict-burndown-p5            -> origin/fix/hermes-strict-burndown-p5
+2026-10-31T19:19:50.2008420Z  * [new branch]        fix/hermes-strict-burndown-p6            -> origin/fix/hermes-strict-burndown-p6
+2026-10-31T19:19:50.2009136Z  * [new branch]        fix/hermes-strict-burndown-p7            -> origin/fix/hermes-strict-burndown-p7
+2026-10-31T19:19:50.2009849Z  * [new branch]        fix/hermes-strict-burndown-p8            -> origin/fix/hermes-strict-burndown-p8
+2026-10-31T19:19:50.2010922Z  * [new branch]        fix/hermes-strict-burndown-p9            -> origin/fix/hermes-strict-burndown-p9
+2026-10-31T19:19:50.2012328Z  * [new branch]        fix/hermes-toolbar-jsx-generic           -> origin/fix/hermes-toolbar-jsx-generic
+2026-10-31T19:19:50.2013592Z  * [new branch]        fix/lint-cleanup-20260814                -> origin/fix/lint-cleanup-20260814
+2026-10-31T19:19:50.2014697Z  * [new branch]        fix/maxlines-20260814                    -> origin/fix/maxlines-20260814
+2026-10-31T19:19:50.2015856Z  * [new branch]        fix/notify-alert-projeto-destino         -> origin/fix/notify-alert-projeto-destino
+2026-10-31T19:19:50.2017098Z  * [new branch]        fix/onda-melhorias-20260814              -> origin/fix/onda-melhorias-20260814
+2026-10-31T19:19:50.2018255Z  * [new branch]        fix/pendencias-20260815                  -> origin/fix/pendencias-20260815
+2026-10-31T19:19:50.2019317Z  * [new branch]        fix/perda-dados-20260815                 -> origin/fix/perda-dados-20260815
+2026-10-31T19:19:50.2020382Z  * [new branch]        fix/s10-contratos-20260815               -> origin/fix/s10-contratos-20260815
+2026-10-31T19:19:50.2021423Z  * [new branch]        fix/ts-nocheck-20260814                  -> origin/fix/ts-nocheck-20260814
+2026-10-31T19:19:50.2022685Z  * [new branch]        fix/validacao-final-20260815             -> origin/fix/validacao-final-20260815
+2026-10-31T19:19:50.2023735Z  * [new branch]        main                                     -> origin/main
+2026-10-31T19:19:50.2024638Z  * [new ref]           55695e2e7bdb911d79335f3e90055b956ec84620 -> pull/131/merge
+2026-10-31T19:19:50.2026330Z ##[endgroup]
+2026-10-31T19:19:50.2026930Z ##[group]Determining the checkout info
+2026-10-31T19:19:50.2027562Z ##[endgroup]
+2026-10-31T19:19:50.2027961Z [command]/usr/bin/git sparse-checkout disable
+2026-10-31T19:19:50.2029057Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-10-31T19:19:50.2030846Z ##[group]Checking out the ref
+2026-10-31T19:19:50.2031612Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/131/merge
+2026-10-31T19:19:50.3858353Z Note: switching to 'refs/remotes/pull/131/merge'.
+2026-10-31T19:19:50.3858966Z 
+2026-10-31T19:19:50.3859381Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-10-31T19:19:50.3860277Z changes and commit them, and you can discard any commits you make in this
+2026-10-31T19:19:50.3861201Z state without impacting any branches by switching back to a branch.
+2026-10-31T19:19:50.3861704Z 
+2026-10-31T19:19:50.3862259Z If you want to create a new branch to retain commits you create, you may
+2026-10-31T19:19:50.3863198Z do so (now or later) by using -c with the switch command. Example:
+2026-10-31T19:19:50.3863679Z 
+2026-10-31T19:19:50.3863942Z   git switch -c <new-branch-name>
+2026-10-31T19:19:50.3864302Z 
+2026-10-31T19:19:50.3864563Z Or undo this operation with:
+2026-10-31T19:19:50.3864916Z 
+2026-10-31T19:19:50.3865156Z   git switch -
+2026-10-31T19:19:50.3865460Z 
+2026-10-31T19:19:50.3865878Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-10-31T19:19:50.3866443Z 
+2026-10-31T19:19:50.3867041Z HEAD is now at 55695e2e Merge f204ec07dc268043bd5215e10fcf769d6b7ee7a3 into 8172bc7c7fc809122023530ce5a13304dfa06eb3
+2026-10-31T19:19:50.3880328Z ##[endgroup]
+2026-10-31T19:19:50.3918007Z [command]/usr/bin/git log -1 --format=%H
+2026-10-31T19:19:50.3939310Z 55695e2e7bdb911d79335f3e90055b956ec84620
+2026-10-31T19:19:50.3953211Z ##[group]Removing auth
+2026-10-31T19:19:50.3954254Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-10-31T19:19:50.3982982Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-10-31T19:19:50.4199284Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-10-31T19:19:50.4235466Z http.https://github.com/.extraheader
+2026-10-31T19:19:50.4240710Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-10-31T19:19:50.4267971Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-10-31T19:19:50.4458092Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-10-31T19:19:50.4484181Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-10-31T19:19:50.4672185Z ##[endgroup]
+2026-10-31T19:19:50.4925356Z Prepare all required actions
+2026-10-31T19:19:50.4925921Z Getting action download info
+2026-10-31T19:19:50.6244638Z Download action repository 'oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6' (SHA:0c5077e51419868618aeaa5fe8019c62421857d6)
+2026-10-31T19:19:51.1154306Z Download action repository 'actions/cache@caa296126883cff596d87d8935842f9db880ef25' (SHA:caa296126883cff596d87d8935842f9db880ef25)
+2026-10-31T19:19:51.3433052Z ##[group]Run ./.github/actions/setup-bun
+2026-10-31T19:19:51.3433333Z ##[endgroup]
+2026-10-31T19:19:51.3477280Z ##[start-action display=Setup Bun;id=__self.__oven-sh_setup-bun]
+2026-10-31T19:19:51.3549600Z ##[group]Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+2026-10-31T19:19:51.3549917Z with:
+2026-10-31T19:19:51.3550117Z   bun-version-file: .bun-version
+2026-10-31T19:19:51.3550341Z   no-cache: false
+2026-10-31T19:19:51.3552504Z   token: ***
+2026-10-31T19:19:51.3552696Z ##[endgroup]
+2026-10-31T19:19:51.4874429Z Obtained version 1.3.11 from .bun-version
+2026-10-31T19:19:51.7066043Z Cache hit for: bun-7/QmryP/e10nHn0ivgSAK3UdqOg=
+2026-10-31T19:19:52.7254942Z Received 35349281 of 35349281 (100.0%), 41.8 MBs/sec
+2026-10-31T19:19:52.7255453Z Cache Size: ~34 MB (35349281 B)
+2026-10-31T19:19:52.7283776Z [command]/usr/bin/tar -xf /home/runner/work/_temp/a35dc05d-a2a2-46aa-80b1-f530b50ce88e/cache.tzst -P -C /home/runner/work/Promo_Finance_V2/Promo_Finance_V2 --use-compress-program unzstd
+2026-10-31T19:19:52.8636506Z Cache restored successfully
+2026-10-31T19:19:52.8657124Z [command]/home/runner/.bun/bin/bun --revision
+2026-10-31T19:19:52.8702229Z 1.3.11+af24e281e
+2026-10-31T19:19:52.8707717Z Using a cached version of Bun: 1.3.11+af24e281e
+2026-10-31T19:19:52.8828244Z ##[end-action id=__self.__oven-sh_setup-bun;outcome=success;conclusion=success;duration_ms=1535]
+2026-10-31T19:19:52.8831326Z ##[start-action display=Cache node_modules;id=__self.bun-cache]
+2026-10-31T19:19:52.9345883Z ##[group]Run actions/cache@caa296126883cff596d87d8935842f9db880ef25
+2026-10-31T19:19:52.9346233Z with:
+2026-10-31T19:19:52.9346414Z   path: node_modules
+2026-10-31T19:19:52.9346755Z   key: bun-Linux-2bdb0325a255549232f9999331108dfc3c4392312cfd3124663cdeaee1410882
+2026-10-31T19:19:52.9347119Z   restore-keys: bun-Linux-
+2026-10-31T19:19:52.9347351Z   enableCrossOsArchive: false
+2026-10-31T19:19:52.9347587Z   fail-on-cache-miss: false
+2026-10-31T19:19:52.9347809Z   lookup-only: false
+2026-10-31T19:19:52.9348016Z   save-always: false
+2026-10-31T19:19:52.9348229Z ##[endgroup]
+2026-10-31T19:19:53.2357654Z Cache hit for: bun-Linux-2bdb0325a255549232f9999331108dfc3c4392312cfd3124663cdeaee1410882
+2026-10-31T19:19:54.4739581Z Received 50331648 of 133015658 (37.8%), 48.0 MBs/sec
+2026-10-31T19:19:54.9293511Z Received 133015658 of 133015658 (100.0%), 86.9 MBs/sec
+2026-10-31T19:19:54.9295572Z Cache Size: ~127 MB (133015658 B)
+2026-10-31T19:19:54.9354343Z [command]/usr/bin/tar -xf /home/runner/work/_temp/3a2ba633-4934-42d7-9a75-1cd063c11ccb/cache.tzst -P -C /home/runner/work/Promo_Finance_V2/Promo_Finance_V2 --use-compress-program unzstd
+2026-10-31T19:19:57.1718602Z Cache restored successfully
+2026-10-31T19:19:57.1904664Z Cache restored from key: bun-Linux-2bdb0325a255549232f9999331108dfc3c4392312cfd3124663cdeaee1410882
+2026-10-31T19:19:57.2089543Z ##[end-action id=__self.bun-cache;outcome=success;conclusion=success;duration_ms=4325]
+2026-10-31T19:19:57.2094143Z ##[start-action display=Install dependencies;id=__self.__run]
+2026-10-31T19:19:57.2103202Z ##[end-action id=__self.__run;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-10-31T19:19:57.2146557Z ##[group]Run bun audit --ignore=GHSA-vfj7-8cjw-p6xm --ignore=GHSA-gcqx-w48m-w2h4 --ignore=GHSA-mrhx-c7xc-m3w5 --ignore=GHSA-rj75-hqrm-r3gf --ignore=GHSA-587h-7wmj-h5pm --ignore=GHSA-698v-4r3x-3vcv --ignore=GHSA-r825-w8mm-5pxw --ignore=GHSA-9jrq-w75r-8gcw --ignore=GHSA-rq7h-c2jc-7f22 --ignore=GHSA-vfpm-58rq-9qcg --ignore=GHSA-qxg6-89mg-rqv8 --ignore=GHSA-xp26-3454-mjgp
+2026-10-31T19:19:57.2148576Z [36;1mbun audit --ignore=GHSA-vfj7-8cjw-p6xm --ignore=GHSA-gcqx-w48m-w2h4 --ignore=GHSA-mrhx-c7xc-m3w5 --ignore=GHSA-rj75-hqrm-r3gf --ignore=GHSA-587h-7wmj-h5pm --ignore=GHSA-698v-4r3x-3vcv --ignore=GHSA-r825-w8mm-5pxw --ignore=GHSA-9jrq-w75r-8gcw --ignore=GHSA-rq7h-c2jc-7f22 --ignore=GHSA-vfpm-58rq-9qcg --ignore=GHSA-qxg6-89mg-rqv8 --ignore=GHSA-xp26-3454-mjgp[0m
+2026-10-31T19:19:57.2169716Z shell: /usr/bin/bash -e {0}
+2026-10-31T19:19:57.2169967Z ##[endgroup]
+2026-10-31T19:19:57.2246140Z [0m[1mbun audit [0m[2mv1.3.11 (af24e281)[0m
+2026-10-31T19:19:57.3263543Z minimatch  <11.0.1
+2026-10-31T19:19:57.3264381Z   eslint › @eslint/eslintrc › minimatch
+2026-10-31T19:19:57.3264995Z   eslint-plugin-import › minimatch
+2026-10-31T19:19:57.3265704Z   eslint-plugin-jsx-a11y › minimatch
+2026-10-31T19:19:57.3266044Z   eslint-plugin-react › minimatch
+2026-10-31T19:19:57.3266523Z   typescript-eslint › @typescript-eslint/utils › @typescript-eslint/typescript-estree › minimatch
+2026-10-31T19:19:57.3267352Z   tailwindcss › sucrase › glob › minimatch
+2026-10-31T19:19:57.3267890Z   moderate: minimatch has potential denial of service via globparts amplification - https://github.com/advisories/GHSA-g3hv-75wg-m249
+2026-10-31T19:19:57.3268293Z 
+2026-10-31T19:19:57.3268384Z glob  >=9.0.0 <=14.0.1
+2026-10-31T19:19:57.3268635Z   tailwindcss › sucrase › glob
+2026-10-31T19:19:57.3269449Z   moderate: Glob: AbortSignal cancellation bypass allows post-timeout filesystem traversal - https://github.com/advisories/GHSA-3g3m-2fjr-6pw4
+2026-10-31T19:19:57.3269949Z 
+2026-10-31T19:19:57.3270129Z 2 vulnerabilities (2 moderate)
+2026-10-31T19:19:57.3270372Z 
+2026-10-31T19:19:57.3270609Z To update all dependencies to the latest compatible versions:
+2026-10-31T19:19:57.3271181Z   bun update
+2026-10-31T19:19:57.3271392Z 
+2026-10-31T19:19:57.3271671Z To update all dependencies to the latest versions (including breaking changes):
+2026-10-31T19:19:57.3272411Z   bun update --latest
+2026-10-31T19:19:57.3272636Z 
+2026-10-31T19:19:57.3290869Z ##[error]Process completed with exit code 1.
+2026-10-31T19:19:57.3455615Z ##[group]Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+2026-10-31T19:19:57.3455966Z with:
+2026-10-31T19:19:57.3456169Z   name: junit-test-results
+2026-10-31T19:19:57.3456401Z   path: test-results/junit.xml
+2026-10-31T19:19:57.3456632Z   retention-days: 30
+2026-10-31T19:19:57.3456845Z   if-no-files-found: warn
+2026-10-31T19:19:57.3457067Z   compression-level: 6
+2026-10-31T19:19:57.3457270Z   overwrite: false
+2026-10-31T19:19:57.3457475Z   include-hidden-files: false
+2026-10-31T19:19:57.3457695Z ##[endgroup]
+2026-10-31T19:19:57.4713292Z ##[warning]No files were found with the provided path: test-results/junit.xml. No artifacts will be uploaded.
+2026-10-31T19:19:57.4830412Z ##[group]Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+2026-10-31T19:19:57.4830773Z with:
+2026-10-31T19:19:57.4830974Z   name: coverage-report
+2026-10-31T19:19:57.4831196Z   path: coverage/
+2026-10-31T19:19:57.4831396Z   retention-days: 30
+2026-10-31T19:19:57.4831624Z   if-no-files-found: warn
+2026-10-31T19:19:57.4831844Z   compression-level: 6
+2026-10-31T19:19:57.4832257Z   overwrite: false
+2026-10-31T19:19:57.4832499Z   include-hidden-files: false
+2026-10-31T19:19:57.4832732Z ##[endgroup]
+2026-10-31T19:19:57.6100455Z ##[warning]No files were found with the provided path: coverage/. No artifacts will be uploaded.
+2026-10-31T19:19:57.6252920Z ##[group]Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+2026-10-31T19:19:57.6253275Z with:
+2026-10-31T19:19:57.6253478Z   name: ci-error-logs
+2026-10-31T19:19:57.6253728Z   path: test-results/
+playwright-report/
+coverage/
+
+2026-10-31T19:19:57.6254013Z   retention-days: 7
+2026-10-31T19:19:57.6254219Z   if-no-files-found: ignore
+2026-10-31T19:19:57.6254444Z   compression-level: 6
+2026-10-31T19:19:57.6254846Z   overwrite: false
+2026-10-31T19:19:57.6255186Z   include-hidden-files: false
+2026-10-31T19:19:57.6271783Z ##[endgroup]
+2026-10-31T19:19:57.7546654Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-10-31T19:19:57.7549567Z The least common ancestor is /home/runner/work/Promo_Finance_V2/Promo_Finance_V2. This will be the root directory of the artifact
+2026-10-31T19:19:57.7550158Z No files were found with the provided path: test-results/
+2026-10-31T19:19:57.7550459Z playwright-report/
+2026-10-31T19:19:57.7550737Z coverage/. No artifacts will be uploaded.
+2026-10-31T19:19:57.7687622Z Post job cleanup.
+2026-10-31T19:19:57.7691125Z ##[start-action display=Cache node_modules;id=__b7e929d3-98d6-4d41-99e5-7e7686469340.bun-cache]
+2026-10-31T19:19:57.7693229Z ##[end-action id=__b7e929d3-98d6-4d41-99e5-7e7686469340.bun-cache;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-10-31T19:19:57.7694780Z ##[start-action display=Setup Bun;id=__b7e929d3-98d6-4d41-99e5-7e7686469340.__oven-sh_setup-bun]
+2026-10-31T19:19:57.7696354Z ##[end-action id=__b7e929d3-98d6-4d41-99e5-7e7686469340.__oven-sh_setup-bun;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-10-31T19:19:57.7749897Z Post job cleanup.
+2026-10-31T19:19:57.8415393Z [command]/usr/bin/git version
+2026-10-31T19:19:57.8445821Z git version 2.56.0
+2026-10-31T19:19:57.8473734Z Temporarily overriding HOME='/home/runner/work/_temp/56681a17-c57e-4528-ad6d-cbe6c2849fb8' before making global git config changes
+2026-10-31T19:19:57.8474756Z Adding repository directory to the temporary git global config as a safe directory
+2026-10-31T19:19:57.8478433Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Promo_Finance_V2/Promo_Finance_V2
+2026-10-31T19:19:57.8508562Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-10-31T19:19:57.8537437Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-10-31T19:19:57.8767729Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-10-31T19:19:57.8793730Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-10-31T19:19:57.8988760Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-10-31T19:19:57.9014258Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-10-31T19:19:57.9344704Z Cleaning up orphan processes
