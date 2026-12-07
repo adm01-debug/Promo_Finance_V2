@@ -46,6 +46,11 @@ CREATE TABLE IF NOT EXISTS public.vendas_recebidas (
 CREATE INDEX IF NOT EXISTS idx_vendas_recebidas_pedido
   ON public.vendas_recebidas (pedido_id);
 
+-- ON DELETE SET NULL no pai varre a filha: sem este indice todo DELETE de
+-- contas_receber vira Seq Scan de vendas_recebidas (gate 17_fk_sem_indice).
+CREATE INDEX IF NOT EXISTS idx_vendas_recebidas_conta_receber
+  ON public.vendas_recebidas (conta_receber_id);
+
 ALTER TABLE public.vendas_recebidas ENABLE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS "Financeiro le vendas recebidas" ON public.vendas_recebidas;

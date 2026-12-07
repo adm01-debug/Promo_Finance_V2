@@ -49,7 +49,8 @@ const MIGRATIONS_DE_MIGRACAO = new Set([
  * simular o dado legado que ja esta no banco (`Usuarios.papelLegado.test.tsx`
  * faz exatamente isso). O gate protege o que roda em producao.
  */
-const RE_TESTE = /^(.*\/)?(__tests__|__mocks__)\/|\.(test|spec)\.[cm]?[jt]sx?$/;
+// Agrupado para a alternancia nao dividir as ancoras ^ e $ entre os ramos.
+const RE_TESTE = /^(?:(?:.*\/)?(?:__tests__|__mocks__)\/|.*\.(?:test|spec)\.[cm]?[jt]sx?$)/;
 
 const ROTULOS = Object.keys(APOSENTADOS);
 // Literal de string com o rotulo como valor inteiro: 'manager' / "manager" / `manager`.

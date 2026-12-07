@@ -144,8 +144,7 @@ export default function CalculadoraTributaria() {
         rbt12: form.rbt12,
         folha_12m: form.folha12m,
         cenarios: cenariosResumo as unknown as NonNullable<Json>,
-        alertas: (resultadoAtivo?.alertas ??
-          []) as unknown as NonNullable<Json>,
+        alertas: (resultadoAtivo?.alertas ?? []) as unknown as NonNullable<Json>,
         parametros: {
           tipo_calculo: 'calculadora',
           inputs_completos: form,
