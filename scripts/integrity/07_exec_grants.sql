@@ -40,8 +40,10 @@ sem_guard AS (
   FROM secdef s
   WHERE has_function_privilege('authenticated', s.oid, 'EXECUTE')
     AND s.prosrc !~* '(has_role|has_any_role|empresa_acessivel|empresa_membro_ativo|auth\.uid|Acesso negado)'
-    -- helpers de identidade e gatilhos são intencionalmente sem guard
-    AND s.fn NOT IN ('has_role', 'empresa_padrao_id', 'resolve_sso_providers_for_domain')
+    -- helpers de identidade e gatilhos são intencionalmente sem guard;
+    -- is_user_locked é o wrapper booleano pré-login (anon) da tela de Auth;
+    -- reset_failed_attempts compara auth.email() com o e-mail informado (guard por e-mail do JWT)
+    AND s.fn NOT IN ('has_role', 'empresa_padrao_id', 'resolve_sso_providers_for_domain', 'is_user_locked', 'reset_failed_attempts')
     AND pg_get_function_result(s.oid) <> 'trigger'
 ),
 -- Funções de gatilho não devem ter EXECUTE concedido a roles do app.
