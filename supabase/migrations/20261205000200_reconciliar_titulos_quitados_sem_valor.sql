@@ -75,6 +75,25 @@ BEGIN
 END
 $guarda$;
 
+-- O UPDATE abaixo é o primeiro write em contas_pagar do caminho de push, e o
+-- trigger trg_validar_duplicidade_pagar executa validar_duplicidade_financeira(),
+-- que no banco canônico (bwwbeyolnnzppeuhgkcd) ainda referencia NEW.cnpj_fornecedor
+-- — coluna que não existe em contas_pagar (drift de 20260508200327). O reparo
+-- dessa função é a 20261209200000, que aplica DEPOIS desta. Sem suspender o
+-- trigger aqui, este UPDATE responde 42703 e o push de migrations inteiro falha
+-- ("column cnpj_fornecedor does not exist"), exatamente o erro do Supabase Preview.
+-- Suspender é seguro: o trigger só bloqueia tentativa de duplicata em INSERT/UPDATE
+-- de negócio, e aqui só se corrige valor_pago de 3 linhas já existentes.
+DO $$
+BEGIN
+  IF EXISTS (SELECT 1 FROM pg_trigger
+              WHERE tgrelid = 'public.contas_pagar'::regclass
+                AND tgname = 'trg_validar_duplicidade_pagar'
+                AND NOT tgisinternal) THEN
+    ALTER TABLE public.contas_pagar DISABLE TRIGGER trg_validar_duplicidade_pagar;
+  END IF;
+END $$;
+
 UPDATE public.contas_pagar
    SET valor_pago = valor
  WHERE id IN ('d34cb3f4-74e9-4f2d-9ae0-f02746191f9f',
@@ -84,6 +103,16 @@ UPDATE public.contas_pagar
    AND status = 'pago'
    AND COALESCE(valor_pago, 0) = 0
    AND data_pagamento IS NOT NULL;
+
+DO $$
+BEGIN
+  IF EXISTS (SELECT 1 FROM pg_trigger
+              WHERE tgrelid = 'public.contas_pagar'::regclass
+                AND tgname = 'trg_validar_duplicidade_pagar'
+                AND NOT tgisinternal) THEN
+    ALTER TABLE public.contas_pagar ENABLE TRIGGER trg_validar_duplicidade_pagar;
+  END IF;
+END $$;
 
 UPDATE public.contas_receber
    SET valor_recebido = valor
