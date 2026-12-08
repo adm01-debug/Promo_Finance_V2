@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2d1ea6accdd1888b9b721eb939facec004ba2202",
+  "sha": "62bb1eb6c0f8cd8e8f5cdddf2032e956d31d09c2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-08 19:06 UTC",
+  "generated_at": "2026-12-08 20:27 UTC",
   "files_total": 4903,
   "code_files": 4404,
-  "code_lines": 628846
+  "code_lines": 628881
  },
  "version": "1.3.2",
- "facts_hash": "e2a5e5a1178c73ac",
+ "facts_hash": "1c11401f46169b76",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -78611,7 +78611,7 @@
   {
    "module": "scripts",
    "files": 176,
-   "lines": 55002,
+   "lines": 55008,
    "tables": [
     "9comeca_com_digito",
     "a",
@@ -80457,7 +80457,7 @@
   {
    "module": "supabase/migrations",
    "files": 1211,
-   "lines": 96371,
+   "lines": 96400,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -214026,7 +214026,7 @@
   },
   "scripts/security/index-drift.mjs": {
    "path": "scripts/security/index-drift.mjs",
-   "lines": 276,
+   "lines": 282,
    "exports": [
     "const TABELAS",
     "const APELIDOS",
@@ -296311,7 +296311,7 @@
   },
   "supabase/migrations/20261205000200_reconciliar_titulos_quitados_sem_valor.sql": {
    "path": "supabase/migrations/20261205000200_reconciliar_titulos_quitados_sem_valor.sql",
-   "lines": 97
+   "lines": 126
   },
   "supabase/migrations/20261205061000_travas_integridade_caixa_contabil.sql": {
    "path": "supabase/migrations/20261205061000_travas_integridade_caixa_contabil.sql",
@@ -296867,10 +296867,32 @@
   }
  },
  "git": {
-  "sha": "2d1ea6accdd1888b9b721eb939facec004ba2202",
+  "sha": "62bb1eb6c0f8cd8e8f5cdddf2032e956d31d09c2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "62bb1eb",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "fix(migrations): push nao morre no trigger quebrado de duplicidade (#841)",
+    "files": [
+     "supabase/migrations/20261205000200_reconciliar_titulos_quitados_sem_valor.sql"
+    ]
+   },
+   {
+    "sha": "08eaf64",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "fix(gate26/36): baseline de schema e indice de idempotencia (#842)",
+    "files": [
+     "scripts/integrity/18_drift_indices.sql",
+     "scripts/integrity/baseline/expected-policies.json",
+     "scripts/integrity/baseline/schema-counts.json",
+     "scripts/security/index-drift-medido.json",
+     "scripts/security/index-drift.mjs"
+    ]
+   },
    {
     "sha": "2d1ea6a",
     "date": "2026-12-08",
@@ -297765,29 +297787,6 @@
      "src/lib/contabilidade/tributos-detalhados.ts",
      "supabase/migrations/20261213120000_simulacao_tributos_detalhados_policy_empresa.sql"
     ]
-   },
-   {
-    "sha": "c407dbe",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix: escopo por empresa nas 12 policies de papel global (gate_25) (#808)",
-    "files": [
-     "scripts/integrity/baseline/expected-policies.json",
-     "scripts/integrity/baseline/schema-counts.json",
-     "supabase/migrations/20261213110000_rls_admin_escopo_empresa_gate25.sql"
-    ]
-   },
-   {
-    "sha": "9c34f73",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(financeiro): trava o PIX a fornecedor na chave validada e na alçada (#772)",
-    "files": [
-     "supabase/functions/asaas-proxy/index.test.ts",
-     "supabase/functions/asaas-proxy/index.ts",
-     "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql",
-     "supabase/tests/sql/trava_pix_fornecedor.test.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -297806,6 +297805,30 @@
    [
     "supabase/functions/_shared/testing/contracts.registry.ts",
     3
+   ],
+   [
+    "supabase/migrations/20261205000200_reconciliar_titulos_quitados_sem_valor.sql",
+    2
+   ],
+   [
+    "scripts/integrity/18_drift_indices.sql",
+    2
+   ],
+   [
+    "scripts/integrity/baseline/expected-policies.json",
+    2
+   ],
+   [
+    "scripts/integrity/baseline/schema-counts.json",
+    2
+   ],
+   [
+    "scripts/security/index-drift-medido.json",
+    2
+   ],
+   [
+    "scripts/security/index-drift.mjs",
+    2
    ],
    [
     "bun.lock",
@@ -297845,30 +297868,6 @@
    ],
    [
     "src/components/empresas/EmpresaForm.tsx",
-    2
-   ],
-   [
-    "src/hooks/useRegrasAlerta.ts",
-    2
-   ],
-   [
-    "src/lib/tributario/beneficios/beneficio-fiscal.ts",
-    2
-   ],
-   [
-    "src/pages/tributario/oportunidades-elisao/catalogo/catalogo-schema.ts",
-    2
-   ],
-   [
-    "supabase/functions/_shared/create-handler-gate_test.ts",
-    2
-   ],
-   [
-    "supabase/functions/_shared/venda/schemas.ts",
-    2
-   ],
-   [
-    "supabase/functions/processar-nf-ocr/index.ts",
     2
    ]
   ]

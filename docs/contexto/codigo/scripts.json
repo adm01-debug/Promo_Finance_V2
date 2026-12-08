@@ -1180,7 +1180,7 @@
   {
    "arquivo": "scripts/security/index-drift.mjs",
    "descricao": "* Drift de índice do caminho financeiro: o que as migrations DECLARAM x o que",
-   "linhas": 275,
+   "linhas": 281,
    "env": [],
    "npm_scripts": [],
    "workflows": [],

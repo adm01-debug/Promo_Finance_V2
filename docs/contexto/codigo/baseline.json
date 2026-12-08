@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2d1ea6accdd1888b9b721eb939facec004ba2202",
+  "commit": "62bb1eb6c0f8cd8e8f5cdddf2032e956d31d09c2",
   "branch": "main",
-  "data_commit": "2026-12-08T16:04:33-03:00",
+  "data_commit": "2026-12-08T17:24:14-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "62bb1eb",
+    "data": "2026-12-08",
+    "assunto": "fix(migrations): push nao morre no trigger quebrado de duplicidade (#841)"
+   },
+   {
+    "sha": "08eaf64",
+    "data": "2026-12-08",
+    "assunto": "fix(gate26/36): baseline de schema e indice de idempotencia (#842)"
+   },
    {
     "sha": "2d1ea6a",
     "data": "2026-12-08",
@@ -121,16 +131,6 @@
     "sha": "bace51d",
     "data": "2026-12-07",
     "assunto": "fix(conciliacao): lanca a movimentacao do dinheiro conciliado e corrige 5 bugs do valor pago (#784)"
-   },
-   {
-    "sha": "a713bf3",
-    "data": "2026-12-07",
-    "assunto": "feat: lista e revogação de convites de contador no onboarding tributário (#813)"
-   },
-   {
-    "sha": "2d05ed6",
-    "data": "2026-12-07",
-    "assunto": "feat: aba \"Benchmarks setoriais\" em Catálogos Fiscais com CRUD para admin (#814)"
    }
   ],
   "arquivos_mudados_7d": 1414,
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 122
+    "mudancas": 118
    },
    {
     "pasta": "src/components/tributario",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "scripts/integrity/baseline",
-    "mudancas": 57
+    "mudancas": 59
    },
    {
     "pasta": "src/pages/admin",
@@ -199,18 +199,18 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
-    "mudancas": 24
+    "mudancas": 25
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
     "mudancas": 23
    },
    {
-    "arquivo": "bun.lock",
-    "mudancas": 19
+    "arquivo": "scripts/integrity/baseline/expected-policies.json",
+    "mudancas": 20
    },
    {
-    "arquivo": "scripts/integrity/baseline/expected-policies.json",
+    "arquivo": "bun.lock",
     "mudancas": 19
    },
    {
@@ -230,16 +230,16 @@
     "mudancas": 9
    },
    {
-    "arquivo": "docs/receitafederal/PLANO_CONFORMIDADE_RT_RECEITAFEDERAL_100_ETAPAS.md",
-    "mudancas": 9
-   },
-   {
     "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 9
    },
    {
     "arquivo": "supabase/functions/asaas-webhook/index.ts",
     "mudancas": 9
+   },
+   {
+    "arquivo": "docs/receitafederal/PLANO_CONFORMIDADE_RT_RECEITAFEDERAL_100_ETAPAS.md",
+    "mudancas": 8
    },
    {
     "arquivo": "src/App.tsx",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 4869,
   "arquivos_codigo": 3106,
-  "linhas_codigo": 540742,
+  "linhas_codigo": 540748,
   "rotas": 132,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -644,7 +644,7 @@
   },
   "scripts/security": {
    "arquivos": 19,
-   "linhas": 6659
+   "linhas": 6665
   },
   "scripts/simular-observabilidade-digest.ts": {
    "arquivos": 1,

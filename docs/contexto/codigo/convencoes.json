@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(migrations): push nao morre no trigger quebrado de duplicidade (#841)",
+   "fix(gate26/36): baseline de schema e indice de idempotencia (#842)",
    "fix(migrations): retira versao duplicada 20261201160000 do caminho aplicado (#840)",
    "feat: resgate da #807 — 76 migrations, RLS, outbox e correcoes de CI (#838)",
-   "fix(migrations): renumera 3 migrations fora de ordem após o máximo do ledger de produção (#839)",
-   "fix(contas-pagar): fecha as sete revisoes do RB-009 e valida o envelope pelo promo-tarefas 0.4.0 (#836)",
-   "feat(contas-pagar): pedido de pagamento do Supply vira conta a pagar por parcela, com gatilho e crédito (RB-009, lote Finance onda 1) (#777)"
+   "fix(migrations): renumera 3 migrations fora de ordem após o máximo do ledger de produção (#839)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
