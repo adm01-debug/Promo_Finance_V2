@@ -50016,7 +50016,7 @@
    "fks": [
     "conta_receber_id->contas_receber"
    ],
-   "criada_em": "20261207100000_sales_outbox_recebimento.sql",
+   "criada_em": "20261213121000_sales_outbox_recebimento.sql",
    "usada_no_front": 0,
    "usada_em_edges": [
     "receber-venda"

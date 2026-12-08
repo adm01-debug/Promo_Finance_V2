@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b64a735bc4679414223cf660aa6720073158e2e0",
+  "commit": "e97d7430eb901f48ae2ae8b613befc4714a48500",
   "branch": "main",
-  "data_commit": "2026-12-08T11:40:20-03:00",
+  "data_commit": "2026-12-08T14:55:46-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "e97d743",
+    "data": "2026-12-08",
+    "assunto": "fix(migrations): renumera 3 migrations fora de ordem após o máximo do ledger de produção (#839)"
+   },
    {
     "sha": "b64a735",
     "data": "2026-12-08",
@@ -126,18 +131,13 @@
     "sha": "e45f71c",
     "data": "2026-12-07",
     "assunto": "feat: listagem e gestão das notas fiscais OCR no dashboard tributário (#812)"
-   },
-   {
-    "sha": "eb7540b",
-    "data": "2026-12-07",
-    "assunto": "feat: detalhe por tributo na simulação de elisão fiscal (#809)"
    }
   ],
-  "arquivos_mudados_7d": 1064,
+  "arquivos_mudados_7d": 1066,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
-    "mudancas": 260
+    "mudancas": 257
    },
    {
     "pasta": "src/components/contabilidade",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/pages/tributario",
-    "mudancas": 172
+    "mudancas": 170
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/components/reforma-tributaria",
-    "mudancas": 111
+    "mudancas": 110
    },
    {
     "pasta": "src/components/contas-receber",
@@ -230,15 +230,15 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 9
-   },
-   {
     "arquivo": "supabase/functions/_shared/contract-coverage_test.ts",
     "mudancas": 9
    },
    {
     "arquivo": "src/App.tsx",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 8
    },
    {
