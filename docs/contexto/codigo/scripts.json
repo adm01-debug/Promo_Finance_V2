@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 120,
+ "total": 134,
  "scripts": [
   {
    "arquivo": "scripts/a11y/contrast.mjs",
@@ -174,13 +174,26 @@
     "VERCEL_TOKEN"
    ],
    "npm_scripts": [],
-   "workflows": [],
+   "workflows": [
+    "inventario-estado.yml"
+   ],
    "orfao": false
   },
   {
    "arquivo": "scripts/ci/check-baseline-drift.sh",
    "descricao": "Gate #26 — Drift de schema/policies vs. baseline versionado. Compara o estado real do banco (PROD_DB_URL, somente leitura) com os",
    "linhas": 214,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "ci.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/check-chave-invalidada.mjs",
+   "descricao": "Etapa 169: uma mutation que invalida uma chave-raiz sem nenhum leitor nunca atualiza a tela — o usuário salva e continua vendo o dado anterior. Este",
+   "linhas": 192,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -210,6 +223,39 @@
    "workflows": [
     "ci.yml"
    ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/check-lockfile-privado.mjs",
+   "descricao": "* Etapa 030 do plano (docs/qa/04-PLANO.md) — achado ACH-INF-01.",
+   "linhas": 52,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "ci.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/check-papel-vocabulario.mjs",
+   "descricao": "* Etapa 024 (docs/qa/04-PLANO.md) / ACH-DB-04 — gate de vocabulario de papeis.",
+   "linhas": 152,
+   "env": [
+    "BASE"
+   ],
+   "npm_scripts": [],
+   "workflows": [
+    "ci.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/check-vercel-headers.mjs",
+   "descricao": "* Gate: os cabecalhos de seguranca do vercel.json nao regridem.",
+   "linhas": 212,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
    "orfao": false
   },
   {
@@ -261,7 +307,7 @@
   {
    "arquivo": "scripts/ci/github-settings-guard.mjs",
    "descricao": "* Confere o perimetro do GitHub contra o baseline versionado",
-   "linhas": 826,
+   "linhas": 829,
    "env": [
     "ADMIN_READ_TOKEN",
     "GITHUB_API_URL",
@@ -289,7 +335,7 @@
   {
    "arquivo": "scripts/ci/listar-specs-quarentena.ts",
    "descricao": "* Imprime, uma por linha, as specs E2E que NÃO são cobertas por nenhum gate",
-   "linhas": 182,
+   "linhas": 196,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -397,9 +443,18 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/db/extension-fixtures/pg_net--0.1.sql",
+   "descricao": null,
+   "linhas": 19,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
    "arquivo": "scripts/db/replay-bootstrap.sql",
    "descricao": null,
-   "linhas": 101,
+   "linhas": 116,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
@@ -408,10 +463,12 @@
   {
    "arquivo": "scripts/db/replay-migrations.sh",
    "descricao": "Replay das migrations do zero num Postgres local efêmero. Responde à issue #90: \"o replay do zero não completa\". Com este harness o",
-   "linhas": 105,
+   "linhas": 151,
    "env": [],
    "npm_scripts": [],
-   "workflows": [],
+   "workflows": [
+    "ci.yml"
+   ],
    "orfao": false
   },
   {
@@ -514,7 +571,7 @@
   {
    "arquivo": "scripts/generate-env-manifest.mjs",
    "descricao": "* scripts/generate-env-manifest.mjs",
-   "linhas": 233,
+   "linhas": 360,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -736,7 +793,7 @@
   {
    "arquivo": "scripts/integrity/05_crons.sql",
    "descricao": null,
-   "linhas": 57,
+   "linhas": 83,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
@@ -754,7 +811,7 @@
   {
    "arquivo": "scripts/integrity/07_exec_grants.sql",
    "descricao": null,
-   "linhas": 89,
+   "linhas": 92,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -839,10 +896,63 @@
   {
    "arquivo": "scripts/integrity/16_isolamento_empresa.sql",
    "descricao": null,
-   "linhas": 55,
+   "linhas": 84,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "ci.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/integrity/17_drift_132_138_142.sql",
+   "descricao": null,
+   "linhas": 53,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/integrity/17_drift_20260508200043.sql",
+   "descricao": null,
+   "linhas": 76,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/integrity/17_fk_sem_indice.sql",
+   "descricao": null,
+   "linhas": 46,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "ci.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/integrity/17_tenant_empresa_id.sql",
+   "descricao": null,
+   "linhas": 114,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "ci.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/integrity/18_drift_indices.sql",
+   "descricao": null,
+   "linhas": 76,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "ci.yml"
+   ],
    "orfao": false
   },
   {
@@ -857,7 +967,7 @@
   {
    "arquivo": "scripts/integrity/run.sh",
    "descricao": "integrity/run.sh — Executa todos os passos NN_*.sql|sh em ordem, agrega JSONL e falha com exit code igual ao número de assertions em fail (teto 255).",
-   "linhas": 123,
+   "linhas": 125,
    "env": [],
    "npm_scripts": [
     "maintenance:doctor",
@@ -1068,6 +1178,37 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/security/index-drift.mjs",
+   "descricao": "* Drift de índice do caminho financeiro: o que as migrations DECLARAM x o que",
+   "linhas": 275,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/security/listar-dialetos-inline.mjs",
+   "descricao": "Regenera a allowlist ALLOWED_INLINE_TENANT_POLICIES do gate canonico. Mede no catalogo as policies que ainda escrevem o pertencimento inline e",
+   "linhas": 126,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/security/migration-ddl-silenciado.mjs",
+   "descricao": "* Gate estático (etapa 146): DDL silenciado em migration NOVA.",
+   "linhas": 139,
+   "env": [
+    "MIGRATIONS_BASE"
+   ],
+   "npm_scripts": [],
+   "workflows": [
+    "ci.yml"
+   ],
+   "orfao": false
+  },
+  {
    "arquivo": "scripts/security/test-anon-surface.ts",
    "descricao": "* Gap #25 — Probe HTTP de superfície anônima (regressão automática no CI).",
    "linhas": 345,
@@ -1087,7 +1228,7 @@
   {
    "arquivo": "scripts/security/test-canonical-db-gates.mjs",
    "descricao": null,
-   "linhas": 710,
+   "linhas": 1706,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -1104,6 +1245,17 @@
    "workflows": [
     "ci.yml",
     "functions-deploy.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/security/test-index-drift.mjs",
+   "descricao": "* Gate estático do drift de índice (etapa 142).",
+   "linhas": 59,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "ci.yml"
    ],
    "orfao": false
   },
@@ -1184,7 +1336,7 @@
   {
    "arquivo": "scripts/security/test-supabase-config.py",
    "descricao": "Valida a sintaxe e contratos críticos do supabase/config.toml.",
-   "linhas": 81,
+   "linhas": 161,
    "env": [],
    "npm_scripts": [],
    "workflows": [

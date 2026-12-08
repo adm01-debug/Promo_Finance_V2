@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e97d7430eb901f48ae2ae8b613befc4714a48500",
+  "commit": "814c0ea2116dcda6947ba0c9ee3e2e5af3a62b35",
   "branch": "main",
-  "data_commit": "2026-12-08T14:55:46-03:00",
+  "data_commit": "2026-12-08T15:34:00-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "814c0ea",
+    "data": "2026-12-08",
+    "assunto": "feat: resgate da #807 — 76 migrations, RLS, outbox e correcoes de CI (#838)"
+   },
    {
     "sha": "e97d743",
     "data": "2026-12-08",
@@ -126,70 +131,65 @@
     "sha": "9d5aad0",
     "data": "2026-12-07",
     "assunto": "feat: aba \"Catálogo de estratégias\" em Oportunidades de Elisão (estrategias_elisao) (#811)"
-   },
-   {
-    "sha": "e45f71c",
-    "data": "2026-12-07",
-    "assunto": "feat: listagem e gestão das notas fiscais OCR no dashboard tributário (#812)"
    }
   ],
-  "arquivos_mudados_7d": 1066,
+  "arquivos_mudados_7d": 1414,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
-    "mudancas": 257
+    "mudancas": 263
    },
    {
     "pasta": "src/components/contabilidade",
-    "mudancas": 188
-   },
-   {
-    "pasta": "src/pages/tributario",
-    "mudancas": 170
+    "mudancas": 189
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 167
+    "mudancas": 184
+   },
+   {
+    "pasta": "src/pages/tributario",
+    "mudancas": 178
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 166
+    "mudancas": 167
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 160
+    "mudancas": 165
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 138
+    "mudancas": 161
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 117
+    "mudancas": 122
    },
    {
     "pasta": "src/components/tributario",
-    "mudancas": 114
+    "mudancas": 115
    },
    {
     "pasta": "src/components/reforma-tributaria",
-    "mudancas": 110
+    "mudancas": 111
    },
    {
     "pasta": "src/components/contas-receber",
-    "mudancas": 79
+    "mudancas": 92
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 73
+    "mudancas": 74
    },
    {
     "pasta": "src/components/nfe",
-    "mudancas": 59
+    "mudancas": 62
    },
    {
     "pasta": "scripts/integrity/baseline",
-    "mudancas": 55
+    "mudancas": 57
    },
    {
     "pasta": "src/pages/admin",
@@ -203,22 +203,26 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 22
+    "mudancas": 23
+   },
+   {
+    "arquivo": "bun.lock",
+    "mudancas": 19
    },
    {
     "arquivo": "scripts/integrity/baseline/expected-policies.json",
     "mudancas": 19
    },
    {
-    "arquivo": "bun.lock",
+    "arquivo": "package.json",
     "mudancas": 18
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 17
+    "arquivo": "supabase/config.toml",
+    "mudancas": 11
    },
    {
-    "arquivo": "supabase/config.toml",
+    "arquivo": "supabase/functions/_shared/contract-coverage_test.ts",
     "mudancas": 10
    },
    {
@@ -230,7 +234,11 @@
     "mudancas": 9
    },
    {
-    "arquivo": "supabase/functions/_shared/contract-coverage_test.ts",
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "supabase/functions/asaas-webhook/index.ts",
     "mudancas": 9
    },
    {
@@ -238,16 +246,20 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 8
-   },
-   {
     "arquivo": "src/pages/AdminTelemetria.tsx",
     "mudancas": 8
    },
    {
-    "arquivo": "supabase/functions/asaas-webhook/index.ts",
+    "arquivo": "supabase/functions/n8n-callback/index.ts",
     "mudancas": 8
+   },
+   {
+    "arquivo": "env.manifest.json",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "scripts/integrity/baseline/expected-crons.json",
+    "mudancas": 7
    },
    {
     "arquivo": "src/components/layout/sidebar/SidebarNavGroups.tsx",
@@ -258,7 +270,15 @@
     "mudancas": 7
    },
    {
+    "arquivo": "src/lib/arquitetura/grafo-observado.json",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/lib/tributario/catalogos/cclasstrib.ts",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "supabase/functions/_shared/testing/contracts.registry.ts",
     "mudancas": 7
    },
    {
@@ -266,35 +286,15 @@
     "mudancas": 7
    },
    {
-    "arquivo": "supabase/functions/n8n-callback/index.ts",
+    "arquivo": "supabase/functions/whatsapp-webhook/index.ts",
     "mudancas": 7
    },
    {
-    "arquivo": "env.manifest.json",
+    "arquivo": "scripts/security/test-canonical-db-gates.mjs",
     "mudancas": 6
    },
    {
-    "arquivo": "scripts/integrity/baseline/expected-crons.json",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/components/layout/Header.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/lib/arquitetura/grafo-observado.json",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/styles/high-contrast.css",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "supabase/functions/_shared/testing/contracts.registry.ts",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "supabase/functions/whatsapp-webhook/index.ts",
+    "arquivo": "src/components/auth/ProtectedRoute.tsx",
     "mudancas": 6
    }
   ],
@@ -314,24 +314,24 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4681,
-  "arquivos_codigo": 3017,
-  "linhas_codigo": 526354,
+  "arquivos_total": 4869,
+  "arquivos_codigo": 3106,
+  "linhas_codigo": 540742,
   "rotas": 132,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
-  "modulos": 132,
-  "componentes": 1050,
-  "hooks": 320,
-  "edge_functions": 116,
-  "tabelas": 332,
-  "migrations": 1136,
-  "cron_jobs": 34,
-  "testes": 798,
+  "modulos": 133,
+  "componentes": 1054,
+  "hooks": 324,
+  "edge_functions": 118,
+  "tabelas": 338,
+  "migrations": 1212,
+  "cron_jobs": 35,
+  "testes": 857,
   "workflows": 20,
-  "scripts": 120,
-  "docs_md": 240
+  "scripts": 134,
+  "docs_md": 245
  },
  "por_pasta": {
   "docs/auditoria-20260912": {
@@ -348,7 +348,11 @@
   },
   "e2e/auth": {
    "arquivos": 5,
-   "linhas": 488
+   "linhas": 507
+  },
+  "e2e/auth-visual.e2e.ts": {
+   "arquivos": 1,
+   "linhas": 121
   },
   "e2e/calculadora-tributaria.e2e.ts": {
    "arquivos": 1,
@@ -446,9 +450,13 @@
    "arquivos": 1,
    "linhas": 8
   },
+  "e2e/visual-theme-autenticado.e2e.ts": {
+   "arquivos": 1,
+   "linhas": 133
+  },
   "e2e/visual-theme.e2e.ts": {
    "arquivos": 1,
-   "linhas": 158
+   "linhas": 132
   },
   "eslint-rules/icon-button-needs-label.js": {
    "arquivos": 1,
@@ -496,7 +504,7 @@
   },
   "playwright.critical.config.ts": {
    "arquivos": 1,
-   "linhas": 55
+   "linhas": 58
   },
   "playwright.destructive.config.ts": {
    "arquivos": 1,
@@ -519,8 +527,8 @@
    "linhas": 266
   },
   "scripts/a11y": {
-   "arquivos": 1,
-   "linhas": 118
+   "arquivos": 2,
+   "linhas": 135
   },
   "scripts/admin": {
    "arquivos": 3,
@@ -547,8 +555,8 @@
    "linhas": 88
   },
   "scripts/ci": {
-   "arquivos": 23,
-   "linhas": 7131
+   "arquivos": 30,
+   "linhas": 8106
   },
   "scripts/data": {
    "arquivos": 3,
@@ -568,11 +576,11 @@
   },
   "scripts/generate-env-manifest.mjs": {
    "arquivos": 1,
-   "linhas": 233
+   "linhas": 360
   },
   "scripts/generate-env-manifest.unit.mjs": {
    "arquivos": 1,
-   "linhas": 326
+   "linhas": 456
   },
   "scripts/generate-simulation-report.ts": {
    "arquivos": 1,
@@ -635,8 +643,8 @@
    "linhas": 327
   },
   "scripts/security": {
-   "arquivos": 13,
-   "linhas": 4529
+   "arquivos": 19,
+   "linhas": 6659
   },
   "scripts/simular-observabilidade-digest.ts": {
    "arquivos": 1,
@@ -687,8 +695,8 @@
    "linhas": 190
   },
   "src/components": {
-   "arquivos": 1157,
-   "linhas": 190569
+   "arquivos": 1172,
+   "linhas": 193089
   },
   "src/config": {
    "arquivos": 3,
@@ -699,8 +707,8 @@
    "linhas": 712
   },
   "src/hooks": {
-   "arquivos": 427,
-   "linhas": 62203
+   "arquivos": 440,
+   "linhas": 63785
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -708,35 +716,35 @@
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 20447
+   "linhas": 20884
   },
   "src/lib": {
-   "arquivos": 528,
-   "linhas": 73555
+   "arquivos": 532,
+   "linhas": 73694
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 68
   },
   "src/pages": {
-   "arquivos": 301,
-   "linhas": 50911
+   "arquivos": 314,
+   "linhas": 52214
   },
   "src/routes": {
    "arquivos": 19,
-   "linhas": 1604
+   "linhas": 1675
   },
   "src/test": {
    "arquivos": 28,
-   "linhas": 2737
+   "linhas": 2742
   },
   "src/types": {
    "arquivos": 17,
    "linhas": 1096
   },
   "supabase/functions": {
-   "arquivos": 334,
-   "linhas": 66888
+   "arquivos": 362,
+   "linhas": 71590
   },
   "supabase/tests": {
    "arquivos": 2,
@@ -758,7 +766,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 20311
+   "linhas": 20748
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -769,32 +777,40 @@
    "linhas": 1925
   },
   {
+   "arquivo": "scripts/security/test-canonical-db-gates.mjs",
+   "linhas": 1706
+  },
+  {
    "arquivo": "supabase/functions/asaas-proxy/index.ts",
    "linhas": 1500
+  },
+  {
+   "arquivo": "supabase/functions/sso-callback/index.ts",
+   "linhas": 1251
   },
   {
    "arquivo": "scripts/graphify-local.mjs",
    "linhas": 1244
   },
   {
-   "arquivo": "supabase/functions/sso-callback/index.ts",
-   "linhas": 1231
+   "arquivo": "supabase/functions/scim-server/index.ts",
+   "linhas": 1219
   },
   {
    "arquivo": "scripts/automation.mjs",
    "linhas": 1198
   },
   {
-   "arquivo": "supabase/functions/scim-server/index.ts",
-   "linhas": 1177
+   "arquivo": "supabase/functions/bling-proxy/index.ts",
+   "linhas": 1134
+  },
+  {
+   "arquivo": "supabase/functions/bitrix24-sync/index.ts",
+   "linhas": 1114
   },
   {
    "arquivo": "supabase/functions/_shared/sql-write-guard.ts",
    "linhas": 1063
-  },
-  {
-   "arquivo": "supabase/functions/bling-proxy/index.ts",
-   "linhas": 1015
   },
   {
    "arquivo": "scripts/mcp-phd-suite.mjs",
@@ -809,20 +825,16 @@
    "linhas": 960
   },
   {
-   "arquivo": "supabase/functions/bitrix24-sync/index.ts",
-   "linhas": 939
-  },
-  {
    "arquivo": "supabase/functions/whatsapp-ia-proativo/index.ts",
-   "linhas": 901
-  },
-  {
-   "arquivo": "scripts/ci/github-settings-guard.mjs",
-   "linhas": 826
+   "linhas": 902
   },
   {
    "arquivo": "src/components/contas-receber/BaixaAutomaticaDialog.tsx",
-   "linhas": 825
+   "linhas": 843
+  },
+  {
+   "arquivo": "scripts/ci/github-settings-guard.mjs",
+   "linhas": 829
   },
   {
    "arquivo": "scripts/maintenance/lib.mjs",
@@ -837,10 +849,6 @@
    "linhas": 733
   },
   {
-   "arquivo": "scripts/security/test-canonical-db-gates.mjs",
-   "linhas": 710
-  },
-  {
    "arquivo": "src/hooks/useImportacaoXMLNFe.ts",
    "linhas": 690
   },
@@ -853,13 +861,13 @@
    "linhas": 637
   },
   {
-   "arquivo": "supabase/functions/sefaz-dfe-puxar/index.ts",
-   "linhas": 593
+   "arquivo": "supabase/functions/_shared/auth-guard.ts",
+   "linhas": 619
   }
  ],
  "qualidade": {
-  "any": 378,
-  "console_log": 241,
+  "any": 409,
+  "console_log": 251,
   "ts_ignore": 2,
   "eslint_disable": 1,
   "todos": 11,
@@ -898,7 +906,7 @@
   },
   {
    "arquivo": "src/hooks/useFluxoCaixa.ts",
-   "linha": 33,
+   "linha": 34,
    "tipo": "TODO",
    "texto": "o"
   },
@@ -916,7 +924,7 @@
   },
   {
    "arquivo": "supabase/functions/whatsapp-ia-proativo/index.ts",
-   "linha": 268,
+   "linha": 269,
    "tipo": "TODO",
    "texto": "acesso de usuário precisa do"
   },
@@ -1068,6 +1076,7 @@
    "index_usage_snapshots",
    "indices_uso_excecoes",
    "kpis_operacionais",
+   "login_attempts",
    "logs_baixa_automatica",
    "logs_conciliacao_retroativa",
    "metas_financeiras",
@@ -1088,7 +1097,6 @@
    "partidas_contabeis",
    "password_reset_requests",
    "pedidos_compra",
-   "performance_alerts",
    "permissions",
    "planos_acao",
    "portal_cliente_acessos",
@@ -1137,7 +1145,6 @@
    "whatsapp_conversas"
   ],
   "rpcs_sem_definicao": [
-   "exec_sql",
    "get_cron_run_history",
    "pg_try_advisory_lock",
    "tarefas_api_atualizar",
@@ -1146,14 +1153,12 @@
   ],
   "componentes_orfaos": [
    "src/components/admin/GateSegurancaCiPanel.tsx",
-   "src/components/charts/RechartsExample.tsx",
-   "src/components/contabilidade/SpedEcdDownloadStep.tsx",
+   "src/components/contabilidade/sped-ecd-atoms.tsx",
    "src/components/empresa/EmpresaActionPicker.tsx",
-   "src/components/integracoes/BitrixWebhookPanel.tsx",
    "src/components/layout/EmpresaSwitcher.tsx",
    "src/components/nfe/SefazStatusPanel.tsx",
    "src/components/reforma-tributaria/KPIComparativo.tsx",
-   "src/components/tributario/pf/ResultadoPf.tsx",
+   "src/components/reforma-tributaria/ProjecaoReformaPersistencia.tsx",
    "src/components/ui/chart.tsx",
    "src/components/ui/collapse.tsx",
    "src/components/ui/context-menu.tsx",
@@ -1214,7 +1219,9 @@
    "TransferenciaDialog"
   ],
   "scripts_orfaos": [
-   "scripts/db/test-vw-fluxo-caixa.sql"
+   "scripts/db/test-vw-fluxo-caixa.sql",
+   "scripts/integrity/17_drift_132_138_142.sql",
+   "scripts/integrity/17_drift_20260508200043.sql"
   ],
   "env_usadas_nao_declaradas": [
    "DEV",
@@ -1223,9 +1230,7 @@
    "SCENARIOS_COUNT",
    "TZ",
    "VITE_",
-   "VITE_QUALQUER",
-   "VITE_RT_REF_CBS",
-   "VITE_RT_REF_IBS"
+   "VITE_QUALQUER"
   ],
   "ciclos_de_import": 7,
   "possiveis_segredos_no_codigo": []

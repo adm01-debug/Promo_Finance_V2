@@ -1,28 +1,28 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2229,
- "arestas": 9688,
+ "nos": 2259,
+ "arestas": 9862,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 573
+   "importado_por": 577
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 511
+   "importado_por": 516
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 485
+   "importado_por": 489
   },
   {
    "arquivo": "src/lib/formatters.ts",
-   "importado_por": 379
+   "importado_por": 385
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 355
+   "importado_por": 358
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -30,87 +30,91 @@
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 244
+   "importado_por": 249
   },
   {
    "arquivo": "src/components/ui/select.tsx",
-   "importado_por": 192
+   "importado_por": 193
   },
   {
    "arquivo": "src/components/ui/label.tsx",
-   "importado_por": 185
+   "importado_por": 187
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 159
+   "importado_por": 160
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 151
+   "importado_por": 155
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
-   "importado_por": 147
+   "importado_por": 150
   },
   {
    "arquivo": "src/components/ui/table.tsx",
-   "importado_por": 146
+   "importado_por": 147
   },
   {
    "arquivo": "supabase/functions/_shared/edge-observability.ts",
-   "importado_por": 117
+   "importado_por": 118
   },
   {
    "arquivo": "supabase/functions/_shared/cors.ts",
-   "importado_por": 114
+   "importado_por": 116
   },
   {
    "arquivo": "src/lib/logger.ts",
-   "importado_por": 106
+   "importado_por": 108
   },
   {
    "arquivo": "src/components/ui/tabs.tsx",
-   "importado_por": 98
+   "importado_por": 100
   },
   {
    "arquivo": "src/components/ui/alert.tsx",
-   "importado_por": 89
+   "importado_por": 92
   },
   {
    "arquivo": "supabase/functions/_shared/observability.ts",
-   "importado_por": 84
+   "importado_por": 89
   },
   {
    "arquivo": "supabase/functions/_shared/http-errors.ts",
-   "importado_por": 83
+   "importado_por": 85
   },
   {
    "arquivo": "src/components/ui/switch.tsx",
-   "importado_por": 82
+   "importado_por": 84
   },
   {
    "arquivo": "src/components/ui/progress.tsx",
-   "importado_por": 81
+   "importado_por": 80
+  },
+  {
+   "arquivo": "src/components/ui/tooltip.tsx",
+   "importado_por": 75
   },
   {
    "arquivo": "src/components/ui/scroll-area.tsx",
    "importado_por": 74
   },
   {
-   "arquivo": "src/components/ui/tooltip.tsx",
-   "importado_por": 71
+   "arquivo": "supabase/functions/_shared/auth-guard.ts",
+   "importado_por": 69
   },
   {
    "arquivo": "supabase/functions/_shared/validation.ts",
-   "importado_por": 66
-  },
-  {
-   "arquivo": "supabase/functions/_shared/auth-guard.ts",
-   "importado_por": 63
+   "importado_por": 69
   },
   {
    "arquivo": "supabase/functions/_shared/erros.ts",
-   "importado_por": 56
+   "importado_por": 61
+  },
+  {
+   "arquivo": "src/integrations/supabase/types.ts",
+   "importado_por": 55
   },
   {
    "arquivo": "src/hooks/useFinancialData.ts",
@@ -121,12 +125,8 @@
    "importado_por": 53
   },
   {
-   "arquivo": "src/integrations/supabase/types.ts",
-   "importado_por": 52
-  },
-  {
    "arquivo": "supabase/functions/_shared/zod.ts",
-   "importado_por": 52
+   "importado_por": 53
   },
   {
    "arquivo": "src/components/layout/PageHeader.tsx",
@@ -138,11 +138,15 @@
   },
   {
    "arquivo": "src/components/ui/dropdown-menu.tsx",
-   "importado_por": 44
+   "importado_por": 45
   },
   {
    "arquivo": "src/lib/supabase-dynamic.ts",
-   "importado_por": 38
+   "importado_por": 45
+  },
+  {
+   "arquivo": "supabase/functions/_shared/resilience.ts",
+   "importado_por": 44
   },
   {
    "arquivo": "src/lib/escopoEmpresa.ts",
@@ -159,10 +163,6 @@
   {
    "arquivo": "src/lib/tributario/types.ts",
    "importado_por": 31
-  },
-  {
-   "arquivo": "src/lib/open-external.ts",
-   "importado_por": 30
   }
  ],
  "ciclos": {
@@ -230,17 +230,15 @@
   "public/sw.js",
   "src/components/admin/GateSegurancaCiPanel.tsx",
   "src/components/auth/PermissionGate.hoc.tsx",
-  "src/components/charts/RechartsExample.tsx",
-  "src/components/contabilidade/SpedEcdDownloadStep.tsx",
+  "src/components/contabilidade/sped-ecd-atoms.tsx",
   "src/components/empresa/EmpresaActionPicker.tsx",
-  "src/components/integracoes/BitrixWebhookPanel.tsx",
   "src/components/layout/EmpresaSwitcher.tsx",
   "src/components/layout/page-transition.constants.ts",
   "src/components/nfe/SefazStatusPanel.tsx",
   "src/components/quick-create/QuickCreateModal.hooks.tsx",
   "src/components/reforma-tributaria/KPIComparativo.tsx",
+  "src/components/reforma-tributaria/ProjecaoReformaPersistencia.tsx",
   "src/components/tributario/calculadora/schemas.ts",
-  "src/components/tributario/pf/ResultadoPf.tsx",
   "src/components/ui/action-button.hooks.ts",
   "src/components/ui/chart.tsx",
   "src/components/ui/collapse.tsx",
@@ -274,7 +272,6 @@
   "src/lib/tributario/natureza-operacao.ts",
   "supabase/functions/asaas-proxy/test_plan.ts",
   "supabase/functions/bitrix24-webhook/schema.ts",
-  "supabase/functions/bling-webhook/alertas.ts",
   "supabase/functions/bling-webhook/schema.ts",
   "supabase/functions/external-data/validate_contract.ts",
   "supabase/functions/sso-test-login/mocks.ts",
@@ -284,7 +281,7 @@
   {
    "modulo": "lib",
    "depende_de": 13,
-   "importado_por": 92
+   "importado_por": 93
   },
   {
    "modulo": "hooks",
@@ -298,13 +295,13 @@
   },
   {
    "modulo": "pages",
-   "depende_de": 72,
+   "depende_de": 73,
    "importado_por": 3
   },
   {
    "modulo": "integrations/supabase",
    "depende_de": 2,
-   "importado_por": 53
+   "importado_por": 54
   },
   {
    "modulo": "components/layout",
@@ -327,14 +324,14 @@
    "importado_por": 1
   },
   {
+   "modulo": "components/contas-receber",
+   "depende_de": 13,
+   "importado_por": 3
+  },
+  {
    "modulo": "lib/tributario",
    "depende_de": 4,
    "importado_por": 12
-  },
-  {
-   "modulo": "components/contas-receber",
-   "depende_de": 12,
-   "importado_por": 3
   },
   {
    "modulo": "components/contas-pagar",

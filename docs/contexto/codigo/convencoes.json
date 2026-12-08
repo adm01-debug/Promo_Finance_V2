@@ -6,31 +6,31 @@
    "src/pages (129)"
   ],
   "componentes": [
-   "src/components (828)",
-   "src/pages (215)",
+   "src/components (831)",
+   "src/pages (216)",
    "src/hooks (3)"
   ],
   "hooks": [
-   "src/hooks (283)",
+   "src/hooks (287)",
    "src/components (28)",
    "src/pages (5)"
   ],
   "servicos_logica": [
-   "src/lib (302)",
+   "src/lib (304)",
    "scripts/graphify (7)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (534)",
-   "outro (135)",
-   "co-localizado (*.test) (83)"
+   "co-localizado (__tests__) (568)",
+   "outro (141)",
+   "co-localizado (*.test) (100)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
   "scripts": [
-   "scripts/integrity (18)",
-   "scripts/security (16)",
-   "scripts/ci (15)"
+   "scripts/integrity (23)",
+   "scripts/security (20)",
+   "scripts/ci (19)"
   ],
   "docs": [
    "docs (59)",
@@ -45,9 +45,9 @@
   "edge_functions": "kebab-case (99%)",
   "tabelas": "snake_case (80%)"
  },
- "barrels_index": 40,
+ "barrels_index": 41,
  "extensao_componentes": [
-  ".tsx (1050)"
+  ".tsx (1054)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: resgate da #807 — 76 migrations, RLS, outbox e correcoes de CI (#838)",
    "fix(migrations): renumera 3 migrations fora de ordem após o máximo do ledger de produção (#839)",
    "fix(contas-pagar): fecha as sete revisoes do RB-009 e valida o envelope pelo promo-tarefas 0.4.0 (#836)",
    "feat(contas-pagar): pedido de pagamento do Supply vira conta a pagar por parcela, com gatilho e crédito (RB-009, lote Finance onda 1) (#777)",
-   "fix(ci): baseline de integridade inclui as tabelas de alçada e chave PIX da #772 (#837)",
-   "fix: reduz a superfície SECURITY DEFINER exposta e atualiza a allowlist do Gate #28 (#810)"
+   "fix(ci): baseline de integridade inclui as tabelas de alçada e chave PIX da #772 (#837)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
@@ -78,10 +78,10 @@
   "strict": true,
   "noImplicitAny": null,
   "tsconfigs": [
-   "tsconfig.app.json",
    "tsconfig.e2e.json",
    "tsconfig.json",
-   "tsconfig.node.json"
+   "tsconfig.node.json",
+   "tsconfig.test.json"
   ]
  }
 }

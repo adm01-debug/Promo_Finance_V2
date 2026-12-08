@@ -116,6 +116,7 @@
     "useSoundFeedback",
     "useSpring",
     "useState",
+    "useTemVinculoAtivo",
     "useToast",
     "useTopDevedores",
     "useTotaisContasPagar",
@@ -208,6 +209,7 @@
     "useRecomendacoesIA",
     "useReguaCobrancaStatus",
     "useSoundFeedback",
+    "useTemVinculoAtivo",
     "useToast",
     "useTopDevedores",
     "useTotaisContasPagar",
@@ -289,7 +291,7 @@
     "dialog",
     "progressbar"
    ],
-   "arquivos_puxados": 161
+   "arquivos_puxados": 163
   },
   {
    "protegida": false,
@@ -406,6 +408,7 @@
     "useSpring",
     "useState",
     "useSyncExternalStore",
+    "useTemVinculoAtivo",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -417,6 +420,7 @@
     "useEmpresaScope",
     "useRevokeApiKey",
     "useSmartBack",
+    "useTemVinculoAtivo",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -478,6 +482,7 @@
     "useSpring",
     "useState",
     "useSyncExternalStore",
+    "useTemVinculoAtivo",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -489,6 +494,7 @@
     "useMFA",
     "useNivelGarantia",
     "useSmartBack",
+    "useTemVinculoAtivo",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -600,6 +606,7 @@
     "useSpring",
     "useState",
     "useSyncExternalStore",
+    "useTemVinculoAtivo",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -613,6 +620,7 @@
     "useSaveCustomFieldDefinition",
     "useSaveCustomFieldValue",
     "useSmartBack",
+    "useTemVinculoAtivo",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -675,6 +683,7 @@
     "useSpring",
     "useState",
     "useSyncExternalStore",
+    "useTemVinculoAtivo",
     "useTransform",
     "useTrilhaAuditoria",
     "useTrilhaDecisoesRegime",
@@ -690,6 +699,7 @@
     "useIntegridadeVerifier",
     "useRealtimeAuditToasts",
     "useSmartBack",
+    "useTemVinculoAtivo",
     "useTrilhaAuditoria",
     "useTrilhaDecisoesRegime",
     "useUserEmpresas"
@@ -947,6 +957,7 @@
     "useSpring",
     "useState",
     "useSyncExternalStore",
+    "useTemVinculoAtivo",
     "useToast",
     "useTransform",
     "useUserEmpresas",
@@ -986,6 +997,7 @@
     "useSavedFilterSubscriptions",
     "useSincronizarAnomaliaBitrix",
     "useSmartBack",
+    "useTemVinculoAtivo",
     "useToast",
     "useUserEmpresas",
     "useWebPushSubscription"
@@ -1212,16 +1224,23 @@
     "useConflitoNotifier",
     "useContext",
     "useCronJobLogs",
+    "useDREMensal",
+    "useDSOAging",
     "useDefinirEmpresaPadrao",
     "useEffect",
     "useEmpresaScope",
     "useExcluirRegraAlerta",
+    "useFluxoCaixaDiario",
+    "useFluxoCaixaView",
+    "useFrontendPerformance24h",
+    "useGastosCentroCusto",
     "useHistoricoEnvios",
     "useId",
     "useInfiniteQuery",
     "useIsolamentoTenant",
     "useLogAudit",
     "useMemo",
+    "useMetricasCobranca",
     "useMotionValue",
     "useMutation",
     "useN8nDispatchLogs",
@@ -1245,6 +1264,7 @@
     "useRevisarAnomalia",
     "useRuntimeErrorLogs",
     "useSLOMetrics",
+    "useSaldosContas",
     "useSalvarRegraAlerta",
     "useSaveAnomaliaPreferences",
     "useSavedFilterSubscriptions",
@@ -1253,7 +1273,9 @@
     "useSlowQueryAlerts",
     "useSpring",
     "useState",
+    "useTemVinculoAtivo",
     "useToast",
+    "useTransferenciasPainel",
     "useTransform",
     "useUserEmpresas",
     "useValidacoesIpGeo",
@@ -1279,12 +1301,19 @@
     "useConfirm",
     "useConflitoNotifier",
     "useCronJobLogs",
+    "useDREMensal",
+    "useDSOAging",
     "useDefinirEmpresaPadrao",
     "useEmpresaScope",
     "useExcluirRegraAlerta",
+    "useFluxoCaixaDiario",
+    "useFluxoCaixaView",
+    "useFrontendPerformance24h",
+    "useGastosCentroCusto",
     "useHistoricoEnvios",
     "useIsolamentoTenant",
     "useLogAudit",
+    "useMetricasCobranca",
     "useN8nDispatchLogs",
     "useN8nWorkflowConfigs",
     "usePapeisAlerta",
@@ -1301,12 +1330,15 @@
     "useRevisarAnomalia",
     "useRuntimeErrorLogs",
     "useSLOMetrics",
+    "useSaldosContas",
     "useSalvarRegraAlerta",
     "useSaveAnomaliaPreferences",
     "useSavedFilterSubscriptions",
     "useSincronizarAnomaliaBitrix",
     "useSlowQueryAlerts",
+    "useTemVinculoAtivo",
     "useToast",
+    "useTransferenciasPainel",
     "useUserEmpresas",
     "useValidacoesIpGeo",
     "useVigiaSaude",
@@ -1353,8 +1385,18 @@
     "user_anomalia_preferences",
     "user_empresas",
     "user_roles",
+    "user_sessions",
     "vw_auditoria_tributaria_recente",
-    "vw_edge_health"
+    "vw_dre_mensal",
+    "vw_dso_aging",
+    "vw_edge_health",
+    "vw_fluxo_caixa",
+    "vw_fluxo_caixa_diario",
+    "vw_frontend_performance_24h",
+    "vw_gastos_centro_custo",
+    "vw_metricas_cobranca",
+    "vw_saldos_contas",
+    "vw_transferencias_painel"
    ],
    "rpcs": [
     "duplicate_saved_filter",
@@ -1379,7 +1421,9 @@
    "edges": [
     "detectar-anomalias-financeiras",
     "gerar-resumo-executivo-semanal",
-    "sincronizar-anomalia-bitrix24"
+    "sincronizar-anomalia-bitrix24",
+    "sso-callback",
+    "sso-logout"
    ],
    "canais_realtime": [
     "anomalia_detection_runs_changes-${Math.random().toString(36).slice(2, 8)}",
@@ -1392,6 +1436,7 @@
     "AMBOS",
     "DESTINO",
     "ORIGEM",
+    "admin",
     "alert",
     "button",
     "dialog",
@@ -1404,7 +1449,7 @@
     "region",
     "status"
    ],
-   "arquivos_puxados": 201
+   "arquivos_puxados": 209
   },
   {
    "protegida": true,
@@ -1473,6 +1518,7 @@
     "useState",
     "useStepBackHandler",
     "useSyncExternalStore",
+    "useTemVinculoAtivo",
     "useTestSSOConfig",
     "useTestSSOLogin",
     "useToggleSSOProvider",
@@ -1518,6 +1564,7 @@
     "useSoundFeedback",
     "useSsoUserGroups",
     "useStepBackHandler",
+    "useTemVinculoAtivo",
     "useTestSSOConfig",
     "useTestSSOLogin",
     "useToggleSSOProvider",
@@ -1868,24 +1915,35 @@
     "useConfirm",
     "useContext",
     "useCronJobLogs",
+    "useDREMensal",
+    "useDSOAging",
     "useDefinirEmpresaPadrao",
     "useEffect",
     "useEmpresaScope",
     "useExcluirRegraAlerta",
+    "useFluxoCaixaDiario",
+    "useFluxoCaixaView",
+    "useFrontendPerformance24h",
+    "useGastosCentroCusto",
     "useHistoricoEnvios",
     "useId",
     "useMemo",
+    "useMetricasCobranca",
     "useMotionValue",
     "useMutation",
     "usePapeisAlerta",
     "useQuery",
     "useQueryClient",
+    "useRef",
     "useRegrasAlerta",
     "useRuntimeErrorLogs",
+    "useSaldosContas",
     "useSalvarRegraAlerta",
     "useSlowQueryAlerts",
     "useSpring",
     "useState",
+    "useTemVinculoAtivo",
+    "useTransferenciasPainel",
     "useTransform",
     "useUserEmpresas",
     "useValidacoesIpGeo",
@@ -1899,15 +1957,25 @@
     "useAuth",
     "useConfirm",
     "useCronJobLogs",
+    "useDREMensal",
+    "useDSOAging",
     "useDefinirEmpresaPadrao",
     "useEmpresaScope",
     "useExcluirRegraAlerta",
+    "useFluxoCaixaDiario",
+    "useFluxoCaixaView",
+    "useFrontendPerformance24h",
+    "useGastosCentroCusto",
     "useHistoricoEnvios",
+    "useMetricasCobranca",
     "usePapeisAlerta",
     "useRegrasAlerta",
     "useRuntimeErrorLogs",
+    "useSaldosContas",
     "useSalvarRegraAlerta",
     "useSlowQueryAlerts",
+    "useTemVinculoAtivo",
+    "useTransferenciasPainel",
     "useUserEmpresas",
     "useValidacoesIpGeo",
     "useVirtualRows",
@@ -1927,11 +1995,22 @@
     "empresas",
     "frontend_error_logs",
     "frontend_performance_logs",
+    "profiles",
     "query_telemetry",
     "runtime_error_logs",
     "slow_query_alerts",
     "user_empresas",
-    "user_roles"
+    "user_roles",
+    "user_sessions",
+    "vw_dre_mensal",
+    "vw_dso_aging",
+    "vw_fluxo_caixa",
+    "vw_fluxo_caixa_diario",
+    "vw_frontend_performance_24h",
+    "vw_gastos_centro_custo",
+    "vw_metricas_cobranca",
+    "vw_saldos_contas",
+    "vw_transferencias_painel"
    ],
    "rpcs": [
     "get_acessos_suspeitos",
@@ -1947,7 +2026,10 @@
     "registrar_auditoria_config",
     "resolve_integrity_alert"
    ],
-   "edges": [],
+   "edges": [
+    "sso-callback",
+    "sso-logout"
+   ],
    "canais_realtime": [
     "performance-alerts-realtime-${Math.random().toString(36).slice(2, 8)}"
    ],
@@ -1956,11 +2038,12 @@
     "AMBOS",
     "DESTINO",
     "ORIGEM",
+    "admin",
     "alert",
     "button",
     "dialog"
    ],
-   "arquivos_puxados": 97
+   "arquivos_puxados": 105
   },
   {
    "protegida": true,
@@ -1998,6 +2081,7 @@
     "useQueryClient",
     "useSpring",
     "useState",
+    "useTemVinculoAtivo",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -2011,6 +2095,7 @@
     "useEmpresaScope",
     "useMarcarAlertaComoLido",
     "useMarcarTodosAlertasComoLidos",
+    "useTemVinculoAtivo",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -2080,6 +2165,7 @@
     "useSoundFeedback",
     "useSpring",
     "useState",
+    "useTemVinculoAtivo",
     "useTransform",
     "useUpdateConfiguracaoAprovacao",
     "useUserEmpresas"
@@ -2102,6 +2188,7 @@
     "useSolicitacoesAprovacao",
     "useSolicitacoesPendentes",
     "useSoundFeedback",
+    "useTemVinculoAtivo",
     "useUpdateConfiguracaoAprovacao",
     "useUserEmpresas"
    ],
@@ -2222,7 +2309,7 @@
     "presentation",
     "progressbar"
    ],
-   "arquivos_puxados": 100
+   "arquivos_puxados": 101
   },
   {
    "protegida": true,
@@ -2397,7 +2484,6 @@
     "dispositivos_conhecidos",
     "frontend_error_logs",
     "frontend_performance_logs",
-    "login_attempts",
     "new_device_alerts",
     "password_reset_requests",
     "profiles",
@@ -2406,6 +2492,8 @@
    "rpcs": [
     "is_user_locked",
     "log_sso_onboarding_event",
+    "r2top5_limpa_tentativas",
+    "r2top5_registra_tentativa_falha",
     "reset_failed_attempts",
     "resolve_sso_providers_for_domain"
    ],
@@ -2423,7 +2511,7 @@
     "button",
     "progressbar"
    ],
-   "arquivos_puxados": 38
+   "arquivos_puxados": 39
   },
   {
    "protegida": false,
@@ -2526,6 +2614,7 @@
     "useSoundFeedback",
     "useSpring",
     "useState",
+    "useTemVinculoAtivo",
     "useTransform",
     "useUpdateContaPagar",
     "useUserEmpresas"
@@ -2549,6 +2638,7 @@
     "useFornecedores",
     "useFornecedoresPaginated",
     "useSoundFeedback",
+    "useTemVinculoAtivo",
     "useUpdateContaPagar",
     "useUserEmpresas"
    ],
@@ -2634,6 +2724,7 @@
     "useSoundFeedback",
     "useSpring",
     "useState",
+    "useTemVinculoAtivo",
     "useTransform",
     "useUpdateContaPagar",
     "useUrlTab",
@@ -2667,6 +2758,7 @@
     "usePrevisoesInadimplencia",
     "useRamosAtividade",
     "useSoundFeedback",
+    "useTemVinculoAtivo",
     "useUpdateContaPagar",
     "useUrlTab",
     "useUserEmpresas",
@@ -2830,6 +2922,7 @@
     "useSearchParams",
     "useSpring",
     "useState",
+    "useTemVinculoAtivo",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -2876,6 +2969,7 @@
     "useNotasFiscaisLocais",
     "useProdutoCclasstribPadrao",
     "useProdutoCclasstribPadraoMutations",
+    "useTemVinculoAtivo",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -2975,7 +3069,7 @@
     "dialog",
     "status"
    ],
-   "arquivos_puxados": 54
+   "arquivos_puxados": 55
   },
   {
    "protegida": true,
@@ -3017,6 +3111,7 @@
     "useSpring",
     "useState",
     "useSyncExternalStore",
+    "useTemVinculoAtivo",
     "useTransform",
     "useUpdateCategoria",
     "useUserEmpresas"
@@ -3031,6 +3126,7 @@
     "useDeleteCategoria",
     "useEmpresaScope",
     "useSmartBack",
+    "useTemVinculoAtivo",
     "useUpdateCategoria",
     "useUserEmpresas"
    ],
@@ -3164,7 +3260,6 @@
     "useFornecedores",
     "useFornecedoresPaginated",
     "useId",
-    "useInvalidateRelatedQueries",
     "useLocation",
     "useManagedFilters",
     "useMemo",
@@ -3179,6 +3274,7 @@
     "useRiscoCreditoCliente",
     "useSaveCustomFieldDefinition",
     "useSaveCustomFieldValue",
+    "useSaveCustomFieldValues",
     "useScoringClientes",
     "useScrollPosition",
     "useSearchInput",
@@ -3188,6 +3284,7 @@
     "useState",
     "useStepBackHandler",
     "useSyncExternalStore",
+    "useTemVinculoAtivo",
     "useThrottledCallback",
     "useToast",
     "useTransform",
@@ -3222,19 +3319,20 @@
     "useEmpresas",
     "useFornecedores",
     "useFornecedoresPaginated",
-    "useInvalidateRelatedQueries",
     "useManagedFilters",
     "useNumericInput",
     "usePrefetchCriticalData",
     "useRiscoCreditoCliente",
     "useSaveCustomFieldDefinition",
     "useSaveCustomFieldValue",
+    "useSaveCustomFieldValues",
     "useScoringClientes",
     "useScrollPosition",
     "useSearchInput",
     "useSmartBack",
     "useSoundFeedback",
     "useStepBackHandler",
+    "useTemVinculoAtivo",
     "useThrottledCallback",
     "useToast",
     "useTypingDetection",
@@ -3281,7 +3379,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 113
+   "arquivos_puxados": 116
   },
   {
    "protegida": true,
@@ -3316,6 +3414,7 @@
     "useSpring",
     "useState",
     "useSyncExternalStore",
+    "useTemVinculoAtivo",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -3325,6 +3424,7 @@
     "useDefinirEmpresaPadrao",
     "useEmpresaScope",
     "useSmartBack",
+    "useTemVinculoAtivo",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -3396,6 +3496,7 @@
     "useSpring",
     "useState",
     "useSyncExternalStore",
+    "useTemVinculoAtivo",
     "useTransform",
     "useUpdateContaPagar",
     "useUserEmpresas"
@@ -3424,6 +3525,7 @@
     "useRevokePortalToken",
     "useSmartBack",
     "useSoundFeedback",
+    "useTemVinculoAtivo",
     "useUpdateContaPagar",
     "useUserEmpresas"
    ],
@@ -3492,6 +3594,7 @@
     "useSpring",
     "useState",
     "useSyncExternalStore",
+    "useTemVinculoAtivo",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -3501,6 +3604,7 @@
     "useEmpresaScope",
     "useScoringClientes",
     "useSmartBack",
+    "useTemVinculoAtivo",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -3566,6 +3670,7 @@
     "useFluxoCaixaView",
     "useFormContext",
     "useFormField",
+    "useFrontendPerformance24h",
     "useGastosCentroCusto",
     "useId",
     "useInadimplenciaPorRamo",
@@ -3589,6 +3694,7 @@
     "useSoundFeedback",
     "useSpring",
     "useState",
+    "useTemVinculoAtivo",
     "useTemplatesCobranca",
     "useTopDevedores",
     "useTransferenciasPainel",
@@ -3624,6 +3730,7 @@
     "useFilaCobrancas",
     "useFluxoCaixaDiario",
     "useFluxoCaixaView",
+    "useFrontendPerformance24h",
     "useGastosCentroCusto",
     "useInadimplenciaPorRamo",
     "useInadimplenciaPorVendedor",
@@ -3639,6 +3746,7 @@
     "useSaldosContas",
     "useSendMessage",
     "useSoundFeedback",
+    "useTemVinculoAtivo",
     "useTemplatesCobranca",
     "useTopDevedores",
     "useTransferenciasPainel",
@@ -3674,6 +3782,7 @@
     "vw_dso_aging",
     "vw_fluxo_caixa",
     "vw_fluxo_caixa_diario",
+    "vw_frontend_performance_24h",
     "vw_gastos_centro_custo",
     "vw_metricas_cobranca",
     "vw_saldos_contas",
@@ -3702,7 +3811,7 @@
     "system",
     "user"
    ],
-   "arquivos_puxados": 88
+   "arquivos_puxados": 93
   },
   {
    "protegida": true,
@@ -3749,6 +3858,7 @@
     "useSoundFeedback",
     "useSpring",
     "useState",
+    "useTemVinculoAtivo",
     "useTransform",
     "useUpdateContaPagar",
     "useUserEmpresas"
@@ -3772,6 +3882,7 @@
     "useFornecedores",
     "useFornecedoresPaginated",
     "useSoundFeedback",
+    "useTemVinculoAtivo",
     "useUpdateContaPagar",
     "useUserEmpresas"
    ],
@@ -3909,7 +4020,6 @@
     "useHistoricoCobranca",
     "useHistoricoConciliacaoIA",
     "useId",
-    "useInvalidateRelatedQueries",
     "useLayoutEffect",
     "useLocation",
     "useMemo",
@@ -3934,6 +4044,7 @@
     "useState",
     "useStepBackHandler",
     "useSyncExternalStore",
+    "useTemVinculoAtivo",
     "useThrottledCallback",
     "useToast",
     "useTransacoesBancarias",
@@ -3998,7 +4109,6 @@
     "useHistoricoAnalisesPreditivas",
     "useHistoricoCobranca",
     "useHistoricoConciliacaoIA",
-    "useInvalidateRelatedQueries",
     "useNumericInput",
     "usePrefersReducedMotion",
     "usePrefetchCriticalData",
@@ -4009,6 +4119,7 @@
     "useSearchInput",
     "useSoundFeedback",
     "useStepBackHandler",
+    "useTemVinculoAtivo",
     "useThrottledCallback",
     "useToast",
     "useTransacoesBancarias",
@@ -4084,7 +4195,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 186
+   "arquivos_puxados": 187
   },
   {
    "protegida": true,
@@ -4127,7 +4238,6 @@
     "useExecucoesCobranca",
     "useFilaCobrancas",
     "useId",
-    "useInvalidateRelatedQueries",
     "useMemo",
     "useMotionValue",
     "useMutation",
@@ -4151,6 +4261,7 @@
     "useSoundFeedback",
     "useSpring",
     "useState",
+    "useTemVinculoAtivo",
     "useTemplatesCobranca",
     "useTheme",
     "useThrottledCallback",
@@ -4191,7 +4302,6 @@
     "useExcluirTemplate",
     "useExecucoesCobranca",
     "useFilaCobrancas",
-    "useInvalidateRelatedQueries",
     "useNumericInput",
     "useOnboardingProgress",
     "useOpenFinance",
@@ -4206,6 +4316,7 @@
     "useScrollPosition",
     "useSearchInput",
     "useSoundFeedback",
+    "useTemVinculoAtivo",
     "useTemplatesCobranca",
     "useTheme",
     "useThrottledCallback",
@@ -4495,10 +4606,12 @@
    "hooks": [
     "useAuth",
     "useContext",
+    "useMemo",
     "useMotionValue",
     "useMutation",
     "useQuery",
     "useQueryClient",
+    "useRetencaoPoliticas",
     "useSolicitacoesLGPD",
     "useSpring",
     "useState",
@@ -4506,6 +4619,7 @@
    ],
    "hooks_locais": [
     "useAuth",
+    "useRetencaoPoliticas",
     "useSolicitacoesLGPD"
    ],
    "tabelas": [
@@ -4513,16 +4627,20 @@
     "frontend_performance_logs",
     "solicitacoes_lgpd"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "get_retencao_politicas_status"
+   ],
    "edges": [
     "processar-solicitacao-lgpd"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "admin",
+    "alert",
     "button"
    ],
-   "arquivos_puxados": 19
+   "arquivos_puxados": 25
   },
   {
    "protegida": true,
@@ -4597,6 +4715,7 @@
     "useSpring",
     "useState",
     "useStepBackHandler",
+    "useTemVinculoAtivo",
     "useTransform",
     "useTributosDetalhadosSimulacao",
     "useUnsavedChangesGuard",
@@ -4654,6 +4773,7 @@
     "useSpedEcfValidacao",
     "useSpedEcfWizardState",
     "useStepBackHandler",
+    "useTemVinculoAtivo",
     "useTributosDetalhadosSimulacao",
     "useUnsavedChangesGuard",
     "useUpdateContaPagar",
@@ -4791,12 +4911,10 @@
     "useContasReceberPaginated",
     "useContext",
     "useCreateContaPagar",
-    "useCreateMovimentacao",
     "useCreateTransferencia",
     "useDashboardKPIs",
     "useDefinirEmpresaPadrao",
     "useDeleteContaPagar",
-    "useDeleteMovimentacao",
     "useEffect",
     "useEmpresaScope",
     "useEmpresas",
@@ -4816,6 +4934,7 @@
     "useSpring",
     "useState",
     "useStepBackHandler",
+    "useTemVinculoAtivo",
     "useTransferencias",
     "useTransform",
     "useUnsavedChangesGuard",
@@ -4835,12 +4954,10 @@
     "useContasReceber",
     "useContasReceberPaginated",
     "useCreateContaPagar",
-    "useCreateMovimentacao",
     "useCreateTransferencia",
     "useDashboardKPIs",
     "useDefinirEmpresaPadrao",
     "useDeleteContaPagar",
-    "useDeleteMovimentacao",
     "useEmpresaScope",
     "useEmpresas",
     "useFormasPagamento",
@@ -4850,6 +4967,7 @@
     "usePlanoContas",
     "useSoundFeedback",
     "useStepBackHandler",
+    "useTemVinculoAtivo",
     "useTransferencias",
     "useUnsavedChangesGuard",
     "useUpdateContaPagar",
@@ -4864,6 +4982,7 @@
     "contas_receber",
     "divergencias_conciliacao",
     "empresas",
+    "extrato_bancario",
     "formas_pagamento",
     "fornecedores",
     "frontend_error_logs",
@@ -4892,7 +5011,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 80
+   "arquivos_puxados": 81
   },
   {
    "protegida": true,
@@ -4960,7 +5079,6 @@
     "useHaptic",
     "useHighlightFromUrl",
     "useId",
-    "useInvalidateRelatedQueries",
     "useLayoutEffect",
     "useListaNotasFiscaisOCR",
     "useLocation",
@@ -4981,6 +5099,7 @@
     "useResizableSheet",
     "useSaveCustomFieldDefinition",
     "useSaveCustomFieldValue",
+    "useSaveCustomFieldValues",
     "useScrollPosition",
     "useSearchInput",
     "useSearchParams",
@@ -4991,6 +5110,7 @@
     "useStepBackHandler",
     "useSyncExternalStore",
     "useTableOptimization",
+    "useTemVinculoAtivo",
     "useThrottledCallback",
     "useToast",
     "useTransform",
@@ -5048,7 +5168,6 @@
     "useGlobalFinancialFilter",
     "useHaptic",
     "useHighlightFromUrl",
-    "useInvalidateRelatedQueries",
     "useListaNotasFiscaisOCR",
     "useNumericInput",
     "usePrefersReducedMotion",
@@ -5059,12 +5178,14 @@
     "useRascunhoFormulario",
     "useSaveCustomFieldDefinition",
     "useSaveCustomFieldValue",
+    "useSaveCustomFieldValues",
     "useScrollPosition",
     "useSearchInput",
     "useSmartBack",
     "useSoundFeedback",
     "useStepBackHandler",
     "useTableOptimization",
+    "useTemVinculoAtivo",
     "useThrottledCallback",
     "useToast",
     "useTypingDetection",
@@ -5107,7 +5228,8 @@
    ],
    "rpcs": [
     "aprovar_solicitacao_pagamento",
-    "registrar_auditoria_config"
+    "registrar_auditoria_config",
+    "registrar_pagamento_titulo"
    ],
    "edges": [
     "categorizar-despesa",
@@ -5125,7 +5247,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 160
+   "arquivos_puxados": 162
   },
   {
    "protegida": true,
@@ -5160,6 +5282,7 @@
     "useSpring",
     "useState",
     "useSyncExternalStore",
+    "useTemVinculoAtivo",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -5169,6 +5292,7 @@
     "useDefinirEmpresaPadrao",
     "useEmpresaScope",
     "useSmartBack",
+    "useTemVinculoAtivo",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -5205,6 +5329,7 @@
    "definida_em": "src/routes/financeiroRoutes.tsx",
    "redireciona": null,
    "hooks": [
+    "useAcordosParcelamento",
     "useAuth",
     "useBankAccount",
     "useBankAccountMutations",
@@ -5254,7 +5379,6 @@
     "useHighlightFromUrl",
     "useId",
     "useInfiniteQuery",
-    "useInvalidateRelatedQueries",
     "useLayoutEffect",
     "useLocation",
     "useMemo",
@@ -5271,6 +5395,7 @@
     "useResizableSheet",
     "useSaveCustomFieldDefinition",
     "useSaveCustomFieldValue",
+    "useSaveCustomFieldValues",
     "useScrollPosition",
     "useSearchInput",
     "useSearchParams",
@@ -5282,6 +5407,7 @@
     "useStepBackHandler",
     "useSyncExternalStore",
     "useTableOptimization",
+    "useTemVinculoAtivo",
     "useThrottledCallback",
     "useToast",
     "useTransform",
@@ -5297,6 +5423,7 @@
     "useWindowSize"
    ],
    "hooks_locais": [
+    "useAcordosParcelamento",
     "useAuth",
     "useBankAccount",
     "useBankAccountMutations",
@@ -5339,13 +5466,13 @@
     "useGlobalFinancialFilter",
     "useHaptic",
     "useHighlightFromUrl",
-    "useInvalidateRelatedQueries",
     "useNumericInput",
     "usePrefetchCriticalData",
     "useQuickDateFilter",
     "useRascunhoFormulario",
     "useSaveCustomFieldDefinition",
     "useSaveCustomFieldValue",
+    "useSaveCustomFieldValues",
     "useScrollPosition",
     "useSearchInput",
     "useSmartBack",
@@ -5353,6 +5480,7 @@
     "useSoundFeedback",
     "useStepBackHandler",
     "useTableOptimization",
+    "useTemVinculoAtivo",
     "useThrottledCallback",
     "useToast",
     "useTypingDetection",
@@ -5388,6 +5516,7 @@
     "frontend_error_logs",
     "frontend_performance_logs",
     "logs_baixa_automatica",
+    "parcelas_acordo",
     "regras_roteamento_financeiro",
     "transacoes_bancarias",
     "user_active_filters",
@@ -5399,11 +5528,14 @@
     "webhooks_log"
    ],
    "rpcs": [
+    "criar_acordo_parcelamento",
     "registrar_auditoria_config",
+    "registrar_recebimento_titulo",
     "reprocess_dlq"
    ],
    "edges": [
     "categorizar-despesa",
+    "enviar-sms-cobranca",
     "external-data",
     "upload-anexo"
    ],
@@ -5420,7 +5552,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 193
+   "arquivos_puxados": 202
   },
   {
    "protegida": true,
@@ -5649,6 +5781,7 @@
     "useSoundFeedback",
     "useSpring",
     "useState",
+    "useTemVinculoAtivo",
     "useToast",
     "useTopDevedores",
     "useTotaisContasPagar",
@@ -5741,6 +5874,7 @@
     "useRecomendacoesIA",
     "useReguaCobrancaStatus",
     "useSoundFeedback",
+    "useTemVinculoAtivo",
     "useToast",
     "useTopDevedores",
     "useTotaisContasPagar",
@@ -5822,7 +5956,7 @@
     "dialog",
     "progressbar"
    ],
-   "arquivos_puxados": 161
+   "arquivos_puxados": 163
   },
   {
    "protegida": true,
@@ -5869,6 +6003,7 @@
     "useSpring",
     "useState",
     "useSyncExternalStore",
+    "useTemVinculoAtivo",
     "useTransform",
     "useUpdateContaPagar",
     "useUserEmpresas"
@@ -5893,6 +6028,7 @@
     "useFornecedoresPaginated",
     "usePrefersReducedMotion",
     "useSoundFeedback",
+    "useTemVinculoAtivo",
     "useUpdateContaPagar",
     "useUserEmpresas"
    ],
@@ -5975,6 +6111,7 @@
     "useSpring",
     "useState",
     "useSyncExternalStore",
+    "useTemVinculoAtivo",
     "useTransform",
     "useUpdateContaPagar",
     "useUpdateVendedor",
@@ -6004,6 +6141,7 @@
     "useFornecedoresPaginated",
     "usePrefersReducedMotion",
     "useSoundFeedback",
+    "useTemVinculoAtivo",
     "useUpdateContaPagar",
     "useUpdateVendedor",
     "useUserEmpresas",
@@ -6094,6 +6232,7 @@
     "useSoundFeedback",
     "useSpring",
     "useState",
+    "useTemVinculoAtivo",
     "useTransform",
     "useUpdateContaPagar",
     "useUpsertPlanoConta",
@@ -6124,6 +6263,7 @@
     "useLancamentosContabeis",
     "usePlanoContas",
     "useSoundFeedback",
+    "useTemVinculoAtivo",
     "useUpdateContaPagar",
     "useUpsertPlanoConta",
     "useUrlTab",
@@ -6255,6 +6395,7 @@
     "useSoundFeedback",
     "useSpring",
     "useState",
+    "useTemVinculoAtivo",
     "useToast",
     "useTransform",
     "useUpdateContaPagar",
@@ -6294,6 +6435,7 @@
     "useSaveCustomFieldDefinition",
     "useSaveCustomFieldValue",
     "useSoundFeedback",
+    "useTemVinculoAtivo",
     "useToast",
     "useUpdateContaPagar",
     "useUserEmpresas"
@@ -6381,6 +6523,7 @@
     "useSaveMessage",
     "useSpring",
     "useState",
+    "useTemVinculoAtivo",
     "useTransform",
     "useUpdateConversation",
     "useUpdateMessageActions",
@@ -6399,6 +6542,7 @@
     "useExpertMessages",
     "useQueuedMessage",
     "useSaveMessage",
+    "useTemVinculoAtivo",
     "useUpdateConversation",
     "useUpdateMessageActions",
     "useUserEmpresas"
@@ -6512,7 +6656,7 @@
     "dialog",
     "status"
    ],
-   "arquivos_puxados": 37
+   "arquivos_puxados": 39
   },
   {
    "protegida": true,
@@ -6574,7 +6718,7 @@
     "button",
     "progressbar"
    ],
-   "arquivos_puxados": 57
+   "arquivos_puxados": 58
   },
   {
    "protegida": true,
@@ -6621,7 +6765,6 @@
     "useFornecedores",
     "useFornecedoresPaginated",
     "useId",
-    "useInvalidateRelatedQueries",
     "useLocation",
     "useManagedFilters",
     "useMemo",
@@ -6635,6 +6778,7 @@
     "useRef",
     "useSaveCustomFieldDefinition",
     "useSaveCustomFieldValue",
+    "useSaveCustomFieldValues",
     "useScrollPosition",
     "useSearchInput",
     "useSmartBack",
@@ -6643,6 +6787,7 @@
     "useState",
     "useStepBackHandler",
     "useSyncExternalStore",
+    "useTemVinculoAtivo",
     "useThrottledCallback",
     "useToast",
     "useTransform",
@@ -6677,17 +6822,18 @@
     "useEmpresas",
     "useFornecedores",
     "useFornecedoresPaginated",
-    "useInvalidateRelatedQueries",
     "useManagedFilters",
     "useNumericInput",
     "usePrefetchCriticalData",
     "useSaveCustomFieldDefinition",
     "useSaveCustomFieldValue",
+    "useSaveCustomFieldValues",
     "useScrollPosition",
     "useSearchInput",
     "useSmartBack",
     "useSoundFeedback",
     "useStepBackHandler",
+    "useTemVinculoAtivo",
     "useThrottledCallback",
     "useToast",
     "useTypingDetection",
@@ -6730,7 +6876,7 @@
     "dialog",
     "status"
    ],
-   "arquivos_puxados": 104
+   "arquivos_puxados": 107
   },
   {
    "protegida": true,
@@ -6769,6 +6915,7 @@
     "useUrlTab"
    ],
    "tabelas": [
+    "bitrix_webhook_events",
     "contas_bancarias",
     "frontend_error_logs",
     "frontend_performance_logs",
@@ -6779,6 +6926,7 @@
    ],
    "rpcs": [],
    "edges": [
+    "bitrix24-webhook",
     "open-finance",
     "webhook-replay",
     "webhook-simulator",
@@ -6792,7 +6940,7 @@
     "button",
     "progressbar"
    ],
-   "arquivos_puxados": 39
+   "arquivos_puxados": 41
   },
   {
    "protegida": true,
@@ -6915,6 +7063,7 @@
     "useSpring",
     "useState",
     "useSyncExternalStore",
+    "useTemVinculoAtivo",
     "useTransform",
     "useUpdateMeta",
     "useUserEmpresas"
@@ -6929,6 +7078,7 @@
     "useMetasFinanceiras",
     "useRecomendacoesIA",
     "useSmartBack",
+    "useTemVinculoAtivo",
     "useUpdateMeta",
     "useUserEmpresas"
    ],
@@ -7026,9 +7176,7 @@
    "hooks": [
     "useCallback",
     "useCancelTransferencia",
-    "useCreateMovimentacao",
     "useCreateTransferencia",
-    "useDeleteMovimentacao",
     "useEffect",
     "useFormasPagamento",
     "useHighlightFromUrl",
@@ -7051,9 +7199,7 @@
    ],
    "hooks_locais": [
     "useCancelTransferencia",
-    "useCreateMovimentacao",
     "useCreateTransferencia",
-    "useDeleteMovimentacao",
     "useFormasPagamento",
     "useHighlightFromUrl",
     "useMovimentacoes",
@@ -7134,6 +7280,7 @@
     "useSoundFeedback",
     "useSpring",
     "useState",
+    "useTemVinculoAtivo",
     "useTransform",
     "useUpdateContaPagar",
     "useUserEmpresas"
@@ -7167,6 +7314,7 @@
     "useProdutoCclasstribPadrao",
     "useProdutoCclasstribPadraoMutations",
     "useSoundFeedback",
+    "useTemVinculoAtivo",
     "useUpdateContaPagar",
     "useUserEmpresas"
    ],
@@ -7251,6 +7399,7 @@
     "useQueryClient",
     "useSpring",
     "useState",
+    "useTemVinculoAtivo",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -7258,6 +7407,7 @@
     "useAuth",
     "useDefinirEmpresaPadrao",
     "useEmpresaScope",
+    "useTemVinculoAtivo",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -7323,6 +7473,7 @@
     "useSpring",
     "useState",
     "useSyncExternalStore",
+    "useTemVinculoAtivo",
     "useTransform",
     "useUpdateBudget",
     "useUpdateCategoria",
@@ -7341,6 +7492,7 @@
     "useDeleteCategoria",
     "useEmpresaScope",
     "useSmartBack",
+    "useTemVinculoAtivo",
     "useUpdateBudget",
     "useUpdateCategoria",
     "useUserEmpresas"
@@ -7409,6 +7561,7 @@
     "useSpring",
     "useState",
     "useSyncExternalStore",
+    "useTemVinculoAtivo",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -7427,6 +7580,7 @@
     "useOrganizacoes",
     "useRevogarConvite",
     "useSmartBack",
+    "useTemVinculoAtivo",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -7597,6 +7751,7 @@
     "useSoundFeedback",
     "useSpring",
     "useState",
+    "useTemVinculoAtivo",
     "useTransform",
     "useUpdateContaPagar",
     "useUserEmpresas"
@@ -7635,6 +7790,7 @@
     "useRejeitarSolicitacao",
     "useSolicitacoesPendentes",
     "useSoundFeedback",
+    "useTemVinculoAtivo",
     "useUpdateContaPagar",
     "useUserEmpresas"
    ],
@@ -7740,6 +7896,7 @@
     "useSpring",
     "useState",
     "useSyncExternalStore",
+    "useTemVinculoAtivo",
     "useToast",
     "useTransform",
     "useUpdateRegimeEspecial",
@@ -7775,6 +7932,7 @@
     "useRegimesEspeciaisEmpresa",
     "useRetencoesFonte",
     "useSplitPayment",
+    "useTemVinculoAtivo",
     "useToast",
     "useUpdateRegimeEspecial",
     "useUserEmpresas"
@@ -7893,6 +8051,7 @@
     "useSpring",
     "useState",
     "useSyncExternalStore",
+    "useTemVinculoAtivo",
     "useToast",
     "useTransform",
     "useUpdateRegimeEspecial",
@@ -7928,6 +8087,7 @@
     "useRegimesEspeciaisEmpresa",
     "useRetencoesFonte",
     "useSplitPayment",
+    "useTemVinculoAtivo",
     "useToast",
     "useUpdateRegimeEspecial",
     "useUserEmpresas"
@@ -8046,6 +8206,7 @@
     "useSpring",
     "useState",
     "useSyncExternalStore",
+    "useTemVinculoAtivo",
     "useToast",
     "useTransform",
     "useUpdateContaPagar",
@@ -8081,6 +8242,7 @@
     "useResumosSemanais",
     "useSmartBack",
     "useSoundFeedback",
+    "useTemVinculoAtivo",
     "useToast",
     "useUpdateContaPagar",
     "useUrlTab",
@@ -8362,10 +8524,9 @@
    "flags": [],
    "papeis": [
     "button",
-    "dialog",
-    "progressbar"
+    "dialog"
    ],
-   "arquivos_puxados": 21
+   "arquivos_puxados": 20
   },
   {
    "protegida": true,
@@ -8444,6 +8605,7 @@
     "useSoundFeedback",
     "useSpring",
     "useState",
+    "useTemVinculoAtivo",
     "useTransform",
     "useUpdateContaPagar",
     "useUserEmpresas"
@@ -8467,6 +8629,7 @@
     "useFornecedores",
     "useFornecedoresPaginated",
     "useSoundFeedback",
+    "useTemVinculoAtivo",
     "useUpdateContaPagar",
     "useUserEmpresas"
    ],
@@ -8599,6 +8762,7 @@
     "useSpring",
     "useState",
     "useSyncExternalStore",
+    "useTemVinculoAtivo",
     "useToast",
     "useTransform",
     "useUserEmpresas"
@@ -8636,6 +8800,7 @@
     "useSalvarConformidadeSnapshots",
     "useSimulacaoRegimes",
     "useSmartBack",
+    "useTemVinculoAtivo",
     "useToast",
     "useUserEmpresas"
    ],
@@ -8778,6 +8943,7 @@
     "useSpring",
     "useState",
     "useSyncExternalStore",
+    "useTemVinculoAtivo",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -8787,6 +8953,7 @@
     "useDefinirEmpresaPadrao",
     "useEmpresaScope",
     "useSmartBack",
+    "useTemVinculoAtivo",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -8847,6 +9014,7 @@
     "useSpring",
     "useState",
     "useSyncExternalStore",
+    "useTemVinculoAtivo",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -8859,6 +9027,7 @@
     "useRegistrarRejeicoesOverlay",
     "useResolverRejeicaoOverlay",
     "useSmartBack",
+    "useTemVinculoAtivo",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -8985,6 +9154,7 @@
     "useSpring",
     "useState",
     "useSyncExternalStore",
+    "useTemVinculoAtivo",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -8994,6 +9164,7 @@
     "useDefinirEmpresaPadrao",
     "useEmpresaScope",
     "useSmartBack",
+    "useTemVinculoAtivo",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -9048,6 +9219,7 @@
     "useSpring",
     "useState",
     "useSyncExternalStore",
+    "useTemVinculoAtivo",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -9057,6 +9229,7 @@
     "useDefinirEmpresaPadrao",
     "useEmpresaScope",
     "useSmartBack",
+    "useTemVinculoAtivo",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -9121,6 +9294,7 @@
     "useSpring",
     "useState",
     "useSyncExternalStore",
+    "useTemVinculoAtivo",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -9139,6 +9313,7 @@
     "useExcluirBenchmarkSetorial",
     "useExcluirBeneficioFiscal",
     "useSmartBack",
+    "useTemVinculoAtivo",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -9200,6 +9375,7 @@
     "useQueryClient",
     "useSpring",
     "useState",
+    "useTemVinculoAtivo",
     "useToggleCertificado",
     "useTransform",
     "useUploadCertificado",
@@ -9209,6 +9385,7 @@
     "useAuth",
     "useCertificadosDigitais",
     "useDefinirEmpresaPadrao",
+    "useTemVinculoAtivo",
     "useToggleCertificado",
     "useUploadCertificado",
     "useUserEmpresas"
@@ -9268,6 +9445,7 @@
     "useSpring",
     "useState",
     "useSyncExternalStore",
+    "useTemVinculoAtivo",
     "useTransform",
     "useUpdateRegimeEspecial",
     "useUserEmpresas"
@@ -9279,6 +9457,7 @@
     "useEmpresaScope",
     "useRegimesEspeciaisEmpresa",
     "useSmartBack",
+    "useTemVinculoAtivo",
     "useUpdateRegimeEspecial",
     "useUserEmpresas"
    ],
@@ -9334,6 +9513,7 @@
     "useSpring",
     "useState",
     "useSyncExternalStore",
+    "useTemVinculoAtivo",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -9343,6 +9523,7 @@
     "useDefinirEmpresaPadrao",
     "useEmpresaScope",
     "useSmartBack",
+    "useTemVinculoAtivo",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -9401,6 +9582,7 @@
     "useSpring",
     "useState",
     "useSyncExternalStore",
+    "useTemVinculoAtivo",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -9412,6 +9594,7 @@
     "useDefinirEmpresaPadrao",
     "useEmpresaScope",
     "useSmartBack",
+    "useTemVinculoAtivo",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -9474,6 +9657,7 @@
     "useSpring",
     "useState",
     "useSyncExternalStore",
+    "useTemVinculoAtivo",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -9487,6 +9671,7 @@
     "useDefinirEmpresaPadrao",
     "useEmpresaScope",
     "useSmartBack",
+    "useTemVinculoAtivo",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -9553,6 +9738,7 @@
     "useSpring",
     "useState",
     "useSyncExternalStore",
+    "useTemVinculoAtivo",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -9561,6 +9747,7 @@
     "useDefinirEmpresaPadrao",
     "useEmpresaScope",
     "useSmartBack",
+    "useTemVinculoAtivo",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -9644,6 +9831,7 @@
     "useSpring",
     "useState",
     "useSyncExternalStore",
+    "useTemVinculoAtivo",
     "useToast",
     "useTransform",
     "useUserEmpresas"
@@ -9681,6 +9869,7 @@
     "useSalvarConformidadeSnapshots",
     "useSimulacaoRegimes",
     "useSmartBack",
+    "useTemVinculoAtivo",
     "useToast",
     "useUserEmpresas"
    ],
@@ -9790,6 +9979,7 @@
     "useSpring",
     "useState",
     "useSyncExternalStore",
+    "useTemVinculoAtivo",
     "useToast",
     "useTransform",
     "useUserEmpresas"
@@ -9800,6 +9990,7 @@
     "useEmpresaScope",
     "useFechamentoTributario",
     "useSmartBack",
+    "useTemVinculoAtivo",
     "useToast",
     "useUserEmpresas"
    ],
@@ -9857,6 +10048,7 @@
     "useSpring",
     "useState",
     "useSyncExternalStore",
+    "useTemVinculoAtivo",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -9865,6 +10057,7 @@
     "useDefinirEmpresaPadrao",
     "useEmpresaScope",
     "useSmartBack",
+    "useTemVinculoAtivo",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -9918,6 +10111,7 @@
     "useSpring",
     "useState",
     "useSyncExternalStore",
+    "useTemVinculoAtivo",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -9926,6 +10120,7 @@
     "useDefinirEmpresaPadrao",
     "useEmpresaScope",
     "useSmartBack",
+    "useTemVinculoAtivo",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -9972,6 +10167,7 @@
     "useExcluirEmpresa",
     "useFluxoCaixaDiario",
     "useFluxoCaixaView",
+    "useFrontendPerformance24h",
     "useGastosCentroCusto",
     "useHistoricoFinanceiro",
     "useMemo",
@@ -9997,6 +10193,7 @@
     "useExcluirEmpresa",
     "useFluxoCaixaDiario",
     "useFluxoCaixaView",
+    "useFrontendPerformance24h",
     "useGastosCentroCusto",
     "useHistoricoFinanceiro",
     "useMetricasCobranca",
@@ -10014,6 +10211,7 @@
     "vw_dso_aging",
     "vw_fluxo_caixa",
     "vw_fluxo_caixa_diario",
+    "vw_frontend_performance_24h",
     "vw_gastos_centro_custo",
     "vw_metricas_cobranca",
     "vw_saldos_contas",
@@ -10066,6 +10264,7 @@
     "useSpring",
     "useState",
     "useSyncExternalStore",
+    "useTemVinculoAtivo",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -10076,6 +10275,7 @@
     "useEmpresaScope",
     "useOperacoesIcms",
     "useSmartBack",
+    "useTemVinculoAtivo",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -10145,6 +10345,7 @@
     "useSpring",
     "useState",
     "useSyncExternalStore",
+    "useTemVinculoAtivo",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -10156,6 +10357,7 @@
     "useNfeRecebidas",
     "useNotasFiscaisLocais",
     "useSmartBack",
+    "useTemVinculoAtivo",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -10228,6 +10430,7 @@
     "useSpring",
     "useState",
     "useSyncExternalStore",
+    "useTemVinculoAtivo",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -10238,6 +10441,7 @@
     "useIncentivosFiscais",
     "useRegimesTributariosEmpresa",
     "useSmartBack",
+    "useTemVinculoAtivo",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -10296,6 +10500,7 @@
     "useSpring",
     "useState",
     "useSyncExternalStore",
+    "useTemVinculoAtivo",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -10305,6 +10510,7 @@
     "useDefinirEmpresaPadrao",
     "useEmpresaScope",
     "useSmartBack",
+    "useTemVinculoAtivo",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -10367,6 +10573,7 @@
     "useSpring",
     "useState",
     "useSyncExternalStore",
+    "useTemVinculoAtivo",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -10375,6 +10582,7 @@
     "useDefinirEmpresaPadrao",
     "useEmpresaScope",
     "useSmartBack",
+    "useTemVinculoAtivo",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -10428,6 +10636,7 @@
     "useSpring",
     "useState",
     "useSyncExternalStore",
+    "useTemVinculoAtivo",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -10436,6 +10645,7 @@
     "useDefinirEmpresaPadrao",
     "useEmpresaScope",
     "useSmartBack",
+    "useTemVinculoAtivo",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -10490,6 +10700,7 @@
     "useSpring",
     "useState",
     "useSugestoesContaPagar",
+    "useTemVinculoAtivo",
     "useToggleCertificado",
     "useTransform",
     "useUploadCertificado",
@@ -10507,6 +10718,7 @@
     "useManifestarNfe",
     "useNfeRecebidas",
     "useSugestoesContaPagar",
+    "useTemVinculoAtivo",
     "useToggleCertificado",
     "useUploadCertificado",
     "useUserEmpresas",
@@ -10573,6 +10785,7 @@
     "useSpring",
     "useState",
     "useSyncExternalStore",
+    "useTemVinculoAtivo",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -10586,6 +10799,7 @@
     "useRegistrarEntregaObrigacao",
     "useSalvarConformidadeSnapshots",
     "useSmartBack",
+    "useTemVinculoAtivo",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -10644,6 +10858,7 @@
     "useSpring",
     "useState",
     "useSyncExternalStore",
+    "useTemVinculoAtivo",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -10653,6 +10868,7 @@
     "useDigestEnviosLog",
     "useEmpresaScope",
     "useSmartBack",
+    "useTemVinculoAtivo",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -10879,6 +11095,7 @@
     "useSpring",
     "useState",
     "useSyncExternalStore",
+    "useTemVinculoAtivo",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -10895,6 +11112,7 @@
     "usePerDcomp",
     "useReativarEmpresa",
     "useSmartBack",
+    "useTemVinculoAtivo",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -10950,7 +11168,7 @@
     "alert",
     "button"
    ],
-   "arquivos_puxados": 37
+   "arquivos_puxados": 39
   },
   {
    "protegida": true,
@@ -10984,6 +11202,7 @@
     "useSpring",
     "useState",
     "useSyncExternalStore",
+    "useTemVinculoAtivo",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -10992,6 +11211,7 @@
     "useDefinirEmpresaPadrao",
     "useEmpresaScope",
     "useSmartBack",
+    "useTemVinculoAtivo",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -11046,6 +11266,7 @@
     "useSpring",
     "useState",
     "useSyncExternalStore",
+    "useTemVinculoAtivo",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -11055,6 +11276,7 @@
     "useDigestPreferences",
     "useEmpresaScope",
     "useSmartBack",
+    "useTemVinculoAtivo",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -11240,6 +11462,7 @@
     "useSpring",
     "useState",
     "useSyncExternalStore",
+    "useTemVinculoAtivo",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -11257,6 +11480,7 @@
     "useOperacoesTributaveis",
     "useReativarEmpresa",
     "useSmartBack",
+    "useTemVinculoAtivo",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -11319,6 +11543,7 @@
     "useSpring",
     "useState",
     "useSyncExternalStore",
+    "useTemVinculoAtivo",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -11333,6 +11558,7 @@
     "useReativarEmpresa",
     "useRetencoesFonte",
     "useSmartBack",
+    "useTemVinculoAtivo",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -11540,6 +11766,7 @@
     "useSpring",
     "useState",
     "useSyncExternalStore",
+    "useTemVinculoAtivo",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -11557,6 +11784,7 @@
     "useOperacoesTributaveis",
     "useReativarEmpresa",
     "useSmartBack",
+    "useTemVinculoAtivo",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -11621,6 +11849,7 @@
     "useSpring",
     "useState",
     "useSyncExternalStore",
+    "useTemVinculoAtivo",
     "useTransform",
     "useUserEmpresas"
    ],
@@ -11635,6 +11864,7 @@
     "useReativarEmpresa",
     "useSmartBack",
     "useSplitPayment",
+    "useTemVinculoAtivo",
     "useUserEmpresas"
    ],
    "tabelas": [
@@ -11675,31 +11905,45 @@
     "useCallback",
     "useConfirm",
     "useContext",
+    "useDefinirEmpresaPadrao",
     "useEffect",
     "useId",
     "useMotionValue",
     "useMutation",
     "useQuery",
     "useQueryClient",
+    "useRef",
     "useSpring",
     "useState",
-    "useTransform"
+    "useTemVinculoAtivo",
+    "useTransform",
+    "useUserEmpresas"
    ],
    "hooks_locais": [
     "useAuth",
-    "useConfirm"
+    "useConfirm",
+    "useDefinirEmpresaPadrao",
+    "useTemVinculoAtivo",
+    "useUserEmpresas"
    ],
    "tabelas": [
+    "empresas",
     "frontend_error_logs",
     "frontend_performance_logs",
     "permissions",
     "profiles",
     "role_permissions",
-    "user_roles"
+    "user_empresas",
+    "user_roles",
+    "user_sessions"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "registrar_auditoria_config"
+   ],
    "edges": [
-    "convidar-usuario"
+    "convidar-usuario",
+    "sso-callback",
+    "sso-logout"
    ],
    "canais_realtime": [],
    "flags": [],
@@ -11712,7 +11956,7 @@
     "operacional",
     "status"
    ],
-   "arquivos_puxados": 32
+   "arquivos_puxados": 39
   },
   {
    "protegida": true,
@@ -11759,6 +12003,7 @@
     "useSoundFeedback",
     "useSpring",
     "useState",
+    "useTemVinculoAtivo",
     "useTransform",
     "useUpdateContaPagar",
     "useUpdateVendedor",
@@ -11787,6 +12032,7 @@
     "useFornecedores",
     "useFornecedoresPaginated",
     "useSoundFeedback",
+    "useTemVinculoAtivo",
     "useUpdateContaPagar",
     "useUpdateVendedor",
     "useUserEmpresas",

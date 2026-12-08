@@ -3,11 +3,11 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2886)",
-   "SQL (1215)",
-   "Markdown (240)",
-   "JSON (96)",
-   "JavaScript (87)",
+   "TypeScript (2963)",
+   "SQL (1297)",
+   "Markdown (245)",
+   "JSON (102)",
+   "JavaScript (100)",
    "Python (46)",
    "Shell (29)",
    "YAML (26)"
@@ -95,7 +95,8 @@
    "test:ui": "vitest --ui",
    "type-check": "tsc --noEmit",
    "type-check:e2e": "tsc -p tsconfig.e2e.json",
-   "type-check:strict": "bash scripts/ci/typecheck-strict-baseline.sh"
+   "type-check:strict": "bash scripts/ci/typecheck-strict-baseline.sh",
+   "type-check:test": "tsc -p tsconfig.test.json"
   },
   "dependencias": 75,
   "dev_dependencias": 39,
@@ -106,7 +107,7 @@
    "date-fns": "^4.4.0",
    "framer-motion": "^14.14.0",
    "i18next": "^27.1.1",
-   "i18next-browser-languagedetector": "^8.2.1",
+   "i18next-browser-languagedetector": "^8.3.1",
    "next-themes": "^0.4.6",
    "react": "^19.3.1",
    "react-day-picker": "^10.0.2",
@@ -149,10 +150,10 @@
   "postcss.config.js",
   "supabase/config.toml",
   "tailwind.config.ts",
-  "tsconfig.app.json",
   "tsconfig.e2e.json",
   "tsconfig.json",
   "tsconfig.node.json",
+  "tsconfig.test.json",
   "vercel.json",
   "vite.config.ts",
   "vitest.config.ts"
@@ -261,6 +262,7 @@
     "e2e-destructive",
     "e2e-financeiro",
     "e2e-quarantine",
+    "migrations-replay",
     "post-merge-audit"
    ],
    "permissoes": [
@@ -269,19 +271,33 @@
    "scripts_usados": [
     "scripts/check-external-secret-isolation.sh",
     "scripts/ci/check-baseline-drift.sh",
+    "scripts/ci/check-chave-invalidada.mjs",
+    "scripts/ci/check-chave-invalidada.unit.mjs",
     "scripts/ci/check-claude-md-integrity.mjs",
     "scripts/ci/check-colunas-select.mjs",
     "scripts/ci/check-colunas-select.unit.mjs",
+    "scripts/ci/check-lockfile-privado.mjs",
+    "scripts/ci/check-papel-vocabulario.mjs",
+    "scripts/ci/check-papel-vocabulario.unit.mjs",
     "scripts/ci/listar-specs-quarentena.ts",
     "scripts/ci/require-env.sh",
+    "scripts/db/replay-migrations.sh",
     "scripts/generate-env-manifest.mjs",
     "scripts/integrity/02_rls.sql",
     "scripts/integrity/07_exec_grants.sql",
     "scripts/integrity/14_retencao.sql",
+    "scripts/integrity/16_isolamento_empresa.sql",
+    "scripts/integrity/17_fk_sem_indice.sql",
+    "scripts/integrity/17_tenant_empresa_id.sql",
+    "scripts/integrity/18_drift_indices.sql",
     "scripts/security/export-function-privileges.sh",
+    "scripts/security/migration-ddl-silenciado.mjs",
     "scripts/security/test-canonical-db-gates.test.mjs",
     "scripts/security/test-functions-deploy.sh",
+    "scripts/security/test-index-drift.mjs",
+    "scripts/security/test-index-drift.test.mjs",
     "scripts/security/test-lint-function-repairs.mjs",
+    "scripts/security/test-migration-ddl-silenciado.test.mjs",
     "scripts/security/test-migration-replay-safety.sh",
     "scripts/security/test-observability-privileges.sql",
     "scripts/security/test-rpc-runtime.ts",
@@ -296,10 +312,13 @@
     "test:run",
     "type-check",
     "type-check:e2e",
-    "type-check:strict"
+    "type-check:strict",
+    "type-check:test"
    ],
    "secrets": [
     "CI_GATE_LOG_SECRET",
+    "E2E_NONADMIN_EMAIL",
+    "E2E_NONADMIN_PASSWORD",
     "E2E_USER_EMAIL",
     "E2E_USER_PASSWORD",
     "PROD_DB_URL",
@@ -576,6 +595,7 @@
     "contents: read"
    ],
    "scripts_usados": [
+    "scripts/ci/audit-env.ts",
     "scripts/inventario/gerar-banco.mjs",
     "scripts/inventario/gerar-repo.mjs",
     "scripts/inventario/gerar-rotas.mjs",
@@ -589,7 +609,8 @@
    "actions": [
     "actions/checkout",
     "actions/setup-node",
-    "actions/upload-artifact"
+    "actions/upload-artifact",
+    "denoland/setup-deno"
    ]
   },
   {
@@ -1275,11 +1296,11 @@
   },
   {
    "pasta": "docs/qa",
-   "arquivos_md": 7
+   "arquivos_md": 8
   },
   {
    "pasta": "docs/auditoria",
-   "arquivos_md": 6
+   "arquivos_md": 7
   },
   {
    "pasta": "docs/execucao-cline",
@@ -1288,6 +1309,10 @@
   {
    "pasta": "docs/runbooks",
    "arquivos_md": 5
+  },
+  {
+   "pasta": "docs/adr",
+   "arquivos_md": 3
   },
   {
    "pasta": "docs/auditoria-financeira-20260910",
@@ -1304,10 +1329,6 @@
   {
    "pasta": "docs/migracao",
    "arquivos_md": 2
-  },
-  {
-   "pasta": "docs/adr",
-   "arquivos_md": 1
   },
   {
    "pasta": "docs/api",
@@ -1347,9 +1368,7 @@
    "N8N_DISPATCH_SECRET",
    "NFE_CERT_MASTER_KEY",
    "OPENAI_API_KEY",
-   "OPEN_FINANCE_BASE_URL",
    "OPEN_FINANCE_CLIENT_ID",
-   "OPEN_FINANCE_CLIENT_SECRET",
    "OPEN_FINANCE_REDIRECT_URI",
    "PUBLIC_APP_URL",
    "REGUA_CRON_SECRET",
@@ -1367,6 +1386,8 @@
    "VAPID_PRIVATE_KEY",
    "VAPID_PUBLIC_KEY",
    "VITE_BLING_CLIENT_ID",
+   "VITE_RT_REF_CBS",
+   "VITE_RT_REF_IBS",
    "VITE_SENTRY_DSN",
    "VITE_SUPABASE_PROJECT_ID",
    "VITE_SUPABASE_PUBLISHABLE_KEY",
@@ -1407,9 +1428,7 @@
    "CHAMPIONS_CREDITO_CALLBACK_SECRET",
    "CHAMPIONS_CREDITO_CALLBACK_URL",
    "CHAMPIONS_CREDITO_WEBHOOK_SECRET",
-   "CHAMPIONS_VENDA_WEBHOOK_SECRET",
    "CNPJA_API_KEY",
-   "CONTADOR_INVITE_SECRET",
    "CRON_DISPATCH_SECRET",
    "DENO_TESTING",
    "EDGE_FUNCTION_NAME",
@@ -1436,18 +1455,23 @@
    "SENTRY_DSN",
    "SENTRY_ENVIRONMENT",
    "SLACK_WEBHOOK_URL",
+   "SMS_PROVIDER",
    "SUPABASE_ANON_KEY",
    "SUPABASE_DB_URL",
    "SUPABASE_FUNCTION_NAME",
-   "SUPABASE_JWT_SECRET",
    "SUPABASE_SERVICE_ROLE_KEY",
    "SUPABASE_URL",
+   "TWILIO_ACCOUNT_SID",
+   "TWILIO_AUTH_TOKEN",
+   "TWILIO_FROM",
    "UPDATE_GOLDEN",
    "VAPID_PRIVATE_KEY",
    "VAPID_PUBLIC_KEY",
    "VITE_SUPABASE_PUBLISHABLE_KEY",
    "VITE_SUPABASE_URL",
-   "WEBHOOK_AUTH_LEGADO"
+   "WEBHOOK_AUTH_LEGADO",
+   "ZENVIA_FROM",
+   "ZENVIA_TOKEN"
   ],
   "usadas_no_python": [
    "AI_CONTEXT_INDEX",
@@ -1486,12 +1510,12 @@
    "SCENARIOS_COUNT",
    "TZ",
    "VITE_",
-   "VITE_QUALQUER",
-   "VITE_RT_REF_CBS",
-   "VITE_RT_REF_IBS"
+   "VITE_QUALQUER"
   ],
   "secrets_em_workflows": [
    "CI_GATE_LOG_SECRET",
+   "E2E_NONADMIN_EMAIL",
+   "E2E_NONADMIN_PASSWORD",
    "E2E_USER_EMAIL",
    "E2E_USER_PASSWORD",
    "GITHUB_TOKEN",
@@ -1572,16 +1596,16 @@
     "arquivos": 14
    },
    {
+    "host": "test.supabase.co",
+    "arquivos": 12
+   },
+   {
     "host": "www.portalfiscal.inf.br",
     "arquivos": 12
    },
    {
     "host": "app.promo-finance.com",
     "arquivos": 10
-   },
-   {
-    "host": "test.supabase.co",
-    "arquivos": 7
    },
    {
     "host": "api.supabase.com",
@@ -1604,19 +1628,23 @@
     "arquivos": 5
    },
    {
+    "host": "exemplo.test",
+    "arquivos": 5
+   },
+   {
+    "host": "wa.me",
+    "arquivos": 5
+   },
+   {
+    "host": "x.test",
+    "arquivos": 5
+   },
+   {
     "host": "idp.acme",
     "arquivos": 4
    },
    {
-    "host": "wa.me",
-    "arquivos": 4
-   },
-   {
     "host": "api.asaas.com",
-    "arquivos": 3
-   },
-   {
-    "host": "exemplo.test",
     "arquivos": 3
    },
    {
@@ -1708,10 +1736,6 @@
     "arquivos": 2
    },
    {
-    "host": "x.test",
-    "arquivos": 2
-   },
-   {
     "host": "a.png",
     "arquivos": 1
    },
@@ -1744,7 +1768,15 @@
     "arquivos": 1
    },
    {
+    "host": "api.twilio.com",
+    "arquivos": 1
+   },
+   {
     "host": "api.x.com",
+    "arquivos": 1
+   },
+   {
+    "host": "api.zenvia.com",
     "arquivos": 1
    },
    {
@@ -1832,7 +1864,15 @@
     "arquivos": 1
    },
    {
+    "host": "exemplo.bitrix24.com.br",
+    "arquivos": 1
+   },
+   {
     "host": "exemplo.invalid",
+    "arquivos": 1
+   },
+   {
+    "host": "exemplo.supabase.co",
     "arquivos": 1
    },
    {
@@ -1845,6 +1885,10 @@
    },
    {
     "host": "fn.local",
+    "arquivos": 1
+   },
+   {
+    "host": "fn.test",
     "arquivos": 1
    },
    {
@@ -1980,7 +2024,15 @@
     "arquivos": 1
    },
    {
+    "host": "projeto.supabase.co",
+    "arquivos": 1
+   },
+   {
     "host": "promo-finance-v2.vercel.app",
+    "arquivos": 1
+   },
+   {
+    "host": "registry.npmjs.org",
     "arquivos": 1
    },
    {
@@ -2009,6 +2061,10 @@
    },
    {
     "host": "supabase.test",
+    "arquivos": 1
+   },
+   {
+    "host": "tracker.example",
     "arquivos": 1
    },
    {
@@ -2058,10 +2114,8 @@
    "BLING_CLIENT_SECRET",
    "CHAMPIONS_CREDITO_CALLBACK_SECRET",
    "CHAMPIONS_CREDITO_WEBHOOK_SECRET",
-   "CHAMPIONS_VENDA_WEBHOOK_SECRET",
    "CI_GATE_LOG_SECRET",
    "CNPJA_API_KEY",
-   "CONTADOR_INVITE_SECRET",
    "CRON_DISPATCH_SECRET",
    "EDGE_SENTRY_DSN",
    "LOVABLE_API_KEY",
@@ -2069,7 +2123,6 @@
    "N8N_DISPATCH_SECRET",
    "OPENAI_API_KEY",
    "OPEN_FINANCE_CLIENT_ID",
-   "OPEN_FINANCE_CLIENT_SECRET",
    "PROMO_EVENTOS_WEBHOOK_SECRETS",
    "REGUA_CRON_SECRET",
    "RESEND_API_KEY",
@@ -2079,9 +2132,13 @@
    "SENTRY_ENVIRONMENT",
    "SLACK_WEBHOOK_URL",
    "SUPABASE_JWT_SECRET",
+   "TWILIO_ACCOUNT_SID",
+   "TWILIO_AUTH_TOKEN",
+   "TWILIO_FROM",
    "VITE_BLING_CLIENT_ID",
    "VITE_SENTRY_DSN",
-   "WEBHOOK_AUTH_LEGADO"
+   "WEBHOOK_AUTH_LEGADO",
+   "ZENVIA_TOKEN"
   ],
   "webhooks_recebidos": [
    "analise-fluxo-ia",
@@ -2105,6 +2162,7 @@
    "enviar-alerta-email",
    "enviar-bitrix24-tributario",
    "enviar-relatorios-tributarios-agendados",
+   "enviar-sms-cobranca",
    "eventos-inbox",
    "executar-analise-preditiva",
    "executar-regua-cobranca",
@@ -2128,13 +2186,14 @@
    "n8n-callback",
    "notify-performance-alert",
    "prever-carga-tributaria",
-   "receber-venda",
+   "receber-venda-aprovada",
    "reprocessar-creditos-ibscbs",
    "scim-server",
    "sefaz-dfe-dispatcher",
    "sefaz-dfe-puxar",
    "send-device-alert",
    "send-push-notification",
+   "sincronizar-espelho-fontes",
    "sso-callback",
    "sso-initiate",
    "sso-logout",
@@ -2172,12 +2231,12 @@
  "permissoes": {
   "papeis_no_codigo": [
    {
-    "papel": "alert",
-    "ocorrencias": 36
+    "papel": "admin",
+    "ocorrencias": 38
    },
    {
-    "papel": "admin",
-    "ocorrencias": 32
+    "papel": "alert",
+    "ocorrencias": 36
    },
    {
     "papel": "status",
@@ -2193,7 +2252,7 @@
    },
    {
     "papel": "financeiro",
-    "ocorrencias": 10
+    "ocorrencias": 12
    },
    {
     "papel": "list",
@@ -2205,7 +2264,11 @@
    },
    {
     "papel": "visualizador",
-    "ocorrencias": 7
+    "ocorrencias": 8
+   },
+   {
+    "papel": "dialog",
+    "ocorrencias": 6
    },
    {
     "papel": "AMBOS",
@@ -2217,10 +2280,6 @@
    },
    {
     "papel": "assistant",
-    "ocorrencias": 5
-   },
-   {
-    "papel": "dialog",
     "ocorrencias": 5
    },
    {
@@ -2244,6 +2303,10 @@
     "ocorrencias": 3
    },
    {
+    "papel": "authenticated",
+    "ocorrencias": 3
+   },
+   {
     "papel": "button",
     "ocorrencias": 3
    },
@@ -2260,15 +2323,19 @@
     "ocorrencias": 3
    },
    {
+    "papel": "manager",
+    "ocorrencias": 3
+   },
+   {
     "papel": "RESPONSAVEL",
     "ocorrencias": 2
    },
    {
-    "papel": "authenticated",
-    "ocorrencias": 2
+    "papel": "MEMBRO",
+    "ocorrencias": 1
    },
    {
-    "papel": "MEMBRO",
+    "papel": "admins",
     "ocorrencias": 1
    },
    {
@@ -2277,6 +2344,14 @@
    },
    {
     "papel": "checkbox",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "cliente",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "contador",
     "ocorrencias": 1
    },
    {
@@ -2292,15 +2367,15 @@
     "ocorrencias": 1
    },
    {
-    "papel": "manager",
-    "ocorrencias": 1
-   },
-   {
     "papel": "note",
     "ocorrencias": 1
    },
    {
     "papel": "operacional",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "papel_inexistente",
     "ocorrencias": 1
    },
    {
@@ -2375,7 +2450,8 @@
   "guards": [
    "src/components/auth/EmpresaGuard.tsx",
    "src/components/auth/ProtectedRoute.tsx",
-   "src/components/navigation/UnsavedGuardProvider.tsx"
+   "src/components/navigation/UnsavedGuardProvider.tsx",
+   "src/routes/layoutRoutes.tsx"
   ],
   "rotas_protegidas": 122,
   "rotas_publicas": [
@@ -2398,7 +2474,7 @@
   "flags": [
    {
     "flag": "ENABLE_AUTHENTICATED_VISUAL_SNAPSHOTS",
-    "arquivos": 2
+    "arquivos": 3
    },
    {
     "flag": "ENABLE_PRODUCTION_SIMULATION_AUDIT",

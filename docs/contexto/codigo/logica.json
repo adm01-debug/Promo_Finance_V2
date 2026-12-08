@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 323,
+ "total": 325,
  "por_camada": {
   "config": 2,
   "contexts": 1,
   "integrations": 3,
-  "lib": 302,
+  "lib": 304,
   "python": 15
  },
  "arquivos": [
@@ -490,15 +490,20 @@
    "arquivo": "scripts/security/test-supabase-config.py",
    "camada": "python",
    "exports": [
-    "main"
+    "_blocos_de_funcoes",
+    "_justificado",
+    "_linhas",
+    "main",
+    "sem_justificativa"
    ],
-   "linhas": 81,
+   "linhas": 161,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "env": [],
    "externos": [
     "pathlib",
+    "re",
     "sys",
     "tomllib"
    ],
@@ -787,7 +792,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 352,
+   "usado_por": 355,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
@@ -830,6 +835,7 @@
     "hooks/saved-filter-alerts",
     "integrations/lovable",
     "lib",
+    "lib/conciliacao",
     "lib/financeiro",
     "lib/sso",
     "lib/tributario",
@@ -857,7 +863,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 20311,
+   "linhas": 20748,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -866,7 +872,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 50,
+   "usado_por": 52,
    "usado_por_modulos": [
     "components/admin",
     "components/centros-custo",
@@ -881,6 +887,7 @@
     "hooks/financial",
     "integrations/supabase",
     "lib",
+    "lib/conciliacao",
     "lib/contabilidade",
     "lib/financeiro",
     "lib/tributario",
@@ -888,7 +895,7 @@
     "pages/ContasPagar",
     "pages/tributario"
    ],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {
@@ -1638,6 +1645,31 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/conciliacao/importar-extrato-banco.ts",
+   "camada": "lib",
+   "exports": [
+    "importarExtratoParaBanco"
+   ],
+   "export_default": null,
+   "linhas": 49,
+   "tabelas": [
+    "extrato_bancario"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/concurrency-limiter.ts",
    "camada": "lib",
    "exports": [
@@ -2155,7 +2187,7 @@
     "hooks",
     "pages"
    ],
-   "coberto_por_testes": 3,
+   "coberto_por_testes": 4,
    "orfao": false
   },
   {
@@ -2493,9 +2525,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 13,
+   "usado_por": 14,
    "usado_por_modulos": [
     "components/admin",
+    "components/asaas",
     "components/compliance",
     "components/reforma-tributaria",
     "components/ui",
@@ -2654,6 +2687,45 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/financeiro/status-titulo.ts",
+   "camada": "lib",
+   "exports": [
+    "STATUS_CONTAS_PAGAR",
+    "STATUS_CONTAS_RECEBER",
+    "STATUS_RECEBER_QUITADO",
+    "StatusContaPagar",
+    "StatusContaReceber",
+    "StatusTitulo",
+    "TabelaTitulo",
+    "estaCancelado",
+    "estaEmAberto",
+    "estaEmAtraso",
+    "estaEncerrado",
+    "estaQuitado",
+    "statusEmAberto",
+    "statusEmAtraso",
+    "statusEncerrados",
+    "statusQuitados"
+   ],
+   "export_default": null,
+   "linhas": 117,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "hooks",
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/financeiro/valor-recebido-efetivo.ts",
    "camada": "lib",
    "exports": [
@@ -2753,7 +2825,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 372,
+   "usado_por": 377,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
@@ -2804,6 +2876,7 @@
     "hooks",
     "hooks/expert-actions",
     "lib",
+    "lib/conciliacao",
     "lib/contabilidade",
     "lib/export-contabil",
     "lib/offline",
@@ -2817,7 +2890,7 @@
     "pages/clientes",
     "pages/tributario"
    ],
-   "coberto_por_testes": 7,
+   "coberto_por_testes": 8,
    "orfao": false
   },
   {
@@ -3017,7 +3090,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 106,
+   "usado_por": 108,
    "usado_por_modulos": [
     "components/admin",
     "components/aprovacoes",
@@ -3184,7 +3257,7 @@
     "hooks",
     "lib"
    ],
-   "coberto_por_testes": 10,
+   "coberto_por_testes": 11,
    "orfao": false
   },
   {
@@ -3377,17 +3450,18 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 19,
+   "usado_por": 20,
    "usado_por_modulos": [
     "components/conciliacao",
     "components/contas-receber",
     "hooks",
     "lib",
+    "lib/conciliacao",
     "lib/financeiro",
     "lib/transaction-matcher",
     "pages"
    ],
-   "coberto_por_testes": 9,
+   "coberto_por_testes": 10,
    "orfao": false
   },
   {
@@ -3563,7 +3637,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 29,
+   "usado_por": 28,
    "usado_por_modulos": [
     "components/admin",
     "components/asaas",
@@ -4052,17 +4126,15 @@
     "batchInvalidate",
     "createOptimisticUpdate",
     "createQueryOptions",
-    "invalidateQueries",
     "manterPaginaAnterior",
     "queryClient",
     "queryConfig",
-    "queryKeys",
     "shouldRetryQuery",
     "toastErroPadrao",
     "tratarErroGlobalDeMutacao"
    ],
    "export_default": null,
-   "linhas": 377,
+   "linhas": 269,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -5205,7 +5277,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 5,
+   "usado_por": 4,
    "usado_por_modulos": [
     "components/contabilidade"
    ],
@@ -5500,12 +5572,13 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 38,
+   "usado_por": 45,
    "usado_por_modulos": [
     "components/admin",
     "components/compliance",
     "components/configuracoes",
     "components/contabilidade",
+    "components/contas-pagar",
     "components/contas-receber",
     "hooks",
     "hooks/bling",
@@ -5972,7 +6045,7 @@
     "validarBeneficioForm"
    ],
    "export_default": null,
-   "linhas": 317,
+   "linhas": 318,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -7796,7 +7869,7 @@
     "lib/tributario",
     "pages/tributario"
    ],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {
@@ -8933,6 +9006,7 @@
     "SeveridadeAlertaPF",
     "calcularAliquotaIrpfm",
     "calcularIrpfMensal",
+    "gerarAlertasPF",
     "otimizarProLabore",
     "simularPessoaFisica"
    ],
@@ -8946,9 +9020,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_modulos": [
-    "components/tributario"
+    "components/tributario",
+    "pages/tributario"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -9146,14 +9221,15 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 7,
+   "usado_por": 9,
    "usado_por_modulos": [
+    "components/reforma-tributaria",
     "components/tributario",
     "hooks",
     "lib/tributario",
     "pages/tributario"
    ],
-   "coberto_por_testes": 5,
+   "coberto_por_testes": 6,
    "orfao": false
   },
   {

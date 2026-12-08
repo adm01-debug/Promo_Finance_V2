@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1050,
- "orfaos": 30,
+ "total": 1054,
+ "orfaos": 28,
  "nomes_duplicados": {
   "Accordion": [
    "src/components/ui/accordion.tsx",
@@ -559,7 +559,7 @@
     "AutomacoesTab"
    ],
    "export_default": null,
-   "linhas": 234,
+   "linhas": 227,
    "dominio": "components/admin",
    "hooks_locais": [],
    "tabelas": [],
@@ -1359,12 +1359,12 @@
     "PerformanceMetrics"
    ],
    "export_default": null,
-   "linhas": 110,
+   "linhas": 85,
    "dominio": "components/admin",
-   "hooks_locais": [],
-   "tabelas": [
-    "frontend_performance_logs"
+   "hooks_locais": [
+    "useFrontendPerformance24h"
    ],
+   "tabelas": [],
    "edges": [],
    "usado_por": 1,
    "orfao": false
@@ -1421,7 +1421,7 @@
     "RegrasAlertaPanel"
    ],
    "export_default": null,
-   "linhas": 138,
+   "linhas": 140,
    "dominio": "components/admin",
    "hooks_locais": [
     "useAlternarRegraAlerta",
@@ -1929,7 +1929,7 @@
     "AssinaturasListPanel"
    ],
    "export_default": null,
-   "linhas": 198,
+   "linhas": 203,
    "dominio": "components/asaas",
    "hooks_locais": [
     "useAsaas"
@@ -2182,7 +2182,7 @@
     "FilaTabProps"
    ],
    "export_default": null,
-   "linhas": 241,
+   "linhas": 309,
    "dominio": "components/asaas",
    "hooks_locais": [],
    "tabelas": [],
@@ -2196,7 +2196,7 @@
     "TransferenciaPixDialog"
    ],
    "export_default": null,
-   "linhas": 200,
+   "linhas": 208,
    "dominio": "components/asaas",
    "hooks_locais": [
     "useAsaas"
@@ -2398,14 +2398,15 @@
     "EmpresaGuard"
    ],
    "export_default": null,
-   "linhas": 73,
+   "linhas": 79,
    "dominio": "components/auth",
    "hooks_locais": [
+    "useTemVinculoAtivo",
     "useUserEmpresas"
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -2511,7 +2512,7 @@
     "ProtectedRoute"
    ],
    "export_default": null,
-   "linhas": 149,
+   "linhas": 156,
    "dominio": "components/auth",
    "hooks_locais": [
     "useAuth",
@@ -3138,22 +3139,8 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 4,
+   "usado_por": 3,
    "orfao": false
-  },
-  {
-   "arquivo": "src/components/charts/RechartsExample.tsx",
-   "exports": [
-    "RechartsExample"
-   ],
-   "export_default": null,
-   "linhas": 59,
-   "dominio": "components/charts",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
   },
   {
    "arquivo": "src/components/charts/Sparkline.tsx",
@@ -3191,7 +3178,7 @@
     "ClienteDetailDialog"
    ],
    "export_default": null,
-   "linhas": 225,
+   "linhas": 228,
    "dominio": "components/clientes",
    "hooks_locais": [],
    "tabelas": [
@@ -3305,6 +3292,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/cobranca/AcordosAtivosPanel.tsx",
+   "exports": [
+    "AcordosAtivosPanel"
+   ],
+   "export_default": null,
+   "linhas": 116,
+   "dominio": "components/cobranca",
+   "hooks_locais": [
+    "useAcordosParcelamento"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/cobranca/CobrancaKpis.tsx",
    "exports": [
     "CobrancaKpis"
@@ -3338,7 +3341,7 @@
     "FilaCobrancasPanel"
    ],
    "export_default": null,
-   "linhas": 231,
+   "linhas": 235,
    "dominio": "components/cobranca",
    "hooks_locais": [
     "useAuth",
@@ -3404,6 +3407,22 @@
     "expert-agent"
    ],
    "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/cobranca/ParcelasAcordoDialog.tsx",
+   "exports": [
+    "ParcelasAcordoDialog"
+   ],
+   "export_default": null,
+   "linhas": 250,
+   "dominio": "components/cobranca",
+   "hooks_locais": [
+    "useAcordosParcelamento"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -3952,7 +3971,7 @@
     "ConciliacaoManualDialog"
    ],
    "export_default": null,
-   "linhas": 319,
+   "linhas": 357,
    "dominio": "components/conciliacao",
    "hooks_locais": [
     "useCelebrations",
@@ -4425,6 +4444,23 @@
     "useEmpresas",
     "useRegrasRoteamento",
     "useUpdateRegraRoteamento"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/configuracoes/RetencaoDadosPanel.tsx",
+   "exports": [
+    "RetencaoDadosPanel"
+   ],
+   "export_default": null,
+   "linhas": 195,
+   "dominio": "components/configuracoes",
+   "hooks_locais": [
+    "useAuth",
+    "useRetencaoPoliticas"
    ],
    "tabelas": [],
    "edges": [],
@@ -5267,8 +5303,8 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
-   "orfao": false
+   "usado_por": 0,
+   "orfao": true
   },
   {
    "arquivo": "src/components/contabilidade/sped-ecf-historico/AlertasResumo.tsx",
@@ -5435,20 +5471,6 @@
    "edges": [],
    "usado_por": 1,
    "orfao": false
-  },
-  {
-   "arquivo": "src/components/contabilidade/SpedEcdDownloadStep.tsx",
-   "exports": [
-    "SpedEcdDownloadStep"
-   ],
-   "export_default": null,
-   "linhas": 262,
-   "dominio": "components/contabilidade",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
   },
   {
    "arquivo": "src/components/contabilidade/SpedEcdPreviewDialog.tsx",
@@ -5638,7 +5660,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 4,
+   "usado_por": 3,
    "orfao": false
   },
   {
@@ -5785,7 +5807,7 @@
     "ContaPagarForm"
    ],
    "export_default": null,
-   "linhas": 401,
+   "linhas": 404,
    "dominio": "components/contas-pagar",
    "hooks_locais": [
     "useCategorias",
@@ -5941,7 +5963,7 @@
     "RegistrarPagamentoDialog"
    ],
    "export_default": null,
-   "linhas": 454,
+   "linhas": 452,
    "dominio": "components/contas-pagar",
    "hooks_locais": [
     "useConfiguracaoAprovacao",
@@ -5949,7 +5971,6 @@
     "useCriarSolicitacaoAprovacao"
    ],
    "tabelas": [
-    "contas_pagar",
     "solicitacoes_aprovacao"
    ],
    "edges": [],
@@ -5976,7 +5997,7 @@
     "AplicarDescontoDialog"
    ],
    "export_default": null,
-   "linhas": 168,
+   "linhas": 169,
    "dominio": "components/contas-receber",
    "hooks_locais": [],
    "tabelas": [
@@ -5992,7 +6013,7 @@
     "BaixaAutomaticaDialog"
    ],
    "export_default": null,
-   "linhas": 825,
+   "linhas": 843,
    "dominio": "components/contas-receber",
    "hooks_locais": [
     "useContasBancarias",
@@ -6073,7 +6094,7 @@
     "ContaReceberDetailDrawer"
    ],
    "export_default": null,
-   "linhas": 422,
+   "linhas": 425,
    "dominio": "components/contas-receber",
    "hooks_locais": [],
    "tabelas": [
@@ -6093,7 +6114,7 @@
     "ContaReceberForm"
    ],
    "export_default": null,
-   "linhas": 439,
+   "linhas": 467,
    "dominio": "components/contas-receber",
    "hooks_locais": [
     "useAuth",
@@ -6120,7 +6141,7 @@
     "ContaReceberFormFields"
    ],
    "export_default": null,
-   "linhas": 398,
+   "linhas": 399,
    "dominio": "components/contas-receber",
    "hooks_locais": [],
    "tabelas": [],
@@ -6275,7 +6296,7 @@
     "DrawerDetailsTab"
    ],
    "export_default": null,
-   "linhas": 251,
+   "linhas": 349,
    "dominio": "components/contas-receber",
    "hooks_locais": [],
    "tabelas": [],
@@ -6303,11 +6324,13 @@
     "EnviarCobrancaDialog"
    ],
    "export_default": null,
-   "linhas": 150,
+   "linhas": 193,
    "dominio": "components/contas-receber",
    "hooks_locais": [],
    "tabelas": [],
-   "edges": [],
+   "edges": [
+    "enviar-sms-cobranca"
+   ],
    "usado_por": 1,
    "orfao": false
   },
@@ -6317,15 +6340,12 @@
     "RegistrarRecebimentoDialog"
    ],
    "export_default": null,
-   "linhas": 374,
+   "linhas": 356,
    "dominio": "components/contas-receber",
    "hooks_locais": [
     "useContasBancarias"
    ],
-   "tabelas": [
-    "contas_receber",
-    "transacoes_bancarias"
-   ],
+   "tabelas": [],
    "edges": [],
    "usado_por": 1,
    "orfao": false
@@ -6547,6 +6567,25 @@
    "tabelas": [],
    "edges": [],
    "usado_por": 5,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/custom-fields/CustomFieldsPanel.tsx",
+   "exports": [
+    "CustomFieldsPanel"
+   ],
+   "export_default": null,
+   "linhas": 217,
+   "dominio": "components/custom-fields",
+   "hooks_locais": [
+    "useAuth",
+    "useCustomFieldDefinitions",
+    "useCustomFieldValues",
+    "useSaveCustomFieldValues"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 4,
    "orfao": false
   },
   {
@@ -7326,7 +7365,7 @@
     "EmpresaForm"
    ],
    "export_default": null,
-   "linhas": 413,
+   "linhas": 420,
    "dominio": "components/empresas",
    "hooks_locais": [
     "useAtualizarEmpresa",
@@ -7778,7 +7817,7 @@
     "FornecedorDetailDialog"
    ],
    "export_default": null,
-   "linhas": 216,
+   "linhas": 219,
    "dominio": "components/fornecedores",
    "hooks_locais": [],
    "tabelas": [
@@ -8084,8 +8123,8 @@
    "edges": [
     "bitrix24-webhook"
    ],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/integracoes/open-finance/OpenFinanceConnectDialog.tsx",
@@ -9825,6 +9864,24 @@
    "edges": [],
    "usado_por": 1,
    "orfao": false
+  },
+  {
+   "arquivo": "src/components/reforma-tributaria/ProjecaoReformaPersistencia.tsx",
+   "exports": [
+    "ProjecaoReformaPersistencia"
+   ],
+   "export_default": null,
+   "linhas": 127,
+   "dominio": "components/reforma-tributaria",
+   "hooks_locais": [
+    "useAuth",
+    "useProjecaoReformaSalva",
+    "useSalvarProjecaoReforma"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 0,
+   "orfao": true
   },
   {
    "arquivo": "src/components/reforma-tributaria/relatorios-tributarios/CargaEfetivaTab.tsx",
@@ -11684,8 +11741,8 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/tributario/projecao-reforma/ComparativoProjecoes.tsx",
@@ -11969,7 +12026,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 88,
+   "usado_por": 91,
    "orfao": false
   },
   {
@@ -12007,7 +12064,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 484,
+   "usado_por": 488,
    "orfao": false
   },
   {
@@ -12056,7 +12113,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 571,
+   "usado_por": 575,
    "orfao": false
   },
   {
@@ -12097,7 +12154,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 510,
+   "usado_por": 515,
    "orfao": false
   },
   {
@@ -12192,7 +12249,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 27,
+   "usado_por": 28,
    "orfao": false
   },
   {
@@ -12293,7 +12350,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 156,
+   "usado_por": 157,
    "orfao": false
   },
   {
@@ -12344,7 +12401,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 44,
+   "usado_por": 45,
    "orfao": false
   },
   {
@@ -12490,7 +12547,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 240,
+   "usado_por": 245,
    "orfao": false
   },
   {
@@ -12504,7 +12561,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 184,
+   "usado_por": 186,
    "orfao": false
   },
   {
@@ -12665,7 +12722,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 81,
+   "usado_por": 80,
    "orfao": false
   },
   {
@@ -12836,7 +12893,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 192,
+   "usado_por": 193,
    "orfao": false
   },
   {
@@ -12935,7 +12992,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 151,
+   "usado_por": 155,
    "orfao": false
   },
   {
@@ -12993,7 +13050,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 82,
+   "usado_por": 84,
    "orfao": false
   },
   {
@@ -13028,7 +13085,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 145,
+   "usado_por": 146,
    "orfao": false
   },
   {
@@ -13048,7 +13105,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 94,
+   "usado_por": 95,
    "orfao": false
   },
   {
@@ -13129,7 +13186,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 58,
+   "usado_por": 57,
    "orfao": false
   },
   {
@@ -13341,7 +13398,7 @@
     "sso-callback",
     "sso-logout"
    ],
-   "usado_por": 1,
+   "usado_por": 3,
    "orfao": false
   },
   {
@@ -13947,7 +14004,7 @@
     "BenchmarkingConcorrentes"
    ],
    "export_default": null,
-   "linhas": 262,
+   "linhas": 274,
    "dominio": "pages/benchmarking",
    "hooks_locais": [],
    "tabelas": [],
@@ -14033,7 +14090,7 @@
     "BIFuturistaConteudo"
    ],
    "export_default": null,
-   "linhas": 271,
+   "linhas": 273,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],
@@ -14137,7 +14194,7 @@
     "BloqueiosDuplicidade"
    ],
    "export_default": "BloqueiosDuplicidade",
-   "linhas": 177,
+   "linhas": 182,
    "dominio": "pages",
    "hooks_locais": [
     "useBloqueiosData"
@@ -14259,7 +14316,7 @@
     "CentroPrivacidadeLGPD"
    ],
    "export_default": "CentroPrivacidadeLGPD",
-   "linhas": 206,
+   "linhas": 209,
    "dominio": "pages",
    "hooks_locais": [
     "useSolicitacoesLGPD"
@@ -14275,7 +14332,7 @@
     "Clientes"
    ],
    "export_default": "Clientes",
-   "linhas": 401,
+   "linhas": 404,
    "dominio": "pages",
    "hooks_locais": [
     "useClientes",
@@ -14382,7 +14439,7 @@
     "Cobrancas"
    ],
    "export_default": "Cobrancas",
-   "linhas": 412,
+   "linhas": 414,
    "dominio": "pages",
    "hooks_locais": [
     "useAgingData",
@@ -14402,7 +14459,7 @@
     "Compras"
    ],
    "export_default": "Compras",
-   "linhas": 326,
+   "linhas": 328,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [
@@ -14779,7 +14836,7 @@
     "ContasBancarias"
    ],
    "export_default": "ContasBancarias",
-   "linhas": 313,
+   "linhas": 359,
    "dominio": "pages",
    "hooks_locais": [
     "useContasBancarias",
@@ -15145,7 +15202,7 @@
     "Fornecedores"
    ],
    "export_default": "Fornecedores",
-   "linhas": 364,
+   "linhas": 367,
    "dominio": "pages",
    "hooks_locais": [
     "useDebounce",
@@ -15194,7 +15251,7 @@
     "Integracoes"
    ],
    "export_default": "Integracoes",
-   "linhas": 267,
+   "linhas": 307,
    "dominio": "pages",
    "hooks_locais": [
     "useUrlTab"
@@ -15260,7 +15317,7 @@
     "Movimentacoes"
    ],
    "export_default": "Movimentacoes",
-   "linhas": 384,
+   "linhas": 412,
    "dominio": "pages",
    "hooks_locais": [
     "useHighlightFromUrl",
@@ -15450,7 +15507,7 @@
     "PixHub"
    ],
    "export_default": "PixHub",
-   "linhas": 111,
+   "linhas": 115,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas"
@@ -15551,7 +15608,7 @@
     "StatusPage"
    ],
    "export_default": "StatusPage",
-   "linhas": 229,
+   "linhas": 202,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],
@@ -16366,7 +16423,7 @@
     "AuditoriaTab"
    ],
    "export_default": null,
-   "linhas": 250,
+   "linhas": 257,
    "dominio": "pages/tributario",
    "hooks_locais": [],
    "tabelas": [],
@@ -16431,6 +16488,22 @@
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/tributario/oportunidades-elisao/CatalogoTab.tsx",
+   "exports": [
+    "CatalogoTab"
+   ],
+   "export_default": null,
+   "linhas": 240,
+   "dominio": "pages/tributario",
+   "hooks_locais": [
+    "useCatalogoEstrategiasElisao"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 0,
    "orfao": false
   },
   {
@@ -16514,7 +16587,7 @@
     "PfVinculada"
    ],
    "export_default": "PfVinculada",
-   "linhas": 334,
+   "linhas": 371,
    "dominio": "pages/tributario",
    "hooks_locais": [],
    "tabelas": [],
@@ -16796,7 +16869,7 @@
     "Usuarios"
    ],
    "export_default": "Usuarios",
-   "linhas": 363,
+   "linhas": 366,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth"
@@ -16831,11 +16904,12 @@
   {
    "arquivo": "src/routes/layoutRoutes.tsx",
    "exports": [
+    "EmpresaGuardDasRotasFilhas",
     "LayoutProtegido",
     "LayoutPublico"
    ],
    "export_default": null,
-   "linhas": 45,
+   "linhas": 71,
    "dominio": "routes",
    "hooks_locais": [],
    "tabelas": [],
