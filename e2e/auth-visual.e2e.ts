@@ -27,17 +27,6 @@ type Theme = 'light' | 'dark';
 
 const THEMES: Theme[] = ['light', 'dark'];
 
-const AUTHED_ROUTES: Array<{ path: string; name: string; heading?: RegExp }> = [
-  { path: '/', name: 'dashboard' },
-  { path: '/contas-pagar', name: 'contas-pagar', heading: /contas a pagar/i },
-  { path: '/contas-receber', name: 'contas-receber', heading: /contas a receber/i },
-  { path: '/conciliacao', name: 'conciliacao', heading: /concilia[cç][aã]o/i },
-  { path: '/relatorios', name: 'relatorios', heading: /relat[oó]rios/i },
-];
-
-const HAS_CREDS = !!(process.env.E2E_USER_EMAIL && process.env.E2E_USER_PASSWORD);
-const AUTHED_VISUAL_ENABLED = process.env.ENABLE_AUTHENTICATED_VISUAL_SNAPSHOTS === 'true';
-
 async function setThemeAndGoto(page: Page, path: string, theme: Theme) {
   await page.addInitScript((t) => {
     try {

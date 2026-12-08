@@ -92,7 +92,7 @@ async function enviarEmail(
 ): Promise<boolean> {
   const apiKey = Deno.env.get('RESEND_API_KEY');
   if (!apiKey) return false;
-  const { response: res, text: resText } = await fetchComTimeout(
+  const { response: res } = await fetchComTimeout(
     'https://api.resend.com/emails',
     {
       method: 'POST',

@@ -5,7 +5,6 @@ import { MemoryRouter } from 'react-router-dom';
 import { UnsavedGuardProvider } from '@/components/navigation/UnsavedGuardProvider';
 import { hasUnsavedChanges } from '@/lib/unsaved-guard';
 import { BaixaAutomaticaDialog } from '../BaixaAutomaticaDialog';
-import { supabase } from '@/integrations/supabase/client';
 
 beforeAll(() => {
   // jsdom não implementa as APIs de ponteiro usadas pelo Select do Radix

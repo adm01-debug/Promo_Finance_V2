@@ -139,7 +139,7 @@ const handler = async (req: Request): Promise<Response> => {
             filterName: payload.filterName,
             url: payload.url,
           });
-          const { response: resp, text: respText } = await fetchComTimeout(
+          const { response: resp } = await fetchComTimeout(
             'https://api.resend.com/emails',
             {
               method: 'POST',

@@ -185,7 +185,7 @@ Deno.serve(
         <p style="font-size:13px;color:#555">Este convite expira em ${expiraEm}. Se você não reconhece este convite, ignore este e-mail.</p>
       </div>`;
 
-        const { response: resp, text: respText } = await fetchComTimeout(
+        const { response: resp } = await fetchComTimeout(
           'https://api.resend.com/emails',
           {
             method: 'POST',

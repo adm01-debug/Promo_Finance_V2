@@ -389,7 +389,7 @@ Deno.serve(
         });
 
         if (!simulado) {
-          const { response: resposta, text: respostaText } = await fetchComTimeout(
+          const { response: resposta } = await fetchComTimeout(
             'https://api.resend.com/emails',
             {
               method: 'POST',

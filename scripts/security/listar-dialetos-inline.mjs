@@ -55,27 +55,6 @@ async function carregarMigrations() {
 // (`CREATE POLICY Empresa-based access ON public.x AS PERMISSIVE FOR ALL TO
 // authenticated USING ...`). Os atributos sao cortados para que atributo colado
 // nunca vire parte do nome.
-const ATRIBUTOS_POLICY = [
-  "aspermissive",
-  "asrestrictive",
-  "forall",
-  "forselect",
-  "forinsert",
-  "forupdate",
-  "fordelete",
-  "toauthenticated",
-  "toanon",
-  "topublic",
-  "toselect",
-  "toinsert",
-  "toupdate",
-  "todelete",
-  "toall",
-  "to",
-  "using",
-  "withcheck",
-  "for",
-];
 
 // Vale a ULTIMA migration que cria a policy, e so quando essa criacao escreve o
 // predicado inline ? e o texto que o catalogo reflete hoje.

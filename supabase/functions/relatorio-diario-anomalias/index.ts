@@ -242,7 +242,7 @@ serve(
           envioStatus = 'simulado';
           log.info('RESEND_API_KEY ausente — relatório simulado');
         } else {
-          const { response: resp, text: respText } = await fetchComTimeout(
+          const { response: resp } = await fetchComTimeout(
             'https://api.resend.com/emails',
             {
               method: 'POST',

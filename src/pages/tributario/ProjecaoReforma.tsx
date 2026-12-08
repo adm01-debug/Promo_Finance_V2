@@ -20,7 +20,6 @@ import { ProjecoesSalvasCard } from '@/components/tributario/projecao-reforma/Pr
 import { TrendingUp, AlertTriangle, ScrollText } from 'lucide-react';
 import { formatCurrency } from '@/lib/formatters';
 import { projetarReforma, type ParametrosProjecao } from '@/lib/tributario/projecao-reforma';
-import { ProjecaoReformaPersistencia } from '@/components/reforma-tributaria/ProjecaoReformaPersistencia';
 import {
   ResponsiveContainer,
   LineChart,

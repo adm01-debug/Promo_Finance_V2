@@ -225,7 +225,7 @@ Deno.serve(
         const resendKey = Deno.env.get('RESEND_API_KEY');
         if (resendKey && destinatarios.length > 0) {
           try {
-            const { response: resp, text: respText } = await fetchComTimeout(
+            const { response: resp } = await fetchComTimeout(
               'https://api.resend.com/emails',
               {
                 method: 'POST',

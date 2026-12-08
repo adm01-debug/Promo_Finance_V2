@@ -56,7 +56,6 @@ import {
   BaixaAutomaticaDialogUpload,
   BaixaAutomaticaDialogProcessing,
 } from './BaixaAutomaticaDialogUpload';
-import { clickable } from '@/lib/clickable';
 import { invalidarContaReceber } from '@/components/contas-receber/invalidarContaReceber';
 
 // Radix Select não aceita valor vazio: o item "sem conta" é o sentinela de ''.
