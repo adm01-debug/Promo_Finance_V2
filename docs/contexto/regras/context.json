@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "814c0ea2116dcda6947ba0c9ee3e2e5af3a62b35",
+  "sha": "2d1ea6accdd1888b9b721eb939facec004ba2202",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-08 18:34 UTC",
+  "generated_at": "2026-12-08 19:06 UTC",
   "files_total": 4903,
   "code_files": 4404,
   "code_lines": 628846
  },
  "version": "1.3.2",
- "facts_hash": "3a04b4e216dfac6c",
+ "facts_hash": "e2a5e5a1178c73ac",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -55886,6 +55886,7 @@
    "db/functions/webhooks/reprocess_dlq.sql",
    "docs/archive/sql/scripts/_reload_schema.sql",
    "scripts/integrity/01_schema.sql",
+   "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql",
    "supabase/migrations/001_create_tables.sql",
    "supabase/migrations/002_rls_policies.sql",
    "supabase/migrations/003_seed_data.sql",
@@ -57002,7 +57003,6 @@
    "supabase/migrations/20261201152000_clientes_aposenta_owner_e_trava_empresa.sql",
    "supabase/migrations/20261201153000_fechar_insert_audit_logs.sql",
    "supabase/migrations/20261201160000_declara_drop_policies_abertas_dst.sql",
-   "supabase/migrations/20261201160000_log_sso_onboarding_event_guarda_email.sql",
    "supabase/migrations/20261203190000_rls_ocr_e_fechamentos_exige_papel.sql",
    "supabase/migrations/20261203233000_rls_clientes_escrita_exige_papel.sql",
    "supabase/migrations/20261204090000_has_role_filtra_validade.sql",
@@ -80456,8 +80456,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1212,
-   "lines": 96452,
+   "files": 1211,
+   "lines": 96371,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -80546,6 +80546,19 @@
     "supabase/migrations/20260317222622_3a3403eb-fa57-47d4-85d4-61e1cd9b3df9.sql",
     "supabase/migrations/20260323120620_ccd8a005-0c06-4352-9ff1-a6f9247ff4ec.sql",
     "supabase/migrations/20260323124815_a6cdc3ca-5db1-4754-94d1-44efbd3cb37d.sql"
+   ]
+  },
+  {
+   "module": "supabase/migrations-superseded",
+   "files": 1,
+   "lines": 81,
+   "tables": [],
+   "exports": [],
+   "docs": [],
+   "deps": [],
+   "imports_modules": [],
+   "file_list": [
+    "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql"
    ]
   },
   {
@@ -193245,6 +193258,7 @@
    "supabase/functions/whatsapp-webhook/index.test.ts",
    "supabase/functions/whatsapp-webhook/status-historico.test.ts",
    "supabase/functions/whatsapp-webhook/status-progresso.test.ts",
+   "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql",
    "supabase/migrations/20251220181430_0212f0b4-16e8-4996-a23f-4f53e27ad8be.sql",
    "supabase/migrations/20260315192305_dda7f758-e9e6-4e3a-b719-df70afd40ca4.sql",
    "supabase/migrations/20260418111955_1d97e455-5254-4744-8eae-6de0c7aea100.sql",
@@ -193455,7 +193469,6 @@
    "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql",
    "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql",
    "supabase/migrations/20261201153000_fechar_insert_audit_logs.sql",
-   "supabase/migrations/20261201160000_log_sso_onboarding_event_guarda_email.sql",
    "supabase/migrations/20261204090000_has_role_filtra_validade.sql",
    "supabase/migrations/20261204130000_get_retencao_politicas_status_exige_admin.sql",
    "supabase/migrations/20261204140000_revoke_lockout_rpcs_sem_chamador.sql",
@@ -296190,11 +296203,6 @@
    "path": "supabase/migrations/20261201160000_declara_drop_policies_abertas_dst.sql",
    "lines": 66
   },
-  "supabase/migrations/20261201160000_log_sso_onboarding_event_guarda_email.sql": {
-   "path": "supabase/migrations/20261201160000_log_sso_onboarding_event_guarda_email.sql",
-   "lines": 81,
-   "uses_service_role": true
-  },
   "supabase/migrations/20261203190000_rls_ocr_e_fechamentos_exige_papel.sql": {
    "path": "supabase/migrations/20261203190000_rls_ocr_e_fechamentos_exige_papel.sql",
    "lines": 117
@@ -296688,6 +296696,11 @@
    "lines": 717,
    "uses_service_role": true
   },
+  "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql": {
+   "path": "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql",
+   "lines": 81,
+   "uses_service_role": true
+  },
   "supabase/promo-tarefas/promo_eventos_modelo.sql": {
    "path": "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "lines": 248,
@@ -296854,10 +296867,19 @@
   }
  },
  "git": {
-  "sha": "814c0ea2116dcda6947ba0c9ee3e2e5af3a62b35",
+  "sha": "2d1ea6accdd1888b9b721eb939facec004ba2202",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "2d1ea6a",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "fix(migrations): retira versao duplicada 20261201160000 do caminho aplicado (#840)",
+    "files": [
+     "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql"
+    ]
+   },
    {
     "sha": "814c0ea",
     "date": "2026-12-08",
@@ -297766,15 +297788,6 @@
      "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql",
      "supabase/tests/sql/trava_pix_fornecedor.test.sql"
     ]
-   },
-   {
-    "sha": "7801d1e",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "docs(qa): marca as etapas 025, 031, 041, 062, 067 e 069 como concluida (#806)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
@@ -297800,10 +297813,6 @@
    ],
    [
     "deno.lock",
-    2
-   ],
-   [
-    "docs/qa/05-PROGRESSO.md",
     2
    ],
    [
@@ -297856,6 +297865,10 @@
    ],
    [
     "supabase/functions/_shared/venda/schemas.ts",
+    2
+   ],
+   [
+    "supabase/functions/processar-nf-ocr/index.ts",
     2
    ]
   ]

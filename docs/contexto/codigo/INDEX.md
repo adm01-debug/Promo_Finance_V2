@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `814c0ea2116dcda6947ba0c9ee3e2e5af3a62b35` (2026-12-08T15:34:00-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2d1ea6accdd1888b9b721eb939facec004ba2202` (2026-12-08T16:04:33-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 324 |
 | edge_functions | 118 |
 | tabelas | 338 |
-| migrations | 1212 |
+| migrations | 1211 |
 | cron_jobs | 35 |
 | testes | 857 |
 | workflows | 20 |
@@ -664,6 +664,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-08 `2d1ea6a` fix(migrations): retira versao duplicada 20261201160000 do caminho aplicado (#840)
 - 2026-12-08 `814c0ea` feat: resgate da #807 — 76 migrations, RLS, outbox e correcoes de CI (#838)
 - 2026-12-08 `e97d743` fix(migrations): renumera 3 migrations fora de ordem após o máximo do ledger de produção (#839)
 - 2026-12-08 `b64a735` fix(contas-pagar): fecha as sete revisoes do RB-009 e valida o envelope pelo promo-tarefas 0.4.0 (#836)
@@ -678,7 +679,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-07 `a5d41d9` fix: sso-callback grava group_name em sso_user_groups (#833)
 - 2026-12-07 `7abb6f4` feat: aba "Eventos" na Central de Segurança lendo security_audit_logs (somente admin) (#822)
 - 2026-12-07 `b30e09e` feat: regime tributário e reduções CBS/IBS por empresa em Incentivos Fiscais (#821)
-- 2026-12-07 `69a7340` feat: aba Grupos SSO dos usuários (leitura) em Admin SSO (#823)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

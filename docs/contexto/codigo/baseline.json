@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "814c0ea2116dcda6947ba0c9ee3e2e5af3a62b35",
+  "commit": "2d1ea6accdd1888b9b721eb939facec004ba2202",
   "branch": "main",
-  "data_commit": "2026-12-08T15:34:00-03:00",
+  "data_commit": "2026-12-08T16:04:33-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "2d1ea6a",
+    "data": "2026-12-08",
+    "assunto": "fix(migrations): retira versao duplicada 20261201160000 do caminho aplicado (#840)"
+   },
    {
     "sha": "814c0ea",
     "data": "2026-12-08",
@@ -126,11 +131,6 @@
     "sha": "2d05ed6",
     "data": "2026-12-07",
     "assunto": "feat: aba \"Benchmarks setoriais\" em Catálogos Fiscais com CRUD para admin (#814)"
-   },
-   {
-    "sha": "9d5aad0",
-    "data": "2026-12-07",
-    "assunto": "feat: aba \"Catálogo de estratégias\" em Oportunidades de Elisão (estrategias_elisao) (#811)"
    }
   ],
   "arquivos_mudados_7d": 1414,
@@ -326,7 +326,7 @@
   "hooks": 324,
   "edge_functions": 118,
   "tabelas": 338,
-  "migrations": 1212,
+  "migrations": 1211,
   "cron_jobs": 35,
   "testes": 857,
   "workflows": 20,
