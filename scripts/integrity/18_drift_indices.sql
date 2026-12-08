@@ -32,14 +32,14 @@ apelidos(declarado, tabela, real, assinatura) AS (VALUES
   ('idx_contas_receber_data_vencimento', 'contas_receber',        'idx_contas_receber_vencimento',      'btreedata_vencimento'),
   ('idx_contas_receber_empresa',         'contas_receber',        'idx_contas_receber_empresa_id',      'btreeempresa_id'),
   ('idx_movimentacoes_conta_bancaria_id_fk', 'movimentacoes',     'idx_movimentacoes_conta_bancaria_id', 'btreeconta_bancaria_id'),
-  ('idx_movimentacoes_empresa_id_fk',    'movimentacoes',         'idx_movimentacoes_empresa_id',       'btreeempresa_id')
+  ('idx_movimentacoes_empresa_id_fk',    'movimentacoes',         'idx_movimentacoes_empresa_id',       'btreeempresa_id'),
+  ('idx_contas_pagar_idempotency',       'contas_pagar',          'idx_contas_pagar_idempotency',       'btreeidempotency_keywhereidempotency_keyisnotnull')
 ),
 ausencias(declarado, tabela, etapa) AS (VALUES
   ('_sem_ausencia_conhecida', 'transacoes_bancarias', 144)
 ),
 inalcancaveis(declarado, motivo) AS (VALUES
   ('idx_contas_pagar_frete',        'coluna contas_pagar.is_frete nao existe'),
-  ('idx_contas_pagar_idempotency',  'coluna contas_pagar.idempotency_key nao existe (etapa 139)'),
   ('idx_contas_receber_categoria',  'coluna contas_receber.categoria nao existe'),
   ('idx_conciliacao_data',          'tabela public.conciliacao_bancaria nao existe')
 ),

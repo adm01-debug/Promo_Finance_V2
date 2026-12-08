@@ -89,6 +89,16 @@ export const APELIDOS = Object.freeze([
     real: "idx_movimentacoes_empresa_id",
     definicao: "btree (empresa_id)",
   },
+  {
+    // Nome declarado igual ao real: a coluna e o índice já existem em produção
+    // (a 20261205000000 reparou o drift de 20260508200043 e a 20261206160000 os
+    // declara). Saiu de INALCANCAVEIS — agora é exigência de existência e de
+    // definição, não de ausência.
+    declarado: "idx_contas_pagar_idempotency",
+    tabela: "contas_pagar",
+    real: "idx_contas_pagar_idempotency",
+    definicao: "btree (idempotency_key) where (idempotency_key is not null)",
+  },
 ]);
 
 /**
@@ -100,10 +110,6 @@ export const INALCANCAVEIS = Object.freeze([
   {
     declarado: "idx_contas_pagar_frete",
     motivo: "coluna contas_pagar.is_frete não existe (20260508195923:29-35 só a cria se ausente)",
-  },
-  {
-    declarado: "idx_contas_pagar_idempotency",
-    motivo: "coluna contas_pagar.idempotency_key não existe (chega na etapa 139)",
   },
   {
     declarado: "idx_contas_receber_categoria",

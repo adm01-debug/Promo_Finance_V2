@@ -1,5 +1,5 @@
 {
-  "_medido_em": "2026-12-05",
+  "_medido_em": "2026-12-08",
   "_fonte": "pg_indexes (schema public) — snapshot versionado; remedir com scripts/integrity/18_drift_indices.sql",
   "tabelas": [
     "contas_pagar",
@@ -45,6 +45,16 @@
     },
     {
       "tabela": "contas_pagar",
+      "indice": "idx_contas_pagar_data_vencimento",
+      "definicao": "CREATE INDEX idx_contas_pagar_data_vencimento ON public.contas_pagar USING btree (data_vencimento)"
+    },
+    {
+      "tabela": "contas_pagar",
+      "indice": "idx_contas_pagar_empresa",
+      "definicao": "CREATE INDEX idx_contas_pagar_empresa ON public.contas_pagar USING btree (empresa_id)"
+    },
+    {
+      "tabela": "contas_pagar",
       "indice": "idx_contas_pagar_empresa_id",
       "definicao": "CREATE INDEX idx_contas_pagar_empresa_id ON public.contas_pagar USING btree (empresa_id)"
     },
@@ -55,8 +65,18 @@
     },
     {
       "tabela": "contas_pagar",
+      "indice": "idx_contas_pagar_fornecedor",
+      "definicao": "CREATE INDEX idx_contas_pagar_fornecedor ON public.contas_pagar USING btree (fornecedor_id)"
+    },
+    {
+      "tabela": "contas_pagar",
       "indice": "idx_contas_pagar_fornecedor_id",
       "definicao": "CREATE INDEX idx_contas_pagar_fornecedor_id ON public.contas_pagar USING btree (fornecedor_id)"
+    },
+    {
+      "tabela": "contas_pagar",
+      "indice": "idx_contas_pagar_idempotency",
+      "definicao": "CREATE UNIQUE INDEX idx_contas_pagar_idempotency ON public.contas_pagar USING btree (idempotency_key) WHERE (idempotency_key IS NOT NULL)"
     },
     {
       "tabela": "contas_pagar",
@@ -120,6 +140,11 @@
     },
     {
       "tabela": "contas_receber",
+      "indice": "idx_contas_receber_bitrix_pendente_export",
+      "definicao": "CREATE INDEX idx_contas_receber_bitrix_pendente_export ON public.contas_receber USING btree (empresa_id, bitrix_exportado_em) WHERE (bitrix_deal_id IS NOT NULL)"
+    },
+    {
+      "tabela": "contas_receber",
       "indice": "idx_contas_receber_categoria_id",
       "definicao": "CREATE INDEX idx_contas_receber_categoria_id ON public.contas_receber USING btree (categoria_id)"
     },
@@ -127,6 +152,11 @@
       "tabela": "contas_receber",
       "indice": "idx_contas_receber_centro_custo_id",
       "definicao": "CREATE INDEX idx_contas_receber_centro_custo_id ON public.contas_receber USING btree (centro_custo_id)"
+    },
+    {
+      "tabela": "contas_receber",
+      "indice": "idx_contas_receber_cliente",
+      "definicao": "CREATE INDEX idx_contas_receber_cliente ON public.contas_receber USING btree (cliente_id)"
     },
     {
       "tabela": "contas_receber",
@@ -142,6 +172,16 @@
       "tabela": "contas_receber",
       "indice": "idx_contas_receber_data_recebimento",
       "definicao": "CREATE INDEX idx_contas_receber_data_recebimento ON public.contas_receber USING btree (data_recebimento) WHERE (data_recebimento IS NOT NULL)"
+    },
+    {
+      "tabela": "contas_receber",
+      "indice": "idx_contas_receber_data_vencimento",
+      "definicao": "CREATE INDEX idx_contas_receber_data_vencimento ON public.contas_receber USING btree (data_vencimento)"
+    },
+    {
+      "tabela": "contas_receber",
+      "indice": "idx_contas_receber_empresa",
+      "definicao": "CREATE INDEX idx_contas_receber_empresa ON public.contas_receber USING btree (empresa_id)"
     },
     {
       "tabela": "contas_receber",
@@ -235,8 +275,28 @@
     },
     {
       "tabela": "movimentacoes",
+      "indice": "idx_movimentacoes_conta_pagar",
+      "definicao": "CREATE INDEX idx_movimentacoes_conta_pagar ON public.movimentacoes USING btree (conta_pagar_id) WHERE (conta_pagar_id IS NOT NULL)"
+    },
+    {
+      "tabela": "movimentacoes",
+      "indice": "idx_movimentacoes_conta_pagar_id",
+      "definicao": "CREATE INDEX idx_movimentacoes_conta_pagar_id ON public.movimentacoes USING btree (conta_pagar_id) WHERE (deleted_at IS NULL)"
+    },
+    {
+      "tabela": "movimentacoes",
       "indice": "idx_movimentacoes_conta_pagar_id_fk",
       "definicao": "CREATE INDEX idx_movimentacoes_conta_pagar_id_fk ON public.movimentacoes USING btree (conta_pagar_id)"
+    },
+    {
+      "tabela": "movimentacoes",
+      "indice": "idx_movimentacoes_conta_receber",
+      "definicao": "CREATE INDEX idx_movimentacoes_conta_receber ON public.movimentacoes USING btree (conta_receber_id) WHERE (conta_receber_id IS NOT NULL)"
+    },
+    {
+      "tabela": "movimentacoes",
+      "indice": "idx_movimentacoes_conta_receber_id",
+      "definicao": "CREATE INDEX idx_movimentacoes_conta_receber_id ON public.movimentacoes USING btree (conta_receber_id) WHERE (deleted_at IS NULL)"
     },
     {
       "tabela": "movimentacoes",
