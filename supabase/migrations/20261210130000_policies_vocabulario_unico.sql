@@ -1,3 +1,19 @@
+-- As policies abaixo chamam `user_role_in_empresa`, que nasceu na
+-- 20260422115506. Em producao aquela migration entrou no ledger sem aplicar o
+-- corpo: a funcao nao existe la, e o ALTER POLICY abortaria com 42883. A
+-- definicao e a mesma da origem, endurecida com o mesmo `search_path` fixo das
+-- demais SECURITY DEFINER.
+CREATE OR REPLACE FUNCTION public.user_role_in_empresa(_user_id uuid, _empresa_id uuid)
+RETURNS public.app_role
+LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public, pg_catalog AS $$
+  SELECT role FROM public.user_empresas
+  WHERE user_id = _user_id AND empresa_id = _empresa_id AND ativo = true
+  LIMIT 1;
+$$;
+
+REVOKE ALL ON FUNCTION public.user_role_in_empresa(uuid, uuid) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.user_role_in_empresa(uuid, uuid) TO authenticated, service_role;
+
 -- Etapas 017 a 021 de docs/qa/04-PLANO.md (ACH-DB-04) --
 -- vocabulário único de papéis nas policies.
 --

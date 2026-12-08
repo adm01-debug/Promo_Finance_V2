@@ -128,11 +128,17 @@ BEGIN
   ALTER TABLE public.notas_fiscais_ocr ALTER COLUMN arquivo_url DROP NOT NULL;
 
   -- Esquema antigo: o status sai do enum public.status_nf_ocr.
-  IF EXISTS (SELECT 1 FROM pg_type WHERE typname = 'status_nf_ocr')
-     AND (SELECT atttypid FROM pg_attribute
-          WHERE attrelid = 'public.notas_fiscais_ocr'::regclass
-            AND attname = 'status'
-            AND NOT attisdropped) = 'public.status_nf_ocr'::regtype THEN
+  -- O guard nao pode ser `= 'public.status_nf_ocr'::regtype`: o literal de tipo
+  -- e resolvido ao compilar o bloco, entao num banco sem o enum (o caso de
+  -- producao) a comparacao aborta com 42704 antes do IF EXISTS decidir. Por OID
+  -- a ausencia vira NULL e a condicao simplesmente nao entra.
+  IF (SELECT a.atttypid FROM pg_attribute a
+       WHERE a.attrelid = 'public.notas_fiscais_ocr'::regclass
+         AND a.attname = 'status'
+         AND NOT a.attisdropped)
+     = (SELECT t.oid FROM pg_type t
+         JOIN pg_namespace n ON n.oid = t.typnamespace
+        WHERE n.nspname = 'public' AND t.typname = 'status_nf_ocr') THEN
     ALTER TABLE public.notas_fiscais_ocr
       ALTER COLUMN status TYPE text USING status::text;
     -- Sem CASCADE: se algum objeto ainda depender do enum, o replay acusa.
@@ -212,14 +218,30 @@ BEGIN
       FOREIGN KEY (conta_receber_id) REFERENCES public.contas_receber(id) ON DELETE SET NULL;
   END IF;
 
-  -- Em producao a coluna aceita nulo: o log da importacao de extrato grava
-  -- sem empresa. Sem isto, criar titulo abortaria por falta de empresa_id.
-  ALTER TABLE public.logs_baixa_automatica ALTER COLUMN empresa_id DROP NOT NULL;
+  -- Em producao esta tabela nao tem `empresa_id` (o log e por usuario e por
+  -- titulo); nos ambientes que tem, a coluna aceita nulo desde a criacao. O
+  -- ALTER cego abortava com 42703 nesse caso, que e o de producao.
+  IF EXISTS (
+    SELECT 1 FROM pg_attribute
+    WHERE attrelid = 'public.logs_baixa_automatica'::regclass
+      AND attname = 'empresa_id' AND NOT attisdropped
+  ) THEN
+    ALTER TABLE public.logs_baixa_automatica ALTER COLUMN empresa_id DROP NOT NULL;
+  END IF;
 
-  -- O replay exige arquivo_nome e a tabela de producao nao; a RPC de evento
-  -- nao tem arquivo para informar.
-  ALTER TABLE public.logs_baixa_automatica ALTER COLUMN arquivo_nome DROP NOT NULL;
-  ALTER TABLE public.logs_baixa_automatica ALTER COLUMN total_registros DROP NOT NULL;
+  -- O replay (20260508114336) criou arquivo_nome/total_registros NOT NULL; a
+  -- tabela de producao nao tem essas colunas, e a RPC de evento nao tem arquivo
+  -- para informar. Sem o guard o replay aborta com 42703.
+  IF EXISTS (SELECT 1 FROM pg_attribute
+              WHERE attrelid = 'public.logs_baixa_automatica'::regclass
+                AND attname = 'arquivo_nome' AND NOT attisdropped) THEN
+    ALTER TABLE public.logs_baixa_automatica ALTER COLUMN arquivo_nome DROP NOT NULL;
+  END IF;
+  IF EXISTS (SELECT 1 FROM pg_attribute
+              WHERE attrelid = 'public.logs_baixa_automatica'::regclass
+                AND attname = 'total_registros' AND NOT attisdropped) THEN
+    ALTER TABLE public.logs_baixa_automatica ALTER COLUMN total_registros DROP NOT NULL;
+  END IF;
 END $$;
 
 -- 8. registrar_evento_receber passa a preencher a empresa do titulo (a coluna
@@ -259,15 +281,18 @@ BEGIN
     RAISE EXCEPTION 'Acesso negado a empresa da conta informada';
   END IF;
 
+  -- `empresa_id` nao existe na tabela em producao (o log e por usuario e por
+  -- titulo); o valor continua em `detalhes` para nao perder a informacao.
   INSERT INTO public.logs_baixa_automatica (
-    empresa_id, user_id, conta_receber_id, resultado, mensagem, detalhes, created_at
+    user_id, conta_receber_id, resultado, mensagem, detalhes, created_at
   ) VALUES (
-    v_empresa,
     v_uid,
     p_conta_id,
     COALESCE(p_tipo, p_evento, 'evento'),
     p_mensagem,
-    COALESCE(NULLIF(p_metadata, '{}'::jsonb), p_detalhes, '{}'::jsonb),
+    COALESCE(NULLIF(p_metadata, '{}'::jsonb), p_detalhes, '{}'::jsonb)
+      || CASE WHEN v_empresa IS NULL THEN '{}'::jsonb
+              ELSE jsonb_build_object('empresa_id', v_empresa) END,
     now()
   );
 END;

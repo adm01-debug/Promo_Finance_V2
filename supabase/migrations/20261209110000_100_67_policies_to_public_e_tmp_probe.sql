@@ -23,7 +23,14 @@ BEGIN
     -- Troca apenas o alvo da policy; a expressão de USING/WITH CHECK é preservada.
     v_sql := format('ALTER POLICY %I ON %I.%I TO authenticated',
                     r.policyname, r.schemaname, r.tablename);
-    EXECUTE v_sql;
+    -- `cron` pertence ao supabase_admin: em producao o ALTER aborta com "must be
+    -- owner of table". O schema nao esta exposto no PostgREST, entao pular a
+    -- policy dele nao abre superficie nenhuma — e sem pular o push inteiro morre.
+    BEGIN
+      EXECUTE v_sql;
+    EXCEPTION WHEN insufficient_privilege THEN
+      RAISE NOTICE 'policy % em %.% pertence a outro dono — ignorada', r.policyname, r.schemaname, r.tablename;
+    END;
   END LOOP;
 END
 $$;
