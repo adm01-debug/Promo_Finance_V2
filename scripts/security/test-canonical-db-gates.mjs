@@ -135,6 +135,15 @@ export const ALLOWED_LITERAL_TRUE_POLICIES = Object.freeze([
   ),
   allowPolicy('benchmarks_setoriais', 'benchmarks_select', 'SELECT', 'authenticated'),
   allowPolicy('beneficios_fiscais', 'beneficios_select_authenticated', 'SELECT', 'authenticated'),
+  // 20261209200000_duplicidade_motor_sem_cnpj_e_policy.sql: a motor de
+  // duplicidade grava o bloqueio via service_role, que ja ignora RLS — `true`
+  // aqui e a forma explicita, nao uma policy aberta a usuario final.
+  allowPolicy(
+    'bloqueios_duplicidade',
+    'bloqueios_duplicidade_service_all',
+    'ALL',
+    'service_role'
+  ),
   allowPolicy(
     'bitrix_oauth_tokens',
     'bitrix_oauth_tokens_service_role_only',
