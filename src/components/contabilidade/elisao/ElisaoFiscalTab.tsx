@@ -129,7 +129,11 @@ export function ElisaoFiscalTab({ empresaId }: ElisaoTabProps) {
         </TabsList>
 
         {/* Tab content: Simulador */}
-        <SimuladorTab simulacoes={simulacoes} onNovaSimulacao={() => setIsSimModalOpen(true)} />
+        <SimuladorTab
+          simulacoes={simulacoes}
+          empresaId={empresaId}
+          onNovaSimulacao={() => setIsSimModalOpen(true)}
+        />
 
         {/* Tab content: Créditos */}
         <TabsContent value="creditos" className="pt-4 space-y-4">

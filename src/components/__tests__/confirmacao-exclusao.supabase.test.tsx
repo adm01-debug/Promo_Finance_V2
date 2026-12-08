@@ -43,6 +43,7 @@ for (const [mod, nome] of [
   ['CatalogosTributariosHealthPanel', 'CatalogosTributariosHealthPanel'],
   ['CatalogosTributariosHistoryPanel', 'CatalogosTributariosHistoryPanel'],
   ['CoberturaFiscalUFPanel', 'CoberturaFiscalUFPanel'],
+  ['RegrasAlertaPanel', 'RegrasAlertaPanel'],
 ]) {
   vi.doMock(`@/components/admin/telemetry/${mod}`, () => ({ [nome]: () => null }));
 }

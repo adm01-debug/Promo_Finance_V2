@@ -1,14 +1,9 @@
 import { useState, useCallback } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { Skeleton } from '@/components/ui/skeleton';
-import {
-  useProcessarNFMutation,
-  useListaNotasFiscaisOCR,
-  type DadosExtraidosNF,
-} from '@/hooks/useProcessarNFOCR';
-import { Upload, FileText, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
+import { useProcessarNFMutation, type DadosExtraidosNF } from '@/hooks/useProcessarNFOCR';
+import { NotasFiscaisOCRLista } from './nf-ocr/NotasFiscaisOCRLista';
+import { Upload, FileText, CheckCircle2, Loader2 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { toast } from 'sonner';
 import { formatCurrency } from '@/lib/formatters';
@@ -17,16 +12,8 @@ interface Props {
   empresaId?: string;
 }
 
-interface NfProcessada {
-  id: string;
-  arquivo_nome?: string | null;
-  arquivo_url?: string | null;
-  status?: string;
-}
-
 export function UploadNotaFiscalOCR({ empresaId }: Props) {
   const processar = useProcessarNFMutation(empresaId);
-  const lista = useListaNotasFiscaisOCR(empresaId);
   const [dragActive, setDragActive] = useState(false);
   const [preview, setPreview] = useState<DadosExtraidosNF | null>(null);
 
@@ -132,38 +119,7 @@ export function UploadNotaFiscalOCR({ empresaId }: Props) {
           </motion.div>
         )}
 
-        <div>
-          <p className="text-xs font-medium text-muted-foreground mb-2">Últimas processadas</p>
-          {lista.isLoading ? (
-            <Skeleton className="h-16 w-full" />
-          ) : (lista.data ?? []).length === 0 ? (
-            <p className="text-xs text-muted-foreground">Nenhuma NF processada ainda.</p>
-          ) : (
-            <ul className="space-y-1 max-h-48 overflow-y-auto">
-              {((lista.data ?? []) as unknown as NfProcessada[]).map((nf) => (
-                <li
-                  key={nf.id}
-                  className="flex items-center justify-between text-xs p-2 rounded bg-muted/20"
-                >
-                  <span className="truncate flex-1">{nf.arquivo_nome ?? nf.arquivo_url}</span>
-                  <Badge
-                    variant={
-                      nf.status === 'sucesso'
-                        ? 'default'
-                        : nf.status === 'erro'
-                          ? 'destructive'
-                          : 'secondary'
-                    }
-                    className="text-xs"
-                  >
-                    {nf.status === 'erro' && <AlertCircle className="h-3 w-3 mr-1" />}
-                    {nf.status}
-                  </Badge>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
+        <NotasFiscaisOCRLista empresaId={empresaId} />
       </CardContent>
     </Card>
   );

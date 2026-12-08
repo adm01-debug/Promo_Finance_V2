@@ -55,3 +55,15 @@ regexes = [
 '''eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9''',
 '''AbCdEfGhIjKlMnOpQrStUv_12345678''',
 ]
+
+[[allowlists]]
+description = "supabase/migrations/20261208092000 — 'p13_gerar_acoes_recomendadas' e 'p13_resumo_executivo_semanal' sao NOMES de chave da coluna public.integration_secrets.chave, lidos em runtime pelo pg_cron; o segredo em si fica na coluna valor (64 chars) e nunca entra no repo. generic-api-key acende pelo par 'x-cron-secret' + '=' + literal (false positive confirmado)"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = [
+'''supabase/migrations/20261208092000_agenda_p13_restantes\.sql''',
+]
+regexes = [
+'''^p13_gerar_acoes_recomendadas$''',
+'''^p13_resumo_executivo_semanal$''',
+]

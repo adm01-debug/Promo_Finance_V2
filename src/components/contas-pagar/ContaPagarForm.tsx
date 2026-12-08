@@ -44,7 +44,6 @@ export function ContaPagarForm({ open, onOpenChange, conta }: ContaPagarFormProp
   const [versaoEsperada, setVersaoEsperada] = useState<string | null>(null);
   const isEditing = !!conta;
 
-  const processarNF = useProcessarNFMutation();
   const { data: fornecedores = [] } = useFornecedores();
   const { data: centrosCusto = [] } = useCentrosCusto();
   const { data: contasBancarias = [] } = useContasBancarias();
@@ -67,6 +66,8 @@ export function ContaPagarForm({ open, onOpenChange, conta }: ContaPagarFormProp
       recorrente: false,
     },
   });
+
+  const processarNF = useProcessarNFMutation(form.watch('empresa_id') || undefined);
 
   // Navegar fora com o form sujo pede confirmação ("Descartar alterações?")
   useUnsavedChangesGuard(open && form.formState.isDirty);
@@ -234,6 +235,16 @@ export function ContaPagarForm({ open, onOpenChange, conta }: ContaPagarFormProp
   const handleFileUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (!file) return;
+
+    if (!form.getValues('empresa_id')) {
+      toast({
+        title: 'Selecione a empresa',
+        description: 'Escolha a empresa antes de ler a nota fiscal.',
+        variant: 'destructive',
+      });
+      event.target.value = '';
+      return;
+    }
 
     setIsOcrProcessing(true);
     try {

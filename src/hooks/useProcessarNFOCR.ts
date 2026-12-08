@@ -1,6 +1,13 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
+import type { Database } from '@/integrations/supabase/types';
+
+/** Linha de `notas_fiscais_ocr` sem o `xml_raw` (não carregado na listagem). */
+export type NotaFiscalOCR = Omit<
+  Database['public']['Tables']['notas_fiscais_ocr']['Row'],
+  'xml_raw'
+>;
 
 export interface DadosExtraidosNF {
   cnpj_emissor?: string;
@@ -66,15 +73,26 @@ export function useProcessarNFOCR(empresaId?: string) {
 }
 
 /**
- * Lista as últimas NFs processadas. Disabled until a real table/view is wired
- * up — the original `notas_fiscais_ocr` table no longer exists, so the OCR
- * results are returned inline from the mutation only.
+ * Lista as NFs processadas por OCR da empresa ativa (tabela `notas_fiscais_ocr`,
+ * RLS por `empresa_acessivel`). Sem `empresaId` a query fica desligada, para não
+ * listar nada de outra empresa. `xml_raw` fica de fora por ser pesado e não usado na tela.
  */
-export function useListaNotasFiscaisOCR(_empresaId?: string) {
+export function useListaNotasFiscaisOCR(empresaId?: string) {
   return useQuery({
-    queryKey: ['notas-fiscais-ocr', _empresaId],
-    queryFn: async () => [] as Array<Record<string, unknown>>,
-    enabled: false,
+    queryKey: ['notas-fiscais-ocr', empresaId],
+    enabled: !!empresaId,
     staleTime: 30_000,
+    queryFn: async (): Promise<NotaFiscalOCR[]> => {
+      const { data, error } = await supabase
+        .from('notas_fiscais_ocr')
+        .select(
+          'id, empresa_id, chave_acesso, numero, serie, cnpj_emitente, nome_emitente, emitente_cnpj, emitente_nome, cnpj_destinatario, nome_destinatario, valor_total, valor_icms, valor_pis, valor_cofins, valor_ipi, data_emissao, itens, status, arquivo_nome, arquivo_url, dados_extraidos, erro_mensagem, created_at, updated_at'
+        )
+        .eq('empresa_id', empresaId as string)
+        .order('created_at', { ascending: false })
+        .limit(100);
+      if (error) throw error;
+      return data ?? [];
+    },
   });
 }

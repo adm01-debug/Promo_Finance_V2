@@ -21,6 +21,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { FornecedorDadosBasicos } from './form/FornecedorDadosBasicos';
 import { FornecedorContatoEndereco } from './form/FornecedorContatoEndereco';
 import { FornecedorObservacoes } from './form/FornecedorObservacoes';
+import { CamposPersonalizados } from '@/components/custom-fields/CamposPersonalizados';
 
 const fornecedorSchema = z.object({
   razao_social: z.string().min(2, 'Razão social é obrigatória').max(200, 'Nome muito longo'),
@@ -288,6 +289,12 @@ export function FornecedorForm({ open, onOpenChange, fornecedor }: FornecedorFor
             </div>
           </form>
         </Form>
+
+        <CamposPersonalizados
+          entityType="fornecedores"
+          registro={fornecedor}
+          empresaId={currentEmpresaId}
+        />
 
         <ConfirmDialog
           open={confirmarSaida}

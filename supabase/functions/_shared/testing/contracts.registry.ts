@@ -142,6 +142,7 @@ const FUNCOES: ReadonlyArray<readonly [string, Kind, Auth, boolean]> = [
   ['processar-nf-ocr', 'json', 'jwt', true],
   ['processar-solicitacao-lgpd', 'json', 'jwt', true],
   ['projecao-reforma', 'json', 'jwt', true],
+  ['receber-venda', 'text', 'hmac', false],
   ['relatorio-diario-anomalias', 'json', 'jwt', true],
   ['reprocessar-creditos-ibscbs', 'none', 'secret', false],
   ['scim-server', 'json', 'secret', false],
