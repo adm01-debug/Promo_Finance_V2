@@ -22,7 +22,7 @@
   ],
   "testes": [
    "co-localizado (__tests__) (534)",
-   "outro (134)",
+   "outro (135)",
    "co-localizado (*.test) (83)"
   ],
   "edge_functions": "supabase/functions",
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(contas-pagar): pedido de pagamento do Supply vira conta a pagar por parcela, com gatilho e crédito (RB-009, lote Finance onda 1) (#777)",
+   "fix(ci): baseline de integridade inclui as tabelas de alçada e chave PIX da #772 (#837)",
    "fix: reduz a superfície SECURITY DEFINER exposta e atualiza a allowlist do Gate #28 (#810)",
    "feat(admin): painel do vigia de saúde no centro de comando de SRE (RLS nova — não mergear sem você) (#786)",
-   "feat(contas-receber): recebe a venda aprovada do Promo Champions (#776)",
-   "fix: índice da FK logs_baixa_automatica.conta_receber_id (#759)",
-   "chore: traz para o repo as 7 migrations que só existiam em produção (#768)"
+   "feat(contas-receber): recebe a venda aprovada do Promo Champions (#776)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

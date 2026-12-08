@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7acf11eb20` · branch `main` · 2026-12-08 12:21 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b245d1860f` · branch `main` · 2026-12-08 14:12 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `sped_contabil_arquivos` | sped_arquivos_select | SELECT | authenticated | permissive | `public.empresa_acessivel(empresa_id)` |  |
 | `ufs` | ufs_select_authenticated | SELECT | authenticated | permissive | `true` |  |
 | `acessos_suspeitos` | acessos_suspeitos_tenant_select | SELECT | authenticated | permissive | `(has_role((SELECT auth.uid()), 'admin'::app_role) AND ((empresa_id IS NULL) OR empresa_acessivel(empresa_id)))` |  |
-| … +537 linhas — lista completa em `context.json` | | | | | | |
+| … +556 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `historico_analises_preditivas` | `recomendacoes` | default '[]'::jsonb |
 | `historico_analises_preditivas` | `created_at` | default now() |
 | `historico_score_saude` | `id` | PK; default gen_random_uuid() |
-| … +2380 linhas — lista completa em `context.json` | | |
+| … +2534 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -923,7 +923,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_validate_user_anomalia_preferences | BEFORE INSERT OR UPDATE | `user_anomalia_preferences` | `validate_user_anomalia_preferences` |  |
 | trg_validate_saved_filter_subscription_rules | BEFORE INSERT OR UPDATE | `saved_filter_subscriptions` | `validate_saved_filter_subscription_rules` |  |
 | trg_revoke_orphan_subs_saved_filters | AFTER UPDATE OR DELETE | `saved_filters` | `fn_revoke_orphan_saved_filter_subscriptions` |  |
-| … +7 linhas — lista completa em `context.json` | | | | |
+| … +12 linhas — lista completa em `context.json` | | | | |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -1127,6 +1127,25 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `contas_pagar_alcada_aprovacao` | aprovado_por só pode ser gravado pela aprovação formal do pagamento | `supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql` |
 | `contas_pagar_alcada_aprovacao` | Pagamento a fornecedor exige aprovação na alçada | `supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql` |
 | `contas_pagar_alcada_aprovacao` | Pagamento acima da alçada exige aprovação | `supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql` |
+| `processar_pagamento_solicitado` | pagamento.solicitado sem a OC (dados.compra.id / ids.supply_pedido_compra_id) | `supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql` |
+| `processar_pagamento_solicitado` | pagamento.solicitado da OC % sem a lista de parcelas | `supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql` |
+| `processar_pagamento_solicitado` | pagamento.solicitado da OC % com % parcelas (aceito: 1 a 12) | `supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql` |
+| `processar_pagamento_solicitado` | pagamento.solicitado da OC % sem valor total | `supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql` |
+| `processar_pagamento_solicitado` | pagamento.solicitado da OC % sem favorecido completo (CNPJ e razão social) | `supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql` |
+| `processar_pagamento_solicitado` | pagamento.solicitado da OC % sem o CNPJ da empresa pagadora | `supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql` |
+| `processar_pagamento_solicitado` | pagamento.solicitado da OC % com prioridade inválida: % | `supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql` |
+| `processar_pagamento_solicitado` | OC %: gatilho de parcela inválido: % | `supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql` |
+| `processar_pagamento_solicitado` | OC %: parcela sem número ou sem valor positivo | `supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql` |
+| `processar_pagamento_solicitado` | OC %: número de parcela repetido | `supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql` |
+| `processar_pagamento_solicitado` | OC %: parcelas somam % e a compra vale % | `supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql` |
+| `processar_pagamento_solicitado` | OC %: empresa pagadora com CNPJ % não está cadastrada no Finance | `supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql` |
+| `processar_evento_recebido` | pagamento.solicitado de origem não aceita: % | `supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql` |
+| `processar_evento_recebido` | % sem a OC (ids.supply_pedido_compra_id / dados.compra.id) | `supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql` |
+| `contas_pagar_exige_parcela_liberada` | Parcela aguardando o gatilho "%": ainda não pode ser paga | `supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql` |
+| `tarefas_antes_de_gravar` | tarefa % só conclui pelo evento % | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
+| `tarefas_conferir_checklist` | tarefa % tem item obrigatório pendente no checklist | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
+| `tarefas_avaliar_condicao` | operador de condição desconhecido: % | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
+| `tarefas_processar_evento` | evento sem evento_id ou tipo | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -1244,6 +1263,11 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `analises_credito` | `status` | `aprovado`, `em_analise`, `pendente`, `reprovado` | `pendente` |
 | `analises_credito` | `callback_status` | `enviado`, `falhou`, `nao_aplicavel`, `pendente` | `pendente` |
 | `fornecedor_chaves_pix` | `status` | `pendente`, `revogada`, `validada` | `pendente` |
+| `outbox_entregas` | `status` | `entregue`, `enviando`, `morto`, `pendente` | `pendente` |
+| `pagamento_solicitado_parcelas` | `liberacao_status` | `aguardando_gatilho`, `liberada` |  |
+| `fornecedor_creditos` | `status` | `ativo`, `cancelado`, `esgotado` | `ativo` |
+| `tarefa_colunas` | `status` | `backlog`, `cancelled`, `doing`, `done`, `todo`, `waiting` |  |
+| `tarefas` | `status` | `backlog`, `cancelled`, `doing`, `done`, `todo`, `waiting` | `todo` |
 
 ### E.2 Mapas de transição declarados no código
 
@@ -1503,6 +1527,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `loading` | compara | `src/components/ui/status-badge.tsx`<br>`src/pages/configuracoes/filtros-salvos/Badges.tsx` |
 | `status` | `matched` | compara, escreve | `src/components/admin/sso/sandbox/ClaimFocusCard.tsx`<br>`src/components/admin/sso/sandbox/RulesAppliedCard.tsx`<br>`src/components/admin/sso/sandbox/SandboxRunDetailSheet.tsx`<br>`src/components/admin/sso/sandbox/outcome.ts`<br>`src/components/admin/sso/sandbox/types.ts`<br>… +2 |
 | `status` | `melhor` | compara, escreve | `src/components/analytics/BenchmarkingSetorial.tsx` |
+| `status` | `morto` | compara | `supabase/functions/_shared/promo-tarefas/eventos.ts` |
 | `status` | `nao_encontrada` | compara | `src/components/reforma-tributaria/ConciliacaoExtratoAssistido.tsx` |
 | `status` | `nova` | compara, escreve, filtra | `src/components/admin/AnomaliaDrillDownDrawer.tsx`<br>`src/components/admin/AnomaliasDetectadasPanel.helpers.ts`<br>`src/components/admin/AnomaliasList.tsx`<br>`src/components/admin/anomalias-review-queue/useReviewQueue.ts`<br>`src/components/insights-ia/anomalia/AcoesSugeridasCard.tsx`<br>… +7 |
 | `status` | `number` | compara | `src/lib/queryClient.ts` |
@@ -1552,8 +1577,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `sem_xml` | escreve | `supabase/functions/reprocessar-creditos-ibscbs/index.ts` |
 | `status` | `sent` | compara, escreve | `src/components/admin/telemetry/regras-alerta/HistoricoEnviosTab.tsx`<br>`src/pages/configuracoes/HistoricoNotificacoes.tsx`<br>`supabase/functions/notify-saved-filter/index.ts` |
 | `status` | `simulado` | compara, escreve | `src/components/contabilidade/contabilizacao-automatica/SimulacaoDialog.tsx`<br>`supabase/functions/contabilizar-evento/index.ts` |
-| `status` | `skipped` | compara | `src/components/admin/sso/sandbox/ClaimFocusCard.tsx`<br>`src/components/admin/sso/sandbox/RulesAppliedCard.tsx` |
-| … +285 linhas — lista completa em `context.json` | | | |
+| … +287 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -4154,6 +4178,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
   if (typeof valor !== 'string') return ''; const limpo = valor.trim().toLowerCase(); return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(limpo) ? limpo : '';
   ```
+- **iguaisEmTempoConstante(a: string, b: string)** — `supabase/functions/_shared/promo-tarefas/assinatura.ts`
+  ```
+  if (a.length !== b.length) return false; let diferenca = 0; for (let i = 0; i < a.length; i++) diferenca |= a.charCodeAt(i) ^ b.charCodeAt(i); return diferenca === 0;
+  ```
 - **gerarAnaliseFallback(dados: DadosFluxo)** — `supabase/functions/analise-fluxo-ia/index.ts`
   ```
   const insights: Insight[] = []; const acoes: string[] = []; let score = 70; // Análise de cobertura if (dados.dias_cobertura < 7) { insights.push({ tipo: 'alerta', titulo: 'Cobertura de Caixa Crítica', descricao: `Apenas ${dados.dias_cobertura} dias de cobertura. Risco alto de ruptura de caixa.`, impacto: 'Pode comprometer operações essenciais', prioridade: 'alta', }); acoes.push('Antecipar recebíveis com desconto ou negociar linha de crédito emergencial'); score -= 25; } else if (dados.dias_cob …
@@ -4911,7 +4939,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `SEM_CATEGORIA` | `'__nenhuma__'` | `src/pages/tributario/oportunidades-elisao/catalogo/EstrategiaFormDialog.tsx` |
 | `TTL_SEGREDO_MS` | `60` | `supabase/functions/_shared/auth-guard.ts` |
 | `LIMITE_BUFFER` | `200` | `supabase/functions/_shared/console-persist.ts` |
-| … +112 linhas — lista completa em `context.json` | | |
+| … +116 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5096,6 +5124,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `toast.promise(new Promise((resolve) => setTimeout(resolve, 1500)), {` | `src/pages/bloqueios-duplicidade/DetailsDialog.tsx` |
 | `setTimeout(async () => { // Libera a trava ANTES do flush: uma nova falha dentro dele precisa // poder agendar a próxima tentativa. reenvioAgendado = null; try …` | `supabase/functions/_shared/console-persist.ts` |
 | `setTimeout(async () => { try { await flush(); } finally { agendado = null; resolve(); } }, 2000);` | `supabase/functions/_shared/console-persist.ts` |
+| `post(await cabecalhosAssinados(SEGREDO, CORPO, Date.now() - 10 * 60 * 1000))` | `supabase/functions/_shared/eventos-supply_test.ts` |
 | `"DELETE FROM public.alertas WHERE user_id = 42 AND created_at < now() - interval '90 days'",` | `supabase/functions/_shared/sql-write-guard_test.ts` |
 | `export const JANELA_TIMESTAMP_MS = 5 * 60 * 1000;` | `supabase/functions/_shared/webhook-auth.ts` |
 | `'x-webhook-timestamp': String(Date.now() - 10 * 60 * 1000),` | `supabase/functions/_shared/webhook-auth_test.ts` |
@@ -5185,6 +5214,11 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `AND a.created_at < now() - interval '1 minute'` | `supabase/migrations/20261208094000_fix_criterio_encerramento_watch_cron_failures.sql` |
 | `'liberada_em', v_chave.cadastrada_em + interval '24 hours');` | `supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql` |
 | `IF v_chave.cadastrada_em > now() - interval '24 hours' THEN` | `supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql` |
+| `else now() + least(power(2, greatest(e.tentativas, 1))::int, 64) * interval '1 minute' end,` | `supabase/migrations/20261214100000_promo_eventos.sql` |
+| `or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')` | `supabase/migrations/20261214100000_promo_eventos.sql` |
+| `else now() + least(power(2, greatest(e.tentativas, 1))::int, 64) * interval '1 minute' end,` | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
+| `or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')` | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
+| `and (t.status not in ('done', 'cancelled') or t.updated_at > now() - interval '30 days')` | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
 
 ### H.3 Limites de paginação
 
@@ -5634,7 +5668,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Não foi possível copiar o hash | `src/components/contabilidade/SpedEcdDownloadStep.tsx` |
 | ; import { Badge } from  | `src/components/contabilidade/SpedEcdPreviewDialog.tsx` |
 | ; import { Badge } from  | `src/components/contabilidade/SpedEcdWizard.tsx` |
-| … +900 linhas — lista completa em `context.json` | |
+| … +901 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6634,4 +6668,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | * Decide se uma query deve ser descartada na troca de empresa. | `src/hooks/useSelectiveEmpresaInvalidation.ts` |
 | Não bloqueia a UX — apenas avisa | `src/hooks/useSincronizarAnomaliaBitrix.ts` |
 | * "Voltar" semântico: usa navigate(-1) apenas quando a entrada anterior | `src/hooks/useSmartBack.ts` |
-| … +686 linhas — lista completa em `context.json` | |
+| … +688 linhas — lista completa em `context.json` | |

@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7acf11eb20a21febc0a11c3aaf47a87c11796f71",
+  "commit": "b245d1860ffbe5e1fba6949d0e39c38ebf65d5a2",
   "branch": "main",
-  "data_commit": "2026-12-08T08:58:50-03:00",
+  "data_commit": "2026-12-08T10:41:06-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "b245d18",
+    "data": "2026-12-08",
+    "assunto": "feat(contas-pagar): pedido de pagamento do Supply vira conta a pagar por parcela, com gatilho e crédito (RB-009, lote Fi"
+   },
+   {
+    "sha": "cfe3e38",
+    "data": "2026-12-08",
+    "assunto": "fix(ci): baseline de integridade inclui as tabelas de alçada e chave PIX da #772 (#837)"
+   },
    {
     "sha": "7acf11e",
     "data": "2026-12-08",
@@ -121,23 +131,13 @@
     "sha": "c407dbe",
     "data": "2026-12-07",
     "assunto": "fix: escopo por empresa nas 12 policies de papel global (gate_25) (#808)"
-   },
-   {
-    "sha": "9c34f73",
-    "data": "2026-12-07",
-    "assunto": "fix(financeiro): trava o PIX a fornecedor na chave validada e na alçada (#772)"
-   },
-   {
-    "sha": "7801d1e",
-    "data": "2026-12-07",
-    "assunto": "docs(qa): marca as etapas 025, 031, 041, 062, 067 e 069 como concluida (#806)"
    }
   ],
-  "arquivos_mudados_7d": 1047,
+  "arquivos_mudados_7d": 1064,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
-    "mudancas": 262
+    "mudancas": 260
    },
    {
     "pasta": "src/components/contabilidade",
@@ -145,10 +145,14 @@
    },
    {
     "pasta": "src/pages/tributario",
-    "mudancas": 173
+    "mudancas": 172
    },
    {
     "pasta": "src/components/ui",
+    "mudancas": 166
+   },
+   {
+    "pasta": "supabase/functions/_shared",
     "mudancas": 166
    },
    {
@@ -156,20 +160,16 @@
     "mudancas": 160
    },
    {
-    "pasta": "supabase/functions/_shared",
-    "mudancas": 156
-   },
-   {
     "pasta": "src/hooks/__tests__",
     "mudancas": 138
    },
    {
-    "pasta": "src/components/reforma-tributaria",
-    "mudancas": 118
+    "pasta": "src/lib/__tests__",
+    "mudancas": 117
    },
    {
-    "pasta": "src/lib/__tests__",
-    "mudancas": 116
+    "pasta": "src/components/reforma-tributaria",
+    "mudancas": 115
    },
    {
     "pasta": "src/components/tributario",
@@ -188,34 +188,38 @@
     "mudancas": 59
    },
    {
-    "pasta": "src/pages/admin",
-    "mudancas": 54
+    "pasta": "scripts/integrity/baseline",
+    "mudancas": 55
    },
    {
-    "pasta": "scripts/integrity/baseline",
-    "mudancas": 53
+    "pasta": "src/pages/admin",
+    "mudancas": 54
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
-    "mudancas": 23
+    "mudancas": 24
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
     "mudancas": 22
    },
    {
-    "arquivo": "bun.lock",
-    "mudancas": 18
+    "arquivo": "scripts/integrity/baseline/expected-policies.json",
+    "mudancas": 19
    },
    {
-    "arquivo": "scripts/integrity/baseline/expected-policies.json",
+    "arquivo": "bun.lock",
     "mudancas": 18
    },
    {
     "arquivo": "package.json",
     "mudancas": 17
+   },
+   {
+    "arquivo": "supabase/config.toml",
+    "mudancas": 10
    },
    {
     "arquivo": "docs/receitafederal/PLANO_100_ETAPAS_RT_RFB.md",
@@ -227,10 +231,6 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "supabase/config.toml",
     "mudancas": 9
    },
    {
@@ -270,6 +270,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "env.manifest.json",
+    "mudancas": 6
+   },
+   {
     "arquivo": "scripts/integrity/baseline/expected-crons.json",
     "mudancas": 6
    },
@@ -286,16 +290,12 @@
     "mudancas": 6
    },
    {
-    "arquivo": "supabase/functions/whatsapp-webhook/index.ts",
+    "arquivo": "supabase/functions/_shared/testing/contracts.registry.ts",
     "mudancas": 6
    },
    {
-    "arquivo": "e2e/error-states.e2e.ts",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "env.manifest.json",
-    "mudancas": 5
+    "arquivo": "supabase/functions/whatsapp-webhook/index.ts",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4666,
-  "arquivos_codigo": 3007,
-  "linhas_codigo": 525515,
+  "arquivos_total": 4681,
+  "arquivos_codigo": 3017,
+  "linhas_codigo": 526330,
   "rotas": 132,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -324,13 +324,13 @@
   "modulos": 132,
   "componentes": 1050,
   "hooks": 320,
-  "edge_functions": 115,
-  "tabelas": 324,
-  "migrations": 1134,
+  "edge_functions": 116,
+  "tabelas": 332,
+  "migrations": 1136,
   "cron_jobs": 34,
-  "testes": 796,
+  "testes": 798,
   "workflows": 20,
-  "scripts": 119,
+  "scripts": 120,
   "docs_md": 240
  },
  "por_pasta": {
@@ -542,6 +542,10 @@
    "arquivos": 1,
    "linhas": 916
   },
+  "scripts/check-promo-tarefas.mjs": {
+   "arquivos": 1,
+   "linhas": 88
+  },
   "scripts/ci": {
    "arquivos": 23,
    "linhas": 7131
@@ -708,7 +712,7 @@
   },
   "src/lib": {
    "arquivos": 528,
-   "linhas": 73529
+   "linhas": 73555
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -731,8 +735,8 @@
    "linhas": 1096
   },
   "supabase/functions": {
-   "arquivos": 325,
-   "linhas": 66163
+   "arquivos": 334,
+   "linhas": 66864
   },
   "supabase/tests": {
    "arquivos": 2,
@@ -854,8 +858,8 @@
   }
  ],
  "qualidade": {
-  "any": 374,
-  "console_log": 240,
+  "any": 378,
+  "console_log": 241,
   "ts_ignore": 2,
   "eslint_disable": 1,
   "todos": 11,
@@ -1135,7 +1139,10 @@
   "rpcs_sem_definicao": [
    "exec_sql",
    "get_cron_run_history",
-   "pg_try_advisory_lock"
+   "pg_try_advisory_lock",
+   "tarefas_api_atualizar",
+   "tarefas_api_listar",
+   "tarefas_processar_evento"
   ],
   "componentes_orfaos": [
    "src/components/admin/GateSegurancaCiPanel.tsx",

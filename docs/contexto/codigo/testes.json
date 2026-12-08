@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 796,
+ "total": 798,
  "por_tipo": {
   "contrato": 14,
   "e2e": 37,
   "pytest": 31,
-  "unit": 705
+  "unit": 706
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 134
+   "arquivos": 135
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -3775,7 +3775,7 @@
   {
    "arquivo": "src/lib/__tests__/edge-functions.security.test.ts",
    "tipo": "unit",
-   "linhas": 226,
+   "linhas": 229,
    "testa": [],
    "casos": 6
   },
@@ -4468,7 +4468,7 @@
   {
    "arquivo": "src/lib/arquitetura/__tests__/edge-functions-imports.test.ts",
    "tipo": "unit",
-   "linhas": 106,
+   "linhas": 129,
    "testa": [],
    "casos": 7
   },
@@ -6392,7 +6392,7 @@
   {
    "arquivo": "supabase/functions/_shared/create-handler-gate_test.ts",
    "tipo": "unit",
-   "linhas": 142,
+   "linhas": 145,
    "testa": [],
    "casos": 2
   },
@@ -6422,6 +6422,16 @@
     "supabase/functions/_shared/empresa-usuario.ts"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "supabase/functions/_shared/eventos-supply_test.ts",
+   "tipo": "unit",
+   "linhas": 144,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+    "supabase/functions/_shared/promo-tarefas/eventos.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "supabase/functions/_shared/http-errors_test.ts",
@@ -7348,6 +7358,7 @@
   "supabase/tests/sql/lint_function_repairs.test.sql",
   "supabase/tests/sql/notas_fiscais_totais_ibscbs.test.sql",
   "supabase/tests/sql/overloads.test.sql",
+  "supabase/tests/sql/pagamento_solicitado_supply.test.sql",
   "supabase/tests/sql/rls_multi_empresa.sql",
   "supabase/tests/sql/trava_pix_fornecedor.test.sql"
  ],
@@ -7987,6 +7998,8 @@
   "supabase/functions/_shared/obrigacoes/calendario.ts": 1,
   "supabase/functions/_shared/obrigacoes/catalogo.ts": 1,
   "supabase/functions/_shared/obrigacoes/conformidade.ts": 1,
+  "supabase/functions/_shared/promo-tarefas/assinatura.ts": 1,
+  "supabase/functions/_shared/promo-tarefas/eventos.ts": 1,
   "supabase/functions/_shared/rate-limit.ts": 2,
   "supabase/functions/_shared/resilience.ts": 1,
   "supabase/functions/_shared/rfb-dados-abertos.ts": 2,
@@ -8391,6 +8404,7 @@
    "enviar-convite-organizacao",
    "enviar-digest-conformidade",
    "enviar-relatorios-tributarios-agendados",
+   "eventos-inbox",
    "executar-fechamento-tributario",
    "executar-relatorios",
    "expert-agent",

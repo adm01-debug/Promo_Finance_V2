@@ -3,11 +3,11 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2877)",
-   "SQL (1210)",
+   "TypeScript (2886)",
+   "SQL (1215)",
    "Markdown (240)",
    "JSON (96)",
-   "JavaScript (86)",
+   "JavaScript (87)",
    "Python (46)",
    "Shell (29)",
    "YAML (26)"
@@ -1425,6 +1425,7 @@
    "OPENAI_API_KEY",
    "OPEN_FINANCE_CLIENT_ID",
    "OPEN_FINANCE_REDIRECT_URI",
+   "PROMO_EVENTOS_WEBHOOK_SECRETS",
    "PUBLIC_APP_URL",
    "REGUA_CRON_SECRET",
    "RESEND_API_KEY",
@@ -2069,6 +2070,7 @@
    "OPENAI_API_KEY",
    "OPEN_FINANCE_CLIENT_ID",
    "OPEN_FINANCE_CLIENT_SECRET",
+   "PROMO_EVENTOS_WEBHOOK_SECRETS",
    "REGUA_CRON_SECRET",
    "RESEND_API_KEY",
    "RESEND_FROM",
@@ -2103,6 +2105,7 @@
    "enviar-alerta-email",
    "enviar-bitrix24-tributario",
    "enviar-relatorios-tributarios-agendados",
+   "eventos-inbox",
    "executar-analise-preditiva",
    "executar-regua-cobranca",
    "executar-relatorios",
