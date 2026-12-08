@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "62bb1eb6c0f8cd8e8f5cdddf2032e956d31d09c2",
+  "sha": "23c5f51f401b7f6538097c78011ba3769a4bc5da",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-08 20:27 UTC",
-  "files_total": 4903,
-  "code_files": 4404,
-  "code_lines": 628881
+  "generated_at": "2026-12-08 23:08 UTC",
+  "files_total": 4904,
+  "code_files": 4405,
+  "code_lines": 628453
  },
  "version": "1.3.2",
- "facts_hash": "1c11401f46169b76",
+ "facts_hash": "ceee2df798bd174a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -343,7 +343,7 @@
   "languages": {
    ".ts": 1593,
    ".tsx": 1369,
-   ".sql": 1297,
+   ".sql": 1298,
    ".mjs": 83,
    ".py": 46,
    ".js": 16,
@@ -44261,7 +44261,7 @@
     "args": "_user_id uuid, _empresa_id uuid",
     "returns": "public.app_role",
     "lang": "sql",
-    "src": "supabase/migrations/20260422115506_cbaaf146-978a-4e25-b648-c3082816cf5e.sql",
+    "src": "supabase/migrations/20261210130000_policies_vocabulario_unico.sql",
     "security_definer": true,
     "search_path": true,
     "body": "SELECT role FROM public.user_empresas WHERE user_id = _user_id AND empresa_id = _empresa_id AND ativo = true LIMIT 1;",
@@ -47011,7 +47011,7 @@
     "src": "supabase/migrations/20261209160000_a7_colunas_inexistentes.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_uid uuid := (select auth.uid()); v_empresa uuid; v_found boolean; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'Acesso negado: autenticacao requerida'; END IF; IF p_conta_id IS NULL THEN RAISE EXCEPTION 'Conta nao informada'; END IF; SELECT true, cr.empresa_id INTO v_found, v_empresa FROM public.contas_receber cr WHERE cr.id = p_conta_id; IF NOT COALESCE(v_found, false) THEN RAISE EXCEPTION 'Conta a receber inexistente'; END IF; IF v_empresa IS NOT NULL AND NOT public.empresa_acessivel(v_empresa) THEN RAISE EXCEPTION 'Acesso negado a empresa da conta informada'; END IF; INSERT INTO public.logs_baixa_automatica ( empresa_id, user_id, conta_receber_id, resultado, mensagem, detalhes, c …",
+    "body": "DECLARE v_uid uuid := (select auth.uid()); v_empresa uuid; v_found boolean; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'Acesso negado: autenticacao requerida'; END IF; IF p_conta_id IS NULL THEN RAISE EXCEPTION 'Conta nao informada'; END IF; SELECT true, cr.empresa_id INTO v_found, v_empresa FROM public.contas_receber cr WHERE cr.id = p_conta_id; IF NOT COALESCE(v_found, false) THEN RAISE EXCEPTION 'Conta a receber inexistente'; END IF; IF v_empresa IS NOT NULL AND NOT public.empresa_acessivel(v_empresa) THEN RAISE EXCEPTION 'Acesso negado a empresa da conta informada'; END IF; INSERT INTO public.logs_baixa_automatica ( user_id, conta_receber_id, resultado, mensagem, detalhes, created_at ) …",
     "raises": [
      "Acesso negado: autenticacao requerida",
      "Conta nao informada",
@@ -57098,6 +57098,7 @@
    "supabase/migrations/20261214002000_remove_gerar_lancamento_contabil_automatico.sql",
    "supabase/migrations/20261214100000_promo_eventos.sql",
    "supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql",
+   "supabase/migrations/20261214100200_revoga_execute_confirmar_conciliacao.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
@@ -66023,6 +66024,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "user_role_in_empresa",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261210130000_policies_vocabulario_unico.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "user_role_in_empresa",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261210130000_policies_vocabulario_unico.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "private.contas_pagar_transicao_status",
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
@@ -66595,6 +66612,22 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "confirmar_conciliacao",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261214100200_revoga_execute_confirmar_conciliacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "confirmar_conciliacao",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261214100200_revoga_execute_confirmar_conciliacao.sql"
    },
    {
     "kind": "revoke",
@@ -78611,7 +78644,7 @@
   {
    "module": "scripts",
    "files": 176,
-   "lines": 55008,
+   "lines": 54506,
    "tables": [
     "9comeca_com_digito",
     "a",
@@ -80456,8 +80489,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1211,
-   "lines": 96400,
+   "files": 1212,
+   "lines": 96474,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -177526,7 +177559,7 @@
     "args": "_user_id uuid, _empresa_id uuid",
     "returns": "public.app_role",
     "lang": "sql",
-    "src": "supabase/migrations/20260422115506_cbaaf146-978a-4e25-b648-c3082816cf5e.sql",
+    "src": "supabase/migrations/20261210130000_policies_vocabulario_unico.sql",
     "security_definer": true,
     "search_path": true,
     "body": "SELECT role FROM public.user_empresas WHERE user_id = _user_id AND empresa_id = _empresa_id AND ativo = true LIMIT 1;",
@@ -180276,7 +180309,7 @@
     "src": "supabase/migrations/20261209160000_a7_colunas_inexistentes.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_uid uuid := (select auth.uid()); v_empresa uuid; v_found boolean; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'Acesso negado: autenticacao requerida'; END IF; IF p_conta_id IS NULL THEN RAISE EXCEPTION 'Conta nao informada'; END IF; SELECT true, cr.empresa_id INTO v_found, v_empresa FROM public.contas_receber cr WHERE cr.id = p_conta_id; IF NOT COALESCE(v_found, false) THEN RAISE EXCEPTION 'Conta a receber inexistente'; END IF; IF v_empresa IS NOT NULL AND NOT public.empresa_acessivel(v_empresa) THEN RAISE EXCEPTION 'Acesso negado a empresa da conta informada'; END IF; INSERT INTO public.logs_baixa_automatica ( empresa_id, user_id, conta_receber_id, resultado, mensagem, detalhes, c …",
+    "body": "DECLARE v_uid uuid := (select auth.uid()); v_empresa uuid; v_found boolean; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'Acesso negado: autenticacao requerida'; END IF; IF p_conta_id IS NULL THEN RAISE EXCEPTION 'Conta nao informada'; END IF; SELECT true, cr.empresa_id INTO v_found, v_empresa FROM public.contas_receber cr WHERE cr.id = p_conta_id; IF NOT COALESCE(v_found, false) THEN RAISE EXCEPTION 'Conta a receber inexistente'; END IF; IF v_empresa IS NOT NULL AND NOT public.empresa_acessivel(v_empresa) THEN RAISE EXCEPTION 'Acesso negado a empresa da conta informada'; END IF; INSERT INTO public.logs_baixa_automatica ( user_id, conta_receber_id, resultado, mensagem, detalhes, created_at ) …",
     "raises": [
      "Acesso negado: autenticacao requerida",
      "Conta nao informada",
@@ -193494,6 +193527,7 @@
    "supabase/migrations/20261209140000_a018_reprocessar_fila_cobrancas.sql",
    "supabase/migrations/20261209150000_029_truncate_authenticated.sql",
    "supabase/migrations/20261209200000_duplicidade_motor_sem_cnpj_e_policy.sql",
+   "supabase/migrations/20261210130000_policies_vocabulario_unico.sql",
    "supabase/migrations/20261211090000_idx_contas_pagar_sem_fornecedor.sql",
    "supabase/migrations/20261211091000_maquinas_estado_titulos.sql",
    "supabase/migrations/20261211110000_fecha_execute_funcoes_manutencao.sql",
@@ -193503,6 +193537,7 @@
    "supabase/migrations/20261213130000_secdef_superficie_exec_gate28.sql",
    "supabase/migrations/20261214100000_promo_eventos.sql",
    "supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql",
+   "supabase/migrations/20261214100200_revoga_execute_confirmar_conciliacao.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
@@ -202446,6 +202481,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "user_role_in_empresa",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261210130000_policies_vocabulario_unico.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "user_role_in_empresa",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261210130000_policies_vocabulario_unico.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "private.contas_pagar_transicao_status",
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
@@ -203018,6 +203069,22 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "confirmar_conciliacao",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261214100200_revoga_execute_confirmar_conciliacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "confirmar_conciliacao",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261214100200_revoga_execute_confirmar_conciliacao.sql"
    },
    {
     "kind": "revoke",
@@ -214110,7 +214177,7 @@
   },
   "scripts/security/test-canonical-db-gates.mjs": {
    "path": "scripts/security/test-canonical-db-gates.mjs",
-   "lines": 1707,
+   "lines": 1205,
    "exports": [
     "const EXPECTED_PROJECT_REF",
     "const REQUIRED_MIGRATIONS",
@@ -296506,7 +296573,7 @@
   },
   "supabase/migrations/20261209110000_100_67_policies_to_public_e_tmp_probe.sql": {
    "path": "supabase/migrations/20261209110000_100_67_policies_to_public_e_tmp_probe.sql",
-   "lines": 64,
+   "lines": 71,
    "side_effects": [
     "asaas"
    ]
@@ -296532,7 +296599,7 @@
   },
   "supabase/migrations/20261209160000_a7_colunas_inexistentes.sql": {
    "path": "supabase/migrations/20261209160000_a7_colunas_inexistentes.sql",
-   "lines": 275
+   "lines": 300
   },
   "supabase/migrations/20261209170000_fix_audit_tributario_cast.sql": {
    "path": "supabase/migrations/20261209170000_fix_audit_tributario_cast.sql",
@@ -296572,10 +296639,11 @@
   },
   "supabase/migrations/20261210130000_policies_vocabulario_unico.sql": {
    "path": "supabase/migrations/20261210130000_policies_vocabulario_unico.sql",
-   "lines": 124,
+   "lines": 140,
    "side_effects": [
     "asaas"
-   ]
+   ],
+   "uses_service_role": true
   },
   "supabase/migrations/20261211090000_idx_contas_pagar_sem_fornecedor.sql": {
    "path": "supabase/migrations/20261211090000_idx_contas_pagar_sem_fornecedor.sql",
@@ -296694,6 +296762,11 @@
   "supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql": {
    "path": "supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql",
    "lines": 717,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261214100200_revoga_execute_confirmar_conciliacao.sql": {
+   "path": "supabase/migrations/20261214100200_revoga_execute_confirmar_conciliacao.sql",
+   "lines": 26,
    "uses_service_role": true
   },
   "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql": {
@@ -296867,10 +296940,25 @@
   }
  },
  "git": {
-  "sha": "62bb1eb6c0f8cd8e8f5cdddf2032e956d31d09c2",
+  "sha": "23c5f51f401b7f6538097c78011ba3769a4bc5da",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "23c5f51",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "fix(migrations): tres migrations do ledger nao rodavam em producao (#843)",
+    "files": [
+     "scripts/integrity/baseline/expected-policies.json",
+     "scripts/integrity/baseline/schema-counts.json",
+     "scripts/security/test-canonical-db-gates.mjs",
+     "supabase/migrations/20261209110000_100_67_policies_to_public_e_tmp_probe.sql",
+     "supabase/migrations/20261209160000_a7_colunas_inexistentes.sql",
+     "supabase/migrations/20261210130000_policies_vocabulario_unico.sql",
+     "supabase/migrations/20261214100200_revoga_execute_confirmar_conciliacao.sql"
+    ]
+   },
    {
     "sha": "62bb1eb",
     "date": "2026-12-08",
@@ -297767,29 +297855,17 @@
      "src/hooks/useNotasFiscaisOCRGestao.ts",
      "src/hooks/useProcessarNFOCR.ts"
     ]
-   },
-   {
-    "sha": "eb7540b",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat: detalhe por tributo na simulação de elisão fiscal (#809)",
-    "files": [
-     "src/components/contabilidade/elisao/ElisaoFiscalTab.tsx",
-     "src/components/contabilidade/elisao/NovaSimulacaoElisaoDialog.tsx",
-     "src/components/contabilidade/elisao/SimuladorTab.tsx",
-     "src/components/contabilidade/elisao/TributosDetalhadosCenario.tsx",
-     "src/components/contabilidade/elisao/__tests__/nova-simulacao-elisao.test.tsx",
-     "src/components/contabilidade/elisao/__tests__/simulador-tab.test.tsx",
-     "src/components/contabilidade/elisao/__tests__/tributos-detalhados-cenario.test.tsx",
-     "src/hooks/__tests__/useTributosDetalhadosSimulacao.test.tsx",
-     "src/hooks/useTributosDetalhadosSimulacao.ts",
-     "src/lib/contabilidade/__tests__/tributos-detalhados.test.ts",
-     "src/lib/contabilidade/tributos-detalhados.ts",
-     "supabase/migrations/20261213120000_simulacao_tributos_detalhados_policy_empresa.sql"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "scripts/integrity/baseline/expected-policies.json",
+    3
+   ],
+   [
+    "scripts/integrity/baseline/schema-counts.json",
+    3
+   ],
    [
     ".gitleaks.toml",
     3
@@ -297807,19 +297883,27 @@
     3
    ],
    [
+    "scripts/security/test-canonical-db-gates.mjs",
+    2
+   ],
+   [
+    "supabase/migrations/20261209110000_100_67_policies_to_public_e_tmp_probe.sql",
+    2
+   ],
+   [
+    "supabase/migrations/20261209160000_a7_colunas_inexistentes.sql",
+    2
+   ],
+   [
+    "supabase/migrations/20261210130000_policies_vocabulario_unico.sql",
+    2
+   ],
+   [
     "supabase/migrations/20261205000200_reconciliar_titulos_quitados_sem_valor.sql",
     2
    ],
    [
     "scripts/integrity/18_drift_indices.sql",
-    2
-   ],
-   [
-    "scripts/integrity/baseline/expected-policies.json",
-    2
-   ],
-   [
-    "scripts/integrity/baseline/schema-counts.json",
     2
    ],
    [
@@ -297852,22 +297936,6 @@
    ],
    [
     "src/components/admin/telemetry/RegrasAlertaPanel.tsx",
-    2
-   ],
-   [
-    "src/components/admin/telemetry/__tests__/RegrasAlertaPanel.test.tsx",
-    2
-   ],
-   [
-    "src/components/contas-pagar/ContaPagarForm.tsx",
-    2
-   ],
-   [
-    "src/components/contas-receber/ContaReceberForm.tsx",
-    2
-   ],
-   [
-    "src/components/empresas/EmpresaForm.tsx",
     2
    ]
   ]

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "62bb1eb6c0f8cd8e8f5cdddf2032e956d31d09c2",
+  "commit": "23c5f51f401b7f6538097c78011ba3769a4bc5da",
   "branch": "main",
-  "data_commit": "2026-12-08T17:24:14-03:00",
+  "data_commit": "2026-12-08T20:01:22-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "23c5f51",
+    "data": "2026-12-08",
+    "assunto": "fix(migrations): tres migrations do ledger nao rodavam em producao (#843)"
+   },
    {
     "sha": "62bb1eb",
     "data": "2026-12-08",
@@ -126,14 +131,9 @@
     "sha": "051414a",
     "data": "2026-12-07",
     "assunto": "fix: processar-nf-ocr grava só colunas reais e envia empresa_id do Contas a Pagar (#816)"
-   },
-   {
-    "sha": "bace51d",
-    "data": "2026-12-07",
-    "assunto": "fix(conciliacao): lanca a movimentacao do dinheiro conciliado e corrige 5 bugs do valor pago (#784)"
    }
   ],
-  "arquivos_mudados_7d": 1414,
+  "arquivos_mudados_7d": 1415,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "scripts/integrity/baseline",
-    "mudancas": 59
+    "mudancas": 61
    },
    {
     "pasta": "src/pages/admin",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "scripts/integrity/baseline/expected-policies.json",
-    "mudancas": 20
+    "mudancas": 21
    },
    {
     "arquivo": "bun.lock",
@@ -262,6 +262,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "scripts/security/test-canonical-db-gates.mjs",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/components/layout/sidebar/SidebarNavGroups.tsx",
     "mudancas": 7
    },
@@ -290,10 +294,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "scripts/security/test-canonical-db-gates.mjs",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/components/auth/ProtectedRoute.tsx",
     "mudancas": 6
    }
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4869,
+  "arquivos_total": 4870,
   "arquivos_codigo": 3106,
-  "linhas_codigo": 540748,
+  "linhas_codigo": 540246,
   "rotas": 132,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -326,7 +326,7 @@
   "hooks": 324,
   "edge_functions": 118,
   "tabelas": 338,
-  "migrations": 1211,
+  "migrations": 1212,
   "cron_jobs": 35,
   "testes": 857,
   "workflows": 20,
@@ -644,7 +644,7 @@
   },
   "scripts/security": {
    "arquivos": 19,
-   "linhas": 6665
+   "linhas": 6163
   },
   "scripts/simular-observabilidade-digest.ts": {
    "arquivos": 1,
@@ -777,10 +777,6 @@
    "linhas": 1925
   },
   {
-   "arquivo": "scripts/security/test-canonical-db-gates.mjs",
-   "linhas": 1706
-  },
-  {
    "arquivo": "supabase/functions/asaas-proxy/index.ts",
    "linhas": 1500
   },
@@ -795,6 +791,10 @@
   {
    "arquivo": "supabase/functions/scim-server/index.ts",
    "linhas": 1219
+  },
+  {
+   "arquivo": "scripts/security/test-canonical-db-gates.mjs",
+   "linhas": 1204
   },
   {
    "arquivo": "scripts/automation.mjs",

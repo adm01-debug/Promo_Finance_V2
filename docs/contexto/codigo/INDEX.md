@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `62bb1eb6c0f8cd8e8f5cdddf2032e956d31d09c2` (2026-12-08T17:24:14-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `23c5f51f401b7f6538097c78011ba3769a4bc5da` (2026-12-08T20:01:22-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2963), SQL (1297), Markdown (245), JSON (102), JavaScript (100), Python (46), Shell (29), YAML (26)
+- linguagens: TypeScript (2963), SQL (1298), Markdown (245), JSON (102), JavaScript (100), Python (46), Shell (29), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4869 |
+| arquivos_total | 4870 |
 | arquivos_codigo | 3106 |
-| linhas_codigo | 540748 |
+| linhas_codigo | 540246 |
 | rotas | 132 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 324 |
 | edge_functions | 118 |
 | tabelas | 338 |
-| migrations | 1211 |
+| migrations | 1212 |
 | cron_jobs | 35 |
 | testes | 857 |
 | workflows | 20 |
@@ -487,9 +487,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. Neste repo NÃO execute `graphify update .` (proibido por AGENTS.md, seção Graphify). O fluxo autorizado é o piloto: `npm run graphify:pilot`, ou `npm run graphify:analyze -- --profile NOME` (revise antes com `npm run graphify:inventory -- --profile NOME`). Resultados privados em graphify-out/piloto-*/; consulte apenas grafo cuja evidencia.json tenha piloto validado e hashes compatíveis com os arquivos atuais.
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- scripts/integrity/baseline/schema-counts.json (25)
+- scripts/integrity/baseline/schema-counts.json (26)
 - docs/qa/05-PROGRESSO.md (23)
-- scripts/integrity/baseline/expected-policies.json (20)
+- scripts/integrity/baseline/expected-policies.json (21)
 - bun.lock (19)
 - package.json (18)
 - supabase/config.toml (11)
@@ -664,6 +664,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-08 `23c5f51` fix(migrations): tres migrations do ledger nao rodavam em producao (#843)
 - 2026-12-08 `62bb1eb` fix(migrations): push nao morre no trigger quebrado de duplicidade (#841)
 - 2026-12-08 `08eaf64` fix(gate26/36): baseline de schema e indice de idempotencia (#842)
 - 2026-12-08 `2d1ea6a` fix(migrations): retira versao duplicada 20261201160000 do caminho aplicado (#840)
@@ -678,7 +679,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-08 `e8e75d9` fix: índice da FK logs_baixa_automatica.conta_receber_id (#759)
 - 2026-12-08 `b236fa0` chore: traz para o repo as 7 migrations que só existiam em produção (#768)
 - 2026-12-07 `f60512e` chore(deps): sobe cinco dependencias minor/patch e regenera o bun.lock no formato que o CI le (#835)
-- 2026-12-07 `a5d41d9` fix: sso-callback grava group_name em sso_user_groups (#833)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
