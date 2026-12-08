@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore: traz para o repo as 7 migrations que só existiam em produção (#768)",
    "chore(deps): sobe cinco dependencias minor/patch e regenera o bun.lock no formato que o CI le (#835)",
    "fix: sso-callback grava group_name em sso_user_groups (#833)",
    "feat: aba \"Eventos\" na Central de Segurança lendo security_audit_logs (somente admin) (#822)",
-   "feat: regime tributário e reduções CBS/IBS por empresa em Incentivos Fiscais (#821)",
-   "feat: aba Grupos SSO dos usuários (leitura) em Admin SSO (#823)"
+   "feat: regime tributário e reduções CBS/IBS por empresa em Incentivos Fiscais (#821)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

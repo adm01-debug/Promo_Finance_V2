@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f60512e66c433ac52185bf8091da010ec497f386",
+  "commit": "b236fa0f016bd9eaa753ae0eeef7443ef82dff60",
   "branch": "main",
-  "data_commit": "2026-12-07T19:42:30-03:00",
+  "data_commit": "2026-12-08T08:53:25-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "b236fa0",
+    "data": "2026-12-08",
+    "assunto": "chore: traz para o repo as 7 migrations que só existiam em produção (#768)"
+   },
    {
     "sha": "f60512e",
     "data": "2026-12-07",
@@ -126,14 +131,9 @@
     "sha": "9db3c82",
     "data": "2026-12-07",
     "assunto": "fix(security): remove do baseline as 2 entradas obsoletas de frontend_error_logs (#780)"
-   },
-   {
-    "sha": "c83d352",
-    "data": "2026-12-07",
-    "assunto": "docs(auditoria): registro exaustivo das 42 branches e das 9 workflows fantasma (#785)"
    }
   ],
-  "arquivos_mudados_7d": 1288,
+  "arquivos_mudados_7d": 1033,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4649,
+  "arquivos_total": 4656,
   "arquivos_codigo": 3001,
   "linhas_codigo": 524848,
   "rotas": 132,
@@ -326,8 +326,8 @@
   "hooks": 319,
   "edge_functions": 114,
   "tabelas": 323,
-  "migrations": 1123,
-  "cron_jobs": 30,
+  "migrations": 1130,
+  "cron_jobs": 34,
   "testes": 794,
   "workflows": 20,
   "scripts": 119,
@@ -1133,7 +1133,6 @@
    "whatsapp_conversas"
   ],
   "rpcs_sem_definicao": [
-   "criar_acordo_parcelamento",
    "exec_sql",
    "get_cron_run_history",
    "pg_try_advisory_lock"

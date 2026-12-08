@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f60512e66c433ac52185bf8091da010ec497f386",
+  "sha": "b236fa0f016bd9eaa753ae0eeef7443ef82dff60",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-07 23:06 UTC",
-  "files_total": 4685,
-  "code_files": 4201,
-  "code_lines": 602629
+  "generated_at": "2026-12-08 12:02 UTC",
+  "files_total": 4692,
+  "code_files": 4208,
+  "code_lines": 603176
  },
  "version": "1.3.2",
- "facts_hash": "eb291c96aec8bda9",
+ "facts_hash": "a46a9c884bfe498c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -342,7 +342,7 @@
   "languages": {
    ".ts": 1537,
    ".tsx": 1334,
-   ".sql": 1199,
+   ".sql": 1206,
    ".mjs": 69,
    ".py": 46,
    ".js": 16,
@@ -42998,17 +42998,27 @@
     ]
    },
    "watch_cron_failures": {
-    "args": "",
+    "args": "p_lookback_minutes integer DEFAULT 90, p_stale_hours integer DEFAULT 36",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260831153000_corrigir_12_erros_lint_funcoes.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "DECLARE v_falhas integer; BEGIN SELECT count(*) INTO v_falhas FROM public.cron_job_logs WHERE success IS FALSE AND created_at > now() - interval '24 hours'; RETURN jsonb_build_object( 'failures_24h', v_falhas, 'checked_at', now() ); END",
+    "src": "supabase/migrations/20261208094000_fix_criterio_encerramento_watch_cron_failures.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_lookback integer := LEAST(GREATEST(COALESCE(p_lookback_minutes, 90), 5), 10080); v_stale integer := LEAST(GREATEST(COALESCE(p_stale_hours, 36), 2), 720); v_fail integer := 0; v_stalled integer := 0; v_nunca integer := 0; v_resolv integer := 0; v_started timestamptz := clock_timestamp(); BEGIN WITH falhas AS ( SELECT j.jobname, count(*)::numeric AS total, max(d.end_time) AS ultima, (array_agg(d.return_message ORDER BY d.start_time DESC))[1] AS msg FROM cron.job_run_details d JOIN cron.job j ON j.jobid = d.jobid WHERE d.status = 'failed' AND d.start_time >= now() - make_interval(mins => v_lookback) GROUP BY j.jobname ), ins AS ( INSERT INTO public.performance_alerts (source, alert_ke …",
     "raises": [],
     "tables": [
-     "cron_job_logs",
-     "v_falhas"
+     "base",
+     "cron",
+     "falhas",
+     "fechados",
+     "ins",
+     "ins2",
+     "ins3",
+     "performance_alerts",
+     "ultimo_ok",
+     "v_fail",
+     "v_resolv",
+     "v_stalled"
     ]
    },
    "get_performance_alerts": {
@@ -43913,10 +43923,10 @@
     "args": "",
     "returns": "integer",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql",
+    "src": "supabase/migrations/20261208090000_fix_total_gerado_por_recorrente.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "DECLARE v_rec RECORD; v_data DATE; v_limite DATE := CURRENT_DATE + INTERVAL '30 days'; v_criadas INTEGER := 0; v_ref DATE; v_dia INTEGER; v_intervalo INTERVAL; BEGIN FOR v_rec IN SELECT * FROM public.pagamentos_recorrentes WHERE ativo AND data_inicio <= v_limite AND (data_fim IS NULL OR data_fim >= CURRENT_DATE) LOOP v_intervalo := CASE v_rec.frequencia WHEN 'semanal' THEN INTERVAL '7 days' WHEN 'quinzenal' THEN INTERVAL '15 days' WHEN 'mensal' THEN INTERVAL '1 month' WHEN 'bimestral' THEN INTERVAL '2 months' WHEN 'trimestral' THEN INTERVAL '3 months' WHEN 'semestral' THEN INTERVAL '6 months' ELSE INTERVAL '1 year' END; v_ref := COALESCE(v_rec.proxima_geracao, v_rec.data_inicio); WHILE v_ref …",
+    "body": "DECLARE v_rec RECORD; v_data DATE; v_limite DATE := CURRENT_DATE + INTERVAL '30 days'; v_criadas INTEGER := 0; v_criadas_rec INTEGER; v_ref DATE; v_dia INTEGER; v_intervalo INTERVAL; BEGIN FOR v_rec IN SELECT * FROM public.pagamentos_recorrentes WHERE ativo AND data_inicio <= v_limite AND (data_fim IS NULL OR data_fim >= CURRENT_DATE) LOOP v_criadas_rec := 0; v_intervalo := CASE v_rec.frequencia WHEN 'semanal' THEN INTERVAL '7 days' WHEN 'quinzenal' THEN INTERVAL '15 days' WHEN 'mensal' THEN INTERVAL '1 month' WHEN 'bimestral' THEN INTERVAL '2 months' WHEN 'trimestral' THEN INTERVAL '3 months' WHEN 'semestral' THEN INTERVAL '6 months' ELSE INTERVAL '1 year' END; v_ref := COALESCE(v_rec.proxi …",
     "raises": [],
     "tables": [
      "contas_pagar",
@@ -44864,6 +44874,31 @@
      "Quem solicitou o pedido não pode aprovar o próprio pedido (segregação de funções)."
     ],
     "tables": []
+   },
+   "criar_acordo_parcelamento": {
+    "args": "p_empresa_id uuid, p_acordo jsonb, p_parcelas jsonb, p_contas_receber_ids uuid[]",
+    "returns": "acordos_parcelamento",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261205180000_rpc_criar_acordo_parcelamento.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE v_acordo public.acordos_parcelamento; v_numero text; v_parcelas integer := COALESCE(jsonb_array_length(COALESCE(p_parcelas, '[]'::jsonb)), 0); v_linhas integer; v_esperado integer; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'not_authenticated' USING ERRCODE = '42501'; END IF; IF NOT public.empresa_acessivel(p_empresa_id) THEN RAISE EXCEPTION 'forbidden_empresa_access' USING ERRCODE = '42501'; END IF; IF p_acordo IS NULL OR jsonb_typeof(p_acordo) <> 'object' THEN RAISE EXCEPTION 'acordo_invalido' USING ERRCODE = '22023'; END IF; IF v_parcelas = 0 THEN RAISE EXCEPTION 'acordo_sem_parcelas' USING ERRCODE = '22023'; END IF; v_numero := public.gerar_numero_acordo(); INSERT INTO publ …",
+    "raises": [
+     "not_authenticated",
+     "forbidden_empresa_access",
+     "acordo_invalido",
+     "acordo_sem_parcelas",
+     "acordo_nao_gravado: % linhas",
+     "parcelas_nao_gravadas: % de % linhas",
+     "contas_nao_marcadas: % de % linhas"
+    ],
+    "tables": [
+     "acordos_parcelamento",
+     "contas_receber",
+     "jsonb_array_elements",
+     "parcelas_acordo",
+     "v_acordo"
+    ]
    },
    "get_isolamento_tenant_findings": {
     "args": "",
@@ -51466,6 +51501,30 @@
     "schedule": "5 * * * *",
     "body": "SELECT net.http_post( url := 'https://bwwbeyolnnzppeuhgkcd.supabase.co/functions/v1/enviar-relatorios-tributarios-agendados', headers := jsonb_build_object( 'Content-Type', 'application/json', 'x-cron-secret', ( SELECT valor FROM public.integration_secrets WHERE chave = 'relatorios_tributarios_cron' …",
     "src": "supabase/migrations/20261126122000_cron_tributarios_alertas_relatorios.sql"
+   },
+   {
+    "job": "p13-health-score-diario",
+    "schedule": "0 7 * * *",
+    "body": "SELECT net.http_post( url := 'https://bwwbeyolnnzppeuhgkcd.supabase.co/functions/v1/calcular-health-score-operacional', headers := jsonb_build_object( 'Content-Type', 'application/json', 'Authorization', 'Bearer ' || (SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = 'anon_key' LIMIT …",
+    "src": "supabase/migrations/20261208091000_agenda_p13_health_score.sql"
+   },
+   {
+    "job": "p13-detectar-anomalias",
+    "schedule": "*/30 * * * *",
+    "body": "SELECT net.http_post( url := 'https://bwwbeyolnnzppeuhgkcd.supabase.co/functions/v1/detectar-anomalias-financeiras', headers := jsonb_build_object( 'Content-Type', 'application/json', 'Authorization', 'Bearer ' || (SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = 'anon_key' LIMIT 1) …",
+    "src": "supabase/migrations/20261208092000_agenda_p13_restantes.sql"
+   },
+   {
+    "job": "p13-gerar-acoes-recomendadas",
+    "schedule": "0 6 * * *",
+    "body": "SELECT net.http_post( url := 'https://bwwbeyolnnzppeuhgkcd.supabase.co/functions/v1/gerar-acoes-recomendadas', headers := jsonb_build_object( 'Content-Type', 'application/json', 'Authorization', 'Bearer ' || (SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = 'anon_key' LIMIT 1), 'x-c …",
+    "src": "supabase/migrations/20261208092000_agenda_p13_restantes.sql"
+   },
+   {
+    "job": "p13-resumo-executivo-semanal",
+    "schedule": "0 18 * * 0",
+    "body": "SELECT net.http_post( url := 'https://bwwbeyolnnzppeuhgkcd.supabase.co/functions/v1/gerar-resumo-executivo-semanal', headers := jsonb_build_object( 'Content-Type', 'application/json', 'Authorization', 'Bearer ' || (SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = 'anon_key' LIMIT 1) …",
+    "src": "supabase/migrations/20261208092000_agenda_p13_restantes.sql"
    }
   ],
   "views": {
@@ -52685,6 +52744,13 @@
    "supabase/migrations/20261203190000_rls_ocr_e_fechamentos_exige_papel.sql",
    "supabase/migrations/20261203233000_rls_clientes_escrita_exige_papel.sql",
    "supabase/migrations/20261205080000_conta_manual_lanca_movimentacao.sql",
+   "supabase/migrations/20261205180000_rpc_criar_acordo_parcelamento.sql",
+   "supabase/migrations/20261208090000_fix_total_gerado_por_recorrente.sql",
+   "supabase/migrations/20261208091000_agenda_p13_health_score.sql",
+   "supabase/migrations/20261208092000_agenda_p13_restantes.sql",
+   "supabase/migrations/20261208093000_remove_cron_fantasma_digest.sql",
+   "supabase/migrations/20261208094000_fix_criterio_encerramento_watch_cron_failures.sql",
+   "supabase/migrations/20261208100000_gate26_remover_tmp_probe_045.sql",
    "supabase/migrations/20261208120000_rpc_admin_isolamento_tenant.sql",
    "supabase/migrations/20261208130000_rls_escopo_empresa_bling_logs_overlay_auditoria.sql",
    "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql",
@@ -61187,6 +61253,70 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "criar_acordo_parcelamento",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261205180000_rpc_criar_acordo_parcelamento.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "criar_acordo_parcelamento",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261205180000_rpc_criar_acordo_parcelamento.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "criar_acordo_parcelamento",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261205180000_rpc_criar_acordo_parcelamento.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "gerar_contas_recorrentes",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261208090000_fix_total_gerado_por_recorrente.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "gerar_contas_recorrentes",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261208090000_fix_total_gerado_por_recorrente.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "gerar_contas_recorrentes",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261208090000_fix_total_gerado_por_recorrente.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "watch_cron_failures",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261208094000_fix_criterio_encerramento_watch_cron_failures.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "watch_cron_failures",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261208094000_fix_criterio_encerramento_watch_cron_failures.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "get_isolamento_tenant_findings",
     "objkind": "function",
     "roles": "PUBLIC, anon",
@@ -62211,6 +62341,41 @@
     "function": "fn_sync_valor_pago_movimentacao",
     "msg": "movimentacao vinculada a conta_receber de outra empresa (%)",
     "src": "supabase/migrations/20261205080000_conta_manual_lanca_movimentacao.sql"
+   },
+   {
+    "function": "criar_acordo_parcelamento",
+    "msg": "not_authenticated",
+    "src": "supabase/migrations/20261205180000_rpc_criar_acordo_parcelamento.sql"
+   },
+   {
+    "function": "criar_acordo_parcelamento",
+    "msg": "forbidden_empresa_access",
+    "src": "supabase/migrations/20261205180000_rpc_criar_acordo_parcelamento.sql"
+   },
+   {
+    "function": "criar_acordo_parcelamento",
+    "msg": "acordo_invalido",
+    "src": "supabase/migrations/20261205180000_rpc_criar_acordo_parcelamento.sql"
+   },
+   {
+    "function": "criar_acordo_parcelamento",
+    "msg": "acordo_sem_parcelas",
+    "src": "supabase/migrations/20261205180000_rpc_criar_acordo_parcelamento.sql"
+   },
+   {
+    "function": "criar_acordo_parcelamento",
+    "msg": "acordo_nao_gravado: % linhas",
+    "src": "supabase/migrations/20261205180000_rpc_criar_acordo_parcelamento.sql"
+   },
+   {
+    "function": "criar_acordo_parcelamento",
+    "msg": "parcelas_nao_gravadas: % de % linhas",
+    "src": "supabase/migrations/20261205180000_rpc_criar_acordo_parcelamento.sql"
+   },
+   {
+    "function": "criar_acordo_parcelamento",
+    "msg": "contas_nao_marcadas: % de % linhas",
+    "src": "supabase/migrations/20261205180000_rpc_criar_acordo_parcelamento.sql"
    },
    {
     "function": "get_isolamento_tenant_findings",
@@ -74501,8 +74666,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1123,
-   "lines": 87575,
+   "files": 1130,
+   "lines": 88122,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -127807,6 +127972,10 @@
     "line": "v_esc := public.escalate_stale_integrity_alerts(interval '24 hours');"
    },
    {
+    "file": "supabase/migrations/20261208094000_fix_criterio_encerramento_watch_cron_failures.sql",
+    "line": "AND a.created_at < now() - interval '1 minute'"
+   },
+   {
     "file": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql",
     "line": "'liberada_em', v_chave.cadastrada_em + interval '24 hours');"
    },
@@ -169142,17 +169311,27 @@
     ]
    },
    "watch_cron_failures": {
-    "args": "",
+    "args": "p_lookback_minutes integer DEFAULT 90, p_stale_hours integer DEFAULT 36",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260831153000_corrigir_12_erros_lint_funcoes.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "DECLARE v_falhas integer; BEGIN SELECT count(*) INTO v_falhas FROM public.cron_job_logs WHERE success IS FALSE AND created_at > now() - interval '24 hours'; RETURN jsonb_build_object( 'failures_24h', v_falhas, 'checked_at', now() ); END",
+    "src": "supabase/migrations/20261208094000_fix_criterio_encerramento_watch_cron_failures.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_lookback integer := LEAST(GREATEST(COALESCE(p_lookback_minutes, 90), 5), 10080); v_stale integer := LEAST(GREATEST(COALESCE(p_stale_hours, 36), 2), 720); v_fail integer := 0; v_stalled integer := 0; v_nunca integer := 0; v_resolv integer := 0; v_started timestamptz := clock_timestamp(); BEGIN WITH falhas AS ( SELECT j.jobname, count(*)::numeric AS total, max(d.end_time) AS ultima, (array_agg(d.return_message ORDER BY d.start_time DESC))[1] AS msg FROM cron.job_run_details d JOIN cron.job j ON j.jobid = d.jobid WHERE d.status = 'failed' AND d.start_time >= now() - make_interval(mins => v_lookback) GROUP BY j.jobname ), ins AS ( INSERT INTO public.performance_alerts (source, alert_ke …",
     "raises": [],
     "tables": [
-     "cron_job_logs",
-     "v_falhas"
+     "base",
+     "cron",
+     "falhas",
+     "fechados",
+     "ins",
+     "ins2",
+     "ins3",
+     "performance_alerts",
+     "ultimo_ok",
+     "v_fail",
+     "v_resolv",
+     "v_stalled"
     ]
    },
    "get_performance_alerts": {
@@ -170057,10 +170236,10 @@
     "args": "",
     "returns": "integer",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql",
+    "src": "supabase/migrations/20261208090000_fix_total_gerado_por_recorrente.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "DECLARE v_rec RECORD; v_data DATE; v_limite DATE := CURRENT_DATE + INTERVAL '30 days'; v_criadas INTEGER := 0; v_ref DATE; v_dia INTEGER; v_intervalo INTERVAL; BEGIN FOR v_rec IN SELECT * FROM public.pagamentos_recorrentes WHERE ativo AND data_inicio <= v_limite AND (data_fim IS NULL OR data_fim >= CURRENT_DATE) LOOP v_intervalo := CASE v_rec.frequencia WHEN 'semanal' THEN INTERVAL '7 days' WHEN 'quinzenal' THEN INTERVAL '15 days' WHEN 'mensal' THEN INTERVAL '1 month' WHEN 'bimestral' THEN INTERVAL '2 months' WHEN 'trimestral' THEN INTERVAL '3 months' WHEN 'semestral' THEN INTERVAL '6 months' ELSE INTERVAL '1 year' END; v_ref := COALESCE(v_rec.proxima_geracao, v_rec.data_inicio); WHILE v_ref …",
+    "body": "DECLARE v_rec RECORD; v_data DATE; v_limite DATE := CURRENT_DATE + INTERVAL '30 days'; v_criadas INTEGER := 0; v_criadas_rec INTEGER; v_ref DATE; v_dia INTEGER; v_intervalo INTERVAL; BEGIN FOR v_rec IN SELECT * FROM public.pagamentos_recorrentes WHERE ativo AND data_inicio <= v_limite AND (data_fim IS NULL OR data_fim >= CURRENT_DATE) LOOP v_criadas_rec := 0; v_intervalo := CASE v_rec.frequencia WHEN 'semanal' THEN INTERVAL '7 days' WHEN 'quinzenal' THEN INTERVAL '15 days' WHEN 'mensal' THEN INTERVAL '1 month' WHEN 'bimestral' THEN INTERVAL '2 months' WHEN 'trimestral' THEN INTERVAL '3 months' WHEN 'semestral' THEN INTERVAL '6 months' ELSE INTERVAL '1 year' END; v_ref := COALESCE(v_rec.proxi …",
     "raises": [],
     "tables": [
      "contas_pagar",
@@ -171008,6 +171187,31 @@
      "Quem solicitou o pedido não pode aprovar o próprio pedido (segregação de funções)."
     ],
     "tables": []
+   },
+   "criar_acordo_parcelamento": {
+    "args": "p_empresa_id uuid, p_acordo jsonb, p_parcelas jsonb, p_contas_receber_ids uuid[]",
+    "returns": "acordos_parcelamento",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261205180000_rpc_criar_acordo_parcelamento.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE v_acordo public.acordos_parcelamento; v_numero text; v_parcelas integer := COALESCE(jsonb_array_length(COALESCE(p_parcelas, '[]'::jsonb)), 0); v_linhas integer; v_esperado integer; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'not_authenticated' USING ERRCODE = '42501'; END IF; IF NOT public.empresa_acessivel(p_empresa_id) THEN RAISE EXCEPTION 'forbidden_empresa_access' USING ERRCODE = '42501'; END IF; IF p_acordo IS NULL OR jsonb_typeof(p_acordo) <> 'object' THEN RAISE EXCEPTION 'acordo_invalido' USING ERRCODE = '22023'; END IF; IF v_parcelas = 0 THEN RAISE EXCEPTION 'acordo_sem_parcelas' USING ERRCODE = '22023'; END IF; v_numero := public.gerar_numero_acordo(); INSERT INTO publ …",
+    "raises": [
+     "not_authenticated",
+     "forbidden_empresa_access",
+     "acordo_invalido",
+     "acordo_sem_parcelas",
+     "acordo_nao_gravado: % linhas",
+     "parcelas_nao_gravadas: % de % linhas",
+     "contas_nao_marcadas: % de % linhas"
+    ],
+    "tables": [
+     "acordos_parcelamento",
+     "contas_receber",
+     "jsonb_array_elements",
+     "parcelas_acordo",
+     "v_acordo"
+    ]
    },
    "get_isolamento_tenant_findings": {
     "args": "",
@@ -172386,6 +172590,41 @@
     "function": "fn_sync_valor_pago_movimentacao",
     "msg": "movimentacao vinculada a conta_receber de outra empresa (%)",
     "src": "supabase/migrations/20261205080000_conta_manual_lanca_movimentacao.sql"
+   },
+   {
+    "function": "criar_acordo_parcelamento",
+    "msg": "not_authenticated",
+    "src": "supabase/migrations/20261205180000_rpc_criar_acordo_parcelamento.sql"
+   },
+   {
+    "function": "criar_acordo_parcelamento",
+    "msg": "forbidden_empresa_access",
+    "src": "supabase/migrations/20261205180000_rpc_criar_acordo_parcelamento.sql"
+   },
+   {
+    "function": "criar_acordo_parcelamento",
+    "msg": "acordo_invalido",
+    "src": "supabase/migrations/20261205180000_rpc_criar_acordo_parcelamento.sql"
+   },
+   {
+    "function": "criar_acordo_parcelamento",
+    "msg": "acordo_sem_parcelas",
+    "src": "supabase/migrations/20261205180000_rpc_criar_acordo_parcelamento.sql"
+   },
+   {
+    "function": "criar_acordo_parcelamento",
+    "msg": "acordo_nao_gravado: % linhas",
+    "src": "supabase/migrations/20261205180000_rpc_criar_acordo_parcelamento.sql"
+   },
+   {
+    "function": "criar_acordo_parcelamento",
+    "msg": "parcelas_nao_gravadas: % de % linhas",
+    "src": "supabase/migrations/20261205180000_rpc_criar_acordo_parcelamento.sql"
+   },
+   {
+    "function": "criar_acordo_parcelamento",
+    "msg": "contas_nao_marcadas: % de % linhas",
+    "src": "supabase/migrations/20261205180000_rpc_criar_acordo_parcelamento.sql"
    },
    {
     "function": "get_isolamento_tenant_findings",
@@ -182075,6 +182314,9 @@
    "supabase/migrations/20261129061500_alcada_aprovacao_contas_pagar.sql",
    "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql",
    "supabase/migrations/20261201153000_fechar_insert_audit_logs.sql",
+   "supabase/migrations/20261205180000_rpc_criar_acordo_parcelamento.sql",
+   "supabase/migrations/20261208090000_fix_total_gerado_por_recorrente.sql",
+   "supabase/migrations/20261208094000_fix_criterio_encerramento_watch_cron_failures.sql",
    "supabase/migrations/20261208120000_rpc_admin_isolamento_tenant.sql",
    "supabase/migrations/20261208130000_rls_escopo_empresa_bling_logs_overlay_auditoria.sql",
    "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql",
@@ -182277,6 +182519,7 @@
    "validar_chave_pix_fornecedor",
    "validar_duplicidade_avancada",
    "validar_duplicidade_financeira",
+   "watch_cron_failures",
    "webhook_claim",
    "webhook_dequeue_retries",
    "webhook_mark_failure",
@@ -190568,6 +190811,70 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "criar_acordo_parcelamento",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261205180000_rpc_criar_acordo_parcelamento.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "criar_acordo_parcelamento",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261205180000_rpc_criar_acordo_parcelamento.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "criar_acordo_parcelamento",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261205180000_rpc_criar_acordo_parcelamento.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "gerar_contas_recorrentes",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261208090000_fix_total_gerado_por_recorrente.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "gerar_contas_recorrentes",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261208090000_fix_total_gerado_por_recorrente.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "gerar_contas_recorrentes",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261208090000_fix_total_gerado_por_recorrente.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "watch_cron_failures",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261208094000_fix_criterio_encerramento_watch_cron_failures.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "watch_cron_failures",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261208094000_fix_criterio_encerramento_watch_cron_failures.sql"
    },
    {
     "kind": "revoke",
@@ -281039,6 +281346,40 @@
    "path": "supabase/migrations/20261205080000_conta_manual_lanca_movimentacao.sql",
    "lines": 312
   },
+  "supabase/migrations/20261205180000_rpc_criar_acordo_parcelamento.sql": {
+   "path": "supabase/migrations/20261205180000_rpc_criar_acordo_parcelamento.sql",
+   "lines": 131,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261208090000_fix_total_gerado_por_recorrente.sql": {
+   "path": "supabase/migrations/20261208090000_fix_total_gerado_por_recorrente.sql",
+   "lines": 96,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261208091000_agenda_p13_health_score.sql": {
+   "path": "supabase/migrations/20261208091000_agenda_p13_health_score.sql",
+   "lines": 28
+  },
+  "supabase/migrations/20261208092000_agenda_p13_restantes.sql": {
+   "path": "supabase/migrations/20261208092000_agenda_p13_restantes.sql",
+   "lines": 66
+  },
+  "supabase/migrations/20261208093000_remove_cron_fantasma_digest.sql": {
+   "path": "supabase/migrations/20261208093000_remove_cron_fantasma_digest.sql",
+   "lines": 17
+  },
+  "supabase/migrations/20261208094000_fix_criterio_encerramento_watch_cron_failures.sql": {
+   "path": "supabase/migrations/20261208094000_fix_criterio_encerramento_watch_cron_failures.sql",
+   "lines": 193,
+   "temporal": [
+    "AND a.created_at < now() - interval '1 minute'"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261208100000_gate26_remover_tmp_probe_045.sql": {
+   "path": "supabase/migrations/20261208100000_gate26_remover_tmp_probe_045.sql",
+   "lines": 16
+  },
   "supabase/migrations/20261208120000_rpc_admin_isolamento_tenant.sql": {
    "path": "supabase/migrations/20261208120000_rpc_admin_isolamento_tenant.sql",
    "lines": 37,
@@ -281221,10 +281562,26 @@
   }
  },
  "git": {
-  "sha": "f60512e66c433ac52185bf8091da010ec497f386",
+  "sha": "b236fa0f016bd9eaa753ae0eeef7443ef82dff60",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "b236fa0",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "chore: traz para o repo as 7 migrations que só existiam em produção (#768)",
+    "files": [
+     ".gitleaks.toml",
+     "supabase/migrations/20261205180000_rpc_criar_acordo_parcelamento.sql",
+     "supabase/migrations/20261208090000_fix_total_gerado_por_recorrente.sql",
+     "supabase/migrations/20261208091000_agenda_p13_health_score.sql",
+     "supabase/migrations/20261208092000_agenda_p13_restantes.sql",
+     "supabase/migrations/20261208093000_remove_cron_fantasma_digest.sql",
+     "supabase/migrations/20261208094000_fix_criterio_encerramento_watch_cron_failures.sql",
+     "supabase/migrations/20261208100000_gate26_remover_tmp_probe_045.sql"
+    ]
+   },
    {
     "sha": "f60512e",
     "date": "2026-12-07",
@@ -281681,24 +282038,12 @@
      "src/components/tributario/historico/__tests__/DreMensalTab.test.tsx",
      "src/pages/tributario/HistoricoFinanceiro.tsx"
     ]
-   },
-   {
-    "sha": "670c5ae",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat: painel de validações de IP/país do login em Telemetria (auth_logs com tela) (#789)",
-    "files": [
-     "src/components/admin/telemetry/ValidacoesIpGeoPanel.tsx",
-     "src/components/admin/telemetry/__tests__/ValidacoesIpGeoPanel.test.tsx",
-     "src/hooks/useValidacoesIpGeo.ts",
-     "src/pages/AdminTelemetria.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "src/pages/AdminTelemetria.tsx",
-    4
+    3
    ],
    [
     "src/lib/query-keys.ts",
@@ -281719,6 +282064,38 @@
    [
     "src/pages/tributario/__tests__/CatalogosFiscais.abas.test.tsx",
     2
+   ],
+   [
+    ".gitleaks.toml",
+    1
+   ],
+   [
+    "supabase/migrations/20261205180000_rpc_criar_acordo_parcelamento.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261208090000_fix_total_gerado_por_recorrente.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261208091000_agenda_p13_health_score.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261208092000_agenda_p13_restantes.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261208093000_remove_cron_fantasma_digest.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261208094000_fix_criterio_encerramento_watch_cron_failures.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261208100000_gate26_remover_tmp_probe_045.sql",
+    1
    ],
    [
     "bun.lock",
@@ -281742,38 +282119,6 @@
    ],
    [
     "src/components/security/__tests__/EventosSegurancaTab.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useEventosSeguranca.ts",
-    1
-   ],
-   [
-    "src/pages/__tests__/Seguranca.eventos.test.tsx",
-    1
-   ],
-   [
-    "src/components/tributario/regime-tributario/RegimeTributarioFormDialog.tsx",
-    1
-   ],
-   [
-    "src/components/tributario/regime-tributario/RegimeTributarioSection.tsx",
-    1
-   ],
-   [
-    "src/components/tributario/regime-tributario/__tests__/RegimeTributarioSection.test.tsx",
-    1
-   ],
-   [
-    "src/components/tributario/regime-tributario/__tests__/regimeTributario.helpers.test.ts",
-    1
-   ],
-   [
-    "src/components/tributario/regime-tributario/regimeTributario.helpers.ts",
-    1
-   ],
-   [
-    "src/hooks/useRegimesTributariosEmpresa.ts",
     1
    ]
   ]

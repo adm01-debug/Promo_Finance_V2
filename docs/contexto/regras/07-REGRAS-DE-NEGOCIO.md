@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f60512e66c` · branch `main` · 2026-12-07 23:06 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b236fa0f01` · branch `main` · 2026-12-08 12:02 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1099,6 +1099,13 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `confirmar_conciliacao_manual` | forbidden_conta_receber | `supabase/migrations/20261205080000_conta_manual_lanca_movimentacao.sql` |
 | `fn_sync_valor_pago_movimentacao` | movimentacao vinculada a conta_pagar de outra empresa (%) | `supabase/migrations/20261205080000_conta_manual_lanca_movimentacao.sql` |
 | `fn_sync_valor_pago_movimentacao` | movimentacao vinculada a conta_receber de outra empresa (%) | `supabase/migrations/20261205080000_conta_manual_lanca_movimentacao.sql` |
+| `criar_acordo_parcelamento` | not_authenticated | `supabase/migrations/20261205180000_rpc_criar_acordo_parcelamento.sql` |
+| `criar_acordo_parcelamento` | forbidden_empresa_access | `supabase/migrations/20261205180000_rpc_criar_acordo_parcelamento.sql` |
+| `criar_acordo_parcelamento` | acordo_invalido | `supabase/migrations/20261205180000_rpc_criar_acordo_parcelamento.sql` |
+| `criar_acordo_parcelamento` | acordo_sem_parcelas | `supabase/migrations/20261205180000_rpc_criar_acordo_parcelamento.sql` |
+| `criar_acordo_parcelamento` | acordo_nao_gravado: % linhas | `supabase/migrations/20261205180000_rpc_criar_acordo_parcelamento.sql` |
+| `criar_acordo_parcelamento` | parcelas_nao_gravadas: % de % linhas | `supabase/migrations/20261205180000_rpc_criar_acordo_parcelamento.sql` |
+| `criar_acordo_parcelamento` | contas_nao_marcadas: % de % linhas | `supabase/migrations/20261205180000_rpc_criar_acordo_parcelamento.sql` |
 | `get_isolamento_tenant_findings` | Acesso restrito a administradores | `supabase/migrations/20261208120000_rpc_admin_isolamento_tenant.sql` |
 | `cadastrar_chave_pix_fornecedor` | not_authenticated | `supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql` |
 | `cadastrar_chave_pix_fornecedor` | fornecedor_inacessivel | `supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql` |
@@ -5166,6 +5173,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `v_end := (v_start + interval '1 month')::date;` | `supabase/migrations/20261113114335_ensure_monthly_partitions_ignora_pai_nao_particionado.sql` |
 | `date_trunc('hour', now()), ARRAY['nfe_sefaz'], interval '3 hours'` | `supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql` |
 | `v_esc := public.escalate_stale_integrity_alerts(interval '24 hours');` | `supabase/migrations/20261129060000_trilha_auditoria_e_monitor_integridade.sql` |
+| `AND a.created_at < now() - interval '1 minute'` | `supabase/migrations/20261208094000_fix_criterio_encerramento_watch_cron_failures.sql` |
 | `'liberada_em', v_chave.cadastrada_em + interval '24 hours');` | `supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql` |
 | `IF v_chave.cadastrada_em > now() - interval '24 hours' THEN` | `supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql` |
 

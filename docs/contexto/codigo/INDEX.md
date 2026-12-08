@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f60512e66c433ac52185bf8091da010ec497f386` (2026-12-07T19:42:30-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b236fa0f016bd9eaa753ae0eeef7443ef82dff60` (2026-12-08T08:53:25-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2871), SQL (1199), Markdown (240), JSON (96), JavaScript (86), Python (46), Shell (29), YAML (26)
+- linguagens: TypeScript (2871), SQL (1206), Markdown (240), JSON (96), JavaScript (86), Python (46), Shell (29), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4649 |
+| arquivos_total | 4656 |
 | arquivos_codigo | 3001 |
 | linhas_codigo | 524848 |
 | rotas | 132 |
@@ -46,8 +46,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 319 |
 | edge_functions | 114 |
 | tabelas | 323 |
-| migrations | 1123 |
-| cron_jobs | 30 |
+| migrations | 1130 |
+| cron_jobs | 34 |
 | testes | 794 |
 | workflows | 20 |
 | scripts | 119 |
@@ -310,7 +310,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `bitrix24-webhook` (verify_jwt=false) — tabelas: -; chamada por 1 arquivo(s) do front
 - `bling-proxy` (verify_jwt=false) — tabelas: bling_tokens, user_roles; chamada por 2 arquivo(s) do front
 - `bling-webhook` (verify_jwt=false) — tabelas: alertas, bling_tokens, profiles; chamada por 0 arquivo(s) do front
-- `calcular-health-score-operacional` — tabelas: alertas, apuracoes_tributarias, contas_bancarias, contas_receber, empresas, health_scores_operacionais, solicitacoes_lgpd, transacoes_bancarias, user_empresas; chamada por 1 arquivo(s) do front
+- `calcular-health-score-operacional` — tabelas: alertas, apuracoes_tributarias, contas_bancarias, contas_receber, empresas, health_scores_operacionais, solicitacoes_lgpd, transacoes_bancarias, user_empresas; chamada por 1 arquivo(s) do front, por SQL/cron
 - `calcular-slo-metrics-diario` — tabelas: slo_metrics_diarias, vw_edge_health; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `calculo-iva` — tabelas: -; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `categorizar-despesa` (verify_jwt=false) — tabelas: -; chamada por 1 arquivo(s) do front
@@ -329,7 +329,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `credito-analise` (verify_jwt=false) — tabelas: analises_credito, clientes, user_empresas; chamada por 0 arquivo(s) do front
 - `credito-solicitacao` (verify_jwt=false) — tabelas: analises_credito, clientes; chamada por 0 arquivo(s) do front
 - `decidir-regime` (verify_jwt=false) — tabelas: empresas, faturamento_mensal, folha_pagamento, regime_decision_cache, tax_audit_trail; chamada por 1 arquivo(s) do front
-- `detectar-anomalias-financeiras` — tabelas: anomalia_detection_runs, anomalias_detectadas, contas_pagar, empresas, movimentacoes, regime_decision_cache, transacoes_bancarias; chamada por 2 arquivo(s) do front
+- `detectar-anomalias-financeiras` — tabelas: anomalia_detection_runs, anomalias_detectadas, contas_pagar, empresas, movimentacoes, regime_decision_cache, transacoes_bancarias; chamada por 2 arquivo(s) do front, por SQL/cron
 - `digest-silenciamentos-erro` (verify_jwt=false) — tabelas: profiles, user_roles; chamada por 0 arquivo(s) do front, por SQL/cron
 - `enviar-alerta-email` (verify_jwt=false) — tabelas: alertas; chamada por 0 arquivo(s) do front
 - `enviar-bitrix24-tributario` (verify_jwt=false) — tabelas: user_empresas; chamada por 1 arquivo(s) do front
@@ -343,7 +343,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `expert-agent` (verify_jwt=false) — tabelas: -; chamada por 2 arquivo(s) do front
 - `exportar-sped-contribuicoes` — tabelas: apuracoes_tributarias, empresas, user_empresas, user_roles; chamada por 1 arquivo(s) do front
 - `external-data` (verify_jwt=false) — tabelas: companies, query_telemetry, user_empresas; chamada por 2 arquivo(s) do front
-- `gerar-acoes-recomendadas` — tabelas: acoes_recomendadas, alertas_tributarios, anomalias_detectadas, apuracoes_tributarias, empresas, health_scores_operacionais, solicitacoes_lgpd; chamada por 1 arquivo(s) do front
+- `gerar-acoes-recomendadas` — tabelas: acoes_recomendadas, alertas_tributarios, anomalias_detectadas, apuracoes_tributarias, empresas, health_scores_operacionais, solicitacoes_lgpd; chamada por 1 arquivo(s) do front, por SQL/cron
 - `gerar-alertas` (verify_jwt=false) — tabelas: alertas, contas_pagar, contas_receber, metas_financeiras; chamada por 0 arquivo(s) do front, por SQL/cron
 - `gerar-alertas-dispatcher` (verify_jwt=false) — tabelas: -; chamada por 0 arquivo(s) do front
 - `gerar-alertas-tributarios` (verify_jwt=false) — tabelas: alertas_tributarios, apuracoes_tributarias, benchmarks_setoriais, edge_function_logs, empresas, faturamento_mensal, folha_pagamento, movimentacoes, notas_fiscais; chamada por 0 arquivo(s) do front, por SQL/cron
@@ -352,7 +352,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `gerar-pacote-evidencias` — tabelas: evidencias_pacotes, user_empresas, user_roles; chamada por 2 arquivo(s) do front
 - `gerar-pdf-tributario` (verify_jwt=false) — tabelas: apuracoes_tributarias, empresas, user_empresas; chamada por 1 arquivo(s) do front
 - `gerar-relatorio-anual` (verify_jwt=false) — tabelas: alertas_tributarios, empresas, user_empresas, vw_tributario_dashboard; chamada por 1 arquivo(s) do front
-- `gerar-resumo-executivo-semanal` — tabelas: alertas_tributarios, contas_pagar, contas_receber, empresas, relatorios_tributarios_agendados, resumos_executivos_semanais; chamada por 1 arquivo(s) do front
+- `gerar-resumo-executivo-semanal` — tabelas: alertas_tributarios, contas_pagar, contas_receber, empresas, relatorios_tributarios_agendados, resumos_executivos_semanais; chamada por 1 arquivo(s) do front, por SQL/cron
 - `gerar-resumo-financeiro-diario` — tabelas: asaas_config, asaas_payments, asaas_sync_queue, empresas; chamada por 1 arquivo(s) do front
 - `gerar-snapshots-conformidade` — tabelas: alertas_tributarios, conformidade_snapshots, empresas, entregas_obrigacoes, integration_secrets; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `gerar-sped-ecd` — tabelas: empresas, lancamentos_contabeis, plano_contas, sped_contabil_arquivos, user_empresas, user_roles; chamada por 1 arquivo(s) do front
@@ -432,6 +432,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `marcar-contas-vencidas` 5 3 * * * (20261117010000_marcar_contas_vencidas.sql)
 - `monitor-health-check` */30 * * * * → edge monitor-health (20261101200000_monitor_health_cron.sql)
 - `monitor-table-bloat-daily` 15 3 * * * (20260712161351_668a148c-f3c1-4a32-a54b-4cf682666699.sql)
+- `p13-detectar-anomalias` */30 * * * * → edge detectar-anomalias-financeiras (20261208092000_agenda_p13_restantes.sql)
+- `p13-gerar-acoes-recomendadas` 0 6 * * * → edge gerar-acoes-recomendadas (20261208092000_agenda_p13_restantes.sql)
+- `p13-health-score-diario` 0 7 * * * → edge calcular-health-score-operacional (20261208091000_agenda_p13_health_score.sql)
+- `p13-resumo-executivo-semanal` 0 18 * * 0 → edge gerar-resumo-executivo-semanal (20261208092000_agenda_p13_restantes.sql)
 - `pgss_baseline_cleanup` 0 4 1 * * (20260712220428_307d75db-6942-4dc3-9416-60e40dce8334.sql)
 - `pgss-weekly-baseline` 0 4 * * 0 (20260825130000_fixes_phd_validation.sql)
 - `processar-regua-cobranca-diario` 0 9 * * * (20260825130000_fixes_phd_validation.sql)
@@ -466,7 +470,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - tabelas_sem_rls: 0
 - tabelas_usadas_sem_definicao: 2 — ex.: companies, relatorios_tributarios
 - tabelas_com_drift_migration_vs_types: 156 — ex.: acessos_suspeitos, acoes_recomendadas, alertas_preditivos
-- rpcs_sem_definicao: 4 — ex.: criar_acordo_parcelamento, exec_sql, get_cron_run_history
+- rpcs_sem_definicao: 3 — ex.: exec_sql, get_cron_run_history, pg_try_advisory_lock
 - componentes_orfaos: 29 — ex.: src/components/charts/RechartsExample.tsx, src/components/contabilidade/SpedEcdDownloadStep.tsx, src/components/empresa/EmpresaActionPicker.tsx
 - componentes_com_nome_duplicado: 35 — ex.: Accordion, AccordionItem, Alertas
 - scripts_orfaos: 1 — ex.: scripts/db/test-vw-fluxo-caixa.sql
@@ -654,6 +658,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-08 `b236fa0` chore: traz para o repo as 7 migrations que só existiam em produção (#768)
 - 2026-12-07 `f60512e` chore(deps): sobe cinco dependencias minor/patch e regenera o bun.lock no formato que o CI le (#835)
 - 2026-12-07 `a5d41d9` fix: sso-callback grava group_name em sso_user_groups (#833)
 - 2026-12-07 `7abb6f4` feat: aba "Eventos" na Central de Segurança lendo security_audit_logs (somente admin) (#822)
@@ -668,7 +673,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-07 `bace51d` fix(conciliacao): lanca a movimentacao do dinheiro conciliado e corrige 5 bugs do valor pago (#784)
 - 2026-12-07 `a713bf3` feat: lista e revogação de convites de contador no onboarding tributário (#813)
 - 2026-12-07 `2d05ed6` feat: aba "Benchmarks setoriais" em Catálogos Fiscais com CRUD para admin (#814)
-- 2026-12-07 `9d5aad0` feat: aba "Catálogo de estratégias" em Oportunidades de Elisão (estrategias_elisao) (#811)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

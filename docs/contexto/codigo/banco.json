@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1123,
+ "migrations": 1130,
  "seeds": [],
  "avisos": [
   "208 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -350,6 +350,7 @@
   "contabilizar_movimentacao",
   "contabilizar_movimentacao_registro",
   "create_default_categories_for_user",
+  "criar_acordo_parcelamento",
   "cron",
   "definir_empresa_padrao",
   "delete_cron_job",
@@ -2821,6 +2822,30 @@
    "nome": "monitor-table-bloat-daily",
    "agenda": "15 3 * * *",
    "migration": "20260712161351_668a148c-f3c1-4a32-a54b-4cf682666699.sql"
+  },
+  {
+   "nome": "p13-detectar-anomalias",
+   "agenda": "*/30 * * * *",
+   "migration": "20261208092000_agenda_p13_restantes.sql",
+   "chama_edge": "detectar-anomalias-financeiras"
+  },
+  {
+   "nome": "p13-gerar-acoes-recomendadas",
+   "agenda": "0 6 * * *",
+   "migration": "20261208092000_agenda_p13_restantes.sql",
+   "chama_edge": "gerar-acoes-recomendadas"
+  },
+  {
+   "nome": "p13-health-score-diario",
+   "agenda": "0 7 * * *",
+   "migration": "20261208091000_agenda_p13_health_score.sql",
+   "chama_edge": "calcular-health-score-operacional"
+  },
+  {
+   "nome": "p13-resumo-executivo-semanal",
+   "agenda": "0 18 * * 0",
+   "migration": "20261208092000_agenda_p13_restantes.sql",
+   "chama_edge": "gerar-resumo-executivo-semanal"
   },
   {
    "nome": "pgss_baseline_cleanup",
@@ -50781,7 +50806,7 @@
   },
   {
    "nome": "criar_acordo_parcelamento",
-   "definida": false,
+   "definida": true,
    "usada_em": 1
   },
   {
