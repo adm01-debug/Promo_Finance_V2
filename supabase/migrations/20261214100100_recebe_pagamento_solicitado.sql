@@ -317,6 +317,11 @@ DECLARE
   v_criadas       integer := 0;
   v_ja_existiam   integer := 0;
   v_chave_pix_ok  boolean;
+  v_distintas     integer;
+  v_min           integer;
+  v_max           integer;
+  v_residuo       numeric;
+  v_evento_liberador uuid;
 BEGIN
   -- Checagem de dados completos: o que falta aqui recusa o evento inteiro.
   IF v_oc IS NULL THEN
@@ -361,10 +366,25 @@ BEGIN
     END IF;
     v_soma := v_soma + (v_item ->> 'valor')::numeric;
   END LOOP;
-  IF (SELECT count(DISTINCT value ->> 'parcela') FROM jsonb_array_elements(v_parcelas)) <> v_n THEN
+  SELECT count(DISTINCT (value ->> 'parcela')::int),
+         min((value ->> 'parcela')::int),
+         max((value ->> 'parcela')::int)
+    INTO v_distintas, v_min, v_max
+    FROM jsonb_array_elements(v_parcelas);
+  IF v_distintas <> v_n THEN
     RAISE EXCEPTION 'OC %: número de parcela repetido', v_oc;
   END IF;
-  IF abs(v_soma - v_total) > 0.01 THEN
+  -- Numeração obrigatoriamente 1..N: com buraco (ex.: só a parcela 2) a conta
+  -- nasceria "parcela 2/1" e o total de parcelas ficaria errado.
+  IF v_min <> 1 OR v_max <> v_n THEN
+    RAISE EXCEPTION 'OC %: numeração de parcelas deve ser contígua de 1 a % (recebido: % a %)',
+      v_oc, v_n, v_min, v_max;
+  END IF;
+  -- Soma divergente recusa. Resíduo de arredondamento de até 1 centavo é
+  -- aceito (o percentual vem do Supply), mas fica registrado na conta em
+  -- metadata.residuo_centavos: nada é absorvido em silêncio.
+  v_residuo := round(v_soma - v_total, 2);
+  IF abs(v_residuo) > 0.01 THEN
     RAISE EXCEPTION 'OC %: parcelas somam % e a compra vale %', v_oc, v_soma, v_total;
   END IF;
 
@@ -385,6 +405,12 @@ BEGIN
   -- Favorecido por referência ao cadastro: fornecedor do Finance pelo CNPJ (da
   -- empresa pagadora ou sem empresa); ausente → cadastrado aqui, sem chave PIX
   -- (a chave só vale depois de validada, PR #772).
+  --
+  -- `fornecedores.cnpj` é UNIQUE global: dois pedidos de OCs diferentes com o
+  -- mesmo CNPJ ainda não cadastrado colidiriam no INSERT (o perdedor perderia o
+  -- evento inteiro). Trava pelo CNPJ normalizado serializa o cadastro — a
+  -- consulta logo abaixo, já com a trava, enxerga a linha gravada pelo outro.
+  PERFORM pg_advisory_xact_lock(hashtextextended('fornecedor.cnpj:' || v_cnpj_forn, 0));
   SELECT f.id INTO v_fornecedor_id
     FROM public.fornecedores f
    WHERE regexp_replace(COALESCE(f.cnpj, f.cnpj_cpf, ''), '\D', '', 'g') = v_cnpj_forn
@@ -440,11 +466,19 @@ BEGIN
     END IF;
 
     -- Liberada: entrada sempre; as outras se o evento do gatilho já chegou.
-    v_liberada := v_gatilho = 'entrada' OR EXISTS (
-      SELECT 1 FROM public.evento_inbox i
+    -- Guarda o evento que liberou: a parcela nasce 'liberada' e o
+    -- `liberar_parcelas` não volta nela (só mexe em 'aguardando_gatilho'), então
+    -- sem isso a trilha de auditoria da liberação ficaria vazia para sempre.
+    v_evento_liberador := NULL;
+    IF v_gatilho <> 'entrada' THEN
+      SELECT i.evento_id INTO v_evento_liberador
+        FROM public.evento_inbox i
        WHERE private.gatilho_do_evento(i.tipo) = v_gatilho
          AND private.oc_do_evento(i.ids, i.dados) = v_oc
-    );
+       ORDER BY i.recebido_em
+       LIMIT 1;
+    END IF;
+    v_liberada := v_gatilho = 'entrada' OR v_evento_liberador IS NOT NULL;
     v_pend := v_pend_base;
     v_conta_id := gen_random_uuid();
 
@@ -505,6 +539,8 @@ BEGIN
         'banco_pagador', v_banco, 'centro_custo_supply', p_dados -> 'centro_custo',
         'valor_solicitado', v_valor,
         'credito_abatido', NULLIF(v_abatido, 0),
+        'liberada_por_evento_id', v_evento_liberador,
+        'residuo_centavos', NULLIF(v_residuo, 0),
         'pendencias', CASE WHEN cardinality(v_pend) > 0 THEN to_jsonb(v_pend) END
       ))
     );
@@ -516,6 +552,7 @@ BEGIN
     INSERT INTO public.pagamento_solicitado_parcelas (
       evento_id, origem, supply_pedido_compra_id, compra_numero, parcela, total_parcelas,
       parcela_chave, supply_pagamento_id, gatilho, liberacao_status, liberada_em,
+      liberada_por_evento_id,
       percentual, valor_solicitado, credito_abatido, conta_pagar_id, empresa_id,
       fornecedor_id, solicitante_id, prioridade, pendencias
     ) VALUES (
@@ -525,6 +562,7 @@ BEGIN
       v_gatilho,
       CASE WHEN v_liberada THEN 'liberada' ELSE 'aguardando_gatilho' END,
       CASE WHEN v_liberada THEN now() END,
+      v_evento_liberador,
       NULLIF(v_item ->> 'percentual', '')::numeric, v_valor, v_abatido, v_conta_id, v_empresa_id,
       v_fornecedor_id, v_solicitante, v_prioridade, v_pend
     );
@@ -579,6 +617,11 @@ BEGIN
       IF v_oc IS NULL THEN
         RAISE EXCEPTION '% sem a OC (ids.supply_pedido_compra_id / dados.compra.id)', e.tipo;
       END IF;
+      -- Mesma trava por OC da criação das parcelas: sem ela, um gatilho que
+      -- confirma depois do EXISTS do pagamento mas antes do INSERT da parcela
+      -- liberava zero linhas e a parcela ficava presa para sempre (o evento fica
+      -- marcado como processado e nunca volta).
+      PERFORM pg_advisory_xact_lock(hashtextextended('pagamento.solicitado:' || v_oc::text, 0));
       -- Parcela ainda não criada: a criação consulta este evento no evento_inbox.
       PERFORM private.liberar_parcelas(e.evento_id, v_oc, v_gatilho);
     END IF;
