@@ -158,6 +158,9 @@ export default function Clientes() {
 
   const hasActiveFilters =
     statusFilter !== 'all' || estadoFilter !== 'all' || scoreFilter !== 'all';
+  // A filtragem é no servidor: `clientes` já vem filtrado, então o estado vazio
+  // distingue "base vazia" de "busca sem correspondência" por filtro ativo.
+  const filtroAtivo = hasActiveFilters || debouncedSearch.trim().length > 0;
   const clearFilters = () => {
     setSearchTerm('');
     setCurrentPage(1);
@@ -326,12 +329,12 @@ export default function Clientes() {
                           <EmptyState
                             icon={<Users className="h-8 w-8 text-muted-foreground" />}
                             title={
-                              clientes.length === 0
+                              !filtroAtivo
                                 ? 'Nenhum cliente cadastrado'
                                 : 'Nenhum cliente encontrado'
                             }
                             description={
-                              clientes.length === 0
+                              !filtroAtivo
                                 ? 'Comece adicionando seu primeiro cliente'
                                 : 'Tente ajustar os filtros de busca'
                             }

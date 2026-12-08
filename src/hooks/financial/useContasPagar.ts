@@ -130,7 +130,12 @@ export function useContasPagarPaginated(params: PaginatedContasPagarParams) {
       contaBancariaId,
     }),
     queryFn: async () => {
-      let countQuery = supabase.from('contas_pagar').select('*', { count: 'exact', head: true });
+      let countQuery = supabase
+        .from('contas_pagar')
+        .select('*', { count: 'exact', head: true })
+        // CP-08: títulos excluídos ficam com deleted_at e continuam fora dos
+        // KPIs/contadores de pendências.
+        .is('deleted_at', null);
 
       let dataQuery = supabase
         .from('vw_contas_pagar_painel')
@@ -245,8 +250,15 @@ export function useUpdateContaPagar() {
 export function useDeleteContaPagar() {
   const queryClient = useQueryClient();
   return useMutation({
+    // D1-CP-08/CP-08: exclusão FÍSICA de título pago apagava o histórico
+    // financeiro (e o DELETE nem passava pelo trigger de guarda). O título sai
+    // por `deleted_at`, como em movimentacoes: o histórico e a auditoria
+    // continuam existindo e a linha pode ser restaurada.
     mutationFn: async (id: string) => {
-      const { error } = await supabase.from('contas_pagar').delete().eq('id', id);
+      const { error } = await supabase
+        .from('contas_pagar')
+        .update({ deleted_at: new Date().toISOString() })
+        .eq('id', id);
       if (error) throw error;
     },
     onSuccess: () => {

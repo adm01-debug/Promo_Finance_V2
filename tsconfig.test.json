@@ -1,0 +1,45 @@
+{
+  // Type-check dos testes de `src/` — `*.test.ts(x)`, `*.spec.ts(x)`,
+  // `__tests__/` e a infraestrutura de teste (`src/test/`).
+  //
+  // `tsconfig.json` exclui todos esses arquivos, e o vitest transpila com
+  // esbuild, que apaga tipos sem verificá-los: um campo inexistente vira
+  // `undefined` em silêncio e a asserção passa a comparar com nada — mesmo
+  // sintoma que o `tsconfig.e2e.json` resolveu para `e2e/` e `scripts/`.
+  // Os 367 arquivos de teste são a principal evidência de que o sistema
+  // funciona; precisam ser verificados como código de produção.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["vitest/globals", "@testing-library/jest-dom", "vite/client", "node"],
+    // `supabase/functions/executar-regua-cobranca/domain.ts` (importado por
+    // testes de `src/`) usa `String.replaceAll`.
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    // `eslint-rules/*.js` e `scripts/a11y/contrast.mjs` são JavaScript ESM
+    // puro; sem `allowJs` o `import` não resolve e o tipo vira `any` implícito
+    // (TS7016). O tipo vem do `index.d.ts`/`contrast.d.mts` ao lado.
+    "allowJs": true
+  },
+  "include": [
+    "src/**/*.test.ts",
+    "src/**/*.test.tsx",
+    "src/**/*.spec.ts",
+    "src/**/*.spec.tsx",
+    "src/**/__tests__/**/*",
+    "src/test/**/*",
+    // Declarações globais (window.*, ImportMeta.env, matchers de axe) que só
+    // entram no programa porque os testes as usam — `tsconfig.json` as alcança
+    // via `include: ["src"]`, e o `tsconfig.e2e.json` via os seus configs.
+    "src/**/*.d.ts",
+    // A infraestrutura de teste que mora fora de `src/`: as regras ESLint
+    // (`eslint-rules/*.js`, sem build) e o cálculo de contraste do script de
+    // a11y. São JavaScript sem `.d.ts`, chegam ao programa pelas declarações
+    // ao lado de cada um e via `allowJs` (sem `checkJs`: não são objeto deste
+    // gate).
+    "eslint-rules/**/*.js",
+    "scripts/a11y/contrast.mjs"
+  ],
+  // `exclude` do tsconfig base não se aplica ao `include` explícito daqui;
+  // só as dependências instaladas e o build ficam de fora.
+  "exclude": ["node_modules", "dist"]
+}

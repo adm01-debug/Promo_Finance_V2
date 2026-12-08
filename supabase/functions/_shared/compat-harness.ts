@@ -77,9 +77,18 @@ export async function executarComBancoFalso(
       .join('&');
     chamadas.push({ metodo, recurso, filtros, corpo: corpoJson(bruto) });
 
-    if (recurso === 'rpc/rate_limit_check') return json({ permitido: true, contagem: 1 });
+    if (recurso === 'rpc/rate_limit_check') {
+      return json({ permitido: true, contagem: 1 });
+    }
     if (recurso === 'rpc/webhook_claim') {
-      return json([{ id: 'claim-1', status: 'processing', attempts: 1, already_processed: false }]);
+      return json([
+        {
+          id: 'claim-1',
+          status: 'processing',
+          attempts: 1,
+          already_processed: false,
+        },
+      ]);
     }
     if (recurso.startsWith('rpc/')) return json(null);
     if (metodo === 'GET') return json(linhas[recurso] ?? null);
@@ -87,7 +96,11 @@ export async function executarComBancoFalso(
   };
   try {
     const res = await handler(req);
-    return { status: res.status, corpo: await res.json().catch(() => null), chamadas };
+    return {
+      status: res.status,
+      corpo: await res.json().catch(() => null),
+      chamadas,
+    };
   } finally {
     globalThis.fetch = original;
   }
@@ -118,7 +131,9 @@ export function normalizar(chamadas: ChamadaDb[]): ChamadaDb[] {
     if (v && typeof v === 'object') {
       const saida: Record<string, unknown> = {};
       for (const [k, val] of Object.entries(v)) {
-        if (k === 'p_payload' || k === 'updated_at' || k === 'created_at') continue;
+        if (k === 'p_payload' || k === 'updated_at' || k === 'created_at') {
+          continue;
+        }
         saida[k] = limpar(val);
       }
       return saida;
@@ -140,7 +155,14 @@ export function registrarTesteCompat(opcoes: {
     sanitizeOps: false,
     sanitizeResources: false,
     async fn() {
-      for (const [k, v] of Object.entries(opcoes.env)) Deno.env.set(k, v);
+      // Guarda o valor anterior: `Deno.env.delete` no finally apagava variáveis
+      // que existiam antes (SUPABASE_URL/SERVICE_ROLE_KEY) e derrubava o
+      // compat_test seguinte no mesmo worker com "supabaseUrl is required".
+      const anterior = new Map<string, string | undefined>();
+      for (const [k, v] of Object.entries(opcoes.env)) {
+        anterior.set(k, Deno.env.get(k));
+        Deno.env.set(k, v);
+      }
       try {
         const fixtures = await lerFixtures(opcoes.base);
         assert(fixtures.length > 0, `${opcoes.funcao}: nenhuma fixture em __contracts__/v1`);
@@ -148,7 +170,11 @@ export function registrarTesteCompat(opcoes: {
           const monta = (corpo: unknown, extra: Record<string, string>) =>
             new Request(`http://localhost/${opcoes.funcao}`, {
               method: 'POST',
-              headers: { 'Content-Type': 'application/json', ...fx.headers, ...extra },
+              headers: {
+                'Content-Type': 'application/json',
+                ...fx.headers,
+                ...extra,
+              },
               body: JSON.stringify(corpo),
             });
           const v1 = await executarComBancoFalso(opcoes.handler, monta(fx.v1, {}), fx.linhas);
@@ -180,7 +206,10 @@ export function registrarTesteCompat(opcoes: {
           );
         }
       } finally {
-        for (const k of Object.keys(opcoes.env)) Deno.env.delete(k);
+        for (const [k, v] of anterior) {
+          if (v === undefined) Deno.env.delete(k);
+          else Deno.env.set(k, v);
+        }
       }
     },
   });

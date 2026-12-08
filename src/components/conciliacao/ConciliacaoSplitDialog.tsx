@@ -147,7 +147,7 @@ export function ConciliacaoSplitDialog({
         throw updateError;
       }
 
-      queryClient.invalidateQueries({ queryKey: ['transacoes-bancarias'] });
+      queryClient.invalidateQueries({ queryKey: ['conciliacao'] });
       toast.success(`Conciliação parcial: ${splits.length} lançamentos vinculados`);
       onSuccess();
       onOpenChange(false);

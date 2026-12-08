@@ -53,6 +53,22 @@ if [ -z "$SHAREDIR" ] || [ ! -d "$SHAREDIR/extension" ]; then
 fi
 
 faltando=""
+# pg_net não tem pacote em Debian/Ubuntu (só existe nos runners da Supabase).
+# O stub versionado em scripts/db/extension-fixtures/ entra aqui, e só aqui: o
+# cluster do replay é efêmero e descartado ao final.
+if [ ! -f "$SHAREDIR/extension/pg_net.control" ]; then
+  if [ -w "$SHAREDIR/extension" ]; then
+    cp "$REPO/scripts/db/extension-fixtures/pg_net.control" \
+       "$REPO/scripts/db/extension-fixtures/pg_net--0.1.sql" "$SHAREDIR/extension/" \
+      && echo "pg_net: instalado o stub local (fixture do repo)"
+  fi
+  if [ ! -f "$SHAREDIR/extension/pg_net.control" ]; then
+    echo "pg_net: stub local ausente e $SHAREDIR/extension não é gravável." >&2
+    echo "rode com sudo, ou copie scripts/db/extension-fixtures/pg_net* para lá:" >&2
+    echo "  sudo cp $REPO/scripts/db/extension-fixtures/pg_net* $SHAREDIR/extension/" >&2
+  fi
+fi
+
 for ext in pg_cron pg_net uuid-ossp pgcrypto pg_stat_statements; do
   [ -f "$SHAREDIR/extension/$ext.control" ] || faltando="$faltando $ext"
 done
@@ -71,8 +87,18 @@ if [ ! -d "$DATA/base" ]; then
   chmod 700 "$DATA" "$SOCK"
   chown "$RUNAS:$RUNAS" "$DATA" "$SOCK" 2>/dev/null || true
   as_pg "$PGBIN/initdb -D $DATA -U postgres --auth=trust" >/dev/null || exit 1
-  # pg_stat_statements é exigido por migrations de telemetria
-  echo "shared_preload_libraries = 'pg_stat_statements'" >> "$DATA/postgresql.conf"
+  # pg_stat_statements é exigido por migrations de telemetria.
+  # pg_cron precisa ser pré-carregado: sem isso o CREATE EXTENSION morre com
+  # `unrecognized configuration parameter "cron.database_name"` (o .so registra
+  # as GUCs no preload) e o replay acusa falha que não existe na Supabase.
+  echo "shared_preload_libraries = 'pg_stat_statements,pg_cron'" >> "$DATA/postgresql.conf"
+fi
+
+# cluster criado por versão anterior do script: completa o preload sem recriar
+if grep -q "^shared_preload_libraries = 'pg_stat_statements'$" "$DATA/postgresql.conf" 2>/dev/null; then
+  sed -i "s/^shared_preload_libraries = 'pg_stat_statements'$/shared_preload_libraries = 'pg_stat_statements,pg_cron'/" \
+    "$DATA/postgresql.conf"
+  as_pg "$PGBIN/pg_ctl -D $DATA -o \"-k $SOCK -p 5433 -c listen_addresses=''\" -l $DATA/pg.log restart" >/dev/null 2>&1
 fi
 
 pg_isready -h "$SOCK" -p 5433 -q 2>/dev/null || \
@@ -81,11 +107,31 @@ sleep 3
 
 # Sem abortar aqui, uma sessão aberta impede o DROP e o replay rodaria sobre o
 # banco anterior — o resultado deixaria de ser "do zero" sem ninguém notar.
-psql -h "$SOCK" -p 5433 -U postgres -d postgres -q -c "DROP DATABASE IF EXISTS replay;" \
-  || { echo "não foi possível apagar o banco replay (sessão aberta?)" >&2; exit 1; }
-psql -h "$SOCK" -p 5433 -U postgres -d postgres -q -c "CREATE DATABASE replay;" \
-  || { echo "não foi possível criar o banco replay" >&2; exit 1; }
-if ! psql -h "$SOCK" -p 5433 -U postgres -d replay -q -v ON_ERROR_STOP=1 -f "$BOOT" >/dev/null 2>&1; then
+# O banco chama-se `postgres`, como na Supabase: pg_cron é `relocatable = false`
+# e `citus`/`pg_cron` recusam CREATE EXTENSION fora do banco `postgres`
+# ("can only create extension in database postgres").
+psql -h "$SOCK" -p 5433 -U postgres -d postgres -q -c "DROP DATABASE IF EXISTS replay;" >/dev/null 2>&1
+psql -h "$SOCK" -p 5433 -U postgres -d postgres -q -v ON_ERROR_STOP=1 1>/dev/null <<'SQL' \
+  || { echo "não foi possível limpar o banco postgres" >&2; exit 1; }
+DROP SCHEMA IF EXISTS public CASCADE;
+DROP SCHEMA IF EXISTS auth CASCADE;
+DROP SCHEMA IF EXISTS storage CASCADE;
+DROP SCHEMA IF EXISTS extensions CASCADE;
+DROP SCHEMA IF EXISTS vault CASCADE;
+DROP SCHEMA IF EXISTS graphql CASCADE;
+DROP SCHEMA IF EXISTS realtime CASCADE;
+DROP SCHEMA IF EXISTS supabase_migrations CASCADE;
+DROP EXTENSION IF EXISTS pg_net CASCADE;
+DROP EXTENSION IF EXISTS pg_cron CASCADE;
+DROP EXTENSION IF EXISTS pgcrypto CASCADE;
+DROP EXTENSION IF EXISTS "uuid-ossp" CASCADE;
+DROP EXTENSION IF EXISTS pg_stat_statements CASCADE;
+DROP EXTENSION IF EXISTS pg_trgm CASCADE;
+DROP EXTENSION IF EXISTS dblink CASCADE;
+DROP EXTENSION IF EXISTS btree_gist CASCADE;
+SQL
+psql -h "$SOCK" -p 5433 -U postgres -d postgres -q -c "CREATE SCHEMA IF NOT EXISTS public;" 1>/dev/null
+if ! psql -h "$SOCK" -p 5433 -U postgres -d postgres -q -v ON_ERROR_STOP=1 -f "$BOOT" 1>/dev/null 2>&1; then
   echo "bootstrap falhou — veja $DATA/pg.log" >&2; exit 1
 fi
 
@@ -95,7 +141,7 @@ for f in "$MIGR"/*.sql; do
   # --single-transaction: o CLI do Supabase aplica cada migration numa transação.
   # Sem isso, CREATE TEMP TABLE ... ON COMMIT DROP morre no commit do próprio CREATE
   # e o arquivo falha por um motivo que não existe em produção.
-  if ! OUT=$(psql -h "$SOCK" -p 5433 -U postgres -d replay -q --single-transaction \
+  if ! OUT=$(psql -h "$SOCK" -p 5433 -U postgres -d postgres -q --single-transaction \
                -v ON_ERROR_STOP=1 -f "$f" 2>&1); then
     F=$((F + 1))
     echo "FALHA ${f##*/}: $(echo "$OUT" | grep -m1 'ERROR:' | sed 's/.*ERROR:  //')"

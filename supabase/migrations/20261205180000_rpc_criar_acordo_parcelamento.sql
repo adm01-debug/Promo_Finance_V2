@@ -1,15 +1,23 @@
--- 20261205180000 — rpc_criar_acordo_parcelamento
+-- Etapa 152 · RPC transacional criar_acordo_parcelamento (ACH-HK-10)
 --
--- Reconstruída a partir do estado atual de produção (bwwbeyolnnzppeuhgkcd):
--- a migration foi aplicada em produção sem arquivo no repo e
--- supabase_migrations.schema_migrations.statements está NULL (DDL aplicado via
--- supabase_db_query, que não guarda o texto). O corpo abaixo é o
--- pg_get_functiondef vigente; replay reproduz o estado atual.
+-- Medido em produção em 05/12/2026:
+--   max(version) em supabase_migrations.schema_migrations = 20261203233000
+--   public.criar_acordo_parcelamento                     = não existia
 --
--- O que faz: grava acordo de parcelamento, parcelas e a marcação das contas a
--- receber numa única transação, com checagem de autenticação e de acesso à
--- empresa. Antes disso o front fazia 4 escritas soltas e engolia a falha da
--- última, deixando cliente negociado sendo cobrado pela régua (ver PR #763).
+-- Antes: o cliente (src/hooks/useAcordosParcelamento.ts:62/67/114/120) fazia
+-- quatro idas ao banco dentro de um mutationFn, cada uma na sua própria
+-- transação PostgREST. Falha no insert das parcelas deixava o acordo gravado
+-- com zero parcelas, e falha no update das contas era só logada — a mutation
+-- reportava sucesso com as contas fora de 'em_acordo' e a régua de cobrança
+-- continuava cobrando uma dívida já renegociada.
+--
+-- Depois: as quatro escritas acontecem na mesma transação. Divergência de
+-- contagem em qualquer uma delas reverte tudo.
+--
+-- SECURITY INVOKER de propósito, como registrar_nfe_com_creditos: a RLS das
+-- tabelas continua valendo. Isolamento por empresa vem do guard explícito
+-- porque a policy 'Owner manage acordos' (uid() = user_id) é PERMISSIVE e
+-- somaria em OR com 'Empresa-based access', deixando passar qualquer empresa.
 
 CREATE OR REPLACE FUNCTION public.criar_acordo_parcelamento(
   p_empresa_id uuid,
@@ -17,9 +25,9 @@ CREATE OR REPLACE FUNCTION public.criar_acordo_parcelamento(
   p_parcelas jsonb,
   p_contas_receber_ids uuid[]
 )
- RETURNS acordos_parcelamento
- LANGUAGE plpgsql
- SET search_path TO 'public', 'pg_catalog'
+RETURNS public.acordos_parcelamento
+LANGUAGE plpgsql
+SET search_path TO 'public', 'pg_catalog'
 AS $function$
 DECLARE
   v_acordo public.acordos_parcelamento;
@@ -124,7 +132,10 @@ BEGIN
 END
 $function$;
 
--- Grants vigentes em produção: sem PUBLIC, sem anon.
-REVOKE ALL ON FUNCTION public.criar_acordo_parcelamento(uuid, jsonb, jsonb, uuid[]) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.criar_acordo_parcelamento(uuid, jsonb, jsonb, uuid[]) TO authenticated;
-GRANT EXECUTE ON FUNCTION public.criar_acordo_parcelamento(uuid, jsonb, jsonb, uuid[]) TO service_role;
+COMMENT ON FUNCTION public.criar_acordo_parcelamento(uuid, jsonb, jsonb, uuid[]) IS
+  'Cria o acordo, suas parcelas e marca as contas como em_acordo na mesma transação (Etapa 152). '
+  'Antes eram quatro requests PostgREST independentes e um acordo podia nascer sem parcelas.';
+
+REVOKE ALL ON FUNCTION public.criar_acordo_parcelamento(uuid, jsonb, jsonb, uuid[]) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.criar_acordo_parcelamento(uuid, jsonb, jsonb, uuid[])
+  TO authenticated, service_role;

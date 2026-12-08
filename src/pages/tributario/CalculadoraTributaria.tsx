@@ -12,6 +12,7 @@ import { Switch } from '@/components/ui/switch';
 import { Calculator, Save, RefreshCw, FileDown, Database } from 'lucide-react';
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
+import type { Json } from '@/integrations/supabase/types';
 import { calcularTodosRegimes, type ResultadoRegime } from '@/lib/tributario/calculadora';
 import {
   derivarAtividadePresumido,
@@ -142,9 +143,8 @@ export default function CalculadoraTributaria() {
         economia_anual_estimada: resultado.economiaAnualVsPior,
         rbt12: form.rbt12,
         folha_12m: form.folha12m,
-        cenarios: cenariosResumo as unknown as import('@/integrations/supabase/types').Json,
-        alertas: (resultadoAtivo?.alertas ??
-          []) as unknown as import('@/integrations/supabase/types').Json,
+        cenarios: cenariosResumo as unknown as NonNullable<Json>,
+        alertas: (resultadoAtivo?.alertas ?? []) as unknown as NonNullable<Json>,
         parametros: {
           tipo_calculo: 'calculadora',
           inputs_completos: form,
@@ -155,7 +155,7 @@ export default function CalculadoraTributaria() {
             totalAPagar: resultadoAtivo?.totalAPagar ?? 0,
             cargaEfetiva: resultadoAtivo?.cargaEfetiva ?? 0,
           },
-        } as unknown as import('@/integrations/supabase/types').Json,
+        } as unknown as NonNullable<Json>,
       });
       if (error) throw error;
       toast.success('Cenário salvo com sucesso');

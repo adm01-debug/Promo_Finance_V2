@@ -1,0 +1,3 @@
+# Funcoes com verify_jwt=false que ainda nao tem justificativa em comentario.
+# Lista fechada: so pode ENCOLHER. Justificou uma funcao, apague a linha dela.
+# Estado em 2026-12-05: as 114 funcoes do config.toml ja estao justificadas.

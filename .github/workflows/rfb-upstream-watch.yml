@@ -30,7 +30,7 @@ jobs:
     permissions:
       contents: write # branch do PR com o state file
       pull-requests: write # abrir o PR
-      issues: write # issue rfb-upstream
+      issues: write # issue rfb-upstream e etapa 108: fallback quando a PR não nasce
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -124,6 +124,25 @@ jobs:
         run: |
           set -uo pipefail
           BRANCH=automation/rfb-upstream-watch
+          # Etapa 108: destinatário do ramo de degradação — issue única com dedupe por label.
+          avisar_drift() {
+            # shellcheck disable=SC2016 # os $ aqui sao do gh/jq, avaliados em tempo de execucao
+            local motivo="$1" label=drift-report titulo="[drift] PR automática não nasceu — branch publicada sem PR"
+            gh label create "$label" --color 0e8a16 \
+              --description "PR automática de drift não foi criada; branch publicada esperando alguém" >/dev/null 2>&1 || true
+            local numero
+            numero=$(gh issue list --label "$label" --state open --limit 100 --json number --jq ".[0].number // empty" 2>/dev/null || true)
+            local corpo
+            # shellcheck disable=SC2016 # crases e %s do texto sao literais
+            corpo=$(printf 'O workflow **%s** detectou drift (%s) e publicou a branch `%s`, mas o `gh pr create` falhou — nenhuma PR foi aberta.\n\n**Run:** %s\n\n**Ação:** abra a PR da branch manualmente (`gh pr create --head %s`) ou corrija a permissão do Actions (etapa 107 do plano). Esta issue é reusada enquanto estiver aberta; ela fecha sozinha quando o próximo run consegue abrir a PR.\n' "${GITHUB_WORKFLOW:-rfb-upstream-watch}" "$motivo" "$BRANCH" "$RUN_URL" "$BRANCH")
+            if [ -n "$numero" ]; then
+              gh issue comment "$numero" --body "$corpo" >/dev/null && echo "Issue #$numero atualizada."
+            else
+              numero=$(gh issue create --title "$titulo" --label "$label" --body "$corpo" --json number --jq .number) \
+                || { echo "::error::Não foi possível abrir a issue de drift."; return 1; }
+              echo "Issue #$numero aberta."
+            fi
+          }
           if gh pr view "$BRANCH" --json number >/dev/null 2>&1; then
             echo "PR da branch $BRANCH já existe — apenas o commit foi atualizado."
             exit 0
@@ -137,6 +156,7 @@ jobs:
           elif grep -q "GitHub Actions is not permitted to create or approve pull requests" "$GH_ERR"; then
             cat "$GH_ERR" >&2
             echo "::warning::PR automático bloqueado pela configuração do repo. Branch '$BRANCH' publicada."
+            avisar_drift "permissão de criar PR desligada no repositório"
           else
             cat "$GH_ERR" >&2
             exit 1

@@ -280,7 +280,7 @@ export default function Asaas() {
                 <Plus className="h-4 w-4 mr-1" /> Nova Assinatura
               </Button>
             </div>
-            <AssinaturasListPanel key={`subs-${refreshKey}`} empresaId={empresaId} />
+            <AssinaturasListPanel empresaId={empresaId} />
           </TabsContent>
 
           <TabsContent value="links" className="space-y-4">

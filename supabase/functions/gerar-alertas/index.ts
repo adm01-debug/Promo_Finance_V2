@@ -291,6 +291,8 @@ async function verificarMetasEmRisco(supabase: any, userId: string | null): Prom
               `${Deno.env.get('SUPABASE_URL')}/functions/v1/send-push-notification`,
               {
                 method: 'POST',
+                // Etapa 183: chamada interna de push sem timeout travava o lote.
+                signal: AbortSignal.timeout(15_000),
                 headers: {
                   'Content-Type': 'application/json',
                   Authorization: `Bearer ${Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')}`,

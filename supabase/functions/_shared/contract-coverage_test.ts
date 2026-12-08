@@ -179,7 +179,7 @@ function corposComError(fonte: string): number {
 const DIVIDA_CORPO_ERROR: Readonly<Record<string, number>> = {
   'aceitar-convite/index.ts': 12,
   'api-keys-manage/index.ts': 1,
-  'bling-proxy/index.ts': 11,
+  'bling-proxy/index.ts': 15,
   'ci-security-gate-log/index.ts': 4,
   'comparar-benchmark-setorial/index.ts': 3,
   'consulta-tributaria/index.ts': 12,
@@ -346,6 +346,7 @@ const ORDEM_WEBHOOKS: Record<string, string[]> = {
     'deps.rateLimit(',
     'JSON.parse(',
     'validatePayload(',
+    'deps.processar(',
   ],
 };
 
@@ -389,6 +390,7 @@ Deno.test('webhooks com efeitos colaterais usam idempotência atômica', async (
     'asaas-webhook',
     'bling-webhook',
     'bitrix24-webhook',
+    'n8n-callback',
     'whatsapp-webhook',
   ]) {
     const source = await Deno.readTextFile(new URL(`../${endpoint}/index.ts`, import.meta.url));

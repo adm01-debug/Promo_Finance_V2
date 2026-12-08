@@ -1,13 +1,6 @@
--- 20261208090000 — fix_total_gerado_por_recorrente
---
--- Reconstruída do estado atual de produção (statements NULL em
--- supabase_migrations.schema_migrations; DDL aplicado via supabase_db_query).
---
--- O que faz: `total_gerado` de pagamentos_recorrentes passa a somar só as
--- contas criadas naquela recorrência (v_criadas_rec), e não o total global do
--- loop. Antes, com mais de uma recorrência ativa, o contador de cada linha
--- inflava com as contas das outras.
-
+-- Etapa 204: total_gerado somava as contas acumuladas de todos os recorrentes já
+-- processados no laço (v_criadas é global), inflando o contador de cada recorrente.
+-- Passa a contar apenas as contas geradas pelo recorrente corrente.
 CREATE OR REPLACE FUNCTION public.gerar_contas_recorrentes()
  RETURNS integer
  LANGUAGE plpgsql

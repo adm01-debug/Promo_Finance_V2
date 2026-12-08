@@ -69,3 +69,41 @@ diagnóstico), todos inertes e agora `disabled_manually`:
 
 `DELETE /actions/workflows/{id}` responde **404** no GitHub para workflow sem
 arquivo; a única forma é `PUT .../disable`.
+
+---
+
+## Varredura de 2026-12-08 — PR #750 vs. PR #807
+
+A #750 (`CONFLICTING`, aberta em 2026-12-04, 306 commits, 680 arquivos) foi medida
+arquivo a arquivo antes de qualquer decisão sobre ela.
+
+**Base:** o merge-base das duas branches com a `main` é diferente
+(`1a48b2d38` para a #750, `4e89bb0e1` para a #807). A #807 ramificou depois e já
+absorveu a fila 707–749; não é cópia da #750.
+
+| Situação dos arquivos exclusivos da #750 | Qtd. | Leitura |
+|---|---|---|
+| `A` (existem na #750, ausentes na `main`) | 193 | **todos os 193 existem na #807** — é a #807 que os leva para a `main` |
+| `D` vs. `main` | 157 | arquivos **criados depois** do merge-base da #750; ela não os tem porque é anterior, não porque os apagou. Um merge 3-way os preserva |
+| `M` vs. `main` | 59 | a #750 tem a **versão anterior** dos mesmos arquivos; a `main` já tem a posterior |
+| Sem equivalente na #807 | **0** arquivos novos | — |
+
+Amostra dos 59 `M`, todos com a `main` adiante: `ContaPagarFormFormulario.tsx`
+(a #750 não tem `CamposPersonalizados`, entrou na #825), `useAsaas.ts` (a #750 usa
+stubs onde a `main` usa `useAsaasFila`), `UploadNotaFiscalOCR.tsx` (a `main` usa
+`NotasFiscaisOCRLista` e aceita PDF; a #750 só imagem e lista inline),
+`useCustomFields.ts`, `useBulkActions.ts`, `query-keys.ts`, `schema-counts.json`.
+Resgatar essas versões seria regressão — ficam como estão.
+
+## O único resgate
+
+`.github/workflows/actionlint.yml` e `codeql.yml` na #750 passavam a **detectar
+internamente** se a PR toca os arquivos que eles cobrem e, quando não toca,
+completar verde sem instalar o linter / rodar a análise (mesmo padrão que
+`supabase-linter.yml` já usa na `main`). Tira ~30 min de runner por PR que não é de
+código, sem perder o required check.
+
+Levado para a #807 em commit próprio (`93f33f42d`), junto com um achado novo: o
+zizmor do CI reprovava `ci.yml:597` com `bot-conditions` de severidade alta —
+`github.actor` é forjável. A condição passou a usar
+`github.event.pull_request.user.login` + `head.repo.fork`.

@@ -21,14 +21,24 @@ import {
   Cell,
 } from 'recharts';
 import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import {
   Clock,
   AlertTriangle,
   CheckCircle2,
   LayoutDashboard,
   History,
   PlayCircle,
+  FileSpreadsheet,
+  FileText,
 } from 'lucide-react';
 import { format, parseISO } from 'date-fns';
+import { exportToCSV, exportToPDF, type ExportColumn } from '@/lib/export-utils';
+import { toast } from 'sonner';
 
 type AsaasHook = ReturnType<typeof useAsaas>;
 
@@ -37,6 +47,32 @@ const STATUS_LABEL: Record<string, string> = {
   FAILED: 'Falha',
   COMPLETED: 'Sucesso',
 };
+
+/**
+ * Colunas da exportação da fila de sincronização. Retoma o botão "Exportar"
+ * que existia como stub (`exportarAuditoria`/`exportarAuditoriaPDF` sem corpo)
+ * em `useAsaas.ts` antes do resgate: o dado exportado é a fila que está na tela.
+ */
+const COLUNAS_FILA: ExportColumn<AsaasHook['syncQueue'][number]>[] = [
+  { key: 'payment_id', header: 'Pagamento', formatter: (v) => (v ? String(v) : '—') },
+  {
+    key: 'status',
+    header: 'Status',
+    formatter: (v) => STATUS_LABEL[String(v)] ?? String(v ?? '—'),
+  },
+  { key: 'attempts', header: 'Tentativas' },
+  { key: 'max_attempts', header: 'Máx. tentativas' },
+  {
+    key: 'next_retry_at',
+    header: 'Próxima tentativa',
+    formatter: (v) => (v ? format(parseISO(String(v)), 'dd/MM/yyyy HH:mm') : '—'),
+  },
+  {
+    key: 'last_error',
+    header: 'Último erro',
+    formatter: (_, row) => (row as { last_error?: string | null }).last_error ?? '—',
+  },
+];
 
 export interface FilaTabProps {
   syncQueue: AsaasHook['syncQueue'];
@@ -57,6 +93,23 @@ export function FilaTab({
   onReprocess,
   onViewHistory,
 }: FilaTabProps) {
+  const exportarFila = (tipo: 'csv' | 'pdf') => {
+    if (syncQueue.length === 0) {
+      toast.info('Nada para exportar: a fila está vazia.');
+      return;
+    }
+    const stamp = format(new Date(), 'yyyy-MM-dd-HHmm');
+    if (tipo === 'csv') {
+      exportToCSV(syncQueue, COLUNAS_FILA as ExportColumn<object>[], `fila-asaas-${stamp}`);
+    } else {
+      exportToPDF(
+        syncQueue,
+        COLUNAS_FILA as ExportColumn<object>[],
+        `Fila de sincronização Asaas — ${stamp}`
+      );
+    }
+  };
+
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
@@ -146,6 +199,21 @@ export function FilaTab({
               <CardDescription>Monitoramento de retentativas automáticas</CardDescription>
             </div>
             <div className="flex gap-2">
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="outline" size="sm" disabled={syncQueue.length === 0}>
+                    <FileSpreadsheet className="h-4 w-4 mr-2" /> Exportar
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end">
+                  <DropdownMenuItem onClick={() => exportarFila('csv')}>
+                    <FileSpreadsheet className="h-4 w-4 mr-2" /> CSV
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => exportarFila('pdf')}>
+                    <FileText className="h-4 w-4 mr-2" /> PDF
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
               <Button
                 variant="outline"
                 size="sm"

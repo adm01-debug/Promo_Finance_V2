@@ -39,11 +39,14 @@ sem_guard AS (
   SELECT string_agg(DISTINCT fn, ',' ORDER BY fn) AS list, count(DISTINCT fn) AS n
   FROM secdef s
   WHERE has_function_privilege('authenticated', s.oid, 'EXECUTE')
-    AND s.prosrc !~* '(has_role|has_any_role|empresa_acessivel|empresa_membro_ativo|auth\.uid|Acesso negado)'
-    -- helpers de identidade e gatilhos são intencionalmente sem guard;
-    -- is_user_locked é o wrapper booleano pré-login (anon) da tela de Auth;
-    -- reset_failed_attempts compara auth.email() com o e-mail informado (guard por e-mail do JWT)
-    AND s.fn NOT IN ('has_role', 'empresa_padrao_id', 'resolve_sso_providers_for_domain', 'is_user_locked', 'reset_failed_attempts')
+    -- `auth.email` entra como guarda: `reset_failed_attempts` compara o e-mail
+    -- do chamador com o do parâmetro e levanta 42501 — checa identidade como
+    -- `auth.uid`, só que por e-mail.
+    AND s.prosrc !~* '(has_role|has_any_role|empresa_acessivel|empresa_membro_ativo|auth\.uid|auth\.email|Acesso negado)'
+    -- helpers de identidade e gatilhos são intencionalmente sem guard
+    -- `is_user_locked` é pré-login por desenho: responde apenas "este e-mail
+    -- está bloqueado?" e não devolve dado de conta nem identidade.
+    AND s.fn NOT IN ('has_role', 'empresa_padrao_id', 'resolve_sso_providers_for_domain', 'is_user_locked')
     AND pg_get_function_result(s.oid) <> 'trigger'
 ),
 -- Funções de gatilho não devem ter EXECUTE concedido a roles do app.

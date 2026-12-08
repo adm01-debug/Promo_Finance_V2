@@ -13,6 +13,7 @@ import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { erros, problem } from '../_shared/http-errors.ts';
+import { fetchComTimeout } from '../_shared/resilience.ts';
 const log = createLogger('whatsapp-ia-proativo');
 
 interface AlertaProativo {
@@ -414,7 +415,7 @@ export function createHandler(overrides: Partial<WhatsappIaProativoDependencies>
             try {
               const prompt = gerarPromptMensagem(alerta);
 
-              const aiResponse = await dependencies.buscar(
+              const { response: aiResponse, text: aiResponseText } = await fetchComTimeout(
                 'https://ai.gateway.lovable.dev/v1/chat/completions',
                 {
                   method: 'POST',
@@ -442,7 +443,7 @@ export function createHandler(overrides: Partial<WhatsappIaProativoDependencies>
               );
 
               if (aiResponse.ok) {
-                const aiData = await aiResponse.json();
+                const aiData = JSON.parse(aiResponseText);
                 alerta.mensagem = aiData.choices[0].message.content.trim();
               }
             } catch (e: unknown) {
@@ -746,7 +747,7 @@ export function createHandler(overrides: Partial<WhatsappIaProativoDependencies>
           return erros.segredoAusente(req, 'LOVABLE_API_KEY');
         }
 
-        const aiResponse = await dependencies.buscar(
+        const { response: aiResponse, text: aiResponseText } = await fetchComTimeout(
           'https://ai.gateway.lovable.dev/v1/chat/completions',
           {
             method: 'POST',
@@ -787,7 +788,7 @@ export function createHandler(overrides: Partial<WhatsappIaProativoDependencies>
           throw new Error('Erro ao gerar resposta');
         }
 
-        const aiData = await aiResponse.json();
+        const aiData = JSON.parse(aiResponseText);
         const resposta = aiData.choices[0].message.content.trim();
 
         return new Response(

@@ -129,6 +129,8 @@ async function sendWebPush(
         TTL: '86400',
       },
       body: payload,
+      // Etapa 183: endpoint de push que não responde prendia a invocação.
+      signal: AbortSignal.timeout(10_000),
     });
 
     log.info('[send-push-notification] Push response status:', {

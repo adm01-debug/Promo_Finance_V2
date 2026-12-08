@@ -148,16 +148,14 @@ export function useConciliacaoPage() {
         }
       }
 
-      const novasTransacoes = extrato.transacoes.map(
-        (t: TransacaoOFX): TransacaoExtrato => ({
-          id: t.id,
-          data: t.data,
-          descricao: t.descricao,
-          valor: t.valor,
-          tipo: t.tipo,
-          conciliada: false,
-        })
-      );
+      const novasTransacoes = extrato.transacoes.map((t: TransacaoOFX): TransacaoExtrato => ({
+        id: t.id,
+        data: t.data,
+        descricao: t.descricao,
+        valor: t.valor,
+        tipo: t.tipo,
+        conciliada: false,
+      }));
 
       // `totalSalvas` só pode afirmar o que a persistência confirmou: antes
       // partia do total do arquivo, então gravação que falhava (ou importação
@@ -237,7 +235,6 @@ export function useConciliacaoPage() {
       confirmarConciliacao,
       contasBancarias,
       handleConciliarManual,
-      setTransacoes,
     ]
   );
 
@@ -251,15 +248,12 @@ export function useConciliacaoPage() {
           contaPagarId: tipo === 'pagar' ? lancamentoId : undefined,
           contaReceberId: tipo === 'receber' ? lancamentoId : undefined,
         });
-        setTransacoes((prev) =>
-          prev.map((t) => (t.id === transacaoId ? { ...t, conciliada: true } : t))
-        );
         setTransacoesImportadas((prev) => prev.filter((t) => t.id !== transacaoId));
       } catch {
         // Toast já é exibido pelo onError da mutation em useConciliacao; não corrompemos o estado local.
       }
     },
-    [confirmarConciliacao, setTransacoes]
+    [confirmarConciliacao]
   );
 
   const handleRejeitarMatch = useCallback((transacaoId: string, _lancamentoId: string) => {
@@ -285,12 +279,9 @@ export function useConciliacaoPage() {
   // Por isso só atualiza o estado local.
   const handleManualSuccess = useCallback(
     (transacaoId: string, _lancamentoId: string, _tipo: 'pagar' | 'receber') => {
-      setTransacoes((prev) =>
-        prev.map((t) => (t.id === transacaoId ? { ...t, conciliada: true } : t))
-      );
       setTransacoesImportadas((prev) => prev.filter((t) => t.id !== transacaoId));
     },
-    [setTransacoes]
+    []
   );
 
   const handleConciliar = useCallback((transacao: TransacaoExtrato) => {
@@ -319,14 +310,11 @@ export function useConciliacaoPage() {
     async (transacaoId: string) => {
       try {
         await desfazerConciliacao.mutateAsync(transacaoId);
-        setTransacoes((prev) =>
-          prev.map((t) => (t.id === transacaoId ? { ...t, conciliada: false } : t))
-        );
       } catch {
         /* toast already handled */
       }
     },
-    [desfazerConciliacao, setTransacoes]
+    [desfazerConciliacao]
   );
 
   const handleBulkConciliar = useCallback(() => {
@@ -338,15 +326,9 @@ export function useConciliacaoPage() {
     toast.warning('Selecione o lançamento de cada transação para confirmar a conciliação.');
   }, [selectedIds.size]);
 
-  const handleSplitSuccess = useCallback(
-    (transacaoId: string) => {
-      setTransacoes((prev) =>
-        prev.map((t) => (t.id === transacaoId ? { ...t, conciliada: true } : t))
-      );
-      setTransacoesImportadas((prev) => prev.filter((t) => t.id !== transacaoId));
-    },
-    [setTransacoes]
-  );
+  const handleSplitSuccess = useCallback((transacaoId: string) => {
+    setTransacoesImportadas((prev) => prev.filter((t) => t.id !== transacaoId));
+  }, []);
 
   const toggleSelect = (id: string) => {
     setSelectedIds((prev) => {

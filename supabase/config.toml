@@ -379,9 +379,10 @@ verify_jwt = false
 [functions.credito-solicitacao]
 verify_jwt = false
 
-# verify_jwt=false: webhook `venda.aprovada` do Promo Champions; guarda é a
-# assinatura HMAC (CHAMPIONS_VENDA_WEBHOOK_SECRET), fail-closed com 503.
-[functions.receber-venda]
+# verify_jwt=false: webhook de venda aprovada do Promo Champions (`pedido.criado`
+# e `venda.aprovada`); a guarda é a assinatura HMAC (CHAMPIONS_VENDA_WEBHOOK_SECRET),
+# fail-closed com 503.
+[functions.receber-venda-aprovada]
 verify_jwt = false
 
 # verify_jwt=false: a guarda é exigirPapel (JWT validado no Auth + user_roles,
@@ -409,4 +410,16 @@ verify_jwt = true
 
 # verify_jwt=false: recebedor de eventos de outros sistemas (kit do promo-tarefas, RB-004/RB-009); a autenticação é a assinatura HMAC (x-webhook-signature + x-timestamp, segredo PROMO_EVENTOS_WEBHOOK_SECRETS) conferida antes de ler o corpo; sem segredo recusa tudo.
 [functions.eventos-inbox]
+verify_jwt = false
+
+# verify_jwt=false: disparo manual do botão de cobrança no app ou pelo cron; a
+# guarda é exigirInternaOuUsuario (JWT via getUser ou service_role/x-cron-secret)
+# e, para usuário, exigirVinculoEmpresa com a empresa do próprio payload.
+[functions.enviar-sms-cobranca]
+verify_jwt = false
+
+# verify_jwt=false: espelha Singu/DP/Promo Gifts a partir de chamada interna; a
+# guarda é exigirChamadaInterna (service_role ou x-cron-secret), porque a função
+# lê com service_role dos três sistemas de origem.
+[functions.sincronizar-espelho-fontes]
 verify_jwt = false

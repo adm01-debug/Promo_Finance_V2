@@ -1,11 +1,37 @@
--- 20261208091000 — agenda_p13_health_score
+-- Etapa 205: primeiro cron job p13-*, provando o caminho de chamada de uma Edge
+-- Function com `verify_jwt = true` (calcular-health-score-operacional).
 --
--- Reconstruída do estado atual de cron.job em produção (statements NULL em
--- supabase_migrations.schema_migrations; DDL aplicado via supabase_db_query).
+-- O painel Admin (src/components/admin/AutomacoesTab.tsx) monitora seis nomes
+-- p13-* que nunca existiram em cron.job: o card "Automações Programadas (P13)"
+-- renderizava vazio e o health score operacional só rodava no clique manual.
 --
--- O que faz: agenda o cálculo diário do health score operacional. Sem este
--- job a tela de health score fica com o último valor calculado à mão.
--- cron.schedule é upsert por jobname: replay não duplica o job.
+-- Chamada com duas provas de origem, cada uma cobrindo uma camada diferente:
+--   * `Authorization: Bearer <anon_key>` (lido do Vault em tempo de execução)
+--     — o gateway do Supabase recusa antes do handler quando `verify_jwt` é
+--     true, e o pg_cron não envia JWT sozinho.
+--   * `x-cron-secret` conferido por `exigirChamadaInterna`
+--     (supabase/functions/_shared/auth-guard.ts) contra `integration_secrets`.
+--     O service_role key NUNCA entra no comando do job: `cron.job.command` é
+--     legível por qualquer papel do schema cron.
+--
+-- Idempotente: a coluna `valor` de integration_secrets tem
+-- DEFAULT encode(gen_random_bytes(32),'hex') aqui reforçado com COALESCE,
+-- e o agendamento passa por `cron.unschedule` antes de recriar.
+--
+-- REGRA 8: pg_cron/pg_net em produção — PR fica aberta para o dono.
+
+CREATE EXTENSION IF NOT EXISTS pg_net SCHEMA extensions;
+
+INSERT INTO public.integration_secrets (chave, nome, valor, descricao)
+VALUES (
+  'p13_health_score_diario',
+  'p13_health_score_diario',
+  COALESCE((SELECT valor FROM public.integration_secrets WHERE chave = 'p13_health_score_diario'), encode(gen_random_bytes(32), 'hex')),
+  'Cron P13: health score operacional diario (etapa 205)'
+)
+ON CONFLICT (chave) DO NOTHING;
+
+SELECT cron.unschedule(jobid) FROM cron.job WHERE jobname = 'p13-health-score-diario';
 
 SELECT cron.schedule(
   'p13-health-score-diario',
@@ -20,6 +46,8 @@ SELECT cron.schedule(
         SELECT valor FROM public.integration_secrets WHERE chave = 'p13_health_score_diario' LIMIT 1
       )
     ),
+    -- corpo vazio de proposito: OptionalEmpresaIdSchema usa .strict() e
+    -- rejeitaria {"source":"pg_cron"} com 422 (provado em producao).
     body    := '{}'::jsonb,
     timeout_milliseconds := 60000
   );

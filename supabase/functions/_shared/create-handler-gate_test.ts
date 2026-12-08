@@ -24,7 +24,6 @@ const PENDENTES_CREATE_HANDLER: readonly string[] = [
   'compare-schemas',
   'conciliacao-ia',
   'consulta-tributaria',
-  'convidar-contador',
   'copilot-global',
   'copilot-tributario',
   'credito-analise',
@@ -40,7 +39,6 @@ const PENDENTES_CREATE_HANDLER: readonly string[] = [
   // lista quando o promo-tarefas exportar o handler com `import.meta.main`.
   'eventos-inbox',
   'executar-fechamento-tributario',
-  'executar-regua-cobranca',
   'executar-relatorios',
   'exportar-sped-contribuicoes',
   'gerar-acoes-recomendadas',
