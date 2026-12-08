@@ -745,7 +745,7 @@
   {
    "arquivo": "scripts/integrity/07_exec_grants.sql",
    "descricao": null,
-   "linhas": 87,
+   "linhas": 89,
    "env": [],
    "npm_scripts": [],
    "workflows": [

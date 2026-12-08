@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "pasta": "supabase/functions",
- "total": 114,
+ "total": 115,
  "verify_jwt_false": [
   "analise-fluxo-ia",
   "analyze-document",
@@ -47,6 +47,7 @@
   "n8n-callback",
   "notify-performance-alert",
   "prever-carga-tributaria",
+  "receber-venda",
   "reprocessar-creditos-ibscbs",
   "scim-server",
   "sefaz-dfe-dispatcher",
@@ -175,6 +176,7 @@
   "supabase/functions/_shared/tributario-logic_test.ts",
   "supabase/functions/_shared/validation.ts",
   "supabase/functions/_shared/validation_test.ts",
+  "supabase/functions/_shared/venda/schemas.ts",
   "supabase/functions/_shared/versioned-contract.ts",
   "supabase/functions/_shared/versioned-contract_test.ts",
   "supabase/functions/_shared/webhook-auth.ts",
@@ -3556,6 +3558,44 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": true,
+   "testes": 1
+  },
+  {
+   "nome": "receber-venda",
+   "entrada": "supabase/functions/receber-venda/index.ts",
+   "arquivos": 1,
+   "linhas": 211,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS",
+    "POST"
+   ],
+   "tabelas": [
+    "clientes",
+    "contas_receber",
+    "vendas_recebidas"
+   ],
+   "rpcs": [],
+   "env": [
+    "CHAMPIONS_VENDA_WEBHOOK_SECRET"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth-guard.ts",
+    "correlation.ts",
+    "cors.ts",
+    "edge-observability.ts",
+    "observability.ts",
+    "regras.ts",
+    "schemas.ts",
+    "validation.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
    "testes": 1
   },
   {

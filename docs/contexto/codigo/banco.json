@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1130,
+ "migrations": 1134,
  "seeds": [],
  "avisos": [
   "208 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -4431,6 +4431,12 @@
    "rls": true,
    "policies": [
     {
+     "nome": "Admins podem ver alertas do vigia de saude",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
      "nome": "alertas_owner_delete",
      "comando": "delete",
      "para": "authenticated",
@@ -4499,7 +4505,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 6,
+   "usada_no_front": 7,
    "usada_em_edges": [
     "bling-webhook",
     "calcular-health-score-operacional",
@@ -14807,6 +14813,7 @@
     "credito-analise",
     "credito-solicitacao",
     "executar-analise-preditiva",
+    "receber-venda",
     "whatsapp-ia-proativo"
    ],
    "triggers": [
@@ -17422,6 +17429,11 @@
      "unico": false
     },
     {
+     "nome": "idx_contas_receber_origem_documento",
+     "colunas": "origem, numero_documento",
+     "unico": false
+    },
+    {
      "nome": "idx_contas_receber_pendentes_venc",
      "colunas": "empresa_id, data_vencimento",
      "unico": false
@@ -17586,6 +17598,7 @@
     "executar-relatorios",
     "gerar-alertas",
     "gerar-resumo-executivo-semanal",
+    "receber-venda",
     "whatsapp-ia-proativo"
    ],
    "triggers": [
@@ -29007,7 +29020,13 @@
      "tipo": "permissive"
     }
    ],
-   "indices": [],
+   "indices": [
+    {
+     "nome": "idx_logs_baixa_automatica_conta_receber_id",
+     "colunas": "conta_receber_id",
+     "unico": false
+    }
+   ],
    "fks": [
     "created_by->auth",
     "empresa_id->empresas",
@@ -49143,6 +49162,86 @@
    "triggers": [],
    "sem_rls": false,
    "nao_usada": true
+  },
+  "vendas_recebidas": {
+   "colunas": {
+    "conta_receber_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "contas_receber"
+    },
+    "correlation_key": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "payload": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'::jsonb",
+     "ref": null
+    },
+    "pedido_id": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "pedido_numero": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "Financeiro le vendas recebidas",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_vendas_recebidas_pedido",
+     "colunas": "pedido_id",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "conta_receber_id->contas_receber"
+   ],
+   "criada_em": "20261207100000_sales_outbox_recebimento.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [
+    "receber-venda"
+   ],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": false
   },
   "vendedores": {
    "colunas": {

@@ -385,6 +385,13 @@
    "src/components/ui/button.tsx",
    "src/hooks/useFrontendErrorLogs.ts"
   ],
+  "src/components/admin/VigiaSaudePanel.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/useVigiaSaude.ts"
+  ],
   "src/components/admin/WebhookSimulator.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -8528,6 +8535,9 @@
    "src/integrations/supabase/client.ts",
    "src/lib/queryClient.ts"
   ],
+  "src/hooks/useVigiaSaude.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
   "src/hooks/useVirtualListScrollRestoration.ts": [
    "src/lib/scrollMemory.ts"
   ],
@@ -9491,7 +9501,6 @@
    "src/components/admin/AnomaliasDetectadasPanel.tsx",
    "src/components/admin/AuditoriaTributariaTab.tsx",
    "src/components/admin/AutomacoesTab.tsx",
-   "src/components/admin/GateSegurancaCiPanel.tsx",
    "src/components/admin/N8nWorkflowConfigsPanel.tsx",
    "src/components/admin/ResumosExecutivosTab.tsx",
    "src/components/admin/SLOPanel.tsx",
@@ -10746,6 +10755,7 @@
   "src/pages/admin/SRECommandCenter.tsx": [
    "src/components/admin/IsolamentoTenantPanel.tsx",
    "src/components/admin/SLOPanel.tsx",
+   "src/components/admin/VigiaSaudePanel.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/tabs.tsx",
@@ -12245,6 +12255,9 @@
    "supabase/functions/_shared/logger.ts",
    "supabase/functions/_shared/zod.ts"
   ],
+  "supabase/functions/_shared/venda/schemas.ts": [
+   "supabase/functions/_shared/zod.ts"
+  ],
   "supabase/functions/_shared/versioned-contract.ts": [
    "supabase/functions/_shared/contract-response.ts",
    "supabase/functions/_shared/cors.ts",
@@ -13026,6 +13039,16 @@
    "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts",
    "supabase/functions/_shared/validation.ts"
+  ],
+  "supabase/functions/receber-venda/index.ts": [
+   "supabase/functions/_shared/auth-guard.ts",
+   "supabase/functions/_shared/correlation.ts",
+   "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/credito/regras.ts",
+   "supabase/functions/_shared/edge-observability.ts",
+   "supabase/functions/_shared/observability.ts",
+   "supabase/functions/_shared/validation.ts",
+   "supabase/functions/_shared/venda/schemas.ts"
   ],
   "supabase/functions/relatorio-diario-anomalias/index.ts": [
    "supabase/functions/_shared/app-url.ts",

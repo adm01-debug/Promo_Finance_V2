@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 319,
+ "total": 320,
  "hooks": [
   {
    "arquivo": "src/components/admin/anomalia-preferences/useSaveAnomaliaPreferences.ts",
@@ -8064,6 +8064,26 @@
     "src/components/tributario/historico/DreMensalTab.tsx"
    ],
    "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useVigiaSaude.ts",
+   "hooks_exportados": [
+    "useVigiaSaude"
+   ],
+   "linhas": 48,
+   "dominio": "hooks",
+   "tabelas": [
+    "alertas"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/admin/VigiaSaudePanel.tsx"
+   ],
+   "coberto_por_testes": 0
   },
   {
    "arquivo": "src/hooks/useVirtualListScrollRestoration.ts",

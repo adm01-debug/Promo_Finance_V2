@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1049,
- "orfaos": 29,
+ "total": 1050,
+ "orfaos": 30,
  "nomes_duplicados": {
   "Accordion": [
    "src/components/ui/accordion.tsx",
@@ -644,8 +644,8 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
-   "orfao": false
+   "usado_por": 0,
+   "orfao": true
   },
   {
    "arquivo": "src/components/admin/GerenciadorPermissoes.tsx",
@@ -1637,6 +1637,22 @@
    "linhas": 143,
    "dominio": "components/admin",
    "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/VigiaSaudePanel.tsx",
+   "exports": [
+    "VigiaSaudePanel"
+   ],
+   "export_default": null,
+   "linhas": 119,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useVigiaSaude"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -11991,7 +12007,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 483,
+   "usado_por": 484,
    "orfao": false
   },
   {
@@ -12040,7 +12056,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 570,
+   "usado_por": 571,
    "orfao": false
   },
   {
@@ -12081,7 +12097,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 509,
+   "usado_por": 510,
    "orfao": false
   },
   {
@@ -12919,7 +12935,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 150,
+   "usado_por": 151,
    "orfao": false
   },
   {
@@ -13627,7 +13643,7 @@
     "SRECommandCenter"
    ],
    "export_default": "SRECommandCenter",
-   "linhas": 159,
+   "linhas": 162,
    "dominio": "pages/admin",
    "hooks_locais": [
     "useAuth"
@@ -13709,7 +13725,7 @@
     "AdminSystemHealth"
    ],
    "export_default": "AdminSystemHealth",
-   "linhas": 301,
+   "linhas": 295,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth"

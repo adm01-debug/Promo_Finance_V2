@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b236fa0f01` · branch `main` · 2026-12-08 12:02 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7acf11eb20` · branch `main` · 2026-12-08 12:21 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -276,6 +276,7 @@
 | `user_preferences` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `user_roles` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `user_sessions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
+| `vendas_recebidas` | Vendas entregues pelo Promo Champions (receber-venda) e o titulo gerado em contas_receber. | 7 colunas | migration |
 | `vendedores` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `verificacoes_conformidade` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `webauthn_challenges` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
@@ -306,8 +307,7 @@
 | `status_anomalia` (enum) | nova, investigando, falso_positivo, confirmada |  | banco |
 | `sso_tipo` (enum) | oidc, saml |  | banco |
 | `subscription_frequencia` (enum) | imediata, horaria, diaria |  | banco |
-| `tipo_alerta_tributario` (enum) | vencimento_apuracao, vencimento_darf, vencimento_obrigacao, prazo_credito, limite_compensacao, pendencia_conciliacao, inconsistencia_fiscal, atualizacao_legislacao, split_payment, retencao_pendente, nfe_rejeitada, saldo_negativo |  | banco |
-| … +292 linhas — lista completa em `context.json` | | | |
+| … +293 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -381,9 +381,10 @@
 | status | valor `paga` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/_shared/testing/contract-harness_test.ts`<br>`filtra:supabase/functions/_shared/testing/contract-harness_test.ts` |
 | status | valor `ACCEPTED` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/asaas-proxy/index.ts` |
 | status | valor `finalizado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/calcular-health-score-operacional/index.ts` |
-| status | valor `duplicate_ignored` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/credito-solicitacao/index.ts` |
+| status | valor `duplicate_ignored` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/credito-solicitacao/index.ts`<br>`escreve:supabase/functions/receber-venda/index.ts` |
 | status | valor `processed` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/credito-solicitacao/index.ts` |
 | status | valor `cancelled` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/detectar-anomalias-financeiras/index.ts` |
+| status | valor `created` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/receber-venda/index.ts` |
 | status | valor `regravado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/reprocessar-creditos-ibscbs/index.ts`<br>`escreve:supabase/functions/reprocessar-creditos-ibscbs/index.ts` |
 | status | valor `sem_xml` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/reprocessar-creditos-ibscbs/index.ts` |
 | status | valor `xml_invalido` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/reprocessar-creditos-ibscbs/index.ts` |
@@ -415,6 +416,8 @@
 | status | valor `detector_conciliacao` para `current_step` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/detectar-anomalias-financeiras/index.ts` |
 | status | valor `detector_regime` para `current_step` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/detectar-anomalias-financeiras/index.ts` |
 | status | valor `persistindo` para `current_step` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/detectar-anomalias-financeiras/index.ts` |
+| coluna | coluna `origem` usada no código não existe no schema de `contas_receber` |  |
+| coluna | coluna `cnpj` usada no código não existe no schema de `clientes` |  |
 | coluna | coluna `provider_message_id` usada no código não existe no schema de `execucoes_cobranca` |  |
 | coluna | coluna `count` usada no código não existe no schema de `asaas_config` |  |
 | tabela | tabela `companies` usada no código não existe nas migrations/types do repo | `supabase/functions/external-data/index.ts` |
@@ -558,7 +561,7 @@
 - `analises_credito.status` tem valores ['aprovado', 'em_analise', 'pendente', 'reprovado'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `analises_credito.callback_status` tem valores ['enviado', 'falhou', 'nao_aplicavel', 'pendente'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `fornecedor_chaves_pix.status` tem valores ['pendente', 'revogada', 'validada'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- 271/280 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `profiles`, `user_roles`, `empresas`, `contas_bancarias`, `centros_custo`, `transacoes_bancarias`, `notas_fiscais` …
+- 271/281 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `profiles`, `user_roles`, `empresas`, `contas_bancarias`, `centros_custo`, `transacoes_bancarias`, `notas_fiscais` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

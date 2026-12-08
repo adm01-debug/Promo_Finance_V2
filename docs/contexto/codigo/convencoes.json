@@ -6,12 +6,12 @@
    "src/pages (129)"
   ],
   "componentes": [
-   "src/components (827)",
+   "src/components (828)",
    "src/pages (215)",
    "src/hooks (3)"
   ],
   "hooks": [
-   "src/hooks (282)",
+   "src/hooks (283)",
    "src/components (28)",
    "src/pages (5)"
   ],
@@ -21,8 +21,8 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (533)",
-   "outro (133)",
+   "co-localizado (__tests__) (534)",
+   "outro (134)",
    "co-localizado (*.test) (83)"
   ],
   "edge_functions": "supabase/functions",
@@ -47,7 +47,7 @@
  },
  "barrels_index": 40,
  "extensao_componentes": [
-  ".tsx (1049)"
+  ".tsx (1050)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "chore: traz para o repo as 7 migrations que só existiam em produção (#768)",
-   "chore(deps): sobe cinco dependencias minor/patch e regenera o bun.lock no formato que o CI le (#835)",
-   "fix: sso-callback grava group_name em sso_user_groups (#833)",
-   "feat: aba \"Eventos\" na Central de Segurança lendo security_audit_logs (somente admin) (#822)",
-   "feat: regime tributário e reduções CBS/IBS por empresa em Incentivos Fiscais (#821)"
+   "fix: reduz a superfície SECURITY DEFINER exposta e atualiza a allowlist do Gate #28 (#810)",
+   "feat(admin): painel do vigia de saúde no centro de comando de SRE (RLS nova — não mergear sem você) (#786)",
+   "feat(contas-receber): recebe a venda aprovada do Promo Champions (#776)",
+   "fix: índice da FK logs_baixa_automatica.conta_receber_id (#759)",
+   "chore: traz para o repo as 7 migrations que só existiam em produção (#768)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

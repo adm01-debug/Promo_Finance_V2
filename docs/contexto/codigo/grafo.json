@@ -1,20 +1,20 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2216,
- "arestas": 9662,
+ "nos": 2220,
+ "arestas": 9677,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 572
+   "importado_por": 573
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 510
+   "importado_por": 511
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 484
+   "importado_por": 485
   },
   {
    "arquivo": "src/lib/formatters.ts",
@@ -22,7 +22,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 354
+   "importado_por": 355
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -46,7 +46,7 @@
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 150
+   "importado_por": 151
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
@@ -58,11 +58,11 @@
   },
   {
    "arquivo": "supabase/functions/_shared/edge-observability.ts",
-   "importado_por": 116
+   "importado_por": 117
   },
   {
    "arquivo": "supabase/functions/_shared/cors.ts",
-   "importado_por": 113
+   "importado_por": 114
   },
   {
    "arquivo": "src/lib/logger.ts",
@@ -77,11 +77,11 @@
    "importado_por": 89
   },
   {
-   "arquivo": "supabase/functions/_shared/http-errors.ts",
-   "importado_por": 83
+   "arquivo": "supabase/functions/_shared/observability.ts",
+   "importado_por": 84
   },
   {
-   "arquivo": "supabase/functions/_shared/observability.ts",
+   "arquivo": "supabase/functions/_shared/http-errors.ts",
    "importado_por": 83
   },
   {
@@ -102,11 +102,11 @@
   },
   {
    "arquivo": "supabase/functions/_shared/validation.ts",
-   "importado_por": 65
+   "importado_por": 66
   },
   {
    "arquivo": "supabase/functions/_shared/auth-guard.ts",
-   "importado_por": 62
+   "importado_por": 63
   },
   {
    "arquivo": "supabase/functions/_shared/erros.ts",
@@ -125,11 +125,11 @@
    "importado_por": 52
   },
   {
-   "arquivo": "src/components/layout/PageHeader.tsx",
-   "importado_por": 51
+   "arquivo": "supabase/functions/_shared/zod.ts",
+   "importado_por": 52
   },
   {
-   "arquivo": "supabase/functions/_shared/zod.ts",
+   "arquivo": "src/components/layout/PageHeader.tsx",
    "importado_por": 51
   },
   {
@@ -228,6 +228,7 @@
   "docs/auditoria-20260912/reproduzir-lacunas.cjs",
   "public/sw-push.js",
   "public/sw.js",
+  "src/components/admin/GateSegurancaCiPanel.tsx",
   "src/components/auth/PermissionGate.hoc.tsx",
   "src/components/charts/RechartsExample.tsx",
   "src/components/contabilidade/SpedEcdDownloadStep.tsx",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b236fa0f016bd9eaa753ae0eeef7443ef82dff60",
+  "sha": "7acf11eb20a21febc0a11c3aaf47a87c11796f71",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-08 12:02 UTC",
-  "files_total": 4692,
-  "code_files": 4208,
-  "code_lines": 603176
+  "generated_at": "2026-12-08 12:21 UTC",
+  "files_total": 4702,
+  "code_files": 4218,
+  "code_lines": 603977
  },
  "version": "1.3.2",
- "facts_hash": "a46a9c884bfe498c",
+ "facts_hash": "b03e78a404f56de1",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -340,9 +340,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1537,
-   ".tsx": 1334,
-   ".sql": 1206,
+   ".ts": 1541,
+   ".tsx": 1336,
+   ".sql": 1210,
    ".mjs": 69,
    ".py": 46,
    ".js": 16,
@@ -416,6 +416,7 @@
     "sync-aliquota-referencia",
     "sync-fundamentacao-legal",
     "credito-solicitacao",
+    "receber-venda",
     "credito-analise"
    ],
    "auth": {}
@@ -29304,6 +29305,65 @@
     "comment": "E-168: nonces de webhook para anti-replay. Retencao sugerida: 24h.",
     "origin": "migration"
    },
+   "vendas_recebidas": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261207100000_sales_outbox_recebimento.sql"
+     },
+     {
+      "name": "correlation_key",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261207100000_sales_outbox_recebimento.sql"
+     },
+     {
+      "name": "pedido_id",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261207100000_sales_outbox_recebimento.sql"
+     },
+     {
+      "name": "pedido_numero",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261207100000_sales_outbox_recebimento.sql"
+     },
+     {
+      "name": "conta_receber_id",
+      "type": "uuid REFERENCES public.contas_receber(id) ON DELETE SET NULL",
+      "fk": "contas_receber.id ON DELETE SET NULL",
+      "generated": "",
+      "src": "supabase/migrations/20261207100000_sales_outbox_recebimento.sql"
+     },
+     {
+      "name": "payload",
+      "type": "jsonb NOT NULL DEFAULT '{}'::jsonb",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261207100000_sales_outbox_recebimento.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261207100000_sales_outbox_recebimento.sql"
+     }
+    ],
+    "constraints": [
+     "CONSTRAINT vendas_recebidas_correlation_key_key UNIQUE (correlation_key)"
+    ],
+    "src": "supabase/migrations/20261207100000_sales_outbox_recebimento.sql",
+    "comment": "Vendas entregues pelo Promo Champions (receber-venda) e o titulo gerado em contas_receber.",
+    "origin": "migration"
+   },
    "papeis_alcada_pagamento": {
     "columns": [
      {
@@ -38025,6 +38085,26 @@
     "using": "public.has_any_role(auth.uid(), ARRAY['admin', 'financeiro', 'operacional']::app_role[]) AND public.empresa_membro_ativo(empresa_id)",
     "check": "",
     "src": "supabase/migrations/20261203233000_rls_clientes_escrita_exige_papel.sql"
+   },
+   {
+    "name": "Financeiro le vendas recebidas",
+    "table": "vendas_recebidas",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'financeiro')",
+    "check": "",
+    "src": "supabase/migrations/20261207100000_sales_outbox_recebimento.sql"
+   },
+   {
+    "name": "Admins podem ver alertas do vigia de saude",
+    "table": "alertas",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "tipo = 'monitor_health' AND has_role((SELECT auth.uid()), 'admin'::app_role) AND (empresa_id IS NULL OR empresa_acessivel(empresa_id))",
+    "check": "",
+    "src": "supabase/migrations/20261213110000_rls_admin_escopo_empresa_gate25.sql"
    },
    {
     "name": "papeis_alcada_pagamento_select",
@@ -51293,6 +51373,30 @@
     "src": "supabase/migrations/20261205080000_conta_manual_lanca_movimentacao.sql"
    },
    {
+    "name": "idx_vendas_recebidas_pedido",
+    "table": "vendas_recebidas",
+    "columns": "pedido_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261207100000_sales_outbox_recebimento.sql"
+   },
+   {
+    "name": "idx_contas_receber_origem_documento",
+    "table": "contas_receber",
+    "columns": "origem, numero_documento",
+    "unique": false,
+    "where": "WHERE origem IS NOT NULL AND numero_documento IS NOT NULL",
+    "src": "supabase/migrations/20261207100000_sales_outbox_recebimento.sql"
+   },
+   {
+    "name": "idx_logs_baixa_automatica_conta_receber_id",
+    "table": "logs_baixa_automatica",
+    "columns": "conta_receber_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261212090000_idx_logs_baixa_automatica_conta_receber_id.sql"
+   },
+   {
     "name": "fornecedor_chaves_pix_uma_ativa",
     "table": "fornecedor_chaves_pix",
     "columns": "fornecedor_id",
@@ -52745,17 +52849,21 @@
    "supabase/migrations/20261203233000_rls_clientes_escrita_exige_papel.sql",
    "supabase/migrations/20261205080000_conta_manual_lanca_movimentacao.sql",
    "supabase/migrations/20261205180000_rpc_criar_acordo_parcelamento.sql",
+   "supabase/migrations/20261207100000_sales_outbox_recebimento.sql",
    "supabase/migrations/20261208090000_fix_total_gerado_por_recorrente.sql",
    "supabase/migrations/20261208091000_agenda_p13_health_score.sql",
    "supabase/migrations/20261208092000_agenda_p13_restantes.sql",
    "supabase/migrations/20261208093000_remove_cron_fantasma_digest.sql",
    "supabase/migrations/20261208094000_fix_criterio_encerramento_watch_cron_failures.sql",
    "supabase/migrations/20261208100000_gate26_remover_tmp_probe_045.sql",
+   "supabase/migrations/20261208110000_rls_admin_le_alertas_vigia_saude.sql",
    "supabase/migrations/20261208120000_rpc_admin_isolamento_tenant.sql",
    "supabase/migrations/20261208130000_rls_escopo_empresa_bling_logs_overlay_auditoria.sql",
+   "supabase/migrations/20261212090000_idx_logs_baixa_automatica_conta_receber_id.sql",
    "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql",
    "supabase/migrations/20261213110000_rls_admin_escopo_empresa_gate25.sql",
    "supabase/migrations/20261213120000_simulacao_tributos_detalhados_policy_empresa.sql",
+   "supabase/migrations/20261213130000_secdef_superficie_exec_gate28.sql",
    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
    "supabase/tests/sql/catalogos_tributarios.test.sql",
    "supabase/tests/sql/infra.test.sql",
@@ -53030,6 +53138,7 @@
    "produto_cclasstrib_padrao": "enabled",
    "analises_credito": "enabled",
    "webhook_nonce": "enabled",
+   "vendas_recebidas": "enabled",
    "papeis_alcada_pagamento": "enabled",
    "fornecedor_chaves_pix": "enabled"
   },
@@ -61277,6 +61386,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "vendas_recebidas",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261207100000_sales_outbox_recebimento.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "vendas_recebidas",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261207100000_sales_outbox_recebimento.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "gerar_contas_recorrentes",
     "objkind": "function",
     "roles": "PUBLIC",
@@ -61489,6 +61614,22 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "claim_frontend_error_alerts",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261213130000_secdef_superficie_exec_gate28.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "fn_audit_tributario",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261213130000_secdef_superficie_exec_gate28.sql"
    }
   ],
   "raises": [
@@ -62563,6 +62704,7 @@
    "column:performance_alerts.notified_channels": "Resultado por canal da ultima tentativa de notificacao: {\"slack\":{\"status\":200,\"ok\":true},\"email\":{...}}. {} significa que nenhum canal estava configurado.",
    "column:contas_pagar.valor_ajuste_conciliacao": "Diferença de centavos da conciliação manual (transação - título); somada por fn_sync_valor_pago_movimentacao. Escrita só por confirmar_conciliacao_manual.",
    "column:contas_receber.valor_ajuste_conciliacao": "Diferença de centavos da conciliação manual (transação - título); somada por fn_sync_valor_pago_movimentacao. Escrita só por confirmar_conciliacao_manual.",
+   "table:vendas_recebidas": "Vendas entregues pelo Promo Champions (receber-venda) e o titulo gerado em contas_receber.",
    "table:papeis_alcada_pagamento": "Quem aprova pagamento a fornecedor: analista_financeiro (até o limite de ",
    "table:fornecedor_chaves_pix": "Chave PIX do fornecedor. O PIX só sai para a chave validada (videochamada ",
    "column:fornecedor_chaves_pix.video_validacao_ref": "Link ou caminho do arquivo da videochamada gravada com o fornecedor."
@@ -63348,7 +63490,6 @@
      "anomalias_detectadas",
      "audit_logs",
      "centros_custo",
-     "ci_security_gate_events",
      "contas_pagar",
      "frontend_error_logs",
      "frontend_performance_logs",
@@ -63373,7 +63514,7 @@
      "get_cron_run_history",
      "log_audit"
     ],
-    "deps_count": 118
+    "deps_count": 116
    },
    {
     "path": "/admin/telemetria",
@@ -67099,6 +67240,33 @@
     "idempotency": false
    },
    {
+    "name": "receber-venda",
+    "file": "supabase/functions/receber-venda/index.ts",
+    "methods": [
+     "OPTIONS"
+    ],
+    "auth": "PÚBLICA (verify_jwt=false em config.toml)",
+    "tables": [
+     "clientes",
+     "contas_receber",
+     "edge_function_logs",
+     "integration_secrets",
+     "user_empresas",
+     "user_roles",
+     "vendas_recebidas"
+    ],
+    "env": [
+     "CHAMPIONS_VENDA_WEBHOOK_SECRET"
+    ],
+    "external": [],
+    "invokes": [],
+    "doc": "Edge Function: receber-venda Recebe do Promo Champions o pedido que virou venda (evento `venda.aprovada`) e abre o titulo em `contas_receber`. Antes disso o Finance so recebia venda pelo bitrix24-sync ou por lancamento manual: o caminho \"venda aprovada -> titulo a receber\" nao existia. Envelope (igu …",
+    "errors": [],
+    "side_effects": [],
+    "webhook_events": [],
+    "idempotency": true
+   },
+   {
     "name": "relatorio-diario-anomalias",
     "file": "supabase/functions/relatorio-diario-anomalias/index.ts",
     "methods": [
@@ -69732,7 +69900,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1158,
+  "components_count": 1160,
   "hooks": [
    {
     "name": "useContacts",
@@ -71955,6 +72123,10 @@
     "file": "src/hooks/useViews.ts"
    },
    {
+    "name": "useVigiaSaude",
+    "file": "src/hooks/useVigiaSaude.ts"
+   },
+   {
     "name": "useVirtualListScrollRestoration",
     "file": "src/hooks/useVirtualListScrollRestoration.ts"
    },
@@ -72828,7 +73000,7 @@
   {
    "module": "scripts",
    "files": 156,
-   "lines": 51075,
+   "lines": 51077,
    "tables": [
     "9comeca_com_digito",
     "a",
@@ -73137,8 +73309,8 @@
   },
   {
    "module": "src/components",
-   "files": 1155,
-   "lines": 191496,
+   "files": 1157,
+   "lines": 191726,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -73233,6 +73405,7 @@
     "ResumosExecutivosTab.tsx: ResumosExecutivosTab",
     "SLOPanel.tsx: SLOPanel",
     "SilenciamentosExpirando.tsx: SilenciamentosExpirando",
+    "VigiaSaudePanel.tsx: VigiaSaudePanel",
     "WebhookSimulator.tsx: WebhookSimulator",
     "anomaliaPreferencePresets.ts: AnomaliaPreferencePreset, ANOMALIA_PREFERENCE_PRESETS, presetMatches",
     "useAnomaliasPanelDerivations.ts: UseAnomaliasPanelDerivationsInput, useAnomaliasPanelDerivations",
@@ -73240,8 +73413,7 @@
     "DuracaoSection.tsx: DuracaoSection",
     "SeveridadesSection.tsx: SeveridadesSection",
     "SilenciamentoSection.tsx: SilenciamentoSection",
-    "SonecaSection.tsx: SonecaSection",
-    "constants.ts: TIPOS, SEVERIDADES, TOAST_ACOES_OPTIONS, DRAWER_ACOES_OPTIONS"
+    "SonecaSection.tsx: SonecaSection"
    ],
    "docs": [
     "GeoBlocksSection.test.tsx: Países bloqueados (geo_blocks): lista, criação, edição e remoção com confirmação para admin; somente leitura para os demais papéis.",
@@ -73324,6 +73496,7 @@
     "src/components/admin/ResumosExecutivosTab.tsx",
     "src/components/admin/SLOPanel.tsx",
     "src/components/admin/SilenciamentosExpirando.tsx",
+    "src/components/admin/VigiaSaudePanel.tsx",
     "src/components/admin/WebhookSimulator.tsx",
     "src/components/admin/anomaliaPreferencePresets.ts",
     "src/components/admin/useAnomaliasPanelDerivations.ts",
@@ -73333,6 +73506,7 @@
     "src/components/admin/__tests__/IsolamentoTenantPanel.test.tsx",
     "src/components/admin/__tests__/N8nDispatchLogsPanel.test.tsx",
     "src/components/admin/__tests__/N8nWorkflowConfigsPanel.test.tsx",
+    "src/components/admin/__tests__/VigiaSaudePanel.test.tsx",
     "src/components/admin/__tests__/fiscal-health-ibscbs.test.tsx",
     "src/components/admin/anomalia-preferences/AcoesSection.tsx",
     "src/components/admin/anomalia-preferences/DuracaoSection.tsx",
@@ -73365,9 +73539,7 @@
     "src/components/admin/sso/SSOStepValidacao.tsx",
     "src/components/admin/sso/SSOUserGroupsTab.tsx",
     "src/components/admin/sso/SSOWizardDialog.helpers.ts",
-    "src/components/admin/sso/SSOWizardDialog.tsx",
-    "src/components/admin/sso/SSOWizardDialog.types.ts",
-    "src/components/admin/sso/SSOWizardDialogDominiosEmailPermitidos.tsx"
+    "src/components/admin/sso/SSOWizardDialog.tsx"
    ]
   },
   {
@@ -73430,8 +73602,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 426,
-   "lines": 62581,
+   "files": 427,
+   "lines": 62630,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -74013,7 +74185,7 @@
   {
    "module": "src/pages",
    "files": 301,
-   "lines": 51215,
+   "lines": 51212,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -74397,8 +74569,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 322,
-   "lines": 66091,
+   "files": 325,
+   "lines": 66488,
    "tables": [
     "acoes_recomendadas",
     "alertas",
@@ -74511,6 +74683,7 @@
     "user_empresas",
     "user_roles",
     "user_sessions",
+    "vendas_recebidas",
     "verificacoes_conformidade",
     "vw_tributario_dashboard",
     "webhook_nonce",
@@ -74666,8 +74839,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1130,
-   "lines": 88122,
+   "files": 1134,
+   "lines": 88248,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -74841,6 +75014,7 @@
     "select": [
      "src/hooks/useAlertas.ts",
      "src/hooks/useAlertasTributariosCount.ts",
+     "src/hooks/useVigiaSaude.ts",
      "supabase/functions/calcular-health-score-operacional/index.ts",
      "supabase/functions/copilot-global/index.ts",
      "supabase/functions/gerar-alertas/index.ts",
@@ -75427,6 +75601,7 @@
      "supabase/functions/credito-analise/index.ts",
      "supabase/functions/credito-solicitacao/index.ts",
      "supabase/functions/executar-analise-preditiva/index.ts",
+     "supabase/functions/receber-venda/index.ts",
      "supabase/functions/whatsapp-ia-proativo/index.ts"
     ]
    },
@@ -75621,6 +75796,7 @@
      "supabase/functions/executar-relatorios/index.ts",
      "supabase/functions/gerar-alertas/index.ts",
      "supabase/functions/gerar-resumo-executivo-semanal/index.ts",
+     "supabase/functions/receber-venda/index.ts",
      "supabase/functions/whatsapp-ia-proativo/index.ts"
     ],
     "update": [
@@ -75633,12 +75809,14 @@
      "src/hooks/useContasReceberLogic.ts",
      "supabase/functions/asaas-proxy/index.ts",
      "supabase/functions/asaas-webhook/index.ts",
-     "supabase/functions/bitrix24-sync/index.ts"
+     "supabase/functions/bitrix24-sync/index.ts",
+     "supabase/functions/receber-venda/index.ts"
     ],
     "insert": [
      "src/components/contas-receber/ContaReceberForm.tsx",
      "src/hooks/expert-actions/financial-actions.ts",
-     "supabase/functions/bitrix24-sync/index.ts"
+     "supabase/functions/bitrix24-sync/index.ts",
+     "supabase/functions/receber-venda/index.ts"
     ],
     "ref": [
      "src/hooks/useAcordosParcelamento.ts",
@@ -77462,6 +77640,11 @@
      "supabase/functions/validate-ip-geo/index.ts"
     ]
    },
+   "vendas_recebidas": {
+    "insert": [
+     "supabase/functions/receber-venda/index.ts"
+    ]
+   },
    "vendedores": {
     "select": [
      "src/hooks/useInadimplenciaSegmentada.ts",
@@ -77985,6 +78168,7 @@
     "ativo",
     "bitrix_company_id",
     "bitrix_contact_id",
+    "cnpj",
     "cnpj_cpf",
     "created_at",
     "email",
@@ -78091,6 +78275,8 @@
     "etapa_cobranca",
     "id",
     "metadata",
+    "numero_documento",
+    "origem",
     "status",
     "valor",
     "valor_recebido",
@@ -79152,6 +79338,9 @@
    ],
    "CHAMPIONS_CREDITO_WEBHOOK_SECRET": [
     "supabase/functions/credito-solicitacao/index.ts"
+   ],
+   "CHAMPIONS_VENDA_WEBHOOK_SECRET": [
+    "supabase/functions/receber-venda/index.ts"
    ],
    "CHROMIUM_EXECUTABLE_PATH": [
     "playwright.config.ts",
@@ -80471,6 +80660,14 @@
   ],
   "columns_unknown": [
    {
+    "table": "contas_receber",
+    "column": "origem"
+   },
+   {
+    "table": "clientes",
+    "column": "cnpj"
+   },
+   {
     "table": "execucoes_cobranca",
     "column": "provider_message_id"
    },
@@ -81284,6 +81481,14 @@
     "name": "CreditoAnaliseSchema",
     "kind": "discriminatedUnion",
     "body": "'action', [ z .object({ action: z.literal('listar'), status: z.enum(['pendente', 'em_analise', 'aprovado', 'reprovado', 'todos']).optional(), limite: z.number().int().min(1).max(200).optional(), }) .strict(), z .object({ action: z.literal('decidir'), analise_id: uuid, decisao: z.enum(['aprovado', 'reprovado']), limite_aprovado: z.number().nonnegative().optional().nullable(), parcelas_max: z.number().int().positive().max(60).optional().nullable(), parecer: z.string().max(2000).optional().nullable(), }) .strict(), z .object({ action: z.literal('atualizar_dados'), analise_id: uuid, cnpj: z.string().max(20).optional().nullable(), escavador: z.string().max(4000).optional().nullable(), consulta_financeira: z.string().max(4000).optional().nullable(), // Ação explícita do analista: o vínculo com o …",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/venda/schemas.ts",
+    "name": "VendaAprovadaSchema",
+    "kind": "object",
+    "body": "{ event: z.literal('venda.aprovada'), correlation_key: z.string().min(1).max(128), payload: z .object({ pedido_id: z.string().min(1).max(64), pedido_numero: z.string().max(64).optional().nullable(), valor_total: z.union([z.number().nonnegative(), z.string()]), vencimento: z .string() .regex(/^\\d{4}-\\d{2}-\\d{2}$/) .optional() .nullable(), cliente: z .object({ nome: z.string().max(200).optional().nullable(), cnpj: z.string().max(20).optional().nullable(), email: z.string().max(200).optional().nullable(), }) .passthrough() .optional(), vendedor_email: z.string().max(200).optional().nullable(), origem: z.string().max(40).optional().nullable(), }) .passthrough(), }",
     "refines": [],
     "chain": []
    },
@@ -89082,6 +89287,10 @@
     "text": "* Texto do prazo: negativo significa que o silenciamento já venceu. */"
    },
    {
+    "file": "src/components/admin/VigiaSaudePanel.tsx",
+    "text": "real (\"permission denied for table alertas\") sumiria atrás de um genérico."
+   },
+   {
     "file": "src/components/admin/anomalias-review-queue/helpers.ts",
     "text": "* Mensagem de validação do comentário (mínimo de caracteres por ação). */"
    },
@@ -92596,6 +92805,18 @@
    {
     "file": "supabase/functions/processar-solicitacao-lgpd/index.ts",
     "text": "').eq('user_id', targetUserId).limit(1000),"
+   },
+   {
+    "file": "supabase/functions/receber-venda/index.ts",
+    "text": "valor_total, vencimento?, cliente: { nome, cnpj, email } } }"
+   },
+   {
+    "file": "supabase/functions/receber-venda/index.ts",
+    "text": "* Vencimento padrao: 30 dias. Regra de negocio ainda nao parametrizada. */"
+   },
+   {
+    "file": "supabase/functions/receber-venda/index_test.ts",
+    "text": "Testes de receber-venda: guard HMAC, validacao e idempotencia por numero_documento."
    },
    {
     "file": "supabase/functions/reprocessar-creditos-ibscbs/index.ts",
@@ -106095,6 +106316,41 @@
     "rule": "CONSTRAINT webhook_nonce_pkey PRIMARY KEY (source, nonce)"
    },
    {
+    "table": "vendas_recebidas",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "vendas_recebidas",
+    "column": "correlation_key",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "vendas_recebidas",
+    "column": "pedido_id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "vendas_recebidas",
+    "column": "conta_receber_id",
+    "rule": "FK → contas_receber.id ON DELETE SET NULL"
+   },
+   {
+    "table": "vendas_recebidas",
+    "column": "payload",
+    "rule": "default '{}'::jsonb"
+   },
+   {
+    "table": "vendas_recebidas",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "vendas_recebidas",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT vendas_recebidas_correlation_key_key UNIQUE (correlation_key)"
+   },
+   {
     "table": "papeis_alcada_pagamento",
     "column": "id",
     "rule": "PK; default gen_random_uuid()"
@@ -106720,6 +106976,11 @@
     "file": "src/hooks/useValidacoesIpGeo.ts",
     "name": "AMOSTRA",
     "value": "500"
+   },
+   {
+    "file": "src/hooks/useVigiaSaude.ts",
+    "name": "LIMITE_LINHAS",
+    "value": "50"
    },
    {
     "file": "src/hooks/financial/useContasPagar.ts",
@@ -108000,6 +108261,21 @@
     "file": "supabase/functions/nfe-vinculo-proxy/index_test.ts",
     "name": "UUID_B",
     "value": "'22222222-2222-4222-8222-222222222222'"
+   },
+   {
+    "file": "supabase/functions/receber-venda/index.ts",
+    "name": "MAX_BODY_BYTES",
+    "value": "64"
+   },
+   {
+    "file": "supabase/functions/receber-venda/index.ts",
+    "name": "ORIGEM",
+    "value": "'promo_champions'"
+   },
+   {
+    "file": "supabase/functions/receber-venda/index_test.ts",
+    "name": "SEGREDO_TESTE",
+    "value": "'segredo-de-teste-'"
    },
    {
     "file": "supabase/functions/reprocessar-creditos-ibscbs/index.ts",
@@ -117780,6 +118056,12 @@
     "kind": "compara"
    },
    {
+    "file": "src/hooks/useVigiaSaude.ts",
+    "field": "tipo",
+    "value": "monitor_health",
+    "kind": "filtra"
+   },
+   {
     "file": "src/hooks/useWebAuthn.ts",
     "field": "type",
     "value": "public-key",
@@ -123900,6 +124182,42 @@
     "kind": "compara"
    },
    {
+    "file": "supabase/functions/receber-venda/index.ts",
+    "field": "status",
+    "value": "pendente",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/receber-venda/index.ts",
+    "field": "status",
+    "value": "duplicate_ignored",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/receber-venda/index.ts",
+    "field": "status",
+    "value": "created",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/receber-venda/index.ts",
+    "field": "status",
+    "value": "pendente",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/receber-venda/index_test.ts",
+    "field": "status",
+    "value": "pendente",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/receber-venda/index_test.ts",
+    "field": "status",
+    "value": "recebido",
+    "kind": "escreve"
+   },
+   {
     "file": "supabase/functions/relatorio-diario-anomalias/index.ts",
     "field": "status",
     "value": "nova",
@@ -126866,6 +127184,12 @@
     "body": "const analise = analisarSqlMcp(sql); if (!analise.somenteLeitura) return sql; const semPontoEVirgula = sql.replace(/;\\s*$/, ''); return `SELECT * FROM (${semPontoEVirgula}) AS __mcp_limited LIMIT ${limiteSeguro}`;"
    },
    {
+    "file": "supabase/functions/receber-venda/index_test.ts",
+    "name": "corpoValido",
+    "params": "",
+    "body": ""
+   },
+   {
     "file": "supabase/functions/scim-server/index.ts",
     "name": "applyPatchOps",
     "params": "ops: any[]",
@@ -127436,6 +127760,10 @@
     "line": "staleTime: 5 * 60 * 1000,"
    },
    {
+    "file": "src/hooks/useVigiaSaude.ts",
+    "line": "return new Date(Date.now() - dias * 24 * 60 * 60 * 1000).toISOString();"
+   },
+   {
     "file": "src/hooks/useWebAuthn.ts",
     "line": "timeout: 60000,"
    },
@@ -128004,6 +128332,10 @@
    {
     "file": "src/components/admin/FiscalHealthBadge.tsx",
     "line": "// Regime fora do escopo do IBS/CBS: \"n/a\" em vez de 100%, que sinalizava"
+   },
+   {
+    "file": "src/components/admin/VigiaSaudePanel.tsx",
+    "line": "de 20% de erro nas últimas 2 horas."
    },
    {
     "file": "src/components/admin/sso/SSOProvidersList.tsx",
@@ -128720,6 +129052,10 @@
    {
     "file": "src/hooks/useSwipeBack.ts",
     "line": "if (deltaX > threshold && deltaY < deltaX * 0.5 && elapsed < 500) {"
+   },
+   {
+    "file": "src/hooks/useVigiaSaude.ts",
+    "line": "// falha de cron em 2 execuções consecutivas e taxa de erro de webhook > 20%"
    },
    {
     "file": "src/integrations/supabase/client.ts",
@@ -130502,6 +130838,26 @@
    {
     "file": "src/components/admin/__tests__/N8nWorkflowConfigsPanel.test.tsx",
     "name": "traduz o erro de RLS em vez de mostrar a mensagem do Postgres"
+   },
+   {
+    "file": "src/components/admin/__tests__/VigiaSaudePanel.test.tsx",
+    "name": "VigiaSaudePanel"
+   },
+   {
+    "file": "src/components/admin/__tests__/VigiaSaudePanel.test.tsx",
+    "name": "filtra só os alertas do vigia na tabela de alertas"
+   },
+   {
+    "file": "src/components/admin/__tests__/VigiaSaudePanel.test.tsx",
+    "name": "diz que nada foi detectado quando não há alerta na janela"
+   },
+   {
+    "file": "src/components/admin/__tests__/VigiaSaudePanel.test.tsx",
+    "name": "mostra título, mensagem e marcação de não lido do alerta"
+   },
+   {
+    "file": "src/components/admin/__tests__/VigiaSaudePanel.test.tsx",
+    "name": "expõe o erro de leitura em vez de fingir tela vazia"
    },
    {
     "file": "src/components/admin/__tests__/fiscal-health-ibscbs.test.tsx",
@@ -164340,6 +164696,26 @@
     "src": "supabase/migrations/20261203233000_rls_clientes_escrita_exige_papel.sql"
    },
    {
+    "name": "Financeiro le vendas recebidas",
+    "table": "vendas_recebidas",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'financeiro')",
+    "check": "",
+    "src": "supabase/migrations/20261207100000_sales_outbox_recebimento.sql"
+   },
+   {
+    "name": "Admins podem ver alertas do vigia de saude",
+    "table": "alertas",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "tipo = 'monitor_health' AND has_role((SELECT auth.uid()), 'admin'::app_role) AND (empresa_id IS NULL OR empresa_acessivel(empresa_id))",
+    "check": "",
+    "src": "supabase/migrations/20261213110000_rls_admin_escopo_empresa_gate25.sql"
+   },
+   {
     "name": "papeis_alcada_pagamento_select",
     "table": "papeis_alcada_pagamento",
     "cmd": "SELECT",
@@ -173339,6 +173715,10 @@
     "limit": "1000"
    },
    {
+    "file": "supabase/functions/receber-venda/index.ts",
+    "limit": "1"
+   },
+   {
     "file": "supabase/functions/relatorio-diario-anomalias/index.ts",
     "limit": "1000"
    },
@@ -175333,6 +175713,7 @@
       "compara:src/pages/Financeiro.tsx",
       "compara:src/pages/NotasFiscais.tsx",
       "compara:supabase/functions/credito-analise/index.ts",
+      "compara:supabase/functions/receber-venda/index.ts",
       "escreve:src/components/aprovacoes/AprovacoesPendentesConteudo.tsx",
       "escreve:src/components/contas-receber/ContaReceberForm.tsx",
       "escreve:src/components/documentos/AssinaturaDigital.tsx",
@@ -175359,6 +175740,8 @@
       "escreve:src/types/financial.ts",
       "escreve:supabase/functions/bitrix24-sync/index.ts",
       "escreve:supabase/functions/gerar-snapshots-conformidade/index.ts",
+      "escreve:supabase/functions/receber-venda/index.ts",
+      "escreve:supabase/functions/receber-venda/index_test.ts",
       "filtra:src/components/aprovacoes/PasswordResetApprovals.tsx",
       "filtra:src/components/asaas/NovaCobrancaDialog.tsx",
       "filtra:src/components/cobranca/PrevisaoInadimplencia.tsx",
@@ -175747,6 +176130,7 @@
       "compara:src/pages/Compras.tsx",
       "compara:src/pages/Financeiro.tsx",
       "escreve:src/hooks/useAcordosParcelamento.ts",
+      "escreve:supabase/functions/receber-venda/index_test.ts",
       "filtra:src/components/contas-receber/BaixaAutomaticaDialog.tsx",
       "filtra:src/components/contas-receber/VincularManualmenteDialog.tsx",
       "filtra:src/hooks/useWhatsAppUnreadCount.ts"
@@ -176129,7 +176513,8 @@
       "escreve:supabase/functions/contabilizar-evento/index.ts"
      ],
      "duplicate_ignored": [
-      "escreve:supabase/functions/credito-solicitacao/index.ts"
+      "escreve:supabase/functions/credito-solicitacao/index.ts",
+      "escreve:supabase/functions/receber-venda/index.ts"
      ],
      "processed": [
       "escreve:supabase/functions/credito-solicitacao/index.ts"
@@ -176145,6 +176530,9 @@
      ],
      "falhou": [
       "escreve:supabase/functions/processar-fila-cobrancas/index.ts"
+     ],
+     "created": [
+      "escreve:supabase/functions/receber-venda/index.ts"
      ],
      "regravado": [
       "compara:supabase/functions/reprocessar-creditos-ibscbs/index.ts",
@@ -176851,6 +177239,11 @@
      "sistema": [
       "compara:src/hooks/useTrilhaAuditoria.ts"
      ],
+     "monitor_health": [
+      "escreve:supabase/functions/monitor-health/index.ts",
+      "filtra:src/hooks/useVigiaSaude.ts",
+      "filtra:supabase/functions/monitor-health/index.ts"
+     ],
      "expert": [
       "escreve:src/hooks/expert-actions/financial-actions.ts"
      ],
@@ -177164,10 +177557,6 @@
      ],
      "nfe_sem_ibscbs_simples_pos_dez26": [
       "escreve:supabase/functions/gerar-alertas-tributarios/index.ts"
-     ],
-     "monitor_health": [
-      "escreve:supabase/functions/monitor-health/index.ts",
-      "filtra:supabase/functions/monitor-health/index.ts"
      ],
      "acesso": [
       "compara:supabase/functions/processar-solicitacao-lgpd/index.ts"
@@ -177579,7 +177968,8 @@
     "SELECT": [
      "authenticated: ((SELECT auth.uid()) = user_id)",
      "authenticated: (( SELECT (SELECT auth.uid()) AS uid) = user_id)",
-     "authenticated: ( auth.uid() = user_id OR ( user_id IS NULL AND public.has_any_role(auth.uid(), ARRAY['admin'::public.app_role, 'financeiro': …"
+     "authenticated: ( auth.uid() = user_id OR ( user_id IS NULL AND public.has_any_role(auth.uid(), ARRAY['admin'::public.app_role, 'financeiro': …",
+     "authenticated: tipo = 'monitor_health' AND has_role((SELECT auth.uid()), 'admin'::app_role) AND (empresa_id IS NULL OR empresa_acessivel(emp …"
     ],
     "INSERT": [
      "authenticated: ((( SELECT auth.uid() AS uid) = user_id) AND ((empresa_id IS NULL) OR public.empresa_acessivel(empresa_id)))",
@@ -181748,6 +182138,15 @@
      "public: auth.uid() = user_id"
     ]
    },
+   "vendas_recebidas": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'financeiro')"
+    ],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "vendedores": {
     "rls": "enabled",
     "SELECT": [
@@ -182076,6 +182475,7 @@
    "supabase/functions/prever-carga-tributaria/index.ts",
    "supabase/functions/processar-nf-ocr/index.ts",
    "supabase/functions/processar-solicitacao-lgpd/index.ts",
+   "supabase/functions/receber-venda/index_test.ts",
    "supabase/functions/relatorio-diario-anomalias/index.ts",
    "supabase/functions/reprocessar-creditos-ibscbs/index.ts",
    "supabase/functions/sefaz-dfe-dispatcher/index.ts",
@@ -182320,6 +182720,7 @@
    "supabase/migrations/20261208120000_rpc_admin_isolamento_tenant.sql",
    "supabase/migrations/20261208130000_rls_escopo_empresa_bling_logs_overlay_auditoria.sql",
    "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql",
+   "supabase/migrations/20261213130000_secdef_superficie_exec_gate28.sql",
    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
    "supabase/tests/sql/lint_function_repairs.test.sql",
    "supabase/tests/sql/rls_multi_empresa.sql",
@@ -182592,6 +182993,7 @@
    "sync-aliquota-referencia",
    "sync-fundamentacao-legal",
    "credito-solicitacao",
+   "receber-venda",
    "credito-analise"
   ],
   "auth_config": {},
@@ -190839,6 +191241,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "vendas_recebidas",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261207100000_sales_outbox_recebimento.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "vendas_recebidas",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261207100000_sales_outbox_recebimento.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "gerar_contas_recorrentes",
     "objkind": "function",
     "roles": "PUBLIC",
@@ -191051,6 +191469,22 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "claim_frontend_error_alerts",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261213130000_secdef_superficie_exec_gate28.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "fn_audit_tributario",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261213130000_secdef_superficie_exec_gate28.sql"
    }
   ],
   "guards": [
@@ -193879,6 +194313,9 @@
    "webhook_nonce": [
     "created_at"
    ],
+   "vendas_recebidas": [
+    "created_at"
+   ],
    "papeis_alcada_pagamento": [
     "created_at",
     "updated_at"
@@ -195381,7 +195818,8 @@
     "kind": "status",
     "msg": "valor `duplicate_ignored` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
-     "escreve:supabase/functions/credito-solicitacao/index.ts"
+     "escreve:supabase/functions/credito-solicitacao/index.ts",
+     "escreve:supabase/functions/receber-venda/index.ts"
     ]
    },
    {
@@ -195396,6 +195834,13 @@
     "msg": "valor `cancelled` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "escreve:supabase/functions/detectar-anomalias-financeiras/index.ts"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `created` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "escreve:supabase/functions/receber-venda/index.ts"
     ]
    },
    {
@@ -195618,6 +196063,16 @@
     "where": [
      "escreve:supabase/functions/detectar-anomalias-financeiras/index.ts"
     ]
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `origem` usada no código não existe no schema de `contas_receber`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `cnpj` usada no código não existe no schema de `clientes`",
+    "where": []
    },
    {
     "kind": "coluna",
@@ -195993,7 +196448,7 @@
    "`analises_credito.status` tem valores ['aprovado', 'em_analise', 'pendente', 'reprovado'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`analises_credito.callback_status` tem valores ['enviado', 'falhou', 'nao_aplicavel', 'pendente'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`fornecedor_chaves_pix.status` tem valores ['pendente', 'revogada', 'validada'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
-   "271/280 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `profiles`, `user_roles`, `empresas`, `contas_bancarias`, `centros_custo`, `transacoes_bancarias`, `notas_fiscais` …",
+   "271/281 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `profiles`, `user_roles`, `empresas`, `contas_bancarias`, `centros_custo`, `transacoes_bancarias`, `notas_fiscais` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -200348,7 +200803,7 @@
   },
   "scripts/integrity/07_exec_grants.sql": {
    "path": "scripts/integrity/07_exec_grants.sql",
-   "lines": 88
+   "lines": 90
   },
   "scripts/integrity/08_rpc_tenant_scope.sql": {
    "path": "scripts/integrity/08_rpc_tenant_scope.sql",
@@ -202730,6 +203185,20 @@
     "* Texto do prazo: negativo significa que o silenciamento já venceu. */"
    ]
   },
+  "src/components/admin/VigiaSaudePanel.tsx": {
+   "path": "src/components/admin/VigiaSaudePanel.tsx",
+   "lines": 120,
+   "exports": [
+    "function VigiaSaudePanel"
+   ],
+   "rule_comments": [
+    "real (\"permission denied for table alertas\") sumiria atrás de um genérico."
+   ],
+   "doc": "O vigia grava em `alertas` e, até aqui, ninguém via: as policies antigas só liberavam o dono da linha. Esta é a tela do que ele detectou.",
+   "percents": [
+    "de 20% de erro nas últimas 2 horas."
+   ]
+  },
   "src/components/admin/WebhookSimulator.tsx": {
    "path": "src/components/admin/WebhookSimulator.tsx",
    "lines": 213,
@@ -202897,6 +203366,19 @@
     "cria a automação com os campos do formulário",
     "pausa a automação pelo switch da linha",
     "traduz o erro de RLS em vez de mostrar a mensagem do Postgres"
+   ]
+  },
+  "src/components/admin/__tests__/VigiaSaudePanel.test.tsx": {
+   "path": "src/components/admin/__tests__/VigiaSaudePanel.test.tsx",
+   "lines": 110,
+   "is_test": true,
+   "doc": "O vigia (`monitor-health`) já gravava alertas de cron/webhook, mas nenhuma tela mostrava. Este teste cobre o painel: lista, estado vazio e erro de RLS.",
+   "tests": [
+    "VigiaSaudePanel",
+    "filtra só os alertas do vigia na tabela de alertas",
+    "diz que nada foi detectado quando não há alerta na janela",
+    "mostra título, mensagem e marcação de não lido do alerta",
+    "expõe o erro de leitura em vez de fingir tela vazia"
    ]
   },
   "src/components/admin/__tests__/fiscal-health-ibscbs.test.tsx": {
@@ -236088,6 +236570,54 @@
     "100"
    ]
   },
+  "src/hooks/useVigiaSaude.ts": {
+   "path": "src/hooks/useVigiaSaude.ts",
+   "lines": 49,
+   "exports": [
+    "interface AlertaVigia",
+    "function useVigiaSaude"
+   ],
+   "tables": [
+    {
+     "table": "alertas",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "alertas": [
+     "created_at",
+     "id",
+     "lido",
+     "mensagem",
+     "prioridade",
+     "tipo",
+     "titulo"
+    ]
+   },
+   "params": [
+    {
+     "name": "LIMITE_LINHAS",
+     "value": "50"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "monitor_health",
+     "kind": "filtra"
+    }
+   ],
+   "doc": "Alertas do vigia `monitor-health` (cron `monitor-health-check`, a cada 30 min): falha de cron em 2 execuções consecutivas e taxa de erro de webhook > 20% (supabase/functions/monitor-health/index.ts).",
+   "hooks": [
+    "useVigiaSaude"
+   ],
+   "temporal": [
+    "return new Date(Date.now() - dias * 24 * 60 * 60 * 1000).toISOString();"
+   ],
+   "percents": [
+    "// falha de cron em 2 execuções consecutivas e taxa de erro de webhook > 20%"
+   ]
+  },
   "src/hooks/useVirtualListScrollRestoration.ts": {
    "path": "src/hooks/useVirtualListScrollRestoration.ts",
    "lines": 70,
@@ -254342,7 +254872,7 @@
   },
   "src/pages/AdminSystemHealth.tsx": {
    "path": "src/pages/AdminSystemHealth.tsx",
-   "lines": 302,
+   "lines": 296,
    "exports": [
     "function AdminSystemHealth"
    ],
@@ -257117,7 +257647,7 @@
   },
   "src/pages/admin/SRECommandCenter.tsx": {
    "path": "src/pages/admin/SRECommandCenter.tsx",
-   "lines": 160,
+   "lines": 163,
    "exports": [
     "function SRECommandCenter"
    ],
@@ -264477,7 +265007,7 @@
   },
   "supabase/functions/_shared/testing/contracts.registry.ts": {
    "path": "supabase/functions/_shared/testing/contracts.registry.ts",
-   "lines": 384,
+   "lines": 385,
    "exports": [
     "type Kind",
     "type Auth",
@@ -264573,6 +265103,23 @@
     "asaas",
     "invoke("
    ]
+  },
+  "supabase/functions/_shared/venda/schemas.ts": {
+   "path": "supabase/functions/_shared/venda/schemas.ts",
+   "lines": 32,
+   "exports": [
+    "const VendaAprovadaSchema"
+   ],
+   "zod": [
+    {
+     "name": "VendaAprovadaSchema",
+     "kind": "object",
+     "body": "{ event: z.literal('venda.aprovada'), correlation_key: z.string().min(1).max(128), payload: z .object({ pedido_id: z.string().min(1).max(64), pedido_numero: z.string().max(64).optional().nullable(), valor_total: z.union([z.number().nonnegative(), z.string()]), vencimento: z .string() .regex(/^\\d{4}-\\d{2}-\\d{2}$/) .optional() .nullable(), cliente: z .object({ nome: z.string().max(200).optional().nullable(), cnpj: z.string().max(20).optional().nullable(), email: z.string().max(200).optional().nullable(), }) .passthrough() .optional(), vendedor_email: z.string().max(200).optional().nullable(), origem: z.string().max(40).optional().nullable(), }) .passthrough(), }",
+     "refines": [],
+     "chain": []
+    }
+   ],
+   "doc": "Schema do evento `venda.aprovada` (Champions -> Finance)."
   },
   "supabase/functions/aceitar-convite/index.ts": {
    "path": "supabase/functions/aceitar-convite/index.ts",
@@ -272687,6 +273234,125 @@
      "chain": []
     }
    ]
+  },
+  "supabase/functions/receber-venda/index.ts": {
+   "path": "supabase/functions/receber-venda/index.ts",
+   "lines": 212,
+   "exports": [
+    "const handler"
+   ],
+   "tables": [
+    {
+     "table": "clientes",
+     "op": "select"
+    },
+    {
+     "table": "contas_receber",
+     "op": "select"
+    },
+    {
+     "table": "contas_receber",
+     "op": "update"
+    },
+    {
+     "table": "contas_receber",
+     "op": "insert,select"
+    },
+    {
+     "table": "vendas_recebidas",
+     "op": "insert"
+    }
+   ],
+   "table_cols": {
+    "clientes": [
+     "cnpj",
+     "empresa_id",
+     "id"
+    ],
+    "contas_receber": [
+     "id",
+     "numero_documento",
+     "origem",
+     "status"
+    ]
+   },
+   "env": [
+    "CHAMPIONS_VENDA_WEBHOOK_SECRET"
+   ],
+   "params": [
+    {
+     "name": "MAX_BODY_BYTES",
+     "value": "64"
+    },
+    {
+     "name": "ORIGEM",
+     "value": "'promo_champions'"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "pendente",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "duplicate_ignored",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "created",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "pendente",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "valor_total, vencimento?, cliente: { nome, cnpj, email } } }",
+    "* Vencimento padrao: 30 dias. Regra de negocio ainda nao parametrizada. */"
+   ],
+   "doc": "Edge Function: receber-venda Recebe do Promo Champions o pedido que virou venda (evento `venda.aprovada`) e abre o titulo em `contas_receber`. Antes disso o Finance so recebia venda pelo bitrix24-sync ou por lancamento manual: o caminho \"venda aprovada -> titulo a receber\" nao existia. Envelope (igu …",
+   "pagination": [
+    "1"
+   ]
+  },
+  "supabase/functions/receber-venda/index_test.ts": {
+   "path": "supabase/functions/receber-venda/index_test.ts",
+   "lines": 152,
+   "params": [
+    {
+     "name": "SEGREDO_TESTE",
+     "value": "'segredo-de-teste-'"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "pendente",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "recebido",
+     "kind": "escreve"
+    }
+   ],
+   "rule_comments": [
+    "Testes de receber-venda: guard HMAC, validacao e idempotencia por numero_documento."
+   ],
+   "doc": "Testes de receber-venda: guard HMAC, validacao e idempotencia por numero_documento.",
+   "calc_fns": [
+    {
+     "name": "corpoValido",
+     "params": "",
+     "body": ""
+    }
+   ],
+   "uses_service_role": true
   },
   "supabase/functions/relatorio-diario-anomalias/index.ts": {
    "path": "supabase/functions/relatorio-diario-anomalias/index.ts",
@@ -281351,6 +282017,10 @@
    "lines": 131,
    "uses_service_role": true
   },
+  "supabase/migrations/20261207100000_sales_outbox_recebimento.sql": {
+   "path": "supabase/migrations/20261207100000_sales_outbox_recebimento.sql",
+   "lines": 43
+  },
   "supabase/migrations/20261208090000_fix_total_gerado_por_recorrente.sql": {
    "path": "supabase/migrations/20261208090000_fix_total_gerado_por_recorrente.sql",
    "lines": 96,
@@ -281380,6 +282050,10 @@
    "path": "supabase/migrations/20261208100000_gate26_remover_tmp_probe_045.sql",
    "lines": 16
   },
+  "supabase/migrations/20261208110000_rls_admin_le_alertas_vigia_saude.sql": {
+   "path": "supabase/migrations/20261208110000_rls_admin_le_alertas_vigia_saude.sql",
+   "lines": 18
+  },
   "supabase/migrations/20261208120000_rpc_admin_isolamento_tenant.sql": {
    "path": "supabase/migrations/20261208120000_rpc_admin_isolamento_tenant.sql",
    "lines": 37,
@@ -281389,6 +282063,10 @@
    "path": "supabase/migrations/20261208130000_rls_escopo_empresa_bling_logs_overlay_auditoria.sql",
    "lines": 46,
    "uses_service_role": true
+  },
+  "supabase/migrations/20261212090000_idx_logs_baixa_automatica_conta_receber_id.sql": {
+   "path": "supabase/migrations/20261212090000_idx_logs_baixa_automatica_conta_receber_id.sql",
+   "lines": 34
   },
   "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql": {
    "path": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql",
@@ -281418,6 +282096,11 @@
   "supabase/migrations/20261213120000_simulacao_tributos_detalhados_policy_empresa.sql": {
    "path": "supabase/migrations/20261213120000_simulacao_tributos_detalhados_policy_empresa.sql",
    "lines": 16
+  },
+  "supabase/migrations/20261213130000_secdef_superficie_exec_gate28.sql": {
+   "path": "supabase/migrations/20261213130000_secdef_superficie_exec_gate28.sql",
+   "lines": 31,
+   "uses_service_role": true
   },
   "supabase/tests/test_harness.js": {
    "path": "supabase/tests/test_harness.js",
@@ -281562,10 +282245,60 @@
   }
  },
  "git": {
-  "sha": "b236fa0f016bd9eaa753ae0eeef7443ef82dff60",
+  "sha": "7acf11eb20a21febc0a11c3aaf47a87c11796f71",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "7acf11e",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "fix: reduz a superfície SECURITY DEFINER exposta e atualiza a allowlist do Gate #28 (#810)",
+    "files": [
+     "scripts/integrity/07_exec_grants.sql",
+     "scripts/integrity/baseline/allowed-secdef-exec.json",
+     "supabase/migrations/20261213130000_secdef_superficie_exec_gate28.sql"
+    ]
+   },
+   {
+    "sha": "811d7be",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "feat(admin): painel do vigia de saúde no centro de comando de SRE (RLS nova — não mergear sem você) (#786)",
+    "files": [
+     "src/components/admin/VigiaSaudePanel.tsx",
+     "src/components/admin/__tests__/VigiaSaudePanel.test.tsx",
+     "src/hooks/useVigiaSaude.ts",
+     "src/pages/admin/SRECommandCenter.tsx",
+     "supabase/migrations/20261208110000_rls_admin_le_alertas_vigia_saude.sql"
+    ]
+   },
+   {
+    "sha": "abfed53",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "feat(contas-receber): recebe a venda aprovada do Promo Champions (#776)",
+    "files": [
+     "deno.lock",
+     "env.manifest.json",
+     "src/pages/AdminSystemHealth.tsx",
+     "supabase/config.toml",
+     "supabase/functions/_shared/testing/contracts.registry.ts",
+     "supabase/functions/_shared/venda/schemas.ts",
+     "supabase/functions/receber-venda/index.ts",
+     "supabase/functions/receber-venda/index_test.ts",
+     "supabase/migrations/20261207100000_sales_outbox_recebimento.sql"
+    ]
+   },
+   {
+    "sha": "e8e75d9",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "fix: índice da FK logs_baixa_automatica.conta_receber_id (#759)",
+    "files": [
+     "supabase/migrations/20261212090000_idx_logs_baixa_automatica_conta_receber_id.sql"
+    ]
+   },
    {
     "sha": "b236fa0",
     "date": "2026-12-08",
@@ -281990,67 +282723,27 @@
     "files": [
      "docs/auditoria/BRANCHES_AUDITADAS_2026-12-07.md"
     ]
-   },
-   {
-    "sha": "f3ef1ab",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(tributario): avisa na tela quando falta certificado digital ativo (#783)",
-    "files": [
-     "e2e/nfe-fluxo-falhas.e2e.ts",
-     "e2e/nfe-fluxo.e2e.ts",
-     "src/components/tributario/CertificadoAusenteAlert.tsx",
-     "src/components/tributario/__tests__/CertificadoAusenteAlert.test.tsx",
-     "src/hooks/__tests__/useManifestarNfe.motivo.test.tsx",
-     "src/hooks/useCertificadoAtivo.ts",
-     "src/hooks/useManifestarNfe.ts",
-     "src/pages/tributario/NfeRecebidas.tsx"
-    ]
-   },
-   {
-    "sha": "3a582f7",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(bling): tipa contas do painel financeiro como BlingContaFinanceira[] (#773)",
-    "files": [
-     "src/components/bling/BlingFinanceiroPanelFinanceiro.tsx"
-    ]
-   },
-   {
-    "sha": "c9cb2f0",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat: painel de execuções dos jobs agendados na telemetria (#779)",
-    "files": [
-     "src/components/admin/telemetry/CronJobLogsPanel.tsx",
-     "src/components/admin/telemetry/__tests__/CronJobLogsPanel.test.tsx",
-     "src/hooks/useCronJobLogs.ts",
-     "src/pages/AdminTelemetria.tsx"
-    ]
-   },
-   {
-    "sha": "669ac78",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat: aba DRE Mensal no Histórico Financeiro Tributário (vw_dre_mensal com tela) (#790)",
-    "files": [
-     "src/components/tributario/historico/DreMensalTab.tsx",
-     "src/components/tributario/historico/__tests__/DreMensalTab.test.tsx",
-     "src/pages/tributario/HistoricoFinanceiro.tsx"
-    ]
    }
   ],
   "hot_files": [
-   [
-    "src/pages/AdminTelemetria.tsx",
-    3
-   ],
    [
     "src/lib/query-keys.ts",
     3
    ],
    [
+    "scripts/integrity/baseline/allowed-secdef-exec.json",
+    2
+   ],
+   [
+    "src/pages/admin/SRECommandCenter.tsx",
+    2
+   ],
+   [
     "src/pages/Seguranca.tsx",
+    2
+   ],
+   [
+    "src/pages/AdminTelemetria.tsx",
     2
    ],
    [
@@ -282066,59 +282759,51 @@
     2
    ],
    [
-    ".gitleaks.toml",
+    "scripts/integrity/07_exec_grants.sql",
     1
    ],
    [
-    "supabase/migrations/20261205180000_rpc_criar_acordo_parcelamento.sql",
+    "supabase/migrations/20261213130000_secdef_superficie_exec_gate28.sql",
     1
    ],
    [
-    "supabase/migrations/20261208090000_fix_total_gerado_por_recorrente.sql",
+    "src/components/admin/VigiaSaudePanel.tsx",
     1
    ],
    [
-    "supabase/migrations/20261208091000_agenda_p13_health_score.sql",
+    "src/components/admin/__tests__/VigiaSaudePanel.test.tsx",
     1
    ],
    [
-    "supabase/migrations/20261208092000_agenda_p13_restantes.sql",
+    "src/hooks/useVigiaSaude.ts",
     1
    ],
    [
-    "supabase/migrations/20261208093000_remove_cron_fantasma_digest.sql",
+    "supabase/migrations/20261208110000_rls_admin_le_alertas_vigia_saude.sql",
     1
    ],
    [
-    "supabase/migrations/20261208094000_fix_criterio_encerramento_watch_cron_failures.sql",
+    "deno.lock",
     1
    ],
    [
-    "supabase/migrations/20261208100000_gate26_remover_tmp_probe_045.sql",
+    "env.manifest.json",
     1
    ],
    [
-    "bun.lock",
+    "src/pages/AdminSystemHealth.tsx",
     1
    ],
    [
-    "package.json",
+    "supabase/config.toml",
     1
    ],
    [
-    "supabase/functions/sso-callback/index.ts",
+    "supabase/functions/_shared/testing/contracts.registry.ts",
     1
    ],
    [
-    "src/components/security/EventoSegurancaDetalhe.tsx",
-    1
-   ],
-   [
-    "src/components/security/EventosSegurancaTab.tsx",
-    1
-   ],
-   [
-    "src/components/security/__tests__/EventosSegurancaTab.test.tsx",
+    "supabase/functions/_shared/venda/schemas.ts",
     1
    ]
   ]

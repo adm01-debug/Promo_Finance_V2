@@ -5,21 +5,21 @@
   "vitest",
   "playwright"
  ],
- "total": 794,
+ "total": 796,
  "por_tipo": {
   "contrato": 14,
   "e2e": 37,
   "pytest": 31,
-  "unit": 703
+  "unit": 705
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 533
+   "arquivos": 534
   },
   {
    "padrao": "outro",
-   "arquivos": 133
+   "arquivos": 134
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -925,6 +925,15 @@
    "linhas": 142,
    "testa": [
     "src/components/admin/N8nWorkflowConfigsPanel.tsx"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/components/admin/__tests__/VigiaSaudePanel.test.tsx",
+   "tipo": "unit",
+   "linhas": 109,
+   "testa": [
+    "src/components/admin/VigiaSaudePanel.tsx"
    ],
    "casos": 4
   },
@@ -7034,6 +7043,15 @@
    "casos": 4
   },
   {
+   "arquivo": "supabase/functions/receber-venda/index_test.ts",
+   "tipo": "unit",
+   "linhas": 151,
+   "testa": [
+    "supabase/functions/receber-venda/index.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "supabase/functions/reprocessar-creditos-ibscbs/__tests__/reprocessar_test.ts",
    "tipo": "unit",
    "linhas": 101,
@@ -7380,6 +7398,7 @@
   "src/components/admin/IsolamentoTenantPanel.tsx": 1,
   "src/components/admin/N8nDispatchLogsPanel.tsx": 1,
   "src/components/admin/N8nWorkflowConfigsPanel.tsx": 1,
+  "src/components/admin/VigiaSaudePanel.tsx": 1,
   "src/components/admin/anomalias-review-queue/useReviewQueue.ts": 1,
   "src/components/admin/sso/SSOProvidersList.tsx": 1,
   "src/components/admin/sso/SSOUserGroupsTab.tsx": 1,
@@ -8028,6 +8047,7 @@
   "supabase/functions/open-finance/index.ts": 1,
   "supabase/functions/processar-nf-ocr/payload.ts": 1,
   "supabase/functions/processar-solicitacao-lgpd/escrita.ts": 1,
+  "supabase/functions/receber-venda/index.ts": 1,
   "supabase/functions/reprocessar-creditos-ibscbs/index.ts": 1,
   "supabase/functions/scim-server/index.ts": 1,
   "supabase/functions/sefaz-dfe-dispatcher/policy.ts": 1,
@@ -8332,6 +8352,7 @@
    "src/hooks/useValidacoesIpGeo.ts",
    "src/hooks/useVendedores.ts",
    "src/hooks/useVerificacaoIntegracoes.ts",
+   "src/hooks/useVigiaSaude.ts",
    "src/hooks/useWebPushSubscription.ts",
    "src/hooks/useWhatsAppCobrancaHistory.ts",
    "src/hooks/useWhatsAppIA.ts",

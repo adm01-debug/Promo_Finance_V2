@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2871)",
-   "SQL (1206)",
+   "TypeScript (2877)",
+   "SQL (1210)",
    "Markdown (240)",
    "JSON (96)",
    "JavaScript (86)",
@@ -1407,6 +1407,7 @@
    "CHAMPIONS_CREDITO_CALLBACK_SECRET",
    "CHAMPIONS_CREDITO_CALLBACK_URL",
    "CHAMPIONS_CREDITO_WEBHOOK_SECRET",
+   "CHAMPIONS_VENDA_WEBHOOK_SECRET",
    "CNPJA_API_KEY",
    "CONTADOR_INVITE_SECRET",
    "CRON_DISPATCH_SECRET",
@@ -1838,6 +1839,10 @@
     "arquivos": 1
    },
    {
+    "host": "fake.supabase.co",
+    "arquivos": 1
+   },
+   {
     "host": "fn.local",
     "arquivos": 1
    },
@@ -2052,6 +2057,7 @@
    "BLING_CLIENT_SECRET",
    "CHAMPIONS_CREDITO_CALLBACK_SECRET",
    "CHAMPIONS_CREDITO_WEBHOOK_SECRET",
+   "CHAMPIONS_VENDA_WEBHOOK_SECRET",
    "CI_GATE_LOG_SECRET",
    "CNPJA_API_KEY",
    "CONTADOR_INVITE_SECRET",
@@ -2119,6 +2125,7 @@
    "n8n-callback",
    "notify-performance-alert",
    "prever-carga-tributaria",
+   "receber-venda",
    "reprocessar-creditos-ibscbs",
    "scim-server",
    "sefaz-dfe-dispatcher",
