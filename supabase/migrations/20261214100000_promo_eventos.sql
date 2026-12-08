@@ -67,6 +67,10 @@ create table if not exists public.outbox_entregas (
 );
 create index if not exists outbox_entregas_vez_idx on public.outbox_entregas (proxima_tentativa_em)
   where status in ('pendente', 'enviando');
+-- gate 17_fk_sem_indice: sem indice, todo DELETE/UPDATE de evento_destinos
+-- varre a fila inteira para checar a FK. A PK (evento_id, destino) nao serve,
+-- porque o destino e' a segunda coluna.
+create index if not exists outbox_entregas_destino_idx on public.outbox_entregas (destino);
 
 -- -----------------------------------------------------------------------------
 -- 3. Inbox genérica do recebedor (o inbox de tarefas tem a sua: tarefa_inbox).

@@ -171,17 +171,21 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
     });
   }
 
-  // Vincula ao cadastro do Finance quando o CNPJ já existe lá.
+  // Vincula ao cadastro do Finance quando o CNPJ já existe lá. `empresa_id` vem
+  // junto: sem ele o título nasce fora do tenant e a RLS esconde o registro de
+  // todo mundo (contas_receber.empresa_id é nullable).
   let clienteId: string | null = null;
+  let empresaId: string | null = null;
   const cnpj = (payload.cnpj ?? payload.cliente?.cnpj ?? '').replace(/\D/g, '');
   if (cnpj) {
     const { data } = await admin
       .from('clientes')
-      .select('id')
+      .select('id, empresa_id')
       .or(`cnpj.eq.${cnpj},cnpj_cpf.eq.${cnpj}`)
       .limit(1)
       .maybeSingle();
     clienteId = data?.id ?? null;
+    empresaId = (data as { empresa_id: string | null } | null)?.empresa_id ?? null;
   }
 
   const { data: criada, error: insertError } = await admin
@@ -192,10 +196,15 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
       data_vencimento: vencimento,
       status: 'pendente',
       cliente_id: clienteId,
+      empresa_id: empresaId,
+      cliente_nome: payload.cliente?.nome ?? payload.empresa ?? null,
+      numero_documento: numeroPedido,
       referencia_externa: referencia,
       origem: 'promo_champions',
       correlation_key,
       pedido_numero: numeroPedido,
+      observacoes:
+        payload.observacoes ?? `Pedido ${idPedido} gerado no Promo Champions (${correlation_key}).`,
     })
     .select('id')
     .single();
