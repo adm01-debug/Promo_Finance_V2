@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(contas-pagar): fecha as sete revisoes do RB-009 e valida o envelope pelo promo-tarefas 0.4.0 (#836)",
    "feat(contas-pagar): pedido de pagamento do Supply vira conta a pagar por parcela, com gatilho e crédito (RB-009, lote Finance onda 1) (#777)",
    "fix(ci): baseline de integridade inclui as tabelas de alçada e chave PIX da #772 (#837)",
    "fix: reduz a superfície SECURITY DEFINER exposta e atualiza a allowlist do Gate #28 (#810)",
-   "feat(admin): painel do vigia de saúde no centro de comando de SRE (RLS nova — não mergear sem você) (#786)",
-   "feat(contas-receber): recebe a venda aprovada do Promo Champions (#776)"
+   "feat(admin): painel do vigia de saúde no centro de comando de SRE (RLS nova — não mergear sem você) (#786)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

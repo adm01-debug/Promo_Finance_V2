@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b245d1860f` · branch `main` · 2026-12-08 14:12 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b64a735bc4` · branch `main` · 2026-12-08 14:49 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1137,6 +1137,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `processar_pagamento_solicitado` | OC %: gatilho de parcela inválido: % | `supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql` |
 | `processar_pagamento_solicitado` | OC %: parcela sem número ou sem valor positivo | `supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql` |
 | `processar_pagamento_solicitado` | OC %: número de parcela repetido | `supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql` |
+| `processar_pagamento_solicitado` | OC %: numeração de parcelas deve ser contígua de 1 a % (recebido: % a %) | `supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql` |
 | `processar_pagamento_solicitado` | OC %: parcelas somam % e a compra vale % | `supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql` |
 | `processar_pagamento_solicitado` | OC %: empresa pagadora com CNPJ % não está cadastrada no Finance | `supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql` |
 | `processar_evento_recebido` | pagamento.solicitado de origem não aceita: % | `supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql` |
@@ -1577,7 +1578,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `sem_xml` | escreve | `supabase/functions/reprocessar-creditos-ibscbs/index.ts` |
 | `status` | `sent` | compara, escreve | `src/components/admin/telemetry/regras-alerta/HistoricoEnviosTab.tsx`<br>`src/pages/configuracoes/HistoricoNotificacoes.tsx`<br>`supabase/functions/notify-saved-filter/index.ts` |
 | `status` | `simulado` | compara, escreve | `src/components/contabilidade/contabilizacao-automatica/SimulacaoDialog.tsx`<br>`supabase/functions/contabilizar-evento/index.ts` |
-| … +287 linhas — lista completa em `context.json` | | | |
+| … +288 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -2275,6 +2276,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 - **CreditoAnaliseSchema** (`supabase/functions/_shared/credito/schemas.ts`, z.discriminatedUnion):
   ```ts
   'action', [ z .object({ action: z.literal('listar'), status: z.enum(['pendente', 'em_analise', 'aprovado', 'reprovado', 'todos']).optional(), limite: z.number().int().min(1).max(200).optional(), }) .strict(), z .object({ action: z.literal('decidir'), analise_id: uuid, decisao: z.enum(['aprovado', 'reprovado']), limite_aprovado: z.number().nonnegative().optional().nullable(), parcelas_max: z.number().int().positive().max(60).optional().nullable(), parecer: z.string().max(2000).optional().nullable(), }) .strict(), z .object({ action: z.literal('atualizar_dados'), analise_id: uuid, cnpj: z.string().max(20).optional().nullable(), escavador: z.string().max(4000).optional().nullable(), consulta_financeira: z.string().max(4000).optional().nullable(), // Ação explícita do analista: o vínculo com o …
+  ```
+- **EnvelopeSchema** (`supabase/functions/_shared/promo-tarefas/eventos.ts`, z.object):
+  ```ts
+  { evento_id: z.string().regex(UUID), tipo: z.string().regex(TIPO), dados: z.unknown() .transform((v) => v ?? {}) .pipe(z.record(z.unknown())), ids: z.unknown() .transform((v) => v ?? {}) .pipe( z.record(z.string()).superRefine((ids, ctx) => { for (const chave of Object.keys(ids)) { if (!NOME_ID.test(chave)) ctx.addIssue({ code: z.ZodIssueCode.custom, message: chave }); } }), ), ocorrido_em: z.unknown() .transform((v) => v ?? null) .pipe(z.union([z.null(), z.string().refine((s) => !Number.isNaN(Date.parse(s)))])), versao: z.unknown().transform((v) => (typeof v === 'number' ? v : 1)), origem: z.unknown().transform((v) => (typeof v === 'string' ? v : null)), }
   ```
 - **VendaAprovadaSchema** (`supabase/functions/_shared/venda/schemas.ts`, z.object):
   ```ts

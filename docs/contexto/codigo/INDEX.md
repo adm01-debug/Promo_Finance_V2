@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b245d1860ffbe5e1fba6949d0e39c38ebf65d5a2` (2026-12-08T10:41:06-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b64a735bc4679414223cf660aa6720073158e2e0` (2026-12-08T11:40:20-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 4681 |
 | arquivos_codigo | 3017 |
-| linhas_codigo | 526330 |
+| linhas_codigo | 526354 |
 | rotas | 132 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -660,6 +660,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-08 `b64a735` fix(contas-pagar): fecha as sete revisoes do RB-009 e valida o envelope pelo promo-tarefas 0.4.0 (#836)
 - 2026-12-08 `b245d18` feat(contas-pagar): pedido de pagamento do Supply vira conta a pagar por parcela, com gatilho e crédito (RB-009, lote Fi
 - 2026-12-08 `cfe3e38` fix(ci): baseline de integridade inclui as tabelas de alçada e chave PIX da #772 (#837)
 - 2026-12-08 `7acf11e` fix: reduz a superfície SECURITY DEFINER exposta e atualiza a allowlist do Gate #28 (#810)
@@ -674,7 +675,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-07 `69a7340` feat: aba Grupos SSO dos usuários (leitura) em Admin SSO (#823)
 - 2026-12-07 `4e89bb0` feat: campos personalizados (valores) nos formulários de edição de clientes, fornecedores, contas a pagar/receber e empr
 - 2026-12-07 `5031011` feat: salvar, listar, abrir, excluir e comparar projeções da Reforma Tributária (#820)
-- 2026-12-07 `1111c75` feat: painel IPs permitidos na Central de Segurança (ip_whitelist) (#819)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
