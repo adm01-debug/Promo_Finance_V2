@@ -61,7 +61,7 @@ export function useFilterPresets(entityType: string, empresaId?: string) {
             user_id: user.id,
             entity_type: entityType,
             name,
-            filters: filters as Json,
+            filters: (filters ?? {}) as NonNullable<Json>,
             // 'todas'/'all'/'default' = sem empresa selecionada → preset global (null).
             empresa_id:
               empresaId && !['todas', 'all', 'default'].includes(empresaId) ? empresaId : null,

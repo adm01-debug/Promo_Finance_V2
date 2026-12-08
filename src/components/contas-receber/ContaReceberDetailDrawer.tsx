@@ -21,6 +21,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sh
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { CustomFieldsPanel } from '@/components/custom-fields/CustomFieldsPanel';
 import { Progress } from '@/components/ui/progress';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Card } from '@/components/ui/card';
@@ -29,6 +30,7 @@ import { DrawerTimelineTab } from './DrawerTimelineTab';
 import { DrawerCobrancasTab } from './DrawerCobrancasTab';
 import { DrawerAnexosTab } from './DrawerAnexosTab';
 import { supabase } from '@/integrations/supabase/client';
+import { chavesContaReceber } from './invalidarContaReceber';
 import { formatCurrency, calculateOverdueDays, formatDate } from '@/lib/formatters';
 import { cn } from '@/lib/utils';
 import { rotuloTipoCobranca } from '@/types/tipo-cobranca-rotulo';
@@ -136,7 +138,7 @@ export function ContaReceberDetailDrawer({
 
   // Fetch collection history
   const { data: cobrancas = [] } = useQuery({
-    queryKey: ['cobrancas-conta-receber', conta?.id],
+    queryKey: chavesContaReceber.cobrancas(conta?.id),
     queryFn: async () => {
       if (!conta?.id) return [];
       const { data, error: erroLeitura } = await supabase
@@ -153,7 +155,7 @@ export function ContaReceberDetailDrawer({
 
   // Fetch linked acordos
   const { data: acordos = [] } = useQuery({
-    queryKey: ['acordos-conta-receber', conta?.id],
+    queryKey: chavesContaReceber.acordos(conta?.id),
     queryFn: async () => {
       if (!conta?.id) return [];
       const { data, error: erroLeitura } = await supabase
@@ -169,7 +171,7 @@ export function ContaReceberDetailDrawer({
 
   // Fetch linked boleto
   const { data: boletos = [] } = useQuery({
-    queryKey: ['boletos-conta-receber', conta?.id],
+    queryKey: chavesContaReceber.boletos(conta?.id),
     queryFn: async () => {
       if (!conta?.id) return [];
       const { data, error: erroLeitura } = await supabase
@@ -307,13 +309,14 @@ export function ContaReceberDetailDrawer({
           </TabsList>
 
           <ScrollArea className="flex-1 px-6 py-4">
-            <TabsContent value="detalhes" className="mt-0">
+            <TabsContent value="detalhes" className="mt-0 space-y-4">
               <DrawerDetailsTab
                 conta={conta}
                 overdueDays={overdueDays}
                 boletos={boletos}
                 acordos={acordos}
               />
+              <CustomFieldsPanel entityType="contas_receber" entityId={conta.id} />
             </TabsContent>
 
             <TabsContent value="timeline" className="mt-0 space-y-4">

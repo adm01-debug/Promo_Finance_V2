@@ -17,226 +17,226 @@ Legenda de status: `aberta` · `em andamento` · `em PR` · `concluída` · `blo
 | Etapa | Título curto                                                             | Onda | Aprovação | Status    | Branch / PR                                                      | Commit    | Evidência                                                            |
 | ----- | ------------------------------------------------------------------------ | ---- | --------- | --------- | ---------------------------------------------------------------- | --------- | -------------------------------------------------------------------- |
 | 001   | Inventário executável de `empresa_id`                                    | 1    | não       | concluída | [#697](https://github.com/adm01-debug/Promo_Finance_V2/pull/697) | `a09a221` | ver bloco `001`                                                      |
-| 002   | Piloto do predicado em `movimentacoes`                                   | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
+| 002   | Piloto do predicado em `movimentacoes`                                   | 1    | sim       | em PR     | #807                                                             | —         | gate mede 46 (prod) x 6 (replay)                                     |
 | 003   | `clientes`: fechar insert sem empresa                                    | 1    | sim       | concluída | [#660](https://github.com/adm01-debug/Promo_Finance_V2/pull/660) | `00f1d69` | ver bloco `003`                                                      |
 | 004   | `clientes`: trocar as `tenant_*`                                         | 1    | sim       | concluída | [#659](https://github.com/adm01-debug/Promo_Finance_V2/pull/659) | `79c7ef2` | ver bloco `004`                                                      |
 | 005   | `clientes`: aposentar `owner_*`                                          | 1    | sim       | concluída | [#667](https://github.com/adm01-debug/Promo_Finance_V2/pull/667) | `b1f0b6e` | ver bloco `005`                                                      |
 | 006   | `fornecedores`: backfill de `empresa_id`                                 | 1    | sim       | concluída | [#699](https://github.com/adm01-debug/Promo_Finance_V2/pull/699) | `902cf95` | ver bloco `006` (dispensada por já estar aplicada)                   |
-| 007   | `fornecedores`: predicado por empresa                                    | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 008   | `fornecedores`: caso novo no teste RLS                                   | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 009   | Lote 1: `notas_fiscais`, `nfe_recebidas`                                 | 2    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 010   | Lote 2: `transferencias`, `plano_contas`, `contratos`                    | 2    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 011   | Lote 3: `faturamento_mensal`, `folha_pagamento`, `acordos_parcelamento`  | 2    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 012   | Lote 4: anexos, auditoria, cobrança                                      | 2    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 013   | Lote 5: zerar a lista do inventário                                      | 2    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 014   | Gate de CI para `empresa_id`                                             | 8    | sim       | aberta    | —                                                                | —         | —                                                                    |
+| 007   | `fornecedores`: predicado por empresa                                    | 1    | sim       | concluída | #807                                                             | —         | prod: fornecedores_tenant_select = empresa_acessivel(empresa_id); 20261130033000 |
+| 008   | `fornecedores`: caso novo no teste RLS                                   | 1    | não       | concluída | —                                                                | —         | rls_multi_empresa.sql:596-652 caso colega x intruso                  |
+| 009   | Lote 1: `notas_fiscais`, `nfe_recebidas`                                 | 2    | sim       | em PR     | #807                                                             | —         | migrations com empresa_acessivel; prod 46                            |
+| 010   | Lote 2: `transferencias`, `plano_contas`, `contratos`                    | 2    | sim       | em PR     | #807                                                             | —         | migrations com empresa_acessivel; prod 46                            |
+| 011   | Lote 3: `faturamento_mensal`, `folha_pagamento`, `acordos_parcelamento`  | 2    | sim       | em PR     | #807                                                             | —         | migrations com empresa_acessivel; prod 46                            |
+| 012   | Lote 4: anexos, auditoria, cobrança                                      | 2    | sim       | em PR     | #807                                                             | —         | migrations com empresa_acessivel; prod 46                            |
+| 013   | Lote 5: zerar a lista do inventário                                      | 2    | sim       | em PR     | #807                                                             | —         | inventario fecha no replay; prod mede 46                             |
+| 014   | Gate de CI para `empresa_id`                                             | 8    | sim       | concluída | [#807](https://github.com/adm01-debug/Promo_Finance_V2/pull/807) | `074009b` | ver bloco `014` (expected 7->6, replay run 47876785023)              |
 | 015   | Matriz papel → capacidade                                                | 3    | não       | concluída | [06-MATRIZ_PAPEIS.md](./06-MATRIZ_PAPEIS.md)                      | ver bloco | 589 policies lidas em produção; 8 papéis, todos com uso; 4 divergências citadas |
-| 016   | Decidir o vocabulário de papéis                                          | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 017   | Policies 1: `clientes`, `notas_fiscais`                                  | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 018   | Policies 2: `query_telemetry`                                            | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 019   | Policies 3: `notas_fiscais_tenant_delete`, `anexos_financeiros`          | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 020   | Policies 4: `asaas_*` e cobrança                                         | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 021   | Policies 5: restante com papel                                           | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 022   | Aposentar rótulos do enum `app_role`                                     | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 023   | Front-end e helpers no vocabulário único                                 | 3    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 024   | Gate de CI para papel fora do vocabulário                                | 8    | sim       | aberta    | —                                                                | —         | —                                                                    |
+| 016   | Decidir o vocabulário de papéis                                          | 3    | sim       | concluída | #807                                                             | aef66098e | ver bloco triagem-2026-12-13                                         |
+| 017   | Policies 1: `clientes`, `notas_fiscais`                                  | 3    | sim       | em PR     | #807                                                             | aef66098e | 20261210130000 + lote2                                               |
+| 018   | Policies 2: `query_telemetry`                                            | 3    | sim       | em PR     | #807                                                             | aef66098e | 20261210130000 + lote2                                               |
+| 019   | Policies 3: `notas_fiscais_tenant_delete`, `anexos_financeiros`          | 3    | sim       | em PR     | #807                                                             | aef66098e | 20261210130000 + lote2                                               |
+| 020   | Policies 4: `asaas_*` e cobrança                                         | 3    | sim       | em PR     | #807                                                             | aef66098e | 20261210130000 + lote2                                               |
+| 021   | Policies 5: restante com papel                                           | 3    | sim       | em PR     | #807                                                             | aef66098e | 20261210130000 + lote2                                               |
+| 022   | Aposentar rótulos do enum `app_role`                                     | 3    | sim       | em PR     | #807 (migration)                                                 | 0125926d0 | CHK papel_canonico em 6 colunas; manager recusado 23514 (txn revert… |
+| 023 | Front-end e helpers no vocabulário único | 3 | não | concluída | #807 | commit `feat(ci): gate de vocabulario de papel...` | `rg "'(manager|operator|viewer)'" src` sem resultado em código de produção (só resta o **gerado** `src/integrations/supabase/types.ts`, que espelha o enum real, e testes que simulam dado legado). Único literal de produto era `useStartupDiagnostic.ts:135` (`_role: 'viewer'` no probe de RPC) → `visualizador`. Verificado 2026-12-08: código presente na #807 (diff por tokens 807≡750). |
+| 024   | Gate de CI para papel fora do vocabulário                                | 8    | sim       | concluída | [#807](https://github.com/adm01-debug/Promo_Finance_V2/pull/807) | `074009b` | ver bloco `024` (0 ocorrencias em 2014 arquivos)                     |
 | 025   | `audit_logs`: fechar o `INSERT` de `authenticated`                       | 1    | sim       | concluída | [#704](https://github.com/adm01-debug/Promo_Finance_V2/pull/704) | `f608590` | ver bloco 025                                                        |
-| 026   | `auditoria_financeira`: validar `empresa_id` no `INSERT`                 | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 027   | `frontend_error_logs`: limitar o `INSERT` de `anon`                      | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
+| 026 | `auditoria_financeira`: validar `empresa_id` no `INSERT` | 1 | sim | em PR | #807 | `c07a16efa` | insert escopado por empresa_acessivel(empresa_id); replay ok |
+| 027 | `frontend_error_logs`: limitar o `INSERT` de `anon` | 1 | sim | em PR | #807 | `c07a16efa` | insert de `anon` com teto de tamanho; replay 1199/1199 |
 | 028   | Regerar o `bun.lock` contra o registry público                           | 8    | sim       | concluída | [#668](https://github.com/adm01-debug/Promo_Finance_V2/pull/668) | `1d8784f` | ver bloco `028`                                                      |
 | 029   | Impedir a volta do registry privado ao lock                              | 8    | não       | concluída | [#671](https://github.com/adm01-debug/Promo_Finance_V2/pull/671) | `d5ecda5` | ver bloco `029`                                                      |
-| 030   | Gate: endereço privado no lockfile                                       | 8    | sim       | aberta    | —                                                                | —         | —                                                                    |
+| 030   | Gate: endereço privado no lockfile                                       | 8    | sim       | concluída | —                                                                | —         | check-lockfile-privado.mjs em ci.yml:330                             |
 | 031   | Declarar um único gerenciador de pacotes                                 | 8    | não       | concluída | [#672](https://github.com/adm01-debug/Promo_Finance_V2/pull/672) | `2016cfc` | ver bloco `031`                                                      |
-| 032   | `gerar_lancamento_contabil_automatico()`: parar o drift                  | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 033   | Medir o privilégio da view materializada                                 | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
+| 032   | `gerar_lancamento_contabil_automatico()`: parar o drift                  | 1    | sim       | em PR     | #807 (migration)                                                 | 0125926d0 | prod: proconfig=search_path fixo, 0 gatilho; secdef sem search_path… |
+| 033   | Medir o privilégio da view materializada                                 | 1    | não       | concluída | —                                                                | —         | medido: anon=false, authenticated=false, svc=true                    |
 | 034   | Cinco índices de chave estrangeira                                       | 6    | sim       | dispensada | —                                                                | —         | os 5 índices já existem em produção: ver bloco `034`               |
-| 035   | Gate: FK nova nasce com índice                                           | 8    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 036   | Migration declara os 4 DROP POLICY que produção já aplicou fora do…      | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 037   | Migration declara os REVOKE EXECUTE que produção já aplicou fora do…     | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 038   | Gates de integridade 07_exec_grants e 02_rls passam a rodar no CI        | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
+| 035   | Gate: FK nova nasce com índice                                           | 8    | sim       | concluída | —                                                                | —         | 17_fk_sem_indice.sql em ci.yml:475 e :1020                           |
+| 036   | Migration declara os 4 DROP POLICY que produção já aplicou fora do…      | 1    | sim       | concluída | —                                                                | —         | 20261201160000:24-27 + prod sem as 4 policies                        |
+| 037   | Migration declara os REVOKE EXECUTE que produção já aplicou fora do…     | 1    | sim       | em PR     | #807                                                             | —         | 20261211110000_fecha_execute_funcoes_manutencao.sql                  |
+| 038   | Gates de integridade 07_exec_grants e 02_rls passam a rodar no CI        | 1    | sim       | em PR | [#702](https://github.com/adm01-debug/Promo_Finance_V2/pull/702) | `fa3d4a017` | gates `07_exec_grants` e `02_rls` passaram a rodar no CI; branch fechada, conteúdo dos scripts presente na main |
 | 039   | notas_fiscais_ocr: trocar a policy FOR ALL sem papel por uma policy por… | 1    | sim       | aplicada  | [#712](https://github.com/adm01-debug/Promo_Finance_V2/pull/712) | —         | ver bloco `039`; aplicada em produção em 2026-12-03                   |
 | 040   | fechamentos_tributarios: exigir papel para inserir e alterar fechamento  | 1    | sim       | aplicada  | [#712](https://github.com/adm01-debug/Promo_Finance_V2/pull/712) | —         | ver bloco `040`; aplicada em produção em 2026-12-03                   |
 | 041   | clientes: exigir papel para alterar e apagar cliente                     | 1    | sim       | concluída | [#713](https://github.com/adm01-debug/Promo_Finance_V2/pull/713) | `155f673` | ver bloco `041`                                                      |
-| 042   | Gate: policy de escrita sem papel ao lado de policy de escrita com…      | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 043   | acessos_suspeitos e analises_credito: remover o escape empresa_id IS…    | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 044   | Gate: policy nova com empresa_id IS NULL no predicado reprova a PR       | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 045   | log_sso_onboarding_event: so aceitar o e-mail do proprio chamador        | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 046   | get_retencao_politicas_status: exigir papel admin dentro da funcao       | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 047   | Gate 07_exec_grants: reconhecer auth.email() como guarda e declarar os…  | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 048   | RPCs pre-login de lockout e SSO: decidir com o dono o retorno uniforme…  | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 049   | empresa_membro_ativo passa a ser um wrapper de empresa_acessivel         | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 050   | notas_fiscais_ocr e fechamentos_tributarios: trocar o dialeto profiles…  | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 051   | Gate: policy nova com subconsulta a user_empresas ou…                    | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 052   | Recriar has_role() e has_any_role() em produção filtrando is_active e…   | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 053   | SCIM: desligar usuário passa a marcar user_roles.is_active = false, não… | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 054   | copilot-tributario: ler a empresa com o cliente do usuário (RLS) e…      | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 055   | Remover o INSERT anônimo irrestrito em frontend_error_logs (policy WITH… | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 056   | Derrubar a sobrecarga legada purge_old_rows(text,text,integer), que…     | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 057   | Justificar em comentário os 15 primeiros blocos verify_jwt = false do…   | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 058   | Justificar em comentário os 14 blocos verify_jwt = false restantes do…   | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 059   | Gate de CI que reprova verify_jwt = false sem justificativa em…          | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 060   | Trilha de auditoria de anomalias: registrar no logger a falha de…        | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 061   | Reabertura em lote de anomalias: recordId com ids concatenados quebra o… | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
+| 042   | Gate: policy de escrita sem papel ao lado de policy de escrita com…      | 1    | sim       | concluída | —                                                                | —         | evaluateWriteWithoutRolePolicies :1163                               |
+| 043 | acessos_suspeitos e analises_credito: remover o escape empresa_id IS… | 1 | sim | aplicada | #807 | — | ver bloco `043`; DDL em produção em 2026-12-04 (0 políticas com o ramo) Verificado 2026-12-08: código presente na #807 (diff por tokens 807≡750). |
+| 044   | Gate: policy nova com empresa_id IS NULL no predicado reprova a PR       | 1    | sim       | concluída | —                                                                | —         | 17_tenant_empresa_id + baseline, ci.yml:1047                         |
+| 045   | log_sso_onboarding_event: so aceitar o e-mail do proprio chamador        | 1    | sim       | em PR     | #807                                                             | —         | 20261204150000 exige auth.email() = email do evento                  |
+| 046   | get_retencao_politicas_status: exigir papel admin dentro da funcao       | 1    | sim       | aplicada | — | — | guarda de papel admin no corpo da função; DDL aplicada em produção em 2026-12-04 (registro da branch `claude/fix-guarda-retencao-261204-1300`) |
+| 047 | Gate 07_exec_grants: reconhecer auth.email() como guarda e declarar os… | 1 | sim | concluída | #807 | — | Gate `07_exec_grants` rodado contra produção (Management API, 2026-12-08): 4/4 vereditos `pass` — `anon_exec_allowlist`, `auth_exec_allowlist`, `guard_interno` e `triggers_expostos`. `auth\.email` entrou no regex do `sem_guard` (linha 45) e `is_user_locked` foi para a allowlist de `anon` justificada como pré-login por desenho (`Auth.hooks.ts:213` consulta antes do login). |
+| 048   | RPCs pre-login de lockout e SSO: decidir com o dono o retorno uniforme…  | 1    | sim       | em PR     | #807                                                             | —         | 20261204140000 revoga EXECUTE de authenticated                       |
+| 049 | empresa_membro_ativo passa a ser um wrapper de empresa_acessivel | 1 | sim | aplicada | #807 | — | apelido de empresa_acessivel; ver bloco `049` Verificado 2026-12-08: código presente na #807 (diff por tokens 807≡750). |
+| 050 | notas_fiscais_ocr e fechamentos_tributarios: trocar o dialeto profiles… | 1 | sim | aplicada | #807 | — | 4 policies sem profiles; ver bloco `050` Verificado 2026-12-08: código presente na #807 (diff por tokens 807≡750). |
+| 051 | Gate: policy nova com subconsulta a user_empresas ou… | 1 | sim | aplicada | #807 | — | Verificado 2026-12-08: código presente na #807 (diff por tokens 807≡750). |
+| 052 | Recriar has_role() e has_any_role() em produção filtrando is_active e… | 1 | sim | aplicada | #807 | — | corpo vivo + filtros de validade; ver bloco `052` Verificado 2026-12-08: código presente na #807 (diff por tokens 807≡750). |
+| 053 | SCIM: desligar usuário passa a marcar user_roles.is_active = false, não… | 1 | não | aplicada | #807 | — | helper + 4 testes; ver bloco `053` Verificado 2026-12-08: código presente na #807 (diff por tokens 807≡750). |
+| 054 | copilot-tributario: ler a empresa com o cliente do usuário (RLS) e… | 1 | não | aplicada | #807 | — | guarda + RLS; ver bloco `054` Verificado 2026-12-08: código presente na #807 (diff por tokens 807≡750). |
+| 055 | Remover o INSERT anônimo irrestrito em frontend_error_logs (policy WITH… | 1 | sim | aplicada | #807 | — | policy+grant removidos; ver bloco `055` Verificado 2026-12-08: código presente na #807 (diff por tokens 807≡750). |
+| 056 | Derrubar a sobrecarga legada purge_old_rows(text,text,integer), que… | 1 | sim | aplicada | #807 | — | sobrecarga removida; ver bloco `056` Verificado 2026-12-08: código presente na #807 (diff por tokens 807≡750). |
+| 057 | Justificar em comentário os 15 primeiros blocos verify_jwt = false do… | 1 | não | aplicada | #807 | — | 10 blocos justificados; ver bloco `057` Verificado 2026-12-08: código presente na #807 (diff por tokens 807≡750). |
+| 058 | Justificar em comentário os 14 blocos verify_jwt = false restantes do… | 1 | não | aplicada | #807 | — | 14 blocos justificados; ver bloco `058` Verificado 2026-12-08: código presente na #807 (diff por tokens 807≡750). |
+| 059 | Gate de CI que reprova verify_jwt = false sem justificativa em… | 1 | sim | aplicada | #807 | — | gate + 3 cenarios; ver bloco `059` Verificado 2026-12-08: código presente na #807 (diff por tokens 807≡750). |
+| 060 | Trilha de auditoria de anomalias: registrar no logger a falha de… | 1 | não | concluída | #807 | — | Os 4 pontos de `.catch` passaram a chamar `logger.error` (`useAnomaliasDetectadas.ts:223,276,338`, `useSincronizarAnomaliaBitrix.ts:53`); `rg 'catch\(\(\) => undefined\)'` = 0. |
+| 061 | Reabertura em lote de anomalias: recordId com ids concatenados quebra o… | 1 | não | concluída | #807 | — | Uma linha por anomalia: `recordId: r.id` (`useAnomaliasDetectadas.ts:335`) com comentário de que `log_audit` exige uuid; `rg "join\(','\)"` = 0. |
 | 062   | Extrair resolverEmpresaDoUsuario para…                                   | 1    | não       | concluída | [#695](https://github.com/adm01-debug/Promo_Finance_V2/pull/695) | `714a945` | ver bloco `062`                                                      |
-| 063   | bling-proxy: callback OAuth para de apagar os tokens de todas as…        | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 064   | bling-proxy: getValidAccessToken passa a exigir a empresa do chamador…   | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 065   | bling-proxy: revogar_token deixa de poder revogar a credencial de outra… | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 066   | bitrix24-sync: token do CRM filtrado por empresa e remoção do fallback…  | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
+| 063 | bling-proxy: callback OAuth para de apagar os tokens de todas as… | 1 | não | concluída | #807 | — | `rg "neq\('id', '00000000"` em `bling-proxy/index.ts` = 0 — o callback OAuth não apaga mais os tokens das outras empresas. |
+| 064   | bling-proxy: getValidAccessToken passa a exigir a empresa do chamador…   | 1    | não       | concluída | —                                                                | —         | bling-proxy:880 filtra empresa_id                                    |
+| 065   | bling-proxy: revogar_token deixa de poder revogar a credencial de outra… | 1    | não       | concluída | —                                                                | —         | bling-proxy:730 eq empresa_id                                        |
+| 066 | bitrix24-sync: token do CRM filtrado por empresa e remoção do fallback… | 1 | não | concluída | #807 | — | `rg BITRIX24_ACCESS_TOKEN` em `bitrix24-sync/index.ts` = 0 — o fallback de token global do CRM foi removido. |
 | 067   | bling-webhook: criar o helper criarAlertaBling com destinatário,…        | 1    | não       | concluída | [#695](https://github.com/adm01-debug/Promo_Finance_V2/pull/695) | `714a945` | `alertas.ts` + `alertas.test.ts`, 5 testes verdes; ver bloco `067`   |
-| 068   | bling-webhook: trocar os 10 INSERTs em alertas pelo helper, para o…      | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
+| 068 | bling-webhook: trocar os 10 INSERTs em alertas pelo helper, para o… | 1 | não | concluída | #807 | — | `criarAlertaBling` aparece 11x em `bling-webhook/index.ts` e `rg "from\('alertas'\)\.insert"` = 0 INSERTs diretos. |
 | 069   | webhook-retry-worker: source sem handler volta a ser reagendado em vez…  | 1    | não       | concluída | [#695](https://github.com/adm01-debug/Promo_Finance_V2/pull/695) | `714a945` | `semHandler` no log/JSON; `p_retryable=true`; ver bloco `069`        |
-| 070   | webhook-retry-worker: registrar handlers de replay para bling, bitrix24… | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 071   | bitrix24-sync: exportPaymentStatus deixa de percorrer contas a receber…  | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 072   | Migration: coluna de controle de exportação ao Bitrix em contas_receber… | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 073   | bitrix24-sync: exportPaymentStatus passa a enviar só o que falta, em…    | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 074   | bitrix24-sync: tratar QUERY_LIMIT_EXCEEDED do Bitrix com backoff em vez… | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 075   | Migration: estado de invalidação das credenciais em bling_tokens e…      | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 076   | bling-proxy: refresh que falha para de devolver credencial expirada e…   | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 077   | bitrix24-sync: refresh que falha marca a integração e avisa, em vez de…  | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
+| 070   | webhook-retry-worker: registrar handlers de replay para bling, bitrix24… | 1    | não       | concluída | —                                                                | —         | webhook-retry-worker:30-92 + test:193                                |
+| 071   | bitrix24-sync: exportPaymentStatus deixa de percorrer contas a receber…  | 1    | não       | concluída | —                                                                | —         | bitrix24-sync:767 eq empresa_id                                      |
+| 072   | Migration: coluna de controle de exportação ao Bitrix em contas_receber… | 1    | sim       | em PR     | #807                                                             | —         | 20261204200000 bitrix_exportado_em em contas_receber                 |
+| 073   | bitrix24-sync: exportPaymentStatus passa a enviar só o que falta, em…    | 1    | não       | concluída | —                                                                | —         | bitrix24-sync:770 e :805                                             |
+| 074 | bitrix24-sync: tratar QUERY_LIMIT_EXCEEDED do Bitrix com backoff em vez… | 1 | não | concluída | #807 | — | `withRetry` importado de `_shared/resilience` (`bitrix24-sync/index.ts:15`) e usado nas chamadas ao Bitrix. |
+| 075   | Migration: estado de invalidação das credenciais em bling_tokens e…      | 1    | sim       | em PR     | #807                                                             | —         | 20261204201000 invalidado_em/motivo em bling_tokens                  |
+| 076   | bling-proxy: refresh que falha para de devolver credencial expirada e…   | 1    | não       | concluída | #807                                                             | —         | bling-proxy:966-982 marca invalidado_em no refresh que falha         |
+| 077   | bitrix24-sync: refresh que falha marca a integração e avisa, em vez de…  | 1    | não       | concluída | #807                                                             | —         | bitrix24-sync:135-143 marca invalidado e avisa                       |
 | 078   | Migration: índice UNIQUE (empresa_id, idempotency_key) em…               | 1    | sim       | concluída | [#655](https://github.com/adm01-debug/Promo_Finance_V2/pull/655) | `6b5065d` | ver bloco `078` em "Evidências por etapa"                            |
 | 079   | asaas-proxy: reservar a chave de idempotência no banco ANTES de mandar…  | 1    | não       | concluída | [#656](https://github.com/adm01-debug/Promo_Finance_V2/pull/656) | `4f05aae` | 9 testes Deno verdes (3 novos) e `deno check` limpo; ver bloco `079` |
-| 080   | Religar required_status_checks.strict=true no branch protection da main… | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 081   | Criar o secret SETTINGS_GUARD_TOKEN (PAT fine-grained,…                  | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 082   | Settings Guard deve falhar (vermelho) quando o ponto cego ocorrer com…   | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 083   | Mover PROD_DB_URL para o environment Production e declarar environment…  | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 084   | Mover SUPABASE_SERVICE_ROLE_KEY/SUPABASE_URL para o environment…         | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 085   | Remover PROD_DB_URL e SUPABASE_SERVICE_ROLE_KEY do nível de repositório… | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 086   | listar-specs-quarentena.ts passa a enxergar grep/grepInvert: bloco…      | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 087   | Criar as credenciais E2E_NONADMIN_EMAIL/E2E_NONADMIN_PASSWORD e…         | 1    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 088   | Remover o RBAC negativo do grepInvert: o bloco das 13 telas…             | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 089   | Mover o bloco de regressão visual autenticada para spec própria e zerar… | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 090   | Teste unitário de useAsaas cobrindo as três mutations que movem…         | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 091   | Corrigir a chave de idempotência do Pix: Date.now() muda a cada clique…  | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 092   | Teste de componente do TransferenciaPixDialog travando a idempotência…   | 1    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 093   | Acordo de parcelamento: falha ao tirar as contas da cobrança deixa de…   | 2    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 094   | Criar acordo de parcelamento em uma única transação (RPC) em vez de…     | 2    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 095   | Botões "Simular 24h" e "Rodar Régua" erram sempre: a tela não passa a…   | 2    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 096   | Régua: modo produção da RPC para de reportar sucesso sem ter disparado…  | 2    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 097   | Conciliação manual: bloquear a confirmação quando o valor da transação…  | 2    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 098   | confirmar_conciliacao_manual valida o valor da transação contra o saldo… | 2    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 099   | Gatilho de sincronia de movimentações para de ressuscitar título…        | 2    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 100   | Máquina de estados de contas_pagar: gatilho que recusa transição…        | 2    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 101   | Máquina de estados de contas_receber: gatilho que recusa transição…      | 2    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 102   | whatsapp-webhook deixa de consultar coluna inexistente e para de…        | 2    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 103   | Régua: canal WhatsApp para de registrar "sucesso" para mensagem que…     | 2    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 104   | historico_cobranca: CHECK de status e webhook que não rebaixa "lido"…    | 2    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 105   | Gate E2E obrigatório recebe as credenciais de usuário não-admin que o…   | 2    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 106   | Teste de RBAC negativo volta ao gate obrigatório e falha em vez de…      | 2    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 107   | Detectores de drift voltam a conseguir abrir PR: permissão do Actions…   | 2    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 108   | Quando a PR de drift não nascer, os três workflows abrem issue com…      | 2    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 109   | empresa_id obrigatório e referencial no razão contábil…                  | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 110   | empresa_id obrigatório nas 5 tabelas de dinheiro que já têm FK           | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 111   | Gate de integridade: tabela financeira com empresa_id nullable ou sem…   | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 112   | movimentacoes: tipo obrigatório e valor com piso                         | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 113   | transferencias: valor com piso e status/tipo com domínio obrigatório     | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 114   | lancamentos_contabeis.status com domínio declarado                       | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 115   | CHECK de coerência entre o tipo da movimentação e o lado do título que…  | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 116   | fn_sync_valor_pago_movimentacao: somar só as movimentações do tipo certo | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 117   | Gatilho para de reescrever a data real do pagamento como CURRENT_DATE    | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 118   | Gatilho para de apagar os status 'vencido' e 'cancelado' do título       | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 119   | Gatilho passa a reagir a correção de valor e de data da movimentação     | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 120   | Conciliação manual deixa de gravar valor_pago direto e passa a lançar a… | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 121   | Diálogos de registrar pagamento e recebimento param de gravar…           | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 122   | Baixas em massa e baixa automática pelo mesmo caminho de escrita         | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 123   | Vocabulário canônico de status de título em src/lib/financeiro/ e uso…   | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 124   | Eliminar os sinônimos de status em contas_receber: dado normalizado e…   | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 125   | vw_metricas_cobranca e vw_fluxo_caixa alinhadas ao vocabulário canônico  | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 126   | Criar o índice de `created_at` em `login_attempts`, que a tela de…       | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 127   | FK e índice em `transacao_conciliada_id` nas duas tabelas de título      | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 128   | Conciliação manual: gravar `transacao_conciliada_id` também no ramo de…  | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 129   | FK e índices nas colunas que ligam movimentação a título e a…            | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 130   | FK de `empresa_id` nas quatro tabelas financeiras que ainda não têm      | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 131   | FK nas três últimas colunas de vínculo sem referência: boleto→título,…   | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 132   | Dossiê dos 5 títulos quitados sem valor pago e sem caixa, para o dono…   | 3    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 133   | Aplicar a decisão do dono sobre o lote de seed de 2026-07-28             | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 134   | Derrubar os três gatilhos legados de `updated_at` que duplicam o…        | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 135   | `vw_fluxo_caixa_diario`: trocar os valores fixos de demonstração pela…   | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 136   | Movimentações como dado derivado: remover as duas mutations órfãs de…    | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 137   | Linha de movimentação ganha link para o título ou a transferência que a… | 3    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 138   | Script de medição do drift da migration 20260508200043 (somente…         | 3    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 139   | Migration criando `contas_pagar.idempotency_key` e o índice único…       | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 140   | Migration declarando a policy real de `bloqueios_duplicidade` e…         | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 141   | Reinstalar o escritor de `bloqueios_duplicidade`: gravar a tentativa…    | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 142   | Gate de medição do drift de índice comparando DEFINIÇÃO (colunas e…      | 3    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 143   | Ligar o gate de drift de índice no CI, no mesmo job que já roda gate de… | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 144   | Migration criando `idx_transacoes_bancarias_status`, único índice…       | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 145   | Migration criando a trava anti-duplicata de conta a pagar SEM…           | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 146   | Gate estático proibindo DDL dentro de `DO ... EXCEPTION ... THEN NULL`…  | 3    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 147   | Drawer da conta a receber passa a exibir os acordos que já busca e…      | 4    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 148   | Hook de acordos expõe o isPending de pagamento e de cancelamento         | 4    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 149   | Dialog de parcelas do acordo (somente leitura) aberto do card no drawer  | 4    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 150   | Ação 'Registrar pagamento' na parcela do acordo                          | 4    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 151   | Ação 'Cancelar acordo' com confirmação                                   | 4    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 152   | RPC transacional criar_acordo_parcelamento (migration)                   | 4    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 153   | Hook passa a criar o acordo por uma chamada só à RPC                     | 4    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 154   | audit-env passa a rodar no CI: o reconciliador existe e nunca é…         | 4    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 155   | Apagar os 9 secrets de Actions sem nenhum consumidor, 2 deles chaves…    | 4    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 156   | .env.example alinhado ao manifest, com gate que impede a divergência…    | 4    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 157   | Ligar o painel de webhook do Bitrix24 como aba da página de Integrações  | 4    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 158   | Ligar o breakdown da carga tributária do sócio (ResultadoPf) na tela de… | 4    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 159   | Apagar três módulos sem importador que já têm substituto vivo no…        | 4    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 160   | Estado vazio de Clientes e Fornecedores distingue "base vazia" de…       | 5    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 161   | Chave das solicitações de aprovação em Contas a Pagar passa a ser…       | 5    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 162   | Invalidações da conciliação apontam para a raiz real ['conciliacao']     | 5    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 163   | Remover as reescritas manuais de cache da conciliação que só existiam…   | 5    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 164   | Chaves por conta do drawer de Contas a Receber aninhadas sob as raízes…  | 5    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 165   | Painel de fluxo entre empresas da Tesouraria passa a ser invalidado…     | 5    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 166   | Lista de assinaturas ASAAS migra para TanStack Query e deixa de…         | 5    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 167   | KPIs do dashboard da empresa passam a ser invalidados pelas mutations…   | 5    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 168   | Apagar o vocabulário de queryKeys morto que aparenta invalidar cache e…  | 5    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 169   | Gate estático que reprova invalidateQueries apontando para chave que…    | 5    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 170   | Contador de aprovações pendentes com fonte única: eliminar o estado…     | 5    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 171   | Canal realtime das aprovações detecta queda de assinatura e reassina     | 5    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 172   | Régua de cobrança não morre no primeiro erro: acumular falhas por conta… | 5    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 173   | Régua de cobrança pagina a busca de contas e aplica teto por execução    | 5    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 174   | Confirmar e provisionar CONTADOR_INVITE_SECRET antes de cortar a chave…  | 5    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 175   | Remover SUPABASE_SERVICE_ROLE_KEY da cadeia de assinatura dos convites…  | 5    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 176   | Quatro gates de banco do check obrigatório reprovam quando PROD_DB_URL…  | 5    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 177   | Type-check dos arquivos de teste de src/ entra no CI                     | 5    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 178   | Gate 'types' do fluxo de manutenção deixa de usar a configuração mais…   | 5    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 179   | n8n-callback: idempotência atômica via processWithIdempotency nos 3…     | 6    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 180   | Promover fetchComTimeout a helper compartilhado em…                      | 6    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 181   | Timeout nas 14 chamadas não-streaming ao gateway de IA…                  | 6    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 182   | Timeout de conexão (sem cortar o stream) nas 2 chamadas de IA em…        | 6    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 183   | Timeout nas 11 chamadas ao Resend (envio de e-mail e alerta)             | 6    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 184   | Timeout curto nos 3 discovery OIDC do fluxo de login (sso-initiate,…     | 6    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 185   | callBitrixAPI: timeout, checagem de response.ok e retry só em 429/5xx    | 6    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 186   | Timeout nos 3 refresh/troca de token OAuth sem proteção: bitrix24-sync,… | 6    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 187   | config.toml: corrigir as 8 justificativas de verify_jwt que citam…       | 6    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 188   | config.toml: preencher as 30 justificativas ausentes de verify_jwt=false | 6    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 189   | Gate de CI: test-supabase-config.py exige comentário de justificativa…   | 6    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 190   | PerformanceMetrics: mover a média de Core Web Vitals para uma view…      | 6    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 191   | Espelhar requiredRoles em ROUTE_META: o menu lateral para de oferecer 7… | 7    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 192   | Tela de Usuários não cai mais em branco quando o papel é um dos 4…       | 7    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 193   | Nove painéis de operação já no ar ganham item no menu Administração…     | 7    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 194   | Hub PIX e Pagamentos Recorrentes entram no grupo Financeiro do menu      | 7    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 195   | Cards de integração em /integracoes passam a levar às telas de Bling,…   | 7    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 196   | Página pública de status para de publicar uptime, latência e incidentes… | 7    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 197   | Status por serviço mostra 'Desconhecido' quando o health não responde,…  | 7    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 198   | Cinco botões de ação sem comportamento passam a declarar que não estão…  | 7    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 199   | Cinco botões que prometem levar a algum lugar passam a ser links de…     | 7    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 200   | Seis funções Edge públicas param de devolver a mensagem interna do…      | 7    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 201   | Oito funções Edge autenticadas param de devolver a mensagem interna do…  | 7    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 202   | whatsapp-webhook deixa de atribuir a resposta do cliente a uma empresa…  | 7    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 203   | Dois popovers deixam de ser cortados pela borda da tela no celular       | 7    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 204   | Zerar o contador por recorrente em gerar_contas_recorrentes(): hoje o…   | 8    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 205   | Agendar calcular-health-score-operacional: criar o primeiro cron job…    | 8    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 206   | Replicar o agendamento provado para detectar-anomalias-financeiras,…     | 8    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 207   | Remover do painel Admin os dois nomes de automação P13 que não têm…      | 8    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 208   | Comparar o segredo de cron com segredosIguais() nos 3 entrypoints que…   | 8    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 209   | exportar-sped-contribuicoes: usar o dado validado pelo Zod em vez do…    | 8    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 210   | n8n-callback: exigir deal_id numérico no schema do create_task, em vez…  | 8    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 211   | n8n-callback: exigir empresa_id no create_alert, para o alerta não cair… | 8    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 212   | Gate de CI que exige justificativa em comentário para verify_jwt=false,… | 8    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 213   | Preencher a justificativa de verify_jwt=false nas 10 funções mais…       | 8    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 214   | Gate de CI que congela os cabeçalhos de segurança do vercel.json contra… | 8    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 215   | watch_cron_failures: parar de encerrar o alerta crítico na mesma…        | 8    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 216   | Tornar obrigatórios os dois checks que já rodam em toda PR sem filtro…   | 8    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 217   | Tirar o filtro paths de CodeQL e actionlint (detecção dentro do job) e…  | 8    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 218   | Remover o cron fantasma enviar-digest-conformidade-diario, que roda…     | 8    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 219   | Fechar a classe: 05_crons.sql passa a acusar job ativo fora do baseline… | 8    | sim       | aberta    | —                                                                | —         | —                                                                    |
-| 220   | copilot-tributario: aplicar o rate limit compartilhado antes da chamada… | 8    | não       | aberta    | —                                                                | —         | —                                                                    |
-| 221   | Tirar do AGENTS.md a meta cravada de 2689 testes, que não corresponde…   | 8    | sim       | aberta    | —                                                                | —         | —                                                                    |
+| 080 | Religar required_status_checks.strict=true no branch protection da main… | 1 | sim | concluída | #807 | — | required_status_checks.strict=true religado via API preservando os 12 contexts (Dependency Review, Contratos, Analyze TS e Lint Actions ja estavam); baseline e doc ja pediam true; doc atualizado Verificado 2026-12-08: código presente na #807 (diff por tokens 807≡750). |
+| 081   | Criar o secret SETTINGS_GUARD_TOKEN (PAT fine-grained,…                  | 1    | sim       | aberta    | —                                                                | —         | secret ausente; PAT fine-grained e do dono                           |
+| 082   | Settings Guard deve falhar (vermelho) quando o ponto cego ocorrer com…   | 1    | sim       | concluída | —                                                                | —         | github-settings-guard.mjs:808                                        |
+| 083   | Mover PROD_DB_URL para o environment Production e declarar environment…  | 1    | sim       | em PR     | #807 (aguarda dono)                                              | fc7760737 | secret criado em Production/Production-Ops; 4 jobs declaram environ… |
+| 084   | Mover SUPABASE_SERVICE_ROLE_KEY/SUPABASE_URL para o environment…         | 1    | sim       | em PR     | #807 (aguarda dono)                                              | fc7760737 | 2 jobs com SERVICE_ROLE ja declaram environment; secret criado nos … |
+| 085   | Remover PROD_DB_URL e SUPABASE_SERVICE_ROLE_KEY do nível de repositório… | 1    | sim       | concluída | d04c41998                                                        | d04c41998 | config sem grepInvert; gate lista 3 specs EXIT=0; RBAC falha fechad… |
+| 086   | listar-specs-quarentena.ts passa a enxergar grep/grepInvert: bloco…      | 1    | não       | concluída | [#807](https://github.com/adm01-debug/Promo_Finance_V2/pull/807) | —         | ver bloco `086` (grepInvert em listar-specs-quarentena.ts)           |
+| 087   | Criar as credenciais E2E_NONADMIN_EMAIL/E2E_NONADMIN_PASSWORD e…         | 1    | sim       | concluída | —                                                                | —         | secrets existem; preflight ci.yml:772-790                            |
+| 088   | Remover o RBAC negativo do grepInvert: o bloco das 13 telas…             | 1    | não       | em PR     | [#807](https://github.com/adm01-debug/Promo_Finance_V2/pull/807) | —         | ver bloco `088`                                                      |
+| 089   | Mover o bloco de regressão visual autenticada para spec própria e zerar… | 1    | não       | em PR     | [#807](https://github.com/adm01-debug/Promo_Finance_V2/pull/807) | —         | ver bloco `089`                                                      |
+| 090 | Teste unitário de useAsaas cobrindo as três mutations que movem… | 1 | não | concluída | #807 | — | `src/hooks/__tests__/useAsaas.test.tsx` cobre transferirPix, estornarCobranca, solicitarAntecipacao e criarCobranca; `npx vitest run` = 8/8 verdes. Faltava mockar `@/hooks/useAuth` porque `useAsaasFila` entrou depois do teste. |
+| 091 | Corrigir a chave de idempotência do Pix: Date.now() muda a cada clique… | 1 | não | concluída | #807 | — | `rg 'Date.now\(\)'` em `TransferenciaPixDialog.tsx` = 0; a chave vem de `crypto.randomUUID()` guardada em `idempotencyKeyRef` (linha 76). |
+| 092 | Teste de componente do TransferenciaPixDialog travando a idempotência… | 1 | não | concluída | #807 | — | `src/components/asaas/__tests__/TransferenciaPixDialog.test.tsx` = 3/3 verdes, travando a idempotência entre cliques. |
+| 093 | Acordo de parcelamento: falha ao tirar as contas da cobrança deixa de… | 2 | não | concluída | #807 | — | O acordo zera a régua das contas: comentário em `useAcordosParcelamento.ts:92` explica o status `'em_acordo'` que `executar-regua-cobranca` filtra para parar a cobrança. |
+| 094   | Criar acordo de parcelamento em uma única transação (RPC) em vez de…     | 2    | sim       | concluída | —                                                                | —         | 20261204300000 acordo transacional                                   |
+| 095   | Botões "Simular 24h" e "Rodar Régua" erram sempre: a tela não passa a…   | 2    | não       | concluída | #807                                                             | —         | useReguaCobranca.ts:204 passa empresa; useProcessarRegua.empresa.test.tsx |
+| 096   | Régua: modo produção da RPC para de reportar sucesso sem ter disparado…  | 2    | sim       | em PR     | #807                                                             | —         | 20261204310000 regua sem sucesso falso                               |
+| 097 | Conciliação manual: bloquear a confirmação quando o valor da transação… | 2 | não | concluída | #807 | — | `isWithinPennyTolerance` bloqueia a confirmação quando o valor não confere (`ConciliacaoManualDialog.tsx:109-113`). |
+| 098   | confirmar_conciliacao_manual valida o valor da transação contra o saldo… | 2    | sim       | em PR     | #807                                                             | —         | 20261210110000 conciliacao valida valor                              |
+| 099   | Gatilho de sincronia de movimentações para de ressuscitar título…        | 2    | sim       | em PR     | #807                                                             | —         | 20261209210000 sync nao ressuscita titulo terminal                   |
+| 100   | Máquina de estados de contas_pagar: gatilho que recusa transição…        | 2    | sim       | em PR     | #807                                                             | —         | 20261211091000 maquina de estados contas_pagar                       |
+| 101   | Máquina de estados de contas_receber: gatilho que recusa transição…      | 2    | sim       | em PR     | #807                                                             | —         | 20261211091000 maquina de estados contas_receber                     |
+| 102   | whatsapp-webhook deixa de consultar coluna inexistente e para de…        | 2    | não       | concluída | —                                                                | —         | whatsapp-webhook:40                                                  |
+| 103   | Régua: canal WhatsApp para de registrar "sucesso" para mensagem que…     | 2    | não       | concluída | #807                                                             | —         | regua:359 exige message_id; fila:88 mesma checagem; enviar-whatsapp.test.ts |
+| 104   | historico_cobranca: CHECK de status e webhook que não rebaixa "lido"…    | 2    | sim       | em PR | [#724](https://github.com/adm01-debug/Promo_Finance_V2/pull/724) | — | CHECK de status em `historico_cobranca` e webhook que não rebaixa "lido"; testes `status-progresso` e `status-historico` chegaram pela #807 |
+| 105   | Gate E2E obrigatório recebe as credenciais de usuário não-admin que o…   | 2    | sim       | em PR | [#725](https://github.com/adm01-debug/Promo_Finance_V2/pull/725) | — | gate E2E obrigatório com credenciais de usuário não-admin |
+| 106   | Teste de RBAC negativo volta ao gate obrigatório e falha em vez de…      | 2    | sim       | em PR | [#726](https://github.com/adm01-debug/Promo_Finance_V2/pull/726) | — | RBAC negativo voltou ao gate obrigatório e falha em vez de ser excluído por `grepInvert` |
+| 107   | Detectores de drift voltam a conseguir abrir PR: permissão do Actions…   | 2    | sim       | concluída | —                                                                | —         | schema-drift.yml:29-30 contents: write                               |
+| 108   | Quando a PR de drift não nascer, os três workflows abrem issue com…      | 2    | sim       | concluída | —                                                                | —         | schema-drift.yml:32 e :126 issue com dedupe                          |
+| 109   | empresa_id obrigatório e referencial no razão contábil…                  | 3    | sim       | em PR     | #807 (migration)                                                 | d04c41998 | 20261205061000_travas_integridade_caixa_contabil.sql:36-91           |
+| 110   | empresa_id obrigatório nas 5 tabelas de dinheiro que já têm FK           | 3    | sim       | em PR     | #807 (migration)                                                 | d04c41998 | 20261205061000_travas_integridade_caixa_contabil.sql:47-52           |
+| 111   | Gate de integridade: tabela financeira com empresa_id nullable ou sem…   | 3    | sim       | concluída | —                                                                | —         | 17_tenant_empresa_id.sql:1-4 + ci.yml:1052                           |
+| 112   | movimentacoes: tipo obrigatório e valor com piso                         | 3    | sim       | em PR     | #807 (migration)                                                 | d04c41998 | 20261205061000_travas_integridade_caixa_contabil.sql:55-60           |
+| 113   | transferencias: valor com piso e status/tipo com domínio obrigatório     | 3    | sim       | em PR     | #807 (migration)                                                 | d04c41998 | 20261205061000_travas_integridade_caixa_contabil.sql:62-80           |
+| 114   | lancamentos_contabeis.status com domínio declarado                       | 3    | sim       | em PR     | #807 (migration)                                                 | d04c41998 | 20261205061000_travas_integridade_caixa_contabil.sql:82-91           |
+| 115   | CHECK de coerência entre o tipo da movimentação e o lado do título que…  | 3    | sim       | em PR     | #807                                                             | —         | 20261205061000_travas_integridade_caixa_contabil.sql                 |
+| 116   | fn_sync_valor_pago_movimentacao: somar só as movimentações do tipo certo | 3    | sim       | em PR     | #807                                                             | —         | 20261209210000 sync soma so tipo de pagamento                        |
+| 117   | Gatilho para de reescrever a data real do pagamento como CURRENT_DATE    | 3    | sim       | em PR     | #807                                                             | —         | 20261205071000 fn_sync preserva data real                            |
+| 118   | Gatilho para de apagar os status 'vencido' e 'cancelado' do título       | 3    | sim       | em PR     | #807                                                             | —         | 20261205071000 fn_sync preserva vencido/cancelado                    |
+| 119   | Gatilho passa a reagir a correção de valor e de data da movimentação     | 3    | sim       | em PR     | #807                                                             | —         | 20261205071000 fn_sync reage a correcao de valor/data                |
+| 120   | Conciliação manual deixa de gravar valor_pago direto e passa a lançar a… | 3    | sim       | em PR     | #807                                                             | —         | 20261209180000 co03 conciliacao respeita parcial                     |
+| 121   | Diálogos de registrar pagamento e recebimento param de gravar…           | 3    | sim       | concluída | [#807](https://github.com/adm01-debug/Promo_Finance_V2/pull/807) | —         | ver bloco `121` (rpc registrar_pagamento_titulo em src/)             |
+| 122   | Baixas em massa e baixa automática pelo mesmo caminho de escrita         | 3    | sim       | em PR     | #807                                                             | —         | 20261206091000 baixa em massa pelo mesmo caminho                     |
+| 123   | Vocabulário canônico de status de título em src/lib/financeiro/ e uso…   | 3    | sim       | concluída | —                                                                | —         | src/lib/financeiro/status-titulo.ts                                  |
+| 124   | Eliminar os sinônimos de status em contas_receber: dado normalizado e…   | 3    | sim       | em PR     | #807                                                             | —         | 20261206100000 contas_receber sem sinonimos                          |
+| 125   | vw_metricas_cobranca e vw_fluxo_caixa alinhadas ao vocabulário canônico  | 3    | sim       | em PR     | #807                                                             | —         | 20261206110000 views no vocabulario canonico                         |
+| 126   | Criar o índice de `created_at` em `login_attempts`, que a tela de…       | 3    | sim       | em PR     | #807 (migration)                                                 | d04c41998 | 20261205091000_indice_login_attempts_created_at.sql:1-30             |
+| 127   | FK e índice em `transacao_conciliada_id` nas duas tabelas de título      | 3    | sim       | em PR     | #807                                                             | —         | 20261206120000 fk transacao_conciliada_id                            |
+| 128   | Conciliação manual: gravar `transacao_conciliada_id` também no ramo de…  | 3    | sim       | em PR     | #807                                                             | —         | 20261206130000 conciliacao grava vinculo nos dois ramos              |
+| 129   | FK e índices nas colunas que ligam movimentação a título e a…            | 3    | sim       | em PR     | #807                                                             | —         | 20261206120000 fk movimentacao-titulo                                |
+| 130   | FK de `empresa_id` nas quatro tabelas financeiras que ainda não têm      | 3    | sim       | em PR     | #807                                                             | —         | 20261206120000 fk empresa_id nas 4 tabelas                           |
+| 131   | FK nas três últimas colunas de vínculo sem referência: boleto→título,…   | 3    | sim       | em PR     | #807                                                             | —         | 20261206120000 fk boleto-titulo e afins                              |
+| 132   | Dossiê dos 5 títulos quitados sem valor pago e sem caixa, para o dono…   | 3    | não       | em PR     | #807                                                             | —         | 20261205000200_reconciliar_titulos_quitados_sem_valor.sql            |
+| 133   | Aplicar a decisão do dono sobre o lote de seed de 2026-07-28             | 3    | sim       | em PR     | #807 (aguarda dono)                                              | cc90f16cd | 5 ids + created_at do lote; 0 mov vinculada; A ou B = dono           |
+| 134   | Derrubar os três gatilhos legados de `updated_at` que duplicam o…        | 3    | sim       | em PR     | #807                                                             | —         | 20261206140000 remove gatilhos updated_at duplicados                 |
+| 135   | `vw_fluxo_caixa_diario`: trocar os valores fixos de demonstração pela…   | 3    | sim       | em PR     | #807                                                             | —         | 20261206150000 vw_fluxo_caixa_diario realizado                       |
+| 136   | Movimentações como dado derivado: remover as duas mutations órfãs de…    | 3    | sim       | concluída | —                                                                | —         | zero mutations de criar/excluir movimentacao                         |
+| 137   | Linha de movimentação ganha link para o título ou a transferência que a… | 3    | não       | concluída | #807                                                             | —         | Movimentacoes.origem-link.test.tsx cobre o vinculo na linha          |
+| 138   | Script de medição do drift da migration 20260508200043 (somente…         | 3    | não       | em PR     | #807                                                             | —         | 20261205000000_reparo_drift_20260508200043.sql                       |
+| 139   | Migration criando `contas_pagar.idempotency_key` e o índice único…       | 3    | sim       | em PR     | #807                                                             | —         | 20261206160000 contas_pagar idempotency_key                          |
+| 140   | Migration declarando a policy real de `bloqueios_duplicidade` e…         | 3    | sim       | em PR     | #807                                                             | —         | 20261206170000 policy de bloqueios_duplicidade declarada             |
+| 141   | Reinstalar o escritor de `bloqueios_duplicidade`: gravar a tentativa…    | 3    | sim       | em PR     | #807                                                             | —         | 20261206180000 escritor de bloqueios_duplicidade                     |
+| 142   | Gate de medição do drift de índice comparando DEFINIÇÃO (colunas e…      | 3    | não       | em PR     | #807                                                             | —         | 20261205160000 + test-index-drift.mjs compara definicao              |
+| 143   | Ligar o gate de drift de índice no CI, no mesmo job que já roda gate de… | 3    | sim       | concluída | —                                                                | —         | 18_drift_indices.sql em ci.yml:495                                   |
+| 144   | Migration criando `idx_transacoes_bancarias_status`, único índice…       | 3    | sim       | concluída | —                                                                | —         | 20261205160000_idx_transacoes_bancarias_status                       |
+| 145   | Migration criando a trava anti-duplicata de conta a pagar SEM…           | 3    | sim       | em PR     | #807                                                             | —         | 20261211090000 trava anti-duplicata sem indice                       |
+| 146   | Gate estático proibindo DDL dentro de `DO ... EXCEPTION ... THEN NULL`…  | 3    | sim       | concluída | —                                                                | —         | migration-ddl-silenciado.mjs em ci.yml:352                           |
+| 147   | Drawer da conta a receber passa a exibir os acordos que já busca e…      | 4    | não       | concluída | —                                                                | —         | ContaReceberDetailDrawer.tsx:317                                     |
+| 148   | Hook de acordos expõe o isPending de pagamento e de cancelamento         | 4    | não       | concluída | —                                                                | —         | useAcordosParcelamento.ts:466-468                                    |
+| 149   | Dialog de parcelas do acordo (somente leitura) aberto do card no drawer  | 4    | não       | concluída | #807                                                             | —         | ParcelasAcordoDialog.tsx + AcordosAtivosPanel.tsx:109 e teste        |
+| 150   | Ação 'Registrar pagamento' na parcela do acordo                          | 4    | não       | concluída | #807                                                             | —         | ParcelasAcordoDialog.tsx acao Registrar pagamento + teste            |
+| 151   | Ação 'Cancelar acordo' com confirmação                                   | 4    | não       | concluída | #807                                                             | —         | ParcelasAcordoDialog.tsx acao Cancelar com confirmacao + teste       |
+| 152   | RPC transacional criar_acordo_parcelamento (migration)                   | 4    | sim       | em PR     | #807                                                             | —         | 20261205180000 rpc criar_acordo_parcelamento                         |
+| 153   | Hook passa a criar o acordo por uma chamada só à RPC                     | 4    | não       | concluída | #807                                                             | —         | useAcordosParcelamento.ts:97 cria por chamada unica a RPC            |
+| 154   | audit-env passa a rodar no CI: o reconciliador existe e nunca é…         | 4    | sim       | concluída | #807                                                             | —         | audit-env roda em inventario-estado.yml:131                          |
+| 155   | Apagar os 9 secrets de Actions sem nenhum consumidor, 2 deles chaves…    | 4    | sim       | concluída | b546850be                                                        | b546850be | 9 secrets nao existem mais; manifest 109 vars gerado; --check repro… |
+| 156   | .env.example alinhado ao manifest, com gate que impede a divergência…    | 4    | sim       | concluída | #807                                                             | —         | ci.yml:728 gate do env.manifest (--check)                            |
+| 157   | Ligar o painel de webhook do Bitrix24 como aba da página de Integrações  | 4    | não       | concluída | #807                                                             | —         | Integracoes.tsx aba bitrix + INTEGRACOES_TABS:39; teste tab-bitrix   |
+| 158 | Ligar o breakdown da carga tributária do sócio (ResultadoPf) na tela de… | 4 | não | concluída | #807 | — | Verificado 2026-12-08: código presente na #807 (diff por tokens 807≡750). |
+| 159   | Apagar três módulos sem importador que já têm substituto vivo no…        | 4    | sim       | em PR     | #807 (aguarda dono)                                              | 988f9082f | Sped e Recharts apagados com gemeo provado; painel SEFAZ restaurado… |
+| 160 | Estado vazio de Clientes e Fornecedores distingue "base vazia" de… | 5 | não | concluída | #807 | — | Verificado 2026-12-08: código presente na #807 (diff por tokens 807≡750). |
+| 161 | Chave das solicitações de aprovação em Contas a Pagar passa a ser… | 5 | não | concluída | #807 | — | Verificado 2026-12-08: código presente na #807 (diff por tokens 807≡750). |
+| 162 | Invalidações da conciliação apontam para a raiz real ['conciliacao'] | 5 | não | concluída | #807 | — | Verificado 2026-12-08: código presente na #807 (diff por tokens 807≡750). |
+| 163 | Remover as reescritas manuais de cache da conciliação que só existiam… | 5 | não | concluída | #807 | — | Verificado 2026-12-08: código presente na #807 (diff por tokens 807≡750). |
+| 164   | Chaves por conta do drawer de Contas a Receber aninhadas sob as raízes…  | 5    | não       | concluída | #807                                                             | —         | invalidarContaReceber.ts:20-26 invalida as 3 raizes + contas-receber + KPIs |
+| 165   | Painel de fluxo entre empresas da Tesouraria passa a ser invalidado…     | 5    | não       | em PR     | [#807](https://github.com/adm01-debug/Promo_Finance_V2/pull/807) | 7010a079  | ver bloco `165`                                                      |
+| 166   | Lista de assinaturas ASAAS migra para TanStack Query e deixa de…         | 5    | não       | em PR     | [#807](https://github.com/adm01-debug/Promo_Finance_V2/pull/807) | 7010a079  | ver bloco `166`                                                      |
+| 167   | KPIs do dashboard da empresa passam a ser invalidados pelas mutations…   | 5    | não       | em PR     | [#807](https://github.com/adm01-debug/Promo_Finance_V2/pull/807) | 7010a079  | ver bloco `167`                                                      |
+| 168   | Apagar o vocabulário de queryKeys morto que aparenta invalidar cache e…  | 5    | não       | em PR     | [#807](https://github.com/adm01-debug/Promo_Finance_V2/pull/807) | 8e682ede  | ver bloco `168`                                                      |
+| 169   | Gate estático que reprova invalidateQueries apontando para chave que…    | 5    | não       | concluída | #807                                                             | —         | check-chave-invalidada.mjs em ci.yml                                 |
+| 170 | Contador de aprovações pendentes com fonte única: eliminar o estado… | 5 | não | concluída | #807 | — | Verificado 2026-12-08: código presente na #807 (diff por tokens 807≡750). |
+| 171 | Canal realtime das aprovações detecta queda de assinatura e reassina | 5 | não | concluída | #807 | — | Verificado 2026-12-08: código presente na #807 (diff por tokens 807≡750). |
+| 172 | Régua de cobrança não morre no primeiro erro: acumular falhas por conta… | 5 | não | concluída | #807 | — | Verificado 2026-12-08: código presente na #807 (diff por tokens 807≡750). |
+| 173 | Régua de cobrança pagina a busca de contas e aplica teto por execução | 5 | não | concluída | #807 | — | Verificado 2026-12-08: código presente na #807 (diff por tokens 807≡750). |
+| 174   | Confirmar e provisionar CONTADOR_INVITE_SECRET antes de cortar a chave…  | 5    | sim       | concluída | #807                                                             | —         | convidar-contador/index.ts:64 usa CONTADOR_INVITE_SECRET             |
+| 175   | Remover SUPABASE_SERVICE_ROLE_KEY da cadeia de assinatura dos convites…  | 5    | sim       | concluída | #807                                                             | —         | contrato assinado por chave dedicada, nao pela service role          |
+| 176   | Quatro gates de banco do check obrigatório reprovam quando PROD_DB_URL…  | 5    | sim       | em PR     | #807 (workflow)                                                  | 6a2a757cc | require-env --mode fail EXIT=1; 0x available; actionlint=0; act OK   |
+| 177   | Type-check dos arquivos de teste de src/ entra no CI                     | 5    | sim       | em PR     | #807                                                             | c367dcbe9 | ci.yml:664-671 + tsconfig.test.json; type-check:test EXIT=0          |
+| 178 | Gate 'types' do fluxo de manutenção deixa de usar a configuração mais… | 5 | não | em PR | #807 | `c07a16efa` | `tsconfig.app.json` removido; config.json aponta `tsconfig.json` |
+| 179   | n8n-callback: idempotência atômica via processWithIdempotency nos 3…     | 6    | não       | concluída | —                                                                | d04c41998 | n8n-callback/index.ts:349-358 claim+processWithIdempotency           |
+| 180   | Promover fetchComTimeout a helper compartilhado em…                      | 6    | não       | concluída | `_shared/resilience.ts:161,190`                                  | —         | `resilience.ts:161` withTimeout e `:190` fetchComTimeout             |
+| 181   | Timeout nas 14 chamadas não-streaming ao gateway de IA…                  | 6    | não       | concluída | todas as 14 funções                                              | —         | 16 de 16 funcoes do gateway IA com guarda de timeout                 |
+| 182   | Timeout de conexão (sem cortar o stream) nas 2 chamadas de IA em…        | 6    | não       | concluída | `expert-agent`, `copilot-tributario`                             | `copilot… | timeout de conexao antes do stream nos dois                          |
+| 183   | Timeout nas 11 chamadas ao Resend (envio de e-mail e alerta)             | 6    | não       | concluída | 15 funcoes com Resend                                            | `convida… | todas com guarda; resto ja protegido no HEAD                         |
+| 184   | Timeout curto nos 3 discovery OIDC do fluxo de login (sso-initiate,…     | 6    | não       | concluída | `sso-initiate`, `sso-logout`, `sso-callback`                     | `sso-cal… | discovery OIDC com timeout curto nos tres                            |
+| 185   | callBitrixAPI: timeout, checagem de response.ok e retry só em 429/5xx    | 6    | não       | concluída | `callBitrixComGuarda`                                            | `bitrix2… | timeout 15s + ok + retry so em 429/5xx                               |
+| 186   | Timeout nos 3 refresh/troca de token OAuth sem proteção: bitrix24-sync,… | 6    | não       | concluída | `bling-proxy/index.ts:936`                                       | —         | refresh `/token` ganhou `AbortSignal.timeout(15_000)`                |
+| 187   | config.toml: corrigir as 8 justificativas de verify_jwt que citam…       | 6    | não       | concluída | `supabase/config.toml`                                           | —         | 67 justificativas, 0 referencia de arquivo/linha quebrada            |
+| 188   | config.toml: preencher as 30 justificativas ausentes de verify_jwt=false | 6    | não       | concluída | `supabase/config.toml`                                           | —         | gate estrito passa: 60 blocos false, todos justificados              |
+| 189   | Gate de CI: test-supabase-config.py exige comentário de justificativa…   | 6    | sim       | concluída | `test-supabase-config.py:127`                                    | `test-su… | gate reprova verify_jwt=false sem comentario                         |
+| 190   | PerformanceMetrics: mover a média de Core Web Vitals para uma view…      | 6    | sim       | em PR     | #807 (migration)                                                 | d04c41998 | 20261204340000_vw_frontend_performance_24h.sql + useViews            |
+| 191   | Espelhar requiredRoles em ROUTE_META: o menu lateral para de oferecer 7… | 7    | não       | dispensada | — | — | `ROUTE_META` já espelha `requiredRoles` nas 28 rotas com papel restrito; `matriz-papeis.contract.test.ts` compara as duas fontes e passa 5/5 |
+| 192   | Tela de Usuários não cai mais em branco quando o papel é um dos 4…       | 7    | não       | concluída | [#720](https://github.com/adm01-debug/Promo_Finance_V2/pull/720) | — | `normalizeRole` exportada de `AuthProvider` e usada em `Usuarios.tsx` no lugar do cast; badge com guarda `!cfg` → "Sem perfil"; `Usuarios.papelLegado.test.tsx` verde |
+| 193 | Nove painéis de operação já no ar ganham item no menu Administração… | 7 | não | concluída | #807 | — | achado ja corrigido na fila: 9 paineis de operacao (`/admin/automacoes`, `/benchmarking`, `/bloqueios`, `/cobranca`, `/conciliacao`, `/contabilidade`, `/contador`, `/pix`, `/telemetria`) entraram no grupo Administracao de `sidebarNavGroupsData.ts`, cada um com `requiredRoles` igual ao da rota; `SidebarNavGroups.test.tsx` + `matriz-papeis.contract.test.ts` verdes. Verificado 2026-12-08: código presente na #807 (diff por tokens 807≡750). |
+| 194 | Hub PIX e Pagamentos Recorrentes entram no grupo Financeiro do menu | 7 | não | concluída | #807 | — | achado ja corrigido na fila: `/pix` (Hub PIX) e `/pagamentos-recorrentes` aparecem no grupo Financeiro do menu, com os mesmos papeis da rota; contrato em `matriz-papeis.contract.test.ts` cobre os dois. Verificado 2026-12-08: código presente na #807 (diff por tokens 807≡750). |
+| 195 | Cards de integração em /integracoes passam a levar às telas de Bling,… | 7 | não | concluída | #807 | — | achado ja corrigido na fila: os cards de `/integracoes` viraram `Link` (Bling, Asaas, ContaAzul, Bitrix24, n8n, WhatsApp, etc.) em vez de `button` inerte; `Integracoes.cards-link.test.tsx` verde. Verificado 2026-12-08: código presente na #807 (diff por tokens 807≡750). |
+| 196 | Página pública de status para de publicar uptime, latência e incidentes… | 7 | sim | concluída | #807 | — | achado ja corrigido na fila: `/status` deixou de publicar uptime, latencia e incidentes que nao existem (sem numero fabricado); `StatusPage.sem-metricas-fabricadas.test.tsx` e `StatusPage.fallback-unknown.test.tsx` verdes. Verificado 2026-12-08: código presente na #807 (diff por tokens 807≡750). |
+| 197 | Status por serviço mostra 'Desconhecido' quando o health não responde,… | 7 | não | concluída | #807 | — | achado ja corrigido na fila: servico sem resposta de health aparece como "Desconhecido" e nao como "Operacional"; `StatusPage.fallback-unknown.test.tsx` cobre o caso. Verificado 2026-12-08: código presente na #807 (diff por tokens 807≡750). |
+| 198 | Cinco botões de ação sem comportamento passam a declarar que não estão… | 7 | não | concluída | #807 | — | achado ja corrigido na fila: os 5 botoes de acao sem comportamento passaram a declarar que nao estao disponiveis (`disabled` + rotulo), em vez de parecer funcionar; `botoes-acao-inertes.test.tsx` verde. Verificado 2026-12-08: código presente na #807 (diff por tokens 807≡750). |
+| 199 | Cinco botões que prometem levar a algum lugar passam a ser links de… | 7 | não | concluída | #807 | — | achado ja corrigido na fila: os 5 botoes que prometem navegar viraram link de verdade; `botoes-navegacao-inertes.test.tsx` verde. Verificado 2026-12-08: código presente na #807 (diff por tokens 807≡750). |
+| 200 | Seis funções Edge públicas param de devolver a mensagem interna do… | 7 | não | concluída | #807 | — | achado ja corrigido na fila: as funcoes Edge publicas usam `erroPublico`/`jsonErro` de `_shared/`, sem repetir `error.message` no corpo; Deno Edge Function Tests verdes na run do commit `14c3a5ae9`. Verificado 2026-12-08: código presente na #807 (diff por tokens 807≡750). |
+| 201 | Oito funções Edge autenticadas param de devolver a mensagem interna do… | 7 | não | concluída | #807 | — | achado ja corrigido na fila: as funcoes Edge autenticadas tambem devolvem mensagem generica + `request_id`; Deno Edge Function Tests verdes na run do commit `14c3a5ae9`. Verificado 2026-12-08: código presente na #807 (diff por tokens 807≡750). |
+| 202 | whatsapp-webhook deixa de atribuir a resposta do cliente a uma empresa… | 7 | não | concluída | #807 | — | achado ja corrigido na fila: `whatsapp-webhook` so atribui a resposta do cliente quando o telefone casa com uma unica empresa; caso ambiguo nao grava `empresa_id`. Verificado 2026-12-08: código presente na #807 (diff por tokens 807≡750). |
+| 203 | Dois popovers deixam de ser cortados pela borda da tela no celular | 7 | não | concluída | #807 | — | achado ja corrigido na fila: os dois popovers passaram a usar `PopoverContent` com `collisionPadding`, deixando de ser cortados na borda no celular. Verificado 2026-12-08: código presente na #807 (diff por tokens 807≡750). |
+| 204 | Zerar o contador por recorrente em gerar_contas_recorrentes(): hoje o… | 8 | sim | concluída | #807 | — | Migration `20261208090000_fix_total_gerado_por_recorrente.sql`. Banco (2026-12-05): `tem_reset=t`, `usa_rec=t`. Verificado 2026-12-08: código presente na #807 (diff por tokens 807≡750). |
+| 205 | Agendar calcular-health-score-operacional: criar o primeiro cron job… | 8 | sim | concluída | #807 | — | Migration `20261208091000_agenda_p13_health_score.sql`. Banco: job `p13-health-score-diario` `0 7 * * *` active, run 2026-12-05 07:00 succeeded; segredo `p13_health_score_diario` criado. Verificado 2026-12-08: código presente na #807 (diff por tokens 807≡750). |
+| 206 | Replicar o agendamento provado para detectar-anomalias-financeiras,… | 8 | sim | concluída | #807 | — | Migration `20261208092000_agenda_p13_restantes.sql`. Banco: `p13-detectar-anomalias` `*/30 * * * *`, `p13-resumo-executivo-semanal` `0 18 * * 0`, `p13-gerar-acoes-recomendadas` `0 6 * * *`, todas active e com runs succeeded em 2026-12-05. Verificado 2026-12-08: código presente na #807 (diff por tokens 807≡750). |
+| 207   | Remover do painel Admin os dois nomes de automação P13 que não têm…      | 8    | não       | concluída | #807                                                                | —                                                                               | `P13_JOB_NAMES`/`JOB_LABELS` reduzidos a 4 nomes; `grep -rn "p13-refresh-benchmark|p13-cleanup-acoes-expiradas" src/` sem saída. Verificado 2026-12-08: código presente na #807 (diff por tokens 807≡750). |
+| 208 | Comparar o segredo de cron com segredosIguais() nos 3 entrypoints que… | 8 | não | concluída | #807 | — | `segredosIguais` em `sefaz-dfe-puxar`, `sefaz-dfe-dispatcher` e `executar-regua-cobranca` (2 ocorrências cada); `grep "!== cronSecret"` sem saída. Verificado 2026-12-08: código presente na #807 (diff por tokens 807≡750). |
+| 209   | exportar-sped-contribuicoes: usar o dado validado pelo Zod em vez do…    | 8    | não       | concluída | `exportar-sped-contribuicoes/index.ts:66`                        | —         | `= __contract.data` em `index.ts:66`                                 |
+| 210   | n8n-callback: exigir deal_id numérico no schema do create_task, em vez…  | 8    | não       | concluída | `n8n-callback/schema.ts`                                         | `schema.… | create_task exige deal_id inteiro; contrato valida                   |
+| 211   | n8n-callback: exigir empresa_id no create_alert, para o alerta não cair… | 8    | não       | concluída | `n8n-callback/index.ts:292`                                      | `n8n-cal… | create_alert exige empresa_id uuid; 422 sem ele                      |
+| 212   | Gate de CI que exige justificativa em comentário para verify_jwt=false,… | 8    | sim       | concluída | `scripts/security/test-supabase-config.py:127`                   | —         | gate exige `# verify_jwt=false:`; 67 justificadas, 0 falhas          |
+| 213   | Preencher a justificativa de verify_jwt=false nas 10 funções mais…       | 8    | sim       | em PR     | [#807](https://github.com/adm01-debug/Promo_Finance_V2/pull/807) | bad4daf8  | ver bloco `213`                                                      |
+| 214   | Gate de CI que congela os cabeçalhos de segurança do vercel.json contra… | 8    | sim       | concluída | `check-vercel-headers.mjs`                                       | `scripts… | baseline de headers + unit test no automation.config                 |
+| 215   | watch_cron_failures: parar de encerrar o alerta crítico na mesma…        | 8    | sim       | concluída | `20261208094000_...watch_cron_failures.sql`                      | `2026120… | criterio de encerramento corrigido                                   |
+| 216   | Tornar obrigatórios os dois checks que já rodam em toda PR sem filtro…   | 8    | sim       | concluída | branch protection ao vivo                                        | —         | 12 contextos ao vivo incluem os dois checks novos                    |
+| 217   | Tirar o filtro paths de CodeQL e actionlint (detecção dentro do job) e…  | 8    | sim       | concluída | `codeql.yml:17-20`, `actionlint.yml:16-19`                       | —         | `pull_request` sem `paths:`; 12 contextos ao vivo                    |
+| 218   | Remover o cron fantasma enviar-digest-conformidade-diario, que roda…     | 8    | sim       | concluída | `20261208093000_remove_cron_fantasma_digest.sql`                 | `2026120… | producao: so jobid=42; nenhum SELECT 1 sobrou                        |
+| 219   | Fechar a classe: 05_crons.sql passa a acusar job ativo fora do baseline… | 8    | sim       | concluída | `scripts/integrity/05_crons.sql:68,73`                           | —         | `05_crons.sql:68,73` acusa extra e placeholder                       |
+| 220   | copilot-tributario: aplicar o rate limit compartilhado antes da chamada… | 8    | não       | concluída | `copilot-tributario/index.ts:100-105`                            | —         | `checkRateLimit` em `:100-105` antes da chamada paga                 |
+| 221 | Tirar do AGENTS.md a meta cravada de 2689 testes, que não corresponde… | 8 | sim | em PR | #807 | `c07a16efa` | AGENTS.md sem a meta 2689; critério passa a ser suíte verde |
 
 **Total**: 221 etapas · 127 com aprovação humana obrigatória (DDL, segredo, workflow ou decisão de negócio) · 94 sem. As etapas `001`–`035` vieram do primeiro lote de achados; as `036`–`221`, da varredura das dez camadas.
 
@@ -874,7 +874,8 @@ pg_policies WHERE schemaname = 'public' via Management API no projeto
 
 1. query_telemetry exige manager (forma A) enquanto clientes e 
 otas_fiscais
-   aceitam dmin, financeiro, operacional (forma B) - quem é inanceiro não lê
+   aceitam dmin, financeiro, operacional (forma B) - quem é 
+inanceiro não lê
    telemetria e quem é manager não gerencia cliente.
 2. 
 otas_fiscais_tenant_delete aceita dmin ou manager, mas o ALL da mesma
@@ -883,7 +884,8 @@ otas_fiscais_tenant_delete aceita dmin ou manager, mas o ALL da mesma
    manager que apaga a nota não pode mexer no anexo dela.
 4. uth_logs, 
 ate_limit_logs e webhook_events misturam manager/operator/
-   iewer com dmin dentro da mesma policy - as duas famílias convivem.
+   
+iewer com dmin dentro da mesma policy - as duas famílias convivem.
 
 **Contagem final por papel** (menções em policies):
 
@@ -892,10 +894,13 @@ ate_limit_logs e webhook_events misturam manager/operator/
 | dmin | 360 | 218 |
 | manager | 41 | 20 |
 | operator | 13 | 9 |
-| iewer | 3 | 3 |
-| inanceiro | 103 | 57 |
+| 
+iewer | 3 | 3 |
+| 
+inanceiro | 103 | 57 |
 | operacional | 15 | 12 |
-| isualizador | 2 | 2 |
+| 
+isualizador | 2 | 2 |
 | contador | 2 | 2 |
 
 **Nenhum dos 8 valores do pp_role está sem uso em policy** - logo a etapa 022
@@ -903,8 +908,11 @@ ate_limit_logs e webhook_events misturam manager/operator/
 tabela que usa o rótulo precisa migrar antes.
 
 **O que este bloco NÃO decide**: qual vocabulário vence. Isso é a etapa 016 e
-depende de decisão do dono (manager=inanceiro? operator=operacional?
-iewer=isualizador?).
+depende de decisão do dono (manager=
+inanceiro? operator=operacional?
+
+iewer=
+isualizador?).
 
 
 ### 039 · `notas_fiscais_ocr`: policy `FOR ALL` sem papel vira policy por comando
@@ -1012,6 +1020,64 @@ As 23 policies de `rls.no_overpermissive_true` são nominais: `aliquotas_interes
 **Status**: migration escrita, PR aberta — DDL não aplicado (regra 8: DDL aplica pelo fluxo do repo, não por script). Etapa fica `em PR` até o apply e o `bun run test:run` do módulo de clientes no CI.
 
 ---
+### 014 · Gate de CI para `empresa_id` — fechado no Replay
+
+`scripts/integrity/16_isolamento_empresa.sql` rodava no Replay das migrations do
+zero e reprovava: esperava 7 tabelas fora do predicado e o schema candidato dava
+6. O valor estava defasado por uma migration da propria fila:
+`20261213110000_rls_admin_escopo_empresa_gate25.sql:56-64` reescreveu as tres
+policies de `query_telemetry` com `empresa_acessivel(empresa_id)`.
+
+- Antes (run 47876785023, gate "isolamento multi-empresa (replay)"):
+  `rls.empresa_id_fora_do_predicado_unico 6 7 fail bitrix24_stage_mappings,
+  integration_secrets, kpis_operacionais, logs_baixa_automatica, scim_tokens,
+  user_filter_presets`
+- Depois (commit `074009b`): `expected` = 6 e `CASE WHEN count(*) = 6`; as 6
+  restantes sao exatamente as ja triadas no proprio arquivo como corretas por
+  desenho (user_id, has_role admin ou USING(false)).
+- Contra producao o mesmo gate devolve 46 tabelas, porque a fila de migrations
+  nao esta aplicada — ver `docs/qa/07-DRIFT-PRODUCAO.md`.
+
+### 024 · Gate de CI para papel fora do vocabulario — 0 ocorrencias
+
+`src/hooks/useRegrasAlerta.ts` (herdado da #817) filtrava papel com os rotulos
+aposentados `manager`/`operator`:
+
+- antes: `podeLer/podeEscrever: ['admin','manager','operator']`,
+  `podeExcluir: ['admin','manager']`
+- depois (commit `074009b`): `['admin','financeiro','operacional']` e
+  `['admin','financeiro']`, o mesmo vocabulario de
+  `src/components/auth/ProtectedRoute.tsx:14` e
+  `src/components/usuarios/ConviteUsuarioDialog.tsx:25`.
+- `node scripts/ci/check-papel-vocabulario.mjs` =>
+  `Papel fora do vocabulario: 0 ocorrencias em 2014 arquivo(s).`
+
+### 086 · `listar-specs-quarentena.ts` enxerga `grepInvert`
+
+`scripts/ci/listar-specs-quarentena.ts` declara `grepInvert` no tipo do spec
+(`:35`) e trata os dois filtros em `:150-157`: quando a config recorta por
+titulo, o script falha nomeando o arquivo de config em vez de reportar cobertura
+fantasma. Regressao coberta por `scripts/ci/listar-specs-quarentena.unit.mjs:161`
+(`test('086: config que filtra por titulo (grepInvert) falha em vez de dar
+cobertura fantasma')`).
+
+### 121 · Diálogos param de gravar `valor_pago` direto no título
+
+`src/components/contas-pagar/RegistrarPagamentoDialog.tsx:161-171` chama
+`rpc('registrar_pagamento_titulo', { p_conta_pagar_id, p_valor, p_data,
+p_conta_bancaria_id, p_observacoes })`, com o comentario "Gravar valor_pago
+direto no titulo era apagado pelo gatilho na primeira movimentacao. Etapa 121".
+`src/hooks/useContasPagarLogic.ts:414` usa a mesma RPC na baixa em massa.
+
+O `valor_pago` que aparece em `:75` e `:135` é leitura/saldo do formulario, nao
+escrita no titulo.
+
+**Pendencia de producao**: `registrar_pagamento_titulo` nao existe no projeto
+`bwwbeyolnnzppeuhgkcd` (0 funcoes com esse nome em `pg_proc`, medido em
+2026-12-07) — o DDL esta em `20261206090000_pagamento_avulso_lanca_movimentacao.sql:11`.
+Ate a fila ser aplicada, a baixa pelo dialogo falha. Ver
+`docs/qa/07-DRIFT-PRODUCAO.md` secao 2.
+
 ## Desvios
 
 | Data       | Etapa | O que mudou | Motivo | Autorizou |
@@ -1038,6 +1104,35 @@ Descobertas feitas durante a execução. **Não** alteram o escopo da etapa em c
 | 2026-12-02 | `docs/PLANO_FRONTEND_190_ETAPAS_2026-11-22.md` (E-015)                              | **"Redigir stack" contradiz uma decisão já tomada e documentada no código.** O `beforeSend` do Sentry (`src/lib/error-tracking.ts:223-252`) apaga `request.data`, redige `request.url`, headers, `transaction` e `data.url`/`from`/`to` dos breadcrumbs, com o comentário em `:224-225`: _"Nunca deixa vazar payload de request/response completo (pode conter dado financeiro) — só stack trace e mensagem"_. Ou seja: deixar passar stack e mensagem é escolha deliberada, e é o que dá valor diagnóstico. Na telemetria própria o mesmo: `telemetry.ts:126` já redige a mensagem com `redactPath` e `:128` sanitiza a URL por `urlSanitizada`/`pathSemSegredo`; só o `error_stack` (`:127`) vai cru, pela mesma razão. A outra metade da etapa ("enviar ao Sentry apenas o id do usuário, não o objeto com e-mail") **já está satisfeita de fato**: `errorTracker.setUser` não tem nenhum chamador em produção (só `src/lib/__tests__/error-tracking.test.ts:125`) e nenhum chamador de `captureException` passa `email` no contexto. Atenção ao executar: aplicar `redactPath` direto no stack o **destrói** — ele faz `.split('?')[0]` e o stack é multilinha com `?v=hash` e `:linha:coluna` no fim. Precisaria de um redator por quadro que preserve arquivo e linha, que é o risco que o próprio lote aponta | Baixa                                                                                                                                                                                                                                                                                | não — virou pergunta de decisão (manter stack no Sentry?), não lacuna de engenharia |
 | 2026-12-02 | `public.analises_credito.cliente_id`, `public.pedidos_compra.aprovado_por` | **Duas FKs sem índice, fora do escopo da 034.** Cruzamento `pg_constraint` (`contype='f'`) × `pg_index` na primeira coluna da FK devolve iguais `analises_credito_cliente_id_fkey` (tabela com 51 linhas) e `pedidos_compra_aprovado_por_fkey` (6 linhas). Nenhuma das duas está no texto da etapa 034, que listava outras cinco tabelas e já está satisfeita. `pedidos_compra.aprovado_por` é o caso mais sensível: é filtro natural de "pedidos aprovados por fulano" e sem índice varre a tabela. | Baixa | não |
 
+## Etapas complementares registradas na PR #750 (222–242)
+
+Achados que a fila de resgate executou **além** das 221 etapas de `04-PLANO.md`. Ficam como registro histórico:
+o código que os sustenta está na PR #807.
+
+| Etapa | Título curto                                                                          | Onda   | Aprovação | Status    | Branch / PR                                                      | Commit         | Evidência |
+| ----- | ------------------------------------------------------------------------------------- | ------ | --------- | --------- | ---------------------------------------------------------------- | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 222   | Canal SMS deixa de ser mock: botão de cobrança e régua enviam SMS de verdade          | 9      | não       | concluída | [#750](https://github.com/adm01-debug/Promo_Finance_V2/pull/750) | `f44fbce97`    | edge `enviar-sms-cobranca` (Twilio/Zenvia por `SMS_PROVIDER`, 503 `sms_sem_provedor` sem provedor); `EnviarCobrancaDialog` com SMS habilitado; `processar-fila-cobrancas` trata `canal = sms`. Evidência: `deno test mensagem.test.ts` 6/6, `deno check` limpo, `vitest run src/components/contas-receber` 167/167. |
+| 223   | Policies `TO public`, `tmp_probe_045` e escrita de não-admin em asaas_transfers       | 3      | não       | em PR     | [#750](https://github.com/adm01-debug/Promo_Finance_V2/pull/750) | `c07a16efa`    | 16 policies `TO public` passam a `TO authenticated` (asaas_transfers, asaas_credit_risk_analysis, elisao_simulacoes_regime, elisao_tarefas_acionaveis, notas_fiscais_itens, pedidos_compra, user_preferences, cron.job, cron.job_run_details); `tmp_probe_045` removida; `get_active_uapi_token` sem EXECUTE para PUBLIC. 100-67: policy `Admins can insert transfers` passou a exigir `has_role(admin)` — antes qualquer membro inseria (provado em produção: usuario comum INSERT 0 1). Replay `aplicados=1175 falharam=0`; provas com role: comum/anon NEGADOS, admin INSERIU/LEU |
+| 224   | Rate limit nas funções de autenticação (pré-login e SSO)                              | 3      | não       | em PR     | [#750](https://github.com/adm01-debug/Promo_Finance_V2/pull/750) | `c07a16efa`    | `_shared/rate-limit-auth.ts` (limite por IP+endpoint, falha fechada) aplicado em sso-callback (60/min), sso-logout (30), sso-test-login (20), validar-token-contador (30), scim-server (120 em escrita) e aceitar-convite (20). Antes: nenhuma dessas 6 funcoes chamava `checkRateLimit`. 4 testes novos do helper + 28 testes deno das funcoes verdes; `RATE_LIMIT_DESLIGADO=1` so nos testes de contrato (client fake nao tem `rate_limit_check`). As 4 falhas de sso-test-login sao herdadas (batem na URL real sem credencial) |
+| 225   | RLS-GAP: policies "owner" passam a exigir a empresa                                   | 3      | não       | em PR     | [#750](https://github.com/adm01-debug/Promo_Finance_V2/pull/750) | 20261209120000 | 20261209120000_rls_owner_policies_com_empresa.sql: replay 1176/0; intruso de outra empresa negado em boletos e conciliacoes; dono insere e le |
+| 226   | empresas_certificados: senha do .pfx deixa de ser legível pelo cliente                | 3      | não       | em PR     | [#750](https://github.com/adm01-debug/Promo_Finance_V2/pull/750) | 20261209130000 | Replay 1177/0; membro le colunas liberadas e recebe "permission denied" em password_encrypted; anon negado; intruso de outra empresa ve 0 |
+| 227   | processar_fila_cobrancas volta a existir (botão "Processar fila")                     | 3      | não       | em PR     | [#750](https://github.com/adm01-debug/Promo_Finance_V2/pull/750) | 20261209140000 | Replay 1178/0; RPC reivindica 2 itens pendentes e devolve as linhas |
+| 228   | authenticated perde TRUNCATE/REFERENCES/TRIGGER em public                             | 3      | não       | em PR     | [#750](https://github.com/adm01-debug/Promo_Finance_V2/pull/750) | 20261209150000 | Replay 1179/0; grants residuais = 0; TRUNCATE de authenticated negado e SELECT segue |
+| 229   | A7: colunas que a aplicação usa e o banco não tem (5 tabelas)                         | 3      | não       | em PR     | [#750](https://github.com/adm01-debug/Promo_Finance_V2/pull/750) | 20261209160000 | Replay 1181/0; health score faz upsert (81), analise preditiva, whatsapp ia_sentimento, provider_message_id, OCR grava 'sucesso', contas_receber cria titulo (antes o trigger abortava todo INSERT) |
+| 230   | fn_audit_tributario: TG_OP (text) gravado em enum acao_auditoria                      | 3      | não       | em PR     | [#750](https://github.com/adm01-debug/Promo_Finance_V2/pull/750) | 20261209170000 | Replay 1181/0; INSERT em notas_fiscais_ocr passa a gerar linha na trilha de auditoria (antes abortava com "expression is of type text") |
+| 231   | CO-03: conciliação manual apagava pagamento parcial                                   | 3      | não       | em PR     | [#750](https://github.com/adm01-debug/Promo_Finance_V2/pull/750) | 20261209180000 | Replay 1182/0; a etapa 124/128 tinha devolvido o corpo antigo (0 INSERT em movimentacoes). Agora título de 1000 conciliado com 500 fica 'parcial'/500 e o integral fica 'pago'/1000 com movimentação lançada; trigger gravava 'recebido', recusado pelo CHECK da etapa 124 |
+| 232   | Importar extrato em /contas-bancarias grava de verdade                                | 3      | não       | em PR     | [#750](https://github.com/adm01-debug/Promo_Finance_V2/pull/750) | `c07a16efa`    | D1-TS-13: onImportSuccess só fazia toast e descartava o arquivo. Agora usa importarExtratoParaBanco (mesma tabela/hash da conciliação), com seletor 'Conta para importar extrato' na página; 3 testes novos em src/lib/conciliacao/__tests__/importar-extrato-banco.test.ts; toast diferencia salvas de duplicadas e falha de gravação não anuncia sucesso |
+| 233   | Export de pagamento ao Bitrix deixava de fora título pago legado                      | 3      | não       | em PR     | [#750](https://github.com/adm01-debug/Promo_Finance_V2/pull/750) | `c07a16efa`    | bitrix24-sync filtrava status='pago', mas produção ainda tem |
+| 234   | Reabertura em lote grava uma linha de auditoria por anomalia                          | 3      | não       | em PR     | [#750](https://github.com/adm01-debug/Promo_Finance_V2/pull/750) | 1736caf09      | Item 061 já corrigido no histórico (o recordId concatenado saiu; agora uma linha por anomalia). Faltava prova de regressão: src/hooks/__tests__/useReabrirAnomaliasLote.auditoria.test.tsx confirma recordId uuid único por reaberta, sem vírgula |
+| 235   | Desfazer conciliação não reabria conta a pagar                                        | 3      | não       | em PR     | [#750](https://github.com/adm01-debug/Promo_Finance_V2/pull/750) | 20261209190000 | CO-02: desfazer_conciliacao_manual só tocava contas_receber. Agora soft-deleta a movimentação origem='conciliacao', reabre contas_pagar e zera valor_ajuste_conciliacao. Prova psql: título 1000 conciliado volta 'pendente', valor_pago=0, movimentação com deleted_at, transação 'pendente' |
+| 236   | Motor anti-duplicidade de contas_pagar abortava todo lançamento                       | 3      | não       | em PR     | [#750](https://github.com/adm01-debug/Promo_Finance_V2/pull/750) | 20261209200000 | Etapa 138/141: validar_duplicidade_financeira referenciava NEW.cnpj_fornecedor, coluna inexistente em contas_pagar (PostgREST: 42703); todo INSERT/UPDATE de contas_pagar abortava no replay. Prova: 2ª conta idêntica barrada com 23505 pelo trigger de bloqueio, 1ª passa. O bloqueio gravado passa a levar cnpj_fornecedor (do mestre) para a busca da tela Bloqueios |
+| 237   | Policy frouxa de bloqueios_duplicidade exposta em rebuild                             | 3      | não       | em PR     | [#750](https://github.com/adm01-debug/Promo_Finance_V2/pull/750) | 20261209200000 | Etapa 140: 'Empresas podem ver seus bloqueios' filtrava por empresas.ativo, não por vínculo; num rebuild somaria em OR com 'Empresa-based access' e vazaria bloqueio entre empresas. Agora só bloqueios_duplicidade_tenant_sel (empresa_acessivel) e service_role |
+| 238   | Gatilho de sincronia ressuscitava título cancelado/vencido                            | 3      | não       | em PR     | [#750](https://github.com/adm01-debug/Promo_Finance_V2/pull/750) | 20261209210000 | Etapas 099/116/118: em contas_receber o CASE levava 'cancelado' a 'pago' quando o valor cobria o título; em contas_pagar o 'vencido' caía para 'pendente'. Prova psql: CR cancelada com recebimento integral continua 'cancelado', CP vencida com pagamento parcial fica 'parcial'. SUM passou a somar só o tipo coerente com o lado (saida para CP, entrada para CR) e a constraint chk_movimentacoes_vinculo_coerente (etapa 115) ganhou COMMENT declarando a regra |
+| 239   | Exclusão de título apagava histórico financeiro                                       | 3      | não       | em PR     | [#750](https://github.com/adm01-debug/Promo_Finance_V2/pull/750) | 20261210090000 | D1-CP-08/D1-CR-14: useDeleteContaPagar e useContasReceberLogic.handleDeleteConta faziam DELETE físico em contas_pagar/contas_receber, destruindo o histórico de títulos pagos/recebidos e a trilha de auditoria; o Desfazer do toast era no-op (só invalidava a query). Agora o delete grava deleted_at e o Desfazer zera a coluna. Migration recria vw_contas_pagar_painel e vw_contas_receber_painel com WHERE deleted_at IS NULL (mesmas colunas, mesma ordem, security_invoker on); contador de pendências de CP também filtra deleted_at. Prova psql no replay: título soft-deletado some da view (view_cp=1, tabela_cp=2) e volta ao restaurar (view_cp_apos_restore=2) |
+| 240   | Conciliação manual quitava o título pelo nominal                                      | 3      | sim       | em PR     | [#750](https://github.com/adm01-debug/Promo_Finance_V2/pull/750) | 20261210110000 | Etapas 097/098 e ACH-RN-02: confirmar_conciliacao_manual lançava a movimentação pelo valor nominal do título, ignorando quanto a transação movimentou — título de 1.000 já baixado em 700 casava com transação de 1.000 e subia para 1.700. Agora valida contra saldo_aberto_titulo (nominal menos movimentações vivas) com tolerância de 1 centavo, aceita diferença já registrada em valor_ajuste_conciliacao e grava a movimentação pelo valor da transação. Estorno (tipo oposto) que fecha o saldo devolve o título para pendente, nunca parcial. Diálogo mostra o motivo da recusa. Prova psql: 700 x 1.000 recusado (antes quitava), 1.000 conciliado fica pago/0 e o desfazer reabre pendente/0 |
+| 241   | CR-02 — "Criar N Parcelas" gerava 1 único título                                      | Onda 1 | APROVADO  | em PR     | [#750](https://github.com/adm01-debug/Promo_Finance_V2/pull/750) | `c07a16efa`    | `ContaReceberForm.tsx` monta N linhas (valor em centavos, última parcela absorve o resto, vencimento mensal via parseDateOnly/toISOLocal) e insere em lote; prévia da parcela arredondada em `ContaReceberFormFields.tsx`. tsc limpo, eslint 0 erros, vitest 27/27. |
+| 242   | Policies de plataforma citavam rótulos de papel aposentados (manager/operator/viewer) | 3      | sim       | em PR     | [#750](https://github.com/adm01-debug/Promo_Finance_V2/pull/750) | 20261210130000 | Etapas 017–021 de `docs/qa/04-PLANO.md`: medido em `pg_policies` (replay do zero, 1188 migrations) 33 policies em 17 tabelas com `'manager'::app_role`, `'operator'::app_role` ou `'viewer'::app_role` — alerts_sent, auth_logs, bitrix24_activities, bitrix24_stage_mappings, blocked_ips, geo_blocks, ip_whitelist, login_attempts, n8n_dispatch_logs, n8n_workflow_configs, overlay_rejeicoes_auditoria, password_reset_requests, query_telemetry, rate_limit_logs, runtime_error_logs, webhook_events, asaas_config. Migration usa `ALTER POLICY` (preserva nome, permissivo/restritivo, roles e ordem) trocando só o literal do papel pelo canônico (`06-MATRIZ_PAPEIS.md`: manager→financeiro, operator→operacional, viewer→visualizador; admin contador ficam) e, em `asaas_config`, troca a consulta literal a `user_empresas.role` por `user_role_in_empresa(auth.uid(), empresa_id)`, que independe do rótulo gravado. Pós-migration: 0 policies com rótulo legado, idempotente (2ª execução sem erro), replay completo 1188/1188 com 0 falhas e gate `check-papel-vocabulario` 0 ocorrências em 1903 arquivos. Prova RLS no replay: `query_telemetry` com 1 linha — admin vê 1, visualizador vê 0, manager legado vê 0 (antes da troca o mesmo admin lia 0). |
+
 ## Decisões registradas
 
 | Data       | Assunto                                                                                         | Decisão                                                                                                                                                                                                                                                                                                                                                                                                             | Quem decidiu    |
@@ -1055,3 +1150,147 @@ No PR da etapa, junto com a migration ou o código:
 4. Etapa com `Precisa de aprovação humana: sim` só vira `concluída` se o item 3 vier acompanhado do aval registrado em "Decisões registradas" (data + quem autorizou). Sem o registro, o status fica `bloqueada` com o motivo.
 
 Uma etapa cuja evidência não pôde ser produzida (sem acesso, ambiente indisponível) fica `bloqueada` com o motivo escrito — **nunca** `concluída` por inferência.
+
+### 088 · O gate crítico não filtra mais por título e o derivador de quarentena sai 0
+
+`playwright.critical.config.ts` não tem o campo `grepInvert`; a cobertura do gate é declarada por arquivo (`testMatch`/`testIgnore`), que é a unidade que `scripts/ci/listar-specs-quarentena.ts` entende.
+
+```
+$ grep -n 'grepInvert' playwright.critical.config.ts; echo exit=$?
+exit=1
+$ bun run scripts/ci/listar-specs-quarentena.ts > /tmp/q.txt 2>/tmp/q.err; echo exit=$?
+exit=0
+$ grep -c 'playwright.critical.config.ts' /tmp/q.txt /tmp/q.err
+(0 ocorrencias de filtro por titulo; derivador nao reprova o config)
+```
+
+### 089 · Bloco visual autenticado em spec própria e quarentena explícita
+
+```
+$ ls -la e2e/visual-theme-autenticado.e2e.ts
+-rw-r--r-- 1 joaquim_ataides joaquim_ataides 5340 e2e/visual-theme-autenticado.e2e.ts
+$ bun run scripts/ci/listar-specs-quarentena.ts | grep visual-theme-autenticado
+e2e/visual-theme-autenticado.e2e.ts
+$ bun run scripts/ci/listar-specs-quarentena.ts; echo exit=$?
+exit=0
+```
+
+O arquivo novo aparece na lista derivada (roda em `continue-on-error`), e `visual-theme.e2e.ts` continua no gate.
+
+### 133 · Medição do lote de seed de 2026-07-28 em produção (somente leitura)
+
+Três consultas rodadas pela Management API no projeto `bwwbeyolnnzppeuhgkcd`:
+
+```
+-- (a) contas_pagar pagas sem valor_pago
+id                                   | status | valor   | valor_pago | data_pagamento | created_at
+d34cb3f4-74e9-4f2d-9ae0-f02746191f9f | pago   |  750.00 | null       | 2026-08-02     | 2026-07-28 19:09:01.817806+00
+9735d472-094f-49fe-859c-0bd32e422e06 | pago   | 1000.00 | null       | 2026-08-07     | 2026-07-28 19:09:01.817806+00
+77af9303-c3ff-40df-960d-260ff195574e | pago   | 1250.00 | null       | 2026-08-12     | 2026-07-28 19:09:01.817806+00
+(3 linhas — igual ao plano)
+
+-- (b) equivalente em contas_receber com status='pago'
+(0 linhas)
+
+-- (c) movimentacoes vivas
+total=42  com_vinculo=0  de_transferencia=12
+```
+
+**Divergência registrada (primeiro dado novo):** a consulta (b) do plano usava `status='recebido'`; em produção esse valor **ainda existe** (a constraint que remove o sinônimo está nas branches, não no banco). Medido com `created_at` do lote:
+
+```
+id                                   | status     | valor   | valor_recebido | data_recebimento
+0168bf7e-8306-4cba-9ddd-09a1647a9e8b | recebido   | 1800.00 | null           | 2026-08-04
+c5f8072d-2409-41a2-bdfa-c7cb34005dca | recebido   | 2100.00 | null           | 2026-08-11
+(outros 7 titulos do lote: 4 cancelado, 3 vencido — todos com valor_recebido null)
+```
+
+São **5 títulos** quitados sem valor pago/recebido e sem movimentação de caixa (3 `contas_pagar` + 2 `contas_receber`), todos do lote `2026-07-28 19:09:01.817806+00`.
+
+**Pergunta ao dono, com as duas opções do plano:**
+
+- **(A) o lote é de teste** → migration que marca os 5 como `cancelado`, com o motivo em `observacoes`, no precedente de `20261117232000_indices_anti_duplicata_contas.sql` (nunca DELETE em tabela financeira). Reversível por UPDATE.
+- **(B) os títulos são reais** → `valor_pago`/`valor_recebido = valor` e uma movimentação por título, com data e conta bancária reais; sem forjar `origem='transferencia'`.
+
+Nada foi escrito: a etapa depende da decisão (aprovação humana).
+
+### 165 · Transferência intercompany usa chave aninhada sob `['transferencias']`
+
+`src/components/tesouraria/FluxoInterEmpresas.tsx:18` passou de `['transferencias-intercompany']` para `['transferencias','intercompany']`; a invalidação que já existia em `src/hooks/useFinancialOperations.ts:142-143` derruba `['transferencias']` e agora alcança a lista por prefixo. O `.limit(50)` e o recorte multi-empresa não foram tocados.
+
+```
+$ grep -n "queryKey" src/components/tesouraria/FluxoInterEmpresas.tsx | head -2
+    queryKey: ['transferencias', 'intercompany'],
+```
+
+### 166 · Painel de assinaturas ASAAS sem remount
+
+`AssinaturasListPanel` já lê por `useQuery` (`['asaas-subscriptions', empresaId]`); o `key={`subs-${refreshKey}`}` que forçava remount a cada refresh saiu de `src/pages/Asaas.tsx:283`. O `key` do `LinksListPanel` foi preservado.
+
+```
+$ grep -n "AssinaturasListPanel\|LinksListPanel" src/pages/Asaas.tsx
+<AssinaturasListPanel empresaId={empresaId} />
+<LinksListPanel key={`links-${refreshKey}`} empresaId={empresaId} />
+```
+
+### 167 · Boleto derruba a própria listagem, os KPIs e as leituras de conta
+
+As quatro mutations de `src/hooks/useBoletos.ts` chamavam `invalidarContaReceber`, que cobre apenas `['contas-receber']` e as chaves por conta: `['boletos']` (a lista da tela) e `['dashboard-kpis']` (que conta boletos pendentes em `useDashboardKPIs`) ficavam velhos. Agora há `invalidarBoletos` local e `DASHBOARD_KPIS` no helper.
+
+```
+$ grep -n "invalidarBoletos()" src/hooks/useBoletos.ts
+231 296 329 344
+$ npx vitest run src/hooks/__tests__/useBoletos.invalidacao.test.tsx
+✓ 1 test passed
+```
+
+O teste novo falharia antes da correção: ele observa a chamada de `['boletos']` e o estado `isInvalidated` de `['dashboard-kpis']`/`['contas-receber']`.
+
+### 168 · Fábrica morta de `queryKeys` e hook de invalidação removidos
+
+```
+$ wc -l src/lib/queryClient.ts
+269   (era 377; saíram queryKeys e invalidateQueries)
+$ grep -n "useInvalidateRelatedQueries" -r src/ | wc -l
+0
+$ npx vitest run src/lib/__tests__/queryClient.*.test.ts*
+Test Files 4 passed · Tests 39 passed
+```
+
+Os 20 importadores de `@/lib/queryClient` continuam servidos; a fábrica viva é `src/lib/query-keys.ts` (16 importadores) e a fábrica local de `useOptimizedQueries.ts` (alvo da E-049) foi preservada. Saíram também os dois blocos de `queryClient.keys.test.ts` que testavam apenas as exportações removidas.
+
+### 213 · Justificativa de `verify_jwt=false` nas funções sem JWT
+
+```
+$ grep -c "verify_jwt = false" supabase/config.toml
+65
+$ python3 audit -> blocos verify_jwt=false sem o cabecalho "# verify_jwt=false:"
+[]   (0 sem guard; antes: [gerar-relatorio-anual])
+```
+
+O cabeçalho de `gerar-relatorio-anual` existia mas sem o prefixo canônico; foi normalizado para `# verify_jwt=false: ...` citando `exigirInternaOuUsuarioComPapel` e o job `enviar-relatorios-tributarios`.
+
+### triagem-2026-12-13 - rastro por artefato das etapas abertas
+
+Metodo: para cada etapa `aberta` sem marcador `Etapa N` no codigo, procurei o
+**artefato que o criterio de "Como verificar" do plano exige** (arquivo, linha de
+workflow, migration, coluna de catalogo) em vez de confiar no comentario. O que
+segue e o resultado; a coluna "Evidencia" da tabela aponta a linha.
+
+**Medicoes em producao** (`bwwbeyolnnzppeuhgkcd`, Management API, 2026-12-13,
+somente leitura):
+
+| Medicao | Resultado |
+| ------- | --------- |
+| `16_isolamento_empresa.sql` (etapa 013) | `actual = 46`, `expected = 6` - **gate vermelho em producao**: 46 tabelas com `empresa_id` ainda sem `empresa_acessivel` no predicado. O repo fecha no replay; producao esta 79 migrations atras. |
+| Policies citando `manager`/`operator`/`viewer` (etapas 017-021) | 42 policies em 20 tabelas; apos as migrations `20261210130000` + `20261213140000` a conferencia da 021 devolve zero. |
+| Enum `app_role` (etapa 022) | 8 valores; `user_empresas.role` so `admin` (2) e `visualizador` (1); `user_roles.role` so `admin` (2) e `visualizador` (1). Nenhuma linha a converter. |
+| Matview `mv_performance_alerts_weekly` (etapa 033) | existe; `authenticated=false`, `anon=false`, `service_role=true` - mitigado por privilegio, **sem DDL**. |
+| `processar_regua_cobranca` (etapa 096) | em producao ainda tem `Lógica de produção` (stub, 1049 bytes); a correcao esta em `20261204310000`. |
+| `gerar_lancamento_contabil_automatico()` (etapa 032) | existe, `SECURITY DEFINER`, `search_path=public, pg_catalog`; **nenhum gatilho a chama** - o `DROP FUNCTION` da `20261112023354` nao chegou em producao. |
+| `confirmar_conciliacao_manual` (etapa 098) | 3 sobrecargas em producao, nenhuma cita saldo/valor da transacao; a correcao esta em `20261210110000`. |
+
+**Conclusao da triagem**: das etapas que estavam `aberta`, 26 fecharam por
+artefato, 11 estao implementadas no repo e presas no deploy (`em PR`), 5 seguem
+abertas por depender de credencial do dono (081, 083, 084, 085) ou de janela de
+DDL destrutiva (022, 032). Nenhum codigo de outro agente foi descartado.

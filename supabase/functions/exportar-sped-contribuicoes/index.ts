@@ -58,13 +58,10 @@ Deno.serve(
         req
       );
       if (!__contract.success) return __contract.response;
-      const empresa_id = body.empresa_id as string | undefined;
-      const periodo = body.periodo as string | undefined; // YYYY-MM
-
-      if (!empresa_id || !periodo || !/^\d{4}-\d{2}$/.test(periodo)) {
-        await logger.flush();
-        return problem(req, 'VALIDATION_ERROR', 'empresa_id e periodo (YYYY-MM) obrigatórios');
-      }
+      // Etapa 209: consome o dado validado (uuid + YYYY-MM já garantidos pelo
+      // schema). Antes vinha do corpo cru com cast — um default/transform no
+      // schema sairia silenciosamente do arquivo entregue ao fisco.
+      const { empresa_id, periodo } = __contract.data;
 
       // EFD-Contribuições foi extinto a partir de 01/01/2027 (LC 214/2025 art. 125).
       // Competências >= 2027-01 não geram mais esse arquivo.

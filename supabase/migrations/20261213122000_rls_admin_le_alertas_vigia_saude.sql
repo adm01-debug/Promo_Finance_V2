@@ -10,8 +10,18 @@
 -- Esta policy é aditiva e estreita: só SELECT, só `tipo = 'monitor_health'`
 -- (alerta de infraestrutura, sem dado de cliente ou de empresa), só admin.
 -- Aplicada em produção via supabase_db_query antes do commit.
-CREATE POLICY "Admins podem ver alertas do vigia de saude"
-ON public.alertas
-FOR SELECT
-TO authenticated
-USING (tipo = 'monitor_health' AND has_role((SELECT auth.uid()), 'admin'::app_role));
+-- Idempotente: 20261213110000_rls_admin_escopo_empresa_gate25.sql roda antes e ja cria esta
+-- policy com o escopo de empresa (empresa_acessivel). Sem o guard, o replay do zero duplica a
+-- policy e aborta (policy ... for table "alertas" already exists).
+DO $$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_policies
+                 WHERE schemaname = 'public' AND tablename = 'alertas'
+                   AND policyname = 'Admins podem ver alertas do vigia de saude') THEN
+    CREATE POLICY "Admins podem ver alertas do vigia de saude"
+    ON public.alertas
+    FOR SELECT
+    TO authenticated
+    USING (tipo = 'monitor_health' AND has_role((SELECT auth.uid()), 'admin'::app_role));
+  END IF;
+END $$;

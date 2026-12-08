@@ -6,6 +6,11 @@ import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { parseJsonBody } from '../_shared/validation.ts';
 import { problem } from '../_shared/http-errors.ts';
+import { fetchComTimeout } from '../_shared/resilience.ts';
+
+// Timeout do envio: mesmo fornecedor (Resend) e mesma ordem de grandeza do
+// `TIMEOUT_CANAL_MS` de monitor-health; evita um lote inteiro travar num envio.
+const RESEND_TIMEOUT_MS = 10000;
 const log = createLogger('send-device-alert');
 
 const RESEND_API_KEY = Deno.env.get('RESEND_API_KEY');
@@ -129,21 +134,25 @@ const handler = async (req: Request): Promise<Response> => {
       </html>
     `;
 
-    const res = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${RESEND_API_KEY}`,
+    const { text: resText } = await fetchComTimeout(
+      'https://api.resend.com/emails',
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${RESEND_API_KEY}`,
+        },
+        body: JSON.stringify({
+          from: Deno.env.get('RESEND_FROM') ?? 'Segurança <onboarding@resend.dev>',
+          to: [email],
+          subject: '⚠️ Novo dispositivo detectado em sua conta',
+          html: emailHtml,
+        }),
       },
-      body: JSON.stringify({
-        from: Deno.env.get('RESEND_FROM') ?? 'Segurança <onboarding@resend.dev>',
-        to: [email],
-        subject: '⚠️ Novo dispositivo detectado em sua conta',
-        html: emailHtml,
-      }),
-    });
+      RESEND_TIMEOUT_MS
+    );
 
-    const data = await res.json();
+    const data = JSON.parse(resText);
     log.info('Device alert email sent:', { context: { args: [data] } });
 
     return new Response(JSON.stringify({ success: true, data }), {

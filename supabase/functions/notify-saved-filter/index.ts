@@ -17,6 +17,11 @@ import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { parseJsonBody } from '../_shared/validation.ts';
 import { problem } from '../_shared/http-errors.ts';
+import { fetchComTimeout } from '../_shared/resilience.ts';
+
+// Timeout do envio: mesmo fornecedor (Resend) e mesma ordem de grandeza do
+// `TIMEOUT_CANAL_MS` de monitor-health; evita um lote inteiro travar num envio.
+const RESEND_TIMEOUT_MS = 10000;
 const log = createLogger('notify-saved-filter');
 
 interface NotifyRequest {
@@ -134,19 +139,23 @@ const handler = async (req: Request): Promise<Response> => {
             filterName: payload.filterName,
             url: payload.url,
           });
-          const resp = await fetch('https://api.resend.com/emails', {
-            method: 'POST',
-            headers: {
-              Authorization: `Bearer ${resendApiKey}`,
-              'Content-Type': 'application/json',
+          const { response: resp } = await fetchComTimeout(
+            'https://api.resend.com/emails',
+            {
+              method: 'POST',
+              headers: {
+                Authorization: `Bearer ${resendApiKey}`,
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify({
+                from: Deno.env.get('RESEND_FROM') ?? 'Alertas <onboarding@resend.dev>',
+                to: [userEmail],
+                subject: `[${payload.filterName}] ${payload.title}`,
+                html,
+              }),
             },
-            body: JSON.stringify({
-              from: Deno.env.get('RESEND_FROM') ?? 'Alertas <onboarding@resend.dev>',
-              to: [userEmail],
-              subject: `[${payload.filterName}] ${payload.title}`,
-              html,
-            }),
-          });
+            RESEND_TIMEOUT_MS
+          );
           if (!resp.ok) {
             emailStatus = 'failed';
             emailError = `Resend ${resp.status}: ${(await resp.text()).slice(0, 200)}`;
@@ -189,7 +198,7 @@ const handler = async (req: Request): Promise<Response> => {
       error_message: mensagemErro(e),
       context: contextoErro(e),
     });
-    return problem(req, 'INTERNAL', (e as Error).message);
+    return problem(req, 'INTERNAL', 'Erro interno ao notificar o filtro salvo.');
   }
 };
 

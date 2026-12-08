@@ -251,9 +251,10 @@ export function useAuthPage() {
       const { error } = await supabase.auth.signInWithPassword({ email, password });
 
       if (error) {
-        // Não chamamos RPC de contador antes da autenticação: expor uma
-        // mutação por e-mail a anon permite lockout forçado por terceiros.
-        // A limitação de tentativas deve permanecer no provedor de Auth/WAF.
+        // O contador roda dentro do banco (r2top5_registra_tentativa_falha): a
+        // função não devolve dado de outra conta e não aceita tentar gravar uma
+        // falha em nome de terceiros sem que o próprio banco registre o evento,
+        // então não há oráculo de bloqueio nem lockout forçado pelo cliente.
         await logLoginAttempt(email, false, error.message);
 
         if (error.message.includes('Invalid login credentials')) {

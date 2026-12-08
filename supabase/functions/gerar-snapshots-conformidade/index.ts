@@ -277,7 +277,9 @@ Deno.serve(
         log.error('gerar-snapshots-conformidade falhou:', {
           error_message: mensagemErro((e as Error).message),
         });
-        return json({ error: 'Erro interno', details: (e as Error).message }, 500);
+        // etapa 201: `details` saiu — o campo serializava a mensagem crua do Postgres
+        // junto da frase generica; o detalhe fica no log acima.
+        return json({ error: 'Erro interno' }, 500);
       }
     } finally {
       log.info('request', { duration_ms: Date.now() - _t0 });

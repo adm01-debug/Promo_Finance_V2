@@ -19,6 +19,11 @@ import { corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { fetchComTimeout } from '../_shared/resilience.ts';
+
+// Timeout do envio: mesmo fornecedor (Resend) e mesma ordem de grandeza do
+// `TIMEOUT_CANAL_MS` de monitor-health; evita um lote inteiro travar num envio.
+const RESEND_TIMEOUT_MS = 10000;
 const log = createLogger('digest-silenciamentos-erro');
 
 const BodySchema = z
@@ -220,19 +225,23 @@ Deno.serve(
         const resendKey = Deno.env.get('RESEND_API_KEY');
         if (resendKey && destinatarios.length > 0) {
           try {
-            const resp = await fetch('https://api.resend.com/emails', {
-              method: 'POST',
-              headers: {
-                Authorization: `Bearer ${resendKey}`,
-                'Content-Type': 'application/json',
+            const { response: resp } = await fetchComTimeout(
+              'https://api.resend.com/emails',
+              {
+                method: 'POST',
+                headers: {
+                  Authorization: `Bearer ${resendKey}`,
+                  'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                  from: Deno.env.get('RESEND_FROM') ?? 'Monitoramento <onboarding@resend.dev>',
+                  to: destinatarios,
+                  subject: `🔕 ${itens.length} silenciamento(s) de alerta vencendo`,
+                  html: montarHtml(itens, janelaHoras),
+                }),
               },
-              body: JSON.stringify({
-                from: Deno.env.get('RESEND_FROM') ?? 'Monitoramento <onboarding@resend.dev>',
-                to: destinatarios,
-                subject: `🔕 ${itens.length} silenciamento(s) de alerta vencendo`,
-                html: montarHtml(itens, janelaHoras),
-              }),
-            });
+              RESEND_TIMEOUT_MS
+            );
             canais.email = resp.ok ? 'enviado' : `falha_${resp.status}`;
             if (!resp.ok) log.error('Resend:', { error_message: mensagemErro(await resp.text()) });
           } catch (e) {

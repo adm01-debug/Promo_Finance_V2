@@ -88,7 +88,12 @@ export interface UsuarioAutenticado {
   clientDoUsuario: SupabaseClient;
 }
 
-export type ResultadoGuard<T> = { ok: true; dados: T } | { ok: false; resposta: Response };
+export type ResultadoGuard<T> =
+  | { ok: true; dados: T }
+  | {
+      ok: false;
+      resposta: Response;
+    };
 
 /**
  * Exige um usuário autenticado do app.
@@ -235,27 +240,40 @@ export function clientDeServico(): SupabaseClient {
 const cacheSegredos = new Map<string, { valor: string; expiraEm: number }>();
 const TTL_SEGREDO_MS = 60_000;
 
-async function segredoInterno(chave: string): Promise<string | null> {
+async function segredoInterno(
+  chave: string,
+  getEnv: (nome: string) => string | undefined = (nome) => Deno.env.get(nome),
+  deps?: {
+    supabase: () => SupabaseClient;
+    env: (nome: string) => string | undefined;
+  }
+): Promise<string | null> {
   const agora = Date.now();
   const emCache = cacheSegredos.get(chave);
   if (emCache && emCache.expiraEm > agora) return emCache.valor;
 
   // Fallback por variável de ambiente antes do banco: permite operar mesmo se
   // a tabela estiver indisponível.
-  const doAmbiente = Deno.env.get(`INTERNAL_SECRET_${chave.toUpperCase()}`);
+  const doAmbiente = getEnv(`INTERNAL_SECRET_${chave.toUpperCase()}`);
   if (doAmbiente) {
-    cacheSegredos.set(chave, { valor: doAmbiente, expiraEm: agora + TTL_SEGREDO_MS });
+    cacheSegredos.set(chave, {
+      valor: doAmbiente,
+      expiraEm: agora + TTL_SEGREDO_MS,
+    });
     return doAmbiente;
   }
 
-  const { data, error } = await clientDeServico()
+  const { data, error } = await (deps?.supabase ? deps.supabase() : clientDeServico())
     .from('integration_secrets')
     .select('valor')
     .eq('chave', chave)
     .maybeSingle();
 
   if (error || !data?.valor) return null;
-  cacheSegredos.set(chave, { valor: data.valor, expiraEm: agora + TTL_SEGREDO_MS });
+  cacheSegredos.set(chave, {
+    valor: data.valor,
+    expiraEm: agora + TTL_SEGREDO_MS,
+  });
   return data.valor;
 }
 
@@ -273,9 +291,14 @@ export interface ChamadaInterna {
  */
 export async function exigirChamadaInterna(
   req: Request,
-  chaveSegredo = 'internal_jobs'
+  chaveSegredo = 'internal_jobs',
+  deps?: {
+    supabase: () => SupabaseClient;
+    env: (nome: string) => string | undefined;
+  }
 ): Promise<ResultadoGuard<ChamadaInterna>> {
-  const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
+  const getEnv = deps?.env ?? ((nome: string) => Deno.env.get(nome));
+  const serviceKey = getEnv('SUPABASE_SERVICE_ROLE_KEY') ?? '';
   const bearer = extrairBearer(req);
   const apikey = req.headers.get('apikey');
 
@@ -285,7 +308,7 @@ export async function exigirChamadaInterna(
 
   const enviado = req.headers.get('x-cron-secret') ?? req.headers.get('x-internal-secret');
   if (enviado) {
-    const esperado = await segredoInterno(chaveSegredo);
+    const esperado = await segredoInterno(chaveSegredo, getEnv, deps);
     if (esperado && segredosIguais(enviado, esperado)) {
       return { ok: true, dados: { origem: 'segredo_cron' } };
     }
@@ -311,10 +334,17 @@ export async function exigirInternaOuUsuario(
   chaveSegredo = 'internal_jobs'
 ): Promise<ResultadoGuard<{ origem: 'interna' | 'usuario'; userId: string | null }>> {
   const interna = await exigirChamadaInterna(req, chaveSegredo);
-  if (interna.ok) return { ok: true, dados: { origem: 'interna', userId: null } };
+  if (interna.ok) {
+    return { ok: true, dados: { origem: 'interna', userId: null } };
+  }
 
   const usuario = await exigirUsuario(req);
-  if (usuario.ok) return { ok: true, dados: { origem: 'usuario', userId: usuario.dados.userId } };
+  if (usuario.ok) {
+    return {
+      ok: true,
+      dados: { origem: 'usuario', userId: usuario.dados.userId },
+    };
+  }
 
   return { ok: false, resposta: usuario.resposta };
 }
@@ -329,7 +359,11 @@ export async function exigirInternaOuUsuarioComPapel(
   papeis: readonly string[],
   mensagemPapel: string
 ): Promise<
-  ResultadoGuard<{ supabase: SupabaseClient; origem: 'interna' | 'usuario'; userId: string | null }>
+  ResultadoGuard<{
+    supabase: SupabaseClient;
+    origem: 'interna' | 'usuario';
+    userId: string | null;
+  }>
 > {
   const guard = await exigirInternaOuUsuario(req);
   if (!guard.ok) return { ok: false, resposta: guard.resposta };
@@ -344,7 +378,10 @@ export async function exigirInternaOuUsuarioComPapel(
     if (acesso) return { ok: false, resposta: acesso };
   }
 
-  return { ok: true, dados: { supabase, origem: guard.dados.origem, userId: guard.dados.userId } };
+  return {
+    ok: true,
+    dados: { supabase, origem: guard.dados.origem, userId: guard.dados.userId },
+  };
 }
 
 // ---------------------------------------------------------------------------
@@ -415,7 +452,10 @@ export async function exigirVinculoEmpresa(
 
   if (!empresaId) {
     if (vinculadas.length === 1) {
-      return { ok: true, dados: { empresaId: vinculadas[0], empresaIds: vinculadas } };
+      return {
+        ok: true,
+        dados: { empresaId: vinculadas[0], empresaIds: vinculadas },
+      };
     }
     return {
       ok: false,
@@ -474,14 +514,19 @@ export async function exigirAdminOuVinculo(
           error: 'mfa_requerido',
           message: 'Esta operação exige segundo fator (TOTP) ativo na sessão.',
         }),
-        { status: 403, headers: { ...cors, 'Content-Type': 'application/json' } }
+        {
+          status: 403,
+          headers: { ...cors, 'Content-Type': 'application/json' },
+        }
       );
     }
     return null;
   }
   if (!empresaId) {
     return new Response(
-      JSON.stringify({ error: 'Apenas admin pode rodar para todas as empresas' }),
+      JSON.stringify({
+        error: 'Apenas admin pode rodar para todas as empresas',
+      }),
       { status: 403, headers: { ...cors, 'Content-Type': 'application/json' } }
     );
   }
@@ -541,7 +586,10 @@ export async function exigirAlgumPapel(
         }),
         {
           status: 403,
-          headers: { ...corsHeadersPara(req), 'Content-Type': 'application/json' },
+          headers: {
+            ...corsHeadersPara(req),
+            'Content-Type': 'application/json',
+          },
         }
       );
     }

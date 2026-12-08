@@ -4,6 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQueryClient, useQuery } from '@tanstack/react-query';
 import { Loader2, DollarSign, Calendar, ShieldCheck } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
+import { supabaseDyn } from '@/lib/supabase-dynamic';
 import { useContasBancarias } from '@/hooks/useFinancialData';
 import { useConfiguracaoAprovacao, useCriarSolicitacaoAprovacao } from '@/hooks/useAprovacoes';
 import { toast } from '@/hooks/use-toast';
@@ -157,27 +158,24 @@ export function RegistrarPagamentoDialog({
         throw new Error(alcadaNaoResolvida ? MSG_ALCADA_NAO_LIDA : MSG_REQUER_APROVACAO);
       }
 
-      const valorPagoAtual = conta.valor_pago || 0;
-      const novoValorPago = valorPagoAtual + data.valor_pago;
-      const isPagoTotal = novoValorPago >= conta.valor;
-
-      const { error } = await supabase
-        .from('contas_pagar')
-        .update({
-          valor_pago: novoValorPago,
-          data_pagamento: data.data_pagamento,
-          conta_bancaria_id: data.conta_bancaria_id || null,
-          status: isPagoTotal ? 'pago' : 'parcial',
-          observacoes: data.observacoes
-            ? `${conta.descricao ? conta.descricao + ' | ' : ''}Pagamento: ${data.observacoes}`
-            : undefined,
-        })
-        .eq('id', conta.id);
+      // O pagamento entra pelo caixa como movimentação vinculada: o banco deriva
+      // valor_pago, data e status (mesma fonte da conciliação manual). Gravar
+      // valor_pago direto no título era apagado pelo gatilho na primeira
+      // movimentação. Etapa 121.
+      const { error } = await supabaseDyn.rpc('registrar_pagamento_titulo', {
+        p_conta_pagar_id: conta.id,
+        p_valor: data.valor_pago,
+        p_data: data.data_pagamento,
+        p_conta_bancaria_id: data.conta_bancaria_id || undefined,
+        p_observacoes: data.observacoes || undefined,
+      });
 
       if (error) throw error;
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['contas-pagar'] });
+      queryClient.invalidateQueries({ queryKey: ['movimentacoes'] });
+      queryClient.invalidateQueries({ queryKey: ['contas-bancarias'] });
       sounds.success();
       haptic('success');
       // Use confetti toast for successful payment

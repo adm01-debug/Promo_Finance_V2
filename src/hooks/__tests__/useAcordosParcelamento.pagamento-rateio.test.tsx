@@ -230,7 +230,7 @@ describe('registrarPagamento — rateio em contas_receber', () => {
               id: 'cr-1',
               valor: 500,
               valor_recebido: 500,
-              status: 'recebido',
+              status: 'pago',
               metadata: { acordo_rateio: { acordo_id: 'ac-1', quota: 400 } },
             },
             { id: 'cr-2', valor: 300, valor_recebido: 0, status: 'em_acordo', metadata: null },
@@ -384,7 +384,7 @@ describe('registrarPagamento — rateio em contas_receber', () => {
         {
           data: [
             { id: 'c1', valor: 100, valor_recebido: 0, status: 'em_acordo' },
-            { id: 'c2', valor: 100, valor_recebido: 100, status: 'recebido' },
+            { id: 'c2', valor: 100, valor_recebido: 100, status: 'pago' },
           ],
           error: null,
         },

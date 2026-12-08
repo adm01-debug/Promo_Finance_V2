@@ -3,6 +3,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { exigirEmpresa } from '@/lib/escopoEmpresa';
 import { useEmpresaScope } from '@/contexts/useEmpresaScope';
 import { useAuth } from '@/hooks/useAuth';
+import { normalizeRole } from '@/hooks/AuthProvider';
 import type {
   RegraAlerta,
   RegraAlertaPayload,
@@ -47,20 +48,24 @@ export function usePapeisAlerta() {
         .eq('user_id', userId ?? '');
       if (error) throw new Error(error.message);
       const agora = Date.now();
-      return (data ?? [])
-        .filter(
-          (r) =>
-            r.is_active !== false && (!r.expires_at || new Date(r.expires_at).getTime() > agora)
-        )
-        .map((r) => String(r.role));
+      return (
+        (data ?? [])
+          .filter(
+            (r) =>
+              r.is_active !== false && (!r.expires_at || new Date(r.expires_at).getTime() > agora)
+          )
+          // Obrigatorio normalizar: user_roles ainda guarda rotulos legados
+          // (manager/operator) que a etapa 022 so aposenta depois.
+          .map((r) => normalizeRole(String(r.role)))
+      );
     },
   });
-  const papeis = query.data ?? [];
+  const papeis = (query.data ?? []).filter((p): p is NonNullable<typeof p> => p !== null);
   return {
     carregando: query.isLoading,
-    podeLer: papeis.some((p) => ['admin', 'manager', 'operator'].includes(p)),
-    podeEscrever: papeis.some((p) => ['admin', 'manager', 'operator'].includes(p)),
-    podeExcluir: papeis.some((p) => ['admin', 'manager'].includes(p)),
+    podeLer: papeis.some((p) => ['admin', 'financeiro', 'operacional'].includes(p)),
+    podeEscrever: papeis.some((p) => ['admin', 'financeiro', 'operacional'].includes(p)),
+    podeExcluir: papeis.some((p) => ['admin', 'financeiro'].includes(p)),
   };
 }
 
