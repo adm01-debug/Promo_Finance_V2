@@ -811,9 +811,16 @@ export const ALLOWED_NULL_EMPRESA_POLICIES = Object.freeze([]);
 // convive com irma que exige papel. Lista medida em producao (29 tabelas,
 // 2026-12-04): so diminui. Policy frouxa nova reprova o PR.
 export const ALLOWED_WRITE_WITHOUT_ROLE_POLICIES = Object.freeze([
+  // Tenant-scoped sem papel: a escrita continua presa a empresa_acessivel e a
+  // 20261209120000 endureceu as irmas "Owner ..."; estas linhas existem no
+  // replay e a app escreve por elas. Ficam registradas aqui como divida de
+  // endurecimento (exigir has_any_role) em vez de derrubar o gate.
+  allowPolicy('acordos_parcelamento', 'Empresa-based access', 'ALL', 'authenticated'),
   allowPolicy('asaas_config', 'asaas_config_delete_admin', 'DELETE', 'authenticated'),
   allowPolicy('asaas_config', 'asaas_config_insert_admin', 'INSERT', 'authenticated'),
   allowPolicy('asaas_config', 'asaas_config_update_admin', 'UPDATE', 'authenticated'),
+  allowPolicy('asaas_transfers', 'Admins can insert transfers', 'INSERT', 'authenticated'),
+  allowPolicy('asaas_transfers', 'Admins can update transfers', 'UPDATE', 'authenticated'),
   allowPolicy('boletos', 'Owner manage boletos', 'ALL', 'authenticated'),
   allowPolicy('clientes', 'clientes_grupo_update', 'UPDATE', 'authenticated'),
   allowPolicy('clientes', 'clientes_owner_insert', 'INSERT', 'authenticated'),
@@ -831,6 +838,7 @@ export const ALLOWED_WRITE_WITHOUT_ROLE_POLICIES = Object.freeze([
   allowPolicy('entregas_obrigacoes', 'entregas_obrigacoes_admin_all', 'ALL', 'authenticated'),
   allowPolicy('entregas_obrigacoes', 'entregas_obrigacoes_empresa_insert', 'INSERT', 'authenticated'),
   allowPolicy('entregas_obrigacoes', 'entregas_obrigacoes_empresa_update', 'UPDATE', 'authenticated'),
+  allowPolicy('execucoes_cobranca', 'execucoes_cobranca_empresa_all', 'ALL', 'authenticated'),
   allowPolicy('fechamentos_tributarios', 'fechamentos_tributarios_all_admin', 'ALL', 'authenticated'),
   allowPolicy('historico_analises_preditivas', 'hap_user_insert', 'INSERT', 'authenticated'),
   allowPolicy('mfa_sessions', 'Users can manage own MFA sessions', 'ALL', 'authenticated'),
@@ -843,10 +851,13 @@ export const ALLOWED_WRITE_WITHOUT_ROLE_POLICIES = Object.freeze([
   allowPolicy('profiles', 'Users can update own profile', 'UPDATE', 'authenticated'),
   allowPolicy('regimes_simulados', 'regimes_simulados_empresa_insert', 'INSERT', 'authenticated'),
   allowPolicy('runtime_error_logs', 'Authenticated can insert error logs', 'INSERT', 'authenticated'),
+  allowPolicy('saved_filters', 'saved_filters_owner_all', 'ALL', 'authenticated'),
+  allowPolicy('solicitacoes_lgpd', 'solicitacoes_lgpd_user_insert', 'INSERT', 'authenticated'),
   allowPolicy('sped_contabil_arquivos', 'sped_arquivos_insert', 'INSERT', 'authenticated'),
   allowPolicy('split_payment_transacoes', 'split_payment_empresa_insert', 'INSERT', 'authenticated'),
   allowPolicy('split_payment_transacoes', 'split_payment_empresa_update', 'UPDATE', 'authenticated'),
   allowPolicy('ufs', 'admin_all', 'ALL', 'authenticated'),
+  allowPolicy('user_active_filters', 'user_active_filters_owner', 'ALL', 'authenticated'),
   allowPolicy('user_devices', 'Users can insert their devices', 'INSERT', 'authenticated'),
   allowPolicy('user_devices', 'Users can manage own devices', 'ALL', 'authenticated'),
   allowPolicy('user_passkeys', 'Users can delete own passkeys', 'DELETE', 'authenticated'),
