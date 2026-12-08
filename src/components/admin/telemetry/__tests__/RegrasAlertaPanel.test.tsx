@@ -276,7 +276,7 @@ describe('RegrasAlertaPanel', () => {
     expect(screen.queryByRole('button', { name: /Excluir regra/ })).not.toBeInTheDocument();
   });
 
-  it('manager exclui; papel normalizado (financeiro) sem manager não escreve', async () => {
+  it('manager exclui; papel normalizado sem escrita (visualizador) não escreve', async () => {
     comPapeis('manager');
     const { unmount } = renderPanel();
     expect(
@@ -284,7 +284,7 @@ describe('RegrasAlertaPanel', () => {
     ).toBeEnabled();
     unmount();
 
-    comPapeis('financeiro');
+    comPapeis('visualizador');
     renderPanel();
     await screen.findByText('Atraso crítico');
     expect(screen.queryByRole('button', { name: /Nova regra/ })).not.toBeInTheDocument();
@@ -382,7 +382,7 @@ describe('RegrasAlertaPanel — histórico de envios', () => {
   });
 
   it('papel sem leitura não consulta alerts_sent', async () => {
-    comPapeis('financeiro');
+    comPapeis('visualizador');
     const user = userEvent.setup();
     renderPanel();
     await abrirHistorico(user);

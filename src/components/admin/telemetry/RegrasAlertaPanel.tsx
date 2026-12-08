@@ -21,7 +21,9 @@ import { HistoricoEnviosTab } from './regras-alerta/HistoricoEnviosTab';
 /**
  * Regras de alertas por empresa (public.alert_configurations) e histórico de
  * entregas (public.alerts_sent, somente leitura). As ações exibidas seguem as
- * policies: criar/editar/ativar = admin|manager|operator; excluir = admin|manager.
+ * policies: criar/editar/ativar = admin|financeiro|operacional; excluir =
+ * admin|financeiro. Os rótulos legados (manager/operator) chegam normalizados
+ * por `normalizeRole`.
  */
 export function RegrasAlertaPanel() {
   const { currentEmpresaId } = useEmpresaScope();
