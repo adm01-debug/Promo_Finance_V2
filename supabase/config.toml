@@ -406,3 +406,7 @@ verify_jwt = true
 
 [functions.convidar-contador]
 verify_jwt = true
+
+# verify_jwt=false: recebedor de eventos de outros sistemas (kit do promo-tarefas, RB-004/RB-009); a autenticação é a assinatura HMAC (x-webhook-signature + x-timestamp, segredo PROMO_EVENTOS_WEBHOOK_SECRETS) conferida antes de ler o corpo; sem segredo recusa tudo.
+[functions.eventos-inbox]
+verify_jwt = false

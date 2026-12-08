@@ -32,6 +32,29 @@ const ARQUIVOS = listarArquivos(RAIZ_FUNCOES);
 /** Versão única do cliente Supabase permitida nas Edge Functions. */
 const VERSAO_CANONICA_SUPABASE_JS = '2.49.4';
 
+/**
+ * Cópias vendorizadas (`.promo-tarefas.lock`) são snapshots de outro repositório:
+ * o pin interno delas é responsabilidade do upstream e qualquer divergência é
+ * barrada por `src/test/vendor/promo-tarefas-lock.test.ts`. A versão canônica vale
+ * para o código deste repositório.
+ */
+const PASTAS_VENDORIZADAS = (() => {
+  try {
+    const lock = JSON.parse(readFileSync(join(process.cwd(), '.promo-tarefas.lock'), 'utf8')) as {
+      pastas?: Record<string, { destino?: string }>;
+    };
+    return Object.values(lock.pastas ?? {})
+      .map((pasta) => pasta.destino)
+      .filter((destino): destino is string => Boolean(destino))
+      .map((destino) => `${destino}/`);
+  } catch {
+    return [];
+  }
+})();
+
+const ehVendorizado = (arquivo: string) =>
+  PASTAS_VENDORIZADAS.some((prefixo) => arquivo.startsWith(prefixo));
+
 const REGEX_ESPECIFICADOR = /from\s+['"]([^'"]+)['"]/g;
 
 interface ImportObservado {
@@ -59,9 +82,9 @@ describe('Edge Functions — conformidade de imports Deno', () => {
 
   it('usa uma única versão canônica de @supabase/supabase-js', () => {
     const versoes = new Set(
-      IMPORTS.map(
-        ({ especificador }) => especificador.match(/@supabase\/supabase-js@([\d.]+)/)?.[1]
-      ).filter((v): v is string => Boolean(v))
+      IMPORTS.filter(({ arquivo }) => !ehVendorizado(arquivo))
+        .map(({ especificador }) => especificador.match(/@supabase\/supabase-js@([\d.]+)/)?.[1])
+        .filter((v): v is string => Boolean(v))
     );
     expect(
       [...versoes],
