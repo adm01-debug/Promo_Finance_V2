@@ -183,7 +183,7 @@
   "apuracoes_tributarias": 6,
   "bitrix_field_mappings": 2,
   "bitrix_webhook_events": 1,
-  "bloqueios_duplicidade": 1,
+  "bloqueios_duplicidade": 2,
   "conciliacoes_parciais": 1,
   "empresas_certificados": 2,
   "fornecedor_chaves_pix": 1,
