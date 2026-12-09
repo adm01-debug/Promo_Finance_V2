@@ -23,6 +23,7 @@ export function useAuthValidation() {
   // de serviço de terceiros chamado pelo navegador (ipapi.co / api.ipify.org).
   // Ref para quem roda no mesmo fluxo de login logo após validateIp().
   const ipServidor = useRef<string | null>(null);
+  const paisServidor = useRef<string | null>(null);
 
   const validateIp = useCallback(async (): Promise<ValidationResult> => {
     // Validação IP/Geo agora é feita 100% no servidor pela edge function
@@ -36,6 +37,7 @@ export function useAuthValidation() {
       if (error) throw error;
       if (data) {
         ipServidor.current = typeof data.ip === 'string' ? data.ip : null;
+        paisServidor.current = typeof data.country === 'string' ? data.country : null;
         setGeoData({
           ip: ipServidor.current,
           country: typeof data.country === 'string' ? data.country : null,
@@ -45,7 +47,7 @@ export function useAuthValidation() {
         if (data.reason === 'blocked_ip' || data.reason === 'ip_not_allowlisted') {
           setIpBlocked(true);
         }
-        if (data.reason === 'country_not_allowlisted') {
+        if (data.reason === 'country_not_allowlisted' || data.reason === 'country_blocked') {
           setGeoBlocked(true);
         }
         return {
@@ -55,7 +57,7 @@ export function useAuthValidation() {
               ? 'IP bloqueado por atividade suspeita'
               : data.reason === 'ip_not_allowlisted'
                 ? `IP ${data.ip ?? ''} não autorizado para acesso`
-                : data.reason === 'country_not_allowlisted'
+                : data.reason === 'country_not_allowlisted' || data.reason === 'country_blocked'
                   ? `Acesso não permitido do país: ${data.country ?? ''}`
                   : 'Acesso negado pela política de segurança',
         };
@@ -147,6 +149,12 @@ export function useAuthValidation() {
     []
   );
 
+  /** IP/país da última validação no servidor (para registrar o dispositivo logo após o login). */
+  const obterOrigemLogin = useCallback(
+    () => ({ ip: ipServidor.current, country: paisServidor.current }),
+    []
+  );
+
   const resetBlocks = useCallback(() => {
     setIpBlocked(false);
     setGeoBlocked(false);
@@ -160,6 +168,7 @@ export function useAuthValidation() {
     validateGeo,
     checkBlockedIp,
     logLoginAttempt,
+    obterOrigemLogin,
     resetBlocks,
   };
 }
