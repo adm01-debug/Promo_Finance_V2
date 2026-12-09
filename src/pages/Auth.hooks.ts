@@ -71,6 +71,7 @@ export function useAuthPage() {
     validateGeo,
     checkBlockedIp,
     logLoginAttempt,
+    obterOrigemLogin,
     resetBlocks,
   } = useAuthValidation();
 
@@ -273,7 +274,7 @@ export function useAuthPage() {
           data: { user },
         } = await supabase.auth.getUser();
         if (user) {
-          await checkDevice(user.id);
+          await checkDevice(user.id, obterOrigemLogin());
         }
 
         toast.success('Login realizado com sucesso!');
@@ -311,7 +312,7 @@ export function useAuthPage() {
     if (result.success && result.userId) {
       toast.success('Autenticação biométrica bem-sucedida!');
       await logLoginAttempt(email, true);
-      await checkDevice(result.userId);
+      await checkDevice(result.userId, obterOrigemLogin());
       toast.info('Para completar o login biométrico, a integração com o backend é necessária.');
     }
   };

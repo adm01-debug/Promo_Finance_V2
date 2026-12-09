@@ -83,6 +83,23 @@ describe('E-012: IP/geo só no servidor', () => {
     expect(mocks.inserts.find((i) => i.tabela === 'login_attempts')).toBeUndefined();
   });
 
+  it('país bloqueado pelo admin (geo_blocks) nega o login com motivo próprio', async () => {
+    mocks.invoke.mockResolvedValue({
+      data: { allowed: false, reason: 'country_blocked', ip: '5.6.7.8', country: 'KP' },
+      error: null,
+    });
+    const { result } = renderHook(() => useAuthValidation());
+
+    let validacao: { allowed: boolean; reason?: string } | undefined;
+    await act(async () => {
+      validacao = await result.current.validateIp();
+    });
+
+    expect(validacao).toEqual({ allowed: false, reason: 'Acesso não permitido do país: KP' });
+    expect(result.current.geoBlocked).toBe(true);
+    expect(result.current.obterOrigemLogin()).toEqual({ ip: '5.6.7.8', country: 'KP' });
+  });
+
   it('sessão: linha nasce sem IP e a edge grava o IP do proxy', async () => {
     mocks.invoke.mockResolvedValue({ data: { recorded: true, ip: '200.1.2.3' }, error: null });
     const { result } = renderHook(() => useSessions());
