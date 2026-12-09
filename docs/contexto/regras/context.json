@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "27e4cf54a2a3780b5540e4c41afdfeac58e71e87",
+  "sha": "793e7aaeebf6f3aeea5c70380d55e0a8d48b61fa",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-09 22:43 UTC",
+  "generated_at": "2026-12-09 22:53 UTC",
   "files_total": 5059,
   "code_files": 4560,
-  "code_lines": 652651
+  "code_lines": 652667
  },
  "version": "1.3.2",
- "facts_hash": "0097f98d5417d044",
+ "facts_hash": "ce9a134c767c15fe",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -67,7 +67,7 @@
     "in": "package.json"
    },
    "recharts": {
-    "version": "^2.10.3",
+    "version": "^3.11.3",
     "role": "Gráficos Recharts",
     "in": "package.json"
    },
@@ -80196,7 +80196,7 @@
   {
    "module": "src/components",
    "files": 1217,
-   "lines": 202336,
+   "lines": 202352,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -224672,7 +224672,7 @@
   },
   "src/components/analytics/InadimplenciaSegmentada.tsx": {
    "path": "src/components/analytics/InadimplenciaSegmentada.tsx",
-   "lines": 318,
+   "lines": 314,
    "exports": [
     "function InadimplenciaSegmentada"
    ],
@@ -235988,7 +235988,7 @@
   },
   "src/components/insights-ia/AprendizadoMetricasTab.tsx": {
    "path": "src/components/insights-ia/AprendizadoMetricasTab.tsx",
-   "lines": 209,
+   "lines": 215,
    "exports": [
     "function AprendizadoMetricasTab"
    ]
@@ -237706,7 +237706,7 @@
   },
   "src/components/nfe/SefazAnalytics.tsx": {
    "path": "src/components/nfe/SefazAnalytics.tsx",
-   "lines": 401,
+   "lines": 403,
    "exports": [
     "const SefazAnalytics"
    ],
@@ -238298,7 +238298,7 @@
   },
   "src/components/orcamento/OrcamentoChartsView.tsx": {
    "path": "src/components/orcamento/OrcamentoChartsView.tsx",
-   "lines": 169,
+   "lines": 173,
    "exports": [
     "interface ChartDataItem",
     "function OrcamentoChartsView"
@@ -240179,7 +240179,7 @@
   },
   "src/components/relatorios/RelatoriosInadimplenciaCard.tsx": {
    "path": "src/components/relatorios/RelatoriosInadimplenciaCard.tsx",
-   "lines": 121,
+   "lines": 123,
    "exports": [
     "function RelatoriosInadimplenciaCard"
    ]
@@ -240214,7 +240214,7 @@
   },
   "src/components/relatorios/RelatoriosVisaoGeral.tsx": {
    "path": "src/components/relatorios/RelatoriosVisaoGeral.tsx",
-   "lines": 329,
+   "lines": 328,
    "exports": [
     "function RelatoriosVisaoGeral"
    ],
@@ -242610,7 +242610,7 @@
   },
   "src/components/ui/chart.tsx": {
    "path": "src/components/ui/chart.tsx",
-   "lines": 329,
+   "lines": 336,
    "exports": [
     "type ChartConfig"
    ],
@@ -308242,10 +308242,61 @@
   }
  },
  "git": {
-  "sha": "27e4cf54a2a3780b5540e4c41afdfeac58e71e87",
+  "sha": "793e7aaeebf6f3aeea5c70380d55e0a8d48b61fa",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "793e7aa",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "chore(deps): recharts 2.10 → 3.11 com migração de tipos (#886)",
+    "files": [
+     "bun.lock",
+     "package.json",
+     "src/components/admin/telemetry/TelemetryCharts.tsx",
+     "src/components/admin/telemetry/weekly-trend/TrendBarChart.tsx",
+     "src/components/analytics/InadimplenciaSegmentada.tsx",
+     "src/components/bi/BICharts.tsx",
+     "src/components/bi/BIEmpresasTab.tsx",
+     "src/components/dashboard-empresa/EmpresaCharts.tsx",
+     "src/components/dashboard-receber/ReceberCharts.tsx",
+     "src/components/dashboard/TopCentrosCustoChart.tsx",
+     "src/components/dashboard/previsao-ia/PrevisaoIATendencias.tsx",
+     "src/components/fluxo-caixa/FluxoCaixaBarChart.tsx",
+     "src/components/fluxo-caixa/GraficoCenarios.tsx",
+     "src/components/fluxo-caixa/SimulacaoMonteCarlo.tsx",
+     "src/components/insights-ia/AprendizadoMetricasTab.tsx",
+     "src/components/insights-ia/anomalia/HistoricoContextualCard.tsx",
+     "src/components/nfe/SefazAnalytics.tsx",
+     "src/components/nfe/sefaz-monitor/SefazChartsRow.tsx",
+     "src/components/orcamento/OrcamentoChartsView.tsx",
+     "src/components/reforma-tributaria/CashbackSimuladorPanel.tsx",
+     "src/components/reforma-tributaria/DashboardMetricasTributarias.tsx",
+     "src/components/reforma-tributaria/DashboardReformaVisaoGeral.tsx",
+     "src/components/reforma-tributaria/GestorCreditosTributarios.tsx",
+     "src/components/reforma-tributaria/RelatoriosContabeisTributariosTabs.tsx",
+     "src/components/reforma-tributaria/simulador/SimuladorChartsGrid.tsx",
+     "src/components/relatorios/RelatoriosComparativo.tsx",
+     "src/components/relatorios/RelatoriosInadimplenciaCard.tsx",
+     "src/components/relatorios/RelatoriosVisaoGeral.tsx",
+     "src/components/tesouraria/ConsolidacaoMultiCNPJ.tsx",
+     "src/components/tesouraria/ProjectedCashFlowChart.tsx",
+     "src/components/tributario/ConformidadeHistoricoCard.tsx",
+     "src/components/tributario/ProjecaoConformidadeCard.tsx",
+     "src/components/tributario/dashboard/ComparativoRegimes.tsx",
+     "src/components/tributario/dashboard/ConformidadeTendenciaWidget.tsx",
+     "src/components/tributario/dashboard/EvolucaoCargaChart.tsx",
+     "src/components/tributario/dashboard/PrevisaoTributariaIA.tsx",
+     "src/components/tributario/historico/EvolucaoChart.tsx",
+     "src/components/ui/chart.tsx",
+     "src/pages/Asaas.parts.tsx",
+     "src/pages/CentroCustosArvoreOrcadoVsRealizado.tsx",
+     "src/pages/Cobrancas.tsx",
+     "src/pages/benchmarking/BenchmarkResultTabs.tsx",
+     "src/pages/tributario/SimulacaoRegimes.parts.tsx"
+    ]
+   },
    {
     "sha": "27e4cf5",
     "date": "2026-12-09",
@@ -308746,31 +308797,28 @@
      "src/lib/compras/conferencia-pedido.ts",
      "src/lib/compras/conferencia-recebimento.ts"
     ]
-   },
-   {
-    "sha": "23c5f51",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix(migrations): tres migrations do ledger nao rodavam em producao (#843)",
-    "files": [
-     "scripts/integrity/baseline/expected-policies.json",
-     "scripts/integrity/baseline/schema-counts.json",
-     "scripts/security/test-canonical-db-gates.mjs",
-     "supabase/migrations/20261209110000_100_67_policies_to_public_e_tmp_probe.sql",
-     "supabase/migrations/20261209160000_a7_colunas_inexistentes.sql",
-     "supabase/migrations/20261210130000_policies_vocabulario_unico.sql",
-     "supabase/migrations/20261214100200_revoga_execute_confirmar_conciliacao.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/integrity/baseline/schema-counts.json",
-    4
+    3
    ],
    [
     "scripts/security/test-privilege-baseline.sql",
     3
+   ],
+   [
+    "bun.lock",
+    2
+   ],
+   [
+    "package.json",
+    2
+   ],
+   [
+    "src/pages/Cobrancas.tsx",
+    2
    ],
    [
     "src/pages/Conciliacao.tsx",
@@ -308793,55 +308841,43 @@
     2
    ],
    [
-    "bun.lock",
+    "src/components/admin/telemetry/TelemetryCharts.tsx",
     1
    ],
    [
-    "package.json",
+    "src/components/admin/telemetry/weekly-trend/TrendBarChart.tsx",
     1
    ],
    [
-    "src/components/conciliacao/PendenciasConciliacaoCard.tsx",
+    "src/components/analytics/InadimplenciaSegmentada.tsx",
     1
    ],
    [
-    "src/components/conciliacao/__tests__/PendenciasConciliacaoCard.test.tsx",
+    "src/components/bi/BICharts.tsx",
     1
    ],
    [
-    "src/hooks/useAlertasPendenciaConciliacao.ts",
+    "src/components/bi/BIEmpresasTab.tsx",
     1
    ],
    [
-    "supabase/migrations/20261214170000_alertas_pendencia_conciliacao.sql",
+    "src/components/dashboard-empresa/EmpresaCharts.tsx",
     1
    ],
    [
-    "docs/ci/MATRIZ_EDGE_TABELA.md",
+    "src/components/dashboard-receber/ReceberCharts.tsx",
     1
    ],
    [
-    "docs/ci/README.md",
+    "src/components/dashboard/TopCentrosCustoChart.tsx",
     1
    ],
    [
-    "docs/ci/kpi.json",
+    "src/components/dashboard/previsao-ia/PrevisaoIATendencias.tsx",
     1
    ],
    [
-    "src/components/aprovacoes/AuditoriaResetSenha.tsx",
-    1
-   ],
-   [
-    "src/components/aprovacoes/PasswordResetApprovals.tsx",
-    1
-   ],
-   [
-    "src/components/aprovacoes/__tests__/AuditoriaResetSenha.test.tsx",
-    1
-   ],
-   [
-    "src/components/profile/VerificacaoEmailCard.tsx",
+    "src/components/fluxo-caixa/FluxoCaixaBarChart.tsx",
     1
    ]
   ]

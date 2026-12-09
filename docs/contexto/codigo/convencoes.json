@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(deps): recharts 2.10 → 3.11 com migração de tipos (#886)",
    "chore(deps): framer-motion 14.14.0 -> 15.0.2 com bun.lock regenerado no bun 1.3.11 (#873)",
    "feat: alerta de pendência de conciliação — regra que estava só no banco e nunca em produção (#881)",
    "chore(docs): atualiza estado real do CI e das edge functions (122 funções, 130 tabelas) (#872)",
-   "feat: trilha de reset de senha e verificação de e-mail com token em hash (#865)",
-   "fix(ci): baseline de schema reconhece funcao de reset de senha ja aplicada em producao (#877)"
+   "feat: trilha de reset de senha e verificação de e-mail com token em hash (#865)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -1855,7 +1855,7 @@
     "InadimplenciaSegmentada"
    ],
    "export_default": null,
-   "linhas": 317,
+   "linhas": 313,
    "dominio": "components/analytics",
    "hooks_locais": [
     "useInadimplenciaPorRamo",
@@ -8387,7 +8387,7 @@
     "AprendizadoMetricasTab"
    ],
    "export_default": null,
-   "linhas": 208,
+   "linhas": 214,
    "dominio": "components/insights-ia",
    "hooks_locais": [
     "useMetricasAprendizadoIA"
@@ -9292,7 +9292,7 @@
     "SefazAnalytics"
    ],
    "export_default": null,
-   "linhas": 400,
+   "linhas": 402,
    "dominio": "components/nfe",
    "hooks_locais": [],
    "tabelas": [],
@@ -9412,7 +9412,7 @@
     "OrcamentoChartsView"
    ],
    "export_default": null,
-   "linhas": 168,
+   "linhas": 172,
    "dominio": "components/orcamento",
    "hooks_locais": [],
    "tabelas": [],
@@ -10737,7 +10737,7 @@
     "RelatoriosInadimplenciaCard"
    ],
    "export_default": null,
-   "linhas": 120,
+   "linhas": 122,
    "dominio": "components/relatorios",
    "hooks_locais": [],
    "tabelas": [],
@@ -10795,7 +10795,7 @@
     "RelatoriosVisaoGeral"
    ],
    "export_default": null,
-   "linhas": 328,
+   "linhas": 327,
    "dominio": "components/relatorios",
    "hooks_locais": [],
    "tabelas": [],
@@ -12626,7 +12626,7 @@
     "ChartTooltipContent"
    ],
    "export_default": null,
-   "linhas": 328,
+   "linhas": 335,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],

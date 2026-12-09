@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "27e4cf54a2a3780b5540e4c41afdfeac58e71e87",
+  "commit": "793e7aaeebf6f3aeea5c70380d55e0a8d48b61fa",
   "branch": "main",
-  "data_commit": "2026-12-09T21:09:49Z",
+  "data_commit": "2026-12-09T22:48:50Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "793e7aa",
+    "data": "2026-12-09",
+    "assunto": "chore(deps): recharts 2.10 → 3.11 com migração de tipos (#886)"
+   },
    {
     "sha": "27e4cf5",
     "data": "2026-12-09",
@@ -126,14 +131,9 @@
     "sha": "15044e5",
     "data": "2026-12-09",
     "assunto": "fix(asaas): cancelar boleto tambem no Asaas e validar split na criacao de cobranca (#849)"
-   },
-   {
-    "sha": "3d8bdf2",
-    "data": "2026-12-09",
-    "assunto": "fix(front): convenio de 48 digitos, codigo COMPE da conta, empresa nas queries e CBS do cronograma (#848)"
    }
   ],
-  "arquivos_mudados_7d": 974,
+  "arquivos_mudados_7d": 1013,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -149,11 +149,11 @@
    },
    {
     "pasta": "src/pages/tributario",
-    "mudancas": 186
+    "mudancas": 187
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 173
+    "mudancas": 175
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -161,19 +161,19 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 167
+    "mudancas": 168
+   },
+   {
+    "pasta": "src/components/tributario",
+    "mudancas": 127
    },
    {
     "pasta": "src/lib/__tests__",
     "mudancas": 123
    },
    {
-    "pasta": "src/components/tributario",
-    "mudancas": 120
-   },
-   {
     "pasta": "src/components/reforma-tributaria",
-    "mudancas": 104
+    "mudancas": 110
    },
    {
     "pasta": "src/components/contas-receber",
@@ -184,12 +184,12 @@
     "mudancas": 75
    },
    {
-    "pasta": "scripts/integrity/baseline",
-    "mudancas": 60
+    "pasta": "src/components/nfe",
+    "mudancas": 61
    },
    {
-    "pasta": "src/components/nfe",
-    "mudancas": 59
+    "pasta": "scripts/integrity/baseline",
+    "mudancas": 60
    },
    {
     "pasta": "src/components/conciliacao",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 225
+    "commits": 226
    },
    {
     "autor": "Claude",
@@ -309,14 +309,14 @@
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 7
+    "commits": 6
    }
   ]
  },
  "contagens": {
   "arquivos_total": 5025,
   "arquivos_codigo": 3251,
-  "linhas_codigo": 562953,
+  "linhas_codigo": 562969,
   "rotas": 133,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -696,7 +696,7 @@
   },
   "src/components": {
    "arquivos": 1217,
-   "linhas": 201119
+   "linhas": 201135
   },
   "src/config": {
    "arquivos": 3,
