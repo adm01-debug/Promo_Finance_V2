@@ -16,17 +16,12 @@ interface Signatario {
 interface AssinaturaDigitalProps {
   documentoId?: string;
   documentoNome?: string;
-  onAssinaturaConcluida?: (signatarios: Signatario[]) => void;
 }
 
-export function AssinaturaDigital({
-  documentoNome = 'Documento',
-  onAssinaturaConcluida,
-}: AssinaturaDigitalProps) {
+export function AssinaturaDigital({ documentoNome = 'Documento' }: AssinaturaDigitalProps) {
   const [signatarios, setSignatarios] = useState<Signatario[]>([]);
   const [novoNome, setNovoNome] = useState('');
   const [novoEmail, setNovoEmail] = useState('');
-  const [enviando, setEnviando] = useState(false);
 
   const adicionarSignatario = () => {
     if (!novoNome || !novoEmail) {
@@ -40,19 +35,6 @@ export function AssinaturaDigital({
 
   const removerSignatario = (email: string) => {
     setSignatarios((prev) => prev.filter((s) => s.email !== email));
-  };
-
-  const enviarParaAssinatura = async () => {
-    if (signatarios.length === 0) {
-      toast.error('Adicione pelo menos um signatário');
-      return;
-    }
-    setEnviando(true);
-    // Simulação de envio
-    await new Promise((r) => setTimeout(r, 1500));
-    toast.success('Documento enviado para assinatura!');
-    setEnviando(false);
-    onAssinaturaConcluida?.(signatarios);
   };
 
   return (
@@ -119,14 +101,16 @@ export function AssinaturaDigital({
           </div>
         )}
 
-        <Button
-          onClick={enviarParaAssinatura}
-          disabled={enviando || signatarios.length === 0}
-          className="w-full"
-        >
+        {/* Sem provedor de assinatura contratado/integrado: o envio fica desativado
+            em vez de simular sucesso (auditoria 05/12, item 41). */}
+        <Button disabled className="w-full" title="Integração com provedor de assinatura em breve">
           <Send className="h-4 w-4 mr-2" />
-          {enviando ? 'Enviando...' : 'Enviar para Assinatura'}
+          Enviar para Assinatura (em breve)
         </Button>
+        <p className="text-xs text-muted-foreground">
+          O envio para assinatura eletrônica ainda não está integrado a um provedor. Nenhum
+          documento é enviado.
+        </p>
       </CardContent>
     </Card>
   );
