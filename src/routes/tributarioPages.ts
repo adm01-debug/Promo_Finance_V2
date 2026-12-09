@@ -31,6 +31,9 @@ export const AuditoriaCompliancePage = lazy(
   () => import('../pages/tributario/AuditoriaCompliance')
 );
 export const ComparativoRegimesPage = lazy(() => import('../pages/tributario/ComparativoRegimes'));
+export const HistoricoSimulacoesRegimePage = lazy(
+  () => import('../pages/tributario/HistoricoSimulacoesRegime')
+);
 export const ImportacaoXMLPage = lazy(() => import('../pages/tributario/ImportacaoXML'));
 export const SpedExportPage = lazy(() => import('../pages/tributario/SpedExport'));
 export const RelatoriosContabeisPage = lazy(
