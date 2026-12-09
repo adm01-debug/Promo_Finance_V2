@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `15044e507f` · branch `main` · 2026-12-09 05:04 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6dda8a554d` · branch `main` · 2026-12-09 05:25 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5840,7 +5840,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261213110000_rls_admin_escopo_empresa_gate25.sql` |
 | `financeiro` | `supabase/migrations/20261214001000_aposenta_rotulos_app_role.sql` |
 
-## K. Testes como especificação (6529 testes em 661 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6532 testes em 662 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6144,7 +6144,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/components/configuracoes/__tests__/RegrasRoteamentoTab.test.tsx` | 7 | RegrasRoteamentoTab · mostra a regra real com empresa, conta de destino e condição do banco · acusa regra sem conta de destino · persiste o liga/desliga da regra … |
 | `src/components/configuracoes/__tests__/retencao-dados-panel.test.tsx` | 7 | RetencaoDadosPanel · não renderiza nem consulta para quem não é admin global · chama a RPC desenhada para isso e lista as políticas ordenadas · marca retenção indefinida como guarda-para-sempre e conta no resumo … |
 | `src/components/contabilidade/__tests__/ImportLancamentosCSVDialog.guarda.test.tsx` | 7 | ImportLancamentosCSVDialog — trabalho não salvo · upload é limpo; preview marca trabalho não salvo (N-124) · Escape no preview pede confirmação e só descarta ao confirmar (N-129) · Voltar do browser no preview pede confirmação antes de descartar (N-125, N-129) … |
-| … +361 linhas — lista completa em `context.json` | | |
+| … +362 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

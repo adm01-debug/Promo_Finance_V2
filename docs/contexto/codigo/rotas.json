@@ -2467,8 +2467,10 @@
     "useEffect",
     "useMotionValue",
     "useNavigate",
+    "usePrefersReducedMotion",
     "useSpring",
     "useState",
+    "useSyncExternalStore",
     "useTransform",
     "useWebAuthn"
    ],
@@ -2477,6 +2479,7 @@
     "useAuthPage",
     "useAuthValidation",
     "useDeviceDetection",
+    "usePrefersReducedMotion",
     "useWebAuthn"
    ],
    "tabelas": [
@@ -2511,7 +2514,7 @@
     "button",
     "progressbar"
    ],
-   "arquivos_puxados": 39
+   "arquivos_puxados": 40
   },
   {
    "protegida": false,

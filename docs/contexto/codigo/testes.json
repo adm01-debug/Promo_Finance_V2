@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 863,
+ "total": 864,
  "por_tipo": {
   "contrato": 14,
   "e2e": 39,
   "pytest": 31,
-  "unit": 769
+  "unit": 770
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 573
+   "arquivos": 574
   },
   {
    "padrao": "outro",
@@ -1690,6 +1690,15 @@
     "src/components/dashboard/DashboardFiltersHeader.tsx"
    ],
    "casos": 1
+  },
+  {
+   "arquivo": "src/components/effects/__tests__/BlurText.test.tsx",
+   "tipo": "unit",
+   "linhas": 25,
+   "testa": [
+    "src/components/effects/BlurText.tsx"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/components/empresas/__tests__/EmpresaForm.test.tsx",
@@ -8109,6 +8118,7 @@
   "src/components/dashboard/DashboardConfigDialog.tsx": 1,
   "src/components/dashboard/DashboardExecutivo.tsx": 1,
   "src/components/dashboard/DashboardFiltersHeader.tsx": 1,
+  "src/components/effects/BlurText.tsx": 1,
   "src/components/empresa/EmpresaScopeBar.tsx": 1,
   "src/components/empresas/EmpresaForm.tsx": 1,
   "src/components/empresas/EmpresaHeroKPI.tsx": 1,

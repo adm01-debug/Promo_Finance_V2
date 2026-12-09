@@ -4351,6 +4351,9 @@
    "src/components/ui/card.tsx",
    "src/components/ui/input.tsx"
   ],
+  "src/components/effects/BlurText.tsx": [
+   "src/hooks/usePrefersReducedMotion.ts"
+  ],
   "src/components/empresa/EmpresaActionPicker.tsx": [
    "src/components/empresa/EmpresaBadge.tsx",
    "src/contexts/useEmpresaScope.ts",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "15044e507f0a14ce15b4a6853f81d3681897822f",
+  "commit": "6dda8a554da4f9d6b49bc31b9a80a90e232ebd15",
   "branch": "main",
-  "data_commit": "2026-12-09T01:54:55-03:00",
+  "data_commit": "2026-12-09T02:20:57-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "6dda8a5",
+    "data": "2026-12-09",
+    "assunto": "fix(a11y): login respeita reduzir movimento e remove stub de background sync do service worker (#851)"
+   },
    {
     "sha": "15044e5",
     "data": "2026-12-09",
@@ -126,14 +131,9 @@
     "sha": "b30e09e",
     "data": "2026-12-07",
     "assunto": "feat: regime tributário e reduções CBS/IBS por empresa em Incentivos Fiscais (#821)"
-   },
-   {
-    "sha": "69a7340",
-    "data": "2026-12-07",
-    "assunto": "feat: aba Grupos SSO dos usuários (leitura) em Admin SSO (#823)"
    }
   ],
-  "arquivos_mudados_7d": 1439,
+  "arquivos_mudados_7d": 1441,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 119
+    "mudancas": 118
    },
    {
     "pasta": "src/components/tributario",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4881,
-  "arquivos_codigo": 3117,
-  "linhas_codigo": 541642,
+  "arquivos_total": 4882,
+  "arquivos_codigo": 3118,
+  "linhas_codigo": 541665,
   "rotas": 132,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 338,
   "migrations": 1212,
   "cron_jobs": 35,
-  "testes": 863,
+  "testes": 864,
   "workflows": 20,
   "scripts": 134,
   "docs_md": 245
@@ -524,7 +524,7 @@
   },
   "public/sw.js": {
    "arquivos": 1,
-   "linhas": 266
+   "linhas": 253
   },
   "scripts/a11y": {
    "arquivos": 2,
@@ -695,8 +695,8 @@
    "linhas": 190
   },
   "src/components": {
-   "arquivos": 1174,
-   "linhas": 193403
+   "arquivos": 1175,
+   "linhas": 193439
   },
   "src/config": {
    "arquivos": 3,
@@ -867,7 +867,7 @@
  ],
  "qualidade": {
   "any": 409,
-  "console_log": 251,
+  "console_log": 249,
   "ts_ignore": 2,
   "eslint_disable": 1,
   "todos": 11,

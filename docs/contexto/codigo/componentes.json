@@ -7274,9 +7274,11 @@
     "BlurTextProps"
    ],
    "export_default": "BlurText",
-   "linhas": 132,
+   "linhas": 143,
    "dominio": "components/effects",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "usePrefersReducedMotion"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,

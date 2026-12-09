@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `15044e507f0a14ce15b4a6853f81d3681897822f` (2026-12-09T01:54:55-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6dda8a554da4f9d6b49bc31b9a80a90e232ebd15` (2026-12-09T02:20:57-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2974), SQL (1298), Markdown (245), JSON (102), JavaScript (100), Python (46), Shell (29), YAML (26)
+- linguagens: TypeScript (2975), SQL (1298), Markdown (245), JSON (102), JavaScript (100), Python (46), Shell (29), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4881 |
-| arquivos_codigo | 3117 |
-| linhas_codigo | 541642 |
+| arquivos_total | 4882 |
+| arquivos_codigo | 3118 |
+| linhas_codigo | 541665 |
 | rotas | 132 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 338 |
 | migrations | 1212 |
 | cron_jobs | 35 |
-| testes | 863 |
+| testes | 864 |
 | workflows | 20 |
 | scripts | 134 |
 | docs_md | 245 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (832), src/pages (216), src/hooks (3)
 - hooks: src/hooks (287), src/components (28), src/pages (5)
 - servicos_logica: src/lib (307), scripts/graphify (7), src/integrations (3)
-- testes: co-localizado (__tests__) (573), outro (141), co-localizado (*.test) (101)
+- testes: co-localizado (__tests__) (574), outro (141), co-localizado (*.test) (101)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/integrity (23), scripts/security (20), scripts/ci (19)
@@ -664,6 +664,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-09 `6dda8a5` fix(a11y): login respeita reduzir movimento e remove stub de background sync do service worker (#851)
 - 2026-12-09 `15044e5` fix(asaas): cancelar boleto tambem no Asaas e validar split na criacao de cobranca (#849)
 - 2026-12-09 `3d8bdf2` fix(front): convenio de 48 digitos, codigo COMPE da conta, empresa nas queries e CBS do cronograma (#848)
 - 2026-12-09 `d890ed3` chore(docs): alinha docs ao codigo (n8n, openapi, HOTFIX, TESTING, FUNCIONALIDADES, matriz de contratos) (#847)
@@ -678,7 +679,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-08 `e97d743` fix(migrations): renumera 3 migrations fora de ordem após o máximo do ledger de produção (#839)
 - 2026-12-08 `b64a735` fix(contas-pagar): fecha as sete revisoes do RB-009 e valida o envelope pelo promo-tarefas 0.4.0 (#836)
 - 2026-12-08 `b245d18` feat(contas-pagar): pedido de pagamento do Supply vira conta a pagar por parcela, com gatilho e crédito (RB-009, lote Fi
-- 2026-12-08 `cfe3e38` fix(ci): baseline de integridade inclui as tabelas de alçada e chave PIX da #772 (#837)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

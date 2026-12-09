@@ -3694,13 +3694,15 @@
   {
    "modulo": "components/effects",
    "arquivos": 2,
-   "testes": 0,
-   "linhas": 154,
+   "testes": 1,
+   "linhas": 165,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 2,
-   "hooks_locais": [],
+   "hooks_locais": [
+    "usePrefersReducedMotion"
+   ],
    "hooks_definidos": [],
    "edges": [],
    "tabelas": [],
@@ -3718,7 +3720,9 @@
    "importado_por_outros_modulos": [
     "pages"
    ],
-   "depende_de_modulos": [],
+   "depende_de_modulos": [
+    "hooks"
+   ],
    "pacotes_externos": [
     "framer-motion"
    ]
@@ -9120,6 +9124,7 @@
     "components/dashboard",
     "components/dashboard-receber",
     "components/demonstrativos",
+    "components/effects",
     "components/empresas",
     "components/expert",
     "components/filters",

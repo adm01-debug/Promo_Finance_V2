@@ -6120,8 +6120,9 @@
     "useSyncExternalStore"
    ],
    "canais_realtime": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_arquivos": [
+    "src/components/effects/BlurText.tsx",
     "src/components/layout/MainLayout.tsx",
     "src/components/layout/transitions/useTransition.ts",
     "src/components/motion/AnimatedNumber.tsx"
