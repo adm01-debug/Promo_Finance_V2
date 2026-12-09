@@ -73,6 +73,7 @@ vi.mock('@/hooks/useEmpresas', () => ({
   useAllEmpresas: falha,
   useExcluirEmpresa: mutacao,
   useReativarEmpresa: mutacao,
+  useDefinirEmpresaPadrao: mutacao,
 }));
 vi.mock('@/hooks/useAuditoriaIA', () => ({ useAuditoriaIA: falha }));
 vi.mock('@/components/auth/ProtectedRoute', () => ({
