@@ -455,8 +455,8 @@ verify_jwt = true
 [functions.convidar-contador]
 verify_jwt = true
 
-# verify_jwt=false: despachante da outbox chamado pelo cron (kit do promo-tarefas, RB-004); a autenticacao e' o cabecalho x-cron-secret conferido em tempo constante (funcao iguais() em _shared/promo-tarefas/eventos.ts) antes de qualquer leitura da fila; sem CRON_SECRET responde 500 e nao despacha nada.
-[functions.eventos-despacho]
+# verify_jwt=false: despachante da outbox chamado pelo cron (copia vendor do kit promo-tarefas 0.4.0, RB-004); a autenticacao e' o cabecalho x-cron-secret conferido em tempo constante (funcao iguais() em _shared/promo-tarefas/eventos.ts) antes de qualquer leitura da fila; sem PROMO_EVENTOS_CRON_SECRET responde 500 e nao despacha nada.
+[functions.eventos-despachante]
 verify_jwt = false
 
 # verify_jwt=false: recebedor de eventos de outros sistemas (kit do promo-tarefas, RB-004/RB-009); a autenticação é a assinatura HMAC (x-webhook-signature + x-timestamp, segredo PROMO_EVENTOS_WEBHOOK_SECRETS) conferida antes de ler o corpo; sem segredo recusa tudo.
