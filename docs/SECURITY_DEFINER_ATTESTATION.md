@@ -145,6 +145,22 @@ privilégios elevados. Todas expostas somente à role `admin` via
 **Roles:** service_role (executado por `pg_cron`). Leitura via
 `get_cron_*` liberada a `authenticated` com guard `has_role('admin')`.
 
+**Painel "Banco" (SRE Command Center):** `gate_25..35`, `drop_old_partitions`,
+`run_daily_cleanup_with_logging` e `backfill_empresa_id` seguem só para
+`service_role`. O front as alcança por wrappers que exigem `has_role('admin')`
+no corpo: `get_db_gate_findings(p_gate)` (lista fechada de gates),
+`admin_tabelas_particionadas()`, `admin_preview_drop_old_partitions()`
+(somente leitura), `admin_drop_old_partitions()` (confirmação = nome da
+tabela), `admin_run_daily_cleanup()` e `admin_backfill_empresa_id()`
+(`_dry_run` verdadeiro por padrão; aplicar exige `APLICAR`). Execuções que
+alteram dado ficam em `cron_job_logs` (`job_name` `admin_*`).
+
+**`internal_job_secret()`:** função interna que devolve o segredo do header
+`x-cron-secret` dos jobs `net.http_post`. ACL em produção
+(`{postgres=X/postgres,service_role=X/postgres}`): sem EXECUTE para
+`PUBLIC`, `anon` e `authenticated`. Não tem wrapper nem uso no front, e não
+deve ter — expô-la entregaria o segredo dos jobs a qualquer usuário logado.
+
 ---
 
 ### 9. Integrações (Asaas / Bitrix / UAPI / Webhooks)
