@@ -9,6 +9,8 @@ import { useAuth } from '@/hooks/useAuth';
 import { logger } from '@/lib/logger';
 import { SLOPanel } from '@/components/admin/SLOPanel';
 import { IsolamentoTenantPanel } from '@/components/admin/IsolamentoTenantPanel';
+import { DbGatesPanel } from '@/components/admin/DbGatesPanel';
+import { ManutencaoBancoPanel } from '@/components/admin/ManutencaoBancoPanel';
 import { VigiaSaudePanel } from '@/components/admin/VigiaSaudePanel';
 
 // Consolida em uma única visão SRE (SLO, Edge, Telemetria) — item #17 do plano.
@@ -16,7 +18,7 @@ const AdminSystemHealth = lazy(() => import('@/pages/AdminSystemHealth'));
 const AdminEdgeHealth = lazy(() => import('@/pages/AdminEdgeHealth'));
 const AdminTelemetria = lazy(() => import('@/pages/AdminTelemetria'));
 
-type TabKey = 'slo' | 'system' | 'edge' | 'telemetry' | 'isolamento';
+type TabKey = 'slo' | 'system' | 'edge' | 'telemetry' | 'isolamento' | 'banco';
 
 const TAB_META: Record<TabKey, { label: string; icon: typeof Activity; description: string }> = {
   slo: {
@@ -39,6 +41,11 @@ const TAB_META: Record<TabKey, { label: string; icon: typeof Activity; descripti
     label: 'Isolamento',
     icon: ShieldCheck,
     description: 'Furos de isolamento entre empresas apontados pelo banco',
+  },
+  banco: {
+    label: 'Banco',
+    icon: Database,
+    description: 'Gates de segurança do banco e manutenção administrativa',
   },
 };
 
@@ -110,7 +117,7 @@ export default function SRECommandCenter() {
       </header>
 
       <Tabs value={tab} onValueChange={handleTabChange} className="space-y-4">
-        <TabsList className="grid grid-cols-2 md:grid-cols-5 w-full">
+        <TabsList className="grid grid-cols-2 md:grid-cols-6 w-full">
           {(Object.keys(TAB_META) as TabKey[]).map((key) => {
             const Icon = TAB_META[key].icon;
             return (
@@ -155,6 +162,11 @@ export default function SRECommandCenter() {
 
         <TabsContent value="isolamento">
           <IsolamentoTenantPanel />
+        </TabsContent>
+
+        <TabsContent value="banco" className="space-y-4">
+          <DbGatesPanel />
+          <ManutencaoBancoPanel />
         </TabsContent>
       </Tabs>
     </div>

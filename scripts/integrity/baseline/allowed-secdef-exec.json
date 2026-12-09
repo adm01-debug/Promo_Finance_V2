@@ -1,6 +1,11 @@
 {
   "anon": ["is_user_locked", "resolve_sso_providers_for_domain"],
   "authenticated": [
+    "admin_backfill_empresa_id",
+    "admin_drop_old_partitions",
+    "admin_preview_drop_old_partitions",
+    "admin_run_daily_cleanup",
+    "admin_tabelas_particionadas",
     "auditar_acessos_cross_tenant",
     "cancelar_nfe_estornar_xml_destacado",
     "definir_empresa_padrao",
@@ -15,6 +20,7 @@
     "get_cobertura_fiscal_uf",
     "get_cron_jobs",
     "get_cron_run_history",
+    "get_db_gate_findings",
     "get_frontend_error_groups",
     "get_frontend_error_occurrences",
     "get_integrity_alerts",
