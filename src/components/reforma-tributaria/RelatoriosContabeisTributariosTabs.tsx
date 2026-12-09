@@ -257,7 +257,7 @@ export function RelatoriosContabeisTributariosTabs({
                     cx="50%"
                     cy="50%"
                     labelLine={false}
-                    label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}
+                    label={({ name, percent }) => `${name} ${((percent ?? 0) * 100).toFixed(0)}%`}
                     outerRadius={100}
                     dataKey="value"
                   >
@@ -268,7 +268,7 @@ export function RelatoriosContabeisTributariosTabs({
                       />
                     ))}
                   </Pie>
-                  <Tooltip formatter={(value: number) => formatCurrency(value)} />
+                  <Tooltip formatter={(value) => formatCurrency(Number(value))} />
                 </RePieChart>
               </ResponsiveContainer>
             </CardContent>
@@ -288,7 +288,7 @@ export function RelatoriosContabeisTributariosTabs({
                 <CartesianGrid strokeDasharray="3 3" />
                 <XAxis dataKey="competencia" />
                 <YAxis tickFormatter={(v) => `${(v / 1000).toFixed(0)}k`} />
-                <Tooltip formatter={(value: number) => formatCurrency(value)} />
+                <Tooltip formatter={(value) => formatCurrency(Number(value))} />
                 <Legend />
                 <Bar dataKey="cbs" name="CBS" stackId="a" fill={CORES_GRAFICO[0]} />
                 <Bar dataKey="ibs" name="IBS" stackId="a" fill={CORES_GRAFICO[1]} />

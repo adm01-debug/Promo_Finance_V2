@@ -326,7 +326,7 @@ export function GestorCreditosTributarios({
                     cy="50%"
                     labelLine={false}
                     label={({ name, percent }) =>
-                      `${name.split(' ')[0]} ${(percent * 100).toFixed(0)}%`
+                      `${(name ?? '').split(' ')[0]} ${((percent ?? 0) * 100).toFixed(0)}%`
                     }
                     outerRadius={80}
                     dataKey="value"
@@ -335,7 +335,7 @@ export function GestorCreditosTributarios({
                       <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                     ))}
                   </Pie>
-                  <Tooltip formatter={(value: number) => formatCurrency(value)} />
+                  <Tooltip formatter={(value) => formatCurrency(Number(value))} />
                 </PieChart>
               </ResponsiveContainer>
             ) : (
@@ -359,7 +359,7 @@ export function GestorCreditosTributarios({
                   <CartesianGrid strokeDasharray="3 3" />
                   <XAxis dataKey="mes" />
                   <YAxis tickFormatter={(v) => `${(v / 1000).toFixed(0)}k`} />
-                  <Tooltip formatter={(value: number) => formatCurrency(value)} />
+                  <Tooltip formatter={(value) => formatCurrency(Number(value))} />
                   <Legend />
                   <Bar dataKey="cbsCreditos" name="CBS" fill="hsl(var(--primary))" />
                   <Bar dataKey="ibsCreditos" name="IBS" fill="hsl(var(--chart-2))" />
