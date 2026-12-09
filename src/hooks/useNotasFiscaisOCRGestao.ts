@@ -14,7 +14,14 @@ interface AlvoNF {
  */
 const SEM_PERMISSAO = 'Sem permissão para esta operação ou nota não encontrada';
 
-/** Corrige os campos principais de uma NF processada por OCR. */
+/**
+ * Corrige os campos principais de uma NF processada por OCR.
+ *
+ * `dados` e o jsonb `dados_extraidos` inteiro, ja mesclado por
+ * `atualizacaoDaNota`: a migration A7 dropou as colunas por campo, e o payload
+ * antigo (numero, serie, valor_icms, ...) nao tinha mais nenhuma coluna
+ * existente — toda correcao de nota era descartada.
+ */
 export function useAtualizarNotaFiscalOCR() {
   const queryClient = useQueryClient();
   return useMutation({

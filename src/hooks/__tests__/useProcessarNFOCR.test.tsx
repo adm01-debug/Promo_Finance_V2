@@ -43,6 +43,38 @@ describe('useListaNotasFiscaisOCR', () => {
     expect(order).toHaveBeenCalledWith('created_at', { ascending: false });
   });
 
+  it('não nomeia colunas no select: a lista pedia 16 que a migration A7 dropou (42703)', async () => {
+    const select = vi.fn();
+    const limit = vi.fn().mockResolvedValue({ data: [], error: null });
+    select.mockReturnValue({ eq: () => ({ order: () => ({ limit }) }) });
+    mockFrom.mockReturnValue({ select });
+    const { result } = renderHook(() => useListaNotasFiscaisOCR('e1'), { wrapper: wrapper() });
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+    expect(select).toHaveBeenCalledWith('*');
+    const pedido = String(select.mock.calls[0][0]);
+    for (const dropada of [
+      'chave_acesso',
+      'numero',
+      'serie',
+      'cnpj_emitente',
+      'nome_emitente',
+      'emitente_cnpj',
+      'emitente_nome',
+      'cnpj_destinatario',
+      'nome_destinatario',
+      'valor_total',
+      'valor_icms',
+      'valor_pis',
+      'valor_cofins',
+      'valor_ipi',
+      'data_emissao',
+      'itens',
+      'xml_raw',
+    ]) {
+      expect(pedido).not.toContain(dropada);
+    }
+  });
+
   it('propaga erro do Supabase', async () => {
     const limit = vi.fn().mockResolvedValue({ data: null, error: new Error('rls') });
     mockFrom.mockReturnValue({

@@ -45,30 +45,29 @@ vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 import { toast } from 'sonner';
 import { NotasFiscaisOCRLista } from '../NotasFiscaisOCRLista';
 
+// Esquema real da tabela depois de 20261209160000_a7_colunas_inexistentes: o
+// conteúdo da nota vive todo em `dados_extraidos`.
 const nota = (over: Record<string, unknown> = {}) => ({
   id: 'n1',
   empresa_id: 'e1',
-  numero: '121',
-  serie: '1',
-  chave_acesso: null,
-  nome_emitente: 'Metalúrgica SP',
-  cnpj_emitente: '12345678000190',
-  nome_destinatario: null,
-  cnpj_destinatario: null,
-  emitente_nome: null,
-  emitente_cnpj: null,
-  valor_total: 48500,
-  valor_icms: 8730,
-  valor_pis: null,
-  valor_cofins: null,
-  valor_ipi: null,
-  data_emissao: '2026-06-15',
-  itens: [{ descricao: 'Chapa de aço', quantidade: 3, valor_total: 100 }],
   status: 'processada',
   arquivo_nome: 'nf121.pdf',
+  arquivo_tipo: 'application/pdf',
   arquivo_url: 'https://files.example.com/nf121.pdf',
-  dados_extraidos: {},
+  conta_pagar_id: null,
+  criado_por: null,
+  dados_extraidos: {
+    numero_nf: '121',
+    serie: '1',
+    razao_social_emissor: 'Metalúrgica SP',
+    cnpj_emissor: '12345678000190',
+    valor_total: 48500,
+    data_emissao: '2026-06-15',
+    impostos: { icms: 8730 },
+    itens: [{ descricao: 'Chapa de aço', quantidade: 3, valor_total: 100 }],
+  },
   erro_mensagem: null,
+  mensagem_erro: null,
   created_at: '2026-06-15T10:00:00Z',
   updated_at: '2026-06-15T10:00:00Z',
   ...over,
@@ -119,7 +118,7 @@ describe('NotasFiscaisOCRLista', () => {
   });
 
   it('mostra status de erro e a mensagem de erro na linha', async () => {
-    m.rows = [nota({ status: 'erro', erro_mensagem: 'IA indisponível' })];
+    m.rows = [nota({ status: 'erro', mensagem_erro: 'IA indisponível' })];
     renderLista();
     expect(await screen.findByText('IA indisponível')).toBeInTheDocument();
     expect(screen.getByText('Erro')).toBeInTheDocument();
@@ -149,7 +148,20 @@ describe('NotasFiscaisOCRLista', () => {
     await user.click(screen.getByRole('button', { name: 'Salvar correções' }));
     await waitFor(() => expect(toast.success).toHaveBeenCalledWith('Nota fiscal atualizada'));
     const upd = m.calls.find((c) => c.op === 'update');
-    expect(upd?.payload).toMatchObject({ numero: '999', valor_total: 48500 });
+    // O UPDATE é uma mesclagem de `dados_extraidos`: não há mais coluna por
+    // campo, e o payload antigo (numero, valor_total, ...) não gravava nada.
+    expect(upd?.payload).toEqual({
+      dados_extraidos: {
+        numero_nf: '999',
+        serie: '1',
+        razao_social_emissor: 'Metalúrgica SP',
+        cnpj_emissor: '12345678000190',
+        valor_total: 48500,
+        data_emissao: '2026-06-15',
+        impostos: { icms: 8730 },
+        itens: [{ descricao: 'Chapa de aço', quantidade: 3, valor_total: 100 }],
+      },
+    });
     expect(upd?.eq).toEqual([
       ['id', 'n1'],
       ['empresa_id', 'e1'],
