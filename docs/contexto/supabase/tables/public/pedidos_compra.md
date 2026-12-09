@@ -56,6 +56,7 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
+| idx_pedidos_compra_aprovado_por | btree | aprovado_por | não | sim |  | `CREATE INDEX idx_pedidos_compra_aprovado_por ON public.pedidos_compra USING btree (aprovado_por)` |
 | idx_pedidos_compra_centro_custo_id | btree | centro_custo_id | não | sim |  | `CREATE INDEX idx_pedidos_compra_centro_custo_id ON public.pedidos_compra USING btree (centro_custo_id)` |
 | idx_pedidos_compra_empresa_id | btree | empresa_id | não | sim |  | `CREATE INDEX idx_pedidos_compra_empresa_id ON public.pedidos_compra USING btree (empresa_id)` |
 | idx_pedidos_compra_fornecedor_id_fk | btree | fornecedor_id | não | sim |  | `CREATE INDEX idx_pedidos_compra_fornecedor_id_fk ON public.pedidos_compra USING btree (fornecedor_id)` |
@@ -72,7 +73,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(empresa_id IN ( SELECT user_empresas.empresa_id    FROM user_empresas   WHERE ((user_empresas.user_id = ( SELECT auth.uid() AS uid)) AND (user_empresas.ativo = true))))` |
+| USING | `empresa_acessivel(empresa_id)` |
 | WITH CHECK |  |
 
 ### `pedidos_compra_financeiro_insert`
@@ -91,7 +92,7 @@
 |---|---|
 | comando | UPDATE |
 | tipo | PERMISSIVE |
-| roles | public |
+| roles | authenticated |
 | USING | `(has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role]) AND empresa_acessivel(empresa_id))` |
 | WITH CHECK | `(has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role]) AND empresa_acessivel(empresa_id))` |
 
@@ -107,5 +108,5 @@
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | DELETE, INSERT, SELECT, UPDATE |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

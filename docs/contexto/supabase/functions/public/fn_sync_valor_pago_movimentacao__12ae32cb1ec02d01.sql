@@ -13,14 +13,6 @@ DECLARE
   v_id UUID;
   v_emp UUID;
 BEGIN
-  -- Tenant: conta_pagar_id/conta_receber_id podem apontar para título de
-  -- outra empresa e o UPDATE SECURITY DEFINER ignoraria a RLS — valida a
-  -- empresa do vínculo antes de tocar no título (mesma regra da seção 3).
-  -- NEW é indefinido em DELETE e OLD em INSERT — qualquer referência
-  -- cruzada aborta o gatilho, então tudo é resolvido por TG_OP. Cada vínculo
-  -- carrega a empresa do seu lado: num UPDATE que transfere a movimentação
-  -- entre empresas junto com o título, o vínculo antigo valida contra
-  -- OLD.empresa_id e o novo contra NEW.empresa_id.
   IF TG_OP = 'DELETE' THEN
     v_cp_pairs := ARRAY[[OLD.conta_pagar_id, OLD.empresa_id]];
     v_cr_pairs := ARRAY[[OLD.conta_receber_id, OLD.empresa_id]];
@@ -32,7 +24,6 @@ BEGIN
     v_cr_pairs := ARRAY[[NEW.conta_receber_id, NEW.empresa_id]];
   END IF;
 
-  -- Atualizar valor_pago em contas_pagar
   FOREACH v_pair SLICE 1 IN ARRAY v_cp_pairs LOOP
     v_id := v_pair[1];
     v_emp := v_pair[2];
@@ -43,23 +34,36 @@ BEGIN
       RAISE EXCEPTION 'movimentacao vinculada a conta_pagar de outra empresa (%)', v_emp;
     END IF;
 
-    SELECT COALESCE(SUM(valor), 0) INTO v_total
-    FROM movimentacoes WHERE conta_pagar_id = v_id AND deleted_at IS NULL;
+    -- Só saída paga conta a pagar; entrada vinculada a CP não reduz a dívida.
+    SELECT COALESCE(SUM(valor), 0)
+      + COALESCE((SELECT valor_ajuste_conciliacao FROM contas_pagar WHERE id = v_id), 0)
+      INTO v_total
+    FROM movimentacoes
+    WHERE conta_pagar_id = v_id AND deleted_at IS NULL AND tipo = 'saida';
 
     SELECT valor INTO v_valor_conta FROM contas_pagar WHERE id = v_id;
 
     UPDATE contas_pagar SET
       valor_pago = v_total,
       status = CASE
+        WHEN status = 'cancelado' THEN 'cancelado'
         WHEN v_total >= v_valor_conta THEN 'pago'
         WHEN v_total > 0 THEN 'parcial'
+        WHEN status = 'vencido' THEN 'vencido'
         ELSE 'pendente'
       END,
-      data_pagamento = CASE WHEN v_total >= v_valor_conta THEN CURRENT_DATE ELSE NULL END
+      data_pagamento = CASE
+        WHEN v_total >= v_valor_conta THEN
+          COALESCE(
+            (SELECT max(data_movimentacao) FROM movimentacoes
+              WHERE conta_pagar_id = v_id AND deleted_at IS NULL AND tipo = 'saida'),
+            (now() AT TIME ZONE 'America/Sao_Paulo')::date
+          )
+        ELSE data_pagamento
+      END
     WHERE id = v_id;
   END LOOP;
 
-  -- Atualizar valor_recebido em contas_receber
   FOREACH v_pair SLICE 1 IN ARRAY v_cr_pairs LOOP
     v_id := v_pair[1];
     v_emp := v_pair[2];
@@ -70,19 +74,33 @@ BEGIN
       RAISE EXCEPTION 'movimentacao vinculada a conta_receber de outra empresa (%)', v_emp;
     END IF;
 
-    SELECT COALESCE(SUM(valor), 0) INTO v_total
-    FROM movimentacoes WHERE conta_receber_id = v_id AND deleted_at IS NULL;
+    SELECT COALESCE(SUM(valor), 0)
+      + COALESCE((SELECT valor_ajuste_conciliacao FROM contas_receber WHERE id = v_id), 0)
+      INTO v_total
+    FROM movimentacoes
+    WHERE conta_receber_id = v_id AND deleted_at IS NULL AND tipo = 'entrada';
 
     SELECT valor INTO v_valor_conta FROM contas_receber WHERE id = v_id;
 
     UPDATE contas_receber SET
       valor_recebido = v_total,
       status = CASE
+        WHEN status = 'cancelado' THEN 'cancelado'
+        WHEN status = 'em_acordo' THEN 'em_acordo'
         WHEN v_total >= v_valor_conta THEN 'pago'
         WHEN v_total > 0 THEN 'parcial'
+        WHEN status = 'vencido' THEN 'vencido'
         ELSE 'pendente'
       END,
-      data_recebimento = CASE WHEN v_total >= v_valor_conta THEN CURRENT_DATE ELSE NULL END
+      data_recebimento = CASE
+        WHEN v_total >= v_valor_conta THEN
+          COALESCE(
+            (SELECT max(data_movimentacao) FROM movimentacoes
+              WHERE conta_receber_id = v_id AND deleted_at IS NULL AND tipo = 'entrada'),
+            (now() AT TIME ZONE 'America/Sao_Paulo')::date
+          )
+        ELSE data_recebimento
+      END
     WHERE id = v_id;
   END LOOP;
 

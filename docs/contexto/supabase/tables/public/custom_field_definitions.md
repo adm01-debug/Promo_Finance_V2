@@ -52,6 +52,7 @@
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | custom_field_definitions_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX custom_field_definitions_pkey ON public.custom_field_definitions USING btree (id)` |
+| idx_custom_field_definitions_empresa | btree | empresa_id | não | sim |  | `CREATE INDEX idx_custom_field_definitions_empresa ON public.custom_field_definitions USING btree (empresa_id)` |
 | idx_custom_field_definitions_empresa_id | btree | empresa_id | não | sim |  | `CREATE INDEX idx_custom_field_definitions_empresa_id ON public.custom_field_definitions USING btree (empresa_id)` |
 
 
@@ -64,8 +65,8 @@
 | comando | ALL |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR (empresa_id IN ( SELECT ue.empresa_id    FROM user_empresas ue   WHERE ((ue.user_id = ( SELECT auth.uid() AS uid)) AND (ue.ativo = true)))))` |
-| WITH CHECK | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR (empresa_id IN ( SELECT ue.empresa_id    FROM user_empresas ue   WHERE ((ue.user_id = ( SELECT auth.uid() AS uid)) AND (ue.ativo = true)))))` |
+| USING | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR empresa_acessivel(empresa_id))` |
+| WITH CHECK | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR empresa_acessivel(empresa_id))` |
 
 
 ## Triggers
@@ -79,5 +80,5 @@
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | DELETE, INSERT, SELECT, UPDATE |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

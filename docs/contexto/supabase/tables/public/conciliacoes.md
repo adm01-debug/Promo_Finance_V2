@@ -35,6 +35,7 @@
 |---|---|---|---|---|---|
 | conciliacoes_conta_bancaria_id_fkey | FOREIGN KEY | `FOREIGN KEY (conta_bancaria_id) REFERENCES contas_bancarias(id)` | NO ACTION | NO ACTION | sim |
 | conciliacoes_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
+| fk_conciliacoes_empresa | FOREIGN KEY | `FOREIGN KEY (empresa_id) REFERENCES empresas(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 
 
 ## Índices
@@ -76,8 +77,8 @@
 | comando | ALL |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(( SELECT auth.uid() AS uid) = user_id)` |
-| WITH CHECK | `(( SELECT auth.uid() AS uid) = user_id)` |
+| USING | `((user_id = ( SELECT auth.uid() AS uid)) AND empresa_acessivel(empresa_id))` |
+| WITH CHECK | `((user_id = ( SELECT auth.uid() AS uid)) AND empresa_acessivel(empresa_id) AND has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role]))` |
 
 
 ## Triggers
@@ -89,5 +90,5 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | DELETE, INSERT, SELECT, UPDATE |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

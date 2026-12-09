@@ -56,9 +56,13 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
+| public.asaas_transfers | asaas_transfers_fornecedor_id_fkey | fornecedor_id | NO ACTION |
 | public.contas_pagar | contas_pagar_fornecedor_id_fkey | fornecedor_id | SET NULL |
 | public.contratos | contratos_fornecedor_id_fkey | fornecedor_id | SET NULL |
 | public.creditos_tributarios | creditos_tributarios_fornecedor_id_fkey | fornecedor_id | SET NULL |
+| public.fornecedor_chaves_pix | fornecedor_chaves_pix_fornecedor_id_fkey | fornecedor_id | RESTRICT |
+| public.fornecedor_creditos | fornecedor_creditos_fornecedor_id_fkey | fornecedor_id | NO ACTION |
+| public.pagamento_solicitado_parcelas | pagamento_solicitado_parcelas_fornecedor_id_fkey | fornecedor_id | NO ACTION |
 | public.pedidos_compra | pedidos_compra_fornecedor_id_fkey | fornecedor_id | NO ACTION |
 
 
@@ -108,5 +112,5 @@
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | DELETE, INSERT, SELECT, UPDATE |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

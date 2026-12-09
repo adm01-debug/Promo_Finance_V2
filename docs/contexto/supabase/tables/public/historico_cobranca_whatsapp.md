@@ -30,6 +30,8 @@
 | 10 | `enviado_em` | `timestamp with time zone` | sim |  |  | Dicionário estrutural da coluna enviado_em em public.historico_cobranca_whatsapp. Papel funcional indicado pelo identificador: enviado_em; o catálogo não especifica significado adicional. Tipo: timestamp with time zone. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Instante temporal com fuso; PostgreSQL não preserva o nome original do fuso. Comentário anterior no catálogo: nenhum |
 | 11 | `ia_proxima_acao` | `text` | sim |  |  | Dicionário estrutural da coluna ia_proxima_acao em public.historico_cobranca_whatsapp. Papel funcional indicado pelo identificador: ia_proxima_acao; o catálogo não especifica significado adicional. Tipo: text. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum |
 | 12 | `ia_resumo` | `text` | sim |  |  | Dicionário estrutural da coluna ia_resumo em public.historico_cobranca_whatsapp. Papel funcional indicado pelo identificador: ia_resumo; o catálogo não especifica significado adicional. Tipo: text. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum |
+| 13 | `ia_sentimento` | `text` | sim |  |  | Sentimento detectado pelo whatsapp-ai-analyzer. |
+| 14 | `erro_mensagem` | `text` | sim |  |  |  |
 
 
 ## Constraints
@@ -59,7 +61,7 @@
 | comando | ALL |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `((empresa_id IN ( SELECT user_empresas.empresa_id    FROM user_empresas   WHERE ((user_empresas.user_id = ( SELECT auth.uid() AS uid)) AND (user_empresas.ativo = true)))) OR (EXISTS ( SELECT 1    FROM user_roles   WHERE ((user_roles.user_id = ( SELECT auth.uid() AS uid)) AND (user_roles.role = 'admin'::app_role)))))` |
+| USING | `empresa_acessivel(empresa_id)` |
 | WITH CHECK |  |
 
 
@@ -74,5 +76,5 @@
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | DELETE, INSERT, SELECT, UPDATE |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

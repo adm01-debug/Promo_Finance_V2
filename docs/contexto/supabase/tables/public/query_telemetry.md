@@ -72,7 +72,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) AND ((empresa_id IS NULL) OR empresa_acessivel(empresa_id)))` |
+| USING | `(has_role(( SELECT auth.uid() AS uid), 'financeiro'::app_role) AND ((empresa_id IS NULL) OR empresa_acessivel(empresa_id)))` |
 | WITH CHECK |  |
 
 ### `System can insert telemetry`
@@ -83,7 +83,7 @@
 | tipo | PERMISSIVE |
 | roles | authenticated |
 | USING |  |
-| WITH CHECK | `((has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'operator'::app_role)) AND ((empresa_id IS NULL) OR empresa_acessivel(empresa_id)))` |
+| WITH CHECK | `((has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'financeiro'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'operacional'::app_role)) AND ((empresa_id IS NULL) OR empresa_acessivel(empresa_id)))` |
 
 
 ## Triggers
@@ -95,5 +95,5 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | DELETE, INSERT, SELECT, UPDATE |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

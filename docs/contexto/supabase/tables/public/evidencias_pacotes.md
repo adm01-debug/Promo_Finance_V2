@@ -56,8 +56,8 @@
 | comando | ALL |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(EXISTS ( SELECT 1    FROM verificacoes_conformidade vc   WHERE ((vc.id = evidencias_pacotes.verificacao_id) AND (has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR (vc.empresa_id IN ( SELECT ue.empresa_id            FROM user_empresas ue           WHERE ((ue.user_id = ( SELECT auth.uid() AS uid)) AND (ue.ativo = true))))))))` |
-| WITH CHECK | `(EXISTS ( SELECT 1    FROM verificacoes_conformidade vc   WHERE ((vc.id = evidencias_pacotes.verificacao_id) AND (has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR (vc.empresa_id IN ( SELECT ue.empresa_id            FROM user_empresas ue           WHERE ((ue.user_id = ( SELECT auth.uid() AS uid)) AND (ue.ativo = true))))))))` |
+| USING | `(EXISTS ( SELECT 1    FROM verificacoes_conformidade vc   WHERE ((vc.id = evidencias_pacotes.verificacao_id) AND (has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR empresa_acessivel(vc.empresa_id)))))` |
+| WITH CHECK | `(EXISTS ( SELECT 1    FROM verificacoes_conformidade vc   WHERE ((vc.id = evidencias_pacotes.verificacao_id) AND (has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR empresa_acessivel(vc.empresa_id)))))` |
 
 
 ## Triggers
@@ -69,5 +69,5 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | DELETE, INSERT, SELECT, UPDATE |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

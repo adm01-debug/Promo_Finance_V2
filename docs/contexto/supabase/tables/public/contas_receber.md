@@ -24,12 +24,12 @@
 | 3 | `valor` | `numeric(15,2)` | não |  |  | Dicionário estrutural da coluna valor em public.contas_receber. Papel funcional indicado pelo identificador: valor; o catálogo não especifica significado adicional. Tipo: numeric(15,2). Nulabilidade: NOT NULL. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: CHECK (valor >= 0::numeric). Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: Valor original da conta a receber, em reais (BRL). O banco exige valor maior ou igual a zero. |
 | 4 | `data_vencimento` | `date` | não |  |  | Dicionário estrutural da coluna data_vencimento em public.contas_receber. Papel funcional indicado pelo identificador: data_vencimento; o catálogo não especifica significado adicional. Tipo: date. Nulabilidade: NOT NULL. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: Data de vencimento do recebível. |
 | 5 | `data_recebimento` | `date` | sim |  |  | Dicionário estrutural da coluna data_recebimento em public.contas_receber. Papel funcional indicado pelo identificador: data_recebimento; o catálogo não especifica significado adicional. Tipo: date. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: Data do recebimento, quando realizado. |
-| 6 | `status` | `character varying(20)` | sim | `'pendente'::character varying` |  | Dicionário estrutural da coluna status em public.contas_receber. Papel funcional indicado pelo identificador: status; o catálogo não especifica significado adicional. Tipo: character varying(20). Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: 'pendente'::character varying. Valores de enum: não aplicável. Restrições que envolvem a coluna: CHECK (status::text = ANY (ARRAY['pendente'::character varying, 'recebido'::character varying, 'pago'::character varying, 'vencido'::character varying, 'cancelado'::character varying, 'parcial'::character varying, 'atrasado'::character varying, 'em_acordo'::character varying]::text[])). Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: Situação da conta. O banco permite: pendente, recebido, pago, vencido, cancelado, parcial, atrasado ou em_acordo. Valor padrão: pendente. O status em_acordo identifica conta vinculada a acordo de parcelamento ativo e excluída da régua de cobrança automática enquanto durar o acordo. |
+| 6 | `status` | `character varying(20)` | sim | `'pendente'::character varying` |  | pendente \| pago (quitado; valor_recebido >= valor) \| vencido (em atraso) \| parcial \| cancelado \| em_acordo (vinculado a acordo de parcelamento ativo, fora da régua). Etapa 124 removeu os sinônimos recebido (usar pago) e atrasado (usar vencido). |
 | 7 | `cliente_id` | `uuid` | sim |  |  | Dicionário estrutural da coluna cliente_id em public.contas_receber. Papel funcional indicado pelo identificador: cliente_id; o catálogo não especifica significado adicional. Tipo: uuid. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: FOREIGN KEY (cliente_id) REFERENCES clientes(id) ON DELETE SET NULL. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: Identificador opcional do cliente; possui chave estrangeira para public.clientes(id). |
 | 8 | `user_id` | `uuid` | sim |  |  | Dicionário estrutural da coluna user_id em public.contas_receber. Papel funcional indicado pelo identificador: user_id; o catálogo não especifica significado adicional. Tipo: uuid. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: Identificador opcional do usuário associado; possui chave estrangeira para auth.users(id). |
 | 9 | `created_at` | `timestamp with time zone` | sim | `now()` |  | Dicionário estrutural da coluna created_at em public.contas_receber. Papel funcional indicado pelo identificador: created_at; o catálogo não especifica significado adicional. Tipo: timestamp with time zone. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: now(). Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Instante temporal com fuso; PostgreSQL não preserva o nome original do fuso. Comentário anterior no catálogo: Data e hora de criação do registro; valor padrão: now(). |
 | 10 | `updated_at` | `timestamp with time zone` | sim | `now()` |  | Dicionário estrutural da coluna updated_at em public.contas_receber. Papel funcional indicado pelo identificador: updated_at; o catálogo não especifica significado adicional. Tipo: timestamp with time zone. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: now(). Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Instante temporal com fuso; PostgreSQL não preserva o nome original do fuso. Comentário anterior no catálogo: Data e hora da última atualização; valor padrão: now(). |
-| 11 | `empresa_id` | `uuid` | sim |  |  | Dicionário estrutural da coluna empresa_id em public.contas_receber. Papel funcional indicado pelo identificador: empresa_id; o catálogo não especifica significado adicional. Tipo: uuid. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: FOREIGN KEY (empresa_id) REFERENCES empresas(id) ON DELETE CASCADE. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: Identificador da empresa associada; possui chave estrangeira para public.empresas(id). |
+| 11 | `empresa_id` | `uuid` | não |  |  | Dicionário estrutural da coluna empresa_id em public.contas_receber. Papel funcional indicado pelo identificador: empresa_id; o catálogo não especifica significado adicional. Tipo: uuid. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: FOREIGN KEY (empresa_id) REFERENCES empresas(id) ON DELETE CASCADE. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: Identificador da empresa associada; possui chave estrangeira para public.empresas(id). |
 | 12 | `categoria_id` | `uuid` | sim |  |  | Dicionário estrutural da coluna categoria_id em public.contas_receber. Papel funcional indicado pelo identificador: categoria_id; o catálogo não especifica significado adicional. Tipo: uuid. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: FOREIGN KEY (categoria_id) REFERENCES categorias(id) ON DELETE SET NULL. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: Identificador opcional da categoria; possui chave estrangeira para public.categorias(id). |
 | 13 | `centro_custo_id` | `uuid` | sim |  |  | Dicionário estrutural da coluna centro_custo_id em public.contas_receber. Papel funcional indicado pelo identificador: centro_custo_id; o catálogo não especifica significado adicional. Tipo: uuid. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: FOREIGN KEY (centro_custo_id) REFERENCES centros_custo(id) ON DELETE SET NULL. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: Identificador opcional do centro de custo; possui chave estrangeira para public.centros_custo(id). |
 | 14 | `forma_recebimento` | `text` | sim |  |  | Dicionário estrutural da coluna forma_recebimento em public.contas_receber. Papel funcional indicado pelo identificador: forma_recebimento; o catálogo não especifica significado adicional. Tipo: text. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: Forma de recebimento registrada como texto. O banco não define uma lista de valores permitidos. |
@@ -62,6 +62,12 @@
 | 41 | `codigo_barras` | `text` | sim |  |  | Dicionário estrutural da coluna codigo_barras em public.contas_receber. Papel funcional indicado pelo identificador: codigo_barras; o catálogo não especifica significado adicional. Tipo: text. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: Código de barras relacionado ao título, quando informado. |
 | 42 | `link_boleto` | `text` | sim |  |  | Dicionário estrutural da coluna link_boleto em public.contas_receber. Papel funcional indicado pelo identificador: link_boleto; o catálogo não especifica significado adicional. Tipo: text. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: Endereço textual do boleto relacionado ao recebível, quando informado. |
 | 43 | `frequencia_recorrencia` | `text` | sim |  |  | Dicionário estrutural da coluna frequencia_recorrencia em public.contas_receber. Papel funcional indicado pelo identificador: frequencia_recorrencia; o catálogo não especifica significado adicional. Tipo: text. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: CHECK (frequencia_recorrencia IS NULL OR (frequencia_recorrencia = ANY (ARRAY['semanal'::text, 'quinzenal'::text, 'mensal'::text, 'bimestral'::text, 'trimestral'::text, 'semestral'::text, 'anual'::text]))). Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: Frequência da recorrência. Se preenchido, o banco permite: semanal, quinzenal, mensal, bimestral, trimestral, semestral ou anual. |
+| 44 | `valor_ajuste_conciliacao` | `numeric` | sim |  |  | Diferença de centavos da conciliação manual (transação - título); somada por fn_sync_valor_pago_movimentacao. Escrita só por confirmar_conciliacao_manual. |
+| 45 | `bitrix_exportado_em` | `timestamp with time zone` | sim |  |  | Etapa 072: instante em que o recebimento pago foi enviado ao Bitrix (crm.deal.update WON). NULL = pendente de exportação. |
+| 46 | `referencia_externa` | `text` | sim |  |  | Chave de idempotência do documento de origem (ex.: venda:<os_id>:<event>). Nula em título manual. |
+| 47 | `origem` | `text` | sim |  |  | Sistema que originou o título (ex.: promo_champions). Nulo = lançado à mão no Financeiro. |
+| 48 | `correlation_key` | `text` | sim |  |  |  |
+| 49 | `pedido_numero` | `text` | sim |  |  | Número do pedido no sistema de origem, para o financeiro achar a venda. |
 
 
 ## Constraints
@@ -75,9 +81,11 @@
 | contas_receber_empresa_id_fkey | FOREIGN KEY | `FOREIGN KEY (empresa_id) REFERENCES empresas(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 | contas_receber_frequencia_recorrencia_check | CHECK | `CHECK (frequencia_recorrencia IS NULL OR (frequencia_recorrencia = ANY (ARRAY['semanal'::text, 'quinzenal'::text, 'mensal'::text, 'bimestral'::text, 'trimestral'::text, 'semestral'::text, 'anual'::text])))` |  |  | sim |
 | contas_receber_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| contas_receber_status_check | CHECK | `CHECK (status::text = ANY (ARRAY['pendente'::character varying, 'recebido'::character varying, 'pago'::character varying, 'vencido'::character varying, 'cancelado'::character varying, 'parcial'::character varying, 'atrasado'::character varying, 'em_acordo'::character varying]::text[]))` |  |  | sim |
+| contas_receber_status_check | CHECK | `CHECK (status::text = ANY (ARRAY['pendente'::character varying, 'pago'::character varying, 'vencido'::character varying, 'cancelado'::character varying, 'parcial'::character varying, 'em_acordo'::character varying]::text[]))` |  |  | sim |
 | contas_receber_user_id_fkey | FOREIGN KEY | `FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 | contas_receber_valor_check | CHECK | `CHECK (valor >= 0::numeric)` |  |  | sim |
+| fk_contas_receber_transacao_conciliada | FOREIGN KEY | `FOREIGN KEY (transacao_conciliada_id) REFERENCES transacoes_bancarias(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
+| fk_contas_receber_vendedor | FOREIGN KEY | `FOREIGN KEY (vendedor_id) REFERENCES vendedores(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 
 
 ## Referenciada por (FKs de outras tabelas)
@@ -85,14 +93,18 @@
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
 | public.asaas_reconciliation_suggestions | asaas_reconciliation_suggestions_contas_receber_id_fkey | contas_receber_id | NO ACTION |
+| public.boletos | fk_boletos_conta_receber | conta_receber_id | NO ACTION |
 | public.execucoes_regua_cobranca | execucoes_regua_cobranca_conta_receber_id_fkey | conta_receber_id | CASCADE |
 | public.fila_cobrancas | fila_cobrancas_conta_receber_id_fkey | conta_receber_id | NO ACTION |
 | public.historico_cobranca | historico_cobranca_conta_receber_id_fkey | conta_receber_id | NO ACTION |
 | public.historico_conciliacao_ia | historico_conciliacao_ia_conta_receber_id_fkey | conta_receber_id | NO ACTION |
+| public.logs_baixa_automatica | logs_baixa_automatica_conta_receber_id_fkey | conta_receber_id | SET NULL |
+| public.movimentacoes | fk_movimentacoes_conta_receber | conta_receber_id | SET NULL |
 | public.negativacoes | negativacoes_conta_receber_id_fkey | conta_receber_id | NO ACTION |
 | public.protestos | protestos_conta_receber_id_fkey | conta_receber_id | NO ACTION |
 | public.regua_cobranca_status | regua_cobranca_status_conta_receber_id_fkey | conta_receber_id | NO ACTION |
 | public.regua_cobranca_status | regua_cobranca_status_titulo_id_fkey | titulo_id | NO ACTION |
+| public.vendas_recebidas | vendas_recebidas_conta_receber_id_fkey | conta_receber_id | SET NULL |
 
 
 ## Índices
@@ -100,13 +112,19 @@
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | contas_receber_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX contas_receber_pkey ON public.contas_receber USING btree (id)` |
+| idx_contas_receber_bitrix_pendente_export | btree | empresa_id, bitrix_exportado_em | não | sim | `(bitrix_deal_id IS NOT NULL)` | `CREATE INDEX idx_contas_receber_bitrix_pendente_export ON public.contas_receber USING btree (empresa_id, bitrix_exportado_em) WHERE (bitrix_deal_id IS NOT NULL)` |
 | idx_contas_receber_categoria_id | btree | categoria_id | não | sim |  | `CREATE INDEX idx_contas_receber_categoria_id ON public.contas_receber USING btree (categoria_id)` |
 | idx_contas_receber_centro_custo_id | btree | centro_custo_id | não | sim |  | `CREATE INDEX idx_contas_receber_centro_custo_id ON public.contas_receber USING btree (centro_custo_id)` |
+| idx_contas_receber_cliente | btree | cliente_id | não | sim |  | `CREATE INDEX idx_contas_receber_cliente ON public.contas_receber USING btree (cliente_id)` |
 | idx_contas_receber_cliente_id | btree | cliente_id | não | sim |  | `CREATE INDEX idx_contas_receber_cliente_id ON public.contas_receber USING btree (cliente_id)` |
 | idx_contas_receber_conta_bancaria_id | btree | conta_bancaria_id | não | sim |  | `CREATE INDEX idx_contas_receber_conta_bancaria_id ON public.contas_receber USING btree (conta_bancaria_id)` |
 | idx_contas_receber_data_recebimento | btree | data_recebimento | não | sim | `(data_recebimento IS NOT NULL)` | `CREATE INDEX idx_contas_receber_data_recebimento ON public.contas_receber USING btree (data_recebimento) WHERE (data_recebimento IS NOT NULL)` |
+| idx_contas_receber_data_vencimento | btree | data_vencimento | não | sim |  | `CREATE INDEX idx_contas_receber_data_vencimento ON public.contas_receber USING btree (data_vencimento)` |
+| idx_contas_receber_empresa | btree | empresa_id | não | sim |  | `CREATE INDEX idx_contas_receber_empresa ON public.contas_receber USING btree (empresa_id)` |
 | idx_contas_receber_empresa_id | btree | empresa_id | não | sim |  | `CREATE INDEX idx_contas_receber_empresa_id ON public.contas_receber USING btree (empresa_id)` |
 | idx_contas_receber_empresa_status_venc | btree | empresa_id, status, data_vencimento | não | sim |  | `CREATE INDEX idx_contas_receber_empresa_status_venc ON public.contas_receber USING btree (empresa_id, status, data_vencimento)` |
+| idx_contas_receber_origem | btree | origem | não | sim | `(origem IS NOT NULL)` | `CREATE INDEX idx_contas_receber_origem ON public.contas_receber USING btree (origem) WHERE (origem IS NOT NULL)` |
+| idx_contas_receber_origem_documento | btree | origem, pedido_numero | não | sim | `((origem IS NOT NULL) AND (pedido_numero IS NOT NULL))` | `CREATE INDEX idx_contas_receber_origem_documento ON public.contas_receber USING btree (origem, pedido_numero) WHERE ((origem IS NOT NULL) AND (pedido_numero IS NOT NULL))` |
 | idx_contas_receber_pendentes_venc | btree | empresa_id, data_vencimento | não | sim | `((status)::text = 'pendente'::text)` | `CREATE INDEX idx_contas_receber_pendentes_venc ON public.contas_receber USING btree (empresa_id, data_vencimento) WHERE ((status)::text = 'pendente'::text)` |
 | idx_contas_receber_prevent_duplicates | btree | empresa_id, cliente_id, valor, data_vencimento, numero_documento | sim | sim | `(((status)::text <> 'cancelado'::text) AND (cliente_id IS NOT NULL) AND (numero_documento IS NOT NULL))` | `CREATE UNIQUE INDEX idx_contas_receber_prevent_duplicates ON public.contas_receber USING btree (empresa_id, cliente_id, valor, data_vencimento, numero_documento) NULLS NOT DISTINCT WHERE (((status)::text <> 'cancelado'::text) AND (cliente_id IS NOT NULL) AND (numero_documento IS NOT NULL))` |
 | idx_contas_receber_status | btree | status | não | sim |  | `CREATE INDEX idx_contas_receber_status ON public.contas_receber USING btree (status)` |
@@ -119,6 +137,7 @@
 | idx_cr_descricao_gin | gin |  | não | sim |  | `CREATE INDEX idx_cr_descricao_gin ON public.contas_receber USING gin (to_tsvector('portuguese'::regconfig, (descricao)::text))` |
 | idx_cr_pendentes | btree | data_vencimento | não | sim | `((status)::text = ANY (ARRAY[('pendente'::character varying)::text, ('vencida'::character varying)::text]))` | `CREATE INDEX idx_cr_pendentes ON public.contas_receber USING btree (data_vencimento) WHERE ((status)::text = ANY (ARRAY[('pendente'::character varying)::text, ('vencida'::character varying)::text]))` |
 | idx_cr_status_vencimento | btree | status, data_vencimento | não | sim |  | `CREATE INDEX idx_cr_status_vencimento ON public.contas_receber USING btree (status, data_vencimento)` |
+| uq_contas_receber_referencia_externa | btree | referencia_externa | sim | sim | `(referencia_externa IS NOT NULL)` | `CREATE UNIQUE INDEX uq_contas_receber_referencia_externa ON public.contas_receber USING btree (referencia_externa) WHERE (referencia_externa IS NOT NULL)` |
 
 
 ## Policies (RLS)
@@ -130,7 +149,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(empresa_id IN ( SELECT user_empresas.empresa_id    FROM user_empresas   WHERE ((user_empresas.user_id = ( SELECT auth.uid() AS uid)) AND (user_empresas.ativo = true))))` |
+| USING | `empresa_acessivel(empresa_id)` |
 | WITH CHECK |  |
 
 ### `contas_receber_tenant_rw`
@@ -151,11 +170,12 @@
 | set_updated_at_f4f31d38308fe5dff30a | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 | trg_anexos_sync_empresa | AFTER | UPDATE | ROW | enabled | private.sincroniza_empresa_dos_anexos |
 | trg_audit_contas_receber | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.audit_trigger_generic |
+| trg_contas_receber_transicao_status | BEFORE | UPDATE | ROW | enabled | private.contas_receber_transicao_status |
 
 
 ## Grants
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | DELETE, INSERT, SELECT, UPDATE |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

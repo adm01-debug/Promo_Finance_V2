@@ -58,6 +58,7 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
+| idx_regras_contab_auto_categoria_id | btree | categoria_id | não | sim |  | `CREATE INDEX idx_regras_contab_auto_categoria_id ON public.regras_contabilizacao_automatica USING btree (categoria_id)` |
 | regra_nome_unico_empresa | btree | empresa_id, nome | sim | sim |  | `CREATE UNIQUE INDEX regra_nome_unico_empresa ON public.regras_contabilizacao_automatica USING btree (empresa_id, nome)` |
 | regras_contabilizacao_automatica_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX regras_contabilizacao_automatica_pkey ON public.regras_contabilizacao_automatica USING btree (id)` |
 
@@ -96,5 +97,5 @@
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | DELETE, INSERT, SELECT, UPDATE |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

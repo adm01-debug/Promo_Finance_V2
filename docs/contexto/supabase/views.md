@@ -189,10 +189,10 @@ SELECT a.id,
 |---|---|
 | owner | postgres |
 | security_invoker | sim |
-| opções | security_invoker=true |
+| opções | security_invoker=on |
 | depende de | public.centros_custo, public.contas_bancarias, public.contas_pagar, public.fornecedores |
 | populada | n/a |
-| comentário |  |
+| comentário | Painel de contas a pagar. Exclui títulos com deleted_at (D1-CP-08). |
 
 
 ```sql
@@ -236,7 +236,8 @@ SELECT cp.id,
    FROM contas_pagar cp
      LEFT JOIN fornecedores f ON cp.fornecedor_id = f.id
      LEFT JOIN centros_custo cc ON cp.centro_custo_id = cc.id
-     LEFT JOIN contas_bancarias cb ON cp.conta_bancaria_id = cb.id;
+     LEFT JOIN contas_bancarias cb ON cp.conta_bancaria_id = cb.id
+  WHERE cp.deleted_at IS NULL;
 ```
 
 ## public.vw_contas_receber_painel (view)
@@ -245,10 +246,10 @@ SELECT cp.id,
 |---|---|
 | owner | postgres |
 | security_invoker | sim |
-| opções | security_invoker=true |
+| opções | security_invoker=on |
 | depende de | public.centros_custo, public.clientes, public.contas_bancarias, public.contas_receber |
 | populada | n/a |
-| comentário |  |
+| comentário | Painel de contas a receber. Exclui títulos com deleted_at (D1-CR-14). |
 
 
 ```sql
@@ -298,7 +299,8 @@ SELECT cr.id,
    FROM contas_receber cr
      LEFT JOIN clientes cl ON cr.cliente_id = cl.id
      LEFT JOIN centros_custo cc ON cr.centro_custo_id = cc.id
-     LEFT JOIN contas_bancarias cb ON cr.conta_bancaria_id = cb.id;
+     LEFT JOIN contas_bancarias cb ON cr.conta_bancaria_id = cb.id
+  WHERE cr.deleted_at IS NULL;
 ```
 
 ## public.vw_dre_mensal (view)
@@ -398,7 +400,7 @@ SELECT function_name,
 |---|---|
 | owner | postgres |
 | security_invoker | sim |
-| opções | security_invoker=on |
+| opções | security_invoker=true |
 | depende de | public.contas_pagar, public.contas_receber, public.empresas |
 | populada | n/a |
 | comentário |  |
@@ -416,13 +418,13 @@ SELECT e.id AS empresa_id,
             contas_receber.data_vencimento AS dia,
             sum(contas_receber.valor - COALESCE(contas_receber.valor_recebido, 0::numeric)) AS valor
            FROM contas_receber
-          WHERE (contas_receber.status::text = ANY (ARRAY['pendente'::character varying, 'parcial'::character varying]::text[])) AND contas_receber.deleted_at IS NULL
+          WHERE (contas_receber.status::text <> ALL (ARRAY['pago'::text, 'recebido'::text, 'cancelado'::text])) AND contas_receber.deleted_at IS NULL
           GROUP BY contas_receber.empresa_id, contas_receber.data_vencimento) r ON r.empresa_id = e.id AND r.dia = d.dia::date
      LEFT JOIN ( SELECT contas_pagar.empresa_id,
             contas_pagar.data_vencimento AS dia,
             sum(contas_pagar.valor - COALESCE(contas_pagar.valor_pago, 0::numeric)) AS valor
            FROM contas_pagar
-          WHERE (contas_pagar.status::text = ANY (ARRAY['pendente'::character varying, 'parcial'::character varying]::text[])) AND contas_pagar.deleted_at IS NULL
+          WHERE (contas_pagar.status::text <> ALL (ARRAY['pago'::text, 'cancelado'::text])) AND contas_pagar.deleted_at IS NULL
           GROUP BY contas_pagar.empresa_id, contas_pagar.data_vencimento) p ON p.empresa_id = e.id AND p.dia = d.dia::date;
 ```
 
@@ -432,20 +434,47 @@ SELECT e.id AS empresa_id,
 |---|---|
 | owner | postgres |
 | security_invoker | sim |
+| opções | security_invoker=on |
+| depende de | public.movimentacoes |
+| populada | n/a |
+| comentário | Realizado por empresa e dia, a partir de movimentacoes (mesma agregacao de obter_totais_movimentacoes; transferencias ficam de fora para nao contar duas vezes). Etapa 135. |
+
+
+```sql
+SELECT md5(empresa_id::text || dia::text)::uuid AS id,
+    empresa_id,
+    dia,
+    entradas_reais,
+    saidas_reais,
+    entradas_reais - saidas_reais AS saldo_final
+   FROM ( SELECT movimentacoes.empresa_id,
+            movimentacoes.data_movimentacao::date AS dia,
+            COALESCE(sum(movimentacoes.valor) FILTER (WHERE movimentacoes.tipo = 'entrada'::text), 0::numeric) AS entradas_reais,
+            COALESCE(sum(movimentacoes.valor) FILTER (WHERE movimentacoes.tipo = 'saida'::text), 0::numeric) AS saidas_reais
+           FROM movimentacoes
+          WHERE movimentacoes.deleted_at IS NULL AND movimentacoes.origem IS DISTINCT FROM 'transferencia'::text
+          GROUP BY movimentacoes.empresa_id, (movimentacoes.data_movimentacao::date)) m;
+```
+
+## public.vw_frontend_performance_24h (view)
+
+| campo | valor |
+|---|---|
+| owner | postgres |
+| security_invoker | sim |
 | opções | security_invoker=true |
-| depende de | public.empresas |
+| depende de | public.frontend_performance_logs |
 | populada | n/a |
 | comentário |  |
 
 
 ```sql
-SELECT gen_random_uuid() AS id,
-    id AS empresa_id,
-    now()::date AS dia,
-    2500.00 AS entradas_reais,
-    1200.00 AS saidas_reais,
-    1300.00 AS saldo_final
-   FROM empresas;
+SELECT metric_name,
+    avg(value) AS avg_value,
+    count(*) AS count
+   FROM frontend_performance_logs
+  WHERE created_at >= (now() - '24:00:00'::interval)
+  GROUP BY metric_name;
 ```
 
 ## public.vw_gastos_centro_custo (view)
@@ -486,13 +515,14 @@ SELECT empresa_id,
 SELECT empresa_id,
     date_trunc('month'::text, data_vencimento::timestamp with time zone) AS mes,
     count(*) AS total_titulos,
-    count(*) FILTER (WHERE status::text = 'recebido'::text) AS titulos_recebidos,
-    count(*) FILTER (WHERE status::text <> 'recebido'::text) AS titulos_pendentes,
-    round(count(*) FILTER (WHERE status::text = 'recebido'::text)::numeric * 100.0 / NULLIF(count(*), 0)::numeric, 2) AS taxa_recebimento_pct,
+    count(*) FILTER (WHERE status::text = ANY (ARRAY['pago'::text, 'recebido'::text])) AS titulos_recebidos,
+    count(*) FILTER (WHERE status::text <> ALL (ARRAY['pago'::text, 'recebido'::text, 'cancelado'::text])) AS titulos_pendentes,
+    round(count(*) FILTER (WHERE status::text = ANY (ARRAY['pago'::text, 'recebido'::text]))::numeric * 100.0 / NULLIF(count(*) FILTER (WHERE status::text <> ALL (ARRAY['pago'::text, 'recebido'::text, 'cancelado'::text])), 0)::numeric, 2) AS taxa_recebimento_pct,
     sum(valor) AS valor_total,
-    sum(valor) FILTER (WHERE status::text = 'recebido'::text) AS valor_recebido,
-    avg(COALESCE(data_recebimento, CURRENT_DATE) - data_vencimento) FILTER (WHERE status::text = 'recebido'::text) AS prazo_medio_recebimento
+    sum(valor) FILTER (WHERE status::text = ANY (ARRAY['pago'::text, 'recebido'::text])) AS valor_recebido,
+    avg(COALESCE(data_recebimento, CURRENT_DATE) - data_vencimento) FILTER (WHERE status::text = ANY (ARRAY['pago'::text, 'recebido'::text])) AS prazo_medio_recebimento
    FROM contas_receber cr
+  WHERE deleted_at IS NULL
   GROUP BY empresa_id, (date_trunc('month'::text, data_vencimento::timestamp with time zone));
 ```
 

@@ -68,6 +68,7 @@
 | asaas_payments_asaas_id_key | btree | asaas_id | sim | sim |  | `CREATE UNIQUE INDEX asaas_payments_asaas_id_key ON public.asaas_payments USING btree (asaas_id)` |
 | asaas_payments_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX asaas_payments_pkey ON public.asaas_payments USING btree (id)` |
 | idx_asaas_payments_asaas_customer_id_fk | btree | asaas_customer_id | não | sim |  | `CREATE INDEX idx_asaas_payments_asaas_customer_id_fk ON public.asaas_payments USING btree (asaas_customer_id)` |
+| idx_asaas_payments_empresa_id | btree | empresa_id | não | sim |  | `CREATE INDEX idx_asaas_payments_empresa_id ON public.asaas_payments USING btree (empresa_id)` |
 
 
 ## Policies (RLS)
@@ -79,7 +80,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(empresa_id IN ( SELECT user_empresas.empresa_id    FROM user_empresas   WHERE ((user_empresas.user_id = ( SELECT auth.uid() AS uid)) AND (user_empresas.ativo = true))))` |
+| USING | `empresa_acessivel(empresa_id)` |
 | WITH CHECK |  |
 
 ### `asaas_payments_tenant_rw`
@@ -104,5 +105,5 @@
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | DELETE, INSERT, SELECT, UPDATE |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

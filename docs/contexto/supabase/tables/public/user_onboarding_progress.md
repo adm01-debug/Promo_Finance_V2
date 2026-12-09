@@ -82,12 +82,11 @@
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
 | set_updated_at_843738dbe839129b260e | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
-| tr_user_onboarding_progress_updated_at | BEFORE | UPDATE | ROW | enabled | public.handle_updated_at |
 
 
 ## Grants
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | DELETE, INSERT, SELECT, UPDATE |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

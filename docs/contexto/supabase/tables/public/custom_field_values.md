@@ -52,8 +52,8 @@
 | comando | ALL |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(EXISTS ( SELECT 1    FROM custom_field_definitions d   WHERE ((d.id = custom_field_values.definition_id) AND (has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR (d.empresa_id IN ( SELECT ue.empresa_id            FROM user_empresas ue           WHERE ((ue.user_id = ( SELECT auth.uid() AS uid)) AND (ue.ativo = true))))))))` |
-| WITH CHECK | `(EXISTS ( SELECT 1    FROM custom_field_definitions d   WHERE ((d.id = custom_field_values.definition_id) AND (has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR (d.empresa_id IN ( SELECT ue.empresa_id            FROM user_empresas ue           WHERE ((ue.user_id = ( SELECT auth.uid() AS uid)) AND (ue.ativo = true))))))))` |
+| USING | `(EXISTS ( SELECT 1    FROM custom_field_definitions d   WHERE ((d.id = custom_field_values.definition_id) AND (has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR empresa_acessivel(d.empresa_id)))))` |
+| WITH CHECK | `(EXISTS ( SELECT 1    FROM custom_field_definitions d   WHERE ((d.id = custom_field_values.definition_id) AND (has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR empresa_acessivel(d.empresa_id)))))` |
 
 
 ## Triggers
@@ -67,5 +67,5 @@
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | DELETE, INSERT, SELECT, UPDATE |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

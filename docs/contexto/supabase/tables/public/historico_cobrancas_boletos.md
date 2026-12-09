@@ -51,7 +51,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(conta_receber_id IN ( SELECT contas_receber.id    FROM contas_receber   WHERE (contas_receber.empresa_id IN ( SELECT user_empresas.empresa_id            FROM user_empresas           WHERE ((user_empresas.user_id = ( SELECT auth.uid() AS uid)) AND (user_empresas.ativo = true))))))` |
+| USING | `(conta_receber_id IN ( SELECT contas_receber.id    FROM contas_receber   WHERE empresa_acessivel(contas_receber.empresa_id)))` |
 | WITH CHECK |  |
 
 ### `historico_cobrancas_user_all`
@@ -74,5 +74,5 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | DELETE, INSERT, SELECT, UPDATE |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

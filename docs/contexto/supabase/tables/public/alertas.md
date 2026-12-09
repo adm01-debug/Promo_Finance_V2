@@ -69,8 +69,8 @@
 | comando | ALL |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(( SELECT auth.uid() AS uid) = user_id)` |
-| WITH CHECK | `(( SELECT auth.uid() AS uid) = user_id)` |
+| USING | `((user_id = ( SELECT auth.uid() AS uid)) AND empresa_acessivel(empresa_id))` |
+| WITH CHECK | `((user_id = ( SELECT auth.uid() AS uid)) AND empresa_acessivel(empresa_id))` |
 
 ### `Users can view own or privileged system alertas`
 
@@ -95,5 +95,5 @@
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | DELETE, INSERT, SELECT, UPDATE |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

@@ -68,6 +68,7 @@
 | boletos_empresa_id_fkey | FOREIGN KEY | `FOREIGN KEY (empresa_id) REFERENCES empresas(id)` | NO ACTION | NO ACTION | sim |
 | boletos_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | chk_boletos_status | CHECK | `CHECK (status = ANY (ARRAY['pendente'::text, 'enviado'::text, 'pago'::text, 'vencido'::text, 'cancelado'::text]))` |  |  | sim |
+| fk_boletos_conta_receber | FOREIGN KEY | `FOREIGN KEY (conta_receber_id) REFERENCES contas_receber(id)` | NO ACTION | NO ACTION | sim |
 
 
 ## Índices
@@ -77,6 +78,7 @@
 | boletos_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX boletos_pkey ON public.boletos USING btree (id)` |
 | idx_boletos_conta_bancaria_id | btree | conta_bancaria_id | não | sim |  | `CREATE INDEX idx_boletos_conta_bancaria_id ON public.boletos USING btree (conta_bancaria_id)` |
 | idx_boletos_conta_pagar_id | btree | conta_pagar_id | não | sim |  | `CREATE INDEX idx_boletos_conta_pagar_id ON public.boletos USING btree (conta_pagar_id)` |
+| idx_boletos_conta_receber | btree | conta_receber_id | não | sim | `(conta_receber_id IS NOT NULL)` | `CREATE INDEX idx_boletos_conta_receber ON public.boletos USING btree (conta_receber_id) WHERE (conta_receber_id IS NOT NULL)` |
 | idx_boletos_conta_receber_id | btree | conta_receber_id | não | sim |  | `CREATE INDEX idx_boletos_conta_receber_id ON public.boletos USING btree (conta_receber_id)` |
 | idx_boletos_created_by_fk | btree | created_by | não | sim |  | `CREATE INDEX idx_boletos_created_by_fk ON public.boletos USING btree (created_by)` |
 | idx_boletos_empresa_id | btree | empresa_id | não | sim |  | `CREATE INDEX idx_boletos_empresa_id ON public.boletos USING btree (empresa_id)` |
@@ -124,8 +126,8 @@
 | comando | ALL |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(( SELECT auth.uid() AS uid) = user_id)` |
-| WITH CHECK | `(( SELECT auth.uid() AS uid) = user_id)` |
+| USING | `((user_id = ( SELECT auth.uid() AS uid)) AND empresa_acessivel(empresa_id) AND has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]))` |
+| WITH CHECK | `((user_id = ( SELECT auth.uid() AS uid)) AND empresa_acessivel(empresa_id) AND has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]))` |
 
 ### `boletos_grupo_select`
 
@@ -134,7 +136,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `((empresa_id IS NOT NULL) AND (empresa_id IN ( SELECT user_empresas.empresa_id    FROM user_empresas   WHERE ((user_empresas.user_id = ( SELECT auth.uid() AS uid)) AND (user_empresas.ativo = true)))))` |
+| USING | `((empresa_id IS NOT NULL) AND empresa_acessivel(empresa_id))` |
 | WITH CHECK |  |
 
 
@@ -150,5 +152,5 @@
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | DELETE, INSERT, SELECT, UPDATE |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

@@ -40,6 +40,7 @@
 | solicitacoes_aprovacao_aprovado_por_fkey | FOREIGN KEY | `FOREIGN KEY (aprovado_por) REFERENCES auth.users(id)` | NO ACTION | NO ACTION | sim |
 | solicitacoes_aprovacao_conta_pagar_id_fkey | FOREIGN KEY | `FOREIGN KEY (conta_pagar_id) REFERENCES contas_pagar(id)` | NO ACTION | NO ACTION | sim |
 | solicitacoes_aprovacao_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
+| solicitacoes_aprovacao_recusa_com_motivo | CHECK | `CHECK (status <> 'rejeitado'::text OR length(btrim(COALESCE(motivo_rejeicao, ''::text))) > 0) NOT VALID` |  |  | não |
 | solicitacoes_aprovacao_solicitado_por_fkey | FOREIGN KEY | `FOREIGN KEY (solicitado_por) REFERENCES auth.users(id)` | NO ACTION | NO ACTION | sim |
 
 
@@ -112,5 +113,5 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | DELETE, INSERT, SELECT, UPDATE |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

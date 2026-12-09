@@ -53,6 +53,7 @@
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | acessos_suspeitos_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX acessos_suspeitos_pkey ON public.acessos_suspeitos USING btree (id)` |
+| idx_acessos_suspeitos_empresa_id | btree | empresa_id | não | sim |  | `CREATE INDEX idx_acessos_suspeitos_empresa_id ON public.acessos_suspeitos USING btree (empresa_id)` |
 | uq_acessos_suspeitos_janela | btree | tipo, janela_inicio | sim | sim |  | `CREATE UNIQUE INDEX uq_acessos_suspeitos_janela ON public.acessos_suspeitos USING btree (tipo, janela_inicio, COALESCE(user_id, '00000000-0000-0000-0000-000000000000'::uuid), COALESCE(empresa_id, '00000000-0000-0000-0000-000000000000'::uuid), COALESCE(table_name, ''::text))` |
 
 
@@ -78,5 +79,5 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | DELETE, INSERT, SELECT, UPDATE |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

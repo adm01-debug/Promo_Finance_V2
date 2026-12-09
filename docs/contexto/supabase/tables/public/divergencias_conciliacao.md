@@ -52,6 +52,7 @@
 |---|---|---|---|---|---|---|
 | divergencias_conciliacao_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX divergencias_conciliacao_pkey ON public.divergencias_conciliacao USING btree (id)` |
 | idx_divergencias_conciliacao_conta_bancaria_id_fk | btree | conta_bancaria_id | não | sim |  | `CREATE INDEX idx_divergencias_conciliacao_conta_bancaria_id_fk ON public.divergencias_conciliacao USING btree (conta_bancaria_id)` |
+| idx_divergencias_conciliacao_empresa_id | btree | empresa_id | não | sim |  | `CREATE INDEX idx_divergencias_conciliacao_empresa_id ON public.divergencias_conciliacao USING btree (empresa_id)` |
 | idx_divergencias_conciliacao_resolvido_por_fk | btree | resolvido_por | não | sim |  | `CREATE INDEX idx_divergencias_conciliacao_resolvido_por_fk ON public.divergencias_conciliacao USING btree (resolvido_por)` |
 | idx_divergencias_conciliacao_transacao_id_fk | btree | transacao_id | não | sim |  | `CREATE INDEX idx_divergencias_conciliacao_transacao_id_fk ON public.divergencias_conciliacao USING btree (transacao_id)` |
 
@@ -65,7 +66,7 @@
 | comando | ALL |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `((empresa_id IN ( SELECT user_empresas.empresa_id    FROM user_empresas   WHERE ((user_empresas.user_id = ( SELECT auth.uid() AS uid)) AND (user_empresas.ativo = true)))) OR (EXISTS ( SELECT 1    FROM user_roles   WHERE ((user_roles.user_id = ( SELECT auth.uid() AS uid)) AND (user_roles.role = 'admin'::app_role)))))` |
+| USING | `empresa_acessivel(empresa_id)` |
 | WITH CHECK |  |
 
 
@@ -78,5 +79,5 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | DELETE, INSERT, SELECT, UPDATE |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

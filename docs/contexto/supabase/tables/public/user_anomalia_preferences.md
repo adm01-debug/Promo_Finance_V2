@@ -68,7 +68,6 @@
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
 | set_updated_at_7c3e342523c10fdce4a8 | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
-| tr_user_anomalia_preferences_updated_at | BEFORE | UPDATE | ROW | enabled | public.handle_updated_at |
 | trg_validate_user_anomalia_preferences | BEFORE | INSERT OR UPDATE | ROW | enabled | public.validate_user_anomalia_preferences |
 
 
@@ -76,5 +75,5 @@
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | DELETE, INSERT, SELECT, UPDATE |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

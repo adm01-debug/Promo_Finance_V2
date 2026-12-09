@@ -47,6 +47,7 @@
 | public.contas_pagar | contas_pagar_categoria_id_fkey | categoria_id | SET NULL |
 | public.contas_receber | contas_receber_categoria_id_fkey | categoria_id | SET NULL |
 | public.movimentacoes | movimentacoes_categoria_id_fkey | categoria_id | SET NULL |
+| public.transacoes_bancarias | fk_transacoes_bancarias_categoria | categoria_id | SET NULL |
 
 
 ## Índices
@@ -68,8 +69,8 @@
 | comando | ALL |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR (empresa_id IN ( SELECT ue.empresa_id    FROM user_empresas ue   WHERE ((ue.user_id = ( SELECT auth.uid() AS uid)) AND (ue.ativo = true)))))` |
-| WITH CHECK | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR (empresa_id IN ( SELECT ue.empresa_id    FROM user_empresas ue   WHERE ((ue.user_id = ( SELECT auth.uid() AS uid)) AND (ue.ativo = true)))))` |
+| USING | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR empresa_acessivel(empresa_id))` |
+| WITH CHECK | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR empresa_acessivel(empresa_id))` |
 
 
 ## Triggers
@@ -83,5 +84,5 @@
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | DELETE, INSERT, SELECT, UPDATE |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

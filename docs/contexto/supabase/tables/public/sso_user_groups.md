@@ -35,6 +35,7 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
+| chk_sso_user_groups_papel_canonico | CHECK | `CHECK (matched_role IS NULL OR (matched_role = ANY (ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role, 'visualizador'::app_role, 'contador'::app_role])))` |  |  | sim |
 | sso_user_group_unico | UNIQUE | `UNIQUE (user_id, provider_id)` |  |  | sim |
 | sso_user_groups_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | sso_user_groups_provider_id_fkey | FOREIGN KEY | `FOREIGN KEY (provider_id) REFERENCES sso_providers(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
@@ -75,5 +76,5 @@
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | DELETE, INSERT, SELECT, UPDATE |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

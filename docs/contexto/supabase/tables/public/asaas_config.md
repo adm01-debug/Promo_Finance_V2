@@ -54,7 +54,7 @@
 | comando | DELETE |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(empresa_acessivel(empresa_id) AND (EXISTS ( SELECT 1    FROM user_empresas ue   WHERE ((ue.user_id = ( SELECT auth.uid() AS uid)) AND (ue.empresa_id = asaas_config.empresa_id) AND (ue.ativo = true) AND (ue.role = 'admin'::app_role)))))` |
+| USING | `(empresa_acessivel(empresa_id) AND (EXISTS ( SELECT 1    FROM user_empresas ue   WHERE ((ue.user_id = ( SELECT auth.uid() AS uid)) AND (ue.empresa_id = asaas_config.empresa_id) AND (ue.role = 'admin'::app_role)))))` |
 | WITH CHECK |  |
 
 ### `asaas_config_insert_admin`
@@ -65,7 +65,7 @@
 | tipo | PERMISSIVE |
 | roles | authenticated |
 | USING |  |
-| WITH CHECK | `(empresa_acessivel(empresa_id) AND (EXISTS ( SELECT 1    FROM user_empresas ue   WHERE ((ue.user_id = ( SELECT auth.uid() AS uid)) AND (ue.empresa_id = asaas_config.empresa_id) AND (ue.ativo = true) AND (ue.role = ANY (ARRAY['admin'::app_role, 'financeiro'::app_role]))))))` |
+| WITH CHECK | `(empresa_acessivel(empresa_id) AND (EXISTS ( SELECT 1    FROM user_empresas ue   WHERE ((ue.user_id = ( SELECT auth.uid() AS uid)) AND (ue.empresa_id = asaas_config.empresa_id) AND (user_role_in_empresa(( SELECT auth.uid() AS uid), asaas_config.empresa_id) IS NOT NULL)))))` |
 
 ### `asaas_config_select_financeiro`
 
@@ -74,7 +74,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(empresa_acessivel(empresa_id) AND (EXISTS ( SELECT 1    FROM user_empresas ue   WHERE ((ue.user_id = ( SELECT auth.uid() AS uid)) AND (ue.empresa_id = asaas_config.empresa_id) AND (ue.ativo = true) AND (ue.role = ANY (ARRAY['admin'::app_role, 'financeiro'::app_role, 'contador'::app_role]))))))` |
+| USING | `(empresa_acessivel(empresa_id) AND (EXISTS ( SELECT 1    FROM user_empresas ue   WHERE ((ue.user_id = ( SELECT auth.uid() AS uid)) AND (ue.empresa_id = asaas_config.empresa_id) AND (user_role_in_empresa(( SELECT auth.uid() AS uid), asaas_config.empresa_id) IS NOT NULL)))))` |
 | WITH CHECK |  |
 
 ### `asaas_config_tenant_rw`
@@ -94,8 +94,8 @@
 | comando | UPDATE |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(empresa_acessivel(empresa_id) AND (EXISTS ( SELECT 1    FROM user_empresas ue   WHERE ((ue.user_id = ( SELECT auth.uid() AS uid)) AND (ue.empresa_id = asaas_config.empresa_id) AND (ue.ativo = true) AND (ue.role = ANY (ARRAY['admin'::app_role, 'financeiro'::app_role]))))))` |
-| WITH CHECK | `(empresa_acessivel(empresa_id) AND (EXISTS ( SELECT 1    FROM user_empresas ue   WHERE ((ue.user_id = ( SELECT auth.uid() AS uid)) AND (ue.empresa_id = asaas_config.empresa_id) AND (ue.ativo = true) AND (ue.role = ANY (ARRAY['admin'::app_role, 'financeiro'::app_role]))))))` |
+| USING | `(empresa_acessivel(empresa_id) AND (EXISTS ( SELECT 1    FROM user_empresas ue   WHERE ((ue.user_id = ( SELECT auth.uid() AS uid)) AND (ue.empresa_id = asaas_config.empresa_id) AND (ue.role = 'admin'::app_role)))))` |
+| WITH CHECK | `(empresa_acessivel(empresa_id) AND (EXISTS ( SELECT 1    FROM user_empresas ue   WHERE ((ue.user_id = ( SELECT auth.uid() AS uid)) AND (ue.empresa_id = asaas_config.empresa_id) AND (user_role_in_empresa(( SELECT auth.uid() AS uid), asaas_config.empresa_id) IS NOT NULL)))))` |
 
 
 ## Triggers
@@ -109,5 +109,5 @@
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | DELETE, INSERT, SELECT, UPDATE |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

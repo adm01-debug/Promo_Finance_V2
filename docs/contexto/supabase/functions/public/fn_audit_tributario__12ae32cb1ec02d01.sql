@@ -12,7 +12,7 @@ BEGIN
     COALESCE(NEW.empresa_id, OLD.empresa_id),
     auth.uid(),
     (auth.jwt() ->> 'email'),
-    TG_OP,
+    lower(TG_OP)::public.acao_auditoria_tributaria,
     TG_TABLE_NAME,
     COALESCE(NEW.id, OLD.id),
     CASE WHEN TG_OP IN ('UPDATE', 'DELETE') THEN to_jsonb(OLD) ELSE NULL END,

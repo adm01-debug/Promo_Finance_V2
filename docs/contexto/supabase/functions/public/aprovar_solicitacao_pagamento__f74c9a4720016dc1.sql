@@ -8,6 +8,8 @@ DECLARE
   v_conta_pagar_id uuid;
   v_empresa_id uuid;
   v_solicitante_id uuid;
+  v_fornecedor_id uuid;
+  v_valor numeric;
   v_fornecedor text;
   v_linhas integer;
   v_assinaturas integer;
@@ -17,12 +19,9 @@ BEGIN
     RAISE EXCEPTION 'not_authenticated' USING ERRCODE = '42501';
   END IF;
 
-  -- FOR UPDATE serializa aprovações concorrentes da mesma solicitação: a
-  -- segunda transação só enxerga a linha depois do commit da primeira, já fora
-  -- do filtro `status = 'pendente'` (ou já com o quorum atingido no status
-  -- 'aprovado').
-  SELECT s.conta_pagar_id, cp.empresa_id, s.user_id
-    INTO v_conta_pagar_id, v_empresa_id, v_solicitante_id
+  -- FOR UPDATE serializa aprovações concorrentes da mesma solicitação.
+  SELECT s.conta_pagar_id, cp.empresa_id, s.user_id, cp.fornecedor_id, cp.valor
+    INTO v_conta_pagar_id, v_empresa_id, v_solicitante_id, v_fornecedor_id, v_valor
   FROM public.solicitacoes_aprovacao s
   LEFT JOIN public.contas_pagar cp ON cp.id = s.conta_pagar_id
   WHERE s.id = p_solicitacao_id
@@ -37,14 +36,21 @@ BEGIN
     RAISE EXCEPTION 'solicitacao_sem_conta_pagar' USING ERRCODE = '22023';
   END IF;
 
-  -- Segregação de função: quem solicitou nunca pode contar como aprovador da
-  -- própria solicitação, nenhuma faixa de alçada admite exceção.
+  -- Segregação de função: quem solicitou nunca aprova a própria solicitação.
   IF v_uid = v_solicitante_id THEN
     RAISE EXCEPTION 'autoaprovacao_nao_permitida' USING ERRCODE = '42501';
   END IF;
 
-  -- Quorum = aprovadores_obrigatorios da menor faixa ativa da empresa
-  -- (mesma regra de leitura do painel de alçada).
+  -- Alçada por papel (A9): pagamento a fornecedor até o limite aprova o
+  -- analista financeiro; acima, só o coordenador financeiro. Sem teto.
+  IF v_fornecedor_id IS NOT NULL AND NOT private.aprovador_na_alcada(v_uid, v_valor) THEN
+    RAISE EXCEPTION 'alcada_insuficiente' USING ERRCODE = '42501',
+      DETAIL = format(
+        'Pagamento a fornecedor de R$ %s: até R$ %s aprova o analista financeiro; acima, só o coordenador financeiro.',
+        v_valor, private.alcada_limite_analista()
+      );
+  END IF;
+
   SELECT COALESCE(
     (SELECT cf.aprovadores_obrigatorios
        FROM public.configuracoes_aprovacao cf
@@ -55,7 +61,6 @@ BEGIN
     1
   ) INTO v_quorum;
 
-  -- Registra a assinatura (idempotente por usuário).
   INSERT INTO public.aprovacao_assinaturas (solicitacao_id, user_id)
   VALUES (p_solicitacao_id, v_uid)
   ON CONFLICT (solicitacao_id, user_id) DO NOTHING;
@@ -74,9 +79,6 @@ BEGIN
     );
   END IF;
 
-  -- Quorum atingido: aprova de fato, na mesma transação.
-  -- Libera a guarda de autoaprovação do gatilho private.contas_pagar_alcada_aprovacao
-  -- só para este UPDATE (local à transação).
   PERFORM set_config('app.aprovacao_rpc', 'on', true);
 
   UPDATE public.contas_pagar

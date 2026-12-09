@@ -33,6 +33,7 @@
 | 13 | `cliente_id` | `uuid` | sim |  |  | Dicionário estrutural da coluna cliente_id em public.execucoes_cobranca. Papel funcional indicado pelo identificador: cliente_id; o catálogo não especifica significado adicional. Tipo: uuid. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: FOREIGN KEY (cliente_id) REFERENCES clientes(id). Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum |
 | 14 | `erro_mensagem` | `text` | sim |  |  | Dicionário estrutural da coluna erro_mensagem em public.execucoes_cobranca. Papel funcional indicado pelo identificador: erro_mensagem; o catálogo não especifica significado adicional. Tipo: text. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum |
 | 15 | `metadata` | `jsonb` | sim |  |  | Dicionário estrutural da coluna metadata em public.execucoes_cobranca. Papel funcional indicado pelo identificador: metadata; o catálogo não especifica significado adicional. Tipo: jsonb. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. JSONB; as chaves e o contrato do documento não são definidos pelo tipo, salvo restrições listadas. Comentário anterior no catálogo: nenhum |
+| 16 | `provider_message_id` | `text` | sim |  |  | ID da mensagem no provedor (Evolution/Asaas); correlaciona resposta do cliente. |
 
 
 ## Constraints
@@ -51,6 +52,7 @@
 | execucoes_cobranca_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX execucoes_cobranca_pkey ON public.execucoes_cobranca USING btree (id)` |
 | idx_execucoes_cobranca_cliente_id | btree | cliente_id | não | sim |  | `CREATE INDEX idx_execucoes_cobranca_cliente_id ON public.execucoes_cobranca USING btree (cliente_id)` |
 | idx_execucoes_cobranca_empresa_id | btree | empresa_id | não | sim |  | `CREATE INDEX idx_execucoes_cobranca_empresa_id ON public.execucoes_cobranca USING btree (empresa_id)` |
+| idx_execucoes_cobranca_provider_message_id | btree | provider_message_id | não | sim | `(provider_message_id IS NOT NULL)` | `CREATE INDEX idx_execucoes_cobranca_provider_message_id ON public.execucoes_cobranca USING btree (provider_message_id) WHERE (provider_message_id IS NOT NULL)` |
 
 
 ## Policies (RLS)
@@ -62,8 +64,8 @@
 | comando | ALL |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(( SELECT auth.uid() AS uid) = user_id)` |
-| WITH CHECK | `(( SELECT auth.uid() AS uid) = user_id)` |
+| USING | `((user_id = ( SELECT auth.uid() AS uid)) AND empresa_acessivel(empresa_id))` |
+| WITH CHECK | `((user_id = ( SELECT auth.uid() AS uid)) AND empresa_acessivel(empresa_id) AND has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]))` |
 
 ### `execucoes_cobranca_empresa_all`
 
@@ -72,8 +74,8 @@
 | comando | ALL |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(empresa_id IN ( SELECT user_empresas.empresa_id    FROM user_empresas   WHERE ((user_empresas.user_id = ( SELECT auth.uid() AS uid)) AND (user_empresas.ativo = true))))` |
-| WITH CHECK | `(empresa_id IN ( SELECT user_empresas.empresa_id    FROM user_empresas   WHERE ((user_empresas.user_id = ( SELECT auth.uid() AS uid)) AND (user_empresas.ativo = true))))` |
+| USING | `empresa_acessivel(empresa_id)` |
+| WITH CHECK | `empresa_acessivel(empresa_id)` |
 
 
 ## Triggers
@@ -85,5 +87,5 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | DELETE, INSERT, SELECT, UPDATE |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

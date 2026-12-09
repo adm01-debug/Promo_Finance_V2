@@ -60,6 +60,7 @@
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | idx_sim_empresa_data | btree | empresa_id, created_at | não | sim |  | `CREATE INDEX idx_sim_empresa_data ON public.simulacoes USING btree (empresa_id, created_at DESC)` |
+| idx_simulacoes_executada_por | btree | executada_por | não | sim |  | `CREATE INDEX idx_simulacoes_executada_por ON public.simulacoes USING btree (executada_por)` |
 | simulacoes_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX simulacoes_pkey ON public.simulacoes USING btree (id)` |
 
 
@@ -87,5 +88,5 @@
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | DELETE, INSERT, SELECT, UPDATE |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

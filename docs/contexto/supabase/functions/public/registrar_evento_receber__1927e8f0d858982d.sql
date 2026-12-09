@@ -26,6 +26,8 @@ BEGIN
     RAISE EXCEPTION 'Acesso negado a empresa da conta informada';
   END IF;
 
+  -- `empresa_id` nao existe na tabela em producao (o log e por usuario e por
+  -- titulo); o valor continua em `detalhes` para nao perder a informacao.
   INSERT INTO public.logs_baixa_automatica (
     user_id, conta_receber_id, resultado, mensagem, detalhes, created_at
   ) VALUES (
@@ -33,7 +35,9 @@ BEGIN
     p_conta_id,
     COALESCE(p_tipo, p_evento, 'evento'),
     p_mensagem,
-    COALESCE(NULLIF(p_metadata, '{}'::jsonb), p_detalhes, '{}'::jsonb),
+    COALESCE(NULLIF(p_metadata, '{}'::jsonb), p_detalhes, '{}'::jsonb)
+      || CASE WHEN v_empresa IS NULL THEN '{}'::jsonb
+              ELSE jsonb_build_object('empresa_id', v_empresa) END,
     now()
   );
 END;

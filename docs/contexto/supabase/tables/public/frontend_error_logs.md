@@ -65,7 +65,7 @@
 | tipo | PERMISSIVE |
 | roles | authenticated |
 | USING |  |
-| WITH CHECK | `((( SELECT auth.uid() AS uid) = user_id) OR (user_id IS NULL))` |
+| WITH CHECK | `(((( SELECT auth.uid() AS uid) = user_id) OR (user_id IS NULL)) AND (length(COALESCE(error_message, ''::text)) <= 4000) AND (length(COALESCE(error_stack, ''::text)) <= 16000) AND (length(COALESCE(url, ''::text)) <= 2000) AND (length(COALESCE(user_agent, ''::text)) <= 1000) AND (length(COALESCE((metadata)::text, ''::text)) <= 16000))` |
 
 
 ## Triggers
@@ -79,18 +79,5 @@
 
 | role | privilégios |
 |---|---|
-| authenticated | SELECT |
+| authenticated | INSERT, SELECT |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-
-
-Grants por coluna:
-
-| coluna | role | privilégios |
-|---|---|---|
-| error_message | authenticated | INSERT |
-| error_stack | authenticated | INSERT |
-| metadata | authenticated | INSERT |
-| severity | authenticated | INSERT |
-| url | authenticated | INSERT |
-| user_agent | authenticated | INSERT |
-| user_id | authenticated | INSERT |

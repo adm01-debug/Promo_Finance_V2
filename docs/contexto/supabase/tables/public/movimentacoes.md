@@ -8,10 +8,11 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 1 |
+| policies | 4 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
+| usada por views | public.vw_fluxo_caixa_diario |
 
 
 ## Colunas
@@ -19,11 +20,11 @@
 | # | coluna | tipo | nullable | default | identity/generated | comentário |
 |---|---|---|---|---|---|---|
 | 1 | `id` | `uuid` | não | `gen_random_uuid()` |  | Dicionário estrutural da coluna id em public.movimentacoes. Papel funcional indicado pelo identificador: id; o catálogo não especifica significado adicional. Tipo: uuid. Nulabilidade: NOT NULL. Geração: não declarada como gerada. Default: gen_random_uuid(). Valores de enum: não aplicável. Restrições que envolvem a coluna: PRIMARY KEY (id). Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum |
-| 2 | `empresa_id` | `uuid` | sim |  |  | Dicionário estrutural da coluna empresa_id em public.movimentacoes. Papel funcional indicado pelo identificador: empresa_id; o catálogo não especifica significado adicional. Tipo: uuid. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: FOREIGN KEY (empresa_id) REFERENCES empresas(id) ON DELETE CASCADE. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum |
+| 2 | `empresa_id` | `uuid` | não |  |  | Dicionário estrutural da coluna empresa_id em public.movimentacoes. Papel funcional indicado pelo identificador: empresa_id; o catálogo não especifica significado adicional. Tipo: uuid. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: FOREIGN KEY (empresa_id) REFERENCES empresas(id) ON DELETE CASCADE. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum |
 | 3 | `data_movimentacao` | `timestamp with time zone` | sim | `now()` |  | Dicionário estrutural da coluna data_movimentacao em public.movimentacoes. Papel funcional indicado pelo identificador: data_movimentacao; o catálogo não especifica significado adicional. Tipo: timestamp with time zone. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: now(). Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Instante temporal com fuso; PostgreSQL não preserva o nome original do fuso. Comentário anterior no catálogo: nenhum |
 | 4 | `valor` | `numeric` | não | `0` |  | Dicionário estrutural da coluna valor em public.movimentacoes. Papel funcional indicado pelo identificador: valor; o catálogo não especifica significado adicional. Tipo: numeric. Nulabilidade: NOT NULL. Geração: não declarada como gerada. Default: 0. Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Convenção previamente confirmada para valores monetários: reais (BRL), em unidades monetárias e não centavos; aplicar somente quando o campo representar valor monetário. Comentário anterior no catálogo: nenhum |
 | 5 | `descricao` | `text` | sim |  |  | Dicionário estrutural da coluna descricao em public.movimentacoes. Papel funcional indicado pelo identificador: descricao; o catálogo não especifica significado adicional. Tipo: text. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum |
-| 6 | `tipo` | `text` | sim |  |  | Dicionário estrutural da coluna tipo em public.movimentacoes. Papel funcional indicado pelo identificador: tipo; o catálogo não especifica significado adicional. Tipo: text. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: CHECK (tipo = ANY (ARRAY['entrada'::text, 'saida'::text])). Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum |
+| 6 | `tipo` | `text` | não |  |  | Dicionário estrutural da coluna tipo em public.movimentacoes. Papel funcional indicado pelo identificador: tipo; o catálogo não especifica significado adicional. Tipo: text. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: CHECK (tipo = ANY (ARRAY['entrada'::text, 'saida'::text])). Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum |
 | 7 | `created_at` | `timestamp with time zone` | sim | `now()` |  | Dicionário estrutural da coluna created_at em public.movimentacoes. Papel funcional indicado pelo identificador: created_at; o catálogo não especifica significado adicional. Tipo: timestamp with time zone. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: now(). Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Instante temporal com fuso; PostgreSQL não preserva o nome original do fuso. Comentário anterior no catálogo: nenhum |
 | 8 | `deleted_at` | `timestamp with time zone` | sim |  |  | Dicionário estrutural da coluna deleted_at em public.movimentacoes. Papel funcional indicado pelo identificador: deleted_at; o catálogo não especifica significado adicional. Tipo: timestamp with time zone. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Instante temporal com fuso; PostgreSQL não preserva o nome original do fuso. Comentário anterior no catálogo: nenhum |
 | 9 | `conta_bancaria_id` | `uuid` | sim |  |  | Dicionário estrutural da coluna conta_bancaria_id em public.movimentacoes. Papel funcional indicado pelo identificador: conta_bancaria_id; o catálogo não especifica significado adicional. Tipo: uuid. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: FOREIGN KEY (conta_bancaria_id) REFERENCES contas_bancarias(id). Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum |
@@ -35,18 +36,31 @@
 | 15 | `categoria_id` | `uuid` | sim |  |  | Dicionário estrutural da coluna categoria_id em public.movimentacoes. Papel funcional indicado pelo identificador: categoria_id; o catálogo não especifica significado adicional. Tipo: uuid. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: FOREIGN KEY (categoria_id) REFERENCES categorias(id) ON DELETE SET NULL. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum |
 | 16 | `observacoes` | `text` | sim |  |  | Dicionário estrutural da coluna observacoes em public.movimentacoes. Papel funcional indicado pelo identificador: observacoes; o catálogo não especifica significado adicional. Tipo: text. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum |
 | 17 | `centro_custo_id` | `uuid` | sim |  |  | Dicionário estrutural da coluna centro_custo_id em public.movimentacoes. Papel funcional indicado pelo identificador: centro_custo_id; o catálogo não especifica significado adicional. Tipo: uuid. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: FOREIGN KEY (centro_custo_id) REFERENCES centros_custo(id) ON DELETE SET NULL. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum |
+| 18 | `ref_origem` | `text` | sim |  |  |  |
 
 
 ## Constraints
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
+| chk_movimentacoes_vinculo_coerente | CHECK | `CHECK ((conta_pagar_id IS NULL OR tipo = 'saida'::text) AND (conta_receber_id IS NULL OR tipo = 'entrada'::text) AND NOT (conta_pagar_id IS NOT NULL AND conta_receber_id IS NOT NULL))` |  |  | sim |
+| fk_movimentacoes_conta_pagar | FOREIGN KEY | `FOREIGN KEY (conta_pagar_id) REFERENCES contas_pagar(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
+| fk_movimentacoes_conta_receber | FOREIGN KEY | `FOREIGN KEY (conta_receber_id) REFERENCES contas_receber(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
+| fk_movimentacoes_transferencia | FOREIGN KEY | `FOREIGN KEY (transferencia_id) REFERENCES transferencias(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | movimentacoes_categoria_id_fkey | FOREIGN KEY | `FOREIGN KEY (categoria_id) REFERENCES categorias(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | movimentacoes_centro_custo_id_fkey | FOREIGN KEY | `FOREIGN KEY (centro_custo_id) REFERENCES centros_custo(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | movimentacoes_conta_bancaria_id_fkey | FOREIGN KEY | `FOREIGN KEY (conta_bancaria_id) REFERENCES contas_bancarias(id)` | NO ACTION | NO ACTION | sim |
 | movimentacoes_empresa_id_fkey | FOREIGN KEY | `FOREIGN KEY (empresa_id) REFERENCES empresas(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 | movimentacoes_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | movimentacoes_tipo_check | CHECK | `CHECK (tipo = ANY (ARRAY['entrada'::text, 'saida'::text]))` |  |  | sim |
+| movimentacoes_valor_positivo | CHECK | `CHECK (valor > 0::numeric)` |  |  | sim |
+
+
+## Referenciada por (FKs de outras tabelas)
+
+| tabela | constraint | colunas | on delete |
+|---|---|---|---|
+| public.transferencias | fk_transferencias_movimentacao | movimentacao_id | SET NULL |
 
 
 ## Índices
@@ -57,23 +71,59 @@
 | idx_movimentacoes_centro_custo_id | btree | centro_custo_id | não | sim | `(centro_custo_id IS NOT NULL)` | `CREATE INDEX idx_movimentacoes_centro_custo_id ON public.movimentacoes USING btree (centro_custo_id) WHERE (centro_custo_id IS NOT NULL)` |
 | idx_movimentacoes_centro_custo_id_fk | btree | centro_custo_id | não | sim |  | `CREATE INDEX idx_movimentacoes_centro_custo_id_fk ON public.movimentacoes USING btree (centro_custo_id)` |
 | idx_movimentacoes_conta_bancaria_id | btree | conta_bancaria_id | não | sim |  | `CREATE INDEX idx_movimentacoes_conta_bancaria_id ON public.movimentacoes USING btree (conta_bancaria_id)` |
+| idx_movimentacoes_conta_pagar | btree | conta_pagar_id | não | sim | `(conta_pagar_id IS NOT NULL)` | `CREATE INDEX idx_movimentacoes_conta_pagar ON public.movimentacoes USING btree (conta_pagar_id) WHERE (conta_pagar_id IS NOT NULL)` |
+| idx_movimentacoes_conta_pagar_id | btree | conta_pagar_id | não | sim | `(deleted_at IS NULL)` | `CREATE INDEX idx_movimentacoes_conta_pagar_id ON public.movimentacoes USING btree (conta_pagar_id) WHERE (deleted_at IS NULL)` |
 | idx_movimentacoes_conta_pagar_id_fk | btree | conta_pagar_id | não | sim |  | `CREATE INDEX idx_movimentacoes_conta_pagar_id_fk ON public.movimentacoes USING btree (conta_pagar_id)` |
+| idx_movimentacoes_conta_receber | btree | conta_receber_id | não | sim | `(conta_receber_id IS NOT NULL)` | `CREATE INDEX idx_movimentacoes_conta_receber ON public.movimentacoes USING btree (conta_receber_id) WHERE (conta_receber_id IS NOT NULL)` |
+| idx_movimentacoes_conta_receber_id | btree | conta_receber_id | não | sim | `(deleted_at IS NULL)` | `CREATE INDEX idx_movimentacoes_conta_receber_id ON public.movimentacoes USING btree (conta_receber_id) WHERE (deleted_at IS NULL)` |
 | idx_movimentacoes_conta_receber_id_fk | btree | conta_receber_id | não | sim |  | `CREATE INDEX idx_movimentacoes_conta_receber_id_fk ON public.movimentacoes USING btree (conta_receber_id)` |
 | idx_movimentacoes_empresa_data | btree | empresa_id, data_movimentacao | não | sim | `(deleted_at IS NULL)` | `CREATE INDEX idx_movimentacoes_empresa_data ON public.movimentacoes USING btree (empresa_id, data_movimentacao) WHERE (deleted_at IS NULL)` |
 | idx_movimentacoes_empresa_id | btree | empresa_id | não | sim |  | `CREATE INDEX idx_movimentacoes_empresa_id ON public.movimentacoes USING btree (empresa_id)` |
+| idx_movimentacoes_ref_origem | btree | ref_origem | não | sim | `(ref_origem IS NOT NULL)` | `CREATE INDEX idx_movimentacoes_ref_origem ON public.movimentacoes USING btree (ref_origem) WHERE (ref_origem IS NOT NULL)` |
+| idx_movimentacoes_transferencia_id_fk | btree | transferencia_id | não | sim |  | `CREATE INDEX idx_movimentacoes_transferencia_id_fk ON public.movimentacoes USING btree (transferencia_id)` |
 | movimentacoes_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX movimentacoes_pkey ON public.movimentacoes USING btree (id)` |
 
 
 ## Policies (RLS)
 
-### `Access by empresa_id`
+### `Access by empresa_id - atualizacao`
 
 | campo | valor |
 |---|---|
-| comando | ALL |
+| comando | UPDATE |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `((empresa_id IN ( SELECT user_empresas.empresa_id    FROM user_empresas   WHERE ((user_empresas.user_id = ( SELECT auth.uid() AS uid)) AND (user_empresas.ativo = true)))) OR (EXISTS ( SELECT 1    FROM user_roles   WHERE ((user_roles.user_id = ( SELECT auth.uid() AS uid)) AND (user_roles.role = 'admin'::app_role)))))` |
+| USING | `empresa_acessivel(empresa_id)` |
+| WITH CHECK | `((empresa_id IS NOT NULL) AND empresa_acessivel(empresa_id) AND has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]))` |
+
+### `Access by empresa_id - exclusao`
+
+| campo | valor |
+|---|---|
+| comando | DELETE |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `(empresa_acessivel(empresa_id) AND has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role]))` |
+| WITH CHECK |  |
+
+### `Access by empresa_id - insercao`
+
+| campo | valor |
+|---|---|
+| comando | INSERT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING |  |
+| WITH CHECK | `((empresa_id IS NOT NULL) AND empresa_acessivel(empresa_id) AND has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]))` |
+
+### `Access by empresa_id - leitura`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `empresa_acessivel(empresa_id)` |
 | WITH CHECK |  |
 
 
@@ -92,5 +142,5 @@
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | DELETE, INSERT, SELECT, UPDATE |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

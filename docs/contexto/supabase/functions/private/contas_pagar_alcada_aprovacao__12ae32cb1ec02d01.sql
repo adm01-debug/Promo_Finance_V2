@@ -40,6 +40,16 @@ BEGIN
     RETURN NEW;
   END IF;
 
+  IF NEW.fornecedor_id IS NOT NULL
+     AND NOT private.pagamento_fornecedor_aprovado(NEW.id, GREATEST(OLD.valor, NEW.valor)) THEN
+    RAISE EXCEPTION 'Pagamento a fornecedor exige aprovação na alçada'
+      USING ERRCODE = '42501',
+            DETAIL = format(
+              'conta_pagar %s: valor %s; até R$ %s aprova o analista financeiro, acima só o coordenador financeiro',
+              NEW.id, GREATEST(OLD.valor, NEW.valor), private.alcada_limite_analista()
+            );
+  END IF;
+
   SELECT COALESCE(cf.valor_minimo_aprovacao, 0),
          COALESCE(cf.aprovadores_obrigatorios, 1)
     INTO v_limite, v_quorum

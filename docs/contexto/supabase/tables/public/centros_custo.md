@@ -61,6 +61,7 @@
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | centros_custo_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX centros_custo_pkey ON public.centros_custo USING btree (id)` |
+| idx_centros_custo_empresa_id | btree | empresa_id | não | sim |  | `CREATE INDEX idx_centros_custo_empresa_id ON public.centros_custo USING btree (empresa_id)` |
 | idx_centros_custo_parent_id_fk | btree | parent_id | não | sim |  | `CREATE INDEX idx_centros_custo_parent_id_fk ON public.centros_custo USING btree (parent_id)` |
 | idx_centros_custo_user_id_fk | btree | user_id | não | sim |  | `CREATE INDEX idx_centros_custo_user_id_fk ON public.centros_custo USING btree (user_id)` |
 
@@ -74,7 +75,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(empresa_id IN ( SELECT user_empresas.empresa_id    FROM user_empresas   WHERE ((user_empresas.user_id = ( SELECT auth.uid() AS uid)) AND (user_empresas.ativo = true))))` |
+| USING | `empresa_acessivel(empresa_id)` |
 | WITH CHECK |  |
 
 ### `centros_custo_tenant_rw`
@@ -99,5 +100,5 @@
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | DELETE, INSERT, SELECT, UPDATE |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

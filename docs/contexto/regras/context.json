@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "3779da593f33bf11ce5a5ee31a7e28848027f42d",
+  "sha": "f8f0130fad681221dc7b59d22dc04a0b6db2506d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-09 01:06 UTC",
+  "generated_at": "2026-12-09 02:41 UTC",
   "files_total": 4910,
   "code_files": 4411,
   "code_lines": 629530
@@ -297318,10 +297318,19 @@
   }
  },
  "git": {
-  "sha": "3779da593f33bf11ce5a5ee31a7e28848027f42d",
+  "sha": "f8f0130fad681221dc7b59d22dc04a0b6db2506d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "f8f0130",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "chore(docs): ledger do plano QA marca as 85 etapas da #838 como concluidas (#846)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "3779da5",
     "date": "2026-12-08",
@@ -298210,26 +298219,6 @@
      "src/pages/tributario/CatalogosFiscais.tsx",
      "src/pages/tributario/__tests__/CatalogosFiscais.abas.test.tsx"
     ]
-   },
-   {
-    "sha": "9d5aad0",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat: aba \"Catálogo de estratégias\" em Oportunidades de Elisão (estrategias_elisao) (#811)",
-    "files": [
-     "src/hooks/__tests__/useEstrategiasElisaoCatalogoAdmin.test.tsx",
-     "src/hooks/useEstrategiasElisaoCatalogoAdmin.ts",
-     "src/pages/tributario/OportunidadesElisao.tsx",
-     "src/pages/tributario/oportunidades-elisao/__tests__/CatalogoEstrategiasTab.test.tsx",
-     "src/pages/tributario/oportunidades-elisao/__tests__/catalogo-schema.test.ts",
-     "src/pages/tributario/oportunidades-elisao/catalogo/CatalogoEstrategiasTab.tsx",
-     "src/pages/tributario/oportunidades-elisao/catalogo/CatalogoFiltros.tsx",
-     "src/pages/tributario/oportunidades-elisao/catalogo/EstrategiaDetalheDialog.tsx",
-     "src/pages/tributario/oportunidades-elisao/catalogo/EstrategiaFormDialog.tsx",
-     "src/pages/tributario/oportunidades-elisao/catalogo/catalogo-filtros.ts",
-     "src/pages/tributario/oportunidades-elisao/catalogo/catalogo-schema.ts",
-     "src/pages/tributario/oportunidades-elisao/catalogo/catalogo-visual.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -298256,6 +298245,10 @@
    [
     "supabase/functions/_shared/testing/contracts.registry.ts",
     3
+   ],
+   [
+    "docs/qa/05-PROGRESSO.md",
+    2
    ],
    [
     "scripts/security/test-canonical-db-gates.mjs",
@@ -298307,10 +298300,6 @@
    ],
    [
     "scripts/integrity/07_exec_grants.sql",
-    2
-   ],
-   [
-    "src/components/admin/telemetry/RegrasAlertaPanel.tsx",
     2
    ]
   ]

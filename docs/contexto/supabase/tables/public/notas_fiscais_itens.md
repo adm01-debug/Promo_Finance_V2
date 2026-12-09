@@ -75,9 +75,9 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | public |
-| USING | `(EXISTS ( SELECT 1    FROM notas_fiscais nf   WHERE ((nf.id = notas_fiscais_itens.nota_fiscal_id) AND has_any_role(auth.uid(), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AND empresa_membro_ativo(nf.empresa_id))))` |
-| WITH CHECK | `(EXISTS ( SELECT 1    FROM notas_fiscais nf   WHERE ((nf.id = notas_fiscais_itens.nota_fiscal_id) AND has_any_role(auth.uid(), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AND empresa_membro_ativo(nf.empresa_id))))` |
+| roles | authenticated |
+| USING | `(EXISTS ( SELECT 1    FROM notas_fiscais nf   WHERE ((nf.id = notas_fiscais_itens.nota_fiscal_id) AND has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AND empresa_acessivel(nf.empresa_id))))` |
+| WITH CHECK | `(EXISTS ( SELECT 1    FROM notas_fiscais nf   WHERE ((nf.id = notas_fiscais_itens.nota_fiscal_id) AND has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AND empresa_acessivel(nf.empresa_id))))` |
 
 ### `notas_fiscais_itens_select`
 
@@ -85,7 +85,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | public |
+| roles | authenticated |
 | USING | `(EXISTS ( SELECT 1    FROM notas_fiscais nf   WHERE ((nf.id = notas_fiscais_itens.nota_fiscal_id) AND empresa_acessivel(nf.empresa_id))))` |
 | WITH CHECK |  |
 
@@ -101,5 +101,5 @@
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | DELETE, INSERT, SELECT, UPDATE |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

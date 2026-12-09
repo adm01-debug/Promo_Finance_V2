@@ -34,6 +34,7 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
+| chk_user_empresas_papel_canonico | CHECK | `CHECK (role = ANY (ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role, 'visualizador'::app_role, 'contador'::app_role]))` |  |  | sim |
 | user_empresas_empresa_id_fkey | FOREIGN KEY | `FOREIGN KEY (empresa_id) REFERENCES empresas(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 | user_empresas_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | user_empresas_provisioned_via_check | CHECK | `CHECK (provisioned_via = ANY (ARRAY['manual'::text, 'sso'::text, 'scim'::text]))` |  |  | sim |
@@ -86,5 +87,5 @@
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | DELETE, INSERT, SELECT, UPDATE |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

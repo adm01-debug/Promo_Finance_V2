@@ -31,6 +31,7 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
+| logs_baixa_automatica_conta_receber_id_fkey | FOREIGN KEY | `FOREIGN KEY (conta_receber_id) REFERENCES contas_receber(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | logs_baixa_automatica_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 
 
@@ -38,6 +39,7 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
+| idx_logs_baixa_automatica_conta_receber_id | btree | conta_receber_id | não | sim |  | `CREATE INDEX idx_logs_baixa_automatica_conta_receber_id ON public.logs_baixa_automatica USING btree (conta_receber_id)` |
 | logs_baixa_automatica_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX logs_baixa_automatica_pkey ON public.logs_baixa_automatica USING btree (id)` |
 
 
@@ -63,5 +65,5 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | DELETE, INSERT, SELECT, UPDATE |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

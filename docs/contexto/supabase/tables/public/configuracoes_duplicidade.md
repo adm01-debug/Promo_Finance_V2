@@ -41,6 +41,7 @@
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | configuracoes_duplicidade_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX configuracoes_duplicidade_pkey ON public.configuracoes_duplicidade USING btree (id)` |
+| idx_configuracoes_duplicidade_empresa_id | btree | empresa_id | não | sim |  | `CREATE INDEX idx_configuracoes_duplicidade_empresa_id ON public.configuracoes_duplicidade USING btree (empresa_id)` |
 
 
 ## Policies (RLS)
@@ -52,7 +53,7 @@
 | comando | ALL |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `((empresa_id IN ( SELECT user_empresas.empresa_id    FROM user_empresas   WHERE ((user_empresas.user_id = ( SELECT auth.uid() AS uid)) AND (user_empresas.ativo = true)))) OR (EXISTS ( SELECT 1    FROM user_roles   WHERE ((user_roles.user_id = ( SELECT auth.uid() AS uid)) AND (user_roles.role = 'admin'::app_role)))))` |
+| USING | `empresa_acessivel(empresa_id)` |
 | WITH CHECK |  |
 
 ### `configuracoes_duplicidade_tenant_rw`
@@ -75,5 +76,5 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | DELETE, INSERT, SELECT, UPDATE |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

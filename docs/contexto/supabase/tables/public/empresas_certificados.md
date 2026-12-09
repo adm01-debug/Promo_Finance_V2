@@ -63,7 +63,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(EXISTS ( SELECT 1    FROM user_empresas ue   WHERE ((ue.user_id = ( SELECT auth.uid() AS uid)) AND (ue.empresa_id = empresas_certificados.empresa_id))))` |
+| USING | `empresa_acessivel(empresa_id)` |
 | WITH CHECK |  |
 
 ### `empresas_certificados_tenant_rw`
@@ -88,5 +88,24 @@
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | DELETE, INSERT, UPDATE |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+
+
+Grants por coluna:
+
+| coluna | role | privilégios |
+|---|---|---|
+| ambiente | authenticated | SELECT |
+| ativo | authenticated | SELECT |
+| cnpj | authenticated | SELECT |
+| created_at | authenticated | SELECT |
+| criado_por | authenticated | SELECT |
+| empresa_id | authenticated | SELECT |
+| id | authenticated | SELECT |
+| pfx_storage_path | authenticated | SELECT |
+| razao_social | authenticated | SELECT |
+| uf | authenticated | SELECT |
+| updated_at | authenticated | SELECT |
+| valido_ate | authenticated | SELECT |
+| valido_de | authenticated | SELECT |

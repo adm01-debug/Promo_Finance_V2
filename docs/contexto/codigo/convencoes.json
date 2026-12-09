@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(docs): ledger do plano QA marca as 85 etapas da #838 como concluidas (#846)",
    "feat(compras): liga a conferencia de recebimento (DD-136) ao fluxo de pedido de compra (#845)",
    "fix(migrations): tres migrations do ledger nao rodavam em producao (#843)",
    "fix(migrations): push nao morre no trigger quebrado de duplicidade (#841)",
-   "fix(gate26/36): baseline de schema e indice de idempotencia (#842)",
-   "fix(migrations): retira versao duplicada 20261201160000 do caminho aplicado (#840)"
+   "fix(gate26/36): baseline de schema e indice de idempotencia (#842)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

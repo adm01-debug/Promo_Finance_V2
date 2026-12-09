@@ -39,6 +39,9 @@
 | public.asaas_reconciliation_suggestions | contas_pagar_id | public.contas_pagar | id | NO ACTION | NO ACTION |
 | public.asaas_reconciliation_suggestions | contas_receber_id | public.contas_receber | id | NO ACTION | NO ACTION |
 | public.asaas_sync_queue | asaas_payment_id | public.asaas_payments | id | CASCADE | NO ACTION |
+| public.asaas_transfers | conta_pagar_id | public.contas_pagar | id | NO ACTION | NO ACTION |
+| public.asaas_transfers | fornecedor_chave_pix_id | public.fornecedor_chaves_pix | id | NO ACTION | NO ACTION |
+| public.asaas_transfers | fornecedor_id | public.fornecedores | id | NO ACTION | NO ACTION |
 | public.asaas_transfers | user_id | auth.users | id | NO ACTION | NO ACTION |
 | public.auditoria_tributaria | empresa_id | public.empresas | id | SET NULL | NO ACTION |
 | public.bitrix_field_mappings | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
@@ -50,6 +53,7 @@
 | public.boletos | conta_pagar_id | public.contas_pagar | id | NO ACTION | NO ACTION |
 | public.boletos | created_by | auth.users | id | NO ACTION | NO ACTION |
 | public.boletos | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
+| public.boletos | conta_receber_id | public.contas_receber | id | NO ACTION | NO ACTION |
 | public.budgets | company_id | public.empresas | id | NO ACTION | NO ACTION |
 | public.budgets | user_id | auth.users | id | NO ACTION | NO ACTION |
 | public.categorias | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
@@ -57,7 +61,9 @@
 | public.centros_custo | parent_id | public.centros_custo | id | SET NULL | NO ACTION |
 | public.centros_custo | user_id | auth.users | id | NO ACTION | NO ACTION |
 | public.clientes | user_id | auth.users | id | CASCADE | NO ACTION |
+| public.clientes | empresa_id | public.empresas | id | CASCADE | NO ACTION |
 | public.conciliacoes | conta_bancaria_id | public.contas_bancarias | id | NO ACTION | NO ACTION |
+| public.conciliacoes | empresa_id | public.empresas | id | CASCADE | NO ACTION |
 | public.configuracoes_aprovacao | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
 | public.conformidade_snapshots | empresa_id | public.empresas | id | CASCADE | NO ACTION |
 | public.contas_bancarias | empresa_id | public.empresas | id | CASCADE | NO ACTION |
@@ -68,12 +74,15 @@
 | public.contas_pagar | empresa_id | public.empresas | id | CASCADE | NO ACTION |
 | public.contas_pagar | fornecedor_id | public.fornecedores | id | SET NULL | NO ACTION |
 | public.contas_pagar | user_id | auth.users | id | CASCADE | NO ACTION |
+| public.contas_pagar | transacao_conciliada_id | public.transacoes_bancarias | id | SET NULL | NO ACTION |
 | public.contas_receber | categoria_id | public.categorias | id | SET NULL | NO ACTION |
 | public.contas_receber | centro_custo_id | public.centros_custo | id | SET NULL | NO ACTION |
 | public.contas_receber | cliente_id | public.clientes | id | SET NULL | NO ACTION |
 | public.contas_receber | conta_bancaria_id | public.contas_bancarias | id | SET NULL | NO ACTION |
 | public.contas_receber | empresa_id | public.empresas | id | CASCADE | NO ACTION |
 | public.contas_receber | user_id | auth.users | id | CASCADE | NO ACTION |
+| public.contas_receber | transacao_conciliada_id | public.transacoes_bancarias | id | SET NULL | NO ACTION |
+| public.contas_receber | vendedor_id | public.vendedores | id | SET NULL | NO ACTION |
 | public.contratos | cliente_id | public.clientes | id | SET NULL | NO ACTION |
 | public.contratos | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
 | public.contratos | fornecedor_id | public.fornecedores | id | SET NULL | NO ACTION |
@@ -102,6 +111,13 @@
 | public.empresas_certificados | empresa_id | public.empresas | id | CASCADE | NO ACTION |
 | public.entregas_obrigacoes | empresa_id | public.empresas | id | CASCADE | NO ACTION |
 | public.entregas_obrigacoes | registrado_por | public.profiles | id | SET NULL | NO ACTION |
+| public.espelho_cargos | empresa_id | public.empresas | id | CASCADE | NO ACTION |
+| public.espelho_colaboradores | empresa_id | public.empresas | id | CASCADE | NO ACTION |
+| public.espelho_contatos | empresa_id | public.empresas | id | CASCADE | NO ACTION |
+| public.espelho_contatos | espelho_empresa_id | public.espelho_empresas | id | CASCADE | NO ACTION |
+| public.espelho_empresas | empresa_id | public.empresas | id | CASCADE | NO ACTION |
+| public.espelho_produtos | empresa_id | public.empresas | id | CASCADE | NO ACTION |
+| public.evento_inbox_erros | evento_id | public.evento_inbox | evento_id | NO ACTION | NO ACTION |
 | public.eventos_contabilizacao_log | regra_id | public.regras_contabilizacao_automatica | id | SET NULL | NO ACTION |
 | public.evidencias_pacotes | verificacao_id | public.verificacoes_conformidade | id | NO ACTION | NO ACTION |
 | public.execucoes_cobranca | cliente_id | public.clientes | id | NO ACTION | NO ACTION |
@@ -127,6 +143,13 @@
 | public.folha_pagamento | created_by | auth.users | id | NO ACTION | NO ACTION |
 | public.folha_pagamento | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
 | public.formas_pagamento | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
+| public.fornecedor_chaves_pix | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
+| public.fornecedor_chaves_pix | fornecedor_id | public.fornecedores | id | RESTRICT | NO ACTION |
+| public.fornecedor_credito_usos | conta_pagar_id | public.contas_pagar | id | NO ACTION | NO ACTION |
+| public.fornecedor_credito_usos | credito_id | public.fornecedor_creditos | id | NO ACTION | NO ACTION |
+| public.fornecedor_credito_usos | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
+| public.fornecedor_creditos | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
+| public.fornecedor_creditos | fornecedor_id | public.fornecedores | id | NO ACTION | NO ACTION |
 | public.fornecedores | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
 | public.fornecedores | user_id | auth.users | id | CASCADE | NO ACTION |
 | public.frontend_performance_logs | user_id | auth.users | id | SET NULL | NO ACTION |
@@ -146,9 +169,15 @@
 | public.incentivos_fiscais | empresa_id | public.empresas | id | CASCADE | NO ACTION |
 | public.itens_pedido_compra | pedido_id | public.pedidos_compra | id | CASCADE | NO ACTION |
 | public.kpis_operacionais | empresa_id | public.empresas | id | CASCADE | NO ACTION |
+| public.lancamentos_contabeis | empresa_id | public.empresas | id | CASCADE | NO ACTION |
+| public.lancamentos_contabeis | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
+| public.logs_baixa_automatica | conta_receber_id | public.contas_receber | id | SET NULL | NO ACTION |
 | public.logs_conciliacao_retroativa | conta_bancaria_id | public.contas_bancarias | id | CASCADE | NO ACTION |
 | public.metas_financeiras | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
 | public.metas_financeiras | user_id | auth.users | id | NO ACTION | NO ACTION |
+| public.movimentacoes | conta_pagar_id | public.contas_pagar | id | SET NULL | NO ACTION |
+| public.movimentacoes | conta_receber_id | public.contas_receber | id | SET NULL | NO ACTION |
+| public.movimentacoes | transferencia_id | public.transferencias | id | SET NULL | NO ACTION |
 | public.movimentacoes | categoria_id | public.categorias | id | SET NULL | NO ACTION |
 | public.movimentacoes | centro_custo_id | public.centros_custo | id | SET NULL | NO ACTION |
 | public.movimentacoes | conta_bancaria_id | public.contas_bancarias | id | NO ACTION | NO ACTION |
@@ -164,6 +193,8 @@
 | public.nfe_recebidas | empresa_id | public.empresas | id | SET NULL | NO ACTION |
 | public.notas_fiscais | empresa_id | public.empresas | id | CASCADE | NO ACTION |
 | public.notas_fiscais_itens | nota_fiscal_id | public.notas_fiscais | id | CASCADE | NO ACTION |
+| public.notas_fiscais_ocr | conta_pagar_id | public.contas_pagar | id | SET NULL | NO ACTION |
+| public.notas_fiscais_ocr | criado_por | auth.users | id | SET NULL | NO ACTION |
 | public.notas_fiscais_ocr | empresa_id | public.empresas | id | CASCADE | NO ACTION |
 | public.open_finance_consents | user_id | auth.users | id | NO ACTION | NO ACTION |
 | public.operacoes_icms | empresa_id | public.empresas | id | CASCADE | NO ACTION |
@@ -171,9 +202,18 @@
 | public.oportunidades_elisao | empresa_id | public.empresas | id | CASCADE | NO ACTION |
 | public.oportunidades_elisao | estrategia_id | public.estrategias_elisao_catalogo | id | NO ACTION | NO ACTION |
 | public.organizacao_membros | organizacao_id | public.organizacoes | id | CASCADE | NO ACTION |
+| public.outbox_entregas | destino | public.evento_destinos | nome | NO ACTION | NO ACTION |
+| public.outbox_entregas | evento_id | public.outbox | evento_id | NO ACTION | NO ACTION |
+| public.pagamento_solicitado_parcelas | conta_pagar_id | public.contas_pagar | id | NO ACTION | NO ACTION |
+| public.pagamento_solicitado_parcelas | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
+| public.pagamento_solicitado_parcelas | evento_id | public.evento_inbox | evento_id | NO ACTION | NO ACTION |
+| public.pagamento_solicitado_parcelas | fornecedor_id | public.fornecedores | id | NO ACTION | NO ACTION |
 | public.pagamentos_recorrentes | empresa_id | public.empresas | id | CASCADE | NO ACTION |
+| public.papeis_alcada_pagamento | user_id | auth.users | id | CASCADE | NO ACTION |
 | public.parcelas_acordo | acordo_id | public.acordos_parcelamento | id | CASCADE | NO ACTION |
+| public.partidas_contabeis | empresa_id | public.empresas | id | CASCADE | NO ACTION |
 | public.partidas_contabeis | conta_contabil_id | public.plano_contas | id | RESTRICT | NO ACTION |
+| public.partidas_contabeis | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
 | public.partidas_contabeis | lancamento_id | public.lancamentos_contabeis | id | CASCADE | NO ACTION |
 | public.password_reset_requests | reviewed_by | auth.users | id | NO ACTION | NO ACTION |
 | public.pedidos_compra | aprovado_por | auth.users | id | NO ACTION | NO ACTION |
@@ -241,9 +281,11 @@
 | public.sso_sandbox_runs | provider_id | public.sso_providers | id | SET NULL | NO ACTION |
 | public.sso_user_groups | provider_id | public.sso_providers | id | CASCADE | NO ACTION |
 | public.tax_audit_trail | empresa_id | public.empresas | id | CASCADE | NO ACTION |
+| public.transacoes_bancarias | categoria_id | public.categorias | id | SET NULL | NO ACTION |
 | public.transacoes_bancarias | confirmado_por | auth.users | id | NO ACTION | NO ACTION |
 | public.transacoes_bancarias | conta_bancaria_id | public.contas_bancarias | id | NO ACTION | NO ACTION |
 | public.transacoes_bancarias | regra_id | public.regras_conciliacao | id | NO ACTION | NO ACTION |
+| public.transferencias | movimentacao_id | public.movimentacoes | id | SET NULL | NO ACTION |
 | public.transferencias | conta_destino_id | public.contas_bancarias | id | NO ACTION | NO ACTION |
 | public.transferencias | conta_origem_id | public.contas_bancarias | id | NO ACTION | NO ACTION |
 | public.transferencias | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
@@ -262,6 +304,7 @@
 | public.user_preferences | user_id | auth.users | id | CASCADE | NO ACTION |
 | public.user_roles | user_id | auth.users | id | CASCADE | NO ACTION |
 | public.user_sessions | user_id | auth.users | id | CASCADE | NO ACTION |
+| public.vendas_recebidas | conta_receber_id | public.contas_receber | id | SET NULL | NO ACTION |
 | public.vendedores | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
 | public.verificacoes_conformidade | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
 | public.webhook_simulation_results | run_id | public.webhook_simulation_runs | id | CASCADE | NO ACTION |

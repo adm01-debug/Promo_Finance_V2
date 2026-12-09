@@ -50,8 +50,8 @@
 | comando | ALL |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(( SELECT auth.uid() AS uid) = created_by)` |
-| WITH CHECK | `(( SELECT auth.uid() AS uid) = created_by)` |
+| USING | `((created_by = ( SELECT auth.uid() AS uid)) AND ((EXISTS ( SELECT 1    FROM contas_pagar cp   WHERE ((cp.id = conciliacoes_parciais.conta_pagar_id) AND empresa_acessivel(cp.empresa_id)))) OR (EXISTS ( SELECT 1    FROM contas_receber cr   WHERE ((cr.id = conciliacoes_parciais.conta_receber_id) AND empresa_acessivel(cr.empresa_id))))))` |
+| WITH CHECK | `((created_by = ( SELECT auth.uid() AS uid)) AND ((EXISTS ( SELECT 1    FROM contas_pagar cp   WHERE ((cp.id = conciliacoes_parciais.conta_pagar_id) AND empresa_acessivel(cp.empresa_id)))) OR (EXISTS ( SELECT 1    FROM contas_receber cr   WHERE ((cr.id = conciliacoes_parciais.conta_receber_id) AND empresa_acessivel(cr.empresa_id))))))` |
 
 
 ## Triggers
@@ -63,5 +63,5 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | DELETE, INSERT, SELECT, UPDATE |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

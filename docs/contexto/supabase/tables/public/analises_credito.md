@@ -67,6 +67,7 @@
 |---|---|---|---|---|---|---|
 | analises_credito_origem_ref_key | btree | origem, referencia_externa | sim | sim |  | `CREATE UNIQUE INDEX analises_credito_origem_ref_key ON public.analises_credito USING btree (origem, referencia_externa)` |
 | analises_credito_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX analises_credito_pkey ON public.analises_credito USING btree (id)` |
+| idx_analises_credito_cliente_id | btree | cliente_id | não | sim |  | `CREATE INDEX idx_analises_credito_cliente_id ON public.analises_credito USING btree (cliente_id)` |
 | idx_analises_credito_cnpj | btree | cnpj | não | sim | `(cnpj IS NOT NULL)` | `CREATE INDEX idx_analises_credito_cnpj ON public.analises_credito USING btree (cnpj) WHERE (cnpj IS NOT NULL)` |
 | idx_analises_credito_empresa_id | btree | empresa_id | não | sim |  | `CREATE INDEX idx_analises_credito_empresa_id ON public.analises_credito USING btree (empresa_id)` |
 | idx_analises_credito_status_created | btree | status, created_at | não | sim |  | `CREATE INDEX idx_analises_credito_status_created ON public.analises_credito USING btree (status, created_at DESC)` |

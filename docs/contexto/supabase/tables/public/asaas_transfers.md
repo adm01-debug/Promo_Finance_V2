@@ -33,6 +33,9 @@
 | 12 | `updated_at` | `timestamp with time zone` | não | `now()` |  | Dicionário estrutural da coluna updated_at em public.asaas_transfers. Papel funcional indicado pelo identificador: updated_at; o catálogo não especifica significado adicional. Tipo: timestamp with time zone. Nulabilidade: NOT NULL. Geração: não declarada como gerada. Default: now(). Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Instante temporal com fuso; PostgreSQL não preserva o nome original do fuso. Comentário anterior no catálogo: nenhum |
 | 13 | `transaction_receipt_url` | `text` | sim |  |  | Dicionário estrutural da coluna transaction_receipt_url em public.asaas_transfers. Papel funcional indicado pelo identificador: transaction_receipt_url; o catálogo não especifica significado adicional. Tipo: text. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum |
 | 14 | `user_id` | `uuid` | sim |  |  | Dicionário estrutural da coluna user_id em public.asaas_transfers. Papel funcional indicado pelo identificador: user_id; o catálogo não especifica significado adicional. Tipo: uuid. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: FOREIGN KEY (user_id) REFERENCES auth.users(id). Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum |
+| 15 | `conta_pagar_id` | `uuid` | sim |  |  |  |
+| 16 | `fornecedor_id` | `uuid` | sim |  |  |  |
+| 17 | `fornecedor_chave_pix_id` | `uuid` | sim |  |  |  |
 
 
 ## Constraints
@@ -40,6 +43,9 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | asaas_transfers_asaas_id_key | UNIQUE | `UNIQUE (asaas_id)` |  |  | sim |
+| asaas_transfers_conta_pagar_id_fkey | FOREIGN KEY | `FOREIGN KEY (conta_pagar_id) REFERENCES contas_pagar(id)` | NO ACTION | NO ACTION | sim |
+| asaas_transfers_fornecedor_chave_pix_id_fkey | FOREIGN KEY | `FOREIGN KEY (fornecedor_chave_pix_id) REFERENCES fornecedor_chaves_pix(id)` | NO ACTION | NO ACTION | sim |
+| asaas_transfers_fornecedor_id_fkey | FOREIGN KEY | `FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id)` | NO ACTION | NO ACTION | sim |
 | asaas_transfers_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | asaas_transfers_user_id_fkey | FOREIGN KEY | `FOREIGN KEY (user_id) REFERENCES auth.users(id)` | NO ACTION | NO ACTION | sim |
 
@@ -50,7 +56,10 @@
 |---|---|---|---|---|---|---|
 | asaas_transfers_asaas_id_key | btree | asaas_id | sim | sim |  | `CREATE UNIQUE INDEX asaas_transfers_asaas_id_key ON public.asaas_transfers USING btree (asaas_id)` |
 | asaas_transfers_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX asaas_transfers_pkey ON public.asaas_transfers USING btree (id)` |
+| idx_asaas_transfers_conta_pagar_id | btree | conta_pagar_id | não | sim |  | `CREATE INDEX idx_asaas_transfers_conta_pagar_id ON public.asaas_transfers USING btree (conta_pagar_id)` |
 | idx_asaas_transfers_empresa_id | btree | empresa_id | não | sim |  | `CREATE INDEX idx_asaas_transfers_empresa_id ON public.asaas_transfers USING btree (empresa_id)` |
+| idx_asaas_transfers_fornecedor_chave_pix_id | btree | fornecedor_chave_pix_id | não | sim |  | `CREATE INDEX idx_asaas_transfers_fornecedor_chave_pix_id ON public.asaas_transfers USING btree (fornecedor_chave_pix_id)` |
+| idx_asaas_transfers_fornecedor_dia | btree | fornecedor_id, created_at | não | sim |  | `CREATE INDEX idx_asaas_transfers_fornecedor_dia ON public.asaas_transfers USING btree (fornecedor_id, created_at)` |
 | idx_asaas_transfers_idempotency | btree | empresa_id, idempotency_key | sim | sim |  | `CREATE UNIQUE INDEX idx_asaas_transfers_idempotency ON public.asaas_transfers USING btree (empresa_id, idempotency_key) NULLS NOT DISTINCT` |
 | idx_asaas_transfers_user_id | btree | user_id | não | sim |  | `CREATE INDEX idx_asaas_transfers_user_id ON public.asaas_transfers USING btree (user_id)` |
 
@@ -63,9 +72,9 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | public |
+| roles | authenticated |
 | USING |  |
-| WITH CHECK | `empresa_acessivel(empresa_id)` |
+| WITH CHECK | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AND empresa_acessivel(empresa_id))` |
 
 ### `Admins can update transfers`
 
@@ -73,9 +82,9 @@
 |---|---|
 | comando | UPDATE |
 | tipo | PERMISSIVE |
-| roles | public |
+| roles | authenticated |
 | USING | `empresa_acessivel(empresa_id)` |
-| WITH CHECK |  |
+| WITH CHECK | `empresa_acessivel(empresa_id)` |
 
 ### `asaas_transfers_empresa_select`
 
@@ -84,7 +93,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(empresa_id IN ( SELECT user_empresas.empresa_id    FROM user_empresas   WHERE ((user_empresas.user_id = ( SELECT auth.uid() AS uid)) AND (user_empresas.ativo = true))))` |
+| USING | `empresa_acessivel(empresa_id)` |
 | WITH CHECK |  |
 
 ### `asaas_transfers_tenant_rw`
@@ -109,5 +118,5 @@
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | DELETE, INSERT, SELECT, UPDATE |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

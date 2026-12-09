@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3779da593f33bf11ce5a5ee31a7e28848027f42d",
+  "commit": "f8f0130fad681221dc7b59d22dc04a0b6db2506d",
   "branch": "main",
-  "data_commit": "2026-12-08T21:40:11-03:00",
+  "data_commit": "2026-12-08T22:45:35-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "f8f0130",
+    "data": "2026-12-08",
+    "assunto": "chore(docs): ledger do plano QA marca as 85 etapas da #838 como concluidas (#846)"
+   },
    {
     "sha": "3779da5",
     "data": "2026-12-08",
@@ -126,11 +131,6 @@
     "sha": "66058b2",
     "data": "2026-12-07",
     "assunto": "feat: painel Regras de alertas e histórico de envios em /admin/telemetria (#817)"
-   },
-   {
-    "sha": "2ea0ae3",
-    "data": "2026-12-07",
-    "assunto": "feat: aba Benefícios fiscais (CRUD admin) e lista de benefícios na Consulta Rápida por UF (#818)"
    }
   ],
   "arquivos_mudados_7d": 1421,
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 23
+    "mudancas": 24
    },
    {
     "arquivo": "scripts/integrity/baseline/expected-policies.json",

@@ -48,6 +48,7 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
+| fk_transacoes_bancarias_categoria | FOREIGN KEY | `FOREIGN KEY (categoria_id) REFERENCES categorias(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | transacoes_bancarias_confirmado_por_fkey | FOREIGN KEY | `FOREIGN KEY (confirmado_por) REFERENCES auth.users(id)` | NO ACTION | NO ACTION | sim |
 | transacoes_bancarias_conta_bancaria_id_fkey | FOREIGN KEY | `FOREIGN KEY (conta_bancaria_id) REFERENCES contas_bancarias(id)` | NO ACTION | NO ACTION | sim |
 | transacoes_bancarias_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
@@ -59,6 +60,8 @@
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
 | public.bloqueios_duplicidade | bloqueios_duplicidade_transacao_id_fkey | transacao_id | SET NULL |
+| public.contas_pagar | fk_contas_pagar_transacao_conciliada | transacao_conciliada_id | SET NULL |
+| public.contas_receber | fk_contas_receber_transacao_conciliada | transacao_conciliada_id | SET NULL |
 | public.divergencias_conciliacao | divergencias_conciliacao_transacao_id_fkey | transacao_id | NO ACTION |
 | public.feedback_conciliacao_ia | feedback_conciliacao_ia_transacao_id_fkey | transacao_id | NO ACTION |
 
@@ -67,6 +70,7 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
+| idx_transacoes_bancarias_categoria_id_fk | btree | categoria_id | não | sim |  | `CREATE INDEX idx_transacoes_bancarias_categoria_id_fk ON public.transacoes_bancarias USING btree (categoria_id)` |
 | idx_transacoes_bancarias_confirmado_por_fk | btree | confirmado_por | não | sim |  | `CREATE INDEX idx_transacoes_bancarias_confirmado_por_fk ON public.transacoes_bancarias USING btree (confirmado_por)` |
 | idx_transacoes_bancarias_created_at | btree | created_at | não | sim |  | `CREATE INDEX idx_transacoes_bancarias_created_at ON public.transacoes_bancarias USING btree (created_at DESC)` |
 | idx_transacoes_bancarias_empresa_data | btree | conta_bancaria_id, data | não | sim |  | `CREATE INDEX idx_transacoes_bancarias_empresa_data ON public.transacoes_bancarias USING btree (conta_bancaria_id, data DESC)` |
@@ -90,7 +94,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(conta_bancaria_id IN ( SELECT contas_bancarias.id    FROM contas_bancarias   WHERE (contas_bancarias.empresa_id IN ( SELECT user_empresas.empresa_id            FROM user_empresas           WHERE ((user_empresas.user_id = ( SELECT auth.uid() AS uid)) AND (user_empresas.ativo = true))))))` |
+| USING | `(conta_bancaria_id IN ( SELECT contas_bancarias.id    FROM contas_bancarias   WHERE empresa_acessivel(contas_bancarias.empresa_id)))` |
 | WITH CHECK |  |
 
 ### `transacoes_bancarias_financeiro_insert`
@@ -125,5 +129,5 @@
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | DELETE, INSERT, SELECT, UPDATE |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

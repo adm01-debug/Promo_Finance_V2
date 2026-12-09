@@ -29,7 +29,7 @@
 | 8 | `user_id` | `uuid` | sim |  |  | Dicionário estrutural da coluna user_id em public.contas_pagar. Papel funcional indicado pelo identificador: user_id; o catálogo não especifica significado adicional. Tipo: uuid. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: Identificador opcional do usuário associado; possui chave estrangeira para auth.users(id). |
 | 9 | `created_at` | `timestamp with time zone` | sim | `now()` |  | Dicionário estrutural da coluna created_at em public.contas_pagar. Papel funcional indicado pelo identificador: created_at; o catálogo não especifica significado adicional. Tipo: timestamp with time zone. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: now(). Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Instante temporal com fuso; PostgreSQL não preserva o nome original do fuso. Comentário anterior no catálogo: Data e hora de criação do registro; valor padrão: now(). |
 | 10 | `updated_at` | `timestamp with time zone` | sim | `now()` |  | Dicionário estrutural da coluna updated_at em public.contas_pagar. Papel funcional indicado pelo identificador: updated_at; o catálogo não especifica significado adicional. Tipo: timestamp with time zone. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: now(). Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Instante temporal com fuso; PostgreSQL não preserva o nome original do fuso. Comentário anterior no catálogo: Data e hora da última atualização; valor padrão: now(). |
-| 11 | `empresa_id` | `uuid` | sim |  |  | Dicionário estrutural da coluna empresa_id em public.contas_pagar. Papel funcional indicado pelo identificador: empresa_id; o catálogo não especifica significado adicional. Tipo: uuid. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: FOREIGN KEY (empresa_id) REFERENCES empresas(id) ON DELETE CASCADE. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: Identificador da empresa associada; possui chave estrangeira para public.empresas(id). |
+| 11 | `empresa_id` | `uuid` | não |  |  | Dicionário estrutural da coluna empresa_id em public.contas_pagar. Papel funcional indicado pelo identificador: empresa_id; o catálogo não especifica significado adicional. Tipo: uuid. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: FOREIGN KEY (empresa_id) REFERENCES empresas(id) ON DELETE CASCADE. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: Identificador da empresa associada; possui chave estrangeira para public.empresas(id). |
 | 12 | `categoria_id` | `uuid` | sim |  |  | Dicionário estrutural da coluna categoria_id em public.contas_pagar. Papel funcional indicado pelo identificador: categoria_id; o catálogo não especifica significado adicional. Tipo: uuid. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: FOREIGN KEY (categoria_id) REFERENCES categorias(id) ON DELETE SET NULL. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: Identificador opcional da categoria; possui chave estrangeira para public.categorias(id). |
 | 13 | `centro_custo_id` | `uuid` | sim |  |  | Dicionário estrutural da coluna centro_custo_id em public.contas_pagar. Papel funcional indicado pelo identificador: centro_custo_id; o catálogo não especifica significado adicional. Tipo: uuid. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: FOREIGN KEY (centro_custo_id) REFERENCES centros_custo(id) ON DELETE SET NULL. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: Identificador opcional do centro de custo; possui chave estrangeira para public.centros_custo(id). |
 | 14 | `forma_pagamento` | `text` | sim |  |  | Dicionário estrutural da coluna forma_pagamento em public.contas_pagar. Papel funcional indicado pelo identificador: forma_pagamento; o catálogo não especifica significado adicional. Tipo: text. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: Forma de pagamento registrada como texto. O banco não define uma lista de valores permitidos. |
@@ -55,6 +55,8 @@
 | 34 | `deleted_at` | `timestamp with time zone` | sim |  |  | Dicionário estrutural da coluna deleted_at em public.contas_pagar. Papel funcional indicado pelo identificador: deleted_at; o catálogo não especifica significado adicional. Tipo: timestamp with time zone. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Instante temporal com fuso; PostgreSQL não preserva o nome original do fuso. Comentário anterior no catálogo: Data e hora associadas à exclusão lógica do registro, quando preenchida. |
 | 35 | `tags` | `text[]` | sim | `'{}'::text[]` |  | Dicionário estrutural da coluna tags em public.contas_pagar. Papel funcional indicado pelo identificador: tags; o catálogo não especifica significado adicional. Tipo: text[]. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: '{}'::text[]. Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Array; o tipo não define domínio permitido para os elementos, salvo restrições listadas. Comentário anterior no catálogo: Lista de etiquetas textuais. O banco não restringe os valores da lista. Valor padrão: array vazio. |
 | 36 | `data_emissao` | `date` | sim |  |  | Dicionário estrutural da coluna data_emissao em public.contas_pagar. Papel funcional indicado pelo identificador: data_emissao; o catálogo não especifica significado adicional. Tipo: date. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: Data de emissão do documento, quando informada. |
+| 37 | `valor_ajuste_conciliacao` | `numeric` | sim |  |  | Diferença de centavos da conciliação manual (transação - título); somada por fn_sync_valor_pago_movimentacao. Escrita só por confirmar_conciliacao_manual. |
+| 38 | `idempotency_key` | `text` | sim |  |  | Chave de idempotência da criação do título (etapa 139). Unicidade por empresa via idx_contas_pagar_idempotency. |
 
 
 ## Constraints
@@ -71,6 +73,7 @@
 | contas_pagar_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | contas_pagar_user_id_fkey | FOREIGN KEY | `FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 | contas_pagar_valor_check | CHECK | `CHECK (valor >= 0::numeric)` |  |  | sim |
+| fk_contas_pagar_transacao_conciliada | FOREIGN KEY | `FOREIGN KEY (transacao_conciliada_id) REFERENCES transacoes_bancarias(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 
 
 ## Referenciada por (FKs de outras tabelas)
@@ -78,8 +81,13 @@
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
 | public.asaas_reconciliation_suggestions | asaas_reconciliation_suggestions_contas_pagar_id_fkey | contas_pagar_id | NO ACTION |
+| public.asaas_transfers | asaas_transfers_conta_pagar_id_fkey | conta_pagar_id | NO ACTION |
 | public.boletos | boletos_conta_pagar_id_fkey | conta_pagar_id | NO ACTION |
+| public.fornecedor_credito_usos | fornecedor_credito_usos_conta_pagar_id_fkey | conta_pagar_id | NO ACTION |
+| public.movimentacoes | fk_movimentacoes_conta_pagar | conta_pagar_id | SET NULL |
 | public.nfe_recebidas | nfe_recebidas_conta_pagar_id_fkey | conta_pagar_id | SET NULL |
+| public.notas_fiscais_ocr | notas_fiscais_ocr_conta_pagar_id_fkey | conta_pagar_id | SET NULL |
+| public.pagamento_solicitado_parcelas | pagamento_solicitado_parcelas_conta_pagar_id_fkey | conta_pagar_id | NO ACTION |
 | public.solicitacoes_aprovacao | solicitacoes_aprovacao_conta_pagar_id_fkey | conta_pagar_id | NO ACTION |
 
 
@@ -94,13 +102,18 @@
 | idx_contas_pagar_centro_custo_id | btree | centro_custo_id | não | sim |  | `CREATE INDEX idx_contas_pagar_centro_custo_id ON public.contas_pagar USING btree (centro_custo_id)` |
 | idx_contas_pagar_conta_bancaria_id | btree | conta_bancaria_id | não | sim |  | `CREATE INDEX idx_contas_pagar_conta_bancaria_id ON public.contas_pagar USING btree (conta_bancaria_id)` |
 | idx_contas_pagar_data_pagamento | btree | data_pagamento | não | sim | `(data_pagamento IS NOT NULL)` | `CREATE INDEX idx_contas_pagar_data_pagamento ON public.contas_pagar USING btree (data_pagamento) WHERE (data_pagamento IS NOT NULL)` |
+| idx_contas_pagar_data_vencimento | btree | data_vencimento | não | sim |  | `CREATE INDEX idx_contas_pagar_data_vencimento ON public.contas_pagar USING btree (data_vencimento)` |
+| idx_contas_pagar_empresa | btree | empresa_id | não | sim |  | `CREATE INDEX idx_contas_pagar_empresa ON public.contas_pagar USING btree (empresa_id)` |
 | idx_contas_pagar_empresa_id | btree | empresa_id | não | sim |  | `CREATE INDEX idx_contas_pagar_empresa_id ON public.contas_pagar USING btree (empresa_id)` |
 | idx_contas_pagar_empresa_status_venc | btree | empresa_id, status, data_vencimento | não | sim |  | `CREATE INDEX idx_contas_pagar_empresa_status_venc ON public.contas_pagar USING btree (empresa_id, status, data_vencimento)` |
+| idx_contas_pagar_fornecedor | btree | fornecedor_id | não | sim |  | `CREATE INDEX idx_contas_pagar_fornecedor ON public.contas_pagar USING btree (fornecedor_id)` |
 | idx_contas_pagar_fornecedor_id | btree | fornecedor_id | não | sim |  | `CREATE INDEX idx_contas_pagar_fornecedor_id ON public.contas_pagar USING btree (fornecedor_id)` |
+| idx_contas_pagar_idempotency | btree | idempotency_key | sim | sim | `(idempotency_key IS NOT NULL)` | `CREATE UNIQUE INDEX idx_contas_pagar_idempotency ON public.contas_pagar USING btree (idempotency_key) WHERE (idempotency_key IS NOT NULL)` |
 | idx_contas_pagar_name_prevent_duplicates | btree | empresa_id, fornecedor_nome, valor, data_vencimento, numero_documento | sim | sim | `(((status)::text <> 'cancelado'::text) AND (fornecedor_id IS NULL) AND (numero_documento IS NOT NULL))` | `CREATE UNIQUE INDEX idx_contas_pagar_name_prevent_duplicates ON public.contas_pagar USING btree (empresa_id, fornecedor_nome, valor, data_vencimento, numero_documento) NULLS NOT DISTINCT WHERE (((status)::text <> 'cancelado'::text) AND (fornecedor_id IS NULL) AND (numero_documento IS NOT NULL))` |
 | idx_contas_pagar_pendentes_venc | btree | empresa_id, data_vencimento | não | sim | `((status)::text = 'pendente'::text)` | `CREATE INDEX idx_contas_pagar_pendentes_venc ON public.contas_pagar USING btree (empresa_id, data_vencimento) WHERE ((status)::text = 'pendente'::text)` |
 | idx_contas_pagar_prevent_duplicates | btree | empresa_id, fornecedor_id, valor, data_vencimento, numero_documento | sim | sim | `(((status)::text <> 'cancelado'::text) AND (fornecedor_id IS NOT NULL) AND (numero_documento IS NOT NULL))` | `CREATE UNIQUE INDEX idx_contas_pagar_prevent_duplicates ON public.contas_pagar USING btree (empresa_id, fornecedor_id, valor, data_vencimento, numero_documento) NULLS NOT DISTINCT WHERE (((status)::text <> 'cancelado'::text) AND (fornecedor_id IS NOT NULL) AND (numero_documento IS NOT NULL))` |
 | idx_contas_pagar_status | btree | status | não | sim |  | `CREATE INDEX idx_contas_pagar_status ON public.contas_pagar USING btree (status)` |
+| idx_contas_pagar_transacao_conciliada_id_fk | btree | transacao_conciliada_id | não | sim |  | `CREATE INDEX idx_contas_pagar_transacao_conciliada_id_fk ON public.contas_pagar USING btree (transacao_conciliada_id)` |
 | idx_contas_pagar_user_created | btree | user_id, created_at | não | sim |  | `CREATE INDEX idx_contas_pagar_user_created ON public.contas_pagar USING btree (user_id, created_at DESC)` |
 | idx_contas_pagar_user_id | btree | user_id | não | sim |  | `CREATE INDEX idx_contas_pagar_user_id ON public.contas_pagar USING btree (user_id)` |
 | idx_contas_pagar_vencimento | btree | data_vencimento | não | sim |  | `CREATE INDEX idx_contas_pagar_vencimento ON public.contas_pagar USING btree (data_vencimento)` |
@@ -119,7 +132,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(empresa_id IN ( SELECT user_empresas.empresa_id    FROM user_empresas   WHERE ((user_empresas.user_id = ( SELECT auth.uid() AS uid)) AND (user_empresas.ativo = true))))` |
+| USING | `empresa_acessivel(empresa_id)` |
 | WITH CHECK |  |
 
 ### `contas_pagar_tenant_rw`
@@ -141,11 +154,15 @@
 | trg_anexos_sync_empresa | AFTER | UPDATE | ROW | enabled | private.sincroniza_empresa_dos_anexos |
 | trg_audit_contas_pagar | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.audit_trigger_generic |
 | trg_contas_pagar_alcada_aprovacao | BEFORE | UPDATE | ROW | enabled | private.contas_pagar_alcada_aprovacao |
+| trg_contas_pagar_parcela_liberada | BEFORE | UPDATE | ROW | enabled | private.contas_pagar_exige_parcela_liberada |
+| trg_contas_pagar_transicao_status | BEFORE | UPDATE | ROW | enabled | private.contas_pagar_transicao_status |
+| trg_registrar_bloqueio_duplicidade_pagar | BEFORE | INSERT | ROW | enabled | public.registrar_bloqueio_duplicidade_pagar |
+| trg_validar_duplicidade_pagar | BEFORE | INSERT OR UPDATE | ROW | enabled | public.validar_duplicidade_financeira |
 
 
 ## Grants
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | DELETE, INSERT, SELECT, UPDATE |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

@@ -42,6 +42,7 @@
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | auditoria_financeira_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX auditoria_financeira_pkey ON public.auditoria_financeira USING btree (id)` |
+| idx_auditoria_financeira_empresa_id | btree | empresa_id | não | sim |  | `CREATE INDEX idx_auditoria_financeira_empresa_id ON public.auditoria_financeira USING btree (empresa_id)` |
 
 
 ## Policies (RLS)
@@ -53,7 +54,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(empresa_id IN ( SELECT user_empresas.empresa_id    FROM user_empresas   WHERE ((user_empresas.user_id = ( SELECT auth.uid() AS uid)) AND (user_empresas.ativo = true))))` |
+| USING | `empresa_acessivel(empresa_id)` |
 | WITH CHECK |  |
 
 ### `auditoria_user_insert`
@@ -64,7 +65,7 @@
 | tipo | PERMISSIVE |
 | roles | authenticated |
 | USING |  |
-| WITH CHECK | `(( SELECT auth.uid() AS uid) = user_id)` |
+| WITH CHECK | `((( SELECT auth.uid() AS uid) = user_id) AND empresa_acessivel(empresa_id))` |
 
 
 ## Triggers
@@ -76,5 +77,5 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | DELETE, INSERT, SELECT, UPDATE |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3779da593f33bf11ce5a5ee31a7e28848027f42d` (2026-12-08T21:40:11-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f8f0130fad681221dc7b59d22dc04a0b6db2506d` (2026-12-08T22:45:35-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -488,7 +488,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - scripts/integrity/baseline/schema-counts.json (25)
-- docs/qa/05-PROGRESSO.md (23)
+- docs/qa/05-PROGRESSO.md (24)
 - scripts/integrity/baseline/expected-policies.json (20)
 - bun.lock (19)
 - package.json (18)
@@ -664,6 +664,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-08 `f8f0130` chore(docs): ledger do plano QA marca as 85 etapas da #838 como concluidas (#846)
 - 2026-12-08 `3779da5` feat(compras): liga a conferencia de recebimento (DD-136) ao fluxo de pedido de compra (#845)
 - 2026-12-08 `23c5f51` fix(migrations): tres migrations do ledger nao rodavam em producao (#843)
 - 2026-12-08 `62bb1eb` fix(migrations): push nao morre no trigger quebrado de duplicidade (#841)
@@ -678,7 +679,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-08 `811d7be` feat(admin): painel do vigia de saúde no centro de comando de SRE (RLS nova — não mergear sem você) (#786)
 - 2026-12-08 `abfed53` feat(contas-receber): recebe a venda aprovada do Promo Champions (#776)
 - 2026-12-08 `e8e75d9` fix: índice da FK logs_baixa_automatica.conta_receber_id (#759)
-- 2026-12-08 `b236fa0` chore: traz para o repo as 7 migrations que só existiam em produção (#768)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

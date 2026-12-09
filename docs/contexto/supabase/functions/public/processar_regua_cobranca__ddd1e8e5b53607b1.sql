@@ -19,10 +19,8 @@ BEGIN
             'message', 'Simulação concluída com base nos títulos em aberto.'
         );
     ELSE
-        result := jsonb_build_object(
-            'total_enfileirados', 0,
-            'message', 'Lógica de produção: disparos agendados.'
-        );
+        RAISE EXCEPTION 'Execução manual da régua não disponível: a régua roda pelo agendamento diário (cron executar-regua-cobranca-diaria).'
+          USING ERRCODE = '0A000';
     END IF;
     RETURN result;
 END;

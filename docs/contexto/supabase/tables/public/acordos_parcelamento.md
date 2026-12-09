@@ -67,6 +67,8 @@
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | acordos_parcelamento_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX acordos_parcelamento_pkey ON public.acordos_parcelamento USING btree (id)` |
+| idx_acordos_cliente | btree | cliente_id | não | sim |  | `CREATE INDEX idx_acordos_cliente ON public.acordos_parcelamento USING btree (cliente_id)` |
+| idx_acordos_empresa | btree | empresa_id | não | sim |  | `CREATE INDEX idx_acordos_empresa ON public.acordos_parcelamento USING btree (empresa_id)` |
 | idx_acordos_parcelamento_cliente_id_fk | btree | cliente_id | não | sim |  | `CREATE INDEX idx_acordos_parcelamento_cliente_id_fk ON public.acordos_parcelamento USING btree (cliente_id)` |
 | idx_acordos_parcelamento_created_by_fk | btree | created_by | não | sim |  | `CREATE INDEX idx_acordos_parcelamento_created_by_fk ON public.acordos_parcelamento USING btree (created_by)` |
 | idx_acordos_parcelamento_empresa_id | btree | empresa_id | não | sim |  | `CREATE INDEX idx_acordos_parcelamento_empresa_id ON public.acordos_parcelamento USING btree (empresa_id)` |
@@ -81,7 +83,7 @@
 | comando | ALL |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `((empresa_id IN ( SELECT user_empresas.empresa_id    FROM user_empresas   WHERE ((user_empresas.user_id = ( SELECT auth.uid() AS uid)) AND (user_empresas.ativo = true)))) OR (EXISTS ( SELECT 1    FROM user_roles   WHERE ((user_roles.user_id = ( SELECT auth.uid() AS uid)) AND (user_roles.role = 'admin'::app_role)))))` |
+| USING | `empresa_acessivel(empresa_id)` |
 | WITH CHECK |  |
 
 ### `Owner manage acordos`
@@ -91,8 +93,8 @@
 | comando | ALL |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(( SELECT auth.uid() AS uid) = user_id)` |
-| WITH CHECK | `(( SELECT auth.uid() AS uid) = user_id)` |
+| USING | `((user_id = ( SELECT auth.uid() AS uid)) AND empresa_acessivel(empresa_id))` |
+| WITH CHECK | `((user_id = ( SELECT auth.uid() AS uid)) AND empresa_acessivel(empresa_id) AND has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]))` |
 
 
 ## Triggers
@@ -106,5 +108,5 @@
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | DELETE, INSERT, SELECT, UPDATE |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

@@ -12,7 +12,7 @@
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
-| usada por views | public.vw_auditoria_tributaria_recente, public.vw_fluxo_caixa, public.vw_fluxo_caixa_diario, public.vw_saldos_contas, public.vw_transferencias_painel, public.vw_tributario_dashboard |
+| usada por views | public.vw_auditoria_tributaria_recente, public.vw_fluxo_caixa, public.vw_saldos_contas, public.vw_transferencias_painel, public.vw_tributario_dashboard |
 
 
 ## Colunas
@@ -79,6 +79,8 @@
 | public.boletos | boletos_empresa_id_fkey | empresa_id | NO ACTION |
 | public.budgets | budgets_company_id_fkey | company_id | NO ACTION |
 | public.categorias | categorias_empresa_id_fkey | empresa_id | NO ACTION |
+| public.clientes | fk_clientes_empresa | empresa_id | CASCADE |
+| public.conciliacoes | fk_conciliacoes_empresa | empresa_id | CASCADE |
 | public.configuracoes_aprovacao | configuracoes_aprovacao_empresa_id_fkey | empresa_id | NO ACTION |
 | public.conformidade_snapshots | conformidade_snapshots_empresa_id_fkey | empresa_id | CASCADE |
 | public.contas_bancarias | contas_bancarias_empresa_id_fkey | empresa_id | CASCADE |
@@ -95,6 +97,11 @@
 | public.elisao_tarefas_acionaveis | elisao_tarefas_acionaveis_empresa_id_fkey | empresa_id | CASCADE |
 | public.empresas_certificados | empresas_certificados_empresa_id_fkey | empresa_id | CASCADE |
 | public.entregas_obrigacoes | entregas_obrigacoes_empresa_id_fkey | empresa_id | CASCADE |
+| public.espelho_cargos | espelho_cargos_empresa_id_fkey | empresa_id | CASCADE |
+| public.espelho_colaboradores | espelho_colaboradores_empresa_id_fkey | empresa_id | CASCADE |
+| public.espelho_contatos | espelho_contatos_empresa_id_fkey | empresa_id | CASCADE |
+| public.espelho_empresas | espelho_empresas_empresa_id_fkey | empresa_id | CASCADE |
+| public.espelho_produtos | espelho_produtos_empresa_id_fkey | empresa_id | CASCADE |
 | public.execucoes_cobranca | execucoes_cobranca_empresa_id_fkey | empresa_id | NO ACTION |
 | public.execucoes_regua_cobranca | execucoes_regua_cobranca_empresa_id_fkey | empresa_id | CASCADE |
 | public.expert_conversations | expert_conversations_empresa_id_fkey | empresa_id | NO ACTION |
@@ -103,6 +110,9 @@
 | public.fluxos_aprovacao_niveis | fluxos_aprovacao_niveis_empresa_id_fkey | empresa_id | NO ACTION |
 | public.folha_pagamento | folha_pagamento_empresa_id_fkey | empresa_id | NO ACTION |
 | public.formas_pagamento | formas_pagamento_empresa_id_fkey | empresa_id | NO ACTION |
+| public.fornecedor_chaves_pix | fornecedor_chaves_pix_empresa_id_fkey | empresa_id | NO ACTION |
+| public.fornecedor_credito_usos | fornecedor_credito_usos_empresa_id_fkey | empresa_id | NO ACTION |
+| public.fornecedor_creditos | fornecedor_creditos_empresa_id_fkey | empresa_id | NO ACTION |
 | public.fornecedores | fornecedores_empresa_id_fkey | empresa_id | NO ACTION |
 | public.health_scores_operacionais | health_scores_operacionais_empresa_id_fkey | empresa_id | NO ACTION |
 | public.historico_cobranca | historico_cobranca_empresa_id_fkey | empresa_id | NO ACTION |
@@ -110,6 +120,8 @@
 | public.historico_score_saude | historico_score_saude_empresa_id_fkey | empresa_id | NO ACTION |
 | public.incentivos_fiscais | incentivos_fiscais_empresa_id_fkey | empresa_id | CASCADE |
 | public.kpis_operacionais | kpis_operacionais_empresa_id_fkey | empresa_id | CASCADE |
+| public.lancamentos_contabeis | fk_lancamentos_contabeis_empresa | empresa_id | CASCADE |
+| public.lancamentos_contabeis | lancamentos_contabeis_empresa_id_fkey | empresa_id | NO ACTION |
 | public.metas_financeiras | metas_financeiras_empresa_id_fkey | empresa_id | NO ACTION |
 | public.movimentacoes | movimentacoes_empresa_id_fkey | empresa_id | CASCADE |
 | public.nfe_recebidas | nfe_recebidas_empresa_id_fkey | empresa_id | SET NULL |
@@ -118,7 +130,10 @@
 | public.operacoes_icms | operacoes_icms_empresa_id_fkey | empresa_id | CASCADE |
 | public.operacoes_tributaveis | operacoes_tributaveis_empresa_id_fkey | empresa_id | NO ACTION |
 | public.oportunidades_elisao | oportunidades_elisao_empresa_id_fkey | empresa_id | CASCADE |
+| public.pagamento_solicitado_parcelas | pagamento_solicitado_parcelas_empresa_id_fkey | empresa_id | NO ACTION |
 | public.pagamentos_recorrentes | pagamentos_recorrentes_empresa_id_fkey | empresa_id | CASCADE |
+| public.partidas_contabeis | fk_partidas_contabeis_empresa | empresa_id | CASCADE |
+| public.partidas_contabeis | partidas_contabeis_empresa_id_fkey | empresa_id | NO ACTION |
 | public.per_dcomp | per_dcomp_empresa_id_fkey | empresa_id | CASCADE |
 | public.plano_contas | plano_contas_empresa_id_fkey | empresa_id | NO ACTION |
 | public.prejuizos_fiscais | prejuizos_fiscais_empresa_id_fkey | empresa_id | NO ACTION |
@@ -206,5 +221,5 @@
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | DELETE, INSERT, SELECT, UPDATE |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

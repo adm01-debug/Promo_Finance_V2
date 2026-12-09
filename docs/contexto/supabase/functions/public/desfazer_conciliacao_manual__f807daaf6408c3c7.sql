@@ -32,6 +32,21 @@ BEGIN
     RAISE EXCEPTION 'forbidden_empresa_access' USING ERRCODE = '42501';
   END IF;
 
+  -- O lancamento que a confirmacao criou sai do caixa antes de reabrir o
+  -- titulo, para o trigger de sincronia recalcular com o que restou.
+  UPDATE public.movimentacoes
+     SET deleted_at = now()
+   WHERE deleted_at IS NULL
+     AND origem = 'conciliacao'
+     AND (conta_pagar_id IN (
+            SELECT cp.id FROM public.contas_pagar cp
+             WHERE cp.transacao_conciliada_id = p_transacao_id
+          )
+          OR conta_receber_id IN (
+            SELECT cr.id FROM public.contas_receber cr
+             WHERE cr.transacao_conciliada_id = p_transacao_id
+          ));
+
   UPDATE public.transacoes_bancarias
      SET status = 'pendente',
          conciliada = false,
@@ -39,12 +54,15 @@ BEGIN
          confirmado_por = NULL
    WHERE id = p_transacao_id;
 
+  UPDATE public.contas_pagar
+     SET transacao_conciliada_id = NULL,
+         valor_ajuste_conciliacao = NULL,
+         updated_at = now()
+   WHERE transacao_conciliada_id = p_transacao_id;
+
   UPDATE public.contas_receber
      SET transacao_conciliada_id = NULL,
-         status = CASE
-           WHEN data_vencimento < now()::date THEN 'vencido'
-           ELSE 'pendente'
-         END,
+         valor_ajuste_conciliacao = NULL,
          updated_at = now()
    WHERE transacao_conciliada_id = p_transacao_id;
 END

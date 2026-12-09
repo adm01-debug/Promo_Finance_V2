@@ -32,6 +32,7 @@
 | 12 | `user_email` | `text` | sim |  |  | Dicionário estrutural da coluna user_email em public.login_attempts. Papel funcional indicado pelo identificador: user_email; o catálogo não especifica significado adicional. Tipo: text. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum |
 | 13 | `success` | `boolean` | sim | `false` |  | Dicionário estrutural da coluna success em public.login_attempts. Papel funcional indicado pelo identificador: success; o catálogo não especifica significado adicional. Tipo: boolean. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: false. Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum |
 | 14 | `blocked_reason` | `text` | sim |  |  | Dicionário estrutural da coluna blocked_reason em public.login_attempts. Papel funcional indicado pelo identificador: blocked_reason; o catálogo não especifica significado adicional. Tipo: text. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum |
+| 15 | `counted_as_attempt` | `boolean` | não | `false` |  | Linha do contador de lockout (uma por e-mail). As demais são o histórico de eventos. |
 
 
 ## Constraints
@@ -46,6 +47,8 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
+| idx_login_attempts_contador | btree | last_attempt_at | não | sim | `counted_as_attempt` | `CREATE INDEX idx_login_attempts_contador ON public.login_attempts USING btree (lower(email), last_attempt_at DESC) WHERE counted_as_attempt` |
+| idx_login_attempts_created_at | btree | created_at | não | sim |  | `CREATE INDEX idx_login_attempts_created_at ON public.login_attempts USING btree (created_at DESC)` |
 | idx_login_attempts_email | btree | email | não | sim |  | `CREATE INDEX idx_login_attempts_email ON public.login_attempts USING btree (email)` |
 | idx_login_attempts_email_last | btree | last_attempt_at | não | sim |  | `CREATE INDEX idx_login_attempts_email_last ON public.login_attempts USING btree (lower(email), last_attempt_at DESC)` |
 | idx_login_attempts_locked_until | btree | locked_until | não | sim |  | `CREATE INDEX idx_login_attempts_locked_until ON public.login_attempts USING btree (locked_until)` |
@@ -72,7 +75,7 @@
 | tipo | PERMISSIVE |
 | roles | authenticated |
 | USING |  |
-| WITH CHECK | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role))` |
+| WITH CHECK | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'financeiro'::app_role))` |
 
 ### `Admins can update login attempts`
 
@@ -104,5 +107,5 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | DELETE, INSERT, SELECT, UPDATE |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

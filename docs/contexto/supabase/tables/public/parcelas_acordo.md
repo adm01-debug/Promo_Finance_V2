@@ -54,7 +54,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(acordo_id IN ( SELECT a.id    FROM acordos_parcelamento a   WHERE (a.empresa_id IN ( SELECT user_empresas.empresa_id            FROM user_empresas           WHERE ((user_empresas.user_id = ( SELECT auth.uid() AS uid)) AND (user_empresas.ativo = true))))))` |
+| USING | `(acordo_id IN ( SELECT a.id    FROM acordos_parcelamento a   WHERE empresa_acessivel(a.empresa_id)))` |
 | WITH CHECK |  |
 
 ### `parcelas_acordo_tenant_write`
@@ -77,5 +77,5 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | DELETE, INSERT, SELECT, UPDATE |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
