@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { MoreVertical, Edit, CheckCircle2 } from 'lucide-react';
+import { MoreVertical, Edit, CheckCircle2, Star } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -39,6 +39,8 @@ interface EmpresasConteudoProps {
   setSelectedEmpresa: Dispatch<SetStateAction<string | null>>;
   handleOpenDialog: (empresa?: Empresa) => void;
   handleToggleAtivo: (empresa: Empresa) => Promise<void>;
+  /** Quando informado (administrador), habilita a ação "Definir como padrão". */
+  onDefinirPadrao?: (empresa: Empresa) => void;
 }
 
 export function EmpresasConteudo({
@@ -50,6 +52,7 @@ export function EmpresasConteudo({
   setSelectedEmpresa,
   handleOpenDialog,
   handleToggleAtivo,
+  onDefinirPadrao,
 }: EmpresasConteudoProps) {
   return (
     <motion.div variants={itemVariants}>
@@ -136,6 +139,11 @@ export function EmpresasConteudo({
                     >
                       {empresa.ativo ? 'Ativa' : 'Inativa'}
                     </Badge>
+                    {empresa.is_padrao && (
+                      <Badge variant="outline" className="ml-1.5 gap-1 text-[10px]">
+                        <Star className="h-2.5 w-2.5 fill-current" /> Padrão
+                      </Badge>
+                    )}
                   </TableCell>
                   <TableCell
                     className={cn(
@@ -170,6 +178,11 @@ export function EmpresasConteudo({
                         <DropdownMenuItem onClick={() => handleOpenDialog(empresa)}>
                           <Edit className="h-4 w-4 mr-2" /> Editar
                         </DropdownMenuItem>
+                        {onDefinirPadrao && empresa.ativo && !empresa.is_padrao && (
+                          <DropdownMenuItem onClick={() => onDefinirPadrao(empresa)}>
+                            <Star className="h-4 w-4 mr-2" /> Definir como padrão
+                          </DropdownMenuItem>
+                        )}
                         <DropdownMenuItem
                           onClick={() => handleToggleAtivo(empresa)}
                           className={empresa.ativo ? 'text-destructive' : 'text-success'}
