@@ -1,5 +1,6 @@
 import { motion, type Target, type TargetAndTransition } from 'framer-motion';
 import { useEffect, useRef, useState, useMemo, type CSSProperties } from 'react';
+import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 
 interface Snapshot {
   filter?: string;
@@ -48,6 +49,7 @@ const BlurText = ({
 }: BlurTextProps) => {
   const elements = animateBy === 'words' ? text.split(' ') : text.split('');
   const [inView, setInView] = useState(false);
+  const reduzirMovimento = usePrefersReducedMotion();
   const ref = useRef<HTMLParagraphElement>(null);
 
   useEffect(() => {
@@ -93,6 +95,15 @@ const BlurText = ({
   const times = Array.from({ length: stepCount }, (_, i) =>
     stepCount === 1 ? 0 : i / (stepCount - 1)
   );
+
+  // Quem pede "reduzir movimento" no SO vê o texto final, sem blur nem deslocamento.
+  if (reduzirMovimento) {
+    return (
+      <p ref={ref} className={className}>
+        {text}
+      </p>
+    );
+  }
 
   return (
     <p

@@ -3,6 +3,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { registrarEventoFinanceiro } from '@/lib/financeiro/registrarEvento';
 import { notify } from '@/lib/notify';
+import { invokeAsaas } from '@/hooks/useAsaas.helpers';
 import { invalidarContaReceber } from '@/components/contas-receber/invalidarContaReceber';
 import type {
   Boleto,
@@ -336,6 +337,18 @@ export function useBoletos() {
   // Cancel boleto mutation
   const cancelBoletoMutation = useMutation({
     mutationFn: async (id: string) => {
+      // Boleto emitido no Asaas continua pagável no banco se só o status local
+      // mudar: cancela primeiro na origem e só então marca como cancelado.
+      const { data: boleto, error: erroBusca } = await supabase
+        .from('boletos')
+        .select('asaas_id')
+        .eq('id', id)
+        .single();
+      if (erroBusca) throw erroBusca;
+      if (boleto?.asaas_id) {
+        await invokeAsaas('cancelar_cobranca', { asaas_id: boleto.asaas_id });
+      }
+
       const { error } = await supabase.from('boletos').update({ status: 'cancelado' }).eq('id', id);
 
       if (error) throw error;
