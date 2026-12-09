@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bef7f3b380` · branch `main` · 2026-12-09 19:06 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b840784b80` · branch `main` · 2026-12-09 21:01 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1197,6 +1197,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `admin_run_daily_cleanup` | Acesso restrito a administradores | `supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql` |
 | `admin_backfill_empresa_id` | Acesso restrito a administradores | `supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql` |
 | `admin_backfill_empresa_id` | Confirmação inválida: digite APLICAR para gravar o backfill | `supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql` |
+| `gerar_alertas_pendencias_conciliacao` | Somente admin ou financeiro pode gerar alertas de pendencia de conciliacao | `supabase/migrations/20261214170000_alertas_pendencia_conciliacao.sql` |
 | `tarefas_antes_de_gravar` | tarefa % só conclui pelo evento % | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
 | `tarefas_conferir_checklist` | tarefa % tem item obrigatório pendente no checklist | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
 | `tarefas_avaliar_condicao` | operador de condição desconhecido: % | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
@@ -5012,6 +5013,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `MOBILE_BREAKPOINT` | `768` | `src/hooks/use-mobile.tsx` |
 | `LIMITE_ALERTAS` | `50` | `src/hooks/useAlertas.ts` |
 | `LIMITE_ALERTAS_HEADER` | `20` | `src/hooks/useAlertas.ts` |
+| `DIAS_PENDENCIA_CONCILIACAO` | `7` | `src/hooks/useAlertasPendenciaConciliacao.ts` |
 | `FUNCAO` | `'credito-analise'` | `src/hooks/useAnalisesCredito.ts` |
 | `TOAST_DURACAO_MIN` | `3` | `src/hooks/useAnomaliaPreferences.ts` |
 | `TOAST_DURACAO_MAX` | `30` | `src/hooks/useAnomaliaPreferences.ts` |
@@ -5259,8 +5261,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `INSS_RETENCAO_CESSAO` | `0.11` | `src/lib/tributario/ipi-iss/tabelas.helpers.ts` |
 | `ALIQUOTA_IRPJ` | `0.15` | `src/lib/tributario/irpj-csll/tabelas.ts` |
 | `ALIQUOTA_ADICIONAL_IRPJ` | `0.1` | `src/lib/tributario/irpj-csll/tabelas.ts` |
-| `ALIQUOTA_CSLL` | `0.09` | `src/lib/tributario/irpj-csll/tabelas.ts` |
-| … +183 linhas — lista completa em `context.json` | | |
+| … +184 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5554,6 +5555,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')` | `supabase/migrations/20261214100000_promo_eventos.sql` |
 | `WHERE ev.user_id = v_uid AND ev.created_at > now() - interval '60 seconds'` | `supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql` |
 | `now() + interval '24 hours'` | `supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql` |
+| `AND a.created_at > now() - interval '7 days'` | `supabase/migrations/20261214170000_alertas_pendencia_conciliacao.sql` |
+| `CASE WHEN p.data < CURRENT_DATE - interval '15 days' THEN 'alta' ELSE 'media' END AS prioridade` | `supabase/migrations/20261214170000_alertas_pendencia_conciliacao.sql` |
 | `else now() + least(power(2, greatest(e.tentativas, 1))::int, 64) * interval '1 minute' end,` | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
 | `or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')` | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
 | `and (t.status not in ('done', 'cancelled') or t.updated_at > now() - interval '30 days')` | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
@@ -6018,7 +6021,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | ; import { AlertCircle, DatabaseZap, RefreshCw } from  | `src/components/configuracoes/RetencaoDadosPanel.tsx` |
 | Erro ao adicionar IP | `src/components/configuracoes/SecuritySettings.tsx` |
 | Erro ao atualizar configurações | `src/components/configuracoes/SecuritySettings.tsx` |
-| … +986 linhas — lista completa em `context.json` | |
+| … +987 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6100,7 +6103,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql` |
 | `admin` | `supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql` |
 
-## K. Testes como especificação (7136 testes em 712 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7141 testes em 713 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6404,7 +6407,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/hooks/__tests__/useImportacaoXMLNFe.creditos.test.tsx` | 8 | importarNFes — créditos CBS/IBS · grava nota e créditos numa chamada só, e contabiliza depois de confirmado · invalida a lista de notas fiscais para a nota importada aparecer · manda natureza_operacao e created_by para a função decidir, não os descarta … |
 | `src/hooks/__tests__/useKeyboardNavigation.test.tsx` | 8 | useKeyboardNavigation · navigates back to in-app entry on Alt+ArrowLeft · goes up to parent route on Alt+ArrowLeft without in-app history · navigates forward on Alt+ArrowRight … |
 | `src/lib/__tests__/hojeFusoLocal.test.ts` | 8 | hoje em fuso local após 21h BRT · hojeIso do catálogo fiscal é o dia civil local · normalizarReferencia(Date) usa o dia civil local · cache fiscal não expira antes da meia-noite local do último dia de vigência … |
-| … +412 linhas — lista completa em `context.json` | | |
+| … +413 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6812,6 +6815,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | vez de limite excedido (achado P1 do Codex na PR #404). | `src/components/cobranca/previsao/risco.ts` |
 | Sem credito autorizado, qualquer pendencia excede o limite. | `src/components/cobranca/previsao/risco.ts` |
 | não pode ser apresentada como falha caso esse enriquecimento falhe. | `src/components/conciliacao/ConciliacaoManualDialog.tsx` |
+| * Pendências antigas de conciliação (regra de negócio que estava só no banco, | `src/components/conciliacao/PendenciasConciliacaoCard.tsx` |
+| sem porta de entrada): mostra quantas transações passaram do prazo, quantos | `src/components/conciliacao/PendenciasConciliacaoCard.tsx` |
 | Permission Status */} | `src/components/configuracoes/NotificacoesConfig.tsx` |
 | tempo bloquear e se a regra está ativa. O banco (`avaliar_regras_duplicidade_pagar`) | `src/components/configuracoes/RegrasBloqueioDuplicidadePanel.tsx` |
 | + Gate #35 do CI) e não tinha nenhuma tela: a regra que apaga dado do | `src/components/configuracoes/RetencaoDadosPanel.tsx` |
@@ -6909,6 +6914,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Excedente sem capacidade (juros acima do principal) vai para | `src/hooks/useAcordosParcelamento.ts` |
 | Função utilitária para gerar alertas automáticos baseados em regras de negócio | `src/hooks/useAlertas.ts` |
 | Buscar contas a pagar próximas do vencimento | `src/hooks/useAlertas.ts` |
+| dias sem conciliar. A regra vive em `gerar_alertas_pendencias_conciliacao` | `src/hooks/useAlertasPendenciaConciliacao.ts` |
+| * Roda a regra agora; a própria função deduplica em 7 dias por transação. */ | `src/hooks/useAlertasPendenciaConciliacao.ts` |
 | Apenas alertas de alta prioridade ou ruptura | `src/hooks/useAlertasPreditivos.ts` |
 | 0.02, 0); // 2% de desconto estimado | `src/hooks/useAlertasPreditivos.ts` |
 | * Só vem em `decidir`: `false` = aprovado sem conseguir gravar o limite. */ | `src/hooks/useAnalisesCredito.ts` |
@@ -7024,8 +7031,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | limite do cache de ids | `src/hooks/useRealtimeAuditToasts.ts` |
 | * Erro de negócio com mensagem pronta para a UI (PT-BR). */ | `src/hooks/useRegrasAlerta.ts` |
 | * Histórico de entregas (somente leitura). `alerts_sent` não tem `empresa_id`: | `src/hooks/useRegrasAlerta.ts` |
-| * Aprende uma regra de conciliação a partir de um match manual confirmado. | `src/hooks/useRegrasConciliacao.ts` |
-| Verifica se já existe regra com mesmo padrão; se sim, incrementa vezes_aplicada. | `src/hooks/useRegrasConciliacao.ts` |
-| Retorna a regra mais relevante, se houver. | `src/hooks/useRegrasConciliacao.ts` |
-| (elisao_creditos_auditoria.regra_id) referencia a regra, então o caminho é desativar. | `src/hooks/useRegrasCreditosElisao.ts` |
-| … +808 linhas — lista completa em `context.json` | |
+| … +812 linhas — lista completa em `context.json` | |

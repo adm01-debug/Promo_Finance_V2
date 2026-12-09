@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "bef7f3b3805d6b01417778e9585343a44850fd36",
+  "commit": "b840784b801d77144cae3806f6a9af3ea47bdc3d",
   "branch": "main",
-  "data_commit": "2026-12-09T15:52:58-03:00",
+  "data_commit": "2026-12-09T17:23:04-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "b840784",
+    "data": "2026-12-09",
+    "assunto": "feat: alerta de pendência de conciliação — regra que estava só no banco e nunca em produção (#881)"
+   },
+   {
+    "sha": "399830a",
+    "data": "2026-12-09",
+    "assunto": "chore(docs): atualiza estado real do CI e das edge functions (122 funções, 130 tabelas) (#872)"
+   },
    {
     "sha": "bef7f3b",
     "data": "2026-12-09",
@@ -121,19 +131,9 @@
     "sha": "d890ed3",
     "data": "2026-12-09",
     "assunto": "chore(docs): alinha docs ao codigo (n8n, openapi, HOTFIX, TESTING, FUNCIONALIDADES, matriz de contratos) (#847)"
-   },
-   {
-    "sha": "6e7c84d",
-    "data": "2026-12-08",
-    "assunto": "fix(documentos): assinatura digital deixa de simular envio com sucesso (#850)"
-   },
-   {
-    "sha": "f8f0130",
-    "data": "2026-12-08",
-    "assunto": "chore(docs): ledger do plano QA marca as 85 etapas da #838 como concluidas (#846)"
    }
   ],
-  "arquivos_mudados_7d": 970,
+  "arquivos_mudados_7d": 974,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -192,7 +192,7 @@
     "mudancas": 59
    },
    {
-    "pasta": "src/pages/admin",
+    "pasta": "src/components/conciliacao",
     "mudancas": 55
    }
   ],
@@ -211,11 +211,11 @@
    },
    {
     "arquivo": "bun.lock",
-    "mudancas": 17
+    "mudancas": 15
    },
    {
     "arquivo": "package.json",
-    "mudancas": 16
+    "mudancas": 14
    },
    {
     "arquivo": "supabase/config.toml",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 222
+    "commits": 224
    },
    {
     "autor": "Claude",
@@ -309,26 +309,26 @@
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 10
+    "commits": 8
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 5021,
-  "arquivos_codigo": 3248,
-  "linhas_codigo": 562679,
+  "arquivos_total": 5025,
+  "arquivos_codigo": 3251,
+  "linhas_codigo": 562953,
   "rotas": 133,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
   "modulos": 141,
-  "componentes": 1084,
-  "hooks": 340,
+  "componentes": 1085,
+  "hooks": 341,
   "edge_functions": 122,
   "tabelas": 338,
-  "migrations": 1221,
-  "cron_jobs": 35,
-  "testes": 915,
+  "migrations": 1222,
+  "cron_jobs": 36,
+  "testes": 916,
   "workflows": 20,
   "scripts": 134,
   "docs_md": 245
@@ -695,8 +695,8 @@
    "linhas": 190
   },
   "src/components": {
-   "arquivos": 1215,
-   "linhas": 200946
+   "arquivos": 1217,
+   "linhas": 201119
   },
   "src/config": {
    "arquivos": 3,
@@ -707,8 +707,8 @@
    "linhas": 712
   },
   "src/hooks": {
-   "arquivos": 463,
-   "linhas": 66679
+   "arquivos": 464,
+   "linhas": 66777
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -728,7 +728,7 @@
   },
   "src/pages": {
    "arquivos": 322,
-   "linhas": 53447
+   "linhas": 53450
   },
   "src/routes": {
    "arquivos": 19,

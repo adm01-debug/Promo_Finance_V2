@@ -1,28 +1,28 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2343,
- "arestas": 10280,
+ "nos": 2345,
+ "arestas": 10293,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 602
+   "importado_por": 603
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 534
+   "importado_por": 535
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 510
+   "importado_por": 511
   },
   {
    "arquivo": "src/lib/formatters.ts",
-   "importado_por": 398
+   "importado_por": 399
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 374
+   "importado_por": 375
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -42,7 +42,7 @@
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
-   "importado_por": 170
+   "importado_por": 171
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
@@ -66,7 +66,7 @@
   },
   {
    "arquivo": "src/lib/logger.ts",
-   "importado_por": 114
+   "importado_por": 115
   },
   {
    "arquivo": "src/components/ui/tabs.tsx",
@@ -138,7 +138,7 @@
   },
   {
    "arquivo": "src/lib/supabase-dynamic.ts",
-   "importado_por": 47
+   "importado_por": 48
   },
   {
    "arquivo": "src/components/ui/dropdown-menu.tsx",
@@ -150,19 +150,19 @@
   },
   {
    "arquivo": "src/lib/escopoEmpresa.ts",
-   "importado_por": 37
+   "importado_por": 38
   },
   {
    "arquivo": "src/components/ui/checkbox.tsx",
    "importado_por": 35
   },
   {
-   "arquivo": "src/lib/tributario/types.ts",
+   "arquivo": "src/contexts/useEmpresaScope.ts",
    "importado_por": 33
   },
   {
-   "arquivo": "src/contexts/useEmpresaScope.ts",
-   "importado_por": 32
+   "arquivo": "src/lib/tributario/types.ts",
+   "importado_por": 33
   }
  ],
  "ciclos": {

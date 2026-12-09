@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 340,
+ "total": 341,
  "hooks": [
   {
    "arquivo": "src/components/admin/anomalia-preferences/useSaveAnomaliaPreferences.ts",
@@ -643,7 +643,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 26,
+   "usado_por": 27,
    "usado_por_arquivos": [
     "src/components/admin/telemetry/RegrasAlertaPanel.tsx",
     "src/components/cobranca/ReguaCobrancaConfig.tsx",
@@ -656,6 +656,7 @@
     "src/contexts/EmpresaScopeContext.tsx",
     "src/hooks/financial/useClientesFornecedores.ts",
     "src/hooks/useAlertas.ts",
+    "src/hooks/useAlertasPendenciaConciliacao.ts",
     "src/hooks/useConciliacaoPageState.ts",
     "src/hooks/useConformidadeSnapshots.ts",
     "src/hooks/useEntregasObrigacoes.ts",
@@ -1352,6 +1353,36 @@
     "src/pages/Alertas.tsx"
    ],
    "coberto_por_testes": 2
+  },
+  {
+   "arquivo": "src/hooks/useAlertasPendenciaConciliacao.ts",
+   "hooks_exportados": [
+    "useAlertasPendenciaConciliacaoAbertos",
+    "useGerarAlertasPendenciaConciliacao",
+    "usePendenciasConciliacaoAntigas"
+   ],
+   "linhas": 98,
+   "dominio": "hooks",
+   "tabelas": [
+    "alertas",
+    "transacoes_bancarias"
+   ],
+   "rpcs": [
+    "gerar_alertas_pendencias_conciliacao"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useEmpresaScope",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/conciliacao/PendenciasConciliacaoCard.tsx"
+   ],
+   "coberto_por_testes": 0
   },
   {
    "arquivo": "src/hooks/useAlertasPreditivos.ts",
@@ -2132,7 +2163,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 165,
+   "usado_por": 166,
    "usado_por_arquivos": [
     "src/components/admin/AnomaliaToastHistorico.tsx",
     "src/components/admin/CronJobsStatus.tsx",
@@ -2160,10 +2191,10 @@
     "src/components/compliance/EvidenciasTab.tsx",
     "src/components/compras/PedidoCompraDetailDialog.tsx",
     "src/components/conciliacao/ExtratoPreviewStep.tsx",
+    "src/components/conciliacao/PendenciasConciliacaoCard.tsx",
     "src/components/conciliacao/RegrasConciliacaoPanel.tsx",
     "src/components/conciliacao/SessoesConciliacaoHistorico.tsx",
-    "src/components/conciliacao/SessoesConciliacaoPanel.tsx",
-    "src/components/configuracoes/RegrasBloqueioDuplicidadePanel.tsx"
+    "src/components/conciliacao/SessoesConciliacaoPanel.tsx"
    ],
    "coberto_por_testes": 5
   },

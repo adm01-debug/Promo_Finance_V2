@@ -2537,6 +2537,14 @@
    "src/components/ui/tabs.tsx",
    "src/lib/utils.ts"
   ],
+  "src/components/conciliacao/PendenciasConciliacaoCard.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/hooks/useAlertasPendenciaConciliacao.ts",
+   "src/hooks/useAuth.tsx",
+   "src/lib/papel-efetivo.ts"
+  ],
   "src/components/conciliacao/RegrasConciliacaoPanel.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -7794,6 +7802,14 @@
    "src/lib/formatters.ts",
    "src/lib/logger.ts"
   ],
+  "src/hooks/useAlertasPendenciaConciliacao.ts": [
+   "src/contexts/useEmpresaScope.ts",
+   "src/integrations/supabase/client.ts",
+   "src/lib/escopoEmpresa.ts",
+   "src/lib/formatters.ts",
+   "src/lib/logger.ts",
+   "src/lib/supabase-dynamic.ts"
+  ],
   "src/hooks/useAlertasPreditivos.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts"
@@ -10438,6 +10454,7 @@
    "src/components/conciliacao/ConfiguracaoConciliacaoPanel.tsx",
    "src/components/conciliacao/DivergenciasConciliacaoPanel.tsx",
    "src/components/conciliacao/ExtratoBancarioPanel.tsx",
+   "src/components/conciliacao/PendenciasConciliacaoCard.tsx",
    "src/components/conciliacao/RegrasConciliacaoPanel.tsx",
    "src/components/conciliacao/RelatorioImportacaoDialog.tsx",
    "src/components/conciliacao/SessoesConciliacaoHistorico.tsx",

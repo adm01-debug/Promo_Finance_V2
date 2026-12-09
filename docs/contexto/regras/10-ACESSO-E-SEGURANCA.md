@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bef7f3b380` · branch `main` · 2026-12-09 19:06 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b840784b80` · branch `main` · 2026-12-09 21:01 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -331,7 +331,7 @@
 >
 > Origem: `supabase/migrations/20260314212617_0a1622f1-b87c-45b4-96af-b589c5f843e0.sql`, `supabase/migrations/20260314213748_9f7b6de3-00ed-4be1-a331-21da0a4ce4d2.sql`, `supabase/migrations/20260518165422_5d19ef90-1069-47a2-9850-897c841223f5.sql`, `supabase/migrations/20260531123734_e923a347-4d43-4af5-b68f-db154ca7f62b.sql`, `supabase/migrations/20260531123935_090ff7cb-3843-4573-a977-3eae18581dd7.sql`, `supabase/migrations/20260711183150_5cd96ae1-0804-4d73-b367-904722df8877.sql`, `supabase/migrations/20260728104255_519fc6e0-ce25-48fc-870f-064bbcff22cb.sql`, `supabase/migrations/20260728173440_c9548968-94e3-4c53-939e-2d7cf890be29.sql`, `supabase/migrations/20260728213519_18e89190-27ac-4f1a-9ec9-0fa78dd00208.sql`, `supabase/migrations/20260728215040_cc625266-ea37-4fa7-9fc3-02b304292281.sql`, `supabase/migrations/20260728215129_68943d1e-0b53-4955-980b-d5c220bdfc46.sql`, `supabase/migrations/20260825230000_initplan_rls_e67.sql`, `supabase/migrations/20260902240000_fix_rls_gaps_pos_pr54.sql`, `supabase/migrations/20261203190000_rls_ocr_e_fechamentos_exige_papel.sql`, `supabase/migrations/20261209110000_100_67_policies_to_public_e_tmp_probe.sql`, `supabase/migrations/20261209120000_rls_owner_policies_com_empresa.sql`, `supabase/migrations/20261210130000_policies_vocabulario_unico.sql`
 
-## Onde o RLS é IGNORADO (service_role) — 460 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 461 arquivo(s)
 
 - `db/functions/observability/capture_slow_queries.sql`
 - `db/functions/retention/cleanup_log_tables.sql`
@@ -483,7 +483,7 @@
 - `supabase/functions/mcp-query/index.ts`
 - `supabase/functions/monitor-health/index.ts`
 - `supabase/functions/monitorar-erros-frontend/index.ts`
-- … +310 (lista completa em `context.json`)
+- … +311 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -982,7 +982,7 @@ Middleware matcher (Next.js): nenhum
 | grant | authenticated | usage, select | `public` |
 | grant | authenticated, anon | execute | `registrar_tentativa_sso` |
 | grant | authenticated, anon | insert | `frontend_error_logs` |
-| grant | authenticated, service_role | execute | `profile_sensitive_fields_unchanged`, `profile_sensitive_fields_unchanged`, `get_performance_alerts_weekly`, `get_asaas_payment_stats`, `export_asaas_audit_csv`, `registrar_evento_receber`, `registrar_evento_cobranca`, `nfe_suggest_contas_pagar`, `nfe_link_conta_pagar`, `nfe_unlink_conta_pagar`, `nfe_create_conta_pagar_from_nfe`, `log_rpc_observability_call`, `run_observability_rpc`, `webhook_replay`, `fn_norm_conta_codigo` … +78 |
+| grant | authenticated, service_role | execute | `profile_sensitive_fields_unchanged`, `profile_sensitive_fields_unchanged`, `get_performance_alerts_weekly`, `get_asaas_payment_stats`, `export_asaas_audit_csv`, `registrar_evento_receber`, `registrar_evento_cobranca`, `nfe_suggest_contas_pagar`, `nfe_link_conta_pagar`, `nfe_unlink_conta_pagar`, `nfe_create_conta_pagar_from_nfe`, `log_rpc_observability_call`, `run_observability_rpc`, `webhook_replay`, `fn_norm_conta_codigo` … +79 |
 | grant | authenticated, service_role | select | `v_sefaz_observability`, `vw_edge_health`, `vw_tributario_dashboard`, `vw_contas_receber_painel`, `vw_edge_health` |
 | grant | postgres | all privileges | `cron` |
 | grant | postgres, service_role | execute | `notify_performance_alert_trigger`, `internal_job_secret`, `private.solicitacao_aprovacao_empresa_id` |
@@ -1023,7 +1023,7 @@ Middleware matcher (Next.js): nenhum
 | revoke | authenticated | update, delete | `logs_baixa_automatica`, `logs_conciliacao_retroativa` |
 | revoke | authenticated | update, delete, truncate | `audit_logs`, `audit_logs`, `frontend_error_logs` |
 | revoke | authenticated, anon | execute | `rate_limit_check` |
-| revoke | public | all | `registrar_tentativa_sso` |
+| revoke | public | all | `registrar_tentativa_sso`, `gerar_alertas_pendencias_conciliacao` |
 | revoke | public, anon | all | `tarefas_meu_colaborador_id`, `tarefas_pode`, `tarefas_pode_na_tarefa` |
 | revoke | public, anon, authenticated | all | `eventos_publicar`, `eventos_reservar_lote`, `eventos_finalizar`, `eventos_receber`, `eventos_publicar`, `eventos_reservar_lote`, `eventos_finalizar`, `eventos_receber`, `tarefas_registrar_evento`, `tarefas_conferir_checklist`, `tarefas_processar_evento`, `tarefas_api_atualizar`, `tarefas_api_listar` |
 

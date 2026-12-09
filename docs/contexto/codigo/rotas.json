@@ -4065,6 +4065,7 @@
    "definida_em": "src/routes/financeiroRoutes.tsx",
    "redireciona": null,
    "hooks": [
+    "useAlertasPendenciaConciliacaoAbertos",
     "useAuth",
     "useBankAccount",
     "useBankAccountMutations",
@@ -4110,6 +4111,7 @@
     "useFiltrosConciliacaoPersistidos",
     "useFornecedores",
     "useFornecedoresPaginated",
+    "useGerarAlertasPendenciaConciliacao",
     "useGlobalFinancialFilter",
     "useHaptic",
     "useHighlightFromUrl",
@@ -4124,6 +4126,7 @@
     "useMutation",
     "useNavigationType",
     "useNumericInput",
+    "usePendenciasConciliacaoAntigas",
     "usePrefersReducedMotion",
     "usePrefetchCriticalData",
     "useQuery",
@@ -4161,6 +4164,7 @@
     "useWindowSize"
    ],
    "hooks_locais": [
+    "useAlertasPendenciaConciliacaoAbertos",
     "useAuth",
     "useBankAccount",
     "useBankAccountMutations",
@@ -4202,6 +4206,7 @@
     "useFiltrosConciliacaoPersistidos",
     "useFornecedores",
     "useFornecedoresPaginated",
+    "useGerarAlertasPendenciaConciliacao",
     "useGlobalFinancialFilter",
     "useHaptic",
     "useHighlightFromUrl",
@@ -4209,6 +4214,7 @@
     "useHistoricoCobranca",
     "useHistoricoConciliacaoIA",
     "useNumericInput",
+    "usePendenciasConciliacaoAntigas",
     "usePrefersReducedMotion",
     "usePrefetchCriticalData",
     "useSavedFilterAlerts",
@@ -4272,6 +4278,7 @@
    ],
    "rpcs": [
     "duplicate_saved_filter",
+    "gerar_alertas_pendencias_conciliacao",
     "log_audit",
     "registrar_auditoria_config"
    ],
@@ -4288,15 +4295,17 @@
    ],
    "flags": [],
    "papeis": [
+    "admin",
     "alert",
     "button",
     "combobox",
     "dialog",
+    "financeiro",
     "note",
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 190
+   "arquivos_puxados": 193
   },
   {
    "protegida": true,

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "bef7f3b3805d6b01417778e9585343a44850fd36",
+  "sha": "b840784b801d77144cae3806f6a9af3ea47bdc3d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-09 19:06 UTC",
-  "files_total": 5055,
-  "code_files": 4556,
-  "code_lines": 652275
+  "generated_at": "2026-12-09 21:01 UTC",
+  "files_total": 5059,
+  "code_files": 4560,
+  "code_lines": 652651
  },
  "version": "1.3.2",
- "facts_hash": "0fcc330c6e5592e5",
+ "facts_hash": "0097f98d5417d044",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -341,9 +341,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1679,
-   ".tsx": 1425,
-   ".sql": 1307,
+   ".ts": 1680,
+   ".tsx": 1427,
+   ".sql": 1308,
    ".mjs": 83,
    ".py": 46,
    ".js": 16,
@@ -44035,18 +44035,25 @@
     "tables": []
    },
    "gerar_alertas_pendencias_conciliacao": {
-    "args": "",
-    "returns": "void",
+    "args": "p_dias_limite integer default 7",
+    "returns": "integer",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260314162749_cae9a2de-e2f0-4b8b-8ff9-99d855fdb489.sql",
+    "src": "supabase/migrations/20261214170000_alertas_pendencia_conciliacao.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE hoje DATE := CURRENT_DATE; dias_limite INTEGER := 7; transacao RECORD; BEGIN FOR transacao IN SELECT tb.id, tb.descricao, tb.valor, tb.data, tb.tipo, cb.banco, cb.conta FROM public.transacoes_bancarias tb LEFT JOIN public.contas_bancarias cb ON cb.id = tb.conta_bancaria_id WHERE tb.conciliada = false AND tb.data < hoje - (dias_limite || ' days')::INTERVAL AND NOT EXISTS ( SELECT 1 FROM public.alertas WHERE entidade_tipo = 'transacao_bancaria' AND entidade_id = tb.id::text AND tipo = 'pendencia_conciliacao' AND created_at > now() - INTERVAL '7 days' ) LOOP INSERT INTO public.alertas ( tipo, titulo, mensagem, prioridade, entidade_tipo, entidade_id, acao_url ) VALUES ( 'pendencia_concil …",
-    "raises": [],
+    "body": "DECLARE v_inseridos integer := 0; v_limite integer := greatest(coalesce(p_dias_limite, 7), 1); BEGIN IF auth.uid() IS NOT NULL AND NOT public.has_any_role(auth.uid(), array['admin','financeiro']::app_role[]) THEN RAISE EXCEPTION 'Somente admin ou financeiro pode gerar alertas de pendencia de conciliacao'; END IF; WITH pendentes AS ( SELECT tb.id, tb.descricao, tb.valor, tb.data, cb.empresa_id, cb.banco, cb.conta FROM public.transacoes_bancarias tb JOIN public.contas_bancarias cb ON cb.id = tb.conta_bancaria_id WHERE tb.conciliada = false AND tb.deleted_at IS NULL AND cb.empresa_id IS NOT NULL AND tb.data < CURRENT_DATE - (v_limite || ' days')::interval ), destinos AS ( SELECT p.*, ue.user_id …",
+    "raises": [
+     "Somente admin ou financeiro pode gerar alertas de pendencia de conciliacao"
+    ],
     "tables": [
      "alertas",
      "contas_bancarias",
-     "transacoes_bancarias"
+     "destinos",
+     "novos",
+     "pendentes",
+     "transacoes_bancarias",
+     "user_empresas",
+     "v_inseridos"
     ]
    },
    "fn_sync_valor_cp": {
@@ -56139,6 +56146,12 @@
     "schedule": "0 */4 * * *",
     "body": "SELECT public.invocar_sincronizar_espelho();",
     "src": "supabase/migrations/20261211170000_agendar_sincronizar_espelho.sql"
+   },
+   {
+    "job": "gerar-alertas-pendencia-conciliacao-diario",
+    "schedule": "20 8 * * *",
+    "body": "select public.gerar_alertas_pendencias_conciliacao(7);",
+    "src": "supabase/migrations/20261214170000_alertas_pendencia_conciliacao.sql"
    }
   ],
   "views": {
@@ -57466,6 +57479,7 @@
    "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql",
    "supabase/migrations/20261214120700_passkeys_mfa_so_servidor_escreve.sql",
    "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql",
+   "supabase/migrations/20261214170000_alertas_pendencia_conciliacao.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
@@ -67351,6 +67365,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "gerar_alertas_pendencias_conciliacao",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20261214170000_alertas_pendencia_conciliacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "gerar_alertas_pendencias_conciliacao",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261214170000_alertas_pendencia_conciliacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "eventos_publicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -68939,6 +68969,11 @@
     "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql"
    },
    {
+    "function": "gerar_alertas_pendencias_conciliacao",
+    "msg": "Somente admin ou financeiro pode gerar alertas de pendencia de conciliacao",
+    "src": "supabase/migrations/20261214170000_alertas_pendencia_conciliacao.sql"
+   },
+   {
     "function": "tarefas_antes_de_gravar",
     "msg": "tarefa % só conclui pelo evento %",
     "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
@@ -70349,10 +70384,11 @@
     ],
     "rpc_transitive": [
      "duplicate_saved_filter",
+     "gerar_alertas_pendencias_conciliacao",
      "log_audit",
      "registrar_auditoria_config"
     ],
-    "deps_count": 177
+    "deps_count": 180
    },
    {
     "path": "/configuracoes",
@@ -76522,7 +76558,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1218,
+  "components_count": 1220,
   "hooks": [
    {
     "name": "useContacts",
@@ -76947,6 +76983,18 @@
    {
     "name": "useCriarAlerta",
     "file": "src/hooks/useAlertas.ts"
+   },
+   {
+    "name": "usePendenciasConciliacaoAntigas",
+    "file": "src/hooks/useAlertasPendenciaConciliacao.ts"
+   },
+   {
+    "name": "useAlertasPendenciaConciliacaoAbertos",
+    "file": "src/hooks/useAlertasPendenciaConciliacao.ts"
+   },
+   {
+    "name": "useGerarAlertasPendenciaConciliacao",
+    "file": "src/hooks/useAlertasPendenciaConciliacao.ts"
    },
    {
     "name": "useAlertasPreditivos",
@@ -80147,8 +80195,8 @@
   },
   {
    "module": "src/components",
-   "files": 1215,
-   "lines": 202161,
+   "files": 1217,
+   "lines": 202336,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -80441,8 +80489,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 463,
-   "lines": 67142,
+   "files": 464,
+   "lines": 67241,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -80653,6 +80701,7 @@
     "useAcordosParcelamento.ts: useAcordosParcelamento",
     "useAcordosParcelamento.types.ts: AcordoParcelamento, ParcelaAcordo, CreateAcordoData",
     "useAlertas.ts: LIMITE_ALERTAS_HEADER, PrioridadeAlerta, Alerta, buscarAlertas, useAlertas, useAlertasNaoLidos",
+    "useAlertasPendenciaConciliacao.ts: DIAS_PENDENCIA_CONCILIACAO, usePendenciasConciliacaoAntigas, useAlertasPendenciaConciliacaoAbertos, useGerarAlertasPendenciaConciliacao",
     "useAlertasPreditivos.ts: AlertaPreditivo, useAlertasPreditivos",
     "useAlertasTributarios.ts: TipoAlerta, PrioridadeAlerta, AlertaTributario, ALERTA_CONFIG, useAlertasTributarios",
     "useAlertasTributariosCount.ts: useAlertasTributariosCount",
@@ -80679,8 +80728,7 @@
     "useAuditoriaCompliance.ts: AchamentoAuditoria, ResumoAuditoria, useAuditoriaCompliance",
     "useAuditoriaIA.ts: AuditoriaIARow, useAuditoriaIA",
     "useAuditoriaLancamentos.ts: AuditoriaLancamentoRow, UseAuditoriaLancamentosParams, useAuditoriaLancamentos",
-    "useAuth.tsx: AppRole, RawAppRole, Profile, AuthContextType, AuthContext, useAuth",
-    "useAuthValidation.ts: useAuthValidation"
+    "useAuth.tsx: AppRole, RawAppRole, Profile, AuthContextType, AuthContext, useAuth"
    ],
    "docs": [
     "anomaliaPreferencesValidation.ts: Validações puras para preferências de alerta de anomalias. Espelha as restrições do trigger Postgres `validate_user_anomalia_preferences` e adiciona regras de UX que evitam \"configurações zumbi\" (ex.: ativar toasts sem nenhuma severidade ou sem nenhuma ação clicável). Mantido sem dependência de Reac …",
@@ -80730,6 +80778,7 @@
     "src/hooks/useAcordosParcelamento.ts",
     "src/hooks/useAcordosParcelamento.types.ts",
     "src/hooks/useAlertas.ts",
+    "src/hooks/useAlertasPendenciaConciliacao.ts",
     "src/hooks/useAlertasPreditivos.ts",
     "src/hooks/useAlertasTributarios.ts",
     "src/hooks/useAlertasTributariosCount.ts",
@@ -80794,8 +80843,7 @@
     "src/hooks/useCobrancas.ts",
     "src/hooks/useComparativoConformidade.ts",
     "src/hooks/useComparativoRegimes.ts",
-    "src/hooks/useComplianceKpis.ts",
-    "src/hooks/useConciliacao.ts"
+    "src/hooks/useComplianceKpis.ts"
    ]
   },
   {
@@ -81034,7 +81082,7 @@
   {
    "module": "src/pages",
    "files": 322,
-   "lines": 53769,
+   "lines": 53772,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -81703,8 +81751,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1221,
-   "lines": 97713,
+   "files": 1222,
+   "lines": 97812,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -81904,6 +81952,7 @@
     ],
     "select": [
      "src/hooks/useAlertas.ts",
+     "src/hooks/useAlertasPendenciaConciliacao.ts",
      "src/hooks/useAlertasTributariosCount.ts",
      "src/hooks/useVigiaSaude.ts",
      "supabase/functions/calcular-health-score-operacional/index.ts",
@@ -84457,6 +84506,7 @@
      "src/components/conciliacao/ConciliacaoDashboard.tsx",
      "src/components/conciliacao/ConciliacaoExport.tsx",
      "src/components/conciliacao/RegrasConciliacaoPanel.tsx",
+     "src/hooks/useAlertasPendenciaConciliacao.ts",
      "src/hooks/useAnomaliaDetalhe.ts",
      "src/hooks/useAuditoriaIA.ts",
      "src/hooks/useConciliacao.ts",
@@ -87096,6 +87146,9 @@
    ],
    "generate_reconciliation_suggestions": [
     "supabase/functions/asaas-proxy/index.ts"
+   ],
+   "gerar_alertas_pendencias_conciliacao": [
+    "src/hooks/useAlertasPendenciaConciliacao.ts"
    ],
    "gerar_alertas_vencimento": [
     "supabase/functions/gerar-alertas/index.ts"
@@ -93959,6 +94012,10 @@
     "msg": "Nenhuma empresa selecionada"
    },
    {
+    "file": "src/hooks/useAlertasPendenciaConciliacao.ts",
+    "msg": "Não foi possível gerar os alertas de pendência de conciliação"
+   },
+   {
     "file": "src/hooks/useAlertasPreditivos.ts",
     "msg": "Erro na análise preditiva"
    },
@@ -97479,6 +97536,14 @@
     "text": "não pode ser apresentada como falha caso esse enriquecimento falhe."
    },
    {
+    "file": "src/components/conciliacao/PendenciasConciliacaoCard.tsx",
+    "text": "* Pendências antigas de conciliação (regra de negócio que estava só no banco,"
+   },
+   {
+    "file": "src/components/conciliacao/PendenciasConciliacaoCard.tsx",
+    "text": "sem porta de entrada): mostra quantas transações passaram do prazo, quantos"
+   },
+   {
     "file": "src/components/configuracoes/NotificacoesConfig.tsx",
     "text": "Permission Status */}"
    },
@@ -97865,6 +97930,14 @@
    {
     "file": "src/hooks/useAlertas.ts",
     "text": "Buscar contas a pagar próximas do vencimento"
+   },
+   {
+    "file": "src/hooks/useAlertasPendenciaConciliacao.ts",
+    "text": "dias sem conciliar. A regra vive em `gerar_alertas_pendencias_conciliacao`"
+   },
+   {
+    "file": "src/hooks/useAlertasPendenciaConciliacao.ts",
+    "text": "* Roda a regra agora; a própria função deduplica em 7 dias por transação. */"
    },
    {
     "file": "src/hooks/useAlertasPreditivos.ts",
@@ -116624,6 +116697,11 @@
     "value": "20"
    },
    {
+    "file": "src/hooks/useAlertasPendenciaConciliacao.ts",
+    "name": "DIAS_PENDENCIA_CONCILIACAO",
+    "value": "7"
+   },
+   {
     "file": "src/hooks/useAnalisesCredito.ts",
     "name": "FUNCAO",
     "value": "'credito-analise'"
@@ -126111,6 +126189,12 @@
     "file": "src/hooks/useAlertas.ts",
     "field": "status",
     "value": "pendente",
+    "kind": "filtra"
+   },
+   {
+    "file": "src/hooks/useAlertasPendenciaConciliacao.ts",
+    "field": "tipo",
+    "value": "pendencia_conciliacao",
     "kind": "filtra"
    },
    {
@@ -139402,6 +139486,14 @@
     "line": "now() + interval '24 hours'"
    },
    {
+    "file": "supabase/migrations/20261214170000_alertas_pendencia_conciliacao.sql",
+    "line": "AND a.created_at > now() - interval '7 days'"
+   },
+   {
+    "file": "supabase/migrations/20261214170000_alertas_pendencia_conciliacao.sql",
+    "line": "CASE WHEN p.data < CURRENT_DATE - interval '15 days' THEN 'alta' ELSE 'media' END AS prioridade"
+   },
+   {
     "file": "supabase/promo-tarefas/promo_eventos_modelo.sql",
     "line": "else now() + least(power(2, greatest(e.tentativas, 1))::int, 64) * interval '1 minute' end,"
    },
@@ -143444,6 +143536,26 @@
    {
     "file": "src/components/conciliacao/__tests__/ImportarExtratoDialog.guarda.test.tsx",
     "name": "importador que não persiste e lote sem conta não gravam checkpoint (N-131)"
+   },
+   {
+    "file": "src/components/conciliacao/__tests__/PendenciasConciliacaoCard.test.tsx",
+    "name": "PendenciasConciliacaoCard"
+   },
+   {
+    "file": "src/components/conciliacao/__tests__/PendenciasConciliacaoCard.test.tsx",
+    "name": "não ocupa espaço quando não há pendência antiga"
+   },
+   {
+    "file": "src/components/conciliacao/__tests__/PendenciasConciliacaoCard.test.tsx",
+    "name": "mostra a contagem e avisa que ninguém foi alertado ainda"
+   },
+   {
+    "file": "src/components/conciliacao/__tests__/PendenciasConciliacaoCard.test.tsx",
+    "name": "gera os alertas pela RPC com o prazo canônico"
+   },
+   {
+    "file": "src/components/conciliacao/__tests__/PendenciasConciliacaoCard.test.tsx",
+    "name": "não oferece o botão para papel sem alçada"
    },
    {
     "file": "src/components/conciliacao/__tests__/SessoesConciliacaoHistorico.test.tsx",
@@ -183127,18 +183239,25 @@
     "tables": []
    },
    "gerar_alertas_pendencias_conciliacao": {
-    "args": "",
-    "returns": "void",
+    "args": "p_dias_limite integer default 7",
+    "returns": "integer",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260314162749_cae9a2de-e2f0-4b8b-8ff9-99d855fdb489.sql",
+    "src": "supabase/migrations/20261214170000_alertas_pendencia_conciliacao.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE hoje DATE := CURRENT_DATE; dias_limite INTEGER := 7; transacao RECORD; BEGIN FOR transacao IN SELECT tb.id, tb.descricao, tb.valor, tb.data, tb.tipo, cb.banco, cb.conta FROM public.transacoes_bancarias tb LEFT JOIN public.contas_bancarias cb ON cb.id = tb.conta_bancaria_id WHERE tb.conciliada = false AND tb.data < hoje - (dias_limite || ' days')::INTERVAL AND NOT EXISTS ( SELECT 1 FROM public.alertas WHERE entidade_tipo = 'transacao_bancaria' AND entidade_id = tb.id::text AND tipo = 'pendencia_conciliacao' AND created_at > now() - INTERVAL '7 days' ) LOOP INSERT INTO public.alertas ( tipo, titulo, mensagem, prioridade, entidade_tipo, entidade_id, acao_url ) VALUES ( 'pendencia_concil …",
-    "raises": [],
+    "body": "DECLARE v_inseridos integer := 0; v_limite integer := greatest(coalesce(p_dias_limite, 7), 1); BEGIN IF auth.uid() IS NOT NULL AND NOT public.has_any_role(auth.uid(), array['admin','financeiro']::app_role[]) THEN RAISE EXCEPTION 'Somente admin ou financeiro pode gerar alertas de pendencia de conciliacao'; END IF; WITH pendentes AS ( SELECT tb.id, tb.descricao, tb.valor, tb.data, cb.empresa_id, cb.banco, cb.conta FROM public.transacoes_bancarias tb JOIN public.contas_bancarias cb ON cb.id = tb.conta_bancaria_id WHERE tb.conciliada = false AND tb.deleted_at IS NULL AND cb.empresa_id IS NOT NULL AND tb.data < CURRENT_DATE - (v_limite || ' days')::interval ), destinos AS ( SELECT p.*, ue.user_id …",
+    "raises": [
+     "Somente admin ou financeiro pode gerar alertas de pendencia de conciliacao"
+    ],
     "tables": [
      "alertas",
      "contas_bancarias",
-     "transacoes_bancarias"
+     "destinos",
+     "novos",
+     "pendentes",
+     "transacoes_bancarias",
+     "user_empresas",
+     "v_inseridos"
     ]
    },
    "fn_sync_valor_cp": {
@@ -189733,6 +189852,11 @@
     "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql"
    },
    {
+    "function": "gerar_alertas_pendencias_conciliacao",
+    "msg": "Somente admin ou financeiro pode gerar alertas de pendencia de conciliacao",
+    "src": "supabase/migrations/20261214170000_alertas_pendencia_conciliacao.sql"
+   },
+   {
     "function": "tarefas_antes_de_gravar",
     "msg": "tarefa % só conclui pelo evento %",
     "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
@@ -194032,6 +194156,10 @@
      "full": [
       "escreve:src/components/security/GeoBlocksSection.tsx"
      ],
+     "pendencia_conciliacao": [
+      "escreve:src/hooks/useConciliacaoAudit.ts",
+      "filtra:src/hooks/useAlertasPendenciaConciliacao.ts"
+     ],
      "concentracao_risco": [
       "escreve:src/hooks/useAlertasPreditivos.ts"
      ],
@@ -194068,9 +194196,6 @@
      ],
      "conciliacao": [
       "escreve:src/hooks/useConciliacao.ts"
-     ],
-     "pendencia_conciliacao": [
-      "escreve:src/hooks/useConciliacaoAudit.ts"
      ],
      "divergencia_conciliacao": [
       "escreve:src/hooks/useConciliacaoPage.ts"
@@ -199970,6 +200095,7 @@
    "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql",
    "supabase/migrations/20261214120700_passkeys_mfa_so_servidor_escreve.sql",
    "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql",
+   "supabase/migrations/20261214170000_alertas_pendencia_conciliacao.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
@@ -209885,6 +210011,22 @@
     "objkind": "function",
     "roles": "authenticated",
     "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "gerar_alertas_pendencias_conciliacao",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20261214170000_alertas_pendencia_conciliacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "gerar_alertas_pendencias_conciliacao",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261214170000_alertas_pendencia_conciliacao.sql"
    },
    {
     "kind": "revoke",
@@ -228923,6 +229065,17 @@
     }
    ]
   },
+  "src/components/conciliacao/PendenciasConciliacaoCard.tsx": {
+   "path": "src/components/conciliacao/PendenciasConciliacaoCard.tsx",
+   "lines": 72,
+   "exports": [
+    "function PendenciasConciliacaoCard"
+   ],
+   "rule_comments": [
+    "* Pendências antigas de conciliação (regra de negócio que estava só no banco,",
+    "sem porta de entrada): mostra quantas transações passaram do prazo, quantos"
+   ]
+  },
   "src/components/conciliacao/RegrasConciliacaoPanel.tsx": {
    "path": "src/components/conciliacao/RegrasConciliacaoPanel.tsx",
    "lines": 422,
@@ -229083,6 +229236,18 @@
     "transações já enviadas do mesmo arquivo vêm desmarcadas com aviso (N-131)",
     "falha ao gravar (saved 0) não marca nada como enviado (N-131)",
     "importador que não persiste e lote sem conta não gravam checkpoint (N-131)"
+   ]
+  },
+  "src/components/conciliacao/__tests__/PendenciasConciliacaoCard.test.tsx": {
+   "path": "src/components/conciliacao/__tests__/PendenciasConciliacaoCard.test.tsx",
+   "lines": 103,
+   "is_test": true,
+   "tests": [
+    "PendenciasConciliacaoCard",
+    "não ocupa espaço quando não há pendência antiga",
+    "mostra a contagem e avisa que ninguém foi alertado ainda",
+    "gera os alertas pela RPC com o prazo canônico",
+    "não oferece o botão para papel sem alçada"
    ]
   },
   "src/components/conciliacao/__tests__/SessoesConciliacaoHistorico.test.tsx": {
@@ -244653,6 +244818,68 @@
    ],
    "temporal": [
     "const emTresDias = toISOLocal(new Date(Date.now() + 3 * 24 * 60 * 60 * 1000));"
+   ]
+  },
+  "src/hooks/useAlertasPendenciaConciliacao.ts": {
+   "path": "src/hooks/useAlertasPendenciaConciliacao.ts",
+   "lines": 99,
+   "exports": [
+    "const DIAS_PENDENCIA_CONCILIACAO",
+    "function usePendenciasConciliacaoAntigas",
+    "function useAlertasPendenciaConciliacaoAbertos",
+    "function useGerarAlertasPendenciaConciliacao"
+   ],
+   "tables": [
+    {
+     "table": "transacoes_bancarias",
+     "op": "select"
+    },
+    {
+     "table": "alertas",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "transacoes_bancarias": [
+     "conciliada",
+     "data",
+     "deleted_at",
+     "id"
+    ],
+    "alertas": [
+     "empresa_id",
+     "id",
+     "lido",
+     "tipo"
+    ]
+   },
+   "rpc": [
+    "gerar_alertas_pendencias_conciliacao"
+   ],
+   "errors": [
+    "Não foi possível gerar os alertas de pendência de conciliação"
+   ],
+   "params": [
+    {
+     "name": "DIAS_PENDENCIA_CONCILIACAO",
+     "value": "7"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "pendencia_conciliacao",
+     "kind": "filtra"
+    }
+   ],
+   "rule_comments": [
+    "dias sem conciliar. A regra vive em `gerar_alertas_pendencias_conciliacao`",
+    "* Roda a regra agora; a própria função deduplica em 7 dias por transação. */"
+   ],
+   "hooks": [
+    "usePendenciasConciliacaoAntigas",
+    "useAlertasPendenciaConciliacaoAbertos",
+    "useGerarAlertasPendenciaConciliacao"
    ]
   },
   "src/hooks/useAlertasPreditivos.ts": {
@@ -279157,7 +279384,7 @@
   },
   "src/pages/Conciliacao.tsx": {
    "path": "src/pages/Conciliacao.tsx",
-   "lines": 347,
+   "lines": 350,
    "exports": [
     "function Conciliacao"
    ]
@@ -307835,6 +308062,15 @@
    "lines": 304,
    "uses_service_role": true
   },
+  "supabase/migrations/20261214170000_alertas_pendencia_conciliacao.sql": {
+   "path": "supabase/migrations/20261214170000_alertas_pendencia_conciliacao.sql",
+   "lines": 99,
+   "temporal": [
+    "AND a.created_at > now() - interval '7 days'",
+    "CASE WHEN p.data < CURRENT_DATE - interval '15 days' THEN 'alta' ELSE 'media' END AS prioridade"
+   ],
+   "uses_service_role": true
+  },
   "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql": {
    "path": "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql",
    "lines": 81,
@@ -308006,10 +308242,34 @@
   }
  },
  "git": {
-  "sha": "bef7f3b3805d6b01417778e9585343a44850fd36",
+  "sha": "b840784b801d77144cae3806f6a9af3ea47bdc3d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "b840784",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat: alerta de pendência de conciliação — regra que estava só no banco e nunca em produção (#881)",
+    "files": [
+     "src/components/conciliacao/PendenciasConciliacaoCard.tsx",
+     "src/components/conciliacao/__tests__/PendenciasConciliacaoCard.test.tsx",
+     "src/hooks/useAlertasPendenciaConciliacao.ts",
+     "src/pages/Conciliacao.tsx",
+     "supabase/migrations/20261214170000_alertas_pendencia_conciliacao.sql"
+    ]
+   },
+   {
+    "sha": "399830a",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "chore(docs): atualiza estado real do CI e das edge functions (122 funções, 130 tabelas) (#872)",
+    "files": [
+     "docs/ci/MATRIZ_EDGE_TABELA.md",
+     "docs/ci/README.md",
+     "docs/ci/kpi.json"
+    ]
+   },
    {
     "sha": "bef7f3b",
     "date": "2026-12-09",
@@ -308500,38 +308760,20 @@
     "files": [
      "supabase/migrations/20261205000200_reconciliar_titulos_quitados_sem_valor.sql"
     ]
-   },
-   {
-    "sha": "08eaf64",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix(gate26/36): baseline de schema e indice de idempotencia (#842)",
-    "files": [
-     "scripts/integrity/18_drift_indices.sql",
-     "scripts/integrity/baseline/expected-policies.json",
-     "scripts/integrity/baseline/schema-counts.json",
-     "scripts/security/index-drift-medido.json",
-     "scripts/security/index-drift.mjs"
-    ]
-   },
-   {
-    "sha": "2d1ea6a",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix(migrations): retira versao duplicada 20261201160000 do caminho aplicado (#840)",
-    "files": [
-     "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/integrity/baseline/schema-counts.json",
-    5
+    4
    ],
    [
     "scripts/security/test-privilege-baseline.sql",
     3
+   ],
+   [
+    "src/pages/Conciliacao.tsx",
+    2
    ],
    [
     "src/pages/Configuracoes.tsx",
@@ -308550,8 +308792,32 @@
     2
    ],
    [
-    "scripts/integrity/baseline/expected-policies.json",
-    2
+    "src/components/conciliacao/PendenciasConciliacaoCard.tsx",
+    1
+   ],
+   [
+    "src/components/conciliacao/__tests__/PendenciasConciliacaoCard.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/useAlertasPendenciaConciliacao.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261214170000_alertas_pendencia_conciliacao.sql",
+    1
+   ],
+   [
+    "docs/ci/MATRIZ_EDGE_TABELA.md",
+    1
+   ],
+   [
+    "docs/ci/README.md",
+    1
+   ],
+   [
+    "docs/ci/kpi.json",
+    1
    ],
    [
     "src/components/aprovacoes/AuditoriaResetSenha.tsx",
@@ -308575,34 +308841,6 @@
    ],
    [
     "src/lib/seguranca/tokens-conta-api.ts",
-    1
-   ],
-   [
-    "src/lib/seguranca/tokens-conta.ts",
-    1
-   ],
-   [
-    "src/pages/Aprovacoes.tsx",
-    1
-   ],
-   [
-    "src/pages/MeuPerfil.tsx",
-    1
-   ],
-   [
-    "src/pages/ResetPassword.tsx",
-    1
-   ],
-   [
-    "src/pages/__tests__/MeuPerfil.telefone-bitrix.test.tsx",
-    1
-   ],
-   [
-    "src/pages/__tests__/ResetPassword.test.tsx",
-    1
-   ],
-   [
-    "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql",
     1
    ]
   ]

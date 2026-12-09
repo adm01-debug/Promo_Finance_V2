@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 915,
+ "total": 916,
  "por_tipo": {
   "contrato": 14,
   "e2e": 39,
   "pytest": 31,
-  "unit": 821
+  "unit": 822
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 620
+   "arquivos": 621
   },
   {
    "padrao": "outro",
@@ -1459,6 +1459,15 @@
     "src/lib/unsaved-guard.ts"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "src/components/conciliacao/__tests__/PendenciasConciliacaoCard.test.tsx",
+   "tipo": "unit",
+   "linhas": 102,
+   "testa": [
+    "src/components/conciliacao/PendenciasConciliacaoCard.tsx"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/components/conciliacao/__tests__/SessoesConciliacaoHistorico.test.tsx",
@@ -8566,6 +8575,7 @@
   "src/components/conciliacao/ConciliacaoManualDialog.tsx": 1,
   "src/components/conciliacao/ImportarExtratoDialog.tsx": 1,
   "src/components/conciliacao/ImportarExtratoDialogArquivoLocal.tsx": 1,
+  "src/components/conciliacao/PendenciasConciliacaoCard.tsx": 1,
   "src/components/conciliacao/RegrasConciliacaoPanel.tsx": 1,
   "src/components/conciliacao/SessoesConciliacaoHistorico.tsx": 1,
   "src/components/conciliacao/conciliacaoFiltersState.ts": 1,
@@ -9426,6 +9436,7 @@
    "src/hooks/financial/useRegrasDuplicidade.ts",
    "src/hooks/financial/useTotaisFinanceiros.ts",
    "src/hooks/saved-filter-alerts/useEntitySavedFilterAlerts.ts",
+   "src/hooks/useAlertasPendenciaConciliacao.ts",
    "src/hooks/useAnalisesCredito.ts",
    "src/hooks/useAnomaliaAuditHistory.ts",
    "src/hooks/useAnomaliaDetalhe.ts",

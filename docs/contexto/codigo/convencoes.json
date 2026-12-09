@@ -6,12 +6,12 @@
    "src/pages (130)"
   ],
   "componentes": [
-   "src/components (856)",
+   "src/components (857)",
    "src/pages (221)",
    "src/hooks (3)"
   ],
   "hooks": [
-   "src/hooks (302)",
+   "src/hooks (303)",
    "src/components (28)",
    "src/pages (6)"
   ],
@@ -21,7 +21,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (620)",
+   "co-localizado (__tests__) (621)",
    "outro (142)",
    "co-localizado (*.test) (105)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 42,
  "extensao_componentes": [
-  ".tsx (1084)"
+  ".tsx (1085)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: alerta de pendência de conciliação — regra que estava só no banco e nunca em produção (#881)",
+   "chore(docs): atualiza estado real do CI e das edge functions (122 funções, 130 tabelas) (#872)",
    "feat: trilha de reset de senha e verificação de e-mail com token em hash (#865)",
    "fix(ci): baseline de schema reconhece funcao de reset de senha ja aplicada em producao (#877)",
-   "fix: baseline do Gate #26 sobe para 278 funcoes (gerar_alertas_pendencias_conciliacao ja em producao) (#876)",
-   "feat: Livro Razão, empresa padrão e sigla (#864)",
-   "feat: estatísticas e exportação de auditoria do Asaas (#863)"
+   "fix: baseline do Gate #26 sobe para 278 funcoes (gerar_alertas_pendencias_conciliacao ja em producao) (#876)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

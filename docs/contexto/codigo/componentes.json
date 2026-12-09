@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1084,
+ "total": 1085,
  "orfaos": 28,
  "nomes_duplicados": {
   "Accordion": [
@@ -4483,6 +4483,25 @@
    "linhas": 161,
    "dominio": "components/conciliacao",
    "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/conciliacao/PendenciasConciliacaoCard.tsx",
+   "exports": [
+    "PendenciasConciliacaoCard"
+   ],
+   "export_default": null,
+   "linhas": 71,
+   "dominio": "components/conciliacao",
+   "hooks_locais": [
+    "useAlertasPendenciaConciliacaoAbertos",
+    "useAuth",
+    "useGerarAlertasPendenciaConciliacao",
+    "usePendenciasConciliacaoAntigas"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -12502,7 +12521,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 509,
+   "usado_por": 510,
    "orfao": false
   },
   {
@@ -12551,7 +12570,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 600,
+   "usado_por": 601,
    "orfao": false
   },
   {
@@ -12592,7 +12611,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 533,
+   "usado_por": 534,
    "orfao": false
   },
   {
@@ -14944,7 +14963,7 @@
     "Conciliacao"
    ],
    "export_default": "Conciliacao",
-   "linhas": 346,
+   "linhas": 349,
    "dominio": "pages",
    "hooks_locais": [
     "useConciliacaoPage",

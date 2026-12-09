@@ -732,7 +732,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 26,
+   "usado_por": 27,
    "usado_por_modulos": [
     "components/admin",
     "components/cobranca",
@@ -793,7 +793,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 371,
+   "usado_por": 372,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
@@ -2701,7 +2701,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 37,
+   "usado_por": 38,
    "usado_por_modulos": [
     "components/dashboard",
     "components/reforma-tributaria",
@@ -3288,7 +3288,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 390,
+   "usado_por": 391,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
@@ -3553,7 +3553,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 114,
+   "usado_por": 115,
    "usado_por_modulos": [
     "components/admin",
     "components/aprovacoes",
@@ -4345,9 +4345,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "usado_por_modulos": [
     "components/auth",
+    "components/conciliacao",
     "components/layout",
     "hooks"
    ],
@@ -6303,7 +6304,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 47,
+   "usado_por": 48,
    "usado_por_modulos": [
     "components/admin",
     "components/compliance",
