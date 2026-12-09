@@ -4,6 +4,7 @@ import { AprovacoesPendentes } from '@/components/aprovacoes/AprovacoesPendentes
 import { ConfiguracaoAprovacaoCard } from '@/components/aprovacoes/ConfiguracaoAprovacaoCard';
 import { HistoricoAprovacoes } from '@/components/aprovacoes/HistoricoAprovacoes';
 import { PasswordResetApprovals } from '@/components/aprovacoes/PasswordResetApprovals';
+import { AuditoriaResetSenha } from '@/components/aprovacoes/AuditoriaResetSenha';
 import { useAuth } from '@/hooks/useAuth';
 
 const containerVariants = {
@@ -50,6 +51,9 @@ const Aprovacoes = () => {
           </motion.div>
           <motion.div variants={itemVariants}>
             <PasswordResetApprovals />
+          </motion.div>
+          <motion.div variants={itemVariants}>
+            <AuditoriaResetSenha />
           </motion.div>
         </>
       )}

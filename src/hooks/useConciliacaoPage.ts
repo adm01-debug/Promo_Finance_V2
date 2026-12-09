@@ -1,7 +1,9 @@
 import { useState, useCallback, useMemo, useEffect } from 'react';
 import { useDebounce } from '@/hooks/useOptimizedQueries';
 import { useGlobalFinancialFilter } from '@/hooks/useGlobalFinancialFilter';
+import { useQueryClient } from '@tanstack/react-query';
 import { useConciliacao } from '@/hooks/useConciliacao';
+import { SESSOES_CONCILIACAO_KEY, executarLoteComSessao } from '@/hooks/useSessoesConciliacao';
 import { supabase } from '@/integrations/supabase/client';
 import { ExtratoOFX, TransacaoOFX } from '@/lib/ofx-parser';
 import { encontrarTodosMatches, calcularEstatisticasMatch } from '@/lib/transaction-matcher';
@@ -57,6 +59,7 @@ export function useConciliacaoPage() {
   const { currentEmpresaId, contasBancarias, contasPagar, contasReceber } =
     useDadosConciliacaoDaEmpresa();
   const { confirmarConciliacao, salvarExtratoBanco, desfazerConciliacao } = useConciliacao();
+  const queryClient = useQueryClient();
 
   const lancamentosSistema = useMemo(
     () =>
@@ -174,15 +177,30 @@ export function useConciliacaoPage() {
       // Buscar configurações da conta
       const config = await buscarConfigConciliacao(selectedBanco, currentEmpresaId);
 
+      // Sessão do lote (sessoes_conciliacao): só quando o aceite automático vai
+      // rodar; abrir/fechar a sessão é acessório e nunca altera o resultado.
       const { autoConciliadas, valorAutoConciliado, matchesAlta, idsPersistidos } =
-        await aplicarConciliacoesAutomaticas({
-          transacoes: extrato.transacoes,
-          matches,
-          config,
-          novasTransacoes,
-          confirmarConciliacao,
-          selectedBanco,
-          onResolverManual: handleConciliarManual,
+        await executarLoteComSessao({
+          sessao:
+            config.aceite_automatico && selectedBanco && currentEmpresaId
+              ? {
+                  empresaId: currentEmpresaId,
+                  contaBancariaId: selectedBanco,
+                  datas: extrato.transacoes.map((t) => t.data),
+                }
+              : null,
+          executar: () =>
+            aplicarConciliacoesAutomaticas({
+              transacoes: extrato.transacoes,
+              matches,
+              config,
+              novasTransacoes,
+              confirmarConciliacao,
+              selectedBanco,
+              onResolverManual: handleConciliarManual,
+            }),
+          totalDe: (r) => r.autoConciliadas,
+          aoFechar: () => queryClient.invalidateQueries({ queryKey: [SESSOES_CONCILIACAO_KEY] }),
         });
 
       setTransacoes((prev) => [...novasTransacoes, ...prev]);
@@ -235,6 +253,7 @@ export function useConciliacaoPage() {
       confirmarConciliacao,
       contasBancarias,
       handleConciliarManual,
+      queryClient,
     ]
   );
 

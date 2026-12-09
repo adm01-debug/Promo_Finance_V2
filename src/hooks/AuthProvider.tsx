@@ -77,6 +77,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   // empresa não muda (seleção automática a cada montagem do layout) e, sem
   // este filtro, zerar o papel desmontava o layout em loop.
   const empresaDoPapel = useRef<string | null>(null);
+  // Usuário vigente fora do closure de render: o listener de troca de empresa
+  // não pode depender da identidade de `user`. Entre o commit que grava o
+  // usuário e o flush do efeito que re-registra o listener há uma janela de um
+  // macrotask; um `current-empresa-changed` nela caía no handler antigo
+  // (`user === null`), que trocava `currentEmpresaId` e descartava a troca —
+  // deixando o papel da empresa anterior valendo na nova (E-032).
+  const usuarioRef = useRef<User | null>(null);
 
   /**
    * Busca perfil + papéis e devolve `true` quando a gravação ainda é a atual.
@@ -170,6 +177,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } = supabase.auth.onAuthStateChange((event, session) => {
       if (!mounted) return;
       setSession(session);
+      usuarioRef.current = session?.user ?? null;
       setUser(session?.user ?? null);
 
       if (session?.user) {
@@ -216,6 +224,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     supabase.auth.getSession().then(({ data: { session } }) => {
       if (!mounted) return;
       setSession(session);
+      usuarioRef.current = session?.user ?? null;
       setUser(session?.user ?? null);
 
       if (session?.user) {
@@ -248,20 +257,23 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const detail = (e as CustomEvent<string>).detail;
       const next = typeof detail === 'string' ? detail : getCurrentEmpresaId();
       setCurrentEmpresaIdState(next);
-      if (!user || next === empresaDoPapel.current) return;
+      const usuario = usuarioRef.current;
+      if (!usuario || next === empresaDoPapel.current) return;
       // E-032: o papel da empresa anterior não vale na nova enquanto a resposta
       // não chega, e só a troca mais recente grava (A→B→C não deixa B em C).
       const token = ++requisicaoEmpresa.current;
       const troca = ++ultimaTroca.current;
       setRoleAtual(null);
       setCarregandoPapelEmpresa(true);
-      fetchRoleForEmpresa(user.id, next, token).finally(() => {
+      fetchRoleForEmpresa(usuario.id, next, token).finally(() => {
         if (troca === ultimaTroca.current) setCarregandoPapelEmpresa(false);
       });
     };
     window.addEventListener('current-empresa-changed', handler);
     return () => window.removeEventListener('current-empresa-changed', handler);
-  }, [user]);
+    // Sem `user` nas deps: o handler lê o usuário do ref, então o listener fica
+    // registrado desde a montagem e nenhuma troca cai num handler obsoleto.
+  }, []);
 
   // Sincroniza SSO Single Logout entre abas: ao receber broadcast, faz signOut local + cleanup + redirect duro.
   useEffect(() => {
