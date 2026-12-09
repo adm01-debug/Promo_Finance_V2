@@ -19,6 +19,17 @@
 --   webauthn_challenges  nenhum acesso (server-only)
 --   mfa_sessions         SELECT e DELETE (consultar e limpar o próprio histórico)
 
+-- Reprodutibilidade (replay do zero): em produção user_passkeys já tem estas colunas, mas a
+-- migration 20260825110000 cria a tabela só com id/user_id/credential_id/public_key/created_at.
+-- Em produção o bloco abaixo é no-op.
+ALTER TABLE public.user_passkeys
+  ADD COLUMN IF NOT EXISTS counter bigint NOT NULL DEFAULT 0,
+  ADD COLUMN IF NOT EXISTS device_type text,
+  ADD COLUMN IF NOT EXISTS backed_up boolean DEFAULT false,
+  ADD COLUMN IF NOT EXISTS transports text[],
+  ADD COLUMN IF NOT EXISTS friendly_name text,
+  ADD COLUMN IF NOT EXISTS last_used_at timestamptz;
+
 BEGIN;
 
 REVOKE INSERT, UPDATE ON public.user_passkeys FROM authenticated;
