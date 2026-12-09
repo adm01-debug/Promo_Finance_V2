@@ -2620,12 +2620,12 @@
   {
    "arquivo": "src/hooks/__tests__/AuthProvider.papel.test.tsx",
    "tipo": "unit",
-   "linhas": 188,
+   "linhas": 236,
    "testa": [
     "src/hooks/AuthProvider.tsx",
     "src/hooks/useAuth.tsx"
    ],
-   "casos": 5
+   "casos": 6
   },
   {
    "arquivo": "src/hooks/__tests__/colunasReligadas.test.tsx",

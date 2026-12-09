@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `62c829fb2fa68ca165989f60d1bdadeeb5af845e` (2026-12-09T09:20:18-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `78b74e2fdc44be022f3796888e5fdb1894d850c4` (2026-12-09T12:55:49Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 4965 |
 | arquivos_codigo | 3195 |
-| linhas_codigo | 554627 |
+| linhas_codigo | 554687 |
 | rotas | 133 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -505,8 +505,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - env.manifest.json (8)
 - src/App.tsx (8)
 - supabase/functions/n8n-callback/index.ts (8)
-- docs/receitafederal/PLANO_CONFORMIDADE_RT_RECEITAFEDERAL_100_ETAPAS.md (7)
 - scripts/integrity/baseline/expected-crons.json (7)
+- scripts/security/test-privilege-baseline.sql (7)
 
 ## Workflows
 - `actionlint.yml` — Workflow Linter (actionlint + zizmor) (pull_request, push, workflow_dispatch)
@@ -669,6 +669,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-09 `78b74e2` fix(auth): troca de empresa no commit do login não se perde (E-032) (#871)
 - 2026-12-09 `62c829f` chore(ci): inclui observabilidade-banco na lista do deploy controlado (#869)
 - 2026-12-09 `cfaef69` fix: baseline do gate #26 reflete 277 funções em produção (migration do barramento de eventos) (#870)
 - 2026-12-09 `74fdca0` feat: passkeys (WebAuthn) e sessões MFA ligadas ponta a ponta (#854)
@@ -683,7 +684,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `15044e5` fix(asaas): cancelar boleto tambem no Asaas e validar split na criacao de cobranca (#849)
 - 2026-12-09 `3d8bdf2` fix(front): convenio de 48 digitos, codigo COMPE da conta, empresa nas queries e CBS do cronograma (#848)
 - 2026-12-09 `d890ed3` chore(docs): alinha docs ao codigo (n8n, openapi, HOTFIX, TESTING, FUNCIONALIDADES, matriz de contratos) (#847)
-- 2026-12-08 `6e7c84d` fix(documentos): assinatura digital deixa de simular envio com sucesso (#850)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

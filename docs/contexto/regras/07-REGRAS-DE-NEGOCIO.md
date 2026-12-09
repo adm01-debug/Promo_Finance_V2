@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `62c829fb2f` · branch `main` · 2026-12-09 12:42 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `78b74e2fdc` · branch `main` · 2026-12-09 13:16 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5996,7 +5996,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `financeiro` | `supabase/migrations/20261214001000_aposenta_rotulos_app_role.sql` |
 | `admin` | `supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql` |
 
-## K. Testes como especificação (6887 testes em 690 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6888 testes em 690 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6786,6 +6786,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | nunca deve aparecer para o usuário final em produção. | `src/components/ui/ux-validator.tsx` |
 | mudou: eles só reagem a estes eventos, disparados historicamente apenas pelo | `src/contexts/EmpresaScopeContext.tsx` |
 | leem `currentEmpresaId`. Use `ids` apenas para escolher alvos de ação | `src/contexts/useEmpresaScope.ts` |
+| não pode depender da identidade de `user`. Entre o commit que grava o | `src/hooks/AuthProvider.tsx` |
 | - Severidades: somente valores conhecidos. Lista vazia só é aceita se o | `src/hooks/anomaliaPreferencesValidation.ts` |
 | * True quando o evento deve gerar notificação. */ | `src/hooks/savedFilterDedup.ts` |
 | * Decide se um evento de realtime deve gerar notificação para uma assinatura. | `src/hooks/savedFilterDedup.ts` |
@@ -6923,5 +6924,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Verifica se já existe regra com mesmo padrão; se sim, incrementa vezes_aplicada. | `src/hooks/useRegrasConciliacao.ts` |
 | Retorna a regra mais relevante, se houver. | `src/hooks/useRegrasConciliacao.ts` |
 | envio em diante (a edge reprograma com a mesma regra: | `src/hooks/useRelatoriosTributariosAgendados.ts` |
-| Nada no app a expunha — a regra que apaga dado do cliente era invisível ao | `src/hooks/useRetencaoPoliticas.ts` |
-| … +788 linhas — lista completa em `context.json` | |
+| … +789 linhas — lista completa em `context.json` | |

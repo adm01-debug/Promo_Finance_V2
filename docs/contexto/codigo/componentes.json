@@ -13664,7 +13664,7 @@
     "AuthProvider"
    ],
    "export_default": null,
-   "linhas": 429,
+   "linhas": 441,
    "dominio": "hooks",
    "hooks_locais": [],
    "tabelas": [

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "62c829fb2fa68ca165989f60d1bdadeeb5af845e",
+  "commit": "78b74e2fdc44be022f3796888e5fdb1894d850c4",
   "branch": "main",
-  "data_commit": "2026-12-09T09:20:18-03:00",
+  "data_commit": "2026-12-09T12:55:49Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "78b74e2",
+    "data": "2026-12-09",
+    "assunto": "fix(auth): troca de empresa no commit do login não se perde (E-032) (#871)"
+   },
    {
     "sha": "62c829f",
     "data": "2026-12-09",
@@ -126,14 +131,9 @@
     "sha": "b64a735",
     "data": "2026-12-08",
     "assunto": "fix(contas-pagar): fecha as sete revisoes do RB-009 e valida o envelope pelo promo-tarefas 0.4.0 (#836)"
-   },
-   {
-    "sha": "b245d18",
-    "data": "2026-12-08",
-    "assunto": "feat(contas-pagar): pedido de pagamento do Supply vira conta a pagar por parcela, com gatilho e crédito (RB-009, lote Fi"
    }
   ],
-  "arquivos_mudados_7d": 940,
+  "arquivos_mudados_7d": 938,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -156,11 +156,11 @@
     "mudancas": 174
    },
    {
-    "pasta": "src/components/ui",
-    "mudancas": 167
+    "pasta": "src/hooks/__tests__",
+    "mudancas": 168
    },
    {
-    "pasta": "src/hooks/__tests__",
+    "pasta": "src/components/ui",
     "mudancas": 167
    },
    {
@@ -250,10 +250,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "docs/receitafederal/PLANO_CONFORMIDADE_RT_RECEITAFEDERAL_100_ETAPAS.md",
-    "mudancas": 7
-   },
-   {
     "arquivo": "scripts/integrity/baseline/expected-crons.json",
     "mudancas": 7
    },
@@ -290,6 +286,10 @@
     "mudancas": 6
    },
    {
+    "arquivo": "docs/receitafederal/PLANO_CONFORMIDADE_RT_RECEITAFEDERAL_100_ETAPAS.md",
+    "mudancas": 6
+   },
+   {
     "arquivo": "scripts/security/test-canonical-db-gates.mjs",
     "mudancas": 6
    },
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 4965,
   "arquivos_codigo": 3195,
-  "linhas_codigo": 554627,
+  "linhas_codigo": 554687,
   "rotas": 133,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -708,7 +708,7 @@
   },
   "src/hooks": {
    "arquivos": 453,
-   "linhas": 65617
+   "linhas": 65677
   },
   "src/i18n.ts": {
    "arquivos": 1,
