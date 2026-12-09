@@ -213,9 +213,7 @@ describe('AuthProvider — papel efetivo por empresa (E-032)', () => {
           obs.disconnect();
           // Microtask do MutationObserver: antes do flush dos efeitos passivos.
           mocks.empresaAtual = 'empresa-b';
-          window.dispatchEvent(
-            new CustomEvent('current-empresa-changed', { detail: 'empresa-b' })
-          );
+          window.dispatchEvent(new CustomEvent('current-empresa-changed', { detail: 'empresa-b' }));
           resolve();
         });
         obs.observe(container, { subtree: true, childList: true, characterData: true });
