@@ -37,6 +37,7 @@ const AUTH = { user: { id: 'user-1', email: 'ana@exemplo.com' }, role: 'financei
 vi.mock('@/hooks/useAuth', () => ({ useAuth: () => AUTH }));
 vi.mock('@/components/auth/WebAuthnManager', () => ({ WebAuthnManager: () => null }));
 vi.mock('@/components/profile/SsoProfileSyncBanner', () => ({ SsoProfileSyncBanner: () => null }));
+vi.mock('@/components/profile/VerificacaoEmailCard', () => ({ VerificacaoEmailCard: () => null }));
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
     from: () => ({
