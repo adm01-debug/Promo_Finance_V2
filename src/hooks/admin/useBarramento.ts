@@ -89,6 +89,8 @@ export interface DestinoParaSalvar {
   max_tentativas?: number;
 }
 
+export const BARRAMENTO = ['barramento'] as const;
+
 export const CHAVES_BARRAMENTO = {
   resumo: ['barramento', 'resumo'] as const,
   destinos: ['barramento', 'destinos'] as const,
@@ -153,7 +155,7 @@ export function useBarramentoEntradaErros(resolvidos = false, limite = 100) {
 /** Invalida tudo do barramento: qualquer ação muda resumo, rotas e fila juntos. */
 function useInvalidarBarramento() {
   const qc = useQueryClient();
-  return () => qc.invalidateQueries({ queryKey: ['barramento'] });
+  return () => qc.invalidateQueries({ queryKey: BARRAMENTO });
 }
 
 export function useReenfileirarEntrega() {

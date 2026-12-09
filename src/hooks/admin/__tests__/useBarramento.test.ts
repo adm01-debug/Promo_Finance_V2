@@ -48,10 +48,10 @@ beforeEach(() => {
 
 describe('useBarramento — nunca toca a tabela direto', () => {
   it('toda leitura passa por RPC, nenhuma por supabase.from', async () => {
-    await (useBarramentoResumo() as { queryFn: () => Promise<unknown> }).queryFn();
-    await (useBarramentoDestinos() as { queryFn: () => Promise<unknown> }).queryFn();
-    await (useBarramentoFila('todos') as { queryFn: () => Promise<unknown> }).queryFn();
-    await (useBarramentoEntradaErros() as { queryFn: () => Promise<unknown> }).queryFn();
+    await (useBarramentoResumo() as unknown as { queryFn: () => Promise<unknown> }).queryFn();
+    await (useBarramentoDestinos() as unknown as { queryFn: () => Promise<unknown> }).queryFn();
+    await (useBarramentoFila('todos') as unknown as { queryFn: () => Promise<unknown> }).queryFn();
+    await (useBarramentoEntradaErros() as unknown as { queryFn: () => Promise<unknown> }).queryFn();
     expect(mockFrom).not.toHaveBeenCalled();
     expect(mockRpc.mock.calls.map((c) => c[0])).toEqual([
       'eventos_painel_resumo',
@@ -63,19 +63,23 @@ describe('useBarramento — nunca toca a tabela direto', () => {
 
   it('toda escrita passa por RPC, nenhuma por supabase.from', async () => {
     mockRpc.mockResolvedValue({ data: 'ok', error: null });
-    await (useReenfileirarEntrega() as { mutationFn: (v: unknown) => Promise<unknown> }).mutationFn(
-      { eventoId: 'e1', destino: 'd1' }
-    );
-    await (useReprocessarEntrada() as { mutationFn: (v: unknown) => Promise<unknown> }).mutationFn(
-      'e1'
-    );
-    await (useSalvarDestino() as { mutationFn: (v: unknown) => Promise<unknown> }).mutationFn({
+    await (
+      useReenfileirarEntrega() as unknown as { mutationFn: (v: unknown) => Promise<unknown> }
+    ).mutationFn({ eventoId: 'e1', destino: 'd1' });
+    await (
+      useReprocessarEntrada() as unknown as { mutationFn: (v: unknown) => Promise<unknown> }
+    ).mutationFn('e1');
+    await (
+      useSalvarDestino() as unknown as { mutationFn: (v: unknown) => Promise<unknown> }
+    ).mutationFn({
       nome: 'd1',
       url: 'https://a.b',
       tipos: ['*'],
       segredo_env: 'PROMO_EVENTOS_D1',
     });
-    await (useAtivarDestino() as { mutationFn: (v: unknown) => Promise<unknown> }).mutationFn({
+    await (
+      useAtivarDestino() as unknown as { mutationFn: (v: unknown) => Promise<unknown> }
+    ).mutationFn({
       nome: 'd1',
       ativo: false,
     });
@@ -91,7 +95,7 @@ describe('useBarramento — nunca toca a tabela direto', () => {
 
 describe('useBarramentoFila — argumentos que a RPC aceita', () => {
   it("'todos' vira null, porque a RPC recusa status fora do CHECK", async () => {
-    await (useBarramentoFila('todos') as { queryFn: () => Promise<unknown> }).queryFn();
+    await (useBarramentoFila('todos') as unknown as { queryFn: () => Promise<unknown> }).queryFn();
     expect(mockRpc).toHaveBeenCalledWith('eventos_painel_fila', {
       p_status: null,
       p_limite: 100,
@@ -101,7 +105,7 @@ describe('useBarramentoFila — argumentos que a RPC aceita', () => {
   it('cada status do CHECK passa como ele mesmo', async () => {
     for (const s of STATUS_ENTREGA) {
       mockRpc.mockClear();
-      await (useBarramentoFila(s) as { queryFn: () => Promise<unknown> }).queryFn();
+      await (useBarramentoFila(s) as unknown as { queryFn: () => Promise<unknown> }).queryFn();
       expect(mockRpc).toHaveBeenCalledWith('eventos_painel_fila', {
         p_status: s,
         p_limite: 100,
@@ -110,14 +114,16 @@ describe('useBarramentoFila — argumentos que a RPC aceita', () => {
   });
 
   it('limite acima do teto da RPC é cortado antes de sair', async () => {
-    await (useBarramentoFila('todos', 10_000) as { queryFn: () => Promise<unknown> }).queryFn();
+    await (
+      useBarramentoFila('todos', 10_000) as unknown as { queryFn: () => Promise<unknown> }
+    ).queryFn();
     expect(mockRpc).toHaveBeenCalledWith('eventos_painel_fila', {
       p_status: null,
       p_limite: TETO_LINHAS,
     });
     mockRpc.mockClear();
     await (
-      useBarramentoEntradaErros(true, 10_000) as { queryFn: () => Promise<unknown> }
+      useBarramentoEntradaErros(true, 10_000) as unknown as { queryFn: () => Promise<unknown> }
     ).queryFn();
     expect(mockRpc).toHaveBeenCalledWith('eventos_painel_entrada_erros', {
       p_resolvidos: true,
@@ -130,7 +136,9 @@ describe('useBarramento — a recusa do banco chega à tela', () => {
   it('leitura propaga o erro em vez de devolver lista vazia', async () => {
     mockRpc.mockResolvedValue({ data: null, error: { message: 'barramento: somente admin' } });
     await expect(
-      (useBarramentoDestinos() as { queryFn: () => Promise<unknown> }).queryFn()
+      (
+        useBarramentoDestinos() as unknown as unknown as { queryFn: () => Promise<unknown> }
+      ).queryFn()
     ).rejects.toMatchObject({ message: 'barramento: somente admin' });
   });
 
@@ -140,7 +148,9 @@ describe('useBarramento — a recusa do banco chega à tela', () => {
       error: { message: 'barramento: a URL do destino precisa ser https (http só em localhost)' },
     });
     await expect(
-      (useSalvarDestino() as { mutationFn: (v: unknown) => Promise<unknown> }).mutationFn({
+      (
+        useSalvarDestino() as unknown as unknown as { mutationFn: (v: unknown) => Promise<unknown> }
+      ).mutationFn({
         nome: 'd1',
         url: 'http://exemplo.com',
         tipos: ['*'],
@@ -153,7 +163,9 @@ describe('useBarramento — a recusa do banco chega à tela', () => {
 describe('useBarramento — defaults e chaves de cache', () => {
   it('salvar manda ativo=true e max_tentativas=8 quando não vêm', async () => {
     mockRpc.mockResolvedValue({ data: 'd1', error: null });
-    await (useSalvarDestino() as { mutationFn: (v: unknown) => Promise<unknown> }).mutationFn({
+    await (
+      useSalvarDestino() as unknown as unknown as { mutationFn: (v: unknown) => Promise<unknown> }
+    ).mutationFn({
       nome: ' d1 ',
       url: 'https://a.b',
       tipos: ['pagamento.solicitado'],
@@ -182,11 +194,19 @@ describe('useBarramento — defaults e chaves de cache', () => {
   it('reprocessar devolve boolean, nunca o data cru', async () => {
     mockRpc.mockResolvedValue({ data: true, error: null });
     await expect(
-      (useReprocessarEntrada() as { mutationFn: (v: unknown) => Promise<unknown> }).mutationFn('e1')
+      (
+        useReprocessarEntrada() as unknown as unknown as {
+          mutationFn: (v: unknown) => Promise<unknown>;
+        }
+      ).mutationFn('e1')
     ).resolves.toBe(true);
     mockRpc.mockResolvedValue({ data: false, error: null });
     await expect(
-      (useReprocessarEntrada() as { mutationFn: (v: unknown) => Promise<unknown> }).mutationFn('e1')
+      (
+        useReprocessarEntrada() as unknown as unknown as {
+          mutationFn: (v: unknown) => Promise<unknown>;
+        }
+      ).mutationFn('e1')
     ).resolves.toBe(false);
   });
 });
