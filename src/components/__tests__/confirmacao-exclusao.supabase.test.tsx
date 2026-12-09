@@ -13,7 +13,7 @@ const { mockFrom, deletes, dados, auth } = vi.hoisted(() => ({
   mockFrom: vi.fn(),
   deletes: [] as string[],
   dados: {} as Record<string, unknown>,
-  // Objeto estável: WebAuthnManager recarrega a lista quando `user` muda.
+  // Objeto estável: o WebAuthnManager (usePasskeys) recarrega a lista quando `user` muda.
   auth: { user: { id: 'u-1' }, isAdmin: true, currentEmpresaId: 'emp-1' },
 }));
 
@@ -23,9 +23,6 @@ vi.mock('@/lib/logger', () => ({
   logger: { warn: vi.fn(), error: vi.fn(), info: vi.fn(), debug: vi.fn() },
 }));
 vi.mock('@/hooks/useAuth', () => ({ useAuth: () => auth }));
-vi.mock('@/hooks/useWebAuthn', () => ({
-  useWebAuthn: () => ({ registerCredential: vi.fn(), isServerVerificationAvailable: true }),
-}));
 // AdminTelemetria: painéis filhos têm consultas próprias, fora do escopo daqui.
 vi.mock('@/components/admin/telemetry/TelemetryCharts', () => ({ TelemetryCharts: () => null }));
 vi.mock('@/pages/admin-telemetria/TelemetriaTable', () => ({ TelemetriaTable: () => null }));
@@ -111,15 +108,25 @@ async function confereFluxo(lixeira: string, titulo: string, confirmar: string, 
 
 describe('confirmação antes de excluir via Supabase (E-117)', () => {
   it('WebAuthnManager: remover passkey', async () => {
-    dados.webauthn_credentials = [
-      { id: 'cred-1', credential_id: 'x', device_name: 'iPhone 15', created_at: '2026-01-01' },
+    dados.user_passkeys = [
+      {
+        id: 'cred-1',
+        credential_id: 'x',
+        friendly_name: 'iPhone 15',
+        device_type: 'multiDevice',
+        backed_up: true,
+        transports: ['internal'],
+        counter: 0,
+        created_at: '2026-01-01',
+        last_used_at: null,
+      },
     ];
     render(<WebAuthnManager />, { wrapper });
     await confereFluxo(
       'Remover passkey iPhone 15',
       'Remover a passkey "iPhone 15"?',
       'Remover',
-      'webauthn_credentials'
+      'user_passkeys'
     );
   });
 
