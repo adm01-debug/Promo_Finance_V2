@@ -96,7 +96,13 @@ export function repositorioReal(): RepositorioObservabilidade {
       let antesDe: string | null = null;
       while (capturas.length < limite) {
         const base = db.from('pg_stat_statements_baseline').select('label, captured_at');
-        const { data: topo, error } = await (antesDe ? base.lt('captured_at', antesDe) : base)
+        const {
+          data: topo,
+          error,
+        }: {
+          data: Array<{ label: string; captured_at: string }> | null;
+          error: ErroBanco | null;
+        } = await (antesDe ? base.lt('captured_at', antesDe) : base)
           .order('captured_at', { ascending: false })
           .limit(1);
         if (error) return { data: null, error };
@@ -149,7 +155,7 @@ export function repositorioReal(): RepositorioObservabilidade {
 }
 
 function falhaBanco(req: Request, contexto: string, erro: ErroBanco): Response {
-  log.error(`${contexto} falhou`, { code: erro.code, message: erro.message });
+  log.error(`${contexto} falhou`, { error_message: erro.message, context: { code: erro.code } });
   const sqlstate = erro.code ? ` (SQLSTATE ${erro.code})` : '';
   return problem(req, 'UPSTREAM_ERROR', `${contexto} falhou${sqlstate}.`);
 }
@@ -201,9 +207,10 @@ export function createHandler(
       }
 
       case 'gate_indices': {
-        const { data, error } = await repo.gateIndices(pedido.min_dias);
+        const minDias = pedido.min_dias ?? 30;
+        const { data, error } = await repo.gateIndices(minDias);
         if (error) return falhaBanco(req, 'O gate de índices não utilizados', error);
-        return jsonComCors({ min_dias: pedido.min_dias, indices: data ?? [] }, 200, req);
+        return jsonComCors({ min_dias: minDias, indices: data ?? [] }, 200, req);
       }
 
       case 'registrar_excecao': {
