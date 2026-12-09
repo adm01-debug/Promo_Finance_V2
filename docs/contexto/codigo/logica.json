@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 339,
+ "total": 342,
  "por_camada": {
   "config": 2,
   "contexts": 1,
   "integrations": 3,
-  "lib": 318,
+  "lib": 321,
   "python": 15
  },
  "arquivos": [
@@ -793,7 +793,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 362,
+   "usado_por": 364,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
@@ -1205,6 +1205,65 @@
    "usado_por": 3,
    "usado_por_modulos": [
     "components/contas-pagar"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/bitrix/conexao.ts",
+   "camada": "lib",
+   "exports": [
+    "EstadoConexaoBitrix",
+    "JANELA_RENOVACAO_MS",
+    "MetaConexaoBitrix",
+    "StatusConexaoBitrix",
+    "VarianteConexao",
+    "classificarConexaoBitrix"
+   ],
+   "export_default": null,
+   "linhas": 128,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/bitrix/estagios.ts",
+   "camada": "lib",
+   "exports": [
+    "COLUNA_STATUS_INTERNO",
+    "EntradaMapeamento",
+    "MapeamentoEtapa",
+    "ResultadoValidacao",
+    "STATUS_INTERNOS_MAPEAVEIS",
+    "chaveEtapa",
+    "etapasDoStatus",
+    "rotuloStatusInterno",
+    "validarMapeamento"
+   ],
+   "export_default": null,
+   "linhas": 98,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/integracoes"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -2431,7 +2490,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 16,
+   "usado_por": 17,
    "usado_por_modulos": [
     "components/integracoes",
     "components/usuarios",
@@ -2969,9 +3028,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_modulos": [
     "hooks",
+    "lib/bitrix",
     "pages"
    ],
    "coberto_por_testes": 1,
@@ -10261,7 +10321,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 307,
+   "usado_por": 309,
    "usado_por_modulos": [
     "components/admin",
     "components/alertas",
@@ -10349,6 +10409,45 @@
    "usado_por": 1,
    "usado_por_modulos": [
     "components/asaas"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/webhooks/eventos.ts",
+   "camada": "lib",
+   "exports": [
+    "AcaoProcessamento",
+    "AtualizacaoProcessamento",
+    "CondicoesEventos",
+    "EventoWebhook",
+    "FiltroEventos",
+    "LIMITE_PAYLOAD",
+    "MASCARA",
+    "ROTULO_SITUACAO",
+    "SituacaoEvento",
+    "SituacaoFiltro",
+    "TIPO_TODOS",
+    "atualizacaoDeProcessamento",
+    "condicoesDoFiltro",
+    "formatarPayload",
+    "mascararPayload",
+    "situacaoDoEvento",
+    "tiposDistintos"
+   ],
+   "export_default": null,
+   "linhas": 112,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/integracoes"
    ],
    "coberto_por_testes": 1,
    "orfao": false

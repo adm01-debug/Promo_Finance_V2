@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1218,
+ "migrations": 1219,
  "seeds": [],
  "avisos": [
   "219 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -390,6 +390,7 @@
   "fn_audit_tributario",
   "fn_auditoria_financeira",
   "fn_balancete",
+  "fn_bitrix_stage_mappings_sync_status",
   "fn_indices_contabeis",
   "fn_invalidar_regime_cache",
   "fn_lanc_numero_sequencial",
@@ -931,6 +932,13 @@
    "evento": "update",
    "tabela": "bitrix_oauth_tokens",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "trg_bitrix_stage_mappings_sync_status",
+   "quando": "before",
+   "evento": "insert or update",
+   "tabela": "bitrix24_stage_mappings",
+   "funcao": "fn_bitrix_stage_mappings_sync_status"
   },
   {
    "nome": "update_bitrix24_tokens_updated_at",
@@ -11049,6 +11057,20 @@
   },
   "bitrix24_stage_mappings": {
    "colunas": {
+    "bitrix_stage_id": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "bitrix_stage_name": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "created_at": {
      "tipo": "timestamp with time zone",
      "nn": true,
@@ -11073,6 +11095,13 @@
     "lalamove_status": {
      "tipo": "text",
      "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "status_interno": {
+     "tipo": "text",
+     "nn": false,
      "pk": false,
      "default": null,
      "ref": null
@@ -11105,7 +11134,13 @@
      "tipo": "permissive"
     }
    ],
-   "indices": [],
+   "indices": [
+    {
+     "nome": "uq_bitrix24_stage_mappings_stage",
+     "colunas": "upper(btrim(bitrix_stage_id",
+     "unico": true
+    }
+   ],
    "fks": [],
    "criada_em": "20260825110000_reconciliar_schema_v3_completo.sql",
    "colunas_types": {
@@ -11117,18 +11152,20 @@
    },
    "drift": {
     "so_na_migration": [
-     "empresa_id"
+     "empresa_id",
+     "status_interno"
     ],
-    "so_no_types": [
-     "bitrix_stage_id",
-     "bitrix_stage_name"
-    ]
+    "so_no_types": []
    },
-   "usada_no_front": 0,
-   "usada_em_edges": [],
-   "triggers": [],
+   "usada_no_front": 1,
+   "usada_em_edges": [
+    "bitrix24-sync"
+   ],
+   "triggers": [
+    "trg_bitrix_stage_mappings_sync_status"
+   ],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "bitrix24_tokens": {
    "colunas": {
@@ -52159,11 +52196,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "webhook_nonce": {
    "colunas": {

@@ -2748,6 +2748,7 @@
    "src/hooks/useAuth.tsx"
   ],
   "src/components/configuracoes/SistemaTab.tsx": [
+   "src/components/integracoes/BitrixConexaoStatus.tsx",
    "src/components/theme/ThemeContext.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -4901,6 +4902,26 @@
    "src/hooks/useAnomaliasDetectadas.ts",
    "src/hooks/useSincronizarAnomaliaBitrix.ts"
   ],
+  "src/components/integracoes/BitrixConexaoStatus.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/hooks/useBitrixConexao.ts",
+   "src/lib/utils.ts"
+  ],
+  "src/components/integracoes/BitrixEstagiosPanel.tsx": [
+   "src/components/ui/alert-dialog.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/select.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/useAuth.tsx",
+   "src/integrations/supabase/client.ts",
+   "src/lib/bitrix/estagios.ts"
+  ],
   "src/components/integracoes/BitrixWebhookPanel.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -4923,7 +4944,20 @@
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts"
   ],
+  "src/components/integracoes/WebhookEventsPanel.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/select.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/useAuth.tsx",
+   "src/integrations/supabase/client.ts",
+   "src/lib/utils.ts",
+   "src/lib/webhooks/eventos.ts"
+  ],
   "src/components/integracoes/WebhookReplayPanel.tsx": [
+   "src/components/integracoes/WebhookEventsPanel.tsx",
    "src/components/ui/alert-dialog.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -7828,6 +7862,11 @@
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts"
   ],
+  "src/hooks/useBitrixConexao.ts": [
+   "src/hooks/useAuth.tsx",
+   "src/lib/bitrix/conexao.ts",
+   "src/lib/edge-function-error.ts"
+  ],
   "src/hooks/useBling.ts": [
    "src/hooks/bling/index.ts"
   ],
@@ -8906,6 +8945,9 @@
   ],
   "src/lib/auth-cleanup.ts": [
    "src/lib/logger.ts"
+  ],
+  "src/lib/bitrix/estagios.ts": [
+   "src/lib/financeiro/status-titulo.ts"
   ],
   "src/lib/boot-health.ts": [
    "src/lib/logger.ts"
@@ -10713,6 +10755,8 @@
   "src/pages/Integracoes.tsx": [
    "src/components/admin/WebhookSimulator.tsx",
    "src/components/api/DocumentacaoAPI.tsx",
+   "src/components/integracoes/BitrixConexaoStatus.tsx",
+   "src/components/integracoes/BitrixEstagiosPanel.tsx",
    "src/components/integracoes/BitrixWebhookPanel.tsx",
    "src/components/integracoes/OpenFinancePanel.tsx",
    "src/components/integracoes/WebhookReplayPanel.tsx",
@@ -12790,6 +12834,7 @@
   ],
   "supabase/functions/bitrix24-sync/index.ts": [
    "supabase/functions/_shared/alertas-integracao.ts",
+   "supabase/functions/_shared/bitrix-estagios.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
    "supabase/functions/_shared/empresa-usuario.ts",

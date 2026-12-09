@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "78b74e2fdc44be022f3796888e5fdb1894d850c4",
+  "sha": "9541d9fd5c3c69733a571a4fbfe76dfaf823bc9e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-09 13:16 UTC",
-  "files_total": 4999,
-  "code_files": 4500,
-  "code_lines": 643839
+  "generated_at": "2026-12-09 13:56 UTC",
+  "files_total": 5015,
+  "code_files": 4516,
+  "code_lines": 645924
  },
  "version": "1.3.2",
- "facts_hash": "18ba062ac0da23e0",
+ "facts_hash": "c09903a1d7b6af11",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -341,9 +341,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1648,
-   ".tsx": 1403,
-   ".sql": 1304,
+   ".ts": 1657,
+   ".tsx": 1409,
+   ".sql": 1305,
    ".mjs": 83,
    ".py": 46,
    ".js": 16,
@@ -27059,17 +27059,24 @@
      },
      {
       "name": "bitrix_stage_id",
-      "type": "string not null",
+      "type": "text",
       "fk": "",
       "generated": "",
-      "src": "src/integrations/supabase/types.ts"
+      "src": "supabase/migrations/20261214100600_bitrix_stage_mappings_status_interno.sql"
      },
      {
       "name": "bitrix_stage_name",
-      "type": "string | null",
+      "type": "text",
       "fk": "",
       "generated": "",
-      "src": "src/integrations/supabase/types.ts"
+      "src": "supabase/migrations/20261214100600_bitrix_stage_mappings_status_interno.sql"
+     },
+     {
+      "name": "status_interno",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214100600_bitrix_stage_mappings_status_interno.sql"
      }
     ],
     "constraints": [
@@ -27714,7 +27721,7 @@
      "CONSTRAINT bitrix24_tokens_pkey PRIMARY KEY (id)"
     ],
     "src": "supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql",
-    "comment": "",
+    "comment": "LEGADO sem uso: a fonte de verdade dos tokens do Bitrix24 é public.bitrix_oauth_tokens (por empresa). Não gravar aqui.",
     "origin": "migration"
    },
    "geo_blocks": {
@@ -43780,6 +43787,15 @@
     "src": "supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql"
    },
    {
+    "name": "trg_bitrix_stage_mappings_sync_status",
+    "when": "BEFORE INSERT OR UPDATE",
+    "table": "bitrix24_stage_mappings",
+    "function": "fn_bitrix_stage_mappings_sync_status",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261214100600_bitrix_stage_mappings_status_interno.sql"
+   },
+   {
     "name": "tarefas_antes_de_gravar",
     "when": "BEFORE UPDATE",
     "table": "tarefas",
@@ -48399,6 +48415,19 @@
      "NEW",
      "pagamento_solicitado_parcelas",
      "v_gatilho"
+    ]
+   },
+   "fn_bitrix_stage_mappings_sync_status": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214100600_bitrix_stage_mappings_status_interno.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN IF TG_OP = 'INSERT' THEN NEW.status_interno := COALESCE(NEW.status_interno, NEW.lalamove_status); NEW.lalamove_status := COALESCE(NEW.lalamove_status, NEW.status_interno); ELSIF NEW.status_interno IS DISTINCT FROM OLD.status_interno THEN NEW.lalamove_status := NEW.status_interno; ELSIF NEW.lalamove_status IS DISTINCT FROM OLD.lalamove_status THEN NEW.status_interno := NEW.lalamove_status; END IF; RETURN NEW; END;",
+    "raises": [],
+    "tables": [
+     "OLD"
     ]
    },
    "avaliar_regras_duplicidade_pagar": {
@@ -55654,6 +55683,14 @@
     "src": "supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql"
    },
    {
+    "name": "uq_bitrix24_stage_mappings_stage",
+    "table": "bitrix24_stage_mappings",
+    "columns": "upper(btrim(bitrix_stage_id",
+    "unique": true,
+    "where": "",
+    "src": "supabase/migrations/20261214100600_bitrix_stage_mappings_status_interno.sql"
+   },
+   {
     "name": "user_devices_user_id_device_fingerprint_key",
     "table": "user_devices",
     "columns": "user_id, device_fingerprint",
@@ -57316,6 +57353,7 @@
    "supabase/migrations/20261214100200_revoga_execute_confirmar_conciliacao.sql",
    "supabase/migrations/20261214100400_compare_pg_stat_baseline_admin_painel.sql",
    "supabase/migrations/20261214100500_registrar_evento_cobranca_escopo_empresa.sql",
+   "supabase/migrations/20261214100600_bitrix_stage_mappings_status_interno.sql",
    "supabase/migrations/20261214110000_copia_dispositivos_conhecidos_para_user_devices.sql",
    "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql",
    "supabase/migrations/20261214120700_passkeys_mfa_so_servidor_escreve.sql",
@@ -66885,6 +66923,14 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "fn_bitrix_stage_mappings_sync_status",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261214100600_bitrix_stage_mappings_status_interno.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "avaliar_regras_duplicidade_pagar",
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
@@ -68734,7 +68780,10 @@
    "table:fornecedor_chaves_pix": "Chave PIX do fornecedor. O PIX só sai para a chave validada (videochamada ",
    "column:fornecedor_chaves_pix.video_validacao_ref": "Link ou caminho do arquivo da videochamada gravada com o fornecedor.",
    "table:pagamento_solicitado_parcelas": "RB-009: cada parcela de um pagamento.solicitado do Supply e a conta a pagar criada para ela. ",
-   "table:fornecedor_creditos": "Saldo a favor da Promo com o fornecedor (devolução aceita). Abatido nas próximas parcelas "
+   "table:fornecedor_creditos": "Saldo a favor da Promo com o fornecedor (devolução aceita). Abatido nas próximas parcelas ",
+   "column:bitrix24_stage_mappings.status_interno": "Status interno do título (pendente, pago, vencido...) para a etapa do Bitrix24. Substitui lalamove_status (legado, mantido em espelho).",
+   "column:bitrix24_stage_mappings.lalamove_status": "LEGADO: nome herdado de integração anterior. Use status_interno.",
+   "table:bitrix24_tokens": "LEGADO sem uso: a fonte de verdade dos tokens do Bitrix24 é public.bitrix_oauth_tokens (por empresa). Não gravar aqui."
   },
   "types_file": "src/integrations/supabase/types.ts",
   "policies_dinamicas": [
@@ -70068,7 +70117,7 @@
      "registrar_evento_cobranca",
      "toggle_cron_job"
     ],
-    "deps_count": 101
+    "deps_count": 104
    },
    {
     "path": "/configuracoes/privacidade",
@@ -70517,11 +70566,13 @@
     "file": "src/pages/Integracoes.tsx",
     "component": "Integracoes",
     "tables_transitive": [
+     "bitrix24_stage_mappings",
      "bitrix_webhook_events",
      "contas_bancarias",
      "frontend_error_logs",
      "frontend_performance_logs",
      "open_finance_consents",
+     "webhook_events",
      "webhook_simulation_results",
      "webhook_simulation_runs",
      "webhooks_log"
@@ -70532,7 +70583,7 @@
      "whatsapp-ia-proativo"
     ],
     "rpc_transitive": [],
-    "deps_count": 40
+    "deps_count": 48
    },
    {
     "path": "/meu-perfil",
@@ -71183,6 +71234,7 @@
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
      "alertas",
+     "bitrix24_stage_mappings",
      "bitrix_field_mappings",
      "bitrix_oauth_tokens",
      "bitrix_sync_logs",
@@ -71213,7 +71265,7 @@
      "Bitrix24 indisponível para renovar o token — tente novamente em instantes",
      "Bitrix24 não conectado para esta empresa — conecte a integração",
      "Deal Bitrix24 não encontrado para este boleto",
-     "Invalid authentication token"
+     "Falha ao ler a conexão do Bitrix24: ${error.message}"
     ],
     "side_effects": [],
     "webhook_events": [],
@@ -76176,7 +76228,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1202,
+  "components_count": 1208,
   "hooks": [
    {
     "name": "useContacts",
@@ -76849,6 +76901,10 @@
    {
     "name": "useBitrix24",
     "file": "src/hooks/useBitrix24.ts"
+   },
+   {
+    "name": "useBitrixConexao",
+    "file": "src/hooks/useBitrixConexao.ts"
    },
    {
     "name": "useBlingNFe",
@@ -79444,7 +79500,7 @@
   {
    "module": "scripts",
    "files": 176,
-   "lines": 54514,
+   "lines": 54517,
    "tables": [
     "9comeca_com_digito",
     "a",
@@ -79753,8 +79809,8 @@
   },
   {
    "module": "src/components",
-   "files": 1199,
-   "lines": 199183,
+   "files": 1205,
+   "lines": 200394,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -79766,6 +79822,7 @@
     "asaas_payments",
     "audit_logs",
     "auditoria_financeira",
+    "bitrix24_stage_mappings",
     "bitrix_webhook_events",
     "bloqueios_duplicidade",
     "boletos",
@@ -79811,6 +79868,7 @@
     "transferencias",
     "verificacoes_conformidade",
     "webhook_dlq",
+    "webhook_events",
     "webhook_simulation_results",
     "webhook_simulation_runs",
     "webhooks_log"
@@ -80044,8 +80102,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 453,
-   "lines": 66130,
+   "files": 454,
+   "lines": 66167,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -80364,6 +80422,7 @@
     "src/hooks/useBenchmarksSetoriais.ts",
     "src/hooks/useBeneficiosFiscais.ts",
     "src/hooks/useBitrix24.ts",
+    "src/hooks/useBitrixConexao.ts",
     "src/hooks/useBling.ts",
     "src/hooks/useBlingNFe.ts",
     "src/hooks/useBloatSnapshots.ts",
@@ -80395,8 +80454,7 @@
     "src/hooks/useComplianceKpis.ts",
     "src/hooks/useConciliacao.ts",
     "src/hooks/useConciliacaoAudit.ts",
-    "src/hooks/useConciliacaoIA.ts",
-    "src/hooks/useConciliacaoIgnorarActions.ts"
+    "src/hooks/useConciliacaoIA.ts"
    ]
   },
   {
@@ -80426,8 +80484,8 @@
   },
   {
    "module": "src/lib",
-   "files": 560,
-   "lines": 79638,
+   "files": 567,
+   "lines": 80302,
    "tables": [
     "a",
     "aliquotas_interestaduais",
@@ -80635,7 +80693,7 @@
   {
    "module": "src/pages",
    "files": 318,
-   "lines": 52856,
+   "lines": 52866,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -81019,8 +81077,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 379,
-   "lines": 73916,
+   "files": 380,
+   "lines": 74012,
    "tables": [
     "acoes_recomendadas",
     "alertas",
@@ -81049,6 +81107,7 @@
     "auth_logs",
     "benchmarks_setoriais",
     "beneficios_fiscais",
+    "bitrix24_stage_mappings",
     "bitrix_field_mappings",
     "bitrix_oauth_tokens",
     "bitrix_sync_logs",
@@ -81159,6 +81218,7 @@
     "app-url.ts: getAppBaseUrl",
     "asaas-config.ts: ConfiguracoesAsaas, lerConfigAsaas, resolverEncargo, pareceIdClienteAsaas, achatarInstrumentosBoleto",
     "auth-guard.ts: corsHeadersComSegredoPara, corsHeadersComSegredo, segredosIguais, UsuarioAutenticado, ResultadoGuard, exigirUsuario",
+    "bitrix-estagios.ts: LinhaMapeamentoEtapa, resolverEstagioParaStatus",
     "carga-tributaria.ts: LinhaFaturamento, cargaEfetivaDeFaturamento, Competencia, competenciasConsecutivas",
     "cnae.ts: prefixosCnaeCandidatos, porPrefixoMaisEspecifico, REGIMES_CANONICOS, RegimeCanonico, regimeParaBenchmark, chaveReferenciaInterna",
     "compat-harness.ts: ChamadaDb, FixtureCompat, executarComBancoFalso, lerFixtures, normalizar, registrarTesteCompat",
@@ -81193,16 +81253,15 @@
     "webauthn-regras.ts: TipoChallenge, CHALLENGE_TTL_MS, MAX_PASSKEYS_POR_USUARIO, NOME_PASSKEY_MAX, NOME_PASSKEY_PADRAO, MFA_SESSAO_TTL_HORAS",
     "webhook-auth.ts: WebhookAuthOk, WebhookAuthFail, WebhookAuthResult, resolveSecret, JANELA_TIMESTAMP_MS, modoLegadoPermitido",
     "webhook-idempotency.ts: WebhookClaim, WebhookFailureResult, serviceClient, claimWebhook, markSuccess, markFailure",
-    "webhook-pipeline.ts: WebhookPipelineSpec, WebhookPipelineResult, respostaJsonMalformado, webhookPipeline, rateLimitPorIp",
-    "zod-json-schema.ts: JsonSchema, zodParaJsonSchema"
+    "webhook-pipeline.ts: WebhookPipelineSpec, WebhookPipelineResult, respostaJsonMalformado, webhookPipeline, rateLimitPorIp"
    ],
    "docs": [
     "alertas-integracao.ts: Destino (empresa, dono) dos alertas de integracao, compartilhado entre bling-webhook, bling-proxy e bitrix24-sync (etapa 067, movido ao _shared na 077). As Edge Functions rodam com service_role, que ignora RLS na escrita. `alertas.user_id` e NOT NULL DEFAULT uid(); insert com service_role manda uid( …",
     "asaas-config.ts: Leitura das configurações do Asaas. A tela de configuração (src/hooks/useAsaas.ts) grava tudo dentro da coluna JSONB `asaas_config.configuracoes` — a tabela não tem colunas planas para esses parâmetros. As edge functions, porém, liam `config?.retry_limit`, `config?.alert_email_address` e companhia d …",
+    "bitrix-estagios.ts: Etapa do Bitrix24 usada quando um título muda para um status interno. Função pura (sem APIs do Deno): é testada pelo vitest em src/lib/bitrix/__tests__/bitrix-estagios-edge.test.ts. Lê o mapeamento de `bitrix24_stage_mappings` (etapa Bitrix -> status interno, coluna ainda chamada `lalamove_status`). …",
     "carga-tributaria.ts: Helpers de carga tributária compartilhados entre o benchmark setorial e o detector de anomalias. Estão aqui, e não dentro de cada `index.ts`, porque os dois arquivos chamam `serve` no topo e não podem ser importados por teste.",
     "compat-harness.ts: E-174: harness dos testes de retrocompatibilidade v1 → v2 (só testes). Roda o handler real com um PostgREST falso no `fetch` e registra toda chamada ao banco (tabela/RPC, método, filtros e corpo). O `compat_test.ts` de cada função versionada executa a fixture congelada v1 e a v2 equivalente e exige …",
-    "concurrency-limiter.ts: Concurrency Limiter Utility Limits the number of concurrent asynchronous operations.",
-    "correlation.ts: Correlation ID helper para Edge Functions (Sprint 3.2 — auditoria sênior). Lê o header `x-request-id` propagado pelo client Supabase e o expõe para uso em logs estruturados e/ou `SET LOCAL app.request_id` em queries SQL. Gera um id efêmero quando ausente (webhooks externos, chamadas curl)."
+    "concurrency-limiter.ts: Concurrency Limiter Utility Limits the number of concurrent asynchronous operations."
    ],
    "deps": [
     "https:",
@@ -81227,6 +81286,7 @@
     "supabase/functions/_shared/asaas-config_test.ts",
     "supabase/functions/_shared/auth-guard.ts",
     "supabase/functions/_shared/auth-guard_test.ts",
+    "supabase/functions/_shared/bitrix-estagios.ts",
     "supabase/functions/_shared/carga-tributaria.test.ts",
     "supabase/functions/_shared/carga-tributaria.ts",
     "supabase/functions/_shared/cnae.ts",
@@ -81297,14 +81357,13 @@
     "supabase/functions/_shared/credito/schemas.ts",
     "supabase/functions/_shared/nfe/ibscbs.ts",
     "supabase/functions/_shared/nfe/itens.ts",
-    "supabase/functions/_shared/nfe/xml-storage.ts",
-    "supabase/functions/_shared/nfe/xml-storage_test.ts"
+    "supabase/functions/_shared/nfe/xml-storage.ts"
    ]
   },
   {
    "module": "supabase/migrations",
-   "files": 1218,
-   "lines": 97322,
+   "files": 1219,
+   "lines": 97386,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -81889,6 +81948,21 @@
     ],
     "delete": [
      "src/hooks/useBeneficiosFiscais.ts"
+    ]
+   },
+   "bitrix24_stage_mappings": {
+    "select": [
+     "src/components/integracoes/BitrixEstagiosPanel.tsx",
+     "supabase/functions/bitrix24-sync/index.ts"
+    ],
+    "update": [
+     "src/components/integracoes/BitrixEstagiosPanel.tsx"
+    ],
+    "insert": [
+     "src/components/integracoes/BitrixEstagiosPanel.tsx"
+    ],
+    "delete": [
+     "src/components/integracoes/BitrixEstagiosPanel.tsx"
     ]
    },
    "bitrix_field_mappings": {
@@ -84366,6 +84440,14 @@
      "src/components/contas-receber/WebhookDlqPanel.tsx"
     ]
    },
+   "webhook_events": {
+    "select": [
+     "src/components/integracoes/WebhookEventsPanel.tsx"
+    ],
+    "update": [
+     "src/components/integracoes/WebhookEventsPanel.tsx"
+    ]
+   },
    "webhook_nonce": {
     "insert": [
      "supabase/functions/_shared/testing/contract-harness_test.ts",
@@ -84668,6 +84750,13 @@
     "id",
     "uf"
    ],
+   "bitrix24_stage_mappings": [
+    "bitrix_stage_id",
+    "bitrix_stage_name",
+    "created_at",
+    "id",
+    "lalamove_status"
+   ],
    "bitrix_field_mappings": [
     "ativo",
     "entidade",
@@ -84675,10 +84764,15 @@
    ],
    "bitrix_oauth_tokens": [
     "access_token",
+    "domain",
     "empresa_id",
     "expires_at",
     "id",
-    "refresh_token"
+    "invalidado_em",
+    "invalidado_motivo",
+    "refresh_token",
+    "scope",
+    "updated_at"
    ],
    "bitrix_sync_logs": [
     "id"
@@ -85953,6 +86047,16 @@
     "last_attempt_at",
     "resolved_at",
     "source"
+   ],
+   "webhook_events": [
+    "error_message",
+    "event_type",
+    "id",
+    "lalamove_order_id",
+    "processed",
+    "processed_at",
+    "raw_payload",
+    "received_at"
    ],
    "webhook_simulation_results": [
     "run_id"
@@ -87376,7 +87480,6 @@
    "alerts",
    "aprovacao_assinaturas",
    "bitrix24_activities",
-   "bitrix24_stage_mappings",
    "bitrix24_tokens",
    "catalogos_fiscais_cargas",
    "catalogos_tributarios_health_history",
@@ -87425,8 +87528,7 @@
    "tarefa_inbox",
    "tarefa_quadros",
    "tarefas",
-   "user_onboarding_progress",
-   "webhook_events"
+   "user_onboarding_progress"
   ],
   "columns_unknown": [
    {
@@ -88026,7 +88128,7 @@
     "file": "supabase/functions/_shared/validation.ts",
     "name": "Bitrix24SyncSchema",
     "kind": "object",
-    "body": "{ action: z.enum([ 'sync_deals', 'sync_deals_all', 'sync_contacts', 'sync_companies', 'export_payment_status', 'test_connection', 'refresh_token', 'sync_elisao_task', 'sync_boleto', ]), params: z.record(z.any()).optional(), }",
+    "body": "{ action: z.enum([ 'sync_deals', 'sync_deals_all', 'sync_contacts', 'sync_companies', 'export_payment_status', 'test_connection', 'connection_status', 'refresh_token', 'sync_elisao_task', 'sync_boleto', ]), params: z.record(z.any()).optional(), }",
     "refines": [],
     "chain": []
    },
@@ -90317,6 +90419,16 @@
     "values": "M01 | M02 | M03 | M04 | M05 | M06 | M07 | M08 | M09 | M10 | M11 | M12"
    },
    {
+    "file": "src/lib/bitrix/conexao.ts",
+    "name": "EstadoConexaoBitrix",
+    "values": "conectado | renovar | expirado | invalidado | incompleto | nao_conectado"
+   },
+   {
+    "file": "src/lib/bitrix/conexao.ts",
+    "name": "VarianteConexao",
+    "values": "success | warning | destructive | secondary"
+   },
+   {
     "file": "src/lib/cobranca/reguaEtapas.ts",
     "name": "CodigoProblema",
     "values": "template_obrigatorio | template_inexistente | template_inativo | offset_invalido | offset_fora_da_faixa | offset_duplicado | ordem_duplicada | ordem_fora_da_cronologia"
@@ -90795,6 +90907,21 @@
     "file": "src/lib/tributario/pis-cofins/types.ts",
     "name": "NaturezaReceita",
     "values": "tributada | monofasica | substituicao_tributaria | aliquota_zero | isenta | suspensa | exportacao"
+   },
+   {
+    "file": "src/lib/webhooks/eventos.ts",
+    "name": "SituacaoFiltro",
+    "values": "todos | pendentes | processados | com_erro"
+   },
+   {
+    "file": "src/lib/webhooks/eventos.ts",
+    "name": "SituacaoEvento",
+    "values": "pendente | processado | com_erro"
+   },
+   {
+    "file": "src/lib/webhooks/eventos.ts",
+    "name": "AcaoProcessamento",
+    "values": "processar | reabrir"
    },
    {
     "file": "src/pages/Contabilidade.helpers.ts",
@@ -92857,8 +92984,24 @@
     "msg": ";\nimport { RotateCcw, Loader2, AlertTriangle } from "
    },
    {
+    "file": "src/components/integracoes/BitrixEstagiosPanel.tsx",
+    "msg": " className="
+   },
+   {
+    "file": "src/components/integracoes/BitrixEstagiosPanel.tsx",
+    "msg": "Sem permissão para excluir."
+   },
+   {
+    "file": "src/components/integracoes/BitrixEstagiosPanel.tsx",
+    "msg": "Sem permissão para salvar este mapeamento."
+   },
+   {
     "file": "src/components/integracoes/OpenFinancePanel.tsx",
     "msg": "Selecione uma conta bancária"
+   },
+   {
+    "file": "src/components/integracoes/WebhookEventsPanel.tsx",
+    "msg": "Sem permissão para alterar este evento."
    },
    {
     "file": "src/components/integracoes/WebhookReplayPanel.tsx",
@@ -95666,6 +95809,10 @@
    },
    {
     "file": "supabase/functions/bitrix24-sync/index.ts",
+    "msg": "Falha ao ler a conexão do Bitrix24: ${error.message}"
+   },
+   {
+    "file": "supabase/functions/bitrix24-sync/index.ts",
     "msg": "Invalid authentication token"
    },
    {
@@ -96209,6 +96356,22 @@
    {
     "file": "src/components/expert/ExpertChatMessages.tsx",
     "value": "user"
+   },
+   {
+    "file": "src/components/integracoes/BitrixEstagiosPanel.tsx",
+    "value": "admin"
+   },
+   {
+    "file": "src/components/integracoes/BitrixEstagiosPanel.tsx",
+    "value": "financeiro"
+   },
+   {
+    "file": "src/components/integracoes/BitrixEstagiosPanel.tsx",
+    "value": "operacional"
+   },
+   {
+    "file": "src/components/integracoes/WebhookEventsPanel.tsx",
+    "value": "admin"
    },
    {
     "file": "src/components/integracoes/WebhookReplayPanel.tsx",
@@ -98083,6 +98246,10 @@
    {
     "file": "src/lib/arquitetura/modulos.ts",
     "text": "(número menor). Ex.: domínio (3) não pode depender de apresentação (1)."
+   },
+   {
+    "file": "src/lib/bitrix/conexao.ts",
+    "text": "`bitrix24-sync` (action `connection_status`) devolve apenas booleanos e datas."
    },
    {
     "file": "src/lib/cobranca/reguaEtapas.ts",
@@ -113229,11 +113396,6 @@
    },
    {
     "table": "bitrix24_stage_mappings",
-    "column": "bitrix_stage_id",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "bitrix24_stage_mappings",
     "column": "(tabela)",
     "rule": "CONSTRAINT bitrix24_stage_mappings_pkey PRIMARY KEY (id)"
    },
@@ -115725,6 +115887,11 @@
     "value": "20"
    },
    {
+    "file": "src/components/integracoes/WebhookEventsPanel.tsx",
+    "name": "LIMITE",
+    "value": "100"
+   },
+   {
     "file": "src/components/integracoes/WebhookReplayPanel.tsx",
     "name": "LIMITE_LISTA",
     "value": "50"
@@ -116293,6 +116460,16 @@
     "file": "src/lib/unsaved-guard.ts",
     "name": "OPEN_DIALOG_SELECTOR",
     "value": "'[role=\""
+   },
+   {
+    "file": "src/lib/bitrix/conexao.ts",
+    "name": "JANELA_RENOVACAO_MS",
+    "value": "5"
+   },
+   {
+    "file": "src/lib/bitrix/estagios.ts",
+    "name": "COLUNA_STATUS_INTERNO",
+    "value": "'lalamove_status'"
    },
    {
     "file": "src/lib/cobranca/reguaEtapas.ts",
@@ -117108,6 +117285,21 @@
     "file": "src/lib/tributario/relatorio-pdf/alertas-fiscais.ts",
     "name": "MAX_FUNDAMENTO_TABELA",
     "value": "220"
+   },
+   {
+    "file": "src/lib/webhooks/eventos.ts",
+    "name": "TIPO_TODOS",
+    "value": "'todos'"
+   },
+   {
+    "file": "src/lib/webhooks/eventos.ts",
+    "name": "MASCARA",
+    "value": "'••••••'"
+   },
+   {
+    "file": "src/lib/webhooks/eventos.ts",
+    "name": "LIMITE_PAYLOAD",
+    "value": "6000"
    },
    {
     "file": "src/pages/AuditLogs.tsx",
@@ -123096,6 +123288,66 @@
     "kind": "compara"
    },
    {
+    "file": "src/components/integracoes/BitrixEstagiosPanel.tsx",
+    "field": "role",
+    "value": "admin",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/integracoes/BitrixEstagiosPanel.tsx",
+    "field": "role",
+    "value": "financeiro",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/integracoes/BitrixEstagiosPanel.tsx",
+    "field": "role",
+    "value": "operacional",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/integracoes/BitrixEstagiosPanel.tsx",
+    "field": "role",
+    "value": "admin",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/integracoes/BitrixEstagiosPanel.tsx",
+    "field": "role",
+    "value": "financeiro",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/integracoes/BitrixEstagiosPanel.tsx",
+    "field": "role",
+    "value": "admin",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/integracoes/WebhookEventsPanel.tsx",
+    "field": "situacao",
+    "value": "todos",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/integracoes/WebhookEventsPanel.tsx",
+    "field": "role",
+    "value": "admin",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/integracoes/WebhookEventsPanel.tsx",
+    "field": "situacao",
+    "value": "com_erro",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/integracoes/WebhookEventsPanel.tsx",
+    "field": "situacao",
+    "value": "processado",
+    "kind": "compara"
+   },
+   {
     "file": "src/components/integracoes/WebhookReplayPanel.tsx",
     "field": "tipo",
     "value": "selecao",
@@ -128124,6 +128376,42 @@
     "kind": "escreve"
    },
    {
+    "file": "src/lib/bitrix/conexao.ts",
+    "field": "estado",
+    "value": "nao_conectado",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/bitrix/conexao.ts",
+    "field": "estado",
+    "value": "invalidado",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/bitrix/conexao.ts",
+    "field": "estado",
+    "value": "incompleto",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/bitrix/conexao.ts",
+    "field": "estado",
+    "value": "conectado",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/bitrix/conexao.ts",
+    "field": "estado",
+    "value": "renovar",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/bitrix/conexao.ts",
+    "field": "estado",
+    "value": "expirado",
+    "kind": "escreve"
+   },
+   {
     "file": "src/lib/brazilian-validators/pix.ts",
     "field": "type",
     "value": "cpf",
@@ -129520,6 +129808,24 @@
     "field": "tipo",
     "value": "data_fixa",
     "kind": "escreve"
+   },
+   {
+    "file": "src/lib/webhooks/eventos.ts",
+    "field": "situacao",
+    "value": "pendentes",
+    "kind": "compara"
+   },
+   {
+    "file": "src/lib/webhooks/eventos.ts",
+    "field": "situacao",
+    "value": "processados",
+    "kind": "compara"
+   },
+   {
+    "file": "src/lib/webhooks/eventos.ts",
+    "field": "situacao",
+    "value": "com_erro",
+    "kind": "compara"
    },
    {
     "file": "src/pages/Alertas.tsx",
@@ -135626,6 +135932,12 @@
     "body": "if (codigo[inicio] !== abre) return null; let profundidade = 0; let i = inicio; let aspas: string | null = null; while (i < codigo.length) { const c = codigo[i]; const anterior = codigo[i - 1]; if (aspas) { if (c === aspas && anterior !== '\\\\') aspas = null; i += 1; continue; } if (c === \"'\" || c === '\"' || c === '`') { aspas = c; i += 1; continue; } if (c === '/' && codigo[i + 1] === '/') { const fim = codigo.indexOf('\\n', i); i = fim === -1 ? codigo.length : fim; continue; } if (c === '/' && c …"
    },
    {
+    "file": "src/lib/bitrix/estagios.ts",
+    "name": "validarMapeamento",
+    "params": "entrada: EntradaMapeamento, existentes: readonly Pick<MapeamentoEtapa, 'id' | 'bitrix_stage_id'>[], idEditando?: string",
+    "body": "const stageId = entrada.bitrix_stage_id.trim(); const nome = entrada.bitrix_stage_name.trim(); const erros: string[] = []; if (!stageId) erros.push('Informe o ID da etapa no Bitrix24 (ex.: C1:WON).'); if (!(STATUS_INTERNOS_MAPEAVEIS as readonly string[]).includes(entrada.status)) { erros.push('Escolha o status interno.'); } if ( stageId && existentes.some( (e) => e.id !== idEditando && chaveEtapa(e.bitrix_stage_id) === chaveEtapa(stageId) ) ) { erros.push('Esta etapa já está mapeada. Edite o map …"
+   },
+   {
     "file": "src/lib/brazilian-validators/bank.ts",
     "name": "validateBankAccount",
     "params": "bank: string, agency: string, account: string",
@@ -137622,6 +137934,10 @@
    {
     "file": "src/lib/sefaz-rejection-monitor.ts",
     "line": "new Date().getTime() - a.dataDetectado.getTime() < 5 * 60 * 1000"
+   },
+   {
+    "file": "src/lib/bitrix/conexao.ts",
+    "line": "export const JANELA_RENOVACAO_MS = 5 * 60 * 1000;"
    },
    {
     "file": "src/lib/offline/fiscal-cache.ts",
@@ -143704,12 +144020,116 @@
     "name": "continua enviando user_id no insert"
    },
    {
+    "file": "src/components/integracoes/__tests__/BitrixConexaoStatus.test.tsx",
+    "name": "BitrixConexaoBadge"
+   },
+   {
+    "file": "src/components/integracoes/__tests__/BitrixConexaoStatus.test.tsx",
+    "name": "empresa sem [REDACTED], nunca "
+   },
+   {
+    "file": "src/components/integracoes/__tests__/BitrixConexaoStatus.test.tsx",
+    "name": "token válido: "
+   },
+   {
+    "file": "src/components/integracoes/__tests__/BitrixConexaoStatus.test.tsx",
+    "name": "credencial invalidada pede reconexão"
+   },
+   {
+    "file": "src/components/integracoes/__tests__/BitrixConexaoStatus.test.tsx",
+    "name": "falha ao consultar não vira "
+   },
+   {
+    "file": "src/components/integracoes/__tests__/BitrixConexaoStatus.test.tsx",
+    "name": "sem empresa selecionada não consulta"
+   },
+   {
+    "file": "src/components/integracoes/__tests__/BitrixConexaoStatus.test.tsx",
+    "name": "BitrixConexaoCard"
+   },
+   {
+    "file": "src/components/integracoes/__tests__/BitrixConexaoStatus.test.tsx",
+    "name": "mostra domínio e renovação automática, sem expor tokens"
+   },
+   {
+    "file": "src/components/integracoes/__tests__/BitrixEstagiosPanel.test.tsx",
+    "name": "BitrixEstagiosPanel"
+   },
+   {
+    "file": "src/components/integracoes/__tests__/BitrixEstagiosPanel.test.tsx",
+    "name": "lista os mapeamentos com o status interno em português"
+   },
+   {
+    "file": "src/components/integracoes/__tests__/BitrixEstagiosPanel.test.tsx",
+    "name": "estado vazio explica o padrão WON"
+   },
+   {
+    "file": "src/components/integracoes/__tests__/BitrixEstagiosPanel.test.tsx",
+    "name": "não renderiza nem consulta para papel sem leitura"
+   },
+   {
+    "file": "src/components/integracoes/__tests__/BitrixEstagiosPanel.test.tsx",
+    "name": "operacional vê a lista mas não o formulário de edição"
+   },
+   {
+    "file": "src/components/integracoes/__tests__/BitrixEstagiosPanel.test.tsx",
+    "name": "recusa etapa duplicada sem gravar"
+   },
+   {
+    "file": "src/components/integracoes/__tests__/BitrixEstagiosPanel.test.tsx",
+    "name": "exige o status interno"
+   },
+   {
+    "file": "src/components/integracoes/__tests__/BitrixEstagiosPanel.test.tsx",
+    "name": "exclui após confirmação e avisa se a RLS negar"
+   },
+   {
+    "file": "src/components/integracoes/__tests__/WebhookEventsPanel.test.tsx",
+    "name": "WebhookEventsPanel"
+   },
+   {
+    "file": "src/components/integracoes/__tests__/WebhookEventsPanel.test.tsx",
+    "name": "não consulta a tabela para quem não é admin global"
+   },
+   {
+    "file": "src/components/integracoes/__tests__/WebhookEventsPanel.test.tsx",
+    "name": "lista os eventos de webhook_events, mais recentes primeiro"
+   },
+   {
+    "file": "src/components/integracoes/__tests__/WebhookEventsPanel.test.tsx",
+    "name": "mostra o payload formatado com o segredo mascarado"
+   },
+   {
+    "file": "src/components/integracoes/__tests__/WebhookEventsPanel.test.tsx",
+    "name": "marca como processado gravando processed e a data, e limpa o erro"
+   },
+   {
+    "file": "src/components/integracoes/__tests__/WebhookEventsPanel.test.tsx",
+    "name": "reabre um evento processado"
+   },
+   {
+    "file": "src/components/integracoes/__tests__/WebhookEventsPanel.test.tsx",
+    "name": "avisa quando a RLS nega o update (0 linhas afetadas)"
+   },
+   {
+    "file": "src/components/integracoes/__tests__/WebhookEventsPanel.test.tsx",
+    "name": "mostra o motivo quando a leitura falha"
+   },
+   {
+    "file": "src/components/integracoes/__tests__/WebhookEventsPanel.test.tsx",
+    "name": "estado vazio"
+   },
+   {
     "file": "src/components/integracoes/__tests__/WebhookReplayPanel.test.tsx",
     "name": "WebhookReplayPanel"
    },
    {
     "file": "src/components/integracoes/__tests__/WebhookReplayPanel.test.tsx",
     "name": "lê webhooks_log só nos status que a função aceita reenfileirar"
+   },
+   {
+    "file": "src/components/integracoes/__tests__/WebhookReplayPanel.test.tsx",
+    "name": "monta o visualizador de eventos recebidos na mesma aba"
    },
    {
     "file": "src/components/integracoes/__tests__/WebhookReplayPanel.test.tsx",
@@ -156308,6 +156728,106 @@
     "name": "banco desconhecido não vira "
    },
    {
+    "file": "src/lib/bitrix/__tests__/bitrix-estagios-edge.test.ts",
+    "name": "resolverEstagioParaStatus"
+   },
+   {
+    "file": "src/lib/bitrix/__tests__/bitrix-estagios-edge.test.ts",
+    "name": "sem mapeamento cai no padrão (comportamento anterior: WON)"
+   },
+   {
+    "file": "src/lib/bitrix/__tests__/bitrix-estagios-edge.test.ts",
+    "name": "usa a etapa mapeada para o status"
+   },
+   {
+    "file": "src/lib/bitrix/__tests__/bitrix-estagios-edge.test.ts",
+    "name": "com várias etapas para o mesmo status, vale a mais antiga"
+   },
+   {
+    "file": "src/lib/bitrix/__tests__/bitrix-estagios-edge.test.ts",
+    "name": "ignora etapa vazia ou nula"
+   },
+   {
+    "file": "src/lib/bitrix/__tests__/conexao.test.ts",
+    "name": "classificarConexaoBitrix"
+   },
+   {
+    "file": "src/lib/bitrix/__tests__/conexao.test.ts",
+    "name": "sem registro: não conectado (nunca "
+   },
+   {
+    "file": "src/lib/bitrix/__tests__/conexao.test.ts",
+    "name": "token válido: conectado e operacional"
+   },
+   {
+    "file": "src/lib/bitrix/__tests__/conexao.test.ts",
+    "name": "dentro da janela de 5 min já conta como renovação pendente (igual à edge)"
+   },
+   {
+    "file": "src/lib/bitrix/__tests__/conexao.test.ts",
+    "name": "access vencido com refresh: renova sozinho"
+   },
+   {
+    "file": "src/lib/bitrix/__tests__/conexao.test.ts",
+    "name": "access vencido sem refresh: expirado, exige reconexão"
+   },
+   {
+    "file": "src/lib/bitrix/__tests__/conexao.test.ts",
+    "name": "sem data de validade usa o refresh, como a edge (data nula = vencido)"
+   },
+   {
+    "file": "src/lib/bitrix/__tests__/conexao.test.ts",
+    "name": "invalidado vence qualquer validade e explica o motivo"
+   },
+   {
+    "file": "src/lib/bitrix/__tests__/conexao.test.ts",
+    "name": "registro sem nenhum token: incompleto"
+   },
+   {
+    "file": "src/lib/bitrix/__tests__/estagios.test.ts",
+    "name": "STATUS_INTERNOS_MAPEAVEIS"
+   },
+   {
+    "file": "src/lib/bitrix/__tests__/estagios.test.ts",
+    "name": "usa os status de contas_receber, sem as grafias antigas"
+   },
+   {
+    "file": "src/lib/bitrix/__tests__/estagios.test.ts",
+    "name": "rotuloStatusInterno"
+   },
+   {
+    "file": "src/lib/bitrix/__tests__/estagios.test.ts",
+    "name": "traduz, sinaliza valor fora do padrão e trata vazio"
+   },
+   {
+    "file": "src/lib/bitrix/__tests__/estagios.test.ts",
+    "name": "validarMapeamento"
+   },
+   {
+    "file": "src/lib/bitrix/__tests__/estagios.test.ts",
+    "name": "aceita e normaliza (trim, nome vazio vira null)"
+   },
+   {
+    "file": "src/lib/bitrix/__tests__/estagios.test.ts",
+    "name": "exige etapa e status válido"
+   },
+   {
+    "file": "src/lib/bitrix/__tests__/estagios.test.ts",
+    "name": "recusa status legado como alvo"
+   },
+   {
+    "file": "src/lib/bitrix/__tests__/estagios.test.ts",
+    "name": "recusa etapa duplicada ignorando caixa e espaços, mas permite editar a si mesma"
+   },
+   {
+    "file": "src/lib/bitrix/__tests__/estagios.test.ts",
+    "name": "etapasDoStatus"
+   },
+   {
+    "file": "src/lib/bitrix/__tests__/estagios.test.ts",
+    "name": "filtra pelo status e ordena por criação"
+   },
+   {
     "file": "src/lib/cobranca/__tests__/reguaEtapas.test.ts",
     "name": "descreverOffset"
    },
@@ -164284,6 +164804,62 @@
     "name": "normaliza acento, símbolo e espaço no slug e corta em 40 caracteres"
    },
    {
+    "file": "src/lib/webhooks/__tests__/eventos.test.ts",
+    "name": "condicoesDoFiltro"
+   },
+   {
+    "file": "src/lib/webhooks/__tests__/eventos.test.ts",
+    "name": "sem filtro não restringe nada"
+   },
+   {
+    "file": "src/lib/webhooks/__tests__/eventos.test.ts",
+    "name": "traduz tipo e situação"
+   },
+   {
+    "file": "src/lib/webhooks/__tests__/eventos.test.ts",
+    "name": "situacaoDoEvento"
+   },
+   {
+    "file": "src/lib/webhooks/__tests__/eventos.test.ts",
+    "name": "classifica pelo processed e pelo erro"
+   },
+   {
+    "file": "src/lib/webhooks/__tests__/eventos.test.ts",
+    "name": "tiposDistintos"
+   },
+   {
+    "file": "src/lib/webhooks/__tests__/eventos.test.ts",
+    "name": "ordena e remove repetidos"
+   },
+   {
+    "file": "src/lib/webhooks/__tests__/eventos.test.ts",
+    "name": "mascararPayload / formatarPayload"
+   },
+   {
+    "file": "src/lib/webhooks/__tests__/eventos.test.ts",
+    "name": "mascara chaves sensíveis em qualquer nível, sem mutar o original"
+   },
+   {
+    "file": "src/lib/webhooks/__tests__/eventos.test.ts",
+    "name": "formata com indentação e corta payload grande"
+   },
+   {
+    "file": "src/lib/webhooks/__tests__/eventos.test.ts",
+    "name": "não quebra com estrutura circular"
+   },
+   {
+    "file": "src/lib/webhooks/__tests__/eventos.test.ts",
+    "name": "atualizacaoDeProcessamento"
+   },
+   {
+    "file": "src/lib/webhooks/__tests__/eventos.test.ts",
+    "name": "processar grava processed, data e limpa o erro"
+   },
+   {
+    "file": "src/lib/webhooks/__tests__/eventos.test.ts",
+    "name": "reabrir volta a pendente"
+   },
+   {
     "file": "src/pages/AsaasQueueHistoryDialog.test.ts",
     "name": "formatarTimestampFila"
    },
@@ -166282,6 +166858,18 @@
    {
     "file": "supabase/functions/bitrix24-sync/index.test.ts",
     "name": "185: chamada ao Bitrix tem timeout, circuit breaker e checa response.ok"
+   },
+   {
+    "file": "supabase/functions/bitrix24-sync/index.test.ts",
+    "name": "connection_status: responde só metadados, nunca o token"
+   },
+   {
+    "file": "supabase/functions/bitrix24-sync/index.test.ts",
+    "name": "connection_status: atende antes de getValidToken (sem refresh por consulta)"
+   },
+   {
+    "file": "supabase/functions/bitrix24-sync/index.test.ts",
+    "name": "exportação de pagamento usa a etapa mapeada, com WON de padrão"
    },
    {
     "file": "supabase/functions/bitrix24-sync/index.test.ts",
@@ -180633,6 +181221,15 @@
     "src": "supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql"
    },
    {
+    "name": "trg_bitrix_stage_mappings_sync_status",
+    "when": "BEFORE INSERT OR UPDATE",
+    "table": "bitrix24_stage_mappings",
+    "function": "fn_bitrix_stage_mappings_sync_status",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261214100600_bitrix_stage_mappings_status_interno.sql"
+   },
+   {
     "name": "tarefas_antes_de_gravar",
     "when": "BEFORE UPDATE",
     "table": "tarefas",
@@ -185254,6 +185851,19 @@
      "v_gatilho"
     ]
    },
+   "fn_bitrix_stage_mappings_sync_status": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214100600_bitrix_stage_mappings_status_interno.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN IF TG_OP = 'INSERT' THEN NEW.status_interno := COALESCE(NEW.status_interno, NEW.lalamove_status); NEW.lalamove_status := COALESCE(NEW.lalamove_status, NEW.status_interno); ELSIF NEW.status_interno IS DISTINCT FROM OLD.status_interno THEN NEW.lalamove_status := NEW.status_interno; ELSIF NEW.lalamove_status IS DISTINCT FROM OLD.lalamove_status THEN NEW.status_interno := NEW.lalamove_status; END IF; RETURN NEW; END;",
+    "raises": [],
+    "tables": [
+     "OLD"
+    ]
+   },
    "avaliar_regras_duplicidade_pagar": {
     "args": "p_novo public.contas_pagar",
     "returns": "TABLE (o_conflito_id uuid, o_origem text, o_campos text[], o_tempo_minutos integer)",
@@ -189039,7 +189649,15 @@
      "enum": "",
      "allowed": [],
      "default": "",
-     "type": "string | null"
+     "type": "text"
+    },
+    {
+     "table": "bitrix24_stage_mappings",
+     "column": "status_interno",
+     "enum": "",
+     "allowed": [],
+     "default": "",
+     "type": "text"
     },
     {
      "table": "alerts_sent",
@@ -190969,6 +191587,8 @@
       "compara:src/components/admin/ManutencaoBancoPanel.tsx",
       "compara:src/components/configuracoes/RetencaoDadosPanel.tsx",
       "compara:src/components/contas-receber/WebhookDlqPanel.tsx",
+      "compara:src/components/integracoes/BitrixEstagiosPanel.tsx",
+      "compara:src/components/integracoes/WebhookEventsPanel.tsx",
       "compara:src/components/integracoes/WebhookReplayPanel.tsx",
       "compara:src/components/tributario/onboarding/ConvitesContadorLista.tsx",
       "compara:src/hooks/AuthProvider.tsx",
@@ -191051,16 +191671,18 @@
       "escreve:src/pages/Expert.tsx"
      ],
      "financeiro": [
+      "compara:src/components/integracoes/BitrixEstagiosPanel.tsx",
       "compara:src/components/tributario/onboarding/ConvitesContadorLista.tsx",
       "compara:src/pages/Usuarios.tsx",
       "compara:supabase/functions/executar-fechamento-tributario/index.ts",
       "filtra:supabase/functions/contabilizar-evento/index.ts"
      ],
+     "operacional": [
+      "compara:src/components/integracoes/BitrixEstagiosPanel.tsx",
+      "compara:src/pages/Usuarios.tsx"
+     ],
      "button": [
       "escreve:src/lib/clickable.ts"
-     ],
-     "operacional": [
-      "compara:src/pages/Usuarios.tsx"
      ],
      "contador_readonly": [
       "compara:supabase/functions/validar-token-contador/index.ts",
@@ -191079,6 +191701,24 @@
      ],
      "warning": [
       "compara:src/components/admin/FiscalHealthBadge.tsx"
+     ],
+     "nao_conectado": [
+      "escreve:src/lib/bitrix/conexao.ts"
+     ],
+     "invalidado": [
+      "escreve:src/lib/bitrix/conexao.ts"
+     ],
+     "incompleto": [
+      "escreve:src/lib/bitrix/conexao.ts"
+     ],
+     "conectado": [
+      "escreve:src/lib/bitrix/conexao.ts"
+     ],
+     "renovar": [
+      "escreve:src/lib/bitrix/conexao.ts"
+     ],
+     "expirado": [
+      "escreve:src/lib/bitrix/conexao.ts"
      ],
      "all": [
       "compara:src/pages/Clientes.tsx",
@@ -192094,54 +192734,23 @@
       "escreve:src/components/tributario/regime-tributario/RegimeTributarioSection.tsx"
      ]
     },
-    "state": {
-     "loading": [
-      "compara:src/components/ui/action-button.tsx"
-     ],
-     "success": [
-      "compara:src/components/ui/action-button.tsx"
-     ],
-     "error": [
-      "compara:src/components/ui/action-button.tsx"
-     ],
-     "expanded": [
-      "escreve:src/components/ui/sidebar.tsx"
-     ],
-     "collapsed": [
-      "compara:src/components/ui/sidebar.tsx"
-     ],
-     "suspended": [
-      "compara:src/lib/sound-feedback.ts"
-     ]
-    },
-    "email_status": {
-     "solicitado_ao_auth": [
-      "compara:src/components/usuarios/ConviteUsuarioDialog.tsx",
-      "escreve:supabase/functions/convidar-usuario/index.ts"
-     ]
-    },
-    "stage": {
-     "supabase-read": [
-      "escreve:src/hooks/useManagedFilters.ts"
-     ],
-     "localStorage-read": [
-      "escreve:src/hooks/useManagedFilters.ts"
-     ]
-    },
-    "last_step": {
-     "welcome": [
-      "escreve:src/hooks/useOnboardingProgress.ts"
-     ]
-    },
     "situacao": {
+     "todos": [
+      "escreve:src/components/integracoes/WebhookEventsPanel.tsx",
+      "escreve:src/lib/tributario/beneficios/beneficio-fiscal.ts"
+     ],
+     "com_erro": [
+      "compara:src/components/integracoes/WebhookEventsPanel.tsx",
+      "compara:src/lib/webhooks/eventos.ts"
+     ],
+     "processado": [
+      "compara:src/components/integracoes/WebhookEventsPanel.tsx"
+     ],
      "abertas": [
       "compara:src/hooks/useOverlayRejeicoesAuditoria.ts"
      ],
      "resolvidas": [
       "compara:src/hooks/useOverlayRejeicoesAuditoria.ts"
-     ],
-     "todos": [
-      "escreve:src/lib/tributario/beneficios/beneficio-fiscal.ts"
      ],
      "vigentes": [
       "compara:src/lib/tributario/beneficios/beneficio-fiscal.ts"
@@ -192198,11 +192807,56 @@
      "simulado": [
       "compara:src/lib/tributario/obrigacoes/observabilidade-digest.ts"
      ],
+     "pendentes": [
+      "compara:src/lib/webhooks/eventos.ts"
+     ],
+     "processados": [
+      "compara:src/lib/webhooks/eventos.ts"
+     ],
      "entregue": [
       "compara:src/pages/tributario/ObrigacoesAcessorias.tsx"
      ],
      "ativa": [
       "compara:supabase/functions/_shared/credito/regras.ts"
+     ]
+    },
+    "state": {
+     "loading": [
+      "compara:src/components/ui/action-button.tsx"
+     ],
+     "success": [
+      "compara:src/components/ui/action-button.tsx"
+     ],
+     "error": [
+      "compara:src/components/ui/action-button.tsx"
+     ],
+     "expanded": [
+      "escreve:src/components/ui/sidebar.tsx"
+     ],
+     "collapsed": [
+      "compara:src/components/ui/sidebar.tsx"
+     ],
+     "suspended": [
+      "compara:src/lib/sound-feedback.ts"
+     ]
+    },
+    "email_status": {
+     "solicitado_ao_auth": [
+      "compara:src/components/usuarios/ConviteUsuarioDialog.tsx",
+      "escreve:supabase/functions/convidar-usuario/index.ts"
+     ]
+    },
+    "stage": {
+     "supabase-read": [
+      "escreve:src/hooks/useManagedFilters.ts"
+     ],
+     "localStorage-read": [
+      "escreve:src/hooks/useManagedFilters.ts"
+     ]
+    },
+    "last_step": {
+     "welcome": [
+      "escreve:src/hooks/useOnboardingProgress.ts"
      ]
     },
     "manifestacao_status": {
@@ -197072,12 +197726,14 @@
    "src/components/admin/__tests__/IsolamentoTenantPanel.test.tsx",
    "src/components/financeiro/AnexoList.tsx",
    "src/hooks/useAsaas.ts",
+   "src/hooks/useBitrixConexao.ts",
    "src/hooks/useConciliacao.ts",
    "src/hooks/useDbGates.ts",
    "src/hooks/useNfeVinculo.ts",
    "src/hooks/useSessions.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/__tests__/edge-functions.security.test.ts",
+   "src/lib/bitrix/conexao.ts",
    "supabase/functions/_shared/alertas-integracao.ts",
    "supabase/functions/_shared/auth-guard.ts",
    "supabase/functions/_shared/auth-guard_test.ts",
@@ -207062,6 +207718,14 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "fn_bitrix_stage_mappings_sync_status",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261214100600_bitrix_stage_mappings_status_interno.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "avaliar_regras_duplicidade_pagar",
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
@@ -212154,6 +212818,27 @@
    },
    {
     "kind": "status",
+    "msg": "valor `abertas` para `situacao` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/hooks/useOverlayRejeicoesAuditoria.ts"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `resolvidas` para `situacao` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/hooks/useOverlayRejeicoesAuditoria.ts"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `ativa` para `situacao` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:supabase/functions/_shared/credito/regras.ts"
+    ]
+   },
+   {
+    "kind": "status",
     "msg": "valor `expanded` para `state` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "escreve:src/components/ui/sidebar.tsx"
@@ -212200,27 +212885,6 @@
     "msg": "valor `welcome` para `last_step` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "escreve:src/hooks/useOnboardingProgress.ts"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `abertas` para `situacao` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/hooks/useOverlayRejeicoesAuditoria.ts"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `resolvidas` para `situacao` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/hooks/useOverlayRejeicoesAuditoria.ts"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `ativa` para `situacao` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:supabase/functions/_shared/credito/regras.ts"
     ]
    },
    {
@@ -212662,6 +213326,8 @@
    "`catalogos_fiscais_cargas.status` tem valores ['erro', 'ok', 'sem_alteracao'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`oportunidades_elisao.status` tem valores ['aprovada', 'descartada', 'em_analise', 'em_execucao', 'identificada', 'implementada'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`bitrix24_stage_mappings.lalamove_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
+   "`bitrix24_stage_mappings.bitrix_stage_name` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
+   "`bitrix24_stage_mappings.status_interno` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`alerts_sent.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`cron_job_logs.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`analises_credito.status` tem valores ['aprovado', 'em_analise', 'pendente', 'reprovado'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
@@ -212674,7 +213340,7 @@
    "`fornecedor_creditos.status` tem valores ['ativo', 'cancelado', 'esgotado'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`tarefa_colunas.status` tem valores ['backlog', 'cancelled', 'doing', 'done', 'todo', 'waiting'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`tarefas.status` tem valores ['backlog', 'cancelled', 'doing', 'done', 'todo', 'waiting'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
-   "289/305 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `profiles`, `user_roles`, `empresas`, `contas_bancarias`, `centros_custo`, `transacoes_bancarias`, `notas_fiscais` …",
+   "288/305 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `profiles`, `user_roles`, `empresas`, `contas_bancarias`, `centros_custo`, `transacoes_bancarias`, `notas_fiscais` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -215704,7 +216370,7 @@
   },
   "scripts/ci/check-colunas-select.mjs": {
    "path": "scripts/ci/check-colunas-select.mjs",
-   "lines": 227,
+   "lines": 230,
    "exports": [
     "const EXCECOES",
     "function tiraEmbeds",
@@ -226765,7 +227431,7 @@
   },
   "src/components/configuracoes/SistemaTab.tsx": {
    "path": "src/components/configuracoes/SistemaTab.tsx",
-   "lines": 298,
+   "lines": 297,
    "exports": [
     "function SistemaTab"
    ]
@@ -233173,6 +233839,91 @@
     }
    ]
   },
+  "src/components/integracoes/BitrixConexaoStatus.tsx": {
+   "path": "src/components/integracoes/BitrixConexaoStatus.tsx",
+   "lines": 114,
+   "exports": [
+    "function BitrixConexaoBadge",
+    "function BitrixConexaoCard"
+   ],
+   "doc": "Estado real da conexão Bitrix24 (existência e validade do token da empresa). Substitui o badge \"Conectado\" fixo de Configurações > Sistema. A fonte é `bitrix_oauth_tokens` (a mesma que `bitrix24-sync` usa), lida pela edge — `bitrix24_tokens` é legado sem leitor. O token nunca chega ao navegador."
+  },
+  "src/components/integracoes/BitrixEstagiosPanel.tsx": {
+   "path": "src/components/integracoes/BitrixEstagiosPanel.tsx",
+   "lines": 350,
+   "exports": [
+    "function BitrixEstagiosPanel"
+   ],
+   "tables": [
+    {
+     "table": "bitrix24_stage_mappings",
+     "op": "select"
+    },
+    {
+     "table": "bitrix24_stage_mappings",
+     "op": "update"
+    },
+    {
+     "table": "bitrix24_stage_mappings",
+     "op": "insert"
+    },
+    {
+     "table": "bitrix24_stage_mappings",
+     "op": "delete,select"
+    }
+   ],
+   "table_cols": {
+    "bitrix24_stage_mappings": [
+     "bitrix_stage_id",
+     "bitrix_stage_name",
+     "created_at",
+     "id"
+    ]
+   },
+   "errors": [
+    " className=",
+    "Sem permissão para excluir.",
+    "Sem permissão para salvar este mapeamento."
+   ],
+   "status_values": [
+    {
+     "field": "role",
+     "value": "admin",
+     "kind": "compara"
+    },
+    {
+     "field": "role",
+     "value": "financeiro",
+     "kind": "compara"
+    },
+    {
+     "field": "role",
+     "value": "operacional",
+     "kind": "compara"
+    },
+    {
+     "field": "role",
+     "value": "admin",
+     "kind": "compara"
+    },
+    {
+     "field": "role",
+     "value": "financeiro",
+     "kind": "compara"
+    },
+    {
+     "field": "role",
+     "value": "admin",
+     "kind": "compara"
+    }
+   ],
+   "role_checks": [
+    "admin",
+    "financeiro",
+    "operacional"
+   ],
+   "doc": "Editor do mapeamento etapa do Bitrix24 -> status interno do título. Tabela `bitrix24_stage_mappings` (global, sem empresa_id; RLS por papel: leitura admin/financeiro/operacional, escrita admin/financeiro, exclusão admin). A edge `bitrix24-sync` usa a etapa mapeada para \"pago\" ao avisar o Bitrix de u …"
+  },
   "src/components/integracoes/BitrixWebhookPanel.tsx": {
    "path": "src/components/integracoes/BitrixWebhookPanel.tsx",
    "lines": 281,
@@ -233215,9 +233966,73 @@
     "Selecione uma conta bancária"
    ]
   },
+  "src/components/integracoes/WebhookEventsPanel.tsx": {
+   "path": "src/components/integracoes/WebhookEventsPanel.tsx",
+   "lines": 335,
+   "exports": [
+    "function WebhookEventsPanel"
+   ],
+   "tables": [
+    {
+     "table": "webhook_events",
+     "op": "select"
+    },
+    {
+     "table": "webhook_events",
+     "op": "select,update"
+    }
+   ],
+   "table_cols": {
+    "webhook_events": [
+     "error_message",
+     "event_type",
+     "id",
+     "lalamove_order_id",
+     "processed",
+     "processed_at",
+     "raw_payload",
+     "received_at"
+    ]
+   },
+   "errors": [
+    "Sem permissão para alterar este evento."
+   ],
+   "params": [
+    {
+     "name": "LIMITE",
+     "value": "100"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "situacao",
+     "value": "todos",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "admin",
+     "kind": "compara"
+    },
+    {
+     "field": "situacao",
+     "value": "com_erro",
+     "kind": "compara"
+    },
+    {
+     "field": "situacao",
+     "value": "processado",
+     "kind": "compara"
+    }
+   ],
+   "role_checks": [
+    "admin"
+   ],
+   "doc": "Visualizador administrativo da fila genérica `public.webhook_events`. A tabela veio de integração anterior (coluna `lalamove_order_id`) e nenhuma edge a consome: ela só era escrita pelo healthcheck. Aqui o admin lê os eventos recebidos, filtra por tipo e situação, vê o payload (com segredos mascarad …"
+  },
   "src/components/integracoes/WebhookReplayPanel.tsx": {
    "path": "src/components/integracoes/WebhookReplayPanel.tsx",
-   "lines": 447,
+   "lines": 461,
    "exports": [
     "function WebhookReplayPanel"
    ],
@@ -233327,9 +234142,62 @@
     "invoke("
    ]
   },
+  "src/components/integracoes/__tests__/BitrixConexaoStatus.test.tsx": {
+   "path": "src/components/integracoes/__tests__/BitrixConexaoStatus.test.tsx",
+   "lines": 97,
+   "is_test": true,
+   "doc": "SistemaTab mostrava \"Conectado\" fixo para o Bitrix24 mesmo com bitrix_oauth_tokens vazio. O badge agora vem do token real da empresa.",
+   "tests": [
+    "BitrixConexaoBadge",
+    "empresa sem [REDACTED], nunca ",
+    "token válido: ",
+    "credencial invalidada pede reconexão",
+    "falha ao consultar não vira ",
+    "sem empresa selecionada não consulta",
+    "BitrixConexaoCard",
+    "mostra domínio e renovação automática, sem expor tokens"
+   ]
+  },
+  "src/components/integracoes/__tests__/BitrixEstagiosPanel.test.tsx": {
+   "path": "src/components/integracoes/__tests__/BitrixEstagiosPanel.test.tsx",
+   "lines": 129,
+   "is_test": true,
+   "errors": [
+    ")).toHaveTextContent(/Escolha o status interno/i);\n    expect(chamadas.some((c) => c.metodo === ",
+    ")).toHaveTextContent(/já está mapeada/i);\n    expect(chamadas.some((c) => c.metodo === "
+   ],
+   "doc": "`bitrix24_stage_mappings` não tinha tela. O editor lista, valida e grava o mapeamento etapa Bitrix -> status interno (coluna ainda `lalamove_status`).",
+   "tests": [
+    "BitrixEstagiosPanel",
+    "lista os mapeamentos com o status interno em português",
+    "estado vazio explica o padrão WON",
+    "não renderiza nem consulta para papel sem leitura",
+    "operacional vê a lista mas não o formulário de edição",
+    "recusa etapa duplicada sem gravar",
+    "exige o status interno",
+    "exclui após confirmação e avisa se a RLS negar"
+   ]
+  },
+  "src/components/integracoes/__tests__/WebhookEventsPanel.test.tsx": {
+   "path": "src/components/integracoes/__tests__/WebhookEventsPanel.test.tsx",
+   "lines": 162,
+   "is_test": true,
+   "doc": "`webhook_events` não tinha nenhum leitor em src/. O painel lista os eventos, filtra por tipo/situação, mostra o payload sem segredos e marca como processado ou reabre.",
+   "tests": [
+    "WebhookEventsPanel",
+    "não consulta a tabela para quem não é admin global",
+    "lista os eventos de webhook_events, mais recentes primeiro",
+    "mostra o payload formatado com o segredo mascarado",
+    "marca como processado gravando processed e a data, e limpa o erro",
+    "reabre um evento processado",
+    "avisa quando a RLS nega o update (0 linhas afetadas)",
+    "mostra o motivo quando a leitura falha",
+    "estado vazio"
+   ]
+  },
   "src/components/integracoes/__tests__/WebhookReplayPanel.test.tsx": {
    "path": "src/components/integracoes/__tests__/WebhookReplayPanel.test.tsx",
-   "lines": 210,
+   "lines": 221,
    "is_test": true,
    "rule_comments": [
     "isAdmin daria true; o painel não deve usar isso"
@@ -233338,6 +234206,7 @@
    "tests": [
     "WebhookReplayPanel",
     "lê webhooks_log só nos status que a função aceita reenfileirar",
+    "monta o visualizador de eventos recebidos na mesma aba",
     "mostra o motivo da restrição a quem não é admin global, em vez de fila vazia",
     "reprocessa a seleção enviando os ids para webhook-replay",
     "reprocessa em lote deixando a função resolver os ids pelo filtro",
@@ -243475,6 +244344,17 @@
    "pagination": [
     "50"
    ]
+  },
+  "src/hooks/useBitrixConexao.ts": {
+   "path": "src/hooks/useBitrixConexao.ts",
+   "lines": 37,
+   "exports": [
+    "function useBitrixConexao"
+   ],
+   "hooks": [
+    "useBitrixConexao"
+   ],
+   "uses_service_role": true
   },
   "src/hooks/useBling.ts": {
    "path": "src/hooks/useBling.ts",
@@ -263401,6 +264281,150 @@
     "banco desconhecido não vira "
    ]
   },
+  "src/lib/bitrix/conexao.ts": {
+   "path": "src/lib/bitrix/conexao.ts",
+   "lines": 129,
+   "exports": [
+    "interface MetaConexaoBitrix",
+    "type EstadoConexaoBitrix",
+    "type VarianteConexao",
+    "interface StatusConexaoBitrix",
+    "const JANELA_RENOVACAO_MS",
+    "function classificarConexaoBitrix"
+   ],
+   "enums": [
+    {
+     "name": "EstadoConexaoBitrix",
+     "values": "conectado | renovar | expirado | invalidado | incompleto | nao_conectado"
+    },
+    {
+     "name": "VarianteConexao",
+     "values": "success | warning | destructive | secondary"
+    }
+   ],
+   "params": [
+    {
+     "name": "JANELA_RENOVACAO_MS",
+     "value": "5"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "estado",
+     "value": "nao_conectado",
+     "kind": "escreve"
+    },
+    {
+     "field": "estado",
+     "value": "invalidado",
+     "kind": "escreve"
+    },
+    {
+     "field": "estado",
+     "value": "incompleto",
+     "kind": "escreve"
+    },
+    {
+     "field": "estado",
+     "value": "conectado",
+     "kind": "escreve"
+    },
+    {
+     "field": "estado",
+     "value": "renovar",
+     "kind": "escreve"
+    },
+    {
+     "field": "estado",
+     "value": "expirado",
+     "kind": "escreve"
+    }
+   ],
+   "rule_comments": [
+    "`bitrix24-sync` (action `connection_status`) devolve apenas booleanos e datas."
+   ],
+   "doc": "Estado da conexão Bitrix24 a partir dos METADADOS do token da empresa. Fonte de verdade: `bitrix_oauth_tokens` (lida por `bitrix24-sync` em getValidToken e por `sync-profile-to-bitrix`). `bitrix24_tokens` é legado sem leitor nem escritor e não entra aqui. A tabela só é legível por service_role, entã …",
+   "temporal": [
+    "export const JANELA_RENOVACAO_MS = 5 * 60 * 1000;"
+   ],
+   "uses_service_role": true
+  },
+  "src/lib/bitrix/estagios.ts": {
+   "path": "src/lib/bitrix/estagios.ts",
+   "lines": 99,
+   "exports": [
+    "const COLUNA_STATUS_INTERNO",
+    "const STATUS_INTERNOS_MAPEAVEIS",
+    "function rotuloStatusInterno",
+    "interface MapeamentoEtapa",
+    "interface EntradaMapeamento",
+    "interface ResultadoValidacao",
+    "const chaveEtapa",
+    "function validarMapeamento",
+    "function etapasDoStatus"
+   ],
+   "params": [
+    {
+     "name": "COLUNA_STATUS_INTERNO",
+     "value": "'lalamove_status'"
+    }
+   ],
+   "doc": "Mapeamento etapa do Bitrix24 -> status interno do título. Tabela `bitrix24_stage_mappings` (herdada de integração anterior): a coluna do status interno ainda se chama `lalamove_status` em produção. Enquanto a migration aditiva de renome não for aprovada, o front lê/grava esse nome — ele fica só em C …",
+   "calc_fns": [
+    {
+     "name": "validarMapeamento",
+     "params": "entrada: EntradaMapeamento, existentes: readonly Pick<MapeamentoEtapa, 'id' | 'bitrix_stage_id'>[], idEditando?: string",
+     "body": "const stageId = entrada.bitrix_stage_id.trim(); const nome = entrada.bitrix_stage_name.trim(); const erros: string[] = []; if (!stageId) erros.push('Informe o ID da etapa no Bitrix24 (ex.: C1:WON).'); if (!(STATUS_INTERNOS_MAPEAVEIS as readonly string[]).includes(entrada.status)) { erros.push('Escolha o status interno.'); } if ( stageId && existentes.some( (e) => e.id !== idEditando && chaveEtapa(e.bitrix_stage_id) === chaveEtapa(stageId) ) ) { erros.push('Esta etapa já está mapeada. Edite o map …"
+    }
+   ]
+  },
+  "src/lib/bitrix/__tests__/bitrix-estagios-edge.test.ts": {
+   "path": "src/lib/bitrix/__tests__/bitrix-estagios-edge.test.ts",
+   "lines": 55,
+   "is_test": true,
+   "doc": "A função pura usada por bitrix24-sync mora em supabase/functions/_shared (a edge não importa de src/); o vitest a exercita por caminho relativo.",
+   "tests": [
+    "resolverEstagioParaStatus",
+    "sem mapeamento cai no padrão (comportamento anterior: WON)",
+    "usa a etapa mapeada para o status",
+    "com várias etapas para o mesmo status, vale a mais antiga",
+    "ignora etapa vazia ou nula"
+   ]
+  },
+  "src/lib/bitrix/__tests__/conexao.test.ts": {
+   "path": "src/lib/bitrix/__tests__/conexao.test.ts",
+   "lines": 84,
+   "is_test": true,
+   "tests": [
+    "classificarConexaoBitrix",
+    "sem registro: não conectado (nunca ",
+    "token válido: conectado e operacional",
+    "dentro da janela de 5 min já conta como renovação pendente (igual à edge)",
+    "access vencido com refresh: renova sozinho",
+    "access vencido sem refresh: expirado, exige reconexão",
+    "sem data de validade usa o refresh, como a edge (data nula = vencido)",
+    "invalidado vence qualquer validade e explica o motivo",
+    "registro sem nenhum token: incompleto"
+   ]
+  },
+  "src/lib/bitrix/__tests__/estagios.test.ts": {
+   "path": "src/lib/bitrix/__tests__/estagios.test.ts",
+   "lines": 90,
+   "is_test": true,
+   "tests": [
+    "STATUS_INTERNOS_MAPEAVEIS",
+    "usa os status de contas_receber, sem as grafias antigas",
+    "rotuloStatusInterno",
+    "traduz, sinaliza valor fora do padrão e trata vazio",
+    "validarMapeamento",
+    "aceita e normaliza (trim, nome vazio vira null)",
+    "exige etapa e status válido",
+    "recusa status legado como alvo",
+    "recusa etapa duplicada ignorando caixa e espaços, mas permite editar a si mesma",
+    "etapasDoStatus",
+    "filtra pelo status e ordena por criação"
+   ]
+  },
   "src/lib/brazilian-validators/bank.ts": {
    "path": "src/lib/brazilian-validators/bank.ts",
    "lines": 10,
@@ -273978,6 +275002,99 @@
     "normaliza acento, símbolo e espaço no slug e corta em 40 caracteres"
    ]
   },
+  "src/lib/webhooks/eventos.ts": {
+   "path": "src/lib/webhooks/eventos.ts",
+   "lines": 113,
+   "exports": [
+    "interface EventoWebhook",
+    "type SituacaoFiltro",
+    "type SituacaoEvento",
+    "interface FiltroEventos",
+    "const TIPO_TODOS",
+    "interface CondicoesEventos",
+    "function condicoesDoFiltro",
+    "function situacaoDoEvento",
+    "const ROTULO_SITUACAO",
+    "function tiposDistintos",
+    "const MASCARA",
+    "function mascararPayload",
+    "const LIMITE_PAYLOAD",
+    "function formatarPayload",
+    "type AcaoProcessamento",
+    "interface AtualizacaoProcessamento",
+    "function atualizacaoDeProcessamento"
+   ],
+   "enums": [
+    {
+     "name": "SituacaoFiltro",
+     "values": "todos | pendentes | processados | com_erro"
+    },
+    {
+     "name": "SituacaoEvento",
+     "values": "pendente | processado | com_erro"
+    },
+    {
+     "name": "AcaoProcessamento",
+     "values": "processar | reabrir"
+    }
+   ],
+   "params": [
+    {
+     "name": "TIPO_TODOS",
+     "value": "'todos'"
+    },
+    {
+     "name": "MASCARA",
+     "value": "'••••••'"
+    },
+    {
+     "name": "LIMITE_PAYLOAD",
+     "value": "6000"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "situacao",
+     "value": "pendentes",
+     "kind": "compara"
+    },
+    {
+     "field": "situacao",
+     "value": "processados",
+     "kind": "compara"
+    },
+    {
+     "field": "situacao",
+     "value": "com_erro",
+     "kind": "compara"
+    }
+   ],
+   "doc": "Fila genérica `public.webhook_events` (herdada de integração anterior). Colunas: event_type, raw_payload, processed, processed_at, error_message, received_at e `lalamove_order_id` (nome legado: guarda a referência externa do pedido, quando houver). Não há empresa_id: a RLS é por papel global (leitur …"
+  },
+  "src/lib/webhooks/__tests__/eventos.test.ts": {
+   "path": "src/lib/webhooks/__tests__/eventos.test.ts",
+   "lines": 94,
+   "is_test": true,
+   "rule_comments": [
+    "processado depois do erro: o erro antigo não deve virar \"com erro\""
+   ],
+   "tests": [
+    "condicoesDoFiltro",
+    "sem filtro não restringe nada",
+    "traduz tipo e situação",
+    "situacaoDoEvento",
+    "classifica pelo processed e pelo erro",
+    "tiposDistintos",
+    "ordena e remove repetidos",
+    "mascararPayload / formatarPayload",
+    "mascara chaves sensíveis em qualquer nível, sem mutar o original",
+    "formata com indentação e corta payload grande",
+    "não quebra com estrutura circular",
+    "atualizacaoDeProcessamento",
+    "processar grava processed, data e limpa o erro",
+    "reabrir volta a pendente"
+   ]
+  },
   "src/pages/AdminEdgeHealth.tsx": {
    "path": "src/pages/AdminEdgeHealth.tsx",
    "lines": 246,
@@ -275580,7 +276697,7 @@
   },
   "src/pages/Integracoes.tsx": {
    "path": "src/pages/Integracoes.tsx",
-   "lines": 308,
+   "lines": 312,
    "exports": [
     "function Integracoes"
    ],
@@ -276351,7 +277468,7 @@
   },
   "src/pages/__tests__/Integracoes.tab-bitrix.test.tsx": {
    "path": "src/pages/__tests__/Integracoes.tab-bitrix.test.tsx",
-   "lines": 36,
+   "lines": 42,
    "is_test": true,
    "doc": "Etapa 157 - a aba Bitrix24 do painel de webhooks foi montada na pagina, mas ficou fora de INTEGRACOES_TABS: useUrlTab valida o `?tab=` contra essa lista, entao o deep-link ?tab=bitrix caia em open-finance e a aba nunca abria por URL. Este teste trava a lista.",
    "tests": [
@@ -281712,6 +282829,15 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/_shared/bitrix-estagios.ts": {
+   "path": "supabase/functions/_shared/bitrix-estagios.ts",
+   "lines": 29,
+   "exports": [
+    "interface LinhaMapeamentoEtapa",
+    "function resolverEstagioParaStatus"
+   ],
+   "doc": "Etapa do Bitrix24 usada quando um título muda para um status interno. Função pura (sem APIs do Deno): é testada pelo vitest em src/lib/bitrix/__tests__/bitrix-estagios-edge.test.ts. Lê o mapeamento de `bitrix24_stage_mappings` (etapa Bitrix -> status interno, coluna ainda chamada `lalamove_status`). …"
+  },
   "supabase/functions/_shared/carga-tributaria.test.ts": {
    "path": "supabase/functions/_shared/carga-tributaria.test.ts",
    "lines": 60,
@@ -282731,7 +283857,7 @@
   },
   "supabase/functions/_shared/validation.ts": {
    "path": "supabase/functions/_shared/validation.ts",
-   "lines": 465,
+   "lines": 466,
    "exports": [
     "const buildCorsHeaders",
     "function validatePayload",
@@ -282858,7 +283984,7 @@
     {
      "name": "Bitrix24SyncSchema",
      "kind": "object",
-     "body": "{ action: z.enum([ 'sync_deals', 'sync_deals_all', 'sync_contacts', 'sync_companies', 'export_payment_status', 'test_connection', 'refresh_token', 'sync_elisao_task', 'sync_boleto', ]), params: z.record(z.any()).optional(), }",
+     "body": "{ action: z.enum([ 'sync_deals', 'sync_deals_all', 'sync_contacts', 'sync_companies', 'export_payment_status', 'test_connection', 'connection_status', 'refresh_token', 'sync_elisao_task', 'sync_boleto', ]), params: z.record(z.any()).optional(), }",
      "refines": [],
      "chain": []
     },
@@ -286037,7 +287163,7 @@
   },
   "supabase/functions/bitrix24-sync/index.test.ts": {
    "path": "supabase/functions/bitrix24-sync/index.test.ts",
-   "lines": 185,
+   "lines": 208,
    "is_test": true,
    "tables": [
     {
@@ -286053,6 +287179,9 @@
      "name": "LOTE_EXPORTACAO",
      "value": "200"
     }
+   ],
+   "rule_comments": [
+    "o valor do token não pode sair em nenhuma propriedade devolvida"
    ],
    "doc": "Etapa 066: o token do Bitrix24 é da empresa do chamador. A leitura filtra por `empresa_id`, o token renovado nasce com empresa e o fallback para BITRIX24_ACCESS_TOKEN do env deixou de existir.",
    "tests": [
@@ -286071,13 +287200,20 @@
     "077: indisponibilidade do Bitrix nao marca a credencial como morta",
     "077: sucesso do refresh limpa a marca de invalidação",
     "185: chamada ao Bitrix tem timeout, circuit breaker e checa response.ok",
+    "connection_status: responde só metadados, nunca o token",
+    "connection_status: atende antes de getValidToken (sem refresh por consulta)",
+    "exportação de pagamento usa a etapa mapeada, com WON de padrão",
     "185: 502 com corpo HTML vira erro estruturado, nao excecao de JSON"
    ]
   },
   "supabase/functions/bitrix24-sync/index.ts": {
    "path": "supabase/functions/bitrix24-sync/index.ts",
-   "lines": 1115,
+   "lines": 1158,
    "tables": [
+    {
+     "table": "bitrix_oauth_tokens",
+     "op": "select"
+    },
     {
      "table": "bitrix_oauth_tokens",
      "op": "select"
@@ -286179,6 +287315,10 @@
      "op": "select"
     },
     {
+     "table": "bitrix24_stage_mappings",
+     "op": "select"
+    },
+    {
      "table": "contas_receber",
      "op": "update"
     },
@@ -286213,8 +287353,16 @@
    ],
    "table_cols": {
     "bitrix_oauth_tokens": [
+     "access_token",
+     "domain",
      "empresa_id",
-     "id"
+     "expires_at",
+     "id",
+     "invalidado_em",
+     "invalidado_motivo",
+     "refresh_token",
+     "scope",
+     "updated_at"
     ],
     "bitrix_field_mappings": [
      "ativo",
@@ -286235,6 +287383,11 @@
      "bitrix_contact_id",
      "empresa_id",
      "id"
+    ],
+    "bitrix24_stage_mappings": [
+     "bitrix_stage_id",
+     "created_at",
+     "lalamove_status"
     ],
     "elisao_tarefas_acionaveis": [
      "id"
@@ -286258,6 +287411,7 @@
     "Bitrix24 indisponível para renovar o token — tente novamente em instantes",
     "Bitrix24 não conectado para esta empresa — conecte a integração",
     "Deal Bitrix24 não encontrado para este boleto",
+    "Falha ao ler a conexão do Bitrix24: ${error.message}",
     "Invalid authentication token",
     "Tarefa não encontrada",
     "Unknown action: ${action}",
@@ -303443,6 +304597,10 @@
    "lines": 62,
    "uses_service_role": true
   },
+  "supabase/migrations/20261214100600_bitrix_stage_mappings_status_interno.sql": {
+   "path": "supabase/migrations/20261214100600_bitrix_stage_mappings_status_interno.sql",
+   "lines": 64
+  },
   "supabase/migrations/20261214110000_copia_dispositivos_conhecidos_para_user_devices.sql": {
    "path": "supabase/migrations/20261214110000_copia_dispositivos_conhecidos_para_user_devices.sql",
    "lines": 48
@@ -303643,10 +304801,43 @@
   }
  },
  "git": {
-  "sha": "78b74e2fdc44be022f3796888e5fdb1894d850c4",
+  "sha": "9541d9fd5c3c69733a571a4fbfe76dfaf823bc9e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "9541d9f",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat: eventos de webhook, mapeamento de etapas e status real do Bitrix24 (#862)",
+    "files": [
+     "scripts/ci/check-colunas-select.mjs",
+     "src/components/configuracoes/SistemaTab.tsx",
+     "src/components/integracoes/BitrixConexaoStatus.tsx",
+     "src/components/integracoes/BitrixEstagiosPanel.tsx",
+     "src/components/integracoes/WebhookEventsPanel.tsx",
+     "src/components/integracoes/WebhookReplayPanel.tsx",
+     "src/components/integracoes/__tests__/BitrixConexaoStatus.test.tsx",
+     "src/components/integracoes/__tests__/BitrixEstagiosPanel.test.tsx",
+     "src/components/integracoes/__tests__/WebhookEventsPanel.test.tsx",
+     "src/components/integracoes/__tests__/WebhookReplayPanel.test.tsx",
+     "src/hooks/useBitrixConexao.ts",
+     "src/lib/bitrix/__tests__/bitrix-estagios-edge.test.ts",
+     "src/lib/bitrix/__tests__/conexao.test.ts",
+     "src/lib/bitrix/__tests__/estagios.test.ts",
+     "src/lib/bitrix/conexao.ts",
+     "src/lib/bitrix/estagios.ts",
+     "src/lib/webhooks/__tests__/eventos.test.ts",
+     "src/lib/webhooks/eventos.ts",
+     "src/pages/Integracoes.tsx",
+     "src/pages/__tests__/Integracoes.tab-bitrix.test.tsx",
+     "supabase/functions/_shared/bitrix-estagios.ts",
+     "supabase/functions/_shared/validation.ts",
+     "supabase/functions/bitrix24-sync/index.test.ts",
+     "supabase/functions/bitrix24-sync/index.ts",
+     "supabase/migrations/20261214100600_bitrix_stage_mappings_status_interno.sql"
+    ]
+   },
    {
     "sha": "78b74e2",
     "date": "2026-12-09",
@@ -304582,23 +305773,6 @@
      "src/pages/admin/SRECommandCenter.tsx",
      "supabase/migrations/20261208110000_rls_admin_le_alertas_vigia_saude.sql"
     ]
-   },
-   {
-    "sha": "abfed53",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "feat(contas-receber): recebe a venda aprovada do Promo Champions (#776)",
-    "files": [
-     "deno.lock",
-     "env.manifest.json",
-     "src/pages/AdminSystemHealth.tsx",
-     "supabase/config.toml",
-     "supabase/functions/_shared/testing/contracts.registry.ts",
-     "supabase/functions/_shared/venda/schemas.ts",
-     "supabase/functions/receber-venda/index.ts",
-     "supabase/functions/receber-venda/index_test.ts",
-     "supabase/migrations/20261207100000_sales_outbox_recebimento.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -304608,14 +305782,10 @@
    ],
    [
     "supabase/config.toml",
-    5
+    4
    ],
    [
     "supabase/functions/_shared/testing/contracts.registry.ts",
-    5
-   ],
-   [
-    "env.manifest.json",
     4
    ],
    [
@@ -304627,8 +305797,28 @@
     3
    ],
    [
+    "env.manifest.json",
+    3
+   ],
+   [
     "scripts/integrity/baseline/expected-policies.json",
     3
+   ],
+   [
+    "src/pages/Integracoes.tsx",
+    2
+   ],
+   [
+    "src/pages/__tests__/Integracoes.tab-bitrix.test.tsx",
+    2
+   ],
+   [
+    "supabase/functions/bitrix24-sync/index.test.ts",
+    2
+   ],
+   [
+    "supabase/functions/bitrix24-sync/index.ts",
+    2
    ],
    [
     "src/hooks/AuthProvider.tsx",
@@ -304664,22 +305854,6 @@
    ],
    [
     "src/pages/Cobrancas.tsx",
-    2
-   ],
-   [
-    "supabase/functions/executar-regua-cobranca/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/executar-regua-cobranca/resiliencia.test.ts",
-    2
-   ],
-   [
-    "src/hooks/useBoletos.ts",
-    2
-   ],
-   [
-    "docs/qa/05-PROGRESSO.md",
     2
    ]
   ]

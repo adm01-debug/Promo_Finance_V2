@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 333,
+ "total": 334,
  "hooks": [
   {
    "arquivo": "src/components/admin/anomalia-preferences/useSaveAnomaliaPreferences.ts",
@@ -2079,7 +2079,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 155,
+   "usado_por": 158,
    "usado_por_arquivos": [
     "src/components/admin/AnomaliaToastHistorico.tsx",
     "src/components/admin/CronJobsStatus.tsx",
@@ -2296,6 +2296,29 @@
    "usado_por": 1,
    "usado_por_arquivos": [
     "src/pages/Bitrix24.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useBitrixConexao.ts",
+   "hooks_exportados": [
+    "useBitrixConexao"
+   ],
+   "linhas": 36,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [
+    "bitrix24-sync"
+   ],
+   "hooks_internos": [
+    "useAuth",
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/integracoes/BitrixConexaoStatus.tsx"
    ],
    "coberto_por_testes": 0
   },

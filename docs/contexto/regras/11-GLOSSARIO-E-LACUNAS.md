@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `78b74e2fdc` · branch `main` · 2026-12-09 13:16 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9541d9fd5c` · branch `main` · 2026-12-09 13:56 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -49,8 +49,8 @@
 | `benchmarks_setoriais` | _(sem COMMENT ON TABLE — significado não documentado)_ | 21 colunas | migration |
 | `beneficios_fiscais` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `bitrix24_activities` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
-| `bitrix24_stage_mappings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
-| `bitrix24_tokens` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
+| `bitrix24_stage_mappings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
+| `bitrix24_tokens` | LEGADO sem uso: a fonte de verdade dos tokens do Bitrix24 é public.bitrix_oauth_tokens (por empresa). Não gravar aqui. | 7 colunas | migration |
 | `bitrix_field_mappings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `bitrix_oauth_tokens` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `bitrix_sync_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
@@ -307,7 +307,7 @@
 | `webauthn_credentials` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `webhook_dlq` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `webhook_events` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
-| … +334 linhas — lista completa em `context.json` | | | |
+| … +339 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -399,6 +399,9 @@
 | status | valor `verify` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/auth/TwoFactorSetup.tsx` |
 | status | valor `result` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/contabilidade/ImportLancamentosCSVDialog.tsx` |
 | status | valor `excluir` para `etapa` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/tributario/regime-tributario/RegimeTributarioSection.tsx`<br>`escreve:src/components/tributario/regime-tributario/RegimeTributarioSection.tsx` |
+| status | valor `abertas` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useOverlayRejeicoesAuditoria.ts` |
+| status | valor `resolvidas` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useOverlayRejeicoesAuditoria.ts` |
+| status | valor `ativa` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/_shared/credito/regras.ts` |
 | status | valor `expanded` para `state` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/ui/sidebar.tsx` |
 | status | valor `collapsed` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/sidebar.tsx` |
 | status | valor `suspended` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/sound-feedback.ts` |
@@ -406,9 +409,6 @@
 | status | valor `supabase-read` para `stage` usado no código não existe em nenhum enum do banco/TS | `escreve:src/hooks/useManagedFilters.ts` |
 | status | valor `localStorage-read` para `stage` usado no código não existe em nenhum enum do banco/TS | `escreve:src/hooks/useManagedFilters.ts` |
 | status | valor `welcome` para `last_step` usado no código não existe em nenhum enum do banco/TS | `escreve:src/hooks/useOnboardingProgress.ts` |
-| status | valor `abertas` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useOverlayRejeicoesAuditoria.ts` |
-| status | valor `resolvidas` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useOverlayRejeicoesAuditoria.ts` |
-| status | valor `ativa` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/_shared/credito/regras.ts` |
 | status | valor `iniciando` para `current_step` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/detectar-anomalias-financeiras/index.ts` |
 | status | valor `detector_outlier` para `current_step` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/detectar-anomalias-financeiras/index.ts` |
 | status | valor `detector_duplicado` para `current_step` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/detectar-anomalias-financeiras/index.ts` |
@@ -557,6 +557,8 @@
 - `catalogos_fiscais_cargas.status` tem valores ['erro', 'ok', 'sem_alteracao'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `oportunidades_elisao.status` tem valores ['aprovada', 'descartada', 'em_analise', 'em_execucao', 'identificada', 'implementada'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `bitrix24_stage_mappings.lalamove_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `bitrix24_stage_mappings.bitrix_stage_name` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `bitrix24_stage_mappings.status_interno` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `alerts_sent.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `cron_job_logs.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `analises_credito.status` tem valores ['aprovado', 'em_analise', 'pendente', 'reprovado'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
@@ -569,7 +571,7 @@
 - `fornecedor_creditos.status` tem valores ['ativo', 'cancelado', 'esgotado'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `tarefa_colunas.status` tem valores ['backlog', 'cancelled', 'doing', 'done', 'todo', 'waiting'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `tarefas.status` tem valores ['backlog', 'cancelled', 'doing', 'done', 'todo', 'waiting'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- 289/305 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `profiles`, `user_roles`, `empresas`, `contas_bancarias`, `centros_custo`, `transacoes_bancarias`, `notas_fiscais` …
+- 288/305 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `profiles`, `user_roles`, `empresas`, `contas_bancarias`, `centros_custo`, `transacoes_bancarias`, `notas_fiscais` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

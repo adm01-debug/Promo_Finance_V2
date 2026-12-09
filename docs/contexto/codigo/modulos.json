@@ -2247,7 +2247,7 @@
    "modulo": "components/configuracoes",
    "arquivos": 15,
    "testes": 4,
-   "linhas": 3374,
+   "linhas": 3373,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2255,6 +2255,7 @@
    "hooks_locais": [
     "useAtualizarRegraDuplicidade",
     "useAuth",
+    "useBitrixConexao",
     "useCentrosCusto",
     "useCentrosCustoSelect",
     "useConfiguracaoDuplicidadeAtiva",
@@ -2291,6 +2292,7 @@
    ],
    "hooks_definidos": [],
    "edges": [
+    "bitrix24-sync",
     "get-vapid-key",
     "send-push-notification"
    ],
@@ -2356,6 +2358,7 @@
     "pages"
    ],
    "depende_de_modulos": [
+    "components/integracoes",
     "components/settings",
     "components/theme",
     "components/ui",
@@ -4517,30 +4520,34 @@
   },
   {
    "modulo": "components/integracoes",
-   "arquivos": 7,
-   "testes": 2,
-   "linhas": 1461,
+   "arquivos": 10,
+   "testes": 5,
+   "linhas": 2271,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 7,
+   "componentes": 10,
    "hooks_locais": [
     "useAuth",
+    "useBitrixConexao",
     "useOpenFinance"
    ],
    "hooks_definidos": [],
    "edges": [
+    "bitrix24-sync",
     "bitrix24-webhook",
     "open-finance",
     "webhook-replay",
     "whatsapp-ia-proativo"
    ],
    "tabelas": [
+    "bitrix24_stage_mappings",
     "bitrix_webhook_events",
     "contas_bancarias",
     "frontend_error_logs",
     "frontend_performance_logs",
     "open_finance_consents",
+    "webhook_events",
     "webhooks_log"
    ],
    "rpcs": [],
@@ -4561,7 +4568,9 @@
    "papeis": [
     "admin",
     "alert",
-    "button"
+    "button",
+    "financeiro",
+    "operacional"
    ],
    "diretos": {
     "edges": [
@@ -4570,13 +4579,16 @@
      "whatsapp-ia-proativo"
     ],
     "tabelas": [
+     "bitrix24_stage_mappings",
      "bitrix_webhook_events",
      "contas_bancarias",
+     "webhook_events",
      "webhooks_log"
     ],
     "rpcs": []
    },
    "importado_por_outros_modulos": [
+    "components/configuracoes",
     "pages"
    ],
    "depende_de_modulos": [
@@ -4584,7 +4596,9 @@
     "config",
     "hooks",
     "integrations/supabase",
-    "lib"
+    "lib",
+    "lib/bitrix",
+    "lib/webhooks"
    ],
    "pacotes_externos": [
     "@tanstack/react-query",
@@ -5432,6 +5446,7 @@
     "useBankAccountRealtime",
     "useBankAccountTotals",
     "useBankAccounts",
+    "useBitrixConexao",
     "useBlingBorderos",
     "useBlingCategoriasFinanceiras",
     "useBlingContasContabeis",
@@ -7486,9 +7501,9 @@
   },
   {
    "modulo": "hooks",
-   "arquivos": 282,
+   "arquivos": 283,
    "testes": 12,
-   "linhas": 42784,
+   "linhas": 42820,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -7550,6 +7565,7 @@
     "useBenchmarksSetoriais",
     "useBeneficiosFiscais",
     "useBitrix24",
+    "useBitrixConexao",
     "useBlingBorderos",
     "useBlingCategoriasFinanceiras",
     "useBlingContasContabeis",
@@ -8122,6 +8138,7 @@
     "useCriarBeneficioFiscal",
     "useExcluirBeneficioFiscal",
     "useBitrix24",
+    "useBitrixConexao",
     "useBlingNFe",
     "useBloatSnapshots",
     "useBoletos",
@@ -9338,6 +9355,7 @@
     "hooks/saved-filter-alerts",
     "integrations/supabase",
     "lib",
+    "lib/bitrix",
     "lib/cobranca",
     "lib/contabil",
     "lib/contabilidade",
@@ -10305,6 +10323,39 @@
    "pacotes_externos": []
   },
   {
+   "modulo": "lib/bitrix",
+   "arquivos": 2,
+   "testes": 3,
+   "linhas": 226,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "components/integracoes",
+    "hooks"
+   ],
+   "depende_de_modulos": [
+    "lib/financeiro"
+   ],
+   "pacotes_externos": []
+  },
+  {
    "modulo": "lib/brazilian-validators",
    "arquivos": 9,
    "testes": 0,
@@ -10650,6 +10701,7 @@
     "components/relatorios",
     "components/vendedores",
     "hooks",
+    "lib/bitrix",
     "pages"
    ],
    "depende_de_modulos": [
@@ -11219,10 +11271,40 @@
    ]
   },
   {
+   "modulo": "lib/webhooks",
+   "arquivos": 1,
+   "testes": 1,
+   "linhas": 112,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "components/integracoes"
+   ],
+   "depende_de_modulos": [],
+   "pacotes_externos": []
+  },
+  {
    "modulo": "pages",
    "arquivos": 109,
    "testes": 1,
-   "linhas": 21088,
+   "linhas": 21092,
    "itens_menu": [
     "Action Matrix Audit",
     "Alertas",
@@ -11350,6 +11432,7 @@
     "useBankAccounts",
     "useBaselinesPgss",
     "useBitrix24",
+    "useBitrixConexao",
     "useBlingBorderos",
     "useBlingCategoriasFinanceiras",
     "useBlingContasContabeis",
@@ -11822,6 +11905,7 @@
     "audit_logs",
     "auditoria_financeira",
     "auth_logs",
+    "bitrix24_stage_mappings",
     "bitrix_field_mappings",
     "bitrix_sync_logs",
     "bitrix_webhook_events",
@@ -11990,6 +12074,7 @@
     "vw_webhooks_recentes",
     "webauthn_credentials",
     "webhook_dlq",
+    "webhook_events",
     "webhook_simulation_results",
     "webhook_simulation_runs",
     "webhooks_log",
@@ -13827,6 +13912,7 @@
     "useBenchmarksSetoriais",
     "useBeneficiosFiscais",
     "useBitrix24",
+    "useBitrixConexao",
     "useBlingBorderos",
     "useBlingCategoriasFinanceiras",
     "useBlingContasContabeis",
@@ -14453,6 +14539,7 @@
     "auth_logs",
     "benchmarks_setoriais",
     "beneficios_fiscais",
+    "bitrix24_stage_mappings",
     "bitrix_field_mappings",
     "bitrix_sync_logs",
     "bitrix_webhook_events",
@@ -14661,6 +14748,7 @@
     "vw_tributario_dashboard",
     "vw_webhooks_recentes",
     "webhook_dlq",
+    "webhook_events",
     "webhook_simulation_results",
     "webhook_simulation_runs",
     "webhooks_log",

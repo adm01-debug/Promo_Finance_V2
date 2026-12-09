@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 893,
+ "total": 900,
  "por_tipo": {
   "contrato": 14,
   "e2e": 39,
   "pytest": 31,
-  "unit": 799
+  "unit": 806
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 598
+   "arquivos": 605
   },
   {
    "padrao": "outro",
@@ -1803,6 +1803,24 @@
    "casos": 2
   },
   {
+   "arquivo": "src/components/integracoes/__tests__/BitrixConexaoStatus.test.tsx",
+   "tipo": "unit",
+   "linhas": 96,
+   "testa": [
+    "src/components/integracoes/BitrixConexaoStatus.tsx"
+   ],
+   "casos": 6
+  },
+  {
+   "arquivo": "src/components/integracoes/__tests__/BitrixEstagiosPanel.test.tsx",
+   "tipo": "unit",
+   "linhas": 128,
+   "testa": [
+    "src/components/integracoes/BitrixEstagiosPanel.tsx"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "src/components/integracoes/__tests__/open-finance-sem-extrato-fabricado.test.tsx",
    "tipo": "unit",
    "linhas": 72,
@@ -1812,13 +1830,22 @@
    "casos": 3
   },
   {
+   "arquivo": "src/components/integracoes/__tests__/WebhookEventsPanel.test.tsx",
+   "tipo": "unit",
+   "linhas": 161,
+   "testa": [
+    "src/components/integracoes/WebhookEventsPanel.tsx"
+   ],
+   "casos": 8
+  },
+  {
    "arquivo": "src/components/integracoes/__tests__/WebhookReplayPanel.test.tsx",
    "tipo": "unit",
-   "linhas": 209,
+   "linhas": 220,
    "testa": [
     "src/components/integracoes/WebhookReplayPanel.tsx"
    ],
-   "casos": 9
+   "casos": 10
   },
   {
    "arquivo": "src/components/layout/__tests__/PageHeader.showBack.test.tsx",
@@ -4950,6 +4977,33 @@
    "casos": 2
   },
   {
+   "arquivo": "src/lib/bitrix/__tests__/bitrix-estagios-edge.test.ts",
+   "tipo": "unit",
+   "linhas": 54,
+   "testa": [
+    "supabase/functions/_shared/bitrix-estagios.ts"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/lib/bitrix/__tests__/conexao.test.ts",
+   "tipo": "unit",
+   "linhas": 83,
+   "testa": [
+    "src/lib/bitrix/conexao.ts"
+   ],
+   "casos": 8
+  },
+  {
+   "arquivo": "src/lib/bitrix/__tests__/estagios.test.ts",
+   "tipo": "unit",
+   "linhas": 89,
+   "testa": [
+    "src/lib/bitrix/estagios.ts"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "src/lib/cobranca/__tests__/reguaEtapas.test.ts",
    "tipo": "unit",
    "linhas": 344,
@@ -6260,6 +6314,15 @@
    "casos": 18
   },
   {
+   "arquivo": "src/lib/webhooks/__tests__/eventos.test.ts",
+   "tipo": "unit",
+   "linhas": 93,
+   "testa": [
+    "src/lib/webhooks/eventos.ts"
+   ],
+   "casos": 9
+  },
+  {
    "arquivo": "src/pages/__tests__/aba-demonstrativos-url.test.ts",
    "tipo": "unit",
    "linhas": 36,
@@ -6378,7 +6441,7 @@
   {
    "arquivo": "src/pages/__tests__/Integracoes.tab-bitrix.test.tsx",
    "tipo": "unit",
-   "linhas": 35,
+   "linhas": 41,
    "testa": [
     "src/pages/Integracoes.tsx"
    ],
@@ -7421,11 +7484,11 @@
   {
    "arquivo": "supabase/functions/bitrix24-sync/index.test.ts",
    "tipo": "unit",
-   "linhas": 184,
+   "linhas": 207,
    "testa": [
     "supabase/functions/_shared/resilience.ts"
    ],
-   "casos": 16
+   "casos": 19
   },
   {
    "arquivo": "supabase/functions/bitrix24-webhook/compat_test.ts",
@@ -8415,7 +8478,10 @@
   "src/components/financeiro/AnexoList.tsx": 1,
   "src/components/financeiro/cobranca/WhatsAppHistoryIA.tsx": 1,
   "src/components/fornecedores/FornecedorForm.tsx": 3,
+  "src/components/integracoes/BitrixConexaoStatus.tsx": 1,
+  "src/components/integracoes/BitrixEstagiosPanel.tsx": 1,
   "src/components/integracoes/OpenFinancePanel.tsx": 1,
+  "src/components/integracoes/WebhookEventsPanel.tsx": 1,
   "src/components/integracoes/WebhookReplayPanel.tsx": 1,
   "src/components/layout/EmpresaSwitcher.tsx": 1,
   "src/components/layout/Header.tsx": 1,
@@ -8681,6 +8747,8 @@
   "src/lib/audit-priority.ts": 1,
   "src/lib/bancos/codigo-compe.ts": 1,
   "src/lib/barcode-parser.ts": 1,
+  "src/lib/bitrix/conexao.ts": 1,
+  "src/lib/bitrix/estagios.ts": 1,
   "src/lib/boot-health.ts": 1,
   "src/lib/brazilian-validators.ts": 2,
   "src/lib/cashflow-scenarios.ts": 1,
@@ -8882,6 +8950,7 @@
   "src/lib/unsaved-guard.ts": 9,
   "src/lib/utils.ts": 1,
   "src/lib/validators.ts": 1,
+  "src/lib/webhooks/eventos.ts": 1,
   "src/pages/AdminTelemetria.tsx": 1,
   "src/pages/Alertas.tsx": 1,
   "src/pages/BloqueiosDuplicidade.tsx": 1,
@@ -8937,6 +9006,7 @@
   "src/types/tipo-cobranca-rotulo.ts": 1,
   "supabase/functions/_shared/asaas-config.ts": 1,
   "supabase/functions/_shared/auth-guard.ts": 2,
+  "supabase/functions/_shared/bitrix-estagios.ts": 1,
   "supabase/functions/_shared/carga-tributaria.ts": 1,
   "supabase/functions/_shared/cnae.ts": 1,
   "supabase/functions/_shared/compat-harness.ts": 4,
@@ -9212,6 +9282,7 @@
    "src/hooks/useBankAccounts.ts",
    "src/hooks/useBenchmarkSetorial.ts",
    "src/hooks/useBitrix24.ts",
+   "src/hooks/useBitrixConexao.ts",
    "src/hooks/useBling.ts",
    "src/hooks/useBlingNFe.ts",
    "src/hooks/useBoletos.types.ts",

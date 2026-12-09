@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3052)",
-   "SQL (1304)",
+   "TypeScript (3067)",
+   "SQL (1305)",
    "Markdown (245)",
    "JSON (102)",
    "JavaScript (100)",
@@ -2240,11 +2240,11 @@
   "papeis_no_codigo": [
    {
     "papel": "admin",
-    "ocorrencias": 42
+    "ocorrencias": 46
    },
    {
     "papel": "alert",
-    "ocorrencias": 40
+    "ocorrencias": 41
    },
    {
     "papel": "status",
@@ -2260,7 +2260,11 @@
    },
    {
     "papel": "financeiro",
-    "ocorrencias": 13
+    "ocorrencias": 15
+   },
+   {
+    "papel": "visualizador",
+    "ocorrencias": 9
    },
    {
     "papel": "list",
@@ -2268,10 +2272,6 @@
    },
    {
     "papel": "presentation",
-    "ocorrencias": 8
-   },
-   {
-    "papel": "visualizador",
     "ocorrencias": 8
    },
    {
@@ -2335,6 +2335,10 @@
     "ocorrencias": 3
    },
    {
+    "papel": "operacional",
+    "ocorrencias": 3
+   },
+   {
     "papel": "RESPONSAVEL",
     "ocorrencias": 2
    },
@@ -2376,10 +2380,6 @@
    },
    {
     "papel": "note",
-    "ocorrencias": 1
-   },
-   {
-    "papel": "operacional",
     "ocorrencias": 1
    },
    {

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1072,
+ "total": 1075,
  "orfaos": 28,
  "nomes_duplicados": {
   "Accordion": [
@@ -4738,7 +4738,7 @@
     "SistemaTab"
    ],
    "export_default": null,
-   "linhas": 297,
+   "linhas": 296,
    "dominio": "components/configuracoes",
    "hooks_locais": [
     "useTheme"
@@ -8339,6 +8339,41 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/integracoes/BitrixConexaoStatus.tsx",
+   "exports": [
+    "BitrixConexaoBadge",
+    "BitrixConexaoCard"
+   ],
+   "export_default": null,
+   "linhas": 113,
+   "dominio": "components/integracoes",
+   "hooks_locais": [
+    "useBitrixConexao"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/integracoes/BitrixEstagiosPanel.tsx",
+   "exports": [
+    "BitrixEstagiosPanel"
+   ],
+   "export_default": null,
+   "linhas": 349,
+   "dominio": "components/integracoes",
+   "hooks_locais": [
+    "useAuth"
+   ],
+   "tabelas": [
+    "bitrix24_stage_mappings"
+   ],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/integracoes/BitrixWebhookPanel.tsx",
    "exports": [
     "BitrixWebhookPanel"
@@ -8419,12 +8454,30 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/integracoes/WebhookEventsPanel.tsx",
+   "exports": [
+    "WebhookEventsPanel"
+   ],
+   "export_default": null,
+   "linhas": 334,
+   "dominio": "components/integracoes",
+   "hooks_locais": [
+    "useAuth"
+   ],
+   "tabelas": [
+    "webhook_events"
+   ],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/integracoes/WebhookReplayPanel.tsx",
    "exports": [
     "WebhookReplayPanel"
    ],
    "export_default": null,
-   "linhas": 446,
+   "linhas": 460,
    "dominio": "components/integracoes",
    "hooks_locais": [
     "useAuth"
@@ -12289,7 +12342,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 22,
+   "usado_por": 23,
    "orfao": false
   },
   {
@@ -12343,7 +12396,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 501,
+   "usado_por": 504,
    "orfao": false
   },
   {
@@ -12392,7 +12445,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 590,
+   "usado_por": 593,
    "orfao": false
   },
   {
@@ -12433,7 +12486,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 524,
+   "usado_por": 527,
    "orfao": false
   },
   {
@@ -12629,7 +12682,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 162,
+   "usado_por": 163,
    "orfao": false
   },
   {
@@ -12826,7 +12879,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 253,
+   "usado_por": 254,
    "orfao": false
   },
   {
@@ -12840,7 +12893,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 193,
+   "usado_por": 194,
    "orfao": false
   },
   {
@@ -13172,7 +13225,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 197,
+   "usado_por": 199,
    "orfao": false
   },
   {
@@ -13271,7 +13324,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 163,
+   "usado_por": 165,
    "orfao": false
   },
   {
@@ -15547,7 +15600,7 @@
     "Integracoes"
    ],
    "export_default": "Integracoes",
-   "linhas": 307,
+   "linhas": 311,
    "dominio": "pages",
    "hooks_locais": [
     "useUrlTab"

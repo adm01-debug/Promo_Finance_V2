@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `78b74e2fdc` · branch `main` · 2026-12-09 13:16 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9541d9fd5c` · branch `main` · 2026-12-09 13:56 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `metas_financeiras` | `id` | PK; default gen_random_uuid() |
 | `metas_financeiras` | `empresa_id` | FK → empresas.id |
 | `metas_financeiras` | `titulo` | obrigatório |
-| … +2658 linhas — lista completa em `context.json` | | |
+| … +2657 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -923,7 +923,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_audit_apuracoes_tributarias | AFTER INSERT OR UPDATE OR DELETE | `apuracoes_tributarias` | `fn_audit_tributario` |  |
 | trg_audit_regime_decision_cache | AFTER INSERT OR UPDATE OR DELETE | `regime_decision_cache` | `fn_audit_tributario` |  |
 | trg_audit_verificacoes_conformidade | AFTER INSERT OR UPDATE OR DELETE | `verificacoes_conformidade` | `fn_audit_tributario` |  |
-| … +12 linhas — lista completa em `context.json` | | | | |
+| … +13 linhas — lista completa em `context.json` | | | | |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -1304,6 +1304,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `oportunidades_elisao` | `status` | `aprovada`, `descartada`, `em_analise`, `em_execucao`, `identificada`, `implementada` | `identificada` |
 | `bitrix24_stage_mappings` | `lalamove_status` | **livre (sem enum/CHECK)** |  |
 | `bitrix24_stage_mappings` | `bitrix_stage_name` | **livre (sem enum/CHECK)** |  |
+| `bitrix24_stage_mappings` | `status_interno` | **livre (sem enum/CHECK)** |  |
 | `alerts_sent` | `status` | **livre (sem enum/CHECK)** | `pending` |
 | `cron_job_logs` | `status` | **livre (sem enum/CHECK)** |  |
 | `analises_credito` | `status` | `aprovado`, `em_analise`, `pendente`, `reprovado` | `pendente` |
@@ -1625,7 +1626,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `sem_alteracao` | compara | `src/components/admin/telemetry/CoberturaFiscalUFPanel.tsx` |
 | `status` | `sem_catalogo` | compara, escreve | `src/lib/tributario/ipi-iss/overlay-iss.ts`<br>`src/pages/tributario/IssSimulador.tsx` |
 | `status` | `sem_grupo` | escreve | `supabase/functions/reprocessar-creditos-ibscbs/index.ts` |
-| … +301 linhas — lista completa em `context.json` | | | |
+| … +311 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -1806,6 +1807,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | SloRetryKind | slo_retry_provider_started \| slo_retry_provider_succeeded \| slo_retry_provider_failed \| slo_retry_local_started \| slo_retry_local_succeeded \| slo_retry_local_failed | `src/lib/sso-slo-audit.ts` |
 | SloFailureReason | provider_logout_failed \| local_cleanup_failed \| unknown | `src/lib/sso-slo-state.ts` |
 | ModuloId | M01 \| M02 \| M03 \| M04 \| M05 \| M06 \| M07 \| M08 \| M09 \| M10 \| M11 \| M12 | `src/lib/arquitetura/modulos.ts` |
+| EstadoConexaoBitrix | conectado \| renovar \| expirado \| invalidado \| incompleto \| nao_conectado | `src/lib/bitrix/conexao.ts` |
+| VarianteConexao | success \| warning \| destructive \| secondary | `src/lib/bitrix/conexao.ts` |
 | CodigoProblema | template_obrigatorio \| template_inexistente \| template_inativo \| offset_invalido \| offset_fora_da_faixa \| offset_duplicado \| ordem_duplicada \| ordem_fora_da_cronologia | `src/lib/cobranca/reguaEtapas.ts` |
 | CategoriaIndice | liquidez \| endividamento \| rentabilidade \| atividade \| estrutura | `src/lib/contabil/indices.types.ts` |
 | FormatoIndice | indice \| percentual \| dias \| moeda | `src/lib/contabil/indices.types.ts` |
@@ -1902,6 +1905,9 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | SituacaoObrigacao | entregue \| vencida \| vence_hoje \| proxima \| futura | `src/lib/tributario/obrigacoes/types.ts` |
 | NaturezaCredito | bens_revenda \| insumos \| energia_eletrica \| energia_termica \| alugueis_pj \| arrendamento_mercantil \| depreciacao_maquinas \| edificacoes_benfeitorias \| devolucoes_vendas \| armazenagem_frete_venda \| vale_transporte_alimentacao \| bens_importados | `src/lib/tributario/pis-cofins/types.ts` |
 | NaturezaReceita | tributada \| monofasica \| substituicao_tributaria \| aliquota_zero \| isenta \| suspensa \| exportacao | `src/lib/tributario/pis-cofins/types.ts` |
+| SituacaoFiltro | todos \| pendentes \| processados \| com_erro | `src/lib/webhooks/eventos.ts` |
+| SituacaoEvento | pendente \| processado \| com_erro | `src/lib/webhooks/eventos.ts` |
+| AcaoProcessamento | processar \| reabrir | `src/lib/webhooks/eventos.ts` |
 | VALID_TABS | 'inicio', 'plano', 'lancamentos', 'razao', 'balancete', 'indices', 'dre', 'auto', 'elisao', 'integracoes', 'auditoria', 'ecd', 'ecf', | `src/pages/Contabilidade.helpers.ts` |
 | EventKind | jit \| profile_sync | `src/pages/admin/AuditSsoProfileSync.helpers.ts` |
 | StatusBucket | all \| 2xx \| 4xx \| 5xx | `src/pages/admin/ScimAudit.types.ts` |
@@ -1926,12 +1932,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | RegimeEspecial | zona_franca_manaus \| combustiveis \| servicos_financeiros \| imobiliario \| locacao_imovel | `src/types/reforma-tributaria/enums.ts` |
 | FonteConexao | bling_tokens \| bitrix_oauth_tokens | `supabase/functions/_shared/alertas-integracao.ts` |
 | REGIMES_CANONICOS | 'mei', 'simples_nacional', 'lucro_presumido', 'lucro_real', 'arbitrado', | `supabase/functions/_shared/cnae.ts` |
-| LogLevel | DEBUG = 'DEBUG', INFO = 'INFO', WARN = 'WARN', ERROR = 'ERROR', CRITICAL = 'CRITICAL', | `supabase/functions/_shared/logger.ts` |
-| TipoDetectado | pdf \| png \| jpeg \| zip \| gzip \| pfx \| pem \| xml \| texto \| exe \| elf \| macho \| wasm \| classe \| script \| webp \| desconhecido | `supabase/functions/_shared/magic-bytes.ts` |
-| ComandoSqlMcp | select \| insert \| update \| delete | `supabase/functions/_shared/sql-write-guard.ts` |
-| RegimeTributario | simples_nacional \| lucro_presumido \| lucro_real | `supabase/functions/_shared/tributario-logic.ts` |
-| AnexoSimples | I \| II \| III \| IV \| V | `supabase/functions/_shared/tributario-logic.ts` |
-| … +29 linhas — lista completa em `context.json` | | |
+| … +34 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -2214,7 +2215,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
 - **Bitrix24SyncSchema** (`supabase/functions/_shared/validation.ts`, z.object):
   ```ts
-  { action: z.enum([ 'sync_deals', 'sync_deals_all', 'sync_contacts', 'sync_companies', 'export_payment_status', 'test_connection', 'refresh_token', 'sync_elisao_task', 'sync_boleto', ]), params: z.record(z.any()).optional(), }
+  { action: z.enum([ 'sync_deals', 'sync_deals_all', 'sync_contacts', 'sync_companies', 'export_payment_status', 'test_connection', 'connection_status', 'refresh_token', 'sync_elisao_task', 'sync_boleto', ]), params: z.record(z.any()).optional(), }
   ```
 - **ContabilizarEventoSchema** (`supabase/functions/_shared/validation.ts`, z.object):
   ```ts
@@ -3617,6 +3618,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
   if (codigo[inicio] !== abre) return null; let profundidade = 0; let i = inicio; let aspas: string | null = null; while (i < codigo.length) { const c = codigo[i]; const anterior = codigo[i - 1]; if (aspas) { if (c === aspas && anterior !== '\\') aspas = null; i += 1; continue; } if (c === "'" || c === '"' || c === '`') { aspas = c; i += 1; continue; } if (c === '/' && codigo[i + 1] === '/') { const fim = codigo.indexOf('\n', i); i = fim === -1 ? codigo.length : fim; continue; } if (c === '/' && c …
   ```
+- **validarMapeamento(entrada: EntradaMapeamento, existentes: readonly Pick<MapeamentoEtapa, 'id' | 'bitrix_stage_id'>[], idEditando?: string)** — `src/lib/bitrix/estagios.ts`
+  ```
+  const stageId = entrada.bitrix_stage_id.trim(); const nome = entrada.bitrix_stage_name.trim(); const erros: string[] = []; if (!stageId) erros.push('Informe o ID da etapa no Bitrix24 (ex.: C1:WON).'); if (!(STATUS_INTERNOS_MAPEAVEIS as readonly string[]).includes(entrada.status)) { erros.push('Escolha o status interno.'); } if ( stageId && existentes.some( (e) => e.id !== idEditando && chaveEtapa(e.bitrix_stage_id) === chaveEtapa(stageId) ) ) { erros.push('Esta etapa já está mapeada. Edite o map …
+  ```
 - **validateBankAccount(bank: string, agency: string, account: string)** — `src/lib/brazilian-validators/bank.ts`
   ```
   const cleanBank = bank.replace(/\D/g, ''); const cleanAgency = agency.replace(/\D/g, ''); const cleanAccount = account.replace(/\D/g, ''); if (cleanBank.length !== 3) return false; if (cleanAgency.length < 4 || cleanAgency.length > 5) return false; if (cleanAccount.length < 5 || cleanAccount.length > 12) return false; return true;
@@ -4896,6 +4901,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `TAMANHO_MINIMO_BUSCA` | `2` | `src/components/contas-receber/VincularManualmenteDialog.tsx` |
 | `DEBOUNCE_BUSCA_MS` | `300` | `src/components/contas-receber/VincularManualmenteDialog.tsx` |
 | `PAGINA_DLQ` | `20` | `src/components/contas-receber/WebhookDlqPanel.tsx` |
+| `LIMITE` | `100` | `src/components/integracoes/WebhookEventsPanel.tsx` |
 | `LIMITE_LISTA` | `50` | `src/components/integracoes/WebhookReplayPanel.tsx` |
 | `LIMITE_LOTE` | `500` | `src/components/integracoes/WebhookReplayPanel.tsx` |
 | `DEFAULT_DURATION` | `350` | `src/components/layout/transitions/presets.ts` |
@@ -5010,6 +5016,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `MODAL_HISTORY_MARKER` | `'__modal_history__'` | `src/lib/unsaved-guard.ts` |
 | `UNSAVED_GUARD_SENTINEL` | `'__unsaved_guard__'` | `src/lib/unsaved-guard.ts` |
 | `OPEN_DIALOG_SELECTOR` | `'[role="` | `src/lib/unsaved-guard.ts` |
+| `JANELA_RENOVACAO_MS` | `5` | `src/lib/bitrix/conexao.ts` |
+| `COLUNA_STATUS_INTERNO` | `'lalamove_status'` | `src/lib/bitrix/estagios.ts` |
 | `DIAS_OFFSET_MIN` | `-365` | `src/lib/cobranca/reguaEtapas.ts` |
 | `DIAS_OFFSET_MAX` | `365` | `src/lib/cobranca/reguaEtapas.ts` |
 | `EVENTO_ETAPA_SIMULADA` | `'regua_etapa_simulada'` | `src/lib/cobranca/reguaEtapas.ts` |
@@ -5163,10 +5171,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `MS_DIA` | `86` | `src/lib/tributario/obrigacoes/calendario.ts` |
 | `PESO_ENTREGUE` | `1` | `src/lib/tributario/obrigacoes/conformidade.ts` |
 | `PESO_ATRASADO` | `0.6` | `src/lib/tributario/obrigacoes/conformidade.ts` |
-| `PESO_VENCE_HOJE` | `0.8` | `src/lib/tributario/obrigacoes/conformidade.ts` |
-| `LIMIAR_ESTAVEL` | `1` | `src/lib/tributario/obrigacoes/historico.ts` |
-| `MIN_OBSERVACOES` | `3` | `src/lib/tributario/obrigacoes/projecao.ts` |
-| … +168 linhas — lista completa em `context.json` | | |
+| … +174 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5320,6 +5325,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `const duasHorasAtras = new Date(Date.now() - 2 * 60 * 60 * 1000);` | `src/lib/sefaz-rejection-monitor.ts` |
 | `const umaHoraAtras = new Date(Date.now() - 60 * 60 * 1000);` | `src/lib/sefaz-rejection-monitor.ts` |
 | `new Date().getTime() - a.dataDetectado.getTime() < 5 * 60 * 1000` | `src/lib/sefaz-rejection-monitor.ts` |
+| `export const JANELA_RENOVACAO_MS = 5 * 60 * 1000;` | `src/lib/bitrix/conexao.ts` |
 | `export const TTL_PADRAO_MS = 7 * 24 * 60 * 60 * 1000;` | `src/lib/offline/fiscal-cache.ts` |
 | `(Date.now() - new Date(dados.dataEmissao).getTime()) / (1000 * 60 * 60 * 24)` | `src/lib/sefaz-simulator/validacao.ts` |
 | `descricao: `Data próxima ao vencimento (${Math.floor(Math.abs(transacao.data.getTime() - lancamento.dataVencimento.getTime()) / (1000 * 60 * 60 * 24))} dias)`,` | `src/lib/transaction-matcher/matcher.ts` |
@@ -5919,7 +5925,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | ; import { Separator } from  | `src/components/contabilidade/AuditoriaCFCPanel.tsx` |
 |              className= | `src/components/contabilidade/BalanceteTab.tsx` |
 | Nada para exportar. | `src/components/contabilidade/BalanceteTab.tsx` |
-| … +963 linhas — lista completa em `context.json` | |
+| … +968 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5942,6 +5948,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `user` | `src/components/copilot/CopilotGlobalFloat.tsx` |
 | `assistant` | `src/components/expert/ExpertChatMessages.tsx` |
 | `user` | `src/components/expert/ExpertChatMessages.tsx` |
+| `admin` | `src/components/integracoes/BitrixEstagiosPanel.tsx` |
+| `financeiro` | `src/components/integracoes/BitrixEstagiosPanel.tsx` |
+| `operacional` | `src/components/integracoes/BitrixEstagiosPanel.tsx` |
+| `admin` | `src/components/integracoes/WebhookEventsPanel.tsx` |
 | `admin` | `src/components/integracoes/WebhookReplayPanel.tsx` |
 | `r` | `src/components/shared/saved-filters-bar/RoleCheckboxGroup.tsx` |
 | `admin` | `src/components/tributario/beneficios/BeneficiosFiscaisTab.tsx` |
@@ -5996,7 +6006,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `financeiro` | `supabase/migrations/20261214001000_aposenta_rotulos_app_role.sql` |
 | `admin` | `supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql` |
 
-## K. Testes como especificação (6888 testes em 690 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6956 testes em 697 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6079,6 +6089,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/hooks/financial/__tests__/useContasReceberPagar.test.tsx` | 19 | useContasReceber · consulta a view vw_contas_receber_painel ordenando por data_vencimento asc e primeira pagina · agrega todas as paginas: totais deixam de parar nos primeiros 1.000 titulos · passa de 20.000 titulos sem truncar: o fim vem do count do servidor … |
 | `src/lib/financeiro/__tests__/conciliacao-extrato.test.ts` | 19 | titulosCompativeis · aceita diferença de até R$ 0,05 e 5 dias · ehMesmoPagador · reconhece o cliente escrito na descrição do crédito … |
 | `src/lib/tributario/__tests__/conformidade-fiscal.test.ts` | 19 | classificarConformidade · mapeia as quatro faixas nos limites exatos · calcularConformidade — casos unitários · retorna 100 para conjunto vazio (sem obrigações, sem risco) … |
+| `supabase/functions/bitrix24-sync/index.test.ts` | 19 | 066: não lê mais BITRIX24_ACCESS_TOKEN do env · 066: getValidToken recebe e filtra a empresa · 066: token renovado guarda a empresa · 066: sem token da empresa falha com mensagem explícita … |
 | `src/components/contas-receber/__tests__/EnviarCobrancaDialog.test.tsx` | 18 | EnviarCobrancaDialog · Gap #2 - Enviar Cobrança funcional · renderiza dialog quando open=true · não renderiza quando conta é null … |
 | `src/components/reforma-tributaria/__tests__/KPIComparativo.test.tsx` | 18 | KPIComparativo · Cálculo de variação · exibe variação positiva · exibe variação negativa … |
 | `src/components/ui/__tests__/card.test.tsx` | 18 | Card · renders children · has default classes · applies custom className … |
@@ -6107,7 +6118,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/tributario/__tests__/catalogos-coerencia-iss.test.ts` | 16 | normalizarItemIss · padroniza zeros à esquerda e espaços · devolve o valor original quando o formato é inesperado · compararItensIssComCatalogo … |
 | `src/lib/tributario/__tests__/icms-overlay-mva.test.ts` | 16 | overlay de MVA/ST — validação defensiva · normaliza MVA em percentual e indexa por NCM · rejeita NCM fora do formato, MVA acima do teto e duplicidade · rejeita vínculo sem UF signatária válida … |
 | `src/lib/tributario/benchmarks/__tests__/benchmark-setorial.test.ts` | 16 | validarBenchmarkForm · aceita o mínimo (p25/mediana/p75 vazios) e normaliza vírgula, espaços e vazios · aceita faixa coerente p25 <= média <= p75 · rejeita percentuais fora de 0–100 e não numéricos … |
-| `supabase/functions/bitrix24-sync/index.test.ts` | 16 | 066: não lê mais BITRIX24_ACCESS_TOKEN do env · 066: getValidToken recebe e filtra a empresa · 066: token renovado guarda a empresa · 066: sem token da empresa falha com mensagem explícita … |
 | `scripts/security/test-index-drift.test.mjs` | 15 | produção medida em 2026-12-05 passa em todos os apelidos · apelido reprova quando o índice real muda de coluna · apelido reprova quando o índice real some · a lista de ausências só tem as FKs das migrations ainda não aplicadas … |
 | `src/components/contas-receber/__tests__/AplicarDescontoDialog.test.tsx` | 15 | AplicarDescontoDialog · Gap #12 - Aplicar desconto · renderiza dialog quando open=true · não renderiza quando conta é null … |
 | `src/components/navigation/__tests__/BackButton.test.tsx` | 15 | BackButton · renders on non-home pages · does NOT render on home page · does NOT render on /dashboard … |
@@ -6142,6 +6152,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/tributario/beneficios/__tests__/beneficio-fiscal.test.ts` | 14 | validarBeneficioForm · aceita, normaliza e converte percentual (0 a 100) para fração · percentual vazio vira null e UF vazia vira null · rejeita percentual fora de 0 a 100 e não numérico … |
 | `src/lib/tributario/catalogos/__tests__/classificacao-offline.test.ts` | 14 | pacote offline de classificacao tributaria (etapa 84) · sem rede mas com cache: serve o pacote guardado e marca offline · sem rede e sem cache: catalogo vazio, nada de cache e nada gravado · falha na fundamentacao nao regrava o cache e mantem o texto guardado … |
 | `src/lib/tributario/catalogos/__tests__/repositorio.protocolos.test.ts` | 14 | buscarAliquotasIssMunicipais · extrai o código do item do join e aceita item nulo (alíquota geral) · aceita vigência indefinida nas duas pontas · exclui registro revogado antes da referência … |
+| `src/lib/webhooks/__tests__/eventos.test.ts` | 14 | condicoesDoFiltro · sem filtro não restringe nada · traduz tipo e situação · situacaoDoEvento … |
 | `supabase/functions/sso-test-login/pipeline.test.ts` | 14 | pipeline: JIT + role por grupo (usuário não existe) · pipeline: usuário JÁ existe → não provisiona · pipeline: auto_provision_users=false bloqueia JIT com motivo · pipeline: múltiplos grupos — primeiro match vence, demais  … |
 | `supabase/functions/sync-catalogo-cclasstrib/__tests__/montar_test.ts` | 14 | normalizarData — aceita ISO valida e cai para hoje em Brasilia no resto · fracaoReducao — pontos percentuais viram fracao 0-1 · mapearCst — junta CST pelas situacoes e descarta codigo em duas situacoes · mapearCst — terceira ocorrencia nao ressuscita codigo ambiguo … |
 | `supabase/functions/sync-fundamentacao-legal/__tests__/montar_test.ts` | 14 | payload fora do contrato vira lista vazia · linha valida vai para a tabela com vigencia e versao da base · codigo fora do formato e descartado, nao gravado · pontuacao no codigo e normalizada antes da checagem de tamanho … |
@@ -6187,6 +6198,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/components/cobranca/__tests__/ParcelasAcordoDialog.test.tsx` | 11 | etapa 149 — parcelas do acordo visíveis · lista as parcelas com cabeçalho e valor formatado · avisa quando o acordo não tem parcelas em vez de quebrar · etapa 150 — registrar pagamento da parcela … |
 | `src/components/configuracoes/__tests__/RegrasBloqueioDuplicidadePanel.test.tsx` | 11 | RegrasBloqueioDuplicidadePanel · mostra as regras gravadas com campos, tempo e situação · marca regra repetida (as 4 linhas de produção são 2 regras duplicadas) · sem regra ativa avisa que vale a configuração antiga … |
 | `src/components/contabilidade/elisao/__tests__/nova-simulacao-elisao.test.tsx` | 11 | NovaSimulacaoElisaoDialog · preenche faturamento e compras com os dados reais do periodo · nao conta folha nem impostos como compras (nao geram credito de CBS/IBS) · nao soma notas de compra (sem cliente) ao faturamento … |
+| `src/components/integracoes/__tests__/WebhookReplayPanel.test.tsx` | 11 | WebhookReplayPanel · lê webhooks_log só nos status que a função aceita reenfileirar · monta o visualizador de eventos recebidos na mesma aba · mostra o motivo da restrição a quem não é admin global, em vez de fila vazia … |
 | `src/components/security/__tests__/EventosSegurancaTab.test.tsx` | 11 | EventosSegurancaTab · lista eventos com tipo, severidade, e-mail e IP, e consulta a tabela certa paginada · estado vazio explica que a tabela está vazia e que ninguém grava nela · mostra o erro da consulta e permite tentar de novo … |
 | `src/components/tributario/beneficios/__tests__/BeneficiosFiscaisTab.test.tsx` | 11 | BeneficiosFiscaisTab · lista UF, nome/código, tipo, percentual, base legal, vigência e situação · marca como inativo o benefício encerrado e não oferece encerrar de novo · mostra carregando, erro e vazio … |
 | `src/hooks/__tests__/useAcordosParcelamento.criacao.test.tsx` | 11 | criarAcordo — vencimentos e centavos · grava a primeira parcela no dia informado, não no dia anterior · divide 100,00 em 3 parcelas inteiras com a sobra nas primeiras · aplica desconto e juros em centavos e fecha o total exato … |
@@ -6196,6 +6208,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/hooks/financial/__tests__/useRiskRules.test.tsx` | 11 | useRiskRules · lê risk_rules filtrando pela empresa · não consulta sem empresa ativa · propaga o erro do banco em vez de devolver lista vazia … |
 | `src/lib/__tests__/correlation-id.test.ts` | 11 | correlation-id · CORRELATION_HEADER usa o nome padrão x-request-id · newCorrelationId aplica prefixo quando fornecido · newCorrelationId sem prefixo não contém dois-pontos como separador … |
 | `src/lib/arquitetura/__tests__/drift-imports.test.ts` | 11 | analisador de imports — primitivas · extrai imports estáticos, re-exports e imports dinâmicos · marca corretamente imports somente de tipo · resolve alias @/ e caminhos relativos, ignorando pacotes externos … |
+| `src/lib/bitrix/__tests__/estagios.test.ts` | 11 | STATUS_INTERNOS_MAPEAVEIS · usa os status de contas_receber, sem as grafias antigas · rotuloStatusInterno · traduz, sinaliza valor fora do padrão e trata vazio … |
 | `src/lib/tributario/__tests__/catalogos-painel.test.ts` | 11 | painel de catálogos fiscais · reconhece o cenário 100% coerente · aplica a regra constitucional de 7% e 12% · detecta alíquota interestadual adulterada … |
 | `src/lib/tributario/__tests__/decidir-regime.test.ts` | 11 | decidirRegime · retorna 3 cenários (Simples, Presumido, Real) · recomenda o cenário de menor carga entre os elegíveis · faturamento > R$ 4,8 mi torna Simples inelegível … |
 | `src/lib/tributario/__tests__/fpas-terceiros.test.ts` | 11 | FPAS / Terceiros por CNAE · tabela é internamente coerente (soma das parcelas = alíquota total) · divisaoCnae normaliza formatações diversas · enquadra atividades conhecidas … |
@@ -6210,7 +6223,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/components/cobranca/__tests__/ReguaEtapasEditor.test.tsx` | 10 | ReguaEtapasEditor · lista as etapas com deslocamento, template e canal · mostra a linha do tempo e o histórico · ativa/desativa a etapa pelo switch … |
 | `src/components/empresas/__tests__/EmpresaForm.test.tsx` | 10 | EmpresaForm · cadastra empresa nova convertendo percentual em fração · não envia com CNPJ e razão social vazios · edita empresa existente carregando os valores e chamando a atualização … |
 | `src/components/financeiro/__tests__/AnexoList.storage.test.tsx` | 10 | AnexoList — remoção · remove o objeto do storage usando o caminho extraído da URL · não apaga a linha quando o storage recusa a remoção · falha quando o delete do banco não atinge linha alguma … |
-| `src/components/integracoes/__tests__/WebhookReplayPanel.test.tsx` | 10 | WebhookReplayPanel · lê webhooks_log só nos status que a função aceita reenfileirar · mostra o motivo da restrição a quem não é admin global, em vez de fila vazia · reprocessa a seleção enviando os ids para webhook-replay … |
 | `src/components/layout/sidebar/__tests__/MobileBottomNav.ativo.test.tsx` | 10 | MobileBottomNav — item ativo (N-065) · rota exata marca o item como página atual · rota filha mantém o item-pai marcado, como  · nunca marca dois itens, nem duas  … |
 | `src/components/providers/__tests__/NavigationTracker.test.tsx` | 10 | NavigationTracker — restauração de scroll (N-019) · Voltar restaura a posição salva mesmo depois de a memória do módulo zerar (reload) · NavigationTracker — clique em notificação via service worker (N-186) · navega in-app para a URL da notificação, sem recarregar o documento … |
 | `src/components/security/__tests__/IpWhitelistPanel.test.tsx` | 10 | IpWhitelistPanel · lista IP, CIDR, descrição e avisa que a lista é só cadastro · mostra estado vazio · mostra erro de carregamento … |
@@ -6237,6 +6249,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `scripts/security/test-migration-ddl-silenciado.test.mjs` | 9 | migration nova com EXCEPTION ... THEN NULL em volta de CREATE INDEX reprova · migration nova com DDL dentro de DO $$ IF EXISTS (...) THEN reprova · DDL nu com IF NOT EXISTS aprova · DO $$ que só suspende trigger (caso legítimo de 20261117232000) aprova … |
 | `src/components/admin/telemetry/__tests__/TelemetryCharts.test.tsx` | 9 | TelemetryCharts · renders nothing when rows is empty · renders three chart cards when rows have data · renders without error for timeFilter=%s … |
 | `src/components/auth/__tests__/WebAuthnManager.test.tsx` | 9 | WebAuthnManager · lista a passkey com tipo e  · sem passkeys: mostra o estado vazio e desabilita o teste · erro de leitura mostra alerta com nova tentativa (e não a lista vazia) … |
+| `src/components/integracoes/__tests__/WebhookEventsPanel.test.tsx` | 9 | WebhookEventsPanel · não consulta a tabela para quem não é admin global · lista os eventos de webhook_events, mais recentes primeiro · mostra o payload formatado com o segredo mascarado … |
 | `src/components/layout/Header.test.tsx` | 9 | Header - nomes acessíveis (E-091) · idioma, tema e notificações têm aria-label e title · contagem de não lidas entra no nome do sino e numa região viva · axe: nenhum botão sem nome no Header … |
 | `src/components/layout/sidebar/sidebarNavState.test.ts` | 9 | isSidebarNavItemActive · exige hash correspondente quando o link aponta para uma âncora · mantém rotas sem hash ativas no mesmo pathname · mantém o item-pai ativo em rotas filhas (detalhe/edição) … |
 | `src/components/navigation/__tests__/UnsavedGuardProvider.test.tsx` | 9 | UnsavedGuardProvider (N-164) · estado sujo empilha a sentinela de histórico · clique em link interno é interceptado até confirmar · Voltar do browser estoura a sentinela e pede confirmação … |
@@ -6260,6 +6273,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/__tests__/sharedFiltersExport.test.ts` | 9 | sharedFiltersExport > buildBundle · constrói bundle limpo, ignorando papéis inválidos · sharedFiltersExport > parseBundle · aceita bundle válido e higieniza papéis … |
 | `src/lib/__tests__/storage-path.test.ts` | 9 | caminhoNoStorage · extrai o caminho de uma URL pública · extrai o caminho de uma URL assinada, descartando o token · decodifica nomes com espaço e acento … |
 | `src/lib/__tests__/transaction-matcher-multi.test.ts` | 9 | encontrarTodosMatches - alocação gulosa · não reutiliza lançamento já matcheado com score alto · ordena transações por valor absoluto decrescente · mantém sugestão sem consumir lançamento quando score < 80 … |
+| `src/lib/bitrix/__tests__/conexao.test.ts` | 9 | classificarConexaoBitrix · sem registro: não conectado (nunca  · token válido: conectado e operacional · dentro da janela de 5 min já conta como renovação pendente (igual à edge) … |
 | `src/lib/offline/__tests__/fiscal-cache.test.ts` | 9 | fiscal-cache · gera chave determinística e independente da ordem das propriedades · degrada com segurança quando IndexedDB não está disponível (jsdom) · vigencia do dado (etapa 85) … |
 | `src/lib/tributario/__tests__/catalogos-coerencia.test.ts` | 9 | coerência entre catálogo do banco e constantes do motor · não acusa divergência quando o catálogo espelha o código · cobre as 30 faixas (5 anexos × 6 faixas) · detecta alíquota divergente … |
 | `src/lib/tributario/__tests__/simular-presumido.test.ts` | 9 | simularPresumido · retorna inelegível quando faturamento > R$ 78mi · aplica presunção 8% comércio para empresa puramente comercial · aplica presunção 32% serviços … |
@@ -6277,6 +6291,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/components/cobranca/__tests__/PrevisaoInadimplencia.escopo.test.tsx` | 8 | PrevisaoInadimplencia — escopo por empresa · filtra contas_receber pela empresa informada · SEM empresa a consulta nao roda: pede para selecionar · historico vem em LOTE, uma consulta para todos os clientes … |
 | `src/components/cobranca/previsao/__tests__/risco.test.ts` | 8 | teveAtraso · titulo ABERTO e ja vencido conta como atraso · vencido conta, cancelado nao conta · pago depois do vencimento conta; pago antes, nao … |
 | `src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.alcada.test.tsx` | 8 | RegistrarPagamentoDialog — empresa da alcada · consulta a alcada da empresa do titulo, nao a do filtro global · registro legado sem empresa_id cai no filtro global · alcada nao lida bloqueia o pagamento … |
+| `src/components/integracoes/__tests__/BitrixConexaoStatus.test.tsx` | 8 | BitrixConexaoBadge · empresa sem [REDACTED], nunca  · token válido:  · credencial invalidada pede reconexão … |
+| `src/components/integracoes/__tests__/BitrixEstagiosPanel.test.tsx` | 8 | BitrixEstagiosPanel · lista os mapeamentos com o status interno em português · estado vazio explica o padrão WON · não renderiza nem consulta para papel sem leitura … |
 | `src/components/nfe/__tests__/sefaz-sem-metrica-fabricada.test.tsx` | 8 | painel da SEFAZ não exibe métrica fabricada (F11) · status desconhecido: banner diz  · status desconhecido:  · sem medição, os cards não mostram latência nem uptime numéricos … |
 | `src/components/nfe/__tests__/sefaz-sem-protocolo-fabricado.test.tsx` | 8 | NF-e nao anuncia ato fiscal que nao aconteceu (F12) · inutilizacao: botao desabilitado, aviso na tela e simulador nunca chamado · cancelamento: botao desabilitado e sem chamada ao simulador · contingencia: transmissao de pendentes desabilitada … |
 | `src/components/onboarding/__tests__/OnboardingTour.retomada.test.tsx` | 8 | indiceRetomada · retoma no passo seguinte ao último concluído, limitado ao último passo · OnboardingTour - retomada (N-122) · usuário novo começa do passo 0 … |
@@ -6294,13 +6310,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/arquitetura/__tests__/edge-functions-imports.test.ts` | 8 | Edge Functions — conformidade de imports Deno · encontra arquivos de função para auditar · usa uma única versão canônica de @supabase/supabase-js · não importa @supabase/supabase-js sem versão fixada … |
 | `src/lib/duplicidade/__tests__/bloqueios.test.ts` | 8 | status do bloqueio · status nulo ou desconhecido vale como aguardando revisão · rotula em PT-BR · só o bloqueio ativo pode ser resolvido … |
 | `src/lib/tributario/__tests__/catalogos-alertas.test.ts` | 8 | alertas proativos de catálogos fiscais · não gera alerta quando todos os catálogos estão coerentes · aponta o item e o campo divergentes de uma UF adulterada · sinaliza catálogo vazio como divergência crítica … |
-| `src/lib/tributario/__tests__/diagnostico-parametros.test.ts` | 8 | diagnosticarParametros · não reporta ajustes para parâmetros válidos · não reporta campos omitidos (defaults do motor não são ajustes) · reporta percentual de serviços acima de 100% como ajuste … |
-| `src/lib/tributario/__tests__/natureza-operacao.test.ts` | 8 | natureza da operação de venda pela UF do emissor e do destinatário · Brasil Marcas (SP) vendendo para SP é venda dentro do estado, CFOP 5102 · Brasil Marcas (SP) vendendo para GO é venda fora do estado, CFOP 6102 · João Batista (RR) vendendo para RR é dentro do estado — regra que o Bitrix tinha fixa … |
-| `src/lib/tributario/__tests__/prejuizo-fiscal-trava-30.test.ts` | 8 | Trava dos 30% na compensação de prejuízos (Lei 9.065/95, arts. 15 e 16) · limita a compensação a 30% do lucro do período · compensa integralmente quando o estoque é menor que a trava · não compensa em período com prejuízo e acumula ao estoque … |
-| `src/lib/tributario/__tests__/rejeicoes-auditoria.test.ts` | 8 | rejeicoes-auditoria · normaliza rejeições dos quatro overlays com campo e motivo · classifica duplicidade como atenção e o restante como crítico · aceita entrada parcial sem quebrar … |
-| `src/lib/tributario/__tests__/sublimite-iss-retido.test.ts` | 8 | Sublimite estadual e ISS retido no Simples Nacional · não altera o DAS quando o RBT12 está abaixo do sublimite · retira ICMS do DAS quando o RBT12 supera o sublimite (comércio) · retira ISS do DAS quando o RBT12 supera o sublimite (serviços Anexo III) … |
-| `src/pages/auth/__tests__/CorporateOnboardingAudit.test.tsx` | 8 | useSsoOnboardingAudit · payload por cenário em /auth/corporate · domínio sem providers: registra domain_resolved com domain e providers_count=0 · password_fallback_used após domínio sem providers carrega o domain no contexto · domínio com 1 provider sem force: domain_resolved tem providers_count=1 e force_sso=false … |
-| … +390 linhas — lista completa em `context.json` | | |
+| … +397 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6924,4 +6934,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Verifica se já existe regra com mesmo padrão; se sim, incrementa vezes_aplicada. | `src/hooks/useRegrasConciliacao.ts` |
 | Retorna a regra mais relevante, se houver. | `src/hooks/useRegrasConciliacao.ts` |
 | envio em diante (a edge reprograma com a mesma regra: | `src/hooks/useRelatoriosTributariosAgendados.ts` |
-| … +789 linhas — lista completa em `context.json` | |
+| … +790 linhas — lista completa em `context.json` | |

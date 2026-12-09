@@ -4295,6 +4295,7 @@
     "useAtualizarEtapaRegua",
     "useAtualizarRegraDuplicidade",
     "useAuth",
+    "useBitrixConexao",
     "useCallback",
     "useCentrosCusto",
     "useCentrosCustoSelect",
@@ -4376,6 +4377,7 @@
     "useAtualizarEtapaRegua",
     "useAtualizarRegraDuplicidade",
     "useAuth",
+    "useBitrixConexao",
     "useCentrosCusto",
     "useCentrosCustoSelect",
     "useConfiguracaoDuplicidadeAtiva",
@@ -4482,6 +4484,7 @@
    ],
    "edges": [
     "analyze-document",
+    "bitrix24-sync",
     "get-vapid-key",
     "open-finance",
     "processar-fila-cobrancas",
@@ -4499,7 +4502,7 @@
     "list",
     "progressbar"
    ],
-   "arquivos_puxados": 102
+   "arquivos_puxados": 105
   },
   {
    "protegida": true,
@@ -7011,6 +7014,7 @@
    "redireciona": null,
    "hooks": [
     "useAuth",
+    "useBitrixConexao",
     "useCallback",
     "useContext",
     "useEffect",
@@ -7028,21 +7032,25 @@
    ],
    "hooks_locais": [
     "useAuth",
+    "useBitrixConexao",
     "useOpenFinance",
     "useUrlTab"
    ],
    "tabelas": [
+    "bitrix24_stage_mappings",
     "bitrix_webhook_events",
     "contas_bancarias",
     "frontend_error_logs",
     "frontend_performance_logs",
     "open_finance_consents",
+    "webhook_events",
     "webhook_simulation_results",
     "webhook_simulation_runs",
     "webhooks_log"
    ],
    "rpcs": [],
    "edges": [
+    "bitrix24-sync",
     "bitrix24-webhook",
     "open-finance",
     "webhook-replay",
@@ -7055,9 +7063,11 @@
     "admin",
     "alert",
     "button",
+    "financeiro",
+    "operacional",
     "progressbar"
    ],
-   "arquivos_puxados": 41
+   "arquivos_puxados": 49
   },
   {
    "protegida": true,

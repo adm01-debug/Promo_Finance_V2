@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "78b74e2fdc44be022f3796888e5fdb1894d850c4",
+  "commit": "9541d9fd5c3c69733a571a4fbfe76dfaf823bc9e",
   "branch": "main",
-  "data_commit": "2026-12-09T12:55:49Z",
+  "data_commit": "2026-12-09T13:34:38Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "9541d9f",
+    "data": "2026-12-09",
+    "assunto": "feat: eventos de webhook, mapeamento de etapas e status real do Bitrix24 (#862)"
+   },
    {
     "sha": "78b74e2",
     "data": "2026-12-09",
@@ -126,25 +131,20 @@
     "sha": "e97d743",
     "data": "2026-12-08",
     "assunto": "fix(migrations): renumera 3 migrations fora de ordem após o máximo do ledger de produção (#839)"
-   },
-   {
-    "sha": "b64a735",
-    "data": "2026-12-08",
-    "assunto": "fix(contas-pagar): fecha as sete revisoes do RB-009 e valida o envelope pelo promo-tarefas 0.4.0 (#836)"
    }
   ],
-  "arquivos_mudados_7d": 938,
+  "arquivos_mudados_7d": 957,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
     "mudancas": 266
    },
    {
-    "pasta": "src/components/contabilidade",
-    "mudancas": 189
+    "pasta": "supabase/functions/_shared",
+    "mudancas": 191
    },
    {
-    "pasta": "supabase/functions/_shared",
+    "pasta": "src/components/contabilidade",
     "mudancas": 189
    },
    {
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4965,
-  "arquivos_codigo": 3195,
-  "linhas_codigo": 554687,
+  "arquivos_total": 4981,
+  "arquivos_codigo": 3210,
+  "linhas_codigo": 556693,
   "rotas": 133,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
-  "modulos": 137,
-  "componentes": 1072,
-  "hooks": 333,
+  "modulos": 139,
+  "componentes": 1075,
+  "hooks": 334,
   "edge_functions": 122,
   "tabelas": 338,
-  "migrations": 1218,
+  "migrations": 1219,
   "cron_jobs": 35,
-  "testes": 893,
+  "testes": 900,
   "workflows": 20,
   "scripts": 134,
   "docs_md": 245
@@ -556,7 +556,7 @@
   },
   "scripts/ci": {
    "arquivos": 30,
-   "linhas": 8106
+   "linhas": 8109
   },
   "scripts/data": {
    "arquivos": 3,
@@ -695,8 +695,8 @@
    "linhas": 190
   },
   "src/components": {
-   "arquivos": 1199,
-   "linhas": 197984
+   "arquivos": 1205,
+   "linhas": 199189
   },
   "src/config": {
    "arquivos": 3,
@@ -707,8 +707,8 @@
    "linhas": 712
   },
   "src/hooks": {
-   "arquivos": 453,
-   "linhas": 65677
+   "arquivos": 454,
+   "linhas": 65713
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -719,8 +719,8 @@
    "linhas": 20884
   },
   "src/lib": {
-   "arquivos": 560,
-   "linhas": 79078
+   "arquivos": 567,
+   "linhas": 79735
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -728,7 +728,7 @@
   },
   "src/pages": {
    "arquivos": 318,
-   "linhas": 52538
+   "linhas": 52548
   },
   "src/routes": {
    "arquivos": 19,
@@ -743,8 +743,8 @@
    "linhas": 1096
   },
   "supabase/functions": {
-   "arquivos": 379,
-   "linhas": 73537
+   "arquivos": 380,
+   "linhas": 73632
   },
   "supabase/tests": {
    "arquivos": 2,
@@ -801,12 +801,12 @@
    "linhas": 1198
   },
   {
-   "arquivo": "supabase/functions/bling-proxy/index.ts",
-   "linhas": 1134
+   "arquivo": "supabase/functions/bitrix24-sync/index.ts",
+   "linhas": 1157
   },
   {
-   "arquivo": "supabase/functions/bitrix24-sync/index.ts",
-   "linhas": 1114
+   "arquivo": "supabase/functions/bling-proxy/index.ts",
+   "linhas": 1134
   },
   {
    "arquivo": "supabase/functions/_shared/sql-write-guard.ts",
@@ -866,7 +866,7 @@
   }
  ],
  "qualidade": {
-  "any": 413,
+  "any": 414,
   "console_log": 249,
   "ts_ignore": 2,
   "eslint_disable": 1,

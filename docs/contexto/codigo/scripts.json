@@ -217,7 +217,7 @@
   {
    "arquivo": "scripts/ci/check-colunas-select.mjs",
    "descricao": "* Gate: nenhuma coluna inexistente em `.select()` / `.order()`.",
-   "linhas": 226,
+   "linhas": 229,
    "env": [],
    "npm_scripts": [],
    "workflows": [

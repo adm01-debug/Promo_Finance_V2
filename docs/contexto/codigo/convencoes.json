@@ -6,22 +6,22 @@
    "src/pages (130)"
   ],
   "componentes": [
-   "src/components (847)",
+   "src/components (850)",
    "src/pages (218)",
    "src/hooks (3)"
   ],
   "hooks": [
-   "src/hooks (295)",
+   "src/hooks (296)",
    "src/components (28)",
    "src/pages (6)"
   ],
   "servicos_logica": [
-   "src/lib (318)",
+   "src/lib (321)",
    "scripts/graphify (7)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (598)",
+   "co-localizado (__tests__) (605)",
    "outro (142)",
    "co-localizado (*.test) (105)"
   ],
@@ -41,13 +41,13 @@
  "nomenclatura": {
   "componentes": "PascalCase (91%)",
   "hooks": "use + PascalCase",
-  "servicos": "kebab-case (51%)",
+  "servicos": "kebab-case (50%)",
   "edge_functions": "kebab-case (99%)",
   "tabelas": "snake_case (80%)"
  },
  "barrels_index": 42,
  "extensao_componentes": [
-  ".tsx (1072)"
+  ".tsx (1075)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: eventos de webhook, mapeamento de etapas e status real do Bitrix24 (#862)",
    "fix(auth): troca de empresa no commit do login não se perde (E-032) (#871)",
    "chore(ci): inclui observabilidade-banco na lista do deploy controlado (#869)",
    "fix: baseline do gate #26 reflete 277 funções em produção (migration do barramento de eventos) (#870)",
-   "feat: passkeys (WebAuthn) e sessões MFA ligadas ponta a ponta (#854)",
-   "feat: painel de observabilidade do banco (baseline de queries, RPC, exceções de índices) (#855)"
+   "feat: passkeys (WebAuthn) e sessões MFA ligadas ponta a ponta (#854)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

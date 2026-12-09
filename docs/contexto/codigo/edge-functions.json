@@ -87,6 +87,7 @@
   "supabase/functions/_shared/asaas-config_test.ts",
   "supabase/functions/_shared/auth-guard.ts",
   "supabase/functions/_shared/auth-guard_test.ts",
+  "supabase/functions/_shared/bitrix-estagios.ts",
   "supabase/functions/_shared/carga-tributaria.test.ts",
   "supabase/functions/_shared/carga-tributaria.ts",
   "supabase/functions/_shared/cnae.ts",
@@ -560,12 +561,13 @@
    "nome": "bitrix24-sync",
    "entrada": "supabase/functions/bitrix24-sync/index.ts",
    "arquivos": 1,
-   "linhas": 1114,
+   "linhas": 1157,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
    ],
    "tabelas": [
+    "bitrix24_stage_mappings",
     "bitrix_field_mappings",
     "bitrix_oauth_tokens",
     "bitrix_sync_logs",
@@ -586,6 +588,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "alertas-integracao.ts",
+    "bitrix-estagios.ts",
     "cors.ts",
     "edge-observability.ts",
     "empresa-usuario.ts",
@@ -596,6 +599,7 @@
    ],
    "chamada_pelo_front": [
     "src/hooks/useBitrix24.ts",
+    "src/hooks/useBitrixConexao.ts",
     "src/hooks/useBoletos.ts",
     "src/hooks/useOportunidadesElisao.ts"
    ],
