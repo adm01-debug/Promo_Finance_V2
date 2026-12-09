@@ -31,6 +31,56 @@ describe('Barcode Parser', () => {
       expect(r.tipo).toBe('convenio');
     });
 
+    describe('convênio / concessionária (48 dígitos, FEBRABAN)', () => {
+      // Gerados com os DVs por bloco e geral (mod10 para identificador 6/7,
+      // mod11 para 8/9) sobre o mesmo campo livre.
+      const MOD10_EFETIVO = '836700000018234512345674890123456786901234567898';
+      const MOD11_EFETIVO = '828800000006999012345675890123456785901234567894';
+      const MOD10_REFERENCIA = '837500000018234512345674890123456786901234567898';
+
+      it('lê valor e segmento de um convênio válido (mod10)', () => {
+        const r = parseBoleto(MOD10_EFETIVO);
+        expect(r.tipo).toBe('convenio');
+        expect(r.valido).toBe(true);
+        expect(r.erros).toEqual([]);
+        expect(r.valor).toBe(123.45);
+        expect(r.banco).toBe('Energia elétrica e gás');
+        expect(r.codigoBanco).toBe('');
+        expect(r.codigoBarras).toHaveLength(44);
+      });
+
+      it('valida DV por mod11 e lê o valor em centavos', () => {
+        const r = parseBoleto(MOD11_EFETIVO);
+        expect(r.valido).toBe(true);
+        expect(r.valor).toBe(99.9);
+        expect(r.banco).toBe('Saneamento');
+      });
+
+      it('identificador 7/9 é valor de referência: não vira dinheiro', () => {
+        const r = parseBoleto(MOD10_REFERENCIA);
+        expect(r.valido).toBe(true);
+        expect(r.valor).toBe(0);
+      });
+
+      it('aceita a linha digitável formatada com pontos e hífens', () => {
+        const formatada = MOD10_EFETIVO.replace(/(\d{11})(\d)/g, '$1-$2 ').trim();
+        expect(parseBoleto(formatada).valor).toBe(123.45);
+      });
+
+      it('dígito alterado reprova o DV do bloco', () => {
+        const adulterado = MOD10_EFETIVO.slice(0, 20) + '9' + MOD10_EFETIVO.slice(21);
+        const r = parseBoleto(adulterado);
+        expect(r.valido).toBe(false);
+        expect(r.erros.join(' ')).toMatch(/Dígito verificador/);
+      });
+
+      it('não confunde com o layout bancário (sem banco 836, sem data)', () => {
+        const r = parseBoleto(MOD10_EFETIVO);
+        expect(r.banco).not.toMatch(/Banco 836/);
+        expect(r.dataVencimento).toBeNull();
+      });
+    });
+
     it('extrai código do banco', () => {
       const codigo = '23790000000000000000000000000000000000000000';
       const r = parseBoleto(codigo);
