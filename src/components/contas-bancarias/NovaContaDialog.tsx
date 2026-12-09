@@ -20,6 +20,7 @@ import { Plus } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { useQueryClient } from '@tanstack/react-query';
+import { codigoCompe } from '@/lib/bancos/codigo-compe';
 
 interface Empresa {
   id: string;
@@ -50,12 +51,18 @@ export function NovaContaDialog({ open, onOpenChange, empresas, bancos }: Props)
       return;
     }
 
+    const codigoBanco = codigoCompe(banco);
+    if (!codigoBanco) {
+      toast.error(`Banco sem código COMPE cadastrado: ${banco}`);
+      return;
+    }
+
     setLoading(true);
     try {
       const { error } = await supabase.from('contas_bancarias').insert({
         empresa_id: empresaId,
         banco,
-        codigo_banco: '000', // Valor padrão ou derivado
+        codigo_banco: codigoBanco,
         agencia,
         conta,
         tipo_conta: tipo,
