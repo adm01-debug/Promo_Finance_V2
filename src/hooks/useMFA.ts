@@ -3,6 +3,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from './useAuth';
 import { toast } from 'sonner';
 import { logger } from '@/lib/logger';
+import { registrarSessaoMfa } from '@/lib/mfa-sessoes';
 
 interface MFAFactor {
   id: string;
@@ -110,6 +111,7 @@ export function useMFA() {
         throw verifyError;
       }
 
+      await registrarSessaoMfa(enrollmentData.factorId);
       toast.success('MFA ativado com sucesso!');
       setEnrollmentData(null);
       await fetchFactors();
@@ -167,6 +169,7 @@ export function useMFA() {
         throw verifyError;
       }
 
+      await registrarSessaoMfa(factorId);
       return true;
     } catch (error: unknown) {
       logger.error('[useMFA] Erro na verificação:', error);

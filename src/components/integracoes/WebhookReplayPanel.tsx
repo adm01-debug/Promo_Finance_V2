@@ -47,6 +47,7 @@ import {
 import { Skeleton } from '@/components/ui/skeleton';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
+import { WebhookEventsPanel } from '@/components/integracoes/WebhookEventsPanel';
 import { invokeEdge } from '@/lib/edge-function-error';
 import { cn } from '@/lib/utils';
 
@@ -103,7 +104,20 @@ function dataCurta(iso: string | null): string {
   return d.toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
 }
 
+/**
+ * Aba "Reprocessar": fila de falhas (`webhooks_log`) + visualizador dos eventos
+ * recebidos (`webhook_events`, só admin global — ver WebhookEventsPanel).
+ */
 export function WebhookReplayPanel() {
+  return (
+    <div className="space-y-6">
+      <FilaFalhasWebhook />
+      <WebhookEventsPanel />
+    </div>
+  );
+}
+
+function FilaFalhasWebhook() {
   // `webhook-replay` valida `has_role(auth.uid(), 'admin')` e devolve 403 para
   // qualquer outro papel (index.ts:45-50) — o mesmo papel GLOBAL que a RLS de
   // `webhooks_log` usa. `role` do AuthProvider é o papel global; `isAdmin`

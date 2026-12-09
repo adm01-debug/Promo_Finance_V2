@@ -34,6 +34,7 @@ import type { ConciliacaoFilterState } from '@/components/conciliacao/Conciliaca
 import { useEffect, useMemo, useState } from 'react';
 import { ExtratoBancarioPanel } from '@/components/conciliacao/ExtratoBancarioPanel';
 import { SessoesConciliacaoPanel } from '@/components/conciliacao/SessoesConciliacaoPanel';
+import { SessoesConciliacaoHistorico } from '@/components/conciliacao/SessoesConciliacaoHistorico';
 import { useConciliacaoPage } from '@/hooks/useConciliacaoPage';
 import { useHighlightFromUrl } from '@/hooks/useHighlightFromUrl';
 import { containerVariants, itemVariants } from './conciliacao-variants';
@@ -280,7 +281,8 @@ export default function Conciliacao() {
           <TabsContent value="extrato" className="mt-4">
             <ExtratoBancarioPanel contaBancariaId={selectedBanco} />
           </TabsContent>
-          <TabsContent value="sessoes" className="mt-4">
+          <TabsContent value="sessoes" className="mt-4 space-y-6">
+            <SessoesConciliacaoHistorico />
             <SessoesConciliacaoPanel />
           </TabsContent>
           <TabsContent value="divergencias" className="mt-4">
