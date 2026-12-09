@@ -31,7 +31,7 @@ describe('executar-regua-cobranca — usa o template real', () => {
 
   it('carrega o template em cada envio (chamada real, não código morto)', () => {
     expect(fonte).toMatch(
-      /const template = await carregarTemplate\(\s*supabase,\s*origem\.empresaId,\s*origem\.etapa,\s*canal\s*\)/
+      /origem\.template \?\? \(await carregarTemplate\(\s*supabase,\s*origem\.empresaId,\s*origem\.etapa,\s*canal\s*\)\)/
     );
   });
 
@@ -61,7 +61,9 @@ describe('executar-regua-cobranca — usa o template real', () => {
   });
 
   it('recebe empresa e etapa de cada envio (não usa template global)', () => {
-    expect(fonte).toContain('origem: { empresaId: string; etapa: string }');
+    expect(fonte).toContain(
+      'origem: { empresaId: string; etapa: string; template?: TemplateCobranca | null }'
+    );
     expect(fonte).toContain('empresaId: regra.empresa_id');
   });
 });
