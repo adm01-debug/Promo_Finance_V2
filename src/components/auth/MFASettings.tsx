@@ -8,6 +8,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useMFA } from '@/hooks/useMFA';
 import { useSessions } from '@/hooks/useSessions';
 import { TwoFactorSetup } from './TwoFactorSetup';
+import { MfaSessoesPanel } from './MfaSessoesPanel';
+import { WebAuthnManager } from './WebAuthnManager';
 import { IpMaskToggle } from '@/components/admin/IpMaskToggle';
 import { useIpMaskPreference } from '@/hooks/useIpMaskPreference';
 import { maskIp } from '@/lib/ip-mask';
@@ -210,6 +212,10 @@ export function MFASettings() {
               </CardContent>
             </Card>
           )}
+          <div className="mt-6 space-y-6">
+            <MfaSessoesPanel fatores={factors} />
+            <WebAuthnManager />
+          </div>
         </TabsContent>
 
         <TabsContent value="sessions" className="mt-4">
