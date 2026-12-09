@@ -88,6 +88,80 @@ function calculaModulo11(bloco: string): number {
 }
 
 /**
+ * Módulo 11 do convênio/arrecadação (FEBRABAN): pesos 2..9 da direita para a
+ * esquerda; resto 0 ou 1 → DV 0; senão DV = 11 − resto. Diferente do módulo 11
+ * do boleto bancário, que devolve 1 nesses casos.
+ */
+function calculaModulo11Convenio(bloco: string): number {
+  let soma = 0;
+  let peso = 2;
+  for (let i = bloco.length - 1; i >= 0; i--) {
+    soma += parseInt(bloco[i]) * peso;
+    peso = peso === 9 ? 2 : peso + 1;
+  }
+  const resto = soma % 11;
+  return resto === 0 || resto === 1 ? 0 : 11 - resto;
+}
+
+const SEGMENTOS_CONVENIO: Record<string, string> = {
+  '1': 'Prefeituras',
+  '2': 'Saneamento',
+  '3': 'Energia elétrica e gás',
+  '4': 'Telecomunicações',
+  '5': 'Órgãos governamentais',
+  '6': 'Carnês e assemelhados',
+  '7': 'Multas de trânsito',
+  '9': 'Uso exclusivo do banco',
+};
+
+/**
+ * Boleto de convênio/concessionária (48 dígitos): 4 blocos de 11 dígitos + 1 DV
+ * cada. Os 44 dígitos sem os DVs dos blocos formam o código de barras:
+ * produto(1)=8, segmento(1), identificador(1: 6/7 → mod10, 8/9 → mod11),
+ * DV geral(1), valor(11, centavos) e campo livre.
+ * Identificador 6/8 = valor efetivo; 7/9 = valor de referência (não é moeda).
+ */
+function parseConvenio(limpo: string, linhaDigitavel: string): DadosBoleto {
+  const erros: string[] = [];
+  const blocos = [0, 12, 24, 36].map((i) => limpo.substring(i, i + 12));
+  const identificador = limpo[2];
+  const usaMod10 = identificador === '6' || identificador === '7';
+  const usaMod11 = identificador === '8' || identificador === '9';
+  const calcDv = usaMod10 ? calculaModulo10 : calculaModulo11Convenio;
+
+  if (limpo[0] !== '8') erros.push('Convênio deve começar com 8');
+  if (!usaMod10 && !usaMod11) erros.push('Identificador de valor/módulo inválido');
+
+  const codigoBarras = blocos.map((b) => b.substring(0, 11)).join('');
+
+  if (usaMod10 || usaMod11) {
+    blocos.forEach((bloco, i) => {
+      if (calcDv(bloco.substring(0, 11)) !== parseInt(bloco[11])) {
+        erros.push(`Dígito verificador do bloco ${i + 1} inválido`);
+      }
+    });
+    const dvGeral = parseInt(codigoBarras[3]);
+    const semDv = codigoBarras.substring(0, 3) + codigoBarras.substring(4);
+    if (calcDv(semDv) !== dvGeral) erros.push('Dígito verificador geral inválido');
+  }
+
+  const valorEfetivo = identificador === '6' || identificador === '8';
+  const valor = valorEfetivo ? parseInt(codigoBarras.substring(4, 15)) / 100 : 0;
+
+  return {
+    codigoBarras,
+    linhaDigitavel,
+    valor,
+    dataVencimento: null,
+    banco: SEGMENTOS_CONVENIO[limpo[1]] ?? `Convênio (segmento ${limpo[1]})`,
+    codigoBanco: '',
+    tipo: 'convenio',
+    valido: erros.length === 0,
+    erros,
+  };
+}
+
+/**
  * Converte fator de vencimento para data
  * O fator 1000 = 03/07/2000
  */
@@ -207,7 +281,6 @@ export function parseBoleto(codigo: string): DadosBoleto {
 
   let codigoBarras = '';
   let linhaDigitavel = '';
-  let tipo: 'bancario' | 'convenio' = 'bancario';
 
   // Detectar tipo de código
   if (limpo.length === 44) {
@@ -227,10 +300,9 @@ export function parseBoleto(codigo: string): DadosBoleto {
       erros.push('Não foi possível converter para código de barras');
     }
   } else if (limpo.length === 48) {
-    // Linha digitável de convênio/concessionária
-    tipo = 'convenio';
-    linhaDigitavel = codigo;
-    codigoBarras = limpo; // Para convênio, tratamento diferente
+    // Linha digitável de convênio/concessionária: layout próprio (FEBRABAN),
+    // sem banco/fator de vencimento — não passa pela leitura bancária abaixo.
+    return parseConvenio(limpo, codigo);
   } else {
     erros.push(`Código inválido: esperado 44, 47 ou 48 dígitos, recebido ${limpo.length}`);
     return {
@@ -277,7 +349,7 @@ export function parseBoleto(codigo: string): DadosBoleto {
     dataVencimento,
     banco,
     codigoBanco,
-    tipo,
+    tipo: 'bancario',
     valido: erros.length === 0,
     erros,
   };
