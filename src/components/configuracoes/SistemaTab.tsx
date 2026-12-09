@@ -13,6 +13,7 @@ import {
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import { BitrixConexaoBadge } from '@/components/integracoes/BitrixConexaoStatus';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { useTheme } from '@/components/theme/ThemeContext';
@@ -267,9 +268,7 @@ export function SistemaTab({ preferencias, onPreferenciasChange, onSave }: Siste
                   <p className="text-xs text-muted-foreground">Sincronização bidirecional</p>
                 </div>
               </div>
-              <Badge variant="default" className="bg-success">
-                Conectado
-              </Badge>
+              <BitrixConexaoBadge />
             </div>
             <div className="flex items-center justify-between p-3 rounded-lg bg-muted/50">
               <div className="flex items-center gap-3">

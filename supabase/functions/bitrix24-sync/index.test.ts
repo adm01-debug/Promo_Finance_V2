@@ -145,6 +145,29 @@ Deno.test('185: chamada ao Bitrix tem timeout, circuit breaker e checa response.
   );
 });
 
+Deno.test('connection_status: responde só metadados, nunca o token', () => {
+  const trecho = FONTE.slice(FONTE.indexOf('async function statusConexao'));
+  const corpo = trecho.slice(0, trecho.indexOf('async function getValidToken'));
+  assertEquals(corpo.includes(".eq('empresa_id', empresaId)"), true);
+  assertEquals(corpo.includes('tem_access_token: !!data?.access_token'), true);
+  assertEquals(corpo.includes('tem_refresh_token: !!data?.refresh_token'), true);
+  // o valor do token não pode sair em nenhuma propriedade devolvida
+  assertEquals(/:\s*data\??\.(access|refresh)_token/.test(corpo), false);
+});
+
+Deno.test('connection_status: atende antes de getValidToken (sem refresh por consulta)', () => {
+  const posStatus = FONTE.indexOf("if (action === 'connection_status')");
+  const posToken = FONTE.indexOf('const accessToken = await getValidToken(supabase, empresaId)');
+  assertEquals(posStatus > -1, true);
+  assertEquals(posStatus < posToken, true);
+});
+
+Deno.test('exportação de pagamento usa a etapa mapeada, com WON de padrão', () => {
+  assertEquals(FONTE.includes("resolverEstagioParaStatus(mapeamentosEtapa, 'pago', 'WON')"), true);
+  assertEquals(FONTE.includes('STAGE_ID: etapaPago'), true);
+  assertEquals(FONTE.includes("STAGE_ID: 'WON'"), false);
+});
+
 Deno.test('185: 502 com corpo HTML vira erro estruturado, nao excecao de JSON', async () => {
   const original = globalThis.fetch;
   globalThis.fetch = (() =>

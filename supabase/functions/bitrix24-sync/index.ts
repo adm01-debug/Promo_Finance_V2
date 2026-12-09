@@ -18,6 +18,7 @@ import {
 } from '../_shared/resilience.ts';
 import { resolverEmpresaDoUsuario } from '../_shared/empresa-usuario.ts';
 import { criarAlerta } from '../_shared/alertas-integracao.ts';
+import { resolverEstagioParaStatus } from '../_shared/bitrix-estagios.ts';
 const log = createLogger('bitrix24-sync');
 const OAUTH_TOKEN_TIMEOUT_MS = 10000;
 
@@ -36,6 +37,7 @@ interface SyncRequest {
     | 'sync_companies'
     | 'export_payment_status'
     | 'test_connection'
+    | 'connection_status'
     | 'refresh_token'
     | 'sync_elisao_task'
     | 'sync_boleto';
@@ -45,6 +47,33 @@ interface SyncRequest {
 const BITRIX_DOMAIN = Deno.env.get('BITRIX24_DOMAIN');
 const CLIENT_ID = Deno.env.get('BITRIX24_CLIENT_ID');
 const CLIENT_SECRET = Deno.env.get('BITRIX24_CLIENT_SECRET');
+
+/**
+ * Metadados da conexão da empresa para a tela. `bitrix_oauth_tokens` só é
+ * legível por service_role, então a tela pergunta aqui; os tokens em si nunca
+ * saem: só booleanos de presença e datas.
+ */
+async function statusConexao(supabase: any, empresaId: string) {
+  const { data, error } = await supabase
+    .from('bitrix_oauth_tokens')
+    .select(
+      'access_token, refresh_token, expires_at, invalidado_em, invalidado_motivo, domain, scope, updated_at'
+    )
+    .eq('empresa_id', empresaId)
+    .maybeSingle();
+  if (error) throw new Error(`Falha ao ler a conexão do Bitrix24: ${error.message}`);
+  return {
+    existe: !!data,
+    tem_access_token: !!data?.access_token,
+    tem_refresh_token: !!data?.refresh_token,
+    expires_at: data?.expires_at ?? null,
+    invalidado_em: data?.invalidado_em ?? null,
+    invalidado_motivo: data?.invalidado_motivo ?? null,
+    domain: data?.domain ?? null,
+    scope: data?.scope ?? null,
+    atualizado_em: data?.updated_at ?? null,
+  };
+}
 
 async function getValidToken(supabase: any, empresaId: string): Promise<string> {
   // Credencial da empresa do chamador: service_role ignora RLS, então o filtro
@@ -776,15 +805,22 @@ async function exportPaymentStatus(
     // backoff exponencial enxergar o limite; esgotadas as tentativas, o lote
     // para em vez de martelar conta por conta (etapa 074).
     let abortadoPorLimite = false;
+    // Etapa que representa "pago" no Bitrix: a configurada em
+    // bitrix24_stage_mappings (tela Integrações > Bitrix24); sem mapeamento,
+    // mantém o WON de antes. A tabela é global (sem empresa_id).
+    const { data: mapeamentosEtapa } = await supabase
+      .from('bitrix24_stage_mappings')
+      .select('bitrix_stage_id, lalamove_status, created_at');
+    const etapaPago = resolverEstagioParaStatus(mapeamentosEtapa, 'pago', 'WON');
     for (const conta of contasPagas || []) {
       try {
         await withRetry(
           async () => {
-            // Update deal stage in Bitrix to "WON"
+            // Update deal stage in Bitrix para a etapa de "pago" (padrão WON)
             const result = await callBitrixAPI('crm.deal.update', accessToken, {
               id: conta.bitrix_deal_id,
               fields: {
-                STAGE_ID: 'WON',
+                STAGE_ID: etapaPago,
                 COMMENTS: `Pagamento recebido em ${
                   conta.data_recebimento || new Date().toISOString().split('T')[0]
                 }`,
@@ -1064,6 +1100,13 @@ serve(
 
         // Get valid Bitrix token da empresa do chamador
         const empresaId = await resolverEmpresaDoUsuario(supabase, user.id);
+        if (action === 'connection_status') {
+          // Antes de getValidToken: empresa sem token recebe { existe: false },
+          // não o erro "não conectado" — e nunca dispara refresh só por consulta.
+          return new Response(JSON.stringify(await statusConexao(supabase, empresaId)), {
+            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+          });
+        }
         const accessToken = await getValidToken(supabase, empresaId);
 
         let result;
