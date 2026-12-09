@@ -156,13 +156,6 @@ export type Database = {
             foreignKeyName: "acoes_recomendadas_empresa_id_fkey"
             columns: ["empresa_id"]
             isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "acoes_recomendadas_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
             referencedRelation: "vw_saldos_contas"
             referencedColumns: ["empresa_id"]
           },
@@ -278,13 +271,6 @@ export type Database = {
             columns: ["empresa_id"]
             isOneToOne: false
             referencedRelation: "vw_fluxo_caixa"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "acordos_parcelamento_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
             referencedColumns: ["empresa_id"]
           },
           {
@@ -408,13 +394,6 @@ export type Database = {
             foreignKeyName: "alert_configurations_empresa_id_fkey"
             columns: ["empresa_id"]
             isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "alert_configurations_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
             referencedRelation: "vw_saldos_contas"
             referencedColumns: ["empresa_id"]
           },
@@ -490,13 +469,6 @@ export type Database = {
             columns: ["empresa_id"]
             isOneToOne: false
             referencedRelation: "vw_fluxo_caixa"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "alertas_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
             referencedColumns: ["empresa_id"]
           },
           {
@@ -654,13 +626,6 @@ export type Database = {
             foreignKeyName: "alertas_tributarios_empresa_id_fkey"
             columns: ["empresa_id"]
             isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "alertas_tributarios_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
             referencedRelation: "vw_saldos_contas"
             referencedColumns: ["empresa_id"]
           },
@@ -730,13 +695,6 @@ export type Database = {
             columns: ["empresa_id"]
             isOneToOne: false
             referencedRelation: "vw_fluxo_caixa"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "alerts_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
             referencedColumns: ["empresa_id"]
           },
           {
@@ -1120,13 +1078,6 @@ export type Database = {
             foreignKeyName: "analises_credito_empresa_id_fkey"
             columns: ["empresa_id"]
             isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "analises_credito_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
             referencedRelation: "vw_saldos_contas"
             referencedColumns: ["empresa_id"]
           },
@@ -1461,13 +1412,6 @@ export type Database = {
             foreignKeyName: "api_keys_empresa_id_fkey"
             columns: ["empresa_id"]
             isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "api_keys_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
             referencedRelation: "vw_saldos_contas"
             referencedColumns: ["empresa_id"]
           },
@@ -1718,13 +1662,6 @@ export type Database = {
             foreignKeyName: "apuracoes_irpj_csll_empresa_id_fkey"
             columns: ["empresa_id"]
             isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "apuracoes_irpj_csll_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
             referencedRelation: "vw_saldos_contas"
             referencedColumns: ["empresa_id"]
           },
@@ -1878,13 +1815,6 @@ export type Database = {
             columns: ["empresa_id"]
             isOneToOne: false
             referencedRelation: "vw_fluxo_caixa"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "apuracoes_tributarias_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
             referencedColumns: ["empresa_id"]
           },
           {
@@ -2118,13 +2048,6 @@ export type Database = {
             columns: ["empresa_id"]
             isOneToOne: false
             referencedRelation: "vw_fluxo_caixa"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "asaas_payment_links_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
             referencedColumns: ["empresa_id"]
           },
           {
@@ -2366,9 +2289,12 @@ export type Database = {
         Row: {
           asaas_id: string | null
           chave_pix: string | null
+          conta_pagar_id: string | null
           created_at: string
           descricao: string | null
           empresa_id: string | null
+          fornecedor_chave_pix_id: string | null
+          fornecedor_id: string | null
           id: string
           idempotency_key: string | null
           metadata: Json | null
@@ -2383,9 +2309,12 @@ export type Database = {
         Insert: {
           asaas_id?: string | null
           chave_pix?: string | null
+          conta_pagar_id?: string | null
           created_at?: string
           descricao?: string | null
           empresa_id?: string | null
+          fornecedor_chave_pix_id?: string | null
+          fornecedor_id?: string | null
           id?: string
           idempotency_key?: string | null
           metadata?: Json | null
@@ -2399,9 +2328,12 @@ export type Database = {
         Update: {
           asaas_id?: string | null
           chave_pix?: string | null
+          conta_pagar_id?: string | null
           created_at?: string
           descricao?: string | null
           empresa_id?: string | null
+          fornecedor_chave_pix_id?: string | null
+          fornecedor_id?: string | null
           id?: string
           idempotency_key?: string | null
           metadata?: Json | null
@@ -2412,7 +2344,36 @@ export type Database = {
           user_id?: string | null
           valor?: number | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "asaas_transfers_conta_pagar_id_fkey"
+            columns: ["conta_pagar_id"]
+            isOneToOne: false
+            referencedRelation: "contas_pagar"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "asaas_transfers_conta_pagar_id_fkey"
+            columns: ["conta_pagar_id"]
+            isOneToOne: false
+            referencedRelation: "vw_contas_pagar_painel"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "asaas_transfers_fornecedor_chave_pix_id_fkey"
+            columns: ["fornecedor_chave_pix_id"]
+            isOneToOne: false
+            referencedRelation: "fornecedor_chaves_pix"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "asaas_transfers_fornecedor_id_fkey"
+            columns: ["fornecedor_id"]
+            isOneToOne: false
+            referencedRelation: "fornecedores"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       audit_logs: {
         Row: {
@@ -2572,13 +2533,6 @@ export type Database = {
             columns: ["empresa_id"]
             isOneToOne: false
             referencedRelation: "vw_fluxo_caixa"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "auditoria_tributaria_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
             referencedColumns: ["empresa_id"]
           },
           {
@@ -2819,13 +2773,6 @@ export type Database = {
             foreignKeyName: "bitrix_field_mappings_empresa_id_fkey"
             columns: ["empresa_id"]
             isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "bitrix_field_mappings_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
             referencedRelation: "vw_saldos_contas"
             referencedColumns: ["empresa_id"]
           },
@@ -2846,6 +2793,8 @@ export type Database = {
           empresa_id: string | null
           expires_at: string | null
           id: string
+          invalidado_em: string | null
+          invalidado_motivo: string | null
           refresh_token: string | null
           scope: string | null
           updated_at: string
@@ -2859,6 +2808,8 @@ export type Database = {
           empresa_id?: string | null
           expires_at?: string | null
           id?: string
+          invalidado_em?: string | null
+          invalidado_motivo?: string | null
           refresh_token?: string | null
           scope?: string | null
           updated_at?: string
@@ -2871,6 +2822,8 @@ export type Database = {
           empresa_id?: string | null
           expires_at?: string | null
           id?: string
+          invalidado_em?: string | null
+          invalidado_motivo?: string | null
           refresh_token?: string | null
           scope?: string | null
           updated_at?: string
@@ -2941,13 +2894,6 @@ export type Database = {
             columns: ["empresa_id"]
             isOneToOne: false
             referencedRelation: "vw_fluxo_caixa"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "bitrix_sync_logs_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
             referencedColumns: ["empresa_id"]
           },
           {
@@ -3032,6 +2978,7 @@ export type Database = {
           created_at: string
           id: string
           lalamove_status: string
+          status_interno: string | null
         }
         ComputedFields: never
         Insert: {
@@ -3040,6 +2987,7 @@ export type Database = {
           created_at?: string
           id?: string
           lalamove_status: string
+          status_interno?: string | null
         }
         Update: {
           bitrix_stage_id?: string
@@ -3047,6 +2995,7 @@ export type Database = {
           created_at?: string
           id?: string
           lalamove_status?: string
+          status_interno?: string | null
         }
         Relationships: []
       }
@@ -3156,6 +3105,8 @@ export type Database = {
           empresa_id: string
           expires_at: string | null
           id: string
+          invalidado_em: string | null
+          invalidado_motivo: string | null
           refresh_token: string | null
           scope: string | null
           updated_at: string
@@ -3168,6 +3119,8 @@ export type Database = {
           empresa_id: string
           expires_at?: string | null
           id?: string
+          invalidado_em?: string | null
+          invalidado_motivo?: string | null
           refresh_token?: string | null
           scope?: string | null
           updated_at?: string
@@ -3179,6 +3132,8 @@ export type Database = {
           empresa_id?: string
           expires_at?: string | null
           id?: string
+          invalidado_em?: string | null
+          invalidado_motivo?: string | null
           refresh_token?: string | null
           scope?: string | null
           updated_at?: string
@@ -3346,6 +3301,9 @@ export type Database = {
           motivo_bloqueio: string | null
           nivel_criticidade: string | null
           numero_documento: string | null
+          observacao_resolucao: string | null
+          resolvido_em: string | null
+          resolvido_por: string | null
           status: string | null
           tabela: string | null
           transacao_id: string | null
@@ -3369,6 +3327,9 @@ export type Database = {
           motivo_bloqueio?: string | null
           nivel_criticidade?: string | null
           numero_documento?: string | null
+          observacao_resolucao?: string | null
+          resolvido_em?: string | null
+          resolvido_por?: string | null
           status?: string | null
           tabela?: string | null
           transacao_id?: string | null
@@ -3391,6 +3352,9 @@ export type Database = {
           motivo_bloqueio?: string | null
           nivel_criticidade?: string | null
           numero_documento?: string | null
+          observacao_resolucao?: string | null
+          resolvido_em?: string | null
+          resolvido_por?: string | null
           status?: string | null
           tabela?: string | null
           transacao_id?: string | null
@@ -3410,13 +3374,6 @@ export type Database = {
             columns: ["empresa_id"]
             isOneToOne: false
             referencedRelation: "vw_fluxo_caixa"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "bloqueios_duplicidade_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
             referencedColumns: ["empresa_id"]
           },
           {
@@ -3618,13 +3575,6 @@ export type Database = {
             foreignKeyName: "boletos_empresa_id_fkey"
             columns: ["empresa_id"]
             isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "boletos_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
             referencedRelation: "vw_saldos_contas"
             referencedColumns: ["empresa_id"]
           },
@@ -3634,6 +3584,20 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "vw_tributario_dashboard"
             referencedColumns: ["empresa_id"]
+          },
+          {
+            foreignKeyName: "fk_boletos_conta_receber"
+            columns: ["conta_receber_id"]
+            isOneToOne: false
+            referencedRelation: "contas_receber"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "fk_boletos_conta_receber"
+            columns: ["conta_receber_id"]
+            isOneToOne: false
+            referencedRelation: "vw_contas_receber_painel"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -3685,13 +3649,6 @@ export type Database = {
             columns: ["company_id"]
             isOneToOne: false
             referencedRelation: "vw_fluxo_caixa"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "budgets_company_id_fkey"
-            columns: ["company_id"]
-            isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
             referencedColumns: ["empresa_id"]
           },
           {
@@ -4047,13 +4004,6 @@ export type Database = {
             foreignKeyName: "categorias_empresa_id_fkey"
             columns: ["empresa_id"]
             isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "categorias_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
             referencedRelation: "vw_saldos_contas"
             referencedColumns: ["empresa_id"]
           },
@@ -4271,7 +4221,36 @@ export type Database = {
           updated_at?: string | null
           user_id?: string | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "fk_clientes_empresa"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "fk_clientes_empresa"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "vw_fluxo_caixa"
+            referencedColumns: ["empresa_id"]
+          },
+          {
+            foreignKeyName: "fk_clientes_empresa"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "vw_saldos_contas"
+            referencedColumns: ["empresa_id"]
+          },
+          {
+            foreignKeyName: "fk_clientes_empresa"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "vw_tributario_dashboard"
+            referencedColumns: ["empresa_id"]
+          },
+        ]
       }
       cnaes: {
         Row: {
@@ -4425,6 +4404,34 @@ export type Database = {
             referencedRelation: "vw_saldos_contas"
             referencedColumns: ["conta_bancaria_id"]
           },
+          {
+            foreignKeyName: "fk_conciliacoes_empresa"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "fk_conciliacoes_empresa"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "vw_fluxo_caixa"
+            referencedColumns: ["empresa_id"]
+          },
+          {
+            foreignKeyName: "fk_conciliacoes_empresa"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "vw_saldos_contas"
+            referencedColumns: ["empresa_id"]
+          },
+          {
+            foreignKeyName: "fk_conciliacoes_empresa"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "vw_tributario_dashboard"
+            referencedColumns: ["empresa_id"]
+          },
         ]
       }
       conciliacoes_parciais: {
@@ -4506,13 +4513,6 @@ export type Database = {
             columns: ["empresa_id"]
             isOneToOne: false
             referencedRelation: "vw_fluxo_caixa"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "configuracoes_aprovacao_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
             referencedColumns: ["empresa_id"]
           },
           {
@@ -4637,13 +4637,6 @@ export type Database = {
             foreignKeyName: "conformidade_snapshots_empresa_id_fkey"
             columns: ["empresa_id"]
             isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "conformidade_snapshots_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
             referencedRelation: "vw_saldos_contas"
             referencedColumns: ["empresa_id"]
           },
@@ -4667,7 +4660,7 @@ export type Database = {
           conta: string | null
           cor: string | null
           created_at: string | null
-          empresa_id: string | null
+          empresa_id: string
           id: string
           nome: string | null
           numero_conta: string | null
@@ -4688,7 +4681,7 @@ export type Database = {
           conta?: string | null
           cor?: string | null
           created_at?: string | null
-          empresa_id?: string | null
+          empresa_id: string
           id?: string
           nome?: string | null
           numero_conta?: string | null
@@ -4708,7 +4701,7 @@ export type Database = {
           conta?: string | null
           cor?: string | null
           created_at?: string | null
-          empresa_id?: string | null
+          empresa_id?: string
           id?: string
           nome?: string | null
           numero_conta?: string | null
@@ -4731,13 +4724,6 @@ export type Database = {
             columns: ["empresa_id"]
             isOneToOne: false
             referencedRelation: "vw_fluxo_caixa"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "contas_bancarias_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
             referencedColumns: ["empresa_id"]
           },
           {
@@ -4773,11 +4759,12 @@ export type Database = {
           deleted_at: string | null
           desconto: number | null
           descricao: string
-          empresa_id: string | null
+          empresa_id: string
           forma_pagamento: string | null
           fornecedor_id: string | null
           fornecedor_nome: string | null
           id: string
+          idempotency_key: string | null
           juros: number | null
           metadata: Json | null
           multa: number | null
@@ -4793,9 +4780,16 @@ export type Database = {
           updated_at: string | null
           user_id: string | null
           valor: number
+          valor_ajuste_conciliacao: number | null
           valor_pago: number | null
+          avaliar_regras_duplicidade_pagar: {
+            o_campos: string[]
+            o_conflito_id: string
+            o_origem: string
+            o_tempo_minutos: number
+          } | null
         }
-        ComputedFields: never
+        ComputedFields: "avaliar_regras_duplicidade_pagar"
         Insert: {
           anexo_url?: string | null
           aprovado_por?: string | null
@@ -4812,11 +4806,12 @@ export type Database = {
           deleted_at?: string | null
           desconto?: number | null
           descricao: string
-          empresa_id?: string | null
+          empresa_id: string
           forma_pagamento?: string | null
           fornecedor_id?: string | null
           fornecedor_nome?: string | null
           id?: string
+          idempotency_key?: string | null
           juros?: number | null
           metadata?: Json | null
           multa?: number | null
@@ -4832,6 +4827,7 @@ export type Database = {
           updated_at?: string | null
           user_id?: string | null
           valor: number
+          valor_ajuste_conciliacao?: number | null
           valor_pago?: number | null
         }
         Update: {
@@ -4850,11 +4846,12 @@ export type Database = {
           deleted_at?: string | null
           desconto?: number | null
           descricao?: string
-          empresa_id?: string | null
+          empresa_id?: string
           forma_pagamento?: string | null
           fornecedor_id?: string | null
           fornecedor_nome?: string | null
           id?: string
+          idempotency_key?: string | null
           juros?: number | null
           metadata?: Json | null
           multa?: number | null
@@ -4870,6 +4867,7 @@ export type Database = {
           updated_at?: string | null
           user_id?: string | null
           valor?: number
+          valor_ajuste_conciliacao?: number | null
           valor_pago?: number | null
         }
         Relationships: [
@@ -4919,13 +4917,6 @@ export type Database = {
             foreignKeyName: "contas_pagar_empresa_id_fkey"
             columns: ["empresa_id"]
             isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "contas_pagar_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
             referencedRelation: "vw_saldos_contas"
             referencedColumns: ["empresa_id"]
           },
@@ -4943,12 +4934,20 @@ export type Database = {
             referencedRelation: "fornecedores"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "fk_contas_pagar_transacao_conciliada"
+            columns: ["transacao_conciliada_id"]
+            isOneToOne: false
+            referencedRelation: "transacoes_bancarias"
+            referencedColumns: ["id"]
+          },
         ]
       }
       contas_receber: {
         Row: {
           anexo_url: string | null
           bitrix_deal_id: string | null
+          bitrix_exportado_em: string | null
           categoria_id: string | null
           categoria_nome: string | null
           centro_custo_id: string | null
@@ -4957,6 +4956,7 @@ export type Database = {
           cliente_nome: string | null
           codigo_barras: string | null
           conta_bancaria_id: string | null
+          correlation_key: string | null
           created_at: string | null
           data_emissao: string | null
           data_recebimento: string | null
@@ -4964,7 +4964,7 @@ export type Database = {
           deleted_at: string | null
           desconto: number | null
           descricao: string
-          empresa_id: string | null
+          empresa_id: string
           etapa_cobranca: string | null
           forma_recebimento: string | null
           frequencia_recorrencia: string | null
@@ -4976,8 +4976,11 @@ export type Database = {
           numero_documento: string | null
           numero_parcela_atual: number | null
           observacoes: string | null
+          origem: string | null
           parcela_atual: number | null
+          pedido_numero: string | null
           recorrente: boolean | null
+          referencia_externa: string | null
           score: number | null
           status: string | null
           tipo_cobranca: string | null
@@ -4986,6 +4989,7 @@ export type Database = {
           updated_at: string | null
           user_id: string | null
           valor: number
+          valor_ajuste_conciliacao: number | null
           valor_desconto: number | null
           valor_final: number | null
           valor_recebido: number | null
@@ -4995,6 +4999,7 @@ export type Database = {
         Insert: {
           anexo_url?: string | null
           bitrix_deal_id?: string | null
+          bitrix_exportado_em?: string | null
           categoria_id?: string | null
           categoria_nome?: string | null
           centro_custo_id?: string | null
@@ -5003,6 +5008,7 @@ export type Database = {
           cliente_nome?: string | null
           codigo_barras?: string | null
           conta_bancaria_id?: string | null
+          correlation_key?: string | null
           created_at?: string | null
           data_emissao?: string | null
           data_recebimento?: string | null
@@ -5010,7 +5016,7 @@ export type Database = {
           deleted_at?: string | null
           desconto?: number | null
           descricao: string
-          empresa_id?: string | null
+          empresa_id: string
           etapa_cobranca?: string | null
           forma_recebimento?: string | null
           frequencia_recorrencia?: string | null
@@ -5022,8 +5028,11 @@ export type Database = {
           numero_documento?: string | null
           numero_parcela_atual?: number | null
           observacoes?: string | null
+          origem?: string | null
           parcela_atual?: number | null
+          pedido_numero?: string | null
           recorrente?: boolean | null
+          referencia_externa?: string | null
           score?: number | null
           status?: string | null
           tipo_cobranca?: string | null
@@ -5032,6 +5041,7 @@ export type Database = {
           updated_at?: string | null
           user_id?: string | null
           valor: number
+          valor_ajuste_conciliacao?: number | null
           valor_desconto?: number | null
           valor_final?: number | null
           valor_recebido?: number | null
@@ -5040,6 +5050,7 @@ export type Database = {
         Update: {
           anexo_url?: string | null
           bitrix_deal_id?: string | null
+          bitrix_exportado_em?: string | null
           categoria_id?: string | null
           categoria_nome?: string | null
           centro_custo_id?: string | null
@@ -5048,6 +5059,7 @@ export type Database = {
           cliente_nome?: string | null
           codigo_barras?: string | null
           conta_bancaria_id?: string | null
+          correlation_key?: string | null
           created_at?: string | null
           data_emissao?: string | null
           data_recebimento?: string | null
@@ -5055,7 +5067,7 @@ export type Database = {
           deleted_at?: string | null
           desconto?: number | null
           descricao?: string
-          empresa_id?: string | null
+          empresa_id?: string
           etapa_cobranca?: string | null
           forma_recebimento?: string | null
           frequencia_recorrencia?: string | null
@@ -5067,8 +5079,11 @@ export type Database = {
           numero_documento?: string | null
           numero_parcela_atual?: number | null
           observacoes?: string | null
+          origem?: string | null
           parcela_atual?: number | null
+          pedido_numero?: string | null
           recorrente?: boolean | null
+          referencia_externa?: string | null
           score?: number | null
           status?: string | null
           tipo_cobranca?: string | null
@@ -5077,6 +5092,7 @@ export type Database = {
           updated_at?: string | null
           user_id?: string | null
           valor?: number
+          valor_ajuste_conciliacao?: number | null
           valor_desconto?: number | null
           valor_final?: number | null
           valor_recebido?: number | null
@@ -5136,13 +5152,6 @@ export type Database = {
             foreignKeyName: "contas_receber_empresa_id_fkey"
             columns: ["empresa_id"]
             isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "contas_receber_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
             referencedRelation: "vw_saldos_contas"
             referencedColumns: ["empresa_id"]
           },
@@ -5152,6 +5161,20 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "vw_tributario_dashboard"
             referencedColumns: ["empresa_id"]
+          },
+          {
+            foreignKeyName: "fk_contas_receber_transacao_conciliada"
+            columns: ["transacao_conciliada_id"]
+            isOneToOne: false
+            referencedRelation: "transacoes_bancarias"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "fk_contas_receber_vendedor"
+            columns: ["vendedor_id"]
+            isOneToOne: false
+            referencedRelation: "vendedores"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -5237,13 +5260,6 @@ export type Database = {
             columns: ["empresa_id"]
             isOneToOne: false
             referencedRelation: "vw_fluxo_caixa"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "contratos_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
             referencedColumns: ["empresa_id"]
           },
           {
@@ -5380,13 +5396,6 @@ export type Database = {
             foreignKeyName: "convites_contador_empresa_id_fkey"
             columns: ["empresa_id"]
             isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "convites_contador_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
             referencedRelation: "vw_saldos_contas"
             referencedColumns: ["empresa_id"]
           },
@@ -5505,13 +5514,6 @@ export type Database = {
             columns: ["empresa_id"]
             isOneToOne: false
             referencedRelation: "vw_fluxo_caixa"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "creditos_tributarios_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
             referencedColumns: ["empresa_id"]
           },
           {
@@ -5638,13 +5640,6 @@ export type Database = {
             columns: ["empresa_id"]
             isOneToOne: false
             referencedRelation: "vw_fluxo_caixa"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "custom_field_definitions_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
             referencedColumns: ["empresa_id"]
           },
           {
@@ -5784,13 +5779,6 @@ export type Database = {
             columns: ["empresa_id"]
             isOneToOne: false
             referencedRelation: "vw_fluxo_caixa"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "darfs_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
             referencedColumns: ["empresa_id"]
           },
           {
@@ -6102,13 +6090,6 @@ export type Database = {
             foreignKeyName: "elisao_alertas_empresa_id_fkey"
             columns: ["empresa_id"]
             isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "elisao_alertas_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
             referencedRelation: "vw_saldos_contas"
             referencedColumns: ["empresa_id"]
           },
@@ -6205,13 +6186,6 @@ export type Database = {
             columns: ["empresa_id"]
             isOneToOne: false
             referencedRelation: "vw_fluxo_caixa"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "elisao_creditos_auditoria_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
             referencedColumns: ["empresa_id"]
           },
           {
@@ -6365,13 +6339,6 @@ export type Database = {
             foreignKeyName: "elisao_simulacoes_regime_empresa_id_fkey"
             columns: ["empresa_id"]
             isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "elisao_simulacoes_regime_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
             referencedRelation: "vw_saldos_contas"
             referencedColumns: ["empresa_id"]
           },
@@ -6459,13 +6426,6 @@ export type Database = {
             columns: ["empresa_id"]
             isOneToOne: false
             referencedRelation: "vw_fluxo_caixa"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "elisao_tarefas_acionaveis_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
             referencedColumns: ["empresa_id"]
           },
           {
@@ -6669,13 +6629,6 @@ export type Database = {
             foreignKeyName: "empresas_certificados_empresa_id_fkey"
             columns: ["empresa_id"]
             isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "empresas_certificados_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
             referencedRelation: "vw_saldos_contas"
             referencedColumns: ["empresa_id"]
           },
@@ -6754,13 +6707,6 @@ export type Database = {
             foreignKeyName: "entregas_obrigacoes_empresa_id_fkey"
             columns: ["empresa_id"]
             isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "entregas_obrigacoes_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
             referencedRelation: "vw_saldos_contas"
             referencedColumns: ["empresa_id"]
           },
@@ -6777,6 +6723,472 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["id"]
+          },
+        ]
+      }
+      espelho_cargos: {
+        Row: {
+          ativo: boolean
+          cbo: string | null
+          created_at: string
+          dados_fonte: NonNullable<Json>
+          departamento: string | null
+          empresa_id: string
+          id: string
+          nome: string
+          salario_base: number | null
+          source: string
+          source_id: string
+          synced_at: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          ativo?: boolean
+          cbo?: string | null
+          created_at?: string
+          dados_fonte?: NonNullable<Json>
+          departamento?: string | null
+          empresa_id: string
+          id?: string
+          nome: string
+          salario_base?: number | null
+          source?: string
+          source_id: string
+          synced_at?: string
+          updated_at?: string
+        }
+        Update: {
+          ativo?: boolean
+          cbo?: string | null
+          created_at?: string
+          dados_fonte?: NonNullable<Json>
+          departamento?: string | null
+          empresa_id?: string
+          id?: string
+          nome?: string
+          salario_base?: number | null
+          source?: string
+          source_id?: string
+          synced_at?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "espelho_cargos_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "espelho_cargos_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "vw_fluxo_caixa"
+            referencedColumns: ["empresa_id"]
+          },
+          {
+            foreignKeyName: "espelho_cargos_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "vw_saldos_contas"
+            referencedColumns: ["empresa_id"]
+          },
+          {
+            foreignKeyName: "espelho_cargos_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "vw_tributario_dashboard"
+            referencedColumns: ["empresa_id"]
+          },
+        ]
+      }
+      espelho_colaboradores: {
+        Row: {
+          ativo: boolean
+          cargo: string | null
+          cpf: string | null
+          created_at: string
+          dados_fonte: NonNullable<Json>
+          data_admissao: string | null
+          data_demissao: string | null
+          departamento: string | null
+          email: string | null
+          empresa_id: string
+          id: string
+          matricula: string | null
+          nome: string
+          source: string
+          source_id: string
+          status: string | null
+          synced_at: string
+          telefone: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          ativo?: boolean
+          cargo?: string | null
+          cpf?: string | null
+          created_at?: string
+          dados_fonte?: NonNullable<Json>
+          data_admissao?: string | null
+          data_demissao?: string | null
+          departamento?: string | null
+          email?: string | null
+          empresa_id: string
+          id?: string
+          matricula?: string | null
+          nome: string
+          source?: string
+          source_id: string
+          status?: string | null
+          synced_at?: string
+          telefone?: string | null
+          updated_at?: string
+        }
+        Update: {
+          ativo?: boolean
+          cargo?: string | null
+          cpf?: string | null
+          created_at?: string
+          dados_fonte?: NonNullable<Json>
+          data_admissao?: string | null
+          data_demissao?: string | null
+          departamento?: string | null
+          email?: string | null
+          empresa_id?: string
+          id?: string
+          matricula?: string | null
+          nome?: string
+          source?: string
+          source_id?: string
+          status?: string | null
+          synced_at?: string
+          telefone?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "espelho_colaboradores_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "espelho_colaboradores_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "vw_fluxo_caixa"
+            referencedColumns: ["empresa_id"]
+          },
+          {
+            foreignKeyName: "espelho_colaboradores_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "vw_saldos_contas"
+            referencedColumns: ["empresa_id"]
+          },
+          {
+            foreignKeyName: "espelho_colaboradores_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "vw_tributario_dashboard"
+            referencedColumns: ["empresa_id"]
+          },
+        ]
+      }
+      espelho_contatos: {
+        Row: {
+          ativo: boolean
+          cargo: string | null
+          created_at: string
+          dados_fonte: NonNullable<Json>
+          email: string | null
+          empresa_id: string
+          espelho_empresa_id: string | null
+          id: string
+          nome: string
+          source: string
+          source_id: string
+          synced_at: string
+          telefone: string | null
+          updated_at: string
+          whatsapp: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          ativo?: boolean
+          cargo?: string | null
+          created_at?: string
+          dados_fonte?: NonNullable<Json>
+          email?: string | null
+          empresa_id: string
+          espelho_empresa_id?: string | null
+          id?: string
+          nome: string
+          source?: string
+          source_id: string
+          synced_at?: string
+          telefone?: string | null
+          updated_at?: string
+          whatsapp?: string | null
+        }
+        Update: {
+          ativo?: boolean
+          cargo?: string | null
+          created_at?: string
+          dados_fonte?: NonNullable<Json>
+          email?: string | null
+          empresa_id?: string
+          espelho_empresa_id?: string | null
+          id?: string
+          nome?: string
+          source?: string
+          source_id?: string
+          synced_at?: string
+          telefone?: string | null
+          updated_at?: string
+          whatsapp?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "espelho_contatos_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "espelho_contatos_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "vw_fluxo_caixa"
+            referencedColumns: ["empresa_id"]
+          },
+          {
+            foreignKeyName: "espelho_contatos_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "vw_saldos_contas"
+            referencedColumns: ["empresa_id"]
+          },
+          {
+            foreignKeyName: "espelho_contatos_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "vw_tributario_dashboard"
+            referencedColumns: ["empresa_id"]
+          },
+          {
+            foreignKeyName: "espelho_contatos_espelho_empresa_id_fkey"
+            columns: ["espelho_empresa_id"]
+            isOneToOne: false
+            referencedRelation: "espelho_empresas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      espelho_empresas: {
+        Row: {
+          ativo: boolean
+          cidade: string | null
+          cnpj_cpf: string | null
+          created_at: string
+          dados_fonte: NonNullable<Json>
+          email: string | null
+          empresa_id: string
+          endereco: string | null
+          estado: string | null
+          id: string
+          nome: string
+          papel: string
+          site: string | null
+          source: string
+          source_id: string
+          synced_at: string
+          tags: string[] | null
+          telefone: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          ativo?: boolean
+          cidade?: string | null
+          cnpj_cpf?: string | null
+          created_at?: string
+          dados_fonte?: NonNullable<Json>
+          email?: string | null
+          empresa_id: string
+          endereco?: string | null
+          estado?: string | null
+          id?: string
+          nome: string
+          papel?: string
+          site?: string | null
+          source?: string
+          source_id: string
+          synced_at?: string
+          tags?: string[] | null
+          telefone?: string | null
+          updated_at?: string
+        }
+        Update: {
+          ativo?: boolean
+          cidade?: string | null
+          cnpj_cpf?: string | null
+          created_at?: string
+          dados_fonte?: NonNullable<Json>
+          email?: string | null
+          empresa_id?: string
+          endereco?: string | null
+          estado?: string | null
+          id?: string
+          nome?: string
+          papel?: string
+          site?: string | null
+          source?: string
+          source_id?: string
+          synced_at?: string
+          tags?: string[] | null
+          telefone?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "espelho_empresas_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "espelho_empresas_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "vw_fluxo_caixa"
+            referencedColumns: ["empresa_id"]
+          },
+          {
+            foreignKeyName: "espelho_empresas_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "vw_saldos_contas"
+            referencedColumns: ["empresa_id"]
+          },
+          {
+            foreignKeyName: "espelho_empresas_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "vw_tributario_dashboard"
+            referencedColumns: ["empresa_id"]
+          },
+        ]
+      }
+      espelho_produtos: {
+        Row: {
+          areas_personalizacao: NonNullable<Json>
+          ativo: boolean
+          categoria: string | null
+          cores: NonNullable<Json>
+          created_at: string
+          custo: number | null
+          dados_fonte: NonNullable<Json>
+          descricao: string | null
+          empresa_id: string
+          id: string
+          imagem_principal: string | null
+          materiais: NonNullable<Json>
+          nome: string
+          opcoes_personalizacao: NonNullable<Json>
+          permite_personalizacao: boolean
+          preco_base: number | null
+          sku: string
+          source: string
+          source_id: string
+          synced_at: string
+          unidades: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          areas_personalizacao?: NonNullable<Json>
+          ativo?: boolean
+          categoria?: string | null
+          cores?: NonNullable<Json>
+          created_at?: string
+          custo?: number | null
+          dados_fonte?: NonNullable<Json>
+          descricao?: string | null
+          empresa_id: string
+          id?: string
+          imagem_principal?: string | null
+          materiais?: NonNullable<Json>
+          nome: string
+          opcoes_personalizacao?: NonNullable<Json>
+          permite_personalizacao?: boolean
+          preco_base?: number | null
+          sku: string
+          source?: string
+          source_id: string
+          synced_at?: string
+          unidades?: string | null
+          updated_at?: string
+        }
+        Update: {
+          areas_personalizacao?: NonNullable<Json>
+          ativo?: boolean
+          categoria?: string | null
+          cores?: NonNullable<Json>
+          created_at?: string
+          custo?: number | null
+          dados_fonte?: NonNullable<Json>
+          descricao?: string | null
+          empresa_id?: string
+          id?: string
+          imagem_principal?: string | null
+          materiais?: NonNullable<Json>
+          nome?: string
+          opcoes_personalizacao?: NonNullable<Json>
+          permite_personalizacao?: boolean
+          preco_base?: number | null
+          sku?: string
+          source?: string
+          source_id?: string
+          synced_at?: string
+          unidades?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "espelho_produtos_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "espelho_produtos_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "vw_fluxo_caixa"
+            referencedColumns: ["empresa_id"]
+          },
+          {
+            foreignKeyName: "espelho_produtos_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "vw_saldos_contas"
+            referencedColumns: ["empresa_id"]
+          },
+          {
+            foreignKeyName: "espelho_produtos_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "vw_tributario_dashboard"
+            referencedColumns: ["empresa_id"]
           },
         ]
       }
@@ -6862,6 +7274,110 @@ export type Database = {
           tipo?: string | null
         }
         Relationships: []
+      }
+      evento_destinos: {
+        Row: {
+          ativo: boolean
+          criado_em: string
+          max_tentativas: number
+          nome: string
+          segredo_env: string
+          tipos: string[]
+          url: string
+        }
+        ComputedFields: never
+        Insert: {
+          ativo?: boolean
+          criado_em?: string
+          max_tentativas?: number
+          nome: string
+          segredo_env: string
+          tipos?: string[]
+          url: string
+        }
+        Update: {
+          ativo?: boolean
+          criado_em?: string
+          max_tentativas?: number
+          nome?: string
+          segredo_env?: string
+          tipos?: string[]
+          url?: string
+        }
+        Relationships: []
+      }
+      evento_inbox: {
+        Row: {
+          dados: NonNullable<Json>
+          evento_id: string
+          ids: NonNullable<Json>
+          ocorrido_em: string | null
+          origem: string | null
+          processado_em: string | null
+          recebido_em: string
+          tipo: string
+        }
+        ComputedFields: never
+        Insert: {
+          dados?: NonNullable<Json>
+          evento_id: string
+          ids?: NonNullable<Json>
+          ocorrido_em?: string | null
+          origem?: string | null
+          processado_em?: string | null
+          recebido_em?: string
+          tipo: string
+        }
+        Update: {
+          dados?: NonNullable<Json>
+          evento_id?: string
+          ids?: NonNullable<Json>
+          ocorrido_em?: string | null
+          origem?: string | null
+          processado_em?: string | null
+          recebido_em?: string
+          tipo?: string
+        }
+        Relationships: []
+      }
+      evento_inbox_erros: {
+        Row: {
+          erro: string
+          evento_id: string
+          primeiro_em: string
+          resolvido_em: string | null
+          tentativas: number
+          tipo: string
+          ultimo_em: string
+        }
+        ComputedFields: never
+        Insert: {
+          erro: string
+          evento_id: string
+          primeiro_em?: string
+          resolvido_em?: string | null
+          tentativas?: number
+          tipo: string
+          ultimo_em?: string
+        }
+        Update: {
+          erro?: string
+          evento_id?: string
+          primeiro_em?: string
+          resolvido_em?: string | null
+          tentativas?: number
+          tipo?: string
+          ultimo_em?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "evento_inbox_erros_evento_id_fkey"
+            columns: ["evento_id"]
+            isOneToOne: true
+            referencedRelation: "evento_inbox"
+            referencedColumns: ["evento_id"]
+          },
+        ]
       }
       eventos_contabilizacao_log: {
         Row: {
@@ -6983,6 +7499,7 @@ export type Database = {
           mensagem: string | null
           metadata: Json | null
           provider: string | null
+          provider_message_id: string | null
           status: string | null
           user_id: string
         }
@@ -7001,6 +7518,7 @@ export type Database = {
           mensagem?: string | null
           metadata?: Json | null
           provider?: string | null
+          provider_message_id?: string | null
           status?: string | null
           user_id?: string
         }
@@ -7018,6 +7536,7 @@ export type Database = {
           mensagem?: string | null
           metadata?: Json | null
           provider?: string | null
+          provider_message_id?: string | null
           status?: string | null
           user_id?: string
         }
@@ -7041,13 +7560,6 @@ export type Database = {
             columns: ["empresa_id"]
             isOneToOne: false
             referencedRelation: "vw_fluxo_caixa"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "execucoes_cobranca_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
             referencedColumns: ["empresa_id"]
           },
           {
@@ -7134,13 +7646,6 @@ export type Database = {
             foreignKeyName: "execucoes_regua_cobranca_empresa_id_fkey"
             columns: ["empresa_id"]
             isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "execucoes_regua_cobranca_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
             referencedRelation: "vw_saldos_contas"
             referencedColumns: ["empresa_id"]
           },
@@ -7201,13 +7706,6 @@ export type Database = {
             columns: ["empresa_id"]
             isOneToOne: false
             referencedRelation: "vw_fluxo_caixa"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "expert_conversations_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
             referencedColumns: ["empresa_id"]
           },
           {
@@ -7474,13 +7972,6 @@ export type Database = {
             foreignKeyName: "faturamento_mensal_empresa_id_fkey"
             columns: ["empresa_id"]
             isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "faturamento_mensal_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
             referencedRelation: "vw_saldos_contas"
             referencedColumns: ["empresa_id"]
           },
@@ -7565,13 +8056,6 @@ export type Database = {
             columns: ["empresa_id"]
             isOneToOne: false
             referencedRelation: "vw_fluxo_caixa"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "fechamentos_tributarios_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
             referencedColumns: ["empresa_id"]
           },
           {
@@ -7813,13 +8297,6 @@ export type Database = {
             foreignKeyName: "fluxos_aprovacao_niveis_empresa_id_fkey"
             columns: ["empresa_id"]
             isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "fluxos_aprovacao_niveis_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
             referencedRelation: "vw_saldos_contas"
             referencedColumns: ["empresa_id"]
           },
@@ -7907,13 +8384,6 @@ export type Database = {
             foreignKeyName: "folha_pagamento_empresa_id_fkey"
             columns: ["empresa_id"]
             isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "folha_pagamento_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
             referencedRelation: "vw_saldos_contas"
             referencedColumns: ["empresa_id"]
           },
@@ -7971,13 +8441,6 @@ export type Database = {
             foreignKeyName: "formas_pagamento_empresa_id_fkey"
             columns: ["empresa_id"]
             isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "formas_pagamento_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
             referencedRelation: "vw_saldos_contas"
             referencedColumns: ["empresa_id"]
           },
@@ -7987,6 +8450,254 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "vw_tributario_dashboard"
             referencedColumns: ["empresa_id"]
+          },
+        ]
+      }
+      fornecedor_chaves_pix: {
+        Row: {
+          cadastrada_em: string
+          cadastrada_por: string
+          chave_pix: string
+          empresa_id: string
+          fornecedor_id: string
+          id: string
+          motivo_revogacao: string | null
+          revogada_em: string | null
+          revogada_por: string | null
+          status: string
+          tipo_chave: string
+          titular_documento: string
+          validada_em: string | null
+          validada_por: string | null
+          video_validacao_ref: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          cadastrada_em?: string
+          cadastrada_por: string
+          chave_pix: string
+          empresa_id: string
+          fornecedor_id: string
+          id?: string
+          motivo_revogacao?: string | null
+          revogada_em?: string | null
+          revogada_por?: string | null
+          status?: string
+          tipo_chave: string
+          titular_documento: string
+          validada_em?: string | null
+          validada_por?: string | null
+          video_validacao_ref?: string | null
+        }
+        Update: {
+          cadastrada_em?: string
+          cadastrada_por?: string
+          chave_pix?: string
+          empresa_id?: string
+          fornecedor_id?: string
+          id?: string
+          motivo_revogacao?: string | null
+          revogada_em?: string | null
+          revogada_por?: string | null
+          status?: string
+          tipo_chave?: string
+          titular_documento?: string
+          validada_em?: string | null
+          validada_por?: string | null
+          video_validacao_ref?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fornecedor_chaves_pix_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "fornecedor_chaves_pix_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "vw_fluxo_caixa"
+            referencedColumns: ["empresa_id"]
+          },
+          {
+            foreignKeyName: "fornecedor_chaves_pix_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "vw_saldos_contas"
+            referencedColumns: ["empresa_id"]
+          },
+          {
+            foreignKeyName: "fornecedor_chaves_pix_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "vw_tributario_dashboard"
+            referencedColumns: ["empresa_id"]
+          },
+          {
+            foreignKeyName: "fornecedor_chaves_pix_fornecedor_id_fkey"
+            columns: ["fornecedor_id"]
+            isOneToOne: false
+            referencedRelation: "fornecedores"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      fornecedor_credito_usos: {
+        Row: {
+          conta_pagar_id: string
+          credito_id: string
+          empresa_id: string
+          id: string
+          usado_em: string
+          valor: number
+        }
+        ComputedFields: never
+        Insert: {
+          conta_pagar_id: string
+          credito_id: string
+          empresa_id: string
+          id?: string
+          usado_em?: string
+          valor: number
+        }
+        Update: {
+          conta_pagar_id?: string
+          credito_id?: string
+          empresa_id?: string
+          id?: string
+          usado_em?: string
+          valor?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fornecedor_credito_usos_conta_pagar_id_fkey"
+            columns: ["conta_pagar_id"]
+            isOneToOne: false
+            referencedRelation: "contas_pagar"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "fornecedor_credito_usos_conta_pagar_id_fkey"
+            columns: ["conta_pagar_id"]
+            isOneToOne: false
+            referencedRelation: "vw_contas_pagar_painel"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "fornecedor_credito_usos_credito_id_fkey"
+            columns: ["credito_id"]
+            isOneToOne: false
+            referencedRelation: "fornecedor_creditos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "fornecedor_credito_usos_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "fornecedor_credito_usos_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "vw_fluxo_caixa"
+            referencedColumns: ["empresa_id"]
+          },
+          {
+            foreignKeyName: "fornecedor_credito_usos_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "vw_saldos_contas"
+            referencedColumns: ["empresa_id"]
+          },
+          {
+            foreignKeyName: "fornecedor_credito_usos_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "vw_tributario_dashboard"
+            referencedColumns: ["empresa_id"]
+          },
+        ]
+      }
+      fornecedor_creditos: {
+        Row: {
+          criado_em: string
+          criado_por: string | null
+          descricao: string | null
+          empresa_id: string
+          fornecedor_id: string
+          id: string
+          origem: string
+          referencia: string | null
+          saldo: number
+          status: string
+          valor: number
+        }
+        ComputedFields: never
+        Insert: {
+          criado_em?: string
+          criado_por?: string | null
+          descricao?: string | null
+          empresa_id: string
+          fornecedor_id: string
+          id?: string
+          origem?: string
+          referencia?: string | null
+          saldo: number
+          status?: string
+          valor: number
+        }
+        Update: {
+          criado_em?: string
+          criado_por?: string | null
+          descricao?: string | null
+          empresa_id?: string
+          fornecedor_id?: string
+          id?: string
+          origem?: string
+          referencia?: string | null
+          saldo?: number
+          status?: string
+          valor?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fornecedor_creditos_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "fornecedor_creditos_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "vw_fluxo_caixa"
+            referencedColumns: ["empresa_id"]
+          },
+          {
+            foreignKeyName: "fornecedor_creditos_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "vw_saldos_contas"
+            referencedColumns: ["empresa_id"]
+          },
+          {
+            foreignKeyName: "fornecedor_creditos_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "vw_tributario_dashboard"
+            referencedColumns: ["empresa_id"]
+          },
+          {
+            foreignKeyName: "fornecedor_creditos_fornecedor_id_fkey"
+            columns: ["fornecedor_id"]
+            isOneToOne: false
+            referencedRelation: "fornecedores"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -8074,13 +8785,6 @@ export type Database = {
             columns: ["empresa_id"]
             isOneToOne: false
             referencedRelation: "vw_fluxo_caixa"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "fornecedores_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
             referencedColumns: ["empresa_id"]
           },
           {
@@ -8752,6 +9456,7 @@ export type Database = {
       health_scores_operacionais: {
         Row: {
           created_at: string | null
+          detalhes: Json | null
           empresa_id: string
           id: string
           insights_md: string | null
@@ -8771,6 +9476,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           created_at?: string | null
+          detalhes?: Json | null
           empresa_id: string
           id?: string
           insights_md?: string | null
@@ -8789,6 +9495,7 @@ export type Database = {
         }
         Update: {
           created_at?: string | null
+          detalhes?: Json | null
           empresa_id?: string
           id?: string
           insights_md?: string | null
@@ -8824,13 +9531,6 @@ export type Database = {
             foreignKeyName: "health_scores_operacionais_empresa_id_fkey"
             columns: ["empresa_id"]
             isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "health_scores_operacionais_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
             referencedRelation: "vw_saldos_contas"
             referencedColumns: ["empresa_id"]
           },
@@ -8846,12 +9546,15 @@ export type Database = {
       historico_analises_preditivas: {
         Row: {
           alertas_gerados: number | null
+          analise_completa: Json | null
           created_at: string | null
+          dados_analisados: Json | null
           duracao_ms: number | null
           empresa_id: string | null
           id: string
           insights: Json | null
           modelo_usado: string | null
+          projecoes: Json | null
           recomendacoes: Json | null
           resumo_executivo: string | null
           score_saude_financeira: number | null
@@ -8861,12 +9564,15 @@ export type Database = {
         ComputedFields: never
         Insert: {
           alertas_gerados?: number | null
+          analise_completa?: Json | null
           created_at?: string | null
+          dados_analisados?: Json | null
           duracao_ms?: number | null
           empresa_id?: string | null
           id?: string
           insights?: Json | null
           modelo_usado?: string | null
+          projecoes?: Json | null
           recomendacoes?: Json | null
           resumo_executivo?: string | null
           score_saude_financeira?: number | null
@@ -8875,12 +9581,15 @@ export type Database = {
         }
         Update: {
           alertas_gerados?: number | null
+          analise_completa?: Json | null
           created_at?: string | null
+          dados_analisados?: Json | null
           duracao_ms?: number | null
           empresa_id?: string | null
           id?: string
           insights?: Json | null
           modelo_usado?: string | null
+          projecoes?: Json | null
           recomendacoes?: Json | null
           resumo_executivo?: string | null
           score_saude_financeira?: number | null
@@ -8988,13 +9697,6 @@ export type Database = {
             foreignKeyName: "historico_cobranca_empresa_id_fkey"
             columns: ["empresa_id"]
             isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "historico_cobranca_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
             referencedRelation: "vw_saldos_contas"
             referencedColumns: ["empresa_id"]
           },
@@ -9014,8 +9716,10 @@ export type Database = {
           created_by: string | null
           empresa_id: string | null
           enviado_em: string | null
+          erro_mensagem: string | null
           ia_proxima_acao: string | null
           ia_resumo: string | null
+          ia_sentimento: string | null
           id: string
           lido_em: string | null
           mensagem: string
@@ -9029,8 +9733,10 @@ export type Database = {
           created_by?: string | null
           empresa_id?: string | null
           enviado_em?: string | null
+          erro_mensagem?: string | null
           ia_proxima_acao?: string | null
           ia_resumo?: string | null
+          ia_sentimento?: string | null
           id?: string
           lido_em?: string | null
           mensagem: string
@@ -9043,8 +9749,10 @@ export type Database = {
           created_by?: string | null
           empresa_id?: string | null
           enviado_em?: string | null
+          erro_mensagem?: string | null
           ia_proxima_acao?: string | null
           ia_resumo?: string | null
+          ia_sentimento?: string | null
           id?: string
           lido_em?: string | null
           mensagem?: string
@@ -9071,13 +9779,6 @@ export type Database = {
             columns: ["empresa_id"]
             isOneToOne: false
             referencedRelation: "vw_fluxo_caixa"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "historico_cobranca_whatsapp_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
             referencedColumns: ["empresa_id"]
           },
           {
@@ -9297,13 +9998,6 @@ export type Database = {
             foreignKeyName: "historico_score_saude_empresa_id_fkey"
             columns: ["empresa_id"]
             isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "historico_score_saude_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
             referencedRelation: "vw_saldos_contas"
             referencedColumns: ["empresa_id"]
           },
@@ -9382,13 +10076,6 @@ export type Database = {
             columns: ["empresa_id"]
             isOneToOne: false
             referencedRelation: "vw_fluxo_caixa"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "incentivos_fiscais_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
             referencedColumns: ["empresa_id"]
           },
           {
@@ -9758,13 +10445,6 @@ export type Database = {
             foreignKeyName: "kpis_operacionais_empresa_id_fkey"
             columns: ["empresa_id"]
             isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "kpis_operacionais_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
             referencedRelation: "vw_saldos_contas"
             referencedColumns: ["empresa_id"]
           },
@@ -9783,7 +10463,7 @@ export type Database = {
           created_at: string
           created_by: string | null
           data_lancamento: string
-          empresa_id: string | null
+          empresa_id: string
           historico: string | null
           id: string
           numero_lancamento: number | null
@@ -9800,7 +10480,7 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           data_lancamento?: string
-          empresa_id?: string | null
+          empresa_id: string
           historico?: string | null
           id?: string
           numero_lancamento?: number | null
@@ -9816,7 +10496,7 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           data_lancamento?: string
-          empresa_id?: string | null
+          empresa_id?: string
           historico?: string | null
           id?: string
           numero_lancamento?: number | null
@@ -9827,13 +10507,71 @@ export type Database = {
           user_id?: string | null
           valor_total?: number
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "fk_lancamentos_contabeis_empresa"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "fk_lancamentos_contabeis_empresa"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "vw_fluxo_caixa"
+            referencedColumns: ["empresa_id"]
+          },
+          {
+            foreignKeyName: "fk_lancamentos_contabeis_empresa"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "vw_saldos_contas"
+            referencedColumns: ["empresa_id"]
+          },
+          {
+            foreignKeyName: "fk_lancamentos_contabeis_empresa"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "vw_tributario_dashboard"
+            referencedColumns: ["empresa_id"]
+          },
+          {
+            foreignKeyName: "lancamentos_contabeis_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "lancamentos_contabeis_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "vw_fluxo_caixa"
+            referencedColumns: ["empresa_id"]
+          },
+          {
+            foreignKeyName: "lancamentos_contabeis_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "vw_saldos_contas"
+            referencedColumns: ["empresa_id"]
+          },
+          {
+            foreignKeyName: "lancamentos_contabeis_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "vw_tributario_dashboard"
+            referencedColumns: ["empresa_id"]
+          },
+        ]
       }
       login_attempts: {
         Row: {
           attempt_count: number
           block_reason: string | null
           blocked_reason: string | null
+          counted_as_attempt: boolean
           created_at: string
           email: string
           first_attempt_at: string
@@ -9851,6 +10589,7 @@ export type Database = {
           attempt_count?: number
           block_reason?: string | null
           blocked_reason?: string | null
+          counted_as_attempt?: boolean
           created_at?: string
           email: string
           first_attempt_at?: string
@@ -9867,6 +10606,7 @@ export type Database = {
           attempt_count?: number
           block_reason?: string | null
           blocked_reason?: string | null
+          counted_as_attempt?: boolean
           created_at?: string
           email?: string
           first_attempt_at?: string
@@ -9910,7 +10650,22 @@ export type Database = {
           resultado?: string | null
           user_id?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "logs_baixa_automatica_conta_receber_id_fkey"
+            columns: ["conta_receber_id"]
+            isOneToOne: false
+            referencedRelation: "contas_receber"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "logs_baixa_automatica_conta_receber_id_fkey"
+            columns: ["conta_receber_id"]
+            isOneToOne: false
+            referencedRelation: "vw_contas_receber_painel"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       logs_conciliacao_retroativa: {
         Row: {
@@ -10036,13 +10791,6 @@ export type Database = {
             foreignKeyName: "metas_financeiras_empresa_id_fkey"
             columns: ["empresa_id"]
             isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "metas_financeiras_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
             referencedRelation: "vw_saldos_contas"
             referencedColumns: ["empresa_id"]
           },
@@ -10104,11 +10852,12 @@ export type Database = {
           data_movimentacao: string | null
           deleted_at: string | null
           descricao: string | null
-          empresa_id: string | null
+          empresa_id: string
           id: string
           observacoes: string | null
           origem: string | null
-          tipo: string | null
+          ref_origem: string | null
+          tipo: string
           transferencia_id: string | null
           valor: number
           contabilizar_movimentacao_registro: string | null
@@ -10125,11 +10874,12 @@ export type Database = {
           data_movimentacao?: string | null
           deleted_at?: string | null
           descricao?: string | null
-          empresa_id?: string | null
+          empresa_id: string
           id?: string
           observacoes?: string | null
           origem?: string | null
-          tipo?: string | null
+          ref_origem?: string | null
+          tipo: string
           transferencia_id?: string | null
           valor?: number
         }
@@ -10144,15 +10894,51 @@ export type Database = {
           data_movimentacao?: string | null
           deleted_at?: string | null
           descricao?: string | null
-          empresa_id?: string | null
+          empresa_id?: string
           id?: string
           observacoes?: string | null
           origem?: string | null
-          tipo?: string | null
+          ref_origem?: string | null
+          tipo?: string
           transferencia_id?: string | null
           valor?: number
         }
         Relationships: [
+          {
+            foreignKeyName: "fk_movimentacoes_conta_pagar"
+            columns: ["conta_pagar_id"]
+            isOneToOne: false
+            referencedRelation: "contas_pagar"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "fk_movimentacoes_conta_pagar"
+            columns: ["conta_pagar_id"]
+            isOneToOne: false
+            referencedRelation: "vw_contas_pagar_painel"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "fk_movimentacoes_conta_receber"
+            columns: ["conta_receber_id"]
+            isOneToOne: false
+            referencedRelation: "contas_receber"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "fk_movimentacoes_conta_receber"
+            columns: ["conta_receber_id"]
+            isOneToOne: false
+            referencedRelation: "vw_contas_receber_painel"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "fk_movimentacoes_transferencia"
+            columns: ["transferencia_id"]
+            isOneToOne: false
+            referencedRelation: "transferencias"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "movimentacoes_categoria_id_fkey"
             columns: ["categoria_id"]
@@ -10193,13 +10979,6 @@ export type Database = {
             columns: ["empresa_id"]
             isOneToOne: false
             referencedRelation: "vw_fluxo_caixa"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "movimentacoes_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
             referencedColumns: ["empresa_id"]
           },
           {
@@ -10666,13 +11445,6 @@ export type Database = {
             foreignKeyName: "nfe_recebidas_empresa_id_fkey"
             columns: ["empresa_id"]
             isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "nfe_recebidas_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
             referencedRelation: "vw_saldos_contas"
             referencedColumns: ["empresa_id"]
           },
@@ -10772,13 +11544,6 @@ export type Database = {
             columns: ["empresa_id"]
             isOneToOne: false
             referencedRelation: "vw_fluxo_caixa"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "notas_fiscais_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
             referencedColumns: ["empresa_id"]
           },
           {
@@ -10905,90 +11670,65 @@ export type Database = {
       notas_fiscais_ocr: {
         Row: {
           arquivo_nome: string | null
+          arquivo_tipo: string | null
           arquivo_url: string | null
-          chave_acesso: string | null
-          cnpj_destinatario: string | null
-          cnpj_emitente: string | null
+          conta_pagar_id: string | null
           created_at: string
+          criado_por: string | null
           dados_extraidos: NonNullable<Json>
-          data_emissao: string | null
-          emitente_cnpj: string | null
-          emitente_nome: string | null
           empresa_id: string
           erro_mensagem: string | null
           id: string
-          itens: Json | null
-          nome_destinatario: string | null
-          nome_emitente: string | null
-          numero: string | null
-          serie: string | null
+          mensagem_erro: string | null
           status: string | null
           updated_at: string
-          valor_cofins: number | null
-          valor_icms: number | null
-          valor_ipi: number | null
-          valor_pis: number | null
-          valor_total: number | null
-          xml_raw: string | null
         }
         ComputedFields: never
         Insert: {
           arquivo_nome?: string | null
+          arquivo_tipo?: string | null
           arquivo_url?: string | null
-          chave_acesso?: string | null
-          cnpj_destinatario?: string | null
-          cnpj_emitente?: string | null
+          conta_pagar_id?: string | null
           created_at?: string
+          criado_por?: string | null
           dados_extraidos?: NonNullable<Json>
-          data_emissao?: string | null
-          emitente_cnpj?: string | null
-          emitente_nome?: string | null
           empresa_id: string
           erro_mensagem?: string | null
           id?: string
-          itens?: Json | null
-          nome_destinatario?: string | null
-          nome_emitente?: string | null
-          numero?: string | null
-          serie?: string | null
+          mensagem_erro?: string | null
           status?: string | null
           updated_at?: string
-          valor_cofins?: number | null
-          valor_icms?: number | null
-          valor_ipi?: number | null
-          valor_pis?: number | null
-          valor_total?: number | null
-          xml_raw?: string | null
         }
         Update: {
           arquivo_nome?: string | null
+          arquivo_tipo?: string | null
           arquivo_url?: string | null
-          chave_acesso?: string | null
-          cnpj_destinatario?: string | null
-          cnpj_emitente?: string | null
+          conta_pagar_id?: string | null
           created_at?: string
+          criado_por?: string | null
           dados_extraidos?: NonNullable<Json>
-          data_emissao?: string | null
-          emitente_cnpj?: string | null
-          emitente_nome?: string | null
           empresa_id?: string
           erro_mensagem?: string | null
           id?: string
-          itens?: Json | null
-          nome_destinatario?: string | null
-          nome_emitente?: string | null
-          numero?: string | null
-          serie?: string | null
+          mensagem_erro?: string | null
           status?: string | null
           updated_at?: string
-          valor_cofins?: number | null
-          valor_icms?: number | null
-          valor_ipi?: number | null
-          valor_pis?: number | null
-          valor_total?: number | null
-          xml_raw?: string | null
         }
         Relationships: [
+          {
+            foreignKeyName: "notas_fiscais_ocr_conta_pagar_id_fkey"
+            columns: ["conta_pagar_id"]
+            isOneToOne: false
+            referencedRelation: "contas_pagar"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "notas_fiscais_ocr_conta_pagar_id_fkey"
+            columns: ["conta_pagar_id"]
+            isOneToOne: false
+            referencedRelation: "vw_contas_pagar_painel"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "notas_fiscais_ocr_empresa_id_fkey"
             columns: ["empresa_id"]
@@ -11001,13 +11741,6 @@ export type Database = {
             columns: ["empresa_id"]
             isOneToOne: false
             referencedRelation: "vw_fluxo_caixa"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "notas_fiscais_ocr_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
             referencedColumns: ["empresa_id"]
           },
           {
@@ -11208,13 +11941,6 @@ export type Database = {
             columns: ["empresa_id"]
             isOneToOne: false
             referencedRelation: "vw_fluxo_caixa"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "operacoes_icms_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
             referencedColumns: ["empresa_id"]
           },
           {
@@ -11422,13 +12148,6 @@ export type Database = {
             foreignKeyName: "operacoes_tributaveis_empresa_id_fkey"
             columns: ["empresa_id"]
             isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "operacoes_tributaveis_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
             referencedRelation: "vw_saldos_contas"
             referencedColumns: ["empresa_id"]
           },
@@ -11555,13 +12274,6 @@ export type Database = {
             foreignKeyName: "oportunidades_elisao_empresa_id_fkey"
             columns: ["empresa_id"]
             isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "oportunidades_elisao_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
             referencedRelation: "vw_saldos_contas"
             referencedColumns: ["empresa_id"]
           },
@@ -11672,6 +12384,89 @@ export type Database = {
         }
         Relationships: []
       }
+      outbox: {
+        Row: {
+          chave_unica: string | null
+          dados: NonNullable<Json>
+          evento_id: string
+          ids: NonNullable<Json>
+          ocorrido_em: string
+          origem: string
+          tipo: string
+          versao: number
+        }
+        ComputedFields: never
+        Insert: {
+          chave_unica?: string | null
+          dados?: NonNullable<Json>
+          evento_id?: string
+          ids?: NonNullable<Json>
+          ocorrido_em?: string
+          origem: string
+          tipo: string
+          versao?: number
+        }
+        Update: {
+          chave_unica?: string | null
+          dados?: NonNullable<Json>
+          evento_id?: string
+          ids?: NonNullable<Json>
+          ocorrido_em?: string
+          origem?: string
+          tipo?: string
+          versao?: number
+        }
+        Relationships: []
+      }
+      outbox_entregas: {
+        Row: {
+          destino: string
+          entregue_em: string | null
+          evento_id: string
+          proxima_tentativa_em: string
+          reservado_em: string | null
+          status: string
+          tentativas: number
+          ultimo_erro: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          destino: string
+          entregue_em?: string | null
+          evento_id: string
+          proxima_tentativa_em?: string
+          reservado_em?: string | null
+          status?: string
+          tentativas?: number
+          ultimo_erro?: string | null
+        }
+        Update: {
+          destino?: string
+          entregue_em?: string | null
+          evento_id?: string
+          proxima_tentativa_em?: string
+          reservado_em?: string | null
+          status?: string
+          tentativas?: number
+          ultimo_erro?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "outbox_entregas_destino_fkey"
+            columns: ["destino"]
+            isOneToOne: false
+            referencedRelation: "evento_destinos"
+            referencedColumns: ["nome"]
+          },
+          {
+            foreignKeyName: "outbox_entregas_evento_id_fkey"
+            columns: ["evento_id"]
+            isOneToOne: false
+            referencedRelation: "outbox"
+            referencedColumns: ["evento_id"]
+          },
+        ]
+      }
       overlay_rejeicoes_auditoria: {
         Row: {
           campo: string
@@ -11753,6 +12548,142 @@ export type Database = {
           valor_recebido?: string | null
         }
         Relationships: []
+      }
+      pagamento_solicitado_parcelas: {
+        Row: {
+          compra_numero: string | null
+          conta_pagar_id: string
+          credito_abatido: number
+          criado_em: string
+          empresa_id: string
+          evento_id: string
+          fornecedor_id: string
+          gatilho: string
+          id: string
+          liberacao_status: string
+          liberada_em: string | null
+          liberada_por_evento_id: string | null
+          origem: string
+          parcela: number
+          parcela_chave: string
+          pendencias: string[]
+          percentual: number | null
+          prioridade: string | null
+          solicitante_id: string | null
+          supply_pagamento_id: string | null
+          supply_pedido_compra_id: string
+          total_parcelas: number
+          valor_solicitado: number
+        }
+        ComputedFields: never
+        Insert: {
+          compra_numero?: string | null
+          conta_pagar_id: string
+          credito_abatido?: number
+          criado_em?: string
+          empresa_id: string
+          evento_id: string
+          fornecedor_id: string
+          gatilho: string
+          id?: string
+          liberacao_status: string
+          liberada_em?: string | null
+          liberada_por_evento_id?: string | null
+          origem: string
+          parcela: number
+          parcela_chave: string
+          pendencias?: string[]
+          percentual?: number | null
+          prioridade?: string | null
+          solicitante_id?: string | null
+          supply_pagamento_id?: string | null
+          supply_pedido_compra_id: string
+          total_parcelas: number
+          valor_solicitado: number
+        }
+        Update: {
+          compra_numero?: string | null
+          conta_pagar_id?: string
+          credito_abatido?: number
+          criado_em?: string
+          empresa_id?: string
+          evento_id?: string
+          fornecedor_id?: string
+          gatilho?: string
+          id?: string
+          liberacao_status?: string
+          liberada_em?: string | null
+          liberada_por_evento_id?: string | null
+          origem?: string
+          parcela?: number
+          parcela_chave?: string
+          pendencias?: string[]
+          percentual?: number | null
+          prioridade?: string | null
+          solicitante_id?: string | null
+          supply_pagamento_id?: string | null
+          supply_pedido_compra_id?: string
+          total_parcelas?: number
+          valor_solicitado?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pagamento_solicitado_parcelas_conta_pagar_id_fkey"
+            columns: ["conta_pagar_id"]
+            isOneToOne: true
+            referencedRelation: "contas_pagar"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pagamento_solicitado_parcelas_conta_pagar_id_fkey"
+            columns: ["conta_pagar_id"]
+            isOneToOne: true
+            referencedRelation: "vw_contas_pagar_painel"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pagamento_solicitado_parcelas_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pagamento_solicitado_parcelas_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "vw_fluxo_caixa"
+            referencedColumns: ["empresa_id"]
+          },
+          {
+            foreignKeyName: "pagamento_solicitado_parcelas_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "vw_saldos_contas"
+            referencedColumns: ["empresa_id"]
+          },
+          {
+            foreignKeyName: "pagamento_solicitado_parcelas_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "vw_tributario_dashboard"
+            referencedColumns: ["empresa_id"]
+          },
+          {
+            foreignKeyName: "pagamento_solicitado_parcelas_evento_id_fkey"
+            columns: ["evento_id"]
+            isOneToOne: false
+            referencedRelation: "evento_inbox"
+            referencedColumns: ["evento_id"]
+          },
+          {
+            foreignKeyName: "pagamento_solicitado_parcelas_fornecedor_id_fkey"
+            columns: ["fornecedor_id"]
+            isOneToOne: false
+            referencedRelation: "fornecedores"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       pagamentos_recorrentes: {
         Row: {
@@ -11862,13 +12793,6 @@ export type Database = {
             foreignKeyName: "pagamentos_recorrentes_empresa_id_fkey"
             columns: ["empresa_id"]
             isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "pagamentos_recorrentes_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
             referencedRelation: "vw_saldos_contas"
             referencedColumns: ["empresa_id"]
           },
@@ -11880,6 +12804,37 @@ export type Database = {
             referencedColumns: ["empresa_id"]
           },
         ]
+      }
+      papeis_alcada_pagamento: {
+        Row: {
+          ativo: boolean
+          atribuido_por: string | null
+          created_at: string
+          id: string
+          papel: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          ativo?: boolean
+          atribuido_por?: string | null
+          created_at?: string
+          id?: string
+          papel: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          ativo?: boolean
+          atribuido_por?: string | null
+          created_at?: string
+          id?: string
+          papel?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
       }
       parcelas_acordo: {
         Row: {
@@ -11931,7 +12886,7 @@ export type Database = {
           conta_contabil_id: string | null
           conta_id: string | null
           created_at: string | null
-          empresa_id: string | null
+          empresa_id: string
           historico_complementar: string | null
           id: string
           lancamento_id: string | null
@@ -11944,7 +12899,7 @@ export type Database = {
           conta_contabil_id?: string | null
           conta_id?: string | null
           created_at?: string | null
-          empresa_id?: string | null
+          empresa_id: string
           historico_complementar?: string | null
           id?: string
           lancamento_id?: string | null
@@ -11956,7 +12911,7 @@ export type Database = {
           conta_contabil_id?: string | null
           conta_id?: string | null
           created_at?: string | null
-          empresa_id?: string | null
+          empresa_id?: string
           historico_complementar?: string | null
           id?: string
           lancamento_id?: string | null
@@ -11966,11 +12921,67 @@ export type Database = {
         }
         Relationships: [
           {
+            foreignKeyName: "fk_partidas_contabeis_empresa"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "fk_partidas_contabeis_empresa"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "vw_fluxo_caixa"
+            referencedColumns: ["empresa_id"]
+          },
+          {
+            foreignKeyName: "fk_partidas_contabeis_empresa"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "vw_saldos_contas"
+            referencedColumns: ["empresa_id"]
+          },
+          {
+            foreignKeyName: "fk_partidas_contabeis_empresa"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "vw_tributario_dashboard"
+            referencedColumns: ["empresa_id"]
+          },
+          {
             foreignKeyName: "partidas_contabeis_conta_contabil_id_fkey"
             columns: ["conta_contabil_id"]
             isOneToOne: false
             referencedRelation: "plano_contas"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "partidas_contabeis_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "partidas_contabeis_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "vw_fluxo_caixa"
+            referencedColumns: ["empresa_id"]
+          },
+          {
+            foreignKeyName: "partidas_contabeis_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "vw_saldos_contas"
+            referencedColumns: ["empresa_id"]
+          },
+          {
+            foreignKeyName: "partidas_contabeis_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "vw_tributario_dashboard"
+            referencedColumns: ["empresa_id"]
           },
           {
             foreignKeyName: "partidas_contabeis_lancamento_id_fkey"
@@ -12237,13 +13248,6 @@ export type Database = {
             columns: ["empresa_id"]
             isOneToOne: false
             referencedRelation: "vw_fluxo_caixa"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "per_dcomp_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
             referencedColumns: ["empresa_id"]
           },
           {
@@ -12554,13 +13558,6 @@ export type Database = {
             foreignKeyName: "plano_contas_empresa_id_fkey"
             columns: ["empresa_id"]
             isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "plano_contas_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
             referencedRelation: "vw_saldos_contas"
             referencedColumns: ["empresa_id"]
           },
@@ -12785,13 +13782,6 @@ export type Database = {
             foreignKeyName: "prejuizos_fiscais_empresa_id_fkey"
             columns: ["empresa_id"]
             isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "prejuizos_fiscais_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
             referencedRelation: "vw_saldos_contas"
             referencedColumns: ["empresa_id"]
           },
@@ -12959,13 +13949,6 @@ export type Database = {
             columns: ["empresa_id"]
             isOneToOne: false
             referencedRelation: "vw_fluxo_caixa"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "projecoes_reforma_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
             referencedColumns: ["empresa_id"]
           },
           {
@@ -13304,13 +14287,6 @@ export type Database = {
             foreignKeyName: "query_telemetry_empresa_id_fkey"
             columns: ["empresa_id"]
             isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "query_telemetry_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
             referencedRelation: "vw_saldos_contas"
             referencedColumns: ["empresa_id"]
           },
@@ -13417,13 +14393,6 @@ export type Database = {
             foreignKeyName: "recomendacoes_metas_ia_empresa_id_fkey"
             columns: ["empresa_id"]
             isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "recomendacoes_metas_ia_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
             referencedRelation: "vw_saldos_contas"
             referencedColumns: ["empresa_id"]
           },
@@ -13487,13 +14456,6 @@ export type Database = {
             foreignKeyName: "regime_decision_cache_empresa_id_fkey"
             columns: ["empresa_id"]
             isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "regime_decision_cache_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
             referencedRelation: "vw_saldos_contas"
             referencedColumns: ["empresa_id"]
           },
@@ -13551,13 +14513,6 @@ export type Database = {
             columns: ["empresa_id"]
             isOneToOne: false
             referencedRelation: "vw_fluxo_caixa"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "regimes_especiais_empresa_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
             referencedColumns: ["empresa_id"]
           },
           {
@@ -13660,13 +14615,6 @@ export type Database = {
             foreignKeyName: "regimes_simulados_empresa_id_fkey"
             columns: ["empresa_id"]
             isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "regimes_simulados_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
             referencedRelation: "vw_saldos_contas"
             referencedColumns: ["empresa_id"]
           },
@@ -13724,13 +14672,6 @@ export type Database = {
             columns: ["empresa_id"]
             isOneToOne: false
             referencedRelation: "vw_fluxo_caixa"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "regimes_tributarios_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
             referencedColumns: ["empresa_id"]
           },
           {
@@ -13907,13 +14848,6 @@ export type Database = {
             foreignKeyName: "regras_duplicidade_empresa_id_fkey"
             columns: ["empresa_id"]
             isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "regras_duplicidade_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
             referencedRelation: "vw_saldos_contas"
             referencedColumns: ["empresa_id"]
           },
@@ -13991,13 +14925,6 @@ export type Database = {
             columns: ["empresa_id"]
             isOneToOne: false
             referencedRelation: "vw_fluxo_caixa"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "regras_roteamento_financeiro_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
             referencedColumns: ["empresa_id"]
           },
           {
@@ -14192,13 +15119,6 @@ export type Database = {
             foreignKeyName: "regua_cobranca_status_empresa_id_fkey"
             columns: ["empresa_id"]
             isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "regua_cobranca_status_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
             referencedRelation: "vw_saldos_contas"
             referencedColumns: ["empresa_id"]
           },
@@ -14303,13 +15223,6 @@ export type Database = {
             foreignKeyName: "relatorios_agendados_empresa_id_fkey"
             columns: ["empresa_id"]
             isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "relatorios_agendados_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
             referencedRelation: "vw_saldos_contas"
             referencedColumns: ["empresa_id"]
           },
@@ -14385,13 +15298,6 @@ export type Database = {
             foreignKeyName: "relatorios_tributarios_agendados_empresa_id_fkey"
             columns: ["empresa_id"]
             isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "relatorios_tributarios_agendados_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
             referencedRelation: "vw_saldos_contas"
             referencedColumns: ["empresa_id"]
           },
@@ -14455,13 +15361,6 @@ export type Database = {
             columns: ["empresa_id"]
             isOneToOne: false
             referencedRelation: "vw_fluxo_caixa"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "resumos_executivos_semanais_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
             referencedColumns: ["empresa_id"]
           },
           {
@@ -14619,13 +15518,6 @@ export type Database = {
             foreignKeyName: "retencoes_fonte_empresa_id_fkey"
             columns: ["empresa_id"]
             isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "retencoes_fonte_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
             referencedRelation: "vw_saldos_contas"
             referencedColumns: ["empresa_id"]
           },
@@ -14686,13 +15578,6 @@ export type Database = {
             columns: ["empresa_id"]
             isOneToOne: false
             referencedRelation: "vw_fluxo_caixa"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "risk_rules_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
             referencedColumns: ["empresa_id"]
           },
           {
@@ -14994,13 +15879,6 @@ export type Database = {
             foreignKeyName: "saved_filters_empresa_id_fkey"
             columns: ["empresa_id"]
             isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "saved_filters_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
             referencedRelation: "vw_saldos_contas"
             referencedColumns: ["empresa_id"]
           },
@@ -15178,13 +16056,6 @@ export type Database = {
             columns: ["empresa_id"]
             isOneToOne: false
             referencedRelation: "vw_fluxo_caixa"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "scim_tokens_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
             referencedColumns: ["empresa_id"]
           },
           {
@@ -15633,13 +16504,6 @@ export type Database = {
             foreignKeyName: "simulacoes_empresa_id_fkey"
             columns: ["empresa_id"]
             isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "simulacoes_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
             referencedRelation: "vw_saldos_contas"
             referencedColumns: ["empresa_id"]
           },
@@ -15886,13 +16750,6 @@ export type Database = {
             foreignKeyName: "solicitacoes_lgpd_empresa_id_fkey"
             columns: ["empresa_id"]
             isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "solicitacoes_lgpd_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
             referencedRelation: "vw_saldos_contas"
             referencedColumns: ["empresa_id"]
           },
@@ -16008,13 +16865,6 @@ export type Database = {
             foreignKeyName: "sped_contabil_arquivos_empresa_id_fkey"
             columns: ["empresa_id"]
             isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "sped_contabil_arquivos_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
             referencedRelation: "vw_saldos_contas"
             referencedColumns: ["empresa_id"]
           },
@@ -16120,13 +16970,6 @@ export type Database = {
             foreignKeyName: "split_payment_transacoes_empresa_id_fkey"
             columns: ["empresa_id"]
             isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "split_payment_transacoes_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
             referencedRelation: "vw_saldos_contas"
             referencedColumns: ["empresa_id"]
           },
@@ -16205,13 +17048,6 @@ export type Database = {
             columns: ["empresa_id"]
             isOneToOne: false
             referencedRelation: "vw_fluxo_caixa"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "sso_login_attempts_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
             referencedColumns: ["empresa_id"]
           },
           {
@@ -16353,13 +17189,6 @@ export type Database = {
             columns: ["empresa_id"]
             isOneToOne: false
             referencedRelation: "vw_fluxo_caixa"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "sso_providers_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
             referencedColumns: ["empresa_id"]
           },
           {
@@ -16546,6 +17375,49 @@ export type Database = {
           },
         ]
       }
+      sync_fontes: {
+        Row: {
+          ativo: boolean
+          created_at: string
+          descricao: string
+          fonte: string
+          intervalo_minutos: number
+          tabela_origem: string
+          total_linhas: number
+          ultima_carga: string | null
+          ultima_ok: string | null
+          ultimo_erro: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          ativo?: boolean
+          created_at?: string
+          descricao: string
+          fonte: string
+          intervalo_minutos?: number
+          tabela_origem: string
+          total_linhas?: number
+          ultima_carga?: string | null
+          ultima_ok?: string | null
+          ultimo_erro?: string | null
+          updated_at?: string
+        }
+        Update: {
+          ativo?: boolean
+          created_at?: string
+          descricao?: string
+          fonte?: string
+          intervalo_minutos?: number
+          tabela_origem?: string
+          total_linhas?: number
+          ultima_carga?: string | null
+          ultima_ok?: string | null
+          ultimo_erro?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       tax_audit_trail: {
         Row: {
           action: string
@@ -16600,13 +17472,6 @@ export type Database = {
             columns: ["empresa_id"]
             isOneToOne: false
             referencedRelation: "vw_fluxo_caixa"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "tax_audit_trail_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
             referencedColumns: ["empresa_id"]
           },
           {
@@ -16762,6 +17627,13 @@ export type Database = {
         }
         Relationships: [
           {
+            foreignKeyName: "fk_transacoes_bancarias_categoria"
+            columns: ["categoria_id"]
+            isOneToOne: false
+            referencedRelation: "categorias"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "transacoes_bancarias_conta_bancaria_id_fkey"
             columns: ["conta_bancaria_id"]
             isOneToOne: false
@@ -16793,13 +17665,13 @@ export type Database = {
           created_at: string | null
           data_transferencia: string | null
           descricao: string | null
-          empresa_id: string | null
+          empresa_id: string
           favorecido_nome: string | null
           id: string
           movimentacao_id: string | null
           observacoes: string | null
           pix_chave_destino: string | null
-          status: string | null
+          status: string
           tipo: string | null
           user_id: string | null
           valor: number
@@ -16813,13 +17685,13 @@ export type Database = {
           created_at?: string | null
           data_transferencia?: string | null
           descricao?: string | null
-          empresa_id?: string | null
+          empresa_id: string
           favorecido_nome?: string | null
           id?: string
           movimentacao_id?: string | null
           observacoes?: string | null
           pix_chave_destino?: string | null
-          status?: string | null
+          status?: string
           tipo?: string | null
           user_id?: string | null
           valor: number
@@ -16832,18 +17704,25 @@ export type Database = {
           created_at?: string | null
           data_transferencia?: string | null
           descricao?: string | null
-          empresa_id?: string | null
+          empresa_id?: string
           favorecido_nome?: string | null
           id?: string
           movimentacao_id?: string | null
           observacoes?: string | null
           pix_chave_destino?: string | null
-          status?: string | null
+          status?: string
           tipo?: string | null
           user_id?: string | null
           valor?: number
         }
         Relationships: [
+          {
+            foreignKeyName: "fk_transferencias_movimentacao"
+            columns: ["movimentacao_id"]
+            isOneToOne: false
+            referencedRelation: "movimentacoes"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "transferencias_conta_destino_id_fkey"
             columns: ["conta_destino_id"]
@@ -16884,13 +17763,6 @@ export type Database = {
             columns: ["empresa_id"]
             isOneToOne: false
             referencedRelation: "vw_fluxo_caixa"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "transferencias_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
             referencedColumns: ["empresa_id"]
           },
           {
@@ -17284,13 +18156,6 @@ export type Database = {
             foreignKeyName: "user_empresas_empresa_id_fkey"
             columns: ["empresa_id"]
             isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "user_empresas_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
             referencedRelation: "vw_saldos_contas"
             referencedColumns: ["empresa_id"]
           },
@@ -17354,13 +18219,6 @@ export type Database = {
             columns: ["empresa_id"]
             isOneToOne: false
             referencedRelation: "vw_fluxo_caixa"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "user_filter_presets_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
             referencedColumns: ["empresa_id"]
           },
           {
@@ -17564,6 +18422,52 @@ export type Database = {
         }
         Relationships: []
       }
+      vendas_recebidas: {
+        Row: {
+          conta_receber_id: string | null
+          correlation_key: string
+          created_at: string
+          id: string
+          payload: NonNullable<Json>
+          pedido_id: string | null
+          pedido_numero: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          conta_receber_id?: string | null
+          correlation_key: string
+          created_at?: string
+          id?: string
+          payload?: NonNullable<Json>
+          pedido_id?: string | null
+          pedido_numero?: string | null
+        }
+        Update: {
+          conta_receber_id?: string | null
+          correlation_key?: string
+          created_at?: string
+          id?: string
+          payload?: NonNullable<Json>
+          pedido_id?: string | null
+          pedido_numero?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "vendas_recebidas_conta_receber_id_fkey"
+            columns: ["conta_receber_id"]
+            isOneToOne: false
+            referencedRelation: "contas_receber"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "vendas_recebidas_conta_receber_id_fkey"
+            columns: ["conta_receber_id"]
+            isOneToOne: false
+            referencedRelation: "vw_contas_receber_painel"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       vendedores: {
         Row: {
           ativo: boolean | null
@@ -17609,13 +18513,6 @@ export type Database = {
             columns: ["empresa_id"]
             isOneToOne: false
             referencedRelation: "vw_fluxo_caixa"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "vendedores_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
             referencedColumns: ["empresa_id"]
           },
           {
@@ -17688,13 +18585,6 @@ export type Database = {
             columns: ["empresa_id"]
             isOneToOne: false
             referencedRelation: "vw_fluxo_caixa"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "verificacoes_conformidade_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
             referencedColumns: ["empresa_id"]
           },
           {
@@ -18110,13 +19000,6 @@ export type Database = {
             foreignKeyName: "whatsapp_conversas_empresa_id_fkey"
             columns: ["empresa_id"]
             isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "whatsapp_conversas_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
             referencedRelation: "vw_saldos_contas"
             referencedColumns: ["empresa_id"]
           },
@@ -18304,13 +19187,6 @@ export type Database = {
             foreignKeyName: "auditoria_tributaria_empresa_id_fkey"
             columns: ["empresa_id"]
             isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "auditoria_tributaria_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
             referencedRelation: "vw_saldos_contas"
             referencedColumns: ["empresa_id"]
           },
@@ -18405,13 +19281,6 @@ export type Database = {
             columns: ["empresa_id"]
             isOneToOne: false
             referencedRelation: "vw_fluxo_caixa"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "contas_pagar_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
             referencedColumns: ["empresa_id"]
           },
           {
@@ -18535,13 +19404,6 @@ export type Database = {
             foreignKeyName: "contas_receber_empresa_id_fkey"
             columns: ["empresa_id"]
             isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "contas_receber_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
             referencedRelation: "vw_saldos_contas"
             referencedColumns: ["empresa_id"]
           },
@@ -18611,13 +19473,6 @@ export type Database = {
             foreignKeyName: "faturamento_mensal_empresa_id_fkey"
             columns: ["empresa_id"]
             isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "faturamento_mensal_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
             referencedRelation: "vw_saldos_contas"
             referencedColumns: ["empresa_id"]
           },
@@ -18661,13 +19516,6 @@ export type Database = {
             columns: ["empresa_id"]
             isOneToOne: false
             referencedRelation: "vw_fluxo_caixa"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "contas_receber_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
             referencedColumns: ["empresa_id"]
           },
           {
@@ -18720,22 +19568,44 @@ export type Database = {
           saldo_final: number | null
         }
         ComputedFields: never
-        Insert: {
-          dia?: never
-          empresa_id?: string | null
-          entradas_reais?: never
-          id?: never
-          saidas_reais?: never
-          saldo_final?: never
+        Relationships: [
+          {
+            foreignKeyName: "movimentacoes_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "movimentacoes_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "vw_fluxo_caixa"
+            referencedColumns: ["empresa_id"]
+          },
+          {
+            foreignKeyName: "movimentacoes_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "vw_saldos_contas"
+            referencedColumns: ["empresa_id"]
+          },
+          {
+            foreignKeyName: "movimentacoes_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "vw_tributario_dashboard"
+            referencedColumns: ["empresa_id"]
+          },
+        ]
+      }
+      vw_frontend_performance_24h: {
+        Row: {
+          avg_value: number | null
+          count: number | null
+          metric_name: string | null
         }
-        Update: {
-          dia?: never
-          empresa_id?: string | null
-          entradas_reais?: never
-          id?: never
-          saidas_reais?: never
-          saldo_final?: never
-        }
+        ComputedFields: never
         Relationships: []
       }
       vw_gastos_centro_custo: {
@@ -18759,13 +19629,6 @@ export type Database = {
             columns: ["empresa_id"]
             isOneToOne: false
             referencedRelation: "vw_fluxo_caixa"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "contas_pagar_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
             referencedColumns: ["empresa_id"]
           },
           {
@@ -18810,13 +19673,6 @@ export type Database = {
             columns: ["empresa_id"]
             isOneToOne: false
             referencedRelation: "vw_fluxo_caixa"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "contas_receber_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa_diario"
             referencedColumns: ["empresa_id"]
           },
           {
@@ -18899,11 +19755,62 @@ export type Database = {
       }
     }
     Functions: {
+      admin_backfill_empresa_id: {
+        Args: { _dry_run?: boolean; p_confirmacao?: string }
+        Returns: {
+          estrategia: string
+          pendentes: number
+          registros_ajustados: number
+          tabela: string
+        }[]
+      }
+      admin_drop_old_partitions: {
+        Args: {
+          p_confirmacao: string
+          p_retention_months: number
+          p_table: string
+        }
+        Returns: Json
+      }
+      admin_preview_drop_old_partitions: {
+        Args: { p_retention_months: number; p_table: string }
+        Returns: {
+          limite_superior: string
+          particao: string
+          sera_removida: boolean
+          tamanho_bytes: number
+        }[]
+      }
+      admin_run_daily_cleanup: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      admin_tabelas_particionadas: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          particoes: number
+          tabela: string
+        }[]
+      }
       aprovar_solicitacao_pagamento: {
         Args: { p_solicitacao_id: string }
         Returns: Json
       }
       auditar_acessos_cross_tenant: { Args: { _horas?: number }; Returns: Json }
+      avaliar_regras_duplicidade_pagar: {
+        Args: {
+          p_novo: Omit<
+            Database["public"]["Tables"]["contas_pagar"]["Row"],
+            Database["public"]["Tables"]["contas_pagar"]["ComputedFields"]
+          >
+        }
+        Returns: {
+          o_campos: string[]
+          o_conflito_id: string
+          o_origem: string
+          o_tempo_minutos: number
+        }[]
+      }
       backfill_empresa_id: {
         Args: { _dry_run?: boolean }
         Returns: {
@@ -18912,6 +19819,15 @@ export type Database = {
           registros_ajustados: number
           tabela: string
         }[]
+      }
+      cadastrar_chave_pix_fornecedor: {
+        Args: {
+          p_chave_pix: string
+          p_fornecedor_id: string
+          p_tipo_chave: string
+          p_titular_documento: string
+        }
+        Returns: string
       }
       calcular_potencial_elisao: {
         Args: { p_empresa_id: string }
@@ -19080,6 +19996,21 @@ export type Database = {
           queryid: number
         }[]
       }
+      concluir_verificacao_email: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
+      confirmar_conciliacao: {
+        Args: {
+          p_ajuste_centavos?: number
+          p_conciliacao_id: string
+          p_conta_pagar_id?: string
+          p_conta_receber_id?: string
+          p_transacao_id?: string
+          p_user_id: string
+        }
+        Returns: undefined
+      }
       confirmar_conciliacao_manual:
         | {
             Args: {
@@ -19121,6 +20052,10 @@ export type Database = {
         }
         Returns: undefined
       }
+      consumir_token_reset_senha: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       contabilizar_movimentacao_registro: {
         Args: {
           m: Omit<
@@ -19130,47 +20065,49 @@ export type Database = {
         }
         Returns: string
       }
-      criar_acordo_parcelamento: {
-        Args: {
-          p_acordo: Json
-          p_contas_receber_ids: string[]
-          p_empresa_id: string
-          p_parcelas: Json
-        }
-        Returns: {
-          cliente_email: string | null
-          cliente_id: string | null
-          cliente_nome: string | null
-          cliente_telefone: string | null
-          conta_receber_id: string | null
-          contas_receber_ids: string[] | null
-          created_at: string
-          created_by: string | null
-          data_primeiro_vencimento: string | null
-          desconto_aplicado: number | null
-          dia_vencimento: number | null
-          empresa_id: string | null
-          id: string
-          juros_aplicado: number | null
-          numero_acordo: string | null
-          numero_parcelas: number | null
-          observacoes: string | null
-          status: string | null
-          total_parcelas: number
-          updated_at: string | null
-          user_id: string
-          valor_original: number | null
-          valor_parcela: number | null
-          valor_total: number
-          valor_total_acordo: number | null
-        }
-        SetofOptions: {
-          from: "*"
-          to: "acordos_parcelamento"
-          isOneToOne: true
-          isSetofReturn: false
-        }
-      }
+      criar_acordo_parcelamento:
+        | {
+            Args: {
+              p_acordo: Json
+              p_contas_receber_ids: string[]
+              p_empresa_id: string
+              p_parcelas: Json
+            }
+            Returns: {
+              cliente_email: string | null
+              cliente_id: string | null
+              cliente_nome: string | null
+              cliente_telefone: string | null
+              conta_receber_id: string | null
+              contas_receber_ids: string[] | null
+              created_at: string
+              created_by: string | null
+              data_primeiro_vencimento: string | null
+              desconto_aplicado: number | null
+              dia_vencimento: number | null
+              empresa_id: string | null
+              id: string
+              juros_aplicado: number | null
+              numero_acordo: string | null
+              numero_parcelas: number | null
+              observacoes: string | null
+              status: string | null
+              total_parcelas: number
+              updated_at: string | null
+              user_id: string
+              valor_original: number | null
+              valor_parcela: number | null
+              valor_total: number
+              valor_total_acordo: number | null
+            }
+            SetofOptions: {
+              from: "*"
+              to: "acordos_parcelamento"
+              isOneToOne: true
+              isSetofReturn: false
+            }
+          }
+        | { Args: { p_payload: Json }; Returns: Json }
       definir_empresa_padrao: { Args: { _empresa_id: string }; Returns: Json }
       delete_cron_job: { Args: { job_id: number }; Returns: boolean }
       desfazer_conciliacao: {
@@ -19212,6 +20149,14 @@ export type Database = {
         Args: { _new_name?: string; _source_id: string }
         Returns: string
       }
+      emitir_token_reset_senha: {
+        Args: { p_ttl_minutos?: number; p_user_email: string }
+        Returns: string
+      }
+      emitir_verificacao_email: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       empresa_acessivel: { Args: { _empresa_id: string }; Returns: boolean }
       empresa_membro_ativo: { Args: { _empresa_id: string }; Returns: boolean }
       empresa_padrao_id: { Args: Record<PropertyKey, never>; Returns: string }
@@ -19242,6 +20187,109 @@ export type Database = {
       escalate_stale_integrity_alerts:
         | { Args: Record<PropertyKey, never>; Returns: Json }
         | { Args: { p_age?: string }; Returns: Json }
+      eventos_destino_ativar: {
+        Args: { p_ativo: boolean; p_nome: string }
+        Returns: boolean
+      }
+      eventos_destino_salvar: {
+        Args: {
+          p_ativo?: boolean
+          p_max_tentativas?: number
+          p_nome: string
+          p_segredo_env: string
+          p_tipos: string[]
+          p_url: string
+        }
+        Returns: string
+      }
+      eventos_finalizar: {
+        Args: {
+          p_destino: string
+          p_erro?: string
+          p_evento_id: string
+          p_ok: boolean
+        }
+        Returns: string
+      }
+      eventos_painel_destinos: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          ativo: boolean
+          criado_em: string
+          entregues: number
+          max_tentativas: number
+          mortos: number
+          nome: string
+          pendentes: number
+          segredo_env: string
+          tipos: string[]
+          ultima_entrega_em: string
+          ultimo_erro: string
+          url: string
+        }[]
+      }
+      eventos_painel_entrada_erros: {
+        Args: { p_limite?: number; p_resolvidos?: boolean }
+        Returns: {
+          erro: string
+          evento_id: string
+          origem: string
+          primeiro_em: string
+          processado_em: string
+          recebido_em: string
+          resolvido_em: string
+          tentativas: number
+          tipo: string
+          ultimo_em: string
+        }[]
+      }
+      eventos_painel_fila: {
+        Args: { p_limite?: number; p_status?: string }
+        Returns: {
+          destino: string
+          entregue_em: string
+          evento_id: string
+          ocorrido_em: string
+          origem: string
+          proxima_tentativa_em: string
+          reservado_em: string
+          status: string
+          tentativas: number
+          tipo: string
+          ultimo_erro: string
+        }[]
+      }
+      eventos_painel_resumo: { Args: Record<PropertyKey, never>; Returns: Json }
+      eventos_publicar: {
+        Args: {
+          p_chave_unica?: string
+          p_dados?: Json
+          p_ids?: Json
+          p_origem: string
+          p_tipo: string
+        }
+        Returns: string
+      }
+      eventos_receber: {
+        Args: {
+          p_dados: Json
+          p_evento_id: string
+          p_ids: Json
+          p_ocorrido_em: string
+          p_origem: string
+          p_tipo: string
+        }
+        Returns: boolean
+      }
+      eventos_reenfileirar: {
+        Args: { p_destino: string; p_evento_id: string }
+        Returns: string
+      }
+      eventos_reprocessar_entrada: {
+        Args: { p_evento_id: string }
+        Returns: boolean
+      }
+      eventos_reservar_lote: { Args: { p_limite?: number }; Returns: Json }
       exec_sql: { Args: { sql: string }; Returns: Json }
       export_asaas_audit_csv: {
         Args: { p_empresa_id: string }
@@ -19556,6 +20604,16 @@ export type Database = {
         Args: { p_job_name?: string; p_limit?: number }
         Returns: Json
       }
+      get_db_gate_findings: {
+        Args: { p_gate: string }
+        Returns: {
+          detalhe: string
+          extra: string
+          gate: string
+          motivo: string
+          objeto: string
+        }[]
+      }
       get_frontend_error_groups: {
         Args: { p_desde?: string; p_limit?: number; p_severity?: string }
         Returns: {
@@ -19775,6 +20833,10 @@ export type Database = {
         Returns: number
       }
       invocar_regua_cobranca: { Args: { p_dry_run?: boolean }; Returns: number }
+      invocar_sincronizar_espelho: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       is_country_allowed_for_login: {
         Args: { _country: string }
         Returns: boolean
@@ -19805,6 +20867,18 @@ export type Database = {
       }
       is_user_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_user_locked: { Args: { _email: string }; Returns: boolean }
+      listar_auditoria_reset_senha: {
+        Args: { p_limite?: number }
+        Returns: {
+          emitido_em: string
+          expira_em: string
+          id: string
+          ip_origem: string
+          token_final: string
+          usado_em: string
+          user_email: string
+        }[]
+      }
       log_audit: {
         Args: {
           p_action: string
@@ -19938,6 +21012,18 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: boolean
       }
+      processar_fila_cobrancas: {
+        Args: { p_limite?: number }
+        Returns: {
+          canal: string
+          cliente_nome: string
+          conta_receber_id: string
+          destinatario: string
+          etapa: string
+          fila_id: string
+          mensagem: string
+        }[]
+      }
       processar_regua_cobranca: {
         Args: { p_empresa_id?: string; p_simulate?: boolean }
         Returns: Json
@@ -19966,6 +21052,15 @@ export type Database = {
           p_where?: string
         }
         Returns: number
+      }
+      r2top5_limpa_tentativas: { Args: { p_email: string }; Returns: undefined }
+      r2top5_registra_tentativa_falha: {
+        Args: { p_email: string; p_ip_address?: unknown; p_user_agent?: string }
+        Returns: {
+          bloqueado: boolean
+          motivo: string
+          tentativas: number
+        }[]
       }
       rate_limit_check: {
         Args: {
@@ -20004,6 +21099,31 @@ export type Database = {
       }
       registrar_auditoria_config: {
         Args: { _detalhes?: Json; _empresa_id?: string; _tipo_acao: string }
+        Returns: undefined
+      }
+      registrar_bloqueio_duplicidade_pagar_remoto: {
+        Args: {
+          p_conflito_id: string
+          p_dados: Json
+          p_documento: string
+          p_empresa_id: string
+          p_fornecedor_id: string
+          p_valor: number
+          p_vencimento: string
+        }
+        Returns: undefined
+      }
+      registrar_bloqueio_duplicidade_regra_remoto: {
+        Args: {
+          p_campos: Json
+          p_dados: Json
+          p_documento: string
+          p_empresa_id: string
+          p_fornecedor_id: string
+          p_motivo: string
+          p_valor: number
+          p_vencimento: string
+        }
         Returns: undefined
       }
       registrar_evento_cobranca: {
@@ -20080,12 +21200,74 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      registrar_pagamento_titulo:
+        | {
+            Args: {
+              p_conta_bancaria_id?: string
+              p_conta_pagar_id: string
+              p_data?: string
+              p_observacoes?: string
+              p_valor: number
+            }
+            Returns: undefined
+          }
+        | {
+            Args: {
+              p_conta_bancaria_id?: string
+              p_conta_pagar_id: string
+              p_data?: string
+              p_expected_updated_at?: string
+              p_observacoes?: string
+              p_valor: number
+            }
+            Returns: undefined
+          }
+      registrar_recebimento_titulo:
+        | {
+            Args: {
+              p_conta_bancaria_id?: string
+              p_conta_receber_id: string
+              p_data?: string
+              p_observacoes?: string
+              p_valor: number
+            }
+            Returns: undefined
+          }
+        | {
+            Args: {
+              p_conta_bancaria_id?: string
+              p_conta_receber_id: string
+              p_data?: string
+              p_expected_updated_at?: string
+              p_observacoes?: string
+              p_ref_origem?: string
+              p_valor: number
+            }
+            Returns: boolean
+          }
       reprocess_dlq: {
         Args: { p_dlq_id: string; p_notes?: string }
         Returns: string
       }
       reprocessar_creditos_nfe: {
         Args: { p_chave_acesso: string; p_creditos: Json }
+        Returns: Json
+      }
+      reprocessar_evento_recebido: {
+        Args: { p_evento_id: string }
+        Returns: boolean
+      }
+      reservar_pix_fornecedor: {
+        Args: {
+          p_chave_informada?: string
+          p_confirmar_duplicado?: boolean
+          p_conta_pagar_id: string
+          p_descricao?: string
+          p_empresa_id: string
+          p_idempotency_key: string
+          p_user_id: string
+          p_valor: number
+        }
         Returns: Json
       }
       reset_failed_attempts: { Args: { _email: string }; Returns: undefined }
@@ -20106,6 +21288,40 @@ export type Database = {
           tipo: string
         }[]
       }
+      resolver_bloqueio_duplicidade: {
+        Args: { p_acao: string; p_bloqueio_id: string; p_observacao?: string }
+        Returns: {
+          agente: string | null
+          campos_conflitantes: Json | null
+          cnpj_fornecedor: string | null
+          created_at: string | null
+          dados_tentativa: Json | null
+          empresa_id: string | null
+          fornecedor_nome: string | null
+          id: string
+          ip_origem: string | null
+          match_type: string | null
+          mes_vencimento: string | null
+          motivo: string | null
+          motivo_bloqueio: string | null
+          nivel_criticidade: string | null
+          numero_documento: string | null
+          observacao_resolucao: string | null
+          resolvido_em: string | null
+          resolvido_por: string | null
+          status: string | null
+          tabela: string | null
+          transacao_id: string | null
+          usuario_id: string | null
+          valor_bloqueado: number | null
+        }
+        SetofOptions: {
+          from: "*"
+          to: "bloqueios_duplicidade"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       run_daily_cleanup: { Args: Record<PropertyKey, never>; Returns: Json }
       run_daily_cleanup_with_logging: {
         Args: Record<PropertyKey, never>
@@ -20115,6 +21331,10 @@ export type Database = {
       run_observability_rpc: {
         Args: { _function_name: string }
         Returns: undefined
+      }
+      saldo_aberto_titulo: {
+        Args: { p_conta_pagar_id?: string; p_conta_receber_id?: string }
+        Returns: number
       }
       salvar_nfe_autorizada: {
         Args: { p_empresa_id: string; p_itens: Json; p_nota: Json }
@@ -20195,6 +21415,15 @@ export type Database = {
         }
         Returns: boolean
       }
+      status_token_reset_senha: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          emitido_em: string
+          expira_em: string
+          usado_em: string
+          valido: boolean
+        }[]
+      }
       toggle_cron_job: {
         Args: { is_active: boolean; job_id: number }
         Returns: boolean
@@ -20219,6 +21448,10 @@ export type Database = {
         Args: { p_ip_address?: unknown; p_token_hash: string }
         Returns: boolean
       }
+      user_role_in_empresa: {
+        Args: { _empresa_id: string; _user_id: string }
+        Returns: Database["public"]["Enums"]["app_role"]
+      }
       validar_catalogos_tributarios: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -20227,6 +21460,10 @@ export type Database = {
           invariante: string
           severidade: string
         }[]
+      }
+      validar_chave_pix_fornecedor: {
+        Args: { p_chave_id: string; p_video_validacao_ref: string }
+        Returns: undefined
       }
       verificar_totais_ibscbs_por_id: {
         Args: { p_nota_id: string }

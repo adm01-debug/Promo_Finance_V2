@@ -8,7 +8,14 @@ import { useAuth } from '@/hooks/useAuth';
 import { useListaNotasFiscaisOCR, type NotaFiscalOCR } from '@/hooks/useProcessarNFOCR';
 import { useExcluirNotaFiscalOCR } from '@/hooks/useNotasFiscaisOCRGestao';
 import { NotaFiscalOCRDetalhe } from './NotaFiscalOCRDetalhe';
-import { fmtBRL, fmtData, resumoNota, statusLabel, statusVariant } from './nfOcr.utils';
+import {
+  fmtBRL,
+  fmtData,
+  mensagemDeErro,
+  resumoNota,
+  statusLabel,
+  statusVariant,
+} from './nfOcr.utils';
 
 interface Props {
   empresaId?: string;
@@ -75,8 +82,10 @@ export function NotasFiscaisOCRLista({ empresaId }: Props) {
                       {fmtData(r.dataEmissao ?? nf.created_at.slice(0, 10))} ·{' '}
                       {fmtBRL(r.valorTotal)}
                     </span>
-                    {nf.status === 'erro' && nf.erro_mensagem && (
-                      <span className="block truncate text-destructive">{nf.erro_mensagem}</span>
+                    {nf.status === 'erro' && mensagemDeErro(nf) && (
+                      <span className="block truncate text-destructive">
+                        {mensagemDeErro(nf)}
+                      </span>
                     )}
                   </span>
                   <Badge variant={statusVariant(nf.status)} className="text-xs shrink-0">

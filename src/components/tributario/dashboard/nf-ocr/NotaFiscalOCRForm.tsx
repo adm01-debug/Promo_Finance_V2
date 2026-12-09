@@ -5,7 +5,13 @@ import { Label } from '@/components/ui/label';
 import { Loader2 } from 'lucide-react';
 import type { NotaFiscalOCR } from '@/hooks/useProcessarNFOCR';
 import { useAtualizarNotaFiscalOCR } from '@/hooks/useNotasFiscaisOCRGestao';
-import { formDaNota, validarForm, type CampoNF, type FormNF } from './nfOcr.utils';
+import {
+  atualizacaoDaNota,
+  formDaNota,
+  validarForm,
+  type CampoNF,
+  type FormNF,
+} from './nfOcr.utils';
 
 interface CampoDef {
   campo: CampoNF;
@@ -50,7 +56,7 @@ export function NotaFiscalOCRForm({ nf, onCancel, onSaved }: Props) {
     }
     setErros({});
     atualizar.mutate(
-      { id: nf.id, empresaId: nf.empresa_id, dados: r.dados },
+      { id: nf.id, empresaId: nf.empresa_id, dados: atualizacaoDaNota(nf, r.dados) },
       { onSuccess: onSaved }
     );
   };
