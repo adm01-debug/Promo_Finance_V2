@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1059,
+ "total": 1062,
  "orfaos": 28,
  "nomes_duplicados": {
   "Accordion": [
@@ -4450,6 +4450,20 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/configuracoes/RegraDuplicidadeDialog.tsx",
+   "exports": [
+    "RegraDuplicidadeDialog"
+   ],
+   "export_default": null,
+   "linhas": 135,
+   "dominio": "components/configuracoes",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/configuracoes/RegraRiscoDialog.tsx",
    "exports": [
     "RegraRiscoDialog"
@@ -4478,12 +4492,34 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/configuracoes/RegrasBloqueioDuplicidadePanel.tsx",
+   "exports": [
+    "RegrasBloqueioDuplicidadePanel"
+   ],
+   "export_default": null,
+   "linhas": 228,
+   "dominio": "components/configuracoes",
+   "hooks_locais": [
+    "useAtualizarRegraDuplicidade",
+    "useAuth",
+    "useConfiguracaoDuplicidadeAtiva",
+    "useConfirm",
+    "useCriarRegraDuplicidade",
+    "useExcluirRegraDuplicidade",
+    "useRegrasDuplicidade"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/configuracoes/RegrasDuplicidadeTab.tsx",
    "exports": [
     "RegrasDuplicidadeTab"
    ],
    "export_default": null,
-   "linhas": 305,
+   "linhas": 307,
    "dominio": "components/configuracoes",
    "hooks_locais": [],
    "tabelas": [
@@ -12155,7 +12191,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 492,
+   "usado_por": 494,
    "orfao": false
   },
   {
@@ -12204,7 +12240,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 579,
+   "usado_por": 582,
    "orfao": false
   },
   {
@@ -12245,7 +12281,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 517,
+   "usado_por": 518,
    "orfao": false
   },
   {
@@ -12280,7 +12316,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 33,
+   "usado_por": 34,
    "orfao": false
   },
   {
@@ -12441,7 +12477,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 159,
+   "usado_por": 160,
    "orfao": false
   },
   {
@@ -12638,7 +12674,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 248,
+   "usado_por": 249,
    "orfao": false
   },
   {
@@ -12652,7 +12688,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 190,
+   "usado_por": 192,
    "orfao": false
   },
   {
@@ -13141,7 +13177,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 86,
+   "usado_por": 88,
    "orfao": false
   },
   {
@@ -13211,7 +13247,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 53,
+   "usado_por": 54,
    "orfao": false
   },
   {
@@ -13505,7 +13541,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 18,
+   "usado_por": 19,
    "orfao": false
   },
   {
@@ -14229,7 +14265,7 @@
     "BloqueiosTable"
    ],
    "export_default": null,
-   "linhas": 206,
+   "linhas": 217,
    "dominio": "pages/bloqueios-duplicidade",
    "hooks_locais": [],
    "tabelas": [],
@@ -14243,7 +14279,7 @@
     "DetailsDialog"
    ],
    "export_default": null,
-   "linhas": 129,
+   "linhas": 114,
    "dominio": "pages/bloqueios-duplicidade",
    "hooks_locais": [],
    "tabelas": [],
@@ -14260,6 +14296,23 @@
    "linhas": 100,
    "dominio": "pages/bloqueios-duplicidade",
    "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/bloqueios-duplicidade/ResolverBloqueioPanel.tsx",
+   "exports": [
+    "ResolverBloqueioPanel"
+   ],
+   "export_default": null,
+   "linhas": 111,
+   "dominio": "pages/bloqueios-duplicidade",
+   "hooks_locais": [
+    "useAuth",
+    "useResolverBloqueio"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,

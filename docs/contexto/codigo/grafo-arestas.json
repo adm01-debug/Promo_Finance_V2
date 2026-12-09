@@ -2576,6 +2576,16 @@
    "src/components/ui/switch.tsx",
    "src/hooks/useOnboardingProgress.ts"
   ],
+  "src/components/configuracoes/RegraDuplicidadeDialog.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/checkbox.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/switch.tsx",
+   "src/hooks/financial/useRegrasDuplicidade.ts",
+   "src/lib/duplicidade/regras.ts"
+  ],
   "src/components/configuracoes/RegraRiscoDialog.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
@@ -2595,7 +2605,20 @@
    "src/components/ui/switch.tsx",
    "src/hooks/financial/useRegrasRoteamento.ts"
   ],
+  "src/components/configuracoes/RegrasBloqueioDuplicidadePanel.tsx": [
+   "src/components/configuracoes/RegraDuplicidadeDialog.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/switch.tsx",
+   "src/hooks/financial/useRegrasDuplicidade.ts",
+   "src/hooks/useAuth.tsx",
+   "src/hooks/useConfirm.tsx",
+   "src/lib/duplicidade/regras.ts",
+   "src/lib/formatters.ts"
+  ],
   "src/components/configuracoes/RegrasDuplicidadeTab.tsx": [
+   "src/components/configuracoes/RegrasBloqueioDuplicidadePanel.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -7476,6 +7499,13 @@
    "src/lib/queryClient.ts",
    "src/lib/supabase-dynamic.ts"
   ],
+  "src/hooks/financial/useRegrasDuplicidade.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/duplicidade/regras.ts",
+   "src/lib/logger.ts",
+   "src/lib/query-keys.ts",
+   "src/lib/queryClient.ts"
+  ],
   "src/hooks/financial/useRegrasRoteamento.ts": [
    "src/hooks/financial/types.ts",
    "src/integrations/supabase/client.ts",
@@ -11055,6 +11085,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/table.tsx",
    "src/lib/clickable.ts",
+   "src/lib/duplicidade/bloqueios.ts",
    "src/lib/formatters.ts",
    "src/pages/bloqueios-duplicidade/types.ts"
   ],
@@ -11063,6 +11094,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/scroll-area.tsx",
+   "src/pages/bloqueios-duplicidade/ResolverBloqueioPanel.tsx",
    "src/pages/bloqueios-duplicidade/types.ts"
   ],
   "src/pages/bloqueios-duplicidade/FiltersBar.tsx": [
@@ -11071,6 +11103,17 @@
    "src/components/ui/card.tsx",
    "src/components/ui/input.tsx",
    "src/pages/bloqueios-duplicidade/types.ts"
+  ],
+  "src/pages/bloqueios-duplicidade/ResolverBloqueioPanel.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/textarea.tsx",
+   "src/hooks/useAuth.tsx",
+   "src/lib/duplicidade/bloqueios.ts",
+   "src/lib/formatters.ts",
+   "src/pages/bloqueios-duplicidade/types.ts",
+   "src/pages/bloqueios-duplicidade/useResolverBloqueio.ts"
   ],
   "src/pages/bloqueios-duplicidade/StatsCards.tsx": [
    "src/components/ui/card.tsx",
@@ -11090,6 +11133,11 @@
    "src/lib/postgrest-filtros.ts",
    "src/pages/bloqueios-duplicidade/filtroValor.ts",
    "src/pages/bloqueios-duplicidade/types.ts"
+  ],
+  "src/pages/bloqueios-duplicidade/useResolverBloqueio.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/duplicidade/bloqueios.ts",
+   "src/lib/logger.ts"
   ],
   "src/pages/centro-custos/CentroCustoCards.tsx": [
    "src/components/ui/badge.tsx",

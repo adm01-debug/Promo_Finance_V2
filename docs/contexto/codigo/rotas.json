@@ -4236,10 +4236,12 @@
    "redireciona": null,
    "hooks": [
     "useAtualizarEtapaRegua",
+    "useAtualizarRegraDuplicidade",
     "useAuth",
     "useCallback",
     "useCentrosCusto",
     "useCentrosCustoSelect",
+    "useConfiguracaoDuplicidadeAtiva",
     "useConfirm",
     "useConfirmarEnvio",
     "useContasBancarias",
@@ -4251,6 +4253,7 @@
     "useCreateRegraRoteamento",
     "useCreateRiskRule",
     "useCriarEtapaRegua",
+    "useCriarRegraDuplicidade",
     "useCriarTemplate",
     "useDebounce",
     "useDefinirEmpresaPadrao",
@@ -4262,6 +4265,7 @@
     "useEmpresas",
     "useEtapasRegua",
     "useExcluirEtapaRegua",
+    "useExcluirRegraDuplicidade",
     "useExcluirTemplate",
     "useExecucoesCobranca",
     "useFilaCobrancas",
@@ -4281,6 +4285,7 @@
     "useQuery",
     "useQueryClient",
     "useRef",
+    "useRegrasDuplicidade",
     "useRegrasRoteamento",
     "useReguaCobranca",
     "useReordenarEtapasRegua",
@@ -4312,9 +4317,11 @@
    ],
    "hooks_locais": [
     "useAtualizarEtapaRegua",
+    "useAtualizarRegraDuplicidade",
     "useAuth",
     "useCentrosCusto",
     "useCentrosCustoSelect",
+    "useConfiguracaoDuplicidadeAtiva",
     "useConfirm",
     "useConfirmarEnvio",
     "useContasBancarias",
@@ -4325,6 +4332,7 @@
     "useCreateRegraRoteamento",
     "useCreateRiskRule",
     "useCriarEtapaRegua",
+    "useCriarRegraDuplicidade",
     "useCriarTemplate",
     "useDebounce",
     "useDefinirEmpresaPadrao",
@@ -4335,6 +4343,7 @@
     "useEmpresas",
     "useEtapasRegua",
     "useExcluirEtapaRegua",
+    "useExcluirRegraDuplicidade",
     "useExcluirTemplate",
     "useExecucoesCobranca",
     "useFilaCobrancas",
@@ -4347,6 +4356,7 @@
     "useProcessarFila",
     "useProcessarRegua",
     "usePushNotifications",
+    "useRegrasDuplicidade",
     "useRegrasRoteamento",
     "useReguaCobranca",
     "useReordenarEtapasRegua",
@@ -4390,6 +4400,7 @@
     "profiles",
     "push_subscriptions",
     "regras_conciliacao",
+    "regras_duplicidade",
     "regras_roteamento_financeiro",
     "regua_cobranca",
     "regua_cobranca_etapas",
@@ -4429,7 +4440,7 @@
     "list",
     "progressbar"
    ],
-   "arquivos_puxados": 96
+   "arquivos_puxados": 100
   },
   {
    "protegida": true,
@@ -5321,6 +5332,7 @@
     "useNavigate",
     "useQuery",
     "useQueryClient",
+    "useResolverBloqueio",
     "useSmartBack",
     "useSpring",
     "useState",
@@ -5334,6 +5346,7 @@
     "useBloqueiosData",
     "useDefinirEmpresaPadrao",
     "useEmpresaScope",
+    "useResolverBloqueio",
     "useSmartBack",
     "useTemVinculoAtivo",
     "useUserEmpresas"
@@ -5346,16 +5359,18 @@
     "user_empresas"
    ],
    "rpcs": [
-    "registrar_auditoria_config"
+    "registrar_auditoria_config",
+    "resolver_bloqueio_duplicidade"
    ],
    "edges": [],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alert",
     "button",
     "dialog"
    ],
-   "arquivos_puxados": 53
+   "arquivos_puxados": 58
   },
   {
    "protegida": true,

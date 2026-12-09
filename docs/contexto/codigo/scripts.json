@@ -1297,7 +1297,7 @@
   {
    "arquivo": "scripts/security/test-privilege-baseline.sql",
    "descricao": null,
-   "linhas": 877,
+   "linhas": 878,
    "env": [],
    "npm_scripts": [],
    "workflows": [],

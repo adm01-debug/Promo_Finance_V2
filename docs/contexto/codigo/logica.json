@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 329,
+ "total": 331,
  "por_camada": {
   "config": 2,
   "contexts": 1,
   "integrations": 3,
-  "lib": 308,
+  "lib": 310,
   "python": 15
  },
  "arquivos": [
@@ -793,7 +793,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 356,
+   "usado_por": 358,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
@@ -2283,6 +2283,83 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/duplicidade/bloqueios.ts",
+   "camada": "lib",
+   "exports": [
+    "AcaoBloqueio",
+    "OBSERVACAO_LIBERACAO_MIN",
+    "OBSERVACAO_MAX",
+    "ResultadoResolucao",
+    "STATUS_BLOQUEIO",
+    "StatusBloqueio",
+    "normalizarStatusBloqueio",
+    "podeResolverBloqueio",
+    "rotuloStatusBloqueio",
+    "validarResolucaoBloqueio"
+   ],
+   "export_default": null,
+   "linhas": 61,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "pages/bloqueios-duplicidade"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/duplicidade/regras.ts",
+   "camada": "lib",
+   "exports": [
+    "CAMPOS_DUPLICIDADE",
+    "CampoDuplicidade",
+    "ConfiguracaoLegadaDuplicidade",
+    "EntradaRegraDuplicidade",
+    "OrigemRegrasDuplicidade",
+    "RegraDuplicidadeInput",
+    "RegraDuplicidadeLinha",
+    "ResultadoValidacaoRegra",
+    "TEMPO_BLOQUEIO_MAX_MINUTOS",
+    "TEMPO_BLOQUEIO_MIN_MINUTOS",
+    "TEMPO_BLOQUEIO_PADRAO_MINUTOS",
+    "camposDesconhecidos",
+    "chaveRegra",
+    "descreverCampos",
+    "descreverTempo",
+    "ehCampoDuplicidade",
+    "idsRegrasRepetidas",
+    "normalizarCampos",
+    "regraAplicavel",
+    "resolverOrigemRegras",
+    "rotuloCampo",
+    "validarRegraDuplicidade"
+   ],
+   "export_default": null,
+   "linhas": 201,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "components/configuracoes",
+    "hooks/financial"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/edge-function-error.ts",
    "camada": "lib",
    "exports": [
@@ -2955,7 +3032,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 378,
+   "usado_por": 380,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
@@ -3220,7 +3297,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 108,
+   "usado_por": 110,
    "usado_por_modulos": [
     "components/admin",
     "components/aprovacoes",
@@ -3254,6 +3331,7 @@
     "lib/sefaz-simulator",
     "pages",
     "pages/admin",
+    "pages/bloqueios-duplicidade",
     "pages/configuracoes"
    ],
    "coberto_por_testes": 0,
@@ -4226,7 +4304,7 @@
     "queryKeys"
    ],
    "export_default": null,
-   "linhas": 171,
+   "linhas": 180,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -4235,7 +4313,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 15,
+   "usado_por": 16,
    "usado_por_modulos": [
     "components/admin",
     "components/compras",
@@ -4276,7 +4354,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 18,
+   "usado_por": 19,
    "usado_por_modulos": [
     "components/contabilidade",
     "hooks",

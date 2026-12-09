@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 866,
+ "total": 870,
  "por_tipo": {
   "contrato": 14,
   "e2e": 39,
   "pytest": 31,
-  "unit": 772
+  "unit": 776
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 576
+   "arquivos": 580
   },
   {
    "padrao": "outro",
@@ -1402,6 +1402,15 @@
     "src/lib/unsaved-guard.ts"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "src/components/configuracoes/__tests__/RegrasBloqueioDuplicidadePanel.test.tsx",
+   "tipo": "unit",
+   "linhas": 193,
+   "testa": [
+    "src/components/configuracoes/RegrasBloqueioDuplicidadePanel.tsx"
+   ],
+   "casos": 10
   },
   {
    "arquivo": "src/components/configuracoes/__tests__/RegrasRiscoTab.test.tsx",
@@ -4886,6 +4895,24 @@
    "casos": 12
   },
   {
+   "arquivo": "src/lib/duplicidade/__tests__/bloqueios.test.ts",
+   "tipo": "unit",
+   "linhas": 55,
+   "testa": [
+    "src/lib/duplicidade/bloqueios.ts"
+   ],
+   "casos": 6
+  },
+  {
+   "arquivo": "src/lib/duplicidade/__tests__/regras.test.ts",
+   "tipo": "unit",
+   "linhas": 197,
+   "testa": [
+    "src/lib/duplicidade/regras.ts"
+   ],
+   "casos": 20
+  },
+  {
    "arquivo": "src/lib/financeiro/__tests__/conciliacao-extrato.test.ts",
    "tipo": "unit",
    "linhas": 214,
@@ -6375,6 +6402,16 @@
     "src/pages/bloqueios-duplicidade/filtroValor.ts"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/pages/bloqueios-duplicidade/__tests__/ResolverBloqueioPanel.test.tsx",
+   "tipo": "unit",
+   "linhas": 93,
+   "testa": [
+    "src/pages/bloqueios-duplicidade/ResolverBloqueioPanel.tsx",
+    "src/pages/bloqueios-duplicidade/types.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "src/pages/ContasPagar/components/List.test.tsx",
@@ -8096,6 +8133,7 @@
   "src/components/conciliacao/ImportarExtratoDialogArquivoLocal.tsx": 1,
   "src/components/conciliacao/RegrasConciliacaoPanel.tsx": 1,
   "src/components/conciliacao/conciliacaoFiltersState.ts": 1,
+  "src/components/configuracoes/RegrasBloqueioDuplicidadePanel.tsx": 1,
   "src/components/configuracoes/RegrasRiscoTab.tsx": 1,
   "src/components/configuracoes/RegrasRoteamentoTab.tsx": 1,
   "src/components/configuracoes/RetencaoDadosPanel.tsx": 1,
@@ -8434,6 +8472,8 @@
   "src/lib/csv-importer.ts": 1,
   "src/lib/currency.ts": 2,
   "src/lib/custom-field-values.ts": 1,
+  "src/lib/duplicidade/bloqueios.ts": 1,
+  "src/lib/duplicidade/regras.ts": 1,
   "src/lib/edge-function-error.ts": 4,
   "src/lib/error-tracking.ts": 2,
   "src/lib/export-utils.ts": 1,
@@ -8632,7 +8672,9 @@
   "src/pages/asaasQueueHistory.helpers.ts": 1,
   "src/pages/auth/CorporateOnboarding.tsx": 4,
   "src/pages/benchmarking/BenchmarkingConcorrentes.tsx": 1,
+  "src/pages/bloqueios-duplicidade/ResolverBloqueioPanel.tsx": 1,
   "src/pages/bloqueios-duplicidade/filtroValor.ts": 1,
+  "src/pages/bloqueios-duplicidade/types.ts": 1,
   "src/pages/bloqueios-duplicidade/useBloqueiosData.ts": 1,
   "src/pages/tributario/CatalogosFiscais.tsx": 1,
   "src/pages/tributario/OnboardingTributario.helpers.ts": 1,
@@ -8901,6 +8943,7 @@
    "src/hooks/bling/usePedidos.ts",
    "src/hooks/bling/useProdutos.ts",
    "src/hooks/bling/useSyncLogs.ts",
+   "src/hooks/financial/useRegrasDuplicidade.ts",
    "src/hooks/financial/useTotaisFinanceiros.ts",
    "src/hooks/saved-filter-alerts/useEntitySavedFilterAlerts.ts",
    "src/hooks/useAnalisesCredito.ts",
@@ -9050,6 +9093,7 @@
    "src/pages/admin/shared-filters-admin/useSharedFiltersAdmin.ts",
    "src/pages/Auth.hooks.ts",
    "src/pages/auth/CorporateOnboarding.hook.ts",
+   "src/pages/bloqueios-duplicidade/useResolverBloqueio.ts",
    "src/pages/configuracoes/filtros-salvos/useFiltrosSalvosDiagnostics.ts"
   ],
   "edges": [

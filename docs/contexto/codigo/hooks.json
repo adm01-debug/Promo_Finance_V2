@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 325,
+ "total": 327,
  "hooks": [
   {
    "arquivo": "src/components/admin/anomalia-preferences/useSaveAnomaliaPreferences.ts",
@@ -1032,6 +1032,35 @@
    "coberto_por_testes": 1
   },
   {
+   "arquivo": "src/hooks/financial/useRegrasDuplicidade.ts",
+   "hooks_exportados": [
+    "useAtualizarRegraDuplicidade",
+    "useConfiguracaoDuplicidadeAtiva",
+    "useCriarRegraDuplicidade",
+    "useExcluirRegraDuplicidade",
+    "useRegrasDuplicidade"
+   ],
+   "linhas": 147,
+   "dominio": "hooks/financial",
+   "tabelas": [
+    "configuracoes_duplicidade",
+    "regras_duplicidade"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useMutation",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/configuracoes/RegraDuplicidadeDialog.tsx",
+    "src/components/configuracoes/RegrasBloqueioDuplicidadePanel.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
    "arquivo": "src/hooks/financial/useRegrasRoteamento.ts",
    "hooks_exportados": [
     "useCreateRegraRoteamento",
@@ -2050,7 +2079,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 148,
+   "usado_por": 150,
    "usado_por_arquivos": [
     "src/components/admin/AnomaliaToastHistorico.tsx",
     "src/components/admin/CronJobsStatus.tsx",
@@ -2077,11 +2106,11 @@
     "src/components/conciliacao/ExtratoPreviewStep.tsx",
     "src/components/conciliacao/RegrasConciliacaoPanel.tsx",
     "src/components/conciliacao/SessoesConciliacaoPanel.tsx",
+    "src/components/configuracoes/RegrasBloqueioDuplicidadePanel.tsx",
     "src/components/configuracoes/RegrasRiscoTab.tsx",
     "src/components/configuracoes/RetencaoDadosPanel.tsx",
     "src/components/configuracoes/SecuritySettings.tsx",
-    "src/components/configuracoes/SecurityStatusBanner.tsx",
-    "src/components/contabilidade/DreBalancoTab.tsx"
+    "src/components/configuracoes/SecurityStatusBanner.tsx"
    ],
    "coberto_por_testes": 5
   },
@@ -3197,13 +3226,14 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 18,
+   "usado_por": 19,
    "usado_por_arquivos": [
     "src/components/admin/GerenciadorPermissoes.tsx",
     "src/components/admin/telemetry/RegrasAlertaPanel.tsx",
     "src/components/auth/WebAuthnManager.tsx",
     "src/components/categorias/CategoriaTable.tsx",
     "src/components/conciliacao/RegrasConciliacaoPanel.tsx",
+    "src/components/configuracoes/RegrasBloqueioDuplicidadePanel.tsx",
     "src/components/configuracoes/RegrasRiscoTab.tsx",
     "src/components/configuracoes/RegrasRoteamentoTab.tsx",
     "src/components/configuracoes/SecuritySettings.tsx",
@@ -8613,6 +8643,29 @@
     "src/pages/BloqueiosDuplicidade.tsx"
    ],
    "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/pages/bloqueios-duplicidade/useResolverBloqueio.ts",
+   "hooks_exportados": [
+    "useResolverBloqueio"
+   ],
+   "linhas": 53,
+   "dominio": "pages/bloqueios-duplicidade",
+   "tabelas": [],
+   "rpcs": [
+    "resolver_bloqueio_duplicidade"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useMutation",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/pages/bloqueios-duplicidade/ResolverBloqueioPanel.tsx"
+   ],
+   "coberto_por_testes": 0
   },
   {
    "arquivo": "src/pages/configuracoes/filtros-salvos/useFiltrosSalvosDiagnostics.ts",

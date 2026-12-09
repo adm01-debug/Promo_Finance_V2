@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1213,
+ "migrations": 1214,
  "seeds": [],
  "avisos": [
   "219 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -317,6 +317,7 @@
   "audit_trigger_generic",
   "auditar_acessos_cross_tenant",
   "auto_vincular_empresa_padrao",
+  "avaliar_regras_duplicidade_pagar",
   "backfill_empresa_id",
   "cadastrar_chave_pix_fornecedor",
   "calcular_potencial_elisao",
@@ -517,6 +518,7 @@
   "registrar_auditoria_config",
   "registrar_bloqueio_duplicidade_pagar",
   "registrar_bloqueio_duplicidade_pagar_remoto",
+  "registrar_bloqueio_duplicidade_regra_remoto",
   "registrar_decisao_elisao",
   "registrar_evento_cobranca",
   "registrar_evento_pagar",
@@ -532,6 +534,7 @@
   "reset_failed_attempts",
   "resolve_integrity_alert",
   "resolve_sso_providers_for_domain",
+  "resolver_bloqueio_duplicidade",
   "run_daily_cleanup",
   "run_daily_cleanup_with_logging",
   "run_integrity_cycle",
@@ -12525,6 +12528,27 @@
      "default": null,
      "ref": null
     },
+    "observacao_resolucao": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "resolvido_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "resolvido_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "tabela": {
      "tipo": "text",
      "nn": true,
@@ -12611,7 +12635,11 @@
     "valor_bloqueado": "number | null"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "resolvido_por",
+     "resolvido_em",
+     "observacao_resolucao"
+    ],
     "so_no_types": [
      "agente",
      "cnpj_fornecedor",
@@ -15869,7 +15897,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 1,
+   "usada_no_front": 2,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
@@ -41513,11 +41541,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "regras_roteamento_financeiro": {
    "colunas": {
@@ -53169,6 +53197,11 @@
    "nome": "resolve_sso_providers_for_domain",
    "definida": true,
    "usada_em": 2
+  },
+  {
+   "nome": "resolver_bloqueio_duplicidade",
+   "definida": true,
+   "usada_em": 1
   },
   {
    "nome": "salvar_nfe_autorizada",

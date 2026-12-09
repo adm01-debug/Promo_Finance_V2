@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9a849b327e652be333cb63aab5936b6810301fae",
+  "sha": "6a237e2066ab3853fcf00afa807f94fbc76ce05b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-09 08:18 UTC",
-  "files_total": 4925,
-  "code_files": 4426,
-  "code_lines": 632220
+  "generated_at": "2026-12-09 08:47 UTC",
+  "files_total": 4937,
+  "code_files": 4438,
+  "code_lines": 634094
  },
  "version": "1.3.2",
- "facts_hash": "71b2302f475ba956",
+ "facts_hash": "bd0391984e45a5d1",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -341,9 +341,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1604,
-   ".tsx": 1378,
-   ".sql": 1299,
+   ".ts": 1610,
+   ".tsx": 1383,
+   ".sql": 1300,
    ".mjs": 83,
    ".py": 46,
    ".js": 16,
@@ -18243,6 +18243,27 @@
       "fk": "transacoes_bancarias.id ON DELETE SET NULL",
       "generated": "",
       "src": "supabase/migrations/20261205000000_reparo_drift_20260508200043.sql"
+     },
+     {
+      "name": "resolvido_por",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql"
+     },
+     {
+      "name": "resolvido_em",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql"
+     },
+     {
+      "name": "observacao_resolucao",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql"
      },
      {
       "name": "agente",
@@ -44450,19 +44471,24 @@
     "args": "",
     "returns": "TRIGGER",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261209200000_duplicidade_motor_sem_cnpj_e_policy.sql",
+    "src": "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_conflito_id UUID; v_motivo TEXT; BEGIN IF NEW.idempotency_key IS NOT NULL THEN SELECT id INTO v_conflito_id FROM public.contas_pagar WHERE idempotency_key = NEW.idempotency_key AND id != COALESCE(NEW.id, '00000000-0000-0000-0000-000000000000'::uuid) LIMIT 1; IF v_conflito_id IS NOT NULL THEN v_motivo := 'Chave de idempotência duplicada (Reenvio de API)'; INSERT INTO public.bloqueios_duplicidade (empresa_id, tabela, dados_tentativa, motivo_bloqueio, campos_conflitantes, usuario_id) VALUES (NEW.empresa_id, 'contas_pagar', to_jsonb(NEW), v_motivo, jsonb_build_object('idempotency_key', NEW.idempotency_key), auth.uid()); RAISE EXCEPTION 'DUPLICIDADE_DETECTADA: %', v_motivo; END IF; END …",
+    "body": "DECLARE v_conflito_id UUID; v_motivo TEXT; v_regra record; v_liberacao uuid; v_novo jsonb; BEGIN IF NEW.idempotency_key IS NOT NULL THEN SELECT id INTO v_conflito_id FROM public.contas_pagar WHERE idempotency_key = NEW.idempotency_key AND id != COALESCE(NEW.id, '00000000-0000-0000-0000-000000000000'::uuid) LIMIT 1; IF v_conflito_id IS NOT NULL THEN v_motivo := 'Chave de idempotência duplicada (Reenvio de API)'; INSERT INTO public.bloqueios_duplicidade (empresa_id, tabela, dados_tentativa, motivo_bloqueio, campos_conflitantes, usuario_id) VALUES (NEW.empresa_id, 'contas_pagar', to_jsonb(NEW), v_motivo, jsonb_build_object('idempotency_key', NEW.idempotency_key), auth.uid()); RAISE EXCEPTION 'D …",
     "raises": [
+     "DUPLICIDADE_DETECTADA: %",
      "DUPLICIDADE_DETECTADA: %",
      "DUPLICIDADE_DETECTADA: %"
     ],
     "tables": [
      "alertas_tributarios",
+     "avaliar_regras_duplicidade_pagar",
      "bloqueios_duplicidade",
      "contas_pagar",
-     "v_conflito_id"
+     "v_conflito_id",
+     "v_liberacao",
+     "v_novo",
+     "v_regra"
     ]
    },
    "validar_duplicidade_avancada": {
@@ -48370,6 +48396,65 @@
      "NEW",
      "pagamento_solicitado_parcelas",
      "v_gatilho"
+    ]
+   },
+   "avaliar_regras_duplicidade_pagar": {
+    "args": "p_novo public.contas_pagar",
+    "returns": "TABLE (o_conflito_id uuid, o_origem text, o_campos text[], o_tempo_minutos integer)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_regra record; v_cnpj text; v_conflito uuid; BEGIN IF p_novo.empresa_id IS NULL THEN RETURN; END IF; FOR v_regra IN WITH ativas AS ( SELECT r.campos_validacao AS campos, r.tempo_bloqueio_minutos AS tempo, 'regras_duplicidade'::text AS origem, r.created_at, r.id FROM public.regras_duplicidade r WHERE r.empresa_id = p_novo.empresa_id AND COALESCE(r.ativa, true) AND cardinality(r.campos_validacao) > 0 AND r.campos_validacao <@ ARRAY['fornecedor_id','cnpj_cpf','valor','numero_documento','mes_vencimento','data_vencimento']::text[] ), legado AS ( SELECT CASE WHEN jsonb_typeof(c.campos_validacao) = 'array' THEN ARRAY(SELECT jsonb_array_elements_text(c.campos_validacao)) ELSE ARRAY[]::text[ …",
+    "raises": [],
+    "tables": [
+     "ativas",
+     "configuracoes_duplicidade",
+     "contas_pagar",
+     "fornecedores",
+     "legado",
+     "p_novo",
+     "regras_duplicidade",
+     "v_cnpj",
+     "v_conflito"
+    ]
+   },
+   "registrar_bloqueio_duplicidade_regra_remoto": {
+    "args": "p_empresa_id uuid, p_dados jsonb, p_motivo text, p_campos jsonb, p_valor numeric, p_documento text, p_fornecedor_id uuid, p_vencimento date",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_usuario uuid; v_cnpj text; v_nome text; v_conexao text; BEGIN IF current_setting('supabase.dblink_port', true) IS NULL THEN RAISE WARNING 'supabase.dblink_port não configurado; o bloqueio por regra de duplicidade vale, mas não foi auditado em bloqueios_duplicidade'; RETURN; END IF; v_usuario := CASE WHEN current_setting('request.jwt.claim.sub', true) ~ '^[0-9a-f-]{36}$' THEN current_setting('request.jwt.claim.sub', true)::uuid END; IF p_fornecedor_id IS NOT NULL THEN SELECT COALESCE(to_jsonb(f)->>'cnpj', to_jsonb(f)->>'cnpj_cpf'), COALESCE(to_jsonb(f)->>'nome_fantasia', to_jsonb(f)->>'razao_social', to_jsonb(f)->>'nome') INTO v_cnpj, v_nome FROM public.fornecedores f WHERE f.id = p …",
+    "raises": [],
+    "tables": [
+     "bloqueios_duplicidade",
+     "fornecedores",
+     "v_cnpj"
+    ]
+   },
+   "resolver_bloqueio_duplicidade": {
+    "args": "p_bloqueio_id uuid, p_acao text, p_observacao text DEFAULT NULL",
+    "returns": "public.bloqueios_duplicidade",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_obs text := NULLIF(btrim(p_observacao), ''); v_b public.bloqueios_duplicidade; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'Não autenticado' USING ERRCODE = '28000'; END IF; IF p_acao IS NULL OR p_acao NOT IN ('liberar', 'confirmar') THEN RAISE EXCEPTION 'Ação inválida: use liberar ou confirmar.' USING ERRCODE = '22023'; END IF; IF v_obs IS NOT NULL AND char_length(v_obs) > 500 THEN RAISE EXCEPTION 'A observação pode ter no máximo 500 caracteres.' USING ERRCODE = '22023'; END IF; IF p_acao = 'liberar' AND (v_obs IS NULL OR char_length(v_obs) < 10) THEN RAISE EXCEPTION 'Para liberar, explique o motivo (mínimo 10 caracteres).' USING ERRCODE = '22023'; END IF …",
+    "raises": [
+     "Não autenticado",
+     "Ação inválida: use liberar ou confirmar.",
+     "A observação pode ter no máximo 500 caracteres.",
+     "Para liberar, explique o motivo (mínimo 10 caracteres).",
+     "Bloqueio não encontrado.",
+     "Somente administrador ou financeiro pode revisar bloqueios.",
+     "Este bloqueio já foi revisado (situação: %)."
+    ],
+    "tables": [
+     "bloqueios_duplicidade",
+     "user_empresas",
+     "v_b"
     ]
    },
    "tarefas_meu_colaborador_id": {
@@ -57102,6 +57187,7 @@
    "supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql",
    "supabase/migrations/20261214100200_revoga_execute_confirmar_conciliacao.sql",
    "supabase/migrations/20261214100500_registrar_evento_cobranca_escopo_empresa.sql",
+   "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
@@ -66651,6 +66737,54 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "avaliar_regras_duplicidade_pagar",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "avaliar_regras_duplicidade_pagar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "registrar_bloqueio_duplicidade_regra_remoto",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "registrar_bloqueio_duplicidade_regra_remoto",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "resolver_bloqueio_duplicidade",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "resolver_bloqueio_duplicidade",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "eventos_publicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -67834,16 +67968,6 @@
     "src": "supabase/migrations/20261209190000_co02_desfazer_conta_pagar.sql"
    },
    {
-    "function": "validar_duplicidade_financeira",
-    "msg": "DUPLICIDADE_DETECTADA: %",
-    "src": "supabase/migrations/20261209200000_duplicidade_motor_sem_cnpj_e_policy.sql"
-   },
-   {
-    "function": "validar_duplicidade_financeira",
-    "msg": "DUPLICIDADE_DETECTADA: %",
-    "src": "supabase/migrations/20261209200000_duplicidade_motor_sem_cnpj_e_policy.sql"
-   },
-   {
     "function": "registrar_bloqueio_duplicidade_pagar_remoto",
     "msg": "supabase.dblink_port não configurado; auditoria de duplicidade desligada",
     "src": "supabase/migrations/20261209200000_duplicidade_motor_sem_cnpj_e_policy.sql"
@@ -68092,6 +68216,56 @@
     "function": "registrar_evento_cobranca",
     "msg": "Sem permissão para esta empresa",
     "src": "supabase/migrations/20261214100500_registrar_evento_cobranca_escopo_empresa.sql"
+   },
+   {
+    "function": "validar_duplicidade_financeira",
+    "msg": "DUPLICIDADE_DETECTADA: %",
+    "src": "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql"
+   },
+   {
+    "function": "validar_duplicidade_financeira",
+    "msg": "DUPLICIDADE_DETECTADA: %",
+    "src": "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql"
+   },
+   {
+    "function": "validar_duplicidade_financeira",
+    "msg": "DUPLICIDADE_DETECTADA: %",
+    "src": "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql"
+   },
+   {
+    "function": "resolver_bloqueio_duplicidade",
+    "msg": "Não autenticado",
+    "src": "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql"
+   },
+   {
+    "function": "resolver_bloqueio_duplicidade",
+    "msg": "Ação inválida: use liberar ou confirmar.",
+    "src": "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql"
+   },
+   {
+    "function": "resolver_bloqueio_duplicidade",
+    "msg": "A observação pode ter no máximo 500 caracteres.",
+    "src": "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql"
+   },
+   {
+    "function": "resolver_bloqueio_duplicidade",
+    "msg": "Para liberar, explique o motivo (mínimo 10 caracteres).",
+    "src": "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql"
+   },
+   {
+    "function": "resolver_bloqueio_duplicidade",
+    "msg": "Bloqueio não encontrado.",
+    "src": "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql"
+   },
+   {
+    "function": "resolver_bloqueio_duplicidade",
+    "msg": "Somente administrador ou financeiro pode revisar bloqueios.",
+    "src": "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql"
+   },
+   {
+    "function": "resolver_bloqueio_duplicidade",
+    "msg": "Este bloqueio já foi revisado (situação: %).",
+    "src": "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql"
    },
    {
     "function": "tarefas_antes_de_gravar",
@@ -69517,6 +69691,7 @@
      "profiles",
      "push_subscriptions",
      "regras_conciliacao",
+     "regras_duplicidade",
      "regras_roteamento_financeiro",
      "regua_cobranca",
      "regua_cobranca_etapas",
@@ -69545,7 +69720,7 @@
      "registrar_evento_cobranca",
      "toggle_cron_job"
     ],
-    "deps_count": 95
+    "deps_count": 99
    },
    {
     "path": "/configuracoes/privacidade",
@@ -69711,9 +69886,10 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
-     "registrar_auditoria_config"
+     "registrar_auditoria_config",
+     "resolver_bloqueio_duplicidade"
     ],
-    "deps_count": 44
+    "deps_count": 49
    },
    {
     "path": "/contas-receber",
@@ -75547,7 +75723,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1183,
+  "components_count": 1186,
   "hooks": [
    {
     "name": "useContacts",
@@ -75876,6 +76052,26 @@
    {
     "name": "useContasBancarias",
     "file": "src/hooks/financial/useEmpresasConfig.ts"
+   },
+   {
+    "name": "useRegrasDuplicidade",
+    "file": "src/hooks/financial/useRegrasDuplicidade.ts"
+   },
+   {
+    "name": "useConfiguracaoDuplicidadeAtiva",
+    "file": "src/hooks/financial/useRegrasDuplicidade.ts"
+   },
+   {
+    "name": "useCriarRegraDuplicidade",
+    "file": "src/hooks/financial/useRegrasDuplicidade.ts"
+   },
+   {
+    "name": "useAtualizarRegraDuplicidade",
+    "file": "src/hooks/financial/useRegrasDuplicidade.ts"
+   },
+   {
+    "name": "useExcluirRegraDuplicidade",
+    "file": "src/hooks/financial/useRegrasDuplicidade.ts"
    },
    {
     "name": "useRegrasRoteamento",
@@ -77898,6 +78094,10 @@
     "file": "src/pages/bloqueios-duplicidade/useBloqueiosData.ts"
    },
    {
+    "name": "useResolverBloqueio",
+    "file": "src/pages/bloqueios-duplicidade/useResolverBloqueio.ts"
+   },
+   {
     "name": "useFiltrosSalvosDiagnostics",
     "file": "src/pages/configuracoes/filtros-salvos/useFiltrosSalvosDiagnostics.ts"
    }
@@ -78707,7 +78907,7 @@
   {
    "module": "scripts",
    "files": 176,
-   "lines": 54507,
+   "lines": 54508,
    "tables": [
     "9comeca_com_digito",
     "a",
@@ -79016,8 +79216,8 @@
   },
   {
    "module": "src/components",
-   "files": 1180,
-   "lines": 195644,
+   "files": 1183,
+   "lines": 196205,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -79308,8 +79508,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 442,
-   "lines": 64539,
+   "files": 443,
+   "lines": 64687,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -79352,6 +79552,7 @@
     "clientes",
     "conciliacoes",
     "configuracoes_aprovacao",
+    "configuracoes_duplicidade",
     "conformidade_snapshots",
     "contas_bancarias",
     "contas_pagar",
@@ -79442,6 +79643,7 @@
     "regimes_simulados",
     "regimes_tributarios",
     "regras_conciliacao",
+    "regras_duplicidade",
     "regras_roteamento_financeiro",
     "regua_cobranca",
     "regua_cobranca_etapas",
@@ -79683,8 +79885,8 @@
   },
   {
    "module": "src/lib",
-   "files": 540,
-   "lines": 75867,
+   "files": 544,
+   "lines": 76394,
    "tables": [
     "a",
     "aliquotas_interestaduais",
@@ -79891,8 +80093,8 @@
   },
   {
    "module": "src/pages",
-   "files": 314,
-   "lines": 52536,
+   "files": 317,
+   "lines": 52795,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -80553,8 +80755,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1213,
-   "lines": 96536,
+   "files": 1214,
+   "lines": 96914,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -81393,7 +81595,8 @@
    },
    "configuracoes_duplicidade": {
     "select": [
-     "src/components/configuracoes/RegrasDuplicidadeTab.tsx"
+     "src/components/configuracoes/RegrasDuplicidadeTab.tsx",
+     "src/hooks/financial/useRegrasDuplicidade.ts"
     ],
     "update": [
      "src/components/configuracoes/RegrasDuplicidadeTab.tsx"
@@ -82794,6 +82997,20 @@
      "supabase/functions/contabilizar-evento/index.ts"
     ]
    },
+   "regras_duplicidade": {
+    "select": [
+     "src/hooks/financial/useRegrasDuplicidade.ts"
+    ],
+    "insert": [
+     "src/hooks/financial/useRegrasDuplicidade.ts"
+    ],
+    "update": [
+     "src/hooks/financial/useRegrasDuplicidade.ts"
+    ],
+    "delete": [
+     "src/hooks/financial/useRegrasDuplicidade.ts"
+    ]
+   },
    "regras_roteamento_financeiro": {
     "select": [
      "src/hooks/financial/useRegrasRoteamento.ts"
@@ -83998,7 +84215,11 @@
    ],
    "configuracoes_duplicidade": [
     "ativo",
-    "id"
+    "campos_validacao",
+    "empresa_id",
+    "id",
+    "tolerancia_dias",
+    "versao"
    ],
    "conformidade_snapshots": [
     "competencia",
@@ -84732,6 +84953,10 @@
     "empresa_id",
     "id",
     "tipo_evento"
+   ],
+   "regras_duplicidade": [
+    "empresa_id",
+    "id"
    ],
    "regras_roteamento_financeiro": [
     "id"
@@ -85825,6 +86050,9 @@
     "src/components/admin/sso/SsoLoginButtons.tsx",
     "src/hooks/useSsoDomainResolver.ts"
    ],
+   "resolver_bloqueio_duplicidade": [
+    "src/pages/bloqueios-duplicidade/useResolverBloqueio.ts"
+   ],
    "salvar_nfe_autorizada": [
     "supabase/functions/guardar-xml-nfe-autorizada/index.ts"
    ],
@@ -86493,7 +86721,6 @@
    "password_reset_tokens",
    "pg_stat_statements_baseline",
    "protocolos_st",
-   "regras_duplicidade",
    "regras_tarefa",
    "retencao_politicas",
    "rpc_observability_metrics",
@@ -88190,6 +88417,11 @@
     "rules": "accept=.ofx,.ofc,.csv,.txt,.xlsx,.xls"
    },
    {
+    "file": "src/components/configuracoes/RegraDuplicidadeDialog.tsx",
+    "field": "regra-dup-tempo",
+    "rules": "type=number, min=TEMPO_BLOQUEIO_MIN_MINUTOS, max=TEMPO_BLOQUEIO_MAX_MINUTOS"
+   },
+   {
     "file": "src/components/configuracoes/RegraRoteamentoDialog.tsx",
     "field": "regra-prioridade",
     "rules": "type=number, min=0"
@@ -89320,6 +89552,16 @@
     "file": "src/lib/contabilidade/tributos-detalhados.ts",
     "name": "SistemaTributo",
     "values": "atual | reforma"
+   },
+   {
+    "file": "src/lib/duplicidade/bloqueios.ts",
+    "name": "AcaoBloqueio",
+    "values": "liberar | confirmar"
+   },
+   {
+    "file": "src/lib/duplicidade/bloqueios.ts",
+    "name": "STATUS_BLOQUEIO",
+    "values": "'ativo', 'confirmado', 'liberado', 'utilizado'"
    },
    {
     "file": "src/lib/financeiro/registrarEvento.ts",
@@ -91178,6 +91420,10 @@
    {
     "file": "src/components/configuracoes/CronJobsPanel.tsx",
     "msg": "Erro ao remover job"
+   },
+   {
+    "file": "src/components/configuracoes/RegraDuplicidadeDialog.tsx",
+    "msg": " className="
    },
    {
     "file": "src/components/configuracoes/RegraRiscoDialog.tsx",
@@ -93588,6 +93834,14 @@
     "msg": "Não autenticado"
    },
    {
+    "file": "src/hooks/financial/useRegrasDuplicidade.ts",
+    "msg": "Selecione uma empresa para criar a regra."
+   },
+   {
+    "file": "src/hooks/financial/useRegrasDuplicidade.ts",
+    "msg": "Sem permissão para ${acao}: nenhum registro foi alterado."
+   },
+   {
     "file": "src/hooks/financial/useRiskRules.ts",
     "msg": "Selecione uma empresa para criar a regra."
    },
@@ -94002,6 +94256,10 @@
    {
     "file": "src/pages/auth/CorporateOnboarding.tsx",
     "msg": ";\nimport { IDP_PRESETS } from "
+   },
+   {
+    "file": "src/pages/bloqueios-duplicidade/ResolverBloqueioPanel.tsx",
+    "msg": " className="
    },
    {
     "file": "src/pages/configuracoes/HistoricoNotificacoes.tsx",
@@ -95260,6 +95518,10 @@
    {
     "file": "supabase/migrations/20261214001000_aposenta_rotulos_app_role.sql",
     "value": "financeiro"
+   },
+   {
+    "file": "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql",
+    "value": "admin"
    }
   ],
   "comments": [
@@ -95602,6 +95864,10 @@
    {
     "file": "src/components/configuracoes/NotificacoesConfig.tsx",
     "text": "Permission Status */}"
+   },
+   {
+    "file": "src/components/configuracoes/RegrasBloqueioDuplicidadePanel.tsx",
+    "text": "tempo bloquear e se a regra está ativa. O banco (`avaliar_regras_duplicidade_pagar`)"
    },
    {
     "file": "src/components/configuracoes/RetencaoDadosPanel.tsx",
@@ -96580,6 +96846,14 @@
     "text": "useContasReceberPaginated. Com `.limit(1000)` fixo, acima de mil"
    },
    {
+    "file": "src/hooks/financial/useRegrasDuplicidade.ts",
+    "text": "(`public.configuracoes_duplicidade`) que o banco usa quando a empresa não tem regra ativa."
+   },
+   {
+    "file": "src/hooks/financial/useRegrasDuplicidade.ts",
+    "text": "* Configuração ativa mais recente (fallback do banco quando não há regra ativa). */"
+   },
+   {
     "file": "src/hooks/financial/views.schemas.ts",
     "text": "* Zod schemas para validação runtime das views financeiras."
    },
@@ -97014,6 +97288,26 @@
    {
     "file": "src/lib/contabilidade/simulacao-regimes.ts",
     "text": "O valor fica registrado em `cargaSimuladaBase` apenas como referência."
+   },
+   {
+    "file": "src/lib/duplicidade/regras.ts",
+    "text": "* Funções puras: catálogo de campos, normalização, validação e resolução de qual"
+   },
+   {
+    "file": "src/lib/duplicidade/regras.ts",
+    "text": "* 30 dias. Acima disso a regra deixa de ser \"tentativa repetida\" e vira cadastro duplicado. */"
+   },
+   {
+    "file": "src/lib/duplicidade/regras.ts",
+    "text": "* Chave de comparação: mesmos campos (qualquer ordem) e mesmo tempo = mesma regra. */"
+   },
+   {
+    "file": "src/lib/duplicidade/regras.ts",
+    "text": "* O banco só aplica regra com ao menos um campo e TODOS conhecidos: descartar só o campo"
+   },
+   {
+    "file": "src/lib/duplicidade/regras.ts",
+    "text": "desconhecido deixaria a regra mais larga do que o dono quis."
    },
    {
     "file": "src/lib/financeiro/conciliacao-extrato.ts",
@@ -115097,6 +115391,31 @@
     "value": "0.22"
    },
    {
+    "file": "src/lib/duplicidade/bloqueios.ts",
+    "name": "OBSERVACAO_LIBERACAO_MIN",
+    "value": "10"
+   },
+   {
+    "file": "src/lib/duplicidade/bloqueios.ts",
+    "name": "OBSERVACAO_MAX",
+    "value": "500"
+   },
+   {
+    "file": "src/lib/duplicidade/regras.ts",
+    "name": "TEMPO_BLOQUEIO_MIN_MINUTOS",
+    "value": "1"
+   },
+   {
+    "file": "src/lib/duplicidade/regras.ts",
+    "name": "TEMPO_BLOQUEIO_MAX_MINUTOS",
+    "value": "43200"
+   },
+   {
+    "file": "src/lib/duplicidade/regras.ts",
+    "name": "TEMPO_BLOQUEIO_PADRAO_MINUTOS",
+    "value": "60"
+   },
+   {
     "file": "src/lib/export-contabil/livro-oficial.ts",
     "name": "MARGIN",
     "value": "40"
@@ -133072,6 +133391,12 @@
     "field": "status",
     "value": "cancelado",
     "kind": "compara"
+   },
+   {
+    "file": "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql",
+    "field": "status",
+    "value": "cancelado",
+    "kind": "compara"
    }
   ],
   "calc_fns": [
@@ -134268,6 +134593,24 @@
     "name": "podeCalcular",
     "params": "fontes: FontesContabeis | undefined | null",
     "body": "return !!fontes && fontes.faturamento12m > 0;"
+   },
+   {
+    "file": "src/lib/duplicidade/bloqueios.ts",
+    "name": "podeResolverBloqueio",
+    "params": "status: string | null | undefined",
+    "body": "return normalizarStatusBloqueio(status) === 'ativo';"
+   },
+   {
+    "file": "src/lib/duplicidade/bloqueios.ts",
+    "name": "validarResolucaoBloqueio",
+    "params": "acao: AcaoBloqueio, observacao: string | null | undefined",
+    "body": "const texto = (observacao ?? '').trim(); if (texto.length > OBSERVACAO_MAX) { return { ok: false, erro: `A observação pode ter no máximo ${OBSERVACAO_MAX} caracteres.` }; } if (acao === 'liberar' && texto.length < OBSERVACAO_LIBERACAO_MIN) { return { ok: false, erro: `Para liberar, explique o motivo (mínimo ${OBSERVACAO_LIBERACAO_MIN} caracteres).`, }; } return { ok: true, acao, observacao: texto || null };"
+   },
+   {
+    "file": "src/lib/duplicidade/regras.ts",
+    "name": "validarRegraDuplicidade",
+    "params": "entrada: EntradaRegraDuplicidade",
+    "body": "const erros: string[] = []; const campos = normalizarCampos(entrada.campos); if (campos.length === 0) erros.push('Marque ao menos um campo para comparar.'); const bruto = typeof entrada.tempoMinutos === 'string' ? entrada.tempoMinutos.trim() : entrada.tempoMinutos; const minutos = bruto === '' ? Number.NaN : Number(bruto); if (!Number.isFinite(minutos) || !Number.isInteger(minutos)) { erros.push('Informe o tempo de bloqueio em minutos, como número inteiro.'); } else if (minutos < TEMPO_BLOQUEIO_ …"
    },
    {
     "file": "src/lib/financeiro/conciliacao-extrato.ts",
@@ -136168,10 +136511,6 @@
    {
     "file": "src/pages/admin/SSOJitEvents.tsx",
     "line": "fromIso: subDays(new Date(), 30).toISOString(),"
-   },
-   {
-    "file": "src/pages/bloqueios-duplicidade/DetailsDialog.tsx",
-    "line": "toast.promise(new Promise((resolve) => setTimeout(resolve, 1500)), {"
    },
    {
     "file": "supabase/functions/_shared/console-persist.ts",
@@ -140452,6 +140791,50 @@
    {
     "file": "src/components/conciliacao/__tests__/importar-extrato-sem-open-finance-fabricado.test.tsx",
     "name": "o texto não promete sincronização em tempo real nem gateway inexistente"
+   },
+   {
+    "file": "src/components/configuracoes/__tests__/RegrasBloqueioDuplicidadePanel.test.tsx",
+    "name": "RegrasBloqueioDuplicidadePanel"
+   },
+   {
+    "file": "src/components/configuracoes/__tests__/RegrasBloqueioDuplicidadePanel.test.tsx",
+    "name": "mostra as regras gravadas com campos, tempo e situação"
+   },
+   {
+    "file": "src/components/configuracoes/__tests__/RegrasBloqueioDuplicidadePanel.test.tsx",
+    "name": "marca regra repetida (as 4 linhas de produção são 2 regras duplicadas)"
+   },
+   {
+    "file": "src/components/configuracoes/__tests__/RegrasBloqueioDuplicidadePanel.test.tsx",
+    "name": "sem regra ativa avisa que vale a configuração antiga"
+   },
+   {
+    "file": "src/components/configuracoes/__tests__/RegrasBloqueioDuplicidadePanel.test.tsx",
+    "name": "configuração antiga com tolerância 0 não vale: aparece o padrão do banco"
+   },
+   {
+    "file": "src/components/configuracoes/__tests__/RegrasBloqueioDuplicidadePanel.test.tsx",
+    "name": "sinaliza regra com campo desconhecido"
+   },
+   {
+    "file": "src/components/configuracoes/__tests__/RegrasBloqueioDuplicidadePanel.test.tsx",
+    "name": "persiste o liga/desliga"
+   },
+   {
+    "file": "src/components/configuracoes/__tests__/RegrasBloqueioDuplicidadePanel.test.tsx",
+    "name": "cria regra pelo formulário, validando os campos"
+   },
+   {
+    "file": "src/components/configuracoes/__tests__/RegrasBloqueioDuplicidadePanel.test.tsx",
+    "name": "exclui só depois de confirmar"
+   },
+   {
+    "file": "src/components/configuracoes/__tests__/RegrasBloqueioDuplicidadePanel.test.tsx",
+    "name": "quem não é financeiro só lê"
+   },
+   {
+    "file": "src/components/configuracoes/__tests__/RegrasBloqueioDuplicidadePanel.test.tsx",
+    "name": "estados de carregando, erro, sem empresa e vazio"
    },
    {
     "file": "src/components/configuracoes/__tests__/RegrasRiscoTab.test.tsx",
@@ -154870,6 +155253,146 @@
     "name": "formata fracao em pt-BR"
    },
    {
+    "file": "src/lib/duplicidade/__tests__/bloqueios.test.ts",
+    "name": "status do bloqueio"
+   },
+   {
+    "file": "src/lib/duplicidade/__tests__/bloqueios.test.ts",
+    "name": "status nulo ou desconhecido vale como aguardando revisão"
+   },
+   {
+    "file": "src/lib/duplicidade/__tests__/bloqueios.test.ts",
+    "name": "rotula em PT-BR"
+   },
+   {
+    "file": "src/lib/duplicidade/__tests__/bloqueios.test.ts",
+    "name": "só o bloqueio ativo pode ser resolvido"
+   },
+   {
+    "file": "src/lib/duplicidade/__tests__/bloqueios.test.ts",
+    "name": "validarResolucaoBloqueio"
+   },
+   {
+    "file": "src/lib/duplicidade/__tests__/bloqueios.test.ts",
+    "name": "liberar exige justificativa mínima"
+   },
+   {
+    "file": "src/lib/duplicidade/__tests__/bloqueios.test.ts",
+    "name": "confirmar aceita observação vazia"
+   },
+   {
+    "file": "src/lib/duplicidade/__tests__/bloqueios.test.ts",
+    "name": "limita o tamanho da observação"
+   },
+   {
+    "file": "src/lib/duplicidade/__tests__/regras.test.ts",
+    "name": "normalizarCampos"
+   },
+   {
+    "file": "src/lib/duplicidade/__tests__/regras.test.ts",
+    "name": "remove repetidos e desconhecidos e segue a ordem do catálogo"
+   },
+   {
+    "file": "src/lib/duplicidade/__tests__/regras.test.ts",
+    "name": "aceita null/undefined"
+   },
+   {
+    "file": "src/lib/duplicidade/__tests__/regras.test.ts",
+    "name": "camposDesconhecidos"
+   },
+   {
+    "file": "src/lib/duplicidade/__tests__/regras.test.ts",
+    "name": "lista só o que o catálogo não conhece"
+   },
+   {
+    "file": "src/lib/duplicidade/__tests__/regras.test.ts",
+    "name": "descreverCampos / descreverTempo"
+   },
+   {
+    "file": "src/lib/duplicidade/__tests__/regras.test.ts",
+    "name": "monta o texto das regras reais de produção"
+   },
+   {
+    "file": "src/lib/duplicidade/__tests__/regras.test.ts",
+    "name": "formata minutos em minutos, horas e dias"
+   },
+   {
+    "file": "src/lib/duplicidade/__tests__/regras.test.ts",
+    "name": "validarRegraDuplicidade"
+   },
+   {
+    "file": "src/lib/duplicidade/__tests__/regras.test.ts",
+    "name": "monta o payload normalizado"
+   },
+   {
+    "file": "src/lib/duplicidade/__tests__/regras.test.ts",
+    "name": "respeita ativa=false"
+   },
+   {
+    "file": "src/lib/duplicidade/__tests__/regras.test.ts",
+    "name": "exige ao menos um campo conhecido"
+   },
+   {
+    "file": "src/lib/duplicidade/__tests__/regras.test.ts",
+    "name": "rejeita tempo inválido %j"
+   },
+   {
+    "file": "src/lib/duplicidade/__tests__/regras.test.ts",
+    "name": "aceita os limites 1 e 43200"
+   },
+   {
+    "file": "src/lib/duplicidade/__tests__/regras.test.ts",
+    "name": "acumula os dois erros"
+   },
+   {
+    "file": "src/lib/duplicidade/__tests__/regras.test.ts",
+    "name": "idsRegrasRepetidas"
+   },
+   {
+    "file": "src/lib/duplicidade/__tests__/regras.test.ts",
+    "name": "dos 4 registros de produção, as 2 cópias recentes são repetidas"
+   },
+   {
+    "file": "src/lib/duplicidade/__tests__/regras.test.ts",
+    "name": "mesmos campos com tempo diferente não são repetidos"
+   },
+   {
+    "file": "src/lib/duplicidade/__tests__/regras.test.ts",
+    "name": "regraAplicavel"
+   },
+   {
+    "file": "src/lib/duplicidade/__tests__/regras.test.ts",
+    "name": "exige ao menos um campo e nenhum desconhecido"
+   },
+   {
+    "file": "src/lib/duplicidade/__tests__/regras.test.ts",
+    "name": "resolverOrigemRegras"
+   },
+   {
+    "file": "src/lib/duplicidade/__tests__/regras.test.ts",
+    "name": "usa as regras ativas quando existem"
+   },
+   {
+    "file": "src/lib/duplicidade/__tests__/regras.test.ts",
+    "name": "ativa nula conta como ativa (default da coluna é true)"
+   },
+   {
+    "file": "src/lib/duplicidade/__tests__/regras.test.ts",
+    "name": "sem regra ativa cai na configuração antiga"
+   },
+   {
+    "file": "src/lib/duplicidade/__tests__/regras.test.ts",
+    "name": "configuração antiga com tolerância 0 (ou negativa) é ignorada pelo banco: vale o padrão"
+   },
+   {
+    "file": "src/lib/duplicidade/__tests__/regras.test.ts",
+    "name": "regra ativa com qualquer campo desconhecido não conta (o banco a ignora por inteiro)"
+   },
+   {
+    "file": "src/lib/duplicidade/__tests__/regras.test.ts",
+    "name": "sem nada, vale o padrão do banco"
+   },
+   {
     "file": "src/lib/financeiro/__tests__/conciliacao-extrato.test.ts",
     "name": "titulosCompativeis"
    },
@@ -162628,6 +163151,30 @@
    {
     "file": "src/pages/auth/__tests__/CorporateOnboardingUi.test.tsx",
     "name": "/auth/corporate · Voltar (N-013)"
+   },
+   {
+    "file": "src/pages/bloqueios-duplicidade/__tests__/ResolverBloqueioPanel.test.tsx",
+    "name": "ResolverBloqueioPanel"
+   },
+   {
+    "file": "src/pages/bloqueios-duplicidade/__tests__/ResolverBloqueioPanel.test.tsx",
+    "name": "liberar exige justificativa e só chama a RPC com ela"
+   },
+   {
+    "file": "src/pages/bloqueios-duplicidade/__tests__/ResolverBloqueioPanel.test.tsx",
+    "name": "confirmar duplicidade não exige observação"
+   },
+   {
+    "file": "src/pages/bloqueios-duplicidade/__tests__/ResolverBloqueioPanel.test.tsx",
+    "name": "bloqueio já revisado mostra o resultado e esconde as ações"
+   },
+   {
+    "file": "src/pages/bloqueios-duplicidade/__tests__/ResolverBloqueioPanel.test.tsx",
+    "name": "quem não é admin/financeiro não vê as ações"
+   },
+   {
+    "file": "src/pages/bloqueios-duplicidade/__tests__/ResolverBloqueioPanel.test.tsx",
+    "name": "bloqueio de duplicidade exata avisa que liberar não contorna"
    },
    {
     "file": "src/pages/bloqueios-duplicidade/__tests__/filtroValor.test.ts",
@@ -178506,19 +179053,24 @@
     "args": "",
     "returns": "TRIGGER",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261209200000_duplicidade_motor_sem_cnpj_e_policy.sql",
+    "src": "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_conflito_id UUID; v_motivo TEXT; BEGIN IF NEW.idempotency_key IS NOT NULL THEN SELECT id INTO v_conflito_id FROM public.contas_pagar WHERE idempotency_key = NEW.idempotency_key AND id != COALESCE(NEW.id, '00000000-0000-0000-0000-000000000000'::uuid) LIMIT 1; IF v_conflito_id IS NOT NULL THEN v_motivo := 'Chave de idempotência duplicada (Reenvio de API)'; INSERT INTO public.bloqueios_duplicidade (empresa_id, tabela, dados_tentativa, motivo_bloqueio, campos_conflitantes, usuario_id) VALUES (NEW.empresa_id, 'contas_pagar', to_jsonb(NEW), v_motivo, jsonb_build_object('idempotency_key', NEW.idempotency_key), auth.uid()); RAISE EXCEPTION 'DUPLICIDADE_DETECTADA: %', v_motivo; END IF; END …",
+    "body": "DECLARE v_conflito_id UUID; v_motivo TEXT; v_regra record; v_liberacao uuid; v_novo jsonb; BEGIN IF NEW.idempotency_key IS NOT NULL THEN SELECT id INTO v_conflito_id FROM public.contas_pagar WHERE idempotency_key = NEW.idempotency_key AND id != COALESCE(NEW.id, '00000000-0000-0000-0000-000000000000'::uuid) LIMIT 1; IF v_conflito_id IS NOT NULL THEN v_motivo := 'Chave de idempotência duplicada (Reenvio de API)'; INSERT INTO public.bloqueios_duplicidade (empresa_id, tabela, dados_tentativa, motivo_bloqueio, campos_conflitantes, usuario_id) VALUES (NEW.empresa_id, 'contas_pagar', to_jsonb(NEW), v_motivo, jsonb_build_object('idempotency_key', NEW.idempotency_key), auth.uid()); RAISE EXCEPTION 'D …",
     "raises": [
+     "DUPLICIDADE_DETECTADA: %",
      "DUPLICIDADE_DETECTADA: %",
      "DUPLICIDADE_DETECTADA: %"
     ],
     "tables": [
      "alertas_tributarios",
+     "avaliar_regras_duplicidade_pagar",
      "bloqueios_duplicidade",
      "contas_pagar",
-     "v_conflito_id"
+     "v_conflito_id",
+     "v_liberacao",
+     "v_novo",
+     "v_regra"
     ]
    },
    "validar_duplicidade_avancada": {
@@ -182428,6 +182980,65 @@
      "v_gatilho"
     ]
    },
+   "avaliar_regras_duplicidade_pagar": {
+    "args": "p_novo public.contas_pagar",
+    "returns": "TABLE (o_conflito_id uuid, o_origem text, o_campos text[], o_tempo_minutos integer)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_regra record; v_cnpj text; v_conflito uuid; BEGIN IF p_novo.empresa_id IS NULL THEN RETURN; END IF; FOR v_regra IN WITH ativas AS ( SELECT r.campos_validacao AS campos, r.tempo_bloqueio_minutos AS tempo, 'regras_duplicidade'::text AS origem, r.created_at, r.id FROM public.regras_duplicidade r WHERE r.empresa_id = p_novo.empresa_id AND COALESCE(r.ativa, true) AND cardinality(r.campos_validacao) > 0 AND r.campos_validacao <@ ARRAY['fornecedor_id','cnpj_cpf','valor','numero_documento','mes_vencimento','data_vencimento']::text[] ), legado AS ( SELECT CASE WHEN jsonb_typeof(c.campos_validacao) = 'array' THEN ARRAY(SELECT jsonb_array_elements_text(c.campos_validacao)) ELSE ARRAY[]::text[ …",
+    "raises": [],
+    "tables": [
+     "ativas",
+     "configuracoes_duplicidade",
+     "contas_pagar",
+     "fornecedores",
+     "legado",
+     "p_novo",
+     "regras_duplicidade",
+     "v_cnpj",
+     "v_conflito"
+    ]
+   },
+   "registrar_bloqueio_duplicidade_regra_remoto": {
+    "args": "p_empresa_id uuid, p_dados jsonb, p_motivo text, p_campos jsonb, p_valor numeric, p_documento text, p_fornecedor_id uuid, p_vencimento date",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_usuario uuid; v_cnpj text; v_nome text; v_conexao text; BEGIN IF current_setting('supabase.dblink_port', true) IS NULL THEN RAISE WARNING 'supabase.dblink_port não configurado; o bloqueio por regra de duplicidade vale, mas não foi auditado em bloqueios_duplicidade'; RETURN; END IF; v_usuario := CASE WHEN current_setting('request.jwt.claim.sub', true) ~ '^[0-9a-f-]{36}$' THEN current_setting('request.jwt.claim.sub', true)::uuid END; IF p_fornecedor_id IS NOT NULL THEN SELECT COALESCE(to_jsonb(f)->>'cnpj', to_jsonb(f)->>'cnpj_cpf'), COALESCE(to_jsonb(f)->>'nome_fantasia', to_jsonb(f)->>'razao_social', to_jsonb(f)->>'nome') INTO v_cnpj, v_nome FROM public.fornecedores f WHERE f.id = p …",
+    "raises": [],
+    "tables": [
+     "bloqueios_duplicidade",
+     "fornecedores",
+     "v_cnpj"
+    ]
+   },
+   "resolver_bloqueio_duplicidade": {
+    "args": "p_bloqueio_id uuid, p_acao text, p_observacao text DEFAULT NULL",
+    "returns": "public.bloqueios_duplicidade",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_obs text := NULLIF(btrim(p_observacao), ''); v_b public.bloqueios_duplicidade; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'Não autenticado' USING ERRCODE = '28000'; END IF; IF p_acao IS NULL OR p_acao NOT IN ('liberar', 'confirmar') THEN RAISE EXCEPTION 'Ação inválida: use liberar ou confirmar.' USING ERRCODE = '22023'; END IF; IF v_obs IS NOT NULL AND char_length(v_obs) > 500 THEN RAISE EXCEPTION 'A observação pode ter no máximo 500 caracteres.' USING ERRCODE = '22023'; END IF; IF p_acao = 'liberar' AND (v_obs IS NULL OR char_length(v_obs) < 10) THEN RAISE EXCEPTION 'Para liberar, explique o motivo (mínimo 10 caracteres).' USING ERRCODE = '22023'; END IF …",
+    "raises": [
+     "Não autenticado",
+     "Ação inválida: use liberar ou confirmar.",
+     "A observação pode ter no máximo 500 caracteres.",
+     "Para liberar, explique o motivo (mínimo 10 caracteres).",
+     "Bloqueio não encontrado.",
+     "Somente administrador ou financeiro pode revisar bloqueios.",
+     "Este bloqueio já foi revisado (situação: %)."
+    ],
+    "tables": [
+     "bloqueios_duplicidade",
+     "user_empresas",
+     "v_b"
+    ]
+   },
    "tarefas_meu_colaborador_id": {
     "args": "",
     "returns": "uuid",
@@ -183952,16 +184563,6 @@
     "src": "supabase/migrations/20261209190000_co02_desfazer_conta_pagar.sql"
    },
    {
-    "function": "validar_duplicidade_financeira",
-    "msg": "DUPLICIDADE_DETECTADA: %",
-    "src": "supabase/migrations/20261209200000_duplicidade_motor_sem_cnpj_e_policy.sql"
-   },
-   {
-    "function": "validar_duplicidade_financeira",
-    "msg": "DUPLICIDADE_DETECTADA: %",
-    "src": "supabase/migrations/20261209200000_duplicidade_motor_sem_cnpj_e_policy.sql"
-   },
-   {
     "function": "registrar_bloqueio_duplicidade_pagar_remoto",
     "msg": "supabase.dblink_port não configurado; auditoria de duplicidade desligada",
     "src": "supabase/migrations/20261209200000_duplicidade_motor_sem_cnpj_e_policy.sql"
@@ -184210,6 +184811,56 @@
     "function": "registrar_evento_cobranca",
     "msg": "Sem permissão para esta empresa",
     "src": "supabase/migrations/20261214100500_registrar_evento_cobranca_escopo_empresa.sql"
+   },
+   {
+    "function": "validar_duplicidade_financeira",
+    "msg": "DUPLICIDADE_DETECTADA: %",
+    "src": "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql"
+   },
+   {
+    "function": "validar_duplicidade_financeira",
+    "msg": "DUPLICIDADE_DETECTADA: %",
+    "src": "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql"
+   },
+   {
+    "function": "validar_duplicidade_financeira",
+    "msg": "DUPLICIDADE_DETECTADA: %",
+    "src": "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql"
+   },
+   {
+    "function": "resolver_bloqueio_duplicidade",
+    "msg": "Não autenticado",
+    "src": "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql"
+   },
+   {
+    "function": "resolver_bloqueio_duplicidade",
+    "msg": "Ação inválida: use liberar ou confirmar.",
+    "src": "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql"
+   },
+   {
+    "function": "resolver_bloqueio_duplicidade",
+    "msg": "A observação pode ter no máximo 500 caracteres.",
+    "src": "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql"
+   },
+   {
+    "function": "resolver_bloqueio_duplicidade",
+    "msg": "Para liberar, explique o motivo (mínimo 10 caracteres).",
+    "src": "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql"
+   },
+   {
+    "function": "resolver_bloqueio_duplicidade",
+    "msg": "Bloqueio não encontrado.",
+    "src": "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql"
+   },
+   {
+    "function": "resolver_bloqueio_duplicidade",
+    "msg": "Somente administrador ou financeiro pode revisar bloqueios.",
+    "src": "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql"
+   },
+   {
+    "function": "resolver_bloqueio_duplicidade",
+    "msg": "Este bloqueio já foi revisado (situação: %).",
+    "src": "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql"
    },
    {
     "function": "tarefas_antes_de_gravar",
@@ -184681,6 +185332,10 @@
    {
     "file": "src/hooks/financial/useContasReceber.ts",
     "limit": "1000"
+   },
+   {
+    "file": "src/hooks/financial/useRegrasDuplicidade.ts",
+    "limit": "1"
    },
    {
     "file": "src/lib/conciliacao-page-helpers.ts",
@@ -187147,6 +187802,7 @@
       "compara:supabase/migrations/20260508200043_a00525d1-736f-4bbc-96fd-0d7171d610fe.sql",
       "compara:supabase/migrations/20261205000000_reparo_drift_20260508200043.sql",
       "compara:supabase/migrations/20261209200000_duplicidade_motor_sem_cnpj_e_policy.sql",
+      "compara:supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql",
       "escreve:src/hooks/useAcordosParcelamento.ts",
       "escreve:src/hooks/useBoletos.ts",
       "escreve:src/hooks/useContasPagarLogic.ts",
@@ -194316,6 +194972,7 @@
    "supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql",
    "supabase/migrations/20261214100200_revoga_execute_confirmar_conciliacao.sql",
    "supabase/migrations/20261214100500_registrar_evento_cobranca_escopo_empresa.sql",
+   "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
@@ -194333,6 +194990,7 @@
    "audit_trigger_generic",
    "auditar_acessos_cross_tenant",
    "auto_vincular_empresa_padrao",
+   "avaliar_regras_duplicidade_pagar",
    "backfill_empresa_id",
    "cadastrar_chave_pix_fornecedor",
    "cancelar_nfe_estornar_xml_destacado",
@@ -194502,6 +195160,7 @@
    "registrar_auditoria_config",
    "registrar_bloqueio_duplicidade_pagar",
    "registrar_bloqueio_duplicidade_pagar_remoto",
+   "registrar_bloqueio_duplicidade_regra_remoto",
    "registrar_evento_cobranca",
    "registrar_evento_pagar",
    "registrar_evento_receber",
@@ -194515,6 +195174,7 @@
    "reset_failed_attempts",
    "resolve_integrity_alert",
    "resolve_sso_providers_for_domain",
+   "resolver_bloqueio_duplicidade",
    "run_integrity_cycle",
    "run_observability_rpc",
    "saldo_aberto_titulo",
@@ -203883,6 +204543,54 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "avaliar_regras_duplicidade_pagar",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "avaliar_regras_duplicidade_pagar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "registrar_bloqueio_duplicidade_regra_remoto",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "registrar_bloqueio_duplicidade_regra_remoto",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "resolver_bloqueio_duplicidade",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "resolver_bloqueio_duplicidade",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "eventos_publicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -208767,14 +209475,6 @@
     "msg": "valor `result` para `step` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/components/contabilidade/ImportLancamentosCSVDialog.tsx"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `confirmar` para `etapa` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/components/tributario/regime-tributario/RegimeTributarioSection.tsx",
-     "escreve:src/components/tributario/regime-tributario/RegimeTributarioSection.tsx"
     ]
    },
    {
@@ -215171,7 +215871,7 @@
   },
   "scripts/security/test-privilege-baseline.sql": {
    "path": "scripts/security/test-privilege-baseline.sql",
-   "lines": 878,
+   "lines": 879,
    "rule_comments": [
     "28); exige has_role admin, somente leitura, clamp de 720h'),"
    ],
@@ -223025,6 +223725,22 @@
     "function NotificacoesPreferencias"
    ]
   },
+  "src/components/configuracoes/RegraDuplicidadeDialog.tsx": {
+   "path": "src/components/configuracoes/RegraDuplicidadeDialog.tsx",
+   "lines": 136,
+   "exports": [
+    "function RegraDuplicidadeDialog"
+   ],
+   "errors": [
+    " className="
+   ],
+   "html_constraints": [
+    {
+     "field": "regra-dup-tempo",
+     "rules": "type=number, min=TEMPO_BLOQUEIO_MIN_MINUTOS, max=TEMPO_BLOQUEIO_MAX_MINUTOS"
+    }
+   ]
+  },
   "src/components/configuracoes/RegraRiscoDialog.tsx": {
    "path": "src/components/configuracoes/RegraRiscoDialog.tsx",
    "lines": 142,
@@ -223055,9 +223771,19 @@
     }
    ]
   },
+  "src/components/configuracoes/RegrasBloqueioDuplicidadePanel.tsx": {
+   "path": "src/components/configuracoes/RegrasBloqueioDuplicidadePanel.tsx",
+   "lines": 229,
+   "exports": [
+    "function RegrasBloqueioDuplicidadePanel"
+   ],
+   "rule_comments": [
+    "tempo bloquear e se a regra está ativa. O banco (`avaliar_regras_duplicidade_pagar`)"
+   ]
+  },
   "src/components/configuracoes/RegrasDuplicidadeTab.tsx": {
    "path": "src/components/configuracoes/RegrasDuplicidadeTab.tsx",
-   "lines": 306,
+   "lines": 308,
    "exports": [
     "function RegrasDuplicidadeTab"
    ],
@@ -223227,6 +223953,27 @@
     "* Rótulos compartilhados entre a aba de roteamento e o diálogo da regra. */"
    ],
    "doc": "Rótulos compartilhados entre a aba de roteamento e o diálogo da regra."
+  },
+  "src/components/configuracoes/__tests__/RegrasBloqueioDuplicidadePanel.test.tsx": {
+   "path": "src/components/configuracoes/__tests__/RegrasBloqueioDuplicidadePanel.test.tsx",
+   "lines": 194,
+   "is_test": true,
+   "errors": [
+    ")).toHaveTextContent("
+   ],
+   "tests": [
+    "RegrasBloqueioDuplicidadePanel",
+    "mostra as regras gravadas com campos, tempo e situação",
+    "marca regra repetida (as 4 linhas de produção são 2 regras duplicadas)",
+    "sem regra ativa avisa que vale a configuração antiga",
+    "configuração antiga com tolerância 0 não vale: aparece o padrão do banco",
+    "sinaliza regra com campo desconhecido",
+    "persiste o liga/desliga",
+    "cria regra pelo formulário, validando os campos",
+    "exclui só depois de confirmar",
+    "quem não é financeiro só lê",
+    "estados de carregando, erro, sem empresa e vazio"
+   ]
   },
   "src/components/configuracoes/__tests__/RegrasRiscoTab.test.tsx": {
    "path": "src/components/configuracoes/__tests__/RegrasRiscoTab.test.tsx",
@@ -253656,6 +254403,71 @@
     "useContasBancarias"
    ]
   },
+  "src/hooks/financial/useRegrasDuplicidade.ts": {
+   "path": "src/hooks/financial/useRegrasDuplicidade.ts",
+   "lines": 148,
+   "exports": [
+    "interface RegraDuplicidade",
+    "function useRegrasDuplicidade",
+    "function useConfiguracaoDuplicidadeAtiva",
+    "function useCriarRegraDuplicidade",
+    "function useAtualizarRegraDuplicidade",
+    "function useExcluirRegraDuplicidade"
+   ],
+   "tables": [
+    {
+     "table": "regras_duplicidade",
+     "op": "select"
+    },
+    {
+     "table": "configuracoes_duplicidade",
+     "op": "select"
+    },
+    {
+     "table": "regras_duplicidade",
+     "op": "insert,select"
+    },
+    {
+     "table": "regras_duplicidade",
+     "op": "select,update"
+    },
+    {
+     "table": "regras_duplicidade",
+     "op": "delete,select"
+    }
+   ],
+   "table_cols": {
+    "regras_duplicidade": [
+     "empresa_id",
+     "id"
+    ],
+    "configuracoes_duplicidade": [
+     "ativo",
+     "campos_validacao",
+     "empresa_id",
+     "tolerancia_dias",
+     "versao"
+    ]
+   },
+   "errors": [
+    "Selecione uma empresa para criar a regra.",
+    "Sem permissão para ${acao}: nenhum registro foi alterado."
+   ],
+   "rule_comments": [
+    "(`public.configuracoes_duplicidade`) que o banco usa quando a empresa não tem regra ativa.",
+    "* Configuração ativa mais recente (fallback do banco quando não há regra ativa). */"
+   ],
+   "hooks": [
+    "useRegrasDuplicidade",
+    "useConfiguracaoDuplicidadeAtiva",
+    "useCriarRegraDuplicidade",
+    "useAtualizarRegraDuplicidade",
+    "useExcluirRegraDuplicidade"
+   ],
+   "pagination": [
+    "1"
+   ]
+  },
   "src/hooks/financial/useRegrasRoteamento.ts": {
    "path": "src/hooks/financial/useRegrasRoteamento.ts",
    "lines": 166,
@@ -255582,7 +256394,7 @@
   },
   "src/lib/query-keys.ts": {
    "path": "src/lib/query-keys.ts",
-   "lines": 172,
+   "lines": 181,
    "exports": [
     "type EscopoChave",
     "const queryKeys"
@@ -260226,6 +261038,161 @@
     "linhas sem memoria de calculo caem em ",
     "formatarPercentual",
     "formata fracao em pt-BR"
+   ]
+  },
+  "src/lib/duplicidade/bloqueios.ts": {
+   "path": "src/lib/duplicidade/bloqueios.ts",
+   "lines": 62,
+   "exports": [
+    "const STATUS_BLOQUEIO",
+    "type StatusBloqueio",
+    "type AcaoBloqueio",
+    "const OBSERVACAO_LIBERACAO_MIN",
+    "const OBSERVACAO_MAX",
+    "function normalizarStatusBloqueio",
+    "function rotuloStatusBloqueio",
+    "function podeResolverBloqueio",
+    "type ResultadoResolucao",
+    "function validarResolucaoBloqueio"
+   ],
+   "enums": [
+    {
+     "name": "AcaoBloqueio",
+     "values": "liberar | confirmar"
+    },
+    {
+     "name": "STATUS_BLOQUEIO",
+     "values": "'ativo', 'confirmado', 'liberado', 'utilizado'"
+    }
+   ],
+   "params": [
+    {
+     "name": "OBSERVACAO_LIBERACAO_MIN",
+     "value": "10"
+    },
+    {
+     "name": "OBSERVACAO_MAX",
+     "value": "500"
+    }
+   ],
+   "doc": "Ciclo de vida de um bloqueio de duplicidade (`public.bloqueios_duplicidade.status`). ativo -> aguardando revisão confirmado -> revisado: era duplicidade de fato; o bloqueio vale liberado -> revisado: lançamento legítimo; o próximo envio idêntico passa uma vez utilizado -> a liberação já foi consumid …",
+   "calc_fns": [
+    {
+     "name": "podeResolverBloqueio",
+     "params": "status: string | null | undefined",
+     "body": "return normalizarStatusBloqueio(status) === 'ativo';"
+    },
+    {
+     "name": "validarResolucaoBloqueio",
+     "params": "acao: AcaoBloqueio, observacao: string | null | undefined",
+     "body": "const texto = (observacao ?? '').trim(); if (texto.length > OBSERVACAO_MAX) { return { ok: false, erro: `A observação pode ter no máximo ${OBSERVACAO_MAX} caracteres.` }; } if (acao === 'liberar' && texto.length < OBSERVACAO_LIBERACAO_MIN) { return { ok: false, erro: `Para liberar, explique o motivo (mínimo ${OBSERVACAO_LIBERACAO_MIN} caracteres).`, }; } return { ok: true, acao, observacao: texto || null };"
+    }
+   ]
+  },
+  "src/lib/duplicidade/regras.ts": {
+   "path": "src/lib/duplicidade/regras.ts",
+   "lines": 202,
+   "exports": [
+    "const CAMPOS_DUPLICIDADE",
+    "type CampoDuplicidade",
+    "const TEMPO_BLOQUEIO_MIN_MINUTOS",
+    "const TEMPO_BLOQUEIO_MAX_MINUTOS",
+    "const TEMPO_BLOQUEIO_PADRAO_MINUTOS",
+    "function ehCampoDuplicidade",
+    "function rotuloCampo",
+    "function camposDesconhecidos",
+    "function normalizarCampos",
+    "function descreverCampos",
+    "function descreverTempo",
+    "interface RegraDuplicidadeInput",
+    "type ResultadoValidacaoRegra",
+    "interface EntradaRegraDuplicidade",
+    "function validarRegraDuplicidade",
+    "interface RegraDuplicidadeLinha",
+    "function chaveRegra",
+    "function idsRegrasRepetidas",
+    "function regraAplicavel",
+    "interface ConfiguracaoLegadaDuplicidade",
+    "type OrigemRegrasDuplicidade",
+    "function resolverOrigemRegras"
+   ],
+   "params": [
+    {
+     "name": "TEMPO_BLOQUEIO_MIN_MINUTOS",
+     "value": "1"
+    },
+    {
+     "name": "TEMPO_BLOQUEIO_MAX_MINUTOS",
+     "value": "43200"
+    },
+    {
+     "name": "TEMPO_BLOQUEIO_PADRAO_MINUTOS",
+     "value": "60"
+    }
+   ],
+   "rule_comments": [
+    "* Funções puras: catálogo de campos, normalização, validação e resolução de qual",
+    "* 30 dias. Acima disso a regra deixa de ser \"tentativa repetida\" e vira cadastro duplicado. */",
+    "* Chave de comparação: mesmos campos (qualquer ordem) e mesmo tempo = mesma regra. */",
+    "* O banco só aplica regra com ao menos um campo e TODOS conhecidos: descartar só o campo",
+    "desconhecido deixaria a regra mais larga do que o dono quis."
+   ],
+   "doc": "Regras de duplicidade configuráveis por empresa (`public.regras_duplicidade`). Funções puras: catálogo de campos, normalização, validação e resolução de qual configuração o banco usa. O vocabulário de campos é o mesmo que a função `avaliar_regras_duplicidade_pagar` do banco entende; mudar um exige m …",
+   "calc_fns": [
+    {
+     "name": "validarRegraDuplicidade",
+     "params": "entrada: EntradaRegraDuplicidade",
+     "body": "const erros: string[] = []; const campos = normalizarCampos(entrada.campos); if (campos.length === 0) erros.push('Marque ao menos um campo para comparar.'); const bruto = typeof entrada.tempoMinutos === 'string' ? entrada.tempoMinutos.trim() : entrada.tempoMinutos; const minutos = bruto === '' ? Number.NaN : Number(bruto); if (!Number.isFinite(minutos) || !Number.isInteger(minutos)) { erros.push('Informe o tempo de bloqueio em minutos, como número inteiro.'); } else if (minutos < TEMPO_BLOQUEIO_ …"
+    }
+   ]
+  },
+  "src/lib/duplicidade/__tests__/bloqueios.test.ts": {
+   "path": "src/lib/duplicidade/__tests__/bloqueios.test.ts",
+   "lines": 56,
+   "is_test": true,
+   "tests": [
+    "status do bloqueio",
+    "status nulo ou desconhecido vale como aguardando revisão",
+    "rotula em PT-BR",
+    "só o bloqueio ativo pode ser resolvido",
+    "validarResolucaoBloqueio",
+    "liberar exige justificativa mínima",
+    "confirmar aceita observação vazia",
+    "limita o tamanho da observação"
+   ]
+  },
+  "src/lib/duplicidade/__tests__/regras.test.ts": {
+   "path": "src/lib/duplicidade/__tests__/regras.test.ts",
+   "lines": 198,
+   "is_test": true,
+   "tests": [
+    "normalizarCampos",
+    "remove repetidos e desconhecidos e segue a ordem do catálogo",
+    "aceita null/undefined",
+    "camposDesconhecidos",
+    "lista só o que o catálogo não conhece",
+    "descreverCampos / descreverTempo",
+    "monta o texto das regras reais de produção",
+    "formata minutos em minutos, horas e dias",
+    "validarRegraDuplicidade",
+    "monta o payload normalizado",
+    "respeita ativa=false",
+    "exige ao menos um campo conhecido",
+    "rejeita tempo inválido %j",
+    "aceita os limites 1 e 43200",
+    "acumula os dois erros",
+    "idsRegrasRepetidas",
+    "dos 4 registros de produção, as 2 cópias recentes são repetidas",
+    "mesmos campos com tempo diferente não são repetidos",
+    "regraAplicavel",
+    "exige ao menos um campo e nenhum desconhecido",
+    "resolverOrigemRegras",
+    "usa as regras ativas quando existem",
+    "ativa nula conta como ativa (default da coluna é true)",
+    "sem regra ativa cai na configuração antiga",
+    "configuração antiga com tolerância 0 (ou negativa) é ignorada pelo banco: vale o padrão",
+    "regra ativa com qualquer campo desconhecido não conta (o banco a ignora por inteiro)",
+    "sem nada, vale o padrão do banco"
    ]
   },
   "src/lib/export-contabil/auditoria-cfc.ts": {
@@ -272651,19 +273618,16 @@
   },
   "src/pages/bloqueios-duplicidade/BloqueiosTable.tsx": {
    "path": "src/pages/bloqueios-duplicidade/BloqueiosTable.tsx",
-   "lines": 207,
+   "lines": 218,
    "exports": [
     "function BloqueiosTable"
    ]
   },
   "src/pages/bloqueios-duplicidade/DetailsDialog.tsx": {
    "path": "src/pages/bloqueios-duplicidade/DetailsDialog.tsx",
-   "lines": 130,
+   "lines": 115,
    "exports": [
     "function DetailsDialog"
-   ],
-   "temporal": [
-    "toast.promise(new Promise((resolve) => setTimeout(resolve, 1500)), {"
    ]
   },
   "src/pages/bloqueios-duplicidade/FiltersBar.tsx": {
@@ -272671,6 +273635,16 @@
    "lines": 101,
    "exports": [
     "function FiltersBar"
+   ]
+  },
+  "src/pages/bloqueios-duplicidade/ResolverBloqueioPanel.tsx": {
+   "path": "src/pages/bloqueios-duplicidade/ResolverBloqueioPanel.tsx",
+   "lines": 112,
+   "exports": [
+    "function ResolverBloqueioPanel"
+   ],
+   "errors": [
+    " className="
    ]
   },
   "src/pages/bloqueios-duplicidade/StatsCards.tsx": {
@@ -272706,7 +273680,7 @@
   },
   "src/pages/bloqueios-duplicidade/types.ts": {
    "path": "src/pages/bloqueios-duplicidade/types.ts",
-   "lines": 49,
+   "lines": 52,
    "exports": [
     "interface BloqueioRow",
     "interface BloqueiosFilters",
@@ -272740,6 +273714,35 @@
    },
    "hooks": [
     "useBloqueiosData"
+   ]
+  },
+  "src/pages/bloqueios-duplicidade/useResolverBloqueio.ts": {
+   "path": "src/pages/bloqueios-duplicidade/useResolverBloqueio.ts",
+   "lines": 54,
+   "exports": [
+    "function useResolverBloqueio"
+   ],
+   "rpc": [
+    "resolver_bloqueio_duplicidade"
+   ],
+   "hooks": [
+    "useResolverBloqueio"
+   ]
+  },
+  "src/pages/bloqueios-duplicidade/__tests__/ResolverBloqueioPanel.test.tsx": {
+   "path": "src/pages/bloqueios-duplicidade/__tests__/ResolverBloqueioPanel.test.tsx",
+   "lines": 94,
+   "is_test": true,
+   "errors": [
+    ")).toHaveTextContent("
+   ],
+   "tests": [
+    "ResolverBloqueioPanel",
+    "liberar exige justificativa e só chama a RPC com ela",
+    "confirmar duplicidade não exige observação",
+    "bloqueio já revisado mostra o resultado e esconde as ações",
+    "quem não é admin/financeiro não vê as ações",
+    "bloqueio de duplicidade exata avisa que liberar não contorna"
    ]
   },
   "src/pages/bloqueios-duplicidade/__tests__/filtroValor.test.ts": {
@@ -298110,6 +299113,21 @@
    "lines": 62,
    "uses_service_role": true
   },
+  "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql": {
+   "path": "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql",
+   "lines": 378,
+   "status_values": [
+    {
+     "field": "status",
+     "value": "cancelado",
+     "kind": "compara"
+    }
+   ],
+   "role_checks": [
+    "admin"
+   ],
+   "uses_service_role": true
+  },
   "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql": {
    "path": "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql",
    "lines": 81,
@@ -298281,10 +299299,36 @@
   }
  },
  "git": {
-  "sha": "9a849b327e652be333cb63aab5936b6810301fae",
+  "sha": "6a237e2066ab3853fcf00afa807f94fbc76ce05b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "6a237e2",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat: regras de duplicidade configuráveis e revisão de bloqueios (#858)",
+    "files": [
+     "scripts/security/test-privilege-baseline.sql",
+     "src/components/configuracoes/RegraDuplicidadeDialog.tsx",
+     "src/components/configuracoes/RegrasBloqueioDuplicidadePanel.tsx",
+     "src/components/configuracoes/RegrasDuplicidadeTab.tsx",
+     "src/components/configuracoes/__tests__/RegrasBloqueioDuplicidadePanel.test.tsx",
+     "src/hooks/financial/useRegrasDuplicidade.ts",
+     "src/lib/duplicidade/__tests__/bloqueios.test.ts",
+     "src/lib/duplicidade/__tests__/regras.test.ts",
+     "src/lib/duplicidade/bloqueios.ts",
+     "src/lib/duplicidade/regras.ts",
+     "src/lib/query-keys.ts",
+     "src/pages/bloqueios-duplicidade/BloqueiosTable.tsx",
+     "src/pages/bloqueios-duplicidade/DetailsDialog.tsx",
+     "src/pages/bloqueios-duplicidade/ResolverBloqueioPanel.tsx",
+     "src/pages/bloqueios-duplicidade/__tests__/ResolverBloqueioPanel.test.tsx",
+     "src/pages/bloqueios-duplicidade/types.ts",
+     "src/pages/bloqueios-duplicidade/useResolverBloqueio.ts",
+     "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql"
+    ]
+   },
    {
     "sha": "9a849b3",
     "date": "2026-12-09",
@@ -299156,22 +300200,6 @@
      "src/lib/__tests__/custom-field-values.test.ts",
      "src/lib/custom-field-values.ts"
     ]
-   },
-   {
-    "sha": "5031011",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat: salvar, listar, abrir, excluir e comparar projeções da Reforma Tributária (#820)",
-    "files": [
-     "src/components/tributario/projecao-reforma/ComparativoProjecoes.tsx",
-     "src/components/tributario/projecao-reforma/ProjecoesSalvasCard.tsx",
-     "src/components/tributario/projecao-reforma/SalvarProjecaoButton.tsx",
-     "src/hooks/useProjecoesReformaSalvas.ts",
-     "src/lib/tributario/__tests__/projecao-reforma-salva.test.ts",
-     "src/lib/tributario/projecao-reforma-salva.ts",
-     "src/pages/tributario/ProjecaoReforma.tsx",
-     "src/pages/tributario/__tests__/ProjecaoReforma.salvas.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -299198,6 +300226,10 @@
    [
     "supabase/functions/_shared/testing/contracts.registry.ts",
     3
+   ],
+   [
+    "scripts/security/test-privilege-baseline.sql",
+    2
    ],
    [
     "scripts/integrity/baseline/allowed-secdef-exec.json",
@@ -299249,10 +300281,6 @@
    ],
    [
     "scripts/security/index-drift-medido.json",
-    2
-   ],
-   [
-    "scripts/security/index-drift.mjs",
     2
    ]
   ]

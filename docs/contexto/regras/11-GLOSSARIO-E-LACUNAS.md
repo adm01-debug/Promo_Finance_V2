@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9a849b327e` · branch `main` · 2026-12-09 08:18 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6a237e2066` · branch `main` · 2026-12-09 08:47 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -60,7 +60,7 @@
 | `bling_webhook_events` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `bloat_snapshots` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `blocked_ips` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
-| `bloqueios_duplicidade` | _(sem COMMENT ON TABLE — significado não documentado)_ | 20 colunas | migration |
+| `bloqueios_duplicidade` | _(sem COMMENT ON TABLE — significado não documentado)_ | 23 colunas | migration |
 | `boletos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 38 colunas | migration |
 | `budgets` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `catalogo_aliquota_referencia` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
@@ -307,7 +307,7 @@
 | `webauthn_credentials` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `webhook_dlq` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `webhook_events` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
-| … +324 linhas — lista completa em `context.json` | | | |
+| … +326 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -398,7 +398,6 @@
 | status | valor `qr` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/auth/TwoFactorSetup.tsx` |
 | status | valor `verify` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/auth/TwoFactorSetup.tsx` |
 | status | valor `result` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/contabilidade/ImportLancamentosCSVDialog.tsx` |
-| status | valor `confirmar` para `etapa` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/tributario/regime-tributario/RegimeTributarioSection.tsx`<br>`escreve:src/components/tributario/regime-tributario/RegimeTributarioSection.tsx` |
 | status | valor `excluir` para `etapa` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/tributario/regime-tributario/RegimeTributarioSection.tsx`<br>`escreve:src/components/tributario/regime-tributario/RegimeTributarioSection.tsx` |
 | status | valor `expanded` para `state` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/ui/sidebar.tsx` |
 | status | valor `collapsed` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/sidebar.tsx` |
