@@ -1,5 +1,5 @@
 {
-  "gerado": "2026-11-19T15:57:48.461Z",
+  "gerado": "2026-12-09T00:46:05.379Z",
   "funcoes": [
     {
       "funcao": "aceitar-convite",
@@ -181,28 +181,29 @@
     {
       "funcao": "asaas-webhook",
       "entradas": {
-        "body": true,
+        "body": false,
         "queryOuUrl": false,
         "header": true
       },
       "validacao": {
         "declaraSchema": true,
         "bodyCoberto": true,
-        "semBodyDetectavel": false
+        "semBodyDetectavel": true
       },
       "auth": {
         "guards": [],
         "quantos": 0
       },
       "contrato": {
-        "usa422": true,
-        "jsonMalformado": true,
+        "usa422": false,
+        "jsonMalformado": false,
         "versionado": true
       },
       "testes": {
         "existe": true,
-        "cobremInvalidJson": "evidenciado",
+        "cobremInvalidJson": "sem-teste",
         "arquivos": [
+          "compat_test.ts",
           "index.test.ts"
         ]
       }
@@ -258,36 +259,39 @@
         "versionado": false
       },
       "testes": {
-        "existe": false,
-        "cobremInvalidJson": "sem-teste",
-        "arquivos": []
+        "existe": true,
+        "cobremInvalidJson": "sem-evidencia",
+        "arquivos": [
+          "index.test.ts"
+        ]
       }
     },
     {
       "funcao": "bitrix24-webhook",
       "entradas": {
-        "body": true,
-        "queryOuUrl": false,
+        "body": false,
+        "queryOuUrl": true,
         "header": true
       },
       "validacao": {
         "declaraSchema": true,
         "bodyCoberto": true,
-        "semBodyDetectavel": false
+        "semBodyDetectavel": true
       },
       "auth": {
         "guards": [],
         "quantos": 0
       },
       "contrato": {
-        "usa422": true,
-        "jsonMalformado": true,
+        "usa422": false,
+        "jsonMalformado": false,
         "versionado": true
       },
       "testes": {
         "existe": true,
-        "cobremInvalidJson": "evidenciado",
+        "cobremInvalidJson": "sem-teste",
         "arquivos": [
+          "compat_test.ts",
           "index.test.ts"
         ]
       }
@@ -314,9 +318,11 @@
         "versionado": false
       },
       "testes": {
-        "existe": false,
-        "cobremInvalidJson": "sem-teste",
-        "arquivos": []
+        "existe": true,
+        "cobremInvalidJson": "sem-evidencia",
+        "arquivos": [
+          "index.test.ts"
+        ]
       }
     },
     {
@@ -344,6 +350,9 @@
         "existe": true,
         "cobremInvalidJson": "evidenciado",
         "arquivos": [
+          "alertas-destino.test.ts",
+          "alertas.test.ts",
+          "compat_test.ts",
           "index.test.ts"
         ]
       }
@@ -397,9 +406,11 @@
         "versionado": false
       },
       "testes": {
-        "existe": false,
+        "existe": true,
         "cobremInvalidJson": "sem-teste",
-        "arquivos": []
+        "arquivos": [
+          "index.test.ts"
+        ]
       }
     },
     {
@@ -624,7 +635,7 @@
       },
       "testes": {
         "existe": true,
-        "cobremInvalidJson": "sem-evidencia",
+        "cobremInvalidJson": "evidenciado",
         "arquivos": [
           "index_test.ts"
         ]
@@ -681,9 +692,11 @@
         "versionado": false
       },
       "testes": {
-        "existe": false,
+        "existe": true,
         "cobremInvalidJson": "sem-teste",
-        "arquivos": []
+        "arquivos": [
+          "index.test.ts"
+        ]
       }
     },
     {
@@ -708,9 +721,11 @@
         "versionado": false
       },
       "testes": {
-        "existe": false,
-        "cobremInvalidJson": "sem-teste",
-        "arquivos": []
+        "existe": true,
+        "cobremInvalidJson": "sem-evidencia",
+        "arquivos": [
+          "index.test.ts"
+        ]
       }
     },
     {
@@ -782,12 +797,68 @@
         "semBodyDetectavel": false
       },
       "auth": {
+        "guards": [
+          "exigirVinculoEmpresa"
+        ],
+        "quantos": 1
+      },
+      "contrato": {
+        "usa422": false,
+        "jsonMalformado": false,
+        "versionado": false
+      },
+      "testes": {
+        "existe": false,
+        "cobremInvalidJson": "sem-teste",
+        "arquivos": []
+      }
+    },
+    {
+      "funcao": "credito-analise",
+      "entradas": {
+        "body": true,
+        "queryOuUrl": false,
+        "header": false
+      },
+      "validacao": {
+        "declaraSchema": true,
+        "bodyCoberto": true,
+        "semBodyDetectavel": false
+      },
+      "auth": {
+        "guards": [],
+        "quantos": 0
+      },
+      "contrato": {
+        "usa422": true,
+        "jsonMalformado": true,
+        "versionado": false
+      },
+      "testes": {
+        "existe": false,
+        "cobremInvalidJson": "sem-teste",
+        "arquivos": []
+      }
+    },
+    {
+      "funcao": "credito-solicitacao",
+      "entradas": {
+        "body": true,
+        "queryOuUrl": false,
+        "header": true
+      },
+      "validacao": {
+        "declaraSchema": true,
+        "bodyCoberto": true,
+        "semBodyDetectavel": false
+      },
+      "auth": {
         "guards": [],
         "quantos": 0
       },
       "contrato": {
         "usa422": false,
-        "jsonMalformado": false,
+        "jsonMalformado": true,
         "versionado": false
       },
       "testes": {
@@ -902,6 +973,7 @@
         "existe": true,
         "cobremInvalidJson": "sem-evidencia",
         "arquivos": [
+          "html.test.ts",
           "index.test.ts"
         ]
       }
@@ -1017,6 +1089,64 @@
       }
     },
     {
+      "funcao": "enviar-sms-cobranca",
+      "entradas": {
+        "body": true,
+        "queryOuUrl": true,
+        "header": false
+      },
+      "validacao": {
+        "declaraSchema": true,
+        "bodyCoberto": true,
+        "semBodyDetectavel": false
+      },
+      "auth": {
+        "guards": [
+          "exigirVinculoEmpresa"
+        ],
+        "quantos": 1
+      },
+      "contrato": {
+        "usa422": false,
+        "jsonMalformado": false,
+        "versionado": false
+      },
+      "testes": {
+        "existe": true,
+        "cobremInvalidJson": "sem-teste",
+        "arquivos": [
+          "mensagem.test.ts"
+        ]
+      }
+    },
+    {
+      "funcao": "eventos-inbox",
+      "entradas": {
+        "body": false,
+        "queryOuUrl": false,
+        "header": false
+      },
+      "validacao": {
+        "declaraSchema": false,
+        "bodyCoberto": true,
+        "semBodyDetectavel": true
+      },
+      "auth": {
+        "guards": [],
+        "quantos": 0
+      },
+      "contrato": {
+        "usa422": false,
+        "jsonMalformado": false,
+        "versionado": false
+      },
+      "testes": {
+        "existe": false,
+        "cobremInvalidJson": "sem-teste",
+        "arquivos": []
+      }
+    },
+    {
       "funcao": "executar-analise-preditiva",
       "entradas": {
         "body": false,
@@ -1099,7 +1229,10 @@
         "existe": true,
         "cobremInvalidJson": "sem-teste",
         "arquivos": [
-          "domain.test.ts"
+          "domain.test.ts",
+          "enviar-whatsapp.test.ts",
+          "resiliencia.test.ts",
+          "segredo-tempo-constante.test.ts"
         ]
       }
     },
@@ -1210,9 +1343,11 @@
         "versionado": false
       },
       "testes": {
-        "existe": false,
+        "existe": true,
         "cobremInvalidJson": "sem-teste",
-        "arquivos": []
+        "arquivos": [
+          "index.test.ts"
+        ]
       }
     },
     {
@@ -1321,6 +1456,9 @@
         "existe": true,
         "cobremInvalidJson": "sem-teste",
         "arquivos": [
+          "__tests__/alertas_rt_test.ts",
+          "__tests__/bootstrapHttp.test.ts",
+          "__tests__/decidirAlerta.test.ts",
           "index.test.ts"
         ]
       }
@@ -1434,9 +1572,11 @@
         "versionado": false
       },
       "testes": {
-        "existe": false,
+        "existe": true,
         "cobremInvalidJson": "sem-teste",
-        "arquivos": []
+        "arquivos": [
+          "index_test.ts"
+        ]
       }
     },
     {
@@ -1660,6 +1800,37 @@
       }
     },
     {
+      "funcao": "guardar-xml-nfe-autorizada",
+      "entradas": {
+        "body": true,
+        "queryOuUrl": false,
+        "header": false
+      },
+      "validacao": {
+        "declaraSchema": true,
+        "bodyCoberto": true,
+        "semBodyDetectavel": false
+      },
+      "auth": {
+        "guards": [
+          "exigirUsuario"
+        ],
+        "quantos": 1
+      },
+      "contrato": {
+        "usa422": false,
+        "jsonMalformado": false,
+        "versionado": false
+      },
+      "testes": {
+        "existe": true,
+        "cobremInvalidJson": "sem-teste",
+        "arquivos": [
+          "__tests__/guardar_test.ts"
+        ]
+      }
+    },
+    {
       "funcao": "health",
       "entradas": {
         "body": false,
@@ -1847,7 +2018,7 @@
         "quantos": 0
       },
       "contrato": {
-        "usa422": false,
+        "usa422": true,
         "jsonMalformado": true,
         "versionado": false
       },
@@ -2198,6 +2369,35 @@
       }
     },
     {
+      "funcao": "receber-venda-aprovada",
+      "entradas": {
+        "body": true,
+        "queryOuUrl": false,
+        "header": true
+      },
+      "validacao": {
+        "declaraSchema": true,
+        "bodyCoberto": true,
+        "semBodyDetectavel": false
+      },
+      "auth": {
+        "guards": [],
+        "quantos": 0
+      },
+      "contrato": {
+        "usa422": true,
+        "jsonMalformado": true,
+        "versionado": false
+      },
+      "testes": {
+        "existe": true,
+        "cobremInvalidJson": "sem-evidencia",
+        "arquivos": [
+          "reenvio_test.ts"
+        ]
+      }
+    },
+    {
       "funcao": "relatorio-diario-anomalias",
       "entradas": {
         "body": true,
@@ -2225,6 +2425,35 @@
       }
     },
     {
+      "funcao": "reprocessar-creditos-ibscbs",
+      "entradas": {
+        "body": false,
+        "queryOuUrl": true,
+        "header": false
+      },
+      "validacao": {
+        "declaraSchema": true,
+        "bodyCoberto": true,
+        "semBodyDetectavel": true
+      },
+      "auth": {
+        "guards": [],
+        "quantos": 0
+      },
+      "contrato": {
+        "usa422": true,
+        "jsonMalformado": false,
+        "versionado": false
+      },
+      "testes": {
+        "existe": true,
+        "cobremInvalidJson": "sem-teste",
+        "arquivos": [
+          "__tests__/reprocessar_test.ts"
+        ]
+      }
+    },
+    {
       "funcao": "scim-server",
       "entradas": {
         "body": false,
@@ -2232,7 +2461,7 @@
         "header": true
       },
       "validacao": {
-        "declaraSchema": false,
+        "declaraSchema": true,
         "bodyCoberto": true,
         "semBodyDetectavel": true
       },
@@ -2246,9 +2475,11 @@
         "versionado": false
       },
       "testes": {
-        "existe": false,
+        "existe": true,
         "cobremInvalidJson": "sem-teste",
-        "arquivos": []
+        "arquivos": [
+          "index.test.ts"
+        ]
       }
     },
     {
@@ -2424,9 +2655,11 @@
         "versionado": false
       },
       "testes": {
-        "existe": false,
-        "cobremInvalidJson": "sem-teste",
-        "arquivos": []
+        "existe": true,
+        "cobremInvalidJson": "sem-evidencia",
+        "arquivos": [
+          "erro-generico.test.ts"
+        ]
       }
     },
     {
@@ -2453,9 +2686,11 @@
         "versionado": false
       },
       "testes": {
-        "existe": false,
-        "cobremInvalidJson": "sem-teste",
-        "arquivos": []
+        "existe": true,
+        "cobremInvalidJson": "sem-evidencia",
+        "arquivos": [
+          "erro-generico.test.ts"
+        ]
       }
     },
     {
@@ -2482,9 +2717,11 @@
         "versionado": false
       },
       "testes": {
-        "existe": false,
-        "cobremInvalidJson": "sem-teste",
-        "arquivos": []
+        "existe": true,
+        "cobremInvalidJson": "sem-evidencia",
+        "arquivos": [
+          "erro-generico.test.ts"
+        ]
       }
     },
     {
@@ -2515,11 +2752,11 @@
       }
     },
     {
-      "funcao": "sso-callback",
+      "funcao": "sincronizar-espelho-fontes",
       "entradas": {
         "body": false,
         "queryOuUrl": true,
-        "header": true
+        "header": false
       },
       "validacao": {
         "declaraSchema": false,
@@ -2539,8 +2776,38 @@
         "existe": true,
         "cobremInvalidJson": "sem-teste",
         "arquivos": [
+          "index.test.ts"
+        ]
+      }
+    },
+    {
+      "funcao": "sso-callback",
+      "entradas": {
+        "body": false,
+        "queryOuUrl": true,
+        "header": true
+      },
+      "validacao": {
+        "declaraSchema": true,
+        "bodyCoberto": true,
+        "semBodyDetectavel": true
+      },
+      "auth": {
+        "guards": [],
+        "quantos": 0
+      },
+      "contrato": {
+        "usa422": false,
+        "jsonMalformado": false,
+        "versionado": false
+      },
+      "testes": {
+        "existe": true,
+        "cobremInvalidJson": "sem-teste",
+        "arquivos": [
           "build-profile-sync-delta.test.ts",
-          "claims.test.ts"
+          "claims.test.ts",
+          "schema_test.ts"
         ]
       }
     },
@@ -2606,7 +2873,7 @@
         "header": true
       },
       "validacao": {
-        "declaraSchema": false,
+        "declaraSchema": true,
         "bodyCoberto": true,
         "semBodyDetectavel": true
       },
@@ -2620,9 +2887,11 @@
         "versionado": false
       },
       "testes": {
-        "existe": false,
+        "existe": true,
         "cobremInvalidJson": "sem-teste",
-        "arquivos": []
+        "arquivos": [
+          "index.test.ts"
+        ]
       }
     },
     {
@@ -2683,6 +2952,123 @@
       }
     },
     {
+      "funcao": "sync-aliquota-referencia",
+      "entradas": {
+        "body": false,
+        "queryOuUrl": true,
+        "header": true
+      },
+      "validacao": {
+        "declaraSchema": true,
+        "bodyCoberto": true,
+        "semBodyDetectavel": true
+      },
+      "auth": {
+        "guards": [],
+        "quantos": 0
+      },
+      "contrato": {
+        "usa422": true,
+        "jsonMalformado": false,
+        "versionado": false
+      },
+      "testes": {
+        "existe": true,
+        "cobremInvalidJson": "sem-teste",
+        "arquivos": [
+          "__tests__/montar_test.ts"
+        ]
+      }
+    },
+    {
+      "funcao": "sync-catalogo-cclasstrib",
+      "entradas": {
+        "body": false,
+        "queryOuUrl": true,
+        "header": true
+      },
+      "validacao": {
+        "declaraSchema": true,
+        "bodyCoberto": true,
+        "semBodyDetectavel": true
+      },
+      "auth": {
+        "guards": [],
+        "quantos": 0
+      },
+      "contrato": {
+        "usa422": true,
+        "jsonMalformado": false,
+        "versionado": false
+      },
+      "testes": {
+        "existe": true,
+        "cobremInvalidJson": "sem-teste",
+        "arquivos": [
+          "__tests__/montar_test.ts"
+        ]
+      }
+    },
+    {
+      "funcao": "sync-catalogo-ncm-nbs",
+      "entradas": {
+        "body": false,
+        "queryOuUrl": true,
+        "header": true
+      },
+      "validacao": {
+        "declaraSchema": true,
+        "bodyCoberto": true,
+        "semBodyDetectavel": true
+      },
+      "auth": {
+        "guards": [],
+        "quantos": 0
+      },
+      "contrato": {
+        "usa422": true,
+        "jsonMalformado": false,
+        "versionado": false
+      },
+      "testes": {
+        "existe": true,
+        "cobremInvalidJson": "sem-teste",
+        "arquivos": [
+          "__tests__/gravar_test.ts",
+          "__tests__/montar_test.ts"
+        ]
+      }
+    },
+    {
+      "funcao": "sync-fundamentacao-legal",
+      "entradas": {
+        "body": false,
+        "queryOuUrl": true,
+        "header": true
+      },
+      "validacao": {
+        "declaraSchema": true,
+        "bodyCoberto": true,
+        "semBodyDetectavel": true
+      },
+      "auth": {
+        "guards": [],
+        "quantos": 0
+      },
+      "contrato": {
+        "usa422": true,
+        "jsonMalformado": false,
+        "versionado": false
+      },
+      "testes": {
+        "existe": true,
+        "cobremInvalidJson": "sem-teste",
+        "arquivos": [
+          "__tests__/montar_test.ts"
+        ]
+      }
+    },
+    {
       "funcao": "sync-profile-to-bitrix",
       "entradas": {
         "body": true,
@@ -2717,7 +3103,7 @@
         "header": false
       },
       "validacao": {
-        "declaraSchema": false,
+        "declaraSchema": true,
         "bodyCoberto": true,
         "semBodyDetectavel": true
       },
@@ -2733,9 +3119,11 @@
         "versionado": false
       },
       "testes": {
-        "existe": false,
+        "existe": true,
         "cobremInvalidJson": "sem-teste",
-        "arquivos": []
+        "arquivos": [
+          "index.test.ts"
+        ]
       }
     },
     {
@@ -2760,9 +3148,11 @@
         "versionado": false
       },
       "testes": {
-        "existe": false,
+        "existe": true,
         "cobremInvalidJson": "sem-teste",
-        "arquivos": []
+        "arquivos": [
+          "index.test.ts"
+        ]
       }
     },
     {
@@ -2868,9 +3258,11 @@
         "versionado": false
       },
       "testes": {
-        "existe": false,
+        "existe": true,
         "cobremInvalidJson": "sem-teste",
-        "arquivos": []
+        "arquivos": [
+          "index.test.ts"
+        ]
       }
     },
     {
@@ -2961,29 +3353,33 @@
     {
       "funcao": "whatsapp-webhook",
       "entradas": {
-        "body": true,
+        "body": false,
         "queryOuUrl": false,
-        "header": true
+        "header": false
       },
       "validacao": {
         "declaraSchema": true,
         "bodyCoberto": true,
-        "semBodyDetectavel": false
+        "semBodyDetectavel": true
       },
       "auth": {
         "guards": [],
         "quantos": 0
       },
       "contrato": {
-        "usa422": true,
-        "jsonMalformado": true,
+        "usa422": false,
+        "jsonMalformado": false,
         "versionado": true
       },
       "testes": {
         "existe": true,
-        "cobremInvalidJson": "evidenciado",
+        "cobremInvalidJson": "sem-teste",
         "arquivos": [
-          "index.test.ts"
+          "atribuicao-empresa.test.ts",
+          "compat_test.ts",
+          "index.test.ts",
+          "status-historico.test.ts",
+          "status-progresso.test.ts"
         ]
       }
     }
