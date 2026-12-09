@@ -1463,7 +1463,9 @@
   ],
   "src/components/auth/MFASettings.tsx": [
    "src/components/admin/IpMaskToggle.tsx",
+   "src/components/auth/MfaSessoesPanel.tsx",
    "src/components/auth/TwoFactorSetup.tsx",
+   "src/components/auth/WebAuthnManager.tsx",
    "src/components/ui/alert-dialog.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -1484,6 +1486,17 @@
    "src/hooks/useMFA.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts"
+  ],
+  "src/components/auth/MfaSessoesPanel.tsx": [
+   "src/components/ui/alert.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/hooks/useIpMaskPreference.ts",
+   "src/hooks/useMfaSessoes.ts",
+   "src/lib/formatters.ts",
+   "src/lib/ip-mask.ts",
+   "src/lib/passkeys/regras.ts"
   ],
   "src/components/auth/PermissionGate.hoc.tsx": [
    "src/components/auth/PermissionGate.tsx"
@@ -1521,18 +1534,19 @@
    "src/components/ui/card.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/mfa-sessoes.ts"
   ],
   "src/components/auth/WebAuthnManager.tsx": [
+   "src/components/ui/alert.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
-   "src/hooks/useAuth.tsx",
    "src/hooks/useConfirm.tsx",
-   "src/hooks/useWebAuthn.ts",
-   "src/integrations/supabase/client.ts",
-   "src/lib/formatters.ts"
+   "src/hooks/usePasskeys.ts",
+   "src/lib/formatters.ts",
+   "src/lib/passkeys/regras.ts"
   ],
   "src/components/bi/BICharts.tsx": [
    "src/components/ui/card.tsx",
@@ -2599,14 +2613,6 @@
   "src/components/conciliacao/ia/SugestoesMatchSections.types.ts": [
    "src/hooks/useConciliacaoIA.ts",
    "src/lib/ofx-parser.ts"
-  ],
-  "src/components/configuracoes/BiometricSettings.tsx": [
-   "src/components/ui/alert-dialog.tsx",
-   "src/components/ui/alert.tsx",
-   "src/components/ui/badge.tsx",
-   "src/components/ui/button.tsx",
-   "src/components/ui/card.tsx",
-   "src/hooks/useWebAuthn.ts"
   ],
   "src/components/configuracoes/CronJobsPanel.tsx": [
    "src/components/ui/alert-dialog.tsx",
@@ -8364,7 +8370,8 @@
   "src/hooks/useMFA.ts": [
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts",
-   "src/lib/logger.ts"
+   "src/lib/logger.ts",
+   "src/lib/mfa-sessoes.ts"
   ],
   "src/hooks/useManagedFilters.ts": [
    "src/hooks/useAuth.tsx",
@@ -8387,6 +8394,11 @@
   "src/hooks/useMetricasAprendizadoIA.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/formatters.ts"
+  ],
+  "src/hooks/useMfaSessoes.ts": [
+   "src/hooks/useAuth.tsx",
+   "src/integrations/supabase/client.ts",
+   "src/lib/passkeys/regras.ts"
   ],
   "src/hooks/useN8nDispatchLogs.ts": [
    "src/integrations/supabase/client.ts"
@@ -8480,6 +8492,12 @@
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
    "src/lib/logger.ts"
+  ],
+  "src/hooks/usePasskeys.ts": [
+   "src/hooks/useAuth.tsx",
+   "src/integrations/supabase/client.ts",
+   "src/lib/edge-function-error.ts",
+   "src/lib/passkeys/regras.ts"
   ],
   "src/hooks/usePdfTributario.ts": [
    "src/integrations/supabase/client.ts",
@@ -9031,6 +9049,10 @@
   "src/lib/lancamentos-csv-importer.ts": [
    "src/hooks/usePlanoContas.ts",
    "src/lib/formatters.ts"
+  ],
+  "src/lib/mfa-sessoes.ts": [
+   "src/lib/edge-function-error.ts",
+   "src/lib/logger.ts"
   ],
   "src/lib/navigation.ts": [
    "src/hooks/useAuth.tsx"
@@ -10334,12 +10356,12 @@
   "src/pages/Configuracoes.tsx": [
    "src/components/admin/CronJobsStatus.tsx",
    "src/components/api/DocumentacaoAPI.tsx",
+   "src/components/auth/WebAuthnManager.tsx",
    "src/components/cobranca/ReguaCobrancaConfig.tsx",
    "src/components/cobranca/ReguaEtapasEditor.tsx",
    "src/components/comprovantes/ComprovanteOCR.tsx",
    "src/components/conciliacao/ConfiguracaoConciliacaoPanel.tsx",
    "src/components/conciliacao/RegrasConciliacaoPanel.tsx",
-   "src/components/configuracoes/BiometricSettings.tsx",
    "src/components/configuracoes/CronJobsPanel.tsx",
    "src/components/configuracoes/NotificacoesPreferencias.tsx",
    "src/components/configuracoes/RegrasDuplicidadeTab.tsx",
@@ -12668,6 +12690,9 @@
    "supabase/functions/_shared/observability.ts",
    "supabase/functions/_shared/zod.ts"
   ],
+  "supabase/functions/_shared/webauthn-challenges.ts": [
+   "supabase/functions/_shared/webauthn-regras.ts"
+  ],
   "supabase/functions/_shared/webhook-pipeline.ts": [
    "supabase/functions/_shared/contract-response.ts",
    "supabase/functions/_shared/rate-limit.ts"
@@ -13353,6 +13378,18 @@
   "supabase/functions/mcp-query/sql-policy.ts": [
    "supabase/functions/_shared/sql-write-guard.ts"
   ],
+  "supabase/functions/mfa-sessoes/index.ts": [
+   "supabase/functions/_shared/auth-guard.ts",
+   "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/edge-observability.ts",
+   "supabase/functions/_shared/http-errors.ts",
+   "supabase/functions/_shared/validation.ts",
+   "supabase/functions/_shared/webauthn-regras.ts",
+   "supabase/functions/mfa-sessoes/schema.ts"
+  ],
+  "supabase/functions/mfa-sessoes/schema.ts": [
+   "supabase/functions/_shared/zod.ts"
+  ],
   "supabase/functions/monitor-health/index.ts": [
    "supabase/functions/_shared/auth-guard.ts",
    "supabase/functions/_shared/cors.ts",
@@ -13802,6 +13839,32 @@
    "supabase/functions/_shared/edge-observability.ts",
    "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts"
+  ],
+  "supabase/functions/webauthn-autenticacao/index.ts": [
+   "supabase/functions/_shared/auth-guard.ts",
+   "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/edge-observability.ts",
+   "supabase/functions/_shared/http-errors.ts",
+   "supabase/functions/_shared/validation.ts",
+   "supabase/functions/_shared/webauthn-challenges.ts",
+   "supabase/functions/_shared/webauthn-regras.ts",
+   "supabase/functions/webauthn-autenticacao/schema.ts"
+  ],
+  "supabase/functions/webauthn-autenticacao/schema.ts": [
+   "supabase/functions/_shared/zod.ts"
+  ],
+  "supabase/functions/webauthn-registro/index.ts": [
+   "supabase/functions/_shared/auth-guard.ts",
+   "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/edge-observability.ts",
+   "supabase/functions/_shared/http-errors.ts",
+   "supabase/functions/_shared/validation.ts",
+   "supabase/functions/_shared/webauthn-challenges.ts",
+   "supabase/functions/_shared/webauthn-regras.ts",
+   "supabase/functions/webauthn-registro/schema.ts"
+  ],
+  "supabase/functions/webauthn-registro/schema.ts": [
+   "supabase/functions/_shared/zod.ts"
   ],
   "supabase/functions/webhook-replay/index.ts": [
    "supabase/functions/_shared/contract-response.ts",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a0511fdbfe05a60cdd3eee5d4079050ce0181744",
+  "sha": "74fdca0542fcac95ad8fd5ffe56cab5eb3e2f3cb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-09 10:58 UTC",
-  "files_total": 4975,
-  "code_files": 4476,
-  "code_lines": 641159
+  "generated_at": "2026-12-09 11:25 UTC",
+  "files_total": 4999,
+  "code_files": 4500,
+  "code_lines": 643779
  },
  "version": "1.3.2",
- "facts_hash": "f7b96b110b45abd0",
+ "facts_hash": "b7365f4917426fc7",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -341,9 +341,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1629,
-   ".tsx": 1399,
-   ".sql": 1303,
+   ".ts": 1648,
+   ".tsx": 1403,
+   ".sql": 1304,
    ".mjs": 83,
    ".py": 46,
    ".js": 16,
@@ -28278,46 +28278,46 @@
       "src": "supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql"
      },
      {
-      "name": "backed_up",
-      "type": "boolean | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
       "name": "counter",
-      "type": "number not null",
+      "type": "bigint NOT NULL DEFAULT 0",
       "fk": "",
       "generated": "",
-      "src": "src/integrations/supabase/types.ts"
+      "src": "supabase/migrations/20261214120700_passkeys_mfa_so_servidor_escreve.sql"
      },
      {
       "name": "device_type",
-      "type": "string | null",
+      "type": "text",
       "fk": "",
       "generated": "",
-      "src": "src/integrations/supabase/types.ts"
+      "src": "supabase/migrations/20261214120700_passkeys_mfa_so_servidor_escreve.sql"
      },
      {
-      "name": "friendly_name",
-      "type": "string | null",
+      "name": "backed_up",
+      "type": "boolean DEFAULT false",
       "fk": "",
       "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "last_used_at",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
+      "src": "supabase/migrations/20261214120700_passkeys_mfa_so_servidor_escreve.sql"
      },
      {
       "name": "transports",
-      "type": "string[] | null",
+      "type": "text[]",
       "fk": "",
       "generated": "",
-      "src": "src/integrations/supabase/types.ts"
+      "src": "supabase/migrations/20261214120700_passkeys_mfa_so_servidor_escreve.sql"
+     },
+     {
+      "name": "friendly_name",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214120700_passkeys_mfa_so_servidor_escreve.sql"
+     },
+     {
+      "name": "last_used_at",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214120700_passkeys_mfa_so_servidor_escreve.sql"
      }
     ],
     "constraints": [
@@ -57318,6 +57318,7 @@
    "supabase/migrations/20261214100500_registrar_evento_cobranca_escopo_empresa.sql",
    "supabase/migrations/20261214110000_copia_dispositivos_conhecidos_para_user_devices.sql",
    "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql",
+   "supabase/migrations/20261214120700_passkeys_mfa_so_servidor_escreve.sql",
    "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
@@ -66931,6 +66932,30 @@
    },
    {
     "kind": "revoke",
+    "privs": "insert, update",
+    "object": "user_passkeys",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261214120700_passkeys_mfa_so_servidor_escreve.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "webauthn_challenges",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261214120700_passkeys_mfa_so_servidor_escreve.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert, update",
+    "object": "mfa_sessions",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261214120700_passkeys_mfa_so_servidor_escreve.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "all",
     "object": "run_daily_cleanup_with_logging",
     "objkind": "function",
@@ -70023,8 +70048,8 @@
      "templates_cobranca",
      "transacoes_bancarias",
      "user_empresas",
-     "user_preferences",
-     "webauthn_credentials"
+     "user_passkeys",
+     "user_preferences"
     ],
     "invokes_transitive": [
      "analyze-document",
@@ -70043,7 +70068,7 @@
      "registrar_evento_cobranca",
      "toggle_cron_job"
     ],
-    "deps_count": 99
+    "deps_count": 101
    },
    {
     "path": "/configuracoes/privacidade",
@@ -70517,11 +70542,11 @@
      "audit_logs",
      "frontend_error_logs",
      "frontend_performance_logs",
-     "webauthn_credentials"
+     "user_passkeys"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 30
+    "deps_count": 31
    },
    {
     "path": "/movimentacoes",
@@ -70771,6 +70796,7 @@
      "geo_blocks",
      "ip_whitelist",
      "login_attempts",
+     "mfa_sessions",
      "new_device_alerts",
      "permissions",
      "profiles",
@@ -70780,6 +70806,7 @@
      "security_audit_logs",
      "security_settings",
      "user_devices",
+     "user_passkeys",
      "user_sessions"
     ],
     "invokes_transitive": [
@@ -70788,7 +70815,7 @@
      "validate-ip-geo"
     ],
     "rpc_transitive": [],
-    "deps_count": 67
+    "deps_count": 74
    },
    {
     "path": "/status",
@@ -72904,6 +72931,29 @@
     "idempotency": false
    },
    {
+    "name": "mfa-sessoes",
+    "file": "supabase/functions/mfa-sessoes/index.ts",
+    "methods": [
+     "OPTIONS"
+    ],
+    "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
+    "tables": [
+     "edge_function_logs",
+     "integration_secrets",
+     "mfa_sessions",
+     "user_empresas",
+     "user_roles"
+    ],
+    "env": [],
+    "external": [],
+    "invokes": [],
+    "doc": "============================================ Edge Function: mfa-sessoes Registra em mfa_sessions a verificação TOTP (Supabase Auth MFA) que o usuário acabou de concluir. O servidor não confia no cliente: exige que o JWT esteja em aal2 com um TOTP recente na claim `amr`, e que o fator informado seja …",
+    "errors": [],
+    "side_effects": [],
+    "webhook_events": [],
+    "idempotency": true
+   },
+   {
     "name": "monitor-health",
     "file": "supabase/functions/monitor-health/index.ts",
     "methods": [
@@ -74159,6 +74209,54 @@
     "side_effects": [],
     "webhook_events": [],
     "idempotency": false
+   },
+   {
+    "name": "webauthn-autenticacao",
+    "file": "supabase/functions/webauthn-autenticacao/index.ts",
+    "methods": [
+     "OPTIONS"
+    ],
+    "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
+    "tables": [
+     "edge_function_logs",
+     "integration_secrets",
+     "user_empresas",
+     "user_passkeys",
+     "user_roles",
+     "webauthn_challenges"
+    ],
+    "env": [],
+    "external": [],
+    "invokes": [],
+    "doc": "============================================ Edge Function: webauthn-autenticacao Confirma, no servidor, a posse de uma passkey já cadastrada pelo usuário logado: acao=opcoes → gera o desafio (5 min, uso único) com as passkeys do usuário acao=verificar → consome o desafio, valida a assinatura e o co …",
+    "errors": [],
+    "side_effects": [],
+    "webhook_events": [],
+    "idempotency": false
+   },
+   {
+    "name": "webauthn-registro",
+    "file": "supabase/functions/webauthn-registro/index.ts",
+    "methods": [
+     "OPTIONS"
+    ],
+    "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
+    "tables": [
+     "edge_function_logs",
+     "integration_secrets",
+     "user_empresas",
+     "user_passkeys",
+     "user_roles",
+     "webauthn_challenges"
+    ],
+    "env": [],
+    "external": [],
+    "invokes": [],
+    "doc": "============================================ Edge Function: webauthn-registro Cadastro de passkeys (WebAuthn) do usuário logado, em duas etapas: acao=opcoes → gera o desafio, grava em webauthn_challenges (5 min, uso único) acao=verificar → consome o desafio, valida a atestação e grava em user_passke …",
+    "errors": [],
+    "side_effects": [],
+    "webhook_events": [],
+    "idempotency": true
    },
    {
     "name": "webhook-replay",
@@ -76078,7 +76176,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1200,
+  "components_count": 1202,
   "hooks": [
    {
     "name": "useContacts",
@@ -77601,6 +77699,10 @@
     "file": "src/hooks/useMetricasAprendizadoIA.ts"
    },
    {
+    "name": "useMfaSessoes",
+    "file": "src/hooks/useMfaSessoes.ts"
+   },
+   {
     "name": "useN8nDispatchLogs",
     "file": "src/hooks/useN8nDispatchLogs.ts"
    },
@@ -77787,6 +77889,10 @@
    {
     "name": "usePagamentosRecorrentes",
     "file": "src/hooks/usePagamentosRecorrentes.ts"
+   },
+   {
+    "name": "usePasskeys",
+    "file": "src/hooks/usePasskeys.ts"
    },
    {
     "name": "useGerarPdfTributario",
@@ -79647,8 +79753,8 @@
   },
   {
    "module": "src/components",
-   "files": 1197,
-   "lines": 199022,
+   "files": 1199,
+   "lines": 199183,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -79704,7 +79810,6 @@
     "transacoes_bancarias",
     "transferencias",
     "verificacoes_conformidade",
-    "webauthn_credentials",
     "webhook_dlq",
     "webhook_simulation_results",
     "webhook_simulation_runs",
@@ -79939,8 +80044,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 449,
-   "lines": 65538,
+   "files": 453,
+   "lines": 66070,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -80036,6 +80141,7 @@
     "lancamentos_contabeis",
     "logs_conciliacao_retroativa",
     "metas_financeiras",
+    "mfa_sessions",
     "movimentacoes",
     "n8n_dispatch_logs",
     "negativacoes",
@@ -80115,6 +80221,7 @@
     "user_digest_preferences",
     "user_empresas",
     "user_filter_presets",
+    "user_passkeys",
     "user_preferences",
     "user_roles",
     "user_sessions",
@@ -80319,8 +80426,8 @@
   },
   {
    "module": "src/lib",
-   "files": 555,
-   "lines": 78807,
+   "files": 560,
+   "lines": 79638,
    "tables": [
     "a",
     "aliquotas_interestaduais",
@@ -80394,8 +80501,8 @@
     "magic-bytes.ts: TipoDetectado, detectarTipo, validarMagicBytes",
     "manutencao-banco.ts: PALAVRA_CONFIRMA_BACKFILL, ParticaoPreview, LinhaBackfill, confirmacaoDropValida, confirmacaoBackfillValida, retencaoMesesValida",
     "masks.ts: maskCnpjCpf, applyCnpjMask, applyPhoneMask, applyCepMask, maskPhone, unmask",
-    "navigation-intent.ts: NovoRegistroNavigationState, navegarParaNovoRegistro, deveAbrirNovoRegistro",
-    "navigation.ts: RouteMeta, ROUTE_META, getRouteMeta, getRouteLabel, getRouteMenuLabel, resolveParentRoute"
+    "mfa-sessoes.ts: registrarSessaoMfa",
+    "navigation-intent.ts: NovoRegistroNavigationState, navegarParaNovoRegistro, deveAbrirNovoRegistro"
    ],
    "docs": [
     "anomalia-routes.ts: Resolve a deep link to the underlying entity related to an anomaly. Used by the realtime drawer and inline drill-downs.",
@@ -80484,6 +80591,7 @@
     "src/lib/magic-bytes.ts",
     "src/lib/manutencao-banco.ts",
     "src/lib/masks.ts",
+    "src/lib/mfa-sessoes.ts",
     "src/lib/navigation-intent.test.ts",
     "src/lib/navigation-intent.ts",
     "src/lib/navigation.ts",
@@ -80521,8 +80629,7 @@
     "src/lib/sped-zip.ts",
     "src/lib/sso-error-messages.ts",
     "src/lib/sso-logout-url.ts",
-    "src/lib/sso-slo-audit.ts",
-    "src/lib/sso-slo-state.ts"
+    "src/lib/sso-slo-audit.ts"
    ]
   },
   {
@@ -80912,8 +81019,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 367,
-   "lines": 72863,
+   "files": 379,
+   "lines": 73916,
    "tables": [
     "acoes_recomendadas",
     "alertas",
@@ -80989,6 +81096,7 @@
     "integration_secrets",
     "lancamentos_contabeis",
     "metas_financeiras",
+    "mfa_sessions",
     "movimentacoes",
     "n8n_dispatch_logs",
     "n8n_workflow_configs",
@@ -81034,11 +81142,13 @@
     "transacoes_bancarias",
     "user_digest_preferences",
     "user_empresas",
+    "user_passkeys",
     "user_roles",
     "user_sessions",
     "vendas_recebidas",
     "verificacoes_conformidade",
     "vw_tributario_dashboard",
+    "webauthn_challenges",
     "webhook_nonce",
     "webhook_simulation_results",
     "webhook_simulation_runs",
@@ -81079,12 +81189,12 @@
     "tributario-logic.ts: RegimeTributario, AnexoSimples, PeriodicidadeApuracao, FaturamentoMes, FolhaMes, ParametrosSimulacao",
     "validation.ts: buildCorsHeaders, validatePayload, parseJsonBody, createErrorResponse, isWebhookProcessed, WebhookIdempotencySchema",
     "versioned-contract.ts: CONTRACT_VERSION_HEADER, SUPPORTED_CONTRACT_VERSIONS, ContractVersion, DEPRECACAO_V1_PADRAO, VersionedContractResult, ContractSpec",
+    "webauthn-challenges.ts: limparChallengesVencidos, guardarChallenge, consumirChallenge",
+    "webauthn-regras.ts: TipoChallenge, CHALLENGE_TTL_MS, MAX_PASSKEYS_POR_USUARIO, NOME_PASSKEY_MAX, NOME_PASSKEY_PADRAO, MFA_SESSAO_TTL_HORAS",
     "webhook-auth.ts: WebhookAuthOk, WebhookAuthFail, WebhookAuthResult, resolveSecret, JANELA_TIMESTAMP_MS, modoLegadoPermitido",
     "webhook-idempotency.ts: WebhookClaim, WebhookFailureResult, serviceClient, claimWebhook, markSuccess, markFailure",
     "webhook-pipeline.ts: WebhookPipelineSpec, WebhookPipelineResult, respostaJsonMalformado, webhookPipeline, rateLimitPorIp",
-    "zod-json-schema.ts: JsonSchema, zodParaJsonSchema",
-    "assinatura.ts: OrigemChave, ChaveAssinatura, resolverChaveAssinatura",
-    "cnpja.ts: DadosCnpja, normalizarRetornoCnpja, ResultadoCnpja, consultarCnpjInterno"
+    "zod-json-schema.ts: JsonSchema, zodParaJsonSchema"
    ],
    "docs": [
     "alertas-integracao.ts: Destino (empresa, dono) dos alertas de integracao, compartilhado entre bling-webhook, bling-proxy e bitrix24-sync (etapa 067, movido ao _shared na 077). As Edge Functions rodam com service_role, que ignora RLS na escrita. `alertas.user_id` e NOT NULL DEFAULT uid(); insert com service_role manda uid( …",
@@ -81097,6 +81207,7 @@
    "deps": [
     "https:",
     "jsr:@std",
+    "npm:@simplewebauthn",
     "npm:@supabase",
     "npm:jspdf-autotable@3.8.2",
     "npm:jspdf@2.5.1",
@@ -81168,6 +81279,9 @@
     "supabase/functions/_shared/validation_test.ts",
     "supabase/functions/_shared/versioned-contract.ts",
     "supabase/functions/_shared/versioned-contract_test.ts",
+    "supabase/functions/_shared/webauthn-challenges.ts",
+    "supabase/functions/_shared/webauthn-regras.ts",
+    "supabase/functions/_shared/webauthn-regras_test.ts",
     "supabase/functions/_shared/webhook-auth.ts",
     "supabase/functions/_shared/webhook-auth_test.ts",
     "supabase/functions/_shared/webhook-idempotency.ts",
@@ -81184,16 +81298,13 @@
     "supabase/functions/_shared/nfe/ibscbs.ts",
     "supabase/functions/_shared/nfe/itens.ts",
     "supabase/functions/_shared/nfe/xml-storage.ts",
-    "supabase/functions/_shared/nfe/xml-storage_test.ts",
-    "supabase/functions/_shared/nfe/__tests__/ibscbs_test.ts",
-    "supabase/functions/_shared/nfe/__tests__/itens_test.ts",
-    "supabase/functions/_shared/obrigacoes/alertas.ts"
+    "supabase/functions/_shared/nfe/xml-storage_test.ts"
    ]
   },
   {
    "module": "supabase/migrations",
-   "files": 1217,
-   "lines": 97279,
+   "files": 1218,
+   "lines": 97322,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -82891,6 +83002,15 @@
      "src/hooks/useMetasFinanceiras.ts"
     ]
    },
+   "mfa_sessions": {
+    "select": [
+     "src/hooks/useMfaSessoes.ts",
+     "supabase/functions/mfa-sessoes/index.ts"
+    ],
+    "ref": [
+     "supabase/functions/mfa-sessoes/index.ts"
+    ]
+   },
    "movimentacoes": {
     "select": [
      "src/hooks/useAnomaliaDetalhe.ts",
@@ -84052,6 +84172,23 @@
      "src/hooks/useFilterPresets.ts"
     ]
    },
+   "user_passkeys": {
+    "select": [
+     "src/hooks/usePasskeys.ts",
+     "supabase/functions/webauthn-autenticacao/index.ts",
+     "supabase/functions/webauthn-registro/index.ts"
+    ],
+    "update": [
+     "src/hooks/usePasskeys.ts",
+     "supabase/functions/webauthn-autenticacao/index.ts"
+    ],
+    "delete": [
+     "src/hooks/usePasskeys.ts"
+    ],
+    "insert": [
+     "supabase/functions/webauthn-registro/index.ts"
+    ]
+   },
    "user_preferences": {
     "select": [
      "src/hooks/usePreferenciasSistema.ts"
@@ -84199,19 +84336,28 @@
      "supabase/migrations/20261118000000_versiona_vw_webhooks_recentes.sql"
     ]
    },
+   "webauthn_challenges": {
+    "delete": [
+     "supabase/functions/_shared/webauthn-challenges.ts"
+    ],
+    "insert": [
+     "supabase/functions/_shared/webauthn-challenges.ts"
+    ],
+    "select": [
+     "supabase/functions/_shared/webauthn-challenges.ts"
+    ]
+   },
    "webauthn_credentials": {
     "select": [
-     "src/components/auth/WebAuthnManager.tsx",
-     "src/hooks/useWebAuthn.ts"
-    ],
-    "delete": [
-     "src/components/auth/WebAuthnManager.tsx",
      "src/hooks/useWebAuthn.ts"
     ],
     "insert": [
      "src/hooks/useWebAuthn.ts"
     ],
     "update": [
+     "src/hooks/useWebAuthn.ts"
+    ],
+    "delete": [
      "src/hooks/useWebAuthn.ts"
     ]
    },
@@ -85107,6 +85253,17 @@
     "id",
     "mes"
    ],
+   "mfa_sessions": [
+    "created_at",
+    "expires_at",
+    "factor_id",
+    "id",
+    "ip_address",
+    "user_agent",
+    "user_id",
+    "verified",
+    "verified_at"
+   ],
    "movimentacoes": [
     "centro_custo_id",
     "data_movimentacao",
@@ -85731,6 +85888,17 @@
     "id",
     "user_id"
    ],
+   "user_passkeys": [
+    "counter",
+    "created_at",
+    "credential_id",
+    "friendly_name",
+    "id",
+    "last_used_at",
+    "public_key",
+    "transports",
+    "user_id"
+   ],
    "user_preferences": [
     "key",
     "payload",
@@ -85764,11 +85932,14 @@
     "ano",
     "empresa_id"
    ],
+   "webauthn_challenges": [
+    "challenge",
+    "expires_at",
+    "type",
+    "user_id"
+   ],
    "webauthn_credentials": [
-    "created_at",
     "credential_id",
-    "device_name",
-    "id",
     "user_id"
    ],
    "webhook_dlq": [
@@ -87236,7 +87407,6 @@
    "frontend_error_silence_digest_log",
    "job",
    "job_run_details",
-   "mfa_sessions",
    "outbox",
    "outbox_entregas",
    "pagamento_solicitado_parcelas",
@@ -87256,8 +87426,6 @@
    "tarefa_quadros",
    "tarefas",
    "user_onboarding_progress",
-   "user_passkeys",
-   "webauthn_challenges",
    "webhook_events"
   ],
   "columns_unknown": [
@@ -88423,6 +88591,14 @@
     "chain": []
    },
    {
+    "file": "supabase/functions/mfa-sessoes/schema.ts",
+    "name": "RequestSchema",
+    "kind": "object",
+    "body": "{ acao: z.literal('registrar'), factor_id: z.string().uuid(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
     "file": "supabase/functions/monitorar-erros-frontend/index.ts",
     "name": "BodySchema",
     "kind": "object",
@@ -88797,6 +88973,38 @@
     "name": "_ConfFiscalSchema",
     "kind": "object",
     "body": "{ empresa_id: z.string().uuid(), periodo: z .string() .regex(/^\\d{4}-\\d{2}$/) .optional(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/webauthn-autenticacao/schema.ts",
+    "name": "RespostaAutenticacaoSchema",
+    "kind": "object",
+    "body": "{ id: z.string().min(1).max(1024), rawId: z.string().min(1).max(1024), type: z.literal('public-key'), authenticatorAttachment: z.string().max(40).nullish(), clientExtensionResults: z.record(z.unknown()), response: z .object({ clientDataJSON: z.string().min(1).max(8192), authenticatorData: z.string().min(1).max(8192), signature: z.string().min(1).max(8192), userHandle: z.string().max(1024).nullish(), }) .passthrough(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/webauthn-autenticacao/schema.ts",
+    "name": "RequestSchema",
+    "kind": "discriminatedUnion",
+    "body": "'acao', [ z.object({ acao: z.literal('opcoes') }), z.object({ acao: z.literal('verificar'), resposta: RespostaAutenticacaoSchema }), ]",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/webauthn-registro/schema.ts",
+    "name": "RespostaRegistroSchema",
+    "kind": "object",
+    "body": "{ id: z.string().min(1).max(1024), rawId: z.string().min(1).max(1024), type: z.literal('public-key'), authenticatorAttachment: z.string().max(40).nullish(), clientExtensionResults: z.record(z.unknown()), response: z .object({ clientDataJSON: z.string().min(1).max(8192), attestationObject: z.string().min(1).max(65536), transports: z.array(z.string().max(30)).max(10).optional(), }) .passthrough(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/webauthn-registro/schema.ts",
+    "name": "RequestSchema",
+    "kind": "discriminatedUnion",
+    "body": "'acao', [ z.object({ acao: z.literal('opcoes') }), z.object({ acao: z.literal('verificar'), nome: z.string().max(200).optional(), resposta: RespostaRegistroSchema, }), ]",
     "refines": [],
     "chain": []
    },
@@ -90744,6 +90952,16 @@
     "values": "'v1', 'v2'"
    },
    {
+    "file": "supabase/functions/_shared/webauthn-regras.ts",
+    "name": "TipoChallenge",
+    "values": "registration | authentication"
+   },
+   {
+    "file": "supabase/functions/_shared/webauthn-regras.ts",
+    "name": "MotivoChallengeRecusado",
+    "values": "nao_encontrado | tipo_incorreto | usuario_incorreto | expirado"
+   },
+   {
     "file": "supabase/functions/_shared/contador/assinatura.ts",
     "name": "OrigemChave",
     "values": "dedicada | jwt_legado | ausente"
@@ -91827,6 +92045,10 @@
     "msg": " className="
    },
    {
+    "file": "src/components/auth/MfaSessoesPanel.tsx",
+    "msg": ";\nimport { useMfaSessoes } from "
+   },
+   {
     "file": "src/components/auth/PermissionGate.tsx",
     "msg": ";\nimport { ShieldX } from "
    },
@@ -91856,11 +92078,7 @@
    },
    {
     "file": "src/components/auth/WebAuthnManager.tsx",
-    "msg": "Erro ao remover passkey"
-   },
-   {
-    "file": "src/components/auth/WebAuthnManager.tsx",
-    "msg": "Informe um nome para o dispositivo"
+    "msg": ";\nimport {\n  Dialog,\n  DialogContent,\n  DialogHeader,\n  DialogTitle,\n  DialogDescription,\n} from "
    },
    {
     "file": "src/components/boletos/NovoBoletoForm.tsx",
@@ -93945,6 +94163,14 @@
    {
     "file": "src/hooks/usePagamentosRecorrentes.ts",
     "msg": "Usuário não autenticado"
+   },
+   {
+    "file": "src/hooks/usePasskeys.ts",
+    "msg": "Este navegador não suporta passkeys."
+   },
+   {
+    "file": "src/hooks/usePasskeys.ts",
+    "msg": "O dispositivo não devolveu a passkey."
    },
    {
     "file": "src/hooks/usePdfTributario.ts",
@@ -98135,6 +98361,10 @@
     "text": "ambiente um token de convite NÃO pode nascer de PRNG fraco — falha"
    },
    {
+    "file": "src/lib/passkeys/regras.ts",
+    "text": "As regras que o servidor impõe (desafio, contador, limite) ficam em"
+   },
+   {
     "file": "src/lib/reforma-tributaria/base-calculo.ts",
     "text": "− vPIS − vCOFINS (apenas 2026, art. 348 LC 214/2025 — ano-teste)"
    },
@@ -99295,6 +99525,18 @@
     "text": "Limite adicionado como mitigação GHSA-mrhx-c7xc-m3w5 (zod v3 DoS por array)."
    },
    {
+    "file": "supabase/functions/_shared/webauthn-regras.ts",
+    "text": "* Regras de negócio:"
+   },
+   {
+    "file": "supabase/functions/_shared/webauthn-regras.ts",
+    "text": "- o desafio (challenge) expira em minutos e é de uso único;"
+   },
+   {
+    "file": "supabase/functions/_shared/webauthn-regras.ts",
+    "text": "- o usuário tem no máximo MAX_PASSKEYS_POR_USUARIO passkeys;"
+   },
+   {
     "file": "supabase/functions/_shared/webhook-auth.ts",
     "text": "Tabela indisponível não pode virar bypass — cai para o env abaixo."
    },
@@ -100397,6 +100639,14 @@
    {
     "file": "supabase/functions/validate-ip-geo/index.ts",
     "text": "A função retorna false apenas quando existe pelo menos uma regra ativa"
+   },
+   {
+    "file": "supabase/functions/webauthn-registro/index.ts",
+    "text": "A validação criptográfica é do @simplewebauthn/server; as regras de desafio,"
+   },
+   {
+    "file": "supabase/functions/webauthn-registro/index.ts",
+    "text": "limite e nome ficam em _shared/webauthn-regras.ts (puras e testadas)."
    },
    {
     "file": "supabase/functions/webhook-retry-worker/index.ts",
@@ -113466,7 +113716,12 @@
    {
     "table": "user_passkeys",
     "column": "counter",
-    "rule": "obrigatório"
+    "rule": "default 0"
+   },
+   {
+    "table": "user_passkeys",
+    "column": "backed_up",
+    "rule": "default false"
    },
    {
     "table": "user_passkeys",
@@ -116999,6 +117254,21 @@
     "file": "supabase/functions/_shared/versioned-contract_test.ts",
     "name": "SUNSET_V1",
     "value": "'2027-01-31T00:00:00Z'"
+   },
+   {
+    "file": "supabase/functions/_shared/webauthn-regras.ts",
+    "name": "CHALLENGE_TTL_MS",
+    "value": "5"
+   },
+   {
+    "file": "supabase/functions/_shared/webauthn-regras.ts",
+    "name": "MFA_SESSAO_TTL_HORAS",
+    "value": "8"
+   },
+   {
+    "file": "supabase/functions/_shared/webauthn-regras.ts",
+    "name": "MFA_VERIFICACAO_JANELA_MS",
+    "value": "5"
    },
    {
     "file": "supabase/functions/_shared/webhook-auth.ts",
@@ -128120,6 +128390,30 @@
     "kind": "compara"
    },
    {
+    "file": "src/lib/passkeys/regras.ts",
+    "field": "type",
+    "value": "public-key",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/passkeys/regras.ts",
+    "field": "type",
+    "value": "public-key",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/passkeys/regras.ts",
+    "field": "type",
+    "value": "public-key",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/passkeys/regras.ts",
+    "field": "type",
+    "value": "public-key",
+    "kind": "escreve"
+   },
+   {
     "file": "src/lib/pdf-generator/benchmarking.ts",
     "field": "status",
     "value": "ok",
@@ -130790,6 +131084,48 @@
     "kind": "escreve"
    },
    {
+    "file": "supabase/functions/_shared/webauthn-regras_test.ts",
+    "field": "type",
+    "value": "registration",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/webauthn-regras_test.ts",
+    "field": "tipo",
+    "value": "registration",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/webauthn-regras_test.ts",
+    "field": "tipo",
+    "value": "registration",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/webauthn-regras_test.ts",
+    "field": "type",
+    "value": "authentication",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/webauthn-regras_test.ts",
+    "field": "tipo",
+    "value": "registration",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/webauthn-regras_test.ts",
+    "field": "tipo",
+    "value": "registration",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/webauthn-regras_test.ts",
+    "field": "tipo",
+    "value": "authentication",
+    "kind": "escreve"
+   },
+   {
     "file": "supabase/functions/_shared/zod-json-schema.ts",
     "field": "type",
     "value": "null",
@@ -133136,6 +133472,12 @@
     "kind": "compara"
    },
    {
+    "file": "supabase/functions/mfa-sessoes/index.ts",
+    "field": "status",
+    "value": "verified",
+    "kind": "compara"
+   },
+   {
     "file": "supabase/functions/monitor-health/index.ts",
     "field": "tipo",
     "value": "monitor_health",
@@ -133848,6 +134190,30 @@
     "field": "status",
     "value": "pago",
     "kind": "filtra"
+   },
+   {
+    "file": "supabase/functions/webauthn-autenticacao/index.ts",
+    "field": "tipo",
+    "value": "authentication",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/webauthn-autenticacao/index.ts",
+    "field": "tipo",
+    "value": "authentication",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/webauthn-registro/index.ts",
+    "field": "tipo",
+    "value": "registration",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/webauthn-registro/index.ts",
+    "field": "tipo",
+    "value": "registration",
+    "kind": "escreve"
    },
    {
     "file": "supabase/functions/webhook-simulator/contract_test.ts",
@@ -134836,6 +135202,12 @@
     "body": "queryClient.invalidateQueries({ queryKey: CHAVE });"
    },
    {
+    "file": "src/hooks/usePasskeys.ts",
+    "name": "invalidar",
+    "params": "",
+    "body": "queryClient.invalidateQueries({ queryKey: chave });"
+   },
+   {
     "file": "src/hooks/usePerDcomp.ts",
     "name": "calcularValorAtualizado",
     "params": "valorOriginal: number, dataOrigem: Date",
@@ -135470,6 +135842,12 @@
     "name": "calcularExpiracao",
     "params": "agora: Date, dias = DIAS_VALIDADE_CONVITE",
     "body": "const expira = new Date(agora.getTime()); expira.setUTCDate(expira.getUTCDate() + dias); return expira;"
+   },
+   {
+    "file": "src/lib/passkeys/regras.ts",
+    "name": "validarNomePasskey",
+    "params": "nome: string",
+    "body": "const limpo = nome.trim(); if (limpo.length === 0) return 'Informe um nome para identificar este dispositivo.'; if (limpo.length > NOME_PASSKEY_MAX) { return `O nome pode ter no máximo ${NOME_PASSKEY_MAX} caracteres.`; } return null;"
    },
    {
     "file": "src/lib/pdf-generator/benchmarking.ts",
@@ -136316,6 +136694,18 @@
     "name": "depoisDoSunset",
     "params": "",
     "body": "Date.parse(SUNSET_V1);"
+   },
+   {
+    "file": "supabase/functions/_shared/webauthn-regras.ts",
+    "name": "validarChallengeConsumido",
+    "params": "registro: ChallengeArmazenado | null | undefined, esperado: { tipo: TipoChallenge; userId: string }, agora: Date",
+    "body": "ok: true"
+   },
+   {
+    "file": "supabase/functions/_shared/webauthn-regras.ts",
+    "name": "validarContador",
+    "params": "armazenado: number, informado: number",
+    "body": "ok: true; novo: number"
    },
    {
     "file": "supabase/functions/_shared/webhook-auth.ts",
@@ -137346,6 +137736,22 @@
     "line": "\"DELETE FROM public.alertas WHERE user_id = 42 AND created_at < now() - interval '90 days'\","
    },
    {
+    "file": "supabase/functions/_shared/webauthn-regras.ts",
+    "line": "export const CHALLENGE_TTL_MS = 5 * 60 * 1000;"
+   },
+   {
+    "file": "supabase/functions/_shared/webauthn-regras.ts",
+    "line": "export const MFA_VERIFICACAO_JANELA_MS = 5 * 60 * 1000;"
+   },
+   {
+    "file": "supabase/functions/_shared/webauthn-regras.ts",
+    "line": "return new Date(verificadoEm.getTime() + MFA_SESSAO_TTL_HORAS * 60 * 60 * 1000);"
+   },
+   {
+    "file": "supabase/functions/_shared/webauthn-regras_test.ts",
+    "line": "assertEquals(avaliarVerificacaoMfa({ aal: 'aal2', totpEm: t - 60 * 60 * 1000 }, AGORA), {"
+   },
+   {
     "file": "supabase/functions/_shared/webhook-auth.ts",
     "line": "export const JANELA_TIMESTAMP_MS = 5 * 60 * 1000;"
    },
@@ -137456,6 +137862,14 @@
    {
     "file": "supabase/functions/validate-ip-geo/index.ts",
     "line": "const t = setTimeout(() => ctrl.abort(), 2500);"
+   },
+   {
+    "file": "supabase/functions/webauthn-autenticacao/index.ts",
+    "line": "timeout: 60_000,"
+   },
+   {
+    "file": "supabase/functions/webauthn-registro/index.ts",
+    "line": "timeout: 60_000,"
    },
    {
     "file": "supabase/functions/whatsapp-ia-proativo/index.ts",
@@ -141074,6 +141488,22 @@
     "name": "mostra a seleção quando não há vínculo ativo"
    },
    {
+    "file": "src/components/auth/__tests__/MfaSessoesPanel.test.tsx",
+    "name": "MfaSessoesPanel"
+   },
+   {
+    "file": "src/components/auth/__tests__/MfaSessoesPanel.test.tsx",
+    "name": "sem registros: explica quando a verificação aparece"
+   },
+   {
+    "file": "src/components/auth/__tests__/MfaSessoesPanel.test.tsx",
+    "name": "mostra sessão ativa com prazo e as expiradas em "
+   },
+   {
+    "file": "src/components/auth/__tests__/MfaSessoesPanel.test.tsx",
+    "name": "erro de leitura não vira "
+   },
+   {
     "file": "src/components/auth/__tests__/ProtectedRoute.mfa.test.tsx",
     "name": "ProtectedRoute + n?vel de garantia"
    },
@@ -141136,6 +141566,42 @@
    {
     "file": "src/components/auth/__tests__/ProtectedRoute.redirect.test.tsx",
     "name": "com sessão não redireciona e renderiza a rota"
+   },
+   {
+    "file": "src/components/auth/__tests__/WebAuthnManager.test.tsx",
+    "name": "WebAuthnManager"
+   },
+   {
+    "file": "src/components/auth/__tests__/WebAuthnManager.test.tsx",
+    "name": "lista a passkey com tipo e "
+   },
+   {
+    "file": "src/components/auth/__tests__/WebAuthnManager.test.tsx",
+    "name": "sem passkeys: mostra o estado vazio e desabilita o teste"
+   },
+   {
+    "file": "src/components/auth/__tests__/WebAuthnManager.test.tsx",
+    "name": "erro de leitura mostra alerta com nova tentativa (e não a lista vazia)"
+   },
+   {
+    "file": "src/components/auth/__tests__/WebAuthnManager.test.tsx",
+    "name": "cadastrar: exige nome e dispara o cadastro com o nome informado"
+   },
+   {
+    "file": "src/components/auth/__tests__/WebAuthnManager.test.tsx",
+    "name": "cadastrar: erro do navegador/servidor vira toast traduzido e mantém o diálogo"
+   },
+   {
+    "file": "src/components/auth/__tests__/WebAuthnManager.test.tsx",
+    "name": "renomear: envia id e novo nome"
+   },
+   {
+    "file": "src/components/auth/__tests__/WebAuthnManager.test.tsx",
+    "name": "testar: aciona a verificação no servidor"
+   },
+   {
+    "file": "src/components/auth/__tests__/WebAuthnManager.test.tsx",
+    "name": "navegador sem WebAuthn: avisa e bloqueia o cadastro"
    },
    {
     "file": "src/components/bling/__tests__/ProdutoCclasstribDialog.unificar.test.tsx",
@@ -149002,6 +149468,22 @@
     "name": "não tenta rollback quando o próprio cabeçalho não foi criado"
    },
    {
+    "file": "src/hooks/__tests__/useMFA.sessao-mfa.test.tsx",
+    "name": "useMFA registra a sessão MFA após verificar"
+   },
+   {
+    "file": "src/hooks/__tests__/useMFA.sessao-mfa.test.tsx",
+    "name": "verifyCode (login): registra o fator verificado"
+   },
+   {
+    "file": "src/hooks/__tests__/useMFA.sessao-mfa.test.tsx",
+    "name": "verifyCode com código inválido não registra nada"
+   },
+   {
+    "file": "src/hooks/__tests__/useMFA.sessao-mfa.test.tsx",
+    "name": "verifyEnrollment (ativação do 2FA): registra o fator recém-ativado"
+   },
+   {
     "file": "src/hooks/__tests__/useManifestarNfe.motivo.test.tsx",
     "name": "useManifestarNfe — tradução do motivo"
    },
@@ -149196,6 +149678,62 @@
    {
     "file": "src/hooks/__tests__/useOrganizacoes.test.tsx",
     "name": "não dispara query sem usuário logado (enabled=false)"
+   },
+   {
+    "file": "src/hooks/__tests__/usePasskeys.test.tsx",
+    "name": "usePasskeys: leitura"
+   },
+   {
+    "file": "src/hooks/__tests__/usePasskeys.test.tsx",
+    "name": "lista só as passkeys do próprio usuário, da mais nova para a mais antiga"
+   },
+   {
+    "file": "src/hooks/__tests__/usePasskeys.test.tsx",
+    "name": "erro de leitura vira erro da consulta, não lista vazia"
+   },
+   {
+    "file": "src/hooks/__tests__/usePasskeys.test.tsx",
+    "name": "sem usuário logado não consulta o banco"
+   },
+   {
+    "file": "src/hooks/__tests__/usePasskeys.test.tsx",
+    "name": "usePasskeys: renomear e remover"
+   },
+   {
+    "file": "src/hooks/__tests__/usePasskeys.test.tsx",
+    "name": "renomeia só a coluna friendly_name da linha do usuário, com o nome normalizado"
+   },
+   {
+    "file": "src/hooks/__tests__/usePasskeys.test.tsx",
+    "name": "nome inválido não chega ao banco"
+   },
+   {
+    "file": "src/hooks/__tests__/usePasskeys.test.tsx",
+    "name": "remove a passkey pelo id restrito ao usuário"
+   },
+   {
+    "file": "src/hooks/__tests__/usePasskeys.test.tsx",
+    "name": "falha do banco ao remover propaga o erro"
+   },
+   {
+    "file": "src/hooks/__tests__/usePasskeys.test.tsx",
+    "name": "usePasskeys: cadastrar e testar passam pelo servidor"
+   },
+   {
+    "file": "src/hooks/__tests__/usePasskeys.test.tsx",
+    "name": "pede o desafio, aciona o navegador e envia a atestação para verificar"
+   },
+   {
+    "file": "src/hooks/__tests__/usePasskeys.test.tsx",
+    "name": "cancelamento no navegador não chega a verificar nada no servidor"
+   },
+   {
+    "file": "src/hooks/__tests__/usePasskeys.test.tsx",
+    "name": "sem suporte a WebAuthn não chama o servidor"
+   },
+   {
+    "file": "src/hooks/__tests__/usePasskeys.test.tsx",
+    "name": "testar: pede desafio, assina no dispositivo e o servidor verifica"
    },
    {
     "file": "src/hooks/__tests__/usePreferenciasSistema.test.tsx",
@@ -153242,6 +153780,18 @@
     "name": "vazio é válido (opcional)"
    },
    {
+    "file": "src/lib/__tests__/mfa-sessoes.test.ts",
+    "name": "registrarSessaoMfa"
+   },
+   {
+    "file": "src/lib/__tests__/mfa-sessoes.test.ts",
+    "name": "envia o fator verificado para a Edge Function, sem derrubar a sessão em 401"
+   },
+   {
+    "file": "src/lib/__tests__/mfa-sessoes.test.ts",
+    "name": "falha do registro nunca propaga: o MFA já foi validado pelo Auth"
+   },
+   {
     "file": "src/lib/__tests__/navigation.test.ts",
     "name": "getRouteMeta"
    },
@@ -153732,6 +154282,78 @@
    {
     "file": "src/lib/__tests__/paginar-postgrest.test.ts",
     "name": "sem contagem do servidor, para quando a pagina vem incompleta"
+   },
+   {
+    "file": "src/lib/__tests__/passkeys-regras.test.ts",
+    "name": "nome da passkey"
+   },
+   {
+    "file": "src/lib/__tests__/passkeys-regras.test.ts",
+    "name": "recusa vazio e acima do limite; aceita nome normal"
+   },
+   {
+    "file": "src/lib/__tests__/passkeys-regras.test.ts",
+    "name": "normaliza espaços e rotula passkey sem nome"
+   },
+   {
+    "file": "src/lib/__tests__/passkeys-regras.test.ts",
+    "name": "rotula o tipo conforme o autenticador"
+   },
+   {
+    "file": "src/lib/__tests__/passkeys-regras.test.ts",
+    "name": "limite de passkeys"
+   },
+   {
+    "file": "src/lib/__tests__/passkeys-regras.test.ts",
+    "name": "sessões MFA ativas"
+   },
+   {
+    "file": "src/lib/__tests__/passkeys-regras.test.ts",
+    "name": "ativa = verificada e dentro da validade"
+   },
+   {
+    "file": "src/lib/__tests__/passkeys-regras.test.ts",
+    "name": "separa ativas de anteriores preservando a ordem recebida"
+   },
+   {
+    "file": "src/lib/__tests__/passkeys-regras.test.ts",
+    "name": "tempo restante legível"
+   },
+   {
+    "file": "src/lib/__tests__/passkeys-regras.test.ts",
+    "name": "resume o dispositivo pelo user-agent"
+   },
+   {
+    "file": "src/lib/__tests__/passkeys-regras.test.ts",
+    "name": "mensagens de erro"
+   },
+   {
+    "file": "src/lib/__tests__/passkeys-regras.test.ts",
+    "name": "traduz os erros do navegador"
+   },
+   {
+    "file": "src/lib/__tests__/passkeys-regras.test.ts",
+    "name": "usa a mensagem do servidor ou um texto padrão"
+   },
+   {
+    "file": "src/lib/__tests__/passkeys-regras.test.ts",
+    "name": "conversões WebAuthn"
+   },
+   {
+    "file": "src/lib/__tests__/passkeys-regras.test.ts",
+    "name": "base64url ida e volta"
+   },
+   {
+    "file": "src/lib/__tests__/passkeys-regras.test.ts",
+    "name": "opções de criação viram buffers para o navegador"
+   },
+   {
+    "file": "src/lib/__tests__/passkeys-regras.test.ts",
+    "name": "opções de autenticação convertem desafio e credenciais permitidas"
+   },
+   {
+    "file": "src/lib/__tests__/passkeys-regras.test.ts",
+    "name": "serializa a credencial criada e a asserção para o servidor"
    },
    {
     "file": "src/lib/__tests__/plano-contas-csv-importer.test.ts",
@@ -155324,6 +155946,146 @@
    {
     "file": "src/lib/__tests__/utils.test.ts",
     "name": "condicionais"
+   },
+   {
+    "file": "src/lib/__tests__/webauthn-regras.test.ts",
+    "name": "challenge WebAuthn: expiração e uso único"
+   },
+   {
+    "file": "src/lib/__tests__/webauthn-regras.test.ts",
+    "name": "expira em minutos (5) a partir da emissão"
+   },
+   {
+    "file": "src/lib/__tests__/webauthn-regras.test.ts",
+    "name": "aceita desafio do tipo e do dono corretos dentro da validade"
+   },
+   {
+    "file": "src/lib/__tests__/webauthn-regras.test.ts",
+    "name": "recusa desafio vencido (inclusive no instante exato do vencimento)"
+   },
+   {
+    "file": "src/lib/__tests__/webauthn-regras.test.ts",
+    "name": "recusa desafio já consumido: o DELETE ... RETURNING não devolve linha no segundo uso"
+   },
+   {
+    "file": "src/lib/__tests__/webauthn-regras.test.ts",
+    "name": "recusa desafio de registro usado como autenticação (e vice-versa)"
+   },
+   {
+    "file": "src/lib/__tests__/webauthn-regras.test.ts",
+    "name": "recusa desafio emitido para outro usuário ou sem dono"
+   },
+   {
+    "file": "src/lib/__tests__/webauthn-regras.test.ts",
+    "name": "data de validade ilegível conta como expirada (falha fechada)"
+   },
+   {
+    "file": "src/lib/__tests__/webauthn-regras.test.ts",
+    "name": "contador da passkey nunca regride"
+   },
+   {
+    "file": "src/lib/__tests__/webauthn-regras.test.ts",
+    "name": "aceita contador maior e devolve o novo valor"
+   },
+   {
+    "file": "src/lib/__tests__/webauthn-regras.test.ts",
+    "name": "autenticador sem contador (0 e 0) é aceito"
+   },
+   {
+    "file": "src/lib/__tests__/webauthn-regras.test.ts",
+    "name": "recusa contador igual (resposta reapresentada) ou menor (credencial clonada)"
+   },
+   {
+    "file": "src/lib/__tests__/webauthn-regras.test.ts",
+    "name": "recusa valores inválidos"
+   },
+   {
+    "file": "src/lib/__tests__/webauthn-regras.test.ts",
+    "name": "limite e nome da passkey"
+   },
+   {
+    "file": "src/lib/__tests__/webauthn-regras.test.ts",
+    "name": "limita a quantidade de passkeys por usuário"
+   },
+   {
+    "file": "src/lib/__tests__/webauthn-regras.test.ts",
+    "name": "normaliza espaços, corta no máximo e cai no padrão quando vazio"
+   },
+   {
+    "file": "src/lib/__tests__/webauthn-regras.test.ts",
+    "name": "base64url e clientDataJSON"
+   },
+   {
+    "file": "src/lib/__tests__/webauthn-regras.test.ts",
+    "name": "ida e volta preserva os bytes (inclusive 0xFF/0xFE, que viram - e _)"
+   },
+   {
+    "file": "src/lib/__tests__/webauthn-regras.test.ts",
+    "name": "extrai o challenge do clientDataJSON"
+   },
+   {
+    "file": "src/lib/__tests__/webauthn-regras.test.ts",
+    "name": "devolve null para lixo, JSON sem challenge ou challenge absurdo"
+   },
+   {
+    "file": "src/lib/__tests__/webauthn-regras.test.ts",
+    "name": "RP ID e origem"
+   },
+   {
+    "file": "src/lib/__tests__/webauthn-regras.test.ts",
+    "name": "deriva o RP ID do hostname de uma origem permitida"
+   },
+   {
+    "file": "src/lib/__tests__/webauthn-regras.test.ts",
+    "name": "recusa origem ausente, fora da allowlist ou malformada"
+   },
+   {
+    "file": "src/lib/__tests__/webauthn-regras.test.ts",
+    "name": "sessão MFA: só registra verificação aal2 recente"
+   },
+   {
+    "file": "src/lib/__tests__/webauthn-regras.test.ts",
+    "name": "lê aal e o TOTP mais recente da claim amr (timestamp em segundos)"
+   },
+   {
+    "file": "src/lib/__tests__/webauthn-regras.test.ts",
+    "name": "payload ausente ou sem amr não tem aal nem TOTP"
+   },
+   {
+    "file": "src/lib/__tests__/webauthn-regras.test.ts",
+    "name": "aceita aal2 com TOTP dentro da janela e devolve o instante da verificação"
+   },
+   {
+    "file": "src/lib/__tests__/webauthn-regras.test.ts",
+    "name": "recusa sessão aal1 ou sem TOTP no amr"
+   },
+   {
+    "file": "src/lib/__tests__/webauthn-regras.test.ts",
+    "name": "recusa verificação mais antiga que a janela"
+   },
+   {
+    "file": "src/lib/__tests__/webauthn-regras.test.ts",
+    "name": "nunca registra no futuro quando o relógio do Auth está adiantado"
+   },
+   {
+    "file": "src/lib/__tests__/webauthn-regras.test.ts",
+    "name": "a sessão registrada vale MFA_SESSAO_TTL_HORAS"
+   },
+   {
+    "file": "src/lib/__tests__/webauthn-regras.test.ts",
+    "name": "IP e user-agent da sessão MFA"
+   },
+   {
+    "file": "src/lib/__tests__/webauthn-regras.test.ts",
+    "name": "usa o primeiro IP válido de x-forwarded-for"
+   },
+   {
+    "file": "src/lib/__tests__/webauthn-regras.test.ts",
+    "name": "descarta valor ausente, malformado ou fora de faixa"
+   },
+   {
+    "file": "src/lib/__tests__/webauthn-regras.test.ts",
+    "name": "corta o user-agent em 255 e trata vazio como nulo"
    },
    {
     "file": "src/lib/arquitetura/__tests__/conformidade-arquitetura.test.ts",
@@ -165954,6 +166716,18 @@
     "name": "montarNota — sem XML parseavel cai no Bling sem quebrar NOT NULL"
    },
    {
+    "file": "supabase/functions/mfa-sessoes/index.test.ts",
+    "name": "mfa-sessoes: sem sessão responde 401"
+   },
+   {
+    "file": "supabase/functions/mfa-sessoes/index.test.ts",
+    "name": "mfa-sessoes: GET não é aceito (405)"
+   },
+   {
+    "file": "supabase/functions/mfa-sessoes/index.test.ts",
+    "name": "mfa-sessoes: schema exige factor_id em UUID"
+   },
+   {
     "file": "supabase/functions/monitor-health/index.test.ts",
     "name": "problema novo: grava alerta e notifica"
    },
@@ -166936,6 +167710,34 @@
    {
     "file": "supabase/functions/validar-token-contador/index.test.ts",
     "name": "validar-token-contador: SERVICE_ROLE_KEY sozinha não valida convite (etapa 175)"
+   },
+   {
+    "file": "supabase/functions/webauthn-autenticacao/index.test.ts",
+    "name": "webauthn-autenticacao: sem sessão responde 401"
+   },
+   {
+    "file": "supabase/functions/webauthn-autenticacao/index.test.ts",
+    "name": "webauthn-autenticacao: GET não é aceito (405)"
+   },
+   {
+    "file": "supabase/functions/webauthn-autenticacao/index.test.ts",
+    "name": "webauthn-autenticacao: schema exige a assinatura na verificação"
+   },
+   {
+    "file": "supabase/functions/webauthn-registro/index.test.ts",
+    "name": "webauthn-registro: sem sessão responde 401"
+   },
+   {
+    "file": "supabase/functions/webauthn-registro/index.test.ts",
+    "name": "webauthn-registro: GET não é aceito (405)"
+   },
+   {
+    "file": "supabase/functions/webauthn-registro/index.test.ts",
+    "name": "webauthn-registro: preflight CORS responde sem corpo"
+   },
+   {
+    "file": "supabase/functions/webauthn-registro/index.test.ts",
+    "name": "webauthn-registro: schema exige a ação e a resposta da passkey"
    },
    {
     "file": "supabase/functions/webhook-retry-worker/index.test.ts",
@@ -186847,6 +187649,10 @@
     "limit": "10"
    },
    {
+    "file": "src/hooks/useMfaSessoes.ts",
+    "limit": "20"
+   },
+   {
     "file": "src/hooks/useNfeRecebidas.ts",
     "limit": "500"
    },
@@ -188848,7 +189654,8 @@
       "escreve:src/hooks/useNetworkStatus.ts"
      ],
      "public-key": [
-      "escreve:src/hooks/useWebAuthn.ts"
+      "escreve:src/hooks/useWebAuthn.ts",
+      "escreve:src/lib/passkeys/regras.ts"
      ],
      "checkbox": [
       "compara:src/hooks/useZodForm.ts"
@@ -188910,6 +189717,12 @@
      "work": [
       "escreve:src/lib/scim/userTemplate.ts",
       "escreve:supabase/functions/scim-server/index.ts"
+     ],
+     "registration": [
+      "escreve:supabase/functions/_shared/webauthn-regras_test.ts"
+     ],
+     "authentication": [
+      "escreve:supabase/functions/_shared/webauthn-regras_test.ts"
      ],
      "null": [
       "escreve:supabase/functions/_shared/zod-json-schema.ts"
@@ -189390,6 +190203,7 @@
      "verified": [
       "compara:src/components/auth/MFASettings.tsx",
       "compara:src/hooks/useMFA.ts",
+      "compara:supabase/functions/mfa-sessoes/index.ts",
       "escreve:src/hooks/useMFA.ts"
      ],
      "concluido": [
@@ -191065,6 +191879,14 @@
      ],
      "fornecedor": [
       "escreve:supabase/functions/_shared/eventos-supply_test.ts"
+     ],
+     "registration": [
+      "escreve:supabase/functions/_shared/webauthn-regras_test.ts",
+      "escreve:supabase/functions/webauthn-registro/index.ts"
+     ],
+     "authentication": [
+      "escreve:supabase/functions/_shared/webauthn-regras_test.ts",
+      "escreve:supabase/functions/webauthn-autenticacao/index.ts"
      ],
      "tipo_invalido": [
       "escreve:supabase/functions/_shared/promo-tarefas/eventos.ts"
@@ -196265,6 +197087,7 @@
    "supabase/functions/_shared/proxy-audit.ts",
    "supabase/functions/_shared/sefaz/pfx.ts",
    "supabase/functions/_shared/testing/contracts.registry.ts",
+   "supabase/functions/_shared/webauthn-challenges.ts",
    "supabase/functions/_shared/webhook-auth.ts",
    "supabase/functions/_shared/webhook-idempotency.ts",
    "supabase/functions/aceitar-convite/index.ts",
@@ -196636,6 +197459,7 @@
    "supabase/migrations/20261214100400_compare_pg_stat_baseline_admin_painel.sql",
    "supabase/migrations/20261214100500_registrar_evento_cobranca_escopo_empresa.sql",
    "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql",
+   "supabase/migrations/20261214120700_passkeys_mfa_so_servidor_escreve.sql",
    "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
@@ -206277,6 +207101,30 @@
    },
    {
     "kind": "revoke",
+    "privs": "insert, update",
+    "object": "user_passkeys",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261214120700_passkeys_mfa_so_servidor_escreve.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "webauthn_challenges",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261214120700_passkeys_mfa_so_servidor_escreve.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert, update",
+    "object": "mfa_sessions",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261214120700_passkeys_mfa_so_servidor_escreve.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "all",
     "object": "run_daily_cleanup_with_logging",
     "objkind": "function",
@@ -210820,6 +211668,7 @@
     "where": [
      "compara:src/components/auth/MFASettings.tsx",
      "compara:src/hooks/useMFA.ts",
+     "compara:supabase/functions/mfa-sessoes/index.ts",
      "escreve:src/hooks/useMFA.ts"
     ]
    },
@@ -218207,7 +219056,7 @@
   },
   "src/components/__tests__/confirmacao-exclusao.supabase.test.tsx": {
    "path": "src/components/__tests__/confirmacao-exclusao.supabase.test.tsx",
-   "lines": 213,
+   "lines": 220,
    "is_test": true,
    "doc": "E-117 - excluir só depois de confirmar, nos componentes que apagam direto pelo cliente Supabase: a lixeira abre o ConfirmDialog e o DELETE só sai no botão de confirmação; \"Cancelar\" não dispara DELETE.",
    "tests": [
@@ -221946,7 +222795,7 @@
   },
   "src/components/auth/MFASettings.tsx": {
    "path": "src/components/auth/MFASettings.tsx",
-   "lines": 337,
+   "lines": 343,
    "exports": [
     "function MFASettings"
    ],
@@ -221975,6 +222824,16 @@
      "field": "mfa-codigo",
      "rules": "max"
     }
+   ]
+  },
+  "src/components/auth/MfaSessoesPanel.tsx": {
+   "path": "src/components/auth/MfaSessoesPanel.tsx",
+   "lines": 104,
+   "exports": [
+    "function MfaSessoesPanel"
+   ],
+   "errors": [
+    ";\nimport { useMfaSessoes } from "
    ]
   },
   "src/components/auth/PermissionGate.hoc.tsx": {
@@ -222029,7 +222888,7 @@
   },
   "src/components/auth/TwoFactorSetup.tsx": {
    "path": "src/components/auth/TwoFactorSetup.tsx",
-   "lines": 217,
+   "lines": 219,
    "exports": [
     "function TwoFactorSetup"
    ],
@@ -222067,32 +222926,12 @@
   },
   "src/components/auth/WebAuthnManager.tsx": {
    "path": "src/components/auth/WebAuthnManager.tsx",
-   "lines": 228,
+   "lines": 299,
    "exports": [
     "function WebAuthnManager"
    ],
-   "tables": [
-    {
-     "table": "webauthn_credentials",
-     "op": "select"
-    },
-    {
-     "table": "webauthn_credentials",
-     "op": "delete"
-    }
-   ],
-   "table_cols": {
-    "webauthn_credentials": [
-     "created_at",
-     "credential_id",
-     "device_name",
-     "id",
-     "user_id"
-    ]
-   },
    "errors": [
-    "Erro ao remover passkey",
-    "Informe um nome para o dispositivo"
+    ";\nimport {\n  Dialog,\n  DialogContent,\n  DialogHeader,\n  DialogTitle,\n  DialogDescription,\n} from "
    ]
   },
   "src/components/auth/__tests__/EmpresaGuard.vinculo.test.tsx": {
@@ -222104,6 +222943,17 @@
     "EmpresaGuard — vínculo ativo",
     "libera o app quando o vínculo existe mas a empresa está oculta pela RLS",
     "mostra a seleção quando não há vínculo ativo"
+   ]
+  },
+  "src/components/auth/__tests__/MfaSessoesPanel.test.tsx": {
+   "path": "src/components/auth/__tests__/MfaSessoesPanel.test.tsx",
+   "lines": 91,
+   "is_test": true,
+   "tests": [
+    "MfaSessoesPanel",
+    "sem registros: explica quando a verificação aparece",
+    "mostra sessão ativa com prazo e as expiradas em ",
+    "erro de leitura não vira "
    ]
   },
   "src/components/auth/__tests__/ProtectedRoute.mfa.test.tsx": {
@@ -222174,6 +223024,22 @@
     "sem sessão vai para /auth com o caminho e a query codificados",
     "rota sem query preserva só o caminho",
     "com sessão não redireciona e renderiza a rota"
+   ]
+  },
+  "src/components/auth/__tests__/WebAuthnManager.test.tsx": {
+   "path": "src/components/auth/__tests__/WebAuthnManager.test.tsx",
+   "lines": 127,
+   "is_test": true,
+   "tests": [
+    "WebAuthnManager",
+    "lista a passkey com tipo e ",
+    "sem passkeys: mostra o estado vazio e desabilita o teste",
+    "erro de leitura mostra alerta com nova tentativa (e não a lista vazia)",
+    "cadastrar: exige nome e dispara o cadastro com o nome informado",
+    "cadastrar: erro do navegador/servidor vira toast traduzido e mantém o diálogo",
+    "renomear: envia id e novo nome",
+    "testar: aciona a verificação no servidor",
+    "navegador sem WebAuthn: avisa e bloqueia o cadastro"
    ]
   },
   "src/components/bi/BICharts.tsx": {
@@ -225643,13 +226509,6 @@
     "interface EstatisticasIA",
     "interface HeaderProps",
     "interface CardProps"
-   ]
-  },
-  "src/components/configuracoes/BiometricSettings.tsx": {
-   "path": "src/components/configuracoes/BiometricSettings.tsx",
-   "lines": 247,
-   "exports": [
-    "function BiometricSettings"
    ]
   },
   "src/components/configuracoes/CronJobsPanel.tsx": {
@@ -247990,7 +248849,7 @@
   },
   "src/hooks/useMFA.ts": {
    "path": "src/hooks/useMFA.ts",
-   "lines": 195,
+   "lines": 198,
    "exports": [
     "function useMFA"
    ],
@@ -248323,6 +249182,39 @@
    ],
    "pagination": [
     "10"
+   ]
+  },
+  "src/hooks/useMfaSessoes.ts": {
+   "path": "src/hooks/useMfaSessoes.ts",
+   "lines": 33,
+   "exports": [
+    "const mfaSessoesQueryKey",
+    "function useMfaSessoes"
+   ],
+   "tables": [
+    {
+     "table": "mfa_sessions",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "mfa_sessions": [
+     "created_at",
+     "expires_at",
+     "factor_id",
+     "id",
+     "ip_address",
+     "user_agent",
+     "user_id",
+     "verified",
+     "verified_at"
+    ]
+   },
+   "hooks": [
+    "useMfaSessoes"
+   ],
+   "pagination": [
+    "20"
    ]
   },
   "src/hooks/useN8nDispatchLogs.ts": {
@@ -249435,6 +250327,48 @@
    ],
    "hooks": [
     "usePagamentosRecorrentes"
+   ]
+  },
+  "src/hooks/usePasskeys.ts": {
+   "path": "src/hooks/usePasskeys.ts",
+   "lines": 134,
+   "exports": [
+    "const passkeysQueryKey",
+    "function usePasskeys"
+   ],
+   "tables": [
+    {
+     "table": "user_passkeys",
+     "op": "select"
+    },
+    {
+     "table": "user_passkeys",
+     "op": "update"
+    },
+    {
+     "table": "user_passkeys",
+     "op": "delete"
+    }
+   ],
+   "table_cols": {
+    "user_passkeys": [
+     "id",
+     "user_id"
+    ]
+   },
+   "errors": [
+    "Este navegador não suporta passkeys.",
+    "O dispositivo não devolveu a passkey."
+   ],
+   "hooks": [
+    "usePasskeys"
+   ],
+   "calc_fns": [
+    {
+     "name": "invalidar",
+     "params": "",
+     "body": "queryClient.invalidateQueries({ queryKey: chave });"
+    }
    ]
   },
   "src/hooks/usePdfTributario.ts": {
@@ -255254,6 +256188,18 @@
     "não tenta rollback quando o próprio cabeçalho não foi criado"
    ]
   },
+  "src/hooks/__tests__/useMFA.sessao-mfa.test.tsx": {
+   "path": "src/hooks/__tests__/useMFA.sessao-mfa.test.tsx",
+   "lines": 100,
+   "is_test": true,
+   "doc": "Cada verificação TOTP concluída (ativação do fator ou código no login) é registrada em `mfa_sessions` pela Edge Function `mfa-sessoes`. Código errado não registra nada.",
+   "tests": [
+    "useMFA registra a sessão MFA após verificar",
+    "verifyCode (login): registra o fator verificado",
+    "verifyCode com código inválido não registra nada",
+    "verifyEnrollment (ativação do 2FA): registra o fator recém-ativado"
+   ]
+  },
   "src/hooks/__tests__/useManifestarNfe.motivo.test.tsx": {
    "path": "src/hooks/__tests__/useManifestarNfe.motivo.test.tsx",
    "lines": 114,
@@ -255384,6 +256330,27 @@
     "lista organizações quando há usuário logado",
     "propaga erro da listagem",
     "não dispara query sem usuário logado (enabled=false)"
+   ]
+  },
+  "src/hooks/__tests__/usePasskeys.test.tsx": {
+   "path": "src/hooks/__tests__/usePasskeys.test.tsx",
+   "lines": 262,
+   "is_test": true,
+   "tests": [
+    "usePasskeys: leitura",
+    "lista só as passkeys do próprio usuário, da mais nova para a mais antiga",
+    "erro de leitura vira erro da consulta, não lista vazia",
+    "sem usuário logado não consulta o banco",
+    "usePasskeys: renomear e remover",
+    "renomeia só a coluna friendly_name da linha do usuário, com o nome normalizado",
+    "nome inválido não chega ao banco",
+    "remove a passkey pelo id restrito ao usuário",
+    "falha do banco ao remover propaga o erro",
+    "usePasskeys: cadastrar e testar passam pelo servidor",
+    "pede o desafio, aciona o navegador e envia a atestação para verificar",
+    "cancelamento no navegador não chega a verificar nada no servidor",
+    "sem suporte a WebAuthn não chama o servidor",
+    "testar: pede desafio, assina no dispositivo e o servidor verifica"
    ]
   },
   "src/hooks/__tests__/usePreferenciasSistema.test.tsx": {
@@ -258435,6 +259402,13 @@
     }
    ]
   },
+  "src/lib/mfa-sessoes.ts": {
+   "path": "src/lib/mfa-sessoes.ts",
+   "lines": 26,
+   "exports": [
+    "function registrarSessaoMfa"
+   ]
+  },
   "src/lib/navigation-intent.test.ts": {
    "path": "src/lib/navigation-intent.test.ts",
    "lines": 12,
@@ -261119,6 +262093,16 @@
     "vazio é válido (opcional)"
    ]
   },
+  "src/lib/__tests__/mfa-sessoes.test.ts": {
+   "path": "src/lib/__tests__/mfa-sessoes.test.ts",
+   "lines": 29,
+   "is_test": true,
+   "tests": [
+    "registrarSessaoMfa",
+    "envia o fator verificado para a Edge Function, sem derrubar a sessão em 401",
+    "falha do registro nunca propaga: o MFA já foi validado pelo Auth"
+   ]
+  },
   "src/lib/__tests__/navigation.test.ts": {
    "path": "src/lib/__tests__/navigation.test.ts",
    "lines": 140,
@@ -261309,6 +262293,31 @@
     "acima do teto de linhas, a mensagem diz o total REAL",
     "erro de qualquer pagina e propagado",
     "sem contagem do servidor, para quando a pagina vem incompleta"
+   ]
+  },
+  "src/lib/__tests__/passkeys-regras.test.ts": {
+   "path": "src/lib/__tests__/passkeys-regras.test.ts",
+   "lines": 242,
+   "is_test": true,
+   "tests": [
+    "nome da passkey",
+    "recusa vazio e acima do limite; aceita nome normal",
+    "normaliza espaços e rotula passkey sem nome",
+    "rotula o tipo conforme o autenticador",
+    "limite de passkeys",
+    "sessões MFA ativas",
+    "ativa = verificada e dentro da validade",
+    "separa ativas de anteriores preservando a ordem recebida",
+    "tempo restante legível",
+    "resume o dispositivo pelo user-agent",
+    "mensagens de erro",
+    "traduz os erros do navegador",
+    "usa a mensagem do servidor ou um texto padrão",
+    "conversões WebAuthn",
+    "base64url ida e volta",
+    "opções de criação viram buffers para o navegador",
+    "opções de autenticação convertem desafio e credenciais permitidas",
+    "serializa a credencial criada e a asserção para o servidor"
    ]
   },
   "src/lib/__tests__/plano-contas-csv-importer.test.ts": {
@@ -262088,6 +263097,57 @@
     "ignora false",
     "vazio",
     "condicionais"
+   ]
+  },
+  "src/lib/__tests__/webauthn-regras.test.ts": {
+   "path": "src/lib/__tests__/webauthn-regras.test.ts",
+   "lines": 262,
+   "is_test": true,
+   "params": [
+    {
+     "name": "USER",
+     "value": "'11111111-1111-4111-8111-111111111111'"
+    }
+   ],
+   "temporal": [
+    "expect(CHALLENGE_TTL_MS).toBe(5 * 60 * 1000);"
+   ],
+   "tests": [
+    "challenge WebAuthn: expiração e uso único",
+    "expira em minutos (5) a partir da emissão",
+    "aceita desafio do tipo e do dono corretos dentro da validade",
+    "recusa desafio vencido (inclusive no instante exato do vencimento)",
+    "recusa desafio já consumido: o DELETE ... RETURNING não devolve linha no segundo uso",
+    "recusa desafio de registro usado como autenticação (e vice-versa)",
+    "recusa desafio emitido para outro usuário ou sem dono",
+    "data de validade ilegível conta como expirada (falha fechada)",
+    "contador da passkey nunca regride",
+    "aceita contador maior e devolve o novo valor",
+    "autenticador sem contador (0 e 0) é aceito",
+    "recusa contador igual (resposta reapresentada) ou menor (credencial clonada)",
+    "recusa valores inválidos",
+    "limite e nome da passkey",
+    "limita a quantidade de passkeys por usuário",
+    "normaliza espaços, corta no máximo e cai no padrão quando vazio",
+    "base64url e clientDataJSON",
+    "ida e volta preserva os bytes (inclusive 0xFF/0xFE, que viram - e _)",
+    "extrai o challenge do clientDataJSON",
+    "devolve null para lixo, JSON sem challenge ou challenge absurdo",
+    "RP ID e origem",
+    "deriva o RP ID do hostname de uma origem permitida",
+    "recusa origem ausente, fora da allowlist ou malformada",
+    "sessão MFA: só registra verificação aal2 recente",
+    "lê aal e o TOTP mais recente da claim amr (timestamp em segundos)",
+    "payload ausente ou sem amr não tem aal nem TOTP",
+    "aceita aal2 com TOTP dentro da janela e devolve o instante da verificação",
+    "recusa sessão aal1 ou sem TOTP no amr",
+    "recusa verificação mais antiga que a janela",
+    "nunca registra no futuro quando o relógio do Auth está adiantado",
+    "a sessão registrada vale MFA_SESSAO_TTL_HORAS",
+    "IP e user-agent da sessão MFA",
+    "usa o primeiro IP válido de x-forwarded-for",
+    "descarta valor ausente, malformado ou fora de faixa",
+    "corta o user-agent em 255 e trata vazio como nulo"
    ]
   },
   "src/lib/arquitetura/analisador-imports.ts": {
@@ -264540,6 +265600,68 @@
     "não bloqueia alterações de não gestores nem de gestores inativos",
     "convites: fuzzing determinístico (600 cenários)",
     "nunca aceita convite utilizado, expirado ou de outro e-mail"
+   ]
+  },
+  "src/lib/passkeys/regras.ts": {
+   "path": "src/lib/passkeys/regras.ts",
+   "lines": 272,
+   "exports": [
+    "const NOME_PASSKEY_MAX",
+    "const MAX_PASSKEYS",
+    "interface Passkey",
+    "interface SessaoMfa",
+    "function validarNomePasskey",
+    "function normalizarNome",
+    "function nomeDaPasskey",
+    "function rotuloTipoPasskey",
+    "function limiteDePasskeys",
+    "function sessaoMfaAtiva",
+    "function classificarSessoesMfa",
+    "function tempoRestanteMfa",
+    "function resumirDispositivo",
+    "function mensagemErroPasskey",
+    "function base64urlParaBuffer",
+    "function bufferParaBase64url",
+    "interface OpcoesCriacaoJSON",
+    "interface OpcoesAutenticacaoJSON",
+    "function opcoesCriacaoParaNavegador",
+    "function opcoesAutenticacaoParaNavegador",
+    "function credencialCriacaoParaJson",
+    "function credencialAutenticacaoParaJson",
+    "function webauthnSuportado"
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "public-key",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "public-key",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "public-key",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "public-key",
+     "kind": "escreve"
+    }
+   ],
+   "rule_comments": [
+    "As regras que o servidor impõe (desafio, contador, limite) ficam em"
+   ],
+   "doc": "Regras puras da tela de passkeys e de sessões MFA (sem React, sem rede). As regras que o servidor impõe (desafio, contador, limite) ficam em supabase/functions/_shared/webauthn-regras.ts; aqui está só o que a interface precisa para validar, classificar e rotular.",
+   "calc_fns": [
+    {
+     "name": "validarNomePasskey",
+     "params": "nome: string",
+     "body": "const limpo = nome.trim(); if (limpo.length === 0) return 'Informe um nome para identificar este dispositivo.'; if (limpo.length > NOME_PASSKEY_MAX) { return `O nome pode ter no máximo ${NOME_PASSKEY_MAX} caracteres.`; } return null;"
+    }
    ]
   },
   "src/lib/pdf-generator/benchmarking.ts": {
@@ -281967,6 +283089,159 @@
     }
    ]
   },
+  "supabase/functions/_shared/webauthn-challenges.ts": {
+   "path": "supabase/functions/_shared/webauthn-challenges.ts",
+   "lines": 62,
+   "exports": [
+    "function limparChallengesVencidos",
+    "function guardarChallenge",
+    "function consumirChallenge"
+   ],
+   "tables": [
+    {
+     "table": "webauthn_challenges",
+     "op": "delete"
+    },
+    {
+     "table": "webauthn_challenges",
+     "op": "insert"
+    },
+    {
+     "table": "webauthn_challenges",
+     "op": "delete,select"
+    }
+   ],
+   "table_cols": {
+    "webauthn_challenges": [
+     "challenge",
+     "expires_at",
+     "type",
+     "user_id"
+    ]
+   },
+   "doc": "webauthn-challenges.ts — guarda e consumo dos desafios WebAuthn em `webauthn_challenges` (tabela server-only: só a service_role escreve). O desafio vale CHALLENGE_TTL_MS e é de uso único: `consumirChallenge` apaga a linha com `DELETE ... RETURNING`, então um segundo envio do mesmo desafio (replay) n …",
+   "uses_service_role": true
+  },
+  "supabase/functions/_shared/webauthn-regras.ts": {
+   "path": "supabase/functions/_shared/webauthn-regras.ts",
+   "lines": 214,
+   "exports": [
+    "type TipoChallenge",
+    "const CHALLENGE_TTL_MS",
+    "const MAX_PASSKEYS_POR_USUARIO",
+    "const NOME_PASSKEY_MAX",
+    "const NOME_PASSKEY_PADRAO",
+    "const MFA_SESSAO_TTL_HORAS",
+    "const MFA_VERIFICACAO_JANELA_MS",
+    "function expiracaoChallenge",
+    "function expiracaoSessaoMfa",
+    "interface ChallengeArmazenado",
+    "type MotivoChallengeRecusado",
+    "function validarChallengeConsumido",
+    "function validarContador",
+    "function limiteDePasskeysAtingido",
+    "function normalizarNomePasskey",
+    "function bytesParaBase64url",
+    "function base64urlParaBytes",
+    "function extrairChallengeDoClientData",
+    "function resolverRp",
+    "interface ClaimsMfa",
+    "function lerClaimsMfa",
+    "function avaliarVerificacaoMfa",
+    "function extrairIp",
+    "function normalizarUserAgent"
+   ],
+   "enums": [
+    {
+     "name": "TipoChallenge",
+     "values": "registration | authentication"
+    },
+    {
+     "name": "MotivoChallengeRecusado",
+     "values": "nao_encontrado | tipo_incorreto | usuario_incorreto | expirado"
+    }
+   ],
+   "params": [
+    {
+     "name": "CHALLENGE_TTL_MS",
+     "value": "5"
+    },
+    {
+     "name": "MFA_SESSAO_TTL_HORAS",
+     "value": "8"
+    },
+    {
+     "name": "MFA_VERIFICACAO_JANELA_MS",
+     "value": "5"
+    }
+   ],
+   "rule_comments": [
+    "* Regras de negócio:",
+    "- o desafio (challenge) expira em minutos e é de uso único;",
+    "- o usuário tem no máximo MAX_PASSKEYS_POR_USUARIO passkeys;"
+   ],
+   "calc_fns": [
+    {
+     "name": "validarChallengeConsumido",
+     "params": "registro: ChallengeArmazenado | null | undefined, esperado: { tipo: TipoChallenge; userId: string }, agora: Date",
+     "body": "ok: true"
+    },
+    {
+     "name": "validarContador",
+     "params": "armazenado: number, informado: number",
+     "body": "ok: true; novo: number"
+    }
+   ],
+   "temporal": [
+    "export const CHALLENGE_TTL_MS = 5 * 60 * 1000;",
+    "export const MFA_VERIFICACAO_JANELA_MS = 5 * 60 * 1000;",
+    "return new Date(verificadoEm.getTime() + MFA_SESSAO_TTL_HORAS * 60 * 60 * 1000);"
+   ]
+  },
+  "supabase/functions/_shared/webauthn-regras_test.ts": {
+   "path": "supabase/functions/_shared/webauthn-regras_test.ts",
+   "lines": 78,
+   "status_values": [
+    {
+     "field": "type",
+     "value": "registration",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "registration",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "registration",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "authentication",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "registration",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "registration",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "authentication",
+     "kind": "escreve"
+    }
+   ],
+   "temporal": [
+    "assertEquals(avaliarVerificacaoMfa({ aal: 'aal2', totpEm: t - 60 * 60 * 1000 }, AGORA), {"
+   ]
+  },
   "supabase/functions/_shared/webhook-auth.ts": {
    "path": "supabase/functions/_shared/webhook-auth.ts",
    "lines": 375,
@@ -283495,7 +284770,7 @@
   },
   "supabase/functions/_shared/testing/contracts.registry.ts": {
    "path": "supabase/functions/_shared/testing/contracts.registry.ts",
-   "lines": 483,
+   "lines": 486,
    "exports": [
     "type Kind",
     "type Auth",
@@ -290963,6 +292238,70 @@
     "FROM (SELECT * FROM public.empresas) AS __mcp_limited LIMIT 321'"
    ]
   },
+  "supabase/functions/mfa-sessoes/index.test.ts": {
+   "path": "supabase/functions/mfa-sessoes/index.test.ts",
+   "lines": 29,
+   "is_test": true,
+   "tests": [
+    "mfa-sessoes: sem sessão responde 401",
+    "mfa-sessoes: GET não é aceito (405)",
+    "mfa-sessoes: schema exige factor_id em UUID"
+   ],
+   "side_effects": [
+    "invoke("
+   ]
+  },
+  "supabase/functions/mfa-sessoes/index.ts": {
+   "path": "supabase/functions/mfa-sessoes/index.ts",
+   "lines": 127,
+   "exports": [
+    "const handler"
+   ],
+   "tables": [
+    {
+     "table": "mfa_sessions",
+     "op": "select"
+    },
+    {
+     "table": "mfa_sessions",
+     "op": "ref"
+    }
+   ],
+   "table_cols": {
+    "mfa_sessions": [
+     "expires_at",
+     "factor_id",
+     "id",
+     "user_id",
+     "verified_at"
+    ]
+   },
+   "status_values": [
+    {
+     "field": "status",
+     "value": "verified",
+     "kind": "compara"
+    }
+   ],
+   "doc": "============================================ Edge Function: mfa-sessoes Registra em mfa_sessions a verificação TOTP (Supabase Auth MFA) que o usuário acabou de concluir. O servidor não confia no cliente: exige que o JWT esteja em aal2 com um TOTP recente na claim `amr`, e que o fator informado seja …"
+  },
+  "supabase/functions/mfa-sessoes/schema.ts": {
+   "path": "supabase/functions/mfa-sessoes/schema.ts",
+   "lines": 8,
+   "exports": [
+    "const RequestSchema"
+   ],
+   "zod": [
+    {
+     "name": "RequestSchema",
+     "kind": "object",
+     "body": "{ acao: z.literal('registrar'), factor_id: z.string().uuid(), }",
+     "refines": [],
+     "chain": []
+    }
+   ],
+   "doc": "Contrato do corpo de `mfa-sessoes` (E-162: schema fora do index.ts)."
+  },
   "supabase/functions/monitor-health/index.test.ts": {
    "path": "supabase/functions/monitor-health/index.test.ts",
    "lines": 138,
@@ -295505,6 +296844,176 @@
     "12"
    ],
    "uses_service_role": true
+  },
+  "supabase/functions/webauthn-autenticacao/index.test.ts": {
+   "path": "supabase/functions/webauthn-autenticacao/index.test.ts",
+   "lines": 33,
+   "is_test": true,
+   "tests": [
+    "webauthn-autenticacao: sem sessão responde 401",
+    "webauthn-autenticacao: GET não é aceito (405)",
+    "webauthn-autenticacao: schema exige a assinatura na verificação"
+   ],
+   "side_effects": [
+    "invoke("
+   ]
+  },
+  "supabase/functions/webauthn-autenticacao/index.ts": {
+   "path": "supabase/functions/webauthn-autenticacao/index.ts",
+   "lines": 215,
+   "exports": [
+    "const handler"
+   ],
+   "tables": [
+    {
+     "table": "user_passkeys",
+     "op": "select"
+    },
+    {
+     "table": "user_passkeys",
+     "op": "select"
+    },
+    {
+     "table": "user_passkeys",
+     "op": "select,update"
+    }
+   ],
+   "table_cols": {
+    "user_passkeys": [
+     "counter",
+     "credential_id",
+     "id",
+     "last_used_at",
+     "public_key",
+     "transports",
+     "user_id"
+    ]
+   },
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "authentication",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "authentication",
+     "kind": "escreve"
+    }
+   ],
+   "doc": "============================================ Edge Function: webauthn-autenticacao Confirma, no servidor, a posse de uma passkey já cadastrada pelo usuário logado: acao=opcoes → gera o desafio (5 min, uso único) com as passkeys do usuário acao=verificar → consome o desafio, valida a assinatura e o co …",
+   "temporal": [
+    "timeout: 60_000,"
+   ]
+  },
+  "supabase/functions/webauthn-autenticacao/schema.ts": {
+   "path": "supabase/functions/webauthn-autenticacao/schema.ts",
+   "lines": 24,
+   "exports": [
+    "const RequestSchema"
+   ],
+   "zod": [
+    {
+     "name": "RespostaAutenticacaoSchema",
+     "kind": "object",
+     "body": "{ id: z.string().min(1).max(1024), rawId: z.string().min(1).max(1024), type: z.literal('public-key'), authenticatorAttachment: z.string().max(40).nullish(), clientExtensionResults: z.record(z.unknown()), response: z .object({ clientDataJSON: z.string().min(1).max(8192), authenticatorData: z.string().min(1).max(8192), signature: z.string().min(1).max(8192), userHandle: z.string().max(1024).nullish(), }) .passthrough(), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "RequestSchema",
+     "kind": "discriminatedUnion",
+     "body": "'acao', [ z.object({ acao: z.literal('opcoes') }), z.object({ acao: z.literal('verificar'), resposta: RespostaAutenticacaoSchema }), ]",
+     "refines": [],
+     "chain": []
+    }
+   ],
+   "doc": "Contrato do corpo de `webauthn-autenticacao` (E-162: schema fora do index.ts)."
+  },
+  "supabase/functions/webauthn-registro/index.test.ts": {
+   "path": "supabase/functions/webauthn-registro/index.test.ts",
+   "lines": 40,
+   "is_test": true,
+   "tests": [
+    "webauthn-registro: sem sessão responde 401",
+    "webauthn-registro: GET não é aceito (405)",
+    "webauthn-registro: preflight CORS responde sem corpo",
+    "webauthn-registro: schema exige a ação e a resposta da passkey"
+   ],
+   "side_effects": [
+    "invoke("
+   ]
+  },
+  "supabase/functions/webauthn-registro/index.ts": {
+   "path": "supabase/functions/webauthn-registro/index.ts",
+   "lines": 193,
+   "exports": [
+    "const handler"
+   ],
+   "tables": [
+    {
+     "table": "user_passkeys",
+     "op": "select"
+    },
+    {
+     "table": "user_passkeys",
+     "op": "insert,select"
+    }
+   ],
+   "table_cols": {
+    "user_passkeys": [
+     "created_at",
+     "credential_id",
+     "friendly_name",
+     "id",
+     "transports",
+     "user_id"
+    ]
+   },
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "registration",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "registration",
+     "kind": "escreve"
+    }
+   ],
+   "rule_comments": [
+    "A validação criptográfica é do @simplewebauthn/server; as regras de desafio,",
+    "limite e nome ficam em _shared/webauthn-regras.ts (puras e testadas)."
+   ],
+   "doc": "============================================ Edge Function: webauthn-registro Cadastro de passkeys (WebAuthn) do usuário logado, em duas etapas: acao=opcoes → gera o desafio, grava em webauthn_challenges (5 min, uso único) acao=verificar → consome o desafio, valida a atestação e grava em user_passke …",
+   "temporal": [
+    "timeout: 60_000,"
+   ]
+  },
+  "supabase/functions/webauthn-registro/schema.ts": {
+   "path": "supabase/functions/webauthn-registro/schema.ts",
+   "lines": 27,
+   "exports": [
+    "const RequestSchema"
+   ],
+   "zod": [
+    {
+     "name": "RespostaRegistroSchema",
+     "kind": "object",
+     "body": "{ id: z.string().min(1).max(1024), rawId: z.string().min(1).max(1024), type: z.literal('public-key'), authenticatorAttachment: z.string().max(40).nullish(), clientExtensionResults: z.record(z.unknown()), response: z .object({ clientDataJSON: z.string().min(1).max(8192), attestationObject: z.string().min(1).max(65536), transports: z.array(z.string().max(30)).max(10).optional(), }) .passthrough(), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "RequestSchema",
+     "kind": "discriminatedUnion",
+     "body": "'acao', [ z.object({ acao: z.literal('opcoes') }), z.object({ acao: z.literal('verificar'), nome: z.string().max(200).optional(), resposta: RespostaRegistroSchema, }), ]",
+     "refines": [],
+     "chain": []
+    }
+   ],
+   "doc": "Contrato do corpo de `webauthn-registro` (E-162: schema fora do index.ts)."
   },
   "supabase/functions/webhook-replay/index.ts": {
    "path": "supabase/functions/webhook-replay/index.ts",
@@ -301941,6 +303450,11 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20261214120700_passkeys_mfa_so_servidor_escreve.sql": {
+   "path": "supabase/migrations/20261214120700_passkeys_mfa_so_servidor_escreve.sql",
+   "lines": 43,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql": {
    "path": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql",
    "lines": 304,
@@ -302117,10 +303631,52 @@
   }
  },
  "git": {
-  "sha": "a0511fdbfe05a60cdd3eee5d4079050ce0181744",
+  "sha": "74fdca0542fcac95ad8fd5ffe56cab5eb3e2f3cb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "74fdca0",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat: passkeys (WebAuthn) e sessões MFA ligadas ponta a ponta (#854)",
+    "files": [
+     "src/components/__tests__/confirmacao-exclusao.supabase.test.tsx",
+     "src/components/auth/MFASettings.tsx",
+     "src/components/auth/MfaSessoesPanel.tsx",
+     "src/components/auth/TwoFactorSetup.tsx",
+     "src/components/auth/WebAuthnManager.tsx",
+     "src/components/auth/__tests__/MfaSessoesPanel.test.tsx",
+     "src/components/auth/__tests__/WebAuthnManager.test.tsx",
+     "src/components/configuracoes/BiometricSettings.tsx",
+     "src/hooks/__tests__/useMFA.sessao-mfa.test.tsx",
+     "src/hooks/__tests__/usePasskeys.test.tsx",
+     "src/hooks/useMFA.ts",
+     "src/hooks/useMfaSessoes.ts",
+     "src/hooks/usePasskeys.ts",
+     "src/lib/__tests__/mfa-sessoes.test.ts",
+     "src/lib/__tests__/passkeys-regras.test.ts",
+     "src/lib/__tests__/webauthn-regras.test.ts",
+     "src/lib/mfa-sessoes.ts",
+     "src/lib/passkeys/regras.ts",
+     "src/pages/Configuracoes.tsx",
+     "supabase/config.toml",
+     "supabase/functions/_shared/testing/contracts.registry.ts",
+     "supabase/functions/_shared/webauthn-challenges.ts",
+     "supabase/functions/_shared/webauthn-regras.ts",
+     "supabase/functions/_shared/webauthn-regras_test.ts",
+     "supabase/functions/mfa-sessoes/index.test.ts",
+     "supabase/functions/mfa-sessoes/index.ts",
+     "supabase/functions/mfa-sessoes/schema.ts",
+     "supabase/functions/webauthn-autenticacao/index.test.ts",
+     "supabase/functions/webauthn-autenticacao/index.ts",
+     "supabase/functions/webauthn-autenticacao/schema.ts",
+     "supabase/functions/webauthn-registro/index.test.ts",
+     "supabase/functions/webauthn-registro/index.ts",
+     "supabase/functions/webauthn-registro/schema.ts",
+     "supabase/migrations/20261214120700_passkeys_mfa_so_servidor_escreve.sql"
+    ]
+   },
    {
     "sha": "a0511fd",
     "date": "2026-12-09",
@@ -303038,25 +304594,16 @@
      "bun.lock",
      "package.json"
     ]
-   },
-   {
-    "sha": "a5d41d9",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix: sso-callback grava group_name em sso_user_groups (#833)",
-    "files": [
-     "supabase/functions/sso-callback/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/config.toml",
-    4
+    5
    ],
    [
     "supabase/functions/_shared/testing/contracts.registry.ts",
-    4
+    5
    ],
    [
     "scripts/integrity/baseline/schema-counts.json",
@@ -303081,6 +304628,10 @@
    [
     ".gitleaks.toml",
     3
+   ],
+   [
+    "src/pages/Configuracoes.tsx",
+    2
    ],
    [
     "src/pages/admin/SRECommandCenter.tsx",
@@ -303124,10 +304675,6 @@
    ],
    [
     "scripts/security/test-canonical-db-gates.mjs",
-    2
-   ],
-   [
-    "supabase/migrations/20261209110000_100_67_policies_to_public_e_tmp_probe.sql",
     2
    ]
   ]

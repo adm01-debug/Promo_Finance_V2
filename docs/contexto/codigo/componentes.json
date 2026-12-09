@@ -2581,12 +2581,29 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/auth/MfaSessoesPanel.tsx",
+   "exports": [
+    "MfaSessoesPanel"
+   ],
+   "export_default": null,
+   "linhas": 103,
+   "dominio": "components/auth",
+   "hooks_locais": [
+    "useIpMaskPreference",
+    "useMfaSessoes"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/auth/MFASettings.tsx",
    "exports": [
     "MFASettings"
    ],
    "export_default": null,
-   "linhas": 336,
+   "linhas": 342,
    "dominio": "components/auth",
    "hooks_locais": [
     "useIpMaskPreference",
@@ -2654,7 +2671,7 @@
     "TwoFactorSetup"
    ],
    "export_default": null,
-   "linhas": 216,
+   "linhas": 218,
    "dominio": "components/auth",
    "hooks_locais": [
     "useUnsavedChangesGuard"
@@ -2670,18 +2687,15 @@
     "WebAuthnManager"
    ],
    "export_default": null,
-   "linhas": 227,
+   "linhas": 298,
    "dominio": "components/auth",
    "hooks_locais": [
-    "useAuth",
     "useConfirm",
-    "useWebAuthn"
+    "usePasskeys"
    ],
-   "tabelas": [
-    "webauthn_credentials"
-   ],
+   "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 3,
    "orfao": false
   },
   {
@@ -4487,22 +4501,6 @@
    "hooks_locais": [
     "useConciliacaoIA",
     "useHistoricoConciliacaoIA"
-   ],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/configuracoes/BiometricSettings.tsx",
-   "exports": [
-    "BiometricSettings"
-   ],
-   "export_default": null,
-   "linhas": 246,
-   "dominio": "components/configuracoes",
-   "hooks_locais": [
-    "useWebAuthn"
    ],
    "tabelas": [],
    "edges": [],
@@ -12291,7 +12289,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 23,
+   "usado_por": 22,
    "orfao": false
   },
   {
@@ -12307,7 +12305,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 93,
+   "usado_por": 94,
    "orfao": false
   },
   {

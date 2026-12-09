@@ -512,7 +512,9 @@
    "rpcs": [
     "registrar_auditoria_config"
    ],
-   "edges": [],
+   "edges": [
+    "mfa-sessoes"
+   ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
@@ -521,7 +523,7 @@
     "dialog",
     "status"
    ],
-   "arquivos_puxados": 52
+   "arquivos_puxados": 54
   },
   {
    "protegida": true,
@@ -4332,6 +4334,7 @@
     "useNumericInput",
     "useOnboardingProgress",
     "useOpenFinance",
+    "usePasskeys",
     "usePreferenciasSistema",
     "usePrefetchCriticalData",
     "useProcessarFila",
@@ -4366,7 +4369,6 @@
     "useUpdateTemplate",
     "useUrlTab",
     "useUserEmpresas",
-    "useWebAuthn",
     "useWebPushSubscription",
     "useWindowSize"
    ],
@@ -4406,6 +4408,7 @@
     "useNumericInput",
     "useOnboardingProgress",
     "useOpenFinance",
+    "usePasskeys",
     "usePreferenciasSistema",
     "usePrefetchCriticalData",
     "useProcessarFila",
@@ -4433,7 +4436,6 @@
     "useUpdateTemplate",
     "useUrlTab",
     "useUserEmpresas",
-    "useWebAuthn",
     "useWebPushSubscription",
     "useWindowSize"
    ],
@@ -4465,8 +4467,8 @@
     "transacoes_bancarias",
     "user_empresas",
     "user_onboarding_progress",
-    "user_preferences",
-    "webauthn_credentials"
+    "user_passkeys",
+    "user_preferences"
    ],
    "rpcs": [
     "confirmar_envio_cobranca",
@@ -4484,6 +4486,8 @@
     "open-finance",
     "processar-fila-cobrancas",
     "send-push-notification",
+    "webauthn-autenticacao",
+    "webauthn-registro",
     "whatsapp-ia-proativo"
    ],
    "canais_realtime": [],
@@ -4495,7 +4499,7 @@
     "list",
     "progressbar"
    ],
-   "arquivos_puxados": 100
+   "arquivos_puxados": 102
   },
   {
    "protegida": true,
@@ -7240,28 +7244,32 @@
     "useLastSsoProfileSync",
     "useMemo",
     "useMotionValue",
+    "useMutation",
+    "usePasskeys",
     "useQuery",
+    "useQueryClient",
     "useSpring",
     "useState",
-    "useTransform",
-    "useWebAuthn"
+    "useTransform"
    ],
    "hooks_locais": [
     "useAuth",
     "useConfirm",
     "useLastSsoProfileSync",
-    "useWebAuthn"
+    "usePasskeys"
    ],
    "tabelas": [
     "audit_logs",
     "frontend_error_logs",
     "frontend_performance_logs",
     "profiles",
-    "webauthn_credentials"
+    "user_passkeys"
    ],
    "rpcs": [],
    "edges": [
-    "sync-profile-to-bitrix"
+    "sync-profile-to-bitrix",
+    "webauthn-autenticacao",
+    "webauthn-registro"
    ],
    "canais_realtime": [],
    "flags": [],
@@ -7270,7 +7278,7 @@
     "button",
     "dialog"
    ],
-   "arquivos_puxados": 31
+   "arquivos_puxados": 32
   },
   {
    "protegida": true,
@@ -8471,9 +8479,11 @@
     "useIpWhitelist",
     "useMFA",
     "useMemo",
+    "useMfaSessoes",
     "useMotionValue",
     "useMutation",
     "useNumericInput",
+    "usePasskeys",
     "usePermissions",
     "useQuery",
     "useQueryClient",
@@ -8505,7 +8515,9 @@
     "useIpMaskPreference",
     "useIpWhitelist",
     "useMFA",
+    "useMfaSessoes",
     "useNumericInput",
+    "usePasskeys",
     "usePermissions",
     "useRateLimitLogs",
     "useScrollPosition",
@@ -8529,6 +8541,7 @@
     "geo_blocks",
     "ip_whitelist",
     "login_attempts",
+    "mfa_sessions",
     "new_device_alerts",
     "permissions",
     "profiles",
@@ -8538,13 +8551,17 @@
     "security_audit_logs",
     "security_settings",
     "user_devices",
+    "user_passkeys",
     "user_sessions"
    ],
    "rpcs": [],
    "edges": [
+    "mfa-sessoes",
     "send-device-alert",
     "send-push-notification",
-    "validate-ip-geo"
+    "validate-ip-geo",
+    "webauthn-autenticacao",
+    "webauthn-registro"
    ],
    "canais_realtime": [
     "security-alerts-realtime-${Math.random().toString(36).slice(2, 8)}"
@@ -8555,7 +8572,7 @@
     "button",
     "dialog"
    ],
-   "arquivos_puxados": 68
+   "arquivos_puxados": 75
   },
   {
    "protegida": true,

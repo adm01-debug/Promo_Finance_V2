@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a0511fdbfe` · branch `main` · 2026-12-09 10:58 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `74fdca0542` · branch `main` · 2026-12-09 11:25 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -331,7 +331,7 @@
 >
 > Origem: `supabase/migrations/20260314212617_0a1622f1-b87c-45b4-96af-b589c5f843e0.sql`, `supabase/migrations/20260314213748_9f7b6de3-00ed-4be1-a331-21da0a4ce4d2.sql`, `supabase/migrations/20260518165422_5d19ef90-1069-47a2-9850-897c841223f5.sql`, `supabase/migrations/20260531123734_e923a347-4d43-4af5-b68f-db154ca7f62b.sql`, `supabase/migrations/20260531123935_090ff7cb-3843-4573-a977-3eae18581dd7.sql`, `supabase/migrations/20260711183150_5cd96ae1-0804-4d73-b367-904722df8877.sql`, `supabase/migrations/20260728104255_519fc6e0-ce25-48fc-870f-064bbcff22cb.sql`, `supabase/migrations/20260728173440_c9548968-94e3-4c53-939e-2d7cf890be29.sql`, `supabase/migrations/20260728213519_18e89190-27ac-4f1a-9ec9-0fa78dd00208.sql`, `supabase/migrations/20260728215040_cc625266-ea37-4fa7-9fc3-02b304292281.sql`, `supabase/migrations/20260728215129_68943d1e-0b53-4955-980b-d5c220bdfc46.sql`, `supabase/migrations/20260825230000_initplan_rls_e67.sql`, `supabase/migrations/20260902240000_fix_rls_gaps_pos_pr54.sql`, `supabase/migrations/20261203190000_rls_ocr_e_fechamentos_exige_papel.sql`, `supabase/migrations/20261209110000_100_67_policies_to_public_e_tmp_probe.sql`, `supabase/migrations/20261209120000_rls_owner_policies_com_empresa.sql`, `supabase/migrations/20261210130000_policies_vocabulario_unico.sql`
 
-## Onde o RLS é IGNORADO (service_role) — 453 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 455 arquivo(s)
 
 - `db/functions/observability/capture_slow_queries.sql`
 - `db/functions/retention/cleanup_log_tables.sql`
@@ -405,6 +405,7 @@
 - `supabase/functions/_shared/proxy-audit.ts`
 - `supabase/functions/_shared/sefaz/pfx.ts`
 - `supabase/functions/_shared/testing/contracts.registry.ts`
+- `supabase/functions/_shared/webauthn-challenges.ts`
 - `supabase/functions/_shared/webhook-auth.ts`
 - `supabase/functions/_shared/webhook-idempotency.ts`
 - `supabase/functions/aceitar-convite/index.ts`
@@ -482,8 +483,7 @@
 - `supabase/functions/n8n-callback/index.ts`
 - `supabase/functions/n8n-dispatch/index.ts`
 - `supabase/functions/nfe-upload-certificado/index.ts`
-- `supabase/functions/nfe-vinculo-proxy/index.ts`
-- … +303 (lista completa em `context.json`)
+- … +305 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -999,7 +999,7 @@ Middleware matcher (Next.js): nenhum
 | revoke | anon | insert | `frontend_error_logs`, `frontend_error_logs` |
 | revoke | anon | insert, update, delete, truncate | `audit_logs` |
 | revoke | anon, PUBLIC | execute | `reprocess_dlq`, `cleanup_pgss_baseline`, `compare_pg_stat_baseline` |
-| revoke | anon, authenticated | all | `mv_benchmark_setorial`, `integration_secrets`, `mv_benchmark_setorial`, `sync_regime_tributario_empresa`, `pix_template_sync_legacy`, `bling_tokens`, `bitrix_oauth_tokens`, `frontend_error_alert_state`, `tax_audit_trail`, `regime_decision_cache`, `analises_credito`, `acesso_usuario` |
+| revoke | anon, authenticated | all | `mv_benchmark_setorial`, `integration_secrets`, `mv_benchmark_setorial`, `sync_regime_tributario_empresa`, `pix_template_sync_legacy`, `bling_tokens`, `bitrix_oauth_tokens`, `frontend_error_alert_state`, `tax_audit_trail`, `regime_decision_cache`, `analises_credito`, `webauthn_challenges`, `acesso_usuario` |
 | revoke | anon, authenticated | execute | `capture_pg_stat_statements_baseline`, `detect_query_regressions`, `refresh_performance_alerts_weekly`, `capture_slow_queries`, `maintain_monthly_partitions`, `cleanup_old_cron_logs`, `cleanup_expired_tokens`, `cleanup_old_login_attempts`, `run_daily_cleanup`, `enqueue_webhook_retry`, `cleanup_pgss_baseline`, `check_nfe_xml_path_invariants`, `sync_regime_tributario_empresa` |
 | revoke | anon, authenticated | insert | `frontend_error_logs` |
 | revoke | anon, authenticated | insert, update, delete, truncate, references, trigger | `frontend_error_silence_digest_log` |
@@ -1009,6 +1009,7 @@ Middleware matcher (Next.js): nenhum
 | revoke | authenticated | all | `refresh_mv_benchmark_setorial`, `reprocessar_creditos_nfe` |
 | revoke | authenticated | execute | `audit_trigger_generic`, `auto_vincular_empresa_padrao`, `backfill_empresa_id`, `capture_index_usage_snapshot`, `capture_pg_stat_statements_baseline`, `capture_slow_queries`, `check_catalogos_tributarios_invariants`, `check_integrity_invariants`, `check_nfe_xml_path_invariants`, `cleanup_log_tables`, `cleanup_pgss_baseline`, `cleanup_rpc_observability_metrics`, `clear_login_attempts`, `compare_pg_stat_baseline`, `confirmar_conciliacao` … +78 |
 | revoke | authenticated | insert | `frontend_error_logs` |
+| revoke | authenticated | insert, update | `user_passkeys`, `mfa_sessions` |
 | revoke | authenticated | select | `empresas_certificados` |
 | revoke | authenticated | select, insert, update, delete | `cnpja_cache` |
 | revoke | authenticated | truncate, trigger, references | `public` |

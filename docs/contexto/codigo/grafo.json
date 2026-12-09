@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2300,
- "arestas": 10075,
+ "nos": 2312,
+ "arestas": 10118,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -18,11 +18,11 @@
   },
   {
    "arquivo": "src/lib/formatters.ts",
-   "importado_por": 392
+   "importado_por": 393
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 364
+   "importado_por": 365
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -50,7 +50,7 @@
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
-   "importado_por": 159
+   "importado_por": 160
   },
   {
    "arquivo": "src/components/ui/table.tsx",
@@ -58,15 +58,15 @@
   },
   {
    "arquivo": "supabase/functions/_shared/edge-observability.ts",
-   "importado_por": 119
+   "importado_por": 122
   },
   {
    "arquivo": "supabase/functions/_shared/cors.ts",
-   "importado_por": 117
+   "importado_por": 120
   },
   {
    "arquivo": "src/lib/logger.ts",
-   "importado_por": 110
+   "importado_por": 111
   },
   {
    "arquivo": "src/components/ui/tabs.tsx",
@@ -74,19 +74,19 @@
   },
   {
    "arquivo": "src/components/ui/alert.tsx",
-   "importado_por": 94
+   "importado_por": 95
   },
   {
    "arquivo": "supabase/functions/_shared/observability.ts",
    "importado_por": 90
   },
   {
-   "arquivo": "src/components/ui/switch.tsx",
-   "importado_por": 88
+   "arquivo": "supabase/functions/_shared/http-errors.ts",
+   "importado_por": 89
   },
   {
-   "arquivo": "supabase/functions/_shared/http-errors.ts",
-   "importado_por": 86
+   "arquivo": "src/components/ui/switch.tsx",
+   "importado_por": 88
   },
   {
    "arquivo": "src/components/ui/progress.tsx",
@@ -102,11 +102,11 @@
   },
   {
    "arquivo": "supabase/functions/_shared/auth-guard.ts",
-   "importado_por": 70
+   "importado_por": 73
   },
   {
    "arquivo": "supabase/functions/_shared/validation.ts",
-   "importado_por": 70
+   "importado_por": 73
   },
   {
    "arquivo": "supabase/functions/_shared/erros.ts",
@@ -117,15 +117,15 @@
    "importado_por": 58
   },
   {
+   "arquivo": "supabase/functions/_shared/zod.ts",
+   "importado_por": 57
+  },
+  {
    "arquivo": "src/components/ui/textarea.tsx",
    "importado_por": 55
   },
   {
    "arquivo": "src/hooks/useFinancialData.ts",
-   "importado_por": 54
-  },
-  {
-   "arquivo": "supabase/functions/_shared/zod.ts",
    "importado_por": 54
   },
   {
@@ -285,7 +285,7 @@
   },
   {
    "modulo": "hooks",
-   "depende_de": 27,
+   "depende_de": 28,
    "importado_por": 74
   },
   {
@@ -364,6 +364,11 @@
    "importado_por": 2
   },
   {
+   "modulo": "components/auth",
+   "depende_de": 9,
+   "importado_por": 3
+  },
+  {
    "modulo": "components/conciliacao",
    "depende_de": 8,
    "importado_por": 4
@@ -372,11 +377,6 @@
    "modulo": "components/shared",
    "depende_de": 3,
    "importado_por": 9
-  },
-  {
-   "modulo": "components/tributario",
-   "depende_de": 9,
-   "importado_por": 3
   }
  ],
  "arestas_em": "docs/contexto/codigo/grafo-arestas.json"

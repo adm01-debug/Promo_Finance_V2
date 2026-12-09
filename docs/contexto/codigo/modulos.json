@@ -912,13 +912,13 @@
   },
   {
    "modulo": "components/auth",
-   "arquivos": 14,
-   "testes": 4,
-   "linhas": 2313,
+   "arquivos": 15,
+   "testes": 6,
+   "linhas": 2495,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 13,
+   "componentes": 14,
    "hooks_locais": [
     "useAuth",
     "useConfirm",
@@ -926,31 +926,36 @@
     "useEmpresaScope",
     "useIpMaskPreference",
     "useMFA",
+    "useMfaSessoes",
     "useNivelGarantia",
+    "usePasskeys",
     "usePermissions",
     "useSessions",
     "useSmartBack",
     "useStepBackHandler",
     "useTemVinculoAtivo",
     "useUnsavedChangesGuard",
-    "useUserEmpresas",
-    "useWebAuthn"
+    "useUserEmpresas"
    ],
    "hooks_definidos": [],
    "edges": [
+    "mfa-sessoes",
     "sso-initiate",
     "sso-logout",
-    "validate-ip-geo"
+    "validate-ip-geo",
+    "webauthn-autenticacao",
+    "webauthn-registro"
    ],
    "tabelas": [
     "empresas",
     "frontend_error_logs",
     "frontend_performance_logs",
+    "mfa_sessions",
     "permissions",
     "role_permissions",
     "user_empresas",
-    "user_sessions",
-    "webauthn_credentials"
+    "user_passkeys",
+    "user_sessions"
    ],
    "rpcs": [
     "log_sso_onboarding_event",
@@ -981,9 +986,7 @@
     "edges": [
      "sso-logout"
     ],
-    "tabelas": [
-     "webauthn_credentials"
-    ],
+    "tabelas": [],
     "rpcs": []
    },
    "importado_por_outros_modulos": [
@@ -999,7 +1002,8 @@
     "hooks",
     "integrations/lovable",
     "integrations/supabase",
-    "lib"
+    "lib",
+    "lib/passkeys"
    ],
    "pacotes_externos": [
     "date-fns",
@@ -2241,13 +2245,13 @@
   },
   {
    "modulo": "components/configuracoes",
-   "arquivos": 16,
+   "arquivos": 15,
    "testes": 4,
-   "linhas": 3620,
+   "linhas": 3374,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 15,
+   "componentes": 14,
    "hooks_locais": [
     "useAtualizarRegraDuplicidade",
     "useAuth",
@@ -2282,7 +2286,6 @@
     "useTypingDetection",
     "useUpdateRegraRoteamento",
     "useUpdateRiskRule",
-    "useWebAuthn",
     "useWebPushSubscription",
     "useWindowSize"
    ],
@@ -2306,8 +2309,7 @@
     "regras_roteamento_financeiro",
     "risk_rules",
     "security_settings",
-    "user_onboarding_progress",
-    "webauthn_credentials"
+    "user_onboarding_progress"
    ],
    "rpcs": [
     "delete_cron_job",
@@ -5595,6 +5597,7 @@
     "useNumericInput",
     "useOnboardingProgress",
     "useOpenFinance",
+    "usePasskeys",
     "usePlanoContas",
     "usePreferenciasSistema",
     "usePrefersReducedMotion",
@@ -5679,7 +5682,6 @@
     "useVendedoresAtivos",
     "useVirtualListScrollRestoration",
     "useVirtualRows",
-    "useWebAuthn",
     "useWebPushSubscription",
     "useWebhooksLog",
     "useWebhooksRecentes",
@@ -5711,6 +5713,8 @@
     "sefaz-manifestar",
     "send-push-notification",
     "upload-anexo",
+    "webauthn-autenticacao",
+    "webauthn-registro",
     "whatsapp-ia-proativo"
    ],
    "tabelas": [
@@ -5810,12 +5814,12 @@
     "user_active_filters",
     "user_empresas",
     "user_onboarding_progress",
+    "user_passkeys",
     "user_preferences",
     "vendedores",
     "vw_contas_pagar_painel",
     "vw_contas_receber_painel",
     "vw_webhooks_recentes",
-    "webauthn_credentials",
     "webhook_dlq",
     "webhooks_log"
    ],
@@ -7482,9 +7486,9 @@
   },
   {
    "modulo": "hooks",
-   "arquivos": 280,
+   "arquivos": 282,
    "testes": 12,
-   "linhas": 42604,
+   "linhas": 42772,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -7822,6 +7826,7 @@
     "useMetricasAprendizadoIA",
     "useMetricasCobranca",
     "useMetricasRpc",
+    "useMfaSessoes",
     "useMovimentacoes",
     "useN8nDispatchLogs",
     "useN8nWorkflowConfigs",
@@ -7841,6 +7846,7 @@
     "useOverlayRejeicoesAuditoria",
     "usePagamentosRecorrentes",
     "usePapeisAlerta",
+    "usePasskeys",
     "usePendingAnomaliasQueue",
     "usePendingAnomaliasQueueInfinite",
     "usePerDcomp",
@@ -8343,6 +8349,7 @@
     "useUpdateMeta",
     "useMetricasAprendizadoIA",
     "useMFA",
+    "useMfaSessoes",
     "useN8nDispatchLogs",
     "useN8nWorkflowConfigs",
     "useCreateNegativacao",
@@ -8391,6 +8398,7 @@
     "useRegistrarRejeicoesOverlay",
     "useResolverRejeicaoOverlay",
     "usePagamentosRecorrentes",
+    "usePasskeys",
     "useEnviarBitrix24Tributario",
     "useGerarPdfTributario",
     "usePerDcomp",
@@ -8607,6 +8615,7 @@
     "guardar-xml-nfe-autorizada",
     "insights-relatorio",
     "log-sped-bitrix24",
+    "mfa-sessoes",
     "nfe-upload-certificado",
     "nfe-vinculo-proxy",
     "notify-saved-filter",
@@ -8629,6 +8638,8 @@
     "upload-anexo",
     "validate-ip-geo",
     "verificar-conformidade-fiscal",
+    "webauthn-autenticacao",
+    "webauthn-registro",
     "whatsapp-ia-proativo"
    ],
    "tabelas": [
@@ -8744,6 +8755,7 @@
     "logs_baixa_automatica",
     "logs_conciliacao_retroativa",
     "metas_financeiras",
+    "mfa_sessions",
     "movimentacoes",
     "n8n_dispatch_logs",
     "ncms",
@@ -8832,6 +8844,7 @@
     "user_empresas",
     "user_filter_presets",
     "user_onboarding_progress",
+    "user_passkeys",
     "user_preferences",
     "user_roles",
     "user_sessions",
@@ -9000,7 +9013,9 @@
      "sso-test-login",
      "sso-validate-config",
      "validate-ip-geo",
-     "verificar-conformidade-fiscal"
+     "verificar-conformidade-fiscal",
+     "webauthn-autenticacao",
+     "webauthn-registro"
     ],
     "tabelas": [
      "acoes_recomendadas",
@@ -9095,6 +9110,7 @@
      "lancamentos_contabeis",
      "logs_conciliacao_retroativa",
      "metas_financeiras",
+     "mfa_sessions",
      "movimentacoes",
      "n8n_dispatch_logs",
      "negativacoes",
@@ -9174,6 +9190,7 @@
      "user_empresas",
      "user_filter_presets",
      "user_onboarding_progress",
+     "user_passkeys",
      "user_preferences",
      "user_roles",
      "user_sessions",
@@ -9328,6 +9345,7 @@
     "lib/nfe",
     "lib/offline",
     "lib/organizacoes",
+    "lib/passkeys",
     "lib/sso",
     "lib/tributario",
     "pages",
@@ -9349,7 +9367,7 @@
   {
    "modulo": "hooks/__tests__",
    "arquivos": 0,
-   "testes": 114,
+   "testes": 116,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -9980,9 +9998,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 90,
+   "arquivos": 91,
    "testes": 2,
-   "linhas": 11784,
+   "linhas": 11809,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10012,7 +10030,8 @@
    "edges": [
     "gerar-sped-ecd",
     "gerar-sped-ecf",
-    "log-sped-bitrix24"
+    "log-sped-bitrix24",
+    "mfa-sessoes"
    ],
    "tabelas": [
     "contas_bancarias",
@@ -10051,7 +10070,9 @@
     "progressbar"
    ],
    "diretos": {
-    "edges": [],
+    "edges": [
+     "mfa-sessoes"
+    ],
     "tabelas": [
      "contas_bancarias",
      "frontend_error_logs",
@@ -10195,7 +10216,7 @@
   {
    "modulo": "lib/__tests__",
    "arquivos": 0,
-   "testes": 101,
+   "testes": 104,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -10775,6 +10796,37 @@
    "importado_por_outros_modulos": [
     "hooks",
     "pages/organizacoes"
+   ],
+   "depende_de_modulos": [],
+   "pacotes_externos": []
+  },
+  {
+   "modulo": "lib/passkeys",
+   "arquivos": 1,
+   "testes": 0,
+   "linhas": 271,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "components/auth",
+    "hooks"
    ],
    "depende_de_modulos": [],
    "pacotes_externos": []
@@ -11515,6 +11567,7 @@
     "useMetasFinanceiras",
     "useMetricasCobranca",
     "useMetricasRpc",
+    "useMfaSessoes",
     "useMovimentacoes",
     "useN8nDispatchLogs",
     "useN8nWorkflowConfigs",
@@ -11528,6 +11581,7 @@
     "useOperacoesTributaveis",
     "usePagamentosRecorrentes",
     "usePapeisAlerta",
+    "usePasskeys",
     "usePendingAnomaliasQueue",
     "usePendingAnomaliasQueueInfinite",
     "usePerDcomp",
@@ -11714,6 +11768,7 @@
     "health",
     "insights-relatorio",
     "log-sped-bitrix24",
+    "mfa-sessoes",
     "notify-saved-filter",
     "observabilidade-banco",
     "open-finance",
@@ -11731,6 +11786,8 @@
     "upload-anexo",
     "validar-token-contador",
     "validate-ip-geo",
+    "webauthn-autenticacao",
+    "webauthn-registro",
     "webhook-replay",
     "webhook-simulator",
     "whatsapp-ia-proativo"
@@ -11838,6 +11895,7 @@
     "logs_baixa_automatica",
     "logs_conciliacao_retroativa",
     "metas_financeiras",
+    "mfa_sessions",
     "movimentacoes",
     "n8n_dispatch_logs",
     "ncms",
@@ -11911,6 +11969,7 @@
     "user_empresas",
     "user_filter_presets",
     "user_onboarding_progress",
+    "user_passkeys",
     "user_preferences",
     "user_roles",
     "user_sessions",
@@ -12379,6 +12438,7 @@
     "external-data",
     "gerar-pacote-evidencias",
     "gerar-resumo-executivo-semanal",
+    "mfa-sessoes",
     "notify-saved-filter",
     "observabilidade-banco",
     "scim-server",
@@ -14050,6 +14110,7 @@
     "useMetricasAprendizadoIA",
     "useMetricasCobranca",
     "useMetricasRpc",
+    "useMfaSessoes",
     "useMovimentacoes",
     "useN8nDispatchLogs",
     "useN8nWorkflowConfigs",
@@ -14069,6 +14130,7 @@
     "useOverlayRejeicoesAuditoria",
     "usePagamentosRecorrentes",
     "usePapeisAlerta",
+    "usePasskeys",
     "usePendingAnomaliasQueue",
     "usePendingAnomaliasQueueInfinite",
     "usePerDcomp",
@@ -14270,7 +14332,6 @@
     "useVincularNfe",
     "useVirtualListScrollRestoration",
     "useVirtualRows",
-    "useWebAuthn",
     "useWebPushSubscription",
     "useWebhooksLog",
     "useWebhooksRecentes",
@@ -14328,6 +14389,7 @@
     "guardar-xml-nfe-autorizada",
     "insights-relatorio",
     "log-sped-bitrix24",
+    "mfa-sessoes",
     "nfe-upload-certificado",
     "nfe-vinculo-proxy",
     "notify-saved-filter",
@@ -14352,6 +14414,8 @@
     "upload-anexo",
     "validate-ip-geo",
     "verificar-conformidade-fiscal",
+    "webauthn-autenticacao",
+    "webauthn-registro",
     "webhook-replay",
     "webhook-simulator",
     "whatsapp-ia-proativo"
@@ -14478,6 +14542,7 @@
     "logs_baixa_automatica",
     "logs_conciliacao_retroativa",
     "metas_financeiras",
+    "mfa_sessions",
     "movimentacoes",
     "n8n_dispatch_logs",
     "ncms",
@@ -14573,6 +14638,7 @@
     "user_empresas",
     "user_filter_presets",
     "user_onboarding_progress",
+    "user_passkeys",
     "user_preferences",
     "user_roles",
     "user_sessions",
@@ -14594,7 +14660,6 @@
     "vw_transferencias_painel",
     "vw_tributario_dashboard",
     "vw_webhooks_recentes",
-    "webauthn_credentials",
     "webhook_dlq",
     "webhook_simulation_results",
     "webhook_simulation_runs",

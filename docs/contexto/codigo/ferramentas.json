@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3029)",
-   "SQL (1303)",
+   "TypeScript (3052)",
+   "SQL (1304)",
    "Markdown (245)",
    "JSON (102)",
    "JavaScript (100)",
@@ -1796,6 +1796,10 @@
     "arquivos": 1
    },
    {
+    "host": "app.promo.test",
+    "arquivos": 1
+   },
+   {
     "host": "atacante.test",
     "arquivos": 1
    },
@@ -1861,6 +1865,10 @@
    },
    {
     "host": "evil.exemplo",
+    "arquivos": 1
+   },
+   {
+    "host": "evil.test",
     "arquivos": 1
    },
    {

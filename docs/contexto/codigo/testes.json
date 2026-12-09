@@ -5,25 +5,25 @@
   "vitest",
   "playwright"
  ],
- "total": 882,
+ "total": 893,
  "por_tipo": {
   "contrato": 14,
   "e2e": 39,
   "pytest": 31,
-  "unit": 788
+  "unit": 799
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 591
+   "arquivos": 598
   },
   {
    "padrao": "outro",
-   "arquivos": 141
+   "arquivos": 142
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 102
+   "arquivos": 105
   },
   {
    "padrao": "e2e/",
@@ -867,7 +867,7 @@
   {
    "arquivo": "src/components/__tests__/confirmacao-exclusao.supabase.test.tsx",
    "tipo": "unit",
-   "linhas": 212,
+   "linhas": 219,
    "testa": [
     "src/components/admin/GerenciadorPermissoes.tsx",
     "src/components/auth/WebAuthnManager.tsx",
@@ -1183,6 +1183,15 @@
    "casos": 2
   },
   {
+   "arquivo": "src/components/auth/__tests__/MfaSessoesPanel.test.tsx",
+   "tipo": "unit",
+   "linhas": 90,
+   "testa": [
+    "src/components/auth/MfaSessoesPanel.tsx"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/components/auth/__tests__/ProtectedRoute.mfa.test.tsx",
    "tipo": "unit",
    "linhas": 91,
@@ -1209,6 +1218,15 @@
     "src/components/auth/ProtectedRoute.tsx"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/components/auth/__tests__/WebAuthnManager.test.tsx",
+   "tipo": "unit",
+   "linhas": 126,
+   "testa": [
+    "src/components/auth/WebAuthnManager.tsx"
+   ],
+   "casos": 8
   },
   {
    "arquivo": "src/components/bling/__tests__/ProdutoCclasstribDialog.unificar.test.tsx",
@@ -3443,6 +3461,15 @@
    "casos": 3
   },
   {
+   "arquivo": "src/hooks/__tests__/useMFA.sessao-mfa.test.tsx",
+   "tipo": "unit",
+   "linhas": 99,
+   "testa": [
+    "src/hooks/useMFA.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/hooks/__tests__/useNfeEventos.test.tsx",
    "tipo": "unit",
    "linhas": 144,
@@ -3506,6 +3533,15 @@
     "src/hooks/useOrganizacoes.ts"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/hooks/__tests__/usePasskeys.test.tsx",
+   "tipo": "unit",
+   "linhas": 261,
+   "testa": [
+    "src/hooks/usePasskeys.ts"
+   ],
+   "casos": 11
   },
   {
    "arquivo": "src/hooks/__tests__/usePreferenciasSistema.test.tsx",
@@ -4383,6 +4419,15 @@
    "casos": 33
   },
   {
+   "arquivo": "src/lib/__tests__/mfa-sessoes.test.ts",
+   "tipo": "unit",
+   "linhas": 28,
+   "testa": [
+    "src/lib/mfa-sessoes.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/lib/__tests__/navigation.test.ts",
    "tipo": "unit",
    "linhas": 139,
@@ -4454,6 +4499,15 @@
     "src/lib/paginar-postgrest.ts"
    ],
    "casos": 8
+  },
+  {
+   "arquivo": "src/lib/__tests__/passkeys-regras.test.ts",
+   "tipo": "unit",
+   "linhas": 241,
+   "testa": [
+    "src/lib/passkeys/regras.ts"
+   ],
+   "casos": 14
   },
   {
    "arquivo": "src/lib/__tests__/plano-contas-csv-importer.test.ts",
@@ -4831,6 +4885,15 @@
     "src/lib/utils.ts"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "src/lib/__tests__/webauthn-regras.test.ts",
+   "tipo": "unit",
+   "linhas": 261,
+   "testa": [
+    "supabase/functions/_shared/webauthn-regras.ts"
+   ],
+   "casos": 28
   },
   {
    "arquivo": "src/lib/arquitetura/__tests__/conformidade-arquitetura.test.ts",
@@ -7259,6 +7322,15 @@
    "casos": 16
   },
   {
+   "arquivo": "supabase/functions/_shared/webauthn-regras_test.ts",
+   "tipo": "unit",
+   "linhas": 77,
+   "testa": [
+    "supabase/functions/_shared/webauthn-regras.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "supabase/functions/_shared/webhook-auth_test.ts",
    "tipo": "unit",
    "linhas": 380,
@@ -7715,6 +7787,17 @@
    "casos": 5
   },
   {
+   "arquivo": "supabase/functions/mfa-sessoes/index.test.ts",
+   "tipo": "unit",
+   "linhas": 28,
+   "testa": [
+    "supabase/functions/_shared/testing/contract-harness.ts",
+    "supabase/functions/mfa-sessoes/index.ts",
+    "supabase/functions/mfa-sessoes/schema.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "supabase/functions/monitor-health/index.test.ts",
    "tipo": "unit",
    "linhas": 137,
@@ -8049,6 +8132,28 @@
    "casos": 9
   },
   {
+   "arquivo": "supabase/functions/webauthn-autenticacao/index.test.ts",
+   "tipo": "unit",
+   "linhas": 32,
+   "testa": [
+    "supabase/functions/_shared/testing/contract-harness.ts",
+    "supabase/functions/webauthn-autenticacao/index.ts",
+    "supabase/functions/webauthn-autenticacao/schema.ts"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "supabase/functions/webauthn-registro/index.test.ts",
+   "tipo": "unit",
+   "linhas": 39,
+   "testa": [
+    "supabase/functions/_shared/testing/contract-harness.ts",
+    "supabase/functions/webauthn-registro/index.ts",
+    "supabase/functions/webauthn-registro/schema.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "supabase/functions/webhook-retry-worker/index.test.ts",
    "tipo": "unit",
    "linhas": 246,
@@ -8230,9 +8335,10 @@
   "src/components/asaas/tabs/ConfigTab.tsx": 1,
   "src/components/asaas/tabs/FilaTab.tsx": 1,
   "src/components/auth/EmpresaGuard.tsx": 1,
+  "src/components/auth/MfaSessoesPanel.tsx": 1,
   "src/components/auth/ProtectedRoute.tsx": 3,
   "src/components/auth/TwoFactorSetup.tsx": 1,
-  "src/components/auth/WebAuthnManager.tsx": 1,
+  "src/components/auth/WebAuthnManager.tsx": 2,
   "src/components/bling/ProdutoCclasstribDialog.tsx": 1,
   "src/components/boletos/BoletoBarcode.tsx": 1,
   "src/components/categorias/CategoriaTable.tsx": 1,
@@ -8511,7 +8617,7 @@
   "src/hooks/useKeyboardNavigation.ts": 1,
   "src/hooks/useKeyboardShortcuts.ts": 2,
   "src/hooks/useLancamentosContabeis.ts": 1,
-  "src/hooks/useMFA.ts": 1,
+  "src/hooks/useMFA.ts": 2,
   "src/hooks/useMainHeadingLabel.ts": 1,
   "src/hooks/useManifestarNfe.ts": 1,
   "src/hooks/useMetricasAprendizadoIA.ts": 1,
@@ -8527,6 +8633,7 @@
   "src/hooks/useOptimizedQueries.ts": 1,
   "src/hooks/useOrganizacoes.ts": 2,
   "src/hooks/useOverlayRejeicoesAuditoria.ts": 2,
+  "src/hooks/usePasskeys.ts": 1,
   "src/hooks/usePerDcomp.ts": 2,
   "src/hooks/usePixTemplates.ts": 1,
   "src/hooks/usePlanoContas.ts": 4,
@@ -8620,6 +8727,7 @@
   "src/lib/magic-bytes.ts": 1,
   "src/lib/manutencao-banco.ts": 1,
   "src/lib/masks.ts": 1,
+  "src/lib/mfa-sessoes.ts": 1,
   "src/lib/navigation-intent.ts": 1,
   "src/lib/navigation.ts": 11,
   "src/lib/nfe/grupo-ibscbs-item.ts": 1,
@@ -8635,6 +8743,7 @@
   "src/lib/optimistic-lock.ts": 1,
   "src/lib/organizacoes/convites.ts": 1,
   "src/lib/paginar-postgrest.ts": 1,
+  "src/lib/passkeys/regras.ts": 1,
   "src/lib/pdf-generator/conciliacao.ts": 1,
   "src/lib/plano-contas-csv-importer.ts": 1,
   "src/lib/postgrest-filtros.ts": 1,
@@ -8864,12 +8973,13 @@
   "supabase/functions/_shared/sped/bloco9.ts": 1,
   "supabase/functions/_shared/sped/push-helper.ts": 1,
   "supabase/functions/_shared/sql-write-guard.ts": 1,
-  "supabase/functions/_shared/testing/contract-harness.ts": 16,
+  "supabase/functions/_shared/testing/contract-harness.ts": 19,
   "supabase/functions/_shared/testing/contracts.registry.ts": 4,
   "supabase/functions/_shared/tributario-logic.ts": 2,
   "supabase/functions/_shared/validation.ts": 8,
   "supabase/functions/_shared/venda/regras.ts": 1,
   "supabase/functions/_shared/versioned-contract.ts": 1,
+  "supabase/functions/_shared/webauthn-regras.ts": 2,
   "supabase/functions/_shared/webhook-auth.ts": 3,
   "supabase/functions/_shared/webhook-idempotency.ts": 1,
   "supabase/functions/_shared/webhook-pipeline.ts": 1,
@@ -8911,6 +9021,8 @@
   "supabase/functions/insights-relatorio/index.ts": 1,
   "supabase/functions/mcp-query/index.ts": 1,
   "supabase/functions/mcp-query/sql-policy.ts": 1,
+  "supabase/functions/mfa-sessoes/index.ts": 1,
+  "supabase/functions/mfa-sessoes/schema.ts": 1,
   "supabase/functions/monitor-health/index.ts": 1,
   "supabase/functions/n8n-callback/index.ts": 1,
   "supabase/functions/nfe-vinculo-proxy/index.ts": 1,
@@ -8940,6 +9052,10 @@
   "supabase/functions/sync-fundamentacao-legal/montar.ts": 1,
   "supabase/functions/upload-anexo/index.ts": 1,
   "supabase/functions/validar-token-contador/index.ts": 1,
+  "supabase/functions/webauthn-autenticacao/index.ts": 1,
+  "supabase/functions/webauthn-autenticacao/schema.ts": 1,
+  "supabase/functions/webauthn-registro/index.ts": 1,
+  "supabase/functions/webauthn-registro/schema.ts": 1,
   "supabase/functions/webhook-retry-worker/index.ts": 1,
   "supabase/functions/whatsapp-ia-proativo/index.ts": 1,
   "supabase/functions/whatsapp-webhook/index.ts": 5,
@@ -9158,6 +9274,7 @@
    "src/hooks/useManagedFilters.ts",
    "src/hooks/useManutencaoBanco.ts",
    "src/hooks/useMetasFinanceiras.ts",
+   "src/hooks/useMfaSessoes.ts",
    "src/hooks/useN8nWorkflowConfigs.ts",
    "src/hooks/useNegativacoes.ts",
    "src/hooks/useNetworkStatus.ts",

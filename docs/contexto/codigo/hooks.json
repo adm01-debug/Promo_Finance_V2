@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 331,
+ "total": 333,
  "hooks": [
   {
    "arquivo": "src/components/admin/anomalia-preferences/useSaveAnomaliaPreferences.ts",
@@ -2079,7 +2079,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 154,
+   "usado_por": 155,
    "usado_por_arquivos": [
     "src/components/admin/AnomaliaToastHistorico.tsx",
     "src/components/admin/CronJobsStatus.tsx",
@@ -2094,7 +2094,6 @@
     "src/components/auth/EmpresaSelectionGate.tsx",
     "src/components/auth/PermissionGate.tsx",
     "src/components/auth/ProtectedRoute.tsx",
-    "src/components/auth/WebAuthnManager.tsx",
     "src/components/categorias/CategoriaForm.tsx",
     "src/components/clientes/ClienteForm.tsx",
     "src/components/clientes/RiscoCreditoCard.tsx",
@@ -2110,7 +2109,8 @@
     "src/components/conciliacao/SessoesConciliacaoPanel.tsx",
     "src/components/configuracoes/RegrasBloqueioDuplicidadePanel.tsx",
     "src/components/configuracoes/RegrasRiscoTab.tsx",
-    "src/components/configuracoes/RetencaoDadosPanel.tsx"
+    "src/components/configuracoes/RetencaoDadosPanel.tsx",
+    "src/components/configuracoes/SecuritySettings.tsx"
    ],
    "coberto_por_testes": 5
   },
@@ -5045,12 +5045,13 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 8,
+   "usado_por": 9,
    "usado_por_arquivos": [
     "src/components/admin/IpMaskToggle.tsx",
     "src/components/audit/AuditLogTable.tsx",
     "src/components/audit/jit/SSOJitEventsTable.tsx",
     "src/components/auth/MFASettings.tsx",
+    "src/components/auth/MfaSessoesPanel.tsx",
     "src/components/security/EventosSegurancaTab.tsx",
     "src/components/security/RateLimitDashboard.tsx",
     "src/components/security/rate-limit/BlockedIPsTab.tsx",
@@ -5459,7 +5460,7 @@
    "hooks_exportados": [
     "useMFA"
    ],
-   "linhas": 194,
+   "linhas": 197,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -5476,7 +5477,30 @@
     "src/components/auth/MFASettings.tsx",
     "src/components/auth/MfaChallenge.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
+  },
+  {
+   "arquivo": "src/hooks/useMfaSessoes.ts",
+   "hooks_exportados": [
+    "useMfaSessoes"
+   ],
+   "linhas": 32,
+   "dominio": "hooks",
+   "tabelas": [
+    "mfa_sessions"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/auth/MfaSessoesPanel.tsx"
+   ],
+   "coberto_por_testes": 0
   },
   {
    "arquivo": "src/hooks/useN8nDispatchLogs.ts",
@@ -6032,6 +6056,34 @@
     "src/components/pagamentos-recorrentes/pagamento-recorrente-model.ts"
    ],
    "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/usePasskeys.ts",
+   "hooks_exportados": [
+    "usePasskeys"
+   ],
+   "linhas": 133,
+   "dominio": "hooks",
+   "tabelas": [
+    "user_passkeys"
+   ],
+   "rpcs": [],
+   "edges": [
+    "webauthn-autenticacao",
+    "webauthn-registro"
+   ],
+   "hooks_internos": [
+    "useAuth",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/auth/WebAuthnManager.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/usePdfTributario.ts",
@@ -8435,10 +8487,8 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 3,
+   "usado_por": 1,
    "usado_por_arquivos": [
-    "src/components/auth/WebAuthnManager.tsx",
-    "src/components/configuracoes/BiometricSettings.tsx",
     "src/pages/Auth.hooks.ts"
    ],
    "coberto_por_testes": 1

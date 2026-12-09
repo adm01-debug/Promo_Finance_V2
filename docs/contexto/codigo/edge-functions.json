@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "pasta": "supabase/functions",
- "total": 119,
+ "total": 122,
  "verify_jwt_false": [
   "analise-fluxo-ia",
   "analyze-document",
@@ -197,6 +197,9 @@
   "supabase/functions/_shared/venda/schemas.ts",
   "supabase/functions/_shared/versioned-contract.ts",
   "supabase/functions/_shared/versioned-contract_test.ts",
+  "supabase/functions/_shared/webauthn-challenges.ts",
+  "supabase/functions/_shared/webauthn-regras.ts",
+  "supabase/functions/_shared/webauthn-regras_test.ts",
   "supabase/functions/_shared/webhook-auth.ts",
   "supabase/functions/_shared/webhook-auth_test.ts",
   "supabase/functions/_shared/webhook-idempotency.ts",
@@ -3059,6 +3062,41 @@
    "testes": 2
   },
   {
+   "nome": "mfa-sessoes",
+   "entrada": "supabase/functions/mfa-sessoes/index.ts",
+   "arquivos": 2,
+   "linhas": 133,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS",
+    "POST"
+   ],
+   "tabelas": [
+    "mfa_sessions"
+   ],
+   "rpcs": [],
+   "env": [],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth-guard.ts",
+    "cors.ts",
+    "edge-observability.ts",
+    "http-errors.ts",
+    "validation.ts",
+    "webauthn-regras.ts",
+    "zod.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/lib/mfa-sessoes.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 2
+  },
+  {
    "nome": "monitor-health",
    "entrada": "supabase/functions/monitor-health/index.ts",
    "arquivos": 1,
@@ -4849,6 +4887,78 @@
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
    "testes": 0
+  },
+  {
+   "nome": "webauthn-autenticacao",
+   "entrada": "supabase/functions/webauthn-autenticacao/index.ts",
+   "arquivos": 2,
+   "linhas": 237,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS",
+    "POST"
+   ],
+   "tabelas": [
+    "user_passkeys"
+   ],
+   "rpcs": [],
+   "env": [],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth-guard.ts",
+    "cors.ts",
+    "edge-observability.ts",
+    "http-errors.ts",
+    "validation.ts",
+    "webauthn-challenges.ts",
+    "webauthn-regras.ts",
+    "zod.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/usePasskeys.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 1
+  },
+  {
+   "nome": "webauthn-registro",
+   "entrada": "supabase/functions/webauthn-registro/index.ts",
+   "arquivos": 2,
+   "linhas": 218,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS",
+    "POST"
+   ],
+   "tabelas": [
+    "user_passkeys"
+   ],
+   "rpcs": [],
+   "env": [],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth-guard.ts",
+    "cors.ts",
+    "edge-observability.ts",
+    "http-errors.ts",
+    "validation.ts",
+    "webauthn-challenges.ts",
+    "webauthn-regras.ts",
+    "zod.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/usePasskeys.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 1
   },
   {
    "nome": "webhook-replay",

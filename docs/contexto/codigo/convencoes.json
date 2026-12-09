@@ -11,19 +11,19 @@
    "src/hooks (3)"
   ],
   "hooks": [
-   "src/hooks (293)",
+   "src/hooks (295)",
    "src/components (28)",
    "src/pages (6)"
   ],
   "servicos_logica": [
-   "src/lib (316)",
+   "src/lib (318)",
    "scripts/graphify (7)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (591)",
-   "outro (141)",
-   "co-localizado (*.test) (102)"
+   "co-localizado (__tests__) (598)",
+   "outro (142)",
+   "co-localizado (*.test) (105)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: passkeys (WebAuthn) e sessões MFA ligadas ponta a ponta (#854)",
    "feat: painel de observabilidade do banco (baseline de queries, RPC, exceções de índices) (#855)",
    "feat: painel de gates de segurança e manutenção segura do banco (#856)",
    "feat: dispositivos conhecidos, alerta de novo dispositivo e bloqueio de login (#853)",
-   "feat: histórico de simulações de regime tributário (tabela simulacoes) (#861)",
-   "feat: regras de duplicidade configuráveis e revisão de bloqueios (#858)"
+   "feat: histórico de simulações de regime tributário (tabela simulacoes) (#861)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

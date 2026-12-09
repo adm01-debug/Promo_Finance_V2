@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 337,
+ "total": 339,
  "por_camada": {
   "config": 2,
   "contexts": 1,
   "integrations": 3,
-  "lib": 316,
+  "lib": 318,
   "python": 15
  },
  "arquivos": [
@@ -793,7 +793,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 361,
+   "usado_por": 362,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
@@ -2431,11 +2431,12 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 14,
+   "usado_por": 16,
    "usado_por_modulos": [
     "components/integracoes",
     "components/usuarios",
     "hooks",
+    "lib",
     "pages"
    ],
    "coberto_por_testes": 4,
@@ -3076,7 +3077,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 384,
+   "usado_por": 385,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
@@ -3222,7 +3223,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 9,
+   "usado_por": 10,
    "usado_por_modulos": [
     "components/audit",
     "components/auth",
@@ -3341,7 +3342,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 110,
+   "usado_por": 111,
    "usado_por_modulos": [
     "components/admin",
     "components/aprovacoes",
@@ -3480,6 +3481,32 @@
     "components/empresas",
     "components/fornecedores",
     "pages/tributario"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/mfa-sessoes.ts",
+   "camada": "lib",
+   "exports": [
+    "registrarSessaoMfa"
+   ],
+   "export_default": null,
+   "linhas": 25,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [
+    "mfa-sessoes"
+   ],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/auth",
+    "hooks"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -4112,6 +4139,52 @@
     "hooks"
    ],
    "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/passkeys/regras.ts",
+   "camada": "lib",
+   "exports": [
+    "MAX_PASSKEYS",
+    "NOME_PASSKEY_MAX",
+    "OpcoesAutenticacaoJSON",
+    "OpcoesCriacaoJSON",
+    "Passkey",
+    "SessaoMfa",
+    "base64urlParaBuffer",
+    "bufferParaBase64url",
+    "classificarSessoesMfa",
+    "credencialAutenticacaoParaJson",
+    "credencialCriacaoParaJson",
+    "limiteDePasskeys",
+    "mensagemErroPasskey",
+    "nomeDaPasskey",
+    "normalizarNome",
+    "opcoesAutenticacaoParaNavegador",
+    "opcoesCriacaoParaNavegador",
+    "resumirDispositivo",
+    "rotuloTipoPasskey",
+    "sessaoMfaAtiva",
+    "tempoRestanteMfa",
+    "validarNomePasskey",
+    "webauthnSuportado"
+   ],
+   "export_default": null,
+   "linhas": 271,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 4,
+   "usado_por_modulos": [
+    "components/auth",
+    "hooks"
+   ],
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {

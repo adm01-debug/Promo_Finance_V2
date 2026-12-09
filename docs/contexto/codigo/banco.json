@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1217,
+ "migrations": 1218,
  "seeds": [],
  "avisos": [
   "219 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -31007,11 +31007,13 @@
      "verified"
     ]
    },
-   "usada_no_front": 0,
-   "usada_em_edges": [],
+   "usada_no_front": 1,
+   "usada_em_edges": [
+    "mfa-sessoes"
+   ],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "movimentacoes": {
    "colunas": {
@@ -50676,6 +50678,20 @@
   },
   "user_passkeys": {
    "colunas": {
+    "backed_up": {
+     "tipo": "boolean",
+     "nn": false,
+     "pk": false,
+     "default": "false",
+     "ref": null
+    },
+    "counter": {
+     "tipo": "bigint",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
     "created_at": {
      "tipo": "timestamp with time zone",
      "nn": true,
@@ -50690,6 +50706,20 @@
      "default": null,
      "ref": null
     },
+    "device_type": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "friendly_name": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "id": {
      "tipo": "uuid",
      "nn": true,
@@ -50697,8 +50727,22 @@
      "default": "gen_random_uuid()",
      "ref": null
     },
+    "last_used_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "public_key": {
      "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "transports": {
+     "tipo": "text[]",
      "nn": false,
      "pk": false,
      "default": null,
@@ -50775,20 +50819,16 @@
    },
    "drift": {
     "so_na_migration": [],
-    "so_no_types": [
-     "backed_up",
-     "counter",
-     "device_type",
-     "friendly_name",
-     "last_used_at",
-     "transports"
-    ]
+    "so_no_types": []
    },
-   "usada_no_front": 0,
-   "usada_em_edges": [],
+   "usada_no_front": 1,
+   "usada_em_edges": [
+    "webauthn-autenticacao",
+    "webauthn-registro"
+   ],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "user_preferences": {
    "colunas": {
@@ -51684,10 +51724,12 @@
     ]
    },
    "usada_no_front": 0,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "_shared"
+   ],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "webauthn_credentials": {
    "colunas": {
@@ -51819,7 +51861,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 2,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
