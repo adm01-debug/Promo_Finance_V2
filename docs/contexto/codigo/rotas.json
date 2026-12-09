@@ -2268,10 +2268,11 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alert",
     "button",
     "dialog"
    ],
-   "arquivos_puxados": 47
+   "arquivos_puxados": 51
   },
   {
    "protegida": true,
@@ -7299,6 +7300,7 @@
     "usePasskeys",
     "useQuery",
     "useQueryClient",
+    "useRef",
     "useSpring",
     "useState",
     "useTransform"
@@ -7311,6 +7313,7 @@
    ],
    "tabelas": [
     "audit_logs",
+    "email_verifications",
     "frontend_error_logs",
     "frontend_performance_logs",
     "profiles",
@@ -7329,7 +7332,7 @@
     "button",
     "dialog"
    ],
-   "arquivos_puxados": 32
+   "arquivos_puxados": 35
   },
   {
    "protegida": true,
@@ -8504,7 +8507,7 @@
     "button",
     "dialog"
    ],
-   "arquivos_puxados": 21
+   "arquivos_puxados": 23
   },
   {
    "protegida": true,

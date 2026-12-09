@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b98936582d65d71220613dba28de923dcedd26e6",
+  "sha": "bef7f3b3805d6b01417778e9585343a44850fd36",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-09 17:26 UTC",
-  "files_total": 5048,
-  "code_files": 4549,
-  "code_lines": 651066
+  "generated_at": "2026-12-09 19:06 UTC",
+  "files_total": 5055,
+  "code_files": 4556,
+  "code_lines": 652275
  },
  "version": "1.3.2",
- "facts_hash": "cc8bf5fc2796ca73",
+ "facts_hash": "0fcc330c6e5592e5",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -341,9 +341,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1676,
-   ".tsx": 1422,
-   ".sql": 1306,
+   ".ts": 1679,
+   ".tsx": 1425,
+   ".sql": 1307,
    ".mjs": 83,
    ".py": 46,
    ".js": 16,
@@ -48417,6 +48417,112 @@
      "v_gatilho"
     ]
    },
+   "emitir_token_reset_senha": {
+    "args": "p_user_email text, p_ttl_minutos integer DEFAULT 60",
+    "returns": "uuid",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_user_id uuid; v_id uuid; BEGIN IF v_uid IS NULL OR NOT public.has_role(v_uid, 'admin'::public.app_role) THEN RAISE EXCEPTION 'acesso_negado' USING ERRCODE = '42501'; END IF; IF p_ttl_minutos IS NULL OR p_ttl_minutos < 5 OR p_ttl_minutos > 1440 THEN RAISE EXCEPTION 'ttl_invalido' USING ERRCODE = '22023'; END IF; SELECT u.id INTO v_user_id FROM auth.users u WHERE lower(u.email) = lower(btrim(p_user_email)) LIMIT 1; IF v_user_id IS NULL THEN RETURN NULL; END IF; INSERT INTO public.password_reset_tokens (user_id, token_hash, expires_at) VALUES ( v_user_id, encode(sha256(convert_to(gen_random_uuid()::text || clock_timestamp()::text || gen_random_uuid()::text, ' …",
+    "raises": [
+     "acesso_negado",
+     "ttl_invalido"
+    ],
+    "tables": [
+     "auth",
+     "password_reset_tokens",
+     "v_id",
+     "v_user_id"
+    ]
+   },
+   "status_token_reset_senha": {
+    "args": "",
+    "returns": "TABLE(valido boolean, usado_em timestamptz, expira_em timestamptz, emitido_em timestamptz)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_tok public.password_reset_tokens%ROWTYPE; v_valido boolean; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'nao_autenticado' USING ERRCODE = '42501'; END IF; SELECT * INTO v_tok FROM public.password_reset_tokens t WHERE t.user_id = v_uid ORDER BY t.created_at DESC NULLS LAST LIMIT 1; IF NOT FOUND THEN RETURN; END IF; SELECT iv.is_valid INTO v_valido FROM public.is_token_valid(v_tok.token_hash) iv; RETURN QUERY SELECT COALESCE(v_valido, false), v_tok.used_at, v_tok.expires_at, v_tok.created_at; END;",
+    "raises": [
+     "nao_autenticado"
+    ],
+    "tables": [
+     "is_token_valid",
+     "password_reset_tokens",
+     "v_tok",
+     "v_valido"
+    ]
+   },
+   "consumir_token_reset_senha": {
+    "args": "",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_hash text; v_ip inet; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'nao_autenticado' USING ERRCODE = '42501'; END IF; SELECT t.token_hash INTO v_hash FROM public.password_reset_tokens t WHERE t.user_id = v_uid AND t.used_at IS NULL AND t.expires_at > now() ORDER BY t.created_at DESC NULLS LAST LIMIT 1; IF v_hash IS NULL THEN RETURN false; END IF; BEGIN v_ip := NULLIF(btrim(split_part(COALESCE(current_setting('request.headers', true)::json ->> 'x-forwarded-for', ''), ',', 1)), '')::inet; EXCEPTION WHEN OTHERS THEN v_ip := NULL; END; RETURN public.use_reset_token(v_hash, v_ip); END;",
+    "raises": [
+     "nao_autenticado"
+    ],
+    "tables": [
+     "password_reset_tokens",
+     "v_hash"
+    ]
+   },
+   "listar_auditoria_reset_senha": {
+    "args": "p_limite integer DEFAULT 100",
+    "returns": "TABLE(\n  id uuid,\n  user_email text,\n  token_final text,\n  emitido_em timestamptz,\n  expira_em timestamptz,\n  usado_em timestamptz,\n  ip_origem text\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); BEGIN IF v_uid IS NULL OR NOT public.has_role(v_uid, 'admin'::public.app_role) THEN RAISE EXCEPTION 'acesso_negado' USING ERRCODE = '42501'; END IF; RETURN QUERY SELECT t.id, u.email::text, right(t.token_hash, 6), t.created_at, t.expires_at, t.used_at, host(t.ip_address) FROM public.password_reset_tokens t LEFT JOIN auth.users u ON u.id = t.user_id ORDER BY t.created_at DESC NULLS LAST LIMIT LEAST(GREATEST(COALESCE(p_limite, 100), 1), 500); END;",
+    "raises": [
+     "acesso_negado"
+    ],
+    "tables": [
+     "auth",
+     "password_reset_tokens"
+    ]
+   },
+   "emitir_verificacao_email": {
+    "args": "",
+    "returns": "uuid",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_email text; v_confirmado timestamptz; v_id uuid; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'nao_autenticado' USING ERRCODE = '42501'; END IF; SELECT u.email::text, u.email_confirmed_at INTO v_email, v_confirmado FROM auth.users u WHERE u.id = v_uid; IF v_email IS NULL THEN RAISE EXCEPTION 'usuario_sem_email' USING ERRCODE = '22023'; END IF; IF v_confirmado IS NOT NULL THEN RETURN NULL; END IF; IF EXISTS ( SELECT 1 FROM public.email_verifications ev WHERE ev.user_id = v_uid AND ev.created_at > now() - interval '60 seconds' ) THEN RAISE EXCEPTION 'aguarde_reenvio' USING ERRCODE = 'P0001'; END IF; UPDATE public.email_verifications ev SET expires_at = now() …",
+    "raises": [
+     "nao_autenticado",
+     "usuario_sem_email",
+     "aguarde_reenvio"
+    ],
+    "tables": [
+     "auth",
+     "email_verifications",
+     "v_email",
+     "v_id"
+    ]
+   },
+   "concluir_verificacao_email": {
+    "args": "",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_email text; v_confirmado timestamptz; v_atualizadas integer; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'nao_autenticado' USING ERRCODE = '42501'; END IF; SELECT u.email::text, u.email_confirmed_at INTO v_email, v_confirmado FROM auth.users u WHERE u.id = v_uid; IF v_email IS NULL OR v_confirmado IS NULL THEN RETURN false; END IF; UPDATE public.email_verifications ev SET verified_at = v_confirmado WHERE ev.user_id = v_uid AND lower(ev.email) = lower(v_email) AND ev.verified_at IS NULL; GET DIAGNOSTICS v_atualizadas = ROW_COUNT; IF v_atualizadas = 0 AND NOT EXISTS ( SELECT 1 FROM public.email_verifications ev WHERE ev.user_id = v_uid AND lower(ev.email) = …",
+    "raises": [
+     "nao_autenticado"
+    ],
+    "tables": [
+     "auth",
+     "email_verifications",
+     "v_email"
+    ]
+   },
    "fn_bitrix_stage_mappings_sync_status": {
     "args": "",
     "returns": "trigger",
@@ -57351,6 +57457,7 @@
    "supabase/migrations/20261214100000_promo_eventos.sql",
    "supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql",
    "supabase/migrations/20261214100200_revoga_execute_confirmar_conciliacao.sql",
+   "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql",
    "supabase/migrations/20261214100400_compare_pg_stat_baseline_admin_painel.sql",
    "supabase/migrations/20261214100500_registrar_evento_cobranca_escopo_empresa.sql",
    "supabase/migrations/20261214100600_bitrix_stage_mappings_status_interno.sql",
@@ -66892,6 +66999,102 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "emitir_token_reset_senha",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "status_token_reset_senha",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "consumir_token_reset_senha",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "listar_auditoria_reset_senha",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "emitir_verificacao_email",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "concluir_verificacao_email",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "emitir_token_reset_senha",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "status_token_reset_senha",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "consumir_token_reset_senha",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "listar_auditoria_reset_senha",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "emitir_verificacao_email",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "concluir_verificacao_email",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "compare_pg_stat_baseline",
     "objkind": "function",
     "roles": "PUBLIC, anon",
@@ -68576,6 +68779,51 @@
     "src": "supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql"
    },
    {
+    "function": "emitir_token_reset_senha",
+    "msg": "acesso_negado",
+    "src": "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql"
+   },
+   {
+    "function": "emitir_token_reset_senha",
+    "msg": "ttl_invalido",
+    "src": "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql"
+   },
+   {
+    "function": "status_token_reset_senha",
+    "msg": "nao_autenticado",
+    "src": "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql"
+   },
+   {
+    "function": "consumir_token_reset_senha",
+    "msg": "nao_autenticado",
+    "src": "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql"
+   },
+   {
+    "function": "listar_auditoria_reset_senha",
+    "msg": "acesso_negado",
+    "src": "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql"
+   },
+   {
+    "function": "emitir_verificacao_email",
+    "msg": "nao_autenticado",
+    "src": "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql"
+   },
+   {
+    "function": "emitir_verificacao_email",
+    "msg": "usuario_sem_email",
+    "src": "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql"
+   },
+   {
+    "function": "emitir_verificacao_email",
+    "msg": "aguarde_reenvio",
+    "src": "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql"
+   },
+   {
+    "function": "concluir_verificacao_email",
+    "msg": "nao_autenticado",
+    "src": "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql"
+   },
+   {
     "function": "registrar_evento_cobranca",
     "msg": "Sem permissão para esta empresa",
     "src": "supabase/migrations/20261214100500_registrar_evento_cobranca_escopo_empresa.sql"
@@ -69752,7 +70000,7 @@
      "aprovar_solicitacao_pagamento",
      "registrar_auditoria_config"
     ],
-    "deps_count": 46
+    "deps_count": 50
    },
    {
     "path": "/asaas",
@@ -70634,13 +70882,14 @@
     "component": "MeuPerfil",
     "tables_transitive": [
      "audit_logs",
+     "email_verifications",
      "frontend_error_logs",
      "frontend_performance_logs",
      "user_passkeys"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 31
+    "deps_count": 34
    },
    {
     "path": "/movimentacoes",
@@ -70877,7 +71126,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 20
+    "deps_count": 22
    },
    {
     "path": "/seguranca",
@@ -76273,7 +76522,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1215,
+  "components_count": 1218,
   "hooks": [
    {
     "name": "useContacts",
@@ -79898,8 +80147,8 @@
   },
   {
    "module": "src/components",
-   "files": 1212,
-   "lines": 201772,
+   "files": 1215,
+   "lines": 202161,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -79932,6 +80181,7 @@
     "elisao_creditos_auditoria",
     "elisao_simulacoes_regime",
     "elisao_tarefas_acionaveis",
+    "email_verifications",
     "empresas",
     "execucoes_cobranca",
     "feedback_conciliacao_ia",
@@ -80575,8 +80825,8 @@
   },
   {
    "module": "src/lib",
-   "files": 579,
-   "lines": 82251,
+   "files": 582,
+   "lines": 82681,
    "tables": [
     "a",
     "aliquotas_interestaduais",
@@ -80784,7 +81034,7 @@
   {
    "module": "src/pages",
    "files": 322,
-   "lines": 53681,
+   "lines": 53769,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -81453,8 +81703,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1220,
-   "lines": 97411,
+   "files": 1221,
+   "lines": 97713,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -82650,6 +82900,11 @@
     ],
     "update": [
      "supabase/functions/bitrix24-sync/index.ts"
+    ]
+   },
+   "email_verifications": {
+    "select": [
+     "src/components/profile/VerificacaoEmailCard.tsx"
     ]
    },
    "empresas": {
@@ -85231,6 +85486,13 @@
     "empresa_id",
     "id"
    ],
+   "email_verifications": [
+    "created_at",
+    "email",
+    "expires_at",
+    "user_id",
+    "verified_at"
+   ],
    "empresas": [
     "ativo",
     "cnae_principal",
@@ -87630,7 +87892,6 @@
    "cnpja_rate_limit",
    "dispositivos_conhecidos",
    "drivers",
-   "email_verifications",
    "evento_destinos",
    "evento_inbox",
    "evento_inbox_erros",
@@ -90737,6 +90998,16 @@
     "values": "normal | SCAN | DPEC | FSDA | SVCAN | SVCRS | offline"
    },
    {
+    "file": "src/lib/seguranca/tokens-conta.ts",
+    "name": "StatusToken",
+    "values": "ativo | expirado | usado"
+   },
+   {
+    "file": "src/lib/seguranca/tokens-conta.ts",
+    "name": "SituacaoVerificacaoEmail",
+    "values": "verificado | pendente | expirado | nao_solicitado"
+   },
+   {
     "file": "src/lib/sso/consistency.ts",
     "name": "AppRole",
     "values": "admin | financeiro | operacional | visualizador"
@@ -92272,6 +92543,10 @@
     "msg": "Não foi possível copiar o link"
    },
    {
+    "file": "src/components/aprovacoes/AuditoriaResetSenha.tsx",
+    "msg": ">\n            <AlertCircle className="
+   },
+   {
     "file": "src/components/aprovacoes/PasswordResetApprovals.tsx",
     "msg": "Erro ao aprovar reset de senha"
    },
@@ -93306,6 +93581,18 @@
    {
     "file": "src/components/profile/SsoProfileSyncBanner.tsx",
     "msg": ";\nimport { Badge } from "
+   },
+   {
+    "file": "src/components/profile/VerificacaoEmailCard.tsx",
+    "msg": "Aguarde um minuto para pedir um novo link."
+   },
+   {
+    "file": "src/components/profile/VerificacaoEmailCard.tsx",
+    "msg": "Não foi possível reenviar a verificação. Tente novamente."
+   },
+   {
+    "file": "src/components/profile/VerificacaoEmailCard.tsx",
+    "msg": "Não foi possível validar agora. Tente novamente."
    },
    {
     "file": "src/components/reforma-tributaria/AlertasTributarios.tsx",
@@ -96846,6 +97133,10 @@
     "value": "financeiro"
    },
    {
+    "file": "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql",
+    "value": "admin"
+   },
+   {
     "file": "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql",
     "value": "admin"
    }
@@ -98862,6 +99153,10 @@
    {
     "file": "src/lib/sefaz-contingency/state.ts",
     "text": "verdade, e os testes de regra de 3 falhas continuam valendo sobre elas."
+   },
+   {
+    "file": "src/lib/seguranca/tokens-conta.ts",
+    "text": "* Intervalo mínimo entre dois reenvios de verificação de e-mail. */"
    },
    {
     "file": "src/lib/sped-generator/efd-contribuicoes.ts",
@@ -101274,6 +101569,10 @@
    {
     "file": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql",
     "text": "chave nova ou trocada fica bloqueada até a validação, com 24 h de"
+   },
+   {
+    "file": "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql",
+    "text": "listar_auditoria_reset_senha(limite)   admin; tela de auditoria."
    }
   ],
   "db_constraints": [
@@ -117020,6 +117319,21 @@
     "value": "2"
    },
    {
+    "file": "src/lib/seguranca/tokens-conta.ts",
+    "name": "RESET_TTL_MINUTOS",
+    "value": "60"
+   },
+   {
+    "file": "src/lib/seguranca/tokens-conta.ts",
+    "name": "VERIFICACAO_EMAIL_TTL_HORAS",
+    "value": "24"
+   },
+   {
+    "file": "src/lib/seguranca/tokens-conta.ts",
+    "name": "REENVIO_VERIFICACAO_COOLDOWN_S",
+    "value": "60"
+   },
+   {
     "file": "src/lib/sso/sandbox-bulk-runner.ts",
     "name": "BULK_MAX_USERS",
     "value": "200"
@@ -124420,6 +124734,18 @@
     "kind": "compara"
    },
    {
+    "file": "src/components/profile/VerificacaoEmailCard.tsx",
+    "field": "type",
+    "value": "signup",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/profile/VerificacaoEmailCard.tsx",
+    "field": "situacao",
+    "value": "verificado",
+    "kind": "compara"
+   },
+   {
     "file": "src/components/quick-create/QuickCreateModal.tsx",
     "field": "step",
     "value": "form",
@@ -129254,6 +129580,30 @@
     "field": "tipo",
     "value": "autorizacao",
     "kind": "escreve"
+   },
+   {
+    "file": "src/lib/seguranca/tokens-conta.ts",
+    "field": "status",
+    "value": "usado",
+    "kind": "compara"
+   },
+   {
+    "file": "src/lib/seguranca/tokens-conta.ts",
+    "field": "status",
+    "value": "expirado",
+    "kind": "compara"
+   },
+   {
+    "file": "src/lib/seguranca/tokens-conta.ts",
+    "field": "status",
+    "value": "usado",
+    "kind": "compara"
+   },
+   {
+    "file": "src/lib/seguranca/tokens-conta.ts",
+    "field": "status",
+    "value": "expirado",
+    "kind": "compara"
    },
    {
     "file": "src/lib/sped-generator/efd-contribuicoes.ts",
@@ -136812,6 +137162,18 @@
     "body": "const dataRecebimento = new Date().toISOString(); const docLen = dados.destinatario.cpfCnpj.replace(/\\D/g, '').length; const tag = docLen === 11 ? 'CPF' : 'CNPJ'; return `<?xml version=\"1.0\" encoding=\"UTF-8\"?> <nfeProc xmlns=\"http://www.portalfiscal.inf.br/nfe\" versao=\"4.00\"> <NFe xmlns=\"http://www.portalfiscal.inf.br/nfe\"> <infNFe versao=\"4.00\" Id=\"NFe${chaveAcesso}\"> <ide> <cUF>${getCodigoUF(dados.emitente.uf)}</cUF> <cNF>${chaveAcesso.slice(35, 43)}</cNF> <natOp>${dados.naturezaOperacao}</nat …"
    },
    {
+    "file": "src/lib/seguranca/tokens-conta.ts",
+    "name": "calcularExpiracao",
+    "params": "emissao: Date, ttlMinutos: number",
+    "body": "return new Date(emissao.getTime() + ttlMinutos * 60_000);"
+   },
+   {
+    "file": "src/lib/seguranca/tokens-conta.ts",
+    "name": "podeReenviarVerificacao",
+    "params": "ultimaEmissao: string | null | undefined, agora: Date, cooldownSegundos = REENVIO_VERIFICACAO_COOLDOWN_S",
+    "body": "if (!ultimaEmissao) return { pode: true, aguardarSegundos: 0 }; const decorrido = (agora.getTime() - new Date(ultimaEmissao).getTime()) / 1000; const falta = Math.ceil(cooldownSegundos - decorrido); return falta > 0 ? { pode: false, aguardarSegundos: falta } : { pode: true, aguardarSegundos: 0 };"
+   },
+   {
     "file": "src/lib/sped-generator/core.ts",
     "name": "formatarValorSPED",
     "params": "valor: number, casasDecimais: number = 2",
@@ -139030,6 +139392,14 @@
    {
     "file": "supabase/migrations/20261214100000_promo_eventos.sql",
     "line": "or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')"
+   },
+   {
+    "file": "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql",
+    "line": "WHERE ev.user_id = v_uid AND ev.created_at > now() - interval '60 seconds'"
+   },
+   {
+    "file": "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql",
+    "line": "now() + interval '24 hours'"
    },
    {
     "file": "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -142310,6 +142680,22 @@
    {
     "file": "src/components/aprovacoes/__tests__/AprovacoesPendentes.confirmacao.test.tsx",
     "name": "mostra valor, fornecedor e empresa e só aprova após confirmar"
+   },
+   {
+    "file": "src/components/aprovacoes/__tests__/AuditoriaResetSenha.test.tsx",
+    "name": "AuditoriaResetSenha"
+   },
+   {
+    "file": "src/components/aprovacoes/__tests__/AuditoriaResetSenha.test.tsx",
+    "name": "lista emissão, situação e só o final do hash"
+   },
+   {
+    "file": "src/components/aprovacoes/__tests__/AuditoriaResetSenha.test.tsx",
+    "name": "estado vazio"
+   },
+   {
+    "file": "src/components/aprovacoes/__tests__/AuditoriaResetSenha.test.tsx",
+    "name": "estado de erro"
    },
    {
     "file": "src/components/asaas/__tests__/FilaTab.exportar.test.tsx",
@@ -159576,6 +159962,86 @@
     "name": "ano dentro do cronograma retorna linha exata"
    },
    {
+    "file": "src/lib/seguranca/__tests__/tokens-conta.test.ts",
+    "name": "avaliarToken"
+   },
+   {
+    "file": "src/lib/seguranca/__tests__/tokens-conta.test.ts",
+    "name": "ativo antes da expiração"
+   },
+   {
+    "file": "src/lib/seguranca/__tests__/tokens-conta.test.ts",
+    "name": "expirado na expiração exata e depois"
+   },
+   {
+    "file": "src/lib/seguranca/__tests__/tokens-conta.test.ts",
+    "name": "uso único: usado vence a expiração"
+   },
+   {
+    "file": "src/lib/seguranca/__tests__/tokens-conta.test.ts",
+    "name": "calcularExpiracao"
+   },
+   {
+    "file": "src/lib/seguranca/__tests__/tokens-conta.test.ts",
+    "name": "soma o TTL em minutos"
+   },
+   {
+    "file": "src/lib/seguranca/__tests__/tokens-conta.test.ts",
+    "name": "tokensASuperseder"
+   },
+   {
+    "file": "src/lib/seguranca/__tests__/tokens-conta.test.ts",
+    "name": "invalida só os ativos do mesmo usuário, exceto o novo"
+   },
+   {
+    "file": "src/lib/seguranca/__tests__/tokens-conta.test.ts",
+    "name": "finalDoHash"
+   },
+   {
+    "file": "src/lib/seguranca/__tests__/tokens-conta.test.ts",
+    "name": "mostra só o final do hash"
+   },
+   {
+    "file": "src/lib/seguranca/__tests__/tokens-conta.test.ts",
+    "name": "link de reset"
+   },
+   {
+    "file": "src/lib/seguranca/__tests__/tokens-conta.test.ts",
+    "name": "sem registro de auditoria não bloqueia (Auth nativo é a autoridade)"
+   },
+   {
+    "file": "src/lib/seguranca/__tests__/tokens-conta.test.ts",
+    "name": "classifica ativo, expirado e usado"
+   },
+   {
+    "file": "src/lib/seguranca/__tests__/tokens-conta.test.ts",
+    "name": "token usado ou expirado antes da sessão de recuperação é de outro link e não bloqueia"
+   },
+   {
+    "file": "src/lib/seguranca/__tests__/tokens-conta.test.ts",
+    "name": "mensagens claras por situação"
+   },
+   {
+    "file": "src/lib/seguranca/__tests__/tokens-conta.test.ts",
+    "name": "classifica o erro do link vindo do Auth"
+   },
+   {
+    "file": "src/lib/seguranca/__tests__/tokens-conta.test.ts",
+    "name": "verificação de e-mail"
+   },
+   {
+    "file": "src/lib/seguranca/__tests__/tokens-conta.test.ts",
+    "name": "e-mail confirmado no Auth vence qualquer registro"
+   },
+   {
+    "file": "src/lib/seguranca/__tests__/tokens-conta.test.ts",
+    "name": "pendente, expirado e não solicitado"
+   },
+   {
+    "file": "src/lib/seguranca/__tests__/tokens-conta.test.ts",
+    "name": "cooldown de reenvio"
+   },
+   {
     "file": "src/lib/sso/__tests__/consistency.test.ts",
     "name": "validateSSOConfig — happy path"
    },
@@ -166386,6 +166852,18 @@
    {
     "file": "src/pages/__tests__/ResetPassword.test.tsx",
     "name": "mostra o error_description vindo do link expirado"
+   },
+   {
+    "file": "src/pages/__tests__/ResetPassword.test.tsx",
+    "name": "auditoria: token já usado/substituído após o início da sessão bloqueia com mensagem clara"
+   },
+   {
+    "file": "src/pages/__tests__/ResetPassword.test.tsx",
+    "name": "auditoria: token usado ANTES da sessão é de outro link e não trava o formulário"
+   },
+   {
+    "file": "src/pages/__tests__/ResetPassword.test.tsx",
+    "name": "registra o uso único na auditoria depois de trocar a senha"
    },
    {
     "file": "src/pages/__tests__/ResetPassword.test.tsx",
@@ -187031,6 +187509,112 @@
      "v_gatilho"
     ]
    },
+   "emitir_token_reset_senha": {
+    "args": "p_user_email text, p_ttl_minutos integer DEFAULT 60",
+    "returns": "uuid",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_user_id uuid; v_id uuid; BEGIN IF v_uid IS NULL OR NOT public.has_role(v_uid, 'admin'::public.app_role) THEN RAISE EXCEPTION 'acesso_negado' USING ERRCODE = '42501'; END IF; IF p_ttl_minutos IS NULL OR p_ttl_minutos < 5 OR p_ttl_minutos > 1440 THEN RAISE EXCEPTION 'ttl_invalido' USING ERRCODE = '22023'; END IF; SELECT u.id INTO v_user_id FROM auth.users u WHERE lower(u.email) = lower(btrim(p_user_email)) LIMIT 1; IF v_user_id IS NULL THEN RETURN NULL; END IF; INSERT INTO public.password_reset_tokens (user_id, token_hash, expires_at) VALUES ( v_user_id, encode(sha256(convert_to(gen_random_uuid()::text || clock_timestamp()::text || gen_random_uuid()::text, ' …",
+    "raises": [
+     "acesso_negado",
+     "ttl_invalido"
+    ],
+    "tables": [
+     "auth",
+     "password_reset_tokens",
+     "v_id",
+     "v_user_id"
+    ]
+   },
+   "status_token_reset_senha": {
+    "args": "",
+    "returns": "TABLE(valido boolean, usado_em timestamptz, expira_em timestamptz, emitido_em timestamptz)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_tok public.password_reset_tokens%ROWTYPE; v_valido boolean; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'nao_autenticado' USING ERRCODE = '42501'; END IF; SELECT * INTO v_tok FROM public.password_reset_tokens t WHERE t.user_id = v_uid ORDER BY t.created_at DESC NULLS LAST LIMIT 1; IF NOT FOUND THEN RETURN; END IF; SELECT iv.is_valid INTO v_valido FROM public.is_token_valid(v_tok.token_hash) iv; RETURN QUERY SELECT COALESCE(v_valido, false), v_tok.used_at, v_tok.expires_at, v_tok.created_at; END;",
+    "raises": [
+     "nao_autenticado"
+    ],
+    "tables": [
+     "is_token_valid",
+     "password_reset_tokens",
+     "v_tok",
+     "v_valido"
+    ]
+   },
+   "consumir_token_reset_senha": {
+    "args": "",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_hash text; v_ip inet; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'nao_autenticado' USING ERRCODE = '42501'; END IF; SELECT t.token_hash INTO v_hash FROM public.password_reset_tokens t WHERE t.user_id = v_uid AND t.used_at IS NULL AND t.expires_at > now() ORDER BY t.created_at DESC NULLS LAST LIMIT 1; IF v_hash IS NULL THEN RETURN false; END IF; BEGIN v_ip := NULLIF(btrim(split_part(COALESCE(current_setting('request.headers', true)::json ->> 'x-forwarded-for', ''), ',', 1)), '')::inet; EXCEPTION WHEN OTHERS THEN v_ip := NULL; END; RETURN public.use_reset_token(v_hash, v_ip); END;",
+    "raises": [
+     "nao_autenticado"
+    ],
+    "tables": [
+     "password_reset_tokens",
+     "v_hash"
+    ]
+   },
+   "listar_auditoria_reset_senha": {
+    "args": "p_limite integer DEFAULT 100",
+    "returns": "TABLE(\n  id uuid,\n  user_email text,\n  token_final text,\n  emitido_em timestamptz,\n  expira_em timestamptz,\n  usado_em timestamptz,\n  ip_origem text\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); BEGIN IF v_uid IS NULL OR NOT public.has_role(v_uid, 'admin'::public.app_role) THEN RAISE EXCEPTION 'acesso_negado' USING ERRCODE = '42501'; END IF; RETURN QUERY SELECT t.id, u.email::text, right(t.token_hash, 6), t.created_at, t.expires_at, t.used_at, host(t.ip_address) FROM public.password_reset_tokens t LEFT JOIN auth.users u ON u.id = t.user_id ORDER BY t.created_at DESC NULLS LAST LIMIT LEAST(GREATEST(COALESCE(p_limite, 100), 1), 500); END;",
+    "raises": [
+     "acesso_negado"
+    ],
+    "tables": [
+     "auth",
+     "password_reset_tokens"
+    ]
+   },
+   "emitir_verificacao_email": {
+    "args": "",
+    "returns": "uuid",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_email text; v_confirmado timestamptz; v_id uuid; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'nao_autenticado' USING ERRCODE = '42501'; END IF; SELECT u.email::text, u.email_confirmed_at INTO v_email, v_confirmado FROM auth.users u WHERE u.id = v_uid; IF v_email IS NULL THEN RAISE EXCEPTION 'usuario_sem_email' USING ERRCODE = '22023'; END IF; IF v_confirmado IS NOT NULL THEN RETURN NULL; END IF; IF EXISTS ( SELECT 1 FROM public.email_verifications ev WHERE ev.user_id = v_uid AND ev.created_at > now() - interval '60 seconds' ) THEN RAISE EXCEPTION 'aguarde_reenvio' USING ERRCODE = 'P0001'; END IF; UPDATE public.email_verifications ev SET expires_at = now() …",
+    "raises": [
+     "nao_autenticado",
+     "usuario_sem_email",
+     "aguarde_reenvio"
+    ],
+    "tables": [
+     "auth",
+     "email_verifications",
+     "v_email",
+     "v_id"
+    ]
+   },
+   "concluir_verificacao_email": {
+    "args": "",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_email text; v_confirmado timestamptz; v_atualizadas integer; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'nao_autenticado' USING ERRCODE = '42501'; END IF; SELECT u.email::text, u.email_confirmed_at INTO v_email, v_confirmado FROM auth.users u WHERE u.id = v_uid; IF v_email IS NULL OR v_confirmado IS NULL THEN RETURN false; END IF; UPDATE public.email_verifications ev SET verified_at = v_confirmado WHERE ev.user_id = v_uid AND lower(ev.email) = lower(v_email) AND ev.verified_at IS NULL; GET DIAGNOSTICS v_atualizadas = ROW_COUNT; IF v_atualizadas = 0 AND NOT EXISTS ( SELECT 1 FROM public.email_verifications ev WHERE ev.user_id = v_uid AND lower(ev.email) = …",
+    "raises": [
+     "nao_autenticado"
+    ],
+    "tables": [
+     "auth",
+     "email_verifications",
+     "v_email"
+    ]
+   },
    "fn_bitrix_stage_mappings_sync_status": {
     "args": "",
     "returns": "trigger",
@@ -188989,6 +189573,51 @@
     "src": "supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql"
    },
    {
+    "function": "emitir_token_reset_senha",
+    "msg": "acesso_negado",
+    "src": "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql"
+   },
+   {
+    "function": "emitir_token_reset_senha",
+    "msg": "ttl_invalido",
+    "src": "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql"
+   },
+   {
+    "function": "status_token_reset_senha",
+    "msg": "nao_autenticado",
+    "src": "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql"
+   },
+   {
+    "function": "consumir_token_reset_senha",
+    "msg": "nao_autenticado",
+    "src": "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql"
+   },
+   {
+    "function": "listar_auditoria_reset_senha",
+    "msg": "acesso_negado",
+    "src": "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql"
+   },
+   {
+    "function": "emitir_verificacao_email",
+    "msg": "nao_autenticado",
+    "src": "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql"
+   },
+   {
+    "function": "emitir_verificacao_email",
+    "msg": "usuario_sem_email",
+    "src": "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql"
+   },
+   {
+    "function": "emitir_verificacao_email",
+    "msg": "aguarde_reenvio",
+    "src": "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql"
+   },
+   {
+    "function": "concluir_verificacao_email",
+    "msg": "nao_autenticado",
+    "src": "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql"
+   },
+   {
     "function": "registrar_evento_cobranca",
     "msg": "Sem permissão para esta empresa",
     "src": "supabase/migrations/20261214100500_registrar_evento_cobranca_escopo_empresa.sql"
@@ -189281,6 +189910,10 @@
    {
     "file": "src/components/integracoes/BitrixWebhookPanel.tsx",
     "limit": "50"
+   },
+   {
+    "file": "src/components/profile/VerificacaoEmailCard.tsx",
+    "limit": "10"
    },
    {
     "file": "src/components/security/GeoRestrictionPanel.tsx",
@@ -191369,6 +192002,9 @@
      "info": [
       "compara:src/components/nfe/sefaz-monitor/SefazAlertsPanel.tsx"
      ],
+     "signup": [
+      "escreve:src/components/profile/VerificacaoEmailCard.tsx"
+     ],
      "date": [
       "escreve:src/components/tributario/dashboard/nf-ocr/NotaFiscalOCRForm.tsx"
      ],
@@ -192464,7 +193100,8 @@
       "compara:src/hooks/useCreditosTributarios.ts"
      ],
      "expirado": [
-      "compara:src/components/reforma-tributaria/GestorCreditosTributarios.tsx"
+      "compara:src/components/reforma-tributaria/GestorCreditosTributarios.tsx",
+      "compara:src/lib/seguranca/tokens-conta.ts"
      ],
      "estornado": [
       "compara:src/components/reforma-tributaria/GestorCreditosTributarios.tsx",
@@ -192625,6 +193262,9 @@
       "compara:src/lib/pdf-generator/benchmarking.ts",
       "compara:src/pages/benchmarking/BenchmarkingConcorrentes.tsx",
       "escreve:src/pages/benchmarking/BenchmarkingConcorrentes.tsx"
+     ],
+     "usado": [
+      "compara:src/lib/seguranca/tokens-conta.ts"
      ],
      "saudavel": [
       "compara:src/lib/tributario/catalogos/saude.ts"
@@ -193944,6 +194584,9 @@
      ],
      "processado": [
       "compara:src/components/integracoes/WebhookEventsPanel.tsx"
+     ],
+     "verificado": [
+      "compara:src/components/profile/VerificacaoEmailCard.tsx"
      ],
      "abertas": [
       "compara:src/hooks/useOverlayRejeicoesAuditoria.ts"
@@ -199320,6 +199963,7 @@
    "supabase/migrations/20261214100000_promo_eventos.sql",
    "supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql",
    "supabase/migrations/20261214100200_revoga_execute_confirmar_conciliacao.sql",
+   "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql",
    "supabase/migrations/20261214100400_compare_pg_stat_baseline_admin_painel.sql",
    "supabase/migrations/20261214100500_registrar_evento_cobranca_escopo_empresa.sql",
    "supabase/migrations/20261214100700_grant_execute_asaas_stats_auditoria.sql",
@@ -199373,9 +200017,11 @@
    "close_stale_integrity_alerts",
    "cnpja_check_rate_limit",
    "compare_pg_stat_baseline",
+   "concluir_verificacao_email",
    "confirmar_conciliacao",
    "confirmar_conciliacao_manual",
    "confirmar_envio_cobranca",
+   "consumir_token_reset_senha",
    "contabilizar_movimentacao",
    "contabilizar_movimentacao_registro",
    "contas_pagar_alcada_aprovacao",
@@ -199389,6 +200035,8 @@
    "detect_query_regressions",
    "detectar_duplicidades_financeiras",
    "drop_old_partitions",
+   "emitir_token_reset_senha",
+   "emitir_verificacao_email",
    "empresa_acessivel",
    "empresa_da_entidade_financeira",
    "empresa_do_anexo_financeiro",
@@ -199487,6 +200135,7 @@
    "is_user_locked",
    "lancamento_contabil_before_insert",
    "liberar_parcelas",
+   "listar_auditoria_reset_senha",
    "log_audit",
    "log_etapa_cobranca_change",
    "log_rpc_observability_call",
@@ -199550,6 +200199,7 @@
    "sincroniza_empresa_dos_anexos",
    "snapshot_table_bloat",
    "solicitacao_aprovacao_visivel",
+   "status_token_reset_senha",
    "sync_regime_tributario_empresa",
    "tarefas_api_atualizar",
    "tarefas_api_listar",
@@ -208883,6 +209533,102 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261214100200_revoga_execute_confirmar_conciliacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "emitir_token_reset_senha",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "status_token_reset_senha",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "consumir_token_reset_senha",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "listar_auditoria_reset_senha",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "emitir_verificacao_email",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "concluir_verificacao_email",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "emitir_token_reset_senha",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "status_token_reset_senha",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "consumir_token_reset_senha",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "listar_auditoria_reset_senha",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "emitir_verificacao_email",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "concluir_verificacao_email",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql"
    },
    {
     "kind": "revoke",
@@ -223861,6 +224607,16 @@
     }
    ]
   },
+  "src/components/aprovacoes/AuditoriaResetSenha.tsx": {
+   "path": "src/components/aprovacoes/AuditoriaResetSenha.tsx",
+   "lines": 100,
+   "exports": [
+    "function AuditoriaResetSenha"
+   ],
+   "errors": [
+    ">\n            <AlertCircle className="
+   ]
+  },
   "src/components/aprovacoes/ConfiguracaoAprovacaoCard.tsx": {
    "path": "src/components/aprovacoes/ConfiguracaoAprovacaoCard.tsx",
    "lines": 381,
@@ -223911,7 +224667,7 @@
   },
   "src/components/aprovacoes/PasswordResetApprovals.tsx": {
    "path": "src/components/aprovacoes/PasswordResetApprovals.tsx",
-   "lines": 249,
+   "lines": 255,
    "exports": [
     "function PasswordResetApprovals"
    ],
@@ -224005,6 +224761,20 @@
    "tests": [
     "AprovacoesPendentes — confirmação de aprovação (N-133)",
     "mostra valor, fornecedor e empresa e só aprova após confirmar"
+   ]
+  },
+  "src/components/aprovacoes/__tests__/AuditoriaResetSenha.test.tsx": {
+   "path": "src/components/aprovacoes/__tests__/AuditoriaResetSenha.test.tsx",
+   "lines": 82,
+   "is_test": true,
+   "errors": [
+    ")).toHaveTextContent(\n      "
+   ],
+   "tests": [
+    "AuditoriaResetSenha",
+    "lista emissão, situação e só o final do hash",
+    "estado vazio",
+    "estado de erro"
    ]
   },
   "src/components/asaas/AntecipacaoDialog.tsx": {
@@ -237550,6 +238320,48 @@
    ],
    "errors": [
     ";\nimport { Badge } from "
+   ]
+  },
+  "src/components/profile/VerificacaoEmailCard.tsx": {
+   "path": "src/components/profile/VerificacaoEmailCard.tsx",
+   "lines": 201,
+   "exports": [
+    "function VerificacaoEmailCard"
+   ],
+   "tables": [
+    {
+     "table": "email_verifications",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "email_verifications": [
+     "created_at",
+     "email",
+     "expires_at",
+     "user_id",
+     "verified_at"
+    ]
+   },
+   "errors": [
+    "Aguarde um minuto para pedir um novo link.",
+    "Não foi possível reenviar a verificação. Tente novamente.",
+    "Não foi possível validar agora. Tente novamente."
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "signup",
+     "kind": "escreve"
+    },
+    {
+     "field": "situacao",
+     "value": "verificado",
+     "kind": "compara"
+    }
+   ],
+   "pagination": [
+    "10"
    ]
   },
   "src/components/providers/DataPrefetcher.tsx": {
@@ -269363,6 +270175,138 @@
     "<vICMS>${(item.valorTotal * 0.18).toFixed(2)}</vICMS>"
    ]
   },
+  "src/lib/seguranca/tokens-conta-api.ts": {
+   "path": "src/lib/seguranca/tokens-conta-api.ts",
+   "lines": 107,
+   "exports": [
+    "interface AuditoriaResetLinha",
+    "function registrarEmissaoResetSenha",
+    "function consultarStatusTokenReset",
+    "function consumirTokenReset",
+    "function listarAuditoriaResetSenha",
+    "function emitirVerificacaoEmail",
+    "function concluirVerificacaoEmail"
+   ],
+   "doc": "Chamadas às RPCs de auditoria de tokens da conta (migration 20261214100300). Os tipos de `types.ts` são gerados e ainda não conhecem essas funções; por isso o cast local de `supabase.rpc` (mesmo padrão de `usePixTemplates`). Nenhum token em claro trafega aqui: o hash nasce e fica no banco."
+  },
+  "src/lib/seguranca/tokens-conta.ts": {
+   "path": "src/lib/seguranca/tokens-conta.ts",
+   "lines": 175,
+   "exports": [
+    "const RESET_TTL_MINUTOS",
+    "const VERIFICACAO_EMAIL_TTL_HORAS",
+    "const REENVIO_VERIFICACAO_COOLDOWN_S",
+    "type StatusToken",
+    "interface TokenCicloDeVida",
+    "function calcularExpiracao",
+    "function avaliarToken",
+    "const ROTULO_STATUS_TOKEN",
+    "function tokensASuperseder",
+    "function finalDoHash",
+    "interface StatusTokenReset",
+    "type StatusLinkReset",
+    "function avaliarStatusLinkReset",
+    "function bloqueiaRedefinicao",
+    "interface MensagemLink",
+    "const MENSAGEM_LINK_INVALIDO",
+    "function mensagemLinkReset",
+    "function classificarErroLink",
+    "interface VerificacaoEmail",
+    "type SituacaoVerificacaoEmail",
+    "function situacaoVerificacaoEmail",
+    "interface PermissaoReenvio",
+    "function podeReenviarVerificacao"
+   ],
+   "enums": [
+    {
+     "name": "StatusToken",
+     "values": "ativo | expirado | usado"
+    },
+    {
+     "name": "SituacaoVerificacaoEmail",
+     "values": "verificado | pendente | expirado | nao_solicitado"
+    }
+   ],
+   "params": [
+    {
+     "name": "RESET_TTL_MINUTOS",
+     "value": "60"
+    },
+    {
+     "name": "VERIFICACAO_EMAIL_TTL_HORAS",
+     "value": "24"
+    },
+    {
+     "name": "REENVIO_VERIFICACAO_COOLDOWN_S",
+     "value": "60"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "usado",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "expirado",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "usado",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "expirado",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "* Intervalo mínimo entre dois reenvios de verificação de e-mail. */"
+   ],
+   "doc": "Regras puras dos tokens de segurança da conta (reset de senha e verificação de e-mail). O segredo de verdade continua sendo o do Supabase Auth; as tabelas `password_reset_tokens` e `email_verifications` guardam o ciclo de vida (emissão, expiração, uso) com um marcador opaco já em hash, para auditori …",
+   "calc_fns": [
+    {
+     "name": "calcularExpiracao",
+     "params": "emissao: Date, ttlMinutos: number",
+     "body": "return new Date(emissao.getTime() + ttlMinutos * 60_000);"
+    },
+    {
+     "name": "podeReenviarVerificacao",
+     "params": "ultimaEmissao: string | null | undefined, agora: Date, cooldownSegundos = REENVIO_VERIFICACAO_COOLDOWN_S",
+     "body": "if (!ultimaEmissao) return { pode: true, aguardarSegundos: 0 }; const decorrido = (agora.getTime() - new Date(ultimaEmissao).getTime()) / 1000; const falta = Math.ceil(cooldownSegundos - decorrido); return falta > 0 ? { pode: false, aguardarSegundos: falta } : { pode: true, aguardarSegundos: 0 };"
+    }
+   ]
+  },
+  "src/lib/seguranca/__tests__/tokens-conta.test.ts": {
+   "path": "src/lib/seguranca/__tests__/tokens-conta.test.ts",
+   "lines": 148,
+   "is_test": true,
+   "tests": [
+    "avaliarToken",
+    "ativo antes da expiração",
+    "expirado na expiração exata e depois",
+    "uso único: usado vence a expiração",
+    "calcularExpiracao",
+    "soma o TTL em minutos",
+    "tokensASuperseder",
+    "invalida só os ativos do mesmo usuário, exceto o novo",
+    "finalDoHash",
+    "mostra só o final do hash",
+    "link de reset",
+    "sem registro de auditoria não bloqueia (Auth nativo é a autoridade)",
+    "classifica ativo, expirado e usado",
+    "token usado ou expirado antes da sessão de recuperação é de outro link e não bloqueia",
+    "mensagens claras por situação",
+    "classifica o erro do link vindo do Auth",
+    "verificação de e-mail",
+    "e-mail confirmado no Auth vence qualquer registro",
+    "pendente, expirado e não solicitado",
+    "cooldown de reenvio"
+   ]
+  },
   "src/lib/sped-generator/core.ts": {
    "path": "src/lib/sped-generator/core.ts",
    "lines": 78,
@@ -277408,7 +278352,7 @@
   },
   "src/pages/Aprovacoes.tsx": {
    "path": "src/pages/Aprovacoes.tsx",
-   "lines": 71,
+   "lines": 75,
    "exports": [
     "default Aprovacoes"
    ],
@@ -278924,7 +279868,7 @@
   },
   "src/pages/MeuPerfil.tsx": {
    "path": "src/pages/MeuPerfil.tsx",
-   "lines": 219,
+   "lines": 222,
    "exports": [
     "function MeuPerfil"
    ],
@@ -279188,7 +280132,7 @@
   },
   "src/pages/ResetPassword.tsx": {
    "path": "src/pages/ResetPassword.tsx",
-   "lines": 339,
+   "lines": 364,
    "exports": [
     "function ResetPassword"
    ],
@@ -279649,7 +280593,7 @@
   },
   "src/pages/__tests__/MeuPerfil.telefone-bitrix.test.tsx": {
    "path": "src/pages/__tests__/MeuPerfil.telefone-bitrix.test.tsx",
-   "lines": 128,
+   "lines": 129,
    "is_test": true,
    "doc": "Testes — MeuPerfil: telefone, foto e espelho no CRM `profiles.telefone` e `profiles.avatar_url` existem em produção e estavam sempre nulos (0 de 3 perfis com telefone) porque a tela só editava o nome. A edge function `sync-profile-to-bitrix` espelha exatamente esses dois campos e devolvia `nothing_t …",
    "tests": [
@@ -279707,7 +280651,7 @@
   },
   "src/pages/__tests__/ResetPassword.test.tsx": {
    "path": "src/pages/__tests__/ResetPassword.test.tsx",
-   "lines": 172,
+   "lines": 227,
    "is_test": true,
    "rule_comments": [
     "erro do link exibido, `same_password` por `error.code`, timer limpo e regra"
@@ -279720,6 +280664,9 @@
     "evento PASSWORD_RECOVERY libera o formulário",
     "sessão recém-aberta pelo link (PKCE, amr recovery) libera o formulário",
     "mostra o error_description vindo do link expirado",
+    "auditoria: token já usado/substituído após o início da sessão bloqueia com mensagem clara",
+    "auditoria: token usado ANTES da sessão é de outro link e não trava o formulário",
+    "registra o uso único na auditoria depois de trocar a senha",
     "same_password é detectado por error.code",
     "aceita _ - + como caractere especial (mesma regra do indicador)",
     "desmontar antes dos 3 s cancela o signOut agendado"
@@ -306825,6 +307772,21 @@
    "lines": 26,
    "uses_service_role": true
   },
+  "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql": {
+   "path": "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql",
+   "lines": 302,
+   "role_checks": [
+    "admin"
+   ],
+   "rule_comments": [
+    "listar_auditoria_reset_senha(limite)   admin; tela de auditoria."
+   ],
+   "temporal": [
+    "WHERE ev.user_id = v_uid AND ev.created_at > now() - interval '60 seconds'",
+    "now() + interval '24 hours'"
+   ],
+   "uses_service_role": true
+  },
   "supabase/migrations/20261214100400_compare_pg_stat_baseline_admin_painel.sql": {
    "path": "supabase/migrations/20261214100400_compare_pg_stat_baseline_admin_painel.sql",
    "lines": 13,
@@ -307044,10 +308006,47 @@
   }
  },
  "git": {
-  "sha": "b98936582d65d71220613dba28de923dcedd26e6",
+  "sha": "bef7f3b3805d6b01417778e9585343a44850fd36",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "bef7f3b",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat: trilha de reset de senha e verificação de e-mail com token em hash (#865)",
+    "files": [
+     "src/components/aprovacoes/AuditoriaResetSenha.tsx",
+     "src/components/aprovacoes/PasswordResetApprovals.tsx",
+     "src/components/aprovacoes/__tests__/AuditoriaResetSenha.test.tsx",
+     "src/components/profile/VerificacaoEmailCard.tsx",
+     "src/lib/seguranca/__tests__/tokens-conta.test.ts",
+     "src/lib/seguranca/tokens-conta-api.ts",
+     "src/lib/seguranca/tokens-conta.ts",
+     "src/pages/Aprovacoes.tsx",
+     "src/pages/MeuPerfil.tsx",
+     "src/pages/ResetPassword.tsx",
+     "src/pages/__tests__/MeuPerfil.telefone-bitrix.test.tsx",
+     "src/pages/__tests__/ResetPassword.test.tsx",
+     "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql"
+    ]
+   },
+   {
+    "sha": "181cdbf",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(ci): baseline de schema reconhece funcao de reset de senha ja aplicada em producao (#877)",
+    "files": []
+   },
+   {
+    "sha": "9797dbf",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix: baseline do Gate #26 sobe para 278 funcoes (gerar_alertas_pendencias_conciliacao ja em producao) (#876)",
+    "files": [
+     "scripts/integrity/baseline/schema-counts.json"
+    ]
+   },
    {
     "sha": "b989365",
     "date": "2026-12-09",
@@ -307523,589 +308522,27 @@
     "files": [
      "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql"
     ]
-   },
-   {
-    "sha": "814c0ea",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "feat: resgate da #807 — 76 migrations, RLS, outbox e correcoes de CI (#838)",
-    "files": [
-     ".env.example",
-     ".github/workflows/actionlint.yml",
-     ".github/workflows/ci.yml",
-     ".github/workflows/codeql.yml",
-     ".github/workflows/estado-real.yml",
-     ".github/workflows/inventario-estado.yml",
-     ".github/workflows/prod-migrate.yml",
-     ".github/workflows/rfb-upstream-watch.yml",
-     ".github/workflows/schema-drift.yml",
-     ".github/workflows/staging-migrate.yml",
-     ".gitleaks.toml",
-     ".impeccable/hook.cache.json",
-     "AGENTS.md",
-     "bun.lock",
-     "deno.lock",
-     "docs/MATRIZ_PAPEIS.md",
-     "docs/adr/0004-fronteira-do-financeiro.md",
-     "docs/adr/0005-fluxo-do-ecossistema-promo.md",
-     "docs/agentes/github-ci.md",
-     "docs/auditoria/AUDITORIA_PENDENCIAS_DOCS_2026-12-05.itens.json.gz",
-     "docs/auditoria/AUDITORIA_PENDENCIAS_DOCS_2026-12-05.md",
-     "docs/auditoria/BRANCHES_AUDITADAS_2026-12-07.md",
-     "docs/qa/05-PROGRESSO.md",
-     "docs/qa/06-MATRIZ_PAPEIS.md",
-     "docs/qa/07-DRIFT-PRODUCAO.md",
-     "docs/runbooks/ROTACAO_SECRETS.md",
-     "e2e/auth-visual.e2e.ts",
-     "e2e/auth-visual.e2e.ts-snapshots/auth-dark-chromium-linux.png",
-     "e2e/auth-visual.e2e.ts-snapshots/auth-light-chromium-linux.png",
-     "e2e/auth/admin-rbac.e2e.ts",
-     "e2e/visual-theme-autenticado.e2e.ts",
-     "e2e/visual-theme-autenticado.e2e.ts-snapshots/auth-dark-chromium-linux.png",
-     "e2e/visual-theme-autenticado.e2e.ts-snapshots/auth-light-chromium-linux.png",
-     "e2e/visual-theme.e2e.ts",
-     "env.manifest.json",
-     "eslint-rules/index.d.ts",
-     "package.json",
-     "playwright.critical.config.ts",
-     "scripts/a11y/contrast.d.mts",
-     "scripts/ai-context/gerar.mjs",
-     "scripts/automation.config.json",
-     "scripts/ci/baselines/vercel-headers.json",
-     "scripts/ci/check-chave-invalidada.mjs",
-     "scripts/ci/check-chave-invalidada.unit.mjs",
-     "scripts/ci/check-lockfile-privado.mjs",
-     "scripts/ci/check-papel-vocabulario.mjs",
-     "scripts/ci/check-papel-vocabulario.unit.mjs",
-     "scripts/ci/check-vercel-headers.mjs",
-     "scripts/ci/check-vercel-headers.unit.mjs",
-     "scripts/ci/github-settings-baseline.json",
-     "scripts/ci/github-settings-guard.mjs",
-     "scripts/ci/github-settings-guard.unit.mjs",
-     "scripts/ci/listar-specs-quarentena.ts",
-     "scripts/ci/listar-specs-quarentena.unit.mjs",
-     "scripts/db/extension-fixtures/README.md",
-     "scripts/db/extension-fixtures/pg_net--0.1.sql",
-     "scripts/db/extension-fixtures/pg_net.control",
-     "scripts/db/replay-bootstrap.sql",
-     "scripts/db/replay-migrations.sh",
-     "scripts/generate-env-manifest.mjs",
-     "scripts/generate-env-manifest.unit.mjs",
-     "scripts/integrity/05_crons.sql",
-     "scripts/integrity/07_exec_grants.sql",
-     "scripts/integrity/16_isolamento_empresa.sql",
-     "scripts/integrity/17_drift_132_138_142.sql",
-     "scripts/integrity/17_drift_20260508200043.sql",
-     "scripts/integrity/17_fk_sem_indice.sql",
-     "scripts/integrity/17_tenant_empresa_id.sql",
-     "scripts/integrity/18_drift_indices.sql",
-     "scripts/integrity/README.md",
-     "scripts/integrity/baseline/allowed-empresa-id-nullable.json",
-     "scripts/integrity/baseline/expected-crons.json",
-     "scripts/integrity/run.sh",
-     "scripts/maintenance/config.example.json",
-     "scripts/maintenance/config.json",
-     "scripts/security/index-drift-medido.json",
-     "scripts/security/index-drift.mjs",
-     "scripts/security/listar-dialetos-inline.mjs",
-     "scripts/security/migration-ddl-silenciado.mjs",
-     "scripts/security/test-canonical-db-gates.mjs",
-     "scripts/security/test-canonical-db-gates.test.mjs",
-     "scripts/security/test-index-drift.mjs",
-     "scripts/security/test-index-drift.test.mjs",
-     "scripts/security/test-migration-ddl-silenciado.test.mjs",
-     "scripts/security/test-supabase-config.py",
-     "scripts/security/test_gates_shell.py",
-     "scripts/security/verify-jwt-justificativa.baseline",
-     "src/components/__tests__/regression-fixes.test.tsx",
-     "src/components/admin/AutomacoesTab.tsx",
-     "src/components/admin/telemetry/PerformanceMetrics.tsx",
-     "src/components/admin/telemetry/RegrasAlertaPanel.tsx",
-     "src/components/admin/telemetry/__tests__/PerformanceMetrics.test.tsx",
-     "src/components/admin/telemetry/__tests__/RegrasAlertaPanel.test.tsx",
-     "src/components/asaas/AssinaturasListPanel.tsx",
-     "src/components/asaas/TransferenciaPixDialog.tsx",
-     "src/components/asaas/__tests__/FilaTab.exportar.test.tsx",
-     "src/components/asaas/__tests__/TransferenciaPixDialog.test.tsx",
-     "src/components/asaas/tabs/FilaTab.tsx",
-     "src/components/auth/EmpresaGuard.tsx",
-     "src/components/auth/ProtectedRoute.tsx",
-     "src/components/auth/__tests__/EmpresaGuard.vinculo.test.tsx",
-     "src/components/auth/__tests__/ProtectedRoute.papel.test.tsx",
-     "src/components/charts/RechartsExample.tsx",
-     "src/components/clientes/ClienteDetailDialog.tsx",
-     "src/components/cobranca/AcordosAtivosPanel.tsx",
-     "src/components/cobranca/FilaCobrancasPanel.tsx",
-     "src/components/cobranca/ParcelasAcordoDialog.tsx",
-     "src/components/cobranca/__tests__/AcordosAtivosPanel.test.tsx",
-     "src/components/cobranca/__tests__/ParcelasAcordoDialog.test.tsx",
-     "src/components/conciliacao/ConciliacaoManualDialog.tsx",
-     "src/components/conciliacao/ConciliacaoSplitDialog.tsx",
-     "src/components/conciliacao/__tests__/ConciliacaoManualDialog.test.tsx",
-     "src/components/configuracoes/RetencaoDadosPanel.tsx",
-     "src/components/configuracoes/__tests__/retencao-dados-panel.test.tsx",
-     "src/components/contabilidade/SpedEcdDownloadStep.tsx",
-     "src/components/contas-pagar/ContaPagarForm.tsx",
-     "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
-     "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.linkToast.test.tsx",
-     "src/components/contas-receber/AplicarDescontoDialog.tsx",
-     "src/components/contas-receber/BaixaAutomaticaDialog.tsx",
-     "src/components/contas-receber/ContaReceberDetailDrawer.tsx",
-     "src/components/contas-receber/ContaReceberForm.tsx",
-     "src/components/contas-receber/ContaReceberFormFields.tsx",
-     "src/components/contas-receber/DrawerDetailsTab.tsx",
-     "src/components/contas-receber/EnviarCobrancaDialog.tsx",
-     "src/components/contas-receber/RegistrarRecebimentoDialog.tsx",
-     "src/components/contas-receber/__tests__/DrawerDetailsTab.acordos.test.tsx",
-     "src/components/contas-receber/__tests__/EnviarCobrancaDialog.test.tsx",
-     "src/components/contas-receber/__tests__/baixa-automatica-confirmacao.test.tsx",
-     "src/components/contas-receber/__tests__/vincular-manualmente-baixa.test.tsx",
-     "src/components/contas-receber/invalidarContaReceber.ts",
-     "src/components/custom-fields/CustomFieldsPanel.tsx",
-     "src/components/custom-fields/__tests__/campos-customizados-valores.test.tsx",
-     "src/components/demonstrativos/BalancoDesequilibrioIndicator.tsx",
-     "src/components/empresas/EmpresaForm.tsx",
-     "src/components/empresas/__tests__/EmpresaForm.test.tsx",
-     "src/components/fornecedores/FornecedorDetailDialog.tsx",
-     "src/components/layout/sidebar/SidebarNavGroups.test.tsx",
-     "src/components/nfe/__tests__/nova-nfe-form-troca-de-sku.test.tsx",
-     "src/components/nfe/__tests__/sefaz-sem-metrica-fabricada.test.tsx",
-     "src/components/nfe/__tests__/sefaz-sem-protocolo-fabricado.test.tsx",
-     "src/components/reforma-tributaria/ProjecaoReformaPersistencia.tsx",
-     "src/components/reforma-tributaria/__tests__/projecao-reforma-persistencia.test.tsx",
-     "src/components/shared/AdvancedSearchPopover.tsx",
-     "src/components/tesouraria/FluxoInterEmpresas.tsx",
-     "src/components/tributario/dashboard/__tests__/fiscal-sem-dado.test.tsx",
-     "src/components/ui/__tests__/file-upload.test.tsx",
-     "src/contexts/EmpresaScopeContext.tsx",
-     "src/hooks/AuthProvider.tsx",
-     "src/hooks/__tests__/AuthProvider.papel.test.tsx",
-     "src/hooks/__tests__/colunasReligadas.test.tsx",
-     "src/hooks/__tests__/escopoEmpresa.e052.test.tsx",
-     "src/hooks/__tests__/ip-geo-servidor.test.tsx",
-     "src/hooks/__tests__/useAcordosParcelamento.criacao.test.tsx",
-     "src/hooks/__tests__/useAcordosParcelamento.pagamento-rateio.test.tsx",
-     "src/hooks/__tests__/useAcordosParcelamento.pagamento.test.tsx",
-     "src/hooks/__tests__/useAnomaliasDetectadas.auditoria.test.tsx",
-     "src/hooks/__tests__/useAprovacoesPendentesCount.test.tsx",
-     "src/hooks/__tests__/useAsaas.test.tsx",
-     "src/hooks/__tests__/useAuthValidation.tentativas.test.tsx",
-     "src/hooks/__tests__/useBoletos.invalidacao.test.tsx",
-     "src/hooks/__tests__/useConciliacao.prefixo.test.ts",
-     "src/hooks/__tests__/useConciliacaoPage.mutations.test.tsx",
-     "src/hooks/__tests__/useContasLogic.urlPage.test.tsx",
-     "src/hooks/__tests__/useContasPagarLogic.prefixo.test.ts",
-     "src/hooks/__tests__/useCreditosTributarios.test.tsx",
-     "src/hooks/__tests__/useImportacaoXMLNFe.validacao.test.tsx",
-     "src/hooks/__tests__/useKeyboardShortcuts.test.ts",
-     "src/hooks/__tests__/useNotasFiscaisLocais.test.ts",
-     "src/hooks/__tests__/usePreferenciasSistema.test.tsx",
-     "src/hooks/__tests__/useProcessarRegua.empresa.test.tsx",
-     "src/hooks/__tests__/useReabrirAnomaliasLote.auditoria.test.tsx",
-     "src/hooks/financial/__tests__/useContasReceberPagar.test.tsx",
-     "src/hooks/financial/useContasPagar.ts",
-     "src/hooks/financial/useRiskRules.ts",
-     "src/hooks/useAcordosParcelamento.ts",
-     "src/hooks/useAnomaliasDetectadas.ts",
-     "src/hooks/useAprovacoesPendentesCount.ts",
-     "src/hooks/useAuthValidation.ts",
-     "src/hooks/useBoletos.ts",
-     "src/hooks/useCatalogoEstrategiasElisao.ts",
-     "src/hooks/useCertificadosDigitais.ts",
-     "src/hooks/useCobrancas.ts",
-     "src/hooks/useConciliacao.ts",
-     "src/hooks/useConciliacaoPage.ts",
-     "src/hooks/useContasPagarLogic.calculos.ts",
-     "src/hooks/useContasPagarLogic.ts",
-     "src/hooks/useContasReceberLogic.calculos.ts",
-     "src/hooks/useContasReceberLogic.ts",
-     "src/hooks/useCustomFieldValues.ts",
-     "src/hooks/useFilterPresets.ts",
-     "src/hooks/useFinancialOperations.ts",
-     "src/hooks/useFluxoCaixa.ts",
-     "src/hooks/useOptimizedQueries.ts",
-     "src/hooks/usePreferenciasSistema.ts",
-     "src/hooks/useProjecoesReforma.ts",
-     "src/hooks/useRegrasAlerta.ts",
-     "src/hooks/useReguaCobranca.ts",
-     "src/hooks/useRetencaoPoliticas.ts",
-     "src/hooks/useSimulacaoRegimes.ts",
-     "src/hooks/useSincronizarAnomaliaBitrix.ts",
-     "src/hooks/useStartupDiagnostic.ts",
-     "src/hooks/useUserEmpresas.ts",
-     "src/hooks/useViews.ts",
-     "src/integrations/supabase/types.ts",
-     "src/lib/__tests__/error-tracking.test.ts",
-     "src/lib/__tests__/lancamentos-csv-importer.template.test.ts",
-     "src/lib/__tests__/queryClient.keys.test.ts",
-     "src/lib/__tests__/regua-cobranca-mensagem.test.ts",
-     "src/lib/__tests__/sefaz-sem-status-fabricado.test.ts",
-     "src/lib/__tests__/telemetry.test.ts",
-     "src/lib/arquitetura/grafo-observado.json",
-     "src/lib/conciliacao/__tests__/importar-extrato-banco.test.ts",
-     "src/lib/conciliacao/importar-extrato-banco.ts",
-     "src/lib/contabilidade/__tests__/fontes-contabeis.test.ts",
-     "src/lib/financeiro/__tests__/status-titulo.test.ts",
-     "src/lib/financeiro/status-titulo.ts",
-     "src/lib/queryClient.ts",
-     "src/lib/tributario/__tests__/icms-overlay-mva-fuzz.test.ts",
-     "src/lib/tributario/__tests__/validador-ncm-cst.test.ts",
-     "src/lib/tributario/beneficios/beneficio-fiscal.ts",
-     "src/lib/tributario/obrigacoes/__tests__/projecao.test.ts",
-     "src/lib/tributario/pf-vinculada.ts",
-     "src/lib/tributario/relatorio-pdf/__tests__/charts.test.ts",
-     "src/lib/tributario/relatorio-pdf/__tests__/executivo.test.ts",
-     "src/pages/Asaas.tsx",
-     "src/pages/Auth.hooks.ts",
-     "src/pages/BIFuturistaConteudo.tsx",
-     "src/pages/BloqueiosDuplicidade.tsx",
-     "src/pages/CentroPrivacidadeLGPD.tsx",
-     "src/pages/Clientes.tsx",
-     "src/pages/Cobrancas.tsx",
-     "src/pages/Compras.tsx",
-     "src/pages/ContasBancarias.tsx",
-     "src/pages/Financeiro.tsx",
-     "src/pages/Fornecedores.tsx",
-     "src/pages/Integracoes.tsx",
-     "src/pages/Movimentacoes.tsx",
-     "src/pages/PixHub.tsx",
-     "src/pages/StatusPage.tsx",
-     "src/pages/Usuarios.tsx",
-     "src/pages/__tests__/Integracoes.cards-link.test.tsx",
-     "src/pages/__tests__/Integracoes.tab-bitrix.test.tsx",
-     "src/pages/__tests__/Movimentacoes.origem-link.test.tsx",
-     "src/pages/__tests__/StatusPage.fallback-unknown.test.tsx",
-     "src/pages/__tests__/StatusPage.sem-metricas-fabricadas.test.tsx",
-     "src/pages/__tests__/Usuarios.papelLegado.test.tsx",
-     "src/pages/__tests__/botoes-acao-inertes.test.tsx",
-     "src/pages/__tests__/botoes-navegacao-inertes.test.tsx",
-     "src/pages/__tests__/clientes-fornecedores-empty-state.test.tsx",
-     "src/pages/__tests__/notas-fiscais-arquivos-reais.test.tsx",
-     "src/pages/benchmarking/BenchmarkingConcorrentes.tsx",
-     "src/pages/tributario/CalculadoraTributaria.tsx",
-     "src/pages/tributario/PfVinculada.tsx",
-     "src/pages/tributario/__tests__/PfVinculada.resultadoPf.test.tsx",
-     "src/pages/tributario/oportunidades-elisao/AuditoriaTab.tsx",
-     "src/pages/tributario/oportunidades-elisao/CatalogoTab.tsx",
-     "src/pages/tributario/oportunidades-elisao/__tests__/CatalogoTab.contrato.test.ts",
-     "src/pages/tributario/oportunidades-elisao/__tests__/CatalogoTab.test.tsx",
-     "src/pages/tributario/oportunidades-elisao/catalogo/catalogo-schema.ts",
-     "src/routes/__tests__/layoutRoutes.test.tsx",
-     "src/routes/__tests__/matriz-papeis.contract.test.ts",
-     "src/routes/layoutRoutes.tsx",
-     "src/test/design/tailwind-tokens.test.ts",
-     "supabase/config.toml",
-     "supabase/functions/_shared/__snapshots__/contract_matrix_test.ts.snap",
-     "supabase/functions/_shared/alertas-integracao.ts",
-     "supabase/functions/_shared/auth-guard.ts",
-     "supabase/functions/_shared/compat-harness.ts",
-     "supabase/functions/_shared/contador/assinatura.ts",
-     "supabase/functions/_shared/contador/assinatura_test.ts",
-     "supabase/functions/_shared/contract-coverage_test.ts",
-     "supabase/functions/_shared/create-handler-gate_test.ts",
-     "supabase/functions/_shared/rate-limit-auth.ts",
-     "supabase/functions/_shared/rate-limit-auth_test.ts",
-     "supabase/functions/_shared/resilience.ts",
-     "supabase/functions/_shared/resilience_test.ts",
-     "supabase/functions/_shared/testing/contracts.registry.ts",
-     "supabase/functions/_shared/testing/security_matrix_test.ts",
-     "supabase/functions/_shared/venda/regras.ts",
-     "supabase/functions/_shared/venda/regras_test.ts",
-     "supabase/functions/_shared/venda/schemas.ts",
-     "supabase/functions/aceitar-convite/index.ts",
-     "supabase/functions/analise-fluxo-ia/index.ts",
-     "supabase/functions/analise-preditiva/index.ts",
-     "supabase/functions/analyze-document/index.ts",
-     "supabase/functions/asaas-webhook/index.ts",
-     "supabase/functions/benchmarking-setorial/index.ts",
-     "supabase/functions/bitrix24-sync/index.test.ts",
-     "supabase/functions/bitrix24-sync/index.ts",
-     "supabase/functions/bling-proxy/index.test.ts",
-     "supabase/functions/bling-proxy/index.ts",
-     "supabase/functions/bling-webhook/alertas-destino.test.ts",
-     "supabase/functions/bling-webhook/alertas.ts",
-     "supabase/functions/bling-webhook/index.test.ts",
-     "supabase/functions/bling-webhook/index.ts",
-     "supabase/functions/calcular-health-score-operacional/index.ts",
-     "supabase/functions/calcular-slo-metrics-diario/index.ts",
-     "supabase/functions/categorizar-despesa/index.ts",
-     "supabase/functions/conciliacao-ia/index.ts",
-     "supabase/functions/convidar-contador/index.test.ts",
-     "supabase/functions/convidar-contador/index.ts",
-     "supabase/functions/copilot-global/index.ts",
-     "supabase/functions/copilot-tributario/index.ts",
-     "supabase/functions/decidir-regime/index.ts",
-     "supabase/functions/digest-silenciamentos-erro/index.ts",
-     "supabase/functions/enviar-alerta-email/index.ts",
-     "supabase/functions/enviar-bitrix24-tributario/index.ts",
-     "supabase/functions/enviar-convite-organizacao/index.ts",
-     "supabase/functions/enviar-digest-conformidade/index.ts",
-     "supabase/functions/enviar-relatorios-tributarios-agendados/index.ts",
-     "supabase/functions/enviar-sms-cobranca/index.ts",
-     "supabase/functions/enviar-sms-cobranca/mensagem.test.ts",
-     "supabase/functions/enviar-sms-cobranca/mensagem.ts",
-     "supabase/functions/enviar-sms-cobranca/schema.ts",
-     "supabase/functions/executar-analise-preditiva/index.ts",
-     "supabase/functions/executar-fechamento-tributario/index.ts",
-     "supabase/functions/executar-regua-cobranca/enviar-whatsapp.test.ts",
-     "supabase/functions/executar-regua-cobranca/index.ts",
-     "supabase/functions/executar-regua-cobranca/resiliencia.test.ts",
-     "supabase/functions/executar-regua-cobranca/segredo-tempo-constante.test.ts",
-     "supabase/functions/executar-relatorios/index.ts",
-     "supabase/functions/expert-agent/index.ts",
-     "supabase/functions/exportar-sped-contribuicoes/index.ts",
-     "supabase/functions/external-data/index.ts",
-     "supabase/functions/gerar-acoes-recomendadas/index.ts",
-     "supabase/functions/gerar-alertas-dispatcher/index.ts",
-     "supabase/functions/gerar-alertas/index.ts",
-     "supabase/functions/gerar-pdf-tributario/index.ts",
-     "supabase/functions/gerar-relatorio-anual/index.ts",
-     "supabase/functions/gerar-resumo-executivo-semanal/index.ts",
-     "supabase/functions/gerar-snapshots-conformidade/index.ts",
-     "supabase/functions/insights-relatorio/index.ts",
-     "supabase/functions/log-sped-bitrix24/index.ts",
-     "supabase/functions/monitorar-erros-frontend/index.ts",
-     "supabase/functions/n8n-callback/__contracts__/valid/create_alert.json",
-     "supabase/functions/n8n-callback/index.test.ts",
-     "supabase/functions/n8n-callback/index.ts",
-     "supabase/functions/n8n-callback/schema.ts",
-     "supabase/functions/notify-performance-alert/index.ts",
-     "supabase/functions/notify-saved-filter/index.ts",
-     "supabase/functions/processar-fila-cobrancas/index.ts",
-     "supabase/functions/processar-nf-ocr/index.ts",
-     "supabase/functions/receber-venda-aprovada/__contracts__/valid/pedido_criado.json",
-     "supabase/functions/receber-venda-aprovada/__contracts__/valid/venda_aprovada.json",
-     "supabase/functions/receber-venda-aprovada/index.ts",
-     "supabase/functions/receber-venda-aprovada/reenvio_test.ts",
-     "supabase/functions/receber-venda-aprovada/schema.ts",
-     "supabase/functions/receber-venda/index.ts",
-     "supabase/functions/receber-venda/index_test.ts",
-     "supabase/functions/relatorio-diario-anomalias/index.ts",
-     "supabase/functions/scim-server/index.test.ts",
-     "supabase/functions/scim-server/index.ts",
-     "supabase/functions/sefaz-dfe-dispatcher/index.ts",
-     "supabase/functions/sefaz-dfe-puxar/index.ts",
-     "supabase/functions/send-device-alert/index.ts",
-     "supabase/functions/send-push-notification/index.ts",
-     "supabase/functions/simular-presumido/erro-generico.test.ts",
-     "supabase/functions/simular-presumido/index.ts",
-     "supabase/functions/simular-real/erro-generico.test.ts",
-     "supabase/functions/simular-real/index.ts",
-     "supabase/functions/simular-simples/erro-generico.test.ts",
-     "supabase/functions/simular-simples/index.ts",
-     "supabase/functions/sincronizar-anomalia-bitrix24/index.ts",
-     "supabase/functions/sincronizar-espelho-fontes/__contracts__/valid/disparo_cron.json",
-     "supabase/functions/sincronizar-espelho-fontes/index.test.ts",
-     "supabase/functions/sincronizar-espelho-fontes/index.ts",
-     "supabase/functions/sincronizar-espelho-fontes/schema.ts",
-     "supabase/functions/sso-callback/index.ts",
-     "supabase/functions/sso-initiate/index.ts",
-     "supabase/functions/sso-logout/index.test.ts",
-     "supabase/functions/sso-logout/index.ts",
-     "supabase/functions/sso-test-login/index.test.ts",
-     "supabase/functions/sso-test-login/index.ts",
-     "supabase/functions/sync-profile-to-bitrix/index.ts",
-     "supabase/functions/validar-token-contador/index.test.ts",
-     "supabase/functions/validar-token-contador/index.ts",
-     "supabase/functions/webhook-replay/index.ts",
-     "supabase/functions/webhook-retry-worker/index.test.ts",
-     "supabase/functions/webhook-retry-worker/index.ts",
-     "supabase/functions/whatsapp-ia-proativo/index.ts",
-     "supabase/functions/whatsapp-webhook/__contracts__/v1/status-delivered.json",
-     "supabase/functions/whatsapp-webhook/atribuicao-empresa.test.ts",
-     "supabase/functions/whatsapp-webhook/compat_test.ts",
-     "supabase/functions/whatsapp-webhook/index.ts",
-     "supabase/functions/whatsapp-webhook/status-historico.test.ts",
-     "supabase/functions/whatsapp-webhook/status-progresso.test.ts",
-     "supabase/migrations/20261031180000_cron_step43_espacar_diagnosticos.sql",
-     "supabase/migrations/20261130043000_revoga_assinaturas_filtro_orfas.sql",
-     "supabase/migrations/20261130150000_fecha_autoaprovacao_solicitacoes_aprovacao.sql",
-     "supabase/migrations/20261201160000_declara_drop_policies_abertas_dst.sql",
-     "supabase/migrations/20261201160000_log_sso_onboarding_event_guarda_email.sql",
-     "supabase/migrations/20261204090000_has_role_filtra_validade.sql",
-     "supabase/migrations/20261204120000_rls_remove_escape_empresa_null.sql",
-     "supabase/migrations/20261204130000_get_retencao_politicas_status_exige_admin.sql",
-     "supabase/migrations/20261204140000_revoke_lockout_rpcs_sem_chamador.sql",
-     "supabase/migrations/20261204150000_log_sso_onboarding_event_exige_email_do_chamador.sql",
-     "supabase/migrations/20261204160000_empresa_membro_ativo_apelido_empresa_acessivel.sql",
-     "supabase/migrations/20261204170000_notas_fiscais_ocr_e_fechamentos_sem_profiles.sql",
-     "supabase/migrations/20261204180000_remove_anon_insert_frontend_error_logs.sql",
-     "supabase/migrations/20261204180100_drop_purge_old_rows_overload.sql",
-     "supabase/migrations/20261204200000_marca_exportacao_bitrix_contas_receber.sql",
-     "supabase/migrations/20261204201000_invalidacao_credenciais_bling_bitrix.sql",
-     "supabase/migrations/20261204223000_chk_historico_cobranca_status.sql",
-     "supabase/migrations/20261204300000_criar_acordo_parcelamento_transacional.sql",
-     "supabase/migrations/20261204310000_regua_producao_sem_sucesso_falso.sql",
-     "supabase/migrations/20261204320000_conciliacao_valida_valor_e_baixa_parcial.sql",
-     "supabase/migrations/20261204330000_sync_movimentacao_preserva_cancelado_e_acordo.sql",
-     "supabase/migrations/20261204340000_vw_frontend_performance_24h.sql",
-     "supabase/migrations/20261205000000_reparo_drift_20260508200043.sql",
-     "supabase/migrations/20261205000100_indices_financeiro_ausentes.sql",
-     "supabase/migrations/20261205000200_reconciliar_titulos_quitados_sem_valor.sql",
-     "supabase/migrations/20261205061000_travas_integridade_caixa_contabil.sql",
-     "supabase/migrations/20261205071000_fn_sync_valor_pago_sinal_data_estado.sql",
-     "supabase/migrations/20261205090000_grant_insert_frontend_error_logs.sql",
-     "supabase/migrations/20261205091000_indice_login_attempts_created_at.sql",
-     "supabase/migrations/20261205160000_idx_transacoes_bancarias_status.sql",
-     "supabase/migrations/20261205164000_idx_contas_pagar_name_prevent_duplicates.sql",
-     "supabase/migrations/20261205180000_rpc_criar_acordo_parcelamento.sql",
-     "supabase/migrations/20261206090000_pagamento_avulso_lanca_movimentacao.sql",
-     "supabase/migrations/20261206091000_baixa_massa_movimentacao_lock_idempotencia.sql",
-     "supabase/migrations/20261206100000_contas_receber_status_sem_sinonimos.sql",
-     "supabase/migrations/20261206110000_views_vocabulario_canonico.sql",
-     "supabase/migrations/20261206120000_fks_vinculos_financeiros_ausentes.sql",
-     "supabase/migrations/20261206130000_conciliacao_manual_vincula_conta_pagar.sql",
-     "supabase/migrations/20261206140000_remove_triggers_updated_at_duplicados.sql",
-     "supabase/migrations/20261206150000_vw_fluxo_caixa_diario_realizado.sql",
-     "supabase/migrations/20261206160000_contas_pagar_idempotency_key.sql",
-     "supabase/migrations/20261206170000_bloqueios_duplicidade_policy_declarada.sql",
-     "supabase/migrations/20261206180000_bloqueios_duplicidade_escritor.sql",
-     "supabase/migrations/20261208090000_fix_total_gerado_por_recorrente.sql",
-     "supabase/migrations/20261208091000_agenda_p13_health_score.sql",
-     "supabase/migrations/20261208092000_agenda_p13_restantes.sql",
-     "supabase/migrations/20261208093000_remove_cron_fantasma_digest.sql",
-     "supabase/migrations/20261208100000_gate26_remover_tmp_probe_045.sql",
-     "supabase/migrations/20261208130000_rls_escopo_empresa_bling_logs_overlay_auditoria.sql",
-     "supabase/migrations/20261209090000_isolamento_piloto_movimentacoes.sql",
-     "supabase/migrations/20261209091000_eventos_contabilizacao_log_alinhar_coluna_evento.sql",
-     "supabase/migrations/20261209092000_isolamento_lote_predicado_unico.sql",
-     "supabase/migrations/20261209093000_isolamento_fase2_vinculo_empresa.sql",
-     "supabase/migrations/20261209094000_indices_fk_faltantes_analises_pedidos.sql",
-     "supabase/migrations/20261209095000_restringe_trigger_audit_e_super_admin.sql",
-     "supabase/migrations/20261209096000_revoga_truncate_trigger_references.sql",
-     "supabase/migrations/20261209097000_rls_gaps_asaas_transfers_hap.sql",
-     "supabase/migrations/20261209098000_etapas_026_027_insert_escopado.sql",
-     "supabase/migrations/20261209099000_indices_fk_replay.sql",
-     "supabase/migrations/20261209100000_r2_top5_bloqueio_por_tentativas.sql",
-     "supabase/migrations/20261209110000_100_67_policies_to_public_e_tmp_probe.sql",
-     "supabase/migrations/20261209120000_rls_owner_policies_com_empresa.sql",
-     "supabase/migrations/20261209130000_rls_gap_certificados_sem_senha.sql",
-     "supabase/migrations/20261209140000_a018_reprocessar_fila_cobrancas.sql",
-     "supabase/migrations/20261209150000_029_truncate_authenticated.sql",
-     "supabase/migrations/20261209160000_a7_colunas_inexistentes.sql",
-     "supabase/migrations/20261209170000_fix_audit_tributario_cast.sql",
-     "supabase/migrations/20261209180000_co03_conciliacao_respeita_parcial.sql",
-     "supabase/migrations/20261209190000_co02_desfazer_conta_pagar.sql",
-     "supabase/migrations/20261209200000_duplicidade_motor_sem_cnpj_e_policy.sql",
-     "supabase/migrations/20261209210000_sync_valor_pago_nao_ressuscita_titulo.sql",
-     "supabase/migrations/20261210090000_soft_delete_titulos_views.sql",
-     "supabase/migrations/20261210110000_conciliacao_manual_valida_valor.sql",
-     "supabase/migrations/20261210130000_policies_vocabulario_unico.sql",
-     "supabase/migrations/20261211090000_idx_contas_pagar_sem_fornecedor.sql",
-     "supabase/migrations/20261211091000_maquinas_estado_titulos.sql",
-     "supabase/migrations/20261211100000_idx_logs_baixa_automatica_conta_receber.sql",
-     "supabase/migrations/20261211110000_fecha_execute_funcoes_manutencao.sql",
-     "supabase/migrations/20261211120000_resgata_funcoes_sem_migration.sql",
-     "supabase/migrations/20261211130000_espelho_fontes_externas.sql",
-     "supabase/migrations/20261211150000_venda_aprovada_contas_receber.sql",
-     "supabase/migrations/20261211170000_agendar_sincronizar_espelho.sql",
-     "supabase/migrations/20261213110000_rls_admin_escopo_empresa_gate25.sql",
-     "supabase/migrations/20261213120000_simulacao_tributos_detalhados_policy_empresa.sql",
-     "supabase/migrations/20261213122000_rls_admin_le_alertas_vigia_saude.sql",
-     "supabase/migrations/20261213140000_policies_vocabulario_unico_lote2.sql",
-     "supabase/migrations/20261214000000_indices_tenant_ausentes_gate31.sql",
-     "supabase/migrations/20261214001000_aposenta_rotulos_app_role.sql",
-     "supabase/migrations/20261214002000_remove_gerar_lancamento_contabil_automatico.sql",
-     "supabase/migrations/20261214100000_promo_eventos.sql",
-     "supabase/tests/sql/rls_multi_empresa.sql",
-     "tsconfig.app.json",
-     "tsconfig.test.json"
-    ]
-   },
-   {
-    "sha": "e97d743",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix(migrations): renumera 3 migrations fora de ordem após o máximo do ledger de produção (#839)",
-    "files": [
-     "supabase/migrations/20261213121000_sales_outbox_recebimento.sql",
-     "supabase/migrations/20261213122000_rls_admin_le_alertas_vigia_saude.sql",
-     "supabase/migrations/20261213123000_idx_logs_baixa_automatica_conta_receber_id.sql"
-    ]
-   },
-   {
-    "sha": "b64a735",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix(contas-pagar): fecha as sete revisoes do RB-009 e valida o envelope pelo promo-tarefas 0.4.0 (#836)",
-    "files": [
-     ".promo-tarefas.lock",
-     "supabase/functions/_shared/promo-tarefas/eventos.ts",
-     "supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/integrity/baseline/schema-counts.json",
-    4
-   ],
-   [
-    "supabase/config.toml",
-    3
-   ],
-   [
-    "supabase/functions/_shared/testing/contracts.registry.ts",
-    3
+    5
    ],
    [
     "scripts/security/test-privilege-baseline.sql",
     3
    ],
    [
-    "src/components/empresas/EmpresaForm.tsx",
-    2
-   ],
-   [
-    "src/components/empresas/__tests__/EmpresaForm.test.tsx",
-    2
-   ],
-   [
-    "src/pages/Asaas.tsx",
-    2
-   ],
-   [
-    "src/lib/arquitetura/grafo-observado.json",
-    2
-   ],
-   [
-    "src/pages/tributario/oportunidades-elisao/AuditoriaTab.tsx",
-    2
-   ],
-   [
-    "src/hooks/useConciliacao.ts",
-    2
-   ],
-   [
-    "src/hooks/useConciliacaoPage.ts",
-    2
-   ],
-   [
-    "src/pages/Integracoes.tsx",
-    2
-   ],
-   [
-    "src/pages/__tests__/Integracoes.tab-bitrix.test.tsx",
-    2
-   ],
-   [
-    "supabase/functions/bitrix24-sync/index.test.ts",
-    2
-   ],
-   [
-    "supabase/functions/bitrix24-sync/index.ts",
-    2
-   ],
-   [
-    "src/hooks/AuthProvider.tsx",
-    2
-   ],
-   [
-    "src/hooks/__tests__/AuthProvider.papel.test.tsx",
-    2
-   ],
-   [
     "src/pages/Configuracoes.tsx",
+    2
+   ],
+   [
+    "supabase/config.toml",
+    2
+   ],
+   [
+    "supabase/functions/_shared/testing/contracts.registry.ts",
     2
    ],
    [
@@ -308113,8 +308550,60 @@
     2
    ],
    [
-    "src/hooks/__tests__/ip-geo-servidor.test.tsx",
+    "scripts/integrity/baseline/expected-policies.json",
     2
+   ],
+   [
+    "src/components/aprovacoes/AuditoriaResetSenha.tsx",
+    1
+   ],
+   [
+    "src/components/aprovacoes/PasswordResetApprovals.tsx",
+    1
+   ],
+   [
+    "src/components/aprovacoes/__tests__/AuditoriaResetSenha.test.tsx",
+    1
+   ],
+   [
+    "src/components/profile/VerificacaoEmailCard.tsx",
+    1
+   ],
+   [
+    "src/lib/seguranca/__tests__/tokens-conta.test.ts",
+    1
+   ],
+   [
+    "src/lib/seguranca/tokens-conta-api.ts",
+    1
+   ],
+   [
+    "src/lib/seguranca/tokens-conta.ts",
+    1
+   ],
+   [
+    "src/pages/Aprovacoes.tsx",
+    1
+   ],
+   [
+    "src/pages/MeuPerfil.tsx",
+    1
+   ],
+   [
+    "src/pages/ResetPassword.tsx",
+    1
+   ],
+   [
+    "src/pages/__tests__/MeuPerfil.telefone-bitrix.test.tsx",
+    1
+   ],
+   [
+    "src/pages/__tests__/ResetPassword.test.tsx",
+    1
+   ],
+   [
+    "supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql",
+    1
    ]
   ]
  }

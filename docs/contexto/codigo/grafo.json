@@ -1,20 +1,20 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2339,
- "arestas": 10258,
+ "nos": 2343,
+ "arestas": 10280,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 601
+   "importado_por": 602
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 532
+   "importado_por": 534
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 508
+   "importado_por": 510
   },
   {
    "arquivo": "src/lib/formatters.ts",
@@ -22,7 +22,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 372
+   "importado_por": 374
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -41,11 +41,11 @@
    "importado_por": 198
   },
   {
-   "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 169
+   "arquivo": "src/hooks/useAuth.tsx",
+   "importado_por": 170
   },
   {
-   "arquivo": "src/hooks/useAuth.tsx",
+   "arquivo": "src/components/ui/skeleton.tsx",
    "importado_por": 169
   },
   {
@@ -54,7 +54,7 @@
   },
   {
    "arquivo": "src/components/ui/table.tsx",
-   "importado_por": 156
+   "importado_por": 157
   },
   {
    "arquivo": "supabase/functions/_shared/edge-observability.ts",
@@ -66,7 +66,7 @@
   },
   {
    "arquivo": "src/lib/logger.ts",
-   "importado_por": 112
+   "importado_por": 114
   },
   {
    "arquivo": "src/components/ui/tabs.tsx",
@@ -281,7 +281,7 @@
   {
    "modulo": "lib",
    "depende_de": 13,
-   "importado_por": 93
+   "importado_por": 95
   },
   {
    "modulo": "hooks",
@@ -295,13 +295,13 @@
   },
   {
    "modulo": "pages",
-   "depende_de": 73,
+   "depende_de": 74,
    "importado_por": 3
   },
   {
    "modulo": "integrations/supabase",
    "depende_de": 2,
-   "importado_por": 54
+   "importado_por": 56
   },
   {
    "modulo": "components/layout",

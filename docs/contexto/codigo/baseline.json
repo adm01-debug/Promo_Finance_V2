@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b98936582d65d71220613dba28de923dcedd26e6",
+  "commit": "bef7f3b3805d6b01417778e9585343a44850fd36",
   "branch": "main",
-  "data_commit": "2026-12-09T13:54:58-03:00",
+  "data_commit": "2026-12-09T15:52:58-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "bef7f3b",
+    "data": "2026-12-09",
+    "assunto": "feat: trilha de reset de senha e verificação de e-mail com token em hash (#865)"
+   },
+   {
+    "sha": "181cdbf",
+    "data": "2026-12-09",
+    "assunto": "fix(ci): baseline de schema reconhece funcao de reset de senha ja aplicada em producao (#877)"
+   },
+   {
+    "sha": "9797dbf",
+    "data": "2026-12-09",
+    "assunto": "fix: baseline do Gate #26 sobe para 278 funcoes (gerar_alertas_pendencias_conciliacao ja em producao) (#876)"
+   },
    {
     "sha": "b989365",
     "data": "2026-12-09",
@@ -116,24 +131,9 @@
     "sha": "f8f0130",
     "data": "2026-12-08",
     "assunto": "chore(docs): ledger do plano QA marca as 85 etapas da #838 como concluidas (#846)"
-   },
-   {
-    "sha": "3779da5",
-    "data": "2026-12-08",
-    "assunto": "feat(compras): liga a conferencia de recebimento (DD-136) ao fluxo de pedido de compra (#845)"
-   },
-   {
-    "sha": "23c5f51",
-    "data": "2026-12-08",
-    "assunto": "fix(migrations): tres migrations do ledger nao rodavam em producao (#843)"
-   },
-   {
-    "sha": "62bb1eb",
-    "data": "2026-12-08",
-    "assunto": "fix(migrations): push nao morre no trigger quebrado de duplicidade (#841)"
    }
   ],
-  "arquivos_mudados_7d": 977,
+  "arquivos_mudados_7d": 970,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "scripts/integrity/baseline",
-    "mudancas": 59
+    "mudancas": 60
    },
    {
     "pasta": "src/components/nfe",
@@ -199,23 +199,23 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
     "mudancas": 24
    },
    {
-    "arquivo": "bun.lock",
-    "mudancas": 19
-   },
-   {
     "arquivo": "scripts/integrity/baseline/expected-policies.json",
     "mudancas": 19
    },
    {
+    "arquivo": "bun.lock",
+    "mudancas": 17
+   },
+   {
     "arquivo": "package.json",
-    "mudancas": 18
+    "mudancas": 16
    },
    {
     "arquivo": "supabase/config.toml",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 221
+    "commits": 222
    },
    {
     "autor": "Claude",
@@ -309,26 +309,26 @@
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 11
+    "commits": 10
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 5014,
-  "arquivos_codigo": 3242,
-  "linhas_codigo": 561778,
+  "arquivos_total": 5021,
+  "arquivos_codigo": 3248,
+  "linhas_codigo": 562679,
   "rotas": 133,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
-  "modulos": 140,
-  "componentes": 1082,
+  "modulos": 141,
+  "componentes": 1084,
   "hooks": 340,
   "edge_functions": 122,
   "tabelas": 338,
-  "migrations": 1220,
+  "migrations": 1221,
   "cron_jobs": 35,
-  "testes": 913,
+  "testes": 915,
   "workflows": 20,
   "scripts": 134,
   "docs_md": 245
@@ -695,8 +695,8 @@
    "linhas": 190
   },
   "src/components": {
-   "arquivos": 1212,
-   "linhas": 200560
+   "arquivos": 1215,
+   "linhas": 200946
   },
   "src/config": {
    "arquivos": 3,
@@ -719,8 +719,8 @@
    "linhas": 20884
   },
   "src/lib": {
-   "arquivos": 579,
-   "linhas": 81672
+   "arquivos": 582,
+   "linhas": 82099
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -728,7 +728,7 @@
   },
   "src/pages": {
    "arquivos": 322,
-   "linhas": 53359
+   "linhas": 53447
   },
   "src/routes": {
    "arquivos": 19,

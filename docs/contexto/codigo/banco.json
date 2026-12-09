@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1220,
+ "migrations": 1221,
  "seeds": [],
  "avisos": [
   "219 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -353,9 +353,11 @@
   "close_stale_integrity_alerts",
   "cnpja_check_rate_limit",
   "compare_pg_stat_baseline",
+  "concluir_verificacao_email",
   "confirmar_conciliacao",
   "confirmar_conciliacao_manual",
   "confirmar_envio_cobranca",
+  "consumir_token_reset_senha",
   "contabilizar_movimentacao",
   "contabilizar_movimentacao_registro",
   "create_default_categories_for_user",
@@ -369,6 +371,8 @@
   "detectar_duplicidades_financeiras",
   "drop_old_partitions",
   "duplicate_saved_filter",
+  "emitir_token_reset_senha",
+  "emitir_verificacao_email",
   "empresa_acessivel",
   "empresa_membro_ativo",
   "empresa_padrao_id",
@@ -484,6 +488,7 @@
   "is_user_locked",
   "lancamento_contabil_before_insert",
   "lancamento_contabil_before_update",
+  "listar_auditoria_reset_senha",
   "log_audit",
   "log_etapa_cobranca_change",
   "log_rpc_observability_call",
@@ -561,6 +566,7 @@
   "sincronizar_conta_partida",
   "snapshot_table_bloat",
   "solicitacao_aprovacao_visivel",
+  "status_token_reset_senha",
   "sync_integration_secret_identifier",
   "sync_regime_tributario_empresa",
   "tg_analises_credito_updated_at",
@@ -21056,11 +21062,11 @@
      "token_hash"
     ]
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "empresas": {
    "colunas": {

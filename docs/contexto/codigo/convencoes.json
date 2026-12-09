@@ -6,7 +6,7 @@
    "src/pages (130)"
   ],
   "componentes": [
-   "src/components (854)",
+   "src/components (856)",
    "src/pages (221)",
    "src/hooks (3)"
   ],
@@ -16,12 +16,12 @@
    "src/pages (6)"
   ],
   "servicos_logica": [
-   "src/lib (327)",
+   "src/lib (329)",
    "scripts/graphify (7)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (618)",
+   "co-localizado (__tests__) (620)",
    "outro (142)",
    "co-localizado (*.test) (105)"
   ],
@@ -41,13 +41,13 @@
  "nomenclatura": {
   "componentes": "PascalCase (91%)",
   "hooks": "use + PascalCase",
-  "servicos": "kebab-case (50%)",
+  "servicos": "kebab-case (51%)",
   "edge_functions": "kebab-case (99%)",
   "tabelas": "snake_case (80%)"
  },
  "barrels_index": 42,
  "extensao_componentes": [
-  ".tsx (1082)"
+  ".tsx (1084)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: trilha de reset de senha e verificação de e-mail com token em hash (#865)",
+   "fix(ci): baseline de schema reconhece funcao de reset de senha ja aplicada em producao (#877)",
+   "fix: baseline do Gate #26 sobe para 278 funcoes (gerar_alertas_pendencias_conciliacao ja em producao) (#876)",
    "feat: Livro Razão, empresa padrão e sigla (#864)",
-   "feat: estatísticas e exportação de auditoria do Asaas (#863)",
-   "feat: cadastro das regras de crédito de elisão fiscal (#860)",
-   "feat: histórico de sessões de conciliação com detalhe e desfazer (#859)",
-   "feat: eventos de webhook, mapeamento de etapas e status real do Bitrix24 (#862)"
+   "feat: estatísticas e exportação de auditoria do Asaas (#863)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

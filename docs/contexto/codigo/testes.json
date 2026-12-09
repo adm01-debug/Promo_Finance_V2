@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 913,
+ "total": 915,
  "por_tipo": {
   "contrato": 14,
   "e2e": 39,
   "pytest": 31,
-  "unit": 819
+  "unit": 821
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 618
+   "arquivos": 620
   },
   {
    "padrao": "outro",
@@ -1154,6 +1154,15 @@
     "src/components/aprovacoes/AprovacoesPendentes.tsx"
    ],
    "casos": 1
+  },
+  {
+   "arquivo": "src/components/aprovacoes/__tests__/AuditoriaResetSenha.test.tsx",
+   "tipo": "unit",
+   "linhas": 81,
+   "testa": [
+    "src/components/aprovacoes/AuditoriaResetSenha.tsx"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/components/asaas/__tests__/FilaTab.exportar.test.tsx",
@@ -5339,6 +5348,15 @@
    "casos": 15
   },
   {
+   "arquivo": "src/lib/seguranca/__tests__/tokens-conta.test.ts",
+   "tipo": "unit",
+   "linhas": 147,
+   "testa": [
+    "src/lib/seguranca/tokens-conta.ts"
+   ],
+   "casos": 14
+  },
+  {
    "arquivo": "src/lib/sso/__tests__/consistency.test.ts",
    "tipo": "unit",
    "linhas": 150,
@@ -6560,7 +6578,7 @@
   {
    "arquivo": "src/pages/__tests__/MeuPerfil.telefone-bitrix.test.tsx",
    "tipo": "unit",
-   "linhas": 127,
+   "linhas": 128,
    "testa": [
     "src/pages/MeuPerfil.tsx"
    ],
@@ -6601,11 +6619,11 @@
   {
    "arquivo": "src/pages/__tests__/ResetPassword.test.tsx",
    "tipo": "unit",
-   "linhas": 171,
+   "linhas": 226,
    "testa": [
     "src/pages/ResetPassword.tsx"
    ],
-   "casos": 8
+   "casos": 11
   },
   {
    "arquivo": "src/pages/__tests__/scroll-conciliacao-ao-voltar.test.ts",
@@ -8516,6 +8534,7 @@
   "src/components/admin/telemetry/ValidacoesIpGeoPanel.tsx": 1,
   "src/components/admin/telemetry/performance-alerts-deeplink.ts": 1,
   "src/components/aprovacoes/AprovacoesPendentes.tsx": 1,
+  "src/components/aprovacoes/AuditoriaResetSenha.tsx": 1,
   "src/components/asaas/TransferenciaPixDialog.tsx": 1,
   "src/components/asaas/tabs/ConfigTab.tsx": 1,
   "src/components/asaas/tabs/FilaTab.tsx": 1,
@@ -8969,6 +8988,7 @@
   "src/lib/sefaz-rejection-monitor.ts": 1,
   "src/lib/sefaz-simulator.ts": 1,
   "src/lib/seguranca-dispositivos.ts": 1,
+  "src/lib/seguranca/tokens-conta.ts": 1,
   "src/lib/sharedFiltersExport.ts": 1,
   "src/lib/sped-generator.ts": 2,
   "src/lib/sso-error-messages.ts": 1,

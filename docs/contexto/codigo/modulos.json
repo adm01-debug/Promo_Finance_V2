@@ -665,13 +665,13 @@
   },
   {
    "modulo": "components/aprovacoes",
-   "arquivos": 6,
-   "testes": 1,
-   "linhas": 1377,
+   "arquivos": 7,
+   "testes": 2,
+   "linhas": 1482,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 6,
+   "componentes": 7,
    "hooks_locais": [
     "useAdicionarComentario",
     "useAprovarSolicitacao",
@@ -726,6 +726,7 @@
    ],
    "flags": [],
    "papeis": [
+    "alert",
     "button",
     "dialog"
    ],
@@ -744,7 +745,8 @@
     "components/wrappers",
     "hooks",
     "integrations/supabase",
-    "lib"
+    "lib",
+    "lib/seguranca"
    ],
    "pacotes_externos": [
     "@tanstack/react-query",
@@ -5396,20 +5398,22 @@
   },
   {
    "modulo": "components/profile",
-   "arquivos": 1,
+   "arquivos": 2,
    "testes": 0,
-   "linhas": 93,
+   "linhas": 293,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 1,
+   "componentes": 2,
    "hooks_locais": [
+    "useAuth",
     "useLastSsoProfileSync"
    ],
    "hooks_definidos": [],
    "edges": [],
    "tabelas": [
     "audit_logs",
+    "email_verifications",
     "frontend_error_logs",
     "frontend_performance_logs"
    ],
@@ -5429,11 +5433,14 @@
    ],
    "flags": [],
    "papeis": [
-    "alert"
+    "alert",
+    "button"
    ],
    "diretos": {
     "edges": [],
-    "tabelas": [],
+    "tabelas": [
+     "email_verifications"
+    ],
     "rpcs": []
    },
    "importado_por_outros_modulos": [
@@ -5441,11 +5448,16 @@
    ],
    "depende_de_modulos": [
     "components/ui",
-    "hooks"
+    "hooks",
+    "integrations/supabase",
+    "lib",
+    "lib/seguranca"
    ],
    "pacotes_externos": [
+    "@tanstack/react-query",
     "date-fns",
-    "lucide-react"
+    "lucide-react",
+    "sonner"
    ]
   },
   {
@@ -10052,6 +10064,7 @@
     "components/integracoes",
     "components/pagamentos-recorrentes",
     "components/pix-hub",
+    "components/profile",
     "components/relatorios",
     "components/security",
     "components/simuladores",
@@ -10068,6 +10081,7 @@
     "lib/conciliacao",
     "lib/contabilidade",
     "lib/financeiro",
+    "lib/seguranca",
     "lib/sso",
     "lib/tributario",
     "pages",
@@ -10230,6 +10244,7 @@
     "components/orcamento",
     "components/pagamentos-recorrentes",
     "components/pix-hub",
+    "components/profile",
     "components/providers",
     "components/quick-create",
     "components/reforma-tributaria",
@@ -10258,6 +10273,7 @@
     "lib/pdf-generator",
     "lib/sefaz-contingency",
     "lib/sefaz-simulator",
+    "lib/seguranca",
     "lib/transaction-matcher",
     "lib/tributario",
     "pages",
@@ -11167,6 +11183,54 @@
    "pacotes_externos": []
   },
   {
+   "modulo": "lib/seguranca",
+   "arquivos": 2,
+   "testes": 1,
+   "linhas": 280,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [
+    "frontend_error_logs",
+    "frontend_performance_logs"
+   ],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "DEV",
+    "VITE_BLING_CLIENT_ID",
+    "VITE_RT_REF_CBS",
+    "VITE_RT_REF_IBS",
+    "VITE_SENTRY_DSN",
+    "VITE_SUPABASE_PROJECT_ID",
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL",
+    "VITE_VAPID_PUBLIC_KEY"
+   ],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "components/aprovacoes",
+    "components/profile",
+    "pages"
+   ],
+   "depende_de_modulos": [
+    "integrations/supabase",
+    "lib"
+   ],
+   "pacotes_externos": []
+  },
+  {
    "modulo": "lib/sped-generator",
    "arquivos": 4,
    "testes": 0,
@@ -11409,7 +11473,7 @@
    "modulo": "pages",
    "arquivos": 109,
    "testes": 1,
-   "linhas": 21150,
+   "linhas": 21182,
    "itens_menu": [
     "Action Matrix Audit",
     "Alertas",
@@ -12056,6 +12120,7 @@
     "elisao_creditos_auditoria",
     "elisao_simulacoes_regime",
     "elisao_tarefas_acionaveis",
+    "email_verifications",
     "empresas",
     "eventos_contabilizacao_log",
     "execucoes_cobranca",
@@ -12406,6 +12471,7 @@
     "lib/compras",
     "lib/conciliacao",
     "lib/financeiro",
+    "lib/seguranca",
     "pages/ContasPagar",
     "pages/admin-telemetria",
     "pages/benchmarking",
@@ -14717,6 +14783,7 @@
     "elisao_regras_creditos",
     "elisao_simulacoes_regime",
     "elisao_tarefas_acionaveis",
+    "email_verifications",
     "empresas",
     "empresas_certificados",
     "entregas_obrigacoes",
