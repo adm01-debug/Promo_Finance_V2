@@ -45,29 +45,31 @@ interface Props {
 
 const dataBR = (iso: string) => iso.split('-').reverse().join('/');
 
-/** Imprime o HTML em um iframe oculto (sem depender de pop-up). */
+/** Imprime o HTML em um iframe oculto (sem depender de pop-up). O HTML já vem escapado por montarHtmlImpressaoLivroRazao. */
 function imprimirHtml(html: string) {
+  const url = URL.createObjectURL(new Blob([html], { type: 'text/html;charset=utf-8' }));
   const iframe = document.createElement('iframe');
   iframe.setAttribute('aria-hidden', 'true');
   iframe.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0';
-  document.body.appendChild(iframe);
-  const limpar = () => window.setTimeout(() => iframe.remove(), 1000);
-  const doc = iframe.contentDocument;
-  const win = iframe.contentWindow;
-  if (!doc || !win) {
-    iframe.remove();
-    toast.error('Não foi possível preparar a impressão.');
-    return;
-  }
-  doc.open();
-  doc.write(html);
-  doc.close();
-  win.onafterprint = limpar;
-  window.setTimeout(() => {
+  const limpar = () =>
+    window.setTimeout(() => {
+      iframe.remove();
+      URL.revokeObjectURL(url);
+    }, 1000);
+  iframe.onload = () => {
+    const win = iframe.contentWindow;
+    if (!win) {
+      limpar();
+      toast.error('Não foi possível preparar a impressão.');
+      return;
+    }
+    win.onafterprint = limpar;
     win.focus();
     win.print();
     limpar();
-  }, 150);
+  };
+  iframe.src = url;
+  document.body.appendChild(iframe);
 }
 
 export function LivroRazaoTab({ empresaId, ano }: Props) {
