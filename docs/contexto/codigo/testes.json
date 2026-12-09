@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 875,
+ "total": 879,
  "por_tipo": {
   "contrato": 14,
   "e2e": 39,
   "pytest": 31,
-  "unit": 781
+  "unit": 785
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 585
+   "arquivos": 589
   },
   {
    "padrao": "outro",
@@ -932,6 +932,16 @@
    "casos": 4
   },
   {
+   "arquivo": "src/components/admin/__tests__/DbGatesPanel.test.tsx",
+   "tipo": "unit",
+   "linhas": 130,
+   "testa": [
+    "src/components/admin/DbGatesPanel.tsx",
+    "src/lib/db-gates.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/components/admin/__tests__/fiscal-health-ibscbs.test.tsx",
    "tipo": "unit",
    "linhas": 133,
@@ -966,6 +976,15 @@
    "linhas": 97,
    "testa": [
     "src/components/admin/IsolamentoTenantPanel.tsx"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/components/admin/__tests__/ManutencaoBancoPanel.test.tsx",
+   "tipo": "unit",
+   "linhas": 205,
+   "testa": [
+    "src/components/admin/ManutencaoBancoPanel.tsx"
    ],
    "casos": 4
   },
@@ -4072,6 +4091,15 @@
    "casos": 7
   },
   {
+   "arquivo": "src/lib/__tests__/db-gates.test.ts",
+   "tipo": "unit",
+   "linhas": 164,
+   "testa": [
+    "src/lib/db-gates.ts"
+   ],
+   "casos": 12
+  },
+  {
    "arquivo": "src/lib/__tests__/edge-function-error.fields.test.tsx",
    "tipo": "unit",
    "linhas": 141,
@@ -4324,6 +4352,15 @@
     "src/lib/magic-bytes.ts"
    ],
    "casos": 11
+  },
+  {
+   "arquivo": "src/lib/__tests__/manutencao-banco.test.ts",
+   "tipo": "unit",
+   "linhas": 160,
+   "testa": [
+    "src/lib/manutencao-banco.ts"
+   ],
+   "casos": 9
   },
   {
    "arquivo": "src/lib/__tests__/masks.test.ts",
@@ -8130,11 +8167,13 @@
   "src/components/accessibility/RouteAnnouncer.tsx": 1,
   "src/components/accessibility/SkipLinks.tsx": 1,
   "src/components/admin/BloatTrendCard.tsx": 1,
+  "src/components/admin/DbGatesPanel.tsx": 1,
   "src/components/admin/FiscalHealthBadge.tsx": 1,
   "src/components/admin/GateSegurancaCiPanel.tsx": 1,
   "src/components/admin/GerenciadorPermissoes.tsx": 1,
   "src/components/admin/IndexUsagePanel.tsx": 1,
   "src/components/admin/IsolamentoTenantPanel.tsx": 1,
+  "src/components/admin/ManutencaoBancoPanel.tsx": 1,
   "src/components/admin/N8nDispatchLogsPanel.tsx": 1,
   "src/components/admin/N8nWorkflowConfigsPanel.tsx": 1,
   "src/components/admin/VigiaSaudePanel.tsx": 1,
@@ -8528,6 +8567,7 @@
   "src/lib/csv-importer.ts": 1,
   "src/lib/currency.ts": 2,
   "src/lib/custom-field-values.ts": 1,
+  "src/lib/db-gates.ts": 2,
   "src/lib/duplicidade/bloqueios.ts": 1,
   "src/lib/duplicidade/regras.ts": 1,
   "src/lib/edge-function-error.ts": 4,
@@ -8545,6 +8585,7 @@
   "src/lib/jspdf-lazy.ts": 1,
   "src/lib/lancamentos-csv-importer.ts": 4,
   "src/lib/magic-bytes.ts": 1,
+  "src/lib/manutencao-banco.ts": 1,
   "src/lib/masks.ts": 1,
   "src/lib/navigation-intent.ts": 1,
   "src/lib/navigation.ts": 11,
@@ -9041,6 +9082,7 @@
    "src/hooks/useCountUp.ts",
    "src/hooks/useCustomFieldValues.ts",
    "src/hooks/useDashboardTributario.ts",
+   "src/hooks/useDbGates.ts",
    "src/hooks/useDecidirRegimeServer.ts",
    "src/hooks/useDemonstrativosContabeis.ts",
    "src/hooks/useDigestEnviosLog.ts",
@@ -9078,6 +9120,7 @@
    "src/hooks/useLocalStorage.ts",
    "src/hooks/useLocalStorageState.ts",
    "src/hooks/useManagedFilters.ts",
+   "src/hooks/useManutencaoBanco.ts",
    "src/hooks/useMetasFinanceiras.ts",
    "src/hooks/useN8nWorkflowConfigs.ts",
    "src/hooks/useNegativacoes.ts",

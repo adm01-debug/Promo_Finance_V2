@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1215,
+ "migrations": 1216,
  "seeds": [],
  "avisos": [
   "219 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -311,6 +311,11 @@
   "vw_webhooks_recentes"
  ],
  "funcoes": [
+  "admin_backfill_empresa_id",
+  "admin_drop_old_partitions",
+  "admin_preview_drop_old_partitions",
+  "admin_run_daily_cleanup",
+  "admin_tabelas_particionadas",
   "analisar_sentimento_whatsapp",
   "aprovar_solicitacao_pagamento",
   "audit_trigger_function",
@@ -432,6 +437,7 @@
   "get_cobertura_fiscal_uf",
   "get_cron_jobs",
   "get_dashboard_stats",
+  "get_db_gate_findings",
   "get_frontend_error_groups",
   "get_frontend_error_occurrences",
   "get_integrity_alerts",
@@ -18838,7 +18844,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 1,
+   "usada_no_front": 2,
    "usada_em_edges": [
     "sefaz-dfe-dispatcher"
    ],
@@ -53066,6 +53072,11 @@
    "nome": "get_cron_run_history",
    "definida": false,
    "usada_em": 3
+  },
+  {
+   "nome": "get_db_gate_findings",
+   "definida": true,
+   "usada_em": 1
   },
   {
    "nome": "get_frontend_error_groups",

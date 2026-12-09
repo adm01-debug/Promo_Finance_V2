@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1066,
+ "total": 1069,
  "orfaos": 28,
  "nomes_duplicados": {
   "Accordion": [
@@ -568,6 +568,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/admin/BackfillEmpresaSection.tsx",
+   "exports": [
+    "BackfillEmpresaSection"
+   ],
+   "export_default": null,
+   "linhas": 153,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useBackfillEmpresa"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/admin/BloatTrendCard.tsx",
    "exports": [
     "BloatTrendCard"
@@ -593,6 +609,23 @@
    "dominio": "components/admin",
    "hooks_locais": [
     "useAuth"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/DbGatesPanel.tsx",
+   "exports": [
+    "DbGatesPanel"
+   ],
+   "export_default": null,
+   "linhas": 184,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useAuth",
+    "useDbGates"
    ],
    "tabelas": [],
    "edges": [],
@@ -708,6 +741,27 @@
    "dominio": "components/admin",
    "hooks_locais": [
     "useIsolamentoTenant"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/ManutencaoBancoPanel.tsx",
+   "exports": [
+    "ManutencaoBancoPanel"
+   ],
+   "export_default": null,
+   "linhas": 362,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useAuth",
+    "useLimpezaDiaria",
+    "useLogsManutencao",
+    "usePreviewParticoes",
+    "useRemoverParticoes",
+    "useTabelasParticionadas"
    ],
    "tabelas": [],
    "edges": [],
@@ -12184,7 +12238,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 21,
+   "usado_por": 23,
    "orfao": false
   },
   {
@@ -12238,7 +12292,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 497,
+   "usado_por": 499,
    "orfao": false
   },
   {
@@ -12287,7 +12341,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 584,
+   "usado_por": 587,
    "orfao": false
   },
   {
@@ -12328,7 +12382,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 519,
+   "usado_por": 521,
    "orfao": false
   },
   {
@@ -12721,7 +12775,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 249,
+   "usado_por": 251,
    "orfao": false
   },
   {
@@ -13166,7 +13220,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 158,
+   "usado_por": 160,
    "orfao": false
   },
   {
@@ -13874,7 +13928,7 @@
     "SRECommandCenter"
    ],
    "export_default": "SRECommandCenter",
-   "linhas": 162,
+   "linhas": 174,
    "dominio": "pages/admin",
    "hooks_locais": [
     "useAuth"

@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 334,
+ "total": 336,
  "por_camada": {
   "config": 2,
   "contexts": 1,
   "integrations": 3,
-  "lib": 313,
+  "lib": 315,
   "python": 15
  },
  "arquivos": [
@@ -793,7 +793,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 359,
+   "usado_por": 360,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
@@ -2283,6 +2283,50 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/db-gates.ts",
+   "camada": "lib",
+   "exports": [
+    "AchadoGate",
+    "CHAVE_HISTORICO_GATES",
+    "ContagemGates",
+    "ExecucaoGates",
+    "GATES",
+    "GATE_IDS",
+    "GateId",
+    "GateMeta",
+    "ROTULO_SEVERIDADE",
+    "ResultadoGate",
+    "Severidade",
+    "classificarSeveridade",
+    "compararExecucoes",
+    "contagemDosResultados",
+    "contarPorSeveridade",
+    "gravarHistoricoGates",
+    "lerHistoricoGates",
+    "lerTamanhoKb",
+    "metaDoGate",
+    "ordenarAchados",
+    "recomendacaoDoAchado"
+   ],
+   "export_default": null,
+   "linhas": 230,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/admin",
+    "hooks"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/duplicidade/bloqueios.ts",
    "camada": "lib",
    "exports": [
@@ -3032,7 +3076,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 383,
+   "usado_por": 384,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
@@ -3361,6 +3405,47 @@
     "components/financeiro",
     "components/tributario",
     "components/ui"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/manutencao-banco.ts",
+   "camada": "lib",
+   "exports": [
+    "JOBS_MANUTENCAO",
+    "LinhaBackfill",
+    "LogManutencao",
+    "PALAVRA_CONFIRMA_BACKFILL",
+    "ParticaoPreview",
+    "ROTULO_JOB",
+    "ResultadoLimpeza",
+    "ResumoBackfill",
+    "ResumoPreviewParticoes",
+    "confirmacaoBackfillValida",
+    "confirmacaoDropValida",
+    "descreverLogManutencao",
+    "linhasRelevantesBackfill",
+    "linhasRemovidasLimpeza",
+    "mensagemDeErro",
+    "resumirBackfill",
+    "resumirPreviewParticoes",
+    "retencaoMesesValida"
+   ],
+   "export_default": null,
+   "linhas": 156,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 4,
+   "usado_por_modulos": [
+    "components/admin",
+    "hooks"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -5812,7 +5897,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 45,
+   "usado_por": 47,
    "usado_por_modulos": [
     "components/admin",
     "components/compliance",

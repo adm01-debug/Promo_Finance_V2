@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3008)",
-   "SQL (1301)",
+   "TypeScript (3019)",
+   "SQL (1302)",
    "Markdown (245)",
    "JSON (102)",
    "JavaScript (100)",
@@ -1239,7 +1239,7 @@
   {
    "arquivo": "docs/SECURITY_DEFINER_ATTESTATION.md",
    "titulo": "SECURITY DEFINER — Attestation & Justificativas",
-   "linhas": 217
+   "linhas": 233
   },
   {
    "arquivo": "docs/STAGING_MIGRATION.md",
@@ -2231,16 +2231,16 @@
  "permissoes": {
   "papeis_no_codigo": [
    {
+    "papel": "admin",
+    "ocorrencias": 42
+   },
+   {
     "papel": "alert",
     "ocorrencias": 40
    },
    {
-    "papel": "admin",
-    "ocorrencias": 38
-   },
-   {
     "papel": "status",
-    "ocorrencias": 25
+    "ocorrencias": 27
    },
    {
     "papel": "user",
@@ -2252,7 +2252,7 @@
    },
    {
     "papel": "financeiro",
-    "ocorrencias": 12
+    "ocorrencias": 13
    },
    {
     "papel": "list",
@@ -2281,6 +2281,10 @@
    {
     "papel": "assistant",
     "ocorrencias": 5
+   },
+   {
+    "papel": "group",
+    "ocorrencias": 4
    },
    {
     "papel": "img",
@@ -2316,10 +2320,6 @@
    },
    {
     "papel": "contador_readonly",
-    "ocorrencias": 3
-   },
-   {
-    "papel": "group",
     "ocorrencias": 3
    },
    {

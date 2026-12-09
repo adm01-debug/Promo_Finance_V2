@@ -269,6 +269,13 @@
    "src/components/ui/skeleton.tsx",
    "src/integrations/supabase/client.ts"
   ],
+  "src/components/admin/BackfillEmpresaSection.tsx": [
+   "src/components/ui/alert-dialog.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/input.tsx",
+   "src/hooks/useManutencaoBanco.ts",
+   "src/lib/manutencao-banco.ts"
+  ],
   "src/components/admin/BloatTrendCard.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -285,6 +292,15 @@
    "src/components/ui/skeleton.tsx",
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts"
+  ],
+  "src/components/admin/DbGatesPanel.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/useAuth.tsx",
+   "src/hooks/useDbGates.ts",
+   "src/lib/db-gates.ts"
   ],
   "src/components/admin/DetectionRunProgress.tsx": [
    "src/components/ui/progress.tsx",
@@ -337,6 +353,19 @@
    "src/components/ui/card.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/useIsolamentoTenant.ts"
+  ],
+  "src/components/admin/ManutencaoBancoPanel.tsx": [
+   "src/components/admin/BackfillEmpresaSection.tsx",
+   "src/components/ui/alert-dialog.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/useAuth.tsx",
+   "src/hooks/useManutencaoBanco.ts",
+   "src/lib/formatters.ts",
+   "src/lib/manutencao-banco.ts"
   ],
   "src/components/admin/N8nDispatchLogsPanel.tsx": [
    "src/components/ui/alert.tsx",
@@ -8056,6 +8085,11 @@
    "src/hooks/useSimulacaoRegimes.ts",
    "src/integrations/supabase/client.ts"
   ],
+  "src/hooks/useDbGates.ts": [
+   "src/lib/db-gates.ts",
+   "src/lib/manutencao-banco.ts",
+   "src/lib/supabase-dynamic.ts"
+  ],
   "src/hooks/useDebounce.ts": [
    "src/lib/formatters.ts"
   ],
@@ -8307,6 +8341,11 @@
   ],
   "src/hooks/useManifestarNfe.ts": [
    "src/lib/edge-function-error.ts"
+  ],
+  "src/hooks/useManutencaoBanco.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/manutencao-banco.ts",
+   "src/lib/supabase-dynamic.ts"
   ],
   "src/hooks/useMetasFinanceiras.ts": [
    "src/hooks/useAuth.tsx",
@@ -11010,7 +11049,9 @@
    "src/hooks/useSavedFilterAlerts.ts"
   ],
   "src/pages/admin/SRECommandCenter.tsx": [
+   "src/components/admin/DbGatesPanel.tsx",
    "src/components/admin/IsolamentoTenantPanel.tsx",
+   "src/components/admin/ManutencaoBancoPanel.tsx",
    "src/components/admin/SLOPanel.tsx",
    "src/components/admin/VigiaSaudePanel.tsx",
    "src/components/ui/card.tsx",

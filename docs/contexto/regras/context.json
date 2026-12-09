@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "afbd7c65d8991f3e800f541a496a796073236dfe",
+  "sha": "43fb88d3cfa91c8a46e19f83e32bfb9cb5b14cb1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-09 09:54 UTC",
-  "files_total": 4952,
-  "code_files": 4453,
-  "code_lines": 636465
+  "generated_at": "2026-12-09 10:16 UTC",
+  "files_total": 4964,
+  "code_files": 4465,
+  "code_lines": 638733
  },
  "version": "1.3.2",
- "facts_hash": "bc564fa7c52b014f",
+ "facts_hash": "0e60f2a02f6c402e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -341,9 +341,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1617,
-   ".tsx": 1390,
-   ".sql": 1301,
+   ".ts": 1623,
+   ".tsx": 1395,
+   ".sql": 1302,
    ".mjs": 83,
    ".py": 46,
    ".js": 16,
@@ -44715,13 +44715,16 @@
    "run_daily_cleanup_with_logging": {
     "args": "",
     "returns": "void",
-    "lang": "sql",
-    "src": "supabase/migrations/20260619150007_create-stubs-revoke-anon-fns.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "SELECT NULL",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_result JSONB; v_log_id UUID; BEGIN INSERT INTO public.cron_job_logs (job_name, executed_at) VALUES ('daily_cleanup', now()) RETURNING id INTO v_log_id; v_result := run_daily_cleanup(); UPDATE public.cron_job_logs SET completed_at = now(), duration_ms = round((v_result->>'duration_ms')::numeric)::integer, result = v_result, success = (v_result->>'success')::BOOLEAN, error_message = v_result->>'error' WHERE id = v_log_id; EXCEPTION WHEN OTHERS THEN UPDATE public.cron_job_logs SET completed_at = now(), success = FALSE, error_message = SQLERRM WHERE id = v_log_id; END;",
     "raises": [],
-    "tables": []
+    "tables": [
+     "cron_job_logs",
+     "v_log_id"
+    ]
    },
    "cleanup_expired_tokens": {
     "args": "",
@@ -48455,6 +48458,123 @@
      "bloqueios_duplicidade",
      "user_empresas",
      "v_b"
+    ]
+   },
+   "get_db_gate_findings": {
+    "args": "p_gate text",
+    "returns": "TABLE(gate text, objeto text, detalhe text, extra text, motivo text)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF NOT has_role((SELECT auth.uid()), 'admin'::app_role) THEN RAISE EXCEPTION 'Acesso restrito a administradores' USING ERRCODE = '42501'; END IF; CASE p_gate WHEN '25' THEN RETURN QUERY SELECT '25'::text, g.tabela, g.policy_name, (g.cmd || ' · ' || g.vinculo)::text, NULL::text FROM public.gate_25_policies_sem_tenant() g; WHEN '27' THEN RETURN QUERY SELECT '27'::text, g.funcao, g.argumentos, NULL::text, g.motivo FROM public.gate_27_secdef_sem_search_path() g; WHEN '29' THEN RETURN QUERY SELECT '29'::text, g.funcao, g.tabelas, NULL::text, NULL::text FROM public.gate_29_rpc_sem_escopo_empresa() g; WHEN '30' THEN RETURN QUERY SELECT '30'::text, g.objeto, g.tipo, NULL::text, g.motivo FROM p …",
+    "raises": [
+     "Acesso restrito a administradores",
+     "Gate desconhecido: %"
+    ],
+    "tables": [
+     "gate_25_policies_sem_tenant",
+     "gate_27_secdef_sem_search_path",
+     "gate_29_rpc_sem_escopo_empresa",
+     "gate_30_views_inseguras",
+     "gate_31_tenant_sem_indice",
+     "gate_32_pii_sem_mascara",
+     "gate_33_indices_redundantes",
+     "gate_34_indices_nao_utilizados",
+     "gate_35_tabelas_sem_retencao"
+    ]
+   },
+   "admin_tabelas_particionadas": {
+    "args": "",
+    "returns": "TABLE(tabela text, particoes integer)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF NOT has_role((SELECT auth.uid()), 'admin'::app_role) THEN RAISE EXCEPTION 'Acesso restrito a administradores' USING ERRCODE = '42501'; END IF; RETURN QUERY SELECT parent.relname::text, count(i.inhrelid)::integer FROM pg_class parent JOIN pg_namespace n ON n.oid = parent.relnamespace LEFT JOIN pg_inherits i ON i.inhparent = parent.oid WHERE n.nspname = 'public' AND parent.relkind = 'p' GROUP BY parent.relname ORDER BY parent.relname; END;",
+    "raises": [
+     "Acesso restrito a administradores"
+    ],
+    "tables": [
+     "pg_class",
+     "pg_inherits",
+     "pg_namespace"
+    ]
+   },
+   "admin_preview_drop_old_partitions": {
+    "args": "p_table text, p_retention_months integer",
+    "returns": "TABLE(particao text, limite_superior date, tamanho_bytes bigint, sera_removida boolean)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_cutoff date; BEGIN IF NOT has_role((SELECT auth.uid()), 'admin'::app_role) THEN RAISE EXCEPTION 'Acesso restrito a administradores' USING ERRCODE = '42501'; END IF; IF p_retention_months IS NULL OR p_retention_months < 1 THEN RAISE EXCEPTION 'retention_months deve ser >= 1' USING ERRCODE = '22023'; END IF; IF NOT EXISTS ( SELECT 1 FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace WHERE n.nspname = 'public' AND c.relname = p_table AND c.relkind = 'p' ) THEN RAISE EXCEPTION 'Tabela particionada não encontrada: %', p_table USING ERRCODE = '22023'; END IF; v_cutoff := (date_trunc('month', now()) - make_interval(months => p_retention_months))::date; RETURN QUERY SELECT s.rel …",
+    "raises": [
+     "Acesso restrito a administradores",
+     "retention_months deve ser >= 1",
+     "Tabela particionada não encontrada: %"
+    ],
+    "tables": [
+     "pg_class",
+     "pg_inherits",
+     "pg_namespace"
+    ]
+   },
+   "admin_drop_old_partitions": {
+    "args": "p_table text, p_retention_months integer, p_confirmacao text",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_inicio timestamptz := clock_timestamp(); v_result jsonb; BEGIN IF NOT has_role((SELECT auth.uid()), 'admin'::app_role) THEN RAISE EXCEPTION 'Acesso restrito a administradores' USING ERRCODE = '42501'; END IF; IF p_confirmacao IS DISTINCT FROM p_table THEN RAISE EXCEPTION 'Confirmação inválida: digite o nome da tabela (%)', p_table USING ERRCODE = '22023'; END IF; IF NOT EXISTS ( SELECT 1 FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace WHERE n.nspname = 'public' AND c.relname = p_table AND c.relkind = 'p' ) THEN RAISE EXCEPTION 'Tabela particionada não encontrada: %', p_table USING ERRCODE = '22023'; END IF; v_result := public.drop_old_partitions(p_table, p_retention_m …",
+    "raises": [
+     "Acesso restrito a administradores",
+     "Confirmação inválida: digite o nome da tabela (%)",
+     "Tabela particionada não encontrada: %"
+    ],
+    "tables": [
+     "clock_timestamp",
+     "cron_job_logs",
+     "p_table",
+     "pg_class",
+     "pg_namespace"
+    ]
+   },
+   "admin_run_daily_cleanup": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_log jsonb; BEGIN IF NOT has_role((SELECT auth.uid()), 'admin'::app_role) THEN RAISE EXCEPTION 'Acesso restrito a administradores' USING ERRCODE = '42501'; END IF; PERFORM public.run_daily_cleanup_with_logging(); SELECT to_jsonb(l) INTO v_log FROM public.cron_job_logs l WHERE l.job_name = 'daily_cleanup' AND l.executed_at = now() ORDER BY l.created_at DESC LIMIT 1; RETURN v_log; END;",
+    "raises": [
+     "Acesso restrito a administradores"
+    ],
+    "tables": [
+     "cron_job_logs",
+     "v_log"
+    ]
+   },
+   "admin_backfill_empresa_id": {
+    "args": "_dry_run boolean DEFAULT true, p_confirmacao text DEFAULT NULL",
+    "returns": "TABLE(tabela text, estrategia text, registros_ajustados bigint, pendentes bigint)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_inicio timestamptz := clock_timestamp(); v_rows jsonb; BEGIN IF NOT has_role((SELECT auth.uid()), 'admin'::app_role) THEN RAISE EXCEPTION 'Acesso restrito a administradores' USING ERRCODE = '42501'; END IF; IF NOT coalesce(_dry_run, true) AND p_confirmacao IS DISTINCT FROM 'APLICAR' THEN RAISE EXCEPTION 'Confirmação inválida: digite APLICAR para gravar o backfill' USING ERRCODE = '22023'; END IF; SELECT coalesce(jsonb_agg(to_jsonb(b)), '[]'::jsonb) INTO v_rows FROM public.backfill_empresa_id(coalesce(_dry_run, true)) b; IF NOT coalesce(_dry_run, true) THEN INSERT INTO public.cron_job_logs (job_name, executed_at, completed_at, duration_ms, result, success) VALUES ( 'admin_backfill_e …",
+    "raises": [
+     "Acesso restrito a administradores",
+     "Confirmação inválida: digite APLICAR para gravar o backfill"
+    ],
+    "tables": [
+     "backfill_empresa_id",
+     "clock_timestamp",
+     "cron_job_logs",
+     "jsonb_array_elements",
+     "v_rows"
     ]
    },
    "tarefas_meu_colaborador_id": {
@@ -57197,6 +57317,7 @@
    "supabase/migrations/20261214100500_registrar_evento_cobranca_escopo_empresa.sql",
    "supabase/migrations/20261214110000_copia_dispositivos_conhecidos_para_user_devices.sql",
    "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql",
+   "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
@@ -66794,6 +66915,118 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "run_daily_cleanup_with_logging",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "run_daily_cleanup_with_logging",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_db_gate_findings",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_db_gate_findings",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "admin_tabelas_particionadas",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "admin_tabelas_particionadas",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "admin_preview_drop_old_partitions",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "admin_preview_drop_old_partitions",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "admin_drop_old_partitions",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "admin_drop_old_partitions",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "admin_run_daily_cleanup",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "admin_run_daily_cleanup",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "admin_backfill_empresa_id",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "admin_backfill_empresa_id",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "eventos_publicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -68275,6 +68508,66 @@
     "function": "resolver_bloqueio_duplicidade",
     "msg": "Este bloqueio já foi revisado (situação: %).",
     "src": "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql"
+   },
+   {
+    "function": "get_db_gate_findings",
+    "msg": "Acesso restrito a administradores",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql"
+   },
+   {
+    "function": "get_db_gate_findings",
+    "msg": "Gate desconhecido: %",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql"
+   },
+   {
+    "function": "admin_tabelas_particionadas",
+    "msg": "Acesso restrito a administradores",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql"
+   },
+   {
+    "function": "admin_preview_drop_old_partitions",
+    "msg": "Acesso restrito a administradores",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql"
+   },
+   {
+    "function": "admin_preview_drop_old_partitions",
+    "msg": "retention_months deve ser >= 1",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql"
+   },
+   {
+    "function": "admin_preview_drop_old_partitions",
+    "msg": "Tabela particionada não encontrada: %",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql"
+   },
+   {
+    "function": "admin_drop_old_partitions",
+    "msg": "Acesso restrito a administradores",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql"
+   },
+   {
+    "function": "admin_drop_old_partitions",
+    "msg": "Confirmação inválida: digite o nome da tabela (%)",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql"
+   },
+   {
+    "function": "admin_drop_old_partitions",
+    "msg": "Tabela particionada não encontrada: %",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql"
+   },
+   {
+    "function": "admin_run_daily_cleanup",
+    "msg": "Acesso restrito a administradores",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql"
+   },
+   {
+    "function": "admin_backfill_empresa_id",
+    "msg": "Acesso restrito a administradores",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql"
+   },
+   {
+    "function": "admin_backfill_empresa_id",
+    "msg": "Confirmação inválida: digite APLICAR para gravar o backfill",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql"
    },
    {
     "function": "tarefas_antes_de_gravar",
@@ -75739,7 +76032,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1191,
+  "components_count": 1196,
   "hooks": [
    {
     "name": "useContacts",
@@ -76786,6 +77079,10 @@
     "file": "src/hooks/useDashboardTributario.ts"
    },
    {
+    "name": "useDbGates",
+    "file": "src/hooks/useDbGates.ts"
+   },
+   {
     "name": "useDebounce",
     "file": "src/hooks/useDebounce.ts"
    },
@@ -77204,6 +77501,30 @@
    {
     "name": "useManifestarNfe",
     "file": "src/hooks/useManifestarNfe.ts"
+   },
+   {
+    "name": "useTabelasParticionadas",
+    "file": "src/hooks/useManutencaoBanco.ts"
+   },
+   {
+    "name": "useLogsManutencao",
+    "file": "src/hooks/useManutencaoBanco.ts"
+   },
+   {
+    "name": "usePreviewParticoes",
+    "file": "src/hooks/useManutencaoBanco.ts"
+   },
+   {
+    "name": "useRemoverParticoes",
+    "file": "src/hooks/useManutencaoBanco.ts"
+   },
+   {
+    "name": "useLimpezaDiaria",
+    "file": "src/hooks/useManutencaoBanco.ts"
+   },
+   {
+    "name": "useBackfillEmpresa",
+    "file": "src/hooks/useManutencaoBanco.ts"
    },
    {
     "name": "useMetasFinanceiras",
@@ -78939,7 +79260,7 @@
   {
    "module": "scripts",
    "files": 176,
-   "lines": 54508,
+   "lines": 54514,
    "tables": [
     "9comeca_com_digito",
     "a",
@@ -79248,8 +79569,8 @@
   },
   {
    "module": "src/components",
-   "files": 1188,
-   "lines": 196926,
+   "files": 1193,
+   "lines": 197965,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -79328,8 +79649,10 @@
     "AnomaliasReviewQueue.tsx: AnomaliasReviewQueue",
     "AuditoriaTributariaTab.tsx: AuditoriaTributariaTab",
     "AutomacoesTab.tsx: AutomacoesTab",
+    "BackfillEmpresaSection.tsx: BackfillEmpresaSection",
     "BloatTrendCard.tsx: BloatTrendCard",
     "CronJobsStatus.tsx: CronJobsStatus",
+    "DbGatesPanel.tsx: DbGatesPanel",
     "DetectionRunProgress.tsx: DetectionRunProgress",
     "FiscalHealthBadge.tsx: FiscalHealthBadge",
     "GateSegurancaCiPanel.tsx: GateSegurancaCiPanel",
@@ -79337,6 +79660,7 @@
     "IndexUsagePanel.tsx: IndexUsagePanel",
     "IpMaskToggle.tsx: IpMaskToggle",
     "IsolamentoTenantPanel.tsx: IsolamentoTenantPanel",
+    "ManutencaoBancoPanel.tsx: ManutencaoBancoPanel",
     "N8nDispatchLogsPanel.tsx: N8nDispatchLogsPanel",
     "N8nWorkflowConfigsPanel.tsx: N8nWorkflowConfigsPanel",
     "PreviewAnomaliaToastDrawer.tsx: PreviewAnomaliaToastDrawer",
@@ -79348,10 +79672,7 @@
     "anomaliaPreferencePresets.ts: AnomaliaPreferencePreset, ANOMALIA_PREFERENCE_PRESETS, presetMatches",
     "useAnomaliasPanelDerivations.ts: UseAnomaliasPanelDerivationsInput, useAnomaliasPanelDerivations",
     "AcoesSection.tsx: AcoesSection",
-    "DuracaoSection.tsx: DuracaoSection",
-    "SeveridadesSection.tsx: SeveridadesSection",
-    "SilenciamentoSection.tsx: SilenciamentoSection",
-    "SonecaSection.tsx: SonecaSection"
+    "DuracaoSection.tsx: DuracaoSection"
    ],
    "docs": [
     "GeoBlocksSection.test.tsx: Países bloqueados (geo_blocks): lista, criação, edição e remoção com confirmação para admin; somente leitura para os demais papéis.",
@@ -79359,7 +79680,7 @@
     "confirmacao-exclusao.test.tsx: E-117 - excluir só depois de confirmar: a lixeira abre o ConfirmDialog e a mutação/exclusão só roda no \"Excluir\"/\"Desativar\"; \"Cancelar\" não apaga nada. Componentes cujos dados vêm de hooks/lib (mockados aqui).",
     "AnomaliasDetectadasPanel.helpers.ts: Helpers, constants e serialização de estado para AnomaliasDetectadasPanel. Extraído para reduzir o tamanho do componente principal (modularização #4).",
     "AutomacoesTab.tsx: COMPONENT: AutomacoesTab (P13) Status dos cron jobs ativos",
-    "CronJobsStatus.tsx: COMPONENT: CronJobsStatus Observabilidade do cron tributário (admin-only)"
+    "BackfillEmpresaSection.tsx: Backfill de empresa_id (seção da Manutenção do banco): simulação (dry-run) primeiro; aplicar exige digitar APLICAR. A RPC repete a confirmação no banco."
    ],
    "deps": [
     "@hookform/resolvers",
@@ -79419,8 +79740,10 @@
     "src/components/admin/AnomaliasReviewQueue.tsx",
     "src/components/admin/AuditoriaTributariaTab.tsx",
     "src/components/admin/AutomacoesTab.tsx",
+    "src/components/admin/BackfillEmpresaSection.tsx",
     "src/components/admin/BloatTrendCard.tsx",
     "src/components/admin/CronJobsStatus.tsx",
+    "src/components/admin/DbGatesPanel.tsx",
     "src/components/admin/DetectionRunProgress.tsx",
     "src/components/admin/FiscalHealthBadge.tsx",
     "src/components/admin/GateSegurancaCiPanel.tsx",
@@ -79428,6 +79751,7 @@
     "src/components/admin/IndexUsagePanel.tsx",
     "src/components/admin/IpMaskToggle.tsx",
     "src/components/admin/IsolamentoTenantPanel.tsx",
+    "src/components/admin/ManutencaoBancoPanel.tsx",
     "src/components/admin/N8nDispatchLogsPanel.tsx",
     "src/components/admin/N8nWorkflowConfigsPanel.tsx",
     "src/components/admin/PreviewAnomaliaToastDrawer.tsx",
@@ -79439,9 +79763,11 @@
     "src/components/admin/anomaliaPreferencePresets.ts",
     "src/components/admin/useAnomaliasPanelDerivations.ts",
     "src/components/admin/__tests__/BloatTrendCard.test.tsx",
+    "src/components/admin/__tests__/DbGatesPanel.test.tsx",
     "src/components/admin/__tests__/GateSegurancaCiPanel.test.tsx",
     "src/components/admin/__tests__/IndexUsagePanel.test.tsx",
     "src/components/admin/__tests__/IsolamentoTenantPanel.test.tsx",
+    "src/components/admin/__tests__/ManutencaoBancoPanel.test.tsx",
     "src/components/admin/__tests__/N8nDispatchLogsPanel.test.tsx",
     "src/components/admin/__tests__/N8nWorkflowConfigsPanel.test.tsx",
     "src/components/admin/__tests__/VigiaSaudePanel.test.tsx",
@@ -79472,12 +79798,7 @@
     "src/components/admin/sso/SSOMetricsPanel.tsx",
     "src/components/admin/sso/SSOProvidersList.tsx",
     "src/components/admin/sso/SSOSandboxPanel.tsx",
-    "src/components/admin/sso/SSOSandboxPanelSandboxSimulacaoSSO.tsx",
-    "src/components/admin/sso/SSOStepConexao.tsx",
-    "src/components/admin/sso/SSOStepValidacao.tsx",
-    "src/components/admin/sso/SSOUserGroupsTab.tsx",
-    "src/components/admin/sso/SSOWizardDialog.helpers.ts",
-    "src/components/admin/sso/SSOWizardDialog.tsx"
+    "src/components/admin/sso/SSOSandboxPanelSandboxSimulacaoSSO.tsx"
    ]
   },
   {
@@ -79540,8 +79861,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 446,
-   "lines": 65136,
+   "files": 448,
+   "lines": 65329,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -79918,8 +80239,8 @@
   },
   {
    "module": "src/lib",
-   "files": 549,
-   "lines": 77488,
+   "files": 553,
+   "lines": 78202,
    "tables": [
     "a",
     "aliquotas_interestaduais",
@@ -79974,6 +80295,7 @@
     "csv-importer.ts: CsvKind, FaturamentoRow, FolhaRow, CsvParseResult, parseCsv, downloadCsvTemplate",
     "currency.ts: CurrencyCode, CurrencyInfo, formatCurrency, parseCurrency, centsToValue, valueToCents",
     "custom-field-values.ts: CUSTOM_FIELD_TEXT_MAX, CustomFieldResult, opcoesDoCampo, validarValorCampo, validarValoresCampos",
+    "db-gates.ts: GateId, Severidade, AchadoGate, GateMeta, GATES, GATE_IDS",
     "edge-function-error.ts: EdgeFieldError, EdgeErrorBody, EdgeFunctionError, normalizeEdgeError, CONTRACT_VERSION_HEADER, invokeEdge",
     "error-tracking.ts: errorTracker, withErrorTracking, reportErrorToTracker, redactPath, initSentry",
     "escopoEmpresa.ts: exigirEmpresa, EscopoEmpresas, idsDoEscopo",
@@ -79990,11 +80312,10 @@
     "lancamentos-csv-importer.ts: ParsedPartida, ParsedLancamento, CsvLancParseResult, parseLancamentosCsv, downloadLancamentosCsvTemplate",
     "logger.ts: logger",
     "magic-bytes.ts: TipoDetectado, detectarTipo, validarMagicBytes",
+    "manutencao-banco.ts: PALAVRA_CONFIRMA_BACKFILL, ParticaoPreview, LinhaBackfill, confirmacaoDropValida, confirmacaoBackfillValida, retencaoMesesValida",
     "masks.ts: maskCnpjCpf, applyCnpjMask, applyPhoneMask, applyCepMask, maskPhone, unmask",
     "navigation-intent.ts: NovoRegistroNavigationState, navegarParaNovoRegistro, deveAbrirNovoRegistro",
-    "navigation.ts: RouteMeta, ROUTE_META, getRouteMeta, getRouteLabel, getRouteMenuLabel, resolveParentRoute",
-    "notify.ts: NOTIFY_DURATION, NotifyAction, NotifyOptions, registerNotifyNavigate, navigateFromNotify, notify",
-    "open-external.ts: urlExternaSegura, openExternal, abrirAbaVazia, navegarAba"
+    "navigation.ts: RouteMeta, ROUTE_META, getRouteMeta, getRouteLabel, getRouteMenuLabel, resolveParentRoute"
    ],
    "docs": [
     "anomalia-routes.ts: Resolve a deep link to the underlying entity related to an anomaly. Used by the realtime drawer and inline drill-downs.",
@@ -80063,6 +80384,7 @@
     "src/lib/csv-importer.ts",
     "src/lib/currency.ts",
     "src/lib/custom-field-values.ts",
+    "src/lib/db-gates.ts",
     "src/lib/edge-function-error.ts",
     "src/lib/error-tracking.ts",
     "src/lib/escopoEmpresa.ts",
@@ -80080,6 +80402,7 @@
     "src/lib/lancamentos-csv-importer.ts",
     "src/lib/logger.ts",
     "src/lib/magic-bytes.ts",
+    "src/lib/manutencao-banco.ts",
     "src/lib/masks.ts",
     "src/lib/navigation-intent.test.ts",
     "src/lib/navigation-intent.ts",
@@ -80119,15 +80442,13 @@
     "src/lib/sso-logout-url.ts",
     "src/lib/sso-slo-audit.ts",
     "src/lib/sso-slo-state.ts",
-    "src/lib/sso-sync.ts",
-    "src/lib/storage-path.ts",
-    "src/lib/supabase-dynamic.ts"
+    "src/lib/sso-sync.ts"
    ]
   },
   {
    "module": "src/pages",
    "files": 318,
-   "lines": 52829,
+   "lines": 52841,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -80788,8 +81109,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1215,
-   "lines": 96962,
+   "files": 1216,
+   "lines": 97266,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -81859,7 +82180,8 @@
    },
    "cron_job_logs": {
     "select": [
-     "src/hooks/useCronJobLogs.ts"
+     "src/hooks/useCronJobLogs.ts",
+     "src/hooks/useManutencaoBanco.ts"
     ],
     "insert": [
      "supabase/functions/sefaz-dfe-dispatcher/index.ts"
@@ -84382,6 +84704,7 @@
     "executed_at",
     "id",
     "job_name",
+    "result",
     "success"
    ],
    "custom_field_definitions": [
@@ -89521,6 +89844,16 @@
     "values": "BRL | USD | EUR | GBP | JPY | CNY | ARS | CLP"
    },
    {
+    "file": "src/lib/db-gates.ts",
+    "name": "GateId",
+    "values": "25 | 27 | 29 | 30 | 31 | 32 | 33 | 34 | 35"
+   },
+   {
+    "file": "src/lib/db-gates.ts",
+    "name": "Severidade",
+    "values": "critica | alta | media | baixa"
+   },
+   {
     "file": "src/lib/filterHydrationTelemetry.ts",
     "name": "HydrationStatus",
     "values": "success | error"
@@ -89529,6 +89862,11 @@
     "file": "src/lib/magic-bytes.ts",
     "name": "TipoDetectado",
     "values": "pdf | png | jpeg | zip | gzip | pfx | pem | xml | texto | exe | elf | macho | wasm | classe | script | webp | desconhecido"
+   },
+   {
+    "file": "src/lib/manutencao-banco.ts",
+    "name": "JOBS_MANUTENCAO",
+    "values": "'daily_cleanup', 'admin_drop_old_partitions', 'admin_backfill_empresa_id',"
    },
    {
     "file": "src/lib/plano-contas-csv-importer.ts",
@@ -90974,6 +91312,10 @@
    {
     "file": "src/components/admin/GerenciadorPermissoes.tsx",
     "msg": "Erro ao salvar permissões"
+   },
+   {
+    "file": "src/components/admin/ManutencaoBancoPanel.tsx",
+    "msg": "Limpeza falhou: ${l.error_message ?? "
    },
    {
     "file": "src/components/admin/N8nDispatchLogsPanel.tsx",
@@ -93988,6 +94330,10 @@
     "msg": "value must be a finite number"
    },
    {
+    "file": "src/lib/db-gates.ts",
+    "msg": "Gate desconhecido: ${id}"
+   },
+   {
     "file": "src/lib/edge-function-error.ts",
     "msg": "Acesso negado"
    },
@@ -95354,6 +95700,10 @@
     "value": "admin"
    },
    {
+    "file": "src/components/admin/DbGatesPanel.tsx",
+    "value": "admin"
+   },
+   {
     "file": "src/components/admin/GerenciadorPermissoes.tsx",
     "value": "admin"
    },
@@ -95364,6 +95714,10 @@
    {
     "file": "src/components/admin/GerenciadorPermissoes.tsx",
     "value": "role"
+   },
+   {
+    "file": "src/components/admin/ManutencaoBancoPanel.tsx",
+    "value": "admin"
    },
    {
     "file": "src/components/admin/sso/SSOUserGroupsTab.tsx",
@@ -97046,6 +97400,10 @@
    {
     "file": "src/lib/custom-field-values.ts",
     "text": "* Limite de texto livre de um campo personalizado. */"
+   },
+   {
+    "file": "src/lib/db-gates.ts",
+    "text": "Histórico é conveniência do cliente: cota cheia/storage bloqueado não pode quebrar o painel."
    },
    {
     "file": "src/lib/error-tracking.ts",
@@ -114745,6 +115103,11 @@
     "value": "'gerar-alertas-tributarios-diario'"
    },
    {
+    "file": "src/components/admin/ManutencaoBancoPanel.tsx",
+    "name": "MESES_PADRAO",
+    "value": "12"
+   },
+   {
     "file": "src/components/admin/N8nDispatchLogsPanel.tsx",
     "name": "TODAS",
     "value": "'todas'"
@@ -115295,6 +115658,11 @@
     "value": "500"
    },
    {
+    "file": "src/lib/db-gates.ts",
+    "name": "CHAVE_HISTORICO_GATES",
+    "value": "'db-gates:ultima-execucao'"
+   },
+   {
     "file": "src/lib/edge-function-error.ts",
     "name": "CONTRACT_VERSION_HEADER",
     "value": "'x-contract-version'"
@@ -115318,6 +115686,11 @@
     "file": "src/lib/import-checkpoint.ts",
     "name": "DEFAULT_TTL_MS",
     "value": "7"
+   },
+   {
+    "file": "src/lib/manutencao-banco.ts",
+    "name": "PALAVRA_CONFIRMA_BACKFILL",
+    "value": "'APLICAR'"
    },
    {
     "file": "src/lib/paginar-postgrest.ts",
@@ -117905,6 +118278,18 @@
     "kind": "compara"
    },
    {
+    "file": "src/components/admin/DbGatesPanel.tsx",
+    "field": "role",
+    "value": "admin",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/admin/DbGatesPanel.tsx",
+    "field": "role",
+    "value": "admin",
+    "kind": "compara"
+   },
+   {
     "file": "src/components/admin/DetectionRunProgress.tsx",
     "field": "status",
     "value": "running",
@@ -117936,6 +118321,12 @@
    },
    {
     "file": "src/components/admin/GerenciadorPermissoes.tsx",
+    "field": "role",
+    "value": "admin",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/admin/ManutencaoBancoPanel.tsx",
     "field": "role",
     "value": "admin",
     "kind": "compara"
@@ -133543,6 +133934,12 @@
     "body": "if (!expr || expr.type === 'JSXEmptyExpression') return false; if (expr.type === 'JSXElement' || expr.type === 'JSXFragment') return temNome(expr); if (expr.type === 'ConditionalExpression') { return expressaoPodeSerTexto(expr.consequent) || expressaoPodeSerTexto(expr.alternate); } if (expr.type === 'LogicalExpression') return expressaoPodeSerTexto(expr.right); if (expr.type === 'Literal') return typeof expr.value === 'string' && expr.value.trim() !== ''; // Identificador, chamada, template etc. …"
    },
    {
+    "file": "src/components/admin/BackfillEmpresaSection.tsx",
+    "name": "aplicar",
+    "params": "",
+    "body": ""
+   },
+   {
     "file": "src/components/admin/N8nWorkflowConfigsPanel.tsx",
     "name": "urlValida",
     "params": "valor: string",
@@ -139661,6 +140058,30 @@
     "name": "sem tabelas no estado atual não consulta o banco e orienta o usuário"
    },
    {
+    "file": "src/components/admin/__tests__/DbGatesPanel.test.tsx",
+    "name": "DbGatesPanel"
+   },
+   {
+    "file": "src/components/admin/__tests__/DbGatesPanel.test.tsx",
+    "name": "não consulta o banco para quem não é admin"
+   },
+   {
+    "file": "src/components/admin/__tests__/DbGatesPanel.test.tsx",
+    "name": "executa os 9 gates e mostra o mais grave primeiro, com recomendação"
+   },
+   {
+    "file": "src/components/admin/__tests__/DbGatesPanel.test.tsx",
+    "name": "filtra por gate"
+   },
+   {
+    "file": "src/components/admin/__tests__/DbGatesPanel.test.tsx",
+    "name": "um gate com erro não derruba os demais e não vira histórico"
+   },
+   {
+    "file": "src/components/admin/__tests__/DbGatesPanel.test.tsx",
+    "name": "compara com a execução anterior guardada no navegador"
+   },
+   {
     "file": "src/components/admin/__tests__/GateSegurancaCiPanel.test.tsx",
     "name": "GateSegurancaCiPanel"
    },
@@ -139719,6 +140140,26 @@
    {
     "file": "src/components/admin/__tests__/IsolamentoTenantPanel.test.tsx",
     "name": "mostra o erro de acesso negado (não-admin)"
+   },
+   {
+    "file": "src/components/admin/__tests__/ManutencaoBancoPanel.test.tsx",
+    "name": "ManutencaoBancoPanel"
+   },
+   {
+    "file": "src/components/admin/__tests__/ManutencaoBancoPanel.test.tsx",
+    "name": "limpeza diária: confirma no diálogo e mostra as linhas removidas"
+   },
+   {
+    "file": "src/components/admin/__tests__/ManutencaoBancoPanel.test.tsx",
+    "name": "partições: só remove após pré-visualizar e digitar o nome da tabela"
+   },
+   {
+    "file": "src/components/admin/__tests__/ManutencaoBancoPanel.test.tsx",
+    "name": "backfill: simula primeiro (dry-run) e só aplica com APLICAR"
+   },
+   {
+    "file": "src/components/admin/__tests__/ManutencaoBancoPanel.test.tsx",
+    "name": "mostra as últimas execuções registradas em cron_job_logs"
    },
    {
     "file": "src/components/admin/__tests__/N8nDispatchLogsPanel.test.tsx",
@@ -150713,6 +151154,78 @@
     "name": "devolve erros por id e valores normalizados dos válidos"
    },
    {
+    "file": "src/lib/__tests__/db-gates.test.ts",
+    "name": "classificarSeveridade"
+   },
+   {
+    "file": "src/lib/__tests__/db-gates.test.ts",
+    "name": "vazamento entre empresas em RPC/view é crítico"
+   },
+   {
+    "file": "src/lib/__tests__/db-gates.test.ts",
+    "name": "policy (gate 25): escrita é crítica, leitura é alta"
+   },
+   {
+    "file": "src/lib/__tests__/db-gates.test.ts",
+    "name": "search_path e PII são altos; índice de empresa e retenção são médios"
+   },
+   {
+    "file": "src/lib/__tests__/db-gates.test.ts",
+    "name": "índices: redundante é baixo; não usado só sobe com ≥ 1 MB"
+   },
+   {
+    "file": "src/lib/__tests__/db-gates.test.ts",
+    "name": "lerTamanhoKb"
+   },
+   {
+    "file": "src/lib/__tests__/db-gates.test.ts",
+    "name": "extrai o tamanho ou devolve null"
+   },
+   {
+    "file": "src/lib/__tests__/db-gates.test.ts",
+    "name": "ordenarAchados / contarPorSeveridade"
+   },
+   {
+    "file": "src/lib/__tests__/db-gates.test.ts",
+    "name": "ordena do mais grave ao menos grave, depois gate e objeto, sem mutar a entrada"
+   },
+   {
+    "file": "src/lib/__tests__/db-gates.test.ts",
+    "name": "conta por severidade"
+   },
+   {
+    "file": "src/lib/__tests__/db-gates.test.ts",
+    "name": "metadados"
+   },
+   {
+    "file": "src/lib/__tests__/db-gates.test.ts",
+    "name": "todo gate tem título, descrição e recomendação; recomendação vem do gate"
+   },
+   {
+    "file": "src/lib/__tests__/db-gates.test.ts",
+    "name": "contagem e comparação"
+   },
+   {
+    "file": "src/lib/__tests__/db-gates.test.ts",
+    "name": "conta por gate e marca gate com erro como null"
+   },
+   {
+    "file": "src/lib/__tests__/db-gates.test.ts",
+    "name": "delta = atual - anterior; null sem base ou sem medida"
+   },
+   {
+    "file": "src/lib/__tests__/db-gates.test.ts",
+    "name": "histórico no navegador"
+   },
+   {
+    "file": "src/lib/__tests__/db-gates.test.ts",
+    "name": "grava e lê a última execução"
+   },
+   {
+    "file": "src/lib/__tests__/db-gates.test.ts",
+    "name": "ignora conteúdo corrompido e storage que lança"
+   },
+   {
     "file": "src/lib/__tests__/edge-function-error.fields.test.tsx",
     "name": "applyEdgeFieldErrors"
    },
@@ -152147,6 +152660,62 @@
    {
     "file": "src/lib/__tests__/magic-bytes.test.ts",
     "name": "rejeita JAR renomeado para .zip (manifest + bytecode nas entradas)"
+   },
+   {
+    "file": "src/lib/__tests__/manutencao-banco.test.ts",
+    "name": "confirmações"
+   },
+   {
+    "file": "src/lib/__tests__/manutencao-banco.test.ts",
+    "name": "drop exige o nome exato da tabela (ignora espaços nas pontas)"
+   },
+   {
+    "file": "src/lib/__tests__/manutencao-banco.test.ts",
+    "name": "backfill exige APLICAR em maiúsculas"
+   },
+   {
+    "file": "src/lib/__tests__/manutencao-banco.test.ts",
+    "name": "retenção em meses: inteiro de 1 a 240"
+   },
+   {
+    "file": "src/lib/__tests__/manutencao-banco.test.ts",
+    "name": "resumirPreviewParticoes"
+   },
+   {
+    "file": "src/lib/__tests__/manutencao-banco.test.ts",
+    "name": "soma só o que será removido"
+   },
+   {
+    "file": "src/lib/__tests__/manutencao-banco.test.ts",
+    "name": "backfill"
+   },
+   {
+    "file": "src/lib/__tests__/manutencao-banco.test.ts",
+    "name": "resume o relatório"
+   },
+   {
+    "file": "src/lib/__tests__/manutencao-banco.test.ts",
+    "name": "mostra só linhas relevantes, pendentes primeiro"
+   },
+   {
+    "file": "src/lib/__tests__/manutencao-banco.test.ts",
+    "name": "logs de manutenção"
+   },
+   {
+    "file": "src/lib/__tests__/manutencao-banco.test.ts",
+    "name": "soma as linhas removidas pela limpeza"
+   },
+   {
+    "file": "src/lib/__tests__/manutencao-banco.test.ts",
+    "name": "descreve cada tipo de job e a falha"
+   },
+   {
+    "file": "src/lib/__tests__/manutencao-banco.test.ts",
+    "name": "mensagemDeErro"
+   },
+   {
+    "file": "src/lib/__tests__/manutencao-banco.test.ts",
+    "name": "lê Error, objeto { message } e cai no padrão"
    },
    {
     "file": "src/lib/__tests__/masks.test.ts",
@@ -179661,13 +180230,16 @@
    "run_daily_cleanup_with_logging": {
     "args": "",
     "returns": "void",
-    "lang": "sql",
-    "src": "supabase/migrations/20260619150007_create-stubs-revoke-anon-fns.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "SELECT NULL",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_result JSONB; v_log_id UUID; BEGIN INSERT INTO public.cron_job_logs (job_name, executed_at) VALUES ('daily_cleanup', now()) RETURNING id INTO v_log_id; v_result := run_daily_cleanup(); UPDATE public.cron_job_logs SET completed_at = now(), duration_ms = round((v_result->>'duration_ms')::numeric)::integer, result = v_result, success = (v_result->>'success')::BOOLEAN, error_message = v_result->>'error' WHERE id = v_log_id; EXCEPTION WHEN OTHERS THEN UPDATE public.cron_job_logs SET completed_at = now(), success = FALSE, error_message = SQLERRM WHERE id = v_log_id; END;",
     "raises": [],
-    "tables": []
+    "tables": [
+     "cron_job_logs",
+     "v_log_id"
+    ]
    },
    "cleanup_expired_tokens": {
     "args": "",
@@ -183403,6 +183975,123 @@
      "v_b"
     ]
    },
+   "get_db_gate_findings": {
+    "args": "p_gate text",
+    "returns": "TABLE(gate text, objeto text, detalhe text, extra text, motivo text)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF NOT has_role((SELECT auth.uid()), 'admin'::app_role) THEN RAISE EXCEPTION 'Acesso restrito a administradores' USING ERRCODE = '42501'; END IF; CASE p_gate WHEN '25' THEN RETURN QUERY SELECT '25'::text, g.tabela, g.policy_name, (g.cmd || ' · ' || g.vinculo)::text, NULL::text FROM public.gate_25_policies_sem_tenant() g; WHEN '27' THEN RETURN QUERY SELECT '27'::text, g.funcao, g.argumentos, NULL::text, g.motivo FROM public.gate_27_secdef_sem_search_path() g; WHEN '29' THEN RETURN QUERY SELECT '29'::text, g.funcao, g.tabelas, NULL::text, NULL::text FROM public.gate_29_rpc_sem_escopo_empresa() g; WHEN '30' THEN RETURN QUERY SELECT '30'::text, g.objeto, g.tipo, NULL::text, g.motivo FROM p …",
+    "raises": [
+     "Acesso restrito a administradores",
+     "Gate desconhecido: %"
+    ],
+    "tables": [
+     "gate_25_policies_sem_tenant",
+     "gate_27_secdef_sem_search_path",
+     "gate_29_rpc_sem_escopo_empresa",
+     "gate_30_views_inseguras",
+     "gate_31_tenant_sem_indice",
+     "gate_32_pii_sem_mascara",
+     "gate_33_indices_redundantes",
+     "gate_34_indices_nao_utilizados",
+     "gate_35_tabelas_sem_retencao"
+    ]
+   },
+   "admin_tabelas_particionadas": {
+    "args": "",
+    "returns": "TABLE(tabela text, particoes integer)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF NOT has_role((SELECT auth.uid()), 'admin'::app_role) THEN RAISE EXCEPTION 'Acesso restrito a administradores' USING ERRCODE = '42501'; END IF; RETURN QUERY SELECT parent.relname::text, count(i.inhrelid)::integer FROM pg_class parent JOIN pg_namespace n ON n.oid = parent.relnamespace LEFT JOIN pg_inherits i ON i.inhparent = parent.oid WHERE n.nspname = 'public' AND parent.relkind = 'p' GROUP BY parent.relname ORDER BY parent.relname; END;",
+    "raises": [
+     "Acesso restrito a administradores"
+    ],
+    "tables": [
+     "pg_class",
+     "pg_inherits",
+     "pg_namespace"
+    ]
+   },
+   "admin_preview_drop_old_partitions": {
+    "args": "p_table text, p_retention_months integer",
+    "returns": "TABLE(particao text, limite_superior date, tamanho_bytes bigint, sera_removida boolean)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_cutoff date; BEGIN IF NOT has_role((SELECT auth.uid()), 'admin'::app_role) THEN RAISE EXCEPTION 'Acesso restrito a administradores' USING ERRCODE = '42501'; END IF; IF p_retention_months IS NULL OR p_retention_months < 1 THEN RAISE EXCEPTION 'retention_months deve ser >= 1' USING ERRCODE = '22023'; END IF; IF NOT EXISTS ( SELECT 1 FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace WHERE n.nspname = 'public' AND c.relname = p_table AND c.relkind = 'p' ) THEN RAISE EXCEPTION 'Tabela particionada não encontrada: %', p_table USING ERRCODE = '22023'; END IF; v_cutoff := (date_trunc('month', now()) - make_interval(months => p_retention_months))::date; RETURN QUERY SELECT s.rel …",
+    "raises": [
+     "Acesso restrito a administradores",
+     "retention_months deve ser >= 1",
+     "Tabela particionada não encontrada: %"
+    ],
+    "tables": [
+     "pg_class",
+     "pg_inherits",
+     "pg_namespace"
+    ]
+   },
+   "admin_drop_old_partitions": {
+    "args": "p_table text, p_retention_months integer, p_confirmacao text",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_inicio timestamptz := clock_timestamp(); v_result jsonb; BEGIN IF NOT has_role((SELECT auth.uid()), 'admin'::app_role) THEN RAISE EXCEPTION 'Acesso restrito a administradores' USING ERRCODE = '42501'; END IF; IF p_confirmacao IS DISTINCT FROM p_table THEN RAISE EXCEPTION 'Confirmação inválida: digite o nome da tabela (%)', p_table USING ERRCODE = '22023'; END IF; IF NOT EXISTS ( SELECT 1 FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace WHERE n.nspname = 'public' AND c.relname = p_table AND c.relkind = 'p' ) THEN RAISE EXCEPTION 'Tabela particionada não encontrada: %', p_table USING ERRCODE = '22023'; END IF; v_result := public.drop_old_partitions(p_table, p_retention_m …",
+    "raises": [
+     "Acesso restrito a administradores",
+     "Confirmação inválida: digite o nome da tabela (%)",
+     "Tabela particionada não encontrada: %"
+    ],
+    "tables": [
+     "clock_timestamp",
+     "cron_job_logs",
+     "p_table",
+     "pg_class",
+     "pg_namespace"
+    ]
+   },
+   "admin_run_daily_cleanup": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_log jsonb; BEGIN IF NOT has_role((SELECT auth.uid()), 'admin'::app_role) THEN RAISE EXCEPTION 'Acesso restrito a administradores' USING ERRCODE = '42501'; END IF; PERFORM public.run_daily_cleanup_with_logging(); SELECT to_jsonb(l) INTO v_log FROM public.cron_job_logs l WHERE l.job_name = 'daily_cleanup' AND l.executed_at = now() ORDER BY l.created_at DESC LIMIT 1; RETURN v_log; END;",
+    "raises": [
+     "Acesso restrito a administradores"
+    ],
+    "tables": [
+     "cron_job_logs",
+     "v_log"
+    ]
+   },
+   "admin_backfill_empresa_id": {
+    "args": "_dry_run boolean DEFAULT true, p_confirmacao text DEFAULT NULL",
+    "returns": "TABLE(tabela text, estrategia text, registros_ajustados bigint, pendentes bigint)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_inicio timestamptz := clock_timestamp(); v_rows jsonb; BEGIN IF NOT has_role((SELECT auth.uid()), 'admin'::app_role) THEN RAISE EXCEPTION 'Acesso restrito a administradores' USING ERRCODE = '42501'; END IF; IF NOT coalesce(_dry_run, true) AND p_confirmacao IS DISTINCT FROM 'APLICAR' THEN RAISE EXCEPTION 'Confirmação inválida: digite APLICAR para gravar o backfill' USING ERRCODE = '22023'; END IF; SELECT coalesce(jsonb_agg(to_jsonb(b)), '[]'::jsonb) INTO v_rows FROM public.backfill_empresa_id(coalesce(_dry_run, true)) b; IF NOT coalesce(_dry_run, true) THEN INSERT INTO public.cron_job_logs (job_name, executed_at, completed_at, duration_ms, result, success) VALUES ( 'admin_backfill_e …",
+    "raises": [
+     "Acesso restrito a administradores",
+     "Confirmação inválida: digite APLICAR para gravar o backfill"
+    ],
+    "tables": [
+     "backfill_empresa_id",
+     "clock_timestamp",
+     "cron_job_logs",
+     "jsonb_array_elements",
+     "v_rows"
+    ]
+   },
    "tarefas_meu_colaborador_id": {
     "args": "",
     "returns": "uuid",
@@ -185227,6 +185916,66 @@
     "src": "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql"
    },
    {
+    "function": "get_db_gate_findings",
+    "msg": "Acesso restrito a administradores",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql"
+   },
+   {
+    "function": "get_db_gate_findings",
+    "msg": "Gate desconhecido: %",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql"
+   },
+   {
+    "function": "admin_tabelas_particionadas",
+    "msg": "Acesso restrito a administradores",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql"
+   },
+   {
+    "function": "admin_preview_drop_old_partitions",
+    "msg": "Acesso restrito a administradores",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql"
+   },
+   {
+    "function": "admin_preview_drop_old_partitions",
+    "msg": "retention_months deve ser >= 1",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql"
+   },
+   {
+    "function": "admin_preview_drop_old_partitions",
+    "msg": "Tabela particionada não encontrada: %",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql"
+   },
+   {
+    "function": "admin_drop_old_partitions",
+    "msg": "Acesso restrito a administradores",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql"
+   },
+   {
+    "function": "admin_drop_old_partitions",
+    "msg": "Confirmação inválida: digite o nome da tabela (%)",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql"
+   },
+   {
+    "function": "admin_drop_old_partitions",
+    "msg": "Tabela particionada não encontrada: %",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql"
+   },
+   {
+    "function": "admin_run_daily_cleanup",
+    "msg": "Acesso restrito a administradores",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql"
+   },
+   {
+    "function": "admin_backfill_empresa_id",
+    "msg": "Acesso restrito a administradores",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql"
+   },
+   {
+    "function": "admin_backfill_empresa_id",
+    "msg": "Confirmação inválida: digite APLICAR para gravar o backfill",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql"
+   },
+   {
     "function": "tarefas_antes_de_gravar",
     "msg": "tarefa % só conclui pelo evento %",
     "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
@@ -185552,6 +186301,10 @@
    {
     "file": "src/hooks/useLastSsoProfileSync.ts",
     "limit": "1"
+   },
+   {
+    "file": "src/hooks/useManutencaoBanco.ts",
+    "limit": "15"
    },
    {
     "file": "src/hooks/useMetasFinanceiras.ts",
@@ -188851,30 +189604,11 @@
       "compara:supabase/functions/whatsapp-webhook/index.ts"
      ]
     },
-    "estado": {
-     "ok": [
-      "compara:src/components/admin/FiscalHealthBadge.tsx"
-     ],
-     "critical": [
-      "compara:src/components/admin/FiscalHealthBadge.tsx"
-     ],
-     "warning": [
-      "compara:src/components/admin/FiscalHealthBadge.tsx"
-     ],
-     "all": [
-      "compara:src/pages/Clientes.tsx",
-      "compara:src/pages/Fornecedores.tsx",
-      "escreve:src/pages/Clientes.tsx",
-      "escreve:src/pages/Fornecedores.tsx"
-     ],
-     "SP": [
-      "escreve:supabase/functions/gerar-sped-ecd/__fixtures__/ecd-fixture.ts",
-      "escreve:supabase/functions/gerar-sped-ecf/__fixtures__/ecf-fixture.ts"
-     ]
-    },
     "role": {
      "admin": [
+      "compara:src/components/admin/DbGatesPanel.tsx",
       "compara:src/components/admin/GerenciadorPermissoes.tsx",
+      "compara:src/components/admin/ManutencaoBancoPanel.tsx",
       "compara:src/components/configuracoes/RetencaoDadosPanel.tsx",
       "compara:src/components/contas-receber/WebhookDlqPanel.tsx",
       "compara:src/components/integracoes/WebhookReplayPanel.tsx",
@@ -188976,6 +189710,27 @@
      ],
      "tool": [
       "escreve:supabase/functions/copilot-global/index.ts"
+     ]
+    },
+    "estado": {
+     "ok": [
+      "compara:src/components/admin/FiscalHealthBadge.tsx"
+     ],
+     "critical": [
+      "compara:src/components/admin/FiscalHealthBadge.tsx"
+     ],
+     "warning": [
+      "compara:src/components/admin/FiscalHealthBadge.tsx"
+     ],
+     "all": [
+      "compara:src/pages/Clientes.tsx",
+      "compara:src/pages/Fornecedores.tsx",
+      "escreve:src/pages/Clientes.tsx",
+      "escreve:src/pages/Fornecedores.tsx"
+     ],
+     "SP": [
+      "escreve:supabase/functions/gerar-sped-ecd/__fixtures__/ecd-fixture.ts",
+      "escreve:supabase/functions/gerar-sped-ecf/__fixtures__/ecf-fixture.ts"
      ]
     },
     "tipo": {
@@ -194952,6 +195707,7 @@
    "src/components/financeiro/AnexoList.tsx",
    "src/hooks/useAsaas.ts",
    "src/hooks/useConciliacao.ts",
+   "src/hooks/useDbGates.ts",
    "src/hooks/useNfeVinculo.ts",
    "src/hooks/useSessions.ts",
    "src/integrations/supabase/client.ts",
@@ -195341,6 +196097,7 @@
    "supabase/migrations/20261214100200_revoga_execute_confirmar_conciliacao.sql",
    "supabase/migrations/20261214100500_registrar_evento_cobranca_escopo_empresa.sql",
    "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql",
+   "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
@@ -195352,6 +196109,11 @@
    "supabase/tests/test_harness_v2.js"
   ],
   "security_definer_fns": [
+   "admin_backfill_empresa_id",
+   "admin_drop_old_partitions",
+   "admin_preview_drop_old_partitions",
+   "admin_run_daily_cleanup",
+   "admin_tabelas_particionadas",
    "aprovador_na_alcada",
    "atribui_empresa_do_anexo",
    "audit_trigger_function",
@@ -195453,6 +196215,7 @@
    "get_cobertura_fiscal_uf",
    "get_cron_jobs",
    "get_cron_run_history",
+   "get_db_gate_findings",
    "get_frontend_error_groups",
    "get_frontend_error_occurrences",
    "get_integrity_alerts",
@@ -195543,6 +196306,7 @@
    "resolve_integrity_alert",
    "resolve_sso_providers_for_domain",
    "resolver_bloqueio_duplicidade",
+   "run_daily_cleanup_with_logging",
    "run_integrity_cycle",
    "run_observability_rpc",
    "saldo_aberto_titulo",
@@ -204955,6 +205719,118 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "run_daily_cleanup_with_logging",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "run_daily_cleanup_with_logging",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_db_gate_findings",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_db_gate_findings",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "admin_tabelas_particionadas",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "admin_tabelas_particionadas",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "admin_preview_drop_old_partitions",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "admin_preview_drop_old_partitions",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "admin_drop_old_partitions",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "admin_drop_old_partitions",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "admin_run_daily_cleanup",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "admin_run_daily_cleanup",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "admin_backfill_empresa_id",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "admin_backfill_empresa_id",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql"
    },
    {
     "kind": "revoke",
@@ -216250,7 +217126,7 @@
   },
   "scripts/security/test-privilege-baseline.sql": {
    "path": "scripts/security/test-privilege-baseline.sql",
-   "lines": 879,
+   "lines": 885,
    "rule_comments": [
     "28); exige has_role admin, somente leitura, clamp de 720h'),"
    ],
@@ -217159,6 +218035,21 @@
     "invoke("
    ]
   },
+  "src/components/admin/BackfillEmpresaSection.tsx": {
+   "path": "src/components/admin/BackfillEmpresaSection.tsx",
+   "lines": 154,
+   "exports": [
+    "function BackfillEmpresaSection"
+   ],
+   "doc": "Backfill de empresa_id (seção da Manutenção do banco): simulação (dry-run) primeiro; aplicar exige digitar APLICAR. A RPC repete a confirmação no banco.",
+   "calc_fns": [
+    {
+     "name": "aplicar",
+     "params": "",
+     "body": ""
+    }
+   ]
+  },
   "src/components/admin/BloatTrendCard.tsx": {
    "path": "src/components/admin/BloatTrendCard.tsx",
    "lines": 222,
@@ -217204,6 +218095,29 @@
     }
    ],
    "doc": "COMPONENT: CronJobsStatus Observabilidade do cron tributário (admin-only)"
+  },
+  "src/components/admin/DbGatesPanel.tsx": {
+   "path": "src/components/admin/DbGatesPanel.tsx",
+   "lines": 185,
+   "exports": [
+    "function DbGatesPanel"
+   ],
+   "status_values": [
+    {
+     "field": "role",
+     "value": "admin",
+     "kind": "compara"
+    },
+    {
+     "field": "role",
+     "value": "admin",
+     "kind": "compara"
+    }
+   ],
+   "role_checks": [
+    "admin"
+   ],
+   "doc": "Painel \"Saúde e segurança do banco\": executa os gates 25..35 (mesmos critérios do CI) e lista os achados por severidade, com recomendação, contagem por gate e comparação com a última execução feita neste navegador."
   },
   "src/components/admin/DetectionRunProgress.tsx": {
    "path": "src/components/admin/DetectionRunProgress.tsx",
@@ -217353,6 +218267,33 @@
    "exports": [
     "function IsolamentoTenantPanel"
    ]
+  },
+  "src/components/admin/ManutencaoBancoPanel.tsx": {
+   "path": "src/components/admin/ManutencaoBancoPanel.tsx",
+   "lines": 363,
+   "exports": [
+    "function ManutencaoBancoPanel"
+   ],
+   "errors": [
+    "Limpeza falhou: ${l.error_message ?? "
+   ],
+   "params": [
+    {
+     "name": "MESES_PADRAO",
+     "value": "12"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "role",
+     "value": "admin",
+     "kind": "compara"
+    }
+   ],
+   "role_checks": [
+    "admin"
+   ],
+   "doc": "Seção \"Manutenção\" do banco: ações administrativas seguras, todas confirmadas por diálogo. - Limpeza diária: executa e mostra o registro gravado em cron_job_logs. - Partições antigas: SEMPRE pré-visualiza primeiro; remover exige digitar o nome da tabela. - Backfill de empresa_id: simulação (dry-run) …"
   },
   "src/components/admin/N8nDispatchLogsPanel.tsx": {
    "path": "src/components/admin/N8nDispatchLogsPanel.tsx",
@@ -217554,6 +218495,20 @@
     "sem tabelas no estado atual não consulta o banco e orienta o usuário"
    ]
   },
+  "src/components/admin/__tests__/DbGatesPanel.test.tsx": {
+   "path": "src/components/admin/__tests__/DbGatesPanel.test.tsx",
+   "lines": 131,
+   "is_test": true,
+   "doc": "Painel \"Saúde e segurança do banco\": executa os 9 gates pela RPC admin, ordena por severidade, tolera gate com erro e compara com a execução anterior.",
+   "tests": [
+    "DbGatesPanel",
+    "não consulta o banco para quem não é admin",
+    "executa os 9 gates e mostra o mais grave primeiro, com recomendação",
+    "filtra por gate",
+    "um gate com erro não derruba os demais e não vira histórico",
+    "compara com a execução anterior guardada no navegador"
+   ]
+  },
   "src/components/admin/__tests__/GateSegurancaCiPanel.test.tsx": {
    "path": "src/components/admin/__tests__/GateSegurancaCiPanel.test.tsx",
    "lines": 79,
@@ -217598,6 +218553,19 @@
     "asaas"
    ],
    "uses_service_role": true
+  },
+  "src/components/admin/__tests__/ManutencaoBancoPanel.test.tsx": {
+   "path": "src/components/admin/__tests__/ManutencaoBancoPanel.test.tsx",
+   "lines": 206,
+   "is_test": true,
+   "doc": "Manutenção do banco: o que apaga ou grava só libera depois de pré-visualizar (partições) / simular (backfill) e de digitar a confirmação.",
+   "tests": [
+    "ManutencaoBancoPanel",
+    "limpeza diária: confirma no diálogo e mostra as linhas removidas",
+    "partições: só remove após pré-visualizar e digitar o nome da tabela",
+    "backfill: simula primeiro (dry-run) e só aplica com APLICAR",
+    "mostra as últimas execuções registradas em cron_job_logs"
+   ]
   },
   "src/components/admin/__tests__/N8nDispatchLogsPanel.test.tsx": {
    "path": "src/components/admin/__tests__/N8nDispatchLogsPanel.test.tsx",
@@ -243747,6 +244715,19 @@
     "staleTime: 5 * 60 * 1000,"
    ]
   },
+  "src/hooks/useDbGates.ts": {
+   "path": "src/hooks/useDbGates.ts",
+   "lines": 76,
+   "exports": [
+    "interface ExecucaoAtual",
+    "function useDbGates"
+   ],
+   "doc": "Executa os gates de segurança/saúde do banco (gate_25..35) pela RPC admin-only `get_db_gate_findings(p_gate)` — as `gate_*` em si só têm EXECUTE para service_role. Um gate que falha não derruba os outros: o erro fica no resultado dele. A contagem de cada execução é guardada no navegador para compara …",
+   "hooks": [
+    "useDbGates"
+   ],
+   "uses_service_role": true
+  },
   "src/hooks/useDebounce.ts": {
    "path": "src/hooks/useDebounce.ts",
    "lines": 281,
@@ -246558,6 +247539,49 @@
    "doc": "Hook para envio de manifestação do destinatário via edge function `sefaz-manifestar`.",
    "hooks": [
     "useManifestarNfe"
+   ]
+  },
+  "src/hooks/useManutencaoBanco.ts": {
+   "path": "src/hooks/useManutencaoBanco.ts",
+   "lines": 117,
+   "exports": [
+    "interface TabelaParticionada",
+    "interface ResultadoDropParticoes",
+    "function useTabelasParticionadas",
+    "function useLogsManutencao",
+    "function usePreviewParticoes",
+    "function useRemoverParticoes",
+    "function useLimpezaDiaria",
+    "function useBackfillEmpresa"
+   ],
+   "tables": [
+    {
+     "table": "cron_job_logs",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "cron_job_logs": [
+     "duration_ms",
+     "error_message",
+     "executed_at",
+     "id",
+     "job_name",
+     "result",
+     "success"
+    ]
+   },
+   "doc": "Ações administrativas de manutenção do banco, todas por RPC admin-only: `admin_run_daily_cleanup`, `admin_preview_drop_old_partitions` / `admin_drop_old_partitions` e `admin_backfill_empresa_id`. As ações que apagam ou gravam exigem confirmação também no banco.",
+   "hooks": [
+    "useTabelasParticionadas",
+    "useLogsManutencao",
+    "usePreviewParticoes",
+    "useRemoverParticoes",
+    "useLimpezaDiaria",
+    "useBackfillEmpresa"
+   ],
+   "pagination": [
+    "15"
    ]
   },
   "src/hooks/useMetasFinanceiras.ts": {
@@ -256069,6 +257093,56 @@
     }
    ]
   },
+  "src/lib/db-gates.ts": {
+   "path": "src/lib/db-gates.ts",
+   "lines": 231,
+   "exports": [
+    "type GateId",
+    "type Severidade",
+    "interface AchadoGate",
+    "interface GateMeta",
+    "const GATES",
+    "const GATE_IDS",
+    "function metaDoGate",
+    "const ROTULO_SEVERIDADE",
+    "function lerTamanhoKb",
+    "function classificarSeveridade",
+    "function recomendacaoDoAchado",
+    "function ordenarAchados",
+    "function contarPorSeveridade",
+    "interface ResultadoGate",
+    "type ContagemGates",
+    "interface ExecucaoGates",
+    "function contagemDosResultados",
+    "function compararExecucoes",
+    "const CHAVE_HISTORICO_GATES",
+    "function lerHistoricoGates",
+    "function gravarHistoricoGates"
+   ],
+   "errors": [
+    "Gate desconhecido: ${id}"
+   ],
+   "enums": [
+    {
+     "name": "GateId",
+     "values": "25 | 27 | 29 | 30 | 31 | 32 | 33 | 34 | 35"
+    },
+    {
+     "name": "Severidade",
+     "values": "critica | alta | media | baixa"
+    }
+   ],
+   "params": [
+    {
+     "name": "CHAVE_HISTORICO_GATES",
+     "value": "'db-gates:ultima-execucao'"
+    }
+   ],
+   "rule_comments": [
+    "Histórico é conveniência do cliente: cota cheia/storage bloqueado não pode quebrar o painel."
+   ],
+   "doc": "Regras puras do painel \"Saúde e segurança do banco\". Os gates 25..35 (`gate_*` no Postgres) são o mesmo critério que o CI usa (`scripts/integrity/*.sql`). Aqui ficam só as regras de apresentação: severidade, recomendação, ordenação e comparação com a execução anterior."
+  },
   "src/lib/edge-function-error.ts": {
    "path": "src/lib/edge-function-error.ts",
    "lines": 326,
@@ -256553,6 +257627,43 @@
      "body": "// FileReader: único leitor que funciona igual no browser e no jsdom dos testes. const head = await new Promise<Uint8Array>((resolve, reject) => { const r = new FileReader(); r.onload = () => resolve(new Uint8Array(r.result as ArrayBuffer)); r.onerror = () => reject(r.error); // 32 KiB: entradas iniciais do zip (Content_Types, mimetype e os // primeiros diretórios) precisam caber na janela lida para validar // a estrutura de pacotes de escritório. r.readAsArrayBuffer(file.slice(0, 32768)); }); c …"
     }
    ]
+  },
+  "src/lib/manutencao-banco.ts": {
+   "path": "src/lib/manutencao-banco.ts",
+   "lines": 157,
+   "exports": [
+    "const PALAVRA_CONFIRMA_BACKFILL",
+    "interface ParticaoPreview",
+    "interface LinhaBackfill",
+    "function confirmacaoDropValida",
+    "function confirmacaoBackfillValida",
+    "function retencaoMesesValida",
+    "interface ResumoPreviewParticoes",
+    "function resumirPreviewParticoes",
+    "interface ResumoBackfill",
+    "function resumirBackfill",
+    "function linhasRelevantesBackfill",
+    "interface ResultadoLimpeza",
+    "interface LogManutencao",
+    "const JOBS_MANUTENCAO",
+    "const ROTULO_JOB",
+    "function linhasRemovidasLimpeza",
+    "function descreverLogManutencao",
+    "function mensagemDeErro"
+   ],
+   "enums": [
+    {
+     "name": "JOBS_MANUTENCAO",
+     "values": "'daily_cleanup', 'admin_drop_old_partitions', 'admin_backfill_empresa_id',"
+    }
+   ],
+   "params": [
+    {
+     "name": "PALAVRA_CONFIRMA_BACKFILL",
+     "value": "'APLICAR'"
+    }
+   ],
+   "doc": "Regras puras da seção \"Manutenção\" do banco (limpeza diária, partições antigas e backfill de empresa_id). O que é destrutivo exige confirmação digitada; as RPCs repetem a mesma checagem no banco."
   },
   "src/lib/masks.ts": {
    "path": "src/lib/masks.ts",
@@ -258239,6 +259350,31 @@
     "devolve erros por id e valores normalizados dos válidos"
    ]
   },
+  "src/lib/__tests__/db-gates.test.ts": {
+   "path": "src/lib/__tests__/db-gates.test.ts",
+   "lines": 165,
+   "is_test": true,
+   "tests": [
+    "classificarSeveridade",
+    "vazamento entre empresas em RPC/view é crítico",
+    "policy (gate 25): escrita é crítica, leitura é alta",
+    "search_path e PII são altos; índice de empresa e retenção são médios",
+    "índices: redundante é baixo; não usado só sobe com ≥ 1 MB",
+    "lerTamanhoKb",
+    "extrai o tamanho ou devolve null",
+    "ordenarAchados / contarPorSeveridade",
+    "ordena do mais grave ao menos grave, depois gate e objeto, sem mutar a entrada",
+    "conta por severidade",
+    "metadados",
+    "todo gate tem título, descrição e recomendação; recomendação vem do gate",
+    "contagem e comparação",
+    "conta por gate e marca gate com erro como null",
+    "delta = atual - anterior; null sem base ou sem medida",
+    "histórico no navegador",
+    "grava e lê a última execução",
+    "ignora conteúdo corrompido e storage que lança"
+   ]
+  },
   "src/lib/__tests__/edge-function-error.fields.test.tsx": {
    "path": "src/lib/__tests__/edge-function-error.fields.test.tsx",
    "lines": 142,
@@ -259147,6 +260283,27 @@
     "aceita xlsx (zip) e rejeita extensão fora da lista aceita",
     "rejeita zip genérico renomeado para extensão de escritório",
     "rejeita JAR renomeado para .zip (manifest + bytecode nas entradas)"
+   ]
+  },
+  "src/lib/__tests__/manutencao-banco.test.ts": {
+   "path": "src/lib/__tests__/manutencao-banco.test.ts",
+   "lines": 161,
+   "is_test": true,
+   "tests": [
+    "confirmações",
+    "drop exige o nome exato da tabela (ignora espaços nas pontas)",
+    "backfill exige APLICAR em maiúsculas",
+    "retenção em meses: inteiro de 1 a 240",
+    "resumirPreviewParticoes",
+    "soma só o que será removido",
+    "backfill",
+    "resume o relatório",
+    "mostra só linhas relevantes, pendentes primeiro",
+    "logs de manutenção",
+    "soma as linhas removidas pela limpeza",
+    "descreve cada tipo de job e a falha",
+    "mensagemDeErro",
+    "lê Error, objeto { message } e cai no padrão"
    ]
   },
   "src/lib/__tests__/masks.test.ts": {
@@ -273792,7 +274949,7 @@
   },
   "src/pages/admin/SRECommandCenter.tsx": {
    "path": "src/pages/admin/SRECommandCenter.tsx",
-   "lines": 163,
+   "lines": 175,
    "exports": [
     "function SRECommandCenter"
    ],
@@ -299826,6 +300983,11 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql": {
+   "path": "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql",
+   "lines": 304,
+   "uses_service_role": true
+  },
   "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql": {
    "path": "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql",
    "lines": 81,
@@ -299997,10 +301159,34 @@
   }
  },
  "git": {
-  "sha": "afbd7c65d8991f3e800f541a496a796073236dfe",
+  "sha": "43fb88d3cfa91c8a46e19f83e32bfb9cb5b14cb1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "43fb88d",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat: painel de gates de segurança e manutenção segura do banco (#856)",
+    "files": [
+     "docs/SECURITY_DEFINER_ATTESTATION.md",
+     "scripts/integrity/baseline/allowed-secdef-exec.json",
+     "scripts/security/test-privilege-baseline.sql",
+     "src/components/admin/BackfillEmpresaSection.tsx",
+     "src/components/admin/DbGatesPanel.tsx",
+     "src/components/admin/ManutencaoBancoPanel.tsx",
+     "src/components/admin/__tests__/DbGatesPanel.test.tsx",
+     "src/components/admin/__tests__/ManutencaoBancoPanel.test.tsx",
+     "src/hooks/useDbGates.ts",
+     "src/hooks/useManutencaoBanco.ts",
+     "src/lib/__tests__/db-gates.test.ts",
+     "src/lib/__tests__/manutencao-banco.test.ts",
+     "src/lib/db-gates.ts",
+     "src/lib/manutencao-banco.ts",
+     "src/pages/admin/SRECommandCenter.tsx",
+     "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql"
+    ]
+   },
    {
     "sha": "afbd7c6",
     "date": "2026-12-09",
@@ -300894,21 +302080,6 @@
      "src/pages/Seguranca.tsx",
      "src/pages/__tests__/Seguranca.eventos.test.tsx"
     ]
-   },
-   {
-    "sha": "b30e09e",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat: regime tributário e reduções CBS/IBS por empresa em Incentivos Fiscais (#821)",
-    "files": [
-     "src/components/tributario/regime-tributario/RegimeTributarioFormDialog.tsx",
-     "src/components/tributario/regime-tributario/RegimeTributarioSection.tsx",
-     "src/components/tributario/regime-tributario/__tests__/RegimeTributarioSection.test.tsx",
-     "src/components/tributario/regime-tributario/__tests__/regimeTributario.helpers.test.ts",
-     "src/components/tributario/regime-tributario/regimeTributario.helpers.ts",
-     "src/hooks/useRegimesTributariosEmpresa.ts",
-     "src/pages/tributario/IncentivosFiscais.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -300919,6 +302090,14 @@
    [
     "env.manifest.json",
     4
+   ],
+   [
+    "scripts/integrity/baseline/allowed-secdef-exec.json",
+    3
+   ],
+   [
+    "scripts/security/test-privilege-baseline.sql",
+    3
    ],
    [
     "scripts/integrity/baseline/expected-policies.json",
@@ -300937,6 +302116,10 @@
     3
    ],
    [
+    "src/pages/admin/SRECommandCenter.tsx",
+    2
+   ],
+   [
     "src/hooks/__tests__/ip-geo-servidor.test.tsx",
     2
    ],
@@ -300950,14 +302133,6 @@
    ],
    [
     "src/hooks/useSimulacaoRegimes.ts",
-    2
-   ],
-   [
-    "scripts/security/test-privilege-baseline.sql",
-    2
-   ],
-   [
-    "scripts/integrity/baseline/allowed-secdef-exec.json",
     2
    ],
    [
@@ -300986,10 +302161,6 @@
    ],
    [
     "supabase/migrations/20261209110000_100_67_policies_to_public_e_tmp_probe.sql",
-    2
-   ],
-   [
-    "supabase/migrations/20261209160000_a7_colunas_inexistentes.sql",
     2
    ]
   ]

@@ -6,22 +6,22 @@
    "src/pages (130)"
   ],
   "componentes": [
-   "src/components (841)",
+   "src/components (844)",
    "src/pages (218)",
    "src/hooks (3)"
   ],
   "hooks": [
-   "src/hooks (290)",
+   "src/hooks (292)",
    "src/components (28)",
    "src/pages (6)"
   ],
   "servicos_logica": [
-   "src/lib (313)",
+   "src/lib (315)",
    "scripts/graphify (7)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (585)",
+   "co-localizado (__tests__) (589)",
    "outro (141)",
    "co-localizado (*.test) (101)"
   ],
@@ -41,13 +41,13 @@
  "nomenclatura": {
   "componentes": "PascalCase (91%)",
   "hooks": "use + PascalCase",
-  "servicos": "kebab-case (50%)",
+  "servicos": "kebab-case (51%)",
   "edge_functions": "kebab-case (99%)",
   "tabelas": "snake_case (80%)"
  },
  "barrels_index": 41,
  "extensao_componentes": [
-  ".tsx (1066)"
+  ".tsx (1069)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: painel de gates de segurança e manutenção segura do banco (#856)",
    "feat: dispositivos conhecidos, alerta de novo dispositivo e bloqueio de login (#853)",
    "feat: histórico de simulações de regime tributário (tabela simulacoes) (#861)",
    "feat: regras de duplicidade configuráveis e revisão de bloqueios (#858)",
-   "feat: editor de etapas da régua de cobrança com histórico (#857)",
-   "fix(gate26): baseline de schema reflete as 9 migrations aplicadas em producao (functions 269, indexes 872) (#866)"
+   "feat: editor de etapas da régua de cobrança com histórico (#857)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 328,
+ "total": 330,
  "hooks": [
   {
    "arquivo": "src/components/admin/anomalia-preferences/useSaveAnomaliaPreferences.ts",
@@ -2079,11 +2079,13 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 152,
+   "usado_por": 154,
    "usado_por_arquivos": [
     "src/components/admin/AnomaliaToastHistorico.tsx",
     "src/components/admin/CronJobsStatus.tsx",
+    "src/components/admin/DbGatesPanel.tsx",
     "src/components/admin/FiscalHealthBadge.tsx",
+    "src/components/admin/ManutencaoBancoPanel.tsx",
     "src/components/admin/ResumosExecutivosTab.tsx",
     "src/components/admin/telemetry/RuntimeErrorsPanel.tsx",
     "src/components/analytics/BenchmarkingSetorial.tsx",
@@ -2108,9 +2110,7 @@
     "src/components/conciliacao/SessoesConciliacaoPanel.tsx",
     "src/components/configuracoes/RegrasBloqueioDuplicidadePanel.tsx",
     "src/components/configuracoes/RegrasRiscoTab.tsx",
-    "src/components/configuracoes/RetencaoDadosPanel.tsx",
-    "src/components/configuracoes/SecuritySettings.tsx",
-    "src/components/configuracoes/SecurityStatusBanner.tsx"
+    "src/components/configuracoes/RetencaoDadosPanel.tsx"
    ],
    "coberto_por_testes": 5
   },
@@ -3744,6 +3744,26 @@
    "coberto_por_testes": 0
   },
   {
+   "arquivo": "src/hooks/useDbGates.ts",
+   "hooks_exportados": [
+    "useDbGates"
+   ],
+   "linhas": 75,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [
+    "get_db_gate_findings"
+   ],
+   "edges": [],
+   "hooks_internos": [],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/admin/DbGatesPanel.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
    "arquivo": "src/hooks/useDebounce.ts",
    "hooks_exportados": [
     "useDebounce",
@@ -5348,6 +5368,34 @@
     "src/pages/tributario/NfeRecebidas.tsx"
    ],
    "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useManutencaoBanco.ts",
+   "hooks_exportados": [
+    "useBackfillEmpresa",
+    "useLimpezaDiaria",
+    "useLogsManutencao",
+    "usePreviewParticoes",
+    "useRemoverParticoes",
+    "useTabelasParticionadas"
+   ],
+   "linhas": 116,
+   "dominio": "hooks",
+   "tabelas": [
+    "cron_job_logs"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/admin/BackfillEmpresaSection.tsx",
+    "src/components/admin/ManutencaoBancoPanel.tsx"
+   ],
+   "coberto_por_testes": 0
   },
   {
    "arquivo": "src/hooks/useMetasFinanceiras.ts",

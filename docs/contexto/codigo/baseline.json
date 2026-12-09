@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "afbd7c65d8991f3e800f541a496a796073236dfe",
+  "commit": "43fb88d3cfa91c8a46e19f83e32bfb9cb5b14cb1",
   "branch": "main",
-  "data_commit": "2026-12-09T09:29:25Z",
+  "data_commit": "2026-12-09T09:57:51Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "43fb88d",
+    "data": "2026-12-09",
+    "assunto": "feat: painel de gates de segurança e manutenção segura do banco (#856)"
+   },
    {
     "sha": "afbd7c6",
     "data": "2026-12-09",
@@ -126,14 +131,9 @@
     "sha": "abfed53",
     "data": "2026-12-08",
     "assunto": "feat(contas-receber): recebe a venda aprovada do Promo Champions (#776)"
-   },
-   {
-    "sha": "e8e75d9",
-    "data": "2026-12-08",
-    "assunto": "fix: índice da FK logs_baixa_automatica.conta_receber_id (#759)"
    }
   ],
-  "arquivos_mudados_7d": 1485,
+  "arquivos_mudados_7d": 1498,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -152,23 +152,23 @@
     "mudancas": 180
    },
    {
-    "pasta": "src/components/ui",
-    "mudancas": 167
+    "pasta": "src/components/admin",
+    "mudancas": 170
    },
    {
-    "pasta": "src/components/admin",
-    "mudancas": 165
+    "pasta": "src/components/ui",
+    "mudancas": 167
    },
    {
     "pasta": "src/hooks/__tests__",
     "mudancas": 165
    },
    {
-    "pasta": "src/components/tributario",
-    "mudancas": 120
+    "pasta": "src/lib/__tests__",
+    "mudancas": 122
    },
    {
-    "pasta": "src/lib/__tests__",
+    "pasta": "src/components/tributario",
     "mudancas": 120
    },
    {
@@ -189,11 +189,11 @@
    },
    {
     "pasta": "scripts/integrity/baseline",
-    "mudancas": 60
+    "mudancas": 61
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 54
+    "mudancas": 55
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -262,6 +262,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "scripts/security/test-privilege-baseline.sql",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/components/layout/sidebar/SidebarNavGroups.tsx",
     "mudancas": 7
    },
@@ -290,10 +294,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "scripts/security/test-privilege-baseline.sql",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/components/auth/ProtectedRoute.tsx",
     "mudancas": 6
    }
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4918,
-  "arquivos_codigo": 3151,
-  "linhas_codigo": 547723,
+  "arquivos_total": 4930,
+  "arquivos_codigo": 3162,
+  "linhas_codigo": 549670,
   "rotas": 133,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
   "modulos": 136,
-  "componentes": 1066,
-  "hooks": 328,
+  "componentes": 1069,
+  "hooks": 330,
   "edge_functions": 118,
   "tabelas": 338,
-  "migrations": 1215,
+  "migrations": 1216,
   "cron_jobs": 35,
-  "testes": 875,
+  "testes": 879,
   "workflows": 20,
   "scripts": 134,
   "docs_md": 245
@@ -695,8 +695,8 @@
    "linhas": 190
   },
   "src/components": {
-   "arquivos": 1188,
-   "linhas": 195738
+   "arquivos": 1193,
+   "linhas": 196772
   },
   "src/config": {
    "arquivos": 3,
@@ -707,8 +707,8 @@
    "linhas": 712
   },
   "src/hooks": {
-   "arquivos": 446,
-   "linhas": 64690
+   "arquivos": 448,
+   "linhas": 64881
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -719,8 +719,8 @@
    "linhas": 20884
   },
   "src/lib": {
-   "arquivos": 549,
-   "linhas": 76939
+   "arquivos": 553,
+   "linhas": 77649
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -728,7 +728,7 @@
   },
   "src/pages": {
    "arquivos": 318,
-   "linhas": 52511
+   "linhas": 52523
   },
   "src/routes": {
    "arquivos": 19,

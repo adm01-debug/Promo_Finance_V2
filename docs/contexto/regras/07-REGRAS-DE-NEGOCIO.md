@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `afbd7c65d8` · branch `main` · 2026-12-09 09:54 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `43fb88d3cf` · branch `main` · 2026-12-09 10:16 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1176,6 +1176,18 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `resolver_bloqueio_duplicidade` | Bloqueio não encontrado. | `supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql` |
 | `resolver_bloqueio_duplicidade` | Somente administrador ou financeiro pode revisar bloqueios. | `supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql` |
 | `resolver_bloqueio_duplicidade` | Este bloqueio já foi revisado (situação: %). | `supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql` |
+| `get_db_gate_findings` | Acesso restrito a administradores | `supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql` |
+| `get_db_gate_findings` | Gate desconhecido: % | `supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql` |
+| `admin_tabelas_particionadas` | Acesso restrito a administradores | `supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql` |
+| `admin_preview_drop_old_partitions` | Acesso restrito a administradores | `supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql` |
+| `admin_preview_drop_old_partitions` | retention_months deve ser >= 1 | `supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql` |
+| `admin_preview_drop_old_partitions` | Tabela particionada não encontrada: % | `supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql` |
+| `admin_drop_old_partitions` | Acesso restrito a administradores | `supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql` |
+| `admin_drop_old_partitions` | Confirmação inválida: digite o nome da tabela (%) | `supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql` |
+| `admin_drop_old_partitions` | Tabela particionada não encontrada: % | `supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql` |
+| `admin_run_daily_cleanup` | Acesso restrito a administradores | `supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql` |
+| `admin_backfill_empresa_id` | Acesso restrito a administradores | `supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql` |
+| `admin_backfill_empresa_id` | Confirmação inválida: digite APLICAR para gravar o backfill | `supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql` |
 | `tarefas_antes_de_gravar` | tarefa % só conclui pelo evento % | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
 | `tarefas_conferir_checklist` | tarefa % tem item obrigatório pendente no checklist | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
 | `tarefas_avaliar_condicao` | operador de condição desconhecido: % | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
@@ -1779,8 +1791,11 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | NaturezaConta | ativo \| passivo \| patrimonio \| receita \| despesa \| custo \| resultado | `src/lib/cfc-validator.ts` |
 | CsvKind | faturamento \| folha | `src/lib/csv-importer.ts` |
 | CurrencyCode | BRL \| USD \| EUR \| GBP \| JPY \| CNY \| ARS \| CLP | `src/lib/currency.ts` |
+| GateId | 25 \| 27 \| 29 \| 30 \| 31 \| 32 \| 33 \| 34 \| 35 | `src/lib/db-gates.ts` |
+| Severidade | critica \| alta \| media \| baixa | `src/lib/db-gates.ts` |
 | HydrationStatus | success \| error | `src/lib/filterHydrationTelemetry.ts` |
 | TipoDetectado | pdf \| png \| jpeg \| zip \| gzip \| pfx \| pem \| xml \| texto \| exe \| elf \| macho \| wasm \| classe \| script \| webp \| desconhecido | `src/lib/magic-bytes.ts` |
+| JOBS_MANUTENCAO | 'daily_cleanup', 'admin_drop_old_partitions', 'admin_backfill_empresa_id', | `src/lib/manutencao-banco.ts` |
 | NATUREZAS | 'devedora', 'credora' | `src/lib/plano-contas-csv-importer.ts` |
 | TIPOS_CONTA | 'ativo', 'passivo', 'patrimonio_liquido', 'receita', 'despesa', 'custo', 'resultado', | `src/lib/plano-contas-csv-importer.ts` |
 | EventoTipo | ENVIO_LOTE \| RETORNO_LOTE \| AUTORIZACAO \| REJEICAO \| CONSULTA \| CANCELAMENTO \| INUTILIZACAO \| CONTINGENCIA \| ERRO_CONEXAO \| TIMEOUT \| VALIDACAO | `src/lib/sefaz-event-logger.ts` |
@@ -1916,10 +1931,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | AnexoSimples | I \| II \| III \| IV \| V | `supabase/functions/_shared/tributario-logic.ts` |
 | PeriodicidadeApuracao | trimestral \| anual | `supabase/functions/_shared/tributario-logic.ts` |
 | SUPPORTED_CONTRACT_VERSIONS | 'v1', 'v2' | `supabase/functions/_shared/versioned-contract.ts` |
-| OrigemChave | dedicada \| jwt_legado \| ausente | `supabase/functions/_shared/contador/assinatura.ts` |
-| NivelAlerta | critico \| atencao \| info | `supabase/functions/_shared/credito/regras.ts` |
-| TipoAlertaConformidade | score_baixo \| queda_abrupta \| tendencia_negativa \| obrigacoes_vencidas \| multa_acumulada | `supabase/functions/_shared/obrigacoes/alertas.ts` |
-| … +21 linhas — lista completa em `context.json` | | |
+| … +24 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -2840,6 +2852,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 - **expressaoPodeSerTexto(expr)** — `eslint-rules/icon-button-needs-label.js`
   ```
   if (!expr || expr.type === 'JSXEmptyExpression') return false; if (expr.type === 'JSXElement' || expr.type === 'JSXFragment') return temNome(expr); if (expr.type === 'ConditionalExpression') { return expressaoPodeSerTexto(expr.consequent) || expressaoPodeSerTexto(expr.alternate); } if (expr.type === 'LogicalExpression') return expressaoPodeSerTexto(expr.right); if (expr.type === 'Literal') return typeof expr.value === 'string' && expr.value.trim() !== ''; // Identificador, chamada, template etc. …
+  ```
+- **aplicar()** — `src/components/admin/BackfillEmpresaSection.tsx`
+  ```
+  
   ```
 - **urlValida(valor: string)** — `src/components/admin/N8nWorkflowConfigsPanel.tsx`
   ```
@@ -4774,6 +4790,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `API_CACHE_MAX_AGE` | `5` | `public/sw.js` |
 | `ENTITY_TYPE` | `'anomalias_detectadas'` | `src/components/admin/AnomaliasDetectadasPanel.helpers.ts` |
 | `TRIBUTARIO_JOB` | `'gerar-alertas-tributarios-diario'` | `src/components/admin/CronJobsStatus.tsx` |
+| `MESES_PADRAO` | `12` | `src/components/admin/ManutencaoBancoPanel.tsx` |
 | `TODAS` | `'todas'` | `src/components/admin/N8nDispatchLogsPanel.tsx` |
 | `MIN_CONFIRMAR` | `10` | `src/components/admin/anomalias-review-queue/types.ts` |
 | `MIN_FALSO_POSITIVO` | `15` | `src/components/admin/anomalias-review-queue/types.ts` |
@@ -4884,11 +4901,13 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `ANOMALIA_DRAWER_EVENT` | `'open-anomalia-drawer'` | `src/lib/anomalia-routes.ts` |
 | `CICLO_DIAS` | `9000` | `src/lib/barcode-parser.ts` |
 | `CUSTOM_FIELD_TEXT_MAX` | `500` | `src/lib/custom-field-values.ts` |
+| `CHAVE_HISTORICO_GATES` | `'db-gates:ultima-execucao'` | `src/lib/db-gates.ts` |
 | `CONTRACT_VERSION_HEADER` | `'x-contract-version'` | `src/lib/edge-function-error.ts` |
 | `BOM` | `'\uFEFF'` | `src/lib/export-utils.ts` |
 | `BUFFER_MAX` | `100` | `src/lib/filterHydrationTelemetry.ts` |
 | `MAX_VALUE_LEN` | `32` | `src/lib/format-filter-value.ts` |
 | `DEFAULT_TTL_MS` | `7` | `src/lib/import-checkpoint.ts` |
+| `PALAVRA_CONFIRMA_BACKFILL` | `'APLICAR'` | `src/lib/manutencao-banco.ts` |
 | `PAGINA` | `1000` | `src/lib/paginar-postgrest.ts` |
 | `MAX_LINHAS` | `50` | `src/lib/paginar-postgrest.ts` |
 | `MAX_REQUISICOES` | `500` | `src/lib/paginar-postgrest.ts` |
@@ -5067,10 +5086,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `MIN_OBSERVACOES` | `3` | `src/lib/tributario/obrigacoes/projecao.ts` |
 | `HORIZONTE_PADRAO` | `3` | `src/lib/tributario/obrigacoes/projecao.ts` |
 | `LIMIAR_ALERTA` | `70` | `src/lib/tributario/obrigacoes/projecao.ts` |
-| `LIMIAR_VARIACAO` | `2` | `src/lib/tributario/obrigacoes/projecao.ts` |
-| `FATOR_BANDA` | `1.96` | `src/lib/tributario/obrigacoes/projecao.ts` |
-| `ALIQUOTA_PIS_NAO_CUMULATIVO` | `0.0165` | `src/lib/tributario/pis-cofins/types.ts` |
-| … +159 linhas — lista completa em `context.json` | | |
+| … +162 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5413,6 +5429,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | 1 | `src/hooks/useHistoricoSimulacoesRegime.ts` |
 | 1 | `src/hooks/useIndexUsage.ts` |
 | 1 | `src/hooks/useLastSsoProfileSync.ts` |
+| 15 | `src/hooks/useManutencaoBanco.ts` |
 | 20 | `src/hooks/useMetasFinanceiras.ts` |
 | 30 | `src/hooks/useMetasFinanceiras.ts` |
 | 10 | `src/hooks/useMetricasAprendizadoIA.ts` |
@@ -5675,6 +5692,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Falha: ${e instanceof Error ? e.message :  | `src/components/admin/AutomacoesTab.tsx` |
 | Erro ao carregar permissões | `src/components/admin/GerenciadorPermissoes.tsx` |
 | Erro ao salvar permissões | `src/components/admin/GerenciadorPermissoes.tsx` |
+| Limpeza falhou: ${l.error_message ??  | `src/components/admin/ManutencaoBancoPanel.tsx` |
 | ; import {   Select,   SelectContent,   SelectItem,   SelectTrigger,   SelectValue, } from  | `src/components/admin/N8nDispatchLogsPanel.tsx` |
 | ; import {   Dialog,   DialogContent,   DialogDescription,   DialogFooter,   DialogHeader,   DialogTitle, } from  | `src/components/admin/N8nWorkflowConfigsPanel.tsx` |
 | ; import { Button } from  | `src/components/admin/SilenciamentosExpirando.tsx` |
@@ -5812,17 +5830,18 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | ; import { Separator } from  | `src/components/contabilidade/AuditoriaCFCPanel.tsx` |
 |              className= | `src/components/contabilidade/BalanceteTab.tsx` |
 | Nada para exportar. | `src/components/contabilidade/BalanceteTab.tsx` |
-| ; import { Card, CardContent, CardDescription, CardHeader, CardTitle } from  | `src/components/contabilidade/ContabilizacaoAutomaticaTab.tsx` |
-| … +955 linhas — lista completa em `context.json` | |
+| … +957 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
 | Valor comparado | Arquivo |
 |---|---|
 | `admin` | `db/functions/webhooks/reprocess_dlq.sql` |
+| `admin` | `src/components/admin/DbGatesPanel.tsx` |
 | `admin` | `src/components/admin/GerenciadorPermissoes.tsx` |
 | `permissionId` | `src/components/admin/GerenciadorPermissoes.tsx` |
 | `role` | `src/components/admin/GerenciadorPermissoes.tsx` |
+| `admin` | `src/components/admin/ManutencaoBancoPanel.tsx` |
 | `papel` | `src/components/admin/sso/SSOUserGroupsTab.tsx` |
 | `undefined` | `src/components/admin/sso/SSOWizardDialog.tsx` |
 | `financeiro` | `src/components/clientes/RiscoCreditoCard.tsx` |
@@ -5888,7 +5907,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `financeiro` | `supabase/migrations/20261214001000_aposenta_rotulos_app_role.sql` |
 | `admin` | `supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql` |
 
-## K. Testes como especificação (6686 testes em 673 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6729 testes em 677 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5973,6 +5992,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/components/ui/__tests__/card.test.tsx` | 18 | Card · renders children · has default classes · applies custom className … |
 | `src/lib/__tests__/audit-priority.test.ts` | 18 | audit-priority · classifyAuditPriority · mapeia actions base corretamente · tabela sensível eleva para high … |
 | `src/lib/__tests__/currency.test.ts` | 18 | Currency Utilities - Robustness & Regression · Floating Point Precision · deve somar valores decimais corretamente evitando erros de precisão IEEE 754 · deve lidar com somas complexas com muitos decimais … |
+| `src/lib/__tests__/db-gates.test.ts` | 18 | classificarSeveridade · vazamento entre empresas em RPC/view é crítico · policy (gate 25): escrita é crítica, leitura é alta · search_path e PII são altos; índice de empresa e retenção são médios … |
 | `src/components/reforma-tributaria/__tests__/NavigationTributaria.test.tsx` | 17 | NavigationTributaria · Renderização de grupos · renderiza grupos na versão mobile · Badge de alertas dinâmico … |
 | `src/hooks/__tests__/savedFiltersValidation.test.ts` | 17 | savedFiltersValidation > isAppRole · aceita os 4 papéis canônicos · rejeita valor inválido %p · savedFiltersValidation > normalizeRoles … |
 | `src/hooks/__tests__/useConciliacaoPage.importacao.test.tsx` | 17 | useConciliacaoPage — carregamento inicial · sem conta selecionada não consulta transações e mantém a lista vazia · normaliza receita e despesa ao carregar transações bancárias · notifica erro de consulta e não mantém dados parciais … |
@@ -6016,6 +6036,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/hooks/__tests__/useBulkActions.test.ts` | 14 | useBulkActions · toggle adiciona e remove id da seleção · selectAll seleciona todos e limpa quando já estão todos selecionados · deselectAll/clearSelection limpa a seleção … |
 | `src/hooks/__tests__/usePreferenciasSistema.test.tsx` | 14 | usePreferenciasSistema — estados de leitura · carregado=false enquanto a leitura está pendente · carregado=true com os defaults quando não há registro · carrega o payload salvo mesclado aos defaults … |
 | `src/lib/__tests__/collection-engine.test.ts` | 14 | collection-engine :: calculateCollectionStage · retorna null para status pago ou cancelado · classifica como PREVENTIVA quando ainda não venceu · classifica como LEMBRETE entre 0 e 5 dias de atraso … |
+| `src/lib/__tests__/manutencao-banco.test.ts` | 14 | confirmações · drop exige o nome exato da tabela (ignora espaços nas pontas) · backfill exige APLICAR em maiúsculas · retenção em meses: inteiro de 1 a 240 … |
 | `src/lib/arquitetura/__tests__/escopo-querykey.test.ts` | 14 | detector de escopo de empresa · fatia blocos balanceados ignorando strings e comentários · extrai a queryKey de cada useQuery · chave da fábrica queryKeys (mesmo em várias linhas) é lida pelos argumentos (E-049) … |
 | `src/lib/contabil/__tests__/termos-livro.test.ts` | 14 | formatarDataIso · converte ISO para dd/MM/yyyy · não altera entrada inválida · dataPorExtenso … |
 | `src/lib/sso/__tests__/sandbox-bulk-runner.test.ts` | 14 | runBulk — classification · classifica seria_jit para usuário novo elegível · classifica usuario_existente quando user_exists=true · classifica sem_email quando email vazio … |
@@ -6190,9 +6211,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `supabase/functions/executar-regua-cobranca/domain.test.ts` | 8 | normaliza dias, remove duplicados e rejeita valores inválidos · normaliza e limita canais ao contrato conhecido · calcula datas antes, no dia e depois do vencimento em UTC · plano legado: sem etapas, dias_gatilho x canais com template por etapa/canal … |
 | `supabase/functions/gerar-alertas-tributarios/__tests__/decidirAlerta.test.ts` | 8 | decidirAlerta cria quando nao ha linha recente da mesma origem · decidirAlerta ignora repeticao de prioridade igual ou menor na linha aberta · decidirAlerta escala a linha aberta quando a severidade sobe · decidirAlerta nao escala alerta de outra origem … |
 | `supabase/functions/notify-performance-alert/index.test.ts` | 8 | notify-performance-alert: OPTIONS responde 200 sem guard nem I/O · notify-performance-alert: 405 em método inválido · notify-performance-alert: preserva falha de misconfig do guard e não toca body/fetch/DB · notify-performance-alert: 401 do guard bloqueia efeitos antes do body … |
-| `src/components/__tests__/confirmacao-exclusao.supabase.test.tsx` | 7 | confirmação antes de excluir via Supabase (E-117) · WebAuthnManager: remover passkey · RegrasConciliacaoPanel: excluir regra · GeoRestrictionPanel: remover país da whitelist … |
-| `src/components/admin/__tests__/N8nDispatchLogsPanel.test.tsx` | 7 | N8nDispatchLogsPanel · lista os disparos com status, tentativa, duração e erro · mostra estado vazio quando não há disparo · filtra só falhas ao ligar o switch … |
-| … +373 linhas — lista completa em `context.json` | | |
+| … +377 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6816,4 +6835,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | envio em diante (a edge reprograma com a mesma regra: | `src/hooks/useRelatoriosTributariosAgendados.ts` |
 | Nada no app a expunha — a regra que apaga dado do cliente era invisível ao | `src/hooks/useRetencaoPoliticas.ts` |
 | dono do negócio. | `src/hooks/useRetencaoPoliticas.ts` |
-| … +778 linhas — lista completa em `context.json` | |
+| … +779 linhas — lista completa em `context.json` | |
