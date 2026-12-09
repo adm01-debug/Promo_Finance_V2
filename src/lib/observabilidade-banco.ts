@@ -8,16 +8,17 @@
  */
 
 /**
- * Funções que `public.run_observability_rpc` aceita. Espelha o array `_allowed`
- * da função SQL (qualquer outra levanta "function ... not allowed"); a Edge
- * Function `observabilidade-banco` valida contra esta mesma lista.
+ * Funções que `public.run_observability_rpc` aceita E consegue executar. A SQL
+ * chama `SELECT public.<fn>()` sem argumentos; por isso fica de fora
+ * `capture_pg_stat_statements_baseline(p_label text)` (sem default em produção),
+ * que tem botão próprio ("Capturar baseline") e passa o rótulo. A Edge Function
+ * `observabilidade-banco` valida contra esta mesma lista.
  */
 export const FUNCOES_RPC_PERMITIDAS = [
   'monitor_table_bloat',
   'snapshot_table_bloat',
   'refresh_performance_alerts_weekly',
   'sefaz_run_observability_checks',
-  'capture_pg_stat_statements_baseline',
   'capture_slow_queries',
 ] as const;
 

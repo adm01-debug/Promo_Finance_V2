@@ -109,6 +109,18 @@ Deno.test('executar_rpc fora da lista permitida: 422 sem executar', async () => 
   assertEquals(chamadas.length, 0);
 });
 
+Deno.test(
+  'executar_rpc rejeita capture_pg_stat_statements_baseline (exige rótulo): 422',
+  async () => {
+    const { handler, chamadas } = montar();
+    const res = await handler(
+      post({ acao: 'executar_rpc', funcao: 'capture_pg_stat_statements_baseline' })
+    );
+    assertEquals(res.status, 422);
+    assertEquals(chamadas.length, 0);
+  }
+);
+
 Deno.test('executar_rpc aceita toda a lista permitida', async () => {
   for (const funcao of FUNCOES_RPC_PERMITIDAS) {
     const { handler, chamadas } = montar();

@@ -9,13 +9,16 @@ import { z } from '../_shared/zod.ts';
  * Por isso a escrita/execução passa por aqui, depois do guard de admin.
  */
 
-/** Espelha o array `_allowed` de `public.run_observability_rpc` (e `FUNCOES_RPC_PERMITIDAS` no front). */
+/**
+ * Subconjunto do `_allowed` de `public.run_observability_rpc` que roda sem argumentos (e espelha
+ * `FUNCOES_RPC_PERMITIDAS` no front). `capture_pg_stat_statements_baseline(p_label text)` fica
+ * de fora: a SQL chama `SELECT public.<fn>()` e falharia; use a ação `capturar_baseline`.
+ */
 export const FUNCOES_RPC_PERMITIDAS = [
   'monitor_table_bloat',
   'snapshot_table_bloat',
   'refresh_performance_alerts_weekly',
   'sefaz_run_observability_checks',
-  'capture_pg_stat_statements_baseline',
   'capture_slow_queries',
 ] as const;
 

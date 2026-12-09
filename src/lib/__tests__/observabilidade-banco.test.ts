@@ -268,13 +268,12 @@ describe('validações de formulário', () => {
 });
 
 describe('constantes e formatação', () => {
-  it('a lista permitida espelha a função SQL run_observability_rpc', () => {
+  it('a lista permitida só tem funções chamáveis sem argumentos por run_observability_rpc', () => {
     expect([...FUNCOES_RPC_PERMITIDAS]).toEqual([
       'monitor_table_bloat',
       'snapshot_table_bloat',
       'refresh_performance_alerts_weekly',
       'sefaz_run_observability_checks',
-      'capture_pg_stat_statements_baseline',
       'capture_slow_queries',
     ]);
   });
