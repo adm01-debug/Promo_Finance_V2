@@ -106,7 +106,7 @@ export function repositorioReal(): RepositorioObservabilidade {
           .order('captured_at', { ascending: false })
           .limit(1);
         if (error) return { data: null, error };
-        const ultima = topo?.[0];
+        const ultima: Pick<BaselineResumo, 'label' | 'captured_at'> | undefined = topo?.[0];
         if (!ultima) break;
 
         const { count, error: erroContagem } = await db
