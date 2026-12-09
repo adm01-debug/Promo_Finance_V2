@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9541d9fd5c` · branch `main` · 2026-12-09 13:56 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b001faa287` · branch `main` · 2026-12-09 14:34 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1493,7 +1493,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `SUBSCRIBED` | compara | `src/components/admin/telemetry/PerformanceAlertsPanel.tsx`<br>`src/hooks/useAprovacoesPendentesCount.ts` |
 | `status` | `TIMED_OUT` | compara | `src/hooks/useAprovacoesPendentesCount.ts` |
 | `status` | `UTILIZADO` | compara | `src/lib/organizacoes/convites.ts`<br>`src/pages/organizacoes/Organizacoes.parts.tsx` |
-| `status` | `aberta` | compara, escreve, filtra | `src/hooks/useSolicitacoesLGPD.ts`<br>`src/pages/CentroPrivacidadeLGPD.tsx`<br>`src/types/reforma-tributaria/operacoes.ts`<br>`supabase/functions/_shared/testing/contract-harness_test.ts`<br>`supabase/functions/calcular-health-score-operacional/index.ts`<br>… +1 |
+| `status` | `aberta` | compara, escreve, filtra | `src/hooks/useSessoesConciliacao.ts`<br>`src/hooks/useSolicitacoesLGPD.ts`<br>`src/lib/conciliacao/sessoes.ts`<br>`src/pages/CentroPrivacidadeLGPD.tsx`<br>`src/types/reforma-tributaria/operacoes.ts`<br>… +3 |
 | `status` | `aceito` | compara, escreve, filtra | `src/components/conciliacao/ConciliacaoAuditPanel.tsx`<br>`src/components/conciliacao/DivergenciasConciliacaoPanel.tsx`<br>`src/hooks/useDivergenciasConciliacao.ts`<br>`src/lib/tributario/convites-contador.ts` |
 | `status` | `active` | compara, escreve | `src/components/integracoes/open-finance/OpenFinanceConnectDialog.tsx`<br>`supabase/functions/open-finance/index.ts` |
 | `status` | `all` | compara, escreve | `src/hooks/financial/useContasPagar.ts`<br>`src/hooks/financial/useContasReceber.ts`<br>`src/pages/Clientes.tsx`<br>`src/pages/Fornecedores.tsx` |
@@ -1513,7 +1513,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `awaiting_authorization` | compara | `src/components/integracoes/open-finance/OpenFinanceConsentList.tsx` |
 | `status` | `bloqueado` | compara, escreve | `src/hooks/useSpedContabil.ts`<br>`supabase/functions/log-sped-bitrix24/index.ts` |
 | `status` | `calculado` | compara, escreve | `src/components/reforma-tributaria/ApuracaoMensal.tsx`<br>`src/hooks/useApuracoesTributarias.ts`<br>`src/hooks/useIRPJCSLL.ts` |
-| `status` | `cancelada` | compara, filtra | `src/components/nfe/NFePreview.tsx`<br>`src/hooks/useApuracoesTributarias.ts`<br>`src/hooks/useNotasFiscaisLocais.ts`<br>`src/pages/NotasFiscais.tsx` |
+| `status` | `cancelada` | compara, filtra | `src/components/conciliacao/SessoesConciliacaoHistorico.tsx`<br>`src/components/nfe/NFePreview.tsx`<br>`src/hooks/useApuracoesTributarias.ts`<br>`src/hooks/useNotasFiscaisLocais.ts`<br>`src/pages/NotasFiscais.tsx` |
 | `status` | `cancelado` | compara, escreve, filtra | `src/components/boletos/BoletoPreviewPanel.tsx`<br>`src/components/cobranca/previsao/risco.ts`<br>`src/components/contas-receber/BaixaAutomaticaDialog.tsx`<br>`src/components/contas-receber/ContaReceberDetailDrawer.tsx`<br>`src/components/contas-receber/DrawerDetailsTab.tsx`<br>… +32 |
 | `status` | `cancelled` | escreve | `supabase/functions/detectar-anomalias-financeiras/index.ts` |
 | `status` | `compensado` | compara | `src/components/reforma-tributaria/GestorCreditosTributarios.tsx` |
@@ -1561,6 +1561,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `falso_positivo` | compara, escreve | `src/components/admin/AnomaliasList.tsx`<br>`src/components/admin/anomalias-review-queue/useReviewQueue.ts`<br>`src/components/insights-ia/anomalia/AnomaliaHeader.tsx`<br>`src/hooks/useAnomaliasDetectadas.ts`<br>`supabase/functions/relatorio-diario-anomalias/index.ts` |
 | `status` | `fechada` | compara | `supabase/functions/verificar-conformidade-fiscal/index.ts` |
 | `status` | `fechado` | compara, escreve | `src/components/tributario/dashboard/AssistenteFechamentoMensal.tsx`<br>`src/hooks/useFechamentoTributario.ts`<br>`supabase/functions/executar-fechamento-tributario/index.ts` |
+| `status` | `finalizada` | compara | `src/components/conciliacao/SessoesConciliacaoHistorico.tsx` |
 | `status` | `finalizado` | compara | `supabase/functions/calcular-health-score-operacional/index.ts` |
 | `status` | `fulfilled` | compara | `src/hooks/useConciliacaoIgnorarActions.ts` |
 | `status` | `gap` | compara, escreve | `src/lib/pdf-generator/benchmarking.ts`<br>`src/pages/benchmarking/BenchmarkingConcorrentes.tsx` |
@@ -1625,8 +1626,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `saudavel` | compara | `src/lib/tributario/catalogos/saude.ts` |
 | `status` | `sem_alteracao` | compara | `src/components/admin/telemetry/CoberturaFiscalUFPanel.tsx` |
 | `status` | `sem_catalogo` | compara, escreve | `src/lib/tributario/ipi-iss/overlay-iss.ts`<br>`src/pages/tributario/IssSimulador.tsx` |
-| `status` | `sem_grupo` | escreve | `supabase/functions/reprocessar-creditos-ibscbs/index.ts` |
-| … +311 linhas — lista completa em `context.json` | | | |
+| … +312 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -1810,6 +1810,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | EstadoConexaoBitrix | conectado \| renovar \| expirado \| invalidado \| incompleto \| nao_conectado | `src/lib/bitrix/conexao.ts` |
 | VarianteConexao | success \| warning \| destructive \| secondary | `src/lib/bitrix/conexao.ts` |
 | CodigoProblema | template_obrigatorio \| template_inexistente \| template_inativo \| offset_invalido \| offset_fora_da_faixa \| offset_duplicado \| ordem_duplicada \| ordem_fora_da_cronologia | `src/lib/cobranca/reguaEtapas.ts` |
+| STATUS_SESSAO | 'aberta', 'finalizada', 'cancelada' | `src/lib/conciliacao/sessoes.ts` |
 | CategoriaIndice | liquidez \| endividamento \| rentabilidade \| atividade \| estrutura | `src/lib/contabil/indices.types.ts` |
 | FormatoIndice | indice \| percentual \| dias \| moeda | `src/lib/contabil/indices.types.ts` |
 | FaixaIndice | bom \| atencao \| critico \| neutro \| indefinido | `src/lib/contabil/indices.types.ts` |
@@ -1931,8 +1932,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | TipoOperacao | venda \| compra \| servico_prestado \| servico_tomado \| importacao \| exportacao | `src/types/reforma-tributaria/enums.ts` |
 | RegimeEspecial | zona_franca_manaus \| combustiveis \| servicos_financeiros \| imobiliario \| locacao_imovel | `src/types/reforma-tributaria/enums.ts` |
 | FonteConexao | bling_tokens \| bitrix_oauth_tokens | `supabase/functions/_shared/alertas-integracao.ts` |
-| REGIMES_CANONICOS | 'mei', 'simples_nacional', 'lucro_presumido', 'lucro_real', 'arbitrado', | `supabase/functions/_shared/cnae.ts` |
-| … +34 linhas — lista completa em `context.json` | | |
+| … +35 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -3665,6 +3665,14 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 - **validarEtapasRegua(etapas: readonly EtapaRascunho[], templates: readonly TemplateRegua[])** — `src/lib/cobranca/reguaEtapas.ts`
   ```
   const problemas: ProblemaEtapa[] = []; const porTemplate = new Map(templates.map((t) => [t.id, t])); const add = ( indice: number, codigo: CodigoProblema, severidade: 'erro' | 'aviso', mensagem: string ) => problemas.push({ indice, codigo, severidade, mensagem }); etapas.forEach((etapa, i) => { const template = etapa.template_id ? porTemplate.get(etapa.template_id) : undefined; if (!etapa.template_id) { add(i, 'template_obrigatorio', 'erro', 'Escolha o template de mensagem da etapa.'); } else if …
+  ```
+- **normalizarTotalConciliados(total: number | null | undefined)** — `src/lib/conciliacao/sessoes.ts`
+  ```
+  if (typeof total !== 'number' || !Number.isFinite(total)) return 0; return Math.max(0, Math.trunc(total));
+  ```
+- **podeDesfazerConciliacao(transacao: Pick<TransacaoDaSessao, 'conciliada'>)** — `src/lib/conciliacao/sessoes.ts`
+  ```
+  return transacao.conciliada === true;
   ```
 - **round2(value: number)** — `src/lib/contabil/balancete-utils.ts`
   ```
@@ -6006,7 +6014,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `financeiro` | `supabase/migrations/20261214001000_aposenta_rotulos_app_role.sql` |
 | `admin` | `supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql` |
 
-## K. Testes como especificação (6956 testes em 697 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6982 testes em 700 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6105,6 +6113,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/__tests__/csv-importer.test.ts` | 17 | csv-importer — faturamento · parse UTF-8 com separador  · parse com separador  · parse com separador TAB … |
 | `src/lib/__tests__/edge-function-error.test.ts` | 17 | EdgeFunctionError flags · classifica status em auth/forbidden/client/server · normalizeEdgeError · usa mensagem do body quando presente em FunctionsHttpError … |
 | `src/lib/__tests__/ofx-parser-xlsx-valor.test.ts` | 17 | parseExcel — valor monetario BRL · nao perde a grandeza de 1.234,56 (antes virava 1.234) · preserva a grandeza do negativo e o classifica como debito · rejeita celula nao numerica em vez de criar transacao NaN … |
+| `src/lib/conciliacao/__tests__/sessoes.test.ts` | 17 | status da sessão · reconhece só o vocabulário válido · rotula em PT-BR e preserva status desconhecido · só permite fechar sessão aberta … |
 | `src/lib/nfe/__tests__/pre-validar-ibscbs.test.ts` | 17 | preValidarIbscbs · nota regular completa passa sem achados · UB12-10: CRT 3 a partir de 03/08/2026 sem grupo bloqueia o envio · UB12-10 não vale antes de 03/08/2026 … |
 | `src/lib/reforma-tributaria/__tests__/regras-tipos.test.ts` | 17 | LinhaCronograma — shape e campos obrigatórios (etapa 13) · todos os 10 campos obrigatórios presentes em cada linha · cobertura: há linhas para cada ano de 2026 a 2033 · 2026 — ibsMun=0 (ano-teste, art. 343 LC 214/2025) … |
 | `src/lib/tributario/calculadora/__tests__/regimes.test.ts` | 17 | calcularLucroPresumido · comércio presume 8% IRPJ / 12% CSLL · rejeita receita > R$ 78 mi · PIS/COFINS cumulativo (0,65% + 3%) … |
@@ -6309,8 +6318,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/__tests__/sped-generator.test.ts` | 8 | SPED Generator · gerarEFD_Contribuicoes · gera arquivo válido · validarArquivoSPED … |
 | `src/lib/arquitetura/__tests__/edge-functions-imports.test.ts` | 8 | Edge Functions — conformidade de imports Deno · encontra arquivos de função para auditar · usa uma única versão canônica de @supabase/supabase-js · não importa @supabase/supabase-js sem versão fixada … |
 | `src/lib/duplicidade/__tests__/bloqueios.test.ts` | 8 | status do bloqueio · status nulo ou desconhecido vale como aguardando revisão · rotula em PT-BR · só o bloqueio ativo pode ser resolvido … |
-| `src/lib/tributario/__tests__/catalogos-alertas.test.ts` | 8 | alertas proativos de catálogos fiscais · não gera alerta quando todos os catálogos estão coerentes · aponta o item e o campo divergentes de uma UF adulterada · sinaliza catálogo vazio como divergência crítica … |
-| … +397 linhas — lista completa em `context.json` | | |
+| … +400 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6934,4 +6942,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Verifica se já existe regra com mesmo padrão; se sim, incrementa vezes_aplicada. | `src/hooks/useRegrasConciliacao.ts` |
 | Retorna a regra mais relevante, se houver. | `src/hooks/useRegrasConciliacao.ts` |
 | envio em diante (a edge reprograma com a mesma regra: | `src/hooks/useRelatoriosTributariosAgendados.ts` |
-| … +790 linhas — lista completa em `context.json` | |
+| … +791 linhas — lista completa em `context.json` | |

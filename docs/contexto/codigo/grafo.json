@@ -1,28 +1,28 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2320,
- "arestas": 10153,
+ "nos": 2323,
+ "arestas": 10175,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 595
+   "importado_por": 596
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 528
+   "importado_por": 529
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 505
+   "importado_por": 506
   },
   {
    "arquivo": "src/lib/formatters.ts",
-   "importado_por": 393
+   "importado_por": 395
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 367
+   "importado_por": 368
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -42,15 +42,15 @@
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 166
+   "importado_por": 167
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 165
+   "importado_por": 166
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
-   "importado_por": 163
+   "importado_por": 164
   },
   {
    "arquivo": "src/components/ui/table.tsx",
@@ -66,7 +66,7 @@
   },
   {
    "arquivo": "src/lib/logger.ts",
-   "importado_por": 111
+   "importado_por": 112
   },
   {
    "arquivo": "src/components/ui/tabs.tsx",
@@ -114,7 +114,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "importado_por": 58
+   "importado_por": 59
   },
   {
    "arquivo": "supabase/functions/_shared/zod.ts",
@@ -149,11 +149,11 @@
    "importado_por": 44
   },
   {
-   "arquivo": "src/components/ui/checkbox.tsx",
-   "importado_por": 35
+   "arquivo": "src/lib/escopoEmpresa.ts",
+   "importado_por": 36
   },
   {
-   "arquivo": "src/lib/escopoEmpresa.ts",
+   "arquivo": "src/components/ui/checkbox.tsx",
    "importado_por": 35
   },
   {
@@ -285,7 +285,7 @@
   },
   {
    "modulo": "hooks",
-   "depende_de": 29,
+   "depende_de": 30,
    "importado_por": 74
   },
   {
@@ -344,6 +344,11 @@
    "importado_por": 1
   },
   {
+   "modulo": "components/conciliacao",
+   "depende_de": 9,
+   "importado_por": 4
+  },
+  {
    "modulo": "components/reforma-tributaria",
    "depende_de": 10,
    "importado_por": 3
@@ -367,11 +372,6 @@
    "modulo": "components/auth",
    "depende_de": 9,
    "importado_por": 3
-  },
-  {
-   "modulo": "components/conciliacao",
-   "depende_de": 8,
-   "importado_por": 4
   },
   {
    "modulo": "components/shared",

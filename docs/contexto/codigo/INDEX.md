@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9541d9fd5c3c69733a571a4fbfe76dfaf823bc9e` (2026-12-09T13:34:38Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b001faa2879015a58555448ec970420fe319bbf6` (2026-12-09T14:12:22Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3067), SQL (1305), Markdown (245), JSON (102), JavaScript (100), Python (46), Shell (29), YAML (26)
+- linguagens: TypeScript (3073), SQL (1305), Markdown (245), JSON (102), JavaScript (100), Python (46), Shell (29), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,31 +34,31 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4981 |
-| arquivos_codigo | 3210 |
-| linhas_codigo | 556693 |
+| arquivos_total | 4987 |
+| arquivos_codigo | 3216 |
+| linhas_codigo | 557632 |
 | rotas | 133 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
 | itens_menu | 31 |
 | modulos | 139 |
-| componentes | 1075 |
-| hooks | 334 |
+| componentes | 1076 |
+| hooks | 335 |
 | edge_functions | 122 |
 | tabelas | 338 |
 | migrations | 1219 |
 | cron_jobs | 35 |
-| testes | 900 |
+| testes | 903 |
 | workflows | 20 |
 | scripts | 134 |
 | docs_md | 245 |
 
 ## Onde ficam as coisas
 - telas: src/pages (130)
-- componentes: src/components (850), src/pages (218), src/hooks (3)
-- hooks: src/hooks (296), src/components (28), src/pages (6)
-- servicos_logica: src/lib (321), scripts/graphify (7), src/integrations (3)
-- testes: co-localizado (__tests__) (605), outro (142), co-localizado (*.test) (105)
+- componentes: src/components (851), src/pages (218), src/hooks (3)
+- hooks: src/hooks (297), src/components (28), src/pages (6)
+- servicos_logica: src/lib (322), scripts/graphify (7), src/integrations (3)
+- testes: co-localizado (__tests__) (608), outro (142), co-localizado (*.test) (105)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/integrity (23), scripts/security (20), scripts/ci (19)
@@ -82,7 +82,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/clientes | 0 | 0 | 7 | 38 | 2 | 19 |
 | components/cobranca | 0 | 0 | 24 | 46 | 3 | 26 |
 | components/compliance | 0 | 0 | 17 | 7 | 1 | 6 |
-| components/conciliacao | 0 | 0 | 30 | 44 | 3 | 32 |
+| components/conciliacao | 0 | 0 | 31 | 46 | 3 | 33 |
 | components/configuracoes | 0 | 0 | 15 | 36 | 3 | 15 |
 | components/contabilidade | 0 | 0 | 107 | 54 | 5 | 33 |
 | components/contas-bancarias | 0 | 0 | 6 | 28 | 1 | 21 |
@@ -106,7 +106,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/tesouraria | 0 | 0 | 5 | 21 | 1 | 15 |
 | components/tributario | 0 | 0 | 78 | 65 | 13 | 49 |
 | components/ui | 0 | 0 | 93 | 17 | 0 | 3 |
-| hooks | 0 | 0 | 283 | 556 | 64 | 225 |
+| hooks | 0 | 0 | 284 | 558 | 64 | 226 |
 | hooks/bling | 0 | 0 | 11 | 40 | 2 | 9 |
 | hooks/financial | 0 | 0 | 13 | 36 | 1 | 17 |
 | lib | 0 | 0 | 91 | 15 | 4 | 11 |
@@ -121,7 +121,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | lib/sefaz-simulator | 0 | 0 | 6 | 0 | 0 | 0 |
 | lib/transaction-matcher | 0 | 0 | 6 | 0 | 0 | 0 |
 | lib/tributario | 0 | 0 | 132 | 0 | 0 | 14 |
-| pages | 11 | 64 | 109 | 429 | 53 | 203 |
+| pages | 11 | 64 | 109 | 431 | 53 | 204 |
 | pages/admin | 0 | 15 | 24 | 148 | 17 | 82 |
 | pages/auth | 0 | 1 | 2 | 5 | 1 | 2 |
 | pages/bloqueios-duplicidade | 0 | 0 | 10 | 3 | 0 | 4 |
@@ -130,7 +130,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | pages/dev | 0 | 1 | 1 | 2 | 0 | 0 |
 | pages/organizacoes | 0 | 2 | 3 | 16 | 2 | 8 |
 | pages/tributario | 0 | 43 | 96 | 114 | 21 | 69 |
-| routes | 0 | 0 | 17 | 571 | 76 | 246 |
+| routes | 0 | 0 | 17 | 573 | 76 | 247 |
 | types/reforma-tributaria | 0 | 0 | 13 | 0 | 0 | 0 |
 
 ## Rotas (url → arquivo)
@@ -669,6 +669,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-09 `b001faa` feat: histórico de sessões de conciliação com detalhe e desfazer (#859)
 - 2026-12-09 `9541d9f` feat: eventos de webhook, mapeamento de etapas e status real do Bitrix24 (#862)
 - 2026-12-09 `78b74e2` fix(auth): troca de empresa no commit do login não se perde (E-032) (#871)
 - 2026-12-09 `62c829f` chore(ci): inclui observabilidade-banco na lista do deploy controlado (#869)
@@ -683,7 +684,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `28868a2` fix(gate26): baseline de schema reflete as 9 migrations aplicadas em producao (functions 269, indexes 872) (#866)
 - 2026-12-09 `6dda8a5` fix(a11y): login respeita reduzir movimento e remove stub de background sync do service worker (#851)
 - 2026-12-09 `15044e5` fix(asaas): cancelar boleto tambem no Asaas e validar split na criacao de cobranca (#849)
-- 2026-12-09 `3d8bdf2` fix(front): convenio de 48 digitos, codigo COMPE da conta, empresa nas queries e CBS do cronograma (#848)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -16313,7 +16313,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 17,
+   "usada_no_front": 18,
    "usada_em_edges": [
     "analise-preditiva",
     "calcular-health-score-operacional",
@@ -39115,7 +39115,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 14,
+   "usada_no_front": 15,
    "usada_em_edges": [
     "_shared",
     "convidar-usuario",
@@ -45219,11 +45219,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "simulacao_tributos_detalhados": {
    "colunas": {
@@ -48645,7 +48645,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 13,
+   "usada_no_front": 14,
    "usada_em_edges": [
     "analise-preditiva",
     "calcular-health-score-operacional",

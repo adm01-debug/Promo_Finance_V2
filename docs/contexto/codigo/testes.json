@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 900,
+ "total": 903,
  "por_tipo": {
   "contrato": 14,
   "e2e": 39,
   "pytest": 31,
-  "unit": 806
+  "unit": 809
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 605
+   "arquivos": 608
   },
   {
    "padrao": "outro",
@@ -1450,6 +1450,15 @@
     "src/lib/unsaved-guard.ts"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "src/components/conciliacao/__tests__/SessoesConciliacaoHistorico.test.tsx",
+   "tipo": "unit",
+   "linhas": 88,
+   "testa": [
+    "src/components/conciliacao/SessoesConciliacaoHistorico.tsx"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/components/configuracoes/__tests__/RegrasBloqueioDuplicidadePanel.test.tsx",
@@ -3698,6 +3707,15 @@
    "casos": 3
   },
   {
+   "arquivo": "src/hooks/__tests__/useSessoesConciliacao.test.ts",
+   "tipo": "unit",
+   "linhas": 102,
+   "testa": [
+    "src/hooks/useSessoesConciliacao.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/hooks/__tests__/useSsoDomainResolver.test.tsx",
    "tipo": "unit",
    "linhas": 80,
@@ -5049,6 +5067,15 @@
     "src/lib/ofx-parser.ts"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/lib/conciliacao/__tests__/sessoes.test.ts",
+   "tipo": "unit",
+   "linhas": 121,
+   "testa": [
+    "src/lib/conciliacao/sessoes.ts"
+   ],
+   "casos": 12
   },
   {
    "arquivo": "src/lib/contabil/__tests__/balancete-utils.test.ts",
@@ -8426,6 +8453,7 @@
   "src/components/conciliacao/ImportarExtratoDialog.tsx": 1,
   "src/components/conciliacao/ImportarExtratoDialogArquivoLocal.tsx": 1,
   "src/components/conciliacao/RegrasConciliacaoPanel.tsx": 1,
+  "src/components/conciliacao/SessoesConciliacaoHistorico.tsx": 1,
   "src/components/conciliacao/conciliacaoFiltersState.ts": 1,
   "src/components/configuracoes/RegrasBloqueioDuplicidadePanel.tsx": 1,
   "src/components/configuracoes/RegrasRiscoTab.tsx": 1,
@@ -8721,6 +8749,7 @@
   "src/hooks/useScoringClientes.ts": 2,
   "src/hooks/useSelectiveEmpresaInvalidation.ts": 1,
   "src/hooks/useSessions.ts": 2,
+  "src/hooks/useSessoesConciliacao.ts": 1,
   "src/hooks/useSimulacaoRegimes.ts": 1,
   "src/hooks/useSpedEcfHistorico.ts": 1,
   "src/hooks/useSplitPayment.ts": 1,
@@ -8761,6 +8790,7 @@
   "src/lib/compras/pedidos.ts": 1,
   "src/lib/conciliacao-page-helpers.ts": 2,
   "src/lib/conciliacao/importar-extrato-banco.ts": 1,
+  "src/lib/conciliacao/sessoes.ts": 1,
   "src/lib/concurrency-limiter.ts": 1,
   "src/lib/confetti-lazy.ts": 1,
   "src/lib/contabil/balancete-utils.ts": 1,

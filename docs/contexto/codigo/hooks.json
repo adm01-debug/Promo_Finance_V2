@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 334,
+ "total": 335,
  "hooks": [
   {
    "arquivo": "src/components/admin/anomalia-preferences/useSaveAnomaliaPreferences.ts",
@@ -2079,7 +2079,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 158,
+   "usado_por": 159,
    "usado_por_arquivos": [
     "src/components/admin/AnomaliaToastHistorico.tsx",
     "src/components/admin/CronJobsStatus.tsx",
@@ -2106,11 +2106,11 @@
     "src/components/compras/PedidoCompraDetailDialog.tsx",
     "src/components/conciliacao/ExtratoPreviewStep.tsx",
     "src/components/conciliacao/RegrasConciliacaoPanel.tsx",
+    "src/components/conciliacao/SessoesConciliacaoHistorico.tsx",
     "src/components/conciliacao/SessoesConciliacaoPanel.tsx",
     "src/components/configuracoes/RegrasBloqueioDuplicidadePanel.tsx",
     "src/components/configuracoes/RegrasRiscoTab.tsx",
-    "src/components/configuracoes/RetencaoDadosPanel.tsx",
-    "src/components/configuracoes/SecuritySettings.tsx"
+    "src/components/configuracoes/RetencaoDadosPanel.tsx"
    ],
    "coberto_por_testes": 5
   },
@@ -2991,7 +2991,7 @@
     "useHistoricoCobranca",
     "useTransacoesBancarias"
    ],
-   "linhas": 316,
+   "linhas": 322,
    "dominio": "hooks",
    "tabelas": [
     "extrato_bancario",
@@ -3007,9 +3007,10 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_arquivos": [
     "src/components/conciliacao/ConciliacaoManualDialog.tsx",
+    "src/components/conciliacao/SessoesConciliacaoHistorico.tsx",
     "src/hooks/useConciliacaoPage.ts"
    ],
    "coberto_por_testes": 1
@@ -3096,7 +3097,7 @@
    "hooks_exportados": [
     "useConciliacaoPage"
    ],
-   "linhas": 451,
+   "linhas": 470,
    "dominio": "hooks",
    "tabelas": [
     "alertas",
@@ -3115,6 +3116,7 @@
     "useFiltrosConciliacaoPersistidos",
     "useGlobalFinancialFilter",
     "useMemo",
+    "useQueryClient",
     "useState",
     "useTransacoesBancariasSelecionadas"
    ],
@@ -7557,6 +7559,34 @@
     "src/components/auth/MFASettings.tsx"
    ],
    "coberto_por_testes": 2
+  },
+  {
+   "arquivo": "src/hooks/useSessoesConciliacao.ts",
+   "hooks_exportados": [
+    "useConciliadasDaSessao",
+    "useSessoesConciliacao"
+   ],
+   "linhas": 188,
+   "dominio": "hooks",
+   "tabelas": [
+    "contas_bancarias",
+    "profiles",
+    "sessoes_conciliacao",
+    "transacoes_bancarias"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 3,
+   "usado_por_arquivos": [
+    "src/components/conciliacao/SessoesConciliacaoHistorico.tsx",
+    "src/hooks/useConciliacao.ts",
+    "src/hooks/useConciliacaoPage.ts"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useSimulacaoRegimes.ts",

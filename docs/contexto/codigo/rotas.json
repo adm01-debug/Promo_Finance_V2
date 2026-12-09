@@ -4069,6 +4069,7 @@
     "useConciliacaoPage",
     "useConciliacaoRetroativa",
     "useConciliacoes",
+    "useConciliadasDaSessao",
     "useConfetti",
     "useConfirm",
     "useContaBancariaSelecionada",
@@ -4119,6 +4120,7 @@
     "useScrollPosition",
     "useSearchInput",
     "useSearchParams",
+    "useSessoesConciliacao",
     "useSoundFeedback",
     "useSpring",
     "useState",
@@ -4161,6 +4163,7 @@
     "useConciliacaoPage",
     "useConciliacaoRetroativa",
     "useConciliacoes",
+    "useConciliadasDaSessao",
     "useConfetti",
     "useConfirm",
     "useContaBancariaSelecionada",
@@ -4197,6 +4200,7 @@
     "useSavedFilterSubscriptions",
     "useScrollPosition",
     "useSearchInput",
+    "useSessoesConciliacao",
     "useSoundFeedback",
     "useStepBackHandler",
     "useTemVinculoAtivo",
@@ -4242,6 +4246,7 @@
     "regras_roteamento_financeiro",
     "saved_filter_subscriptions",
     "saved_filters",
+    "sessoes_conciliacao",
     "transacoes_bancarias",
     "user_empresas",
     "vw_contas_pagar_painel",
@@ -4275,7 +4280,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 187
+   "arquivos_puxados": 190
   },
   {
    "protegida": true,

@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 342,
+ "total": 343,
  "por_camada": {
   "config": 2,
   "contexts": 1,
   "integrations": 3,
-  "lib": 321,
+  "lib": 322,
   "python": 15
  },
  "arquivos": [
@@ -793,7 +793,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 364,
+   "usado_por": 365,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
@@ -873,7 +873,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 53,
+   "usado_por": 54,
    "usado_por_modulos": [
     "components/admin",
     "components/centros-custo",
@@ -1859,6 +1859,47 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/conciliacao/sessoes.ts",
+   "camada": "lib",
+   "exports": [
+    "FechamentoSessaoPayload",
+    "NovaSessaoInput",
+    "NovaSessaoPayload",
+    "PeriodoSessao",
+    "ROTULO_STATUS_SESSAO",
+    "ResumoConciliadasSessao",
+    "STATUS_SESSAO",
+    "StatusSessao",
+    "TransacaoDaSessao",
+    "isStatusSessao",
+    "montarFechamentoSessao",
+    "montarNovaSessao",
+    "normalizarTotalConciliados",
+    "periodoDasDatas",
+    "podeDesfazerConciliacao",
+    "resumirConciliadasDaSessao",
+    "rotuloStatusSessao",
+    "transicaoSessaoValida"
+   ],
+   "export_default": null,
+   "linhas": 145,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/conciliacao",
+    "hooks"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/concurrency-limiter.ts",
    "camada": "lib",
    "exports": [
@@ -2551,7 +2592,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 35,
+   "usado_por": 36,
    "usado_por_modulos": [
     "components/dashboard",
     "components/reforma-tributaria",
@@ -3137,7 +3178,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 385,
+   "usado_por": 387,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
@@ -3402,7 +3443,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 111,
+   "usado_por": 112,
    "usado_por_modulos": [
     "components/admin",
     "components/aprovacoes",
@@ -4613,7 +4654,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 19,
+   "usado_por": 20,
    "usado_por_modulos": [
     "components/contabilidade",
     "hooks",
@@ -6115,7 +6156,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 8,
+   "usado_por": 9,
    "usado_por_modulos": [
     "components/financeiro",
     "hooks",
