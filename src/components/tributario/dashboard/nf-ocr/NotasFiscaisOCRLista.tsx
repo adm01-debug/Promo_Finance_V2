@@ -83,9 +83,7 @@ export function NotasFiscaisOCRLista({ empresaId }: Props) {
                       {fmtBRL(r.valorTotal)}
                     </span>
                     {nf.status === 'erro' && mensagemDeErro(nf) && (
-                      <span className="block truncate text-destructive">
-                        {mensagemDeErro(nf)}
-                      </span>
+                      <span className="block truncate text-destructive">{mensagemDeErro(nf)}</span>
                     )}
                   </span>
                   <Badge variant={statusVariant(nf.status)} className="text-xs shrink-0">

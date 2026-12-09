@@ -350,8 +350,7 @@ export function formDaNota(nf: NotaFiscalOCR): FormNF {
 }
 
 export type ResultadoForm =
-  | { ok: true; dados: ValoresNF }
-  | { ok: false; erros: Partial<Record<CampoNF, string>> };
+  { ok: true; dados: ValoresNF } | { ok: false; erros: Partial<Record<CampoNF, string>> };
 
 export function validarForm(form: FormNF): ResultadoForm {
   const r = notaFiscalOCRSchema.safeParse(form);

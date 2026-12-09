@@ -11,7 +11,14 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table';
 import { KeyRound, ShieldCheck, Video, Ban } from 'lucide-react';
 import { formatDate } from '@/lib/formatters';
 import { useAuth } from '@/hooks/useAuth';
@@ -61,7 +68,11 @@ export function ChavePixFornecedorCard({
   const [cadastroAberto, setCadastroAberto] = useState(false);
   const [chaveEmValidacao, setChaveEmValidacao] = useState<ChavePixFornecedor | null>(null);
 
-  const { data: chaves, isLoading, error } = useChavesPixFornecedor(podeOperar ? fornecedorId : null);
+  const {
+    data: chaves,
+    isLoading,
+    error,
+  } = useChavesPixFornecedor(podeOperar ? fornecedorId : null);
   const { data: tenhoAlcada = false } = useTenhoPapelDeAlcada();
 
   const vigente = useMemo(() => chaveVigente(chaves), [chaves]);

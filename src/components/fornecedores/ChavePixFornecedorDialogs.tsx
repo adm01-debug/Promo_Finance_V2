@@ -15,7 +15,13 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Alert, AlertDescription } from '@/components/ui/alert';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 import { Video } from 'lucide-react';
 import {
   MIN_REF_VIDEO,
@@ -123,7 +129,9 @@ export function CadastrarChavePixDialog({
               id="pix-chave"
               value={chave}
               onChange={(e) => setChave(e.target.value)}
-              placeholder={tipo === 'EVP' ? 'chave aleatória do banco do fornecedor' : 'valor da chave'}
+              placeholder={
+                tipo === 'EVP' ? 'chave aleatória do banco do fornecedor' : 'valor da chave'
+              }
               autoComplete="off"
             />
           </div>
@@ -139,11 +147,19 @@ export function CadastrarChavePixDialog({
         </div>
 
         <DialogFooter>
-          <Button variant="outline" onClick={() => onOpenChange(false)} disabled={cadastrar.isPending}>
+          <Button
+            variant="outline"
+            onClick={() => onOpenChange(false)}
+            disabled={cadastrar.isPending}
+          >
             Cancelar
           </Button>
           <Button onClick={enviar} disabled={!podeEnviar}>
-            {cadastrar.isPending ? 'Cadastrando...' : temChaveVigente ? 'Revogar e cadastrar' : 'Cadastrar'}
+            {cadastrar.isPending
+              ? 'Cadastrando...'
+              : temChaveVigente
+                ? 'Revogar e cadastrar'
+                : 'Cadastrar'}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -215,7 +231,11 @@ export function ValidarChavePixDialog({ chave, onOpenChange }: ValidarChavePixDi
         </div>
 
         <DialogFooter>
-          <Button variant="outline" onClick={() => onOpenChange(false)} disabled={validar.isPending}>
+          <Button
+            variant="outline"
+            onClick={() => onOpenChange(false)}
+            disabled={validar.isPending}
+          >
             Cancelar
           </Button>
           <Button onClick={enviar} disabled={!podeEnviar}>

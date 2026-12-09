@@ -76,7 +76,8 @@ const MENSAGENS: Record<string, string> = {
   chave_inacessivel: 'Esta chave pertence a uma empresa à qual você não tem acesso.',
   sem_papel_para_validar:
     'Validar chave PIX exige papel de alçada de pagamento ativo. Peça ao admin para atribuir o seu.',
-  chave_nao_pendente: 'Esta chave já foi validada ou revogada — só chave pendente pode ser validada.',
+  chave_nao_pendente:
+    'Esta chave já foi validada ou revogada — só chave pendente pode ser validada.',
   video_validacao_obrigatorio:
     'Informe o link ou o arquivo da videochamada gravada com o fornecedor (mínimo 8 caracteres).',
 };
@@ -161,7 +162,8 @@ export function useCadastrarChavePix() {
         description: 'Entra como pendente: só paga depois de validada em videochamada gravada.',
       });
     },
-    onError: (erro) => notify.err('Chave PIX não cadastrada', { description: mensagemDoErroPix(erro) }),
+    onError: (erro) =>
+      notify.err('Chave PIX não cadastrada', { description: mensagemDoErroPix(erro) }),
   });
 }
 
@@ -185,8 +187,11 @@ export function useValidarChavePix() {
     },
     onSuccess: (_vazio, entrada) => {
       void qc.invalidateQueries({ queryKey: [CHAVES_PIX_QUERY_KEY, entrada.fornecedorId] });
-      notify.ok('Chave PIX validada', { description: 'O fornecedor já pode receber pagamento nesta chave.' });
+      notify.ok('Chave PIX validada', {
+        description: 'O fornecedor já pode receber pagamento nesta chave.',
+      });
     },
-    onError: (erro) => notify.err('Chave PIX não validada', { description: mensagemDoErroPix(erro) }),
+    onError: (erro) =>
+      notify.err('Chave PIX não validada', { description: mensagemDoErroPix(erro) }),
   });
 }
