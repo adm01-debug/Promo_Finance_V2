@@ -16,6 +16,18 @@ vi.mock('@/hooks/useEmpresas', () => ({
   useAtualizarEmpresa: () => ({ mutateAsync: mocks.atualizar, isPending: false }),
 }));
 
+vi.mock('@/hooks/useSiglaEmpresa', () => ({
+  useSiglaSugerida: (nome: string, habilitado: boolean) => ({
+    data:
+      habilitado && nome.length >= 2
+        ? nome
+            .replace(/[^a-zA-Z0-9]/g, '')
+            .slice(0, 3)
+            .toUpperCase()
+        : undefined,
+  }),
+}));
+
 vi.mock('@/components/wrappers/CelebrationActions', () => ({
   useCelebrations: () => ({ celebrateSuccess: mocks.celebrate, error: mocks.showError }),
 }));
@@ -86,6 +98,34 @@ describe('EmpresaForm', () => {
     expect(payload.nome_fantasia).toBeNull();
     expect(mocks.celebrate).toHaveBeenCalledWith('Empresa cadastrada com sucesso!');
     expect(p.onSuccess).toHaveBeenCalled();
+  });
+
+  it('sugere a sigla pelo nome na criação, permite editar e envia no payload', async () => {
+    const user = userEvent.setup();
+    render(<EmpresaForm {...props()} />);
+
+    await user.type(screen.getByLabelText(/CNPJ/), '11222333000181');
+    await user.type(screen.getByLabelText(/Razão Social/), 'Zeta Comércio LTDA');
+    const sigla = screen.getByLabelText(/Sigla/) as HTMLInputElement;
+    await waitFor(() => expect(sigla.value).toBe('ZET'));
+
+    await user.clear(sigla);
+    await user.type(sigla, 'zt-9');
+    expect(sigla.value).toBe('ZT9');
+    await user.type(screen.getByLabelText(/Nome Fantasia/), 'Outro Nome');
+    expect(sigla.value).toBe('ZT9');
+
+    await user.click(screen.getByRole('button', { name: 'Cadastrar' }));
+    await waitFor(() => expect(mocks.criar).toHaveBeenCalledTimes(1));
+    expect(mocks.criar.mock.calls[0][0].sigla).toBe('ZT9');
+  });
+
+  it('não envia sigla quando em branco (mantém o padrão do banco)', async () => {
+    const user = userEvent.setup();
+    render(<EmpresaForm {...props({ empresa: { ...empresaBase, sigla: null } })} />);
+    await user.click(screen.getByRole('button', { name: 'Salvar Alterações' }));
+    await waitFor(() => expect(mocks.atualizar).toHaveBeenCalledTimes(1));
+    expect('sigla' in mocks.atualizar.mock.calls[0][0].data).toBe(false);
   });
 
   it('não envia com CNPJ e razão social vazios', async () => {
