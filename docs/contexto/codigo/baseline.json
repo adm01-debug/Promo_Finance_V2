@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "43fb88d3cfa91c8a46e19f83e32bfb9cb5b14cb1",
+  "commit": "a0511fdbfe05a60cdd3eee5d4079050ce0181744",
   "branch": "main",
-  "data_commit": "2026-12-09T09:57:51Z",
+  "data_commit": "2026-12-09T10:26:03Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "a0511fd",
+    "data": "2026-12-09",
+    "assunto": "feat: painel de observabilidade do banco (baseline de queries, RPC, exceções de índices) (#855)"
+   },
    {
     "sha": "43fb88d",
     "data": "2026-12-09",
@@ -126,14 +131,9 @@
     "sha": "811d7be",
     "data": "2026-12-08",
     "assunto": "feat(admin): painel do vigia de saúde no centro de comando de SRE (RLS nova — não mergear sem você) (#786)"
-   },
-   {
-    "sha": "abfed53",
-    "data": "2026-12-08",
-    "assunto": "feat(contas-receber): recebe a venda aprovada do Promo Champions (#776)"
    }
   ],
-  "arquivos_mudados_7d": 1498,
+  "arquivos_mudados_7d": 1509,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 184
+    "mudancas": 185
    },
    {
     "pasta": "src/pages/tributario",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 170
+    "mudancas": 174
    },
    {
     "pasta": "src/components/ui",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 122
+    "mudancas": 123
    },
    {
     "pasta": "src/components/tributario",
@@ -219,19 +219,19 @@
    },
    {
     "arquivo": "supabase/config.toml",
-    "mudancas": 11
+    "mudancas": 12
    },
    {
     "arquivo": "supabase/functions/_shared/contract-coverage_test.ts",
     "mudancas": 10
    },
    {
-    "arquivo": "supabase/functions/asaas-webhook/index.ts",
+    "arquivo": "src/pages/AdminTelemetria.tsx",
     "mudancas": 9
    },
    {
-    "arquivo": "docs/receitafederal/PLANO_100_ETAPAS_RT_RFB.md",
-    "mudancas": 8
+    "arquivo": "supabase/functions/asaas-webhook/index.ts",
+    "mudancas": 9
    },
    {
     "arquivo": "env.manifest.json",
@@ -246,12 +246,16 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/pages/AdminTelemetria.tsx",
+    "arquivo": "supabase/functions/_shared/testing/contracts.registry.ts",
     "mudancas": 8
    },
    {
     "arquivo": "supabase/functions/n8n-callback/index.ts",
     "mudancas": 8
+   },
+   {
+    "arquivo": "docs/receitafederal/PLANO_100_ETAPAS_RT_RFB.md",
+    "mudancas": 7
    },
    {
     "arquivo": "docs/receitafederal/PLANO_CONFORMIDADE_RT_RECEITAFEDERAL_100_ETAPAS.md",
@@ -275,10 +279,6 @@
    },
    {
     "arquivo": "src/lib/tributario/catalogos/cclasstrib.ts",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "supabase/functions/_shared/testing/contracts.registry.ts",
     "mudancas": 7
    },
    {
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4930,
-  "arquivos_codigo": 3162,
-  "linhas_codigo": 549670,
+  "arquivos_total": 4941,
+  "arquivos_codigo": 3172,
+  "linhas_codigo": 552073,
   "rotas": 133,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
   "modulos": 136,
-  "componentes": 1069,
-  "hooks": 330,
-  "edge_functions": 118,
+  "componentes": 1072,
+  "hooks": 331,
+  "edge_functions": 119,
   "tabelas": 338,
-  "migrations": 1216,
+  "migrations": 1217,
   "cron_jobs": 35,
-  "testes": 879,
+  "testes": 882,
   "workflows": 20,
   "scripts": 134,
   "docs_md": 245
@@ -695,8 +695,8 @@
    "linhas": 190
   },
   "src/components": {
-   "arquivos": 1193,
-   "linhas": 196772
+   "arquivos": 1197,
+   "linhas": 197825
   },
   "src/config": {
    "arquivos": 3,
@@ -707,8 +707,8 @@
    "linhas": 712
   },
   "src/hooks": {
-   "arquivos": 448,
-   "linhas": 64881
+   "arquivos": 449,
+   "linhas": 65089
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -719,8 +719,8 @@
    "linhas": 20884
   },
   "src/lib": {
-   "arquivos": 553,
-   "linhas": 77649
+   "arquivos": 555,
+   "linhas": 78252
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -728,7 +728,7 @@
   },
   "src/pages": {
    "arquivos": 318,
-   "linhas": 52523
+   "linhas": 52538
   },
   "src/routes": {
    "arquivos": 19,
@@ -743,8 +743,8 @@
    "linhas": 1096
   },
   "supabase/functions": {
-   "arquivos": 364,
-   "linhas": 71972
+   "arquivos": 367,
+   "linhas": 72496
   },
   "supabase/tests": {
    "arquivos": 2,

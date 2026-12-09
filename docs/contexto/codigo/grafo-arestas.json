@@ -813,6 +813,17 @@
    "src/components/ui/card.tsx",
    "src/lib/supabase-dynamic.ts"
   ],
+  "src/components/admin/telemetry/BaselineQueriesPanel.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/components/ui/table.tsx",
+   "src/hooks/useObservabilidadeBanco.ts",
+   "src/hooks/useSlowQueryAlerts.ts",
+   "src/lib/observabilidade-banco.ts"
+  ],
   "src/components/admin/telemetry/CatalogosTributariosHealthPanel.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -842,6 +853,17 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/hooks/useCronJobLogs.ts"
+  ],
+  "src/components/admin/telemetry/IndicesExcecoesPanel.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/components/ui/table.tsx",
+   "src/components/ui/textarea.tsx",
+   "src/hooks/useObservabilidadeBanco.ts",
+   "src/lib/observabilidade-banco.ts"
   ],
   "src/components/admin/telemetry/IntegrityAlertsPanel.tsx": [
    "src/components/ui/badge.tsx",
@@ -902,6 +924,17 @@
    "src/components/ui/input.tsx",
    "src/components/ui/tooltip.tsx",
    "src/lib/supabase-dynamic.ts"
+  ],
+  "src/components/admin/telemetry/RpcMetricsPanel.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/select.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/components/ui/table.tsx",
+   "src/hooks/useObservabilidadeBanco.ts",
+   "src/hooks/useSlowQueryAlerts.ts",
+   "src/lib/observabilidade-banco.ts"
   ],
   "src/components/admin/telemetry/RuntimeErrorsPanel.tsx": [
    "src/components/ui/badge.tsx",
@@ -8395,6 +8428,10 @@
    "src/components/tributario/dashboard/nf-ocr/nfOcr.utils.ts",
    "src/integrations/supabase/client.ts"
   ],
+  "src/hooks/useObservabilidadeBanco.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/observabilidade-banco.ts"
+  ],
   "src/hooks/useOnboardingProgress.ts": [
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts",
@@ -9804,10 +9841,12 @@
   ],
   "src/pages/AdminTelemetria.tsx": [
    "src/components/admin/telemetry/AcessosSuspeitosPanel.tsx",
+   "src/components/admin/telemetry/BaselineQueriesPanel.tsx",
    "src/components/admin/telemetry/CatalogosTributariosHealthPanel.tsx",
    "src/components/admin/telemetry/CatalogosTributariosHistoryPanel.tsx",
    "src/components/admin/telemetry/CoberturaFiscalUFPanel.tsx",
    "src/components/admin/telemetry/CronJobLogsPanel.tsx",
+   "src/components/admin/telemetry/IndicesExcecoesPanel.tsx",
    "src/components/admin/telemetry/IntegrityAlertsPanel.tsx",
    "src/components/admin/telemetry/PerformanceAlertsPanel.tsx",
    "src/components/admin/telemetry/PerformanceAlertsWeeklyTrend.tsx",
@@ -9815,6 +9854,7 @@
    "src/components/admin/telemetry/RegrasAlertaPanel.tsx",
    "src/components/admin/telemetry/RetentionHistoryPanel.tsx",
    "src/components/admin/telemetry/RetentionPoliciesPanel.tsx",
+   "src/components/admin/telemetry/RpcMetricsPanel.tsx",
    "src/components/admin/telemetry/RuntimeErrorsPanel.tsx",
    "src/components/admin/telemetry/SlowQueryAlertsPanel.tsx",
    "src/components/admin/telemetry/TelemetriaFilters.tsx",
@@ -13394,6 +13434,18 @@
    "supabase/functions/_shared/observability.ts",
    "supabase/functions/_shared/resilience.ts",
    "supabase/functions/_shared/validation.ts"
+  ],
+  "supabase/functions/observabilidade-banco/index.ts": [
+   "supabase/functions/_shared/auth-guard.ts",
+   "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/edge-observability.ts",
+   "supabase/functions/_shared/http-errors.ts",
+   "supabase/functions/_shared/observability.ts",
+   "supabase/functions/_shared/validation.ts",
+   "supabase/functions/observabilidade-banco/schema.ts"
+  ],
+  "supabase/functions/observabilidade-banco/schema.ts": [
+   "supabase/functions/_shared/zod.ts"
   ],
   "supabase/functions/open-finance/index.ts": [
    "supabase/functions/_shared/auth-guard.ts",

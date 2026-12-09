@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "43fb88d3cfa91c8a46e19f83e32bfb9cb5b14cb1",
+  "sha": "a0511fdbfe05a60cdd3eee5d4079050ce0181744",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-09 10:16 UTC",
-  "files_total": 4964,
-  "code_files": 4465,
-  "code_lines": 638733
+  "generated_at": "2026-12-09 10:58 UTC",
+  "files_total": 4975,
+  "code_files": 4476,
+  "code_lines": 641159
  },
  "version": "1.3.2",
- "facts_hash": "0e60f2a02f6c402e",
+ "facts_hash": "f7b96b110b45abd0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -341,9 +341,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1623,
-   ".tsx": 1395,
-   ".sql": 1302,
+   ".ts": 1629,
+   ".tsx": 1399,
+   ".sql": 1303,
    ".mjs": 83,
    ".py": 46,
    ".js": 16,
@@ -57314,6 +57314,7 @@
    "supabase/migrations/20261214100000_promo_eventos.sql",
    "supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql",
    "supabase/migrations/20261214100200_revoga_execute_confirmar_conciliacao.sql",
+   "supabase/migrations/20261214100400_compare_pg_stat_baseline_admin_painel.sql",
    "supabase/migrations/20261214100500_registrar_evento_cobranca_escopo_empresa.sql",
    "supabase/migrations/20261214110000_copia_dispositivos_conhecidos_para_user_devices.sql",
    "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql",
@@ -66851,6 +66852,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "compare_pg_stat_baseline",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261214100400_compare_pg_stat_baseline_admin_painel.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "compare_pg_stat_baseline",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261214100400_compare_pg_stat_baseline_admin_painel.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "registrar_evento_cobranca",
     "objkind": "function",
     "roles": "PUBLIC, anon",
@@ -69557,7 +69574,9 @@
      "empresas",
      "frontend_error_logs",
      "frontend_performance_logs",
+     "indices_uso_excecoes",
      "profiles",
+     "rpc_observability_metrics",
      "runtime_error_logs",
      "slow_query_alerts",
      "user_empresas",
@@ -69572,15 +69591,17 @@
      "vw_saldos_contas"
     ],
     "invokes_transitive": [
+     "observabilidade-banco",
      "sso-callback",
      "sso-logout"
     ],
     "rpc_transitive": [
+     "compare_pg_stat_baseline",
      "get_catalogos_tributarios_history",
      "registrar_auditoria_config",
      "resolve_integrity_alert"
     ],
-    "deps_count": 93
+    "deps_count": 98
    },
    {
     "path": "/alertas",
@@ -73122,6 +73143,31 @@
     "idempotency": false
    },
    {
+    "name": "observabilidade-banco",
+    "file": "supabase/functions/observabilidade-banco/index.ts",
+    "methods": [
+     "OPTIONS"
+    ],
+    "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
+    "tables": [
+     "edge_function_logs",
+     "index_usage_snapshots",
+     "indices_uso_excecoes",
+     "integration_secrets",
+     "pg_stat_statements_baseline",
+     "user_empresas",
+     "user_roles"
+    ],
+    "env": [],
+    "external": [],
+    "invokes": [],
+    "doc": "",
+    "errors": [],
+    "side_effects": [],
+    "webhook_events": [],
+    "idempotency": true
+   },
+   {
     "name": "open-finance",
     "file": "supabase/functions/open-finance/index.ts",
     "methods": [
@@ -76032,7 +76078,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1196,
+  "components_count": 1200,
   "hooks": [
    {
     "name": "useContacts",
@@ -77617,6 +77663,38 @@
    {
     "name": "useExcluirNotaFiscalOCR",
     "file": "src/hooks/useNotasFiscaisOCRGestao.ts"
+   },
+   {
+    "name": "useBaselinesPgss",
+    "file": "src/hooks/useObservabilidadeBanco.ts"
+   },
+   {
+    "name": "useCapturarBaseline",
+    "file": "src/hooks/useObservabilidadeBanco.ts"
+   },
+   {
+    "name": "useCompararBaseline",
+    "file": "src/hooks/useObservabilidadeBanco.ts"
+   },
+   {
+    "name": "useMetricasRpc",
+    "file": "src/hooks/useObservabilidadeBanco.ts"
+   },
+   {
+    "name": "useExecutarRpc",
+    "file": "src/hooks/useObservabilidadeBanco.ts"
+   },
+   {
+    "name": "useExcecoesIndices",
+    "file": "src/hooks/useObservabilidadeBanco.ts"
+   },
+   {
+    "name": "useGateIndices",
+    "file": "src/hooks/useObservabilidadeBanco.ts"
+   },
+   {
+    "name": "useRegistrarExcecaoIndice",
+    "file": "src/hooks/useObservabilidadeBanco.ts"
    },
    {
     "name": "useOnboardingProgress",
@@ -79569,8 +79647,8 @@
   },
   {
    "module": "src/components",
-   "files": 1193,
-   "lines": 197965,
+   "files": 1197,
+   "lines": 199022,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -79861,8 +79939,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 448,
-   "lines": 65329,
+   "files": 449,
+   "lines": 65538,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -79951,6 +80029,7 @@
     "historico_score_saude",
     "incentivos_fiscais",
     "index_usage_snapshots",
+    "indices_uso_excecoes",
     "integrity_alerts",
     "ip_whitelist",
     "kpis_operacionais",
@@ -80005,6 +80084,7 @@
     "retencoes_fonte",
     "risk_rules",
     "role_permissions",
+    "rpc_observability_metrics",
     "runtime_error_logs",
     "saved_filter_subscriptions",
     "saved_filters",
@@ -80239,8 +80319,8 @@
   },
   {
    "module": "src/lib",
-   "files": 553,
-   "lines": 78202,
+   "files": 555,
+   "lines": 78807,
    "tables": [
     "a",
     "aliquotas_interestaduais",
@@ -80408,6 +80488,7 @@
     "src/lib/navigation-intent.ts",
     "src/lib/navigation.ts",
     "src/lib/notify.ts",
+    "src/lib/observabilidade-banco.ts",
     "src/lib/ofx-parser.ts",
     "src/lib/open-external.ts",
     "src/lib/optimistic-lock.ts",
@@ -80441,14 +80522,13 @@
     "src/lib/sso-error-messages.ts",
     "src/lib/sso-logout-url.ts",
     "src/lib/sso-slo-audit.ts",
-    "src/lib/sso-slo-state.ts",
-    "src/lib/sso-sync.ts"
+    "src/lib/sso-slo-state.ts"
    ]
   },
   {
    "module": "src/pages",
    "files": 318,
-   "lines": 52841,
+   "lines": 52856,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -80832,8 +80912,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 364,
-   "lines": 72336,
+   "files": 367,
+   "lines": 72863,
    "tables": [
     "acoes_recomendadas",
     "alertas",
@@ -80904,6 +80984,8 @@
     "historico_cobranca_whatsapp",
     "historico_relatorios",
     "historico_score_saude",
+    "index_usage_snapshots",
+    "indices_uso_excecoes",
     "integration_secrets",
     "lancamentos_contabeis",
     "metas_financeiras",
@@ -80922,6 +81004,7 @@
     "overlay_rejeicoes_auditoria",
     "partidas_contabeis",
     "performance_alerts",
+    "pg_stat_statements_baseline",
     "plano_contas",
     "profiles",
     "protocolos_st_ncms",
@@ -81109,8 +81192,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1216,
-   "lines": 97266,
+   "files": 1217,
+   "lines": 97279,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -82699,7 +82782,16 @@
    },
    "index_usage_snapshots": {
     "select": [
-     "src/hooks/useIndexUsage.ts"
+     "src/hooks/useIndexUsage.ts",
+     "supabase/functions/observabilidade-banco/index.ts"
+    ]
+   },
+   "indices_uso_excecoes": {
+    "select": [
+     "src/hooks/useObservabilidadeBanco.ts"
+    ],
+    "insert": [
+     "supabase/functions/observabilidade-banco/index.ts"
     ]
    },
    "integration_secrets": {
@@ -83070,6 +83162,11 @@
     "select": [
      "src/components/admin/GerenciadorPermissoes.tsx",
      "src/hooks/usePermissions.ts"
+    ]
+   },
+   "pg_stat_statements_baseline": {
+    "select": [
+     "supabase/functions/observabilidade-banco/index.ts"
     ]
    },
    "pix_templates": {
@@ -83474,6 +83571,11 @@
     ],
     "insert": [
      "src/components/admin/GerenciadorPermissoes.tsx"
+    ]
+   },
+   "rpc_observability_metrics": {
+    "select": [
+     "src/hooks/useObservabilidadeBanco.ts"
     ]
    },
    "runtime_error_logs": {
@@ -84949,6 +85051,13 @@
     "size_bytes",
     "table_name"
    ],
+   "indices_uso_excecoes": [
+    "created_at",
+    "id",
+    "index_name",
+    "justificativa",
+    "motivo"
+   ],
    "integration_secrets": [
     "chave",
     "nome",
@@ -85208,6 +85317,11 @@
    "performance_alerts": [
     "id"
    ],
+   "pg_stat_statements_baseline": [
+    "captured_at",
+    "id",
+    "label"
+   ],
    "pix_templates": [
     "ativo",
     "id",
@@ -85366,6 +85480,14 @@
     "id",
     "permission_id",
     "role"
+   ],
+   "rpc_observability_metrics": [
+    "called_at",
+    "duration_ms",
+    "error_message",
+    "error_sqlstate",
+    "function_name",
+    "success"
    ],
    "runtime_error_logs": [
     "error_message",
@@ -86240,6 +86362,9 @@
     "src/hooks/useBlingNFe.ts",
     "src/hooks/useCancelamentoNFe.ts"
    ],
+   "capture_pg_stat_statements_baseline": [
+    "supabase/functions/observabilidade-banco/index.ts"
+   ],
    "certificado_get_password": [
     "supabase/functions/_shared/sefaz/pfx.ts"
    ],
@@ -86254,6 +86379,9 @@
    ],
    "cnpja_check_rate_limit": [
     "supabase/functions/cnpja-lookup/index.ts"
+   ],
+   "compare_pg_stat_baseline": [
+    "src/hooks/useObservabilidadeBanco.ts"
    ],
    "confirmar_envio_cobranca": [
     "src/hooks/useReguaCobranca.ts"
@@ -86287,6 +86415,9 @@
    ],
    "fn_indices_contabeis": [
     "src/hooks/useIndicesContabeis.ts"
+   ],
+   "gate_34_indices_nao_utilizados": [
+    "supabase/functions/observabilidade-banco/index.ts"
    ],
    "generate_reconciliation_suggestions": [
     "supabase/functions/asaas-proxy/index.ts"
@@ -86438,6 +86569,9 @@
    ],
    "resolver_bloqueio_duplicidade": [
     "src/pages/bloqueios-duplicidade/useResolverBloqueio.ts"
+   ],
+   "run_observability_rpc": [
+    "supabase/functions/observabilidade-banco/index.ts"
    ],
    "salvar_nfe_autorizada": [
     "supabase/functions/guardar-xml-nfe-autorizada/index.ts"
@@ -86624,6 +86758,9 @@
    ],
    "notify-saved-filter": [
     "src/hooks/saved-filter-alerts/useEntitySavedFilterAlerts.ts"
+   ],
+   "observabilidade-banco": [
+    "src/hooks/useObservabilidadeBanco.ts"
    ],
    "open-finance": [
     "src/hooks/useOpenFinance.ts"
@@ -87097,7 +87234,6 @@
    "frontend_error_logs_2026_11",
    "frontend_error_logs_default",
    "frontend_error_silence_digest_log",
-   "indices_uso_excecoes",
    "job",
    "job_run_details",
    "mfa_sessions",
@@ -87106,11 +87242,9 @@
    "pagamento_solicitado_parcelas",
    "papeis_alcada_pagamento",
    "password_reset_tokens",
-   "pg_stat_statements_baseline",
    "protocolos_st",
    "regras_tarefa",
    "retencao_politicas",
-   "rpc_observability_metrics",
    "sessoes_conciliacao",
    "slo_metrics_diarias",
    "tarefa_anexos",
@@ -88349,6 +88483,62 @@
     "name": "Schema",
     "kind": "object",
     "body": "{ sourceRef: z.string().optional(), filterName: z.string().min(1), title: z.string().min(1), body: z.string(), channels: z.object({ inapp: z.boolean().optional(), email: z.boolean().optional(), push: z.boolean().optional(), }), metadata: z.record(z.any()).optional(), url: z.string().optional(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/observabilidade-banco/schema.ts",
+    "name": "RotuloBaseline",
+    "kind": "string",
+    "body": "",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/observabilidade-banco/schema.ts",
+    "name": "CapturarBaselineSchema",
+    "kind": "object",
+    "body": "{ acao: z.literal('capturar_baseline'), label: RotuloBaseline }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/observabilidade-banco/schema.ts",
+    "name": "ListarBaselinesSchema",
+    "kind": "object",
+    "body": "{ acao: z.literal('listar_baselines') }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/observabilidade-banco/schema.ts",
+    "name": "ExecutarRpcSchema",
+    "kind": "object",
+    "body": "{ acao: z.literal('executar_rpc'), funcao: z.enum(FUNCOES_RPC_PERMITIDAS) }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/observabilidade-banco/schema.ts",
+    "name": "GateIndicesSchema",
+    "kind": "object",
+    "body": "{ acao: z.literal('gate_indices'), min_dias: z.number().int().min(1).max(365).default(30), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/observabilidade-banco/schema.ts",
+    "name": "RegistrarExcecaoSchema",
+    "kind": "object",
+    "body": "{ acao: z.literal('registrar_excecao'), index_name: z .string() .trim() .regex(/^[a-z_][a-z0-9_$]{0,62}$/, 'Nome de índice inválido'), motivo: z.string().trim().min(3).max(120), justificativa: z.string().trim().min(10).max(1000), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/observabilidade-banco/schema.ts",
+    "name": "RequestSchema",
+    "kind": "discriminatedUnion",
+    "body": "'acao', [ CapturarBaselineSchema, ListarBaselinesSchema, ExecutarRpcSchema, GateIndicesSchema, RegistrarExcecaoSchema, ]",
     "refines": [],
     "chain": []
    },
@@ -89649,6 +89839,11 @@
     "values": "'notas-fiscais-locais'"
    },
    {
+    "file": "src/hooks/useObservabilidadeBanco.ts",
+    "name": "OBS_BANCO_KEY",
+    "values": "'obs-banco'"
+   },
+   {
     "file": "src/hooks/usePagamentosRecorrentes.ts",
     "name": "FrequenciaPagamento",
     "values": "semanal | quinzenal | mensal | bimestral | trimestral | semestral | anual"
@@ -89867,6 +90062,11 @@
     "file": "src/lib/manutencao-banco.ts",
     "name": "JOBS_MANUTENCAO",
     "values": "'daily_cleanup', 'admin_drop_old_partitions', 'admin_backfill_empresa_id',"
+   },
+   {
+    "file": "src/lib/observabilidade-banco.ts",
+    "name": "FUNCOES_RPC_PERMITIDAS",
+    "values": "'monitor_table_bloat', 'snapshot_table_bloat', 'refresh_performance_alerts_weekly', 'sefaz_run_observability_checks', 'capture_slow_queries',"
    },
    {
     "file": "src/lib/plano-contas-csv-importer.ts",
@@ -90647,6 +90847,11 @@
     "file": "supabase/functions/executar-regua-cobranca/domain.ts",
     "name": "CANAIS_REGUA",
     "values": "'email', 'whatsapp', 'sms', 'telefone'"
+   },
+   {
+    "file": "supabase/functions/observabilidade-banco/schema.ts",
+    "name": "FUNCOES_RPC_PERMITIDAS",
+    "values": "'monitor_table_bloat', 'snapshot_table_bloat', 'refresh_performance_alerts_weekly', 'sefaz_run_observability_checks', 'capture_slow_queries',"
    },
    {
     "file": "supabase/functions/sync-aliquota-referencia/montar.ts",
@@ -93640,6 +93845,22 @@
    {
     "file": "src/hooks/useNotasFiscaisOCRGestao.ts",
     "msg": "Erro ao excluir NF: ${e.message}"
+   },
+   {
+    "file": "src/hooks/useObservabilidadeBanco.ts",
+    "msg": "A execução falhou"
+   },
+   {
+    "file": "src/hooks/useObservabilidadeBanco.ts",
+    "msg": "Não foi possível capturar a baseline"
+   },
+   {
+    "file": "src/hooks/useObservabilidadeBanco.ts",
+    "msg": "Não foi possível comparar com a baseline"
+   },
+   {
+    "file": "src/hooks/useObservabilidadeBanco.ts",
+    "msg": "Não foi possível registrar a exceção"
    },
    {
     "file": "src/hooks/useOpenFinance.ts",
@@ -97102,6 +97323,10 @@
     "text": "* Exclui uma NF processada por OCR (RLS: somente admin). */"
    },
    {
+    "file": "src/hooks/useObservabilidadeBanco.ts",
+    "text": "* Dados do painel de observabilidade do banco (somente admin)."
+   },
+   {
     "file": "src/hooks/useOportunidadesElisao.ts",
     "text": "(seletor do HistoricoTab -> atualizarStatus), e apagar por id apenas"
    },
@@ -97444,6 +97669,10 @@
    {
     "file": "src/lib/navigation.ts",
     "text": "alcança o fluxo público igual a /convite/x e o token não pode vazar"
+   },
+   {
+    "file": "src/lib/observabilidade-banco.ts",
+    "text": "falha rápida não pode \"melhorar\" a latência); a taxa de erro usa todas."
    },
    {
     "file": "src/lib/open-external.ts",
@@ -99924,6 +100153,10 @@
    {
     "file": "supabase/functions/notify-saved-filter/index.ts",
     "text": "- A chave do Resend não pode vazar para o navegador."
+   },
+   {
+    "file": "supabase/functions/observabilidade-banco/index.ts",
+    "text": "* Máximo de capturas devolvidas em `listar_baselines`. */"
    },
    {
     "file": "supabase/functions/overlay-rejeicoes-auditoria/index.ts",
@@ -115133,6 +115366,11 @@
     "value": "'urn:ietf:params:scim:schemas:core:2.0:ServiceProviderConfig'"
    },
    {
+    "file": "src/components/admin/telemetry/IndicesExcecoesPanel.tsx",
+    "name": "MIN_DIAS",
+    "value": "30"
+   },
+   {
     "file": "src/components/bling/ProdutoCclasstribDialog.tsx",
     "name": "LIMITE_OPCOES",
     "value": "200"
@@ -115501,6 +115739,11 @@
     "file": "src/hooks/useNotasFiscaisOCRGestao.ts",
     "name": "SEM_PERMISSAO",
     "value": "'Sem permissão para esta operação ou nota não encontrada'"
+   },
+   {
+    "file": "src/hooks/useObservabilidadeBanco.ts",
+    "name": "LIMITE_METRICAS_RPC",
+    "value": "1000"
    },
    {
     "file": "src/hooks/usePreValidacaoSped.ts",
@@ -117076,6 +117319,11 @@
     "file": "supabase/functions/notify-saved-filter/index.ts",
     "name": "RESEND_TIMEOUT_MS",
     "value": "10000"
+   },
+   {
+    "file": "supabase/functions/observabilidade-banco/index.ts",
+    "name": "LIMITE_BASELINES",
+    "value": "20"
    },
    {
     "file": "supabase/functions/receber-venda-aprovada/index.ts",
@@ -134912,6 +135160,30 @@
     "body": "valid: boolean; type: 'cpf' | 'cnpj' | null; message?: string;"
    },
    {
+    "file": "src/lib/observabilidade-banco.ts",
+    "name": "taxaErro",
+    "params": "total: number, falhas: number",
+    "body": "if (!(total > 0)) return 0; return Math.min(1, Math.max(0, falhas / total));"
+   },
+   {
+    "file": "src/lib/observabilidade-banco.ts",
+    "name": "rankearRegressoes",
+    "params": "linhas: readonly LinhaComparacaoBaseline[], opcoes: { minChamadas?: number; minDeltaPct?: number; limite?: number } = {}",
+    "body": "const minChamadas = opcoes.minChamadas ?? 5; const minDeltaPct = opcoes.minDeltaPct ?? 20; const limite = opcoes.limite ?? 10; const regressoes: RegressaoQuery[] = []; for (const l of linhas) { const baselineMean = num(l.baseline_mean_ms); const currentMean = num(l.current_mean_ms); const currentCalls = num(l.current_calls); const baselineCalls = num(l.baseline_calls); if (baselineMean <= 0 || currentCalls < minChamadas) continue; const delta = l.mean_delta_pct !== null && l.mean_delta_pct !== u …"
+   },
+   {
+    "file": "src/lib/observabilidade-banco.ts",
+    "name": "validarRotuloBaseline",
+    "params": "rotulo: string",
+    "body": "const t = rotulo.trim(); if (t.length < 3) return 'Informe um rótulo com pelo menos 3 caracteres.'; if (t.length > 64) return 'O rótulo pode ter no máximo 64 caracteres.'; if (!/^[\\p{L}\\p{N} _.:\\-/]+$/u.test(t)) { return 'Use apenas letras, números, espaço e . _ : - /'; } return null;"
+   },
+   {
+    "file": "src/lib/observabilidade-banco.ts",
+    "name": "validarExcecaoIndice",
+    "params": "entrada: { index_name: string; motivo: string; justificativa: string; }",
+    "body": "const erros: ErrosExcecaoIndice = {}; if (!NOME_INDICE.test(entrada.index_name.trim())) { erros.index_name = 'Nome de índice inválido (minúsculas, números e _, até 63 caracteres).'; } if (entrada.motivo.trim().length < 3) erros.motivo = 'Informe o motivo (mín. 3 caracteres).'; else if (entrada.motivo.trim().length > 120) erros.motivo = 'Motivo: máximo 120 caracteres.'; if (entrada.justificativa.trim().length < 10) { erros.justificativa = 'Explique a justificativa (mín. 10 caracteres).'; } else i …"
+   },
+   {
     "file": "src/lib/pdf-layout.ts",
     "name": "applyPdfLayout",
     "params": "doc: jsPDF, opts: PdfLayoutOptions",
@@ -137520,6 +137792,10 @@
     "line": "transition={{ delay: i * 0.05 }}"
    },
    {
+    "file": "src/components/admin/telemetry/BaselineQueriesPanel.tsx",
+    "line": "(média ≥ 20% pior, ao menos 5 chamadas agora; ordenadas pelo tempo extra acumulado)"
+   },
+   {
     "file": "src/components/alertas/AlertaComponents.tsx",
     "line": "transition={{ delay: 0.3 + i * 0.1 }}"
    },
@@ -138282,6 +138558,10 @@
    {
     "file": "src/lib/import-checkpoint.ts",
     "line": "if (parsed.total && total && Math.abs(parsed.total - total) > Math.max(5, total * 0.05)) {"
+   },
+   {
+    "file": "src/lib/observabilidade-banco.ts",
+    "line": "* evita que uma query rara com +500% passe à frente de uma quente com +80%."
    },
    {
     "file": "src/lib/pdf-layout.ts",
@@ -140356,6 +140636,82 @@
    {
     "file": "src/components/admin/telemetry/__tests__/IntegrityAlertsPanel.test.tsx",
     "name": "resolve alerta com p_alert_id"
+   },
+   {
+    "file": "src/components/admin/telemetry/__tests__/ObservabilidadeBancoPanels.test.tsx",
+    "name": "BaselineQueriesPanel"
+   },
+   {
+    "file": "src/components/admin/telemetry/__tests__/ObservabilidadeBancoPanels.test.tsx",
+    "name": "mostra estado vazio sem baselines"
+   },
+   {
+    "file": "src/components/admin/telemetry/__tests__/ObservabilidadeBancoPanels.test.tsx",
+    "name": "valida o rótulo antes de capturar"
+   },
+   {
+    "file": "src/components/admin/telemetry/__tests__/ObservabilidadeBancoPanels.test.tsx",
+    "name": "captura com o rótulo aparado"
+   },
+   {
+    "file": "src/components/admin/telemetry/__tests__/ObservabilidadeBancoPanels.test.tsx",
+    "name": "lista baselines e compara a escolhida com o estado atual"
+   },
+   {
+    "file": "src/components/admin/telemetry/__tests__/ObservabilidadeBancoPanels.test.tsx",
+    "name": "exibe as regressões ordenadas pelo impacto"
+   },
+   {
+    "file": "src/components/admin/telemetry/__tests__/ObservabilidadeBancoPanels.test.tsx",
+    "name": "mostra o erro da comparação"
+   },
+   {
+    "file": "src/components/admin/telemetry/__tests__/ObservabilidadeBancoPanels.test.tsx",
+    "name": "RpcMetricsPanel"
+   },
+   {
+    "file": "src/components/admin/telemetry/__tests__/ObservabilidadeBancoPanels.test.tsx",
+    "name": "mostra estado vazio sem chamadas"
+   },
+   {
+    "file": "src/components/admin/telemetry/__tests__/ObservabilidadeBancoPanels.test.tsx",
+    "name": "resume por função com p50/p95, taxa de erro e últimas falhas"
+   },
+   {
+    "file": "src/components/admin/telemetry/__tests__/ObservabilidadeBancoPanels.test.tsx",
+    "name": "executa a função escolhida da lista permitida"
+   },
+   {
+    "file": "src/components/admin/telemetry/__tests__/ObservabilidadeBancoPanels.test.tsx",
+    "name": "avisa quando a janela é parcial"
+   },
+   {
+    "file": "src/components/admin/telemetry/__tests__/ObservabilidadeBancoPanels.test.tsx",
+    "name": "IndicesExcecoesPanel"
+   },
+   {
+    "file": "src/components/admin/telemetry/__tests__/ObservabilidadeBancoPanels.test.tsx",
+    "name": "mostra vazio para gate e exceções"
+   },
+   {
+    "file": "src/components/admin/telemetry/__tests__/ObservabilidadeBancoPanels.test.tsx",
+    "name": "lista índices ociosos e preenche o formulário ao justificar"
+   },
+   {
+    "file": "src/components/admin/telemetry/__tests__/ObservabilidadeBancoPanels.test.tsx",
+    "name": "bloqueia o envio com campos inválidos"
+   },
+   {
+    "file": "src/components/admin/telemetry/__tests__/ObservabilidadeBancoPanels.test.tsx",
+    "name": "registra a exceção com os dados aparados"
+   },
+   {
+    "file": "src/components/admin/telemetry/__tests__/ObservabilidadeBancoPanels.test.tsx",
+    "name": "lista as exceções existentes"
+   },
+   {
+    "file": "src/components/admin/telemetry/__tests__/ObservabilidadeBancoPanels.test.tsx",
+    "name": "mostra falha do gate"
    },
    {
     "file": "src/components/admin/telemetry/__tests__/PerformanceMetrics.test.tsx",
@@ -152994,6 +153350,126 @@
     "name": "guarda recusando (trabalho não salvo) não navega"
    },
    {
+    "file": "src/lib/__tests__/observabilidade-banco.test.ts",
+    "name": "percentil"
+   },
+   {
+    "file": "src/lib/__tests__/observabilidade-banco.test.ts",
+    "name": "interpola como percentile_cont"
+   },
+   {
+    "file": "src/lib/__tests__/observabilidade-banco.test.ts",
+    "name": "não depende da ordem de entrada nem muta o array"
+   },
+   {
+    "file": "src/lib/__tests__/observabilidade-banco.test.ts",
+    "name": "devolve null sem amostras e ignora valores não finitos"
+   },
+   {
+    "file": "src/lib/__tests__/observabilidade-banco.test.ts",
+    "name": "limita p fora de 0..100"
+   },
+   {
+    "file": "src/lib/__tests__/observabilidade-banco.test.ts",
+    "name": "taxaErro / deltaPercentual"
+   },
+   {
+    "file": "src/lib/__tests__/observabilidade-banco.test.ts",
+    "name": "taxa de erro nunca é NaN"
+   },
+   {
+    "file": "src/lib/__tests__/observabilidade-banco.test.ts",
+    "name": "delta é null quando a base não permite calcular"
+   },
+   {
+    "file": "src/lib/__tests__/observabilidade-banco.test.ts",
+    "name": "resumirMetricasRpc"
+   },
+   {
+    "file": "src/lib/__tests__/observabilidade-banco.test.ts",
+    "name": "calcula p50/p95 só com sucessos e taxa de erro com todas as chamadas"
+   },
+   {
+    "file": "src/lib/__tests__/observabilidade-banco.test.ts",
+    "name": "lista as falhas mais recentes primeiro, limitadas"
+   },
+   {
+    "file": "src/lib/__tests__/observabilidade-banco.test.ts",
+    "name": "ordena por p95 decrescente e deixa quem só falhou por último"
+   },
+   {
+    "file": "src/lib/__tests__/observabilidade-banco.test.ts",
+    "name": "informa a chamada mais recente"
+   },
+   {
+    "file": "src/lib/__tests__/observabilidade-banco.test.ts",
+    "name": "aceita duration_ms vindo como string numérica (numeric do Postgres)"
+   },
+   {
+    "file": "src/lib/__tests__/observabilidade-banco.test.ts",
+    "name": "sem métricas devolve lista vazia"
+   },
+   {
+    "file": "src/lib/__tests__/observabilidade-banco.test.ts",
+    "name": "serieTemporalRpc"
+   },
+   {
+    "file": "src/lib/__tests__/observabilidade-banco.test.ts",
+    "name": "cria baldes contínuos, incluindo os vazios, do mais antigo ao mais novo"
+   },
+   {
+    "file": "src/lib/__tests__/observabilidade-banco.test.ts",
+    "name": "descarta chamadas fora da janela"
+   },
+   {
+    "file": "src/lib/__tests__/observabilidade-banco.test.ts",
+    "name": "parâmetros inválidos não geram série"
+   },
+   {
+    "file": "src/lib/__tests__/observabilidade-banco.test.ts",
+    "name": "rankearRegressoes"
+   },
+   {
+    "file": "src/lib/__tests__/observabilidade-banco.test.ts",
+    "name": "ordena pelo tempo extra acumulado, não pelo percentual"
+   },
+   {
+    "file": "src/lib/__tests__/observabilidade-banco.test.ts",
+    "name": "ignora queries novas (sem base), com poucas chamadas ou sem piora relevante"
+   },
+   {
+    "file": "src/lib/__tests__/observabilidade-banco.test.ts",
+    "name": "calcula o delta quando o banco não o informa e aceita números como string"
+   },
+   {
+    "file": "src/lib/__tests__/observabilidade-banco.test.ts",
+    "name": "respeita limite e limiares customizados"
+   },
+   {
+    "file": "src/lib/__tests__/observabilidade-banco.test.ts",
+    "name": "validações de formulário"
+   },
+   {
+    "file": "src/lib/__tests__/observabilidade-banco.test.ts",
+    "name": "rótulo da baseline"
+   },
+   {
+    "file": "src/lib/__tests__/observabilidade-banco.test.ts",
+    "name": "exceção de índice"
+   },
+   {
+    "file": "src/lib/__tests__/observabilidade-banco.test.ts",
+    "name": "constantes e formatação"
+   },
+   {
+    "file": "src/lib/__tests__/observabilidade-banco.test.ts",
+    "name": "a lista permitida só tem funções chamáveis sem argumentos por run_observability_rpc"
+   },
+   {
+    "file": "src/lib/__tests__/observabilidade-banco.test.ts",
+    "name": "formata tamanhos"
+   },
+   {
     "file": "src/lib/__tests__/ofx-parser-xlsx-valor.test.ts",
     "name": "parseExcel — valor monetario BRL"
    },
@@ -165598,6 +166074,54 @@
     "name": "notify-performance-alert: falha ao gravar a trilha não derruba a resposta"
    },
    {
+    "file": "supabase/functions/observabilidade-banco/index.test.ts",
+    "name": "sem papel admin: 403 e nenhum acesso ao repositório"
+   },
+   {
+    "file": "supabase/functions/observabilidade-banco/index.test.ts",
+    "name": "GET é recusado com 405"
+   },
+   {
+    "file": "supabase/functions/observabilidade-banco/index.test.ts",
+    "name": "capturar_baseline devolve linhas capturadas"
+   },
+   {
+    "file": "supabase/functions/observabilidade-banco/index.test.ts",
+    "name": "executar_rpc fora da lista permitida: 422 sem executar"
+   },
+   {
+    "file": "supabase/functions/observabilidade-banco/index.test.ts",
+    "name": "executar_rpc rejeita capture_pg_stat_statements_baseline (exige rótulo): 422"
+   },
+   {
+    "file": "supabase/functions/observabilidade-banco/index.test.ts",
+    "name": "executar_rpc aceita toda a lista permitida"
+   },
+   {
+    "file": "supabase/functions/observabilidade-banco/index.test.ts",
+    "name": "executar_rpc com falha no banco: 502 com SQLSTATE"
+   },
+   {
+    "file": "supabase/functions/observabilidade-banco/index.test.ts",
+    "name": "gate_indices usa 30 dias por padrão"
+   },
+   {
+    "file": "supabase/functions/observabilidade-banco/index.test.ts",
+    "name": "registrar_excecao grava com o usuário autenticado"
+   },
+   {
+    "file": "supabase/functions/observabilidade-banco/index.test.ts",
+    "name": "registrar_excecao de índice sem histórico: 422 sem gravar"
+   },
+   {
+    "file": "supabase/functions/observabilidade-banco/index.test.ts",
+    "name": "registrar_excecao duplicada: 409"
+   },
+   {
+    "file": "supabase/functions/observabilidade-banco/index.test.ts",
+    "name": "schema: campos extras e ações desconhecidas são recusados"
+   },
+   {
     "file": "supabase/functions/processar-solicitacao-lgpd/escrita.test.ts",
     "name": "anonimização grava só colunas que existem em profiles"
    },
@@ -166948,6 +167472,10 @@
    {
     "file": "src/hooks/useNotasFiscaisLocais.ts",
     "call": "asaas"
+   },
+   {
+    "file": "src/hooks/useObservabilidadeBanco.ts",
+    "call": "invoke("
    },
    {
     "file": "src/hooks/useOpenFinance.ts",
@@ -186323,6 +186851,10 @@
     "limit": "500"
    },
    {
+    "file": "src/hooks/useObservabilidadeBanco.ts",
+    "limit": "500"
+   },
+   {
     "file": "src/hooks/useOperacoesTributaveis.ts",
     "limit": "500"
    },
@@ -186624,6 +187156,10 @@
    },
    {
     "file": "supabase/functions/monitor-health/index.ts",
+    "limit": "1"
+   },
+   {
+    "file": "supabase/functions/observabilidade-banco/index.ts",
     "limit": "1"
    },
    {
@@ -195810,6 +196346,8 @@
    "supabase/functions/notify-performance-alert/index.test.ts",
    "supabase/functions/notify-performance-alert/index.ts",
    "supabase/functions/notify-saved-filter/index.ts",
+   "supabase/functions/observabilidade-banco/index.ts",
+   "supabase/functions/observabilidade-banco/schema.ts",
    "supabase/functions/open-finance/index.ts",
    "supabase/functions/overlay-rejeicoes-auditoria/index.ts",
    "supabase/functions/prever-carga-tributaria/index.ts",
@@ -196095,6 +196633,7 @@
    "supabase/migrations/20261214100000_promo_eventos.sql",
    "supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql",
    "supabase/migrations/20261214100200_revoga_execute_confirmar_conciliacao.sql",
+   "supabase/migrations/20261214100400_compare_pg_stat_baseline_admin_painel.sql",
    "supabase/migrations/20261214100500_registrar_evento_cobranca_escopo_empresa.sql",
    "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql",
    "supabase/migrations/20261214143000_admin_gates_banco_e_manutencao.sql",
@@ -205655,6 +206194,22 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261214100200_revoga_execute_confirmar_conciliacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "compare_pg_stat_baseline",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261214100400_compare_pg_stat_baseline_admin_painel.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "compare_pg_stat_baseline",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261214100400_compare_pg_stat_baseline_admin_painel.sql"
    },
    {
     "kind": "revoke",
@@ -219512,6 +220067,16 @@
     }
    ]
   },
+  "src/components/admin/telemetry/BaselineQueriesPanel.tsx": {
+   "path": "src/components/admin/telemetry/BaselineQueriesPanel.tsx",
+   "lines": 227,
+   "exports": [
+    "function BaselineQueriesPanel"
+   ],
+   "percents": [
+    "(média ≥ 20% pior, ao menos 5 chamadas agora; ordenadas pelo tempo extra acumulado)"
+   ]
+  },
   "src/components/admin/telemetry/CatalogosTributariosHealthPanel.tsx": {
    "path": "src/components/admin/telemetry/CatalogosTributariosHealthPanel.tsx",
    "lines": 443,
@@ -219627,6 +220192,19 @@
     "function CronJobLogsPanel"
    ]
   },
+  "src/components/admin/telemetry/IndicesExcecoesPanel.tsx": {
+   "path": "src/components/admin/telemetry/IndicesExcecoesPanel.tsx",
+   "lines": 249,
+   "exports": [
+    "function IndicesExcecoesPanel"
+   ],
+   "params": [
+    {
+     "name": "MIN_DIAS",
+     "value": "30"
+    }
+   ]
+  },
   "src/components/admin/telemetry/IntegrityAlertsPanel.tsx": {
    "path": "src/components/admin/telemetry/IntegrityAlertsPanel.tsx",
    "lines": 259,
@@ -219713,6 +220291,13 @@
    "exports": [
     "interface RetencaoPoliticaStatus",
     "function RetentionPoliciesPanel"
+   ]
+  },
+  "src/components/admin/telemetry/RpcMetricsPanel.tsx": {
+   "path": "src/components/admin/telemetry/RpcMetricsPanel.tsx",
+   "lines": 295,
+   "exports": [
+    "function RpcMetricsPanel"
    ]
   },
   "src/components/admin/telemetry/RuntimeErrorsPanel.tsx": {
@@ -219842,6 +220427,37 @@
     "IntegrityAlertsPanel",
     "consulta invariantes usando os parâmetros canônicos",
     "resolve alerta com p_alert_id"
+   ]
+  },
+  "src/components/admin/telemetry/__tests__/ObservabilidadeBancoPanels.test.tsx": {
+   "path": "src/components/admin/telemetry/__tests__/ObservabilidadeBancoPanels.test.tsx",
+   "lines": 286,
+   "is_test": true,
+   "rule_comments": [
+    "de RPC e exceções de índices. Os hooks são simulados; a regra de negócio",
+    "(percentis, regressões, validação) é coberta em lib/__tests__."
+   ],
+   "doc": "Painéis de observabilidade do banco: baseline do pg_stat_statements, métricas de RPC e exceções de índices. Os hooks são simulados; a regra de negócio (percentis, regressões, validação) é coberta em lib/__tests__.",
+   "tests": [
+    "BaselineQueriesPanel",
+    "mostra estado vazio sem baselines",
+    "valida o rótulo antes de capturar",
+    "captura com o rótulo aparado",
+    "lista baselines e compara a escolhida com o estado atual",
+    "exibe as regressões ordenadas pelo impacto",
+    "mostra o erro da comparação",
+    "RpcMetricsPanel",
+    "mostra estado vazio sem chamadas",
+    "resume por função com p50/p95, taxa de erro e últimas falhas",
+    "executa a função escolhida da lista permitida",
+    "avisa quando a janela é parcial",
+    "IndicesExcecoesPanel",
+    "mostra vazio para gate e exceções",
+    "lista índices ociosos e preenche o formulário ao justificar",
+    "bloqueia o envio com campos inválidos",
+    "registra a exceção com os dados aparados",
+    "lista as exceções existentes",
+    "mostra falha do gate"
    ]
   },
   "src/components/admin/telemetry/__tests__/PerformanceMetrics.test.tsx": {
@@ -248134,6 +248750,95 @@
     "useExcluirNotaFiscalOCR"
    ]
   },
+  "src/hooks/useObservabilidadeBanco.ts": {
+   "path": "src/hooks/useObservabilidadeBanco.ts",
+   "lines": 209,
+   "exports": [
+    "const OBS_BANCO_KEY",
+    "const LIMITE_METRICAS_RPC",
+    "interface BaselinePgss",
+    "function useBaselinesPgss",
+    "function useCapturarBaseline",
+    "function useCompararBaseline",
+    "function useMetricasRpc",
+    "function useExecutarRpc",
+    "interface ExcecaoIndice",
+    "interface IndiceOcioso",
+    "function useExcecoesIndices",
+    "function useGateIndices",
+    "function useRegistrarExcecaoIndice"
+   ],
+   "tables": [
+    {
+     "table": "rpc_observability_metrics",
+     "op": "select"
+    },
+    {
+     "table": "indices_uso_excecoes",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "rpc_observability_metrics": [
+     "called_at",
+     "duration_ms",
+     "error_message",
+     "error_sqlstate",
+     "function_name",
+     "success"
+    ],
+    "indices_uso_excecoes": [
+     "created_at",
+     "id",
+     "index_name",
+     "justificativa",
+     "motivo"
+    ]
+   },
+   "rpc": [
+    "compare_pg_stat_baseline"
+   ],
+   "invokes": [
+    "observabilidade-banco"
+   ],
+   "errors": [
+    "A execução falhou",
+    "Não foi possível capturar a baseline",
+    "Não foi possível comparar com a baseline",
+    "Não foi possível registrar a exceção"
+   ],
+   "enums": [
+    {
+     "name": "OBS_BANCO_KEY",
+     "values": "'obs-banco'"
+    }
+   ],
+   "params": [
+    {
+     "name": "LIMITE_METRICAS_RPC",
+     "value": "1000"
+    }
+   ],
+   "rule_comments": [
+    "* Dados do painel de observabilidade do banco (somente admin)."
+   ],
+   "hooks": [
+    "useBaselinesPgss",
+    "useCapturarBaseline",
+    "useCompararBaseline",
+    "useMetricasRpc",
+    "useExecutarRpc",
+    "useExcecoesIndices",
+    "useGateIndices",
+    "useRegistrarExcecaoIndice"
+   ],
+   "side_effects": [
+    "invoke("
+   ],
+   "pagination": [
+    "500"
+   ]
+  },
   "src/hooks/useOnboardingProgress.ts": {
    "path": "src/hooks/useOnboardingProgress.ts",
    "lines": 128,
@@ -257811,6 +258516,65 @@
     "notify"
    ]
   },
+  "src/lib/observabilidade-banco.ts": {
+   "path": "src/lib/observabilidade-banco.ts",
+   "lines": 318,
+   "exports": [
+    "const FUNCOES_RPC_PERMITIDAS",
+    "type FuncaoRpcPermitida",
+    "function percentil",
+    "function taxaErro",
+    "function deltaPercentual",
+    "interface MetricaRpc",
+    "interface FalhaRpc",
+    "interface ResumoFuncaoRpc",
+    "function resumirMetricasRpc",
+    "interface PontoSerieRpc",
+    "function serieTemporalRpc",
+    "interface LinhaComparacaoBaseline",
+    "interface RegressaoQuery",
+    "function rankearRegressoes",
+    "function validarRotuloBaseline",
+    "interface ErrosExcecaoIndice",
+    "function validarExcecaoIndice",
+    "function formatarKb"
+   ],
+   "enums": [
+    {
+     "name": "FUNCOES_RPC_PERMITIDAS",
+     "values": "'monitor_table_bloat', 'snapshot_table_bloat', 'refresh_performance_alerts_weekly', 'sefaz_run_observability_checks', 'capture_slow_queries',"
+    }
+   ],
+   "rule_comments": [
+    "falha rápida não pode \"melhorar\" a latência); a taxa de erro usa todas."
+   ],
+   "doc": "Regras puras do painel de observabilidade do banco (baseline do pg_stat_statements, métricas de RPC e exceções de índices não utilizados). Sem I/O: tudo aqui recebe linhas já lidas do banco e devolve números/listas, para ser testado sem Supabase. Os painéis em `src/components/admin/telemetry/` só re …",
+   "calc_fns": [
+    {
+     "name": "taxaErro",
+     "params": "total: number, falhas: number",
+     "body": "if (!(total > 0)) return 0; return Math.min(1, Math.max(0, falhas / total));"
+    },
+    {
+     "name": "rankearRegressoes",
+     "params": "linhas: readonly LinhaComparacaoBaseline[], opcoes: { minChamadas?: number; minDeltaPct?: number; limite?: number } = {}",
+     "body": "const minChamadas = opcoes.minChamadas ?? 5; const minDeltaPct = opcoes.minDeltaPct ?? 20; const limite = opcoes.limite ?? 10; const regressoes: RegressaoQuery[] = []; for (const l of linhas) { const baselineMean = num(l.baseline_mean_ms); const currentMean = num(l.current_mean_ms); const currentCalls = num(l.current_calls); const baselineCalls = num(l.baseline_calls); if (baselineMean <= 0 || currentCalls < minChamadas) continue; const delta = l.mean_delta_pct !== null && l.mean_delta_pct !== u …"
+    },
+    {
+     "name": "validarRotuloBaseline",
+     "params": "rotulo: string",
+     "body": "const t = rotulo.trim(); if (t.length < 3) return 'Informe um rótulo com pelo menos 3 caracteres.'; if (t.length > 64) return 'O rótulo pode ter no máximo 64 caracteres.'; if (!/^[\\p{L}\\p{N} _.:\\-/]+$/u.test(t)) { return 'Use apenas letras, números, espaço e . _ : - /'; } return null;"
+    },
+    {
+     "name": "validarExcecaoIndice",
+     "params": "entrada: { index_name: string; motivo: string; justificativa: string; }",
+     "body": "const erros: ErrosExcecaoIndice = {}; if (!NOME_INDICE.test(entrada.index_name.trim())) { erros.index_name = 'Nome de índice inválido (minúsculas, números e _, até 63 caracteres).'; } if (entrada.motivo.trim().length < 3) erros.motivo = 'Informe o motivo (mín. 3 caracteres).'; else if (entrada.motivo.trim().length > 120) erros.motivo = 'Motivo: máximo 120 caracteres.'; if (entrada.justificativa.trim().length < 10) { erros.justificativa = 'Explique a justificativa (mín. 10 caracteres).'; } else i …"
+    }
+   ],
+   "percents": [
+    "* evita que uma query rara com +500% passe à frente de uma quente com +80%."
+   ]
+  },
   "src/lib/ofx-parser.ts": {
    "path": "src/lib/ofx-parser.ts",
    "lines": 3,
@@ -260398,6 +261162,43 @@
    ],
    "side_effects": [
     "notify"
+   ]
+  },
+  "src/lib/__tests__/observabilidade-banco.test.ts": {
+   "path": "src/lib/__tests__/observabilidade-banco.test.ts",
+   "lines": 287,
+   "is_test": true,
+   "tests": [
+    "percentil",
+    "interpola como percentile_cont",
+    "não depende da ordem de entrada nem muta o array",
+    "devolve null sem amostras e ignora valores não finitos",
+    "limita p fora de 0..100",
+    "taxaErro / deltaPercentual",
+    "taxa de erro nunca é NaN",
+    "delta é null quando a base não permite calcular",
+    "resumirMetricasRpc",
+    "calcula p50/p95 só com sucessos e taxa de erro com todas as chamadas",
+    "lista as falhas mais recentes primeiro, limitadas",
+    "ordena por p95 decrescente e deixa quem só falhou por último",
+    "informa a chamada mais recente",
+    "aceita duration_ms vindo como string numérica (numeric do Postgres)",
+    "sem métricas devolve lista vazia",
+    "serieTemporalRpc",
+    "cria baldes contínuos, incluindo os vazios, do mais antigo ao mais novo",
+    "descarta chamadas fora da janela",
+    "parâmetros inválidos não geram série",
+    "rankearRegressoes",
+    "ordena pelo tempo extra acumulado, não pelo percentual",
+    "ignora queries novas (sem base), com poucas chamadas ou sem piora relevante",
+    "calcula o delta quando o banco não o informa e aceita números como string",
+    "respeita limite e limiares customizados",
+    "validações de formulário",
+    "rótulo da baseline",
+    "exceção de índice",
+    "constantes e formatação",
+    "a lista permitida só tem funções chamáveis sem argumentos por run_observability_rpc",
+    "formata tamanhos"
    ]
   },
   "src/lib/__tests__/ofx-parser-xlsx-valor.test.ts": {
@@ -272116,7 +272917,7 @@
   },
   "src/pages/AdminTelemetria.tsx": {
    "path": "src/pages/AdminTelemetria.tsx",
-   "lines": 412,
+   "lines": 424,
    "exports": [
     "function AdminTelemetriaPage"
    ],
@@ -274648,7 +275449,7 @@
   },
   "src/pages/__tests__/admin-telemetria-paineis-ligados.test.ts": {
    "path": "src/pages/__tests__/admin-telemetria-paineis-ligados.test.ts",
-   "lines": 44,
+   "lines": 47,
    "is_test": true,
    "doc": "Guarda contra orfao: 4 paineis de telemetria estavam prontos no disco (AcessosSuspeitos, CatalogosTributariosHealth, CatalogosTributariosHistory, CoberturaFiscalUF — 36 KB, 5 RPCs ja em producao) e NENHUM arquivo da aplicacao os importava. Nao havia rota, aba ou link: trabalho terminado e inalcancav …",
    "tests": [
@@ -282694,7 +283495,7 @@
   },
   "supabase/functions/_shared/testing/contracts.registry.ts": {
    "path": "supabase/functions/_shared/testing/contracts.registry.ts",
-   "lines": 482,
+   "lines": 483,
    "exports": [
     "type Kind",
     "type Auth",
@@ -290744,6 +291545,158 @@
    "doc": "Edge function chamada pelo cliente quando uma assinatura de filtro salvo dispara uma notificação. Centraliza: 1. Gravação no histórico unificado (`notification_history`) — uma linha por canal entregue, para a \"central de notificações\" do usuário. 2. Envio do e-mail (canal opcional) usando Resend, re …",
    "side_effects": [
     "notify"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/functions/observabilidade-banco/index.test.ts": {
+   "path": "supabase/functions/observabilidade-banco/index.test.ts",
+   "lines": 202,
+   "is_test": true,
+   "tests": [
+    "sem papel admin: 403 e nenhum acesso ao repositório",
+    "GET é recusado com 405",
+    "capturar_baseline devolve linhas capturadas",
+    "executar_rpc fora da lista permitida: 422 sem executar",
+    "executar_rpc rejeita capture_pg_stat_statements_baseline (exige rótulo): 422",
+    "executar_rpc aceita toda a lista permitida",
+    "executar_rpc com falha no banco: 502 com SQLSTATE",
+    "gate_indices usa 30 dias por padrão",
+    "registrar_excecao grava com o usuário autenticado",
+    "registrar_excecao de índice sem histórico: 422 sem gravar",
+    "registrar_excecao duplicada: 409",
+    "schema: campos extras e ações desconhecidas são recusados"
+   ]
+  },
+  "supabase/functions/observabilidade-banco/index.ts": {
+   "path": "supabase/functions/observabilidade-banco/index.ts",
+   "lines": 253,
+   "exports": [
+    "interface ErroBanco",
+    "interface ResultadoBanco",
+    "interface BaselineResumo",
+    "interface IndiceNaoUtilizado",
+    "interface RepositorioObservabilidade",
+    "interface DependenciasObservabilidade",
+    "function repositorioReal",
+    "function createHandler",
+    "const handler"
+   ],
+   "tables": [
+    {
+     "table": "pg_stat_statements_baseline",
+     "op": "select"
+    },
+    {
+     "table": "pg_stat_statements_baseline",
+     "op": "select"
+    },
+    {
+     "table": "index_usage_snapshots",
+     "op": "select"
+    },
+    {
+     "table": "indices_uso_excecoes",
+     "op": "insert"
+    }
+   ],
+   "table_cols": {
+    "pg_stat_statements_baseline": [
+     "captured_at",
+     "id",
+     "label"
+    ],
+    "index_usage_snapshots": [
+     "index_name"
+    ]
+   },
+   "rpc": [
+    "capture_pg_stat_statements_baseline",
+    "gate_34_indices_nao_utilizados",
+    "run_observability_rpc"
+   ],
+   "params": [
+    {
+     "name": "LIMITE_BASELINES",
+     "value": "20"
+    }
+   ],
+   "rule_comments": [
+    "* Máximo de capturas devolvidas em `listar_baselines`. */"
+   ],
+   "pagination": [
+    "1"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/functions/observabilidade-banco/schema.ts": {
+   "path": "supabase/functions/observabilidade-banco/schema.ts",
+   "lines": 71,
+   "exports": [
+    "const FUNCOES_RPC_PERMITIDAS",
+    "const CapturarBaselineSchema",
+    "const ListarBaselinesSchema",
+    "const ExecutarRpcSchema",
+    "const GateIndicesSchema",
+    "const RegistrarExcecaoSchema",
+    "const RequestSchema",
+    "type Requisicao"
+   ],
+   "zod": [
+    {
+     "name": "RotuloBaseline",
+     "kind": "string",
+     "body": "",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "CapturarBaselineSchema",
+     "kind": "object",
+     "body": "{ acao: z.literal('capturar_baseline'), label: RotuloBaseline }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "ListarBaselinesSchema",
+     "kind": "object",
+     "body": "{ acao: z.literal('listar_baselines') }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "ExecutarRpcSchema",
+     "kind": "object",
+     "body": "{ acao: z.literal('executar_rpc'), funcao: z.enum(FUNCOES_RPC_PERMITIDAS) }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "GateIndicesSchema",
+     "kind": "object",
+     "body": "{ acao: z.literal('gate_indices'), min_dias: z.number().int().min(1).max(365).default(30), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "RegistrarExcecaoSchema",
+     "kind": "object",
+     "body": "{ acao: z.literal('registrar_excecao'), index_name: z .string() .trim() .regex(/^[a-z_][a-z0-9_$]{0,62}$/, 'Nome de índice inválido'), motivo: z.string().trim().min(3).max(120), justificativa: z.string().trim().min(10).max(1000), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "RequestSchema",
+     "kind": "discriminatedUnion",
+     "body": "'acao', [ CapturarBaselineSchema, ListarBaselinesSchema, ExecutarRpcSchema, GateIndicesSchema, RegistrarExcecaoSchema, ]",
+     "refines": [],
+     "chain": []
+    }
+   ],
+   "enums": [
+    {
+     "name": "FUNCOES_RPC_PERMITIDAS",
+     "values": "'monitor_table_bloat', 'snapshot_table_bloat', 'refresh_performance_alerts_weekly', 'sefaz_run_observability_checks', 'capture_slow_queries',"
+    }
    ],
    "uses_service_role": true
   },
@@ -300959,6 +301912,11 @@
    "lines": 26,
    "uses_service_role": true
   },
+  "supabase/migrations/20261214100400_compare_pg_stat_baseline_admin_painel.sql": {
+   "path": "supabase/migrations/20261214100400_compare_pg_stat_baseline_admin_painel.sql",
+   "lines": 13,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261214100500_registrar_evento_cobranca_escopo_empresa.sql": {
    "path": "supabase/migrations/20261214100500_registrar_evento_cobranca_escopo_empresa.sql",
    "lines": 62,
@@ -301159,10 +302117,33 @@
   }
  },
  "git": {
-  "sha": "43fb88d3cfa91c8a46e19f83e32bfb9cb5b14cb1",
+  "sha": "a0511fdbfe05a60cdd3eee5d4079050ce0181744",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "a0511fd",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat: painel de observabilidade do banco (baseline de queries, RPC, exceções de índices) (#855)",
+    "files": [
+     "src/components/admin/telemetry/BaselineQueriesPanel.tsx",
+     "src/components/admin/telemetry/IndicesExcecoesPanel.tsx",
+     "src/components/admin/telemetry/RpcMetricsPanel.tsx",
+     "src/components/admin/telemetry/__tests__/ObservabilidadeBancoPanels.test.tsx",
+     "src/hooks/useObservabilidadeBanco.ts",
+     "src/lib/__tests__/observabilidade-banco.test.ts",
+     "src/lib/observabilidade-banco.ts",
+     "src/pages/AdminTelemetria.tsx",
+     "src/pages/__tests__/admin-telemetria-paineis-ligados.test.ts",
+     "supabase/config.toml",
+     "supabase/functions/_shared/testing/contracts.registry.ts",
+     "supabase/functions/observabilidade-banco/index.test.ts",
+     "supabase/functions/observabilidade-banco/index.ts",
+     "supabase/functions/observabilidade-banco/schema.ts",
+     "supabase/migrations/20261214100400_compare_pg_stat_baseline_admin_painel.sql"
+    ]
+   },
    {
     "sha": "43fb88d",
     "date": "2026-12-09",
@@ -302066,23 +303047,17 @@
     "files": [
      "supabase/functions/sso-callback/index.ts"
     ]
-   },
-   {
-    "sha": "7abb6f4",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat: aba \"Eventos\" na Central de Segurança lendo security_audit_logs (somente admin) (#822)",
-    "files": [
-     "src/components/security/EventoSegurancaDetalhe.tsx",
-     "src/components/security/EventosSegurancaTab.tsx",
-     "src/components/security/__tests__/EventosSegurancaTab.test.tsx",
-     "src/hooks/useEventosSeguranca.ts",
-     "src/pages/Seguranca.tsx",
-     "src/pages/__tests__/Seguranca.eventos.test.tsx"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "supabase/config.toml",
+    4
+   ],
+   [
+    "supabase/functions/_shared/testing/contracts.registry.ts",
+    4
+   ],
    [
     "scripts/integrity/baseline/schema-counts.json",
     4
@@ -302105,14 +303080,6 @@
    ],
    [
     ".gitleaks.toml",
-    3
-   ],
-   [
-    "supabase/config.toml",
-    3
-   ],
-   [
-    "supabase/functions/_shared/testing/contracts.registry.ts",
     3
    ],
    [

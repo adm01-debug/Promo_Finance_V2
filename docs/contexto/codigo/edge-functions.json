@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "pasta": "supabase/functions",
- "total": 118,
+ "total": 119,
  "verify_jwt_false": [
   "analise-fluxo-ia",
   "analyze-document",
@@ -3385,6 +3385,47 @@
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
    "testes": 0
+  },
+  {
+   "nome": "observabilidade-banco",
+   "entrada": "supabase/functions/observabilidade-banco/index.ts",
+   "arquivos": 2,
+   "linhas": 322,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS",
+    "POST"
+   ],
+   "tabelas": [
+    "index_usage_snapshots",
+    "indices_uso_excecoes",
+    "pg_stat_statements_baseline"
+   ],
+   "rpcs": [
+    "capture_pg_stat_statements_baseline",
+    "gate_34_indices_nao_utilizados",
+    "run_observability_rpc"
+   ],
+   "env": [],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "auth-guard.ts",
+    "cors.ts",
+    "edge-observability.ts",
+    "http-errors.ts",
+    "observability.ts",
+    "validation.ts",
+    "zod.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useObservabilidadeBanco.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 2
   },
   {
    "nome": "open-finance",

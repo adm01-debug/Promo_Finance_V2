@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 330,
+ "total": 331,
  "hooks": [
   {
    "arquivo": "src/components/admin/anomalia-preferences/useSaveAnomaliaPreferences.ts",
@@ -5724,6 +5724,43 @@
    "coberto_por_testes": 0
   },
   {
+   "arquivo": "src/hooks/useObservabilidadeBanco.ts",
+   "hooks_exportados": [
+    "useBaselinesPgss",
+    "useCapturarBaseline",
+    "useCompararBaseline",
+    "useExcecoesIndices",
+    "useExecutarRpc",
+    "useGateIndices",
+    "useMetricasRpc",
+    "useRegistrarExcecaoIndice"
+   ],
+   "linhas": 208,
+   "dominio": "hooks",
+   "tabelas": [
+    "indices_uso_excecoes",
+    "rpc_observability_metrics"
+   ],
+   "rpcs": [
+    "compare_pg_stat_baseline"
+   ],
+   "edges": [
+    "observabilidade-banco"
+   ],
+   "hooks_internos": [
+    "useMutation",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 3,
+   "usado_por_arquivos": [
+    "src/components/admin/telemetry/BaselineQueriesPanel.tsx",
+    "src/components/admin/telemetry/IndicesExcecoesPanel.tsx",
+    "src/components/admin/telemetry/RpcMetricsPanel.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
    "arquivo": "src/hooks/useOnboardingProgress.ts",
    "hooks_exportados": [
     "useOnboardingProgress"
@@ -7543,8 +7580,10 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 3,
    "usado_por_arquivos": [
+    "src/components/admin/telemetry/BaselineQueriesPanel.tsx",
+    "src/components/admin/telemetry/RpcMetricsPanel.tsx",
     "src/components/admin/telemetry/SlowQueryAlertsPanel.tsx"
    ],
    "coberto_por_testes": 0

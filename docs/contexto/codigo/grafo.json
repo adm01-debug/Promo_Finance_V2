@@ -1,20 +1,20 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2293,
- "arestas": 10035,
+ "nos": 2300,
+ "arestas": 10075,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 589
+   "importado_por": 592
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 522
+   "importado_por": 525
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 500
+   "importado_por": 502
   },
   {
    "arquivo": "src/lib/formatters.ts",
@@ -22,7 +22,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 363
+   "importado_por": 364
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -30,15 +30,15 @@
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 255
+   "importado_por": 257
   },
   {
    "arquivo": "src/components/ui/select.tsx",
-   "importado_por": 196
+   "importado_por": 197
   },
   {
    "arquivo": "src/components/ui/label.tsx",
-   "importado_por": 193
+   "importado_por": 194
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
@@ -46,7 +46,7 @@
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 160
+   "importado_por": 163
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
@@ -54,15 +54,15 @@
   },
   {
    "arquivo": "src/components/ui/table.tsx",
-   "importado_por": 150
+   "importado_por": 153
   },
   {
    "arquivo": "supabase/functions/_shared/edge-observability.ts",
-   "importado_por": 118
+   "importado_por": 119
   },
   {
    "arquivo": "supabase/functions/_shared/cors.ts",
-   "importado_por": 116
+   "importado_por": 117
   },
   {
    "arquivo": "src/lib/logger.ts",
@@ -78,7 +78,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/observability.ts",
-   "importado_por": 89
+   "importado_por": 90
   },
   {
    "arquivo": "src/components/ui/switch.tsx",
@@ -86,7 +86,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/http-errors.ts",
-   "importado_por": 85
+   "importado_por": 86
   },
   {
    "arquivo": "src/components/ui/progress.tsx",
@@ -102,11 +102,11 @@
   },
   {
    "arquivo": "supabase/functions/_shared/auth-guard.ts",
-   "importado_por": 69
+   "importado_por": 70
   },
   {
    "arquivo": "supabase/functions/_shared/validation.ts",
-   "importado_por": 69
+   "importado_por": 70
   },
   {
    "arquivo": "supabase/functions/_shared/erros.ts",
@@ -118,7 +118,7 @@
   },
   {
    "arquivo": "src/components/ui/textarea.tsx",
-   "importado_por": 54
+   "importado_por": 55
   },
   {
    "arquivo": "src/hooks/useFinancialData.ts",
@@ -126,7 +126,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/zod.ts",
-   "importado_por": 53
+   "importado_por": 54
   },
   {
    "arquivo": "src/components/layout/PageHeader.tsx",

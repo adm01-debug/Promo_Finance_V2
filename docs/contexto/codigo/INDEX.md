@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `43fb88d3cfa91c8a46e19f83e32bfb9cb5b14cb1` (2026-12-09T09:57:51Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a0511fdbfe05a60cdd3eee5d4079050ce0181744` (2026-12-09T10:26:03Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3019), SQL (1302), Markdown (245), JSON (102), JavaScript (100), Python (46), Shell (29), YAML (26)
+- linguagens: TypeScript (3029), SQL (1303), Markdown (245), JSON (102), JavaScript (100), Python (46), Shell (29), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,31 +34,31 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4930 |
-| arquivos_codigo | 3162 |
-| linhas_codigo | 549670 |
+| arquivos_total | 4941 |
+| arquivos_codigo | 3172 |
+| linhas_codigo | 552073 |
 | rotas | 133 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
 | itens_menu | 31 |
 | modulos | 136 |
-| componentes | 1069 |
-| hooks | 330 |
-| edge_functions | 118 |
+| componentes | 1072 |
+| hooks | 331 |
+| edge_functions | 119 |
 | tabelas | 338 |
-| migrations | 1216 |
+| migrations | 1217 |
 | cron_jobs | 35 |
-| testes | 879 |
+| testes | 882 |
 | workflows | 20 |
 | scripts | 134 |
 | docs_md | 245 |
 
 ## Onde ficam as coisas
 - telas: src/pages (130)
-- componentes: src/components (844), src/pages (218), src/hooks (3)
-- hooks: src/hooks (292), src/components (28), src/pages (6)
-- servicos_logica: src/lib (315), scripts/graphify (7), src/integrations (3)
-- testes: co-localizado (__tests__) (589), outro (141), co-localizado (*.test) (101)
+- componentes: src/components (847), src/pages (218), src/hooks (3)
+- hooks: src/hooks (293), src/components (28), src/pages (6)
+- servicos_logica: src/lib (316), scripts/graphify (7), src/integrations (3)
+- testes: co-localizado (__tests__) (591), outro (141), co-localizado (*.test) (102)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/integrity (23), scripts/security (20), scripts/ci (19)
@@ -69,7 +69,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Módulos (menu → domínio)
 | módulo | itens de menu | telas/rotas | arquivos | hooks locais | edges | tabelas |
 |---|---|---|---|---|---|---|
-| components/admin | 0 | 0 | 121 | 111 | 12 | 69 |
+| components/admin | 0 | 0 | 124 | 119 | 13 | 71 |
 | components/analytics | 0 | 0 | 6 | 14 | 0 | 14 |
 | components/aprovacoes | 0 | 0 | 6 | 20 | 0 | 9 |
 | components/asaas | 0 | 0 | 26 | 9 | 2 | 16 |
@@ -106,10 +106,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/tesouraria | 0 | 0 | 5 | 21 | 1 | 15 |
 | components/tributario | 0 | 0 | 78 | 65 | 13 | 49 |
 | components/ui | 0 | 0 | 93 | 17 | 0 | 3 |
-| hooks | 0 | 0 | 279 | 545 | 60 | 221 |
+| hooks | 0 | 0 | 280 | 553 | 61 | 223 |
 | hooks/bling | 0 | 0 | 11 | 40 | 2 | 9 |
 | hooks/financial | 0 | 0 | 13 | 36 | 1 | 17 |
-| lib | 0 | 0 | 89 | 15 | 3 | 11 |
+| lib | 0 | 0 | 90 | 15 | 3 | 11 |
 | lib/brazilian-validators | 0 | 0 | 9 | 0 | 0 | 0 |
 | lib/contabil | 0 | 0 | 5 | 0 | 0 | 0 |
 | lib/export-contabil | 0 | 0 | 8 | 0 | 0 | 0 |
@@ -121,8 +121,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | lib/sefaz-simulator | 0 | 0 | 6 | 0 | 0 | 0 |
 | lib/transaction-matcher | 0 | 0 | 6 | 0 | 0 | 0 |
 | lib/tributario | 0 | 0 | 132 | 0 | 0 | 14 |
-| pages | 11 | 64 | 109 | 418 | 49 | 197 |
-| pages/admin | 0 | 15 | 24 | 140 | 15 | 80 |
+| pages | 11 | 64 | 109 | 426 | 50 | 199 |
+| pages/admin | 0 | 15 | 24 | 148 | 16 | 82 |
 | pages/auth | 0 | 1 | 2 | 5 | 1 | 2 |
 | pages/bloqueios-duplicidade | 0 | 0 | 10 | 3 | 0 | 4 |
 | pages/clientes | 0 | 3 | 6 | 28 | 1 | 16 |
@@ -130,7 +130,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | pages/dev | 0 | 1 | 1 | 2 | 0 | 0 |
 | pages/organizacoes | 0 | 2 | 3 | 16 | 2 | 8 |
 | pages/tributario | 0 | 43 | 96 | 114 | 21 | 69 |
-| routes | 0 | 0 | 17 | 561 | 72 | 241 |
+| routes | 0 | 0 | 17 | 569 | 73 | 243 |
 | types/reforma-tributaria | 0 | 0 | 13 | 0 | 0 | 0 |
 
 ## Rotas (url → arquivo)
@@ -375,6 +375,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `nfe-vinculo-proxy` — tabelas: -; chamada por 1 arquivo(s) do front
 - `notify-performance-alert` (verify_jwt=false) — tabelas: performance_alerts; chamada por 0 arquivo(s) do front, por SQL/cron
 - `notify-saved-filter` — tabelas: notification_history; chamada por 1 arquivo(s) do front
+- `observabilidade-banco` — tabelas: index_usage_snapshots, indices_uso_excecoes, pg_stat_statements_baseline; chamada por 1 arquivo(s) do front
 - `open-finance` — tabelas: contas_bancarias, open_finance_consents, transacoes_bancarias; chamada por 1 arquivo(s) do front
 - `overlay-rejeicoes-auditoria` — tabelas: overlay_rejeicoes_auditoria; chamada por 1 arquivo(s) do front
 - `prever-carga-tributaria` (verify_jwt=false) — tabelas: faturamento_mensal, user_empresas; chamada por 1 arquivo(s) do front
@@ -493,16 +494,16 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - scripts/integrity/baseline/expected-policies.json (20)
 - bun.lock (19)
 - package.json (18)
-- supabase/config.toml (11)
+- supabase/config.toml (12)
 - supabase/functions/_shared/contract-coverage_test.ts (10)
+- src/pages/AdminTelemetria.tsx (9)
 - supabase/functions/asaas-webhook/index.ts (9)
-- docs/receitafederal/PLANO_100_ETAPAS_RT_RFB.md (8)
 - env.manifest.json (8)
 - src/App.tsx (8)
 - src/integrations/supabase/types.ts (8)
-- src/pages/AdminTelemetria.tsx (8)
+- supabase/functions/_shared/testing/contracts.registry.ts (8)
 - supabase/functions/n8n-callback/index.ts (8)
-- docs/receitafederal/PLANO_CONFORMIDADE_RT_RECEITAFEDERAL_100_ETAPAS.md (7)
+- docs/receitafederal/PLANO_100_ETAPAS_RT_RFB.md (7)
 
 ## Workflows
 - `actionlint.yml` — Workflow Linter (actionlint + zizmor) (pull_request, push, workflow_dispatch)
@@ -665,6 +666,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-09 `a0511fd` feat: painel de observabilidade do banco (baseline de queries, RPC, exceções de índices) (#855)
 - 2026-12-09 `43fb88d` feat: painel de gates de segurança e manutenção segura do banco (#856)
 - 2026-12-09 `afbd7c6` feat: dispositivos conhecidos, alerta de novo dispositivo e bloqueio de login (#853)
 - 2026-12-09 `6baad9f` feat: histórico de simulações de regime tributário (tabela simulacoes) (#861)
@@ -679,7 +681,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-08 `f8f0130` chore(docs): ledger do plano QA marca as 85 etapas da #838 como concluidas (#846)
 - 2026-12-08 `3779da5` feat(compras): liga a conferencia de recebimento (DD-136) ao fluxo de pedido de compra (#845)
 - 2026-12-08 `23c5f51` fix(migrations): tres migrations do ledger nao rodavam em producao (#843)
-- 2026-12-08 `62bb1eb` fix(migrations): push nao morre no trigger quebrado de duplicidade (#841)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

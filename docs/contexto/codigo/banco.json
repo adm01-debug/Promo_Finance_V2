@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1216,
+ "migrations": 1217,
  "seeds": [],
  "avisos": [
   "219 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -29209,7 +29209,9 @@
     ]
    },
    "usada_no_front": 1,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "observabilidade-banco"
+   ],
    "triggers": [],
    "sem_rls": false,
    "nao_usada": false
@@ -29274,11 +29276,13 @@
      "justificativa"
     ]
    },
-   "usada_no_front": 0,
-   "usada_em_edges": [],
+   "usada_no_front": 1,
+   "usada_em_edges": [
+    "observabilidade-banco"
+   ],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "integration_secrets": {
    "colunas": {
@@ -37734,10 +37738,12 @@
     "so_no_types": []
    },
    "usada_no_front": 0,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "observabilidade-banco"
+   ],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "pix_templates": {
    "colunas": {
@@ -43417,11 +43423,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "runtime_error_logs": {
    "colunas": {
@@ -52939,6 +52945,11 @@
    "usada_em": 2
   },
   {
+   "nome": "capture_pg_stat_statements_baseline",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "certificado_get_password",
    "definida": true,
    "usada_em": 1
@@ -52960,6 +52971,11 @@
   },
   {
    "nome": "cnpja_check_rate_limit",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "compare_pg_stat_baseline",
    "definida": true,
    "usada_em": 1
   },
@@ -53015,6 +53031,11 @@
   },
   {
    "nome": "fn_indices_contabeis",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "gate_34_indices_nao_utilizados",
    "definida": true,
    "usada_em": 1
   },
@@ -53275,6 +53296,11 @@
   },
   {
    "nome": "resolver_bloqueio_duplicidade",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "run_observability_rpc",
    "definida": true,
    "usada_em": 1
   },

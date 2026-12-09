@@ -6,24 +6,24 @@
    "src/pages (130)"
   ],
   "componentes": [
-   "src/components (844)",
+   "src/components (847)",
    "src/pages (218)",
    "src/hooks (3)"
   ],
   "hooks": [
-   "src/hooks (292)",
+   "src/hooks (293)",
    "src/components (28)",
    "src/pages (6)"
   ],
   "servicos_logica": [
-   "src/lib (315)",
+   "src/lib (316)",
    "scripts/graphify (7)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (589)",
+   "co-localizado (__tests__) (591)",
    "outro (141)",
-   "co-localizado (*.test) (101)"
+   "co-localizado (*.test) (102)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -45,9 +45,9 @@
   "edge_functions": "kebab-case (99%)",
   "tabelas": "snake_case (80%)"
  },
- "barrels_index": 41,
+ "barrels_index": 42,
  "extensao_componentes": [
-  ".tsx (1069)"
+  ".tsx (1072)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: painel de observabilidade do banco (baseline de queries, RPC, exceções de índices) (#855)",
    "feat: painel de gates de segurança e manutenção segura do banco (#856)",
    "feat: dispositivos conhecidos, alerta de novo dispositivo e bloqueio de login (#853)",
    "feat: histórico de simulações de regime tributário (tabela simulacoes) (#861)",
-   "feat: regras de duplicidade configuráveis e revisão de bloqueios (#858)",
-   "feat: editor de etapas da régua de cobrança com histórico (#857)"
+   "feat: regras de duplicidade configuráveis e revisão de bloqueios (#858)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1069,
+ "total": 1072,
  "orfaos": 28,
  "nomes_duplicados": {
   "Accordion": [
@@ -1299,6 +1299,24 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/admin/telemetry/BaselineQueriesPanel.tsx",
+   "exports": [
+    "BaselineQueriesPanel"
+   ],
+   "export_default": null,
+   "linhas": 226,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useBaselinesPgss",
+    "useCapturarBaseline",
+    "useCompararBaseline"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/admin/telemetry/CatalogosTributariosHealthPanel.tsx",
    "exports": [
     "CatalogosTributariosHealthPanel"
@@ -1357,6 +1375,24 @@
    "dominio": "components/admin",
    "hooks_locais": [
     "useCronJobLogs"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/telemetry/IndicesExcecoesPanel.tsx",
+   "exports": [
+    "IndicesExcecoesPanel"
+   ],
+   "export_default": null,
+   "linhas": 248,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useExcecoesIndices",
+    "useGateIndices",
+    "useRegistrarExcecaoIndice"
    ],
    "tabelas": [],
    "edges": [],
@@ -1514,6 +1550,23 @@
    "linhas": 273,
    "dominio": "components/admin",
    "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/telemetry/RpcMetricsPanel.tsx",
+   "exports": [
+    "RpcMetricsPanel"
+   ],
+   "export_default": null,
+   "linhas": 294,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useExecutarRpc",
+    "useMetricasRpc"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -12292,7 +12345,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 499,
+   "usado_por": 501,
    "orfao": false
   },
   {
@@ -12341,7 +12394,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 587,
+   "usado_por": 590,
    "orfao": false
   },
   {
@@ -12382,7 +12435,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 521,
+   "usado_por": 524,
    "orfao": false
   },
   {
@@ -12775,7 +12828,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 251,
+   "usado_por": 253,
    "orfao": false
   },
   {
@@ -12789,7 +12842,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 192,
+   "usado_por": 193,
    "orfao": false
   },
   {
@@ -13121,7 +13174,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 196,
+   "usado_por": 197,
    "orfao": false
   },
   {
@@ -13220,7 +13273,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 160,
+   "usado_por": 163,
    "orfao": false
   },
   {
@@ -13313,7 +13366,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 149,
+   "usado_por": 152,
    "orfao": false
   },
   {
@@ -13348,7 +13401,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 54,
+   "usado_por": 55,
    "orfao": false
   },
   {
@@ -14031,7 +14084,7 @@
     "AdminTelemetriaPage"
    ],
    "export_default": "AdminTelemetriaPage",
-   "linhas": 411,
+   "linhas": 423,
    "dominio": "pages",
    "hooks_locais": [
     "useConfirm"

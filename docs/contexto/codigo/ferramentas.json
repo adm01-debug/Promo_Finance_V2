@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3019)",
-   "SQL (1302)",
+   "TypeScript (3029)",
+   "SQL (1303)",
    "Markdown (245)",
    "JSON (102)",
    "JavaScript (100)",
@@ -1688,6 +1688,10 @@
     "arquivos": 2
    },
    {
+    "host": "edge.test",
+    "arquivos": 2
+   },
+   {
     "host": "hom.nfe.fazenda.gov.br",
     "arquivos": 2
    },
@@ -1845,10 +1849,6 @@
    },
    {
     "host": "edge.internal",
-    "arquivos": 1
-   },
-   {
-    "host": "edge.test",
     "arquivos": 1
    },
    {

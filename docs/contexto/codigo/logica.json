@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 336,
+ "total": 337,
  "por_camada": {
   "config": 2,
   "contexts": 1,
   "integrations": 3,
-  "lib": 315,
+  "lib": 316,
   "python": 15
  },
  "arquivos": [
@@ -793,7 +793,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 360,
+   "usado_por": 361,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
@@ -3694,6 +3694,47 @@
     "components/navigation",
     "hooks",
     "lib"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/observabilidade-banco.ts",
+   "camada": "lib",
+   "exports": [
+    "ErrosExcecaoIndice",
+    "FUNCOES_RPC_PERMITIDAS",
+    "FalhaRpc",
+    "FuncaoRpcPermitida",
+    "LinhaComparacaoBaseline",
+    "MetricaRpc",
+    "PontoSerieRpc",
+    "RegressaoQuery",
+    "ResumoFuncaoRpc",
+    "deltaPercentual",
+    "formatarKb",
+    "percentil",
+    "rankearRegressoes",
+    "resumirMetricasRpc",
+    "serieTemporalRpc",
+    "taxaErro",
+    "validarExcecaoIndice",
+    "validarRotuloBaseline"
+   ],
+   "export_default": null,
+   "linhas": 317,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 4,
+   "usado_por_modulos": [
+    "components/admin",
+    "hooks"
    ],
    "coberto_por_testes": 1,
    "orfao": false

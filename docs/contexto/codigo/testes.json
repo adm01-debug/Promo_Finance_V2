@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 879,
+ "total": 882,
  "por_tipo": {
   "contrato": 14,
   "e2e": 39,
   "pytest": 31,
-  "unit": 785
+  "unit": 788
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 589
+   "arquivos": 591
   },
   {
    "padrao": "outro",
@@ -23,7 +23,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 101
+   "arquivos": 102
   },
   {
    "padrao": "e2e/",
@@ -1061,6 +1061,17 @@
     "src/components/admin/telemetry/IntegrityAlertsPanel.tsx"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "src/components/admin/telemetry/__tests__/ObservabilidadeBancoPanels.test.tsx",
+   "tipo": "unit",
+   "linhas": 285,
+   "testa": [
+    "src/components/admin/telemetry/BaselineQueriesPanel.tsx",
+    "src/components/admin/telemetry/IndicesExcecoesPanel.tsx",
+    "src/components/admin/telemetry/RpcMetricsPanel.tsx"
+   ],
+   "casos": 16
   },
   {
    "arquivo": "src/components/admin/telemetry/__tests__/performance-alerts-deeplink.test.ts",
@@ -4390,6 +4401,15 @@
    "casos": 3
   },
   {
+   "arquivo": "src/lib/__tests__/observabilidade-banco.test.ts",
+   "tipo": "unit",
+   "linhas": 286,
+   "testa": [
+    "src/lib/observabilidade-banco.ts"
+   ],
+   "casos": 23
+  },
+  {
    "arquivo": "src/lib/__tests__/ofx-parser-xlsx-valor.test.ts",
    "tipo": "unit",
    "linhas": 156,
@@ -6193,7 +6213,7 @@
   {
    "arquivo": "src/pages/__tests__/admin-telemetria-paineis-ligados.test.ts",
    "tipo": "unit",
-   "linhas": 43,
+   "linhas": 46,
    "testa": [],
    "casos": 2
   },
@@ -7731,6 +7751,16 @@
    "casos": 8
   },
   {
+   "arquivo": "supabase/functions/observabilidade-banco/index.test.ts",
+   "tipo": "unit",
+   "linhas": 201,
+   "testa": [
+    "supabase/functions/observabilidade-banco/index.ts",
+    "supabase/functions/observabilidade-banco/schema.ts"
+   ],
+   "casos": 12
+  },
+  {
    "arquivo": "supabase/functions/open-finance/index_test.ts",
    "tipo": "unit",
    "linhas": 45,
@@ -8182,11 +8212,14 @@
   "src/components/admin/sso/SSOUserGroupsTab.tsx": 1,
   "src/components/admin/sso/SSOWizardDialog.tsx": 1,
   "src/components/admin/telemetry/AcessosSuspeitosPanel.tsx": 1,
+  "src/components/admin/telemetry/BaselineQueriesPanel.tsx": 1,
   "src/components/admin/telemetry/CronJobLogsPanel.tsx": 1,
+  "src/components/admin/telemetry/IndicesExcecoesPanel.tsx": 1,
   "src/components/admin/telemetry/IntegrityAlertsPanel.tsx": 1,
   "src/components/admin/telemetry/PerformanceMetrics.tsx": 1,
   "src/components/admin/telemetry/RegrasAlertaPanel.tsx": 1,
   "src/components/admin/telemetry/RetentionPoliciesPanel.tsx": 1,
+  "src/components/admin/telemetry/RpcMetricsPanel.tsx": 1,
   "src/components/admin/telemetry/RuntimeErrorsPanel.tsx": 1,
   "src/components/admin/telemetry/SlowQueryAlertsPanel.tsx": 1,
   "src/components/admin/telemetry/TelemetryCharts.tsx": 1,
@@ -8594,6 +8627,7 @@
   "src/lib/nfe/pre-validacao-nota.ts": 1,
   "src/lib/nfe/pre-validar-ibscbs.ts": 1,
   "src/lib/notify.ts": 1,
+  "src/lib/observabilidade-banco.ts": 1,
   "src/lib/offline/fiscal-cache.ts": 3,
   "src/lib/ofx-parser.ts": 10,
   "src/lib/ofx-parser/utils.ts": 1,
@@ -8881,6 +8915,8 @@
   "supabase/functions/n8n-callback/index.ts": 1,
   "supabase/functions/nfe-vinculo-proxy/index.ts": 1,
   "supabase/functions/notify-performance-alert/index.ts": 1,
+  "supabase/functions/observabilidade-banco/index.ts": 1,
+  "supabase/functions/observabilidade-banco/schema.ts": 1,
   "supabase/functions/open-finance/index.ts": 1,
   "supabase/functions/processar-nf-ocr/payload.ts": 1,
   "supabase/functions/processar-solicitacao-lgpd/escrita.ts": 1,
@@ -9127,6 +9163,7 @@
    "src/hooks/useNetworkStatus.ts",
    "src/hooks/useNivelGarantia.ts",
    "src/hooks/useNotasFiscaisOCRGestao.ts",
+   "src/hooks/useObservabilidadeBanco.ts",
    "src/hooks/useOpenFinance.ts",
    "src/hooks/usePagamentosRecorrentes.ts",
    "src/hooks/usePdfTributario.ts",
