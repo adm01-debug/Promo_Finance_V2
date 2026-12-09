@@ -39,15 +39,13 @@ export function useConciliacoes(empresaId?: string | null) {
 }
 
 // WEBHOOKS LOG (Asaas)
-export function useWebhooksLog() {
+export function useWebhooksLog(source?: string) {
   return useQuery({
-    queryKey: ['webhooks-log'],
+    queryKey: ['webhooks-log', source ?? null],
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from('webhooks_log')
-        .select('*')
-        .order('created_at', { ascending: false })
-        .limit(100);
+      let q = supabase.from('webhooks_log').select('*');
+      if (source) q = q.eq('source', source);
+      const { data, error } = await q.order('created_at', { ascending: false }).limit(100);
       if (error) throw error;
       return data || [];
     },

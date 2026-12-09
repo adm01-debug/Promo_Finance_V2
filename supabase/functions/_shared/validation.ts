@@ -264,6 +264,7 @@ export const Bitrix24SyncSchema = z
       'sync_companies',
       'export_payment_status',
       'test_connection',
+      'connection_status',
       'refresh_token',
       'sync_elisao_task',
       'sync_boleto',

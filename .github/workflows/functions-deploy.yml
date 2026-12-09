@@ -89,6 +89,7 @@ on:
           - observabilidade-banco
           - open-finance
           - overlay-rejeicoes-auditoria
+          - observabilidade-banco
           - prever-carga-tributaria
           - processar-fila-cobrancas
           - processar-nf-ocr
