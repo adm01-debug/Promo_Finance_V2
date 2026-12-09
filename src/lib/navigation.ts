@@ -117,6 +117,10 @@ export const ROUTE_META: Record<string, RouteMeta> = {
   '/tributario/relatorios-contabeis': { label: 'Relatórios Contábeis', parent: '/tributario' },
   '/tributario/retencoes': { label: 'Retenções na Fonte', parent: '/tributario' },
   '/tributario/sefaz-observabilidade': { label: 'Observabilidade SEFAZ', parent: '/tributario' },
+  '/tributario/historico-simulacoes': {
+    label: 'Histórico de Simulações de Regime',
+    parent: '/tributario',
+  },
   '/tributario/simulacao-regimes': { label: 'Simulação de Regimes', parent: '/tributario' },
   '/tributario/sped': { label: 'Exportação SPED', parent: '/tributario' },
   '/tributario/split-payment': { label: 'Split Payment', parent: '/tributario' },
