@@ -8,6 +8,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { Skeleton } from '@/components/ui/skeleton';
+import { detectarTipoDispositivo } from '@/lib/seguranca-dispositivos';
 
 const DEVICE_DATE_FMT = "dd/MM/yyyy 'às' HH:mm";
 
@@ -23,9 +24,11 @@ interface Device {
   device_fingerprint: string;
   browser: string | null;
   os: string | null;
-  device_type: string | null;
-  first_seen_at: string;
-  last_seen_at: string;
+  user_agent: string | null;
+  ip_address: string | null;
+  location_country: string | null;
+  first_seen_at: string | null;
+  last_seen_at: string | null;
   is_trusted: boolean | null;
 }
 
@@ -115,7 +118,7 @@ export function KnownDevicesPanel() {
               >
                 <div className="flex items-center gap-4">
                   <div className="p-2 rounded-full bg-muted">
-                    {getDeviceIcon(device.device_type)}
+                    {getDeviceIcon(detectarTipoDispositivo(device.user_agent ?? ''))}
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
@@ -135,6 +138,15 @@ export function KnownDevicesPanel() {
                       <span className="mx-2">•</span>
                       <span>Último acesso: {safeFormat(device.last_seen_at)}</span>
                     </div>
+                    {(device.ip_address || device.location_country) && (
+                      <div className="text-xs text-muted-foreground">
+                        {device.ip_address && <span>IP: {device.ip_address}</span>}
+                        {device.ip_address && device.location_country && (
+                          <span className="mx-2">•</span>
+                        )}
+                        {device.location_country && <span>País: {device.location_country}</span>}
+                      </div>
+                    )}
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
