@@ -15,6 +15,8 @@ interface Cenario {
   falharNoInsert?: number;
   /** Tamanho de página respeitado pelo servidor fake. */
   tamanhoPagina?: number;
+  /** Linhas embutidas de `regua_cobranca_etapas` na régua (quando a régua tem etapas). */
+  etapas?: unknown[];
 }
 
 function json(body: unknown, status = 200) {
@@ -47,6 +49,7 @@ function dublarFetch(cenario: Cenario) {
             empresa_id: EMPRESA,
             etapa: 'D3',
             ordem: 1,
+            ...(cenario.etapas ? { regua_cobranca_etapas: cenario.etapas } : {}),
           },
         ])
       );
@@ -133,3 +136,47 @@ Deno.test('etapa 173: a busca de contas é paginada e cobre o conjunto inteiro',
     dublê.restaurar();
   }
 });
+
+Deno.test(
+  'etapas da régua: o plano vem de regua_cobranca_etapas (dias_offset + template da etapa)',
+  async () => {
+    const modelo = { ativo: true, assunto: 'A', corpo: 'Olá {{cliente}}' };
+    const dublê = dublarFetch({
+      contas: [conta(1), conta(2)],
+      etapas: [
+        {
+          dias_offset: 7,
+          ordem: 2,
+          ativo: true,
+          templates_cobranca: { ...modelo, canal: 'whatsapp' },
+        },
+        {
+          dias_offset: -3,
+          ordem: 1,
+          ativo: true,
+          templates_cobranca: { ...modelo, canal: 'email' },
+        },
+        {
+          dias_offset: 1,
+          ordem: 3,
+          ativo: false,
+          templates_cobranca: { ...modelo, canal: 'email' },
+        },
+      ],
+    });
+    try {
+      const res = await handler(requisicao(true));
+      assertEquals(res.status, 200);
+      const body = await res.json();
+      assertEquals(body.com_falha, 0);
+      // 2 contas x 2 etapas ativas (a etapa inativa e o dias_gatilho [3] da régua não contam).
+      assertEquals(body.processed, 4);
+      const resumo = (body.details as Array<{ dia: number; canal: string; etapa: string }>).map(
+        (d) => `${d.dia}|${d.canal}|${d.etapa}`
+      );
+      assertEquals([...new Set(resumo)].sort(), ['-3|email|D3 D-3', '7|whatsapp|D3 D+7']);
+    } finally {
+      dublê.restaurar();
+    }
+  }
+);
