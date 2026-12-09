@@ -72,6 +72,15 @@ export const queryKeys = {
     list: (empresaId?: EscopoChave) => ['risk-rules', 'list', escopo(empresaId)] as const,
   },
 
+  regrasDuplicidade: {
+    all: () => ['regras-duplicidade'] as const,
+    /** Regras de bloqueio de duplicidade da empresa (`regras_duplicidade`, aba Anti-Duplicidade). */
+    list: (empresaId?: EscopoChave) => ['regras-duplicidade', 'list', escopo(empresaId)] as const,
+    /** Configuração antiga ativa (`configuracoes_duplicidade`), fallback do banco. */
+    configuracao: (empresaId?: EscopoChave) =>
+      ['regras-duplicidade', 'configuracao', escopo(empresaId)] as const,
+  },
+
   benchmarksSetoriais: {
     all: () => ['benchmarks-setoriais'] as const,
     /** Catálogo global `benchmarks_setoriais` (aba em Catálogos Fiscais). */
