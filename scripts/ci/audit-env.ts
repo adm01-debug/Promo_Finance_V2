@@ -315,7 +315,7 @@ export async function executar(
 async function principal(): Promise<void> {
   const config: Config = {
     vercelToken: Deno.env.get('VERCEL_TOKEN') || '',
-    vercelTeamId: Deno.env.get('VERCEL_TEAM_ID') || 'team_QyN41X0q8hrqhW80AwokbFLv',
+    vercelTeamId: Deno.env.get('VERCEL_TEAM_ID') || 'team_RYtxTa2SnebW6ylLtaurvM2K',
     vercelProject: Deno.env.get('VERCEL_PROJECT') || 'prj_gUNGhJYrVY2mfQb6hWDffow04v2p',
     supabasePat: Deno.env.get('SUPABASE_PAT') || '',
     supabaseRef: Deno.env.get('SUPABASE_REF') || 'bwwbeyolnnzppeuhgkcd',
