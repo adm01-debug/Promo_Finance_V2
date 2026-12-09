@@ -15,6 +15,12 @@ vi.mock('@/components/integracoes/WhatsAppConfigPanel', () => ({
 vi.mock('@/components/integracoes/BitrixWebhookPanel', () => ({
   BitrixWebhookPanel: () => <div>painel-webhook-bitrix</div>,
 }));
+vi.mock('@/components/integracoes/BitrixConexaoStatus', () => ({
+  BitrixConexaoCard: () => null,
+}));
+vi.mock('@/components/integracoes/BitrixEstagiosPanel', () => ({
+  BitrixEstagiosPanel: () => null,
+}));
 vi.mock('@/components/integracoes/WebhookReplayPanel', () => ({ WebhookReplayPanel: () => null }));
 vi.mock('@/components/api/DocumentacaoAPI', () => ({ DocumentacaoAPI: () => null }));
 vi.mock('@/components/admin/WebhookSimulator', () => ({ WebhookSimulator: () => null }));

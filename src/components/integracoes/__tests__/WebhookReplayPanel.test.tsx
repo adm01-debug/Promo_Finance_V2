@@ -40,6 +40,11 @@ vi.mock('@/hooks/useAuth', () => ({
   }),
 }));
 
+// O visualizador de `webhook_events` tem teste próprio; aqui só importa que a aba o monta.
+vi.mock('../WebhookEventsPanel', () => ({
+  WebhookEventsPanel: () => <div>visualizador-webhook-events</div>,
+}));
+
 import { WebhookReplayPanel } from '../WebhookReplayPanel';
 
 function builder(resultado: { data: unknown; error: unknown; count?: number }) {
@@ -103,6 +108,12 @@ describe('WebhookReplayPanel', () => {
     // Sem `nullsFirst: false`, evento que nunca errou subiria ao topo.
     const ordem = filtros.find((f) => f.metodo === 'order' && f.coluna === 'last_error_at');
     expect(ordem?.valor).toMatchObject({ ascending: false, nullsFirst: false });
+  });
+
+  it('monta o visualizador de eventos recebidos na mesma aba', async () => {
+    mockFrom.mockImplementation(() => builder({ data: [FALHA], error: null }));
+    render(<WebhookReplayPanel />, { wrapper: Wrapper });
+    expect(await screen.findByText('visualizador-webhook-events')).toBeInTheDocument();
   });
 
   it('mostra o motivo da restrição a quem não é admin global, em vez de fila vazia', async () => {
