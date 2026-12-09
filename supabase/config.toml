@@ -294,6 +294,9 @@ verify_jwt = true
 [functions.notify-saved-filter]
 verify_jwt = true
 
+[functions.observabilidade-banco]
+verify_jwt = true
+
 [functions.overlay-rejeicoes-auditoria]
 verify_jwt = true
 

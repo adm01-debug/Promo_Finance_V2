@@ -136,6 +136,7 @@ const FUNCOES: ReadonlyArray<readonly [string, Kind, Auth, boolean]> = [
   ['nfe-vinculo-proxy', 'json', 'jwt', true],
   ['notify-performance-alert', 'json', 'secret', false],
   ['notify-saved-filter', 'json', 'jwt', true],
+  ['observabilidade-banco', 'json', 'jwt', true],
   ['open-finance', 'json', 'jwt', true],
   ['overlay-rejeicoes-auditoria', 'json', 'jwt', true],
   ['prever-carga-tributaria', 'json', 'jwt', false],
