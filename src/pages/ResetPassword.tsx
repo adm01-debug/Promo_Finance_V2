@@ -11,6 +11,14 @@ import { toast } from 'sonner';
 import { logger } from '@/lib/logger';
 import { KeyRound, Loader2, CheckCircle2, Eye, EyeOff, ShieldCheck } from 'lucide-react';
 import { REGRAS_SENHA, erroSenhaForte } from '@/lib/senha-regras';
+import { consultarStatusTokenReset, consumirTokenReset } from '@/lib/seguranca/tokens-conta-api';
+import {
+  avaliarStatusLinkReset,
+  bloqueiaRedefinicao,
+  classificarErroLink,
+  mensagemLinkReset,
+  type StatusLinkReset,
+} from '@/lib/seguranca/tokens-conta';
 
 /**
  * Método de autenticação (claim `amr`) que prova posse do link de
@@ -46,6 +54,8 @@ export default function ResetPassword() {
   const [isValidSession, setIsValidSession] = useState(false);
   const [checkingSession, setCheckingSession] = useState(true);
   const [linkError] = useState<string | null>(erroDoLink);
+  // Situação do link segundo a auditoria; só restringe (expirado/usado), nunca libera.
+  const [statusAuditoria, setStatusAuditoria] = useState<StatusLinkReset>('sem_registro');
   const redirectTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -73,12 +83,24 @@ export default function ResetPassword() {
           data: { session },
         } = await supabase.auth.getSession();
         let recuperacao = false;
+        let inicioRecuperacao: Date | null = null;
         if (session) {
           const { data } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
           const agora = Math.floor(Date.now() / 1000);
-          recuperacao = (data?.currentAuthenticationMethods ?? []).some(
+          const validos = (data?.currentAuthenticationMethods ?? []).filter(
             (m) => METODOS_RECUPERACAO.has(m.method) && agora - m.timestamp <= JANELA_RECUPERACAO_S
           );
+          recuperacao = validos.length > 0;
+          if (recuperacao) {
+            inicioRecuperacao = new Date(Math.max(...validos.map((m) => m.timestamp)) * 1000);
+          }
+        }
+        if (recuperacao) {
+          const status = avaliarStatusLinkReset(
+            await consultarStatusTokenReset(),
+            inicioRecuperacao
+          );
+          if (ativo) setStatusAuditoria(status);
         }
         if (ativo && recuperacao) setIsValidSession(true);
       } catch (err) {
@@ -140,6 +162,9 @@ export default function ResetPassword() {
         return;
       }
 
+      // Uso único na trilha de auditoria; falha aqui não desfaz a troca de senha.
+      await consumirTokenReset();
+
       setIsSuccess(true);
       toast.success('Senha redefinida com sucesso!');
 
@@ -164,7 +189,10 @@ export default function ResetPassword() {
     );
   }
 
-  if (!isValidSession) {
+  if (!isValidSession || bloqueiaRedefinicao(statusAuditoria)) {
+    const mensagem = mensagemLinkReset(
+      isValidSession ? statusAuditoria : classificarErroLink(linkError)
+    );
     return (
       <div className="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-background via-background to-primary/5">
         <Card className="w-full max-w-md border-2 border-border/50 bg-card/80 backdrop-blur-xl">
@@ -172,11 +200,8 @@ export default function ResetPassword() {
             <div className="mx-auto w-16 h-16 rounded-full bg-destructive/10 flex items-center justify-center">
               <KeyRound className="h-8 w-8 text-destructive" />
             </div>
-            <h3 className="text-xl font-semibold">Link Inválido ou Expirado</h3>
-            <p className="text-muted-foreground text-sm">
-              Este link de recuperação de senha é inválido ou já expirou. Solicite um novo reset de
-              senha.
-            </p>
+            <h3 className="text-xl font-semibold">{mensagem.titulo}</h3>
+            <p className="text-muted-foreground text-sm">{mensagem.texto}</p>
             {linkError && (
               <p className="text-sm text-destructive" data-testid="reset-link-error">
                 {linkError}
