@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f8f0130fad` · branch `main` · 2026-12-09 02:41 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6e7c84da4c` · branch `main` · 2026-12-09 03:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5078,7 +5078,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `(1000 * 60 * 60 * 24)` | `src/components/dashboard/DashboardExecutivo.tsx` |
 | `await new Promise((r) => setTimeout(r, 1500));` | `src/components/design-system-debug/DesignSystemAudit.tsx` |
 | `toast.promise(new Promise((resolve) => setTimeout(resolve, 2000)), {` | `src/components/design-system-debug/DesignSystemAudit.tsx` |
-| `await new Promise((r) => setTimeout(r, 1500));` | `src/components/documentos/AssinaturaDigital.tsx` |
 | `setTimeout(() => this.setState({ copied: false }), 2000);` | `src/components/error/ErrorBoundary.tsx` |
 | `? conversationDate < subDays(new Date(), 30)` | `src/components/expert/expertPageSupport.ts` |
 | `setTimeout(() => setCopied(false), 2000);` | `src/components/nfe/NFePreview.tsx` |
@@ -5763,7 +5762,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | ; import { Card, CardContent, CardDescription, CardHeader, CardTitle } from  | `src/components/contabilidade/ContabilizacaoAutomaticaTab.tsx` |
 | Nada para exportar. | `src/components/contabilidade/IndicesTab.tsx` |
 | ; import { Badge } from  | `src/components/contabilidade/PreValidacaoSpedPanel.tsx` |
-| … +935 linhas — lista completa em `context.json` | |
+| … +934 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 

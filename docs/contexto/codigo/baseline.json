@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f8f0130fad681221dc7b59d22dc04a0b6db2506d",
+  "commit": "6e7c84da4ccc840884edae4d115708e8740c8d75",
   "branch": "main",
-  "data_commit": "2026-12-08T22:45:35-03:00",
+  "data_commit": "2026-12-08T23:41:01-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "6e7c84d",
+    "data": "2026-12-08",
+    "assunto": "fix(documentos): assinatura digital deixa de simular envio com sucesso (#850)"
+   },
    {
     "sha": "f8f0130",
     "data": "2026-12-08",
@@ -126,11 +131,6 @@
     "sha": "1111c75",
     "data": "2026-12-07",
     "assunto": "feat: painel IPs permitidos na Central de Segurança (ip_whitelist) (#819)"
-   },
-   {
-    "sha": "66058b2",
-    "data": "2026-12-07",
-    "assunto": "feat: painel Regras de alertas e histórico de envios em /admin/telemetria (#817)"
    }
   ],
   "arquivos_mudados_7d": 1421,
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 4876,
   "arquivos_codigo": 3112,
-  "linhas_codigo": 541317,
+  "linhas_codigo": 541301,
   "rotas": 132,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -696,7 +696,7 @@
   },
   "src/components": {
    "arquivos": 1174,
-   "linhas": 193402
+   "linhas": 193386
   },
   "src/config": {
    "arquivos": 3,

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f8f0130fad681221dc7b59d22dc04a0b6db2506d` (2026-12-08T22:45:35-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6e7c84da4ccc840884edae4d115708e8740c8d75` (2026-12-08T23:41:01-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 4876 |
 | arquivos_codigo | 3112 |
-| linhas_codigo | 541317 |
+| linhas_codigo | 541301 |
 | rotas | 132 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -664,6 +664,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-08 `6e7c84d` fix(documentos): assinatura digital deixa de simular envio com sucesso (#850)
 - 2026-12-08 `f8f0130` chore(docs): ledger do plano QA marca as 85 etapas da #838 como concluidas (#846)
 - 2026-12-08 `3779da5` feat(compras): liga a conferencia de recebimento (DD-136) ao fluxo de pedido de compra (#845)
 - 2026-12-08 `23c5f51` fix(migrations): tres migrations do ledger nao rodavam em producao (#843)
@@ -678,7 +679,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-08 `7acf11e` fix: reduz a superfície SECURITY DEFINER exposta e atualiza a allowlist do Gate #28 (#810)
 - 2026-12-08 `811d7be` feat(admin): painel do vigia de saúde no centro de comando de SRE (RLS nova — não mergear sem você) (#786)
 - 2026-12-08 `abfed53` feat(contas-receber): recebe a venda aprovada do Promo Champions (#776)
-- 2026-12-08 `e8e75d9` fix: índice da FK logs_baixa_automatica.conta_receber_id (#759)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

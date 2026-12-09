@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f8f0130fad681221dc7b59d22dc04a0b6db2506d",
+  "sha": "6e7c84da4ccc840884edae4d115708e8740c8d75",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-09 02:41 UTC",
+  "generated_at": "2026-12-09 03:20 UTC",
   "files_total": 4910,
   "code_files": 4411,
-  "code_lines": 629530
+  "code_lines": 629514
  },
  "version": "1.3.2",
- "facts_hash": "96778ecab549bb7c",
+ "facts_hash": "589c3e24017689d5",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -78954,7 +78954,7 @@
   {
    "module": "src/components",
    "files": 1174,
-   "lines": 194576,
+   "lines": 194560,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -91573,10 +91573,6 @@
    {
     "file": "src/components/demonstrativos/FonteDadosToggle.tsx",
     "msg": ";\nimport type { FonteDemonstrativo } from "
-   },
-   {
-    "file": "src/components/documentos/AssinaturaDigital.tsx",
-    "msg": "Adicione pelo menos um signatário"
    },
    {
     "file": "src/components/documentos/AssinaturaDigital.tsx",
@@ -135430,10 +135426,6 @@
    {
     "file": "src/components/design-system-debug/DesignSystemAudit.tsx",
     "line": "toast.promise(new Promise((resolve) => setTimeout(resolve, 2000)), {"
-   },
-   {
-    "file": "src/components/documentos/AssinaturaDigital.tsx",
-    "line": "await new Promise((r) => setTimeout(r, 1500));"
    },
    {
     "file": "src/components/error/ErrorBoundary.tsx",
@@ -227564,12 +227556,11 @@
   },
   "src/components/documentos/AssinaturaDigital.tsx": {
    "path": "src/components/documentos/AssinaturaDigital.tsx",
-   "lines": 134,
+   "lines": 118,
    "exports": [
     "function AssinaturaDigital"
    ],
    "errors": [
-    "Adicione pelo menos um signatário",
     "Preencha nome e email"
    ],
    "status_values": [
@@ -227598,9 +227589,6 @@
      "value": "assinado",
      "kind": "compara"
     }
-   ],
-   "temporal": [
-    "await new Promise((r) => setTimeout(r, 1500));"
    ]
   },
   "src/components/effects/AuroraBackground.tsx": {
@@ -297318,10 +297306,19 @@
   }
  },
  "git": {
-  "sha": "f8f0130fad681221dc7b59d22dc04a0b6db2506d",
+  "sha": "6e7c84da4ccc840884edae4d115708e8740c8d75",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "6e7c84d",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "fix(documentos): assinatura digital deixa de simular envio com sucesso (#850)",
+    "files": [
+     "src/components/documentos/AssinaturaDigital.tsx"
+    ]
+   },
    {
     "sha": "f8f0130",
     "date": "2026-12-08",
@@ -298199,25 +298196,6 @@
      "src/hooks/useConvitesContador.ts",
      "src/lib/tributario/convites-contador.test.ts",
      "src/lib/tributario/convites-contador.ts"
-    ]
-   },
-   {
-    "sha": "2d05ed6",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat: aba \"Benchmarks setoriais\" em Catálogos Fiscais com CRUD para admin (#814)",
-    "files": [
-     "src/components/tributario/benchmarks/AbasCatalogosFiscais.tsx",
-     "src/components/tributario/benchmarks/BenchmarkSetorialDialog.tsx",
-     "src/components/tributario/benchmarks/BenchmarksSetoriaisTab.tsx",
-     "src/components/tributario/benchmarks/__tests__/BenchmarksSetoriaisTab.test.tsx",
-     "src/hooks/__tests__/useBenchmarksSetoriais.test.tsx",
-     "src/hooks/useBenchmarksSetoriais.ts",
-     "src/lib/query-keys.ts",
-     "src/lib/tributario/benchmarks/__tests__/benchmark-setorial.test.ts",
-     "src/lib/tributario/benchmarks/benchmark-setorial.ts",
-     "src/pages/tributario/CatalogosFiscais.tsx",
-     "src/pages/tributario/__tests__/CatalogosFiscais.abas.test.tsx"
     ]
    }
   ],
