@@ -19,7 +19,7 @@
 | Erros TypeScript           | **0**                       |
 | Lotes evolutivos entregues | **P1 → P15**                |
 
-**Legenda de status:** ✅ Produção · 🧪 Beta · 🤖 IA · 🔒 Admin
+**Legenda de status:** ✅ Produção · 🧪 Beta · 🤖 IA · 🔒 Admin · ⚠️ não implementada (corrigido em 2026-12-09: as três linhas acima marcavam ✅ edges que não existem em `supabase/functions/`)
 
 ---
 
@@ -149,37 +149,37 @@
 
 ## 7. Tributário & Reforma 2026 (P1→P9)
 
-| Funcionalidade             | Descrição                          | Localização                          | Status |
-| -------------------------- | ---------------------------------- | ------------------------------------ | ------ |
-| Decidir regime             | Recomendação automática (cache 7d) | `decidir-regime` edge                | 🤖     |
-| Simulador Simples Nacional | 5 anexos + Fator R                 | `simular-simples` edge               | ✅     |
-| Simulador Lucro Presumido  | PIS/COFINS/IRPJ/CSLL               | `simular-presumido` edge             | ✅     |
-| Simulador Lucro Real       | LALUR + prejuízos compensáveis     | `simular-real` edge                  | ✅     |
-| Apuração mensal/trimestral | `apuracoes_tributarias`            | `pages/ApuracoesTributarias.tsx`     | ✅     |
-| IRPJ/CSLL                  | Tabela LALUR + adicional 10%       | `apuracoes_irpj_csll`                | ✅     |
-| CBS/IBS/Imposto Seletivo   | Reforma 2026 (transição)           | `projecao-reforma` edge              | ✅     |
-| Split payment              | Recolhimento na origem             | Tributário module                    | ✅     |
-| Retenções de fonte         | IRRF/CSRF/PIS/COFINS               | `retencoes_fonte`                    | ✅     |
-| Créditos tributários       | Apuração + utilização              | `creditos_tributarios`               | ✅     |
-| PER/DCOMP                  | Compensação de tributos            | Edge dedicada                        | ✅     |
-| DARFs                      | Geração + controle                 | `darfs` table                        | ✅     |
-| Incentivos fiscais         | SUDENE, Lei do Bem, etc.           | `incentivos_fiscais`                 | ✅     |
-| Regimes especiais          | RECOF, Drawback, etc.              | `regimes_especiais`                  | ✅     |
-| Estratégias de elisão      | 9 motores paralelos                | `orquestrador-elisao` edge           | 🤖     |
-| Conformidade fiscal        | 8 checks ponderados → score 0-100  | `verificar-conformidade-fiscal` edge | 🤖     |
-| Auditoria tributária       | `auditoria_tributaria` table       | Edge dedicada                        | ✅     |
-| Importação XML NFe         | Parser + cadastro automático       | `importar-xml-nfe` edge              | ✅     |
-| Exportação SPED            | Contribuições + Fiscal             | `exportar-sped` edge                 | ✅     |
-| DRE Tributária             | Demonstração específica            | `dre_tributaria` table               | ✅     |
-| Heatmap anual              | 12×8 visual de carga               | `HeatmapTributario.tsx`              | ✅     |
-| Previsão IA 3 meses        | Forecast tributário                | `previsao-tributaria-ia`             | 🤖     |
-| Relatório anual PDF        | jsPDF + autoTable, 4 seções        | `gerar-relatorio-anual`              | ✅     |
-| Wizard onboarding          | 4 passos com confetti              | `pages/OnboardingTributario.tsx`     | ✅     |
-| Cronograma transição       | Linha do tempo 2026-2033           | `CronogramaTransicao.tsx`            | ✅     |
-| Glossário tributário       | Termos da reforma                  | `pages/GlossarioTributario.tsx`      | ✅     |
-| Benchmark setorial         | Comparativo CNAE                   | `benchmarks_setoriais`               | 🤖     |
-| Comparativo de regimes     | Side-by-side                       | `ComparativoRegimes.tsx`             | ✅     |
-| Obrigações acessórias      | Calendário + status                | `obrigacoes_acessorias`              | ✅     |
+| Funcionalidade             | Descrição                           | Localização                          | Status |
+| -------------------------- | ----------------------------------- | ------------------------------------ | ------ |
+| Decidir regime             | Recomendação automática (cache 7d)  | `decidir-regime` edge                | 🤖     |
+| Simulador Simples Nacional | 5 anexos + Fator R                  | `simular-simples` edge               | ✅     |
+| Simulador Lucro Presumido  | PIS/COFINS/IRPJ/CSLL                | `simular-presumido` edge             | ✅     |
+| Simulador Lucro Real       | LALUR + prejuízos compensáveis      | `simular-real` edge                  | ✅     |
+| Apuração mensal/trimestral | `apuracoes_tributarias`             | `pages/ApuracoesTributarias.tsx`     | ✅     |
+| IRPJ/CSLL                  | Tabela LALUR + adicional 10%        | `apuracoes_irpj_csll`                | ✅     |
+| CBS/IBS/Imposto Seletivo   | Reforma 2026 (transição)            | `projecao-reforma` edge              | ✅     |
+| Split payment              | Recolhimento na origem              | Tributário module                    | ✅     |
+| Retenções de fonte         | IRRF/CSRF/PIS/COFINS                | `retencoes_fonte`                    | ✅     |
+| Créditos tributários       | Apuração + utilização               | `creditos_tributarios`               | ✅     |
+| PER/DCOMP                  | Compensação de tributos             | Edge dedicada                        | ✅     |
+| DARFs                      | Geração + controle                  | `darfs` table                        | ✅     |
+| Incentivos fiscais         | SUDENE, Lei do Bem, etc.            | `incentivos_fiscais`                 | ✅     |
+| Regimes especiais          | RECOF, Drawback, etc.               | `regimes_especiais`                  | ✅     |
+| Estratégias de elisão      | 9 motores paralelos                 | `orquestrador-elisao` edge           | 🤖     |
+| Conformidade fiscal        | 8 checks ponderados → score 0-100   | `verificar-conformidade-fiscal` edge | 🤖     |
+| Auditoria tributária       | `auditoria_tributaria` table        | Edge dedicada                        | ✅     |
+| Importação XML NFe         | Parser no front (sem edge dedicada) | `ImportacaoXMLPanel.tsx`             | 🧪     |
+| Exportação SPED            | Contribuições (Fiscal: não existe)  | `exportar-sped-contribuicoes` edge   | 🧪     |
+| DRE Tributária             | Demonstração específica             | `dre_tributaria` table               | ✅     |
+| Heatmap anual              | 12×8 visual de carga                | `HeatmapTributario.tsx`              | ✅     |
+| Previsão IA 3 meses        | Forecast tributário                 | `previsao-tributaria-ia`             | 🤖     |
+| Relatório anual PDF        | jsPDF + autoTable, 4 seções         | `gerar-relatorio-anual`              | ✅     |
+| Wizard onboarding          | 4 passos com confetti               | `pages/OnboardingTributario.tsx`     | ✅     |
+| Cronograma transição       | Linha do tempo 2026-2033            | `CronogramaTransicao.tsx`            | ✅     |
+| Glossário tributário       | Termos da reforma                   | `pages/GlossarioTributario.tsx`      | ✅     |
+| Benchmark setorial         | Comparativo CNAE                    | `benchmarks_setoriais`               | 🤖     |
+| Comparativo de regimes     | Side-by-side                        | `ComparativoRegimes.tsx`             | ✅     |
+| Obrigações acessórias      | Calendário + status                 | `obrigacoes_acessorias`              | ✅     |
 
 ---
 
@@ -211,19 +211,19 @@
 
 ## 10. Integrações
 
-| Integração             | Recurso                                                   | Edge Function             | Status |
-| ---------------------- | --------------------------------------------------------- | ------------------------- | ------ |
-| Bling ERP v3           | OAuth + sync produtos/notas/pedidos (backoff exponencial) | `bling-*`                 | ✅     |
-| ASAAS                  | Boletos, Pix, cartão, webhooks                            | `asaas-*`                 | ✅     |
-| Bitrix24 CRM           | Contatos, deals, webhooks                                 | `bitrix24-sync`           | ✅     |
-| Open Finance           | Saldos + extratos padronizados                            | `open-finance`            | ✅     |
-| CNPJa Lookup           | Cache 30d + rate limit 10/h                               | `cnpja-lookup`            | ✅     |
-| Resend                 | Envio de emails transacionais                             | Múltiplas edges           | ✅     |
-| WhatsApp IA            | Conversas proativas                                       | `whatsapp-*`              | 🤖     |
-| Proxy Supabase externo | Sync clientes/fornecedores legacy                         | `external-data`           | ✅     |
-| Assinatura digital     | Certificado A1/A3                                         | `assinatura-digital`      | ✅     |
-| Portal cliente         | Acesso público via token                                  | `pages/PortalCliente.tsx` | ✅     |
-| Convite contador       | Read-only JWT 30d                                         | `convidar-contador`       | ✅     |
+| Integração             | Recurso                                                   | Edge Function                                    | Status              |
+| ---------------------- | --------------------------------------------------------- | ------------------------------------------------ | ------------------- |
+| Bling ERP v3           | OAuth + sync produtos/notas/pedidos (backoff exponencial) | `bling-*`                                        | ✅                  |
+| ASAAS                  | Boletos, Pix, cartão, webhooks                            | `asaas-*`                                        | ✅                  |
+| Bitrix24 CRM           | Contatos, deals, webhooks                                 | `bitrix24-sync`                                  | ✅                  |
+| Open Finance           | Saldos + extratos padronizados                            | `open-finance`                                   | ✅                  |
+| CNPJa Lookup           | Cache 30d + rate limit 10/h                               | `cnpja-lookup`                                   | ✅                  |
+| Resend                 | Envio de emails transacionais                             | Múltiplas edges                                  | ✅                  |
+| WhatsApp IA            | Conversas proativas                                       | `whatsapp-*`                                     | 🤖                  |
+| Proxy Supabase externo | Sync clientes/fornecedores legacy                         | `external-data`                                  | ✅                  |
+| Assinatura digital     | Simulada na tela (sem edge, sem certificado)              | `components/documentos/AssinaturaDigital.tsx:52` | ⚠️ não implementada |
+| Portal cliente         | Acesso público via token                                  | `pages/PortalCliente.tsx`                        | ✅                  |
+| Convite contador       | Read-only JWT 30d                                         | `convidar-contador`                              | ✅                  |
 
 ---
 
