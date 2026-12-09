@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c12dfbcc16` · branch `main` · 2026-12-09 15:17 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e24b92b346` · branch `main` · 2026-12-09 16:14 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1530,7 +1530,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `created` | escreve | `supabase/functions/receber-venda-aprovada/index.ts` |
 | `status` | `credito_utilizado` | escreve | `supabase/functions/reprocessar-creditos-ibscbs/index.ts` |
 | `status` | `critico` | compara | `src/lib/tributario/catalogos/saude.ts` |
-| `status` | `dead` | compara | `supabase/functions/monitor-health/index.ts` |
+| `status` | `dead` | compara | `src/components/asaas/WebhooksLogPanel.tsx`<br>`supabase/functions/monitor-health/index.ts` |
 | `status` | `deferido` | compara | `src/hooks/usePerDcomp.ts` |
 | `status` | `degraded` | compara | `src/pages/StatusPage.tsx` |
 | `status` | `delivered` | compara | `src/components/admin/telemetry/regras-alerta/HistoricoEnviosTab.tsx`<br>`supabase/functions/whatsapp-webhook/index.ts` |
@@ -1555,7 +1555,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `excluido` | escreve | `src/components/cobranca/NegativacoesProtestosPanel.tsx` |
 | `status` | `expirado` | compara | `src/components/reforma-tributaria/GestorCreditosTributarios.tsx` |
 | `status` | `extra` | compara, escreve | `src/components/compliance/verificar-integridade/LinhaResultado.tsx`<br>`src/components/compliance/verificar-integridade/types.ts`<br>`src/components/compliance/verificar-integridade/useIntegridadeVerifier.ts` |
-| `status` | `failed` | compara, escreve | `src/components/admin/CronJobsStatus.tsx`<br>`src/components/admin/WebhookSimulator.tsx`<br>`src/components/admin/telemetry/regras-alerta/HistoricoEnviosTab.tsx`<br>`src/hooks/useAnomaliaDetectionRun.ts`<br>`src/pages/configuracoes/HistoricoNotificacoes.tsx`<br>… +3 |
+| `status` | `failed` | compara, escreve | `src/components/admin/CronJobsStatus.tsx`<br>`src/components/admin/WebhookSimulator.tsx`<br>`src/components/admin/telemetry/regras-alerta/HistoricoEnviosTab.tsx`<br>`src/components/asaas/WebhooksLogPanel.tsx`<br>`src/hooks/useAnomaliaDetectionRun.ts`<br>… +4 |
 | `status` | `falha` | compara | `src/hooks/useFinancialAlerts.tsx` |
 | `status` | `falhou` | escreve | `supabase/functions/enviar-sms-cobranca/index.ts`<br>`supabase/functions/processar-fila-cobrancas/index.ts` |
 | `status` | `falso_positivo` | compara, escreve | `src/components/admin/AnomaliasList.tsx`<br>`src/components/admin/anomalias-review-queue/useReviewQueue.ts`<br>`src/components/insights-ia/anomalia/AnomaliaHeader.tsx`<br>`src/hooks/useAnomaliasDetectadas.ts`<br>`supabase/functions/relatorio-diario-anomalias/index.ts` |
@@ -1808,6 +1808,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | SloRetryKind | slo_retry_provider_started \| slo_retry_provider_succeeded \| slo_retry_provider_failed \| slo_retry_local_started \| slo_retry_local_succeeded \| slo_retry_local_failed | `src/lib/sso-slo-audit.ts` |
 | SloFailureReason | provider_logout_failed \| local_cleanup_failed \| unknown | `src/lib/sso-slo-state.ts` |
 | ModuloId | M01 \| M02 \| M03 \| M04 \| M05 \| M06 \| M07 \| M08 \| M09 \| M10 \| M11 \| M12 | `src/lib/arquitetura/modulos.ts` |
+| StatusWebhook | pending \| processing \| success \| failed \| retrying \| dead | `src/lib/asaas/webhooks.ts` |
 | EstadoConexaoBitrix | conectado \| renovar \| expirado \| invalidado \| incompleto \| nao_conectado | `src/lib/bitrix/conexao.ts` |
 | VarianteConexao | success \| warning \| destructive \| secondary | `src/lib/bitrix/conexao.ts` |
 | CodigoProblema | template_obrigatorio \| template_inexistente \| template_inativo \| offset_invalido \| offset_fora_da_faixa \| offset_duplicado \| ordem_duplicada \| ordem_fora_da_cronologia | `src/lib/cobranca/reguaEtapas.ts` |
@@ -1931,8 +1932,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | TipoTributoAntigo | ICMS \| ISS \| PIS \| COFINS \| IPI | `src/types/reforma-tributaria/enums.ts` |
 | FaseTransicao | 2026_teste \| 2027_cbs_plena \| 2028_cbs_plena \| 2029_transicao \| 2030_transicao \| 2031_transicao \| 2032_transicao \| 2033_pleno | `src/types/reforma-tributaria/enums.ts` |
 | CategoriaIS | bebidas_alcoolicas \| bebidas_acucaradas \| produtos_fumigenos \| veiculos \| embarcacoes_aeronaves \| minerios \| combustiveis_fosseis \| concursos_prognosticos | `src/types/reforma-tributaria/enums.ts` |
-| StatusCreditoTributario | disponivel \| utilizado \| compensado \| expirado \| estornado \| transferido | `src/types/reforma-tributaria/enums.ts` |
-| … +38 linhas — lista completa em `context.json` | | |
+| … +39 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -2739,6 +2739,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `regra-intervalo` | min | `src/components/admin/telemetry/regras-alerta/RegraAlertaFormDialog.tsx` |
 | `valorMinimo` | type=number | `src/components/aprovacoes/ConfiguracaoAprovacaoCard.tsx` |
 | `aprovadores` | type=number | `src/components/aprovacoes/ConfiguracaoAprovacaoCard.tsx` |
+| `aud-de` | type=date | `src/components/asaas/AsaasAuditoriaPanel.tsx` |
+| `aud-ate` | type=date | `src/components/asaas/AsaasAuditoriaPanel.tsx` |
 | `asaas-config-limite-de-tentativas` | type=number | `src/components/asaas/tabs/ConfigTab.tsx` |
 | `asaas-config-intervalo-inicial-minutos` | min, type=number | `src/components/asaas/tabs/ConfigTab.tsx` |
 | `asaas-config-multiplicador-backoff` | type=number, step=0.5 | `src/components/asaas/tabs/ConfigTab.tsx` |
@@ -3617,6 +3619,26 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 - **fatiarBalanceado(codigo: string, inicio: number, abre: string, fecha: string)** — `src/lib/arquitetura/escopo-empresa.ts`
   ```
   if (codigo[inicio] !== abre) return null; let profundidade = 0; let i = inicio; let aspas: string | null = null; while (i < codigo.length) { const c = codigo[i]; const anterior = codigo[i - 1]; if (aspas) { if (c === aspas && anterior !== '\\') aspas = null; i += 1; continue; } if (c === "'" || c === '"' || c === '`') { aspas = c; i += 1; continue; } if (c === '/' && codigo[i + 1] === '/') { const fim = codigo.indexOf('\n', i); i = fim === -1 ? codigo.length : fim; continue; } if (c === '/' && c …
+  ```
+- **calcularTaxas(e: EstatisticasCobrancas)** — `src/lib/asaas/estatisticas.ts`
+  ```
+  const baseCobrancas = Math.max(0, e.totalPagamentos - e.qtdCancelado); const baseValor = e.totalPago + e.totalPendente + e.totalVencido; return { baseCobrancas, taxaPagamento: percentual(e.qtdPago, baseCobrancas), taxaInadimplencia: percentual(e.qtdVencido, baseCobrancas), taxaPagamentoValor: percentual(e.totalPago, baseValor), tarifasRetidas: Math.max(0, Math.round((e.totalPago - e.valorLiquidoRecebido) * 100) / 100), };
+  ```
+- **doisDigitos(n: number)** — `src/lib/asaas/estatisticas.ts`
+  ```
+  return String(n).padStart(2, '0');
+  ```
+- **totalDePaginas(total: number, tamanho = TAMANHO_PAGINA_AUDITORIA)** — `src/lib/asaas/estatisticas.ts`
+  ```
+  return Math.max(1, Math.ceil(Math.max(0, total) / tamanho));
+  ```
+- **converte(d: string, hora: string)** — `src/lib/asaas/estatisticas.ts`
+  ```
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return null; const dt = new Date(`${d}T${hora}`); return Number.isNaN(dt.getTime()) ? null : dt.toISOString();
+  ```
+- **periodoValido(de: string, ate: string)** — `src/lib/asaas/estatisticas.ts`
+  ```
+  const { inicio, fim } = limitesDoPeriodo(de, ate); return !inicio || !fim || inicio <= fim;
   ```
 - **validarMapeamento(entrada: EntradaMapeamento, existentes: readonly Pick<MapeamentoEtapa, 'id' | 'bitrix_stage_id'>[], idEditando?: string)** — `src/lib/bitrix/estagios.ts`
   ```
@@ -4914,6 +4936,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `TODOS` | `'todos'` | `src/components/admin/sso/SSOUserGroupsTab.tsx` |
 | `SCIM_SP_CONFIG_SCHEMA` | `'urn:ietf:params:scim:schemas:core:2.0:ServiceProviderConfig'` | `src/components/admin/sso/ScimSetupGuide.helpers.ts` |
 | `MIN_DIAS` | `30` | `src/components/admin/telemetry/IndicesExcecoesPanel.tsx` |
+| `TODOS` | `'__todos__'` | `src/components/asaas/AsaasAuditoriaPanel.tsx` |
 | `LIMITE_OPCOES` | `200` | `src/components/bling/ProdutoCclasstribDialog.tsx` |
 | `CALLBACK_EM_CURSO_MS` | `2` | `src/components/clientes/AnaliseCreditoPanel.tsx` |
 | `IDS_POR_LOTE` | `100` | `src/components/cobranca/PrevisaoInadimplencia.tsx` |
@@ -5048,6 +5071,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `MODAL_HISTORY_MARKER` | `'__modal_history__'` | `src/lib/unsaved-guard.ts` |
 | `UNSAVED_GUARD_SENTINEL` | `'__unsaved_guard__'` | `src/lib/unsaved-guard.ts` |
 | `OPEN_DIALOG_SELECTOR` | `'[role="` | `src/lib/unsaved-guard.ts` |
+| `TAMANHO_PAGINA_AUDITORIA` | `25` | `src/lib/asaas/estatisticas.ts` |
 | `JANELA_RENOVACAO_MS` | `5` | `src/lib/bitrix/conexao.ts` |
 | `COLUNA_STATUS_INTERNO` | `'lalamove_status'` | `src/lib/bitrix/estagios.ts` |
 | `DIAS_OFFSET_MIN` | `-365` | `src/lib/cobranca/reguaEtapas.ts` |
@@ -5201,9 +5225,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `LIMITE_ADICIONAL_MENSAL` | `20000` | `src/lib/tributario/irpj-csll/tabelas.ts` |
 | `TRAVA_COMPENSACAO` | `0.3` | `src/lib/tributario/irpj-csll/tabelas.ts` |
 | `MESES_RECUPERACAO_RETROATIVA` | `60` | `src/lib/tributario/monofasico/grupos.ts` |
-| `LIMITE_SIMPLES` | `4800000` | `src/lib/tributario/motor/base.ts` |
-| `LIMITE_PRESUMIDO` | `78000000` | `src/lib/tributario/motor/base.ts` |
-| … +178 linhas — lista completa em `context.json` | | |
+| … +180 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5872,6 +5894,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Erro ao aprovar reset de senha | `src/components/aprovacoes/PasswordResetApprovals.tsx` |
 | Erro ao rejeitar solicitação | `src/components/aprovacoes/PasswordResetApprovals.tsx` |
 | Informe o motivo da rejeição | `src/components/aprovacoes/PasswordResetApprovals.tsx` |
+| ; import { Badge } from  | `src/components/asaas/AsaasAuditoriaPanel.tsx` |
+| ; import { useAsaasPaymentStats } from  | `src/components/asaas/AsaasEstatisticasCards.tsx` |
 | Preencha todos os campos obrigatórios | `src/components/asaas/AssinaturaDialog.tsx` |
 | Valor deve ser entre R$ 0,01 e ${formatCurrency(valorOriginal)} | `src/components/asaas/EstornoDialog.tsx` |
 | Preencha nome e valor | `src/components/asaas/LinkPagamentoDialog.tsx` |
@@ -5955,9 +5979,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Erro ao adicionar IP | `src/components/configuracoes/SecuritySettings.tsx` |
 | Erro ao atualizar configurações | `src/components/configuracoes/SecuritySettings.tsx` |
 | ; import { Separator } from  | `src/components/contabilidade/AuditoriaCFCPanel.tsx` |
-|              className= | `src/components/contabilidade/BalanceteTab.tsx` |
-| Nada para exportar. | `src/components/contabilidade/BalanceteTab.tsx` |
-| … +973 linhas — lista completa em `context.json` | |
+| … +977 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6038,7 +6060,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `financeiro` | `supabase/migrations/20261214001000_aposenta_rotulos_app_role.sql` |
 | `admin` | `supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql` |
 
-## K. Testes como especificação (7043 testes em 704 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7083 testes em 707 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6096,6 +6118,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/tributario/__tests__/iss-overlay.test.ts` | 26 | normalização · aceita fração, percentual e string com vírgula · rejeita valores não numéricos ou negativos · normaliza nomes de município para busca tolerante … |
 | `src/hooks/__tests__/useContasPagarLogic.calculos.test.ts` | 25 | calcularKpisContasPagar — totais · totalPagar ignora pago e cancelado e desconta o já pago · totalVencido só soma os vencidos, também descontando o pago parcial · totalPagoMes soma só pagamentos do mês corrente … |
 | `src/lib/__tests__/import-checkpoint.test.ts` | 25 | import-checkpoint · createImportCheckpoint · confirma refs e persiste após microtask · ignora refs vazias e duplicadas … |
+| `src/lib/asaas/__tests__/estatisticas.test.ts` | 25 | parseEstatisticas · converte o jsonb da RPC · aceita números como texto e trata ausentes como 0/null · rejeita o que não é objeto … |
 | `src/lib/organizacoes/__tests__/convites.test.ts` | 25 | convites: token e validade · gera token hexadecimal de 64 caracteres · gera tokens distintos em 500 execuções (sem colisão) · respeita gerador determinístico injetado … |
 | `src/lib/sso/__tests__/consistency.test.ts` | 25 | validateSSOConfig — happy path · configuração consistente: nenhum issue · summarizeIssues: hasBlocker=false quando sem erros · claim_mapping … |
 | `src/hooks/__tests__/useContasPagarLogic.aprovacao.test.ts` | 24 | ordenarContasPagar · não altera o array recebido · ordena por vencimento, crescente e decrescente · ordena por valor, do maior e do menor … |
@@ -6238,6 +6261,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/components/security/__tests__/EventosSegurancaTab.test.tsx` | 11 | EventosSegurancaTab · lista eventos com tipo, severidade, e-mail e IP, e consulta a tabela certa paginada · estado vazio explica que a tabela está vazia e que ninguém grava nela · mostra o erro da consulta e permite tentar de novo … |
 | `src/components/tributario/beneficios/__tests__/BeneficiosFiscaisTab.test.tsx` | 11 | BeneficiosFiscaisTab · lista UF, nome/código, tipo, percentual, base legal, vigência e situação · marca como inativo o benefício encerrado e não oferece encerrar de novo · mostra carregando, erro e vazio … |
 | `src/hooks/__tests__/useAcordosParcelamento.criacao.test.tsx` | 11 | criarAcordo — vencimentos e centavos · grava a primeira parcela no dia informado, não no dia anterior · divide 100,00 em 3 parcelas inteiras com a sobra nas primeiras · aplica desconto e juros em centavos e fecha o total exato … |
+| `src/hooks/__tests__/useAsaasEstatisticas.test.tsx` | 11 | useAsaasPaymentStats · chama a RPC com a empresa e tipa o retorno · sem empresa não consulta · propaga o erro da RPC (ex.: sem permissão) … |
 | `src/hooks/__tests__/useConciliacaoPage.mutations.test.tsx` | 11 | useConciliacaoPage — confirmação e conciliação manual · persiste conta a pagar e só então exibe o estado que o servidor gravou · etapa 163: o cliente NÃO reescreve a lista quando o servidor não confirmou na releitura · fluxo manual: o diálogo já persistiu — handleManualSuccess NÃO confirma de novo, só atualiza o estado … |
 | `src/hooks/__tests__/useImportacaoXMLNFe.ibscbs.test.tsx` | 11 | useImportacaoXMLNFe — grupo IBS/CBS/IS (etapa 41) · lê o grupo IBSCBS e IS destacado no item da nota 2026 · lê os totais IBSCBSTot e ISTot da nota 2026 · não quebra nota antiga sem grupo IBSCBS/IS … |
 | `src/hooks/__tests__/useImportacaoXMLNFe.validacao.test.tsx` | 11 | importarNFes ? valida??o contra cat?logo (etapa 46) · consulta cclasstrib e catalogo_ncm uma vez por lote · anexa REG-011 ? nota e ainda assim a importa · catálogo vazio não gera alerta (carga da RFB ainda não rodou) … |
@@ -6340,9 +6364,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/__tests__/hojeFusoLocal.test.ts` | 8 | hoje em fuso local após 21h BRT · hojeIso do catálogo fiscal é o dia civil local · normalizarReferencia(Date) usa o dia civil local · cache fiscal não expira antes da meia-noite local do último dia de vigência … |
 | `src/lib/__tests__/ip-mask.test.ts` | 8 | ip-mask · retorna  · não mascara quando desabilitado · mascara os dois últimos octetos de IPv4 … |
 | `src/lib/__tests__/privacy-redact.test.ts` | 8 | redactPath · redige token de convite e contador no path · decodifica URL-encoding antes de redigir (?redirect=%2Fconvite%2F) · remove query e hash por completo (busca, CPF, magic link) … |
-| `src/lib/__tests__/route-contract.test.ts` | 8 | contrato rotas ↔ ROUTE_META ↔ paleta (N-168) · o parser enxerga as rotas do App e de src/routes · toda rota declarada tem ROUTE_META, salvo a allowlist · a allowlist não guarda rota removida nem rota que já ganhou metadado … |
-| `src/lib/__tests__/rt-snapshot-pre-correcao.test.ts` | 8 | RT Snapshot Baseline Pré-Correção (baseline histórica — não falhar CI) · Motor 1 — calcularTributosReforma (calcular-tributos.ts) · ano ${ano}: totalTributosNovos + totalTributosAntigos snapshot · Motor 2 — calcularReformaTributaria (calculadora/reforma-tributaria.ts) … |
-| … +404 linhas — lista completa em `context.json` | | |
+| … +407 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6383,6 +6405,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `notify_slack` | `src/components/admin/telemetry/regras-alerta/regraAlertaModel.ts` |
 | `notify_sms` | `src/components/admin/telemetry/regras-alerta/regraAlertaModel.ts` |
 | `notify_whatsapp` | `src/components/admin/telemetry/regras-alerta/regraAlertaModel.ts` |
+| `asaas` | `src/components/asaas/AsaasAuditoriaPanel.tsx` |
+| `asaas` | `src/components/asaas/AsaasEstatisticasCards.tsx` |
 | `asaas` | `src/components/asaas/AssinaturaDialog.tsx` |
 | `asaas` | `src/components/asaas/AssinaturasListPanel.tsx` |
 | `invoke(` | `src/components/asaas/AssinaturasListPanel.tsx` |
@@ -6444,7 +6468,9 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `asaas` | `src/hooks/useAsaas.helpers.ts` |
 | `asaas` | `src/hooks/useAsaas.ts` |
 | `asaas` | `src/hooks/useAsaas.types.ts` |
+| `asaas` | `src/hooks/useAsaasEstatisticas.ts` |
 | `asaas` | `src/hooks/useAsaasFilaAuditoria.ts` |
+| `asaas` | `src/hooks/useAsaasWebhookReplay.ts` |
 | `invoke(` | `src/hooks/useAuthValidation.ts` |
 | `invoke(` | `src/hooks/useBenchmarkSetorial.ts` |
 | `invoke(` | `src/hooks/useBlingNFe.ts` |
@@ -6506,6 +6532,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `notifyNavStack` | `src/lib/navigation.ts` |
 | `notify` | `src/lib/notify.ts` |
 | `notify` | `src/lib/toast-confetti.tsx` |
+| `asaas` | `src/lib/asaas/estatisticas.ts` |
 | `notifyOnActivation` | `src/lib/sefaz-contingency/constants.ts` |
 | `notifyOnDeactivation` | `src/lib/sefaz-contingency/constants.ts` |
 | `notifyOnActivation` | `src/lib/sefaz-contingency/types.ts` |
@@ -6655,12 +6682,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `asaas` | `supabase/migrations/20260728214657_9ced93f8-4a12-458a-9a86-fc4359b6c16c.sql` |
 | `asaas` | `supabase/migrations/20260728214750_22fdf05d-a28b-40eb-bd2f-ea165020d0ed.sql` |
 | `asaas` | `supabase/migrations/20260729153021_7c97554e-e2e4-4c6e-9904-cb755883452a.sql` |
-| `asaas` | `supabase/migrations/20260730125124_6afdd9ff-fa70-478c-b8a7-6eb63dc2524f.sql` |
-| `asaas` | `supabase/migrations/20260822120000_reconciliar_risco_credito_asaas.sql` |
-| `asaas` | `supabase/migrations/20260825100000_reconciliar_schema_completo.sql` |
-| `asaas` | `supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql` |
-| `notify_performance_alert_trigger` | `supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql` |
-| … +39 linhas — lista completa em `context.json` | |
+| … +44 linhas — lista completa em `context.json` | |
 
 ## N. Regras citadas em comentários do código
 
@@ -6966,4 +6988,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Verifica se já existe regra com mesmo padrão; se sim, incrementa vezes_aplicada. | `src/hooks/useRegrasConciliacao.ts` |
 | Retorna a regra mais relevante, se houver. | `src/hooks/useRegrasConciliacao.ts` |
 | (elisao_creditos_auditoria.regra_id) referencia a regra, então o caminho é desativar. | `src/hooks/useRegrasCreditosElisao.ts` |
-| … +803 linhas — lista completa em `context.json` | |
+| … +806 linhas — lista completa em `context.json` | |

@@ -6,22 +6,22 @@
    "src/pages (130)"
   ],
   "componentes": [
-   "src/components (851)",
+   "src/components (853)",
    "src/pages (221)",
    "src/hooks (3)"
   ],
   "hooks": [
-   "src/hooks (298)",
+   "src/hooks (300)",
    "src/components (28)",
    "src/pages (6)"
   ],
   "servicos_logica": [
-   "src/lib (324)",
+   "src/lib (326)",
    "scripts/graphify (7)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (612)",
+   "co-localizado (__tests__) (615)",
    "outro (142)",
    "co-localizado (*.test) (105)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 42,
  "extensao_componentes": [
-  ".tsx (1079)"
+  ".tsx (1081)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: estatísticas e exportação de auditoria do Asaas (#863)",
    "feat: cadastro das regras de crédito de elisão fiscal (#860)",
    "feat: histórico de sessões de conciliação com detalhe e desfazer (#859)",
    "feat: eventos de webhook, mapeamento de etapas e status real do Bitrix24 (#862)",
-   "fix(auth): troca de empresa no commit do login não se perde (E-032) (#871)",
-   "chore(ci): inclui observabilidade-banco na lista do deploy controlado (#869)"
+   "fix(auth): troca de empresa no commit do login não se perde (E-032) (#871)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

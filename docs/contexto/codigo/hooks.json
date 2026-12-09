@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 336,
+ "total": 338,
  "hooks": [
   {
    "arquivo": "src/components/admin/anomalia-preferences/useSaveAnomaliaPreferences.ts",
@@ -1909,6 +1909,36 @@
    "coberto_por_testes": 0
   },
   {
+   "arquivo": "src/hooks/useAsaasEstatisticas.ts",
+   "hooks_exportados": [
+    "useAsaasAuditoriaEmpresa",
+    "useAsaasPaymentStats",
+    "useExportarAuditoriaAsaas"
+   ],
+   "linhas": 151,
+   "dominio": "hooks",
+   "tabelas": [
+    "asaas_audit_trail"
+   ],
+   "rpcs": [
+    "export_asaas_audit_csv",
+    "get_asaas_payment_stats"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMutation",
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/asaas/AsaasAuditoriaPanel.tsx",
+    "src/components/asaas/AsaasEstatisticasCards.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
    "arquivo": "src/hooks/useAsaasFilaAuditoria.ts",
    "hooks_exportados": [
     "useAsaasAuditTrail",
@@ -1935,6 +1965,29 @@
     "src/pages/Asaas.tsx"
    ],
    "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useAsaasWebhookReplay.ts",
+   "hooks_exportados": [
+    "useReenfileirarWebhooks"
+   ],
+   "linhas": 38,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [
+    "webhook-replay"
+   ],
+   "hooks_internos": [
+    "useMutation",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/asaas/WebhooksLogPanel.tsx"
+   ],
+   "coberto_por_testes": 0
   },
   {
    "arquivo": "src/hooks/useAuditLog.ts",
@@ -2079,7 +2132,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 160,
+   "usado_por": 163,
    "usado_por_arquivos": [
     "src/components/admin/AnomaliaToastHistorico.tsx",
     "src/components/admin/CronJobsStatus.tsx",
@@ -2091,6 +2144,8 @@
     "src/components/analytics/BenchmarkingSetorial.tsx",
     "src/components/aprovacoes/ConfiguracaoAprovacaoCard.tsx",
     "src/components/aprovacoes/PasswordResetApprovals.tsx",
+    "src/components/asaas/AsaasAuditoriaPanel.tsx",
+    "src/components/asaas/WebhooksLogPanel.tsx",
     "src/components/auth/EmpresaSelectionGate.tsx",
     "src/components/auth/PermissionGate.tsx",
     "src/components/auth/ProtectedRoute.tsx",
@@ -2108,9 +2163,7 @@
     "src/components/conciliacao/RegrasConciliacaoPanel.tsx",
     "src/components/conciliacao/SessoesConciliacaoHistorico.tsx",
     "src/components/conciliacao/SessoesConciliacaoPanel.tsx",
-    "src/components/configuracoes/RegrasBloqueioDuplicidadePanel.tsx",
-    "src/components/configuracoes/RegrasRiscoTab.tsx",
-    "src/components/configuracoes/RetencaoDadosPanel.tsx"
+    "src/components/configuracoes/RegrasBloqueioDuplicidadePanel.tsx"
    ],
    "coberto_por_testes": 5
   },
@@ -4267,7 +4320,7 @@
     "useWebhooksLog",
     "useWebhooksRecentes"
    ],
-   "linhas": 84,
+   "linhas": 82,
    "dominio": "hooks",
    "tabelas": [
     "conciliacoes",

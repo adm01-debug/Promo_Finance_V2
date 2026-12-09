@@ -1158,6 +1158,29 @@
    "src/hooks/useAsaas.ts",
    "src/lib/currency.ts"
   ],
+  "src/components/asaas/AsaasAuditoriaPanel.tsx": [
+   "src/components/ui/alert.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/select.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/components/ui/table.tsx",
+   "src/hooks/useAsaasEstatisticas.ts",
+   "src/hooks/useAuth.tsx",
+   "src/lib/asaas/estatisticas.ts",
+   "src/lib/formatters.ts"
+  ],
+  "src/components/asaas/AsaasEstatisticasCards.tsx": [
+   "src/components/ui/alert.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/useAsaasEstatisticas.ts",
+   "src/lib/asaas/estatisticas.ts",
+   "src/lib/formatters.ts"
+  ],
   "src/components/asaas/AssinaturaDialog.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
@@ -1311,7 +1334,10 @@
    "src/components/ui/card.tsx",
    "src/components/ui/scroll-area.tsx",
    "src/components/ui/skeleton.tsx",
+   "src/hooks/useAsaasWebhookReplay.ts",
+   "src/hooks/useAuth.tsx",
    "src/hooks/useExtratoWebhooks.ts",
+   "src/lib/asaas/webhooks.ts",
    "src/lib/formatters.ts"
   ],
   "src/components/asaas/tabs/CobrancasTab.tsx": [
@@ -7807,6 +7833,14 @@
    "src/integrations/supabase/client.ts",
    "src/lib/edge-function-error.ts"
   ],
+  "src/hooks/useAsaasEstatisticas.ts": [
+   "src/hooks/useAuth.tsx",
+   "src/integrations/supabase/client.ts",
+   "src/lib/asaas/estatisticas.ts",
+   "src/lib/escopoEmpresa.ts",
+   "src/lib/file.ts",
+   "src/lib/queryClient.ts"
+  ],
   "src/hooks/useAsaasFilaAuditoria.ts": [
    "src/hooks/useAsaas.helpers.ts",
    "src/hooks/useAsaas.types.ts",
@@ -7814,6 +7848,10 @@
    "src/integrations/supabase/client.ts",
    "src/lib/edge-function-error.ts",
    "src/pages/Asaas.types.ts"
+  ],
+  "src/hooks/useAsaasWebhookReplay.ts": [
+   "src/lib/asaas/webhooks.ts",
+   "src/lib/edge-function-error.ts"
   ],
   "src/hooks/useAuditLog.ts": [
    "src/integrations/supabase/client.ts",
@@ -10008,6 +10046,8 @@
   ],
   "src/pages/Asaas.tsx": [
    "src/components/asaas/AntecipacaoDialog.tsx",
+   "src/components/asaas/AsaasAuditoriaPanel.tsx",
+   "src/components/asaas/AsaasEstatisticasCards.tsx",
    "src/components/asaas/AssinaturaDialog.tsx",
    "src/components/asaas/AssinaturasListPanel.tsx",
    "src/components/asaas/ClientesAsaasDialog.tsx",

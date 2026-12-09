@@ -2291,7 +2291,9 @@
     "useAllEmpresas",
     "useAsaas",
     "useAsaasAuditTrail",
+    "useAsaasAuditoriaEmpresa",
     "useAsaasFila",
+    "useAsaasPaymentStats",
     "useAtualizarEmpresa",
     "useAuth",
     "useCallback",
@@ -2300,6 +2302,7 @@
     "useCriarEmpresa",
     "useEffect",
     "useExcluirEmpresa",
+    "useExportarAuditoriaAsaas",
     "useExtratoBancario",
     "useHistoricoAnalisesPreditivas",
     "useMotionValue",
@@ -2307,6 +2310,7 @@
     "useQuery",
     "useQueryClient",
     "useReativarEmpresa",
+    "useReenfileirarWebhooks",
     "useSearchParams",
     "useSpring",
     "useState",
@@ -2319,15 +2323,19 @@
     "useAllEmpresas",
     "useAsaas",
     "useAsaasAuditTrail",
+    "useAsaasAuditoriaEmpresa",
     "useAsaasFila",
+    "useAsaasPaymentStats",
     "useAtualizarEmpresa",
     "useAuth",
     "useConciliacoes",
     "useCriarEmpresa",
     "useExcluirEmpresa",
+    "useExportarAuditoriaAsaas",
     "useExtratoBancario",
     "useHistoricoAnalisesPreditivas",
     "useReativarEmpresa",
+    "useReenfileirarWebhooks",
     "useUrlTab",
     "useWebhooksLog",
     "useWebhooksRecentes"
@@ -2352,10 +2360,14 @@
     "vw_webhooks_recentes",
     "webhooks_log"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "export_asaas_audit_csv",
+    "get_asaas_payment_stats"
+   ],
    "edges": [
     "asaas-proxy",
-    "gerar-resumo-financeiro-diario"
+    "gerar-resumo-financeiro-diario",
+    "webhook-replay"
    ],
    "canais_realtime": [],
    "flags": [],
@@ -2366,7 +2378,7 @@
     "presentation",
     "progressbar"
    ],
-   "arquivos_puxados": 101
+   "arquivos_puxados": 109
   },
   {
    "protegida": true,

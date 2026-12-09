@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1219,
+ "migrations": 1220,
  "seeds": [],
  "avisos": [
   "219 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -8512,7 +8512,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 1,
+   "usada_no_front": 2,
    "usada_em_edges": [
     "asaas-proxy",
     "asaas-webhook",
@@ -53104,6 +53104,11 @@
    "usada_em": 1
   },
   {
+   "nome": "export_asaas_audit_csv",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "fn_balancete",
    "definida": true,
    "usada_em": 1
@@ -53140,6 +53145,11 @@
   },
   {
    "nome": "get_acessos_suspeitos",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "get_asaas_payment_stats",
    "definida": true,
    "usada_em": 1
   },

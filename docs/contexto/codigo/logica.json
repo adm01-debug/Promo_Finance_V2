@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 345,
+ "total": 347,
  "por_camada": {
   "config": 2,
   "contexts": 1,
   "integrations": 3,
-  "lib": 324,
+  "lib": 326,
   "python": 15
  },
  "arquivos": [
@@ -793,7 +793,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 366,
+   "usado_por": 367,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
@@ -1045,6 +1045,75 @@
     "pages/tributario"
    ],
    "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/asaas/estatisticas.ts",
+   "camada": "lib",
+   "exports": [
+    "EstatisticasCobrancas",
+    "FILTROS_AUDITORIA_VAZIOS",
+    "FiltrosAuditoria",
+    "TAMANHO_PAGINA_AUDITORIA",
+    "TaxasCobrancas",
+    "calcularTaxas",
+    "csvTemLinhas",
+    "dataParaArquivo",
+    "escaparLike",
+    "faixaDaPagina",
+    "formatarPercentual",
+    "limitesDoPeriodo",
+    "nomeArquivoAuditoria",
+    "parseEstatisticas",
+    "periodoValido",
+    "prepararCsvParaDownload",
+    "slugEmpresa",
+    "totalDePaginas"
+   ],
+   "export_default": null,
+   "linhas": 195,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "components/asaas",
+    "hooks"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/asaas/webhooks.ts",
+   "camada": "lib",
+   "exports": [
+    "InfoStatusWebhook",
+    "StatusWebhook",
+    "infoStatusWebhook",
+    "mensagemReenfileirado",
+    "webhookReenfileiravel"
+   ],
+   "export_default": null,
+   "linhas": 41,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/asaas",
+    "hooks"
+   ],
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -2531,7 +2600,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 17,
+   "usado_por": 18,
    "usado_por_modulos": [
     "components/integracoes",
     "components/usuarios",
@@ -2592,7 +2661,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 36,
+   "usado_por": 37,
    "usado_por_modulos": [
     "components/dashboard",
     "components/reforma-tributaria",
@@ -2912,10 +2981,11 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_modulos": [
     "components/contabilidade",
-    "components/ui"
+    "components/ui",
+    "hooks"
    ],
    "coberto_por_testes": 0,
    "orfao": false
@@ -3178,7 +3248,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 387,
+   "usado_por": 389,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
@@ -4654,7 +4724,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 20,
+   "usado_por": 21,
    "usado_por_modulos": [
     "components/contabilidade",
     "hooks",

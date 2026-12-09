@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1079,
+ "total": 1081,
  "orfaos": 28,
  "nomes_duplicados": {
   "Accordion": [
@@ -2017,6 +2017,40 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/asaas/AsaasAuditoriaPanel.tsx",
+   "exports": [
+    "AsaasAuditoriaPanel"
+   ],
+   "export_default": null,
+   "linhas": 293,
+   "dominio": "components/asaas",
+   "hooks_locais": [
+    "useAsaasAuditoriaEmpresa",
+    "useAuth",
+    "useExportarAuditoriaAsaas"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/asaas/AsaasEstatisticasCards.tsx",
+   "exports": [
+    "AsaasEstatisticasCards"
+   ],
+   "export_default": null,
+   "linhas": 133,
+   "dominio": "components/asaas",
+   "hooks_locais": [
+    "useAsaasPaymentStats"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/asaas/AssinaturaDialog.tsx",
    "exports": [
     "AssinaturaDialog"
@@ -2337,9 +2371,11 @@
     "WebhooksLogPanel"
    ],
    "export_default": null,
-   "linhas": 180,
+   "linhas": 225,
    "dominio": "components/asaas",
    "hooks_locais": [
+    "useAuth",
+    "useReenfileirarWebhooks",
     "useWebhooksLog",
     "useWebhooksRecentes"
    ],
@@ -12377,7 +12413,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 94,
+   "usado_por": 96,
    "orfao": false
   },
   {
@@ -12415,7 +12451,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 506,
+   "usado_por": 507,
    "orfao": false
   },
   {
@@ -12464,7 +12500,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 597,
+   "usado_por": 598,
    "orfao": false
   },
   {
@@ -12505,7 +12541,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 528,
+   "usado_por": 530,
    "orfao": false
   },
   {
@@ -12898,7 +12934,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 256,
+   "usado_por": 257,
    "orfao": false
   },
   {
@@ -12912,7 +12948,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 195,
+   "usado_por": 196,
    "orfao": false
   },
   {
@@ -13244,7 +13280,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 201,
+   "usado_por": 202,
    "orfao": false
   },
   {
@@ -13343,7 +13379,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 166,
+   "usado_por": 168,
    "orfao": false
   },
   {
@@ -13436,7 +13472,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 153,
+   "usado_por": 154,
    "orfao": false
   },
   {
@@ -14228,7 +14264,7 @@
     "Asaas"
    ],
    "export_default": "Asaas",
-   "linhas": 403,
+   "linhas": 416,
    "dominio": "pages",
    "hooks_locais": [
     "useAllEmpresas",

@@ -4999,7 +4999,8 @@
     "zod.ts"
    ],
    "chamada_pelo_front": [
-    "src/components/integracoes/WebhookReplayPanel.tsx"
+    "src/components/integracoes/WebhookReplayPanel.tsx",
+    "src/hooks/useAsaasWebhookReplay.ts"
    ],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,

@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 907,
+ "total": 910,
  "por_tipo": {
   "contrato": 14,
   "e2e": 39,
   "pytest": 31,
-  "unit": 813
+  "unit": 816
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 612
+   "arquivos": 615
   },
   {
    "padrao": "outro",
@@ -2998,6 +2998,16 @@
    "casos": 8
   },
   {
+   "arquivo": "src/hooks/__tests__/useAsaasEstatisticas.test.tsx",
+   "tipo": "unit",
+   "linhas": 173,
+   "testa": [
+    "src/hooks/useAsaasEstatisticas.ts",
+    "src/lib/asaas/estatisticas.ts"
+   ],
+   "casos": 8
+  },
+  {
    "arquivo": "src/hooks/__tests__/useAsaasFilaAuditoria.test.tsx",
    "tipo": "unit",
    "linhas": 184,
@@ -4991,6 +5001,24 @@
    "testa": [
     "src/lib/arquitetura/analisador-imports.ts",
     "src/lib/arquitetura/grafo-observado.json"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/lib/asaas/__tests__/estatisticas.test.ts",
+   "tipo": "unit",
+   "linhas": 168,
+   "testa": [
+    "src/lib/asaas/estatisticas.ts"
+   ],
+   "casos": 19
+  },
+  {
+   "arquivo": "src/lib/asaas/__tests__/webhooks.test.ts",
+   "tipo": "unit",
+   "linhas": 26,
+   "testa": [
+    "src/lib/asaas/webhooks.ts"
    ],
    "casos": 3
   },
@@ -8687,6 +8715,7 @@
   "src/hooks/useAprovacoesPendentesCount.ts": 1,
   "src/hooks/useApuracoesTributarias.ts": 1,
   "src/hooks/useAsaas.ts": 1,
+  "src/hooks/useAsaasEstatisticas.ts": 1,
   "src/hooks/useAsaasFilaAuditoria.ts": 1,
   "src/hooks/useAuditLog.ts": 1,
   "src/hooks/useAuditoriaCompliance.ts": 1,
@@ -8812,6 +8841,8 @@
   "src/lib/arquitetura/escopo-empresa.ts": 1,
   "src/lib/arquitetura/grafo-observado.json": 1,
   "src/lib/arquitetura/modulos.ts": 2,
+  "src/lib/asaas/estatisticas.ts": 2,
+  "src/lib/asaas/webhooks.ts": 1,
   "src/lib/audit-diff.ts": 1,
   "src/lib/audit-priority.ts": 1,
   "src/lib/bancos/codigo-compe.ts": 1,
@@ -9351,6 +9382,7 @@
    "src/hooks/useAnomaliasReabertasIndex.ts",
    "src/hooks/useAsaas.helpers.ts",
    "src/hooks/useAsaas.types.ts",
+   "src/hooks/useAsaasWebhookReplay.ts",
    "src/hooks/useAuditoriaCFC.ts",
    "src/hooks/useBalancete.ts",
    "src/hooks/useBankAccounts.ts",
