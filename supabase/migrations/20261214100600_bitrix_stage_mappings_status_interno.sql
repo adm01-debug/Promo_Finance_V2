@@ -13,6 +13,13 @@
 -- (0 linhas, sem leitor nem escritor; a fonte de verdade é bitrix_oauth_tokens)
 -- ganha comentário para ninguém voltar a usá-la por engano.
 
+-- Reprodutibilidade (replay do zero): em produção a tabela já tem bitrix_stage_id/bitrix_stage_name,
+-- mas a migration 20260825110000 a cria só com id/lalamove_status/empresa_id/created_at.
+-- Em produção estas duas linhas são no-op.
+ALTER TABLE public.bitrix24_stage_mappings
+  ADD COLUMN IF NOT EXISTS bitrix_stage_id text,
+  ADD COLUMN IF NOT EXISTS bitrix_stage_name text;
+
 ALTER TABLE public.bitrix24_stage_mappings
   ADD COLUMN IF NOT EXISTS status_interno text;
 
