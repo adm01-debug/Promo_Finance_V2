@@ -2,8 +2,8 @@ import { createClient, type SupabaseClient } from 'npm:@supabase/supabase-js@2.4
 import {
   aplicarVariaveis,
   dataAlvoUtc,
-  normalizarCanais,
-  normalizarDiasGatilho,
+  diasDoPlano,
+  planejarDisparos,
   type CanalRegua,
   type DadosMensagem,
   type TemplateCobranca,
@@ -75,7 +75,10 @@ export const handler = withEdgeObservability('executar-regua-cobranca', async (r
       const supabase = createClient(supabaseUrl, serviceRoleKey);
       const { data: regras, error: regrasError } = await supabase
         .from('regua_cobranca')
-        .select('id,nome,descricao,dias_gatilho,canais,empresa_id,etapa,ordem')
+        .select(
+          // `regua_cobranca_etapas` (+ template fixado) define o plano quando a régua tem etapas.
+          'id,nome,descricao,dias_gatilho,canais,empresa_id,etapa,ordem,regua_cobranca_etapas(dias_offset,ordem,ativo,templates_cobranca(canal,assunto,corpo,ativo))'
+        )
         .eq('ativo', true)
         .eq('auto_executar', true)
         .order('ordem', { ascending: true });
@@ -90,10 +93,9 @@ export const handler = withEdgeObservability('executar-regua-cobranca', async (r
 
       for (const regra of regras ?? []) {
         if (!regra.empresa_id) continue;
-        const dias = normalizarDiasGatilho(regra.dias_gatilho);
-        const canais = normalizarCanais(regra.canais);
+        const plano = planejarDisparos(regra);
 
-        for (const dia of dias) {
+        for (const dia of diasDoPlano(plano)) {
           if (truncado) break;
           const dataVencimento = dataAlvoUtc(agora, dia);
           const contas: ContaRegua[] = [];
@@ -134,8 +136,7 @@ export const handler = withEdgeObservability('executar-regua-cobranca', async (r
               break;
             }
             contasProcessadas += 1;
-            for (const canal of canais) {
-              const etapa = regra.etapa || regra.nome;
+            for (const { canal, etapa, template } of plano.filter((d) => d.dia === dia)) {
               const correlationId = crypto.randomUUID();
 
               if (dryRun) {
@@ -188,6 +189,7 @@ export const handler = withEdgeObservability('executar-regua-cobranca', async (r
                 erroEnvio = await enviarCobranca(supabase, canal, conta, regra, requestId, {
                   empresaId: regra.empresa_id,
                   etapa,
+                  template,
                 });
               } catch (erro) {
                 erroEnvio = mensagemErro(erro);
@@ -303,10 +305,12 @@ export async function enviarCobranca(
   },
   regra: { nome: string; descricao: string | null },
   requestId: string,
-  origem: { empresaId: string; etapa: string }
+  origem: { empresaId: string; etapa: string; template?: TemplateCobranca | null }
 ): Promise<string | null> {
   const cliente = Array.isArray(conta.clientes) ? conta.clientes[0] : conta.clientes;
-  const template = await carregarTemplate(supabase, origem.empresaId, origem.etapa, canal);
+  // Template fixado pela etapa da régua (`regua_cobranca_etapas`) vence a busca por etapa/canal.
+  const template =
+    origem.template ?? (await carregarTemplate(supabase, origem.empresaId, origem.etapa, canal));
   const corpoBase =
     template?.corpo?.trim() || regra.descricao || 'Seu título está próximo do vencimento.';
   const dados: DadosMensagem = {
