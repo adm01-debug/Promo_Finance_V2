@@ -29,7 +29,7 @@ import { DocumentacaoAPI } from '@/components/api/DocumentacaoAPI';
 import { GestaoContratos } from '@/components/contratos/GestaoContratos';
 import { AssinaturaDigital } from '@/components/documentos/AssinaturaDigital';
 import { ComprovanteOCR } from '@/components/comprovantes/ComprovanteOCR';
-import { BiometricSettings } from '@/components/configuracoes/BiometricSettings';
+import { WebAuthnManager } from '@/components/auth/WebAuthnManager';
 import { ConfiguracaoConciliacaoPanel } from '@/components/conciliacao/ConfiguracaoConciliacaoPanel';
 import { RegrasConciliacaoPanel } from '@/components/conciliacao/RegrasConciliacaoPanel';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -365,7 +365,7 @@ export default function Configuracoes() {
         <TabsContent value="seguranca">
           <div className="space-y-6">
             <SecurityStatusBanner />
-            <BiometricSettings />
+            <WebAuthnManager />
             <SecuritySettings />
           </div>
         </TabsContent>
