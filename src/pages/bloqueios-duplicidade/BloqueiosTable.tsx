@@ -16,6 +16,7 @@ import { ptBR } from 'date-fns/locale';
 import { toast } from 'sonner';
 import { formatCurrency } from '@/lib/formatters';
 import { itemVariants, type BloqueioRow } from './types';
+import { normalizarStatusBloqueio, rotuloStatusBloqueio } from '@/lib/duplicidade/bloqueios';
 import { clickable } from '@/lib/clickable';
 
 interface BloqueiosTableProps {
@@ -124,6 +125,16 @@ export function BloqueiosTable({ bloqueios, isLoading, onOpenDetails }: Bloqueio
                             <span className="text-[11px] font-black text-primary">
                               {formatCurrency(b.valor_bloqueado)}
                             </span>
+                            <Badge
+                              variant="outline"
+                              className={`text-[8px] uppercase border-none ${
+                                normalizarStatusBloqueio(b.status) === 'ativo'
+                                  ? 'bg-amber-500/10 text-amber-500'
+                                  : 'bg-primary/10 text-primary'
+                              }`}
+                            >
+                              {rotuloStatusBloqueio(b.status)}
+                            </Badge>
                             {b.match_type === 'fuzzy' && (
                               <Badge className="bg-amber-500/20 text-amber-500 text-[8px] border-none uppercase">
                                 Fuzzy Match
