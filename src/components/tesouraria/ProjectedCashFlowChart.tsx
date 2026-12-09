@@ -117,7 +117,7 @@ export function ProjectedCashFlowChart({
                 borderRadius: '8px',
               }}
               labelStyle={{ color: 'var(--t0)', fontWeight: 'bold' }}
-              formatter={(value: number) => [formatCurrencyCompact(value), '']}
+              formatter={(value) => [formatCurrencyCompact(Number(value)), '']}
             />
             <Legend verticalAlign="top" height={36} />
             <Area

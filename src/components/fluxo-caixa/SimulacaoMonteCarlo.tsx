@@ -260,8 +260,8 @@ export function SimulacaoMonteCarlo({
                   tickLine={false}
                 />
                 <RechartsTooltip
-                  formatter={(v: number, name: string) => [
-                    formatCurrency(v),
+                  formatter={(v, name) => [
+                    formatCurrency(Number(v)),
                     name === 'p10'
                       ? 'Pessimista (P10)'
                       : name === 'p50'

@@ -129,7 +129,7 @@ export function CashbackSimuladorPanel() {
                           <Cell key={index} fill={COLORS[index % COLORS.length]} />
                         ))}
                       </Pie>
-                      <Tooltip formatter={(v: number) => formatCurrency(v)} />
+                      <Tooltip formatter={(v) => formatCurrency(Number(v))} />
                       <Legend />
                     </PieChart>
                   </ResponsiveContainer>
