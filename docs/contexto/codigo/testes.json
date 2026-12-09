@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 860,
+ "total": 861,
  "por_tipo": {
   "contrato": 14,
   "e2e": 39,
   "pytest": 31,
-  "unit": 766
+  "unit": 767
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 571
+   "arquivos": 572
   },
   {
    "padrao": "outro",
@@ -3843,11 +3843,11 @@
   {
    "arquivo": "src/lib/__tests__/barcode-parser.test.ts",
    "tipo": "unit",
-   "linhas": 111,
+   "linhas": 161,
    "testa": [
     "src/lib/barcode-parser.ts"
    ],
-   "casos": 16
+   "casos": 22
   },
   {
    "arquivo": "src/lib/__tests__/boot-health.test.ts",
@@ -4743,6 +4743,15 @@
     "src/lib/arquitetura/grafo-observado.json"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/lib/bancos/__tests__/codigo-compe.test.ts",
+   "tipo": "unit",
+   "linhas": 21,
+   "testa": [
+    "src/lib/bancos/codigo-compe.ts"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/lib/compras/__tests__/conferencia-pedido.test.ts",
@@ -8349,6 +8358,7 @@
   "src/lib/arquitetura/modulos.ts": 2,
   "src/lib/audit-diff.ts": 1,
   "src/lib/audit-priority.ts": 1,
+  "src/lib/bancos/codigo-compe.ts": 1,
   "src/lib/barcode-parser.ts": 1,
   "src/lib/boot-health.ts": 1,
   "src/lib/brazilian-validators.ts": 2,

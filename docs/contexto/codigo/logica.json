@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 327,
+ "total": 328,
  "por_camada": {
   "config": 2,
   "contexts": 1,
   "integrations": 3,
-  "lib": 306,
+  "lib": 307,
   "python": 15
  },
  "arquivos": [
@@ -703,8 +703,9 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_modulos": [
+    "components/reforma-tributaria",
     "lib/reforma-tributaria"
    ],
    "coberto_por_testes": 6,
@@ -1160,6 +1161,29 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/bancos/codigo-compe.ts",
+   "camada": "lib",
+   "exports": [
+    "codigoCompe"
+   ],
+   "export_default": null,
+   "linhas": 19,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/contas-bancarias"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/barcode-parser.ts",
    "camada": "lib",
    "exports": [
@@ -1169,7 +1193,7 @@
     "validarCodigoBarras"
    ],
    "export_default": null,
-   "linhas": 305,
+   "linhas": 377,
    "tabelas": [],
    "rpcs": [],
    "edges": [],

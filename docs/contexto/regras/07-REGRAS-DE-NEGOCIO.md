@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6e7c84da4c` · branch `main` · 2026-12-09 03:20 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3d8bdf22db` · branch `main` · 2026-12-09 04:39 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1604,7 +1604,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `sem_grupo` | escreve | `supabase/functions/reprocessar-creditos-ibscbs/index.ts` |
 | `status` | `sem_regra` | compara, escreve | `src/components/contabilidade/contabilizacao-automatica/SimulacaoDialog.tsx`<br>`src/components/contabilidade/contabilizacao-automatica/StatsCards.tsx`<br>`supabase/functions/contabilizar-evento/index.ts` |
 | `status` | `sem_telefone` | compara, escreve | `src/components/contas-receber/EnviarCobrancaDialog.tsx`<br>`supabase/functions/enviar-sms-cobranca/index.ts` |
-| … +296 linhas — lista completa em `context.json` | | | |
+| … +297 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -3340,6 +3340,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 - **calculaModulo11(bloco: string)** — `src/lib/barcode-parser.ts`
   ```
   let soma = 0; let peso = 2; for (let i = bloco.length - 1; i >= 0; i--) { soma += parseInt(bloco[i]) * peso; peso = peso === 9 ? 2 : peso + 1; } const resto = soma % 11; if (resto === 0 || resto === 1 || resto === 10) return 1; return 11 - resto;
+  ```
+- **calculaModulo11Convenio(bloco: string)** — `src/lib/barcode-parser.ts`
+  ```
+  let soma = 0; let peso = 2; for (let i = bloco.length - 1; i >= 0; i--) { soma += parseInt(bloco[i]) * peso; peso = peso === 9 ? 2 : peso + 1; } const resto = soma % 11; return resto === 0 || resto === 1 ? 0 : 11 - resto;
   ```
 - **validarCodigoBarras(codigo: string)** — `src/lib/barcode-parser.ts`
   ```
@@ -5762,7 +5766,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | ; import { Card, CardContent, CardDescription, CardHeader, CardTitle } from  | `src/components/contabilidade/ContabilizacaoAutomaticaTab.tsx` |
 | Nada para exportar. | `src/components/contabilidade/IndicesTab.tsx` |
 | ; import { Badge } from  | `src/components/contabilidade/PreValidacaoSpedPanel.tsx` |
-| … +934 linhas — lista completa em `context.json` | |
+| … +935 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5836,7 +5840,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261213110000_rls_admin_escopo_empresa_gate25.sql` |
 | `financeiro` | `supabase/migrations/20261214001000_aposenta_rotulos_app_role.sql` |
 
-## K. Testes como especificação (6511 testes em 658 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6521 testes em 659 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5880,6 +5884,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/components/reforma-tributaria/__tests__/GlossarioTooltip.test.tsx` | 28 | GlossarioTooltip · Termos conhecidos · renderiza termo CBS com dashed underline · renderiza termo IBS … |
 | `src/lib/__tests__/plano-contas-csv-importer.test.ts` | 28 | parsePlanoContasCsv — cabeçalho e formato · rejeita arquivo vazio · rejeita cabeçalho sem colunas obrigatórias · aceita  … |
 | `src/lib/tributario/__tests__/ipi-iss.test.ts` | 28 | TIPI — catálogo · não possui NCM duplicado e todos têm 8 dígitos · normaliza NCM com máscara · IPI … |
+| `src/lib/__tests__/barcode-parser.test.ts` | 27 | Barcode Parser · parseBoleto · código inválido com poucos dígitos retorna erros · 44 dígitos é reconhecido como código de barras … |
 | `src/lib/tributario/__tests__/cobertura-extra.test.ts` | 27 | fator-r — calcularFolha12m · retorna 0 com histórico vazio · soma os 12 meses anteriores quando há histórico completo · proporcionaliza para empresa em início de atividade … |
 | `src/lib/tributario/__tests__/folha-encargos.test.ts` | 27 | folha — FAP e RAT ajustado · normaliza o FAP dentro do intervalo legal · aplica RAT ajustado = RAT × FAP respeitando piso e teto · resolve o RAT nominal por override, grau de risco e CNAE … |
 | `src/hooks/__tests__/anomaliaPreferencesValidation.test.ts` | 26 | validateAnomaliaPreferencesPatch — duração · aceita range válido · rejeita fora do range: %s · rejeita não-inteiro: %s … |
@@ -5909,7 +5914,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/hooks/__tests__/useAprovacoes.test.tsx` | 21 | useComentariosAprovacao (contrato real user_id/comentario) · busca comentarios com select simples (sem embed profiles — FK inexistente) · propaga erro do supabase · useConfiguracaoAprovacao (alcada com varias faixas ativas) … |
 | `src/lib/tributario/elisao/__tests__/detectar-jcp.test.ts` | 21 | detectarJCP · deve identificar oportunidade aplicável para empresa Lucro Real com PL e lucro positivos · deve limitar JCP a 50% do lucro se o limite do PL for superior · não deve ser aplicável para empresas fora do Lucro Real … |
 | `src/components/admin/telemetry/__tests__/RegrasAlertaPanel.test.tsx` | 20 | RegrasAlertaPanel · lista as regras da empresa ativa filtrando por empresa_id · mostra estado vazio · mostra erro de carga com botão de nova tentativa … |
-| `src/lib/__tests__/barcode-parser.test.ts` | 20 | Barcode Parser · parseBoleto · código inválido com poucos dígitos retorna erros · 44 dígitos é reconhecido como código de barras … |
 | `src/hooks/financial/__tests__/useContasReceberPagar.test.tsx` | 19 | useContasReceber · consulta a view vw_contas_receber_painel ordenando por data_vencimento asc e primeira pagina · agrega todas as paginas: totais deixam de parar nos primeiros 1.000 titulos · passa de 20.000 titulos sem truncar: o fim vem do count do servidor … |
 | `src/lib/financeiro/__tests__/conciliacao-extrato.test.ts` | 19 | titulosCompativeis · aceita diferença de até R$ 0,05 e 5 dias · ehMesmoPagador · reconhece o cliente escrito na descrição do crédito … |
 | `src/lib/tributario/__tests__/conformidade-fiscal.test.ts` | 19 | classificarConformidade · mapeia as quatro faixas nos limites exatos · calcularConformidade — casos unitários · retorna 100 para conjunto vazio (sem obrigações, sem risco) … |
@@ -6140,7 +6144,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/components/configuracoes/__tests__/RegrasRoteamentoTab.test.tsx` | 7 | RegrasRoteamentoTab · mostra a regra real com empresa, conta de destino e condição do banco · acusa regra sem conta de destino · persiste o liga/desliga da regra … |
 | `src/components/configuracoes/__tests__/retencao-dados-panel.test.tsx` | 7 | RetencaoDadosPanel · não renderiza nem consulta para quem não é admin global · chama a RPC desenhada para isso e lista as políticas ordenadas · marca retenção indefinida como guarda-para-sempre e conta no resumo … |
 | `src/components/contabilidade/__tests__/ImportLancamentosCSVDialog.guarda.test.tsx` | 7 | ImportLancamentosCSVDialog — trabalho não salvo · upload é limpo; preview marca trabalho não salvo (N-124) · Escape no preview pede confirmação e só descarta ao confirmar (N-129) · Voltar do browser no preview pede confirmação antes de descartar (N-125, N-129) … |
-| … +358 linhas — lista completa em `context.json` | | |
+| … +359 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6764,4 +6768,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Calcular data de vencimento (último dia útil do mês seguinte) | `src/hooks/useRetencoesFonte.ts` |
 | Retenções pendentes próximas do vencimento | `src/hooks/useRetencoesFonte.ts` |
 | * Severidades padronizadas reutilizadas pelos pickers de UI/validação. */ | `src/hooks/useSavedFilterSubscriptions.ts` |
-| … +750 linhas — lista completa em `context.json` | |
+| … +751 linhas — lista completa em `context.json` | |

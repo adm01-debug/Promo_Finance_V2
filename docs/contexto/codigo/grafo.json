@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2262,
- "arestas": 9871,
+ "nos": 2263,
+ "arestas": 9875,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -50,7 +50,7 @@
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
-   "importado_por": 150
+   "importado_por": 152
   },
   {
    "arquivo": "src/components/ui/table.tsx",
@@ -286,7 +286,7 @@
   {
    "modulo": "hooks",
    "depende_de": 26,
-   "importado_por": 71
+   "importado_por": 72
   },
   {
    "modulo": "components/ui",
@@ -344,6 +344,16 @@
    "importado_por": 1
   },
   {
+   "modulo": "components/reforma-tributaria",
+   "depende_de": 10,
+   "importado_por": 3
+  },
+  {
+   "modulo": "config",
+   "depende_de": 0,
+   "importado_por": 13
+  },
+  {
    "modulo": "contexts",
    "depende_de": 2,
    "importado_por": 11
@@ -359,11 +369,6 @@
    "importado_por": 4
   },
   {
-   "modulo": "components/reforma-tributaria",
-   "depende_de": 9,
-   "importado_por": 3
-  },
-  {
    "modulo": "components/shared",
    "depende_de": 3,
    "importado_por": 9
@@ -372,11 +377,6 @@
    "modulo": "components/tributario",
    "depende_de": 9,
    "importado_por": 3
-  },
-  {
-   "modulo": "config",
-   "depende_de": 0,
-   "importado_por": 12
   }
  ],
  "arestas_em": "docs/contexto/codigo/grafo-arestas.json"

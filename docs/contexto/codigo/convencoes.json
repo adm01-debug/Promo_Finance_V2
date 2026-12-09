@@ -16,12 +16,12 @@
    "src/pages (5)"
   ],
   "servicos_logica": [
-   "src/lib (306)",
+   "src/lib (307)",
    "scripts/graphify (7)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (571)",
+   "co-localizado (__tests__) (572)",
    "outro (141)",
    "co-localizado (*.test) (100)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(front): convenio de 48 digitos, codigo COMPE da conta, empresa nas queries e CBS do cronograma (#848)",
+   "chore(docs): alinha docs ao codigo (n8n, openapi, HOTFIX, TESTING, FUNCIONALIDADES, matriz de contratos) (#847)",
    "fix(documentos): assinatura digital deixa de simular envio com sucesso (#850)",
    "chore(docs): ledger do plano QA marca as 85 etapas da #838 como concluidas (#846)",
-   "feat(compras): liga a conferencia de recebimento (DD-136) ao fluxo de pedido de compra (#845)",
-   "fix(migrations): tres migrations do ledger nao rodavam em producao (#843)",
-   "fix(migrations): push nao morre no trigger quebrado de duplicidade (#841)"
+   "feat(compras): liga a conferencia de recebimento (DD-136) ao fluxo de pedido de compra (#845)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

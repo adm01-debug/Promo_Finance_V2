@@ -2049,13 +2049,14 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 145,
+   "usado_por": 147,
    "usado_por_arquivos": [
     "src/components/admin/AnomaliaToastHistorico.tsx",
     "src/components/admin/CronJobsStatus.tsx",
     "src/components/admin/FiscalHealthBadge.tsx",
     "src/components/admin/ResumosExecutivosTab.tsx",
     "src/components/admin/telemetry/RuntimeErrorsPanel.tsx",
+    "src/components/analytics/BenchmarkingSetorial.tsx",
     "src/components/aprovacoes/ConfiguracaoAprovacaoCard.tsx",
     "src/components/aprovacoes/PasswordResetApprovals.tsx",
     "src/components/auth/EmpresaSelectionGate.tsx",
@@ -2079,8 +2080,7 @@
     "src/components/configuracoes/SecuritySettings.tsx",
     "src/components/configuracoes/SecurityStatusBanner.tsx",
     "src/components/contabilidade/DreBalancoTab.tsx",
-    "src/components/contabilidade/FilterPresetsManager.tsx",
-    "src/components/contabilidade/LancamentosTab.tsx"
+    "src/components/contabilidade/FilterPresetsManager.tsx"
    ],
    "coberto_por_testes": 5
   },

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6e7c84da4ccc840884edae4d115708e8740c8d75` (2026-12-08T23:41:01-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3d8bdf22db3f4d2411ce4b09d1881f5dcfdc853d` (2026-12-09T01:17:51-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2969), SQL (1298), Markdown (245), JSON (102), JavaScript (100), Python (46), Shell (29), YAML (26)
+- linguagens: TypeScript (2971), SQL (1298), Markdown (245), JSON (102), JavaScript (100), Python (46), Shell (29), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,21 +34,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4876 |
-| arquivos_codigo | 3112 |
-| linhas_codigo | 541301 |
+| arquivos_total | 4878 |
+| arquivos_codigo | 3114 |
+| linhas_codigo | 541480 |
 | rotas | 132 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
 | itens_menu | 31 |
-| modulos | 133 |
+| modulos | 134 |
 | componentes | 1055 |
 | hooks | 324 |
 | edge_functions | 118 |
 | tabelas | 338 |
 | migrations | 1212 |
 | cron_jobs | 35 |
-| testes | 860 |
+| testes | 861 |
 | workflows | 20 |
 | scripts | 134 |
 | docs_md | 245 |
@@ -57,8 +57,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - telas: src/pages (129)
 - componentes: src/components (832), src/pages (216), src/hooks (3)
 - hooks: src/hooks (287), src/components (28), src/pages (5)
-- servicos_logica: src/lib (306), scripts/graphify (7), src/integrations (3)
-- testes: co-localizado (__tests__) (571), outro (141), co-localizado (*.test) (100)
+- servicos_logica: src/lib (307), scripts/graphify (7), src/integrations (3)
+- testes: co-localizado (__tests__) (572), outro (141), co-localizado (*.test) (100)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/integrity (23), scripts/security (20), scripts/ci (19)
@@ -592,12 +592,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `EXECAO_RESTYLE_METRONIC_V9.md` — EXCEÇÃO FORMAL: Epic de Restyle Metronic v9 (118 linhas)
 - `EXECAO_VELA_DARK.md` — EXCEÇÃO FORMAL: Epic de Restyle Vela-dark (137 linhas)
 - `HANDOFF_VELA_DARK.md` — HANDOFF — Epic Vela-dark Promo_Finance_V2 (227 linhas)
-- `PENDENCIAS.md` — PENDÊNCIAS — Promo Finance V2 (308 linhas)
+- `PENDENCIAS.md` — PENDÊNCIAS — Promo Finance V2 (310 linhas)
 - `PLANO_100.md` (560 linhas)
 - `PLANO_50.md` — PLANO_50 — 50 etapas de melhoria e correção (484 linhas)
 - `README.md` — Promo Finance (65 linhas)
 - `RELATORIO_ACEITE_VELA_DARK.md` — RELATÓRIO DE ACEITE — Epic Vela-dark · Promo_Finance_V2 (100 linhas)
-- `RELATORIO_CI.md` — RELATÓRIO CI — Promo Finance V2 (339 linhas)
+- `RELATORIO_CI.md` — RELATÓRIO CI — Promo Finance V2 (342 linhas)
 - `RELATORIO_IMPLEMENTACAO_EXAUSTIVO.md` — RELATÓRIO DE IMPLEMENTAÇÃO EXAUSTIVO — Epic Vela-dark (180 linhas)
 - `SECURITY.md` — Política de Segurança — Promo Finance V2 (50 linhas)
 - `SECURITY_RULES.md` — SECURITY_RULES (103 linhas)
@@ -633,7 +633,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/MIGRATIONS_ADR.md` — ADR — Migrations Consolidadas (356 migrations) (79 linhas)
 - `docs/MIGRATION_CHECKLIST.md` — Checklist de Migração — Schema, RLS/Policies e Índices entre Projetos Supabase (199 linhas)
 - `docs/MODULARIZATION_REPORT.md` — Relatório de Modularização (>400 linhas) (41 linhas)
-- `docs/N8N_WORKFLOWS.md` — Integração n8n — Triagem, Tarefas e Roteamento por Score (42 linhas)
+- `docs/N8N_WORKFLOWS.md` — Integração n8n — Triagem, Tarefas e Roteamento por Score (59 linhas)
 - `docs/PERFORMANCE.md` — ⚡ Guia de Performance - Promo Finance (315 linhas)
 - `docs/PLANO_AUDITORIA_FINANCEIRA_100_ETAPAS_2026-09-10.md` — Auditoria funcional e financeira — plano de melhorias em 100 etapas (160 linhas)
 - `docs/PLANO_EXCELENCIA_10_10.md` — Plano de Excelência 10/10 — Promo Finance (72 linhas)
@@ -654,16 +654,18 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/SECURITY.md` — Segurança (57 linhas)
 - `docs/SECURITY_DEFINER_ATTESTATION.md` — SECURITY DEFINER — Attestation & Justificativas (217 linhas)
 - `docs/STAGING_MIGRATION.md` — Runbook — Migração para Staging (137 linhas)
-- `docs/TESTING.md` — Guia de Testes (60 linhas)
+- `docs/TESTING.md` — Guia de Testes (67 linhas)
 - `docs/VALIDACAO_EXAUSTIVA_R2_2026-09-03.md` — Validação Exaustiva R2 — 2026-09-03 (182 linhas)
 - `docs/VALIDACAO_SEGURANCA_GATEWAY_2026-08-27.md` — Validação de segurança dos gateways — 2026-08-27 (49 linhas)
-- `docs/contract-conformance-summary.md` — Conformidade de Contratos — Edge Functions (117 linhas)
+- `docs/contract-conformance-summary.md` — Conformidade de Contratos — Edge Functions (129 linhas)
 - `docs/prod-readiness.md` — Prontidão para produção — Promo_Finance_V2 (907 linhas)
 - `docs/testing-architecture.md` — Freight Quest Testing Architecture (38 linhas)
 - subpastas de docs/: docs/archive (16), docs/agentes (13), docs/receitafederal (11), docs/guides (9), docs/qa (8), docs/auditoria (7), docs/execucao-cline (5), docs/runbooks (5), docs/adr (3), docs/auditoria-financeira-20260910 (2), docs/ci (2), docs/contexto (2), docs/migracao (2), docs/api (1), docs/auditoria-20260912 (1), docs/evidencias (1)
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-09 `3d8bdf2` fix(front): convenio de 48 digitos, codigo COMPE da conta, empresa nas queries e CBS do cronograma (#848)
+- 2026-12-09 `d890ed3` chore(docs): alinha docs ao codigo (n8n, openapi, HOTFIX, TESTING, FUNCIONALIDADES, matriz de contratos) (#847)
 - 2026-12-08 `6e7c84d` fix(documentos): assinatura digital deixa de simular envio com sucesso (#850)
 - 2026-12-08 `f8f0130` chore(docs): ledger do plano QA marca as 85 etapas da #838 como concluidas (#846)
 - 2026-12-08 `3779da5` feat(compras): liga a conferencia de recebimento (DD-136) ao fluxo de pedido de compra (#845)
@@ -677,8 +679,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-08 `b245d18` feat(contas-pagar): pedido de pagamento do Supply vira conta a pagar por parcela, com gatilho e crédito (RB-009, lote Fi
 - 2026-12-08 `cfe3e38` fix(ci): baseline de integridade inclui as tabelas de alçada e chave PIX da #772 (#837)
 - 2026-12-08 `7acf11e` fix: reduz a superfície SECURITY DEFINER exposta e atualiza a allowlist do Gate #28 (#810)
-- 2026-12-08 `811d7be` feat(admin): painel do vigia de saúde no centro de comando de SRE (RLS nova — não mergear sem você) (#786)
-- 2026-12-08 `abfed53` feat(contas-receber): recebe a venda aprovada do Promo Champions (#776)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

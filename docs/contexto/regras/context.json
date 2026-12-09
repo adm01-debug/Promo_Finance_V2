@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6e7c84da4ccc840884edae4d115708e8740c8d75",
+  "sha": "3d8bdf22db3f4d2411ce4b09d1881f5dcfdc853d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-09 03:20 UTC",
-  "files_total": 4910,
-  "code_files": 4411,
-  "code_lines": 629514
+  "generated_at": "2026-12-09 04:39 UTC",
+  "files_total": 4912,
+  "code_files": 4413,
+  "code_lines": 629695
  },
  "version": "1.3.2",
- "facts_hash": "589c3e24017689d5",
+ "facts_hash": "f83c94791917a115",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -341,7 +341,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1597,
+   ".ts": 1599,
    ".tsx": 1371,
    ".sql": 1298,
    ".mjs": 83,
@@ -68454,7 +68454,7 @@
     "rpc_transitive": [
      "registrar_auditoria_config"
     ],
-    "deps_count": 49
+    "deps_count": 50
    },
    {
     "path": "",
@@ -68913,7 +68913,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 23
+    "deps_count": 24
    },
    {
     "path": "",
@@ -69621,7 +69621,7 @@
     "rpc_transitive": [
      "registrar_auditoria_config"
     ],
-    "deps_count": 79
+    "deps_count": 80
    },
    {
     "path": "/contas-pagar",
@@ -78954,7 +78954,7 @@
   {
    "module": "src/components",
    "files": 1174,
-   "lines": 194560,
+   "lines": 194577,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -79619,8 +79619,8 @@
   },
   {
    "module": "src/lib",
-   "files": 536,
-   "lines": 74988,
+   "files": 538,
+   "lines": 75152,
    "tables": [
     "a",
     "aliquotas_interestaduais",
@@ -91300,6 +91300,10 @@
    },
    {
     "file": "src/components/contas-bancarias/NovaContaDialog.tsx",
+    "msg": "Banco sem código COMPE cadastrado: ${banco}"
+   },
+   {
+    "file": "src/components/contas-bancarias/NovaContaDialog.tsx",
     "msg": "Erro ao adicionar conta: "
    },
    {
@@ -96465,6 +96469,10 @@
    {
     "file": "src/lib/barcode-parser.ts",
     "text": "Posição 6-9: Fator de vencimento"
+   },
+   {
+    "file": "src/lib/barcode-parser.ts",
+    "text": "sem banco/fator de vencimento — não passa pela leitura bancária abaixo."
    },
    {
     "file": "src/lib/barcode-parser.ts",
@@ -126142,6 +126150,12 @@
    {
     "file": "src/lib/barcode-parser.ts",
     "field": "tipo",
+    "value": "convenio",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/barcode-parser.ts",
+    "field": "tipo",
     "value": "bancario",
     "kind": "escreve"
    },
@@ -133622,6 +133636,12 @@
     "name": "calculaModulo11",
     "params": "bloco: string",
     "body": "let soma = 0; let peso = 2; for (let i = bloco.length - 1; i >= 0; i--) { soma += parseInt(bloco[i]) * peso; peso = peso === 9 ? 2 : peso + 1; } const resto = soma % 11; if (resto === 0 || resto === 1 || resto === 10) return 1; return 11 - resto;"
+   },
+   {
+    "file": "src/lib/barcode-parser.ts",
+    "name": "calculaModulo11Convenio",
+    "params": "bloco: string",
+    "body": "let soma = 0; let peso = 2; for (let i = bloco.length - 1; i >= 0; i--) { soma += parseInt(bloco[i]) * peso; peso = peso === 9 ? 2 : peso + 1; } const resto = soma % 11; return resto === 0 || resto === 1 ? 0 : 11 - resto;"
    },
    {
     "file": "src/lib/barcode-parser.ts",
@@ -148621,6 +148641,34 @@
    },
    {
     "file": "src/lib/__tests__/barcode-parser.test.ts",
+    "name": "convênio / concessionária (48 dígitos, FEBRABAN)"
+   },
+   {
+    "file": "src/lib/__tests__/barcode-parser.test.ts",
+    "name": "lê valor e segmento de um convênio válido (mod10)"
+   },
+   {
+    "file": "src/lib/__tests__/barcode-parser.test.ts",
+    "name": "valida DV por mod11 e lê o valor em centavos"
+   },
+   {
+    "file": "src/lib/__tests__/barcode-parser.test.ts",
+    "name": "identificador 7/9 é valor de referência: não vira dinheiro"
+   },
+   {
+    "file": "src/lib/__tests__/barcode-parser.test.ts",
+    "name": "aceita a linha digitável formatada com pontos e hífens"
+   },
+   {
+    "file": "src/lib/__tests__/barcode-parser.test.ts",
+    "name": "dígito alterado reprova o DV do bloco"
+   },
+   {
+    "file": "src/lib/__tests__/barcode-parser.test.ts",
+    "name": "não confunde com o layout bancário (sem banco 836, sem data)"
+   },
+   {
+    "file": "src/lib/__tests__/barcode-parser.test.ts",
     "name": "extrai código do banco"
    },
    {
@@ -153518,6 +153566,18 @@
    {
     "file": "src/lib/arquitetura/__tests__/snapshot-grafo.test.ts",
     "name": "resumo de drift está sincronizado e zerado"
+   },
+   {
+    "file": "src/lib/bancos/__tests__/codigo-compe.test.ts",
+    "name": "codigoCompe"
+   },
+   {
+    "file": "src/lib/bancos/__tests__/codigo-compe.test.ts",
+    "name": "%s → %s"
+   },
+   {
+    "file": "src/lib/bancos/__tests__/codigo-compe.test.ts",
+    "name": "banco desconhecido não vira "
    },
    {
     "file": "src/lib/compras/__tests__/conferencia-pedido.test.ts",
@@ -187978,6 +188038,9 @@
      "expert": [
       "escreve:src/hooks/expert-actions/financial-actions.ts"
      ],
+     "convenio": [
+      "escreve:src/lib/barcode-parser.ts"
+     ],
      "otimista": [
       "escreve:src/lib/cashflow-scenarios.ts"
      ],
@@ -217643,7 +217706,7 @@
   },
   "src/components/analytics/BenchmarkingSetorial.tsx": {
    "path": "src/components/analytics/BenchmarkingSetorial.tsx",
-   "lines": 329,
+   "lines": 334,
    "exports": [
     "function BenchmarkingSetorial"
    ],
@@ -217661,12 +217724,14 @@
     "contas_receber": [
      "data_recebimento",
      "data_vencimento",
+     "empresa_id",
      "status",
      "valor"
     ],
     "contas_pagar": [
      "data_pagamento",
      "data_vencimento",
+     "empresa_id",
      "status",
      "valor"
     ]
@@ -224790,7 +224855,7 @@
   },
   "src/components/contas-bancarias/NovaContaDialog.tsx": {
    "path": "src/components/contas-bancarias/NovaContaDialog.tsx",
-   "lines": 175,
+   "lines": 182,
    "exports": [
     "function NovaContaDialog"
    ],
@@ -224801,6 +224866,7 @@
     }
    ],
    "errors": [
+    "Banco sem código COMPE cadastrado: ${banco}",
     "Erro ao adicionar conta: ",
     "Preencha os campos obrigatórios (Empresa, Banco, Conta)"
    ]
@@ -231390,7 +231456,7 @@
   },
   "src/components/reforma-tributaria/CronogramaTransicao.tsx": {
    "path": "src/components/reforma-tributaria/CronogramaTransicao.tsx",
-   "lines": 343,
+   "lines": 344,
    "exports": [
     "function CronogramaTransicao"
    ],
@@ -233250,7 +233316,7 @@
   },
   "src/components/simuladores/SimuladorAntecipacao.tsx": {
    "path": "src/components/simuladores/SimuladorAntecipacao.tsx",
-   "lines": 398,
+   "lines": 402,
    "exports": [
     "function SimuladorAntecipacao"
    ],
@@ -233264,6 +233330,7 @@
     "contas_receber": [
      "cliente_nome",
      "data_vencimento",
+     "empresa_id",
      "id",
      "status",
      "valor"
@@ -253387,7 +253454,7 @@
   },
   "src/lib/barcode-parser.ts": {
    "path": "src/lib/barcode-parser.ts",
-   "lines": 306,
+   "lines": 378,
    "exports": [
     "interface DadosBoleto",
     "function parseBoleto",
@@ -253412,6 +253479,11 @@
     },
     {
      "field": "tipo",
+     "value": "convenio",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
      "value": "bancario",
      "kind": "escreve"
     },
@@ -253426,6 +253498,7 @@
     "Validação básica - se a data for muito antiga ou futura demais",
     "Campo 5: FFFFVVVVVVVVVV (14 dígitos - fator vencimento + valor)",
     "Posição 6-9: Fator de vencimento",
+    "sem banco/fator de vencimento — não passa pela leitura bancária abaixo.",
     "Fator de vencimento (posições 6-9)"
    ],
    "doc": "Parser de código de barras de boletos brasileiros Suporta: - Código de barras (44 dígitos) - Linha digitável (47 dígitos para boletos bancários, 48 para convênio/concessionárias)",
@@ -253439,6 +253512,11 @@
      "name": "calculaModulo11",
      "params": "bloco: string",
      "body": "let soma = 0; let peso = 2; for (let i = bloco.length - 1; i >= 0; i--) { soma += parseInt(bloco[i]) * peso; peso = peso === 9 ? 2 : peso + 1; } const resto = soma % 11; if (resto === 0 || resto === 1 || resto === 10) return 1; return 11 - resto;"
+    },
+    {
+     "name": "calculaModulo11Convenio",
+     "params": "bloco: string",
+     "body": "let soma = 0; let peso = 2; for (let i = bloco.length - 1; i >= 0; i--) { soma += parseInt(bloco[i]) * peso; peso = peso === 9 ? 2 : peso + 1; } const resto = soma % 11; return resto === 0 || resto === 1 ? 0 : 11 - resto;"
     },
     {
      "name": "validarCodigoBarras",
@@ -255629,8 +255707,22 @@
   },
   "src/lib/__tests__/barcode-parser.test.ts": {
    "path": "src/lib/__tests__/barcode-parser.test.ts",
-   "lines": 112,
+   "lines": 162,
    "is_test": true,
+   "params": [
+    {
+     "name": "MOD10_EFETIVO",
+     "value": "'836700000018234512345674890123456786901234567898'"
+    },
+    {
+     "name": "MOD11_EFETIVO",
+     "value": "'828800000006999012345675890123456785901234567894'"
+    },
+    {
+     "name": "MOD10_REFERENCIA",
+     "value": "'837500000018234512345674890123456786901234567898'"
+    }
+   ],
    "tests": [
     "Barcode Parser",
     "parseBoleto",
@@ -255638,6 +255730,13 @@
     "44 dígitos é reconhecido como código de barras",
     "47 dígitos é reconhecido como linha digitável",
     "48 dígitos é reconhecido como convênio",
+    "convênio / concessionária (48 dígitos, FEBRABAN)",
+    "lê valor e segmento de um convênio válido (mod10)",
+    "valida DV por mod11 e lê o valor em centavos",
+    "identificador 7/9 é valor de referência: não vira dinheiro",
+    "aceita a linha digitável formatada com pontos e hífens",
+    "dígito alterado reprova o DV do bloco",
+    "não confunde com o layout bancário (sem banco 836, sem data)",
     "extrai código do banco",
     "fator de vencimento reiniciado (pós 22/02/2025) não perde a data",
     "banco desconhecido mostra fallback",
@@ -258161,6 +258260,24 @@
     "lista de arestas está sincronizada com o código",
     "contagem de imports analisados está sincronizada",
     "resumo de drift está sincronizado e zerado"
+   ]
+  },
+  "src/lib/bancos/codigo-compe.ts": {
+   "path": "src/lib/bancos/codigo-compe.ts",
+   "lines": 20,
+   "exports": [
+    "function codigoCompe"
+   ],
+   "doc": "Código COMPE (3 dígitos, tabela do Banco Central) dos bancos oferecidos no seletor de \"Nova conta bancária\". Antes a tela gravava \"000\" para todos."
+  },
+  "src/lib/bancos/__tests__/codigo-compe.test.ts": {
+   "path": "src/lib/bancos/__tests__/codigo-compe.test.ts",
+   "lines": 22,
+   "is_test": true,
+   "tests": [
+    "codigoCompe",
+    "%s → %s",
+    "banco desconhecido não vira "
    ]
   },
   "src/lib/brazilian-validators/bank.ts": {
@@ -297306,10 +297423,43 @@
   }
  },
  "git": {
-  "sha": "6e7c84da4ccc840884edae4d115708e8740c8d75",
+  "sha": "3d8bdf22db3f4d2411ce4b09d1881f5dcfdc853d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "3d8bdf2",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(front): convenio de 48 digitos, codigo COMPE da conta, empresa nas queries e CBS do cronograma (#848)",
+    "files": [
+     "src/components/analytics/BenchmarkingSetorial.tsx",
+     "src/components/contas-bancarias/NovaContaDialog.tsx",
+     "src/components/reforma-tributaria/CronogramaTransicao.tsx",
+     "src/components/simuladores/SimuladorAntecipacao.tsx",
+     "src/lib/__tests__/barcode-parser.test.ts",
+     "src/lib/bancos/__tests__/codigo-compe.test.ts",
+     "src/lib/bancos/codigo-compe.ts",
+     "src/lib/barcode-parser.ts"
+    ]
+   },
+   {
+    "sha": "d890ed3",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "chore(docs): alinha docs ao codigo (n8n, openapi, HOTFIX, TESTING, FUNCIONALIDADES, matriz de contratos) (#847)",
+    "files": [
+     "PENDENCIAS.md",
+     "RELATORIO_CI.md",
+     "docs/FUNCIONALIDADES_SISTEMA.md",
+     "docs/N8N_WORKFLOWS.md",
+     "docs/TESTING.md",
+     "docs/api/openapi.yaml",
+     "docs/contract-conformance-summary.md",
+     "docs/contract-conformance.json",
+     "docs/runbooks/HOTFIX.md"
+    ]
+   },
    {
     "sha": "6e7c84d",
     "date": "2026-12-08",
@@ -298171,31 +298321,6 @@
      "src/lib/__tests__/processar-nf-ocr-payload.test.ts",
      "supabase/functions/processar-nf-ocr/index.ts",
      "supabase/functions/processar-nf-ocr/payload.ts"
-    ]
-   },
-   {
-    "sha": "bace51d",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(conciliacao): lanca a movimentacao do dinheiro conciliado e corrige 5 bugs do valor pago (#784)",
-    "files": [
-     "supabase/migrations/20261205080000_conta_manual_lanca_movimentacao.sql"
-    ]
-   },
-   {
-    "sha": "a713bf3",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat: lista e revogação de convites de contador no onboarding tributário (#813)",
-    "files": [
-     "src/components/tributario/onboarding/ConvitesContadorLista.test.tsx",
-     "src/components/tributario/onboarding/ConvitesContadorLista.tsx",
-     "src/components/tributario/onboarding/StepConvidarContador.test.tsx",
-     "src/components/tributario/onboarding/StepConvidarContador.tsx",
-     "src/hooks/useConvitesContador.test.tsx",
-     "src/hooks/useConvitesContador.ts",
-     "src/lib/tributario/convites-contador.test.ts",
-     "src/lib/tributario/convites-contador.ts"
     ]
    }
   ],

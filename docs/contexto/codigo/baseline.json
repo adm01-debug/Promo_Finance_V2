@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6e7c84da4ccc840884edae4d115708e8740c8d75",
+  "commit": "3d8bdf22db3f4d2411ce4b09d1881f5dcfdc853d",
   "branch": "main",
-  "data_commit": "2026-12-08T23:41:01-03:00",
+  "data_commit": "2026-12-09T01:17:51-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "3d8bdf2",
+    "data": "2026-12-09",
+    "assunto": "fix(front): convenio de 48 digitos, codigo COMPE da conta, empresa nas queries e CBS do cronograma (#848)"
+   },
+   {
+    "sha": "d890ed3",
+    "data": "2026-12-09",
+    "assunto": "chore(docs): alinha docs ao codigo (n8n, openapi, HOTFIX, TESTING, FUNCIONALIDADES, matriz de contratos) (#847)"
+   },
    {
     "sha": "6e7c84d",
     "data": "2026-12-08",
@@ -121,19 +131,9 @@
     "sha": "4e89bb0",
     "data": "2026-12-07",
     "assunto": "feat: campos personalizados (valores) nos formulários de edição de clientes, fornecedores, contas a pagar/receber e empr"
-   },
-   {
-    "sha": "5031011",
-    "data": "2026-12-07",
-    "assunto": "feat: salvar, listar, abrir, excluir e comparar projeções da Reforma Tributária (#820)"
-   },
-   {
-    "sha": "1111c75",
-    "data": "2026-12-07",
-    "assunto": "feat: painel IPs permitidos na Central de Segurança (ip_whitelist) (#819)"
    }
   ],
-  "arquivos_mudados_7d": 1421,
+  "arquivos_mudados_7d": 1436,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 118
+    "mudancas": 119
    },
    {
     "pasta": "src/components/tributario",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/components/reforma-tributaria",
-    "mudancas": 111
+    "mudancas": 112
    },
    {
     "pasta": "src/components/contas-receber",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4876,
-  "arquivos_codigo": 3112,
-  "linhas_codigo": 541301,
+  "arquivos_total": 4878,
+  "arquivos_codigo": 3114,
+  "linhas_codigo": 541480,
   "rotas": 132,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
-  "modulos": 133,
+  "modulos": 134,
   "componentes": 1055,
   "hooks": 324,
   "edge_functions": 118,
   "tabelas": 338,
   "migrations": 1212,
   "cron_jobs": 35,
-  "testes": 860,
+  "testes": 861,
   "workflows": 20,
   "scripts": 134,
   "docs_md": 245
@@ -696,7 +696,7 @@
   },
   "src/components": {
    "arquivos": 1174,
-   "linhas": 193386
+   "linhas": 193403
   },
   "src/config": {
    "arquivos": 3,
@@ -719,8 +719,8 @@
    "linhas": 20884
   },
   "src/lib": {
-   "arquivos": 536,
-   "linhas": 74452
+   "arquivos": 538,
+   "linhas": 74614
   },
   "src/main.tsx": {
    "arquivos": 1,

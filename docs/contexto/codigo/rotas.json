@@ -5012,7 +5012,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 81
+   "arquivos_puxados": 82
   },
   {
    "protegida": true,
@@ -8460,7 +8460,9 @@
    "definida_em": "src/routes/geralRoutes.tsx",
    "redireciona": null,
    "hooks": [
+    "useAuth",
     "useCallback",
+    "useContext",
     "useMemo",
     "useMotionValue",
     "useQuery",
@@ -8468,7 +8470,9 @@
     "useState",
     "useTransform"
    ],
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useAuth"
+   ],
    "tabelas": [
     "contas_receber",
     "frontend_error_logs",
@@ -8481,7 +8485,7 @@
    "papeis": [
     "button"
    ],
-   "arquivos_puxados": 24
+   "arquivos_puxados": 25
   },
   {
    "protegida": false,

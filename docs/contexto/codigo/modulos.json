@@ -520,7 +520,7 @@
    "modulo": "components/analytics",
    "arquivos": 6,
    "testes": 0,
-   "linhas": 1044,
+   "linhas": 1049,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2535,7 +2535,7 @@
    "modulo": "components/contas-bancarias",
    "arquivos": 6,
    "testes": 0,
-   "linhas": 827,
+   "linhas": 834,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2635,7 +2635,8 @@
     "components/ui",
     "hooks",
     "integrations/supabase",
-    "lib"
+    "lib",
+    "lib/bancos"
    ],
    "pacotes_externos": [
     "@tanstack/react-query",
@@ -5921,7 +5922,7 @@
    "modulo": "components/reforma-tributaria",
    "arquivos": 70,
    "testes": 12,
-   "linhas": 12126,
+   "linhas": 12127,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6049,6 +6050,7 @@
     "components/motion",
     "components/tributario",
     "components/ui",
+    "config",
     "hooks",
     "lib",
     "lib/reforma-tributaria",
@@ -6421,12 +6423,14 @@
    "modulo": "components/simuladores",
    "arquivos": 4,
    "testes": 0,
-   "linhas": 648,
+   "linhas": 652,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 2,
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useAuth"
+   ],
    "hooks_definidos": [],
    "edges": [],
    "tabelas": [
@@ -6464,6 +6468,7 @@
    ],
    "depende_de_modulos": [
     "components/ui",
+    "hooks",
     "integrations/supabase",
     "lib"
    ],
@@ -7270,6 +7275,7 @@
     "components/copilot",
     "components/expert",
     "components/integracoes",
+    "components/reforma-tributaria",
     "components/tributario",
     "hooks",
     "hooks/bling",
@@ -9137,6 +9143,7 @@
     "components/security",
     "components/settings",
     "components/shared",
+    "components/simuladores",
     "components/tesouraria",
     "components/tributario",
     "components/ui",
@@ -9819,7 +9826,7 @@
    "modulo": "lib",
    "arquivos": 86,
    "testes": 2,
-   "linhas": 10901,
+   "linhas": 10973,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10089,6 +10096,36 @@
     "node:fs",
     "node:path"
    ]
+  },
+  {
+   "modulo": "lib/bancos",
+   "arquivos": 1,
+   "testes": 1,
+   "linhas": 19,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "components/contas-bancarias"
+   ],
+   "depende_de_modulos": [],
+   "pacotes_externos": []
   },
   {
    "modulo": "lib/brazilian-validators",

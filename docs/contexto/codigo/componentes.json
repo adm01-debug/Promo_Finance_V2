@@ -1699,9 +1699,11 @@
     "BenchmarkingSetorial"
    ],
    "export_default": null,
-   "linhas": 328,
+   "linhas": 333,
    "dominio": "components/analytics",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useAuth"
+   ],
    "tabelas": [
     "contas_pagar",
     "contas_receber"
@@ -5757,7 +5759,7 @@
     "NovaContaDialog"
    ],
    "export_default": null,
-   "linhas": 174,
+   "linhas": 181,
    "dominio": "components/contas-bancarias",
    "hooks_locais": [],
    "tabelas": [
@@ -9428,7 +9430,7 @@
     "CronogramaTransicao"
    ],
    "export_default": "CronogramaTransicao",
-   "linhas": 342,
+   "linhas": 343,
    "dominio": "components/reforma-tributaria",
    "hooks_locais": [
     "useReformaTributaria"
@@ -10836,9 +10838,11 @@
     "SimuladorAntecipacao"
    ],
    "export_default": null,
-   "linhas": 397,
+   "linhas": 401,
    "dominio": "components/simuladores",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useAuth"
+   ],
    "tabelas": [
     "contas_receber"
    ],

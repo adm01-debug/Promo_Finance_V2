@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2969)",
+   "TypeScript (2971)",
    "SQL (1298)",
    "Markdown (245)",
    "JSON (102)",
@@ -939,7 +939,7 @@
   {
    "arquivo": "PENDENCIAS.md",
    "titulo": "PENDÊNCIAS — Promo Finance V2",
-   "linhas": 308
+   "linhas": 310
   },
   {
    "arquivo": "PLANO_100.md",
@@ -964,7 +964,7 @@
   {
    "arquivo": "RELATORIO_CI.md",
    "titulo": "RELATÓRIO CI — Promo Finance V2",
-   "linhas": 339
+   "linhas": 342
   },
   {
    "arquivo": "RELATORIO_IMPLEMENTACAO_EXAUSTIVO.md",
@@ -1144,7 +1144,7 @@
   {
    "arquivo": "docs/N8N_WORKFLOWS.md",
    "titulo": "Integração n8n — Triagem, Tarefas e Roteamento por Score",
-   "linhas": 42
+   "linhas": 59
   },
   {
    "arquivo": "docs/PERFORMANCE.md",
@@ -1249,7 +1249,7 @@
   {
    "arquivo": "docs/TESTING.md",
    "titulo": "Guia de Testes",
-   "linhas": 60
+   "linhas": 67
   },
   {
    "arquivo": "docs/VALIDACAO_EXAUSTIVA_R2_2026-09-03.md",
@@ -1264,7 +1264,7 @@
   {
    "arquivo": "docs/contract-conformance-summary.md",
    "titulo": "Conformidade de Contratos — Edge Functions",
-   "linhas": 117
+   "linhas": 129
   },
   {
    "arquivo": "docs/prod-readiness.md",
