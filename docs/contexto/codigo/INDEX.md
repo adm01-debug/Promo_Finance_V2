@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b840784b801d77144cae3806f6a9af3ea47bdc3d` (2026-12-09T17:23:04-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `27e4cf54a2a3780b5540e4c41afdfeac58e71e87` (2026-12-09T21:09:49Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -670,6 +670,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-09 `27e4cf5` chore(deps): framer-motion 14.14.0 -> 15.0.2 com bun.lock regenerado no bun 1.3.11 (#873)
 - 2026-12-09 `b840784` feat: alerta de pendência de conciliação — regra que estava só no banco e nunca em produção (#881)
 - 2026-12-09 `399830a` chore(docs): atualiza estado real do CI e das edge functions (122 funções, 130 tabelas) (#872)
 - 2026-12-09 `bef7f3b` feat: trilha de reset de senha e verificação de e-mail com token em hash (#865)
@@ -684,7 +685,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `62c829f` chore(ci): inclui observabilidade-banco na lista do deploy controlado (#869)
 - 2026-12-09 `cfaef69` fix: baseline do gate #26 reflete 277 funções em produção (migration do barramento de eventos) (#870)
 - 2026-12-09 `74fdca0` feat: passkeys (WebAuthn) e sessões MFA ligadas ponta a ponta (#854)
-- 2026-12-09 `a0511fd` feat: painel de observabilidade do banco (baseline de queries, RPC, exceções de índices) (#855)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
