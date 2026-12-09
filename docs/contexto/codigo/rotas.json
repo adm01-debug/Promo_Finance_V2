@@ -2300,6 +2300,7 @@
     "useConciliacoes",
     "useContext",
     "useCriarEmpresa",
+    "useDefinirEmpresaPadrao",
     "useEffect",
     "useExcluirEmpresa",
     "useExportarAuditoriaAsaas",
@@ -2330,6 +2331,7 @@
     "useAuth",
     "useConciliacoes",
     "useCriarEmpresa",
+    "useDefinirEmpresaPadrao",
     "useExcluirEmpresa",
     "useExportarAuditoriaAsaas",
     "useExtratoBancario",
@@ -2361,6 +2363,7 @@
     "webhooks_log"
    ],
    "rpcs": [
+    "definir_empresa_padrao",
     "export_asaas_audit_csv",
     "get_asaas_payment_stats"
    ],
@@ -4824,6 +4827,7 @@
     "useImportPlanoContas",
     "useIndicesContabeis",
     "useLancamentosContabeis",
+    "useLivroRazao",
     "useMemo",
     "useMotionValue",
     "useMutation",
@@ -4891,6 +4895,7 @@
     "useImportPlanoContas",
     "useIndicesContabeis",
     "useLancamentosContabeis",
+    "useLivroRazao",
     "usePlanoContaHistory",
     "usePlanoContas",
     "usePreValidacaoSped",
@@ -4955,6 +4960,7 @@
     "calcular_potencial_elisao",
     "fn_balancete",
     "fn_indices_contabeis",
+    "fn_livro_razao",
     "log_audit",
     "registrar_auditoria_config"
    ],
@@ -4978,7 +4984,7 @@
     "region",
     "status"
    ],
-   "arquivos_puxados": 275
+   "arquivos_puxados": 278
   },
   {
    "protegida": false,
@@ -6507,6 +6513,7 @@
     "useCustomFieldDefinitions",
     "useCustomFieldValues",
     "useDashboardKPIs",
+    "useDebounce",
     "useDefinirEmpresaPadrao",
     "useDeleteContaPagar",
     "useDeleteCustomFieldDefinition",
@@ -6522,6 +6529,7 @@
     "useMemo",
     "useMotionValue",
     "useMutation",
+    "useNumericInput",
     "useQuery",
     "useQueryClient",
     "useReativarEmpresa",
@@ -6529,14 +6537,20 @@
     "useResolucaoCnae",
     "useSaveCustomFieldDefinition",
     "useSaveCustomFieldValue",
+    "useScrollPosition",
+    "useSearchInput",
+    "useSiglaSugerida",
     "useSoundFeedback",
     "useSpring",
     "useState",
     "useTemVinculoAtivo",
+    "useThrottledCallback",
     "useToast",
     "useTransform",
+    "useTypingDetection",
     "useUpdateContaPagar",
-    "useUserEmpresas"
+    "useUserEmpresas",
+    "useWindowSize"
    ],
    "hooks_locais": [
     "useAllEmpresas",
@@ -6558,6 +6572,7 @@
     "useCustomFieldDefinitions",
     "useCustomFieldValues",
     "useDashboardKPIs",
+    "useDebounce",
     "useDefinirEmpresaPadrao",
     "useDeleteContaPagar",
     "useDeleteCustomFieldDefinition",
@@ -6567,15 +6582,22 @@
     "useFornecedores",
     "useFornecedoresPaginated",
     "useHaptic",
+    "useNumericInput",
     "useReativarEmpresa",
     "useResolucaoCnae",
     "useSaveCustomFieldDefinition",
     "useSaveCustomFieldValue",
+    "useScrollPosition",
+    "useSearchInput",
+    "useSiglaSugerida",
     "useSoundFeedback",
     "useTemVinculoAtivo",
+    "useThrottledCallback",
     "useToast",
+    "useTypingDetection",
     "useUpdateContaPagar",
-    "useUserEmpresas"
+    "useUserEmpresas",
+    "useWindowSize"
    ],
    "tabelas": [
     "aliquotas_interestaduais",
@@ -6605,6 +6627,8 @@
     "vw_contas_receber_painel"
    ],
    "rpcs": [
+    "definir_empresa_padrao",
+    "gerar_sigla_empresa",
     "registrar_auditoria_config"
    ],
    "edges": [
@@ -6618,7 +6642,7 @@
     "dialog",
     "status"
    ],
-   "arquivos_puxados": 89
+   "arquivos_puxados": 91
   },
   {
    "protegida": true,
@@ -7785,6 +7809,7 @@
     "useContext",
     "useCriarCentroCusto",
     "useCriarEmpresa",
+    "useDefinirEmpresaPadrao",
     "useEffect",
     "useExcluirCentroCusto",
     "useExcluirEmpresa",
@@ -7813,6 +7838,7 @@
     "useConfetti",
     "useCriarCentroCusto",
     "useCriarEmpresa",
+    "useDefinirEmpresaPadrao",
     "useExcluirCentroCusto",
     "useExcluirEmpresa",
     "usePagamentosRecorrentes",
@@ -7828,6 +7854,7 @@
     "pagamentos_recorrentes"
    ],
    "rpcs": [
+    "definir_empresa_padrao",
     "gerar_contas_recorrentes"
    ],
    "edges": [],
@@ -8120,6 +8147,7 @@
     "user_empresas"
    ],
    "rpcs": [
+    "definir_empresa_padrao",
     "gerar_darf_retencoes",
     "get_retencoes_pendentes_count",
     "pagar_darf_retencoes",
@@ -8275,6 +8303,7 @@
     "user_empresas"
    ],
    "rpcs": [
+    "definir_empresa_padrao",
     "gerar_darf_retencoes",
     "get_retencoes_pendentes_count",
     "pagar_darf_retencoes",
@@ -9008,6 +9037,7 @@
     "vw_tributario_dashboard"
    ],
    "rpcs": [
+    "definir_empresa_padrao",
     "get_retencoes_pendentes_count",
     "registrar_auditoria_config"
    ],
@@ -9251,6 +9281,7 @@
     "useAtualizarEmpresa",
     "useCalculadoraDadosReais",
     "useCriarEmpresa",
+    "useDefinirEmpresaPadrao",
     "useEffect",
     "useExcluirEmpresa",
     "useMemo",
@@ -9268,6 +9299,7 @@
     "useAtualizarEmpresa",
     "useCalculadoraDadosReais",
     "useCriarEmpresa",
+    "useDefinirEmpresaPadrao",
     "useExcluirEmpresa",
     "useReativarEmpresa"
    ],
@@ -9280,7 +9312,9 @@
     "nfe_recebidas",
     "regimes_simulados"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "definir_empresa_padrao"
+   ],
    "edges": [],
    "canais_realtime": [],
    "flags": [],
@@ -10084,6 +10118,7 @@
     "vw_tributario_dashboard"
    ],
    "rpcs": [
+    "definir_empresa_padrao",
     "get_retencoes_pendentes_count",
     "registrar_auditoria_config"
    ],
@@ -10339,6 +10374,7 @@
     "useCriarEmpresa",
     "useDREMensal",
     "useDSOAging",
+    "useDefinirEmpresaPadrao",
     "useExcluirEmpresa",
     "useFluxoCaixaDiario",
     "useFluxoCaixaView",
@@ -10365,6 +10401,7 @@
     "useCriarEmpresa",
     "useDREMensal",
     "useDSOAging",
+    "useDefinirEmpresaPadrao",
     "useExcluirEmpresa",
     "useFluxoCaixaDiario",
     "useFluxoCaixaView",
@@ -10392,7 +10429,9 @@
     "vw_saldos_contas",
     "vw_transferencias_painel"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "definir_empresa_padrao"
+   ],
    "edges": [],
    "canais_realtime": [],
    "flags": [],
@@ -11141,6 +11180,7 @@
     "useContext",
     "useConvitesContador",
     "useCriarEmpresa",
+    "useDefinirEmpresaPadrao",
     "useEffect",
     "useExcluirEmpresa",
     "useMotionValue",
@@ -11163,6 +11203,7 @@
     "useCnpjaLookup",
     "useConvitesContador",
     "useCriarEmpresa",
+    "useDefinirEmpresaPadrao",
     "useExcluirEmpresa",
     "useReativarEmpresa",
     "useResolucaoCnae",
@@ -11183,7 +11224,9 @@
     "protocolos_st_ufs",
     "ufs"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "definir_empresa_padrao"
+   ],
    "edges": [
     "cnpja-lookup",
     "convidar-contador"
@@ -11220,6 +11263,7 @@
     "useAuth",
     "useContext",
     "useCriarEmpresa",
+    "useDefinirEmpresaPadrao",
     "useEstrategiasElisaoCatalogoAdmin",
     "useExcluirEmpresa",
     "useMemo",
@@ -11241,6 +11285,7 @@
     "useAtualizarEmpresa",
     "useAuth",
     "useCriarEmpresa",
+    "useDefinirEmpresaPadrao",
     "useEstrategiasElisaoCatalogoAdmin",
     "useExcluirEmpresa",
     "useOportunidadesElisao",
@@ -11273,7 +11318,9 @@
     "protocolos_st_ufs",
     "ufs"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "definir_empresa_padrao"
+   ],
    "edges": [
     "bitrix24-sync"
    ],
@@ -11357,6 +11404,7 @@
     "user_empresas"
    ],
    "rpcs": [
+    "definir_empresa_padrao",
     "registrar_auditoria_config"
    ],
    "edges": [],
@@ -11604,6 +11652,7 @@
     "useContext",
     "useCriarEmpresa",
     "useDecidirRegimeServer",
+    "useDefinirEmpresaPadrao",
     "useEnviarBitrix24Tributario",
     "useExcluirEmpresa",
     "useExcluirSimulacaoRegime",
@@ -11628,6 +11677,7 @@
     "useAuth",
     "useCriarEmpresa",
     "useDecidirRegimeServer",
+    "useDefinirEmpresaPadrao",
     "useEnviarBitrix24Tributario",
     "useExcluirEmpresa",
     "useExcluirSimulacaoRegime",
@@ -11646,7 +11696,9 @@
     "regimes_simulados",
     "simulacoes"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "definir_empresa_padrao"
+   ],
    "edges": [
     "decidir-regime",
     "enviar-bitrix24-tributario",
@@ -11733,6 +11785,7 @@
     "user_empresas"
    ],
    "rpcs": [
+    "definir_empresa_padrao",
     "registrar_auditoria_config"
    ],
    "edges": [],
@@ -11809,6 +11862,7 @@
     "user_empresas"
    ],
    "rpcs": [
+    "definir_empresa_padrao",
     "gerar_darf_retencoes",
     "pagar_darf_retencoes",
     "registrar_auditoria_config"
@@ -11895,6 +11949,7 @@
     "useContext",
     "useCriarEmpresa",
     "useDecidirRegimeServer",
+    "useDefinirEmpresaPadrao",
     "useEffect",
     "useExcluirEmpresa",
     "useExcluirSimulacaoRegime",
@@ -11921,6 +11976,7 @@
     "useCnaes",
     "useCriarEmpresa",
     "useDecidirRegimeServer",
+    "useDefinirEmpresaPadrao",
     "useExcluirEmpresa",
     "useExcluirSimulacaoRegime",
     "useHistoricoSimulacoesRegime",
@@ -11956,7 +12012,9 @@
     "simulacoes",
     "ufs"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "definir_empresa_padrao"
+   ],
    "edges": [
     "bitrix24-sync",
     "decidir-regime"
@@ -12044,6 +12102,7 @@
     "user_empresas"
    ],
    "rpcs": [
+    "definir_empresa_padrao",
     "registrar_auditoria_config"
    ],
    "edges": [],
@@ -12121,6 +12180,7 @@
     "user_empresas"
    ],
    "rpcs": [
+    "definir_empresa_padrao",
     "registrar_auditoria_config"
    ],
    "edges": [],

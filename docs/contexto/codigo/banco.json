@@ -53069,6 +53069,11 @@
    "usada_em": 1
   },
   {
+   "nome": "definir_empresa_padrao",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "delete_cron_job",
    "definida": true,
    "usada_em": 1
@@ -53119,6 +53124,11 @@
    "usada_em": 1
   },
   {
+   "nome": "fn_livro_razao",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "gate_34_indices_nao_utilizados",
    "definida": true,
    "usada_em": 1
@@ -53140,6 +53150,11 @@
   },
   {
    "nome": "gerar_darf_retencoes",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "gerar_sigla_empresa",
    "definida": true,
    "usada_em": 1
   },

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 338,
+ "total": 340,
  "hooks": [
   {
    "arquivo": "src/components/admin/anomalia-preferences/useSaveAnomaliaPreferences.ts",
@@ -2132,7 +2132,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 163,
+   "usado_por": 164,
    "usado_por_arquivos": [
     "src/components/admin/AnomaliaToastHistorico.tsx",
     "src/components/admin/CronJobsStatus.tsx",
@@ -2209,9 +2209,10 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_arquivos": [
-    "src/components/contabilidade/BalanceteTab.tsx"
+    "src/components/contabilidade/BalanceteTab.tsx",
+    "src/components/contabilidade/LivroRazaoTab.tsx"
    ],
    "coberto_por_testes": 0
   },
@@ -3866,11 +3867,12 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_arquivos": [
     "src/components/security/EventosSegurancaTab.tsx",
     "src/components/ui/search-input.tsx",
-    "src/hooks/useOptimizedQueries.ts"
+    "src/hooks/useOptimizedQueries.ts",
+    "src/hooks/useSiglaEmpresa.ts"
    ],
    "coberto_por_testes": 2
   },
@@ -4056,15 +4058,18 @@
     "useAllEmpresas",
     "useAtualizarEmpresa",
     "useCriarEmpresa",
+    "useDefinirEmpresaPadrao",
     "useExcluirEmpresa",
     "useReativarEmpresa"
    ],
-   "linhas": 111,
+   "linhas": 131,
    "dominio": "hooks",
    "tabelas": [
     "empresas"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "definir_empresa_padrao"
+   ],
    "edges": [],
    "hooks_internos": [
     "useMutation",
@@ -4101,7 +4106,7 @@
     "src/pages/tributario/RecomendacaoExecutiva.tsx",
     "src/pages/tributario/SimulacaoRegimes.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useEntregasObrigacoes.ts",
@@ -4446,7 +4451,7 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 54,
+   "usado_por": 55,
    "usado_por_arquivos": [
     "src/components/admin/sso/ScimTokensTab.tsx",
     "src/components/clientes/ClienteDetailDialog.tsx",
@@ -4455,6 +4460,7 @@
     "src/components/contabilidade/BalanceteTab.tsx",
     "src/components/contabilidade/DreBalancoTab.tsx",
     "src/components/contabilidade/IndicesTab.tsx",
+    "src/components/contabilidade/LivroRazaoTab.tsx",
     "src/components/contabilidade/PlanoContasTab.tsx",
     "src/components/contabilidade/razao-diario/useRazaoDiarioData.ts",
     "src/components/contas-bancarias/ContaBancariaCard.tsx",
@@ -4476,8 +4482,7 @@
     "src/components/pix-hub/PixTemplates.tsx",
     "src/components/relatorios/RelatoriosAgendados.tsx",
     "src/components/tesouraria/ConsolidacaoMultiCNPJ.tsx",
-    "src/components/tesouraria/FluxoInterEmpresas.tsx",
-    "src/components/tesouraria/MatrizCNPJBanco.tsx"
+    "src/components/tesouraria/FluxoInterEmpresas.tsx"
    ],
    "coberto_por_testes": 0
   },
@@ -5314,6 +5319,26 @@
     "src/pages/admin/AuditSsoProfileSync.helpers.ts",
     "src/pages/admin/AuditSsoProfileSync.parts.tsx",
     "src/pages/admin/AuditSsoProfileSync.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useLivroRazao.ts",
+   "hooks_exportados": [
+    "useLivroRazao"
+   ],
+   "linhas": 46,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [
+    "fn_livro_razao"
+   ],
+   "edges": [],
+   "hooks_internos": [],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/contabilidade/LivroRazaoTab.tsx"
    ],
    "coberto_por_testes": 0
   },
@@ -7668,6 +7693,28 @@
     "src/hooks/useConciliacaoPage.ts"
    ],
    "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useSiglaEmpresa.ts",
+   "hooks_exportados": [
+    "useSiglaSugerida"
+   ],
+   "linhas": 21,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [
+    "gerar_sigla_empresa"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useDebounce"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/empresas/EmpresaForm.tsx"
+   ],
+   "coberto_por_testes": 0
   },
   {
    "arquivo": "src/hooks/useSimulacaoRegimes.ts",

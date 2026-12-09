@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 910,
+ "total": 913,
  "por_tipo": {
   "contrato": 14,
   "e2e": 39,
   "pytest": 31,
-  "unit": 816
+  "unit": 819
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 615
+   "arquivos": 618
   },
   {
    "padrao": "outro",
@@ -1513,6 +1513,15 @@
    "casos": 5
   },
   {
+   "arquivo": "src/components/contabilidade/__tests__/LivroRazaoTab.test.tsx",
+   "tipo": "unit",
+   "linhas": 35,
+   "testa": [
+    "src/components/contabilidade/LivroRazaoTab.tsx"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/components/contabilidade/__tests__/useSpedEcdRascunho.test.ts",
    "tipo": "unit",
    "linhas": 97,
@@ -1776,13 +1785,23 @@
    "casos": 2
   },
   {
+   "arquivo": "src/components/empresas/__tests__/EmpresaCardView.padrao.test.tsx",
+   "tipo": "unit",
+   "linhas": 60,
+   "testa": [
+    "src/components/empresas/EmpresaCardView.tsx",
+    "src/hooks/useEmpresas.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/components/empresas/__tests__/EmpresaForm.test.tsx",
    "tipo": "unit",
-   "linhas": 199,
+   "linhas": 239,
    "testa": [
     "src/components/empresas/EmpresaForm.tsx"
    ],
-   "casos": 9
+   "casos": 11
   },
   {
    "arquivo": "src/components/financeiro/__tests__/AnexoList.storage.test.tsx",
@@ -5135,6 +5154,15 @@
    "casos": 44
   },
   {
+   "arquivo": "src/lib/contabil/__tests__/livro-razao.test.ts",
+   "tipo": "unit",
+   "linhas": 144,
+   "testa": [
+    "src/lib/contabil/livro-razao.ts"
+   ],
+   "casos": 11
+  },
+  {
    "arquivo": "src/lib/contabil/__tests__/termos-livro.test.ts",
    "tipo": "unit",
    "linhas": 91,
@@ -6487,7 +6515,7 @@
   {
    "arquivo": "src/pages/__tests__/erro-de-consulta.test.tsx",
    "tipo": "unit",
-   "linhas": 181,
+   "linhas": 182,
    "testa": [
     "src/components/admin/sso/SSOProvidersList.tsx",
     "src/contexts/useEmpresaScope.ts",
@@ -8528,6 +8556,7 @@
   "src/components/configuracoes/RetencaoDadosPanel.tsx": 1,
   "src/components/configuracoes/SecuritySettings.tsx": 1,
   "src/components/contabilidade/ImportLancamentosCSVDialog.tsx": 1,
+  "src/components/contabilidade/LivroRazaoTab.tsx": 1,
   "src/components/contabilidade/SpedEcdWizardBits.tsx": 1,
   "src/components/contabilidade/ValidacoesPreSpedDialog.tsx": 1,
   "src/components/contabilidade/contabilizacao-automatica/types.ts": 1,
@@ -8567,6 +8596,7 @@
   "src/components/dashboard/DashboardFiltersHeader.tsx": 1,
   "src/components/effects/BlurText.tsx": 1,
   "src/components/empresa/EmpresaScopeBar.tsx": 1,
+  "src/components/empresas/EmpresaCardView.tsx": 1,
   "src/components/empresas/EmpresaForm.tsx": 1,
   "src/components/empresas/EmpresaHeroKPI.tsx": 1,
   "src/components/expert/ExpertHistoryPanel.tsx": 1,
@@ -8760,6 +8790,7 @@
   "src/hooks/useDashboardMetrics.ts": 2,
   "src/hooks/useDebounce.ts": 2,
   "src/hooks/useDeviceDetection.ts": 1,
+  "src/hooks/useEmpresas.ts": 1,
   "src/hooks/useEstrategiasElisaoCatalogoAdmin.ts": 1,
   "src/hooks/useExpertContext.ts": 3,
   "src/hooks/useExtratoWebhooks.ts": 1,
@@ -8868,6 +8899,7 @@
   "src/lib/contabil/indices.helpers.ts": 3,
   "src/lib/contabil/indices.ts": 3,
   "src/lib/contabil/indices.types.ts": 2,
+  "src/lib/contabil/livro-razao.ts": 1,
   "src/lib/contabil/termos-livro.ts": 1,
   "src/lib/contabilidade/fontes-contabeis.ts": 2,
   "src/lib/contabilidade/simulacao-regimes.ts": 2,
@@ -9418,7 +9450,6 @@
    "src/hooks/useDigestPreferences.ts",
    "src/hooks/useDivergenciasConciliacao.ts",
    "src/hooks/useDRETributaria.ts",
-   "src/hooks/useEmpresas.ts",
    "src/hooks/useEntregasObrigacoes.ts",
    "src/hooks/useEventosSeguranca.ts",
    "src/hooks/useEvidenciasPack.ts",
@@ -9446,6 +9477,7 @@
    "src/hooks/useIpWhitelist.ts",
    "src/hooks/useIsolamentoTenant.ts",
    "src/hooks/useLastSsoProfileSync.ts",
+   "src/hooks/useLivroRazao.ts",
    "src/hooks/useLocalStorage.ts",
    "src/hooks/useLocalStorageState.ts",
    "src/hooks/useManagedFilters.ts",
@@ -9493,6 +9525,7 @@
    "src/hooks/useScimTokens.ts",
    "src/hooks/useSecurityAlerts.ts",
    "src/hooks/useSefazObservability.ts",
+   "src/hooks/useSiglaEmpresa.ts",
    "src/hooks/useSincronizarAnomaliaBitrix.ts",
    "src/hooks/useSLOMetrics.ts",
    "src/hooks/useSlowQueryAlerts.ts",

@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 347,
+ "total": 348,
  "por_camada": {
   "config": 2,
   "contexts": 1,
   "integrations": 3,
-  "lib": 326,
+  "lib": 327,
   "python": 15
  },
  "arquivos": [
@@ -793,7 +793,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 367,
+   "usado_por": 369,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
@@ -1375,8 +1375,9 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_modulos": [
+    "components/contabilidade",
     "lib",
     "pages"
    ],
@@ -2066,10 +2067,11 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 6,
+   "usado_por": 7,
    "usado_por_modulos": [
     "components/contabilidade",
-    "hooks"
+    "hooks",
+    "lib/contabil"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -2159,6 +2161,42 @@
     "lib/contabil"
    ],
    "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/contabil/livro-razao.ts",
+   "camada": "lib",
+   "exports": [
+    "CabecalhoRazao",
+    "LinhaRazao",
+    "LivroRazaoCalculado",
+    "MovimentoRazaoBruto",
+    "NaturezaSaldo",
+    "TotaisRazao",
+    "calcularLivroRazao",
+    "formatarSaldoDC",
+    "montarCsvLivroRazao",
+    "montarHtmlImpressaoLivroRazao",
+    "naturezaSaldo",
+    "nomeArquivoLivroRazao",
+    "periodoRazaoValido"
+   ],
+   "export_default": null,
+   "linhas": 241,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/contabilidade",
+    "hooks"
+   ],
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -2910,7 +2948,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 8,
+   "usado_por": 9,
    "usado_por_modulos": [
     "components/contabilidade",
     "components/tributario",
@@ -3248,7 +3286,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 389,
+   "usado_por": 390,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",

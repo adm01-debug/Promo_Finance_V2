@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1081,
+ "total": 1082,
  "orfaos": 28,
  "nomes_duplicados": {
   "Accordion": [
@@ -5350,6 +5350,24 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/contabilidade/LivroRazaoTab.tsx",
+   "exports": [
+    "LivroRazaoTab"
+   ],
+   "export_default": null,
+   "linhas": 344,
+   "dominio": "components/contabilidade",
+   "hooks_locais": [
+    "useBalancete",
+    "useEmpresas",
+    "useLivroRazao"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/contabilidade/NovoLancamentoDialog.tsx",
    "exports": [
     "NovoLancamentoDialog"
@@ -7636,7 +7654,7 @@
     "EmpresaCardView"
    ],
    "export_default": null,
-   "linhas": 239,
+   "linhas": 251,
    "dominio": "components/empresas",
    "hooks_locais": [],
    "tabelas": [],
@@ -7650,13 +7668,14 @@
     "EmpresaForm"
    ],
    "export_default": null,
-   "linhas": 420,
+   "linhas": 462,
    "dominio": "components/empresas",
    "hooks_locais": [
     "useAtualizarEmpresa",
     "useCelebrations",
     "useCriarEmpresa",
-    "useResolucaoCnae"
+    "useResolucaoCnae",
+    "useSiglaSugerida"
    ],
    "tabelas": [],
    "edges": [],
@@ -12500,7 +12519,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 598,
+   "usado_por": 599,
    "orfao": false
   },
   {
@@ -12541,7 +12560,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 530,
+   "usado_por": 531,
    "orfao": false
   },
   {
@@ -12934,7 +12953,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 257,
+   "usado_por": 258,
    "orfao": false
   },
   {
@@ -12948,7 +12967,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 196,
+   "usado_por": 197,
    "orfao": false
   },
   {
@@ -13280,7 +13299,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 202,
+   "usado_por": 203,
    "orfao": false
   },
   {
@@ -13379,7 +13398,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 168,
+   "usado_por": 169,
    "orfao": false
   },
   {
@@ -13472,7 +13491,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 154,
+   "usado_por": 155,
    "orfao": false
   },
   {
@@ -15193,7 +15212,7 @@
     "Contabilidade"
    ],
    "export_default": "Contabilidade",
-   "linhas": 311,
+   "linhas": 319,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas",
@@ -15496,13 +15515,15 @@
     "Empresas"
    ],
    "export_default": "Empresas",
-   "linhas": 437,
+   "linhas": 451,
    "dominio": "pages",
    "hooks_locais": [
     "useAllEmpresas",
+    "useAuth",
     "useContasBancarias",
     "useContasPagar",
     "useContasReceber",
+    "useDefinirEmpresaPadrao",
     "useExcluirEmpresa",
     "useReativarEmpresa",
     "useToast"
@@ -15518,7 +15539,7 @@
     "EmpresasConteudo"
    ],
    "export_default": null,
-   "linhas": 190,
+   "linhas": 203,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],

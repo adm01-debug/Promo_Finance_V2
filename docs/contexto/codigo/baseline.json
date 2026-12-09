@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e24b92b3465a2e97ae2769cb799fbef33ba7ea17",
+  "commit": "b98936582d65d71220613dba28de923dcedd26e6",
   "branch": "main",
-  "data_commit": "2026-12-09T15:43:33Z",
+  "data_commit": "2026-12-09T13:54:58-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "b989365",
+    "data": "2026-12-09",
+    "assunto": "feat: Livro Razão, empresa padrão e sigla (#864)"
+   },
    {
     "sha": "e24b92b",
     "data": "2026-12-09",
@@ -126,14 +131,9 @@
     "sha": "62bb1eb",
     "data": "2026-12-08",
     "assunto": "fix(migrations): push nao morre no trigger quebrado de duplicidade (#841)"
-   },
-   {
-    "sha": "08eaf64",
-    "data": "2026-12-08",
-    "assunto": "fix(gate26/36): baseline de schema e indice de idempotencia (#842)"
    }
   ],
-  "arquivos_mudados_7d": 965,
+  "arquivos_mudados_7d": 977,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/contabilidade",
-    "mudancas": 189
+    "mudancas": 191
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5007,
-  "arquivos_codigo": 3235,
-  "linhas_codigo": 560718,
+  "arquivos_total": 5014,
+  "arquivos_codigo": 3242,
+  "linhas_codigo": 561778,
   "rotas": 133,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
   "modulos": 140,
-  "componentes": 1081,
-  "hooks": 338,
+  "componentes": 1082,
+  "hooks": 340,
   "edge_functions": 122,
   "tabelas": 338,
   "migrations": 1220,
   "cron_jobs": 35,
-  "testes": 910,
+  "testes": 913,
   "workflows": 20,
   "scripts": 134,
   "docs_md": 245
@@ -695,8 +695,8 @@
    "linhas": 190
   },
   "src/components": {
-   "arquivos": 1209,
-   "linhas": 200016
+   "arquivos": 1212,
+   "linhas": 200560
   },
   "src/config": {
    "arquivos": 3,
@@ -707,8 +707,8 @@
    "linhas": 712
   },
   "src/hooks": {
-   "arquivos": 461,
-   "linhas": 66592
+   "arquivos": 463,
+   "linhas": 66679
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -719,8 +719,8 @@
    "linhas": 20884
   },
   "src/lib": {
-   "arquivos": 577,
-   "linhas": 81287
+   "arquivos": 579,
+   "linhas": 81672
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -728,7 +728,7 @@
   },
   "src/pages": {
    "arquivos": 322,
-   "linhas": 53315
+   "linhas": 53359
   },
   "src/routes": {
    "arquivos": 19,
