@@ -37,6 +37,8 @@ on:
           - convidar-usuario
           - copilot-global
           - copilot-tributario
+          - credito-analise
+          - credito-solicitacao
           - decidir-regime
           - detectar-anomalias-financeiras
           - digest-silenciamentos-erro
@@ -45,6 +47,8 @@ on:
           - enviar-convite-organizacao
           - enviar-digest-conformidade
           - enviar-relatorios-tributarios-agendados
+          - enviar-sms-cobranca
+          - eventos-inbox
           - executar-analise-preditiva
           - executar-fechamento-tributario
           - executar-regua-cobranca
@@ -68,10 +72,12 @@ on:
           - gerar-sped-ecf
           - get-mapbox-token
           - get-vapid-key
+          - guardar-xml-nfe-autorizada
           - health
           - insights-relatorio
           - log-sped-bitrix24
           - mcp-query
+          - mfa-sessoes
           - monitor-health
           - monitorar-erros-frontend
           - n8n-callback
@@ -80,6 +86,7 @@ on:
           - nfe-vinculo-proxy
           - notify-performance-alert
           - notify-saved-filter
+          - observabilidade-banco
           - open-finance
           - overlay-rejeicoes-auditoria
           - prever-carga-tributaria
@@ -87,7 +94,9 @@ on:
           - processar-nf-ocr
           - processar-solicitacao-lgpd
           - projecao-reforma
+          - receber-venda-aprovada
           - relatorio-diario-anomalias
+          - reprocessar-creditos-ibscbs
           - scim-server
           - sefaz-dfe-dispatcher
           - sefaz-dfe-puxar
@@ -98,6 +107,7 @@ on:
           - simular-real
           - simular-simples
           - sincronizar-anomalia-bitrix24
+          - sincronizar-espelho-fontes
           - sso-callback
           - sso-generate-metadata
           - sso-initiate
@@ -109,13 +119,15 @@ on:
           - sync-catalogo-ncm-nbs
           - sync-fundamentacao-legal
           - sync-profile-to-bitrix
+          - upload-anexo
           - validar-token-contador
           - validate-ip-geo
           - verificar-conformidade-fiscal
+          - webauthn-autenticacao
+          - webauthn-registro
           - webhook-replay
           - webhook-retry-worker
           - webhook-simulator
-          - upload-anexo
           - whatsapp-ai-analyzer
           - whatsapp-ia-proativo
           - whatsapp-webhook
