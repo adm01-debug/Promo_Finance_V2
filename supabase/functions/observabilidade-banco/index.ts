@@ -93,20 +93,24 @@ export function repositorioReal(): RepositorioObservabilidade {
       // Uma captura = várias centenas de linhas com o mesmo (label, captured_at);
       // pular de captura em captura evita o teto de 1000 linhas do PostgREST.
       const capturas: BaselineResumo[] = [];
-      let antesDe: string | null = null;
-      while (capturas.length < limite) {
+      // Função com retorno explícito: quebra a inferência circular entre
+      // `antesDe` (atribuído dentro do laço) e o resultado da consulta (TS7022).
+      const ultimaCaptura = async (
+        corte: string | null
+      ): Promise<{
+        data: Array<{ label: string; captured_at: string }> | null;
+        error: ErroBanco | null;
+      }> => {
         const base = db.from('pg_stat_statements_baseline').select('label, captured_at');
-        const {
-          data: topo,
-          error,
-        }: {
-          data: Array<{ label: string; captured_at: string }> | null;
-          error: ErroBanco | null;
-        } = await (antesDe ? base.lt('captured_at', antesDe) : base)
+        return await (corte ? base.lt('captured_at', corte) : base)
           .order('captured_at', { ascending: false })
           .limit(1);
+      };
+      let antesDe: string | null = null;
+      while (capturas.length < limite) {
+        const { data: topo, error } = await ultimaCaptura(antesDe);
         if (error) return { data: null, error };
-        const ultima = topo?.[0];
+        const ultima: { label: string; captured_at: string } | undefined = topo?.[0];
         if (!ultima) break;
 
         const { count, error: erroContagem } = await db
