@@ -9,6 +9,7 @@ import { Calendar, CheckCircle2, Clock, ArrowRight, AlertCircle, Info } from 'lu
 import useReformaTributaria from '@/hooks/useReformaTributaria';
 import { obterLinhaCronograma } from '@/lib/reforma-tributaria/cronograma-oficial';
 import { GlossarioTooltip } from './GlossarioTooltip';
+import { REF_CBS_2027 } from '@/config/reforma-tributaria';
 
 const itemVariants = {
   hidden: { x: -20, opacity: 0 },
@@ -68,7 +69,7 @@ export function CronogramaTransicao() {
             'CBS assume alíquota cheia. PIS e COFINS são extintos para o regime não-cumulativo.',
           marcos: [
             'Extinção de PIS e COFINS (não-cumulativo)',
-            'CBS com alíquota de referência (~8.8%)',
+            `CBS com alíquota de referência (~${REF_CBS_2027.toFixed(1).replace('.', ',')}%)`,
             'Início da apuração centralizada na RFB',
           ],
         };
