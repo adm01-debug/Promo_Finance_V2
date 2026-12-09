@@ -13,6 +13,22 @@
 --
 -- Aplicar ANTES de publicar o front desta PR.
 
+-- Reprodutibilidade (replay do zero): em produção `user_devices` já tem estas colunas e a
+-- chave única, mas nenhuma migration anterior as criava (a 20260825110000 cria a tabela só com
+-- id/user_id/device_name/device_type/last_seen_at/created_at). Em produção tudo abaixo é no-op.
+ALTER TABLE public.user_devices
+  ADD COLUMN IF NOT EXISTS device_fingerprint text,
+  ADD COLUMN IF NOT EXISTS ip_address inet,
+  ADD COLUMN IF NOT EXISTS user_agent text,
+  ADD COLUMN IF NOT EXISTS browser text,
+  ADD COLUMN IF NOT EXISTS os text,
+  ADD COLUMN IF NOT EXISTS is_trusted boolean DEFAULT false,
+  ADD COLUMN IF NOT EXISTS first_seen_at timestamptz DEFAULT now(),
+  ADD COLUMN IF NOT EXISTS location_city text,
+  ADD COLUMN IF NOT EXISTS location_country text;
+CREATE UNIQUE INDEX IF NOT EXISTS user_devices_user_id_device_fingerprint_key
+  ON public.user_devices (user_id, device_fingerprint);
+
 INSERT INTO public.user_devices
   (user_id, device_fingerprint, user_agent, browser, os, device_name, is_trusted,
    first_seen_at, last_seen_at)
