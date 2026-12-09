@@ -25,6 +25,8 @@ import { SegundaViaDialog } from '@/components/asaas/SegundaViaDialog';
 import { LinkPagamentoDialog } from '@/components/asaas/LinkPagamentoDialog';
 import { ExtratoAsaasPanel } from '@/components/asaas/ExtratoAsaasPanel';
 import { WebhooksLogPanel } from '@/components/asaas/WebhooksLogPanel';
+import { AsaasEstatisticasCards } from '@/components/asaas/AsaasEstatisticasCards';
+import { AsaasAuditoriaPanel } from '@/components/asaas/AsaasAuditoriaPanel';
 import { AssinaturasListPanel } from '@/components/asaas/AssinaturasListPanel';
 import { LinksListPanel } from '@/components/asaas/LinksListPanel';
 import { CobrancasTab } from '@/components/asaas/tabs/CobrancasTab';
@@ -51,6 +53,7 @@ const ASAAS_TABS = [
   'transfers',
   'webhooks',
   'fila',
+  'auditoria',
   'config',
 ] as const;
 
@@ -210,6 +213,8 @@ export default function Asaas() {
 
         <AsaasKpis stats={stats} saldo={saldo} />
 
+        <AsaasEstatisticasCards empresaId={empresaId} />
+
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <PerformanceChart loading={loadingPayments} detailStats={detailStats} />
           <MetasCard stats={stats} onNovaCobranca={() => setDialogOpen(true)} />
@@ -225,6 +230,7 @@ export default function Asaas() {
             <TabsTrigger value="transfers">Histórico Pix</TabsTrigger>
             <TabsTrigger value="webhooks">Webhooks</TabsTrigger>
             <TabsTrigger value="fila">Retentativas</TabsTrigger>
+            <TabsTrigger value="auditoria">Auditoria</TabsTrigger>
             <TabsTrigger value="config">Configurações</TabsTrigger>
           </TabsList>
 
@@ -250,6 +256,13 @@ export default function Asaas() {
                 description="Somente administradores acompanham e reprocessam a fila de sincronização do Asaas."
               />
             )}
+          </TabsContent>
+
+          <TabsContent value="auditoria">
+            <AsaasAuditoriaPanel
+              empresaId={empresaId}
+              empresaNome={empresas?.[0]?.nome_fantasia ?? empresas?.[0]?.razao_social}
+            />
           </TabsContent>
 
           <TabsContent value="config">

@@ -15,7 +15,13 @@ import {
 import { Loader2 } from 'lucide-react';
 import { useCriarEmpresa, useAtualizarEmpresa } from '@/hooks/useEmpresas';
 import { applyCnpjMask, applyPhoneMask, applyCepMask } from '@/lib/masks';
-import { paraPercentual, paraFracao, applyCnaeMask, empresaSchema } from './empresa-form-model';
+import {
+  paraPercentual,
+  paraFracao,
+  applyCnaeMask,
+  empresaSchema,
+  normalizarSigla,
+} from './empresa-form-model';
 import type { EmpresaFormData } from './empresa-form-model';
 import { useCelebrations } from '@/components/wrappers/CelebrationActions';
 import {
@@ -24,6 +30,7 @@ import {
   buscarFpas,
 } from '@/lib/tributario/folha/fpas-terceiros';
 import { useResolucaoCnae } from '@/hooks/useCnaes';
+import { useSiglaSugerida } from '@/hooks/useSiglaEmpresa';
 import { CnaeCatalogoInfo } from './CnaeCatalogoInfo';
 import type { EmpresaFormProps } from './EmpresaForm.types';
 import { EmpresaFormCidade } from './EmpresaFormCidade';
@@ -50,6 +57,7 @@ export function EmpresaForm({ empresa, onSuccess, onCancel }: EmpresaFormProps) 
       cnpj: '',
       razao_social: '',
       nome_fantasia: '',
+      sigla: '',
       inscricao_estadual: '',
       telefone: '',
       email: '',
@@ -73,6 +81,7 @@ export function EmpresaForm({ empresa, onSuccess, onCancel }: EmpresaFormProps) 
         cnpj: empresa.cnpj || '',
         razao_social: empresa.razao_social || '',
         nome_fantasia: empresa.nome_fantasia || '',
+        sigla: empresa.sigla || '',
         inscricao_estadual: empresa.inscricao_estadual || '',
         telefone: empresa.telefone || '',
         email: empresa.email || '',
@@ -140,6 +149,8 @@ export function EmpresaForm({ empresa, onSuccess, onCancel }: EmpresaFormProps) 
         cnpj: data.cnpj,
         razao_social: data.razao_social,
         nome_fantasia: data.nome_fantasia || null,
+        // Em branco = não envia: o banco mantém a sigla atual (ou o padrão 'EMP').
+        ...(normalizarSigla(data.sigla) ? { sigla: normalizarSigla(data.sigla) } : {}),
         inscricao_estadual: data.inscricao_estadual || null,
         telefone: data.telefone || null,
         email: data.email || null,
@@ -166,6 +177,16 @@ export function EmpresaForm({ empresa, onSuccess, onCancel }: EmpresaFormProps) 
       showError('Erro ao salvar empresa');
     }
   };
+
+  // Sigla: na criação, sugerida por gerar_sigla_empresa a partir do nome e
+  // editável; depois que o usuário digita, a sugestão para de sobrescrever.
+  const siglaEditadaRef = useRef(false);
+  const nomeBase = (watch('nome_fantasia') || watch('razao_social') || '').trim();
+  const { data: siglaSugerida } = useSiglaSugerida(nomeBase, !isEditing);
+  useEffect(() => {
+    if (isEditing || siglaEditadaRef.current || !siglaSugerida) return;
+    setValue('sigla', normalizarSigla(siglaSugerida));
+  }, [isEditing, siglaSugerida, setValue]);
 
   const ativoValue = watch('ativo');
   const estadoValue = watch('estado');
@@ -249,6 +270,27 @@ export function EmpresaForm({ empresa, onSuccess, onCancel }: EmpresaFormProps) 
         {errors.nome_fantasia && (
           <p className="text-sm text-destructive">{errors.nome_fantasia.message}</p>
         )}
+      </div>
+
+      <div className="space-y-2">
+        <Label htmlFor="sigla">Sigla</Label>
+        <Input
+          id="sigla"
+          {...register('sigla')}
+          onChange={(e) => {
+            siglaEditadaRef.current = true;
+            setValue('sigla', normalizarSigla(e.target.value), { shouldValidate: true });
+          }}
+          placeholder="Ex.: PRO"
+          maxLength={10}
+          disabled={isLoading}
+        />
+        <p className="text-xs text-muted-foreground">
+          {isEditing
+            ? 'Identifica a empresa nos selos e relatórios.'
+            : 'Sugerida a partir do nome; edite se preferir.'}
+        </p>
+        {errors.sigla && <p className="text-sm text-destructive">{errors.sigla.message}</p>}
       </div>
 
       <div className="grid grid-cols-2 gap-4">
