@@ -22,6 +22,7 @@ import { toast } from 'sonner';
 import { format } from 'date-fns';
 import { Input } from '@/components/ui/input';
 import { Switch } from '@/components/ui/switch';
+import { RegrasBloqueioDuplicidadePanel } from './RegrasBloqueioDuplicidadePanel';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -147,6 +148,7 @@ export function RegrasDuplicidadeTab() {
       initial="hidden"
       animate="visible"
     >
+      <RegrasBloqueioDuplicidadePanel />
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <Card className="lg:col-span-2 border border-line-2 bg-card/[0.02] backdrop-blur-xl rounded-[2rem] overflow-hidden">
           <CardHeader className="bg-card/[0.02] border-b border-line p-8">
