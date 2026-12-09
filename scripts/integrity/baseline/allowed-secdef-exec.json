@@ -41,6 +41,7 @@
     "processar_regua_cobranca",
     "provisionar_usuario_atual",
     "registrar_auditoria_config",
+    "registrar_evento_cobranca",
     "registrar_evento_pagar",
     "registrar_evento_receber",
     "reprocess_dlq",
