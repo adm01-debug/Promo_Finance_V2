@@ -147,7 +147,7 @@ export function BIEmpresasTab({ comparativoEmpresas }: BIEmpresasTabProps) {
                   tickFormatter={(v) => `${(v / 1000).toFixed(0)}k`}
                   stroke="hsl(var(--muted-foreground))"
                 />
-                <Tooltip formatter={(value: number) => formatCurrency(value)} />
+                <Tooltip formatter={(value) => formatCurrency(Number(value))} />
                 <Legend />
                 <Bar
                   dataKey="receitas"

@@ -36,7 +36,7 @@ export function RelatoriosComparativo({ data }: { data?: ComparativoItem[] }) {
                 fontSize={12}
               />
               <Tooltip
-                formatter={(v: number) => formatCurrency(v)}
+                formatter={(v) => formatCurrency(Number(v))}
                 contentStyle={{
                   backgroundColor: 'hsl(var(--popover))',
                   border: '1px solid hsl(var(--border))',

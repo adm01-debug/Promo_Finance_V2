@@ -157,8 +157,8 @@ export function ConformidadeHistoricoCard({
                     color: 'hsl(var(--popover-foreground))',
                     fontSize: 12,
                   }}
-                  formatter={(valor: number, nome: string) => [
-                    valor.toLocaleString('pt-BR', { minimumFractionDigits: 1 }),
+                  formatter={(valor, nome) => [
+                    Number(valor).toLocaleString('pt-BR', { minimumFractionDigits: 1 }),
                     nome === 'score' ? 'Score' : 'Média móvel (3m)',
                   ]}
                 />

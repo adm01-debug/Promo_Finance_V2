@@ -136,7 +136,7 @@ export function ComparativoCargaCard({
               <CartesianGrid strokeDasharray="3 3" />
               <XAxis type="number" tickFormatter={(v) => `R$ ${(v / 1000).toFixed(0)}k`} />
               <YAxis type="category" dataKey="name" width={130} />
-              <Tooltip formatter={(v: number) => formatCurrency(v)} />
+              <Tooltip formatter={(v) => formatCurrency(Number(v))} />
               <Bar dataKey="valor" radius={[0, 4, 4, 0]}>
                 {dadosGrafico.map((d, i) => (
                   <Cell
