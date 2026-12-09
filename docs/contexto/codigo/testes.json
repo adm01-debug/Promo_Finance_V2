@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 857,
+ "total": 860,
  "por_tipo": {
   "contrato": 14,
   "e2e": 39,
   "pytest": 31,
-  "unit": 763
+  "unit": 766
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 568
+   "arquivos": 571
   },
   {
    "padrao": "outro",
@@ -1352,6 +1352,15 @@
     "src/components/compliance/DecisoesRegimeTrilha.tsx"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "src/components/compras/__tests__/ConferenciaRecebimento.test.tsx",
+   "tipo": "unit",
+   "linhas": 23,
+   "testa": [
+    "src/components/compras/ConferenciaRecebimento.tsx"
+   ],
+   "casos": 1
   },
   {
    "arquivo": "src/components/conciliacao/__tests__/ConciliacaoManualDialog.test.tsx",
@@ -4736,6 +4745,24 @@
    "casos": 3
   },
   {
+   "arquivo": "src/lib/compras/__tests__/conferencia-pedido.test.ts",
+   "tipo": "unit",
+   "linhas": 86,
+   "testa": [
+    "src/lib/compras/conferencia-pedido.ts"
+   ],
+   "casos": 6
+  },
+  {
+   "arquivo": "src/lib/compras/__tests__/conferencia-recebimento.test.ts",
+   "tipo": "unit",
+   "linhas": 292,
+   "testa": [
+    "src/lib/compras/conferencia-recebimento.ts"
+   ],
+   "casos": 34
+  },
+  {
    "arquivo": "src/lib/compras/__tests__/pedidos.test.ts",
    "tipo": "unit",
    "linhas": 30,
@@ -8007,6 +8034,7 @@
   "src/components/command-palette/commandPaletteNavigation.ts": 2,
   "src/components/common/StartupDiagnostic.tsx": 1,
   "src/components/compliance/DecisoesRegimeTrilha.tsx": 1,
+  "src/components/compras/ConferenciaRecebimento.tsx": 1,
   "src/components/conciliacao/ConciliacaoManualDialog.tsx": 1,
   "src/components/conciliacao/ImportarExtratoDialog.tsx": 1,
   "src/components/conciliacao/ImportarExtratoDialogArquivoLocal.tsx": 1,
@@ -8328,6 +8356,8 @@
   "src/lib/cfc-validator.ts": 1,
   "src/lib/clickable.ts": 1,
   "src/lib/collection-engine.ts": 1,
+  "src/lib/compras/conferencia-pedido.ts": 1,
+  "src/lib/compras/conferencia-recebimento.ts": 1,
   "src/lib/compras/pedidos.ts": 1,
   "src/lib/conciliacao-page-helpers.ts": 2,
   "src/lib/conciliacao/importar-extrato-banco.ts": 1,

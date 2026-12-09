@@ -1886,13 +1886,13 @@
   },
   {
    "modulo": "components/compras",
-   "arquivos": 2,
-   "testes": 0,
-   "linhas": 540,
+   "arquivos": 3,
+   "testes": 1,
+   "linhas": 830,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 2,
+   "componentes": 3,
    "hooks_locais": [
     "useAuth",
     "useCentrosCusto",
@@ -1974,7 +1974,8 @@
     "components/ui",
     "hooks",
     "integrations/supabase",
-    "lib"
+    "lib",
+    "lib/compras"
    ],
    "pacotes_externos": [
     "@hookform/resolvers",
@@ -10122,9 +10123,9 @@
   },
   {
    "modulo": "lib/compras",
-   "arquivos": 1,
-   "testes": 1,
-   "linhas": 34,
+   "arquivos": 3,
+   "testes": 3,
+   "linhas": 414,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10145,6 +10146,7 @@
     "rpcs": []
    },
    "importado_por_outros_modulos": [
+    "components/compras",
     "pages"
    ],
    "depende_de_modulos": [],

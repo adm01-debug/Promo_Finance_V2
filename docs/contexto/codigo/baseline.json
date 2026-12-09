@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "23c5f51f401b7f6538097c78011ba3769a4bc5da",
+  "commit": "3779da593f33bf11ce5a5ee31a7e28848027f42d",
   "branch": "main",
-  "data_commit": "2026-12-08T20:01:22-03:00",
+  "data_commit": "2026-12-08T21:40:11-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "3779da5",
+    "data": "2026-12-08",
+    "assunto": "feat(compras): liga a conferencia de recebimento (DD-136) ao fluxo de pedido de compra (#845)"
+   },
    {
     "sha": "23c5f51",
     "data": "2026-12-08",
@@ -126,14 +131,9 @@
     "sha": "2ea0ae3",
     "data": "2026-12-07",
     "assunto": "feat: aba Benefícios fiscais (CRUD admin) e lista de benefícios na Consulta Rápida por UF (#818)"
-   },
-   {
-    "sha": "051414a",
-    "data": "2026-12-07",
-    "assunto": "fix: processar-nf-ocr grava só colunas reais e envia empresa_id do Contas a Pagar (#816)"
    }
   ],
-  "arquivos_mudados_7d": 1415,
+  "arquivos_mudados_7d": 1421,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "scripts/integrity/baseline",
-    "mudancas": 61
+    "mudancas": 59
    },
    {
     "pasta": "src/pages/admin",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
-    "mudancas": 26
+    "mudancas": 25
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "scripts/integrity/baseline/expected-policies.json",
-    "mudancas": 21
+    "mudancas": 20
    },
    {
     "arquivo": "bun.lock",
@@ -242,6 +242,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": "env.manifest.json",
+    "mudancas": 8
+   },
+   {
     "arquivo": "src/App.tsx",
     "mudancas": 8
    },
@@ -254,15 +258,7 @@
     "mudancas": 8
    },
    {
-    "arquivo": "env.manifest.json",
-    "mudancas": 7
-   },
-   {
     "arquivo": "scripts/integrity/baseline/expected-crons.json",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "scripts/security/test-canonical-db-gates.mjs",
     "mudancas": 7
    },
    {
@@ -294,6 +290,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "scripts/security/test-canonical-db-gates.mjs",
+    "mudancas": 6
+   },
+   {
     "arquivo": "src/components/auth/ProtectedRoute.tsx",
     "mudancas": 6
    }
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4870,
-  "arquivos_codigo": 3106,
-  "linhas_codigo": 540246,
+  "arquivos_total": 4876,
+  "arquivos_codigo": 3112,
+  "linhas_codigo": 541317,
   "rotas": 132,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
   "modulos": 133,
-  "componentes": 1054,
+  "componentes": 1055,
   "hooks": 324,
   "edge_functions": 118,
   "tabelas": 338,
   "migrations": 1212,
   "cron_jobs": 35,
-  "testes": 857,
+  "testes": 860,
   "workflows": 20,
   "scripts": 134,
   "docs_md": 245
@@ -695,8 +695,8 @@
    "linhas": 190
   },
   "src/components": {
-   "arquivos": 1172,
-   "linhas": 193089
+   "arquivos": 1174,
+   "linhas": 193402
   },
   "src/config": {
    "arquivos": 3,
@@ -719,8 +719,8 @@
    "linhas": 20884
   },
   "src/lib": {
-   "arquivos": 532,
-   "linhas": 73694
+   "arquivos": 536,
+   "linhas": 74452
   },
   "src/main.tsx": {
    "arquivos": 1,

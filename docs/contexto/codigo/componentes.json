@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1054,
+ "total": 1055,
  "orfaos": 28,
  "nomes_duplicados": {
   "Accordion": [
@@ -3826,12 +3826,26 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/compras/ConferenciaRecebimento.tsx",
+   "exports": [
+    "ConferenciaRecebimento"
+   ],
+   "export_default": null,
+   "linhas": 241,
+   "dominio": "components/compras",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/compras/PedidoCompraDetailDialog.tsx",
    "exports": [
     "PedidoCompraDetailDialog"
    ],
    "export_default": null,
-   "linhas": 198,
+   "linhas": 247,
    "dominio": "components/compras",
    "hooks_locais": [
     "useAuth"
@@ -12064,7 +12078,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 488,
+   "usado_por": 489,
    "orfao": false
   },
   {
@@ -12547,7 +12561,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 245,
+   "usado_por": 246,
    "orfao": false
   },
   {
@@ -12561,7 +12575,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 186,
+   "usado_por": 187,
    "orfao": false
   },
   {

@@ -6,7 +6,7 @@
    "src/pages (129)"
   ],
   "componentes": [
-   "src/components (831)",
+   "src/components (832)",
    "src/pages (216)",
    "src/hooks (3)"
   ],
@@ -16,12 +16,12 @@
    "src/pages (5)"
   ],
   "servicos_logica": [
-   "src/lib (304)",
+   "src/lib (306)",
    "scripts/graphify (7)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (568)",
+   "co-localizado (__tests__) (571)",
    "outro (141)",
    "co-localizado (*.test) (100)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 41,
  "extensao_componentes": [
-  ".tsx (1054)"
+  ".tsx (1055)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(compras): liga a conferencia de recebimento (DD-136) ao fluxo de pedido de compra (#845)",
    "fix(migrations): tres migrations do ledger nao rodavam em producao (#843)",
    "fix(migrations): push nao morre no trigger quebrado de duplicidade (#841)",
    "fix(gate26/36): baseline de schema e indice de idempotencia (#842)",
-   "fix(migrations): retira versao duplicada 20261201160000 do caminho aplicado (#840)",
-   "feat: resgate da #807 — 76 migrations, RLS, outbox e correcoes de CI (#838)"
+   "fix(migrations): retira versao duplicada 20261201160000 do caminho aplicado (#840)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

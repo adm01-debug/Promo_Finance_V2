@@ -3851,6 +3851,7 @@
     "useFornecedores",
     "useFornecedoresPaginated",
     "useId",
+    "useMemo",
     "useMotionValue",
     "useMutation",
     "useQuery",
@@ -3915,7 +3916,7 @@
    "papeis": [
     "button"
    ],
-   "arquivos_puxados": 45
+   "arquivos_puxados": 48
   },
   {
    "protegida": true,

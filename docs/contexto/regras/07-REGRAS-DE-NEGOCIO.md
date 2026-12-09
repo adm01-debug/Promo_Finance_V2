@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `23c5f51f40` · branch `main` · 2026-12-08 23:08 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3779da593f` · branch `main` · 2026-12-09 01:06 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2687,6 +2687,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `valor-pago` | type=number, step=0.01, min=0, readOnly, disabled | `src/components/cobranca/ParcelasAcordoDialog.tsx` |
 | `dr-inicio` | type=date | `src/components/compliance/DecisoesRegimeTrilha.tsx` |
 | `dr-fim` | type=date | `src/components/compliance/DecisoesRegimeTrilha.tsx` |
+| `data-recebimento` | type=date | `src/components/compras/ConferenciaRecebimento.tsx` |
 | `ofx-file-upload` | accept=.ofx,.ofc,.csv,.txt,.xlsx,.xls | `src/components/conciliacao/ImportarExtratoDialogArquivoLocal.tsx` |
 | `regra-prioridade` | type=number, min=0 | `src/components/configuracoes/RegraRoteamentoDialog.tsx` |
 | `bal-inicio` | type=date | `src/components/contabilidade/balancete/BalanceteToolbar.tsx` |
@@ -4620,6 +4621,9 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `gainNode.gain.linearRampToValueAtTime(config.volume * 0.3, startTime + 0.01);` | `src/lib/sound-feedback.ts` |
 | `// existe mais na tabela. Falha 100% das vezes, em toda linha.` | `src/lib/supabase-write.ts` |
 | `particleCount: Math.floor(config.particleCount! * 0.5),` | `src/lib/toast-confetti.tsx` |
+| `// DD-136 (decisão do dono, 08/12/2026): quantidade recebida ±3% do pedido passa.` | `src/lib/compras/conferencia-recebimento.ts` |
+| `// Quantidade: ±3% do pedido passa (aritmética inteira: \|dif\| × 100 ≤ 3 × pedido).` | `src/lib/compras/conferencia-recebimento.ts` |
+| `// de ponto flutuante nas bordas (3% vs 3,01%; R$ 0,50 vs R$ 0,51; R$ 50,00 vs R$ 50,01).` | `src/lib/compras/conferencia-recebimento.ts` |
 | `* ainda incompleto) infla ou derruba o ratio na fronteira dos 28%.` | `src/lib/contabilidade/fontes-contabeis.ts` |
 | `// CPP patronal (20% + RAT) incide sobre a remuneração paga — salários e pró-labore —,` | `src/lib/contabilidade/fontes-contabeis.ts` |
 | `* Anexo IV a CPP patronal é recolhida **fora** do DAS (20% + RAT sobre a folha)` | `src/lib/contabilidade/simulacao-regimes.ts` |
@@ -4710,10 +4714,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `const cofinsAntigo = receita * 0.076 * fase.cofinsResidual;` | `src/lib/tributario/calculadora/reforma-tributaria.ts` |
 | `const issResidual = receita * 0.05 * fase.issResidual * (input.receitas.percentualServicos / 100);` | `src/lib/tributario/calculadora/reforma-tributaria.ts` |
 | `const pisAntigo = receita * 0.0165 * fase.pisResidual;` | `src/lib/tributario/calculadora/reforma-tributaria.ts` |
-| `receita * 0.18 * fase.icmsResidual * (1 - input.receitas.percentualServicos / 100);` | `src/lib/tributario/calculadora/reforma-tributaria.ts` |
-| `if (input.rbt12 > LIMITE_ANUAL * 0.9) {` | `src/lib/tributario/calculadora/simples-nacional.ts` |
-| `csrfSofrido?: number; // PIS+COFINS+CSLL 4,65% na fonte` | `src/lib/tributario/calculadora/types.ts` |
-| … +216 linhas — lista completa em `context.json` | |
+| … +219 linhas — lista completa em `context.json` | |
 
 ## H. Parâmetros de negócio (constantes, prazos, limites)
 
@@ -4857,6 +4858,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `MODAL_HISTORY_MARKER` | `'__modal_history__'` | `src/lib/unsaved-guard.ts` |
 | `UNSAVED_GUARD_SENTINEL` | `'__unsaved_guard__'` | `src/lib/unsaved-guard.ts` |
 | `OPEN_DIALOG_SELECTOR` | `'[role="` | `src/lib/unsaved-guard.ts` |
+| `MS_DIA` | `86` | `src/lib/compras/conferencia-recebimento.ts` |
 | `TOLERANCIA` | `0.005` | `src/lib/contabil/balancete-utils.ts` |
 | `EPS` | `1` | `src/lib/contabil/indices.helpers.ts` |
 | `TAMANHO_PAGINA` | `1000` | `src/lib/contabilidade/fontes-contabeis.ts` |
@@ -5020,8 +5022,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `SLOW_THRESHOLD_MS` | `2` | `src/pages/admin/AnomaliaDetalhe.tsx` |
 | `VERY_SLOW_THRESHOLD_MS` | `8` | `src/pages/admin/AnomaliaDetalhe.tsx` |
 | `COUNTDOWN_SECONDS` | `3` | `src/pages/auth/CorporateOnboarding.hook.ts` |
-| `TOLERANCIA` | `0.005` | `src/pages/bloqueios-duplicidade/filtroValor.ts` |
-| … +146 linhas — lista completa em `context.json` | | |
+| … +147 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5836,7 +5837,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261213110000_rls_admin_escopo_empresa_gate25.sql` |
 | `financeiro` | `supabase/migrations/20261214001000_aposenta_rotulos_app_role.sql` |
 
-## K. Testes como especificação (6461 testes em 655 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6511 testes em 658 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5853,6 +5854,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/__tests__/currency.formatacao.test.ts` | 46 | formatCurrency — separadores por moeda · BRL usa ponto de milhar e vírgula decimal, com símbolo · USD e GBP invertem os separadores · EUR e ARS seguem o padrão latino … |
 | `src/hooks/__tests__/useDebounce.test.tsx` | 43 | useDebounce · devolve o valor inicial de imediato · só propaga o novo valor depois do delay · digitação contínua reinicia a contagem: só o último valor chega … |
 | `src/lib/__tests__/masks.test.ts` | 42 | maskCnpjCpf · aplica máscara CPF parcial · aplica máscara CPF completo · aplica máscara CNPJ … |
+| `src/lib/compras/__tests__/conferencia-recebimento.test.ts` | 41 | conferirRecebimento — DD-136 · constantes da decisão do dono · tudo igual: aprovado e paga o total da nota · quantidade ±3% … |
 | `src/lib/tributario/produtos/__tests__/cclasstrib-padrao.test.ts` | 41 | normalizarNcm · aceita NCM com mascara e devolve so digitos · recusa NCM incompleto, vazio ou ausente · normalizarCodigo … |
 | `src/lib/tributario/obrigacoes/__tests__/preferencias-digest.test.ts` | 38 | normalizarPreferencia · aplica todos os defaults numa linha vazia · trata ativo ausente e nulo como ativo, e só true como ativo explícito · aceita as frequências e severidades do domínio e descarta o resto … |
 | `src/lib/__tests__/error-tracking.test.ts` | 37 | redactPath · mascara o token de /convite/ e /contador/, em qualquer caixa · remove query string e fragmento por completo · decodifica URL-encoding antes de mascarar … |
@@ -6139,8 +6141,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/components/configuracoes/__tests__/RegrasRoteamentoTab.test.tsx` | 7 | RegrasRoteamentoTab · mostra a regra real com empresa, conta de destino e condição do banco · acusa regra sem conta de destino · persiste o liga/desliga da regra … |
 | `src/components/configuracoes/__tests__/retencao-dados-panel.test.tsx` | 7 | RetencaoDadosPanel · não renderiza nem consulta para quem não é admin global · chama a RPC desenhada para isso e lista as políticas ordenadas · marca retenção indefinida como guarda-para-sempre e conta no resumo … |
 | `src/components/contabilidade/__tests__/ImportLancamentosCSVDialog.guarda.test.tsx` | 7 | ImportLancamentosCSVDialog — trabalho não salvo · upload é limpo; preview marca trabalho não salvo (N-124) · Escape no preview pede confirmação e só descarta ao confirmar (N-129) · Voltar do browser no preview pede confirmação antes de descartar (N-125, N-129) … |
-| `src/components/contabilidade/__tests__/useSpedEcdRascunho.test.ts` | 7 | useSpedEcdRascunho (N-136) · a chave separa empresa e ano · restaura rascunho recente no passo 2 e expõe a data dele · descarta rascunho com mais de 7 dias … |
-| … +355 linhas — lista completa em `context.json` | | |
+| … +358 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6764,4 +6765,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Calcular data de vencimento (último dia útil do mês seguinte) | `src/hooks/useRetencoesFonte.ts` |
 | Retenções pendentes próximas do vencimento | `src/hooks/useRetencoesFonte.ts` |
 | * Severidades padronizadas reutilizadas pelos pickers de UI/validação. */ | `src/hooks/useSavedFilterSubscriptions.ts` |
-| … +747 linhas — lista completa em `context.json` | |
+| … +750 linhas — lista completa em `context.json` | |

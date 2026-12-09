@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "23c5f51f401b7f6538097c78011ba3769a4bc5da",
+  "sha": "3779da593f33bf11ce5a5ee31a7e28848027f42d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-08 23:08 UTC",
-  "files_total": 4904,
-  "code_files": 4405,
-  "code_lines": 628453
+  "generated_at": "2026-12-09 01:06 UTC",
+  "files_total": 4910,
+  "code_files": 4411,
+  "code_lines": 629530
  },
  "version": "1.3.2",
- "facts_hash": "ceee2df798bd174a",
+ "facts_hash": "96778ecab549bb7c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -341,8 +341,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1593,
-   ".tsx": 1369,
+   ".ts": 1597,
+   ".tsx": 1371,
    ".sql": 1298,
    ".mjs": 83,
    ".py": 46,
@@ -69418,7 +69418,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 43
+    "deps_count": 46
    },
    {
     "path": "/conciliacao",
@@ -75516,7 +75516,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1175,
+  "components_count": 1177,
   "hooks": [
    {
     "name": "useContacts",
@@ -78953,8 +78953,8 @@
   },
   {
    "module": "src/components",
-   "files": 1172,
-   "lines": 194261,
+   "files": 1174,
+   "lines": 194576,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -79619,8 +79619,8 @@
   },
   {
    "module": "src/lib",
-   "files": 532,
-   "lines": 74226,
+   "files": 536,
+   "lines": 74988,
    "tables": [
     "a",
     "aliquotas_interestaduais",
@@ -88077,6 +88077,11 @@
    {
     "file": "src/components/compliance/DecisoesRegimeTrilha.tsx",
     "field": "dr-fim",
+    "rules": "type=date"
+   },
+   {
+    "file": "src/components/compras/ConferenciaRecebimento.tsx",
+    "field": "data-recebimento",
     "rules": "type=date"
    },
    {
@@ -96740,6 +96745,18 @@
    {
     "file": "src/lib/arquitetura/modulos.ts",
     "text": "(número menor). Ex.: domínio (3) não pode depender de apresentação (1)."
+   },
+   {
+    "file": "src/lib/compras/conferencia-pedido.ts",
+    "text": "apenas em falta: quem decide o pagamento e a revisao humana."
+   },
+   {
+    "file": "src/lib/compras/conferencia-recebimento.ts",
+    "text": "* Dias de atraso na entrega (0 se no prazo ou sem datas). Dentro da tolerância só registra. */"
+   },
+   {
+    "file": "src/lib/compras/conferencia-recebimento.ts",
+    "text": "limite inferior é o menor entre o total do pedido e o total do recebido ao preço do pedido."
    },
    {
     "file": "src/lib/compras/pedidos.ts",
@@ -114783,6 +114800,11 @@
     "value": "'[role=\""
    },
    {
+    "file": "src/lib/compras/conferencia-recebimento.ts",
+    "name": "MS_DIA",
+    "value": "86"
+   },
+   {
     "file": "src/lib/contabil/balancete-utils.ts",
     "name": "TOLERANCIA",
     "value": "0.005"
@@ -118685,6 +118707,12 @@
     "file": "src/components/compras/PedidoCompraDetailDialog.tsx",
     "field": "status",
     "value": "pendente_aprovacao",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/compras/PedidoCompraDetailDialog.tsx",
+    "field": "status",
+    "value": "aprovado",
     "kind": "compara"
    },
    {
@@ -137166,6 +137194,18 @@
     "line": "particleCount: Math.floor(config.particleCount! * 0.5),"
    },
    {
+    "file": "src/lib/compras/conferencia-recebimento.ts",
+    "line": "// DD-136 (decisão do dono, 08/12/2026): quantidade recebida ±3% do pedido passa."
+   },
+   {
+    "file": "src/lib/compras/conferencia-recebimento.ts",
+    "line": "// Quantidade: ±3% do pedido passa (aritmética inteira: |dif| × 100 ≤ 3 × pedido)."
+   },
+   {
+    "file": "src/lib/compras/conferencia-recebimento.ts",
+    "line": "// de ponto flutuante nas bordas (3% vs 3,01%; R$ 0,50 vs R$ 0,51; R$ 50,00 vs R$ 50,01)."
+   },
+   {
     "file": "src/lib/contabilidade/fontes-contabeis.ts",
     "line": "* ainda incompleto) infla ou derruba o ratio na fronteira dos 28%."
    },
@@ -140066,6 +140106,14 @@
    {
     "file": "src/components/compliance/__tests__/DecisoesRegimeTrilha.test.tsx",
     "name": "alterna a ordenação por data"
+   },
+   {
+    "file": "src/components/compras/__tests__/ConferenciaRecebimento.test.tsx",
+    "name": "ConferenciaRecebimento"
+   },
+   {
+    "file": "src/components/compras/__tests__/ConferenciaRecebimento.test.tsx",
+    "name": "mostra aprovado e o valor que pode ser pago com os dados do pedido"
    },
    {
     "file": "src/components/conciliacao/__tests__/ConciliacaoManualDialog.test.tsx",
@@ -153478,6 +153526,198 @@
    {
     "file": "src/lib/arquitetura/__tests__/snapshot-grafo.test.ts",
     "name": "resumo de drift está sincronizado e zerado"
+   },
+   {
+    "file": "src/lib/compras/__tests__/conferencia-pedido.test.ts",
+    "name": "conferirPedido"
+   },
+   {
+    "file": "src/lib/compras/__tests__/conferencia-pedido.test.ts",
+    "name": "todos os itens dentro da tolerância: aprovado e paga a nota inteira"
+   },
+   {
+    "file": "src/lib/compras/__tests__/conferencia-pedido.test.ts",
+    "name": "um item em falta paga só o recebido e o pedido fica em falta"
+   },
+   {
+    "file": "src/lib/compras/__tests__/conferencia-pedido.test.ts",
+    "name": "a precedência do pedido é bloqueado > revisao > falta/sobra > aprovado"
+   },
+   {
+    "file": "src/lib/compras/__tests__/conferencia-pedido.test.ts",
+    "name": "soma crédito e reposição dos reprovados e não os paga"
+   },
+   {
+    "file": "src/lib/compras/__tests__/conferencia-pedido.test.ts",
+    "name": "item sem conferência informada não é aprovado por omissão"
+   },
+   {
+    "file": "src/lib/compras/__tests__/conferencia-pedido.test.ts",
+    "name": "o atraso do pedido é o maior atraso entre os itens"
+   },
+   {
+    "file": "src/lib/compras/__tests__/conferencia-recebimento.test.ts",
+    "name": "conferirRecebimento — DD-136"
+   },
+   {
+    "file": "src/lib/compras/__tests__/conferencia-recebimento.test.ts",
+    "name": "constantes da decisão do dono"
+   },
+   {
+    "file": "src/lib/compras/__tests__/conferencia-recebimento.test.ts",
+    "name": "tudo igual: aprovado e paga o total da nota"
+   },
+   {
+    "file": "src/lib/compras/__tests__/conferencia-recebimento.test.ts",
+    "name": "quantidade ±3%"
+   },
+   {
+    "file": "src/lib/compras/__tests__/conferencia-recebimento.test.ts",
+    "name": "3% a menos passa e paga a nota (não é falta)"
+   },
+   {
+    "file": "src/lib/compras/__tests__/conferencia-recebimento.test.ts",
+    "name": "3% a mais passa (não é sobra)"
+   },
+   {
+    "file": "src/lib/compras/__tests__/conferencia-recebimento.test.ts",
+    "name": "3,01% a menos é falta e paga só o recebido"
+   },
+   {
+    "file": "src/lib/compras/__tests__/conferencia-recebimento.test.ts",
+    "name": "3,00% exato em 10000 un passa; 3,01% não"
+   },
+   {
+    "file": "src/lib/compras/__tests__/conferencia-recebimento.test.ts",
+    "name": "falta com nota faturando só o recebido: paga o recebido, sem revisão"
+   },
+   {
+    "file": "src/lib/compras/__tests__/conferencia-recebimento.test.ts",
+    "name": "falta com nota faturando o pedido inteiro: paga só o recebido"
+   },
+   {
+    "file": "src/lib/compras/__tests__/conferencia-recebimento.test.ts",
+    "name": "sobra além da tolerância: cliente decide ou devolve; paga só o pedido"
+   },
+   {
+    "file": "src/lib/compras/__tests__/conferencia-recebimento.test.ts",
+    "name": "sobra faturada na nota além de R$ 50: bloqueia (nota acima do pedido)"
+   },
+   {
+    "file": "src/lib/compras/__tests__/conferencia-recebimento.test.ts",
+    "name": "valor unitário ±R$ 0,50"
+   },
+   {
+    "file": "src/lib/compras/__tests__/conferencia-recebimento.test.ts",
+    "name": "nota R$ 0,50 acima do unitário passa"
+   },
+   {
+    "file": "src/lib/compras/__tests__/conferencia-recebimento.test.ts",
+    "name": "nota R$ 0,51 acima do unitário bloqueia"
+   },
+   {
+    "file": "src/lib/compras/__tests__/conferencia-recebimento.test.ts",
+    "name": "nota R$ 0,50 abaixo do unitário passa"
+   },
+   {
+    "file": "src/lib/compras/__tests__/conferencia-recebimento.test.ts",
+    "name": "nota R$ 0,51 abaixo do unitário vai para revisão"
+   },
+   {
+    "file": "src/lib/compras/__tests__/conferencia-recebimento.test.ts",
+    "name": "valor total ±R$ 50,00"
+   },
+   {
+    "file": "src/lib/compras/__tests__/conferencia-recebimento.test.ts",
+    "name": "nota R$ 50,00 acima do total passa"
+   },
+   {
+    "file": "src/lib/compras/__tests__/conferencia-recebimento.test.ts",
+    "name": "nota R$ 50,01 acima do total bloqueia"
+   },
+   {
+    "file": "src/lib/compras/__tests__/conferencia-recebimento.test.ts",
+    "name": "nota R$ 50,00 abaixo do total passa"
+   },
+   {
+    "file": "src/lib/compras/__tests__/conferencia-recebimento.test.ts",
+    "name": "nota R$ 50,01 abaixo do total vai para revisão"
+   },
+   {
+    "file": "src/lib/compras/__tests__/conferencia-recebimento.test.ts",
+    "name": "usa o total do pedido quando informado"
+   },
+   {
+    "file": "src/lib/compras/__tests__/conferencia-recebimento.test.ts",
+    "name": "atraso"
+   },
+   {
+    "file": "src/lib/compras/__tests__/conferencia-recebimento.test.ts",
+    "name": "no prazo ou adiantado: sem atraso"
+   },
+   {
+    "file": "src/lib/compras/__tests__/conferencia-recebimento.test.ts",
+    "name": "2 dias: só registra e não bloqueia"
+   },
+   {
+    "file": "src/lib/compras/__tests__/conferencia-recebimento.test.ts",
+    "name": "3 dias: fora da tolerância, vai para revisão"
+   },
+   {
+    "file": "src/lib/compras/__tests__/conferencia-recebimento.test.ts",
+    "name": "vira de mês/ano sem erro de data"
+   },
+   {
+    "file": "src/lib/compras/__tests__/conferencia-recebimento.test.ts",
+    "name": "sem datas: não calcula atraso"
+   },
+   {
+    "file": "src/lib/compras/__tests__/conferencia-recebimento.test.ts",
+    "name": "data em formato inválido vai para revisão"
+   },
+   {
+    "file": "src/lib/compras/__tests__/conferencia-recebimento.test.ts",
+    "name": "reprovados na triagem"
+   },
+   {
+    "file": "src/lib/compras/__tests__/conferencia-recebimento.test.ts",
+    "name": "não são pagos: viram crédito com o fornecedor e reposição"
+   },
+   {
+    "file": "src/lib/compras/__tests__/conferencia-recebimento.test.ts",
+    "name": "reprovados com falta: paga recebido menos reprovados"
+   },
+   {
+    "file": "src/lib/compras/__tests__/conferencia-recebimento.test.ts",
+    "name": "reprovados com sobra: paga no máximo o pedido menos reprovados"
+   },
+   {
+    "file": "src/lib/compras/__tests__/conferencia-recebimento.test.ts",
+    "name": "reprovados maiores que o recebido: dado inválido, revisão"
+   },
+   {
+    "file": "src/lib/compras/__tests__/conferencia-recebimento.test.ts",
+    "name": "nota bloqueada mantém crédito e reposição dos reprovados"
+   },
+   {
+    "file": "src/lib/compras/__tests__/conferencia-recebimento.test.ts",
+    "name": "precedência e dado inválido"
+   },
+   {
+    "file": "src/lib/compras/__tests__/conferencia-recebimento.test.ts",
+    "name": "bloqueio vence revisão"
+   },
+   {
+    "file": "src/lib/compras/__tests__/conferencia-recebimento.test.ts",
+    "name": "revisão vence falta/sobra: não paga nada automático"
+   },
+   {
+    "file": "src/lib/compras/__tests__/conferencia-recebimento.test.ts",
+    "name": "valores negativos, NaN e quantidade fracionada nunca pagam"
+   },
+   {
+    "file": "src/lib/compras/__tests__/conferencia-recebimento.test.ts",
+    "name": "não paga acima do total da nota mesmo com unitário na tolerância"
    },
    {
     "file": "src/lib/compras/__tests__/pedidos.test.ts",
@@ -220844,9 +221084,23 @@
     "useIntegridadeVerifier"
    ]
   },
+  "src/components/compras/ConferenciaRecebimento.tsx": {
+   "path": "src/components/compras/ConferenciaRecebimento.tsx",
+   "lines": 242,
+   "exports": [
+    "function ConferenciaRecebimento"
+   ],
+   "html_constraints": [
+    {
+     "field": "data-recebimento",
+     "rules": "type=date"
+    }
+   ],
+   "doc": "Conferência pedido × recebimento × nota antes de marcar o pedido como recebido (DD-136). Mostra o que pode ser pago e o que vai para revisão; não grava nada."
+  },
   "src/components/compras/PedidoCompraDetailDialog.tsx": {
    "path": "src/components/compras/PedidoCompraDetailDialog.tsx",
-   "lines": 199,
+   "lines": 248,
    "exports": [
     "function PedidoCompraDetailDialog"
    ],
@@ -220868,6 +221122,11 @@
     {
      "field": "status",
      "value": "pendente_aprovacao",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "aprovado",
      "kind": "compara"
     },
     {
@@ -220938,6 +221197,19 @@
      "value": "pendente_aprovacao",
      "kind": "escreve"
     }
+   ]
+  },
+  "src/components/compras/__tests__/ConferenciaRecebimento.test.tsx": {
+   "path": "src/components/compras/__tests__/ConferenciaRecebimento.test.tsx",
+   "lines": 24,
+   "is_test": true,
+   "rule_comments": [
+    "* DD-136 — o painel de conferência liga a regra à tela: mostra o resultado, o"
+   ],
+   "doc": "DD-136 — o painel de conferência liga a regra à tela: mostra o resultado, o valor que pode ser pago e devolve o resultado para o diálogo do pedido.",
+   "tests": [
+    "ConferenciaRecebimento",
+    "mostra aprovado e o valor que pode ser pago com os dados do pedido"
    ]
   },
   "src/components/comprovantes/ComprovanteOCR.tsx": {
@@ -258067,6 +258339,49 @@
     }
    ]
   },
+  "src/lib/compras/conferencia-pedido.ts": {
+   "path": "src/lib/compras/conferencia-pedido.ts",
+   "lines": 117,
+   "exports": [
+    "interface ItemPedidoConferencia",
+    "interface ConferenciaItemInformada",
+    "interface ConferenciaPedido",
+    "function conferirPedido"
+   ],
+   "rule_comments": [
+    "apenas em falta: quem decide o pagamento e a revisao humana."
+   ],
+   "doc": "Conferência pedido × recebimento × nota de um pedido INTEIRO: aplica `conferirRecebimento` item a item (DD-136) e junta o resultado. A precedência do pedido é a mesma do item: bloqueado > revisao > falta > sobra > aprovado. Item sem conferência informada não é aprovado por omissão: entra como `revis …"
+  },
+  "src/lib/compras/conferencia-recebimento.ts": {
+   "path": "src/lib/compras/conferencia-recebimento.ts",
+   "lines": 265,
+   "exports": [
+    "const TOLERANCIAS_CONFERENCIA",
+    "interface PedidoConferencia",
+    "interface RecebimentoConferencia",
+    "interface NotaFiscalConferencia",
+    "type ResultadoConferencia",
+    "interface ConferenciaRecebimento",
+    "function conferirRecebimento"
+   ],
+   "params": [
+    {
+     "name": "MS_DIA",
+     "value": "86"
+    }
+   ],
+   "rule_comments": [
+    "* Dias de atraso na entrega (0 se no prazo ou sem datas). Dentro da tolerância só registra. */",
+    "limite inferior é o menor entre o total do pedido e o total do recebido ao preço do pedido."
+   ],
+   "doc": "Conferência pedido × recebimento × nota fiscal ANTES de pagar o fornecedor. Função pura (sem banco, sem relógio, sem efeito colateral): recebe o pedido, o recebimento, a nota e os itens reprovados na triagem e devolve o resultado, o motivo e o valor que pode ser pago automaticamente. Não libera nem …",
+   "percents": [
+    "// DD-136 (decisão do dono, 08/12/2026): quantidade recebida ±3% do pedido passa.",
+    "// Quantidade: ±3% do pedido passa (aritmética inteira: |dif| × 100 ≤ 3 × pedido).",
+    "// de ponto flutuante nas bordas (3% vs 3,01%; R$ 0,50 vs R$ 0,51; R$ 50,00 vs R$ 50,01)."
+   ]
+  },
   "src/lib/compras/pedidos.ts": {
    "path": "src/lib/compras/pedidos.ts",
    "lines": 35,
@@ -258084,6 +258399,69 @@
    ],
    "rule_comments": [
     "* Calcula apenas métricas sustentadas pelos pedidos persistidos. Lead time e"
+   ]
+  },
+  "src/lib/compras/__tests__/conferencia-pedido.test.ts": {
+   "path": "src/lib/compras/__tests__/conferencia-pedido.test.ts",
+   "lines": 87,
+   "is_test": true,
+   "doc": "DD-136 — conferência do pedido inteiro: item a item, com precedência e somas.",
+   "tests": [
+    "conferirPedido",
+    "todos os itens dentro da tolerância: aprovado e paga a nota inteira",
+    "um item em falta paga só o recebido e o pedido fica em falta",
+    "a precedência do pedido é bloqueado > revisao > falta/sobra > aprovado",
+    "soma crédito e reposição dos reprovados e não os paga",
+    "item sem conferência informada não é aprovado por omissão",
+    "o atraso do pedido é o maior atraso entre os itens"
+   ]
+  },
+  "src/lib/compras/__tests__/conferencia-recebimento.test.ts": {
+   "path": "src/lib/compras/__tests__/conferencia-recebimento.test.ts",
+   "lines": 293,
+   "is_test": true,
+   "tests": [
+    "conferirRecebimento — DD-136",
+    "constantes da decisão do dono",
+    "tudo igual: aprovado e paga o total da nota",
+    "quantidade ±3%",
+    "3% a menos passa e paga a nota (não é falta)",
+    "3% a mais passa (não é sobra)",
+    "3,01% a menos é falta e paga só o recebido",
+    "3,00% exato em 10000 un passa; 3,01% não",
+    "falta com nota faturando só o recebido: paga o recebido, sem revisão",
+    "falta com nota faturando o pedido inteiro: paga só o recebido",
+    "sobra além da tolerância: cliente decide ou devolve; paga só o pedido",
+    "sobra faturada na nota além de R$ 50: bloqueia (nota acima do pedido)",
+    "valor unitário ±R$ 0,50",
+    "nota R$ 0,50 acima do unitário passa",
+    "nota R$ 0,51 acima do unitário bloqueia",
+    "nota R$ 0,50 abaixo do unitário passa",
+    "nota R$ 0,51 abaixo do unitário vai para revisão",
+    "valor total ±R$ 50,00",
+    "nota R$ 50,00 acima do total passa",
+    "nota R$ 50,01 acima do total bloqueia",
+    "nota R$ 50,00 abaixo do total passa",
+    "nota R$ 50,01 abaixo do total vai para revisão",
+    "usa o total do pedido quando informado",
+    "atraso",
+    "no prazo ou adiantado: sem atraso",
+    "2 dias: só registra e não bloqueia",
+    "3 dias: fora da tolerância, vai para revisão",
+    "vira de mês/ano sem erro de data",
+    "sem datas: não calcula atraso",
+    "data em formato inválido vai para revisão",
+    "reprovados na triagem",
+    "não são pagos: viram crédito com o fornecedor e reposição",
+    "reprovados com falta: paga recebido menos reprovados",
+    "reprovados com sobra: paga no máximo o pedido menos reprovados",
+    "reprovados maiores que o recebido: dado inválido, revisão",
+    "nota bloqueada mantém crédito e reposição dos reprovados",
+    "precedência e dado inválido",
+    "bloqueio vence revisão",
+    "revisão vence falta/sobra: não paga nada automático",
+    "valores negativos, NaN e quantidade fracionada nunca pagam",
+    "não paga acima do total da nota mesmo com unitário na tolerância"
    ]
   },
   "src/lib/compras/__tests__/pedidos.test.ts": {
@@ -296940,10 +297318,26 @@
   }
  },
  "git": {
-  "sha": "23c5f51f401b7f6538097c78011ba3769a4bc5da",
+  "sha": "3779da593f33bf11ce5a5ee31a7e28848027f42d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "3779da5",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "feat(compras): liga a conferencia de recebimento (DD-136) ao fluxo de pedido de compra (#845)",
+    "files": [
+     "env.manifest.json",
+     "src/components/compras/ConferenciaRecebimento.tsx",
+     "src/components/compras/PedidoCompraDetailDialog.tsx",
+     "src/components/compras/__tests__/ConferenciaRecebimento.test.tsx",
+     "src/lib/compras/__tests__/conferencia-pedido.test.ts",
+     "src/lib/compras/__tests__/conferencia-recebimento.test.ts",
+     "src/lib/compras/conferencia-pedido.ts",
+     "src/lib/compras/conferencia-recebimento.ts"
+    ]
+   },
    {
     "sha": "23c5f51",
     "date": "2026-12-08",
@@ -297836,28 +298230,13 @@
      "src/pages/tributario/oportunidades-elisao/catalogo/catalogo-schema.ts",
      "src/pages/tributario/oportunidades-elisao/catalogo/catalogo-visual.ts"
     ]
-   },
-   {
-    "sha": "e45f71c",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat: listagem e gestão das notas fiscais OCR no dashboard tributário (#812)",
-    "files": [
-     "src/components/tributario/dashboard/UploadNotaFiscalOCR.tsx",
-     "src/components/tributario/dashboard/nf-ocr/NotaFiscalOCRDetalhe.tsx",
-     "src/components/tributario/dashboard/nf-ocr/NotaFiscalOCRForm.tsx",
-     "src/components/tributario/dashboard/nf-ocr/NotasFiscaisOCRLista.tsx",
-     "src/components/tributario/dashboard/nf-ocr/__tests__/NotasFiscaisOCRLista.test.tsx",
-     "src/components/tributario/dashboard/nf-ocr/__tests__/UploadNotaFiscalOCR.integracao.test.tsx",
-     "src/components/tributario/dashboard/nf-ocr/__tests__/nfOcr.utils.test.ts",
-     "src/components/tributario/dashboard/nf-ocr/nfOcr.utils.ts",
-     "src/hooks/__tests__/useProcessarNFOCR.test.tsx",
-     "src/hooks/useNotasFiscaisOCRGestao.ts",
-     "src/hooks/useProcessarNFOCR.ts"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "env.manifest.json",
+    4
+   ],
    [
     "scripts/integrity/baseline/expected-policies.json",
     3
@@ -297868,10 +298247,6 @@
    ],
    [
     ".gitleaks.toml",
-    3
-   ],
-   [
-    "env.manifest.json",
     3
    ],
    [

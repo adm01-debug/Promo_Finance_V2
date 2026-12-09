@@ -2178,13 +2178,23 @@
    "src/components/compliance/verificar-integridade/manifest-utils.ts",
    "src/components/compliance/verificar-integridade/types.ts"
   ],
+  "src/components/compras/ConferenciaRecebimento.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/lib/compras/conferencia-pedido.ts",
+   "src/lib/compras/conferencia-recebimento.ts",
+   "src/lib/formatters.ts"
+  ],
   "src/components/compras/PedidoCompraDetailDialog.tsx": [
+   "src/components/compras/ConferenciaRecebimento.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
+   "src/lib/compras/conferencia-pedido.ts",
    "src/lib/formatters.ts"
   ],
   "src/components/compras/PedidoCompraForm.tsx": [
@@ -8695,6 +8705,9 @@
   ],
   "src/lib/cfc-validator.ts": [
    "src/hooks/usePlanoContas.ts"
+  ],
+  "src/lib/compras/conferencia-pedido.ts": [
+   "src/lib/compras/conferencia-recebimento.ts"
   ],
   "src/lib/conciliacao-page-helpers.ts": [
    "src/components/conciliacao/RelatorioImportacaoDialog.tsx",
