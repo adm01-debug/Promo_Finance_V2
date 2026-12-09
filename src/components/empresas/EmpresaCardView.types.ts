@@ -29,6 +29,8 @@ export interface EmpresaCardViewProps {
   setSelectedEmpresa: (id: string) => void;
   onEdit: (empresa: Empresa) => void;
   onToggleAtivo: (empresa: Empresa) => void;
+  /** Quando informado (administrador), habilita a ação "Definir como padrão". */
+  onDefinirPadrao?: (empresa: Empresa) => void;
   onAdd: () => void;
   copyToClipboard: (text: string) => void;
   formatCNPJ: (cnpj: string) => string;

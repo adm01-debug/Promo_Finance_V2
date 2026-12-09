@@ -5,6 +5,7 @@ import {
   Edit,
   CheckCircle2,
   XCircle,
+  Star,
   FileText,
   CreditCard,
   Copy,
@@ -34,6 +35,7 @@ export function EmpresaCardView({
   setSelectedEmpresa,
   onEdit,
   onToggleAtivo,
+  onDefinirPadrao,
   onAdd,
   copyToClipboard,
   formatCNPJ,
@@ -121,6 +123,11 @@ export function EmpresaCardView({
                         <DropdownMenuItem>
                           <FileText className="h-4 w-4 mr-2" /> Ver Documentos
                         </DropdownMenuItem>
+                        {onDefinirPadrao && empresa.ativo && !empresa.is_padrao && (
+                          <DropdownMenuItem onClick={() => onDefinirPadrao(empresa)}>
+                            <Star className="h-4 w-4 mr-2" /> Definir como padrão
+                          </DropdownMenuItem>
+                        )}
                         <DropdownMenuSeparator />
                         <DropdownMenuItem
                           onClick={() => onToggleAtivo(empresa)}
@@ -159,6 +166,11 @@ export function EmpresaCardView({
                     >
                       {empresa.ativo ? 'Ativa' : 'Inativa'}
                     </Badge>
+                    {empresa.is_padrao && (
+                      <Badge variant="outline" className="gap-1 text-[10px] px-2 py-0.5">
+                        <Star className="h-2.5 w-2.5 fill-current" /> Padrão
+                      </Badge>
+                    )}
                   </div>
                   <div className="grid grid-cols-2 gap-2">
                     <div className="p-2.5 rounded-xl bg-success/8 dark:bg-success/12 border border-success/10">
