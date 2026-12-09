@@ -10,6 +10,7 @@ import { registrarEventoFinanceiroOrThrow } from '@/lib/financeiro/registrarEven
 import { toISOLocal } from '@/lib/formatters';
 import { mustSucceed } from '@/lib/supabase-write';
 import { invalidarContaReceber } from '@/components/contas-receber/invalidarContaReceber';
+import { SESSOES_CONCILIACAO_KEY } from '@/hooks/useSessoesConciliacao';
 
 interface ConfirmarConciliacaoParams {
   transacaoId: string;
@@ -259,8 +260,13 @@ export function useConciliacao() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['conciliacao'] });
+      queryClient.invalidateQueries({ queryKey: ['conciliacao-dashboard-transacoes'] });
       queryClient.invalidateQueries({ queryKey: ['contas-pagar'] });
       invalidarContaReceber(queryClient);
+      // Extrato, saldos (contas bancárias) e histórico de sessões refletem a reabertura.
+      queryClient.invalidateQueries({ queryKey: ['extrato-bancario'] });
+      queryClient.invalidateQueries({ queryKey: ['views', 'saldos-contas'] });
+      queryClient.invalidateQueries({ queryKey: [SESSOES_CONCILIACAO_KEY] });
       toast.success('Conciliação desfeita com sucesso');
     },
     onError: (error) => {

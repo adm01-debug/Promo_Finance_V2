@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { supabase } from '@/integrations/supabase/client';
+import { registrarSessaoMfa } from '@/lib/mfa-sessoes';
 import { toast } from 'sonner';
 import { ShieldCheck, Smartphone, Copy, CheckCircle2, Loader2, QrCode } from 'lucide-react';
 
@@ -72,6 +73,7 @@ export function TwoFactorSetup({ onComplete, onSkip }: TwoFactorSetupProps) {
 
       if (verifyError) throw verifyError;
 
+      await registrarSessaoMfa(factorId);
       toast.success('2FA configurado com sucesso!');
       onComplete?.();
     } catch (error: unknown) {
