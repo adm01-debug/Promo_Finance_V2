@@ -17,6 +17,7 @@ import {
   withTimeout,
 } from '../_shared/resilience.ts';
 import { extrairAnaliseRisco, faixaDoScore } from './credit-risk.ts';
+import { normalizarSplit } from './split.ts';
 import { exigirVinculoEmpresa, exigirPapel, empresasDoUsuario } from '../_shared/auth-guard.ts';
 import {
   achatarInstrumentosBoleto,
@@ -461,6 +462,11 @@ export const handler = async (req: Request) => {
         if (data.desativar_notificacoes) {
           payload.postalService = false;
         }
+
+        // Split de pagamento: a tela envia, o Asaas só aplica se o proxy repassar.
+        const splitValidado = normalizarSplit(data.split);
+        if (!splitValidado.ok) return err(splitValidado.erro);
+        if (splitValidado.split) payload.split = splitValidado.split;
 
         result = await asaasFetch('/payments', ASAAS_API_KEY, {
           method: 'POST',
