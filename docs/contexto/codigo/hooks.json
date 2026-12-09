@@ -2119,7 +2119,7 @@
    "hooks_exportados": [
     "useAuthValidation"
    ],
-   "linhas": 165,
+   "linhas": 174,
    "dominio": "hooks",
    "tabelas": [
     "blocked_ips"
@@ -3836,12 +3836,12 @@
    "hooks_exportados": [
     "useDeviceDetection"
    ],
-   "linhas": 221,
+   "linhas": 220,
    "dominio": "hooks",
    "tabelas": [
-    "dispositivos_conhecidos",
     "new_device_alerts",
-    "profiles"
+    "profiles",
+    "user_devices"
    ],
    "rpcs": [],
    "edges": [
@@ -3857,7 +3857,7 @@
     "src/components/security/KnownDevicesPanel.tsx",
     "src/pages/Auth.hooks.ts"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useDigestEnviosLog.ts",
@@ -8592,7 +8592,7 @@
    "hooks_exportados": [
     "useAuthPage"
    ],
-   "linhas": 375,
+   "linhas": 376,
    "dominio": "pages",
    "tabelas": [
     "password_reset_requests"

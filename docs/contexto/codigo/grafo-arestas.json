@@ -6249,7 +6249,8 @@
    "src/components/ui/card.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/useAuth.tsx",
-   "src/hooks/useDeviceDetection.ts"
+   "src/hooks/useDeviceDetection.ts",
+   "src/lib/seguranca-dispositivos.ts"
   ],
   "src/components/security/RateLimitDashboard.tsx": [
    "src/components/admin/IpMaskToggle.tsx",
@@ -8070,7 +8071,8 @@
   ],
   "src/hooks/useDeviceDetection.ts": [
    "src/integrations/supabase/client.ts",
-   "src/lib/logger.ts"
+   "src/lib/logger.ts",
+   "src/lib/seguranca-dispositivos.ts"
   ],
   "src/hooks/useDigestEnviosLog.ts": [
    "src/integrations/supabase/client.ts",

@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1214,
+ "migrations": 1215,
  "seeds": [],
  "avisos": [
   "219 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -19541,11 +19541,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 1,
+   "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": false
+   "nao_usada": true
   },
   "divergencias_conciliacao": {
    "colunas": {
@@ -49850,11 +49850,25 @@
   },
   "user_devices": {
    "colunas": {
+    "browser": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "created_at": {
      "tipo": "timestamp with time zone",
      "nn": true,
      "pk": false,
      "default": "now()",
+     "ref": null
+    },
+    "device_fingerprint": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
      "ref": null
     },
     "device_name": {
@@ -49871,6 +49885,13 @@
      "default": null,
      "ref": null
     },
+    "first_seen_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
     "id": {
      "tipo": "uuid",
      "nn": true,
@@ -49878,8 +49899,50 @@
      "default": "gen_random_uuid()",
      "ref": null
     },
+    "ip_address": {
+     "tipo": "inet",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "is_trusted": {
+     "tipo": "boolean",
+     "nn": false,
+     "pk": false,
+     "default": "false",
+     "ref": null
+    },
     "last_seen_at": {
      "tipo": "timestamp with time zone",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "location_city": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "location_country": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "os": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "user_agent": {
+     "tipo": "text",
      "nn": false,
      "pk": false,
      "default": null,
@@ -49926,7 +49989,13 @@
      "tipo": "permissive"
     }
    ],
-   "indices": [],
+   "indices": [
+    {
+     "nome": "user_devices_user_id_device_fingerprint_key",
+     "colunas": "user_id, device_fingerprint",
+     "unico": true
+    }
+   ],
    "fks": [],
    "criada_em": "20260825110000_reconciliar_schema_v3_completo.sql",
    "colunas_types": {
@@ -49949,23 +50018,13 @@
     "so_na_migration": [
      "device_type"
     ],
-    "so_no_types": [
-     "browser",
-     "device_fingerprint",
-     "first_seen_at",
-     "ip_address",
-     "is_trusted",
-     "location_city",
-     "location_country",
-     "os",
-     "user_agent"
-    ]
+    "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "user_digest_preferences": {
    "colunas": {
@@ -53075,6 +53134,11 @@
   },
   {
    "nome": "is_country_allowed_for_login",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "is_country_blocked",
    "definida": true,
    "usada_em": 1
   },

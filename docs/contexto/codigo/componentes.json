@@ -10646,7 +10646,7 @@
     "KnownDevicesPanel"
    ],
    "export_default": null,
-   "linhas": 170,
+   "linhas": 182,
    "dominio": "components/security",
    "hooks_locais": [
     "useAuth",

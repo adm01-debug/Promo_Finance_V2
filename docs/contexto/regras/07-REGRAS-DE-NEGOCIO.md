@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6baad9f6aa` · branch `main` · 2026-12-09 09:07 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `afbd7c65d8` · branch `main` · 2026-12-09 09:54 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3241,10 +3241,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
   const today = new Date(); today.setHours(0, 0, 0, 0); const endOfWeek = addDays(today, 7); const startOfPrevMonth = startOfMonth(subMonths(today, 1)); const endOfPrevMonth = endOfMonth(subMonths(today, 1)); const totalReceber = allContas.reduce( (sum, c) => c.status !== 'pago' && c.status !== 'recebido' && c.status !== 'cancelado' ? sum + (c.valor ?? 0) - (c.valor_recebido || 0) : sum, 0 ); const totalVencido = allContas .filter((c) => c.status === 'vencido') .reduce((sum, c) => sum + (c.valor ? …
   ```
-- **generateDeviceFingerprint()** — `src/hooks/useDeviceDetection.ts`
-  ```
-  const userAgent = navigator.userAgent; const screenResolution = `${screen.width}x${screen.height}`; const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone; const language = navigator.language; const platform = navigator.platform; const fingerprintData = `${userAgent}|${screenResolution}|${timezone}|${language}|${platform}`; let hash = 0; for (let i = 0; i < fingerprintData.length; i++) { const char = fingerprintData.charCodeAt(i); hash = (hash << 5) - hash + char; hash = hash & hash; …
-  ```
 - **formatCurrency(value: number)** — `src/hooks/useExpertContext.ts`
   ```
   
@@ -3512,6 +3508,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 - **gerarEventoId()** — `src/lib/sefaz-event-logger.ts`
   ```
   return `EVT-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
+  ```
+- **gerarFingerprint(dados: DadosNavegador)** — `src/lib/seguranca-dispositivos.ts`
+  ```
+  const base = `${dados.userAgent}|${dados.resolucao}|${dados.timezone}|${dados.idioma}|${dados.plataforma}`; let hash = 0; for (let i = 0; i < base.length; i++) { hash = (hash << 5) - hash + base.charCodeAt(i); hash = hash & hash; } return Math.abs(hash).toString(36);
   ```
 - **classificarValidacao(msg: string)** — `src/lib/sped-validacoes-categorias.ts`
   ```
@@ -5888,7 +5888,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `financeiro` | `supabase/migrations/20261214001000_aposenta_rotulos_app_role.sql` |
 | `admin` | `supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql` |
 
-## K. Testes como especificação (6675 testes em 671 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6686 testes em 673 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6192,7 +6192,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `supabase/functions/notify-performance-alert/index.test.ts` | 8 | notify-performance-alert: OPTIONS responde 200 sem guard nem I/O · notify-performance-alert: 405 em método inválido · notify-performance-alert: preserva falha de misconfig do guard e não toca body/fetch/DB · notify-performance-alert: 401 do guard bloqueia efeitos antes do body … |
 | `src/components/__tests__/confirmacao-exclusao.supabase.test.tsx` | 7 | confirmação antes de excluir via Supabase (E-117) · WebAuthnManager: remover passkey · RegrasConciliacaoPanel: excluir regra · GeoRestrictionPanel: remover país da whitelist … |
 | `src/components/admin/__tests__/N8nDispatchLogsPanel.test.tsx` | 7 | N8nDispatchLogsPanel · lista os disparos com status, tentativa, duração e erro · mostra estado vazio quando não há disparo · filtra só falhas ao ligar o switch … |
-| … +371 linhas — lista completa em `context.json` | | |
+| … +373 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6712,6 +6712,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Validação IP/Geo agora é feita 100% no servidor pela edge function | `src/hooks/useAuthValidation.ts` |
 | recusado por RLS antes do login (`permission denied`): as policies só | `src/hooks/useAuthValidation.ts` |
 | a migration), o login não pode falhar por causa disso. | `src/hooks/useAuthValidation.ts` |
+| * IP/país da última validação no servidor (para registrar o dispositivo logo após o login). */ | `src/hooks/useAuthValidation.ts` |
 | Channel name must be unique per (mount, accountId) so we don't | `src/hooks/useBankAccounts.ts` |
 | * Traduz violações de constraint do Postgres em mensagem de negócio. */ | `src/hooks/useBenchmarksSetoriais.ts` |
 | * Traduz violações de constraint do Postgres em mensagem de negócio. */ | `src/hooks/useBeneficiosFiscais.ts` |
@@ -6815,5 +6816,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | envio em diante (a edge reprograma com a mesma regra: | `src/hooks/useRelatoriosTributariosAgendados.ts` |
 | Nada no app a expunha — a regra que apaga dado do cliente era invisível ao | `src/hooks/useRetencaoPoliticas.ts` |
 | dono do negócio. | `src/hooks/useRetencaoPoliticas.ts` |
-| isso a consulta é habilitada apenas para admin e não existe escrita aqui. | `src/hooks/useRetencaoPoliticas.ts` |
-| … +777 linhas — lista completa em `context.json` | |
+| … +778 linhas — lista completa em `context.json` | |

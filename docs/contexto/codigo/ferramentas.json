@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3005)",
-   "SQL (1300)",
+   "TypeScript (3008)",
+   "SQL (1301)",
    "Markdown (245)",
    "JSON (102)",
    "JavaScript (100)",
@@ -2441,6 +2441,7 @@
   "rpcs_de_autorizacao": [
    "has_role",
    "is_country_allowed_for_login",
+   "is_country_blocked",
    "is_ip_allowed_for_login",
    "is_ip_blocked",
    "is_user_locked",

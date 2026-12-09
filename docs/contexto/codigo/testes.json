@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 873,
+ "total": 875,
  "por_tipo": {
   "contrato": 14,
   "e2e": 39,
   "pytest": 31,
-  "unit": 779
+  "unit": 781
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 583
+   "arquivos": 585
   },
   {
    "padrao": "outro",
@@ -2655,12 +2655,12 @@
   {
    "arquivo": "src/hooks/__tests__/ip-geo-servidor.test.tsx",
    "tipo": "unit",
-   "linhas": 108,
+   "linhas": 125,
    "testa": [
     "src/hooks/useAuthValidation.ts",
     "src/hooks/useSessions.ts"
    ],
-   "casos": 3
+   "casos": 4
   },
   {
    "arquivo": "src/hooks/__tests__/kpis-comparativo-anterior.test.ts",
@@ -3213,6 +3213,15 @@
     "src/hooks/useDebounce.ts"
    ],
    "casos": 35
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useDeviceDetection.test.tsx",
+   "tipo": "unit",
+   "linhas": 128,
+   "testa": [
+    "src/hooks/useDeviceDetection.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/hooks/__tests__/useEstrategiasElisaoCatalogoAdmin.test.tsx",
@@ -4619,6 +4628,15 @@
     "src/lib/sefaz-simulator.ts"
    ],
    "casos": 1
+  },
+  {
+   "arquivo": "src/lib/__tests__/seguranca-dispositivos.test.ts",
+   "tipo": "unit",
+   "linhas": 77,
+   "testa": [
+    "src/lib/seguranca-dispositivos.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "src/lib/__tests__/sharedFiltersExport.test.ts",
@@ -8401,6 +8419,7 @@
   "src/hooks/useDashboardConfig.ts": 1,
   "src/hooks/useDashboardMetrics.ts": 2,
   "src/hooks/useDebounce.ts": 2,
+  "src/hooks/useDeviceDetection.ts": 1,
   "src/hooks/useEstrategiasElisaoCatalogoAdmin.ts": 1,
   "src/hooks/useExpertContext.ts": 3,
   "src/hooks/useExtratoWebhooks.ts": 1,
@@ -8564,6 +8583,7 @@
   "src/lib/sefaz-event-logger.ts": 1,
   "src/lib/sefaz-rejection-monitor.ts": 1,
   "src/lib/sefaz-simulator.ts": 1,
+  "src/lib/seguranca-dispositivos.ts": 1,
   "src/lib/sharedFiltersExport.ts": 1,
   "src/lib/sped-generator.ts": 2,
   "src/lib/sso-error-messages.ts": 1,
@@ -9023,7 +9043,6 @@
    "src/hooks/useDashboardTributario.ts",
    "src/hooks/useDecidirRegimeServer.ts",
    "src/hooks/useDemonstrativosContabeis.ts",
-   "src/hooks/useDeviceDetection.ts",
    "src/hooks/useDigestEnviosLog.ts",
    "src/hooks/useDigestPreferences.ts",
    "src/hooks/useDivergenciasConciliacao.ts",

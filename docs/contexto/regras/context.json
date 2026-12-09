@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6baad9f6aab5f0d5517dfddc0bed66f59eafed38",
+  "sha": "afbd7c65d8991f3e800f541a496a796073236dfe",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-09 09:07 UTC",
-  "files_total": 4948,
-  "code_files": 4449,
-  "code_lines": 636063
+  "generated_at": "2026-12-09 09:54 UTC",
+  "files_total": 4952,
+  "code_files": 4453,
+  "code_lines": 636465
  },
  "version": "1.3.2",
- "facts_hash": "a470d7bbf853754c",
+ "facts_hash": "bc564fa7c52b014f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -341,9 +341,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1615,
-   ".tsx": 1389,
-   ".sql": 1300,
+   ".ts": 1617,
+   ".tsx": 1390,
+   ".sql": 1301,
    ".mjs": 83,
    ".py": 46,
    ".js": 16,
@@ -28170,67 +28170,67 @@
       "src": "supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql"
      },
      {
-      "name": "browser",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
       "name": "device_fingerprint",
-      "type": "string not null",
+      "type": "text",
       "fk": "",
       "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "first_seen_at",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
+      "src": "supabase/migrations/20261214110000_copia_dispositivos_conhecidos_para_user_devices.sql"
      },
      {
       "name": "ip_address",
-      "type": "unknown not null",
+      "type": "inet",
       "fk": "",
       "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "is_trusted",
-      "type": "boolean | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "location_city",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "location_country",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "os",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
+      "src": "supabase/migrations/20261214110000_copia_dispositivos_conhecidos_para_user_devices.sql"
      },
      {
       "name": "user_agent",
-      "type": "string | null",
+      "type": "text",
       "fk": "",
       "generated": "",
-      "src": "src/integrations/supabase/types.ts"
+      "src": "supabase/migrations/20261214110000_copia_dispositivos_conhecidos_para_user_devices.sql"
+     },
+     {
+      "name": "browser",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214110000_copia_dispositivos_conhecidos_para_user_devices.sql"
+     },
+     {
+      "name": "os",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214110000_copia_dispositivos_conhecidos_para_user_devices.sql"
+     },
+     {
+      "name": "is_trusted",
+      "type": "boolean DEFAULT false",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214110000_copia_dispositivos_conhecidos_para_user_devices.sql"
+     },
+     {
+      "name": "first_seen_at",
+      "type": "timestamptz DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214110000_copia_dispositivos_conhecidos_para_user_devices.sql"
+     },
+     {
+      "name": "location_city",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214110000_copia_dispositivos_conhecidos_para_user_devices.sql"
+     },
+     {
+      "name": "location_country",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261214110000_copia_dispositivos_conhecidos_para_user_devices.sql"
      }
     ],
     "constraints": [
@@ -55534,6 +55534,14 @@
     "src": "supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql"
    },
    {
+    "name": "user_devices_user_id_device_fingerprint_key",
+    "table": "user_devices",
+    "columns": "user_id, device_fingerprint",
+    "unique": true,
+    "where": "",
+    "src": "supabase/migrations/20261214110000_copia_dispositivos_conhecidos_para_user_devices.sql"
+   },
+   {
     "name": "outbox_tipo_idx",
     "table": "outbox",
     "columns": "tipo, ocorrido_em",
@@ -57187,6 +57195,7 @@
    "supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql",
    "supabase/migrations/20261214100200_revoga_execute_confirmar_conciliacao.sql",
    "supabase/migrations/20261214100500_registrar_evento_cobranca_escopo_empresa.sql",
+   "supabase/migrations/20261214110000_copia_dispositivos_conhecidos_para_user_devices.sql",
    "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
@@ -69372,12 +69381,12 @@
     "component": "Auth",
     "tables_transitive": [
      "blocked_ips",
-     "dispositivos_conhecidos",
      "frontend_error_logs",
      "frontend_performance_logs",
      "new_device_alerts",
      "password_reset_requests",
      "profiles",
+     "user_devices",
      "webauthn_credentials"
     ],
     "invokes_transitive": [
@@ -69393,7 +69402,7 @@
      "reset_failed_attempts",
      "resolve_sso_providers_for_domain"
     ],
-    "deps_count": 39
+    "deps_count": 40
    },
    {
     "path": "/benchmarking",
@@ -70443,7 +70452,6 @@
      "allowed_countries",
      "allowed_ips",
      "blocked_ips",
-     "dispositivos_conhecidos",
      "frontend_error_logs",
      "frontend_performance_logs",
      "geo_blocks",
@@ -70457,6 +70465,7 @@
      "security_alerts",
      "security_audit_logs",
      "security_settings",
+     "user_devices",
      "user_sessions"
     ],
     "invokes_transitive": [
@@ -70465,7 +70474,7 @@
      "validate-ip-geo"
     ],
     "rpc_transitive": [],
-    "deps_count": 66
+    "deps_count": 67
    },
    {
     "path": "/status",
@@ -79240,7 +79249,7 @@
   {
    "module": "src/components",
    "files": 1188,
-   "lines": 196914,
+   "lines": 196926,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -79531,8 +79540,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 445,
-   "lines": 64982,
+   "files": 446,
+   "lines": 65136,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -79589,7 +79598,6 @@
     "custom_field_values",
     "darfs",
     "digest_envios_log",
-    "dispositivos_conhecidos",
     "divergencias_conciliacao",
     "elisao_alertas",
     "elisao_creditos_auditoria",
@@ -79702,6 +79710,7 @@
     "user_active_filters",
     "user_anomalia_preferences",
     "user_demonstrativo_preferences",
+    "user_devices",
     "user_digest_preferences",
     "user_empresas",
     "user_filter_presets",
@@ -79909,8 +79918,8 @@
   },
   {
    "module": "src/lib",
-   "files": 547,
-   "lines": 77314,
+   "files": 549,
+   "lines": 77488,
    "tables": [
     "a",
     "aliquotas_interestaduais",
@@ -80098,6 +80107,7 @@
     "src/lib/sefaz-event-logger.ts",
     "src/lib/sefaz-rejection-monitor.ts",
     "src/lib/sefaz-simulator.ts",
+    "src/lib/seguranca-dispositivos.ts",
     "src/lib/senha-regras.ts",
     "src/lib/sharedFiltersExport.ts",
     "src/lib/sound-feedback.ts",
@@ -80111,14 +80121,13 @@
     "src/lib/sso-slo-state.ts",
     "src/lib/sso-sync.ts",
     "src/lib/storage-path.ts",
-    "src/lib/supabase-dynamic.ts",
-    "src/lib/supabase-write.ts"
+    "src/lib/supabase-dynamic.ts"
    ]
   },
   {
    "module": "src/pages",
    "files": 318,
-   "lines": 52828,
+   "lines": 52829,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -80503,7 +80512,7 @@
   {
    "module": "supabase/functions",
    "files": 364,
-   "lines": 72323,
+   "lines": 72336,
    "tables": [
     "acoes_recomendadas",
     "alertas",
@@ -80779,8 +80788,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1214,
-   "lines": 96914,
+   "files": 1215,
+   "lines": 96962,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -81891,20 +81900,6 @@
      "supabase/functions/enviar-digest-conformidade/index.ts"
     ]
    },
-   "dispositivos_conhecidos": {
-    "select": [
-     "src/hooks/useDeviceDetection.ts"
-    ],
-    "update": [
-     "src/hooks/useDeviceDetection.ts"
-    ],
-    "insert": [
-     "src/hooks/useDeviceDetection.ts"
-    ],
-    "delete": [
-     "src/hooks/useDeviceDetection.ts"
-    ]
-   },
    "divergencias_conciliacao": {
     "select": [
      "src/components/conciliacao/ConciliacaoAuditPanel.tsx",
@@ -82519,6 +82514,12 @@
    },
    "new_device_alerts": {
     "insert": [
+     "src/hooks/useDeviceDetection.ts"
+    ],
+    "select": [
+     "src/hooks/useDeviceDetection.ts"
+    ],
+    "update": [
      "src/hooks/useDeviceDetection.ts"
     ]
    },
@@ -83545,6 +83546,20 @@
      "src/hooks/useUserDemonstrativoPreferences.ts"
     ]
    },
+   "user_devices": {
+    "select": [
+     "src/hooks/useDeviceDetection.ts"
+    ],
+    "update": [
+     "src/hooks/useDeviceDetection.ts"
+    ],
+    "insert": [
+     "src/hooks/useDeviceDetection.ts"
+    ],
+    "delete": [
+     "src/hooks/useDeviceDetection.ts"
+    ]
+   },
    "user_digest_preferences": {
     "select": [
      "src/hooks/useDigestPreferences.ts",
@@ -84392,12 +84407,6 @@
    "digest_envios_log": [
     "created_at"
    ],
-   "dispositivos_conhecidos": [
-    "device_fingerprint",
-    "id",
-    "last_seen_at",
-    "user_id"
-   ],
    "divergencias_conciliacao": [
     "conta_bancaria_id",
     "created_at",
@@ -84702,6 +84711,9 @@
     "sujeito_st",
     "vigente_ate",
     "vigente_de"
+   ],
+   "new_device_alerts": [
+    "id"
    ],
    "nfe_eventos": [
     "chave_acesso",
@@ -85238,6 +85250,11 @@
     "user_id"
    ],
    "user_demonstrativo_preferences": [
+    "user_id"
+   ],
+   "user_devices": [
+    "device_fingerprint",
+    "id",
     "user_id"
    ],
    "user_digest_preferences": [
@@ -86014,6 +86031,9 @@
    "is_country_allowed_for_login": [
     "supabase/functions/validate-ip-geo/index.ts"
    ],
+   "is_country_blocked": [
+    "supabase/functions/validate-ip-geo/index.ts"
+   ],
    "is_ip_allowed_for_login": [
     "supabase/functions/validate-ip-geo/index.ts"
    ],
@@ -86730,6 +86750,7 @@
    "catalogos_fiscais_cargas",
    "catalogos_tributarios_health_history",
    "cnpja_rate_limit",
+   "dispositivos_conhecidos",
    "drivers",
    "elisao_regras_creditos",
    "email_verifications",
@@ -86777,7 +86798,6 @@
    "tarefa_inbox",
    "tarefa_quadros",
    "tarefas",
-   "user_devices",
    "user_onboarding_progress",
    "user_passkeys",
    "webauthn_challenges",
@@ -96386,6 +96406,10 @@
    {
     "file": "src/hooks/useAuthValidation.ts",
     "text": "a migration), o login não pode falhar por causa disso."
+   },
+   {
+    "file": "src/hooks/useAuthValidation.ts",
+    "text": "* IP/país da última validação no servidor (para registrar o dispositivo logo após o login). */"
    },
    {
     "file": "src/hooks/useBankAccounts.ts",
@@ -112820,13 +112844,13 @@
    },
    {
     "table": "user_devices",
-    "column": "device_fingerprint",
-    "rule": "obrigatório"
+    "column": "is_trusted",
+    "rule": "default false"
    },
    {
     "table": "user_devices",
-    "column": "ip_address",
-    "rule": "obrigatório"
+    "column": "first_seen_at",
+    "rule": "default now()"
    },
    {
     "table": "user_devices",
@@ -134119,12 +134143,6 @@
     "body": "const today = new Date(); today.setHours(0, 0, 0, 0); const endOfWeek = addDays(today, 7); const startOfPrevMonth = startOfMonth(subMonths(today, 1)); const endOfPrevMonth = endOfMonth(subMonths(today, 1)); const totalReceber = allContas.reduce( (sum, c) => c.status !== 'pago' && c.status !== 'recebido' && c.status !== 'cancelado' ? sum + (c.valor ?? 0) - (c.valor_recebido || 0) : sum, 0 ); const totalVencido = allContas .filter((c) => c.status === 'vencido') .reduce((sum, c) => sum + (c.valor ? …"
    },
    {
-    "file": "src/hooks/useDeviceDetection.ts",
-    "name": "generateDeviceFingerprint",
-    "params": "",
-    "body": "const userAgent = navigator.userAgent; const screenResolution = `${screen.width}x${screen.height}`; const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone; const language = navigator.language; const platform = navigator.platform; const fingerprintData = `${userAgent}|${screenResolution}|${timezone}|${language}|${platform}`; let hash = 0; for (let i = 0; i < fingerprintData.length; i++) { const char = fingerprintData.charCodeAt(i); hash = (hash << 5) - hash + char; hash = hash & hash; …"
-   },
-   {
     "file": "src/hooks/useExpertContext.ts",
     "name": "formatCurrency",
     "params": "value: number",
@@ -134525,6 +134543,12 @@
     "name": "gerarEventoId",
     "params": "",
     "body": "return `EVT-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;"
+   },
+   {
+    "file": "src/lib/seguranca-dispositivos.ts",
+    "name": "gerarFingerprint",
+    "params": "dados: DadosNavegador",
+    "body": "const base = `${dados.userAgent}|${dados.resolucao}|${dados.timezone}|${dados.idioma}|${dados.plataforma}`; let hash = 0; for (let i = 0; i < base.length; i++) { hash = (hash << 5) - hash + base.charCodeAt(i); hash = hash & hash; } return Math.abs(hash).toString(36);"
    },
    {
     "file": "src/lib/sped-validacoes-categorias.ts",
@@ -145642,6 +145666,10 @@
    },
    {
     "file": "src/hooks/__tests__/ip-geo-servidor.test.tsx",
+    "name": "país bloqueado pelo admin (geo_blocks) nega o login com motivo próprio"
+   },
+   {
+    "file": "src/hooks/__tests__/ip-geo-servidor.test.tsx",
     "name": "sessão: linha nasce sem IP e a edge grava o IP do proxy"
    },
    {
@@ -147667,6 +147695,22 @@
    {
     "file": "src/hooks/__tests__/useDebounce.test.tsx",
     "name": "o valor debounced acompanha depois do delay"
+   },
+   {
+    "file": "src/hooks/__tests__/useDeviceDetection.test.tsx",
+    "name": "useDeviceDetection (user_devices)"
+   },
+   {
+    "file": "src/hooks/__tests__/useDeviceDetection.test.tsx",
+    "name": "dispositivo novo: registra com IP/país, cria alerta com device_id e avisa o usuário"
+   },
+   {
+    "file": "src/hooks/__tests__/useDeviceDetection.test.tsx",
+    "name": "IP inválido não derruba o registro: grava ip_address nulo"
+   },
+   {
+    "file": "src/hooks/__tests__/useDeviceDetection.test.tsx",
+    "name": "dispositivo conhecido: só atualiza last_seen_at, sem alerta nem e-mail"
    },
    {
     "file": "src/hooks/__tests__/useEstrategiasElisaoCatalogoAdmin.test.tsx",
@@ -153655,6 +153699,30 @@
    {
     "file": "src/lib/__tests__/sefaz-simulator.regression.test.ts",
     "name": "preserva exports históricos"
+   },
+   {
+    "file": "src/lib/__tests__/seguranca-dispositivos.test.ts",
+    "name": "seguranca-dispositivos"
+   },
+   {
+    "file": "src/lib/__tests__/seguranca-dispositivos.test.ts",
+    "name": "detecta navegador, sistema e tipo"
+   },
+   {
+    "file": "src/lib/__tests__/seguranca-dispositivos.test.ts",
+    "name": "fingerprint é estável e muda com os sinais do aparelho"
+   },
+   {
+    "file": "src/lib/__tests__/seguranca-dispositivos.test.ts",
+    "name": "monta info completa do dispositivo"
+   },
+   {
+    "file": "src/lib/__tests__/seguranca-dispositivos.test.ts",
+    "name": "ipParaInet só aceita IP válido (coluna inet)"
+   },
+   {
+    "file": "src/lib/__tests__/seguranca-dispositivos.test.ts",
+    "name": "texto do alerta cita país quando houver"
    },
    {
     "file": "src/lib/__tests__/sharedFiltersExport.test.ts",
@@ -234689,7 +234757,7 @@
   },
   "src/components/security/KnownDevicesPanel.tsx": {
    "path": "src/components/security/KnownDevicesPanel.tsx",
-   "lines": 171,
+   "lines": 183,
    "exports": [
     "function KnownDevicesPanel"
    ],
@@ -240636,7 +240704,7 @@
   },
   "src/hooks/useAuthValidation.ts": {
    "path": "src/hooks/useAuthValidation.ts",
-   "lines": 166,
+   "lines": 175,
    "exports": [
     "function useAuthValidation"
    ],
@@ -240662,7 +240730,8 @@
    "rule_comments": [
     "Validação IP/Geo agora é feita 100% no servidor pela edge function",
     "recusado por RLS antes do login (`permission denied`): as policies só",
-    "a migration), o login não pode falhar por causa disso."
+    "a migration), o login não pode falhar por causa disso.",
+    "* IP/país da última validação no servidor (para registrar o dispositivo logo após o login). */"
    ],
    "hooks": [
     "useAuthValidation"
@@ -243866,50 +243935,57 @@
   },
   "src/hooks/useDeviceDetection.ts": {
    "path": "src/hooks/useDeviceDetection.ts",
-   "lines": 222,
+   "lines": 221,
    "exports": [
+    "interface OrigemLogin",
     "function useDeviceDetection"
    ],
    "tables": [
     {
-     "table": "dispositivos_conhecidos",
+     "table": "user_devices",
      "op": "select"
     },
     {
-     "table": "dispositivos_conhecidos",
+     "table": "user_devices",
      "op": "update"
     },
     {
-     "table": "dispositivos_conhecidos",
+     "table": "user_devices",
      "op": "insert,select"
     },
     {
      "table": "new_device_alerts",
-     "op": "insert"
+     "op": "insert,select"
     },
     {
      "table": "profiles",
      "op": "select"
     },
     {
-     "table": "dispositivos_conhecidos",
+     "table": "new_device_alerts",
+     "op": "update"
+    },
+    {
+     "table": "user_devices",
      "op": "select"
     },
     {
-     "table": "dispositivos_conhecidos",
+     "table": "user_devices",
      "op": "delete"
     },
     {
-     "table": "dispositivos_conhecidos",
+     "table": "user_devices",
      "op": "update"
     }
    ],
    "table_cols": {
-    "dispositivos_conhecidos": [
+    "user_devices": [
      "device_fingerprint",
      "id",
-     "last_seen_at",
      "user_id"
+    ],
+    "new_device_alerts": [
+     "id"
     ],
     "profiles": [
      "email",
@@ -243926,13 +244002,6 @@
    ],
    "hooks": [
     "useDeviceDetection"
-   ],
-   "calc_fns": [
-    {
-     "name": "generateDeviceFingerprint",
-     "params": "",
-     "body": "const userAgent = navigator.userAgent; const screenResolution = `${screen.width}x${screen.height}`; const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone; const language = navigator.language; const platform = navigator.platform; const fingerprintData = `${userAgent}|${screenResolution}|${timezone}|${language}|${platform}`; let hash = 0; for (let i = 0; i < fingerprintData.length; i++) { const char = fingerprintData.charCodeAt(i); hash = (hash << 5) - hash + char; hash = hash & hash; …"
-    }
    ],
    "side_effects": [
     "invoke("
@@ -252044,12 +252113,13 @@
   },
   "src/hooks/__tests__/ip-geo-servidor.test.tsx": {
    "path": "src/hooks/__tests__/ip-geo-servidor.test.tsx",
-   "lines": 109,
+   "lines": 126,
    "is_test": true,
    "doc": "E-012 — IP/geo da sessão vêm do servidor (edge validate-ip-geo), nunca de ipapi.co / api.ipify.org chamados pelo navegador.",
    "tests": [
     "E-012: IP/geo só no servidor",
     "login: nenhum fetch a terceiros; IP/país vêm da validate-ip-geo",
+    "país bloqueado pelo admin (geo_blocks) nega o login com motivo próprio",
     "sessão: linha nasce sem IP e a edge grava o IP do proxy",
     "CSP connect-src sem ipapi.co e api.ipify.org"
    ]
@@ -253144,6 +253214,21 @@
     "valida contra min e max",
     "sem min/max qualquer número é válido",
     "o valor debounced acompanha depois do delay"
+   ]
+  },
+  "src/hooks/__tests__/useDeviceDetection.test.tsx": {
+   "path": "src/hooks/__tests__/useDeviceDetection.test.tsx",
+   "lines": 129,
+   "is_test": true,
+   "errors": [
+    ",\n      expect.objectContaining({ body: expect.objectContaining({ userId: "
+   ],
+   "doc": "Dispositivos de login: registro em `user_devices` (com IP/país do servidor), alerta em `new_device_alerts` ligado ao id do dispositivo (FK) e atualização de `last_seen_at` quando o aparelho já é conhecido.",
+   "tests": [
+    "useDeviceDetection (user_devices)",
+    "dispositivo novo: registra com IP/país, cria alerta com device_id e avisa o usuário",
+    "IP inválido não derruba o registro: grava ip_address nulo",
+    "dispositivo conhecido: só atualiza last_seen_at, sem alerta nem e-mail"
    ]
   },
   "src/hooks/__tests__/useEstrategiasElisaoCatalogoAdmin.test.tsx": {
@@ -257082,6 +257167,29 @@
    "lines": 6,
    "doc": "Barrel: API pública histórica após modularização. Implementação em src/lib/sefaz-simulator/*."
   },
+  "src/lib/seguranca-dispositivos.ts": {
+   "path": "src/lib/seguranca-dispositivos.ts",
+   "lines": 96,
+   "exports": [
+    "interface DadosNavegador",
+    "interface InfoDispositivo",
+    "function detectarBrowser",
+    "function detectarSistema",
+    "function detectarTipoDispositivo",
+    "function gerarFingerprint",
+    "function montarInfoDispositivo",
+    "function ipParaInet",
+    "function descricaoAlertaNovoDispositivo"
+   ],
+   "doc": "Regras puras de dispositivos de login (tabela `user_devices`). Sem acesso a banco/DOM: o hook `useDeviceDetection` injeta os dados do navegador.",
+   "calc_fns": [
+    {
+     "name": "gerarFingerprint",
+     "params": "dados: DadosNavegador",
+     "body": "const base = `${dados.userAgent}|${dados.resolucao}|${dados.timezone}|${dados.idioma}|${dados.plataforma}`; let hash = 0; for (let i = 0; i < base.length; i++) { hash = (hash << 5) - hash + base.charCodeAt(i); hash = hash & hash; } return Math.abs(hash).toString(36);"
+    }
+   ]
+  },
   "src/lib/senha-regras.ts": {
    "path": "src/lib/senha-regras.ts",
    "lines": 49,
@@ -259728,6 +259836,19 @@
    "tests": [
     "sefaz-simulator — regressão de API pública",
     "preserva exports históricos"
+   ]
+  },
+  "src/lib/__tests__/seguranca-dispositivos.test.ts": {
+   "path": "src/lib/__tests__/seguranca-dispositivos.test.ts",
+   "lines": 78,
+   "is_test": true,
+   "tests": [
+    "seguranca-dispositivos",
+    "detecta navegador, sistema e tipo",
+    "fingerprint é estável e muda com os sinais do aparelho",
+    "monta info completa do dispositivo",
+    "ipParaInet só aceita IP válido (coluna inet)",
+    "texto do alerta cita país quando houver"
    ]
   },
   "src/lib/__tests__/sharedFiltersExport.test.ts": {
@@ -271123,7 +271244,7 @@
   },
   "src/pages/Auth.hooks.ts": {
    "path": "src/pages/Auth.hooks.ts",
-   "lines": 376,
+   "lines": 377,
    "exports": [
     "function useAuthPage"
    ],
@@ -293053,7 +293174,7 @@
   },
   "supabase/functions/validate-ip-geo/index.ts": {
    "path": "supabase/functions/validate-ip-geo/index.ts",
-   "lines": 250,
+   "lines": 263,
    "tables": [
     {
      "table": "user_sessions",
@@ -293079,6 +293200,7 @@
    },
    "rpc": [
     "is_country_allowed_for_login",
+    "is_country_blocked",
     "is_ip_allowed_for_login",
     "is_ip_blocked"
    ],
@@ -299685,6 +299807,10 @@
    "lines": 62,
    "uses_service_role": true
   },
+  "supabase/migrations/20261214110000_copia_dispositivos_conhecidos_para_user_devices.sql": {
+   "path": "supabase/migrations/20261214110000_copia_dispositivos_conhecidos_para_user_devices.sql",
+   "lines": 48
+  },
   "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql": {
    "path": "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql",
    "lines": 378,
@@ -299871,10 +299997,28 @@
   }
  },
  "git": {
-  "sha": "6baad9f6aab5f0d5517dfddc0bed66f59eafed38",
+  "sha": "afbd7c65d8991f3e800f541a496a796073236dfe",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "afbd7c6",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat: dispositivos conhecidos, alerta de novo dispositivo e bloqueio de login (#853)",
+    "files": [
+     "src/components/security/KnownDevicesPanel.tsx",
+     "src/hooks/__tests__/ip-geo-servidor.test.tsx",
+     "src/hooks/__tests__/useDeviceDetection.test.tsx",
+     "src/hooks/useAuthValidation.ts",
+     "src/hooks/useDeviceDetection.ts",
+     "src/lib/__tests__/seguranca-dispositivos.test.ts",
+     "src/lib/seguranca-dispositivos.ts",
+     "src/pages/Auth.hooks.ts",
+     "supabase/functions/validate-ip-geo/index.ts",
+     "supabase/migrations/20261214110000_copia_dispositivos_conhecidos_para_user_devices.sql"
+    ]
+   },
    {
     "sha": "6baad9f",
     "date": "2026-12-09",
@@ -300765,19 +300909,6 @@
      "src/hooks/useRegimesTributariosEmpresa.ts",
      "src/pages/tributario/IncentivosFiscais.tsx"
     ]
-   },
-   {
-    "sha": "69a7340",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat: aba Grupos SSO dos usuários (leitura) em Admin SSO (#823)",
-    "files": [
-     "src/components/admin/sso/SSOUserGroupsTab.tsx",
-     "src/components/admin/sso/__tests__/SSOUserGroupsTab.test.tsx",
-     "src/hooks/useSsoUserGroups.ts",
-     "src/pages/admin/SSOAdmin.tsx",
-     "src/pages/admin/__tests__/SSOAdmin.escopo.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -300804,6 +300935,18 @@
    [
     "supabase/functions/_shared/testing/contracts.registry.ts",
     3
+   ],
+   [
+    "src/hooks/__tests__/ip-geo-servidor.test.tsx",
+    2
+   ],
+   [
+    "src/hooks/useAuthValidation.ts",
+    2
+   ],
+   [
+    "src/pages/Auth.hooks.ts",
+    2
    ],
    [
     "src/hooks/useSimulacaoRegimes.ts",
@@ -300847,18 +300990,6 @@
    ],
    [
     "supabase/migrations/20261209160000_a7_colunas_inexistentes.sql",
-    2
-   ],
-   [
-    "supabase/migrations/20261210130000_policies_vocabulario_unico.sql",
-    2
-   ],
-   [
-    "supabase/migrations/20261205000200_reconciliar_titulos_quitados_sem_valor.sql",
-    2
-   ],
-   [
-    "scripts/integrity/18_drift_indices.sql",
     2
    ]
   ]

@@ -2484,12 +2484,12 @@
    ],
    "tabelas": [
     "blocked_ips",
-    "dispositivos_conhecidos",
     "frontend_error_logs",
     "frontend_performance_logs",
     "new_device_alerts",
     "password_reset_requests",
     "profiles",
+    "user_devices",
     "webauthn_credentials"
    ],
    "rpcs": [
@@ -2514,7 +2514,7 @@
     "button",
     "progressbar"
    ],
-   "arquivos_puxados": 40
+   "arquivos_puxados": 41
   },
   {
    "protegida": false,
@@ -8469,7 +8469,6 @@
     "allowed_countries",
     "allowed_ips",
     "blocked_ips",
-    "dispositivos_conhecidos",
     "frontend_error_logs",
     "frontend_performance_logs",
     "geo_blocks",
@@ -8483,6 +8482,7 @@
     "security_alerts",
     "security_audit_logs",
     "security_settings",
+    "user_devices",
     "user_sessions"
    ],
    "rpcs": [],
@@ -8500,7 +8500,7 @@
     "button",
     "dialog"
    ],
-   "arquivos_puxados": 67
+   "arquivos_puxados": 68
   },
   {
    "protegida": true,

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6baad9f6aab5f0d5517dfddc0bed66f59eafed38` (2026-12-09T08:57:59Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `afbd7c65d8991f3e800f541a496a796073236dfe` (2026-12-09T09:29:25Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3005), SQL (1300), Markdown (245), JSON (102), JavaScript (100), Python (46), Shell (29), YAML (26)
+- linguagens: TypeScript (3008), SQL (1301), Markdown (245), JSON (102), JavaScript (100), Python (46), Shell (29), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4914 |
-| arquivos_codigo | 3148 |
-| linhas_codigo | 547372 |
+| arquivos_total | 4918 |
+| arquivos_codigo | 3151 |
+| linhas_codigo | 547723 |
 | rotas | 133 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -46,9 +46,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 328 |
 | edge_functions | 118 |
 | tabelas | 338 |
-| migrations | 1214 |
+| migrations | 1215 |
 | cron_jobs | 35 |
-| testes | 873 |
+| testes | 875 |
 | workflows | 20 |
 | scripts | 134 |
 | docs_md | 245 |
@@ -57,8 +57,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - telas: src/pages (130)
 - componentes: src/components (841), src/pages (218), src/hooks (3)
 - hooks: src/hooks (290), src/components (28), src/pages (6)
-- servicos_logica: src/lib (312), scripts/graphify (7), src/integrations (3)
-- testes: co-localizado (__tests__) (583), outro (141), co-localizado (*.test) (101)
+- servicos_logica: src/lib (313), scripts/graphify (7), src/integrations (3)
+- testes: co-localizado (__tests__) (585), outro (141), co-localizado (*.test) (101)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/integrity (23), scripts/security (20), scripts/ci (19)
@@ -109,7 +109,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 0 | 0 | 277 | 538 | 60 | 221 |
 | hooks/bling | 0 | 0 | 11 | 40 | 2 | 9 |
 | hooks/financial | 0 | 0 | 13 | 36 | 1 | 17 |
-| lib | 0 | 0 | 86 | 15 | 3 | 11 |
+| lib | 0 | 0 | 87 | 15 | 3 | 11 |
 | lib/brazilian-validators | 0 | 0 | 9 | 0 | 0 | 0 |
 | lib/contabil | 0 | 0 | 5 | 0 | 0 | 0 |
 | lib/export-contabil | 0 | 0 | 8 | 0 | 0 | 0 |
@@ -495,14 +495,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - package.json (18)
 - supabase/config.toml (11)
 - supabase/functions/_shared/contract-coverage_test.ts (10)
-- docs/receitafederal/PLANO_100_ETAPAS_RT_RFB.md (9)
 - supabase/functions/asaas-webhook/index.ts (9)
-- docs/receitafederal/PLANO_CONFORMIDADE_RT_RECEITAFEDERAL_100_ETAPAS.md (8)
+- docs/receitafederal/PLANO_100_ETAPAS_RT_RFB.md (8)
 - env.manifest.json (8)
 - src/App.tsx (8)
 - src/integrations/supabase/types.ts (8)
 - src/pages/AdminTelemetria.tsx (8)
 - supabase/functions/n8n-callback/index.ts (8)
+- docs/receitafederal/PLANO_CONFORMIDADE_RT_RECEITAFEDERAL_100_ETAPAS.md (7)
 
 ## Workflows
 - `actionlint.yml` — Workflow Linter (actionlint + zizmor) (pull_request, push, workflow_dispatch)
@@ -665,6 +665,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-09 `afbd7c6` feat: dispositivos conhecidos, alerta de novo dispositivo e bloqueio de login (#853)
 - 2026-12-09 `6baad9f` feat: histórico de simulações de regime tributário (tabela simulacoes) (#861)
 - 2026-12-09 `6a237e2` feat: regras de duplicidade configuráveis e revisão de bloqueios (#858)
 - 2026-12-09 `9a849b3` feat: editor de etapas da régua de cobrança com histórico (#857)
@@ -679,7 +680,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-08 `23c5f51` fix(migrations): tres migrations do ledger nao rodavam em producao (#843)
 - 2026-12-08 `62bb1eb` fix(migrations): push nao morre no trigger quebrado de duplicidade (#841)
 - 2026-12-08 `08eaf64` fix(gate26/36): baseline de schema e indice de idempotencia (#842)
-- 2026-12-08 `2d1ea6a` fix(migrations): retira versao duplicada 20261201160000 do caminho aplicado (#840)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

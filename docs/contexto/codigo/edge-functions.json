@@ -4721,7 +4721,7 @@
    "nome": "validate-ip-geo",
    "entrada": "supabase/functions/validate-ip-geo/index.ts",
    "arquivos": 1,
-   "linhas": 249,
+   "linhas": 262,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -4732,6 +4732,7 @@
    ],
    "rpcs": [
     "is_country_allowed_for_login",
+    "is_country_blocked",
     "is_ip_allowed_for_login",
     "is_ip_blocked"
    ],
