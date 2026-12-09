@@ -179,7 +179,8 @@ export type OrigemRegrasDuplicidade =
 /**
  * Qual conjunto o banco aplica para a empresa (espelha `avaliar_regras_duplicidade_pagar`):
  * regras ativas em `regras_duplicidade`; sem nenhuma, a configuração ativa de
- * `configuracoes_duplicidade`; sem nenhuma das duas, só o bloqueio padrão do banco
+ * `configuracoes_duplicidade` (só com tolerancia_dias > 0: tolerância 0 seria bloqueio sem janela, então o
+ * banco a ignora); sem nenhuma das duas, só o bloqueio padrão do banco
  * (fornecedor + valor + documento + mês, e chave de idempotência).
  */
 export function resolverOrigemRegras(
@@ -189,7 +190,11 @@ export function resolverOrigemRegras(
   const ativas = regras.filter((r) => r.ativa !== false && regraAplicavel(r.campos_validacao));
   if (ativas.length > 0) return { origem: 'regras', ativas: ativas.length };
   const campos = normalizarCampos(configuracao?.campos_validacao);
-  if (configuracao && regraAplicavel(configuracao.campos_validacao)) {
+  if (
+    configuracao &&
+    configuracao.tolerancia_dias > 0 &&
+    regraAplicavel(configuracao.campos_validacao)
+  ) {
     return { origem: 'configuracao', versao: configuracao.versao, campos };
   }
   return { origem: 'padrao' };

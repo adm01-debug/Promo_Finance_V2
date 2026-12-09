@@ -14,7 +14,8 @@
 --   1. bloqueios_duplicidade ganha resolvido_por / resolvido_em / observacao_resolucao.
 --   2. avaliar_regras_duplicidade_pagar(contas_pagar): devolve o 1o lançamento que viola alguma
 --      regra ativa da empresa. Sem regra ativa, usa a configuração ativa mais recente de
---      configuracoes_duplicidade (janela = tolerancia_dias; 0 = sem janela). Sem nenhuma das duas,
+--      configuracoes_duplicidade (janela = tolerancia_dias; só vale com tolerancia_dias > 0, para nunca
+--      virar bloqueio sem janela). Sem nenhuma das duas,
 --      não devolve nada e vale só o bloqueio padrão que já existia.
 --   3. validar_duplicidade_financeira(): os passos 1 e 2 ficam IDÊNTICOS; entra o passo 3 (só em
 --      INSERT) que chama a função acima. Bloqueio liberado por revisão passa uma vez.
@@ -74,7 +75,7 @@ BEGIN
       SELECT CASE WHEN jsonb_typeof(c.campos_validacao) = 'array'
                   THEN ARRAY(SELECT jsonb_array_elements_text(c.campos_validacao))
                   ELSE ARRAY[]::text[] END AS campos,
-             NULLIF(c.tolerancia_dias, 0) * 1440 AS tempo,
+             c.tolerancia_dias * 1440 AS tempo,
              'configuracoes_duplicidade'::text AS origem, c.created_at, c.id
       FROM (
         SELECT c0.* FROM public.configuracoes_duplicidade c0
@@ -82,7 +83,8 @@ BEGIN
         ORDER BY c0.versao DESC, c0.created_at DESC
         LIMIT 1
       ) c
-      WHERE NOT EXISTS (SELECT 1 FROM ativas)
+      WHERE c.tolerancia_dias > 0
+        AND NOT EXISTS (SELECT 1 FROM ativas)
     )
     SELECT a.campos, a.tempo, a.origem, a.created_at, a.id FROM ativas a
     UNION ALL

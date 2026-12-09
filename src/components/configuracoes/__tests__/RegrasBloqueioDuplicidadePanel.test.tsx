@@ -104,9 +104,16 @@ describe('RegrasBloqueioDuplicidadePanel', () => {
       isError: false,
       error: null,
     };
-    configuracao = { versao: 2, campos_validacao: ['valor'], tolerancia_dias: 0 };
+    configuracao = { versao: 2, campos_validacao: ['valor'], tolerancia_dias: 30 };
     renderizar();
     expect(screen.getByText(/usa a configuração antiga \(versão 2: Valor\)/)).toBeInTheDocument();
+  });
+
+  it('configuração antiga com tolerância 0 não vale: aparece o padrão do banco', () => {
+    estadoRegras = { data: [], isLoading: false, isError: false, error: null };
+    configuracao = { versao: 2, campos_validacao: ['valor'], tolerancia_dias: 0 };
+    renderizar();
+    expect(screen.queryByText(/usa a configuração antiga/)).not.toBeInTheDocument();
   });
 
   it('sinaliza regra com campo desconhecido', () => {

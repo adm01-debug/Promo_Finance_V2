@@ -147,7 +147,11 @@ describe('resolverOrigemRegras', () => {
     campos_validacao: campos,
     tempo_bloqueio_minutos: 60,
   });
-  const config = { versao: 3, campos_validacao: ['valor', 'numero_documento'], tolerancia_dias: 0 };
+  const config = {
+    versao: 3,
+    campos_validacao: ['valor', 'numero_documento'],
+    tolerancia_dias: 30,
+  };
 
   it('usa as regras ativas quando existem', () => {
     expect(resolverOrigemRegras([regra(true), regra(false)], config)).toEqual({
@@ -165,6 +169,15 @@ describe('resolverOrigemRegras', () => {
       origem: 'configuracao',
       versao: 3,
       campos: ['valor', 'numero_documento'],
+    });
+  });
+
+  it('configuração antiga com tolerância 0 (ou negativa) é ignorada pelo banco: vale o padrão', () => {
+    expect(resolverOrigemRegras([], { ...config, tolerancia_dias: 0 })).toEqual({
+      origem: 'padrao',
+    });
+    expect(resolverOrigemRegras([regra(false)], { ...config, tolerancia_dias: -1 })).toEqual({
+      origem: 'padrao',
     });
   });
 
