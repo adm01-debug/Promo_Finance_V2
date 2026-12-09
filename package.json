@@ -103,7 +103,7 @@
     "date-fns": "^4.4.0",
     "dompurify": "3.5.1",
     "file-saver": "^2.0.5",
-    "framer-motion": "^14.14.0",
+    "framer-motion": "^15.0.1",
     "html2canvas": "^1.4.1",
     "i18next": "^27.1.1",
     "i18next-browser-languagedetector": "^8.3.1",
