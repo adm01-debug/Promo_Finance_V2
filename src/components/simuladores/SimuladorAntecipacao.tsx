@@ -18,6 +18,7 @@ import { Slider } from '@/components/ui/slider';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { formatCurrency, parseDateOnly } from '@/lib/formatters';
+import { useAuth } from '@/hooks/useAuth';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { format, differenceInDays } from 'date-fns';
@@ -40,13 +41,16 @@ export function SimuladorAntecipacao() {
     'instituicoes'
   );
 
+  const { currentEmpresaId } = useAuth();
   const { data: recebiveis = [] } = useQuery({
-    queryKey: ['recebiveis-para-antecipacao'],
+    queryKey: ['recebiveis-para-antecipacao', currentEmpresaId],
+    enabled: !!currentEmpresaId,
     queryFn: async () => {
       const hoje = new Date();
       const { data, error } = await supabase
         .from('contas_receber')
         .select('id, cliente_nome, valor, data_vencimento')
+        .eq('empresa_id', currentEmpresaId!)
         .in('status', ['pendente'])
         .gt('data_vencimento', format(hoje, 'yyyy-MM-dd'))
         .order('data_vencimento', { ascending: true });
