@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 331,
+ "total": 333,
  "por_camada": {
   "config": 2,
   "contexts": 1,
   "integrations": 3,
-  "lib": 310,
+  "lib": 312,
   "python": 15
  },
  "arquivos": [
@@ -793,7 +793,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 358,
+   "usado_por": 359,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
@@ -873,7 +873,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 52,
+   "usado_por": 53,
    "usado_por_modulos": [
     "components/admin",
     "components/centros-custo",
@@ -896,7 +896,7 @@
     "pages/ContasPagar",
     "pages/tributario"
    ],
-   "coberto_por_testes": 3,
+   "coberto_por_testes": 5,
    "orfao": false
   },
   {
@@ -3032,7 +3032,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 380,
+   "usado_por": 383,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
@@ -3446,7 +3446,7 @@
     "subscribeNavStack"
    ],
    "export_default": null,
-   "linhas": 454,
+   "linhas": 458,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -7174,7 +7174,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_modulos": [
     "lib/tributario"
    ],
@@ -7846,9 +7846,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "usado_por_modulos": [
     "hooks",
+    "lib/tributario",
     "pages/tributario"
    ],
    "coberto_por_testes": 3,
@@ -9718,6 +9719,81 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/tributario/simulacoes-hash.ts",
+   "camada": "lib",
+   "exports": [
+    "canonicalizar",
+    "sha256Hex"
+   ],
+   "export_default": null,
+   "linhas": 93,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "lib/tributario"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/tributario/simulacoes-historico.ts",
+   "camada": "lib",
+   "exports": [
+    "BASE_LEGAL_REGIME",
+    "ComparacaoRegime",
+    "ComparacaoSimulacoes",
+    "DiferencaInput",
+    "ExecucaoSimulacao",
+    "InputsSimulacao",
+    "OpcoesSimulacao",
+    "REGIMES_ORDEM",
+    "ROTULO_REGIME",
+    "RegimeEnumDb",
+    "STATUS_SIMULACAO",
+    "SimulacaoHistorico",
+    "TIPO_SIMULACAO_REGIMES",
+    "ValorCampo",
+    "achatarInputs",
+    "calcularHashInputs",
+    "compararSimulacoes",
+    "executarSimulacaoRegimes",
+    "extrairCenario",
+    "extrairInputs",
+    "intervaloPagina",
+    "lerSimulacao",
+    "montarLinhaSimulacao",
+    "normalizarInputs",
+    "regimeDeEnumDb",
+    "regimeParaEnumDb",
+    "rotuloCampoInput",
+    "totalPaginas"
+   ],
+   "export_default": null,
+   "linhas": 486,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 6,
+   "usado_por_modulos": [
+    "components/tributario",
+    "hooks"
+   ],
+   "coberto_por_testes": 3,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/tributario/simular-presumido.ts",
    "camada": "lib",
    "exports": [
@@ -9810,13 +9886,13 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 17,
+   "usado_por": 18,
    "usado_por_modulos": [
     "components/empresa",
     "hooks",
     "lib/tributario"
    ],
-   "coberto_por_testes": 14,
+   "coberto_por_testes": 15,
    "orfao": false
   },
   {
@@ -9867,12 +9943,13 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 6,
    "usado_por_modulos": [
+    "components/tributario",
     "hooks",
     "lib/tributario"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {

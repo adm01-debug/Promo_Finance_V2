@@ -6998,6 +6998,44 @@
   "src/components/tributario/simulacao/SimulacaoHeaderActions.tsx": [
    "src/components/ui/button.tsx"
   ],
+  "src/components/tributario/simulacoes-historico/ComparacaoSimulacoesDialog.tsx": [
+   "src/components/tributario/simulacoes-historico/formatacao.ts",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/table.tsx",
+   "src/lib/formatters.ts",
+   "src/lib/tributario/simulacoes-historico.ts"
+  ],
+  "src/components/tributario/simulacoes-historico/HistoricoSimulacoesRegimePanel.tsx": [
+   "src/components/tributario/simulacoes-historico/ComparacaoSimulacoesDialog.tsx",
+   "src/components/tributario/simulacoes-historico/SimulacaoDetalheDialog.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/checkbox.tsx",
+   "src/components/ui/confirm-dialog.tsx",
+   "src/components/ui/empty-state.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/components/ui/table-pagination.tsx",
+   "src/components/ui/table.tsx",
+   "src/hooks/useAuth.tsx",
+   "src/hooks/useHistoricoSimulacoesRegime.ts",
+   "src/lib/formatters.ts",
+   "src/lib/tributario/simulacoes-historico.ts",
+   "src/lib/tributario/versao.ts"
+  ],
+  "src/components/tributario/simulacoes-historico/SimulacaoDetalheDialog.tsx": [
+   "src/components/tributario/simulacoes-historico/formatacao.ts",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/table.tsx",
+   "src/lib/formatters.ts",
+   "src/lib/tributario/simulacoes-historico.ts",
+   "src/lib/tributario/versao.ts"
+  ],
+  "src/components/tributario/simulacoes-historico/formatacao.ts": [
+   "src/lib/tributario/simulacoes-historico.ts"
+  ],
   "src/components/ui/accordion.tsx": [
    "src/lib/utils.ts"
   ],
@@ -8175,6 +8213,12 @@
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts"
   ],
+  "src/hooks/useHistoricoSimulacoesRegime.ts": [
+   "src/hooks/useAuth.tsx",
+   "src/integrations/supabase/client.ts",
+   "src/lib/tributario/simulacoes-historico.ts",
+   "src/lib/tributario/versao.ts"
+  ],
   "src/hooks/useIRPJCSLL.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/escopoEmpresa.ts"
@@ -8620,11 +8664,13 @@
   "src/hooks/useSimulacaoRegimes.ts": [
    "src/hooks/useAuth.tsx",
    "src/hooks/useDecidirRegimeServer.ts",
+   "src/hooks/useHistoricoSimulacoesRegime.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
    "src/lib/tributario/diagnostico-parametros.ts",
    "src/lib/tributario/historico-simulacao.ts",
    "src/lib/tributario/index.ts",
+   "src/lib/tributario/simulacoes-historico.ts",
    "src/lib/tributario/types.ts",
    "src/lib/tributario/versao.ts"
   ],
@@ -9648,6 +9694,14 @@
    "src/lib/tributario/motor/lucro.ts",
    "src/lib/tributario/motor/simples.ts",
    "src/lib/tributario/parametros.ts"
+  ],
+  "src/lib/tributario/simulacoes-historico.ts": [
+   "src/integrations/supabase/types.ts",
+   "src/lib/tributario/decidir-regime.ts",
+   "src/lib/tributario/historico-simulacao.ts",
+   "src/lib/tributario/simulacoes-hash.ts",
+   "src/lib/tributario/types.ts",
+   "src/lib/tributario/versao.ts"
   ],
   "src/lib/tributario/simular-presumido.ts": [
    "src/lib/tributario/shared-logic.ts",
@@ -11582,6 +11636,10 @@
    "src/components/ui/tabs.tsx",
    "src/hooks/useEmpresas.ts"
   ],
+  "src/pages/tributario/HistoricoSimulacoesRegime.tsx": [
+   "src/components/tributario/simulacoes-historico/HistoricoSimulacoesRegimePanel.tsx",
+   "src/components/ui/button.tsx"
+  ],
   "src/pages/tributario/IcmsStDifal.helpers.ts": [
    "src/lib/tributario/icms/index.ts"
   ],
@@ -12340,6 +12398,7 @@
    "src/pages/tributario/FolhaEncargos.tsx",
    "src/pages/tributario/GlossarioTributario.tsx",
    "src/pages/tributario/HistoricoFinanceiro.tsx",
+   "src/pages/tributario/HistoricoSimulacoesRegime.tsx",
    "src/pages/tributario/IcmsStDifal.tsx",
    "src/pages/tributario/ImportacaoXML.tsx",
    "src/pages/tributario/IncentivosFiscais.tsx",

@@ -2,11 +2,11 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "resumo": {
-  "urls": 132,
+  "urls": 133,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
-  "lazy": 131
+  "lazy": 132
  },
  "urls": [
   {
@@ -8798,9 +8798,11 @@
     "useEmpresaScope",
     "useExcluirEmpresa",
     "useExcluirNotaFiscalOCR",
+    "useExcluirSimulacaoRegime",
     "useExportarSped",
     "useFechamentoTributario",
     "useHeatmapTributario",
+    "useHistoricoSimulacoesRegime",
     "useId",
     "useListaNotasFiscaisOCR",
     "useLocation",
@@ -8815,6 +8817,7 @@
     "useQuery",
     "useQueryClient",
     "useReativarEmpresa",
+    "useReexecutarSimulacaoRegime",
     "useRelatorioAnual",
     "useRelatoriosTributariosAgendados",
     "useResizableSheet",
@@ -8848,15 +8851,18 @@
     "useEmpresaScope",
     "useExcluirEmpresa",
     "useExcluirNotaFiscalOCR",
+    "useExcluirSimulacaoRegime",
     "useExportarSped",
     "useFechamentoTributario",
     "useHeatmapTributario",
+    "useHistoricoSimulacoesRegime",
     "useListaNotasFiscaisOCR",
     "useOportunidadesElisao",
     "usePrevisaoTributaria",
     "useProcessarNFMutation",
     "useProcessarNFOCR",
     "useReativarEmpresa",
+    "useReexecutarSimulacaoRegime",
     "useRelatorioAnual",
     "useRelatoriosTributariosAgendados",
     "useSalvarConformidadeSnapshots",
@@ -8896,6 +8902,7 @@
     "protocolos_st_ufs",
     "regimes_simulados",
     "relatorios_tributarios_agendados",
+    "simulacoes",
     "ufs",
     "user_empresas",
     "verificacoes_conformidade",
@@ -8937,7 +8944,7 @@
     "progressbar",
     "user"
    ],
-   "arquivos_puxados": 180
+   "arquivos_puxados": 183
   },
   {
    "protegida": true,
@@ -9867,9 +9874,11 @@
     "useEmpresaScope",
     "useExcluirEmpresa",
     "useExcluirNotaFiscalOCR",
+    "useExcluirSimulacaoRegime",
     "useExportarSped",
     "useFechamentoTributario",
     "useHeatmapTributario",
+    "useHistoricoSimulacoesRegime",
     "useId",
     "useListaNotasFiscaisOCR",
     "useLocation",
@@ -9884,6 +9893,7 @@
     "useQuery",
     "useQueryClient",
     "useReativarEmpresa",
+    "useReexecutarSimulacaoRegime",
     "useRelatorioAnual",
     "useRelatoriosTributariosAgendados",
     "useResizableSheet",
@@ -9917,15 +9927,18 @@
     "useEmpresaScope",
     "useExcluirEmpresa",
     "useExcluirNotaFiscalOCR",
+    "useExcluirSimulacaoRegime",
     "useExportarSped",
     "useFechamentoTributario",
     "useHeatmapTributario",
+    "useHistoricoSimulacoesRegime",
     "useListaNotasFiscaisOCR",
     "useOportunidadesElisao",
     "usePrevisaoTributaria",
     "useProcessarNFMutation",
     "useProcessarNFOCR",
     "useReativarEmpresa",
+    "useReexecutarSimulacaoRegime",
     "useRelatorioAnual",
     "useRelatoriosTributariosAgendados",
     "useSalvarConformidadeSnapshots",
@@ -9965,6 +9978,7 @@
     "protocolos_st_ufs",
     "regimes_simulados",
     "relatorios_tributarios_agendados",
+    "simulacoes",
     "ufs",
     "user_empresas",
     "verificacoes_conformidade",
@@ -10006,7 +10020,7 @@
     "progressbar",
     "user"
    ],
-   "arquivos_puxados": 180
+   "arquivos_puxados": 183
   },
   {
    "protegida": true,
@@ -10291,6 +10305,58 @@
     "status"
    ],
    "arquivos_puxados": 37
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ProtectedRoute"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/tributario/historico-simulacoes",
+   "componente": "HistoricoSimulacoesRegimePage",
+   "arquivo": "src/pages/tributario/HistoricoSimulacoesRegime.tsx",
+   "definida_em": "src/routes/tributarioRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAuth",
+    "useContext",
+    "useEffect",
+    "useExcluirSimulacaoRegime",
+    "useHistoricoSimulacoesRegime",
+    "useId",
+    "useMemo",
+    "useMotionValue",
+    "useQueryClient",
+    "useReexecutarSimulacaoRegime",
+    "useSpring",
+    "useState",
+    "useTransform"
+   ],
+   "hooks_locais": [
+    "useAuth",
+    "useExcluirSimulacaoRegime",
+    "useHistoricoSimulacoesRegime",
+    "useReexecutarSimulacaoRegime"
+   ],
+   "tabelas": [
+    "frontend_error_logs",
+    "frontend_performance_logs",
+    "simulacoes"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "alert",
+    "button",
+    "dialog",
+    "status"
+   ],
+   "arquivos_puxados": 48
   },
   {
    "protegida": true,
@@ -11436,7 +11502,9 @@
     "useDecidirRegimeServer",
     "useEnviarBitrix24Tributario",
     "useExcluirEmpresa",
+    "useExcluirSimulacaoRegime",
     "useGerarPdfTributario",
+    "useHistoricoSimulacoesRegime",
     "useMemo",
     "useMotionValue",
     "useMutation",
@@ -11444,6 +11512,7 @@
     "useQuery",
     "useQueryClient",
     "useReativarEmpresa",
+    "useReexecutarSimulacaoRegime",
     "useSimulacaoRegimes",
     "useSpring",
     "useState",
@@ -11457,8 +11526,11 @@
     "useDecidirRegimeServer",
     "useEnviarBitrix24Tributario",
     "useExcluirEmpresa",
+    "useExcluirSimulacaoRegime",
     "useGerarPdfTributario",
+    "useHistoricoSimulacoesRegime",
     "useReativarEmpresa",
+    "useReexecutarSimulacaoRegime",
     "useSimulacaoRegimes"
    ],
    "tabelas": [
@@ -11467,7 +11539,8 @@
     "folha_pagamento",
     "frontend_error_logs",
     "frontend_performance_logs",
-    "regimes_simulados"
+    "regimes_simulados",
+    "simulacoes"
    ],
    "rpcs": [],
    "edges": [
@@ -11481,7 +11554,7 @@
     "alert",
     "button"
    ],
-   "arquivos_puxados": 72
+   "arquivos_puxados": 75
   },
   {
    "protegida": true,
@@ -11720,6 +11793,8 @@
     "useDecidirRegimeServer",
     "useEffect",
     "useExcluirEmpresa",
+    "useExcluirSimulacaoRegime",
+    "useHistoricoSimulacoesRegime",
     "useMemo",
     "useMotionValue",
     "useMutation",
@@ -11728,6 +11803,7 @@
     "useQuery",
     "useQueryClient",
     "useReativarEmpresa",
+    "useReexecutarSimulacaoRegime",
     "useResolucaoCnae",
     "useSimulacaoRegimes",
     "useSpring",
@@ -11742,8 +11818,11 @@
     "useCriarEmpresa",
     "useDecidirRegimeServer",
     "useExcluirEmpresa",
+    "useExcluirSimulacaoRegime",
+    "useHistoricoSimulacoesRegime",
     "useOportunidadesElisao",
     "useReativarEmpresa",
+    "useReexecutarSimulacaoRegime",
     "useResolucaoCnae",
     "useSimulacaoRegimes"
    ],
@@ -11770,6 +11849,7 @@
     "protocolos_st_ncms",
     "protocolos_st_ufs",
     "regimes_simulados",
+    "simulacoes",
     "ufs"
    ],
    "rpcs": [],
@@ -11785,7 +11865,7 @@
     "img",
     "status"
    ],
-   "arquivos_puxados": 104
+   "arquivos_puxados": 107
   },
   {
    "protegida": true,
@@ -12936,6 +13016,7 @@
   "GlossarioTributario": "src/pages/tributario/GlossarioTributario.tsx",
   "HistoricoFinanceiroTributario": "src/pages/tributario/HistoricoFinanceiro.tsx",
   "HistoricoNotificacoes": "src/pages/configuracoes/HistoricoNotificacoes.tsx",
+  "HistoricoSimulacoesRegimePage": "src/pages/tributario/HistoricoSimulacoesRegime.tsx",
   "IcmsStDifalPage": "src/pages/tributario/IcmsStDifal.tsx",
   "ImportacaoXMLPage": "src/pages/tributario/ImportacaoXML.tsx",
   "IncentivosFiscaisPage": "src/pages/tributario/IncentivosFiscais.tsx",

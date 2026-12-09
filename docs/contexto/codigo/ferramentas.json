@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2994)",
+   "TypeScript (3005)",
    "SQL (1300)",
    "Markdown (245)",
    "JSON (102)",
@@ -2232,7 +2232,7 @@
   "papeis_no_codigo": [
    {
     "papel": "alert",
-    "ocorrencias": 39
+    "ocorrencias": 40
    },
    {
     "papel": "admin",
@@ -2240,7 +2240,7 @@
    },
    {
     "papel": "status",
-    "ocorrencias": 24
+    "ocorrencias": 25
    },
    {
     "papel": "user",
@@ -2453,7 +2453,7 @@
    "src/components/navigation/UnsavedGuardProvider.tsx",
    "src/routes/layoutRoutes.tsx"
   ],
-  "rotas_protegidas": 122,
+  "rotas_protegidas": 123,
   "rotas_publicas": [
    "/__especimes",
    "/*",

@@ -45559,13 +45559,13 @@
      "tipo"
     ]
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [
     "trg_simulacoes_updated_at"
    ],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "slo_metrics_diarias": {
    "colunas": {

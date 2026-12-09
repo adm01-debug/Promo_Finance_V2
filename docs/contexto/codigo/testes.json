@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 870,
+ "total": 873,
  "por_tipo": {
   "contrato": 14,
   "e2e": 39,
   "pytest": 31,
-  "unit": 776
+  "unit": 779
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 580
+   "arquivos": 583
   },
   {
    "padrao": "outro",
@@ -2379,6 +2379,17 @@
    "casos": 11
   },
   {
+   "arquivo": "src/components/tributario/simulacoes-historico/__tests__/HistoricoSimulacoesRegimePanel.test.tsx",
+   "tipo": "unit",
+   "linhas": 118,
+   "testa": [
+    "src/components/tributario/simulacoes-historico/HistoricoSimulacoesRegimePanel.tsx",
+    "src/integrations/supabase/types.ts",
+    "src/lib/tributario/simulacoes-historico.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "src/components/ui/__tests__/alert.test.tsx",
    "tipo": "unit",
    "linhas": 77,
@@ -3285,6 +3296,17 @@
     "src/hooks/useGlobalFilterSync.ts"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useHistoricoSimulacoesRegime.test.tsx",
+   "tipo": "unit",
+   "linhas": 110,
+   "testa": [
+    "src/hooks/useHistoricoSimulacoesRegime.ts",
+    "src/lib/tributario/simulacoes-historico.ts",
+    "src/lib/tributario/versao.ts"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/hooks/__tests__/useImportacaoXMLNFe.creditos.test.tsx",
@@ -5793,6 +5815,19 @@
    "casos": 9
   },
   {
+   "arquivo": "src/lib/tributario/__tests__/simulacoes-historico.test.ts",
+   "tipo": "unit",
+   "linhas": 334,
+   "testa": [
+    "src/integrations/supabase/types.ts",
+    "src/lib/tributario/simulacoes-hash.ts",
+    "src/lib/tributario/simulacoes-historico.ts",
+    "src/lib/tributario/types.ts",
+    "src/lib/tributario/versao.ts"
+   ],
+   "casos": 25
+  },
+  {
    "arquivo": "src/lib/tributario/__tests__/simular-presumido.test.ts",
    "tipo": "unit",
    "linhas": 71,
@@ -8263,6 +8298,7 @@
   "src/components/tributario/onboarding/StepConvidarContador.tsx": 1,
   "src/components/tributario/regime-tributario/RegimeTributarioSection.tsx": 1,
   "src/components/tributario/regime-tributario/regimeTributario.helpers.ts": 1,
+  "src/components/tributario/simulacoes-historico/HistoricoSimulacoesRegimePanel.tsx": 1,
   "src/components/ui/advanced-filters.tsx": 1,
   "src/components/ui/alert.tsx": 1,
   "src/components/ui/badge.tsx": 1,
@@ -8374,6 +8410,7 @@
   "src/hooks/useGeoBlocks.ts": 1,
   "src/hooks/useGlobalFilterSync.ts": 1,
   "src/hooks/useHealthScoreOperacional.ts": 1,
+  "src/hooks/useHistoricoSimulacoesRegime.ts": 1,
   "src/hooks/useIRPJCSLL.ts": 1,
   "src/hooks/useImportacaoXMLNFe.ts": 5,
   "src/hooks/useInadimplenciaSegmentada.ts": 1,
@@ -8435,7 +8472,7 @@
   "src/hooks/useVirtualRows.ts": 1,
   "src/hooks/useWebAuthn.ts": 1,
   "src/integrations/supabase/client.ts": 3,
-  "src/integrations/supabase/types.ts": 3,
+  "src/integrations/supabase/types.ts": 5,
   "src/lib/adaptive-chunk.ts": 1,
   "src/lib/anomalia-routes.ts": 1,
   "src/lib/arquitetura/analisador-imports.ts": 2,
@@ -8630,12 +8667,14 @@
   "src/lib/tributario/relatorio-pdf/executivo.ts": 1,
   "src/lib/tributario/relatorio-pdf/shared.ts": 1,
   "src/lib/tributario/shared-logic.ts": 13,
+  "src/lib/tributario/simulacoes-hash.ts": 1,
+  "src/lib/tributario/simulacoes-historico.ts": 3,
   "src/lib/tributario/simular-presumido.ts": 3,
   "src/lib/tributario/simular-real.ts": 3,
   "src/lib/tributario/simular-simples.ts": 4,
-  "src/lib/tributario/types.ts": 14,
+  "src/lib/tributario/types.ts": 15,
   "src/lib/tributario/validador-ncm-cst.ts": 1,
-  "src/lib/tributario/versao.ts": 1,
+  "src/lib/tributario/versao.ts": 3,
   "src/lib/unsaved-guard.ts": 9,
   "src/lib/utils.ts": 1,
   "src/lib/validators.ts": 1,
@@ -8889,6 +8928,7 @@
    "src/pages/tributario/FolhaEncargos.tsx",
    "src/pages/tributario/GlossarioTributario.tsx",
    "src/pages/tributario/HistoricoFinanceiro.tsx",
+   "src/pages/tributario/HistoricoSimulacoesRegime.tsx",
    "src/pages/tributario/IcmsStDifal.tsx",
    "src/pages/tributario/ImportacaoXML.tsx",
    "src/pages/tributario/IncentivosFiscais.tsx",

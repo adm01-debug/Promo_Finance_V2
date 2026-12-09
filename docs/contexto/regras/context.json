@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6a237e2066ab3853fcf00afa807f94fbc76ce05b",
+  "sha": "6baad9f6aab5f0d5517dfddc0bed66f59eafed38",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-09 08:47 UTC",
-  "files_total": 4937,
-  "code_files": 4438,
-  "code_lines": 634094
+  "generated_at": "2026-12-09 09:07 UTC",
+  "files_total": 4948,
+  "code_files": 4449,
+  "code_lines": 636063
  },
  "version": "1.3.2",
- "facts_hash": "bd0391984e45a5d1",
+ "facts_hash": "a470d7bbf853754c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -341,8 +341,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1610,
-   ".tsx": 1383,
+   ".ts": 1615,
+   ".tsx": 1389,
    ".sql": 1300,
    ".mjs": 83,
    ".py": 46,
@@ -75327,6 +75327,13 @@
     "file": "src/routes/tributarioRoutes.tsx"
    },
    {
+    "path": "/tributario/historico-simulacoes",
+    "component": "HistoricoSimulacoesRegimePage",
+    "guard": "ProtectedRoute",
+    "roles": [],
+    "file": "src/routes/tributarioRoutes.tsx"
+   },
+   {
     "path": "/tributario/icms-st",
     "component": "IcmsStDifalPage",
     "guard": "ProtectedRoute",
@@ -75723,7 +75730,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1186,
+  "components_count": 1191,
   "hooks": [
    {
     "name": "useContacts",
@@ -77044,6 +77051,18 @@
    {
     "name": "useHistoricoFinanceiro",
     "file": "src/hooks/useHistoricoFinanceiro.ts"
+   },
+   {
+    "name": "useHistoricoSimulacoesRegime",
+    "file": "src/hooks/useHistoricoSimulacoesRegime.ts"
+   },
+   {
+    "name": "useReexecutarSimulacaoRegime",
+    "file": "src/hooks/useHistoricoSimulacoesRegime.ts"
+   },
+   {
+    "name": "useExcluirSimulacaoRegime",
+    "file": "src/hooks/useHistoricoSimulacoesRegime.ts"
    },
    {
     "name": "useIRPJCSLL",
@@ -78667,6 +78686,10 @@
    {
     "guard": "ProtectedRoute",
     "file": "src/routes/tributarioRoutes.tsx"
+   },
+   {
+    "guard": "ProtectedRoute",
+    "file": "src/routes/tributarioRoutes.tsx"
    }
   ]
  },
@@ -79216,8 +79239,8 @@
   },
   {
    "module": "src/components",
-   "files": 1183,
-   "lines": 196205,
+   "files": 1188,
+   "lines": 196914,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -79508,8 +79531,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 443,
-   "lines": 64687,
+   "files": 445,
+   "lines": 64982,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -79661,6 +79684,7 @@
     "security_alerts",
     "security_audit_logs",
     "simulacao_tributos_detalhados",
+    "simulacoes",
     "slow_query_alerts",
     "solicitacoes_aprovacao",
     "solicitacoes_lgpd",
@@ -79885,8 +79909,8 @@
   },
   {
    "module": "src/lib",
-   "files": 544,
-   "lines": 76394,
+   "files": 547,
+   "lines": 77314,
    "tables": [
     "a",
     "aliquotas_interestaduais",
@@ -80093,8 +80117,8 @@
   },
   {
    "module": "src/pages",
-   "files": 317,
-   "lines": 52795,
+   "files": 318,
+   "lines": 52828,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -80282,7 +80306,7 @@
   {
    "module": "src/routes",
    "files": 19,
-   "lines": 1694,
+   "lines": 1706,
    "tables": [],
    "exports": [
     "adminPages.ts: Configuracoes, Usuarios, AuditLogs, Seguranca, Integracoes, AdminTelemetria",
@@ -83252,6 +83276,17 @@
      "src/hooks/useTributosDetalhadosSimulacao.ts"
     ]
    },
+   "simulacoes": {
+    "select": [
+     "src/hooks/useHistoricoSimulacoesRegime.ts"
+    ],
+    "insert": [
+     "src/hooks/useHistoricoSimulacoesRegime.ts"
+    ],
+    "update": [
+     "src/hooks/useHistoricoSimulacoesRegime.ts"
+    ]
+   },
    "slow_query_alerts": {
     "select": [
      "src/hooks/useSlowQueryAlerts.ts"
@@ -85064,6 +85099,14 @@
     "empresa_id",
     "simulacao_id"
    ],
+   "simulacoes": [
+    "empresa_id",
+    "hash_inputs",
+    "id",
+    "status",
+    "tipo",
+    "versao_motor"
+   ],
    "slow_query_alerts": [
     "captured_at",
     "id",
@@ -86725,7 +86768,6 @@
    "retencao_politicas",
    "rpc_observability_metrics",
    "sessoes_conciliacao",
-   "simulacoes",
    "slo_metrics_diarias",
    "tarefa_anexos",
    "tarefa_checklist",
@@ -92334,6 +92376,10 @@
     "msg": ";\nimport { CalendarRange, TrendingDown, CheckCircle2, Info } from "
    },
    {
+    "file": "src/components/tributario/simulacoes-historico/HistoricoSimulacoesRegimePanel.tsx",
+    "msg": ">\n            <p className="
+   },
+   {
     "file": "src/components/ui/alert.tsx",
     "msg": "\n      className={cn("
    },
@@ -93086,6 +93132,30 @@
     "msg": "Link inválido"
    },
    {
+    "file": "src/hooks/useHistoricoSimulacoesRegime.ts",
+    "msg": "Esta simulação não tem inputs válidos e não pode ser reexecutada."
+   },
+   {
+    "file": "src/hooks/useHistoricoSimulacoesRegime.ts",
+    "msg": "Falha ao excluir: ${e.message}"
+   },
+   {
+    "file": "src/hooks/useHistoricoSimulacoesRegime.ts",
+    "msg": "Falha ao reexecutar: ${e.message}"
+   },
+   {
+    "file": "src/hooks/useHistoricoSimulacoesRegime.ts",
+    "msg": "Reexecução gerou nova simulação com outro regime recomendado"
+   },
+   {
+    "file": "src/hooks/useHistoricoSimulacoesRegime.ts",
+    "msg": "Selecione uma empresa para reexecutar."
+   },
+   {
+    "file": "src/hooks/useHistoricoSimulacoesRegime.ts",
+    "msg": "Selecione uma empresa."
+   },
+   {
     "file": "src/hooks/useIRPJCSLL.ts",
     "msg": "Erro: ${e.message}"
    },
@@ -93639,6 +93709,10 @@
    },
    {
     "file": "src/hooks/useSimulacaoRegimes.ts",
+    "msg": "Simulação salva, mas não foi registrada no histórico detalhado"
+   },
+   {
+    "file": "src/hooks/useSimulacaoRegimes.ts",
     "msg": "Snapshot sem parâmetros válidos — não é possível restaurar."
    },
    {
@@ -94028,6 +94102,10 @@
    {
     "file": "src/lib/reforma-tributaria/cronograma-oficial.ts",
     "msg": "[reforma-tributaria] Sem linha de cronograma para o ano ${ano}"
+   },
+   {
+    "file": "src/lib/tributario/simulacoes-historico.ts",
+    "msg": "Parâmetros inválidos: faturamento anual não informado."
    },
    {
     "file": "src/lib/tributario/darf/vencimento.ts",
@@ -97620,6 +97698,18 @@
    {
     "file": "src/lib/tributario/recomendar-empresa.ts",
     "text": "- Limite de faturamento (RBT12 < R$ 4.8M no Simples)"
+   },
+   {
+    "file": "src/lib/tributario/simulacoes-historico.ts",
+    "text": "* Regras de negócio PURAS (sem I/O) usadas pela persistência, pela tela"
+   },
+   {
+    "file": "src/lib/tributario/simulacoes-historico.ts",
+    "text": "regra do snapshot de `regimes_simulados`), séries mensais só com os campos do"
+   },
+   {
+    "file": "src/lib/tributario/simulacoes-historico.ts",
+    "text": "* Extrai um cenário do jsonb, exigindo o mínimo que a tela consome. */"
    },
    {
     "file": "src/lib/tributario/validador-ncm-cst.ts",
@@ -114816,6 +114906,11 @@
     "value": "'REGIME MONOFÁSICO DE PIS/COFINS'"
    },
    {
+    "file": "src/components/tributario/simulacoes-historico/HistoricoSimulacoesRegimePanel.tsx",
+    "name": "MAX_COMPARACAO",
+    "value": "2"
+   },
+   {
     "file": "src/components/ui/sidebar.tsx",
     "name": "SIDEBAR_COOKIE_MAX_AGE",
     "value": "60"
@@ -115629,6 +115724,11 @@
     "file": "src/lib/tributario/recomendar-empresa.ts",
     "name": "LIMITE_SIMPLES_ALERTA",
     "value": "4"
+   },
+   {
+    "file": "src/lib/tributario/simulacoes-historico.ts",
+    "name": "TIPO_SIMULACAO_REGIMES",
+    "value": "'comparativo_regimes'"
    },
    {
     "file": "src/lib/tributario/versao.ts",
@@ -133863,6 +133963,12 @@
     "body": "const { jsPDF, autoTable } = await carregarJsPDF(); const doc = new jsPDF({ unit: 'mm', format: 'a4' }); const w = doc.internal.pageSize.getWidth(); // ============= CAPA ============= doc.setFillColor(30, 41, 59); doc.rect(0, 0, w, 90, 'F'); doc.setTextColor(255, 255, 255); doc.setFontSize(28); doc.text('Relatório Anual Tributário', 15, 45); doc.setFontSize(14); doc.text(`Exercício ${p.ano}`, 15, 58); doc.setFontSize(10); doc.text('CBS · IBS · Imposto Seletivo · Residuais', 15, 70); doc.setText …"
    },
    {
+    "file": "src/components/tributario/simulacoes-historico/formatacao.ts",
+    "name": "formatarValorCampo",
+    "params": "valor: ValorCampo",
+    "body": "if (valor === null) return '—'; return typeof valor === 'number' ? valor.toLocaleString('pt-BR', { maximumFractionDigits: 4 }) : valor;"
+   },
+   {
     "file": "src/components/ui/file-upload.tsx",
     "name": "generateId",
     "params": "",
@@ -134935,6 +135041,24 @@
     "name": "calcularRBA",
     "params": "faturamentoHistorico: FaturamentoMes[], ano: number",
     "body": "return faturamentoHistorico .filter((f) => f.ano === ano) .reduce((acc, f) => acc + (f.receita_bruta || 0), 0);"
+   },
+   {
+    "file": "src/lib/tributario/simulacoes-historico.ts",
+    "name": "calcularHashInputs",
+    "params": "inputs: InputsSimulacao",
+    "body": "return sha256Hex(canonicalizar(inputs));"
+   },
+   {
+    "file": "src/lib/tributario/simulacoes-historico.ts",
+    "name": "arredondar",
+    "params": "valor: number, casas: number",
+    "body": "const f = 10 ** casas; return Math.round(valor * f) / f;"
+   },
+   {
+    "file": "src/lib/tributario/simulacoes-historico.ts",
+    "name": "totalPaginas",
+    "params": "total: number, tamanho: number",
+    "body": "if (!Number.isFinite(total) || total <= 0 || tamanho <= 0) return 1; return Math.ceil(total / tamanho);"
    },
    {
     "file": "src/lib/tributario/validador-ncm-cst.ts",
@@ -144353,6 +144477,34 @@
     "name": "formata data e percentual"
    },
    {
+    "file": "src/components/tributario/simulacoes-historico/__tests__/HistoricoSimulacoesRegimePanel.test.tsx",
+    "name": "HistoricoSimulacoesRegimePanel"
+   },
+   {
+    "file": "src/components/tributario/simulacoes-historico/__tests__/HistoricoSimulacoesRegimePanel.test.tsx",
+    "name": "mostra estado vazio quando não há simulações"
+   },
+   {
+    "file": "src/components/tributario/simulacoes-historico/__tests__/HistoricoSimulacoesRegimePanel.test.tsx",
+    "name": "mostra erro com opção de tentar novamente"
+   },
+   {
+    "file": "src/components/tributario/simulacoes-historico/__tests__/HistoricoSimulacoesRegimePanel.test.tsx",
+    "name": "pede empresa quando nenhuma está selecionada"
+   },
+   {
+    "file": "src/components/tributario/simulacoes-historico/__tests__/HistoricoSimulacoesRegimePanel.test.tsx",
+    "name": "lista, abre, compara duas e reexecuta"
+   },
+   {
+    "file": "src/components/tributario/simulacoes-historico/__tests__/HistoricoSimulacoesRegimePanel.test.tsx",
+    "name": "abre o detalhe da simulação"
+   },
+   {
+    "file": "src/components/tributario/simulacoes-historico/__tests__/HistoricoSimulacoesRegimePanel.test.tsx",
+    "name": "exclui após confirmação"
+   },
+   {
     "file": "src/components/ui/visual-validator-lazy.test.tsx",
     "name": "LazyVisualValidator"
    },
@@ -147691,6 +147843,18 @@
    {
     "file": "src/hooks/__tests__/useGlobalFilterSync.test.ts",
     "name": "deve remover o listener ao desmontar"
+   },
+   {
+    "file": "src/hooks/__tests__/useHistoricoSimulacoesRegime.test.tsx",
+    "name": "persistirSimulacaoRegime"
+   },
+   {
+    "file": "src/hooks/__tests__/useHistoricoSimulacoesRegime.test.tsx",
+    "name": "grava nova linha quando não há execução idêntica"
+   },
+   {
+    "file": "src/hooks/__tests__/useHistoricoSimulacoesRegime.test.tsx",
+    "name": "deduplica por empresa + tipo + hash + versão do motor, ignorando excluídas"
    },
    {
     "file": "src/hooks/__tests__/useImportacaoXMLNFe.creditos.test.tsx",
@@ -160087,6 +160251,138 @@
    {
     "file": "src/lib/tributario/__tests__/serie-comparativa.test.ts",
     "name": "mantém todas as invariantes"
+   },
+   {
+    "file": "src/lib/tributario/__tests__/simulacoes-historico.test.ts",
+    "name": "sha256Hex"
+   },
+   {
+    "file": "src/lib/tributario/__tests__/simulacoes-historico.test.ts",
+    "name": "bate com os vetores de teste do NIST"
+   },
+   {
+    "file": "src/lib/tributario/__tests__/simulacoes-historico.test.ts",
+    "name": "trata UTF-8 multibyte"
+   },
+   {
+    "file": "src/lib/tributario/__tests__/simulacoes-historico.test.ts",
+    "name": "canonicalizar"
+   },
+   {
+    "file": "src/lib/tributario/__tests__/simulacoes-historico.test.ts",
+    "name": "ignora a ordem das chaves e omite undefined"
+   },
+   {
+    "file": "src/lib/tributario/__tests__/simulacoes-historico.test.ts",
+    "name": "normaliza -0 e números não finitos"
+   },
+   {
+    "file": "src/lib/tributario/__tests__/simulacoes-historico.test.ts",
+    "name": "preserva a ordem dos arrays"
+   },
+   {
+    "file": "src/lib/tributario/__tests__/simulacoes-historico.test.ts",
+    "name": "hash dos inputs"
+   },
+   {
+    "file": "src/lib/tributario/__tests__/simulacoes-historico.test.ts",
+    "name": "é determinístico e independe da ordem das chaves"
+   },
+   {
+    "file": "src/lib/tributario/__tests__/simulacoes-historico.test.ts",
+    "name": "muda quando qualquer input relevante muda"
+   },
+   {
+    "file": "src/lib/tributario/__tests__/simulacoes-historico.test.ts",
+    "name": "ignora campos extras das linhas do banco e a ordem das séries mensais"
+   },
+   {
+    "file": "src/lib/tributario/__tests__/simulacoes-historico.test.ts",
+    "name": "rejeita parâmetros sem faturamento finito"
+   },
+   {
+    "file": "src/lib/tributario/__tests__/simulacoes-historico.test.ts",
+    "name": "executar e montar a linha"
+   },
+   {
+    "file": "src/lib/tributario/__tests__/simulacoes-historico.test.ts",
+    "name": "mede o tempo com o relógio injetado"
+   },
+   {
+    "file": "src/lib/tributario/__tests__/simulacoes-historico.test.ts",
+    "name": "é determinístico: mesmos inputs, mesmo resultado"
+   },
+   {
+    "file": "src/lib/tributario/__tests__/simulacoes-historico.test.ts",
+    "name": "preenche todas as colunas relevantes de simulacoes"
+   },
+   {
+    "file": "src/lib/tributario/__tests__/simulacoes-historico.test.ts",
+    "name": "grava a carga como fração dentro do CHECK do banco (0..2)"
+   },
+   {
+    "file": "src/lib/tributario/__tests__/simulacoes-historico.test.ts",
+    "name": "economia nula quando não há regime atual"
+   },
+   {
+    "file": "src/lib/tributario/__tests__/simulacoes-historico.test.ts",
+    "name": "mapeamento de regime x enum do banco"
+   },
+   {
+    "file": "src/lib/tributario/__tests__/simulacoes-historico.test.ts",
+    "name": "é bijetivo para os três regimes do motor"
+   },
+   {
+    "file": "src/lib/tributario/__tests__/simulacoes-historico.test.ts",
+    "name": "MEI, ARBITRADO e nulo não mapeiam"
+   },
+   {
+    "file": "src/lib/tributario/__tests__/simulacoes-historico.test.ts",
+    "name": "lerSimulacao / reexecução"
+   },
+   {
+    "file": "src/lib/tributario/__tests__/simulacoes-historico.test.ts",
+    "name": "round-trip: a linha gravada é relida e reexecuta com resultado idêntico e mesmo hash"
+   },
+   {
+    "file": "src/lib/tributario/__tests__/simulacoes-historico.test.ts",
+    "name": "jsonb corrompido degrada sem lançar exceção"
+   },
+   {
+    "file": "src/lib/tributario/__tests__/simulacoes-historico.test.ts",
+    "name": "extrairInputs exige opções e parâmetros mínimos do motor"
+   },
+   {
+    "file": "src/lib/tributario/__tests__/simulacoes-historico.test.ts",
+    "name": "compararSimulacoes"
+   },
+   {
+    "file": "src/lib/tributario/__tests__/simulacoes-historico.test.ts",
+    "name": "inputs idênticos: sem diferenças e deltas zerados"
+   },
+   {
+    "file": "src/lib/tributario/__tests__/simulacoes-historico.test.ts",
+    "name": "lista os campos alterados e calcula delta = b − a"
+   },
+   {
+    "file": "src/lib/tributario/__tests__/simulacoes-historico.test.ts",
+    "name": "detecta mudança de regime recomendado, de regime atual e de motor"
+   },
+   {
+    "file": "src/lib/tributario/__tests__/simulacoes-historico.test.ts",
+    "name": "cenário ausente em um lado deixa deltas nulos sem lançar"
+   },
+   {
+    "file": "src/lib/tributario/__tests__/simulacoes-historico.test.ts",
+    "name": "paginação"
+   },
+   {
+    "file": "src/lib/tributario/__tests__/simulacoes-historico.test.ts",
+    "name": "intervaloPagina devolve range inclusivo base 0"
+   },
+   {
+    "file": "src/lib/tributario/__tests__/simulacoes-historico.test.ts",
+    "name": "totalPaginas nunca é menor que 1"
    },
    {
     "file": "src/lib/tributario/__tests__/simular-presumido.test.ts",
@@ -185178,6 +185474,10 @@
     "limit": "100"
    },
    {
+    "file": "src/hooks/useHistoricoSimulacoesRegime.ts",
+    "limit": "1"
+   },
+   {
     "file": "src/hooks/useIndexUsage.ts",
     "limit": "1"
    },
@@ -205401,6 +205701,10 @@
    {
     "guard": "ProtectedRoute",
     "file": "src/routes/tributarioRoutes.tsx"
+   },
+   {
+    "guard": "ProtectedRoute",
+    "file": "src/routes/tributarioRoutes.tsx"
    }
   ],
   "protected_routes": [
@@ -206156,6 +206460,13 @@
    {
     "path": "/tributario/historico-financeiro",
     "component": "HistoricoFinanceiroTributario",
+    "guard": "ProtectedRoute",
+    "roles": [],
+    "file": "src/routes/tributarioRoutes.tsx"
+   },
+   {
+    "path": "/tributario/historico-simulacoes",
+    "component": "HistoricoSimulacoesRegimePage",
     "guard": "ProtectedRoute",
     "roles": [],
     "file": "src/routes/tributarioRoutes.tsx"
@@ -230883,7 +231194,7 @@
   },
   "src/components/layout/sidebar/sidebarFiscalNavGroup.ts": {
    "path": "src/components/layout/sidebar/sidebarFiscalNavGroup.ts",
-   "lines": 140,
+   "lines": 142,
    "exports": [
     "const fiscalNavGroup"
    ]
@@ -236334,6 +236645,69 @@
     "function SimulacaoHeaderActions"
    ],
    "doc": "COMPONENTE: Ações do header da Simulação Extraído de SimulacaoRegimes.tsx (modularização)"
+  },
+  "src/components/tributario/simulacoes-historico/ComparacaoSimulacoesDialog.tsx": {
+   "path": "src/components/tributario/simulacoes-historico/ComparacaoSimulacoesDialog.tsx",
+   "lines": 156,
+   "exports": [
+    "function ComparacaoSimulacoesDialog"
+   ]
+  },
+  "src/components/tributario/simulacoes-historico/HistoricoSimulacoesRegimePanel.tsx": {
+   "path": "src/components/tributario/simulacoes-historico/HistoricoSimulacoesRegimePanel.tsx",
+   "lines": 257,
+   "exports": [
+    "function HistoricoSimulacoesRegimePanel"
+   ],
+   "errors": [
+    ">\n            <p className="
+   ],
+   "params": [
+    {
+     "name": "MAX_COMPARACAO",
+     "value": "2"
+    }
+   ]
+  },
+  "src/components/tributario/simulacoes-historico/SimulacaoDetalheDialog.tsx": {
+   "path": "src/components/tributario/simulacoes-historico/SimulacaoDetalheDialog.tsx",
+   "lines": 157,
+   "exports": [
+    "function SimulacaoDetalheDialog"
+   ]
+  },
+  "src/components/tributario/simulacoes-historico/formatacao.ts": {
+   "path": "src/components/tributario/simulacoes-historico/formatacao.ts",
+   "lines": 18,
+   "exports": [
+    "function formatarValorCampo",
+    "const formatarCarga",
+    "function formatarVariacao"
+   ],
+   "calc_fns": [
+    {
+     "name": "formatarValorCampo",
+     "params": "valor: ValorCampo",
+     "body": "if (valor === null) return '—'; return typeof valor === 'number' ? valor.toLocaleString('pt-BR', { maximumFractionDigits: 4 }) : valor;"
+    }
+   ]
+  },
+  "src/components/tributario/simulacoes-historico/__tests__/HistoricoSimulacoesRegimePanel.test.tsx": {
+   "path": "src/components/tributario/simulacoes-historico/__tests__/HistoricoSimulacoesRegimePanel.test.tsx",
+   "lines": 119,
+   "is_test": true,
+   "errors": [
+    ")).toHaveTextContent("
+   ],
+   "tests": [
+    "HistoricoSimulacoesRegimePanel",
+    "mostra estado vazio quando não há simulações",
+    "mostra erro com opção de tentar novamente",
+    "pede empresa quando nenhuma está selecionada",
+    "lista, abre, compara duas e reexecuta",
+    "abre o detalhe da simulação",
+    "exclui após confirmação"
+   ]
   },
   "src/components/ui/accordion.tsx": {
    "path": "src/components/ui/accordion.tsx",
@@ -244975,6 +245349,63 @@
     "useHistoricoFinanceiro"
    ]
   },
+  "src/hooks/useHistoricoSimulacoesRegime.ts": {
+   "path": "src/hooks/useHistoricoSimulacoesRegime.ts",
+   "lines": 156,
+   "exports": [
+    "const QUERY_KEY_SIMULACOES_REGIME",
+    "interface ResultadoPersistenciaSimulacao",
+    "function persistirSimulacaoRegime",
+    "interface PaginaSimulacoes",
+    "function useHistoricoSimulacoesRegime",
+    "function useReexecutarSimulacaoRegime",
+    "function useExcluirSimulacaoRegime"
+   ],
+   "tables": [
+    {
+     "table": "simulacoes",
+     "op": "select"
+    },
+    {
+     "table": "simulacoes",
+     "op": "insert,select"
+    },
+    {
+     "table": "simulacoes",
+     "op": "select"
+    },
+    {
+     "table": "simulacoes",
+     "op": "update"
+    }
+   ],
+   "table_cols": {
+    "simulacoes": [
+     "empresa_id",
+     "hash_inputs",
+     "id",
+     "status",
+     "tipo",
+     "versao_motor"
+    ]
+   },
+   "errors": [
+    "Esta simulação não tem inputs válidos e não pode ser reexecutada.",
+    "Falha ao excluir: ${e.message}",
+    "Falha ao reexecutar: ${e.message}",
+    "Reexecução gerou nova simulação com outro regime recomendado",
+    "Selecione uma empresa para reexecutar.",
+    "Selecione uma empresa."
+   ],
+   "hooks": [
+    "useHistoricoSimulacoesRegime",
+    "useReexecutarSimulacaoRegime",
+    "useExcluirSimulacaoRegime"
+   ],
+   "pagination": [
+    "1"
+   ]
+  },
   "src/hooks/useIRPJCSLL.ts": {
    "path": "src/hooks/useIRPJCSLL.ts",
    "lines": 386,
@@ -250039,7 +250470,7 @@
   },
   "src/hooks/useSimulacaoRegimes.ts": {
    "path": "src/hooks/useSimulacaoRegimes.ts",
-   "lines": 324,
+   "lines": 352,
    "exports": [
     "interface SimulaoHistoricoItem",
     "interface SimulacaoHistoricoAuditada",
@@ -250076,6 +250507,7 @@
    },
    "errors": [
     "Selecione uma empresa para salvar a simulação.",
+    "Simulação salva, mas não foi registrada no histórico detalhado",
     "Snapshot sem parâmetros válidos — não é possível restaurar."
    ],
    "hooks": [
@@ -252834,6 +253266,16 @@
     "deve disparar toast quando o evento current-empresa-changed ocorre",
     "não deve disparar se o detalhe do evento estiver vazio",
     "deve remover o listener ao desmontar"
+   ]
+  },
+  "src/hooks/__tests__/useHistoricoSimulacoesRegime.test.tsx": {
+   "path": "src/hooks/__tests__/useHistoricoSimulacoesRegime.test.tsx",
+   "lines": 111,
+   "is_test": true,
+   "tests": [
+    "persistirSimulacaoRegime",
+    "grava nova linha quando não há execução idêntica",
+    "deduplica por empresa + tipo + hash + versão do motor, ignorando excluídas"
    ]
   },
   "src/hooks/__tests__/useImportacaoXMLNFe.creditos.test.tsx": {
@@ -256112,7 +256554,7 @@
   },
   "src/lib/navigation.ts": {
    "path": "src/lib/navigation.ts",
-   "lines": 455,
+   "lines": 459,
    "exports": [
     "interface RouteMeta",
     "const ROUTE_META",
@@ -263995,6 +264437,81 @@
    "lines": 13,
    "doc": "LOGICA TRIBUTARIA COMPARTILHADA"
   },
+  "src/lib/tributario/simulacoes-hash.ts": {
+   "path": "src/lib/tributario/simulacoes-hash.ts",
+   "lines": 94,
+   "exports": [
+    "function canonicalizar",
+    "function sha256Hex"
+   ],
+   "doc": "Primitivas puras de hash do histórico de simulações: JSON canônico e SHA-256 síncrono (sem depender de `crypto.subtle`, que é assíncrono)."
+  },
+  "src/lib/tributario/simulacoes-historico.ts": {
+   "path": "src/lib/tributario/simulacoes-historico.ts",
+   "lines": 487,
+   "exports": [
+    "const TIPO_SIMULACAO_REGIMES",
+    "const STATUS_SIMULACAO",
+    "type RegimeEnumDb",
+    "const BASE_LEGAL_REGIME",
+    "const ROTULO_REGIME",
+    "const REGIMES_ORDEM",
+    "function regimeParaEnumDb",
+    "function regimeDeEnumDb",
+    "interface OpcoesSimulacao",
+    "interface InputsSimulacao",
+    "function normalizarInputs",
+    "function calcularHashInputs",
+    "interface ExecucaoSimulacao",
+    "function executarSimulacaoRegimes",
+    "function montarLinhaSimulacao",
+    "interface SimulacaoHistorico",
+    "function extrairCenario",
+    "function extrairInputs",
+    "function lerSimulacao",
+    "type ValorCampo",
+    "interface DiferencaInput",
+    "interface ComparacaoRegime",
+    "interface ComparacaoSimulacoes",
+    "function rotuloCampoInput",
+    "function achatarInputs",
+    "function compararSimulacoes",
+    "function totalPaginas",
+    "function intervaloPagina"
+   ],
+   "errors": [
+    "Parâmetros inválidos: faturamento anual não informado."
+   ],
+   "params": [
+    {
+     "name": "TIPO_SIMULACAO_REGIMES",
+     "value": "'comparativo_regimes'"
+    }
+   ],
+   "rule_comments": [
+    "* Regras de negócio PURAS (sem I/O) usadas pela persistência, pela tela",
+    "regra do snapshot de `regimes_simulados`), séries mensais só com os campos do",
+    "* Extrai um cenário do jsonb, exigindo o mínimo que a tela consome. */"
+   ],
+   "doc": "Histórico de simulações de regime tributário (tabela `simulacoes`). Regras de negócio PURAS (sem I/O) usadas pela persistência, pela tela \"Histórico de simulações\" e pela reexecução: - normalização e hash determinístico dos inputs (deduplica reexecução idêntica); - execução do motor com medição de t …",
+   "calc_fns": [
+    {
+     "name": "calcularHashInputs",
+     "params": "inputs: InputsSimulacao",
+     "body": "return sha256Hex(canonicalizar(inputs));"
+    },
+    {
+     "name": "arredondar",
+     "params": "valor: number, casas: number",
+     "body": "const f = 10 ** casas; return Math.round(valor * f) / f;"
+    },
+    {
+     "name": "totalPaginas",
+     "params": "total: number, tamanho: number",
+     "body": "if (!Number.isFinite(total) || total <= 0 || tamanho <= 0) return 1; return Math.ceil(total / tamanho);"
+    }
+   ]
+  },
   "src/lib/tributario/simular-presumido.ts": {
    "path": "src/lib/tributario/simular-presumido.ts",
    "lines": 7,
@@ -265677,6 +266194,46 @@
     "janela limita às competências mais recentes",
     "comparativo temporal — 300 cenários pseudoaleatórios",
     "mantém todas as invariantes"
+   ]
+  },
+  "src/lib/tributario/__tests__/simulacoes-historico.test.ts": {
+   "path": "src/lib/tributario/__tests__/simulacoes-historico.test.ts",
+   "lines": 335,
+   "is_test": true,
+   "tests": [
+    "sha256Hex",
+    "bate com os vetores de teste do NIST",
+    "trata UTF-8 multibyte",
+    "canonicalizar",
+    "ignora a ordem das chaves e omite undefined",
+    "normaliza -0 e números não finitos",
+    "preserva a ordem dos arrays",
+    "hash dos inputs",
+    "é determinístico e independe da ordem das chaves",
+    "muda quando qualquer input relevante muda",
+    "ignora campos extras das linhas do banco e a ordem das séries mensais",
+    "rejeita parâmetros sem faturamento finito",
+    "executar e montar a linha",
+    "mede o tempo com o relógio injetado",
+    "é determinístico: mesmos inputs, mesmo resultado",
+    "preenche todas as colunas relevantes de simulacoes",
+    "grava a carga como fração dentro do CHECK do banco (0..2)",
+    "economia nula quando não há regime atual",
+    "mapeamento de regime x enum do banco",
+    "é bijetivo para os três regimes do motor",
+    "MEI, ARBITRADO e nulo não mapeiam",
+    "lerSimulacao / reexecução",
+    "round-trip: a linha gravada é relida e reexecuta com resultado idêntico e mesmo hash",
+    "jsonb corrompido degrada sem lançar exceção",
+    "extrairInputs exige opções e parâmetros mínimos do motor",
+    "compararSimulacoes",
+    "inputs idênticos: sem diferenças e deltas zerados",
+    "lista os campos alterados e calcula delta = b − a",
+    "detecta mudança de regime recomendado, de regime atual e de motor",
+    "cenário ausente em um lado deixa deltas nulos sem lançar",
+    "paginação",
+    "intervaloPagina devolve range inclusivo base 0",
+    "totalPaginas nunca é menor que 1"
    ]
   },
   "src/lib/tributario/__tests__/simular-presumido.test.ts": {
@@ -274562,6 +275119,13 @@
    ],
    "doc": "PÁGINA: Histórico Financeiro (Faturamento + Folha) Modularizado — tabs extraídos para components/tributario/historico/"
   },
+  "src/pages/tributario/HistoricoSimulacoesRegime.tsx": {
+   "path": "src/pages/tributario/HistoricoSimulacoesRegime.tsx",
+   "lines": 27,
+   "exports": [
+    "function HistoricoSimulacoesRegime"
+   ]
+  },
   "src/pages/tributario/IcmsStDifal.helpers.ts": {
    "path": "src/pages/tributario/IcmsStDifal.helpers.ts",
    "lines": 28,
@@ -275124,7 +275688,7 @@
   },
   "src/pages/tributario/SimulacaoRegimes.tsx": {
    "path": "src/pages/tributario/SimulacaoRegimes.tsx",
-   "lines": 362,
+   "lines": 368,
    "exports": [
     "function SimulacaoRegimes"
    ],
@@ -276501,7 +277065,7 @@
   },
   "src/routes/tributarioPages.ts": {
    "path": "src/routes/tributarioPages.ts",
-   "lines": 61,
+   "lines": 64,
    "exports": [
     "const SimulacaoRegimes",
     "const HistoricoFinanceiroTributario",
@@ -276521,6 +277085,7 @@
     "const IncentivosFiscaisPage",
     "const AuditoriaCompliancePage",
     "const ComparativoRegimesPage",
+    "const HistoricoSimulacoesRegimePage",
     "const ImportacaoXMLPage",
     "const SpedExportPage",
     "const RelatoriosContabeisPage",
@@ -276545,7 +277110,7 @@
   },
   "src/routes/tributarioRoutes.tsx": {
    "path": "src/routes/tributarioRoutes.tsx",
-   "lines": 354,
+   "lines": 363,
    "exports": [
     "function tributarioRoutes"
    ],
@@ -276671,6 +277236,12 @@
      "roles": []
     },
     {
+     "path": "/tributario/historico-simulacoes",
+     "component": "HistoricoSimulacoesRegimePage",
+     "guard": "ProtectedRoute",
+     "roles": []
+    },
+    {
      "path": "/tributario/importacao-xml",
      "component": "ImportacaoXMLPage",
      "guard": "ProtectedRoute",
@@ -276780,6 +277351,7 @@
     }
    ],
    "guards": [
+    "ProtectedRoute",
     "ProtectedRoute",
     "ProtectedRoute",
     "ProtectedRoute",
@@ -299299,10 +299871,35 @@
   }
  },
  "git": {
-  "sha": "6a237e2066ab3853fcf00afa807f94fbc76ce05b",
+  "sha": "6baad9f6aab5f0d5517dfddc0bed66f59eafed38",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "6baad9f",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat: histórico de simulações de regime tributário (tabela simulacoes) (#861)",
+    "files": [
+     "src/components/layout/sidebar/sidebarFiscalNavGroup.ts",
+     "src/components/tributario/simulacoes-historico/ComparacaoSimulacoesDialog.tsx",
+     "src/components/tributario/simulacoes-historico/HistoricoSimulacoesRegimePanel.tsx",
+     "src/components/tributario/simulacoes-historico/SimulacaoDetalheDialog.tsx",
+     "src/components/tributario/simulacoes-historico/__tests__/HistoricoSimulacoesRegimePanel.test.tsx",
+     "src/components/tributario/simulacoes-historico/formatacao.ts",
+     "src/hooks/__tests__/useHistoricoSimulacoesRegime.test.tsx",
+     "src/hooks/useHistoricoSimulacoesRegime.ts",
+     "src/hooks/useSimulacaoRegimes.ts",
+     "src/lib/navigation.ts",
+     "src/lib/tributario/__tests__/simulacoes-historico.test.ts",
+     "src/lib/tributario/simulacoes-hash.ts",
+     "src/lib/tributario/simulacoes-historico.ts",
+     "src/pages/tributario/HistoricoSimulacoesRegime.tsx",
+     "src/pages/tributario/SimulacaoRegimes.tsx",
+     "src/routes/tributarioPages.ts",
+     "src/routes/tributarioRoutes.tsx"
+    ]
+   },
    {
     "sha": "6a237e2",
     "date": "2026-12-09",
@@ -300181,25 +300778,6 @@
      "src/pages/admin/SSOAdmin.tsx",
      "src/pages/admin/__tests__/SSOAdmin.escopo.test.tsx"
     ]
-   },
-   {
-    "sha": "4e89bb0",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat: campos personalizados (valores) nos formulários de edição de clientes, fornecedores, contas a pagar/receber e empresas (#825)",
-    "files": [
-     "src/components/clientes/ClienteForm.tsx",
-     "src/components/contas-pagar/ContaPagarFormFormulario.tsx",
-     "src/components/contas-receber/ContaReceberForm.tsx",
-     "src/components/custom-fields/CamposPersonalizados.tsx",
-     "src/components/custom-fields/__tests__/CamposPersonalizados.test.tsx",
-     "src/components/custom-fields/__tests__/integracao-formularios.test.tsx",
-     "src/components/empresas/EmpresaForm.tsx",
-     "src/components/fornecedores/FornecedorForm.tsx",
-     "src/hooks/useCustomFields.ts",
-     "src/lib/__tests__/custom-field-values.test.ts",
-     "src/lib/custom-field-values.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -300226,6 +300804,10 @@
    [
     "supabase/functions/_shared/testing/contracts.registry.ts",
     3
+   ],
+   [
+    "src/hooks/useSimulacaoRegimes.ts",
+    2
    ],
    [
     "scripts/security/test-privilege-baseline.sql",
@@ -300277,10 +300859,6 @@
    ],
    [
     "scripts/integrity/18_drift_indices.sql",
-    2
-   ],
-   [
-    "scripts/security/index-drift-medido.json",
     2
    ]
   ]

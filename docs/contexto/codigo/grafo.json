@@ -1,28 +1,28 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2277,
- "arestas": 9957,
+ "nos": 2285,
+ "arestas": 10002,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 584
+   "importado_por": 586
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 519
+   "importado_por": 520
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 495
+   "importado_por": 498
   },
   {
    "arquivo": "src/lib/formatters.ts",
-   "importado_por": 388
+   "importado_por": 391
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 361
+   "importado_por": 362
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -42,19 +42,19 @@
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 163
+   "importado_por": 165
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 157
+   "importado_por": 158
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
-   "importado_por": 155
+   "importado_por": 157
   },
   {
    "arquivo": "src/components/ui/table.tsx",
-   "importado_por": 147
+   "importado_por": 150
   },
   {
    "arquivo": "supabase/functions/_shared/edge-observability.ts",
@@ -114,7 +114,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "importado_por": 55
+   "importado_por": 58
   },
   {
    "arquivo": "src/components/ui/textarea.tsx",
@@ -149,20 +149,20 @@
    "importado_por": 44
   },
   {
+   "arquivo": "src/components/ui/checkbox.tsx",
+   "importado_por": 35
+  },
+  {
    "arquivo": "src/lib/escopoEmpresa.ts",
    "importado_por": 35
   },
   {
-   "arquivo": "src/components/ui/checkbox.tsx",
-   "importado_por": 34
+   "arquivo": "src/lib/tributario/types.ts",
+   "importado_por": 33
   },
   {
    "arquivo": "src/contexts/useEmpresaScope.ts",
    "importado_por": 32
-  },
-  {
-   "arquivo": "src/lib/tributario/types.ts",
-   "importado_por": 31
   }
  ],
  "ciclos": {

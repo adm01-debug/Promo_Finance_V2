@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 327,
+ "total": 328,
  "hooks": [
   {
    "arquivo": "src/components/admin/anomalia-preferences/useSaveAnomaliaPreferences.ts",
@@ -2079,7 +2079,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 150,
+   "usado_por": 152,
    "usado_por_arquivos": [
     "src/components/admin/AnomaliaToastHistorico.tsx",
     "src/components/admin/CronJobsStatus.tsx",
@@ -4768,6 +4768,32 @@
    "coberto_por_testes": 0
   },
   {
+   "arquivo": "src/hooks/useHistoricoSimulacoesRegime.ts",
+   "hooks_exportados": [
+    "useExcluirSimulacaoRegime",
+    "useHistoricoSimulacoesRegime",
+    "useReexecutarSimulacaoRegime"
+   ],
+   "linhas": 155,
+   "dominio": "hooks",
+   "tabelas": [
+    "simulacoes"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/tributario/simulacoes-historico/HistoricoSimulacoesRegimePanel.tsx",
+    "src/hooks/useSimulacaoRegimes.ts"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
    "arquivo": "src/hooks/useImportacaoXMLNFe.ts",
    "hooks_exportados": [
     "useImportacaoXMLNFe"
@@ -7377,7 +7403,7 @@
    "hooks_exportados": [
     "useSimulacaoRegimes"
    ],
-   "linhas": 323,
+   "linhas": 351,
    "dominio": "hooks",
    "tabelas": [
     "faturamento_mensal",

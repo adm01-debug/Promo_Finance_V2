@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6a237e2066` · branch `main` · 2026-12-09 08:47 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6baad9f6aa` · branch `main` · 2026-12-09 09:07 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3137,6 +3137,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
   const { jsPDF, autoTable } = await carregarJsPDF(); const doc = new jsPDF({ unit: 'mm', format: 'a4' }); const w = doc.internal.pageSize.getWidth(); // ============= CAPA ============= doc.setFillColor(30, 41, 59); doc.rect(0, 0, w, 90, 'F'); doc.setTextColor(255, 255, 255); doc.setFontSize(28); doc.text('Relatório Anual Tributário', 15, 45); doc.setFontSize(14); doc.text(`Exercício ${p.ano}`, 15, 58); doc.setFontSize(10); doc.text('CBS · IBS · Imposto Seletivo · Residuais', 15, 70); doc.setText …
   ```
+- **formatarValorCampo(valor: ValorCampo)** — `src/components/tributario/simulacoes-historico/formatacao.ts`
+  ```
+  if (valor === null) return '—'; return typeof valor === 'number' ? valor.toLocaleString('pt-BR', { maximumFractionDigits: 4 }) : valor;
+  ```
 - **generateId()** — `src/components/ui/file-upload.tsx`
   ```
   Math.random().toString(36).substring(2, 9);
@@ -3852,6 +3856,18 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 - **calcularRBA(faturamentoHistorico: FaturamentoMes[], ano: number)** — `src/lib/tributario/rbt12.ts`
   ```
   return faturamentoHistorico .filter((f) => f.ano === ano) .reduce((acc, f) => acc + (f.receita_bruta || 0), 0);
+  ```
+- **calcularHashInputs(inputs: InputsSimulacao)** — `src/lib/tributario/simulacoes-historico.ts`
+  ```
+  return sha256Hex(canonicalizar(inputs));
+  ```
+- **arredondar(valor: number, casas: number)** — `src/lib/tributario/simulacoes-historico.ts`
+  ```
+  const f = 10 ** casas; return Math.round(valor * f) / f;
+  ```
+- **totalPaginas(total: number, tamanho: number)** — `src/lib/tributario/simulacoes-historico.ts`
+  ```
+  if (!Number.isFinite(total) || total <= 0 || tamanho <= 0) return 1; return Math.ceil(total / tamanho);
   ```
 - **validarItemFiscal(item: ItemFiscalValidavel, referencias: ReferenciasFiscais)** — `src/lib/tributario/validador-ncm-cst.ts`
   ```
@@ -4795,6 +4811,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `SEM_UF` | `'__sem_uf'` | `src/components/tributario/beneficios/BeneficioFiscalDialog.tsx` |
 | `TODOS` | `'__todos'` | `src/components/tributario/beneficios/BeneficiosFiscaisTab.tsx` |
 | `TITULO` | `'REGIME MONOFÁSICO DE PIS/COFINS'` | `src/components/tributario/monofasico/exporters.ts` |
+| `MAX_COMPARACAO` | `2` | `src/components/tributario/simulacoes-historico/HistoricoSimulacoesRegimePanel.tsx` |
 | `SIDEBAR_COOKIE_MAX_AGE` | `60` | `src/components/ui/sidebar.tsx` |
 | `SIDEBAR_WIDTH` | `'16rem'` | `src/components/ui/sidebar.tsx` |
 | `SIDEBAR_WIDTH_MOBILE` | `'18rem'` | `src/components/ui/sidebar.tsx` |
@@ -4958,6 +4975,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `ANO_BASE_CARGA_ATUAL` | `2025` | `src/lib/tributario/projecao-reforma-salva.ts` |
 | `LIMITE_SIMPLES` | `4` | `src/lib/tributario/recomendar-empresa.ts` |
 | `LIMITE_SIMPLES_ALERTA` | `4` | `src/lib/tributario/recomendar-empresa.ts` |
+| `TIPO_SIMULACAO_REGIMES` | `'comparativo_regimes'` | `src/lib/tributario/simulacoes-historico.ts` |
 | `VERSAO_MOTOR_TRIBUTARIO` | `'3.8.0'` | `src/lib/tributario/versao.ts` |
 | `INDICADOR_PADRAO` | `'carga_tributaria_total'` | `src/lib/tributario/benchmarks/benchmark-setorial.ts` |
 | `LIMITE_ANUAL` | `78` | `src/lib/tributario/calculadora/lucro-presumido.ts` |
@@ -5052,9 +5070,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `LIMIAR_VARIACAO` | `2` | `src/lib/tributario/obrigacoes/projecao.ts` |
 | `FATOR_BANDA` | `1.96` | `src/lib/tributario/obrigacoes/projecao.ts` |
 | `ALIQUOTA_PIS_NAO_CUMULATIVO` | `0.0165` | `src/lib/tributario/pis-cofins/types.ts` |
-| `ALIQUOTA_COFINS_NAO_CUMULATIVO` | `0.076` | `src/lib/tributario/pis-cofins/types.ts` |
-| `MAX_FUNDAMENTO_TABELA` | `220` | `src/lib/tributario/relatorio-pdf/alertas-fiscais.ts` |
-| … +157 linhas — lista completa em `context.json` | | |
+| … +159 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5394,6 +5410,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | 50 | `src/hooks/useFrontendErrorLogs.ts` |
 | 1 | `src/hooks/useHealthScoreOperacional.ts` |
 | 100 | `src/hooks/useHistoricoConciliacaoIA.ts` |
+| 1 | `src/hooks/useHistoricoSimulacoesRegime.ts` |
 | 1 | `src/hooks/useIndexUsage.ts` |
 | 1 | `src/hooks/useLastSsoProfileSync.ts` |
 | 20 | `src/hooks/useMetasFinanceiras.ts` |
@@ -5796,7 +5813,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 |              className= | `src/components/contabilidade/BalanceteTab.tsx` |
 | Nada para exportar. | `src/components/contabilidade/BalanceteTab.tsx` |
 | ; import { Card, CardContent, CardDescription, CardHeader, CardTitle } from  | `src/components/contabilidade/ContabilizacaoAutomaticaTab.tsx` |
-| … +946 linhas — lista completa em `context.json` | |
+| … +955 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5871,7 +5888,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `financeiro` | `supabase/migrations/20261214001000_aposenta_rotulos_app_role.sql` |
 | `admin` | `supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql` |
 
-## K. Testes como especificação (6632 testes em 668 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6675 testes em 671 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5896,6 +5913,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `scripts/security/test-canonical-db-gates.test.mjs` | 35 | evaluateRequiredMigrations falha quando uma migration obrigatória some · evaluateRequiredMigrations tolera migration introduzida pelo próprio PR · evaluateRequiredMigrations ainda falha para migration ausente que o PR não introduziu · pendingPrMigrations extrai versões dos arquivos adicionados pelo PR … |
 | `src/components/ui/__tests__/file-upload.test.tsx` | 35 | FileUpload — área de soltar · mostra o texto padrão, o limite de tamanho e os formatos aceitos · aceita texto de placeholder próprio · o clique na área abre o seletor de arquivos … |
 | `src/lib/financeiro/__tests__/divergencias-pendentes.test.ts` | 35 | origemDoExtrato · usa banco, agência e conta do arquivo como identidade · devolve null quando o arquivo não traz o número da conta · origemDaTransacao … |
+| `src/lib/tributario/__tests__/simulacoes-historico.test.ts` | 33 | sha256Hex · bate com os vetores de teste do NIST · trata UTF-8 multibyte · canonicalizar … |
 | `src/lib/tributario/catalogos/__tests__/repositorio.test.ts` | 33 | hojeIso e normalizarReferencia · hojeIso devolve a data local em ISO · entrada vazia, nula ou indefinida cai em hoje · ISO válido passa intacto, com espaços em volta aparados … |
 | `src/lib/cobranca/__tests__/reguaEtapas.test.ts` | 32 | descreverOffset · descreve antes, no dia e depois · somarDias / vencimentoAlvoHoje · soma dias atravessando mês e ano sem depender do fuso … |
 | `src/lib/tributario/__tests__/historico-simulacao.test.ts` | 32 | normalizarParametrosSnapshot · aceita objeto com faturamentoAnual numérico finito · rejeita %s · coage faturamento persistido como string numérica … |
@@ -6174,8 +6192,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `supabase/functions/notify-performance-alert/index.test.ts` | 8 | notify-performance-alert: OPTIONS responde 200 sem guard nem I/O · notify-performance-alert: 405 em método inválido · notify-performance-alert: preserva falha de misconfig do guard e não toca body/fetch/DB · notify-performance-alert: 401 do guard bloqueia efeitos antes do body … |
 | `src/components/__tests__/confirmacao-exclusao.supabase.test.tsx` | 7 | confirmação antes de excluir via Supabase (E-117) · WebAuthnManager: remover passkey · RegrasConciliacaoPanel: excluir regra · GeoRestrictionPanel: remover país da whitelist … |
 | `src/components/admin/__tests__/N8nDispatchLogsPanel.test.tsx` | 7 | N8nDispatchLogsPanel · lista os disparos com status, tentativa, duração e erro · mostra estado vazio quando não há disparo · filtra só falhas ao ligar o switch … |
-| `src/components/auth/__tests__/ProtectedRoute.papel.test.tsx` | 7 | ProtectedRoute + papel · mostra carregando enquanto o papel não resolveu, sem  · libera a rota quando o papel chega · usuário visualizador recebe  … |
-| … +368 linhas — lista completa em `context.json` | | |
+| … +371 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6799,4 +6816,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Nada no app a expunha — a regra que apaga dado do cliente era invisível ao | `src/hooks/useRetencaoPoliticas.ts` |
 | dono do negócio. | `src/hooks/useRetencaoPoliticas.ts` |
 | isso a consulta é habilitada apenas para admin e não existe escrita aqui. | `src/hooks/useRetencaoPoliticas.ts` |
-| … +774 linhas — lista completa em `context.json` | |
+| … +777 linhas — lista completa em `context.json` | |

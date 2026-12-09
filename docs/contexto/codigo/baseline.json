@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6a237e2066ab3853fcf00afa807f94fbc76ce05b",
+  "commit": "6baad9f6aab5f0d5517dfddc0bed66f59eafed38",
   "branch": "main",
-  "data_commit": "2026-12-09T08:34:13Z",
+  "data_commit": "2026-12-09T08:57:59Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "6baad9f",
+    "data": "2026-12-09",
+    "assunto": "feat: histórico de simulações de regime tributário (tabela simulacoes) (#861)"
+   },
    {
     "sha": "6a237e2",
     "data": "2026-12-09",
@@ -126,18 +131,13 @@
     "sha": "b236fa0",
     "data": "2026-12-08",
     "assunto": "chore: traz para o repo as 7 migrations que só existiam em produção (#768)"
-   },
-   {
-    "sha": "f60512e",
-    "data": "2026-12-07",
-    "assunto": "chore(deps): sobe cinco dependencias minor/patch e regenera o bun.lock no formato que o CI le (#835)"
    }
   ],
-  "arquivos_mudados_7d": 1466,
+  "arquivos_mudados_7d": 1480,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
-    "mudancas": 263
+    "mudancas": 266
    },
    {
     "pasta": "src/components/contabilidade",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/pages/tributario",
-    "mudancas": 178
+    "mudancas": 180
    },
    {
     "pasta": "src/components/ui",
@@ -161,15 +161,15 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 162
+    "mudancas": 163
+   },
+   {
+    "pasta": "src/components/tributario",
+    "mudancas": 120
    },
    {
     "pasta": "src/lib/__tests__",
     "mudancas": 119
-   },
-   {
-    "pasta": "src/components/tributario",
-    "mudancas": 115
    },
    {
     "pasta": "src/components/reforma-tributaria",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 74
+    "mudancas": 75
    },
    {
     "pasta": "src/components/nfe",
@@ -266,10 +266,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/hooks/useImportacaoXMLNFe.ts",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/lib/arquitetura/grafo-observado.json",
     "mudancas": 7
    },
@@ -296,6 +292,10 @@
    {
     "arquivo": "scripts/security/test-privilege-baseline.sql",
     "mudancas": 6
+   },
+   {
+    "arquivo": "src/components/auth/ProtectedRoute.tsx",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4903,
-  "arquivos_codigo": 3137,
-  "linhas_codigo": 545414,
-  "rotas": 132,
+  "arquivos_total": 4914,
+  "arquivos_codigo": 3148,
+  "linhas_codigo": 547372,
+  "rotas": 133,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
   "modulos": 136,
-  "componentes": 1062,
-  "hooks": 327,
+  "componentes": 1066,
+  "hooks": 328,
   "edge_functions": 118,
   "tabelas": 338,
   "migrations": 1214,
   "cron_jobs": 35,
-  "testes": 870,
+  "testes": 873,
   "workflows": 20,
   "scripts": 134,
   "docs_md": 245
@@ -695,8 +695,8 @@
    "linhas": 190
   },
   "src/components": {
-   "arquivos": 1183,
-   "linhas": 195022
+   "arquivos": 1188,
+   "linhas": 195726
   },
   "src/config": {
    "arquivos": 3,
@@ -707,8 +707,8 @@
    "linhas": 712
   },
   "src/hooks": {
-   "arquivos": 443,
-   "linhas": 64244
+   "arquivos": 445,
+   "linhas": 64537
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -719,20 +719,20 @@
    "linhas": 20884
   },
   "src/lib": {
-   "arquivos": 544,
-   "linhas": 75850
+   "arquivos": 547,
+   "linhas": 76767
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 68
   },
   "src/pages": {
-   "arquivos": 317,
-   "linhas": 52478
+   "arquivos": 318,
+   "linhas": 52510
   },
   "src/routes": {
    "arquivos": 19,
-   "linhas": 1675
+   "linhas": 1687
   },
   "src/test": {
    "arquivos": 28,

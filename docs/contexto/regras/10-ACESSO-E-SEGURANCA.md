@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6a237e2066` · branch `main` · 2026-12-09 08:47 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6baad9f6aa` · branch `main` · 2026-12-09 09:07 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -914,6 +914,7 @@
 | /tributario/folha-encargos | ProtectedRoute |  | `src/routes/tributarioRoutes.tsx` |
 | /tributario/glossario | ProtectedRoute |  | `src/routes/tributarioRoutes.tsx` |
 | /tributario/historico-financeiro | ProtectedRoute |  | `src/routes/tributarioRoutes.tsx` |
+| /tributario/historico-simulacoes | ProtectedRoute |  | `src/routes/tributarioRoutes.tsx` |
 | /tributario/icms-st | ProtectedRoute |  | `src/routes/tributarioRoutes.tsx` |
 | /tributario/importacao-xml | ProtectedRoute |  | `src/routes/tributarioRoutes.tsx` |
 | /tributario/incentivos | ProtectedRoute |  | `src/routes/tributarioRoutes.tsx` |

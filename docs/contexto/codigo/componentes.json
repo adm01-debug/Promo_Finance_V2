@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1062,
+ "total": 1066,
  "orfaos": 28,
  "nomes_duplicados": {
   "Accordion": [
@@ -12067,6 +12067,53 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/tributario/simulacoes-historico/ComparacaoSimulacoesDialog.tsx",
+   "exports": [
+    "ComparacaoSimulacoesDialog"
+   ],
+   "export_default": null,
+   "linhas": 155,
+   "dominio": "components/tributario",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/tributario/simulacoes-historico/HistoricoSimulacoesRegimePanel.tsx",
+   "exports": [
+    "HistoricoSimulacoesRegimePanel"
+   ],
+   "export_default": null,
+   "linhas": 256,
+   "dominio": "components/tributario",
+   "hooks_locais": [
+    "useAuth",
+    "useExcluirSimulacaoRegime",
+    "useHistoricoSimulacoesRegime",
+    "useReexecutarSimulacaoRegime"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/tributario/simulacoes-historico/SimulacaoDetalheDialog.tsx",
+   "exports": [
+    "SimulacaoDetalheDialog"
+   ],
+   "export_default": null,
+   "linhas": 156,
+   "dominio": "components/tributario",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/ui/accordion.tsx",
    "exports": [
     "Accordion",
@@ -12191,7 +12238,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 494,
+   "usado_por": 497,
    "orfao": false
   },
   {
@@ -12240,7 +12287,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 582,
+   "usado_por": 584,
    "orfao": false
   },
   {
@@ -12281,7 +12328,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 518,
+   "usado_por": 519,
    "orfao": false
   },
   {
@@ -12316,7 +12363,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 34,
+   "usado_por": 35,
    "orfao": false
   },
   {
@@ -12376,7 +12423,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 28,
+   "usado_por": 29,
    "orfao": false
   },
   {
@@ -12477,7 +12524,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 160,
+   "usado_por": 162,
    "orfao": false
   },
   {
@@ -12567,7 +12614,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 19,
+   "usado_por": 20,
    "orfao": false
   },
   {
@@ -13119,7 +13166,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 157,
+   "usado_por": 158,
    "orfao": false
   },
   {
@@ -13191,7 +13238,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "orfao": false
   },
   {
@@ -13212,7 +13259,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 146,
+   "usado_por": 149,
    "orfao": false
   },
   {
@@ -16208,6 +16255,20 @@
    "orfao": false
   },
   {
+   "arquivo": "src/pages/tributario/HistoricoSimulacoesRegime.tsx",
+   "exports": [
+    "HistoricoSimulacoesRegime"
+   ],
+   "export_default": "HistoricoSimulacoesRegime",
+   "linhas": 26,
+   "dominio": "pages/tributario",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/pages/tributario/IcmsStDifal.tsx",
    "exports": [
     "IcmsStDifalPage"
@@ -16906,7 +16967,7 @@
     "SimulacaoRegimes"
    ],
    "export_default": "SimulacaoRegimes",
-   "linhas": 361,
+   "linhas": 367,
    "dominio": "pages/tributario",
    "hooks_locais": [
     "useAllEmpresas",
