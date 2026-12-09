@@ -262,7 +262,13 @@ export default function SimulacaoRegimes() {
           </div>
           <p className="text-muted-foreground mt-1 text-sm md:text-base">
             Compare Simples Nacional, Lucro Presumido e Lucro Real e descubra o regime mais
-            vantajoso.
+            vantajoso.{' '}
+            <Link
+              to="/tributario/historico-simulacoes"
+              className="font-medium text-primary underline underline-offset-4"
+            >
+              Ver histórico de simulações
+            </Link>
           </p>
         </div>
         <SimulacaoHeaderActions
