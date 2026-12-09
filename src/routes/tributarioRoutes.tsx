@@ -20,6 +20,7 @@ import {
   IncentivosFiscaisPage,
   AuditoriaCompliancePage,
   ComparativoRegimesPage,
+  HistoricoSimulacoesRegimePage,
   ImportacaoXMLPage,
   SpedExportPage,
   RelatoriosContabeisPage,
@@ -201,6 +202,14 @@ export function tributarioRoutes() {
         element={
           <ProtectedRoute>
             <ComparativoRegimesPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/tributario/historico-simulacoes"
+        element={
+          <ProtectedRoute>
+            <HistoricoSimulacoesRegimePage />
           </ProtectedRoute>
         }
       />
