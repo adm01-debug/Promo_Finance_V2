@@ -214,6 +214,19 @@ Deno.serve(
       reason = 'ip_not_allowlisted';
     }
 
+    // País bloqueado pelo admin (geo_blocks: block_type 'full' ou 'login_only',
+    // com expiração opcional — is_country_blocked já aplica is_blocked/expires_at).
+    // Fail-open se o RPC falhar, como no restante desta função.
+    if (allowed && geo.country) {
+      const { data: countryBlocked } = await admin.rpc('is_country_blocked', {
+        _country_code: geo.country,
+      });
+      if (countryBlocked === true) {
+        allowed = false;
+        reason = 'country_blocked';
+      }
+    }
+
     if (allowed && geo.country) {
       const { data: countryAllowed } = await admin.rpc('is_country_allowed_for_login', {
         _country: geo.country,
