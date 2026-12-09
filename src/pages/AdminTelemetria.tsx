@@ -11,6 +11,9 @@ import { TelemetriaTopOffenders } from '@/components/admin/telemetry/TelemetriaT
 import { PerformanceMetrics } from '@/components/admin/telemetry/PerformanceMetrics';
 import { PerformanceAlertsPanel } from '@/components/admin/telemetry/PerformanceAlertsPanel';
 import { SlowQueryAlertsPanel } from '@/components/admin/telemetry/SlowQueryAlertsPanel';
+import { BaselineQueriesPanel } from '@/components/admin/telemetry/BaselineQueriesPanel';
+import { RpcMetricsPanel } from '@/components/admin/telemetry/RpcMetricsPanel';
+import { IndicesExcecoesPanel } from '@/components/admin/telemetry/IndicesExcecoesPanel';
 import { PerformanceAlertsWeeklyTrend } from '@/components/admin/telemetry/PerformanceAlertsWeeklyTrend';
 import { IntegrityAlertsPanel } from '@/components/admin/telemetry/IntegrityAlertsPanel';
 import { RetentionHistoryPanel } from '@/components/admin/telemetry/RetentionHistoryPanel';
@@ -348,6 +351,15 @@ export default function AdminTelemetriaPage() {
 
       {/* Consultas lentas do banco (public.slow_query_alerts) */}
       <SlowQueryAlertsPanel />
+
+      {/* Baseline do pg_stat_statements: captura e comparação com o estado atual */}
+      <BaselineQueriesPanel />
+
+      {/* Métricas das RPCs de observabilidade (public.rpc_observability_metrics) */}
+      <RpcMetricsPanel />
+
+      {/* Índices não utilizados (gate #34) e exceções (public.indices_uso_excecoes) */}
+      <IndicesExcecoesPanel />
 
       {/* Invariantes de Integridade de Dados */}
       <IntegrityAlertsPanel />
