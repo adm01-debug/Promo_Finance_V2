@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b001faa287` · branch `main` · 2026-12-09 14:34 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c12dfbcc16` · branch `main` · 2026-12-09 15:17 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `webauthn_credentials` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `webhook_dlq` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `webhook_events` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
-| … +340 linhas — lista completa em `context.json` | | | |
+| … +343 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -370,13 +370,13 @@
 | status | valor `fulfilled` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useConciliacaoIgnorarActions.ts` |
 | status | valor `justificado` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/hooks/useConciliacaoTributaria.ts` |
 | status | valor `gap` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/pdf-generator/benchmarking.ts`<br>`compara:src/pages/benchmarking/BenchmarkingConcorrentes.tsx`<br>`escreve:src/pages/benchmarking/BenchmarkingConcorrentes.tsx` |
+| status | valor `ativas` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/tributario/elisao/regras-creditos.ts`<br>`compara:src/pages/tributario/oportunidades-elisao/catalogo/catalogo-filtros.ts` |
+| status | valor `inativas` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/tributario/elisao/regras-creditos.ts`<br>`compara:src/pages/tributario/oportunidades-elisao/catalogo/catalogo-filtros.ts` |
 | status | valor `configurando` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/Integracoes.tsx` |
 | status | valor `operational` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/StatusPage.tsx`<br>`escreve:supabase/functions/health/index.ts` |
 | status | valor `degraded` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/StatusPage.tsx` |
 | status | valor `outage` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/StatusPage.tsx`<br>`compara:supabase/functions/health/index.ts` |
 | status | valor `partial` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/benchmarking/BenchmarkingConcorrentes.tsx`<br>`escreve:src/pages/benchmarking/BenchmarkingConcorrentes.tsx` |
-| status | valor `ativas` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/tributario/oportunidades-elisao/catalogo/catalogo-filtros.ts` |
-| status | valor `inativas` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/tributario/oportunidades-elisao/catalogo/catalogo-filtros.ts` |
 | status | valor `OPEN` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/_shared/resilience.ts` |
 | status | valor `paga` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/_shared/testing/contract-harness_test.ts`<br>`filtra:supabase/functions/_shared/testing/contract-harness_test.ts` |
 | status | valor `ACCEPTED` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/asaas-proxy/index.ts` |

@@ -20345,7 +20345,7 @@
      "valor_credito"
     ]
    },
-   "usada_no_front": 2,
+   "usada_no_front": 3,
    "usada_em_edges": [],
    "triggers": [
     "tr_registrar_decisao_elisao",
@@ -20538,13 +20538,13 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [
     "trg_regras_creditos_updated_at"
    ],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "elisao_simulacoes_regime": {
    "colunas": {

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1076,
+ "total": 1079,
  "orfaos": 28,
  "nomes_duplicados": {
   "Accordion": [
@@ -12415,7 +12415,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 505,
+   "usado_por": 506,
    "orfao": false
   },
   {
@@ -12464,7 +12464,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 594,
+   "usado_por": 597,
    "orfao": false
   },
   {
@@ -12701,7 +12701,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 164,
+   "usado_por": 165,
    "orfao": false
   },
   {
@@ -12898,7 +12898,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 254,
+   "usado_por": 256,
    "orfao": false
   },
   {
@@ -12912,7 +12912,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 194,
+   "usado_por": 195,
    "orfao": false
   },
   {
@@ -13244,7 +13244,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 199,
+   "usado_por": 201,
    "orfao": false
   },
   {
@@ -13401,7 +13401,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 88,
+   "usado_por": 89,
    "orfao": false
   },
   {
@@ -13436,7 +13436,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 152,
+   "usado_por": 153,
    "orfao": false
   },
   {
@@ -13456,7 +13456,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 95,
+   "usado_por": 96,
    "orfao": false
   },
   {
@@ -13471,7 +13471,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 55,
+   "usado_por": 56,
    "orfao": false
   },
   {
@@ -16805,7 +16805,7 @@
     "AuditoriaTab"
    ],
    "export_default": null,
-   "linhas": 257,
+   "linhas": 252,
    "dominio": "pages/tributario",
    "hooks_locais": [],
    "tabelas": [],
@@ -16931,12 +16931,61 @@
    "orfao": false
   },
   {
+   "arquivo": "src/pages/tributario/oportunidades-elisao/regras-creditos/RegraAplicadaCredito.tsx",
+   "exports": [
+    "CreditoComRegra",
+    "RegraAplicadaCredito"
+   ],
+   "export_default": null,
+   "linhas": 73,
+   "dominio": "pages/tributario",
+   "hooks_locais": [
+    "useAplicarRegraCreditoElisao",
+    "useRegrasCreditosElisao"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/tributario/oportunidades-elisao/regras-creditos/RegraCreditoFormDialog.tsx",
+   "exports": [
+    "RegraCreditoFormDialog"
+   ],
+   "export_default": null,
+   "linhas": 257,
+   "dominio": "pages/tributario",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/tributario/oportunidades-elisao/regras-creditos/RegrasCreditosTab.tsx",
+   "exports": [
+    "RegrasCreditosTab"
+   ],
+   "export_default": null,
+   "linhas": 218,
+   "dominio": "pages/tributario",
+   "hooks_locais": [
+    "useAuth",
+    "useRegrasCreditosElisao"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/pages/tributario/OportunidadesElisao.tsx",
    "exports": [
     "OportunidadesElisao"
    ],
    "export_default": "OportunidadesElisao",
-   "linhas": 156,
+   "linhas": 159,
    "dominio": "pages/tributario",
    "hooks_locais": [
     "useAllEmpresas",

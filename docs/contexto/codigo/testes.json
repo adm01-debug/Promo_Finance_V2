@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 903,
+ "total": 907,
  "por_tipo": {
   "contrato": 14,
   "e2e": 39,
   "pytest": 31,
-  "unit": 809
+  "unit": 813
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 608
+   "arquivos": 612
   },
   {
    "padrao": "outro",
@@ -2939,6 +2939,15 @@
    "linhas": 107,
    "testa": [
     "src/hooks/useAnomaliasDetectadas.ts"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useAplicarRegraCreditoElisao.test.tsx",
+   "tipo": "unit",
+   "linhas": 76,
+   "testa": [
+    "src/hooks/useRegrasCreditosElisao.ts"
    ],
    "casos": 2
   },
@@ -6278,6 +6287,24 @@
    "casos": 2
   },
   {
+   "arquivo": "src/lib/tributario/elisao/__tests__/regras-creditos-schema.test.ts",
+   "tipo": "unit",
+   "linhas": 122,
+   "testa": [
+    "src/lib/tributario/elisao/regras-creditos-schema.ts"
+   ],
+   "casos": 10
+  },
+  {
+   "arquivo": "src/lib/tributario/elisao/__tests__/regras-creditos.test.ts",
+   "tipo": "unit",
+   "linhas": 322,
+   "testa": [
+    "src/lib/tributario/elisao/regras-creditos.ts"
+   ],
+   "casos": 27
+  },
+  {
    "arquivo": "src/lib/tributario/obrigacoes/__tests__/calendario.test.ts",
    "tipo": "unit",
    "linhas": 450,
@@ -6799,6 +6826,18 @@
     "src/pages/tributario/oportunidades-elisao/CatalogoTab.tsx"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "src/pages/tributario/oportunidades-elisao/__tests__/RegrasCreditosTab.test.tsx",
+   "tipo": "unit",
+   "linhas": 206,
+   "testa": [
+    "src/components/ui/tabs.tsx",
+    "src/lib/tributario/elisao/regras-creditos-schema.ts",
+    "src/pages/tributario/oportunidades-elisao/regras-creditos/RegraAplicadaCredito.tsx",
+    "src/pages/tributario/oportunidades-elisao/regras-creditos/RegrasCreditosTab.tsx"
+   ],
+   "casos": 10
   },
   {
    "arquivo": "src/routes/__tests__/layoutRoutes.test.tsx",
@@ -8606,7 +8645,7 @@
   "src/components/ui/pagination.tsx": 1,
   "src/components/ui/query-boundary.tsx": 1,
   "src/components/ui/table.tsx": 1,
-  "src/components/ui/tabs.tsx": 5,
+  "src/components/ui/tabs.tsx": 6,
   "src/components/ui/tooltip.tsx": 18,
   "src/components/usuarios/ConviteUsuarioDialog.tsx": 1,
   "src/config/env.ts": 2,
@@ -8741,6 +8780,7 @@
   "src/hooks/useReformaTributaria.ts": 1,
   "src/hooks/useRegimesEspeciais.ts": 1,
   "src/hooks/useRegrasConciliacao.ts": 1,
+  "src/hooks/useRegrasCreditosElisao.ts": 1,
   "src/hooks/useReguaCobranca.ts": 3,
   "src/hooks/useRelatoriosData.ts": 2,
   "src/hooks/useRelatoriosTributariosAgendados.ts": 2,
@@ -8921,6 +8961,8 @@
   "src/lib/tributario/elisao/detectar-sudene-sudam.ts": 1,
   "src/lib/tributario/elisao/index.ts": 1,
   "src/lib/tributario/elisao/orquestrador-elisao.ts": 4,
+  "src/lib/tributario/elisao/regras-creditos-schema.ts": 2,
+  "src/lib/tributario/elisao/regras-creditos.ts": 1,
   "src/lib/tributario/elisao/types.ts": 5,
   "src/lib/tributario/fator-r.ts": 3,
   "src/lib/tributario/folha/fpas-terceiros.ts": 1,
@@ -9031,6 +9073,8 @@
   "src/pages/tributario/oportunidades-elisao/catalogo/CatalogoEstrategiasTab.tsx": 1,
   "src/pages/tributario/oportunidades-elisao/catalogo/catalogo-filtros.ts": 1,
   "src/pages/tributario/oportunidades-elisao/catalogo/catalogo-schema.ts": 2,
+  "src/pages/tributario/oportunidades-elisao/regras-creditos/RegraAplicadaCredito.tsx": 1,
+  "src/pages/tributario/oportunidades-elisao/regras-creditos/RegrasCreditosTab.tsx": 1,
   "src/routes/layoutRoutes.tsx": 1,
   "src/types/reforma-tributaria.ts": 1,
   "src/types/tipo-cobranca-rotulo.ts": 1,

@@ -11203,6 +11203,7 @@
    "redireciona": null,
    "hooks": [
     "useAllEmpresas",
+    "useAplicarRegraCreditoElisao",
     "useAtualizarEmpresa",
     "useAuth",
     "useContext",
@@ -11217,19 +11218,22 @@
     "useQuery",
     "useQueryClient",
     "useReativarEmpresa",
+    "useRegrasCreditosElisao",
     "useSpring",
     "useState",
     "useTransform"
    ],
    "hooks_locais": [
     "useAllEmpresas",
+    "useAplicarRegraCreditoElisao",
     "useAtualizarEmpresa",
     "useAuth",
     "useCriarEmpresa",
     "useEstrategiasElisaoCatalogoAdmin",
     "useExcluirEmpresa",
     "useOportunidadesElisao",
-    "useReativarEmpresa"
+    "useReativarEmpresa",
+    "useRegrasCreditosElisao"
    ],
    "tabelas": [
     "aliquotas_interestaduais",
@@ -11240,6 +11244,7 @@
     "cnaes",
     "elisao_alertas",
     "elisao_creditos_auditoria",
+    "elisao_regras_creditos",
     "elisao_tarefas_acionaveis",
     "empresas",
     "estrategias_elisao",
@@ -11268,7 +11273,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 107
+   "arquivos_puxados": 113
   },
   {
    "protegida": true,

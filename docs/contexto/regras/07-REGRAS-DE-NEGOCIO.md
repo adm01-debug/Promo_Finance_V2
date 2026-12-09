@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b001faa287` · branch `main` · 2026-12-09 14:34 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c12dfbcc16` · branch `main` · 2026-12-09 15:17 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1503,7 +1503,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `assinado` | compara | `src/components/documentos/AssinaturaDigital.tsx` |
 | `status` | `atencao` | compara | `src/lib/tributario/catalogos/saude.ts`<br>`src/pages/OrcamentoEvento.tsx`<br>`supabase/functions/verificar-conformidade-fiscal/index.ts` |
 | `status` | `atendida` | compara, escreve | `src/pages/CentroPrivacidadeLGPD.tsx`<br>`supabase/functions/processar-solicitacao-lgpd/escrita.ts` |
-| `status` | `ativas` | compara | `src/pages/tributario/oportunidades-elisao/catalogo/catalogo-filtros.ts` |
+| `status` | `ativas` | compara | `src/lib/tributario/elisao/regras-creditos.ts`<br>`src/pages/tributario/oportunidades-elisao/catalogo/catalogo-filtros.ts` |
 | `status` | `ativo` | compara, escreve | `src/components/cobranca/ParcelasAcordoDialog.tsx`<br>`src/components/contas-receber/DrawerDetailsTab.tsx`<br>`src/components/contratos/GestaoContratos.tsx`<br>`src/hooks/useAcordosParcelamento.ts`<br>`src/hooks/useAcordosParcelamento.types.ts`<br>… +3 |
 | `status` | `atrasada` | compara | `src/components/reforma-tributaria/ObrigacoesAcessorias.tsx` |
 | `status` | `atual` | compara, escreve | `src/components/aprovacoes/AprovacoesPendentesConteudo.tsx`<br>`src/components/aprovacoes/WorkflowVisualizer.tsx` |
@@ -1572,7 +1572,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `ignorado` | escreve | `src/hooks/useAuditoriaCompliance.ts` |
 | `status` | `igual` | compara | `src/components/analytics/BenchmarkingSetorial.tsx` |
 | `status` | `importado` | compara, escreve | `src/components/reforma-tributaria/ImportacaoXMLPanel.tsx`<br>`src/hooks/useImportacaoXMLNFe.ts` |
-| `status` | `inativas` | compara | `src/pages/tributario/oportunidades-elisao/catalogo/catalogo-filtros.ts` |
+| `status` | `inativas` | compara | `src/lib/tributario/elisao/regras-creditos.ts`<br>`src/pages/tributario/oportunidades-elisao/catalogo/catalogo-filtros.ts` |
 | `status` | `incluido` | compara, escreve | `src/components/cobranca/NegativacoesProtestosPanel.tsx` |
 | `status` | `indeferido` | compara | `src/hooks/usePerDcomp.ts` |
 | `status` | `investigando` | compara, escreve | `src/components/admin/AnomaliaDrillDownDrawer.tsx`<br>`src/components/admin/AnomaliasList.tsx`<br>`src/components/admin/anomalias-review-queue/useReviewQueue.ts`<br>`src/components/insights-ia/anomalia/AnomaliaHeader.tsx`<br>`src/hooks/useAnomaliasDetectadas.ts`<br>… +1 |
@@ -1626,7 +1626,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `saudavel` | compara | `src/lib/tributario/catalogos/saude.ts` |
 | `status` | `sem_alteracao` | compara | `src/components/admin/telemetry/CoberturaFiscalUFPanel.tsx` |
 | `status` | `sem_catalogo` | compara, escreve | `src/lib/tributario/ipi-iss/overlay-iss.ts`<br>`src/pages/tributario/IssSimulador.tsx` |
-| … +312 linhas — lista completa em `context.json` | | | |
+| … +313 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -1760,6 +1760,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | TipoCreditoOrigem | saldo_negativo \| pagamento_indevido \| retencao \| ressarcimento \| exportacao | `src/hooks/usePerDcomp.ts` |
 | SeveridadeAlerta | error \| warning \| info | `src/hooks/usePreValidacaoSped.ts` |
 | CHAVE_PADRAO_CCLASSTRIB | 'produto-cclasstrib-padrao' | `src/hooks/useProdutoCclasstribPadrao.ts` |
+| REGRAS_CREDITOS_KEY | 'elisao-regras-creditos' | `src/hooks/useRegrasCreditosElisao.ts` |
 | TipoRetencao | irrf \| csrf \| pis_cofins_csll \| inss \| iss \| cbs \| ibs | `src/hooks/useRetencoesFonte.ts` |
 | StatusRetencao | pendente \| recolhido \| compensado \| cancelado | `src/hooks/useRetencoesFonte.ts` |
 | SSOTipo | oidc \| saml | `src/hooks/useSSO.ts` |
@@ -1865,6 +1866,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | StatusFrescorRfb | ok \| atencao \| critico | `src/lib/tributario/catalogos/saude.ts` |
 | RegiaoBrasil | NORTE \| NORDESTE \| CENTRO_OESTE \| SUDESTE \| SUL | `src/lib/tributario/catalogos/types.ts` |
 | TributoDarf | IRPJ \| CSLL \| PIS \| COFINS \| IPI \| IRRF \| CSRF \| INSS_RETENCAO | `src/lib/tributario/darf/types.ts` |
+| TIPOS_CREDITO | 'ICMS', 'PIS_COFINS', 'IPI', 'IBS_CBS', 'OUTRO' | `src/lib/tributario/elisao/regras-creditos-schema.ts` |
+| EspecificidadeRegra | ncm_exato \| prefixo \| generica | `src/lib/tributario/elisao/regras-creditos.ts` |
 | RegimeAplicavel | simples \| presumido \| real | `src/lib/tributario/elisao/types.ts` |
 | RiscoElisao | baixo \| medio \| alto | `src/lib/tributario/elisao/types.ts` |
 | GrauRisco | leve \| medio \| grave | `src/lib/tributario/folha/types.ts` |
@@ -1929,10 +1932,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | FaseTransicao | 2026_teste \| 2027_cbs_plena \| 2028_cbs_plena \| 2029_transicao \| 2030_transicao \| 2031_transicao \| 2032_transicao \| 2033_pleno | `src/types/reforma-tributaria/enums.ts` |
 | CategoriaIS | bebidas_alcoolicas \| bebidas_acucaradas \| produtos_fumigenos \| veiculos \| embarcacoes_aeronaves \| minerios \| combustiveis_fosseis \| concursos_prognosticos | `src/types/reforma-tributaria/enums.ts` |
 | StatusCreditoTributario | disponivel \| utilizado \| compensado \| expirado \| estornado \| transferido | `src/types/reforma-tributaria/enums.ts` |
-| TipoOperacao | venda \| compra \| servico_prestado \| servico_tomado \| importacao \| exportacao | `src/types/reforma-tributaria/enums.ts` |
-| RegimeEspecial | zona_franca_manaus \| combustiveis \| servicos_financeiros \| imobiliario \| locacao_imovel | `src/types/reforma-tributaria/enums.ts` |
-| FonteConexao | bling_tokens \| bitrix_oauth_tokens | `supabase/functions/_shared/alertas-integracao.ts` |
-| … +35 linhas — lista completa em `context.json` | | |
+| … +38 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -4046,6 +4046,26 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
   return Math.round((v + Number.EPSILON) * 100) / 100;
   ```
+- **validarNcmExatoRegra(ncm: string)** — `src/lib/tributario/elisao/regras-creditos.ts`
+  ```
+  if (ncm.trim() === '') return null; if (!/^[\d.\s]+$/.test(ncm)) return 'NCM deve conter apenas dígitos (ex.: 3923.50.00)'; const d = soDigitos(ncm); if (d.length !== NCM_TAMANHO) return 'NCM deve ter 8 dígitos'; return null;
+  ```
+- **validarPrefixoNcmRegra(prefixo: string)** — `src/lib/tributario/elisao/regras-creditos.ts`
+  ```
+  if (prefixo.trim() === '') return null; if (!/^[\d.\s]+$/.test(prefixo)) return 'Prefixo deve conter apenas dígitos (ex.: 3923)'; const d = soDigitos(prefixo); if (d.length < PREFIXO_NCM_MIN || d.length > NCM_TAMANHO) { return `Prefixo deve ter de ${PREFIXO_NCM_MIN} a ${NCM_TAMANHO} dígitos`; } return null;
+  ```
+- **validarCstCsosnRegra(cst: string)** — `src/lib/tributario/elisao/regras-creditos.ts`
+  ```
+  const t = cst.trim(); if (t === '') return null; return /^\d{2,3}$/.test(t) ? null : 'CST deve ter 2 dígitos ou CSOSN 3 dígitos';
+  ```
+- **calcularCreditoRegra(valorBase: number, aliquota: number | null | undefined)** — `src/lib/tributario/elisao/regras-creditos.ts`
+  ```
+  if (aliquota === null || aliquota === undefined || !Number.isFinite(aliquota)) return null; if (!Number.isFinite(valorBase) || valorBase <= 0) return 0; return Math.round(((valorBase * aliquota) / 100 + Number.EPSILON) * 100) / 100;
+  ```
+- **aplicarRegraAoCredito(credito: CreditoParaRegra, regras: readonly RegraCreditoCalculavel[])** — `src/lib/tributario/elisao/regras-creditos.ts`
+  ```
+  const escolhida = selecionarRegra(regras, credito); if (!escolhida) return null; const { regra } = escolhida; const calculado = credito.valor_base > 0 ? calcularCreditoRegra(credito.valor_base, regra.aliquota) : null; return { regra_id: regra.id, metodologia_aplicada: regra.metodologia?.trim() || regra.nome, valor_credito_calculado: calculado, especificidade: escolhida.especificidade, };
+  ```
 - **arredondar(valor: number)** — `src/lib/tributario/folha/encargos.ts`
   ```
   Math.round(valor * 100) / 100;
@@ -4289,6 +4309,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 - **formatarValor(chave: string, valor: Json)** — `src/pages/tributario/oportunidades-elisao/catalogo/catalogo-schema.ts`
   ```
   if (typeof valor === 'boolean') return valor ? 'Sim' : 'Não'; if (typeof valor === 'number') { return chave === 'custo_estimado' || chave.includes('minim') ? valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) : valor.toLocaleString('pt-BR'); } if (Array.isArray(valor)) return valor.map((i) => String(i)).join(', '); return String(valor);
+  ```
+- **aplicarSugerida()** — `src/pages/tributario/oportunidades-elisao/regras-creditos/RegraAplicadaCredito.tsx`
+  ```
+  const aplicacao = aplicarRegraAoCredito(credito, ativas); if (aplicacao) aplicar.mutate({ id: credito.id, empresaId: credito.empresa_id, aplicacao });
   ```
 - **aplicarOrdemBeneficios(reducoes: number[])** — `src/types/reforma-tributaria/regimes.ts`
   ```
@@ -5132,6 +5156,9 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `ALIQUOTA_ECONOMIA_JCP` | `0.34` | `src/lib/tributario/elisao/detectar-jcp.ts` |
 | `ALIQUOTA_IRRF_JCP` | `0.15` | `src/lib/tributario/elisao/detectar-jcp.ts` |
 | `PL_MINIMO_JCP` | `100` | `src/lib/tributario/elisao/detectar-jcp.ts` |
+| `NCM_TAMANHO` | `8` | `src/lib/tributario/elisao/regras-creditos.ts` |
+| `PESO_NCM_EXATO` | `1000` | `src/lib/tributario/elisao/regras-creditos.ts` |
+| `PESO_CST` | `1` | `src/lib/tributario/elisao/regras-creditos.ts` |
 | `TJLP_ANUAL` | `0.0712` | `src/lib/tributario/elisao/types.ts` |
 | `SUBLIMITE_SIMPLES` | `3` | `src/lib/tributario/elisao/types.ts` |
 | `TETO_SIMPLES` | `4` | `src/lib/tributario/elisao/types.ts` |
@@ -5176,10 +5203,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `MESES_RECUPERACAO_RETROATIVA` | `60` | `src/lib/tributario/monofasico/grupos.ts` |
 | `LIMITE_SIMPLES` | `4800000` | `src/lib/tributario/motor/base.ts` |
 | `LIMITE_PRESUMIDO` | `78000000` | `src/lib/tributario/motor/base.ts` |
-| `MS_DIA` | `86` | `src/lib/tributario/obrigacoes/calendario.ts` |
-| `PESO_ENTREGUE` | `1` | `src/lib/tributario/obrigacoes/conformidade.ts` |
-| `PESO_ATRASADO` | `0.6` | `src/lib/tributario/obrigacoes/conformidade.ts` |
-| … +174 linhas — lista completa em `context.json` | | |
+| … +178 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5933,7 +5957,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | ; import { Separator } from  | `src/components/contabilidade/AuditoriaCFCPanel.tsx` |
 |              className= | `src/components/contabilidade/BalanceteTab.tsx` |
 | Nada para exportar. | `src/components/contabilidade/BalanceteTab.tsx` |
-| … +968 linhas — lista completa em `context.json` | |
+| … +973 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6014,7 +6038,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `financeiro` | `supabase/migrations/20261214001000_aposenta_rotulos_app_role.sql` |
 | `admin` | `supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql` |
 
-## K. Testes como especificação (6982 testes em 700 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7043 testes em 704 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6040,6 +6064,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/components/ui/__tests__/file-upload.test.tsx` | 35 | FileUpload — área de soltar · mostra o texto padrão, o limite de tamanho e os formatos aceitos · aceita texto de placeholder próprio · o clique na área abre o seletor de arquivos … |
 | `src/lib/__tests__/webauthn-regras.test.ts` | 35 | challenge WebAuthn: expiração e uso único · expira em minutos (5) a partir da emissão · aceita desafio do tipo e do dono corretos dentro da validade · recusa desafio vencido (inclusive no instante exato do vencimento) … |
 | `src/lib/financeiro/__tests__/divergencias-pendentes.test.ts` | 35 | origemDoExtrato · usa banco, agência e conta do arquivo como identidade · devolve null quando o arquivo não traz o número da conta · origemDaTransacao … |
+| `src/lib/tributario/elisao/__tests__/regras-creditos.test.ts` | 34 | normalização e validação de NCM/CST da regra · NCM exato: 8 dígitos, com ou sem máscara; curinga e inválido viram null · prefixo: 2 a 8 dígitos · mensagens de validação do formulário … |
 | `src/lib/tributario/__tests__/simulacoes-historico.test.ts` | 33 | sha256Hex · bate com os vetores de teste do NIST · trata UTF-8 multibyte · canonicalizar … |
 | `src/lib/tributario/catalogos/__tests__/repositorio.test.ts` | 33 | hojeIso e normalizarReferencia · hojeIso devolve a data local em ISO · entrada vazia, nula ou indefinida cai em hoje · ISO válido passa intacto, com espaços em volta aparados … |
 | `src/lib/cobranca/__tests__/reguaEtapas.test.ts` | 32 | descreverOffset · descreve antes, no dia e depois · somarDias / vencimentoAlvoHoje · soma dias atravessando mês e ano sem depender do fuso … |
@@ -6201,6 +6226,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/tributario/__tests__/catalogos-coerencia-ncm.test.ts` | 12 | coerência NCM — catálogo espelho · não acusa divergência quando o banco espelha a TIPI · catálogo vazio acusa todos os NCMs da TIPI como ausentes · coerência NCM — detecção de drift … |
 | `src/lib/tributario/__tests__/serie-comparativa.test.ts` | 12 | comparativo temporal — utilitários · formata rótulos do eixo e tolera lixo · gera dataKeys válidas e únicas · comparativo temporal — casos de borda … |
 | `src/lib/tributario/__tests__/simular-real.test.ts` | 12 | simularReal · sempre é elegível · IRPJ 15% sobre lucro + adicional 10% sobre excedente de R$ 240k · CSLL 9% sobre lucro … |
+| `src/lib/tributario/elisao/__tests__/regras-creditos-schema.test.ts` | 12 | criarRegraCreditoSchema · aceita regra mínima e converte vazios em null · código: obrigatório, formato e unicidade (sem diferenciar caixa) · alíquota deve estar entre 0 e 100 e aceita vírgula … |
+| `src/pages/tributario/oportunidades-elisao/__tests__/RegrasCreditosTab.test.tsx` | 12 | RegrasCreditosTab · lista as regras com NCM, CST, alíquota e status · busca filtra a lista · mostra estado de carregamento, erro e vazio … |
 | `supabase/functions/consulta-tributaria/index.test.ts` | 12 | somenteDigitos normaliza NCM e CNAE formatados · vigenteEm trata vigência aberta como válida · vigentes filtra registros fora da janela · prefixosHierarquicos gera do mais específico ao mais genérico … |
 | `supabase/functions/observabilidade-banco/index.test.ts` | 12 | sem papel admin: 403 e nenhum acesso ao repositório · GET é recusado com 405 · capturar_baseline devolve linhas capturadas · executar_rpc fora da lista permitida: 422 sem executar … |
 | `src/components/__tests__/GeoBlocksSection.test.tsx` | 11 | GeoBlocksSection · nomePais resolve código ISO e rejeita inválido · lista bloqueios com tipo, motivo e expiração · estado vazio … |
@@ -6315,10 +6342,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/__tests__/privacy-redact.test.ts` | 8 | redactPath · redige token de convite e contador no path · decodifica URL-encoding antes de redigir (?redirect=%2Fconvite%2F) · remove query e hash por completo (busca, CPF, magic link) … |
 | `src/lib/__tests__/route-contract.test.ts` | 8 | contrato rotas ↔ ROUTE_META ↔ paleta (N-168) · o parser enxerga as rotas do App e de src/routes · toda rota declarada tem ROUTE_META, salvo a allowlist · a allowlist não guarda rota removida nem rota que já ganhou metadado … |
 | `src/lib/__tests__/rt-snapshot-pre-correcao.test.ts` | 8 | RT Snapshot Baseline Pré-Correção (baseline histórica — não falhar CI) · Motor 1 — calcularTributosReforma (calcular-tributos.ts) · ano ${ano}: totalTributosNovos + totalTributosAntigos snapshot · Motor 2 — calcularReformaTributaria (calculadora/reforma-tributaria.ts) … |
-| `src/lib/__tests__/sped-generator.test.ts` | 8 | SPED Generator · gerarEFD_Contribuicoes · gera arquivo válido · validarArquivoSPED … |
-| `src/lib/arquitetura/__tests__/edge-functions-imports.test.ts` | 8 | Edge Functions — conformidade de imports Deno · encontra arquivos de função para auditar · usa uma única versão canônica de @supabase/supabase-js · não importa @supabase/supabase-js sem versão fixada … |
-| `src/lib/duplicidade/__tests__/bloqueios.test.ts` | 8 | status do bloqueio · status nulo ou desconhecido vale como aguardando revisão · rotula em PT-BR · só o bloqueio ativo pode ser resolvido … |
-| … +400 linhas — lista completa em `context.json` | | |
+| … +404 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6941,5 +6965,5 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | * Aprende uma regra de conciliação a partir de um match manual confirmado. | `src/hooks/useRegrasConciliacao.ts` |
 | Verifica se já existe regra com mesmo padrão; se sim, incrementa vezes_aplicada. | `src/hooks/useRegrasConciliacao.ts` |
 | Retorna a regra mais relevante, se houver. | `src/hooks/useRegrasConciliacao.ts` |
-| envio em diante (a edge reprograma com a mesma regra: | `src/hooks/useRelatoriosTributariosAgendados.ts` |
-| … +791 linhas — lista completa em `context.json` | |
+| (elisao_creditos_auditoria.regra_id) referencia a regra, então o caminho é desativar. | `src/hooks/useRegrasCreditosElisao.ts` |
+| … +803 linhas — lista completa em `context.json` | |

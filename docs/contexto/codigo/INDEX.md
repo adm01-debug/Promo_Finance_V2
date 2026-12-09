@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b001faa2879015a58555448ec970420fe319bbf6` (2026-12-09T14:12:22Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c12dfbcc16373d2e2d253a7682a1e7e6fc0ef0bf` (2026-12-09T14:50:11Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3073), SQL (1305), Markdown (245), JSON (102), JavaScript (100), Python (46), Shell (29), YAML (26)
+- linguagens: TypeScript (3083), SQL (1305), Markdown (245), JSON (102), JavaScript (100), Python (46), Shell (29), YAML (26)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,31 +34,31 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4987 |
-| arquivos_codigo | 3216 |
-| linhas_codigo | 557632 |
+| arquivos_total | 4997 |
+| arquivos_codigo | 3226 |
+| linhas_codigo | 559444 |
 | rotas | 133 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
 | itens_menu | 31 |
 | modulos | 139 |
-| componentes | 1076 |
-| hooks | 335 |
+| componentes | 1079 |
+| hooks | 336 |
 | edge_functions | 122 |
 | tabelas | 338 |
 | migrations | 1219 |
 | cron_jobs | 35 |
-| testes | 903 |
+| testes | 907 |
 | workflows | 20 |
 | scripts | 134 |
 | docs_md | 245 |
 
 ## Onde ficam as coisas
 - telas: src/pages (130)
-- componentes: src/components (851), src/pages (218), src/hooks (3)
-- hooks: src/hooks (297), src/components (28), src/pages (6)
-- servicos_logica: src/lib (322), scripts/graphify (7), src/integrations (3)
-- testes: co-localizado (__tests__) (608), outro (142), co-localizado (*.test) (105)
+- componentes: src/components (851), src/pages (221), src/hooks (3)
+- hooks: src/hooks (298), src/components (28), src/pages (6)
+- servicos_logica: src/lib (324), scripts/graphify (7), src/integrations (3)
+- testes: co-localizado (__tests__) (612), outro (142), co-localizado (*.test) (105)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/integrity (23), scripts/security (20), scripts/ci (19)
@@ -106,7 +106,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/tesouraria | 0 | 0 | 5 | 21 | 1 | 15 |
 | components/tributario | 0 | 0 | 78 | 65 | 13 | 49 |
 | components/ui | 0 | 0 | 93 | 17 | 0 | 3 |
-| hooks | 0 | 0 | 284 | 558 | 64 | 226 |
+| hooks | 0 | 0 | 285 | 560 | 64 | 227 |
 | hooks/bling | 0 | 0 | 11 | 40 | 2 | 9 |
 | hooks/financial | 0 | 0 | 13 | 36 | 1 | 17 |
 | lib | 0 | 0 | 91 | 15 | 4 | 11 |
@@ -120,7 +120,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | lib/sefaz-contingency | 0 | 0 | 6 | 0 | 0 | 0 |
 | lib/sefaz-simulator | 0 | 0 | 6 | 0 | 0 | 0 |
 | lib/transaction-matcher | 0 | 0 | 6 | 0 | 0 | 0 |
-| lib/tributario | 0 | 0 | 132 | 0 | 0 | 14 |
+| lib/tributario | 0 | 0 | 134 | 0 | 0 | 14 |
 | pages | 11 | 64 | 109 | 431 | 53 | 204 |
 | pages/admin | 0 | 15 | 24 | 148 | 17 | 82 |
 | pages/auth | 0 | 1 | 2 | 5 | 1 | 2 |
@@ -129,8 +129,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | pages/configuracoes | 0 | 4 | 14 | 6 | 0 | 7 |
 | pages/dev | 0 | 1 | 1 | 2 | 0 | 0 |
 | pages/organizacoes | 0 | 2 | 3 | 16 | 2 | 8 |
-| pages/tributario | 0 | 43 | 96 | 114 | 21 | 69 |
-| routes | 0 | 0 | 17 | 573 | 76 | 247 |
+| pages/tributario | 0 | 43 | 99 | 116 | 21 | 70 |
+| routes | 0 | 0 | 17 | 575 | 76 | 248 |
 | types/reforma-tributaria | 0 | 0 | 13 | 0 | 0 | 0 |
 
 ## Rotas (url → arquivo)
@@ -466,7 +466,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - env de integração (só nomes): ASAAS_API_KEY, ASAAS_WEBHOOK_TOKEN, BITRIX24_ACCESS_TOKEN, BITRIX24_CLIENT_ID, BITRIX24_CLIENT_SECRET, BLING_CLIENT_ID, BLING_CLIENT_SECRET, CHAMPIONS_CREDITO_CALLBACK_SECRET, CHAMPIONS_CREDITO_WEBHOOK_SECRET, CI_GATE_LOG_SECRET, CNPJA_API_KEY, CRON_DISPATCH_SECRET, EDGE_SENTRY_DSN, LOVABLE_API_KEY, MAPBOX_ACCESS_TOKEN, N8N_DISPATCH_SECRET, OPENAI_API_KEY, OPEN_FINANCE_CLIENT_ID, PROMO_EVENTOS_WEBHOOK_SECRETS, REGUA_CRON_SECRET, RESEND_API_KEY, RESEND_FROM, SEFAZ_CRON_SECRET, SENTRY_DSN, SENTRY_ENVIRONMENT, SLACK_WEBHOOK_URL, SUPABASE_JWT_SECRET, TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_FROM, VITE_BLING_CLIENT_ID, VITE_SENTRY_DSN, WEBHOOK_AUTH_LEGADO, ZENVIA_TOKEN
 
 ## Permissões / papéis
-- papéis no código: admin (46), alert (41), status (27), user (24), system (19), financeiro (15), visualizador (9), list (8), presentation (8), dialog (6), AMBOS (5), ORIGEM (5), assistant (5), group (4), img (4), progressbar (4), region (4), DESTINO (3), anon (3), authenticated (3), button (3), combobox (3), contador_readonly (3), manager (3), operacional (3), RESPONSAVEL (2), MEMBRO (1), admins (1), agent (1), checkbox (1), cliente (1), contador (1), editor (1), link (1), listitem (1), note (1), papel_inexistente (1), radiogroup (1), root (1), separator (1), service_role (1), sup (1), tool (1), treeitem (1)
+- papéis no código: admin (46), alert (43), status (28), user (24), system (19), financeiro (15), visualizador (9), list (8), presentation (8), dialog (6), AMBOS (5), ORIGEM (5), assistant (5), group (4), img (4), progressbar (4), region (4), DESTINO (3), anon (3), authenticated (3), button (3), combobox (3), contador_readonly (3), manager (3), operacional (3), RESPONSAVEL (2), MEMBRO (1), admins (1), agent (1), checkbox (1), cliente (1), contador (1), editor (1), link (1), listitem (1), note (1), papel_inexistente (1), radiogroup (1), root (1), separator (1), service_role (1), sup (1), tool (1), treeitem (1)
 - enums de papel: app_role: admin|financeiro|operacional|visualizador|financeiro|operacional|visualizador|financeiro|operacional|visualizador|contador|viewer|manager|operator|viewer; org_papel: RESPONSAVEL|ADMIN|MEMBRO|LEITOR
 - guards: src/components/auth/EmpresaGuard.tsx, src/components/auth/ProtectedRoute.tsx, src/components/navigation/UnsavedGuardProvider.tsx, src/routes/layoutRoutes.tsx · rotas protegidas: 123 · públicas: /__especimes, /*, /auth, /auth/corporate, /contador/:token, /convite/:token, /design-system-debug, /reset-password, /status, /theme-diagnostics
 - feature flags: ENABLE_AUTHENTICATED_VISUAL_SNAPSHOTS, ENABLE_PRODUCTION_SIMULATION_AUDIT, FEATURE_X, nova-tela, novo-inbox
@@ -492,12 +492,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. Neste repo NÃO execute `graphify update .` (proibido por AGENTS.md, seção Graphify). O fluxo autorizado é o piloto: `npm run graphify:pilot`, ou `npm run graphify:analyze -- --profile NOME` (revise antes com `npm run graphify:inventory -- --profile NOME`). Resultados privados em graphify-out/piloto-*/; consulte apenas grafo cuja evidencia.json tenha piloto validado e hashes compatíveis com os arquivos atuais.
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- scripts/integrity/baseline/schema-counts.json (26)
+- scripts/integrity/baseline/schema-counts.json (25)
 - docs/qa/05-PROGRESSO.md (24)
-- scripts/integrity/baseline/expected-policies.json (20)
 - bun.lock (19)
+- scripts/integrity/baseline/expected-policies.json (19)
 - package.json (18)
-- supabase/config.toml (13)
+- supabase/config.toml (12)
 - supabase/functions/_shared/contract-coverage_test.ts (10)
 - src/pages/AdminTelemetria.tsx (9)
 - supabase/functions/_shared/testing/contracts.registry.ts (9)
@@ -505,8 +505,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - env.manifest.json (8)
 - src/App.tsx (8)
 - supabase/functions/n8n-callback/index.ts (8)
-- scripts/integrity/baseline/expected-crons.json (7)
 - scripts/security/test-privilege-baseline.sql (7)
+- src/components/layout/sidebar/SidebarNavGroups.tsx (7)
 
 ## Workflows
 - `actionlint.yml` — Workflow Linter (actionlint + zizmor) (pull_request, push, workflow_dispatch)
@@ -669,6 +669,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-09 `c12dfbc` feat: cadastro das regras de crédito de elisão fiscal (#860)
 - 2026-12-09 `b001faa` feat: histórico de sessões de conciliação com detalhe e desfazer (#859)
 - 2026-12-09 `9541d9f` feat: eventos de webhook, mapeamento de etapas e status real do Bitrix24 (#862)
 - 2026-12-09 `78b74e2` fix(auth): troca de empresa no commit do login não se perde (E-032) (#871)
@@ -683,7 +684,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `9a849b3` feat: editor de etapas da régua de cobrança com histórico (#857)
 - 2026-12-09 `28868a2` fix(gate26): baseline de schema reflete as 9 migrations aplicadas em producao (functions 269, indexes 872) (#866)
 - 2026-12-09 `6dda8a5` fix(a11y): login respeita reduzir movimento e remove stub de background sync do service worker (#851)
-- 2026-12-09 `15044e5` fix(asaas): cancelar boleto tambem no Asaas e validar split na criacao de cobranca (#849)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

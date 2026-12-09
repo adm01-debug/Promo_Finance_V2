@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b001faa2879015a58555448ec970420fe319bbf6",
+  "commit": "c12dfbcc16373d2e2d253a7682a1e7e6fc0ef0bf",
   "branch": "main",
-  "data_commit": "2026-12-09T14:12:22Z",
+  "data_commit": "2026-12-09T14:50:11Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "c12dfbc",
+    "data": "2026-12-09",
+    "assunto": "feat: cadastro das regras de crédito de elisão fiscal (#860)"
+   },
    {
     "sha": "b001faa",
     "data": "2026-12-09",
@@ -126,34 +131,29 @@
     "sha": "2d1ea6a",
     "data": "2026-12-08",
     "assunto": "fix(migrations): retira versao duplicada 20261201160000 do caminho aplicado (#840)"
-   },
-   {
-    "sha": "814c0ea",
-    "data": "2026-12-08",
-    "assunto": "feat: resgate da #807 — 76 migrations, RLS, outbox e correcoes de CI (#838)"
    }
   ],
-  "arquivos_mudados_7d": 963,
+  "arquivos_mudados_7d": 971,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
-    "mudancas": 266
-   },
-   {
-    "pasta": "supabase/functions/_shared",
-    "mudancas": 191
+    "mudancas": 265
    },
    {
     "pasta": "src/components/contabilidade",
     "mudancas": 189
    },
    {
+    "pasta": "supabase/functions/_shared",
+    "mudancas": 188
+   },
+   {
     "pasta": "src/pages/tributario",
-    "mudancas": 180
+    "mudancas": 186
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 174
+    "mudancas": 173
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 126
+    "mudancas": 123
    },
    {
     "pasta": "src/components/tributario",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/components/reforma-tributaria",
-    "mudancas": 112
+    "mudancas": 104
    },
    {
     "pasta": "src/components/contas-receber",
@@ -184,12 +184,12 @@
     "mudancas": 75
    },
    {
-    "pasta": "scripts/integrity/baseline",
-    "mudancas": 62
+    "pasta": "src/components/nfe",
+    "mudancas": 60
    },
    {
-    "pasta": "src/components/nfe",
-    "mudancas": 62
+    "pasta": "scripts/integrity/baseline",
+    "mudancas": 59
    },
    {
     "pasta": "src/pages/admin",
@@ -199,18 +199,18 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
-    "mudancas": 26
+    "mudancas": 25
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
     "mudancas": 24
    },
    {
-    "arquivo": "scripts/integrity/baseline/expected-policies.json",
-    "mudancas": 20
+    "arquivo": "bun.lock",
+    "mudancas": 19
    },
    {
-    "arquivo": "bun.lock",
+    "arquivo": "scripts/integrity/baseline/expected-policies.json",
     "mudancas": 19
    },
    {
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "supabase/config.toml",
-    "mudancas": 13
+    "mudancas": 12
    },
    {
     "arquivo": "supabase/functions/_shared/contract-coverage_test.ts",
@@ -250,19 +250,11 @@
     "mudancas": 8
    },
    {
-    "arquivo": "scripts/integrity/baseline/expected-crons.json",
-    "mudancas": 7
-   },
-   {
     "arquivo": "scripts/security/test-privilege-baseline.sql",
     "mudancas": 7
    },
    {
     "arquivo": "src/components/layout/sidebar/SidebarNavGroups.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 7
    },
    {
@@ -286,7 +278,7 @@
     "mudancas": 6
    },
    {
-    "arquivo": "docs/receitafederal/PLANO_CONFORMIDADE_RT_RECEITAFEDERAL_100_ETAPAS.md",
+    "arquivo": "scripts/integrity/baseline/expected-crons.json",
     "mudancas": 6
    },
    {
@@ -295,6 +287,14 @@
    },
    {
     "arquivo": "src/components/auth/ProtectedRoute.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/components/layout/Header.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/hooks/useAcordosParcelamento.ts",
     "mudancas": 6
    }
   ],
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4987,
-  "arquivos_codigo": 3216,
-  "linhas_codigo": 557632,
+  "arquivos_total": 4997,
+  "arquivos_codigo": 3226,
+  "linhas_codigo": 559444,
   "rotas": 133,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
   "modulos": 139,
-  "componentes": 1076,
-  "hooks": 335,
+  "componentes": 1079,
+  "hooks": 336,
   "edge_functions": 122,
   "tabelas": 338,
   "migrations": 1219,
   "cron_jobs": 35,
-  "testes": 903,
+  "testes": 907,
   "workflows": 20,
   "scripts": 134,
   "docs_md": 245
@@ -707,8 +707,8 @@
    "linhas": 712
   },
   "src/hooks": {
-   "arquivos": 456,
-   "linhas": 66028
+   "arquivos": 458,
+   "linhas": 66232
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -719,16 +719,16 @@
    "linhas": 20884
   },
   "src/lib": {
-   "arquivos": 569,
-   "linhas": 80001
+   "arquivos": 573,
+   "linhas": 80857
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 68
   },
   "src/pages": {
-   "arquivos": 318,
-   "linhas": 52550
+   "arquivos": 322,
+   "linhas": 53302
   },
   "src/routes": {
    "arquivos": 19,

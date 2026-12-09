@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 343,
+ "total": 345,
  "por_camada": {
   "config": 2,
   "contexts": 1,
   "integrations": 3,
-  "lib": 322,
+  "lib": 324,
   "python": 15
  },
  "arquivos": [
@@ -793,7 +793,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 365,
+   "usado_por": 366,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
@@ -873,7 +873,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 54,
+   "usado_por": 55,
    "usado_por_modulos": [
     "components/admin",
     "components/centros-custo",
@@ -7907,6 +7907,91 @@
     "lib/tributario"
    ],
    "coberto_por_testes": 4,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/tributario/elisao/regras-creditos-schema.ts",
+   "camada": "lib",
+   "exports": [
+    "FORM_REGRA_VAZIO",
+    "RegraCreditoFormSaida",
+    "RegraCreditoFormValues",
+    "RegraCreditoInsert",
+    "RegraCreditoRow",
+    "TIPOS_CREDITO",
+    "TIPO_CREDITO_LABEL",
+    "criarRegraCreditoSchema",
+    "descreverNcmRegra",
+    "formParaPayloadRegra",
+    "regraParaForm",
+    "rotuloTipoCredito"
+   ],
+   "export_default": null,
+   "linhas": 184,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "zod"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "hooks",
+    "pages/tributario"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/tributario/elisao/regras-creditos.ts",
+   "camada": "lib",
+   "exports": [
+    "AplicacaoRegraCredito",
+    "CreditoParaRegra",
+    "EspecificidadeRegra",
+    "FILTROS_REGRAS_INICIAIS",
+    "FiltrosRegrasCredito",
+    "ItemCredito",
+    "NCM_TAMANHO",
+    "PREFIXO_NCM_MIN",
+    "RegraCreditoCalculavel",
+    "RegraCreditoCasavel",
+    "RegraCreditoFiltravel",
+    "RegraSelecionada",
+    "aplicarRegraAoCredito",
+    "calcularCreditoRegra",
+    "casarRegraComItem",
+    "filtrarRegrasCredito",
+    "normalizarNcmRegra",
+    "normalizarPrefixoNcm",
+    "regrasQueCasam",
+    "selecionarRegra",
+    "soDigitos",
+    "validarCstCsosnRegra",
+    "validarNcmExatoRegra",
+    "validarPrefixoNcmRegra"
+   ],
+   "export_default": null,
+   "linhas": 228,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 4,
+   "usado_por_modulos": [
+    "hooks",
+    "lib/tributario",
+    "pages/tributario"
+   ],
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {

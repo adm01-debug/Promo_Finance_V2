@@ -8698,6 +8698,11 @@
   "src/hooks/useRegrasConciliacao.ts": [
    "src/integrations/supabase/client.ts"
   ],
+  "src/hooks/useRegrasCreditosElisao.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/tributario/elisao/regras-creditos-schema.ts",
+   "src/lib/tributario/elisao/regras-creditos.ts"
+  ],
   "src/hooks/useReguaCobranca.ts": [
    "src/integrations/supabase/client.ts"
   ],
@@ -9596,6 +9601,10 @@
    "src/lib/tributario/elisao/detectar-subvencao-icms.ts",
    "src/lib/tributario/elisao/detectar-sudene-sudam.ts",
    "src/lib/tributario/elisao/types.ts"
+  ],
+  "src/lib/tributario/elisao/regras-creditos-schema.ts": [
+   "src/integrations/supabase/types.ts",
+   "src/lib/tributario/elisao/regras-creditos.ts"
   ],
   "src/lib/tributario/encargos-folha.ts": [
    "src/lib/tributario/shared-logic.ts"
@@ -12069,7 +12078,8 @@
    "src/pages/tributario/oportunidades-elisao/ContextoForm.tsx",
    "src/pages/tributario/oportunidades-elisao/HistoricoTab.tsx",
    "src/pages/tributario/oportunidades-elisao/KpisCards.tsx",
-   "src/pages/tributario/oportunidades-elisao/catalogo/CatalogoEstrategiasTab.tsx"
+   "src/pages/tributario/oportunidades-elisao/catalogo/CatalogoEstrategiasTab.tsx",
+   "src/pages/tributario/oportunidades-elisao/regras-creditos/RegrasCreditosTab.tsx"
   ],
   "src/pages/tributario/PerDcomp.tsx": [
    "src/components/layout/PageHeader.tsx",
@@ -12341,7 +12351,8 @@
    "src/integrations/supabase/types.ts",
    "src/lib/formatters.ts",
    "src/lib/open-external.ts",
-   "src/lib/tributario/relatorio-pdf.ts"
+   "src/lib/tributario/relatorio-pdf.ts",
+   "src/pages/tributario/oportunidades-elisao/regras-creditos/RegraAplicadaCredito.tsx"
   ],
   "src/pages/tributario/oportunidades-elisao/CatalogoTab.tsx": [
    "src/components/ui/alert.tsx",
@@ -12425,6 +12436,34 @@
   ],
   "src/pages/tributario/oportunidades-elisao/constants.ts": [
    "src/lib/tributario/elisao/index.ts"
+  ],
+  "src/pages/tributario/oportunidades-elisao/regras-creditos/RegraAplicadaCredito.tsx": [
+   "src/components/ui/button.tsx",
+   "src/hooks/useRegrasCreditosElisao.ts",
+   "src/lib/tributario/elisao/regras-creditos.ts"
+  ],
+  "src/pages/tributario/oportunidades-elisao/regras-creditos/RegraCreditoFormDialog.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/select.tsx",
+   "src/components/ui/switch.tsx",
+   "src/components/ui/textarea.tsx",
+   "src/lib/tributario/elisao/regras-creditos-schema.ts"
+  ],
+  "src/pages/tributario/oportunidades-elisao/regras-creditos/RegrasCreditosTab.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/select.tsx",
+   "src/components/ui/table.tsx",
+   "src/components/ui/tabs.tsx",
+   "src/hooks/useAuth.tsx",
+   "src/hooks/useRegrasCreditosElisao.ts",
+   "src/lib/tributario/elisao/regras-creditos-schema.ts",
+   "src/lib/tributario/elisao/regras-creditos.ts",
+   "src/pages/tributario/oportunidades-elisao/regras-creditos/RegraCreditoFormDialog.tsx"
   ],
   "src/routes/adminPages.ts": [
    "src/pages/AdminEdgeHealth.tsx",

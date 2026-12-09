@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b001faa2879015a58555448ec970420fe319bbf6",
+  "sha": "c12dfbcc16373d2e2d253a7682a1e7e6fc0ef0bf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-09 14:34 UTC",
-  "files_total": 5021,
-  "code_files": 4522,
-  "code_lines": 646869
+  "generated_at": "2026-12-09 15:17 UTC",
+  "files_total": 5031,
+  "code_files": 4532,
+  "code_lines": 648691
  },
  "version": "1.3.2",
- "facts_hash": "5d75112fb807dabd",
+ "facts_hash": "828f4c7dc8d10b69",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -341,8 +341,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1661,
-   ".tsx": 1411,
+   ".ts": 1666,
+   ".tsx": 1416,
    ".sql": 1305,
    ".mjs": 83,
    ".py": 46,
@@ -78160,6 +78160,14 @@
     "file": "src/hooks/useRegrasAlerta.ts"
    },
    {
+    "name": "useRegrasCreditosElisao",
+    "file": "src/hooks/useRegrasCreditosElisao.ts"
+   },
+   {
+    "name": "useAplicarRegraCreditoElisao",
+    "file": "src/hooks/useRegrasCreditosElisao.ts"
+   },
+   {
     "name": "useReguaCobranca",
     "file": "src/hooks/useReguaCobranca.ts"
    },
@@ -80111,8 +80119,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 456,
-   "lines": 66484,
+   "files": 458,
+   "lines": 66690,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -80172,6 +80180,7 @@
     "divergencias_conciliacao",
     "elisao_alertas",
     "elisao_creditos_auditoria",
+    "elisao_regras_creditos",
     "elisao_tarefas_acionaveis",
     "empresas",
     "empresas_certificados",
@@ -80494,8 +80503,8 @@
   },
   {
    "module": "src/lib",
-   "files": 569,
-   "lines": 80570,
+   "files": 573,
+   "lines": 81430,
    "tables": [
     "a",
     "aliquotas_interestaduais",
@@ -80702,8 +80711,8 @@
   },
   {
    "module": "src/pages",
-   "files": 318,
-   "lines": 52868,
+   "files": 322,
+   "lines": 53624,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -82537,7 +82546,19 @@
      "src/hooks/useOportunidadesElisao.ts"
     ],
     "update": [
-     "src/hooks/useOportunidadesElisao.ts"
+     "src/hooks/useOportunidadesElisao.ts",
+     "src/hooks/useRegrasCreditosElisao.ts"
+    ]
+   },
+   "elisao_regras_creditos": {
+    "select": [
+     "src/hooks/useRegrasCreditosElisao.ts"
+    ],
+    "insert": [
+     "src/hooks/useRegrasCreditosElisao.ts"
+    ],
+    "update": [
+     "src/hooks/useRegrasCreditosElisao.ts"
     ]
    },
    "elisao_simulacoes_regime": {
@@ -85127,6 +85148,9 @@
     "empresa_id",
     "id"
    ],
+   "elisao_regras_creditos": [
+    "id"
+   ],
    "elisao_simulacoes_regime": [
     "empresa_id"
    ],
@@ -87518,7 +87542,6 @@
    "cnpja_rate_limit",
    "dispositivos_conhecidos",
    "drivers",
-   "elisao_regras_creditos",
    "email_verifications",
    "evento_destinos",
    "evento_inbox",
@@ -90215,6 +90238,11 @@
     "values": "'produto-cclasstrib-padrao'"
    },
    {
+    "file": "src/hooks/useRegrasCreditosElisao.ts",
+    "name": "REGRAS_CREDITOS_KEY",
+    "values": "'elisao-regras-creditos'"
+   },
+   {
     "file": "src/hooks/useRetencoesFonte.ts",
     "name": "TipoRetencao",
     "values": "irrf | csrf | pis_cofins_csll | inss | iss | cbs | ibs"
@@ -90738,6 +90766,16 @@
     "file": "src/lib/tributario/darf/types.ts",
     "name": "TributoDarf",
     "values": "IRPJ | CSLL | PIS | COFINS | IPI | IRRF | CSRF | INSS_RETENCAO"
+   },
+   {
+    "file": "src/lib/tributario/elisao/regras-creditos-schema.ts",
+    "name": "TIPOS_CREDITO",
+    "values": "'ICMS', 'PIS_COFINS', 'IPI', 'IBS_CBS', 'OUTRO'"
+   },
+   {
+    "file": "src/lib/tributario/elisao/regras-creditos.ts",
+    "name": "EspecificidadeRegra",
+    "values": "ncm_exato | prefixo | generica"
    },
    {
     "file": "src/lib/tributario/elisao/types.ts",
@@ -94516,6 +94554,18 @@
     "msg": "A regra não foi criada."
    },
    {
+    "file": "src/hooks/useRegrasCreditosElisao.ts",
+    "msg": "${prefixo}: ${mensagemErro(error)}"
+   },
+   {
+    "file": "src/hooks/useRegrasCreditosElisao.ts",
+    "msg": "Crédito já decidido ou não encontrado."
+   },
+   {
+    "file": "src/hooks/useRegrasCreditosElisao.ts",
+    "msg": "Erro ao aplicar regra: ${e.message}"
+   },
+   {
     "file": "src/hooks/useReguaCobranca.ts",
     "msg": "Erro ao confirmar envio: ${e.message}"
    },
@@ -95545,6 +95595,14 @@
    },
    {
     "file": "src/pages/tributario/oportunidades-elisao/catalogo/EstrategiaFormDialog.tsx",
+    "msg": " className="
+   },
+   {
+    "file": "src/pages/tributario/oportunidades-elisao/regras-creditos/RegraCreditoFormDialog.tsx",
+    "msg": " className="
+   },
+   {
+    "file": "src/pages/tributario/oportunidades-elisao/regras-creditos/RegrasCreditosTab.tsx",
     "msg": " className="
    },
    {
@@ -97820,6 +97878,18 @@
     "text": "Retorna a regra mais relevante, se houver."
    },
    {
+    "file": "src/hooks/useRegrasCreditosElisao.ts",
+    "text": "(elisao_creditos_auditoria.regra_id) referencia a regra, então o caminho é desativar."
+   },
+   {
+    "file": "src/hooks/useRegrasCreditosElisao.ts",
+    "text": "A auditoria embute a regra (regra:elisao_regras_creditos(*)): recarrega junto."
+   },
+   {
+    "file": "src/hooks/useRegrasCreditosElisao.ts",
+    "text": "* Grava na auditoria a regra do catálogo aplicada ao crédito (regra, metodologia e valor). */"
+   },
+   {
     "file": "src/hooks/useRelatoriosTributariosAgendados.ts",
     "text": "envio em diante (a edge reprograma com a mesma regra:"
    },
@@ -99028,6 +99098,34 @@
     "text": "* O benefício alcança apenas o **lucro da exploração** do empreendimento"
    },
    {
+    "file": "src/lib/tributario/elisao/regras-creditos-schema.ts",
+    "text": "Formulário e validação do cadastro de regras de crédito (public.elisao_regras_creditos)."
+   },
+   {
+    "file": "src/lib/tributario/elisao/regras-creditos-schema.ts",
+    "text": "* NCM da regra para exibição: exato, prefixo ou \"Qualquer NCM\". */"
+   },
+   {
+    "file": "src/lib/tributario/elisao/regras-creditos.ts",
+    "text": "Regras de crédito tributário (public.elisao_regras_creditos): casamento regra x item,"
+   },
+   {
+    "file": "src/lib/tributario/elisao/regras-creditos.ts",
+    "text": "* Decide se a regra casa com o item e quão específica é. Regra inativa nunca casa."
+   },
+   {
+    "file": "src/lib/tributario/elisao/regras-creditos.ts",
+    "text": "Quando a regra exige CST/CSOSN e o item não o informa, não casa (não se presume)."
+   },
+   {
+    "file": "src/lib/tributario/elisao/regras-creditos.ts",
+    "text": "* A regra mais específica que casa com o item, ou `null` quando nenhuma casa. */"
+   },
+   {
+    "file": "src/lib/tributario/elisao/regras-creditos.ts",
+    "text": "* O que gravar na auditoria ao aplicar o catálogo a um crédito: a regra escolhida, a"
+   },
+   {
     "file": "src/lib/tributario/elisao/types.ts",
     "text": "* Prazo prescricional para repetição/compensação de indébito (CTN art. 168). */"
    },
@@ -99502,6 +99600,14 @@
    {
     "file": "src/pages/tributario/oportunidades-elisao/constants.ts",
     "text": "nenhum dos 8 códigos do catálogo aparece em src/. Apenas duas estratégias têm"
+   },
+   {
+    "file": "src/pages/tributario/oportunidades-elisao/regras-creditos/RegraAplicadaCredito.tsx",
+    "text": "* Mostra a regra do catálogo registrada na auditoria do crédito e, enquanto o crédito"
+   },
+   {
+    "file": "src/pages/tributario/oportunidades-elisao/regras-creditos/RegraAplicadaCredito.tsx",
+    "text": "não foi decidido, oferece aplicar a regra ativa mais específica para o NCM/CST dele."
    },
    {
     "file": "supabase/functions/fuzz_test.ts",
@@ -117042,6 +117148,21 @@
     "value": "100"
    },
    {
+    "file": "src/lib/tributario/elisao/regras-creditos.ts",
+    "name": "NCM_TAMANHO",
+    "value": "8"
+   },
+   {
+    "file": "src/lib/tributario/elisao/regras-creditos.ts",
+    "name": "PESO_NCM_EXATO",
+    "value": "1000"
+   },
+   {
+    "file": "src/lib/tributario/elisao/regras-creditos.ts",
+    "name": "PESO_CST",
+    "value": "1"
+   },
+   {
     "file": "src/lib/tributario/elisao/types.ts",
     "name": "TJLP_ANUAL",
     "value": "0.0712"
@@ -117410,6 +117531,11 @@
     "file": "src/pages/tributario/oportunidades-elisao/catalogo/EstrategiaFormDialog.tsx",
     "name": "SEM_CATEGORIA",
     "value": "'__nenhuma__'"
+   },
+   {
+    "file": "src/pages/tributario/oportunidades-elisao/regras-creditos/RegraCreditoFormDialog.tsx",
+    "name": "SEM_TIPO",
+    "value": "'__nenhum__'"
    },
    {
     "file": "supabase/functions/_shared/auth-guard.ts",
@@ -129292,6 +129418,48 @@
     "kind": "compara"
    },
    {
+    "file": "src/lib/tributario/elisao/regras-creditos.ts",
+    "field": "status",
+    "value": "todos",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/tributario/elisao/regras-creditos.ts",
+    "field": "tipo",
+    "value": "todos",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/tributario/elisao/regras-creditos.ts",
+    "field": "status",
+    "value": "ativas",
+    "kind": "compara"
+   },
+   {
+    "file": "src/lib/tributario/elisao/regras-creditos.ts",
+    "field": "status",
+    "value": "inativas",
+    "kind": "compara"
+   },
+   {
+    "file": "src/lib/tributario/elisao/regras-creditos.ts",
+    "field": "tipo",
+    "value": "sem",
+    "kind": "compara"
+   },
+   {
+    "file": "src/lib/tributario/elisao/regras-creditos.ts",
+    "field": "tipo",
+    "value": "todos",
+    "kind": "compara"
+   },
+   {
+    "file": "src/lib/tributario/elisao/regras-creditos.ts",
+    "field": "tipo",
+    "value": "sem",
+    "kind": "compara"
+   },
+   {
     "file": "src/lib/tributario/icms/overlay-mva.ts",
     "field": "situacao",
     "value": "isenta",
@@ -136638,6 +136806,36 @@
     "body": "return Math.round((v + Number.EPSILON) * 100) / 100;"
    },
    {
+    "file": "src/lib/tributario/elisao/regras-creditos.ts",
+    "name": "validarNcmExatoRegra",
+    "params": "ncm: string",
+    "body": "if (ncm.trim() === '') return null; if (!/^[\\d.\\s]+$/.test(ncm)) return 'NCM deve conter apenas dígitos (ex.: 3923.50.00)'; const d = soDigitos(ncm); if (d.length !== NCM_TAMANHO) return 'NCM deve ter 8 dígitos'; return null;"
+   },
+   {
+    "file": "src/lib/tributario/elisao/regras-creditos.ts",
+    "name": "validarPrefixoNcmRegra",
+    "params": "prefixo: string",
+    "body": "if (prefixo.trim() === '') return null; if (!/^[\\d.\\s]+$/.test(prefixo)) return 'Prefixo deve conter apenas dígitos (ex.: 3923)'; const d = soDigitos(prefixo); if (d.length < PREFIXO_NCM_MIN || d.length > NCM_TAMANHO) { return `Prefixo deve ter de ${PREFIXO_NCM_MIN} a ${NCM_TAMANHO} dígitos`; } return null;"
+   },
+   {
+    "file": "src/lib/tributario/elisao/regras-creditos.ts",
+    "name": "validarCstCsosnRegra",
+    "params": "cst: string",
+    "body": "const t = cst.trim(); if (t === '') return null; return /^\\d{2,3}$/.test(t) ? null : 'CST deve ter 2 dígitos ou CSOSN 3 dígitos';"
+   },
+   {
+    "file": "src/lib/tributario/elisao/regras-creditos.ts",
+    "name": "calcularCreditoRegra",
+    "params": "valorBase: number, aliquota: number | null | undefined",
+    "body": "if (aliquota === null || aliquota === undefined || !Number.isFinite(aliquota)) return null; if (!Number.isFinite(valorBase) || valorBase <= 0) return 0; return Math.round(((valorBase * aliquota) / 100 + Number.EPSILON) * 100) / 100;"
+   },
+   {
+    "file": "src/lib/tributario/elisao/regras-creditos.ts",
+    "name": "aplicarRegraAoCredito",
+    "params": "credito: CreditoParaRegra, regras: readonly RegraCreditoCalculavel[]",
+    "body": "const escolhida = selecionarRegra(regras, credito); if (!escolhida) return null; const { regra } = escolhida; const calculado = credito.valor_base > 0 ? calcularCreditoRegra(credito.valor_base, regra.aliquota) : null; return { regra_id: regra.id, metodologia_aplicada: regra.metodologia?.trim() || regra.nome, valor_credito_calculado: calculado, especificidade: escolhida.especificidade, };"
+   },
+   {
     "file": "src/lib/tributario/folha/encargos.ts",
     "name": "arredondar",
     "params": "valor: number",
@@ -137002,6 +137200,12 @@
     "name": "formatarValor",
     "params": "chave: string, valor: Json",
     "body": "if (typeof valor === 'boolean') return valor ? 'Sim' : 'Não'; if (typeof valor === 'number') { return chave === 'custo_estimado' || chave.includes('minim') ? valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) : valor.toLocaleString('pt-BR'); } if (Array.isArray(valor)) return valor.map((i) => String(i)).join(', '); return String(valor);"
+   },
+   {
+    "file": "src/pages/tributario/oportunidades-elisao/regras-creditos/RegraAplicadaCredito.tsx",
+    "name": "aplicarSugerida",
+    "params": "",
+    "body": "const aplicacao = aplicarRegraAoCredito(credito, ativas); if (aplicacao) aplicar.mutate({ id: credito.id, empresaId: credito.empresa_id, aplicacao });"
    },
    {
     "file": "src/types/reforma-tributaria/regimes.ts",
@@ -148014,6 +148218,18 @@
    {
     "file": "src/hooks/__tests__/useAnomaliasDetectadas.auditoria.test.tsx",
     "name": "061: reabertura em lote grava uma entrada de auditoria por id, sem concatenar"
+   },
+   {
+    "file": "src/hooks/__tests__/useAplicarRegraCreditoElisao.test.tsx",
+    "name": "useAplicarRegraCreditoElisao"
+   },
+   {
+    "file": "src/hooks/__tests__/useAplicarRegraCreditoElisao.test.tsx",
+    "name": "filtra o update e invalida pela empresa do crédito, não pela do auth"
+   },
+   {
+    "file": "src/hooks/__tests__/useAplicarRegraCreditoElisao.test.tsx",
+    "name": "falha com mensagem clara quando nenhuma linha é atualizada"
    },
    {
     "file": "src/hooks/__tests__/useAprovacoes.placeholder.test.tsx",
@@ -164120,6 +164336,190 @@
     "name": "deve retornar zero economia aplicável para uma empresa recém-aberta sem dados"
    },
    {
+    "file": "src/lib/tributario/elisao/__tests__/regras-creditos-schema.test.ts",
+    "name": "criarRegraCreditoSchema"
+   },
+   {
+    "file": "src/lib/tributario/elisao/__tests__/regras-creditos-schema.test.ts",
+    "name": "aceita regra mínima e converte vazios em null"
+   },
+   {
+    "file": "src/lib/tributario/elisao/__tests__/regras-creditos-schema.test.ts",
+    "name": "código: obrigatório, formato e unicidade (sem diferenciar caixa)"
+   },
+   {
+    "file": "src/lib/tributario/elisao/__tests__/regras-creditos-schema.test.ts",
+    "name": "alíquota deve estar entre 0 e 100 e aceita vírgula"
+   },
+   {
+    "file": "src/lib/tributario/elisao/__tests__/regras-creditos-schema.test.ts",
+    "name": "NCM exato e prefixo reutilizam o validador de NCM"
+   },
+   {
+    "file": "src/lib/tributario/elisao/__tests__/regras-creditos-schema.test.ts",
+    "name": "prefixo precisa ser o início do NCM exato quando ambos informados"
+   },
+   {
+    "file": "src/lib/tributario/elisao/__tests__/regras-creditos-schema.test.ts",
+    "name": "CST/CSOSN: 2 ou 3 dígitos"
+   },
+   {
+    "file": "src/lib/tributario/elisao/__tests__/regras-creditos-schema.test.ts",
+    "name": "mapeamento banco <-> formulário"
+   },
+   {
+    "file": "src/lib/tributario/elisao/__tests__/regras-creditos-schema.test.ts",
+    "name": "curinga histórico 00000000 vira "
+   },
+   {
+    "file": "src/lib/tributario/elisao/__tests__/regras-creditos-schema.test.ts",
+    "name": "descreve NCM exato e prefixo"
+   },
+   {
+    "file": "src/lib/tributario/elisao/__tests__/regras-creditos-schema.test.ts",
+    "name": "ida e volta preserva os dados"
+   },
+   {
+    "file": "src/lib/tributario/elisao/__tests__/regras-creditos-schema.test.ts",
+    "name": "rótulo do tipo de crédito"
+   },
+   {
+    "file": "src/lib/tributario/elisao/__tests__/regras-creditos.test.ts",
+    "name": "normalização e validação de NCM/CST da regra"
+   },
+   {
+    "file": "src/lib/tributario/elisao/__tests__/regras-creditos.test.ts",
+    "name": "NCM exato: 8 dígitos, com ou sem máscara; curinga e inválido viram null"
+   },
+   {
+    "file": "src/lib/tributario/elisao/__tests__/regras-creditos.test.ts",
+    "name": "prefixo: 2 a 8 dígitos"
+   },
+   {
+    "file": "src/lib/tributario/elisao/__tests__/regras-creditos.test.ts",
+    "name": "mensagens de validação do formulário"
+   },
+   {
+    "file": "src/lib/tributario/elisao/__tests__/regras-creditos.test.ts",
+    "name": "casarRegraComItem"
+   },
+   {
+    "file": "src/lib/tributario/elisao/__tests__/regras-creditos.test.ts",
+    "name": "regra inativa nunca casa"
+   },
+   {
+    "file": "src/lib/tributario/elisao/__tests__/regras-creditos.test.ts",
+    "name": "NCM exato exige igualdade (aceita máscara no item)"
+   },
+   {
+    "file": "src/lib/tributario/elisao/__tests__/regras-creditos.test.ts",
+    "name": "prefixo casa pelo início do NCM"
+   },
+   {
+    "file": "src/lib/tributario/elisao/__tests__/regras-creditos.test.ts",
+    "name": "CST/CSOSN exigido e ausente no item não casa"
+   },
+   {
+    "file": "src/lib/tributario/elisao/__tests__/regras-creditos.test.ts",
+    "name": "regra sem restrição é genérica e casa com qualquer item"
+   },
+   {
+    "file": "src/lib/tributario/elisao/__tests__/regras-creditos.test.ts",
+    "name": "NCM exato e prefixo juntos: ambos precisam casar"
+   },
+   {
+    "file": "src/lib/tributario/elisao/__tests__/regras-creditos.test.ts",
+    "name": "selecionarRegra"
+   },
+   {
+    "file": "src/lib/tributario/elisao/__tests__/regras-creditos.test.ts",
+    "name": "prefere NCM exato > prefixo mais longo > prefixo curto > genérica"
+   },
+   {
+    "file": "src/lib/tributario/elisao/__tests__/regras-creditos.test.ts",
+    "name": "CST desempata regras de mesma especificidade de NCM"
+   },
+   {
+    "file": "src/lib/tributario/elisao/__tests__/regras-creditos.test.ts",
+    "name": "empate total desempata pelo código (determinístico)"
+   },
+   {
+    "file": "src/lib/tributario/elisao/__tests__/regras-creditos.test.ts",
+    "name": "sem regra aplicável devolve null"
+   },
+   {
+    "file": "src/lib/tributario/elisao/__tests__/regras-creditos.test.ts",
+    "name": "regressão: catálogo vigente em produção"
+   },
+   {
+    "file": "src/lib/tributario/elisao/__tests__/regras-creditos.test.ts",
+    "name": "NCM 3923.50.00 com CST 50 casa a regra de insumos PIS/COFINS (exata) e não a de IPI"
+   },
+   {
+    "file": "src/lib/tributario/elisao/__tests__/regras-creditos.test.ts",
+    "name": "item com CST 60 em NCM qualquer cai na regra curinga de ICMS-ST"
+   },
+   {
+    "file": "src/lib/tributario/elisao/__tests__/regras-creditos.test.ts",
+    "name": "energia elétrica (2716.00.00, CST 00) ganha da curinga CBS/IBS de mesmo CST"
+   },
+   {
+    "file": "src/lib/tributario/elisao/__tests__/regras-creditos.test.ts",
+    "name": "CST sem regra no catálogo (ex.: 20) não casa nenhuma regra"
+   },
+   {
+    "file": "src/lib/tributario/elisao/__tests__/regras-creditos.test.ts",
+    "name": "desativar a regra específica devolve a seleção para a curinga do mesmo CST"
+   },
+   {
+    "file": "src/lib/tributario/elisao/__tests__/regras-creditos.test.ts",
+    "name": "calcularCreditoRegra"
+   },
+   {
+    "file": "src/lib/tributario/elisao/__tests__/regras-creditos.test.ts",
+    "name": "base x alíquota com 2 casas"
+   },
+   {
+    "file": "src/lib/tributario/elisao/__tests__/regras-creditos.test.ts",
+    "name": "sem alíquota devolve null; base inválida ou negativa devolve 0"
+   },
+   {
+    "file": "src/lib/tributario/elisao/__tests__/regras-creditos.test.ts",
+    "name": "aplicarRegraAoCredito"
+   },
+   {
+    "file": "src/lib/tributario/elisao/__tests__/regras-creditos.test.ts",
+    "name": "registra regra, metodologia da regra e crédito recalculado"
+   },
+   {
+    "file": "src/lib/tributario/elisao/__tests__/regras-creditos.test.ts",
+    "name": "sem metodologia usa o nome; sem base mantém o valor atual (null)"
+   },
+   {
+    "file": "src/lib/tributario/elisao/__tests__/regras-creditos.test.ts",
+    "name": "nenhuma regra casa: null"
+   },
+   {
+    "file": "src/lib/tributario/elisao/__tests__/regras-creditos.test.ts",
+    "name": "filtrarRegrasCredito"
+   },
+   {
+    "file": "src/lib/tributario/elisao/__tests__/regras-creditos.test.ts",
+    "name": "sem filtros devolve tudo"
+   },
+   {
+    "file": "src/lib/tributario/elisao/__tests__/regras-creditos.test.ts",
+    "name": "busca ignora acento/caixa e olha código, nome e fundamento"
+   },
+   {
+    "file": "src/lib/tributario/elisao/__tests__/regras-creditos.test.ts",
+    "name": "busca por dígitos encontra NCM exato e prefixo (com máscara)"
+   },
+   {
+    "file": "src/lib/tributario/elisao/__tests__/regras-creditos.test.ts",
+    "name": "filtros de status e tipo"
+   },
+   {
     "file": "src/lib/tributario/obrigacoes/__tests__/calendario.test.ts",
     "name": "postergarDiaUtil"
    },
@@ -166366,6 +166766,54 @@
    {
     "file": "src/pages/tributario/oportunidades-elisao/__tests__/CatalogoTab.test.tsx",
     "name": "catálogo vazio não finge conteúdo"
+   },
+   {
+    "file": "src/pages/tributario/oportunidades-elisao/__tests__/RegrasCreditosTab.test.tsx",
+    "name": "RegrasCreditosTab"
+   },
+   {
+    "file": "src/pages/tributario/oportunidades-elisao/__tests__/RegrasCreditosTab.test.tsx",
+    "name": "lista as regras com NCM, CST, alíquota e status"
+   },
+   {
+    "file": "src/pages/tributario/oportunidades-elisao/__tests__/RegrasCreditosTab.test.tsx",
+    "name": "busca filtra a lista"
+   },
+   {
+    "file": "src/pages/tributario/oportunidades-elisao/__tests__/RegrasCreditosTab.test.tsx",
+    "name": "mostra estado de carregamento, erro e vazio"
+   },
+   {
+    "file": "src/pages/tributario/oportunidades-elisao/__tests__/RegrasCreditosTab.test.tsx",
+    "name": "administrador ativa/desativa pela linha"
+   },
+   {
+    "file": "src/pages/tributario/oportunidades-elisao/__tests__/RegrasCreditosTab.test.tsx",
+    "name": "não administrador não vê criar/editar/ativar"
+   },
+   {
+    "file": "src/pages/tributario/oportunidades-elisao/__tests__/RegrasCreditosTab.test.tsx",
+    "name": "criação valida alíquota e código duplicado antes de salvar"
+   },
+   {
+    "file": "src/pages/tributario/oportunidades-elisao/__tests__/RegrasCreditosTab.test.tsx",
+    "name": "criação válida envia o payload normalizado"
+   },
+   {
+    "file": "src/pages/tributario/oportunidades-elisao/__tests__/RegrasCreditosTab.test.tsx",
+    "name": "RegraAplicadaCredito"
+   },
+   {
+    "file": "src/pages/tributario/oportunidades-elisao/__tests__/RegrasCreditosTab.test.tsx",
+    "name": "sugere a regra do catálogo e aplica registrando regra, metodologia e valor"
+   },
+   {
+    "file": "src/pages/tributario/oportunidades-elisao/__tests__/RegrasCreditosTab.test.tsx",
+    "name": "mostra a regra já registrada e não sugere de novo a mesma"
+   },
+   {
+    "file": "src/pages/tributario/oportunidades-elisao/__tests__/RegrasCreditosTab.test.tsx",
+    "name": "crédito já decidido não oferece nova aplicação"
    },
    {
     "file": "src/pages/tributario/oportunidades-elisao/__tests__/catalogo-schema.test.ts",
@@ -191356,6 +191804,7 @@
       "compara:src/hooks/useNfeRecebidas.ts",
       "compara:src/hooks/useRegrasAlerta.ts",
       "compara:supabase/functions/credito-analise/index.ts",
+      "escreve:src/lib/tributario/elisao/regras-creditos.ts",
       "escreve:src/pages/tributario/NfeRecebidas.tsx",
       "escreve:src/pages/tributario/oportunidades-elisao/catalogo/catalogo-filtros.ts"
      ],
@@ -191630,6 +192079,14 @@
      "critico": [
       "compara:src/lib/tributario/catalogos/saude.ts"
      ],
+     "ativas": [
+      "compara:src/lib/tributario/elisao/regras-creditos.ts",
+      "compara:src/pages/tributario/oportunidades-elisao/catalogo/catalogo-filtros.ts"
+     ],
+     "inativas": [
+      "compara:src/lib/tributario/elisao/regras-creditos.ts",
+      "compara:src/pages/tributario/oportunidades-elisao/catalogo/catalogo-filtros.ts"
+     ],
      "sem_catalogo": [
       "compara:src/pages/tributario/IssSimulador.tsx",
       "escreve:src/lib/tributario/ipi-iss/overlay-iss.ts"
@@ -191676,12 +192133,6 @@
      ],
      "PENDENTE": [
       "compara:src/pages/organizacoes/Organizacoes.parts.tsx"
-     ],
-     "ativas": [
-      "compara:src/pages/tributario/oportunidades-elisao/catalogo/catalogo-filtros.ts"
-     ],
-     "inativas": [
-      "compara:src/pages/tributario/oportunidades-elisao/catalogo/catalogo-filtros.ts"
      ],
      "idle": [
       "escreve:src/types/financial.ts"
@@ -192085,8 +192536,10 @@
       "compara:src/hooks/saved-filter-alerts/matchers.ts",
       "compara:src/hooks/useNfeEventos.ts",
       "compara:src/lib/conciliacao-page-helpers.ts",
+      "compara:src/lib/tributario/elisao/regras-creditos.ts",
       "compara:src/pages/Alertas.tsx",
-      "escreve:src/components/conciliacao/conciliacaoFiltersState.ts"
+      "escreve:src/components/conciliacao/conciliacaoFiltersState.ts",
+      "escreve:src/lib/tributario/elisao/regras-creditos.ts"
      ],
      "valor_exato": [
       "compara:src/components/conciliacao/ia/DetalhesExpandidosDialog.tsx",
@@ -192650,6 +193103,9 @@
      ],
      "compra_servico": [
       "compara:src/lib/tributario/recomendar-empresa.ts"
+     ],
+     "sem": [
+      "compara:src/lib/tributario/elisao/regras-creditos.ts"
      ],
      "exclusao": [
       "compara:supabase/functions/processar-solicitacao-lgpd/index.ts",
@@ -212795,6 +213251,22 @@
    },
    {
     "kind": "status",
+    "msg": "valor `ativas` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/lib/tributario/elisao/regras-creditos.ts",
+     "compara:src/pages/tributario/oportunidades-elisao/catalogo/catalogo-filtros.ts"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `inativas` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/lib/tributario/elisao/regras-creditos.ts",
+     "compara:src/pages/tributario/oportunidades-elisao/catalogo/catalogo-filtros.ts"
+    ]
+   },
+   {
+    "kind": "status",
     "msg": "valor `configurando` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "escreve:src/pages/Integracoes.tsx"
@@ -212829,20 +213301,6 @@
     "where": [
      "compara:src/pages/benchmarking/BenchmarkingConcorrentes.tsx",
      "escreve:src/pages/benchmarking/BenchmarkingConcorrentes.tsx"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `ativas` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/pages/tributario/oportunidades-elisao/catalogo/catalogo-filtros.ts"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `inativas` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/pages/tributario/oportunidades-elisao/catalogo/catalogo-filtros.ts"
     ]
    },
    {
@@ -252804,6 +253262,66 @@
     }
    ]
   },
+  "src/hooks/useRegrasCreditosElisao.ts": {
+   "path": "src/hooks/useRegrasCreditosElisao.ts",
+   "lines": 129,
+   "exports": [
+    "const REGRAS_CREDITOS_KEY",
+    "function useRegrasCreditosElisao",
+    "function useAplicarRegraCreditoElisao"
+   ],
+   "tables": [
+    {
+     "table": "elisao_regras_creditos",
+     "op": "select"
+    },
+    {
+     "table": "elisao_regras_creditos",
+     "op": "insert"
+    },
+    {
+     "table": "elisao_regras_creditos",
+     "op": "update"
+    },
+    {
+     "table": "elisao_regras_creditos",
+     "op": "update"
+    },
+    {
+     "table": "elisao_creditos_auditoria",
+     "op": "update"
+    }
+   ],
+   "table_cols": {
+    "elisao_regras_creditos": [
+     "id"
+    ],
+    "elisao_creditos_auditoria": [
+     "empresa_id",
+     "id"
+    ]
+   },
+   "errors": [
+    "${prefixo}: ${mensagemErro(error)}",
+    "Crédito já decidido ou não encontrado.",
+    "Erro ao aplicar regra: ${e.message}"
+   ],
+   "enums": [
+    {
+     "name": "REGRAS_CREDITOS_KEY",
+     "values": "'elisao-regras-creditos'"
+    }
+   ],
+   "rule_comments": [
+    "(elisao_creditos_auditoria.regra_id) referencia a regra, então o caminho é desativar.",
+    "A auditoria embute a regra (regra:elisao_regras_creditos(*)): recarrega junto.",
+    "* Grava na auditoria a regra do catálogo aplicada ao crédito (regra, metodologia e valor). */"
+   ],
+   "hooks": [
+    "useRegrasCreditosElisao",
+    "useAplicarRegraCreditoElisao"
+   ]
+  },
   "src/hooks/useReguaCobranca.ts": {
    "path": "src/hooks/useReguaCobranca.ts",
    "lines": 289,
@@ -256329,6 +256847,19 @@
     "auditoria de anomalias (etapas 060 e 061)",
     "060: falha do log não bloqueia a reabertura e vai para o logger",
     "061: reabertura em lote grava uma entrada de auditoria por id, sem concatenar"
+   ]
+  },
+  "src/hooks/__tests__/useAplicarRegraCreditoElisao.test.tsx": {
+   "path": "src/hooks/__tests__/useAplicarRegraCreditoElisao.test.tsx",
+   "lines": 77,
+   "is_test": true,
+   "rule_comments": [
+    "A empresa do auth é outra de propósito: a mutation deve usar a empresa do crédito."
+   ],
+   "tests": [
+    "useAplicarRegraCreditoElisao",
+    "filtra o update e invalida pela empresa do crédito, não pela do auth",
+    "falha com mensagem clara quando nenhuma linha é atualizada"
    ]
   },
   "src/hooks/__tests__/useAprovacoes.placeholder.test.tsx": {
@@ -272705,6 +273236,157 @@
    ],
    "doc": "ORQUESTRADOR DE ELISÃO FISCAL Roda todas as 13 estratégias e ranqueia"
   },
+  "src/lib/tributario/elisao/regras-creditos-schema.ts": {
+   "path": "src/lib/tributario/elisao/regras-creditos-schema.ts",
+   "lines": 185,
+   "exports": [
+    "type RegraCreditoRow",
+    "type RegraCreditoInsert",
+    "const TIPOS_CREDITO",
+    "const TIPO_CREDITO_LABEL",
+    "const rotuloTipoCredito",
+    "interface RegraCreditoFormValues",
+    "const FORM_REGRA_VAZIO",
+    "function criarRegraCreditoSchema",
+    "type RegraCreditoFormSaida",
+    "function formParaPayloadRegra",
+    "function regraParaForm",
+    "function descreverNcmRegra"
+   ],
+   "enums": [
+    {
+     "name": "TIPOS_CREDITO",
+     "values": "'ICMS', 'PIS_COFINS', 'IPI', 'IBS_CBS', 'OUTRO'"
+    }
+   ],
+   "rule_comments": [
+    "Formulário e validação do cadastro de regras de crédito (public.elisao_regras_creditos).",
+    "* NCM da regra para exibição: exato, prefixo ou \"Qualquer NCM\". */"
+   ],
+   "doc": "Formulário e validação do cadastro de regras de crédito (public.elisao_regras_creditos)."
+  },
+  "src/lib/tributario/elisao/regras-creditos.ts": {
+   "path": "src/lib/tributario/elisao/regras-creditos.ts",
+   "lines": 229,
+   "exports": [
+    "interface RegraCreditoCasavel",
+    "interface RegraCreditoCalculavel",
+    "interface ItemCredito",
+    "type EspecificidadeRegra",
+    "interface RegraSelecionada",
+    "const NCM_TAMANHO",
+    "const PREFIXO_NCM_MIN",
+    "const soDigitos",
+    "function normalizarNcmRegra",
+    "function normalizarPrefixoNcm",
+    "function validarNcmExatoRegra",
+    "function validarPrefixoNcmRegra",
+    "function validarCstCsosnRegra",
+    "function casarRegraComItem",
+    "function regrasQueCasam",
+    "function selecionarRegra",
+    "function calcularCreditoRegra",
+    "interface CreditoParaRegra",
+    "interface AplicacaoRegraCredito",
+    "function aplicarRegraAoCredito",
+    "interface RegraCreditoFiltravel",
+    "interface FiltrosRegrasCredito",
+    "const FILTROS_REGRAS_INICIAIS",
+    "function filtrarRegrasCredito"
+   ],
+   "enums": [
+    {
+     "name": "EspecificidadeRegra",
+     "values": "ncm_exato | prefixo | generica"
+    }
+   ],
+   "params": [
+    {
+     "name": "NCM_TAMANHO",
+     "value": "8"
+    },
+    {
+     "name": "PESO_NCM_EXATO",
+     "value": "1000"
+    },
+    {
+     "name": "PESO_CST",
+     "value": "1"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "todos",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "todos",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "ativas",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "inativas",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "sem",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "todos",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "sem",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "Regras de crédito tributário (public.elisao_regras_creditos): casamento regra x item,",
+    "* Decide se a regra casa com o item e quão específica é. Regra inativa nunca casa.",
+    "Quando a regra exige CST/CSOSN e o item não o informa, não casa (não se presume).",
+    "* A regra mais específica que casa com o item, ou `null` quando nenhuma casa. */",
+    "* O que gravar na auditoria ao aplicar o catálogo a um crédito: a regra escolhida, a"
+   ],
+   "doc": "Regras de crédito tributário (public.elisao_regras_creditos): casamento regra x item, cálculo do crédito e filtros do cadastro. Funções puras, sem acesso a banco. Convenção do catálogo: `ncm` guarda um NCM exato (8 dígitos); `ncm_prefixo` guarda um prefixo (2 a 8 dígitos). NCM vazio ou \"00000000\" si …",
+   "calc_fns": [
+    {
+     "name": "validarNcmExatoRegra",
+     "params": "ncm: string",
+     "body": "if (ncm.trim() === '') return null; if (!/^[\\d.\\s]+$/.test(ncm)) return 'NCM deve conter apenas dígitos (ex.: 3923.50.00)'; const d = soDigitos(ncm); if (d.length !== NCM_TAMANHO) return 'NCM deve ter 8 dígitos'; return null;"
+    },
+    {
+     "name": "validarPrefixoNcmRegra",
+     "params": "prefixo: string",
+     "body": "if (prefixo.trim() === '') return null; if (!/^[\\d.\\s]+$/.test(prefixo)) return 'Prefixo deve conter apenas dígitos (ex.: 3923)'; const d = soDigitos(prefixo); if (d.length < PREFIXO_NCM_MIN || d.length > NCM_TAMANHO) { return `Prefixo deve ter de ${PREFIXO_NCM_MIN} a ${NCM_TAMANHO} dígitos`; } return null;"
+    },
+    {
+     "name": "validarCstCsosnRegra",
+     "params": "cst: string",
+     "body": "const t = cst.trim(); if (t === '') return null; return /^\\d{2,3}$/.test(t) ? null : 'CST deve ter 2 dígitos ou CSOSN 3 dígitos';"
+    },
+    {
+     "name": "calcularCreditoRegra",
+     "params": "valorBase: number, aliquota: number | null | undefined",
+     "body": "if (aliquota === null || aliquota === undefined || !Number.isFinite(aliquota)) return null; if (!Number.isFinite(valorBase) || valorBase <= 0) return 0; return Math.round(((valorBase * aliquota) / 100 + Number.EPSILON) * 100) / 100;"
+    },
+    {
+     "name": "aplicarRegraAoCredito",
+     "params": "credito: CreditoParaRegra, regras: readonly RegraCreditoCalculavel[]",
+     "body": "const escolhida = selecionarRegra(regras, credito); if (!escolhida) return null; const { regra } = escolhida; const calculado = credito.valor_base > 0 ? calcularCreditoRegra(credito.valor_base, regra.aliquota) : null; return { regra_id: regra.id, metodologia_aplicada: regra.metodologia?.trim() || regra.nome, valor_credito_calculado: calculado, especificidade: escolhida.especificidade, };"
+    }
+   ]
+  },
   "src/lib/tributario/elisao/types.ts": {
    "path": "src/lib/tributario/elisao/types.ts",
    "lines": 97,
@@ -272889,6 +273571,73 @@
     "analisarOportunidadesElisao",
     "deve consolidar e ranquear as oportunidades detectadas",
     "deve retornar zero economia aplicável para uma empresa recém-aberta sem dados"
+   ]
+  },
+  "src/lib/tributario/elisao/__tests__/regras-creditos-schema.test.ts": {
+   "path": "src/lib/tributario/elisao/__tests__/regras-creditos-schema.test.ts",
+   "lines": 123,
+   "is_test": true,
+   "calc_fns": [
+    {
+     "name": "valido",
+     "params": "o: Partial<RegraCreditoFormValues> = {}",
+     "body": "...FORM_REGRA_VAZIO, codigo: 'CRD-NOVO', nome: 'Crédito novo', aliquota: '9,25', ...o,"
+    }
+   ],
+   "tests": [
+    "criarRegraCreditoSchema",
+    "aceita regra mínima e converte vazios em null",
+    "código: obrigatório, formato e unicidade (sem diferenciar caixa)",
+    "alíquota deve estar entre 0 e 100 e aceita vírgula",
+    "NCM exato e prefixo reutilizam o validador de NCM",
+    "prefixo precisa ser o início do NCM exato quando ambos informados",
+    "CST/CSOSN: 2 ou 3 dígitos",
+    "mapeamento banco <-> formulário",
+    "curinga histórico 00000000 vira ",
+    "descreve NCM exato e prefixo",
+    "ida e volta preserva os dados",
+    "rótulo do tipo de crédito"
+   ]
+  },
+  "src/lib/tributario/elisao/__tests__/regras-creditos.test.ts": {
+   "path": "src/lib/tributario/elisao/__tests__/regras-creditos.test.ts",
+   "lines": 323,
+   "is_test": true,
+   "tests": [
+    "normalização e validação de NCM/CST da regra",
+    "NCM exato: 8 dígitos, com ou sem máscara; curinga e inválido viram null",
+    "prefixo: 2 a 8 dígitos",
+    "mensagens de validação do formulário",
+    "casarRegraComItem",
+    "regra inativa nunca casa",
+    "NCM exato exige igualdade (aceita máscara no item)",
+    "prefixo casa pelo início do NCM",
+    "CST/CSOSN exigido e ausente no item não casa",
+    "regra sem restrição é genérica e casa com qualquer item",
+    "NCM exato e prefixo juntos: ambos precisam casar",
+    "selecionarRegra",
+    "prefere NCM exato > prefixo mais longo > prefixo curto > genérica",
+    "CST desempata regras de mesma especificidade de NCM",
+    "empate total desempata pelo código (determinístico)",
+    "sem regra aplicável devolve null",
+    "regressão: catálogo vigente em produção",
+    "NCM 3923.50.00 com CST 50 casa a regra de insumos PIS/COFINS (exata) e não a de IPI",
+    "item com CST 60 em NCM qualquer cai na regra curinga de ICMS-ST",
+    "energia elétrica (2716.00.00, CST 00) ganha da curinga CBS/IBS de mesmo CST",
+    "CST sem regra no catálogo (ex.: 20) não casa nenhuma regra",
+    "desativar a regra específica devolve a seleção para a curinga do mesmo CST",
+    "calcularCreditoRegra",
+    "base x alíquota com 2 casas",
+    "sem alíquota devolve null; base inválida ou negativa devolve 0",
+    "aplicarRegraAoCredito",
+    "registra regra, metodologia da regra e crédito recalculado",
+    "sem metodologia usa o nome; sem base mantém o valor atual (null)",
+    "nenhuma regra casa: null",
+    "filtrarRegrasCredito",
+    "sem filtros devolve tudo",
+    "busca ignora acento/caixa e olha código, nome e fundamento",
+    "busca por dígitos encontra NCM exato e prefixo (com máscara)",
+    "filtros de status e tipo"
    ]
   },
   "src/lib/tributario/folha/encargos.ts": {
@@ -280223,7 +280972,7 @@
   },
   "src/pages/tributario/OportunidadesElisao.tsx": {
    "path": "src/pages/tributario/OportunidadesElisao.tsx",
-   "lines": 157,
+   "lines": 160,
    "exports": [
     "function OportunidadesElisao"
    ],
@@ -280673,7 +281422,7 @@
   },
   "src/pages/tributario/oportunidades-elisao/AuditoriaTab.tsx": {
    "path": "src/pages/tributario/oportunidades-elisao/AuditoriaTab.tsx",
-   "lines": 258,
+   "lines": 253,
    "exports": [
     "function AuditoriaTab"
    ],
@@ -280817,6 +281566,28 @@
     "catálogo vazio não finge conteúdo"
    ]
   },
+  "src/pages/tributario/oportunidades-elisao/__tests__/RegrasCreditosTab.test.tsx": {
+   "path": "src/pages/tributario/oportunidades-elisao/__tests__/RegrasCreditosTab.test.tsx",
+   "lines": 207,
+   "is_test": true,
+   "errors": [
+    ")).toHaveTextContent("
+   ],
+   "tests": [
+    "RegrasCreditosTab",
+    "lista as regras com NCM, CST, alíquota e status",
+    "busca filtra a lista",
+    "mostra estado de carregamento, erro e vazio",
+    "administrador ativa/desativa pela linha",
+    "não administrador não vê criar/editar/ativar",
+    "criação valida alíquota e código duplicado antes de salvar",
+    "criação válida envia o payload normalizado",
+    "RegraAplicadaCredito",
+    "sugere a regra do catálogo e aplica registrando regra, metodologia e valor",
+    "mostra a regra já registrada e não sugere de novo a mesma",
+    "crédito já decidido não oferece nova aplicação"
+   ]
+  },
   "src/pages/tributario/oportunidades-elisao/__tests__/catalogo-schema.test.ts": {
    "path": "src/pages/tributario/oportunidades-elisao/__tests__/catalogo-schema.test.ts",
    "lines": 153,
@@ -280956,6 +281727,51 @@
    "exports": [
     "const riscoBadgeClasse",
     "function formatarEconomia"
+   ]
+  },
+  "src/pages/tributario/oportunidades-elisao/regras-creditos/RegraAplicadaCredito.tsx": {
+   "path": "src/pages/tributario/oportunidades-elisao/regras-creditos/RegraAplicadaCredito.tsx",
+   "lines": 74,
+   "exports": [
+    "interface CreditoComRegra",
+    "function RegraAplicadaCredito"
+   ],
+   "rule_comments": [
+    "* Mostra a regra do catálogo registrada na auditoria do crédito e, enquanto o crédito",
+    "não foi decidido, oferece aplicar a regra ativa mais específica para o NCM/CST dele."
+   ],
+   "calc_fns": [
+    {
+     "name": "aplicarSugerida",
+     "params": "",
+     "body": "const aplicacao = aplicarRegraAoCredito(credito, ativas); if (aplicacao) aplicar.mutate({ id: credito.id, empresaId: credito.empresa_id, aplicacao });"
+    }
+   ]
+  },
+  "src/pages/tributario/oportunidades-elisao/regras-creditos/RegraCreditoFormDialog.tsx": {
+   "path": "src/pages/tributario/oportunidades-elisao/regras-creditos/RegraCreditoFormDialog.tsx",
+   "lines": 258,
+   "exports": [
+    "function RegraCreditoFormDialog"
+   ],
+   "errors": [
+    " className="
+   ],
+   "params": [
+    {
+     "name": "SEM_TIPO",
+     "value": "'__nenhum__'"
+    }
+   ]
+  },
+  "src/pages/tributario/oportunidades-elisao/regras-creditos/RegrasCreditosTab.tsx": {
+   "path": "src/pages/tributario/oportunidades-elisao/regras-creditos/RegrasCreditosTab.tsx",
+   "lines": 219,
+   "exports": [
+    "function RegrasCreditosTab"
+   ],
+   "errors": [
+    " className="
    ]
   },
   "src/routes/adminPages.ts": {
@@ -305192,10 +306008,31 @@
   }
  },
  "git": {
-  "sha": "b001faa2879015a58555448ec970420fe319bbf6",
+  "sha": "c12dfbcc16373d2e2d253a7682a1e7e6fc0ef0bf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "c12dfbc",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat: cadastro das regras de crédito de elisão fiscal (#860)",
+    "files": [
+     "src/hooks/__tests__/useAplicarRegraCreditoElisao.test.tsx",
+     "src/hooks/useRegrasCreditosElisao.ts",
+     "src/lib/arquitetura/grafo-observado.json",
+     "src/lib/tributario/elisao/__tests__/regras-creditos-schema.test.ts",
+     "src/lib/tributario/elisao/__tests__/regras-creditos.test.ts",
+     "src/lib/tributario/elisao/regras-creditos-schema.ts",
+     "src/lib/tributario/elisao/regras-creditos.ts",
+     "src/pages/tributario/OportunidadesElisao.tsx",
+     "src/pages/tributario/oportunidades-elisao/AuditoriaTab.tsx",
+     "src/pages/tributario/oportunidades-elisao/__tests__/RegrasCreditosTab.test.tsx",
+     "src/pages/tributario/oportunidades-elisao/regras-creditos/RegraAplicadaCredito.tsx",
+     "src/pages/tributario/oportunidades-elisao/regras-creditos/RegraCreditoFormDialog.tsx",
+     "src/pages/tributario/oportunidades-elisao/regras-creditos/RegrasCreditosTab.tsx"
+    ]
+   },
    {
     "sha": "b001faa",
     "date": "2026-12-09",
@@ -306157,17 +306994,6 @@
      "scripts/integrity/baseline/expected-policies.json",
      "scripts/integrity/baseline/schema-counts.json"
     ]
-   },
-   {
-    "sha": "7acf11e",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix: reduz a superfície SECURITY DEFINER exposta e atualiza a allowlist do Gate #28 (#810)",
-    "files": [
-     "scripts/integrity/07_exec_grants.sql",
-     "scripts/integrity/baseline/allowed-secdef-exec.json",
-     "supabase/migrations/20261213130000_secdef_superficie_exec_gate28.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -306184,10 +307010,6 @@
     4
    ],
    [
-    "scripts/integrity/baseline/allowed-secdef-exec.json",
-    3
-   ],
-   [
     "scripts/security/test-privilege-baseline.sql",
     3
    ],
@@ -306198,6 +307020,14 @@
    [
     "scripts/integrity/baseline/expected-policies.json",
     3
+   ],
+   [
+    "src/lib/arquitetura/grafo-observado.json",
+    2
+   ],
+   [
+    "src/pages/tributario/oportunidades-elisao/AuditoriaTab.tsx",
+    2
    ],
    [
     "src/hooks/useConciliacao.ts",
@@ -306236,19 +307066,15 @@
     2
    ],
    [
+    "scripts/integrity/baseline/allowed-secdef-exec.json",
+    2
+   ],
+   [
     "src/hooks/__tests__/ip-geo-servidor.test.tsx",
     2
    ],
    [
     "src/hooks/useAuthValidation.ts",
-    2
-   ],
-   [
-    "src/pages/Auth.hooks.ts",
-    2
-   ],
-   [
-    "src/hooks/useSimulacaoRegimes.ts",
     2
    ]
   ]

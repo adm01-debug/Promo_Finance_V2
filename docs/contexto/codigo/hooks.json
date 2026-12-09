@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 335,
+ "total": 336,
  "hooks": [
   {
    "arquivo": "src/components/admin/anomalia-preferences/useSaveAnomaliaPreferences.ts",
@@ -2079,7 +2079,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 159,
+   "usado_por": 160,
    "usado_por_arquivos": [
     "src/components/admin/AnomaliaToastHistorico.tsx",
     "src/components/admin/CronJobsStatus.tsx",
@@ -6957,6 +6957,34 @@
    "usado_por": 1,
    "usado_por_arquivos": [
     "src/components/conciliacao/ConciliacaoManualDialog.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useRegrasCreditosElisao.ts",
+   "hooks_exportados": [
+    "useAplicarRegraCreditoElisao",
+    "useRegrasCreditosElisao"
+   ],
+   "linhas": 128,
+   "dominio": "hooks",
+   "tabelas": [
+    "elisao_creditos_auditoria",
+    "elisao_regras_creditos"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useMemo",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/pages/tributario/oportunidades-elisao/regras-creditos/RegraAplicadaCredito.tsx",
+    "src/pages/tributario/oportunidades-elisao/regras-creditos/RegrasCreditosTab.tsx"
    ],
    "coberto_por_testes": 1
   },
