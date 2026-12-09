@@ -5,22 +5,15 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { criarFilaSupabase, criarHandlerDespachante } from '../_shared/promo-tarefas/eventos.ts';
 
-const supabase = createClient(
-  Deno.env.get('SUPABASE_URL')!,
-  Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,
-  {
-    auth: { persistSession: false },
-  }
-);
+const supabase = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, {
+  auth: { persistSession: false },
+});
 
 // Só variáveis com o prefixo do kit podem ser lidas como segredo de destino.
-const segredoDe = (nome: string) =>
-  nome.startsWith('PROMO_EVENTOS_') ? Deno.env.get(nome) : undefined;
+const segredoDe = (nome: string) => (nome.startsWith('PROMO_EVENTOS_') ? Deno.env.get(nome) : undefined);
 
-Deno.serve(
-  criarHandlerDespachante({
-    segredoCron: Deno.env.get('PROMO_EVENTOS_CRON_SECRET'),
-    fila: criarFilaSupabase(supabase),
-    segredoDe,
-  })
-);
+Deno.serve(criarHandlerDespachante({
+  segredoCron: Deno.env.get('PROMO_EVENTOS_CRON_SECRET'),
+  fila: criarFilaSupabase(supabase),
+  segredoDe,
+}));
