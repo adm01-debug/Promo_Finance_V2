@@ -26,6 +26,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { OpenFinancePanel } from '@/components/integracoes/OpenFinancePanel';
 import { WhatsAppConfigPanel } from '@/components/integracoes/WhatsAppConfigPanel';
 import { BitrixWebhookPanel } from '@/components/integracoes/BitrixWebhookPanel';
+import { BitrixConexaoCard } from '@/components/integracoes/BitrixConexaoStatus';
+import { BitrixEstagiosPanel } from '@/components/integracoes/BitrixEstagiosPanel';
 import { DocumentacaoAPI } from '@/components/api/DocumentacaoAPI';
 import { WebhookSimulator } from '@/components/admin/WebhookSimulator';
 import { WebhookReplayPanel } from '@/components/integracoes/WebhookReplayPanel';
@@ -237,6 +239,8 @@ export default function Integracoes() {
           </TabsContent>
 
           <TabsContent value="bitrix" className="space-y-6">
+            <BitrixConexaoCard />
+            <BitrixEstagiosPanel />
             <BitrixWebhookPanel />
           </TabsContent>
 
